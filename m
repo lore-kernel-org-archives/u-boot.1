@@ -1,142 +1,119 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FC4D606A32D
-	for <u-boot@archiver.kernel.org>; Sat, 28 Nov 2026 17:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11AEA606A31C
+	for <u-boot@archiver.kernel.org>; Sat, 28 Nov 2026 20:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fLA5d7Hr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpfzTFrX
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WInJfrnW;
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=H0/t6nqv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DB91C80D3D;
-	Sat, 28 Nov 2026 17:48:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A151A40677;
+	Sat, 28 Nov 2026 20:42:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jRCSmk8I9Z8f; Sat, 28 Nov 2026 17:48:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 49B6380D2D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795888131;
-	b=G3b59EhmIdEMe/BTl8wVlYShVzGVMyBi1Jnz9HGuojSf7oAEypGhS9qtkFf5EjI7JT1X
-	 P2jrfjZO9N78n48l/LivSuv0TzLPBIOgNxFxWTCqE8fXcuHBkRdG1YDYoDEFaudnuvhvR
-	 X/tfZJ56fNqs5xtq2fHIsgE71m4iPbYXWzhbrZ1HzQROKr3DL3hp4491ZfQBhZ7sH2nnH
-	 TvikgOr37ljng9s2TWgD6LqQLmDdIVb7ZlzdottWuYH+gADMttR/hQkbMrIG+OI+SZTR7
-	 fAASdthLBCY1h67rJ3bcrIoPSmygdmdQYDKlwt1hRCUauxHSqgdPqM3gowkvv4WfKuQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZRiWEFH_WzM2; Sat, 28 Nov 2026 20:42:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4F1E440645
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795898528;
+	b=E1r3rJkDDub1Mp2a5E2wGju27H6Jnka6M/qZCOSZZ2wpO7Q0b+bYT/JLK1gHOvfbOPDq
+	 SEY8jbUYVWBeF6yhTwUTqTOL2KbLErGaoqAbFqlGQ31EuxC/DAzJfXbY/Wscku79nzSPb
+	 ZWX9sAj7RVBoJ+/sj3KNaCeiPg2qLCGBMfw9Eq+McGkBcth8qfbJQfE/JZzNuLYn8NpVc
+	 Qk23glc7nMBCikxntDMCrVoQTfCcpkEYIrS1qmJ1I9QweMyM2oxfHeOFP9L6JYqe8l7e9
+	 NvwAU8POcll3NYGwE6t1s2x6tHBkM5qLehcSL/aByP0A1Ko+YGIlHRi52W+W8JUm+Jw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795888131;
+	c=relaxed/relaxed; t=1795898528;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=iv+Sqkw8D/qo6tltzzx2iL8CNWW9EuexXoDJ4uYslE8=;
-	b=gsiiEIlYzfy0hHBwZnYyw4lx8snA8U+40FcxKwnH98OflZPq0RLi/T4H5qVIiantRvCF
-	 5/6hYqTuBhcAyjU3hbHKAnU/a+LhyCuO//8qtWUXLJtcDwatgPs7gSK+Ng+XP8VYVU/6L
-	 pjo8ay0bY+tKoE4GZ5Br8F40Czs4ir4Zkz3a3hqWOSI9eR7VVvsMuZ7v2wFzJmCN8NVy4
-	 d8dQAVohzHv035xowpYy+gWAubXzfL/PokHxWRtw0rINlZbUbLElyFfQjQbBtHP4CgEcN
-	 FpSc3w1ZkxZrMcyF73AvtgytYcgPjVmakUNeJNXZQHbmdT2uABDuEo2+ikhDBMc8q6A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LpfzTFrX;
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=PG2fg0q28U7n6027hxQW8jIoVwQ0gYQOF1+GG0w4q5A=;
+	b=YnaURd/pKnu+agV5FsdAWmKXPeG0d6+5yIKOM1kVO3jeORLMUXzXjoSLDdgAopj9zFxD
+	 CFoathXFmrfc6F0gMUK2UoQ9GxhVrHsPxqEC9kVSYCYtz3wXOLJZdMeR43k9ZpDFl/39a
+	 LEjrrPkr/TqCgxLhG3Z+I6+NEpfVfBELGFMzJKZDkWDE3HdWmPby6TjnQfXOLnp08h6Dt
+	 UAZDPOBm9EgHYbg1WkVzFXVU2kNlAFRZg3JEijCE0UXmlIi4eFW2qWlPI5BlfiesLsQC5
+	 0dmR8X4JQqvyI5F+FtDGtQSYXYPNFJoM3qWGFPKNj4+bYkwIXS+70oiAH+xXPEI3Iag==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795888131;
-	bh=iv+Sqkw8D/qo6tltzzx2iL8CNWW9EuexXoDJ4uYslE8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=fLA5d7Hro5Cb2P1KW3ICldeEqwkY/TykW+/moFNu9gg3RzaQNljvM0XuF4cBLcpIq
-	 q0HG6i0IIbuba1AeTQUCb/gKbEsa6rD8koSXARGTW8jm1Qo9RoKaSQe7NhQL/nGJ8g
-	 tQbLq0PiKqLAE2cEbaCgJFhmWn3AkgUWjvaNMFVHjacVNeJ1r5U53mFAZy1wmxyWIZ
-	 BY+BM7xNETlXtFDVFpOdSSVyNPtdtyF3Isuw9WN41D3xVQjGFOTeZF+Qd/D5uLS9NI
-	 kYkkRJTpNKkenpjqivd/ccbPezhhGZ0HHzIUoBpYMzi4IiN1bt1rFRh0L1E8hKnSpE
-	 NfeXiZz0cpxHw==
+	d=lists.u-boot-project.org; s=default; t=1795898528;
+	bh=PG2fg0q28U7n6027hxQW8jIoVwQ0gYQOF1+GG0w4q5A=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=WInJfrnW6Z9D2S4pb9Mh+f6EctS308zNLPR/ixkBz26mwWRxperPZ1UgGgzDsEoFX
+	 cRjKeC5WfY+GuZqH+NYbuGUHnOogLfR99vB7WNf8kf5yrgLPzrFvxDtmvRoWvY1jJo
+	 P5Hm29AjsoqAFvIbkOYsksmku0rpzEr74lxcOu32RuLdeREsXMIjZA3Vnxw12g7dO5
+	 3v+eqOc8Sqsus/UktAcD7rw7BQayQHKt8QPpFVWErjNnD1Y5Irwnf/f1suDhEylncJ
+	 gm4Xs7MyxIDd/3bbvSre69V5mFwq58WNL85c41gVLaDR+dVy4Co5KAz5f9TA6rUfXV
+	 EROv7xmkEbdAg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 49B6380D2D;
-	Sat, 28 Nov 2026 17:48:51 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id A648D266
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 17:48:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4F1E440645;
+	Sat, 28 Nov 2026 20:42:08 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4AB4C472
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 20:42:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8CF0080D2D
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 17:48:50 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 3C46380DC0
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 20:42:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ND_3y5MZR69i for <u-boot@lists.u-boot-project.org>;
- Sat, 28 Nov 2026 17:48:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BBA4880D2C
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::c2c"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c2c; helo=mail-oo1-xc2c.google.com;
- envelope-from=dmitrii.vaniushin@gmail.com; receiver=<UNKNOWN> 
+ id bVBRO-OnWm5s for <u-boot@lists.u-boot-project.org>;
+ Sat, 28 Nov 2026 20:42:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 81AAC80DBC
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
+ arc=none smtp.remote-ip="2001:67c:2050:0:465::103"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:67c:2050:0:465::103; helo=mout-p-103.mailbox.org;
+ envelope-from=marek.vasut+usb@mailbox.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=LpfzTFrX
-Received: from mail-oo1-xc2c.google.com (mail-oo1-xc2c.google.com
- [IPv6:2607:f8b0:4864:20::c2c])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BBA4880D2C
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 17:48:49 +0000 (UTC)
-Received: by mail-oo1-xc2c.google.com with SMTP id
- 006d021491bc7-6b1afdf5196so3503840eaf.2
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 09:48:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795888128; x=1796492928;
- darn=lists.u-boot-project.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=iv+Sqkw8D/qo6tltzzx2iL8CNWW9EuexXoDJ4uYslE8=;
- b=LpfzTFrX7JW4VL3FHTi+Y0CKP32nFMxHN2y0ss2TgJZpVEP/eP6EZHyuAknA9dhfBR
- uL2uozwwHSSKZKlnQLAnyvu00pyhJBEFJSr9JAoYKC8C7dJDTIZBKRPahbCqmPUGudGf
- n9hn94dwhI+ZFS/C3MFfP222zGKtRS42SWsaIHQyxLQmrgovhYdJ2ukilRRWHwRQM1ev
- 61Kpc8q6d17348pCRg6nT8v2KkVX7I/rzpYjmGMTdE4e3yeEy8eqbzaVtZ9DcYQOIZDu
- tpCaBw3L6q7xpgM+qXRrwVST072uVkDDvzh0fd5TjX4phz/d7UuI+nAx139nnCVekzra
- cKgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795888128; x=1796492928;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=iv+Sqkw8D/qo6tltzzx2iL8CNWW9EuexXoDJ4uYslE8=;
- b=IT2rRg6XTsQqQkN4wze+kRs9+kpmaB/g+j5z9+3GGdID3DuOM53LeL9JTpPfETI9oY
- yVzkRdww+DqRE7ml2fCmV3Ym+6jg6E1/wFkUmGEsL+dSzjKWWxO6QbT3i2oaTKKyIk8P
- oAk9vUtq5jAK3i+X23bvTQ5P5xQW/V4GSpqqCq4XXys80oZPmz2UoO+zBNGGEPmHSbZv
- AQu9J6/dBAvQ2z9/sgE6fm/NgOtBpYyHd+BN1hPCV0P4xlJ7C9QVKwezh1d8Wk2GyTH6
- UJEXAVhXN3CL2bAx5gWvQw6yeUM2e0zWnaNF5A3wBivAkeuDYnuYzknnh0isom8lfKjj
- zzpw==
-X-Gm-Message-State: APuU4Z8J8f22yTdH5S28Zkm7r0yBpW6AT9p6HJoGvI6bWRohup2LIHqI
- 4h5B1lh0iRgLoJw11TnKNAt52CWri1JjZQWrQx+GDuJwwSgPTx3QV8j+yg0p0bpCYzqSVgD3Zwx
- p56qAw9ew/i3iYoie2ArRkGc/UwYo/Lo=
-X-Gm-Gg: AZFdTZdemh2yRxZisouWhz2aw5jcFTBB9MG6wlQrM/dxcTjNHz1lJkUwJj98h+tSJM6
- fdeGdnAGhYyXNznLCjjymQ7XYf6yF1BpN8b+vfSGhpa2ZaCaFuBLnQAcLREscqqpK+3bvDMVbBW
- RkRcqeAeYooLt0GV8QzIXzJo5MdDM+e8Q+V6UdOxSjKY067WZeyEmEUDUA1QCy4IDuiOS2OG25F
- /gto9vaoZRYoVB/5Dhq13XoUhRRQ7us2lZ0gJ3YroHuQzClxQ653uMVVUJ5eJt92lgScj7dFcgj
- 89KpvadQavf4+puF/u1B9PeMvVBUaxepo/e+0lmiJN8BcgnvxyRTzXkQ0uBeun6FOCFD+xDnz0J
- g2iFIgVRs6HZNZJYCiLBfNbnk7oedigfq8vRDL4zSQMknnc4vSQnKgls=
-X-Received: by 2002:a05:6820:809:b0:702:dd8d:3177 with SMTP id
- 006d021491bc7-71b39208ce6mr23524214eaf.9.1795888128267; Sat, 28 Nov 2026
- 09:48:48 -0800 (PST)
+ unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256
+ header.s=mail20150812 header.b=H0/t6nqv
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org
+ [IPv6:2001:67c:2050:0:465::103])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 81AAC80DBC
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 20:42:04 +0000 (UTC)
+Received: from smtp2.mailbox.org (smtp2.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::2])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcMdz6DpbzKmlc;
+ Sat, 28 Nov 2026 21:41:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; t=1795898519;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=PG2fg0q28U7n6027hxQW8jIoVwQ0gYQOF1+GG0w4q5A=;
+ b=H0/t6nqv8Y+8yOBJFeOxUlWRSvV+IAIuB1SgCJCFgjoZgsUs2dLCrefdqkJF2f3ki81JwI
+ xXcls4r0OQLjpmxZTXpZKK/4yM9yX0rA5/DUdjsNQAXWEFxA8MNFjms4w2c2KDq3Uoz8OA
+ iRmsOkNdOcgGyMFmmAYdQXYCsz3AnhIyiIgXV1FgoUunAZ3Euv7Bw5bniX/Qo6RLjuw4Q3
+ WdqGG1UDd3OUEpy3amYn8VFaH4od/MOHeP4gZOe9xbvjYueqNEJTl/BdI9LQOklBZ1G8Zw
+ e6tbvd3DRwzPTXXb5g4IsOZMHEDatLhqbHSL5kC35sVWgmV3FrAOJdekDkKKVw==
+From: Marek Vasut <marek.vasut+usb@mailbox.org>
+To: u-boot@lists.u-boot-project.org,
+	Tom Rini <trini@konsulko.com>
+Cc: Marek Vasut <marek.vasut+usb@mailbox.org>,
+ Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+ Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+ Mehmet Fide <mehmet.fide@screeningeagle.com>
+Subject: [PULL] u-boot-usb/main
+Date: Sat, 28 Nov 2026 21:40:19 +0100
+Message-ID: <20261128204149.159935-1-marek.vasut+usb@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <CAHyrWCPZoVKBKJHR4uHkbGzo9f02UADdbXACemFGroSeZRxBZQ@mail.gmail.com>
- <8c576549-beb3-4d12-b241-4923c7d67e90@freeshell.de>
-In-Reply-To: <8c576549-beb3-4d12-b241-4923c7d67e90@freeshell.de>
-From: Dmitrii Vaniushin <dmitrii.vaniushin@gmail.com>
-Date: Sat, 28 Nov 2026 20:48:35 +0300
-X-Gm-Features: Aa3M54qkrfAM3oJDJ_Wc1Hdpm-jB3mXPZOzpT-jLwS7o71ucIM-FFuksj2XI4Pg
-Message-ID: <CAHyrWCMOhCneaB+gx1bidErkOUHe3W5Wp8if_NtUW+BWNKNs5Q@mail.gmail.com>
-Subject: Re: SpacemiT K1 SoC watchdog support
-To: E Shattow <e@freeshell.de>
-Cc: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io, 
- eric.chung@riscstar.com, alan.tseng.cs@gmail.com, dlan@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: f409f14c43b50ebe7a3
+X-MBO-RS-META: 657rgzf4hh7yds39y1mnk4qi3c6fgztj
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,23 +123,40 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello, E!
+One i.MX6 USB fix, one USB onboard hub regulator fix, and
+two USB onboard hub device support commits.
 
-Thank you for the pointers!
+The following changes since commit 40bafcab3bea0511eb3925da2f0fdc1df9758e3d:
 
-> If I may suggest something the FSL QSPI driver needs a refresh in
-> U-Boot, and there are small changes to it in U-Boot that could be
-> upstreamed to Linux. It should be helpful to do this and become familiar
-> with U-Boot in this year (not 2022) :-)
+  Azure: Move Qualcomm boards out of aarch64 catch all builds (2026-11-27 10:52:43 -0600)
 
-I'll check what I can do in FSL QSPI driver.
+are available in the Git repository at:
 
-Thank you very much,
-Dmitrii
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-usb.git main
+
+for you to fetch changes up to 70a81bacbd9b6b6d815f81dc0b9dfd7e96c84d7f:
+
+  usb: onboard-hub: add vdda support for Microchip USB2514 (2026-11-28 16:07:25 +0100)
+
+----------------------------------------------------------------
+Fabrice Gasnier (2):
+      usb: onboard-hub: add support for Microchip USB2422
+      usb: onboard-hub: add vdda support for Microchip USB2514
+
+Hung-Chun Tseng (1):
+      usb: onboard-hub: Add support for VIA Labs VL817
+
+Mehmet Fide (1):
+      usb: ehci-mx6: look up the port number with the usbphy alias
+
+ common/usb_onboard_hub.c    | 26 ++++++++++++++++++++++++--
+ drivers/usb/host/ehci-mx6.c |  3 +--
+ 2 files changed, 25 insertions(+), 4 deletions(-)
