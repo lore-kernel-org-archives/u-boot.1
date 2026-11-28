@@ -1,128 +1,147 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E08606A31C
-	for <u-boot@archiver.kernel.org>; Sat, 28 Nov 2026 22:33:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94351606A33B
+	for <u-boot@archiver.kernel.org>; Sat, 28 Nov 2026 23:59:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0FdmEkBp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RKthLsaS
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TZqeTZ8E;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UbQdcxFT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 93CC06063A;
-	Sat, 28 Nov 2026 22:33:30 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vK066NT9CIXU; Sat, 28 Nov 2026 22:33:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BF36960619
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795905210;
-	b=dQ4lNpkcvxntl6kzclD5SsMX+m7F5328MywbC/oDAJVQP4nc6GQ/e5MlWjuTrpUNYT3w
-	 RCtDX4wBcGDZps6qFipnXVAHGazRJ/2YzLfKdfmBe02ZAscqQ0T/JdWNj2wzk1otP0453
-	 zKJt1duUF7MpbBrBQ7snvNxh1D/k66owT2ftwH3/YI2rrYOcFPXFBJCrXWWIOLYKhQ7kd
-	 LFf/7chfquboXjLNcU1KCzJoDdNQZ2NcLIUZcqfMiZfPH9rwSnguK99UTpVq2alB7UArV
-	 76sn+zQ0a1EWflsot+2go190jb9aYsdMcXU7CHjbZLuTqnIq54ynjb3tKn+upKINthA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795905210;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=haDkVpTrHgrHHCutdtnvYQsDycqyCAbCVhzthDJeYLE=;
-	b=Is5sZsvPlQjAbvFqI3B/5oNhMww83GTp1xlNXj63Ii6DsT9grDwjWDLfO7j638BRw819
-	 1CtrMeCSBQWSGwQ1y1+oJ2t2rW8jp/zizySm/76LqLfY8EYrq3cSaw/jW0riG/eoSqyLR
-	 0Bcjqcc/qQ0/mK/MgUFEzaDthBAlETDjO4fXW1wmgGAgPSRQ61LzRpSjwsLQtasLCJ/OU
-	 R26XzSbw/T5gaaigR86EBlQUtO9+kM/2gg8ZjYOMfgdNluyeVocDBkgbfN8CS86gNVNEk
-	 1nS+btZLBz0bzzNmURfG1bqqZI//5DS1JseJqqMqvSetQjja71RFbKtLX0tG4/bVwRw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795905209;
-	bh=haDkVpTrHgrHHCutdtnvYQsDycqyCAbCVhzthDJeYLE=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=0FdmEkBp5DEbdIsKkVfUqXhe592CNRfn8OApBRQyLon2IsgOfY9xooxggOm5FWRw8
-	 kBdG4iRorXnZWUZzskRr2qa7HFKPOzhhLOtIkNXtCO/Bk0++tlfkE9tjNxF1/4u06V
-	 WLsgipFcIPEMG/W+SZDcXBclERUP1+/AqPKX+QBRnSlIGqGlmhlUaJOZHS+gVdKHHe
-	 UBZUnc3hBjkJ8Hw7ZqKd39Jby73d8kLSxPKHc2KlLyVF28IHBF3rnNtqwtHaGiYyeg
-	 GQRgGNnLKKyl2ywVHRXSmTpOCKmXCKmA0wOguvb/1dIhqN0VPTCY/ZVnWe0faehvNJ
-	 Zik/ek7bLUwDg==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BF36960619;
-	Sat, 28 Nov 2026 22:33:29 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id A6E7549D
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:33:28 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8CC31405D7
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:33:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 54D9D403B1;
+	Sat, 28 Nov 2026 23:59:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id T0krkPEtb3uT for <u-boot@lists.u-boot-project.org>;
- Sat, 28 Nov 2026 22:33:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D6CE6405D6
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ id s9p-Z1iUQFoV; Sat, 28 Nov 2026 23:59:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9C821403E0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795910384;
+	b=eCipthCHx5TyqSN69jwQ+gzLTMTYyBb/VOrRd8UO1/nY3lwQx1rkyR79TQ6s0bVRUHEh
+	 3WB8ZV+bfHYJR1NK/X18BdsOV5gwzWUR5Js2nmHBDuXqFZFmiXzx1DleXlxH8dGiaaySE
+	 c5pcIbN84SwRoS/UXpSTl3S8nJcWYchCVd2TjiKanqWR2JdTkZyyQT7teZjdkqUIZ4sG0
+	 okv5l4S3pylfcFpRC9txhC7fjgsJvp7Zw4sRTqUCuEKLGGZjWT/ScNqLiKm4nPJpb84Mc
+	 3FPOLnPBJB60wC+yTVaKS3IMf1NOF/LV5iMjyY1j4QnGS+c7UXUG1JG2LBxoygQYBcw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795910384;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=Ptc/FTFa/fcYIHqMgHToXrGbX99hJe3X5hYF3kerVU0=;
+	b=KSU/jHqKrRnj+SHKaLG58UGOi9gfwg26wIHlBXgZuZCaS8LYYLctzpH+grLYEY8TCCGF
+	 lF56nsuGZ1YUHJV398ZFfJU4/CeR2OlH/renJXDLc/YdG76tY6xigxVOdMTEKu8apbAns
+	 CqiezLQR7pivdOi+1YI2YZ4e2pmDqUnqd6FhrF/9a0MU9nDGBDoIml3i5a3hJaoQMP+Cw
+	 yZhWSkxL6rnZPsfEIQhUpQQqrFqZevviEc4mXpf6X1nvdZkbDhR0zf5rTtZeIMQU7xoUk
+	 Hxu3gNualLvG89j1hWFeZxa/IPOYKlOb5LNUsCBkC1h2HLPpxml9VdiAI3iMmL7ik+Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1795910384;
+	bh=Ptc/FTFa/fcYIHqMgHToXrGbX99hJe3X5hYF3kerVU0=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=TZqeTZ8EGGOghE3tPbCJkauS5EGhgYPpZWkgv8WtKrxsFsmYczRkrkr4IPfdoT3jH
+	 iQ18zNxLtXwZeBHFe6ufkoufq4XKBCoyfhD1QqHNQqGsw5qtV9rihnbcZ2pVf3cik/
+	 x4psQrFRusOwYVHPEFHvnwjBrGyBsncxqO5SnK1zGsrH5vI5iPdDuLoDq2ep6edm+X
+	 7P8C/sA1jjwhO2B+vuWY+cgM2AaMSDgMXP4Qv0SzHgpS4XLQK2lr4ewmEqJ87i7ELA
+	 AzNcIPQuNd0+Ez8uAdZRbcVQBAb+xUjieYHiZArOnP/ZzmBl0qFc8AZGH4/SopeQgZ
+	 oA9kYJM3F2YRQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9C821403E0;
+	Sat, 28 Nov 2026 23:59:44 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C7B8949D
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 23:59:43 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id AD44240093
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 23:59:43 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6ls50snsSJyA for <u-boot@lists.u-boot-project.org>;
+ Sat, 28 Nov 2026 23:59:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CB2014005D
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=linusw@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=RKthLsaS
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D6CE6405D6
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:33:26 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5AC2B40669
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:33:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D5641F00893
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:33:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1795905206;
- bh=haDkVpTrHgrHHCutdtnvYQsDycqyCAbCVhzthDJeYLE=;
- h=References:In-Reply-To:From:Date:Subject:To:Cc;
- b=RKthLsaSWC3Fvax4gMRxGEk2ulBEElM3WmFW0E+okjXTBNPQXu2LnJkUZPFveTN0Q
- bLzFi6i81yV0LDbsNO79TJSnWFEp/FqHoR/e3WRAI22bpLuql3CqG0TgTezaAjAWNu
- dccm9P6P5uMqhKVNn7yWyBn1scoGUB3HO+yqUj0FLAcAxwfFvC1hjb/nJ3Wf22/smq
- neFQQ71ky6rhUZcMJKg1Gyb+XAdK0lnNBpLD+5RUBNCsfSG2Gx1a24m94ZdDyFYjtB
- o4gteGC//FiAtzCW8m5kyYrIsZ2c97/5MZQ+uuzc5BSSTTRd5rdPzfimwVZnpx1Ze6
- rFg8UGQqtbdRg==
-Received: by mail-lf1-f41.google.com with SMTP id
- 2adb3069b0e04-5c14f3dab09so4493171e87.0
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 14:33:26 -0800 (PST)
-X-Gm-Message-State: APuU4Z81Oyz63G5VSu9Et7mVl9iV4s+vsPXHNnmeyD481YjbetVBrYq7
- iUWNAvUVaiJo/ZM34QlG+kJLc1QnlHBfs3rz7RivRIxAidj1nE9QoLFRS3d2UsoLUoheFHu2pdX
- +lP695/vWCmv3hdOuLNljPYUkmFDLk0U=
-X-Received: by 2002:a05:6512:2301:b0:5c1:4b52:4ff4 with SMTP id
- 2adb3069b0e04-5c1bc8066famr7794083e87.45.1795905205052; Sat, 28 Nov 2026
- 14:33:25 -0800 (PST)
+ client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=UbQdcxFT
+Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
+ [IPv6:2a00:1450:4864:20::42b])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id CB2014005D
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 23:59:42 +0000 (UTC)
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-491846221ffso8118621f8f.3
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 15:59:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1795910380; x=1796515180;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Ptc/FTFa/fcYIHqMgHToXrGbX99hJe3X5hYF3kerVU0=;
+ b=UbQdcxFTJVvMznLzs51DqHa1vh0fb3GKi9KtgORDhKgtVKX5Ue5oqjGVhGgm/afuwD
+ T12OjmZs8rDNSb882bVpSO24gsYORmzHkIUdAiqGqH5Qqq+usMhVF/hPnIlDeQbbe29r
+ hM2TcCBGv9pmBdJbcOhbem8OdDyqLPNEJK/zeqLTTRmtZ0KlTZ/lD/eZCR7VgADSvYG1
+ ycS4sEweSDtkYdWsD7Y6hBthYdqqE1YKlkm7+BGKHCF+7IFkwh+mDGuDl2uxKa+LmJqa
+ z/q3a22iduG00z3FgQ+BINATKn1ftNAg4yfKZI8ytdK/IPXBM34ZNFkhGatW7phHFWP1
+ KSug==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795910380; x=1796515180;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Ptc/FTFa/fcYIHqMgHToXrGbX99hJe3X5hYF3kerVU0=;
+ b=o7GvSx2ctrnSNjznjTbYyQXBCskCMNDJ5JH4Mq0OWfMLrH6DMqgfZRMy2IJzUwH/px
+ 5k7IlNoUzgH6vftKd56W+fuoamOsOyT8b+c+z7TUk58jd6/i2eStjq/98shjSIVxDiTu
+ ER57jOZK1J47o7cN0Ad59V9vKDb6ugC0onIuN4hUlGwbiD1iDvHZdJdjgAcgvSbC+G8S
+ nCUiA1EkrUjkr+iZeTwuA9rpTanbODQilP5uR2+m3zDMryd4azpl6GoBfi5GFioGhdh9
+ CvKZI2Een6wu/uEnBn0ZF4Qx8HbR4+TBrw7c6FhuLzKxDmokcEDGlA3amvopZDQL62kK
+ rGDw==
+X-Gm-Message-State: APuU4Z+TiZXyMYkqz2JvSjJcejQC/7IHmO5BelRzjhEUeoXqXEcczzPp
+ YWL8uigkY1WgN50rdsvtueVv0295BTRBxWOlJgGifSQqdW5cX0M/YjGzwSFlNY1x
+X-Gm-Gg: AZFdTZfAhsGwT6dZLDQ0IU3XmLXfDJKGPR0tPGNDaqlChJrBrS7d2OVwH+z6Pac982m
+ UdAz0heyqsdNbpgSw63OyoaU+8sN4GYnlT6MORDiMmeSH+/53D2ahASWMmrZ7BxgUTzVpMCuGSf
+ HZFl8sP6zLdRroq7GtAFMBPZoP5xyNplfUIHmRlrBxTo4LgonLiIK8RlBn9PVDMCo4szRqo+SRe
+ A73xCFW/zHdaKItyCrnlypd1BW8QD4ekVGaep/qcnk+Yb61yN5Ot54UHQ5djps15GMwjOKyHwrE
+ BZONbnNibl45NJrThITPcF7thwi+JqP2YnBOqKts6PxkTodFM8QNQB/WQR3GTL9B4Kaj2f/pBHe
+ VCftmQ/stc/DbSO2ZO9+qEKKTed9/17IV2ksZHuTP2osDqepQtP+nRisFPsTi9MqiwS8W9uXBAq
+ GsEj8clTtglx/d3EI7P61Pohj9XQ6oP7H5kzDTLibClKYSZBPiEOXugIzly0rab11WZitb2d1Jm
+ xrQJW8Rx150MU95e5Bm6lUoL65GeH2W2z2WPU+YghYqwpvSgH+OPlYt+jS0ORBGe2syo0829S0k
+ RfXMgLsRC1BxbRejEc/kxPckxA4kHPkm/N5jzEcGTEyOFDl/OV+kLWg59HtmwFajNsTMowurGfK
+ dT8PMjn0e5yoanGYTcQYgZ5xGgAJiAA17gk8K0Tn9fLGpSDZFEmZbTPV5sT8xERs+Xgg2D8tzij
+ NSU4rwF2ScjReXqfwP41zh+eLlGHbJKADUfhpzVv5i/j58LtRl3oKD
+X-Received: by 2002:a05:6000:4013:b0:4a7:d4c9:ea03 with SMTP id
+ ffacd0b85a97d-4abaac57bb5mr53219181f8f.6.1795910380195; 
+ Sat, 28 Nov 2026 15:59:40 -0800 (PST)
+Received: from localhost.localdomain
+ (dynamic-2a00-1028-8388-a84e-1080-8fd8-c252-0ba8.ipv6.o2.cz.
+ [2a00:1028:8388:a84e:1080:8fd8:c252:ba8])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4ab6b8b7888sm55800372f8f.42.2026.11.28.15.59.38
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Sat, 28 Nov 2026 15:59:39 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Stefan Roese <stefan.roese@mailbox.org>,
+ Bin Meng <bmeng.cn@gmail.com>
+Subject: [PATCH] Makefile: Find KWD_CONFIG_FILE with $(wildcard)
+Date: Sun, 29 Nov 2026 00:59:37 +0100
+Message-ID: <20261128235937.98715-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261127-ux500-ext4-write-v1-1-0ca250dbe845@kernel.org>
- <awnD4nTwKFBigGnn@linaro.org>
-In-Reply-To: <awnD4nTwKFBigGnn@linaro.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 28 Nov 2026 23:33:13 +0100
-X-Gmail-Original-Message-ID: <CAD++jLnV2POTu9hiSNzVNf8YwMJE=HjdLLrkCP-SC91eTSgebg@mail.gmail.com>
-X-Gm-Features: Aa3M54oX0IL6dmBGv9eIurrAXNgIJcs7dihX0Am1NtnzqR5gyx3ct48tGyEFwMs
-Message-ID: <CAD++jLnV2POTu9hiSNzVNf8YwMJE=HjdLLrkCP-SC91eTSgebg@mail.gmail.com>
-Subject: Re: [PATCH] configs: stemmy: Enable ext filesystem writes
-To: Stephan Gerhold <stephan.gerhold@linaro.org>
-Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
- Stefan Hansson <newbyte@postmarketos.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,33 +151,58 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 6:54=E2=80=AFPM Stephan Gerhold
-<stephan.gerhold@linaro.org> wrote:
+Building u-boot.kwb or u-boot-with-spl.kwb on macOS fails in mkimage:
 
-> I don't think a EXT2 partition is compliant with the EFI specification,
-> so we should probably change the Nura device ports to create FAT boot
-> partitions, there is an option for this in the deviceinfo file:
-> deviceinfo_boot_filesystem=3D"fat32"
+  Could not open input file -n
 
-I just assumed Nura's build system knows what it
-is doing :D
+Using echo -n in $(shell) is not portable. On macOS, /bin/sh
+prints -n, causing mkimage to treat "-n" as the KWB configuration
+filename and the real configuration path as the output image.
+mkimage truncates that file before failing. For configurations in
+the source tree, it is a tracked file.
 
-Yeah... I should send a v2 enabling FAT instead.
+Use $(wildcard) to find the generated configuration and $(or)
+to retain the fallback to the source tree. This avoids using
+a shell altogether.
 
-We only need to read ext2 I think.
+Fixes: 6cdd177ca909 ("arm: mvebu: Avoid generating kwbimage.cfg in the source tree")
+Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+---
+Tested on macOS 27.2.1 with out-of-tree builds of turris_omnia
+and sheevaplug, and an in-tree build of sheevaplug. Verified
+that out-of-tree builds pass the same mkimage arguments as
+an unmodified build using SHELL=/bin/bash.
 
-> I don't think this change hurts though so fwiw:
->
-> Acked-by: Stephan Gerhold <stephan.gerhold@linaro.org>
+ Makefile | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Can I keep this for adding FAT instead?
+diff --git a/Makefile b/Makefile
+index 02998e13932..fba78ba3525 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1739,12 +1739,8 @@ MKIMAGEFLAGS_u-boot-dtb.img = $(MKIMAGEFLAGS_u-boot.img)
+ # other boards generate it on the fly during the build in the build tree.
+ # Let's check if the file exists in the build tree first, otherwise we
+ # fall back to use the one in the source tree.
+-KWD_CONFIG_FILE = $(shell \
+-	if [ -f $(objtree)/$(CONFIG_SYS_KWD_CONFIG:"%"=%) ]; then \
+-		echo -n $(objtree)/$(CONFIG_SYS_KWD_CONFIG:"%"=%); \
+-	else \
+-		echo -n $(srctree)/$(CONFIG_SYS_KWD_CONFIG:"%"=%); \
+-	fi)
++KWD_CONFIG_FILE = $(or $(wildcard $(objtree)/$(CONFIG_SYS_KWD_CONFIG:"%"=%)), \
++			$(srctree)/$(CONFIG_SYS_KWD_CONFIG:"%"=%))
+ 
+ MKIMAGEFLAGS_u-boot.kwb = -n $(KWD_CONFIG_FILE) \
+ 	-T kwbimage -a $(CONFIG_TEXT_BASE) -e $(CONFIG_TEXT_BASE)
+-- 
+2.54.0 (Apple Git-157)
 
-Yours,
-Linus Walleij
