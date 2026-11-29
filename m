@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0F9606A323
-	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 06:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F5F606A31C
+	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 06:55:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=I/cfjrGh;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mdKxwkfN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rLy1F9x/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l/sEXnHy
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id F402580DA7;
-	Sun, 29 Nov 2026 06:54:56 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BF24880D50;
+	Sun, 29 Nov 2026 06:55:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dvp13m6pHSjy; Sun, 29 Nov 2026 06:54:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CA77A80D49
+ id f4jpnxEGAYzB; Sun, 29 Nov 2026 06:55:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0C8C180D7A
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795935295;
-	b=FbFxeAqHM3gznC0ggKYq7D2zReeORjpE9EEpB/ewUs3pQuEFz7n3Il9F0ur/72IGYuWa
-	 7wBi1YU+ivZHh/AsLsTds/6XHti7kzF+azDVBGbSeLwlaLoFxWMENdeI5PsecRJog2HEt
-	 Osb/ECO4TE27a61HC5ZSyQduus78kNcbZ2QJcXrFRgXqVniEImDtj09ztVpFTqbT2AIXG
-	 +w02vsQvpH9/+C1pOg6emme3sW6u+S1/amThWCIqJr3mxRDCXTlBhofIBHoWAj7ecMYaM
-	 YaN9UL0xmU0IsoaWLkA/S1d5QbhKSoTb9vkJ6IPR0WSd7vL9hZuA2nEyL7Q7uqMJ6jQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795935298;
+	b=sAO46UDHsWWVgOulNdnwiiQonYvlo27nUF5ZKxzgVFi/Uh4q7fuT2bDCLCysGZ3VF8pn
+	 hDV1ppkszkSZciVMJ7to8WStytCASaT0TpIV1R6wh+CIwn1+ykA0i+n0zsjQZTSIdIyEz
+	 QoYDljANgg7JFJUFDUuAuyUKyZXAqvjxQNshUwt+SkKiLofEwd6ULqP+47NyaNaW+nJmw
+	 GRp+8axDlXgWqd5FFbNDSIDYSkJCf3eXYllihh6oXX0eM3ch4CeF58NMVTJWFE7xLZhP+
+	 /N233A+3JW//DvfjcmpM7EX3VWJZ2wi0dsfbNzZ45vBCMP9RSyU4T6bhOBoEqgZOI1w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795935295;
+	c=relaxed/relaxed; t=1795935298;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,115 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=L/ghJAMbE/f4WIuB1TP2PMt6WQh/xj68xg1kWIdKwzM=;
-	b=sgF06UbCBYVqfM8SIj+KRpF4ZXzxnrYUCY92OkIMFbNNH5CwHO4NSMnmVrAUZ37UPQ/Q
-	 yG8QDaFeKD0nYyvb9ygWawgPX2B+ay64WsiWOypcMc1q9+1cw2JEYdeROlVgeCPRD9Nyt
-	 cMuscsE6kwg+OeeftDQzhrqgIs51yh+Vdyktja9r05/bEs6aXqa3JzQB2HBlGRoOUKpJH
-	 0rF6lChcC1nf5EHZCFZhGv4qVFauXsUEKt/680uxQAi2N6324C4+2Xyc/mAjPhemndKxK
-	 ttl+oxJgHqFJOe6JDQ/UwQhxOPM5Q7YRoNkrDGIFMtBLbcnpCx0k+NKA3Am13JWIJNg==
+	bh=7MMfGyGZxS9d3KVFtnwC7aMFruzK4+5Yh0P3SZMwCfs=;
+	b=hAxSwQFZQ2K5fp+/FvAxuVft8IbyAwZefzbiNAUALfcfKR5aYBP/AViSn7JmT++lX1iK
+	 GQVUGqN5qblgjzgPihf9UJH0oJ/pu88oTSurXF5Krx82JK6FR1/UaINYsSFDey4AvNElU
+	 99XC11l4ccKmWHeUc+6QvklKNkssvCU+nb+Ak9XlNCmTXmZhMlaaXkeNQzaBdJK6xDiD4
+	 WMmqQ4dLXi5dodL7ljIAO0AfzeNTIBW6RlyLwqILeI90rkzLetKdlTzDA4dJG1mU97HAe
+	 jIhKNF/sCfWQKdSvwnNqxl4WTi/8JIH4Q7HMwCLJR642HbSHbsRuyQULcboeV0s+3sA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795935295;
-	bh=L/ghJAMbE/f4WIuB1TP2PMt6WQh/xj68xg1kWIdKwzM=;
+	d=lists.u-boot-project.org; s=default; t=1795935298;
+	bh=7MMfGyGZxS9d3KVFtnwC7aMFruzK4+5Yh0P3SZMwCfs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=I/cfjrGhgBOW5FXKlcMCHXy6ovG2BI6OcNMjUJO1M1tBYZkIf8Y5mFtaj25Rn/8Ar
-	 YRatNB2Q3fr89DI8iJ+bt330IGTr+VNAG9eHsqwpDwCSc9QTWswdoUdRbAjjsDoOC6
-	 Yo8rquaTdUxvI8BV3SmH7P188JrZV4vIt6H1b2Qi81Ktod2QbKVmt/tY1LlGmHaFIi
-	 jEIL0gO1LiZiSvu8KOkeOFAMjg6HlyC5BEN8IJTItgL3plrBwdzqIZ2+Hi8zo3L8OY
-	 n2Y5F1bY3vRhQYQItczY9eT7oPFOD3CtHOd10URM8u4isIwZQAySq3UU2SGo+qPPiZ
-	 Tz1l4NGBrP3wQ==
+	b=rLy1F9x/D7KjmtFCEMBzVX5QOIBtfHE9BYPLl/1spjudLSAhwftXHV18aZ4voj32S
+	 wKvQ4rFgqfSG+WA1b5zSGm85zOE0tr8mqdEDWM8OOd1p9qMIW1bTLGvntLgjmPxc38
+	 IGJsKk8+iv8KzX421rJQtR5MaTY8uh8A2Kj/u+8NHTwZifJ00zmLLAdzsbS9pRXIaG
+	 CngQ4QlSnvgvEgjJhO0QDmfIBf3izgXtAByRRet9zDB8LrXK6jeEnLAm4HxYmfuJRo
+	 KQIyrmfKHxl3j+XbKgVfoBy2AeUKI5nGZ27KHHJwQV1cJH6sICmt8x394If6xle8p3
+	 MpxWL6/+2Isng==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CA77A80D49;
-	Sun, 29 Nov 2026 06:54:54 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id E66929C7
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:48 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0C8C180D7A;
+	Sun, 29 Nov 2026 06:54:58 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 45B9949D
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E419540513
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:48 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2BDB060612
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8-b9IyQ3TJhK for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 06:54:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 28487405F3
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32b"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n28Ez6CSG9LY for <u-boot@lists.u-boot-project.org>;
+ Sun, 29 Nov 2026 06:54:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2207C6061D
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32b; helo=mail-ot1-x32b.google.com;
+ client-ip=2607:f8b0:4864:20::32f; helo=mail-ot1-x32f.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=mdKxwkfN
-Received: from mail-ot1-x32b.google.com (mail-ot1-x32b.google.com
- [IPv6:2607:f8b0:4864:20::32b])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 28487405F3
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:46 +0000 (UTC)
-Received: by mail-ot1-x32b.google.com with SMTP id
- 46e09a7af769-8631e07b756so5297534a34.3
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:54:46 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=l/sEXnHy
+Received: from mail-ot1-x32f.google.com (mail-ot1-x32f.google.com
+ [IPv6:2607:f8b0:4864:20::32f])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2207C6061D
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:48 +0000 (UTC)
+Received: by mail-ot1-x32f.google.com with SMTP id
+ 46e09a7af769-843b6f8e2c7so8834623a34.1
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:54:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795935286; x=1796540086;
+ d=gmail.com; s=20260707; t=1795935287; x=1796540087;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=L/ghJAMbE/f4WIuB1TP2PMt6WQh/xj68xg1kWIdKwzM=;
- b=mdKxwkfNtrtU4/jXz1kXbOpWmEWa3Sdf1mp2qGgpAhvme1g3vhLk1tZffReqqJpIEW
- ND6qIa8BvHoVDfdXx35swMoGWNgQKOmMyA4yFGjhHc6X8LJOCMydNY821HfeZoEpjwCh
- Ok+Ciqz1pC0AMq0vlqOwhqRv+3fURld+HwWyGKUIQNDtEIsqI+l978wg6JG/bVINrfQK
- GYVJuF8pBBJJUgQqY97M0Z6NI5zlluIxsVwcPHB/y/Z7w516MoHDdfysY2tRYCdvVIL3
- gFiEOe1aoTFFMkBmrN6hhDdR81vlXF9eKfxpiSixjJF1VOqAgDJgT6FMwwsV4cgsJMPn
- 3a1A==
+ bh=7MMfGyGZxS9d3KVFtnwC7aMFruzK4+5Yh0P3SZMwCfs=;
+ b=l/sEXnHyyV6CRVHYZhtLtWOZukbZ70SZaVlD0mM9bIzV3jCr5YooDluzIFKOjeoP6g
+ QWlOQkvdR4rl20YXxGCX/Q/c3pgZ7gAecM1tnaHPh04JeKQfCcke5/hzDXYFWplObBIW
+ kkPAbdqsAtkxCNxjL9d1tmroNLB4xFfgiPVfbveKTR7S2/6I55rjXlF9Yybr9vmOJF7p
+ u38sprmGT40Q9nrCcoFPE012vhdMFqrxlXLYx/vH6FE40AFgWaLXc8eBOsylsJBCQg/g
+ XVjjNz2JoYCN3iXwr+yZwPMVKt6oYLoKH3o4y+TyrXhGnWso0dxm6ijSgXMUW4RQQoes
+ CfpA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795935286; x=1796540086;
+ d=1e100.net; s=20260707; t=1795935287; x=1796540087;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=L/ghJAMbE/f4WIuB1TP2PMt6WQh/xj68xg1kWIdKwzM=;
- b=m0AxDwugJuE5E4/WpUmhYsbtx0o8OZriovpoHCl4fkPNHcvsiMxJnT5BO1m255g3Ju
- Z3xCePON0D3s5yfsKeafyCQQf41eMXrHqEB1zc1+gbo4B6TsAmLu/NxWDqnBZjSVpzUe
- E9iqGmSvITH9CekP4EGu+CzWt8wc5EJDyg14Y6RcNhnfLt0Mfi/OE+gXdRyfpacvUzig
- j5NxrSiJ4rzZIQ+JctD5VQjjmkmR1CrYPjBoAgDM2UOOzz6isu+UG1Gn0IdiAMYrhipU
- jy53ddhfIhV16GR6LhSTWJGrbIiGBoFJn+3t0m6QPEEBBVgsTCKheXuuQd5zKQu3UzZa
- bbow==
-X-Gm-Message-State: APuU4Z9LKOZ/vh0SNifGVMDR0JbXDoH8frtoPulRdaII/MXWy9hKsem2
- vibLQmyQcxXhhhcamVm/F14vH1Au2ll+ACXQILxIGYuxbnr9+a/s2exe/AuJTd7s
-X-Gm-Gg: AZFdTZeLGWRz/Rdjod44z+rBNKu+7wgJML+9UvdHWrASRZxsY7R50MxwyrL5HKC1rWx
- qbXXqsVpTT6tRIqlCRK2TjrGppBLI92lSYHAc4w5cCrYHa2CE+ciFPzhH6//AGotE28X+mxTntq
- vtOHX/4kHXisaVTyxGz6SoBj8YZvCxmCzAfO1kfANuWtcVe5opwojpyMHR8neFw21DuNLI6MlNh
- mO6TZ6Jb53+ibMABEQogcJmJTCgaYsVCznFfleEP4faE4UAuCq1XuJwoMwePNhiSyTd/knbOGJJ
- FeKr9eqZImPGyVUh0OVJ3y0JsCg1q3TxxgMT2Z0BEGisGXco/YEflJQ31ceOPhWM4hjsMAsLWkn
- GHsrczMovtFMtJJ3eVFTc4ijZnL6lzECnLYx0bYN3ykyxvCTFxWai7DBbti3eEeCpPKuBt9t1oz
- jnyXXzTTqGcO/Nub7GU4tsfZXW/ul44kgPnWg6H12bJ+uNEDWEGUiavkn0TV8ScqNYQ9FQohAUC
- 0fGH/NSh6zwLo7Jv2PhASiihe3sJ7UjanEVDgqtnXW4KCGXqA49MUwH7Y0uEMWQfR2j6+c7e1HE
- 1lcA18hoZbcRUhiJET8ZjsGZ5brLCc20EKO4P1YTCJ9zn6at6U6h5w/eC4aEt5GNITTAbEA37YX
- JIf7V7OCLqcc0PM3+McV+CuBAwcHgt2SFCQbR0Xv3B4QsNfIEXBwezV2Jw70M89ERf+OCRUWwHn
- YY3xpv1kmiWWCgB/VV6tUFiOFIptaDuF9ADd49NFDZz28F3tDliAU1+659x47Y0S8QltsvQzjWG
- nL+
-X-Received: by 2002:a05:6808:4f28:b0:4e9:69e9:59c3 with SMTP id
- 5614622812f47-57a0ccd1849mr30239583b6e.67.1795935285993; 
- Sat, 28 Nov 2026 22:54:45 -0800 (PST)
+ bh=7MMfGyGZxS9d3KVFtnwC7aMFruzK4+5Yh0P3SZMwCfs=;
+ b=Oh3liYk65yeDIc61qrCT7lDk/V1Yay48h0Q1Fz9lPMzvWXpoyv5EZnceRgyGAUgrD2
+ CFTFIwgtF+Ivk+3yhG5fGtJsmq4OM2lnTBNT7eas/90hW9FOto5Ubvoxsc4KZ045+dnu
+ IVove3X4Z7B3yaDYnISMeKfNoD4aNtq6OWn/tX/nmLqbgQHM9aofN6vP5b92hYe/eqyS
+ MP73dq2eaPYcQNCEzwIXTlpV04DvhGLxPWOSZe/g8m3dkMB9JOMNzEg8bi36jWDZIPq+
+ yh2FRPaUDGJbp+YrvP2eX+pr1cOjYUy54KAlfBcJh3Hby9gooUe4SGBWEfW8zC3f3p6P
+ WQmw==
+X-Gm-Message-State: APuU4Z8lveUbwzaisI/J3uxYmtEnafnyNo69IDIqHIkVUWHLRpddRMtz
+ Wbm/77VaU/d7ZmywAT9xCttUljnvryCdZwHaHKeP287MOnmceUiaNc17
+X-Gm-Gg: AZFdTZdW5r0gnqwG+lQDeTMMUF2k/HMTVl0ZABq5wMbIqwzSCxhliyCKc8ts5r9Mf8j
+ pIRN8jtLmS8+i6u5Wn3SW8Dzx+zIlw2U0oQsG4nB0nuoyx9tLjOAjHWywgM81gzx/4qm4iHI0Os
+ D4IYvfFPAnAuat4TkxqEc2HVUdOgdZLPCShN0JIIg7Xo1vzbEWq5UOXrM9IBLhzgGw4D+uGzPdi
+ DQqDH2OPLJ+NYUxzD/FtRy62lnsY3Z4wHf1Mb4+2nGfeFpntXLZ++MJCcc3zZNwHCugdfPfSq7f
+ W+4mX+LyVcL0ES43gb2C3HYfSAG4k/f7qzkgcb88cj5G7xkGf+sG7g3w6PxuJMVE9HjoY/TGgac
+ zRts/eqZhKYfINBAjR9JmCbeP2t/S0TfF8biBFkAKUGfiVXu56UziayOT0uXKaUGvBn69S4vOui
+ ECPIhvMqIXMvLAt8UITbCW/UpnXguinpul7oBLRCCtXfvaZ2P9F3cFKBvLzr3QgOTdqBpz3jznA
+ KgEa4G80Ruu+yYFKaii9a/PJj8YlYQK2mP9n0vvkPXEQ3tAF2OMPyWWLbvnwVD62dhaR9kKLJJe
+ nte8u1tC+R8N4NiNfcnp9hxAVlcYQAnv/e+JyFWRHU9XKyGwGxqdjGSc+J2/Badexrisj97GIKg
+ kMfy/Z8tnwbiuRQOypgD+KSUMUhXxGyn6DAxZ2qlnhmYBNEBW5fYwi3I+TlkrFLD+GJ9qqeqWvG
+ HlGmUE006L9oR79NgiY0OYhOQCYFLhQAlUp6ZDpCTG4I76wgH8xJ0Tx5o=
+X-Received: by 2002:a05:6808:4f29:b0:503:8f9d:f11b with SMTP id
+ 5614622812f47-57a0b449e3fmr34034112b6e.43.1795935287546; 
+ Sat, 28 Nov 2026 22:54:47 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57a3485a164sm21001063b6e.10.2026.11.28.22.54.44
+ 5614622812f47-57a3485a164sm21001063b6e.10.2026.11.28.22.54.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 22:54:45 -0800 (PST)
+ Sat, 28 Nov 2026 22:54:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 28 Nov 2026 23:54:34 -0700
-Subject: [PATCH v2 03/11] net: fastboot: preserve UDP reply cache across Query
+Date: Sat, 28 Nov 2026 23:54:35 -0700
+Subject: [PATCH v2 04/11] fastboot: reject boot and flash after an
+ interrupted download
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261128-submit-lwip-fastboot-v1-v2-3-2cac7858b38f@gmail.com>
+Message-Id: <20261128-submit-lwip-fastboot-v1-v2-4-2cac7858b38f@gmail.com>
 References: <20261128-submit-lwip-fastboot-v1-v2-0-2cac7858b38f@gmail.com>
 In-Reply-To: <20261128-submit-lwip-fastboot-v1-v2-0-2cac7858b38f@gmail.com>
 To: Jerome Forissier <jerome.forissier@arm.com>, 
@@ -179,70 +179,283 @@ X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A Query can resynchronize the host with the next expected sequence
-number. If its reply replaces the saved Fastboot response, retransmitting
-the preceding request receives the Query packet instead of the cached
-response.
+Starting a replacement download overwrites the previous image in place.
+If the peer disconnects before finishing, a later boot or flash can
+otherwise use the old image length with the partially replaced contents.
 
-Build the Query reply separately and keep the last sequenced response
-available for retransmission.
+Invalidate the image when accepting a download and mark it usable only
+on completion. A board's fastboot_bootcmd can boot without a download,
+but must not be handed a partially overwritten buffer, even if the
+transport is reopened.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- net/fastboot-udp-common.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/fastboot/fb_command.c | 72 ++++++++++++++++++++++++++++---------------
+ drivers/fastboot/fb_common.c  |  1 +
+ include/fastboot.h            |  5 +++
+ test/dm/fastboot.c            | 68 ++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 121 insertions(+), 25 deletions(-)
 
-diff --git a/net/fastboot-udp-common.c b/net/fastboot-udp-common.c
-index ce26ece494c..a45551700de 100644
---- a/net/fastboot-udp-common.c
-+++ b/net/fastboot-udp-common.c
-@@ -30,6 +30,8 @@ static unsigned short sequence_number = 1;
- static const unsigned short packet_size = PACKET_SIZE;
- static const unsigned short udp_version = 1;
+diff --git a/drivers/fastboot/fb_command.c b/drivers/fastboot/fb_command.c
+index 63b0f5705fe..7905ba9eb9b 100644
+--- a/drivers/fastboot/fb_command.c
++++ b/drivers/fastboot/fb_command.c
+@@ -28,9 +28,11 @@
+ #define FASTBOOT_DOT_LINE_WIDTH_DEFAULT	74
  
-+static uchar tx_packet[PACKET_SIZE];
-+
- /* Keep track of last packet for resubmission */
- static uchar last_packet[PACKET_SIZE];
- static unsigned int last_packet_len;
-@@ -51,7 +53,7 @@ static void fastboot_udp_send_response(const char *response)
- 		.seq = htons(sequence_number)
- 	};
- 	++sequence_number;
--	packet = last_packet;
-+	packet = tx_packet;
- 	packet_base = packet;
+ /**
+- * image_size - final fastboot image size
++ * image_size - size of the completed download, or zero if there is none
+  */
+ static u32 image_size;
++/* Discarding a transfer does not undo writes to the download buffer. */
++static bool download_incomplete;
  
- 	/* Write headers */
-@@ -64,6 +66,7 @@ static void fastboot_udp_send_response(const char *response)
- 	len = packet - packet_base;
- 
- 	last_packet_len = len;
-+	memcpy(last_packet, packet_base, len);
- 	fastboot_udp_output(packet_base, len);
+ /**
+  * fastboot_bytes_received - number of bytes received in the current download
+@@ -294,6 +296,15 @@ static void okay(char *cmd_parameter, char *response)
+ 	fastboot_okay(NULL, response);
  }
  
-@@ -118,7 +121,7 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
- 	 * We will always be sending some sort of packet, so
- 	 * cobble together the packet headers now.
- 	 */
--	packet = last_packet;
-+	packet = tx_packet;
- 	packet_base = packet;
++static bool require_download(char *response)
++{
++	if (image_size)
++		return true;
++
++	fastboot_fail("No image downloaded", response);
++	return false;
++}
++
+ /**
+  * boot_image() - accept "boot"; the downloaded image is started afterwards
+  *
+@@ -303,6 +314,9 @@ static void __maybe_unused boot_image(char *cmd_parameter, char *response)
+ {
+ 	if (flashing_refuse_if_locked(response))
+ 		return;
++	if ((download_incomplete || !env_get("fastboot_bootcmd")) &&
++	    !require_download(response))
++		return;
  
- 	/* Resend last packet */
-@@ -204,7 +207,10 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
+ 	fastboot_okay(NULL, response);
+ }
+@@ -318,6 +332,13 @@ static void getvar(char *cmd_parameter, char *response)
+ 	fastboot_getvar(cmd_parameter, response);
+ }
  
- 	len = packet - packet_base;
++void fastboot_data_reset(void)
++{
++	image_size = 0;
++	fastboot_bytes_expected = 0;
++	fastboot_bytes_received = 0;
++}
++
+ /**
+  * fastboot_download() - Start a download transfer from the client
+  *
+@@ -326,31 +347,32 @@ static void getvar(char *cmd_parameter, char *response)
+  */
+ static void download(char *cmd_parameter, char *response)
+ {
+-	char *tmp;
++	char *end;
++	ulong size;
  
--	last_packet_len = len;
-+	if (header.id != FASTBOOT_QUERY) {
-+		last_packet_len = len;
-+		memcpy(last_packet, packet_base, len);
+ 	if (!cmd_parameter) {
+ 		fastboot_fail("Expected command parameter", response);
+ 		return;
+ 	}
+-	fastboot_bytes_received = 0;
+-	fastboot_bytes_expected = hextoul(cmd_parameter, &tmp);
+-	if (fastboot_bytes_expected == 0) {
++	size = hextoul(cmd_parameter, &end);
++	if (*end || end - cmd_parameter > 8) {
++		fastboot_fail("Invalid download size", response);
++		return;
 +	}
- 	fastboot_udp_output(packet_base, len);
++	if (!size) {
+ 		fastboot_fail("Expected nonzero image size", response);
+ 		return;
+ 	}
+-	/*
+-	 * Nothing to download yet. Response is of the form:
+-	 * [DATA|FAIL]$cmd_parameter
+-	 *
+-	 * where cmd_parameter is an 8 digit hexadecimal number
+-	 */
+-	if (fastboot_bytes_expected > fastboot_buf_size) {
++	if (size > fastboot_buf_size) {
+ 		fastboot_fail(cmd_parameter, response);
+-	} else {
+-		printf("Starting download of %d bytes\n",
+-		       fastboot_bytes_expected);
+-		fastboot_response("DATA", response, "%s", cmd_parameter);
++		return;
+ 	}
++
++	fastboot_data_reset();
++	download_incomplete = true;
++	fastboot_bytes_expected = size;
++	printf("Starting download of %u bytes\n", fastboot_bytes_expected);
++	fastboot_response("DATA", response, "%08x", fastboot_bytes_expected);
+ }
  
- 	fastboot_handle_boot(cmd, strncmp("OKAY", response, 4) == 0);
+ /**
+@@ -393,9 +415,6 @@ static int fastboot_dot_line_width(void)
+  * Copies image data from fastboot_data to fastboot_buf_addr. Writes to
+  * response. fastboot_bytes_received is updated to indicate the number
+  * of bytes that have been transferred.
+- *
+- * On completion sets image_size and ${filesize} to the total size of the
+- * downloaded image.
+  */
+ void fastboot_data_download(const void *fastboot_data,
+ 			    unsigned int fastboot_data_len,
+@@ -404,9 +423,7 @@ void fastboot_data_download(const void *fastboot_data,
+ #define BYTES_PER_DOT	0x20000
+ 	u32 pre_dot_num, now_dot_num;
+ 
+-	if (fastboot_data_len == 0 ||
+-	    (fastboot_bytes_received + fastboot_data_len) >
+-	    fastboot_bytes_expected) {
++	if (!fastboot_data_len || fastboot_data_len > fastboot_data_remaining()) {
+ 		fastboot_fail("Received invalid data length",
+ 			      response);
+ 		return;
+@@ -436,10 +453,15 @@ void fastboot_data_download(const void *fastboot_data,
+  */
+ void fastboot_data_complete(char *response)
+ {
+-	/* Download complete. Respond with "OKAY" */
++	if (!fastboot_bytes_expected || fastboot_data_remaining()) {
++		fastboot_fail("Incomplete download", response);
++		return;
++	}
++
+ 	fastboot_okay(NULL, response);
+-	printf("\ndownloading of %d bytes finished\n", fastboot_bytes_received);
++	printf("\ndownloading of %u bytes finished\n", fastboot_bytes_received);
+ 	image_size = fastboot_bytes_received;
++	download_incomplete = false;
+ #if CONFIG_IS_ENABLED(ENV_SUPPORT)
+ 	env_set_hex("filesize", image_size);
+ #endif
+@@ -458,7 +480,7 @@ void fastboot_data_complete(char *response)
+  */
+ static void __maybe_unused flash(char *cmd_parameter, char *response)
+ {
+-	if (flashing_refuse_if_locked(response))
++	if (flashing_refuse_if_locked(response) || !require_download(response))
+ 		return;
+ 
+ 	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK))
+diff --git a/drivers/fastboot/fb_common.c b/drivers/fastboot/fb_common.c
+index 9184bc6346d..52a6aed76b9 100644
+--- a/drivers/fastboot/fb_common.c
++++ b/drivers/fastboot/fb_common.c
+@@ -260,6 +260,7 @@ void fastboot_init(void *buf_addr, u32 buf_size)
+ 	fastboot_buf_addr = buf_addr ? buf_addr :
+ 				       (void *)CONFIG_FASTBOOT_BUF_ADDR;
+ 	fastboot_buf_size = buf_size ? buf_size : CONFIG_FASTBOOT_BUF_SIZE;
++	fastboot_data_reset();
+ 	fastboot_set_progress_callback(NULL);
+ 
+ }
+diff --git a/include/fastboot.h b/include/fastboot.h
+index f3aa6fcc229..ab1dd785bf3 100644
+--- a/include/fastboot.h
++++ b/include/fastboot.h
+@@ -180,6 +180,11 @@ void fastboot_handle_boot(int command, bool success);
+  */
+ int fastboot_handle_command(char *cmd_string, char *response);
+ 
++/**
++ * fastboot_data_reset() - Discard any staged image and reset download progress
++ */
++void fastboot_data_reset(void);
++
+ /**
+  * fastboot_data_remaining() - return bytes remaining in current transfer
+  *
+diff --git a/test/dm/fastboot.c b/test/dm/fastboot.c
+index 5b51b6bf9dd..d3af02970a3 100644
+--- a/test/dm/fastboot.c
++++ b/test/dm/fastboot.c
+@@ -16,6 +16,74 @@
+ 
+ #define FB_ALIAS_PREFIX "fastboot_partition_alias_"
+ 
++static int check_command(struct unit_test_state *uts, const char *cmd,
++			 const char *expected)
++{
++	char command[FASTBOOT_COMMAND_LEN], response[FASTBOOT_RESPONSE_LEN];
++
++	strlcpy(command, cmd, sizeof(command));
++	fastboot_handle_command(command, response);
++	ut_asserteq_str(expected, response);
++
++	return 0;
++}
++
++static int dm_test_fastboot_download_image(struct unit_test_state *uts)
++{
++	char response[FASTBOOT_RESPONSE_LEN];
++	u8 buf[4];
++
++	fastboot_init(buf, sizeof(buf));
++	ut_assertok(check_command(uts, "boot", "FAILNo image downloaded"));
++	ut_assertok(check_command(uts, "download:00000004", "DATA00000004"));
++	fastboot_data_download("1234", 4, response);
++	ut_asserteq_str("", response);
++	fastboot_data_complete(response);
++	ut_asserteq_str("OKAY", response);
++
++	/* A refused replacement leaves the completed image usable. */
++	ut_assertok(check_command(uts, "download:00000005", "FAIL00000005"));
++	ut_assertok(check_command(uts, "boot", "OKAY"));
++	ut_asserteq_mem("1234", buf, sizeof(buf));
++
++	/* A board boot command need not use the download buffer. */
++	fastboot_init(buf, sizeof(buf));
++	ut_assertok(env_set("fastboot_bootcmd", "setenv fastboot_boot_test ran"));
++	ut_assertok(check_command(uts, "boot", "OKAY"));
++	fastboot_handle_boot(FASTBOOT_COMMAND_BOOT, true);
++	ut_asserteq_str("ran", env_get("fastboot_boot_test"));
++	ut_assertok(env_set("fastboot_boot_test", NULL));
++	ut_assertok(check_command(uts, "flash:unused", "FAILNo image downloaded"));
++
++	ut_assertok(check_command(uts, "download:00000004", "DATA00000004"));
++	fastboot_data_download("ab", 2, response);
++	ut_asserteq_str("", response);
++	fastboot_data_complete(response);
++	ut_asserteq_str("FAILIncomplete download", response);
++	ut_assertok(check_command(uts, "flash:unused", "FAILNo image downloaded"));
++	ut_assertok(check_command(uts, "boot", "FAILNo image downloaded"));
++
++	/* Reopening the transport does not restore the overwritten bytes. */
++	fastboot_init(buf, sizeof(buf));
++	ut_assertok(check_command(uts, "boot", "FAILNo image downloaded"));
++	ut_assertok(check_command(uts, "download:00000004", "DATA00000004"));
++	fastboot_data_download("ab", 2, response);
++	fastboot_data_download("cd", 2, response);
++	ut_asserteq_str("", response);
++	fastboot_data_complete(response);
++	ut_asserteq_str("OKAY", response);
++	ut_assertok(check_command(uts, "boot", "OKAY"));
++	ut_asserteq_mem("abcd", buf, sizeof(buf));
++
++	ut_assertok(env_set("fastboot_bootcmd", NULL));
++	fastboot_init(NULL, 0);
++	ut_assertok(check_command(uts, "boot", "FAILNo image downloaded"));
++
++	return 0;
++}
++
++DM_TEST(dm_test_fastboot_download_image, UTF_SCAN_FDT);
++
+ static int dm_test_fastboot_mmc_part(struct unit_test_state *uts)
+ {
+ 	char response[FASTBOOT_RESPONSE_LEN] = {0};
 
 -- 
 2.53.0
