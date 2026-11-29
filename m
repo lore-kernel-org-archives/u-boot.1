@@ -2,127 +2,145 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BA74606A323
-	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 13:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 394AD606A31C
+	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 15:58:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OhWzQgnF;
-	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=XjHfiX37
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mEKaQrNB;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7HqEPhT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D887280C3D;
-	Sun, 29 Nov 2026 13:16:26 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EF93580981;
+	Sun, 29 Nov 2026 15:58:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Z6cl3bU1npcf; Sun, 29 Nov 2026 13:16:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7A5B380C3F
+ id QqTGuYSqqJJH; Sun, 29 Nov 2026 15:58:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 513B180986
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795958185;
-	b=ipnyqM721thFOCyJNYcIJnynFDteB8Z6GFcQxJSSAbL9HOP2Ppqy/J4Ff5T3Y2yqpBFc
-	 MhBMgL0SMEnw7IEcO1NbJjrYSBF+p9Is1OAudnFE3qQcNXSqQZPj/kLZYEfECjvcykjXn
-	 3Z3cXEzFjw08ZW0snohLzHy/bXEocjZgMWgZxWJ2JGjA/hjxF1lFQfgA9j9ynQH8Sk5XW
-	 IrI7lA/6LSIgcuGOTH7QtG8Ah/ZoFYYT5RADJc48Uc9+KSnJTweiukaK+SWaJX0/y7Prl
-	 w90bN1C2kR02U7p5HJhqBrVL9+4VG8qcf9s9WVjlC3nXYwfe53FRA2xWQnRQzgPpQ3A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795967917;
+	b=bcsJuHA6LaBlMt0F471VDRei7w7veVes5cmD2ChGDigVFZNyu1dFEnJ0knDiEEwP+Ivx
+	 ehau017lM1hjpZOVgI69snuykP7nqC97S78H9oTF+F+8bG1+WfRvkqN0O44HI2GGH8G1l
+	 Tm3JBhWnkVHZMCcIwSb3JPHKobi9TxoYu1DDWGqfEkKWUHE1fMso62Vf6QUQmk2HoKmCy
+	 JBn21vPz36MQwnYPZF3C+QeV0+V6tWLcjq76dIoQinml8lA7cy9JhW842CusHuoUQWORZ
+	 y1WwH8YWPxTtkQmuc09YwXyKYkbykA2Nb+64OoMWav2mchaYaWsqTMwYyf76K+Y5eLA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795958185;
+	c=relaxed/relaxed; t=1795967917;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Rspamd-Queue-Id:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=eFCstWf9mmNAQVvqQv0BpuyWGXdohEF8qqCb2/GMczU=;
-	b=cKW6SMDvaxQ9WjfSqT2W+OuUCS5FaJV9onHxTBMfi/7ws5cQkkQ/4ccvy/RC7cXmp6Wu
-	 42n0FBLEcauDodwJxm8+FW9iVx1iWwrsNWAMioccnhAwRckoj1RX3J7kslGdNtFFSPoWO
-	 8sWMb6q5vBR1zslCqkfb/tpM2OyxqCXj4VnPpKAFi6yxK4RoKTWQ6kvtduTxS1J8A36WR
-	 d8n0+/xUY6UxuInKRpFXNVJ0Wn/LZrg9IoYkuLtRH2CKI0LDkasuxKHZ+svatK7Y2P6vw
-	 LkaLUB3+M1u49hyv6DQMwuVn0d7CbcqjHGj9rsvXNDd0zvXgqZG99sCtuO0xNP/l9dQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=YuF7LsFibKPyq0msJNAmahQMwaWre5olQ4AUJXdBsd0=;
+	b=Jf5JvFWTenmTKBLOP0wNx2G3AVtZ92DS9GTRuJ4SB+PPUEjQWrJ2cdKKDsbquYk6qFVr
+	 X0I6EptT2GI7037nCTCcv3OVJVBIXL65H56ot0B3algEx67Ka2+Dp5KGgR9mWevn08buL
+	 6DuCDgCZYiGOPxUFjmw+2rV5F0q5nOig4SYvw3G8rGw6T+wMt2zAD104yHkY2CUm4WTBG
+	 bgMV93W9+WpOJLU6Wv2nEoTK1hkpKNZQs4VTPEMPBFtkGV22Sl8dGN7TOZKM5EkWXPbPz
+	 wGB3SHHLAiN1vT+wO/9seP9XoJG1r6F0A/0Ef6GdM+AAJ1oKa8WZGrqezXGSqvse97w==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=N7HqEPhT;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795958185;
-	bh=eFCstWf9mmNAQVvqQv0BpuyWGXdohEF8qqCb2/GMczU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1795967917;
+	bh=YuF7LsFibKPyq0msJNAmahQMwaWre5olQ4AUJXdBsd0=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OhWzQgnFxoFN5o04eXy6hadoPDg0Q+cd+GEJJHChL7GEFzOeBE45/FpwGTHYKkRda
-	 eW2QVOTfpUTfM2XbJDI1+7/dA7XEAS5SgYr1vUfjxI2l14cRkDkpz0KTygFLNpLanr
-	 oaOx2FCtwdNgWwzWGX+wSXlonIoYFIkV7a7zDWIxBZ/3b1ACQhPt4Xs1qTu5RfdSIr
-	 Ny2F+dBG7/c1gppZJEgvC6bIii6EsXGJEnl4buFn6RiznQIlLjchynM58AJ7SAV5yZ
-	 QlSUs2co9nAgpWn2O2zQbBxEoKpPLhtOUlMmHDm5DWVY+hv7kPoF70ObwRUuBT1u5q
-	 m1r7frvf1qh6g==
+	b=mEKaQrNB48eHgMqDTVKipkVWAZV6qLPvVBBP+BNAvUUCrq/IaqDXcZnz808z82Uvc
+	 +3vh4e+EHhpsWwotG3pQUA3DHJJMiZeSHZw4zDBcjawZwQJXN98W0bP/78wF1PEixJ
+	 cANofr7aLOecg87uTRw3Du18L6reA12BXRnY1v+qOPeqcN36e0R4uuWVx+IJza01GQ
+	 zgmh+V0hrPwh3Qx+aX0PI+MdGQLIxfKKooEYLE6BSApGfqsi09yiFPPFIQ6AFUQdFD
+	 IBtgGL2PP1qC1h4WeeS7r+9JNAu4HpbFRI9JWiLdJeu0RfUlR1J4XpkZVBG8v1OpcQ
+	 pqgUuWSYv41Jw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7A5B380C3F;
-	Sun, 29 Nov 2026 13:16:25 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id CD3972BD
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 13:16:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 513B180986;
+	Sun, 29 Nov 2026 15:58:37 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 31DB13D9
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 15:58:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B34B2400A7
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 13:16:24 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2300F80986
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 15:58:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Rv1ENAWTfdCq for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 13:16:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 191C740068
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2001:67c:2050:0:465::103"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id S-PlmKMtNgS4 for <u-boot@lists.u-boot-project.org>;
+ Sun, 29 Nov 2026 15:58:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AFB8180981
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::62a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:67c:2050:0:465::103; helo=mout-p-103.mailbox.org;
- envelope-from=foss@timmermann.space; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=timmermann.space
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=timmermann.space header.i=@timmermann.space
- header.a=rsa-sha256 header.s=MBO0001 header.b=XjHfiX37
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org
- [IPv6:2001:67c:2050:0:465::103])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 191C740068
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 13:16:23 +0000 (UTC)
-Received: from smtp202.mailbox.org (smtp202.mailbox.org
- [IPv6:2001:67c:2050:b231:465::202])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
- SHA256) (No client certificate requested)
- by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jcnV2670zzKmCt;
- Sun, 29 Nov 2026 14:06:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
- s=MBO0001; t=1795957594;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:content-type:content-type:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=eFCstWf9mmNAQVvqQv0BpuyWGXdohEF8qqCb2/GMczU=;
- b=XjHfiX37TRBoqjgPQDwaRlx4nw7tbpzxuEbCP0UHwwCok+fNTuw0EVcC49rwOcuxqG3NN0
- W/WrJih/Y8LBc3uKprias/sG6Rww8PEpbR/9X+i7UpPJNvs174cUi90CbSju6m/UNNxs6k
- yEIpNC7zdZkNYemuDM90uD99UMdC5UC9JUgnfpHPTjlIBc9MhOzKsoa6BBLx+ws1DYRTsa
- 0GnbF6oSMG+9YxvM/t++GLH9tJvdAA1np+tQ8+FvYtMBXg9jsxoxiuspokK7yEL0O4kjhC
- vSYjXW1MD5++sohy4vs/5QSvg+dMSIoS3aoykOSa7h58l/a2kHFG1yXkJeayMg==
-Authentication-Results: outgoing_mbo_mout; dkim=none;
- spf=pass (outgoing_mbo_mout: domain of foss@timmermann.space designates
- 2001:67c:2050:b231:465::202 as permitted sender)
- smtp.mailfrom=foss@timmermann.space
-From: Lukas Timmermann <foss@timmermann.space>
-Date: Sun, 29 Nov 2026 14:06:28 +0100
-Subject: [PATCH 1/2] clk: exynos: Add support for PLL35XX and PLL36XX
+ client-ip=2a00:1450:4864:20::62a; helo=mail-ej1-x62a.google.com;
+ envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=N7HqEPhT
+Received: from mail-ej1-x62a.google.com (mail-ej1-x62a.google.com
+ [IPv6:2a00:1450:4864:20::62a])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AFB8180981
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 15:58:33 +0000 (UTC)
+Received: by mail-ej1-x62a.google.com with SMTP id
+ a640c23a62f3a-c5127c7abd5so1465373866b.3
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 07:58:33 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1795967911; x=1796572711;
+ darn=lists.u-boot-project.org; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=YuF7LsFibKPyq0msJNAmahQMwaWre5olQ4AUJXdBsd0=;
+ b=N7HqEPhTY7AJtmCiVes/cfTZ0MJ+I52XMhxQ2PxLRemMivqWhS2BE0rY6SaW5I3csx
+ xvRxkGsFXzRA/zgeayLWncbVMajvQyyw0KZZMqct6n0wssCS1t8DpdQHOqGGmzMLAD/W
+ EYGHywOP+HNiRKcL3aojxcldgKJmRBPiPdivv+MaGlodBsPaez3aqEyobvsavAM9uNi0
+ jWYo1HRtMOrcRKDNmGmUSGpOPDsNqzfqBC4FLt2E5I1Uapmh3f33uqNHoWNEEbra+V4e
+ PAZgq4Rvbp+ntCS13AXo8phiuwrxVmdvNrP1A9U25FBsIeka0gMJ+ZCrYp/+u5BMq3Qk
+ JOTg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1795967911; x=1796572711;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=YuF7LsFibKPyq0msJNAmahQMwaWre5olQ4AUJXdBsd0=;
+ b=WJpZBHbZthU5BG8UQ1GQOSxD4babXg3NY0yKN7AH+aYgP46P53o6ZsUg/1ccSe62UE
+ o5JSRCfZLrY3VHA25OzUNqEi3UfjXI1gHAToPFLbvpD0eNJZuBPz2q2Cog2hc2TMx0Kp
+ tmj33XJYamq2Yfn7CX7xsSyJKDuKwJpVIyvE1tgSayDtgoda+NKKkYJ3vtU0JW/W438E
+ l+7yFSmLPJW5Urptnn/MdGS+tVktjdnvitf2FxedU/ywSUTGOCNV4DXSVi7WSaNR3cmE
+ j/ZbBikY9B9cEYsdTZoCJ0WFhsU4Yhs/jzOZJGjhon6QG7kGJF2U9PCacOi9YZItvAys
+ Nqag==
+X-Gm-Message-State: APuU4Z85CzMPHeMk7wXg6X4Lu+u8oT4jewqNXiYdpoX+98ffj1HyOoFc
+ MDyleWXQy69Ar2jJRCJIryeVkCWI6IPAMRwhRKZqreAvl4Y7OJHwK5XdH8EOnkRZzSfH1VrRJYC
+ led68Q/g04rGaWxoaptC/ziMAO2zJAIA=
+X-Gm-Gg: AZFdTZerFuDpfVMwnRXKeoGM8vszPJlOLNuqq/MLj3n72601FUAyegdzCONPnyhFGFe
+ nOJGxpQ+lmEwkebvfvU3VEJmEXVFlKjqhsUDCj/SLpcdcqOTdgdKOGVN6IcADh9qc4EUXLRzzko
+ 2Rk+6iA86xjvKF1sj4MRScHnJbx8RoqaE265K034IBSIQ4gSxwjrufYbjrpvsxF+cgar1QRGPUr
+ AbNkA2KeRsU8Pfl2uyMzFww+vKJZBjcmX5+makTTqgG98UdxkksN/6Z2R7/+Nrj9oF8Ckk2vvOj
+ HbZ83+yaB643znmsZ8h4J+5tpPzpB4wOUwfaiBpZ3uj6c2aV628W73VQ/seLEuvcLrEv5MinFJE
+ 1PwHos/lVJ6hfuAkw6ZZ5R2NoFNOwrb9535Qb
+X-Received: by 2002:a17:906:3588:b0:c41:6de7:7dee with SMTP id
+ a640c23a62f3a-c513a3ab1a7mr1797612266b.7.1795967911212; Sun, 29 Nov 2026
+ 07:58:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-exynos5250-clk-v1-1-b5e8a8a46331@timmermann.space>
-References: <20261129-exynos5250-clk-v1-0-b5e8a8a46331@timmermann.space>
-In-Reply-To: <20261129-exynos5250-clk-v1-0-b5e8a8a46331@timmermann.space>
-To: u-boot@lists.u-boot-project.org
-Cc: Sam Protsenko <semen.protsenko@linaro.org>, 
- Lukasz Majewski <lukma@denx.de>, Tom Rini <trini@konsulko.com>, 
- Quentin Schulz <quentin.schulz@cherry.de>, Heiko Stuebner <heiko@sntech.de>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Lukas Timmermann <foss@timmermann.space>
-X-Mailer: b4 0.15.2
-X-Rspamd-Queue-Id: 4jcnV2670zzKmCt
+References: <20261128-legacy-block-tpl-v2-1-e8afd56d6aa7@nura.eco>
+In-Reply-To: <20261128-legacy-block-tpl-v2-1-e8afd56d6aa7@nura.eco>
+From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Date: Sun, 29 Nov 2026 16:58:19 +0100
+X-Gm-Features: Aa3M54o3H8OXAy9Nju9-OvInos9iqAeoafKw5c9rt4jGitwUtKjx70s-Che3n50
+Message-ID: <CAC928Hbq=JERu1zm0jvYfwOs9PiF-c0MNyY3Wnv3_T-6ptZAOg@mail.gmail.com>
+Subject: Re: [PATCH v2] block: add legacy block support for XPL
+To: Ferass El Hafidi <funderscore@nura.eco>
+Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
+ Heinrich Schuchardt <xypron.glpk@gmx.de>, Alexey Charkov <alchark@flipper.net>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Julien Masson <jmasson@baylibre.com>, Carlo Caione <ccaione@baylibre.com>,
+ =?UTF-8?B?SsO2cmcgU29tbWVy?= <joerg@jo-so.de>, 
+ Johan Jonker <jbx6244@gmail.com>, Denis Mukhin <dmukhin@ford.com>, 
+ Mattijs Korpershoek <mkorpershoek@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,176 +150,27 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Implement PLL35XX and PLL36XX drivers for the exynos5 SoC series based
-on the existing PLLs.
+Il giorno sab 28 nov 2026 alle ore 21:52 Ferass El Hafidi ha scritto:
+>
+> Legacy block support is only selectable for SPL. However it is
+> useful in TPL/VPL too, where the full block driver (with DM and whatnot)
+> may not fit.
+> Add a TPL_LEGACY_BLOCK kconfig option to enable legacy block support in
+> TPL. Note that it is hidden in menuconfig (just like the SPL variant).
+> Also do the same for VPL.
+>
+> Reviewed-by: Tom Rini <trini@konsulko.com>
+> Signed-off-by: Ferass El Hafidi <funderscore@nura.eco>
 
-Signed-off-by: Lukas Timmermann <foss@timmermann.space>
----
- drivers/clk/exynos/clk-pll.c | 93 ++++++++++++++++++++++++++++++++++++++++++++
- drivers/clk/exynos/clk-pll.h |  2 +
- 2 files changed, 95 insertions(+)
+Acked-by: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
 
-diff --git a/drivers/clk/exynos/clk-pll.c b/drivers/clk/exynos/clk-pll.c
-index 4b67591af10..656bd171efe 100644
---- a/drivers/clk/exynos/clk-pll.c
-+++ b/drivers/clk/exynos/clk-pll.c
-@@ -2,10 +2,12 @@
- /*
-  * Copyright (C) 2016 Samsung Electronics
-  * Copyright (C) 2023 Linaro Ltd.
-+ * Copyright (C) 2026 Lukas Timmermann <foss@timmermann.space>
-  *
-  * Authors:
-  *   Thomas Abraham <thomas.ab@samsung.com>
-  *   Sam Protsenko <semen.protsenko@linaro.org>
-+ *   Lukas Timmermann <foss@timmermann.space>
-  *
-  * This file contains the utility functions to register the pll clocks.
-  */
-@@ -18,6 +20,8 @@
- #include <clk.h>
- #include "clk.h"
- 
-+#define UBOOT_DM_CLK_SAMSUNG_PLL35XX "samsung_clk_pll35xx"
-+#define UBOOT_DM_CLK_SAMSUNG_PLL36XX "samsung_clk_pll36xx"
- #define UBOOT_DM_CLK_SAMSUNG_PLL0822X	"samsung_clk_pll0822x"
- #define UBOOT_DM_CLK_SAMSUNG_PLL0831X	"samsung_clk_pll0831x"
- 
-@@ -29,6 +33,74 @@ struct samsung_clk_pll {
- 
- #define to_clk_pll(_clk) container_of(_clk, struct samsung_clk_pll, clk)
- 
-+/*
-+ * PLL35xx Clock Type
-+ */
-+
-+#define PLL35XX_MDIV_MASK		0x3ff
-+#define PLL35XX_PDIV_MASK		0x3f
-+#define PLL35XX_SDIV_MASK		0x7
-+#define PLL35XX_MDIV_SHIFT		16
-+#define PLL35XX_PDIV_SHIFT		8
-+#define PLL35XX_SDIV_SHIFT		0
-+
-+static unsigned long samsung_pll35xx_recalc_rate(struct clk *clk)
-+{
-+	struct samsung_clk_pll *pll = to_clk_pll(clk);
-+	u32 mdiv, pdiv, sdiv, pll_con3;
-+	u64 fvco = clk_get_parent_rate(clk);
-+
-+	pll_con3 = readl_relaxed(pll->con_reg);
-+	mdiv = (pll_con3 >> PLL35XX_MDIV_SHIFT) & PLL35XX_MDIV_MASK;
-+	pdiv = (pll_con3 >> PLL35XX_PDIV_SHIFT) & PLL35XX_PDIV_MASK;
-+	sdiv = (pll_con3 >> PLL35XX_SDIV_SHIFT) & PLL35XX_SDIV_MASK;
-+
-+	fvco *= mdiv;
-+	do_div(fvco, (pdiv << sdiv));
-+	return (unsigned long)fvco;
-+}
-+
-+static const struct clk_ops samsung_pll35xx_clk_min_ops = {
-+	.get_rate = samsung_pll35xx_recalc_rate,
-+};
-+
-+/*
-+ * PLL36xx Clock Type
-+ */
-+
-+#define PLL36XX_KDIV_MASK		0xffff
-+#define PLL36XX_MDIV_MASK		0x3ff
-+#define PLL36XX_PDIV_MASK		0x3f
-+#define PLL36XX_SDIV_MASK		0x7
-+#define PLL36XX_MDIV_SHIFT		16
-+#define PLL36XX_PDIV_SHIFT		8
-+#define PLL36XX_SDIV_SHIFT		0
-+
-+static unsigned long samsung_pll36xx_recalc_rate(struct clk *clk)
-+{
-+	struct samsung_clk_pll *pll = to_clk_pll(clk);
-+	u32 mdiv, pdiv, sdiv, pll_con0, pll_con1;
-+	s16 kdiv;
-+	u64 fvco = clk_get_parent_rate(clk);
-+
-+	pll_con0 = readl_relaxed(pll->con_reg);
-+	pll_con1 = readl_relaxed(pll->con_reg + 4);
-+	mdiv = (pll_con0 >> PLL36XX_MDIV_SHIFT) & PLL36XX_MDIV_MASK;
-+	pdiv = (pll_con0 >> PLL36XX_PDIV_SHIFT) & PLL36XX_PDIV_MASK;
-+	sdiv = (pll_con0 >> PLL36XX_SDIV_SHIFT) & PLL36XX_SDIV_MASK;
-+	kdiv = (s16)(pll_con1 & PLL36XX_KDIV_MASK);
-+
-+	fvco *= (mdiv << 16) + kdiv;
-+	do_div(fvco, (pdiv << sdiv));
-+	fvco >>= 16;
-+
-+	return (unsigned long)fvco;
-+}
-+
-+static const struct clk_ops samsung_pll36xx_clk_min_ops = {
-+	.get_rate = samsung_pll36xx_recalc_rate,
-+};
-+
- /*
-  * PLL0822x Clock Type
-  */
-@@ -116,6 +188,12 @@ static struct clk *_samsung_clk_register_pll(void __iomem *base,
- 	clk->flags = pll_clk->flags;
- 
- 	switch (pll_clk->type) {
-+	case pll_35xx:
-+		drv_name = UBOOT_DM_CLK_SAMSUNG_PLL35XX;
-+		break;
-+	case pll_36xx:
-+		drv_name = UBOOT_DM_CLK_SAMSUNG_PLL36XX;
-+		break;
- 	case pll_0822x:
- 	case pll_1417x:
- 		drv_name = UBOOT_DM_CLK_SAMSUNG_PLL0822X;
-@@ -156,6 +234,20 @@ void samsung_clk_register_pll(struct udevice *dev, void __iomem *base,
- 	}
- }
- 
-+U_BOOT_DRIVER(samsung_pll35xx_clk) = {
-+	.name	= UBOOT_DM_CLK_SAMSUNG_PLL35XX,
-+	.id	= UCLASS_CLK,
-+	.ops	= &samsung_pll35xx_clk_min_ops,
-+	.flags	= DM_FLAG_PRE_RELOC,
-+};
-+
-+U_BOOT_DRIVER(samsung_pll36xx_clk) = {
-+	.name	= UBOOT_DM_CLK_SAMSUNG_PLL36XX,
-+	.id	= UCLASS_CLK,
-+	.ops	= &samsung_pll36xx_clk_min_ops,
-+	.flags	= DM_FLAG_PRE_RELOC,
-+};
-+
- U_BOOT_DRIVER(samsung_pll0822x_clk) = {
- 	.name	= UBOOT_DM_CLK_SAMSUNG_PLL0822X,
- 	.id	= UCLASS_CLK,
-@@ -169,3 +261,4 @@ U_BOOT_DRIVER(samsung_pll0831x_clk) = {
- 	.ops	= &samsung_pll0831x_clk_min_ops,
- 	.flags	= DM_FLAG_PRE_RELOC,
- };
-+
-diff --git a/drivers/clk/exynos/clk-pll.h b/drivers/clk/exynos/clk-pll.h
-index d5dfc8934ba..86dfa1f35e6 100644
---- a/drivers/clk/exynos/clk-pll.h
-+++ b/drivers/clk/exynos/clk-pll.h
-@@ -18,6 +18,8 @@
- struct samsung_pll_clock;
- 
- enum samsung_pll_type {
-+	pll_35xx,
-+	pll_36xx,
- 	pll_0822x,
- 	pll_0831x,
- 	pll_1417x,
-
--- 
-2.56.1
-
+Thanks. Regards.
+Massimo
