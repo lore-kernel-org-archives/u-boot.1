@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9EB0606A325
-	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 22:15:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE4FE606A329
+	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 22:15:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OySem+Jq;
-	dkim=pass (2048-bit key) header.d=lex.la header.i=@lex.la header.a=rsa-sha256 header.s=google header.b=FZMvCDnn
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GSz5+EtI;
+	dkim=pass (2048-bit key) header.d=lex.la header.i=@lex.la header.a=rsa-sha256 header.s=google header.b=ZLtfTlJK
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 01619605FF;
-	Sun, 29 Nov 2026 22:15:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D8A1660665;
+	Sun, 29 Nov 2026 22:15:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xCmiSEEQ4ei5; Sun, 29 Nov 2026 22:15:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E504160665
+ id ZrmdPIyGKsta; Sun, 29 Nov 2026 22:15:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2D75C6069D
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795990533;
-	b=Kvsrm1uWGj0PDLNvBXM4JK9rcvZWF88ZM0lVsAFXXVDWWxXuKzCaaFuc3KOdEowhJfUH
-	 NydJwEpQT8VPV/UWaNbueixrJDwtJbeo2/BW2h3qUVhUJrIFxgE8q0E2WtvD6XOaL3O5q
-	 wlj0C8Z+YAw2iHCbv46e8FmIxr0ECw26RFGM5kVT5TUkDUGoenX263WhTPTsKNNIOfy8+
-	 c2jycdxIvJvrZSQKnzH7IVshybnN6gKa/gCusYSIyqExua5mBNlqbNwmuUrDzRc0GcUjk
-	 MCp9zqRUeZp3SjVVp2y060Q0KHySyMyTzHT3c7SrrbY077C77GDt75ODJsoOIyYT8gA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795990536;
+	b=Nc4geXElowXdKAuBaaDmP+6TuaQWwpnruc5YKeF605JZzv0738kHaHFs/Fcv/NQ0rgf2
+	 /t3WVuW91hhCI1r6F46DLUPwbEurSWY1M8zhfnJLJasJEEv9jTBY+lXQlI+OWrJKES0ha
+	 IU3zmWkwjuIrXyUCMenOMQPROj6XZWaoiWXZRvRIuz1wehDxP/noqqwnhJXuVJyBsD12Y
+	 Ko6z1soJ4JWXC3UQ73/Ws9Y8qHtz7UXCEd6uQzLe4SnlySAngqkZsAzV49Ts0wSDX+6sq
+	 6xlF7yMNBEj+EvUQw13gV5gqEc46FfutFEeQRaqPQfXt4hpH3/p83QKEqepDUhk0UHg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795990533;
+	c=relaxed/relaxed; t=1795990536;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,113 +32,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=YVKuVy5NR/C+0+AQJePZdKDB75D5DU9n6DJXe9Ox5Eg=;
-	b=cuesFcSQquNLsLpLFKk5hmJ5BMZbx8vdZSa5BJ3epqZlNMlIEESxJ1K9EDPPjEvwbYik
-	 bU5tJWYWjP+Kdn//487lYmBsDAPKhdmFWwL5HYheCRHj3AOvU/J19jGtnP0rAdC7JBfi7
-	 lUwd4vkAGoFt/WHcWBHAWexlfvzRI/sdj+wRWGCWk+ueQ6Qs8xLW49zS6bzFpBmlaCpLE
-	 jjpE9os0bdzUb8pAe+dWTNkiYFB55PnYophdWdckNK5R2Jv/Bov58Ezh1h/8H1chRDrCo
-	 K0wn7Wbe25BvkuOnoZ2n9d6c/KgjVYoeK97FmAvWENeDzM8+SmsGdk8kHZIC8KqpCgQ==
+	bh=12xbr8tcBsJE4ThLoext4HKq5Bm9IzytVDwZDJYA+JE=;
+	b=MfRs/g4+etWfqgvo0oRIwz2nQAeSOn55dJZ8WvfhsLzTziPNSd/ySGjN3+CfLmys6NRE
+	 /jV0M7cSd930WGfb4sxg3EO2rHl640TfRPmmtUWG3oEqTr4njtEl/+UEoF7jgTfTOic2e
+	 y6PWJ4aSt63AUwHeraTga25xIzO8EWwup6hVy4HZIyfOH4LwolskxlpiyA7mwOAuXf0mu
+	 mXgaBaqQknYaX2yJSAs5ipffuxZ0w94MyiNDTd4Hk0EmPpryS88gL27Lw5CtYg/jujlTP
+	 yY4tjMe7iTYADY7CvGNVoLOmcwnad3DucUGrtRZc24brFM9GHz7ZvgJypbbLg9cHIkA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=lex.la;
-	dkim=pass header.d=lex.la header.i=@lex.la header.a=rsa-sha256 header.s=google header.b=FZMvCDnn;
+	dkim=pass header.d=lex.la header.i=@lex.la header.a=rsa-sha256 header.s=google header.b=ZLtfTlJK;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795990533;
-	bh=YVKuVy5NR/C+0+AQJePZdKDB75D5DU9n6DJXe9Ox5Eg=;
+	d=lists.u-boot-project.org; s=default; t=1795990536;
+	bh=12xbr8tcBsJE4ThLoext4HKq5Bm9IzytVDwZDJYA+JE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OySem+Jq6qnayLsCwzU4NJAj5zBWJ+5LfCV0dGnFCHfHa+kpa0OjHpGAbBX2qpclG
-	 y1vq2CWmj6fQ/kq7Iq6fifmdb36akxlTtWBvK4i2XzUaaE6fGFbXi+liaOJTArRDnL
-	 Vvqp3h3YrZ8/0Asf5YSfY//dAt21IYh2/6BlKZLhDdNF+QkSL+v/dJZGVsRPsYgH/N
-	 1Jco2dkK6O0Ff8AzajVIuub3bGr93OgvyLzpRBCpJT0QqQsos70zDxxEj9m+jWKFAp
-	 p7w4S5UHFHGcHRvJ84AmiL9pr64IDvPbXeFSoJAIBIORGDqzv39tSAwaV9Je5Lf25e
-	 YrSRH8ay7BIAg==
+	b=GSz5+EtIvCxm5+RKgyYw3rUu2J6QCg7j4jNkd1Zdl+XUX7q+Z4xMDddzcfKm0L1gw
+	 HD3ucC8Lioqu7Do2Sa7D7Wdk+3q/fndyOrW53uZv8vZ4BToTnnYuP0dvmvvRtjc8lm
+	 53ubkWW/A5cHJyTP2I2+0CJeBogpagocviZj980UxP+248hUMCdIAzdjKtOAVWiWma
+	 3fxDeujdCNz4khNRc/i/Mm3pBZ6ciAHQNDPYBcnR7E1kZyNco+rPzRuJqqYSbYZ6tC
+	 Zhi5VdgTc/Waqf59g0R3+hX1Ja4L6uL/regl18gHRx99hIw9m7K5CuvCIo9VpbOAOW
+	 NaeImh/D2Xhfw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E504160665;
-	Sun, 29 Nov 2026 22:15:32 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2D75C6069D;
+	Sun, 29 Nov 2026 22:15:36 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id A952C43
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:15:29 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 68DACD1
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:15:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9B9AA60608
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:15:29 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5AE5360604
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:15:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZbcvlB2YIat7 for <u-boot@lists.u-boot-project.org>;
+ id et24W1gvNOsM for <u-boot@lists.u-boot-project.org>;
  Sun, 29 Nov 2026 22:15:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A862F60604
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 763FA60607
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::535"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::530"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::535; helo=mail-ed1-x535.google.com;
+ client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com;
  envelope-from=f@lex.la; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=lex.la
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=lex.la header.i=@lex.la header.a=rsa-sha256
- header.s=google header.b=FZMvCDnn
-Received: from mail-ed1-x535.google.com (mail-ed1-x535.google.com
- [IPv6:2a00:1450:4864:20::535])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A862F60604
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=lex.la header.i=@lex.la header.a=rsa-sha256
+ header.s=google header.b=ZLtfTlJK
+Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com
+ [IPv6:2a00:1450:4864:20::530])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 763FA60607
  for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:15:28 +0000 (UTC)
-Received: by mail-ed1-x535.google.com with SMTP id
- 4fb4d7f45d1cf-6ba380cd8dbso13172877a12.3
+Received: by mail-ed1-x530.google.com with SMTP id
+ 4fb4d7f45d1cf-6b87408c797so4757300a12.1
  for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 14:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=lex.la; s=google; t=1795990526; x=1796595326; darn=lists.u-boot-project.org; 
+ d=lex.la; s=google; t=1795990527; x=1796595327; darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YVKuVy5NR/C+0+AQJePZdKDB75D5DU9n6DJXe9Ox5Eg=;
- b=FZMvCDnn1Q84DJ2i2JSg+rHXpwcm1De2kjNkVYSj90iLGgiZ7yLt/x4FhVcqzD6jt4
- +LmcDxrz2/O5c4TJEbDOMnCHjsYAb1In8XlqNOA6KB+ngknMWPZet3BQo5qJ6BBRzP6x
- rXYJKFBfv0Pqfqeb5V0+8mlG/6VLP7e3/vIIDOaxIaqhow6JXfYjDuiOenhkfiYZlYuc
- NuIOj4oms+afPljj78arhAym0gn01PP5O78IiGNm71MQ8La9tFiGGAjilS72lPIarIe6
- s0MlxM79dx14XcKefrTHioViWxLRES0SxzOTF7RsoSCAFMhPVTE9nvEUAJI8x+3w/+5g
- 3mug==
+ bh=12xbr8tcBsJE4ThLoext4HKq5Bm9IzytVDwZDJYA+JE=;
+ b=ZLtfTlJKMaLhHPpKZDiagSTugdZtc2BOZCFCGP5eso50EjjngW7iTRnKKiG+dUZMPI
+ 2wZpbxnfeCP5rlyLDw1IcJlihIFCM5jjfUf6P5DspdSk1YxBLh2PEvNlhzN1ca2FTrME
+ trTGVkRZ47OF87oQLmDB+SJ6Gk3SAsMTEkGLwkOZuVfM6DKl/H6Vrn0iNRwPmpJr6akH
+ pN1ZDIb6Qe5WCpAmXIVB7V/vv9Alng1eAbJ8qba+a0wsHN9CBGfsoXzVtab/vyku+qiq
+ onkxm1cQoOWNWDty8IEh7qoKmEtAQcTNqniKz5dN5xMb/9b9N0NmWG1TqBvsVbUqoIQf
+ hW1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795990526; x=1796595326;
+ d=1e100.net; s=20260707; t=1795990527; x=1796595327;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YVKuVy5NR/C+0+AQJePZdKDB75D5DU9n6DJXe9Ox5Eg=;
- b=mLEz1qYQSrK9VDLgt7y0G9bfk+CI0z4/Np2u5MJ0PhO5XyWVfi/8SAiNa+bsbUg3wM
- e1D1DHB221gSsHhWftgthVcB2E533buLSVjFrNtfqeXiHPV94dxJ+qQW4wFAQA5GZt2q
- o1JL7hqGRnubyYSLB0ylj7bUtivWGBiYMt+J1MesXD2tXFRiOcN8FC7VW2ZS6eRwIUqU
- YOUUrH/ydxfluH9hUYnt2i+OGZJlyEAG0sLEjAzdWZ7LMS3r+7e5VK+kUE3uZtIo8dy8
- B/CZIimsa3MSFjQ7AdKFHlW3bJwMEmWVxqv+G5yeh1vejSAqGy+Pq7nrMif0FI8xrOxw
- SEfg==
-X-Gm-Message-State: APuU4Z/ZKHYVquKA9n1tcxR0zVCJ5iOncc6YkJJRMobAH4teCSU/NtQ0
- UkyvbqMJeVzzNr8ga+erv8/GL3ao2eH/prCYPc642A7OVb5rmjEjtfn3pS4pn9QrfmqDorJgtfU
- 3NoJyLZLQ/w==
-X-Gm-Gg: AZFdTZf8AauGUI1hFzfIHOnpNKggDjcPLkHlCd3YGlnt63foghMihqG1PXGbS8TbI2K
- DDD4NMYR9dT6G70AZ/EkekN0KnsBsNljeCpXsnb8AO26u93VYDTIWlRY4lMzg/h49xYd2Ctd4NS
- uMtCk5Qr4onsGTlx46iuOCSBhr2oR7JsRJZkUBaBaAlgXQkvF3hTyPP7J99sCRTf0z57l+V892m
- X4Kn1p/ZbcLDsleRrT2V4zKrfeCXu2Z0KVSiC35Gh9aXO3n5c348mT55LOA857gJqposMrwvIbl
- xiRhSZpa0KBONbggwnGd7pVxB6GfiQ6akUO/TDoN3gveO27/yFcx+dXL4FroLQ21KSmMNkCuAZD
- hsGAlYPG89sYIz4H5yJoeQSv9SsfuVtMo0JtYkwCUAOTpo5LGqqL1XooEn0v0pMlDArC+Q+xI7d
- rLDdB/Crv7ZyKPgqr4EoLXjPRhAb0BynF3SRS/GBPWryEntcSGTYOzao/uZi1uNVUOAPGx6h4o6
- 1KQznqzqvYNOW/4KiB1hA8vdLhGwGhaqQaMaK8G2N+cySwUzmW2BfCCN5W7x0XS071N7eP54oZ9
- KKlqhfC9
-X-Received: by 2002:a05:6402:1ecf:b0:6ba:92c4:2314 with SMTP id
- 4fb4d7f45d1cf-6ba92c42493mr17064315a12.11.1795990525985; 
- Sun, 29 Nov 2026 14:15:25 -0800 (PST)
+ bh=12xbr8tcBsJE4ThLoext4HKq5Bm9IzytVDwZDJYA+JE=;
+ b=eb4xJFMlHsEjdHIWloFc3KmGtMG+SHu3B7MFAAhR3dsFYmmkr8J3/zU0yOF6wolkCH
+ W2GqvNK17QRRixzMuRtakVvaoZTsl6G6k2BJyTF1Wv8Xgnqk4iZXAdg3d4ejA3sYxaJs
+ iAlWMDkbPjiA/rcYGvwtm4uGGFRMPqGmIuXC5ttHbkZ8T6eYHrK2Kk2M89yv935y2BQq
+ TeNod7FcE7w7Qn7N3rOO1/ScsDWcid1R/nAvNdHzNiHrkK239NQYnQwYzByShwLk3deS
+ EXvno0XEffgGagkHgDH5JcxkwhK+DqzTXcLTh6kMfQq0ihbQY0VUdPrtQ4yt2Quq1HO/
+ 6unw==
+X-Gm-Message-State: APuU4Z+peqdmypVh6o/yYF7dJudx+gAFEXw9ZW7oVpTf5fvJP6+Bxv9X
+ jcgxO8RZ+bCD16CmWRi8xwC6E46PPlfEChuZXZKBGWZWcsWYY0KgUXncymsCcT7F+mGFQKoQOhA
+ Npl3Wezvn9w==
+X-Gm-Gg: AZFdTZfA/Vie1AzAsRPV/ASmeCmCjGmPD4slUN8mAlor4ocN8omNSdvrWHIfuyrrsqT
+ pNSbzoBozjaTlUo0w2lw3MijFq3c9UCvx/P7U9GeAnQcod9B2R4IHBU1xn6hUyIwjxo0B3NIkrf
+ IP67QUlKont/jmL3zuN1iy7ZT33gleoeEk4FjWdVa2MoFZpVy17bN9DaMhEfW1IgZyOLQpLc6/3
+ 3C/Y3EenCqQJy/S1xFDRwHdSI1aBDsUnexxF5SpmmW69VEzoLCBNom9I9tbv2HluO8CD/HVanlx
+ Z3+vcgv6ZPjMHnThHWOf0CPl21bfAjckX43sP2i95lnipq0vM9JUNhh8NHoe+cNrnK8HNqT+A/1
+ 8GyfY9kBNQ+xEuJr8e0n2UXMlZouzRoZYvGmwC1D/RvHNG4SYEiAshAx14azQ8e21B6I+Zx9vhj
+ Boac1ErIog46rJZBiH/QNGkkcJ1ichBHxGqRxiR6t+NPgEJiCWqygS2zIt75FyGfqZwM7I6EgyX
+ lO+tzUXpsnQNM1t+mfvTnfi0VpPI0GHbP9wX+ViPEYZDDAG02vNk+n1Gf/F5Z8Ux9XA9gkX2o5V
+ Jypj5fOjfQ==
+X-Received: by 2002:a05:6402:e97:b0:6bb:82a:eb8 with SMTP id
+ 4fb4d7f45d1cf-6bb082a1035mr11854196a12.8.1795990527076; 
+ Sun, 29 Nov 2026 14:15:27 -0800 (PST)
 Received: from remote-01 ([84.17.55.134]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6ba370e77d8sm13175283a12.14.2026.11.29.14.15.25
+ 4fb4d7f45d1cf-6ba370e77d8sm13175283a12.14.2026.11.29.14.15.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 14:15:25 -0800 (PST)
+ Sun, 29 Nov 2026 14:15:26 -0800 (PST)
 From: Aleksei Sviridkin <f@lex.la>
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, Jerome Forissier <jerome.forissier@arm.com>,
  Tommy Shih <tommy.shih@airoha.com>,
  Kevin-KW Huang <kevin-kw.huang@airoha.com>,
  Lucien Jheng <lucienzx159@gmail.com>, Daniel Golle <daniel@makrotopia.org>
-Subject: [PATCH 1/3] net: phy: add phy_interface_by_name()
-Date: Mon, 30 Nov 2026 01:15:17 +0300
-Message-ID: <20261129221519.80487-2-f@lex.la>
+Subject: [PATCH 2/3] net: phy: phy_get_ofnode: handle a PHY without a udevice
+Date: Mon, 30 Nov 2026 01:15:18 +0300
+Message-ID: <20261129221519.80487-3-f@lex.la>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261129221519.80487-1-f@lex.la>
 References: <20261129221519.80487-1-f@lex.la>
@@ -161,77 +161,61 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ofnode_read_phy_mode() maps a phy-mode name to a phy_interface_t
-inline, and adin and the SoCFPGA XGMAC open-code the same loop. A
-command that takes the interface from its arguments has no node to
-read, so move the lookup into a helper and use it from
-ofnode_read_phy_mode().
+A phy_device that phy_find_by_mask() creates and no MAC connects has
+no udevice. If it has no node either, phy_get_ofnode() passes the NULL
+dev to dev_ofnode(), which dereferences it. Return a null ofnode
+instead. The property readers assert on an invalid node, so callers
+still have to check it; the EN8811H driver does.
 
-An unknown name returns PHY_INTERFACE_MODE_MAX, since the empty string
-is the name of PHY_INTERFACE_MODE_NA.
+Found on a Keenetic KN-1012 (MT7981, Airoha EN8811H): mdio probe
+configures the PHY on the legacy mtk_eth MDIO bus, and the U-Boot
+device tree has no PHY node, so the EN8811H driver takes this path on
+every boot. On sandbox, the new test without this change crashes with
+SIGSEGV.
 
 Assisted-by: LLM
 Signed-off-by: Aleksei Sviridkin <f@lex.la>
 ---
- drivers/core/ofnode.c   |  8 ++++----
- include/phy_interface.h | 17 +++++++++++++++++
- 2 files changed, 21 insertions(+), 4 deletions(-)
+ include/phy.h  |  4 +++-
+ test/dm/mdio.c | 12 ++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/core/ofnode.c b/drivers/core/ofnode.c
-index 29d2041086..3859a24a07 100644
---- a/drivers/core/ofnode.c
-+++ b/drivers/core/ofnode.c
-@@ -2087,8 +2087,8 @@ ofnode ofnode_get_phy_node(ofnode node)
- 
- phy_interface_t ofnode_read_phy_mode(ofnode node)
+diff --git a/include/phy.h b/include/phy.h
+index ae9fd1652c..f455f45e07 100644
+--- a/include/phy.h
++++ b/include/phy.h
+@@ -273,8 +273,10 @@ static inline ofnode phy_get_ofnode(struct phy_device *phydev)
  {
-+	phy_interface_t interface;
- 	const char *mode;
--	int i;
- 
- 	assert(ofnode_valid(node));
- 
-@@ -2099,9 +2099,9 @@ phy_interface_t ofnode_read_phy_mode(ofnode node)
- 	if (!mode)
- 		return PHY_INTERFACE_MODE_NA;
- 
--	for (i = 0; i < PHY_INTERFACE_MODE_MAX; i++)
--		if (!strcmp(mode, phy_interface_strings[i]))
--			return i;
-+	interface = phy_interface_by_name(mode);
-+	if (interface != PHY_INTERFACE_MODE_MAX)
-+		return interface;
- 
- 	dm_warn("%s: Invalid PHY interface '%s'\n", __func__, mode);
- 
-diff --git a/include/phy_interface.h b/include/phy_interface.h
-index b74f4ccd84..40177e3b33 100644
---- a/include/phy_interface.h
-+++ b/include/phy_interface.h
-@@ -124,6 +124,23 @@ static inline const char *phy_string_for_interface(phy_interface_t i)
- 	return phy_interface_strings[i];
+ 	if (ofnode_valid(phydev->node))
+ 		return phydev->node;
+-	else
++	if (phydev->dev)
+ 		return dev_ofnode(phydev->dev);
++
++	return ofnode_null();
  }
  
-+/**
-+ * phy_interface_by_name() - look up an interface by its phy-mode name
-+ *
-+ * @name: name as used by the "phy-mode" device tree property
-+ * Return: the interface, or PHY_INTERFACE_MODE_MAX if @name is unknown
-+ */
-+static inline phy_interface_t phy_interface_by_name(const char *name)
+ /**
+diff --git a/test/dm/mdio.c b/test/dm/mdio.c
+index 6760c98898..b9d007ebb9 100644
+--- a/test/dm/mdio.c
++++ b/test/dm/mdio.c
+@@ -54,3 +54,15 @@ static int dm_test_mdio(struct unit_test_state *uts)
+ 	return 0;
+ }
+ DM_TEST(dm_test_mdio, UTF_SCAN_FDT);
++
++static int dm_test_mdio_phy_ofnode_no_dev(struct unit_test_state *uts)
 +{
-+	int i;
++	struct phy_device phydev = {
++		.node = ofnode_null(),
++	};
 +
-+	for (i = 0; i < PHY_INTERFACE_MODE_MAX; i++)
-+		if (!strcmp(name, phy_interface_strings[i]))
-+			return i;
++	ut_assert(!ofnode_valid(phy_get_ofnode(&phydev)));
 +
-+	return PHY_INTERFACE_MODE_MAX;
++	return 0;
 +}
-+
- static inline bool is_backplane_mode(const char *phyconn)
- {
- 	int i;
++DM_TEST(dm_test_mdio_phy_ofnode_no_dev, 0);
 -- 
 2.53.0
 
