@@ -1,107 +1,111 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DF4606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:17:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C03C606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:17:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xK2jGmDN;
-	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=SGpWpKCl
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xXIdHQFJ;
+	dkim=pass (2048-bit key, unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com header.a=rsa-sha256 header.s=fm1 header.b=bkmedPmc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 644636067E;
-	Mon, 30 Nov 2026 07:17:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5716940588;
+	Mon, 30 Nov 2026 07:17:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f9EOTobT363p; Mon, 30 Nov 2026 07:17:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F326A60684
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023073;
-	b=GEi/PmqnjmnmTLsi+7LnO/lvprnYgsgcWLLKt8x+o5cbwJUe59TWN7v4ivGY0jDvfq2p
-	 qqV9F6XG9oNnBp3Xv7cId2+3cxkiaw0ah4m5ZDTBkcpZbb89Bblm4rCX559LkoSFZ54wZ
-	 i0rt2Ad8FRE6WwzVfTXiBTvxDSIGhHI2y3QyhetU3ULc0/K0F3mCfkXEu/PoEth+z9Vga
-	 97HlE3dn6hl7hwAHM2E9OTos9B303j9lbacoeUVNMLuIlnmpL4TcjKekR3SOHrINe9+AO
-	 cfMwUEs3m8UBPA/hfkULVdx1D2rNP5gInop6AOOewBtBz7aZnWVeGtum+vYB5bMnfZw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4_zLPcBet5l9; Mon, 30 Nov 2026 07:17:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9920B405A4
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023074;
+	b=sbyozY/RuYL+JqCUyB1UbAx0oJkeDzX5ezpX+lA/jG2N4rmVqZlcUZULhkxAcjZOnK84
+	 Ih5G5WQDNWWYEACneqJd88ItGKMiUN3e9U+oz/2UgUdk2fTRPpYpRXRseojOfbf9tno4A
+	 zbARjeyUAfK0Q4DvLR8q7sliFBf3TWpBIlQpa7mAU013jeoLqcDOObCugPO/HI1AP3rAv
+	 e5yOyvUXqiFjhY/sZz1qZJi207t1Z+0aAxPtfGNnYAvKlpd4f+znUC8Bomu2BFqAs1qbf
+	 QOuHDgIg88MIgSQ919be3ZQGDRsZqRxEl0APo2duSWi2sSzKOZCp/JxN/ngPOatk5gQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796023073;
+	c=relaxed/relaxed; t=1796023074;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:X-Flowmailer-Platform:Feedback-ID:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=x8/5JaE+0m+rhgqOdRLS211XVEY8kyVhsUj0yuMXJ7w=;
-	b=Ih+Ecc2V/bQMZYfm+dLQHt5lB82HMrxosaT86G4nAwWRtqRnXDl8eV33lJDbiVG3jRvL
-	 3xOrB5MUkKq9w39c379X/xKFdyggKaWd1Ys1G+rZacdmhNWj+2n7bt39pZw1XUiuygmzk
-	 pJT5G8VjSUUp8Ji/jSVmTXk+V2mJxN38Kr7rYFFEQ/HH6WUs8PAfgABjaqvbaAPAUXlgi
-	 71opOzN5TTx7Ugk0oSuiE8tYDiQcF5aGgytPv77H2l8p3bEwYGTpq9kikHzZDh4tXt/Hr
-	 nNz+tfOwsF9n/a0aQhH4vN9CxukUPZK564Ejelouzojin1kkwNkyseJlSlBWO6dJ7Ig==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Flowmailer-Platform:Feedback-ID:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=DyflJhKB6sREsyW4GoCSBbfJ1lebQHIp+pZu+cQsS3Y=;
+	b=Y+ujD0GKWKeOL3X0xOBa2PH6uuRWUoTsk9c2GHAFmJp8+rgQ//9FOReyKST/kr7k8a6G
+	 p+g9MuCIDx6DLU7jRHuDXcCLf/ZzWz5OXyFvT63C2ubFw2pSXo7Eqx1vUdSPOSshfFztU
+	 nA/p9pshlQpkbmsf6MXWDsgVD/pt7Zh40rZHr+CpmcLDWSxZIgVENylhRR8q/emBHFz2y
+	 TGrjMFc9jlGpz7bmS5SlWk7ahi1/Vd/zvNCXEHe9RmLQ1GTDwrYiYpqIWB/2V0LZx7niD
+	 DyRqjM22IG8zW3y21mPFnhZFVTsW/Ar/cE5YaptuFFFzaOvihtNLLTTpOQ3bwDrQ4iQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796023073;
-	bh=x8/5JaE+0m+rhgqOdRLS211XVEY8kyVhsUj0yuMXJ7w=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=xK2jGmDNXdz2BNByn7PyC/d/yc6b8VJZ0Dcu6BOl4aKke/Xx5rkcmqvSQ3AjgnFjF
-	 xPlwKg4Pa2dDqm2g7KFXblL981i/0+LjTXEo+Ae6Q81JmuS2FIx6rUiVS50pGOKeXM
-	 piDXoe+CamomQ8rEsik00OwcH6dTTjRS0JuDagr67qU0M4go8rWVUA/Iilzye/L869
-	 rI1wZ2962gtTnTVmjajzqBvFgda6lirGgIQ1BBdHx1YqIoUXktZRB8IdoBDWBcTGXx
-	 yGGUoWkpkaz75EKjMlRZlE9hpUVZHht23uW0+xPPz1mI98m4EiM8ezx6MynZSCMdi0
-	 7bYVRZ6ghWgAw==
+	d=lists.u-boot-project.org; s=default; t=1796023074;
+	bh=DyflJhKB6sREsyW4GoCSBbfJ1lebQHIp+pZu+cQsS3Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=xXIdHQFJuhqfs87K9R94sUu/HzLYaJyXu4GmQYT2Ost5fUazwLOmLxWYBPNHC41hs
+	 ggp0WPBof3I/WmNh2AVGgmZi7UVkrWoxIyIAnrQrkMeHNY9mXOkWFtgggZSqgbl63Y
+	 Um5S4IwP5dNCccMSpDep0dhEFIKeyLVowqQb6VlTXMhvp0UTLypFPv7ZHkHPU7xklL
+	 EEDr4Yp8xt2aQZXkCHs9Ra5eG0LdTjeA+7r6pGKJFsr715z4dl5wGq5xOw1M/9OQMF
+	 0I32PeyYLYvBEdWWDV0BsXIjNVFW2Cw920M8RjcUN5BTP4tBgr2eU86ptnFTtBU9k/
+	 Xc3+GQXVacWjw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F326A60684;
-	Mon, 30 Nov 2026 07:17:52 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id F314643
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:19:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9920B405A4;
+	Mon, 30 Nov 2026 07:17:54 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C58403D9
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:20:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id F00D6400D0
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:19:30 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id AC10E40095
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:20:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gzx2B30hkR_8 for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 22:19:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 061CD4007E
+ id 1uNFf0PV-7aU for <u-boot@lists.u-boot-project.org>;
+ Sun, 29 Nov 2026 22:20:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F20674007E
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=185.136.65.228
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.136.65.228;
- helo=mta-65-228.siemens.flowmailer.net;
- envelope-from=fm-1329275-2026112922192323e2bdba5500020756-m538kf@rts-flowmailer.siemens.com;
- receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip=185.136.65.227
+X-Greylist: delayed 62 seconds by postgrey-1.37 at util1.osuosl.org;
+ Sun, 29 Nov 2026 22:20:31 UTC
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=siemens.com
 Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=siemens.com header.i=adrian.freihofer@siemens.com
- header.a=rsa-sha256 header.s=fm1 header.b=SGpWpKCl
-Received: from mta-65-228.siemens.flowmailer.net
- (mta-65-228.siemens.flowmailer.net [185.136.65.228])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 061CD4007E
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:19:26 +0000 (UTC)
-Received: by mta-65-228.siemens.flowmailer.net with ESMTPSA id
- 2026112922192323e2bdba5500020756
+ header.a=rsa-sha256 header.s=fm1 header.b=bkmedPmc
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.136.65.227;
+ helo=mta-65-227.siemens.flowmailer.net;
+ envelope-from=fm-1329275-202611292219265ae5960d200002070b-gobf0l@rts-flowmailer.siemens.com;
+ receiver=<UNKNOWN> 
+Received: from mta-65-227.siemens.flowmailer.net
+ (mta-65-227.siemens.flowmailer.net [185.136.65.227])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F20674007E
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 22:20:31 +0000 (UTC)
+Received: by mta-65-227.siemens.flowmailer.net with ESMTPSA id
+ 202611292219265ae5960d200002070b
  for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 23:19:24 +0100
+ Sun, 29 Nov 2026 23:19:26 +0100
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm1;
  d=siemens.com; i=adrian.freihofer@siemens.com;
- h=Date:From:Subject:To:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Cc;
- bh=x8/5JaE+0m+rhgqOdRLS211XVEY8kyVhsUj0yuMXJ7w=;
- b=SGpWpKClLC/oHXvt8MoTGtcxoZtHC5UwCpgE3/SUGgBKOt/lKUiiTlQFMt+3QJsXPyn6YD
- n43YiYfJ+jgB9Y+TMC70xpwPt489LBaEiCXyGSGSSOEb8imPr+EVa9nD3zNeW79khAhmoR4s
- tlETRbxYcxxXVN9Ne8Kbjtsz4JE00Cnd+K7Mh/xM9j4wAvUljhDHZqINW4xvH5P8TaeqLovH
- Csj7TVwcdnZtZT1DyyMUGrpg3p20BcM6UkJlC4wqh+ejp/qfe69O/7KTrmgIzyWbqWSXVB5b
- d/Sq0EejDqEvJbkuv8JVDgL/ShcrbmoCCWUnsOd113TdFfExsXTrkxtA==;
+ h=Date:From:Subject:To:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:Cc:References:In-Reply-To;
+ bh=DyflJhKB6sREsyW4GoCSBbfJ1lebQHIp+pZu+cQsS3Y=;
+ b=bkmedPmcs79oNso3JUlP0AeEs9TD/jeOeMjQGbdysvXVH68HtYCaQ5//U3LflZuX8DmnUo
+ nwqFkOsnJNnylrvNBe4UGh7MAnEl7KLS4txYXD6Tv5nOLF9uB7JKfa33IZXFTZ9Bxi/l/rTb
+ K1ATLDW9MclRm9rllMIwbrzSOM4WvntlF2SMwePJutwFMby3BOfvA+msvJxdQPSHsuj0NrmU
+ MsehIfnUUStut2HULDK/BPSASC1/XkHLMX2/xIG1Acr1wyPTHljt9ufxQHwncUGgzHlbcPVr
+ m8Pk2QurxWXQRnwv+itLm9iLNhtXTwL/g/NSpyA2qWlWI9ifpW+MS9jg==;
 From: AdrianF <adrian.freihofer@siemens.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Adrian Freihofer <adrian.freihofer@siemens.com>
-Subject: [PATCH 1/2] ecdsa: fix crash when adding a public key with
- fdt_add_pubkey
-Date: Sun, 29 Nov 2026 23:19:06 +0100
-Message-ID: <20261129221907.1015233-1-adrian.freihofer@siemens.com>
+Subject: [PATCH 2/2] tools: fdt_add_pubkey: set required_keynode to -1
+Date: Sun, 29 Nov 2026 23:19:07 +0100
+Message-ID: <20261129221907.1015233-2-adrian.freihofer@siemens.com>
+In-Reply-To: <20261129221907.1015233-1-adrian.freihofer@siemens.com>
+References: <20261129221907.1015233-1-adrian.freihofer@siemens.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -120,56 +124,43 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Adrian Freihofer <adrian.freihofer@siemens.com>
 
-fdt_add_pubkey sets up the image_sign_info without a checksum
-algorithm, because adding the public key to a devicetree does not
-require hashing. alloc_ctx() dereferences info->checksum
-unconditionally to allocate the hash buffer, so fdt_add_pubkey
-crashes with a segmentation fault for any ecdsa algorithm:
+fdt_add_pubkey clears the image_sign_info, so required_keynode is 0.
+Since commit e65825a69c5c ("tools: mkimage: pre-load: add support of
+ecdsa"), ecdsa_add_verify_data() writes the public key into the node at
+required_keynode if it is not negative. As 0 is the offset of the root
+node, fdt_add_pubkey adds the properties of an ECDSA public key to the
+root node instead of /signature/<keyname>.
 
-  $ fdt_add_pubkey -a sha256,ecdsa256 -k . -n key -r conf u-boot.dtb
-  Segmentation fault
+Set required_keynode to -1 like fit_image_setup_sig() does since
+commit beb1b8f57375 ("tools: fit_image_setup_sig: set required_keynode
+to -1").
 
-The RSA implementation does not use the checksum in add_verify_data
-and is not affected.
-
-Allocate the hash buffer only if a checksum algorithm is set.
-
-Fixes: 30238e99619c ("tools: add fdt_add_pubkey")
+Fixes: e65825a69c5c ("tools: mkimage: pre-load: add support of ecdsa")
 
 Signed-off-by: Adrian Freihofer <adrian.freihofer@siemens.com>
 ---
- lib/ecdsa/ecdsa-libcrypto.c | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ tools/fdt_add_pubkey.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/lib/ecdsa/ecdsa-libcrypto.c b/lib/ecdsa/ecdsa-libcrypto.c
-index 5e69782424c..26fe24b8fbc 100644
---- a/lib/ecdsa/ecdsa-libcrypto.c
-+++ b/lib/ecdsa/ecdsa-libcrypto.c
-@@ -220,10 +220,15 @@ static int alloc_ctx(struct signer *ctx, const struct image_sign_info *info)
- 		return -1;
- 	}
+diff --git a/tools/fdt_add_pubkey.c b/tools/fdt_add_pubkey.c
+index 5582d7a8efe..3ec80d75d11 100644
+--- a/tools/fdt_add_pubkey.c
++++ b/tools/fdt_add_pubkey.c
+@@ -72,6 +72,7 @@ static void reset_info(struct image_sign_info *info)
+ 	info->keydir = keydir;
+ 	info->keyname = keyname;
+ 	info->name = algo_name;
++	info->required_keynode = -1;
+ 	info->require_keys = require_keys;
+ 	info->crypto = image_get_crypto_algo(algo_name);
  
--	ctx->hash = malloc(info->checksum->checksum_len);
-+	/* No checksum when only adding the public key, e.g. fdt_add_pubkey */
-+	if (info->checksum) {
-+		ctx->hash = malloc(info->checksum->checksum_len);
-+		if (!ctx->hash)
-+			return -ENOMEM;
-+	}
- 	ctx->signature = malloc(info->crypto->key_len * 2);
- 
--	if (!ctx->hash || !ctx->signature)
-+	if (!ctx->signature)
- 		return -ENOMEM;
- 
- 	return 0;
 -- 
 2.56.1
 
