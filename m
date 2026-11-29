@@ -2,151 +2,148 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEAC606A324
-	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 06:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17178606A31C
+	for <u-boot@archiver.kernel.org>; Sun, 29 Nov 2026 06:54:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eFUBb9n3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e6Y088jO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rrZ8Sy44;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfC2eHYO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DC45680D45;
-	Sun, 29 Nov 2026 06:54:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9445480C7B;
+	Sun, 29 Nov 2026 06:54:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EsCIkb9t1GkP; Sun, 29 Nov 2026 06:54:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D711780C81
+ id SDWpq8Q5tepf; Sun, 29 Nov 2026 06:54:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 044BD80C86
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795935286;
-	b=KtpV262WfKSd+YXMaqC/dJvt79dBz+6eAF8JUb4G3BQZREYH0S2JtFLdYX/z5ZdBjM/R
-	 veTBHoNEO2uvS9tTYjnfGbmxZH4q02MoT7KJkVZx9r9nbiztlIC9YaRNSH9PVraRBurQV
-	 U8FbOckDEedTZyDkT4fAAVxk4bDxTwAfr0uSc9fPtXhLUF/x+HIazCiuDK9Tv2nfuxGvr
-	 /k/+7g5kbi5MDeI8mFR0KBPvHYeu9uuBDfDqkrx+zYBgweZ3JoVnPqd5IOgwWvFpgRL3h
-	 eVzlHbJI7AI+hRyMIfnDJ+lC2tz+29FMcD2cMw05mf8q8SdRcT7aAUEZlzU/8ftYEpQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1795935290;
+	b=l8rK5QNnThHGEynsErGEVPtf3RQ8/pyTdzLb4g03J8zP5gx4w3wsaak4tbNx5V3MtTD+
+	 Dxw2TMGRdFlW36tZg/EZ5QA5xoW39svY7Wcg/4SmuNJaRTOJcrvRSwQrgFFdZ6pp/cyoU
+	 4f9I3QzAGBsUvQIaLPmRcJlExSCDDxVMMn4jND587nytSAWbTui55J4DzfhYI0T0eyFc6
+	 BEhI+M7y/eew1ueSNDwbwgMcCLd0N9EHY4NxLVF4LstyiLdWVbr7VRjO1fsIQDoRDNyDW
+	 MMTV2mLSXoOz6nFR4yvpH7Tcl//O4bqv8Mnbat/bL+CQR9fjgP9uOlm5aWX7AVXln6w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795935286;
+	c=relaxed/relaxed; t=1795935290;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=i507uutxuNsrxk6rqFGTSfl8ikKe9cFg3/wVpsPMNN0=;
-	b=lGxQWALZfdQ1XIuVcXpa0qsSK8OErendx6JM2+qxPr6biMJr6e2RqLxcH2xsG9t8Nh3Z
-	 PjkAVR+u5n7yxmoQfVrCYH/02bHsM/IDUET/XDPqQXvyuUWhWjOUTzKdCg86MIhW8lW0s
-	 HvSjiv98lnspePgzO6l1uN6613FBLbzxyCDbYH0zmUYoukSHYOlJurxIGcUo3iZ2kLRar
-	 MRB7Pvzs2furJT3OaoFMPPo6vibLFG1WQ74LpzkhOonMPWJorgoqR9F6FMP1CtfYgFmTj
-	 NGvpQezttz3ljSn5vBg7vTTvFRvq+f/ui/hgF6JfyEUJPhbgg5w/0LPbyVDVsRi+Z7A==
+	bh=eItzqfRNFVlNOb2z5oqhBCWrn99rqM4rZlQpuUjNBA4=;
+	b=OEwywrfuEqET30iRLNdLGyPourgHDu950MRuN97faUN9WF8lgegTy7WkubS7oTTfSmMn
+	 96P/5WX0ql5nBN2mqPX/SvLTfZwiFNpMLlVDizrhsrBnPXMhJrzIDfAq106kWgLjbwyRn
+	 LOle+iTytrr/AuEqEPAg1rrrCjq+G4sghNE8JMoqwMHkB24mb4/uggT9dVWvvYBfnm2PI
+	 aF0yTy4N1uVH2YR5h2yI2CzMSo4acsqeIMjear1iqpNSk1UWbU5jpoZC45zYsDQ1/so7E
+	 E6yHhGjiplJtCjNtocg5f9xgPLHBnE1+T8+kv3CuuirpqBG/RgXD3XVokjW4PUStOqA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e6Y088jO;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1795935286;
-	bh=i507uutxuNsrxk6rqFGTSfl8ikKe9cFg3/wVpsPMNN0=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=eFUBb9n3EBFFbuYrf3RPL39Pj7M9FATijKc/1oXTcbNs68uIDG6AwV5HpnISflCg0
-	 b8AtKSIUA3aeBpEjpFUq2XekvEzVSxYvgp58rOrdtE9fVMlJtE8z3tmr0mz5UMPLFB
-	 88fKCxe6qZSULgKJ5VKe+WQTOGVD2uE85tRujaPcJkVGBJ5XV6weawDehkLjeuV+oW
-	 /WiwzPGggvHW4qzNRTyPua9At5k77kHOUwTfUc+hnIgHUy8zZrRWcG1xH4teyqf0PH
-	 Qxvq3zflUyV+VrJI3F51k7Omnd9G+in56fVQN1h5GrGU5onNksygEab3CA7KJ0mXUX
-	 FNrl1aSviTGKA==
+	d=lists.u-boot-project.org; s=default; t=1795935290;
+	bh=eItzqfRNFVlNOb2z5oqhBCWrn99rqM4rZlQpuUjNBA4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=rrZ8Sy44ekR0LOINpB5/LSbwbNT32ECD8wbThwJ4mU8aL+tmwFLfrw82FPuGlL63t
+	 /B1H0BjWHeGc3xbxROveYZbsJ3rcuErQvmLyyVM+KRCqzaVTpZq9NMw1HiUn6IWhRf
+	 nWCrIU1/wNOApIxw9h0ptSEFNCs7xjZe8DvMssCqDz2M3r1zfKH53bW8wjpiChbg9B
+	 S8j1u2kaafX015IaIwbSkhdLzqaBr7H61pt2v3QzbR8qd8SxgxD9nGaGbbYpAdJvVq
+	 hvkUZSeewdu8brzT+/eGSit2LJLouAp+p13/aJ/VHQ7SaHE9JiZzgCrdtWRpfKl5iB
+	 yPl7JuS6k4rLQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D711780C81;
-	Sun, 29 Nov 2026 06:54:45 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id A654149D
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 044BD80C86;
+	Sun, 29 Nov 2026 06:54:50 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id EBBDA9C7
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 9823380C81
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:44 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id DD37460616
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zFlOfnmoYJ9k for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 06:54:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A25A680C7B
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32a"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5gfrGNRNpWiN for <u-boot@lists.u-boot-project.org>;
+ Sun, 29 Nov 2026 06:54:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6067E60612
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::233"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32a; helo=mail-ot1-x32a.google.com;
+ client-ip=2607:f8b0:4864:20::233; helo=mail-oi1-x233.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=e6Y088jO
-Received: from mail-ot1-x32a.google.com (mail-ot1-x32a.google.com
- [IPv6:2607:f8b0:4864:20::32a])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A25A680C7B
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:42 +0000 (UTC)
-Received: by mail-ot1-x32a.google.com with SMTP id
- 46e09a7af769-862bb0a189aso4083166a34.1
- for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:54:42 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=vfC2eHYO
+Received: from mail-oi1-x233.google.com (mail-oi1-x233.google.com
+ [IPv6:2607:f8b0:4864:20::233])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6067E60612
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 06:54:43 +0000 (UTC)
+Received: by mail-oi1-x233.google.com with SMTP id
+ 5614622812f47-57e4bd7fb1eso2023272b6e.0
+ for <u-boot@lists.u-boot-project.org>; Sat, 28 Nov 2026 22:54:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1795935281; x=1796540081;
+ d=gmail.com; s=20260707; t=1795935283; x=1796540083;
  darn=lists.u-boot-project.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=i507uutxuNsrxk6rqFGTSfl8ikKe9cFg3/wVpsPMNN0=;
- b=e6Y088jOz6uG0zutTaodTzPcGTpdIdncC2+2o1hQb1BKJl+CJeJhg1s7fQ3Vn4wuTo
- PSF78dwkezWXR/8xD8JuupTZ+xP0oej96yJcxWBRWut6U5e00DOsX6Fgmoot70yfmmCw
- n5rFJ2wGAedsK2mKtPzio5oczMxuNuHS2JHn2W7MYb8qH+ohei3MpXuOfOPwOv895WoG
- aQI7XbNxol8v/RfjpMweDPkTfa0e7/n1/NxHRfc7gT0VJldldXaKEteuxSAoVwBxit+S
- nClSKifUg3aY+YomsphcGiTi7nLZcretEB//M/1dUZBd2y0GpXuVG2AqRCyf0oxyyVQc
- jUfg==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=eItzqfRNFVlNOb2z5oqhBCWrn99rqM4rZlQpuUjNBA4=;
+ b=vfC2eHYOAJqBIhW9g8c6KGvS3F1gA34pLr+LXtvptliEdTTuITU4pFUk99qBXqXodO
+ Zdc2mdp8XHe4znocNKxEbTUeS6yAwKYktP+6jpNnfzSII4bk5L4FFKhCKHfZilW8w6Zp
+ ENVd6Qz6zGUFNyDPsGCkjX8+9b8xB4JoGXPKi1kpp5cGdps/Fs6h9FU1prMeFq+JZSpO
+ DKjKP5aXjXkOEo3wy4yYd/7mWQ7Yh8vxCjy4p1fDsjrNFPue/xTel1AiWje29uYvOmCL
+ w0Nm+pFTSOFRLdnqZYdS2Iuvt0SYNEftSo2rx8W0CXu40Y+6xyrGU9BnuoUUqqW5tlmF
+ N2Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795935281; x=1796540081;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=i507uutxuNsrxk6rqFGTSfl8ikKe9cFg3/wVpsPMNN0=;
- b=epB8evxkfJYOP4YGZIBxGhY0UrpPBykgeH8wwO1y+2KMMyOOVMOmKMMy3U4a2okxZB
- uihKCdcQhFIf2+ZoBWZSDO3hj5QbTz1Fu9ClJpTTcTk9ypnpTEp9KxsCFbFk1uNZrr04
- gIXAqVSA4+87A101rDkYBgSDjvK/8ArfYKid55E4fPSUvDpmou/29fqdtr6Ave0Xc0Sn
- krkd3LAOT/ogwnwZDwid5C0rB/Cc8x+9j/GX60SXI9+ji+Xuwg8AP2REEa6has39mVc3
- S82kH7BO3unfDooh/BH940yy4YEQSl2I+7FyUsF2caig1hMIYWK4Od4Jon18+VfPy7jC
- U3rA==
-X-Gm-Message-State: APuU4Z8fbwQNc25Jo6LfUTeEpuV7EEYOiNxKSnf8WSqP12YBAuB+vzh0
- b29Vlx4A4yCeyK17lKXTwSDP0DlLbfCRuY2DUnv7/OO5vBJxJdOyvvmT
-X-Gm-Gg: AZFdTZfdp+5rU4ZdEdrd43k9aQtbDeNWkSsUYawP0ueZ0nvycwElJJEj45ivAPE25RY
- dMw8VM4AHywutjHMEHItNQGpffdnJN6h3NIyJgV2WEfdDnbdWOrd44ouZTO6+/c4hVJteCkcRPa
- t/brg8BEowO2cNQGP9uKTQYbYTuZMXQKvbyEixMs0S7RxGs8o0QidQ8rJHM4O22tKVDZXfTp6bA
- TLTHN1eVmDT6IKUxo13GibOrFfjvMjvS+QDy7L374KF+ewutJANpofjGPrLIyuBkrew+NxCijD6
- E8e6o01qAwg4F8GateXk32Kxs2aGvkUvmIIMp3arbg6bqZQKHejske9/R0IzBStX7Z+Ksyoou1i
- fdDr3XZrt18szOx+rSzguxGZI0imp7dx+5Gs81DdXyoApEKEMFg+QJE4gKMPjy0fpTLnNYl3DMi
- 4yxihzr+NjNBdIyUi7cCQ47LQd1l9hJN1QtsKJmQMH0AIk054UlFLmpi6A1LpNSrcc6i2Pzbxwx
- spSCk6uI3HMAxO4PaqIkaF0BFI4a/BADYRpeu7/V0Bu2AK55jrE1inxDQpbM2ueW0t6CYNagy+G
- 9icxsfIwh5MwUiHqaE5zMkXvNQs3EjkAMH4oOixUBcY3MBKU8nNFZK+0LRiIIZpvYdadCyUFprX
- 2s6nMlXB/wMFIsmyBGjNNaDk3V9SU/eZFVXm1tt00+x8NtonnQ/CxVa5fwX2zlazTMbr5OmBDYc
- 8mr4toayHFZRP0ZgxmuinTJKzEeUFw91AZ5vmXJuryoLUWC9677S5qpBMJSgcEGYzZXQdcI/HlJ
- cR/
-X-Received: by 2002:a05:6808:c1cc:b0:4f5:7723:4c9c with SMTP id
- 5614622812f47-57a0ab26d6dmr27542527b6e.30.1795935281133; 
- Sat, 28 Nov 2026 22:54:41 -0800 (PST)
+ d=1e100.net; s=20260707; t=1795935283; x=1796540083;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=eItzqfRNFVlNOb2z5oqhBCWrn99rqM4rZlQpuUjNBA4=;
+ b=ah6R8W50OAM1Z1tGlyC177FLZ3qzn6TauYTdDnDEPa16rv2AJ5qm5x8j3MTLptyzoW
+ 4syKHDrHR/+Ipl0XwwWNOVESqwblVEa52m3wzMffCLn+44x5BD8LYCySEO9LBwl32xIX
+ bBhKJWGbVwVNyX2yeBwmP5H+3VRoOjqmEz5ndXkWxP6d+do+u2pkfYEV+NIfJf5fNZbd
+ y+v6gKQYc/sW1lRjd0uzhedNEDzpz+1OmCYowpRZT49GD6sAnsZm0zV6sh8zOJamVLkE
+ znmyW6MOubHNvz3ubRfB4zFrIaoha0fxSzxdl8T+ZOgIK0ARSlfrmtDedXhNCGmu7cJn
+ hu8g==
+X-Gm-Message-State: APuU4Z9Owv/E/unC4Lml+jsoh8bQvJxO1HXY6VAPpN0x7aufpjVOollk
+ LjVb7OiKOo1q+0Xkw4b76iQZsL2iOeq7W31eS/OPFOaf7ZBEytlPpxBpGxyIvsTn
+X-Gm-Gg: AZFdTZeu0iQE/i/6XRB1eTAXV8rmjQrfvYqXSzL4G/5iNtCc94XKH2sEuNwN8R/Y7in
+ 0XerUFKGrLL9LX+/IZckNCQg5GJuOL4X/yPGQiVmYt2Pe+jLd425xmisa4+DsYCZrvt6CV3JrPW
+ 4GaKhSbK5TFQ21RZ9Vt/H/PrAwNrd6w3fd4Vs9i7hlYnQF3ux96o6U0847QYkRqIJtYFg1nU9EZ
+ MBB44oahx7GOxs6omVGpWwPSpybccDzcFkRb3VKmvzXiuczGNHHnqerabJr2j9jPLmSouezhPHk
+ yZ2qJtqOFe6ZLLV136INSNLbG3jLVZU5ZH9svf9Rbk/zr8VvwjZJaCQMmZnhloWfbdcECNB70ni
+ C0sQ5omcgl0NcfsbPCa+fgwiqiuGO8nSlXmN6SJGCr56UYm4JIKU73rA2rXDJKyNuW4qAIBIXnD
+ Uoo70SeA2GhSgsMwrlNATyoeDQ4CWB5MuqEtjFSn8uPQm0HL+c8KfMQ5E+rJuyrIqUIQoBu2d5q
+ M0fXrQYtjjqG+8n8xvpGre60fRnA/FpU5WLgHPtlJYji9z9x1wrF54BiVMmKgsfek+Zy40WvWCm
+ rmKxQWBRZ3zIngpg1WplaXgu9EuHskLeiCA5BfcMm4oQTucURMO05a1YO22uo8dwLVF7bRyhndK
+ dl0tPnVJeRfUVAWLtkWtWH17qPZ5w7uhljKv6rlDGicQjZYUfyDRgCc486XbTD14ZJyHjOcBHgc
+ k/yvzITCWk6plGGU1lmczw4KGBeJn8FN8HtGzwWVQ4AI0mD1Pzd9DnfhQ=
+X-Received: by 2002:a05:6808:244e:b0:53c:5052:ea07 with SMTP id
+ 5614622812f47-57a06a105b2mr29939635b6e.5.1795935282827; 
+ Sat, 28 Nov 2026 22:54:42 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57a3485a164sm21001063b6e.10.2026.11.28.22.54.39
+ 5614622812f47-57a3485a164sm21001063b6e.10.2026.11.28.22.54.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 28 Nov 2026 22:54:40 -0800 (PST)
+ Sat, 28 Nov 2026 22:54:42 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v2 00/11] net: lwip: serve Fastboot over UDP and TCP
-Date: Sat, 28 Nov 2026 23:54:31 -0700
-Message-Id: <20261128-submit-lwip-fastboot-v1-v2-0-2cac7858b38f@gmail.com>
+Date: Sat, 28 Nov 2026 23:54:32 -0700
+Subject: [PATCH v2 01/11] net: fastboot: separate the UDP protocol from the
+ network stack
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0K6dgxTDIgr7mFY0DKFMUBJW1FDu
- LsFD2DyNy/57/9VeHJMXtySVTha2LOdIshTInTfTB0Bt5GFTGWOKDPwTzVygOHFM5jGB2VtgAU
- BixZzVShVYimiPTsy/D6W7/WPo/ogHfa5vdGzD9Z9jusF997/l5gUsotGMuaq0KRVNzY8nLUdR
- b1t2xcRhkPR0AAAAA==
-X-Change-ID: 20261123-submit-lwip-fastboot-v1-17d16b7bb919
+Message-Id: <20261128-submit-lwip-fastboot-v1-v2-1-2cac7858b38f@gmail.com>
+References: <20261128-submit-lwip-fastboot-v1-v2-0-2cac7858b38f@gmail.com>
+In-Reply-To: <20261128-submit-lwip-fastboot-v1-v2-0-2cac7858b38f@gmail.com>
 To: Jerome Forissier <jerome.forissier@arm.com>, 
  Mattijs Korpershoek <mkorpershoek@kernel.org>
 Cc: u-boot@lists.u-boot-project.org, 
@@ -174,83 +171,660 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow hosts to use Fastboot over Ethernet on U-Boot builds that use
-lwIP. The UDP server shares the legacy protocol handler so both stacks
-negotiate a session and give the host one response per sequenced request.
-The TCP server handles length-prefixed frames across segment boundaries.
+Move the Fastboot UDP packet handling into a common file and leave the
+legacy network calls in a transport wrapper. This keeps the current
+protocol behavior while allowing another network stack to provide the
+packet buffer and transmission operations.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Changes in v2:
-- Extract the UDP handler without changing legacy behavior, then fix Query
-  retries, Init negotiation and sequenced reads in separate patches.
-- Invalidate an interrupted download so a new session cannot boot or
-  flash a partial image. Preserve board boot commands that do not need
-  a download.
-- Keep the UDP sequence available for an Init retried after a running
-  command. Preserve Error replies to unknown packet IDs.
-- Wire each transport into the fastboot command in the patch that adds
-  it, document the transport interfaces and share the TCP port definition.
-- Start IPv6 when each lwIP listener opens, without delaying IPv4.
-- Add sandbox tests for UDP retransmission, TCP framing and listener
-  startup.
-- Link to v1: https://patch.msgid.link/20261123-submit-lwip-fastboot-v1-v1-0-34c1eff8b1f0@gmail.com
+ MAINTAINERS                |   1 +
+ include/net/fastboot_udp.h |   7 ++
+ net/Makefile               |   2 +-
+ net/fastboot-udp-common.c  | 274 +++++++++++++++++++++++++++++++++++++++++++++
+ net/fastboot_udp.c         | 268 +-------------------------------------------
+ 5 files changed, 288 insertions(+), 264 deletions(-)
 
----
-James Hilliard (11):
-      net: fastboot: separate the UDP protocol from the network stack
-      net: fastboot: pass complete UDP packets to transport
-      net: fastboot: preserve UDP reply cache across Query
-      fastboot: reject boot and flash after an interrupted download
-      net: fastboot: negotiate the UDP packet size on Init
-      net: fastboot: reply once per sequenced UDP request
-      test: dm: exercise Fastboot UDP sequencing and retries
-      net: lwip: let UDP senders avoid neighbor queues
-      net: lwip: add UDP Fastboot server
-      net: lwip: add TCP Fastboot server
-      test: dm: exercise Fastboot TCP framing and lwIP listener startup
+diff --git a/MAINTAINERS b/MAINTAINERS
+index e8350b26c20..40cb39dfce0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1048,6 +1048,7 @@ F:	include/net/fastboot_tcp.h
+ F:	include/net/fastboot_udp.h
+ F:	drivers/fastboot/
+ F:	drivers/usb/gadget/f_fastboot.c
++F:	net/fastboot-udp-common.c
+ F:	net/fastboot_tcp.c
+ F:	net/fastboot_udp.c
+ F:	test/dm/fastboot.c
+diff --git a/include/net/fastboot_udp.h b/include/net/fastboot_udp.h
+index d4382c0a0e0..b50863964f5 100644
+--- a/include/net/fastboot_udp.h
++++ b/include/net/fastboot_udp.h
+@@ -11,4 +11,11 @@
+  */
+ void fastboot_udp_start_server(void);
+ 
++/* Transport hooks used by the common UDP protocol engine. */
++uchar *fastboot_udp_tx_buffer(void);
++void fastboot_udp_output(unsigned int len);
++
++void fastboot_udp_input(uchar *packet, unsigned int len);
++void fastboot_udp_init(void);
++
+ #endif /* __NET_FASTBOOT_H__ */
+diff --git a/net/Makefile b/net/Makefile
+index 5a04852a4de..f79984ed586 100644
+--- a/net/Makefile
++++ b/net/Makefile
+@@ -23,7 +23,7 @@ obj-$(CONFIG_CMD_PCAP) += pcap.o
+ obj-$(CONFIG_CMD_RARP) += rarp.o
+ obj-$(CONFIG_CMD_SNTP) += sntp.o
+ obj-$(CONFIG_CMD_TFTPBOOT) += tftp.o
+-obj-$(CONFIG_$(PHASE_)UDP_FUNCTION_FASTBOOT)  += fastboot_udp.o
++obj-$(CONFIG_$(PHASE_)UDP_FUNCTION_FASTBOOT)  += fastboot_udp.o fastboot-udp-common.o
+ obj-$(CONFIG_$(PHASE_)TCP_FUNCTION_FASTBOOT)  += fastboot_tcp.o
+ obj-$(CONFIG_CMD_WOL)  += wol.o
+ obj-$(CONFIG_PROT_UDP) += udp.o
+diff --git a/net/fastboot-udp-common.c b/net/fastboot-udp-common.c
+new file mode 100644
+index 00000000000..95f2fa310dd
+--- /dev/null
++++ b/net/fastboot-udp-common.c
+@@ -0,0 +1,274 @@
++// SPDX-License-Identifier: BSD-2-Clause
++/*
++ * Copyright (C) 2016 The Android Open Source Project
++ */
++
++#include <command.h>
++#include <fastboot.h>
++#include <net.h>
++#include <net/fastboot_udp.h>
++#include <linux/printk.h>
++
++enum {
++	FASTBOOT_ERROR = 0,
++	FASTBOOT_QUERY = 1,
++	FASTBOOT_INIT = 2,
++	FASTBOOT_FASTBOOT = 3,
++};
++
++struct __packed fastboot_header {
++	uchar id;
++	uchar flags;
++	unsigned short seq;
++};
++
++#define PACKET_SIZE 1024
++#define DATA_SIZE (PACKET_SIZE - sizeof(struct fastboot_header))
++
++/* Sequence number sent for every packet */
++static unsigned short sequence_number = 1;
++static const unsigned short packet_size = PACKET_SIZE;
++static const unsigned short udp_version = 1;
++
++/* Keep track of last packet for resubmission */
++static uchar last_packet[PACKET_SIZE];
++static unsigned int last_packet_len;
++
++/**
++ * fastboot_udp_send_response() - Send an response into UDP
++ *
++ * @response: Response to send
++ */
++static void fastboot_udp_send_response(const char *response)
++{
++	uchar *packet;
++	uchar *packet_base;
++	int len = 0;
++
++	struct fastboot_header response_header = {
++		.id = FASTBOOT_FASTBOOT,
++		.flags = 0,
++		.seq = htons(sequence_number)
++	};
++	++sequence_number;
++	packet = fastboot_udp_tx_buffer();
++	packet_base = packet;
++
++	/* Write headers */
++	memcpy(packet, &response_header, sizeof(response_header));
++	packet += sizeof(response_header);
++	/* Write response */
++	memcpy(packet, response, strlen(response));
++	packet += strlen(response);
++
++	len = packet - packet_base;
++
++	/* Save packet for retransmitting */
++	last_packet_len = len;
++	memcpy(last_packet, packet_base, last_packet_len);
++
++	fastboot_udp_output(len);
++}
++
++/**
++ * fastboot_timed_send_info() - Send INFO packet every 30 seconds
++ *
++ * @msg: String describing the reason for waiting
++ *
++ * Send an INFO packet during long commands based on timer. An INFO packet
++ * is sent if the time is 30 seconds after start. Else, noop.
++ */
++static void fastboot_timed_send_info(const char *msg)
++{
++	static ulong start;
++	char response[FASTBOOT_RESPONSE_LEN] = {0};
++
++	/* Initialize timer */
++	if (start == 0)
++		start = get_timer(0);
++	ulong time = get_timer(start);
++	/* Send INFO packet to host every 30 seconds */
++	if (time >= 30000) {
++		start = get_timer(0);
++		fastboot_response("INFO", response, "%s", msg);
++		fastboot_udp_send_response(response);
++	}
++}
++
++/**
++ * fastboot_send() - Sends a packet in response to received fastboot packet
++ *
++ * @header: Header for response packet
++ * @fastboot_data: Pointer to received fastboot data
++ * @fastboot_data_len: Length of received fastboot data
++ * @retransmit: Nonzero if sending last sent packet
++ */
++static void fastboot_send(struct fastboot_header header, char *fastboot_data,
++			  unsigned int fastboot_data_len, uchar retransmit)
++{
++	uchar *packet;
++	uchar *packet_base;
++	int len = 0;
++	const char *error_msg = "An error occurred.";
++	short tmp;
++	struct fastboot_header response_header = header;
++	static char command[FASTBOOT_COMMAND_LEN];
++	static int cmd = -1;
++	static bool pending_command;
++	char response[FASTBOOT_RESPONSE_LEN] = {0};
++
++	/*
++	 * We will always be sending some sort of packet, so
++	 * cobble together the packet headers now.
++	 */
++	packet = fastboot_udp_tx_buffer();
++	packet_base = packet;
++
++	/* Resend last packet */
++	if (retransmit) {
++		memcpy(packet, last_packet, last_packet_len);
++		fastboot_udp_output(last_packet_len);
++		return;
++	}
++
++	response_header.seq = htons(response_header.seq);
++	memcpy(packet, &response_header, sizeof(response_header));
++	packet += sizeof(response_header);
++
++	switch (header.id) {
++	case FASTBOOT_QUERY:
++		tmp = htons(sequence_number);
++		memcpy(packet, &tmp, sizeof(tmp));
++		packet += sizeof(tmp);
++		break;
++	case FASTBOOT_INIT:
++		tmp = htons(udp_version);
++		memcpy(packet, &tmp, sizeof(tmp));
++		packet += sizeof(tmp);
++		tmp = htons(packet_size);
++		memcpy(packet, &tmp, sizeof(tmp));
++		packet += sizeof(tmp);
++		break;
++	case FASTBOOT_ERROR:
++		memcpy(packet, error_msg, strlen(error_msg));
++		packet += strlen(error_msg);
++		break;
++	case FASTBOOT_FASTBOOT:
++		if (cmd == FASTBOOT_COMMAND_DOWNLOAD) {
++			if (!fastboot_data_len && !fastboot_data_remaining()) {
++				fastboot_data_complete(response);
++			} else {
++				fastboot_data_download(fastboot_data,
++						       fastboot_data_len,
++						       response);
++			}
++		} else if (!pending_command) {
++			strlcpy(command, fastboot_data,
++				min((size_t)fastboot_data_len + 1,
++				    sizeof(command)));
++			pending_command = true;
++		} else {
++			cmd = fastboot_handle_command(command, response);
++			pending_command = false;
++
++			if (!strncmp(FASTBOOT_MULTIRESPONSE_START, response, 4)) {
++				while (1) {
++					/* Call handler to obtain next response */
++					fastboot_multiresponse(cmd, response);
++
++					/*
++					 * Send more responses or break to send
++					 * final OKAY/FAIL response
++					 */
++					if (strncmp("OKAY", response, 4) &&
++					    strncmp("FAIL", response, 4))
++						fastboot_udp_send_response(response);
++					else
++						break;
++				}
++			}
++		}
++		/*
++		 * Sent some INFO packets, need to update sequence number in
++		 * header
++		 */
++		if (header.seq != sequence_number) {
++			response_header.seq = htons(sequence_number);
++			memcpy(packet_base, &response_header,
++			       sizeof(response_header));
++		}
++		/* Write response to packet */
++		memcpy(packet, response, strlen(response));
++		packet += strlen(response);
++		break;
++	default:
++		pr_err("ID %d not implemented.\n", header.id);
++		return;
++	}
++
++	len = packet - packet_base;
++
++	/* Save packet for retransmitting */
++	last_packet_len = len;
++	memcpy(last_packet, packet_base, last_packet_len);
++
++	fastboot_udp_output(len);
++
++	fastboot_handle_boot(cmd, strncmp("OKAY", response, 4) == 0);
++
++	if (!strncmp("OKAY", response, 4) || !strncmp("FAIL", response, 4))
++		cmd = -1;
++}
++
++/**
++ * fastboot_udp_input() - Process an incoming UDP payload.
++ *
++ * @packet: Pointer to incoming UDP packet
++ * @len: Packet length
++ */
++void fastboot_udp_input(uchar *packet, unsigned int len)
++{
++	struct fastboot_header header;
++	char fastboot_data[DATA_SIZE] = {0};
++	unsigned int fastboot_data_len = 0;
++
++	if (len < sizeof(struct fastboot_header) || len > PACKET_SIZE)
++		return;
++	memcpy(&header, packet, sizeof(header));
++	header.flags = 0;
++	header.seq = ntohs(header.seq);
++	packet += sizeof(header);
++	len -= sizeof(header);
++
++	switch (header.id) {
++	case FASTBOOT_QUERY:
++		fastboot_send(header, fastboot_data, 0, 0);
++		break;
++	case FASTBOOT_INIT:
++	case FASTBOOT_FASTBOOT:
++		fastboot_data_len = len;
++		if (len > 0)
++			memcpy(fastboot_data, packet, len);
++		if (header.seq == sequence_number) {
++			fastboot_send(header, fastboot_data,
++				      fastboot_data_len, 0);
++			sequence_number++;
++		} else if (header.seq == sequence_number - 1) {
++			/* Retransmit last sent packet */
++			fastboot_send(header, fastboot_data,
++				      fastboot_data_len, 1);
++		}
++		break;
++	default:
++		pr_err("ID %d not implemented.\n", header.id);
++		header.id = FASTBOOT_ERROR;
++		fastboot_send(header, fastboot_data, 0, 0);
++		break;
++	}
++}
++
++void fastboot_udp_init(void)
++{
++	if (IS_ENABLED(CONFIG_FASTBOOT_FLASH))
++		fastboot_set_progress_callback(fastboot_timed_send_info);
++}
+diff --git a/net/fastboot_udp.c b/net/fastboot_udp.c
+index d1479510d61..606ace1e89f 100644
+--- a/net/fastboot_udp.c
++++ b/net/fastboot_udp.c
+@@ -3,289 +3,34 @@
+  * Copyright (C) 2016 The Android Open Source Project
+  */
+ 
+-#include <command.h>
+-#include <fastboot.h>
+ #include <net.h>
+ #include <net/fastboot_udp.h>
+-#include <linux/printk.h>
+-
+-enum {
+-	FASTBOOT_ERROR = 0,
+-	FASTBOOT_QUERY = 1,
+-	FASTBOOT_INIT = 2,
+-	FASTBOOT_FASTBOOT = 3,
+-};
+-
+-struct __packed fastboot_header {
+-	uchar id;
+-	uchar flags;
+-	unsigned short seq;
+-};
+-
+-#define PACKET_SIZE 1024
+-#define DATA_SIZE (PACKET_SIZE - sizeof(struct fastboot_header))
+-
+-/* Sequence number sent for every packet */
+-static unsigned short sequence_number = 1;
+-static const unsigned short packet_size = PACKET_SIZE;
+-static const unsigned short udp_version = 1;
+-
+-/* Keep track of last packet for resubmission */
+-static uchar last_packet[PACKET_SIZE];
+-static unsigned int last_packet_len;
+ 
+ static struct in_addr fastboot_remote_ip;
+-/* The UDP port at their end */
+ static int fastboot_remote_port;
+-/* The UDP port at our end */
+ static int fastboot_our_port;
+ 
+-/**
+- * fastboot_udp_send_response() - Send an response into UDP
+- *
+- * @response: Response to send
+- */
+-static void fastboot_udp_send_response(const char *response)
+-{
+-	uchar *packet;
+-	uchar *packet_base;
+-	int len = 0;
+-
+-	struct fastboot_header response_header = {
+-		.id = FASTBOOT_FASTBOOT,
+-		.flags = 0,
+-		.seq = htons(sequence_number)
+-	};
+-	++sequence_number;
+-	packet = net_tx_packet + net_eth_hdr_size() + IP_UDP_HDR_SIZE;
+-	packet_base = packet;
+-
+-	/* Write headers */
+-	memcpy(packet, &response_header, sizeof(response_header));
+-	packet += sizeof(response_header);
+-	/* Write response */
+-	memcpy(packet, response, strlen(response));
+-	packet += strlen(response);
+-
+-	len = packet - packet_base;
+-
+-	/* Save packet for retransmitting */
+-	last_packet_len = len;
+-	memcpy(last_packet, packet_base, last_packet_len);
+-
+-	net_send_udp_packet(net_server_ethaddr, fastboot_remote_ip,
+-			    fastboot_remote_port, fastboot_our_port, len);
+-}
+-
+-/**
+- * fastboot_timed_send_info() - Send INFO packet every 30 seconds
+- *
+- * @msg: String describing the reason for waiting
+- *
+- * Send an INFO packet during long commands based on timer. An INFO packet
+- * is sent if the time is 30 seconds after start. Else, noop.
+- */
+-static void fastboot_timed_send_info(const char *msg)
++uchar *fastboot_udp_tx_buffer(void)
+ {
+-	static ulong start;
+-	char response[FASTBOOT_RESPONSE_LEN] = {0};
+-
+-	/* Initialize timer */
+-	if (start == 0)
+-		start = get_timer(0);
+-	ulong time = get_timer(start);
+-	/* Send INFO packet to host every 30 seconds */
+-	if (time >= 30000) {
+-		start = get_timer(0);
+-		fastboot_response("INFO", response, "%s", msg);
+-		fastboot_udp_send_response(response);
+-	}
++	return net_tx_packet + net_eth_hdr_size() + IP_UDP_HDR_SIZE;
+ }
+ 
+-/**
+- * fastboot_send() - Sends a packet in response to received fastboot packet
+- *
+- * @header: Header for response packet
+- * @fastboot_data: Pointer to received fastboot data
+- * @fastboot_data_len: Length of received fastboot data
+- * @retransmit: Nonzero if sending last sent packet
+- */
+-static void fastboot_send(struct fastboot_header header, char *fastboot_data,
+-			  unsigned int fastboot_data_len, uchar retransmit)
++void fastboot_udp_output(unsigned int len)
+ {
+-	uchar *packet;
+-	uchar *packet_base;
+-	int len = 0;
+-	const char *error_msg = "An error occurred.";
+-	short tmp;
+-	struct fastboot_header response_header = header;
+-	static char command[FASTBOOT_COMMAND_LEN];
+-	static int cmd = -1;
+-	static bool pending_command;
+-	char response[FASTBOOT_RESPONSE_LEN] = {0};
+-
+-	/*
+-	 * We will always be sending some sort of packet, so
+-	 * cobble together the packet headers now.
+-	 */
+-	packet = net_tx_packet + net_eth_hdr_size() + IP_UDP_HDR_SIZE;
+-	packet_base = packet;
+-
+-	/* Resend last packet */
+-	if (retransmit) {
+-		memcpy(packet, last_packet, last_packet_len);
+-		net_send_udp_packet(net_server_ethaddr, fastboot_remote_ip,
+-				    fastboot_remote_port, fastboot_our_port,
+-				    last_packet_len);
+-		return;
+-	}
+-
+-	response_header.seq = htons(response_header.seq);
+-	memcpy(packet, &response_header, sizeof(response_header));
+-	packet += sizeof(response_header);
+-
+-	switch (header.id) {
+-	case FASTBOOT_QUERY:
+-		tmp = htons(sequence_number);
+-		memcpy(packet, &tmp, sizeof(tmp));
+-		packet += sizeof(tmp);
+-		break;
+-	case FASTBOOT_INIT:
+-		tmp = htons(udp_version);
+-		memcpy(packet, &tmp, sizeof(tmp));
+-		packet += sizeof(tmp);
+-		tmp = htons(packet_size);
+-		memcpy(packet, &tmp, sizeof(tmp));
+-		packet += sizeof(tmp);
+-		break;
+-	case FASTBOOT_ERROR:
+-		memcpy(packet, error_msg, strlen(error_msg));
+-		packet += strlen(error_msg);
+-		break;
+-	case FASTBOOT_FASTBOOT:
+-		if (cmd == FASTBOOT_COMMAND_DOWNLOAD) {
+-			if (!fastboot_data_len && !fastboot_data_remaining()) {
+-				fastboot_data_complete(response);
+-			} else {
+-				fastboot_data_download(fastboot_data,
+-						       fastboot_data_len,
+-						       response);
+-			}
+-		} else if (!pending_command) {
+-			strlcpy(command, fastboot_data,
+-				min((size_t)fastboot_data_len + 1,
+-				    sizeof(command)));
+-			pending_command = true;
+-		} else {
+-			cmd = fastboot_handle_command(command, response);
+-			pending_command = false;
+-
+-			if (!strncmp(FASTBOOT_MULTIRESPONSE_START, response, 4)) {
+-				while (1) {
+-					/* Call handler to obtain next response */
+-					fastboot_multiresponse(cmd, response);
+-
+-					/*
+-					 * Send more responses or break to send
+-					 * final OKAY/FAIL response
+-					 */
+-					if (strncmp("OKAY", response, 4) &&
+-					    strncmp("FAIL", response, 4))
+-						fastboot_udp_send_response(response);
+-					else
+-						break;
+-				}
+-			}
+-		}
+-		/*
+-		 * Sent some INFO packets, need to update sequence number in
+-		 * header
+-		 */
+-		if (header.seq != sequence_number) {
+-			response_header.seq = htons(sequence_number);
+-			memcpy(packet_base, &response_header,
+-			       sizeof(response_header));
+-		}
+-		/* Write response to packet */
+-		memcpy(packet, response, strlen(response));
+-		packet += strlen(response);
+-		break;
+-	default:
+-		pr_err("ID %d not implemented.\n", header.id);
+-		return;
+-	}
+-
+-	len = packet - packet_base;
+-
+-	/* Save packet for retransmitting */
+-	last_packet_len = len;
+-	memcpy(last_packet, packet_base, last_packet_len);
+-
+ 	net_send_udp_packet(net_server_ethaddr, fastboot_remote_ip,
+ 			    fastboot_remote_port, fastboot_our_port, len);
+-
+-	fastboot_handle_boot(cmd, strncmp("OKAY", response, 4) == 0);
+-
+-	if (!strncmp("OKAY", response, 4) || !strncmp("FAIL", response, 4))
+-		cmd = -1;
+ }
+ 
+-/**
+- * fastboot_handler() - Incoming UDP packet handler.
+- *
+- * @packet: Pointer to incoming UDP packet
+- * @dport: Destination UDP port
+- * @sip: Source IP address
+- * @sport: Source UDP port
+- * @len: Packet length
+- */
+ static void fastboot_handler(uchar *packet, unsigned int dport,
+ 			     struct in_addr sip, unsigned int sport,
+ 			     unsigned int len)
+ {
+-	struct fastboot_header header;
+-	char fastboot_data[DATA_SIZE] = {0};
+-	unsigned int fastboot_data_len = 0;
+-
+ 	if (dport != fastboot_our_port)
+ 		return;
+ 
+ 	fastboot_remote_ip = sip;
+ 	fastboot_remote_port = sport;
+-
+-	if (len < sizeof(struct fastboot_header) || len > PACKET_SIZE)
+-		return;
+-	memcpy(&header, packet, sizeof(header));
+-	header.flags = 0;
+-	header.seq = ntohs(header.seq);
+-	packet += sizeof(header);
+-	len -= sizeof(header);
+-
+-	switch (header.id) {
+-	case FASTBOOT_QUERY:
+-		fastboot_send(header, fastboot_data, 0, 0);
+-		break;
+-	case FASTBOOT_INIT:
+-	case FASTBOOT_FASTBOOT:
+-		fastboot_data_len = len;
+-		if (len > 0)
+-			memcpy(fastboot_data, packet, len);
+-		if (header.seq == sequence_number) {
+-			fastboot_send(header, fastboot_data,
+-				      fastboot_data_len, 0);
+-			sequence_number++;
+-		} else if (header.seq == sequence_number - 1) {
+-			/* Retransmit last sent packet */
+-			fastboot_send(header, fastboot_data,
+-				      fastboot_data_len, 1);
+-		}
+-		break;
+-	default:
+-		pr_err("ID %d not implemented.\n", header.id);
+-		header.id = FASTBOOT_ERROR;
+-		fastboot_send(header, fastboot_data, 0, 0);
+-		break;
+-	}
++	fastboot_udp_input(packet, len);
+ }
+ 
+ void fastboot_udp_start_server(void)
+@@ -294,10 +39,7 @@ void fastboot_udp_start_server(void)
+ 	printf("Listening for fastboot command on %pI4\n", &net_ip);
+ 
+ 	fastboot_our_port = CONFIG_UDP_FUNCTION_FASTBOOT_PORT;
+-
+-	if (IS_ENABLED(CONFIG_FASTBOOT_FLASH))
+-		fastboot_set_progress_callback(fastboot_timed_send_info);
+-
++	fastboot_udp_init();
+ 	net_set_udp_handler(fastboot_handler);
+ 
+ 	/* zero out server ether in case the server ip has changed */
 
- MAINTAINERS                           |   6 +
- cmd/fastboot.c                        |  16 +-
- drivers/fastboot/Kconfig              |   8 +-
- drivers/fastboot/fb_command.c         |  72 ++++---
- drivers/fastboot/fb_common.c          |   1 +
- include/fastboot.h                    |  26 +++
- include/net/fastboot_tcp.h            |  12 +-
- include/net/fastboot_udp.h            |  49 ++++-
- lib/lwip/lwip/src/core/ipv4/etharp.c  |   4 +
- lib/lwip/lwip/src/core/ipv6/nd6.c     |   4 +
- lib/lwip/lwip/src/core/udp.c          |   3 +
- lib/lwip/lwip/src/include/lwip/pbuf.h |   2 +
- net/Makefile                          |   1 +
- net/fastboot-udp-common.c             | 329 ++++++++++++++++++++++++++++
- net/fastboot_tcp.c                    |   2 -
- net/fastboot_udp.c                    | 303 +++-----------------------
- net/lwip/Makefile                     |   2 +
- net/lwip/fastboot-lwip.h              |  21 ++
- net/lwip/fastboot_tcp.c               | 370 ++++++++++++++++++++++++++++++++
- net/lwip/fastboot_udp.c               | 120 +++++++++++
- net/net.c                             |   3 +
- test/dm/Makefile                      |   4 +
- test/dm/fastboot.c                    |  68 ++++++
- test/dm/fastboot_tcp.c                | 180 ++++++++++++++++
- test/dm/fastboot_udp.c                | 388 ++++++++++++++++++++++++++++++++++
- test/dm/lwip_ipv6.c                   | 128 +++++++++++
- 26 files changed, 1812 insertions(+), 310 deletions(-)
----
-base-commit: d778970a189b977c14f93961d7009f404d895b5b
-base-tree: https://git.u-boot-project.org/u-boot/custodians/u-boot-net.git for-next
-change-id: 20261123-submit-lwip-fastboot-v1-17d16b7bb919
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
