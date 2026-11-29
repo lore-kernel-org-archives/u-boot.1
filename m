@@ -1,30 +1,30 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2324D606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 786FC606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gd1QIdax;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ehi1Lfsa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CjypNnKt
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Vd82aPZM;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dzrn4flx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C1P15tHY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F1542405CB;
-	Mon, 30 Nov 2026 07:18:00 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4DA7A80C88;
+	Mon, 30 Nov 2026 07:18:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jsNTnDzdzDL4; Mon, 30 Nov 2026 07:17:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 77B6A405D6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023079;
-	b=dC2z2kwkneEqlAB8XW2+tAXluE9h01tsXzfHhweejsBsReCgNn3Uwq/M6czQ8ndKoSp5
-	 wq6jbBu5rxbzg+8uXc6IrdY9oRbCoD+n+8ldIlOM8Wf5J6d1CFI5yAFH+6P6rr4QU6wy0
-	 ztZtLGXwhol/LYZF6v3LEjuORLkaIDnVeBNTAFRSlsfx2mirWs+TVnkbX9+HopYYgW8d/
-	 SvEzoaTYMlNVAC5/8UEevLXKz3yDca+7WrCW+f+qND4UoTWyfp+gR0lckzztgYcEldhHO
-	 umXyR0qIqx7okORvVBzVMp6dWZQjxH3WzHyKbU+3Dhzgw9voQ9P5ZbX2fptl1+icLbg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Fb_8nkwXlzbm; Mon, 30 Nov 2026 07:18:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0B44980BDD
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023081;
+	b=Xn61snyHgTe+0MpAiqla1yg3uPUxteWmbmIRfocjgOihIhbyXtGeVh/pkV4JkFium6Vh
+	 YBxgOssT0VuXip29kmSFZptRL032EGIZPUteayJP1jxZhW2zEeyY3NPVhkqLlK12BnHgc
+	 rVL5qX9aI6ogYNi2//Ml9crdz0eVBBBo6KRTihTk8J+RSoH1VcMhQYSNKRZBLUbNQQ1Zp
+	 hQkGYOYnfWeaMuoHz6AHG4kgB5vtwevmPpCawtSxkbY5z4oQ8KU0ZwLN4FJepneqdrLC5
+	 M3Hf/is9X2H+zbZelEoKa5mM/rRtVv3QG3EQPQnHzgXFtZnmTFx37KYZemwUCI1I4yA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796023079;
+	c=relaxed/relaxed; t=1796023081;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,48 +32,51 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=aQL0SKA+/+CHIjv41iIYTyUH2e3GYHt6wcnbiKkwl3E=;
-	b=QUp9DQBzJ2XSFFPT540GetmFA3e4eCZepC+7NxXQUUAPXAw4xcg6GDxNS9ldRRpNnndU
-	 TcmYtTSgNm/iPdiJgLPxdIScuWQICm7144hU6cOkK7pK53ywjITt9+WCykuq3r4d2vTnb
-	 GwBTJzSqj6/AKmZ/wyNDbMXqnQn5CiHVlfx5TZKGEU4dRSfJFPyFwQw9/Lhn/8WYwbe2A
-	 wU+ZVYwFtwq/BXSW5DzBLaS4RrGMLSDdfIr4OSzZkQ2Mf+DOUNhFKoZeg9wrh7L9FRf6Q
-	 H3ruLJWszruU4lOvDyezjDs4xRtSh61km6R1Gez7WqrINDumIFnatebk1kcHR7xkuBQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Mailer:X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=EHYjarEacOahT7OsxjBfeogxrX4TqbVYPoNNyyKmQ+k=;
+	b=YZRphGl06Dx3TLBqiZtY6rEbFWFluwFomsnW2Ecczb/s3D8nuhmaJIv/wKAWee1L0c+e
+	 qLKtcWqi0lvavoOINOcgWWNQjr1dUkkTSmXB5q7IcIBoHowWh58Y3EbfgDdWE0XNqvjqb
+	 RcWIwbrlMtxl90rKs+7LxxhU4ueNkC7nYm5B4cYYcbm+pCS8KBvobG4OKrD4P9CV5RVZb
+	 K1rwxAt8xryX/5f02Pwk2oV8j3NDGXCbe+ejRhY1Q9XLY19Mwn9h9y6SNe/iJM0zRniUV
+	 yE2xBBYuRernBZfz/1l1pbqitTHxCdi3+OHcRB4lgqI5Jkv/buJtiwTX6LkqxPrLFdw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dzrn4flx;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C1P15tHY;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796023079;
-	bh=aQL0SKA+/+CHIjv41iIYTyUH2e3GYHt6wcnbiKkwl3E=;
+	d=lists.u-boot-project.org; s=default; t=1796023081;
+	bh=EHYjarEacOahT7OsxjBfeogxrX4TqbVYPoNNyyKmQ+k=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gd1QIdaxDEvg9k3I9rQJ0HkERlGnQFny2e1of2Fhyo12lipTIFRSazhn+HMCUmX5W
-	 2PYFn0MfEtWEts5wkp2IqjX2Xi9IBe05nsuwP9K8saxD46zUR5kcxFOGoNR9cnJM+0
-	 9vea91jgyUIc5CGy8yODQVOD9HcAHnWZDmR2wiHAhh6bNOn4avFHFGG6YAuFWFYuHD
-	 MJv4kQe9JMD1TryHBTELHwQLvasZNLmf1ZTLoJkSobMDWBPLu15BPEDwEoeZKkd8Oe
-	 D2PJHXswv8c160gQCfIJUZMLAju5KeEnI4gEQSgvTvHQrHpHmOrVGrJKzpDsfZSu4Q
-	 PGSStitxxSztA==
+	b=Vd82aPZMZihVSXSE5ycsVFDCnFraO/tJuUzE4kxkDa1wbtk5VLNPJ4PkjRut5kvZx
+	 O3Hufldb0i/mLpelxWUkGrt17MC0CBqhxUEy/rEYAENMKLkF+Hxu8dRWkiw17sxR0j
+	 1VtgE76sZkzD5gGnKJefMu1PQkueqmabBQRKIuwJAarRNZdeJd4XjMkg0vKB5nEdqA
+	 PSw1eVKS1SgpIS1KpxzWzLmgjqm+kbVj2uBfssE9xrwWuIr3fehkZ/+4+oBWp5fvEu
+	 A+0RLiSi4VxMRWCKZ6sfMMKNl0W44S3bxB8KYLf1ee9JAIptVOwyHRsmYGgmNqSdCI
+	 1RegSa3PstW+Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 77B6A405D6;
-	Mon, 30 Nov 2026 07:17:59 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0B44980BDD;
+	Mon, 30 Nov 2026 07:18:01 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 20274D1
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:35 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id B663A373
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 0626880C3D
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:35 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A823780C3D
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G2C8rQhR6p8m for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 09:09:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 57E2C809C2
+ id 6aFVPtvwpqXc for <u-boot@lists.u-boot-project.org>;
+ Sun, 29 Nov 2026 09:09:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D1D9B809C2
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=205.220.168.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
@@ -82,91 +85,91 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
 Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
- header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=ehi1Lfsa; dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=CjypNnKt
+ dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=dzrn4flx; 
+ dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=C1P15tHY
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 57E2C809C2
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:32 +0000 (UTC)
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D1D9B809C2
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:38 +0000 (UTC)
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AT4J7Q41159238
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:32 GMT
+ 6AT4IcuD3175250
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- aQL0SKA+/+CHIjv41iIYTyUH2e3GYHt6wcnbiKkwl3E=; b=ehi1Lfsa9DQ3ueIB
- srGbNQQZPttSIGs270T9Ihhie++zhvUACj0PtushOmkQucqhceyzOZ/YB3shXlQN
- eGvX2EPgP15NC1L0dCubf4LE8+c0AMvVoWW0I4doECdEY1SllJ8th9IPvV5p9U2x
- /YA9PdywJU08S8F+p4fKPcoVxKfChyeUyob2qXWGUhyB71CLFESbg1jCyzt0FAx7
- h1V24jP6O3fPU8Pdl85jlfe3BBT++0I0g3d4U1qJXrqY0n3M4Q2TNlEg5eY3tPLd
- VU2Bhbr+ZM0mi7tu/aIQj6uCebLVv0gZPcD2m/gyYpWC5rYXzSwkSiM8cF6sMjTN
- uWlkWw==
-Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7r4jaf4f-1
+ EHYjarEacOahT7OsxjBfeogxrX4TqbVYPoNNyyKmQ+k=; b=dzrn4flxtxKqcz52
+ 41STWL+PSlytNPM41TSwiI6KAEekq00cfElBaziP0nkIXE25Xskp5z+2/JsRjHhP
+ zVK3cCH8CMFXpuXrAV7kThGdlnZjXs4bpmav4h6fNrKl0FK41B8YiG4RBn6LWcwi
+ hIetGAZXOvvGoRp3jDAAuZkPuTexFRvshNk2AN2Fv9k/y1FxAfPgB9vrY74mE+Ks
+ qk2u5OgeAlwNBWd7ZovCQZVRE14T7RsowrIlJsh5foPxIY9msWvTwTdI3I5nrJaw
+ 3TMjDXdpuHY92yLIWBbyG0cl8w59R1ngcBDyTA/CtwG5hUBQEuELABDDDwcUvx7W
+ 6rdmOw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7nwstunc-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:31 +0000 (GMT)
-Received: by mail-dl1-f69.google.com with SMTP id
- a92af1059eb24-1a95c11e1c2so241008c88.3
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 01:09:31 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:09:37 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id
+ a92af1059eb24-1b597143ad8so6168c88.0
+ for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 01:09:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1795943371; x=1796548171;
+ d=oss.qualcomm.com; s=google; t=1795943376; x=1796548176;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=aQL0SKA+/+CHIjv41iIYTyUH2e3GYHt6wcnbiKkwl3E=;
- b=CjypNnKt2Mj7GctjQ6CCA7D+W6MVjxkmSTxrYncJeIQeylsNonmxOeytDyCyq5rZcr
- 9545DAHE8x47TbLS/I9xDkZWYwaCMFdRYnBtQPWwyVZSNeluX6/mL70wnANjMsBwFYeb
- N/qVW5rddrqoiaJxNbiWAd7AY1w497uaapSK2iqdBpRUBeOf60cfs9XiJ1fR6sq1ZJ30
- 2mBvMFwGTp6ud37kFnXkLYEoTOekKVsQBRDWMqpfhsmrZgWa9Gixm9v3eRUFC8HZ+T8X
- mvjZpDwGH5pMF17i4ptUYkQohxYVnm5j8+k8COqgR/LoStopUynF00cyGecFvYdTC4R4
- xeaQ==
+ bh=EHYjarEacOahT7OsxjBfeogxrX4TqbVYPoNNyyKmQ+k=;
+ b=C1P15tHY2UXVsu8pOceewJK+AJdjaQSXkFO6RJoC3SchRjyJViWijGCS/tliu32kzP
+ MP1Yr1yUeREwA8+n0d84Fp9L/ve76vCgn6S1lbF0zW/MirhEV+ZV4BrBfNxD1VSD15La
+ 8kKRDqoaZmvTHkxj6LLLEk7Y0jxvn7nL/CLppd3qgj4/BQ22Kin5Q/2/ZU1s1FsJ2GEP
+ DQMEG4PZCRIDBXRxP9+r6dm0dMNtXcnz45E38s4XN8g2YbeMLwQskeHUWspEuRayYFZr
+ Z4GiX28XI5AV6X0lmlJqLkj4hcxapw2MaJuVLQbhIy1Tt2LilMMrzZZ5NewWUMkxFZFt
+ Dc8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795943371; x=1796548171;
+ d=1e100.net; s=20260707; t=1795943376; x=1796548176;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=aQL0SKA+/+CHIjv41iIYTyUH2e3GYHt6wcnbiKkwl3E=;
- b=dW1NYoAEBeKswgAAPdudCsMzQjqESTn6JXoDXSa1m16GCHsTXX+9ReNPwDCfl2HQ7D
- beaBZqE8FOf/64ln1jzzmKnAednNWyCzsoqRS02lTwecHS+Oi+y5+FYkzdPR5m4VkOdh
- bjTR5AldS4Ca+iQ95L/Ymlq5CJeIQtlH/TvpwBdQG+nOIWt/yDiMoQuOxMmUXAi0/TLK
- ZUxyr8V6ii1SlQIdj39Wju6mRvB6w+txs0lXrMtU8TgLOQBeMiZ47QrPCEwVm67HGH7R
- 5H/gtBysr4LqpyWCK2F8OFJYuVmxOvbMq0gdLLKwBL8oh2UD/0+Nrnd9pwvKf9dhv9i5
- h7ew==
-X-Gm-Message-State: APuU4Z9Lii7LOeFgRJloIS1fLiLUN3gva6qHAHD5YqdwJrpt0NusHtxV
- T3i9d1L8en2dKoacKLhzAZDqL8rPTfO0n5lz0ot67U0vPvQTxwW05iifGl8zCYxdnVN65gCKQNo
- mOH3XA+Pq9T1L2z5/OfR9s6+y8josKboyTO9wvejeTSsEKIitv7jys8RHFveREm+Vup6O7MA=
-X-Gm-Gg: AZFdTZdi60+ysZazsYTl1p49fcQKtQbjvQ4g4nKT6PdfWZufpl0jArDine2+A80D9Lr
- CShp3XLskqPXPz83CuPw4yjr+C+YeK7hzfy43mCb0Z+t+/+GpifjTR+LOZ5HDIW3iS2OEZ4vLJw
- u474iVod/nrvpGueHZ3zmA1rQNGG0yIaXOCrnlsF5pD1SB0HIiiJe2ZOCWXxxLlSXJ77prxlrsU
- 6i7vQofcqP0kowgzlKhzHbTm0ynwngjUikuiYnBvExbwYfiDBNeQjd0U1MjyCw33VyT9MHcU6tD
- 3LsTvlyJnkFSRql+0w06EK3Oup6FNSoRRzgr6wEYLZHsKcpqKlUOnn8mt++7cw8x6jaYytGz9S0
- AxgkzpSzw+vDNMyQ4F7a68GPjDX0OZN7xlQMxYuDG0m1dfuYvrSWdAvM3OCAdLJ262Le3ui0HP5
- QwPQ6Joqw71EA=
-X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id
- a92af1059eb24-1b556850746mr41468320c88.1.1795943370934; 
- Sun, 29 Nov 2026 01:09:30 -0800 (PST)
-X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id
- a92af1059eb24-1b556850746mr41468276c88.1.1795943370188; 
- Sun, 29 Nov 2026 01:09:30 -0800 (PST)
+ bh=EHYjarEacOahT7OsxjBfeogxrX4TqbVYPoNNyyKmQ+k=;
+ b=Bh+LgFtbKHwUqOc0XyxNThKKzYA1ZXm0VwB7yqvvEXxUuT4CmWhUBtJvtCoCoGOmIx
+ Fci10btwyggNEAmoUnRXzw2wndmP3cw120ETgDvA2W88Qe11kjI0QipRGVf3cyFS1WcB
+ MP1GJaeLhzxqpJfEUits0n9CCYfUCMdYwJ7LwW6ZpE45dVFZmT8kTj9mj+eWZYhM0iBc
+ iEQ/jT6BVo0h0l2LAetyTw9WOP0qXQJbRWOf4lvHQolymyVWMaFH+Qa9ZllVKbEx/2LM
+ I1WQQQMw+m0LUnZ96rwcHbMzPZtKOEEVoS/zxP7BSssfxuoWEbFTJXbIWm4UciZUBEvX
+ gZQg==
+X-Gm-Message-State: APuU4Z/j0eWMSjsIfEp/fK+CYsgJYYo8snrfbC2VLQXY5swQXn1bnWsr
+ otqhsmx9GBnjnZut7emb+oNAxDvC5Vybz6W2AO4dYGNBY7UkbKNRxOvCyeXK+u2hMNwuQPa8qi0
+ Nnm4VoCHegliiyiykweKAG5y7/q699sY+hxOLTjbcfHD+FYbI7pyNgaXNARsHts7Xw/T85sQ=
+X-Gm-Gg: AZFdTZdBVEEWtaHjXGONUski7UCwXMbvJ1NZUsTNJo+1sq+QPfYRWkKyM9sul+bfHyX
+ ceWawpXiIf1THFTOZNR9wAe/W80TNpmS8e2M116uqP7DNo97jixU9YrBxEKUEpuYLQt9YobGYS4
+ 2PgSjhEDb1VLDH+Jgj0BWnYjBGARD1wNk2fZp0KkZqOQExZ9M2dEoaIlNTFuJYe6iwutTo4pIbm
+ rwtPuECWy++lZExn/7f2PBeecaExie6zCmLz64RJvKv8Lxkgl7d/ieYIjNUy2x8y3LggizCU1XN
+ Uj5ae3n/5R9BplWdjEcFfuTHzj1X//IaYmDHaQbcqMO+3nGudOrroA9e0rRdHq9QcJkx8vxZ67+
+ ZeVh/om4g/qEwDTKEZnuJJe/bbOpXNeCU0Jdk+zDYeXef3EsP0QfveO0Mc4qEj7WE9bP1WITy7D
+ ZH9pyQFsK36G4=
+X-Received: by 2002:a05:701b:450b:20b0:1b5:5a76:dfea with SMTP id
+ a92af1059eb24-1b55a76e18emr41282402c88.0.1795943376383; 
+ Sun, 29 Nov 2026 01:09:36 -0800 (PST)
+X-Received: by 2002:a05:701b:450b:20b0:1b5:5a76:dfea with SMTP id
+ a92af1059eb24-1b55a76e18emr41282379c88.0.1795943375844; 
+ Sun, 29 Nov 2026 01:09:35 -0800 (PST)
 Received: from hu-bhaskarv-hyd.qualcomm.com ([202.46.23.25])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5568592adsm67356910c88.15.2026.11.29.01.09.24
+ a92af1059eb24-1b5568592adsm67356910c88.15.2026.11.29.01.09.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 01:09:29 -0800 (PST)
+ Sun, 29 Nov 2026 01:09:35 -0800 (PST)
 From: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 14:39:04 +0530
-Subject: [PATCH 2/4] ufs: add UFSHCI 4.0 Multi-Circular Queue (MCQ) driver
+Date: Sun, 29 Nov 2026 14:39:05 +0530
+Subject: [PATCH 3/4] ufs: core: wire MCQ into probe, operational setup, and
+ command path
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-ufs-mcq-v1-2-1a9552f4993e@oss.qualcomm.com>
+Message-Id: <20261129-ufs-mcq-v1-3-1a9552f4993e@oss.qualcomm.com>
 References: <20261129-ufs-mcq-v1-0-1a9552f4993e@oss.qualcomm.com>
 In-Reply-To: <20261129-ufs-mcq-v1-0-1a9552f4993e@oss.qualcomm.com>
 To: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
@@ -185,31 +188,31 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Federico Amedeo Izzo <federico@izzo.pro>,
  Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Proofpoint-ORIG-GUID: Z75BeoZsI_jA2_AGy2YPZ-BiTyZz3V5e
-X-Proofpoint-GUID: Z75BeoZsI_jA2_AGy2YPZ-BiTyZz3V5e
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAzNiBTYWx0ZWRfXz3cTx1hDOgEB
- Jf37thiWVxvVH7kcagjALUYarWWO07d92PV6bc7ALLh/y+EQKiRBhGb4IFEYkfJG8xmSiPL554j
- bpUXhPl8++RzZs7188yFyohz4RXO8SCeOt/n3BjhGDRJClg6mgUbXN6WUzPhAawW9Y3E2Ji3ygM
- Jme5S37gsinhzkXp4Att/hZ8EqKAZd1rGUZnIppC9IU6t5ZT4HzLPiBSC5JCo2jcf/OS9e/H7se
- CNaFmM/Eg8p4jUTAs6E2FzZXxdfkaTPwjGzldtMy+5WDDISfoFxejgtu9jRgwVkq7BrIoNpW46a
- 2xwcwaX2IU4FKTPfMUlFkfEalpV4aoAAr6tNK7D78liAmlqhkiLsIy60vYtZBdfsmUa4Fvzdfce
- lHHJocNpgQeheDpHL1zJJwqAtRnFNgoIHBPQnp7zq4iBe8QbCUXRGpEHK+QjxTq68NyoxYZGlzH
- 3sMqqlxSFeUq3T4bCig==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAzNiBTYWx0ZWRfX1YzI9VAs61PQ
- bwUk5DnI0nsNsSdQ5WNbIP+ZvnHkcwXUcxJvVGktfGxSNHVuPvAz3ZM1/bAbgy9/vxe9vdFO4e1
- votCQoqgW8QIhoNOVRhgvNOsyerGbNw=
-X-Authority-Analysis: v=2.4 cv=Mdr5KJ/f c=1 sm=1 tr=0 ts=6b0bebcb cx=c_pps
- a=kVLUcbK0zfr7ocalXnG1qA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDAzNiBTYWx0ZWRfXwhHYZ0nroFYh
+ dpEd22aH+dGHhwdzl51prwbLoAWmnhazGYQdFhSNzBTnM9KtlZy1r+xDaC7JIsE61rPuxHcQXg9
+ LzlYSWrD0wi0MqIP8e51z9LD/bpUxTg1k4Zd9Uc3CS+XlgvjvGJu2nQUv8SwJBAicAlHJI7cWm1
+ w3CZpILiYhuus1hCMxuJrtFgNqcCmqYrkKVvwYs2otAyLb+Ttcqos1LAKu/RmzlLN9dlpU+vstB
+ 0hY8Y6wSGiPwV3oJKpdpB9ffrUGi0XpEDvw+IT8QHkk6yMgraqjKLOwMU02tNHwFUT2vVD3Nt2K
+ uScT/WI7m2rsPBwGyant9la0RiakN/nztJa9sKIl30XmZr7EQcbBo4wOk5VEHPbANoWu8GNb29q
+ L/7aHasFs4hjLCgCcJo0dzzJL9wxm/WTYcR48UqgOw94ybf15Vz0WV/hOwTpMcEkRwbWY8LWsVr
+ ZlTtyDBcHvpX3whgoUg==
+X-Proofpoint-GUID: zhGVJwgN8kHP47Fvt3TWkYNzf5jMXG-V
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDAzNiBTYWx0ZWRfX7xytXksuLdKH
+ V8bRZWXj/vys2yuRNm0h3mtuawFcOOZ+KNvyIcE+tOcO7SDbz0n2hXLDng/XOrGSPoszA+CZ0Z8
+ TY/J/ECKsSPU/1wJGSieGuv4kqy0GUk=
+X-Proofpoint-ORIG-GUID: zhGVJwgN8kHP47Fvt3TWkYNzf5jMXG-V
+X-Authority-Analysis: v=2.4 cv=To1zFzXh c=1 sm=1 tr=0 ts=6b0bebd1 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=sozttTNsAAAA:8 a=EUspDBNiAAAA:8 a=2znsTpKXpb4CSvl4jqoA:9 a=QEXdDO2ut3YA:10
- a=vr4QvYf-bLy2KjpDp97w:22
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=EUspDBNiAAAA:8 a=pZrPq0XFMnp0YN7T7BoA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-29_02,2026-11-27_03,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 malwarescore=0 clxscore=1011
- priorityscore=1501 lowpriorityscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ suspectscore=0 priorityscore=1501 bulkscore=0 clxscore=1011 malwarescore=0
+ impostorscore=0 spamscore=0 lowpriorityscore=0 adultscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290036
 X-Mailman-Approved-At: Mon, 30 Nov 2026 07:17:35 +0000
@@ -229,357 +232,179 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add ufshcd-mcq.c/.h implementing the generic MCQ submit/poll/complete
-path: ring allocation (ufshcd_mcq_alloc), programming the queue-0
-SQ/CQ config and enabling it (ufshcd_mcq_make_operational), submitting
-a command and polling the hardware tail/head pointers for completion
-(ufshcd_mcq_send_command), and reading back the OCS of the completed
-entry (ufshcd_mcq_get_tr_ocs).
+Detect MCQ capability at probe time (MASK_MCQ_SUPPORT plus a vendor
+mcq_config_resource hook) and gate it behind a new "enable-mcq"
+devicetree property, documented in
+doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt as a U-Boot-only
+property. MCQ is opt-in rather than opt-out: a board must request it
+explicitly even on an MCQ-capable controller, so that existing
+boards/DTs that have never exercised the MCQ path don't regress just
+by picking up this driver change on rebuild. A later board DT change
+can add "enable-mcq" once that board's MCQ path has been bring-up
+tested.
 
-Add the struct cq_entry Completion Queue Entry layout and the
-SQATTR/CQATTR/MCQCAP register fields this driver programs, and export
-ufshcd_cache_flush()/ufshcd_cache_invalidate() so this driver can reuse
-the existing cache-maintenance logic for its own SQ/CQ rings instead
-of duplicating it.
+When hba->mcq_enabled, route the transfer-request list base
+programming, run-stop enable, memory allocation, command submission,
+and OCS readback through the new ufshcd_mcq_*() calls instead of the
+legacy SDB doorbell path; task management (UTMRL) is unaffected
+either way, since MCQ only replaces the transfer-request path.
 
 Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 Reviewed-by: Gopinath Sekar <gopinath.sekar@oss.qualcomm.com>
 ---
- drivers/ufs/Makefile     |   2 +-
- drivers/ufs/ufs-uclass.c |   4 +-
- drivers/ufs/ufs.h        |   2 +
- drivers/ufs/ufshcd-mcq.c | 178 +++++++++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/ufshcd-mcq.h |  22 ++++++
- drivers/ufs/ufshci.h     |  49 +++++++++++++
- 6 files changed, 254 insertions(+), 3 deletions(-)
+ doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt | 12 +++++
+ drivers/ufs/ufs-uclass.c                        | 68 ++++++++++++++++++++++---
+ 2 files changed, 73 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/ufs/Makefile b/drivers/ufs/Makefile
-index d60440ca119..0aae378f918 100644
---- a/drivers/ufs/Makefile
-+++ b/drivers/ufs/Makefile
-@@ -3,7 +3,7 @@
- # Copyright (C) 2019 Texas Instruments Incorporated - https://www.ti.com
- #
- 
--obj-$(CONFIG_UFS) += ufs-uclass.o
-+obj-$(CONFIG_UFS) += ufs-uclass.o ufshcd-mcq.o
- obj-$(CONFIG_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
- obj-$(CONFIG_UFS_CADENCE) += cdns-platform.o
- obj-$(CONFIG_UFS_MEDIATEK) += ufs-mediatek.o
+diff --git a/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt b/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt
+new file mode 100644
+index 00000000000..1e1152ae0e4
+--- /dev/null
++++ b/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt
+@@ -0,0 +1,12 @@
++U-Boot UFS Multi-Circular Queue (MCQ) opt-in property
++
++"enable-mcq" is a boolean property on a UFS host controller node,
++read with dev_read_bool() in drivers/ufs/ufs-uclass.c.
++
++This is a U-Boot-only property.
++
++When present on a controller that also advertises MASK_MCQ_SUPPORT
++and has vendor glue for the mcq_config_resource hba_ops hook, the UFS
++core driver uses UFSHCI 4.0 Multi-Circular Queue mode instead of the
++legacy Single Doorbell (SDB) path. Omit the property, or leave it on
++a controller without MCQ support, to keep using SDB.
 diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 2ca4fb2a020..d1c9129dadc 100644
+index d1c9129dadc..8544d106b9b 100644
 --- a/drivers/ufs/ufs-uclass.c
 +++ b/drivers/ufs/ufs-uclass.c
-@@ -757,7 +757,7 @@ static inline u8 ufshcd_get_upmcrs(struct ufs_hba *hba)
-  *
-  * Flush cache in aligned address..address+size range.
+@@ -29,6 +29,7 @@
+ #include <linux/dma-mapping.h>
+ 
+ #include "ufs.h"
++#include "ufshcd-mcq.h"
+ 
+ #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
+ 				 UTP_TASK_REQ_COMPL |\
+@@ -416,13 +417,21 @@ static inline int ufshcd_get_lists_status(u32 reg)
+  * ufshcd_enable_run_stop_reg - Enable run-stop registers,
+  *			When run-stop registers are set to 1, it indicates the
+  *			host controller that it can process the requests
++ *
++ *			Task management is independent of SDB vs. MCQ
++ *			selection (MCQ only replaces the transfer-request
++ *			path), so its run-stop bit is always set. The
++ *			transfer-request run-stop bit only applies to the
++ *			legacy SDB path - in MCQ mode the queue itself was
++ *			already enabled by ufshcd_mcq_make_operational().
   */
--static void ufshcd_cache_flush(void *addr, unsigned long size)
-+void ufshcd_cache_flush(void *addr, unsigned long size)
+ static void ufshcd_enable_run_stop_reg(struct ufs_hba *hba)
  {
- 	uintptr_t start_addr = (uintptr_t)addr & ~(ARCH_DMA_MINALIGN - 1);
- 	uintptr_t end_addr = ALIGN((uintptr_t)addr + size, ARCH_DMA_MINALIGN);
-@@ -770,7 +770,7 @@ static void ufshcd_cache_flush(void *addr, unsigned long size)
-  *
-  * Invalidate cache in aligned address..address+size range.
-  */
--static void ufshcd_cache_invalidate(void *addr, unsigned long size)
-+void ufshcd_cache_invalidate(void *addr, unsigned long size)
- {
- 	uintptr_t start_addr = (uintptr_t)addr & ~(ARCH_DMA_MINALIGN - 1);
- 	uintptr_t end_addr = ALIGN((uintptr_t)addr + size, ARCH_DMA_MINALIGN);
-diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index dca12b9cdf7..754b42b0d15 100644
---- a/drivers/ufs/ufs.h
-+++ b/drivers/ufs/ufs.h
-@@ -845,6 +845,8 @@ static inline void ufshcd_rmwl(struct ufs_hba *hba, u32 mask, u32 val, u32 reg)
+ 	ufshcd_writel(hba, UTP_TASK_REQ_LIST_RUN_STOP_BIT,
+ 		      REG_UTP_TASK_REQ_LIST_RUN_STOP);
+-	ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
+-		      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
++	if (!hba->mcq_enabled)
++		ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
++			      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
  }
  
- int ufshcd_probe(struct udevice *dev, struct ufs_hba_ops *hba_ops);
-+void ufshcd_cache_flush(void *addr, unsigned long size);
-+void ufshcd_cache_invalidate(void *addr, unsigned long size);
+ /**
+@@ -466,16 +475,30 @@ static int ufshcd_make_hba_operational(struct ufs_hba *hba)
+ 	/* Disable interrupt aggregation */
+ 	ufshcd_disable_intr_aggr(hba);
  
- int ufshcd_read_desc_param(struct ufs_hba *hba, enum desc_idn desc_id,
- 			   int desc_index, u8 param_offset, u8 *param_read_buf,
-diff --git a/drivers/ufs/ufshcd-mcq.c b/drivers/ufs/ufshcd-mcq.c
-new file mode 100644
-index 00000000000..3e12783cd02
---- /dev/null
-+++ b/drivers/ufs/ufshcd-mcq.c
-@@ -0,0 +1,178 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * ufshcd-mcq.c - UFSHCI 4.0 Multi-Circular Queue (MCQ) support
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ *
-+ * Allocates a single SQ/CQ pair (queue index 0) and drives it with a
-+ * strict submit-then-poll sequence: at most one command is ever
-+ * outstanding, so there is no need to track multiple in-flight
-+ * requests or use interrupts - the hardware tail/head pointers are
-+ * polled directly, the same way the legacy SDB path does.
-+ */
+-	/* Configure UTRL and UTMRL base address registers */
+-	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+-		      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
+-	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+-		      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
++	/*
++	 * Configure UTMRL base address register. Task management is
++	 * independent of SDB vs. MCQ selection, so this is always needed.
++	 */
+ 	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+ 		      REG_UTP_TASK_REQ_LIST_BASE_L);
+ 	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+ 		      REG_UTP_TASK_REQ_LIST_BASE_H);
+ 
++	if (hba->mcq_enabled) {
++		err = ufshcd_mcq_make_operational(hba);
++		if (err)
++			goto out;
++	} else {
++		dma_addr_t utrdl_dma_addr =
++			dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl));
 +
-+#include <dm.h>
-+#include <log.h>
-+#include <malloc.h>
-+#include <memalign.h>
-+#include <phys2bus.h>
-+#include <time.h>
-+#include <dm/device_compat.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+
-+#include "ufs.h"
-+#include "ufshcd-mcq.h"
-+
-+/* Submission/completion poll timeout, ms */
-+#define MCQ_POLL_TIMEOUT_MS	1500
-+
-+bool ufshcd_mcq_capable(struct ufs_hba *hba)
-+{
-+	return (hba->capabilities & MASK_MCQ_SUPPORT) &&
-+	       hba->ops && hba->ops->mcq_config_resource;
-+}
-+
-+int ufshcd_mcq_alloc(struct ufs_hba *hba)
-+{
-+	hba->mcq_depth = UFSHCD_MCQ_DEPTH;
-+
-+	hba->mcq_sqe_base = memalign(1024,
-+				     ALIGN(sizeof(struct utp_transfer_req_desc) * hba->mcq_depth,
-+					   ARCH_DMA_MINALIGN));
-+	if (!hba->mcq_sqe_base) {
-+		dev_err(hba->dev, "MCQ SQ ring allocation failed\n");
-+		return -ENOMEM;
++		/* Configure UTRL base address register */
++		ufshcd_writel(hba, lower_32_bits(utrdl_dma_addr),
++			      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
++		ufshcd_writel(hba, upper_32_bits(utrdl_dma_addr),
++			      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
 +	}
 +
-+	hba->mcq_cqe_base = memalign(1024,
-+				     ALIGN(sizeof(struct cq_entry) * hba->mcq_depth,
-+					   ARCH_DMA_MINALIGN));
-+	if (!hba->mcq_cqe_base) {
-+		dev_err(hba->dev, "MCQ CQ ring allocation failed\n");
-+		return -ENOMEM;
+ 	/*
+ 	 * Make sure base address and interrupt setup are updated before
+ 	 * enabling the run/stop registers below.
+@@ -709,6 +732,13 @@ static int ufshcd_memory_alloc(struct ufs_hba *hba)
+ 		return -ENOMEM;
+ 	}
+ 
++	if (hba->mcq_enabled) {
++		int err = ufshcd_mcq_alloc(hba);
++
++		if (err)
++			return err;
 +	}
 +
-+	memset(hba->mcq_sqe_base, 0,
-+	       sizeof(struct utp_transfer_req_desc) * hba->mcq_depth);
-+	memset(hba->mcq_cqe_base, 0,
-+	       sizeof(struct cq_entry) * hba->mcq_depth);
-+	ufshcd_cache_flush(hba->mcq_sqe_base,
-+			   sizeof(struct utp_transfer_req_desc) * hba->mcq_depth);
-+	ufshcd_cache_flush(hba->mcq_cqe_base,
-+			   sizeof(struct cq_entry) * hba->mcq_depth);
-+
-+	return 0;
-+}
-+
-+int ufshcd_mcq_make_operational(struct ufs_hba *hba)
-+{
-+	dma_addr_t sqe_dma_addr, cqe_dma_addr;
-+	u32 qsize;
-+	int err;
-+
-+	err = ufshcd_vops_mcq_config_resource(hba);
-+	if (err) {
-+		dev_err(hba->dev, "MCQ resource config failed: %d\n", err);
-+		return err;
-+	}
-+
-+	sqe_dma_addr = dev_phys_to_bus(hba->dev,
-+				       (phys_addr_t)(uintptr_t)hba->mcq_sqe_base);
-+	cqe_dma_addr = dev_phys_to_bus(hba->dev,
-+				       (phys_addr_t)(uintptr_t)hba->mcq_cqe_base);
-+
-+	qsize = hba->mcq_depth * MCQ_ENTRY_SIZE_IN_DWORD - 1;
-+
-+	/* Submission Queue base address + doorbell/interrupt-status offsets */
-+	writel(lower_32_bits(sqe_dma_addr), hba->mcq_cfg_base + REG_SQLBA);
-+	writel(upper_32_bits(sqe_dma_addr), hba->mcq_cfg_base + REG_SQUBA);
-+	writel((u32)((u8 *)hba->mcq_sqd_base - (u8 *)hba->mmio_base),
-+	       hba->mcq_cfg_base + REG_SQDAO);
-+	writel((u32)((u8 *)hba->mcq_sqis_base - (u8 *)hba->mmio_base),
-+	       hba->mcq_cfg_base + REG_SQISAO);
-+
-+	/* Completion Queue base address + doorbell/interrupt-status offsets */
-+	writel(lower_32_bits(cqe_dma_addr), hba->mcq_cfg_base + REG_CQLBA);
-+	writel(upper_32_bits(cqe_dma_addr), hba->mcq_cfg_base + REG_CQUBA);
-+	writel((u32)((u8 *)hba->mcq_cqd_base - (u8 *)hba->mmio_base),
-+	       hba->mcq_cfg_base + REG_CQDAO);
-+	writel((u32)((u8 *)hba->mcq_cqis_base - (u8 *)hba->mmio_base),
-+	       hba->mcq_cfg_base + REG_CQISAO);
-+
-+	hba->mcq_sq_tail_slot = 0;
-+	hba->mcq_cq_head_slot = 0;
-+
-+	/* Enable Completion Queue, then Submission Queue (queue id 0) */
-+	writel(MCQ_QUEUE_ENABLE | qsize, hba->mcq_cfg_base + REG_CQATTR);
-+	writel(MCQ_QUEUE_ENABLE | qsize, hba->mcq_cfg_base + REG_SQATTR);
-+
-+	/* Throttle max active commands to the depth we actually allocated */
-+	ufshcd_rmwl(hba, MCQ_CFG_MAC_MASK,
-+		    FIELD_PREP(MCQ_CFG_MAC_MASK, hba->mcq_depth - 1),
-+		    REG_UFS_MCQ_CFG);
-+
-+	/* Switch the controller's data-command path over to MCQ */
-+	ufshcd_rmwl(hba, MCQ_MODE_SELECT, MCQ_MODE_SELECT, REG_UFS_MEM_CFG);
-+
-+	dev_warn(hba->dev, "ufs: MCQ operational, depth=%d\n", hba->mcq_depth);
-+
-+	return 0;
-+}
-+
-+int ufshcd_mcq_send_command(struct ufs_hba *hba, unsigned int task_tag)
-+{
-+	struct utp_transfer_req_desc *sqe =
-+		&hba->mcq_sqe_base[hba->mcq_sq_tail_slot];
-+	unsigned long start;
-+	u32 cq_tail_slot;
-+	u32 sq_slot_used = hba->mcq_sq_tail_slot;
-+	static bool traced;
-+
-+	memcpy(sqe, hba->utrdl, sizeof(*sqe));
-+	ufshcd_cache_flush(sqe, sizeof(*sqe));
-+
-+	hba->mcq_sq_tail_slot++;
-+	if (hba->mcq_sq_tail_slot == hba->mcq_depth)
-+		hba->mcq_sq_tail_slot = 0;
-+
-+	/* Make sure the SQE write lands before the controller is told to fetch it */
-+	wmb();
-+	writel(hba->mcq_sq_tail_slot * sizeof(struct utp_transfer_req_desc),
-+	       hba->mcq_sqd_base + REG_SQTP);
-+
-+	start = get_timer(0);
-+	do {
-+		if (get_timer(start) > MCQ_POLL_TIMEOUT_MS) {
-+			dev_err(hba->dev, "MCQ: timed out waiting for completion\n");
-+			return -ETIMEDOUT;
-+		}
-+		cq_tail_slot = readl(hba->mcq_cqd_base + REG_CQTP) /
-+				sizeof(struct cq_entry);
-+	} while (cq_tail_slot == hba->mcq_cq_head_slot);
-+
-+	ufshcd_cache_invalidate(&hba->mcq_cqe_base[hba->mcq_cq_head_slot],
-+				sizeof(struct cq_entry));
-+	hba->mcq_last_ocs = hba->mcq_cqe_base[hba->mcq_cq_head_slot].overall_status;
-+
-+	/* Log the first completed command once, for bring-up visibility */
-+	if (!traced) {
-+		dev_warn(hba->dev,
-+			 "ufs: MCQ live I/O confirmed: sq_slot=%u -> cq_slot=%u, ocs=0x%x\n",
-+			 sq_slot_used, hba->mcq_cq_head_slot, hba->mcq_last_ocs);
-+		traced = true;
-+	}
-+
-+	hba->mcq_cq_head_slot++;
-+	if (hba->mcq_cq_head_slot == hba->mcq_depth)
-+		hba->mcq_cq_head_slot = 0;
-+	writel(hba->mcq_cq_head_slot * sizeof(struct cq_entry),
-+	       hba->mcq_cqd_base + REG_CQHP);
-+
-+	return 0;
-+}
-+
-+int ufshcd_mcq_get_tr_ocs(struct ufs_hba *hba)
-+{
-+	return hba->mcq_last_ocs & MASK_OCS;
-+}
-diff --git a/drivers/ufs/ufshcd-mcq.h b/drivers/ufs/ufshcd-mcq.h
-new file mode 100644
-index 00000000000..fd1472739d0
---- /dev/null
-+++ b/drivers/ufs/ufshcd-mcq.h
-@@ -0,0 +1,22 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * ufshcd-mcq.h - UFSHCI 4.0 Multi-Circular Queue (MCQ) support
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+#ifndef __UFSHCD_MCQ_H
-+#define __UFSHCD_MCQ_H
-+
-+struct ufs_hba;
-+
-+/* Minimum ring depth needed to let the SQ/CQ pointers advance */
-+#define UFSHCD_MCQ_DEPTH	2
-+
-+bool ufshcd_mcq_capable(struct ufs_hba *hba);
-+int ufshcd_mcq_alloc(struct ufs_hba *hba);
-+int ufshcd_mcq_make_operational(struct ufs_hba *hba);
-+int ufshcd_mcq_send_command(struct ufs_hba *hba, unsigned int task_tag);
-+int ufshcd_mcq_get_tr_ocs(struct ufs_hba *hba);
-+
-+#endif /* __UFSHCD_MCQ_H */
-diff --git a/drivers/ufs/ufshci.h b/drivers/ufs/ufshci.h
-index 90cbf87a3a4..da5ac7aa7ed 100644
---- a/drivers/ufs/ufshci.h
-+++ b/drivers/ufs/ufshci.h
-@@ -119,6 +119,19 @@ enum {
- };
+ 	return 0;
+ }
  
- #define SQ_ICU_ERR_CODE_MASK		GENMASK(7, 4)
-+
-+/* MCQ per-queue config bank: REG_SQATTR/REG_CQATTR/etc. above repeat every
-+ * MCQ_QCFG_SIZE bytes, one entry per hardware queue.
-+ */
-+#define MCQ_QCFG_SIZE		0x40
-+
-+/* SQATTR/CQATTR bit fields */
-+#define MCQ_QUEUE_ENABLE	BIT(31)
-+#define MCQ_QUEUE_ID_OFFSET	16
-+#define MCQ_ENTRY_SIZE_IN_DWORD	8
-+
-+/* REG_UFS_MCQ_CFG - MCQ global config 380h */
-+#define MCQ_CFG_MAC_MASK	GENMASK(16, 8)
- #define UFS_MASK(mask, offset)		((mask) << (offset))
+@@ -915,6 +945,9 @@ static int ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+ 	u32 intr_status;
+ 	u32 enabled_intr_status;
  
- /* UFS Version 08h */
-@@ -445,6 +458,42 @@ struct utp_upiu_header {
- 	__be32 dword_2;
- };
++	if (hba->mcq_enabled)
++		return ufshcd_mcq_send_command(hba, task_tag);
++
+ 	ufshcd_writel(hba, 1 << task_tag, REG_UTP_TRANSFER_REQ_DOOR_BELL);
  
-+/**
-+ * struct cq_entry - MCQ Completion Queue Entry
-+ * @command_desc_base_addr: UCD base address DW 0-1
-+ * @response_upiu_length: response UPIU length DW-2
-+ * @response_upiu_offset: response UPIU offset DW-2
-+ * @prd_table_length: Physical region descriptor length DW-3
-+ * @prd_table_offset: Physical region descriptor offset DW-3
-+ * @overall_status: Overall Command Status DW-4
-+ */
-+struct cq_entry {
-+	/* DW 0-1 */
-+	__le64 command_desc_base_addr;
+ 	/* Make sure doorbell reg is updated before reading interrupt status */
+@@ -964,6 +997,9 @@ static inline int ufshcd_get_tr_ocs(struct ufs_hba *hba)
+ {
+ 	struct utp_transfer_req_desc *req_desc = hba->utrdl;
+ 
++	if (hba->mcq_enabled)
++		return ufshcd_mcq_get_tr_ocs(hba);
 +
-+	/* DW 2 */
-+	__le16  response_upiu_length;
-+	__le16  response_upiu_offset;
+ 	ufshcd_cache_invalidate(req_desc, sizeof(*req_desc));
+ 
+ 	return le32_to_cpu(req_desc->header.dword_2) & MASK_OCS;
+@@ -2240,6 +2276,24 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
+ 	if (hba->quirks & UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS)
+ 		hba->capabilities &= ~MASK_64_ADDRESSING_SUPPORT;
+ 
++	/*
++	 * MCQ is opt-in via "enable-mcq", not opt-out: a board must ask
++	 * for it explicitly even on an MCQ-capable controller, so that
++	 * existing boards/DTs that have never exercised the MCQ path
++	 * don't change behavior out from under them just by rebuilding
++	 * with this driver.
++	 */
++	bool mcq_capable = ufshcd_mcq_capable(hba);
++	bool mcq_enabled_dt = dev_read_bool(ufs_dev, "enable-mcq");
 +
-+	/* DW 3 */
-+	__le16  prd_table_length;
-+	__le16  prd_table_offset;
++	hba->mcq_enabled = mcq_capable && mcq_enabled_dt;
 +
-+	/* DW 4 */
-+	u8 overall_status;
-+	u8 extended_error_code;
-+	__le16 reserved_1;
++	dev_warn(hba->dev, "ufs: MCQ %ssupported%s, using %s\n",
++		 mcq_capable ? "" : "not ",
++		 mcq_capable && !mcq_enabled_dt ?
++			" but not enabled via devicetree" : "",
++		 hba->mcq_enabled ? "MCQ" : "SDB");
 +
-+	/* DW 5 */
-+	u8 task_tag;
-+	u8 lun;
-+	u8 iid_ext_iid;
-+	u8 reserved_2;
-+
-+	/* DW 6-7 */
-+	__le32 reserved_3[2];
-+};
-+
- /*
-  * UTMRD structure.
-  */
+ 	/* Get UFS version supported by the controller */
+ 	hba->version = ufshcd_get_ufs_version(hba);
+ 	if (hba->version != UFSHCI_VERSION_10 &&
 
 -- 
 2.34.1
