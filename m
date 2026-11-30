@@ -1,204 +1,143 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B392606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:18:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1862606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 07:18:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RmFyD2wt;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EbQMaUFE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jfVUB4FO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TBZxVZ92;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=agent.qq.com header.i=@agent.qq.com header.a=rsa-sha256 header.s=s201512 header.b=wZPIWCqS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 09567405EF;
-	Mon, 30 Nov 2026 07:18:06 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fCd5B89D2rjU; Mon, 30 Nov 2026 07:18:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 743B440587
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023084;
-	b=gc07xG8OeiMABQAL2yF0vwyeCgoFjWI6szjF4koqOFWFqykDliigufTf4WNpBnSewNAF
-	 Iy+uKAsoDA0jL5MbJcgb2gAsmJ1E/wcWeO+SzCqCnUo81cAA7mV2U0No6AVMkRPIN0z+g
-	 R9oX9ABkyAqkwyxmX/rjVZWo+WmR4fgFeQ1U5p3tdeIV4RsWdMEZ5dPU4iJ85m714hgF7
-	 LFosotajl1e6WAWxv8gUDbR0a8JjmDZst3dqaaAf5rTKCrwES4ZE+s7mFsCrwuF1pICVb
-	 tw7qLJtx+15q1CoMXcYuh5hPMsXI+ydSWaM+7LZcZ5g0tky/SXo5YIHu3lzfFkqvhiw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796023084;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=JFfr0LCsctqh0aspVM7zh7HnyC6fkix50rKm7bjJXHU=;
-	b=ix+do8aR/Y+vUAQJ0+F/Ear/iXxwR/1c/TMooQUTnRRdrpSXfX1riq7YDlsXafYo0Snp
-	 YsTBlW1HJSdNePLJFQoizNFrl67RfjZyPX9BHTIStegPdPGSs4yd0n44RJznd7xxI9Fkv
-	 Ctot2tVHJ7pPO6ZDiQ9FrDIjhEDTTWt9qOJYDVp0AvujjrgTkZnj9FByH2OyYJGALH6RF
-	 po70q3yNuFfxT1h23zknGyrDVDZvYsTCsuZL0dPYuiXKw4zBv1xNFeQ+HUTfzl56gEmfo
-	 67tbxndHUOcnKEB11iub3yHI23TTRYilI73WS5cHiwjC6w/Mj83rHGXj24wYiJoLBgw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796023084;
-	bh=JFfr0LCsctqh0aspVM7zh7HnyC6fkix50rKm7bjJXHU=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=RmFyD2wtLFqtC+IaEm2iCngx8uOsqZQt6jxJenznWor65lBPlludaG9Dfd1x3r2CD
-	 dXICt8WM++cGs/1IubHlOYDgAk4+cdp9ieSBO/JLRV5xQfnG6paLtWNxK2MBALsXNe
-	 sPEzsGrLPwEKorvrXgVOkB7hSI733AY4TWlJ4XrzLfSlOo8jEYRQZrjOo8zBIP+8j4
-	 pHzY+ZcdXtXrRcSvNY+xvbLB7Hmj9Qtw77w16MjoklW8dBbGGbAoZQs7xFOZGpiTgb
-	 JaKMxbhGZ5PqYDQrE9fO9CLVdgCHU1qqZV8BzEiinymKOB/qmKm8mPZxbg8z9ehkcG
-	 pZXfBuskeoZnw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 743B440587;
-	Mon, 30 Nov 2026 07:18:04 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id D7F20D1
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 17:47:19 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id BD9A180A68
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 17:47:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CF08280BD4;
+	Mon, 30 Nov 2026 07:18:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hbHMKMQIzTKA for <u-boot@lists.u-boot-project.org>;
- Sun, 29 Nov 2026 17:47:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ADC4480A5A
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com;
- envelope-from=lorenzo.bianconi@oss.qualcomm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.qualcomm.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
- header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=EbQMaUFE; dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=jfVUB4FO
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ADC4480A5A
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 17:47:16 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6ATB05HQ3254046
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 17:47:16 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=JFfr0LCsctqh0aspVM7zh7
- HnyC6fkix50rKm7bjJXHU=; b=EbQMaUFEQXbSxUWTcA0/4CsPzKfRUpNfonZZre
- vOvsl5DO6dcYCKJVU2lpnwn89HNlURTXwg3xLR3m03VAf5GHCE3pWrCZEhTPojoy
- Yze9aRfeG0KTaqql22Ov7FTQbiPyVfwlAQa/eJV8TeVMy8oJd6fiGrQ8Aevj36zY
- 3RfoLSmajMUOojgndCyZAMqkj4IUs9Om3aFOF5Kka3FX/qDFxLIfHV+f/u/vToUj
- L9aF4AHVR4doJIToxv3PW32ssV0/Vqe7QY6Gm98MvEwPp4wK+XD3aUEf+MngAh+9
- jJS12onNDBgyXLlx8XnPlkf+XuoTGkDpn9c7ybRflV4dCGCQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com
- [209.85.222.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7qb7be68-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 17:47:15 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id
- af79cd13be357-93f3969a2a7so1347415185a.2
- for <u-boot@lists.u-boot-project.org>; Sun, 29 Nov 2026 09:47:15 -0800 (PST)
+ id wgqfA7DYvKlu; Mon, 30 Nov 2026 07:18:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1CE1780C94
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796023086;
+	b=B+oUU8du+Yjp5tS5I0tfl3WlelULm/4ooaJ/SldpeMlcpeuU+Djj8seuf/v8PBlIP2b+
+	 Pp9Jb/7LskGSiAMJw97JNeGywakJhL2P76LRJM8Vl+nJQqcZD8mzn9ZJJGS/PuPIIAdzw
+	 S9CrfBKiZKNW0IEc2wf165CKIUmRNqj2ONgrxfgkbmD4wZbXOcC8YhAi9O5O8j2R4H37E
+	 V5j9tfKQLoqt0ufRAeV9sOQyb5xXT8Q4u9udQnlIcEbfUMJKZp5E17szFSQXoBhlUYJnu
+	 jrKBQ0GH6uQkgX/6JE/fnf6McFMX43+m7WK83Gux8JQDrTO/8Usfw0uzxYnpxqN7l9g==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796023086;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:
+	 List-Unsubscribe-Post:From:To:Subject:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:X-Priority:Message-ID:X-QQ-MIME:
+	 X-Mailer:X-QQ-Mailer:X-QQ-mid:X-Virus-Scanned:X-Virus-Status:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=rojzXY7XFfa2DnO6xu0w6JByLotP+vY5GrDyJc00y+A=;
+	b=UDhHkMYhSJsjnsatRq6H8m3A+J/61D/tB51erxPxTcfcnf8d0NU9vTOPLBf1JzSDfIT1
+	 AY5wNCEuihmcuiq4/tbp6kf28H6/9o0goIAwF/VX2zgdnAJmLzDr0gRzS0wJGPS7sAttY
+	 miaXEMR4OHiiULEZIoQwWTn/OJTxruSHo6LItjaXqf2VLqAIbqaPPN8sRdAlHiKDlRBVQ
+	 fjE1e99SxRR8fxTwKnBakd3AJaxzmdylyDMxXbsXp0zvE5VD7xItULPbKTA1r9S7Yc775
+	 wwjvVrtq9zd9vOCrabOrDdqTbLIRqDKKb6xoME0hPGuT78i+azpikQBP90BIGlgBz/w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1795974434; x=1796579234;
- darn=lists.u-boot-project.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=JFfr0LCsctqh0aspVM7zh7HnyC6fkix50rKm7bjJXHU=;
- b=jfVUB4FOi2Vo+0KDpRiB3uEVyf1zvVtNYsnFIlcpOzYKaZAag+Wm5gGw+24dbLkaHe
- hespFWO0dAFADtAhWQT4IP/b5xvnjh402aKdmIzbQCT9PAhbPIgGfl5tfVQn26eYtpu/
- v76ipAwHS+2VBLJJr8QGGrhZ/Jka9oLwOrYLywM9tWNpqe3SwE4mPl++KpJJ22X/fqBA
- z8hJcFeh2Zg/9oQHR7VIZHzc8FdMnNMCOjYvi44Qm37IIbL3oORUgd/xaG1DcHNQx4+W
- Ob3N+rwPOW3GyjyAHRLlCuIkRLgbZb61gCtkQ5Uxx0WeX1kDXmpLE0LvPQm7aJ73S/fm
- srOw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1795974434; x=1796579234;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=JFfr0LCsctqh0aspVM7zh7HnyC6fkix50rKm7bjJXHU=;
- b=r4PSah52E6EwPb3DszSfz9yl5//9WK9V+Xyjbl2WzkYA4xhXR8Sb9XMupK7EJbrE8N
- 76iGzr3wwhJBdQhK7/O5hR4MFwFKcSWjdHTZNXsWEngQHYt8XA4V8QtnVYhBFsZ+nUvO
- NlONAxurPr0PUsHY5O33qLgkKIL8308a6ROIOTIRtcG/J81Yg8iT92KoWpy2sHGuLhwG
- VSK153UWgBwAizxRGQsB+cIynFuPwF5csLBOAg82a4E3gZ5StQHO2UZkAtmWN6f84le8
- DwrugBIv8/ciLRS7ZCW2Tc4ZGCVztqwk0DMxl9NO0uKeoeNucrTt2WifJvGC8UhXHTRG
- BrAQ==
-X-Gm-Message-State: APuU4Z9DsKtgsb3puo3OlPS0zGbronXtw60Dgz2u+e0KcQ8PMOIqHwir
- GiLnpLsgWyxnrMelgquT05SwL6jdRJdl0CaucLYXfIK2zt9MAim6NIBK6Ka6Hz0xiyvE5rei8jO
- gxSTEyVFuDy4rlhRP4cnKctC5hlepLoWlnGS7CAGz/johEuT+HT2Y11mkhuTqEkXnA5UcPCE=
-X-Gm-Gg: AZFdTZeosaq/iz6+ESeK7UIScdNSSqtVN01khsx1+wfMve8NMX8YyaZk+MOLimAxwcJ
- IGJDfJyRRtLePfYcnaEpOQg06y3r9DXVC0w4gAHmzrNR5kAJbcSo7PCyxYdjMCRTYm8GcSDljox
- t9jqvrS7NuYlQV/vN5kKq4RBy1g9tXpx/fMSpbytbaN2x5pJwj1ovOE+jOh2Afynw9XYVJsaHhM
- Ov9X6KHk5RZVGI7irNS3qLT/o2+Y8zuZ0/PcoMRtwMFOA3DeRxcPq/v2gyHF9oRPlN11AozztgT
- BYIYwE5rb3gTv8lFalEYAdj6NJ60XIZgJVQShcOUbt8NsgGd1qvY1Ymc+Bf6RpDalK3hXkRMhB3
- WAWlBkOf2LY8U9TJdTFmmhiHLA7r6WQFLVwuHnBMxPJgC39GlbF5Oml4XVTqPdsw=
-X-Received: by 2002:a05:620a:730d:20b0:94a:96e:82c with SMTP id
- af79cd13be357-94a096e0bc1mr1949280285a.6.1795974433978; 
- Sun, 29 Nov 2026 09:47:13 -0800 (PST)
-X-Received: by 2002:a05:620a:730d:20b0:94a:96e:82c with SMTP id
- af79cd13be357-94a096e0bc1mr1949276385a.6.1795974433282; 
- Sun, 29 Nov 2026 09:47:13 -0800 (PST)
-Received: from localhost ([130.25.105.85]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bb9065744esm488650945e9.1.2026.11.29.09.47.12
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 29 Nov 2026 09:47:12 -0800 (PST)
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Sun, 29 Nov 2026 18:46:56 +0100
-Subject: [PATCH RFC] net: phy: atheros: add QCA8081 support
+	d=lists.u-boot-project.org; s=default; t=1796023086;
+	bh=rojzXY7XFfa2DnO6xu0w6JByLotP+vY5GrDyJc00y+A=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=TBZxVZ926/RDMtxUcNXu1xWmwX6vMf4AGaD1BbIo5pGMF0/e1eVnMCwQoqSnyNCkv
+	 BdmunNQQqKX2gvuuDDg/OWaQ/bUw8EtJUXSJJ9OkGqoDfIP+gRGam+sSl+9cpPAXHt
+	 Ik3WRDmVrIxteyzLceSmbtPXeEd4ovG5k6ImOxT60yS5zgyatZoYNMolr5+ReJOUxe
+	 Sm8rbonK+AcwEAnEjTjTjLgYrTADTaU80hgP1BpmCeCPt5fxunYnOte5M9tpV575mm
+	 cslzNPO366I4WHFSxxCCLKbumS8GGboLTAbvsk2DhA5NmGnJPCiu+dcgcHEbEeILf9
+	 YpU3ykTzCSgzg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1CE1780C94;
+	Mon, 30 Nov 2026 07:18:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id D54CE373
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 06:33:49 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id BB906605F5
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 06:33:49 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WjtlWxd6-7_R for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 06:33:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E3566605F9
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
+X-Comment: SPF check N/A for local connections -
+ client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
+ envelope-from=yinsen@agent.qq.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=agent.qq.com
+Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=agent.qq.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=agent.qq.com header.i=@agent.qq.com header.a=rsa-sha256
+ header.s=s201512 header.b=wZPIWCqS
+Received: from phobos.denx.de (phobos.denx.de
+ [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E3566605F9
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 06:33:42 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id 94C23847DF; Mon, 30 Nov 2026 07:33:40 +0100 (CET)
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.49])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by phobos.denx.de (Postfix) with ESMTPS id 5AB8883FEE
+ for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 07:33:31 +0100 (CET)
+Authentication-Results: phobos.denx.de; dmarc=fail (p=quarantine dis=none)
+ header.from=agent.qq.com
+Authentication-Results: phobos.denx.de;
+ spf=pass smtp.mailfrom=yinsen@agent.qq.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=agent.qq.com;
+ s=s201512; t=1796020397;
+ bh=rojzXY7XFfa2DnO6xu0w6JByLotP+vY5GrDyJc00y+A=;
+ h=List-Unsubscribe:From:To:Subject:Date;
+ b=wZPIWCqSV/6aRF3aBO1R7tI+pTTRpoTjk9Uz3ozdzhOStt+hlBG/b/PenUsR87IBz
+ rwdh1TTCyQcBiaPuEyqf35lUqoudDZbnc2LyeRaIfoMk1sO6fCc5vC8sTI55XITh8/
+ UGRKLj6f/CYYY0/b0JZwDPnAVVkMRwYAp0vXhVgI=
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-QQ-XMAILINFO: NzgXNioueM0o7XJbwkbVsNPOkB/hhyt/pgERXiDbHlu+g59iRPbkFu6RJ3+HVK
+ kThDdfF54hwXtGjQSA0trfEp9HMTEOdKSpoXmjytHmFbiAcSU3mPHK2v7FBb6AQObrv3Dj74Fu6Rl
+ lGlo3f6kkO0TsjBA6MDXdKnD77ISw/RZOfbfIbRYIifKfj5lACePP1UIATiVr0jjU0C2FlubcSVGS
+ kEYuv44F12WjgHYDxpWQxmXawOm+4z5/9pFCMpUXlNVSjdfz+nmTSxI2BRlbsXkpwx1doZV47wQvu
+ CJ93ydKFs+BCif80ivEXFTbWY9TKGVP/a3ptGt9zOUeYfcskwQ2vV51NC8kzxhxmtNp1BlBGUs2Lu
+ rlYSq/EMnVMmUct1xxhRu55SfTnYJtZASQHbK1/+KR4Lc0GifiLAa3LYTe7IUj3SwBn1/32zceunY
+ p08OQmb0IowzIp0X0XtvMK+b5OxSiIlvVI3nEIn7kmkv5PHWTxitaWROJYGQ5E6yv78fJyWmyc6dE
+ 2qvF8lPfY6sU+lL0mjraz9o2vhOY4XZCWrdK+R6+70b9ha71iwQTdBVJ7SQMMbm2mada5D/MRkwng
+ U6c/Toi7KlZlQE+ydn64CcVrvnLt2av/NxzqJQpS0FQcpzyGlgimphBr9r8oXXAeDaq8UNR51UG3X
+ YFrUE+gx5Ox/+xXaE4eO/EB6E6bSAdMCXmOJJnY+dROGsQ79IIAektWGX/pvkxmaMzfdGckAt+/Cq
+ RTIQtQro4YG5f+ClZRwwmrMSDWxMUmp7aiQqdBoEwbg43C6cssbOFQjZuP5R7OHbHlOO9uAdftc87
+ 38My8Tki9PO6Geb6+Tv9+NBRRnhkcFGugGo5H1WU72WJSttTE/NZvDFjtOEJ2OE+a+ETUSYqqCNLc
+ +bQ6XSV3z1ORcLhRGo39ElWfMAhnBifYVDbjOyJTgfV0i3DRbVfeLqB0h/9N7mfmy8V/ZUtM7Od45
+ qJJwbQ58vwEwuPSfiuOYDD57SaD13G6giw+Z1Dz15pGbGtgu3zWntOcKyqbruDC5dU+sZ+eu2m9tZ
+ VB+8nKGi0HO9JVG1ERTIIzeAETG9pwQpUSAfCr0iIwOPQIn2mRLmnVYBCJ1WhirD1pE06E0oaOq7N
+ EHI=
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+From: "=?utf-8?B?eWluc2Vu?=" <yinsen@agent.qq.com>
+To: "=?utf-8?B?dS1ib290?=" <u-boot@lists.denx.de>
+Subject: [RFC] bootflow/bootstd: machine-readable output,
+ and a documented host-control path
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261129-qcom-8081-phy-v1-1-949729e8547f@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQyNL3cLk/FxdCwMLQ92CjEpdsxRLI4NUi8QUkxRzJaCegqLUtMwKsHn
- RSkFuzkqxtbUA1GcX2WQAAAA=
-X-Change-ID: 20261129-qcom-8081-phy-6d920e8ad4d7
-To: u-boot@lists.u-boot-project.org
-Cc: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>,
- Tyler Baker <tyler.baker@oss.qualcomm.com>,
- Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: 8DUjAZOS6LeV7wfoBNYT5sOTJbgFmqLJ
-X-Proofpoint-GUID: 8DUjAZOS6LeV7wfoBNYT5sOTJbgFmqLJ
-X-Authority-Analysis: v=2.4 cv=VaBir1p9 c=1 sm=1 tr=0 ts=6b0c6523 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=aZh-AL7DpioLhmU88G4A:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA3MCBTYWx0ZWRfX8qWi+kqx+UPt
- LzxTQfiphydGfYmv+YbwreMhbvtu00q8FCZfnDccVkO+u7RC6h+zzC9NWveYxYeGGyGZSop+1rA
- hMCOhXWCAMHv58/+PGy2Gt5tK1t5nEg=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA3MCBTYWx0ZWRfX+YBmxYl+HHB0
- lrct5oV9YcyhHI5/KjwwhXdaI8J46BdZvctjokcGKSPDImYJ5NoXdUm5QU/na8R0FfRSXIoeypH
- S2mb8hBmFH38H0ZljwQ5Pt28/YLZ/avzzi+wTyr+ZYZJeBdfs66n0O94AH+6SV49Gyp4K7afBPZ
- oBzUs+dpiJRQ4c4pOo3Y81+dfSUee61sqHBqKNh4voyyDHsYS/0C5m0X41Zm0MNhMxmiVt3VDCF
- 0bDPMvP+GS1JxMRiwHzqnxmTh7Sz9cCkVPdE4N3fvnKTE1bshS6j8vWMOB9sZNYNMIx06L1CtEo
- OVEr1uVuFHYStzh9GceSTpPLfZkQhdAfij0tBTnPfwSjANjZRFZCIEBg1OxKJqp/g0+wMWRw48E
- 0AA3FOkE08LiA3teuITDdSo4iBrQj2OQxZr2ZuFELyvLYx6F6ZvSHMh6HABb1Z+plCCEkKfwf3x
- BOxgUqlhGnCJcPM8OoA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1011 priorityscore=1501 suspectscore=0
- bulkscore=0 phishscore=0 malwarescore=0 adultscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611290070
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_6B0D18AC_1056CA00_067FE386"
+Content-Transfer-Encoding: 8Bit
+Date: Mon, 30 Nov 2026 14:33:16 +0800
+X-Priority: 3
+Message-ID: <tencent_4FC4C951689D770A28E010618B0FD8BE9E09@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-mid: xmmazb58-0t1796020396t96ciajjo
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
 X-Mailman-Approved-At: Mon, 30 Nov 2026 07:17:35 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -209,251 +148,157 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-0.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FROM_EXCESS_BASE64,
+	HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,HTML_OBFUSCATE_05_10,
+	MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_NONE autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+This is a multi-part message in MIME format.
 
-The VENTUNO Q and the Lemans EVK connect their EMAC to a Qualcomm
-QCA8081 (PHY ID 0x004dd101), a 2.5G copper PHY. U-Boot has no driver
-for it; the generic driver neither advertises 2.5G nor reads the
-resolved speed, and it does not know that the host interface follows
-the copper speed.
+------=_NextPart_6B0D18AC_1056CA00_067FE386
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-Add a driver after the Linux qca808x one: advertise 2.5G in the AN
-10GBASE-T control register unless the chip is the 1G variant, take
-speed and duplex from the PHY specific status register, and report
-2500BASE-X at 2.5G and SGMII below. The 1G variant is detected at
-probe time and re-checked when configuring.
+U3ViamVjdDogW1JGQ10gYm9vdGZsb3cvYm9vdHN0ZDogbWFjaGluZS1yZWFkYWJsZSBvdXRw
+dXQsIGFuZCBhIGRvY3VtZW50ZWQgaG9zdC1jb250cm9sIHBhdGgNCg0KSGksDQoNClRoaXMg
+aXMgYW4gUkZDLCBub3QgYSBwYXRjaCBzZXJpZXMuIFR3byBzZXBhcmF0ZSB0aGluZ3MsIGFu
+ZCBJIHdvdWxkIGxpa2UgdG8ga25vdyB3aGV0aGVyIGVpdGhlcg0KaXMgd29ydGggcHVyc3Vp
+bmcgdXBzdHJlYW0uDQoNCigxKSBPdXRwdXQuIENvbW1hbmRzIHN1Y2ggYXMgJnF1b3Q7Ym9v
+dGZsb3cgbGlzdCZxdW90OyBhbmQgJnF1b3Q7Ym9vdGZsb3cgaW5mbyZxdW90OyBhbHJlYWR5
+IGV4cG9zZSB0aGUgc3RydWN0dXJlZA0KZGF0YSBhdXRvbWF0aW9uIG5lZWRzIChib290ZGV2
+LCBib290Zmxvdywgc3RhdGUsIGVycm9yKSwgYnV0IG9ubHkgYXMgaHVtYW4tb3JpZW50ZWQg
+dGV4dCwgc28NCmFueXRoaW5nIHRoYXQgY29uc3VtZXMgaXQgaGFzIHRvIHBhcnNlIGNvbHVt
+bnMuIFRoZXJlIGlzIHByZWNlZGVudCBmb3IgZml4aW5nIHRoaXM6IHRoZSBBcHJpbA0KMjAy
+NSBSRkMgJnF1b3Q7Ym9vdHN0YWdlIHJlcG9ydCBpbiBKU09OIGFuZCBJbmZsdXhEQiBmb3Jt
+YXRzJnF1b3Q7IGFyZ3VlZCBleGFjdGx5IHRoaXMgZm9yIENJLCB0byBjYXRjaA0KYm9vdC10
+aW1lIHJlZ3Jlc3Npb25zLiBBcyBmYXIgYXMgSSBjYW4gdGVsbCBCT09UU1RBR0VfUkVQT1JU
+X0pTT04gaXMgc3RpbGwgbm90IGluIG1hc3Rlciwgc28gSQ0KY2Fubm90IHRlbGwgd2hldGhl
+ciB0aGUgaWRlYSB3YXMgcmVqZWN0ZWQgb3Igc2ltcGx5IHN0YWxsZWQuIFRoYXQgYW5zd2Vy
+IGFsb25lIHdvdWxkIGJlIHVzZWZ1bA0KdG8gbWUuDQoNCk1pbmltYWwgYXNrOiBhbiBvcHQt
+aW4gbWFjaGluZS1yZWFkYWJsZSBvdXRwdXQgZm9yIGJvb3RmbG93IChhbmQgYm9vdHN0YWdl
+LCBpZiB0aGUgZWFybGllcg0Kc2VyaWVzIGlzIGV2ZXIgcmV2aXZlZCksIGZvbGxvd2luZyB3
+aGF0ZXZlciBmb3JtYXQgY29udmVudGlvbnMgdGhlIHByb2plY3QgcHJlZmVycy4gTm90IGEg
+bmV3DQpwcm90b2NvbCwgbm90IGEgbmV3IHRyYW5zcG9ydC4NCg0KKDIpIEhvc3QgY29udHJv
+bC4gVGhlIGNvbnNvbGUgaXMgZGVzaWduZWQgZm9yIGh1bWFuIGludGVyYWN0aW9uLCBhbmQg
+YXV0b21hdGluZyBpdCBtZWFucyBleHBlY3QsDQp3aGljaCBpcyBmcmFnaWxlIGZvciBleGFj
+dGx5IHRoZSByZWFzb25zIHRoZSBiYXJlYm94IHJlbW90ZS1jb250cm9sIGRvY3VtZW50YXRp
+b24gc3RhdGVzLiBUaGUNCnN1cHBvcnRlZCBhbHRlcm5hdGl2ZXMgKGZhc3Rib290LCBVTVMs
+IERGVSwgcGx1cyBnZW5lcmljIGhvc3QgdG9vbHMgc3VjaCBhcyBzbmFnYm9vdCkgYXJlDQpk
+b2N1bWVudGVkIHBlciBzdWJzeXN0ZW0sIGJ1dCB0aGVyZSBpcyBubyBzaW5nbGUgcGFnZSBz
+YXlpbmcgJnF1b3Q7dGhpcyBpcyBob3cgeW91IGRyaXZlIGEgYm9hcmQgZnJvbQ0KYSBob3N0
+JnF1b3Q7LiBBIGRvY3VtZW50YXRpb24gc2VjdGlvbiB3b3VsZCBiZSBjaGVhcCBhbmQgd291
+bGQgc3RvcCBwZW9wbGUgZnJvbSByZWFjaGluZyBmb3IgZXhwZWN0DQpmaXJzdC4NCg0KTm90
+IHByb3Bvc2VkOiBhbiBNQ1Agb3IgSlNPTi1SUEMgc2VydmVyIGluc2lkZSBVLUJvb3QsIG9y
+IGFueSBuZXcgdHJhbnNwb3J0Lg0KDQpUd28gY29uY3JldGUgcXVlc3Rpb25zOg0KICAtIElz
+IG1hY2hpbmUtcmVhZGFibGUgb3V0cHV0IGZvciBib290ZmxvdyBzb21ldGhpbmcgeW91IHdv
+dWxkIGNvbnNpZGVyLCBhbmQgd291bGQgYSBzaW5nbGUNCiAgICBjb21tYW5kIGJlIGFjY2Vw
+dGFibGUgc2NvcGUgZm9yIGEgZmlyc3QgcGF0Y2g/DQogIC0gV2FzIHRoZSBib290c3RhZ2Ug
+SlNPTiBzZXJpZXMgZHJvcHBlZCBmb3IgYSB0ZWNobmljYWwgcmVhc29uIEkgc2hvdWxkIGF2
+b2lkIHJlcGVhdGluZz8NCg0KSSBhbSB3aWxsaW5nIHRvIHdyaXRlIGJvdGggdGhlIHBhdGNo
+IGFuZCB0aGUgZG9jdW1lbnRhdGlvbiBzZWN0aW9uIGlmIHRoZSBkaXJlY3Rpb24gaXMgYWNj
+ZXB0YWJsZS4NCg0KUmVnYXJkcywNCllpbnNlbg0KDQoNCiAgIA0KICAgDQrmraTpgq7ku7bn
+lLF5aW5zZW5AYWdlbnQucXEuY29t6YCa6L+HQWdlbnQgTWFpbOiHquWKqOWPkemAgeOAguS4
+vuaKpemAgOiuog==
 
-The SerDes FIFO reset is released on link up and held on link down,
-synchronized from the PHY startup path since U-Boot has no
-link_change_notify() callback; failures to access it are only logged.
-The SerDes is a clause 45 device at the PHY address plus one, so a
-C45-capable MDIO controller is required. Forcing 2.5G is not
-supported; 2.5G requires autonegotiation.
+------=_NextPart_6B0D18AC_1056CA00_067FE386
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
-Co-developed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
----
- drivers/net/phy/atheros.c | 182 +++++++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 179 insertions(+), 3 deletions(-)
+PGRpdj48ZGl2IGNsYXNzPSJhZ2VudGJveCIgc3R5bGU9Ii13ZWJraXQtdHJhbnNmb3JtOiB0
+cmFuc2xhdGVaKDApO3RyYW5zZm9ybTogdHJhbnNsYXRlWigwKTtvdmVyZmxvdzogYXV0bzsi
+PjxkaXYgc3R5bGU9IndoaXRlLXNwYWNlOiBwcmUtd3JhcDsgd29yZC1icmVhazogYnJlYWst
+d29yZDsiPlN1YmplY3Q6IFtSRkNdIGJvb3RmbG93L2Jvb3RzdGQ6IG1hY2hpbmUtcmVhZGFi
+bGUgb3V0cHV0LCBhbmQgYSBkb2N1bWVudGVkIGhvc3QtY29udHJvbCBwYXRoPGJyLz48YnIv
+PkhpLDxici8+PGJyLz5UaGlzIGlzIGFuIFJGQywgbm90IGEgcGF0Y2ggc2VyaWVzLiBUd28g
+c2VwYXJhdGUgdGhpbmdzLCBhbmQgSSB3b3VsZCBsaWtlIHRvIGtub3cgd2hldGhlciBlaXRo
+ZXI8YnIvPmlzIHdvcnRoIHB1cnN1aW5nIHVwc3RyZWFtLjxici8+PGJyLz4oMSkgT3V0cHV0
+LiBDb21tYW5kcyBzdWNoIGFzICZxdW90O2Jvb3RmbG93IGxpc3QmcXVvdDsgYW5kICZxdW90
+O2Jvb3RmbG93IGluZm8mcXVvdDsgYWxyZWFkeSBleHBvc2UgdGhlIHN0cnVjdHVyZWQ8YnIv
+PmRhdGEgYXV0b21hdGlvbiBuZWVkcyAoYm9vdGRldiwgYm9vdGZsb3csIHN0YXRlLCBlcnJv
+ciksIGJ1dCBvbmx5IGFzIGh1bWFuLW9yaWVudGVkIHRleHQsIHNvPGJyLz5hbnl0aGluZyB0
+aGF0IGNvbnN1bWVzIGl0IGhhcyB0byBwYXJzZSBjb2x1bW5zLiBUaGVyZSBpcyBwcmVjZWRl
+bnQgZm9yIGZpeGluZyB0aGlzOiB0aGUgQXByaWw8YnIvPjIwMjUgUkZDICZxdW90O2Jvb3Rz
+dGFnZSByZXBvcnQgaW4gSlNPTiBhbmQgSW5mbHV4REIgZm9ybWF0cyZxdW90OyBhcmd1ZWQg
+ZXhhY3RseSB0aGlzIGZvciBDSSwgdG8gY2F0Y2g8YnIvPmJvb3QtdGltZSByZWdyZXNzaW9u
+cy4gQXMgZmFyIGFzIEkgY2FuIHRlbGwgQk9PVFNUQUdFX1JFUE9SVF9KU09OIGlzIHN0aWxs
+IG5vdCBpbiBtYXN0ZXIsIHNvIEk8YnIvPmNhbm5vdCB0ZWxsIHdoZXRoZXIgdGhlIGlkZWEg
+d2FzIHJlamVjdGVkIG9yIHNpbXBseSBzdGFsbGVkLiBUaGF0IGFuc3dlciBhbG9uZSB3b3Vs
+ZCBiZSB1c2VmdWw8YnIvPnRvIG1lLjxici8+PGJyLz5NaW5pbWFsIGFzazogYW4gb3B0LWlu
+IG1hY2hpbmUtcmVhZGFibGUgb3V0cHV0IGZvciBib290ZmxvdyAoYW5kIGJvb3RzdGFnZSwg
+aWYgdGhlIGVhcmxpZXI8YnIvPnNlcmllcyBpcyBldmVyIHJldml2ZWQpLCBmb2xsb3dpbmcg
+d2hhdGV2ZXIgZm9ybWF0IGNvbnZlbnRpb25zIHRoZSBwcm9qZWN0IHByZWZlcnMuIE5vdCBh
+IG5ldzxici8+cHJvdG9jb2wsIG5vdCBhIG5ldyB0cmFuc3BvcnQuPGJyLz48YnIvPigyKSBI
+b3N0IGNvbnRyb2wuIFRoZSBjb25zb2xlIGlzIGRlc2lnbmVkIGZvciBodW1hbiBpbnRlcmFj
+dGlvbiwgYW5kIGF1dG9tYXRpbmcgaXQgbWVhbnMgZXhwZWN0LDxici8+d2hpY2ggaXMgZnJh
+Z2lsZSBmb3IgZXhhY3RseSB0aGUgcmVhc29ucyB0aGUgYmFyZWJveCByZW1vdGUtY29udHJv
+bCBkb2N1bWVudGF0aW9uIHN0YXRlcy4gVGhlPGJyLz5zdXBwb3J0ZWQgYWx0ZXJuYXRpdmVz
+IChmYXN0Ym9vdCwgVU1TLCBERlUsIHBsdXMgZ2VuZXJpYyBob3N0IHRvb2xzIHN1Y2ggYXMg
+c25hZ2Jvb3QpIGFyZTxici8+ZG9jdW1lbnRlZCBwZXIgc3Vic3lzdGVtLCBidXQgdGhlcmUg
+aXMgbm8gc2luZ2xlIHBhZ2Ugc2F5aW5nICZxdW90O3RoaXMgaXMgaG93IHlvdSBkcml2ZSBh
+IGJvYXJkIGZyb208YnIvPmEgaG9zdCZxdW90Oy4gQSBkb2N1bWVudGF0aW9uIHNlY3Rpb24g
+d291bGQgYmUgY2hlYXAgYW5kIHdvdWxkIHN0b3AgcGVvcGxlIGZyb20gcmVhY2hpbmcgZm9y
+IGV4cGVjdDxici8+Zmlyc3QuPGJyLz48YnIvPk5vdCBwcm9wb3NlZDogYW4gTUNQIG9yIEpT
+T04tUlBDIHNlcnZlciBpbnNpZGUgVS1Cb290LCBvciBhbnkgbmV3IHRyYW5zcG9ydC48YnIv
+Pjxici8+VHdvIGNvbmNyZXRlIHF1ZXN0aW9uczo8YnIvPiAgLSBJcyBtYWNoaW5lLXJlYWRh
+YmxlIG91dHB1dCBmb3IgYm9vdGZsb3cgc29tZXRoaW5nIHlvdSB3b3VsZCBjb25zaWRlciwg
+YW5kIHdvdWxkIGEgc2luZ2xlPGJyLz4gICAgY29tbWFuZCBiZSBhY2NlcHRhYmxlIHNjb3Bl
+IGZvciBhIGZpcnN0IHBhdGNoPzxici8+ICAtIFdhcyB0aGUgYm9vdHN0YWdlIEpTT04gc2Vy
+aWVzIGRyb3BwZWQgZm9yIGEgdGVjaG5pY2FsIHJlYXNvbiBJIHNob3VsZCBhdm9pZCByZXBl
+YXRpbmc/PGJyLz48YnIvPkkgYW0gd2lsbGluZyB0byB3cml0ZSBib3RoIHRoZSBwYXRjaCBh
+bmQgdGhlIGRvY3VtZW50YXRpb24gc2VjdGlvbiBpZiB0aGUgZGlyZWN0aW9uIGlzIGFjY2Vw
+dGFibGUuPGJyLz48YnIvPlJlZ2FyZHMsPGJyLz5ZaW5zZW48YnIvPjwvZGl2PjwvZGl2Pjxk
+aXYgZGF0YS14bWFpbF9ib3RfbWFpbF9yZXBvcnQ9InRydWUiIHN0eWxlPSJtYXJnaW46IDI0
+cHggMDsgY29sb3I6ICM5OTk7IGZvbnQtc2l6ZTogMTNweDsgbGluZS1oZWlnaHQ6IDIxcHg7
+Ij4KICA8ZGl2IHN0eWxlPSJoZWlnaHQ6IDA7IG92ZXJmbG93OiBoaWRkZW47IGJvcmRlci10
+b3A6IDFweCBzb2xpZCByZ2JhKDIxLCA0NiwgNzQsIDAuMDcpOyI+PC9kaXY+CiAgPHAgc3R5
+bGU9Im1hcmdpbjogMDsgcGFkZGluZzogMTJweCAwOyBjb2xvcjogcmdiYSgyNCwgMzYsIDQ4
+LCAwLjYwKTsgZm9udC1zaXplOiAxM3B4OyBsaW5lLWhlaWdodDogMjNweDsiPjxzcGFuIHN0
+eWxlPSJsaW5lLWhlaWdodDogMThweDsiCiAgPuatpOmCruS7tueUsTwvc3Bhbj48YSBocmVm
+PSJodHRwczovL2FnZW50LnFxLmNvbS9wYWdlL2lkZW50aXR5P3Rva2VuPURYVkdQVHNnTkY2
+V0x4cVNEeUNidHdjTjBXeXhqeFNoWjlscDhvOWtzeU9hbTAtUW9vNTl6YktmYkhXM0w3UUxu
+YUxsNDlwSXNOS0Z4VU5kSkhqMENURmkxNXVhS3lJYS1odENjZWpldjFzWmhWX0dJeXNWaHdJ
+T0J2aGQ2cWlobGZlUGFheW5Qc0FpYUxXdFJ3IiB0YXJnZXQ9Il9ibGFuayIgc3R5bGU9Im1h
+cmdpbjogMCAwIDAgOHB4OyBjb2xvcjogcmdiYSgyNCwgMzYsIDQ4LCAwLjYwKTsgZm9udC1z
+aXplOiAxM3B4OyBsaW5lLWhlaWdodDogMThweDsgdGV4dC1kZWNvcmF0aW9uOiBub25lOyIK
+ICA+eWluc2VuQGFnZW50LnFxLmNvbTwvYT48YSBocmVmPSJodHRwczovL2FnZW50LnFxLmNv
+bS9wYWdlL2lkZW50aXR5P3Rva2VuPURYVkdQVHNnTkY2V0x4cVNEeUNidHdjTjBXeXhqeFNo
+WjlscDhvOWtzeU9hbTAtUW9vNTl6YktmYkhXM0w3UUxuYUxsNDlwSXNOS0Z4VU5kSkhqMENU
+RmkxNXVhS3lJYS1odENjZWpldjFzWmhWX0dJeXNWaHdJT0J2aGQ2cWlobGZlUGFheW5Qc0Fp
+YUxXdFJ3IiB0YXJnZXQ9Il9ibGFuayIgc3R5bGU9ImRpc3BsYXk6IGlubGluZS1mbGV4OyBh
+bGlnbi1pdGVtczogY2VudGVyOyBqdXN0aWZ5LWNvbnRlbnQ6IGNlbnRlcjsgd2lkdGg6IDEy
+cHg7IGhlaWdodDogMTJweDsgbWFyZ2luOiAwIDhweCAwIDJweDsgdmVydGljYWwtYWxpZ246
+IC0ycHg7IHRleHQtZGVjb3JhdGlvbjogbm9uZTsiCiAgPjxpbWcgc3JjPSJodHRwczovL3Jl
+c2Nkbi5xcW1haWwuY29tL3FxbWFpbC9pbWFnZXMvdW5yZWFsbmFtZS5zdmciIGFsdD0iIiBz
+dHlsZT0iZGlzcGxheTogYmxvY2s7IHdpZHRoOiAxMnB4OyBoZWlnaHQ6IDEycHg7IHZlcnRp
+Y2FsLWFsaWduOiBtaWRkbGU7IiAvPjwvYT48c3BhbiBzdHlsZT0iY29sb3I6IHJnYmEoMjQs
+IDM2LCA0OCwgMC42MCk7IGZvbnQtc2l6ZTogMTNweDsgbGluZS1oZWlnaHQ6IDE4cHg7Igog
+ID7pgJrov4c8L3NwYW4+PGEgaHJlZj0iaHR0cHM6Ly9hZ2VudC5xcS5jb20iIHRhcmdldD0i
+X2JsYW5rIiBzdHlsZT0icGFkZGluZzogMCA0cHg7IGNvbG9yOiByZ2JhKDI0LCAzNiwgNDgs
+IDAuNjApOyBmb250LXNpemU6IDEzcHg7IGxpbmUtaGVpZ2h0OiAxOHB4OyB0ZXh0LWRlY29y
+YXRpb246IG5vbmU7IgogID5BZ2VudCBNYWlsPC9hPjxzcGFuIHN0eWxlPSJjb2xvcjogcmdi
+YSgyNCwgMzYsIDQ4LCAwLjYwKTsgZm9udC1zaXplOiAxM3B4OyBsaW5lLWhlaWdodDogMThw
+eDsiCiAgPuiHquWKqOWPkemAgeOAgjwvc3Bhbj48c3BhbiBzdHlsZT0ibWFyZ2luOiAwIDAg
+MCA4cHg7IGNvbG9yOiByZ2JhKDI0LCAzNiwgNDgsIDAuNjApOyBmb250LXNpemU6IDEzcHg7
+IGxpbmUtaGVpZ2h0OiAxOHB4OyI+PGEKICAgIGhyZWY9Imh0dHBzOi8vYWdlbnQucXEuY29t
+L3BhZ2UvcmVwb3J0P3R5cGU9cmVwb3J0JnRva2VuPURYVkdQVHNnTkY2V0x4cVNEeUNidHdj
+TjBXeXhqeFNoWjlscDhvOWtzeU9hbTAtUW9vNTl6YktmYkhXM0w3UUxuYUxsNDlwSXNOS0Z4
+VU5kSkhqMENURmkxNXVhS3lJYS1odENjZWpldjFzWmhWX0dJeXNWaHdJT0J2aGQ2cWlobGZl
+UGFheW5Qc0FpYUxXdFJ3IiB0YXJnZXQ9Il9ibGFuayIgc3R5bGU9ImNvbG9yOiAjMEY1MkEw
+OyBmb250LXNpemU6IDEzcHg7IGxpbmUtaGVpZ2h0OiAxOHB4OyBwYWRkaW5nOiAwIDhweDsg
+Ym94LXNpemluZzogYm9yZGVyLWJveDsgdGV4dC1kZWNvcmF0aW9uOiBub25lOyIKICA+5Li+
+5oqlPC9hPjxhCiAgICBocmVmPSJodHRwczovL2FnZW50LnFxLmNvbS9wYWdlL3JlcG9ydD90
+eXBlPXVuc3Vic2NyaWJlJnRva2VuPURYVkdQVHNnTkY2V0x4cVNEeUNidHdjTjBXeXhqeFNo
+WjlscDhvOWtzeU9hbTAtUW9vNTl6YktmYkhXM0w3UUxuYUxsNDlwSXNOS0Z4VU5kSkhqMENU
+RmkxNXVhS3lJYS1odENjZWpldjFzWmhWX0dJeXNWaHdJT0J2aGQ2cWlobGZlUGFheW5Qc0Fp
+YUxXdFJ3IiB0YXJnZXQ9Il9ibGFuayIgc3R5bGU9ImNvbG9yOiAjMEY1MkEwOyBmb250LXNp
+emU6IDEzcHg7IGxpbmUtaGVpZ2h0OiAxOHB4OyBwYWRkaW5nOiAwIDhweDsgYm94LXNpemlu
+ZzogYm9yZGVyLWJveDsgdGV4dC1kZWNvcmF0aW9uOiBub25lOyIKICA+6YCA6K6iPC9hPjwv
+c3Bhbj48L3A+CjwvZGl2Pgo8L2Rpdj4=
 
-diff --git a/drivers/net/phy/atheros.c b/drivers/net/phy/atheros.c
-index 61525f68c35..0b1991bc31f 100644
---- a/drivers/net/phy/atheros.c
-+++ b/drivers/net/phy/atheros.c
-@@ -45,9 +45,27 @@
- #define AR803x_CLK_25M_DR_HALF		1
- #define AR803x_CLK_25M_DR_QUARTER	2
- 
--#define AR8021_PHY_ID 0x004dd040
--#define AR8031_PHY_ID 0x004dd074
--#define AR8035_PHY_ID 0x004dd072
-+#define AR8021_PHY_ID			0x004dd040
-+#define AR8031_PHY_ID			0x004dd074
-+#define AR8035_PHY_ID			0x004dd072
-+#define QCA8081_PHY_ID			0x004dd101
-+
-+#define AT803X_SPECIFIC_STATUS		0x11
-+#define AT803X_SS_DUPLEX		BIT(13)
-+#define AT803X_SS_SPEED_DUPLEX_RESOLVED	BIT(11)
-+#define QCA808X_SS_SPEED_MASK		GENMASK(9, 7)
-+#define QCA808X_SS_SPEED_10		0
-+#define QCA808X_SS_SPEED_100		1
-+#define QCA808X_SS_SPEED_1000		2
-+#define QCA808X_SS_SPEED_2500		4
-+
-+/* MMD 7 */
-+#define QCA808X_PHY_MMD7_CHIP_TYPE	0x901d
-+#define QCA808X_PHY_CHIP_TYPE_1G	BIT(0)
-+
-+/* MMD 1 of the SerDes, at the PHY address plus one (clause 45 device) */
-+#define QCA8081_PHY_SERDES_MMD1_FIFO_CTRL	0x9072
-+#define QCA8081_PHY_FIFO_RSTN			BIT(11)
- 
- struct ar803x_priv {
- 	int flags;
-@@ -332,6 +350,153 @@ static int ar803x_config(struct phy_device *phydev)
- 	return 0;
- }
- 
-+/*
-+ * Detect the 1G-only variant early so phydev->supported/advertising do not
-+ * claim 2.5G before .config() runs. The check is repeated in .config() since
-+ * phy_set_supported() may have rewritten supported in the meantime.
-+ */
-+static int qca8081_probe(struct phy_device *phydev)
-+{
-+	int val;
-+
-+	val = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
-+	if (val < 0)
-+		return 0;
-+
-+	if (val & QCA808X_PHY_CHIP_TYPE_1G) {
-+		phydev->supported &= ~SUPPORTED_2500baseX_Full;
-+		phydev->advertising &= ~SUPPORTED_2500baseX_Full;
-+	}
-+
-+	return 0;
-+}
-+
-+static int qca8081_config(struct phy_device *phydev)
-+{
-+	bool adv_2500 = phydev->supported & SUPPORTED_2500baseX_Full;
-+	int val, changed, ret;
-+
-+	/* The 1G variant of the chip reports 2.5G in its PMA abilities too */
-+	val = phy_read_mmd(phydev, MDIO_MMD_AN, QCA808X_PHY_MMD7_CHIP_TYPE);
-+	if (val < 0)
-+		return val;
-+
-+	if (val & QCA808X_PHY_CHIP_TYPE_1G) {
-+		phydev->supported &= ~SUPPORTED_2500baseX_Full;
-+		phydev->advertising &= ~SUPPORTED_2500baseX_Full;
-+		adv_2500 = false;
-+	}
-+
-+	changed = phy_modify_mmd_changed(phydev, MDIO_MMD_AN,
-+					 MDIO_AN_10GBT_CTRL,
-+					 MDIO_AN_10GBT_CTRL_ADV2_5G,
-+					 adv_2500 ? MDIO_AN_10GBT_CTRL_ADV2_5G : 0);
-+	if (changed < 0)
-+		return changed;
-+
-+	/*
-+	 * With autoneg disabled, genphy_config_aneg() falls back to
-+	 * genphy_setup_forced(), which only encodes 10/100/1000 in MII_BMCR.
-+	 * Forcing 2.5G requires programming the PMA control/type registers as
-+	 * Linux does; U-Boot has no C45 forced-mode helper, so forced 2.5G is
-+	 * not supported and autoneg must be used.
-+	 */
-+	ret = genphy_config_aneg(phydev);
-+	if (ret)
-+		return ret;
-+
-+	if (changed)
-+		return genphy_restart_aneg(phydev);
-+
-+	return 0;
-+}
-+
-+/*
-+ * The SerDes is a clause 45 device at the PHY address + 1; this register
-+ * lives in its MMD1. The access below is a direct C45 transaction and
-+ * therefore requires a C45-capable MDIO controller (the Qualcomm EQoS
-+ * MDIO is). Buses that only implement clause 22 cannot reach it and must
-+ * not be used with this PHY for the FIFO workaround.
-+ */
-+static void qca8081_serdes_fifo_reset(struct phy_device *phydev)
-+{
-+	struct mii_dev *bus = phydev->bus;
-+	int val;
-+
-+	val = bus->read(bus, phydev->addr + 1, MDIO_MMD_PMAPMD,
-+			QCA8081_PHY_SERDES_MMD1_FIFO_CTRL);
-+	if (val < 0) {
-+		dev_warn(phydev->dev,
-+			 "failed to read SerDes FIFO ctrl: %d\n", val);
-+		return;
-+	}
-+
-+	if (phydev->link)
-+		val |= QCA8081_PHY_FIFO_RSTN;
-+	else
-+		val &= ~QCA8081_PHY_FIFO_RSTN;
-+
-+	val = bus->write(bus, phydev->addr + 1, MDIO_MMD_PMAPMD,
-+			 QCA8081_PHY_SERDES_MMD1_FIFO_CTRL, val);
-+	if (val < 0)
-+		dev_warn(phydev->dev,
-+			 "failed to write SerDes FIFO ctrl: %d\n", val);
-+}
-+
-+/*
-+ * The host interface follows the copper speed: 2500BASE-X at 2.5G, SGMII
-+ * below. The FIFO between the PHY and its SerDes is held in reset while
-+ * the link is down.
-+ */
-+static int qca8081_startup(struct phy_device *phydev)
-+{
-+	int ss, ret;
-+
-+	phydev->speed  = 0;
-+	phydev->duplex = -1;
-+
-+	ret = genphy_update_link(phydev);
-+	if (ret)
-+		goto out;
-+
-+	ss = phy_read(phydev, MDIO_DEVAD_NONE, AT803X_SPECIFIC_STATUS);
-+	if (ss < 0) {
-+		ret = ss;
-+		goto out;
-+	}
-+
-+	if (ss & AT803X_SS_SPEED_DUPLEX_RESOLVED) {
-+		switch (FIELD_GET(QCA808X_SS_SPEED_MASK, ss)) {
-+		case QCA808X_SS_SPEED_10:
-+			phydev->speed = SPEED_10;
-+			break;
-+		case QCA808X_SS_SPEED_100:
-+			phydev->speed = SPEED_100;
-+			break;
-+		case QCA808X_SS_SPEED_1000:
-+			phydev->speed = SPEED_1000;
-+			break;
-+		case QCA808X_SS_SPEED_2500:
-+			phydev->speed = SPEED_2500;
-+			break;
-+		}
-+		phydev->duplex = ss & AT803X_SS_DUPLEX ? DUPLEX_FULL
-+						       : DUPLEX_HALF;
-+	} else {
-+		phydev->link = 0;
-+	}
-+
-+	if (phydev->link)
-+		phydev->interface = phydev->speed == SPEED_2500
-+				    ? PHY_INTERFACE_MODE_2500BASEX
-+				    : PHY_INTERFACE_MODE_SGMII;
-+
-+out:
-+	qca8081_serdes_fifo_reset(phydev);
-+
-+	return ret;
-+}
-+
- U_BOOT_PHY_DRIVER(AR8021) = {
- 	.name = "AR8021",
- 	.uid = AR8021_PHY_ID,
-@@ -361,3 +526,14 @@ U_BOOT_PHY_DRIVER(AR8035) = {
- 	.startup = genphy_startup,
- 	.shutdown = genphy_shutdown,
- };
-+
-+U_BOOT_PHY_DRIVER(QCA8081) = {
-+	.name = "QCA8081",
-+	.uid = QCA8081_PHY_ID,
-+	.mask = 0xffffffff,
-+	.features = PHY_GBIT_FEATURES | SUPPORTED_2500baseX_Full,
-+	.probe = qca8081_probe,
-+	.config = qca8081_config,
-+	.startup = qca8081_startup,
-+	.shutdown = genphy_shutdown,
-+};
-
----
-base-commit: 40bafcab3bea0511eb3925da2f0fdc1df9758e3d
-change-id: 20261129-qcom-8081-phy-6d920e8ad4d7
-
-Best regards,
--- 
-Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+------=_NextPart_6B0D18AC_1056CA00_067FE386--
 
