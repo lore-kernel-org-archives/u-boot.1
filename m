@@ -1,116 +1,147 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68F2606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 20:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F2E606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 21:12:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nkjKnuM2;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=A0VthVTn
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ubahuVfI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ktGDvCW9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 748F580ED1;
-	Mon, 30 Nov 2026 20:20:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5FA3F40738;
+	Mon, 30 Nov 2026 21:12:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z6AgsThULASb; Mon, 30 Nov 2026 20:20:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6C45B80EC6
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796070026;
-	b=Y9x9UFn5KJpHCrqmLnU0HzNNtC7S08A+Nh01A8wtoINKbngwN8pihVgEH3DPabTKkr0Y
-	 RZYGoPXm/8jCpPJZg33W1OyOKerEbBx5MyW3OG02IFYzA4EY/vewiztttyrC2e26uF+v3
-	 Rl+2dP0+cPQ2fw6lgR/2kjRMht3u1iC9yxMFL6LBFOks4Evp7VXPCfUTuTWeCkSQuaUnj
-	 u7+pqeh8WhVJ5+6j8frrhcXjfasmHl49KrxaLiU6eXAb3lun2FhlmWZNUolO+IE0JNboK
-	 E7tpgyu0M7LT+0ByclFH/CcDgmNg1gH3Kq33bjn+jKqDyALxrw1p8gqLRspnBS+IDhQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JFiZ9KvF6aXb; Mon, 30 Nov 2026 21:12:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A011140728
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796073174;
+	b=TdPuky1UJWs++KSOyzcGmRkeXFa2RaILFmS7Hz6+vGYKSOK7NAcibNuEYFsVQAbuDp8w
+	 EZ97QBrR5+62492Hq9V+w6uRoMhxWSudshbSQOgzVtYXAAGy0Wafim1Fn2Ouiksp18Jmu
+	 ctfM4eRC8+/oN2ZMi8FcjQ1pWMRuBoRTu5aH3KUhDzPws2Dts3UXFyuCha5a08oCGIuB0
+	 8PQ/AoLtdE8QHnfq3QIPPlHZwTJKog1RSEqIPbcQMREHzzACwCDKdOPQnKpfJd1m6+glN
+	 i7Mrj00A3Y0+PSMkyo0Vw4fsjXYAXugBCeUBr7dlIVoumlM3NuIkjGM1vWuI1A4/vNg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796070026;
+	c=relaxed/relaxed; t=1796073174;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=bDgz7BlDaS/bh6whWUhPcgo0Yux6hqErLvBxZPA4YTI=;
-	b=FNXNx3AxSzPnw+tgei+z7CYUjovcOVaYa4Qgt/NQ2OI80kE6LHCNEzP0lxPjsfs1c4q0
-	 QsHnXjpI/UigMDhXnsd9mXnfU0iYUqOodUls/Hx8q7z+6dIoiZXQCBiDPPS4C6rkPu0Dy
-	 cSwfvFyERDIKpHZVksQmwdzLCR2t/7moFkw7xUcVDMzcyObA+99XzPjjfovBVwgX8HY4C
-	 XVE+HKEYXBWdULIyQWvfFPGIspNCVsfjFBJ+sAaIgbc0nd9hA74LsruZNAasFDaobc4wH
-	 yv5qSJpADlPVdwewyrM+I2zQ8NhQrwZf0+FHNKhCv5jeeW95dbAdmfj5QiqS112sYgQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=sTVp4cQPR6/tb7NmOpbPY/rOy8PHfVND62f+OMm0MFQ=;
+	b=AzaRyFZEFndaC+3w2IvTpn4J4orOIuzC3bK8yHWglvrrPh4tBXDvXjuQABULX/otIrta
+	 vjyx6VTtWiXzFbQZn5T+FJ1uFB1E3IRSGy7WB8cBpGJlpBIynXB8dJ4kwAyfcjjVM/dZw
+	 yPnz3qdShB8Fctk0EWgUY38mCtsEWIq1UnaHB5NBYTEXj7oTpSCZTajs7ew7jHSTHfem3
+	 fMZbDeXT4D9o19KnGfUJRRpeFY0tXH1qO8RFCmq88RU/V0MAPise37wk2p9YFKfxGyoxy
+	 ZyD2Z6+63GhI124iPiXs2Xza/6n/eb7KopK9CxRiC50D5+/MoBTnyDIX/HQL72fV8Hg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796070026;
-	bh=bDgz7BlDaS/bh6whWUhPcgo0Yux6hqErLvBxZPA4YTI=;
-	h=Date:To:From:Cc:Subject:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796073174;
+	bh=sTVp4cQPR6/tb7NmOpbPY/rOy8PHfVND62f+OMm0MFQ=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nkjKnuM2jBpabzh0HsR1UwG2LCRmrkjnnDyHt1xn1DT6zXfnjUZgMCWnJeDWgFRAa
-	 w4aIIL7c1uylFpgVneb/pvzM77ea/Dw9NAyRAS7Nb48h14tOTy2XdytU+bzhm3liIM
-	 6DcabkiGZPeYlODpQEuozNQQPmIcoehEDphC1MLfZSKtDd3h1HOPNBVse5tb3GhpJL
-	 yT6pU9jJwdhIW+IRmInZKRi83xyvO3eTe8AnU/20oyJm1n+v5UHeoUX9QNkCOFa2nz
-	 J5Gdoh4dN1F0iya8NxtKv3X0VHVkK1fWoqcmIsFHqXTcqsV7eVrV0VQVeuQXJnBKM9
-	 WkTCGT4e0ZTlw==
+	b=ubahuVfIaW3zLOzU65ok4GbCyEKTX5vGLBmqMwdiWANZImE7Uhr9RV1CPEMcgFp3y
+	 iW14LeR8LOuFqPXeB5PdHK0ePJBFhXZYwpl0CET2OvA1w/4sFXBUunmzMOqNL4KPTL
+	 8Dud560DVhYeN0w+8PG/ZDqYiAjqH1jcG6SEU4NGtOBjQvwR8UH3dolPeTk1+Q3eao
+	 cCEc8smohtj8/OZdKyFOn9sWvBOUAaQXm1RYgLmNLwASuaYgV6UtNWeJqT7Vke59qZ
+	 NyIELlaIQqvJx+YjdFiH3YBmsErLnjCv6wwY5zS7JYfcFlrPPcjmyHhYXogg612hYn
+	 dfFXf12ZytblQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6C45B80EC6;
-	Mon, 30 Nov 2026 20:20:26 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 3561BD1
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 18:22:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A011140728;
+	Mon, 30 Nov 2026 21:12:54 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 55290325
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 21:12:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 115524030A
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 18:22:35 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3EE34607B8
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 21:12:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3-bVMRtHdB06 for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 18:22:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 5955740246
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=109.224.244.105
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=109.224.244.105;
- helo=mail-244105.protonmail.ch; envelope-from=dockseed@proton.me;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=proton.me
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256
- header.s=protonmail2 header.b=A0VthVTn
-Received: from mail-244105.protonmail.ch (mail-244105.protonmail.ch
- [109.224.244.105])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 5955740246
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 18:22:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
- s=protonmail2; t=1796062565; x=1796321765;
- bh=bDgz7BlDaS/bh6whWUhPcgo0Yux6hqErLvBxZPA4YTI=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=A0VthVTnj4DMjdSa9Lr8/j5I+AW3oDEZqIXa23sR6QvwIzEoLaPcGRsPoNCs/sAvZ
- MDIptr3UqDD3AuFks9jIVeE/Na3vhMS5hcye2VgKOpZH2iPOJ9OQ1OSRpkXsK5NocG
- Vn7PhhPN3O9MGgaTg73WkIJ/0XoosihAmfrPhh+baS9prIvDyBPxsrw1voIjYxfzWQ
- h+W1ZH7ssW3dYvPi3LT7IaLkViaX2ljRM7DLz07CtiPOSqHqMjvgbHs2OkWW/52an/
- BdYpS7CYwhds7KgzFSSJeWcDqbtsl77YtFlzP2KSHuS5yLYexexp70FWrW/JuSjsEV
- G4PigOo2FMs9Q==
-Date: Mon, 30 Nov 2026 18:15:58 +0000
-To: Alastair D'Silva <alastair@d-silva.org>
-From: Norman Herms <dockseed@proton.me>
-Cc: u-boot@lists.u-boot-project.org, Andre Przywara <andre.przywara@arm.com>,
- Tom Rini <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Subject: Re: [PATCH 0/7] sunxi: dram: a733: Add clean-room LPDDR5 ARC PMU
- firmware
-Message-ID: <uhghvLrHIpDoc37rzZEyW9t88nb2fwmTcaXsiEpXPBuLGk00hQOlOzEvahLDSLEnYw1Lyk3Eb5pOFviSrKbaiKwdrln0MODTWng8rAuSeRQ=@proton.me>
-In-Reply-To: <20261125231442.1266343-1-alastair@d-silva.org>
-References: <20261125231442.1266343-1-alastair@d-silva.org>
-Feedback-ID: 144388465:user:proton
-X-Pm-Message-ID: 63007fbadb773f3b2056d80c714233ebbd605734
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lJ4IplLhP00Z for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 21:12:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9A17660766
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=linusw@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=ktGDvCW9
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9A17660766
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 21:12:51 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 3DE1F45157
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 21:12:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009531F00934
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 21:12:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796073171;
+ bh=sTVp4cQPR6/tb7NmOpbPY/rOy8PHfVND62f+OMm0MFQ=;
+ h=References:In-Reply-To:From:Date:Subject:To:Cc;
+ b=ktGDvCW9HY7PNX8CFY27rRkdn7OQ1XLBq6lynqx7bUcCf6Qw95y8dF4xG6vE/v1Qe
+ GCut8izoK1X6RhCAM+mRvIiRBfkDbfW9qx/k+CyIIfmwKZig+8/GpWf8bCoBgeZv2Q
+ Z+fbLcPxebAo4YchRE//LMXMzE9EZ0Q5DIpnYZxkImrMaF7qvG4twKNDcYlOK5t1h+
+ iJNrtnat0V758gJ1sgUMWWOIdjjyb7Y4jbHfBsKxn7tRI8LwjhSUKkuU2i9Z+0d0ps
+ 3ibC2Gl566sol1cR37Ex7UXiTrp9cVKyTx3nNHWsm3MNkJV0eU7NZUmVBkPIjxXdsS
+ ew64mV5kVdfVg==
+Received: by mail-lj1-f178.google.com with SMTP id
+ 38308e7fff4ca-3ae85e3685cso78072241fa.2
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 13:12:50 -0800 (PST)
+X-Gm-Message-State: APuU4Z/ZJJI/c4P2e28xbiXejnQ+Rn17vtALWyUM7IZ1inEsgHMdir33
+ JVF62en+yBi3PYIdRia2PuB+B3L8pgOoGMAk/9YcLpsmqSIHXPYytT7AZPjssQvheHPyvVGDFgi
+ 5QvIla3xY5NxOQsA5bndAOArgVAhQENA=
+X-Received: by 2002:a05:6512:3d0b:b0:5c1:4fda:9a09 with SMTP id
+ 2adb3069b0e04-5c1bc8a66b3mr9558763e87.63.1796073169641; Mon, 30 Nov 2026
+ 13:12:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+References: <20261123-sl2619_base-v2-0-9e3b28c77cda@bootlin.com>
+ <20261123-sl2619_base-v2-6-9e3b28c77cda@bootlin.com>
+ <CAD++jLmAwPAKSqsR05UqY8q+0Ln=+95eTtTkYbOWRrGFb2c3nQ@mail.gmail.com>
+ <95c20d0c-21a6-4846-b769-91cee2996a51@bootlin.com>
+In-Reply-To: <95c20d0c-21a6-4846-b769-91cee2996a51@bootlin.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Mon, 30 Nov 2026 22:12:37 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=ULzaO9V_ipYDG_kxk1ruxBUpsuHowJTZhHi0ZkKMePA@mail.gmail.com>
+X-Gm-Features: Aa3M54qdKuL-hZal_37HK4CaihO5eUhff3cX5ZypoCFkepdRAHrP_3rBs3XeR0k
+Message-ID: <CAD++jL=ULzaO9V_ipYDG_kxk1ruxBUpsuHowJTZhHi0ZkKMePA@mail.gmail.com>
+Subject: Re: [PATCH v2 6/8] pinctrl: synaptics: Add sl2610 SoC family pinctrl
+ driver
+To: Richard GENOUD <richard.genoud@bootlin.com>
+Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
+ Rayagonda Kokatanur <rayagonda.kokatanur@broadcom.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Terry Zhou <terryzhou05@gmail.com>, 
+ Casey Connolly <casey.connolly@linaro.org>, Johan Jonker <jbx6244@gmail.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, Michal Simek <michal.simek@amd.com>,
+ Michael Srba <Michael.Srba@seznam.cz>, Chris Packham <judge.packham@gmail.com>,
+ Adam Ford <aford173@gmail.com>, Marek Vasut <marex@nabladev.com>, 
+ Lukasz Majewski <lukma@nabladev.com>, Anshul Dalal <anshuld@ti.com>, 
+ Junhui Liu <junhui.liu@pigmoral.tech>, Peng Fan <peng.fan@nxp.com>, 
+ Alexander Sverdlin <alexander.sverdlin@siemens.com>,
+ Billy Tsai <billy_tsai@aspeedtech.com>, 
+ David Lechner <dlechner@baylibre.com>,
+ Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>, 
+ Torsten Duwe <duwe@suse.de>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+ Guodong Xu <guodong@riscstar.com>, Yixun Lan <dlan@kernel.org>, 
+ Jisheng Zhang <jszhang@kernel.org>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Mailman-Approved-At: Mon, 30 Nov 2026 20:20:25 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,84 +151,31 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alastair,
+On Fri, Nov 27, 2026 at 8:45=E2=80=AFAM Richard GENOUD
+<richard.genoud@bootlin.com> wrote:
+> Le 26/11/2026 =C3=A0 14:01, Linus Walleij a =C3=A9crit :
+> > On Mon, Nov 23, 2026 at 3:23=E2=80=AFPM Richard Genoud (Synaptics)
+> > <richard.genoud@bootlin.com> wrote:
+> >
+> >> Add support for Synaptics SL2610 SoCs family pin controller.
+> >
+> > Why does it seem to be two competing series floating for the same
+> > SoC? Could you and Jisheng coordinate yourselves.
+> Well, this series is for U-Boot, and Jisheng's series is for Linux
+>
+> So I don't see any competition here right?
 
-On Thu, 26 Nov 2026 10:14:34 +1100, Alastair D'Silva wrote:
-> Tested on:
-> - Xunlong Orange Pi 4 Pro (6 GiB LPDDR5 at 3600 MT/s) via sunxi-fel with
->   the companion A733 core bringup series stacked on top ("DRAM: 6144 MiB"=
-).
+No you're right of course, it all just lands in my inbox and sometimes
+similar topics can confuse me.
 
-I ran it on a Radxa Cubie A7S (6 GiB LPDDR5, two channels, MR8 0x14 =3D
-1536 MiB per rank) over sunxi-fel. The PMU C sources and headers under
-arch/arm/mach-sunxi/pmu/ are identical to this posting (only
-build_pmu_fw.py is the older version from the 26-patch series); the
-SPL side is your 26-patch A733 series (dram_sun60i_a733.c) plus a local
-A7S defconfig. DRAM_CLK 1800, the AXP318W rails set to the values I
-read back after the vendor boot0 on this board (DCDC6 560 mV, DCDC7
-1080 mV, ELDO1 1075 mV), pin swizzle taken from the A7S schematic (it
-equals your tables).
+Go ahead and it looks good!
 
-Result: the dual-rank training fails in 14 of 15 power cycles; it
-always ends at 3072 MiB, and with DEBUG on (9 runs with the extra
-print) the log is:
-
-  DRAM: PMU probe training failed, status =3D 0x000000ff (mode=3D0x0010, as=
-sert=3D0x009f0003)
-  DRAM: Dual-rank training failed (-5), retrying single-rank
-  DRAM: MR5 mfg_id=3D0x13, MR8 rank0=3D0x14 -> 3072 MiB
-
-(The first line needed a local change: with log_err false the probe
-path in mctl_pmu_run_training() returns without printing, so I call
-mctl_pmu_log_error() there before err_stall. The rest is DEBUG output.)
-
-mode 0x0010 is PMU_SEQ_BIST_SEARCH_WIN, and assert 0x009f0003 is
-PMU_ERR_RANK_BOUNDS_BASE + (2 << 16), raised by
-pmu_cal_channel_rank_bounds_verify() after
-pmu_cal_rank_margin_window_check() returned 3. A dump of the DMEM after
-the stall shows the stage rank index 0x406 =3D 1 and the stage slice
-index 0x407 =3D 0 (slice 0, channel 0). In the eye buffer at 0xdc8,
-rank 0 has sample data on all four bytes of both channels; the rank 1
-buffer (0xdc8 + 5280) holds 0x7f 0x00 in all 128 sample bytes of every
-byte and lane (only the last trailer byte is set). To me that looks
-like rank 1 was not measured at all rather than having a narrow eye,
-but I have not found that in the source.
-
-One cold start (board off for about 21 h) trained both ranks and
-reported 6144 MiB. I could not repeat that: 2 min off, 8 min in FEL
-before the SPL, about 30 min off, and a normal vendor boot right
-before all gave the failure above. The vendor DRAM blob trains both
-ranks on this board every time (6144 MiB in all 202 boots in my
-console logs, again today).
-
-Second, after the single-rank fallback the size is reported as 3072
-MiB, but with DEBUG on, the probe write/read at 0xc0000000 (inside
-those 3072 MiB) never returns; the SoC hangs, 10 of 10 times. The
-addresses up to 0x50000000 pass. The driver adjusts only MSTR and
-DERATEINT for the rank count; the readback shows MSTR 0x01081008 and
-DERATEINT 0x101 on both channels. I have not checked whether the
-address map should change with it, but a silent fallback that hands
-on a size that is not fully reachable looks risky to me.
-
-To be complete: this board has a known DRAM defect (a few stuck bits
-in a ~1.6 MiB window, kept out by a reserved-memory node). I don't
-think it explains a rank with no eye data on any lane, and the blob
-trains fine despite it, but I can't rule it out with this one board.
-
-Does your Orange Pi 4 Pro have two ranks per channel? If it runs on
-one rank, the dual-rank path may not have seen silicon yet. I'm happy
-to run a patched SPL on this board; logs, the DMEM dump and the
-register readback are here if they help.
-
-This was worked out together with an AI assistant (Claude).
-
-Thanks,
-Norman
-
+Yours,
+Linus Walleij
