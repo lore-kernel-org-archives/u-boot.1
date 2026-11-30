@@ -1,147 +1,194 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56E41606A33A
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 16:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9F7F606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 16:39:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=foffDJNC;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NzPlz2x+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zYol22M6;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fuVGULyh
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3105F60770;
-	Mon, 30 Nov 2026 16:33:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7903B40599;
+	Mon, 30 Nov 2026 16:39:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RIZ0POIr7zdd; Mon, 30 Nov 2026 16:33:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6B31F60760
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796056430;
-	b=gm1r6OIOn/gJ0bHrRjtFqJpaXRicFuWxcR6K+NrfwZEkmuRAViIqql7zY/vk6b7ybwVV
-	 UlPkn837Wazue/eeMssnxd86bn7Xma3IR+KXsEQJWSY+K/Id2y3GeGN4prL4kwY2i2E0K
-	 HYMdTaaFTeYtK6nVWFUjihQ5DjNLW2C+BtxhUlULyfDbHkFYkIq+yGdI03dkM6TTP0Ecm
-	 YMrwiyLP5Cww73iVPqPkYNa9xvPk1Xc5tAZIj1zwiYacdzjYUD3gbTJ6OBhDrnnpLjDO0
-	 dHEKOK1BHcelquo+CLkXyJ0qSZRnm2iDaCXvE/tb/moHWqFVvhGVZ1ni/3iTQPq11KA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id N5-0sGXxZrt2; Mon, 30 Nov 2026 16:39:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 75DC840560
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796056795;
+	b=VzY+jXugEuLPfP4M0CZmN1DkegIuIDgZNBOx4JsuKnFT+AaB/q+de74oyxPKMbkWhPcX
+	 BZZFgC9kqP4EoprMxHBCbQJCwLpA6Q4EifEyb6ZBL64NbqtHl7VJ2bWeS1wqNjXLIU0ch
+	 FDZCRQ9hunSc4ikQq+Er6dhoTKgY80+K+0jmU1uvVNLziUsrZI9s0WNUsXpD8wkKmf8z0
+	 7G8CGzzeAoj5i1pPVfYELh57HVQ+G/e7V20CdONItaoI8T81Ck0LjgmdrRA9ydNzeVSu8
+	 gSyX4SyrtKmHvjKtVtdriye2DDiRT8BgWkJ1BDiBsxAp/7HP866uUm++0NdC8V9WHeA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796056430;
+	c=relaxed/relaxed; t=1796056795;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=iRuVPLrZqyJVufAAVQ9ZBbNwgpwQAqOXrRRCOHTc+4o=;
-	b=FnZOF7m0iqIqCgFeScRudwylRh++rqV/4W+Hibo/EAErMfbSEJLb5RerCyMO0TDEXKWG
-	 GNWE0kXcZj64qXmC1905c8UgD7pB6O1PDT5aj81/mxNYhWj5qxK7dpUBmz4vZrtcb/ZEZ
-	 chsNMMIHZYgWOs7XcWG0H8ERLBwtEcEXNjhyP32/r+QoMAuNjJm+mCY836NLubHTZjWpl
-	 +37lkxUGO7akkLC3ByjeWMCmpinaEODZoIWuI5PyeNO6JvyeknreT5qXS1D+tHI1bS88n
-	 2fDI806yhVzuUbhGx219H8pHEk+KIfJw+virehcInIIQ71/onR4B3mdkXFrp0c5n/2Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NzPlz2x+;
+	 List-Subscribe:Reply-To:Errors-To;
+	bh=r+SPrij5IbbdQ3IJicwXJalfsKWkY+6jOJkGFBlsB84=;
+	b=dSvQBU7cRAvvb2p5/X/XLhptXy1PD6RBjLfVWRVbrnX6lAAuT2CeIaJ12QtXFo6szWrZ
+	 /z+Y8wAqszp7I9sM+SBdWeHiKWlDcW1LgJnr9VkeiDpf1kAOK3bwAGUOV95Q2NTeiKspy
+	 ahO7CTP1mjj0/8XG2ecY7mPJA3DZc0lBR30oNaZKR3R1cwaj/khOvgTIsvWiym1KjDiDM
+	 scN1kew0rE944ux+WddGnjDlEWfUbuHqjeVOHO4uqcKRX0uJT+RV/nv7EQ8ainm3dgutq
+	 AXgGhnBJpr7CFkz/piGwS0NvL4F1GX9Z7CxmXW46P4DCkvQfHkO7Hpj102DmCdKXSqA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796056430;
-	bh=iRuVPLrZqyJVufAAVQ9ZBbNwgpwQAqOXrRRCOHTc+4o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796056795;
+	bh=r+SPrij5IbbdQ3IJicwXJalfsKWkY+6jOJkGFBlsB84=;
+	h=Date:From:Subject:To:Cc:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=foffDJNCowUNz81pgA6hUE5CHpOTYp13sHevqe4danB4HMvsBWqrb1s5PjKUWvsrS
-	 EwbXvMltIjAOWfcg+etPzsZ9Z9ssQsn41viuh6qg2ZbjZpg3sEMLPdc5G4/eg2UVcC
-	 aYFGVo4hribq7OgshYe7dqtK/f/rDvutww/2Z9Hct44pvDCO8cQFsiFp6FA+dPecXk
-	 LJ7yHyl+BzVKIj6hiNX/jplIA+qWbklXd49rsKfFUmLG4EIu1MOMwMrArjE1ZVFMqn
-	 /rZXgPgb+altBs7dgDFvfPfbrdDaC2BJ/QB+1a1EKEQZ+Rd8xNf680JuIZEpRdvkqN
-	 LWJiVCaN3yRCg==
+	 Reply-To:From;
+	b=zYol22M6eqvGzYry3paAq9GNF+FFNxoovevBATWCUT8YZfboa/LRG5yDXxksUYB42
+	 YS4XLQJqbg4BHioWDc+UT2qUOyOISkYGhwn5mDv4WQhOLMjIiZu+zsbSJe05GnSaQ3
+	 YSdCAqF8cPFQjT/1TO8II9MDQVc0wqlMGYyHXWUtg6fnNrEmJCg36/JUJeF8EoIjIQ
+	 4yB2lNQaPceOsAfjsEzcSgzCQqmDMdy24JHBV0WJqBr9F5RAjA7TI2ITIOXIvQ9Jen
+	 4ia5n9Y12xXcD9qHqMNwZMTntMfffIE0rXhE37WpCmMYJkuOWc8zoypJ7yYd3nMBu0
+	 FdLefVwhnkH1A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6B31F60760;
-	Mon, 30 Nov 2026 16:33:50 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9B76C49D
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 14:59:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 75DC840560;
+	Mon, 30 Nov 2026 16:39:55 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 42C99373
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:39:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8CEF460745
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 14:59:51 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 28A6240281
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:39:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mdDunqgJSMj1 for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 14:59:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E0D1560721
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=romain.gantois@bootlin.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
- header.a=rsa-sha256 header.s=dkim header.b=NzPlz2x+
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E0D1560721
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 14:59:47 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 71DB31A1868;
- Mon, 30 Nov 2026 14:59:45 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 3CDCC6007C;
- Mon, 30 Nov 2026 14:59:45 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 1E9F911EA0560; Mon, 30 Nov 2026 15:59:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796050779; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=iRuVPLrZqyJVufAAVQ9ZBbNwgpwQAqOXrRRCOHTc+4o=;
- b=NzPlz2x+C3BFTztlKEUPINW7xjgcT/umQmd5pGb2NIgWWcJ44/psEeJP8A6bHsrtfGZ9xd
- L4OUnfGD/JPgPOttb1MsstVwgc3yEiT8M5pXkrCbvsGM37lhcQo0bMXaD+VuxxXX6/BblX
- Ck3+fnoWqUkbHVdlWn55wc53wmsfMESjou1G8Gnn9ueiDB/nKEmIwwzN9mto3t68gNkCS0
- LvNNBXsFC8WqeEpg1fEFUZGjfgjFAMwAXZIdbLBPlF6vjcREPVtOGWCbiwt4tZ1gSlhXY9
- 5NtChMfHyj7qVYl5rGC3cs8795aITnc2KF/7LWnJP7RJYOq4qFwwN7/wPDCs3Q==
-From: Romain Gantois <romain.gantois@bootlin.com>
-Date: Mon, 30 Nov 2026 15:59:18 +0100
-Subject: [PATCH v4 2/2] usb: gadget: Add Renesas RZ/N1 USBF controller support
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id A80545grXnNK for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 16:39:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B63D44016D
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::336"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com;
+ envelope-from=neil.armstrong@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=fuVGULyh
+Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
+ [IPv6:2a00:1450:4864:20::336])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id B63D44016D
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:39:50 +0000 (UTC)
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so48612615e9.2
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 08:39:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1796056789; x=1796661589;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=r+SPrij5IbbdQ3IJicwXJalfsKWkY+6jOJkGFBlsB84=;
+ b=fuVGULyhSPOpMg+eE6dXlCFyxE/5FttbvKZ0Qog9Ovn/TfXTsSth1bmpCgPEQD3tgO
+ OE7au6kv9LCDSCBT2Z9mxbXOUmFrXOP8QP3UYqBTXHkydjxZkmvlrXZPZIfdJpsdU6A1
+ TIoLL4JWlzJXn4MIKEcVqfxlrlxIBqc8r5xzcYPjKQICkuU65QreoQtmG/i3KehKoT7+
+ p9908oWcU2gLt/di0wxoVPiu1RKrFxryDYqKLpu15uhSFd+1rEFa6VRXJesgiFNimurH
+ EpbC7Yep3nxRfVKYPPjfTv1gXmnVqo5dlCxLBKPgbutZkvHMR0WuYXo60GfGCqsmddZK
+ bGRw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796056789; x=1796661589;
+ h=content-transfer-encoding:content-type:in-reply-to:organization
+ :autocrypt:content-language:references:cc:to:subject:reply-to:from
+ :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+ :from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=r+SPrij5IbbdQ3IJicwXJalfsKWkY+6jOJkGFBlsB84=;
+ b=tPgA0+pl5qu9sLzC03W4aQfhUh77CEIAZs91IH2ShjAYUF6l+ScfSVQnzBgBmNsvDy
+ 0Hn5fHdqj4HPNGf8SX4+XkAunPTX7dpqWI1nxmKwHf3sr4XnxZPbE5R/yPYKyCdExnuX
+ 9bs5yWvba2x0QflQMPxFTjIl5J5lVUjiQaDYM7e2kQyqp/paIbozwLRp15kAWQGmTUVr
+ c005g7cgR3kpD3CU9LRvredeJZc01nU976cyvqKkLh97uz5l3j+KHU75lrVMVC5wdxo7
+ g9zc2HeDroiqQI3ZejmVHSm9SGmME5pSesxOGioXgAXfCGpXC4Jjjh2hPjuB1XTAz9zP
+ otHg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH0lKQ0dG0dlzfrOwAWD1hI1nSML9qjb9AcuNsoKpS7N1NpG77KFRy9AD0A+5mvevTigvuKhds=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/H302rFSzA48MFXf73aNMliQ0NpBVFIC6XhrB5TiTV7Y3n90t8
+ Aym20eb7qqRAEQYkWK8HHDwE0brhJYKj/VCm5lUvL8stKJtVXw3/Gv1a1H1LFMyHZug=
+X-Gm-Gg: AZFdTZf4E7iUFljApbMbk9GM9PMKKy18R1x3Uz1olfQk/FaDgoHmsNeg5ISxIY3VKiA
+ 8LplG8OoEjt4TnZosQhmbKZBS5ytx8/A1tHcJQBfJfgA/nleEjz8EP7mDxGRTXuI3hzt4I1qwJ5
+ l1sMYvKJen37sqcKOm4E+eLpA7YwFXojTqtcqqew6DCZLPxevyK7y5P2/bpItgA/DEoGC4g750i
+ W7ZJhXTeIxb/hlKPD3n1YGyP+yB4gSeHN191lt7v3r8zzJEgRyA2c2bw1IYf8Fx0/X1c9RN5nV0
+ W/ryxvXIA6Zo/Ceb4/zY6iSi7WEgCbwl+yibyol9xYCAU94Fwp9eKOBfrZ7rVBmz0eRlEgmI8Xi
+ mWNDzEYlXo8LDDJlaeacoL+4BOxUbuFAUk97xnMXSsLOJfV+6owI9uBDV19TDQF1bWJGf0xKncM
+ h5D4tVhiZdvyIVfTGHSn6lrSI24DuqurCb/Wxo0aG/pYL2YEA5HDIbgBUmYprj7KsuvJcAy7a8d
+ OnSsZC/pUhHq75cin1GfpqY0dbRe8szclZ5CdCerUfqbO8QUEpmDco7QonIHnSUSIPhHqgA5lZC
+ U7+LExKLLmmXdX0K/UbD8sgqKJb+eISUiHquYVfIG3WbmB99cnmgJxLzX3FPIqbBb4dg8SQDZOA
+ z1TN48mw=
+X-Received: by 2002:a05:600c:4f50:b0:4a2:1612:637a with SMTP id
+ 5b1f17b1804b1-4bb888063f3mr857032925e9.16.1796056788550; 
+ Mon, 30 Nov 2026 08:39:48 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:f889:c93:19f8:886d?
+ ([2a01:e0a:106d:1080:f889:c93:19f8:886d])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bba3d3679bsm214391655e9.2.2026.11.30.08.39.47
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 08:39:48 -0800 (PST)
+Message-ID: <b6b0089b-4fc1-439e-81c1-0c9480302cfb@linaro.org>
+Date: Mon, 30 Nov 2026 17:39:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261130-rzn1-usbf-v4-2-e88a2b1f0dfe@bootlin.com>
-References: <20261130-rzn1-usbf-v4-0-e88a2b1f0dfe@bootlin.com>
-In-Reply-To: <20261130-rzn1-usbf-v4-0-e88a2b1f0dfe@bootlin.com>
-To: u-boot@lists.u-boot-project.org, u-boot@lists.u-boot-project.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- Tom Rini <trini@konsulko.com>, 
- Mattijs Korpershoek <mkorpershoek@kernel.org>, 
- Nobuhiro Iwamatsu <iwamatsu@nigauri.org>, 
- Quentin Schulz <quentin.schulz@cherry.de>, 
- Kever Yang <kever.yang@rock-chips.com>, 
- Peter Robinson <pbrobinson@gmail.com>, Jonas Karlman <jonas@kwiboo.se>, 
- George Chan <gchan9527@gmail.com>, 
- Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, 
- Herve Codina <herve.codina@bootlin.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Ralph Siemsen <ralph.siemsen@linaro.org>, Simon Glass <sjg@chromium.org>, 
- Peng Fan <peng.fan@nxp.com>, Kory Maincent <kory.maincent@bootlin.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Kuan-Wei Chiu <visitorckw@gmail.com>, 
- Raymond Mao <raymond.mao@riscstar.com>, 
- Stefan Roese <stefan.roese@mailbox.org>, 
- Philip Molloy <philip.molloy@analog.com>, 
- Jerome Forissier <jerome.forissier@arm.com>, 
- David Lechner <dlechner@baylibre.com>, 
- Julien Stephan <jstephan@baylibre.com>, 
- Romain Gantois <romain.gantois@bootlin.com>, 
- Johan Jonker <jbx6244@gmail.com>, 
- Bastien Curutchet <bastien.curutchet@bootlin.com>, 
- Lukasz Majewski <lukma@nabladev.com>, 
- Marek Vasut <marek.vasut+usb@mailbox.org>, 
- Michal Simek <michal.simek@amd.com>, Carlo Caione <ccaione@baylibre.com>, 
- Marek Vasut <marex@nabladev.com>
-X-Mailer: b4 0.15.2
-X-Last-TLS-Session-Version: TLSv1.3
-X-Mailman-Approved-At: Mon, 30 Nov 2026 16:33:46 +0000
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 3/4] ufs: core: wire MCQ into probe, operational setup,
+ and command path
+To: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>,
+ u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
+ u-boot-qcom@groups.io
+Cc: Bhupesh Sharma <bhupesh.linux@gmail.com>,
+ Neha Malcom Francis <n-francis@ti.com>, Tom Rini <trini@konsulko.com>,
+ Julien Stephan <jstephan@baylibre.com>,
+ Macpaul Lin <macpaul.lin@mediatek.com>, =?UTF-8?Q?=C5=81ukasz_Majewski?=
+ <lukma@nabladev.com>, Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Padmarao Begari <padmarao.begari@amd.com>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Gopinath Sekar <gopinath.sekar@oss.qualcomm.com>,
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+ Federico Amedeo Izzo <federico@izzo.pro>
+References: <20261129-ufs-mcq-v1-0-1a9552f4993e@oss.qualcomm.com>
+ <20261129-ufs-mcq-v1-3-1a9552f4993e@oss.qualcomm.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261129-ufs-mcq-v1-3-1a9552f4993e@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,3254 +198,191 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Herve Codina <herve.codina@bootlin.com>
+On 11/29/26 10:09, Bhaskar Valaboju wrote:
+> Detect MCQ capability at probe time (MASK_MCQ_SUPPORT plus a vendor
+> mcq_config_resource hook) and gate it behind a new "enable-mcq"
+> devicetree property, documented in
+> doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt as a U-Boot-only
+> property. MCQ is opt-in rather than opt-out: a board must request it
+> explicitly even on an MCQ-capable controller, so that existing
+> boards/DTs that have never exercised the MCQ path don't regress just
+> by picking up this driver change on rebuild. A later board DT change
+> can add "enable-mcq" once that board's MCQ path has been bring-up
+> tested.
+> 
+> When hba->mcq_enabled, route the transfer-request list base
+> programming, run-stop enable, memory allocation, command submission,
+> and OCS readback through the new ufshcd_mcq_*() calls instead of the
+> legacy SDB doorbell path; task management (UTMRL) is unaffected
+> either way, since MCQ only replaces the transfer-request path.
+> 
+> Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
+> Reviewed-by: Gopinath Sekar <gopinath.sekar@oss.qualcomm.com>
+> ---
+>   doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt | 12 +++++
+>   drivers/ufs/ufs-uclass.c                        | 68 ++++++++++++++++++++++---
+>   2 files changed, 73 insertions(+), 7 deletions(-)
+> 
+> diff --git a/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt b/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt
+> new file mode 100644
+> index 00000000000..1e1152ae0e4
+> --- /dev/null
+> +++ b/doc/device-tree-bindings/ufs/u-boot,ufs-mcq.txt
+> @@ -0,0 +1,12 @@
+> +U-Boot UFS Multi-Circular Queue (MCQ) opt-in property
+> +
+> +"enable-mcq" is a boolean property on a UFS host controller node,
+> +read with dev_read_bool() in drivers/ufs/ufs-uclass.c.
+> +
+> +This is a U-Boot-only property.
+> +
+> +When present on a controller that also advertises MASK_MCQ_SUPPORT
+> +and has vendor glue for the mcq_config_resource hba_ops hook, the UFS
+> +core driver uses UFSHCI 4.0 Multi-Circular Queue mode instead of the
+> +legacy Single Doorbell (SDB) path. Omit the property, or leave it on
+> +a controller without MCQ support, to keep using SDB.
+> diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
+> index d1c9129dadc..8544d106b9b 100644
+> --- a/drivers/ufs/ufs-uclass.c
+> +++ b/drivers/ufs/ufs-uclass.c
+> @@ -29,6 +29,7 @@
+>   #include <linux/dma-mapping.h>
+>   
+>   #include "ufs.h"
+> +#include "ufshcd-mcq.h"
+>   
+>   #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
+>   				 UTP_TASK_REQ_COMPL |\
+> @@ -416,13 +417,21 @@ static inline int ufshcd_get_lists_status(u32 reg)
+>    * ufshcd_enable_run_stop_reg - Enable run-stop registers,
+>    *			When run-stop registers are set to 1, it indicates the
+>    *			host controller that it can process the requests
+> + *
+> + *			Task management is independent of SDB vs. MCQ
+> + *			selection (MCQ only replaces the transfer-request
+> + *			path), so its run-stop bit is always set. The
+> + *			transfer-request run-stop bit only applies to the
+> + *			legacy SDB path - in MCQ mode the queue itself was
+> + *			already enabled by ufshcd_mcq_make_operational().
+>    */
+>   static void ufshcd_enable_run_stop_reg(struct ufs_hba *hba)
+>   {
+>   	ufshcd_writel(hba, UTP_TASK_REQ_LIST_RUN_STOP_BIT,
+>   		      REG_UTP_TASK_REQ_LIST_RUN_STOP);
+> -	ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
+> -		      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
+> +	if (!hba->mcq_enabled)
+> +		ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
+> +			      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
+>   }
+>   
+>   /**
+> @@ -466,16 +475,30 @@ static int ufshcd_make_hba_operational(struct ufs_hba *hba)
+>   	/* Disable interrupt aggregation */
+>   	ufshcd_disable_intr_aggr(hba);
+>   
+> -	/* Configure UTRL and UTMRL base address registers */
+> -	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
+> -	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
+> +	/*
+> +	 * Configure UTMRL base address register. Task management is
+> +	 * independent of SDB vs. MCQ selection, so this is always needed.
+> +	 */
+>   	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+>   		      REG_UTP_TASK_REQ_LIST_BASE_L);
+>   	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+>   		      REG_UTP_TASK_REQ_LIST_BASE_H);
+>   
+> +	if (hba->mcq_enabled) {
+> +		err = ufshcd_mcq_make_operational(hba);
+> +		if (err)
+> +			goto out;
+> +	} else {
+> +		dma_addr_t utrdl_dma_addr =
+> +			dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl));
+> +
+> +		/* Configure UTRL base address register */
+> +		ufshcd_writel(hba, lower_32_bits(utrdl_dma_addr),
+> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
+> +		ufshcd_writel(hba, upper_32_bits(utrdl_dma_addr),
+> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
+> +	}
+> +
+>   	/*
+>   	 * Make sure base address and interrupt setup are updated before
+>   	 * enabling the run/stop registers below.
+> @@ -709,6 +732,13 @@ static int ufshcd_memory_alloc(struct ufs_hba *hba)
+>   		return -ENOMEM;
+>   	}
+>   
+> +	if (hba->mcq_enabled) {
+> +		int err = ufshcd_mcq_alloc(hba);
+> +
+> +		if (err)
+> +			return err;
+> +	}
+> +
+>   	return 0;
+>   }
+>   
+> @@ -915,6 +945,9 @@ static int ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+>   	u32 intr_status;
+>   	u32 enabled_intr_status;
+>   
+> +	if (hba->mcq_enabled)
+> +		return ufshcd_mcq_send_command(hba, task_tag);
+> +
+>   	ufshcd_writel(hba, 1 << task_tag, REG_UTP_TRANSFER_REQ_DOOR_BELL);
+>   
+>   	/* Make sure doorbell reg is updated before reading interrupt status */
+> @@ -964,6 +997,9 @@ static inline int ufshcd_get_tr_ocs(struct ufs_hba *hba)
+>   {
+>   	struct utp_transfer_req_desc *req_desc = hba->utrdl;
+>   
+> +	if (hba->mcq_enabled)
+> +		return ufshcd_mcq_get_tr_ocs(hba);
+> +
+>   	ufshcd_cache_invalidate(req_desc, sizeof(*req_desc));
+>   
+>   	return le32_to_cpu(req_desc->header.dword_2) & MASK_OCS;
+> @@ -2240,6 +2276,24 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
+>   	if (hba->quirks & UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS)
+>   		hba->capabilities &= ~MASK_64_ADDRESSING_SUPPORT;
+>   
+> +	/*
+> +	 * MCQ is opt-in via "enable-mcq", not opt-out: a board must ask
+> +	 * for it explicitly even on an MCQ-capable controller, so that
+> +	 * existing boards/DTs that have never exercised the MCQ path
+> +	 * don't change behavior out from under them just by rebuilding
+> +	 * with this driver.
+> +	 */
+> +	bool mcq_capable = ufshcd_mcq_capable(hba);
+> +	bool mcq_enabled_dt = dev_read_bool(ufs_dev, "enable-mcq");
 
-Add support for the Renesas USBF controller. This is an USB2.0 UDC
-controller available in the RZ/N1 SoC.
+Please detect it like Linux does, do not add a U-Boot specific property
+and follow the linux bindings.
 
-This driver was originally written by Hervé Codina for the Linux kernel.
-
-Linux revision this was ported from:
-
-74851fbb6d64 ("usb: gadget: renesas_usbf: Handle devm_pm_runtime_enable()
-errors")
-
-The following features were removed to reduce the memory footprint of the
-driver, and to avoid including features not relevant to U-Boot:
-
- - Suspend/resume
- - Handling of endpoints > 2
- - Dynamic detection of endpoint DMA capability (DMA capability is
-   predetermined for each endpoint anyway).
-
-Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-Co-developed-by: Romain Gantois (Schneider Electric) <romain.gantois@bootlin.com>
-Signed-off-by: Romain Gantois (Schneider Electric) <romain.gantois@bootlin.com>
-Tested-by: Ralph Siemsen <ralph.siemsen@linaro.org>
----
- MAINTAINERS                       |    5 +
- drivers/usb/gadget/Kconfig        |    9 +
- drivers/usb/gadget/Makefile       |    1 +
- drivers/usb/gadget/renesas_usbf.c | 3154 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 3169 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 76616ab09c2..e240fd17bb1 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1509,6 +1509,11 @@ S:	Maintained
- T:	git https://git.u-boot-project.org/u-boot/custodians/u-boot-nand-flash.git
- F:	drivers/mtd/nand/raw/
- 
-+RENESAS RZ/N1 USBF CONTROLLER DRIVER
-+M:	Romain Gantois <romain.gantois@bootlin.com>
-+S:	Maintained
-+F:	drivers/usb/gadget/renesas_usbf.c
-+
- RISC-V
- M:	Tim Ouyang <tim609@andestech.com>
- M:	Leo Liang <leo.liang@sifive.com>
-diff --git a/drivers/usb/gadget/Kconfig b/drivers/usb/gadget/Kconfig
-index e42d5a43696..c85c3ea9de4 100644
---- a/drivers/usb/gadget/Kconfig
-+++ b/drivers/usb/gadget/Kconfig
-@@ -159,6 +159,15 @@ config CI_UDC
- 	  Say Y here to enable device controller functionality of the
- 	  ChipIdea driver.
- 
-+config USB_GADGET_RENESAS_USBF
-+	bool "Renesas USB Function controller"
-+	depends on RZN1
-+	depends on DM_USB_GADGET
-+	select USB_GADGET_DUALSPEED
-+	help
-+	  Renesas USB Function controller is a USB peripheral controller
-+	  available on RZ/N1 Renesas SoCs.
-+
- config USB_GADGET_VBUS_DRAW
- 	int "Maximum VBUS Power usage (2-500 mA)"
- 	range 2 500
-diff --git a/drivers/usb/gadget/Makefile b/drivers/usb/gadget/Makefile
-index 9dd3abe2a5c..048a210164f 100644
---- a/drivers/usb/gadget/Makefile
-+++ b/drivers/usb/gadget/Makefile
-@@ -20,6 +20,7 @@ obj-$(CONFIG_USB_GADGET_AT91) += at91_udc.o
- obj-$(CONFIG_USB_GADGET_ATMEL_USBA) += atmel_usba_udc.o
- obj-$(CONFIG_USB_GADGET_DWC2_OTG) += dwc2_udc_otg.o
- obj-$(CONFIG_USB_GADGET_DWC2_OTG_PHY) += dwc2_udc_otg_phy.o
-+obj-$(CONFIG_USB_GADGET_RENESAS_USBF) += renesas_usbf.o
- obj-$(CONFIG_USB_RENESAS_USBHS) += rcar/
- ifndef CONFIG_XPL_BUILD
- obj-$(CONFIG_USB_GADGET_DOWNLOAD) += g_dnl.o
-diff --git a/drivers/usb/gadget/renesas_usbf.c b/drivers/usb/gadget/renesas_usbf.c
-new file mode 100644
-index 00000000000..896305781e0
---- /dev/null
-+++ b/drivers/usb/gadget/renesas_usbf.c
-@@ -0,0 +1,3154 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Renesas USBF USB Function driver
-+ *
-+ * Copyright 2022 Schneider Electric
-+ * Author: Herve Codina <herve.codina@bootlin.com>
-+ *
-+ * Copyright 2026 Schneider Electric
-+ * Ported to U-Boot by: Romain Gantois <romain.gantois@bootlin.com>
-+ */
-+
-+#include <asm/io.h>
-+#include <dm.h>
-+#include <dm/read.h>
-+#include <dm/device_compat.h>
-+#include <g_dnl.h>
-+
-+#include <linux/compat.h>
-+#include <linux/errno.h>
-+#include <linux/iopoll.h>
-+#include <linux/usb/composite.h>
-+#include <linux/usb/gadget.h>
-+
-+/* Only handle the first three endpoints for now. This is sufficient to
-+ * expose classic bootloader gadgets such as Fastboot or DFU.
-+ */
-+#define USBF_NUM_ENDPOINTS	3
-+#define USBF_EP0_MAX_PCKT_SIZE	64
-+
-+/* EPC registers */
-+#define USBF_REG_USB_CONTROL	0x000
-+#define     USBF_USB_PUE2		BIT(2)
-+#define     USBF_USB_CONNECTB		BIT(3)
-+#define     USBF_USB_DEFAULT		BIT(4)
-+#define     USBF_USB_CONF		BIT(5)
-+#define     USBF_USB_SUSPEND		BIT(6)
-+#define     USBF_USB_RSUM_IN		BIT(7)
-+#define     USBF_USB_SOF_RCV		BIT(8)
-+#define     USBF_USB_FORCEFS		BIT(9)
-+#define     USBF_USB_INT_SEL		BIT(10)
-+#define     USBF_USB_SOF_CLK_MODE	BIT(11)
-+
-+#define USBF_REG_USB_STATUS	0x004
-+#define     USBF_USB_RSUM_OUT		BIT(1)
-+#define     USBF_USB_SPND_OUT		BIT(2)
-+#define     USBF_USB_USB_RST		BIT(3)
-+#define     USBF_USB_DEFAULT_ST		BIT(4)
-+#define     USBF_USB_CONF_ST		BIT(5)
-+#define     USBF_USB_SPEED_MODE		BIT(6)
-+#define     USBF_USB_SOF_DELAY_STATUS	BIT(31)
-+
-+#define USBF_REG_USB_ADDRESS	0x008
-+#define     USBF_USB_SOF_STATUS		BIT(15)
-+#define     USBF_USB_SET_USB_ADDR(_a)	((_a) << 16)
-+#define     USBF_USB_GET_FRAME(_r)	((_r) & 0x7FF)
-+
-+#define USBF_REG_SETUP_DATA0	0x018
-+#define USBF_REG_SETUP_DATA1	0x01C
-+#define USBF_REG_USB_INT_STA	0x020
-+#define     USBF_USB_RSUM_INT		BIT(1)
-+#define     USBF_USB_SPND_INT		BIT(2)
-+#define     USBF_USB_USB_RST_INT	BIT(3)
-+#define     USBF_USB_SOF_INT		BIT(4)
-+#define     USBF_USB_SOF_ERROR_INT	BIT(5)
-+#define     USBF_USB_SPEED_MODE_INT	BIT(6)
-+#define     USBF_USB_EPN_INT(_n)	(BIT(8) << (_n)) /* n=0..15 */
-+
-+#define USBF_REG_USB_INT_ENA	0x024
-+#define     USBF_USB_RSUM_EN		BIT(1)
-+#define     USBF_USB_SPND_EN		BIT(2)
-+#define     USBF_USB_USB_RST_EN		BIT(3)
-+#define     USBF_USB_SOF_EN		BIT(4)
-+#define     USBF_USB_SOF_ERROR_EN	BIT(5)
-+#define     USBF_USB_SPEED_MODE_EN	BIT(6)
-+#define     USBF_USB_EPN_EN(_n)		(BIT(8) << (_n)) /* n=0..15 */
-+
-+#define USBF_BASE_EP0		0x028
-+/* EP0 registers offsets from Base + USBF_BASE_EP0 (EP0 regs area) */
-+#define     USBF_REG_EP0_CONTROL	0x00
-+#define         USBF_EP0_ONAK			BIT(0)
-+#define         USBF_EP0_INAK			BIT(1)
-+#define         USBF_EP0_STL			BIT(2)
-+#define         USBF_EP0_PERR_NAK_CLR		BIT(3)
-+#define         USBF_EP0_INAK_EN		BIT(4)
-+#define         USBF_EP0_DW_MASK		(0x3 << 5)
-+#define         USBF_EP0_DW(_s)			((_s) << 5)
-+#define         USBF_EP0_DEND			BIT(7)
-+#define         USBF_EP0_BCLR			BIT(8)
-+#define         USBF_EP0_PIDCLR			BIT(9)
-+#define         USBF_EP0_AUTO			BIT(16)
-+#define         USBF_EP0_OVERSEL		BIT(17)
-+#define         USBF_EP0_STGSEL			BIT(18)
-+
-+#define     USBF_REG_EP0_STATUS		0x04
-+#define         USBF_EP0_SETUP_INT		BIT(0)
-+#define         USBF_EP0_STG_START_INT		BIT(1)
-+#define         USBF_EP0_STG_END_INT		BIT(2)
-+#define         USBF_EP0_STALL_INT		BIT(3)
-+#define         USBF_EP0_IN_INT			BIT(4)
-+#define         USBF_EP0_OUT_INT		BIT(5)
-+#define         USBF_EP0_OUT_OR_INT		BIT(6)
-+#define         USBF_EP0_OUT_NULL_INT		BIT(7)
-+#define         USBF_EP0_IN_EMPTY		BIT(8)
-+#define         USBF_EP0_IN_FULL		BIT(9)
-+#define         USBF_EP0_IN_DATA		BIT(10)
-+#define         USBF_EP0_IN_NAK_INT		BIT(11)
-+#define         USBF_EP0_OUT_EMPTY		BIT(12)
-+#define         USBF_EP0_OUT_FULL		BIT(13)
-+#define         USBF_EP0_OUT_NULL		BIT(14)
-+#define         USBF_EP0_OUT_NAK_INT		BIT(15)
-+#define         USBF_EP0_PERR_NAK_INT		BIT(16)
-+#define         USBF_EP0_PERR_NAK		BIT(17)
-+#define         USBF_EP0_PID			BIT(18)
-+
-+#define     USBF_REG_EP0_INT_ENA	0x08
-+#define         USBF_EP0_SETUP_EN		BIT(0)
-+#define         USBF_EP0_STG_START_EN		BIT(1)
-+#define         USBF_EP0_STG_END_EN		BIT(2)
-+#define         USBF_EP0_STALL_EN		BIT(3)
-+#define         USBF_EP0_IN_EN			BIT(4)
-+#define         USBF_EP0_OUT_EN			BIT(5)
-+#define         USBF_EP0_OUT_OR_EN		BIT(6)
-+#define         USBF_EP0_OUT_NULL_EN		BIT(7)
-+#define         USBF_EP0_IN_NAK_EN		BIT(11)
-+#define         USBF_EP0_OUT_NAK_EN		BIT(15)
-+#define         USBF_EP0_PERR_NAK_EN		BIT(16)
-+
-+#define     USBF_REG_EP0_LENGTH		0x0C
-+#define         USBF_EP0_LDATA			(0x7FF << 0)
-+#define     USBF_REG_EP0_READ		0x10
-+#define     USBF_REG_EP0_WRITE		0x14
-+
-+#define USBF_BASE_EPN(_n)	(0x040 + (_n) * 0x020)
-+/* EPn registers offsets from Base + USBF_BASE_EPN(n-1). n=1..15 */
-+#define     USBF_REG_EPN_CONTROL	0x000
-+#define         USBF_EPN_ONAK			BIT(0)
-+#define         USBF_EPN_OSTL			BIT(2)
-+#define         USBF_EPN_ISTL			BIT(3)
-+#define         USBF_EPN_OSTL_EN		BIT(4)
-+#define         USBF_EPN_DW_MASK		(0x3 << 5)
-+#define         USBF_EPN_DW(_s)			((_s) << 5)
-+#define         USBF_EPN_DEND			BIT(7)
-+#define         USBF_EPN_CBCLR			BIT(8)
-+#define         USBF_EPN_BCLR			BIT(9)
-+#define         USBF_EPN_OPIDCLR		BIT(10)
-+#define         USBF_EPN_IPIDCLR		BIT(11)
-+#define         USBF_EPN_AUTO			BIT(16)
-+#define         USBF_EPN_OVERSEL		BIT(17)
-+#define         USBF_EPN_MODE_MASK		(0x3 << 24)
-+#define         USBF_EPN_MODE_BULK		(0x0 << 24)
-+#define         USBF_EPN_MODE_INTR		(0x1 << 24)
-+#define         USBF_EPN_MODE_ISO		(0x2 << 24)
-+#define         USBF_EPN_DIR0			BIT(26)
-+#define         USBF_EPN_BUF_TYPE_DOUBLE	BIT(30)
-+#define         USBF_EPN_EN			BIT(31)
-+
-+#define     USBF_REG_EPN_STATUS		0x004
-+#define         USBF_EPN_IN_EMPTY		BIT(0)
-+#define         USBF_EPN_IN_FULL		BIT(1)
-+#define         USBF_EPN_IN_DATA		BIT(2)
-+#define         USBF_EPN_IN_INT			BIT(3)
-+#define         USBF_EPN_IN_STALL_INT		BIT(4)
-+#define         USBF_EPN_IN_NAK_ERR_INT		BIT(5)
-+#define         USBF_EPN_IN_END_INT		BIT(7)
-+#define         USBF_EPN_IPID			BIT(10)
-+#define         USBF_EPN_OUT_EMPTY		BIT(16)
-+#define         USBF_EPN_OUT_FULL		BIT(17)
-+#define         USBF_EPN_OUT_NULL_INT		BIT(18)
-+#define         USBF_EPN_OUT_INT		BIT(19)
-+#define         USBF_EPN_OUT_STALL_INT		BIT(20)
-+#define         USBF_EPN_OUT_NAK_ERR_INT	BIT(21)
-+#define         USBF_EPN_OUT_OR_INT		BIT(22)
-+#define         USBF_EPN_OUT_END_INT		BIT(23)
-+#define         USBF_EPN_ISO_CRC		BIT(24)
-+#define         USBF_EPN_ISO_OR			BIT(26)
-+#define         USBF_EPN_OUT_NOTKN		BIT(27)
-+#define         USBF_EPN_ISO_OPID		BIT(28)
-+#define         USBF_EPN_ISO_PIDERR		BIT(29)
-+
-+#define     USBF_REG_EPN_INT_ENA	0x008
-+#define         USBF_EPN_IN_EN			BIT(3)
-+#define         USBF_EPN_IN_STALL_EN		BIT(4)
-+#define         USBF_EPN_IN_NAK_ERR_EN		BIT(5)
-+#define         USBF_EPN_IN_END_EN		BIT(7)
-+#define         USBF_EPN_OUT_NULL_EN		BIT(18)
-+#define         USBF_EPN_OUT_EN			BIT(19)
-+#define         USBF_EPN_OUT_STALL_EN		BIT(20)
-+#define         USBF_EPN_OUT_NAK_ERR_EN		BIT(21)
-+#define         USBF_EPN_OUT_OR_EN		BIT(22)
-+#define         USBF_EPN_OUT_END_EN		BIT(23)
-+
-+#define     USBF_REG_EPN_DMA_CTRL	0x00C
-+#define         USBF_EPN_DMAMODE0		BIT(0)
-+#define         USBF_EPN_DMA_EN			BIT(4)
-+#define         USBF_EPN_STOP_SET		BIT(8)
-+#define         USBF_EPN_BURST_SET		BIT(9)
-+#define         USBF_EPN_DEND_SET		BIT(10)
-+#define         USBF_EPN_STOP_MODE		BIT(11)
-+
-+#define     USBF_REG_EPN_PCKT_ADRS	0x010
-+#define         USBF_EPN_MPKT(_l)		((_l) << 0)
-+#define         USBF_EPN_BASEAD(_a)		((_a) << 16)
-+
-+#define     USBF_REG_EPN_LEN_DCNT	0x014
-+#define         USBF_EPN_GET_LDATA(_r)		((_r) & 0x7FF)
-+#define         USBF_EPN_SET_DMACNT(_c)		((_c) << 16)
-+#define         USBF_EPN_GET_DMACNT(_r)		(((_r) >> 16) & 0x1ff)
-+
-+#define     USBF_REG_EPN_READ		0x018
-+#define     USBF_REG_EPN_WRITE		0x01C
-+
-+/* AHB-EPC Bridge registers */
-+#define USBF_REG_AHBSCTR	0x1000
-+#define USBF_REG_AHBMCTR	0x1004
-+#define     USBF_SYS_WBURST_TYPE	BIT(2)
-+#define     USBF_SYS_ARBITER_CTR	BIT(31)
-+
-+#define USBF_REG_AHBBINT	0x1008
-+#define     USBF_SYS_ERR_MASTER		 (0x0F << 0)
-+#define     USBF_SYS_SBUS_ERRINT0	 BIT(4)
-+#define     USBF_SYS_SBUS_ERRINT1	 BIT(5)
-+#define     USBF_SYS_MBUS_ERRINT	 BIT(6)
-+#define     USBF_SYS_VBUS_INT		 BIT(13)
-+#define     USBF_SYS_DMA_ENDINT_EPN(_n)	 (BIT(16) << (_n)) /* _n=1..15 */
-+
-+#define USBF_REG_AHBBINTEN	0x100C
-+#define     USBF_SYS_SBUS_ERRINT0EN	  BIT(4)
-+#define     USBF_SYS_SBUS_ERRINT1EN	  BIT(5)
-+#define     USBF_SYS_MBUS_ERRINTEN	  BIT(6)
-+#define     USBF_SYS_VBUS_INTEN		  BIT(13)
-+#define     USBF_SYS_DMA_ENDINTEN_EPN(_n) (BIT(16) << (_n)) /* _n=1..15 */
-+
-+#define USBF_REG_EPCTR		0x1010
-+#define     USBF_SYS_EPC_RST		BIT(0)
-+#define     USBF_SYS_PLL_RST		BIT(2)
-+#define     USBF_SYS_PLL_LOCK		BIT(4)
-+#define     USBF_SYS_PLL_RESUME		BIT(5)
-+#define     USBF_SYS_VBUS_LEVEL		BIT(8)
-+#define     USBF_SYS_DIRPD		BIT(12)
-+
-+#define USBF_REG_USBSSVER	0x1020
-+#define USBF_REG_USBSSCONF	0x1024
-+#define    USBF_SYS_DMA_AVAILABLE(_n)	(BIT(0) << (_n)) /* _n=0..15 */
-+#define    USBF_SYS_EP_AVAILABLE(_n)	(BIT(16) << (_n)) /* _n=0..15 */
-+
-+#define USBF_BASE_DMA_EPN(_n)	(0x1110 + (_n) * 0x010)
-+/* EPn DMA registers offsets from Base USBF_BASE_DMA_EPN(n-1). n=1..15*/
-+#define     USBF_REG_DMA_EPN_DCR1	0x00
-+#define         USBF_SYS_EPN_REQEN		BIT(0)
-+#define         USBF_SYS_EPN_DIR0		BIT(1)
-+#define         USBF_SYS_EPN_SET_DMACNT(_c)	((_c) << 16)
-+#define         USBF_SYS_EPN_GET_DMACNT(_r)	(((_r) >> 16) & 0x0FF)
-+
-+#define     USBF_REG_DMA_EPN_DCR2	0x04
-+#define         USBF_SYS_EPN_MPKT(_s)		((_s) << 0)
-+#define         USBF_SYS_EPN_LMPKT(_l)		((_l) << 16)
-+
-+#define     USBF_REG_DMA_EPN_TADR	0x08
-+
-+/* USB request */
-+struct usbf_req {
-+	struct usb_request	req;
-+	struct list_head	queue;
-+	unsigned int		is_zero_sent : 1;
-+	unsigned int		is_mapped : 1;
-+	enum {
-+		USBF_XFER_START,
-+		USBF_XFER_WAIT_DMA,
-+		USBF_XFER_SEND_NULL,
-+		USBF_XFER_WAIT_END,
-+		USBF_XFER_WAIT_DMA_SHORT,
-+		USBF_XFER_WAIT_BRIDGE,
-+	}			xfer_step;
-+	size_t			dma_size;
-+};
-+
-+/* USB Endpoint */
-+struct usbf_ep {
-+	struct usb_ep		ep;
-+	char			name[32];
-+	struct list_head	queue;
-+	unsigned int		is_processing : 1;
-+	unsigned int		is_in : 1;
-+	struct			usbf_udc *udc;
-+	void __iomem		*regs;
-+	void __iomem		*dma_regs;
-+	unsigned int		id : 8;
-+	unsigned int		disabled : 1;
-+	unsigned int		is_wedged : 1;
-+	unsigned int		delayed_status : 1;
-+	u32			status;
-+	void			(*bridge_on_dma_end)(struct usbf_ep *ep);
-+};
-+
-+enum usbf_ep0state {
-+	EP0_IDLE,
-+	EP0_IN_DATA_PHASE,
-+	EP0_OUT_DATA_PHASE,
-+	EP0_OUT_STATUS_START_PHASE,
-+	EP0_OUT_STATUS_PHASE,
-+	EP0_OUT_STATUS_END_PHASE,
-+	EP0_IN_STATUS_START_PHASE,
-+	EP0_IN_STATUS_PHASE,
-+	EP0_IN_STATUS_END_PHASE,
-+};
-+
-+struct usbf_udc {
-+	struct usb_gadget		gadget;
-+	struct usb_gadget_driver	*driver;
-+	struct udevice			*dev;
-+	void __iomem			*regs;
-+	spinlock_t			lock;
-+	struct usbf_ep			ep[USBF_NUM_ENDPOINTS];
-+	/* for EP0 control messages */
-+	enum usbf_ep0state		ep0state;
-+	struct usbf_req			setup_reply;
-+	u8				ep0_buf[USBF_EP0_MAX_PCKT_SIZE];
-+};
-+
-+struct usbf_ep_info {
-+	const char		*name;
-+	u16			base_addr;
-+	unsigned int		is_double : 1;
-+	u16			maxpacket_limit;
-+};
-+
-+#define USBF_SINGLE_BUFFER 0
-+#define USBF_DOUBLE_BUFFER 1
-+#define USBF_EP_INFO(_name, _base_addr, _is_double, _maxpacket_limit)  \
-+	{                                                                     \
-+		.name            = _name,                                     \
-+		.base_addr       = _base_addr,                                \
-+		.is_double       = _is_double,                                \
-+		.maxpacket_limit = _maxpacket_limit,                          \
-+	}
-+
-+/* This table is computed from the recommended values provided in the SOC
-+ * datasheet. The buffer type (single/double) and the endpoint type cannot
-+ * be changed. The mapping in internal RAM (base_addr and number of words)
-+ * for each endpoints depends on the max packet size and the buffer type.
-+ */
-+static const struct usbf_ep_info usbf_ep_info[USBF_NUM_ENDPOINTS] = {
-+	/* ep0: buf @0x0000 64 bytes, fixed 32 words */
-+	[0] = USBF_EP_INFO("ep0-ctrl",
-+			   0x0000, USBF_SINGLE_BUFFER, USBF_EP0_MAX_PCKT_SIZE),
-+	/* ep1: buf @0x0020, 2 buffers 512 bytes -> (512 * 2 / 4) words */
-+	[1] = USBF_EP_INFO("ep1-bulk",
-+			   0x0020, USBF_DOUBLE_BUFFER, 512),
-+	/* ep2: buf @0x0120, 2 buffers 512 bytes -> (512 * 2 / 4) words */
-+	[2] = USBF_EP_INFO("ep2-bulk",
-+			   0x0120, USBF_DOUBLE_BUFFER, 512),
-+};
-+
-+static inline u32 usbf_reg_readl(struct usbf_udc *udc, uint offset)
-+{
-+	return readl(udc->regs + offset);
-+}
-+
-+static inline void usbf_reg_writel(struct usbf_udc *udc, uint offset, u32 val)
-+{
-+	writel(val, udc->regs + offset);
-+}
-+
-+static inline void usbf_reg_bitset(struct usbf_udc *udc, uint offset, u32 set)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_reg_readl(udc, offset);
-+	tmp |= set;
-+	usbf_reg_writel(udc, offset, tmp);
-+}
-+
-+static inline void usbf_reg_bitclr(struct usbf_udc *udc, uint offset, u32 clr)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_reg_readl(udc, offset);
-+	tmp &= ~clr;
-+	usbf_reg_writel(udc, offset, tmp);
-+}
-+
-+static inline void usbf_reg_clrset(struct usbf_udc *udc, uint offset,
-+				   u32 clr, u32 set)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_reg_readl(udc, offset);
-+	tmp &= ~clr;
-+	tmp |= set;
-+	usbf_reg_writel(udc, offset, tmp);
-+}
-+
-+static inline u32 usbf_ep_reg_readl(struct usbf_ep *ep, uint offset)
-+{
-+	return readl(ep->regs + offset);
-+}
-+
-+static inline void usbf_ep_reg_read_rep(struct usbf_ep *ep, uint offset,
-+				       void *dst, uint count)
-+{
-+	readsl(ep->regs + offset, dst, count);
-+}
-+
-+static inline void usbf_ep_reg_writel(struct usbf_ep *ep, uint offset, u32 val)
-+{
-+	writel(val, ep->regs + offset);
-+}
-+
-+static inline void usbf_ep_reg_write_rep(struct usbf_ep *ep, uint offset,
-+					 const void *src, uint count)
-+{
-+	writesl(ep->regs + offset, src, count);
-+}
-+
-+static inline void usbf_ep_reg_bitset(struct usbf_ep *ep, uint offset, u32 set)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_ep_reg_readl(ep, offset);
-+	tmp |= set;
-+	usbf_ep_reg_writel(ep, offset, tmp);
-+}
-+
-+static inline void usbf_ep_reg_bitclr(struct usbf_ep *ep, uint offset, u32 clr)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_ep_reg_readl(ep, offset);
-+	tmp &= ~clr;
-+	usbf_ep_reg_writel(ep, offset, tmp);
-+}
-+
-+static inline void usbf_ep_reg_clrset(struct usbf_ep *ep, uint offset,
-+				      u32 clr, u32 set)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_ep_reg_readl(ep, offset);
-+	tmp &= ~clr;
-+	tmp |= set;
-+	usbf_ep_reg_writel(ep, offset, tmp);
-+}
-+
-+static inline u32 usbf_ep_dma_reg_readl(struct usbf_ep *ep, uint offset)
-+{
-+	return readl(ep->dma_regs + offset);
-+}
-+
-+static inline void usbf_ep_dma_reg_writel(struct usbf_ep *ep, uint offset,
-+					  u32 val)
-+{
-+	writel(val, ep->dma_regs + offset);
-+}
-+
-+static inline void usbf_ep_dma_reg_bitset(struct usbf_ep *ep, uint offset,
-+					  u32 set)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_ep_dma_reg_readl(ep, offset);
-+	tmp |= set;
-+	usbf_ep_dma_reg_writel(ep, offset, tmp);
-+}
-+
-+static inline void usbf_ep_dma_reg_bitclr(struct usbf_ep *ep, uint offset,
-+					  u32 clr)
-+{
-+	u32 tmp;
-+
-+	tmp = usbf_ep_dma_reg_readl(ep, offset);
-+	tmp &= ~clr;
-+	usbf_ep_dma_reg_writel(ep, offset, tmp);
-+}
-+
-+static void usbf_ep0_send_null(struct usbf_ep *ep0, bool is_data1)
-+{
-+	u32 set;
-+
-+	set = USBF_EP0_DEND;
-+	if (is_data1)
-+		set |= USBF_EP0_PIDCLR;
-+
-+	usbf_ep_reg_bitset(ep0, USBF_REG_EP0_CONTROL, set);
-+}
-+
-+static int usbf_ep0_pio_in(struct usbf_ep *ep0, struct usbf_req *req)
-+{
-+	unsigned int left;
-+	unsigned int nb;
-+	const void *buf;
-+	u32 ctrl;
-+	u32 last;
-+
-+	left = req->req.length - req->req.actual;
-+
-+	if (left == 0) {
-+		if (!req->is_zero_sent) {
-+			if (req->req.length == 0) {
-+				dev_dbg(ep0->udc->dev, "ep0 send null\n");
-+				usbf_ep0_send_null(ep0, false);
-+				req->is_zero_sent = 1;
-+				return -EINPROGRESS;
-+			}
-+			if ((req->req.actual % ep0->ep.maxpacket) == 0) {
-+				if (req->req.zero) {
-+					dev_dbg(ep0->udc->dev, "ep0 send null\n");
-+					usbf_ep0_send_null(ep0, false);
-+					req->is_zero_sent = 1;
-+					return -EINPROGRESS;
-+				}
-+			}
-+		}
-+		return 0;
-+	}
-+
-+	if (left > ep0->ep.maxpacket)
-+		left = ep0->ep.maxpacket;
-+
-+	buf = req->req.buf;
-+	buf += req->req.actual;
-+
-+	nb = left / sizeof(u32);
-+	if (nb) {
-+		usbf_ep_reg_write_rep(ep0, USBF_REG_EP0_WRITE, buf, nb);
-+		buf += (nb * sizeof(u32));
-+		req->req.actual += (nb * sizeof(u32));
-+		left -= (nb * sizeof(u32));
-+	}
-+	ctrl = usbf_ep_reg_readl(ep0, USBF_REG_EP0_CONTROL);
-+	ctrl &= ~USBF_EP0_DW_MASK;
-+	if (left) {
-+		memcpy(&last, buf, left);
-+		usbf_ep_reg_writel(ep0, USBF_REG_EP0_WRITE, last);
-+		ctrl |= USBF_EP0_DW(left);
-+		req->req.actual += left;
-+	}
-+	usbf_ep_reg_writel(ep0, USBF_REG_EP0_CONTROL, ctrl | USBF_EP0_DEND);
-+
-+	dev_dbg(ep0->udc->dev, "ep0 send %u/%u\n",
-+		req->req.actual, req->req.length);
-+
-+	return -EINPROGRESS;
-+}
-+
-+static int usbf_ep0_pio_out(struct usbf_ep *ep0, struct usbf_req *req)
-+{
-+	int req_status = 0;
-+	unsigned int count;
-+	unsigned int recv;
-+	unsigned int left;
-+	unsigned int nb;
-+	void *buf;
-+	u32 last;
-+
-+	if (ep0->status & USBF_EP0_OUT_INT) {
-+		recv = usbf_ep_reg_readl(ep0, USBF_REG_EP0_LENGTH) & USBF_EP0_LDATA;
-+		count = recv;
-+
-+		buf = req->req.buf;
-+		buf += req->req.actual;
-+
-+		left = req->req.length - req->req.actual;
-+
-+		dev_dbg(ep0->udc->dev, "ep0 recv %u, left %u\n", count, left);
-+
-+		if (left > ep0->ep.maxpacket)
-+			left = ep0->ep.maxpacket;
-+
-+		if (count > left) {
-+			req_status = -EOVERFLOW;
-+			count = left;
-+		}
-+
-+		if (count) {
-+			nb = count / sizeof(u32);
-+			if (nb) {
-+				usbf_ep_reg_read_rep(ep0, USBF_REG_EP0_READ,
-+					buf, nb);
-+				buf += (nb * sizeof(u32));
-+				req->req.actual += (nb * sizeof(u32));
-+				count -= (nb * sizeof(u32));
-+			}
-+			if (count) {
-+				last = usbf_ep_reg_readl(ep0, USBF_REG_EP0_READ);
-+				memcpy(buf, &last, count);
-+				req->req.actual += count;
-+			}
-+		}
-+		dev_dbg(ep0->udc->dev, "ep0 recv %u/%u\n",
-+			req->req.actual, req->req.length);
-+
-+		if (req_status) {
-+			dev_dbg(ep0->udc->dev, "ep0 req.status=%d\n", req_status);
-+			req->req.status = req_status;
-+			return 0;
-+		}
-+
-+		if (recv < ep0->ep.maxpacket) {
-+			dev_dbg(ep0->udc->dev, "ep0 short packet\n");
-+			/* This is a short packet -> It is the end */
-+			req->req.status = 0;
-+			return 0;
-+		}
-+
-+		/* The Data stage of a control transfer from an endpoint to the
-+		 * host is complete when the endpoint does one of the following:
-+		 * - Has transferred exactly the expected amount of data
-+		 * - Transfers a packet with a payload size less than
-+		 *   wMaxPacketSize or transfers a zero-length packet
-+		 */
-+		if (req->req.actual == req->req.length) {
-+			req->req.status = 0;
-+			return 0;
-+		}
-+	}
-+
-+	if (ep0->status & USBF_EP0_OUT_NULL_INT) {
-+		/* NULL packet received */
-+		dev_dbg(ep0->udc->dev, "ep0 null packet\n");
-+		if (req->req.actual != req->req.length) {
-+			req->req.status = req->req.short_not_ok ?
-+					  -EREMOTEIO : 0;
-+		} else {
-+			req->req.status = 0;
-+		}
-+		return 0;
-+	}
-+
-+	return -EINPROGRESS;
-+}
-+
-+static void usbf_ep0_fifo_flush(struct usbf_ep *ep0)
-+{
-+	u32 sts;
-+	int ret;
-+
-+	usbf_ep_reg_bitset(ep0, USBF_REG_EP0_CONTROL, USBF_EP0_BCLR);
-+
-+	ret = readl_poll_timeout(ep0->regs + USBF_REG_EP0_STATUS, sts,
-+		(sts & (USBF_EP0_IN_DATA | USBF_EP0_IN_EMPTY)) == USBF_EP0_IN_EMPTY,
-+		10000);
-+	if (ret)
-+		dev_err(ep0->udc->dev, "ep0 flush fifo timed out\n");
-+
-+}
-+
-+static void usbf_epn_send_null(struct usbf_ep *epn)
-+{
-+	usbf_ep_reg_bitset(epn, USBF_REG_EPN_CONTROL, USBF_EPN_DEND);
-+}
-+
-+static void usbf_epn_send_residue(struct usbf_ep *epn, const void *buf,
-+				  unsigned int size)
-+{
-+	u32 tmp;
-+
-+	memcpy(&tmp, buf, size);
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_WRITE, tmp);
-+
-+	usbf_ep_reg_clrset(epn, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_DW_MASK,
-+				USBF_EPN_DW(size) | USBF_EPN_DEND);
-+}
-+
-+static int usbf_epn_pio_in(struct usbf_ep *epn, struct usbf_req *req)
-+{
-+	unsigned int left;
-+	unsigned int nb;
-+	const void *buf;
-+
-+	left = req->req.length - req->req.actual;
-+
-+	if (left == 0) {
-+		if (!req->is_zero_sent) {
-+			if (req->req.length == 0) {
-+				dev_dbg(epn->udc->dev, "ep%u send_null\n", epn->id);
-+				usbf_epn_send_null(epn);
-+				req->is_zero_sent = 1;
-+				return -EINPROGRESS;
-+			}
-+			if ((req->req.actual % epn->ep.maxpacket) == 0) {
-+				if (req->req.zero) {
-+					dev_dbg(epn->udc->dev, "ep%u send_null\n",
-+						epn->id);
-+					usbf_epn_send_null(epn);
-+					req->is_zero_sent = 1;
-+					return -EINPROGRESS;
-+				}
-+			}
-+		}
-+		return 0;
-+	}
-+
-+	if (left > epn->ep.maxpacket)
-+		left = epn->ep.maxpacket;
-+
-+	buf = req->req.buf;
-+	buf += req->req.actual;
-+
-+	nb = left / sizeof(u32);
-+	if (nb) {
-+		usbf_ep_reg_write_rep(epn, USBF_REG_EPN_WRITE, buf, nb);
-+		buf += (nb * sizeof(u32));
-+		req->req.actual += (nb * sizeof(u32));
-+		left -= (nb * sizeof(u32));
-+	}
-+
-+	if (left) {
-+		usbf_epn_send_residue(epn, buf, left);
-+		req->req.actual += left;
-+	} else {
-+		usbf_ep_reg_clrset(epn, USBF_REG_EPN_CONTROL,
-+					USBF_EPN_DW_MASK,
-+					USBF_EPN_DEND);
-+	}
-+
-+	dev_dbg(epn->udc->dev, "ep%u send %u/%u\n", epn->id, req->req.actual,
-+		req->req.length);
-+
-+	return -EINPROGRESS;
-+}
-+
-+static void usbf_epn_enable_in_end_int(struct usbf_ep *epn)
-+{
-+	usbf_ep_reg_bitset(epn, USBF_REG_EPN_INT_ENA, USBF_EPN_IN_END_EN);
-+}
-+
-+static int usbf_epn_dma_in(struct usbf_ep *epn, struct usbf_req *req)
-+{
-+	unsigned int left;
-+	u32 npkt;
-+	u32 lastpkt;
-+	int ret;
-+
-+	if (!IS_ALIGNED((uintptr_t)req->req.buf, 4)) {
-+		dev_dbg(epn->udc->dev, "ep%u buf unaligned -> fallback pio\n",
-+			epn->id);
-+		return usbf_epn_pio_in(epn, req);
-+	}
-+
-+	left = req->req.length - req->req.actual;
-+
-+	switch (req->xfer_step) {
-+	default:
-+	case USBF_XFER_START:
-+		if (left == 0) {
-+			dev_dbg(epn->udc->dev, "ep%u send null\n", epn->id);
-+			usbf_epn_send_null(epn);
-+			req->xfer_step = USBF_XFER_WAIT_END;
-+			break;
-+		}
-+		if (left < 4) {
-+			dev_dbg(epn->udc->dev, "ep%u send residue %u\n", epn->id,
-+				left);
-+			usbf_epn_send_residue(epn,
-+				req->req.buf + req->req.actual, left);
-+			req->req.actual += left;
-+			req->xfer_step = USBF_XFER_WAIT_END;
-+			break;
-+		}
-+
-+		ret = usb_gadget_map_request(&epn->udc->gadget, &req->req, 1);
-+		if (ret < 0) {
-+			dev_err(epn->udc->dev, "usb_gadget_map_request failed (%d)\n",
-+				ret);
-+			return ret;
-+		}
-+		req->is_mapped = 1;
-+
-+		npkt = DIV_ROUND_UP(left, epn->ep.maxpacket);
-+		lastpkt = (left % epn->ep.maxpacket);
-+		if (lastpkt == 0)
-+			lastpkt = epn->ep.maxpacket;
-+		lastpkt &= ~0x3; /* DMA is done on 32bit units */
-+
-+		usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_DCR2,
-+			USBF_SYS_EPN_MPKT(epn->ep.maxpacket) | USBF_SYS_EPN_LMPKT(lastpkt));
-+		usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_TADR,
-+			req->req.dma);
-+		usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_DCR1,
-+			USBF_SYS_EPN_SET_DMACNT(npkt));
-+		usbf_ep_dma_reg_bitset(epn, USBF_REG_DMA_EPN_DCR1,
-+			USBF_SYS_EPN_REQEN);
-+
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_LEN_DCNT, USBF_EPN_SET_DMACNT(npkt));
-+
-+		usbf_ep_reg_bitset(epn, USBF_REG_EPN_CONTROL, USBF_EPN_AUTO);
-+
-+		/* The end of DMA transfer at the USBF level needs to be handle
-+		 * after the detection of the end of DMA transfer at the brige
-+		 * level.
-+		 * To force this sequence, EPN_IN_END_EN will be set by the
-+		 * detection of the end of transfer at bridge level (ie. bridge
-+		 * interrupt).
-+		 */
-+		usbf_ep_reg_bitclr(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_IN_EN | USBF_EPN_IN_END_EN);
-+		epn->bridge_on_dma_end = usbf_epn_enable_in_end_int;
-+
-+		/* Clear any pending IN_END interrupt */
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS, ~(u32)USBF_EPN_IN_END_INT);
-+
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_DMA_CTRL,
-+			USBF_EPN_BURST_SET | USBF_EPN_DMAMODE0);
-+		usbf_ep_reg_bitset(epn, USBF_REG_EPN_DMA_CTRL,
-+			USBF_EPN_DMA_EN);
-+
-+		req->dma_size = (npkt - 1) * epn->ep.maxpacket + lastpkt;
-+
-+		dev_dbg(epn->udc->dev, "ep%u dma xfer %zu\n", epn->id,
-+			req->dma_size);
-+
-+		req->xfer_step = USBF_XFER_WAIT_DMA;
-+		break;
-+
-+	case USBF_XFER_WAIT_DMA:
-+		if (!(epn->status & USBF_EPN_IN_END_INT)) {
-+			dev_dbg(epn->udc->dev, "ep%u dma not done\n", epn->id);
-+			break;
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u dma done\n", epn->id);
-+
-+		usb_gadget_unmap_request(&epn->udc->gadget, &req->req, 1);
-+		req->is_mapped = 0;
-+
-+		usbf_ep_reg_bitclr(epn, USBF_REG_EPN_CONTROL, USBF_EPN_AUTO);
-+
-+		usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_IN_END_EN,
-+			USBF_EPN_IN_EN);
-+
-+		req->req.actual += req->dma_size;
-+
-+		left = req->req.length - req->req.actual;
-+		if (left) {
-+			usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS, ~(u32)USBF_EPN_IN_INT);
-+
-+			dev_dbg(epn->udc->dev, "ep%u send residue %u\n", epn->id,
-+				left);
-+			usbf_epn_send_residue(epn,
-+				req->req.buf + req->req.actual, left);
-+			req->req.actual += left;
-+			req->xfer_step = USBF_XFER_WAIT_END;
-+			break;
-+		}
-+
-+		if (req->req.actual % epn->ep.maxpacket) {
-+			/* last packet was a short packet. Tell the hardware to
-+			 * send it right now.
-+			 */
-+			dev_dbg(epn->udc->dev, "ep%u send short\n", epn->id);
-+			usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS,
-+				~(u32)USBF_EPN_IN_INT);
-+			usbf_ep_reg_bitset(epn, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_DEND);
-+
-+			req->xfer_step = USBF_XFER_WAIT_END;
-+			break;
-+		}
-+
-+		/* Last packet size was a maxpacket size
-+		 * Send null packet if needed
-+		 */
-+		if (req->req.zero) {
-+			req->xfer_step = USBF_XFER_SEND_NULL;
-+			break;
-+		}
-+
-+		/* No more action to do. Wait for the end of the USB transfer */
-+		req->xfer_step = USBF_XFER_WAIT_END;
-+		break;
-+
-+	case USBF_XFER_SEND_NULL:
-+		dev_dbg(epn->udc->dev, "ep%u send null\n", epn->id);
-+		usbf_epn_send_null(epn);
-+		req->xfer_step = USBF_XFER_WAIT_END;
-+		break;
-+
-+	case USBF_XFER_WAIT_END:
-+		if (!(epn->status & USBF_EPN_IN_INT)) {
-+			dev_dbg(epn->udc->dev, "ep%u end not done\n", epn->id);
-+			break;
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u send done %u/%u\n", epn->id,
-+			req->req.actual, req->req.length);
-+		req->xfer_step = USBF_XFER_START;
-+		return 0;
-+	}
-+
-+	return -EINPROGRESS;
-+}
-+
-+static void usbf_epn_recv_residue(struct usbf_ep *epn, void *buf,
-+				  unsigned int size)
-+{
-+	u32 last;
-+
-+	last = usbf_ep_reg_readl(epn, USBF_REG_EPN_READ);
-+	memcpy(buf, &last, size);
-+}
-+
-+static int usbf_epn_pio_out(struct usbf_ep *epn, struct usbf_req *req)
-+{
-+	int req_status = 0;
-+	unsigned int count;
-+	unsigned int recv;
-+	unsigned int left;
-+	unsigned int nb;
-+	void *buf;
-+
-+	if (epn->status & USBF_EPN_OUT_INT) {
-+		recv = USBF_EPN_GET_LDATA(
-+			usbf_ep_reg_readl(epn, USBF_REG_EPN_LEN_DCNT));
-+		count = recv;
-+
-+		buf = req->req.buf;
-+		buf += req->req.actual;
-+
-+		left = req->req.length - req->req.actual;
-+
-+		dev_dbg(epn->udc->dev, "ep%u recv %u, left %u, mpkt %u\n", epn->id,
-+			recv, left, epn->ep.maxpacket);
-+
-+		if (left > epn->ep.maxpacket)
-+			left = epn->ep.maxpacket;
-+
-+		if (count > left) {
-+			req_status = -EOVERFLOW;
-+			count = left;
-+		}
-+
-+		if (count) {
-+			nb = count / sizeof(u32);
-+			if (nb) {
-+				usbf_ep_reg_read_rep(epn, USBF_REG_EPN_READ,
-+					buf, nb);
-+				buf += (nb * sizeof(u32));
-+				req->req.actual += (nb * sizeof(u32));
-+				count -= (nb * sizeof(u32));
-+			}
-+			if (count) {
-+				usbf_epn_recv_residue(epn, buf, count);
-+				req->req.actual += count;
-+			}
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u recv %u/%u\n", epn->id,
-+			req->req.actual, req->req.length);
-+
-+		if (req_status) {
-+			dev_dbg(epn->udc->dev, "ep%u req.status=%d\n", epn->id,
-+				req_status);
-+			req->req.status = req_status;
-+			return 0;
-+		}
-+
-+		if (recv < epn->ep.maxpacket) {
-+			dev_dbg(epn->udc->dev, "ep%u short packet\n", epn->id);
-+			/* This is a short packet -> It is the end */
-+			req->req.status = 0;
-+			return 0;
-+		}
-+
-+		/* Request full -> complete */
-+		if (req->req.actual == req->req.length) {
-+			req->req.status = 0;
-+			return 0;
-+		}
-+	}
-+
-+	if (epn->status & USBF_EPN_OUT_NULL_INT) {
-+		/* NULL packet received */
-+		dev_dbg(epn->udc->dev, "ep%u null packet\n", epn->id);
-+		if (req->req.actual != req->req.length) {
-+			req->req.status = req->req.short_not_ok ?
-+					  -EREMOTEIO : 0;
-+		} else {
-+			req->req.status = 0;
-+		}
-+		return 0;
-+	}
-+
-+	return -EINPROGRESS;
-+}
-+
-+static void usbf_epn_enable_out_end_int(struct usbf_ep *epn)
-+{
-+	usbf_ep_reg_bitset(epn, USBF_REG_EPN_INT_ENA, USBF_EPN_OUT_END_EN);
-+}
-+
-+static void usbf_epn_process_queue(struct usbf_ep *epn);
-+
-+static void usbf_epn_dma_out_send_dma(struct usbf_ep *epn, dma_addr_t addr, u32 npkt, bool is_short)
-+{
-+	usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_DCR2, USBF_SYS_EPN_MPKT(epn->ep.maxpacket));
-+	usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_TADR, addr);
-+
-+	if (is_short) {
-+		usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_DCR1,
-+				USBF_SYS_EPN_SET_DMACNT(1) | USBF_SYS_EPN_DIR0);
-+		usbf_ep_dma_reg_bitset(epn, USBF_REG_DMA_EPN_DCR1,
-+				USBF_SYS_EPN_REQEN);
-+
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_LEN_DCNT,
-+				USBF_EPN_SET_DMACNT(0));
-+
-+		/* The end of DMA transfer at the USBF level needs to be handled
-+		 * after the detection of the end of DMA transfer at the bridge
-+		 * level.
-+		 * To force this sequence, enabling the OUT_END interrupt will
-+		 * be donee by the detection of the end of transfer at bridge
-+		 * level (ie. bridge interrupt).
-+		 */
-+		usbf_ep_reg_bitclr(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN | USBF_EPN_OUT_END_EN);
-+		epn->bridge_on_dma_end = usbf_epn_enable_out_end_int;
-+
-+		/* Clear any pending OUT_END interrupt */
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS,
-+			~(u32)USBF_EPN_OUT_END_INT);
-+
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_DMA_CTRL,
-+			USBF_EPN_STOP_MODE | USBF_EPN_STOP_SET | USBF_EPN_DMAMODE0);
-+		usbf_ep_reg_bitset(epn, USBF_REG_EPN_DMA_CTRL,
-+			USBF_EPN_DMA_EN);
-+		return;
-+	}
-+
-+	usbf_ep_dma_reg_writel(epn, USBF_REG_DMA_EPN_DCR1,
-+		USBF_SYS_EPN_SET_DMACNT(npkt) | USBF_SYS_EPN_DIR0);
-+	usbf_ep_dma_reg_bitset(epn, USBF_REG_DMA_EPN_DCR1,
-+		USBF_SYS_EPN_REQEN);
-+
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_LEN_DCNT,
-+		USBF_EPN_SET_DMACNT(npkt));
-+
-+	/* Here, the bridge may or may not generate an interrupt to signal the
-+	 * end of DMA transfer.
-+	 * Keep only OUT_END interrupt and let handle the bridge later during
-+	 * the OUT_END processing.
-+	 */
-+	usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+		USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN,
-+		USBF_EPN_OUT_END_EN);
-+
-+	/* Disable bridge interrupt. It will be renabled later */
-+	usbf_reg_bitclr(epn->udc, USBF_REG_AHBBINTEN,
-+		USBF_SYS_DMA_ENDINTEN_EPN(epn->id));
-+
-+	/* Clear any pending DMA_END interrupt at bridge level */
-+	usbf_reg_writel(epn->udc, USBF_REG_AHBBINT,
-+		USBF_SYS_DMA_ENDINT_EPN(epn->id));
-+
-+	/* Clear any pending OUT_END interrupt */
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS,
-+		~(u32)USBF_EPN_OUT_END_INT);
-+
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_DMA_CTRL,
-+		USBF_EPN_STOP_MODE | USBF_EPN_STOP_SET | USBF_EPN_DMAMODE0 | USBF_EPN_BURST_SET);
-+	usbf_ep_reg_bitset(epn, USBF_REG_EPN_DMA_CTRL,
-+		USBF_EPN_DMA_EN);
-+}
-+
-+static size_t usbf_epn_dma_out_complete_dma(struct usbf_ep *epn, bool is_short)
-+{
-+	u32 dmacnt;
-+	u32 tmp;
-+	int ret;
-+
-+	/* Restore interrupt mask */
-+	usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+		USBF_EPN_OUT_END_EN,
-+		USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN);
-+
-+	if (is_short) {
-+		/* Nothing more to do when the DMA was for a short packet */
-+		return 0;
-+	}
-+
-+	/* Enable the bridge interrupt */
-+	usbf_reg_bitset(epn->udc, USBF_REG_AHBBINTEN,
-+		USBF_SYS_DMA_ENDINTEN_EPN(epn->id));
-+
-+	tmp = usbf_ep_reg_readl(epn, USBF_REG_EPN_LEN_DCNT);
-+	dmacnt = USBF_EPN_GET_DMACNT(tmp);
-+
-+	if (dmacnt) {
-+		/* Some packet were not received (halted by a short or a null
-+		 * packet.
-+		 * The bridge never raises an interrupt in this case.
-+		 * Wait for the end of transfer at bridge level
-+		 */
-+		ret = readl_poll_timeout(
-+			epn->dma_regs + USBF_REG_DMA_EPN_DCR1,
-+			tmp, (USBF_SYS_EPN_GET_DMACNT(tmp) == dmacnt),
-+			10000);
-+		if (ret) {
-+			dev_err(epn->udc->dev, "ep%u wait bridge timed out\n",
-+				epn->id);
-+		}
-+
-+		usbf_ep_dma_reg_bitclr(epn, USBF_REG_DMA_EPN_DCR1,
-+			USBF_SYS_EPN_REQEN);
-+
-+		/* The dmacnt value tells how many packet were not transferred
-+		 * from the maximum number of packet we set for the DMA transfer.
-+		 * Compute the left DMA size based on this value.
-+		 */
-+		return dmacnt * epn->ep.maxpacket;
-+	}
-+
-+	return 0;
-+}
-+
-+static int usbf_epn_dma_out(struct usbf_ep *epn, struct usbf_req *req)
-+{
-+	unsigned int dma_left;
-+	unsigned int count;
-+	unsigned int recv;
-+	unsigned int left;
-+	u32 npkt;
-+	int ret;
-+
-+	if (!IS_ALIGNED((uintptr_t)req->req.buf, 4)) {
-+		dev_dbg(epn->udc->dev, "ep%u buf unaligned -> fallback pio\n",
-+			epn->id);
-+		return usbf_epn_pio_out(epn, req);
-+	}
-+
-+	switch (req->xfer_step) {
-+	default:
-+	case USBF_XFER_START:
-+		if (epn->status & USBF_EPN_OUT_NULL_INT) {
-+			dev_dbg(epn->udc->dev, "ep%u null packet\n", epn->id);
-+			if (req->req.actual != req->req.length) {
-+				req->req.status = req->req.short_not_ok ?
-+					-EREMOTEIO : 0;
-+			} else {
-+				req->req.status = 0;
-+			}
-+			return 0;
-+		}
-+
-+		if (!(epn->status & USBF_EPN_OUT_INT)) {
-+			dev_dbg(epn->udc->dev, "ep%u OUT_INT not set -> spurious\n",
-+				epn->id);
-+			break;
-+		}
-+
-+		recv = USBF_EPN_GET_LDATA(
-+			usbf_ep_reg_readl(epn, USBF_REG_EPN_LEN_DCNT));
-+		if (!recv) {
-+			dev_dbg(epn->udc->dev, "ep%u recv = 0 -> spurious\n",
-+				epn->id);
-+			break;
-+		}
-+
-+		left = req->req.length - req->req.actual;
-+
-+		dev_dbg(epn->udc->dev, "ep%u recv %u, left %u, mpkt %u\n", epn->id,
-+			recv, left, epn->ep.maxpacket);
-+
-+		if (recv > left) {
-+			dev_err(epn->udc->dev, "ep%u overflow (%u/%u)\n",
-+				epn->id, recv, left);
-+			req->req.status = -EOVERFLOW;
-+			return -EOVERFLOW;
-+		}
-+
-+		if (recv < epn->ep.maxpacket) {
-+			/* Short packet received */
-+			dev_dbg(epn->udc->dev, "ep%u short packet\n", epn->id);
-+			if (recv <= 3) {
-+				usbf_epn_recv_residue(epn,
-+					req->req.buf + req->req.actual, recv);
-+				req->req.actual += recv;
-+
-+				dev_dbg(epn->udc->dev, "ep%u recv done %u/%u\n",
-+					epn->id, req->req.actual, req->req.length);
-+
-+				req->xfer_step = USBF_XFER_START;
-+				return 0;
-+			}
-+
-+			ret = usb_gadget_map_request(&epn->udc->gadget, &req->req, 0);
-+			if (ret < 0) {
-+				dev_err(epn->udc->dev, "map request failed (%d)\n",
-+					ret);
-+				return ret;
-+			}
-+			req->is_mapped = 1;
-+
-+			usbf_epn_dma_out_send_dma(epn,
-+				req->req.dma + req->req.actual,
-+				1, true);
-+			req->dma_size = recv & ~0x3;
-+
-+			dev_dbg(epn->udc->dev, "ep%u dma short xfer %zu\n", epn->id,
-+				req->dma_size);
-+
-+			req->xfer_step = USBF_XFER_WAIT_DMA_SHORT;
-+			break;
-+		}
-+
-+		ret = usb_gadget_map_request(&epn->udc->gadget, &req->req, 0);
-+		if (ret < 0) {
-+			dev_err(epn->udc->dev, "map request failed (%d)\n",
-+				ret);
-+			return ret;
-+		}
-+		req->is_mapped = 1;
-+
-+		/* Use the maximum DMA size according to the request buffer.
-+		 * We will adjust the received size later at the end of the DMA
-+		 * transfer with the left size computed from
-+		 * usbf_epn_dma_out_complete_dma().
-+		 */
-+		npkt = left / epn->ep.maxpacket;
-+		usbf_epn_dma_out_send_dma(epn,
-+				req->req.dma + req->req.actual,
-+				npkt, false);
-+		req->dma_size = npkt * epn->ep.maxpacket;
-+
-+		dev_dbg(epn->udc->dev, "ep%u dma xfer %zu (%u)\n", epn->id,
-+			req->dma_size, npkt);
-+
-+		req->xfer_step = USBF_XFER_WAIT_DMA;
-+		break;
-+
-+	case USBF_XFER_WAIT_DMA_SHORT:
-+		if (!(epn->status & USBF_EPN_OUT_END_INT)) {
-+			dev_dbg(epn->udc->dev, "ep%u dma short not done\n", epn->id);
-+			break;
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u dma short done\n", epn->id);
-+
-+		usbf_epn_dma_out_complete_dma(epn, true);
-+
-+		usb_gadget_unmap_request(&epn->udc->gadget, &req->req, 0);
-+		req->is_mapped = 0;
-+
-+		req->req.actual += req->dma_size;
-+
-+		recv = USBF_EPN_GET_LDATA(
-+			usbf_ep_reg_readl(epn, USBF_REG_EPN_LEN_DCNT));
-+
-+		count = recv & 0x3;
-+		if (count) {
-+			dev_dbg(epn->udc->dev, "ep%u recv residue %u\n", epn->id,
-+				count);
-+			usbf_epn_recv_residue(epn,
-+				req->req.buf + req->req.actual, count);
-+			req->req.actual += count;
-+		}
-+
-+		dev_dbg(epn->udc->dev, "ep%u recv done %u/%u\n", epn->id,
-+			req->req.actual, req->req.length);
-+
-+		req->xfer_step = USBF_XFER_START;
-+		return 0;
-+
-+	case USBF_XFER_WAIT_DMA:
-+		if (!(epn->status & USBF_EPN_OUT_END_INT)) {
-+			dev_dbg(epn->udc->dev, "ep%u dma not done\n", epn->id);
-+			break;
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u dma done\n", epn->id);
-+
-+		dma_left = usbf_epn_dma_out_complete_dma(epn, false);
-+		if (dma_left) {
-+			/* Adjust the final DMA size with */
-+			count = req->dma_size - dma_left;
-+
-+			dev_dbg(epn->udc->dev, "ep%u dma xfer done %u\n", epn->id,
-+				count);
-+
-+			req->req.actual += count;
-+
-+			if (epn->status & USBF_EPN_OUT_NULL_INT) {
-+				/* DMA was stopped by a null packet reception */
-+				dev_dbg(epn->udc->dev, "ep%u dma stopped by null pckt\n",
-+					epn->id);
-+				usb_gadget_unmap_request(&epn->udc->gadget,
-+							 &req->req, 0);
-+				req->is_mapped = 0;
-+
-+				usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS,
-+					~(u32)USBF_EPN_OUT_NULL_INT);
-+
-+				if (req->req.actual != req->req.length) {
-+					req->req.status = req->req.short_not_ok ?
-+						  -EREMOTEIO : 0;
-+				} else {
-+					req->req.status = 0;
-+				}
-+				dev_dbg(epn->udc->dev, "ep%u recv done %u/%u\n",
-+					epn->id, req->req.actual, req->req.length);
-+				req->xfer_step = USBF_XFER_START;
-+				return 0;
-+			}
-+
-+			recv = USBF_EPN_GET_LDATA(
-+				usbf_ep_reg_readl(epn, USBF_REG_EPN_LEN_DCNT));
-+			left = req->req.length - req->req.actual;
-+			if (recv > left) {
-+				dev_err(epn->udc->dev,
-+					"ep%u overflow (%u/%u)\n", epn->id,
-+					recv, left);
-+				req->req.status = -EOVERFLOW;
-+				usb_gadget_unmap_request(&epn->udc->gadget,
-+							 &req->req, 0);
-+				req->is_mapped = 0;
-+
-+				req->xfer_step = USBF_XFER_START;
-+				return -EOVERFLOW;
-+			}
-+
-+			if (recv > 3) {
-+				usbf_epn_dma_out_send_dma(epn,
-+					req->req.dma + req->req.actual,
-+					1, true);
-+				req->dma_size = recv & ~0x3;
-+
-+				dev_dbg(epn->udc->dev, "ep%u dma short xfer %zu\n",
-+					epn->id, req->dma_size);
-+
-+				req->xfer_step = USBF_XFER_WAIT_DMA_SHORT;
-+				break;
-+			}
-+
-+			usb_gadget_unmap_request(&epn->udc->gadget, &req->req, 0);
-+			req->is_mapped = 0;
-+
-+			count = recv & 0x3;
-+			if (count) {
-+				dev_dbg(epn->udc->dev, "ep%u recv residue %u\n",
-+					epn->id, count);
-+				usbf_epn_recv_residue(epn,
-+					req->req.buf + req->req.actual, count);
-+				req->req.actual += count;
-+			}
-+
-+			dev_dbg(epn->udc->dev, "ep%u recv done %u/%u\n", epn->id,
-+				req->req.actual, req->req.length);
-+
-+			req->xfer_step = USBF_XFER_START;
-+			return 0;
-+		}
-+
-+		/* Process queue at bridge interrupt only */
-+		usbf_ep_reg_bitclr(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_OUT_END_EN | USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN);
-+		epn->status = 0;
-+		epn->bridge_on_dma_end = usbf_epn_process_queue;
-+
-+		req->xfer_step = USBF_XFER_WAIT_BRIDGE;
-+		break;
-+
-+	case USBF_XFER_WAIT_BRIDGE:
-+		dev_dbg(epn->udc->dev, "ep%u bridge transfers done\n", epn->id);
-+
-+		/* Restore interrupt mask */
-+		usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_OUT_END_EN,
-+			USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN);
-+
-+		usb_gadget_unmap_request(&epn->udc->gadget, &req->req, 0);
-+		req->is_mapped = 0;
-+
-+		req->req.actual += req->dma_size;
-+
-+		req->xfer_step = USBF_XFER_START;
-+		left = req->req.length - req->req.actual;
-+		if (!left) {
-+			/* No more data can be added to the buffer */
-+			dev_dbg(epn->udc->dev, "ep%u recv done %u/%u\n", epn->id,
-+				req->req.actual, req->req.length);
-+			return 0;
-+		}
-+		dev_dbg(epn->udc->dev, "ep%u recv done %u/%u, wait more data\n",
-+			epn->id, req->req.actual, req->req.length);
-+		break;
-+	}
-+
-+	return -EINPROGRESS;
-+}
-+
-+static void usbf_epn_dma_stop(struct usbf_ep *epn)
-+{
-+	usbf_ep_dma_reg_bitclr(epn, USBF_REG_DMA_EPN_DCR1, USBF_SYS_EPN_REQEN);
-+
-+	/* In the datasheet:
-+	 *   If EP[m]_REQEN = 0b is set during DMA transfer, AHB-EPC stops DMA
-+	 *   after 1 packet transfer completed.
-+	 *   Therefore, wait sufficient time for ensuring DMA transfer
-+	 *   completion. The WAIT time depends on the system, especially AHB
-+	 *   bus activity
-+	 * So arbitrary 10ms would be sufficient.
-+	 */
-+	mdelay(10);
-+
-+	usbf_ep_reg_bitclr(epn, USBF_REG_EPN_DMA_CTRL, USBF_EPN_DMA_EN);
-+}
-+
-+static void usbf_epn_dma_abort(struct usbf_ep *epn,  struct usbf_req *req)
-+{
-+	dev_dbg(epn->udc->dev, "ep%u %s dma abort\n", epn->id,
-+		epn->is_in ? "in" : "out");
-+
-+	epn->bridge_on_dma_end = NULL;
-+
-+	usbf_epn_dma_stop(epn);
-+
-+	usb_gadget_unmap_request(&epn->udc->gadget, &req->req,
-+				 epn->is_in ? 1 : 0);
-+	req->is_mapped = 0;
-+
-+	usbf_ep_reg_bitclr(epn, USBF_REG_EPN_CONTROL, USBF_EPN_AUTO);
-+
-+	if (epn->is_in) {
-+		usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_IN_END_EN,
-+			USBF_EPN_IN_EN);
-+	} else {
-+		usbf_ep_reg_clrset(epn, USBF_REG_EPN_INT_ENA,
-+			USBF_EPN_OUT_END_EN,
-+			USBF_EPN_OUT_EN | USBF_EPN_OUT_NULL_EN);
-+	}
-+
-+	/* As dma is stopped, be sure that no DMA interrupt are pending */
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS,
-+		USBF_EPN_IN_END_INT | USBF_EPN_OUT_END_INT);
-+
-+	usbf_reg_writel(epn->udc, USBF_REG_AHBBINT, USBF_SYS_DMA_ENDINT_EPN(epn->id));
-+
-+	/* Enable DMA interrupt the bridge level */
-+	usbf_reg_bitset(epn->udc, USBF_REG_AHBBINTEN,
-+		USBF_SYS_DMA_ENDINTEN_EPN(epn->id));
-+
-+	/* Reset transfer step */
-+	req->xfer_step = USBF_XFER_START;
-+}
-+
-+static void usbf_epn_fifo_flush(struct usbf_ep *epn)
-+{
-+	u32 ctrl;
-+	u32 sts;
-+	int ret;
-+
-+	dev_dbg(epn->udc->dev, "ep%u %s fifo flush\n", epn->id,
-+		epn->is_in ? "in" : "out");
-+
-+	ctrl = usbf_ep_reg_readl(epn, USBF_REG_EPN_CONTROL);
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_CONTROL, ctrl | USBF_EPN_BCLR);
-+
-+	if (ctrl & USBF_EPN_DIR0)
-+		return;
-+
-+	ret = readl_poll_timeout(epn->regs + USBF_REG_EPN_STATUS, sts,
-+		(sts & (USBF_EPN_IN_DATA | USBF_EPN_IN_EMPTY)) == USBF_EPN_IN_EMPTY,
-+		10000);
-+	if (ret)
-+		dev_err(epn->udc->dev, "ep%u flush fifo timed out\n", epn->id);
-+}
-+
-+static void usbf_ep_req_done(struct usbf_ep *ep, struct usbf_req *req,
-+			     int status)
-+{
-+	list_del_init(&req->queue);
-+
-+	if (status) {
-+		req->req.status = status;
-+	} else {
-+		if (req->req.status == -EINPROGRESS)
-+			req->req.status = status;
-+	}
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s req done length %u/%u, status=%d\n", ep->id,
-+		ep->is_in ? "in" : "out",
-+		req->req.actual, req->req.length, req->req.status);
-+
-+	if (req->is_mapped)
-+		usbf_epn_dma_abort(ep, req);
-+
-+	spin_unlock(&ep->udc->lock);
-+	usb_gadget_giveback_request(&ep->ep, &req->req);
-+	spin_lock(&ep->udc->lock);
-+}
-+
-+static void usbf_ep_nuke(struct usbf_ep *ep, int status)
-+{
-+	struct usbf_req *req;
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s nuke status %d\n", ep->id,
-+		ep->is_in ? "in" : "out",
-+		status);
-+
-+	while (!list_empty(&ep->queue)) {
-+		req = list_first_entry(&ep->queue, struct usbf_req, queue);
-+		usbf_ep_req_done(ep, req, status);
-+	}
-+
-+	if (ep->id == 0)
-+		usbf_ep0_fifo_flush(ep);
-+	else
-+		usbf_epn_fifo_flush(ep);
-+}
-+
-+static bool usbf_ep_is_stalled(struct usbf_ep *ep)
-+{
-+	u32 ctrl;
-+
-+	if (ep->id == 0) {
-+		ctrl = usbf_ep_reg_readl(ep, USBF_REG_EP0_CONTROL);
-+		return (ctrl & USBF_EP0_STL) ? true : false;
-+	}
-+
-+	ctrl = usbf_ep_reg_readl(ep, USBF_REG_EPN_CONTROL);
-+	if (ep->is_in)
-+		return (ctrl & USBF_EPN_ISTL) ? true : false;
-+
-+	return (ctrl & USBF_EPN_OSTL) ? true : false;
-+}
-+
-+static int usbf_epn_start_queue(struct usbf_ep *epn)
-+{
-+	struct usbf_req *req;
-+	int ret;
-+
-+	if (usbf_ep_is_stalled(epn))
-+		return 0;
-+
-+	req = list_first_entry_or_null(&epn->queue, struct usbf_req, queue);
-+
-+	if (epn->is_in) {
-+		if (req && !epn->is_processing) {
-+			ret = usbf_epn_dma_in(epn, req);
-+			if (ret != -EINPROGRESS) {
-+				dev_err(epn->udc->dev,
-+					"queued next request not in progress\n");
-+					/* The request cannot be completed (ie
-+					 * ret == 0) on the first call.
-+					 * stall and nuke the endpoint
-+					 */
-+				return ret ? ret : -EIO;
-+			}
-+		}
-+	} else {
-+		if (req) {
-+			/* Clear ONAK to accept OUT tokens */
-+			usbf_ep_reg_bitclr(epn, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_ONAK);
-+
-+			/* Enable interrupts */
-+			usbf_ep_reg_bitset(epn, USBF_REG_EPN_INT_ENA,
-+				USBF_EPN_OUT_INT | USBF_EPN_OUT_NULL_INT);
-+		} else {
-+			/* Disable incoming data and interrupt.
-+			 * They will be enable on next usb_eb_queue call
-+			 */
-+			usbf_ep_reg_bitset(epn, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_ONAK);
-+			usbf_ep_reg_bitclr(epn, USBF_REG_EPN_INT_ENA,
-+				USBF_EPN_OUT_INT | USBF_EPN_OUT_NULL_INT);
-+		}
-+	}
-+	return 0;
-+}
-+
-+static int usbf_ep_process_queue(struct usbf_ep *ep)
-+{
-+	int (*usbf_ep_xfer)(struct usbf_ep *ep, struct usbf_req *req);
-+	struct usbf_req *req;
-+	int is_processing;
-+	int ret;
-+
-+	if (ep->is_in) {
-+		usbf_ep_xfer = usbf_ep0_pio_in;
-+		if (ep->id)
-+			usbf_ep_xfer = usbf_epn_dma_in;
-+	} else {
-+		usbf_ep_xfer = usbf_ep0_pio_out;
-+		if (ep->id)
-+			usbf_ep_xfer = usbf_epn_dma_out;
-+	}
-+
-+	req = list_first_entry_or_null(&ep->queue, struct usbf_req, queue);
-+	if (!req) {
-+		dev_err(ep->udc->dev,
-+			"no request available for ep%u %s process\n", ep->id,
-+			ep->is_in ? "in" : "out");
-+		return -ENOENT;
-+	}
-+
-+	do {
-+		/* Were going to read the FIFO for this current request.
-+		 * NAK any other incoming data to avoid a race condition if no
-+		 * more request are available.
-+		 */
-+		if (!ep->is_in && ep->id != 0) {
-+			usbf_ep_reg_bitset(ep, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_ONAK);
-+		}
-+
-+		ret = usbf_ep_xfer(ep, req);
-+		if (ret == -EINPROGRESS) {
-+			if (!ep->is_in && ep->id != 0) {
-+				/* The current request needs more data.
-+				 * Allow incoming data
-+				 */
-+				usbf_ep_reg_bitclr(ep, USBF_REG_EPN_CONTROL,
-+					USBF_EPN_ONAK);
-+			}
-+			return ret;
-+		}
-+
-+		is_processing = ep->is_processing;
-+		ep->is_processing = 1;
-+		usbf_ep_req_done(ep, req, ret);
-+		ep->is_processing = is_processing;
-+
-+		if (ret) {
-+			/* An error was detected during the request transfer.
-+			 * Any pending DMA transfers were aborted by the
-+			 * usbf_ep_req_done() call.
-+			 * It's time to flush the fifo
-+			 */
-+			if (ep->id == 0)
-+				usbf_ep0_fifo_flush(ep);
-+			else
-+				usbf_epn_fifo_flush(ep);
-+		}
-+
-+		req = list_first_entry_or_null(&ep->queue, struct usbf_req,
-+					       queue);
-+
-+		if (ep->is_in)
-+			continue;
-+
-+		if (ep->id != 0) {
-+			if (req) {
-+				/* An other request is available.
-+				 * Allow incoming data
-+				 */
-+				usbf_ep_reg_bitclr(ep, USBF_REG_EPN_CONTROL,
-+					USBF_EPN_ONAK);
-+			} else {
-+				/* No request queued. Disable interrupts.
-+				 * They will be enabled on usb_ep_queue
-+				 */
-+				usbf_ep_reg_bitclr(ep, USBF_REG_EPN_INT_ENA,
-+					USBF_EPN_OUT_INT | USBF_EPN_OUT_NULL_INT);
-+			}
-+		}
-+		/* Do not recall usbf_ep_xfer() */
-+		return req ? -EINPROGRESS : 0;
-+
-+	} while (req);
-+
-+	return 0;
-+}
-+
-+static void usbf_ep_stall(struct usbf_ep *ep, bool stall)
-+{
-+	struct usbf_req *first;
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s %s\n", ep->id,
-+		ep->is_in ? "in" : "out",
-+		stall ? "stall" : "unstall");
-+
-+	if (ep->id == 0) {
-+		if (stall)
-+			usbf_ep_reg_bitset(ep, USBF_REG_EP0_CONTROL, USBF_EP0_STL);
-+		else
-+			usbf_ep_reg_bitclr(ep, USBF_REG_EP0_CONTROL, USBF_EP0_STL);
-+		return;
-+	}
-+
-+	if (stall) {
-+		if (ep->is_in)
-+			usbf_ep_reg_bitset(ep, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_ISTL);
-+		else
-+			usbf_ep_reg_bitset(ep, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_OSTL | USBF_EPN_OSTL_EN);
-+	} else {
-+		first = list_first_entry_or_null(&ep->queue, struct usbf_req, queue);
-+		if (first && first->is_mapped) {
-+			/* This can appear if the host halts an endpoint using
-+			 * SET_FEATURE and then un-halts the endpoint
-+			 */
-+			usbf_epn_dma_abort(ep, first);
-+		}
-+		usbf_epn_fifo_flush(ep);
-+		if (ep->is_in) {
-+			usbf_ep_reg_clrset(ep, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_ISTL,
-+				USBF_EPN_IPIDCLR);
-+		} else {
-+			usbf_ep_reg_clrset(ep, USBF_REG_EPN_CONTROL,
-+				USBF_EPN_OSTL,
-+				USBF_EPN_OSTL_EN | USBF_EPN_OPIDCLR);
-+		}
-+		usbf_epn_start_queue(ep);
-+	}
-+}
-+
-+static void usbf_ep0_enable(struct usbf_ep *ep0)
-+{
-+	usbf_ep_reg_writel(ep0, USBF_REG_EP0_CONTROL, USBF_EP0_INAK_EN | USBF_EP0_BCLR);
-+
-+	usbf_ep_reg_writel(ep0, USBF_REG_EP0_INT_ENA,
-+		USBF_EP0_SETUP_EN | USBF_EP0_STG_START_EN | USBF_EP0_STG_END_EN |
-+		USBF_EP0_OUT_EN | USBF_EP0_OUT_NULL_EN | USBF_EP0_IN_EN);
-+
-+	ep0->udc->ep0state = EP0_IDLE;
-+	ep0->disabled = 0;
-+
-+	/* enable interrupts for the ep0 */
-+	usbf_reg_bitset(ep0->udc, USBF_REG_USB_INT_ENA, USBF_USB_EPN_EN(0));
-+}
-+
-+static int usbf_epn_enable(struct usbf_ep *epn)
-+{
-+	u32 base_addr;
-+	u32 ctrl;
-+
-+	base_addr = usbf_ep_info[epn->id].base_addr;
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_PCKT_ADRS,
-+		USBF_EPN_BASEAD(base_addr) | USBF_EPN_MPKT(epn->ep.maxpacket));
-+
-+	/* OUT transfer interrupt are enabled during usb_ep_queue */
-+	if (epn->is_in) {
-+		/* Will be changed in DMA processing */
-+		usbf_ep_reg_writel(epn, USBF_REG_EPN_INT_ENA, USBF_EPN_IN_EN);
-+	}
-+
-+	/* Clear, set endpoint direction, set IN/OUT STL, and enable
-+	 * Send NAK for Data out as request are not queued yet
-+	 */
-+	ctrl = USBF_EPN_EN | USBF_EPN_BCLR;
-+	if (epn->is_in)
-+		ctrl |= USBF_EPN_OSTL | USBF_EPN_OSTL_EN;
-+	else
-+		ctrl |= USBF_EPN_DIR0 | USBF_EPN_ISTL | USBF_EPN_OSTL_EN | USBF_EPN_ONAK;
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_CONTROL, ctrl);
-+
-+	return 0;
-+}
-+
-+static int usbf_ep_enable(struct usb_ep *_ep,
-+			  const struct usb_endpoint_descriptor *desc)
-+{
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	struct usbf_udc *udc = ep->udc;
-+	unsigned long flags;
-+	int ret;
-+
-+	if (ep->id == 0)
-+		return -EINVAL;
-+
-+	if (!desc || desc->bDescriptorType != USB_DT_ENDPOINT)
-+		return -EINVAL;
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s mpkts %d\n", ep->id,
-+		usb_endpoint_dir_in(desc) ? "in" : "out",
-+		usb_endpoint_maxp(desc));
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+	ep->is_in = usb_endpoint_dir_in(desc);
-+	ep->ep.maxpacket = usb_endpoint_maxp(desc);
-+	ep->ep.desc = desc;
-+
-+	ret = usbf_epn_enable(ep);
-+	if (ret)
-+		goto end;
-+
-+	ep->disabled = 0;
-+
-+	/* enable interrupts for this endpoint */
-+	usbf_reg_bitset(udc, USBF_REG_USB_INT_ENA, USBF_USB_EPN_EN(ep->id));
-+
-+	/* enable DMA interrupt at bridge */
-+	ep->bridge_on_dma_end = NULL;
-+	usbf_reg_bitset(udc, USBF_REG_AHBBINTEN,
-+			USBF_SYS_DMA_ENDINTEN_EPN(ep->id));
-+
-+	ret = 0;
-+end:
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+	return ret;
-+}
-+
-+static int usbf_epn_disable(struct usbf_ep *epn)
-+{
-+	/* Disable interrupts */
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_INT_ENA, 0);
-+
-+	/* Disable endpoint */
-+	usbf_ep_reg_bitclr(epn, USBF_REG_EPN_CONTROL, USBF_EPN_EN);
-+
-+	/* remove anything that was pending */
-+	usbf_ep_nuke(epn, -ESHUTDOWN);
-+
-+	return 0;
-+}
-+
-+static int usbf_ep_disable(struct usb_ep *_ep)
-+{
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	struct usbf_udc *udc = ep->udc;
-+	unsigned long flags;
-+	int ret;
-+
-+	if (ep->id == 0)
-+		return -EINVAL;
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s mpkts %d\n", ep->id,
-+		ep->is_in ? "in" : "out", ep->ep.maxpacket);
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+	ep->disabled = 1;
-+	/* Disable DMA interrupt */
-+	usbf_reg_bitclr(udc, USBF_REG_AHBBINTEN,
-+			USBF_SYS_DMA_ENDINTEN_EPN(ep->id));
-+	ep->bridge_on_dma_end = NULL;
-+
-+	/* disable interrupts for this endpoint */
-+	usbf_reg_bitclr(udc, USBF_REG_USB_INT_ENA, USBF_USB_EPN_EN(ep->id));
-+	/* and the endpoint itself */
-+	ret = usbf_epn_disable(ep);
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+
-+	return ret;
-+}
-+
-+static int usbf_ep0_queue(struct usbf_ep *ep0, struct usbf_req *req,
-+			  gfp_t gfp_flags)
-+{
-+	int ret;
-+
-+	req->req.actual = 0;
-+	req->req.status = -EINPROGRESS;
-+	req->is_zero_sent = 0;
-+
-+	list_add_tail(&req->queue, &ep0->queue);
-+
-+	if (ep0->udc->ep0state == EP0_IN_STATUS_START_PHASE)
-+		return 0;
-+
-+	if (!ep0->is_in)
-+		return 0;
-+
-+	if (ep0->udc->ep0state == EP0_IN_STATUS_PHASE) {
-+		if (req->req.length) {
-+			dev_err(ep0->udc->dev,
-+				"request lng %u for ep0 in status phase\n",
-+				req->req.length);
-+			return -EINVAL;
-+		}
-+		ep0->delayed_status = 0;
-+	}
-+	if (!ep0->is_processing) {
-+		ret = usbf_ep0_pio_in(ep0, req);
-+		if (ret != -EINPROGRESS) {
-+			dev_err(ep0->udc->dev,
-+				"queued request not in progress\n");
-+			/* The request cannot be completed (ie
-+			 * ret == 0) on the first call
-+			 */
-+			return ret ? ret : -EIO;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int usbf_epn_queue(struct usbf_ep *ep, struct usbf_req *req,
-+			  gfp_t gfp_flags)
-+{
-+	int was_empty;
-+	int ret;
-+
-+	if (ep->disabled) {
-+		dev_err(ep->udc->dev, "ep%u request queue while disable\n",
-+			ep->id);
-+		return -ESHUTDOWN;
-+	}
-+
-+	req->req.actual = 0;
-+	req->req.status = -EINPROGRESS;
-+	req->is_zero_sent = 0;
-+	req->xfer_step = USBF_XFER_START;
-+
-+	was_empty = list_empty(&ep->queue);
-+	list_add_tail(&req->queue, &ep->queue);
-+	if (was_empty) {
-+		ret = usbf_epn_start_queue(ep);
-+		if (ret)
-+			return ret;
-+	}
-+	return 0;
-+}
-+
-+static int usbf_ep_queue(struct usb_ep *_ep, struct usb_request *_req,
-+			 gfp_t gfp_flags)
-+{
-+	struct usbf_req *req = container_of(_req, struct usbf_req, req);
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	struct usbf_udc *udc = ep->udc;
-+	unsigned long flags;
-+	int ret;
-+
-+	if (!_req || !_req->buf)
-+		return -EINVAL;
-+
-+	if (!udc || !udc->driver)
-+		return -EINVAL;
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s req queue length %u, zero %u, short_not_ok %u\n",
-+		ep->id, ep->is_in ? "in" : "out",
-+		req->req.length, req->req.zero, req->req.short_not_ok);
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+	if (ep->id == 0)
-+		ret = usbf_ep0_queue(ep, req, gfp_flags);
-+	else
-+		ret = usbf_epn_queue(ep, req, gfp_flags);
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+	return ret;
-+}
-+
-+static int usbf_ep_dequeue(struct usb_ep *_ep, struct usb_request *_req)
-+{
-+	struct usbf_req *req = container_of(_req, struct usbf_req, req);
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	unsigned long flags;
-+	int is_processing;
-+	int first;
-+	int ret;
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+
-+	dev_dbg(ep->udc->dev, "ep%u %s req dequeue length %u/%u\n",
-+		ep->id, ep->is_in ? "in" : "out",
-+		req->req.actual, req->req.length);
-+
-+	first = list_is_first(&req->queue, &ep->queue);
-+
-+	/* Complete the request but avoid any operation that could be done
-+	 * if a new request is queued during the request completion
-+	 */
-+	is_processing = ep->is_processing;
-+	ep->is_processing = 1;
-+	usbf_ep_req_done(ep, req, -ECONNRESET);
-+	ep->is_processing = is_processing;
-+
-+	if (first) {
-+		/* The first item in the list was dequeued.
-+		 * This item could already be submitted to the hardware.
-+		 * So, flush the fifo
-+		 */
-+		if (ep->id)
-+			usbf_epn_fifo_flush(ep);
-+		else
-+			usbf_ep0_fifo_flush(ep);
-+	}
-+
-+	if (ep->id == 0) {
-+		/* We dequeue a request on ep0. On this endpoint, we can have
-+		 * 1 request related to the data stage and/or 1 request
-+		 * related to the status stage.
-+		 * We dequeue one of them and so the USB control transaction
-+		 * is no more coherent. The simple way to be consistent after
-+		 * dequeuing is to stall and nuke the endpoint and wait the
-+		 * next SETUP packet.
-+		 */
-+		usbf_ep_stall(ep, true);
-+		usbf_ep_nuke(ep, -ECONNRESET);
-+		ep->udc->ep0state = EP0_IDLE;
-+		goto end;
-+	}
-+
-+	if (!first)
-+		goto end;
-+
-+	ret = usbf_epn_start_queue(ep);
-+	if (ret) {
-+		usbf_ep_stall(ep, true);
-+		usbf_ep_nuke(ep, -EIO);
-+	}
-+end:
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+	return 0;
-+}
-+
-+static struct usb_request *usbf_ep_alloc_request(struct usb_ep *_ep,
-+						 gfp_t gfp_flags)
-+{
-+	struct usbf_req *req;
-+
-+	if (!_ep)
-+		return NULL;
-+
-+	req = kzalloc(sizeof(*req), gfp_flags);
-+	if (!req)
-+		return NULL;
-+
-+	INIT_LIST_HEAD(&req->queue);
-+
-+	return &req->req;
-+}
-+
-+static void usbf_ep_free_request(struct usb_ep *_ep, struct usb_request *_req)
-+{
-+	struct usbf_req *req;
-+	unsigned long flags;
-+	struct usbf_ep *ep;
-+
-+	if (!_ep || !_req)
-+		return;
-+
-+	req = container_of(_req, struct usbf_req, req);
-+	ep = container_of(_ep, struct usbf_ep, ep);
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+	list_del_init(&req->queue);
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+	kfree(req);
-+}
-+
-+static int usbf_ep_set_halt(struct usb_ep *_ep, int halt)
-+{
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	unsigned long flags;
-+	int ret;
-+
-+	if (ep->id == 0)
-+		return -EINVAL;
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+
-+	if (!list_empty(&ep->queue)) {
-+		ret = -EAGAIN;
-+		goto end;
-+	}
-+
-+	usbf_ep_stall(ep, halt);
-+	if (!halt)
-+		ep->is_wedged = 0;
-+
-+	ret = 0;
-+end:
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+
-+	return ret;
-+}
-+
-+static int usbf_ep_set_wedge(struct usb_ep *_ep)
-+{
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+	unsigned long flags;
-+	int ret;
-+
-+	if (ep->id == 0)
-+		return -EINVAL;
-+
-+	spin_lock_irqsave(&ep->udc->lock, flags);
-+	if (!list_empty(&ep->queue)) {
-+		ret = -EAGAIN;
-+		goto end;
-+	}
-+	usbf_ep_stall(ep, 1);
-+	ep->is_wedged = 1;
-+
-+	ret = 0;
-+end:
-+	spin_unlock_irqrestore(&ep->udc->lock, flags);
-+	return ret;
-+}
-+
-+static struct usb_ep_ops usbf_ep_ops = {
-+	.enable = usbf_ep_enable,
-+	.disable = usbf_ep_disable,
-+	.queue = usbf_ep_queue,
-+	.dequeue = usbf_ep_dequeue,
-+	.set_halt = usbf_ep_set_halt,
-+	.set_wedge = usbf_ep_set_wedge,
-+	.alloc_request = usbf_ep_alloc_request,
-+	.free_request = usbf_ep_free_request,
-+};
-+
-+static void usbf_ep0_req_complete(struct usb_ep *_ep, struct usb_request *_req)
-+{
-+}
-+
-+static void usbf_ep0_fill_req(struct usbf_ep *ep0, struct usbf_req *req,
-+			      void *buf, unsigned int length,
-+			      void (*complete)(struct usb_ep *_ep,
-+					       struct usb_request *_req))
-+{
-+	if (buf && length)
-+		memcpy(ep0->udc->ep0_buf, buf, length);
-+
-+	req->req.buf = ep0->udc->ep0_buf;
-+	req->req.length = length;
-+	req->req.dma = 0;
-+	req->req.zero = true;
-+	req->req.complete = complete ? complete : usbf_ep0_req_complete;
-+	req->req.status = -EINPROGRESS;
-+	req->req.context = NULL;
-+	req->req.actual = 0;
-+}
-+
-+static struct usbf_ep *usbf_get_ep_by_addr(struct usbf_udc *udc, u8 address)
-+{
-+	struct usbf_ep *ep;
-+	unsigned int i;
-+
-+	if ((address & USB_ENDPOINT_NUMBER_MASK) == 0)
-+		return &udc->ep[0];
-+
-+	for (i = 1; i < ARRAY_SIZE(udc->ep); i++) {
-+		ep = &udc->ep[i];
-+
-+		if (!ep->ep.desc)
-+			continue;
-+
-+		if (ep->ep.desc->bEndpointAddress == address)
-+			return ep;
-+	}
-+
-+	return NULL;
-+}
-+
-+static int usbf_req_delegate(struct usbf_udc *udc,
-+			     const struct usb_ctrlrequest *ctrlrequest)
-+{
-+	int ret;
-+
-+	spin_unlock(&udc->lock);
-+	ret = udc->driver->setup(&udc->gadget, ctrlrequest);
-+	spin_lock(&udc->lock);
-+	if (ret < 0) {
-+		dev_dbg(udc->dev, "udc driver setup failed %d\n", ret);
-+		return ret;
-+	}
-+	if (ret == USB_GADGET_DELAYED_STATUS) {
-+		dev_dbg(udc->dev, "delayed status set\n");
-+		udc->ep[0].delayed_status = 1;
-+		return 0;
-+	}
-+	return ret;
-+}
-+
-+static int usbf_req_get_status(struct usbf_udc *udc,
-+			       const struct usb_ctrlrequest *ctrlrequest)
-+{
-+	struct usbf_ep *ep;
-+	u16 status_data;
-+	u16 wLength;
-+	u16 wValue;
-+	u16 wIndex;
-+
-+	wValue  = le16_to_cpu(ctrlrequest->wValue);
-+	wLength = le16_to_cpu(ctrlrequest->wLength);
-+	wIndex  = le16_to_cpu(ctrlrequest->wIndex);
-+
-+	switch (ctrlrequest->bRequestType) {
-+	case USB_DIR_IN | USB_RECIP_DEVICE | USB_TYPE_STANDARD:
-+		if ((wValue != 0) || (wIndex != 0) || (wLength != 2))
-+			goto delegate;
-+
-+		status_data = 0;
-+		break;
-+
-+	case USB_DIR_IN | USB_RECIP_ENDPOINT | USB_TYPE_STANDARD:
-+		if ((wValue != 0) || (wLength != 2))
-+			goto delegate;
-+
-+		ep = usbf_get_ep_by_addr(udc, wIndex);
-+		if (!ep)
-+			return -EINVAL;
-+
-+		status_data = 0;
-+		if (usbf_ep_is_stalled(ep))
-+			status_data |= cpu_to_le16(1);
-+		break;
-+
-+	case USB_DIR_IN | USB_RECIP_INTERFACE | USB_TYPE_STANDARD:
-+		if ((wValue != 0) || (wLength != 2))
-+			goto delegate;
-+		status_data = 0;
-+		break;
-+
-+	default:
-+		goto delegate;
-+	}
-+
-+	usbf_ep0_fill_req(&udc->ep[0], &udc->setup_reply, &status_data,
-+			  sizeof(status_data), NULL);
-+	usbf_ep0_queue(&udc->ep[0], &udc->setup_reply, GFP_ATOMIC);
-+
-+	return 0;
-+
-+delegate:
-+	return usbf_req_delegate(udc, ctrlrequest);
-+}
-+
-+static int usbf_req_clear_set_feature(struct usbf_udc *udc,
-+				      const struct usb_ctrlrequest *ctrlrequest,
-+				      bool is_set)
-+{
-+	struct usbf_ep *ep;
-+	u16 wLength;
-+	u16 wValue;
-+	u16 wIndex;
-+
-+	wValue  = le16_to_cpu(ctrlrequest->wValue);
-+	wLength = le16_to_cpu(ctrlrequest->wLength);
-+	wIndex  = le16_to_cpu(ctrlrequest->wIndex);
-+
-+	switch (ctrlrequest->bRequestType) {
-+	case USB_DIR_OUT | USB_RECIP_DEVICE:
-+		if ((wIndex != 0) || (wLength != 0))
-+			goto delegate;
-+
-+		if (wValue != cpu_to_le16(USB_DEVICE_REMOTE_WAKEUP))
-+			goto delegate;
-+
-+		break;
-+
-+	case USB_DIR_OUT | USB_RECIP_ENDPOINT:
-+		if (wLength != 0)
-+			goto delegate;
-+
-+		ep = usbf_get_ep_by_addr(udc, wIndex);
-+		if (!ep)
-+			return -EINVAL;
-+
-+		if ((ep->id == 0) && is_set) {
-+			/* Endpoint 0 cannot be halted (stalled)
-+			 * Returning an error code leads to a STALL on this ep0
-+			 * but keep the automate in a consistent state.
-+			 */
-+			return -EINVAL;
-+		}
-+		if (ep->is_wedged && !is_set) {
-+			/* Ignore CLEAR_FEATURE(HALT ENDPOINT) when the
-+			 * endpoint is wedged
-+			 */
-+			break;
-+		}
-+		usbf_ep_stall(ep, is_set);
-+		break;
-+
-+	default:
-+		goto delegate;
-+	}
-+
-+	return 0;
-+
-+delegate:
-+	return usbf_req_delegate(udc, ctrlrequest);
-+}
-+
-+static void usbf_ep0_req_set_address_complete(struct usb_ep *_ep,
-+					      struct usb_request *_req)
-+{
-+	struct usbf_ep *ep = container_of(_ep, struct usbf_ep, ep);
-+
-+	/* The status phase of the SET_ADDRESS request is completed ... */
-+	if (_req->status == 0) {
-+		/* ... without any errors -> Signaled the state to the core. */
-+		usb_gadget_set_state(&ep->udc->gadget, USB_STATE_ADDRESS);
-+	}
-+
-+	/* In case of request failure, there is no need to revert the address
-+	 * value set to the hardware as the hardware will take care of the
-+	 * value only if the status stage is completed normally.
-+	 */
-+}
-+
-+static int usbf_req_set_address(struct usbf_udc *udc,
-+				const struct usb_ctrlrequest *ctrlrequest)
-+{
-+	u16 wLength;
-+	u16 wValue;
-+	u16 wIndex;
-+	u32 addr;
-+
-+	wValue  = le16_to_cpu(ctrlrequest->wValue);
-+	wLength = le16_to_cpu(ctrlrequest->wLength);
-+	wIndex  = le16_to_cpu(ctrlrequest->wIndex);
-+
-+	if (ctrlrequest->bRequestType != (USB_DIR_OUT | USB_RECIP_DEVICE))
-+		goto delegate;
-+
-+	if ((wIndex != 0) || (wLength != 0) || (wValue > 127))
-+		return -EINVAL;
-+
-+	addr = wValue;
-+	/* The hardware will take care of this USB address after the status
-+	 * stage of the SET_ADDRESS request is completed normally.
-+	 * It is safe to write it now
-+	 */
-+	usbf_reg_writel(udc, USBF_REG_USB_ADDRESS, USBF_USB_SET_USB_ADDR(addr));
-+
-+	/* Queued the status request */
-+	usbf_ep0_fill_req(&udc->ep[0], &udc->setup_reply, NULL, 0,
-+			  usbf_ep0_req_set_address_complete);
-+	usbf_ep0_queue(&udc->ep[0], &udc->setup_reply, GFP_ATOMIC);
-+
-+	return 0;
-+
-+delegate:
-+	return usbf_req_delegate(udc, ctrlrequest);
-+}
-+
-+static int usbf_req_set_configuration(struct usbf_udc *udc,
-+				      const struct usb_ctrlrequest *ctrlrequest)
-+{
-+	u16 wLength;
-+	u16 wValue;
-+	u16 wIndex;
-+	int ret;
-+
-+	ret = usbf_req_delegate(udc, ctrlrequest);
-+	if (ret)
-+		return ret;
-+
-+	wValue  = le16_to_cpu(ctrlrequest->wValue);
-+	wLength = le16_to_cpu(ctrlrequest->wLength);
-+	wIndex  = le16_to_cpu(ctrlrequest->wIndex);
-+
-+	if ((ctrlrequest->bRequestType != (USB_DIR_OUT | USB_RECIP_DEVICE)) ||
-+	    (wIndex != 0) || (wLength != 0)) {
-+		/* No error detected by driver->setup() but it is not an USB2.0
-+		 * Ch9 SET_CONFIGURATION.
-+		 * Nothing more to do
-+		 */
-+		return 0;
-+	}
-+
-+	if (wValue & 0x00FF) {
-+		usbf_reg_bitset(udc, USBF_REG_USB_CONTROL, USBF_USB_CONF);
-+	} else {
-+		usbf_reg_bitclr(udc, USBF_REG_USB_CONTROL, USBF_USB_CONF);
-+		/* Go back to Address State */
-+		spin_unlock(&udc->lock);
-+		usb_gadget_set_state(&udc->gadget, USB_STATE_ADDRESS);
-+		spin_lock(&udc->lock);
-+	}
-+
-+	return 0;
-+}
-+
-+static int usbf_handle_ep0_setup(struct usbf_ep *ep0)
-+{
-+	union {
-+		struct usb_ctrlrequest ctrlreq;
-+		u32 raw[2];
-+	} crq;
-+	struct usbf_udc *udc = ep0->udc;
-+	int ret;
-+
-+	/* Read setup data (ie the USB control request) */
-+	crq.raw[0] = usbf_reg_readl(udc, USBF_REG_SETUP_DATA0);
-+	crq.raw[1] = usbf_reg_readl(udc, USBF_REG_SETUP_DATA1);
-+
-+	dev_dbg(ep0->udc->dev,
-+		"ep0 req%02x.%02x, wValue 0x%04x, wIndex 0x%04x, wLength 0x%04x\n",
-+		crq.ctrlreq.bRequestType, crq.ctrlreq.bRequest,
-+		crq.ctrlreq.wValue, crq.ctrlreq.wIndex, crq.ctrlreq.wLength);
-+
-+	/* Set current EP0 state according to the received request */
-+	if (crq.ctrlreq.wLength) {
-+		if (crq.ctrlreq.bRequestType & USB_DIR_IN) {
-+			udc->ep0state = EP0_IN_DATA_PHASE;
-+			usbf_ep_reg_clrset(ep0, USBF_REG_EP0_CONTROL,
-+				USBF_EP0_INAK,
-+				USBF_EP0_INAK_EN);
-+			ep0->is_in = 1;
-+		} else {
-+			udc->ep0state = EP0_OUT_DATA_PHASE;
-+			usbf_ep_reg_bitclr(ep0, USBF_REG_EP0_CONTROL,
-+				USBF_EP0_ONAK);
-+			ep0->is_in = 0;
-+		}
-+	} else {
-+		udc->ep0state = EP0_IN_STATUS_START_PHASE;
-+		ep0->is_in = 1;
-+	}
-+
-+	/* We starts a new control transfer -> Clear the delayed status flag */
-+	ep0->delayed_status = 0;
-+
-+	if ((crq.ctrlreq.bRequestType & USB_TYPE_MASK) != USB_TYPE_STANDARD) {
-+		/* This is not a USB standard request -> delegate */
-+		goto delegate;
-+	}
-+
-+	switch (crq.ctrlreq.bRequest) {
-+	case USB_REQ_GET_STATUS:
-+		ret = usbf_req_get_status(udc, &crq.ctrlreq);
-+		break;
-+
-+	case USB_REQ_CLEAR_FEATURE:
-+		ret = usbf_req_clear_set_feature(udc, &crq.ctrlreq, false);
-+		break;
-+
-+	case USB_REQ_SET_FEATURE:
-+		ret = usbf_req_clear_set_feature(udc, &crq.ctrlreq, true);
-+		break;
-+
-+	case USB_REQ_SET_ADDRESS:
-+		ret = usbf_req_set_address(udc, &crq.ctrlreq);
-+		break;
-+
-+	case USB_REQ_SET_CONFIGURATION:
-+		ret = usbf_req_set_configuration(udc, &crq.ctrlreq);
-+		break;
-+
-+	default:
-+		goto delegate;
-+	}
-+
-+	return ret;
-+
-+delegate:
-+	return usbf_req_delegate(udc, &crq.ctrlreq);
-+}
-+
-+static int usbf_handle_ep0_data_status(struct usbf_ep *ep0,
-+				  const char *ep0state_name,
-+				  enum usbf_ep0state next_ep0state)
-+{
-+	struct usbf_udc *udc = ep0->udc;
-+	int ret;
-+
-+	ret = usbf_ep_process_queue(ep0);
-+	switch (ret) {
-+	case -ENOENT:
-+		dev_err(udc->dev,
-+			"no request available for ep0 %s phase\n",
-+			ep0state_name);
-+		break;
-+	case -EINPROGRESS:
-+		/* More data needs to be processed */
-+		ret = 0;
-+		break;
-+	case 0:
-+		/* All requests in the queue are processed */
-+		udc->ep0state = next_ep0state;
-+		break;
-+	default:
-+		dev_err(udc->dev,
-+			"process queue failed for ep0 %s phase (%d)\n",
-+			ep0state_name, ret);
-+		break;
-+	}
-+	return ret;
-+}
-+
-+static int usbf_handle_ep0_out_status_start(struct usbf_ep *ep0)
-+{
-+	struct usbf_udc *udc = ep0->udc;
-+	struct usbf_req *req;
-+
-+	usbf_ep_reg_clrset(ep0, USBF_REG_EP0_CONTROL,
-+				USBF_EP0_ONAK,
-+				USBF_EP0_PIDCLR);
-+	ep0->is_in = 0;
-+
-+	req = list_first_entry_or_null(&ep0->queue, struct usbf_req, queue);
-+	if (!req) {
-+		usbf_ep0_fill_req(ep0, &udc->setup_reply, NULL, 0, NULL);
-+		usbf_ep0_queue(ep0, &udc->setup_reply, GFP_ATOMIC);
-+	} else {
-+		if (req->req.length) {
-+			dev_err(udc->dev,
-+				"queued request length %u for ep0 out status phase\n",
-+				req->req.length);
-+		}
-+	}
-+	udc->ep0state = EP0_OUT_STATUS_PHASE;
-+	return 0;
-+}
-+
-+static int usbf_handle_ep0_in_status_start(struct usbf_ep *ep0)
-+{
-+	struct usbf_udc *udc = ep0->udc;
-+	struct usbf_req *req;
-+	int ret;
-+
-+	usbf_ep_reg_clrset(ep0, USBF_REG_EP0_CONTROL,
-+				USBF_EP0_INAK,
-+				USBF_EP0_INAK_EN | USBF_EP0_PIDCLR);
-+	ep0->is_in = 1;
-+
-+	/* Queue request for status if needed */
-+	req = list_first_entry_or_null(&ep0->queue, struct usbf_req, queue);
-+	if (!req) {
-+		if (ep0->delayed_status) {
-+			dev_dbg(ep0->udc->dev,
-+				"EP0_IN_STATUS_START_PHASE ep0->delayed_status set\n");
-+			udc->ep0state = EP0_IN_STATUS_PHASE;
-+			return 0;
-+		}
-+
-+		usbf_ep0_fill_req(ep0, &udc->setup_reply, NULL,
-+			  0, NULL);
-+		usbf_ep0_queue(ep0, &udc->setup_reply,
-+			       GFP_ATOMIC);
-+
-+		req = list_first_entry_or_null(&ep0->queue, struct usbf_req, queue);
-+	} else {
-+		if (req->req.length) {
-+			dev_err(udc->dev,
-+				"queued request length %u for ep0 in status phase\n",
-+				req->req.length);
-+		}
-+	}
-+
-+	ret = usbf_ep0_pio_in(ep0, req);
-+	if (ret != -EINPROGRESS) {
-+		usbf_ep_req_done(ep0, req, ret);
-+		udc->ep0state = EP0_IN_STATUS_END_PHASE;
-+		return 0;
-+	}
-+
-+	udc->ep0state = EP0_IN_STATUS_PHASE;
-+	return 0;
-+}
-+
-+static void usbf_ep0_interrupt(struct usbf_ep *ep0)
-+{
-+	struct usbf_udc *udc = ep0->udc;
-+	u32 sts, prev_sts;
-+	int prev_ep0state;
-+	int ret;
-+
-+	ep0->status = usbf_ep_reg_readl(ep0, USBF_REG_EP0_STATUS);
-+	usbf_ep_reg_writel(ep0, USBF_REG_EP0_STATUS, ~ep0->status);
-+
-+	dev_dbg(ep0->udc->dev, "ep0 status=0x%08x, enable=%08x\n, ctrl=0x%08x\n",
-+		ep0->status,
-+		usbf_ep_reg_readl(ep0, USBF_REG_EP0_INT_ENA),
-+		usbf_ep_reg_readl(ep0, USBF_REG_EP0_CONTROL));
-+
-+	sts = ep0->status & (USBF_EP0_SETUP_INT | USBF_EP0_IN_INT | USBF_EP0_OUT_INT |
-+			     USBF_EP0_OUT_NULL_INT | USBF_EP0_STG_START_INT |
-+			     USBF_EP0_STG_END_INT);
-+
-+	ret = 0;
-+	do {
-+		dev_dbg(ep0->udc->dev, "udc->ep0state=%d\n", udc->ep0state);
-+
-+		prev_sts = sts;
-+		prev_ep0state = udc->ep0state;
-+		switch (udc->ep0state) {
-+		case EP0_IDLE:
-+			if (!(sts & USBF_EP0_SETUP_INT))
-+				break;
-+
-+			sts &= ~USBF_EP0_SETUP_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle setup\n");
-+			ret = usbf_handle_ep0_setup(ep0);
-+			break;
-+
-+		case EP0_IN_DATA_PHASE:
-+			if (!(sts & USBF_EP0_IN_INT))
-+				break;
-+
-+			sts &= ~USBF_EP0_IN_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle in data phase\n");
-+			ret = usbf_handle_ep0_data_status(ep0,
-+				"in data", EP0_OUT_STATUS_START_PHASE);
-+			break;
-+
-+		case EP0_OUT_STATUS_START_PHASE:
-+			if (!(sts & USBF_EP0_STG_START_INT))
-+				break;
-+
-+			sts &= ~USBF_EP0_STG_START_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle out status start phase\n");
-+			ret = usbf_handle_ep0_out_status_start(ep0);
-+			break;
-+
-+		case EP0_OUT_STATUS_PHASE:
-+			if (!(sts & (USBF_EP0_OUT_INT | USBF_EP0_OUT_NULL_INT)))
-+				break;
-+
-+			sts &= ~(USBF_EP0_OUT_INT | USBF_EP0_OUT_NULL_INT);
-+			dev_dbg(ep0->udc->dev, "ep0 handle out status phase\n");
-+			ret = usbf_handle_ep0_data_status(ep0,
-+				"out status",
-+				EP0_OUT_STATUS_END_PHASE);
-+			break;
-+
-+		case EP0_OUT_STATUS_END_PHASE:
-+			if (!(sts & (USBF_EP0_STG_END_INT | USBF_EP0_SETUP_INT)))
-+				break;
-+
-+			sts &= ~USBF_EP0_STG_END_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle out status end phase\n");
-+			udc->ep0state = EP0_IDLE;
-+			break;
-+
-+		case EP0_OUT_DATA_PHASE:
-+			if (!(sts & (USBF_EP0_OUT_INT | USBF_EP0_OUT_NULL_INT)))
-+				break;
-+
-+			sts &= ~(USBF_EP0_OUT_INT | USBF_EP0_OUT_NULL_INT);
-+			dev_dbg(ep0->udc->dev, "ep0 handle out data phase\n");
-+			ret = usbf_handle_ep0_data_status(ep0,
-+				"out data", EP0_IN_STATUS_START_PHASE);
-+			break;
-+
-+		case EP0_IN_STATUS_START_PHASE:
-+			if (!(sts & USBF_EP0_STG_START_INT))
-+				break;
-+
-+			sts &= ~USBF_EP0_STG_START_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle in status start phase\n");
-+			ret = usbf_handle_ep0_in_status_start(ep0);
-+			break;
-+
-+		case EP0_IN_STATUS_PHASE:
-+			if (!(sts & USBF_EP0_IN_INT))
-+				break;
-+
-+			sts &= ~USBF_EP0_IN_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle in status phase\n");
-+			ret = usbf_handle_ep0_data_status(ep0,
-+				"in status", EP0_IN_STATUS_END_PHASE);
-+			break;
-+
-+		case EP0_IN_STATUS_END_PHASE:
-+			if (!(sts & (USBF_EP0_STG_END_INT | USBF_EP0_SETUP_INT)))
-+				break;
-+
-+			sts &= ~USBF_EP0_STG_END_INT;
-+			dev_dbg(ep0->udc->dev, "ep0 handle in status end\n");
-+			udc->ep0state = EP0_IDLE;
-+			break;
-+
-+		default:
-+			udc->ep0state = EP0_IDLE;
-+			break;
-+		}
-+
-+		if (ret) {
-+			dev_dbg(ep0->udc->dev, "ep0 failed (%d)\n", ret);
-+			/* Failure -> stall.
-+			 * This stall state will be automatically cleared when
-+			 * the IP receives the next SETUP packet
-+			 */
-+			usbf_ep_stall(ep0, true);
-+
-+			/* Remove anything that was pending */
-+			usbf_ep_nuke(ep0, -EPROTO);
-+
-+			udc->ep0state = EP0_IDLE;
-+			break;
-+		}
-+
-+	} while ((prev_ep0state != udc->ep0state) || (prev_sts != sts));
-+
-+	dev_dbg(ep0->udc->dev, "ep0 done udc->ep0state=%d, status=0x%08x. next=0x%08x\n",
-+		udc->ep0state, sts,
-+		usbf_ep_reg_readl(ep0, USBF_REG_EP0_STATUS));
-+}
-+
-+static void usbf_epn_process_queue(struct usbf_ep *epn)
-+{
-+	int ret;
-+
-+	ret = usbf_ep_process_queue(epn);
-+	switch (ret) {
-+	case -ENOENT:
-+		dev_warn(epn->udc->dev, "ep%u %s, no request available\n",
-+			epn->id, epn->is_in ? "in" : "out");
-+		break;
-+	case -EINPROGRESS:
-+		/* More data needs to be processed */
-+		ret = 0;
-+		break;
-+	case 0:
-+		/* All requests in the queue are processed */
-+		break;
-+	default:
-+		dev_err(epn->udc->dev, "ep%u %s, process queue failed (%d)\n",
-+			epn->id, epn->is_in ? "in" : "out", ret);
-+		break;
-+	}
-+
-+	if (ret) {
-+		dev_dbg(epn->udc->dev, "ep%u %s failed (%d)\n", epn->id,
-+			epn->is_in ? "in" : "out", ret);
-+		usbf_ep_stall(epn, true);
-+		usbf_ep_nuke(epn, ret);
-+	}
-+}
-+
-+static void usbf_epn_interrupt(struct usbf_ep *epn)
-+{
-+	u32 sts;
-+	u32 ena;
-+
-+	epn->status = usbf_ep_reg_readl(epn, USBF_REG_EPN_STATUS);
-+	ena = usbf_ep_reg_readl(epn, USBF_REG_EPN_INT_ENA);
-+	usbf_ep_reg_writel(epn, USBF_REG_EPN_STATUS, ~(epn->status & ena));
-+
-+	dev_dbg(epn->udc->dev, "ep%u %s status=0x%08x, enable=%08x\n, ctrl=0x%08x\n",
-+		epn->id, epn->is_in ? "in" : "out", epn->status, ena,
-+		usbf_ep_reg_readl(epn, USBF_REG_EPN_CONTROL));
-+
-+	if (epn->disabled) {
-+		dev_warn(epn->udc->dev, "ep%u %s, interrupt while disabled\n",
-+			epn->id, epn->is_in ? "in" : "out");
-+		return;
-+	}
-+
-+	sts = epn->status & ena;
-+
-+	if (sts & (USBF_EPN_IN_END_INT | USBF_EPN_IN_INT)) {
-+		sts &= ~(USBF_EPN_IN_END_INT | USBF_EPN_IN_INT);
-+		dev_dbg(epn->udc->dev, "ep%u %s process queue (in interrupts)\n",
-+			epn->id, epn->is_in ? "in" : "out");
-+		usbf_epn_process_queue(epn);
-+	}
-+
-+	if (sts & (USBF_EPN_OUT_END_INT | USBF_EPN_OUT_INT | USBF_EPN_OUT_NULL_INT)) {
-+		sts &= ~(USBF_EPN_OUT_END_INT | USBF_EPN_OUT_INT | USBF_EPN_OUT_NULL_INT);
-+		dev_dbg(epn->udc->dev, "ep%u %s process queue (out interrupts)\n",
-+			epn->id, epn->is_in ? "in" : "out");
-+		usbf_epn_process_queue(epn);
-+	}
-+
-+	dev_dbg(epn->udc->dev, "ep%u %s done status=0x%08x. next=0x%08x\n",
-+		epn->id, epn->is_in ? "in" : "out",
-+		sts, usbf_ep_reg_readl(epn, USBF_REG_EPN_STATUS));
-+}
-+
-+static void usbf_ep_reset(struct usbf_ep *ep)
-+{
-+	ep->status = 0;
-+	/* Remove anything that was pending */
-+	usbf_ep_nuke(ep, -ESHUTDOWN);
-+}
-+
-+static void usbf_reset(struct usbf_udc *udc)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(udc->ep); i++) {
-+		if (udc->ep[i].disabled)
-+			continue;
-+
-+		usbf_ep_reset(&udc->ep[i]);
-+	}
-+
-+	if (usbf_reg_readl(udc, USBF_REG_USB_STATUS) & USBF_USB_SPEED_MODE)
-+		udc->gadget.speed = USB_SPEED_HIGH;
-+	else
-+		udc->gadget.speed = USB_SPEED_FULL;
-+
-+	/* Enable endpoint zero */
-+	usbf_ep0_enable(&udc->ep[0]);
-+
-+	if (udc->driver) {
-+		/* Signal the reset */
-+		spin_unlock(&udc->lock);
-+		usb_gadget_udc_reset(&udc->gadget, udc->driver);
-+		spin_lock(&udc->lock);
-+	}
-+}
-+
-+static void usbf_epc_irq(struct usbf_udc *udc)
-+{
-+	unsigned long flags;
-+	struct usbf_ep *ep;
-+	u32 int_sts;
-+	u32 int_en;
-+	int i;
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+
-+	int_en = usbf_reg_readl(udc, USBF_REG_USB_INT_ENA);
-+	int_sts = usbf_reg_readl(udc, USBF_REG_USB_INT_STA) & int_en;
-+	usbf_reg_writel(udc, USBF_REG_USB_INT_STA, ~int_sts);
-+
-+	if (int_sts & USBF_USB_USB_RST_INT) {
-+		dev_dbg(udc->dev, "handle bus reset\n");
-+		usbf_reset(udc);
-+	}
-+
-+	if (int_sts & USBF_USB_SPEED_MODE_INT) {
-+		if (usbf_reg_readl(udc, USBF_REG_USB_STATUS) & USBF_USB_SPEED_MODE)
-+			udc->gadget.speed = USB_SPEED_HIGH;
-+		else
-+			udc->gadget.speed = USB_SPEED_FULL;
-+		dev_dbg(udc->dev, "handle speed change (%s)\n",
-+			udc->gadget.speed == USB_SPEED_HIGH ? "High" : "Full");
-+	}
-+
-+	if (int_sts & USBF_USB_EPN_INT(0))
-+		usbf_ep0_interrupt(&udc->ep[0]);
-+
-+	for (i = 1; i < ARRAY_SIZE(udc->ep); i++) {
-+		ep = &udc->ep[i];
-+
-+		if (int_sts & USBF_USB_EPN_INT(i))
-+			usbf_epn_interrupt(ep);
-+	}
-+
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+}
-+
-+static void usbf_ahb_epc_irq(struct usbf_udc *udc)
-+{
-+	unsigned long flags;
-+	struct usbf_ep *epn;
-+	u32 sysbint, sysben;
-+	void (*ep_action)(struct usbf_ep *epn);
-+	int i;
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+
-+	/* Read and ack interrupts
-+	 *
-+	 * U-Boot calls this handler in a polling manner. Thus, the contents of
-+	 * AHBBINTEN do not prevent the handler from being called since we're
-+	 * continuously calling it in polling mode. Therefore, we mask AHBBINT
-+	 * with the contents of AHBBINTEN to prevent bridge events from being
-+	 * serviced when we don't want them to.
-+	 */
-+	sysbint = usbf_reg_readl(udc, USBF_REG_AHBBINT);
-+	sysben = usbf_reg_readl(udc, USBF_REG_AHBBINTEN);
-+	sysbint &= sysben;
-+	usbf_reg_writel(udc, USBF_REG_AHBBINT, sysbint);
-+
-+	if ((sysbint & USBF_SYS_VBUS_INT) == USBF_SYS_VBUS_INT) {
-+		if (usbf_reg_readl(udc, USBF_REG_EPCTR) & USBF_SYS_VBUS_LEVEL) {
-+			dev_dbg(udc->dev, "handle vbus (1)\n");
-+			spin_unlock(&udc->lock);
-+			usb_gadget_vbus_connect(&udc->gadget);
-+			spin_lock(&udc->lock);
-+		} else {
-+			dev_dbg(udc->dev, "handle vbus (0)\n");
-+			spin_unlock(&udc->lock);
-+			usb_gadget_vbus_disconnect(&udc->gadget);
-+			spin_lock(&udc->lock);
-+		}
-+	}
-+
-+	for (i = 1; i < ARRAY_SIZE(udc->ep); i++) {
-+		if (sysbint & USBF_SYS_DMA_ENDINT_EPN(i)) {
-+			epn = &udc->ep[i];
-+			dev_dbg(epn->udc->dev,
-+				"ep%u handle DMA complete. action=%ps\n",
-+				epn->id, epn->bridge_on_dma_end);
-+			ep_action = epn->bridge_on_dma_end;
-+			if (ep_action) {
-+				epn->bridge_on_dma_end = NULL;
-+				ep_action(epn);
-+			}
-+		}
-+	}
-+
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+}
-+
-+static int usbf_udc_start(struct usb_gadget *gadget,
-+			  struct usb_gadget_driver *driver)
-+{
-+	struct usbf_udc *udc = container_of(gadget, struct usbf_udc, gadget);
-+	unsigned long flags;
-+
-+	dev_info(udc->dev, "start (driver '%s')\n", driver->function);
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+
-+	/* hook up the driver */
-+	udc->driver = driver;
-+
-+	/* Enable VBUS interrupt */
-+	usbf_reg_writel(udc, USBF_REG_AHBBINTEN, USBF_SYS_VBUS_INTEN);
-+
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+
-+	return 0;
-+}
-+
-+static int usbf_udc_stop(struct usb_gadget *gadget)
-+{
-+	struct usbf_udc *udc = container_of(gadget, struct usbf_udc, gadget);
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+
-+	/* Disable VBUS interrupt */
-+	usbf_reg_writel(udc, USBF_REG_AHBBINTEN, 0);
-+
-+	udc->driver = NULL;
-+
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+
-+	dev_info(udc->dev, "stopped\n");
-+
-+	return 0;
-+}
-+
-+static int usbf_get_frame(struct usb_gadget *gadget)
-+{
-+	struct usbf_udc *udc = container_of(gadget, struct usbf_udc, gadget);
-+
-+	return USBF_USB_GET_FRAME(usbf_reg_readl(udc, USBF_REG_USB_ADDRESS));
-+}
-+
-+static void usbf_attach(struct usbf_udc *udc)
-+{
-+	/* Enable USB signal to Function PHY
-+	 * D+ signal Pull-up
-+	 * Disable endpoint 0, it will be automatically enable when a USB reset
-+	 * is received.
-+	 * Disable the other endpoints
-+	 */
-+	usbf_reg_clrset(udc, USBF_REG_USB_CONTROL,
-+		USBF_USB_CONNECTB | USBF_USB_DEFAULT | USBF_USB_CONF,
-+		USBF_USB_PUE2);
-+
-+	/* Enable reset and mode change interrupts */
-+	usbf_reg_bitset(udc, USBF_REG_USB_INT_ENA,
-+		USBF_USB_USB_RST_EN | USBF_USB_SPEED_MODE_EN);
-+}
-+
-+static void usbf_detach(struct usbf_udc *udc)
-+{
-+	int i;
-+
-+	/* Disable interrupts */
-+	usbf_reg_writel(udc, USBF_REG_USB_INT_ENA, 0);
-+
-+	for (i = 0; i < ARRAY_SIZE(udc->ep); i++) {
-+		if (udc->ep[i].disabled)
-+			continue;
-+
-+		usbf_ep_reset(&udc->ep[i]);
-+	}
-+
-+	/* Disable USB signal to Function PHY
-+	 * Do not Pull-up D+ signal
-+	 * Disable endpoint 0
-+	 * Disable the other endpoints
-+	 */
-+	usbf_reg_clrset(udc, USBF_REG_USB_CONTROL,
-+		USBF_USB_PUE2 | USBF_USB_DEFAULT | USBF_USB_CONF,
-+		USBF_USB_CONNECTB);
-+}
-+
-+static int usbf_pullup(struct usb_gadget *gadget, int is_on)
-+{
-+	struct usbf_udc *udc = container_of(gadget, struct usbf_udc, gadget);
-+	unsigned long flags;
-+
-+	dev_dbg(udc->dev, "pullup %d\n", is_on);
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+	if (is_on)
-+		usbf_attach(udc);
-+	else
-+		usbf_detach(udc);
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+
-+	return 0;
-+}
-+
-+static int usbf_vbus_session(struct usb_gadget *gadget, int is_active)
-+{
-+	struct usbf_udc *udc = container_of(gadget, struct usbf_udc, gadget);
-+	unsigned long flags;
-+
-+	if (is_active)
-+		g_dnl_clear_detach();
-+	else
-+		g_dnl_trigger_detach();
-+
-+	spin_lock_irqsave(&udc->lock, flags);
-+	usb_gadget_set_state(&udc->gadget,
-+			     is_active ? USB_STATE_POWERED : USB_STATE_NOTATTACHED);
-+	spin_unlock_irqrestore(&udc->lock, flags);
-+
-+	return 0;
-+}
-+
-+static struct usb_gadget_ops usbf_gadget_ops = {
-+	.get_frame = usbf_get_frame,
-+	.pullup = usbf_pullup,
-+	.udc_start = usbf_udc_start,
-+	.udc_stop = usbf_udc_stop,
-+	.vbus_session = usbf_vbus_session,
-+};
-+
-+static int usbf_epn_check(struct usbf_ep *epn)
-+{
-+	int ret = 0;
-+	u32 ctrl;
-+
-+	ctrl = usbf_ep_reg_readl(epn, USBF_REG_EPN_CONTROL);
-+
-+	if ((ctrl & USBF_EPN_MODE_MASK) != USBF_EPN_MODE_BULK) {
-+		dev_err(epn->udc->dev, "ep%u unknown type\n", epn->id);
-+		ret = -EINVAL;
-+		goto out;
-+	}
-+
-+	if (!(ctrl & USBF_EPN_BUF_TYPE_DOUBLE)) {
-+		dev_err(epn->udc->dev,
-+			"ep%u buffer mismatch, single expected\n",
-+			epn->id);
-+		ret = -EINVAL;
-+	}
-+
-+out:
-+	dev_dbg(epn->udc->dev, "ep%u (%s) buffer %u, checked %s\n",
-+		 epn->id, epn->ep.name,
-+		 epn->ep.maxpacket_limit, ret ? "failed" : "ok");
-+
-+	return ret;
-+}
-+
-+static int usbf_probe(struct udevice *dev)
-+{
-+	struct usbf_udc *udc;
-+	struct usbf_ep *ep;
-+	unsigned int i;
-+	int ret;
-+
-+	udc = dev_get_priv(dev);
-+	udc->dev = dev;
-+	spin_lock_init(&udc->lock);
-+
-+	udc->regs = dev_read_addr_ptr(dev);
-+	if (!udc->regs)
-+		return -EINVAL;
-+
-+	/* Resetting the PLL is handled via the clock driver as it has common
-+	 * registers with USB Host
-+	 */
-+	usbf_reg_bitclr(udc, USBF_REG_EPCTR, USBF_SYS_EPC_RST);
-+
-+	/* modify in register gadget process */
-+	udc->gadget.speed = USB_SPEED_FULL;
-+	udc->gadget.max_speed = USB_SPEED_HIGH;
-+	udc->gadget.is_dualspeed = 1;
-+	udc->gadget.ops = &usbf_gadget_ops;
-+
-+	udc->gadget.name = dev->driver->name;
-+	udc->gadget.ep0 = &udc->ep[0].ep;
-+
-+	INIT_LIST_HEAD(&udc->gadget.ep_list);
-+	/* we have a canned request structure to allow sending packets as reply
-+	 * to get_status requests
-+	 */
-+	INIT_LIST_HEAD(&udc->setup_reply.queue);
-+
-+	for (i = 0; i < ARRAY_SIZE(udc->ep); i++) {
-+		ep = &udc->ep[i];
-+
-+		ep->disabled = 1;
-+
-+		if (!(usbf_reg_readl(udc, USBF_REG_USBSSCONF) &
-+		      USBF_SYS_EP_AVAILABLE(i))) {
-+			continue;
-+		}
-+
-+		INIT_LIST_HEAD(&ep->queue);
-+
-+		ep->id = i;
-+		ep->udc = udc;
-+		ep->ep.ops = &usbf_ep_ops;
-+		ep->ep.name = usbf_ep_info[i].name;
-+		usb_ep_set_maxpacket_limit(&ep->ep,
-+					   usbf_ep_info[i].maxpacket_limit);
-+
-+		if (ep->id == 0) {
-+			ep->regs = ep->udc->regs + USBF_BASE_EP0;
-+		} else {
-+			ep->regs = ep->udc->regs + USBF_BASE_EPN(ep->id - 1);
-+			ret = usbf_epn_check(ep);
-+			if (ret)
-+				return ret;
-+			if (!(usbf_reg_readl(udc, USBF_REG_USBSSCONF) &
-+			      USBF_SYS_DMA_AVAILABLE(i))) {
-+				dev_err(udc->dev, "ep%d has no DMA support!\n", ep->id);
-+				return -EINVAL;
-+			}
-+			ep->dma_regs = ep->udc->regs +
-+				       USBF_BASE_DMA_EPN(ep->id - 1);
-+			list_add_tail(&ep->ep.ep_list, &udc->gadget.ep_list);
-+		}
-+	}
-+
-+	usbf_reg_bitset(udc, USBF_REG_AHBMCTR, USBF_SYS_WBURST_TYPE);
-+
-+	usbf_reg_bitset(udc, USBF_REG_USB_CONTROL,
-+		USBF_USB_INT_SEL | USBF_USB_SOF_RCV | USBF_USB_SOF_CLK_MODE);
-+
-+	ret = usb_add_gadget_udc((struct device *)dev, &udc->gadget);
-+	if (ret)
-+		return ret;
-+
-+	return 0;
-+}
-+
-+static int usbf_remove(struct udevice *dev)
-+{
-+	struct usbf_udc *udc = dev_get_priv(dev);
-+
-+	usbf_detach(udc);
-+	usb_del_gadget_udc(&udc->gadget);
-+
-+	return 0;
-+}
-+
-+static int usbf_gadget_handle_interrupts(struct udevice *dev)
-+{
-+	struct usbf_udc *udc = dev_get_priv(dev);
-+
-+	usbf_epc_irq(udc);
-+	usbf_ahb_epc_irq(udc);
-+
-+	return 0;
-+}
-+
-+static const struct usb_gadget_generic_ops usbf_gadget_generic_ops = {
-+	.handle_interrupts = usbf_gadget_handle_interrupts,
-+};
-+
-+static const struct udevice_id usbf_match[] = {
-+	{ .compatible = "renesas,rzn1-usbf" },
-+	{} /* sentinel */
-+};
-+
-+U_BOOT_DRIVER(usbf_renesas_udc) = {
-+	.name = "usbf_renesas",
-+	.id = UCLASS_USB_GADGET_GENERIC,
-+	.of_match = usbf_match,
-+	.ops = &usbf_gadget_generic_ops,
-+	.probe = usbf_probe,
-+	.remove = usbf_remove,
-+	.priv_auto = sizeof(struct usbf_udc),
-+};
-
--- 
-2.56.1
+> +
+> +	hba->mcq_enabled = mcq_capable && mcq_enabled_dt;
+> +
+> +	dev_warn(hba->dev, "ufs: MCQ %ssupported%s, using %s\n",
+> +		 mcq_capable ? "" : "not ",
+> +		 mcq_capable && !mcq_enabled_dt ?
+> +			" but not enabled via devicetree" : "",
+> +		 hba->mcq_enabled ? "MCQ" : "SDB");
+> +
+>   	/* Get UFS version supported by the controller */
+>   	hba->version = ufshcd_get_ufs_version(hba);
+>   	if (hba->version != UFSHCI_VERSION_10 &&
+> 
 
