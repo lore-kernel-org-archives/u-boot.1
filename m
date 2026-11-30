@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A54606A330
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 13:39:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B71A606A33E
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 13:39:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HnEpPpAT;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dqdTijdP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZEzmFNaw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 70AB560721;
-	Mon, 30 Nov 2026 13:39:32 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6D38C60730;
+	Mon, 30 Nov 2026 13:39:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XPX-VG__gux3; Mon, 30 Nov 2026 13:39:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B32F60754
+ id 4-NHH8sTBzHn; Mon, 30 Nov 2026 13:39:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0D2166076A
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796045971;
-	b=QvBTvl0gcqEivuzRJqODLcm9CScWgBCFtnooBPzQ6oJqp/Cj1kNxmgFLcGDHyt15G98P
-	 Iz0Vv6WFJttW+qr7MgnnjvxHt902XuPIb4h8Lh0S0EgHKGF1cS0A8gvVHfcGf7WxI4g8O
-	 dZvsuN/xIJ/11UEQIMZkuJ8ttkQvyRrjOT8OnRvMm/rny5RN4u698inQHxcSlTIGKOOB3
-	 nGhNFD7Iw/HXHnMhr6IpeCcU6Os9JkhGjg2Y7Cbqe2/fYuBKPYTPNEBT3v2X8m9ntrZR5
-	 +XOW4yJUXw+XP5iQqaza9sCCNlpazvruQdxQn39/M3PyBzx44d59ArddoZYMO6oE+CQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796045974;
+	b=Wu9p0YKzhV6N4+zdHxn9QaWQjENDc/vJ24v7yvrWRARWaqOcDkZ3t57aUH4bTuN6K8F4
+	 icu1fAWhRm3ZMoqJUJB2Lz4UwUXViyWiT8vl4rsqisWDa4buQTY57i/IWQ83Y92sATUTb
+	 1wwU2wFVoqqunDSPJFOlbw6oJp+c/UrsV5dORFWLd2l9a5WRJDWcHVhVFo57sZP8z4bq2
+	 gY9LB2aY4kcZKgX9a3GDxcIJ+w9+Cbgl2KBEVcp6L2cLyWZ0LxuIrv4DcB0RFNrhEZ/z3
+	 KVBrgoCC3L3pIkoZZePHe9sUSiV3cw2KkNYNCRnOS8FG6DFDlq5FeGdko0i/P0SxmaA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796045971;
+	c=relaxed/relaxed; t=1796045974;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
@@ -33,121 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Virus-Status:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
-	b=c4wwibxy13KwvOmqgbaHAHYTeYmsyLY07mmVnqhtgjSj0DTCc58ihxrJCTGXZeTJwsAF
-	 AUmbzuk8cyI590LqFZimlttG4fu7vMxJVAih0iEnn/d1QBTTnKtvCwLRr0PQ5+wUin1uB
-	 2mBNBlXuNe834YfDiMhYoob06yu7InY2NBiu3nV5Cgglbhy3qPBFvN7izDJrScAbRqUHs
-	 KnBFNY/IqDrRQEnkQXIYFXY7isDnJddpczl4p/aJ1EcXHsenOGMvpEwdL7PA273m32oLl
-	 cBWBCz8HYmjsmEMP2P92o5x8DRGO+bo13XEXkOkRGdw6TSBVg8NyztZYi5CvkeU1ADQ==
+	bh=1QKGPAVftgPBYHkdTOV5HX4t0aSxwK4/9JNOUK1cvOo=;
+	b=AaYen6M7YaRFAn+TqE9RcFa8/f+q9j6AH1KFI0ZFT3YpcrFdtrKfpJXamRlYHnQ0EE3k
+	 39ZtKlpuOZw3NFgUeRZy2XUagG35PtTqr2fQTLJBmJCA/VSFSZMojaxRvWCEEcItphn8x
+	 DyWfgZznqUl4jndFDq8QgvPtLMYXzaDvM6ZvMXL8gu4frn6I6/3Ox6ULQwDIC9xFczmTh
+	 QPrElkzHfnfZ4MkL0j5tlFxnVWYPigiVmwou9zbPwljWh1lIA2gkYbCMDhqpZnbpFvHJZ
+	 vQleUDulyHGRCu1349Q3JfU+VQR4mYD1P0+ArYb765L/shILzBq/pgo2C9iwjG424eg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=fail smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796045971;
-	bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
+	d=lists.u-boot-project.org; s=default; t=1796045974;
+	bh=1QKGPAVftgPBYHkdTOV5HX4t0aSxwK4/9JNOUK1cvOo=;
 	h=From:Date:Subject:To:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=HnEpPpAThHEiEcDAFn7DMg3ZkIDVpUt3XK9w1ojXvLFqPyZ5RtA2QpAQgIh431EI2
-	 tcs0lisAgQKtcQ0lf38O3jOpx5jf8oxCzfEG64eHm5ixxM3/y2W5KJxuZKMBgE5HJl
-	 zSKgXz4YoI7FX1y1kjLN4ktZzfm2TWE8NLWI+HDgvfwA9XTdpOGLl5IFwTuqM3tTKX
-	 jac2sq+OfeXmc17LVmVk7BV2keAvaNEu7YTDBJOB/tpzKbD29Jq1hOG6TYLfD0ehUR
-	 mEMQyS3uiqC6SUwvS6zyghp4hylQN1BUjge/jHkl+iC7RcWOD8g+E4sI/9i5twarzg
-	 ZpEVt/4NLl0lg==
+	b=dqdTijdP+5R+FHpGQJT8e6nSD98osCTcavHt8dyPzGRNC55U79SpK1qH7z3lAueu4
+	 rsp8DJNvZAxK1gMjjAWwC/hEF0bdudPTE2BZ2wQLCBiDZDwca8H0RNm2HmlIHGsQsJ
+	 TLaLJissB2fRWpRKFfUrKXFgcI3nFZ7pTE/ar0T65JL0FYQhnpD+67lvXrbDQcGRZe
+	 DZohZa6mEeYplkTAwVzswZA4DoG2/DhZZTZ9Tn6q1a4XXdWleYLyLKq+EZDt5p7Ydm
+	 cnYw5nowUf+J/3QnF6Y9uYHpcGVvhNFKMDOAFGMIIRDOI1DyTPKVAZTL/GptaJDkqD
+	 KwQkelCUyWaKA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2B32F60754;
-	Mon, 30 Nov 2026 13:39:31 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 07C39373
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:44:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0D2166076A;
+	Mon, 30 Nov 2026 13:39:34 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A337ED1
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:44:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id DADDA60603
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:43:59 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 953AD809F6
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:44:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GQGpxFdapK-a for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 11:43:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 55803605EF
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
-X-Comment: SPF check N/A for local connections -
- client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
- envelope-from=blake970612@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YP4XZMDaHq6g for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 11:44:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3FF3980965
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=85.214.62.61
+X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
+ helo=phobos.denx.de; envelope-from=blake970612@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org; spf=fail smtp.mailfrom=gmail.com
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU
-Received: from phobos.denx.de (phobos.denx.de
- [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 55803605EF
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:43:57 +0000 (UTC)
+ header.a=rsa-sha256 header.s=20260707 header.b=ZEzmFNaw
+Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3FF3980965
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:44:05 +0000 (UTC)
 Received: by phobos.denx.de (Postfix, from userid 109)
- id 39513847DF; Mon, 30 Nov 2026 12:43:56 +0100 (CET)
+ id 1E1D2847DF; Mon, 30 Nov 2026 12:44:04 +0100 (CET)
 Received: from mail-oo1-xc2e.google.com (mail-oo1-xc2e.google.com
  [IPv6:2607:f8b0:4864:20::c2e])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits))
  (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 095DE83FEE
- for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 12:43:49 +0100 (CET)
+ by phobos.denx.de (Postfix) with ESMTPS id D1CCF83FEE
+ for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 12:43:56 +0100 (CET)
 Authentication-Results: phobos.denx.de;
  dmarc=fail (p=none dis=none) header.from=gmail.com
 Authentication-Results: phobos.denx.de;
  spf=pass smtp.mailfrom=blake970612@gmail.com
 Received: by mail-oo1-xc2e.google.com with SMTP id
- 006d021491bc7-71b7b706946so2245047eaf.3
- for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 03:43:48 -0800 (PST)
+ 006d021491bc7-716d052dc23so4884729eaf.1
+ for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 03:43:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796039027; x=1796643827; darn=lists.denx.de;
+ d=gmail.com; s=20260707; t=1796039035; x=1796643835; darn=lists.denx.de;
  h=content-type:to:subject:message-id:date:from:mime-version:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
- b=hJRAWlgUoLFiRTIPi8ZMXLWojmbt0Ii7ttX6SwWkzJA1nkKOSu4d0siuomKynKolLz
- mz3heYK+w6piXJ72KHZTMOPcqYQKBtZHmJ9+3H3bqtVFeBJRs1AcUR/DbTkBVWGqjt1i
- nvZPOGc63LljOVUK+mLbc9xo6ljpR7UYSxlIyxNm+GOLEMD5HltuTYv5CtQbEG3cJlGz
- aKyXfr1KIMfk28bxNfWBbQuTdz6C3n71JrwPhNRETt+PN2DByEvHrzqJzKUET9mxZ9cy
- 8nhFWeXOokRjnoSKgtSJwzmzAVasWaHJNrbjkPFjoiYkqJWl1cLnKMz6xXdTD9hPYato
- H+mg==
+ bh=1QKGPAVftgPBYHkdTOV5HX4t0aSxwK4/9JNOUK1cvOo=;
+ b=ZEzmFNawQDTBtsy0Ofyb6TCXxpNJTge3Lh4ScoO+Jfd98MSJ9skf48WArclYMzCc+7
+ DB53Hw2oiZO0pJwyb3YXzB99d2WtIVzj05MAc5MCIEBE5DV242YADxwZ60jjR8Sz9WbB
+ XTAd6F9wqCH+iOxB/vxi7N0RHHPnMVtboGfxT+3RhLMTeTzlqgT+53zm5DJTSCVItcBI
+ 85cffdORKty4mEHMmgJmqgERAogyKWzpRCnG4zm2n0JRlGHUR2/P8jhza0OffgWj97BS
+ gMr0qmnnHzU93QDBbVo4CfTWbTM41apGUJJ6PhgbiLaDJr4MYGuZ+2euSwr6Uhq2mJ30
+ 4Akw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796039027; x=1796643827;
+ d=1e100.net; s=20260707; t=1796039035; x=1796643835;
  h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
- b=URp0tfhq4Tx509xpx5+enodlRKOkOkV9OXZL2EhMqDGWSTqawuFYqsU1DO+t5vSLLC
- ndsWWz6QbN8L2nDDajANXd5il2M+5Esj8K5zNPxPky/DEZNTQ2uKh+iouYYYYjzAjFX+
- k4Xx5PFca4Pq5R3GcNUYHc8H9JirX4I6OLBFeS1g19Ce8Lne6D0mrJy1D3uEktb89WqF
- FgQ1h2hymsnuIEIqABuBrHS5WoVjlgrgTsUQwG0Q2w1XM4Tv5UOk5YHP7G0xfDqxdXd6
- ugTN5KNSTJMH+CEd0Rld3W+ab/veZJeCo8xoW5xH8FSlICJ+PQoxdwFAUoDxaALbrnvR
- zMHg==
-X-Gm-Message-State: APuU4Z+h48Hay/Ebd7pcm3VD8H/T9mQot9RZvKPZhSYJhQKCP615FYPe
- yjIbYyq5fqOAxopxqmwvEITsfjl1yzx5AtQwcCcvUkS/SntPUYb/yd0uoLs6h6U0r6nMC+Agcj8
- s0RTu95IntAHc/0OsW63opLmdycm3StsQygD75rU=
-X-Gm-Gg: AZFdTZdNaTuSag/7xybMwcrWvONlSkkUzRiu8qb2LHDBl/lwLpM8SBsVrvlqzU1ft+g
- XauMKd5n3NV/3GnVahLMEJ/TWEfAdPopL/yBEVro9DEAY/8KW+2ck5D7IcIOYycjJeVrN0MbCFw
- k2jQa3AMt0prC11sLsBRmE3he6fql+rLKi6/dyUXQyLwPbSJlK5MBlF+QRjzROZ7GozIeY/XS+S
- xWs1Jz6FxHAI+3mf9ZBVaaRuvMw7ticKGUbBZPFdH+mnxEF8pIG0gdehncyn6+rwBnmkwt2eoPb
- ITV/V8b8RTv+bKIVvYgNGYtXtPfipYqkfaFQKRagEGeyEo3Akbm4Rssn8NW2bcn7Qj05KtIxt4Y
- frjZYkphfhovzDxIM0Ib0zHHwU24arsL0pUI=
-X-Received: by 2002:a05:6820:a743:20b0:71a:e96b:d510 with SMTP id
- 006d021491bc7-71b39437af8mr17404887eaf.23.1796039027377; Mon, 30 Nov 2026
- 03:43:47 -0800 (PST)
+ bh=1QKGPAVftgPBYHkdTOV5HX4t0aSxwK4/9JNOUK1cvOo=;
+ b=pBqT+/fRy3TOcZx7SIyOAQ1QGKuLVg66Q6dToAfnRG4mGYDFIzDFyJC5zHqStuhrRN
+ sxFj2KeCxEDYaSJnnXUcfoR9v4xeFZGlMYbsJXbp3xk75NlRG8t4c8GX7GteJttdZLv3
+ hqfIa4EUrLbUexAhGMEHLTykk/PrT1G1NcqU1Vlo7RlSLYwiC/veOQEuafMyup/aGHWR
+ okMuwGq5Fs0DCTPQVt9DraJqFa7Zga9krS/DcUUF6suYaCS1VVKIGZTIfKPxhyYPb2Jk
+ 306TWQZoOhe9qNWMOfco7q2lwkmgvt0GghR8pSuk9uO9rqREbbJwMHGVeNj6RyPhZwSm
+ /OIw==
+X-Gm-Message-State: APuU4Z/33Oo+0QSQC8xUVxmezf6QRSYukW8ibGytGgt+2LqiFkaGS9Q4
+ S1ffGE3pX4f2QqGzXACk7ZjL8H4R6647QnVtvjMZsX9PMNmJV/nS8SDlLWRfJHfinLT/FBENKS+
+ TCTvfWXIrwdQezw0FfDn1o5foLY6EI5I1c/a2fMs=
+X-Gm-Gg: AZFdTZcD5QhmKu+/911KwtBunJxAEqUCP6Q7F5W2VIcSHvkBKEx+RP1AuzFSjjA5/v+
+ QjI3ZV/ONj9ztRBqUKQd7yhb3qDW6lubpz1ELKVB0oLP16kjp540zKKXX3NpRxxssrhYaqCSbuS
+ 2aayJSrG5eKDZbix0+1qdoqik/6EGkdmQxgKsZwLor2en5/okoBqkPeNfrfIAXh0tN/aC/6LsC+
+ bapLzp47SN4d+1GJQzuoQDL//KFMaRCxMzjDHvCu1M4tvvsyxjlskH4lQAV3q0bh+xKZx8heDYW
+ 7YdSaKARQFs+KwNiBa5EiIOOitJ90bl+fo9+Ld94rrPbHJPFdmRrroRJo492bSVoX76BgHVdNZJ
+ fTYKyqL2R6pQiLTvE8+2GGN+96dk+TXlSUbQ=
+X-Received: by 2002:a05:6820:1501:b0:70c:f411:4099 with SMTP id
+ 006d021491bc7-71b3942ea4fmr26749507eaf.15.1796039035446; Mon, 30 Nov 2026
+ 03:43:55 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 30 Nov 2026 03:43:46 -0800
+ HTTPREST; Mon, 30 Nov 2026 03:43:54 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 From: Blake Jiang <blake970612@gmail.com>
-Date: Mon, 30 Nov 2026 03:43:46 -0800
-X-Gm-Features: Aa3M54pYgO6-T8DbADUjS_GVk_pCPhoR-VveduNSxcl7A7j8_baGkAfBailrdKs
-Message-ID: <CALA4Ncvc83hceqpdOknKXT5y1aTt2Uq5fjCbnCaQ7tVDOj-7+A@mail.gmail.com>
-Subject: Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options
- omits 4-byte option header advance and IAADDR length check
+Date: Mon, 30 Nov 2026 03:43:54 -0800
+X-Gm-Features: Aa3M54qk8rAUUXnJigsvBPjymi6LD-OGrmtsx9W7UeOyZ9gZy7mV5co_0RPSnDU
+Message-ID: <CALA4Nctrr7F_W-50jYnKW_Up9k7OcM086_y65V4sTXzgpdvZoQ@mail.gmail.com>
+Subject: Possible out-of-packet buffer reads: dns_handler,
+ dhcp_packet_process_options, 
+ and tftp_handler read past received UDP payload length
 To: u-boot@lists.denx.de
-Content-Type: multipart/alternative; boundary="0000000000003ac82706617cec0c"
+Content-Type: multipart/alternative; boundary="000000000000b5e96d06617cec35"
 X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
 X-Virus-Status: Clean
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:39:28 +0000
@@ -163,254 +159,147 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---0000000000003ac82706617cec0c
+--000000000000b5e96d06617cec35
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options omits
-4-byte option header advance and IAADDR length check Description
+Possible out-of-packet buffer reads: dns_handler,
+dhcp_packet_process_options, and tftp_handler read past received UDP
+payload length Description
 
-In net/dhcpv6.c (commit 40bafcab3bea0511eb3925da2f0fdc1df9758e3d, also in
-v2027.01-rc3), dhcp6_parse_ia_options initializes ia_option_hdr once
-outside the while loop (:270), never updates ia_option_hdr inside the loop =
-(
-:276 repeatedly switches on the first sub-option=E2=80=99s option_id), adva=
-nces
-ia_option_ptr by ntohs(...->option_len) without adding sizeof(struct
-dhcp6_option_hdr) (4 bytes, :293), uses sizeof(struct dhcp6_hdr)
-instead of sizeof(struct
-dhcp6_option_hdr) (:280, 285), and reads 16 bytes for DHCP6_OPTION_IAADDR
-without checking sub-option length:
+In net/dns.c, net/bootp.c, and net/tftp.c (commit
+40bafcab3bea0511eb3925da2f0fdc1df9758e3d, also in v2027.01-rc3), three
+network handlers read past the end of the received UDP payload inside the
+static receive packet buffer:
 
-// dhcp6_parse_ia_options, net/dhcpv6.c:266-295
-static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr,
-uchar *ia_option_ptr)
-{
-	struct dhcp6_option_hdr *ia_option_hdr;
+   1.
 
-	ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
+   *dns_handler (net/dns.c:188-193):* Checks &p[12] < e (>= 13 bytes left,
+   i.e. 12-byte RR header + 1 byte of rdata), advances p += 12, and
+   executes memcpy(&ip_addr, p, 4) BEFORE checking if (p + dlen <= e) (and
+   without checking dlen == 4 for DNS_A_RECORD), reading up to 3 bytes past
+   e:
 
-	while (ia_option_ptr < ((uchar *)ia_ptr + ntohs(ia_ptr->option_len))) {
-		switch (ntohs(ia_option_hdr->option_id)) {
-		case DHCP6_OPTION_IAADDR:
-			sm_params.rx_status.ia_addr_found =3D true;
-			net_copy_ip6(&sm_params.rx_status.ia_addr_ipv6,
-				     (ia_option_ptr + sizeof(struct dhcp6_hdr)));
-			debug("DHCP6_OPTION_IAADDR FOUND\n");
-			break;
-...
-		}
+   // dns_handler, net/dns.c:188-194
+   if (found && &p[12] < e) {
+   	dlen = get_unaligned_be16(p+10);
+   	p += 12;
+   	memcpy(&ip_addr, p, 4);
+   	if (p + dlen <= e) {
 
-		ia_option_ptr +=3D ntohs(((struct dhcp6_option_hdr
-*)ia_option_ptr)->option_len);
-	}
-}
+   2.
 
-When a DHCPv6 Advertise or Reply packet contains an IA_NA or IA_TA option
-encapsulating any sub-option with option_len =3D=3D 0, ia_option_ptr +=3D 0=
- never
-advances and dhcp6_parse_ia_options spins forever during network boot.
+   *dhcp_packet_process_options (net/bootp.c:971-985):* Computes uchar *end
+   = popt + BOOTP_HDR_SIZE; instead of bounding end by the actual received
+   UDP payload len passed to bootp_handler, reading stale RX buffer bytes
+   when a short BOOTP/DHCP packet omits 0xFF (END).
+   3.
 
-By contrast, the outer option loop in dhcp6_parse_options
-(net/dhcpv6.c:319-326,
-368) advances by sizeof(struct dhcp6_option_hdr) + option_len (note :320
-also writes sizeof(struct dhcp6_hdr) where struct dhcp6_option_hdr is 4
-bytes) and checks option_ptr + option_len > rx_pkt + len.
+   *tftp_handler TFTP_OACK "windowsize" (net/tftp.c:528-529, 545, 576-578):*
+   Line :528 (if (!len || pkt[len - 1] != '\0') return;) and loop guard for
+   (i = 0; i + 8 < len; i++) (:545) keep 7-byte option names in bounds, but
+   "windowsize" is 10 characters (11 bytes including '\0'). When a TFTP_OACK
+   packet ends with "windowsize\0" at i == len - 11, i + 8 == len - 3 < len
+   enters the loop, strcasecmp((char *)pkt + i, "windowsize") == 0 matches
+   using the trailing pkt[len - 1] NUL, and dectoul((char *)pkt + i + 11,
+   NULL) (:578) reads pkt + len past the received packet.
+
 Reproduction
 
-Environment: macOS 27.2.0 (arm64), Apple clang 21.0.0 (clang-2100.3.34.2).
-
-Built a standalone harness lifting dhcp6_parse_ia_options (
-net/dhcpv6.c:266-295) and passed an IA_NA option containing a 4-byte
-sub-option with option_len =3D 0:
-
-clang -O0 -g standalone.c -o repro && ./repro
-
-The process hung indefinitely (> 2.0s timeout) because ia_option_ptr +=3D 0
-never progressed. Updating ia_option_hdr on each iteration and
-advancing by sizeof(struct
-dhcp6_option_hdr) + sub_len with bounds checks completed immediately (0.00s
-).
+Found by static analysis and confirmed by reading the code; not measured at
+runtime.
 Suggested fix
 
-Compute uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr)=
- +
-ntohs(ia_ptr->option_len); (already bounded against rx_pkt + len by
-caller), update ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
-inside the loop, check remaining bytes before reading header and IAADDR /
-STATUS_CODE payloads, and advance ia_option_ptr by sizeof(struct
-dhcp6_option_hdr) + sub_len in net/dhcpv6.c:266-295:
-
-static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr,
-uchar *ia_option_ptr)
-{
-	uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr) +
-ntohs(ia_ptr->option_len);
-
-	while (ia_end - ia_option_ptr >=3D (ptrdiff_t)sizeof(struct dhcp6_option_h=
-dr)) {
-		struct dhcp6_option_hdr *ia_option_hdr =3D (struct dhcp6_option_hdr
-*)ia_option_ptr;
-		u16 sub_len =3D ntohs(ia_option_hdr->option_len);
-		uchar *sub_data =3D ia_option_ptr + sizeof(struct dhcp6_option_hdr);
-
-		if (ia_end - sub_data < sub_len)
-			break;
-
-		switch (ntohs(ia_option_hdr->option_id)) {
-		case DHCP6_OPTION_IAADDR:
-			if (sub_len >=3D sizeof(struct in6_addr)) {
-				sm_params.rx_status.ia_addr_found =3D true;
-				net_copy_ip6(&sm_params.rx_status.ia_addr_ipv6, sub_data);
-			}
-			break;
-		case DHCP6_OPTION_STATUS_CODE:
-			if (sub_len >=3D sizeof(u16))
-				sm_params.rx_status.ia_status_code =3D ntohs(*((u16 *)sub_data));
-			break;
-		default:
-			break;
-		}
-
-		ia_option_ptr =3D sub_data + sub_len;
-	}
-}
+   1. In net/dns.c:188-194, check dlen == 4 && p + 12 + dlen <= e before
+   calling memcpy(&ip_addr, p + 12, 4).
+   2. In net/bootp.c:971-985, pass the received packet len into
+   dhcp_packet_process_options and set end = (uchar *)bp + len.
+   3. In net/tftp.c:576-578, guard if (i + 11 < len && strcasecmp((char
+   *)pkt + i, "windowsize") == 0) before calling dectoul((char *)pkt + i +
+   11, NULL).
 
 If you could credit me as a reporter for my contributions to security
 advisory I will be thankful.
 
---0000000000003ac82706617cec0c
+--000000000000b5e96d06617cec35
 Content-Type: text/html; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-<h1>Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options o=
-mits 4-byte option header advance and IAADDR length check</h1>
+<h1>Possible out-of-packet buffer reads: dns_handler, dhcp_packet_process_o=
+ptions, and tftp_handler read past received UDP payload length</h1>
 
 <h3>Description</h3>
 
-<p>In <code>net/dhcpv6.c</code> (commit <code>40bafcab3bea0511eb3925da2f0fd=
-c1df9758e3d</code>, also in <code>v2027.01-rc3</code>), <code>dhcp6_parse_i=
-a_options</code> initializes <code>ia_option_hdr</code> once outside the <c=
-ode>while</code> loop (<code>:270</code>), never updates <code>ia_option_hd=
-r</code> inside the loop (<code>:276</code> repeatedly switches on the firs=
-t sub-option=E2=80=99s <code>option_id</code>), advances <code>ia_option_pt=
-r</code> by <code>ntohs(...-&gt;option_len)</code> without adding <code>siz=
-eof(struct dhcp6_option_hdr)</code> (<code>4</code> bytes, <code>:293</code=
->), uses <code>sizeof(struct dhcp6_hdr)</code> instead of <code>sizeof(stru=
-ct dhcp6_option_hdr)</code> (<code>:280, 285</code>), and reads 16 bytes fo=
-r <code>DHCP6_OPTION_IAADDR</code> without checking sub-option length:</p>
+<p>In <code>net/dns.c</code>, <code>net/bootp.c</code>, and <code>net/tftp.=
+c</code> (commit <code>40bafcab3bea0511eb3925da2f0fdc1df9758e3d</code>, als=
+o in <code>v2027.01-rc3</code>), three network handlers read past the end o=
+f the received UDP payload inside the static receive packet buffer:</p>
 
-<pre><code class=3D"language-c">// dhcp6_parse_ia_options, net/dhcpv6.c:266=
--295
-static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr, uchar *=
-ia_option_ptr)
-{
-	struct dhcp6_option_hdr *ia_option_hdr;
+<ol>
+<li><p><strong><code>dns_handler</code> (<code>net/dns.c:188-193</code>):</=
+strong>
+Checks <code>&amp;p[12] &lt; e</code> (<code>&gt;=3D 13</code> bytes left, =
+i.e. 12-byte RR header + 1 byte of rdata), advances <code>p +=3D 12</code>,=
+ and executes <code>memcpy(&amp;ip_addr, p, 4)</code> BEFORE checking <code=
+>if (p + dlen &lt;=3D e)</code> (and without checking <code>dlen =3D=3D 4</=
+code> for <code>DNS_A_RECORD</code>), reading up to 3 bytes past <code>e</c=
+ode>:</p>
 
-	ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
+<pre><code class=3D"language-c">// dns_handler, net/dns.c:188-194
+if (found &amp;&amp; &amp;p[12] &lt; e) {
+	dlen =3D get_unaligned_be16(p+10);
+	p +=3D 12;
+	memcpy(&amp;ip_addr, p, 4);
+	if (p + dlen &lt;=3D e) {
+</code></pre></li>
 
-	while (ia_option_ptr &lt; ((uchar *)ia_ptr + ntohs(ia_ptr-&gt;option_len))=
-) {
-		switch (ntohs(ia_option_hdr-&gt;option_id)) {
-		case DHCP6_OPTION_IAADDR:
-			sm_params.rx_status.ia_addr_found =3D true;
-			net_copy_ip6(&amp;sm_params.rx_status.ia_addr_ipv6,
-				     (ia_option_ptr + sizeof(struct dhcp6_hdr)));
-			debug(&quot;DHCP6_OPTION_IAADDR FOUND\n&quot;);
-			break;
-...
-		}
+<li><p><strong><code>dhcp_packet_process_options</code> (<code>net/bootp.c:=
+971-985</code>):</strong>
+Computes <code>uchar *end =3D popt + BOOTP_HDR_SIZE;</code> instead of boun=
+ding <code>end</code> by the actual received UDP payload <code>len</code> p=
+assed to <code>bootp_handler</code>, reading stale RX buffer bytes when a s=
+hort BOOTP/DHCP packet omits <code>0xFF</code> (<code>END</code>).</p></li>
 
-		ia_option_ptr +=3D ntohs(((struct dhcp6_option_hdr *)ia_option_ptr)-&gt;o=
-ption_len);
-	}
-}
-</code></pre>
-
-<p>When a DHCPv6 Advertise or Reply packet contains an <code>IA_NA</code> o=
-r <code>IA_TA</code> option encapsulating any sub-option with <code>option_=
-len =3D=3D 0</code>, <code>ia_option_ptr +=3D 0</code> never advances and <=
-code>dhcp6_parse_ia_options</code> spins forever during network boot.</p>
-
-<p>By contrast, the outer option loop in <code>dhcp6_parse_options</code> (=
-<code>net/dhcpv6.c:319-326, 368</code>) advances by <code>sizeof(struct dhc=
-p6_option_hdr) + option_len</code> (note <code>:320</code> also writes <cod=
-e>sizeof(struct dhcp6_hdr)</code> where <code>struct dhcp6_option_hdr</code=
-> is 4 bytes) and checks <code>option_ptr + option_len &gt; rx_pkt + len</c=
-ode>.</p>
+<li><p><strong><code>tftp_handler</code> <code>TFTP_OACK</code> <code>&quot=
+;windowsize&quot;</code> (<code>net/tftp.c:528-529, 545, 576-578</code>):</=
+strong>
+Line <code>:528</code> (<code>if (!len || pkt[len - 1] !=3D &#39;\0&#39;) r=
+eturn;</code>) and loop guard <code>for (i =3D 0; i + 8 &lt; len; i++)</cod=
+e> (<code>:545</code>) keep 7-byte option names in bounds, but <code>&quot;=
+windowsize&quot;</code> is 10 characters (<code>11</code> bytes including <=
+code>&#39;\0&#39;</code>). When a <code>TFTP_OACK</code> packet ends with <=
+code>&quot;windowsize\0&quot;</code> at <code>i =3D=3D len - 11</code>, <co=
+de>i + 8 =3D=3D len - 3 &lt; len</code> enters the loop, <code>strcasecmp((=
+char *)pkt + i, &quot;windowsize&quot;) =3D=3D 0</code> matches using the t=
+railing <code>pkt[len - 1]</code> NUL, and <code>dectoul((char *)pkt + i + =
+11, NULL)</code> (<code>:578</code>) reads <code>pkt + len</code> past the =
+received packet.</p></li>
+</ol>
 
 <h3>Reproduction</h3>
 
-<p>Environment: macOS 27.2.0 (<code>arm64</code>), Apple clang 21.0.0 (<cod=
-e>clang-2100.3.34.2</code>).</p>
-
-<p>Built a standalone harness lifting <code>dhcp6_parse_ia_options</code> (=
-<code>net/dhcpv6.c:266-295</code>) and passed an <code>IA_NA</code> option =
-containing a 4-byte sub-option with <code>option_len =3D 0</code>:</p>
-
-<pre><code class=3D"language-sh">clang -O0 -g standalone.c -o repro &amp;&a=
-mp; ./repro
-</code></pre>
-
-<p>The process hung indefinitely (<code>&gt; 2.0s</code> timeout) because <=
-code>ia_option_ptr +=3D 0</code> never progressed. Updating <code>ia_option=
-_hdr</code> on each iteration and advancing by <code>sizeof(struct dhcp6_op=
-tion_hdr) + sub_len</code> with bounds checks completed immediately (<code>=
-0.00s</code>).</p>
+<p>Found by static analysis and confirmed by reading the code; not measured=
+ at runtime.</p>
 
 <h3>Suggested fix</h3>
 
-<p>Compute <code>uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_op=
-tion_hdr) + ntohs(ia_ptr-&gt;option_len);</code> (already bounded against <=
-code>rx_pkt + len</code> by caller), update <code>ia_option_hdr =3D (struct=
- dhcp6_option_hdr *)ia_option_ptr;</code> inside the loop, check remaining =
-bytes before reading header and <code>IAADDR</code> / <code>STATUS_CODE</co=
-de> payloads, and advance <code>ia_option_ptr</code> by <code>sizeof(struct=
- dhcp6_option_hdr) + sub_len</code> in <code>net/dhcpv6.c:266-295</code>:</=
-p>
-
-<pre><code class=3D"language-c">static void dhcp6_parse_ia_options(struct d=
-hcp6_option_hdr *ia_ptr, uchar *ia_option_ptr)
-{
-	uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr) + ntoh=
-s(ia_ptr-&gt;option_len);
-
-	while (ia_end - ia_option_ptr &gt;=3D (ptrdiff_t)sizeof(struct dhcp6_optio=
-n_hdr)) {
-		struct dhcp6_option_hdr *ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_=
-option_ptr;
-		u16 sub_len =3D ntohs(ia_option_hdr-&gt;option_len);
-		uchar *sub_data =3D ia_option_ptr + sizeof(struct dhcp6_option_hdr);
-
-		if (ia_end - sub_data &lt; sub_len)
-			break;
-
-		switch (ntohs(ia_option_hdr-&gt;option_id)) {
-		case DHCP6_OPTION_IAADDR:
-			if (sub_len &gt;=3D sizeof(struct in6_addr)) {
-				sm_params.rx_status.ia_addr_found =3D true;
-				net_copy_ip6(&amp;sm_params.rx_status.ia_addr_ipv6, sub_data);
-			}
-			break;
-		case DHCP6_OPTION_STATUS_CODE:
-			if (sub_len &gt;=3D sizeof(u16))
-				sm_params.rx_status.ia_status_code =3D ntohs(*((u16 *)sub_data));
-			break;
-		default:
-			break;
-		}
-
-		ia_option_ptr =3D sub_data + sub_len;
-	}
-}
-</code></pre>
+<ol>
+<li>In <code>net/dns.c:188-194</code>, check <code>dlen =3D=3D 4 &amp;&amp;=
+ p + 12 + dlen &lt;=3D e</code> before calling <code>memcpy(&amp;ip_addr, p=
+ + 12, 4)</code>.</li>
+<li>In <code>net/bootp.c:971-985</code>, pass the received packet <code>len=
+</code> into <code>dhcp_packet_process_options</code> and set <code>end =3D=
+ (uchar *)bp + len</code>.</li>
+<li>In <code>net/tftp.c:576-578</code>, guard <code>if (i + 11 &lt; len &am=
+p;&amp; strcasecmp((char *)pkt + i, &quot;windowsize&quot;) =3D=3D 0)</code=
+> before calling <code>dectoul((char *)pkt + i + 11, NULL)</code>.</li>
+</ol>
 
 <p>If you could credit me as a reporter for my contributions to security ad=
 visory I will be thankful.</p>
 
---0000000000003ac82706617cec0c--
+--000000000000b5e96d06617cec35--
