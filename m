@@ -2,152 +2,154 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380D8606A339
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 13:39:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88A54606A330
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 13:39:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jMe4AJia;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XwQgmBSd
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HnEpPpAT;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 10E40606A6;
-	Mon, 30 Nov 2026 13:39:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 70AB560721;
+	Mon, 30 Nov 2026 13:39:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Rf7ODCnEVpdP; Mon, 30 Nov 2026 13:39:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 58B7B6070A
+ id XPX-VG__gux3; Mon, 30 Nov 2026 13:39:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B32F60754
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796045969;
-	b=Ey7g5vLOVppysbPB0yv70PYmWm9DFZ5Ir8GH/KifHrV9Hwkvr1b2MHf+WQHBMYzlhsaV
-	 6VJeZKfn81P0xtYEH/3l8xqyhxAkHUnRyQhP4tISJFrBtLz4eFwkEwl30ay6W0LQlXTrd
-	 e2KJUhptnvAM0L8C6pXLdL+2t+r7n2vXdMTcQZpg3UZPOD6p9YjS5qOYyajACRqv0KZpO
-	 St62nhP+LBfE9O3yC7ptzmjaUKwwfanRTDhia2fqs1idJd5NPssDnuVb/RF+JmRDpfCuW
-	 +eDm2VjusmfcMHBrzjntHOKtqrwHjo9tMRScSgJlRM53etH52p6A+og9Ispwr9SvYbA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796045971;
+	b=QvBTvl0gcqEivuzRJqODLcm9CScWgBCFtnooBPzQ6oJqp/Cj1kNxmgFLcGDHyt15G98P
+	 Iz0Vv6WFJttW+qr7MgnnjvxHt902XuPIb4h8Lh0S0EgHKGF1cS0A8gvVHfcGf7WxI4g8O
+	 dZvsuN/xIJ/11UEQIMZkuJ8ttkQvyRrjOT8OnRvMm/rny5RN4u698inQHxcSlTIGKOOB3
+	 nGhNFD7Iw/HXHnMhr6IpeCcU6Os9JkhGjg2Y7Cbqe2/fYuBKPYTPNEBT3v2X8m9ntrZR5
+	 +XOW4yJUXw+XP5iQqaza9sCCNlpazvruQdxQn39/M3PyBzx44d59ArddoZYMO6oE+CQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796045969;
+	c=relaxed/relaxed; t=1796045971;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=qzaIc+c9kRI98+zzVglVfw8w40gGn2xZcDRGHFUKGKM=;
-	b=DTjUF2hDMFKsCDo7gLCqyhp7VRHoSmzDOYwI+YTTEtW9DChCsCE98ZJO9Ppxke7KZsVU
-	 Hmtu7YdGxAfaiTCVW8Ma9QrfAnj0kfbZBauaejBLl8k9dNzbdZpCjvineVTwnRWTMSNRT
-	 7UTmmF1e53Fa5V4m53ET8RQ/9+zLOc0LhDMbtnD7V6nay4nDFUegFRNeU6Cc1mDxvu528
-	 xv+shrWFFmRN+0PwKBTx6kMiSnWZ/d/av01DK+AKrQroyb9R3yzRjxSgoS9bkFlS3mZp9
-	 Djsk4+A9QCGN0otCYkxmKvS6VzrKUR8bXaocnJ02U999bZS4ozx32JLySPhlZX5aaow==
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Content-Type:X-Virus-Scanned:
+	 X-Virus-Status:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
+	b=c4wwibxy13KwvOmqgbaHAHYTeYmsyLY07mmVnqhtgjSj0DTCc58ihxrJCTGXZeTJwsAF
+	 AUmbzuk8cyI590LqFZimlttG4fu7vMxJVAih0iEnn/d1QBTTnKtvCwLRr0PQ5+wUin1uB
+	 2mBNBlXuNe834YfDiMhYoob06yu7InY2NBiu3nV5Cgglbhy3qPBFvN7izDJrScAbRqUHs
+	 KnBFNY/IqDrRQEnkQXIYFXY7isDnJddpczl4p/aJ1EcXHsenOGMvpEwdL7PA273m32oLl
+	 cBWBCz8HYmjsmEMP2P92o5x8DRGO+bo13XEXkOkRGdw6TSBVg8NyztZYi5CvkeU1ADQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=fail smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796045969;
-	bh=qzaIc+c9kRI98+zzVglVfw8w40gGn2xZcDRGHFUKGKM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=jMe4AJiaacpeguWwz3mQg31+kG+FcN+Vlr/EZPXl26+hm27cWtpPxhrIjAFoZsJk7
-	 gHBsq35aHqZN/BkLtBCfcJ6JbHeR7MvvYt6es8NcxK/3+gk/tJ9ffY4BIj+2rBdPLn
-	 y1p++LyqM0TwFoO+AQfIkmafru5LbUAcsQdkHT+k7M2UYDcackk015sF725Df3MvFu
-	 DKlW0RpigNKrVTX059qJRXPgFmKGI9pZ9QFFZMYYwtDbvlx7nrMjPTYXktN54/4ZAM
-	 x6n1RfXPKS8rgCN0HHDoSxFB2kqdg4cNiQXzmPtZCm+KAdnLnqUZXVpGNefkkoBidQ
-	 AT5BujHXmz/Hw==
+	d=lists.u-boot-project.org; s=default; t=1796045971;
+	bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
+	h=From:Date:Subject:To:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=HnEpPpAThHEiEcDAFn7DMg3ZkIDVpUt3XK9w1ojXvLFqPyZ5RtA2QpAQgIh431EI2
+	 tcs0lisAgQKtcQ0lf38O3jOpx5jf8oxCzfEG64eHm5ixxM3/y2W5KJxuZKMBgE5HJl
+	 zSKgXz4YoI7FX1y1kjLN4ktZzfm2TWE8NLWI+HDgvfwA9XTdpOGLl5IFwTuqM3tTKX
+	 jac2sq+OfeXmc17LVmVk7BV2keAvaNEu7YTDBJOB/tpzKbD29Jq1hOG6TYLfD0ehUR
+	 mEMQyS3uiqC6SUwvS6zyghp4hylQN1BUjge/jHkl+iC7RcWOD8g+E4sI/9i5twarzg
+	 ZpEVt/4NLl0lg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 58B7B6070A;
-	Mon, 30 Nov 2026 13:39:29 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 3B35A472
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 09:38:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2B32F60754;
+	Mon, 30 Nov 2026 13:39:31 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 07C39373
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:44:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 2C7FC405E0
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 09:38:55 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id DADDA60603
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:43:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MziM3TYvZ5Xz for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 09:38:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4FB0E405CD
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1235"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1235; helo=mail-dl1-x1235.google.com;
- envelope-from=asai.6265@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GQGpxFdapK-a for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 11:43:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 55803605EF
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
+X-Comment: SPF check N/A for local connections -
+ client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
+ envelope-from=blake970612@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=XwQgmBSd
-Received: from mail-dl1-x1235.google.com (mail-dl1-x1235.google.com
- [IPv6:2607:f8b0:4864:20::1235])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 4FB0E405CD
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 09:38:53 +0000 (UTC)
-Received: by mail-dl1-x1235.google.com with SMTP id
- a92af1059eb24-1ae58d17cd9so11724947c88.1
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 01:38:53 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=hJRAWlgU
+Received: from phobos.denx.de (phobos.denx.de
+ [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 55803605EF
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:43:57 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id 39513847DF; Mon, 30 Nov 2026 12:43:56 +0100 (CET)
+Received: from mail-oo1-xc2e.google.com (mail-oo1-xc2e.google.com
+ [IPv6:2607:f8b0:4864:20::c2e])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits))
+ (No client certificate requested)
+ by phobos.denx.de (Postfix) with ESMTPS id 095DE83FEE
+ for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 12:43:49 +0100 (CET)
+Authentication-Results: phobos.denx.de;
+ dmarc=fail (p=none dis=none) header.from=gmail.com
+Authentication-Results: phobos.denx.de;
+ spf=pass smtp.mailfrom=blake970612@gmail.com
+Received: by mail-oo1-xc2e.google.com with SMTP id
+ 006d021491bc7-71b7b706946so2245047eaf.3
+ for <u-boot@lists.denx.de>; Mon, 30 Nov 2026 03:43:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796031533; x=1796636333;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=qzaIc+c9kRI98+zzVglVfw8w40gGn2xZcDRGHFUKGKM=;
- b=XwQgmBSdfnWKgLKLrCqNf/ryv4lWD3X311YDod/karhAug9/NM7c4JjIeiX1o9ejve
- tTKELzreGNlsZkY3oIYM6gBxH16g430L0yqSRNJF/IYDZqUXLMKBI4Wuo0bzdwjYyKa7
- 4Aistn5qZsDTCz+ZQWqkxnMGMgVwVo5+vQ5MOk17Q79AGbJtA61LCYtbD72oVEue/5/n
- 2Sf4a6jZKVAAbfh3PDG7EqpWLBWXpvhV5ErRTD3k+yr5ssTXhSzF2zKrh/8QZkIYNcSq
- nkKc4HDSqn4yes2QQn38sTnHjmG0aWE6a3/cmw2U35ILRDNDDlQCxOtta3UpWvjtWw0W
- wLtA==
+ d=gmail.com; s=20260707; t=1796039027; x=1796643827; darn=lists.denx.de;
+ h=content-type:to:subject:message-id:date:from:mime-version:from:to
+ :cc:subject:date:message-id:reply-to:content-type;
+ bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
+ b=hJRAWlgUoLFiRTIPi8ZMXLWojmbt0Ii7ttX6SwWkzJA1nkKOSu4d0siuomKynKolLz
+ mz3heYK+w6piXJ72KHZTMOPcqYQKBtZHmJ9+3H3bqtVFeBJRs1AcUR/DbTkBVWGqjt1i
+ nvZPOGc63LljOVUK+mLbc9xo6ljpR7UYSxlIyxNm+GOLEMD5HltuTYv5CtQbEG3cJlGz
+ aKyXfr1KIMfk28bxNfWBbQuTdz6C3n71JrwPhNRETt+PN2DByEvHrzqJzKUET9mxZ9cy
+ 8nhFWeXOokRjnoSKgtSJwzmzAVasWaHJNrbjkPFjoiYkqJWl1cLnKMz6xXdTD9hPYato
+ H+mg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796031533; x=1796636333;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=qzaIc+c9kRI98+zzVglVfw8w40gGn2xZcDRGHFUKGKM=;
- b=CvZTcJInlQxrVcBTY04gGnyeGVlaUoY4csf0HxoMPXGA9dNZseu4qcDK0QIQHDhyhC
- +L1Z03wKpAOk5lhQSlS8LH5sLgyUjA5n4RtIzxyFo82fSTdq4XXap2GfCCNbEirKTLOq
- gjf7dkEtIK3t+4AizMq/kY+2VsiUOFICitxKPsvx2X58ZRLe/fpiCuUrOc97Y9udJ1Bg
- thNNH+jD7/blWqbb7VAj0YNHjaDh1Y3ryYmB9XbvtP32+1MA1+ZmmLWxMScoRYFoM3zA
- gyNzg3sy33tVEOv7lk7Bd7lHZAr3OKbCAuHoTVe/ZaHDirQfm1kVN1APf7GMFG19VMPV
- VNNw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHaR1P36rsvOlL+xbqU5rYGYtw8nRoVoFri6+9vvHN61aUSRTc4fDWTk+0IqXmAS9cIRZZqkGw=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z+7/2qe4So2CME0YjYsxHORVO0//MveIF3qabK6pOtNyHFCbKKP
- fDahDFxghZ6CMED6qvGAxtj1Vi0MMUoc4zsKPIiEir2nD/7gid6qvYUTvI3o9KCI
-X-Gm-Gg: AZFdTZff0AEgLXVIBCD8TFuKqrKteR52b5na+kKPcjhKTxivaWD9C9cvDomI1vYWcw4
- ZCMOVU+HbuRJSPE6TZs+hq9mm6MO6EG/hw+4wCDqwtOqc8YOJTL+o39L0Ivgcm5LDK/xKSwbocd
- Gvqm3D8BE2CKyDc5ZhNPFUBmenNBKRPiiZbTkiXOg44MUzFLedo5fjJrOm4NZceMyf7YLVOfDxn
- YD3t8wjEpCt+1Ozcma4Y0/qKIDUcG16SbXdzs/45aezvdeqCtY2hBtgfDvzjDuf/PkzEAu5TP39
- 3NCrpX2nVEcwCAjWf0Prg2VBnYU4Ofnxi9H7/+RwQDj0RoPi6AxNRIlAgri2EV4I6cdKsOlC8nu
- +ZYkpNTfDIcwf1QfxIcF9nBxBgDwuVlIXjNZd4fZcbPprJCkZrhTeno06fyd0j+TZkiAyYXlA1+
- NqtnlqmNyFMYMv9zf5DTqgonyqz4G6xYuP/KEufKCgmjDiiQEWDZFcjsNdcdgu/7EDF58O1oy22
- KnSm/bQi9mQhPz2Y607jsrsekQdS/YER9oW5mS5wvblnwuJICV8NfpwWDPwKkmnp+2edbizTuEf
- z8TrN/LmOHAnh1idpWi4Q27lTKeRo9lMKCy7Us+1Ir9AMW2vW601CadhpO1t
-X-Received: by 2002:a05:7023:a5b:20b0:191:a5b2:ef4a with SMTP id
- a92af1059eb24-1b5568b9f5dmr29304677c88.28.1796031532844; 
- Mon, 30 Nov 2026 01:38:52 -0800 (PST)
-Received: from X870E-AORUS-MASTER.kkp-group.com
- ([2400:4053:d960:1a00:89e5:54aa:8188:83a2])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5567e2bd1sm74105414c88.3.2026.11.30.01.38.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 01:38:52 -0800 (PST)
-From: Shigeaki Asai <asai.6265@gmail.com>
-To: Quentin Schulz <u-boot@0leil.net>, FUKAUMI Naoki <naoki@radxa.com>,
- Kever Yang <kever.yang@rock-chips.com>
-Cc: Jonas Karlman <jonas@kwiboo.se>, Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- u-boot@lists.u-boot-project.org, Shigeaki Asai <y-asai.0816@docomonet.jp>
-Subject: Re: [PATCH] rockchip: rock-4c-plus: Configure IO domains in SPL
-Date: Mon, 30 Nov 2026 18:38:42 +0900
-Message-ID: <20261130093842.2330714-1-asai.6265@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <1a9f27ab-d1d3-4454-8852-f6a9ae171e83@0leil.net>
-References: <1a9f27ab-d1d3-4454-8852-f6a9ae171e83@0leil.net>
+ d=1e100.net; s=20260707; t=1796039027; x=1796643827;
+ h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=7qgbxokmhpOfFUA7/y/s2hZk6Lf+IkCLvRjT+B97lRQ=;
+ b=URp0tfhq4Tx509xpx5+enodlRKOkOkV9OXZL2EhMqDGWSTqawuFYqsU1DO+t5vSLLC
+ ndsWWz6QbN8L2nDDajANXd5il2M+5Esj8K5zNPxPky/DEZNTQ2uKh+iouYYYYjzAjFX+
+ k4Xx5PFca4Pq5R3GcNUYHc8H9JirX4I6OLBFeS1g19Ce8Lne6D0mrJy1D3uEktb89WqF
+ FgQ1h2hymsnuIEIqABuBrHS5WoVjlgrgTsUQwG0Q2w1XM4Tv5UOk5YHP7G0xfDqxdXd6
+ ugTN5KNSTJMH+CEd0Rld3W+ab/veZJeCo8xoW5xH8FSlICJ+PQoxdwFAUoDxaALbrnvR
+ zMHg==
+X-Gm-Message-State: APuU4Z+h48Hay/Ebd7pcm3VD8H/T9mQot9RZvKPZhSYJhQKCP615FYPe
+ yjIbYyq5fqOAxopxqmwvEITsfjl1yzx5AtQwcCcvUkS/SntPUYb/yd0uoLs6h6U0r6nMC+Agcj8
+ s0RTu95IntAHc/0OsW63opLmdycm3StsQygD75rU=
+X-Gm-Gg: AZFdTZdNaTuSag/7xybMwcrWvONlSkkUzRiu8qb2LHDBl/lwLpM8SBsVrvlqzU1ft+g
+ XauMKd5n3NV/3GnVahLMEJ/TWEfAdPopL/yBEVro9DEAY/8KW+2ck5D7IcIOYycjJeVrN0MbCFw
+ k2jQa3AMt0prC11sLsBRmE3he6fql+rLKi6/dyUXQyLwPbSJlK5MBlF+QRjzROZ7GozIeY/XS+S
+ xWs1Jz6FxHAI+3mf9ZBVaaRuvMw7ticKGUbBZPFdH+mnxEF8pIG0gdehncyn6+rwBnmkwt2eoPb
+ ITV/V8b8RTv+bKIVvYgNGYtXtPfipYqkfaFQKRagEGeyEo3Akbm4Rssn8NW2bcn7Qj05KtIxt4Y
+ frjZYkphfhovzDxIM0Ib0zHHwU24arsL0pUI=
+X-Received: by 2002:a05:6820:a743:20b0:71a:e96b:d510 with SMTP id
+ 006d021491bc7-71b39437af8mr17404887eaf.23.1796039027377; Mon, 30 Nov 2026
+ 03:43:47 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 30 Nov 2026 03:43:46 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+From: Blake Jiang <blake970612@gmail.com>
+Date: Mon, 30 Nov 2026 03:43:46 -0800
+X-Gm-Features: Aa3M54pYgO6-T8DbADUjS_GVk_pCPhoR-VveduNSxcl7A7j8_baGkAfBailrdKs
+Message-ID: <CALA4Ncvc83hceqpdOknKXT5y1aTt2Uq5fjCbnCaQ7tVDOj-7+A@mail.gmail.com>
+Subject: Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options
+ omits 4-byte option header advance and IAADDR length check
+To: u-boot@lists.denx.de
+Content-Type: multipart/alternative; boundary="0000000000003ac82706617cec0c"
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
 X-Mailman-Approved-At: Mon, 30 Nov 2026 13:39:28 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -158,113 +160,257 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-5.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/26/26 6:10 PM, Quentin Schulz wrote:
-> Hi Shigeaki Asai,
->
-> On 11/6/26 1:08 AM, Shigeaki Asai wrote:
-> > The IO domains of UART2 (APIO4) and PMUIO2 are supplied by
-> > vcc_3v0_s0, which is LDO7 of the RK809. This LDO comes up at 1.8V
-> > at power-on (measured on the UART TX pin). U-Boot proper later sets
->
-> That's odd, the datasheet says 2.8V (but also that the reset value
-> depends on the OTP value so who knows). It also seems it's off by default.
->
-> Can you check as early as possible the value of LDO7_EN, LDO7_SLP_EN,
-> LDO7_ON_VSEL and LDO7_SLP_VSEL bitfields to triple check? Not sure how
-> to do that though, as the easiest way would be to print the values, but
-> oh well...
+--0000000000003ac82706617cec0c
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you very much for reviewing. I read the LDO7 registers in TPL,
-in the probe of the RK8xx PMIC driver, before anything else writes
-to the PMIC. LDO7 was already enabled at 3.0V at power-on:
+Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options omits
+4-byte option header advance and IAADDR length check Description
 
-  LDO7_EN       (0xb3 bit2) = 1
-  LDO7_SLP_EN   (0xb6 bit6) = 1
-  LDO7_ON_VSEL  (0xd8)      = 0x60 (3.0V)
-  LDO7_SLP_VSEL (0xd9)      = 0x60 (3.0V)
+In net/dhcpv6.c (commit 40bafcab3bea0511eb3925da2f0fdc1df9758e3d, also in
+v2027.01-rc3), dhcp6_parse_ia_options initializes ia_option_hdr once
+outside the while loop (:270), never updates ia_option_hdr inside the loop =
+(
+:276 repeatedly switches on the first sub-option=E2=80=99s option_id), adva=
+nces
+ia_option_ptr by ntohs(...->option_len) without adding sizeof(struct
+dhcp6_option_hdr) (4 bytes, :293), uses sizeof(struct dhcp6_hdr)
+instead of sizeof(struct
+dhcp6_option_hdr) (:280, 285), and reads 16 bytes for DHCP6_OPTION_IAADDR
+without checking sub-option length:
 
-So my description was wrong. The actual cause was that PMUIO2 is in
-1.8V mode after reset. Its voltage mode is set by the strap on the
-GPIO0_B1/PMUIO2_VOLSEL pin, which is pulled down on this board (as
-noted in the schematic).
+// dhcp6_parse_ia_options, net/dhcpv6.c:266-295
+static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr,
+uchar *ia_option_ptr)
+{
+	struct dhcp6_option_hdr *ia_option_hdr;
 
-The IO domain driver sets bit 8 of PMUGRF_SOC_CON0, so that the
-PMUIO2 voltage mode is taken from bit 9 instead of the strap, and
-sets it to 3.0V to match pmu1830-supply in the DT. This is what
-makes the output visible. I confirmed it in TPL: writing only bit 8
-of PMUGRF_SOC_CON0 made the output visible, but writing only
-GRF_IO_VSEL did not.
+	ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
 
-I am not sure why, but fixing the PMUIO2 mode also makes the debug
-UART on APIO4 work. Do you happen to know anything about this?
+	while (ia_option_ptr < ((uchar *)ia_ptr + ntohs(ia_ptr->option_len))) {
+		switch (ntohs(ia_option_hdr->option_id)) {
+		case DHCP6_OPTION_IAADDR:
+			sm_params.rx_status.ia_addr_found =3D true;
+			net_copy_ip6(&sm_params.rx_status.ia_addr_ipv6,
+				     (ia_option_ptr + sizeof(struct dhcp6_hdr)));
+			debug("DHCP6_OPTION_IAADDR FOUND\n");
+			break;
+...
+		}
 
-I will fix the description in v2.
+		ia_option_ptr +=3D ntohs(((struct dhcp6_option_hdr
+*)ia_option_ptr)->option_len);
+	}
+}
 
-[...]
+When a DHCPv6 Advertise or Reply packet contains an IA_NA or IA_TA option
+encapsulating any sub-option with option_len =3D=3D 0, ia_option_ptr +=3D 0=
+ never
+advances and dhcp6_parse_ia_options spins forever during network boot.
 
-> > +&i2c0 {
-> > +	bootph-pre-ram;
-> > +};
-> > +
-> > +&i2c0_xfer {
-> > +	bootph-pre-ram;
-> > +};
-> > +
-> > +&pcfg_pull_none {
-> > +	bootph-pre-ram;
-> > +};
-> > +
->
-> issue: redundant
->
-> Already in arch/arm/dts/rk3399-u-boot.dtsi.
+By contrast, the outer option loop in dhcp6_parse_options
+(net/dhcpv6.c:319-326,
+368) advances by sizeof(struct dhcp6_option_hdr) + option_len (note :320
+also writes sizeof(struct dhcp6_hdr) where struct dhcp6_option_hdr is 4
+bytes) and checks option_ptr + option_len > rx_pkt + len.
+Reproduction
 
-I will remove this in v2.
+Environment: macOS 27.2.0 (arm64), Apple clang 21.0.0 (clang-2100.3.34.2).
 
-> > +&rk809 {
-> > +	bootph-pre-ram;
-> > +
-> > +	regulators {
-> > +		bootph-pre-ram;
-> > +	};
-> > +};
-> > +
->
-> issue: unneeded
->
-> bootph- properties are propagated to all parent nodes, so bootph-pre-ram
-> added to vcc_3v0_s0 should be enough.
+Built a standalone harness lifting dhcp6_parse_ia_options (
+net/dhcpv6.c:266-295) and passed an IA_NA option containing a 4-byte
+sub-option with option_len =3D 0:
 
-I will fix this in v2.
+clang -O0 -g standalone.c -o repro && ./repro
 
-> > +&vcc_3v0_s0 {
-> > +	bootph-pre-ram;
-> > +};
-> > +
-> > +&io_domains {
-> > +	bootph-pre-ram;
-> > +};
-> > +
-> > +&pmu_io_domains {
-> > +	bootph-pre-ram;
-> > +};
->
-> issue: please reorder the phandles alphabetically
+The process hung indefinitely (> 2.0s timeout) because ia_option_ptr +=3D 0
+never progressed. Updating ia_option_hdr on each iteration and
+advancing by sizeof(struct
+dhcp6_option_hdr) + sub_len with bounds checks completed immediately (0.00s
+).
+Suggested fix
 
-I will fix this in v2.
+Compute uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr)=
+ +
+ntohs(ia_ptr->option_len); (already bounded against rx_pkt + len by
+caller), update ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
+inside the loop, check remaining bytes before reading header and IAADDR /
+STATUS_CODE payloads, and advance ia_option_ptr by sizeof(struct
+dhcp6_option_hdr) + sub_len in net/dhcpv6.c:266-295:
 
-BTW, while investigating this, I also made the TPL output visible on
-a cold boot, by enabling the PMIC, regulator and IO domain drivers in
-TPL as well. I plan to send it as a separate series. Please let me
-know if you would prefer it to be included in v2.
+static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr,
+uchar *ia_option_ptr)
+{
+	uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr) +
+ntohs(ia_ptr->option_len);
 
-Thanks,
-Shigeaki
+	while (ia_end - ia_option_ptr >=3D (ptrdiff_t)sizeof(struct dhcp6_option_h=
+dr)) {
+		struct dhcp6_option_hdr *ia_option_hdr =3D (struct dhcp6_option_hdr
+*)ia_option_ptr;
+		u16 sub_len =3D ntohs(ia_option_hdr->option_len);
+		uchar *sub_data =3D ia_option_ptr + sizeof(struct dhcp6_option_hdr);
+
+		if (ia_end - sub_data < sub_len)
+			break;
+
+		switch (ntohs(ia_option_hdr->option_id)) {
+		case DHCP6_OPTION_IAADDR:
+			if (sub_len >=3D sizeof(struct in6_addr)) {
+				sm_params.rx_status.ia_addr_found =3D true;
+				net_copy_ip6(&sm_params.rx_status.ia_addr_ipv6, sub_data);
+			}
+			break;
+		case DHCP6_OPTION_STATUS_CODE:
+			if (sub_len >=3D sizeof(u16))
+				sm_params.rx_status.ia_status_code =3D ntohs(*((u16 *)sub_data));
+			break;
+		default:
+			break;
+		}
+
+		ia_option_ptr =3D sub_data + sub_len;
+	}
+}
+
+If you could credit me as a reporter for my contributions to security
+advisory I will be thankful.
+
+--0000000000003ac82706617cec0c
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<h1>Possible infinite loop and out-of-bounds read: dhcp6_parse_ia_options o=
+mits 4-byte option header advance and IAADDR length check</h1>
+
+<h3>Description</h3>
+
+<p>In <code>net/dhcpv6.c</code> (commit <code>40bafcab3bea0511eb3925da2f0fd=
+c1df9758e3d</code>, also in <code>v2027.01-rc3</code>), <code>dhcp6_parse_i=
+a_options</code> initializes <code>ia_option_hdr</code> once outside the <c=
+ode>while</code> loop (<code>:270</code>), never updates <code>ia_option_hd=
+r</code> inside the loop (<code>:276</code> repeatedly switches on the firs=
+t sub-option=E2=80=99s <code>option_id</code>), advances <code>ia_option_pt=
+r</code> by <code>ntohs(...-&gt;option_len)</code> without adding <code>siz=
+eof(struct dhcp6_option_hdr)</code> (<code>4</code> bytes, <code>:293</code=
+>), uses <code>sizeof(struct dhcp6_hdr)</code> instead of <code>sizeof(stru=
+ct dhcp6_option_hdr)</code> (<code>:280, 285</code>), and reads 16 bytes fo=
+r <code>DHCP6_OPTION_IAADDR</code> without checking sub-option length:</p>
+
+<pre><code class=3D"language-c">// dhcp6_parse_ia_options, net/dhcpv6.c:266=
+-295
+static void dhcp6_parse_ia_options(struct dhcp6_option_hdr *ia_ptr, uchar *=
+ia_option_ptr)
+{
+	struct dhcp6_option_hdr *ia_option_hdr;
+
+	ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_option_ptr;
+
+	while (ia_option_ptr &lt; ((uchar *)ia_ptr + ntohs(ia_ptr-&gt;option_len))=
+) {
+		switch (ntohs(ia_option_hdr-&gt;option_id)) {
+		case DHCP6_OPTION_IAADDR:
+			sm_params.rx_status.ia_addr_found =3D true;
+			net_copy_ip6(&amp;sm_params.rx_status.ia_addr_ipv6,
+				     (ia_option_ptr + sizeof(struct dhcp6_hdr)));
+			debug(&quot;DHCP6_OPTION_IAADDR FOUND\n&quot;);
+			break;
+...
+		}
+
+		ia_option_ptr +=3D ntohs(((struct dhcp6_option_hdr *)ia_option_ptr)-&gt;o=
+ption_len);
+	}
+}
+</code></pre>
+
+<p>When a DHCPv6 Advertise or Reply packet contains an <code>IA_NA</code> o=
+r <code>IA_TA</code> option encapsulating any sub-option with <code>option_=
+len =3D=3D 0</code>, <code>ia_option_ptr +=3D 0</code> never advances and <=
+code>dhcp6_parse_ia_options</code> spins forever during network boot.</p>
+
+<p>By contrast, the outer option loop in <code>dhcp6_parse_options</code> (=
+<code>net/dhcpv6.c:319-326, 368</code>) advances by <code>sizeof(struct dhc=
+p6_option_hdr) + option_len</code> (note <code>:320</code> also writes <cod=
+e>sizeof(struct dhcp6_hdr)</code> where <code>struct dhcp6_option_hdr</code=
+> is 4 bytes) and checks <code>option_ptr + option_len &gt; rx_pkt + len</c=
+ode>.</p>
+
+<h3>Reproduction</h3>
+
+<p>Environment: macOS 27.2.0 (<code>arm64</code>), Apple clang 21.0.0 (<cod=
+e>clang-2100.3.34.2</code>).</p>
+
+<p>Built a standalone harness lifting <code>dhcp6_parse_ia_options</code> (=
+<code>net/dhcpv6.c:266-295</code>) and passed an <code>IA_NA</code> option =
+containing a 4-byte sub-option with <code>option_len =3D 0</code>:</p>
+
+<pre><code class=3D"language-sh">clang -O0 -g standalone.c -o repro &amp;&a=
+mp; ./repro
+</code></pre>
+
+<p>The process hung indefinitely (<code>&gt; 2.0s</code> timeout) because <=
+code>ia_option_ptr +=3D 0</code> never progressed. Updating <code>ia_option=
+_hdr</code> on each iteration and advancing by <code>sizeof(struct dhcp6_op=
+tion_hdr) + sub_len</code> with bounds checks completed immediately (<code>=
+0.00s</code>).</p>
+
+<h3>Suggested fix</h3>
+
+<p>Compute <code>uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_op=
+tion_hdr) + ntohs(ia_ptr-&gt;option_len);</code> (already bounded against <=
+code>rx_pkt + len</code> by caller), update <code>ia_option_hdr =3D (struct=
+ dhcp6_option_hdr *)ia_option_ptr;</code> inside the loop, check remaining =
+bytes before reading header and <code>IAADDR</code> / <code>STATUS_CODE</co=
+de> payloads, and advance <code>ia_option_ptr</code> by <code>sizeof(struct=
+ dhcp6_option_hdr) + sub_len</code> in <code>net/dhcpv6.c:266-295</code>:</=
+p>
+
+<pre><code class=3D"language-c">static void dhcp6_parse_ia_options(struct d=
+hcp6_option_hdr *ia_ptr, uchar *ia_option_ptr)
+{
+	uchar *ia_end =3D (uchar *)ia_ptr + sizeof(struct dhcp6_option_hdr) + ntoh=
+s(ia_ptr-&gt;option_len);
+
+	while (ia_end - ia_option_ptr &gt;=3D (ptrdiff_t)sizeof(struct dhcp6_optio=
+n_hdr)) {
+		struct dhcp6_option_hdr *ia_option_hdr =3D (struct dhcp6_option_hdr *)ia_=
+option_ptr;
+		u16 sub_len =3D ntohs(ia_option_hdr-&gt;option_len);
+		uchar *sub_data =3D ia_option_ptr + sizeof(struct dhcp6_option_hdr);
+
+		if (ia_end - sub_data &lt; sub_len)
+			break;
+
+		switch (ntohs(ia_option_hdr-&gt;option_id)) {
+		case DHCP6_OPTION_IAADDR:
+			if (sub_len &gt;=3D sizeof(struct in6_addr)) {
+				sm_params.rx_status.ia_addr_found =3D true;
+				net_copy_ip6(&amp;sm_params.rx_status.ia_addr_ipv6, sub_data);
+			}
+			break;
+		case DHCP6_OPTION_STATUS_CODE:
+			if (sub_len &gt;=3D sizeof(u16))
+				sm_params.rx_status.ia_status_code =3D ntohs(*((u16 *)sub_data));
+			break;
+		default:
+			break;
+		}
+
+		ia_option_ptr =3D sub_data + sub_len;
+	}
+}
+</code></pre>
+
+<p>If you could credit me as a reporter for my contributions to security ad=
+visory I will be thankful.</p>
+
+--0000000000003ac82706617cec0c--
