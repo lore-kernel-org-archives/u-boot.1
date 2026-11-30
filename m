@@ -2,247 +2,137 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC75606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 15:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376CC606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 15:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DzgJcegU;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qVt0NEp+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iCPWs/az;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z/BV4nW6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3F75380C3D;
-	Mon, 30 Nov 2026 15:14:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id F155A80CA6;
+	Mon, 30 Nov 2026 15:19:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vJmtfQeFKFeC; Mon, 30 Nov 2026 15:14:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6028880C04
+ id P5fQFeteqEYL; Mon, 30 Nov 2026 15:19:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B958E80AE8
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796051659;
-	b=sUTb+A/jpLRv3Rx0FbxH8myOmqLhmdimoZMYyoyiQucxk4flgQPAhtZDf4aIlZMB+/86
-	 DnPwncUxr98ET8YqhmO2Occ4AVmv77nPexBE9Fr2EMj7RGohoilM5tfmurwjdueGTkxvx
-	 RDSskCIfVfGCmrOXMw4LggVGBBWX+C/1b9ITW8XrDprdH0mCpfU0oHhJCX99RYo5zEL7X
-	 VvWyyNNGadpQdcOQ2vRmMj7MbSOWbmvhZjyKTgEBzgCA3cUZMiilg3We/xSuKYsZwI8mG
-	 sKx7Y8hAILaNKc9AL/bwZaZg8k8WB3YteRxQuSYOqXbEiEA9uIiA82JSb7ZPbYgX9uA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796051964;
+	b=RbmZvaiMMXcUMLGK722onJ+ZYBg22qspl6OKOnr0D0aGcNGPAqF7nO91hb6jUYGoErHW
+	 Ru7+0m+S/Lph8OnBazQMFYAJaBBfdnl5vSC1qFrm7V/OjI7rkJ8uEdP0c98W/qlTr1+Or
+	 u9qcLZZ6LPWHDAMhOkCwy0/H6Evf4wqR/fnstYJ0g1IzeBM0GpIvnHJTAacbQwtZHI0ZJ
+	 Po4aZ5opX4bU6U6OzmCpjtzihWLQgxjKW/TXQTzbgq3uSIdcciGk674Xla7+giUdtanZJ
+	 nFBqQf/8zWavD8Ck4tnSLgQlrFZ0QnsL8eCenha9kXsnd2OCg9YgxgGVZVhtXKheP8Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796051659;
+	c=relaxed/relaxed; t=1796051964;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
-	b=ncAvHEDBT/IgYUHO0A0WRghPrHmygOJcOLRe3JhYYccklywkWHaBkNs86amgB6dMlO+d
-	 FQDjNzVksqNAYViRVyyVv/q5LbZMU625/U4J1eSxrZs/Q9vLKnkg8Ie/HhIW8eOPrvrvC
-	 rjTQ/VlTd7ZRllTpDP1VH/aYFkI578e3iuRuQpd10BjApgHsSHSGbpbQd59xZZtlpZifJ
-	 kp4JV7YI89PERZ5YNGLec5e/lthLhzVdlZ8fSiYPWp7FXQlhSMnXqYMj+leK/Tx0o9DEa
-	 I93wps6hHaS0NjxYybX8JoqaNg53JgzlpR1UgE0nFguL2IXclSaC4n0jFf4Ncp5ykKg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=zU+TuUK8VTR3pD12rEPc9A7wgPExcxvXFkjnCgZ4QJs=;
+	b=PxTx3YyU6BUg2K1v4qvn8f/QmQmrHLpxjbRDuwbRjulIwEfSM0l3wkrhfOzlqVdO26p8
+	 gtefHMOoEAxBnC8F0x60bAgQnZ2be+wMRwaJmwBI8h/S6BuK7z7daTl8a9gU1WKu8Icxa
+	 3gYEUVbzWPV2JTAZHf8nwnV6So2c0JUdF/8I6BYg+yr1PxDSkSTRixCY6WJxTqVh6s2fo
+	 KJZaq0CGQUK/5czrUOPhG3vuaxWA2NX9NoE+BpA0kbg1gPbBrx+s8yDhuY/14piPCF0g6
+	 dFgWpMn3qfTBO2CeVivWeogzoRr+edPSlDje2w6zBr1iCsX5wybB/Zm4abKO+B1HfwQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z/BV4nW6";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796051659;
-	bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=DzgJcegU2opIJENFmsODEa/2dCJWhRbmNkLeiCM3jX0xunBDvWIXQXzrpg9IQru7s
-	 MSlIvOTvj8F/SpROuJ2kf9QC2RCmFffGJiOa8Lx/7bMtxwkJ4pg651Y0ULGRRI5g9e
-	 U8t978mTj+ttXeU9PxLDm02J+EiGQFyQyaFBgGzvKrdWnM3mpqWmNEJWeg2o3gfPoc
-	 cIl1dLWnTbE02cF9H0gRUeh01+w9VF0crNBCiW1uZ6EF6uZGbvdbJXG9KlGeC6Dacs
-	 iUBDW7qqjoQFk+TTFXVSb8OaGkcjBQ1jrd76UnAdB+RIODUHgm8J+6GPf5ndo344wm
-	 t79vbEw/nWbyg==
+	d=lists.u-boot-project.org; s=default; t=1796051964;
+	bh=zU+TuUK8VTR3pD12rEPc9A7wgPExcxvXFkjnCgZ4QJs=;
+	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=iCPWs/azjpSc3Obg+0QGVphiWnWAtEObIGByFKVONb8gLIE54Nt05w2BXIrvTvuGE
+	 T6EE5MgjCQsyw2W/IiWFTObMFCvpg28MeIJj8Swl31YpoGWqpgIKAf2sUDw4askuxV
+	 b4T4Srg1i/xHnoPFoG7nCiMoXSlWj11wSCILzN0jPLomezQD/m6Kfo5RGNvqVrZ4g8
+	 QxiRr58JBaGfX+52SmPerWdqdbvArdOSEwdcxVvA3nozhHFX3ChSf/HVDRuSlOu1Og
+	 l+UE8NUUIymoGmf6CxVwpMtbFlyqf6u0SM4BCxiac2EF05GM6jHdnpwHFn0rxAuFfg
+	 SH39qVbb0GudQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6028880C04;
-	Mon, 30 Nov 2026 15:14:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id A8DC33C0
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B958E80AE8;
+	Mon, 30 Nov 2026 15:19:24 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 21FEF712
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:19:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 99CE34035C
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 1361C80AE8
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:19:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n9EQ_wa_dWnY for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 87B3E402A6
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c112::7"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sG5AZ-xu9oQa for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 15:19:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F272E8096C
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::1034"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c112::7;
- helo=cy3pr05cu001.outbound.protection.outlook.com;
- envelope-from=michal.simek@amd.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
- header.s=selector1 header.b=qVt0NEp+
-Received: from CY3PR05CU001.outbound.protection.outlook.com
- (mail-westcentralusazlp170130007.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c112::7])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 87B3E402A6
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
- b=qVt0NEp+W/cBJQkDM+y2X6JiLrJKncMKbjD15+Esa2J6g3JfpCObjJXHw0opr0dOb8mq/03QSTFEjk/OIHnwsACmfaIRqd5SS6s/kH9HQsgasTxdrgJ8tOYkaaZULyNr3NRY6ysiY8rl/QofcKpw9yr8xlNVj+6NtFOhU/yjkII=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com (2603:10b6:8:47e::11)
- by MN2PR12MB4237.namprd12.prod.outlook.com (2603:10b6:208:1d6::7)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
- 2026 15:14:10 +0000
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48]) by DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48%3]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 15:14:10 +0000
-Message-ID: <472c3ce9-94e3-4d04-bc30-646e34ea38e9@amd.com>
-Date: Mon, 30 Nov 2026 16:13:59 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm: zynq: Add missing handoff script to XSA flow
-To: Sune Brian <briansune@gmail.com>
-Cc: Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-References: <20261112061704.357241-1-briansune@gmail.com>
- <1c755e18-e79b-45f5-9eab-3f0a2d77aba8@amd.com>
- <CAN7C2SD1-32KmrHouwF-aSspvgomCnynB4hnuUHsVZx_VT+_Pw@mail.gmail.com>
- <d5622a2c-959b-444d-bc05-6c8713716bdf@amd.com>
- <CAN7C2SDjuDsN5Y1SuMPq1oKvgu24jih6A0DtBTu2wRA+QdWwKw@mail.gmail.com>
- <55ce4d1e-d0cf-478e-bde1-90e3a17592e8@amd.com>
- <CAN7C2SCYnNK82fp9wk0sQpPip63EgOLiVVju9pE2sWkhN3ps+A@mail.gmail.com>
-Content-Language: en-US
-From: Michal Simek <michal.simek@amd.com>
-Autocrypt: addr=michal.simek@amd.com; keydata=
- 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
- mpwx1d8=
-In-Reply-To: <CAN7C2SCYnNK82fp9wk0sQpPip63EgOLiVVju9pE2sWkhN3ps+A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VI1P190CA0009.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:802:2b::22) To DS5PR12MB052986.namprd12.prod.outlook.com
- (2603:10b6:8:47e::11)
+ client-ip=2607:f8b0:4864:20::1034; helo=mail-pj1-x1034.google.com;
+ envelope-from=nathbappai@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=z/BV4nW6
+Received: from mail-pj1-x1034.google.com (mail-pj1-x1034.google.com
+ [IPv6:2607:f8b0:4864:20::1034])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id F272E8096C
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:19:21 +0000 (UTC)
+Received: by mail-pj1-x1034.google.com with SMTP id
+ 98e67ed59e1d1-3ac78f4c10bso4659890a91.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 07:19:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796051961; x=1796656761;
+ darn=lists.u-boot-project.org; 
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=zU+TuUK8VTR3pD12rEPc9A7wgPExcxvXFkjnCgZ4QJs=;
+ b=z/BV4nW6v03FUmddVGNA9suwUkVyqFtgaUwj6cxKRkQ+o7dLiO76ALUDXMvKc1W9Bf
+ a/1jiVz3jU0/TM1oC66CJEAwFtx8uFZNXJe6JNXLEtolKOeKWCFjcKJyj5zZ9yCgN+x0
+ Y806QraxQCKWj9atlG8KUKYjF5e0Y3M8z7qQboShvcBXAwr2scqUPyxqVk0CLxbQtfoH
+ xFZuicOBt6M5O0O9cWP5AZKg+znynweXntWN3YN+DFkhorD0iANL4x3R6Ww8qO4Lexb6
+ ZP22Yy0rfa7LqTvOJpxCYwthvxOLw3zmRo1hai4hv92y4KQhUTYaLaAB76GRdJ6DRP9f
+ XiZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796051961; x=1796656761;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=zU+TuUK8VTR3pD12rEPc9A7wgPExcxvXFkjnCgZ4QJs=;
+ b=V+3kXlY9P9flYFsQQB1KQSfL29acawwaVbtTg7vEhN5Ip00q3MquorSW/qycylPhMd
+ 6aFw4w70LKYw0KQvX3Ckfw8vuGXlcmauXFNrr19NiplOwBKCaUqo7iMb1xypf2oJYxcv
+ c8k1VpGuHmu4ugSyv87IG9ZygCv8nZKC4bmoX6eeTO+yNzpQLnCJhR2xF6vxUtPIFEWU
+ o+xHbH4RvOVqVm/36NVYgmRXFe8sMhqByGTYNS87JzwFvMeQg0EzPTCrDeh6K+KBYIqJ
+ mgcRQqI8NeFifNEisvKlqm9oN7hYxmGDEdFfws9YoGz4gp3T7m77eXVKBR68JmVp5qt4
+ aKDA==
+X-Gm-Message-State: APuU4Z/qZRCyZlf606i4BnxAmpj07KC+CwdiFQ+xhvOQp7q4/j+1CVMH
+ QyliYVhjpzfJSJdrafRthyrYnqoBvv+rLbxwnQmP7tyMQhXHqEVgn0SRpOLoG7ercbHwr9StazO
+ nu8GUlwE7VJV3gTiKqFt6OWLx22AIlWcIsi+DQo8=
+X-Gm-Gg: AZFdTZfpnT1nifb4nPI9YfvjOwlF8pvFh9i1wGsyVwsBqez0qs5X5oNxWfpSjEYikim
+ 3bo2zFzvxCU05z80g/A1dEqXhjyawuTlGRi9VsAlrTwX0VM6Gu03AHKTZta6w6Esl/cEUH+/102
+ Qs8FKHST0Yu9oQqvPrcQSmVrrD48gkoUFokA9qhPb0ZODv4Xt4lUFO707b5lq68mDix9NHanUlV
+ utln0SDVb5teP6kKXGpCQlpO/km8/3LfF4n+ySlYoOiRduSWbiLzDbSbA/ZYK5YTAOSH820qOLO
+ TBQJU/5FqWYNirlahnecGHdYCo055cFIUMoTBH14rNllVmLpfz9HkhOkArgFbHsadWwAjszjo8g
+ /5eTH/FRMKry8peZLlyw5CrL/n31klQPCFrL37g==
+X-Received: by 2002:a17:90b:4d0a:b0:3b4:1352:6ae with SMTP id
+ 98e67ed59e1d1-3b41c905981mr32279794a91.30.1796051960600; Mon, 30 Nov 2026
+ 07:19:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS5PR12MB052986:EE_|MN2PR12MB4237:EE_
-X-MS-Office365-Filtering-Correlation-Id: 3fd23ee5-2029-498f-eafc-08df4ef49594
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261021135927099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: pwG3pjhTGPPjitqLwiSDtH//tfdozyfJWka+/+sESLe4OaGcvMK8BH7VYdrITq+U+SgWWViqXn0FdDvKGGFiI2e6FhHAIVXyh/TCnLKHtxKdd3fqlGeXWOoadCnrdiznoRK0DCUjo8O6APA/k7yOE0QVwj0UUh4xy7qutZp7jnmwNKzfYDSCVpPB6SsErvu85lNPmifxjwuI1RpwSNExDmpx9dqYIMi7OBqeFRGDuKwtqteIre7Sk7LilYv1Tyh162P5+XeNbRonHRzQXjky8s4Ss0kkdiQ41Jf/Da9jQFbHbvKXMbOehvnE1ZAJoUbojLNALEfGwAWR7mVG2i2dDjMCDC8nPJE84PQ0sWzJzePdb3SwqnhBL1eF6eshLmGObSZo+zVqKZ8cH5ADloey/T+h/EfyE1NrU6qakGF8WngC5Mtt5ac9AUDJwOXOBWWTly22NDd5fAEQ5vUpme/BUb+RRX+FNAKzs/ijvtdMKnbhNp3yu6UfAeF8x/FofFRckJMcRYe7Ci63pUvIYvKHmpWrbMul2gwuC54LZuOo4Ub7zrYS6/6F1DDwLJe0gfSrYLoYCBOWv4U7X9QXAvSFESJak2AryB1GcRxj9dwo9m2Gtp5geIMTQH1neQq3o9UQN70i3RxaRTxmfzet8JZjn6nSyP0j55z7HDXSWR6tudw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS5PR12MB052986.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261021135927099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SDJucmxjb3JicTRtc0hWQ0Jiam1yb0VWV05kVHlSMkJXbjB6WTRLcWF3RHNs?=
- =?utf-8?B?bmdHTFhKdjNBSzNuL1NkazB5ZjVQb3cxVVRiVW5JUHhYMjUyUFhGOU0xL3JO?=
- =?utf-8?B?WlBiaW45ckNXTlFLM1kwcmtDYjNIR3RPZFc0WG1UUWZ1UkxLTDNKMk95dlJR?=
- =?utf-8?B?VGFqZjN5eEFPSVQwRXBjazNvdFhOR0J1eGJyaDdzYW9LbWNJU3l4R0lSOURi?=
- =?utf-8?B?a0FrMUhNMWp1Y1dLVmc0VXZtZVpudlQ2VTZ2Z1hBZFczQ1NsUXFyMkZzWmRH?=
- =?utf-8?B?RklBYkxIL3htSGRoVnJKcXJvK3RzYmVCSlB2RHdQa3RvTC9uM2xaK01HNzBM?=
- =?utf-8?B?V0FmWXJ5TFpNc0ZIZEI2eE5CcU9LcHoyMVQ0YVg5dXA5TkJUc0RkYW5XRkx4?=
- =?utf-8?B?ejVsUURNaU52SVRyL1VBWm5qSGluRjV3ZWF4RFkyeVhiV1piaTJqRWVCV2VH?=
- =?utf-8?B?WmJKb2M0QzNXa1E3d3llakZVd2t5ZUkxaHkrODdPNVBxTVFyb3o1MGJYejVh?=
- =?utf-8?B?T3lXS2xyZzV3bTBOdlBkYUNXVkRNdHo0Y0p5RXNpZmNkMVkzeUI0S2hZTUI0?=
- =?utf-8?B?TG00dTYxaU4yRXFxczh3dmRvay94UGk3MzZrNXZGQUgzQjVOWHhBRTNNSW9T?=
- =?utf-8?B?UlJmRXVSamcrb1R0cmsrdXdEaEgySUQzNzJUZEl4cjMzOXlhMXl4Nm9OZ1pS?=
- =?utf-8?B?T0JaY2RldWZCdHR2NU44T1Ewa25oTlJuTDJxUTJLUUU4WE1kOTJlUWxKUlRh?=
- =?utf-8?B?WGtzTklvYVJtdXB0ZDRIRzEwZndmRzZaelp3Q2lWdndzYlprcUd3SzBWWUtI?=
- =?utf-8?B?czM0TnNway9VV1VRM1VNbk1BRjVRMVpzZ2g0Y2FYa0J2djdaWXNGNUFsQ3BF?=
- =?utf-8?B?Tks2dGk3RmlkWndUSjJtMERtMXlRUG55MXRKeHk4cjlJeUZjc0ZwakNmbDBG?=
- =?utf-8?B?TFJjYU5BQUs0WHpCN08rdWE1OXdRazJkYTg4V01YdDJEd25CRlhoRTRtVXJl?=
- =?utf-8?B?NTF3Q1RxMThpM3hXbGU0R0hoT0s0Vkt2UEwwZkdqZS9sUjZRWkovdCt2OHhv?=
- =?utf-8?B?VjNCZGpqMTdQUjVDR1M0TWJiYnV2OXhhRHZHd1doaklITlV6WmVQMVJMMFg0?=
- =?utf-8?B?cE4vUTRDaGdvNWQ5Q3BRVGdPWHVYWmdaWGwybVZJMXZoSGd4WXhsS0xubnQ0?=
- =?utf-8?B?enYyN1JUbjlPNEZDKys0eUhHamd2UFdoWU15TEpIUHI3c0xrbmxvcmVwblpM?=
- =?utf-8?B?djN3VEE1d1lYSWYvTTVtRzEyOFlsektCTVZ1bVZiUmVDTmJLZTNDTVhxOFJG?=
- =?utf-8?B?Uko0VkdnMWEvYkhJS2w3YWpFZmFKNjEyaXNoTVhFekJUbjBqWlptK0F4Unpy?=
- =?utf-8?B?Z2N6Y0lJT2VSYmEybVhwbDZwdXhXeE9xU0p1MGtFWVJwL3Q3dnR2T2hlbGtD?=
- =?utf-8?B?UTNJaVB1ZjVtZk9rV1d6RlNGdndQU3hIcHZGSFZKOVZ2NDVmcnhOWFRza0pq?=
- =?utf-8?B?MGRibFBPdXVSVmlVeWZzdDlER2RrSEplR2FMb0dzM3dxMDk3V0RzcDk2LzNw?=
- =?utf-8?B?UGJ4OTBIS0h3dlpIRlZMejNLUVN4SFAzQ25YWmg4WndneU1HZmNVYXc4VHV0?=
- =?utf-8?B?Y29WemgvOUFETGVaV3VnVWVFNjhMMjBKTGdVY1kvOHhHd3JzVVgwNGREREth?=
- =?utf-8?B?MUI3VkxiY01jOUFMUnRXT0taRkJ4TUZuTUxSZ3NYcGNSOWZ2d211Y3B0NGhJ?=
- =?utf-8?B?Vk5CVklsQUI0U3JlZ0kyVjFvNk96OTI2YkowSzFvZFdiSlVyZjk0RCtjd1Qy?=
- =?utf-8?B?cHpqWWphY2pUc1A2RzB1eDlVb3Q1eUtHOSttMlU3L3hnOExZS3JSdGJsYWND?=
- =?utf-8?B?UUl3bTdlMmZyT3VYYkdUbVg1M09XRmsyWERvcW9FVkU0am5kYmZ3VzJ4NlFD?=
- =?utf-8?B?QjhvZXZRdW1ubHEvdlpYN1BBRStseVpZT0RJK3R0VWszVER4Y1p1ZG5QS3ln?=
- =?utf-8?B?ZHd0VnBpcHkxRHJjMjB3Z2hzalVVS1NKelo3NHR5VGNaQUp3OHZ0cGM3TkxM?=
- =?utf-8?B?bkNtTG9JYU9qTW9qQVFneE1RZEloZkhLWHlwTzAwODNodlBBQmdlZDRsbEpR?=
- =?utf-8?B?RFZFTEJLQVJzSWJpaEZ1b0V3L1R1TERUTDVrZlk1SllQY3Ewbk5hU2lrV08w?=
- =?utf-8?B?SlNUbzI3YnNPaWJ4bVZYeXNtTnBETmc0QkVGRjBUdkZZSXlDaTUzWGNvYnFr?=
- =?utf-8?B?S2hKMnp6Z2ZtaHNBY1RXby9lMG8wTndIeG5iOGRleFVpNnFLVDd1aVFMNTFW?=
- =?utf-8?B?NXpyNHpzUDVaTFZTem4zenR0UmxMak9TSzBUUW5IdHUyWWcvU0ZoUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3fd23ee5-2029-498f-eafc-08df4ef49594
-X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:14:10.0605 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: efiRfdeCvV/od3N3rScO34ElH91uUmh+UXmBm0Q61OjzW4g9ZeGu/mXDnUtBpuc9
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4237
+From: Biswapriyo Nath <nathbappai@gmail.com>
+Date: Mon, 30 Nov 2026 20:48:44 +0530
+X-Gm-Features: Aa3M54p9UvghuF2QsxH7JkvrZOmiWU9kGPePeqsjOom_5OWcOg23I5YoSLkV07k
+Message-ID: <CALK-3m+C2d93zkDZmv6cMKKRmtusmFv5rS_E4x-=RJB1u7XrXg@mail.gmail.com>
+Subject: EFI runtime services fail in Qualcomm SM6125 SoC
+To: u-boot@lists.u-boot-project.org, u-boot-qcom@groups.io
+Cc: sumit.garg@kernel.org, xypron.glpk@gmx.de, ilias.apalodimas@linaro.org, 
+ trini@konsulko.com, casey.connolly@linaro.org, neil.armstrong@linaro.org
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -252,80 +142,248 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-2.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
->>> Meantime the default setup can be a template for guidance but
->>> customization is still a priority and config.mk is what's built for.
->>>
->>> I think my comments concluded here and if it is still not what the
->>> maintainer feels it should be I am willing to turn this down and pass
->>> on.
->>> Where the patch history aka mailing will be kept and further-wise it
->>> can be reference or reuse somehow.
->> Extracting two files from zip and copying to expected folder is only one step.
->> (And coding style of that files is horrible too).
->> You likely need also different DT, bitstream handling, etc.
-> 
+Hi, I am trying to boot Linux kernel using u-boot in my Xiaomi Redmi
+Note 8 phone (SM6125). u-boot can boot Linux with extlinux but it
+shows error with EFI. Some patches[1] are applied on top of latest
+u-boot main branch to enable regulators for micro SD card. The boot
+and root partitions are in the micro SD card. u-boot was built with
+the following commands.
 
-First of all. You sent me private email off mailing list and I have spent my 
-time to reply to it. After it you reply to this email and CC public mailing list.
+make CROSS_COMPILE=aarch64-linux-gnu- O=ginkgo qcom_defconfig qcom-phone.config
+make CROSS_COMPILE=aarch64-linux-gnu- O=ginkgo
+DEVICE_TREE=qcom/sm6125-xiaomi-ginkgo
 
+[1]: https://lore.kernel.org/u-boot/20261127-qcom-rpm-regulator-v1-0-c150ea719275@gmail.com/T/#t
 
-> I would like to correct this DT itself is board based + user config
-> requirement under u-boot phase.
-> Which means it requires a template and under the prepare phase users
-> manually configurations.
-> This phase user may also have predefined USB or other i2c SPI devices
-> that require manually configuring.
-> So there is no possible automation in these bases !
-> Meantime if early bitstream configuration is required boot.scr would
-> also be required under the u-boot phase not SPL.
-> So as such the bitstream handoff also requires the user to place under
-> FAT which all these are not placed under the u-boot trunk but a
-> partition media.
-> As such your arguments have failed completely.
-> xxx.bit ->FAT / NOR FLASH
-> boot.scr ->FAT / NOR FLASH or even without boot.scr but env
-> Both boot.bin and u-boot.img as well must be packed by user or a tool
-> in u-boot yet this still requests the user to define the media sd
-> card.
-> When coming to QSPI-Flash this even requires an on board transfer /
-> programmer to bridge which even not what u-boot should handle.
+Here are some output from u-boot serial console.
 
-I am reading it as you agree that there is more configuration required to setup 
-things properly.
+=> bdinfo
 
-> At the end u-boot only requires 1 file from XSA to set up the proper
-> system like DDR2/DDR3 osc freq. BUSs etc
+boot_params = 0x0000000000000000
+DRAM bank   = 0x0000000000000000
+-> start    = 0x0000000040000000
+-> size     = 0x000000003dd00000
+DRAM bank   = 0x0000000000000001
+-> start    = 0x0000000080000000
+-> size     = 0x0000000040000000
+DRAM bank   = 0x0000000000000002
+-> start    = 0x00000000c0000000
+-> size     = 0x0000000080000000
+flashstart  = 0x0000000000000000
+flashsize   = 0x0000000000000000
+flashoffset = 0x0000000000000000
+baudrate    = 115200 bps
+relocaddr   = 0x000000013fda4000
+reloc off   = 0x000000013fda4000
+Build       = 64-bit
+current eth = unknown
+eth-1addr   = (not set)
+IP addr     = <NULL>
+fdt_blob    = 0x000000013f57be20
+Video       = framebuffer active
+FB base     = 0x000000005c000000
+FB size     = 1080x2340x32
+lmb_dump_all:
+ memory.count = 0x2
+ memory[0]      [0x40000000-0x7dcfffff], 0x3dd00000 bytes, flags: none
+ memory[1]      [0x80000000-0x13fffffff], 0xc0000000 bytes, flags: none
+ reserved.count = 0xb
+ reserved[0]    [0x45700000-0x45cfffff], 0x600000 bytes, flags: no-map
+ reserved[1]    [0x45e00000-0x45f3ffff], 0x140000 bytes, flags: no-map
+ reserved[2]    [0x45fff000-0x57516fff], 0x11518000 bytes, flags: no-map
+ reserved[3]    [0x5c000000-0x5c9a3f7f], 0x9a3f80 bytes, flags: no-map
+ reserved[4]    [0x5cf00000-0x5cffffff], 0x100000 bytes, flags: no-map
+ reserved[5]    [0x5e400000-0x615fffff], 0x3200000 bytes, flags: no-map
+ reserved[6]    [0x61600000-0x619fffff], 0x400000 bytes, flags: no-overwrite
+ reserved[7]    [0xf3000000-0xf3bfffff], 0xc00000 bytes, flags: no-map
+ reserved[8]    [0x122a00000-0x13e3fffff], 0x1ba00000 bytes, flags: none
+ reserved[9]    [0x13e4c8000-0x13e57afff], 0xb3000 bytes, flags:
+no-notify, no-overwrite
+ reserved[10]   [0x13e57be10-0x13fffffff], 0x1a841f0 bytes, flags: no-overwrite
+devicetree  = board
+arch_number = 0x0000000000000000
+TLB addr    = 0x000000013ff00000
+irq_sp      = 0x000000013f57be10
+sp start    = 0x000000013f57be10
+Early malloc usage: f00 / 2000
 
-And device-tree.
+=> meminfo
 
-> I am terribly sorry to hear that the flexibility is not available to
-> all u-boot users on ZYNQ 7000.
+DRAM:  4 GiB
+Walking pagetable at 000000013ff00000, va_bits: 36. Using 3 levels
+[0x0000013ff01000]                        |  Table |            |
+         |
+  [0x0000013ff02000]                      |  Table |            |
+         |
+    [0x00000000001000 - 0x00000000200000] |  Pages | PXN UXN    |
+Device-nGnRnE | Non-shareable
+  [0x00000000200000 - 0x00000040000000]   |  Block | PXN UXN    |
+Device-nGnRnE | Non-shareable
+[0x0000013ff03000]                        |  Table |            |
+         |
+  [0x00000040000000 - 0x0000005c800000]   |  Block | RWX        |
+Normal        | Inner-shareable
+  [0x0000013ff0d000]                      |  Table |            |
+         |
+    [0x0000005c800000 - 0x0000005ca00000] |  Pages | RWX        |
+Normal        | Inner-shareable
+  [0x0000005ca00000 - 0x0000007dc00000]   |  Block | RWX        |
+Normal        | Inner-shareable
+  [0x0000013ff04000]                      |  Table |            |
+         |
+    [0x0000007dc00000 - 0x0000007dd00000] |  Pages | RWX        |
+Normal        | Inner-shareable
+[0x00000080000000 - 0x00000100000000]     |  Block | RWX        |
+Normal        | Inner-shareable
+[0x0000013ff0a000]                        |  Table |            |
+         |
+  [0x00000100000000 - 0x0000013fc00000]   |  Block | RWX        |
+Normal        | Inner-shareable
+  [0x0000013ff0c000]                      |  Table |            |
+         |
+    [0x0000013fc00000 - 0x0000013fda6000] |  Pages | RWX        |
+Normal        | Inner-shareable
+    [0x0000013fda6000 - 0x0000013fe00000] |  Pages | RO         |
+Normal        | Inner-shareable
+  [0x0000013ff0b000]                      |  Table |            |
+         |
+    [0x0000013fe00000 - 0x0000013fe62000] |  Pages | RO         |
+Normal        | Inner-shareable
+    [0x0000013fe62000 - 0x0000013fe63000] |  Pages | RWX        |
+Normal        | Inner-shareable
+    [0x0000013fe63000 - 0x0000013fed2000] |  Pages | PXN UXN RO |
+Normal        | Inner-shareable
+    [0x0000013fed2000 - 0x0000013ff00000] |  Pages | PXN UXN    |
+Normal        | Inner-shareable
+    [0x0000013ff00000 - 0x00000140000000] |  Pages | RWX        |
+Normal        | Inner-shareable
 
-If you think that users should be aware what they should be doing please update 
-documentation.
+Region                Base          Size           End           Gap
+--------------------------------------------------------------------
+video            13ff00000             0     13ff00000
+code             13fda4000        15bd20     13feffd20           2e0
+malloc           13f585000        81f000     13fda4000             0
+board_info       13f584f90            68     13f584ff8             8
+global_data      13f584c20           368     13f584f88             8
+devicetree       13f57be20          8df0     13f584c10            10
+stack            13e57be10       1000000     13f57be10            10
+lmb              13e57be10             0     13e57be10             0
+lmb              13e4c8000         b3e10     13e57be10             0
+lmb              122a00000      1bac8000     13e4c8000             0
+lmb               f3000000      2fa00000     122a00000             0
+lmb               61600000      91a00000      f3000000             0
+lmb               5e400000       3200000      61600000             0
+lmb               5cf00000       1500000      5e400000             0
+lmb               5c000000        f00000      5cf00000             0
+lmb               45fff000      16001000      5c000000             0
+lmb               45e00000        1ff000      45fff000             0
+lmb               45700000        700000      45e00000             0
+free              40000000       5700000      45700000             0
 
-If you want to have all in one solution use distributions/tools like EDF, 
-Buildroot or whatever else you like. This thread is about the ps7_init file, so 
-you clearly understand how to configure SPL. Two files from the XSA are needed 
-to make it work. If documentation is missing something, feel free to send a 
-patch to improve it.
+=> efidebug memmap
 
-> I am also 100% not convinced how generic it is possible on current
-> "ps7_init_gpl.c" when dual MMC or ULPI or ETH is restricted on limited
-> MIO when different setup for ZYNQ7000 series.
-> However I am still okay that maintainer biases =]
-> While it is well known, maintainers had the highest rights to pass or
-> hold patches and sometime it may not require any reasoning =]
-Please keep the discussion technical and avoid sarcasm. doc/CONTRIBUTE.rst asks 
-for respectful exchanges.
+Type                    Start            End              Attributes
+======================= ================ ================ ==========
+ConventionalMemory      0000000040000000-0000000045700000 WB
+BootServicesData        0000000045700000-0000000045d00000 WB
+ConventionalMemory      0000000045d00000-0000000045e00000 WB
+BootServicesData        0000000045e00000-0000000045f40000 WB
+ConventionalMemory      0000000045f40000-0000000045fff000 WB
+BootServicesData        0000000045fff000-0000000057517000 WB
+ConventionalMemory      0000000057517000-000000005c000000 WB
+BootServicesData        000000005c000000-000000005c9a4000 WB
+ConventionalMemory      000000005c9a4000-000000005cf00000 WB
+BootServicesData        000000005cf00000-000000005d000000 WB
+ConventionalMemory      000000005d000000-000000005e400000 WB
+BootServicesData        000000005e400000-0000000061a00000 WB
+ConventionalMemory      0000000061a00000-000000007dd00000 WB
+ConventionalMemory      0000000080000000-00000000f3000000 WB
+BootServicesData        00000000f3000000-00000000f3c00000 WB
+ConventionalMemory      00000000f3c00000-0000000122800000 WB
+RuntimeServicesData     0000000122800000-0000000122801000 WB|RT
+ConventionalMemory      0000000122801000-0000000122a00000 WB
+BootServicesData        0000000122a00000-000000013e400000 WB
+ConventionalMemory      000000013e400000-000000013e49a000 WB
+BootServicesData        000000013e49a000-000000013e49c000 WB
+RuntimeServicesData     000000013e49c000-000000013e49d000 WB|RT
+BootServicesData        000000013e49d000-000000013e4a0000 WB
+RuntimeServicesData     000000013e4a0000-000000013e4c2000 WB|RT
+BootServicesData        000000013e4c2000-000000013e57b000 WB
+BootServicesCode        000000013e57b000-000000013f5cf000 WB
+RuntimeServicesData     000000013f5cf000-000000013f5d0000 WB|RT
+BootServicesCode        000000013f5d0000-000000013fda0000 WB
+RuntimeServicesCode     000000013fda0000-000000013fdb0000 WB|RT
+BootServicesCode        000000013fdb0000-0000000140000000 WB
 
-Thanks,
-Michal
+* Error in Linux kernel log
+
+<1>[    0.229001] Unable to handle kernel paging request at virtual
+address 000000013fda50f0
+<1>[    0.229054] Mem abort info:
+<1>[    0.229066]   ESR = 0x0000000096000006
+<1>[    0.229080]   EC = 0x25: DABT (current EL), IL = 32 bits
+<1>[    0.229096]   SET = 0, FnV = 0
+<1>[    0.229109]   EA = 0, S1PTW = 0
+<1>[    0.229123]   FSC = 0x06: level 2 translation fault
+<1>[    0.229139] Data abort info:
+<1>[    0.229151]   ISV = 0, ISS = 0x00000006, ISS2 = 0x00000000
+<1>[    0.229167]   CM = 0, WnR = 0, TnD = 0, TagAccess = 0
+<1>[    0.229183]   GCS = 0, Overlay = 0, DirtyBit = 0
+<1>[    0.229199] user pgtable: 4k pages, 48-bit VAs, pgdp=0000000100212000
+<1>[    0.229217] [000000013fda50f0] pgd=1000000100213403,
+p4d=1000000100213403, pud=1000000100214403, pmd=0000000000000000
+<0>[    0.229258] Internal error: Oops: 0000000096000006 [#1]  SMP
+<4>[    0.229277] Modules linked in:
+<4>[    0.229298] CPU: 1 UID: 0 PID: 12 Comm: kworker/u32:0 Not
+tainted 7.3.0-sm61x5 #1 PREEMPT
+<4>[    0.229322] Hardware name: xiaomi Xiaomi Redmi Note 8/Xiaomi
+Redmi Note 8, BIOS 2027.01-rc3-00017-ga05bd7b70447-dirty 01/01/2027
+<4>[    0.229346] Workqueue: efi_runtime efi_call_rts
+<4>[    0.229377] pstate: 80000005 (Nzcv daif -PAN -UAO -TCO -DIT
+-SSBS BTYPE=--)
+<4>[    0.229397] pc : efi_call_rts+0x1b4/0x2d4
+<4>[    0.229418] lr : efi_call_rts+0x50/0x2d4
+<4>[    0.229438] sp : ffff8000800c3d30
+<4>[    0.229451] x29: ffff8000800c3d30 x28: ffffc48350c06000 x27:
+000000007fffffff
+<4>[    0.229480] x26: ffff0000c0141dc8 x25: ffffc48350c0c000 x24:
+ffffc48350e8a000
+<4>[    0.229508] x23: ffff0000c0cb6605 x22: ffff0000c0052400 x21:
+ffff80008006b9d0
+<4>[    0.229537] x20: ffffc4834f216968 x19: 0000000000000000 x18:
+ffff8000800ad020
+<4>[    0.229565] x17: 00000000a607748c x16: 00000000a607748c x15:
+00000000c0212000
+<4>[    0.229593] x14: ffffc4823d800000 x13: 0000000100212000 x12:
+ffffc48350a66000
+<4>[    0.229621] x11: 000000000000012c x10: ffffc4834fcf3f38 x9 :
+ffffc48350126db8
+<4>[    0.229649] x8 : 000000013fda50a0 x7 : 000000011f0ec698 x6 :
+000000011f0ec698
+<4>[    0.229677] x5 : 0000000000000001 x4 : ffff80008006ba48 x3 :
+ffff80008006ba3c
+<4>[    0.229704] x2 : ffff80008006ba40 x1 : ffffc483504deb1d x0 :
+ffffc4834f1af99c
+<4>[    0.229734] Call trace:
+<4>[    0.229747]  efi_call_rts+0x1b4/0x2d4 (P)
+<4>[    0.229770]  process_scheduled_works+0x204/0x4f4
+<4>[    0.229792]  worker_thread+0x27c/0x3f8
+<4>[    0.229812]  kthread+0x128/0x158
+<4>[    0.229830]  ret_from_fork+0x10/0x20
+<0>[    0.229857] Code: f9474508 f9400aa4 f0003f41 912c7421 (f9402900)
+<4>[    0.229878] ---[ end trace 0000000000000000 ]---
+<3>[  122.011007] efi: EFI runtime service 6 wedged in firmware;
+disabling EFI runtime services
+<6>[  122.011084] efivars: Registered efivars operations
+
+The same u-boot source works with QCM2290 and MSM8937 SoCs. Please
+let me know if I need to provide more information.
+
+Thank you <3
