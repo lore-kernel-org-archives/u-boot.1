@@ -1,248 +1,212 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E5CF606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 16:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B937D606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 16:27:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Wu5LCFGn;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TwUsBSNt
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mgJ5J8wZ;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jcokR0fx;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cCh8KCG0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 306D3605E0;
-	Mon, 30 Nov 2026 16:20:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 15B12406CA;
+	Mon, 30 Nov 2026 16:27:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id s5bWg1UOL5jo; Mon, 30 Nov 2026 16:20:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0286460715
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796055608;
-	b=HHG34eZMU6JuRRw9I7ytPtw1VNwI5GjPJL+X80viWXDs+roLo1WVyI7e0v9fPNniuqae
-	 dWseKekiNTMkGAfeSbZBbIjQD+OgkaQTvQ6+vwqi64PTZBb/ecFuU6ATxc6ZSAFM/393e
-	 B0zKtJzME0eP5yB7jpraFUK6lUj1Vexs2GhTlOt/sneTUDFcvBpNXV2Two5SRXCWkPDIW
-	 Wjbou5JUQ2p2yrUlIvL/thiMxgby9IFO9mCj7nzlB60Q5ahF6Twu48Zbz6UW5RH9NWTr1
-	 YzAM3fOBVotpBEmq5ixbxsziH3QRVbgAnGmHtZN44fU74XzZ6+o0vpcjcXA4leQCt3g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CBodcM8NHo7T; Mon, 30 Nov 2026 16:27:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 29C09406A8
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796056027;
+	b=GdQWqjUj52ljRHCJPrLLyu1R4+kM+OVEwyMvpNsol/e0WF6ZsBtcWI8QzdZ8JCSugdRy
+	 gcuAJRh3S26E47vnhs6VzXjQdOnBQQjKbQ6cAHCqC3XZFCWEpUQGkkCgjPw7EivCXBOyb
+	 rugT64swPm3zUmuEC/lhWZNg8MJSMdSOtFvTB4TYIsbqc04++o4talApKCCySr0fA+8tR
+	 7HyD4cCJHjYbaA2VOyBIl0/RaeubW+1h7OwHSd6O6kD4Qn79N54VAU3DT2Ryw0ebi2e4f
+	 b/9WY47EP1T29Dlc9aQAEFvQJvVJUPlyHUN714y0Rs1gbF1/ehZ2JZiS2u4VKXS+dvg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796055608;
+	c=relaxed/relaxed; t=1796056027;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=SHp8y/CKo8rv0K65dp8NVjZ4+DY+wMLOeSaJk6LqQQ4=;
-	b=lgCb3oJcDjmiqdXcc/1FiIxjrTzR3A/Etr/8CtccKXjd0r1Cujh6O9uJ2KwZ6uMKnGGg
-	 EDnXmXIgRdAjYB0mfo/ZzYr9/kWbgI+5cvvzP1DcCBqeVrMKEgFjmZxKy3KYWOUoeW9dc
-	 EQ47kxhWhYHvQoRjYgl4tTG/HbYkRDxhO7ydghWLu9PpwvIKInkMlSwdwLgWVBrzVpqQg
-	 tQPuIzKGQ3/SZWLFEGheuWdkG0yO2Q+DIAahKfXUI/kWZT1SRsN/Wgp9taj+4WkzCHtV7
-	 tXWWeq3gmIdmj0kUXrwnltkNNtUiSuUK4T9FWNB+nVRlP9qVtr/if8axt3T9j81889g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=uv8F6g8Wi+AD2ra8d8Tq6LAPgjtKG6pBCrjGoBK0MLs=;
+	b=O3nHu7ZaV8QpwKNK/TtP8Rkrf/M0273KoHgdRy6VqBDT8SFJFH5t9YYD5g8dmLqQopgE
+	 +tRO63WBAPx34BZX5vI3A3/DwfpRtjBOmZ4RfvA/+ZNy60PnrvIIbskAWx3U/HL9vWDOi
+	 B/oPKa8SAsN1WDiWA8SIvQ1oJm6wpvR2HWGWF+ABxuGbouSc2cFTHS4kWsQjpODpN9Spv
+	 Y3wQhNnXfDgYyDWRjbIxLqYrAeyDf4/xu48aV6MaPU+OjVvqkRQk+E7MG7aCt82Uh56wl
+	 Zg4E9DE2WTPXt315b0TOq6upeYgW6V3Vr7ZSC2joMHIWp9a96Ua/5UftA+7Mlg+oO0g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796055608;
-	bh=SHp8y/CKo8rv0K65dp8NVjZ4+DY+wMLOeSaJk6LqQQ4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796056027;
+	bh=uv8F6g8Wi+AD2ra8d8Tq6LAPgjtKG6pBCrjGoBK0MLs=;
+	h=Date:Subject:To:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Wu5LCFGnpljcbmlKYI7pnRranIlJ8KxJP6UvWIlilTPL9Aas1nHSkkhx7Ai5Jfkdx
-	 bn2Dwrj9BSxhK//DAQL2h+U/9N6MtWK8dp/qpceUWwZLPYvXSRiKA4YI6WDCSgKhGO
-	 Km8zkzJ4DZeUiSYyzf09XzNbFB6/x+dekOat9sZsCp1JEEb6BMhnxKsum2r4WM0OYa
-	 o064TjNFtp5fMwJjQCLWNDK3hgkIS2VagOIYEE+fldyNyLLtjHPVMq4cdnVFfnx3jk
-	 zN0+/wfjCrTF/Hp+CDO3l+MpfjFv6HM432mKLVHugl3n7SiAYz3TyCNOjQO/xbjyhQ
-	 e7HzQ+qmuzvPg==
+	b=mgJ5J8wZeEO3JPtsIQJ5dZ/nTjfmwV5u0uHNqUlehJS1yAWu2PcJFZOv3wkz2qfRW
+	 ogNldc/Z0P2Cpv5YCwNWZ/Tf3/L+k+op4taFGFIsD3QQ9gRJY4P5ZZe7z0pYSLWnd9
+	 v40weR0V92EpLk7miy4hBGVG6sitH8yJbRALDHyzYSuApWZ+iE+CnMyd1o/xvxdh2j
+	 iySD6VzEFswoIY/O6KBMtvTZcNv0NeH2vDJ9U4N/5TYhtCeBw6r2fIqAXvC/6uTBUm
+	 7dqTVQwQuZtsCnkDRHIcS2Onnw5LKXiaAcxa8t9ETfN44z8rbyoXbLLEJ9yXqoAyd4
+	 3nxQxkjGSvNfg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0286460715;
-	Mon, 30 Nov 2026 16:20:08 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 70A84712
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:20:06 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 29C09406A8;
+	Mon, 30 Nov 2026 16:27:07 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 141DAA11
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:27:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5609E4016D
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:20:06 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 054EC80DAF
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:27:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id g6eHI7zjCfFQ for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 16:20:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org EF324402A9
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=40.107.208.61
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=40.107.208.61;
- helo=ph0pr06cu001.outbound.protection.outlook.com;
- envelope-from=michal.simek@amd.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
- header.s=selector1 header.b=TwUsBSNt
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azon11011061.outbound.protection.outlook.com [40.107.208.61])
- by smtp2.osuosl.org (Postfix) with ESMTPS id EF324402A9
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:20:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=SHp8y/CKo8rv0K65dp8NVjZ4+DY+wMLOeSaJk6LqQQ4=;
- b=TwUsBSNtPeYaQfBxJw/rX1N7fgxrTfH0gofZT6+pZnKwpDf99FjQL7LvwcbP1Hy7g/SeIhtHDRMZeecEmV7/74ohTvB1T7faOoMKEIOQjLZN7401wyiEN/HnTxbmj1xnecfaWM5jkO/PkeyWTykGQ1SYC98v66b/RIKNYqv72+0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com (2603:10b6:8:47e::11)
- by SA5PPFD911547FB.namprd12.prod.outlook.com
- (2603:10b6:80f:fc04::8e4) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 16:19:30 +0000
-Received: from DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48]) by DS5PR12MB052986.namprd12.prod.outlook.com
- ([fe80::4e51:5777:a687:af48%3]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 16:19:30 +0000
-Message-ID: <15f9fe75-f2e7-4fa6-befc-2ba628d6a49d@amd.com>
-Date: Mon, 30 Nov 2026 17:19:21 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] arm: zynq: Add missing handoff script to XSA flow
-To: Sune Brian <briansune@gmail.com>
-Cc: Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-References: <20261112061704.357241-1-briansune@gmail.com>
- <1c755e18-e79b-45f5-9eab-3f0a2d77aba8@amd.com>
- <CAN7C2SD1-32KmrHouwF-aSspvgomCnynB4hnuUHsVZx_VT+_Pw@mail.gmail.com>
- <d5622a2c-959b-444d-bc05-6c8713716bdf@amd.com>
- <CAN7C2SDjuDsN5Y1SuMPq1oKvgu24jih6A0DtBTu2wRA+QdWwKw@mail.gmail.com>
- <55ce4d1e-d0cf-478e-bde1-90e3a17592e8@amd.com>
- <CAN7C2SCYnNK82fp9wk0sQpPip63EgOLiVVju9pE2sWkhN3ps+A@mail.gmail.com>
- <472c3ce9-94e3-4d04-bc30-646e34ea38e9@amd.com>
- <CAN7C2SBacPjuEKzunJ1JRfa=YvE+KZGt-Kw9OctvHxS4Krjmcw@mail.gmail.com>
-Content-Language: en-US
-From: Michal Simek <michal.simek@amd.com>
-Autocrypt: addr=michal.simek@amd.com; keydata=
- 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
- mpwx1d8=
-In-Reply-To: <CAN7C2SBacPjuEKzunJ1JRfa=YvE+KZGt-Kw9OctvHxS4Krjmcw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: VI1P189CA0008.EURP189.PROD.OUTLOOK.COM
- (2603:10a6:802:2a::21) To DS5PR12MB052986.namprd12.prod.outlook.com
- (2603:10b6:8:47e::11)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Xgt81wMUDr2r for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 16:27:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2AD9880DA7
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=205.220.180.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
+ helo=mx0b-0031df01.pphosted.com; envelope-from=gopinath.sekar@oss.qualcomm.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=oss.qualcomm.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
+ header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
+ header.b=jcokR0fx; dkim=pass (2048-bit key,
+ unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=cCh8KCG0
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 2AD9880DA7
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:27:02 +0000 (UTC)
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6AUFk1Bk3851781
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:27:01 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ uv8F6g8Wi+AD2ra8d8Tq6LAPgjtKG6pBCrjGoBK0MLs=; b=jcokR0fxi2BAvlyY
+ k/ZhmFoNR4CPvSVrP98wtqyIU9/GYeH7zsc4ZJlaxYwvZ2YPFzridoivPQa9Tng2
+ +t8vwel3AbOb0zQ4LxnlfuRtaMnrLsDSDT8W38P+mpmQmByHc/wRHiGEuOiesm9D
+ W+c3//hzz38GADdWvn/xD47JRf17YU65Z56P0oDuS30KtgkJMKUAPSwzZBdeNqCL
+ BSo7T325naeKSYx0MP3w5HCujgoVc2w2cMGefBMN9TeRYn+SW6NJiDrlQpvc0vxR
+ YbZLP2u6U34TVue7b5S1N0edSnuD4NNGBZnaG8XxZHAZgp2yaULWNMxIIRB4gkU7
+ v4BZ2g==
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
+ [74.125.82.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpjnr2-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 16:27:01 +0000 (GMT)
+Received: by mail-dy1-f199.google.com with SMTP id
+ 5a478bee46e88-3838b531addso988020eec.2
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 08:27:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796056020; x=1796660820;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:to:subject:user-agent:mime-version:date
+ :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=uv8F6g8Wi+AD2ra8d8Tq6LAPgjtKG6pBCrjGoBK0MLs=;
+ b=cCh8KCG0UgGdBCiha9ZncSUcHZgII3RVIQ6goYFW2aIft68I7wWC1jaQtF78GkIrFw
+ PWvPV9xZ7qfRbhcJfQ0bDDvP3bxu/4hpN+vjbZynPQCZlfzAGjp1YbzAaLzjqPtaRGRO
+ r6s3pWxz8W5PBQ9/pgVJJwp4Jc+WvK3j7mjzfezwxob7PtOMzVUaIHAMFDgICIXDu6Mh
+ Vw8N/RC6mfOC9EcK+2puGEg4gcmyu38rbTGHhMB2YOgSfoqUj5dAeOTX8SB2PCO+Nhi5
+ GVYWeZL0WpnKpjxe+RijSLwGCJ0mgJTNDxjBkwV4JfFvQfP1PXxrtPhttqK5aeWD+h99
+ eIZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796056020; x=1796660820;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:to:subject:user-agent:mime-version:date
+ :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=uv8F6g8Wi+AD2ra8d8Tq6LAPgjtKG6pBCrjGoBK0MLs=;
+ b=xrwTEELf5mL1U4Zt6zwp8W7wm7tjiIm1QEvaKZ7ksB2LztmkngNPm8pKo51lnbBmch
+ WPs+E4oXUf6vIf9ForIQgNPVMFP/pBEFwFEWCB6gsetH4JGL++wytka+5gDDzzQy06/+
+ Bwvbkmgnd1fFGlhrz3QV95lH/+dtfbMJfyWmdakKOC8O2eh2B17r9qFaI4mAyu4LhZSc
+ D3JmmIkE6juN0/uGIoxQIoNqyqx5dz4HtcbcH++yYo4imQuPVVt+4O5nPmbr1dULU8Gu
+ YiuV6CfhA9rAZ+gZnjPdc9LugDkqZoQ4oEBTRBQoSw34j7uDS41K03EjTjfjheJX2hfI
+ TSTg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFqUx0W9soHkw4GYSp9f7LJgACaYNJtU37nYlIv3imPpd6V6ejTTWHllGSaRQOjnV0npd/Couo=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9r4kjTqZ3LcFGYxdJGSM29sB5Ip/s8BHPzSZIfE4v7VKLfTuNg
+ mOURzh+dS82z3SNG3nXXpTLC49fZV1CyGf7+1p7QGMIBQqxmF91z75AA5ERBYxTakPAqXtpsakZ
+ sFTvN6pKbpqmjEw7xpggQvshKgbEEdD8i0BzA1A77crvv0NLoZr8DN2Rt1aw5v3H2AsCqHcxayW
+ BTIdQ=
+X-Gm-Gg: AZFdTZeWrm5q+Gkhw/TAeDoiF/QPK9T+7KKH/lA0+KSSxPs9aag+VY0vsZSJ722L7eM
+ /GzfjyI+n72W7tvoqQa7LmvDPh1ZApRBhQnABMvu1AC8f10Hfr45r31Qyuxfnj1OcDeg6lH7mxV
+ x45mcb1RgwYv7OBmbYE1uzsxhA2qvWEhdkpbhJAZ4QLvjOgPVQejPA1CHb8Cj/iijyn3kRatvMj
+ LeiuTI0hbnoUNKMUa738hrckUSr9MFVX4FkGp5QpPVAoBoiODfmZpCWJedM6c9YDT0AAeTAU5yq
+ rDTB1UI4nm/1PrHdKcl7v3WMtM3BsTXo3zh+DKltzSFHvSm6VgP6j5fEnuqfeuuwMlIqv5J7dVm
+ RSzlDUpSbAvf1MDaqFAG6OEf89VJno/WEjcEbGh0K7JnWyGPHrXj4aSOOZoCupD1VmRnm2BqUFv
+ /dVJPOjg==
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr4492349c88.0.1796056020026; 
+ Mon, 30 Nov 2026 08:27:00 -0800 (PST)
+X-Received: by 2002:a05:701b:450e:20b0:1b5:b37f:4934 with SMTP id
+ a92af1059eb24-1b5b37f4b87mr4492300c88.0.1796056019303; 
+ Mon, 30 Nov 2026 08:26:59 -0800 (PST)
+Received: from [192.168.1.3] ([106.219.178.136])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-385666e7f59sm106394487eec.6.2026.11.30.08.26.55
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 30 Nov 2026 08:26:58 -0800 (PST)
+Message-ID: <e7ae0aa1-e733-47fa-9c27-d1938c67d1f7@oss.qualcomm.com>
+Date: Mon, 30 Nov 2026 21:56:53 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS5PR12MB052986:EE_|SA5PPFD911547FB:EE_
-X-MS-Office365-Filtering-Correlation-Id: e5a6788d-272e-464a-2538-08df4efdb5f9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|23010399003|366016|1800799024|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261021135927099003|261026121527099003|261026140227099003|261022113327099003|261022105027099003|261022075727099003|261009223027099003|261028144727099003|261102123227099003|18002099003|22082099003|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: Z+CVsKZBdAIt+Z/jwLYrgz44vs0RtiyCp6VFnDKle63tUSfpfgLqs1LsH/+9cSMJGJTSqq/LcDzZ/HGY6VUTptq05E7lZBHLdS3vcp+ZbZpe3wVw9//T7IJe3fmJCBJcTYEB81a+Cu90c1Jarn/VUoZnW0A8Y2HK62/HCEpwf5JsthHv/QeCNE93+5zaAzCxdD6UgBJ2hQtNVyUTt9g+n8dZJbH7Czlx/3sQexbQO3o3+HIy7lN3WBN9wZ9qWb3uFm7JrJ9iyCXUtyLOqKcRsxRg9JGBPnj/Z2CYxZ5MpZeQWYwhMzqvmoH5akcUYYYUqp2S4LNPsT78b9d8H96/QeG13aCCL7ngcz0ZIViDsTmS2xjrEzrgOJsKgn7Vrk1gLEaQgObLb9TeJfp8gtIBJT0y+N7BFZGuDRFDsjRzocIWJSYCWbAyYXzlFXdrgzFAGccNBI2ozu6VY9VLacdcS1g7n5D/lxj3Bfv5GSjPtm8CR5Z5ObroQzp9H48vAWLzerurNUtX33L7VwqRj6AncakxvUmnl53z3jqIdor4jRI2DORC5X14wKszh+8ndRlh5JKU3CCUplkyNS13WJYCxinz+65h72ZjjqXGqKSCYeOxU7zVlQAMTYJrepLStJ10
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:DS5PR12MB052986.namprd12.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(23010399003)(366016)(1800799024)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261021135927099003)(261026121527099003)(261026140227099003)(261022113327099003)(261022105027099003)(261022075727099003)(261009223027099003)(261028144727099003)(261102123227099003)(18002099003)(22082099003)(4143699003)(6133799003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bVZVcWxORTBjMC9NQXNqRk5mS0FSYnN2RFpiMGo2WDNXMllvczgrUHEzbEJq?=
- =?utf-8?B?a3RlRnNjcWZZN1MyaDMyczlrZit5SDNpSDBmc0dqMklpS3U3TnVQWUZENkVE?=
- =?utf-8?B?cnhzZ2ZUbm1mV0RveWxXdzYyWFljMHFzdStVVklsK1RVS2N4UDMvMFpYZUM3?=
- =?utf-8?B?eU9qd0hHMWpTSWtwdVdWZWRCbXpiOTlKa1BGbXoyNC9sQkNwSWZERDRPbEhQ?=
- =?utf-8?B?ZjR1VEZEaDlWZnFGRk5PeXIxa2tiUmJYZjlxMXFwRExhOGVjZ0VoYWZveEVi?=
- =?utf-8?B?aVY1a0NyaEpDRUNMbGhtdDRCY282L0doWWJEQlIzN3J5bkMyMWRURE5ONVJy?=
- =?utf-8?B?aEY0SjlyVFdUUzV4dGxmTVZSWmZIQlFNelg2TUpnODJwc3BxL29obFBnWEh1?=
- =?utf-8?B?d2I0Y3hjc25CN3VUVEZBSDBGTVpLYWZ1K0hCcDZxakZEVXp1clpvUi90aFln?=
- =?utf-8?B?VVlCWENQZm9KTkxuK2htZi9DK0N5MmU2T0x2Rzg2MW9hOENBM21vVHY0RDQx?=
- =?utf-8?B?elZJaWFZVWYxZWhhTG81TllvTFYraDJHd3JBVGZsWGNKMGFoS3RPa0tpaCt6?=
- =?utf-8?B?azhuT3UzWkZjVDFBSG53NmxORjNFTC9WMWpOb0pDUXhlSWQ5bndsTTN2L01T?=
- =?utf-8?B?Q2ZaRmY0R3dmN0ZqV0VyTU8zRFNJZ1JjY0JjK2ttTzVtWkhlZzVNOGJ0d0h5?=
- =?utf-8?B?Z2g2WlM2YTE0NVBnYWZaU0ZiQnlyM1dPNnRuTVU0bU1kdGVWblpIZnBwUWVO?=
- =?utf-8?B?YWdkYm1SWXpidlZZdHZmM0lEKzlpeHpnMXpOTHF0dnRHTmk4N1Q2NXZ3OTZS?=
- =?utf-8?B?bHh6NmUrU2lJeW5zcEIxNmxpWmNEeUdkY3FOR21jR2RjVFgyL1RCamxYUWI1?=
- =?utf-8?B?SHAvdUdkeFRuM2o5UktDcHdNMTV3cVZhUnVPRDVCYW8wcUFqc1pQODVuaWJr?=
- =?utf-8?B?RHdnd2s5UDJhNm1PNmRjdjRrQmlxTUJrYUsxbjFPR1BtMzQ2ZndmamNYVmlT?=
- =?utf-8?B?QlNvaXZTanVCTmkzY1VPOWN1SytzTTJ2WUVZa3pmYUlDUVJ6V3U0ZFBmWEVs?=
- =?utf-8?B?TzVUUzkxTDBsam5OU0dKMFVwTWNVNkcxYmhvOXBPb29VK2lSTy9nMFFXbzF4?=
- =?utf-8?B?cGpXMks0MnQzZ29GRDNZNWRXK3RwQ0dwT01JYlVvekUxNmN1Y2hKd2RUeXV0?=
- =?utf-8?B?dGRGVEtock5WdWZEcXFVVGZZWklJRWNRQ1VpRjRGcHFhcEFhb0JpNHE3K2lp?=
- =?utf-8?B?RDVpQW80VUdyeFZjbWdZUFRvODZpQ0lCaExDTURIK3JBcVJYY3ZPbUZwNC92?=
- =?utf-8?B?U09FMHZaYVRIV3RBV0lxUGgxNnRQM1g5NWxUb1VScXZ3WFd2c3BzdHYyM3hG?=
- =?utf-8?B?SHlVbDhZT0ZpZm8zc2dCTXUvTXk0Z09Ybk9abzg1bWF0dklWOE5GNWZ1b1lK?=
- =?utf-8?B?YU1FRjdGR1duY3AyZ1JmNGZ5WUMrT1NqK0dJdlg0elBwOGlFdUZPRlJkTk5W?=
- =?utf-8?B?ZW9iRnNWVHhCVDROamlvZnRaR3JVN0ZtU01WQUVCWFhBU0JaRThYM0EvcE81?=
- =?utf-8?B?MnVyNjQ2M3pscUJXMDZoaGtZd2VxRUxUbW1aS2thZkhPVjBuOFQrdlE0cFRq?=
- =?utf-8?B?S256WVg0dU5ybVZZd2hwZklKYU52T1N4V2I5OEwwa21vb3BST21nQlVxV1VP?=
- =?utf-8?B?VkpNajV2Q1YxRUtlbEVmbmFNYlJRMmhNSDE5QUMvNk02aC95UWswaUhnUG9R?=
- =?utf-8?B?NmEyU0JoUHlvVHVRdWM5ZkxlMXUzRHVlY3F6ZGpKZTl3citrNXY4VmZNNWZP?=
- =?utf-8?B?YXo1Y1pZbTFMRkF1YzFURFBLYzNGMm85Vk9YeHZFOXVpUGhZUk52MHdZb0lx?=
- =?utf-8?B?cGdpaTBkeWpjUzJZVy9aRFJIWFlnM1JKL1V3QnNCU3BtbW5MUjhpanRTS1hB?=
- =?utf-8?B?TFVXeEdObnB1NGRUZTNDYUEzeVp6NzU0dWJqa0lYSDU1UElycFVMZXJJMjJt?=
- =?utf-8?B?SkhUZTdJYldhV2dIcWpNWmNsc2x2WGYxQkRTTjYyQlUyOWFrVGEwV2Y5WS9z?=
- =?utf-8?B?RkFNYmYvYmVWRlVvdWNrc2xmUkF2WGdQZkJGY0NVL1BoTnZsZHZKMU5Oc2dU?=
- =?utf-8?B?azVzWWx2bEhzLzlZVDYwZGp6eTkrUnExWkhyZHNDVHZxNDJwYkI5L0t5MDZG?=
- =?utf-8?B?WitRVGdKczhNRmRvSFkxYnQwdmlUWTFtN0lvSUhFS0xiQkdPS0xzNC9tTko3?=
- =?utf-8?B?ZVEzb3pndnBRajYvMWdCdjM0QlBpUjNvZm13OFZqd3Y5Vm9PN2ZDalV0Vy85?=
- =?utf-8?B?K2h4anNBSUZ2THdnNUowOFFSUjdrbFRJMUw3c2tOUHl5bEhUQXJpdz09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e5a6788d-272e-464a-2538-08df4efdb5f9
-X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 16:19:30.0608 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: fqkkaO2mfXfPYN29i4ffmGWCy+0U29Uvlp1Mtrt3+eLqx9FEEjv0tW+uZEG5jqKE
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPFD911547FB
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] usb: host: load Renesas xHCI firmware from a
+ build-time supplied file
+To: Aswin Murugan <aswin.murugan@oss.qualcomm.com>, trini@konsulko.com,
+ marek.vasut+usb@mailbox.org, bmeng.cn@gmail.com, iwamatsu@nigauri.org,
+ neil.armstrong@linaro.org, jbx6244@gmail.com,
+ senthilkumar.l@oss.qualcomm.com, u-boot@lists.u-boot-project.org
+References: <20261126062031.3858066-1-aswin.murugan@oss.qualcomm.com>
+Content-Language: en-US
+From: Gopinath Sekar <gopinath.sekar@oss.qualcomm.com>
+In-Reply-To: <20261126062031.3858066-1-aswin.murugan@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: h4812eAVlsJa0M1sqrVON2nuUE8F-nmP
+X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0da3d5 cx=c_pps
+ a=cFYjgdjTJScbgFmBucgdfQ==:117 a=jCNHygwvtdUFbBAtyvamYQ==:17
+ a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=79X7uC7WhxOr5lVwxA4A:9 a=QEXdDO2ut3YA:10
+ a=scEy_gLbYbu1JhEsrz4S:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX7FPXtWCbk2W6
+ RvOhfpcTSDpok2YL6YDzh0c79a1gRxYhg3NicyWZZCWcZrnzqnbAt8VstER0K8zTQKCKgaaQaMR
+ tcXOZak9sy5C4ODe7kMME5mjdySZr3U=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA2NSBTYWx0ZWRfX2ckSND6R0PFo
+ /Qked5OnHEuJPnE6LoAHTuvu7cTrCm0IrtBfedO+JuwCkoQoOBzTrEz0JrS2ZyLINVjBPmRN1LH
+ f90GBze1/Jk3UWiXczDAMQ/9edvEFOVlehXPjzduJPjpmUzW5dN/97kWvA2xDkBevRxKDF2vTno
+ BECNkvJjK6ou2orjtv94OBNHPrz31aCWNcND7GE5xF//S+C6aCE7PcKH1K9TdFUt/xuzCTePTOt
+ BL/CgWd2CmMYqJHR5dezzBDwFAEq5CTld0jCAcyP3plNCmgV6eG7fO3IotR6ISJxqYuNCOk6Dzg
+ 5hy/qDnUaODSO0rdXpHvgtKCHvB9+Ws8UlOJJO9iEir+dCAE0zVQZNLhW7OeOKqaDpjsK9g83eZ
+ U9ozy15BtUNZa1vzWryglcr519WqELydnRcTq1qBHzEhdnbQuGTsyFWLgyyHaGphxi4ra3gfsbs
+ D4iuef9LRg6vEmLM9RQ==
+X-Proofpoint-GUID: h4812eAVlsJa0M1sqrVON2nuUE8F-nmP
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-11-30_04,2026-11-30_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
+ bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300065
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -252,167 +216,524 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Aswin,
 
+Could see that log_err is used even for info/debug level messages.
 
-On 11/30/26 16:38, Sune Brian wrote:
-> On Mon, Nov 30, 2026 at 11:14 PM Michal Simek <michal.simek@amd.com> wrote:
->>
->>>>> Meantime the default setup can be a template for guidance but
->>>>> customization is still a priority and config.mk is what's built for.
->>>>>
->>>>> I think my comments concluded here and if it is still not what the
->>>>> maintainer feels it should be I am willing to turn this down and pass
->>>>> on.
->>>>> Where the patch history aka mailing will be kept and further-wise it
->>>>> can be reference or reuse somehow.
->>>> Extracting two files from zip and copying to expected folder is only one step.
->>>> (And coding style of that files is horrible too).
->>>> You likely need also different DT, bitstream handling, etc.
->>>
->>
->> First of all. You sent me private email off mailing list and I have spent my
->> time to reply to it. After it you reply to this email and CC public mailing list.
-> 
-> I think there is a misunderstanding here.
-> The entire mailing should always show to the public as being private
-> restricted others to trace what is happening.
-> There might be mispress on replies during the replies.
-
-Look at this.
-
-https://lore.kernel.org/u-boot/CAN7C2SBacPjuEKzunJ1JRfa=YvE+KZGt-Kw9OctvHxS4Krjmcw@mail.gmail.com/T/#t
-
-
->>
->>
->>> I would like to correct this DT itself is board based + user config
->>> requirement under u-boot phase.
->>> Which means it requires a template and under the prepare phase users
->>> manually configurations.
->>> This phase user may also have predefined USB or other i2c SPI devices
->>> that require manually configuring.
->>> So there is no possible automation in these bases !
->>> Meantime if early bitstream configuration is required boot.scr would
->>> also be required under the u-boot phase not SPL.
->>> So as such the bitstream handoff also requires the user to place under
->>> FAT which all these are not placed under the u-boot trunk but a
->>> partition media.
->>> As such your arguments have failed completely.
->>> xxx.bit ->FAT / NOR FLASH
->>> boot.scr ->FAT / NOR FLASH or even without boot.scr but env
->>> Both boot.bin and u-boot.img as well must be packed by user or a tool
->>> in u-boot yet this still requests the user to define the media sd
->>> card.
->>> When coming to QSPI-Flash this even requires an on board transfer /
->>> programmer to bridge which even not what u-boot should handle.
->>
->> I am reading it as you agree that there is more configuration required to setup
->> things properly.
->>
->>> At the end u-boot only requires 1 file from XSA to set up the proper
->>> system like DDR2/DDR3 osc freq. BUSs etc
->>
->> And device-tree.
->>
->>> I am terribly sorry to hear that the flexibility is not available to
->>> all u-boot users on ZYNQ 7000.
->>
->> If you think that users should be aware what they should be doing please update
->> documentation.
->>
->> If you want to have all in one solution use distributions/tools like EDF,
->> Buildroot or whatever else you like. This thread is about the ps7_init file, so
->> you clearly understand how to configure SPL. Two files from the XSA are needed
->> to make it work. If documentation is missing something, feel free to send a
->> patch to improve it.
-> 
-> Try to see if any thing I can do, but at this point I am okay you're
-> okay everyone is okay GREAT~
-> 
->>
->>> I am also 100% not convinced how generic it is possible on current
->>> "ps7_init_gpl.c" when dual MMC or ULPI or ETH is restricted on limited
->>> MIO when different setup for ZYNQ7000 series.
->>> However I am still okay that maintainer biases =]
->>> While it is well known, maintainers had the highest rights to pass or
->>> hold patches and sometime it may not require any reasoning =]
->> Please keep the discussion technical and avoid sarcasm. doc/CONTRIBUTE.rst asks
->> for respectful exchanges.
-> 
-> I am never sarcastic, which is a fact that maintainers do have their
-> own biases on how patches should go.
-> Which is worth pointing out again and again =]
-> Adding a smile symbol means not being respectful???
-> I am terribly sorry if you feel any sarcasm.
-> 
-> Again I am okay with your final decision =]
-Take a look at this one.
-
-commit 6da4f67ad09cd8b311d77b2b04e557b7ef65b56c
-Author:     Luca Ceresoli <luca@lucaceresoli.net>
-AuthorDate: Fri Jun 22 12:40:16 2018 +0200
-Commit:     Michal Simek <michal.simek@amd.com>
-CommitDate: Thu Jul 19 10:49:53 2018 +0200
-
-     arm/arm64: zynq/zynqmp: pass the PS init file as a kconfig variable
-
-     U-Boot needs to link ps7_init_gpl.c on Zynq or psu_init_gpl.c on
-     ZynqMP (PS init for short). The current logic to locate this file for
-     both platforms is:
-
-      1. if a board-specific file exists in
-         board/xilinx/zynq[mp]/$(CONFIG_DEFAULT_DEVICE_TREE)/ps?_init_gpl.c
-         then use it
-      2. otherwise use board/xilinx/zynq/ps?_init_gpl.c
-
-     In the latter case the file does not exist in the U-Boot sources and
-     must be copied in the source tree from the outside before starting the
-     build. This is typical when it is generated from Xilinx tools while
-     developing a custom hardware. However making sure that a
-     board-specific file is _not_ found (and used) requires some trickery
-     such as removing or overwriting all PS init files (e.g.: the current
-     meta-xilinx yocto layer).
-
-     This generates a few problems:
-
-      * if the source tree is shared among different out-of-tree builds,
-        they will pollute (and potentially corrupt) each other
-      * the source tree cannot be read-only
-      * any buildsystem must add a command to copy the PS init file binary
-      * overwriting or deleting files in the source tree is ugly as hell
-
-     Simplify usage by allowing to pass the path to the desired PS init
-     file in kconfig variable XILINX_PS_INIT_FILE. It can be an absolute
-     path or relative to $(srctree). If the variable is set, the
-     user-specified file will always be used without being copied
-     around. If the the variable is left empty, for backward compatibility
-     fall back to the old behaviour.
-
-     Since the issue is the same for Zynq and ZynqMP, add one kconfig
-     variable in a common place and use it for both.
-
-     Also use the new kconfig help text to document all the ways to give
-     U-Boot the PS init file.
-
-     Build-tested with all combinations of:
-      - platform: zynq or zynqmp
-      - PS init file: from XILINX_PS_INIT_FILE (absolute, relative path,
-        non-existing), in-tree board-specific, in board/xilinx/zynq[mp]/
-      - building in-tree, in subdir, in other directory
-
-     Signed-off-by: Luca Ceresoli <luca@lucaceresoli.net>
-     Cc: Albert Aribaud <albert.u.boot@aribaud.net>
-     Cc: Michal Simek <michal.simek@xilinx.com>
-     Cc: Nathan Rossi <nathan@nathanrossi.com>
-     Signed-off-by: Michal Simek <michal.simek@xilinx.com>
+On 11/26/2026 11:50 AM, Aswin Murugan wrote:
+> From: Senthilkumar <senthilkumar.l@oss.qualcomm.com>
+>
+> The Renesas uPD720201/uPD720202 PCIe-to-USB3 host controller requires
+> firmware to be downloaded over PCI configuration space before it can
+> operate as an xHCI host controller.
+>
+> Add support for supplying the firmware at build time through the
+> USB_XHCI_PCI_RENESAS_FW_FILE Kconfig option. The firmware image is
+> linked into the U-Boot binary using .incbin and exposed through linker
+> symbols for consumption by the xHCI driver.
+>
+> This ensures the firmware is available before PCI/USB initialization,
+> without requiring runtime access to network or storage. On platforms
+> such as QCM6490, where the onboard Ethernet interface is connected
+> through this controller, the firmware must be available before network
+> initialization, enabling network boot use cases.
+>
+> Signed-off-by: Senthilkumar <senthilkumar.l@oss.qualcomm.com>
+> Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+> ---
+>   drivers/usb/host/Kconfig                    |  24 ++
+>   drivers/usb/host/Makefile                   |   7 +
+>   drivers/usb/host/xhci-pci-renesas-fw-seed.S |  16 +
+>   drivers/usb/host/xhci-pci-renesas.c         | 374 ++++++++++++++++++++
+>   include/pci_ids.h                           |   2 +
+>   5 files changed, 423 insertions(+)
+>   create mode 100644 drivers/usb/host/xhci-pci-renesas-fw-seed.S
+>   create mode 100644 drivers/usb/host/xhci-pci-renesas.c
+>
+> diff --git a/drivers/usb/host/Kconfig b/drivers/usb/host/Kconfig
+> index 6bbed9cb513..9c638fc09c3 100644
+> --- a/drivers/usb/host/Kconfig
+> +++ b/drivers/usb/host/Kconfig
+> @@ -102,6 +102,30 @@ config USB_XHCI_PCI
+>   	help
+>   	  Enables support for the PCI-based xHCI controller.
+>   
+> +config USB_XHCI_PCI_RENESAS
+> +	bool "Renesas uPD720201/uPD720202 PCIe xHCI controller support"
+> +	depends on USB_XHCI_PCI
+> +	help
+> +	  Enables firmware download and xHCI bring-up support for the
+> +	  Renesas uPD720201/uPD720202 PCIe-to-USB3 host controller. This
+> +	  chip requires a firmware image to be downloaded over PCI
+> +	  configuration space before it functions as a standard xHCI
+> +	  controller.
+> +
+> +if USB_XHCI_PCI_RENESAS
+> +
+> +config USB_XHCI_PCI_RENESAS_FW_FILE
+> +	string "File with the Renesas uPD720201/uPD720202 firmware image"
+> +	depends on !COMPILE_TEST
+> +	default "renesas_usb_fw.mem"
+> +	help
+> +	  File with the Renesas uPD720201/uPD720202 firmware image, obtained
+> +	  separately. This file is linked into the U-Boot binary at build
+> +	  time. If a relative file path is used, it is relative to the
+> +	  source directory.
+> +
+> +endif
+> +
+>   config USB_XHCI_RCAR
+>   	bool "Renesas R-Car USB 3.0 support"
+>   	default y
+> diff --git a/drivers/usb/host/Makefile b/drivers/usb/host/Makefile
+> index 9cac53f07c7..ec00ae333ba 100644
+> --- a/drivers/usb/host/Makefile
+> +++ b/drivers/usb/host/Makefile
+> @@ -53,8 +53,15 @@ obj-$(CONFIG_USB_XHCI_MVEBU) += xhci-mvebu.o
+>   obj-$(CONFIG_USB_XHCI_GENERIC) += xhci-generic.o
+>   obj-$(CONFIG_USB_XHCI_OMAP) += xhci-omap.o
+>   obj-$(CONFIG_USB_XHCI_PCI) += xhci-pci.o
+> +obj-$(CONFIG_USB_XHCI_PCI_RENESAS) += xhci-pci-renesas.o xhci-pci-renesas-fw-seed.o
+>   obj-$(CONFIG_USB_XHCI_RCAR) += xhci-rcar.o
+>   obj-$(CONFIG_USB_XHCI_OCTEON) += dwc3-octeon-glue.o
+>   
+> +TMP_RENESAS_XHCI_FW := $(subst $\",,$(CONFIG_USB_XHCI_PCI_RENESAS_FW_FILE))
+> +RENESAS_XHCI_FW_SEED_FILE := $(if $(filter /% ,$(TMP_RENESAS_XHCI_FW)) \
+> +  ,$(TMP_RENESAS_XHCI_FW),$(srctree)/$(TMP_RENESAS_XHCI_FW))
+> +AFLAGS_xhci-pci-renesas-fw-seed.o := -DRENESAS_XHCI_FW_SEED_FILE=\"$(RENESAS_XHCI_FW_SEED_FILE)\"
+> +$(obj)/xhci-pci-renesas-fw-seed.o: $(RENESAS_XHCI_FW_SEED_FILE)
+> +
+>   # designware
+>   obj-$(CONFIG_USB_DWC2) += dwc2.o
+> diff --git a/drivers/usb/host/xhci-pci-renesas-fw-seed.S b/drivers/usb/host/xhci-pci-renesas-fw-seed.S
+> new file mode 100644
+> index 00000000000..bfeb73a0506
+> --- /dev/null
+> +++ b/drivers/usb/host/xhci-pci-renesas-fw-seed.S
+> @@ -0,0 +1,16 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/*
+> + * Renesas uPD720201/uPD720202 xHCI controller firmware, linked in from a
+> + * file supplied at build time via CONFIG_USB_XHCI_PCI_RENESAS_FW_FILE.
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. All rights reserved.
+> + */
+> +
+> +.section .rodata.renesas_xhci_fw.init,"a"
+> +.balign 16
+> +.global __renesas_xhci_fw_begin
+> +__renesas_xhci_fw_begin:
+> +.incbin RENESAS_XHCI_FW_SEED_FILE
+> +.global __renesas_xhci_fw_end
+> +__renesas_xhci_fw_end:
+> +.balign 16
+> diff --git a/drivers/usb/host/xhci-pci-renesas.c b/drivers/usb/host/xhci-pci-renesas.c
+> new file mode 100644
+> index 00000000000..5ed859a353e
+> --- /dev/null
+> +++ b/drivers/usb/host/xhci-pci-renesas.c
+> @@ -0,0 +1,374 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Renesas uPD720201/uPD720202 PCIe xHCI controller driver.
+> + *
+> + * This controller has no firmware in ROM; a firmware image must be
+> + * downloaded over PCI configuration space before the device behaves as a
+> + * standard xHCI host controller. Ported from the Linux kernel driver
+> + * xhci-pci-renesas.c
+> + *
+> + * The firmware image is supplied at build time via
+> + * CONFIG_USB_XHCI_PCI_RENESAS_FW_FILE and linked directly into the
+> + * U-Boot binary by xhci-pci-renesas-fw-seed.S, since on boards where
+> + * Ethernet is itself a USB-attached device behind this controller,
+> + * USB must already be functional before any storage or network path
+> + * exists to load firmware from at runtime.
+> + *
+> + * Copyright (c) Qualcomm Technologies, Inc. All rights reserved.
+> + */
+> +
+> +#include <dm.h>
+> +#include <dm/device_compat.h>
+> +#include <init.h>
+> +#include <log.h>
+> +#include <pci.h>
+> +#include <pci_ids.h>
+> +#include <reset.h>
+> +#include <time.h>
+> +#include <usb.h>
+> +#include <linux/bitops.h>
+> +#include <linux/delay.h>
+> +#include <usb/xhci.h>
+> +
+> +extern char __renesas_xhci_fw_begin[];
+> +extern char __renesas_xhci_fw_end[];
+> +
+> +#define RENESAS_FW_VERSION		0x6c
+> +#define RENESAS_FW_VERSION_FIELD	GENMASK(23, 7)
+> +#define RENESAS_FW_VERSION_OFFSET	8
+> +
+> +#define RENESAS_FW_STATUS		0xf4
+> +#define RENESAS_FW_STATUS_DOWNLOAD_ENABLE	BIT(0)
+> +#define RENESAS_FW_STATUS_LOCK			BIT(1)
+> +#define RENESAS_FW_STATUS_RESULT		GENMASK(6, 4)
+> +#define RENESAS_FW_STATUS_INVALID		0
+> +#define RENESAS_FW_STATUS_SUCCESS		BIT(4)
+> +#define RENESAS_FW_STATUS_ERROR		BIT(5)
+> +
+> +#define RENESAS_FW_STATUS_MSB		0xf5
+> +#define RENESAS_FW_STATUS_SET_DATA0	BIT(0)
+> +#define RENESAS_FW_STATUS_SET_DATA1	BIT(1)
+> +
+> +#define RENESAS_DATA0			0xf8
+> +#define RENESAS_DATA1			0xfc
+> +
+> +/* Firmware header, per Renesas datasheet R19UH0078EJ0500 Rev.5.00 6.3 */
+> +#define RENESAS_FW_MIN_SIZE		0x1000
+> +#define RENESAS_FW_MAX_SIZE		0x10000
+> +#define RENESAS_FW_MAGIC		0x55aa
+> +
+> +#define RENESAS_RETRY			50000	/* * 10us ~= 500ms */
+> +#define RENESAS_DELAY_US		10
+> +
+> +struct xhci_pci_renesas_plat {
+> +	struct reset_ctl reset;
+> +};
+> +
+> +/*
+> + * renesas_fw_verify() - sanity-check the embedded firmware header
+> + *
+> + * @data: firmware image, treated as an array of 32-bit little-endian words
+> + * @size: firmware image size in bytes
+> + */
+> +static int renesas_fw_verify(const u32 *data, size_t size)
+> +{
+> +	const u8 *fw_data = (const u8 *)data;
+> +	u16 fw_version_pointer;
+> +
+> +	if (size < RENESAS_FW_MIN_SIZE || size >= RENESAS_FW_MAX_SIZE) {
+> +		log_err("renesas xhci: bad firmware size %zu\n", size);
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (get_unaligned_le16(fw_data) != RENESAS_FW_MAGIC) {
+> +		log_err("renesas xhci: bad firmware magic\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	fw_version_pointer = get_unaligned_le16(fw_data + 4);
+> +	if (fw_version_pointer + 2 >= size) {
+> +		log_err("renesas xhci: bad firmware version pointer\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	log_err("renesas xhci: firmware version %02x.%02x\n",
+> +		fw_data[fw_version_pointer + 1], fw_data[fw_version_pointer]);
+Should this be changed as log_info()/log_debug() this doesn't seem to be 
+error log.
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * renesas_fw_check_running() - check whether firmware is already loaded
+> + *
+> + * Return: 0 if firmware is already loaded and running, 1 if firmware needs
+> + * to be downloaded, or a negative error code on unrecoverable failure.
+> + */
+> +static int renesas_fw_check_running(struct udevice *dev)
+> +{
+> +	u8 fw_status;
+> +	int ret;
+> +
+> +	ret = dm_pci_read_config8(dev, RENESAS_FW_STATUS, &fw_status);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (fw_status & RENESAS_FW_STATUS_LOCK) {
+> +		if (fw_status & RENESAS_FW_STATUS_SUCCESS)
+> +			return 0;
+> +
+> +		dev_err(dev, "renesas xhci: firmware lock set without success\n");
+> +		return -EIO;
+> +	}
+> +
+> +	if (fw_status & RENESAS_FW_STATUS_DOWNLOAD_ENABLE) {
+> +		dev_err(dev, "renesas xhci: firmware download left enabled\n");
+> +		return -EIO;
+> +	}
+> +
+> +	switch (fw_status & RENESAS_FW_STATUS_RESULT) {
+> +	case RENESAS_FW_STATUS_INVALID:
+> +		return 1;
+> +	case RENESAS_FW_STATUS_SUCCESS:
+> +		return 0;
+> +	case RENESAS_FW_STATUS_ERROR:
+> +		return -ENODEV;
+> +	default:
+> +		return -EINVAL;
+> +	}
+> +}
+> +
+> +/*
+> + * renesas_fw_download_word() - transfer a single 32-bit firmware word
+> + *
+> + * @step: word index into the firmware image; even steps go to DATA0, odd
+> + * steps go to DATA1, per the controller's 64-bit "row" mailbox layout.
+> + */
+> +static int renesas_fw_download_word(struct udevice *dev, u32 word, size_t step)
+> +{
+> +	bool data1 = step & 1;
+> +	u8 status_bit = data1 ? RENESAS_FW_STATUS_SET_DATA1 :
+> +				 RENESAS_FW_STATUS_SET_DATA0;
+> +	u8 fw_status;
+> +	int ret, i;
+> +
+> +	for (i = 0; i < RENESAS_RETRY; i++) {
+> +		ret = dm_pci_read_config8(dev, RENESAS_FW_STATUS_MSB, &fw_status);
+> +		if (ret)
+> +			return ret;
+> +		if (!(fw_status & status_bit))
+> +			break;
+> +		udelay(RENESAS_DELAY_US);
+> +	}
+> +	if (i == RENESAS_RETRY)
+> +		return -ETIMEDOUT;
+> +
+> +	ret = dm_pci_write_config32(dev, data1 ? RENESAS_DATA1 : RENESAS_DATA0,
+> +				    word);
+> +	if (ret)
+> +		return ret;
+> +	udelay(100);
+> +
+> +	return dm_pci_write_config8(dev, RENESAS_FW_STATUS_MSB, status_bit);
+> +}
+> +
+> +/*
+> + * renesas_fw_download() - download firmware into the controller's internal
+> + * RAM over PCI configuration space
+> + */
+> +static int renesas_fw_download(struct udevice *dev, const u32 *fw_data,
+> +			       size_t fw_size)
+> +{
+> +	u8 fw_status;
+> +	int ret, i;
+> +	size_t words = fw_size / 4;
+> +
+> +	ret = dm_pci_write_config8(dev, RENESAS_FW_STATUS,
+> +				   RENESAS_FW_STATUS_DOWNLOAD_ENABLE);
+> +	if (ret)
+> +		return ret;
+> +
+> +	for (i = 0; i < words; i++) {
+> +		ret = renesas_fw_download_word(dev, fw_data[i], i);
+> +		if (ret) {
+> +			dev_err(dev, "renesas xhci: download failed at word %d/%zu (%d)\n",
+> +				i, words, ret);
+> +			return ret;
+> +		}
+> +	}
+> +
+> +	for (i = 0; i < RENESAS_RETRY; i++) {
+> +		ret = dm_pci_read_config8(dev, RENESAS_FW_STATUS_MSB, &fw_status);
+> +		if (ret)
+> +			return ret;
+> +		if (!(fw_status & (RENESAS_FW_STATUS_SET_DATA0 |
+> +				    RENESAS_FW_STATUS_SET_DATA1)))
+> +			break;
+> +		udelay(RENESAS_DELAY_US);
+> +	}
+> +	if (i == RENESAS_RETRY)
+> +		dev_warn(dev, "renesas xhci: timeout waiting for final word ack\n");
+> +
+> +	ret = dm_pci_write_config8(dev, RENESAS_FW_STATUS, 0);
+> +	if (ret)
+> +		return ret;
+> +
+> +	for (i = 0; i < RENESAS_RETRY; i++) {
+> +		ret = dm_pci_read_config8(dev, RENESAS_FW_STATUS, &fw_status);
+> +		if (ret)
+> +			return ret;
+> +		if (fw_status & RENESAS_FW_STATUS_SUCCESS)
+> +			break;
+> +		if (fw_status & RENESAS_FW_STATUS_ERROR) {
+> +			dev_err(dev, "renesas xhci: firmware download error\n");
+> +			return -EIO;
+> +		}
+> +		udelay(RENESAS_DELAY_US);
+> +	}
+> +	if (i == RENESAS_RETRY) {
+> +		dev_err(dev, "renesas xhci: timeout waiting for download result\n");
+> +		return -ETIMEDOUT;
+> +	}
+> +
+> +	log_err("renesas xhci: firmware download succeeded\n");
+same here too log_info/log_debug
+> +	return 0;
+> +}
+> +
+> +static int renesas_xhci_check_request_fw(struct udevice *dev)
+> +{
+> +	size_t fw_size = __renesas_xhci_fw_end - __renesas_xhci_fw_begin;
+> +	const u32 *fw_data = (const u32 *)__renesas_xhci_fw_begin;
+> +	int ret;
+> +
+> +	ret = renesas_fw_check_running(dev);
+> +	if (ret <= 0)
+> +		return ret;
+> +
+> +	ret = renesas_fw_verify(fw_data, fw_size);
+> +	if (ret)
+> +		return ret;
+> +
+> +	log_err("renesas xhci: firmware not running, downloading\n");
+log_info/debug
+> +	return renesas_fw_download(dev, fw_data, fw_size);
+> +}
+> +
+> +static int xhci_pci_renesas_init(struct udevice *dev,
+> +				 struct xhci_hccr **ret_hccr,
+> +				 struct xhci_hcor **ret_hcor)
+> +{
+> +	struct xhci_hccr *hccr;
+> +	struct xhci_hcor *hcor;
+> +	u32 cmd;
+> +
+> +	hccr = (struct xhci_hccr *)dm_pci_map_bar(dev, PCI_BASE_ADDRESS_0, 0,
+> +						   0, PCI_REGION_TYPE,
+> +						   PCI_REGION_MEM);
+> +	if (!hccr) {
+> +		dev_err(dev, "renesas xhci: cannot map PCI mem bar\n");
+> +		return -EIO;
+> +	}
+> +
+> +	hcor = (struct xhci_hcor *)((uintptr_t)hccr +
+> +			HC_LENGTH(xhci_readl(&hccr->cr_capbase)));
+> +
+> +	log_err("renesas xhci: hccr %p hcor %p\n", hccr, hcor);
+> +
+> +	*ret_hccr = hccr;
+> +	*ret_hcor = hcor;
+> +
+> +	dm_pci_read_config32(dev, PCI_COMMAND, &cmd);
+> +	cmd |= PCI_COMMAND_MASTER;
+> +	dm_pci_write_config32(dev, PCI_COMMAND, cmd);
+> +
+> +	return 0;
+> +}
+> +
+> +static int xhci_pci_renesas_probe(struct udevice *dev)
+> +{
+> +	struct xhci_pci_renesas_plat *plat = dev_get_plat(dev);
+> +	struct xhci_ctrl *ctrl = dev_get_priv(dev);
+> +	struct xhci_hccr *hccr;
+> +	struct xhci_hcor *hcor;
+> +	int ret;
+> +
+> +	ret = reset_get_by_index(dev, 0, &plat->reset);
+> +	if (ret && ret != -ENOENT && ret != -ENOTSUPP) {
+> +		dev_err(dev, "renesas xhci: failed to get reset\n");
+> +		return ret;
+> +	}
+> +
+> +	if (reset_valid(&plat->reset)) {
+> +		ret = reset_assert(&plat->reset);
+> +		if (ret)
+> +			goto err_reset;
+> +
+> +		ret = reset_deassert(&plat->reset);
+> +		if (ret)
+> +			goto err_reset;
+> +	}
+> +
+> +	ret = renesas_xhci_check_request_fw(dev);
+> +	if (ret) {
+> +		dev_err(dev, "renesas xhci: firmware bring-up failed (%d)\n", ret);
+> +		goto err_reset;
+> +	}
+> +
+> +	/*
+> +	 * Settle time between firmware-download-success and first MMIO/xHCI
+> +	 * touch. The Renesas on-chip CPU needs time to finish booting into
+> +	 * xHCI mode after FW_STATUS reports SUCCESS.
+> +	 */
+> +	mdelay(100);
+> +
+> +	ret = xhci_pci_renesas_init(dev, &hccr, &hcor);
+> +	if (ret)
+> +		goto err_reset;
+> +
+> +	ret = xhci_register(dev, hccr, hcor);
+> +	if (ret)
+> +		goto err_reset;
+> +
+> +	return 0;
+> +
+> +err_reset:
+> +	if (reset_valid(&plat->reset))
+> +		reset_free(&plat->reset);
+> +
+> +	return ret;
+> +}
+> +
+> +static int xhci_pci_renesas_remove(struct udevice *dev)
+> +{
+> +	struct xhci_pci_renesas_plat *plat = dev_get_plat(dev);
+> +
+> +	xhci_deregister(dev);
+> +	if (reset_valid(&plat->reset))
+> +		reset_free(&plat->reset);
+> +
+> +	return 0;
+> +}
+> +
+> +/*
+> + * pci_find_and_bind_driver() binds the first alphabetically-sorted driver
+> + * whose pci_device_id table matches. The uPD720201 reports a standard xHCI
+> + * class code even before firmware loads, matching generic xhci-pci.c's
+> + * wildcard too, so "renesas_xhci_pci" relies on sorting before "xhci_pci" -
+> + * do not rename without re-verifying bind order on hardware.
+> + */
+> +U_BOOT_DRIVER(renesas_xhci_pci) = {
+> +	.name	= "renesas_xhci_pci",
+> +	.id	= UCLASS_USB,
+> +	.probe = xhci_pci_renesas_probe,
+> +	.remove	= xhci_pci_renesas_remove,
+> +	.ops	= &xhci_usb_ops,
+> +	.plat_auto	= sizeof(struct xhci_pci_renesas_plat),
+> +	.priv_auto	= sizeof(struct xhci_ctrl),
+> +	.flags	= DM_FLAG_OS_PREPARE | DM_FLAG_ALLOC_PRIV_DMA,
+> +};
+> +
+> +static struct pci_device_id xhci_pci_renesas_supported[] = {
+> +	{ PCI_DEVICE(PCI_VENDOR_ID_RENESAS, PCI_DEVICE_ID_RENESAS_UPD720201) },
+> +	{ PCI_DEVICE(PCI_VENDOR_ID_RENESAS, PCI_DEVICE_ID_RENESAS_UPD720202) },
+> +	{},
+> +};
+> +
+> +U_BOOT_PCI_DEVICE(renesas_xhci_pci, xhci_pci_renesas_supported);
+> diff --git a/include/pci_ids.h b/include/pci_ids.h
+> index cfff275daba..3ccb76fc3ff 100644
+> --- a/include/pci_ids.h
+> +++ b/include/pci_ids.h
+> @@ -2443,6 +2443,8 @@
+>   #define PCI_DEVICE_ID_RENESAS_SH7763	0x0004
+>   #define PCI_DEVICE_ID_RENESAS_SH7785	0x0007
+>   #define PCI_DEVICE_ID_RENESAS_SH7786	0x0010
+> +#define PCI_DEVICE_ID_RENESAS_UPD720201	0x0014
+> +#define PCI_DEVICE_ID_RENESAS_UPD720202	0x0015
+>   
+>   #define PCI_VENDOR_ID_SOLARFLARE	0x1924
+>   #define PCI_DEVICE_ID_SOLARFLARE_SFC4000A_0	0x0703
 
 Thanks,
-Michal
+
+Gopinath
+
