@@ -2,114 +2,247 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB67B606A31C
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 15:07:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DC75606A31C
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 15:14:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nVCD8l+f;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=VzhVSzD6
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DzgJcegU;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qVt0NEp+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8E4AD80D81;
-	Mon, 30 Nov 2026 15:07:34 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3F75380C3D;
+	Mon, 30 Nov 2026 15:14:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8BANLmesKEZQ; Mon, 30 Nov 2026 15:07:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 149BC80E0C
+ id vJmtfQeFKFeC; Mon, 30 Nov 2026 15:14:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6028880C04
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796051253;
-	b=UChWcXrygwGd7ibYb2O7mK5lj26nCSQG83T8ZVzfG9FucNxmMHYemZ3kcM0vZbW4BoGn
-	 +FnNSXpNKXcDESB0oQ+NHBPAg4bhDbyACFNUsZbvGW7HkD+sNUmwo3cuFtoVDnDGnG4vo
-	 ReHxT3FT4LIdX5IiejK5u9IyZ0RJ41aT6Wg2FAAj5RIz48Qv98FtG47T8atQE3fkCsF6J
-	 doOmn0LXBaE+RrpBUR1EpzUzYLHUVtMw/Otq/kLeICE27c4aL4p7DHdDGk99zOSDFRETJ
-	 IkPCkH1TeIdrJZ4VS7Ac8SmXVJiw4Xh2iQOEClmsbWujmEZTd6th5gvCS9Wg+H6EgiQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796051659;
+	b=sUTb+A/jpLRv3Rx0FbxH8myOmqLhmdimoZMYyoyiQucxk4flgQPAhtZDf4aIlZMB+/86
+	 DnPwncUxr98ET8YqhmO2Occ4AVmv77nPexBE9Fr2EMj7RGohoilM5tfmurwjdueGTkxvx
+	 RDSskCIfVfGCmrOXMw4LggVGBBWX+C/1b9ITW8XrDprdH0mCpfU0oHhJCX99RYo5zEL7X
+	 VvWyyNNGadpQdcOQ2vRmMj7MbSOWbmvhZjyKTgEBzgCA3cUZMiilg3We/xSuKYsZwI8mG
+	 sKx7Y8hAILaNKc9AL/bwZaZg8k8WB3YteRxQuSYOqXbEiEA9uIiA82JSb7ZPbYgX9uA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796051253;
+	c=relaxed/relaxed; t=1796051659;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=83b8ZsK6PjU4uU2WvgAbeQTnes8RmIdBlfMi1x7eGxU=;
-	b=fYKdV2r+iihHVfmMLpYfIJqLzyh1PIS1JatFAN6loNp+alOes8V4tVIlB4ekP/RUJLG8
-	 Sd+ceNFP7r5ZR3mqn4Ooql/q1PiExVYh+Vd3IT3DQ0gv4biJFi4j2+0SypRtDty+o1zib
-	 8MvXXfh7LuoOCsECbZ0OqP5Km3d4ZmqRXIDQ5OWn7U/z3YxlvswaHpix/n8X8u6Alt6CE
-	 qMUBfPPcjGRtAtMQQE/lbajnWBHDeXzvXcyhyfA9g7nXBf7NmA4+bF3hd8jA5iuHa20fD
-	 G0dboq5xOfXe+FpPgdMRVcJaM6xCGmm6h5wCRGVQHdimLNLLZv9rLQDUUzyLHAcsC6Q==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
+	b=ncAvHEDBT/IgYUHO0A0WRghPrHmygOJcOLRe3JhYYccklywkWHaBkNs86amgB6dMlO+d
+	 FQDjNzVksqNAYViRVyyVv/q5LbZMU625/U4J1eSxrZs/Q9vLKnkg8Ie/HhIW8eOPrvrvC
+	 rjTQ/VlTd7ZRllTpDP1VH/aYFkI578e3iuRuQpd10BjApgHsSHSGbpbQd59xZZtlpZifJ
+	 kp4JV7YI89PERZ5YNGLec5e/lthLhzVdlZ8fSiYPWp7FXQlhSMnXqYMj+leK/Tx0o9DEa
+	 I93wps6hHaS0NjxYybX8JoqaNg53JgzlpR1UgE0nFguL2IXclSaC4n0jFf4Ncp5ykKg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796051253;
-	bh=83b8ZsK6PjU4uU2WvgAbeQTnes8RmIdBlfMi1x7eGxU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796051659;
+	bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nVCD8l+fNxNPc44XFdPMskQv9b8ruiqNli1gxSI/U6GUaYzNUie+8wm/8wjpdnVUu
-	 J/E3zazgNgZu3rbFaVlJZJZRcywOpDwEnOzUgnYUdmxQs5d0Ounhg1bkJxwi+ddBFh
-	 b4sSjq6bpb1kStkCrTmKWxtOog71TF/wwAnLkQc1OhUYCxGMxu59decxppcK68qD8K
-	 liIHCV8FQMg9z7GN/qBFCzAv+aAhmQ+XRYbVndaOsYHu0esYB/nWyUAJRxvc9lxCoJ
-	 Lo+PKzGvohHdp5k3F7bpp4G8b11IpM7suZzYAZeeOQIzv9iH6Lnwa6lJ3DZVYf3U76
-	 QDPzNoYh7t1Lg==
+	b=DzgJcegU2opIJENFmsODEa/2dCJWhRbmNkLeiCM3jX0xunBDvWIXQXzrpg9IQru7s
+	 MSlIvOTvj8F/SpROuJ2kf9QC2RCmFffGJiOa8Lx/7bMtxwkJ4pg651Y0ULGRRI5g9e
+	 U8t978mTj+ttXeU9PxLDm02J+EiGQFyQyaFBgGzvKrdWnM3mpqWmNEJWeg2o3gfPoc
+	 cIl1dLWnTbE02cF9H0gRUeh01+w9VF0crNBCiW1uZ6EF6uZGbvdbJXG9KlGeC6Dacs
+	 iUBDW7qqjoQFk+TTFXVSb8OaGkcjBQ1jrd76UnAdB+RIODUHgm8J+6GPf5ndo344wm
+	 t79vbEw/nWbyg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 149BC80E0C;
-	Mon, 30 Nov 2026 15:07:33 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 990C43C0
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:07:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6028880C04;
+	Mon, 30 Nov 2026 15:14:19 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A8DC33C0
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8B6744026F
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:07:31 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 99CE34035C
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wPlOBdxGowKn for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 15:07:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0B8934026D
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2a00:f820:417:0:178:251:229:89"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n9EQ_wa_dWnY for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 15:14:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 87B3E402A6
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c112::7"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:f820:417:0:178:251:229:89; helo=mx.nabladev.com;
- envelope-from=marex@nabladev.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=nabladev.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256
- header.s=dkim header.b=VzhVSzD6
-Received: from mx.nabladev.com (mx.nabladev.com
- [IPv6:2a00:f820:417:0:178:251:229:89])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0B8934026D
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:07:29 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id A9FF810D72C; Mon, 30 Nov 2026 16:07:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
- s=dkim; t=1796051243; h=from:subject:date:message-id:to:cc:mime-version:
- content-transfer-encoding:in-reply-to:references;
- bh=83b8ZsK6PjU4uU2WvgAbeQTnes8RmIdBlfMi1x7eGxU=;
- b=VzhVSzD6zLMMavY4/zphk8QtuZK4WRBzd5sxa8hrjx2ikiOiIWWOvDofRP3zwCcV0RfE40
- 4a/4OLWe+efhDhU/O9RkyT/4CRGzOryHF/Z25Y7FNFOH4aLSsIsWKPrWOVoM0W9y4yG234
- faaD5eJ5tCYN+CBw2e7TO5HRxco3HDUsz7v/T7q21y/MCmLRSsZDWzkT4sxcdMeRrveTkk
- cly6lM0iUN/DTEQYvjZMY+ovuK2UwpdOxRqBwBga2Tt6h65Cefqp62Papp/bJOX5tw+idL
- 0y5peE4PdyAeIrWJetjUqBlZd+GGqD2JzKaKK/a3PjYYOhXOwFv2gd6JQWgojA==
-From: Marek Vasut <marex@nabladev.com>
-To: u-boot@lists.u-boot-project.org
-Cc: Marek Vasut <marex@nabladev.com>, David Lechner <dlechner@baylibre.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Jerome Forissier <jerome.forissier@arm.com>,
- Johan Jonker <jbx6244@gmail.com>, Julien Stephan <jstephan@baylibre.com>,
- Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>
-Subject: [PATCH 2/2] net: add support for KSZ8794/KSZ8795/KSZ8765 switch
-Date: Mon, 30 Nov 2026 16:07:05 +0100
-Message-ID: <20261130150713.137315-2-marex@nabladev.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261130150713.137315-1-marex@nabladev.com>
-References: <20261130150713.137315-1-marex@nabladev.com>
+ client-ip=2a01:111:f403:c112::7;
+ helo=cy3pr05cu001.outbound.protection.outlook.com;
+ envelope-from=michal.simek@amd.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
+ header.s=selector1 header.b=qVt0NEp+
+Received: from CY3PR05CU001.outbound.protection.outlook.com
+ (mail-westcentralusazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c112::7])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 87B3E402A6
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 15:14:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=0juU9qNvjP3V9FEv0oCTcUBr45q0SFnenf0mvywTpCA=;
+ b=qVt0NEp+W/cBJQkDM+y2X6JiLrJKncMKbjD15+Esa2J6g3JfpCObjJXHw0opr0dOb8mq/03QSTFEjk/OIHnwsACmfaIRqd5SS6s/kH9HQsgasTxdrgJ8tOYkaaZULyNr3NRY6ysiY8rl/QofcKpw9yr8xlNVj+6NtFOhU/yjkII=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS5PR12MB052986.namprd12.prod.outlook.com (2603:10b6:8:47e::11)
+ by MN2PR12MB4237.namprd12.prod.outlook.com (2603:10b6:208:1d6::7)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Mon, 30 Nov
+ 2026 15:14:10 +0000
+Received: from DS5PR12MB052986.namprd12.prod.outlook.com
+ ([fe80::4e51:5777:a687:af48]) by DS5PR12MB052986.namprd12.prod.outlook.com
+ ([fe80::4e51:5777:a687:af48%3]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
+ 15:14:10 +0000
+Message-ID: <472c3ce9-94e3-4d04-bc30-646e34ea38e9@amd.com>
+Date: Mon, 30 Nov 2026 16:13:59 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] arm: zynq: Add missing handoff script to XSA flow
+To: Sune Brian <briansune@gmail.com>
+Cc: Tom Rini <trini@konsulko.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
+References: <20261112061704.357241-1-briansune@gmail.com>
+ <1c755e18-e79b-45f5-9eab-3f0a2d77aba8@amd.com>
+ <CAN7C2SD1-32KmrHouwF-aSspvgomCnynB4hnuUHsVZx_VT+_Pw@mail.gmail.com>
+ <d5622a2c-959b-444d-bc05-6c8713716bdf@amd.com>
+ <CAN7C2SDjuDsN5Y1SuMPq1oKvgu24jih6A0DtBTu2wRA+QdWwKw@mail.gmail.com>
+ <55ce4d1e-d0cf-478e-bde1-90e3a17592e8@amd.com>
+ <CAN7C2SCYnNK82fp9wk0sQpPip63EgOLiVVju9pE2sWkhN3ps+A@mail.gmail.com>
+Content-Language: en-US
+From: Michal Simek <michal.simek@amd.com>
+Autocrypt: addr=michal.simek@amd.com; keydata=
+ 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
+ mpwx1d8=
+In-Reply-To: <CAN7C2SCYnNK82fp9wk0sQpPip63EgOLiVVju9pE2sWkhN3ps+A@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: VI1P190CA0009.EURP190.PROD.OUTLOOK.COM
+ (2603:10a6:802:2b::22) To DS5PR12MB052986.namprd12.prod.outlook.com
+ (2603:10b6:8:47e::11)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS5PR12MB052986:EE_|MN2PR12MB4237:EE_
+X-MS-Office365-Filtering-Correlation-Id: 3fd23ee5-2029-498f-eafc-08df4ef49594
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|10067099003|56012099006|261026121527099003|261026140227099003|261028144727099003|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261021135927099003|261102123227099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info: pwG3pjhTGPPjitqLwiSDtH//tfdozyfJWka+/+sESLe4OaGcvMK8BH7VYdrITq+U+SgWWViqXn0FdDvKGGFiI2e6FhHAIVXyh/TCnLKHtxKdd3fqlGeXWOoadCnrdiznoRK0DCUjo8O6APA/k7yOE0QVwj0UUh4xy7qutZp7jnmwNKzfYDSCVpPB6SsErvu85lNPmifxjwuI1RpwSNExDmpx9dqYIMi7OBqeFRGDuKwtqteIre7Sk7LilYv1Tyh162P5+XeNbRonHRzQXjky8s4Ss0kkdiQ41Jf/Da9jQFbHbvKXMbOehvnE1ZAJoUbojLNALEfGwAWR7mVG2i2dDjMCDC8nPJE84PQ0sWzJzePdb3SwqnhBL1eF6eshLmGObSZo+zVqKZ8cH5ADloey/T+h/EfyE1NrU6qakGF8WngC5Mtt5ac9AUDJwOXOBWWTly22NDd5fAEQ5vUpme/BUb+RRX+FNAKzs/ijvtdMKnbhNp3yu6UfAeF8x/FofFRckJMcRYe7Ci63pUvIYvKHmpWrbMul2gwuC54LZuOo4Ub7zrYS6/6F1DDwLJe0gfSrYLoYCBOWv4U7X9QXAvSFESJak2AryB1GcRxj9dwo9m2Gtp5geIMTQH1neQq3o9UQN70i3RxaRTxmfzet8JZjn6nSyP0j55z7HDXSWR6tudw=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DS5PR12MB052986.namprd12.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261026140227099003)(261028144727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261021135927099003)(261102123227099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SDJucmxjb3JicTRtc0hWQ0Jiam1yb0VWV05kVHlSMkJXbjB6WTRLcWF3RHNs?=
+ =?utf-8?B?bmdHTFhKdjNBSzNuL1NkazB5ZjVQb3cxVVRiVW5JUHhYMjUyUFhGOU0xL3JO?=
+ =?utf-8?B?WlBiaW45ckNXTlFLM1kwcmtDYjNIR3RPZFc0WG1UUWZ1UkxLTDNKMk95dlJR?=
+ =?utf-8?B?VGFqZjN5eEFPSVQwRXBjazNvdFhOR0J1eGJyaDdzYW9LbWNJU3l4R0lSOURi?=
+ =?utf-8?B?a0FrMUhNMWp1Y1dLVmc0VXZtZVpudlQ2VTZ2Z1hBZFczQ1NsUXFyMkZzWmRH?=
+ =?utf-8?B?RklBYkxIL3htSGRoVnJKcXJvK3RzYmVCSlB2RHdQa3RvTC9uM2xaK01HNzBM?=
+ =?utf-8?B?V0FmWXJ5TFpNc0ZIZEI2eE5CcU9LcHoyMVQ0YVg5dXA5TkJUc0RkYW5XRkx4?=
+ =?utf-8?B?ejVsUURNaU52SVRyL1VBWm5qSGluRjV3ZWF4RFkyeVhiV1piaTJqRWVCV2VH?=
+ =?utf-8?B?WmJKb2M0QzNXa1E3d3llakZVd2t5ZUkxaHkrODdPNVBxTVFyb3o1MGJYejVh?=
+ =?utf-8?B?T3lXS2xyZzV3bTBOdlBkYUNXVkRNdHo0Y0p5RXNpZmNkMVkzeUI0S2hZTUI0?=
+ =?utf-8?B?TG00dTYxaU4yRXFxczh3dmRvay94UGk3MzZrNXZGQUgzQjVOWHhBRTNNSW9T?=
+ =?utf-8?B?UlJmRXVSamcrb1R0cmsrdXdEaEgySUQzNzJUZEl4cjMzOXlhMXl4Nm9OZ1pS?=
+ =?utf-8?B?T0JaY2RldWZCdHR2NU44T1Ewa25oTlJuTDJxUTJLUUU4WE1kOTJlUWxKUlRh?=
+ =?utf-8?B?WGtzTklvYVJtdXB0ZDRIRzEwZndmRzZaelp3Q2lWdndzYlprcUd3SzBWWUtI?=
+ =?utf-8?B?czM0TnNway9VV1VRM1VNbk1BRjVRMVpzZ2g0Y2FYa0J2djdaWXNGNUFsQ3BF?=
+ =?utf-8?B?Tks2dGk3RmlkWndUSjJtMERtMXlRUG55MXRKeHk4cjlJeUZjc0ZwakNmbDBG?=
+ =?utf-8?B?TFJjYU5BQUs0WHpCN08rdWE1OXdRazJkYTg4V01YdDJEd25CRlhoRTRtVXJl?=
+ =?utf-8?B?NTF3Q1RxMThpM3hXbGU0R0hoT0s0Vkt2UEwwZkdqZS9sUjZRWkovdCt2OHhv?=
+ =?utf-8?B?VjNCZGpqMTdQUjVDR1M0TWJiYnV2OXhhRHZHd1doaklITlV6WmVQMVJMMFg0?=
+ =?utf-8?B?cE4vUTRDaGdvNWQ5Q3BRVGdPWHVYWmdaWGwybVZJMXZoSGd4WXhsS0xubnQ0?=
+ =?utf-8?B?enYyN1JUbjlPNEZDKys0eUhHamd2UFdoWU15TEpIUHI3c0xrbmxvcmVwblpM?=
+ =?utf-8?B?djN3VEE1d1lYSWYvTTVtRzEyOFlsektCTVZ1bVZiUmVDTmJLZTNDTVhxOFJG?=
+ =?utf-8?B?Uko0VkdnMWEvYkhJS2w3YWpFZmFKNjEyaXNoTVhFekJUbjBqWlptK0F4Unpy?=
+ =?utf-8?B?Z2N6Y0lJT2VSYmEybVhwbDZwdXhXeE9xU0p1MGtFWVJwL3Q3dnR2T2hlbGtD?=
+ =?utf-8?B?UTNJaVB1ZjVtZk9rV1d6RlNGdndQU3hIcHZGSFZKOVZ2NDVmcnhOWFRza0pq?=
+ =?utf-8?B?MGRibFBPdXVSVmlVeWZzdDlER2RrSEplR2FMb0dzM3dxMDk3V0RzcDk2LzNw?=
+ =?utf-8?B?UGJ4OTBIS0h3dlpIRlZMejNLUVN4SFAzQ25YWmg4WndneU1HZmNVYXc4VHV0?=
+ =?utf-8?B?Y29WemgvOUFETGVaV3VnVWVFNjhMMjBKTGdVY1kvOHhHd3JzVVgwNGREREth?=
+ =?utf-8?B?MUI3VkxiY01jOUFMUnRXT0taRkJ4TUZuTUxSZ3NYcGNSOWZ2d211Y3B0NGhJ?=
+ =?utf-8?B?Vk5CVklsQUI0U3JlZ0kyVjFvNk96OTI2YkowSzFvZFdiSlVyZjk0RCtjd1Qy?=
+ =?utf-8?B?cHpqWWphY2pUc1A2RzB1eDlVb3Q1eUtHOSttMlU3L3hnOExZS3JSdGJsYWND?=
+ =?utf-8?B?UUl3bTdlMmZyT3VYYkdUbVg1M09XRmsyWERvcW9FVkU0am5kYmZ3VzJ4NlFD?=
+ =?utf-8?B?QjhvZXZRdW1ubHEvdlpYN1BBRStseVpZT0RJK3R0VWszVER4Y1p1ZG5QS3ln?=
+ =?utf-8?B?ZHd0VnBpcHkxRHJjMjB3Z2hzalVVS1NKelo3NHR5VGNaQUp3OHZ0cGM3TkxM?=
+ =?utf-8?B?bkNtTG9JYU9qTW9qQVFneE1RZEloZkhLWHlwTzAwODNodlBBQmdlZDRsbEpR?=
+ =?utf-8?B?RFZFTEJLQVJzSWJpaEZ1b0V3L1R1TERUTDVrZlk1SllQY3Ewbk5hU2lrV08w?=
+ =?utf-8?B?SlNUbzI3YnNPaWJ4bVZYeXNtTnBETmc0QkVGRjBUdkZZSXlDaTUzWGNvYnFr?=
+ =?utf-8?B?S2hKMnp6Z2ZtaHNBY1RXby9lMG8wTndIeG5iOGRleFVpNnFLVDd1aVFMNTFW?=
+ =?utf-8?B?NXpyNHpzUDVaTFZTem4zenR0UmxMak9TSzBUUW5IdHUyWWcvU0ZoUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3fd23ee5-2029-498f-eafc-08df4ef49594
+X-MS-Exchange-CrossTenant-AuthSource: DS5PR12MB052986.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 15:14:10.0605 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: efiRfdeCvV/od3N3rScO34ElH91uUmh+UXmBm0Q61OjzW4g9ZeGu/mXDnUtBpuc9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4237
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,644 +252,80 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Microchip KSZ8794/KSZ8795/KSZ8765 3/4-Port Ethernet Switches support
-RGMII/MII/RMII with register access via SPI, I2C, or MDIO.
+>>> Meantime the default setup can be a template for guidance but
+>>> customization is still a priority and config.mk is what's built for.
+>>>
+>>> I think my comments concluded here and if it is still not what the
+>>> maintainer feels it should be I am willing to turn this down and pass
+>>> on.
+>>> Where the patch history aka mailing will be kept and further-wise it
+>>> can be reference or reuse somehow.
+>> Extracting two files from zip and copying to expected folder is only one step.
+>> (And coding style of that files is horrible too).
+>> You likely need also different DT, bitstream handling, etc.
+> 
 
-This driver currently supports I2C and SPI register access.
+First of all. You sent me private email off mailing list and I have spent my 
+time to reply to it. After it you reply to this email and CC public mailing list.
 
-Tagging is not implemented and instead the active port is tracked to
-avoid needing a tag to store port information.
 
-Signed-off-by: Marek Vasut <marex@nabladev.com>
----
-Cc: David Lechner <dlechner@baylibre.com>
-Cc: James Hilliard <james.hilliard1@gmail.com>
-Cc: Jerome Forissier <jerome.forissier@arm.com>
-Cc: Johan Jonker <jbx6244@gmail.com>
-Cc: Julien Stephan <jstephan@baylibre.com>
-Cc: Tom Rini <trini@konsulko.com>
-Cc: Yixun Lan <dlan@kernel.org>
-Cc: u-boot@lists.u-boot-project.org
----
- drivers/net/Kconfig   |   7 +
- drivers/net/Makefile  |   1 +
- drivers/net/ksz8795.c | 569 ++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 577 insertions(+)
- create mode 100644 drivers/net/ksz8795.c
+> I would like to correct this DT itself is board based + user config
+> requirement under u-boot phase.
+> Which means it requires a template and under the prepare phase users
+> manually configurations.
+> This phase user may also have predefined USB or other i2c SPI devices
+> that require manually configuring.
+> So there is no possible automation in these bases !
+> Meantime if early bitstream configuration is required boot.scr would
+> also be required under the u-boot phase not SPL.
+> So as such the bitstream handoff also requires the user to place under
+> FAT which all these are not placed under the u-boot trunk but a
+> partition media.
+> As such your arguments have failed completely.
+> xxx.bit ->FAT / NOR FLASH
+> boot.scr ->FAT / NOR FLASH or even without boot.scr but env
+> Both boot.bin and u-boot.img as well must be packed by user or a tool
+> in u-boot yet this still requests the user to define the media sd
+> card.
+> When coming to QSPI-Flash this even requires an on board transfer /
+> programmer to bridge which even not what u-boot should handle.
 
-diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index 72b77064638..23d5b392405 100644
---- a/drivers/net/Kconfig
-+++ b/drivers/net/Kconfig
-@@ -552,6 +552,13 @@ config KS8851_MLL
- 	help
- 	  The Microchip KS8851 parallel bus external ethernet interface chip.
- 
-+config KSZ8795
-+	bool "Microchip KSZ8795 controller driver"
-+	depends on DM_DSA && (DM_I2C || DM_SPI)
-+	help
-+	  This driver implements a DSA switch driver for the KSZ8794 family
-+	  of Fast Ethernet switches using the I2C or SPI interface.
-+
- config KSZ9477
- 	bool "Microchip KSZ9477 controller driver"
- 	depends on DM_DSA && (DM_I2C || DM_SPI)
-diff --git a/drivers/net/Makefile b/drivers/net/Makefile
-index b4076206e34..ea0f5f98080 100644
---- a/drivers/net/Makefile
-+++ b/drivers/net/Makefile
-@@ -61,6 +61,7 @@ obj-$(CONFIG_HIFEMAC_ETH) += hifemac.o
- obj-$(CONFIG_HIFEMAC_MDIO) += hifemac_mdio.o
- obj-$(CONFIG_HIGMACV300_ETH) += higmacv300.o
- obj-$(CONFIG_KS8851_MLL) += ks8851_mll.o
-+obj-$(CONFIG_KSZ8795) += ksz8795.o
- obj-$(CONFIG_KSZ9477) += ksz9477.o
- obj-$(CONFIG_LITEETH) += liteeth.o
- obj-$(CONFIG_MACB) += macb.o
-diff --git a/drivers/net/ksz8795.c b/drivers/net/ksz8795.c
-new file mode 100644
-index 00000000000..44f1ca6c3a6
---- /dev/null
-+++ b/drivers/net/ksz8795.c
-@@ -0,0 +1,569 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 Marek Vasut
-+ */
-+
-+#include <dm.h>
-+#include <dm/device_compat.h>
-+#include <dm/device-internal.h>
-+#include <dm/lists.h>
-+#include <eth_phy.h>
-+#include <linux/delay.h>
-+#include <miiphy.h>
-+#if CONFIG_IS_ENABLED(DM_I2C)
-+# include <i2c.h>
-+#endif
-+#if CONFIG_IS_ENABLED(DM_SPI)
-+# include <spi.h>
-+#endif
-+#include <net/dsa.h>
-+
-+#include <asm-generic/gpio.h>
-+
-+/* Global registers */
-+
-+/* Chip ID */
-+#define REG_CHIP_ID0__1			0x0000
-+
-+/* Operation control */
-+#define REG_SW_OPERATION		0x01
-+#define SW_START			BIT(0)
-+
-+#define REG_PORT_1_CTRL_0		0x10
-+#define REG_PORT_2_CTRL_0		0x20
-+
-+/* Port Specific Registers */
-+#define PORT_CTRL_ADDR(port, addr)		\
-+	((addr) + REG_PORT_1_CTRL_0 + (port) *	\
-+		(REG_PORT_2_CTRL_0 - REG_PORT_1_CTRL_0))
-+
-+/* Port Control */
-+#define REG_PORT_XMII_CTRL_1		0x06
-+#define PORT_RGMII_ID_IG_ENABLE		BIT(4)
-+#define PORT_RGMII_ID_EG_ENABLE		BIT(3)
-+#define PORT_MII_SEL_M			0x3
-+#define PORT_MII_1000MBIT_S1		BIT(6)
-+#define PORT_MII_SEL_S1			0x0
-+#define PORT_RMII_SEL_S1		0x1
-+#define PORT_GMII_SEL_S1		0x2
-+#define PORT_RGMII_SEL_S1		0x3
-+
-+/* Port MSTP State Register */
-+#define REG_PORT_MSTP_STATE		0x02
-+#define PORT_TX_ENABLE			BIT(2)
-+#define PORT_RX_ENABLE			BIT(1)
-+#define PORT_LEARN_DISABLE		BIT(0)
-+
-+/* Reset */
-+#define REG_POWER_MANAGEMENT_1		0x0E
-+#define SW_POWER_MANAGEMENT_MODE_S	3
-+#define SW_SOFTWARE_POWER_DOWN		2
-+
-+/* SPI specific define (opcodes) */
-+#define KSZ_SPI_OP_RD			3
-+#define KSZ_SPI_OP_WR			2
-+
-+#define KSZ8795_SPI_ADDR_SHIFT		12
-+#define KSZ8795_SPI_ADDR_ALIGN		3
-+#define KSZ8795_SPI_TURNAROUND_SHIFT	1
-+
-+/**
-+ * struct ksz_phy_ops - low-level KSZ bus operations
-+ */
-+struct ksz_phy_ops {
-+	/* read() - Read bytes from the device
-+	 *
-+	 * @udev: bus device
-+	 * @reg:  register offset
-+	 * @val:  data read
-+	 * @len:  Number of bytes to read
-+	 *
-+	 * @return: 0 on success, negative on failure
-+	 */
-+	int (*read)(struct udevice *udev, u32 reg, u8 *val, int len);
-+
-+	/* write() - Write bytes to the device
-+	 *
-+	 * @udev: bus device
-+	 * @reg:  register offset
-+	 * @val:  data to write
-+	 * @len:  Number of bytes to write
-+	 *
-+	 * @return: 0 on success, negative on failure
-+	 */
-+	int (*write)(struct udevice *udev, u32 reg, u8 *val, int len);
-+};
-+
-+struct ksz_dsa_priv {
-+	struct udevice *dev;
-+	struct ksz_phy_ops *phy_ops;
-+
-+	u32 features;			/* chip specific features */
-+};
-+
-+#if CONFIG_IS_ENABLED(DM_I2C)
-+static inline int ksz_i2c_read(struct udevice *dev, u32 reg, u8 *val, int len)
-+{
-+	return dm_i2c_read(dev, reg, val, len);
-+}
-+
-+static inline int ksz_i2c_write(struct udevice *dev, u32 reg, u8 *val, int len)
-+{
-+	return dm_i2c_write(dev, reg, val, len);
-+}
-+
-+static struct ksz_phy_ops phy_i2c_ops = {
-+	.read = ksz_i2c_read,
-+	.write = ksz_i2c_write,
-+};
-+#endif
-+
-+#if CONFIG_IS_ENABLED(DM_SPI)
-+/**
-+ * ksz_spi_xfer() - only used for 8/16/32 bits bus access
-+ *
-+ * @dev:	The SPI slave device which will be sending/receiving the data.
-+ * @reg:	register address.
-+ * @out:	Pointer to a string of bits to send out.  The bits are
-+ *		held in a byte array and are sent MSB first.
-+ * @in:		Pointer to a string of bits that will be filled in.
-+ * @len:	number of bytes to read.
-+ *
-+ * Return: 0 on success, not 0 on failure
-+ */
-+static int ksz_spi_xfer(struct udevice *dev, u32 reg, const u8 *out,
-+			u8 *in, u16 len)
-+{
-+	int ret;
-+	u32 addr = 0;
-+	u8 opcode;
-+
-+	if (in && out) {
-+		printf("%s: can't do full duplex\n", __func__);
-+		return -EINVAL;
-+	}
-+
-+	if (len > 4 || len == 0) {
-+		printf("%s: only 8/16/32 bits bus access supported\n",
-+		       __func__);
-+		return -EINVAL;
-+	}
-+
-+	ret = dm_spi_claim_bus(dev);
-+	if (ret < 0) {
-+		printf("%s: could not claim bus\n", __func__);
-+		return ret;
-+	}
-+
-+	opcode = (in ? KSZ_SPI_OP_RD : KSZ_SPI_OP_WR);
-+
-+	addr |= opcode << (KSZ8795_SPI_ADDR_SHIFT + KSZ8795_SPI_TURNAROUND_SHIFT);
-+	addr |= reg << KSZ8795_SPI_TURNAROUND_SHIFT;
-+
-+	addr = __swab16(addr);
-+
-+	ret = dm_spi_xfer(dev, 16, &addr, NULL, SPI_XFER_BEGIN);
-+	if (ret) {
-+		printf("%s ERROR: dm_spi_xfer addr (%u)\n", __func__, ret);
-+		goto release_bus;
-+	}
-+
-+	ret = dm_spi_xfer(dev, len * 8, out, in, SPI_XFER_END);
-+	if (ret) {
-+		printf("%s ERROR: dm_spi_xfer data (%u)\n", __func__, ret);
-+		goto release_bus;
-+	}
-+
-+release_bus:
-+	/* If an error occurred, release the chip by deasserting the CS */
-+	if (ret < 0)
-+		dm_spi_xfer(dev, 0, NULL, NULL, SPI_XFER_END);
-+
-+	dm_spi_release_bus(dev);
-+
-+	return ret;
-+}
-+
-+static inline int ksz_spi_read(struct udevice *dev, u32 reg, u8 *val, int len)
-+{
-+	return ksz_spi_xfer(dev, reg, NULL, val, len);
-+}
-+
-+static inline int ksz_spi_write(struct udevice *dev, u32 reg, u8 *val, int len)
-+{
-+	return ksz_spi_xfer(dev, reg, val, NULL, len);
-+}
-+
-+static struct ksz_phy_ops phy_spi_ops = {
-+	.read = ksz_spi_read,
-+	.write = ksz_spi_write,
-+};
-+#endif
-+
-+static inline int ksz_read8(struct udevice *dev, u32 reg, u8 *val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+
-+	int ret = phy_ops->read(dev, reg, val, 1);
-+
-+	dev_dbg(dev, "%s 0x%04x<<0x%02x\n", __func__, reg, *val);
-+
-+	return ret;
-+}
-+
-+static inline int ksz_pread8(struct udevice *dev, int port, int reg, u8 *val)
-+{
-+	return ksz_read8(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static inline int ksz_write8(struct udevice *dev, u32 reg, u8 val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+
-+	dev_dbg(dev, "%s 0x%04x>>0x%02x\n", __func__, reg, val);
-+	return phy_ops->write(dev, reg, &val, 1);
-+}
-+
-+static inline int ksz_pwrite8(struct udevice *dev, int port, int reg, u8 val)
-+{
-+	return ksz_write8(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static inline int ksz_write16(struct udevice *dev, u32 reg, u16 val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+	u8 buf[2];
-+
-+	buf[1] = val & 0xff;
-+	buf[0] = val >> 8;
-+	dev_dbg(dev, "%s 0x%04x>>0x%04x\n", __func__, reg, val);
-+
-+	return phy_ops->write(dev, reg, buf, 2);
-+}
-+
-+static inline int ksz_pwrite16(struct udevice *dev, int port, int reg, u16 val)
-+{
-+	return ksz_write16(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static inline int ksz_read16(struct udevice *dev, u32 reg, u16 *val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+	u8 buf[2];
-+	int ret;
-+
-+	ret = phy_ops->read(dev, reg, buf, 2);
-+	*val = (buf[0] << 8) | buf[1];
-+	dev_dbg(dev, "%s 0x%04x<<0x%04x\n", __func__, reg, *val);
-+
-+	return ret;
-+}
-+
-+static inline int ksz_pread16(struct udevice *dev, int port, int reg, u16 *val)
-+{
-+	return ksz_read16(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static inline int ksz_read32(struct udevice *dev, u32 reg, u32 *val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+
-+	return phy_ops->read(dev, reg, (u8 *)val, 4);
-+}
-+
-+static inline int ksz_pread32(struct udevice *dev, int port, int reg, u32 *val)
-+{
-+	return ksz_read32(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static inline int ksz_write32(struct udevice *dev, u32 reg, u32 val)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	struct ksz_phy_ops *phy_ops = priv->phy_ops;
-+	u8 buf[4];
-+
-+	buf[3] = val & 0xff;
-+	buf[2] = (val >> 24) & 0xff;
-+	buf[1] = (val >> 16) & 0xff;
-+	buf[0] = (val >> 8) & 0xff;
-+	dev_dbg(dev, "%s 0x%04x>>0x%04x\n", __func__, reg, val);
-+
-+	return phy_ops->write(dev, reg, buf, 4);
-+}
-+
-+static inline int ksz_pwrite32(struct udevice *dev, int port, int reg, u32 val)
-+{
-+	return ksz_write32(dev, PORT_CTRL_ADDR(port, reg), val);
-+}
-+
-+static void ksz8795_set_gbit(struct ksz_dsa_priv *priv, bool gbit, u8 *data)
-+{
-+	if (gbit)
-+		*data |= PORT_MII_1000MBIT_S1;
-+	else
-+		*data &= ~PORT_MII_1000MBIT_S1;
-+}
-+
-+static void ksz8795_set_xmii(struct ksz_dsa_priv *priv, int mode, u8 *data)
-+{
-+	u8 xmii;
-+
-+	switch (mode) {
-+	case 0:
-+		xmii = PORT_MII_SEL_S1;
-+		break;
-+	case 1:
-+		xmii = PORT_RMII_SEL_S1;
-+		break;
-+	case 2:
-+		xmii = PORT_GMII_SEL_S1;
-+		break;
-+	default:
-+		xmii = PORT_RGMII_SEL_S1;
-+		break;
-+	}
-+
-+	*data &= ~PORT_MII_SEL_M;
-+	*data |= xmii;
-+}
-+
-+static int ksz_port_setup(struct udevice *dev, int port,
-+			  phy_interface_t interface)
-+{
-+	struct dsa_pdata *pdata = dev_get_uclass_plat(dev);
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	u8 data8;
-+
-+	dev_dbg(dev, "%s P%d %s\n", __func__, port + 1,
-+		(port == pdata->cpu_port) ? "cpu" : "");
-+
-+	if (port != pdata->cpu_port)
-+		return 0;
-+
-+	/* cpu port: configure MAC interface mode */
-+	ksz_pread8(dev, port, REG_PORT_XMII_CTRL_1, &data8);
-+	dev_dbg(dev, "%s P%d cpu interface %s\n", __func__, port + 1,
-+		phy_string_for_interface(interface));
-+	switch (interface) {
-+	case PHY_INTERFACE_MODE_MII:
-+		ksz8795_set_xmii(priv, 0, &data8);
-+		ksz8795_set_gbit(priv, false, &data8);
-+		break;
-+	case PHY_INTERFACE_MODE_RMII:
-+		ksz8795_set_xmii(priv, 1, &data8);
-+		ksz8795_set_gbit(priv, false, &data8);
-+		break;
-+	case PHY_INTERFACE_MODE_GMII:
-+		ksz8795_set_xmii(priv, 2, &data8);
-+		ksz8795_set_gbit(priv, true, &data8);
-+		break;
-+	default:
-+		ksz8795_set_xmii(priv, 3, &data8);
-+		ksz8795_set_gbit(priv, true, &data8);
-+		data8 &= ~PORT_RGMII_ID_IG_ENABLE;
-+		data8 &= ~PORT_RGMII_ID_EG_ENABLE;
-+		if (interface == PHY_INTERFACE_MODE_RGMII_ID ||
-+		    interface == PHY_INTERFACE_MODE_RGMII_RXID)
-+			data8 |= PORT_RGMII_ID_IG_ENABLE;
-+		if (interface == PHY_INTERFACE_MODE_RGMII_ID ||
-+		    interface == PHY_INTERFACE_MODE_RGMII_TXID)
-+			data8 |= PORT_RGMII_ID_EG_ENABLE;
-+		break;
-+	}
-+	ksz_write8(dev, PORT_CTRL_ADDR(port, REG_PORT_XMII_CTRL_1), data8);
-+
-+	return 0;
-+}
-+
-+static int ksz_port_probe(struct udevice *dev, int port, struct phy_device *phy)
-+{
-+	int supported = PHY_GBIT_FEATURES;
-+
-+	/* configure phy */
-+	phy->supported &= supported;
-+	phy->advertising &= supported;
-+
-+	return phy_config(phy);
-+}
-+
-+static int ksz_port_enable(struct udevice *dev, int port, struct phy_device *phy)
-+{
-+	struct dsa_pdata *pdata = dev_get_uclass_plat(dev);
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	u8 data8;
-+	int ret;
-+
-+	dev_dbg(dev, "%s P%d 0x%x %s\n", __func__, port + 1, phy->phy_id,
-+		phy_string_for_interface(phy->interface));
-+
-+	/* setup this port */
-+	ret = ksz_port_setup(dev, port, phy->interface);
-+	if (ret) {
-+		dev_err(dev, "port setup failed: %d\n", ret);
-+		return ret;
-+	}
-+
-+	/* enable port forwarding for this port */
-+	ksz_pread8(priv->dev, port, REG_PORT_MSTP_STATE, &data8);
-+	data8 &= ~(PORT_TX_ENABLE | PORT_RX_ENABLE | PORT_LEARN_DISABLE);
-+	data8 |= (PORT_TX_ENABLE | PORT_RX_ENABLE);
-+	ksz_pwrite8(priv->dev, port, REG_PORT_MSTP_STATE, data8);
-+
-+	/* if cpu master we are done */
-+	if (port == pdata->cpu_port)
-+		return 0;
-+
-+	/* start switch */
-+	ksz_read8(priv->dev, REG_SW_OPERATION, &data8);
-+	data8 |= SW_START;
-+	ksz_write8(priv->dev, REG_SW_OPERATION, data8);
-+
-+	return phy_startup(phy);
-+}
-+
-+static void ksz_port_disable(struct udevice *dev, int port, struct phy_device *phy)
-+{
-+	struct dsa_pdata *pdata = dev_get_uclass_plat(dev);
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	u8 data8;
-+
-+	dev_dbg(dev, "%s P%d 0x%x\n", __func__, port + 1, phy->phy_id);
-+
-+	/* can't disable CPU port without re-configuring/re-starting switch */
-+	if (port == pdata->cpu_port)
-+		return;
-+
-+	/* disable port */
-+	ksz_pread8(priv->dev, port, REG_PORT_MSTP_STATE, &data8);
-+	data8 &= ~(PORT_TX_ENABLE | PORT_RX_ENABLE | PORT_LEARN_DISABLE);
-+	data8 |= PORT_LEARN_DISABLE;
-+	ksz_pwrite8(priv->dev, port, REG_PORT_MSTP_STATE, data8);
-+
-+	/*
-+	 * we don't call phy_shutdown here to avoid waiting next time we use
-+	 * the port, but the downside is that remote side will think we're
-+	 * actively processing traffic although we are not.
-+	 */
-+}
-+
-+static const struct dsa_ops ksz_dsa_ops = {
-+	.port_probe = ksz_port_probe,
-+	.port_enable = ksz_port_enable,
-+	.port_disable = ksz_port_disable,
-+};
-+
-+static void ksz_ops_register(struct udevice *dev, struct ksz_phy_ops *ops)
-+{
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+
-+	priv->phy_ops = ops;
-+}
-+
-+static bool dsa_ksz_check_ops(struct ksz_phy_ops *phy_ops)
-+{
-+	if (!phy_ops || !phy_ops->read || !phy_ops->write)
-+		return false;
-+
-+	return true;
-+}
-+
-+static int ksz_probe(struct udevice *dev)
-+{
-+	struct dsa_pdata *pdata = dev_get_uclass_plat(dev);
-+	struct ksz_dsa_priv *priv = dev_get_priv(dev);
-+	enum uclass_id parent_id = UCLASS_INVALID;
-+	int i, ret;
-+	u8 data8;
-+	u16 id;
-+
-+	parent_id = device_get_uclass_id(dev_get_parent(dev));
-+	switch (parent_id) {
-+#if CONFIG_IS_ENABLED(DM_I2C)
-+	case UCLASS_I2C: {
-+		ksz_ops_register(dev, &phy_i2c_ops);
-+
-+		ret = i2c_set_chip_offset_len(dev, 2);
-+		if (ret) {
-+			printf("i2c_set_chip_offset_len failed: %d\n", ret);
-+			return ret;
-+		}
-+		break;
-+	}
-+#endif
-+#if CONFIG_IS_ENABLED(DM_SPI)
-+	case UCLASS_SPI: {
-+		ksz_ops_register(dev, &phy_spi_ops);
-+		break;
-+	}
-+#endif
-+	default:
-+		dev_err(dev, "invalid parent bus (%s)\n",
-+			uclass_get_name(parent_id));
-+		return -EINVAL;
-+	}
-+
-+	if (!dsa_ksz_check_ops(priv->phy_ops)) {
-+		printf("Driver bug. No bus ops defined\n");
-+		return -EINVAL;
-+	}
-+
-+	/* default config */
-+	priv->dev = dev;
-+
-+	/* chip level reset */
-+	ksz_write8(priv->dev, REG_POWER_MANAGEMENT_1,
-+		   SW_SOFTWARE_POWER_DOWN << SW_POWER_MANAGEMENT_MODE_S);
-+	ksz_write8(dev, REG_POWER_MANAGEMENT_1, 0);
-+
-+	/* wait a bit for the switch to reset */
-+	mdelay(1);
-+
-+	/* read chip id */
-+	ret = ksz_read16(dev, REG_CHIP_ID0__1, &id);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dev, "%s id=0x%04x\n", __func__, id);
-+
-+	switch (id & 0xfff0) {
-+	case 0x8760:
-+		puts("KSZ8794: ");
-+		break;
-+	case 0x8790:
-+		puts("KSZ8795/KSZ8765: ");
-+		break;
-+	default:
-+		dev_err(dev, "invalid chip id: 0x%08x\n", id);
-+		return -EINVAL;
-+	}
-+
-+	/* disable ports by default */
-+	for (i = 0; i < pdata->num_ports; i++) {
-+		ksz_pread8(priv->dev, i, REG_PORT_MSTP_STATE, &data8);
-+		data8 &= ~(PORT_TX_ENABLE | PORT_RX_ENABLE | PORT_LEARN_DISABLE);
-+		ksz_pwrite8(priv->dev, i, REG_PORT_MSTP_STATE, data8);
-+	}
-+
-+	return 0;
-+};
-+
-+static const struct udevice_id ksz_ids[] = {
-+	{ .compatible = "microchip,ksz8765" },
-+	{ .compatible = "microchip,ksz8794" },
-+	{ .compatible = "microchip,ksz8795" },
-+	{ }
-+};
-+
-+U_BOOT_DRIVER(ksz8) = {
-+	.name		= "ksz8-switch",
-+	.id		= UCLASS_DSA,
-+	.of_match	= ksz_ids,
-+	.probe		= ksz_probe,
-+	.ops		= &ksz_dsa_ops,
-+	.priv_auto	= sizeof(struct ksz_dsa_priv),
-+};
--- 
-2.53.0
+I am reading it as you agree that there is more configuration required to setup 
+things properly.
 
+> At the end u-boot only requires 1 file from XSA to set up the proper
+> system like DDR2/DDR3 osc freq. BUSs etc
+
+And device-tree.
+
+> I am terribly sorry to hear that the flexibility is not available to
+> all u-boot users on ZYNQ 7000.
+
+If you think that users should be aware what they should be doing please update 
+documentation.
+
+If you want to have all in one solution use distributions/tools like EDF, 
+Buildroot or whatever else you like. This thread is about the ps7_init file, so 
+you clearly understand how to configure SPL. Two files from the XSA are needed 
+to make it work. If documentation is missing something, feel free to send a 
+patch to improve it.
+
+> I am also 100% not convinced how generic it is possible on current
+> "ps7_init_gpl.c" when dual MMC or ULPI or ETH is restricted on limited
+> MIO when different setup for ZYNQ7000 series.
+> However I am still okay that maintainer biases =]
+> While it is well known, maintainers had the highest rights to pass or
+> hold patches and sometime it may not require any reasoning =]
+Please keep the discussion technical and avoid sarcasm. doc/CONTRIBUTE.rst asks 
+for respectful exchanges.
+
+Thanks,
+Michal
