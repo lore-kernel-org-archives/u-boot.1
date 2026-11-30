@@ -2,220 +2,146 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24C72606A32E
-	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 10:56:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A22D606A32A
+	for <u-boot@archiver.kernel.org>; Mon, 30 Nov 2026 11:11:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JWGlevHU;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y+h+xEqS;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=cjl/v8rZ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WV4K+GfH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmDbkx67
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E8E89605EA;
-	Mon, 30 Nov 2026 10:56:33 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 11F0D606DB;
+	Mon, 30 Nov 2026 11:11:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xi4lkBD2ipD6; Mon, 30 Nov 2026 10:56:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3384C605EE
+ id 4CpDt16UHh78; Mon, 30 Nov 2026 11:11:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EE022606C9
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796036193;
-	b=DpnDiC6dNALY6SvKNSq2Nka6t2QgrLC6Q7Zo4NZKHx9Iq24CHGsrxJtu/dT4DWwBh6EY
-	 KQQDbJ8dT/bFSK7/EymviZ8FMqsds7pduDW+q9sGWazPiuLFt4jyCmS0XItWOW9Kwnjay
-	 XZPpcCRXXVAgJ/2QibPN0uf3NZFAQVLA42mtPk2LIoS9lCoQdw2IH3eE7s4jkdZQgvQeJ
-	 K9NUQCouVfhArT/ktgzcOKC5YUEs46PQohzfXHmMYgd7K91dQQwCrXbO5UsoXAUtKv9m7
-	 jSdXWV5JahKdbMoeOvDew9i3sn9gaons6WumfZT9+LxtTYkeT0QGmK2sjceBdtiujog==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796037114;
+	b=dF0hajq7e8V7bkqLJuoR9aO7JiCP3yd3TPaqVqy63I+ILPv/jhPTMUZy88ZFR3nUBn7L
+	 f74C1RbiUl1TE12PFmdL1o++q6rlHnariJuDLXTXomqwELekTG9Y5JV5/ow8sw724T7ex
+	 8SAYinRGWHNyyz+5P5kyZvQvrA8tYNthgWb/LEJR8JkhpsIFkXwKeT5HT0Zkoupfx63fl
+	 4ORYkBOoiFCf6g1PVtxBLmUCPK88QDciFjprz6rq1XL+7ZD2GpS6nGSZFNhi76GbJ57He
+	 T4gBbTWmPA18tFDJPhuBFUm0NNL6upQ6Lrm3LCXQUQqvq7CipbXebBHBq2e1Rg/gwbw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796036193;
+	c=relaxed/relaxed; t=1796037114;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=mKMUpVEKqQVVNU6JWUIZywZ+8SAq9aVuLnPZcz0t9sw=;
-	b=n67nMbCsx7AnOqzZefLfULXn+xe1oHnQXATlngQTyRwJQwOA5sRnpfWvUdrDR4g0RWiz
-	 Z3/oNjD8iStz38mAaHGF02sNOuD9EYK5WmsjGHPodfNrT0FX5ct0znt7Md56arj9kNRK3
-	 v8Lr3uM45a2s21qn90RfGz4V1J4ZOoH53mE3emMZOOr0MA1i8ofxoNF6XcGMY/lgD7zVo
-	 iJ3nfx1Qf7XTB6v2cEFkOYbt2eEujuwKFpHXM3HH8ikBtkQ3arplBNnjmQE9X65v/iIsT
-	 DKj+c5eGJnKHmbzFMvxvHGgDA/M2Drypa/X1BqkloBMPlOqs4ROxxk7rM7P1S9fEXTw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=9QvqiSiG74kwDdtydF3D1MdCOGO15qoTv8NtA2VFr/A=;
+	b=b3tvP0RZHQnyco3MToRY6DB46TPoV97SDSvWont2xyu6Tdffdi5FSBtWCwqb/mus/nCJ
+	 aKHMdwgoC78AmcpGQ3RqaUCFX1KeZ61t2PTozGleWqulN3bdPmubHVld2P1TRh1XobvGN
+	 HvaxfvX+uu8xv8OsrzMVqBoLKISPtEccIrJhKrcTlLkAzuWXpPyUciRAR5sPXepNMDcsz
+	 UYxmAVsX/V4yMGM/hYt7c5AWG4x2v1gPVUhApdqhsaa5CLgAqWmG7JBEKxRiXTgPHlGVD
+	 fkbz7MFT0AEHxnXcl6PFFVd2w05cM3pSCH+kUc3CHGfxvbZHcL7leSBWnz2z3W+o8Mw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796036193;
-	bh=mKMUpVEKqQVVNU6JWUIZywZ+8SAq9aVuLnPZcz0t9sw=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=JWGlevHUKdXehTaPL4tLJpnIQViPmbJzRJfa1V+SWLJ/lCGXAi4gPe1Hzioe3pN02
-	 ptZuxSjAhO71Y2xQCr0ZRTKXrnPdspShNw8zqI5gBE6FqF/Jp38YZNvc0H3AMx/ECY
-	 g1+Ec/tqzosll83Yn2fjO7OmO5IEeDVrpAyANy7zLg8bGR+fRvyK1i3L7P8I8Ewy5p
-	 aOhHDhGPLy/+xXWGA8f7iEefKjiIS28zlF3d2VC+p65PybHfVEplDN1wYoucgafJUp
-	 WUb+bzgcW7DXCY2SWZ0zO1Zx8+JZWc6OGkwL6kTe5hDuvlEZW1oO34IVcSVDcsFi+k
-	 iw96Ktuwcad0A==
+	d=lists.u-boot-project.org; s=default; t=1796037114;
+	bh=9QvqiSiG74kwDdtydF3D1MdCOGO15qoTv8NtA2VFr/A=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=WV4K+GfHEolDKNvGiFdI1UfeaH7w2FfrzzNRCp7OO8TSdSZ/DEwv3OpiDzogquy96
+	 bdJd+irNcssNtiTq8hqE4+7fETO7xduA9/JuOLDjE+h42VdWlEXAXe6EYj7b5FSLl7
+	 s7hwPN10fjdW3TMFxoM52yXGDvVO+SJu+rCXA+qJayadZXbmiv7dGmsPRTjB9d+++2
+	 fnUMiFrba0HJm8d0aIY6baRdtciu/Yi66+mrlo/2EdGsIEepC4gZLhukLSMSqn/JpR
+	 EUSY54Zs4mULYFnThkVsyhX/N9K2TekSOcWTUU7Z1/qx/vxSqfcvoVQQPvi66C8ZKP
+	 C1fkIv2v9N9iA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3384C605EE;
-	Mon, 30 Nov 2026 10:56:33 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 2928926D
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 10:56:31 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id EE022606C9;
+	Mon, 30 Nov 2026 11:11:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2709C472
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:11:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 1A87540602
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 10:56:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0CDD780D66
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:11:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vYX275wdKYWy for <u-boot@lists.u-boot-project.org>;
- Mon, 30 Nov 2026 10:56:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 22EC7405FF
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com;
- envelope-from=balaji.selvanathan@oss.qualcomm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.qualcomm.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=Y+h+xEqS; 
- dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=cjl/v8rZ
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 22EC7405FF
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 10:56:29 +0000 (UTC)
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6AU9V5FR3018066
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 10:56:28 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=mKMUpVEKqQVVNU6JWUIZyw
- Z+8SAq9aVuLnPZcz0t9sw=; b=Y+h+xEqS9UjsrwND7dKG6hxFvqAHlT9cpEbg7o
- bKAcWnhKy+U+Xn5mnsFH7xc4uSkR3ReWPiyi09QCTNcQLdv7DiGq8Ab9WKJeAhXm
- cUI9u7hdwJD1/xAItdHxlSUdcDJ26m25XxgTiRgrXqFN+AKso0utZ8VwEp425qgl
- 21JFklMjMzhbPqkavc7FVqvlIk1z9crDhHnrkUIjrudDnEdqaCjdrrNU8GVHStMp
- FFxnrOFPNOzD+Ab96XZOYeTXCGbMzSGHP+7+0WH6BQggqNci4/biR5Ty6L+pEIrh
- zS0X+12c/XOrWBJS6unjvze9xKwHY8r8VwtwG5NA2N++E3Qw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
- [74.125.82.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j92qpha1x-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 10:56:28 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id
- 5a478bee46e88-38531c1a566so9308474eec.1
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 02:56:28 -0800 (PST)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RY4Bzff-TQWE for <u-boot@lists.u-boot-project.org>;
+ Mon, 30 Nov 2026 11:11:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E015B80D13
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::c31"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::c31; helo=mail-oo1-xc31.google.com;
+ envelope-from=briansune@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=mmDbkx67
+Received: from mail-oo1-xc31.google.com (mail-oo1-xc31.google.com
+ [IPv6:2607:f8b0:4864:20::c31])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E015B80D13
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 11:11:50 +0000 (UTC)
+Received: by mail-oo1-xc31.google.com with SMTP id
+ 006d021491bc7-71ad099391dso4816677eaf.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 03:11:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796036188; x=1796640988;
+ d=gmail.com; s=20260707; t=1796037109; x=1796641909;
  darn=lists.u-boot-project.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=mKMUpVEKqQVVNU6JWUIZywZ+8SAq9aVuLnPZcz0t9sw=;
- b=cjl/v8rZVmPJ/Y5XiVUGExYBelq7l2+Oy2r8xqTSSdHUroa3GuOHOqnsxkMUg/Inhh
- 4YWkgM75CqrXbjyiMT5/niHFrFeiUC/iJq5qJhvLuTHP3ec3FwR9SDJ0DcU4MPtrSBlb
- 8Fk85FOSdRSnYgenganQAX3X46HidLm0GS+4nZpve3cUZxLAewZOKamlss4FGTJCfIO0
- 1LpwjA2iQAOypwXQHY1k95Y3SCzfwl4DYw+YdWPZJ4pjJqWuxOYKpbdoIPMFyuyUDJWE
- 2ynQvZQYsubFw64K5qctj3MGqYoL2dfSX+11NLMeoGmXHt3LMil4ZHqw4hUM0cIj2AW9
- 2TdQ==
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=9QvqiSiG74kwDdtydF3D1MdCOGO15qoTv8NtA2VFr/A=;
+ b=mmDbkx67tsugcxVY7wT0eR9eJ4tM9KBm/yvz0JMERNgwpJ53UEf8j7ktVa824FjodN
+ JV+VbLpyqxdmA7CHeqZrsLslIvRdmqHiJnQrQOpqzYuHWV5vvKmpBqtAI0qaBUKSss2b
+ ZQ/r/w/9EER39V6yC+yefuQCQM6CJF2K+gruFBJR1V8cae01P5OA236CdjKc7AesddB5
+ o9lotASXUM5s8tSnK4+KpYdMZNMCyDaNyzQdnsHA+NHcHM1Q7KMnJvHozITla6UmJ0Fm
+ c0dqcZ3QlvA6PpiWT4fktyr2bGgo1pMiVN6n9pO8W8SWHWhYvTZm5wV8HmhXZUdy7PJ7
+ z6DA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796036188; x=1796640988;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=mKMUpVEKqQVVNU6JWUIZywZ+8SAq9aVuLnPZcz0t9sw=;
- b=sFzRpuWkwzi1FNQk1GnQpW6IadDutMJCxdqRRLpPCzP3g7nq1ue7EsFWf55umkq79D
- ViYGVy2dXpqbDWE7ysbI8tjyD6iOXLKkRoMeR3QLW/F8NmG8JKVqzAyYvsZvL5A9SKnu
- xvBXVC3BAFJjKPXZ9QrMQnCMykOfd/f9IBaFSdOWsBL22ODBTUQO6M0PkXH0EVPPKXBG
- Y1z5J7IT7XpeZ3/c8pji80EUpNRK2pBGj2KK7jNiSV1Es5ZxBz4X7CRDRMb8PlATlca8
- 1Zs7cjPw0b6X1F9TG/TQPoIBLQJ2nVgrqLLZlRVtP+Rhsu6L2uXIyDyb0AngvccEdKnp
- CnHA==
+ d=1e100.net; s=20260707; t=1796037109; x=1796641909;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=9QvqiSiG74kwDdtydF3D1MdCOGO15qoTv8NtA2VFr/A=;
+ b=qIn0zANDOE9PxqU7ZT3C++mG8v4kZK9w/3EDHNkuwcE6Z1HXdyUHJvjJlAuqF8ELl/
+ 1wVbLfYWOu24AHR0KOG5BDD/RLCLPW/YnTiTcpCfwGyr6nN3DxLweM9iuJdh/eztuug3
+ vAtZzYvIbMMe0ItMDBTpLxzZWBUeC56eb/SYp4DXzwAIR3gN+Cpu2d8hLjEcDDhMEVRj
+ vEkVGecuoRSN3dKNTQ+Z+p5aoicjgUx+Q6fTkQW5oOIUL5LZMieO2qZSmO9FeEJQUe0k
+ W8A+xOF5nIjT7Ka6G9i1yUNLvJWZkcCrw/vmiBKg1C1ODKXGfwFvPiV/kegXsBnXwTKn
+ a7Gg==
 X-Forwarded-Encrypted: i=1;
- AL+hErEeqEuaL4kk/uCDML7Oxec56HwdhCDTc4Tuswi8VkAvPtYRHOXNPwiuPjx1mzDuD9IpRDYwj0s=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/22zJBgXsehDcXMoad7xxMEuWx8AQx7fDek/lZIpBToCpdMow0
- nx5vfprKltohl8ZHdQVKsR5+4rzoTC+1PtTqIbb8MC56BfUl/7Ozr7IsPdu2CnjSpnWTr7ieOEv
- 0Cgu8Asvb6/ANc+0nWA/CophurTyGbnVG2gOuqlSfOlYoOekvxFqtNsMYYJWzagmouvlsDAssYu
- H+Jb4=
-X-Gm-Gg: AZFdTZfAod1Qj32sl/h8rwuN3xXAe4ubRIlXjMWvHj1udUoi2a7jdM6TmF4YzmObIT4
- ZmqzJMLSQCpRjFSMRYKk/vja3yx8852oUJVLBFCTufYfpClVt73OO0hsesU5y20nX3rprXYMVOy
- i7/+n7k3MNgQew4zNsvpMft4vNfvcAX1GS3FldG6qpbv07TmbKwBuBBg4HIQpvHpOc2XXch6O35
- h9D7vJkbaRXAp+j67b/fIhbpR9ZAYECz0vC3v++OERxbk1MYUy6WYb6xpPKtbcz2ZjSy8kNnNZS
- 2lHwKmbXPSagzrrXKVWUCLs08qafbAMnLDUT04sF2JQa4OpeEl/RNosw76jyGeTIgUw6yCoa1AE
- 7ExOy4dqYL8EKgZPP3ReO8HWH0pE6EL86FFxYOL+GV5kf/7aEvm0L+vHCCKiuEXU6gvPYVA6ym6
- FceZEeAQjd+M+RsLQUT7ClfdKibTMmAdcF8gVRPC1W23YidGyhQKJ8RixqbhRijx1SAkrdPgIFO
- y+GuA==
-X-Received: by 2002:a05:701a:cc88:10b0:1b2:60ab:1e9d with SMTP id
- a92af1059eb24-1b55690cf1bmr32995673c88.37.1796036187399; 
- Mon, 30 Nov 2026 02:56:27 -0800 (PST)
-X-Received: by 2002:a05:701a:cc88:10b0:1b2:60ab:1e9d with SMTP id
- a92af1059eb24-1b55690cf1bmr32995650c88.37.1796036186859; 
- Mon, 30 Nov 2026 02:56:26 -0800 (PST)
-Received: from hu-bselvana-blr.qualcomm.com
- (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
- by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b56ef9fd16sm72104132c88.4.2026.11.30.02.56.23
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 02:56:26 -0800 (PST)
-From: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Date: Mon, 30 Nov 2026 16:26:13 +0530
-Subject: [PATCH] mach-snapdragon: of_fixup: enable APSS watchdog at EL2
+ AL+hErFaAnHQXK2etn19UTfy1vG98V928MdqAgIhZWFQ3MP9TQI6rBCBgNhA0tMoonjf9l/STt71euc=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+T5nAsmfFUKymMcL+tlEUeqwdWxKySb3iYnKPrhpWpQM+vQdiE
+ vbKcWA8Sy4+Ma0QJekyc7xE7hNp6621CRHn58AL3XOtw1ACDT0qu9+Vs7n+oeVutUdYsPAmo8CW
+ GYw7Cd+6zDe/AJIXfokw5wlxJMHU/wEM=
+X-Gm-Gg: AZFdTZdWhlFu7o8WY+Ik3erKwwRVkwV272+4nXm6axnSbJRyCpMh2EM3RaghXiLymhq
+ E2hQUXgiSiP25bkebYbEgFCzHz6ZQTJC01wvNab66+Yw84pxDBndfkM5pVsrUFlifTLok/Fzcq5
+ 306Jm1zR8WFJ/OtcwdwgHpAhYdHrsBXm+FR8hxqrwdzg1EdQYA2RE2RKShDa5eoUdnK0KiFcPsJ
+ 7re7rvwHn3QWDnfq/+8b9pTZVfsGHYcYUAdQrKwa584AUd04lkVU7Yt1KYU8oEj/VQNOx3E6esA
+ NEHzYbPyWjuaPJ6SAJRI8X8jTa+i6d2DKxJETJ1xRj4KSZaFuCFWrLXqd6++uoO93o9mNPPjxUS
+ OMqV53K6KIMlXJMVo/0UiKcTVWkgZ1alsxLfmOxw=
+X-Received: by 2002:a05:6820:5709:20b0:6dc:8f59:6ba7 with SMTP id
+ 006d021491bc7-71b39574c34mr18651152eaf.73.1796037109551; Mon, 30 Nov 2026
+ 03:11:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261130-qcom-enable-apss-wdt-el2-v1-1-1f9a94ae321e@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAExWDWsC/x3MQQqDMBBA0avIrB1IJqK0VykuYpzYARttRlpBv
- LvB5Vv8f4ByFlZ4Vgdk/onKkgpsXUF4+zQxylgMZKi1ljr8huWDnPwwM/pVFf/jhjwTxs60JsS
- G3MNBydfMUfZ7/erP8wI9FGNMagAAAA==
-X-Change-ID: 20261127-qcom-enable-apss-wdt-el2-f7060cf42393
-To: Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io,
- u-boot@lists.u-boot-project.org
+References: <20261112061704.357241-1-briansune@gmail.com>
+ <1c755e18-e79b-45f5-9eab-3f0a2d77aba8@amd.com>
+In-Reply-To: <1c755e18-e79b-45f5-9eab-3f0a2d77aba8@amd.com>
+From: Sune Brian <briansune@gmail.com>
+Date: Mon, 30 Nov 2026 19:11:37 +0800
+X-Gm-Features: Aa3M54o_PeCUM5bNYtzQpt2ke_obftu8iWxYmmYitDJNFcoZaTKIa-wSowv_fFo
+Message-ID: <CAN7C2SD1-32KmrHouwF-aSspvgomCnynB4hnuUHsVZx_VT+_Pw@mail.gmail.com>
+Subject: Re: [PATCH v2] arm: zynq: Add missing handoff script to XSA flow
+To: Michal Simek <michal.simek@amd.com>
 Cc: Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Michael Srba <Michael.Srba@seznam.cz>,
- Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796036183; l=2649;
- i=balaji.selvanathan@oss.qualcomm.com; s=20260213; h=from:subject:message-id; 
- bh=fCgsJfdW8nA0gcgi3sYQ5bE2WmD0J922GTzOdMWkC+o=;
- b=ygGPY+wdM4e/93kyblHqwL/Ocz2rv5YTtx76tBlv384cxN/yJdb94M0vFFNUb2cwByV+TyIke
- NSrM8+gAj6uC3IRFO84/a0zy0q/3BGolAa7ZfcM75DPBvwzrc5CMv9D
-X-Developer-Key: i=balaji.selvanathan@oss.qualcomm.com; a=ed25519;
- pk=CDpYiUU3SH7KGEtsBvY2tBGPiWfMxqWJF0p2LftOfnc=
-X-Proofpoint-ORIG-GUID: 2H7GWcQOwH5Epau0XyfXdd6Q_53YQQ3z
-X-Authority-Analysis: v=2.4 cv=YMQKWhGx c=1 sm=1 tr=0 ts=6b0d565c cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=tQLgAoiN4WRmvE7R3dYA:9 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfX02db6s5K6UG0
- pjIYIBmlvVsvkD8H07CRKWcfmJkaq9bBzhpZwNOwQPwpZQM+3djsrMKq0qb1dpxixGUyIFNv877
- mFmYlB7tzy+pvFcsei3JQS1eeX+tcPk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTMwMDA0MyBTYWx0ZWRfXwstsaO2/FROM
- hHBvZulUe9he7r052oqhhFeduXbeczCbXEIp6S6ih5wcwpGJxsjSMhe9FRbgcgGQNiia1CHJIfm
- 5iLzCqW5A4gNaAeGbAiNKeXexcrG5N+5U4R/WopK55lyXACVOYUEZjyaVtwIbLxN9dwfxPjkpTF
- gLeWcVmytfliRwst2QilwqGzjrx0qhsfUqXj9/+L+IMaWZlC2ptSIT3ZQWACmMsL0aMWdSan8kQ
- eRYOSwgPzRDNvvZqWZKaG12V1Qq5Za4H5tlOSbQIm89p9jKCyWAJTQZdtM/I89w2J6lXia86PYl
- IlrCCxQWzlLl6uh/N8FujI7I7wQkQ1CZRZ9oqdWl65P3lSHzcqYrNwIOc2WBxYYMCDDW+KJPpdu
- 3xmekLLvYvit2jhaC5DIKDy3NhVC0vjaIxzwwdVVHcVeAYrtsrzNEQVpf7fbfh71SUjNhTdNVKW
- yEKhFdZYEdMx6Wyi36A==
-X-Proofpoint-GUID: 2H7GWcQOwH5Epau0XyfXdd6Q_53YQQ3z
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-11-30_03,2026-11-27_03,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 priorityscore=1501 clxscore=1015 impostorscore=0
- bulkscore=0 lowpriorityscore=0 malwarescore=0 phishscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2611300043
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ u-boot@lists.u-boot-project.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -225,92 +151,227 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Qualcomm SoCs where Gunyah Hypervisor owns the APSS watchdog, such as
-SC7280/QCM6490, the node is marked status = "reserved", so U-Boot
-never binds qcom_wdt and "wdt list" is empty.
-
-With QCOM_EL2_GUNYAH_EXIT_SUPPORT, U-Boot exits Gunyah early and runs
-at EL2 (from EL1), and the watchdog is free to use. In that case set
-any reserved "qcom,kpss-wdt" node to "okay" in the live tree. SoCs
-whose watchdog is not reserved are left untouched.
-
-Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
----
- arch/arm/mach-snapdragon/of_fixup.c | 34 ++++++++++++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
-
-diff --git a/arch/arm/mach-snapdragon/of_fixup.c b/arch/arm/mach-snapdragon/of_fixup.c
-index 586a5f4d553..5bc3b8ed4b6 100644
---- a/arch/arm/mach-snapdragon/of_fixup.c
-+++ b/arch/arm/mach-snapdragon/of_fixup.c
-@@ -18,6 +18,7 @@
- 
- #define pr_fmt(fmt) "of_fixup: " fmt
- 
-+#include <asm/system.h>
- #include <dt-bindings/input/linux-event-codes.h>
- #include <dm/of_access.h>
- #include <dm/of.h>
-@@ -260,6 +261,38 @@ static void add_optee_node(struct device_node *root)
- 	}
- }
- 
-+/*
-+ * The APSS watchdog is marked "reserved" on SoCs where Gunyah hypervisor owns it.
-+ * Once Gunyah has been exited it is free for U-Boot to use.
-+ */
-+static void fixup_wdt_node(struct device_node *root)
-+{
-+	struct device_node *np = NULL;
-+	const char *status;
-+	int ret;
+On Mon, Nov 30, 2026 at 4:03=E2=80=AFPM Michal Simek <michal.simek@amd.com>=
+ wrote:
+>
+>
+>
+> On 11/12/26 07:17, Brian Sune wrote:
+> > Adds XSA handoff for ZYNQ core modifications.
+> >
+> > User now can place XSA file next to the board folder where auto
+> > generated from Vivado build flow.
+> >
+> > Signed-off-by: Brian Sune <briansune@gmail.com>
+> >
+> > Changes for v2:
+> > - Add HANDOFF_EXEC gate script run or not
+> > ---
+> >   arch/arm/mach-zynq/config.mk | 108 ++++++++++++++++++++++++++++++++++=
 +
-+	if (!IS_ENABLED(CONFIG_QCOM_EL2_GUNYAH_EXIT_SUPPORT))
-+		return;
-+
-+	while ((np = of_find_compatible_node(np, NULL, "qcom,kpss-wdt"))) {
-+		status = of_get_property(np, "status", NULL);
-+		if (!status || strcmp(status, "reserved"))
-+			continue;
-+
-+		if (current_el() != 2) {
-+			log_warning("Gunyah exit failed, %s left reserved\n",
-+				    np->name);
-+			return;
-+		}
-+
-+		ret = of_write_prop(np, "status", strlen("okay") + 1, "okay");
-+		if (ret)
-+			log_warning("Failed to enable %s: %d\n", np->name, ret);
-+		else
-+			debug("Enabled %s (running at EL2)\n", np->full_name);
-+	}
-+}
-+
- #define time_call(func, ...) \
- 	do { \
- 		u64 start = timer_get_us(); \
-@@ -272,6 +305,7 @@ static int qcom_of_fixup_nodes(void * __maybe_unused ctx, struct event *event)
- 	struct device_node *root = event->data.of_live_built.root;
- 
- 	time_call(fixup_usb_nodes, root);
-+	time_call(fixup_wdt_node, root);
- 
- 	if (IS_ENABLED(CONFIG_OPTEE) && is_optee_smc_api())
- 		time_call(add_optee_node, root);
+> >   1 file changed, 108 insertions(+)
+> >   create mode 100644 arch/arm/mach-zynq/config.mk
+> >
+> > diff --git a/arch/arm/mach-zynq/config.mk b/arch/arm/mach-zynq/config.m=
+k
+> > new file mode 100644
+> > index 00000000000..126369b3792
+> > --- /dev/null
+> > +++ b/arch/arm/mach-zynq/config.mk
+> > @@ -0,0 +1,108 @@
+> > +# SPDX-License-Identifier: GPL-2.0+
+> > +#
+> > +# Brian Sune <briansune@gmail.com>
+> > +#
+> > +# HANDOFF_EXEC
+> > +# ------------
+> > +# Unset      - skip handoff XSA preparation.
+> > +# Set        - HANDOFF_EXEC=3D , skip handoff update operation.
+> > +#      HANDOFF_EXEC=3D0, skip handoff update operation.
+> > +#      HANDOFF_EXEC=3D1, do handoff update operation.
+> > +#
+> > +# HANDOFF_PATH
+> > +# ------------
+> > +# Unset - Board path where ###.xsa locates and "ps7_init_gpl.c" should=
+ be placed.
+> > +# Set   - Custom path points to "###.xsa" file.
+> > +#
+> > +# HANDOFF_KEEP
+> > +# ------------
+> > +# Unset      - Clean ps7_init_gpl files.
+> > +# Set        - HANDOFF_KEEP=3D , Clean ps7_init_gpl files.
+> > +#      HANDOFF_KEEP=3D0, Clean ps7_init_gpl files.
+> > +#      HANDOFF_KEEP=3D1, Backup header files and rename to "ps7_init_g=
+pl.c.handoff_backup.<timestamp>".
+> > +#
+> > +# Version Log
+> > +# -----------
+> > +# Date - 2026/11
+> > +# 1.0.0 - Initial Release XSA handoff for custom boards and existing b=
+oards
+> > +# 1.0.1 - Add HANDOFF_EXEC to gate: immediately escape on HANDOFF_EXEC=
+ =3D/=3D 1
+> > +#
+> > +
+> > +ifeq ($(CONFIG_ARCH_ZYNQ),y)
+> > +ifeq ($(HANDOFF_EXEC),1)
+> > +archprepare: zynq_handoff_prepare
+> > +endif
+> > +endif
+> > +
+> > +define COMMENT_C_FUNC
+> > +     FILE_PATH=3D"$(2)"; \
+> > +     TEXT_MATCH=3D$$(printf '%s' "$(1)" | sed 's/(/\\(/g'); \
+> > +     C_FUNC_HEAD=3D$$(awk "/$$TEXT_MATCH/ {{print NR; exit}}" "$$FILE_=
+PATH"); \
+> > +     if [ -n "$$C_FUNC_HEAD" ]; then \
+> > +             C_FUNC_HEAD=3D$$((C_FUNC_HEAD - 1)); \
+> > +             C_FUNC_TAIL=3D$$(awk -v start=3D"$$C_FUNC_HEAD" '/^\}/ {i=
+f (NR > start) {print NR; exit}}' "$$FILE_PATH"); \
+> > +     fi; \
+> > +     if [ -n "$$C_FUNC_HEAD" ] && [ -n "$$C_FUNC_TAIL" ]; then \
+> > +             sed -i "$$C_FUNC_HEAD,$$C_FUNC_TAIL s/^/\/\//" "$$FILE_PA=
+TH"; \
+> > +             echo "[INFO] Commented out lines $$C_FUNC_HEAD and $$C_FU=
+NC_TAIL."; \
+> > +     fi
+> > +endef
+> > +
+> > +zynq_handoff_prepare:
+> > +     @set -- $$(awk -F'"' ' \
+> > +             /^CONFIG_SYS_VENDOR=3D/ {v=3D$$2} \
+> > +             /^CONFIG_DEFAULT_DEVICE_TREE=3D/ {b=3D$$2} \
+> > +             END {print v, b}' .config); \
+> > +             VENDOR=3D$$1; \
+> > +             BOARD=3D$$2; \
+> > +             if [ -z "$$VENDOR" ] || [ -z "$$BOARD" ]; then \
+> > +                     exit 0; \
+> > +             fi; \
+> > +             BOARD_DIR=3D$(srctree)/board/$$VENDOR/zynq/$$BOARD; \
+> > +             if [ "$$HANDOFF_PATH" ]; then \
+> > +                     echo "[INFO] Using manually specified handoff fol=
+der: $$HANDOFF_PATH"; \
+> > +             else \
+> > +                     HANDOFF_PATH=3D$$BOARD_DIR; \
+> > +                     if [ ! -d "$$HANDOFF_PATH" ]; then \
+> > +                             exit 0; \
+> > +                     fi; \
+> > +                     echo "[INFO] Try auto-detected handoff XSA: $$HAN=
+DOFF_PATH"; \
+> > +             fi; \
+> > +             TEMP_DIR=3D$$(mktemp -dp "$$BOARD_DIR/"); \
+> > +             trap 'rm -rf "$$TEMP_DIR"' EXIT; \
+> > +             XSA_FILE=3D$$(ls $(srctree)/"$$HANDOFF_PATH"/*.xsa 2>/dev=
+/null | head -n 1); \
+> > +             if [ -z "$$XSA_FILE" ]; then \
+> > +                     exit 0; \
+> > +             fi; \
+> > +             echo "[INFO] XSA: $${XSA_FILE##*/}"; \
+> > +             unzip -q -o "$$XSA_FILE" ps7_init_gpl.c -d "$$TEMP_DIR/";=
+ \
+> > +             if [ ! -f "$$TEMP_DIR/ps7_init_gpl.c" ]; then \
+> > +                     echo "[WARM] XSA unzip unsuccessful."; \
+> > +                     exit 0; \
+> > +             fi; \
+> > +             if [ "$${HANDOFF_KEEP:-0}" !=3D "0" ]; then \
+> > +                     echo "[INFO] Preserving old GPL files..."; \
+> > +                     TIMESTAMP=3D$$(date +%Y%m%d_%H%M%S); \
+> > +                     for f in "$$BOARD_DIR"/*.c; do \
+> > +                             [ -e "$$f" ] || continue; \
+> > +                             echo "[INFO] $$f -> $${f%.c}.c.handoff_ba=
+ckup.$$TIMESTAMP"; \
+> > +                             mv "$$f" "$${f%.c}.c.handoff_backup.$$TIM=
+ESTAMP"; \
+> > +                     done; \
+> > +             else \
+> > +                     echo "[INFO] Clean old GPL files..."; \
+> > +                     if ls "$$BOARD_DIR"/*.c >/dev/null 2>&1; then \
+> > +                             rm "$$BOARD_DIR"/*.c; \
+> > +                             echo "[INFO] Removed old GPL file..."; \
+> > +                     fi; \
+> > +             fi; \
+> > +             sed -i 's|#include "ps7_init_gpl.h"|#include <asm/arch/ps=
+7_init_gpl.h>|g' "$$TEMP_DIR/ps7_init_gpl.c"; \
+> > +             echo "[INFO] Masking GPL unused functions..."; \
+> > +             FUNC_NAME=3D"ps7_config(unsigned"; \
+> > +             $(call COMMENT_C_FUNC,$$FUNC_NAME,$$TEMP_DIR/ps7_init_gpl=
+.c); \
+> > +             sed -i 's/^ps7_debug(/ps7_debug(void/g' "$$TEMP_DIR/ps7_i=
+nit_gpl.c"; \
+> > +             sed -i 's/^ps7_post_config(/ps7_post_config(void/g' "$$TE=
+MP_DIR/ps7_init_gpl.c"; \
+> > +             sed -i 's/^ps7_init(/ps7_init(void/g' "$$TEMP_DIR/ps7_ini=
+t_gpl.c"; \
+> > +             sed -i "/For delay calculation using global timer/,\$$d" =
+"$$TEMP_DIR/ps7_init_gpl.c"; \
+> > +             sed -i "/int\nps7_config/,\$$d" "$$TEMP_DIR/ps7_init_gpl.=
+c"; \
+> > +             mv "$$TEMP_DIR"/*.c "$$BOARD_DIR"; \
+> > +             echo "[INFO] Moved new GPL file.";
+>
+>
 
----
-base-commit: 9d67454e920b3908529c9fc642a8c911db040896
-change-id: 20261127-qcom-enable-apss-wdt-el2-f7060cf42393
+> I am not convinced that this is good workflow which should be wired via
+> config.mk. XSA is not changing and it is pretty much preparation step. Ob=
+viously
+> if you develop new board it is changing more but then it settle down.
 
-Best regards,
--- 
-Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+I have a different experience or maybe (maybe) misunderstanding.
+XSA is bound to the PS setup where the AXI master slave
+high-performance could be changed accordingly.
+Based on such even the same board with different user and application
+would undergo a PS reconfiguration on bits and flags.
 
+Based on such a background Board X will never use the same XSA from
+first place even if it finishes development on party A.
+Then party B, C, D, E etc have its own design but the same model dev board =
+etc.
+Remember this is socfpga not soc only so the fpga is what will change
+and of course argue may say that leaving AXI channel on is not
+harmful.
+However, a clean and proper system should always set up the required
+resources and turn off those which are not needed.
+
+So this said agree and disagree happens.
+
+>
+> I think it can be nice script placed to
+> https://git.u-boot-project.org/u-boot/u-boot-extras/
+> as your workflow patch which you want to share with others.
+>
+
+I think tools are global space and not board specific areas for u-boot
+and as mentioned the XSA handoff itself will always require the same
+board
+but different designs and users.
+
+> I can't see any issue if you want to place ps7 cleanup script only to too=
+ls folder.
+>
+> I also don't have a problem if you update Zynq documentation to describe =
+this
+> preparation step better.
+
+Placing it in a tool and completely removing the flow of .mk
+completely breaks my original idea on how soc-fpga should prepare the
+u-boot.
+
+Meantime I fully respect the comment you made but I still disagree
+with the tool placement point.
+Which it is sad to say
+
+Thanks,
+Brian
+
+>
+> Thanks,
+> Michal
+>
