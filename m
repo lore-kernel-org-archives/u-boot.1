@@ -2,38 +2,37 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F03B606A31A
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 15:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13F03606A31A
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 15:31:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qMT56ZtU;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=F5FSCkAT;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=F5FSCkAT
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wZrLe0O3;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=mNBzmlGr;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=mNBzmlGr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7D3FA81112;
-	Tue,  1 Dec 2026 15:25:57 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8763C81128;
+	Tue,  1 Dec 2026 15:31:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KoIsYhj7Ukzy; Tue,  1 Dec 2026 15:25:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3FC0B810FF
+ id DFQoNEuNwH52; Tue,  1 Dec 2026 15:30:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8DDD5810A3
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796138756;
-	b=Obse9sN4xHhtJ1WCmsCjjmABd5lVYcYmmXyvCJfXwx5jpcwmJGhMzFV8nLIBiO861BC+
-	 2ETGF5K74DSH1tW2M6wR/bX+9NhErJXCDCi9zrNQbzAIALqbsXadBvMD2P7Mx77lCbaHp
-	 /fiSzA3MiOzygWQHj+R0i87sY4TBaNVGqCORKkkpsV3PzHobyH2w0W2yA1C4St4i0IRdO
-	 kV0xBbAZxAfw0kYtgdnEv8KJWW90hm4Xujjv2dL8mGtt+ziQQqOggiGImtDsRPvEYbcRj
-	 YKLFJ0r3hZmR2FYVB1dBGUmRS9tLsqVImnLE7HbwhPGETLNextF8a48Ii50fmZntxTQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796139059;
+	b=nqPJItGZ1nhT7E4AqEKx1zXzA27O8fyhJcJNJeOaN3ebSiidt4KGIzwqd+CR3weJrXrW
+	 +cLuciwJU6Sv9gLOea1jpvRL7rSTKgSiBYppQgFuKCQG0JEQfh8lmqAcUtqAlHL8UzqxV
+	 3jpudrw7Eh4/1LVwSGspAUimlmuyDLJKsOBBGaphaVmhGRhhm+Xev4Y5kw60xEwK9gi2K
+	 VbfzcQPWbkLz/XHD/J1ju7VU23kKuPi9BsHdpuemyIJqyqulfLSf/fdeQfgUh+5yJl/v/
+	 4yY4mENFMMXIqlOarl94EHFemdhvVOK0+reCPnhoD9usQ/ZlcKbH//9COyIExODuOdQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796138756;
+	c=relaxed/relaxed; t=1796139059;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
 	 Received-SPF:Received:DKIM-Signature:Authentication-Results-Original:
 	 Received:Received:Message-ID:Date:User-Agent:From:Subject:To:Cc:
-	 References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:client-request-id:request-id:
+	 Content-Language:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:x-checkrecipientrouted:
 	 NoDisclaimer:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam-Untrusted:
@@ -56,74 +55,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=NbG67vq3RueQP6/5F0XrcGxOItsnR+gLFBnkvBwM1gQ=;
-	b=BF3ACWFmCBDiZyPFiU5Wft4il7WTUTqsFE0glj9mSw1/NjkP9zLuiEBg9fH50rNUk7zc
-	 0BtdxcDKBvD/o7vs/bFqE0qN9xyBLt3PXcmwmctRHNHEzPBAszdsWmJraZVitznpJ7jmM
-	 eMbgQsrm0dHPAZZpI5v9hFSYmE2P3EC3i3Cvp1bdI8/QRqDkq0GaDgi7yJpaQ4kTu28X3
-	 rIOx0Ss4vZ0PS0f9VdfBP2rtvM1twBYEd1cITR2S26Dxf1g+0GMbAhtsfWCABrdMrcize
-	 a+TxvxdAxQTAHsHN9QO9nUajIrLdxCg9VW7frPbsOD+wrcmO5q6HYLoEvzMhgJ+CCeA==
+	bh=C2YCCiRJOrTvTri7VDtWSIaseHEnBL+rfvJkkvGTFKU=;
+	b=LGFXVe3c1TIHNj6s5XhcuZgRtHjgxT++ryCKZQEzXZ10MUhE2IBBGf17DDew77M+k6dq
+	 8qNwrhal0uM142bpoIiq8Q3nGQ7xfhVq+7pAtciw3GzOjNdw14+DUFO3Q0snp++H4PTu0
+	 SfKeSnyS5N//KhFpJ0Oa4PxV9+sJfvGCdH/VOzNYF7N3M6IaYmXzEMhWocSXwPzsmI1BY
+	 k1imPOLwmb2qylOhjDUVpOl/WbVwoK8cjzjr/cXa+qtKidqQDJClF0eLu5uBIyeopWez7
+	 Otg2uOa4y56K0KnxUzzKnMZbtEVpo+sCEuFdazsrY330FTerATbbqz4cRiYNVy+7zcQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796138756;
-	bh=NbG67vq3RueQP6/5F0XrcGxOItsnR+gLFBnkvBwM1gQ=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=qMT56ZtULwjUooB7tBzskUuLR03u9EGJFSiow6OwWH38+VlO6zH61mJ8WvPEoHQAH
-	 0vJjrSV4I5f3qRUbWlny2FsR6CzvtmrI6uhJX4hUFvtWGvPoGqSD5Lk2mEZlz4h+RO
-	 5gFAtwYAYKUMZ8V09B6GqLrPprlxzeAVEFhqKQMUTeTemfblK00f1JTzQYHs2Y3Z7t
-	 djz9B4haBsbuWL5hLp2gGBh3zwyk/6QPwpDXU+/nA8b+EdOUo35EwFY1D4Clg/iHSK
-	 hEpilwlXYHz3x5KnITlGh2vLUAWYFRyWQUNI0eRDqeXsUkMIZCHQuTaFaOoO19zN1T
-	 xj/TasN2rgL7w==
+	d=lists.u-boot-project.org; s=default; t=1796139059;
+	bh=C2YCCiRJOrTvTri7VDtWSIaseHEnBL+rfvJkkvGTFKU=;
+	h=Date:From:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=wZrLe0O3IwsMn48hSd0bRayI/yKxw8l8DX2/s+uH20ES7ehO1HGCax8iH2f171ZO1
+	 3uwx1Mwl62SwYx/yOllmOqQw7N0oxfL7Js1M6MxW+GPzHbBO/zjSAqGWw9/+ijaWaL
+	 Ja16U58yMkTGmrPnMFTCx/Qxv3s+JQznPNpsGLNctwpSxU6yB2A6mP3Fllo1Aa1laU
+	 OzFHk7tQFeezcmDLNcHJnsqJXpxcN8mDVqKm1I0mdH2M94GBg+nZUE17heKNl9ywgB
+	 Df7Br7kYk9Wv5b6tRubgfi39KRUys8mG9HxqZGWGnqoODVVkaAyYT++NN/rvkc0v/M
+	 OBdhQ2niN5HUQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3FC0B810FF;
-	Tue,  1 Dec 2026 15:25:56 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 680A12BD
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:25:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8DDD5810A3;
+	Tue,  1 Dec 2026 15:30:59 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 579FE373
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:30:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 59CE740669
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:25:55 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 34FDD40211
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:30:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3GIptMEoyKgX for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 15:25:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7EB6640621
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=2
- smtp.remote-ip="2a01:111:f403:c207::3"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nC8a8PL1cD76 for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 15:30:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 316EE40079
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=2
+ smtp.remote-ip="2a01:111:f403:c20a::7"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c207::3;
- helo=mrwpr03cu001.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c20a::7;
+ helo=pa4pr04cu001.outbound.protection.outlook.com;
  envelope-from=jerome.forissier@arm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com
- header.a=rsa-sha256 header.s=selector1 header.b=F5FSCkAT; 
+ header.a=rsa-sha256 header.s=selector1 header.b=mNBzmlGr; 
  dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com
- header.a=rsa-sha256 header.s=selector1 header.b=F5FSCkAT
-Received: from MRWPR03CU001.outbound.protection.outlook.com
- (mail-francesouthazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c207::3])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 7EB6640621
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:25:51 +0000 (UTC)
+ header.a=rsa-sha256 header.s=selector1 header.b=mNBzmlGr
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c20a::7])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 316EE40079
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 15:30:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NbG67vq3RueQP6/5F0XrcGxOItsnR+gLFBnkvBwM1gQ=;
- b=F5FSCkATXOm4zW2V5Wf5Toc1mz8ZRwBPEGBIPeAFwUx30uF0/s+JyH9/601/NjbjjcbddyBQs8/0RJAG/aUrk/hVT0sQfZhqEi1CNJ8eGoyM6xXN0MlFwR1iBnmEqm8Sp60pEnBlMvNY3GvinOZAlinhJ9Y5o9rSY1KU6g39OEM=
-Received: from LO4P265CA0082.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:2bd::15)
- by MA9PR08MB788410.eurprd08.prod.outlook.com (2603:10a6:250:114::20)
+ bh=C2YCCiRJOrTvTri7VDtWSIaseHEnBL+rfvJkkvGTFKU=;
+ b=mNBzmlGrWwUhnPU48e6BdxV1qrWYxyYgaJhcj3oPWskbEBIhYfRwp3EAdHmFE2lwrLDgx0q+6DRe/aJmMgUeHdl/fkvo60c4S90NbsIMWwHn/E7Hd33PPgRqKfvvxwmacnUVHLbXXqBpzCaqdYn4EILpWtqTED2M/pJ9ojGWyCo=
+Received: from AM8P191CA0022.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:21a::27)
+ by AS8PR08MB6533.eurprd08.prod.outlook.com (2603:10a6:20b:33e::19)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
- 2026 15:25:44 +0000
-Received: from ZR1PEPF0000E6AF.eurprd05.prod.outlook.com
- (2603:10a6:600:2bd:cafe::29) by LO4P265CA0082.outlook.office365.com
- (2603:10a6:600:2bd::15) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 15:30:48 +0000
+Received: from AMS0EPF0000056D.eurprd02.prod.outlook.com
+ (2603:10a6:20b:21a:cafe::a4) by AM8P191CA0022.outlook.office365.com
+ (2603:10a6:20b:21a::27) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Tue, 1
- Dec 2026 15:25:44 +0000
+ Dec 2026 15:30:48 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 4.158.2.129) smtp.mailfrom=arm.com;
  dkim=pass (signature was verified)
@@ -132,85 +130,79 @@ Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
  4.158.2.129 as permitted sender) receiver=protection.outlook.com;
  client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
 Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- ZR1PEPF0000E6AF.mail.protection.outlook.com (10.167.241.86) with Microsoft
+ AMS0EPF0000056D.mail.protection.outlook.com (10.167.242.123) with Microsoft
  SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Tue, 1 Dec 2026 15:25:43 +0000
+ via Frontend Transport; Tue, 1 Dec 2026 15:30:48 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NbG67vq3RueQP6/5F0XrcGxOItsnR+gLFBnkvBwM1gQ=;
- b=F5FSCkATXOm4zW2V5Wf5Toc1mz8ZRwBPEGBIPeAFwUx30uF0/s+JyH9/601/NjbjjcbddyBQs8/0RJAG/aUrk/hVT0sQfZhqEi1CNJ8eGoyM6xXN0MlFwR1iBnmEqm8Sp60pEnBlMvNY3GvinOZAlinhJ9Y5o9rSY1KU6g39OEM=
+ bh=C2YCCiRJOrTvTri7VDtWSIaseHEnBL+rfvJkkvGTFKU=;
+ b=mNBzmlGrWwUhnPU48e6BdxV1qrWYxyYgaJhcj3oPWskbEBIhYfRwp3EAdHmFE2lwrLDgx0q+6DRe/aJmMgUeHdl/fkvo60c4S90NbsIMWwHn/E7Hd33PPgRqKfvvxwmacnUVHLbXXqBpzCaqdYn4EILpWtqTED2M/pJ9ojGWyCo=
 Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
  signed) header.d=none;dmarc=none action=none header.from=arm.com;
 Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
- (2603:10a6:20b:740::16) by AM8PR08MB5682.eurprd08.prod.outlook.com with HTTP
- via P2P; Tue, 1 Dec 2026 15:25:10 +0000
+ (2603:10a6:20b:740::16) by VI1PR08MB10029.eurprd08.prod.outlook.com
+ (2603:10a6:800:1c6::15) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.7; Tue, 1 Dec 2026
+ 15:30:11 +0000
 Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
  ([fe80::29d7:e9ba:ff69:a0c3]) by AM0PR08MB11733.eurprd08.prod.outlook.com
  ([fe80::29d7:e9ba:ff69:a0c3%6]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
- 15:25:10 +0000
-Message-ID: <852d0210-ed3d-4159-b9e5-16bf3d7337b6@arm.com>
-Date: Tue, 1 Dec 2026 16:25:09 +0100
+ 15:30:11 +0000
+Message-ID: <85939ff4-15f1-42c1-9ecf-b7f861c99d3d@arm.com>
+Date: Tue, 1 Dec 2026 16:30:10 +0100
 User-Agent: Mozilla Thunderbird
 From: Jerome Forissier <jerome.forissier@arm.com>
-Subject: Re: [PATCH v2 0/8] cmd: lwip: wget: write the download to a block
- device
-To: iav@iav.lv
-Cc: Tom Rini <trini@konsulko.com>, Simon Glass <sjg@chromium.org>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Adriano Cordova <adrianox@gmail.com>, u-boot@lists.u-boot-project.org,
- nd@arm.com
-References: <20261123-b4-wget-blk-r4-v2-0-073d800a5aaa@iav.lv>
+Subject: Please pull net-next-20261201
+To: Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, nd@arm.com
 Content-Language: en-US
-In-Reply-To: <20261123-b4-wget-blk-r4-v2-0-073d800a5aaa@iav.lv>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO4P265CA0016.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2ad::10) To AM0PR08MB11733.eurprd08.prod.outlook.com
+X-ClientProxiedBy: LO4P265CA0002.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:600:2ad::22) To AM0PR08MB11733.eurprd08.prod.outlook.com
  (2603:10a6:20b:740::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR08MB11733:EE_|AM8PR08MB5682:EE_|ZR1PEPF0000E6AF:EE_|MA9PR08MB788410:EE_
-client-request-id: bff2c080-b2ec-42a4-8a4f-fb2bd16f5200
-request-id: fa2b84b3-9706-48a2-fa71-08df4fbf49b5
-X-MS-Office365-Filtering-Correlation-Id: e65499f8-58d6-43d1-7033-08df4fbf5daf
+X-MS-TrafficTypeDiagnostic: AM0PR08MB11733:EE_|VI1PR08MB10029:EE_|AMS0EPF0000056D:EE_|AS8PR08MB6533:EE_
+X-MS-Office365-Filtering-Correlation-Id: 456108bc-89c1-4282-bdbb-08df4fc01312
 x-checkrecipientrouted: true
 NoDisclaimer: true
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam-Untrusted: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|261009223027099003|261009223327099003|261009220027099003|261009221727099003|261009221227099003|18002099003|22082099003|261022105027099003|10067099003|260925021311599003|260925021911599003|260925022911599003|11063799006|5023799004|56012099006|261022075727099003|261102123227099003|261021121427099003|261026140227099003|261021123027099003|261022115727099003|261028144727099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info-Original: SpfdJdxylLRj7cmPAox1L547IKfvwrPSmU7muWgmfKE0JbPQS9aeQRTqXDwvoPgBqIa9DuPEO95m/3DYXU9VtPCZrsQbbjO8z9FTm6OxFBD4THl8i2QNWQKoGXOU5OvJsv61EjRLWXTlKgdV0unslPO+jk/ue3M7EzhfKXyiBk76jDPHL7gYNPurb/n/cpBBXDV6TB7lnXAulaG7U6bl4DhK/+ZgJMJ+NkXTteo0kEHi1Xle4pDyQ5PHLDZlkj5pej6kzcn8M1kSvsVfuBSC5X5fUhTfbtL6AxPfjsUB+iGCHKiM7rWnQCSRMCtcTxV43gsm8PkX8p6JuiTwIvQ17BmUFG+KYh6mDx1Kf409y98rAk7f0H8PC4di3eJ6ptTqNgqWmHFWsxtAkaBQYHGkot36rpYunodLVwMkBeZ6vasiJqGHaTgLaUrlJrYO6A+pUU9/EEcrPFDl++53a7qJ1+x0eO63Mk0QqjxkGYtlHWNtx33ZmNBV4EroKx2jjLl5n7eo6pvaqVtLGqfw+KqTyUEml9hloxZZihN2WuMjM8McANMglco0CnsfNBmmw9eo/BJ3+0rOLe+5I1hM421zP4YYWS1efXsG2z84dfIQZWI=
+ ARA:13230040|23010399003|366016|1800799024|376014|56012099006|261022115727099003|261021121427099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|10067099003|261102130727099003|261102123227099003|261009223027099003|18002099003|5023799004|11063799006;
+X-Microsoft-Antispam-Message-Info-Original: ykmya/CZ8Tfd/qq6FYoqhrfI2PkCgxzYbYBAehZaGLvfEqe50qDgd56FRls1LvVeQMl7mhLBiFAGWdjICcd2FH3Z85rEERyyP+QDa1ZGF8WRLFmhyH/G+RPcMKRCgKt5a2q0gwIvCF4sF+COzD6jhKlSRq8sOHtDmIoQJd3Zsnr13pBeOJz1Bb1JBXLFcKnGGqWmj8J6fnHYQVoTOs5Njmqv9CEJjJkqBEfZCqmpkixfjk2vBcdZOzP5mZONcOHmgdZUuBdmeNEod+u+TRkpanacEieG27CDIejy7o82os0tWzjmo0duy9ovi4MFyJc8SZk8B/LUrzy0rTkcRJhCiNjXXEJeR1//2qVxFctGVAOlYUxm++zIbTaBDwzw3dwTcNENuTj4Hi0By8MS24nXW8vF3/O0OO2u3zCg/zBOJ4T9ZL82of8NYD4rO9zD4MiOG2cFu4qnfFLMfs7EXX3YW6RAQpDT7y9VpjN5nwcPurbnq9lYUkdU0NPFjPziUh+Vh/l8nblskPzPTU7yKPeglWRVjkeNIqteU85scQ5R52VR232y2eGIa69UZpDNefJS/eRwec6xKoloUiSw+9u17vi3Xmu03KId7ahYjndedohN9UvyD2NMR+E+9px5q74w
 X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
- SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(261009223027099003)(261009223327099003)(261009220027099003)(261009221727099003)(261009221227099003)(18002099003)(22082099003)(261022105027099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(11063799006)(5023799004)(56012099006)(261022075727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261021123027099003)(261022115727099003)(261028144727099003)(261026121527099003);
+ SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:AM0PR08MB11733.eurprd08.prod.outlook.com;
+ PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(56012099006)(261022115727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003)(261102130727099003)(261102123227099003)(261009223027099003)(18002099003)(5023799004)(11063799006);
  DIR:OUT; SFP:1101; 
-X-Exchange-RoutingPolicyChecked: BTr+ZGnlmhl9Pp9TdLIk/kIFz8BiZ3haHUYlOV1PPymPPUvilyHecuu0esaLD+6NzSFyP6m8vJCK8MSudhHh8Wm3KBD4R5ZH6JkqLyg5ceP2NsHRlsjqkVKVOg7M2FArNylptyxMSy5Gns26Xyqx3WkZITfqTzGkoXYRQlxYq7Mhuz1q+EM3dnk3p8XZ7taYWIDEymFGlm5YJuiI8taysHJwme3eBU3VLVGkz/8qrrcVQ/5ilaThXMN+OYHbfwdiQbF4A+/AlhJGRG16PB9Y+8fgjVDx0o1AGAD43R9yGxS4A/38oh8ZKv6wTNAw8pMnUVCrKES+dSCGhcpXP8+zQQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR08MB5682
+X-Exchange-RoutingPolicyChecked: A/s7IqdpUXvAbUVBtE+GOwg5RxHm1pCioq4PrQ5+JPMnK8sZJSvYjzJGGsst5SjvDlP5Rn3x0pCb/BhGk1EXP32DI9/1y1J5sAcvMy9b/ylsWL3smlxCnGnk2q5QYTgPwrX/vK1EP3EuEJax+/ua92erVgnvr9Q+wfpA6ezkk++ccLynCrEcNE13wPAwF529gyeboVKetNXzmPvk2PIODJHJesj+6Zlc96A2TR3qbY+kQW5PLPeWOhJWl0eo9WrXKJ5E60Z4h7TAk1moAZYGaAtmTJUdM93Vcdu2tkQOUbIedHOKnDq1v8v2sqkmY25tWcGVHUEfQJN+BzvneJbjUg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR08MB10029
 X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: ZR1PEPF0000E6AF.eurprd05.prod.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: AMS0EPF0000056D.eurprd02.prod.outlook.com
 X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: fa2b84b3-9706-48a2-fa71-08df4fbf49b5
+X-MS-Office365-Filtering-Correlation-Id-Prvs: 841830db-4dc2-40b3-dce9-08df4fbffd01
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|14060799003|82310400026|376014|35042699022|22082099003|18002099003|10067099003|56012099006|260925021911599003|260925022911599003|260925021311599003|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261022115727099003|261009221227099003|261009221727099003|261009223027099003|261009223327099003|261009220027099003|11063799006|5023799004|13003099007;
-X-Microsoft-Antispam-Message-Info: PKe6dU0WRW4XtO37jDdHABMrG585LI5vUWFgyDIARy9flCBkaPSjswZJHxeBX+R8IbabfLn7S06yJ7rOW6e4dVgCdN2fpb0Y0o7uPn1ZYaEK43Kd5P20r5f9682iB/yXO1pbPT3Luvcr3Y0tcA+gzKocqHvMwC88K6dcIhYDT5JJW1FrQtrTmn7x3tUZzObQ13g5zr0REH4jNKOjssnz88XeZVGuPaQ2IbfaFz1FJbnM4ifpOEhj3g0/fFXXKk7dgVHXRsNjMzNsDuIpc5L515Hgk8+d4Rs121k8jqAuW8M4H5O432RpCSmu9Ud8UxBZveYFEx73Yb+SCNayihW94W/EH+/grPL8OAdLPokWRII2+2xqO1SOq3aVyqOYWw4we5n1ImNpR6s6Ls13xNjPGuxtqkUDKcRTs3xX+kThuYK6ksKEtOzs5oxWlCrUAawgs/dZd6zVtCNr6I31TLPwloAWVdBxyI7cjMcnsfC+f3HFa+OSEQ3EQ13VT6iRgv/NA/dXN+GSWbr2LeRriIsBYhpTC6xb+ibO4+Kh6EgyWNQrXjnAtkFKilWmtxrqf1pPQPwj3Q4wXBxybLAENpOg4T7ziEMN7NF3m6PTJufYQHusYjk4p7gg/kLdO8QatCDecLT+eH7DqsUaY7MRQcp8dw==
+ ARA:13230040|14060799003|82310400026|1800799024|36860700016|23010399003|35042699022|376014|11063799006|5023799004|261009223027099003|18002099003|13003099007|10067099003|56012099006|261102123227099003|261102130727099003|261026140227099003|261026121527099003|261028144727099003|261021123027099003|261022105027099003|261022115727099003|261022075727099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info: POPWpTx2oyH3zKtEiwDDRto1GljWf194GVn2FE22JPh9TFKjwLxrFrwIV0Wkam2RiRQ2kGHw2HDnPGwWWgOIn3uOL+bVZMJ7d4Oi3Uld/lJgrunPEcsdUH1EjVzoCk+b5YMnlGl4XxHgd4idImfEWd9a8TQJLEmAudRik33vaucw5tdQtFTXPMwtjUsFcehe1SOza/RbAadeKAY47i4B1jEN1qnaoqhjNJHEwH9SyWDYPJunRZAE2s27xrb7rp388e9OTElgZCyjVsS5hw98U5rMzFtqcbMIVSzCV59Oa8DbfSSP8DtQ3/n+Rf72al9qfET2tRCZ3POk1DE/8MGnt44YOe3fIPM4k6X6gzbHkTGEZWDJqK8M13/cAZ7pQjgrpIHO4NN85v9dqcWhq12cSk1NBPKqrEnww+GAHKtlPSPR3AgVM13x2+/ShLak1Kvw2TAmEAQEOxINZlE9nB2UITURrhQ/z6JpNvKHisSPeysPER/nPkZ6Q42EmhOxBuVZg+3X/LEcBvu5x4Z8iL1iAyObT1lubaTwdevv1//GduzepBZEH/yRLOjpzSy8bsfJOX/Q96ihNm/xZHQSrwl9l5T7fp7uTpTSZsf6SGSkmYA6zGADKBVHCcTclZNOhTje6YkpVjl/WQw98BWt4hOG7w==
 X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
  PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(14060799003)(82310400026)(376014)(35042699022)(22082099003)(18002099003)(10067099003)(56012099006)(260925021911599003)(260925022911599003)(260925021311599003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022115727099003)(261009221227099003)(261009221727099003)(261009223027099003)(261009223327099003)(261009220027099003)(11063799006)(5023799004)(13003099007);
+ SFS:(13230040)(14060799003)(82310400026)(1800799024)(36860700016)(23010399003)(35042699022)(376014)(11063799006)(5023799004)(261009223027099003)(18002099003)(13003099007)(10067099003)(56012099006)(261102123227099003)(261102130727099003)(261026140227099003)(261026121527099003)(261028144727099003)(261021123027099003)(261022105027099003)(261022115727099003)(261022075727099003)(261021121427099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: rjxdkwL9mWb3PizRdVHN50YKktIq0PAMEVfUBswIIjWaKLzPKnM/cotWyQHxaeL9cvLvBgUZf8rCaYureXGYXrQWDeKpaekQDDp831aTs0nDEY2HObXL5B3Q5PsLyR1iOsiWRXrNPoRj5swq5dBD1srzG8l70qHwgp/BZUR4T7K+4nS5vJlNsINPHu7S/XbkCMvlki59is30liVIo3nOAyGGRzz6a8CE/becK+xwRnuSV/OiqQkNAletNMWl7WlJPGn44kvhyZnnv8SI+PKZovvAal3Ak3gTRSrOrP90krAcoIf230t4cwf6PqqT2CwGveLcvkL9NJAzQTNwhcE9e6GLZSdLVpS1lA5clZCnGQbsxQGN+DiXRhqnYGWQb1W/koHCHKPb6dQlx8YU87A3EOgoiw9HTDUeta447sFI1v9hE54ACiVh1saPYXkLYHiC
+X-MS-Exchange-AntiSpam-MessageData-0: VHG4IpIV6yKSr61eWdN+u+R/XjPH3+y4Rji9NcEMZsqGOqvas09RhOHU+IVKaYCBbku8m+lAJHDYjc7rcKsH2Uvy8Xq1UfV70VqoMW3BiwJ88npC6nSOfJ2jHO+8epW6RR4gfdHbdiGxqeZ9+scG3HrJyPai3RQ9np5GwxmMz5MRUptP5Xwz3MnkVT4Q2t7uLHiRQsy/LQiPP5DhvpbGsK7lewik697GWn0BdxaTgYhPZVQBfiIQP3IMR7vb8HuKz4fMgdWp8hxcm/EH3axUaY3L4P8eMV9PouyvFbrF9udE+nziJglYyT6C2W1OjphFYEkPUOgcukwG41XoE0y+sMwefL9daL1V1cIy57dtgjXacqCAE3ipZwIa7ITIoIiPX0UtxmX0D5GktLbe/MsBnCHnjmLSzhqsfbQcAhLMYqG68tknjNMaiQ6PJ+/c+XXR
 X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:25:43.7309 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e65499f8-58d6-43d1-7033-08df4fbf5daf
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 15:30:48.1683 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 456108bc-89c1-4282-bdbb-08df4fc01312
 X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
  Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6AF.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: AMS0EPF0000056D.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR08MB788410
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR08MB6533
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -220,146 +212,160 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,NUMERIC_HTTP_ADDR,SPF_HELO_PASS,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> wget can write a disk image only after the whole file is in RAM. This
-> series lets lwIP wget write the download to a block device while it
-> arrives. The target takes the usual <dev>[.<hwpart>][:<part>|#<name>]
-> form and an optional byte offset:
->
->   => wget -o mmc 0 http://192.168.1.65/disk.img          # whole device
->   => wget -o mmc 0 -s 8000 http://192.168.1.65/idbloader.img # 32 KiB in
->   => wget -o mmc 0:1 http://192.168.1.65/boot.img        # partition 1
->   => wget -o mmc 0#rootfs http://192.168.1.65/root.img   # "rootfs"
->   => wget -o mmc 0#rootfs -s 400000 http://192.168.1.65/part.img
->   => wget -o mmc 0.1 http://192.168.1.65/u-boot.bin      # boot0
->   => wget -o mmc 0.2 -s 40000 http://192.168.1.65/env.bin
->
-> The write buffer is 1 MiB unless -b sets it.
->
-> Patches 1-5 prepare the lwIP HTTP client and wget: the Content-Length
-> sentinel moves to the header, the size check accepts a reply without
-> a length, lengths and counts go to 64 bits as images pass 4 GiB, and
-> Content-Length is found whatever its case. Patch 6 lets a wget client
-> take the data through a callback, patch 7 adds the block device
-> writer, and patch 8 adds the options.
->
-> Jerome, v1 is in u-boot-net for-main (8498fbf8788..f0870bb385c);
-> please drop it for this version.
->
-> Tested:
-> - QEMU arm64, eMMC with boot partitions and a GPT, and virtio-blk:
->   every form above, HTTPS into a partition and into boot0; the data
->   matches the files byte for byte and nothing outside the target
->   changed. Refused before any write: a 404, a chunked reply, a file
->   larger than the target, ':' and ':auto', a hardware partition that
->   the device lacks. A server that sends less or more than its
->   Content-Length fails the command, and nothing past the declared
->   length reaches the device.
-> - ROCK Pi 4A: a 1862270976-byte image to NVMe at a 1 GiB offset in
->   68 s (26 MiB/s); the bytes at that offset have the sha256 of the
->   image, and the 8 MiB before and after it are still zero.
-> - sandbox: ut lib lib_test_sink_blk; every patch builds on sandbox and
->   sandbox64_lwip. qemu_arm (32-bit) with lwIP builds without warnings.
->
-> Notes:
-> - checkpatch flags lwIP's own style in patches 4 and 5, and asks for
->   IS_ENABLED() at "#if defined(CONFIG_WGET_STREAM)"; that #if picks
->   lines of the help string, as the WGET_CACERT ones next to it do.
-> - Patch 2 changes what EFI HTTP gets for a HEAD without
->   Content-Length; its message says how.
->
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
-> Changes in v2:
-> - New patch 1: HTTPC_CONTENT_LEN_INVALID in http_client.h (Heinrich)
-> - Patch 2: no Fixes: tag; the message says what it changes for EFI
-> - New patches 3 and 4: 64-bit content length and byte counts; a mark
->   every 10 blocks when the length is unknown
-> - New patch 5: find Content-Length whatever its case
-> - Patch 6: with a sink, refuse a Transfer-Encoding reply and data past
->   the Content-Length; set neither filesize, fileaddr nor the EFI boot
->   device
-> - Patch 7: refuse targets that leave the choice of device or partition
->   to U-Boot (':', ':auto', an empty device or name, numbers that the
->   lookups truncate), a hardware partition that the device lacks, and
->   'ubi'; read the partition table again after the write
-> - Patch 8: filesize is the number of bytes written and fileaddr is
->   deleted; each option once; wget.rst lists every target form
-> - Link to v1: https://lore.kernel.org/r/20261101-b4-wget-blk-r4-v1-0-e27a009e4043@iav.lv
->
-> ---
-> Igor Velkov (8):
->       net: lwip: move HTTPC_CONTENT_LEN_INVALID to http_client.h
->       net: lwip: wget: accept a reply without Content-Length in the size check
->       net: lwip: wget: count the download in 64 bits
->       net: lwip: count the HTTP content length in 64 bits
->       net: lwip: find Content-Length whatever its case
->       net: lwip: wget: hand the payload to an optional sink
->       lib: add a stream sink for block devices
->       cmd: lwip: wget: write the download to a block device
->
->  cmd/Kconfig                                       |   9 +
->  cmd/lwip/wget.c                                   | 130 ++++++++++-
->  configs/sandbox64_lwip_defconfig                  |   1 +
->  configs/sandbox_defconfig                         |   1 +
->  doc/usage/cmd/wget.rst                            |  95 +++++++-
->  include/net-common.h                              |  14 +-
->  include/stream_sink.h                             |  84 +++++++
->  lib/Kconfig                                       |   8 +
->  lib/Makefile                                      |   1 +
->  lib/lwip/lwip/src/apps/http/http_client.c         |  68 ++++--
->  lib/lwip/lwip/src/include/lwip/apps/http_client.h |  14 +-
->  lib/stream_sink.c                                 | 268 ++++++++++++++++++++++
->  net/lwip/wget.c                                   | 177 +++++++++++---
->  test/dm/lwip.c                                    |   2 +-
->  test/lib/Makefile                                 |   3 +
->  test/lib/stream_sink.c                            | 204 ++++++++++++++++
->  16 files changed, 1028 insertions(+), 51 deletions(-)
-> ---
-> base-commit: e578056c766d653270b14557c2a9d8daec414c17
-> change-id: 20261101-b4-wget-blk-r4-833f8a3d344e
->
-> Best regards,
+Hi Tom,
 
-Applied to u-boot-net branch for-next [1] with local modifications, thanks!
+The following changes since commit 8e939402ab242b02e50cea8b98c51cb4c51546fc:
 
-[1] https://git.u-boot-project.org/u-boot/custodians/u-boot-net/-/commits/for-next
+  Merge tag 'u-boot-imx-next-20261125' of https://git.u-boot-project.org/u-boot/custodians/u-boot-imx into next (2026-11-25 14:52:00 -0600)
 
-[1/8] net: lwip: move HTTPC_CONTENT_LEN_INVALID to http_client.h
-      commit: 2e661ac79c8b4acb79ed3fcb6c488e4028c5385b
+are available in the Git repository at:
 
-[2/8] net: lwip: wget: accept a reply without Content-Length in the size check
-      commit: 32c309fc24c01beae8e41699c08626c7dd71dd2e
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-net tags/net-next-20261201
 
-[3/8] net: lwip: wget: count the download in 64 bits
-      commit: 10bf131f4329dbc7aa1d1c63439ea03aa55fb44e
+for you to fetch changes up to 8aae0c6383a79533b790c25b7a8b0901da6ebd4e:
 
-[4/8] net: lwip: count the HTTP content length in 64 bits
-      commit: 854529c64c0289fb5d06815ebdbf8e49675f2ec5
+  cmd: lwip: wget: write the download to a block device (2026-12-01 11:36:07 +0100)
 
-[5/8] net: lwip: find Content-Length whatever its case
-      commit: 3dcfb6abf5c106852a0ee47afa348cc9b89cb468
+----------------------------------------------------------------
+Pull request net-next-20261201.
 
-[6/8] net: lwip: wget: hand the payload to an optional sink
-      commit: 5b4a3df4119f7891444cd94841a80b5f02a3fdec
+net-legacy:
+- net: fastboot_tcp: implement the download data phase
 
-[7/8] lib: add a stream sink for block devices
-      commit: c5340c6e3c28d57dfc079c6768028530707bbfa4
+net-lwip:
+- net: lwip: accept IPv6 literals with a dotted IPv4 tail
+- cmd: wget: honor autostart after a lwIP download
+- cmd: lwip: wget: write the download to a block device (8 patches)
+- net: lwip: bring up Ethernet links and load network boot images (19
+  patches)
 
-[8/8] cmd: lwip: wget: write the download to a block device
-      commit: 8aae0c6383a79533b790c25b7a8b0901da6ebd4e
-      Note: Applied with local modifications.
-      [jf: fix trivial conflict]
-      [jf: make WGET_STREAM default-enabled, guard streaming-only code and
-      disable it on rcar3_salvator-x to meet the image size limit]
+----------------------------------------------------------------
+Igor Opaniuk (1):
+      net: fastboot_tcp: implement the download data phase
 
-Best regards,
+Igor Velkov (8):
+      net: lwip: move HTTPC_CONTENT_LEN_INVALID to http_client.h
+      net: lwip: wget: accept a reply without Content-Length in the size check
+      net: lwip: wget: count the download in 64 bits
+      net: lwip: count the HTTP content length in 64 bits
+      net: lwip: find Content-Length whatever its case
+      net: lwip: wget: hand the payload to an optional sink
+      lib: add a stream sink for block devices
+      cmd: lwip: wget: write the download to a block device
+
+James Hilliard (21):
+      net: lwip: accept IPv6 literals with a dotted IPv4 tail
+      cmd: wget: honor autostart after a lwIP download
+      env: invalidate caches after bulk imports
+      net: lwip: support the IPv4 linklocal command
+      net: lwip: apply the configured Ethernet VLAN
+      net: lwip: export the Ethernet address used to reach serverip
+      net: cdp: decode advertisements from the complete Ethernet frame
+      net: cdp: calculate checksums from network-order bytes
+      net: lwip: discover VLAN settings with CDP
+      net: lwip: bind NFS requests to a reserved UDP port
+      net: lwip: honor autostart after an NFS download
+      net: lwip: restart NFS after an RPC timeout
+      net: lwip: support network boot with reverse ARP
+      boot: pxe: allow boot without the DHCP command
+      spl: use the known file length for raw U-Boot images
+      spl: fit: read the exact size of an embedded FIT
+      spl: net: bound reads to the downloaded file
+      spl: net: load a boot image with lwIP
+      net: ncsi: check the selected interface before probing
+      net: ncsi: track the outstanding management command
+      net: lwip: configure NC-SI before starting network clients
+
+ board/sunxi/board.c                               |   1 +
+ boot/bootmeth_pxe.c                               |   8 +-
+ cmd/Kconfig                                       |  18 +-
+ cmd/lwip/Makefile                                 |   2 +
+ cmd/lwip/linklocal.c                              |  71 +++++
+ cmd/lwip/ncsi.c                                   |  23 ++
+ cmd/lwip/ping.c                                   |   2 +-
+ cmd/lwip/wget.c                                   | 146 ++++++++-
+ cmd/nvedit.c                                      |   7 +-
+ common/spl/Kconfig                                |  10 +-
+ common/spl/spl.c                                  |  49 +--
+ common/spl/spl_fit.c                              |   9 +-
+ common/spl/spl_nand.c                             |   3 +-
+ common/spl/spl_net.c                              |  23 +-
+ common/spl/spl_ram.c                              |   6 +-
+ configs/rcar3_salvator-x_defconfig                |   2 +
+ configs/sandbox_defconfig                         |   1 +
+ doc/usage/cmd/wget.rst                            |  95 +++++-
+ doc/usage/environment.rst                         |   1 +
+ drivers/net/phy/Kconfig                           |   2 +-
+ drivers/net/phy/ncsi.c                            | 302 +++++++++++-------
+ env/common.c                                      |  25 +-
+ include/net-common.h                              |  14 +-
+ include/net-lwip.h                                |   3 +
+ include/net/ncsi.h                                |   5 +-
+ include/spl.h                                     |  20 +-
+ include/spl_load.h                                |   2 +-
+ include/stream_sink.h                             |  84 +++++
+ lib/Kconfig                                       |   8 +
+ lib/Makefile                                      |   3 +-
+ lib/lwip/lwip/src/apps/http/http_client.c         |  75 ++++-
+ lib/lwip/lwip/src/include/lwip/apps/http_client.h |  14 +-
+ lib/lwip/u-boot/lwip-hooks.h                      |  12 +
+ lib/lwip/u-boot/lwipopts.h                        |  21 +-
+ lib/stream_sink.c                                 | 268 ++++++++++++++++
+ net/Kconfig                                       |  16 +-
+ net/Makefile                                      |   4 +-
+ net/cdp.c                                         | 309 +++++++-----------
+ net/cdp.h                                         |  17 +-
+ net/fastboot_tcp.c                                | 167 ++++++++--
+ net/lwip/Makefile                                 |   7 +
+ net/lwip/cdp.c                                    |  98 ++++++
+ net/lwip/dhcp.c                                   |  71 ++---
+ net/lwip/dns.c                                    |   7 +-
+ net/lwip/net-lwip.c                               | 307 ++++++++++++++++--
+ net/lwip/nfs.c                                    |  77 +++--
+ net/lwip/rarp.c                                   | 181 +++++++++++
+ net/lwip/wget.c                                   | 198 ++++++++++--
+ net/lwip/wol.c                                    |   9 +
+ net/net.c                                         |  79 ++---
+ net/nfs-common.c                                  |   5 +
+ net/nfs-common.h                                  |   1 +
+ test/dm/Makefile                                  |   9 +
+ test/dm/eth.c                                     |  81 +++++
+ test/dm/lwip.c                                    | 247 ++++++++++++++-
+ test/dm/lwip_cdp.c                                | 117 +++++++
+ test/dm/lwip_dhcp.c                               |  23 +-
+ test/dm/lwip_ipv6.c                               | 183 ++++++++++-
+ test/dm/lwip_rarp.c                               | 139 ++++++++
+ test/dm/lwip_test.h                               |  42 +++
+ test/dm/ncsi.c                                    | 369 ++++++++++++++++++++++
+ test/image/spl_fastboot.c                         |   2 +-
+ test/image/spl_load.c                             | 113 +++++++
+ test/image/spl_load_net.c                         |  43 ++-
+ test/lib/Makefile                                 |   3 +
+ test/lib/stream_sink.c                            | 204 ++++++++++++
+ 66 files changed, 3861 insertions(+), 602 deletions(-)
+ create mode 100644 cmd/lwip/linklocal.c
+ create mode 100644 cmd/lwip/ncsi.c
+ create mode 100644 include/stream_sink.h
+ create mode 100644 lib/stream_sink.c
+ create mode 100644 net/lwip/cdp.c
+ create mode 100644 net/lwip/rarp.c
+ create mode 100644 test/dm/lwip_cdp.c
+ create mode 100644 test/dm/lwip_rarp.c
+ create mode 100644 test/dm/lwip_test.h
+ create mode 100644 test/dm/ncsi.c
+ create mode 100644 test/lib/stream_sink.c
+
+CI link: https://git.u-boot-project.org/u-boot/custodians/u-boot-net/-/pipelines/2223
+
+Thanks,
 -- 
-Jerome Forissier <jerome.forissier@arm.com>
+Jerome
+
