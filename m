@@ -1,157 +1,126 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D03D606A329
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 08:46:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C426606A31A
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 08:51:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WX0Lx8I/;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Aj1peDtq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gltCHHRR;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=QebgXnKa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5BF72407C3;
-	Tue,  1 Dec 2026 08:46:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0822181027;
+	Tue,  1 Dec 2026 08:51:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qjnRWaEQ4y7m; Tue,  1 Dec 2026 08:46:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D29464078F
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796114803;
-	b=U+h+gzxTea+wuTSAbjHx/ZsSwrl61O5CDLrKxFpS4WMl3dd1WFrKU4N9NU38VxrjYXyy
-	 fsL4bgwVqvUzLlQjC71Rbzf7KoaKvlv9cf/0E+DT4mh7UufzfOWTWeS3f8cmNEgptEJUr
-	 c5GBw3IFr+iKxMp/pNx9p+ml0otohMdYrSdGwjOafdFUblR0SaeAcndrpOeW90VxmhVJ4
-	 LlO3S2TtG4fJS/GS7YPfEfNebL85L7lAqA8ctc8z8VSUejXMAGEDz+UQehF5VvvYywyhE
-	 xpAhkkrWtDhYSPLtuXaLovP0kFUAcohAWaXTrECMoMcQG0r2TSo/xFLj/i08JgL/WdA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qP2iHMarA0ib; Tue,  1 Dec 2026 08:51:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4DE218100F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796115064;
+	b=Fh8UdkBLorLkmA5h60ShMv62YA8CBwtvRoLiRF59/VNyoM3g4YAaTLcE2yNwrl4IbzPa
+	 pP6dFj53fAavkyffdSuME2xrbLPH8qK9jxc5ChSfpikqMFvM4fdoy2CuB18hXyDuQqDmz
+	 cEGQZSNMu3UNyE4nl3pELj+hNP65jYUZtT8Oys/M3+QdMK/gErCNKlDLaM6JnH4dDsx7U
+	 cl7owSW7VWA5vYTlubWeZrSgKi3nq33yQlRKXJTB3VAaKDWNBeSAKRtCmuqzUmyh8fHaF
+	 Jr28ibaCFQr/SJCTNL8FSf6WK8u94PeQA1j8quEynDCWmiYcouXxLW2VeGMytvgOknw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796114803;
+	c=relaxed/relaxed; t=1796115064;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=vY2seWOS3t/m4fGYHnhmEEzVsth5E25QkQit2fSD/+4=;
-	b=kR7K+6XKfJvCMbCt8dlysLOnk8rKhqgbE19Is7hpQThHOul8Lfq8wpEuSOlMa1tTDJGn
-	 YLl1SSX8IYAyR0kWRQvrO5rPavvhYsB5YqtZwWQXj9QQgmbzNLej/x9dXLFKfA4rP+7UK
-	 z5IuE0I+c8QR3iP29sbU8dLTBBfu7+5st/VPdHmBCYq8W/0w8FKSnMRCA+elb89LlDVe2
-	 aCYq12dKC4e7GYXtVC/NW50ivkYfgsAgEyvDjbFvvedJf2dhT8vJP0d4IXm4DZgDghNau
-	 URFYMrUEQ5gMS7NR5hMvXLhEGOMI6U7p6NLhMbb2eAmmTex3MCR4ePWKcYoUwnKkNzw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=g/iP4eMSVo6znjrn1tvM+ufWPdYuWBF4IqoLhj7iFJ8=;
+	b=UKJJAYKlWux+c9HSzEaeHxyl8VfHNOuf00hDhCc5O/dC+KCSQvIt9DWwg00W5N37YBrP
+	 rNKg0ZAwQMzGtGqKz+owR8pqYqqEhXb5xVX0UFul9HDJRI/V3ULwX5Tf+0gXQR0fo8Y7m
+	 sKtbi7Me5ShUgEnzh+IOxXWBGRUiqYSKhRkgnUcGJltfFNnYrSUF4vNpTIliYkSDpmaew
+	 uZaya3geypnCbX/5QePAaLmgtQZf9C9OpFbmF7LamFgf28kSrTd5BIhyTooC3SDzhAz+4
+	 9fHSZQxo/GAAT+N06H/otVf3hg5OwJOYZyO/4mXCH6t2J5y9KTUQr14sXwGtzVFf4Kw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796114803;
-	bh=vY2seWOS3t/m4fGYHnhmEEzVsth5E25QkQit2fSD/+4=;
-	h=From:Date:Subject:References:In-Reply-To:To:CC:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=WX0Lx8I/Pb3aYFYHr8diU3Qr2gmoIWHEwTfwXw9yLWftXgll6KHpBJbwXJ9Z0WzuW
-	 4Io4h+aIWfOCYr6Z/Gh9tzFpwOqitJ3mRvL5e99wG3hWMJ2zYqpT+L7w5nY1tWBm2F
-	 O859PodctRaXM1rHgG0lptpj+++2+adGQlp8nDEo+q0LC3crgdJihJyiQcRK+OQxPn
-	 5i2Bado8jac+36ezWdWdT+Hr6r9eiEobkaN5gk9SpKRwgzTMy2O43VGlFRsnaUGL3j
-	 05za2g3qwYRAYp/UjiDswHsNzZm62BD0DEsC5lsQEsXCONZTqKt+GPY8B/oZwUAxb1
-	 WsFp+1x7w4RiQ==
+	d=lists.u-boot-project.org; s=default; t=1796115064;
+	bh=g/iP4eMSVo6znjrn1tvM+ufWPdYuWBF4IqoLhj7iFJ8=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=gltCHHRRij/xM01RyNEJwUoUZX7tj9jDDJvZJuGbUoI0sTHLl00fSLt22Rhn9CISM
+	 5f1TiBrZdcYnCHfwmWkmkvppo+sRlX57m7noa/OSgZFE1RCJZ3NUCVCJTmA3kpylMn
+	 z3GEgxKcYXb8KqKYwX2uVYYCl73fVh3PREAg2+RVRPJsasKJsordDx1sGfTWSgU/Zw
+	 iH39t4l++rML+oaRTu69d05iKOf5Sz+qQA3qLXICM6UTwTY5+/6CHu51o/D1Tgl2r9
+	 kljx+oe4aSpxELVB2EfhJcvjR3ymukrz9FcRpAxO+62EWYMQdbh1f/FFYZE1BzhbOV
+	 tWRbLl+5/IcDQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D29464078F;
-	Tue,  1 Dec 2026 08:46:42 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4814D373
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:46:41 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4DE218100F;
+	Tue,  1 Dec 2026 08:51:04 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A09DE373
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:51:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 302F740087
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:46:41 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 7A28140087
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:51:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zTVwwa2RlLxs for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 08:46:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 65F5140024
+ id QDaaAAA0R5H5 for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 08:51:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 66CB14008A
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=46.19.12.180
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=46.19.12.180;
+ helo=cp2.siel.si; envelope-from=primoz.fiser@norik.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=67.231.148.174
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=67.231.148.174;
- helo=mx0a-0016f401.pphosted.com;
- envelope-from=prvs=3795b2781e=akashn@marvell.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=marvell.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com
- header.a=rsa-sha256 header.s=pfpt0220 header.b=Aj1peDtq
-Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com
- [67.231.148.174])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 65F5140024
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:46:38 +0000 (UTC)
-Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
- by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B12IXA02499233; Tue, 1 Dec 2026 00:46:24 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pfpt0220; bh=v
- Y2seWOS3t/m4fGYHnhmEEzVsth5E25QkQit2fSD/+4=; b=Aj1peDtq4bkMIQlUX
- ySwk9t6dT2+dvfA+CPfMDO9iA4VIa390I5zLANBNDOTN9j65COx93X7dgNjpJNAD
- qmi80a5U/cbE/ZUPAlLBNF1gi6UMHfj1MDnvSxDIJb9fD+bumu4LN0iBxNHY7UkB
- GRNESuWKKnchBAeVPkznY4b/hWKin3EPqVB4uV1t5smKY57AEFfdvL3TOwXICiHN
- nyBuZl3KApdmx/OsrcWsEVhCTZg+RSgEohOfjN6GFxAz7BcKqYAVdM4iOegZ+eu9
- kRsYg6S9aJa6PHRHgZc7aWcY3xi5qjqu742qiVre/5oxUM5gf+4nxAYlXTms/yz6
- iRrmw==
-Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
- by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4j9k06a3qt-1
- (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Tue, 01 Dec 2026 00:46:24 -0800 (PST)
-Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
- DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Tue, 1 Dec 2026 00:46:23 -0800
-Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
- (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Tue, 1 Dec 2026 00:46:23 -0800
-Received: from [127.0.1.1] (unknown [10.29.36.146])
- by maili.marvell.com (Postfix) with ESMTP id 7C1725B6942;
- Tue,  1 Dec 2026 00:46:19 -0800 (PST)
-From: Akash Nair <akashn@marvell.com>
-Date: Tue, 1 Dec 2026 08:46:09 +0000
-Subject: [PATCH RFC v2 2/2] net: pcs: Add Synopsys DesignWare XPCS driver
+ dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256
+ header.s=default header.b=QebgXnKa
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 66CB14008A
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 08:51:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com; 
+ s=default;
+ h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+ Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=g/iP4eMSVo6znjrn1tvM+ufWPdYuWBF4IqoLhj7iFJ8=; b=QebgXnKadJPvjKoLhNDfe9rsZX
+ 7W0sH/GI8/GRBx/7MzYSVd/Ca40hujujL6npaAIIoLlRQ0weVvxi+2KnlHu3tkfxsyDwhuXHqwx22
+ h/Dcp2GJqKqhYRk4x/eeaiY0Nil7DKHTfowrecZUDYxOPn/j/cOWINX40DAb3Py1iIFdH8d/UHd7H
+ 52YScADR3cEhLXHThQP0Z+qrQ7g/aIuEiRnWuF2Rqdya1XITBLtpZUllGeaHq2Pbvi6ZJMYhlInlr
+ MI8wRX9YHFaBilQO2Xo+FgdsB4sErg3pk8Q6U0Q86PFHwCEezmqTSf2eXZjgb8Cm39bMCcn6YDqAK
+ 9o37xI7g==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:33746
+ helo=z840.taila37813.ts.net)
+ by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.2) (envelope-from <primoz.fiser@norik.com>)
+ id 1xYJZk-00000008jGE-2UQt; Tue, 01 Dec 2026 09:50:58 +0100
+From: Primoz Fiser <primoz.fiser@norik.com>
+To: Teresa Remmet <t.remmet@phytec.de>, Stefano Babic <sbabic@nabladev.com>,
+ Fabio Estevam <festevam@gmail.com>, uboot-imx@nxp.com,
+ Tom Rini <trini@konsulko.com>
+Cc: upstream@lists.phytec.de,
+	u-boot@lists.u-boot-project.org
+Subject: [PATCH] board: phytec: phycore-imx8mm: Enable CAAM in SPL
+Date: Tue,  1 Dec 2026 09:50:58 +0100
+Message-Id: <20261201085058.3897979-1-primoz.fiser@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261201-rfc-net-pcs-driver-v2-2-dba7cb0bf4a3@marvell.com>
-References: <20261201-rfc-net-pcs-driver-v2-0-dba7cb0bf4a3@marvell.com>
-In-Reply-To: <20261201-rfc-net-pcs-driver-v2-0-dba7cb0bf4a3@marvell.com>
-To: <u-boot@lists.u-boot-project.org>
-CC: Tom Rini <trini@konsulko.com>, Jerome Forissier <jerome.forissier@arm.com>,
- Akash Nair <akashn@marvell.com>, Ratheesh Kannoth <rkannoth@marvell.com>,
- Abishake Sivasanmugam <asivasanmuga@marvell.com>,
- Naveen Mamindlapalli <naveenm@marvell.com>, Peter Robinson
- <pbrobinson@gmail.com>, Marek Vasut <marek.vasut@mailbox.org>, Alice Guo
- <alice.guo@oss.nxp.com>, Simon Glass <sjg@chromium.org>, Maxime Chevallier
- <maxime.chevallier@bootlin.com>
-X-Mailer: b4 0.15.2
-X-Proofpoint-ORIG-GUID: q5y28XltyLiRmXP0KONHt-WzwZMUmOYF
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfX8SfsaxsIqMvq
- H8dQQhBIQFMAZV4HxgC7hDMKiQD2CP/hMpjQiTWMEGXpTMBK7BQhQ3Ook+q3Kmv5jhYBj0FjSgc
- FLhSU3UrhOJ5T3I+VFyVrCtBSdrp7zVlmsVGWWVzNap/P3gC+sc3ow17P9R9D80PeccSqRd6Nkr
- 7JS+xAp/dI/AkmrP2bSSlgoWXgLFd5u/hI5nAZhBgyvUMDQfu98YEm9zDXsZeq8uYs7f88q01YQ
- Sn0ypEhpzE53PMANqyI6cfEDL32+Lo7nPRgtNMcbkI1nEm94zxjiIOvs2DR95KJV+zCG+HYt6/J
- Fxs8osICbS9xWSuH39OrC75VSuZ0uGeObN1oMq2uV/mVWZVHZvI3OYMkdZXbr63e7i4XCvXe0V4
- Ia839Ee42I63vcjq+Sc4sWoN8jlvySmifu0CFQdDjHAjVeHnrzbzl0vPlHRhuSYS4lWuRc8quVh
- PP11X+Zk2MY3zjpOnyg==
-X-Authority-Analysis: v=2.4 cv=cJB1IVeN c=1 sm=1 tr=0 ts=6b0e8960 cx=c_pps
- a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=l0iWHRpgs5sLHlkKQ1IR:22 a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8
- a=hos1vuINMtEeFLazrNUA:9 a=3_WOYqbhVnQnJCRk:21 a=QEXdDO2ut3YA:10
- a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAxMDAzNCBTYWx0ZWRfXz4BEnt1Vfroo
- 579mAEYzqcF8VX6nuOhyff4RBLuz6MVl6yOuYXWCSdLmIewbfgHoxYrfWMyq0dyLMVCrDumJkL/
- jaJhJM3FovorrPEeQL8lTbe9vlLTt5s=
-X-Proofpoint-GUID: q5y28XltyLiRmXP0KONHt-WzwZMUmOYF
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-01_01,2026-11-30_01,2025-10-01_01
+Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.u-boot-project.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: primoz.fiser@norik.com
+X-Authenticated-Sender: cp2.siel.si: primoz.fiser@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -161,1206 +130,71 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a driver for the Synopsys DesignWare Ethernet PCS (DW XPCS) that
-implements the PCS uclass interface in <pcs.h>. It matches the existing
-"snps,dw-xpcs" binding.
+Add spl_board_init() and call arch_misc_init() to prepare CAAM in SPL on
+both phyCORE-i.MX8MM SoM based boards.
 
-The Clause 45 registers are accessed through the memory mapped
-indirect window ("indirect" reg, reg-io-width = <4>). The driver
-selects the page of each register and caches it.
+CAAM must be initialized in SPL for HAB secure boot. On i.MX8M, the CAAM
+driver assigns job ring 0 to the secure world and instantiates the RNG
+when running in SPL, before the next boot stage is authenticated by HAB,
+which uses CAAM through the BootROM.
 
-Supported modes:
-- 1000BASE-KX with Clause 37 auto-negotiation
-- 10GBASE-R at fixed speed, without auto-negotiation
-- 10GBASE-KR with Clause 73 auto-negotiation
+This aligns phyCORE-i.MX8MM with other i.MX8M boards, which already
+probe CAAM from spl_board_init().
 
-The register names and the Clause 73 and 10GBASE-R programming
-sequences follow the Linux drivers/net/pcs/pcs-xpcs.c driver.
-
-The PCS is only probed. The MAC driver configures it with
-pcs_set_config(). The driver has no in-tree user yet, the MAC driver
-will follow.
-
-The Clause 45 device ID of the PCS MMD holds the OUI set by the SoC
-integrator, so it differs between SoCs. The driver reads it and logs it
-at debug level instead of comparing it with a fixed value.
-
-Clause 37 auto-negotiation is started with the restart bit set together
-with the enable bit, so that the PCS actually begins negotiating.
-
-Signed-off-by: Akash Nair <akashn@marvell.com>
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
 ---
- configs/sandbox_defconfig             |   1 +
- doc/develop/driver-model/index.rst    |   1 +
- doc/develop/driver-model/pcs-xpcs.rst | 193 ++++++++
- doc/develop/driver-model/pcs.rst      |   2 +-
- drivers/net/pcs/Kconfig               |  13 +
- drivers/net/pcs/Makefile              |   1 +
- drivers/net/pcs/pcs-xpcs.c            | 878 ++++++++++++++++++++++++++++++++++
- 7 files changed, 1088 insertions(+), 1 deletion(-)
+ board/phytec/phycore_imx8mm/spl.c        | 5 +++++
+ configs/imx8mm-phygate-tauri-l_defconfig | 1 +
+ configs/phycore-imx8mm_defconfig         | 1 +
+ 3 files changed, 7 insertions(+)
 
-diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
-index 799d79bf964..a2ded87f0bc 100644
---- a/configs/sandbox_defconfig
-+++ b/configs/sandbox_defconfig
-@@ -292,6 +292,7 @@ CONFIG_NVMXIP_QSPI=y
- CONFIG_MULTIPLEXER=y
- CONFIG_MUX_MMIO=y
- CONFIG_PCS=y
-+CONFIG_PCS_XPCS=y
- CONFIG_PCS_SANDBOX=y
- CONFIG_NVME_PCI=y
- CONFIG_PCI_REGION_MULTI_ENTRY=y
-diff --git a/doc/develop/driver-model/index.rst b/doc/develop/driver-model/index.rst
-index be267ede9e7..1f965e5963e 100644
---- a/doc/develop/driver-model/index.rst
-+++ b/doc/develop/driver-model/index.rst
-@@ -24,6 +24,7 @@ subsystems
-    of-plat
-    pci-info
-    pcs
-+   pcs-xpcs
-    pmic-framework
-    remoteproc-framework
-    serial-howto
-diff --git a/doc/develop/driver-model/pcs-xpcs.rst b/doc/develop/driver-model/pcs-xpcs.rst
-new file mode 100644
-index 00000000000..553ebabd0a9
---- /dev/null
-+++ b/doc/develop/driver-model/pcs-xpcs.rst
-@@ -0,0 +1,193 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2026 Marvell International Ltd.
-+
-+Synopsys DesignWare XPCS Driver
-+===============================
-+
-+The driver in ``drivers/net/pcs/pcs-xpcs.c`` supports the Synopsys DesignWare
-+Ethernet PCS (DW XPCS). It is a driver of the PCS uclass, which is described
-+in :doc:`pcs`, and it matches the ``snps,dw-xpcs`` compatible. Its Kconfig
-+symbol is ``CONFIG_PCS_XPCS``, which depends on ``CONFIG_PCS``.
-+
-+Supported modes
-+---------------
-+
-+The driver supports the following combinations. Any other request is rejected
-+before the hardware is touched. A supported interface mode with another
-+negotiation mode fails with ``-EOPNOTSUPP``. An unsupported interface mode, or
-+a NULL config, fails with ``-EINVAL``. ``PCS_NEG_OUTBAND`` is not accepted for
-+any mode.
-+
-+=============================  ==============  ============  ===========
-+Interface mode                 neg_mode        Speed (Mbps)  Negotiation
-+=============================  ==============  ============  ===========
-+PHY_INTERFACE_MODE_1000BASEKX  PCS_NEG_INBAND  1000          Clause 37
-+PHY_INTERFACE_MODE_10GBASER    PCS_NEG_NONE    10000         none
-+PHY_INTERFACE_MODE_10GKR       PCS_NEG_INBAND  10000         Clause 73
-+=============================  ==============  ============  ===========
-+
-+Devicetree
-+----------
-+
-+The driver uses the existing ``snps,dw-xpcs`` binding in
-+``dts/upstream/Bindings/net/pcs/snps,dw-xpcs.yaml``, but it implements only
-+part of it. These rules are checked when the device is probed, and the probe
-+fails if one is not met:
-+
-+* ``reg-names`` must contain ``"indirect"``, and the matching ``reg`` entry is
-+  the register window.
-+* The ``indirect`` window must be at least 1 KiB.
-+* ``reg-io-width`` must be ``<4>``. The binding default of 2 is rejected, so
-+  the property cannot be left out.
-+
-+The ``clocks`` and ``interrupts`` properties are not used. The driver does not
-+enable any clock, so the clocks of the PCS must already be running when it
-+probes. The ``gen*-PMA`` compatibles of the binding are not matched, and the
-+``direct`` register mapping is not supported.
-+
-+Example node::
-+
-+    pcs@1f05d000 {
-+            compatible = "snps,dw-xpcs";
-+            reg = <0x1f05d000 0x1000>;
-+            reg-names = "indirect";
-+            reg-io-width = <4>;
-+    };
-+
-+How the registers are accessed
-+------------------------------
-+
-+The XPCS registers are Clause 45 registers, in the PMA/PMD (MMD 1), PCS
-+(MMD 3), auto-negotiation (MMD 7) and vendor specific 2 (MMD 0x1f) devices.
-+They are reached through the memory mapped indirect window:
-+
-+* The byte address of a register is ``((mmd << 16) | reg) << 2``.
-+* The page is ``byte address >> 10``. The driver writes it to the page
-+  register, at offset ``0x3fc`` of the window.
-+* The register is then accessed at ``byte address & 0x3ff`` in the window.
-+  Accesses are 32 bits wide and only the low 16 bits are used.
-+
-+The driver remembers the selected page, so it writes the page register only
-+when the page changes. The driver has no locking. Do not call it from two
-+places at the same time.
-+
-+Probe
-+-----
-+
-+At probe the driver maps the window, waits for the PCS to come out of reset
-+(up to 100 ms) and reads the Clause 45 device ID of the PCS MMD. The ID holds
-+the OUI set by the SoC integrator, so the driver does not compare it with a
-+fixed value. Probe fails only if the ID cannot be read. It does not configure a
-+mode. A PCS that is not configured reports all state as 0 until the MAC driver
-+calls ``pcs_set_config()``.
-+
-+Configuring a mode
-+------------------
-+
-+``pcs_set_config()`` does the following, in this order:
-+
-+1. Check the request, as described in `Supported modes`_. Nothing has been
-+   changed in the PCS or in the driver state if it fails here.
-+2. Power the PCS up if it is powered down, and wait for it to be ready.
-+3. Mark the PCS as not configured, and drop any remembered auto-negotiation
-+   event.
-+4. Stop every auto-negotiation, and drop what the previous mode left in the
-+   registers.
-+5. Select the PCS type and the speed bits for the interface mode.
-+6. Power cycle the PCS to latch the mode: set low-power, wait 1 ms, clear it
-+   and wait for the PCS to be ready.
-+7. Start the auto-negotiation of the mode, if it has one:
-+
-+   * Clause 37, for 1000BASE-KX. The PCS is put in 1000BASE-X mode and Clause
-+     37 auto-negotiation is enabled.
-+   * Clause 73, for 10GBASE-KR. The PCS advertises 10GBASE-KR only, with no
-+     Next Page, and auto-negotiation is restarted.
-+   * Nothing, for 10GBASE-R.
-+
-+8. Remember the interface mode and its speed, so that ``pcs_get_state()``
-+   reports them.
-+
-+If a step after step 3 fails, the PCS is left marked as not configured. The
-+driver does not undo the writes that already happened. Call
-+``pcs_set_config()`` again with a valid request, or ``pcs_disable()``.
-+
-+Waits
-+~~~~~
-+
-+All the waits are bounded:
-+
-+* After reset, in probe: up to 100 ms.
-+* After power-up: 10 ms, then up to 100 ms for the PCS to be ready.
-+* After setting low-power: 1 ms.
-+
-+Reading the state
-+-----------------
-+
-+``pcs_get_state()`` reads the registers once and returns. A PCS that is
-+powered down or not configured reports ``link``, ``an_complete`` and
-+``speed_mbps`` as 0.
-+
-+Otherwise ``speed_mbps`` is the speed of the configured mode. The link bit is
-+latched low after a link drop until it is read, so the driver reads it twice
-+and reports the second value.
-+
-+What ``an_complete`` and the error return mean depends on the mode:
-+
-+1000BASE-KX (Clause 37)
-+    ``an_complete`` becomes true when the completion event is seen. The event
-+    is cleared as it is read and remembered, so ``an_complete`` stays true
-+    until the link goes down without a new completion.
-+
-+10GBASE-KR (Clause 73)
-+    The events of the auto-negotiation status register are read and cleared
-+    on each call. When a page is received, the driver checks the base page
-+    of the link partner. ``pcs_get_state()`` returns ``-EPROTONOSUPPORT`` if
-+    the link partner cannot do 10GBASE-KR, and ``-EOPNOTSUPP`` if either side
-+    uses Next Pages. The error is remembered and returned on every call, until
-+    a new page is received and checked again, or until ``pcs_set_config()``
-+    or ``pcs_disable()`` is called. A failed negotiation is reported as an
-+    error, so it does not look like a negotiation that is not complete yet.
-+
-+10GBASE-R
-+    There is no auto-negotiation, so ``an_complete`` is always false.
-+
-+Disabling
-+---------
-+
-+``pcs_disable()`` stops every auto-negotiation, marks the PCS as not
-+configured and puts it in low-power. It does nothing if the PCS is already
-+powered down. ``pcs_set_config()`` powers the PCS up again.
-+
-+Limitations
-+-----------
-+
-+* Only the three modes of `Supported modes`_ are implemented. More interface
-+  modes are planned.
-+* A link partner that uses Clause 73 Next Pages is rejected. Support for Next
-+  Pages is planned.
-+* Registers are accessed only through the memory mapped indirect window. MDIO
-+  access and the ``direct`` mapping are not supported. They are planned.
-+* The clocks and the interrupt of the binding are not used, and they are not
-+  needed. The clocks must already be running when the driver probes, and
-+  ``pcs_get_state()`` polls the status registers instead of using the
-+  interrupt.
-+* The driver does not initialise the PMA or the SerDes. They must be ready
-+  before ``pcs_set_config()`` is called, see :doc:`pcs`.
-+
-+Adding a mode
-+~~~~~~~~~~~~~
-+
-+A new interface mode of the same IP is added to this driver. It is accepted in
-+``xpcs_validate_cfg()``. ``xpcs_set_config()`` programs it and starts the
-+auto-negotiation it needs, and ``pcs_get_state()`` reports its link status and
-+auto-negotiation result. The new combination is also added to the table in
-+`Supported modes`_.
-+
-+References
-+----------
-+
-+* IEEE 802.3 Clause 37 (1000BASE-X auto-negotiation), Clause 45 (MDIO
-+  registers) and Clause 73 (backplane auto-negotiation).
-+* ``dts/upstream/Bindings/net/pcs/snps,dw-xpcs.yaml``, the devicetree binding.
-+* ``drivers/net/pcs/pcs-xpcs.c`` of the Linux kernel. The register names and
-+  the Clause 73 and 10GBASE-R sequences of this driver follow it.
-diff --git a/doc/develop/driver-model/pcs.rst b/doc/develop/driver-model/pcs.rst
-index cc7428c42dd..eff11a581be 100644
---- a/doc/develop/driver-model/pcs.rst
-+++ b/doc/develop/driver-model/pcs.rst
-@@ -7,7 +7,7 @@ Ethernet PCS Driver Guide
- This guide describes the PCS uclass (``UCLASS_PCS``). It explains how a MAC
- driver uses a PCS and how to write a PCS driver. The reference for every
- function and structure is in :doc:`/api/pcs`. The Synopsys DesignWare XPCS
--driver is the first driver of the uclass.
-+driver, the first driver of the uclass, is described in :doc:`pcs-xpcs`.
+diff --git a/board/phytec/phycore_imx8mm/spl.c b/board/phytec/phycore_imx8mm/spl.c
+index a3879881eb7d..a86861baa8c0 100644
+--- a/board/phytec/phycore_imx8mm/spl.c
++++ b/board/phytec/phycore_imx8mm/spl.c
+@@ -115,6 +115,11 @@ int board_fit_config_name_match(const char *name)
+ 	return 0;
+ }
  
- Overview
- --------
-diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-index 5c8aad4d445..7eb8f98ffa1 100644
---- a/drivers/net/pcs/Kconfig
-+++ b/drivers/net/pcs/Kconfig
-@@ -13,6 +13,19 @@ config PCS
- 
- 	  Enable this if a MAC driver on the board needs a PCS driver.
- 
-+config PCS_XPCS
-+	bool "Synopsys DesignWare Ethernet PCS (XPCS)"
-+	depends on PCS
-+	help
-+	  Support the Synopsys DesignWare Ethernet PCS (DWC XPCS), accessed
-+	  through its memory-mapped indirect register window.
-+
-+	  Supported modes are 1000BASE-KX, 10GBASE-R and 10GBASE-KR. The PCS
-+	  is configured by the MAC driver through the generic interface in
-+	  <pcs.h>.
-+
-+	  Enable this if the board has a "snps,dw-xpcs" device.
-+
- config PCS_SANDBOX
- 	bool "Sandbox PCS driver"
- 	depends on SANDBOX && PCS
-diff --git a/drivers/net/pcs/Makefile b/drivers/net/pcs/Makefile
-index dcc2bd7430c..264a0ab3f36 100644
---- a/drivers/net/pcs/Makefile
-+++ b/drivers/net/pcs/Makefile
-@@ -4,4 +4,5 @@
- #
- 
- obj-$(CONFIG_PCS) += pcs-uclass.o
-+obj-$(CONFIG_PCS_XPCS) += pcs-xpcs.o
- obj-$(CONFIG_PCS_SANDBOX) += pcs-sandbox.o
-diff --git a/drivers/net/pcs/pcs-xpcs.c b/drivers/net/pcs/pcs-xpcs.c
-new file mode 100644
-index 00000000000..4dcfd5ddfd9
---- /dev/null
-+++ b/drivers/net/pcs/pcs-xpcs.c
-@@ -0,0 +1,878 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Marvell International Ltd.
-+ * Copyright (c) 2020 Synopsys, Inc. and/or its affiliates.
-+ *
-+ * Synopsys DesignWare Ethernet PCS (XPCS) driver
-+ */
-+
-+#define LOG_CATEGORY UCLASS_PCS
-+
-+#include <dm.h>
-+#include <errno.h>
-+#include <pcs.h>
-+#include <asm/io.h>
-+#include <dm/device_compat.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/delay.h>
-+#include <linux/iopoll.h>
-+#include <linux/sizes.h>
-+#include <linux/types.h>
-+
-+/**
-+ * struct dw_xpcs - XPCS controller state
-+ * @dev: owning device, used for debug messages
-+ * @base: mapped XPCS register window
-+ * @cur_page: currently selected indirect-access page
-+ * @iface: interface mode programmed by the last xpcs_set_config(), or
-+ *	PHY_INTERFACE_MODE_NA when not configured
-+ * @speed_mbps: speed of @iface, 0 when not configured
-+ * @powered_down: the PCS is in power-down.
-+ * @an_done: AN completed (Clause 37 or 73), latched from the AN interrupt
-+ *	status
-+ * @an_err: Clause 73 AN failed, latched from the link partner base page
-+ */
-+struct dw_xpcs {
-+	struct udevice		*dev;
-+	void __iomem		*base;
-+	u32			cur_page;
-+	phy_interface_t		iface;
-+	int			speed_mbps;
-+	bool			powered_down;
-+	bool			an_done;
-+	int			an_err;
-+};
-+
-+/* Driver constants */
-+#define DW_XPCS_PAGE_INVALID	0xFFFFFFFFu
-+#define DW_XPCS_SPEED_1G	1000
-+#define DW_XPCS_SPEED_10G	10000
-+
-+/*
-+ * Power transitions.
-+ */
-+#define DW_XPCS_PDOWN_DELAY_MS	1
-+#define DW_XPCS_PUP_DELAY_MS	10
-+#define DW_XPCS_PUP_TMO_US	100000
-+#define DW_XPCS_RST_TMO_US	100000
-+#define DW_XPCS_POLL_INTERVAL_US	100
-+
-+/*
-+ * Indirect access: MMD and register number to window offset.
-+ */
-+#define DW_XPCS_REG_MASK		GENMASK(15, 0)
-+#define DW_XPCS_MMD_SHIFT		16
-+#define DW_XPCS_REG_STRIDE_SHIFT	2
-+#define DW_XPCS_REG_IO_WIDTH		4
-+#define DW_XPCS_REG_IO_WIDTH_DEFAULT	2
-+#define DW_XPCS_MIN_REG_SZ		SZ_1K
-+
-+#define DW_XPCS_CANON(mmd, reg)	(((u32)(mmd) << DW_XPCS_MMD_SHIFT) | \
-+				 ((reg) & DW_XPCS_REG_MASK))
-+#define DW_XPCS_IND_SENTINEL	0x3FCu
-+#define DW_XPCS_IND_PAGE_SHIFT	10
-+#define DW_XPCS_IND_PAGE_MASK	GENMASK(12, 0)
-+#define DW_XPCS_IND_OFF_MASK	GENMASK(9, 0)
-+#define DW_XPCS_IND_PAGE(byte)	(((byte) >> DW_XPCS_IND_PAGE_SHIFT) & \
-+				 DW_XPCS_IND_PAGE_MASK)
-+#define DW_XPCS_IND_OFF(byte)	((byte) & DW_XPCS_IND_OFF_MASK)
-+
-+/* MMD (Clause 45 device) numbers */
-+#define DW_XPCS_MMD_PMA_PMD	0x01
-+#define DW_XPCS_MMD_PCS		0x03
-+#define DW_XPCS_MMD_AN		0x07
-+#define DW_XPCS_MMD_VEND2	0x1F
-+
-+/*
-+ * Clause 45 device identifier registers, the same in every MMD.
-+ */
-+#define DW_XPCS_DEV_ID1		0x0002
-+#define DW_XPCS_DEV_ID2		0x0003
-+#define DW_XPCS_DEV_ID1_SHIFT	16
-+
-+/*
-+ * Speed selection bits.
-+ */
-+#define DW_XPCS_CTRL1_SS13			BIT(13)
-+#define DW_XPCS_CTRL1_SS6			BIT(6)
-+#define DW_XPCS_CTRL1_SS_MASK			(DW_XPCS_CTRL1_SS13 | \
-+						 DW_XPCS_CTRL1_SS6)
-+#define DW_XPCS_CTRL1_SS_1G			DW_XPCS_CTRL1_SS6
-+#define DW_XPCS_CTRL1_SS_10G			(DW_XPCS_CTRL1_SS13 | \
-+						 DW_XPCS_CTRL1_SS6)
-+
-+/* ---- PMA/PMD MMD (device 1) ---- */
-+#define DW_XPCS_SR_PMA_CTRL1			0x0000
-+
-+#define DW_XPCS_VR_PMA_DIG_CTRL1		0x8000
-+#define DW_XPCS_VR_PMA_DIG_CTRL1_CL72_AUTO	BIT(0)
-+
-+/* ---- PCS / XS-PCS MMD (device 3) ---- */
-+#define DW_XPCS_SR_XS_PCS_CTRL1			0x0000
-+#define DW_XPCS_SR_XS_PCS_CTRL1_RST		BIT(15)
-+#define DW_XPCS_SR_XS_PCS_CTRL1_LPM		BIT(11)
-+
-+#define DW_XPCS_SR_XS_PCS_STS1			0x0001
-+#define DW_XPCS_SR_XS_PCS_STS1_LSTATUS		BIT(2)
-+
-+#define DW_XPCS_SR_XS_PCS_CTRL2			0x0007
-+#define DW_XPCS_SR_XS_PCS_CTRL2_TYPE_MASK	GENMASK(3, 0)
-+
-+#define DW_XPCS_SR_XS_PCS_CTRL2_TYPE_10GBASEX	0x1
-+#define DW_XPCS_SR_XS_PCS_CTRL2_TYPE_10GBASER	0x0
-+
-+#define DW_XPCS_VR_XS_PCS_DIG_CTRL1		0x8000
-+#define DW_XPCS_VR_XS_PCS_DIG_CTRL1_CL37_BP	BIT(12)
-+
-+/* ---- AN MMD (device 7) ---- */
-+#define DW_XPCS_SR_AN_CTRL			0x0000
-+#define DW_XPCS_SR_AN_CTRL_AN_EN		BIT(12)
-+#define DW_XPCS_SR_AN_CTRL_RSTRT_AN		BIT(9)
-+
-+#define DW_XPCS_SR_AN_ADV1			0x0010
-+#define DW_XPCS_SR_AN_ADV1_SELECTOR		0x0001
-+#define DW_XPCS_SR_AN_ADV1_NP			BIT(15)
-+
-+#define DW_XPCS_SR_AN_ADV2			0x0011
-+#define DW_XPCS_SR_AN_ADV2_10GKR		BIT(7)
-+
-+#define DW_XPCS_SR_AN_ADV3			0x0012
-+
-+#define DW_XPCS_SR_AN_LP_ABL1			0x0013
-+#define DW_XPCS_SR_AN_LP_ABL1_NP		BIT(15)
-+
-+#define DW_XPCS_SR_AN_LP_ABL2			0x0014
-+#define DW_XPCS_SR_AN_LP_ABL2_10GKR		BIT(7)
-+
-+#define DW_XPCS_VR_AN_INTR			0x8002
-+#define DW_XPCS_VR_AN_INTR_CMPLT		BIT(0)
-+#define DW_XPCS_VR_AN_INTR_INC_LINK		BIT(1)
-+#define DW_XPCS_VR_AN_INTR_PG_RCV		BIT(2)
-+#define DW_XPCS_VR_AN_INTR_ALL			(DW_XPCS_VR_AN_INTR_CMPLT | \
-+						 DW_XPCS_VR_AN_INTR_INC_LINK | \
-+						 DW_XPCS_VR_AN_INTR_PG_RCV)
-+
-+#define DW_XPCS_SR_MII_CTRL			0x0000
-+#define DW_XPCS_SR_MII_CTRL_AN_ENABLE		BIT(12)
-+#define DW_XPCS_SR_MII_CTRL_RESTART_AN		BIT(9)
-+
-+#define DW_XPCS_SR_MII_STS			0x0001
-+#define DW_XPCS_SR_MII_STS_LSTATUS		BIT(2)
-+
-+#define DW_XPCS_VR_MII_AN_CTRL			0x8001
-+#define DW_XPCS_VR_MII_AN_CTRL_MII_AN_INTR_EN	BIT(0)
-+#define DW_XPCS_VR_MII_AN_CTRL_PCS_MODE_MASK	GENMASK(2, 1)
-+#define DW_XPCS_VR_MII_AN_CTRL_PCS_MODE_1000X	0x0
-+
-+#define DW_XPCS_VR_MII_AN_INTR_STS		0x8002
-+#define DW_XPCS_VR_MII_AN_INTR_STS_CL37_ANCMPLT	BIT(0)
-+
-+static void xpcs_set_page(struct dw_xpcs *xpcs, u32 byteaddr)
++void spl_board_init(void)
 +{
-+	u32 page = DW_XPCS_IND_PAGE(byteaddr);
-+
-+	if (page != xpcs->cur_page) {
-+		writel(page, xpcs->base + DW_XPCS_IND_SENTINEL);
-+		xpcs->cur_page = page;
-+	}
++	arch_misc_init();
 +}
 +
-+static int xpcs_read(struct dw_xpcs *xpcs, u8 mmd, u16 reg)
-+{
-+	u32 byteaddr = DW_XPCS_CANON(mmd, reg) << DW_XPCS_REG_STRIDE_SHIFT;
-+
-+	xpcs_set_page(xpcs, byteaddr);
-+
-+	return readl(xpcs->base + DW_XPCS_IND_OFF(byteaddr)) & DW_XPCS_REG_MASK;
-+}
-+
-+static int xpcs_write(struct dw_xpcs *xpcs, u8 mmd, u16 reg, u16 val)
-+{
-+	u32 byteaddr = DW_XPCS_CANON(mmd, reg) << DW_XPCS_REG_STRIDE_SHIFT;
-+
-+	xpcs_set_page(xpcs, byteaddr);
-+	writel(val, xpcs->base + DW_XPCS_IND_OFF(byteaddr));
-+
-+	return 0;
-+}
-+
-+static int xpcs_modify(struct dw_xpcs *xpcs, u8 mmd, u16 reg, u16 mask, u16 set)
-+{
-+	int val;
-+
-+	val = xpcs_read(xpcs, mmd, reg);
-+	if (val < 0)
-+		return val;
-+
-+	return xpcs_write(xpcs, mmd, reg, (val & ~mask) | (set & mask));
-+}
-+
-+static int xpcs_wait_reset_done(struct dw_xpcs *xpcs)
-+{
-+	int val, ret;
-+
-+	ret = read_poll_timeout(xpcs_read, val,
-+				val < 0 || !(val & DW_XPCS_SR_XS_PCS_CTRL1_RST),
-+				DW_XPCS_POLL_INTERVAL_US,
-+				DW_XPCS_RST_TMO_US, xpcs,
-+				DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1);
-+	if (ret)
-+		return ret;
-+
-+	return val < 0 ? val : 0;
-+}
-+
-+/*
-+ * Wait for the PCS to leave power-down.
-+ */
-+static int xpcs_wait_power_up_done(struct dw_xpcs *xpcs)
-+{
-+	int val, ret;
-+
-+	mdelay(DW_XPCS_PUP_DELAY_MS);
-+
-+	ret = read_poll_timeout(xpcs_read, val,
-+				val < 0 ||
-+				!(val & (DW_XPCS_SR_XS_PCS_CTRL1_LPM |
-+					 DW_XPCS_SR_XS_PCS_CTRL1_RST)),
-+				DW_XPCS_POLL_INTERVAL_US,
-+				DW_XPCS_PUP_TMO_US, xpcs,
-+				DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1);
-+	if (ret) {
-+		dev_dbg(xpcs->dev, "PCS not ready after power-up, CTRL1 %#x\n",
-+			val);
-+		return ret;
-+	}
-+
-+	return val < 0 ? val : 0;
-+}
-+
-+/*
-+ * Switch off every auto-negotiation and drop what a previous mode left in
-+ * the registers.
-+ */
-+static int xpcs_an_stop(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_CTRL,
-+			  DW_XPCS_SR_AN_CTRL_AN_EN, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_SR_MII_CTRL,
-+			  DW_XPCS_SR_MII_CTRL_AN_ENABLE, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_VR_XS_PCS_DIG_CTRL1,
-+			  DW_XPCS_VR_XS_PCS_DIG_CTRL1_CL37_BP, 0);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_modify(xpcs, DW_XPCS_MMD_PMA_PMD, DW_XPCS_VR_PMA_DIG_CTRL1,
-+			   DW_XPCS_VR_PMA_DIG_CTRL1_CL72_AUTO, 0);
-+}
-+
-+/*
-+ * Select the speed bits in the PMA/PMD and the PCS control regs.
-+ */
-+static int xpcs_set_speed_sel(struct dw_xpcs *xpcs, u16 ss)
-+{
-+	int ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PMA_PMD, DW_XPCS_SR_PMA_CTRL1,
-+			  DW_XPCS_CTRL1_SS_MASK, ss);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_modify(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1,
-+			   DW_XPCS_CTRL1_SS_MASK, ss);
-+}
-+
-+static int xpcs_set_mode_1g_kx(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL2,
-+			  DW_XPCS_SR_XS_PCS_CTRL2_TYPE_MASK,
-+			  DW_XPCS_SR_XS_PCS_CTRL2_TYPE_10GBASEX);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_set_speed_sel(xpcs, DW_XPCS_CTRL1_SS_1G);
-+}
-+
-+static int xpcs_set_mode_10g(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL2,
-+			  DW_XPCS_SR_XS_PCS_CTRL2_TYPE_MASK,
-+			  DW_XPCS_SR_XS_PCS_CTRL2_TYPE_10GBASER);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_set_speed_sel(xpcs, DW_XPCS_CTRL1_SS_10G);
-+}
-+
-+/*
-+ * Put the PCS in low-power, wait, then bring it back up.
-+ * powered_down is cleared only once the PCS is ready again. If that fails
-+ * the PCS stays marked as powered down, and the next xpcs_set_config() powers
-+ * it up first.
-+ */
-+static int xpcs_power_cycle(struct dw_xpcs *xpcs)
-+{
-+	int val, ret;
-+
-+	val = xpcs_read(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1);
-+	if (val < 0)
-+		return val;
-+
-+	val &= ~DW_XPCS_SR_XS_PCS_CTRL1_RST;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1,
-+			 val | DW_XPCS_SR_XS_PCS_CTRL1_LPM);
-+	if (ret)
-+		return ret;
-+	xpcs->powered_down = true;
-+
-+	mdelay(DW_XPCS_PDOWN_DELAY_MS);
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1,
-+			 val & ~DW_XPCS_SR_XS_PCS_CTRL1_LPM);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_wait_power_up_done(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	xpcs->powered_down = false;
-+
-+	return 0;
-+}
-+
-+/* Wake the PCS from power-down and wait until it is ready. */
-+static int xpcs_power_up(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_wait_power_up_done(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	xpcs->powered_down = false;
-+
-+	return 0;
-+}
-+
-+/* Start Clause 37 AN. Completion is reported by xpcs_get_state(). */
-+static int xpcs_config_an_c37(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	/* Clear stale status before AN starts; the poll/result keep it. */
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_VR_MII_AN_INTR_STS,
-+			 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_VR_XS_PCS_DIG_CTRL1,
-+			  DW_XPCS_VR_XS_PCS_DIG_CTRL1_CL37_BP,
-+			  DW_XPCS_VR_XS_PCS_DIG_CTRL1_CL37_BP);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_VR_MII_AN_CTRL,
-+			  DW_XPCS_VR_MII_AN_CTRL_PCS_MODE_MASK |
-+			  DW_XPCS_VR_MII_AN_CTRL_MII_AN_INTR_EN,
-+			  FIELD_PREP(DW_XPCS_VR_MII_AN_CTRL_PCS_MODE_MASK,
-+				     DW_XPCS_VR_MII_AN_CTRL_PCS_MODE_1000X) |
-+			  DW_XPCS_VR_MII_AN_CTRL_MII_AN_INTR_EN);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_modify(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_SR_MII_CTRL,
-+			   DW_XPCS_SR_MII_CTRL_AN_ENABLE |
-+			   DW_XPCS_SR_MII_CTRL_RESTART_AN,
-+			   DW_XPCS_SR_MII_CTRL_AN_ENABLE |
-+			   DW_XPCS_SR_MII_CTRL_RESTART_AN);
-+}
-+
-+/* Start Clause 73 AN. Completion is reported by xpcs_get_state(). */
-+static int xpcs_config_an_c73_10gkr(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+
-+	ret = xpcs_modify(xpcs, DW_XPCS_MMD_PMA_PMD, DW_XPCS_VR_PMA_DIG_CTRL1,
-+			  DW_XPCS_VR_PMA_DIG_CTRL1_CL72_AUTO,
-+			  DW_XPCS_VR_PMA_DIG_CTRL1_CL72_AUTO);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_AN, DW_XPCS_VR_AN_INTR, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_ADV3, 0);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_ADV2,
-+			 DW_XPCS_SR_AN_ADV2_10GKR);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_ADV1,
-+			 DW_XPCS_SR_AN_ADV1_SELECTOR);
-+	if (ret)
-+		return ret;
-+
-+	return xpcs_modify(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_CTRL,
-+			   DW_XPCS_SR_AN_CTRL_AN_EN |
-+			   DW_XPCS_SR_AN_CTRL_RSTRT_AN,
-+			   DW_XPCS_SR_AN_CTRL_AN_EN |
-+			   DW_XPCS_SR_AN_CTRL_RSTRT_AN);
-+}
-+
-+/*
-+ * Read a latched link bit. The bit stays low after a link drop until it is
-+ * read, so read twice and report the second value.
-+ */
-+static int xpcs_read_link_bit(struct dw_xpcs *xpcs, u8 mmd, u16 reg, u16 mask,
-+			      bool *up)
-+{
-+	int val;
-+
-+	val = xpcs_read(xpcs, mmd, reg);
-+	if (val < 0)
-+		return val;
-+
-+	val = xpcs_read(xpcs, mmd, reg);
-+	if (val < 0)
-+		return val;
-+
-+	*up = val & mask;
-+
-+	return 0;
-+}
-+
-+static int xpcs_kx_link_up(struct dw_xpcs *xpcs, bool *up)
-+{
-+	return xpcs_read_link_bit(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_SR_MII_STS,
-+				  DW_XPCS_SR_MII_STS_LSTATUS, up);
-+}
-+
-+static int xpcs_10g_link_up(struct dw_xpcs *xpcs, bool *up)
-+{
-+	return xpcs_read_link_bit(xpcs, DW_XPCS_MMD_PCS,
-+				  DW_XPCS_SR_XS_PCS_STS1,
-+				  DW_XPCS_SR_XS_PCS_STS1_LSTATUS, up);
-+}
-+
-+static int xpcs_get_link(struct dw_xpcs *xpcs, bool *up)
-+{
-+	if (xpcs->iface == PHY_INTERFACE_MODE_1000BASEKX)
-+		return xpcs_kx_link_up(xpcs, up);
-+
-+	return xpcs_10g_link_up(xpcs, up);
-+}
-+
-+/*
-+ * Report Clause 37 AN completion.
-+ */
-+static int xpcs_read_an_state_c37(struct dw_xpcs *xpcs,
-+				  struct pcs_state *state, bool link)
-+{
-+	int sts, ret;
-+
-+	sts = xpcs_read(xpcs, DW_XPCS_MMD_VEND2, DW_XPCS_VR_MII_AN_INTR_STS);
-+	if (sts < 0)
-+		return sts;
-+
-+	if (sts & DW_XPCS_VR_MII_AN_INTR_STS_CL37_ANCMPLT) {
-+		ret = xpcs_write(xpcs, DW_XPCS_MMD_VEND2,
-+				 DW_XPCS_VR_MII_AN_INTR_STS,
-+				 sts & ~DW_XPCS_VR_MII_AN_INTR_STS_CL37_ANCMPLT);
-+		if (ret)
-+			return ret;
-+
-+		xpcs->an_done = true;
-+	} else if (!link) {
-+		xpcs->an_done = false;
-+	}
-+
-+	state->an_complete = xpcs->an_done;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Check the base page of the link partner: 0 if it can do 10GBASE-KR
-+ * without Next Pages, a negative error otherwise.
-+ */
-+static int xpcs_check_lp_c73(struct dw_xpcs *xpcs)
-+{
-+	int adv1, lp1, lp2;
-+
-+	lp2 = xpcs_read(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_LP_ABL2);
-+	if (lp2 < 0)
-+		return lp2;
-+	if (!(lp2 & DW_XPCS_SR_AN_LP_ABL2_10GKR))
-+		return -EPROTONOSUPPORT;
-+
-+	adv1 = xpcs_read(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_ADV1);
-+	if (adv1 < 0)
-+		return adv1;
-+
-+	lp1 = xpcs_read(xpcs, DW_XPCS_MMD_AN, DW_XPCS_SR_AN_LP_ABL1);
-+	if (lp1 < 0)
-+		return lp1;
-+
-+	if ((adv1 & DW_XPCS_SR_AN_ADV1_NP) ||
-+	    (lp1 & DW_XPCS_SR_AN_LP_ABL1_NP))
-+		return -EOPNOTSUPP;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Clause 73 AN (10GBASE-KR). Returns a negative error if the link
-+ * partner cannot do 10GBASE-KR, so a failed negotiation is reported
-+ * instead of looking like "not complete yet".
-+ */
-+static int xpcs_read_an_state_c73(struct dw_xpcs *xpcs,
-+				  struct pcs_state *state)
-+{
-+	int intr, ret;
-+
-+	intr = xpcs_read(xpcs, DW_XPCS_MMD_AN, DW_XPCS_VR_AN_INTR);
-+	if (intr < 0)
-+		return intr;
-+
-+	intr &= DW_XPCS_VR_AN_INTR_ALL;
-+	if (intr) {
-+		/*
-+		 * A received page restarts negotiation, so drop the old result.
-+		 * Return register errors before clearing the event so it is
-+		 * seen again.
-+		 */
-+		if (intr & DW_XPCS_VR_AN_INTR_PG_RCV) {
-+			ret = xpcs_check_lp_c73(xpcs);
-+			if (ret && ret != -EPROTONOSUPPORT &&
-+			    ret != -EOPNOTSUPP)
-+				return ret;
-+
-+			xpcs->an_done = false;
-+			xpcs->an_err = ret;
-+		}
-+
-+		ret = xpcs_write(xpcs, DW_XPCS_MMD_AN, DW_XPCS_VR_AN_INTR,
-+				 ~intr & DW_XPCS_VR_AN_INTR_ALL);
-+		if (ret)
-+			return ret;
-+
-+		if (intr & DW_XPCS_VR_AN_INTR_CMPLT)
-+			xpcs->an_done = true;
-+	}
-+
-+	if (xpcs->an_err)
-+		return xpcs->an_err;
-+
-+	state->an_complete = xpcs->an_done;
-+
-+	return 0;
-+}
-+
-+static int xpcs_get_state(struct udevice *dev, struct pcs_state *state)
-+{
-+	struct dw_xpcs *xpcs = dev_get_priv(dev);
-+	int ret = 0;
-+	bool link;
-+
-+	/*
-+	 * A powered down or not configured PCS has nothing to report, so
-+	 * leave the state cleared.
-+	 */
-+	if (xpcs->powered_down || xpcs->iface == PHY_INTERFACE_MODE_NA)
-+		return 0;
-+
-+	state->speed_mbps = xpcs->speed_mbps;
-+
-+	ret = xpcs_get_link(xpcs, &link);
-+	if (ret)
-+		return ret;
-+
-+	/* The interface mode tells which negotiation, if any, is in use */
-+	switch (xpcs->iface) {
-+	case PHY_INTERFACE_MODE_1000BASEKX:
-+		ret = xpcs_read_an_state_c37(xpcs, state, link);
-+		break;
-+	case PHY_INTERFACE_MODE_10GKR:
-+		ret = xpcs_read_an_state_c73(xpcs, state);
-+		break;
-+	default:
-+		break;
-+	}
-+	if (ret)
-+		return ret;
-+
-+	state->link = link;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Check the whole config before touching the hardware, so a bad request
-+ * never leaves the PCS half-configured.
-+ */
-+static int xpcs_validate_cfg(const struct pcs_config *cfg)
-+{
-+	if (!cfg)
-+		return -EINVAL;
-+
-+	switch (cfg->iface) {
-+	case PHY_INTERFACE_MODE_1000BASEKX:
-+		if (cfg->neg_mode != PCS_NEG_INBAND)
-+			return -EOPNOTSUPP;
-+		return 0;
-+	case PHY_INTERFACE_MODE_10GBASER:
-+		if (cfg->neg_mode != PCS_NEG_NONE)
-+			return -EOPNOTSUPP;
-+		return 0;
-+	case PHY_INTERFACE_MODE_10GKR:
-+		if (cfg->neg_mode != PCS_NEG_INBAND)
-+			return -EOPNOTSUPP;
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+/* Mark the PCS as not configured, and drop the latched AN events */
-+static void xpcs_clear_state(struct dw_xpcs *xpcs)
-+{
-+	xpcs->iface = PHY_INTERFACE_MODE_NA;
-+	xpcs->speed_mbps = 0;
-+	xpcs->an_done = false;
-+	xpcs->an_err = 0;
-+}
-+
-+/*
-+ * Configure the PCS safely: disable any current AN, program the new mode,
-+ * power-cycle to latch it, then re-enable AN if the mode requires it.
-+ */
-+static int xpcs_set_config(struct udevice *dev, const struct pcs_config *cfg)
-+{
-+	struct dw_xpcs *xpcs = dev_get_priv(dev);
-+	int ret;
-+
-+	ret = xpcs_validate_cfg(cfg);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(xpcs->dev, "configure %s, neg mode %d\n",
-+		phy_string_for_interface(cfg->iface), cfg->neg_mode);
-+
-+	if (xpcs->powered_down) {
-+		ret = xpcs_power_up(xpcs);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	xpcs_clear_state(xpcs);
-+
-+	ret = xpcs_an_stop(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	if (cfg->iface == PHY_INTERFACE_MODE_1000BASEKX)
-+		ret = xpcs_set_mode_1g_kx(xpcs);
-+	else
-+		ret = xpcs_set_mode_10g(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = xpcs_power_cycle(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	switch (cfg->iface) {
-+	case PHY_INTERFACE_MODE_1000BASEKX:
-+		ret = xpcs_config_an_c37(xpcs);
-+		break;
-+	case PHY_INTERFACE_MODE_10GKR:
-+		ret = xpcs_config_an_c73_10gkr(xpcs);
-+		break;
-+	default:
-+		/* 10GBASE-R: fixed speed, AN stays off */
-+		ret = 0;
-+		break;
-+	}
-+	if (ret)
-+		return ret;
-+
-+	xpcs->iface = cfg->iface;
-+	xpcs->speed_mbps = cfg->iface == PHY_INTERFACE_MODE_1000BASEKX ?
-+			   DW_XPCS_SPEED_1G : DW_XPCS_SPEED_10G;
-+
-+	return 0;
-+}
-+
-+/*
-+ * Stop AN and put the PCS in low-power.
-+ */
-+static int xpcs_disable(struct udevice *dev)
-+{
-+	struct dw_xpcs *xpcs = dev_get_priv(dev);
-+	int ctrl1, ret;
-+
-+	if (xpcs->powered_down)
-+		return 0;
-+
-+	ret = xpcs_an_stop(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	xpcs_clear_state(xpcs);
-+
-+	ctrl1 = xpcs_read(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1);
-+	if (ctrl1 < 0)
-+		return ctrl1;
-+
-+	ctrl1 &= ~DW_XPCS_SR_XS_PCS_CTRL1_RST;
-+	ret = xpcs_write(xpcs, DW_XPCS_MMD_PCS, DW_XPCS_SR_XS_PCS_CTRL1,
-+			 ctrl1 | DW_XPCS_SR_XS_PCS_CTRL1_LPM);
-+	if (ret)
-+		return ret;
-+	xpcs->powered_down = true;
-+
-+	mdelay(DW_XPCS_PDOWN_DELAY_MS);
-+
-+	return 0;
-+}
-+
-+static int xpcs_of_to_plat(struct udevice *dev)
-+{
-+	fdt_size_t size;
-+	u32 io_width;
-+
-+	if (dev_read_addr_size_name(dev, "indirect", &size) ==
-+	    FDT_ADDR_T_NONE) {
-+		dev_err(dev, "missing reg, or reg-names is not \"indirect\"\n");
-+		return -EINVAL;
-+	}
-+
-+	if (size < DW_XPCS_MIN_REG_SZ) {
-+		dev_err(dev, "reg window too small (%#llx)\n",
-+			(unsigned long long)size);
-+		return -EINVAL;
-+	}
-+
-+	io_width = dev_read_u32_default(dev, "reg-io-width",
-+					DW_XPCS_REG_IO_WIDTH_DEFAULT);
-+	if (io_width != DW_XPCS_REG_IO_WIDTH) {
-+		dev_err(dev, "unsupported reg-io-width %u (need %u)\n",
-+			io_width, DW_XPCS_REG_IO_WIDTH);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int xpcs_get_dev_id(struct dw_xpcs *xpcs, u8 mmd, u32 *id)
-+{
-+	int id1, id2;
-+
-+	id1 = xpcs_read(xpcs, mmd, DW_XPCS_DEV_ID1);
-+	if (id1 < 0)
-+		return id1;
-+
-+	id2 = xpcs_read(xpcs, mmd, DW_XPCS_DEV_ID2);
-+	if (id2 < 0)
-+		return id2;
-+
-+	*id = ((u32)id1 << DW_XPCS_DEV_ID1_SHIFT) | id2;
-+
-+	return 0;
-+}
-+
-+/*
-+ * The device ID of the PCS MMD holds the OUI configured by the SoC
-+ * integrator, so it is not the same on every SoC. Read it and log it.
-+ */
-+static int xpcs_read_dev_id(struct dw_xpcs *xpcs)
-+{
-+	int ret;
-+	u32 id;
-+
-+	ret = xpcs_get_dev_id(xpcs, DW_XPCS_MMD_PCS, &id);
-+	if (ret) {
-+		dev_err(xpcs->dev, "failed to read XPCS device ID (%d)\n", ret);
-+		return ret;
-+	}
-+
-+	dev_dbg(xpcs->dev, "XPCS device ID %#010x\n", id);
-+
-+	return 0;
-+}
-+
-+static int xpcs_probe(struct udevice *dev)
-+{
-+	struct dw_xpcs *xpcs = dev_get_priv(dev);
-+	int ret;
-+
-+	xpcs->base = dev_remap_addr_name(dev, "indirect");
-+	if (!xpcs->base) {
-+		dev_err(dev, "failed to map XPCS register window\n");
-+		return -ENOMEM;
-+	}
-+
-+	xpcs->dev = dev;
-+	xpcs->cur_page = DW_XPCS_PAGE_INVALID;
-+	xpcs_clear_state(xpcs);
-+
-+	/* PCS ready check */
-+	ret = xpcs_wait_reset_done(xpcs);
-+	if (ret) {
-+		dev_err(dev, "XPCS did not come out of reset\n");
-+		return ret;
-+	}
-+
-+	ret = xpcs_read_dev_id(xpcs);
-+	if (ret)
-+		return ret;
-+
-+	dev_dbg(dev, "XPCS present at %p; awaiting MAC-driven speed config\n",
-+		xpcs->base);
-+
-+	return 0;
-+}
-+
-+static const struct pcs_ops xpcs_ops = {
-+	.set_config	= xpcs_set_config,
-+	.get_state	= xpcs_get_state,
-+	.disable	= xpcs_disable,
-+};
-+
-+static const struct udevice_id xpcs_ids[] = {
-+	{ .compatible = "snps,dw-xpcs" },
-+	{ }
-+};
-+
-+U_BOOT_DRIVER(snps_dw_xpcs) = {
-+	.name		= "snps_dw_xpcs",
-+	.id		= UCLASS_PCS,
-+	.of_match	= xpcs_ids,
-+	.of_to_plat	= xpcs_of_to_plat,
-+	.probe		= xpcs_probe,
-+	.ops		= &xpcs_ops,
-+	.priv_auto	= sizeof(struct dw_xpcs),
-+};
-
+ void board_init_f(ulong dummy)
+ {
+ 	int ret;
+diff --git a/configs/imx8mm-phygate-tauri-l_defconfig b/configs/imx8mm-phygate-tauri-l_defconfig
+index 77712355fbac..83629e8897a7 100644
+--- a/configs/imx8mm-phygate-tauri-l_defconfig
++++ b/configs/imx8mm-phygate-tauri-l_defconfig
+@@ -34,6 +34,7 @@ CONFIG_DEFAULT_FDT_FILE="imx8mm-phygate-tauri-l"
+ CONFIG_SYS_CBSIZE=2048
+ CONFIG_SYS_PBSIZE=2074
+ CONFIG_BOARD_LATE_INIT=y
++CONFIG_SPL_BOARD_INIT=y
+ CONFIG_SPL_SYS_MALLOC=y
+ CONFIG_SPL_HAS_CUSTOM_MALLOC_START=y
+ CONFIG_SPL_CUSTOM_SYS_MALLOC_ADDR=0x42200000
+diff --git a/configs/phycore-imx8mm_defconfig b/configs/phycore-imx8mm_defconfig
+index a7e5bec0ec93..419719c326b7 100644
+--- a/configs/phycore-imx8mm_defconfig
++++ b/configs/phycore-imx8mm_defconfig
+@@ -40,6 +40,7 @@ CONFIG_DEFAULT_FDT_FILE="imx8mm-phyboard-polis-rdk"
+ CONFIG_SYS_CBSIZE=2048
+ CONFIG_SYS_PBSIZE=2074
+ CONFIG_BOARD_LATE_INIT=y
++CONFIG_SPL_BOARD_INIT=y
+ CONFIG_SPL_SYS_MALLOC=y
+ CONFIG_SPL_HAS_CUSTOM_MALLOC_START=y
+ CONFIG_SPL_CUSTOM_SYS_MALLOC_ADDR=0x42200000
 -- 
-2.43.0
+2.34.1
 
