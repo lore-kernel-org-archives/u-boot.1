@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D59CE606A31A
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 00:47:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604E9606A31A
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 00:47:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jgTamWgj;
-	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=BhGCYwzI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lBTC1glO;
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=BGAn6nDj
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6A84280F6A;
-	Tue,  1 Dec 2026 00:47:21 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3D2214077E;
+	Tue,  1 Dec 2026 00:47:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kkiAFztsGLac; Tue,  1 Dec 2026 00:47:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9717180F59
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796086040;
-	b=A0aJEYg6pMwY2mYfJu3tc0qPvhPs7MK9/5Gx2aWtDcZb3D0sjgfGGCDoU1YuR3pjaVLL
-	 +tHPJrSrIhQIVORIuUjXQxgKQWqaNdKc4iL2i0EsZhQB3i/tQhyZYxBF3lbUD2CWK9jV2
-	 CnFBgdrHsblWTgUAg4GlnL6wUsS3PzX00DuHAZUbMXz0LKWKjcQHCYFE6nfR69wgGAN1L
-	 grkbMDNZziwVwdZ4gEbnXhqXOQ8mYR5hZnt2Grmoc77RaxZGMmAFS832VAh/dblaaNjTk
-	 g79dGKVdytwnS62GBJUFR+SYfKsg/X16yG/LEcMk6T8IQHfspq5ZTBx/1DugmsiM5Rg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hy5Dw7rNzBhz; Tue,  1 Dec 2026 00:47:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 753144077F
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796086043;
+	b=JzeO15IVuh/T6lkjv896eoscbpgX61nb22QBnyALLyl8gcDEj8+D0q5TnrfdG2kKeL6G
+	 C4kRWU7rx8MCyy7mTOhSrN5YXyuEuFcYTD8wHcJzuLmC79Sn996QGVor4H7Ue4iT3TTr9
+	 BHdTLZHuD9dUlJpVVlwOcvs0QssFjJFz41gfU1DYr4BAdo3SOkgf+sb0dONMbt12rnK+V
+	 leGXdd0qIm59Ygt6aD5KHrxEXARqGSHiHImiiLzlIMfgKZLwhloGwROcqYQT8PWAa+LCG
+	 Q0FxeJpn7BTHVSO8h1r/K4ayfk2L7yknlXojBUFN0XphDak85cqZ6K0mUsICDxtkq+Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796086040;
+	c=relaxed/relaxed; t=1796086043;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -47,72 +47,72 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=pj8wPgxwaptc4I/oPJSZk7872IYeZ29hHNhvMk68cAU=;
-	b=Cmfn498zBjD9Opeq5LTgKPDK9DANqy6Al8lFqWrBruar4m/+/AnSp6Eai/IVGhIlHsl1
-	 9rlzjTm/UAsg/wbkdt3IMr78kI0SMvP57juX02W2xbJl7fA6pv1vcElI8mgUgW/prx114
-	 1nLyw65dUVDw6fzlPMeCeUic4x/hBxL0JKO1d8L7p+0rY8oBCuM1mXApbOOQM2vosHtdH
-	 gNrO310ih+4ZUXnlC1xrPMUJ7N74Auewch2LUgvzpdgIh/ZVD3AD8QIz+GkqARc/b5Y1V
-	 ODB/L2272dHm/LTCNEuuGFXRwwodgXjfae9vO8OVfm0jJs6fYWQ1rKyV5llHVRECRqQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=4MGN0SbYJCKi6Qpy2ft53TLdESlkm2bjbNdf8f01f4I=;
+	b=rhW999a1/maJ3JYw7IyxjIerLfMXmKFlUR/SUG5LOx7KUtkTy48dr6qVLVgaIycMcNFl
+	 6DKbDEaqyCSjNR29HzZcIb5MyZlfEvYQGG9Y/gIkm0GxIGg0RG/87FeSvzhXiMSpJI244
+	 Ib1ix2AN1q9E7O8Dlu78CPyXqRNFtCat+959JKfKX030dzXxvzKYAgi3UPdEkVfgLburW
+	 mM7dSqrA+nZcdh8aW3+zU48M9DfohMBEeYIkwPSy+HNvZcupfV9BH4dq6X33u/wFJg4GV
+	 YG8rOSdGXDXzuPLlRD5nfG8ZSughBibUB0f6iYLmmKDfONNGAnvxaHAWdKfEwwNQXnA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796086040;
-	bh=pj8wPgxwaptc4I/oPJSZk7872IYeZ29hHNhvMk68cAU=;
+	d=lists.u-boot-project.org; s=default; t=1796086043;
+	bh=4MGN0SbYJCKi6Qpy2ft53TLdESlkm2bjbNdf8f01f4I=;
 	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jgTamWgj5i+NfPr0dWgaM9vQFERz8pog+r0VVu4XIRQat4P1M2CGLdfqFSbTeBVzc
-	 WU7jKBc5YJ0ztAeRZCH0cC2H9aiu6y3P/5ffjamycBnVZp5ZAJn4ZilVGGwyMRVj4F
-	 GIN6WUubzRKvSl5UwWTLiWndTy4ELtZ4bRhaLugDMGplhe+YcK9ZVYHotGHlaL7675
-	 jUIoJgHN9sP6ZMN/skCb0h6Bd2aoceKbILMJYJzK6I+sqR0D0HicUbTv+B7eOcP1de
-	 A4qbdgnMkDORtmf8Ap6/enxqOdva5UJYdvD+lmB3WMWfz0bqB0g6zsjFuQ+v4AJwSB
-	 8Xb/9LxHHIKjQ==
+	b=lBTC1glOAaEKEeoFZhKEwDpkYC5PWzQqRpPouSreBY4d03pvTxxPLUfJ7JcwboICf
+	 XvZRTzxgxrjDpQ59IgEAOWccKHK575dpRmPwf4yx+nzQLAo3kf9edCcGYzRBxXVTr/
+	 /GXUotpA2x+thsPl0ErCc5WQafgv3Yhu7lqPSudrSfqm9QyAJKOeQfTcYIG6A6Cpeo
+	 ty/rrtuO0iyGRXYwRuiYiwMb613OwUuqb6e+92LrIEwvOotS2RIiybuwUvXFGD7GS6
+	 7gaZ/adLSQ8AepPMbzDfISuvdboHEeEklAD+vZShp9AEGK0eKEtpQSE3dnvYfJFmMO
+	 GOm3y8SEgq7EQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9717180F59;
-	Tue,  1 Dec 2026 00:47:20 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 8C84D373
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 753144077F;
+	Tue,  1 Dec 2026 00:47:23 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2D2FE49E
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7E26240349
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:17 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2734D60803
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 30w-BaWL74jk for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 00:47:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 82DE74009D
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c207::3"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UoWsHY1Hf6EQ for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 00:47:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8F9BD607E7
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::5"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c207::3;
- helo=mrwpr03cu001.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c200::5;
+ helo=duzpr83cu001.outbound.protection.outlook.com;
  envelope-from=d.haller@phytec.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=phytec.de
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256
- header.s=selector2 header.b=BhGCYwzI
-Received: from MRWPR03CU001.outbound.protection.outlook.com
- (mail-francesouthazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c207::3])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 82DE74009D
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:15 +0000 (UTC)
+ header.s=selector2 header.b=BGAn6nDj
+Received: from DUZPR83CU001.outbound.protection.outlook.com
+ (mail-northeuropeazlp170120005.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::5])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 8F9BD607E7
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 00:47:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de; s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=pj8wPgxwaptc4I/oPJSZk7872IYeZ29hHNhvMk68cAU=;
- b=BhGCYwzIfUt7rdi2fp8XogDdmWdEPj5tz/Z+NxTAhGi8TnyG3k0aX+P5LgrVNFygbx7Wh6tbrTQ8RxBa2yJ0HTL8jwXqP7IsWx50t/4zraA4RrrEu/Bp0GmKZT06NEuCNz1V2s6HlFaZS9xxmqwMP5SQVBimEVfHUfoNj7eTnr0PxyXCdIzybkbSLpF2FcvcgnNnG5llWkgKpG/BjBpmki2Pl72G3+yF/5cNjmDVNcpZaWCT8/y10FumF7dK57LxCn5Vq9Z+mWMLERkFlQW4iS4+2BepUOqStY/vpXDXiwOAS89kSQ40Xu3PlM3jmR7S+DLcCOzHaF+RhywTROCAjw==
-Received: from AM8P191CA0003.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:21a::8)
- by AM9P195MB0869.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:1f4::21) with
- Microsoft SMTP Server (version=TLS1_2,
+ bh=4MGN0SbYJCKi6Qpy2ft53TLdESlkm2bjbNdf8f01f4I=;
+ b=BGAn6nDjxQRO21d6psIxf0UjUcpaSav1msNGdStiBloU4lb6tl+CRbqnzUC+RiQJJ2xSKIBjVeDOvQsqW8Gk52kzZ3r3VKXcbxqHHjxkpxvaBPoCx9U7+QjMYBtyQSErvWusATimhNN3SAEuKlqwG9KnJctmadjAlJDiyJeEdUrqxR5Byddx8m2on/LyRn8oUphHTTctn2Bd0krQCGmFfEVDtJlsUdkpn6QPURHHnIeGArX1eWF/jEUgBgHmJDymtuiJaOoWr08c30aofMT21KmmnNLsuOG3hiDo2c1njaNlbonrD+rZFrgQ/IT9CLPIlwKpwpnFZnZOOpMpuELsAw==
+Received: from AM8P191CA0011.EURP191.PROD.OUTLOOK.COM (2603:10a6:20b:21a::16)
+ by VI2P195MB3364.EURP195.PROD.OUTLOOK.COM (2603:10a6:800:329::22)
+ with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Tue, 1 Dec
- 2026 00:47:11 +0000
+ 2026 00:47:14 +0000
 Received: from AM1PEPF000C1AD7.eurprd02.prod.outlook.com
- (2603:10a6:20b:21a:cafe::88) by AM8P191CA0003.outlook.office365.com
- (2603:10a6:20b:21a::8) with Microsoft SMTP Server (version=TLS1_3,
+ (2603:10a6:20b:21a:cafe::48) by AM8P191CA0011.outlook.office365.com
+ (2603:10a6:20b:21a::16) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Tue, 1
- Dec 2026 00:47:11 +0000
+ Dec 2026 00:47:14 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
  is 91.26.50.189) smtp.mailfrom=phytec.de; dkim=none (message not signed)
  header.d=none;dmarc=fail action=quarantine header.from=phytec.de;
@@ -122,19 +122,20 @@ Received-SPF: Fail (protection.outlook.com: domain of phytec.de does not
 Received: from Postix.phytec.de (91.26.50.189) by
  AM1PEPF000C1AD7.mail.protection.outlook.com (10.167.242.102) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 00:47:11 +0000
+ 15.21.688.5 via Frontend Transport; Tue, 1 Dec 2026 00:47:13 +0000
 Received: from lws-haller-privat.phytec.de (172.25.39.212) by Postix.phytec.de
  (172.25.0.11) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 01:47:09 +0100
+ 2026 01:47:11 +0100
 From: Dominik Haller <d.haller@phytec.de>
-To: Dominik Haller <d.haller@phytec.de>, Tom Rini <trini@konsulko.com>, "Ilias
- Apalodimas" <ilias.apalodimas@linaro.org>
-CC: <u-boot@lists.u-boot-project.org>, <upstream@lists.phytec.de>
-Subject: [PATCH 3/6] arm: dts: k3-am68-phyboard-izar: Add bootph property to
- wkup_pmx2
-Date: Mon, 30 Nov 2026 16:46:36 -0800
-Message-ID: <20261201004644.381033-4-d.haller@phytec.de>
+To: Manorit Chawdhry <m-chawdhry@ti.com>, Tom Rini <trini@konsulko.com>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>
+CC: <u-boot@lists.u-boot-project.org>, <upstream@lists.phytec.de>, "Dominik
+ Haller" <d.haller@phytec.de>
+Subject: [PATCH 4/6] arm: mach-k3: j721s2_init: Call board_detect for non TI
+ boards
+Date: Mon, 30 Nov 2026 16:46:37 -0800
+Message-ID: <20261201004644.381033-5-d.haller@phytec.de>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261201004644.381033-1-d.haller@phytec.de>
 References: <20261201004644.381033-1-d.haller@phytec.de>
@@ -146,29 +147,29 @@ X-ClientProxiedBy: Postix.phytec.de (172.25.0.11) To Postix.phytec.de
  (172.25.0.11)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AM1PEPF000C1AD7:EE_|AM9P195MB0869:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0dd382c4-8d69-4fd6-046d-08df4f44a29a
+X-MS-TrafficTypeDiagnostic: AM1PEPF000C1AD7:EE_|VI2P195MB3364:EE_
+X-MS-Office365-Filtering-Correlation-Id: 720921e1-8043-4a8b-377a-08df4f44a3cd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|82310400026|36860700016|23010399003|1800799024|11063799006|261009223027099003|18002099003|22082099003|10067099003|56012099006|261021121427099003|261102123227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: oDLzDIzBNedNZuZEolwmntS9Cb6GRv6/h1/P9xc4sRhzGgmVjpt7VcHyoaQThfl34WGqkpJ1k/25Cc5wsH1GwOW2YSGRp4EFYp2ncCNPLMyfpLGm8UZhb+Brj7qUe3kUNKFwYW4yooMfcjIHn1ITEmAHZ4QLtR8umOg9jBvrMqylOpDnx0ju6jgFe8xEuEOiGWP0XTbgAB8KJ8wj4u7TfavLVPu5S8y3T+nOUwnk7yh8H8hCwVWW78+UJWl2ZTIGqtyG9jbaPyC9Zx4BFwFkf7AbrMKwdhRX1uUw8XXfjjDPyFXd1dHJjhQ5EUcxW2e6tI8nJQDoGStbTR2sBP906+2jsbqZ4k9b/9OuJ+D7t9MLFyflu6LVmCW/DgfeMi/Ew6ol9cWNA4PkuC9VDDBJWc2Y6vGLs5ZSM5ZBgUTrv53s2qtpPfN7B8i1r4pcouhTsPY2qD19oSz0jVygPBKQNJDUMsmR3aYKXbrqfGp0a+x/b/iHHAWDv/YKSAytp4xTgoBt/Vy1zT6QWgI1QKE/Jbzn8g3x1GFQQgsplWPCU1vlONpj7Ua1JUAWGf+JcAgZsOcKwqp8zUn/nqykE4GzkUkVkrJkMNkyZe81Va1z/CNTaze9w8jNdCcOs0TH0ZbKPwekDWKzJytK15cRo4js2+rLw8zbbADEtgnOhsaXjftppfng6VtAByFeuXPBl6dN9Dhr5BMabttIAkrZK99/XA==
+ ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|11063799006|56012099006|261021121427099003|261026121527099003|261022075727099003|261022115727099003|261102123227099003|261009223027099003|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: 7NktHK30igvmL7aoostezZYOuV6RlnAw5sJ9oeIPUq1qFppF50JAnj6iHboBsgrxA59lyT4cRJa0g6Zthy0YQqV2fw20T5+idG8Uy6Iaq1jge3qqN7dApHVaLlMFzcaLPryY3IDJLzeumFSu8sAYPNIQAB2VJifgAwIFFU07qapO/sLErRK8R4Obi/62oZJlWpMtNLQXffurfgIi/6yJML2G/p5VySXldDcDv8ri4QxXQh0eebG57X2yl84H35aniAYfD5V8j47/wXU+l/81Fyzy068/gGFGDot3AG8ZbSVTBwGbwKGGaEIjH3JvXp6GJhRJnpriOimgaWL2xqS1bPa977GUTwuB95OMV6CKoNxCrGxktzv9g1w7z6fl9ajSYLHgSIK/UqcicVKbZt9cTzeQWRtNGDkDVGw2tXXtFmNRGcL92sgN5tlxhW2+RTcCYYcZMcPTzI3ge6lRfwqbDYDAYvWtLfXcnVViktcU2OrUmo4ufYXr0lPsFTPPX3jVnq1RXzoyySloWja59EqUKenehK73rJKo7b3sxst1oyEBtnvBJMdu9YxUD5AApXVoClx9bJW26EEYkNJGQY94l/L3cPurzCrpiMSOCrne6UPdsNXKA0YU2EJt1uAisEPj9Lnsu0lqOKITYNZ2q9N/+rvuXu0NtVb1wl2h+AAAjTxnZlp4ANm5HszX5C2AJw9+3Iy1Xa+TkNKVTYacMKGAHw==
 X-Forefront-Antispam-Report: CIP:91.26.50.189; CTRY:DE; LANG:en; SCL:1; SRV:;
  IPV:CAL; SFV:NSPM; H:Postix.phytec.de; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261021121427099003)(261102123227099003)(261026121527099003);
+ SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(11063799006)(56012099006)(261021121427099003)(261026121527099003)(261022075727099003)(261022115727099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: wC5P5JkilxGkbR3NHUhzSFFMc+3I2omDzm4ayfQeupyBTLGhVy1IQ5cOpAmjnHy2UcQe28pPTRyJAcY2PZFzysyPT0LFIeHfImLpSsrzHVYlVo4x+xc0A5TshkWOOytakg0YaUD4Lpq43G3/cB2V60dXjLmULJjOHaxrNqBiU0suF2X5OeAOsyrbGBZEE1M7aKXM8r0SVDi7pKBpXYXjkuUZ89BHd00QcsvXRSVlnbG7fil2bB7WjHheSpIewhUk81pNzV3lqi05vjDWpEc/2SZsW3lMjl8FIvgabXpXSnz49fW+2ms2jGUNCLPARfLYxYR1EW54m805E1BmmtWE57kUnbHs9nFnW6rveMLzR7ozO4kSosBwSCn1EzkdEqmGxvb1H/IT8x7QhY+1EcwjJKXZj4HQTqMhe9g9P0xDPdzPXAfyIRDdB0YunVPG+llw
+X-MS-Exchange-AntiSpam-MessageData-0: 3/wWEISzEHv7C+fynI4dPLIxGtC5H/sh6SlQIsQXryFbrvwGGkKRCF7UIWIklZ1WvctmoSg702WtDdW1KGsbgr3Gu0IyGpY69PPFbL7MyLDIzHUwJXKaWS+avg5lsXu4tJrAN/hQz3PSR7SDEhA8bdhA/Mf2fA3Ki5ahQJV8zLonavQQ7qPJ3LOe2Yaa4kMgKVa6I7g5oce3i8/QucMh13+FCZ/gBzJKpu8XpB9+aD88lwH3lu7m3cYz3MlW/e8EALk1DnE0EEqg3aghLaYIy+oBw/AgnsPGZKbetk+9/iSxBZoaA4+Zpu2/evrbsQopo1CGFR4l4hXw7f64BlANvStnipig7nwPsu7waXDRkrvwuJr+20erxZl731KEQ24wkGwj+ACFoBLbPs8wKh27GlmT6HML+BnLk0uJRPC6hsIkLqunNiLoYSVmcquX7eXJ
 X-OriginatorOrg: phytec.de
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:47:11.3841 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0dd382c4-8d69-4fd6-046d-08df4f44a29a
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 00:47:13.3943 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 720921e1-8043-4a8b-377a-08df4f44a3cd
 X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e609157c-80e2-446d-9be3-9c99c2399d29; Ip=[91.26.50.189];
  Helo=[Postix.phytec.de]
 X-MS-Exchange-CrossTenant-AuthSource: AM1PEPF000C1AD7.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P195MB0869
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI2P195MB3364
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -185,26 +186,27 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add bootph-all to wkup_pmx2 so the wkup_i2c0 pins can be configured for
-the eeprom readout.
+Call do_board_detect outside of do_dt_magic to run the board detection for
+boards without TI_I2C_BOARD_DETECT.
 
 Signed-off-by: Dominik Haller <d.haller@phytec.de>
 ---
- arch/arm/dts/k3-am68-phyboard-izar-u-boot.dtsi | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/mach-k3/j721s2/j721s2_init.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/arch/arm/dts/k3-am68-phyboard-izar-u-boot.dtsi b/arch/arm/dts/k3-am68-phyboard-izar-u-boot.dtsi
-index 503ed69d123f..37556533358e 100644
---- a/arch/arm/dts/k3-am68-phyboard-izar-u-boot.dtsi
-+++ b/arch/arm/dts/k3-am68-phyboard-izar-u-boot.dtsi
-@@ -9,6 +9,7 @@
- #include "k3-am68-phycore-som-binman.dtsi"
+diff --git a/arch/arm/mach-k3/j721s2/j721s2_init.c b/arch/arm/mach-k3/j721s2/j721s2_init.c
+index 780d853423f8..8e6e4c35f807 100644
+--- a/arch/arm/mach-k3/j721s2/j721s2_init.c
++++ b/arch/arm/mach-k3/j721s2/j721s2_init.c
+@@ -341,6 +341,8 @@ void board_init_f(ulong dummy)
+ 	k3_spl_init();
+ #if defined(CONFIG_SPL_OF_LIST) && defined(CONFIG_TI_I2C_BOARD_DETECT)
+ 	do_dt_magic();
++#else
++	do_board_detect();
+ #endif
+ 	k3_mem_init();
  
- &wkup_pmx2 {
-+	bootph-all;
- 	mcu_i2c0_pins_default: mcu-i2c0-default-pins {
- 		pinctrl-single,pins = <
- 			J721S2_WKUP_IOPAD(0x0a0, PIN_INPUT, 0) /* (G24) MCU_I2C0_SCL */
 -- 
 2.43.0
 
