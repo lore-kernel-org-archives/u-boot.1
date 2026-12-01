@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E55C606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A850A606A31A
 	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 14:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iHRdg7EW;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RsU1hNzv
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dFbmmGRv;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ONa78zvM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 052B8810DA;
+	by smtp3.osuosl.org (Postfix) with ESMTP id 841E4608F1;
 	Tue,  1 Dec 2026 14:26:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qnn70uYLd6RU; Tue,  1 Dec 2026 14:26:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E8642810D2
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135198;
-	b=h55TQiUfzjkIBfqTogRyFv1h8yIv+EVW65B2y83pq6Oclo/OigtePDKl5FqYJOQYfND8
-	 sjmhoD95mZLrU3IBkScmLOcbqJB6wrAE7qRe5NJ3+Py9RcekOhhUuaD6jJlJtRD0CGXaz
-	 bk49XJICmjxnQaRYAbeB1XQ4YazstQhMZlx4M/b6JeLCTf+olGQXpkOfWe5OnBeKWdRcc
-	 Rr3PBHt07suMh6M0vJebV7tzxU75ZW2ZY+eomeRxJMdAdvp2o7C7y8h9VN5Em+0fK0r58
-	 Ia1wskDw+DKXhXkptylakaBXyk0TbQdG8AudcrJlwbhB9nsLpLUgqQBngZZJABl/uYg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id psdjlLncrsSf; Tue,  1 Dec 2026 14:26:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4A825608FC
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135202;
+	b=kfWOoPA/RRUaBAGo+yhmBdV3AFXcw7HkK74eMJEqQMBzVB1LuXxCppt1UPlG6siuarBO
+	 /Ei0MkCCheNNOKJuYS38wIVSoafi32g7pibGTK/m8WiRb75yNt8GNyPpwbfafAb1GCN4E
+	 Hx3zczDj7F2wGCIazrONP/BOmZ0dn3QkK/UPyxbDBxl3UqfFmPe9Qc04Dp7vKV9SB96Gm
+	 QXnGpu7VGe1uerFAfNlM8/jlCd2FAu0JaYEIe0jKLknwFIexMuJAEWhVTl/PlsBuAkNTT
+	 NGv41uKy27wf7h/VigHjLynZLtNiwMeCjph6TW/bt+ZRFFAQPMR7Rc4rHAEG2QXFPYA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135198;
+	c=relaxed/relaxed; t=1796135202;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,115 +33,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=Bi+Qr2eyTTqQfZ7P9fOHRx00rnjTtcjyl27x+A/MbSo=;
-	b=lPNF16hANNl9s5skOyI66SB/HLfjeCOG66m/xuxuP3B2QO3F+qzyR06uDo/aW7BSYuiz
-	 vv5bMwli4FYLSAZRlFZcuTfRVoq8SuVEgDt3nLpOmXDZdjaumXMHt+XWCUh+21KAHQMiZ
-	 n9RVD/qlColvAGbNREIioWc53xt1uhlCu9Rn/NteGvH9Syw58u4c5PcDlbsiK1pg7ifKL
-	 DkYgluQ//L7VIzlh21J+5blLeWHuLnp3+JJYDU/7ynrET7JxjV8RZ/rM88dSuqKKpJzfX
-	 s8gnSm+HpRujddVhEBygfmxxBiBQDCLADaqCWiDxQy23Sco3Fc5XmVDvGg6xsT7fefg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RsU1hNzv;
+	bh=UrGVcsd6QXTCC6TOOJAZCU3WLbgdXDckIslbhMMoQII=;
+	b=hX8D4jwucFbGcqGsxC0Oz9HCQkX7ORoUVUZveIPrC1Vs6la066J5q3o12JABEm6AYWwr
+	 05ZRGk7rmZYtCWEHNGDxAa8qDZdaOgXR/APNryQhEkm5sYVtEt+CJ8UPYnSSxchRiaXxd
+	 SfGQcKFTWPAsKLjCVScCBO0+3H5IfdAQUqX+ijK5rLKZ5YwP0/Rs/zr/lDPWr6tye7yZT
+	 sKy7ZfZvAKE1FZtITLxM1eWj8Vo9NErcnNAuK5F9JoEaUX6IMpJxVLnlq5U6rn9Gv3WMs
+	 LGHXYVYuFcuEWNGfmShKyyiJz1eo0oPm0+pw/j/EzVUrJd6DzO9F1E+/o8WBKgVyBmA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796135198;
-	bh=Bi+Qr2eyTTqQfZ7P9fOHRx00rnjTtcjyl27x+A/MbSo=;
+	d=lists.u-boot-project.org; s=default; t=1796135202;
+	bh=UrGVcsd6QXTCC6TOOJAZCU3WLbgdXDckIslbhMMoQII=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=iHRdg7EWQQH165rDkl9n3lUACJ37cCRvmM6xwyygmr5HIDBcC9hs7F57kAVF65/7d
-	 NroCDEj7DjbrzIA8K3hafvWRQq0YSgo627qRukQDNRlt2gJgsYXN5SUYVOKKHRzmZ7
-	 vpG+EhKhQoMAZV1UyzN3/2K+2Ryh+LvcH/wk6lwplsj+eOcc1OGJPdX434RsEAClU1
-	 ovoSuvp0sEXEN1kD2HmbNwfRNrLr4AgoY2n7IajSVPO4CV4l29e+EjN/3E3o80lUEY
-	 X3INSPEANw1SiEDQwXQqzS3PK85btWs4bi+8hWasz3ki0jWQvGWd/2Bz0mOTcTocLh
-	 U6cViOPm3Wbqg==
+	b=dFbmmGRvCMvAYXMXrB2orY6H5VhcP0EBeIOh4kKOGvblC0x2PT9IEG5gjn4hfuTWm
+	 taAajl1EXJM4VaIYbZDA5vCra/EtndcIkALVsdq+BSQZT9jXfZ4/bQWD/HiEnGG31R
+	 +SQFHQLEa/R4CL997Bg847bcpi45kYbCblsMTFW4hD0cxRaiXbd8oNwNuuRHGGVj8y
+	 WbEjFxtqfcrhOJFIDQhQ+uImZyWFrEWhZMjSRpViviGa8isI0C0NnBMbtqoQNvtsIx
+	 OdH8A0dkQXhQ6ew8qgNDXixqt2vaxYh2Y6RNl9TXlMQYKFuPcArm426KoqGZX8pFKa
+	 o1ExIu3ooNVMg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E8642810D2;
-	Tue,  1 Dec 2026 14:26:37 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 80580325
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4A825608FC;
+	Tue,  1 Dec 2026 14:26:42 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A570349E
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 71D43810D2
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:37 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8B2D1406D9
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9twqYYn7GrHc for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 14:26:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1BA40810A3
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::a31"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3foPDmSSuHeu for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 14:26:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 75B11406D2
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::a34"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::a31; helo=mail-vk1-xa31.google.com;
+ client-ip=2607:f8b0:4864:20::a34; helo=mail-vk1-xa34.google.com;
  envelope-from=hfranco@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=RsU1hNzv
-Received: from mail-vk1-xa31.google.com (mail-vk1-xa31.google.com
- [IPv6:2607:f8b0:4864:20::a31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 1BA40810A3
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:34 +0000 (UTC)
-Received: by mail-vk1-xa31.google.com with SMTP id
- 71dfb90a1353d-5eafaeb8684so3619932e0c.3
- for <u-boot@lists.u-boot-project.org>; Tue, 01 Dec 2026 06:26:34 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=ONa78zvM
+Received: from mail-vk1-xa34.google.com (mail-vk1-xa34.google.com
+ [IPv6:2607:f8b0:4864:20::a34])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 75B11406D2
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:38 +0000 (UTC)
+Received: by mail-vk1-xa34.google.com with SMTP id
+ 71dfb90a1353d-5ead9f60e26so10390448e0c.1
+ for <u-boot@lists.u-boot-project.org>; Tue, 01 Dec 2026 06:26:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796135194; x=1796739994;
+ d=baylibre.com; s=google; t=1796135198; x=1796739998;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Bi+Qr2eyTTqQfZ7P9fOHRx00rnjTtcjyl27x+A/MbSo=;
- b=RsU1hNzv0aN8xWRbSRqNTzNDHThZLYe3EmcwtySkH8JBOOPBM3TQRSrcURs7fhnjRg
- wmNkEsCOCQFcCuDNI1FnaFf1AD430Wgl/m89hFnWXOE2urIEmX0rETa3I6EGiNQ+keJZ
- OG3ymPiEHLjCsx3W20e6QMQNhw8InyWhSC3YMMNgaTy+9iFslHuqlGaV/RZmp169nDwk
- gTWDHvATg/8X99nNYM8RRDgiHbB6dlM2qKHAoADLAsrp7+eBRBTIY5MlSi6eg45zJD8U
- KWHKWHZF30f7OQO/lGD3vB2te/oG6jTqTO9HiibhEaLe90A107ox3MuZUCK2ksHkBN4m
- FMaQ==
+ bh=UrGVcsd6QXTCC6TOOJAZCU3WLbgdXDckIslbhMMoQII=;
+ b=ONa78zvMjK6Ajcon6bpeu1nS6QDhn0pF4LbE8fig/LtLfT87nSwTHZnwc/JcfVqUwR
+ lToxjUazNGteS0EZysjRF7pej2nf93oBqQGf7/tb1ZpLKYR3LrcwJDR/4x3pFMBZHWNR
+ Ql5yTjALzsVNeskEisan1JtadhkOTYXISptYyY9dP3TUdEIjc0dkCIP6BQfOfY+cAH5h
+ tEetIGNJKk67jIX8lfPS8mmSpovqB5Il9wTt0ANTWp0Qd5cWRZBeqFheE6scnKQKgqfO
+ KwPLJKCKpQEqMhiKB9y99TzF1+eRL5DgED06JPxetoU077ezq/+eJTGv8LyTcVdR0xkE
+ il3w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796135194; x=1796739994;
+ d=1e100.net; s=20260707; t=1796135198; x=1796739998;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Bi+Qr2eyTTqQfZ7P9fOHRx00rnjTtcjyl27x+A/MbSo=;
- b=gCnM+MDnj+NSHMZPtsw/W8Ry0UCBl3sSnwm7fFI01VV1iQcmafwsSIIKmZtJP7mHVm
- q1c+gMe3J9xg+RY2vk9O9wh4LmzPD/S3wBP0g8afnknn4OtLZcUJxoVYmYNG9qb3ZWnS
- kHn3N0A48jsBBRt/8/K0ti/lowokMYyvMkdyD06DjahtmwV+eeqJFTA+HD9spplNu3Id
- QH6kEEJljNPRLpQMkBc+1d6BgXXqbalb5FQ3g0BKDqRkfPQPaYpzLtd8f3Of1mYe+/Nc
- XRB40NsCxAEQwYPp/Q3wcUzgDL83R9GyLrs22vRWJOBtqEJ5cFbk6XQrusmyLrF06WzA
- rtuQ==
-X-Gm-Message-State: APuU4Z+ZrpvNMXjXNsKBPd+xloX7Nhdy2MINrWR1KHkeIp41s5XjLIUi
- C0t0Kamzlog9hB3iyZrPYF7DvnhePXdBS1vqzDcpv2AfTpmoqG7iUK2NzKU37ZNkuYs=
-X-Gm-Gg: AZFdTZdoTsOwo2tOoL9ylxCyUfjFD1zjW6ln2mJLs+2mLX7V3aK/XBT7aR3hukf6Uii
- SgVBbyv7i6/Vh/Fs97thUB8SGZrs8VGxhWWpdCKpxl/Jmg2lc8VdXlkb+QplX1PbCv7PkMu6AwG
- PgDxa3hFU0eKbP+Qgb3z7IjwBGthcKNekkmWQbfVx5/F4cJVnYG4xhDiqhmR8SCJdfoDMte8PbQ
- P2MXL5KQxiuYxhdDm2b2MDFIVItDpRcHDtNWUnXrBhDfI9yVCaUSFibZqh2diilFIeKJIRI9Rrb
- rbtv2T6qcyKRVuIeux6sgUohYdR7lzeUol//ZfHoJxhQ5X2xVVI2z4L8TFNiZQiIYy7QScbdBZ+
- 4XlrfUoocCl+pjGf+ytLr5FJr0FUm6jHL0xN6ye16YyYgOH0Ap7Gp6qwA9gguK9xu2SraQR6P+5
- 351wW/8lU+klkWL8YQFlfkgs3BMOM46P5zOG2CO9MNc/4pklRof5R8NjcWGaiBz02WlJ5UK/foh
- 60HpdxYZzlzgLaNzy1pFkaT+y5+qU6O7+mQG1uUo0GRr5TNvcHvjcOVjuYNP/oK4B9lu3Ed2QA6
- GSN0klitRGW3ItW14eeH4SFJJh0OsjMIx/ubBhIGSW3nwlQYfsBF2YTLTaYflhiPhs5oi2Ps3hE
- iDf2By28bPls=
-X-Received: by 2002:a05:6122:208e:b0:5da:a74:d6a4 with SMTP id
- 71dfb90a1353d-5ee8af2581fmr24462231e0c.15.1796135193620; 
- Tue, 01 Dec 2026 06:26:33 -0800 (PST)
+ bh=UrGVcsd6QXTCC6TOOJAZCU3WLbgdXDckIslbhMMoQII=;
+ b=sf5IeGOfNGm1ucChSAkPnnaa/GCk/4q4pLaeqYeDFBN/nFbOmYsfvFy3eVWKyszprY
+ 4kVPQ4mZpxJy4Hq9fY6qoJ339MYFXvi4qUlU3EElZEiH2EqYTaALlvsyRtabOwec1Wg8
+ Q3KhH0/KAeC07na0dGNZWsOo3dc3ClxoAsYWXavXRqaRCLWe3VaUtYTgIzTrf4kSFG5S
+ 8p/q25TRgPFctQyJUqEAZVG57GIrfEshN750qMrcJSAszI15Y/7An2dqelwwlvrU1bjl
+ gB94/dtV7TxJE13brD4Qv4eLUpVEIKnG+g3P60knWR/rcrTV5Xq6wif0lrDeua0BLPsb
+ LC8w==
+X-Gm-Message-State: APuU4Z+k3PIyGxw4XLTc2NgZAzbF2p9vMMXBmaZW18g9475QzpqO0uet
+ 1huQFTeEPmmQQ93PnzO1BZUSBeFpI54VnfahC37brGyDCgAK7YUBPnEX66ocy2tHjNA=
+X-Gm-Gg: AZFdTZdwUALnVRSy1h0F4Gy6TIHoVORX8lMzjcYBMwN5zQJ42jypcNYRpPoJ+kqSkMp
+ zuL6l1t5QkkvXjeZxzzKOl/be+kYADe771ZteY6xJw+9NzW+POp7IVJUsSQMcGV8DR2Setdy8I/
+ 2ypKzDuC23wtvYPnKzR/2CqthFhUbj8QyRh6hpu86yVOCvSbXWCSlPdkfcXnaIwuQDup6xgr5dp
+ oJY4eP6WsGjpsRwu1Rt11oefv76QGvOd6V3t7JFxj/ToqGokQtTeCGvlQn4NGXQmeHpb7MrRDHx
+ nWR9rvU7z0uUxcXI7154Tqls2V7I71z62MLCUWkMGeObcIidnlEIFYVXT3Joir/HVYiXhvdiM7z
+ okhvahbNQ2RedxfotMldY3QbJDWv4hRLF1gjxMJHauLUL6yNjYXzpoLL4XHWgTGIUwP1iONXTdW
+ ZurOc/NerCYZqK7G7mOgrRat+qBlI24fGMnb1Fq1X38Osa/roYEb3/oMFZ3+nVzLyarcqkUT6pi
+ iGMwrNvSpzpN5qQBYw3guUoSPvYhCKHgVsGAl72qjU2c8Nttytd+UQY+VSos9BdkJh5UEj4AhQ9
+ fEMWTjY/ENWA1i0aG687PJyKxPQlth9eBUW9qhS+jjZs5FP/QFJvjXyX9yMlTgo2J/5DTTS9rH2
+ uaBotEGwZ23q5IzNZyEmXhfpRhBad75o=
+X-Received: by 2002:a05:6122:e183:b0:5e9:5e79:aa5 with SMTP id
+ 71dfb90a1353d-5ee8af241dbmr17310144e0c.7.1796135197682; 
+ Tue, 01 Dec 2026 06:26:37 -0800 (PST)
 Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:2981:b589:f3d:704d])
  by smtp.gmail.com with ESMTPSA id
- 71dfb90a1353d-5ee91a4e0cfsm36130359e0c.13.2026.12.01.06.26.29
+ 71dfb90a1353d-5ee91a4e0cfsm36130359e0c.13.2026.12.01.06.26.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 06:26:33 -0800 (PST)
+ Tue, 01 Dec 2026 06:26:37 -0800 (PST)
 From: Hiago De Franco <hfranco@baylibre.com>
-Date: Tue, 01 Dec 2026 11:25:45 -0300
-Subject: [PATCH v2 5/9] board: sophgo: milkv_duo: add SPL support
+Date: Tue, 01 Dec 2026 11:25:46 -0300
+Subject: [PATCH v2 6/9] clk: sophgo: cv1800b: initialize PLLs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-milkv-duo-spl-v2-5-23f9131f7b73@baylibre.com>
+Message-Id: <20261201-milkv-duo-spl-v2-6-23f9131f7b73@baylibre.com>
 References: <20261201-milkv-duo-spl-v2-0-23f9131f7b73@baylibre.com>
 In-Reply-To: <20261201-milkv-duo-spl-v2-0-23f9131f7b73@baylibre.com>
 To: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>
@@ -162,376 +160,220 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wire up SPL for the Milk-V Duo so it no longer depends on the vendor
-FSBL.
+DDR training runs from the XTAL, so the PLLs can be programmed after the
+SPL has brought up DRAM. Move the PLL and derived divider setup out of the
+SPL and into the CV1800B clock driver, reusing its register definitions,
+and run it from the board init in U-Boot proper.
 
-The SPL uses the BootROM ROMAPI to load the FIT image with OpenSBI,
-U-Boot and the device tree, from offset 0x40000 of fip.bin.
+The sequence bypasses all clocks to the XTAL, reprograms the APLL,
+DISPPLL, CAM0PLL, CAM1PLL, MIPIMPLL, MPLL and TPLL synthesizers and
+their derived dividers, polls the PLL lock status bits, then switches
+every clock from the XTAL bypass to its PLL source. It is ported from the
+Sophgo FSBL (plat/cv180x/platform.c), https://github.com/sophgo/fsbl.
 
-The BootROM loads the SPL into the 100 KiB VC SRAM at 0x3bc00000 and
-jumps past the 32-byte BL2 header, so SPL_TEXT_BASE is 0x3bc00020.
-SPL_MAX_SIZE (0x13fe0) is exactly SPL_BSS_START_ADDR (0x3bc14000) minus
-SPL_TEXT_BASE, so the SPL image cannot grow into its own BSS.
-SPL_BSS_MAX_SIZE (0x1000) caps that 4 KiB BSS, ending at 0x3bc15000, and
-SPL_STACK (0x3bc19000) is the end of the SRAM, leaving 16 KiB below it
-for the stack, the pre-relocation malloc_f pool (SPL_SYS_MALLOC_F_LEN, 8
-KiB) and the global data, as the generic SPL board_init_f flow expects.
-
-In DRAM, SPL_OPENSBI_LOAD_ADDR (0x80000000) is the base of RAM: the
-fixed link address OpenSBI's "generic" platform uses for fw_dynamic, and
-the load address given to it in the FIT. SPL_CUSTOM_SYS_MALLOC_ADDR
-(0x81000000) moves the SPL heap into DRAM once it is up, 16 MiB in,
-clear of SYS_LOAD_ADDR (0x80080000), U-Boot's default load address, and
-of TEXT_BASE (0x80200000).
-
-SPL_SMP is disabled, as only one hart is brought up. The UART clock is
-provided through CFG_SYS_NS16550_CLK, since the 8250 devicetree binding
-does not allow clocks and clock-frequency to coexist, and the default
-OpenSBI scratch options are kept so that the boot banner stays disabled.
-
+Suggested-by: Yao Zi <me@ziyao.cc>
 Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
 ---
- arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi  | 85 +++++++++++++++++++++++++++
- arch/riscv/include/asm/arch-cv1800b/rom_api.h | 36 ++++++++++++
- board/sophgo/milkv_duo/Kconfig                |  5 ++
- board/sophgo/milkv_duo/MAINTAINERS            |  2 +
- board/sophgo/milkv_duo/Makefile               |  1 +
- board/sophgo/milkv_duo/spl.c                  | 75 +++++++++++++++++++++++
- configs/milkv_duo_defconfig                   | 17 ++++++
- include/configs/milkv_duo.h                   |  2 +
- 8 files changed, 223 insertions(+)
+ board/sophgo/milkv_duo/board.c   |   9 +++
+ drivers/clk/sophgo/clk-cv1800b.c | 127 +++++++++++++++++++++++++++++++++++++++
+ include/clk/sophgo-cv1800b.h     |  11 ++++
+ 3 files changed, 147 insertions(+)
 
-diff --git a/arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi b/arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi
-index 3a1d01e894079129a811f59a02d9c12aac72b861..a9d45a476f8f5344cdc70f6afe6c3fb010a9a11e 100644
---- a/arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi
-+++ b/arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi
-@@ -5,6 +5,73 @@
-  * Copyright (C) 2026 Zhuxu Ran <zhuxu_ran@zohomail.com>
+diff --git a/board/sophgo/milkv_duo/board.c b/board/sophgo/milkv_duo/board.c
+index 3423f54012e1a6ee8058099c82c1a616695a4f19..f8a6e66bdb83f815b562a2cba27918b0399fcf75 100644
+--- a/board/sophgo/milkv_duo/board.c
++++ b/board/sophgo/milkv_duo/board.c
+@@ -3,10 +3,19 @@
+  * Copyright (c) 2024, Kongyang Liu <seashell11234455@gmail.com>
   */
  
-+#include <config.h>
++#include <clk/sophgo-cv1800b.h>
 +
-+/ {
-+	binman {
-+		filename = "fip.bin";
-+
-+		sophgo-cv18xx-fip {
-+			u-boot-spl {
-+			};
-+		};
-+
-+		fit {
-+			/* Keep in sync with CV18XX_ITB_OFFSET in spl.c */
-+			offset = <0x40000>;
-+			description = "OpenSBI and S-mode U-Boot";
-+			#address-cells = <2>;
-+			fit,fdt-list = "of-list";
-+
-+			images {
-+				opensbi {
-+					description = "OpenSBI fw_dynamic Firmware";
-+					type = "firmware";
-+					os = "opensbi";
-+					arch = "riscv";
-+					load = /bits/ 64 <CONFIG_SPL_OPENSBI_LOAD_ADDR>;
-+					entry = /bits/ 64 <CONFIG_SPL_OPENSBI_LOAD_ADDR>;
-+
-+					opensbi {
-+						filename = "fw_dynamic.bin";
-+						missing-msg = "opensbi";
-+					};
-+				};
-+
-+				uboot {
-+					description = "U-Boot";
-+					type = "standalone";
-+					os = "U-Boot";
-+					arch = "riscv";
-+					compression = "none";
-+					load = /bits/ 64 <CONFIG_TEXT_BASE>;
-+
-+					u-boot-nodtb {
-+					};
-+				};
-+
-+				@fdt-SEQ {
-+					fit,operation = "gen-fdt-nodes";
-+					description = "NAME";
-+					type = "flat_dt";
-+					compression = "none";
-+				};
-+			};
-+
-+			configurations {
-+				default = "@conf-DEFAULT-SEQ";
-+
-+				@conf-SEQ {
-+					description = "NAME";
-+					fdt = "fdt-SEQ";
-+					firmware = "opensbi";
-+					loadables = "uboot";
-+				};
-+			};
-+		};
-+	};
-+};
-+
- /*
-  * The Ethernet signals are routed to the RJ45 connector on the optional
-  * IO Board. Keep Ethernet available in U-Boot when the IO Board is attached.
-@@ -14,6 +81,12 @@
- };
+ #include "../common/ethernet.h"
  
- &{/soc} {
-+	memory-controller@8000000 {
-+		compatible = "sophgo,cv1800b-ddr";
-+		reg = <0x08000000 0x12000>;
-+		bootph-pre-ram;
-+	};
+ int board_init(void)
+ {
++	if (IS_ENABLED(CONFIG_TARGET_MILKV_DUO)) {
++		int ret = cv1800b_clk_init();
 +
- 	spif: spi@10000000 {
- 		compatible = "sophgo,cv1800b-spif";
- 		reg = <0x10000000 0x10000000>;
-@@ -33,3 +106,15 @@
- 		};
- 	};
- };
++		if (ret)
++			printf("Failed to initialize the PLLs: %d\n", ret);
++	}
 +
-+&cpus {
-+	bootph-pre-ram;
+ 	if (IS_ENABLED(CONFIG_NET_LEGACY))
+ 		cv1800b_ephy_init();
+ 
+diff --git a/drivers/clk/sophgo/clk-cv1800b.c b/drivers/clk/sophgo/clk-cv1800b.c
+index 2270a076ce2db93b0560289a06f2e04c5774610c..956e345deee59918c7aadb749980f2c57fcc4b19 100644
+--- a/drivers/clk/sophgo/clk-cv1800b.c
++++ b/drivers/clk/sophgo/clk-cv1800b.c
+@@ -4,14 +4,141 @@
+  */
+ 
+ #include <clk-uclass.h>
++#include <clk/sophgo-cv1800b.h>
+ #include <dm.h>
++#include <log.h>
+ #include <linux/clk-provider.h>
++#include <linux/iopoll.h>
+ 
+ #include "clk-common.h"
+ #include "clk-cv1800b.h"
+ #include "clk-ip.h"
+ #include "clk-pll.h"
+ 
++/*
++ * Divider register: [20:16] divider factor, [9:8] clock source, [3] take the
++ * divider factor from the register, [0] de-assert the divider reset.
++ */
++#define CLK_DIV(div, src)		(((div) << 16) | ((src) << 8) | BIT(3) | BIT(0))
++
++#define PLL_G2_CTRL_PD			0x00011111
++/* The lock status is reported in the upper half of the status register */
++#define PLL_G2_LOCK_MASK		GENMASK(20, 16)
++#define PLL_G6_LOCK_MASK		GENMASK(18, 16)
++#define PLL_LOCK_TIMEOUT_US		100000
++
++/* APLL, DISPPLL, CAM0PLL and CAM1PLL synthesizers and dividers */
++static const u32 cv1800b_pll_syn_set[] = {
++	614440960,	/* 98.304 MHz */
++	610080582,	/* 99 MHz */
++	610080582,	/* 99 MHz */
++	615164587,	/* 98.18181818 MHz */
 +};
 +
-+&cpu0 {
-+	bootph-pre-ram;
++static const u32 cv1800b_pll_csr[] = {
++	0x00128201,	/* * 9 / 2 = 442.368 MHz */
++	0x00188101,	/* * 12 / 1 = 1188 MHz */
++	0x00308201,	/* * 24 / 2 = 1188 MHz */
++	0x00168101,	/* * 11 / 1 = 1080 MHz */
 +};
 +
-+&uart0 {
-+	bootph-pre-ram;
++struct cv1800b_clk_div_init {
++	u16 off;
++	u32 val;
 +};
-diff --git a/arch/riscv/include/asm/arch-cv1800b/rom_api.h b/arch/riscv/include/asm/arch-cv1800b/rom_api.h
++
++static const struct cv1800b_clk_div_init cv1800b_clk_divs[] = {
++	{ REG_DIV_CLK_C906_0_0, CLK_DIV(1, 3) },	/* clk_c906_0 = MPLL(850) / 1 */
++	{ REG_DIV_CLK_C906_1_0, CLK_DIV(2, 2) },	/* clk_c906_1 = DISPPLL(1188) / 2 */
++	{ REG_DIV_CLK_TPU, CLK_DIV(3, 3) },		/* clk_tpu = FPLL(1500) / 3 */
++	{ REG_DIV_CLK_CPU_AXI0, CLK_DIV(3, 0) },	/* clk_cpu_axi0 = FPLL(1500) / 3 */
++	{ REG_DIV_CLK_EMMC, CLK_DIV(4, 0) },		/* clk_emmc = FPLL(1500) / 4 */
++	{ REG_DIV_CLK_SPI_NAND, CLK_DIV(8, 0) },	/* clk_spi_nand = FPLL(1500) / 8 */
++	{ REG_DIV_CLK_SDMA_AUD0, CLK_DIV(18, 0) },	/* clk_sdma_aud0 = APLL(442.368) / 18 */
++	{ REG_DIV_CLK_PWM_SRC_0, CLK_DIV(15, 0) },	/* clk_pwm_src = FPLL(1500) / 15 */
++	{ REG_DIV_CLK_CAM0_200, CLK_DIV(1, 0) },	/* clk_cam0_200 = XTAL(25) / 1 */
++	{ REG_DIV_CLK_AXI_VIP, CLK_DIV(3, 0) },		/* clk_axi_vip = MIPIPLL(900) / 3 */
++	{ REG_DIV_CLK_SRC_VIP_SYS_2, CLK_DIV(2, 2) },	/* clk_src_vip_sys_2 = DISPPLL(1188) / 2 */
++	{ REG_DIV_CLK_SRC_VIP_SYS_4, CLK_DIV(3, 2) },	/* clk_src_vip_sys_4 = DISPPLL(1188) / 3 */
++	{ REG_DIV_CLK_AXI_VIDEO_CODEC, CLK_DIV(3, 1) },	/* clk_axi_video_codec = MIPIPLL(900) / 3 */
++	{ REG_DIV_CLK_VC_SRC0, CLK_DIV(4, 3) },		/* clk_vc_src0 = FPLL(1500) / 4 */
++	{ REG_DIV_CLK_SRC_VIP_SYS_0, CLK_DIV(6, 2) },	/* clk_src_vip_sys_0 = DISPPLL(1188) / 6 */
++	{ REG_DIV_CLK_SRC_VIP_SYS_1, CLK_DIV(6, 2) },	/* clk_src_vip_sys_1 = DISPPLL(1188) / 6 */
++	{ REG_DIV_CLK_AXI4, CLK_DIV(5, 0) },		/* clk_axi4 = FPLL(1500) / 5 */
++	{ REG_DIV_CLK_RTCSYS_SRC_0, CLK_DIV(5, 0) },	/* clk_src_rtc_sys_0 = FPLL(1500) / 5 */
++};
++
++/*
++ * Program the PLLs and their derived dividers to the rates used by the
++ * Sophgo FSBL, and switch the C906 off the XTAL bypass.
++ */
++int cv1800b_clk_init(void)
++{
++	struct udevice *dev;
++	void __iomem *base;
++	u32 val;
++	int i, ret;
++
++	ret = uclass_get_device_by_driver(UCLASS_CLK, DM_DRIVER_GET(sophgo_clk),
++					  &dev);
++	if (ret)
++		return ret;
++
++	base = dev_read_addr_ptr(dev);
++	if (!base)
++		return -EINVAL;
++
++	/* Run everything from the XTAL while the PLLs are reprogrammed */
++	writel(0xffffffff, base + REG_CLK_BYP_0);
++	writel(0x0000003f, base + REG_CLK_BYP_1);
++
++	/* MIPIMPLL = 900 MHz */
++	writel(0x05488101, base + REG_MIPIMPLL_CSR);
++
++	writel(0x3f, base + REG_PLL_G2_SSC_SYN_CTRL);
++	for (i = 0; i < ARRAY_SIZE(cv1800b_pll_csr); i++) {
++		writel(cv1800b_pll_syn_set[i],
++		       base + REG_A0PLL_SSC_SYN_SET + 0x10 * i);
++		clrsetbits_le32(base + REG_A0PLL_SSC_SYN_CTRL + 0x10 * i,
++				BIT(4), BIT(0));
++		writel(cv1800b_pll_csr[i], base + REG_A0PLL_CSR + 4 * i);
++	}
++
++	/* Power up the PLLs */
++	clrbits_le32(base + REG_PLL_G2_CTRL, PLL_G2_CTRL_PD);
++
++	/* MPLL = TPLL = 850 MHz */
++	writel(0x00448101, base + REG_MPLL_CSR);
++	writel(0x00448101, base + REG_TPLL_CSR);
++
++	for (i = 0; i < ARRAY_SIZE(cv1800b_clk_divs); i++)
++		writel(cv1800b_clk_divs[i].val,
++		       base + cv1800b_clk_divs[i].off);
++
++	clrbits_le32(base + REG_MIPIMPLL_CLK_CSR, BIT(2));
++	clrbits_le32(base + REG_CAM0PLL_CLK_CSR, BIT(2) | BIT(1));
++
++	/* Wait for the PLLs to lock */
++	if (readl_poll_timeout(base + REG_PLL_G2_STATUS, val,
++			       (val & PLL_G2_LOCK_MASK) == PLL_G2_LOCK_MASK,
++			       PLL_LOCK_TIMEOUT_US))
++		log_warning("cv1800b: PLL group 2 failed to lock\n");
++	if (readl_poll_timeout(base + REG_PLL_G6_STATUS, val,
++			       (val & PLL_G6_LOCK_MASK) == PLL_G6_LOCK_MASK,
++			       PLL_LOCK_TIMEOUT_US))
++		log_warning("cv1800b: PLL group 6 failed to lock\n");
++
++	/*
++	 * C906 clocks from the *_0 dividers, then switch every clock from the
++	 * XTAL to its PLL source.
++	 */
++	writel(BIT(24) | BIT(23), base + REG_CLK_SEL_0);
++	writel(0, base + REG_CLK_BYP_0);
++	writel(0, base + REG_CLK_BYP_1);
++
++	return 0;
++}
++
+ static const char *const clk_cam_parents[] = {
+ 	"clk_cam0pll",
+ 	"clk_cam0pll_d2",
+diff --git a/include/clk/sophgo-cv1800b.h b/include/clk/sophgo-cv1800b.h
 new file mode 100644
-index 0000000000000000000000000000000000000000..fe4c55321dee2b9c1028700d0d75b7e9797dcc14
+index 0000000000000000000000000000000000000000..1d63a3a0e57d6f7931a13a98b4191f07e8ea2813
 --- /dev/null
-+++ b/arch/riscv/include/asm/arch-cv1800b/rom_api.h
-@@ -0,0 +1,36 @@
++++ b/include/clk/sophgo-cv1800b.h
+@@ -0,0 +1,11 @@
 +/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
 + * Copyright (c) 2026, Hiago De Franco <hfranco@baylibre.com>
 + */
 +
-+#ifndef __ASM_ARCH_CV1800B_ROM_API_H
-+#define __ASM_ARCH_CV1800B_ROM_API_H
++#ifndef __CLK_SOPHGO_CV1800B_H
++#define __CLK_SOPHGO_CV1800B_H
 +
-+#include <linux/types.h>
++int cv1800b_clk_init(void);
 +
-+#define CV1800B_ROM_API_BASE		0x04400000
-+#define CV1800B_ROM_API_LOAD_IMAGE	(CV1800B_ROM_API_BASE + 0x60)
-+#define CV1800B_ROM_API_GET_RETRIES	(CV1800B_ROM_API_BASE + 0xc0)
-+
-+/*
-+ * Read @size bytes at @offset of the boot image from the boot device the
-+ * BootROM booted from. Returns a negative value on failure.
-+ */
-+static inline int rom_api_load_image(void *buf, u32 offset, size_t size,
-+				     int retry)
-+{
-+	int (*load_image)(void *buf, u32 offset, size_t size, int retry) =
-+		(void *)CV1800B_ROM_API_LOAD_IMAGE;
-+
-+	return load_image(buf, offset, size, retry);
-+}
-+
-+/* Number of retries the BootROM allows for the current boot device */
-+static inline int rom_api_get_number_of_retries(void)
-+{
-+	int (*get_retries)(void) = (void *)CV1800B_ROM_API_GET_RETRIES;
-+
-+	return get_retries();
-+}
-+
-+#endif /* __ASM_ARCH_CV1800B_ROM_API_H */
-diff --git a/board/sophgo/milkv_duo/Kconfig b/board/sophgo/milkv_duo/Kconfig
-index 040a7487f1bdc13be3d12440acd57b00924b70d1..b2727355589d7f67e3cd85219e619526f5ea427e 100644
---- a/board/sophgo/milkv_duo/Kconfig
-+++ b/board/sophgo/milkv_duo/Kconfig
-@@ -24,5 +24,10 @@ config ENV_SECT_SIZE
- config BOARD_SPECIFIC_OPTIONS
- 	def_bool y
- 	select SOPHGO_CV1800B
-+	select BINMAN if SPL
-+	select RAM if SPL
-+	select SPL_LOAD_BLOCK if SPL
-+	select SPL_RAM if SPL
-+	select SPL_SOPHGO_CV180X_DDR if SPL
- 
- endif
-diff --git a/board/sophgo/milkv_duo/MAINTAINERS b/board/sophgo/milkv_duo/MAINTAINERS
-index 05c6f70ff82d50e1f5ccbfe203828fa5b5feeec8..a384a0e618611b26e1bb41768cad113801ed14d8 100644
---- a/board/sophgo/milkv_duo/MAINTAINERS
-+++ b/board/sophgo/milkv_duo/MAINTAINERS
-@@ -1,7 +1,9 @@
- Milk-V Duo
- M:	Kongyang Liu <seashell11234455@gmail.com>
- S:	Maintained
-+F:	arch/riscv/cpu/cv1800b/spl.c
- F:	arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi
-+F:	arch/riscv/include/asm/arch-cv1800b/rom_api.h
- F:	board/sophgo/common/
- F:	board/sophgo/milkv_duo/
- F:	configs/milkv_duo_defconfig
-diff --git a/board/sophgo/milkv_duo/Makefile b/board/sophgo/milkv_duo/Makefile
-index aa321d15687c734ec507b0e7f396e87ca75cf26e..6671631a7ba39180ebd7409079be48b0f8b34a52 100644
---- a/board/sophgo/milkv_duo/Makefile
-+++ b/board/sophgo/milkv_duo/Makefile
-@@ -4,3 +4,4 @@
- 
- obj-y += board.o
- obj-$(CONFIG_NET_LEGACY) += ../common/ethernet.o
-+obj-$(CONFIG_XPL_BUILD) += spl.o
-diff --git a/board/sophgo/milkv_duo/spl.c b/board/sophgo/milkv_duo/spl.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..2423c5d41d692ebc0bc47ed279d9383ba024c0f6
---- /dev/null
-+++ b/board/sophgo/milkv_duo/spl.c
-@@ -0,0 +1,75 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (c) 2026, Hiago De Franco <hfranco@baylibre.com>
-+ */
-+
-+#include <asm/arch/rom_api.h>
-+#include <asm/system.h>
-+#include <dm.h>
-+#include <hang.h>
-+#include <spl.h>
-+#include <spl_load.h>
-+#include <vsprintf.h>
-+
-+/*
-+ * Offset of the FIT image in fip.bin, keep in sync with the fit node in
-+ * cv1800b-milkv-duo-u-boot.dtsi
-+ */
-+#define CV18XX_ITB_OFFSET		0x40000
-+
-+u32 spl_boot_device(void)
-+{
-+	return BOOT_DEVICE_BOARD;
-+}
-+
-+static ulong cv18xx_rom_read(struct spl_load_info *load, ulong off,
-+			     ulong count, void *buf)
-+{
-+	int retries = rom_api_get_number_of_retries();
-+	int i;
-+
-+	/* The BootROM reports no retries for some boot devices */
-+	if (retries < 1)
-+		retries = 1;
-+
-+	for (i = 0; i < retries; i++)
-+		if (rom_api_load_image(buf, CV18XX_ITB_OFFSET + off, count, i) >= 0)
-+			return count;
-+
-+	return 0;
-+}
-+
-+static int cv18xx_spl_romapi_load(struct spl_image_info *spl_image,
-+				  struct spl_boot_device *bootdev)
-+{
-+	struct spl_load_info load;
-+
-+	spl_load_init(&load, cv18xx_rom_read, NULL, 512);
-+
-+	return spl_load(spl_image, bootdev, &load, 0, 0);
-+}
-+
-+SPL_LOAD_IMAGE_METHOD("ROMAPI", 0, BOOT_DEVICE_BOARD, cv18xx_spl_romapi_load);
-+
-+void board_init_f(ulong dummy)
-+{
-+	struct udevice *dev;
-+	int ret;
-+
-+	ret = spl_early_init();
-+	if (ret)
-+		hang();
-+
-+	preloader_console_init();
-+
-+	/* Probe the CPU so that the RISC-V timer is available */
-+	ret = uclass_get_device(UCLASS_CPU, 0, &dev);
-+	if (ret)
-+		panic("Failed to probe the CPU: %d\n", ret);
-+
-+	riscv_cpu_setup();
-+
-+	ret = uclass_get_device(UCLASS_RAM, 0, &dev);
-+	if (ret)
-+		panic("DRAM init failed: %d\n", ret);
-+}
-diff --git a/configs/milkv_duo_defconfig b/configs/milkv_duo_defconfig
-index 0dfc233fa946d79fb69f11774e3f745d0f35baa7..6bad2dba6c07fa99f2823fd071f59796cf84cf72 100644
---- a/configs/milkv_duo_defconfig
-+++ b/configs/milkv_duo_defconfig
-@@ -5,16 +5,32 @@ CONFIG_NR_DRAM_BANKS=1
- CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR=y
- CONFIG_CUSTOM_SYS_INIT_SP_ADDR=0x82300000
- CONFIG_DEFAULT_DEVICE_TREE="sophgo/cv1800b-milkv-duo"
-+CONFIG_SPL_SYS_MALLOC_F_LEN=0x2000
-+CONFIG_SPL_STACK=0x3bc19000
-+CONFIG_SPL_TEXT_BASE=0x3bc00020
-+CONFIG_SPL_BSS_START_ADDR=0x3bc14000
-+CONFIG_SPL_BSS_MAX_SIZE=0x1000
- CONFIG_SYS_LOAD_ADDR=0x80080000
-+CONFIG_SPL=y
- CONFIG_IDENT_STRING="milkv_duo"
- CONFIG_TARGET_MILKV_DUO=y
-+CONFIG_SPL_OPENSBI_LOAD_ADDR=0x80000000
- CONFIG_ARCH_RV64I=y
- CONFIG_RISCV_SMODE=y
-+# CONFIG_SPL_SMP is not set
- CONFIG_STACK_SIZE=0x100000
- CONFIG_FIT=y
-+CONFIG_SPL_LOAD_FIT=y
- CONFIG_BOOTSTD_DEFAULTS=y
- CONFIG_SYS_CBSIZE=512
- CONFIG_SYS_PBSIZE=544
-+CONFIG_SPL_MAX_SIZE=0x13fe0
-+# CONFIG_SPL_SHARES_INIT_SP_ADDR is not set
-+CONFIG_SPL_HAVE_INIT_STACK=y
-+CONFIG_SPL_SYS_MALLOC=y
-+CONFIG_SPL_HAS_CUSTOM_MALLOC_START=y
-+CONFIG_SPL_CUSTOM_SYS_MALLOC_ADDR=0x81000000
-+CONFIG_SPL_OPENSBI=y
- CONFIG_SYS_PROMPT="milkv_duo# "
- CONFIG_CMD_MMC=y
- CONFIG_CMD_POWEROFF=y
-@@ -35,6 +51,7 @@ CONFIG_SPI_FLASH_MACRONIX=y
- CONFIG_ETH_DESIGNWARE=y
- CONFIG_DM_RTC=y
- CONFIG_RTC_CV1800B=y
-+# CONFIG_RAM_SIFIVE is not set
- CONFIG_SYS_NS16550=y
- CONFIG_SYS_NS16550_MEM32=y
- CONFIG_SPI=y
-diff --git a/include/configs/milkv_duo.h b/include/configs/milkv_duo.h
-index 0b4109dc1f7a01bdc1989a181d73de7e9d7ef7e1..dc457ded08d4acaea547b88fcc9ea698fe0327e6 100644
---- a/include/configs/milkv_duo.h
-+++ b/include/configs/milkv_duo.h
-@@ -9,4 +9,6 @@
- 
- #define CFG_SYS_SDRAM_BASE         0x80000000
- 
-+#define CFG_SYS_NS16550_CLK        25000000
-+
- #endif /* __CONFIG_H */
++#endif /* __CLK_SOPHGO_CV1800B_H */
 
 -- 
 2.47.3
