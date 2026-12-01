@@ -2,165 +2,210 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B1F606A320
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 23:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44809606A31A
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 23:34:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Di4SwMr1;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QutiCfZ/
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=A83YeEup;
+	dkim=pass (2048-bit key, unprotected) header.d=softathome1.onmicrosoft.com header.i=@softathome1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-softathome1-onmicrosoft-com header.b=cxV/ZEMI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7F11481F1F;
-	Tue,  1 Dec 2026 23:30:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 19EC1810DA;
+	Tue,  1 Dec 2026 23:34:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9pRT3YksatUD; Tue,  1 Dec 2026 23:30:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A541F81F1A
+ id 31hupwVrXBU8; Tue,  1 Dec 2026 23:34:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9FBC6810AF
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796167817;
-	b=PBIzNb5dmHlaELJaF2HzYtH6jh0ZuMj2TzK89ob4wCCw/Pxyy6QOcWf2hssrAf2HHNwH
-	 b52tTQ7FO7kTmwQNkzEN6F45QTgg5zJcjLvvrO9PwH80B44b2KhXnSlYLTYE3TFHaOBSY
-	 Rdavzxj2ypichnF8gyeM1zLToLq9SCWoz/U2oi2Md0k1xGtQniPh8yaRW422EEIU4R6u4
-	 fVeNkHACy1YuNiwfGoVDuHUdP8c/8d3W2I8Zx1VWU/Y2NAuN9Yra5WoIUIEcar672shua
-	 GEeLXrnOiINb9+zhkjm1cnAzyWcp2XJV0IUK98vm9/hYx0XI8h/2d8URCBZEKVXO2Yw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796168047;
+	b=fMkl9dB3GsFx9YRUMPZNZalW6DIW9KcJ52d2j3JzuGkSyVC/IBcdMHTQxehyBDv4NVCi
+	 hEQdjARjEThWss6rIGfUROlB0v37q+zWJZmbonRhtqM2lbqoAyWsFCVlQJdv7AVnvZQIs
+	 EJwJArkoW49aniA43VSyCV158Pnkf1SnobM+4pWlWNMkRyHzuViWnnvi9Cz0ooM+Pie8q
+	 CxOlkyKFQ1PxfEEV4Ivtc5ezXs3yD3+SrMo7ybAhw08enQNL7vEdS5ZYQMhJ8NJZhTWbl
+	 RzrMaCZCwqVSHnPRJGOncMBxIathx1cZryMp+00Uwizb8PevQR/CAcVhmnKF6nR4zog==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796167817;
+	c=relaxed/relaxed; t=1796168047;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=77V4YO4NN2Pu9XY16d+AMOuHFWGswcaU9eBxiiD8KvE=;
-	b=QuBkFJY33B69FDR/YNDa/fu+rEghyJruBQjl8IQ6/KIniU85jiNV7CXbMIi49GG5FE2U
-	 rjJjzlGmK1kued1tGq8eHLam9IQVYrqMe6EobqTPgTuIC0sc9tEiVStrC22YEULICdbiq
-	 qtPi2uX82C7PITY3mmucz33xhK0nh5pg7tbfzwujJaNPRvq6w5dE0DyAWEAeCsH9jHBDk
-	 a8s00slck5989wlbSd1KbYa6U8ZGWYIDPu+QeDAbPqMTUW+buGcRxrfR1jNlHeH53MjQA
-	 n3kdiYX3hSg5yWJz7iCounLmP+IbORCdk8o6u6hnxGgIRgkS4RVCTLziOR3tZXV+DZg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:MIME-Version:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=c1mhIxvoecd7Awkk3FnnORLyfBwg9fgf70D1Yb/Ys6c=;
+	b=LOiwP7kFTKxQlDXx5tQtFjRvANi/EXzP3blTn3rHN+NO8y5TW2Xv/F3xtD8usCccyLw1
+	 Df+oa6K8FKEZIKwHdo6rabZGYfOgB4EQo+cVB9ly+8TPx5sK3dc9a/bxlznuJQsqQ2WSq
+	 oTbDqzeWIF0/w4wmsI0dcdN/g0/EwxZjJC11Aa5zHW98GyhZc6RgGHZJL0BwMkHI6zQga
+	 UoMHLem46H8T+2v91y5D3egZ0TK0Kop2Og49ZMLlCs9L1E9Ta9Iwyybme+J36wV1+jIC0
+	 vsrRUJnU98hWg+c8O0UxvcXI/GgNXUGWrBD7/ynaaOKviYOFWPeV4Pyojj9eCTNCLcQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796167817;
-	bh=77V4YO4NN2Pu9XY16d+AMOuHFWGswcaU9eBxiiD8KvE=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796168047;
+	bh=c1mhIxvoecd7Awkk3FnnORLyfBwg9fgf70D1Yb/Ys6c=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Di4SwMr1EO8XzGNMQg7jnP7d1SXCi2A16dEjs+A9aRmT8RJk6cGvl5zgf2/M71zSD
-	 5zDIOvXk5sYbdLmc4b2eJKStEHbc500tnwebK+J1Mb9C5P0ZMpUuuAZ7azfrd0nZfa
-	 4QVapxIlZVM7LikX6SrJnOrzbr12pTPSOgPzAQ/SPkMtbBQzC9HnWSu6TxxUwOYouW
-	 w9Pymm64O6i5kD5nhZ8bBW7IxcR6t9u6Cq9lv025T5dOBK7Kx9HwMPr67kVv486yBO
-	 hhSrh3uBDJzBSNf5uDmh5kKV20AslQO7Im4P69fIQwciDBNM7KwLkLyGbe84xeJSA6
-	 dhUjRqp2w9vJA==
+	b=A83YeEuprvVfsxGWG9omRctCX1MUl7/egFSXVXiw936Yi7ih6DbHxi2ig6knUVG7x
+	 fnc+XehkLlOvmIvH8J5woheX0mEowqg3E4oLuOOJw0ZmpN6IiS8I7//7fSZm7+yFWU
+	 FaCLGm1k3HX0nU+RkqkP/MAkOOj4RR+cjN/Nbs1x4U5y4E+NXI+d3IWv30hxOAbZYH
+	 BEn4Dc0fj46tNLWnszm88QVDdIm4C//2nQHjgaHuDB/FExCG+lbiXZvgGqQds9Hkx2
+	 EJuYqqLcSOE7tf7OteCWwMdk40OXBKD/Yn6lILUrLlmA1r2GnFRrFQoSyGrr1Xktqk
+	 f5ehx8IBsGxVw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A541F81F1A;
-	Tue,  1 Dec 2026 23:30:17 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id E32E32BD
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:30:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9FBC6810AF;
+	Tue,  1 Dec 2026 23:34:07 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id F0011325
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:34:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C8E424038B
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:30:16 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id D59776081F
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:34:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mWyMpXrqcC82 for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 23:30:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 02BA24018D
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2001:4860:4864:20::36"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZWzXa7_rxd0i for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 23:34:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0176D605F3
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c207::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::36; helo=mail-oa1-x36.google.com;
- envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=QutiCfZ/
-Received: from mail-oa1-x36.google.com (mail-oa1-x36.google.com
- [IPv6:2001:4860:4864:20::36])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 02BA24018D
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:30:14 +0000 (UTC)
-Received: by mail-oa1-x36.google.com with SMTP id
- 586e51a60fabf-475920b9ca2so4054321fac.1
- for <u-boot@lists.u-boot-project.org>; Tue, 01 Dec 2026 15:30:14 -0800 (PST)
+ client-ip=2a01:111:f403:c207::1;
+ helo=mrzp264cu002.outbound.protection.outlook.com;
+ envelope-from=yan.wang@softathome.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=none (p=none dis=none)
+ header.from=softathome.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=softathome1.onmicrosoft.com
+ header.i=@softathome1.onmicrosoft.com header.a=rsa-sha256
+ header.s=selector1-softathome1-onmicrosoft-com header.b=cxV/ZEMI
+Received: from MRZP264CU002.outbound.protection.outlook.com
+ (mail-francesouthazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c207::1])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 0176D605F3
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 23:34:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796167814; x=1796772614;
- darn=lists.u-boot-project.org; 
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=77V4YO4NN2Pu9XY16d+AMOuHFWGswcaU9eBxiiD8KvE=;
- b=QutiCfZ/O4E+5D0YGWWkxEKerihNnK/Rzm9wurcPXbZF5BQVED2dQ4CpYB0S6viopx
- BJQPbt2ipFT2AhFqdyXDNSWYesz2mL4vhrSuQ58mKByRop9yk/rMp/5SStMYelSwYZR6
- 1QdszykoPqNKXOtWJjoB4pd2F9Vw613mu5LdbbNASt3sgMf14hHO8H/Qa+0T68/ye9KC
- Hjd+r31zYNfRD9F+LxD4qNhnsQvnWaHq+hqYvjR1JjEZr49bwchrxtINGFbNLBqWb5cv
- z83EPvVdykjZOTJPEEben/v503z8VMfQ31d5BK0WcxtLYIlVYz9fTNkg4ZBVfOTDjdoX
- SOnQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796167814; x=1796772614;
- h=message-id:date:references:in-reply-to:cc:to:from:subject
- :content-transfer-encoding:content-type:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=77V4YO4NN2Pu9XY16d+AMOuHFWGswcaU9eBxiiD8KvE=;
- b=KWRsMChUHuC6qwzyrxSZRjmY3c3eUjnscjh7sW/oOo1NNRLPU5DVWqNCPxaQXc3k1s
- HBJ1LVLHl3kC2bUR16MQoRaONTiyWdpDqpZyVLldk0yXDSDGPmVV6UoahHnH1kTl6mRi
- oGFzQCgrwZnRI7wLY+qMGwBygBaPhyxBun5XaHN3aH7apSwr0iKIDgD9Vt8GtnmHrbP2
- LGDUlf9VHJej/ylXS0eA4f4wz9H4ynQ16ZhP6Tma1ntWd80pDilbvNdoLtFy9H5TD47J
- PARz/T8LuKAbt9izwna0AjsXfFQR4DB0YfZVOUHD7ohjuFif4CjJVKvvrracE6bYYM2j
- 5sbw==
-X-Gm-Message-State: APuU4Z8ANTnNEGb1Mqd9I5bfd2RtGoB5hfdf80cBc+EM5LgDYlHExrNQ
- ux2RSc6IV11dTEuCdpzvowG+4iFDRilQ5zLwb375YdB1aPweVcVWabPyMqMNJT4OJehi5/ooqzC
- Wq1DU
-X-Gm-Gg: AZFdTZcVws+nSDL8K7Mlj2G08aTEit6/AzEXnhYrHR790uBKxYbnVljSBA+L1QHFZU+
- cbHiDirhuR9r9nmcmeQsogakDgvkqtdTF/3N9Q6awQ0Zfxg/OIijm5tthODEa3LqVrrtM+uHW/u
- WLppQhaMUC5BHOpmNypas34lyF5BOjoWdtrC7S7tNXPS8Bdou3UV3LH34hSO3kuv3C27kn15jgv
- 78tk5sPxxru0mYnqbUIw7vcgNM5QMRSl7J/E4nqL/LpJFTETDcK0wJdJHRP5RIxdtpSHa2bQQHR
- CkiIvZK8e4CzGXjwQci70YsWZfpY3ci5dEMkVGcFVXSVqG3i1kK1dgxwoaFejmnEevtq8/v5eb9
- rjMbOlrKMvZLJLIHn6b4MRmbQd5hjscizQ5wgl6yxiuGN6FLkqihOUB/6xtv4TScuhhMeb+2+XX
- Xyg+/XR8P11IkZAIq+PLeQa41f1o5oP4qton6qgZsO47cSn63fL9rLux1WmNwk0mntw7/2l6zGi
- P/BopptOhCrUk9Mrrd1p/fk72t6SMBXQoWT/7hrJaqcNTPKmAZG5J2b5KseQD76au4myLE2lN+c
- 5LtlNT7uZYcUfVwcF0TsIFtPCo/9ezqo
-X-Received: by 2002:a05:6870:b025:b0:46b:b3f:dea6 with SMTP id
- 586e51a60fabf-4bc7ce79723mr34207210fac.7.1796167813999; 
- Tue, 01 Dec 2026 15:30:13 -0800 (PST)
-Received: from [127.0.1.1] ([2600:8803:e7e4:500:7f4f:87d:32a2:1768])
- by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4bc5edc52aasm35756944fac.4.2026.12.01.15.30.10
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 15:30:12 -0800 (PST)
+ d=softathome1.onmicrosoft.com; s=selector1-softathome1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=c1mhIxvoecd7Awkk3FnnORLyfBwg9fgf70D1Yb/Ys6c=;
+ b=cxV/ZEMIhEeEJ2xSA90ccKGZcAoqgLBCXAwtTGWAu75IabV07daOM9p8mdOUPNB+QMWQOq+NV/CW9uCsEm6n95xICEsehJa32HYTZkDNVQ3bPvHAwzOer8dgWlXbJ3P0ehN55u5SVjbHo5816G3wSyK65XSvjBbgMacFMIkQIkhJqNTO2w7BNzJvdW0eKhwkFrLwo1Un9/4Cyi0YvmSkMRYWe5fYxdJd5QDomwl1vaz+qwk6kJZa/ZmZvpF4RlBeDz92U05FuXTBqxk2/L7CZZQRtn0Vt57w1IW6cTRFd/yDzWysMW/xFGX1X4bQ0M1x1etJDGlvJZkKwZoCmp3swQ==
+Received: from MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM (2603:10a6:501:ad::15)
+ by MR1PPF7C4E1601B.FRAP264.PROD.OUTLOOK.COM (2603:10a6:508:1::2b7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Tue, 1 Dec
+ 2026 23:33:57 +0000
+Received: from MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM
+ ([fe80::e5af:87f2:7fef:7fdf]) by MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM
+ ([fe80::e5af:87f2:7fef:7fdf%4]) with mapi id 15.21.0688.009; Tue, 1 Dec 2026
+ 23:33:57 +0000
+From: Yan WANG <yan.wang@softathome.com>
+To: David Lechner <dlechner@baylibre.com>
+CC: "sjg@chromium.org" <sjg@chromium.org>, "alpernebiyasak@gmail.com"
+ <alpernebiyasak@gmail.com>, "trini@konsulko.com" <trini@konsulko.com>,
+ "alchark@flipper.net" <alchark@flipper.net>, "Paul HENRYS (EXT)"
+ <paul.henrys_ext@softathome.com>, Philippe REYNES
+ <philippe.reynes@softathome.com>, "marex@nabladev.com" <marex@nabladev.com>,
+ "raymondmaoca@gmail.com" <raymondmaoca@gmail.com>,
+ "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
+Subject: RE: [PATCH v3 0/4 RESEND] binman: Add HSM signing support to pre-load
+ entry type
+Thread-Topic: [PATCH v3 0/4 RESEND] binman: Add HSM signing support to
+ pre-load entry type
+Thread-Index: AQHddnmJ3BI2StffEkWpX521j0xYYrdI1P2AgAAPkmI=
+Date: Tue, 1 Dec 2026 23:33:57 +0000
+Message-ID: <MR0P264MB73893D74737596437291AECEE64D2@MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM>
+References: <20261117095322.16813-1-yan.wang@softathome.com>
+ <179616311327.3054856.12663532537975317174.b4-reply@b4>
+In-Reply-To: <179616311327.3054856.12663532537975317174.b4-reply@b4>
+Accept-Language: fr-FR, en-US
+Content-Language: fr-FR
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_Enabled=True;
+ MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_SiteId=aa10e044-e405-4c10-8353-36b4d0cce511;
+ MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_SetDate=2026-12-01T23:33:46.897Z;
+ MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_Name=All Employees
+ (unrestricted); MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_ContentBits=1;
+ MSIP_Label_1925f328-931c-4d86-9b48-4db24b002721_Method=Standard; 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=softathome.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MR0P264MB7389:EE_|MR1PPF7C4E1601B:EE_
+x-ms-office365-filtering-correlation-id: 40f3c6ed-6e7d-4197-97ad-08df500391eb
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|376014|10070799003|23010399003|366016|4143699003|18002099003|22082099003|4133799003|13003099007|8096899003|56012099006|261021133027099003|261028144727099003|261026121527099003|261026135527099003|261026140227099003|10067099003|261022113327099003|261021123027099003|261022075727099003|261021121427099003|261022105027099003|261021135927099003|261022115727099003|261021130227099003|261102123227099003|261009223027099003|261026130827099003|38070700021;
+x-microsoft-antispam-message-info: r7epUqXTP2zjzaPmw7DCpOzw/a8s7drHxIPLNoGjUPsN8bTLWCeEQpCcqUmqEIvB4Nl6bqPU5oJTKX1yphivNOMXjiUNfyK6QHonYvt+IN8zOOaIniEkbWEtZm9y87DZKu3H064KTUa4XYbTAhYXn6TN2CNWll1glr278piGpr5GZr5hyhuotmc6DShW5qggncBnG/TTkmeArWnEhHPoDI6HMue97Pu46vCrpVLHZAz1DCLsUmBEPYgkhyz+jTCL3Rzi81Wc8xlIz9OtVFoqEEEAhqlzgy2Q7iaHJppgySw12Pw73nZtvaA5Dd8tfmuobfilykEAVZDRfg7zaNj1I2HXig9ucYI+U9VIUhSIxykVBM1GbGLNDg/jupRuAw215bOn4NaVm2Db6HPNkL9mQfzoX/fKEnc8TXEGYQwRqH62yTNxgtZwsGM1oL4FI1evai18ovTpNph1VluNMHq2ndxbSPPGpkftwXAUYHwSSJsBGbMvelsWghDjRYntawpsphkoYCsdRb6wsEBpsNpvsybXZN/Mh6lYU8T7vc3bFEhIcyRHfaaa+x4iCaE2dOkjCPd1206l/HCDQERA76Q7ZqxBatz9jgS3ZsnBEIl+m1HPQgIjM1YOLwpnL4uo04M5kA8jM271yrf+5gO1TvkcqYeHNAcnvX7Z0EUN8oCRYrY=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(10070799003)(23010399003)(366016)(4143699003)(18002099003)(22082099003)(4133799003)(13003099007)(8096899003)(56012099006)(261021133027099003)(261028144727099003)(261026121527099003)(261026135527099003)(261026140227099003)(10067099003)(261022113327099003)(261021123027099003)(261022075727099003)(261021121427099003)(261022105027099003)(261021135927099003)(261022115727099003)(261021130227099003)(261102123227099003)(261009223027099003)(261026130827099003)(38070700021);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?54cNjLc38UAfBj1ZununbK+Hn689bJv+9cLbGRcD5EswhNZaGoNeVVSE?=
+ =?Windows-1252?Q?E8KhHLsdsJUaKa0Vz56ubfTRuFrERj1SNN7CVNVaMi6hzewd13+hjix4?=
+ =?Windows-1252?Q?31WHoSKCPucJQlXU/wK7Yw8Hhn0cGNvm6x2INSP8nO6/pc+50J7AIWlX?=
+ =?Windows-1252?Q?guLZRUnY1ZzbUktvDx24xcuN9hd/mXEHvvRk6dOXlk4PTQPWdTm1ta0P?=
+ =?Windows-1252?Q?gdnZgXd0+kUQYizHAwZsebHl+o4/RBoiwC85CUn84oXHzz3hHRI5uH48?=
+ =?Windows-1252?Q?0WRPtYCbUpYZE80vSxEteOSM58fi/aKBhiKZg0jA7YDoQDTtKxzXutSx?=
+ =?Windows-1252?Q?Q58vnsjV1/+mNu4mfN16e71hK0WDEa4g40d8mIFSOtLxx4gb6439iXmm?=
+ =?Windows-1252?Q?rZ5a5sOMGhI4WTXrHeiXT5bIWmuQk2ehXpjU2Uj9l4GNIB0VkbnJuQRF?=
+ =?Windows-1252?Q?77rE1BXfJvv+2kq5nt1TzAtYIsmmJgTvIXan5z8Bg4wUsgH/42nFwSNw?=
+ =?Windows-1252?Q?lMKjeE71gi7A5lNR2bqy28Cw3KWrGrwhWeFXIkTFuNa2r6Loa5I+T3ij?=
+ =?Windows-1252?Q?XA4TFzL1WjfPynjJaU6UZZaPHO3XWeVCOQz9xzHMQXi+zOXpe6GT8hB4?=
+ =?Windows-1252?Q?Ii6aHG8O9jN0oHE+RrBZmukiZPOoxrKgfGJMvNoM93BjnoxAvuHxoQXq?=
+ =?Windows-1252?Q?BroMzdROw+4vIPtKtbiRjAtEmyDAqZ2Hdz6ioN9uk6/r9DppBmnTorv+?=
+ =?Windows-1252?Q?Vp+t8gyhNuFFemp5/5YhfGrw2R7nSYzDF7ymzSXk++ugL4ncW3gFueYo?=
+ =?Windows-1252?Q?GSLARH+oA2mizgcNSzDdH/TBzPC9W6s2s1MMLdm2vqTwzJ0D1jt6vZW3?=
+ =?Windows-1252?Q?HWsUq+MrKZeHRjSoOHM3SF5QiEUS4QImKUq3ZwPYyJpaYnl4rJ7FV9z1?=
+ =?Windows-1252?Q?j9SSNNloEpNp8shRQP8aGChEx4tB/8XFUm8u4khk2kRhaEfHN3mEl3Kb?=
+ =?Windows-1252?Q?dJ3hPhSH4vFFJf8VM4dLzwlokeADSzu/6SqQLFhll3TQ7fr8jNXp1icS?=
+ =?Windows-1252?Q?krZ/MUt8btQ3uoGpwfWp9b9LXr2tJD9C+TlvtXTxwajzK8+sjvCD9fV9?=
+ =?Windows-1252?Q?0RhdIHBrsGS6pE67uLalGF6YRuo/B9PU/qL/FNQb9TXsHru6CXLNDxma?=
+ =?Windows-1252?Q?YeFm5j7DR5qWsak+XX9u7Cr/4eXP/Nu65MrH08thk9lY9u6AHbtQD4ZZ?=
+ =?Windows-1252?Q?iQkoTvYed1dXxjvF7fY0avKX3xpFHkZjokYJ5/8D1LJG3oIg7cxmtfnr?=
+ =?Windows-1252?Q?FKltxF35grgzTU3HxausD2gSwvitEKHVOAqsMSiN4tEnGQ9xfJJtfvfH?=
+ =?Windows-1252?Q?RosgW3dVLL16b1AyIkM1h2tDkFUFgZCKUNFD1t/sz8c8L288c1CP0one?=
+ =?Windows-1252?Q?Gd4YPu2+U5/ITjCnqJglMyLIeJXaIqIWqcE/nbaZH9j7oB1EyfWjDeQ8?=
+ =?Windows-1252?Q?GtnUPRzM+/Zg8T5Iwvoqx/j+blHayWK2qDefaBc8uzdhgpMwo65beWkK?=
+ =?Windows-1252?Q?0CkeEdC0smWgVWr9Frt2boh1+Cdt8+YV0agi+8/8wVtAjoHInlGSmDlv?=
+ =?Windows-1252?Q?KI2XqGZB3zGLmMzlsvE/2JW6C9MnRddKggzuqAkJNkXPmqHCCCekjChm?=
+ =?Windows-1252?Q?bh+jOArWIMMc+KOnP1CUrkCHQIh4cwhFyzItqhU+oh/5aXaNvLoZhEug?=
+ =?Windows-1252?Q?WLwOAC8VTYUXvqJa3FUCGnDmyAZqs6VoIDm1/HqT0thoz/TYc/3aS56p?=
+ =?Windows-1252?Q?7U51gOmQEWk5tJX6BMU5d3zO6YczD+HyAYozjN1KZozwybGBJx4he7Qr?=
+ =?Windows-1252?Q?SGqWEa8ghZ3XrUNAkPlDwJ89Dl0ic/otHIshuVAnMkzrpKGNngDgtnfn?=
+ =?Windows-1252?Q?GsTPS0rm?=
+x-ms-exchange-antispam-messagedata-1: Dr6ptFSWUlJEzQ==
+Content-Type: multipart/alternative;
+ boundary="_000_MR0P264MB73893D74737596437291AECEE64D2MR0P264MB7389FRAP_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] binman: nxp_imx8mcst: allow enabling fast
- authentication via environment
-From: David Lechner <dlechner@baylibre.com>
-To: Sergio Prado <sergio.prado@e-labworks.com>
-Cc: u-boot@lists.u-boot-project.org, sjg@chromium.org, 
- alpernebiyasak@gmail.com, festevam@gmail.com, sbabic@nabladev.com, 
- uboot-imx@nxp.com, marex@nabladev.com, jeremie.dautheribes@bootlin.com
-In-Reply-To: <20261117091521.3743071-1-sergio.prado@e-labworks.com>
-References: <20261117091521.3743071-1-sergio.prado@e-labworks.com>
-Date: Tue, 01 Dec 2026 17:30:00 -0600
-Message-Id: <179616780029.3054856.1353799386584749513.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3646; i=dlechner@baylibre.com; 
- h=from:subject:message-id;
- bh=UkMCpVEcGXmVuuanHpl5KzWZdXn+YSLhTJP5n9kQlCg=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrD1h7UDT7a0mACg4Gf8WAz9IcWmXf0a9bvv+qM
- xTVhRvIrv2JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaw9YexYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AYAkH/RpHXX+KfNUQ7dHZNfxNZxTrFxFk7FBC+SZicEp
- VxCLgRM8yek5/ZC/b+etFadWkkhbmfrk1EEN3vwAPvB1scFw2UxwBPA8YTs6thcOGmZ0qnIodDs
- 2B1HITre9mQCmYhdMDTqQfD2740icAg6caAOvmCzH0qT7J0DXTHbIor3zk8d/tkddxsLJsyIy1n
- 5qiLRgaAHAnOIaiQF6Y4zikR1IYNG++9OYrwDuajSOcXwYN9BHE7YkzBS3ZrS7dxnqjHUWz4xuc
- LglqxOpzCuP81u4KuRmt0ZGVyYBycSnjwRsypPkhO8P17DJng45PtrbaUAGwJfzlwUJto4bNhXG
- +IYo=
-X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
- fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
+X-OriginatorOrg: softathome.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MR0P264MB7389.FRAP264.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: 40f3c6ed-6e7d-4197-97ad-08df500391eb
+X-MS-Exchange-CrossTenant-originalarrivaltime: 01 Dec 2026 23:33:57.2580 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: aa10e044-e405-4c10-8353-36b4d0cce511
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: pnfuVoSlXq3XOqtmaVVbDARRvGp26a1288GK7uHnEJA76N3Rd9fj7AlnfyzGgpcav3H81UAW4C9SRpNHAybDJA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MR1PPF7C4E1601B
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -170,78 +215,362 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=2.2 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	HTTPS_HTTP_MISMATCH,LOTS_OF_MONEY,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Level: **
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> All the signing parameters of the nxp_imx8mcst etype can be set through
-> environment variables, which lets a build system use its own key
-> material without modifying the device tree. The fast authentication
-> method is the exception, since it can only be enabled with the
-> nxp,fast-auth device tree property.
-> 
-> Add the FAST_AUTH environment variable, which overrides the device tree
-> property. FAST_AUTH=1 enables fast authentication and any other value
-> disables it.
-> 
-> Add tests to check that FAST_AUTH=1 enables fast authentication and
-> that FAST_AUTH=0 overrides the nxp,fast-auth property.
-> 
-> Signed-off-by: Sergio Prado <sergio.prado@e-labworks.com>
-> ---
->  doc/imx/habv4/guides/mx8m_spl_secure_boot.txt |  2 +-
->  tools/binman/etype/nxp_imx8mcst.py            |  6 ++-
->  tools/binman/ftest.py                         | 49 +++++++++++++++++++
->  3 files changed, 55 insertions(+), 2 deletions(-)
->
-> diff --git a/doc/imx/habv4/guides/mx8m_spl_secure_boot.txt b/doc/imx/habv4/guides/mx8m_spl_secure_boot.txt
-> index 163e6c600a2..774c7a49d8b 100644
-> --- a/doc/imx/habv4/guides/mx8m_spl_secure_boot.txt
-> +++ b/doc/imx/habv4/guides/mx8m_spl_secure_boot.txt
-> @@ -180,7 +180,7 @@ Note that environment variables override DT properties.
->  +--------------------+-------------+------------------------------------------------------------------+
->  | nxp,img-crt        | IMG_KEY     | full path to the IMG Key IMG1_1_sha256_4096_65537_v3_usr_crt.pem |
->  +--------------------+-------------+------------------------------------------------------------------+
-> -| nxp,fast-auth      |             | enable fast authentication method                                |
-> +| nxp,fast-auth      | FAST_AUTH   | enable fast authentication method (FAST_AUTH=1)                  |
+--_000_MR0P264MB73893D74737596437291AECEE64D2MR0P264MB7389FRAP_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 
-Should we mention that FAST_AUTH=0 disables here?
+Thanks for the pointer.
 
->  +--------------------+-------------+------------------------------------------------------------------+
->  | nxp,srk-crt        | SRK_KEY     | full path to the SRK Key SRK1_sha256_4096_65537_v3_ca_crt.pem    |
->  +--------------------+-------------+------------------------------------------------------------------+
-> diff --git a/tools/binman/etype/nxp_imx8mcst.py b/tools/binman/etype/nxp_imx8mcst.py
-> index 02ef9c25586..860b6323fbd 100644
-> --- a/tools/binman/etype/nxp_imx8mcst.py
-> +++ b/tools/binman/etype/nxp_imx8mcst.py
-> @@ -80,7 +80,11 @@ class Entry_nxp_imx8mcst(Entry_nxp_imxcst):
->          self.loader_address = fdt_util.GetInt(self._node, 'nxp,loader-address')
->          self.srk_index = os.getenv(
->              'SRK_INDEX', fdt_util.GetInt(self._node, 'nxp,srk-index', 0))
-> -        self.fast_auth = fdt_util.GetBool(self._node, 'nxp,fast-auth')
-> +        fast_auth = os.getenv('FAST_AUTH')
-> +        if fast_auth is not None:
-> +            self.fast_auth = fast_auth == '1'
+Both series solve the same problem. After reviewing Lorenz's v2 carefully,
+I think they complement rather than replace each other, but the choice
+matters for long-term maintenance.
 
-Should we be strict about the false value too? I.e. FAST_AUTH=y would disable
-it right now.
+The engine series is elegant: it reuses the existing openssl bintool and
+keeps the DTS interface minimal. For a straightforward RSA + PKCS#11 use
+case it works well.
 
-> +        else:
-> +            self.fast_auth = fdt_util.GetBool(self._node, 'nxp,fast-auth')
->          if not self.fast_auth:
->              self.csf_crt = os.getenv(
->                  'CSF_KEY', fdt_util.GetString(self._node, 'nxp,csf-crt',
-> diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
-> index 567ffa96b2b..07c89f68562 100644
-> --- a/tools/binman/ftest.py
-> +++ b/tools/binman/ftest.py
-> @@ -8252,6 +8252,55 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
->          config.read(cfg_fname)
+However it has three issues I'd flag:
 
-Should we use _ReadNxpImx8mCSTConfig() here too?
 
--- 
+  1.
+openssl dgst -engine is deprecated since OpenSSL 3.0. The test already
+skips when libengine-pkcs11-openssl is not installed, which is a legacy
+package. The forward-compatible path in OpenSSL 3.x is the provider API,
+which works differently. Building new features on the engine path means
+a future migration.
+  2.
+ECDSA is not covered. Our use case requires ecdsa256/384 support; the
+engine series only checks RSAS[] for signature size.
+  3.
+PIN security: the pkcs11 engine retrieves the PIN from PKCS11_PIN or
+from a pin-value=3D attribute embedded in the URI. Both are visible in
+the process environment or the key-name DT property. Our series passes
+the PIN exclusively via a dedicated environment variable
+(BINMAN_PKCS11_PIN) to pkcs11-tool --pin env:VAR, so it never appears
+on the command line or in the DTS.
+
+If the community prefers the OpenSSL path, I'd suggest targeting the
+provider API instead of the engine API =97 that would be a solid,
+future-proof foundation.
+
+What is the maintainer's preference?
+
+________________________________
+De : David Lechner <dlechner@baylibre.com>
+Envoy=E9 : mardi 1 d=E9cembre 2026 23:11
+=C0 : Yan WANG <yan.wang@softathome.com>
+Cc : sjg@chromium.org <sjg@chromium.org>; alpernebiyasak@gmail.com <alperne=
+biyasak@gmail.com>; trini@konsulko.com <trini@konsulko.com>; alchark@flippe=
+r.net <alchark@flipper.net>; Paul HENRYS (EXT) <paul.henrys_ext@softathome.=
+com>; Philippe REYNES <philippe.reynes@softathome.com>; marex@nabladev.com =
+<marex@nabladev.com>; raymondmaoca@gmail.com <raymondmaoca@gmail.com>; u-bo=
+ot@lists.u-boot-project.org <u-boot@lists.u-boot-project.org>
+Objet : Re: [PATCH v3 0/4 RESEND] binman: Add HSM signing support to pre-lo=
+ad entry type
+
+[Vous ne recevez pas souvent de courriers de dlechner@baylibre.com. D=E9cou=
+vrez pourquoi ceci est important =E0 https://aka.ms/LearnAboutSenderIdentif=
+ication ]
+
+This Mail comes from Outside of SoftAtHome: Do not answer, click links or o=
+pen attachments unless you recognize the sender and know the content is saf=
+e.
+
+On 2026-11-17 10:53 +0100, yan wang wrote:
+> The pre-load entry type currently only supports signing with a key
+> file on disk. This series lets it sign through a Hardware Security
+> Module (HSM) using PKCS#11, so that the private key never has to
+> leave the token.
+
+I just noticed that we have another series that is adding signing support v=
+ia an
+OpenSSL engine [1]. There is an engine for PKCS#11. Could we use that inste=
+ad of
+adding PKCS#11 signing through pkcs11-tool?
+
+[1]: https://fra01.safelinks.protection.outlook.com/?url=3Dhttps%3A%2F%2Flo=
+re.kernel.org%2Fu-boot%2F20261012101054.2104707-1-lorenz%40sigma-star.at%2F=
+&data=3D05%7C02%7Cyan.wang%40softathome.com%7C2717bd4dd3df4ec6dcf508df4ff82=
+148%7Caa10e044e4054c10835336b4d0cce511%7C0%7C0%7C639317599273638276%7CUnkno=
+wn%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMi=
+IsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=3DpiC24wbDEg6XoGsL%2B=
+SDZddTDocKUOXFVGHr%2FsFkPDto%3D&reserved=3D0<https://lore.kernel.org/u-boot=
+/20261012101054.2104707-1-lorenz@sigma-star.at/>
+
+--
 David Lechner <dlechner@baylibre.com>
+-- This message and any attachments herein are, unless otherwise stated, co=
+nfidential, intended solely for the addressees and are SoftAtHome=92s owner=
+ship. Any unauthorized use, reproduction or dissemination is prohibited unl=
+ess formaly agreed beforehand by the sender. If you are not the intended ad=
+dressee of this message, please immediately delete it and all its attachmen=
+ts from your computer system and notify the sender. SoftAtHome reserves the=
+ right to monitor all email communications through its networks. Any views =
+or opinions presented are solely those of its author and do not necessarily=
+ represent those of SoftAtHome. The internet cannot guarantee the integrity=
+ of this message. SoftAtHome not shall be liable for the message if altered=
+, changed or falsified. While we take all reasonable precautions to ensure =
+that viruses are not transmitted via emails, we recommend that you take you=
+r own measures to prevent viruses from entering your computer system. SoftA=
+tHome is a French Soci=E9t=E9 Anonyme with a Board of Directors, having a c=
+apital of 6 450 699 Euros having its registered office located at 9-11 rue =
+du d=E9barcad=E8re =96 92700 =96 Colombes =96 France =96 Tel + 33 (0)1 57 6=
+6 88 88 =96 Fax + 33 (0)1 57 66 88 89 - RCS Nanterre B 500 440 813 =96 Intr=
+a-Community VAT: FR 04500440813 -- Ce message et toutes les pi=E8ces jointe=
+s qui y sont incluses sont, sauf indication contraire, confidentiels, desti=
+n=E9s uniquement aux destinataires et sont la propri=E9t=E9 de SoftAtHome. =
+Toute utilisation non autoris=E9e, reproduction ou diffusion est interdite,=
+ sauf accord formel pr=E9alable de l'exp=E9diteur. Si vous n'=EAtes pas le =
+destinataire pr=E9vu de ce message, veuillez le supprimer imm=E9diatement a=
+insi que toutes ses pi=E8ces jointes de votre syst=E8me informatique et en =
+informer l'exp=E9diteur. SoftAtHome se r=E9serve le droit de surveiller tou=
+tes les communications par e-mail via ses r=E9seaux. Les opinions exprim=E9=
+es dans ce message sont celles de leur auteur et ne repr=E9sentent pas n=E9=
+cessairement celles de SoftAtHome. L=92Internet ne permettant pas d=92assur=
+er l=92int=E9grit=E9 de ce message, SoftAtHome d=E9cline toute responsabili=
+t=E9 =E0 ce titre, dans l=92hypoth=E8se o=F9 il aurait =E9t=E9 alt=E9r=E9, =
+d=E9form=E9 ou falsifi=E9. Par ailleurs et malgr=E9 toutes les pr=E9caution=
+s prises pour =E9viter la pr=E9sence de virus dans nos envois, nous vous re=
+commandons de prendre, de votre c=F4t=E9, les mesures permettant d'assurer =
+la non-introduction de virus dans votre syst=E8me informatique. SoftAtHome =
+est une Soci=E9t=E9 Anonyme fran=E7aise =E0 Conseil d=92Administration ayan=
+t un capital de 6 450 699 euros, dont le si=E8ge social est situ=E9 au 9-11=
+ rue du d=E9barcad=E8re - 92700 - Colombes - France - Tel + 33 (0)1 57 66 8=
+8 88 - Fax + 33 (0)1 57 66 88 89 RCS Nanterre B 500 440 813 - TVA intracomm=
+unautaire : FR 04500440813
+
+--_000_MR0P264MB73893D74737596437291AECEE64D2MR0P264MB7389FRAP_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+Thanks for the pointer.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+Both series solve the same problem. After reviewing Lorenz's v2 carefully,<=
+/div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+I think they complement rather than replace each other, but the choice</div=
+>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+matters for long-term maintenance.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+The engine series is elegant: it reuses the existing openssl bintool and</d=
+iv>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+keeps the DTS interface minimal. For a straightforward RSA + PKCS#11 use</d=
+iv>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+case it works well.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+However it has three issues I'd flag:</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<ol start=3D"1" style=3D"margin-top: 0px; margin-bottom: 0px; list-style-ty=
+pe: decimal;" data-editing-info=3D"{&quot;applyListStyleFromLevel&quot;:fal=
+se,&quot;orderedStyleType&quot;:1}">
+<li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, C=
+alibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); margin=
+-top: 0px; margin-bottom: 0px;">
+<div class=3D"elementToProof" role=3D"presentation">openssl dgst -engine is=
+ deprecated since OpenSSL 3.0. The test already</div>
+<div class=3D"elementToProof" role=3D"presentation">skips when libengine-pk=
+cs11-openssl is not installed, which is a legacy</div>
+<div class=3D"elementToProof" role=3D"presentation">package. The forward-co=
+mpatible path in OpenSSL 3.x is the provider API,</div>
+<div role=3D"presentation">which works differently. Building new features o=
+n the engine path means</div>
+<div class=3D"elementToProof" role=3D"presentation">a future migration.</di=
+v>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); m=
+argin-top: 0px; margin-bottom: 0px;">
+<div class=3D"elementToProof" role=3D"presentation">ECDSA is not covered. O=
+ur use case requires ecdsa256/384 support; the</div>
+<div role=3D"presentation">engine series only checks RSAS[] for signature s=
+ize.</div>
+</li><li style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontServi=
+ce, Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0); m=
+argin-top: 0px; margin-bottom: 0px;">
+<div role=3D"presentation">PIN security: the pkcs11 engine retrieves the PI=
+N from PKCS11_PIN or</div>
+<div role=3D"presentation">from a pin-value=3D attribute embedded in the UR=
+I. Both are visible in</div>
+<div role=3D"presentation">the process environment or the key-name DT prope=
+rty. Our series passes</div>
+<div class=3D"elementToProof" role=3D"presentation">the PIN exclusively via=
+ a dedicated environment variable</div>
+<div class=3D"elementToProof" role=3D"presentation">(BINMAN_PKCS11_PIN) to =
+pkcs11-tool --pin env:VAR, so it never appears</div>
+<div class=3D"elementToProof" role=3D"presentation">on the command line or =
+in the DTS.</div>
+</li></ol>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
+olor: rgb(0, 0, 0);">
+If the community prefers the OpenSSL path, I'd suggest targeting the</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+provider API instead of the engine API =97 that would be a solid,</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+future-proof foundation.</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+What is the maintainer's preference?</div>
+<div style=3D"font-family: Aptos, Aptos_EmbeddedFont, Aptos_MSFontService, =
+Calibri, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+<hr style=3D"display: inline-block; width: 98%;">
+<div id=3D"divRplyFwdMsg">
+<div style=3D"direction: ltr; font-family: Calibri, sans-serif; font-size: =
+11pt; color: rgb(0, 0, 0);">
+<b>De :</b> David Lechner &lt;dlechner@baylibre.com&gt;<br>
+<b>Envoy=E9 :</b> mardi 1 d=E9cembre 2026 23:11<br>
+<b>=C0 :</b> Yan WANG &lt;yan.wang@softathome.com&gt;<br>
+<b>Cc&nbsp;:</b> sjg@chromium.org &lt;sjg@chromium.org&gt;; alpernebiyasak@=
+gmail.com &lt;alpernebiyasak@gmail.com&gt;; trini@konsulko.com &lt;trini@ko=
+nsulko.com&gt;; alchark@flipper.net &lt;alchark@flipper.net&gt;; Paul HENRY=
+S (EXT) &lt;paul.henrys_ext@softathome.com&gt;; Philippe REYNES &lt;philipp=
+e.reynes@softathome.com&gt;;
+ marex@nabladev.com &lt;marex@nabladev.com&gt;; raymondmaoca@gmail.com &lt;=
+raymondmaoca@gmail.com&gt;; u-boot@lists.u-boot-project.org &lt;u-boot@list=
+s.u-boot-project.org&gt;<br>
+<b>Objet :</b> Re: [PATCH v3 0/4 RESEND] binman: Add HSM signing support to=
+ pre-load entry type</div>
+<div style=3D"direction: ltr;">&nbsp;</div>
+</div>
+<div style=3D"font-size: 11pt;">[Vous ne recevez pas souvent de courriers d=
+e dlechner@baylibre.com. D=E9couvrez pourquoi ceci est important =E0
+<a href=3D"https://aka.ms/LearnAboutSenderIdentification" id=3D"OWA242cf258=
+-d823-6dc8-fd73-3f801744cc5c" class=3D"OWAAutoLink" data-auth=3D"NotApplica=
+ble">
+https://aka.ms/LearnAboutSenderIdentification</a> ]<br>
+<br>
+This Mail comes from Outside of SoftAtHome: Do not answer, click links or o=
+pen attachments unless you recognize the sender and know the content is saf=
+e.<br>
+<br>
+On 2026-11-17 10:53 +0100, yan wang wrote:<br>
+&gt; The pre-load entry type currently only supports signing with a key<br>
+&gt; file on disk. This series lets it sign through a Hardware Security<br>
+&gt; Module (HSM) using PKCS#11, so that the private key never has to<br>
+&gt; leave the token.<br>
+<br>
+I just noticed that we have another series that is adding signing support v=
+ia an<br>
+OpenSSL engine [1]. There is an engine for PKCS#11. Could we use that inste=
+ad of<br>
+adding PKCS#11 signing through pkcs11-tool?<br>
+<br>
+[1]: <a href=3D"https://lore.kernel.org/u-boot/20261012101054.2104707-1-lor=
+enz@sigma-star.at/" id=3D"OWAd98dbb5c-f35c-49ca-853e-2df02f56f991" class=3D=
+"OWAAutoLink" data-auth=3D"NotApplicable">
+https://fra01.safelinks.protection.outlook.com/?url=3Dhttps%3A%2F%2Flore.ke=
+rnel.org%2Fu-boot%2F20261012101054.2104707-1-lorenz%40sigma-star.at%2F&amp;=
+data=3D05%7C02%7Cyan.wang%40softathome.com%7C2717bd4dd3df4ec6dcf508df4ff821=
+48%7Caa10e044e4054c10835336b4d0cce511%7C0%7C0%7C639317599273638276%7CUnknow=
+n%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiI=
+sIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&amp;sdata=3DpiC24wbDEg6XoGsL=
+%2BSDZddTDocKUOXFVGHr%2FsFkPDto%3D&amp;reserved=3D0</a><br>
+<br>
+--<br>
+David Lechner &lt;dlechner@baylibre.com&gt;</div>
+-- This message and any attachments herein are, unless otherwise stated, co=
+nfidential, intended solely for the addressees and are SoftAtHome=92s owner=
+ship. Any unauthorized use, reproduction or dissemination is prohibited unl=
+ess formaly agreed beforehand by the
+ sender. If you are not the intended addressee of this message, please imme=
+diately delete it and all its attachments from your computer system and not=
+ify the sender. SoftAtHome reserves the right to monitor all email communic=
+ations through its networks. Any
+ views or opinions presented are solely those of its author and do not nece=
+ssarily represent those of SoftAtHome. The internet cannot guarantee the in=
+tegrity of this message. SoftAtHome not shall be liable for the message if =
+altered, changed or falsified. While
+ we take all reasonable precautions to ensure that viruses are not transmit=
+ted via emails, we recommend that you take your own measures to prevent vir=
+uses from entering your computer system. SoftAtHome is a French Soci=E9t=E9=
+ Anonyme with a Board of Directors,
+ having a capital of 6 450 699 Euros having its registered office located a=
+t 9-11 rue du d=E9barcad=E8re =96 92700 =96 Colombes =96 France =96 Tel + 3=
+3 (0)1 57 66 88 88 =96 Fax + 33 (0)1 57 66 88 89 - RCS Nanterre B 500 440 8=
+13 =96 Intra-Community VAT: FR 04500440813 -- Ce
+ message et toutes les pi=E8ces jointes qui y sont incluses sont, sauf indi=
+cation contraire, confidentiels, destin=E9s uniquement aux destinataires et=
+ sont la propri=E9t=E9 de SoftAtHome. Toute utilisation non autoris=E9e, re=
+production ou diffusion est interdite, sauf
+ accord formel pr=E9alable de l'exp=E9diteur. Si vous n'=EAtes pas le desti=
+nataire pr=E9vu de ce message, veuillez le supprimer imm=E9diatement ainsi =
+que toutes ses pi=E8ces jointes de votre syst=E8me informatique et en infor=
+mer l'exp=E9diteur. SoftAtHome se r=E9serve le droit
+ de surveiller toutes les communications par e-mail via ses r=E9seaux. Les =
+opinions exprim=E9es dans ce message sont celles de leur auteur et ne repr=
+=E9sentent pas n=E9cessairement celles de SoftAtHome. L=92Internet ne perme=
+ttant pas d=92assurer l=92int=E9grit=E9 de ce message,
+ SoftAtHome d=E9cline toute responsabilit=E9 =E0 ce titre, dans l=92hypoth=
+=E8se o=F9 il aurait =E9t=E9 alt=E9r=E9, d=E9form=E9 ou falsifi=E9. Par ail=
+leurs et malgr=E9 toutes les pr=E9cautions prises pour =E9viter la pr=E9sen=
+ce de virus dans nos envois, nous vous recommandons de prendre, de
+ votre c=F4t=E9, les mesures permettant d'assurer la non-introduction de vi=
+rus dans votre syst=E8me informatique. SoftAtHome est une Soci=E9t=E9 Anony=
+me fran=E7aise =E0 Conseil d=92Administration ayant un capital de 6 450 699=
+ euros, dont le si=E8ge social est situ=E9 au 9-11 rue
+ du d=E9barcad=E8re - 92700 - Colombes - France - Tel + 33 (0)1 57 66 88 88=
+ - Fax + 33 (0)1 57 66 88 89 RCS Nanterre B 500 440 813 - TVA intracommunau=
+taire : FR 04500440813
+</body>
+</html>
+
+--_000_MR0P264MB73893D74737596437291AECEE64D2MR0P264MB7389FRAP_--
