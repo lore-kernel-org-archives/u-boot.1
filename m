@@ -1,149 +1,147 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89CB8606A31A
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 14:26:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71FA5606A31A
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 14:26:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MEMkOVJO;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=l3kMuagt
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YBAAYvJ0;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QAIaFWM4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5B6776083D;
-	Tue,  1 Dec 2026 14:26:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0A74381091;
+	Tue,  1 Dec 2026 14:26:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ksRVuvrqVuU6; Tue,  1 Dec 2026 14:26:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 41B59608E3
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135178;
-	b=Biqt2mnK6/6Ea99sHXsy9MGL2Bx2QaMYdKw3qqob2plw+Fz3rb9YiUkxXxImJnpsUznV
-	 DIOTn46QvGd9yz20eDv123DSL2FLGiI0oeF03zbApuxj373jBREnKiXwfB/qu+T11HctL
-	 moSwIMeBOOgtCRpXS8oefjc/Bt6nXUkxWZ3Lt4wkfEvJnkW4H3Rg1cdMaHhXRdjDJaenG
-	 v9btBtsiEl+GjzEWQwMZftYVx8Eg9iNC5ayYj4BECpkuIVUkIkw59+OKH8E8k5aeYpF4I
-	 PnvcsOe/VB1Knv56og05O5Ji1xgLhovUkLi0HBJ5HppjEffMD+ToEM+GitqszeFIOLw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xfI5MfWIXeLK; Tue,  1 Dec 2026 14:26:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EF01481016
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796135182;
+	b=YCrnzGdEUdTL3uZGrVDbBs5pdVLsJfaJT9jO/acmKHoP+k6SJi01C2QM7IT+NYjKHO3U
+	 PWwa+w1+lzCH2wahi5ywMj2qpntNOhJDHGXe/ZSX0Bqvn1f3E0waU/Gi526RSrwn3Ph6F
+	 6nI5DUjDZ5zaRBd7ad3Bw5z6NEPKqIH4oR7OrqfZo+qUkn7l9UdXd6YC23LnqqjJf6Dbh
+	 ga83yG8m+wGrMpRHdqYUqh2Bda9DHp+hCBcHhtDjdu/0WvKMsePmP4PCA+SRuRq9J87Xv
+	 0Wzoz8OJM611SVsexSKVBZGDOPIX8tD1EZ0tCQECBXF7+3eZt9BDUB7s55U1VfZCoWw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796135178;
+	c=relaxed/relaxed; t=1796135182;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=C4qv+RW/VK0JvXUh+QaAB7SquVxaJbX5GPVMvYV9Kio=;
-	b=ZN9QoJN9JBanhaLWdBV+r1KFx+t3tMZgACEWVv9gb9fFt6/hynri0GcW5XA+MXuoCMMk
-	 VN9EoPWlGTj1MQNDOsNhxLKaBv9DJuj8YdH88Ms3Yg/DZtSYdqPLTQcdT2pjHd5SrTU1e
-	 +LJvpldlYZswOvB6+HZAzd5FKJ7dPVrIdpRxL4MKawqXjikwmf4AvRqaJ0RlH1HB4fI9x
-	 AoiZCDb1ezXgIZsXPadOLchBhP6/OTCapVwIiC3Vl6qz94V5WZ72UJ3SH1NESwHjCCp2C
-	 VEB2LzznmZViPl0DX4amEufcHxAy0dtIcodGTJwhsBwdrOqmLTm4Csv01IPbvNys7hA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=z7stIVyzyNAEBSubNVlqHTXoO4CyMf/LEYwu4ANPU2A=;
+	b=bicU8v8l4gm/q2VZM4ZhUfydchKVwat+aIcjfJHto0aOEBi2GF9mBqW4ToOb/+ZRC99g
+	 SpyOVshNQKk2K5zmrd7373Ph84f9V64Gjd8iPDqOgmK0wAnXy+6LRPwFcPqkEnr8JPzM9
+	 KemuUwQ4RHQNytphLR+glGHPPtBwjj6tOCE2ImC7oj1xM5H6eazNlnhMQieJbJyqc1uvZ
+	 h2Acum6AnzsuyEB92AIsGWApExDJAAossQzDHAo2zUqXkBZ1WcflNFwCXC1fLXOnvXrXH
+	 7bVt/+ADXRedr0efJbckUyUCLcdsXF5Ds+5xYMvRLisjTQ2cxaJiFUTZ8OoZgzZpuMg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796135178;
-	bh=C4qv+RW/VK0JvXUh+QaAB7SquVxaJbX5GPVMvYV9Kio=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=MEMkOVJO4qlPnjjGhslAkp1aFjvCJmySEgEcUXj1smkMq05SUVNKQi3O6jLOGh37D
-	 4DYpOpY8D/LmCtF05tGFKkc13Z/o5ys1XOW8jyJA9WAvx9IkLFTSLEuHMMqhDfUi2n
-	 xcghOZyzOm5Y7jF/i9NZvH7PlwmfNc3273BW0+1EQiFR13V5NbHnJ1dfr8DzWlzR0y
-	 HMCdVWCtEXc7r50/GSnBrT86n1C52IhaV9Yre6kHlqTcCOHgzEQN0xs/XXSgA4siia
-	 Z/QgAP0MOPVBRZMujTl2ZAyLWNPO5dWi7WTKA0QbdpYypGf4UbjnXFoYhXKQabn5wT
-	 y4Sqeg6fvKUgQ==
+	d=lists.u-boot-project.org; s=default; t=1796135182;
+	bh=z7stIVyzyNAEBSubNVlqHTXoO4CyMf/LEYwu4ANPU2A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=YBAAYvJ0R1vwOsbqA2qnx9Z/gcMYIMm/+Sq/38OTBVij1f6b3D/HJbBLT4Qbc+FOr
+	 kypor9nI0gqaspBUDI7FSRavlpncbwM64tcO9DbYm98PvWSB3VOvVGRLFaErTTQN6q
+	 ZMCCvjhHKbVxszB9ABJZXIwyWWOMBQcZ46fbeXZRngp//1jOFWtDKjQ42BdlPfnYsL
+	 OtV3t0rvL0hYbhSIEtNtTU7CcDNLxIumQV/HJoGVBZFsWx2mBBlm6sWUmjm/ziCU6V
+	 czYE5oxvWu8nKT3xhlq+EAbiQgXcOSh5YptznoZ84o5SZazjiYvUowxQ8mqy6OhYSJ
+	 QMlhckFPLVIHQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 41B59608E3;
-	Tue,  1 Dec 2026 14:26:18 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C966F2BD
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EF01481016;
+	Tue,  1 Dec 2026 14:26:21 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id D0001325
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BA7664051A
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id C1C4A40211
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3U9WZx-sH_g1 for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 14:26:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 87A7B404F4
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::a30"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2kKS2pOepVOa for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 14:26:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6025340079
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::a35"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::a30; helo=mail-vk1-xa30.google.com;
+ client-ip=2607:f8b0:4864:20::a35; helo=mail-vk1-xa35.google.com;
  envelope-from=hfranco@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=l3kMuagt
-Received: from mail-vk1-xa30.google.com (mail-vk1-xa30.google.com
- [IPv6:2607:f8b0:4864:20::a30])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 87A7B404F4
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:14 +0000 (UTC)
-Received: by mail-vk1-xa30.google.com with SMTP id
- 71dfb90a1353d-5ec20398b05so9629924e0c.1
- for <u-boot@lists.u-boot-project.org>; Tue, 01 Dec 2026 06:26:14 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=QAIaFWM4
+Received: from mail-vk1-xa35.google.com (mail-vk1-xa35.google.com
+ [IPv6:2607:f8b0:4864:20::a35])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6025340079
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 14:26:18 +0000 (UTC)
+Received: by mail-vk1-xa35.google.com with SMTP id
+ 71dfb90a1353d-5ee27c9eec0so3862749e0c.2
+ for <u-boot@lists.u-boot-project.org>; Tue, 01 Dec 2026 06:26:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796135173; x=1796739973;
+ d=baylibre.com; s=google; t=1796135177; x=1796739977;
  darn=lists.u-boot-project.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=C4qv+RW/VK0JvXUh+QaAB7SquVxaJbX5GPVMvYV9Kio=;
- b=l3kMuagtg2w+fEVCQAND4/8VHXTD522wI9et+nf+/up9bn6wndgbKPVCltrgfSD0o0
- UAXnS3jMFSMEcnismPd5QitrfiMdT2LsXjb3DIQQR+mnGxsRc/WTZYE4TIbD84ig8KRs
- G12BwrhO+ZG+a9T7qnyNiUawQDj3gZ2lmt4/t13OmLPSzGOtzdvBXtUMnIdv15GO8eH7
- aMmtQNQJcj+/Wl6NzULuN+Vr6XwzkNUUu7sDRxO/gt+GxRViQLdZhAnmp1pKs4IDHtYf
- uODWoKnZf3ZbutaN7O4S6ciIXxmcKFNCp+dz6OOgq7Z6OQKmL7cBFTNkXkEdmqkWJLJP
- LnRg==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=z7stIVyzyNAEBSubNVlqHTXoO4CyMf/LEYwu4ANPU2A=;
+ b=QAIaFWM40R1rsmfng0BXE7KVTj+hbmXrtdk6g2MJmI7Ogk4m0wHlcUu1R8qjy4BAFe
+ BiVdrZclOJ2WehVzb2iSmBVlEbjWduAYoMTMXA20gMYK6Pn7rO6IZvJcfr87N2e4JlK/
+ u/Lrk+sEDnTk7hGU5xEVqeflIOdhLUtfK3BT8yE9pxvb31zSBPo7xWiMNtfAtHesiMgP
+ I5DTupzsJ2zosMPtdIPBco92JfAK/L8nlzC+DjhuWahCWe/GkXIVwy/dVX1tNOeQDK6R
+ jMJs1SVIpRKjm4uIrYX9QakUdieA1kdEN85NxPnCiMvdV7aBxn4Nrmmoevaxu7o81koK
+ CPUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796135173; x=1796739973;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=C4qv+RW/VK0JvXUh+QaAB7SquVxaJbX5GPVMvYV9Kio=;
- b=GsPRubqs66XaIQ2aicGBpYa0SZzKhFcPi1GC3QxEvy+97tgb2S1WDZ+1v+oZ8jriHs
- 3SAKUXT/PRPlC9Il0VeusWTt27pAMOEfcUAEgjKwRs4j6A7TiqHca3zY8fNAcBFxDI5G
- nuEvLmJ3Saejez9ewM8Cs+0skCAMmptT3Xs/D5/mDTQajfgWsAfY7x9TnEYLoqnh3wNF
- 268jqJWk89yMx9n0sBzwKgwbEnLrEAiWW7ZBiYmewcg1V3tFXidKtmnH58pl9o390K4H
- qLsKTuqwUNqcx1Q9hf9ha1fIVsOaDY2oqKYLst2o7X5jqPdiSOYcIbJp1iBjzhWoZ5Lu
- yLQw==
-X-Gm-Message-State: APuU4Z8/PV8yc10lfjgSRlvaCi/KQbi3FoVF28Q172MO16lcADVuKnja
- a8v1dLKPfnyYdh1/xodEtc9Myb60FGa4PdastA6VV83RbkUBg5Ze/bmNl4+W9up0qvE=
-X-Gm-Gg: AZFdTZeNmyipWoiFpcmsgpG5PjG3m4uz3FkWlAzIuxfMUxbbNtrYBzysqBe0tixV+Ey
- 6ZdMl9jMdEiFeF6EXMGsWla4wjsDS5+6OmGnlbKSY4Klu7UhiYSGd4/kneSmiRXlitzC2krR2X7
- OMIAqsJ+y6zK+cncmbdHxowU6K028Nx2caPNu51DphwSijV6i8UcA2/Yak17Cq/IrXwdVE8DN+V
- XhMffti061Qft3Rx7p0qfdqNHWOaGkDTlM7r2Je9ycM3jCIIX8b54LYRDhCE672oW32ftbcm6NC
- Sa0A0w1s7+SZTOtOAR+hvX9WdYcudTFZBKtf4qpGfbVs0UHEvy9l2T3yb6gn+kmWk+KEa+mQlDN
- l2DtPtq/uFYmoaXplvq1ww7FAP99HMfFhmqBk/7oXLMZZAHqFG9oQs4Em0/DQnS6W8sEz2Dft/L
- ZOav+/9/PvXglSoPK7on9CnT+Fy0eM0bEip4q/ekXZe1vXOu/qOiKhLhjIVohT1Um9qhKqGOCTm
- Pr6137RFXaLQ35Iq/CYwpLv8P+jJm5+l0sCHmI9tmbKWlUeZ/frmEqykpOz1jSkx2LR2geEwiei
- NGZSJPO9sviBZ+rbyD5msfNSMGQzD3EVjSEy2BJxdiWF6ffO5zsa7fUETaPG3YfppauBP9a9iLQ
- dtvVpHI/xzg==
-X-Received: by 2002:a05:6122:d0e:b0:5ea:9843:fc3e with SMTP id
- 71dfb90a1353d-5ee8afa168fmr25415153e0c.19.1796135173307; 
- Tue, 01 Dec 2026 06:26:13 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796135177; x=1796739977;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=z7stIVyzyNAEBSubNVlqHTXoO4CyMf/LEYwu4ANPU2A=;
+ b=bfsUITl0RJifslKBRaO8Fx7Pqj3nhOLqz4n9bke4SYbVPTjpaWhQajXMwM0snbhmyS
+ +nGKqVG1ecjWLyhceWao60E5zwSCYs7ocOzh32m+75QyNBRG7ZZLu1RFbabmpQp+Et/Q
+ dMfgMchr9MJY6cTDSN6MmLQIqwHLii3vKhMCJlNZJMIsf0A7OKgIyKWNlLPWIm46wg67
+ CvU6aCEL/S6IphofwcbzFDXbolOBOj8OcSU/nOYuOMMmv53LYIqS6gTgFJ86iIOskAzn
+ PmUMfCioqAm/GjMf4jR1pJzm+N+Gd3zBJEzY8jYG3TtfPWDcDcgaO+LJiliyXNvX0WyP
+ NYSQ==
+X-Gm-Message-State: APuU4Z98gTAuAMqhOdQ8Fx78iyNOGKU2l9eIcpFncMzzNm6TBOKyKqek
+ u2U9yvFrWrZ2mjvPwk0zWPO4UajSaop5mXNXHf8FmffC4prFcdR3gdRbRaZtuIPkYtM=
+X-Gm-Gg: AZFdTZdut2+7K+i4rvzkyyk/OBUubPvPM4PHfJ9wLNlcDeM3oUgqK+wSkEYJ1Eg750J
+ f4eMkSd26gf+ABgVyjPAHTj6efLo0WaaeWPogD6G0qfcJ767h8OgvNuV8GmufqzmJLvaWPMTpFQ
+ OT7fhYs4ia+jHtdTvYRDZtb0/wciaMMEblwWV1AQlI42XMo/ZIboNxI2Q9HB/QohAa9JSdXNO+R
+ HxrZDVxNN2W4pItqS5JPhLoR1zs2+ZHpQ3iIqroh8axQQidxv1km7DoWlbxVwyOYsPHWpU8kWMv
+ V3aDaCRcNSu9XxnylK0TsATeMxLtOUkRY6KFH+qvZrNDNOg2hezks3OCbebEJxwrDiR7yAe9gfL
+ wcxrrvgCK0g4yByHXFvs2kIgLzaZiYEnSXBeFfL4Frv8Ohrr3Hrk7hSOtc3ASN43sN2GGAOa+5z
+ Juis9sbqVNLYeCbvtGuKrDz8ry3Yyistz9ixe8zJtjFvMpT5SMh2pQ+IopSBZ9jpPwHi5EWLuNA
+ odUnMmzTcOS8+Ep5vLESWTwGq/XPoBYq9XcJu1PshbdBNpQ/mR1qJvka55V0UcBlpc6HPHmZe3u
+ 8IpI3jXyBFyqjWgpKEM4/HUatQaUHg40NuWy/0Qafy0vJuzbH3FiDLbeyqCOQJgnqwKmka3c/d2
+ B4VcoRCjUiA==
+X-Received: by 2002:a05:6122:1816:b0:5c9:a60d:327a with SMTP id
+ 71dfb90a1353d-5ee8af1ada5mr23296906e0c.14.1796135177323; 
+ Tue, 01 Dec 2026 06:26:17 -0800 (PST)
 Received: from [127.0.1.1] ([2804:14c:4c5:8bf0:2981:b589:f3d:704d])
  by smtp.gmail.com with ESMTPSA id
- 71dfb90a1353d-5ee91a4e0cfsm36130359e0c.13.2026.12.01.06.26.09
+ 71dfb90a1353d-5ee91a4e0cfsm36130359e0c.13.2026.12.01.06.26.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 01 Dec 2026 06:26:12 -0800 (PST)
+ Tue, 01 Dec 2026 06:26:16 -0800 (PST)
 From: Hiago De Franco <hfranco@baylibre.com>
-Subject: [PATCH v2 0/9] riscv: sophgo: add SPL support for the Milk-V Duo
-Date: Tue, 01 Dec 2026 11:25:40 -0300
-Message-Id: <20261201-milkv-duo-spl-v2-0-23f9131f7b73@baylibre.com>
+Date: Tue, 01 Dec 2026 11:25:41 -0300
+Subject: [PATCH v2 1/9] binman: add Sophgo CV18xx FIP entry type
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOTYDmsC/12OwW6DMBBEfwXtua68S2ycnPofVQ42rJttIaQ2o
- EYR/14HeupxpJk37wGZk3CGU/WAxItkGa8l0EsF7cVfP1hJVzKQJosaGzVI/7Wobh5VvvWKmKJ
- n64yLCGVzSxzlZ+O9n/ec5/DJ7fSE/DUSf8/laNprEHxm1Y7DINOpOpB12kfXoQnhcCSNgY7OB
- xMtaeO0wRZr7Wp40i+SpzHdN/kFN9juSfjPc0GlFXNj0TmrqW7egr/3EhK/lmc4r+v6C93O3+w
- LAQAA
-X-Change-ID: 20261017-milkv-duo-spl-2e2fae6858f1
+Message-Id: <20261201-milkv-duo-spl-v2-1-23f9131f7b73@baylibre.com>
+References: <20261201-milkv-duo-spl-v2-0-23f9131f7b73@baylibre.com>
+In-Reply-To: <20261201-milkv-duo-spl-v2-0-23f9131f7b73@baylibre.com>
 To: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>
 Cc: Tom Rini <trini@konsulko.com>, Leo Liang <leo.liang@sifive.com>, 
  Tim Ouyang <tim609@andestech.com>, 
@@ -162,129 +160,272 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds SPL support for the Milk-V Duo (Sophgo CV1800B, 64 MiB
-DDR2), so the board no longer needs the vendor FSBL to bring up DDR,
-configure the PLLs and hand off to OpenSBI and U-Boot proper.
+Add a binman entry type that builds the FIP image loaded by the
+BootROM of the Sophgo CV180x/CV181x SoCs named fip.bin.
 
-Currently this board only builds a bare u-boot.bin that depends on the
-vendor FSBL (and the vendor fiptool) to do all of the early hardware
-bring-up before U-Boot starts. With this series:
-
-- The SPL is loaded directly by the BootROM from fip.bin, built by a new
-  binman entry type that reproduces the fiptool image layout (param1
-  header + BL2 header) without depending on the vendor tool.
-- SPL enables the C906 caches and T-HEAD ISA extensions and brings up and
-  trains the DDR2 controller/PHY, ported from the Sophgo FSBL sources [1]
-  (plat/cv180x).
-- The PLLs and their derived dividers are programmed by the CV1800B clock
-  driver from U-Boot proper, and the RTC power domain configuration for
-  shutdown, warm reset, power-cycle and watchdog reset is handled by the
-  RTC driver using the upstream devicetree node and regmap, matching what
-  the vendor FSBL used to configure.
-- SPL then loads the FIT image (OpenSBI, U-Boot and the DT) placed at
-  offset 0x40000 of fip.bin via the BootROM ROMAPI, and hands off to
-  OpenSBI, which starts U-Boot in S-mode.
-- Board documentation is updated.
-
-Tested by booting a Milk-V Duo board from an SD card (fip.bin on the FAT
-partition) built with this series (SPL -> OpenSBI -> U-Boot -> Linux).
-
-This series used the help of Claude Opus 5.5 to read the FSBL and turn
-it into U-Boot SPL.
-
-This series depends on the U-Boot dts/upstream sync that includes the
-Linux commits 6645398c4621 ("riscv: dts: sophgo: cv1800b-milkv-duo:
-drop reserved memory node") and 60e4cafd3090 ("riscv: dts: sophgo:
-sg2002-milkv-duo256m: drop reserved memory node"). Without them, U-Boot
-relocates into the coprocessor reserved-memory region and fails to boot
-Linux.
-
-[1] https://github.com/sophgo/fsbl.git
+The image reuses the layout produced by the vendor fiptool: a 4KiB
+param1 header with size and CRC-16/XMODEM checksums, followed by a
+32-byte BL2 header (first instruction jumps over it). Unlike the
+vendor tool, only the entry's subnodes (typically u-boot-spl) are
+packed as BL2, since the BootROM does not use the BLCP, param2,
+monitor or second stage loader it also supports.
 
 Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
+Reviewed-by: Simon Glass <sjg@chromium.org>
 ---
-Changes in v2:
-- Move the T-HEAD cache operations from arch/riscv/cpu/th1520/cache.c to
-  lib/thead_cache.c, build them only for T-HEAD SoCs, and reuse them in
-  the CV1800B SPL. Set both cache enable bits in a single CSR update, as
-  required by the C906.
-- Move the PLL and divider setup out of the SPL and into the CV1800B clock
-  driver, running from U-Boot proper, and poll the PLL lock bits.
-- Move the RTC power and reset setup out of the SPL and into the CV1800B
-  RTC driver probe, using the register map from the upstream RTC
-  devicetree node.
-- Use CFG_SYS_NS16550_CLK instead of clock-frequency for the 8250 UART.
-- Keep the default OpenSBI scratch options so the boot banner stays off.
-- Rebase onto the upstream CV18xx devicetree conversion.
-- Document the SoC boot flow.
-- Link to v1: https://patch.msgid.link/20261021-milkv-duo-spl-v1-0-ee7618860237@baylibre.com
+ tools/binman/etype/sophgo_cv18xx_fip.py            | 89 ++++++++++++++++++++++
+ tools/binman/ftest.py                              | 54 +++++++++++++
+ tools/binman/test/vendor/sophgo_cv18xx_fip.dts     | 18 +++++
+ .../test/vendor/sophgo_cv18xx_fip_bad_offset.dts   | 16 ++++
+ .../test/vendor/sophgo_cv18xx_fip_collection.dts   | 19 +++++
+ 5 files changed, 196 insertions(+)
 
----
-Hiago De Franco (9):
-      binman: add Sophgo CV18xx FIP entry type
-      riscv: move T-HEAD cache operations to lib
-      riscv: cv1800b: add SPL support
-      ram: sophgo: add CV180x DDR2 driver
-      board: sophgo: milkv_duo: add SPL support
-      clk: sophgo: cv1800b: initialize PLLs
-      rtc: cv1800b: configure RTC power and reset in probe
-      doc: board: sophgo: milkv_duo: update documentation
-      doc: board: sophgo: milkv_duo: document the SPL boot flow
+diff --git a/tools/binman/etype/sophgo_cv18xx_fip.py b/tools/binman/etype/sophgo_cv18xx_fip.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..6fb189d2616f91230feb5c3a9333e704db28d0ff
+--- /dev/null
++++ b/tools/binman/etype/sophgo_cv18xx_fip.py
+@@ -0,0 +1,89 @@
++# SPDX-License-Identifier: GPL-2.0+
++# Copyright (c) 2026, Hiago De Franco <hfranco@baylibre.com>
++#
++# Entry-type module for the Sophgo CV18xx BootROM FIP image
++#
++
++import binascii
++import struct
++
++from binman.etype.section import Entry_section
++from u_boot_pylib import tools
++
++FIP_ALIGN = 0x200
++PARAM1_SIZE = 0x1000
++
++# jal zero, +32: jump over the BL2 header expected by the BootROM
++BL2_HEADER = struct.pack('<I', 0x0200006f) + tools.get_bytes(0, 28)
++
++# The subnodes follow param1 and the BL2 header
++SPL_OFFSET = PARAM1_SIZE + len(BL2_HEADER)
++
++# Empty register list, only the "scan start" terminator
++CHIP_CONF = struct.pack('<II', 0xffffffa0, 0xffffffff)
++
++
++def fip_cksum(data):
++    """CRC-16/XMODEM followed by the 0xcafe marker"""
++    return struct.pack('<HH', binascii.crc_hqx(data, 0), 0xcafe)
++
++
++class Entry_sophgo_cv18xx_fip(Entry_section):
++    """Sophgo CV18xx FIP image
++
++    This creates the FIP image loaded by the BootROM of the Sophgo CV180x and
++    CV181x SoCs, named fip.bin. The subnodes, typically just u-boot-spl, form
++    the BL2 image, which the BootROM loads into SRAM and runs::
++
++        sophgo-cv18xx-fip {
++            u-boot-spl {
++            };
++        };
++
++    The image contains:
++
++    - param1: 4KiB header with the BL2 size and checksums, read by the BootROM
++    - BL2: a 32-byte header whose first instruction jumps over it, followed by
++      the subnodes, aligned to 512 bytes
++
++    Unlike the vendor fiptool, no BLCP, param2, monitor or second stage loader
++    is packed, as the BootROM does not use them: SPL loads the next stages
++    itself, e.g. from a FIT placed after this entry.
++    """
++
++    def _PackEntries(self):
++        """Pack the subnodes after param1 and the BL2 header"""
++        offset = SPL_OFFSET
++        for entry in self.GetEntries().values():
++            offset = entry.Pack(offset)
++        return offset
++
++    def BuildSectionData(self, required):
++        data = super().BuildSectionData(required)
++        if data is None:
++            return None
++
++        # Once packed, the subnodes are preceded by the space reserved for
++        # param1 and the BL2 header, which is filled in below
++        entries = self.GetEntries().values()
++        if all(entry.offset is not None for entry in entries):
++            if any(entry.offset < SPL_OFFSET for entry in entries):
++                self.Raise('Subnodes must be placed at %#x or later' %
++                           SPL_OFFSET)
++            data = data[SPL_OFFSET:]
++
++        bl2 = BL2_HEADER + data
++        bl2 += tools.get_bytes(0, tools.align(len(bl2), FIP_ALIGN) - len(bl2))
++
++        param1 = bytearray(PARAM1_SIZE)
++        param1[0x00:0x08] = b'CVBL01\n\0'
++        param1[0x90:0xb4] = tools.get_bytes(0xff, 36)           # NOR_INFO
++        struct.pack_into('<I', param1, 0xbc, len(CHIP_CONF))    # CHIP_CONF_SIZE
++        param1[0xc0:0xc4] = fip_cksum(b'')                      # BLCP_IMG_CKSUM
++        param1[0xd4:0xd8] = fip_cksum(bl2)                      # BL2_IMG_CKSUM
++        struct.pack_into('<I', param1, 0xd8, len(bl2))          # BL2_IMG_SIZE
++        param1[0xe8:0xe8 + len(CHIP_CONF)] = CHIP_CONF
++        # PARAM_CKSUM covers NAND_INFO up to the signatures
++        param1[0x0c:0x10] = fip_cksum(param1[0x10:0x800])
++
++        return bytes(param1) + bl2
+diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
+index 567ffa96b2b4bc62f7ff53d9b47bafea44a5a072..295739a742f93df7d43523149142f754250f989c 100644
+--- a/tools/binman/ftest.py
++++ b/tools/binman/ftest.py
+@@ -6,6 +6,7 @@
+ #
+ #    python -m unittest func_test.TestFunctional.testHelp
+ 
++import binascii
+ import collections
+ import configparser
+ import glob
+@@ -5614,6 +5615,59 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         self.assertIn("Node '/binman/renesas-rcar4-sa0': SRAM data longer than 966656 Bytes",
+                       str(exc.exception))
+ 
++    def testSophgoCv18xxFip(self):
++        """Test that binman can produce a Sophgo CV18xx FIP image"""
++        def cksum(buf):
++            return struct.pack('<HH', binascii.crc_hqx(buf, 0), 0xcafe)
++
++        self._SetupSplElf()
++        data = self._DoReadFileRealDtb('vendor/sophgo_cv18xx_fip.dts')
++
++        # param1
++        self.assertEqual(b'CVBL01\n\0', data[:8])
++        self.assertEqual(cksum(data[0x10:0x800]), data[0xc:0x10])
++        self.assertEqual(tools.get_bytes(0xff, 36), data[0x90:0xb4])
++        self.assertEqual(struct.pack('<I', 8), data[0xbc:0xc0])
++        self.assertEqual(cksum(b''), data[0xc0:0xc4])
++        bl2 = data[0x1000:0x1200]
++        self.assertEqual(cksum(bl2), data[0xd4:0xd8])
++        self.assertEqual(struct.pack('<I', len(bl2)), data[0xd8:0xdc])
++        self.assertEqual(struct.pack('<II', 0xffffffa0, 0xffffffff),
++                         data[0xe8:0xf0])
++
++        # BL2: header, SPL and padding to 512 bytes
++        spl_end = 0x20 + len(U_BOOT_SPL_DATA)
++        self.assertEqual(struct.pack('<I', 0x0200006f) +
++                         tools.get_bytes(0, 28), bl2[:0x20])
++        self.assertEqual(U_BOOT_SPL_DATA, bl2[0x20:spl_end])
++        self.assertEqual(tools.get_bytes(0, 0x200 - spl_end), bl2[spl_end:])
++
++        fip = control.images['image'].GetEntries()['sophgo-cv18xx-fip']
++        self.assertEqual(0x1200, fip.size)
++        spl = fip.GetEntries()['u-boot-spl']
++        self.assertEqual(0x1020, spl.offset)
++        self.assertEqual(0x1020, spl.image_pos)
++
++        image_fname = tools.get_output_filename('image.bin')
++        self.assertEqual(U_BOOT_SPL_DATA,
++                         control.ReadEntry(image_fname,
++                                           'sophgo-cv18xx-fip/u-boot-spl'))
++
++    def testSophgoCv18xxFipCollection(self):
++        """Test using a Sophgo CV18xx FIP image in a collection"""
++        self._SetupSplElf()
++        data = self._DoReadFile('vendor/sophgo_cv18xx_fip_collection.dts')
++        self.assertEqual(data[:0x1200], data[0x1200:])
++
++    def testSophgoCv18xxFipBadOffset(self):
++        """Test a Sophgo CV18xx FIP subnode overlapping the headers"""
++        self._SetupSplElf()
++        with self.assertRaises(ValueError) as exc:
++            self._DoReadFile('vendor/sophgo_cv18xx_fip_bad_offset.dts')
++        self.assertIn(
++            "Node '/binman/sophgo-cv18xx-fip': Subnodes must be placed at 0x1020 or later",
++            str(exc.exception))
++
+     def testFitFdtOper(self):
+         """Check handling of a specified FIT operation"""
+         entry_args = {
+diff --git a/tools/binman/test/vendor/sophgo_cv18xx_fip.dts b/tools/binman/test/vendor/sophgo_cv18xx_fip.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..7bec144e2b7aec9bf0130955bff3132f1dc334c1
+--- /dev/null
++++ b/tools/binman/test/vendor/sophgo_cv18xx_fip.dts
+@@ -0,0 +1,18 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		sophgo-cv18xx-fip {
++			u-boot-spl {
++			};
++		};
++
++		fdtmap {
++		};
++	};
++};
+diff --git a/tools/binman/test/vendor/sophgo_cv18xx_fip_bad_offset.dts b/tools/binman/test/vendor/sophgo_cv18xx_fip_bad_offset.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..8c0b68008e2bdf9f1a4191916e0ad53652fd7b0e
+--- /dev/null
++++ b/tools/binman/test/vendor/sophgo_cv18xx_fip_bad_offset.dts
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		sophgo-cv18xx-fip {
++			u-boot-spl {
++				offset = <0>;
++			};
++		};
++	};
++};
+diff --git a/tools/binman/test/vendor/sophgo_cv18xx_fip_collection.dts b/tools/binman/test/vendor/sophgo_cv18xx_fip_collection.dts
+new file mode 100644
+index 0000000000000000000000000000000000000000..a13cb7b7ba69e73b06f0ef683341877b6e0126e2
+--- /dev/null
++++ b/tools/binman/test/vendor/sophgo_cv18xx_fip_collection.dts
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		collection {
++			content = <&fip>;
++		};
++
++		fip: sophgo-cv18xx-fip {
++			u-boot-spl {
++			};
++		};
++	};
++};
 
- MAINTAINERS                                        |   1 +
- arch/riscv/Kconfig                                 |   6 +
- arch/riscv/cpu/cv1800b/Kconfig                     |   3 +
- arch/riscv/cpu/cv1800b/Makefile                    |   4 +
- arch/riscv/cpu/cv1800b/spl.c                       |  29 +
- arch/riscv/cpu/th1520/Kconfig                      |   1 +
- arch/riscv/cpu/th1520/Makefile                     |   1 -
- arch/riscv/dts/cv1800b-milkv-duo-u-boot.dtsi       |  85 +++
- arch/riscv/include/asm/arch-cv1800b/rom_api.h      |  36 ++
- arch/riscv/include/asm/cache.h                     |   1 +
- board/sophgo/milkv_duo/Kconfig                     |   5 +
- board/sophgo/milkv_duo/MAINTAINERS                 |   3 +
- board/sophgo/milkv_duo/Makefile                    |   1 +
- board/sophgo/milkv_duo/board.c                     |  19 +
- board/sophgo/milkv_duo/spl.c                       |  75 +++
- configs/milkv_duo_defconfig                        |  17 +
- doc/board/sophgo/milkv_duo.rst                     |  91 +--
- drivers/clk/sophgo/clk-cv1800b.c                   | 127 +++++
- drivers/ram/Kconfig                                |   1 +
- drivers/ram/Makefile                               |   1 +
- drivers/ram/sophgo/Kconfig                         |   6 +
- drivers/ram/sophgo/Makefile                        |   6 +
- drivers/ram/sophgo/cv180x_ddr.c                    | 140 +++++
- drivers/ram/sophgo/cvx16_pinmux.c                  |  54 ++
- drivers/ram/sophgo/ddr_patch_regs.c                |  39 ++
- drivers/ram/sophgo/ddr_pkg_info.c                  | 110 ++++
- drivers/ram/sophgo/ddr_sys.c                       | 635 +++++++++++++++++++++
- drivers/ram/sophgo/ddr_sys.h                       | 108 ++++
- drivers/ram/sophgo/ddrc_init.c                     | 476 +++++++++++++++
- drivers/ram/sophgo/phy_init.c                      | 193 +++++++
- drivers/rtc/cv1800b.c                              |  67 ++-
- include/clk/sophgo-cv1800b.h                       |  11 +
- include/configs/milkv_duo.h                        |   2 +
- lib/Makefile                                       |   1 +
- arch/riscv/cpu/th1520/cache.c => lib/thead_cache.c |  17 +-
- tools/binman/etype/sophgo_cv18xx_fip.py            |  89 +++
- tools/binman/ftest.py                              |  54 ++
- tools/binman/test/vendor/sophgo_cv18xx_fip.dts     |  18 +
- .../test/vendor/sophgo_cv18xx_fip_bad_offset.dts   |  16 +
- .../test/vendor/sophgo_cv18xx_fip_collection.dts   |  19 +
- 40 files changed, 2530 insertions(+), 38 deletions(-)
----
-base-commit: 42680af8d15bb49201b298ab5f62058051c13083
-change-id: 20261017-milkv-duo-spl-2e2fae6858f1
-
-Best regards,
 -- 
-Hiago
+2.47.3
 
