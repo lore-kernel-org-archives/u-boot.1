@@ -2,169 +2,165 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42038606A31A
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 02:28:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26E5D606A327
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 03:27:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JaoMNNwp;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FY/H+td0
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nvAYsTEk;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FgbuOsv8
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8D26C80EA9;
-	Tue,  1 Dec 2026 02:28:00 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8022F80F87;
+	Tue,  1 Dec 2026 03:27:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iyHMd2g_Q4NI; Tue,  1 Dec 2026 02:28:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B46FA80E70
+ id brktLgQcGZkN; Tue,  1 Dec 2026 03:27:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8451380F83
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796092079;
-	b=B+MEBUZfzdmnu7Ab+oAaxa645SA+CgW4u2SnvM5hKpOXbAEM7hKfMSPtlVliS6kQoGn5
-	 zRoa9woQ3hoVid9QL5wU2G2slviwTDDaBSGg/etVtz//WESaYS8x6mQv4SEJC8vhsJODu
-	 rOZnwdvJcnGd887eIn5O4eE61kPn2Qc3gQhLnG//IdqMojEFHOfGuru8Z2Ufi2d543Qh9
-	 Q3cozU0W5JZxaXfgd7LYzfzpEwFxD5NtFage/YPKsiiQeX8s1ewxwZyYsj3cvfv40AK8F
-	 miL9XOJ518np7GigmKVpa/uwqsoFbA/rFifAnxd4VqzNQQmt+IDjHvyNVxU4pN0/ewQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796095623;
+	b=peN7a/lvgxYtbhcaOgs3ocMtuKPV8KV1Ody0pwfj+gEsYKBRhWh2Y/NDwRjwThN0LGyk
+	 bApsdqwXArDMzZMb4MRFo5rjneICWxXVs5bOMJxolgWaEkuNqtEmMSH3Hm4oYJ4Knl116
+	 lBYgn8AKyUQorZa9oL6hnSFqi9V/oEorFhmCmK1ra7a+ryT3VFa//nV41gEzoimN1jpHU
+	 Ln9fbt71sz6u9sKFH88MbaqX90wFosgm2wSLoT3crHfjNZ58kcfX93ApzZPtCxVReswUy
+	 p772yS9Q/XqB2aoozHmoMGUpppzF1UkbAySsqJhEBBx9Su/b9CCfgfiy3SK3cZ9E9RQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796092079;
+	c=relaxed/relaxed; t=1796095623;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=4bVZTQUbgBzX98L0GwbFk8jzqKtUliHREs21VW/V7Ew=;
-	b=PvFJP2XaUVTe+impgD/SeWwJo0TusrLyH6XPOjz5FFp268LF/avl4ruGwJ43pBH5RT/D
-	 +QhvVmhNBjQUpt7Ths2NgTokmLWn4VhPYHNwbaH/fRXnh4xverya10u6MFWJY8whEE32R
-	 XvigZAS9Vzn/pp1d4WQduQ5LUSxuzM8McKgGR32/xP2jOWypjHmNoiB1Ll0hEOD+ETkls
-	 ImUDYv0sefsZ/hdec89H1+n8XtK2LysQDmKzzLR4nt+aMF+h0MqhwzKPNOCvX3hLwtkOD
-	 LCD5suGcFJoaK2Qqgf/DekU9Pr2Y+CbAco2gdJzaIHF4mYusr0fagEfe9aJrhOGqkLQ==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=LJTDKBgD2D7XPlLSZf30U5rgHy4GsanaREcK7rdlldY=;
+	b=e8NDhsi+OAzrDPNJHO3xOyuXw8eR1oRttRG93qCG0Th6lvgPh/6Si31ud9+U0U7yZ2N+
+	 sDoQN7mkwBrmd3urtv7g9RyEG+QnaM2nKDyhRVjMkLV8waPMzuRyQmKwf/LOclyxt7sUj
+	 77mwqhR8pzLejPvoatfGqn3dFGgJF6mL3QWOstqR/YMUwL27bjd4sGAo7O3RXzwy4moma
+	 mhYlXgzokFeWiOslxcoLJ4z17MNl0RAw7bZDrH/jwL/jLZ67RavWImJMm6YZ9dP5j6vYe
+	 h8lw0kIbk7c9PYEWcVaIW31JRan6dgmjK39KBzi7Njo9n1n2/Vj/VIsZJb6E8UI2gRA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=FgbuOsv8;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796092079;
-	bh=4bVZTQUbgBzX98L0GwbFk8jzqKtUliHREs21VW/V7Ew=;
+	d=lists.u-boot-project.org; s=default; t=1796095623;
+	bh=LJTDKBgD2D7XPlLSZf30U5rgHy4GsanaREcK7rdlldY=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=JaoMNNwpBBdBCS7tTmLSSP61fiUVcwiRIv3XNcs55ofszsbbbqD1gu6QDrfRMkuuV
-	 rASRrnQCU+UiGznI3RldcuYxiIxyVP7sc0K+ZDpkYruJQhcFRu4D3TqmoNNjajYXjk
-	 7buKjoNDZRB5Pdcns2y4+bv+y3mB3SaPtdg/xDjRbKdGvxlC+OcJBVLGfm22/m7HI+
-	 DmTUv+RKlMLB4vldGnYHE/xHDrJwo3Jz8CIc01c6xwCTsFH139OjscmD7GPymTgRKu
-	 y05omtSbWUGiSpPjYTqPixZMqN0mn6uUv7bEON76i4L+qEqlWmGqJPPo08XCQTPYbQ
-	 EMFSIpSzafiUA==
+	b=nvAYsTEk6i9j50W7rY+CEtxNTcII/de9xj71zqfpdNdhsULwbP0WB60Hqg3t4YICp
+	 /pDbh/TCrx/RKDXerVjwVGoC1KGD6viJguGSpTw6+nrrtb/uDm079w08jqL/IZ9Bl7
+	 ENIEKWZ5F+XwV8VwZKrIidcdlRGhHvzVprdJ/5C9T/TPXBjDjvtfwKbvHNcgJQWVGI
+	 MSE0x/i2kZO+Dbl15XauUHl8S/Dc0n8YQMx7puWJmkn0ZL6ixtmbkOqa3q0Y67C/nN
+	 01T131Aq4yLfolWk62ynWyu1u2sKyptu+tk51UFAHQuAIIQsVV/F3YA3WXta09DBV1
+	 N6FJ0ql/w2v2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B46FA80E70;
-	Tue,  1 Dec 2026 02:27:59 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2958CD1
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 02:27:58 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8451380F83;
+	Tue,  1 Dec 2026 03:27:03 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D67EED1
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 03:27:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0F36940079
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 02:27:58 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C802280F83
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 03:27:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5ujw_5Nq5gCs for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 02:27:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 3803340024
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::22c"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id T0WtOBLNhGFG for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 03:27:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 781CF80F82
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::c36"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::22c; helo=mail-oi1-x22c.google.com;
+ client-ip=2607:f8b0:4864:20::c36; helo=mail-oo1-xc36.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=FY/H+td0
-Received: from mail-oi1-x22c.google.com (mail-oi1-x22c.google.com
- [IPv6:2607:f8b0:4864:20::22c])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 3803340024
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 02:27:55 +0000 (UTC)
-Received: by mail-oi1-x22c.google.com with SMTP id
- 5614622812f47-4c5d8c7f326so4424143b6e.1
- for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 18:27:55 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=FgbuOsv8
+Received: from mail-oo1-xc36.google.com (mail-oo1-xc36.google.com
+ [IPv6:2607:f8b0:4864:20::c36])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 781CF80F82
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 03:26:59 +0000 (UTC)
+Received: by mail-oo1-xc36.google.com with SMTP id
+ 006d021491bc7-6d68de53053so8686336eaf.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 30 Nov 2026 19:26:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796092075; x=1796696875;
+ d=baylibre.com; s=google; t=1796095619; x=1796700419;
  darn=lists.u-boot-project.org; 
  h=message-id:date:references:in-reply-to:cc:to:from:subject
  :content-transfer-encoding:content-type:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=4bVZTQUbgBzX98L0GwbFk8jzqKtUliHREs21VW/V7Ew=;
- b=FY/H+td0xd3K89O6tFYVD937JCc0j0PCCeff5zMrIShYmcsy3r6ONscyWtwDZYf16f
- k6/eDaVHK4z5fNzKcvmv5fwQF5CewuUIRY7mkib11JX3Jouy7ty6vQnRMu0syhyoguSJ
- AqJ63q9lbd7PM55A16BhAfnO2+WOYNS9sLCRF/Xh2fCIx2DDGXqrcRfYo4oJWnJuUXuW
- 1uh7gReZzy/oi6DqLwyE0r6ae/VarnAiDmT82/y70AEX81iTU4kIRMoSvp9pNKTKkzVs
- bYxIXTWEZNGoLDAgxQNWTfn0kgfO7I5ZXQosju7kk6FHindBo8dQHoE2Taa4+OvR08V7
- labg==
+ bh=LJTDKBgD2D7XPlLSZf30U5rgHy4GsanaREcK7rdlldY=;
+ b=FgbuOsv8O01n0EmkoV48foykNr2sfuTzeVVEeTGgJI1MaEhlC8nSNW47gEWtyXJ5QX
+ 3jU5id2yYZEjzo8gd02i6nXduBTxu6kIYjKHxqNdAM/7uWWZosE/g92+jrm59V5zxfrF
+ bJX70AGtojfV1Clh+qY2tlOohbKtLgWjZ7j0zVpVXyp/9Uhr+xKTxywiZyMtD0ClQshv
+ m6ya9RFJyXXCHLuSx7s4+IrtvYwRS0MWBGCMB3EXy1M2U4dbfQHiQT159eBL6/UKkZT0
+ +bZHRirHS/8zEinwKZSf90i80w84HqInrR6qkB2n4VllCALZAGDIFNq//Etp0CHU3mUL
+ ThBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796092075; x=1796696875;
+ d=1e100.net; s=20260707; t=1796095619; x=1796700419;
  h=message-id:date:references:in-reply-to:cc:to:from:subject
  :content-transfer-encoding:content-type:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=4bVZTQUbgBzX98L0GwbFk8jzqKtUliHREs21VW/V7Ew=;
- b=Kw5mAB+2+p4DZ841BIpckwVn6/ajieyuzw1uAaQFDH5yYtz5uBb4DPL+J0zYBlkMGV
- OF9+nH0l7UW5OVY23iknzScjnhXVJfmS15mfDf1bGjOug9CPM7PQGQ+wvgDX5JjESAHh
- BBs1Fl7Mvesl9/ZdnM/mtBp/KCQs/3x8UJzyp8TixudGdltIhfqgnKg7smvFbqv7YHkc
- g++ax/bMFR+nVvmje2yFn11UpWDK4q09Pp8IO4ZBynw7VtQ4kHKYtZA28NCtFD/Enqi2
- L4wR7WDz2cn2CJq5s6tv4jrKvdmcLhR7Yd6rju+8XKdv/2nPoYMy9W9bVvY3Rc1jfXul
- wh9g==
-X-Forwarded-Encrypted: i=1;
- AL+hErE3frkDGlvppMcoZB0GitGhMR+qOSaxJ2zCsRen6BWy2nbzEiz18jc3LX8nbYGREMqY2nOWVlQ=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/eBiTcVc8Wq3THuqHD6MxrDB56e2vLmQNXXEu3GBWKtQVw5ioo
- YHcfzYI8Z7Vv1RhUsC7hk5WfHb+bQKeBURzkrhiVwrrFaIrsxYtZegZ6Kxh6RxfcIfihDdlwXEO
- YIKPY
-X-Gm-Gg: AZFdTZfqrqVk5wnySoBRcDC32JWmhZG1/0GpVN0NTTbJtnX+qd8fTVpuWpUN9zVk7h5
- aBzpg/ZulYNVlgCQCYl0Uzj2qLdWjYqMntNqeL4ZSvZ2WBl1LY0FKcsu/D2LRTuGPg3mDxq5FY2
- OPPk8NgBzDUT2UwMLEvPXT2W8Cyoe+pRYxiv0NSwecLHYomQPfqqt6VAsJCJfvC6I0D4MP/Jk+b
- 6LzOx4a2/OldXLXqv4HvtF4PYLmPc/XjhvpM5GnRJBJ5fbS0MtZygsqCNIrD54yr3zHqWiBHh6e
- 1azHc18LKYk55jO6nQ0b+jkAXlsS3qG0bhc+rp3cmaipN/DBM2J++JNTKHgSLGoAlqw6wzBn+jy
- 7hs0OmbGcjj1uAEgrqiomx+B+a8Q1EOOLr4gsW+XOurrazI0ScxQXYETrCKWsHFKlsV+XDwCEiQ
- ic0nnUnc5enI6pKhMHnsZHw+gWEC8+lf1QOyvw2/pv6J3ZjKd5z8oz/i4/OBR/KM4IVjhVC68JS
- i4QBHDGg+qe0yX4SJ0a2HP8ESI8skA9NGP2Z9Ju5jyvx787kZp90G9fLN5jnq0/kMlu0YMWOBis
- A7Ut0c6epF71gyWVz6OdpT9O600VIANe4ib+RJSZTpEUhksWdia0gu8=
-X-Received: by 2002:a05:6808:f13:b0:567:f784:f939 with SMTP id
- 5614622812f47-57a0bb54177mr31596663b6e.51.1796092074679; 
- Mon, 30 Nov 2026 18:27:54 -0800 (PST)
+ bh=LJTDKBgD2D7XPlLSZf30U5rgHy4GsanaREcK7rdlldY=;
+ b=MwMOYW6aiarMiS9lQXI6I/I+OnJM2u/NCfy4V+cD83cE4+mGmURxVzmCJqZuTHe0ix
+ FR0W8PsUDshbjl50GVztKNCMuZTwfwb//idcIe/VXmPJnGgFIHfgGb8sVn3Da967sDOy
+ 3aLy64eyIm+AGZ3WfnLrdq6ufguDL17vPbX7VXSjbixNybnda7OkOydmzJV6jIf5CzgW
+ ZmXX1EeR/PFSWqB7GHFcPLdwfl1SoB4FeSj6OdvqerXy55LgQyS87E4+bgclfZqRTzm4
+ sjp8HD5NFs2hdji8Gljm1uEw9f0P5n5NotRVI4nEXOMRL7Cv371AEDhgQK5mNYGaMXOp
+ gl6g==
+X-Gm-Message-State: APuU4Z8OBS5aqGsBybqrg8O6p/DpvIzfR5iMMswVvqEC1BIO2iwpxSP/
+ lLcINEYr01CgjvIyC0vL1oJmTtguDZ6jsbVWGgzx1DKp6POAT9jD8ysCzt2QPtP+LxT52fvxT6v
+ FTi/0
+X-Gm-Gg: AZFdTZdggxJ70+iATAVVj0PZDDDQ4DTFrArTb6T567aWsYeFO9Fi7XUjH3nVnjrzimx
+ BBvpJccDnJ+ejX/VnSzvlzrsYnmnSCyLeRGqf6hUW2Zcdd8ZWPp+WsmhKuVhtUtu5jcPHHYAkeL
+ BScIisj/a3GTprv1g2sgsSTbHVrd2TkpOIcjc3iI7viw8bA4ATXr0/mUecVMZpdtZ6eeHlTeQhm
+ ATfWU2p3HsOU7TeREwtB2y2QPvLaUTqhtjvnSWH86AsANc7caQ7Zj4CZzpFUOQdZ9MDzVjbXS4Z
+ xYk1ICDwxt3zMEVO0Umjoee2WuYoo/SEH0wVBcgdQI/8qHXATzIfSzkuLNQNUX+TYazKVJpQgGA
+ VQbRkfGXqn+b33vxE3mRVkCRDMhRAo/W0PUjII7HTN5xA712dDNibXjH0Dc039lNrPT9G5qfzP6
+ EZWPWwNAthc0tmZJaceWrRb7Qu1YWsWOhqL+8220pFb2t6vFvGo9Uewd5w7CS9g+bvBTWEDc4j6
+ 6a+cKolaM64ulqLYkjP/FqEC1P8HMHvwTYdclz6uSi7jnlQ1PRSvE8bTpKSdLcKwznEwEJlpDlT
+ Axqi2LxQE3zG02spfDCseyVkEVLc3zm+02c=
+X-Received: by 2002:a05:6820:1ca9:b0:71a:e74b:f982 with SMTP id
+ 006d021491bc7-71b3942e146mr31259994eaf.16.1796095618702; 
+ Mon, 30 Nov 2026 19:26:58 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:3038:df91:49f6:9bfe])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57edd22ba0esm712132b6e.3.2026.11.30.18.27.51
+ 006d021491bc7-71b380b6f82sm22067698eaf.10.2026.11.30.19.26.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 30 Nov 2026 18:27:53 -0800 (PST)
+ Mon, 30 Nov 2026 19:26:57 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH 1/1] binman: fit: skip empty data property for
- externally-provided images
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/1] binman: pre_load: add sign-size parameter for
+ partial image signing
 From: David Lechner <dlechner@baylibre.com>
 To: Paul HENRYS <paul.henrys_ext@softathome.com>
-Cc: Quentin Schulz <quentin.schulz@cherry.de>, 
- u-boot@lists.u-boot-project.org, alpernebiyasak@gmail.com, 
- trini@konsulko.com, philippe.reynes@softathome.com
-In-Reply-To: <41c792ab-1166-4554-9cad-c790d7a766f2@softathome.com>
-References: <20261120154737.110128-1-paul.henrys_ext@softathome.com>
- <20261120154737.110128-2-paul.henrys_ext@softathome.com>
- <3881a767-5c42-451e-9518-fc769018a2b9@cherry.de>
- <41c792ab-1166-4554-9cad-c790d7a766f2@softathome.com>
-Date: Mon, 30 Nov 2026 20:27:43 -0600
-Message-Id: <179609206382.3054856.12311993619038910509.b4-reply@b4>
+Cc: u-boot@lists.u-boot-project.org, trini@konsulko.com, 
+ alpernebiyasak@gmail.com, philippe.reynes@softathome.com
+In-Reply-To: <20261123113502.1241900-1-paul.henrys_ext@softathome.com>
+References: <20261120162440.GF3176972@bill-the-cat>
+ <20261123113502.1241900-1-paul.henrys_ext@softathome.com>
+Date: Mon, 30 Nov 2026 21:26:45 -0600
+Message-Id: <179609560520.3054856.8094133256197665086.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3850; i=dlechner@baylibre.com; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7863; i=dlechner@baylibre.com; 
  h=from:subject:message-id;
- bh=6ll3KGtDt0Qja+DMCe5KkGTqjWv+dbXKqE/W/+vdCRE=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrDjCgr8UhoqRFUX0sMvjJ/8wClP+O6vBkt70FS
- ukrP+qvhp2JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaw4woBYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AHzEIAIgNXBgI4WQf/9nmWSmzh0t4nB88L5jkgOnhUgf
- JStNAkmC0oU0FSDw2zROt2+AseON5dgswtly0yePHLLUqSrE4C6jEj2Z9M1V4GWBhwFbXeU8qBB
- p0cL1Cn/pOR3LrhuKYHdrONYJ3Hf/LbXK6SbhGcDhyhc1npYJLmzxIWrleD2OFc50tQuSywmi7S
- 10pueezxCXEFBRKNRhsE8J+9ULJPlll41jy0jjw8oBy3ixPm9Y7gRQVkzJy1pqqgYQRfabwkqnn
- Hs0YRlKB6E1K1gnW6NgA7nwPH7mcrO7t3QqUmXnhh4JcxbyZVXEfsoZc+Po+LYzr4ivbwEuOmJL
- 76KQ=
+ bh=gS8EsHyGdSV6B59w1vaqJlIgD2PUd71Lk3sgmrXmexQ=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrDj54z01F18fJ0+/Ih3s4wyR/Jm7lEt7O7qZkd
+ uXnIbNnYz2JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaw4+eBYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/Avt4IAKCfpK50+FW8OtM7tyynW6oHWdcZU3CCuoaTRQD
+ iIUPEzT/nWxemFHl9BtnuKH8HYvl/Bsp5Ag9Hh8FE22gk7Y+qtvrqJbUiieQA8FSMY09GNk+7GT
+ FP4raLYwT5OBnRRRzjqHZ/dY2AUut70Lf1dnzFHFkpsKtJVmlajWoXhiYwOaK7GNdwJG6fRm8xu
+ c5bznQKJtHi+6U6yvwCqn5Nq9mdaRqTgFJeiI7G3josxmj9PoVxAbrHemmrWoJoKXxKM7HZbEdY
+ YDLOqEdzpbi2JZovbEzIgtLFicAIarQPlKqauGP13c+3ncJEgWFeTPfHu5VW6wpiIkR/y6bHnTi
+ akmE=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -176,104 +172,218 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-11-23 18:21:14+01:00, Paul HENRYS wrote:
-> Hi Quentin,
+> Add an optional sign-size property to the pre-load entry type, allowing
+> users to sign only a leading portion of the image rather than the whole
+> thing. When set, only the first sign-size bytes are hashed and the
+> image_size field in the pre-load header is set accordingly.
 > 
-> On 23/11/2026 10:41, Quentin Schulz wrote:
-> 
-> > Hi Paul,
-> >
-> > On 11/20/26 4:47 PM, Paul HENRYS wrote:
-> >
-> > question: why suddenly the check on 'data' property?
-> >
-> > This seems like a different kind of fix, where we don't overwrite a data
-> > property already present in the FIT. I'm not even sure that's correct as
-> > binman has support for replacing entries in an image, and I'm assuming
-> > it should change the content of the data property as well.
-> 
-> I was looking at something else and noticed an empty 'data' property was 
-> added to the final FIT image generated by binman when using the property 
-> data with "/incbin/" in the dts file passed to binman:
-> 
-> /dts-v1/;
-> / {
->      binman {
->          fit {
->              fit,external-offset = <0x1000>;
-> 
->              images {
->                  my-image {
->                      data = /incbin/("myfile.bin");
->                  };
->              };
->          };
->      };
-> };
-> 
-> When generating a FIT with such a config file passed to binman, trying 
-> to decompile the intermediate DTB with dtc generate the following error:
-> $ dtc -I dtb -O dts build/fit.itb
-> <stdout>: ERROR (duplicate_property_names): /images/fdt:data: Duplicate 
-> property name
-> ERROR: Input tree has errors, aborting (use -f to force output)
-> 
-> This being said, it might be that /incbin/ together with the data 
-> property should not be used to generate FIT images with binman. When 
-> using blob entry, the FIT image does not have the empty data property 
-> when storing the data externally. Nonetheless, I am also not sure blob 
-> entry should be used directly as mentioned in tools/binman/etype/blob.py.
+> This modification is particularly useful when signing FIT images whose
+> data are stored externally to the FIT and hashes are already
+> calculated and stored in the FIT header.
 
-Given the way that the binman node is currently appended to the u-boot
-devicetree, using /incbin/ would mean that a copy of the kernel or whatever
-myfile.bin is would end up in the u-boot devicetree. So I agree that we should
-not be doing that. A blob-ext (or blob) subnode with filename is the normal way.
+Looking at the big picture, I'm wondering if sign-size is the best approach here.
+It seems like a number that would need to be calculated at build time rather
+than being a fixed number that never changes. Otherwise it seems like someone
+might forget to change this when the image size changes and end up with a
+security hole because part of the FIT image would no longer be signed.
 
-So a fix could be to just not allow a data property in the first place.
-Something like:
+If the point is to not sign external data, maybe we could have a flag instead
+e.g. `only-sign-fit-tree` that indicates only the FIT tree should be signed and
+not the external data, and we could use that to set sign_size accordingly.
 
----
-diff --git a/tools/binman/etype/fit.py b/tools/binman/etype/fit.py
---- a/tools/binman/etype/fit.py
-+++ b/tools/binman/etype/fit.py
-@@ -32,11 +32,12 @@ class Entry_fit(Entry_section):
- 
-     This calls mkimage to create a FIT (U-Boot Flat Image Tree) based on the
-     input provided.
- 
-     Nodes for the FIT should be written out in the binman configuration just as
--    they would be in a file passed to mkimage.
-+    they would be in a file passed to mkimage, except that image contents come
-+    from subnodes (e.g. ``blob-ext``), not a 'data' property.
- 
-     For example, this creates an image containing a FIT with U-Boot SPL::
- 
-         binman {
-             fit {
-@@ -600,10 +601,13 @@ class Entry_fit(Entry_section):
-             """
-             rel_path = node.path[len(base_node.path):]
-             in_images = rel_path.startswith('/images')
-             has_images = depth == 2 and in_images
-             if has_images:
-+                if 'data' in node.props:
-+                    self._raise_subnode(node, "'data' property not supported, "
-+                                        "use a subnode such as blob-ext")
-                 # This node is a FIT subimage node (e.g. "/images/kernel")
-                 # containing content nodes. We collect the subimage nodes and
-                 # section entries for them here to merge the content subnodes
-                 # together and put the merged contents in the subimage node's
-                 # 'data' property later.
----
+> 
+> Signed-off-by: Paul HENRYS <paul.henrys_ext@softathome.com>
+> ---
+> Changes for v2:
+> - Refactore the code and only use self.sign_size
+> - Rewrite lengthy AI comments
+> 
+>  tools/binman/etype/pre_load.py                | 20 ++++++---
+>  tools/binman/ftest.py                         | 41 +++++++++++++++++++
+>  .../pre_load_ecdsa_sign_size_too_large.dts    | 23 +++++++++++
+>  .../pre_load_rsa_sign_size_too_large.dts      | 23 +++++++++++
+>  .../test/security/pre_load_sign_size.dts      | 23 +++++++++++
+>  5 files changed, 124 insertions(+), 6 deletions(-)
+>  create mode 100644 tools/binman/test/security/pre_load_ecdsa_sign_size_too_large.dts
+>  create mode 100644 tools/binman/test/security/pre_load_rsa_sign_size_too_large.dts
+>  create mode 100644 tools/binman/test/security/pre_load_sign_size.dts
+>
+> diff --git a/tools/binman/etype/pre_load.py b/tools/binman/etype/pre_load.py
+> index 7890c1c62a8..8d4442a38f5 100644
+> --- a/tools/binman/etype/pre_load.py
+> +++ b/tools/binman/etype/pre_load.py
+> @@ -53,6 +53,7 @@ class Entry_pre_load(Entry_collection):
+>          - key-name: Filename of the private key to sign
+>          - header-size: Total size of the header
+>          - version: Version of the header
+> +        - sign-size: Number of bytes of the image to sign (optional).
+>  
+>      This entry creates a pre-load header that contains a global
+>      image signature.
+> @@ -86,6 +87,7 @@ class Entry_pre_load(Entry_collection):
+>          self.key_name = fdt_util.GetString(self._node, 'key-name')
+>          self.header_size = fdt_util.GetInt(self._node, 'header-size')
+>          self.version = fdt_util.GetInt(self._node, 'version')
+> +        self.sign_size = fdt_util.GetInt(self._node, 'sign-size', 0)
 
-With a test, of course.
+I would suggest to use None as the default value (which is already the default
+if the arg is omitted). It will be more obvious that it means the optional
+property was not provided rather than letting readers try to figure out what 0
+means.
+
+>  
+>      def ReadNode(self):
+>          super().ReadNode()
+> @@ -106,9 +108,12 @@ class Entry_pre_load(Entry_collection):
+>          if key.size_in_bytes() != RSAS[sign_name]:
+>              self.Raise("The key " + self.key_name + " doesn't have the expected size")
+>  
+> -        # Compute the hash
+> +        # Compute the hash (over the full image or only the first sign_size bytes)
+> +        self.sign_size = self.sign_size if self.sign_size else len(self.image)
+
+We should not write over self.sign_size here. ProcessContents() runs multiple
+times in which it is possible for len(self.image) to change. Can just use a
+local variable.
+
+> +        if self.sign_size < 0 or self.sign_size > len(self.image):
+> +            self.Raise(f"sign-size {self.sign_size} is invalid: must be between 0 and {len(self.image)}")
+>          hash_image = SHAS[hash_name].new()
+> -        hash_image.update(self.image)
+> +        hash_image.update(self.image[:self.sign_size])
+>  
+>          # Compute the signature
+>          if padding_name is None:
+> @@ -132,7 +137,7 @@ class Entry_pre_load(Entry_collection):
+>  
+>          version = self.version
+>          header_size = self.header_size
+> -        image_size = len(self.image)
+> +        image_size = self.sign_size
+>          ofs_img_sig = 64 + len(sig)
+>          flags = 0
+>          reserved0 = 0
+> @@ -164,9 +169,12 @@ class Entry_pre_load(Entry_collection):
+>          if key.pointQ.size_in_bytes() * 2 != ECDSAS[sign_name]:
+>              self.Raise("The key " + self.key_name + " doesn't have the expected size")
+>  
+> -        # Compute the hash
+> +        # Compute the hash (over the full image or only the first sign_size bytes)
+> +        self.sign_size = self.sign_size if self.sign_size else len(self.image)
+> +        if self.sign_size < 0 or self.sign_size > len(self.image):
+
+And I think we can do this check once in _CreateHeader() rather than duplicating
+here and above.
+
+And I think GetInt() only returns unsigned, so we don't need to check for < 0.
+
+> +            self.Raise(f"sign-size {self.sign_size} is invalid: must be between 1 and {len(self.image)}")
+>          hash_image = SHAS[hash_name].new()
+> -        hash_image.update(self.image)
+> +        hash_image.update(self.image[:self.sign_size])
+>  
+>          # Compute the signature
+>          signer = DSS.new(key, 'fips-186-3')
+
+
+...
+
+> diff --git a/tools/binman/test/security/pre_load_ecdsa_sign_size_too_large.dts b/tools/binman/test/security/pre_load_ecdsa_sign_size_too_large.dts
+> new file mode 100644
+> index 00000000000..aefcf287104
+> --- /dev/null
+> +++ b/tools/binman/test/security/pre_load_ecdsa_sign_size_too_large.dts
+> @@ -0,0 +1,23 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +
+> +/dts-v1/;
+> +
+> +/ {
+> +	#address-cells = <1>;
+> +	#size-cells = <1>;
+> +
+> +	binman {
+> +		pre-load {
+> +			content = <&image>;
+> +			algo-name = "sha256,ecdsa521";
+> +			key-name = "ecdsa521.pem";
+> +			header-size = <4096>;
+> +			version = <0x11223344>;
+> +			sign-size = <8>;
+
+Should we make the test more realistic by using a sign-size that matches the
+actual size of the image?
+
+> +		};
+> +
+> +		image: blob-ext {
+> +			filename = "refcode.bin";
+> +		};
+> +	};
+> +};
+> diff --git a/tools/binman/test/security/pre_load_rsa_sign_size_too_large.dts b/tools/binman/test/security/pre_load_rsa_sign_size_too_large.dts
+> new file mode 100644
+> index 00000000000..5b547c09aa6
+> --- /dev/null
+> +++ b/tools/binman/test/security/pre_load_rsa_sign_size_too_large.dts
+> @@ -0,0 +1,23 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +
+> +/dts-v1/;
+> +
+> +/ {
+> +	#address-cells = <1>;
+> +	#size-cells = <1>;
+> +
+> +	binman {
+> +		pre-load {
+> +			content = <&image>;
+> +			 algo-name = "sha256,rsa2048";
+> +			 key-name = "dev.key";
+> +			 header-size = <4096>;
+> +			 version = <0x11223344>;
+> +			 sign-size = <8>;
+
+nit: remove the extra leading spaces
+
+> +		};
+> +
+> +		image: blob-ext {
+> +			filename = "refcode.bin";
+> +		};
+> +	};
+> +};
+> diff --git a/tools/binman/test/security/pre_load_sign_size.dts b/tools/binman/test/security/pre_load_sign_size.dts
+> new file mode 100644
+> index 00000000000..fb99349323a
+> --- /dev/null
+> +++ b/tools/binman/test/security/pre_load_sign_size.dts
+> @@ -0,0 +1,23 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +
+> +/dts-v1/;
+> +
+> +/ {
+> +	#address-cells = <1>;
+> +	#size-cells = <1>;
+> +
+> +	binman {
+> +		pre-load {
+> +			content = <&image>;
+> +			 algo-name = "sha256,rsa2048";
+> +			 key-name = "dev.key";
+> +			 header-size = <4096>;
+> +			 version = <0x11223344>;
+> +			 sign-size = <4>;
+
+ditto
 
 -- 
 David Lechner <dlechner@baylibre.com>
