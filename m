@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6177606A31A
-	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 04:16:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32F45606A32F
+	for <u-boot@archiver.kernel.org>; Tue,  1 Dec 2026 04:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zqbbjEHm;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=F/5GkciI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ha3jmd6o;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=jAusn8gX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 80F2C80FDE;
-	Tue,  1 Dec 2026 04:16:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 612E440753;
+	Tue,  1 Dec 2026 04:24:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZZZyBqlzxbJY; Tue,  1 Dec 2026 04:16:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 654FA80E63
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796098610;
-	b=Msb5Vqw0iFcrZwPwVqC4VsbQf1mSbr6f6g7HzwwjWXd8hlN8RekDNwNvTQb4tfrk1bft
-	 W31go3yaON2Z/w8qvfC3JhmDlpbBcVJ0CqZnUrWRcFuA/dNfqh1uGTSPOrocK99s4wRkP
-	 xuKsj8od1ms/BDDAf9aR1USuDa8p1lT9HbTLL6C76Sor7UNTU04eL7Hn0XdJ6TmaCFZsp
-	 FJxzx/8lg5+xuh/XmRllkYJ+VVYchef5F07FUnm7OJO6t7XAuArJtHA9B3xhjH5V4nVOQ
-	 ODgtjV3CwqcmG/tAgQYVGJavx5tKgnyNXQZkVO7wNTVJHoe68bC54aW1fvbg7P4JGqA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RlePah7zAMzX; Tue,  1 Dec 2026 04:24:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5C4A54074D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796099040;
+	b=VNeo4B/iKyil979NkygKElMxjiWOIWTpFJQPpqGZNsoBlfWxG1whiq+edmpWboadm4dO
+	 BVzG7J7ribo/11r2JzV0CIjogb3Ax6fpgsMI8aZ1RMlaiXWFJqjznmXvEHQf2FAGi/qJ7
+	 Ph9gL7rGclLGvdRpxlmRz/BpdppEIamTh/3dDQeJF8KvDTZ3BT33Mw7kTb1r3qhh3yON8
+	 9Nx/x8leOqosvTgMwCPyrXkNZ3IksHV6Ygb33Ut5uaxvJBCi0nVzbewhN65+/QNyrJcUp
+	 8JdOHh3sKHbKymgOnABXK5ulgc8NiEWZBEJ8w6V2GzaY+g/UDOLNJgJtrTPMGGVgAEw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796098610;
+	c=relaxed/relaxed; t=1796099040;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,87 +32,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=rf8lGh02CXt6Fa/GXdKMOqUdtpRE72BlAjhCMzEqNYs=;
-	b=FiZYjpMH41uObmA+ij6o69CCM5Luy6e5dHTmelamDHHqIf1/TCKpHFJ7zbVlCK84foii
-	 N70aEtiXckMCh9J5KSujgwrGklKl2nePrLGZ5FK2WHhefuJkc5Jkz9SGAbtPgzrYr/AIv
-	 rsZdnEVGIzCZQplFqRKOqFGOW9BCpTqOA2N9azOKpS1iiWIXTCJJ+1RH6on3yTYvnEKHL
-	 2+jiWXAMCrNz3K6sVLbYZ2DjxcnvFBrc3zinsuBX55936Ed/G39rdDsGNXAWSsF2xi82v
-	 0Fy1fUx6Bmm/53WZyuwhvpIyvDGQ3CaO4gzLKx9uSIpSUbo0BNJn7y9sCAfF0F1QO8g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=01pC8rxy8Xf3rTZYSXSTcRWWd3rC4muWXayCzAXigo8=;
+	b=aBjnsQXtqJsWku2vjKyFwj2b21cPi/C8i3zMjQ14i3YamT5WkIi8DZ5mMhSDeb8nT99H
+	 OjXva/hijrzWah8dMpD3ZzuOne6q1cvlHZYa7wzvYB5cJhSuJkdSYACc65qO2potvJdto
+	 C4vzOx5BBmaGQkEp9eB8/Pbs2OdM7Jpv2rTBBULl+5qIENf9urO2zmYkxDd11kQqm9lsz
+	 bTz4LVpyYmSEjGIOx1mo7/7ZfYnetluRvi9gWK9+HPCIFnmAwqvOYj6eMD+ab4gnos2AM
+	 PiLv/lAvQIFi3HKQLhK03VOiLXliV1nZgxB89yrIuMH6ULJ8tvsCrgUwD7TjKKYf9dQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796098610;
-	bh=rf8lGh02CXt6Fa/GXdKMOqUdtpRE72BlAjhCMzEqNYs=;
+	d=lists.u-boot-project.org; s=default; t=1796099040;
+	bh=01pC8rxy8Xf3rTZYSXSTcRWWd3rC4muWXayCzAXigo8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=zqbbjEHmMCFWNXigpbwvBvOmHTm2KUHM+nFjR398p+WNGNzks1RTtwMycde+ClofO
-	 n5q8GOBJRqXgX6MuI5rP+fLhrC3vXcz7U2yEcHQeO0yOMxt/P9t+u09x70DOH5RAlY
-	 GND/k+VYYbNXCak5H2HKF0Je4+dGfGsMH7h/XwbnuM+MypCOoOtYv4b+/+8k4b3eXQ
-	 RoPQIDZF6bEeXiZ8SvSSdurLalh+5bYuUeOn8cDhMKD3iB9LyMxX+L7DvHAiekfTYX
-	 DOA8LfWFqBbyQrRiWTP7Lp4FXYDW+5wHe1uszCZCNWPDhBfbGDJFGZeLYreeYgCrQV
-	 YerHoSO0iHixg==
+	b=ha3jmd6oFdE56ku2//SPdPakd5k8KXMYG7WjrZZKn0I3RtOOJ9xP+pfuciK+1kBt7
+	 Z+0ha6A88nBPIcDjGdA7fn6KWZp7yoTGN2fTOjlC0kVLWR/bMcOuGkE9K8nUIi/mdK
+	 TJOAxAEq1dx1DQakQTa4ASu3Vv6bNwzDHfD6xJMMUQCoxeasgyYs86iXBYiU3Glwil
+	 UtzEOXzMbhy9aAWn0GXjRVcaHegQj69Cwo/MzEFnM2Dcj6R+BUoMQU9srFTcvDrFM1
+	 /z2QjTghgFRsGl5SLz6xm3G/PYayz9QhHODLWXVneVBOxBtqP4SIxOCvviUA2jmyCN
+	 mkuz1F5T484Ug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 654FA80E63;
-	Tue,  1 Dec 2026 04:16:50 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2F871373
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:16:49 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5C4A54074D;
+	Tue,  1 Dec 2026 04:24:00 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id DA2AB325
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:23:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 20E2860771
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:16:49 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B9D334018D
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:23:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u0PWRDhfIb9f for <u-boot@lists.u-boot-project.org>;
- Tue,  1 Dec 2026 04:16:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D94376076D
-Authentication-Results: smtp3.osuosl.org; arc=none
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dC3Gb-CKVycs for <u-boot@lists.u-boot-project.org>;
+ Tue,  1 Dec 2026 04:23:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8AAC940024
+Authentication-Results: smtp2.osuosl.org; arc=none
  smtp.remote-ip="2a00:f820:417:0:178:251:229:89"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2a00:f820:417:0:178:251:229:89; helo=mx.nabladev.com;
  envelope-from=hs@nabladev.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
  header.from=nabladev.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256
- header.s=dkim header.b=F/5GkciI
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com
+ header.a=rsa-sha256 header.s=dkim header.b=jAusn8gX
 Received: from mx.nabladev.com (mx.nabladev.com
  [IPv6:2a00:f820:417:0:178:251:229:89])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D94376076D
- for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:16:46 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8AAC940024
+ for <u-boot@lists.u-boot-project.org>; Tue,  1 Dec 2026 04:23:57 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 6CDA0107DA7; Tue, 01 Dec 2026 05:16:40 +0100 (CET)
+ with ESMTPSA id 9A629107DA7; Tue, 01 Dec 2026 05:23:50 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
- s=dkim; t=1796098601;
+ s=dkim; t=1796099031;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:content-language:in-reply-to:references;
- bh=rf8lGh02CXt6Fa/GXdKMOqUdtpRE72BlAjhCMzEqNYs=;
- b=F/5GkciIiV9+fBj5dGc9cMjF/3SCAGCH25g5swfRxVApAYYl0BT48p2nhdNQsIngvNk/nm
- Ca5dWYP3bB0tdjz1VoNKquW4IJSVJChYKZVTnF3l+QOBrJ+JazqcQomfq7KBhJuXfkz9+G
- oVOMn8jdaQFwcc5aNICvJ3MAudVqGHO89rZKVxc+JyXpqNWbmVWI7XlJE1jLQ2ofX4OJFh
- OMCxgRkgXbf6j7cVMLNPq9bd2QK3Yhbd8fYH/zBGeTn8CXvOgD81E2KKQ6ByuFLKNLHxYK
- p07dZgyCMXe/QRFCZHuR/plUmWdcLs2MNgfxXIkjsEyWhtPqX0P4YkMBg1zuhw==
-Message-ID: <96c0cac9-e248-7b64-e653-de22dced5ffa@nabladev.com>
-Date: Tue, 1 Dec 2026 05:16:39 +0100
+ bh=01pC8rxy8Xf3rTZYSXSTcRWWd3rC4muWXayCzAXigo8=;
+ b=jAusn8gXp9ZO6E8oLO3oFa6hprA0FYgvsbEPEe9YrmgMsKMqx4nJjX4tUIA379GOg0q2jW
+ Py6u/9WZnIn3XnArlHLI9Nqc75Z7wCdr7Svvg1L56MWThI1VShnBIk3pQ2ZO1czjPsPJD/
+ G23J4Wkiyvf4/TawuYNJnUas8FoVia1ZxYPdCqstwBIbVYKIN2nl6Rsa7WSnp/R4EXzvfF
+ roHCd8CA6YqoDRvG4sOUAF+s1B62SVFXLCncfx8hw+w2fUMaN1P4McoRqrDhdY6xXx7Q4V
+ ov8GQYulKWra9HWHFeqB1mE6fVCR0B6+dmjC9rpQrgWAQdgIpTzt6quEwNk92w==
+Message-ID: <d73dc77b-bd0d-b4fd-de93-1d5e956c31a2@nabladev.com>
+Date: Tue, 1 Dec 2026 05:23:49 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.2.0
-Subject: Re: [PATCH v2] serial: mpc8xx: cap SMC receive buffer length
+Subject: Re: [PATCH v2] i2c: mux: Inherit bus speed from parent when
+ clock-frequency is missing
 Content-Language: en-US
-To: Bradley Morgan <bradley.morgan@linux.dev>, Jaeyeong Lee
- <lee@jaeyeong.cc>, Christophe Leroy <chleroy@kernel.org>
-Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>
-References: <179024275173.70674.16356876476594066413@proton.me>
- <179579209485.3201180.9953622119991566579.u-boot@jaeyeong.cc>
- <f917b336-db53-4bfa-9caf-11827755ff03@kernel.org>
- <179582176494.3807001.3645437772294577275.u-boot-v2@jaeyeong.cc>
- <1c11e94f-7437-07b6-3ffb-d73aa6c4aa78@nabladev.com>
- <FC851B46-F2DF-45D1-A28A-BF25E3891874@linux.dev>
+To: Michal Simek <michal.simek@amd.com>, u-boot@lists.u-boot-project.org,
+ git@amd.com
+Cc: Tom Rini <trini@konsulko.com>
+References: <8b492db4abfec0da73d421c9e290a03629e7444c.1796031232.git.michal.simek@amd.com>
 From: Heiko Schocher <hs@nabladev.com>
-In-Reply-To: <FC851B46-F2DF-45D1-A28A-BF25E3891874@linux.dev>
+In-Reply-To: <8b492db4abfec0da73d421c9e290a03629e7444c.1796031232.git.michal.simek@amd.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -128,56 +124,117 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Bradley,
+Hello Michal,
 
-On 30.11.26 17:15, Bradley Morgan wrote:
-> On 30 November 2026 05:19:46 GMT, Heiko Schocher <hs@nabladev.com> wrote:
->> Hello Jaeyeong,
->>
->> On 28.11.26 00:22, Jaeyeong Lee wrote:
->>> The MPC8xx serial object starts at DPRAM offset 0x800 while the SPI
->>> receive descriptor starts at 0x840. The serial receive buffer begins
->>> after two buffer descriptors and an index, and is followed by the
->>> transmit byte.
->>>
->>> Cap SYS_SMC_RXBUFLEN at 32 for all configurations. This keeps the
->>> complete serial object below the SPI descriptor area without coupling
->>> the serial configuration to the SPI driver. Document the constraint
->>> next to the DPRAM layout.
->>>
->>> Link:
->> https://lore.kernel.org/u-boot/179024275173.70674.16356876476594066413@proton.me/
->>> Signed-off-by: Jaeyeong Lee <lee@jaeyeong.cc>
->>> ---
->>> Changes in v2:
->>> - Cap SYS_SMC_RXBUFLEN at 32 regardless of whether SPI is enabled.
->>> - Drop the static assertion and document the limit near CPM_SPI_BASE.
->>>
->>>    arch/powerpc/include/asm/cpm_8xx.h | 1 +
->>>    drivers/serial/Kconfig             | 1 +
->>>    2 files changed, 2 insertions(+)
->>
->> Thanks!
->>
->> Reviewed-by: Heiko Schocher <hs@nabladev.com>
+On 30.11.26 10:33, Michal Simek wrote:
+> Every i2c mux channel is a UCLASS_I2C device, so i2c_post_probe() reads
+> clock-frequency from the channel node. Channel nodes usually do not
+> describe it and the I2C_SPEED_STANDARD_RATE fallback is propagated via
+> i2c_mux_bus_set_bus_speed() to the upstream controller. That silently
+> lowers e.g. 400kHz configured on the controller to 100kHz as soon as
+> any device behind the mux is probed.
 > 
-> thanks for reviewing you lot, mind reviewing Jaeyeongs second patch? I
-> suggested
-> it being a series so it'll be easier for me to apply
+> Keep using clock-frequency when it is present on the channel node but
+> otherwise take the speed from the upstream bus without reprogramming
+> the controller. Add get_bus_speed() to the mux bus to report the speed
+> of the upstream bus which also handles nested muxes.
+> 
+> Signed-off-by: Michal Simek <michal.simek@amd.com>
+> ---
+> 
+> Changes in v2:
+> - Check parent (Heiko)
+> 
+>   drivers/i2c/i2c-uclass.c           | 28 +++++++++++++++++++++++-----
+>   drivers/i2c/muxes/i2c-mux-uclass.c |  9 +++++++++
+>   2 files changed, 32 insertions(+), 5 deletions(-)
 
-you mean:
+Applied to u-boot-i2c, azure build is fine:
 
-"[PATCH] powerpc: mpc8xx: remove unused I2C DPRAM definitions"
+https://dev.azure.com/hs0298/hs/_build/results?buildId=229&view=results
 
-looks fine, just added my Reviewed-by
+Thanks!
 
 bye,
 Heiko
+> 
+> diff --git a/drivers/i2c/i2c-uclass.c b/drivers/i2c/i2c-uclass.c
+> index bb32ebd9981f..fa9eb5f258d1 100644
+> --- a/drivers/i2c/i2c-uclass.c
+> +++ b/drivers/i2c/i2c-uclass.c
+> @@ -729,14 +729,32 @@ static int i2c_pre_probe(struct udevice *dev)
+>   static int i2c_post_probe(struct udevice *dev)
+>   {
+>   	struct dm_i2c_bus *i2c = dev_get_uclass_priv(dev);
+> +	struct udevice *parent = dev_get_parent(dev);
+> +	u32 speed;
+> +	int ret;
+>   
+> -	if (dev_has_ofnode(dev)) {
+> -		i2c->speed_hz = dev_read_u32_default(dev, "clock-frequency",
+> -						     I2C_SPEED_STANDARD_RATE);
+> -	} else {
+> -		i2c->speed_hz = I2C_SPEED_STANDARD_RATE;
+> +	/* An explicit clock-frequency always wins */
+> +	if (dev_has_ofnode(dev) &&
+> +	    !dev_read_u32(dev, "clock-frequency", &speed)) {
+> +		i2c->speed_hz = speed;
+> +		return dm_i2c_set_bus_speed(dev, i2c->speed_hz);
+>   	}
+>   
+> +	/*
+> +	 * A mux channel without clock-frequency inherits the upstream
+> +	 * bus speed instead of forcing the default rate onto the controller.
+> +	 */
+> +	if (parent && device_get_uclass_id(parent) == UCLASS_I2C_MUX) {
+> +		ret = dm_i2c_get_bus_speed(dev);
+> +		if (ret < 0)
+> +			return ret;
+> +		i2c->speed_hz = ret;
+> +
+> +		return 0;
+> +	}
+> +
+> +	i2c->speed_hz = I2C_SPEED_STANDARD_RATE;
+> +
+>   	return dm_i2c_set_bus_speed(dev, i2c->speed_hz);
+>   }
+>   
+> diff --git a/drivers/i2c/muxes/i2c-mux-uclass.c b/drivers/i2c/muxes/i2c-mux-uclass.c
+> index 7f4eb914af2e..1a00f79764ef 100644
+> --- a/drivers/i2c/muxes/i2c-mux-uclass.c
+> +++ b/drivers/i2c/muxes/i2c-mux-uclass.c
+> @@ -169,6 +169,14 @@ static int i2c_mux_bus_set_bus_speed(struct udevice *dev, unsigned int speed)
+>   	return ret ? ret : ret2;
+>   }
+>   
+> +static int i2c_mux_bus_get_bus_speed(struct udevice *dev)
+> +{
+> +	struct udevice *mux = dev->parent;
+> +	struct i2c_mux *priv = dev_get_uclass_priv(mux);
+> +
+> +	return dm_i2c_get_bus_speed(priv->i2c_bus);
+> +}
+> +
+>   static int i2c_mux_bus_probe(struct udevice *dev, uint chip_addr,
+>   			     uint chip_flags)
+>   {
+> @@ -213,6 +221,7 @@ static const struct dm_i2c_ops i2c_mux_bus_ops = {
+>   	.xfer		= i2c_mux_bus_xfer,
+>   	.probe_chip	= i2c_mux_bus_probe,
+>   	.set_bus_speed	= i2c_mux_bus_set_bus_speed,
+> +	.get_bus_speed	= i2c_mux_bus_get_bus_speed,
+>   };
+>   
+>   U_BOOT_DRIVER(i2c_mux_bus) = {
+> ---
+> 
+
 -- 
 Nabla Software Engineering
 HRB 40522 Augsburg
