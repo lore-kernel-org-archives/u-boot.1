@@ -1,47 +1,39 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D09606A333
-	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 08:12:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 846FB606A68E
+	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 08:53:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eY7AXGI9;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dh8a4+Kt;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXlrvo9P
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C1D7E408F9;
-	Wed,  2 Dec 2026 08:12:33 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4916F80F41;
+	Wed,  2 Dec 2026 08:53:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KNXbbbMryQKZ; Wed,  2 Dec 2026 08:12:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B4075408E3
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796199152;
-	b=j9IOCanR2QOkQLKti5EeutnLsmJfJRHyS4W8yi/tPXzXoVFbKZbcWyWByT6oh7617csj
-	 J1zoyngaqIr+YfZiKmzxmD2VML8/jVvaphcd6sdr2MfKeP1N0vxJ8qfH/rNxdo6GUoZua
-	 7esZzp5Kvu8GFzx0N7Uy43LvWDfzJanpWb1m1+dT9srScPKEDfVWET5FcaMW64Lw6LzCK
-	 g68hdkzARzbg3RHoq6utUT2xSsds5YqiRtoOG3CxdYDE9aDnFQz/1k0SS33jMhAvEAslk
-	 2wnqC3JqvtEWcqt5lbJL5OTsQwpwPdMBs9ju1TY+MdVmc7Wz8ePZtqUiUwdvxTV8Svw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KrW4pKQP2UN9; Wed,  2 Dec 2026 08:53:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4959B80F27
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796201580;
+	b=LWD2mmlJqmSCHLIjimUzB0VuNr+cL0TM9/XnzfS4x409xoToATewnZkaaGvwiklgoNRD
+	 Hqv4TQkk7JLIjUCkzeBpPukKQqiXnoh+MI0jHgveqDbfMCy4GM1Hr/c8QpzrTJ8ZYGfpe
+	 ml5X/Cwhx99XQ4RoEg3jYBDDt0m6I2cNG6fcGtbFXt+L9tQdrbiglle5zdHSv6/a8aPEZ
+	 GnIE2q5MLcS4rACTXm8JS7PNg72Jb3O5Pg7iHQH/KMNq+zw6/B/9Ah+6jWnml///wwyD9
+	 DU7/RDVQPYAJZSCj24zCayFsv1u3phDpMc0rNx3ZATJe2z9OxRiRTSHpOmyWk11a+VA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796199152;
+	c=relaxed/relaxed; t=1796201580;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:DKIM-Signature:Authentication-Results-Original:
-	 Received:Received:Message-ID:Date:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 Received-SPF:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
@@ -55,161 +47,138 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=hi6hTlcTT+JjQrHrqEZWH9vpltWrIVPhOfEZOBgNyJs=;
-	b=GLvY3amF2jllxoxG8kISkIrSDHsG2DFwwG3UrWV2LdrV2pzG5qbJLSUH1+FjgFlCjXNG
-	 usYpEYGMq3d3EDDkVLqH8nrpVBSzIWmrcPfPDjtVPfR1kGfwAhXIfik01Qb6q7Rvd9/Ne
-	 QszNySqDi/s75X5/C0aGLQ7H176DfGtSpeYvGiVnQIA0xEga4n4idfK0y3RphgadZTHbV
-	 LXfpLwnwMfBK46HGE0fXXVGIwCOR+V5689dnsIYnzqvqVMhx1TptqQ6bBqk7SB932mqH/
-	 zAGzlPOPc+u04gI5ZQciFswHablfPHC23GAT2hQOIcotAu+8XIwirMkChgZMkUyScmg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik;
+	bh=YFj+jvAGksGnOi404W8wtFQOBuZmuqw6NZ3OXnLaWeg=;
+	b=C/jBkEZWaEQ9q/unoLffTl3ALkSO/qUcOs9d1uMAptBrslh4pW5s2ILmm4Y8cAAswtfL
+	 eMd3yg/bIYdKsRvWy/DAdmvNbkFDitwEKbmk2w0OxdReKwj7TF4QDqWwXHnv/kKp11Wfr
+	 yfkIo6YzieIZOgtiAKMuSawDwt6NRDXZeK23mDAIXfzrNpC6MW8FIslVq947EMK7EAke3
+	 lIoaXLoIUOmopZXWwP6H+H/K9APj992t0+XdXfEcZ9aje+1MJaZucB9fvl0QPXdO22O/m
+	 /j60QzoHnEDSwzjXSbAIZuDu+XzMY1UGtYPizNn78gFD49cja0Cwuj91XDUh9Grlrlg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXlrvo9P;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796199152;
-	bh=hi6hTlcTT+JjQrHrqEZWH9vpltWrIVPhOfEZOBgNyJs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=eY7AXGI9UsA5o6h5dNWz3CU9MRB0n1ySLPyXchww0g2AUQlVPZ8qMcyvABn5N/xw6
-	 E2IgaQe6pDhUB/GqlFUZSJIC1YTHlBNICuUtEaSQfvIk/tYdw5THdc/W9A6kpIJL7m
-	 0KnNYAcz/ajHa8/+bTNqyplc55PJqCmJEC3M2lw149LiR8FZA65QMELahR/nQz/e9G
-	 Agqj/UTAWnv5DWHXBrrPEwx0m1D2nXBdPgOX1P9jVJmIlPyKbLRY4ANEPUqNuhzH65
-	 Co0S9sZ8pKwfnWgzk8kOp/6M1KT//hSwMRhl1wZCNXasZpX1sieH5Ip7UYo6hlzNKy
-	 NvPee02o0MvHg==
+	d=lists.u-boot-project.org; s=default; t=1796201580;
+	bh=YFj+jvAGksGnOi404W8wtFQOBuZmuqw6NZ3OXnLaWeg=;
+	h=From:Date:Subject:To:CC:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=dh8a4+KtQyrkeLf2UJ65GJQXHRg8z3AyPW4IoJLVqsegMgdmNSZPhJGS1Omw1DVIN
+	 1bUdTxEMqFUY0HXqnTi9menNVG7A5D/ZnL8pMeHfVNf/+Ch0u7w3PUDVsyVu2xdfvf
+	 kmnYF8qgKg8UfLEiTRXH12qU3Hd3qtva4IkbDSm2T85GKiiKFovZb/NxqlwdARUcuv
+	 zrb5D/YWHsKsfP0RBVRTNuybszZgymeODPWAr7URPVnKr2yvw9T+/YBzdCw5cV5WY7
+	 d+G3CYmJTe7ehsgKkUjETzXCxPEZ32zlmV4fR4WDjBDeg5coD9zZ6Yb8XcIzHguKrs
+	 QcGoEncUi1tHQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B4075408E3;
-	Wed,  2 Dec 2026 08:12:32 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 97A112BD
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:12:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4959B80F27;
+	Wed,  2 Dec 2026 08:53:00 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1DC882BD
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:52:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7D4E0408E0
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:12:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0F80D80F28
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:52:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EWfHgcWa6EpQ for <u-boot@lists.u-boot-project.org>;
- Wed,  2 Dec 2026 08:12:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BA7BB408E3
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=2
- smtp.remote-ip="2a01:111:f403:c200::3"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wGC9kP20aWax for <u-boot@lists.u-boot-project.org>;
+ Wed,  2 Dec 2026 08:52:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 490DD80F22
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::5"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::3;
- helo=du2pr03cu002.outbound.protection.outlook.com;
- envelope-from=jerome.forissier@arm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com
- header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik; 
- dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com
- header.a=rsa-sha256 header.s=selector1 header.b=DGGKi5Ik
-Received: from DU2PR03CU002.outbound.protection.outlook.com
- (mail-northeuropeazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::3])
- by smtp4.osuosl.org (Postfix) with ESMTPS id BA7BB408E3
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:12:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
+ client-ip=2a01:111:f403:c200::5;
+ helo=duzpr83cu001.outbound.protection.outlook.com;
+ envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
+ header.s=selector2 header.b=gXlrvo9P
+Received: from DUZPR83CU001.outbound.protection.outlook.com
+ (mail-northeuropeazlp170120005.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::5])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 490DD80F22
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 08:52:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hi6hTlcTT+JjQrHrqEZWH9vpltWrIVPhOfEZOBgNyJs=;
- b=DGGKi5IkQVmvPcu+5G64jNOlVnyvJW6xStSsYoSclzHVFeon3HqxsC17dxqn929XuyMmW/ougaPXBXmEOWYsuftzAmWtdGAlL4Al3STTCoSlP3mHw3TXOwf61aHzNhKLyH7p7xK3gZwT+ZRfz8QJ7Rue7Coa8AtRVA5BvFvrPgk=
-Received: from GVZP280CA0090.SWEP280.PROD.OUTLOOK.COM (2603:10a6:150:275::12)
- by PAWPR08MB11487.eurprd08.prod.outlook.com (2603:10a6:102:509::10)
- with Microsoft SMTP Server (version=TLS1_2,
+ bh=YFj+jvAGksGnOi404W8wtFQOBuZmuqw6NZ3OXnLaWeg=;
+ b=gXlrvo9P/RD+OhxD4LGzim7BFD8gSsbhywKrlXbVYBTOropRWwrR6quDoXQ11Qi2MsU3zjnqQ1FbXuR90pks5wise58Zem26X1yu6xY7T8iTAX05gxgt3ktbSXoRhJAvlVnkgGZHXJ5WSoXRr64+k2p48y8buis0/chSmZFJ1zGMp2fv+j/U++C0asMaBG62sk8kyI4VG8udrXmwqlfWVy7xah7UHwin7hEpVEsohax0lZM0R3FgvHXt2owMihjOvdaQm1wrAosNdEuOYa5QGOSUT8ZDY2OL8EYXRheUokBL9DLbjTBo5WysVbRkX2sZPCUjQJgusd7rMZ0jjJlL7Q==
+Received: from PA7P264CA0196.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:36d::9)
+ by PAWPR10MB7847.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:364::12) with
+ Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 08:12:20 +0000
-Received: from WA1PEPF00009B37.eurprd05.prod.outlook.com
- (2603:10a6:150:275:cafe::14) by GVZP280CA0090.outlook.office365.com
- (2603:10a6:150:275::12) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 08:52:34 +0000
+Received: from ZR1PEPF0000E6B0.eurprd05.prod.outlook.com
+ (2603:10a6:102:36d:cafe::55) by PA7P264CA0196.outlook.office365.com
+ (2603:10a6:102:36d::9) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 08:12:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com;
- dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- WA1PEPF00009B37.mail.protection.outlook.com (10.167.242.36) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Wed, 2 Dec 2026 08:12:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=hi6hTlcTT+JjQrHrqEZWH9vpltWrIVPhOfEZOBgNyJs=;
- b=DGGKi5IkQVmvPcu+5G64jNOlVnyvJW6xStSsYoSclzHVFeon3HqxsC17dxqn929XuyMmW/ougaPXBXmEOWYsuftzAmWtdGAlL4Al3STTCoSlP3mHw3TXOwf61aHzNhKLyH7p7xK3gZwT+ZRfz8QJ7Rue7Coa8AtRVA5BvFvrPgk=
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
- (2603:10a6:20b:740::16) by DU0PR08MB7689.eurprd08.prod.outlook.com
- (2603:10a6:10:3a7::19) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 08:11:45 +0000
-Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
- ([fe80::29d7:e9ba:ff69:a0c3]) by AM0PR08MB11733.eurprd08.prod.outlook.com
- ([fe80::29d7:e9ba:ff69:a0c3%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 08:11:45 +0000
-Message-ID: <c7160824-8ac9-49f8-adcb-8b7085ed251f@arm.com>
-Date: Wed, 2 Dec 2026 09:11:44 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: Please pull net-next-20261201
-To: Tom Rini <trini@konsulko.com>
-Cc: u-boot@lists.u-boot-project.org, nd@arm.com
-References: <85939ff4-15f1-42c1-9ecf-b7f861c99d3d@arm.com>
- <20261201191334.GW3176972@bill-the-cat>
-Content-Language: en-US
-From: Jerome Forissier <jerome.forissier@arm.com>
-In-Reply-To: <20261201191334.GW3176972@bill-the-cat>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO4P265CA0078.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2bd::7) To AM0PR08MB11733.eurprd08.prod.outlook.com
- (2603:10a6:20b:740::16)
+ Dec 2026 08:52:34 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60)
+ smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ ZR1PEPF0000E6B0.mail.protection.outlook.com (10.167.241.87) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:52:33 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:53:51 +0100
+Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
+ 2026 09:52:31 +0100
+From: Patrice Chotard <patrice.chotard@foss.st.com>
+Date: Wed, 2 Dec 2026 09:52:29 +0100
+Subject: [PATCH] doc: add board documentation for stm32mp2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AM0PR08MB11733:EE_|DU0PR08MB7689:EE_|WA1PEPF00009B37:EE_|PAWPR08MB11487:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7d91df1d-5381-4446-702b-08df504bfc91
-x-checkrecipientrouted: true
-NoDisclaimer: true
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-ID: <20261202-upstream_stm32mp2_doc-v1-1-70897bc07169@foss.st.com>
+X-B4-Tracking: v=1; b=H4sIAEzcD2sC/yXMQQqDMBCF4avIrA1olEB6lSKSjmM7QjRkohTEu
+ xt18+BbvH8Hocgk8Cp2iLSx8DJn1GUB+HPzlxQP2aArbeo8ag2SIjnfS/KN9kH3w4Kqssa1xqA
+ li5C/IdLI/7v77h7L+pkI0xWD4zgBlZIPOXkAAAA=
+X-Change-ID: 20261202-upstream_stm32mp2_doc-096a466c9e9c
+To: <uboot-stm32@st-md-mailman.stormreply.com>,
+ <u-boot@lists.u-boot-project.org>
+CC: Patrick Delaunay <patrick.delaunay@foss.st.com>, Tom Rini
+ <trini@konsulko.com>, Kamil Lulko <kamil.lulko@gmail.com>, Dillon Min
+ <dillon.minfei@gmail.com>, Patrice Chotard <patrice.chotard@foss.st.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZR1PEPF0000E6B0:EE_|PAWPR10MB7847:EE_
+X-MS-Office365-Filtering-Correlation-Id: 204fefb1-6760-4d1a-c1cd-08df50519b1f
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003|261009223027099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info-Original: 0Lva8k2eAnjTZYUjMHjzOvHw6kJBn5b09DAhJHrkV1W8hA+12BevIaDPK45M7QX/gtxhT5fBTpiqDEkbeegSIWWsGHcriS7I7NSj7CJSJqxDT9R3a0eILxHYKJz9iYVMySsOzKYzYvRleiKgxjrB83ku9kAy5cp620fuZZfcO+QGwOWeN+tR/TjSFLFMhHZFwYEmg5BPvD852MGMO/N3FUN53qGuyJH+GwSytM22kd7uZG+JbhQgSlz5pwVxgCcTg6JaaguCxDtBsDW8OvlZW3oE5RAnGECyNFGV5oriunVX9uYdrTKP60tlvoF1SkcMMCS4+HqP7JMCZLho4Zlr8gdLA/jqKxFgh4X1pbA9Mb8MdQ87KY0vJt0u35kFeXxelIyFcYDHUwLU+MByYWe0wMGEqZQ4f2yk5EFSRXj3CSmUPfmYs+b9hoMxO5+hjgTkF3aiXikXc1dKeMCeOgZGbo2vc1WE1aNSqcZPt7TxDDVHXivXJB3sy7iB4ZmRhVkx6da/8dOvBChsGpojKtpG98tMGMmj8/cljRzBhj5ntXd5gPuSMmBnpmq50osuX9TmKHsvSP8gt7G252pzDnC/IMMEkMvisnJLYip+ZJErliIF06h/ne0aoboI31L6ZX2F
-X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
- SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:AM0PR08MB11733.eurprd08.prod.outlook.com;
- PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(4143699003)(11063799006);
- DIR:OUT; SFP:1101; 
-X-Exchange-RoutingPolicyChecked: UU4a5t/LFYX5kDDcKK0E7Xf7HtknDARPIOgNWEYVebjsPcf35uomYsSOCgptohOenQOPqCXFm8hF1Sdv3YGTVe6cfa6BIrRQxPp0JmZuKqss0vZPM8D9q1L6XUMB7/NEjTLqjNB49v6m5LH/yemtGS5deBf5euRf9Yd3EwGd7KiS8WEMEBqX241q5EudpWTrna4kTBhLypmjtmallOfIwW0V6VUfdjGpoPVUm+bstEmXP8ZOTtdw+vj5uxsrkdSuQ7ZxaLTFwGzPhGdCl30YBuo/FWESVrQ5hGmUPoyo+TpQpe96RxegCI7QDuF0YuW/r5mKoyRLjg94wexYqpwraQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR08MB7689
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped: WA1PEPF00009B37.eurprd05.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs: 06ce55ca-669e-4f66-26bd-08df504be7f9
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|14060799003|82310400026|35042699022|376014|10067099003|56012099006|261028144727099003|261022105027099003|261026140227099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: gjzs+vrKWkdkM0aQgpgcDj7JNbqy/OL2yf2a1yBbT1XAHKvnuSMUEnVDpat39pYrTcUBZ6u+9yJikhchbRlkVcKzRSZpwOJK771lyD7+7aZkfIkgdmNnRAYxhmkqDDLXJPfnqIP50nlxSDBhCUjv+6WqhO0E56EbcpDeNd1d/BUEVksn3EDK/3lVXzv1ESIxP50JR1jSbnWJg0C03UT7x1XuDPnrOP+p6L1tCcmCn8ixG5g18B+YI4KaBL0PSRhNf3ce3fVDnmdBvlFni4Z8ZfCfasU30dVH6rXIo6HEHvVJrjBj39lRZxI9ZiXtKg/SuVLATzvjbyUf4CHdkkZapo3xyvmCnQ3rLRCRSreNYiIKr/iZYytmzkUiZF6eUTblxBHp2giA/E3X9SZiguugo9iskVq7OwD+p1fftyMt31aYdX9wIIL2sU6QhAGb/KS+0TyG/GIgljJYRdScmDTHDMkM6Xw0WEz+5fDXUPzIf79s8nF6OdFztnMtsX6IBKfjac/BNoDUfrkeryzWz3GaM6kabQ5aLv+NYXu6NEnIoAZvRZqBsd+ADgZcc0hhB5R+u8BqTFv+/Lt9RilFHKDxnpTkuuUmOnsXlOfM1RIh3syLchi2AJ9ZLZP1nKpFOXaykrQYWtI3U/30wNI/cANm01tcaN+ldgJmehsj/TJTtvw=
-X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
- PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(14060799003)(82310400026)(35042699022)(376014)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);
+ ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|261021123027099003|10067099003|56012099006|261021121427099003|261026140227099003|261022113327099003|261022105027099003|261021135927099003|261102123227099003|261102124527099003|261022075727099003|261022115727099003|261028144727099003|261102130727099003|261026121527099003|261009223027099003|18002099003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: RNJDw69wkqZ4yGkrzVs1m8a2oI92ZChIeJ8wJDfzlnhpIkj2+8pVtu7TYxl+md4mE4WnliydmXWsw/XjGR7aGV0bHPbbrpkz4AgTNi+zdafn+CHhoLFnuIXCDo9wEFlhwCTH95gByY5y7vxx5iXZzT0PeQhDSBU0oHNNG4Ijl2TR5Eb9Dyvh/yLvkpDIqS0nHxS00LeYxYQX4OKgZF6dBnRWlA42OoSQyPJwJKIaagUVOO+usGmNdhWynR70UckMBcYyKc48apziXTcvvcCYW/IxGKTon0ZFKfbOttyU0R1T6KcmKWJhKxJBdarCU9s85xKkECy9ptAXYeQDGz/iFd0Ld1ksN9O5sLDs6v5fU4zoP9qT8tVlIEwsJRXCgT+1o9Uob5trUr3N/O2Bqfku/AvM0cCQh37+dYAJQMGWIlZsBSWk5EKsFVQ5Uum/IozdvBTNeyZ/I/iBmgB6IURUnm200W0CZdZ+GThcJWqnAX2Ta2ybrwjEh71gAx/0FvaH7APLaqOASulaDi13/OeJmZQV9Im3Rd1oXI4PJTM2JvplqkCoIanub03/UmpIAu1c0c+8XGLQ1o2i8h627cKKexP0xz6jo7Fwlfz3EY5Tu0rZ/U5jchKDWjgrd9gBiIYRyz12c5tPYQOzXcwdHkHSqQ==
+X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
+ IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(261021123027099003)(10067099003)(56012099006)(261021121427099003)(261026140227099003)(261022113327099003)(261022105027099003)(261021135927099003)(261102123227099003)(261102124527099003)(261022075727099003)(261022115727099003)(261028144727099003)(261102130727099003)(261026121527099003)(261009223027099003)(18002099003)(11063799006)(6133799003)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: xJ+nzxO/8bag/ONrjpiYWAJAirqsiIvGo6oGTRuvJppRrCHdwVUlXB3lc7HVEZa86iUWNKXbvxPeKLKkX6pvnjKNp63uD6l2xZjyK2W1Jqba+e8Aco8DWj0EKRezheN2KjNp5s8MoDUuGODsyxn9cMKJcPTZSC5YEwrfu06i99LbWfc5lAwqOJcEGdvneMnTS7XbhAptPeXZ87eNUV6IZUdFzqR+pz3yMZ2Y19DuYyqmfxAHEpvxktidj6BoWxOByq9edrjUUk249QOXcmDFl6KMjrMcZTixHChkrq1t/dYcOH9dDQPRXgI3A31uV1jgSpj+CfMQLRsLLQXUGMcYgk2lV+dXQEgzxaksjzIWr3feM8CCbkWakCCZf/2pjmVH3/UP9nS5f5gA0mlxAQWiRiDamDzR8vF3CIE6NYcHpnpgWysDluCDgZMg+5whkns1
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:12:19.8842 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7d91df1d-5381-4446-702b-08df504bfc91
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
- Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource: WA1PEPF00009B37.eurprd05.prod.outlook.com
+X-MS-Exchange-AntiSpam-MessageData-0: 5c9bcOL9HVf/5OjHvu2eDZK+0g8qDFjnI5eH4fwRDgYEnounHU299k38JD84MHFee04F2cESjtpDd0iayRP6jU2xrK879jXI58MoxJSuLtuI9Ksf2bKbi6h0Hbt6zPRGP0Ad8EVsCa5Y//FIrXCzzNzr17fmSj6LSqIWiwlDQZD8lZd25eJutEOoIzRAJEnZ78Aj5MlixS57zrwqucXBt6vUWlxuE0gmQ+xaYbJveiaXdBHehH+rgEL9dTIKf2gs0jOUxl1aoOOMQImRyeEtdy2X9SGHxQWwKgfLXNVcZiBR1VzOuZhnZevIjGbgLsQnEoTOrWqOr4TUu5RiSWz1VIQN+UAghkwDMrPzrCgd7/ThofncY3LEmJWFGfokhYbwVVALBoeCg7ya/aXmFmg86C9Ij6og046BEGqjZb9XnOFbcogk46pms7isKgDU58fB
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:52:33.3796 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 204fefb1-6760-4d1a-c1cd-08df50519b1f
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
+ Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: ZR1PEPF0000E6B0.eurprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR08MB11487
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB7847
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -219,31 +188,639 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 01/12/2026 20:13, Tom Rini wrote:
-> On Tue, Dec 01, 2026 at 04:30:10PM +0100, Jerome Forissier wrote:
->> Hi Tom,
->>
->> The following changes since commit 8e939402ab242b02e50cea8b98c51cb4c51546fc:
->>
->>   Merge tag 'u-boot-imx-next-20261125' of https://git.u-boot-project.org/u-boot/custodians/u-boot-imx into next (2026-11-25 14:52:00 -0600)
->>
->> are available in the Git repository at:
->>
->>   https://git.u-boot-project.org/u-boot/custodians/u-boot-net tags/net-next-20261201
-> 
-> The tag is currently missing.
-> 
+Add stm32mp2 board documentation
 
-Sorry about that. Pushed now.
+Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
+---
+ board/st/stm32mp2/README  |   1 +
+ doc/board/st/index.rst    |   1 +
+ doc/board/st/stm32mp2.rst | 587 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 589 insertions(+)
 
-Thanks,
--- 
-Jerome
+diff --git a/board/st/stm32mp2/README b/board/st/stm32mp2/README
+new file mode 100644
+index 00000000000..b9ec3c965db
+--- /dev/null
++++ b/board/st/stm32mp2/README
+@@ -0,0 +1 @@
++see doc/board/st/stm32mp2.rst
+diff --git a/doc/board/st/index.rst b/doc/board/st/index.rst
+index 2a8a4ef3b84..4aece52a079 100644
+--- a/doc/board/st/index.rst
++++ b/doc/board/st/index.rst
+@@ -8,4 +8,5 @@ STMicroelectronics
+ 
+    st-dt
+    stm32mp1
++   stm32mp2
+    stm32_MCU
+diff --git a/doc/board/st/stm32mp2.rst b/doc/board/st/stm32mp2.rst
+new file mode 100644
+index 00000000000..115b1d58cd3
+--- /dev/null
++++ b/doc/board/st/stm32mp2.rst
+@@ -0,0 +1,587 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later
++.. sectionauthor:: Patrice Chotard <patrice.chotard@foss.st.com>
++
++STM32MP2xx boards
++=================
++
++This is a quick instruction for setup STMicroelectronics STM32MP2xx boards.
++
++Further information can be found in STMicroelectronics STM32 WIKI_.
++
++Supported devices
++-----------------
++
++U-Boot supports all the STMicroelectronics MPU with the associated boards
++
++ - STMP32MP25x SoCs:
++
++  - STM32MP257
++  - STM32MP255
++  - STM32MP253
++  - STM32MP251
++
++ - STMP32MP23x SoCs:
++
++  - STM32MP235
++  - STM32MP233
++  - STM32MP231
++
++ - STMP32MP21x SoCs:
++
++  - STM32MP215
++  - STM32MP213
++  - STM32MP211
++
++Everything is supported in Linux but U-Boot is limited to the boot device:
++
++ 1. UART
++ 2. SD card/MMC controller (SDMMC)
++ 3. NAND controller (FMC)
++ 4. NOR controller (OSPI)
++ 5. HyperFlash controller (OSPI)
++ 6. USB controller (USB_STM32_USBH)
++ 7. Ethernet controller
++
++And the necessary drivers
++
++ 1. I2C
++ 2. Clock, Reset, Sysreset
++ 3. Fuse (BSEC)
++ 4. OP-TEE
++ 5. ETH
++ 6. USB host
++ 7. WATCHDOG
++ 8. RNG
++ 9. RTC
++
++STM32MP25x
++``````````
++The STM32MP25x is a Cortex-A35 MPU aimed at various applications.
++
++It features:
++
++ - Dual core Cortex-A35 application core (Single on STM32MP251)
++ - 2D/3D image composition with GPU (only on STM32MP255 and STM32MP257)
++ - Standard memories interface support
++ - Standard connectivity, widely inherited from the STM32 MCU family
++ - Comprehensive security support
++ - Cortex M33 coprocessor
++
++Each line comes with a security option (cryptography & secure boot) and
++a Cortex-A frequency option:
++
++ - A : Cortex-A35 @ 1.2 GHz
++ - C : Secure Boot + HW Crypto + Cortex-A35 @ 1.2 GHz
++ - D : Cortex-A35 @ 1.5 GHz
++ - F : Secure Boot + HW Crypto + Cortex-A35 @ 1.5 GHz
++
++Currently the following STMicroelectronics boards are supported:
++
++ + stm32mp257f-dk.dts
++ + stm32mp257f-ev1.dts
++
++The access to reset and clock resources are provided by OP-TEE and the associated SCMI
++services.
++
++More details can be found on WIKI_ dedicated page
++
++STM32MP23x
++``````````
++The STM32MP23x is identical to STM32MP25x but without Cortex M0+.
++
++Currently the following STMicroelectronics board is supported:
++
++ + stm32mp235f-dk.dts
++
++More details can be found on  WIKI_ dedicated page
++
++STM32MP21x
++``````````
++The STM32MP21x is a cost effective single core Cortex-A35 MPU.
++
++Currently the following STMicroelectronics board is supported:
++
++ + stm32mp215f-dk.dts
++
++More details can be found on  WIKI_ dedicated page
++
++Boot Sequences
++--------------
++
++The boot chain is :
++
++- FSBL = **TF-A BL2**
++- Secure monitor = **TF-A BL31**
++- Secure OS = **OP-TEE**
++- SSBL = **U-Boot**
++
++It is the only supported boot chain for STM32MP2xx family.
++
++defconfig_file :
++   + **stm32mp25_defconfig**
++   + **stm32mp23_defconfig**
++   + **stm32mp21_defconfig**
++
++
++TF-A_ and OP-TEE_ are 2 separate projects, with their git repository;
++they are compiled separately.
++
++TF-A_ (BL2) initialize the DDR and loads the next stage binaries from a FIP file:
++   + BL32: a secure monitor BL32 = OP-TEE, performs a full initialization of
++     Secure peripherals and provides service to normal world.
++   + BL33: a non-trusted firmware = U-Boot, running in normal world and uses
++     the secure monitor to access to secure resources.
++   + HW_CONFIG: The hardware configuration file = the U-Boot device tree
++
++Device Tree
++-----------
++
++All the STM32MP2xx boards supported by U-Boot use the same generic board stm32mp2
++which supports all the bootable devices.
++
++Each STMicroelectronics board is only configured with the associated device tree.
++
++STM32MP2xx device Tree Selection
++````````````````````````````````
++The supported device trees for STM32MP2xx are:
++
+++ ev1: Evaluation board
++
++   + stm32mp257f-ev1
++
+++ dk: Discovery board
++
++   + stm32mp257f-dk
++   + stm32mp235f-dk
++   + stm32mp215f-dk
++
++Build Procedure
++---------------
++
++1. Install the required tools for U-Boot
++
++  * install package needed in U-Boot makefile
++    (libssl-dev, swig, libpython-dev...)
++
++  * install ARMv8 toolchain for 64bit Cortex-A (from Linaro,
++    from SDK for STM32MP25x, or any crosstoolchains from your distribution)
++    (you can use any gcc cross compiler compatible with U-Boot)
++
++2. Set the cross compiler::
++
++   # export CROSS_COMPILE=/path/to/toolchain/arm-linux-gnueabi-
++
++3. Select the output directory (optional)::
++
++   # export KBUILD_OUTPUT=/path/to/output
++
++   for example: use one output directory for each board::
++
++   # export KBUILD_OUTPUT=stm32mp257f-ev1
++   # export KBUILD_OUTPUT=stm32mp257f-dk
++
++   you can build outside of code directory::
++
++   # export KBUILD_OUTPUT=../build/stm32mp25
++
++4. Configure U-Boot::
++
++   # make <defconfig_file>
++
++   with <defconfig_file>: stm32mp25_defconfig
++
++5. Configure the device-tree and build the U-Boot image::
++
++   # make DEVICE_TREE=<name> all
++
++ 6. U-Boot Output files
++
++   In the output directory (selected by KBUILD_OUTPUT),
++   you can found the needed U-Boot files:
++
++     - stm32mp25_defconfig = **u-boot-nodtb.bin** and **u-boot.dtb**
++
++7. TF-A_ compilation
++
++   see OP-TEE_ and TF-A_ documentation for build commands.
++
++   - compile OP-TEE to generate the binary included in FIP
++
++   - after TF-A compilation, the used files are:
++
++     - TF-A_ BL2 => FSBL = **tf-a.stm32**
++
++     - FIP => **fip.bin**
++
++       FIP file includes the 2 files given in arguments of TF-A_ compilation:
++
++      - BL33=u-boot-nodtb.bin
++      - BL33_CFG=u-boot.dtb
++
++     You can also update an existing FIP after U-boot compilation with fiptool,
++     a tool provided by TF-A_::
++
++     # fiptool update --nt-fw u-boot-nodtb.bin --hw-config u-boot.dtb fip-stm32mp257f-ev1.bin
++
++8. The bootloaders files
++
+++ The **ROM code** expects FSBL binaries with STM32 image header = tf-a.stm32
++
++According the FSBL / the boot mode:
++
+++ **TF-A** expect a FIP binary = fip.bin, including the OS monitor (OP-TEE_) and the
++  U-Boot binary + device tree
++
++Switch Setting for Boot Mode
++----------------------------
++
++You can select the boot mode, on the board with one switch, to select
++the boot pin values = BOOT0, BOOT1, BOOT2, BOOT3
++
++  +-------------+---------+---------+---------+---------+
++  |*Boot Mode*  | *BOOT3* | *BOOT2* | *BOOT1* | *BOOT0* |
++  +=============+=========+=========+=========+=========+
++  | Recovery    |    0    |    0    |    0    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | SD-Card     |    0    |    0    |    0    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | eMMC        |    0    |    0    |    1    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    0    |    0    |    1    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | SPI-NOR     |    0    |    1    |    0    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    0    |    1    |    0    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    0    |    1    |    1    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    0    |    1    |    1    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    0    |    0    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    0    |    0    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    0    |    1    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    0    |    1    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    1    |    0    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    1    |    0    |    1    |
++  +-------------+---------+---------+---------+---------+
++  | Reserved    |    1    |    1    |    1    |    0    |
++  +-------------+---------+---------+---------+---------+
++  | Recovery    |    1    |    1    |    1    |    1    |
++  +-------------+---------+---------+---------+---------+
++
++- on the STM32MP25x **evaluation board ev1 = MB1936** with the switch SW1
++  (BOOT0, BOOT1, BOOT2, BOOT3)
++- on the STM32MP25x **discovery board dk = MB1605** with the switch SW1
++  (BOOT0, BOOT1 only)
++
++Recovery is a boot from serial link (UART/USB) and it is used with
++STM32CubeProgrammer tool to load executable in RAM and to update the flash
++devices available on the board (HyperFlash/NOR/NAND/eMMC/SD card).
++
++The communication between HOST and board is based on
++
++  - for UARTs : the uart protocol used with all MCU STM32
++  - for USB : based on USB DFU 1.1 (without the ST extensions used on MCU STM32)
++
++Prepare a SD card
++-----------------
++
++The minimal requirements for STMP32MP2xx boot up to U-Boot are:
++
++- GPT partitioning (with gdisk or with sgdisk)
++- 2 fsbl partitions, named "fsbla1" and "fsbla2", size at least 256KiB (2 copies for
++  redundancy)
++- 2 metadata partitions for FIP update support, named "metadata1" and "metadata2",
++  size at least 256KiB (2 copies for redundancy)
++- 2 fip partitions named "fip-a" and "fip-b" for FIP binary
++- 1 environment partition named "u-boot-env"
++
++The 2 fsbl partitions have the same content and are present to guarantee a
++fail-safe update of FSBL; fsbl2 can be omitted if this ROM code feature is
++not required.
++
++Then the minimal GPT partition is:
++
++  +-------+------------+---------+------------------------+
++  | *Num* |   *Name*   | *Size*  | *Content*              |
++  +=======+============+=========+========================+
++  | 1     |   fsbla1   | 256 KiB | TF-A_ BL2 (tf-a.stm32) |
++  +-------+------------+---------+------------------------+
++  | 2     |   fsbla2   | 256 KiB | TF-A_ BL2 (tf-a.stm32) |
++  +-------+------------+---------+------------------------+
++  | 3     | metadata1  | 256 KiB |                        |
++  +-------+------------+---------+------------------------+
++  | 4     | metadata1  | 256 KiB |                        |
++  +-------+------------+---------+------------------------+
++  | 5     |   fip-a    |   4 MiB |       fip.bin          |
++  +-------+------------+---------+------------------------+
++  | 6     |   fip-b    |   4 MiB |       fip.bin          |
++  +-------+------------+---------+------------------------+
++  | 7     | u-boot-env |  512 KiB|                        |
++  +-------+------------+---------+------------------------+
++  | 8     |   <any>    |  <any>  | Rootfs                 |
++  +-------+------------+---------+------------------------+
++
++And the 8th partition (Rootfs) is marked bootable with a file extlinux.conf
++following the Generic Distribution feature (see :doc:`../../develop/distro` for
++use).
++
++The size of fip partition must be enough for the associated binary file,
++4MB is the default value.
++
++According the used card reader select the correct block device
++(for example /dev/sdx or /dev/mmcblk0), in the next example, it is /dev/mmcblk0
++
++For example:
++
++a) remove previous formatting::
++
++    # sgdisk -o /dev/<SD card dev>
++
++b) create minimal image for FIP
++
++   For FIP support in TF-A_::
++
++    # sgdisk --resize-table=128 -a 1 \
++    -n 1:34:545	                -c 1:fsbla1 \
++    -n 2:546:1057		-c 2:fsbla2 \
++    -n 3:1058:1569              -c 3:metadata1 \
++    -n 4:1570:2081		-c 4:metadata2 \
++    -n 5:2082:10273		-c 5:fip-a \
++    -n 6:10274:18465		-c 6:fip-b \
++    -n 7:18466:19489		-c 7:u-boot-env \
++    -n 8:19490:			-c 8:rootfs -A 4:set:2 \
++    -p /dev/<SD card dev>
++
++   With gpt table with 128 entries an the partition 4 marked bootable (bit 2).
++
++c) copy the FSBL (2 times) and SSBL file on the correct partition.
++   in this example in partition 1 to 6::
++
++    # dd if=tf-a.stm32 of=/dev/mmcblk0p1
++    # dd if=tf-a.stm32 of=/dev/mmcblk0p2
++    # dd if=fip.bin of=/dev/mmcblk0p5
++    # dd if=fip.bin of=/dev/mmcblk0p6
++
++To boot from SD card, select BootPinMode = 1 0 0 0 and reset.
++
++Prepare eMMC
++------------
++
++You can use U-Boot to copy binary in eMMC.
++
++In the next example, you need to boot from SD card and the images
++(tf-a.stm32, metadata, fip.bin, u-boot.img are presents on SD card
++(mmc 0) in ext4 partition 4 (bootfs)
++
++To boot from SD card, select BootPinMode = 1 0 0 0 and reset.
++
++Then you update the eMMC with the next U-Boot command :
++
++a) prepare GPT on eMMC,
++   example with 3 partitions, fip, bootfs and roots::
++
++    # setenv emmc_part "name==metadata1,size=256KiB;name=metada2,size=256KiB;name=fip-a,size=4MiB;name=fip-b,size=4MiB;name=bootfs,type=linux,bootable,size=64MiB;name=rootfs,type=linux,size=512"
++    # gpt write mmc 1 ${emmc_part}
++
++b) copy FSBL ( TF-A_ ) in first eMMC boot partition::
++
++    # ext4load mmc 0:4 0xC0000000 tf-a.stm32
++
++    # mmc dev 1
++    # mmc partconf 1 1 1 1
++    # mmc write ${fileaddr} 0 200
++    # mmc partconf 1 1 1 0
++
++c) copy SSBL ( FIP ) in fip-a GPT partition of eMMC::
++
++    # ext4load mmc 0:4 0xC0000000 fip.bin
++
++    # mmc dev 1
++    # part start mmc 1 fip-a partstart
++    # mmc write ${fileaddr} ${partstart} ${filesize}
++
++To boot from eMMC, select BootPinMode = 0 0 1 0 and reset.
++
++Coprocessor firmware on STM32MP2xx
++----------------------------------
++
++U-Boot can boot the coprocessor before the kernel (coprocessor early boot) by using rproc commands (update the bootcmd)
++
++   Configurations::
++
++	# env set name_copro "rproc-m33-fw_sign.bin"
++	# env set dev_copro 0
++	# env set loadaddr_copro ${kernel_addr_r}
++
++   Load binary from bootfs partition on SD card (mmc 0)::
++
++	# load mmc 0#bootfs ${loadaddr_copro} ${name_copro}
++
++   => ${filesize} variable is updated with the size of the loaded file.
++
++   Start M33 firmware with remote proc command::
++
++	# rproc init
++	# rproc load ${dev_copro} ${loadaddr_copro} ${filesize}
++	# rproc start ${dev_copro}"0
++
++DFU support
++-----------
++
++The DFU is supported on ST board.
++
++The env variable dfu_alt_info is automatically build, and all
++the memory present on the ST boards are exported.
++
++The dfu mode is started by the command::
++
++  STM32MP> dfu 0
++
++On EV1 board, booting from SD card::
++
++  STM32MP> dfu 0 list
++  DFU alt settings list:
++
++dev: RAM alt: 0 name: uImage layout: RAM_ADDR
++dev: RAM alt: 1 name: devicetree.dtb layout: RAM_ADDR
++dev: RAM alt: 2 name: uramdisk.image.gz layout: RAM_ADDR
++dev: eMMC alt: 3 name: mmc0_fsbla1 layout: RAW_ADDR
++dev: eMMC alt: 4 name: mmc0_fsbla2 layout: RAW_ADDR
++dev: eMMC alt: 5 name: mmc0_metadata1 layout: RAW_ADDR
++dev: eMMC alt: 6 name: mmc0_metadata2 layout: RAW_ADDR
++dev: eMMC alt: 7 name: mmc0_fip-a layout: RAW_ADDR
++dev: eMMC alt: 8 name: mmc0_fip-b layout: RAW_ADDR
++dev: eMMC alt: 9 name: mmc0_u-boot-env layout: RAW_ADDR
++dev: eMMC alt: 10 name: mmc0_bootfs layout: RAW_ADDR
++dev: eMMC alt: 11 name: mmc0_vendorfs layout: RAW_ADDR
++dev: eMMC alt: 12 name: mmc0_rootfs layout: RAW_ADDR
++dev: eMMC alt: 13 name: mmc0_userfs layout: RAW_ADDR
++dev: eMMC alt: 14 name: mmc1_boot1 layout: RAW_ADDR
++dev: eMMC alt: 15 name: mmc1_boot2 layout: RAW_ADDR
++dev: eMMC alt: 16 name: mmc1_fip layout: RAW_ADDR
++dev: eMMC alt: 17 name: mmc1_bootfs layout: RAW_ADDR
++dev: eMMC alt: 18 name: mmc1_vendorfs layout: RAW_ADDR
++dev: eMMC alt: 19 name: mmc1_rootfs layout: RAW_ADDR
++dev: eMMC alt: 20 name: mmc1_test_report layout: RAW_ADDR
++dev: eMMC alt: 21 name: mmc1_backup layout: RAW_ADDR
++dev: MTD alt: 22 name: nor1 layout: RAW_ADDR
++dev: MTD alt: 23 name: nor1_fsbla1 layout: RAW_ADDR
++dev: MTD alt: 24 name: nor1_fsbla2 layout: RAW_ADDR
++dev: MTD alt: 25 name: nor1_metadata1 layout: RAW_ADDR
++dev: MTD alt: 26 name: nor1_metadata2 layout: RAW_ADDR
++dev: MTD alt: 27 name: nor1_fip-a layout: RAW_ADDR
++dev: MTD alt: 28 name: nor1_fip-b layout: RAW_ADDR
++dev: MTD alt: 29 name: nor1_u-boot-env layout: RAW_ADDR
++dev: MTD alt: 30 name: nor1_nor-user layout: RAW_ADDR
++dev: VIRT alt: 31 name: OTP layout: RAW_ADDR
++
++All the supported device are exported for dfu-util tool::
++
++  $> dfu-util -l
++
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=31, name="OTP", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=30, name="nor1_nor-user", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=29, name="nor1_u-boot-env", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=28, name="nor1_fip-b", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=27, name="nor1_fip-a", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=26, name="nor1_metadata2", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=25, name="nor1_metadata1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=24, name="nor1_fsbla2", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=23, name="nor1_fsbla1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=22, name="nor1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=21, name="mmc1_backup", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=20, name="mmc1_test_report", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=19, name="mmc1_rootfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=18, name="mmc1_vendorfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=17, name="mmc1_bootfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=16, name="mmc1_fip", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=15, name="mmc1_boot2", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=14, name="mmc1_boot1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=13, name="mmc0_userfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=12, name="mmc0_rootfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=11, name="mmc0_vendorfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=10, name="mmc0_bootfs", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=9, name="mmc0_u-boot-env", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=8, name="mmc0_fip-b", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=7, name="mmc0_fip-a", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=6, name="mmc0_metadata2", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=5, name="mmc0_metadata1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=4, name="mmc0_fsbla2", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=3, name="mmc0_fsbla1", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=2, name="uramdisk.image.gz", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=1, name="devicetree.dtb", serial="004A00253836500B00343046"
++  Found DFU: [0483:df11] ver=0200, devnum=21, cfg=1, intf=0, path="3-6.1", alt=0, name="uImage", serial="004A00253836500B00343046"
++
++You can update the boot device:
++
++- SD card (mmc0)::
++
++  $> dfu-util -d 0483:df11 -a 3 -D tf-a-stm32mp257f-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 4 -D tf-a-stm32mp257f-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 5 -D fip-stm32mp257f-ev1.bin
++  $> dfu-util -d 0483:df11 -a 10 -D st-image-bootfs-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 11 -D st-image-vendorfs-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 12 -D st-image-weston-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 13 -D st-image-userfs-openstlinux-weston-stm32mp2.ext4
++
++- EMMC (mmc1)::
++
++  $> dfu-util -d 0483:df11 -a 14 -D tf-a-stm32mp257f-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 15 -D tf-a-stm32mp257f-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 16 -D fip-stm32mp257f-ev1.bin
++  $> dfu-util -d 0483:df11 -a 17 -D st-image-bootfs-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 18 -D st-image-vendorfs-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 19 -D st-image-weston-openstlinux-weston-stm32mp2.ext4
++  $> dfu-util -d 0483:df11 -a 20 -D st-image-userfs-openstlinux-weston-stm32mp2.ext4
++
++- you can also dump the OTP and the PMIC NVM with::
++
++  $> dfu-util -d 0483:df11 -a 31 -U otp.bin
++
++When the board is booting for nor1, only the MTD partition on the boot devices are available, for example:
++
++- NOR (nor1 = alt 15) :
++
++  $> dfu-util -d 0483:df11 -a 16 -D tf-a-stm32mp157c-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 17 -D tf-a-stm32mp157c-ev1.stm32
++  $> dfu-util -d 0483:df11 -a 20 -D fip-stm32mp157c-ev1.bin
++  $> dfu-util -d 0483:df11 -a 23 -D st-image-weston-openstlinux-weston-stm32mp1_nand_4_256_multivolume.ubi
++
++References
++----------
++
++.. _WIKI:
++
++STM32 Arm® Cortex®-based MPUs user guide
++
++  + https://wiki.st.com/
++  + https://wiki.st.com/stm32mpu/wiki/Main_Page
++  + https://wiki.st.com/stm32mpu/wiki/STM32MP25_microprocessor
++  + https://wiki.st.com/stm32mpu/wiki/STM32MP23_microprocessor
++  + https://wiki.st.com/stm32mpu/wiki/STM32MP21_microprocessor
++
++.. _TF-A:
++
++TF-A = The Trusted Firmware-A project provides a reference implementation of
++secure world software for Armv7-A and Armv8-A class processors
++
++  + https://www.trustedfirmware.org/projects/tf-a/
++  + https://trustedfirmware-a.readthedocs.io/en/latest/
++  + https://trustedfirmware-a.readthedocs.io/en/latest/plat/stm32mp2.html
++  + https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git/
++
++.. _OP-TEE:
++
++OP-TEE = an open source Trusted Execution Environment (TEE) implementing the
++Arm TrustZone technology
++
++  + https://www.op-tee.org/
++  + https://optee.readthedocs.io/en/latest/
++  + https://optee.readthedocs.io/en/latest/building/devices/stm32mp2.html
++  + https://github.com/OP-TEE/optee_os
+
+---
+base-commit: 42680af8d15bb49201b298ab5f62058051c13083
+change-id: 20261202-upstream_stm32mp2_doc-096a466c9e9c
+
+Best regards,
+--  
+Patrice Chotard <patrice.chotard@foss.st.com>
+
