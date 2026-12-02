@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2026A606A31A
-	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 15:57:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F14B606A322
+	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 15:57:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=X0vKRd2r;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rHMDh1kk
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=v53AzK0L;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PW3WIKTp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EAEC5810CB;
-	Wed,  2 Dec 2026 15:57:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6BAC46082C;
+	Wed,  2 Dec 2026 15:57:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id k2KxlxnQQnJT; Wed,  2 Dec 2026 15:57:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 17059810C7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796227044;
-	b=PfNRMe3XFi9aJqb0fxovMSZfbVSsSYLLgidTwJ57fljC/Sp2xHnOb9C8/aILv/BhxjYO
-	 BdQgbUkCfRLBznfD6xRlRwrf5sW+LRHByhjbJvURvA1RznApDYZvZgsWfJDfYTmEJOLYJ
-	 BkIfcVhBBZnWECm8yFVDV6VOxwt6OTXrWHgwKsNK8pgnBrPbrINPU1a/yOwczDEaOnotE
-	 o8bwS41rzAW3KEJKc7+m6tFPtDh1jpb2sJfIzKpfm2IhfQjMw6oKgkkZNlvhQa7GPiz1u
-	 yq+ruynJR1V+EvS8ms+mhJhwwwvE/9S453Yz/kwC9jILpUOJfe3f1GPWAupaoyv9t0Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lzXK05VTgHAj; Wed,  2 Dec 2026 15:57:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A393A607EA
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796227045;
+	b=FiP18vjzXUGPfazW+2+V9agoEs2R3GEurmmLBsmASPNvCInEt3zVuEnm6yk/upKNiE0i
+	 nWP/xwJZ/+khpMwVc36mJQbNjeasJAJLL0pNFvOXIDrtb0jXdKle0olwayFlBCQC0gtLS
+	 kkp6d2D80HWw2zvsvPUbvDOUEhROK3r41tLN5JRPehJ5lc5e+n36wgCGWfhnQOB4bHe8H
+	 BfUPdNDwwZ5/nVypE/53+Yg/vy9vY/RD7lSfiBCog40VoPJwuNLIQJsgyHeDETnHPYokK
+	 iix/ktjGFzW8q/3IoFtOH/RHWI/rtP818o+p6RN2T4wU4MkpQq8UJth0LKCxWGb6gOw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796227044;
+	c=relaxed/relaxed; t=1796227045;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,81 +32,82 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=8IKWoKKjRnoXtgw3NRbH5bTB8hzDNuEsc3g/egduuiM=;
-	b=JlhXVc2A1Se2obD+5fGBSmXLuerKH/Y3Pe76hR3jPCRrxWnvSqVhor9Vj5xAinlnrflT
-	 DNI5OVUdTqx5sYqsF5IMkKXLfLjVq1DXSVtN+LbuBU6gQFzOAJmeE5xagHIbMrUUyFq/V
-	 R7xkZNNpptU97ZEa7znI3L5GnCb0KafnGUKC5vsRIMGh3+dDuQJ+20t6cV7nLbmYVVQRi
-	 hAwNkmiH25LvtYYhwCW1KLCvrhO/KvE2VGNreWJRzoLYevXJ/VUEIA3n01J0Q324YWeje
-	 k9WFoqFzzYQSKWn7DGpt4kO61VC0K44H0NweQkAPMeCgkdU3k85Fbge9BfinFJZUg/w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=5X1K0vS0nvCAr3I4Q/jkJipz8MyPvdYET2ntILSs8UY=;
+	b=DmeU2An5JorCtdZ5bI5Y+amKBKnQuAmKV0L35/OeZNhPiVam0gYfqfuUxlyaTLT//fSl
+	 YNTK8pW0xLVslsJQNPRfE1g2KCtXtjWscBuWtTbkuI6aRU1hnqS6FOOoH1KcBzlUQRxZU
+	 lpo0kaRMDcOVo+QMuijGT07JGSo0kFcNtEoMUVvUNfpji1gGD1Py1S6KHa3qXjJmteLAS
+	 Ccgi63PExo1pYDa9nc8PNIclyUPzuK0cbS1Jeai0taPzQ4ZP6WYJAvmvEoJwL1G9dCsKi
+	 AgieCZsGMqQHtO+ep0tDI7AquqoOng7Yl2OrUWJqYFTQ5GyP7LHydW+ryf9tpzRGNEg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=rHMDh1kk;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PW3WIKTp;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796227044;
-	bh=8IKWoKKjRnoXtgw3NRbH5bTB8hzDNuEsc3g/egduuiM=;
+	d=lists.u-boot-project.org; s=default; t=1796227045;
+	bh=5X1K0vS0nvCAr3I4Q/jkJipz8MyPvdYET2ntILSs8UY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=X0vKRd2r+Vtggm6Vp/YHfmLg1G4dlckEN49T1RV2noPJ8+BhTC2++qsOJzeNilTWN
-	 3uAPXSt+zjByTkp1Apr1g2LkESq0TQeV5SVZBDytRtIvh28e64tmURqc8SEuCWJ+9V
-	 sb0FU9HqfueXtwwLmbABBqKSZgNndXInKe0EDuV8vmd9JuAMRcHJSCQYgkDu3x0T+6
-	 Fy6Mpw31O/SQ8sO5zUItLhU54G+sZG+vcjSlTmKeTNpwmaxI5402ymiczvprApkFNc
-	 IbnKDGthOgQQn0ASzoRU/2J+jKSeg/ZtJs49spGdTtKP+XPeOCIqqkS2CYOhrSLXvV
-	 PegSiNOBWTJtg==
+	b=v53AzK0LpS/IQ2i/Jgt3NSssoifLcfNubmLz/oDNbq0CUU0FrkGCHEoVjHQhUjJ/Z
+	 ji+bx5yFCShp9B/JOS0E5BvV7ndDXABV0giFolA0hlJVXYPFEcDBHxecbHHNHpAKk8
+	 cl8H7nlxXnfJajHvKHfstKm5XTSqkUNGpTb4ldZFU4ykNaVLUd5VU4Vy/nhPzBx78h
+	 UxFRhpExfd0CSLrWOCsuAV8SkiS62tiT1ui+s1ywhUI4ljr0DeLfzl1Q/5f0rHXLzt
+	 pWG4AWudet5S7rz3fqjsJsC7hSR45W576pnDFUnUAIiP2kZ5Lqm8hOhzwzlLTFNMqD
+	 Hbwr2FiZp943w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 17059810C7;
-	Wed,  2 Dec 2026 15:57:24 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id F2C4A158
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A393A607EA;
+	Wed,  2 Dec 2026 15:57:25 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id D1F743D9
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E1EFC8109A
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:20 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id B3B3260826
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3WNGv_SpvCFz for <u-boot@lists.u-boot-project.org>;
- Wed,  2 Dec 2026 15:57:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D09EC810AA
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=bastien.curutchet@bootlin.com;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3EAYrggH3Rhz for <u-boot@lists.u-boot-project.org>;
+ Wed,  2 Dec 2026 15:57:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B1DD7607D4
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=185.171.202.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=bastien.curutchet@bootlin.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=rHMDh1kk
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp1.osuosl.org (Postfix) with ESMTPS id D09EC810AA
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:19 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
+ header.a=rsa-sha256 header.s=dkim header.b=PW3WIKTp
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id B1DD7607D4
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 15:57:21 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 7DD3A1A18DF;
- Wed,  2 Dec 2026 15:57:17 +0000 (UTC)
+ by smtpout-04.galae.net (Postfix) with ESMTPS id C5888C01338;
+ Wed,  2 Dec 2026 15:57:29 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 4C8356075F;
- Wed,  2 Dec 2026 15:57:17 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id C1C166075F;
+ Wed,  2 Dec 2026 15:57:18 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 5362A11EA1C64; Wed, 02 Dec 2026 16:57:15 +0100 (CET)
+ with ESMTPSA id AB73F11EA181C; Wed, 02 Dec 2026 16:57:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1796227036; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1796227037; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=8IKWoKKjRnoXtgw3NRbH5bTB8hzDNuEsc3g/egduuiM=;
- b=rHMDh1kkdiIZVRB5yIIVtTO/xR+ykcTzeMT9Hv4priRK6FIptceVe2rCAOcCEzLJktk8HK
- CX4wrIMOyFQ3EaYIP9d31GBhbWzVspNBM+1IrxFbxf9TAgodkwpSAxKXh3uXawtqbHOJ/h
- XR27nFJUjnk4vvKE+1q2H+KDMK0xmW+dj0BsmY3H+jjS+UrIQLiEfPag2+ZHQ13Wp1dt36
- qGC1Egb8Ke5sbONkFfsMKB/panChypHAQSf8By/WpyH/8C4TShE02EhhjqH9U0wQfgo5TX
- OKa17rqNkWHA/wjggbE/lm8Q0Y4MTXMyEI5AG2QypYpKq+x07MuTmh948JXV5A==
+ bh=5X1K0vS0nvCAr3I4Q/jkJipz8MyPvdYET2ntILSs8UY=;
+ b=PW3WIKTpf/N3dyPRd5HDGy4WVTd/BkpoKenukXUdK0ApMtechXu/+HyVBgZIZMaKLfmASO
+ 9pMzjlPE7zc3NJrTGNOrZSBAo0nn4tFbuc50AAbjasp2L+OAXUtEyqqVhCBVEzeOk2KjhH
+ CSxzIppxaaVWScinLFJXmNhbbYHbTe/GhUBo3NLrHjUga+tmyj37SAik9LYQGqTqoEal0a
+ ePohrazXRJtyiv/NNpvbaJod2gs/Hjo+c0bIOe6f1Ct0yb6/cTvLvfLsvGp84f1WiNRi27
+ uip9Kee4Xx9rxL2fWLoAZVXnfzQ1SlHNWIirlz20keBE03KL5A8nHyIK+rT8pQ==
 From: Bastien Curutchet <bastien.curutchet@bootlin.com>
-Date: Wed, 02 Dec 2026 16:57:07 +0100
-Subject: [PATCH 3/5] mtd: spi-nor: add spi_nor_get_sfdp_header() helper
+Date: Wed, 02 Dec 2026 16:57:08 +0100
+Subject: [PATCH 4/5] mtd: spi-nor: add generic SPI-NOR
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-spi-nor-sfdp-v1-3-7da74b91566d@bootlin.com>
+Message-Id: <20261202-spi-nor-sfdp-v1-4-7da74b91566d@bootlin.com>
 References: <20261202-spi-nor-sfdp-v1-0-7da74b91566d@bootlin.com>
 In-Reply-To: <20261202-spi-nor-sfdp-v1-0-7da74b91566d@bootlin.com>
 To: Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
@@ -139,103 +140,65 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The first step of the SFDP parsing is to get the SFDP header and check
-its validity. In order to add support for a generic NOR using only SFDP
-for the initialization, we'll need to do this earlier in the
-initialization process.
+When a SPI-NOR flash isn't listed in one of the manufacturer flash_info
+tables, we can't access it while SFDP may provide enough information to
+successfully initialize and use it.
 
-Extract this SFDP header check in a dedicated helper that will be used
-in upcoming patches.
+Create generic SPI-NOR as fallback when the SPI-NOR's IDs isn't
+recognized but an SFDP table is detected.
 
 Signed-off-by: Bastien Curutchet <bastien.curutchet@bootlin.com>
 ---
- drivers/mtd/spi/sf_internal.h |  7 +++++++
- drivers/mtd/spi/sfdp.c        | 39 ++++++++++++++++++++++++++++++++-------
- 2 files changed, 39 insertions(+), 7 deletions(-)
+ drivers/mtd/spi/spi-nor-core.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/mtd/spi/sf_internal.h b/drivers/mtd/spi/sf_internal.h
-index ef163122e61..f14bb285f04 100644
---- a/drivers/mtd/spi/sf_internal.h
-+++ b/drivers/mtd/spi/sf_internal.h
-@@ -193,12 +193,19 @@ static inline void spi_flash_mtd_unregister(struct spi_flash *flash)
- #if CONFIG_IS_ENABLED(SPI_FLASH_SFDP_SUPPORT)
- int spi_nor_parse_sfdp(struct spi_nor *nor,
- 		       struct spi_nor_flash_parameter *params);
-+int spi_nor_get_sfdp_header(struct spi_nor *nor, struct sfdp_header *header);
- #else
- static inline int spi_nor_parse_sfdp(struct spi_nor *nor,
- 				     struct spi_nor_flash_parameter *params)
- {
- 	return -EINVAL;
- }
-+
-+static inline int spi_nor_get_sfdp_header(struct spi_nor *nor,
-+					  struct sfdp_header *header)
-+{
-+	return -EINVAL;
-+}
- #endif
+diff --git a/drivers/mtd/spi/spi-nor-core.c b/drivers/mtd/spi/spi-nor-core.c
+index 4521b1b625b..890545daf5b 100644
+--- a/drivers/mtd/spi/spi-nor-core.c
++++ b/drivers/mtd/spi/spi-nor-core.c
+@@ -53,6 +53,12 @@
  
- #if !CONFIG_IS_ENABLED(SPI_FLASH_TINY)
-diff --git a/drivers/mtd/spi/sfdp.c b/drivers/mtd/spi/sfdp.c
-index e0bc6ddb444..1598880b297 100644
---- a/drivers/mtd/spi/sfdp.c
-+++ b/drivers/mtd/spi/sfdp.c
-@@ -587,6 +587,36 @@ out:
- 	return ret;
- }
+ #define SPI_NOR_SRST_SLEEP_LEN			200
  
-+/**
-+ * spi_nor_get_sfdp_header() - extract SFDP header
-+ * @nor:	pointer to a 'struct spi_nor'
-+ * @header:	pointer to a 'struct sfdp_header'
-+ *
-+ * Used to detect if the flash supports the RDSFDP command as well as the
-+ * presence of a valid SFDP table.
-+ *
-+ * Return: 0 on success, -errno otherwise.
-+ */
-+int spi_nor_get_sfdp_header(struct spi_nor *nor, struct sfdp_header *header)
-+{
-+	int err;
-+
-+	/* Get the SFDP header. */
-+	err = spi_nor_read_sfdp_dma_unsafe(nor, 0, sizeof(struct sfdp_header), header);
-+	if (err < 0)
-+		return err;
-+
-+	/* Check the SFDP header version. */
-+	if (le32_to_cpu(header->signature) != SFDP_SIGNATURE ||
-+	    header->major != SFDP_JESD216_MAJOR) {
-+		printf("\t invalid signature : %x (major %x)\n", le32_to_cpu(header->signature),
-+		       header->major);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
++static const struct flash_info spi_nor_generic_flash = {
++#if !CONFIG_IS_ENABLED(SPI_FLASH_TINY)
++	.name = "spi-nor-generic",
++#endif
++};
 +
  /**
-  * spi_nor_parse_sfdp() - parse the Serial Flash Discoverable Parameters.
-  * @nor:		pointer to a 'struct spi_nor'
-@@ -611,15 +641,10 @@ int spi_nor_parse_sfdp(struct spi_nor *nor,
- 	int i, err;
+  * spi_nor_get_cmd_ext() - Get the command opcode extension based on the
+  *			   extension type.
+@@ -1269,8 +1275,16 @@ static const struct flash_info *spi_nor_read_id(struct spi_nor *nor)
+ 	if (info)
+ 		return info;
  
- 	/* Get the SFDP header. */
--	err = spi_nor_read_sfdp_dma_unsafe(nor, 0, sizeof(header), &header);
--	if (err < 0)
-+	err = spi_nor_get_sfdp_header(nor, &header);
-+	if (err)
- 		return err;
+-	dev_err(nor->dev, "unrecognized JEDEC id bytes: %02x, %02x, %02x\n",
+-		id[0], id[1], id[2]);
++	dev_warn(nor->dev, "unrecognized JEDEC id bytes: (%02x, %02x, %02x)\n",
++		 id[0], id[1], id[2]);
++
++	if (IS_ENABLED(CONFIG_SPI_FLASH_SFDP_SUPPORT)) {
++		struct sfdp_header header;
++
++		if (!spi_nor_get_sfdp_header(nor, &header))
++			return &spi_nor_generic_flash;
++	}
++
+ 	return ERR_PTR(-ENODEV);
+ }
  
--	/* Check the SFDP header version. */
--	if (le32_to_cpu(header.signature) != SFDP_SIGNATURE ||
--	    header.major != SFDP_JESD216_MAJOR)
--		return -EINVAL;
--
- 	/*
- 	 * Verify that the first and only mandatory parameter header is a
- 	 * Basic Flash Parameter Table header as specified in JESD216.
+@@ -2849,8 +2863,8 @@ int spi_nor_scan(struct spi_nor *nor)
+ #endif /* CONFIG_SPI_FLASH_SOFT_RESET_ON_BOOT */
+ 
+ 	info = spi_nor_read_id(nor);
+-	if (IS_ERR_OR_NULL(info))
+-		return -ENOENT;
++	if (IS_ERR(info))
++		return PTR_ERR(info);
+ 	nor->info = info;
+ 
+ 	spi_nor_set_fixups(nor);
 
 -- 
 2.56.1
