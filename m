@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A39A606A322
-	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 10:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3084B606A31A
+	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 10:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=q3A3eZP+;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=R68dMtSE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gqwuMxbK;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=D5pjgJDc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 19399607D3;
-	Wed,  2 Dec 2026 10:27:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EC1AA409B4;
+	Wed,  2 Dec 2026 10:27:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 70wgigc5rGzD; Wed,  2 Dec 2026 10:27:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6AF576077B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796207262;
-	b=Bv8HC4W5VUzcIc3QzFTddHS6n2kdvEN2znwRYcp3eg6J3oxpq0VGGeEUc04Qlzt+hjUC
-	 YlLhf8NUR0lzA15gNgcxmvOsrMbOiXwGXtVhig5nKjpIjgjZpcGlncPXQAWyc7lD49BiX
-	 b0l2FADfCijRi1Qoq+rgeaBhvtNMWveq/lcEZx/1RBs+1HYl3Vk4SvkzRE6Zs9ZdqS8VP
-	 vLNk1ejJPPmSHSoocOxiIT+Y5lLmMUmsvTAdmcd5i5DZ3+lY3Ws2Z3TbrU+8O16SaeFLq
-	 n2MysuVaiIOpBBp6zun8YnTWJvAKwpSieLznKepX3nLvpQ0KgbxwPm/R/cnJqXFV8NA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yV2x2A6d_8qr; Wed,  2 Dec 2026 10:27:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0CF9B409AE
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796207264;
+	b=mgzJptTVsrFbaRXWeTwz8SbCfadPTRF3AU6SCQP/1oQuuxtBxKmanZuWOdlruDYdE3MW
+	 14P3W68tZW7MkqX0frYpKDfTH6MO2AcT5YdPO1IJKxYTLxcUVH7/O17aIPGkqIo99zLAt
+	 FFBtktkicHZWwF7w3chTBJz5V8JYbljglI67Xqze9g0AJkUs5MXGkYDis9wAvpABhenT3
+	 M4w4B5Yi+tYyqem+aIyV2YDdoI8Ao6ax02WmClo1kiYXDNsg+djaPAt2UCf5kViJGIshG
+	 KFeBTxblxs+4HK0fEyw21WH6su+T5tPbCm9EpOWWRRIyVSO/pxUSOnS9DN+Ogn8kjPQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796207262;
+	c=relaxed/relaxed; t=1796207264;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,119 +32,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=U1sEHmVtT2Ef0Lro5/msf/CHliPXp9BToPjbh3jtX2E=;
-	b=NiIGZ/Caj8zp/zK9Kf5+z8pzuHgg7zmjeBAOzNTiFJvBLzJQIaCeO9GjeRyLAQRYouPG
-	 T0efGIBHfQk1WBYtXYLSrOPxeQLjd0Eh2qELSAQouLCYJAE4Y6A0uvEG/dz5G3U2Ypjmm
-	 pf82L0wl3xthU2sV1OepjNLFYSebGgQmn5NEeV16oBwZCZ6PgH+YMuGkJ4ETJMFi/hbM4
-	 Vc1Up19L8Dhk8wrUICtiEVt9K1fKQ7wK+Nh8zp7TS0L1vetZMHB/68lifZ9mUpGrzMiI1
-	 wgWS6P1rfT6COG9rfUx1W5PkGHFY5+F98gPLN++1CXN40XcVzZoViUckvJb3Gv+xjNA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=R68dMtSE;
+	bh=qIKt1XUJFVpxqSI2WKWMQXS7G+Qy0bGWs8w4SS4lDzs=;
+	b=S/mjJVdu01Hl+lPKfKJiLFKlnUraITJUfWEYWDOqBRq573VuSUbX/NX14eM4snQv5oV0
+	 wkT6iDFguguShnlMo6+lJrX3b94x+mFWk053MVZJedOlvt2AMlOsstxzrz47DyDOLFtkt
+	 OMO2i0nrBVVfCx6eJCKHLFAo1Bzd22OBkSNdJnekCA+zAKujkEKnsFo5xWQegcKjqJynt
+	 sU1XtRTm+yuwj36xgK6t7rPAvzPc3yn1Umu4V6DLyfCIEniXZiSszaJyb6akN5GSbm3o4
+	 TTKkqrz5Qlt4sb1Kjbs63d4kEbp+uoi1fKNFgYOxlKv3ansJEHoZsnSRv4DzDkCtMgQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796207262;
-	bh=U1sEHmVtT2Ef0Lro5/msf/CHliPXp9BToPjbh3jtX2E=;
+	d=lists.u-boot-project.org; s=default; t=1796207264;
+	bh=qIKt1XUJFVpxqSI2WKWMQXS7G+Qy0bGWs8w4SS4lDzs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=q3A3eZP+c3XKLZXF7QqNBhdVWLrlBVyypJZh0bj0tdAxPJ6RLtEdhqxQ165N30Vk4
-	 s6YcNtem+n/A0Ggh8Y6Hv3yGt6cnuvXcbXb/NooFXZ5Ulu3zvmNKzv1lmWBQzNYUnw
-	 ar7crHdRjlh9sX3Ic7aEPm3aXxm7Kcj6Iz7cbZP8brMzUxOmuLz8a4aBxmeYXGseeG
-	 CFmiKxuuAPCN0QoOdG/uv5eL6JNog00HJDjB2s3/0Pm+e5z++wBsqyYHljQL7jXhck
-	 Eu3VHou1vH6avjNXXEweCAYX41kCfdlyjluypGDAJHlQsWQEtX71oFYhfzSl3DEy/Q
-	 SKvx0s9cmFJXw==
+	b=gqwuMxbKcTtyY96CAI1GDIKaQs00IYci6/0BZSTInE+SW+5+by5iMZ8/GCRSw3QLs
+	 64CQ3+QrFFQKyW+M2K5gRTU7MbM7l0c6RGpMIYdpBkQQmQpHCCxPd60mFiXUjW1qBu
+	 5O65pJz+ubvHbH3JLQtSsZ3y709kHK/N9uU+JFh8wSV/EfLUntVsJ3+KRHsvgVjPSF
+	 karpLGWZNlAF0Ixpqgnj17uHjT48KyXgfHtbZMWuOjr0VYfjJ0Nx/UFkH/JkJTPKbH
+	 B7l18TtvXs7Wxlywe+Edaz6dDNHyTQl5sdyy1kQ10v2Eye7YH/TsUUAp3ydrH0GMFi
+	 9m+dzG9DWM6ZA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6AF576077B;
-	Wed,  2 Dec 2026 10:27:42 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 23743765
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0CF9B409AE;
+	Wed,  2 Dec 2026 10:27:44 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 41E82325
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1476E607ED
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:38 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 27A9A606F5
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RdKf_Al-Uh22 for <u-boot@lists.u-boot-project.org>;
- Wed,  2 Dec 2026 10:27:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C4078607D5
+ id xdF-GtW2eLca for <u-boot@lists.u-boot-project.org>;
+ Wed,  2 Dec 2026 10:27:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5D063607FE
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::32d; helo=mail-wm1-x32d.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=R68dMtSE
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp3.osuosl.org (Postfix) with ESMTPS id C4078607D5
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:36 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bbd2c5931bso12065025e9.2
- for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 02:27:36 -0800 (PST)
+ header.b=D5pjgJDc
+Received: from mail-wm1-x32d.google.com (mail-wm1-x32d.google.com
+ [IPv6:2a00:1450:4864:20::32d])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 5D063607FE
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:27:38 +0000 (UTC)
+Received: by mail-wm1-x32d.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so67014595e9.2
+ for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 02:27:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796207254; x=1796812054;
+ d=amarulasolutions.com; s=google; t=1796207256; x=1796812056;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=U1sEHmVtT2Ef0Lro5/msf/CHliPXp9BToPjbh3jtX2E=;
- b=R68dMtSEhjIOty4rzXABKU3iP97a6UbJsaJFzoJ9O+R/o/+zABBXfpEC/q2gc+Zjuy
- dJPeOJm+M6WctxRWwTY9A0F+uO8mmfCzxkJ5SHy5c2qWncLkDhHCAojplgS5xMcedqi5
- EmlkCRiWuUC5yxL689QDPLXSQXVx+5XxPE9rM=
+ bh=qIKt1XUJFVpxqSI2WKWMQXS7G+Qy0bGWs8w4SS4lDzs=;
+ b=D5pjgJDc3NW25cRMrCAxwVOghVteQyQIE0XRlyPBk4IzByf4v203yaSGE2jaEbtT90
+ XkiFNapglHsJFtYH989D1SBVW8cLmUo24EUtZ518BCmK8BdPupsYTaLitqBn/X6m55xe
+ q+ViDiBmv5OpELBoUhvS4p2bJgNFK45PS1h0k=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796207254; x=1796812054;
+ d=1e100.net; s=20260707; t=1796207256; x=1796812056;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=U1sEHmVtT2Ef0Lro5/msf/CHliPXp9BToPjbh3jtX2E=;
- b=rpSZDd9+rV+t9uMjdsDA2pBfyfu83SkvI6ZX8vqhV3cAAeGR/eccW3Nq5kuViEzQ6e
- VSrlRDeKt7y5Tnkuzf/YsdbzdJyr8RhJvmeHnsMbbQUtOQRqh1z7hstzASoh0JaD//rM
- KD1SZ9ZCVEaiEHQvaFuAoJIpC9jEZxzrk6hthYV+mM7aq6zU4YARqeW9SmRT9WWKFP7m
- 0W/5oiF55bgfWWHgo87Spj+6T5/CAyWedneMs4lMB79z88C48wiXx5CBT0TjmM25GCem
- jCujODPjOHSfK7GLsQDtvtbnxALQehuLmd6iVLiEDQUykuhm2+Aodpjs4Fg/q8o9hfO4
- LeNw==
-X-Gm-Message-State: APuU4Z/REd/Z2N8GYiZdYttbXGwWZwlw/S+k0YyGrnkX8iMGEcn+LNdW
- Xue61q4+DVHqDVE+xuUkcyECxE+CQn6hf3lwLUFteGg+5CAevve3i3U7Yk12P+5Dw0IYZ8lE7Ut
- en8bK
-X-Gm-Gg: AZFdTZdcPQIcH0gJlOyyh4XZVfFI1P/9urz57iGN/K0ZFETA/2focT4kFrKKKYAacv7
- xB4vNDu+cpgoJkZRNwDfDbQP77Rys+usNZuKUinBdWLvJVN4z6huO51h3Au9gbSuAGP9zI4Y5Sw
- hZ3xruwovCPOK5ZX1Bajlpg4IGa7rxpNfuwcyALUXMHj5dvFL5Ule1yYZUAOtBGHJbVxZNgr+YO
- 1tJE4RKJaNDOLIb6ZoTjDuCH4ksL2TMuAVt5FuvMKUeVXpSFu4XwEEMAkfwWgtMjxhTP4pNBiIX
- vePrkcnStlzpvUbR2Gkjk6dYFvtrR+0rWJ58V5IXGS2JMRIwqriY0NQPTlAYtKb9UgrX6rdjF4D
- 9pKd4i11NT5Ko6bC3kAdDoG7oJ5N7tpr+Lk/ATDRCtzyMTe9GF0GF2s5sAAr9RPafzlcLewsxhy
- flcY3sI+zQuVb5GK0un+eHBrUgUeRedStd9aiyvmgCv2U+pHXifgnYNyL4nk6Ra8dyyl1wB27Gc
- MqgzW/yHJ0lqk6h10RYSpLA+vcxBrdRbpbmwEC+YobVoD+ezMNqE6CUNPhFxe+kr7tJIqvmDKOL
- SiLYbZFZWAGw2EoHkvVVOhejk8Ws6XF9Dw5/47GYCk1TOe/i+u6TJScMwTaHybjRL1haW0c3njs
- wHSpXxKwAN2OABA8W9i2h
-X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id
- 5b1f17b1804b1-4bba5f20897mr425447615e9.26.1796207254525; 
- Wed, 02 Dec 2026 02:27:34 -0800 (PST)
+ bh=qIKt1XUJFVpxqSI2WKWMQXS7G+Qy0bGWs8w4SS4lDzs=;
+ b=gSw08ddkGd80233GZ5LgAVdaivlmC+Gkvil2MWcbwXIbsQNFjUNui5KxY0/2qdeX/Q
+ MxR9kl7IV3TQafp3kfS6hoko4ewjtDYT+m5WRLuE3+9rhLGay49KDtE6ZXKk+iRcxu/f
+ GoVs/b4E4tY6h5izvfYOsVEQjjrMNJE7w/jgs6/iGlkWamlmeH+qb745ZJnWQ5Ta1Bbx
+ gj6PTij+5OcrLRytyc4cc7/Nmax8gfcRGdMBEYSaGhVIDk/mWss5sqfilM+iXf2bIuTw
+ U/mMpVWtnhbaLuVVsdt9fkBzq5d8c8FPKaPlc4KlzRdDbNP70V38mSdCtA8dDYW+hePR
+ Wxtw==
+X-Gm-Message-State: APuU4Z9q7qEl9GuR7x/sHoM2nGNie7yyMLAvBF3t9kZO8vjiqYtlvEhn
+ GOpN4PteR6sVOWqJNP67Upg0j2VeVpgKbPqtGIG7+Zh0lm8cG1gGq/4X6SHhMslqZU0j21OGUHO
+ M5/UR
+X-Gm-Gg: AZFdTZe3oMWy2u7DxmpUFG49tMovraJ6UNv1Tm3DN3S+GnMHSGdsylUXbcnT7hPdLAA
+ wgXN0BvFWTJoJW55I6f3pB0D6xzRWUE+Bj9Xuj1JUeW96q04lg74pDawzO+8unDmWfsf9891rT/
+ W0DPknfHJJjvvCxGnIIeSLTDHyx7YJqOM8R7n66qzLPFM7Z13lFvV92z4RF4vmYOjgG1f2R/SVP
+ yzPndMsE8nCE2yEwpcN7NlfN0WJ+bSqbNyuQ8Wn9wBFOXVHOTv8v0l7r7gsPUjSbyRt+DJi5Ddu
+ ECiX9HWbSMFZh+917qW09vXQCVj66QN1igCJJjMJZzDQxeJQvcflLYaShE2nYGHe9A6c3JCgnAo
+ Aka5yE9W9vn/5klD1z044gtca5LEN+/ATXhK5KctDGtao1DvATvklfnnN/1nsQIqNG1DhlkZ0cD
+ DxBkCoGouHJTMYyG5k/jJe/iAQr6OI6bD+WcmB18ATA5FE1/OhBe9FWXRc6OVRCg/SR4x0vYDSG
+ D9RVNBjf6ewtu5YSsOnQd1ICnLvnlpvJa7E65/dclTHbLIF76OHHcd7cJGxmJzEXXPwGAEXT8RS
+ IU4dOrBu1tDlDSLTt0rHMX3ZcXYzXqllgk64bGWaEtnrkz+TTE1Fh7eGAbHYYuIiZVLbhzsn+Jp
+ z9R7/g6t/yrAZsuksqVRy
+X-Received: by 2002:a05:600c:848d:b0:4bb:6687:5386 with SMTP id
+ 5b1f17b1804b1-4bb8880c7f1mr832718375e9.19.1796207256179; 
+ Wed, 02 Dec 2026 02:27:36 -0800 (PST)
 Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbbaeb1e4csm366823865e9.13.2026.12.02.02.27.33
+ 5b1f17b1804b1-4bbbaeb1e4csm366823865e9.13.2026.12.02.02.27.34
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:27:34 -0800 (PST)
+ Wed, 02 Dec 2026 02:27:35 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Heiko Schocher <hs@nabladev.com>, linux-amarula@amarulasolutions.com,
  Peng Fan <peng.fan@nxp.com>, simon.holesch@bshg.com,
  Marek Vasut <marek.vasut+renesas@mailbox.org>, Valeriy.Yatsenko@bshg.com,
  Leonhard Hesse <leonhard.hesse@bshg.com>, michael@amarulasolutions.com,
- Miquel Raynal <miquel.raynal@bootlin.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, Ye Li <ye.li@nxp.com>,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Fabio Estevam <festevam@gmail.com>, Lukasz Majewski <lukma@nabladev.com>,
+ David Lechner <dlechner@baylibre.com>, Fabio Estevam <festevam@gmail.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>,
+ Julien Stephan <jstephan@baylibre.com>,
  "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>,
  Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v3 06/26] clk: imx: pll14xx: add 63.861 MHz entry for PLL1443x
-Date: Wed,  2 Dec 2026 11:26:17 +0100
-Message-ID: <20261202102716.572884-7-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v3 07/26] power: domain: add i.MX8MM/i.MX8MN display block
+ control driver
+Date: Wed,  2 Dec 2026 11:26:18 +0100
+Message-ID: <20261202102716.572884-8-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
 References: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
@@ -162,35 +163,667 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the rate needed by the pixel clock of the Sharp LS068B3SX02
-panel, used on the BSH SMM S2/PRO boards.
+From: Michael Trimarchi <michael@amarulasolutions.com>
 
+Add a driver for the display block control (DISPLAY_BLK_CTRL) of the
+i.MX8MM and i.MX8MN, which provides the power domains of the LCDIF, the
+MIPI DSI/CSI and the CSI bridge/ISI, as the Linux imx8m-blk-ctrl driver
+does. The i.MX8MP media block control is already handled by the
+imx8mp-mediamix driver.
+
+The block control domains sit on top of the GPC DISPMIX and MIPI
+domains, so add them, together with the GPUMIX, VPUMIX and related
+domains, to the i.MX8MM/i.MX8MN PGC domain tables.
+
+Signed-off-by: Ye Li <ye.li@nxp.com>
+Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
 
-Changes in v3:
-- New patch
+(no changes since v2)
 
- drivers/clk/imx/clk-pll14xx.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- Fix build error
+- Drop i.MX8MP support, already provided by the imx8mp-mediamix driver
+- Let the power domain uclass count the domain references
+- Check the domains allocation
+- Reword subject and commit message
 
-diff --git a/drivers/clk/imx/clk-pll14xx.c b/drivers/clk/imx/clk-pll14xx.c
-index f9fcec18f9f8..7ed7faa4e9cd 100644
---- a/drivers/clk/imx/clk-pll14xx.c
-+++ b/drivers/clk/imx/clk-pll14xx.c
-@@ -89,6 +89,7 @@ const struct imx_pll14xx_rate_table imx_pll1443x_tbl[] = {
- 	PLL_1443X_RATE(519750000U, 173, 2, 2, 16384),
- 	PLL_1443X_RATE(393216000U, 262, 2, 3, 9437),
- 	PLL_1443X_RATE(361267200U, 361, 3, 3, 17511),
-+	PLL_1443X_RATE(63861000U, 255, 3, 5, 29098),
+ drivers/power/domain/Kconfig              |   7 +
+ drivers/power/domain/Makefile             |   1 +
+ drivers/power/domain/imx8m-blk-ctrl.c     | 355 ++++++++++++++++++++++
+ drivers/power/domain/imx8m-power-domain.c | 166 +++++++++-
+ 4 files changed, 528 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/power/domain/imx8m-blk-ctrl.c
+
+diff --git a/drivers/power/domain/Kconfig b/drivers/power/domain/Kconfig
+index 13a661ce04f8..9d883d4eaaee 100644
+--- a/drivers/power/domain/Kconfig
++++ b/drivers/power/domain/Kconfig
+@@ -48,6 +48,13 @@ config IMX8M_POWER_DOMAIN
+ 	  Enable support for manipulating NXP i.MX8M on-SoC power domains via
+ 	  requests to the ATF.
+ 
++config IMX8M_BLK_CTRL
++	bool "Enable i.MX8MM/i.MX8MN display block control driver"
++	depends on POWER_DOMAIN && (IMX8MM || IMX8MN)
++	help
++	  Enable support for the power domains of the display block control
++	  (DISPLAY_BLK_CTRL) on i.MX8MM and i.MX8MN.
++
+ config IMX8MP_HSIOMIX_BLKCTRL
+ 	bool "Enable i.MX8MP HSIOMIX domain driver"
+ 	depends on POWER_DOMAIN && IMX8MP
+diff --git a/drivers/power/domain/Makefile b/drivers/power/domain/Makefile
+index 3b816ed3bed7..8cd298c924f2 100644
+--- a/drivers/power/domain/Makefile
++++ b/drivers/power/domain/Makefile
+@@ -8,6 +8,7 @@ obj-$(CONFIG_AGILEX5_PMGR_POWER_DOMAIN) += altr-pmgr-agilex5.o
+ obj-$(CONFIG_APPLE_PMGR_POWER_DOMAIN) += apple-pmgr.o
+ obj-$(CONFIG_BCM6328_POWER_DOMAIN) += bcm6328-power-domain.o
+ obj-$(CONFIG_IMX8_POWER_DOMAIN) += imx8-power-domain-legacy.o imx8-power-domain.o
++obj-$(CONFIG_IMX8M_BLK_CTRL) += imx8m-blk-ctrl.o
+ obj-$(CONFIG_IMX8M_POWER_DOMAIN) += imx8m-power-domain.o
+ obj-$(CONFIG_IMX8MP_HSIOMIX_BLKCTRL) += imx8mp-hsiomix.o
+ obj-$(CONFIG_IMX8MP_MEDIAMIX_BLKCTRL) += imx8mp-mediamix.o
+diff --git a/drivers/power/domain/imx8m-blk-ctrl.c b/drivers/power/domain/imx8m-blk-ctrl.c
+new file mode 100644
+index 000000000000..d1385eb734ed
+--- /dev/null
++++ b/drivers/power/domain/imx8m-blk-ctrl.c
+@@ -0,0 +1,355 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright 2023 NXP
++ */
++
++#include <dm.h>
++#include <malloc.h>
++#include <power-domain-uclass.h>
++#include <asm/io.h>
++#include <dm/device-internal.h>
++#include <dm/device.h>
++#include <dt-bindings/power/imx8mm-power.h>
++#include <dt-bindings/power/imx8mn-power.h>
++#include <clk.h>
++#include <linux/delay.h>
++
++#define BLK_SFT_RSTN	0x0
++#define BLK_CLK_EN	0x4
++#define BLK_MIPI_RESET_DIV	0x8 /* Mini/Nano/Plus DISPLAY_BLK_CTRL only */
++
++#define DOMAIN_MAX_CLKS 4
++
++struct imx8m_blk_ctrl_domain {
++	struct clk clks[DOMAIN_MAX_CLKS];
++	struct power_domain power_dev;
++};
++
++struct imx8m_blk_ctrl {
++	void __iomem *base;
++	struct power_domain bus_power_dev;
++	struct imx8m_blk_ctrl_domain *domains;
++};
++
++struct imx8m_blk_ctrl_domain_data {
++	const char *name;
++	const char * const *clk_names;
++	const char *gpc_name;
++	int num_clks;
++	u32 rst_mask;
++	u32 clk_mask;
++	u32 mipi_phy_rst_mask;
++};
++
++struct imx8m_blk_ctrl_data {
++	int max_reg;
++	const struct imx8m_blk_ctrl_domain_data *domains;
++	int num_domains;
++	u32 bus_rst_mask;
++	u32 bus_clk_mask;
++};
++
++static int imx8m_blk_ctrl_request(struct power_domain *power_domain)
++{
++	return 0;
++}
++
++static int imx8m_blk_ctrl_free(struct power_domain *power_domain)
++{
++	return 0;
++}
++
++static int imx8m_blk_ctrl_enable_domain_clk(struct udevice *dev, ulong domain_id, bool enable)
++{
++	int ret, i;
++	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
++	struct imx8m_blk_ctrl_data *drv_data =
++		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
++
++	debug("%s num_clk %u\n", __func__, drv_data->domains[domain_id].num_clks);
++
++	for (i = 0; i < drv_data->domains[domain_id].num_clks; i++) {
++		debug("%s clk %s\n", __func__, drv_data->domains[domain_id].clk_names[i]);
++		if (enable)
++			ret = clk_enable(&priv->domains[domain_id].clks[i]);
++		else
++			ret = clk_disable(&priv->domains[domain_id].clks[i]);
++		if (ret && ret != -ENOENT) {
++			printf("Failed to %s domain clk %s\n", enable ? "enable" : "disable",
++			       drv_data->domains[domain_id].clk_names[i]);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int imx8m_blk_ctrl_power_on(struct power_domain *power_domain)
++{
++	struct udevice *dev = power_domain->dev;
++	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
++	struct imx8m_blk_ctrl_data *drv_data =
++		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
++	int ret;
++
++	debug("%s, id %lu\n", __func__, power_domain->id);
++
++	if (!priv->domains[power_domain->id].power_dev.dev)
++		return -ENODEV;
++
++	ret = power_domain_on(&priv->bus_power_dev);
++	if (ret < 0) {
++		printf("Failed to power up bus domain %d\n", ret);
++		return ret;
++	}
++
++	/* Enable bus clock and deassert bus reset */
++	setbits_le32(priv->base + BLK_CLK_EN, drv_data->bus_clk_mask);
++	setbits_le32(priv->base + BLK_SFT_RSTN, drv_data->bus_rst_mask);
++
++	/* wait for reset to propagate */
++	udelay(5);
++
++	/* put devices into reset */
++	clrbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
++	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
++		clrbits_le32(priv->base + BLK_MIPI_RESET_DIV,
++			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
++
++	/* enable upstream and blk-ctrl clocks to allow reset to propagate */
++	ret = imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, true);
++	if (ret) {
++		printf("failed to enable clocks\n");
++		goto bus_powerdown;
++	}
++
++	/* ungate clk */
++	setbits_le32(priv->base + BLK_CLK_EN, drv_data->domains[power_domain->id].clk_mask);
++
++	/* power up upstream GPC domain */
++	ret = power_domain_on(&priv->domains[power_domain->id].power_dev);
++	if (ret < 0) {
++		printf("Failed to power up peripheral domain %d\n", ret);
++		goto clk_disable;
++	}
++
++	/* wait for reset to propagate */
++	udelay(5);
++
++	/* release reset */
++	setbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
++	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
++		setbits_le32(priv->base + BLK_MIPI_RESET_DIV,
++			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
++
++	return 0;
++clk_disable:
++	imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, false);
++bus_powerdown:
++	power_domain_off(&priv->bus_power_dev);
++	return ret;
++}
++
++static int imx8m_blk_ctrl_power_off(struct power_domain *power_domain)
++{
++	struct udevice *dev = power_domain->dev;
++	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
++	struct imx8m_blk_ctrl_data *drv_data =
++		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
++
++	debug("%s, id %lu\n", __func__, power_domain->id);
++
++	if (!priv->domains[power_domain->id].power_dev.dev)
++		return -ENODEV;
++
++	/* put devices into reset and disable clocks */
++	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
++		clrbits_le32(priv->base + BLK_MIPI_RESET_DIV,
++			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
++
++	/* assert reset */
++	clrbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
++
++	/* gate clk */
++	clrbits_le32(priv->base + BLK_CLK_EN, drv_data->domains[power_domain->id].clk_mask);
++
++	/* power down upstream GPC domain */
++	power_domain_off(&priv->domains[power_domain->id].power_dev);
++
++	imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, false);
++
++	/* power down bus domain */
++	power_domain_off(&priv->bus_power_dev);
++
++	return 0;
++}
++
++static int imx8m_blk_ctrl_probe(struct udevice *dev)
++{
++	int ret, i, j;
++	struct power_domain_plat *plat = dev_get_uclass_plat(dev);
++	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
++	struct imx8m_blk_ctrl_data *drv_data =
++		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
++
++	/* Let the uclass refcount each domain */
++	plat->subdomains = drv_data->num_domains;
++
++	priv->base = dev_read_addr_ptr(dev);
++	if (!priv->base)
++		return -EINVAL;
++
++	priv->domains = kcalloc(drv_data->num_domains,
++				sizeof(struct imx8m_blk_ctrl_domain), GFP_KERNEL);
++	if (!priv->domains)
++		return -ENOMEM;
++
++	ret = power_domain_get_by_name(dev, &priv->bus_power_dev, "bus");
++	if (ret) {
++		printf("Failed to power_domain_get_by_name %s\n", "bus");
++		return ret;
++	}
++
++	for (j = 0; j < drv_data->num_domains; j++) {
++		ret = power_domain_get_by_name(dev, &priv->domains[j].power_dev,
++					       drv_data->domains[j].gpc_name);
++		if (ret)
++			continue;
++
++		for (i = 0; i < drv_data->domains[j].num_clks; i++) {
++			ret = clk_get_by_name(dev, drv_data->domains[j].clk_names[i],
++					      &priv->domains[j].clks[i]);
++			if (ret) {
++				printf("Failed to get clk %s\n", drv_data->domains[j].clk_names[i]);
++				return ret;
++			}
++		}
++	}
++
++	return 0;
++}
++
++static int imx8m_blk_ctrl_remove(struct udevice *dev)
++{
++	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
++
++	kfree(priv->domains);
++
++	return 0;
++}
++
++static const struct imx8m_blk_ctrl_domain_data imx8mm_disp_blk_ctl_domain_data[] = {
++	[IMX8MM_DISPBLK_PD_CSI_BRIDGE] = {
++		.name = "dispblk-csi-bridge",
++		.clk_names = (const char *[]){ "csi-bridge-axi", "csi-bridge-apb",
++					       "csi-bridge-core", },
++		.num_clks = 3,
++		.gpc_name = "csi-bridge",
++		.rst_mask = BIT(0) | BIT(1) | BIT(2),
++		.clk_mask = BIT(0) | BIT(1) | BIT(2) | BIT(3) | BIT(4) | BIT(5),
++	},
++	[IMX8MM_DISPBLK_PD_LCDIF] = {
++		.name = "dispblk-lcdif",
++		.clk_names = (const char *[]){ "lcdif-axi", "lcdif-apb", "lcdif-pix", },
++		.num_clks = 3,
++		.gpc_name = "lcdif",
++		.clk_mask = BIT(6) | BIT(7),
++	},
++	[IMX8MM_DISPBLK_PD_MIPI_DSI] = {
++		.name = "dispblk-mipi-dsi",
++		.clk_names = (const char *[]){ "dsi-pclk", "dsi-ref", },
++		.num_clks = 2,
++		.gpc_name = "mipi-dsi",
++		.rst_mask = BIT(5),
++		.clk_mask = BIT(8) | BIT(9),
++		.mipi_phy_rst_mask = BIT(17),
++	},
++	[IMX8MM_DISPBLK_PD_MIPI_CSI] = {
++		.name = "dispblk-mipi-csi",
++		.clk_names = (const char *[]){ "csi-aclk", "csi-pclk" },
++		.num_clks = 2,
++		.gpc_name = "mipi-csi",
++		.rst_mask = BIT(3) | BIT(4),
++		.clk_mask = BIT(10) | BIT(11),
++		.mipi_phy_rst_mask = BIT(16),
++	},
++};
++
++static const struct imx8m_blk_ctrl_data imx8mm_disp_blk_ctl_dev_data = {
++	.max_reg = 0x2c,
++	.domains = imx8mm_disp_blk_ctl_domain_data,
++	.num_domains = ARRAY_SIZE(imx8mm_disp_blk_ctl_domain_data),
++	.bus_rst_mask = BIT(6),
++	.bus_clk_mask = BIT(12),
++};
++
++static const struct imx8m_blk_ctrl_domain_data imx8mn_disp_blk_ctl_domain_data[] = {
++	[IMX8MN_DISPBLK_PD_MIPI_DSI] = {
++		.name = "dispblk-mipi-dsi",
++		.clk_names = (const char *[]){ "dsi-pclk", "dsi-ref", },
++		.num_clks = 2,
++		.gpc_name = "mipi-dsi",
++		.rst_mask = BIT(0) | BIT(1),
++		.clk_mask = BIT(0) | BIT(1),
++		.mipi_phy_rst_mask = BIT(17),
++	},
++	[IMX8MN_DISPBLK_PD_MIPI_CSI] = {
++		.name = "dispblk-mipi-csi",
++		.clk_names = (const char *[]){ "csi-aclk", "csi-pclk" },
++		.num_clks = 2,
++		.gpc_name = "mipi-csi",
++		.rst_mask = BIT(2) | BIT(3),
++		.clk_mask = BIT(2) | BIT(3),
++		.mipi_phy_rst_mask = BIT(16),
++	},
++	[IMX8MN_DISPBLK_PD_LCDIF] = {
++		.name = "dispblk-lcdif",
++		.clk_names = (const char *[]){ "lcdif-axi", "lcdif-apb", "lcdif-pix", },
++		.num_clks = 3,
++		.gpc_name = "lcdif",
++		.rst_mask = BIT(4) | BIT(5),
++		.clk_mask = BIT(4) | BIT(5),
++	},
++	[IMX8MN_DISPBLK_PD_ISI] = {
++		.name = "dispblk-isi",
++		.clk_names = (const char *[]){ "disp_axi", "disp_apb", "disp_axi_root",
++						"disp_apb_root"},
++		.num_clks = 4,
++		.gpc_name = "isi",
++		.rst_mask = BIT(6) | BIT(7),
++		.clk_mask = BIT(6) | BIT(7),
++	},
++};
++
++static const struct imx8m_blk_ctrl_data imx8mn_disp_blk_ctl_dev_data = {
++	.max_reg = 0x84,
++	.domains = imx8mn_disp_blk_ctl_domain_data,
++	.num_domains = ARRAY_SIZE(imx8mn_disp_blk_ctl_domain_data),
++	.bus_rst_mask = BIT(8),
++	.bus_clk_mask = BIT(8),
++};
++
++static const struct udevice_id imx8m_blk_ctrl_ids[] = {
++	{.compatible = "fsl,imx8mm-disp-blk-ctrl", .data = (ulong)&imx8mm_disp_blk_ctl_dev_data},
++	{.compatible = "fsl,imx8mn-disp-blk-ctrl", .data = (ulong)&imx8mn_disp_blk_ctl_dev_data},
++	{}
++};
++
++struct power_domain_ops imx8m_blk_ctrl_ops = {
++	.request = imx8m_blk_ctrl_request,
++	.rfree = imx8m_blk_ctrl_free,
++	.on = imx8m_blk_ctrl_power_on,
++	.off = imx8m_blk_ctrl_power_off,
++};
++
++U_BOOT_DRIVER(imx8m_blk_ctrl) = {
++	.name = "imx8m_blk_ctrl",
++	.id = UCLASS_POWER_DOMAIN,
++	.of_match = imx8m_blk_ctrl_ids,
++	.bind = dm_scan_fdt_dev,
++	.probe = imx8m_blk_ctrl_probe,
++	.remove = imx8m_blk_ctrl_remove,
++	.priv_auto	= sizeof(struct imx8m_blk_ctrl),
++	.ops = &imx8m_blk_ctrl_ops,
++	.flags  = DM_FLAG_DEFAULT_PD_CTRL_OFF,
++};
+diff --git a/drivers/power/domain/imx8m-power-domain.c b/drivers/power/domain/imx8m-power-domain.c
+index a3ef49aa67c5..1576eb384730 100644
+--- a/drivers/power/domain/imx8m-power-domain.c
++++ b/drivers/power/domain/imx8m-power-domain.c
+@@ -29,10 +29,22 @@
+ #define IMX8M_OTG1_A53_DOMAIN			BIT(4)
+ #define IMX8M_PCIE1_A53_DOMAIN			BIT(3)
+ 
++#define IMX8MM_VPUH1_A53_DOMAIN			BIT(15)
++#define IMX8MM_VPUG2_A53_DOMAIN			BIT(14)
++#define IMX8MM_VPUG1_A53_DOMAIN			BIT(13)
++#define IMX8MM_DISPMIX_A53_DOMAIN		BIT(12)
++#define IMX8MM_VPUMIX_A53_DOMAIN		BIT(10)
++#define IMX8MM_GPUMIX_A53_DOMAIN		BIT(9)
++#define IMX8MM_GPU_A53_DOMAIN			(BIT(8) | BIT(11))
++#define IMX8MM_DDR1_A53_DOMAIN			BIT(7)
+ #define IMX8MM_OTG2_A53_DOMAIN			BIT(5)
+ #define IMX8MM_OTG1_A53_DOMAIN			BIT(4)
+ #define IMX8MM_PCIE_A53_DOMAIN			BIT(3)
++#define IMX8MM_MIPI_A53_DOMAIN			BIT(2)
+ 
++#define IMX8MN_DISPMIX_A53_DOMAIN		BIT(12)
++#define IMX8MN_GPUMIX_A53_DOMAIN		BIT(9)
++#define IMX8MN_DDR1_A53_DOMAIN			BIT(7)
+ #define IMX8MN_OTG1_A53_DOMAIN			BIT(4)
+ #define IMX8MN_MIPI_A53_DOMAIN			BIT(2)
+ 
+@@ -49,14 +61,34 @@
+ #define GPC_PU_PGC_SW_PDN_REQ			0x104
+ 
+ #define IMX8M_PCIE2_SW_Pxx_REQ			BIT(13)
++#define IMX8M_MIPI_CSI2_SW_Pxx_REQ		BIT(12)
++#define IMX8M_MIPI_CSI1_SW_Pxx_REQ		BIT(11)
++#define IMX8M_DISP_SW_Pxx_REQ			BIT(10)
++#define IMX8M_HDMI_SW_Pxx_REQ			BIT(9)
++#define IMX8M_VPU_SW_Pxx_REQ			BIT(8)
++#define IMX8M_GPU_SW_Pxx_REQ			BIT(7)
++#define IMX8M_DDR2_SW_Pxx_REQ			BIT(6)
++#define IMX8M_DDR1_SW_Pxx_REQ			BIT(5)
+ #define IMX8M_OTG2_SW_Pxx_REQ			BIT(3)
+ #define IMX8M_OTG1_SW_Pxx_REQ			BIT(2)
+ #define IMX8M_PCIE1_SW_Pxx_REQ			BIT(1)
+ 
++#define IMX8MM_VPUH1_SW_Pxx_REQ			BIT(13)
++#define IMX8MM_VPUG2_SW_Pxx_REQ			BIT(12)
++#define IMX8MM_VPUG1_SW_Pxx_REQ			BIT(11)
++#define IMX8MM_DISPMIX_SW_Pxx_REQ		BIT(10)
++#define IMX8MM_VPUMIX_SW_Pxx_REQ		BIT(8)
++#define IMX8MM_GPUMIX_SW_Pxx_REQ		BIT(7)
++#define IMX8MM_GPU_SW_Pxx_REQ			(BIT(6) | BIT(9))
++#define IMX8MM_DDR1_SW_Pxx_REQ			BIT(5)
+ #define IMX8MM_OTG2_SW_Pxx_REQ			BIT(3)
+ #define IMX8MM_OTG1_SW_Pxx_REQ			BIT(2)
+ #define IMX8MM_PCIE_SW_Pxx_REQ			BIT(1)
++#define IMX8MM_MIPI_SW_Pxx_REQ			BIT(0)
+ 
++#define IMX8MN_DISPMIX_SW_Pxx_REQ		BIT(10)
++#define IMX8MN_GPUMIX_SW_Pxx_REQ		BIT(7)
++#define IMX8MN_DDR1_SW_Pxx_REQ			BIT(5)
+ #define IMX8MN_OTG1_SW_Pxx_REQ			BIT(2)
+ #define IMX8MN_MIPI_SW_Pxx_REQ			BIT(0)
+ 
+@@ -71,10 +103,22 @@
+ #define IMX8MP_GPC_PU_PWRHSK			0x190
+ #define GPC_PU_PWRHSK				0x1fc
+ 
++#define IMX8MM_GPUMIX_HSK_PWRDNACKN		BIT(29)
++#define IMX8MM_GPU_HSK_PWRDNACKN		(BIT(27) | BIT(28))
++#define IMX8MM_VPUMIX_HSK_PWRDNACKN		BIT(26)
++#define IMX8MM_DISPMIX_HSK_PWRDNACKN		BIT(25)
+ #define IMX8MM_HSIO_HSK_PWRDNACKN		(BIT(23) | BIT(24))
++#define IMX8MM_GPUMIX_HSK_PWRDNREQN		BIT(11)
++#define IMX8MM_GPU_HSK_PWRDNREQN		(BIT(9) | BIT(10))
++#define IMX8MM_VPUMIX_HSK_PWRDNREQN		BIT(8)
++#define IMX8MM_DISPMIX_HSK_PWRDNREQN		BIT(7)
+ #define IMX8MM_HSIO_HSK_PWRDNREQN		(BIT(5) | BIT(6))
+ 
++#define IMX8MN_GPUMIX_HSK_PWRDNACKN		(BIT(29) | BIT(27))
++#define IMX8MN_DISPMIX_HSK_PWRDNACKN		BIT(25)
+ #define IMX8MN_HSIO_HSK_PWRDNACKN		BIT(23)
++#define IMX8MN_GPUMIX_HSK_PWRDNREQN		(BIT(11) | BIT(9))
++#define IMX8MN_DISPMIX_HSK_PWRDNREQN		BIT(7)
+ #define IMX8MN_HSIO_HSK_PWRDNREQN		BIT(5)
+ 
+ #define IMX8MP_HSIOMIX_PWRDNACKN		BIT(28)
+@@ -94,11 +138,25 @@
+ #define IMX8M_PGC_OTG2			19
+ #define IMX8M_PGC_PCIE2			29
+ 
++#define IMX8MM_PGC_MIPI			16
+ #define IMX8MM_PGC_PCIE			17
+ #define IMX8MM_PGC_OTG1			18
+ #define IMX8MM_PGC_OTG2			19
+-
++#define IMX8MM_PGC_DDR1			21
++#define IMX8MM_PGC_GPU2D		22
++#define IMX8MM_PGC_GPUMIX		23
++#define IMX8MM_PGC_VPUMIX		24
++#define IMX8MM_PGC_GPU3D		25
++#define IMX8MM_PGC_DISPMIX		26
++#define IMX8MM_PGC_VPUG1		27
++#define IMX8MM_PGC_VPUG2		28
++#define IMX8MM_PGC_VPUH1		29
++
++#define IMX8MN_PGC_MIPI			16
+ #define IMX8MN_PGC_OTG1			18
++#define IMX8MN_PGC_DDR1			21
++#define IMX8MN_PGC_GPUMIX		23
++#define IMX8MN_PGC_DISPMIX		26
+ 
+ #define IMX8MP_PGC_PCIE			13
+ #define IMX8MP_PGC_USB1			14
+@@ -233,6 +291,82 @@ static const struct imx_pgc_domain imx8mm_pgc_domains[] = {
+ 		},
+ 		.pgc   = BIT(IMX8MM_PGC_OTG2),
+ 	},
++
++	[IMX8MM_POWER_DOMAIN_GPUMIX] = {
++		.bits  = {
++			.pxx = IMX8MM_GPUMIX_SW_Pxx_REQ,
++			.map = IMX8MM_GPUMIX_A53_DOMAIN,
++			.hskreq = IMX8MM_GPUMIX_HSK_PWRDNREQN,
++			.hskack = IMX8MM_GPUMIX_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_GPUMIX),
++		.keep_clocks = true,
++	},
++
++	[IMX8MM_POWER_DOMAIN_GPU] = {
++		.bits  = {
++			.pxx = IMX8MM_GPU_SW_Pxx_REQ,
++			.map = IMX8MM_GPU_A53_DOMAIN,
++			.hskreq = IMX8MM_GPU_HSK_PWRDNREQN,
++			.hskack = IMX8MM_GPU_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_GPU2D) | BIT(IMX8MM_PGC_GPU3D),
++	},
++
++	[IMX8MM_POWER_DOMAIN_VPUMIX] = {
++		.bits  = {
++			.pxx = IMX8MM_VPUMIX_SW_Pxx_REQ,
++			.map = IMX8MM_VPUMIX_A53_DOMAIN,
++			.hskreq = IMX8MM_VPUMIX_HSK_PWRDNREQN,
++			.hskack = IMX8MM_VPUMIX_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_VPUMIX),
++		.keep_clocks = true,
++	},
++
++	[IMX8MM_POWER_DOMAIN_VPUG1] = {
++		.bits  = {
++			.pxx = IMX8MM_VPUG1_SW_Pxx_REQ,
++			.map = IMX8MM_VPUG1_A53_DOMAIN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_VPUG1),
++	},
++
++	[IMX8MM_POWER_DOMAIN_VPUG2] = {
++		.bits  = {
++			.pxx = IMX8MM_VPUG2_SW_Pxx_REQ,
++			.map = IMX8MM_VPUG2_A53_DOMAIN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_VPUG2),
++	},
++
++	[IMX8MM_POWER_DOMAIN_VPUH1] = {
++		.bits  = {
++			.pxx = IMX8MM_VPUH1_SW_Pxx_REQ,
++			.map = IMX8MM_VPUH1_A53_DOMAIN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_VPUH1),
++		.keep_clocks = true,
++	},
++
++	[IMX8MM_POWER_DOMAIN_DISPMIX] = {
++		.bits  = {
++			.pxx = IMX8MM_DISPMIX_SW_Pxx_REQ,
++			.map = IMX8MM_DISPMIX_A53_DOMAIN,
++			.hskreq = IMX8MM_DISPMIX_HSK_PWRDNREQN,
++			.hskack = IMX8MM_DISPMIX_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_DISPMIX),
++		.keep_clocks = true,
++	},
++
++	[IMX8MM_POWER_DOMAIN_MIPI] = {
++		.bits  = {
++			.pxx = IMX8MM_MIPI_SW_Pxx_REQ,
++			.map = IMX8MM_MIPI_A53_DOMAIN,
++		},
++		.pgc   = BIT(IMX8MM_PGC_MIPI),
++	},
  };
  
- struct imx_pll14xx_clk imx_1443x_pll __initdata = {
+ static const struct imx_pgc_domain_data imx8mm_pgc_domain_data = {
+@@ -261,6 +395,36 @@ static const struct imx_pgc_domain imx8mn_pgc_domains[] = {
+ 		},
+ 		.pgc   = BIT(IMX8MN_PGC_OTG1),
+ 	},
++
++	[IMX8MN_POWER_DOMAIN_GPUMIX] = {
++		.bits  = {
++			.pxx = IMX8MN_GPUMIX_SW_Pxx_REQ,
++			.map = IMX8MN_GPUMIX_A53_DOMAIN,
++			.hskreq = IMX8MN_GPUMIX_HSK_PWRDNREQN,
++			.hskack = IMX8MN_GPUMIX_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MN_PGC_GPUMIX),
++		.keep_clocks = true,
++	},
++
++	[IMX8MN_POWER_DOMAIN_DISPMIX] = {
++		.bits  = {
++			.pxx = IMX8MN_DISPMIX_SW_Pxx_REQ,
++			.map = IMX8MN_DISPMIX_A53_DOMAIN,
++			.hskreq = IMX8MN_DISPMIX_HSK_PWRDNREQN,
++			.hskack = IMX8MN_DISPMIX_HSK_PWRDNACKN,
++		},
++		.pgc   = BIT(IMX8MN_PGC_DISPMIX),
++		.keep_clocks = true,
++	},
++
++	[IMX8MN_POWER_DOMAIN_MIPI] = {
++		.bits  = {
++			.pxx = IMX8MN_MIPI_SW_Pxx_REQ,
++			.map = IMX8MN_MIPI_A53_DOMAIN,
++		},
++		.pgc   = BIT(IMX8MN_PGC_MIPI),
++	},
+ };
+ 
+ static const struct imx_pgc_domain_data imx8mn_pgc_domain_data = {
 -- 
 2.43.0
 
