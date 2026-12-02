@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 485CB606A322
-	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 10:28:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C1B1606A33C
+	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 10:28:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qdq3U+zH;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=UIGEYATq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0CN0iaT9;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=lceLAd8d
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1FFC560845;
-	Wed,  2 Dec 2026 10:28:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4950560837;
+	Wed,  2 Dec 2026 10:28:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GqDX1E9lotb5; Wed,  2 Dec 2026 10:28:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 57C86607D3
+ id nXC00vLP1G44; Wed,  2 Dec 2026 10:28:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7686A606F5
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796207294;
-	b=e/1ANaZk1ACi9E6Km+s857DssXI2+OFZy7gSgSmb/RAjjS1pmpUFcBjCMmmfCrrHM1BY
-	 P4w37CIuCBawY1O9GnWihjYXLq2YJLI8E0C2UP9RgXOnAJsUcvIE86tetU0j0X3aK3Ian
-	 s2FD8bGbIoD4PNbo8xR8xNgJYzihIEuMU7GutY/DkC1+YvpzLdNo5T/fC7qC2PZA1A2oM
-	 o7pfuMMxOP3gimgzw+gmkYRmTKB3cjsV5V/lxvJEynfHwln9N+5fxrFm1Y7rQHMN7Csf4
-	 nLAm0BlhaTRZ/U0BLOpuw1YS1GFGUi0zS4v5ktPz27JPDfhz2RqPfDVEP3PLd7U5Tqg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796207299;
+	b=ijWIQR0il+UXk39mtu0o+jB6V3VX0iBE1ReR4gphWvH1Gixer/g6C4nhbj14p7lDpoHJ
+	 3J7MbmY7SzhWcYvaC6ooDXSUr39GmyTx8fZ3+nxWHBE50Rkp7EF8ygDqQTRLPRjMpGiRl
+	 7fFIn6qxGrx23xx2G2wmmeakbNZ/x8yINtqNsNREJcOWmu6DsJ6F62hf9yxSLhXoBIoYI
+	 CX9m2E9eMzbSwI9lJNTuVDFUZyN6xeOCvjls/PAEFehDK4okfqKYjyAWNqbyx35Zswv3q
+	 QXjPmnpqCYRwT2P2LVSQ12uJ4Nwp1KQaeFaeWvHyQdhsyYwxMeTA7zxw89XwlFWugUw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796207294;
+	c=relaxed/relaxed; t=1796207299;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,103 +32,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=bqp7cVRQOlqZV2EatoNLIDs4Due2Ehr/JIKLwVQ6Gok=;
-	b=i+SBtx080lieWeHKQbtoRoIYis2kaCF2GCvSiSZnQ25zshWCVFPG2g3ohCdMKArSwazZ
-	 vyhNUv0tRzdThdB2G8vGmScf2F4tihKEqk1bxp90Yw5Fg0PfS0uXb9PjaCLMWioZJbg3A
-	 FQTZQMn8kkVulX/267PyS1qAzDILymxnNEPMEym9pHUPEiwQqRqvZnYVpmF9+dIMZCRyT
-	 bg5RoU5yq+0PEeT9fWNxuVoDCRbzPs4+NQtz/eWeBl/9w8FJJtDy0HRuYDaWeum8G8ODA
-	 yIGGqVoRIJI//oSW7vHYDaA4+qg5B2uIJ2n/t7c5G9H33b/lxH588rezUVbHEvRQ0Zw==
+	bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
+	b=ViiOtfzl0kn5TSop9EhYPWUxFjNFZLqUYp8GZZFyHIRAYauOEIdlNQziaFXbVHGxZXoz
+	 KYHb+9LpTTTb+EeoVO05QkyyXGp85gBcftadpzIPtKSsPoCwJ5Iqi42ldTwAsgozFN5oE
+	 8xPNY3MieFfVgo2aV9SBRagGxYTynnkMtW/yX7wY2xcxA2viwytH1pugxkpQK/htHM6eo
+	 cgjlYWzlMMpkt4D46M+7NN93vhysi9yBRqJSu4NJP1U4xYVFWdICgjH21Fv4FJecrOPut
+	 Bu9S8ICvJwfaxmG0PRjAvmKIdcMb8R9RHBHb2+ni2AZxZW+kAwEjmljoN+9hcohr8hw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=lceLAd8d;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796207294;
-	bh=bqp7cVRQOlqZV2EatoNLIDs4Due2Ehr/JIKLwVQ6Gok=;
+	d=lists.u-boot-project.org; s=default; t=1796207299;
+	bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qdq3U+zHkE0iSXrD+6wYrddExUUopAFR6i5RSvZjITnziqGUwabLvIgVyJJZ8h7R8
-	 M39nUYrPkHQ+gne/JuOj+X0Hc5RNEitwAv3q3z4hMqShYRlFmCTDNJ/cb/elokPc3u
-	 3oUu0iRpEuGQPZi0/9JhFmkLuXFtVRNX7q1kUY5m9YJ56fFU5Rd8uWmFuuwyYMTK2E
-	 N7mX8zLkltGW+M3+0Od6GdtwYKkgLl9l/DaxWer8ILX1eVJ3+EgfkXXeiGkH6fjk2C
-	 /AqzVzED1wvPI1hosP39MtJdiZDiLPLVZKUd+DpXZCEizrruYTV1M10ZB0fDLBQaK9
-	 JtAPWHVy0S7ug==
+	b=0CN0iaT9R5OlVnTKTTB/oC6pBV+no4+0jWa//TPdSTPg0MMmJWlkBQZtMM5+UCkbV
+	 KFBKvfLcW2KREs9lOtDyOBJZu+NOC+byzpjTzE+zVeCLO/QOW2wC0ymL1a48Jd8pzy
+	 ILYZ7hprEDk7rY9Nrl+txQWvj1sAG9vKW94WzrgeADYL8+XundQaL3r0+IS4W0c5Yp
+	 FwtwKatY1U69E7gbBsVUjc2POB1vI3mGCX8l5uam3GJoRQ6ojWj0npqivIlCDC3PWB
+	 9J4F6/mb/vPVkN8A8Y4GtYfIk6214NKOUgSTDEftb7UQyqb2MQh4uYfttlyYSozTrH
+	 1NT6jgDwT5vFA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 57C86607D3;
-	Wed,  2 Dec 2026 10:28:14 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 3C898765
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:02 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7686A606F5;
+	Wed,  2 Dec 2026 10:28:19 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 48526765
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 2EA8480E63
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:02 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2DBBE60842
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wM_xVle3q6rn for <u-boot@lists.u-boot-project.org>;
- Wed,  2 Dec 2026 10:28:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6851780E67
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::334"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pqK8EfuqGLEk for <u-boot@lists.u-boot-project.org>;
+ Wed,  2 Dec 2026 10:28:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9B2276081F
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::332"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::334; helo=mail-wm1-x334.google.com;
+ client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=UIGEYATq
-Received: from mail-wm1-x334.google.com (mail-wm1-x334.google.com
- [IPv6:2a00:1450:4864:20::334])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6851780E67
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:01 +0000 (UTC)
-Received: by mail-wm1-x334.google.com with SMTP id
- 5b1f17b1804b1-4bba5e17cbeso66904555e9.1
- for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 02:28:01 -0800 (PST)
+ header.b=lceLAd8d
+Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
+ [IPv6:2a00:1450:4864:20::332])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9B2276081F
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 10:28:05 +0000 (UTC)
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4bb55cda775so77876175e9.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 02:28:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796207280; x=1796812080;
+ d=amarulasolutions.com; s=google; t=1796207283; x=1796812083;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bqp7cVRQOlqZV2EatoNLIDs4Due2Ehr/JIKLwVQ6Gok=;
- b=UIGEYATqq8dp+SYgzuaQD5lXdt/+VDI+Zc0msNeHDmDGKOd7B1LHYyCemMaIOR8bqI
- mplc/Nree3ZuuCspn/9FBnILYz20qBWRzeWI9HfRiYPz+jLJnBi0InADzVRwYk0B+DmP
- koMiL0jZYERsBSHtlqScZBvi258TjGsYuSEjk=
+ bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
+ b=lceLAd8dUxcINnPQ2Dj4IBHvSdfV1yHMJplC4JXS/SK1MjpgxPgLZY3kdVN3ueXhFU
+ iWsHBXkjAMtiprsulVcVHaetAccb64BNGnkCX5igOEM56jxOZbKsksEoUZH+4qVVxOMH
+ uKcdzSBvQY/YVwQYgHw/TkStVtttvH/JW4WEY=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796207280; x=1796812080;
+ d=1e100.net; s=20260707; t=1796207283; x=1796812083;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=bqp7cVRQOlqZV2EatoNLIDs4Due2Ehr/JIKLwVQ6Gok=;
- b=f8b71tpYFn6gJ5OGgNhNLjmkW/wRUV9qyINxPTqoCpWsOuMzUFq1egI9zWC92ukFqq
- ZawGplfYUBGhBwSePVqwLG3vCfNan8u07Zd87BEMaEi4gxQ+Nqo2H4Ckxw9SkEnbEZOC
- pXJSXM/K/fV/YY8Rl0FHDWT9lG8d1/bHLw3/v1USSQ2EvS9ePUeSwkrSaHDobkdZCeEi
- gqMpf54yK+Znyv7PiJtCV5kYMIFjEx3eGQWtSL/npf2JgdTTDY7TK+86KOsxYRmngpGk
- lIyglMeEekx8I1GnoNa1RmuyY2br8MZxxOuFUpHBrPOwH/CePjzjbgRWT+/5y9Np+s7b
- D2zw==
-X-Gm-Message-State: APuU4Z/BNo203+7AaqSOY/xf8dfjtHX9DWLcmv4fIfWP2SztPeo7PFWw
- az9NxEHSTDDbHeC4I+Kb/ljhq2WuEc643XPPhexPt+wHARSfLMoiIcGHS2f8YIUepEwe6EjKN26
- C7S/c
-X-Gm-Gg: AZFdTZd9leE9jGSmS5uddaibkUfqqT8TmLXXIKrzLRpbOJ4EO5GV0tN8x7WrPQiXl31
- GZcxH5N4/rfP8liCtdKentC4qyunv0VQh6dov5duu2TxPIUofh/i0Av3A/J/ynIOH1BdN4KA2X9
- 9iv1C+5jb0cq6wjWhSFT43Ow3CtecTUXYAe23qPXrXsf6yugKMSrsVKpNTvf1IONFeKLyTrxGGR
- TkZ/Yu9zebpX8JyzZf+vLZFLAsgQVrhJsQB3U3eEEk/2d9ll+QecDRtLd4UrT4ofxnVg9xBWL4I
- M3i2HPamMt+OtM92VW7zd4nRiYuT9DUIrmZX3ncnIu8p/ZX3LbXcHRf04Jigh9pbi7D10GxN1jN
- gZ/yxIo5liqn74QiE16fHBODQK16rFJGOSn1+5Pb9HG6lQ4g09GH1ufWOWxCY5KbnGOc1FS+Jyq
- 17+L3WHqH37webIV+ZAfDiknbYJ8XPvPtsvFRqUcfzUIZB5yhZhhSBkqQ89IPYZUgOk0SAssqLa
- 5RCZxaf/UkZL/1dXyc697Bg5HFLcJ9gC57z1kGNp5eYBBMvgMp3egRSWY5f7lCO2Lp7MnRm+uTi
- rMatjkY+4DsseOu2gOEwKMSAqlp8LGxa7XmQsyvj11TQwMMlRb3nld5HKMxNoGs+6fJDevA8yzU
- gDqfJ9Qo4x0Zt+gxhxfBm
-X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a5f with SMTP id
- 5b1f17b1804b1-4bbdb7730aemr7079915e9.28.1796207279715; 
- Wed, 02 Dec 2026 02:27:59 -0800 (PST)
+ bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
+ b=jNVTYmHTVbWfd7G9+k2de5lCuLQ7TLQ9a3h2bH9XKVG8QbdGd09pvlHC6CEOMrzc1E
+ wpjhV/OcW803q8fVsReKCzsw+Ox6V5kqIF5WtX3V6HxAT3JkuG9CVORwCVKFf5dSoP7e
+ KDbgsql5aNI9SH285VjMpgY0excscDs7uvIIwAI2+sijqvku39Q6ZJVRE2lOecaoqIr3
+ tCOtF+iRZQjI6BCdsXFA/Ywc/R/57Z5opAx+TAS/c5s7z8lE4+tnlBcxWupjrPytGUWz
+ hPIk2W+Mj2ORYG+2uz45REOWd1c0XJHeyVAoJVFN3szNqMVRu10/U+SoPvuuE5tDa605
+ tNlA==
+X-Gm-Message-State: APuU4Z+g7788Dyo76KY61cwvmoQM995OGXBXNapcO5EgEbhBhnNauA2E
+ lViv9lxwlZZuPJkftSESVswDp0AxCqN1thM2Or35Ypp0xegfkl8fvDVmKF2rfzOPGfFHINivF29
+ kbsUR
+X-Gm-Gg: AZFdTZcErg6R6dkml/fEegk0vOWfId8tggFMR2jepU5JJCfJleOt1foTbLsG/Ricbla
+ WvKnJeuqPOY1U7A/3+BfdxqH2HbyKC2wHwO2R4DMGi/61g5zCs2qDV3xGSTa+2eJq0TG+Th7AG3
+ kYnWb3nPOVM37LmuSAexXvcB1Z0aSyJrFatrIN2J3xylDpxIAA3EewvFaNWAFbfQTS14wJIaXYN
+ VNuyiJ1c1mQUbOndCLu8MXpfD3Tkt9NyJvEYQR8+80YWqP9aeKTvBiZpDTwUcPmMcWel3pwaJun
+ 67AgSpdRy66ITbqAmgv0E+OUVNNPB7ZIPxMdx9UcCZb8BTUr58AKPj0+1VWF/KkMhh23QdgDapT
+ qgCn62LeUaFu2NRG/Av0XDpqgfgf10wQwP5zkomP046TWPgg1sGK8xBiaV9Tgy3Lge12w5rR2/y
+ aQfVM833ZHVDxQQsgVYrFxjHBytHmceBIT9vJAKFGs457eanBjnuEyyUTKtQ0rES0yI1sR94kJ7
+ O1ASVRHil9b71R4ARWHvegMgf7C800mb3m05yQAETq6o7/a3vt2LpYhEQB78nISC2Wc28Ez0eCC
+ pLQSpZlI2EdN9+ivPvNTcW3eXpZwZRJJRzVUS6LU7d3LdrPWUM+BEAK93+oI/3vwib0jwyH09Ge
+ y2brdfWz8Bu7PbJZa8w8tzr8b34R2KrWnF3ZutgSnvA==
+X-Received: by 2002:a05:600c:3547:b0:4a1:c27d:e1a8 with SMTP id
+ 5b1f17b1804b1-4bb8880b88fmr782556285e9.10.1796207283490; 
+ Wed, 02 Dec 2026 02:28:03 -0800 (PST)
 Received: from localhost.localdomain ([2001:b07:6474:ebbf:6962:3ebc:7df:e6bf])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbbaeb1e4csm366823865e9.13.2026.12.02.02.27.58
+ 5b1f17b1804b1-4bbbaeb1e4csm366823865e9.13.2026.12.02.02.28.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 02:27:59 -0800 (PST)
+ Wed, 02 Dec 2026 02:28:03 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Heiko Schocher <hs@nabladev.com>, linux-amarula@amarulasolutions.com,
@@ -137,10 +139,12 @@ Cc: Heiko Schocher <hs@nabladev.com>, linux-amarula@amarulasolutions.com,
  Leonhard Hesse <leonhard.hesse@bshg.com>, michael@amarulasolutions.com,
  Miquel Raynal <miquel.raynal@bootlin.com>,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Anatolij Gustschin <ag.dev.uboot@gmail.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v3 22/26] video: mxsfb: support simple frame-buffer
-Date: Wed,  2 Dec 2026 11:26:33 +0100
-Message-ID: <20261202102716.572884-23-dario.binacchi@amarulasolutions.com>
+ Fabio Estevam <festevam@gmail.com>,
+ "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>,
+ Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>
+Subject: [PATCH v3 24/26] imx8mn_bsh_smm_s2/pro: support simple frame-buffer
+Date: Wed,  2 Dec 2026 11:26:35 +0100
+Message-ID: <20261202102716.572884-25-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
 References: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
@@ -158,51 +162,119 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 If you want to pass the frame-buffer to the kernel, the video output is
-initialized by U-Boot, and kept by the kernel. The patch does not turn
-off the power domains or reset the peripheral if you want to support
-such feature.
+initialized by U-Boot, and kept by the kernel. The commit modifies the
+device tree to be passed to the kernel just before launching it, to
+prevent the kernel from reinitializing hardware that has already been
+configured by the bootloader.
 
 Co-developed-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
 
-(no changes since v1)
+(no changes since v2)
 
- drivers/video/mxsfb.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Changes in v2:
+- Drop the custom boot-on properties added to the Linux device tree
+- Drop the #if guard around smm_s2_setup_simplefb()
+- Fix the style of a comment
 
-diff --git a/drivers/video/mxsfb.c b/drivers/video/mxsfb.c
-index 55ac99bbbf70..f7e8947c5509 100644
---- a/drivers/video/mxsfb.c
-+++ b/drivers/video/mxsfb.c
-@@ -421,7 +421,8 @@ static int mxs_video_remove(struct udevice *dev)
- 	if (priv->disp_dev)
- 		device_remove(priv->disp_dev, DM_REMOVE_NORMAL);
+ board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c | 72 +++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+diff --git a/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c b/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
+index c4a85c4aa440..902d5304249a 100644
+--- a/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
++++ b/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
+@@ -5,6 +5,8 @@
  
--	mxs_remove_common(priv->reg_base, plat->base);
-+	if (!IS_ENABLED(CONFIG_VIDEO_DT_SIMPLEFB))
-+		mxs_remove_common(priv->reg_base, plat->base);
+ #include <asm/arch/sys_proto.h>
+ #include <env.h>
++#include <fdt_simplefb.h>
++#include <fdt_support.h>
+ 
+ int board_late_init(void)
+ {
+@@ -15,3 +17,73 @@ int board_late_init(void)
  
  	return 0;
  }
-@@ -444,6 +445,10 @@ U_BOOT_DRIVER(mxs_video) = {
- 	.bind	= mxs_video_bind,
- 	.probe	= mxs_video_probe,
- 	.remove = mxs_video_remove,
-+#if !IS_ENABLED(CONFIG_VIDEO_DT_SIMPLEFB)
- 	.flags	= DM_FLAG_PRE_RELOC | DM_FLAG_OS_PREPARE,
-+#else
-+	.flags	= DM_FLAG_PRE_RELOC | DM_FLAG_OS_PREPARE | DM_FLAG_LEAVE_PD_ON,
-+#endif
- 	.priv_auto   = sizeof(struct mxsfb_priv),
- };
++
++static void smm_s2_setup_simplefb(void *blob)
++{
++#define DT_BLK_CTRL_NODE_PATH "/soc@0/bus@32c00000/blk-ctrl@32e28000"
++#define DT_GPC_NODE_PATH "/soc@0/bus@30000000/gpc@303a0000"
++#define DT_LCDIF_NODE_PATH "/soc@0/bus@32c00000/lcdif@32e00000"
++
++	struct dt_addprop {
++		const char *node;
++		const char *prop;
++		const u32 *val;
++		int len;
++	} dt_addprops[] = {
++		{"/regulator-3v3-O2", "regulator-boot-on", NULL, 0},
++		{"/regulator-3v3-O3", "regulator-boot-on", NULL, 0},
++	};
++	const char *dt_delprops[][2] = {
++		{DT_BLK_CTRL_NODE_PATH, "assigned-clock-rates"},
++		/* pgc_dispmix */
++		{DT_GPC_NODE_PATH "/pgc/power-domain@3", "assigned-clock-rates"},
++		{DT_LCDIF_NODE_PATH, "assigned-clock-rates"},
++	};
++	int i, ret, offset;
++
++	ret = fdt_simplefb_enable_and_mem_rsv(blob);
++	if (ret) {
++		printf("Failed to enable framebuffer DTS node\n");
++		return;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(dt_addprops); i++) {
++		const char *node = dt_addprops[i].node;
++		const char *prop = dt_addprops[i].prop;
++		const void *val = dt_addprops[i].val;
++		const int len = dt_addprops[i].len;
++
++		ret = fdt_find_and_setprop(blob, node, prop, val, len, 1);
++		if (ret < 0)
++			printf("Failed to add property %s:%s, err=%s\n", node, prop,
++			       fdt_strerror(ret));
++		else
++			debug("Add property %s:%s\n", node, prop);
++	}
++
++	for (i = 0; i < ARRAY_SIZE(dt_delprops); i++) {
++		const char *node = dt_delprops[i][0];
++		const char *prop = dt_delprops[i][1];
++
++		offset = fdt_path_offset(blob, node);
++		if (offset < 0) {
++			printf("Missing node %s\n", node);
++			continue;
++		}
++
++		ret = fdt_delprop(blob, offset, prop);
++		if (ret < 0)
++			printf("Failed to delete property %s:%s\n", node, prop);
++		else
++			debug("Delete property %s:%s\n", node, prop);
++	}
++}
++
++int ft_board_setup(void *blob, struct bd_info *bd)
++{
++	if (IS_ENABLED(CONFIG_OF_LIBFDT) && IS_ENABLED(CONFIG_FDT_SIMPLEFB) &&
++	    IS_ENABLED(CONFIG_VIDEO))
++		smm_s2_setup_simplefb(blob);
++
++	return 0;
++}
 -- 
 2.43.0
 
