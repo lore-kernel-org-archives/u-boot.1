@@ -1,30 +1,30 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 719A1606A322
-	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 13:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91EBE606A31A
+	for <u-boot@archiver.kernel.org>; Wed,  2 Dec 2026 13:30:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KBgio1xJ;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZXPvCz30;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hEHiBJiH
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eesB9Nw0;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=A5StxYF7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Qw3fK6VZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 1C865810AC;
-	Wed,  2 Dec 2026 13:30:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 70ABC40927;
+	Wed,  2 Dec 2026 13:30:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id x7Qo-GgnT7CV; Wed,  2 Dec 2026 13:30:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A7C358108C
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796218230;
-	b=BwXYYzwbvjTHp+zdz34Sdui4+n3TQuXOw9tZzC/EYmhwxYYGKWhqtRAphoI6pncUisJB
-	 D31unrZXoIkxLhpiNXJSrBJKPYW+iTVUTAraJxR0vcZz1oreDFuXgUcs28OHObp3rx/Ov
-	 4Dudfr2MEvqnnWgB/i0AXnBQqsAJ7zAdRjvdHFmLbt1IGg/v5we97k4aWsw/ZEuCwwtX+
-	 b+LW3gSDa3qTBley3G+cXMJDVQZVYew1KrxyBTuzUNq+x4wD0WuhPDgY+8KWFk64ZDjDv
-	 dxdqeosF490mS12HJRJ0MI5r2FL1VYhLaQ0n2UmXPT0cJbFCY8jnJn1+lRYQa5w4hKg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jiO6PCHvVI2V; Wed,  2 Dec 2026 13:30:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A4C56409A0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796218232;
+	b=PvgM/l2O4YFTenptlNV6ojnDyIaLEh9w+ZsqbsmBRYgqIvAHsPeBVRcrAG2oPWDaC9oq
+	 WZPf6bdK0eQ4GKCupmXCq51DtUda95XJXyomtTLrDq/Sdi2NKEDYEOvvg9UO2wnUCbd7F
+	 6FPvewuPUvk3YaCiNFBCfNlu+tZQcyxB2tQ1ocCPHpgIZMj4mErPOzRdOeN22iR/mibWY
+	 ktvAHowoQq72X8SE9NlEnPxoe7j3i4mJTfY8L2A7N7YvgNdWPWCfvY3/vpV+pvxMxaX9I
+	 tKyievGuH/iq4UUs85jXrWHbCXbRQD97hPyVaz0chxyUbv7A9vmR8CtvJ6xbhgH2omQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796218230;
+	c=relaxed/relaxed; t=1796218232;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,51 +32,48 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Rtyz8Mc1dW6Id/0oBAlc24PW+mnfHQMD62Xy57kvSgQ=;
-	b=sQQvMpgSfrC4jHSFLu44Vpc7p9B5DtA6K6tERJ2N1z3GzQkEmK6Zb+HQ+Ut4EmtK/4eA
-	 2ma13n6+WXUPmX0+P+O+eCIMW+txXOqEgrvJ+f4vbVl4BpfjPXD1OJai4IXV9BcCv18xk
-	 Amz1HlaOO3qnrrjU3h5Jsb+nQ76Gk4/OQlZJvBIhjRmqIa7cAEzK/1kOHAmRqvRtXMhFl
-	 D+TkEyTIto2v638sZbylJeIWOZGqTvdJLGOowo+3VUQ9hek+KGC2ygUMqy75e3FkN0aVR
-	 JYr31JI8XbLuALdB0+Xb139dAsN7yIqWk5a7CroBAgVdFh+jHDOJNCmh0v/El4Wj8Zg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZXPvCz30;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hEHiBJiH;
+	 X-Mailer:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=nyKG/S9m5AqgNN/1VFOrSJ6PBLr7Dmi6zCNteJKuLEQ=;
+	b=Rq+17Px81CDAEPCEgJOcgXAvkkCEpuc7XqUouj1d6HSn0mYpeGpcLUQoF4nElwyeGmCk
+	 OjnJcgndxAH4Bj20leoNQ5CIISyqo2wN15S0/HL7arRwumpvFyatoVnOW+SPuF3jUO/W4
+	 eSwGOMc7PFEaGOxBglMgvrRISa95gLZvpAoWIAsoYBX4yED81nmdEfEvP/fXkLm+FzK8X
+	 VkQr4BQsGdPSRduLdQ/sDFpf5slss2dhSL4hoHDnU2sJ0SEbGPdDgapVUgxKoouCdI4md
+	 RPWYhjj3jKMUBneSuK1TN/iJI4T4CO2FZRjEF3YxrJW6ADZxLQ2tyYRoLzPWxfkvebQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796218230;
-	bh=Rtyz8Mc1dW6Id/0oBAlc24PW+mnfHQMD62Xy57kvSgQ=;
+	d=lists.u-boot-project.org; s=default; t=1796218232;
+	bh=nyKG/S9m5AqgNN/1VFOrSJ6PBLr7Dmi6zCNteJKuLEQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KBgio1xJ0TRA+hJVTSNjp6U3M42XCByRIZV3wWWDnpejpCXwFf8DtzS5lmyv54XJd
-	 MnAgDfKTGrnBEY8AqivYyETtiDfh+Lx6+GV/Xr0HnvecNO2ae8qnbPIYmcupWZqK+h
-	 5gI1VDfcgsulmUBzQuS906RXntKsVFoqQkbumn07qRIbrXscEPGXWVr0q+dkWHDczO
-	 r+n0CJ8iQw9+qX5oC6+DE34HDdhwC5HIEEp0VlomM5/eBIhmZjLb6hqAM/b+J7311H
-	 o5pgEdjD1vA+a41j6eH2TFw/vnz0pq5MS5fxkq4VJx2rxIk3z84BnRgjqzG7IWFtZR
-	 QFC5nUxK8siLQ==
+	b=eesB9Nw0Yz9J9HoPpkX1X61cuQqlxtHiKQp3KZN6pvgIyiptorifBVFIPYmSd7jBq
+	 5QStaJK6hU96oBezPTKS+QswzWNwgpnTt7NO/0ZyfbfIn1e34D9D2QqjQTYD6lpoA7
+	 myQ7nVqis5+tK2vU93DFXqroaU4WV8F0pcGNyMSU5I3/owSY5sBC5eBbN/Tdl7kUIe
+	 sxuHz1c4VC1HdGjWDRCwdUqqmwWja8KR0KYkEZLlU1oBGthr0ddHLSQTfezUX9IyMT
+	 LGeap6NaLP9W2diXcEhuS5K3yNQJtc8Bgf919Uyn3wbkuIThs6FlbisyFPBQpjc/P/
+	 6Ifh7IaDnumaA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A7C358108C;
-	Wed,  2 Dec 2026 13:30:29 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D5C8C3C0
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A4C56409A0;
+	Wed,  2 Dec 2026 13:30:32 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1361D158
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C7801808D9
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 05787808D9
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9tN7oJr-7PWT for <u-boot@lists.u-boot-project.org>;
- Wed,  2 Dec 2026 13:28:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9F2318082F
+ id E0xbP68UZbde for <u-boot@lists.u-boot-project.org>;
+ Wed,  2 Dec 2026 13:28:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3035F8082F
 Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=205.220.180.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
@@ -85,93 +82,93 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
 Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
- header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=ZXPvCz30; dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=hEHiBJiH
+ dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=A5StxYF7; 
+ dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=Qw3fK6VZ
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9F2318082F
- for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:15 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3035F8082F
+ for <u-boot@lists.u-boot-project.org>; Wed,  2 Dec 2026 13:28:21 +0000 (UTC)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B2BpPxP3684754
- for <u-boot@lists.u-boot-project.org>; Wed, 2 Dec 2026 13:28:14 GMT
+ 6B2B52G52143286
+ for <u-boot@lists.u-boot-project.org>; Wed, 2 Dec 2026 13:28:20 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Rtyz8Mc1dW6Id/0oBAlc24PW+mnfHQMD62Xy57kvSgQ=; b=ZXPvCz30VnkBJREq
- lBNFQW4frXaXBlrGW3z1mK+JCDw/EChvvsHdRYyptZzLIcvJgP4xdEd46kbu33CZ
- ayNe1+xvYdi5FOi/lt2uyvC0HLg6kf9iQ90/2OYpzUPOfE0ah1t3rXMdKNVUbSN/
- iJUq9VZ8sdlFhT82e85kILoM/6miiEW0NAxOuuYtwCuywfsNpQ/SJQWFiamXiZ4w
- VgWT6BHYzhcObqyU50OstBlEVEDqQm36Oz2cMr3hGUDntQgKZiyqGveQytLOa5Me
- lZ7rH6ENTiHfbfdI496EXA1DbzN8gcdSgGQmVwmwUND18CJWMvlvuKuFYIJBHT99
- W0b/pw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com
- [74.125.82.199])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1brxt-1
+ nyKG/S9m5AqgNN/1VFOrSJ6PBLr7Dmi6zCNteJKuLEQ=; b=A5StxYF7tLqXroe5
+ OSLw3huXFH0mUYDe7Yl7KgEPfAHYIkJ/1/0jrD5TSJnjk+TkWOv9dOu7FnXQYokv
+ c88qB4reuA3VemhOHmUOlj0QfKO8VZIPiAXs03+5KFUZOtkopb+KJfxW2MW+/5lN
+ 0tuDOs57oNpBAxdjzuRuEPMeHZaxIn46M4SvrM1YmDavrTnu1iHKBy6mXwjKvkB2
+ 9FeFkyQpnqb6igab0HLO6XyNoEpZDCOGuRPdqKA2KU4gAf4U6B4jG2uK3H4UPDhR
+ w4YQ1wCZESODkyHirSJD7PHjpoY+AaQH6BNfJUf3PqPjSg+j9rY2lCFEUTmsFaOe
+ BaWAXw==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj56gg5n-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 13:28:14 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id
- 5a478bee46e88-3869c59c491so957740eec.0
- for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 05:28:13 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 13:28:20 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id
+ 5a478bee46e88-384c1cdccaaso940643eec.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 05:28:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796218093; x=1796822893;
+ d=oss.qualcomm.com; s=google; t=1796218100; x=1796822900;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Rtyz8Mc1dW6Id/0oBAlc24PW+mnfHQMD62Xy57kvSgQ=;
- b=hEHiBJiHHn4HRlFbyu1+ZrER0FzFUzN2I5pAoSdtfT4uhK37kkSNkIcdzbv0pmLkJU
- BmEWWaOtacj1lig/TIy3M3pOA/VdjZU3cc6Ro3w4+zYU4Htr8IFLeXr50JSAq2NlTcXR
- T1kC9LTvZWtsrh6ZHw2i0Ykh2DvZCfc5De6dlaZX1ofYbcvYCt9/vNJqF5ibnGLviekd
- 85AUgscL+X9QJAYE2UFvMWeA7PX/gy1VSxke9XOdRUuWLRFOGAV1HC+TwKeu8IS8KDCZ
- VQmtZ+CJbYUJZXWzGwH32HkxEU7r72QlT7Y5ZtNj591BaolcQ5c/pNeFykGdu+pIpNqR
- 7wkw==
+ bh=nyKG/S9m5AqgNN/1VFOrSJ6PBLr7Dmi6zCNteJKuLEQ=;
+ b=Qw3fK6VZlMXs5J2abweYIYmvhRUMvC1WJnCOfKlp251TolGGExDXa9S+MOKi0X2Etu
+ 0m+ECdNu+q43PdDzKaE/5JXXWQLmwi1v8LvJfH8LXgMqgHJotgzK7VMj62rniifP0AL5
+ B7QjGf1NEmVrMRUE5Jspr86bqwMtrF9UIZV6zZ3oh43J12eS/wBINVAHR5DxBkLXFgqF
+ 7v7KCdyn6IQlcLo7w+pQgrYWj2Q0U4v/p8Pn/8m+59HpTEalEqvwOUTcTTLc+CmLN40T
+ 81OWBcrIwZEWElDAlLORTCwZs+wi+Tg0ufr5wzgXfLOjIrP6o9uMX2CjSW49J3c6pljM
+ QI7g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796218093; x=1796822893;
+ d=1e100.net; s=20260707; t=1796218100; x=1796822900;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Rtyz8Mc1dW6Id/0oBAlc24PW+mnfHQMD62Xy57kvSgQ=;
- b=f2Px5/Dmnf/SeHQTOuYmJ/7E2U0AiG3lDDgFlDBemyqWLKj71HL78cXzPu1421/zjV
- wF4duBKk7z6KctMozprgxaKek30ereQL16nVwBQPr3E9gpF7bsgIR96wypwKpZL3qmt9
- iC1FgFIu604Rm2h0aHgShRNjO8DNMfk2QVxlx7/R5zB3aYcOsVtQU/w3VYrijoJ18XTO
- 702qBqPBA4qKj8yqDiwu+M3TNQ/ENplLPJxzm/GD6pmS+c16/V4lHozhfRjnJryQadq/
- BVCXfS4d34b0pWJKFtGKHICaSc1Mo2mE5lc+mmI3sqlpDrSSpzBfU8MOXS58cRjvDK72
- Lk6g==
-X-Gm-Message-State: APuU4Z/2kW+E/Ns1cHYcLKxZvBvm8SbOrHObc91f16vdThItJUYBHPj3
- H+zBkHZl29g8Rqlk040QExhsF7SVTQI7c2YgPTOQjAXmeKUNJI7rj+6+SEaNcX92XarRtrSZUzj
- 6KDoiavHy0KX0wOqZrprTWmdD8JjjrkKoG43tSHpdSIdGK/NqcnZ1hdkEatzM1BvJ/fF4ka0=
-X-Gm-Gg: AZFdTZfSPjnfrnlADt/kWPQBGNtSLP8iPUqmfsXaHm6sMC+0kMv/N9DUTQp1xRhTiAh
- zSXApooF8paYTwmjORDwEnH4NCLFNBpqly3ScfLCWTaFLhgSJMHxCN2fyE5D7wntqZFwL47NUcc
- g+j88kDWm1YxYVGMoj72AinA13HCna/XTgTz91tQGt/2bLHiMqIrr2Xb3c2wERMRenvzfBvCfuQ
- HseWl2uDDxpcI8bw6m7AL+69vAU6JXJHZMu8B/nSGitHVWe67DUQMDhTTGI+mhO918TBtHfxNm0
- MeHPGvgK1OpxvRD7ql0L8KZo5hmslHhewrSe/J5fuNS9DfGXyWAspkWX12AzFcSU6qjKIqDz4qT
- gp3BHmk17arzagoXh/lt0vioTulo6qxInSaIXkNNVLyGzjshIx5+tMYOwB0uIRAu05Bs4cW5l3Q
- mKK6u7OXJBFU0=
-X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id
- a92af1059eb24-1b556850746mr56404865c88.1.1796218092839; 
- Wed, 02 Dec 2026 05:28:12 -0800 (PST)
-X-Received: by 2002:a05:7023:a5b:10b0:147:d430:7322 with SMTP id
- a92af1059eb24-1b556850746mr56404824c88.1.1796218092098; 
- Wed, 02 Dec 2026 05:28:12 -0800 (PST)
+ bh=nyKG/S9m5AqgNN/1VFOrSJ6PBLr7Dmi6zCNteJKuLEQ=;
+ b=UP6HkvwSOQz+YMF5QQBsdXOQbTvuSqnrvYCPBsxLG2TIf5v0x8MVuOtCJU3TEkLN0q
+ mDLwx1L3OcZAMTUD1AZc+NP41PRtRvwp2tcPi72Kqwa5lDMVqBbGKfg3EnAnNEJJMM68
+ aufQ4W79CexAoE6wjl5LBD6dyVcTnkns1ZAvkh/OzjQuI+6lE7wrYd0mG7yR6TyN24L0
+ YhpOcO/E8G3Ec2/uZILuUE2vS+mhK/q1uBmVJ1nGjldoOMptT4bMbOIRx0bXt2oyEcEQ
+ CW77kIR7qXyi1F3lb/IyJhyl2Yq369HfcqEtxQvPUhGxs4m+BitVPrl3GLlLDh7CWekw
+ GXLA==
+X-Gm-Message-State: APuU4Z8QTAzC8XbpjvkgfevAZvk3sTd8kR2wh4zV51MsokC90vwnt8OL
+ oJ7wmEPWHX1cnoe0oJuhP/dsIvLb24VD2x2EtWNn04tPcDdSR7hPjFqvYgP0I6C8eCb2SX/i6fm
+ 1Jjm5VrosHQFnpwoWA2Ah3U30IOqbbIh/5raNkivUUFo/khJY6D792DHF92gsYCoIaYsw8W6K5K
+ xKXf0=
+X-Gm-Gg: AZFdTZeXXfvKFumMScJ1qjCw+oMjZ4QaXrNSJvLsFUB2CVpf/j2Bcgl+HsDCu+TTDFd
+ BFbr1XIFRGeTFOxQGSwjtA57pn9+Zl5rPS9JtNtWcdIuH5/yVKpe/76bZsDm2fNNE+Sqo8WJVG9
+ /rxJBoxLlG6xE5P3B73RBSqrqhptWm+Y6nj4QOke6YH7YVZHuJGAMCOyEK5N9qGCgubPQgMYA2F
+ NWHg9MJdropra5+PGxUqpI/EpSfUm6wEOS7+0xWb8rcH8kSTAx9/k021mkEShlw8N9BbR322E7u
+ 6U7ySG00466TZqvAcTlaRg/ESC32bXzTNdp8W/FV3QAEYJCuPY7hX7k2W5lviJfGReWHXblSCh8
+ 9WUFo1R+FMdFWrxlO/rX/qv5cQKXgtIinp9xknIU/G2xpWbbQ9DnTjUvRsKAr7CcksZtbj/N5oE
+ +o1+W9ksKcUz8=
+X-Received: by 2002:a05:701b:4558:10b0:183:d275:cf76 with SMTP id
+ a92af1059eb24-1b5568bfe8cmr58550114c88.2.1796218099477; 
+ Wed, 02 Dec 2026 05:28:19 -0800 (PST)
+X-Received: by 2002:a05:701b:4558:10b0:183:d275:cf76 with SMTP id
+ a92af1059eb24-1b5568bfe8cmr58550054c88.2.1796218098484; 
+ Wed, 02 Dec 2026 05:28:18 -0800 (PST)
 Received: from bhaskar-desktop.localdomain ([106.222.234.87])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b562a82b3fsm116347684c88.5.2026.12.02.05.28.06
+ a92af1059eb24-1b562a82b3fsm116347684c88.5.2026.12.02.05.28.12
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 02 Dec 2026 05:28:11 -0800 (PST)
+ Wed, 02 Dec 2026 05:28:18 -0800 (PST)
 From: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
-Date: Wed, 02 Dec 2026 13:27:44 +0000
-Subject: [PATCH v3 1/5] ufs: check ufshcd_send_command() result in
- ufs_scsi_exec()
+Date: Wed, 02 Dec 2026 13:27:45 +0000
+Subject: [PATCH v3 2/5] ufs: core: add MCQ state to struct ufs_hba and
+ vendor hook
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-ufs-mcq-v3-1-b24e163aa980@oss.qualcomm.com>
+Message-Id: <20261202-ufs-mcq-v3-2-b24e163aa980@oss.qualcomm.com>
 References: <20261202-ufs-mcq-v3-0-b24e163aa980@oss.qualcomm.com>
 In-Reply-To: <20261202-ufs-mcq-v3-0-b24e163aa980@oss.qualcomm.com>
 To: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
@@ -190,31 +187,31 @@ Cc: Neil Armstrong <neil.armstrong@linaro.org>,
  Federico Amedeo Izzo <federico@izzo.pro>, Johan Jonker <jbx6244@gmail.com>,
  Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Proofpoint-GUID: nctpCisyFw_BArZgUt3_4pj8hvXPvRSX
-X-Proofpoint-ORIG-GUID: nctpCisyFw_BArZgUt3_4pj8hvXPvRSX
-X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b101cee cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=rhAvW2LpFdk2y8TNhmGq6w==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX9hAoRI25Diw0
+ Kr9FLolBGh+F/q4zk2fewL27ipT2moaWPMIu2oobXbub5MYDfpZ05rYsnglkbaTOKvAnCcfL8jh
+ bR7NEoqX2ou/sPvZJK0zCPVV0jriAI7WLUmslIffoyRwyc373g6M+FlI6gMa/qH+xKpvHR2lxqp
+ NvIMhyRK6XhNCKPihp3y7t9wSmMk90ER/ddTzl1BZRwB9i0+RQ20UuKkKxiUPtbwr3hoAe+RgJc
+ b2ZzMDKUX8LSdM/QaW+n2GZrkk5/IDIBp2t7wcFGupjaHM/b85p6Z80aU9GtumgLCaqJegAYfT1
+ ltfYXsP2kv5XgbJyLQUlmZP/dihIJZu6afvH5VkHA+jtx0EheWszV6dSN/rkTP3vCW4Te8T99lS
+ 5X3v4ik77j9C7TD28fOlc1Ljpow5HcZ8yZDMdii+s9EArv4AmVLMt6AUUSVafm0N99xng4FUfoS
+ agj704Jz3mpVhnJ2pCA==
+X-Authority-Analysis: v=2.4 cv=OtXaWC/t c=1 sm=1 tr=0 ts=6b101cf4 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=rhAvW2LpFdk2y8TNhmGq6w==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=txRQ2qCRjttn7zZgXdoA:9 a=QEXdDO2ut3YA:10
- a=O8hF6Hzn-FEA:10 a=scEy_gLbYbu1JhEsrz4S:22 a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX2GIX3M95N3SY
- 6TbOY7R+44tpPofX6chuNHj+AqS3KwkciOOO5a2sgHNvm1w+NoFFGA5ZJpZo70P/K3qXTLDBUhs
- MtONJdgXyeTnEOdC9Q3j0ss1OsvMTzlu2bdQmLDJOBdziHLof7HGWG83BeD+gEXOzjsjmnBAhnR
- AEZ9vrwTBYgZqi5nGgAEQKjPomp8IboYs9HxRGM4LACjvdwhd5aE1031bEfdR3NJOji7++Vmwg1
- r6obFyNmpyMQa4aiKP0dhkPgBCU8u/DUflktOP/G3j8J1JBlpgffOO247X70U+Z9woeQsqtQAWV
- h+0d8uFwd3whmLMe1hb9sWerdyejccuqTL9dPlobEPuAKJf0/ni1gxRekKQT7RuJwXIUzYVl4pk
- CwYlLwD4JGIQoiG23Og/QfqAB0ADf1Ja7p59KkxCFVdcYf9sUzPMdB4QWExtuSsuLZ0zM5iXBDw
- VKDLN0GyyOM1ZrV4fKg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX7pEdZbg+CBTX
- lphnXoWlA85kpDWGoGtWhSE1BN0b5sYQtBoNiJn5teITNeNjlRdFSlWMpfknW6l4GR+1gHS4Q0j
- yyW6MdJTRBtC+QUXEv0sry5CYGoL1o8=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=zQHksGAAksIZUFrcOMwA:9 a=QEXdDO2ut3YA:10
+ a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-GUID: PkVqaN6X2myl6-IE7cIdHBOD5DiYqJwk
+X-Proofpoint-ORIG-GUID: PkVqaN6X2myl6-IE7cIdHBOD5DiYqJwk
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX/dTqy9fS2Kk9
+ iZjQkY6Hj+VL/O09nZSj1tmBK/KGMtBc9XeA+MkWEwUhd8S1D2kUVBTAJxRBTyAmjxzcPtr6Mj0
+ LDHgAnSR3JjFylIorx2x1SlTq6B9REc=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
- phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ clxscore=1015 malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 suspectscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020053
 X-Mailman-Approved-At: Wed, 02 Dec 2026 13:30:13 +0000
@@ -229,50 +226,141 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ufs_scsi_exec() ignores the return value of ufshcd_send_command() and
-goes on to decode the OCS and response UPIU of a command that may
-have timed out or hit a controller error. The failure then only
-surfaces indirectly, as "Unexpected request response code" or as an
-OCS error, and the real cause (-ETIMEDOUT or a fatal error status) is
-lost.
+Add the mcq_enabled flag, the per-queue config/doorbell/interrupt-
+status register bank pointers, the SQ/CQ ring pointers, the
+head/tail slot tracking and the mcq_failed flag needed to run
+UFSHCI 4.0 MCQ, together with the struct cq_entry Completion Queue
+Entry layout that the CQ ring pointer refers to. Also add a new
+hba_ops.mcq_config_resource vendor hook (and its
+ufshcd_vops_mcq_config_resource() wrapper) that a controller driver
+implements to locate those register banks, since their placement is
+left implementation-defined by the UFSHCI spec.
 
-Return the error from ufshcd_send_command() directly, as
-ufshcd_exec_dev_cmd() already does.
+The hook is called at probe time. A controller that advertises
+MASK_MCQ_SUPPORT but has no vendor glue for this hook, or whose hook
+fails, never gets hba->mcq_enabled set and falls back to the
+existing SDB path.
 
 Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- drivers/ufs/ufs-uclass.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/ufs/ufs.h    | 37 +++++++++++++++++++++++++++++++++++++
+ drivers/ufs/ufshci.h | 36 ++++++++++++++++++++++++++++++++++++
+ 2 files changed, 73 insertions(+)
 
-diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 2ca4fb2a020..1fb1b4bfae2 100644
---- a/drivers/ufs/ufs-uclass.c
-+++ b/drivers/ufs/ufs-uclass.c
-@@ -1679,6 +1679,7 @@ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
- 	u32 upiu_flags;
- 	int ocs, result = 0;
- 	u8 scsi_status;
-+	int err;
+diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
+index 9f55735602b..8f95b88ccdf 100644
+--- a/drivers/ufs/ufs.h
++++ b/drivers/ufs/ufs.h
+@@ -531,6 +531,15 @@ struct ufs_hba_ops {
+ 				   enum ufs_notify_change_status);
+ 	int (*phy_initialization)(struct ufs_hba *hba);
+ 	int (*device_reset)(struct ufs_hba *hba);
++	/*
++	 * Locate the MCQ Operation/Runtime register banks, which the
++	 * UFSHCI spec leaves implementation-defined. Called at probe
++	 * time, before memory allocation. Required for hba->mcq_enabled
++	 * to ever be set: a controller that advertises MASK_MCQ_SUPPORT
++	 * but has no vendor glue implementing this, or whose hook returns
++	 * an error, falls back to SDB.
++	 */
++	int (*mcq_config_resource)(struct ufs_hba *hba);
+ };
  
- 	pccb->status = 0;
- 	pccb->sensedatalen = 0;
-@@ -1689,7 +1690,9 @@ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
+ enum ufshcd_quirks {
+@@ -722,6 +731,26 @@ struct ufs_hba {
+ 	struct ufs_pwr_mode_info max_pwr_info;
  
- 	ufshcd_cache_flush(pccb->pdata, pccb->datalen);
+ 	struct ufs_dev_cmd dev_cmd;
++
++	/*
++	 * MCQ (Multi-Circular Queue) support. Only ever used for queue
++	 * index 0 - this driver has at most one command outstanding at a
++	 * time, so a single small SQ/CQ ring is all that's needed.
++	 */
++	bool mcq_enabled;
++	void __iomem *mcq_cfg_base;	/* queue-0 SQ/CQ config bank */
++	void __iomem *mcq_sqd_base;	/* SQ doorbell/runtime registers */
++	void __iomem *mcq_sqis_base;	/* SQ interrupt-status registers */
++	void __iomem *mcq_cqd_base;	/* CQ doorbell/runtime registers */
++	void __iomem *mcq_cqis_base;	/* CQ interrupt-status registers */
++	struct utp_transfer_req_desc *mcq_sqe_base;
++	struct cq_entry *mcq_cqe_base;
++	u32 mcq_depth;
++	u32 mcq_sq_tail_slot;
++	u32 mcq_cq_head_slot;
++	u8 mcq_last_ocs;
++	/* Set after a timeout or fatal error; the queue is no longer used */
++	bool mcq_failed;
+ };
  
--	ufshcd_send_command(hba, TASK_TAG);
-+	err = ufshcd_send_command(hba, TASK_TAG);
-+	if (err)
-+		return err;
+ static inline int ufshcd_ops_init(struct ufs_hba *hba)
+@@ -775,6 +804,14 @@ static inline int ufshcd_vops_device_reset(struct ufs_hba *hba)
+ 	return 0;
+ }
  
- 	ufshcd_cache_invalidate(pccb->pdata, pccb->datalen);
++static inline int ufshcd_vops_mcq_config_resource(struct ufs_hba *hba)
++{
++	if (hba->ops && hba->ops->mcq_config_resource)
++		return hba->ops->mcq_config_resource(hba);
++
++	return -EOPNOTSUPP;
++}
++
+ /* Interrupt disable masks */
+ enum {
+ 	/* Interrupt disable mask for UFSHCI v1.0 */
+diff --git a/drivers/ufs/ufshci.h b/drivers/ufs/ufshci.h
+index 90cbf87a3a4..e06911f292f 100644
+--- a/drivers/ufs/ufshci.h
++++ b/drivers/ufs/ufshci.h
+@@ -445,6 +445,42 @@ struct utp_upiu_header {
+ 	__be32 dword_2;
+ };
  
++/**
++ * struct cq_entry - MCQ Completion Queue Entry
++ * @command_desc_base_addr: UCD base address DW 0-1
++ * @response_upiu_length: response UPIU length DW-2
++ * @response_upiu_offset: response UPIU offset DW-2
++ * @prd_table_length: Physical region descriptor length DW-3
++ * @prd_table_offset: Physical region descriptor offset DW-3
++ * @overall_status: Overall Command Status DW-4
++ */
++struct cq_entry {
++	/* DW 0-1 */
++	__le64 command_desc_base_addr;
++
++	/* DW 2 */
++	__le16  response_upiu_length;
++	__le16  response_upiu_offset;
++
++	/* DW 3 */
++	__le16  prd_table_length;
++	__le16  prd_table_offset;
++
++	/* DW 4 */
++	u8 overall_status;
++	u8 extended_error_code;
++	__le16 reserved_1;
++
++	/* DW 5 */
++	u8 task_tag;
++	u8 lun;
++	u8 iid_ext_iid;
++	u8 reserved_2;
++
++	/* DW 6-7 */
++	__le32 reserved_3[2];
++};
++
+ /*
+  * UTMRD structure.
+  */
 
 -- 
 2.53.0
