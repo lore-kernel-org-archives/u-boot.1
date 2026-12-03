@@ -1,171 +1,141 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A569606A334
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54D9D606A32C
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 23:31:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Ya3+9tqj;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RfoHGvhv
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=S/ceEGQY;
+	dkim=pass (2048-bit key, unprotected) header.d=freemyipod.org header.i=@freemyipod.org header.a=rsa-sha256 header.s=ylszqdgnz5tbs3ezxze3kdgo24hbgpsz header.b=w2LNH2n1;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=qftdzk2dqsatjnlrq4r5brjbihpfcrsh header.b=msK0v+PZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 46D9286652;
-	Thu,  3 Dec 2026 23:27:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1E19140DA2;
+	Thu,  3 Dec 2026 23:31:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rz6b8Xc8TZ9i; Thu,  3 Dec 2026 23:27:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8A6DF866DC
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796340435;
-	b=VR9cAo2az0oLbaLIELDmHXWslgVpfFchiS6WFQ4UQ2oWVciRbwX7meWPefy4mnAVOvhb
-	 3p/xo6ULaxBX2B1vhm5uLTPizMWBLF6NsCQ57wMf1efxc43x7ggGeERVJmEooFBWLXpbI
-	 LhsRufTREeWFGZQUEW1B7V7oPKME74W5HXyY1WJDOh4BqBmTEcaE+QT67zphcU6ai3pkT
-	 FFQfyafactXG0N6NiReRse9587Qw/OPBcp0sdjThHTlMlrptUCw5hMMJMsSG1nhf4Hagl
-	 x+OxIzL5cvEjBJ9y6zUXeNINVDH+qkrjYSBJcXmsqVB+KJXduHbQMO3RkfEuUMCGxiQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sSOOIRoeMKcz; Thu,  3 Dec 2026 23:31:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E7E7340D9A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796340670;
+	b=ZIDz4YUCxHedoLaGQuUHCk0Yfgxmt1piFKF6AbEccSKiH1pDNhRm5vHAjFahngNbq/nt
+	 JwUZalnxlqbS2Bv8pRh/vv10GffJq9vSczW+igqu64jI+VBNNuO1XTezEtG4gnQzdJXav
+	 EdrELUtITzYVuywZZHD7cPosM3rXA8rTEN+pBwuQA5AjULyftbjVLwHcL2+h9f3p9vVUa
+	 I3tkgY+J6/p74bmfpCXZopiSO/sy5zO5nQjLa+N70RkJfMIR0HXnpKmGxP6vo0EmY3l4t
+	 GCNNA7QHJXTXl120Kz5UA2KQsqLUzcZPLSUX4Ot0UOnzsFKJQULjSA8HD0FRKaCC63A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796340435;
+	c=relaxed/relaxed; t=1796340670;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=IctTMWJI+Li2KuhVi0bw3Vsaw0kxxg56eAGcJZ7bFqk=;
-	b=dNIYxRfYhj71hjy022Cgf+U4nq+/3xlySMrDR6H9XQtqHA13LxrtHQrGZ3j+ol9aNVhM
-	 WuZHhj6/3J6MSzZSFWZP/KbZNoiMeHl9ZMloAZnXFNehuTwRXdRFEmBxYRYfUzziY0L58
-	 DVv+CZ3hQFk7hDeauIRdRlnZfwu0qUSRpzkrvLLy2K5TeWyMlWWKopsxtMUi9ganqomQq
-	 dFBHuLFEL2cUWBpn4SVLKqtk6s36qPucbE4KTbr7IzKv2eHhmGFZBgfKiqKGKiE+UYoMw
-	 8Lo4LciYnrzmbFcKDR/73zRo5yDm0tkqsCME+EzjWZL1UJg5MBdli6Kj/squnawxy3w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:DKIM-Signature:From:Message-ID:Content-Type:
+	 Mime-Version:Subject:Date:In-Reply-To:Cc:To:References:X-Mailer:
+	 Feedback-ID:X-SES-Outgoing:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=MFFLUVme1DWtmHN5Jxo023rvW5sHPHFhKFbafQCzFRA=;
+	b=Jif83sw2kjBNnzX9e/ios/OXIfWRGIuQy71E8x03Ir4jvbHyIfaRq8K3LZBxpA4I8P8b
+	 aVN/NExx3xdqa2U9HwDqaV1W4kikvZ/d5cQK4rzFTxceQCKrGayC33iG/2vgVmUC7KJdu
+	 5wf4FwmgQVeuQ0uHZHfBghzTMwvqmjh1cX5asw0ZMIcEXiRW6XpEKTtyRmQ7m6jOCcDQT
+	 KPY2Vw6SpN8Kx0AikyYQ4ePd+kA0ZG8bMMOIQK9AObLayDhglPCLv/C2sKJ7GAP+o7cJg
+	 Ks7D3nvMItvxFv8Awdn0g5u68L1gObEcEBQAFDdvD2VijUJCUFicG/+xXxvwnTPQjaw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796340435;
-	bh=IctTMWJI+Li2KuhVi0bw3Vsaw0kxxg56eAGcJZ7bFqk=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796340670;
+	bh=MFFLUVme1DWtmHN5Jxo023rvW5sHPHFhKFbafQCzFRA=;
+	h=From:Subject:Date:In-Reply-To:Cc:To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Ya3+9tqjNiBykzAWv+AUXLjXCc4MK7k5yNtGU+sBPH+L0fLn02KkoZQKS1ONGpEqQ
-	 N7oBECLWXxT8K2nQ7CKPC3whPzIT0Bm0pQX+mIp4CNI2KcZ0h8HhT5i4FrKGQW5UrX
-	 oQeFUwVwwjtV/WVgLsTp2MJf1sWtz6YrFHtkguBnW/JbpWMkinXZSTNz05+udfOZYg
-	 zyjv+EkTUTX/7w3i1+G3WApjwXfrshwGulq4I0h1upCLznKAGxADnqK8t8J3Ol1U5R
-	 NJEs8MFEm+SpvXt9wqrGJvKTBRl7P/+fjBZKgPw+hDPQQ6vm1V6tToJqoVNcjvklof
-	 3TXIB0TpQty4g==
+	b=S/ceEGQYY1u+2YAhmpm4pd7NP3QiImuKboTd28zEfAk/0x6DIlNgeToa8OyKSH2Fz
+	 7X8bzF2xKGo9PV/CB7iwFgnZGUOz7sjWlfei1Bk8hCzaOQMzy3gVqshDCxZHZYVPjl
+	 dyEgcMTCTtd7mWDh56A3Kkb9JYEq+nBLEI5pMSddrn0gQpRsOSt4kHoD84RQ/Aa849
+	 xODAB12WXFPP4+2tf3aZbpQfm5SyTHrGNJT7M35MRe5l4FqvEiBRTkBA4USNeR4ghx
+	 DJFKhKLbvTVX3Qvmcqqz6U49jUPcAlx006nqP1cCw2uvkCl5GbM8aSg6escNxlb/N1
+	 QBDBu8ZcUm5Ug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8A6DF866DC;
-	Thu,  3 Dec 2026 23:27:15 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1F67A36A
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:27:09 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E7E7340D9A;
+	Thu,  3 Dec 2026 23:31:09 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 94FEB325
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:31:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 1184C400E3
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:27:09 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 7A7F8616CB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:31:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id acU63zC0gCCI for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 23:27:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2023F40118
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32b"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32b; helo=mail-ot1-x32b.google.com;
- envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=RfoHGvhv
-Received: from mail-ot1-x32b.google.com (mail-ot1-x32b.google.com
- [IPv6:2607:f8b0:4864:20::32b])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2023F40118
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:27:07 +0000 (UTC)
-Received: by mail-ot1-x32b.google.com with SMTP id
- 46e09a7af769-84a248254f4so240246a34.0
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 15:27:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796340426; x=1796945226;
- darn=lists.u-boot-project.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=IctTMWJI+Li2KuhVi0bw3Vsaw0kxxg56eAGcJZ7bFqk=;
- b=RfoHGvhvsy1ggaklz2bTCt75q4VlNlDxLdXV8S8J6LxxyfXFQXVSauPy0Bj5+dVpK5
- EVaBAeWUwzLB+tHeF5tKbIbXVEumPx+hWJL/WDvAHm019k1gKmeDtKRx5mZf0QPTBS3P
- MItzCfAdkDmJtpdSTmQfHVFhEZCIoXppvpbQ4rkz+dblvmzha2n9R+L9wPcdcbH2CDs+
- 7PfkZNY0wIC3zczJlKgrib11UG5F8tHhIRLYo8i5pLs7nUkOd/Oe3JfqsQPI09yepzjr
- g8XA947K2JiyZQ2xwCxJCv8o0evWRRoBmDIsBsLb1MVa8E+Uoe/Gaex4gnSQ/lz1+xx6
- yWyg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796340426; x=1796945226;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=IctTMWJI+Li2KuhVi0bw3Vsaw0kxxg56eAGcJZ7bFqk=;
- b=vV2rbGoZnfE8EtzpLjKkhcMDiW8hoE7BoQeRAdgGvH+Px1OPKpqo6jubognCj0aUIB
- +KjXV6DuOnvrBosrxEjyErBzYdMIFS29JJmMahccmdVdVKy5QuT65yoiIdwt7BJmsg4g
- H6dh0XRjykmhzR4SRRfzHqUOy/aL0cKZ1/NSRk99C/ko6GRwMbyh/O4jeM1F1SGQ00hL
- GP4HlWKz10ENyNdJ0ahj/B3flsykPmjjYEGyo7f8oYO56iDpkeF6RqEGfSiLzircyMui
- 1eXVYsDzFMDcMgkS7WggB5VsHt8i/gIpdeCa4Ow+2YPK8zLWJ3NRadpA9QnDvvVM8Za4
- E74Q==
-X-Gm-Message-State: APuU4Z8ufFRyWnuFuU5s15jHUc+Jtaxzp0UkMM1K3ByCH2ahkwL1HZ6+
- KLA1NM0OjjTDg9MXt4XZBLtHDJwYJjOCWgFwn2AleeDdy4zVCndNWfD8gn291PUv1bQ=
-X-Gm-Gg: AZFdTZc5OsKJ2QtOBVjnWVrXAHMZX9AtEQ3E1eVWEpbYcv2tbdJ3ofYEACBeqhkinfI
- i8NzvHXTdHybsfibUcexs/2l9wPXsNnbjGnsp3pRREGA+8k/nftZNOg047PHZE5bx1KwB2I+8XQ
- 6iWQJCnQ0SyQavn2nWJ/WZvV3KyuYkTpmvLt+9tbRo/tZgpEnnh0Z0wqu+ejMOYZO/yYS9tLJKE
- L2fLUx8KSEOR31o7YfDeieY0a4+Z4MK8VRo7s77Q77DwiQQcW11Bgr6IaZrcp+qZrOyB5x06/8J
- GK2zhAlqJaKazHWGRV/VjZC3WrEem3h57t5JhZ3GMr7MiRQku+UN2sKGNKODJ2gWVbJYGlA6al7
- 7fkzLfN7HR1AtR8KK0P/o/Xm8yZ6kLdlhT62UOZYotb5g8reIycqZqEGAbVH3LgBNEXtMVn6nts
- wL1jYJkAGgRMy2khfNAE0jqK4cjNaE5HTkJE//3AZCL9ZAH+ok+Umf6yxvt5RJhQ2GnAcV6m/iC
- J5Ng0z9QAdFz9KsUdi+BktLXEsC1SN9vw2Pk5t7bW/88xbpuQ9X+xegyxeglCVnK17Xv0YZyWU2
- XP7rAl3TpOwdXAz/FaVCs6Nyz0ehXIMc6g==
-X-Received: by 2002:a05:6830:4414:b0:862:a53e:6f5f with SMTP id
- 46e09a7af769-863f89bf1d5mr418449a34.11.1796340426209; 
- Thu, 03 Dec 2026 15:27:06 -0800 (PST)
-Received: from [127.0.1.1] ([2600:8803:e7e4:500:75a4:5ec2:6b52:a2b7])
- by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-863f815f267sm483765a34.2.2026.12.03.15.27.04
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 15:27:04 -0800 (PST)
-From: David Lechner <dlechner@baylibre.com>
-Date: Thu, 03 Dec 2026 17:26:08 -0600
-Subject: [PATCH v2 7/7] configs: mediatek: drop the Genio 510 and 520 EVK
- defconfigs
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VG-sbmJsl7cW for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 23:31:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3154C60E59
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=69.169.224.8
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=69.169.224.8;
+ helo=b224-8.smtp-out.eu-central-1.amazonses.com;
+ envelope-from=010701a23e3f4094-d3528dcc-ea6a-475b-a9f2-2eddbfaac361-000000@ses.freemyipod.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=freemyipod.org
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=freemyipod.org
+ header.i=@freemyipod.org header.a=rsa-sha256
+ header.s=ylszqdgnz5tbs3ezxze3kdgo24hbgpsz header.b=w2LNH2n1; 
+ dkim=pass (1024-bit key,
+ unprotected) header.d=amazonses.com header.i=@amazonses.com
+ header.a=rsa-sha256 header.s=qftdzk2dqsatjnlrq4r5brjbihpfcrsh
+ header.b=msK0v+PZ
+Received: from b224-8.smtp-out.eu-central-1.amazonses.com
+ (b224-8.smtp-out.eu-central-1.amazonses.com [69.169.224.8])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3154C60E59
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:31:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=ylszqdgnz5tbs3ezxze3kdgo24hbgpsz; d=freemyipod.org; t=1796340662;
+ h=From:Message-Id:Content-Type:Mime-Version:Subject:Date:In-Reply-To:Cc:To:References;
+ bh=IXuBfWOboieN4xnoPboklGachxpyw8XKLVwB0SMjX6k=;
+ b=w2LNH2n191JClw72XLg5zo13tcJxKwleF/pQxE/ijMVbR+Buq8IxRWVn3P+H6QxG
+ xu6YYhBL1L4fGHbf81mzj+wD/3inw7RI3ZiFYcuOBAE8p32hSGZCGS9NW3sYXy9nFQQ
+ CbNdCZYBJH9D9AFPfQAyEUJtybnJ+07Vn9BOA628rnfBpHiPjj9HvcqgdyucU1gZuQP
+ Xx3Xe1aPLETTIzJtlnNJh/7F1qq3RorQQE/G+CEQj7jwscQr6qAsbR0tFuCaOwCbslN
+ HoG7c9F3JVB6GndFo9eoVx3WIVq2DhNmK8drNUm4b1Y+C051AvHmKpkGkmIrES3gsJl
+ CLuOGkhePA==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+ s=qftdzk2dqsatjnlrq4r5brjbihpfcrsh; d=amazonses.com; t=1796340662;
+ h=From:Message-Id:Content-Type:Mime-Version:Subject:Date:In-Reply-To:Cc:To:References:Feedback-ID;
+ bh=IXuBfWOboieN4xnoPboklGachxpyw8XKLVwB0SMjX6k=;
+ b=msK0v+PZRK9SGthX5Y81o/tYhRt0gnOYglfztDPskl3aZpNh/jcU96wLUhUGTjqF
+ SMfrIzO+jheaIngJu+zgTdMINLhtcIu5QgG8ffGeTfg688D8eTnJxOYiNEMnMUx9ykQ
+ Od/D3p9UJaD/exYShdPWZQIbKrbsMzQd2AhpedrU=
+From: Vencislav Atanasov <user890104@freemyipod.org>
+Message-ID: <010701a23e3f4094-d3528dcc-ea6a-475b-a9f2-2eddbfaac361-000000@eu-central-1.amazonses.com>
+Content-Type: multipart/alternative;
+ boundary="Apple-Mail=_C947FAB0-8C51-4845-9A45-5B7B9DCB9977"
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mtk-genio-one-defconfig-per-soc-v2-7-b172a2eab274@baylibre.com>
-References: <20261203-mtk-genio-one-defconfig-per-soc-v2-0-b172a2eab274@baylibre.com>
-In-Reply-To: <20261203-mtk-genio-one-defconfig-per-soc-v2-0-b172a2eab274@baylibre.com>
-To: Tom Rini <trini@konsulko.com>, 
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH v3 08/13] New SoC/board: S5L8701/N36
+Date: Thu, 3 Dec 2026 23:31:02 +0000
+In-Reply-To: <20261203232145.GA1913204@bill-the-cat>
+Cc: u-boot@lists.u-boot-project.org, Janne Grunau <j@jannau.net>, 
+ Rayagonda Kokatanur <rayagonda.kokatanur@broadcom.com>, 
  Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>, 
- Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Igor Belwon <igor.belwon@mentallysanemainliners.org>, 
- Julien Stephan <jstephan@baylibre.com>, 
- GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>, 
- Macpaul Lin <macpaul.lin@mediatek.com>, 
- Julien Masson <jmasson@baylibre.com>
-Cc: u-boot@lists.u-boot-project.org, David Lechner <dlechner@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7802; i=dlechner@baylibre.com; 
- h=from:subject:message-id;
- bh=/OLdz2tolV704Wo66DczBXOVPo3JjIkIG3vBTTuA1H4=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrEfq0mc9QDcYno14uThP4enTnty8HfkwLrwlE0
- S0+RDJHY9iJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxH6tBYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AHwkH/0Lk/WjwOCja2GbLWC2sqFNdBV0kuVqBAPgqA65
- nf7O3vWgPtr0KVEPNbf5J9ncmEiGVg1oAxPhVGZNIgMPHOsdb0PA+TDDc423Q6io3mWdb6uYO+U
- PRUvZLCL/qq0qqQMntm4cQWHc1QxVG2zh/Cape6enA6Wh1Oc2okmkZnVhANeuugfMlcoDPe6Lpv
- NtxoepOtaJt/2JHQQirsZ7JvvusRDBlt0S8+dRXALCH8BKq3eCcCL7tJEC6IcWF6AUNTyKjTogt
- 32XmsdLpX8H5veMoudh05/836ki+gcP0ZseSedVfEVqiLxlOnwlmfrZV/VwjXoqP7LdMqgPBzTF
- jSFA=
-X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
- fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Michael Srba <Michael.Srba@seznam.cz>, Johan Jonker <jbx6244@gmail.com>, 
+ Lukasz Majewski <lukma@nabladev.com>, 
+ Mattijs Korpershoek <mkorpershoek@kernel.org>, 
+ Marek Vasut <marek.vasut+usb@mailbox.org>, 
+ Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, 
+ Marek Vasut <marex@nabladev.com>, Michal Simek <michal.simek@amd.com>, 
+ Heinrich Schuchardt <xypron.glpk@gmx.de>, 
+ Honbo He <hehongbo918@gmail.com>, Samuel Holland <samuel@sholland.org>, 
+ Mark Kettenis <kettenis@openbsd.org>, 
+ Stefan Roese <stefan.roese@mailbox.org>
+To: Tom Rini <trini@konsulko.com>
+References: <20261114-s5l87xx-v2-v3-0-083bd20d8ded@freemyipod.org>
+ <010701a1dadd7890-e99508cf-cf4f-4a49-93cf-9b899353d12d-000000@eu-central-1.amazonses.com>
+ <20261203232145.GA1913204@bill-the-cat>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
+Feedback-ID: ::1.eu-central-1.GZFSN+SpSZlcZgoCjFtpLsnhzRcxifcxl4uaxXIRIUo=:AmazonSES
+X-SES-Outgoing: 2026.12.03-69.169.224.8
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -175,191 +145,796 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HTML_MESSAGE,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Remove mt8370_genio_510_evk_defconfig and mt8371_genio_520_evk_defconfig.
-Build the Genio 510 with mt8390_genio_700_evk_defconfig and the Genio 520
-with mt8391_genio_720_evk_defconfig, selecting the board with
-DEVICE_TREE=.
 
-Each of these defconfigs differed from the other board on the same SoC
-only in the default devicetree, now that the DRAM map comes from the
-devicetree. Keeping one defconfig per SoC means fewer configurations to
-build and maintain, and new boards on these SoCs need only a devicetree
-(and, for upstream devicetrees, an OF_LIST entry).
+--Apple-Mail=_C947FAB0-8C51-4845-9A45-5B7B9DCB9977
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain;
+	charset=us-ascii
 
-Signed-off-by: David Lechner <dlechner@baylibre.com>
----
- board/mediatek/MAINTAINERS              |  2 --
- configs/mt8370_genio_510_evk_defconfig  |  3 ---
- configs/mt8371_genio_520_evk_defconfig  |  3 ---
- doc/board/mediatek/mt8188-genio-evk.rst | 22 +++++++++++++---------
- doc/board/mediatek/mt8189-genio-evk.rst | 25 ++++++++++++++-----------
- 5 files changed, 27 insertions(+), 28 deletions(-)
+Hello,
 
-diff --git a/board/mediatek/MAINTAINERS b/board/mediatek/MAINTAINERS
-index c0ca788555e..a0749ac331f 100644
---- a/board/mediatek/MAINTAINERS
-+++ b/board/mediatek/MAINTAINERS
-@@ -11,7 +11,6 @@ F:	board/mediatek/mt8189-genio-spl-nor.config
- F:	board/mediatek/mt8189-genio-spl-ufs.config
- F:	board/mediatek/mtk-ufs-rpmb.config
- F:	configs/mt8189.config
--F:	configs/mt8371_genio_*
- F:	configs/mt8391_genio_*
- F:	doc/board/mediatek/mt8189-genio-evk.rst
- 
-@@ -40,7 +39,6 @@ F:	arch/arm/dts/mtk-genio*
- F:	board/mediatek/genio-boot-images.config
- F:	board/mediatek/mt8188-genio-*
- F:	configs/mt8188.config
--F:	configs/mt8370*
- F:	configs/mt8390*
- F:	doc/board/mediatek/mt8188-genio-evk.rst
- 
-diff --git a/configs/mt8370_genio_510_evk_defconfig b/configs/mt8370_genio_510_evk_defconfig
-deleted file mode 100644
-index b45ed21c646..00000000000
---- a/configs/mt8370_genio_510_evk_defconfig
-+++ /dev/null
-@@ -1,3 +0,0 @@
--#include <configs/mt8188.config>
--
--CONFIG_DEFAULT_DEVICE_TREE="mediatek/mt8370-genio-510-evk"
-diff --git a/configs/mt8371_genio_520_evk_defconfig b/configs/mt8371_genio_520_evk_defconfig
-deleted file mode 100644
-index 612cbf3783a..00000000000
---- a/configs/mt8371_genio_520_evk_defconfig
-+++ /dev/null
-@@ -1,3 +0,0 @@
--#include <configs/mt8189.config>
--
--CONFIG_DEFAULT_DEVICE_TREE="mt8371-genio-520-evk"
-diff --git a/doc/board/mediatek/mt8188-genio-evk.rst b/doc/board/mediatek/mt8188-genio-evk.rst
-index ae9bf5d0469..12a4bc80805 100644
---- a/doc/board/mediatek/mt8188-genio-evk.rst
-+++ b/doc/board/mediatek/mt8188-genio-evk.rst
-@@ -4,18 +4,19 @@
- MediaTek Genio 510 and Genio 700 EVKs
- ======================================
- 
--The Genio 510 and Genio 700 EVKs use the same MT8188-family boot flow:
-+The Genio 510 and Genio 700 EVKs use the same MT8188-family boot flow and
-+share the ``mt8390_genio_700_evk_defconfig`` defconfig. The board is selected
-+with the control devicetree:
- 
- ================  ======  ====================================
--Board             SoC     Defconfig
-+Board             SoC     Devicetree
- ================  ======  ====================================
--Genio 510 EVK     MT8370  ``mt8370_genio_510_evk_defconfig``
--Genio 700 EVK     MT8390  ``mt8390_genio_700_evk_defconfig``
-+Genio 510 EVK     MT8370  ``mediatek/mt8370-genio-510-evk``
-+Genio 700 EVK     MT8390  ``mediatek/mt8390-genio-700-evk``
- ================  ======  ====================================
- 
--The configurations share their SPL addresses, size limits, drivers and
--firmware-image layout. Each board retains its own control devicetree, DRAM
--size and external platform firmware.
-+The Genio 700 devicetree is the default. Each board keeps its own external
-+platform firmware. The DRAM size comes from the devicetree.
- 
- Boot chain
- ----------
-@@ -140,14 +141,15 @@ which can be passed to binman with ``BINMAN_INDIRS``.
- Building
- --------
- 
--Select the defconfig for the target board. For example, for Genio 700::
-+Build for Genio 700 with::
- 
-    $ export CROSS_COMPILE=aarch64-linux-gnu-
-    $ export KBUILD_OUTPUT=build
-    $ make mt8390_genio_700_evk_defconfig
-    $ make
- 
--Use ``mt8370_genio_510_evk_defconfig`` instead for Genio 510.
-+For Genio 510, use ``make DEVICE_TREE=mediatek/mt8370-genio-510-evk``
-+instead of ``make``.
- 
- The default configuration builds U-Boot proper and SPL without requiring
- external firmware.
-@@ -175,6 +177,8 @@ For example, with the DDR loader in
-    $ make mt8390_genio_700_evk_defconfig genio-boot-images.config
-    $ make BINMAN_INDIRS=/path/to/firmware
- 
-+For Genio 510, also pass ``DEVICE_TREE=mediatek/mt8370-genio-510-evk`` to the
-+second ``make``.
- ``TEE`` must be set for both configuration and compilation. U-Boot uses its
- presence during configuration to enable the support needed to preserve the
- OP-TEE reserved-memory nodes in the devicetree passed to the operating system.
-diff --git a/doc/board/mediatek/mt8189-genio-evk.rst b/doc/board/mediatek/mt8189-genio-evk.rst
-index 2a6aa02970e..20ea02f42ba 100644
---- a/doc/board/mediatek/mt8189-genio-evk.rst
-+++ b/doc/board/mediatek/mt8189-genio-evk.rst
-@@ -4,17 +4,19 @@
- MediaTek Genio 520 and Genio 720 EVKs
- =====================================
- 
--The Genio 520 and Genio 720 EVKs use the same MT8189-family boot flow:
-+The Genio 520 and Genio 720 EVKs use the same MT8189-family boot flow and
-+share the ``mt8391_genio_720_evk_defconfig`` defconfig. The board is selected
-+with the control devicetree:
- 
- ================  ======  ====================================
--Board             SoC     Defconfig
-+Board             SoC     Devicetree
- ================  ======  ====================================
--Genio 520 EVK     MT8371  ``mt8371_genio_520_evk_defconfig``
--Genio 720 EVK     MT8391  ``mt8391_genio_720_evk_defconfig``
-+Genio 520 EVK     MT8371  ``mt8371-genio-520-evk``
-+Genio 720 EVK     MT8391  ``mt8391-genio-720-evk``
- ================  ======  ====================================
- 
--The configurations share their memory layout, drivers and firmware-image
--layout. Each board has its own control devicetree.
-+The Genio 720 devicetree is the default. The boards share their memory
-+layout, drivers and firmware-image layout.
- 
- U-Boot can be used on these boards in two ways:
- 
-@@ -44,14 +46,15 @@ to BL33, together with the DRAM description described in `DRAM description`_.
- Building
- ~~~~~~~~
- 
--Select the defconfig for the target board. For example, for Genio 720::
-+Build for Genio 720 with::
- 
-    $ export CROSS_COMPILE=aarch64-linux-gnu-
-    $ export KBUILD_OUTPUT=build
-    $ make mt8391_genio_720_evk_defconfig
-    $ make
- 
--Use ``mt8371_genio_520_evk_defconfig`` instead for Genio 520.
-+For Genio 520, use ``make DEVICE_TREE=mt8371-genio-520-evk`` instead of
-+``make``.
- 
- The EVKs have DIP switches and jumpers which connect either the eMMC or the
- UFS storage. The default devicetree is for eMMC. When the board is set up for
-@@ -275,9 +278,9 @@ for Genio 720 with the DDR loader in
-    $ make mt8391_genio_720_evk_defconfig genio-boot-images.config
-    $ make BINMAN_INDIRS=/path/to/firmware
- 
--Use ``mt8371_genio_520_evk_defconfig`` instead for Genio 520. ``TEE`` must be
--set for both configuration and compilation. Do not deploy images if binman
--reports that it used fake or missing external blobs.
-+For Genio 520, also pass ``DEVICE_TREE=mt8371-genio-520-evk`` to the second
-+``make``. ``TEE`` must be set for both configuration and compilation. Do not
-+deploy images if binman reports that it used fake or missing external blobs.
- 
- To boot from UFS, merge the UFS fragment into the configuration, select the
- UFS devicetree and pass the directory holding the DDR loader built for UFS::
+What is the correct way to introduce platform-specific code in a shared =
+driver? I tried #ifdef CONFIG_S5L8701 but b4 prep --check told me to use =
+if(IS_ENABLED(...)) instead, which is a runtime check and not what I =
+want. How do you prevent platform-specific code from compiling on the =
+wrong platform altogether?
 
--- 
-2.53.0
+Regards,
+Vencislav
 
+> On 4 Dec 2026, at 01:21, Tom Rini <trini@konsulko.com> wrote:
+>=20
+> On Sat, Nov 14, 2026 at 04:21:49PM +0000, Vencislav Atanasov wrote:
+>=20
+>> Marketing name: Apple iPod nano (2nd generation)
+>>=20
+>> Signed-off-by: Vencislav Atanasov <user890104@freemyipod.org>
+>> ---
+>> MAINTAINERS                             |   2 +
+>> arch/arm/dts/s5l8701-n36.dts            |  26 ++++++++
+>> arch/arm/dts/s5l8701.dtsi               |  62 ++++++++++++++++++
+>> arch/arm/mach-s5l87xx/Kconfig           |   2 +
+>> arch/arm/mach-s5l87xx/Makefile          |   4 ++
+>> arch/arm/mach-s5l87xx/s5l8701-otg-phy.c |  56 ++++++++++++++++
+>> arch/arm/mach-s5l87xx/s5l8701-timer.c   | 109 =
+++++++++++++++++++++++++++++++++
+>> arch/arm/mach-s5l87xx/s5l8701.c         |  26 ++++++++
+>> arch/arm/mach-s5l87xx/s5l8701/Kconfig   |  12 ++++
+>> board/apple/n36/Kconfig                 |  15 +++++
+>> board/apple/n36/Makefile                |   7 ++
+>> board/apple/n36/n36.c                   |  19 ++++++
+>> configs/apple_n36_defconfig             |  31 +++++++++
+>> drivers/usb/gadget/dwc2_udc_otg.c       |  16 +++++
+>> include/configs/apple_n36.h             |  15 +++++
+>> 15 files changed, 402 insertions(+)
+>=20
+> This one introduces a failure to build on evb-rk3229 and other
+> platforms:
+>       arm:  +   evb-rk3229
+> +(evb-rk3229) In file included from =
+arch/arm/include/asm/byteorder.h:28,
+> +(evb-rk3229)                  from include/linux/libfdt_env.h:15,
+> +(evb-rk3229)                  from include/linux/libfdt.h:6,
+> +(evb-rk3229)                  from include/fdtdec.h:17,
+> +(evb-rk3229)                  from include/dm/ofnode.h:11,
+> +(evb-rk3229)                  from include/clk.h:11,
+> +(evb-rk3229)                  from =
+drivers/usb/gadget/dwc2_udc_otg.c:20:
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c: In function =
+'usb_gadget_register_driver':
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:293:31: error: =
+'S5L87XX_INTMSK' undeclared (first use in this function)
+> +(evb-rk3229)   293 |                 value =3D readl(S5L87XX_INTMSK);
+> +(evb-rk3229)       |                               ^~~~~~~~~~~~~~
+> +(evb-rk3229) include/linux/byteorder/little_endian.h:35:51: note: in =
+definition of macro '__le32_to_cpu'
+> +(evb-rk3229)    35 | #define __le32_to_cpu(x) ((__force =
+__u32)(__le32)(x))
+> +(evb-rk3229)       |                                                  =
+ ^
+> +(evb-rk3229) arch/arm/include/asm/io.h:195:49: note: in expansion of =
+macro '__raw_readl'
+> +(evb-rk3229)   195 |                                                 =
+__raw_readl(c)); __r; })
+> +(evb-rk3229)       |                                                 =
+^~~~~~~~~~~
+> +(evb-rk3229) arch/arm/include/asm/io.h:183:38: note: in expansion of =
+macro 'readl_relaxed'
+> +(evb-rk3229)   183 | #define readl(c)        ({ u32 __v =3D =
+readl_relaxed(c); __iormb(); __v; })
+> +(evb-rk3229)       |                                      =
+^~~~~~~~~~~~~
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:293:25: note: in =
+expansion of macro 'readl'
+> +(evb-rk3229)       |                         ^~~~~
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:293:31: note: each =
+undeclared identifier is reported only once for each function it appears =
+in
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:294:31: error: =
+'IRQ_USB_FUNC' undeclared (first use in this function)
+> +(evb-rk3229)   294 |                 value |=3D 1 << IRQ_USB_FUNC;
+> +(evb-rk3229)       |                               ^~~~~~~~~~~~
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c: In function =
+'usb_gadget_unregister_driver':
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:330:31: error: =
+'S5L87XX_INTMSK' undeclared (first use in this function)
+> +(evb-rk3229)   330 |                 value =3D readl(S5L87XX_INTMSK);
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:330:25: note: in =
+expansion of macro 'readl'
+> +(evb-rk3229) drivers/usb/gadget/dwc2_udc_otg.c:331:33: error: =
+'IRQ_USB_FUNC' undeclared (first use in this function)
+> +(evb-rk3229)   331 |                 value &=3D ~(1 << IRQ_USB_FUNC);
+> +(evb-rk3229)       |                                 ^~~~~~~~~~~~
+> +(evb-rk3229) make[2]: *** [scripts/Makefile.build:272: =
+drivers/usb/gadget/dwc2_udc_otg.o] Error 1
+> +(evb-rk3229) make[1]: *** [Makefile:2218: drivers/usb/gadget] Error 2
+> +(evb-rk3229) make: *** [Makefile:179: __sub-make] Error 2
+>=20
+> Please see
+> https://docs.u-boot-project.org/en/latest/develop/ci_testing.html for
+> how to trigger a CI run for v4, thanks.
+>=20
+> --=20
+> Tom
+
+
+--Apple-Mail=_C947FAB0-8C51-4845-9A45-5B7B9DCB9977
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html;
+	charset=us-ascii
+
+<html aria-label=3D"message body"><head><meta http-equiv=3D"content-type" =
+content=3D"text/html; charset=3Dus-ascii"></head><body =
+style=3D"overflow-wrap: break-word; -webkit-nbsp-mode: space; =
+line-break: after-white-space;">Hello,<div><br></div><div>What is the =
+correct way to introduce platform-specific code in a shared driver? I =
+tried #ifdef CONFIG_S5L8701 but b4 prep --check told me to use =
+if(IS_ENABLED(...)) instead, which is a runtime check and not what I =
+want. How do you prevent platform-specific code from compiling on the =
+wrong platform =
+altogether?</div><div><br></div><div>Regards,</div><div>Vencislav<br =
+id=3D"lineBreakAtBeginningOfMessage"><div><br><blockquote =
+type=3D"cite"><div>On 4 Dec 2026, at 01:21, Tom Rini =
+&lt;trini@konsulko.com&gt; wrote:</div><br =
+class=3D"Apple-interchange-newline"><div><meta charset=3D"UTF-8"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">On Sat, Nov 14, 2026 at 04:21:49PM +0000, =
+Vencislav Atanasov wrote:</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><blockquote =
+type=3D"cite" style=3D"font-family: Helvetica; font-size: 12px; =
+font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;">Marketing name: =
+Apple iPod nano (2nd generation)<br><br>Signed-off-by: Vencislav =
+Atanasov &lt;user890104@freemyipod.org&gt;<br>---<br>MAINTAINERS =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;2 +<br>arch/arm/dts/s5l8701-n36.dts =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;26 ++++++++<br>arch/arm/dts/s5l8701.dtsi =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;| &nbsp;62 ++++++++++++++++++<br>arch/arm/mach-s5l87xx/Kconfig =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;2 +<br>arch/arm/mach-s5l87xx/Makefile =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;4 =
+++<br>arch/arm/mach-s5l87xx/s5l8701-otg-phy.c | &nbsp;56 =
+++++++++++++++++<br>arch/arm/mach-s5l87xx/s5l8701-timer.c &nbsp;&nbsp;| =
+109 ++++++++++++++++++++++++++++++++<br>arch/arm/mach-s5l87xx/s5l8701.c =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;26 =
+++++++++<br>arch/arm/mach-s5l87xx/s5l8701/Kconfig &nbsp;&nbsp;| &nbsp;12 =
+++++<br>board/apple/n36/Kconfig =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;| &nbsp;15 +++++<br>board/apple/n36/Makefile =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;| &nbsp;&nbsp;7 ++<br>board/apple/n36/n36.c =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;19 =
+++++++<br>configs/apple_n36_defconfig =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;31 +++++++++<br>drivers/usb/gadget/dwc2_udc_otg.c =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;16 =
++++++<br>include/configs/apple_n36.h =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;15 +++++<br>15 files changed, 402 =
+insertions(+)<br></blockquote><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">This one introduces a failure to build on =
+evb-rk3229 and other</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">platforms:</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;arm: =
+&nbsp;+ &nbsp;&nbsp;evb-rk3229</span><br style=3D"caret-color: rgb(0, 0, =
+0); font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) In file included from =
+arch/arm/include/asm/byteorder.h:28,</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from =
+include/linux/libfdt_env.h:15,</span><br style=3D"caret-color: rgb(0, 0, =
+0); font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from include/linux/libfdt.h:6,</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from include/fdtdec.h:17,</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from include/dm/ofnode.h:11,</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from include/clk.h:11,</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;from =
+drivers/usb/gadget/dwc2_udc_otg.c:20:</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c: In function =
+'usb_gadget_register_driver':</span><br style=3D"caret-color: rgb(0, 0, =
+0); font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:293:31: error: 'S5L87XX_INTMSK' =
+undeclared (first use in this function)</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;293 | =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;value =3D readl(S5L87XX_INTMSK);</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^~~~~~~~~~~~~~</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+include/linux/byteorder/little_endian.h:35:51: note: in definition of =
+macro '__le32_to_cpu'</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;&nbsp;35 | =
+#define __le32_to_cpu(x) ((__force __u32)(__le32)(x))</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;^</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+arch/arm/include/asm/io.h:195:49: note: in expansion of macro =
+'__raw_readl'</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;195 | =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;__raw_re=
+adl(c)); __r; })</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^~~~~~~~=
+~~~</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+arch/arm/include/asm/io.h:183:38: note: in expansion of macro =
+'readl_relaxed'</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;183 | #define =
+readl(c) &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;({ u32 __v =3D =
+readl_relaxed(c); __iormb(); __v; })</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;=
+^~~~~~~~~~~~~</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:293:25: note: in expansion of macro =
+'readl'</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^~~~=
+~</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:293:31: note: each undeclared =
+identifier is reported only once for each function it appears =
+in</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:294:31: error: 'IRQ_USB_FUNC' =
+undeclared (first use in this function)</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;294 | =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;value |=3D 1 &lt;&lt; IRQ_USB_FUNC;</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^~~~~~~~~~~~</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c: In function =
+'usb_gadget_unregister_driver':</span><br style=3D"caret-color: rgb(0, =
+0, 0); font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:330:31: error: 'S5L87XX_INTMSK' =
+undeclared (first use in this function)</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;330 | =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;value =3D readl(S5L87XX_INTMSK);</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:330:25: note: in expansion of macro =
+'readl'</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><span style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+drivers/usb/gadget/dwc2_udc_otg.c:331:33: error: 'IRQ_USB_FUNC' =
+undeclared (first use in this function)</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) &nbsp;&nbsp;331 | =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;value &amp;=3D ~(1 &lt;&lt; =
+IRQ_USB_FUNC);</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| =
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&n=
+bsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbs=
+p;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;^~~~~~~~~~~~</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) make[2]: *** =
+[scripts/Makefile.build:272: drivers/usb/gadget/dwc2_udc_otg.o] Error =
+1</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none;"><span style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;">+(evb-rk3229) make[1]: =
+*** [Makefile:2218: drivers/usb/gadget] Error 2</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">+(evb-rk3229) make: *** [Makefile:179: =
+__sub-make] Error 2</span><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">Please see</span><br style=3D"caret-color: =
+rgb(0, 0, 0); font-family: Helvetica; font-size: 12px; font-style: =
+normal; font-variant-caps: normal; font-weight: 400; letter-spacing: =
+normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: =
+none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><a =
+href=3D"https://docs.u-boot-project.org/en/latest/develop/ci_testing.html"=
+ style=3D"font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: =
+0px;">https://docs.u-boot-project.org/en/latest/develop/ci_testing.html</a=
+><span style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; =
+font-size: 12px; font-style: normal; font-variant-caps: normal; =
+font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; =
+text-indent: 0px; text-transform: none; white-space: normal; widows: 2; =
+word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration: =
+none; float: none; display: inline !important;"><span =
+class=3D"Apple-converted-space">&nbsp;</span>for</span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">how to trigger a CI run for v4, =
+thanks.</span><br style=3D"caret-color: rgb(0, 0, 0); font-family: =
+Helvetica; font-size: 12px; font-style: normal; font-variant-caps: =
+normal; font-weight: 400; letter-spacing: normal; orphans: 2; =
+text-align: start; text-indent: 0px; text-transform: none; white-space: =
+normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; =
+text-decoration: none;"><br style=3D"caret-color: rgb(0, 0, 0); =
+font-family: Helvetica; font-size: 12px; font-style: normal; =
+font-variant-caps: normal; font-weight: 400; letter-spacing: normal; =
+orphans: 2; text-align: start; text-indent: 0px; text-transform: none; =
+white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline !important;">--<span =
+class=3D"Apple-converted-space">&nbsp;</span></span><br =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none;"><span =
+style=3D"caret-color: rgb(0, 0, 0); font-family: Helvetica; font-size: =
+12px; font-style: normal; font-variant-caps: normal; font-weight: 400; =
+letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; =
+text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; =
+-webkit-text-stroke-width: 0px; text-decoration: none; float: none; =
+display: inline =
+!important;">Tom</span></div></blockquote></div><br></div></body></html>=
+
+--Apple-Mail=_C947FAB0-8C51-4845-9A45-5B7B9DCB9977--
