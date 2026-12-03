@@ -1,151 +1,160 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D661B606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 22:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 033A3606A32D
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 22:42:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jjVKAx7k;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=POhrcrfn
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ORegUSif;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=f4bOkTFv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A540360E10;
-	Thu,  3 Dec 2026 22:37:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9BD5A40D4C;
+	Thu,  3 Dec 2026 22:42:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7pIhNMsVBZ9U; Thu,  3 Dec 2026 22:37:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E464E61B32
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796337438;
-	b=MZWni/Das40lg/Py3LImlKQPclQadVzQ+cOJOD11RceTPiGo3dSFtGmaoQp5LR9NZrzP
-	 asrkateFtixeAQnWSn1jsAzJkuQTQcxoKE4Qmil/m2m1b3Kxlx6XMeUO+nnw0Nwsz2ZkX
-	 qX1Pe1X7AAZ/ACl10F6UJbfk7aw3sFiJlM71gHnBgq63HJhabKsgt7XT9LqXVutYc2ciO
-	 BX9y90duhnG78PySHVMw8MQE6eVlpOZq0w//6UaIi8Yy4cODEt3kivQsT9qStbN2g9Pgw
-	 8V6UeBzRubuXJCNKnT5V/Cj3whCtuFySRyqF1dB2jK34fdc2Jf3HOpnWqAZoT4WSWow==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NjWIIicea6PO; Thu,  3 Dec 2026 22:42:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 53A2D40D03
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796337764;
+	b=qapNxGsnuQhUfEVcv9tnKmUnUMLRutE0pQn0HQgmmw6JCf37DFFlDFJo2eCHNfEgFObc
+	 UosbrkKgK4KlLk6WL+MaBJutcHgP26i5nOJLUZuo/i9FXOPc3tl5vUGkvXBeCMTSCP7tR
+	 JrWptGiRBjEEQipjGSANfsofqQyW0+Qs6sUhnOW/SWNe1+8i3Mcd8eNEmiLCIBX+J8ANu
+	 sqTrm0RlyH4lVeykzmH3+EvzGEIH0FNgdlIBDEJGkfq8DaSVOTzw9t21BErIIsUoASXEc
+	 Peauriw+LpuUAqQ/9VlBCwANfV079/kF60mR5nO3JlMdToMU1pCkRuHZVL+B5hq9hxQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796337438;
+	c=relaxed/relaxed; t=1796337764;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=ztL5PNlIIseHXE1bhY++cS+TKQYi9t6AJCYhuXIZQ6M=;
-	b=pPP9g6QFOfv1joyQ6I4dGBQcSel/LqS/h+DJlPoja2N/JAPRdySAsojVdBrC3w/tR9G5
-	 KDpmhLg9jksVu9Aerpk4Mz/DI7KnTx2PQgtR3KiMH8bqyOV5U8WLJc3BPNcnW0cc1p8SH
-	 Tg3IaAigFply8yob+V6VFgWVlQ682ZbkBw1LaOmgYj7cfvK7HCsl+b3SH2M21DKo1bDfq
-	 38yCRsntbXkBn8kFf6DGMc2DtsdI38sE0dPFKclvNgfPkYu7V0hcDTuGeffg6mwEhAfAY
-	 7bwdglogHKMShUMnDIDjWvTCCwiaJdCA3motPuRAaqopGJODBGhvDZMdvDOHqJZmZNA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Clacks-Overhead:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=FDjP1fKPS9dMYjv0EVdC6XKl0/35SFspMqZFPjN5G3M=;
+	b=blkq/AyIAIhW9VqDfn3Qtsfvl6d66WIARRKGUvXVvp8BITf8x7oMPEIZQ//Xp0Ml0Riu
+	 yLOPt5SdA53PJedfZ/sUn62uIqjU2i92uGXc8FocWtRM83Dt9kS2mo81+AfHwidKZkEKK
+	 LTMEGEeBeHIlyhRJLEgwMgzEfJirXWNK2OhanWdw3oDhg9BPmSlOtHPd9Se8YOqcwBW3r
+	 OubhAdTqT5CFgpQLya8pwCQkE2WDAAQ0elyJfryy44mRSy2B2Ric8LgkT/67AqcPAlOsQ
+	 juc3rOaLiLpvqhavEBYZ/j1S1x9uoa3xF8saYLi9oOh3LimLW+e3SwjOedWJYW0OuQA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796337438;
-	bh=ztL5PNlIIseHXE1bhY++cS+TKQYi9t6AJCYhuXIZQ6M=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796337764;
+	bh=FDjP1fKPS9dMYjv0EVdC6XKl0/35SFspMqZFPjN5G3M=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jjVKAx7kFI/Cy4WWmMI1uqOa/kXhBn9/72e0Y1vVrrRzb3pgHApDGh1WQWgW3zRQy
-	 /ul04At16/EWpV/0bITJyTlNpuVS+RHC8q9YU7lNoEOjhnummZb/gBin37bx8hiogh
-	 JlUpyRbSmItokO3aCPm6w9oyIO6ctNsELEaP+e2g6jUF7Xx3tUO0dYlyKzTDjajVqs
-	 R+cCN0XQhbIaF8LqaXsP2Zpf08jGK213Y9frbQ7feiHUJ7wCQ/NZ6ShZf+Cwgirhng
-	 pInDdNH6LPEv3xuyTVwEBPyFr28rh9xVW1nFJs8H2E5OtaTRHTQ1VpyO+NpH5ffsjL
-	 1BAnnknCulqPg==
+	b=ORegUSifs5gbrQauE+UFr1IOBdAowZ6f34W2scNEV859nB3Lx5TAk1rNHxjpu4hqE
+	 Pn1bG/7PEgUJsM+UeYhSqBkmloGWC3iGyFKDRIf8VnZV6ggHV+jUvlydcsyxZVPS8Z
+	 ldvWmBpmvYIaQiaFiS8Am16cUG39j5av1KIgBTm0D/J8SI6o+vD3579YEY+SNLlIIx
+	 gLkNBC9+ojQuFaAiRCfMOyO2DU97aeIE8DMHgfDgGlg1oolMTdm54WxJy0i33zGJ5J
+	 I6oXPUHdEIJ0Ap+zwICj3s9b3gA6vv+CKXsnaefKTNDEk3ugKsbD1i46YmJbfiiN96
+	 szmzqPcadog7g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E464E61B32;
-	Thu,  3 Dec 2026 22:37:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 53A2D40D03;
+	Thu,  3 Dec 2026 22:42:44 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id D41632FF
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:37:16 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 48A252FF
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:42:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id BA32940118
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:37:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3AD7040107
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:42:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P_ZuX6oLrW1j for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 22:37:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F2C9640103
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::1133"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1133; helo=mail-yw1-x1133.google.com;
- envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
+ id 8c1AvLqy-Pha for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 22:42:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org EDB0F400E3
 Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=POhrcrfn
-Received: from mail-yw1-x1133.google.com (mail-yw1-x1133.google.com
- [IPv6:2607:f8b0:4864:20::1133])
- by smtp2.osuosl.org (Postfix) with ESMTPS id F2C9640103
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:37:14 +0000 (UTC)
-Received: by mail-yw1-x1133.google.com with SMTP id
- 00721157ae682-8b60552bebaso2987747b3.3
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 14:37:14 -0800 (PST)
+ arc=none smtp.remote-ip="2607:f8b0:4864:32::8"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2607:f8b0:4864:32::8;
+ helo=mail-oi2-x08.google.com; envelope-from=trini@konsulko.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=f4bOkTFv
+Received: from mail-oi2-x08.google.com (mail-oi2-x08.google.com
+ [IPv6:2607:f8b0:4864:32::8])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id EDB0F400E3
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 22:42:40 +0000 (UTC)
+Received: by mail-oi2-x08.google.com with SMTP id
+ 5614622812f47-545a4fb8d5dso148725b6e.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 14:42:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796337433; x=1796942233;
+ d=konsulko.com; s=google; t=1796337759; x=1796942559;
  darn=lists.u-boot-project.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=ztL5PNlIIseHXE1bhY++cS+TKQYi9t6AJCYhuXIZQ6M=;
- b=POhrcrfnzaKFgoOhunUoiz9XahgLuJz9izFxI3Mq81QLIEIvPYFstxekh+C5DKsodf
- JLq+EvRZp5Oi3Xl7HqFz85hxiKm+9wL0qDPab1t1bCoqwhDPjkTPHExLZaoQS6+j+rW6
- wPcOt4lwhfYZsaEmxz6QiLKOV16N1ppYvXVkoRBNXJKwoMPSW6zzHSLd6II26be7/RzM
- 0pi/zqw8kNczcOtQUOmdUExFdhH8PYog1pyX2kiUFU1yFRUB7z3PnGzfcOGlnC9yIFqG
- ThaIjbgtS2CLtDHu//bQ7VJm11buNpsAoEZ/aASDRBhxODCtsAE5jk+20fbXP8/5Unyy
- N+VQ==
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=FDjP1fKPS9dMYjv0EVdC6XKl0/35SFspMqZFPjN5G3M=;
+ b=f4bOkTFv4mtdDAlXPoNV1czd6BhtznhCLSdrKYpBHelRVOsLcPD3JEaeADiVPqkR2K
+ w136jNceGVWhT8Ff99NuyOn4JvhA6Iom0jp4x4md//tAqhyqVulF+VHiFgfz2+0XNsQf
+ dgsge+5zI3pTCcBn6wE1+4rJod621pjTCTJB0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796337433; x=1796942233;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=ztL5PNlIIseHXE1bhY++cS+TKQYi9t6AJCYhuXIZQ6M=;
- b=gDz7gq96TDNhQw/HXr/G0Hq+x3eTOAq1dP1tGkZK1lT8QFZFmQJf5wTBqhSACGHlDR
- a4cEBPjR47D4aOJE9Afw3v2GPjxOG5Ho76bOd9wVQrLRg3ST6gpLTYiQW8qJ/ZtSLeIF
- XEdzcOM1jyPp2a38GYgpSZBUg1i2Z3/QXTjDmiup2rgIEhOPm4LbN12mA2+26N1ekwLc
- gG5e1c+4uXPcN1B5KKHgCN3iKgnMpLjkMJ/04Gu25btXsyoj7XdZNFcKHUtVOwy2s8Yo
- ePLE64PfMUF3uhjmAE1pAThzok91Yhawq3b9G7c6SFV9sBcACEGMTsSOuaMvyql/dsTJ
- 4Glg==
+ d=1e100.net; s=20260707; t=1796337759; x=1796942559;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=FDjP1fKPS9dMYjv0EVdC6XKl0/35SFspMqZFPjN5G3M=;
+ b=UidEzd+H3gPe6fmBcgPpl4YDfV6O59Wr0MuIB9oMof2k/f5tVH6xcHQHwB0ZXAUqjx
+ MGn/ZoVulwFwp12NOTENJLSOLmCw8YB68XRtVry74dJdL4tq0oi2zz1Pzfc/0FvhnM8z
+ pkd21lpGzm/uNh3hC6+PmXpGOO8hUGSwt1xpllsW+rfITymLk//gInOnUX9VEfbTGQnr
+ j0pJUueIEsfBfgglFtjkpxsgOszH63Jfvvw965oMnLMHOoCsH7OG6Z95zTrSvc1F2uGS
+ DY5052rENN/Em3dQEem1DGvFAlcOeK8FKDg6ZPuFd810/u7UUF5RpRJ1/f8fHQrnN7dB
+ ZzIg==
 X-Forwarded-Encrypted: i=1;
- AL+hErE1qo8FiI/4JZ9kBgyinZac8H0EZWFRELayrTYjyrPW0K5ik83MCODobeiiml+EHmlAiApPvPI=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z9prQT5l8Ks7LQUjkbyX8oe2DUuutfGOWBW+PbuH+asaur0rScE
- fZDHRWCkXPbVHM6rUuz/f7nxkpHGdSQBAgmyWFaaeTUGkuZel1e1KfNET4+s0eGEB6E3ipSUeku
- FBKWQpjrd32jABBKXYVy4i1UmppEPiqqbSB/qxlSdOw6Ar31VV/zjHx0=
-X-Gm-Gg: AZFdTZextjl3ZrLs2hGnOngNCT00/FgBWU2kYZFqnUwoCzwX0bf1Ux/tyMre7pZuNIW
- WWZP21bqUUGrjd40YCwMBpEjQFcFPaHXJU5U75SGTT3y4CjkfButJ4SEO+wYSL1I3RFUBaSWv1o
- QuKtxDK8/A74b0zpdBds3NofaWacz3ZEev9PWpKArWlVcK+yXcUnXec+JCg13+Y0AwuHCLaXNk2
- Q1ql5ti/s3RAE3Ej/Ju8RA9hc8ob5GEsd5qd4+Bu8ZJ9wKAOyw6BmdJaRUa+H1rrMvMFWuoPZ6X
- QEcWRma4TchfbKz3/SJww8EL3bzS7FKNmifCDyi7BI06K3di5IaARt4CfMJqbDN+XPq0ig1Fn3U
- 0OTvMMck0zJ4X4gUPgTD0VBDf3nA16ICFyKEFJ4hUcC+uoHhJtFvtkHtROk+lUchWWswcTftE73
- mLsUhYDRLJkF/6AqP+mNc3x6NZMV3RkVJYOBThZIc9BAPFD5rBTtzlApEthW+A4008Tw8MOivVp
- I0LRrlvyDr+eUso3VJrBllHQ3GruFATsU6arGyEQMPNF/lXUU/wR3Ejqplkwx30XYIex/4ik+Fe
- H45Se3pM3B+yb9zXI56tBigcBOqntVueozof7t1fLNJ1w2fcZINj4ZrgLFS2yFlTFcpxtNM5U6M
- k+lKrj0wqONxxczaBEP4AXTQM2WJ5wKkhr9+EpGzFnvAERWCp4vM9Etmde0SnhMQwO8Of5toC0Y
- uQWsB+fm7+VzaNMArTA7WM7z07bZPVDJ23sMN5ZmQ6HmcRuGHEh8P9W2OdvnaG8smtEwvK
-X-Received: by 2002:a05:690c:260f:b0:8b4:c71b:e4d6 with SMTP id
- 00721157ae682-8b660d64e7bmr1930147b3.35.1796337433173; Thu, 03 Dec 2026
- 14:37:13 -0800 (PST)
+ AL+hErHCIn/tuFen2muyJQQLz7tqNlLyj9fDwzZ7mEA8mlSuSP4jh8OLrvXmDR8xm81sQTu3UzNx7Ks=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/SRSVw8fgh1qRT1D+SwOiB+sXVdFT22dsePga8mISO7rXNwyxc
+ 5xiradD/IgOWCe09WSKeZr0ZoBJrFrg5ypeQxRjGT5z/eLthCDNO1fcGQwMqJd4488s=
+X-Gm-Gg: AZFdTZc0+1g/DX7eVj30SMshJbz+yR9cDABS4MbvUZ1TwEJnGYdJ1NJ1BANJoE8oiNu
+ K35cNGtw1mMxK6UCSKPXemq3Ay30uAhU4Zou2YVZi+QMTtK+sLTbLM2EeazDrFAVXMNW0+EKVFx
+ vpA8Vx7iGfSaS+XOZSHDkp96Dc1/dS9bPcMO3f9y0DWJYtSIWBlgmfES/hXZkItOEsOx1ktSOUN
+ paCNg4zPBcypPr9yZVR1yiDcjo532nYQDEPIWlxvmsVbP/NiD7SBAPd3WFtF3gIciJ8FseUHg2z
+ soUeqgJJOeMg1IJQRn0JnTwB+MPyzq9iH9EId13TsIkwtpQq6wZ5+XcRccRg0ODFMP0Mqc9Chfd
+ 1wUrhwO50j5NkfSSViwDrkrv8olVKKOHfzpDlWzGmF5j5GyKPeC1j3lwbO8CrgBcvpypG86Gl4D
+ sViHOFB2iKo7qC8aFKVGMkVgLaYM4s2OPnRQUDGgiWAUIsBOaXQYyoONWSPECFXupVU3twLl/Xu
+ VTIGZTsTPOtA/b9QCZHi1TBuEjHntix/zbvntQJPsTVvZJMZjRrDdEIpqOGOtRdsBnT/Tf+a4fS
+ of7nmpXihpkRr7LJoyh0zYxBK9TkELk4vzztG6QBUImJVPcuiCaGnuNMY4dAhP+zdwxX94yEH3y
+ qAm22/HzfjiJ6pcW3sNee6g/0cIpjanQfyxXwDhDinAqLqvjaeCZ3qB+6aYA6+kOHbCDx0o4pDL
+ ySKEtlxX/lYUhsMVuBdqiFnBSm7oOa40U1la78+tOsQXRI8MCadmo=
+X-Received: by 2002:a05:6808:4fcf:b0:574:f857:6554 with SMTP id
+ 5614622812f47-57f2073cd94mr189497b6e.12.1796337759288; 
+ Thu, 03 Dec 2026 14:42:39 -0800 (PST)
+Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-57f1f16740bsm307277b6e.0.2026.12.03.14.42.38
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 14:42:38 -0800 (PST)
+Date: Thu, 3 Dec 2026 16:42:36 -0600
+From: Tom Rini <trini@konsulko.com>
+To: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: Peter Robinson <pbrobinson@gmail.com>,
+ Quentin Schulz <quentin.schulz@cherry.de>,
+ richard.henderson@linaro.org, casey.connolly@linaro.org,
+ u-boot@lists.u-boot-project.org
+Subject: Re: [PATCH 2/2] arm64: Add RELR relocs
+Message-ID: <20261203224236.GC3176972@bill-the-cat>
+References: <20261125074122.1965495-1-ilias.apalodimas@linaro.org>
+ <20261125074122.1965495-2-ilias.apalodimas@linaro.org>
+ <3a263d76-c2fc-4e15-9f2c-7795bb27a6e0@cherry.de>
+ <CALeDE9NaEmTqxPebzYWYcyT4sYq=s+PCet0mPKuRAUtKZG3CXQ@mail.gmail.com>
+ <CAC_iWjLAkaU-r1r=f30rq1iRFFJ==TrUeqJoJ29LG1Eie3cyMQ@mail.gmail.com>
+ <20261127184623.GP3176972@bill-the-cat>
+ <CAC_iWjLoo1vvEGd-OCH2SMpVFfvTDL2eLTwEBcPAULN6fbtR8w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <a898b98a-10e4-435b-a9ba-7e4955f3529c@nokia.com>
- <CALeDE9M24jHTH6RugU32D_oo4nRvD+Q82dhQ59eKE+AA0g8zNw@mail.gmail.com>
- <a17c60dc-ed12-4eaf-ac31-c02412be936c@canonical.com>
-In-Reply-To: <a17c60dc-ed12-4eaf-ac31-c02412be936c@canonical.com>
-From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Date: Fri, 4 Dec 2026 00:36:36 +0200
-X-Gm-Features: Aa3M54oxsM6BNsJn4JZC4w22WX5iRWplKdgSLedaztW3XYmOanntBatdLVP4c-Q
-Message-ID: <CAC_iWjKk+oE1+dgBvnUrfh_QGgo7A6SMTwujSb8-1bnknmKyUA@mail.gmail.com>
-Subject: Re: EFI support for ubifs?
-To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>, 
- Peter Robinson <pbrobinson@gmail.com>
-Cc: Michael Lawnick <michael.lawnick@nokia.com>,
- Kyungmin Park <kmpark@infradead.org>, 
- Heiko Schocher <hs@nabladev.com>, u-boot@lists.u-boot-project.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="t9L6xLLDzS8Zjrsq"
+Content-Disposition: inline
+In-Reply-To: <CAC_iWjLoo1vvEGd-OCH2SMpVFfvTDL2eLTwEBcPAULN6fbtR8w@mail.gmail.com>
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -162,123 +171,214 @@ X-Spam-Status: No, score=-5.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 3 Dec 2026 at 23:49, Heinrich Schuchardt
-<heinrich.schuchardt@canonical.com> wrote:
->
-> On 12/3/26 15:02, Peter Robinson wrote:
-> >
-> >
-> > On Thu, 3 Dec 2026 at 13:20, Michael Lawnick <michael.lawnick@nokia.com
-> > <mailto:michael.lawnick@nokia.com>> wrote:
-> >
-> >     Hi,
-> >
-> >     is there existing or someone working on EFI support for ubifs?
-> >
-> >     We are using EFI_SIMPLE_FILE_SYSTEM_PROTOCOL which is currently mapped
-> >     to ext4 on U-Boot startup. In future we might need to boot from ubifs.
-> >
-> >
-> > Actually I believe it's actually VFAT, that's the only filesystem that
-> > is mandated by UEFI.
 
-The read on this is quite confusing and has caused endless discussions.
-The spec says the *firmware* must always support FAT. IOW if your ESP
-is FAT the OS is guaranteed to have support from the firmware.
-There's nothing that prevents you from using whatever filesystem you
-want as long as your EFI implementation supports it.
+--t9L6xLLDzS8Zjrsq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Cheers
-/Ilias
->
-> U-Boot's UEFI implementation works fine with ext4 and fat.
->
-> I don't think anything is missing in the UEFI part of U-Boot for using
-> the UBI file-system. Zhe UBI file-system needs to be corrected.
->
-> # Why doesn't it work
->
-> The EFI sub-system does not install a simple file system protocol on the
-> UBI partition device because fs_set_blk_dev_with_part() fails.
-> ubifs_set_blk_dev() does not accept a non-NULL rbdd parameter. It
-> further fails during cmd_ubifs_mount() becuase ubifs_mounted is set too
-> late.
->
-> blk_get_device_part_str() fails to fill parameter desc for UBI devices.
-> So even with the load and bootefi commands you cannot boot any EFI binary.
->
-> In the eficonfig command, the directory is read. This fails due to an
-> illegal free() in the ubifs driver.
->
-> # What needs to change
->
-> ubifs_set_blk_dev() needs to be changed to accept a non-NULL block
-> descriptor (rbdd).
->
-> cmd_ubifs_mount() needs to be changed to set ubifs_mounted before
-> uboot_ubifs_mount() and reset it on failure.
->
-> blk_get_device_part_str() must fill desc.
->
-> The illegal free() must be resolved.
->
-> Best regards
->
-> Heinrich
->
-> ===
->
-> For testing I built qemu-riscv64_smode_defconfig with
->
-> CONFIG_CMD_LSBLK=y
-> CONFIG_CMD_MTD=y
-> CONFIG_CMD_MTDPARTS=y
-> CONFIG_CMD_UBI=y
-> CONFIG_SYS_FLASH_CFI_WIDTH_32BIT=y
-> CONFIG_FLASH_CFI_MTD=y
-> CONFIG_UBI_BLOCK=y
->
-> and executed the following:
->
-> # Create ubifs volume
-> mkfs.ubifs -r ./ubifs/ -m 1 -e 262016 -c 112 -o ubifs.img
->
-> # Create config file
-> cat > ubinize.cfg << EOF
-> [ubifs]
-> mode=ubi
-> image=ubifs.img
-> vol_id=0
-> vol_size=28MiB
-> vol_type=dynamic
-> vol_name=rootfs
-> EOF
->
-> # Generate UBI image
-> ubinize -o data.ubi -m 1 -p 256KiB -s 1 -O 64 ubinize.cfg
->
-> # Adjust to required flash size
-> truncate -s 32M data.ubi
->
-> # Launch U-Boot
-> qemu-system-riscv64 \
->    -machine virt,acpi=off,aia=aplic-imsic \
->    -cpu rva23s64 \
->    -m 4G -smp cpus=2 \
->    -nographic \
->    -kernel u-boot \
->    -netdev user,id=net0 \
->    -device virtio-net-device,netdev=net0 \
->    -device virtio-rng-pci \
->    -bios /usr/lib/riscv64-linux-gnu/opensbi/generic/fw_dynamic.bin \
->    -drive if=pflash,format=raw,unit=1,file=data.ubi
->
-> # In U-Boot
-> uib part nor1
-> ubifsmount ubi0:rootfs
-> ubifsls
-> ls ubi 0:1
->
-> Best regards
->
-> Heinrich
+On Fri, Dec 04, 2026 at 12:27:57AM +0200, Ilias Apalodimas wrote:
+> Hi Tom
+>=20
+> On Fri, 27 Nov 2026 at 20:46, Tom Rini <trini@konsulko.com> wrote:
+> >
+> > On Thu, Nov 26, 2026 at 05:14:26PM +0200, Ilias Apalodimas wrote:
+> > > Hi both
+> > >
+> > > On Thu, 26 Nov 2026 at 14:48, Peter Robinson <pbrobinson@gmail.com> w=
+rote:
+> > > >
+> > > >
+> > > >
+> > > > On Wed, 25 Nov 2026 at 17:20, Quentin Schulz <quentin.schulz@cherry=
+=2Ede> wrote:
+> > > >>
+> > > >> Hi Ilias,
+> > > >>
+> > > >> On 11/25/26 8:41 AM, Ilias Apalodimas wrote:
+> > > >> > Linking U-Boot with -pie emits an R_AARCH64_RELATIVE entry for e=
+very
+> > > >> > pointer that needs fixing up. Each Elf64_Rela entry is 24 bytes,=
+ so the
+> > > >> > .rela.dyn section ends up being quite large.
+> > > >> >
+> > > >> > Modern toolchains support packing relative relocations in RELR f=
+ormat
+> > > >> > via '-z pack-relative-relocs'. Instead of offset/info/addend tup=
+les,
+> > > >> > RELR stores a stream of 64-bit words. An even word is the link-t=
+ime
+> > > >> > address of a word to relocate and an odd word is a bitmap descri=
+bing
+> > > >> > which of the 63 words following the previous address need reloca=
+ting.
+> > > >> > The addend is the value already stored in the place.
+> > > >> >
+> > > >> > Compiling for QEMU with RELA vs RELR looks something like this:
+> > > >> >
+> > > >> > $~ readelf -SW u-boot  | grep relr
+> > > >> > [ 9] .relr.dyn         RELR            000000000016f970 170970 0=
+00960 08   A  0   0  8
+> > > >> > $~ readelf -SW u-boot.old  | grep rela
+> > > >> > [ 7] .rela.dyn         RELA            0000000000115110 116110 0=
+184f8 18   A  0   0  8
+> > > >> >
+> > > >> > which is ~98% decrease in the space reloc entries need.
+> > > >> >
+> > > >> > So let's add a Kconfig option and teach U-Boot RELR.
+> > > >> > - pass '-z pack-relative-relocs' to the linker and add .relr.dyn
+> > > >> >    in the linker script and the objcopy'ed binary. relr.dyn is s=
+till
+> > > >> >    overlayed by .bss
+> > > >> > - skip checkarmreloc, since we now expect R_AARCH64_RELATIVE ent=
+ries
+> > > >> >    to be packed in .rel*.dyn and older tools don't decode them
+> > > >> >    properly
+> > > >> > - process .relr.dyn in pie_fixup. It's worth noting that efi run=
+time
+> > > >> >    relocs, due to how ld emits RELR, are now packed in .relr.dyn=
+ and
+> > > >> >    efi_runtime_relocate() doesn't have to relocate anything.
+> > > >> >    A sideeffect is that we can't support  SetVirtualAddressMap a=
+nd ConvertPointer
+> > > >> >    for EFI, but some architectures are already ommitting this ca=
+ll
+> > > >> >    (e.g Linux on arm64, openBSD doesn't call it at all). [0]
+> > > >> > - process .relr.dyn in relocate_code(). Note that the places are
+> > > >> >    link-time addresses, so we still need the link-to-copy offset=
+ to find
+> > > >> >    them, but the stored value has already been shifted to the ru=
+n address
+> > > >> >    by pie_fixup, so it needs to be adjusted by the run-to-copy o=
+ffset
+> > > >> >
+> > > >> > [0] EFI runtime services relocate themselves when the OS calls
+> > > >> > SetVirtualAddressMap, using the relocations between
+> > > >> > __efi_runtime_rel_start and __efi_runtime_rel_stop. Those are co=
+llected
+> > > >> > by the linker script from the .rela sections of the runtime code.
+> > > >> > RELR packing, however, is done by the linker as a last step and =
+all
+> > > >> > relative relocations end up in a single .relr.dyn section for th=
+e entire
+> > > >> > image. There's no way to emit an equivalent __efi_runtime_relr_s=
+tart
+> > > >> > marker for the runtime region, or emit RELA relocations for the =
+EFI
+> > > >> > runtime, so stop advertising SetVirtualAddressMap and ConvertPoi=
+nter
+> > > >> > in the EFI_RT_PROPERTIES_TABLE when RELR is enabled.
+> > > >> >
+> > > >>
+> > > >> 6.4% size reduction for u-boot.itb with RELR enabled on
+> > > >> tiger-rk3588_defconfig.
+> > > >>
+> > > >> $ aarch64-linux-gnu-ld --version
+> > > >> GNU ld version 2.47.20260726
+> > > >>
+> > > >> from Fedora 45.
+> > > >>
+> > > >> I reached U-Boot proper CLI, which I have been told is sufficient =
+to
+> > > >> test this series, so:
+> > > >
+> > > >
+> > > > I agree with enabling this by default, it should be opt out if ther=
+e's issues.
+> > > >
+> > > > Looking at various default toolchains across distros (thanks Claude=
+) Ubuntu 22.04 LTS has gcc11/binutils 2.38, RHEL 9 is gcc11/binutils 2.35.2=
+, Debian 12 is gcc12.2/binutils 2.40
+> > > >
+> > > > All have options for later versions so I think we should be fine to=
+ enable by default and error if the toolchain isn't new enough. The reality=
+ is a lot of users will be using old U-Boot if they're on ancient distros a=
+nyway.
+> > > >
+> > > >>
+> > > >> suggestion: make this transparent to the user
+> > > >>
+> > > >> We've talked about this in private but wanted to put it in writing=
+ so
+> > > >> it's available on the mailing list archive. I think it makes more =
+sense
+> > > >> to always enable the option (if it's safe!), if the linker support=
+s it.
+> > > >> According to
+> > > >> https://rfc.archlinux.page/0023-pack-relative-relocs/#motivation, =
+that
+> > > >> is GNU ld 2.36 and LLVM 15. We can use the same mechanism as in the
+> > > >> kernel, c.f. CC_HAS_UBSAN_BOUNDS_STRICT with def_bool
+> > > >> $(cc-option,-fsanitize=3Dbounds-strict).
+> > >
+> > > I don't think that's a good idea. You turn on an option that promises
+> > > to reduce the binary size. You compile but bercause you now made the
+> > > linker flags conditional the end user finds an *identical* binary
+> > > after enabling the option. I prefer breaking the build so users
+> > > understand that this relies on a newer linker. Whether they can update
+> > > it or not should not be our problem.
+> >
+> > So, we should be doing depends on LD_HAS_RELR_SUPPORT in the new options
+> > and LD_HAS_RELR_SUPPORT is def_bool ..., and then the new option can be
+> > default y.
+>=20
+> Ok, I can change thayt
+>=20
+> >
+> > > >> What I don't like about it is that if it's default off, nobody wil=
+l turn
+> > > >> it on. If it's on and we force the option like in this patch, then
+> > > >> builds will fail on older toolchains. I bet most people don't know=
+ where
+> > > >> to get a newer toolchain than the one they have from their distro,=
+ or
+> > > >> how to install it so lots of headaches for people I guess. If we s=
+tay
+> > > >> with this solution here, is there a way to tell the user how to fi=
+x it
+> > > >> (either via a Make message, or at least a comment next to the plac=
+es
+> > > >> where we set the flag?)
+> > >
+> > > There should be enough explanation in the commit message and Kconfig
+> > > option why this is not enabled by default.
+> > > TL;DR there are implications wrt to EFI if you enable RELR that do not
+> > > affect Linux for arm64, but Linux is not the only OS we boot. Since we
+> > > have it documented, I'd rather leave the option off, at least till the
+> > > EFI implications are gone.
+> >
+> > Are the EFI implications something we can / will resolve, or should we
+> > be asking the other OSes?
+>=20
+> We can but it requires many more changes in the EFI subsystem.
+>=20
+> >  Or, since the BSD folks do make it easy enough
+> > to try them out, should the pushback be on you to fire up an installer
+> > image or two? Or... is this something that won't blow up immediately and
+> > rather you'd have to do some non-trivial testing to confirm?
+>=20
+> In theory (if the OS isn't buggy), nothing will blow up. When RELR is
+> enabled SetVirtualAddressMap is marked as unsupported. So worst case
+> is the OS will end up running without them. OS'es that avoid calling
+> it, just map RT servives 1:1 already and work fine
+
+It sounds like we should document the needed EFI change then, but not
+proactively do it? But to try and be clearer, is it easy to test at
+run-time (in the OS) or a quick grep around the kernel sources, if say a
+BSD is relying on SetVirtualAddressMap being supported, today?
+
+--=20
+Tom
+
+--t9L6xLLDzS8Zjrsq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCaxHwWAAKCRAr4qD1Cr/k
+CipZAQD/RtiyxSjZ2k8eCb9JPe0IzMmncvscZFTqcCt7z6AJewEA/Mll9nnq+EBO
+JFd+Lv85uqTPs/gKW2kRDUi7GayEPgo=
+=DMGx
+-----END PGP SIGNATURE-----
+
+--t9L6xLLDzS8Zjrsq--
