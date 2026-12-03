@@ -2,154 +2,196 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33CB0606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 02:44:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4398D606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 03:51:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qVhZwYjg;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=Ubwiw6Gf
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gXQ+PtC8;
+	dkim=pass (2048-bit key, unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256 header.s=selector2 header.b=fLY0p43c
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E44128562C;
-	Thu,  3 Dec 2026 02:44:04 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 72CE4870B8;
+	Thu,  3 Dec 2026 03:51:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Sejm1DA5LhAD; Thu,  3 Dec 2026 02:44:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A979E8555C
+ id j4wApKON4T7K; Thu,  3 Dec 2026 03:51:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5003A870B2
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796265843;
-	b=FqEno8iCwykKCOrrYxI3ZJyjZIVM2kB689VpBXI8OAUht8yLQPK3pfIbWYBhZLlLB+fy
-	 bLozyqej68e0mu312mq8p4pjn0DPN8KoW7N7QWxFe8Jl2YPnLIaL1VrmxFIJ6hzjypI58
-	 9XpbtuwCxv4ZSyfqXi7PxX2YSJ/9lX7zG/WVPJHwrzTKH/6gqrlTqgUBjMogfEKIImPQn
-	 IyKW0QKwKFHkU/bIdVExi+mUan38fwASKocxbx85GJ+CqYIZEOw4boKhOncteKJjP/Ruz
-	 gFPcSvmOAGkHhxfnSVv/3+b3e78dq941GvcmaxpKNyvmzJVhr/Ja+jGxmwSE2vEqchQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796269911;
+	b=kuzDm9pqJq1Mu/xhel/Zm4i3+tygZVLovnLkLMnQrN0q7VZd9bdUrTtJPEkCRCVOeDOR
+	 3EVQM71sn0gc9F9IlBn4kZi15M7rnfnc+Epn2Pp1tI4de3btYWr63/xS6Y1oVDI231xKh
+	 vXo6IqeIP51UT1oSdS/+7sJ5t92cbtxs0v6NBo764K3dSyJBNRz4RrMGBmVlWdCFrgUr9
+	 5X08JgWQSpYDapRM/9UKPR1ZXVeMbKD0+b7FYU//peZcVreET8JDF9tudBk0Hyikgfzjr
+	 U8gh7MpOyZuDruqPej5Czk32niq8OMQ1uFAyfHTYuPMCHRygb6AonMeP7LxZck7IzzQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796265843;
+	c=relaxed/relaxed; t=1796269911;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=A3E0/0bbzVKv5DNxH6RwHhtv+mf9bl7r5+HucD1pihA=;
-	b=dfJvLlXFrfv14FhYNfHJkd97NeEAwaYYw9jhIkPMw5l+EclQmCcKmhPQ0WFswtbxx7oe
-	 wmNJ+rWfzFvhIPgoRzFDbuL0ttnj1ThKQ2kOYuH7ksawHeW/5ih8vYkTY5PfyqCnkJ9Vv
-	 dOxbg7rbeVLM8Lez0thUi9Xza8vRCwrscD6a16KG1hwzwmTL8Q1tu2m8ACdrmfyC2OEkP
-	 G4EFRO4AfixV15V/M4TYVTpKB+WfKZn+xlElw0x+4VA9OIhZak8RGLD6AvA9vJ5jsI5Eu
-	 5zsuGeGRR8CQAnZ6WjmdJIky18e/lLOaJroquTDrnnZ9lKAViAx8qt2ovGlpyWx4tew==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:From:Content-Language:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=3m8nxfAyTvrSYUiiqprhRJNXuNi2IIbJKlR7HENavHA=;
+	b=B2pUxQ3+jelygeWRumdS8AjjmvFYhdIwgEQ5X+hSLb00CdI/JVcTjIro5DHdGw19j8S9
+	 HfSi+cUi2NfTVm2cDyUX/Que0vizu8LefSiu5jZuBA/wKLderW0IReMYtoOpXqZGbOLBM
+	 BkMz7ea2v37a805UaldW3HKo2/GXcNS69cOrOssnIosyXNZvRrC8XXww5fvd/P3voa4EU
+	 eUm9Vzna2yc1zbFSpGWZ3PIEA1gAMuwUpPrQd9Bba3vRx2bVp+LANM56OOtufCb3a/gGh
+	 TrM5vBQGmq0KAe4pCJ35pjjiaDlG7TKS+vqFdyE/dbBfTueXoT40ctxt0k04SivoqFw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796265843;
-	bh=A3E0/0bbzVKv5DNxH6RwHhtv+mf9bl7r5+HucD1pihA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796269911;
+	bh=3m8nxfAyTvrSYUiiqprhRJNXuNi2IIbJKlR7HENavHA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qVhZwYjgDLtQMLUcbn6oaNRCLhuWJdnE85NdX2ho0k6kVFEcI88ChsEb8o6bgrfIX
-	 /NkOLorF7ywT4E6rz57hLFSWLdDLCGp3eWDJIlX137E3lOxajYy5Q/nHXvgwT0OLmr
-	 Q6humcMmvB4SMrjiTEZEt7rm1toRVnczP4822JRFVDZgVbtD0VX9mY9HY4iSjdnASu
-	 0MHqCSWbsIOjJyBnUZZL0ezPLlq2pGriixVISv0/H4QTEZAZ8LIl68RWkugfkl9s0I
-	 vmogTNiVimZ4o24iyFHKIm/Y65nOk+ScZvAWFAjxtwsy0a1866T7vDv10ikQ+AkHRs
-	 hQsBQfvjz/5kA==
+	b=gXQ+PtC8b1Rk8jFeq2N1qNWlo/y2jGsiBuAAi2ecGsWLwjecZ8pCCFeshKgd0ARjr
+	 GokydxpgyX1J9JBoGm6u/2xipLGIrum33AO1ivRIC9hOMfyGeAq8cj+JP+Y4s5eIec
+	 IcyvrB3AtwQCgnc9g1uEtDoCkT0e1CIqaDxB+NSkh6R/y8i44e4RwA9J96JkA7ocRi
+	 5SBXCB2gLxbvMwwcwzXTh3xogDb7NGHpRQUhXNd67e8cwdC412/NYihnmypUuOpCNJ
+	 5A+P9iXfqMy+SBDe78tXzCKkZ0Q295+xWHETAYzTi7POQkwN9o1IuAirQRGMOw9oBG
+	 3WGuq/QpghY5w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A979E8555C;
-	Thu,  3 Dec 2026 02:44:03 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id CA7762B1
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 02:44:02 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5003A870B2;
+	Thu,  3 Dec 2026 03:51:51 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 004B940D
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 03:51:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BBF7D50890
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 02:44:02 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id E627E400DB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 03:51:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9O7aeWB5p3cy for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 02:44:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1F8F75088B
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::b12b"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 17TBroJ0aIYn for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 03:51:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 396114009D
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com;
- envelope-from=asrinivasan@tenstorrent.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=oss.tenstorrent.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com
- header.a=rsa-sha256 header.s=google header.b=Ubwiw6Gf
-Received: from mail-yx1-xb12b.google.com (mail-yx1-xb12b.google.com
- [IPv6:2607:f8b0:4864:20::b12b])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1F8F75088B
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 02:44:00 +0000 (UTC)
-Received: by mail-yx1-xb12b.google.com with SMTP id
- 956f58d0204a3-67db8985419so4178888d50.1
- for <u-boot@lists.u-boot-project.org>; Wed, 02 Dec 2026 18:44:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1796265839; x=1796870639;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=A3E0/0bbzVKv5DNxH6RwHhtv+mf9bl7r5+HucD1pihA=;
- b=Ubwiw6GfSnB4yeccv98a0JnL1BKV6A2/kGd9YvI2SZP/Dyp4/Z4az0eXaS20w6PSZs
- xg+P0wEBQLKOZK40ByCGkLSgOuxWgGQbhucAsiqy+ea+WL2Ixn/mfj6qP/ODDpLGxOS+
- PdGlv4JEtVlU3xq5SFY1GkLFhEMkizLOs5+ELjM8Znrze44B84z+7JfUQULSkczf43CS
- +qFFAGH/vCISnczuS7MV/dFJLi9T59K05DWOORY6V+xDFT3eT9XrPmRzL6LsWxOqC0WI
- w+OaHv5Q8180IP8ARjXU36JyTx1u9TAzXvl8t3Qy7h+hWR5G9xf8azUFrIiUs6jIDjjQ
- ZMRQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796265839; x=1796870639;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=A3E0/0bbzVKv5DNxH6RwHhtv+mf9bl7r5+HucD1pihA=;
- b=Lhcy3poGpqQeo11o4AMwMSfQdxbdXA6H/JbG6SOvyUAAOG1WIKkqMKcWvTg/QRQbIK
- 0t9uZBePqdK+AwnaNKGAPB/cLxLzzPecC76lMOwLoOgKgMpEwnlccPj/6xRG+Yc+IYvj
- lSpQnJQyt1mVDis0qarcK2aI+/dGzO8dKnhGQksEUmVu1k30OKiWCC+6WtuRRS7yGCy1
- 45OGylTm/Z9Ioa2DT5xsnPY1ypg70/asDK3oBXRfaW9445SE4ol1Yc9bhu5HHL/X0ZLI
- QVxNEghQtEreRn8bpIUf3KIsNF9P34UZCjTBnGJoLG/i0BK6hOzvYJX8ZtOdRgoVh9nZ
- 7uvw==
-X-Forwarded-Encrypted: i=1;
- AL+hErEZdJI0WfJUSr0VnpunVWSravTwKaSV9Vmpj72I2vikgDQ/TBT1vpqwjMpGMUen8SD0PymzKmk=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z9Z3zxnuiSY5QcsWapXdk2B3F/KuYy7rQ6DQxKkeCXr31E8zQly
- iLI6i06Sa4ZSlc1s0SPJ7Ice2zcU2ToBcjPmdjw05Py0DKIkdYtkeXRs91x93uE/DFG2yNKe2LO
- Uk2Tw2eF2kKCmP3YYzo982NbMYHrRXwq6DCOP+QI75w==
-X-Gm-Gg: AZFdTZfTQMLZy56TO6AebZiIp2G2t3ObXm6iO0ySmHXyL2yFTx0c8Vtcp2Y537R7dgy
- Zf+FdMyCPJzAjCcqehpVp6DkwSyPJ5NR4ei3LhnU+BIPOH8iRV1fALWE3FMKpLNj41qOClqc3fh
- uxSPepIDnFhkU4PCUUoFaGo+5BVlWnDencKxr8P981/D+FKhRvzvGgD1RW3pKzN45+UNGUeCQqd
- jAV1A6AngVaq4hkEn6WrNE5cc1j7VYYIyjnqD81xfwaI1tdOEaazJjR9H3g3phyduRFSs50E1xq
- cBCoh8NZAIMO1Ke4++DVy3tttFGauVuEa9tmTx8QmEcS6pP2NppAurQbNRC+mIVipNgucde7Egb
- TwUfXMXTtUCcloyGQVlAGVswVASaC1a1TkyWu69Dt73Ey/GwzziY+EWBYtGxToqTeTKygMYH42c
- Zm7RlTaX6FdZPqkyNVB5UcTSX1Lg==
-X-Received: by 2002:a05:690e:438c:b0:67c:2396:3243 with SMTP id
- 956f58d0204a3-67df441041dmr15230469d50.29.1796265839293; Wed, 02 Dec 2026
- 18:43:59 -0800 (PST)
+ client-ip=2a01:111:f403:c200::1;
+ helo=db3pr0202cu003.outbound.protection.outlook.com;
+ envelope-from=w.egorov@phytec.de; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=phytec.de
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=phytec.de header.i=@phytec.de header.a=rsa-sha256
+ header.s=selector2 header.b=fLY0p43c
+Received: from DB3PR0202CU003.outbound.protection.outlook.com
+ (mail-northeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::1])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 396114009D
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 03:51:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=phytec.de; s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=3m8nxfAyTvrSYUiiqprhRJNXuNi2IIbJKlR7HENavHA=;
+ b=fLY0p43cUtaVWC/K3OZsCvqpzCoVMXkmQim+TW9Vh40rygL/TMnOs1dWdW0oZuhez2rAyAQWMGJ0NLxeYr1ZMxE+Z+xoRZzdhm5m8nQmIVqJ+ZvNZcVxpD96W3eU+ENj9cUvuh65IXWlWxpf3MGp0gsLdoOc1GHebaKEfArq3AB464KoBOwsXXqcRTUsxrclwtF0hSO9vYCO8p451mLGaqNsqR2rSifWLza75gGTB9VTaSSi7U2U/740HTzFgDuSb6DzFjaP89M3nMdc+Omb4RHvwpDQ3KTbDdfyddpFXnj4sI6PbVcCB2or71YqBteTDDzLisudY2vItXIMNa4o2Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=phytec.de;
+Received: from AS4P195MB1456.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:4b3::21)
+ by AM9P195MB0934.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:1f1::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 03:51:40 +0000
+Received: from AS4P195MB1456.EURP195.PROD.OUTLOOK.COM
+ ([fe80::295f:9a59:b66a:621a]) by AS4P195MB1456.EURP195.PROD.OUTLOOK.COM
+ ([fe80::295f:9a59:b66a:621a%5]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
+ 03:51:40 +0000
+Message-ID: <34b3b8e2-6c96-4d4c-9c6c-2585e5d77128@phytec.de>
+Date: Thu, 3 Dec 2026 11:51:35 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] board: phytec: k3: Make k3_ddrss_patch SoC agnostic
+To: Dominik Haller <d.haller@phytec.de>, Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, upstream@lists.phytec.de
+References: <20261201004644.381033-1-d.haller@phytec.de>
+ <20261201004644.381033-2-d.haller@phytec.de>
+From: Wadim Egorov <w.egorov@phytec.de>
+Content-Language: en-US
+In-Reply-To: <20261201004644.381033-2-d.haller@phytec.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: LO2P123CA0079.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:138::12) To AS4P195MB1456.EURP195.PROD.OUTLOOK.COM
+ (2603:10a6:20b:4b3::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261119-mimsic_maplic_fixup-v3-1-e028e28fb958@oss.tenstorrent.com>
- <awAlGMMg-6tcb1N7@pie>
- <CAEev2e9SdqXvipxXGXFjLqe77RA=LsbGSY8AFnL9VbbYAC0ZJQ@mail.gmail.com>
- <awB-PvfuEDIu_t0l@pie>
- <CAEev2e-SFv-CLxBYZ6CfPPs__BggKc3AsH5PnhNF9uXo_FccXQ@mail.gmail.com>
- <CAAhSdy2faWHx401xHTKQm7xARJt9XiK_fHbzq7LOP_uY2MdnLQ@mail.gmail.com>
- <awcToyC5PCkhpPnI@pie>
-In-Reply-To: <awcToyC5PCkhpPnI@pie>
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Wed, 2 Dec 2026 20:43:48 -0600
-X-Gm-Features: Aa3M54q66UKp5Vj5yxvfJyNzk9_XOslHhtum0Xo87TdPe7f2pOG7cEk8AoVgAOU
-Message-ID: <CAEev2e-RUuBmmy2eJfaDZ6+T=M9cy-2W2EVEDv92n4-7-uJ+vA@mail.gmail.com>
-Subject: Re: [PATCH v3] riscv: Disable M-IMSIC and M-APLIC nodes in DT passed
- to next stage in S mode
-To: Yao Zi <me@ziyao.cc>
-Cc: Anup Patel <anup@brainfault.org>, u-boot@lists.u-boot-project.org, 
- Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>, 
- Tom Rini <trini@konsulko.com>, E Shattow <e@freeshell.de>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AS4P195MB1456:EE_|AM9P195MB0934:EE_
+X-MS-Office365-Filtering-Correlation-Id: c8c08c32-5fbe-459b-3dc5-08df50f0bcf8
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|376014|23010399003|366016|10067099003|56012099006|261021123027099003|261022105027099003|261022075727099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info: B7rKUS+efi/CI0fLjo3WuxSFXnUExZMxK5ZJOIs9yOwwF02LgRE7Bb1w296EiDAaNDn5cpKqPFlmj8DCPerVTlbRKq/uCnrwiH7cYa2doTk83CYoR4PTfLyYi1miSZ2J75hGmd/PFP/Yg8xDGsSHcItwl3dal7z3D9mp+VliX6nFn3C6vhz/Pvz+K7uq27rSdxuroTJ1txRqdjDtN6ocEDq7kOMUNZxZ6CN8A+BvDt3VCVtwDd0XmHCLvvmhypYLu6ypkzgUeUV1ryaacYsjCjBRvwVMcTD8RO242SiR60AWjI/AbJ0Bi/pXtcS1U8uReAHMkNyqBUZRFkOQXF0WpKdBRkrMRv01zJrvBxBm3awEJJRNeJ0wA7Q6f3wa2xOKxDzhok5YvPZFcsQc0K57FmnaGgBRIShoqTylRitUhUxqB1XWA9xf002WqghIOT4kYxK740asyI/6NvZvFGfHIXShHV9aKGff9b62MGjQ4dn9wCgsB94KiPOQuguWe/xGbWZcSo36Bpw+EWUogtwyeuI9LaOojbU3Yo5luYGloYNldrGVSa2VaivYdUWvFl3rJqiH50/W2+iKWOdCJR5Wneoch3SJzu1PUONLr9+lEBxSOpGFgkV266AptCVJirWFt1DDK/bWo4cVV76OXbtNzS8+RdkMcsEHA1wEObN6yOQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:AS4P195MB1456.EURP195.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(376014)(23010399003)(366016)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Q0p3NElZQ3RBWjdlc3BsdEhEK1EwaE9nM3hCdlNXZXI3TkhieVhqelRkV0tQ?=
+ =?utf-8?B?N1pML3J1Znc1bGlGejJCeWNRRGJZWXc1VTdiS0J0V3psWk9oYjJsZU4wanhz?=
+ =?utf-8?B?Vm5jMWtGOUVPaFFnSktXUEpqQzlETE1kUUJ3L1REeUEvdnQ5eE50dlE4YUYw?=
+ =?utf-8?B?TE42YVF6MFEwcTRRNmtXV2JwV1A5TXYxSUZnaVZKMFM1VFZkUm1JTkprN3or?=
+ =?utf-8?B?SlZCZmNOS2NNbWRHWWtjQ09iSWJpYkxzbFp1UTFjR0NJRVM3Ykt0NWowZ0p5?=
+ =?utf-8?B?Y1ByR2RacVFVK0tuVExZYzIzTGxMMjdZaitmckJWVmR6UlEveVBCTnN4MFJi?=
+ =?utf-8?B?M2lYSVI3eWljVHAxNEV2YngwcExnSlQzMGN1UDhWYU1nbkVROFRsdXFPdXFk?=
+ =?utf-8?B?Rll4THJEZWFvTm5GVHlDK2NVdytjcDB3eGdNZ05iNnJqNXV4R3F2WSt5QWlK?=
+ =?utf-8?B?TUF5T2RjSy9NL0h1dGFpaGxuNnV3R1hSNzJMcXhnRDlVaGhBWVllT2lRTWow?=
+ =?utf-8?B?WXdNVkN5MVpReStlcWdzZU9VSWJJbCs5NVpvSzIxVytxRnVLQWlDQWdCSnRj?=
+ =?utf-8?B?UlM1VnVacEtNbDE4Wnhicjd5dkhaQjhnd2s2YUlrMlNOamVNcE9EaG1GQmJN?=
+ =?utf-8?B?Ulh3QVJnU3ZOajdDTTE5c0Y2SnJjM1VTWjZUZVFNMGtDQWd2YUxCdG4vdG9o?=
+ =?utf-8?B?SlZSaDlUbTQ0K3ZMaHhpUjNYaGlaUDh3SytGQkEycHcwU0phMGtPalZXOVNF?=
+ =?utf-8?B?TjRCaDFVRW9VMFNYTVpyendnQlkvSElyZEJ2VHp4TmhyZnRsWUpGRFh4a2FY?=
+ =?utf-8?B?ZlVzWHNpYWorNHFqZG5iZUQ0NytnR0ZVcGN4VHpZcStFNDZpMGVKRjU1bjcr?=
+ =?utf-8?B?SG90QXlLdk5BYnZLYVNPWmRqM1RIcmJBeU92NEZHMEZvQTFEajJWNU9vcWxm?=
+ =?utf-8?B?WStYMkpPeUxDWk1yQ0FmRWd0VjRQS1VZS3ZtRU42NWpoWE9odW1hUUdUZnNh?=
+ =?utf-8?B?Rms5V1k5RmE3UHZqK29JMEhZdmdPZ2lhTkMxY0NBN0l5MWNiVUd1bXZKbVN6?=
+ =?utf-8?B?VkdmajdBeHVYYXVma2xBNHZ5MzI0UytMZ29mQ3Bra3RjamEzRnM5dDVBSjJy?=
+ =?utf-8?B?UkFaU0p4ejUyTnlRWHBIZUhEMjMrQ0RVVlUvNEViSEZTc2xqOVo3cUJISjFQ?=
+ =?utf-8?B?NURRdzZFM3dPMCs3bXNqeE12UUhHTDNlMzZQSkRURWxObFdwUmNmUTIwMmF4?=
+ =?utf-8?B?RFRoMldFSS9MYWg1WGVhMDNrcHZIeGNXQUxSc0lqZk1CdnY4Z3RRMW1PMkhG?=
+ =?utf-8?B?QnZBb1gxNGVMZGFkeEE3TVZDcW5vSk01NUxJVVpZNHM0ZUIrRTJxYXB3NnZn?=
+ =?utf-8?B?YlVweWtXRExNRm0ySWkzSHhQSlQxRDQzVlVCc2srbkdwZTFtUzVkaC92QnFw?=
+ =?utf-8?B?WUdNd0NHVHRVVjRyZjZBYnpFYlBTb2V3dHltUWJ1OW4yWnZwN2tzSGF1QjFo?=
+ =?utf-8?B?cEVYckpKeno1MjdCYitYaUc5dzcrOWNRWFlOZk9DY21nZjIzSUlwN0o5UVpY?=
+ =?utf-8?B?bGNRQ0VRbU5YdWVVa0pyQ2RZQXZheTYvTncwaFV1Y0VKU3hRcW5PYjBZRzZ6?=
+ =?utf-8?B?aVQwOWdWYTRkYm9uUlg5QkFFK0VRZjZ2QVZVaWU1UUFMR1BvOFRQNTM0VnpC?=
+ =?utf-8?B?UFFXQTEzOVQrYWVIbE1PR1FidEhOOEp2eGc2bzRkRGpsR0ZmZjU2eCtmLzJQ?=
+ =?utf-8?B?aFlSRk1hWGxHcWJKYTJxZFV3Vy83OHdxRXJNMEpVelovQWxKYzRKU1JLbXY0?=
+ =?utf-8?B?WC8xNTd1WkNqaUFiNVRQQjBrNlNjVlMzaFlhanBBWWs3Y3lzRTZYUTN4ekpt?=
+ =?utf-8?B?ZVVNb1FaVkhNbDArbkt1TDBEY1FtbWdqSGFHOGFVcDI0Y0xieVpTY3paVEp3?=
+ =?utf-8?B?S0V2dVdXWXo5UzEzTzZGa2Jyc0laSWp2dXZvU2xzV21ucC9Fc0NrSVVmNEd1?=
+ =?utf-8?B?cndxOVp0Q3hBZVl1Mnd4RDZnR01xa2VLUFR6L3NyVVExWklQZTN6dnlvd1c4?=
+ =?utf-8?B?bzZ1MW9SWWpncnVDZUtNbFNvR0p4ZEUwazBCNjhuTWdvT1RtN1FBQmlmbFFx?=
+ =?utf-8?B?c1VTWXREUDluVURiWmY1OXpVQzlRYldYNEI3UFBzRGhDcmZqZ2hwaGdiWTdZ?=
+ =?utf-8?B?SkZOcU4vS1VZS0FmWU1VcjUzc0h6ODc2TEE2VzNnTDZPZmtUN0VKVkdyWmdV?=
+ =?utf-8?B?YnBoUVV1dkhtUHBaZDBsLzlIeW9rSHJYYVZKNEJKa1NkSVgrWGlHV1FnbGpj?=
+ =?utf-8?B?R3p4UVZTbUlhZzk2QzVseE4vclpHNi82Z21KTWZCbVN2M0xZVHJQUT09?=
+X-OriginatorOrg: phytec.de
+X-MS-Exchange-CrossTenant-Network-Message-Id: c8c08c32-5fbe-459b-3dc5-08df50f0bcf8
+X-MS-Exchange-CrossTenant-AuthSource: AS4P195MB1456.EURP195.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 03:51:40.3922 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: e609157c-80e2-446d-9be3-9c99c2399d29
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: wOhLZLDDUJX4KeTzbe1Vx2TXZa5Sd4zBS5Zv2TrvQNOMetBCmM/LAB3CXkoqu98FynQpM2fgifUSI1GsbN8Hlg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9P195MB0934
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -159,194 +201,300 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yao,
+Hey Dominik,
 
-On Wed, Nov 25, 2026 at 10:58=E2=80=AFAM Yao Zi <me@ziyao.cc> wrote:
->
-> On Wed, Nov 25, 2026 at 08:47:40PM +0530, Anup Patel wrote:
-> > On Fri, Nov 20, 2026 at 10:54=E2=80=AFPM Anirudh Srinivasan
-> > <asrinivasan@oss.tenstorrent.com> wrote:
-> > >
-> > > Hi Yao,
-> > >
-> > > +Anup to this thread
-> > >
-> > > On Fri, Nov 20, 2026 at 11:07=E2=80=AFAM Yao Zi <me@ziyao.cc> wrote:
-> > > >
-> > > > On Fri, Nov 20, 2026 at 10:09:49AM -0600, Anirudh Srinivasan wrote:
-> > > > > Hi Yao,
-> > > > >
-> > > > > On Fri, Nov 20, 2026 at 4:47=E2=80=AFAM Yao Zi <me@ziyao.cc> wrot=
-e:
-> > > > > >
-> > > > > > On Thu, Nov 19, 2026 at 09:47:07AM -0600, Anirudh Srinivasan wr=
-ote:
-> > > > > > > When U-Boot is running in S mode, the DT passed to the next S=
- mode stage
-> > > > > > > can either be the bundled in DT U-Boot and the previous M mod=
-e stage
-> > > > > > > use, or be loaded by U-Boot from some boot media. In the form=
-er case,
-> > > > > > > the M mode stage can fix up the DT to disable the M-IMSIC and=
- M-APLIC
-> > > > > > > nodes on an AIA system (for example, OpenSBI does this fixup)=
-. These
-> > > > > > > controllers are to be managed by M-mode software, so this is =
-done to
-> > > > > > > prevent S mode software from trying to probe them.
-> > > > > > >
-> > > > > > > This fixup doesn't happen in the latter case because U-Boot l=
-oads a
-> > > > > > > fresh DT from boot media. Add a fdt fixup to do this similar =
-to OpenSBI.
-> > > > > > > This gets rid of prints like this during linux boots.
-> > > > > > >
-> > > > > > > [    0.000000] riscv-imsic: interrupt-controller@a0000000: no=
- parent irqs available
-> > > > > > > [    0.000000] riscv-imsic: interrupt-controller@a0000000: fa=
-iled to setup state (error -22)
-> > > > > > > [    0.000000] OF: of_irq_init: Failed to init /soc/interrupt=
--controller@a0000000 ((____ptrval____)), parent (____ptrval____)
-> > > > > > >
-> > > > > > > [   10.727605] platform cc000000.interrupt-controller: deferr=
-ed probe pending: platform: supplier a0000000.interrupt-controller not read=
-y
-> > > > > > >
-> > > > > > > Reviewed-by: E Shattow <e@freeshell.de>
-> > > > > > > Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorren=
-t.com>
-> > > > > > > ---
-> > > > > > > Changes in v3:
-> > > > > > > - Reword commit title to say M-APLIC/M-IMSIC and drop referen=
-ces to M Mode to avoid any confusion
-> > > > > > > - Link to v2: https://patch.msgid.link/20261119-mimsic_maplic=
-_fixup-v2-1-e29e04bf1b76@oss.tenstorrent.com
-> > > > > > >
-> > > > > > > Changes in v2:
-> > > > > > > - Rename riscv_aia_mmode_aplic_imsic_fixup to riscv_aia_mimsi=
-c_maplic_fixup
-> > > > > > > - Drop most references to OpenSBI/Linux in commit message and=
- just use M-mode/s-mode software
-> > > > > > > - Link to v1: https://patch.msgid.link/20261118-mimsic_maplic=
-_fixup-v1-1-52dea8f39779@oss.tenstorrent.com
-> > > > > > > ---
-> > > > > > >  arch/riscv/lib/fdt_fixup.c | 86 ++++++++++++++++++++++++++++=
-++++++++++++++++++
-> > > > > > >  1 file changed, 86 insertions(+)
-> > > >
-> > > > ...
-> > > >
-> > > > > > > + * riscv_aia_mimsic_maplic_fixup() - Disable M-APLIC and M-I=
-MSIC nodes in DT
-> > > > > > > + * @fdt: Pointer to the device tree in which nodes are to be=
- disabled
-> > > > > > > + *
-> > > > > > > + * On RISC-V AIA systems, M-mode software manages the M-APLI=
-C and M-IMSIC.
-> > > > > > > + * If S-mode U-Boot loads a device tree from boot media, the=
- DT nodes for these
-> > > > > > > + * could still be enabled, so fixup the DT to disable these =
-nodes before passing
-> > > > > > > + * it to the next S-mode stage.
-> > > > > > > + *
-> > > > > > > + * Return: 0 on success or error otherwise.
-> > > > > > > + */
-> > > > > > > +static int riscv_aia_mimsic_maplic_fixup(void *fdt)
-> > > > > > > +{
-> > > > > > > +     int offset, err;
-> > > > > > > +
-> > > > > > > +     /* Disable M-IMSIC in APLIC-IMSIC configuration */
-> > > > > > > +     fdt_for_each_node_by_compatible(offset, fdt, -1, "riscv=
-,imsics") {
-> > > > > > > +             if (riscv_node_handles_mmode_external_interrupt=
-s(fdt, offset)) {
-> > > > > > > +                     err =3D fdt_status_disabled(fdt, offset=
-);
-> > > > > >
-> > > > > > Should we use "reserved" instead of "disabled"? Quoting the dev=
-icetree
-> > > > > > specification,
-> > > > > >
-> > > > > > > "disabled"
-> > > > > > >       Indicates that the device is not presently operational,=
- but it
-> > > > > > >       might become operational in the future (for example, so=
-mething
-> > > > > > >       is not plugged in, or switched off).
-> > > > > > >
-> > > > > > > "reserved"
-> > > > > > >       Indicates that the device is operational, but should no=
-t be
-> > > > > > >       used. Typically this is used for devices that are contr=
-olled by
-> > > > > > >       another software component, such as platform firmware.
-> > > > > >
-> > > > > > Another possible problem is that these loops overrides the stat=
-us
-> > > > > > unconditionally, turning already "reserved" devices into "disab=
-led".
-> > > > >
-> > > > > I don't think we should be using reserved here. OpenSBI sets the =
-node
-> > > > > to disabled, so we should be doing the same thing.
-> > > > >
-> > > > > I'll add a check to see if the node is enabled and disable it onl=
-y then.
-> > > >
-> > > > I think this is probably an OpenSBI defect, please try raising this=
- to
-> > > > OpenSBI upstream.
-> > >
-> > > Hello Anup, I've added you to this thread as you had added the code t=
-o
-> > > OpenSBI that marks M-APLIC and M-IMSIC nodes as disabled. This curren=
-t
-> > > patch does the same for a DT that U-boot loads from boot media (hence
-> > > is missing the fixup OpenSBI does) and passes to linux.
-> > >
-> > > Do think these nodes should be marked as "reserved" instead? It seems
-> > > that "reserved" is to be used for devices controlled by different a s=
-w
-> > > component, which seems to line up with what's happening here.
-> >
-> > The next stage after OpenSBI is S-mode so that's why OpenSBI disables
-> > M-APLIC and M-IMSIC DT nodes because S-mode access to these
-> > devices is blocked (or disabled). For DRAM where OpenSBI runs, the
-> > situation is different because typically we have on DT node for coverin=
-g
-> > all DRAM banks so disabling this DT node does not make sense. Due
-> > to this, OpenSBI marks portion of DRAM as reserved where OpenSBI
-> > runs from.
-> >
-> > To summarize:
-> > 1) Disable the DT nodes of devices which are not accessible in S-mode
-> > 2) Reserve the portion of DRAM which is not accessible in S-mode
->
-> I think you might misunderstand the things which we're talking about.
-> "Marked as reserved" here means change values of their status property
-> to "reserved", which has nothing to do with reserved-memory nodes.
->
-> "reserved" is defined to be a possible choice of status property in the
-> devicetree specification[1], and represents
->
-> > > > > > > "reserved"
-> > > > > > >       Indicates that the device is operational, but should no=
-t be
-> > > > > > >       used. Typically this is used for devices that are contr=
-olled by
-> > > > > > >       another software component, such as platform firmware.
+On 12/1/26 8:46 AM, Dominik Haller wrote:
+> k3_ddrss_patch is somewhat hard coded to support the phycore_am62x which
+> is using the ti,am64-ddrss memory controller.
+> 
+> Add the following changes to support the j721s2 dual ddr-controller:
+> 
+> - Instead of using static defines for the registers take the property count
+>   from the actual devicetree node and return -EINVAL in case the register
+>   is out of range
+> - Pass the controller node from board code instead of hard coding it here
+> - Ignore the msmc properties for single memory controller SoCs
+> 
+> Update the call for the phycore_am62x accordingly.
+> 
+> Signed-off-by: Dominik Haller <d.haller@phytec.de>
+> ---
+>  board/phytec/common/k3/k3_ddrss_patch.c    | 135 +++++++++++++++------
+>  board/phytec/common/k3/k3_ddrss_patch.h    |  56 ++++++++-
+>  board/phytec/phycore_am62x/phycore-am62x.c |   8 +-
+>  3 files changed, 157 insertions(+), 42 deletions(-)
+> 
+> diff --git a/board/phytec/common/k3/k3_ddrss_patch.c b/board/phytec/common/k3/k3_ddrss_patch.c
+> index 5afe5a20c7f3..8370a93c19c6 100644
+> --- a/board/phytec/common/k3/k3_ddrss_patch.c
+> +++ b/board/phytec/common/k3/k3_ddrss_patch.c
+> @@ -9,12 +9,6 @@
+>  #include <fdt_support.h>
+>  #include <linux/errno.h>
+>  
+> -#ifdef CONFIG_K3_AM64_DDRSS
+> -#define LPDDR4_INTR_CTL_REG_COUNT (423U)
+> -#define LPDDR4_INTR_PHY_INDEP_REG_COUNT (345U)
+> -#define LPDDR4_INTR_PHY_REG_COUNT (1406U)
+> -#endif
+> -
+>  static int fdt_setprop_inplace_idx_u32(void *fdt, int nodeoffset,
+>  				       const char *name, uint32_t idx, u32 val)
+>  {
+> @@ -25,45 +19,106 @@ static int fdt_setprop_inplace_idx_u32(void *fdt, int nodeoffset,
+>  						   sizeof(val));
+>  }
+>  
+> -int fdt_apply_ddrss_timings_patch(void *fdt, struct ddrss *ddrss)
+> +/*
+> + * Patch a ti,*-data register array property of one DDR controller node
+> + * with the given delta.
+> + *
+> + * Return: 0 on success, -ENOENT if the property is missing, -EINVAL if a
+> + * register offset is out of range or a libfdt error code otherwise.
+> + */
+> +static int fdt_patch_reg_array(void *fdt, int nodeoffset, const char *name,
+> +			       const struct ddr_reg *regs, u32 num)
+> +{
+> +	u32 count, i;
+> +	int len, ret;
+> +
+> +	/* Nothing to patch */
+> +	if (!regs || !num)
+> +		return 0;
+> +
+> +	if (!fdt_getprop(fdt, nodeoffset, name, &len))
+> +		return -ENOENT;
+> +
+> +	count = len / sizeof(u32);
+> +	for (i = 0; i < num; i++) {
+> +		if (regs[i].off >= count)
+> +			return -EINVAL;
+> +
+> +		ret = fdt_setprop_inplace_idx_u32(fdt, nodeoffset, name,
+> +						  regs[i].off, regs[i].val);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +static int fdt_apply_ddrss_controller_patch(void *fdt, int root_offset,
+> +					    const struct k3_ddrss_ctrl_patch *ctrl)
+>  {
+> -	int i, j;
+> +	int ctrl_offset = root_offset;
+>  	int ret;
+> -	int mem_offset;
+>  
+> -	mem_offset = fdt_path_offset(fdt, "/memorycontroller@f300000");
+> -	if (mem_offset < 0)
+> +	if (ctrl->name && *ctrl->name) {
+> +		ctrl_offset = fdt_subnode_offset(fdt, root_offset, ctrl->name);
+> +		if (ctrl_offset < 0)
+> +			return -ENODEV;
+> +	}
+> +
+> +	if (ctrl->ddrss) {
+> +		ret = fdt_patch_reg_array(fdt, ctrl_offset, "ti,ctl-data",
+> +					  ctrl->ddrss->ctl_regs,
+> +					  ctrl->ddrss->ctl_regs_num);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = fdt_patch_reg_array(fdt, ctrl_offset, "ti,pi-data",
+> +					  ctrl->ddrss->pi_regs,
+> +					  ctrl->ddrss->pi_regs_num);
+> +		if (ret)
+> +			return ret;
+> +
+> +		ret = fdt_patch_reg_array(fdt, ctrl_offset, "ti,phy-data",
+> +					  ctrl->ddrss->phy_regs,
+> +					  ctrl->ddrss->phy_regs_num);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	/* ti,ddr-fhs-cnt is a per-controller property */
+> +	if (ctrl->fhs_cnt >= 0)
+> +		return fdt_setprop_inplace_u32(fdt, ctrl_offset, "ti,ddr-fhs-cnt",
+> +					       ctrl->fhs_cnt);
+> +
+> +	return 0;
+> +}
+> +
+> +int fdt_apply_ddrss_timings_patch(void *fdt, const char *node_path,
+> +				  const struct k3_ddrss_msmc_patch *msmc,
+> +				  const struct k3_ddrss_ctrl_patch *ctrls,
+> +				  int num_ctrls)
+> +{
+> +	int root_offset;
+> +	int ret;
+> +	int i;
+> +
+> +	root_offset = fdt_path_offset(fdt, node_path);
+> +	if (root_offset < 0)
+>  		return -ENODEV;
+>  
+> -	for (i = 0; i < LPDDR4_INTR_CTL_REG_COUNT; i++)
+> -		for (j = 0; j < ddrss->ctl_regs_num; j++)
+> -			if (i == ddrss->ctl_regs[j].off) {
+> -				ret = fdt_setprop_inplace_idx_u32(fdt,
+> -						mem_offset, "ti,ctl-data", i,
+> -						ddrss->ctl_regs[j].val);
+> -				if (ret)
+> -					return ret;
+> -			}
+> -
+> -	for (i = 0; i < LPDDR4_INTR_PHY_INDEP_REG_COUNT; i++)
+> -		for (j = 0; j < ddrss->pi_regs_num; j++)
+> -			if (i == ddrss->pi_regs[j].off) {
+> -				ret = fdt_setprop_inplace_idx_u32(fdt,
+> -						mem_offset, "ti,pi-data", i,
+> -						ddrss->pi_regs[j].val);
+> -				if (ret)
+> -					return ret;
+> -			}
+> -
+> -	for (i = 0; i < LPDDR4_INTR_PHY_REG_COUNT; i++)
+> -		for (j = 0; j < ddrss->phy_regs_num; j++)
+> -			if (i == ddrss->phy_regs[j].off) {
+> -				ret = fdt_setprop_inplace_idx_u32(fdt,
+> -						mem_offset, "ti,phy-data", i,
+> -						ddrss->phy_regs[j].val);
+> -				if (ret)
+> -					return ret;
+> -			}
+> +	if (msmc && msmc->intrlv_size >= 0) {
+> +		ret = fdt_setprop_inplace_u32(fdt, root_offset, "intrlv-size",
+> +					      msmc->intrlv_size);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+> +	for (i = 0; i < num_ctrls; i++) {
+> +		ret = fdt_apply_ddrss_controller_patch(fdt, root_offset,
+> +						       &ctrls[i]);
+> +		if (ret)
+> +			return ret;
+> +	}
+>  
+>  	return 0;
+>  }
+> diff --git a/board/phytec/common/k3/k3_ddrss_patch.h b/board/phytec/common/k3/k3_ddrss_patch.h
+> index 0a47c85116af..c90425bf1037 100644
+> --- a/board/phytec/common/k3/k3_ddrss_patch.h
+> +++ b/board/phytec/common/k3/k3_ddrss_patch.h
+> @@ -23,6 +23,60 @@ struct ddrss {
+>  	u32 phy_regs_num;
+>  };
+>  
+> -int fdt_apply_ddrss_timings_patch(void *fdt, struct ddrss *ddrss);
+> +/**
+> + * struct k3_ddrss_ctrl_patch - Timing delta for one DDR memory controller
+> + *
+> + * @name:	Name of the controller subnode below the node passed to
+> + *		fdt_apply_ddrss_timings_patch(). NULL or an empty string
+> + *		patches that node itself, covering SoCs with a single flat
+> + *		DDR controller node (e.g. AM62x, memorycontroller@f300000).
+> + * @ddrss:	Register deltas for ti,ctl-data, ti,pi-data and ti,phy-data.
+> + *		NULL leaves the register arrays untouched.
+> + * @fhs_cnt:	New value for ti,ddr-fhs-cnt. A negative value leaves the
+> + *		property untouched.
+> + */
+> +struct k3_ddrss_ctrl_patch {
+> +	const char *name;
+> +	struct ddrss *ddrss;
+> +	s32 fhs_cnt;
+> +};
+> +
+> +/**
+> + * struct k3_ddrss_msmc_patch - Timing delta for the MSMC node
+> + *
+> + * Only used on SoCs with multiple DDR controllers below an MSMC node
+> + * (e.g. J721S2).
+> + *
+> + * @intrlv_size:	New value for intrlv-size. A negative value leaves the
+> + *			property untouched.
+> + */
+> +struct k3_ddrss_msmc_patch {
+> +	s32 intrlv_size;
+> +};
+> +
+> +/**
+> + * fdt_apply_ddrss_timings_patch() - Patch DDR timings in the devicetree
+> + *
+> + * Apply register and property deltas to the DDR controller node(s) prior to
+> + * probing the DDRSS driver. The properties are patched in place, so their
+> + * sizes must not change.
+> + *
+> + * @fdt:	Pointer to the devicetree blob
+> + * @node_path:	Path of the DDR controller node (single controller SoCs) or
+> + *		of the parent node holding the controller subnodes (e.g. the
+> + *		MSMC node on J721S2)
+> + * @msmc:	Delta for the parent node, may be NULL
+> + * @ctrls:	Array of per-controller deltas
+> + * @num_ctrls:	Number of entries in @ctrls
+> + *
+> + * Return: 0 on success, -ENODEV if @node_path or a controller subnode is
+> + * not found, -ENOENT if a ti,*-data property is missing, -EINVAL if a
+> + * register offset exceeds the size of its property or a libfdt error code
+> + * otherwise.
+> + */
+> +int fdt_apply_ddrss_timings_patch(void *fdt, const char *node_path,
+> +				  const struct k3_ddrss_msmc_patch *msmc,
+> +				  const struct k3_ddrss_ctrl_patch *ctrls,
+> +				  int num_ctrls);
+>  
+>  #endif /* K3_DDRSS_PATCH */
+> diff --git a/board/phytec/phycore_am62x/phycore-am62x.c b/board/phytec/phycore_am62x/phycore-am62x.c
+> index 376379767cfc..5c556b33bf44 100644
+> --- a/board/phytec/phycore_am62x/phycore-am62x.c
+> +++ b/board/phytec/phycore_am62x/phycore-am62x.c
+> @@ -143,6 +143,10 @@ int update_ddrss_timings(void)
+>  	int ret;
+>  	u8 ram_size;
+>  	struct ddrss *ddr_patch = NULL;
 
-In the end, which option we pick here doesn't matter (as long as it's
-not status =3D "okay"). To keep this series moving, I'll submit a new
-version where I set the nodes to "reserved". Hope that is that okay,
-Yao.
+I think we could drop ddr_patch and use ctrl.ddrss instead. 
 
-Regards
-Anirudh Srinivasan
+> +	struct k3_ddrss_ctrl_patch ctrl = {
+> +		.name = NULL,
+
+Also the NULL set here is not needed.
+
+> +		.fhs_cnt = -1,
+
+This is the only value we need to init since 0 is a valid value in fdt_apply_ddrss_controller_patch()
+
+With that changed, for this series
+
+Reviewed-by: Wadim Egorov <w.egorov@phytec.de>
+
+Regards,
+Wadim
+
+> +	};
+>  	void *fdt = (void *)gd->fdt_blob;
+>  
+>  	ram_size = phytec_get_am62_ddr_size_default();
+> @@ -166,7 +170,9 @@ int update_ddrss_timings(void)
+>  
+>  	debug("Applying DDRSS timings patch for ram_size %d\n", ram_size);
+>  
+> -	ret = fdt_apply_ddrss_timings_patch(fdt, ddr_patch);
+> +	ctrl.ddrss = ddr_patch;
+> +	ret = fdt_apply_ddrss_timings_patch(fdt, "/memorycontroller@f300000",
+> +					    NULL, &ctrl, 1);
+>  	if (ret < 0) {
+>  		printf("Failed to apply ddrs timings patch %d\n", ret);
+>  		return ret;
+
