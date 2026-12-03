@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF56A606A32C
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 08:17:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E025A606A32F
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 08:18:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hZ9nmO1G;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oa0kcMqG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=i5yYaVYe;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=hKe6Z+yN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9DF3340AA3;
-	Thu,  3 Dec 2026 08:17:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id AE64284BF4;
+	Thu,  3 Dec 2026 08:18:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1Huum3JpZa4H; Thu,  3 Dec 2026 08:17:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0F38540A8D
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796285854;
-	b=I+gvlSKfkLhlTLLu+XfuaCRzZ5AmyWmgw7EHOrIxWnVOuPVDf8WmgC3xEIdP1IuQtMIH
-	 t9bxldeVugvVTATj/VlFEBF5Atj8x4/1V/Q6sffEGQA32ymzfrfz3CiX+9cAxzeXPJGDY
-	 XWAahfKD1UigZpSyEcjj6A9jOkb357NL0a0Ri8NpeNHqpz4AbhmipyPhaIK/Mhpa1UQhE
-	 0HbcU3p+4I7QaAWy8W2w9JYE8wOaSp5AGZOEpEGnTuwTD1JNlSUKZbEgyFSq/R3FJyBv/
-	 f7yKG7bHBV1t39N5wTd0ip4Gao2RQa/1EhBTSMaSP99IUUjh119ulIxi08KPAjqjJsw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oI3Fy-m5OWRL; Thu,  3 Dec 2026 08:18:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B90BE84B0D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796285904;
+	b=rBtZvhGJhWLmfafuz/qb7KJNzSvL/Qw8J95y0vRE9A3+l2N+f6URx2ZAJZ1SgIbAmk0w
+	 3B+Cr2ssVBWoLvSxcT+4F1/MOkZgXhbfmvTKoEOxK3g5i8JcYW+9TNqnM/VHcRfYTLXfM
+	 bzMMlcBlrPH2YUh9RXgdlc2TDWfB9zdnxmdAcpFBLyFX8qAGk1YmeNAkld2BAhu+cBrAT
+	 2ZgiwfzCaeDghn1qUFRfdfZ2VweD4HhMGHZyTO5Fakcz/mDYLwrnBxaL++p8NEw0h9j3d
+	 ilRQssom5VNMJuKPuE7PhivVtA6MQWAya6h9e3HkIm2ducnYp7L3B27P9TdgJSunrCQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796285854;
+	c=relaxed/relaxed; t=1796285904;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,117 +34,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Reply-To:Errors-To;
-	bh=DuyYZhj0KGsqCFHx6Hox2q0zg6P468QWLEsbVH7LOKU=;
-	b=O+uUWNprZviUZ1b9sDeFwB0pyjFRLKzE7v9AKHmlEaUq+NgHBgn8e+J2tPcnWwYWy8ql
-	 0J49RzL4dNCe4w3twbLmRGKzEzj8mi65TkHBxmW+TlT8OBgiv5qlYt3q8H/MpK5B88Eru
-	 n+jIuFayUFQvJhFXmFQCqfqraSUzX7AJlomt2eomZWrVomiZn2gVb6CASw9c7JegBT3ti
-	 JtBnDEWImveGwAJ1K/GCepwE8FV9S3JLgaE7vBzXLwUYB6P5i5/mrUD7zQE3jK//J9oJP
-	 SMtAiAbt0S97nwWRL50YFFOFziL05949+w9y9o6H+N2UZLAH8RlBSSSQMtb4GA2piwg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=TYVIn73VPe/5pv9HfVQelQnF4L8oaUUPD0D2ShctpsQ=;
+	b=o4BMVzLUs87M4puZJNZkl/7fG9CrnBmAoW5FRg23jwJe9Mhnw3FnJdKXgdYbnJW8PPGO
+	 nEceyUtAfkp7Pfg7vn5QFVWB8xrkXzu4YWXjFiIG9Fn3XfchqWp0jswJG0YNwTxRtZ/0v
+	 SWh34zDW+1RL/7b0j3yD4Fe0sB3N0vV+B15UX+CbIxPPetcupkrqEoWRORuQgjyjob/uu
+	 vaWp1BahP7YgvXjHPD1s4H612H3NzIFdPEwIHu0GSQEbDzR3cxbgwY9ICPmkJ5mj7YJ7Q
+	 nQsw94yiVuAdKuy1NpeGL0eZ6qxeexJg6NpthbxNKdq7y2DGuGCa2W3LqrKeQvPAnJA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796285854;
-	bh=DuyYZhj0KGsqCFHx6Hox2q0zg6P468QWLEsbVH7LOKU=;
+	d=lists.u-boot-project.org; s=default; t=1796285904;
+	bh=TYVIn73VPe/5pv9HfVQelQnF4L8oaUUPD0D2ShctpsQ=;
 	h=Date:From:Subject:To:Cc:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=hZ9nmO1GeXOzpCVj8Z+jWkyxgm/1DoGctXmTIRgM8wCbRA/7WExolpW4orzugvZaA
-	 KgZp3tDrxH86xgocn1gnYtIT+v2K/NRD4mGh6JxsM/xGEJILMpU479kcMTW7bwle9u
-	 NQJjFjvhsZQe2U0h33wx2X68vyNuqEQKW9eM+pdsI3eIDK56qCsnHVsGA7Gvo3onCD
-	 jQ7QzdfQ3+MrDuedzn/qqp4Fx3EeYo0klIwT736Jf7rGy4i02uWOrw69mrB/2huDuY
-	 3BwB2VcrISnQYiBlBimHKVNNh5hNh7Fw8fQO/FAh1PFPfhk3hepZFrZGiLc0Jp5FcC
-	 qmshMJF/8MDRA==
+	b=i5yYaVYeRTkOpyezox8/nNHh952qXJia03MnwLIDqxXjjMInc53UjItDncLE/DFXj
+	 2l6GZdJOJ8poBr6XL8WRvTyNF7g0O1Qgk0rFL2u4sJbbc8Y9F7EHfR6iollUWHrvX0
+	 08eX+A7QSK8b9+VFAcQLLBHgA22Dycl2/pFFYKVWGRLyxPMd7xZPFvj6xa8y+7WloF
+	 H69AAd1xoOJvDI6GXUPgSYxIjpn5ZhuFDRZgfaPp3J6tSqSjzeRIAtEogpgVmRmizn
+	 xe2khIfJoeM9jI5FxA3Qnn8QHKopwMwVlsuXgklhFVQE1qYafiYNrUAxWGpVBlKH8Z
+	 Qj7i3UbeOboCw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0F38540A8D;
-	Thu,  3 Dec 2026 08:17:34 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 6BDAA40D
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:17:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B90BE84B0D;
+	Thu,  3 Dec 2026 08:18:24 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EB59539B
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:18:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 5DCB861667
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:17:32 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DD33740A8E
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:18:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f40hjLHVW2DS for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 08:17:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9B07F61101
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42e"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UXTOh2Fv-IJz for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 08:18:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A7FE040A8D
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42e; helo=mail-wr1-x42e.google.com;
+ client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
  envelope-from=neil.armstrong@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=oa0kcMqG
-Received: from mail-wr1-x42e.google.com (mail-wr1-x42e.google.com
- [IPv6:2a00:1450:4864:20::42e])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9B07F61101
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:17:30 +0000 (UTC)
-Received: by mail-wr1-x42e.google.com with SMTP id
- ffacd0b85a97d-491846221ffso12207193f8f.3
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 00:17:30 -0800 (PST)
+ header.s=google header.b=hKe6Z+yN
+Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
+ [IPv6:2a00:1450:4864:20::42b])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A7FE040A8D
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 08:18:22 +0000 (UTC)
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-4c3f0acc1easo427174f8f.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 00:18:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796285848; x=1796890648;
+ d=linaro.org; s=google; t=1796285900; x=1796890700;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=DuyYZhj0KGsqCFHx6Hox2q0zg6P468QWLEsbVH7LOKU=;
- b=oa0kcMqG25DdHUEnyFHklB0LfbqY26FAFu7Ui2VVhGjodQ1+LVBQwPnF0FON2jJhpq
- ROGXrKs3RaVWN2aYej2zK4zaRlnQKfiuTrYQIrFh62aaKuNEMYL5dTqynQuBwHuEQcPb
- haAqdloGOct6XdNhfUxOL1SrAqd3agp+XQ+C78THut06fNxABjTx7LR7N5e1Qr+SMBw5
- 33uUsCLkBT3i8L010JoxP24EhI4MxGfMnrSqCHaRYdEHhRejfmvl57KPVOnDzJi8UkUF
- pfKe+znPEIQTKbz+2a7PUZEynF5zWvFobZlkZ1UiLPxrESqaNhAQoYlc7CE4taTKmTFK
- /ucA==
+ bh=TYVIn73VPe/5pv9HfVQelQnF4L8oaUUPD0D2ShctpsQ=;
+ b=hKe6Z+yNF90S/784ylZFi3FbIeFnA8E6xo7prPJz0x+glu/b+WI/Li01n7mapmkeJB
+ WlXetSsE6SpaA233mzTRUB3zqdaNKZW2xHsPcBG5akooF2rwcF0xSmm6fyy15a90chmO
+ XbJHs53efbKzCMebxN+K27zwm/FVDomW3t4ZEbt2HdaBo+YZ/WS3x9ZFyCMrHYUki7Cb
+ POgdtuWDRlECDxg9rMqbWIq0U8eSNZxKEczFePDzC79cKYswFaRh6Tr5NYlxm4IxGYh0
+ lO0t0yEJknF11EMB13e2YUvI13W20pB4xZFa1TzERd3RIzv42hMbv3+sMvpNtuLhAX+h
+ A/2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796285848; x=1796890648;
+ d=1e100.net; s=20260707; t=1796285900; x=1796890700;
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=DuyYZhj0KGsqCFHx6Hox2q0zg6P468QWLEsbVH7LOKU=;
- b=vN8WAp/Lx1ichWvqm6yHOtYsQQBi4jgC/Ki+o5VdBN+0cvo+cbVklwOxeITEy1TNHh
- TOzQQ/wAdOFhBL4QBCkw2YOcEl8viLcYx54kmI28isi/hfY1xokwZPIE6dPkRZ4aSu6i
- F8nqd0wXnnw0kWa3LksVHvbX76CrA+cryw1TPiMCWlTGfRX1e79Mm6IWxIoV0KEvuGdT
- pV+Y8ke767KOoubGDkf3i28s285ZQ9LNb2UGnqnz1lAQ76/2YmzkXlWb2QQXMXNvclAM
- 11VTUfDjXdfWKrTpOP6k8nffDE4H0ltvur1gVm5Mf8uochMzpDlibNnvFDEpSs+h2geA
- k0wg==
+ bh=TYVIn73VPe/5pv9HfVQelQnF4L8oaUUPD0D2ShctpsQ=;
+ b=RomBxFvVbSLShawwI8AUWtT74iSVhpYS8bxmGtqs7JEi/ifXY8u5cW0afoVI3bbs/p
+ 4fb1OR3Yxp7yaM2BCXWeOcT+PpqTuo0Kvu6eSUH5n2rokIyyi9cy0u/xrNPtm8ULmJ0q
+ B8Fn2mI0KccHh6NP2RsWekqRV7PyAz020y181JiY/YSj8+aqUiiweJNJzY7+zcIPHHWE
+ IO36N7srEWN4/g4J1457qNLH77fRk+3BbM3DR3lKy2RwphRBC5rwH5RuahzUxMFda2fF
+ hBEnQIkcrCelmrFcharjrigmpXcIVJ6gm4+QhzyRMLdEMXzBP6EHff41/1HfE0tULV0S
+ AbTw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG0NRNKhTQ17enakfRTxmG6LNEC+jkIIhBO/aR5cS19reZmoe7Lf7V05BW+D8tP84C63kx9gVo=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/jAbMR34vic/XuC1GRDBLzgkptw/ldYJWBljhEGr7MuJvO7N+7
- oJ1VTwDeRAkrXcAV9VfsO2Cd8ChqZoLo6G+C4kGz1F0wG1jaQJl83RBMN8J2ZitJA0M=
-X-Gm-Gg: AZFdTZdCqjjvHDZAAfDGyrUglE/mE4m1dVDJ/ROrSudIEFhhs+/89K9KdpXKQqGjr7w
- ZkuuPblfhhW0e0Ils7buGvTlZdOJ72CaCoBnEAUZ1PilP4bmw3WcVnc61oqf4B4pN20xfSGegkk
- FQowrurjcJeBaoEfcGCjkw3PFJyOQN0hdBwvZ/GiSLRaOCnG6/VHKaNf+VORqRjIdfeiGt5OdTh
- YUKUVH8QRr3kK+o+dTVGB6OAXAVCaECM9RLP+TU0qZsIcg8HBE9+D+4RHXwPkV+5XrUinZpYLS0
- z5GIV+Fv9OWkdreRuwUkQ6kCJOc0hTM+ICKwouHG5Rn3iwlKoFjbz4dqwm67LHn/sDuU/uzvRH5
- KsXmerDVToVXRzrRAJ0cAjrVZySxEAEdhn83Z9s4T1mTPctO4fy9di2Gs8fW83rUTaPlNIpubkY
- 3jp2txWU8iDHwhIM42JfKyUJi+MNgyItLTH3C9IzgRsQgG3Zz5fiKe/CUmtTfFefIZ3hG71Z7k4
- oaUubss3mSOQdcgb3gXjjCXvzB+7pLrlnkP39WVEWfJyBd46V3MTt4uYBqE6Vc+/4ZlfVauknQ7
- lKZyAfKpT07ItQiVg2HY637q3uDZpaIj8Vfy1vBsVysJVgFNY8A+NZ2oqwv1JUFqFRJNfef6d4i
- d3oJhZY8K
-X-Received: by 2002:a05:6000:310c:b0:487:27f9:844 with SMTP id
- ffacd0b85a97d-4abb627ed47mr100227363f8f.57.1796285848274; 
- Thu, 03 Dec 2026 00:17:28 -0800 (PST)
+ AL+hErEkcVF6uy2dUBI36Y+z80eFGV4Pd1Sc4lulN02FFgRdqMFq4/Y/cL8ESCn5XPMHfwuJSOObWK8=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/iVQ0rH6I6eGVEct1qaaCvTWpjxZOLWlpw6O0TXf2mYVNJYQp8
+ D0MKjjKZZQnrvGw7nAtK65QhbeKs4L/R26XPy3sWFDwAv4X7Dg5k/xnBSc2OhhwWwNs=
+X-Gm-Gg: AZFdTZeX999qDteqb5TMvU/QfK+HkUFbWsiINyrBtZFdQ4z+nf0pQYuqmSGLgPnjFPE
+ Oz95ZNQhyy7Tso/9kq3f/ZcreBtKLcc2REI/wfbboff6ztVyJwkw5t1ViEbHuLe3OGuH/psDAm/
+ xsY9GNyOcpeqs98yWTuiLqIKb2OcnlJk1G3EPJ9gwqikNE0i54nQtHAnv8rInR2FmcmH9BuIKoo
+ jogTlir6gHRqRlRkQp/KssSkvAnH3OtxxOym56YPbYR0M8t7mjcwNdJ8cPYgklBxLSFQuaCYKDH
+ 5NQxB1NR9S0TPU4qg755fVJ9G2/n5mxV8wb5WznFG7x45ydGxB3IZCrM5f2UNxTliK0smmv/9h+
+ ys96XNgX2GZaciVazTfvyBkOdSsKytKfAJ910X7tgzOVLg/Y7iPDGAGpI/SSYEbf035tTWcCBq8
+ QXLxqROAIU6UbckrvX6+rlwFV83b0MUiOXLl4NviHkwKCy23RCeouaPrA5zMqgWJkyfWhZ6+IDP
+ k5L48Ir/eI+I63oidoSgjTvAXKztiw4jYDW+/ngZBBj7YQmAyFMqZsnSZKjcMQkoUa8bNxynXXv
+ 0RZEBaqbmhUtmVgXcPDyv9zVp1Pmqd+rObIG1SBgHtzzEIRawgXRjwrQTEkpx8NrE1rQJqMRDiL
+ hkM5FL4XUEkTOx3NKPpHqDWUODUbI
+X-Received: by 2002:a05:6000:2012:b0:4ab:1d39:92c3 with SMTP id
+ ffacd0b85a97d-4cf4a80e998mr2821591f8f.20.1796285900320; 
+ Thu, 03 Dec 2026 00:18:20 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b?
  ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ab6a67fe75sm95041078f8f.24.2026.12.03.00.17.27
+ ffacd0b85a97d-4ab6a67f1b2sm76555252f8f.25.2026.12.03.00.18.19
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 00:17:27 -0800 (PST)
-Message-ID: <02965ed2-1c90-4f99-a1f2-1159f15f6f65@linaro.org>
-Date: Thu, 3 Dec 2026 09:17:26 +0100
+ Thu, 03 Dec 2026 00:18:19 -0800 (PST)
+Message-ID: <31950c89-9ed3-414d-9a14-6edae00d015b@linaro.org>
+Date: Thu, 3 Dec 2026 09:18:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 3/5] ufs: add UFSHCI 4.0 Multi-Circular Queue (MCQ)
- driver
+Subject: Re: [PATCH v3 4/5] ufs: core: wire MCQ into probe, operational setup, 
+ and command path
 To: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>,
  u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
  u-boot-qcom@groups.io
@@ -159,7 +159,7 @@ Cc: Bhupesh Sharma <bhupesh.linux@gmail.com>,
  Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
  Federico Amedeo Izzo <federico@izzo.pro>, Johan Jonker <jbx6244@gmail.com>
 References: <20261202-ufs-mcq-v3-0-b24e163aa980@oss.qualcomm.com>
- <20261202-ufs-mcq-v3-3-b24e163aa980@oss.qualcomm.com>
+ <20261202-ufs-mcq-v3-4-b24e163aa980@oss.qualcomm.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -186,7 +186,7 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261202-ufs-mcq-v3-3-b24e163aa980@oss.qualcomm.com>
+In-Reply-To: <20261202-ufs-mcq-v3-4-b24e163aa980@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -201,411 +201,178 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/2/26 14:27, Bhaskar Valaboju wrote:
-> Add ufshcd-mcq.c/.h implementing the generic MCQ submit/poll/complete
-> path: ring allocation (ufshcd_mcq_alloc), programming the queue-0
-> SQ/CQ config and enabling it (ufshcd_mcq_make_operational), submitting
-> a command and polling the hardware tail/head pointers for completion
-> (ufshcd_mcq_send_command), and reading back the OCS of the completed
-> entry (ufshcd_mcq_get_tr_ocs).
+> Select MCQ at probe time the way Linux does: use it when the
+> controller advertises MASK_MCQ_SUPPORT and the vendor
+> mcq_config_resource hook can locate the MCQ register banks, with no
+> U-Boot-specific devicetree property. The hook is called before memory
+> allocation, so a controller whose MCQ register banks cannot be
+> located (for example because its devicetree node has no "mcq" reg
+> region) keeps using SDB instead of failing link startup.
 > 
-> Like the SDB path, the completion poll watches the interrupt status
-> for UFSHCD_ERROR_MASK and fails the command at once on a fatal error.
-> After a timeout or such an error the command's CQ slot is left
-> unconsumed, so a late completion would be matched to the next
-> command. Instead of risking that, stop SQ fetching and fail every
-> later command with -EIO. The OCS is reset to
-> OCS_INVALID_COMMAND_STATUS before each submission, so a command that
-> did not complete never reports the previous command's status.
-> 
-> Add the SQATTR/CQATTR/MCQCAP register fields this driver programs, and
-> export ufshcd_cache_flush()/ufshcd_cache_invalidate() so this driver
-> can reuse the existing cache-maintenance logic for its own SQ/CQ rings
-> instead of duplicating it.
-> 
-> The driver is built only with the new CONFIG_UFS_MCQ option; without
-> it, ufshcd-mcq.h provides stubs and the core keeps using SDB.
+> When hba->mcq_enabled, route the transfer-request list base
+> programming, run-stop enable, memory allocation, command submission,
+> and OCS readback through the new ufshcd_mcq_*() calls instead of the
+> legacy SDB doorbell path; task management (UTMRL) is unaffected
+> either way, since MCQ only replaces the transfer-request path.
 > 
 > Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
 > ---
->   drivers/ufs/Kconfig      |  10 +++
->   drivers/ufs/Makefile     |   1 +
->   drivers/ufs/ufs-uclass.c |   4 +-
->   drivers/ufs/ufs.h        |   2 +
->   drivers/ufs/ufshcd-mcq.c | 210 +++++++++++++++++++++++++++++++++++++++++++++++
->   drivers/ufs/ufshcd-mcq.h |  52 ++++++++++++
->   drivers/ufs/ufshci.h     |   7 ++
->   7 files changed, 284 insertions(+), 2 deletions(-)
+>   drivers/ufs/ufs-uclass.c | 75 +++++++++++++++++++++++++++++++++++++++++++-----
+>   1 file changed, 68 insertions(+), 7 deletions(-)
 > 
-> diff --git a/drivers/ufs/Kconfig b/drivers/ufs/Kconfig
-> index f174ca0841d..c7aa1b9984c 100644
-> --- a/drivers/ufs/Kconfig
-> +++ b/drivers/ufs/Kconfig
-> @@ -8,6 +8,16 @@ config UFS
->   	  This selects support for Universal Flash Subsystem (UFS).
->   	  Say Y here if you want UFS Support.
->   
-> +config UFS_MCQ
-> +	bool "UFSHCI 4.0 Multi-Circular Queue (MCQ) support"
-> +	depends on UFS
-> +	help
-> +	  This enables the UFSHCI 4.0 Multi-Circular Queue (MCQ) transfer
-> +	  request path, as Linux does by default. It is only used on a
-> +	  controller that advertises MCQ support and whose vendor glue
-> +	  can locate the MCQ register banks; all other controllers keep
-> +	  using the legacy Single Doorbell (SDB) path.
-> +
->   config UFS_AMD_VERSAL2
->   	bool "AMD Versal Gen 2 UFS controller platform driver"
->   	depends on UFS && ARCH_VERSAL2
-> diff --git a/drivers/ufs/Makefile b/drivers/ufs/Makefile
-> index d60440ca119..d78798a1c2f 100644
-> --- a/drivers/ufs/Makefile
-> +++ b/drivers/ufs/Makefile
-> @@ -4,6 +4,7 @@
->   #
->   
->   obj-$(CONFIG_UFS) += ufs-uclass.o
-> +obj-$(CONFIG_UFS_MCQ) += ufshcd-mcq.o
->   obj-$(CONFIG_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
->   obj-$(CONFIG_UFS_CADENCE) += cdns-platform.o
->   obj-$(CONFIG_UFS_MEDIATEK) += ufs-mediatek.o
 > diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-> index 1fb1b4bfae2..b922012b740 100644
+> index b922012b740..872a70d1e80 100644
 > --- a/drivers/ufs/ufs-uclass.c
 > +++ b/drivers/ufs/ufs-uclass.c
-> @@ -757,7 +757,7 @@ static inline u8 ufshcd_get_upmcrs(struct ufs_hba *hba)
->    *
->    * Flush cache in aligned address..address+size range.
+> @@ -29,6 +29,7 @@
+>   #include <linux/dma-mapping.h>
+>   
+>   #include "ufs.h"
+> +#include "ufshcd-mcq.h"
+>   
+>   #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
+>   				 UTP_TASK_REQ_COMPL |\
+> @@ -416,13 +417,21 @@ static inline int ufshcd_get_lists_status(u32 reg)
+>    * ufshcd_enable_run_stop_reg - Enable run-stop registers,
+>    *			When run-stop registers are set to 1, it indicates the
+>    *			host controller that it can process the requests
+> + *
+> + *			Task management is independent of SDB vs. MCQ
+> + *			selection (MCQ only replaces the transfer-request
+> + *			path), so its run-stop bit is always set. The
+> + *			transfer-request run-stop bit only applies to the
+> + *			legacy SDB path - in MCQ mode the queue itself was
+> + *			already enabled by ufshcd_mcq_make_operational().
 >    */
-> -static void ufshcd_cache_flush(void *addr, unsigned long size)
-> +void ufshcd_cache_flush(void *addr, unsigned long size)
+>   static void ufshcd_enable_run_stop_reg(struct ufs_hba *hba)
 >   {
->   	uintptr_t start_addr = (uintptr_t)addr & ~(ARCH_DMA_MINALIGN - 1);
->   	uintptr_t end_addr = ALIGN((uintptr_t)addr + size, ARCH_DMA_MINALIGN);
-> @@ -770,7 +770,7 @@ static void ufshcd_cache_flush(void *addr, unsigned long size)
->    *
->    * Invalidate cache in aligned address..address+size range.
->    */
-> -static void ufshcd_cache_invalidate(void *addr, unsigned long size)
-> +void ufshcd_cache_invalidate(void *addr, unsigned long size)
->   {
->   	uintptr_t start_addr = (uintptr_t)addr & ~(ARCH_DMA_MINALIGN - 1);
->   	uintptr_t end_addr = ALIGN((uintptr_t)addr + size, ARCH_DMA_MINALIGN);
-> diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-> index 8f95b88ccdf..0be25506511 100644
-> --- a/drivers/ufs/ufs.h
-> +++ b/drivers/ufs/ufs.h
-> @@ -848,6 +848,8 @@ static inline void ufshcd_rmwl(struct ufs_hba *hba, u32 mask, u32 val, u32 reg)
+>   	ufshcd_writel(hba, UTP_TASK_REQ_LIST_RUN_STOP_BIT,
+>   		      REG_UTP_TASK_REQ_LIST_RUN_STOP);
+> -	ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
+> -		      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
+> +	if (!hba->mcq_enabled)
+> +		ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
+> +			      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
 >   }
 >   
->   int ufshcd_probe(struct udevice *dev, struct ufs_hba_ops *hba_ops);
-> +void ufshcd_cache_flush(void *addr, unsigned long size);
-> +void ufshcd_cache_invalidate(void *addr, unsigned long size);
+>   /**
+> @@ -466,16 +475,30 @@ static int ufshcd_make_hba_operational(struct ufs_hba *hba)
+>   	/* Disable interrupt aggregation */
+>   	ufshcd_disable_intr_aggr(hba);
 >   
->   int ufshcd_read_desc_param(struct ufs_hba *hba, enum desc_idn desc_id,
->   			   int desc_index, u8 param_offset, u8 *param_read_buf,
-> diff --git a/drivers/ufs/ufshcd-mcq.c b/drivers/ufs/ufshcd-mcq.c
-> new file mode 100644
-> index 00000000000..8af830769ab
-> --- /dev/null
-> +++ b/drivers/ufs/ufshcd-mcq.c
-> @@ -0,0 +1,210 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * ufshcd-mcq.c - UFSHCI 4.0 Multi-Circular Queue (MCQ) support
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + *
-> + * Allocates a single SQ/CQ pair (queue index 0) and drives it with a
-> + * strict submit-then-poll sequence: at most one command is ever
-> + * outstanding, so there is no need to track multiple in-flight
-> + * requests or use interrupts - the hardware tail/head pointers are
-> + * polled directly, the same way the legacy SDB path does.
-> + */
+> -	/* Configure UTRL and UTMRL base address registers */
+> -	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
+> -	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
+> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
+> +	/*
+> +	 * Configure UTMRL base address register. Task management is
+> +	 * independent of SDB vs. MCQ selection, so this is always needed.
+> +	 */
+>   	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+>   		      REG_UTP_TASK_REQ_LIST_BASE_L);
+>   	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
+>   		      REG_UTP_TASK_REQ_LIST_BASE_H);
+
+We were not writing the TASK_REQ_LIST before for non-MCQ, is it really needed ?
+
+>   
+> +	if (hba->mcq_enabled) {
+> +		err = ufshcd_mcq_make_operational(hba);
+> +		if (err)
+> +			goto out;
+> +	} else {
+> +		dma_addr_t utrdl_dma_addr =
+> +			dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl));
 > +
-> +#include <dm.h>
-> +#include <log.h>
-> +#include <malloc.h>
-> +#include <memalign.h>
-> +#include <phys2bus.h>
-> +#include <time.h>
-> +#include <dm/device_compat.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bitops.h>
-> +#include <linux/iopoll.h>
-> +
-> +#include "ufs.h"
-> +#include "ufshcd-mcq.h"
-> +
-> +/*
-> + * Submission/completion poll timeout, ms. Unlike the SDB path, this
-> + * applies in every power mode, including SLOWAUTO during early init:
-> + * a command that never completes must not hang the boot.
-> + */
-> +#define MCQ_POLL_TIMEOUT_MS	1500
-> +
-> +/* SQ stop poll timeout, us */
-> +#define MCQ_SQ_STOP_TIMEOUT_US	100000
-> +
-> +bool ufshcd_mcq_capable(struct ufs_hba *hba)
-> +{
-> +	return (hba->capabilities & MASK_MCQ_SUPPORT) &&
-> +	       hba->ops && hba->ops->mcq_config_resource;
-> +}
-> +
-> +int ufshcd_mcq_alloc(struct ufs_hba *hba)
-> +{
-> +	hba->mcq_depth = UFSHCD_MCQ_DEPTH;
-> +
-> +	hba->mcq_sqe_base = memalign(1024,
-> +				     ALIGN(sizeof(struct utp_transfer_req_desc) * hba->mcq_depth,
-> +					   ARCH_DMA_MINALIGN));
-> +	if (!hba->mcq_sqe_base) {
-> +		dev_err(hba->dev, "MCQ SQ ring allocation failed\n");
-> +		return -ENOMEM;
+> +		/* Configure UTRL base address register */
+> +		ufshcd_writel(hba, lower_32_bits(utrdl_dma_addr),
+> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
+> +		ufshcd_writel(hba, upper_32_bits(utrdl_dma_addr),
+> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
 > +	}
 > +
-> +	hba->mcq_cqe_base = memalign(1024,
-> +				     ALIGN(sizeof(struct cq_entry) * hba->mcq_depth,
-> +					   ARCH_DMA_MINALIGN));
-> +	if (!hba->mcq_cqe_base) {
-> +		dev_err(hba->dev, "MCQ CQ ring allocation failed\n");
-> +		free(hba->mcq_sqe_base);
-> +		hba->mcq_sqe_base = NULL;
-> +		return -ENOMEM;
+>   	/*
+>   	 * Make sure base address and interrupt setup are updated before
+>   	 * enabling the run/stop registers below.
+> @@ -709,6 +732,9 @@ static int ufshcd_memory_alloc(struct ufs_hba *hba)
+>   		return -ENOMEM;
+>   	}
+>   
+> +	if (hba->mcq_enabled)
+> +		return ufshcd_mcq_alloc(hba);
+> +
+>   	return 0;
+>   }
+>   
+> @@ -915,6 +941,9 @@ static int ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
+>   	u32 intr_status;
+>   	u32 enabled_intr_status;
+>   
+> +	if (hba->mcq_enabled)
+> +		return ufshcd_mcq_send_command(hba);
+> +
+>   	ufshcd_writel(hba, 1 << task_tag, REG_UTP_TRANSFER_REQ_DOOR_BELL);
+>   
+>   	/* Make sure doorbell reg is updated before reading interrupt status */
+> @@ -964,6 +993,9 @@ static inline int ufshcd_get_tr_ocs(struct ufs_hba *hba)
+>   {
+>   	struct utp_transfer_req_desc *req_desc = hba->utrdl;
+>   
+> +	if (hba->mcq_enabled)
+> +		return ufshcd_mcq_get_tr_ocs(hba);
+> +
+>   	ufshcd_cache_invalidate(req_desc, sizeof(*req_desc));
+>   
+>   	return le32_to_cpu(req_desc->header.dword_2) & MASK_OCS;
+> @@ -2201,6 +2233,33 @@ static int ufs_start(struct ufs_hba *hba)
+>   	return 0;
+>   }
+>   
+> +/**
+> + * ufshcd_mcq_init - Select MCQ or SDB for transfer requests
+> + *
+> + * As in Linux, MCQ is used whenever the controller advertises it and
+> + * the vendor hook can locate the MCQ register banks (for example from
+> + * the devicetree "mcq" reg region); otherwise fall back to SDB.
+> + */
+> +static void ufshcd_mcq_init(struct ufs_hba *hba)
+> +{
+> +	int err;
+> +
+> +	if (!ufshcd_mcq_capable(hba)) {
+> +		dev_dbg(hba->dev, "MCQ not supported, using SDB\n");
+> +		return;
 > +	}
 > +
-> +	memset(hba->mcq_sqe_base, 0,
-> +	       sizeof(struct utp_transfer_req_desc) * hba->mcq_depth);
-> +	memset(hba->mcq_cqe_base, 0,
-> +	       sizeof(struct cq_entry) * hba->mcq_depth);
-> +	ufshcd_cache_flush(hba->mcq_sqe_base,
-> +			   sizeof(struct utp_transfer_req_desc) * hba->mcq_depth);
-> +	ufshcd_cache_flush(hba->mcq_cqe_base,
-> +			   sizeof(struct cq_entry) * hba->mcq_depth);
+> +	err = ufshcd_vops_mcq_config_resource(hba);
+> +	if (err) {
+> +		dev_dbg(hba->dev, "MCQ resources unavailable: %d, using SDB\n",
+> +			err);
+> +		return;
+> +	}
 > +
-> +	return 0;
+> +	hba->mcq_enabled = true;
+> +	dev_dbg(hba->dev, "using MCQ\n");
 > +}
 > +
-> +int ufshcd_mcq_make_operational(struct ufs_hba *hba)
-> +{
-> +	dma_addr_t sqe_dma_addr, cqe_dma_addr;
-> +	u32 qsize;
-> +
-> +	sqe_dma_addr = dev_phys_to_bus(hba->dev,
-> +				       (phys_addr_t)(uintptr_t)hba->mcq_sqe_base);
-> +	cqe_dma_addr = dev_phys_to_bus(hba->dev,
-> +				       (phys_addr_t)(uintptr_t)hba->mcq_cqe_base);
-> +
-> +	qsize = hba->mcq_depth * MCQ_ENTRY_SIZE_IN_DWORD - 1;
-> +
-> +	/* Submission Queue base address + doorbell/interrupt-status offsets */
-> +	writel(lower_32_bits(sqe_dma_addr), hba->mcq_cfg_base + REG_SQLBA);
-> +	writel(upper_32_bits(sqe_dma_addr), hba->mcq_cfg_base + REG_SQUBA);
-> +	writel((u32)((u8 *)hba->mcq_sqd_base - (u8 *)hba->mmio_base),
-> +	       hba->mcq_cfg_base + REG_SQDAO);
-> +	writel((u32)((u8 *)hba->mcq_sqis_base - (u8 *)hba->mmio_base),
-> +	       hba->mcq_cfg_base + REG_SQISAO);
-> +
-> +	/* Completion Queue base address + doorbell/interrupt-status offsets */
-> +	writel(lower_32_bits(cqe_dma_addr), hba->mcq_cfg_base + REG_CQLBA);
-> +	writel(upper_32_bits(cqe_dma_addr), hba->mcq_cfg_base + REG_CQUBA);
-> +	writel((u32)((u8 *)hba->mcq_cqd_base - (u8 *)hba->mmio_base),
-> +	       hba->mcq_cfg_base + REG_CQDAO);
-> +	writel((u32)((u8 *)hba->mcq_cqis_base - (u8 *)hba->mmio_base),
-> +	       hba->mcq_cfg_base + REG_CQISAO);
-> +
-> +	hba->mcq_sq_tail_slot = 0;
-> +	hba->mcq_cq_head_slot = 0;
-> +	hba->mcq_failed = false;
-> +
-> +	/* Enable Completion Queue, then Submission Queue (queue id 0) */
-> +	writel(MCQ_QUEUE_ENABLE | qsize, hba->mcq_cfg_base + REG_CQATTR);
-> +	writel(MCQ_QUEUE_ENABLE | qsize, hba->mcq_cfg_base + REG_SQATTR);
-> +
-> +	/* Throttle max active commands to the depth we actually allocated */
-> +	ufshcd_rmwl(hba, MCQ_CFG_MAC_MASK,
-> +		    FIELD_PREP(MCQ_CFG_MAC_MASK, hba->mcq_depth - 1),
-> +		    REG_UFS_MCQ_CFG);
-> +
-> +	/* Switch the controller's data-command path over to MCQ */
-> +	ufshcd_rmwl(hba, MCQ_MODE_SELECT, MCQ_MODE_SELECT, REG_UFS_MEM_CFG);
-> +
-> +	dev_dbg(hba->dev, "MCQ operational, depth=%u\n", hba->mcq_depth);
-> +
-> +	return 0;
-> +}
-> +
-> +/*
-> + * A command did not complete: its SQ entry has been consumed but its CQ
-> + * slot has not, so a late completion would be taken for the next
-> + * command's. Stop SQ fetching and refuse all further commands rather
-> + * than risk matching a command to the wrong completion.
-> + */
-> +static void ufshcd_mcq_fail(struct ufs_hba *hba)
-> +{
-> +	u32 val;
-> +
-> +	writel(SQ_STOP, hba->mcq_sqd_base + REG_SQRTC);
-> +	if (readl_poll_timeout(hba->mcq_sqd_base + REG_SQRTS, val,
-> +			       val & SQ_STS, MCQ_SQ_STOP_TIMEOUT_US))
-> +		dev_err(hba->dev, "MCQ: SQ stop timed out\n");
-> +
-> +	hba->mcq_failed = true;
-> +	dev_err(hba->dev, "MCQ: queue disabled, further commands will fail\n");
-> +}
-> +
-> +int ufshcd_mcq_send_command(struct ufs_hba *hba)
-> +{
-> +	struct utp_transfer_req_desc *sqe;
-> +	unsigned long start;
-> +	u32 cq_tail_slot;
-> +	u32 intr_status;
-> +
-> +	if (hba->mcq_failed)
-> +		return -EIO;
-> +
-> +	/* Never report a previous command's status for this one */
-> +	hba->mcq_last_ocs = OCS_INVALID_COMMAND_STATUS;
-> +
-> +	sqe = &hba->mcq_sqe_base[hba->mcq_sq_tail_slot];
-> +	memcpy(sqe, hba->utrdl, sizeof(*sqe));
-> +	ufshcd_cache_flush(sqe, sizeof(*sqe));
-> +
-> +	hba->mcq_sq_tail_slot++;
-> +	if (hba->mcq_sq_tail_slot == hba->mcq_depth)
-> +		hba->mcq_sq_tail_slot = 0;
-> +
-> +	/* Make sure the SQE write lands before the controller is told to fetch it */
-> +	wmb();
-> +	writel(hba->mcq_sq_tail_slot * sizeof(struct utp_transfer_req_desc),
-> +	       hba->mcq_sqd_base + REG_SQTP);
-> +
-> +	start = get_timer(0);
-> +	do {
-> +		intr_status = ufshcd_readl(hba, REG_INTERRUPT_STATUS);
-> +		ufshcd_writel(hba, intr_status, REG_INTERRUPT_STATUS);
-> +
-> +		if (intr_status & hba->intr_mask & UFSHCD_ERROR_MASK) {
-> +			dev_err(hba->dev, "MCQ: error in status:%08x\n",
-> +				intr_status);
-> +			ufshcd_mcq_fail(hba);
-> +			return -EIO;
-> +		}
-> +
-> +		if (get_timer(start) > MCQ_POLL_TIMEOUT_MS) {
-> +			dev_err(hba->dev, "MCQ: timed out waiting for completion\n");
-> +			ufshcd_mcq_fail(hba);
-> +			return -ETIMEDOUT;
-> +		}
-> +
-> +		cq_tail_slot = readl(hba->mcq_cqd_base + REG_CQTP) /
-> +				sizeof(struct cq_entry);
-> +	} while (cq_tail_slot == hba->mcq_cq_head_slot);
-> +
-> +	ufshcd_cache_invalidate(&hba->mcq_cqe_base[hba->mcq_cq_head_slot],
-> +				sizeof(struct cq_entry));
-> +	hba->mcq_last_ocs = hba->mcq_cqe_base[hba->mcq_cq_head_slot].overall_status;
-> +
-> +	hba->mcq_cq_head_slot++;
-> +	if (hba->mcq_cq_head_slot == hba->mcq_depth)
-> +		hba->mcq_cq_head_slot = 0;
-> +	writel(hba->mcq_cq_head_slot * sizeof(struct cq_entry),
-> +	       hba->mcq_cqd_base + REG_CQHP);
-> +
-> +	return 0;
-> +}
-> +
-> +int ufshcd_mcq_get_tr_ocs(struct ufs_hba *hba)
-> +{
-> +	return hba->mcq_last_ocs & MASK_OCS;
-> +}
-> diff --git a/drivers/ufs/ufshcd-mcq.h b/drivers/ufs/ufshcd-mcq.h
-> new file mode 100644
-> index 00000000000..1525a21d6c9
-> --- /dev/null
-> +++ b/drivers/ufs/ufshcd-mcq.h
-> @@ -0,0 +1,52 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * ufshcd-mcq.h - UFSHCI 4.0 Multi-Circular Queue (MCQ) support
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#ifndef __UFSHCD_MCQ_H
-> +#define __UFSHCD_MCQ_H
-> +
-> +#include <linux/errno.h>
-> +#include <linux/types.h>
-> +
-> +struct ufs_hba;
-> +
-> +/* Minimum ring depth needed to let the SQ/CQ pointers advance */
-> +#define UFSHCD_MCQ_DEPTH	2
-> +
-> +#if IS_ENABLED(CONFIG_UFS_MCQ)
-> +bool ufshcd_mcq_capable(struct ufs_hba *hba);
-> +int ufshcd_mcq_alloc(struct ufs_hba *hba);
-> +int ufshcd_mcq_make_operational(struct ufs_hba *hba);
-> +int ufshcd_mcq_send_command(struct ufs_hba *hba);
-> +int ufshcd_mcq_get_tr_ocs(struct ufs_hba *hba);
-> +#else
-> +static inline bool ufshcd_mcq_capable(struct ufs_hba *hba)
-> +{
-> +	return false;
-> +}
-> +
-> +static inline int ufshcd_mcq_alloc(struct ufs_hba *hba)
-> +{
-> +	return -ENOSYS;
-> +}
-> +
-> +static inline int ufshcd_mcq_make_operational(struct ufs_hba *hba)
-> +{
-> +	return -ENOSYS;
-> +}
-> +
-> +static inline int ufshcd_mcq_send_command(struct ufs_hba *hba)
-> +{
-> +	return -ENOSYS;
-> +}
-> +
-> +static inline int ufshcd_mcq_get_tr_ocs(struct ufs_hba *hba)
-> +{
-> +	return -ENOSYS;
-> +}
-> +#endif
-> +
-> +#endif /* __UFSHCD_MCQ_H */
-> diff --git a/drivers/ufs/ufshci.h b/drivers/ufs/ufshci.h
-> index e06911f292f..6453464b043 100644
-> --- a/drivers/ufs/ufshci.h
-> +++ b/drivers/ufs/ufshci.h
-> @@ -119,6 +119,13 @@ enum {
->   };
+>   int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
+>   {
+>   	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
+> @@ -2243,6 +2302,8 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
+>   	if (hba->quirks & UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS)
+>   		hba->capabilities &= ~MASK_64_ADDRESSING_SUPPORT;
 >   
->   #define SQ_ICU_ERR_CODE_MASK		GENMASK(7, 4)
+> +	ufshcd_mcq_init(hba);
 > +
-> +/* SQATTR/CQATTR bit fields */
-> +#define MCQ_QUEUE_ENABLE	BIT(31)
-> +#define MCQ_ENTRY_SIZE_IN_DWORD	8
-> +
-> +/* REG_UFS_MCQ_CFG - MCQ global config 380h */
-> +#define MCQ_CFG_MAC_MASK	GENMASK(16, 8)
->   #define UFS_MASK(mask, offset)		((mask) << (offset))
->   
->   /* UFS Version 08h */
+>   	/* Get UFS version supported by the controller */
+>   	hba->version = ufshcd_get_ufs_version(hba);
+>   	if (hba->version != UFSHCI_VERSION_10 &&
 > 
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-
-Thanks,
-Neil
