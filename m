@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F16C8606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C27E4606A32C
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 23:27:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uf39b44x;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=leA7RvaG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WIUIbkkm;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iR6u/4Dt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 34602865BD;
-	Thu,  3 Dec 2026 23:27:02 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ACE538667B;
+	Thu,  3 Dec 2026 23:27:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7pTzksj0sBBv; Thu,  3 Dec 2026 23:27:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 232498655D
+ id P92EG5KYGMTz; Thu,  3 Dec 2026 23:27:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A63E486658
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796340418;
-	b=YbDrzg0qD0e8Pqdkb1XB7YmhfMvYQMH00dIYSlVF+h5Zno0LZ9S+QBW5+tQI8+WZObzm
-	 x8bCv/TTDMKWjX78drVmmbIttYbKfxAxZ0AXHLppek1pP9jmxU7b5K7ZZJkWfRjd4LsG8
-	 z8upFqQw5R9lTjgPPNheY61ECdJjGJSxbP6BaxEli009XfIuNUgIEHac0+R1UQs4JET+4
-	 skrPTqT3EzOJnAX+ugFW6DlW1LRu5RSPG/rEZJRjazztxeaHs1okPKHHEYZSjLYnBpNql
-	 JJwi9fsaF1Ha4udeHRU+rTaNMAdfkV/vqwdc7mYsaWMPInPcB+4IG1wHsMDesuTKtQQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796340424;
+	b=hidfAcgCyACo9vPaLLvcK36VdB/Ut7bUfbZTBT5IHsFU2sumfXzxclxDAbtK4wLSd05X
+	 ksrUVrgEj5Xd1hKVvijg/MGVFvFo4HlBq1XAPC6tCvMwdkqjlC70oo+dBx1Iz8cTfyNeb
+	 bcVkDvICiwIFrDrnEFpsuhSk+T93uwT6t/y1jMrq38Cv2gMnV/YFuFaLAvcYdVOmPE615
+	 p7gHpoVcdxQYu3YEOmDMZy6zdJcfT5Vag/U9z1yf0o50mvhDfG7hzgvsFpgqcm7hDxC1k
+	 N6uCkvzre0o0gTIlorWkHotn2QWgE6Puf/4p8d9PY+RFDkWA6I0GQMKfnhMA6BRNJow==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796340418;
+	c=relaxed/relaxed; t=1796340424;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=af7e7WABXER6qMmSLNlrV7iHTK7Gq+xN5blOk32TRHs=;
-	b=g6TUqzVOQog8jqouFu9AzC0L+sPlQ3EnqgeZsPZIAR8dRGCvrMoFBAUuzx3e7ISevO7g
-	 OL3NHgnCdYHCOyOsG0x1Y/fuh40S6JCU+PQ4o7D2lKH0Gt/CEbdl31zUjlsZNBX6xOgZX
-	 NPOXe365xL1Rml0TIB3/gidOLxXW5nODYcj7dna1UKO+eKga2wOgcXs8zlXVsDeKeUtoK
-	 o+gq6h93h3gulh+noJ0/+qY97mZt5t4kwQalFVe2DsypeGieTYWkkV3Ddp3Hz1fzfjmWZ
-	 2sjVFT9EkvMuW+/Mjx/zk2PtH/x/Lmr0kK+4TW5gZwdo7IZiULH6FhLy7if9BWjHYhA==
+	bh=bXoRNy5nhYR7YOfLfdeTUeKT6k+qxZVw9q5Y0iVWAvk=;
+	b=pR4cU94V+u8ily01/oZCrZpYAKsHw1+K9FxHHsyJywAuIPSXT1KiTQZoaxStoRQI6QbY
+	 2XXWhaSDDwFGgfiNZVCevYCZxuvJCwzdWlalIHceC9E9hg9EB8C2xupo6xuOVXX+g8Yoy
+	 PMnfTElMeW6wIDTAqJjru12NHvlmg1BpGvjITrmNYPP0H3PZcv6NaiGJysNhHNGYn4F6n
+	 FTmWZ+4/PgrR5loIWDU5fLbochHRsU0pOJY8Um+uC4z6hyUWitMY1uZ+DAqZvsHL/mOgd
+	 6EgazQX2gvNqpMnLGHmKtZvnGJBgYOhGIWv4vtlVrSTzzQPPak56gbFD390+vAllKBA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="iR6u/4Dt";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796340418;
-	bh=af7e7WABXER6qMmSLNlrV7iHTK7Gq+xN5blOk32TRHs=;
+	d=lists.u-boot-project.org; s=default; t=1796340424;
+	bh=bXoRNy5nhYR7YOfLfdeTUeKT6k+qxZVw9q5Y0iVWAvk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=uf39b44xKWcVEFybojWMyhk8QZ4AqcqZQcRAwAYmWQCxsZlxb6H3e8awVaLeOYukW
-	 M1TrkapUgO8daC0QuiJKSOsCBflabI11aFjvW3qJjAUeqZsUn4qeSDfcIkd4miXacS
-	 K2Zh5VvyKSdnKqFNL6L9q542U3oaArgsOeHWGNCY+/2/NvN/1dJ813f7kpUF0qY55y
-	 ECRnaHTxSDF+EIJ4kW+dyIGsFEK51nl5UgpOaHK9dgFsjq/Re8rTrWtpEV/zDVws3+
-	 E8uDNUKzBrKF8lgJcaFhEt8zayNT9keLnUoFm8RO3VzLw6L2StBB1Eukins4drE3Xn
-	 CiXqhurbJWrmA==
+	b=WIUIbkkmJg/MeowwRf8lABayK2Lfi/o1+i/627WgcXTLdM6XOo1ebnbEgsV4BofFM
+	 FKV390vyepJrEodID3br7E198rgTruf+KjDr57SkvZLkKdk4HjiNmgm9Q3ry5I0ae8
+	 pN3NkErkVlaYpdnCs2I4IsZYBppBeJORXFzaX8BVP+wao01XPJ5HH458GfqdhGVckT
+	 d+dcgH290e0CSceZP7JkhViFDC23NW//aVFaauTGfaWlke1u5f2la+EuVH+/g+gyYo
+	 OM4Z7cJ4kl54gKXStkvwduSBkAzhPkVgeVJINIyI8fL5bB3NCqexdmEx+i7ng9mu56
+	 q/NPz1bZQFAcg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 232498655D;
-	Thu,  3 Dec 2026 23:26:58 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 604162C7
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:26:55 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A63E486658;
+	Thu,  3 Dec 2026 23:27:04 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6EF44932
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:27:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 471D340107
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:26:55 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 5DCB386609
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:27:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Y_z_VgUYdRDb for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 23:26:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 504E1400E3
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::333"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id r5axN8OEVi99 for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 23:27:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3133B8657B
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::331"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::333; helo=mail-ot1-x333.google.com;
+ client-ip=2607:f8b0:4864:20::331; helo=mail-ot1-x331.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=leA7RvaG
-Received: from mail-ot1-x333.google.com (mail-ot1-x333.google.com
- [IPv6:2607:f8b0:4864:20::333])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 504E1400E3
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:26:53 +0000 (UTC)
-Received: by mail-ot1-x333.google.com with SMTP id
- 46e09a7af769-862d919fb1cso246361a34.0
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 15:26:53 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=iR6u/4Dt
+Received: from mail-ot1-x331.google.com (mail-ot1-x331.google.com
+ [IPv6:2607:f8b0:4864:20::331])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3133B8657B
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 23:26:59 +0000 (UTC)
+Received: by mail-ot1-x331.google.com with SMTP id
+ 46e09a7af769-8629fc8ad64so234228a34.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 15:26:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796340413; x=1796945213;
+ d=baylibre.com; s=google; t=1796340419; x=1796945219;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=af7e7WABXER6qMmSLNlrV7iHTK7Gq+xN5blOk32TRHs=;
- b=leA7RvaGukB0Gpjt2stNLAHMUi5+cJyuohRgGZSJpzOWRm8P3K5eRDw+1UO+QEA5Lk
- q+24R0DnuIB6JbtXuVVTWfeKQi+kdzvk8TmngAyD31NqsAKWMSC2Dmdz2ODzX95fj1cx
- YOcgMgEAbtm0SoPOFxcfG5nhww+OpusHkkDGybyDxwqMyWOWC5jcjE+jmHxHjXmrOzxL
- CIRojW90MHYY0ADQzVSFMK3SQ5fp2909ZCfC4k5FgMaCDrubjgvn9g43WoTWuTknPk9a
- q9hIuTbZVPuRZVG65AGndtwB+N/mph1tI2Fs7BIJEMCbUjfyORoyNzzm15Bdandmf+qq
- MqmA==
+ bh=bXoRNy5nhYR7YOfLfdeTUeKT6k+qxZVw9q5Y0iVWAvk=;
+ b=iR6u/4DtfYO4D96XFC6JNw8xoKvuCNmn/VkIgYALwox6K9TFT0OCQKiwYZgy0R9YZz
+ ZP5iwAC9uK1r0y6zJxosHlghWaRwzPO9FMd3hpjscQlLP12oUUDj5RPEUWp9wNBwSUzW
+ t9UcAt6OtwO9ZSWIvYLar1Gm6w4ZuQzrMP2jITYC9aAqWZj1k8Uq8mxa1ZZfw9aNYGCT
+ ZQbOJv3tjn6S1EAFyK2JzY/GMPZYaX5wMROWvUrc1IEydFOJ30IAGalX8i4egnOAwC4g
+ uJ6hdhGIuyhOrWWvrtiqccgRM29+P1qEA/byCAakZ5VjRTFir8nBwr33GbyT3P1TL9dI
+ x/PQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796340413; x=1796945213;
+ d=1e100.net; s=20260707; t=1796340419; x=1796945219;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=af7e7WABXER6qMmSLNlrV7iHTK7Gq+xN5blOk32TRHs=;
- b=lRgGVWdh1Z5QdM1/MV/BL9T2Ee6aoJQ2y2r3uDTVG/9ODIRmv4G5cYNTtWpQZcKh2E
- te8/GXjDFTgu3qJlMVXZF0rihjDIcJ7wU5XOov9sKVaTIrEk1dwqHF17kHy3SxWEMmob
- eWhJdrNyqVJgU+Fo0HpDgrvaUlbX6i5eqXDDLwKob99SeMDTd+HjOwn9BLlbfQHDRcFU
- PjpK8O3oHzWC0ALJpCULs1wpkDvPjJpuIoRtI2liFsYnPQ8Iv7eX/Letn/HWJtXRBh/G
- Br/50on18xJmikgExV9bkZqQwLmmJCYSaqJcTofFcMxWXYgQfUxreiOFjKzQpbY11Mvv
- Cqzw==
-X-Gm-Message-State: APuU4Z+2IYbgKuL6kDzA3IsnX/58fbNGNB8ha6JAomAemi0WxNRTr+nv
- /1AJ3Cl5QKvC8j36sUNzyAfCzEaSULa2ExdLzixrp+V3lRS9tsjflnoeaOo+yJ9tuK8=
-X-Gm-Gg: AZFdTZfL/Ts9mJVO8tuLTCQwdKY5H8QgQWNm/0TKwyFmowJtCcah3P2li34MTLpx34r
- iEuuV/CIPU6NSs/UwEFgFsC7shEpLTKTf53EB/acVyUFtpD1CJ9a8Pday7SBHqqD42vMaMiT8cX
- 1yCyOR2mkwSTQjZujixukgUluqRV62Amu07A2rCqRwNmEfIPxar01Rq6cV73BynjQDI8yXTYWhm
- cz4XzLe6/N4nxCs+ImyyfbuBzJAjyAMra2nTxKcRavrGZACcR0LrUWf62TeE/9T0/TffLmtIk9H
- Hf2QMKLWFb5QwpnjxfZWUFI2SnKpdPVYuroSbjgQK+dTxwE4xiGFyrUX2STJrDZ7DldHAq4bqFN
- obzSrrsuZKaAyhgZDUMTG86SaboxeefzCfOW8GlxYH2uzV3qoL6VNvC6fAJcur9dr3Z5V97ixqP
- Ch5sNseMbcvOwljiSwjBNr7TvAs2Q82WSTaHqrdb3obhANTM5J6rI2cOUSrRKsJqY5JRkcRK/Kl
- Wfscd9m0c0FUlXP4o/pSqi6XWwRaddYgcuX0Cf5cdYv3HzkmROPmw6pLNdYRx28wt2VLs4lXqTr
- F4ScnElyf2AN8IqRf9yWXntYPaCS6ZfTrA==
-X-Received: by 2002:a05:6830:25d1:b0:863:f35e:bf8e with SMTP id
- 46e09a7af769-863f8a6d952mr343706a34.31.1796340412730; 
- Thu, 03 Dec 2026 15:26:52 -0800 (PST)
+ bh=bXoRNy5nhYR7YOfLfdeTUeKT6k+qxZVw9q5Y0iVWAvk=;
+ b=bF4dhe4HMliyxvacLVtYv+MgUX1fhl2M0e3pWF5WasXV95A54Rr3s1gOsMYrFye2JF
+ WIreQm6oIKB+QWD3kCIexQV7EBEZPmH+kQCGn3g2FYkWaH/wXZfqwxjJRRpw+aFTYdEh
+ 9/VieLTtUN5MSzGn/K2M2tNagKqQs9+3YXaYRRcB77KXPULSbB9APaNVPN60Y6OR8sbX
+ IKOtays3m3+aEnmvJCI3AJpQKkHKU6luVPKy+q5q/8UaFasij9sPhG8CvTazT7+DoCXS
+ Rwd4nWJVmDF4SoykZ5htk0aHp+PxX7+8fBC0RSgm5ETgBEV28WGEvXYft/8+4XbWSPNp
+ KGNg==
+X-Gm-Message-State: APuU4Z/GxJUorfp/OgllBGjotKKySSdihXVd+JiUH3EXwv9j4uJqst4Y
+ LHQt0xlsGKRJQSrLync6WZ8uS+oLozMnXJpe7T57ov4AK3kvKzo/ouNXMSWdJmLB3XQ=
+X-Gm-Gg: AZFdTZcADIK0DD5fE5v/yQ0UQKVij/hv20FW5KgqLCTlSdCuuG6YtGRjsgLE7PVEO6Q
+ xuQE6LKetmA2OmMmA6/QUpH8O8ounOZ1RkVq6CecILN1hZOho7rZgukBYLfcTPe1CenbnVMiuVK
+ J+I9DlGoEv9xSUj1xcKiM3dcTTs6RQ+6NFer8rEofd85Sau0EtZPxwOyW/wEaGtK4z1u0xrWEr/
+ BM9RmV0fqUaoirggYhRdbfMZ0Htm7lE0ATHF7Y29pUCzjpdhhe4ouLUpNDporctBY7StZJxmhAK
+ 7EMKwhMVEalyphOxiHri/s+JTYT5DLJr4ZdgyuvLhorTFutA/adugMplrNwJU5eWMjJnJbA4nl6
+ 0G2rOT/SyzNnWb926JKMDY1aZ+W+PmlBoqN3rnDDZMMPJ1PxLszCYM6Nlrl4bS1JGc8Engfz6Ta
+ B6sCWs7H2P1OXk6qoBySLzj4nsy1i48u+IXh43TQ/xFGLKlshPuOZ6ipdKGOQzWNKGeNbaBw2Ll
+ TT65y0p8XIsEBt+hEGHliBQn2FT0iHof3zpvTQTrsrSO4S9JUg5QI/LiGABgvQYglsinKxGxbzK
+ R8RKMdTL03CTjjj4kKznMxhdiAb+MOO8aA==
+X-Received: by 2002:a05:6830:4428:b0:862:c4ae:7ff4 with SMTP id
+ 46e09a7af769-863f895cfd7mr418254a34.3.1796340418836; 
+ Thu, 03 Dec 2026 15:26:58 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:75a4:5ec2:6b52:a2b7])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-863f815f267sm483765a34.2.2026.12.03.15.26.50
+ 46e09a7af769-863f815f267sm483765a34.2.2026.12.03.15.26.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 15:26:52 -0800 (PST)
+ Thu, 03 Dec 2026 15:26:57 -0800 (PST)
 From: David Lechner <dlechner@baylibre.com>
-Date: Thu, 03 Dec 2026 17:26:02 -0600
-Subject: [PATCH v2 1/7] arm: mediatek: map DRAM from the DRAM banks on
- Genio SoCs
+Date: Thu, 03 Dec 2026 17:26:04 -0600
+Subject: [PATCH v2 3/7] configs: mediatek: drop DEFAULT_FDT_FILE from Genio
+ defconfigs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mtk-genio-one-defconfig-per-soc-v2-1-b172a2eab274@baylibre.com>
+Message-Id: <20261203-mtk-genio-one-defconfig-per-soc-v2-3-b172a2eab274@baylibre.com>
 References: <20261203-mtk-genio-one-defconfig-per-soc-v2-0-b172a2eab274@baylibre.com>
 In-Reply-To: <20261203-mtk-genio-one-defconfig-per-soc-v2-0-b172a2eab274@baylibre.com>
 To: Tom Rini <trini@konsulko.com>, 
@@ -153,17 +155,17 @@ To: Tom Rini <trini@konsulko.com>,
  Julien Masson <jmasson@baylibre.com>
 Cc: u-boot@lists.u-boot-project.org, David Lechner <dlechner@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5122; i=dlechner@baylibre.com; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2447; i=dlechner@baylibre.com; 
  h=from:subject:message-id;
- bh=tLXe9FG9SQvL48lfSX7acGsyV+U/9xHw/33AT2o6VLw=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrEfqYJ5szBbwfiqQ/O7skEmPCYwnMn/p7Z1LUd
- gCL1BfMuDeJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxH6mBYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AYawIAJ5KUWQ6YzL+DGMILEkHzDyAt71+IsBAggWsi6Q
- GWB5wLY2Im4DO3k5L+ndzBqpHwbEg2yWhSUewzREYo6rq6Dt0Up0MVP9BfOO7RiHqo1YCFcQ14W
- soJTVZJbXEvCEcGhy0QtJhPL+egGK2iPKNZpSqfv3TbdVF5uBdBKfhSlqmBwIcsq8+Y4JPhHyBj
- txk67IGB7+esOsvGbgcWz5ZIOtrxOoZBpis1eFe1UXBvZI/FMcWBwdiPeBekydAamLgo+gwalb0
- hwtTZ1xOPyMAyii83iW6Tvr3B/ZtghCLZZ1UVoima/zEamoEokD4hALPgcBP7I9UomiSRU+PNcW
- EXmw=
+ bh=5EApQfRk+pD6miwxWgOHRt/79rlJSZLSg7sXctC3vZI=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrEfqhBekO3rzUanj6TKNyQpYYoBP8Oct91Mcxh
+ OwLd9CFk2uJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxH6oRYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/ARQIIAIMBlFeG7uoQzEC8nbtUmxs2263FOl3qMO1kkH+
+ h963Mw9bgSVja1q69Nm0Bnrd27X+F6ZKUJde/oXOk53bPLwVGhpY4IcfDZDcvTZ1jItoqJtvtXR
+ Wl0+Zg08eUeY093VPXVVivIr3cZSIHem2XXKemTNZhpDtR+RikDBpLLL55oKRu7GpPj53dJAh9K
+ i7uu3OkTTUDZWht99UtDDQUeVDc3SSOh8Egh+mkSvPV09u6zTZhnJa3gDzrIiShE5Ak98wsv4Ee
+ vsBvEe0LqouLu8OCJqs7v2/jmPmJYtgrCW4EJxVre/YLGgwNP098x3kPJxEjhxgErHIrzeaQMAk
+ 6F9g=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -182,139 +184,66 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Map DRAM in the MMU table from the DRAM banks in the devicetree in
-U-Boot proper on MT8188, MT8189, MT8195, MT8365 and MT8366, instead of
-using the fixed CONFIG_MTK_MEM_MAP_DDR_SIZE. Other MediaTek SoCs keep
-the fixed size.
+Remove CONFIG_DEFAULT_FDT_FILE from the MT8365 EVK and the Genio 360,
+520 and 720 EVK defconfigs.
 
-The fixed size comes from the configuration, so boards with different
-amounts of DRAM, such as the Genio 510 (4 GiB) and Genio 700 (8 GiB),
-need separate configurations that differ only in the default devicetree
-and this value, and a board with less DRAM than the configured size maps
-memory that does not exist. dram_init() already takes the DRAM size from
-the devicetree, so build the map from the same source.
-
-Fill in the DRAM entries in dram_init_banksize(), which runs before
-arch_reserve_mmu() sizes the page tables. They replace the fixed entry,
-which is kept for SPL and for U-Boot before relocation, where the DRAM
-banks are not known yet. Lower its default to 4 GiB on MT8188 and set
-4 GiB on MT8189 (which had the generic 512 MiB default), the smallest
-amount of DRAM on boards with these SoCs (the Genio 510, and Genio 520
-boards fitted with 4 GiB instead of the usual 8 GiB), so that it does
-not map memory that does not exist.
+Nothing on these boards reads it. They have no environment that sets
+fdtfile from it, so it has no effect. Which devicetree and overlays to
+boot is up to the OS image, which U-Boot cannot know, and the option
+names a single board, which gets in the way of sharing a defconfig
+between boards. The Genio 510, 700 and 1200 EVK defconfigs never set
+it, so dropping it also makes the Genio defconfigs consistent.
 
 Signed-off-by: David Lechner <dlechner@baylibre.com>
 ---
- arch/arm/mach-mediatek/Kconfig         | 18 ++++++++++++--
- arch/arm/mach-mediatek/armv8-mem-map.c | 44 ++++++++++++++++++++++++++--------
- 2 files changed, 50 insertions(+), 12 deletions(-)
+ configs/mt8365_evk_defconfig           | 1 -
+ configs/mt8366_genio_360_evk_defconfig | 1 -
+ configs/mt8371_genio_520_evk_defconfig | 1 -
+ configs/mt8391_genio_720_evk_defconfig | 1 -
+ 4 files changed, 4 deletions(-)
 
-diff --git a/arch/arm/mach-mediatek/Kconfig b/arch/arm/mach-mediatek/Kconfig
-index 45026aaa542..d949563e487 100644
---- a/arch/arm/mach-mediatek/Kconfig
-+++ b/arch/arm/mach-mediatek/Kconfig
-@@ -159,6 +159,15 @@ endchoice
+diff --git a/configs/mt8365_evk_defconfig b/configs/mt8365_evk_defconfig
+index a608cdd75a1..88c6fe55667 100644
+--- a/configs/mt8365_evk_defconfig
++++ b/configs/mt8365_evk_defconfig
+@@ -12,7 +12,6 @@ CONFIG_TARGET_MT8365=y
+ CONFIG_SYS_LOAD_ADDR=0x4c000000
+ CONFIG_FIT=y
+ CONFIG_BOOTSTD_FULL=y
+-CONFIG_DEFAULT_FDT_FILE="mt8365-evk"
+ # CONFIG_BOARD_INIT is not set
+ CONFIG_CMD_CLK=y
+ CONFIG_CMD_GPT=y
+diff --git a/configs/mt8366_genio_360_evk_defconfig b/configs/mt8366_genio_360_evk_defconfig
+index 325adcc8847..c620a0b3ecf 100644
+--- a/configs/mt8366_genio_360_evk_defconfig
++++ b/configs/mt8366_genio_360_evk_defconfig
+@@ -11,7 +11,6 @@ CONFIG_TARGET_MT8366=y
+ CONFIG_SYS_LOAD_ADDR=0x4c000000
+ CONFIG_FIT=y
+ CONFIG_BOOTSTD_FULL=y
+-CONFIG_DEFAULT_FDT_FILE="mt8366-genio-360-evk"
+ # CONFIG_BOARD_INIT is not set
+ CONFIG_CMD_CLK=y
+ CONFIG_CMD_DM=y
+diff --git a/configs/mt8371_genio_520_evk_defconfig b/configs/mt8371_genio_520_evk_defconfig
+index 9a5e68e48ee..612cbf3783a 100644
+--- a/configs/mt8371_genio_520_evk_defconfig
++++ b/configs/mt8371_genio_520_evk_defconfig
+@@ -1,4 +1,3 @@
+ #include <configs/mt8189.config>
  
- if ARM64
+ CONFIG_DEFAULT_DEVICE_TREE="mt8371-genio-520-evk"
+-CONFIG_DEFAULT_FDT_FILE="mt8371-genio-520-evk"
+diff --git a/configs/mt8391_genio_720_evk_defconfig b/configs/mt8391_genio_720_evk_defconfig
+index 3fcd08be50a..d1ca4f3731a 100644
+--- a/configs/mt8391_genio_720_evk_defconfig
++++ b/configs/mt8391_genio_720_evk_defconfig
+@@ -1,4 +1,3 @@
+ #include <configs/mt8189.config>
  
-+config MTK_MEM_MAP_FROM_DRAM_BANKS
-+	bool
-+	default y if TARGET_MT8188 || TARGET_MT8189 || TARGET_MT8195 || \
-+		     TARGET_MT8365 || TARGET_MT8366
-+	help
-+	  Map DRAM in mem_map from the DRAM banks in the devicetree instead
-+	  of a fixed size, so that one configuration can serve boards with
-+	  different amounts of DRAM.
-+
- config MTK_MEM_MAP_DDR_BASE_PHY
- 	hex "DDR physical base address"
- 	default 0x40000000
-@@ -167,8 +176,8 @@ config MTK_MEM_MAP_DDR_BASE_PHY
- 
- config MTK_MEM_MAP_DDR_SIZE
- 	hex "DDR .size in mem_map"
--	default 0x200000000 if TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8188 || TARGET_MT8195
--	default 0x100000000 if TARGET_MT8366
-+	default 0x200000000 if TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8195
-+	default 0x100000000 if TARGET_MT8188 || TARGET_MT8189 || TARGET_MT8366
- 	default 0xc0000000 if TARGET_MT8365
- 	default 0x80000000 if TARGET_MT7981 || TARGET_MT7986 || TARGET_MT8183
- 	default 0x40000000 if TARGET_MT7622 || TARGET_MT8512
-@@ -176,6 +185,11 @@ config MTK_MEM_MAP_DDR_SIZE
- 	help
- 	  Target-specific DDR region size in mem_map.
- 
-+	  With MTK_MEM_MAP_FROM_DRAM_BANKS, this region is only used until
-+	  the DRAM banks are known, i.e. in SPL and in U-Boot before
-+	  relocation, so it must not be larger than the smallest amount of
-+	  DRAM fitted to any board with this SoC.
-+
- config MTK_MEM_MAP_MMIO_SIZE
- 	hex "MMIO .size in mem_map"
- 	default 0x40000000 if TARGET_MT7622 || TARGET_MT7981 || TARGET_MT7986 || TARGET_MT7987 || TARGET_MT7988 || TARGET_MT8512
-diff --git a/arch/arm/mach-mediatek/armv8-mem-map.c b/arch/arm/mach-mediatek/armv8-mem-map.c
-index cbaa9b4c267..b9980a75fac 100644
---- a/arch/arm/mach-mediatek/armv8-mem-map.c
-+++ b/arch/arm/mach-mediatek/armv8-mem-map.c
-@@ -1,24 +1,48 @@
- // SPDX-License-Identifier: GPL-2.0-only
- 
-+#include <fdtdec.h>
-+#include <init.h>
- #include <asm/armv8/mmu.h>
-+#include <linux/kernel.h>
- 
--static struct mm_region mediatek_mem_map[] = {
-+#define MTK_MEM_MAP_DRAM_IDX	1
-+#define MTK_MEM_MAP_DRAM_ATTRS \
-+	(PTE_BLOCK_MEMTYPE(MT_NORMAL) | PTE_BLOCK_OUTER_SHARE)
-+
-+static struct mm_region mediatek_mem_map[MTK_MEM_MAP_DRAM_IDX +
-+					 CONFIG_NR_DRAM_BANKS + 1] = {
- 	{
--		/* DDR */
--		.virt = CONFIG_MTK_MEM_MAP_DDR_BASE_PHY,
--		.phys = CONFIG_MTK_MEM_MAP_DDR_BASE_PHY,
--		.size = CONFIG_MTK_MEM_MAP_DDR_SIZE,
--		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) | PTE_BLOCK_OUTER_SHARE,
--	}, {
- 		.virt = 0x00000000UL,
- 		.phys = 0x00000000UL,
- 		.size = CONFIG_MTK_MEM_MAP_MMIO_SIZE,
- 		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
- 			 PTE_BLOCK_NON_SHARE |
- 			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
--	}, {
--		/* List terminator */
--	}
-+	},
-+	{
-+		/* DDR */
-+		.virt = CONFIG_MTK_MEM_MAP_DDR_BASE_PHY,
-+		.phys = CONFIG_MTK_MEM_MAP_DDR_BASE_PHY,
-+		.size = CONFIG_MTK_MEM_MAP_DDR_SIZE,
-+		.attrs = MTK_MEM_MAP_DRAM_ATTRS,
-+	},
-+	/* The remaining entries are zero, which terminates the list. */
- };
- 
- struct mm_region *mem_map = mediatek_mem_map;
-+
-+/* SPL keeps the fixed entry, since there is no SPL_ version of this option. */
-+#if CONFIG_IS_ENABLED(MTK_MEM_MAP_FROM_DRAM_BANKS)
-+int dram_init_banksize(void)
-+{
-+	int ret;
-+
-+	ret = fdtdec_setup_memory_banksize();
-+	if (ret)
-+		return ret;
-+
-+	return mem_map_from_dram_banks(MTK_MEM_MAP_DRAM_IDX,
-+				       ARRAY_SIZE(mediatek_mem_map),
-+				       MTK_MEM_MAP_DRAM_ATTRS);
-+}
-+#endif
+ CONFIG_DEFAULT_DEVICE_TREE="mt8391-genio-720-evk"
+-CONFIG_DEFAULT_FDT_FILE="mt8391-genio-720-evk"
 
 -- 
 2.53.0
