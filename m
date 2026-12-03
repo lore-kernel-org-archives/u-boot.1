@@ -1,169 +1,142 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1C1B606A68E
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 13:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CE9606A32C
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 14:03:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=djGpVGFi;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Ouxm599m
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LgXrSO07;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItwH3Arr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 71C6361ADD;
-	Thu,  3 Dec 2026 13:56:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AC96140A46;
+	Thu,  3 Dec 2026 14:03:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TKh2lky-kx8j; Thu,  3 Dec 2026 13:56:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BE98D61AFD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306172;
-	b=p6qvK6jDrVTXOmwUJEnM7V3ZnrHtOqxyzGKzq801S+LMYguPNFbtURowj2fS+RtrdbBA
-	 A2LBQS5I5RWk65b3LeIL/AXK5nJwfhKQ5ORMYWc3undXWxSFndpkoJztXLZnzgm52UiHT
-	 GYZfPtx4KzAayUxLUTaeNfxTP9nJx9UYDlDk09amu9fBE0NW6tH4JGAkp4X+ulphAnnW9
-	 Kk5BCAEGNJyjmTkjDsFjO4vMbHac7hwcFdicv/PlUC0P4fVuGP1OabwhHUx119wiuz8KM
-	 wE06eFsG4alO/PKQTuIR8omVFrTsD2R8mcVcQdH6g3Ke1PUf+NI5/hn+WwcX9oKez9w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0Ik5AJE0J-FI; Thu,  3 Dec 2026 14:03:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D761940AB9
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306593;
+	b=m6Mrso2wagWjjU9oF/miDNdY1LLY40ejbZdONBa/SeIty4Z9OGTRCn1O9UJ9Q8azgvh/
+	 rAEPTDkZuoWOjeKv73U4VZRqqLkGX83dmNm6ozx9XCOeTd7ozFF3hBe7DvJGpwsUtdJCz
+	 7AuZipnIC8EN9B+32DRninngn12d+pfgd3/lPTopAJJNELPa4aXxERMs0GkY8dkArg/8p
+	 TMIiLBqlRgnflcIaIkHTULFhvidUsEXo7MP0U0Mniapn4cNM/fqH+hBpbtWS3LkpOcMis
+	 fWth3jtDrk3Ec313I3e8TOZDQrX1A2RzEijXxDcss70IVrgReDP+on2uMg1WfK4ikYQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796306172;
+	c=relaxed/relaxed; t=1796306593;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=Lp/kLILFmrdUMS4oG2/Sg1gIlQlT4J41f9mM3f2Usx0=;
-	b=nR2asl+FCyEYnQ/TMP0xbIyeZyarKBVnLe69iuRh185kdLACiYRqvczrny4f3cchJWxQ
-	 xe/Hdv1PWXlz1YzJDhXCWrbzdhqO+n+K1xuPoo2pbmaCZSO5tYsm1qUburFH3XG0/SFNA
-	 WdqOEHwLHyMAwkEnwq7lyF/GEnhHR6/nbte7dw3/8KiJJsu3L0IMBKiJrtirlHAUxlUNd
-	 5/kicb4z0sYsh0QqFq3TkwwmmrR93OawRZ0lLCaqJmHygaLeiE8tpwnq7R5RqUUcfSUUt
-	 3E8gouOGkYonNzaL4Hxey3BHKjcTuRCXYJd5i2OgkH3c2/MDxusE4ixS/wOVQMtH9ZA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=rGSHiT0ZgDnRTsP5Rbulfuko5+qG07/Ts7Tp2p0+52Y=;
+	b=eG/v10mnV/MWwkvORwx+NcpzlFS4YyTaKitmGojMFcdcv1yD0N5ylwucHlOBsyvIlNZC
+	 G0zKQJqPtyfSaXC4xY9/OofO3TpYdi60ySMNTPokCjI2QpvjBCv3GrFm+FzKstHPrnGDL
+	 KgZwqDdYJLxqrdsxTFGrFCYNcnSmPPXE8awKl2b9IPyV0ToRpdcxM0UGQorViMpHODnLX
+	 Gg7CKi5rNaABBE11VpAgi4TCCsvYY1ZOk6wgFiKp9mLRti1TwCLXWasf5+EZUR+M4CXyi
+	 pjJzPjq37FHBzo1lOO6A65+5lWR06sOFVXBF8AHkkLrSBsnC6xMPn1nBOBOS07w6Oyw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ItwH3Arr;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796306172;
-	bh=Lp/kLILFmrdUMS4oG2/Sg1gIlQlT4J41f9mM3f2Usx0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796306593;
+	bh=rGSHiT0ZgDnRTsP5Rbulfuko5+qG07/Ts7Tp2p0+52Y=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=djGpVGFiy4Z4Q/FljMsphBQCBY93+uP+hj7w6MU39Y0zlqoIl9OpdfLydljDSCAg+
-	 KtpicejZ0puZw5i3iajWBNg8ytsAH76Rqd3Cf+2tOy32S5sTWeJaVKbY41g9nAqYJ9
-	 FJvx6P1nI+UncbBmltWnE7U6/R/i9a/dAqXcX+055zSeLshjk7qK2ea7x/g64tROA5
-	 S2D9wS5Dwi0OUtpCJELn3q0CkILOBsrnyK/E8AEuV6sc5ivR6XMVAUpaoi3G3YHdtv
-	 PMYdtGCxES2fZf0Y3GlT7c87KvR9TUNjnTqHI72T/wimVWQSOMEMKGXUEl/tN3xure
-	 at4q/Ys4STVQQ==
+	b=LgXrSO07Adr7traZlyeFB4gv++w38sU97OAW8aEHkkX+w8y3rh5tffgS71RkZkn7k
+	 vI7hW4sHEMzTyq6jh13PgKcQkw/c60D8mVy3ZHgKeh0cXZct6hzwua4ohIbs/UhZGJ
+	 oaEJ8258tJXiezED+7gnG9WUX2j/brNJ/p4ancTmeaCX7xqBWO6FWEgu01nujWthr+
+	 mVN/mQCSsft5I0YoLi4j6/BmFSB6FZkCGHslvqkMudEr69o1VMWgI0/ExpH0sPqTWd
+	 TNiuNBiJ4rbJp65TAIilt/qMVMfKDxjck1lAgK++SgKSmVIkjgeu4+05Yee6EELWrD
+	 2x9k1ZvSK1POA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BE98D61AFD;
-	Thu,  3 Dec 2026 13:56:12 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id A76D0109
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 13:56:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D761940AB9;
+	Thu,  3 Dec 2026 14:03:12 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0EF20109
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:03:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8D94140A72
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 13:56:10 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E98C740A1B
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:03:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YD4bc_hzFHpX for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 13:56:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D7B5540A5C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2001:4860:4864:20::36"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dclum23ZMg4J for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 14:03:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3CE19409C8
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::f34"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::36; helo=mail-oa1-x36.google.com;
- envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256
- header.s=google header.b=Ouxm599m
-Received: from mail-oa1-x36.google.com (mail-oa1-x36.google.com
- [IPv6:2001:4860:4864:20::36])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D7B5540A5C
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 13:56:09 +0000 (UTC)
-Received: by mail-oa1-x36.google.com with SMTP id
- 586e51a60fabf-4ada9579947so8692146fac.1
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 05:56:09 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::f34; helo=mail-qv1-xf34.google.com;
+ envelope-from=pbrobinson@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=ItwH3Arr
+Received: from mail-qv1-xf34.google.com (mail-qv1-xf34.google.com
+ [IPv6:2607:f8b0:4864:20::f34])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3CE19409C8
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:03:10 +0000 (UTC)
+Received: by mail-qv1-xf34.google.com with SMTP id
+ 6a1803df08f44-9213f004a14so184585206d6.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 06:03:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796306168; x=1796910968;
+ d=gmail.com; s=20260707; t=1796306589; x=1796911389;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=Lp/kLILFmrdUMS4oG2/Sg1gIlQlT4J41f9mM3f2Usx0=;
- b=Ouxm599mkvwYAZfRhGjrgx5VbpaLtFpFVGw3mt7NxjVB+yDdbwyhCrFBZKA0+eNpo+
- BiNbqgUYKYGgBB//dGroXQfLqXZv8L5zELGfBLWou4nEfgCwDkMVmwZqY6US/uoGVpq/
- uZrjtkTshCPdYG/b1R/DvxPtak7F4ioSXtHbkrxQd82BXF5Wu62aNJOAIi73hp7UUnf0
- l0XRzrv3oZQ3dbwt2Jp4VKCotUXdoHY7IBQZ7FuMBZx7IGn14XhK7uj0BPoE2eTjGvqY
- sfIl4EW5EunET9mOFOJN33+ZnwYgWikhM8uE6C5a+Mat0bqflUoTxYatZbY1ReWKrrVP
- 0e9A==
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=rGSHiT0ZgDnRTsP5Rbulfuko5+qG07/Ts7Tp2p0+52Y=;
+ b=ItwH3Arrvm9ND/YenHebdpSn4CnHjmylLTvVwS6z7nG8YX6eMCWkFXktyJ4HOoacXd
+ qIZ+BFt4K3B5ucocCoPvbf/vgwBbWtvIrrf0DUg3naOnCKL/by4Yynim/XWWhkudNGqa
+ K/Ur14/bYQTVI9P5wNU/SIVztkwBjbK980HQQku2e37U96x+uatv2CnRkE0wycla8ypI
+ CHkUpKyM/RBx03IWYQBtvdlny53pTWgU/K8pk3GVQ+/mB1n/0N8UgXPd3hX3UcdHQKHG
+ iGt6rUvjnH8YiDanxNwfjaL5Hz4WX8GeoDgMynvhU/yDu9vfAO4SVusCgLIx91k27Po7
+ +t0g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796306168; x=1796910968;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=Lp/kLILFmrdUMS4oG2/Sg1gIlQlT4J41f9mM3f2Usx0=;
- b=VeWpD4TmGef3vfm7Co9LpxbL9/MJw7JQg0jsVWGSc/7Kz+seD6afsXP9MmBs3txSCA
- BsEX1BihdFVVAiz+ewjVA6YCdf/RzZEEV7ei1LVv/bMOknvTY4allPAusibZZtxdl5SQ
- MT/QuvWQt8Yd4PbWT8kxTxE+GZeGC82+81CCrXvWT9GNMtqXGQjy0Oh5qHjXOxeeTzJy
- 0R+RGOHFyXF5VglUtuVYu4eRC3HXar8L7lFGZsMqRSxNqbxvhYjyijPtKDooZdf6Uvyh
- G3PvtcxrVzCxM7IfRau7jlGCHTrnw8GJSkAfHnDyNVrqhqCetiOKF1sgAPAWM3Ienf4h
- XWhA==
-X-Gm-Message-State: APuU4Z8ooHZqjFRmVzDcFPmfLGMU+IhC2tkAPwitywMsrp+VooGyZJhw
- pBwWIT+t/0WbhfekcIea5rngJmlkcEN8hiLF+XIfo9cYLI4g6/Vztm6mFTWillFpMIM=
-X-Gm-Gg: AZFdTZdHG1a50zP/PgmUw2D6Au7bTD/jnvXiudEfe2dzwWH/TG6/4ckcdp2JYJ4EzEz
- YKBN5xeMoDjnhvGR/ha75sp/8dcVjALyE1GB/zSjVaB1ce/5xwEVrSPyYbzjO6NsscgdTBan9Eu
- sDf9y/aEMgKH12Nc2gDVuGdn01/7n/wSzmKsNa0A01LZ3m6Ys/Nc+lEpit3sPj4HDaVNWoi49M/
- /mAY2Tu2t6YajK61h3U7VoymqMAkZsv7gsKi8TpFwxmN1VufJQ3vJinoh9bgUAR9fg+lYplNpnJ
- MObX3klf8Ymq2MVi2SVM9rpGkWsDdCBbEtQ3pVngD6YjGGBOhmArtahPefQEdDzp6XCBAj+y7dl
- 5qjAjVcpkGT4cYDN/fMSOm6xsyR+Hy7pGvMXuYvU58hRLkG/tyL7PSeKgdC/f0hmGao3HDjOPgw
- M1QaQx9NxFgyTLOcd2aLs9vVOVh2KWrHcgwA4+GfTy8IG47HoHjhLwnmiPnJtVgwkSGmpjxqJVt
- 4o+EBVyYddRqInao8LH5fDvMEFs6ObShgyh46LzcowMCGDMwqDTaQLh1AChjs36k5BX29zkbDC9
- ATgY2i7g49Grb8soaRH8AuNNiXPjVd4/PjWWEZvHjv6S6SEbH9CoXa24b8mIee2JvfA+iNeqG6Z
- kyA==
-X-Received: by 2002:a05:6820:83cb:20b0:719:1ad8:a352 with SMTP id
- 006d021491bc7-71b394030b2mr26817001eaf.27.1796306168410; 
- Thu, 03 Dec 2026 05:56:08 -0800 (PST)
-Received: from ?IPV6:2600:8803:e7e4:500:75a4:5ec2:6b52:a2b7?
- ([2600:8803:e7e4:500:75a4:5ec2:6b52:a2b7])
- by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71b38015c51sm31006738eaf.3.2026.12.03.05.56.07
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 05:56:07 -0800 (PST)
-Message-ID: <d73ca703-4604-42a1-b9c4-b820b27ab318@baylibre.com>
-Date: Thu, 3 Dec 2026 07:56:06 -0600
+ d=1e100.net; s=20260707; t=1796306589; x=1796911389;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=rGSHiT0ZgDnRTsP5Rbulfuko5+qG07/Ts7Tp2p0+52Y=;
+ b=LxVKhFNswXgedPvRNGH7OWVEkjdjnCu3e3uJAyouNQP3jZ7ICIFxj5DHlMu3gx7C0A
+ pUxsl+tAlgtfbX+O+zfP6yEFzecmor5g7/nEREpi60g9R0lfvT9uehRxKfKa5daQZaEf
+ 9i6MeJ3CLlVcv6FteWxnQ8O3TF0fXW5B5XOGU6synxJHt2ozNxa8jBGVCmaGLCVjC5xZ
+ 0yZYMPc6NWsTOoiv5ZUpd4YRPiX13a+y9zfPMDPFEEHZWxlReN3fqHK5M4eBx6ycjFJu
+ HDhf2RIj3dbd4tHgxHj+0GX1dOnPO8OK4e2/Umpuw/1OhDyPNmRk+ZTxUzKsxyDLML3I
+ prMA==
+X-Gm-Message-State: APuU4Z/nqB2NvPeD31hD93pMXRSSK8sNlPna5PJkckhRBncpGXPEqcRB
+ wcUloqjQCylXIYslxHKx7l26R/qyxak+PDuT0JIp8Iuv/dMZ+v1Ux1Qf6odwiH4bdNNHjsJgKOv
+ HJMn5hTkkKQOMyvWHxESO9aifcL6rjQY=
+X-Gm-Gg: AZFdTZfAlUHroQQ8T0Z3iGyJfaEp+zU0nutMDSYoNExy0xeEcdSTT5aas+Gh4FZHvuW
+ A9pHe+vr2nYNUlqGOvjItwjE4fLgJFg3zVpO9KndNz+VPa6phhXBhkafrZmXUktccn3pv5ZENkH
+ mvl+TT13FWVFMsriO8VscM7W80PAmw64eKBZP6WHUEFkIhuGprDI79wq60TYD+uRiY1SSFznFvg
+ 7Kufxysl/yb3fclNHZi1toJc7t7POdEXfL0Vc6YbI2GOEr4yYNEsy/OQdBy/6/oAW6OjODiQXVh
+ SucMyqmahJTnT81a+MpHIN/747fXDoRmkv3jmbd6Tqps263MLoNBi+XdF1u7JR+DU6PbzSPGkB+
+ 4ZaB/L/j2E07JELrciDjcCUP5oRWyq89nyOYo+rga4aN53LWjEBGnA1SAC6T+Y2+Opt+A6/1pt3
+ AaQ+gOCNuWeELfBpYtVI4BhMh9wKXenJ+myt7lntUDCoN+3dia1O8o/8zOHi7OCGvUN8YtYHaSO
+ Ogk61f5WqLCCJc8GoFhujybxJ7C7OASvlE=
+X-Received: by 2002:a05:6214:4a06:b0:921:5914:29c0 with SMTP id
+ 6a1803df08f44-9216598ab3bmr574842326d6.29.1796306589388; Thu, 03 Dec 2026
+ 06:03:09 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/9] spl: ufs: add UFS boot support for Qualcomm
- Snapdragon in SPL
-To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Cc: u-boot@lists.u-boot-project.org, Simon Glass <sjg@chromium.org>,
- Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io,
- Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Bhupesh Sharma <bhupesh.linux@gmail.com>,
- Neha Malcom Francis <n-francis@ti.com>, Johan Jonker <jbx6244@gmail.com>,
- Casey Connolly <casey.connolly@linaro.org>,
- Carlo Caione <ccaione@baylibre.com>, Anshul Dalal <anshuld@ti.com>,
- Petr Hodina <petr.hodina@protonmail.com>,
- Michael Srba <Michael.Srba@seznam.cz>, Jonas Karlman <jonas@kwiboo.se>,
- Quentin Schulz <u-boot@0leil.net>, Kever Yang <kever.yang@rock-chips.com>,
- Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Alexey Charkov <alchark@flipper.net>, Peng Fan <peng.fan@nxp.com>,
- Daniel Golle <daniel@makrotopia.org>,
- Sumit Garg <sumit.garg@oss.qualcomm.com>
-References: <20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com>
- <179625002633.3586051.4169591219116489201.b4-reply@b4>
- <b1756f55-9608-4e4b-863b-2042b67b9d56@oss.qualcomm.com>
-Content-Language: en-US
-From: David Lechner <dlechner@baylibre.com>
-In-Reply-To: <b1756f55-9608-4e4b-863b-2042b67b9d56@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+References: <a898b98a-10e4-435b-a9ba-7e4955f3529c@nokia.com>
+In-Reply-To: <a898b98a-10e4-435b-a9ba-7e4955f3529c@nokia.com>
+From: Peter Robinson <pbrobinson@gmail.com>
+Date: Thu, 3 Dec 2026 14:02:57 +0000
+X-Gm-Features: Aa3M54q26FkHuo4e3fDNOxHDsCYjtsBs4-MGNHD-SOPYKuxW-NiuS4XussnvFmg
+Message-ID: <CALeDE9M24jHTH6RugU32D_oo4nRvD+Q82dhQ59eKE+AA0g8zNw@mail.gmail.com>
+Subject: Re: EFI support for ubifs?
+To: Michael Lawnick <michael.lawnick@nokia.com>
+Cc: u-boot@lists.u-boot-project.org, heinrich.schuchardt@canonical.com
+Content-Type: multipart/alternative; boundary="0000000000002b1a290661bb38da"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -173,44 +146,48 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/2/26 10:06 PM, Balaji Selvanathan wrote:
-> Hi David,
-> 
-> On 12/3/2026 3:50 AM, David Lechner wrote:
->> On 2026-10-19 16:18 +0530, Balaji Selvanathan wrote:
->>> On Lemans EVK, XBL hands over to U-Boot SPL, which loads the
->>> TFA-OPTEE-U-Boot FIT image from a UFS partition. SPL_UFS
->>> currently only works on the RK3576 boards, which load U-Boot from a
->>> fixed sector.
->>>
->>> This series builds the UFS/SCSI core in SPL whenever SPL_UFS is set,
->>> adds the Qualcomm UFS host controller and QMP PHY drivers for SPL, and
->>> lets the SPL UFS loader find U-Boot by partition name or number.
->>>
->> Hi Balaji,
->>
->> Do you plan to resume work on this series soon? We would like to make use of
->> the generic SPL UFS patches, and we can't get our work upstream without them.
->>
->> Just trying to figure out how to proceed so that we aren't blocked indefinitely.
->> If you are not able to, perhaps we could make the requested changes and submit
->> them for you (keeping you as author, of course)?
-> 
-> Was working on the review comments. Will complete them, verify and post v5 by 6th Dec 2026. Hope that is fine.
+--0000000000002b1a290661bb38da
+Content-Type: text/plain; charset="UTF-8"
 
-OK great. Take your time and don't feel pressured to rush. We can wait. :-)
+On Thu, 3 Dec 2026 at 13:20, Michael Lawnick <michael.lawnick@nokia.com>
+wrote:
 
-> 
-> Regards,
-> 
-> Balaji
-> 
->>
+> Hi,
+>
+> is there existing or someone working on EFI support for ubifs?
+>
+> We are using EFI_SIMPLE_FILE_SYSTEM_PROTOCOL which is currently mapped
+> to ext4 on U-Boot startup. In future we might need to boot from ubifs.
 
+
+Actually I believe it's actually VFAT, that's the only filesystem that is
+mandated by UEFI.
+
+--0000000000002b1a290661bb38da
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr"><div dir=3D"ltr"><br></div><br><div class=3D"gmail_quote g=
+mail_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Thu, 3 Dec 2=
+026 at 13:20, Michael Lawnick &lt;<a href=3D"mailto:michael.lawnick@nokia.c=
+om">michael.lawnick@nokia.com</a>&gt; wrote:<br></div><blockquote class=3D"=
+gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px solid rgb(20=
+4,204,204);padding-left:1ex">Hi,<br>
+<br>
+is there existing or someone working on EFI support for ubifs?<br>
+<br>
+We are using EFI_SIMPLE_FILE_SYSTEM_PROTOCOL which is currently mapped<br>
+to ext4 on U-Boot startup. In future we might need to boot from ubifs.</blo=
+ckquote><div><br></div><div>Actually I believe it&#39;s actually VFAT, that=
+&#39;s the only filesystem that is mandated by UEFI.=C2=A0=C2=A0</div></div=
+></div>
+
+--0000000000002b1a290661bb38da--
