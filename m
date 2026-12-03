@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78AAA606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 06:28:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF2CB606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 06:28:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nwyBQoXA;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=JCeVLSOE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UdSTw8YZ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=eINQimG2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5573C40ADA;
-	Thu,  3 Dec 2026 06:28:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3173140AEF;
+	Thu,  3 Dec 2026 06:28:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PheveuBd40ZS; Thu,  3 Dec 2026 06:28:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E18C640ABA
+ id dV4NNbf7WWV3; Thu,  3 Dec 2026 06:28:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 88FA940AB1
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796279300;
-	b=CMRYt5k9HY8cIeUq3J/RgMQC0xeqV2R1g/wt+v37cgCZXZKJAf6eb8GCB4i2wudZG6/w
-	 0YxhdCArpMO95kq4zq9NkLmlWiXE4CqfdPtTzA/8RrjpuL+zve/Y/NdduS1R/rHJTExvt
-	 UGZ5diTmRBpFCgdhw+XXnVRDHS9pKl/7wnKCX4Ez7MqMaWjFdPwdjUG1YTXtlxTJ1/oVr
-	 iMZFAmQNEAmMP4G3LmplufBT7xvzkWW1Oc+7WwR5ZoRyaj9jM8NN53JVs3tAmg7LFkRtn
-	 SDoRazAjPHHPs/sKptVHqLJWJVR5KY4Ji0wkDJs6Qj0KSK71mwSXgt+W8yRbmSPRVbQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796279308;
+	b=N9xcWiEIY3HNWKNXgOrkchHi629mOjTpzah7fAXDa1C5jxdL+Gz0TY3GDdVCZc0NX6Mz
+	 7i4fpgzQfFT7fOLYnRbSvLB5zhj8Ut32NlO3HLArXbE2DGZ+YRJkdC/jBk+MH0s6F7T9N
+	 L18G/o671dirIYz8bCXD2GcgKdBI2MgO8ZuEBCJFTVpgcw0VuFDmj3lJDlVFtTSCo5nAP
+	 YZaqk2TksxsBMf3eN/86w1gHjHqk0SX5CJQf+5PqGLebbt97Q5hAALBi7qG6V08qFWj0f
+	 OotlabbSbDAHOwWO+tVAaGIdcqLqlZSOWVjUqzNC4YfkCK+3/qGdym98fiyh1PcMT5g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796279300;
+	c=relaxed/relaxed; t=1796279308;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,72 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-ZohoMailClient:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ENICcrS1m/wPARa74Rcygg1LeMsAT2q3ubTnrF2H5X0=;
-	b=lm24m0kCtJv8SM6piEBL7vgLvcNMIU30l7e+NxayrizRH7zO+b58o401jisw5ZTTKX+6
-	 BGophUS/rp6eLz7YLZjBzjyvVs1guRlBLRGPowGBAD5dXLOaIeQLheKkTiHWjqtlCUGXd
-	 r+XCSQ3Rj/wHQeSG2NxOmGHdKpDcLrAoCPk9hjU67Yrd1XqBpJiLEqXGoKuzxpPpgSmOY
-	 3kkGOv6L2uct2rqHt4r2/iC4QtKheyet5nKJK41aKPUV7R64Fb8++jTEB4jWzOn3nCEtQ
-	 2/jiwuE9NGj3tj1YEcSW2/71rqENkIt4r1SzP23j43cDDahsZcevdzORp6gInrFpi5w==
+	bh=EZreDeJaQQap5TSILt7eQD0PmAluGginHmXkMMvsGAE=;
+	b=VA1y1f8o64F2/PjMoj6wUQHr80ruzJ5e/jvPeEqRFSGHoi8LCMsYm9K8PsnfbTQLY2PD
+	 cvrEhTA6pHFV+vFBiigbO9jJe9Qiwleuzli+jqtxcgdo+OqZQRbQFPvoEkqKJdaIqZMsl
+	 M2EAJAO3lM4EUMeYY5sK+FMS0waHCC7m0XnRRraK130xRpVKzWIEcw2hSEkCOTJrxlBtI
+	 Knd/wEAlmnTmLKtarreRjFgI6cRAQnHe6OfOZwmidaXcIoo2TvuXNJ5OA/Y2AteU2ugMh
+	 LB/fnUVAaYTF1t710SRWCc3JZdCwDb3mTQ2NWzfjAOyaZsISoueMVjhhAI+NLH8+BEA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796279300;
-	bh=ENICcrS1m/wPARa74Rcygg1LeMsAT2q3ubTnrF2H5X0=;
+	d=lists.u-boot-project.org; s=default; t=1796279308;
+	bh=EZreDeJaQQap5TSILt7eQD0PmAluGginHmXkMMvsGAE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nwyBQoXADqzKA8y7S/rxonDxKLPdILtg5batDT4vNNgaaJuwiks3jlxIbdJDOAjOv
-	 0ftANWWR1XLLD65v6oVRfaA+TfJb8CsqQsVAZT99+YPNtYg1/p1/YQqLMSJygcMHzk
-	 o+xrGIEIjvG8dYJAJ7xOrgBDJk8FPSc8TcddUuGvz+tMWJlWQc+ZRYiAUsZZCxeLyc
-	 FD3PrenCh/G+i0C/gByRrqNI3efP9txunOJ+m79eLWLo0LpgAYQ+WyGvddfE0M38Dr
-	 6Cscc/m5yplJYcI6HFk+lL7M9kjQNYOvgHWS9ccI2qpRld1a8hP5D3cv+jRwTAnaLq
-	 uzvDWYyMcIEIA==
+	b=UdSTw8YZb4rpzErfMoHorkpm/ZTZiTeyxsL4/hYzTaB1xpcvHxLc5oaNCpb+nOQGd
+	 oe/cFWUGbgAWQyEwOn7OfCwZcy+p/nOZ77KgLCClMEWV7biS+ln5YLtmOa8ZpaTfW8
+	 x1JAZ/e/pwjomQdGJFgrH4MENk9ZRP6ZZrWNKPpq7k3B01Esrx12cEHWQjjoFZWdj3
+	 nZzq7TzG5TC6pGjGLWwbxjU1Z2lGAB8nKtx9h4rQty50bAGTJuxJR7/BsASanoipQI
+	 aPxmLUlBebj41qGWBTRpZIs1F0hLLzNMOv+DIxzng2mUENS740Wf4ZDTOU8mHu1RQX
+	 pE6Qslkah2Fow==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E18C640ABA;
-	Thu,  3 Dec 2026 06:28:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 88FA940AB1;
+	Thu,  3 Dec 2026 06:28:28 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5C88F109
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:13 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 81AAB33E
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 4EE2B6F4B6
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:13 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6759F6F4B6
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 33hqb7UYADPq for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 06:28:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9D74A6F4AF
+ id ipFpBfgyNurv for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 06:28:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 588156F4AF
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
+ smtp.remote-ip=165.173.182.15
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
+ helo=sender5-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=none (p=none dis=none) header.from=pigmoral.tech
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech
- header.a=rsa-sha256 header.s=zmail header.b=JCeVLSOE
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9D74A6F4AF
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:12 +0000 (UTC)
+ header.a=rsa-sha256 header.s=zmail header.b=eINQimG2
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
+ [165.173.182.15])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 588156F4AF
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:24 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=JCeVLSOEuOftj5m6yV94bhXAEQ/36oaVtHrvo0Snhgy8PlZce+sWdYKOzNlnbbc1nwJVr82iUhxrkUp1qqCt9FJlZGzoWiMv4HS92cggBvZfCev7imwBc5nUDJ1JE+ITaGDGPYk+vFSMdxwTTqJfgDWO47FBwyWORlf0nMUJiik=;
+ b=eINQimG2hgN304GMiI9B4a/ft9aTd9rAbVEn/1iohd8GggLlxAIuOindHZDTLqxQDttOGwD6fISCFMp44l444XpQRlnkSY4rxJcQ73285TiXXLAu/KGZmo006Fxpvte47SE+37zoUxzYapLWzIuaXAodGKrtLbaxxHvjO5et9wI=;
  c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
- bh=ENICcrS1m/wPARa74Rcygg1LeMsAT2q3ubTnrF2H5X0=;
+ bh=EZreDeJaQQap5TSILt7eQD0PmAluGginHmXkMMvsGAE=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796279278315475.79301757609176; 
- Wed, 2 Dec 2026 22:27:58 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796279289348862.5512975220013;
+ Wed, 2 Dec 2026 22:28:09 -0800 (PST)
 From: Junhui Liu <junhui.liu@pigmoral.tech>
-Date: Thu, 03 Dec 2026 14:26:32 +0800
-Subject: [PATCH v2 3/5] riscv: dts: spacemit: k3: Add SPL device and image
- descriptions
+Date: Thu, 03 Dec 2026 14:26:33 +0800
+Subject: [PATCH v2 4/5] configs: spacemit: k3: Enable SPL support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-k3-ddr-v2-3-44ee34164537@pigmoral.tech>
+Message-Id: <20261203-k3-ddr-v2-4-44ee34164537@pigmoral.tech>
 References: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
 In-Reply-To: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
 To: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>, 
@@ -108,13 +107,13 @@ Cc: Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>,
  Leo Liang <leo.liang@sifive.com>, E Shattow <e@freeshell.de>, 
  Eric Chung <eric.chung@riscstar.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2394;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3538;
  i=junhui.liu@pigmoral.tech; h=from:subject:message-id;
- bh=4T8kHJCdCVN7E1OzA6geBTAteEi2mXldZDAx8+5yEr8=;
- b=owGbwMvMwCWWvDb1VEXc8j+Mp9WSGLIFuXfEvZ4SvXu2cHBloPb/S+7Xz8hd2ZV7UiPyzqfuw
- A89GarpHaUsDGJcDLJiiixc/uL/rHV4vh0RaL0PM4eVCWQIAxenAEwkZBYjw2ddQQM7g90XV5dU
- mUy6uFBz/lUjU49jvKUmMhYRCisEPzMy9FwQthZOTPv33/lqNNPsFy4bHQyWfWtVLQwpXZOhxtL
- PDwA=
+ bh=h6gSNN05fajRDMjzeAtSKiC5N+3h1KTKuWP9lkXfrOg=;
+ b=owGbwMvMwCWWvDb1VEXc8j+Mp9WSGLIFuffkWTifmaTaYZHXr/dSO++YScfiz8nLHWc/Vr66j
+ X9tbJRjRykLgxgXg6yYIguXv/g/ax2eb0cEWu/DzGFlAhnCwMUpABPpa2P4H3AlL6ls2wHFWSmx
+ KUZ/4/JTNsfq2713u+ump/trnlAgO8P/iBavBRrq/wTWVGmdfLOqaIsDp2TDntRzRUKpv7bFCfP
+ yAQA=
 X-Developer-Key: i=junhui.liu@pigmoral.tech; a=openpgp;
  fpr=15B30CC69C4BF0CC3C08F85A2A90CDC122DF37BF
 X-ZohoMailClient: External
@@ -127,133 +126,122 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the DDR controller node and mark the UART, I2C EEPROM, pinctrl
-controller, I2C pin configuration and required clock and reset providers
-for use before DRAM initialization.
+Enable the clock, reset, pinctrl, I2C and EEPROM support needed to read
+the DDR part number, along with the K3 RAM driver for LPDDR5
+initialization.
 
-Add a binman description for spl/u-boot-spl-mkimage.bin, combining SPL
-with the external LPDDR5 PMU IMEM firmware and wrapping the payload in
-a SpacemiT K3 boot image header.
+Place SPL at 0xc0801000, leaving 4 KiB at the start of SRAM for the boot
+image header. Limit SPL to 256 KiB and allow another 64 KiB for the DDR
+PMU firmware, placing BSS after this reserved area at 0xc0851000.
+Reserve 4 KiB for BSS and set the initial stack top to the end of the
+512 KiB SRAM window at 0xc0880000.
+
+  0xc0800000 +-------------------------+
+             | smtimage header         |   4 KiB
+  0xc0801000 +-------------------------+
+             | SPL + DDR PMU firmware  | 320 KiB budget
+  0xc0851000 +-------------------------+
+             | BSS                     |   4 KiB reserved
+  0xc0852000 +-------------------------+
+             | Free space              |
+             | GD, early heap, stack   |
+  0xc0880000 +-------------------------+ <- stack top
 
 Signed-off-by: Junhui Liu <junhui.liu@pigmoral.tech>
 ---
- arch/riscv/dts/spacemit-k3-binman.dtsi | 24 +++++++++++++
- arch/riscv/dts/spacemit-k3-u-boot.dtsi | 66 ++++++++++++++++++++++++++++++++++
- 2 files changed, 90 insertions(+)
+ configs/spacemit_k3_defconfig | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/arch/riscv/dts/spacemit-k3-binman.dtsi b/arch/riscv/dts/spacemit-k3-binman.dtsi
-index f1c1c3ee6fd..3f77868a90c 100644
---- a/arch/riscv/dts/spacemit-k3-binman.dtsi
-+++ b/arch/riscv/dts/spacemit-k3-binman.dtsi
-@@ -4,3 +4,27 @@
-  */
- 
- #include "binman.dtsi"
-+
-+&binman {
-+#ifdef CONFIG_SPL
-+	spl-img {
-+		filename = "spl/u-boot-spl-mkimage.bin";
-+
-+		mkimage {
-+			args = "-T", "smtimage", "-n", "k3";
-+
-+			u-boot-spl-ddr {
-+				type = "section";
-+
-+				u-boot-spl {
-+				};
-+
-+				lpddr5-imem {
-+					filename = "lpddr5_imem.bin";
-+					type = "blob-ext";
-+				};
-+			};
-+		};
-+	};
-+#endif
-+};
-diff --git a/arch/riscv/dts/spacemit-k3-u-boot.dtsi b/arch/riscv/dts/spacemit-k3-u-boot.dtsi
-index 278b36acc79..99ff9141525 100644
---- a/arch/riscv/dts/spacemit-k3-u-boot.dtsi
-+++ b/arch/riscv/dts/spacemit-k3-u-boot.dtsi
-@@ -8,3 +8,69 @@
- &maplic { status = "okay"; };
- 
- #include "spacemit-k3-binman.dtsi"
-+
-+&{/soc} {
-+	memory-controller@cb000000 {
-+		compatible = "spacemit,k3-ddrc";
-+		reg = <0x0 0xcb000000 0x0 0x01000000>,
-+		      <0x0 0xcc000000 0x0 0x01000000>;
-+		spacemit,apmu = <&syscon_apmu 0x4e8>;
-+		bootph-pre-ram;
-+	};
-+};
-+
-+&i2c2 {
-+	bootph-pre-ram;
-+
-+	eeprom@50 {
-+		bootph-pre-ram;
-+	};
-+};
-+
-+&i2c2_1_cfg {
-+	bootph-pre-ram;
-+
-+	i2c2-1-pins {
-+		bootph-pre-ram;
-+	};
-+};
-+
-+&osc_32k {
-+	bootph-pre-ram;
-+};
-+
-+&pinctrl {
-+	bootph-pre-ram;
-+};
-+
-+&pll {
-+	bootph-pre-ram;
-+};
-+
-+&syscon_apbc {
-+	bootph-pre-ram;
-+};
-+
-+&syscon_apmu {
-+	bootph-pre-ram;
-+};
-+
-+&syscon_mpmu {
-+	bootph-pre-ram;
-+};
-+
-+&uart0 {
-+	bootph-pre-ram;
-+};
-+
-+&vctcxo_1m {
-+	bootph-pre-ram;
-+};
-+
-+&vctcxo_24m {
-+	bootph-pre-ram;
-+};
-+
-+&vctcxo_3m {
-+	bootph-pre-ram;
-+};
+diff --git a/configs/spacemit_k3_defconfig b/configs/spacemit_k3_defconfig
+index 9bf582564d0..03fad17bc1a 100644
+--- a/configs/spacemit_k3_defconfig
++++ b/configs/spacemit_k3_defconfig
+@@ -8,8 +8,17 @@ CONFIG_ENV_SIZE=0x10000
+ CONFIG_ENV_OFFSET=0xa0000
+ CONFIG_DM_GPIO=y
+ CONFIG_DEFAULT_DEVICE_TREE="spacemit/k3-pico-itx"
++CONFIG_SPL_SYS_MALLOC_F_LEN=0x20000
++CONFIG_SPL_STACK=0xc0880000
++CONFIG_SPL_TEXT_BASE=0xc0801000
++CONFIG_SPL_BSS_START_ADDR=0xc0851000
++CONFIG_SPL_BSS_MAX_SIZE=0x1000
+ CONFIG_SYS_BOOTM_LEN=0xa000000
+ CONFIG_SYS_LOAD_ADDR=0x102000000
++# CONFIG_SPL_SHARES_INIT_SP_ADDR is not set
++CONFIG_SPL_HAVE_INIT_STACK=y
++CONFIG_SPL_SIZE_LIMIT=0x40000
++CONFIG_SPL=y
+ CONFIG_DEBUG_UART_BASE=0xd4017000
+ CONFIG_DEBUG_UART_CLOCK=14700000
+ CONFIG_TARGET_SPACEMIT_K3=y
+@@ -17,13 +26,19 @@ CONFIG_ARCH_RV64I=y
+ CONFIG_CMODEL_MEDANY=y
+ CONFIG_RISCV_SMODE=y
+ CONFIG_RISCV_ISA_ZICBOM=y
++# CONFIG_SPL_SMP is not set
+ CONFIG_STACK_SIZE=0x100000
+ CONFIG_FIT=y
+ CONFIG_BOOTSTD_FULL=y
+ CONFIG_SYS_CBSIZE=256
+ CONFIG_SYS_PBSIZE=276
+ # CONFIG_BOARD_INIT is not set
++CONFIG_SPL_MAX_SIZE=0x40000
++# CONFIG_SPL_BINMAN_UBOOT_SYMBOLS is not set
++CONFIG_SPL_I2C=y
++CONFIG_SPL_DM_RESET=y
+ CONFIG_CMD_TLV_EEPROM=y
++CONFIG_SPL_CMD_TLV_EEPROM=y
+ CONFIG_CMD_GPIO=y
+ CONFIG_CMD_I2C=y
+ CONFIG_CMD_MTD=y
+@@ -40,6 +55,8 @@ CONFIG_ENV_IS_IN_SPI_FLASH=y
+ CONFIG_NET_LWIP=y
+ CONFIG_NET_RANDOM_ETHADDR=y
+ CONFIG_SYSCON=y
++CONFIG_SPL_CLK=y
++CONFIG_SPL_CLK_CCF=y
+ CONFIG_CLK_SPACEMIT=y
+ CONFIG_CLK_SPACEMIT_K3=y
+ CONFIG_SPACEMIT_GPIO=y
+@@ -47,6 +64,7 @@ CONFIG_DM_I2C=y
+ CONFIG_SYS_I2C_SPACEMIT_K1=y
+ CONFIG_MISC=y
+ CONFIG_I2C_EEPROM=y
++CONFIG_SPL_I2C_EEPROM=y
+ CONFIG_SPI_FLASH_GIGADEVICE=y
+ CONFIG_SPI_FLASH_WINBOND=y
+ CONFIG_SPI_FLASH_MTD=y
+@@ -56,12 +74,16 @@ CONFIG_DWC_ETH_QOS_SPACEMIT=y
+ CONFIG_PHY_REALTEK=y
+ CONFIG_PHY=y
+ CONFIG_PINCTRL=y
+-CONFIG_PINCTRL_SPACEMIT_K1=y
++CONFIG_SPL_PINCTRL=y
++CONFIG_SPL_PINCTRL_SPACEMIT_K1=y
+ CONFIG_DM_PMIC=y
+ CONFIG_PMIC_SPACEMIT_P1=y
+ CONFIG_DM_REGULATOR=y
+ CONFIG_DM_REGULATOR_FIXED=y
+ CONFIG_DM_REGULATOR_SPACEMIT_P1=y
++CONFIG_RAM=y
++CONFIG_SPL_RAM=y
++CONFIG_SPL_SPACEMIT_K3_DDR=y
+ CONFIG_DEBUG_UART_NS16550=y
+ CONFIG_DEBUG_UART_SHIFT=2
+ CONFIG_DEBUG_UART_ANNOUNCE=y
+@@ -70,3 +92,4 @@ CONFIG_SYS_NS16550_MEM32=y
+ CONFIG_SPI=y
+ CONFIG_FSL_QSPI=y
+ CONFIG_TIMER_EARLY=y
++CONFIG_SPL_LIB_RATIONAL=y
 
 -- 
 2.56.1
