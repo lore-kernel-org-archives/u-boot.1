@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F22B606A32D
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 694BD606A32F
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:20:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=IMPZd7QY;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=d3MGdGa4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=I0MTbbii;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=QJNhGyaD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DE8B186782;
-	Thu,  3 Dec 2026 17:19:57 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 424DE861B0;
+	Thu,  3 Dec 2026 17:20:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id witfGBUh8gBo; Thu,  3 Dec 2026 17:19:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 13BD186778
+ id qEMwkmjSyGyb; Thu,  3 Dec 2026 17:19:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2808C8679E
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318396;
-	b=VSEyowm7qnEvjEVUu131ONVzmZAmovOYTj5mUBV4FhgBv49g/+UNxBBxkajWZsZwvPRW
-	 sloXwPr8KhrAZetmd5E93fdbkYemOar7E4mgSrvo/gMbil01QDFYQt4tYVHNNhXYSjZNS
-	 V3dVa8gbPp3p+DplyhfV8vhDOx9xB5pSUGcRjwRJ1NkgzN/angqsVTEquQhFa+tlDdBiw
-	 9R5UBlIypWk4G1DzxZ51ByAz0cZ/DYdjwfT/+lCWTnuOV4bjq9ok3zfh0VzR/eX3fhY76
-	 WFB0cYd8AiHm9qaMmqdB3CzjHerif8bC0C0jZQ+yvvCGwfbeRCD4githrPaz0jar36Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318399;
+	b=Og6twLkWdTk5HncJb+kzctmdcHw2ZAwfvjt7t0gT+a/2Z6S+7W63fR300mBwSBA0EncE
+	 3HwAy8eK+Qp49bUumqzT3VQjvbNTyLNFKW2fbngqv+6yhPcLC/IaZBmqCcGlK/oQG6Kvz
+	 HZi/ykfIv7zokwGnYMHUMkqFOP/X5RdiLIm/jMFPiSzn1fOvQ7Xq7PzX5Quqd3fDH8Z3u
+	 ddfnGFvSwbcEU0ihmS+UQZAIY6NhtvR5M6FG8bg58ztJJ0PSDuu5Vcbat2voqYUw0UKCN
+	 OlWIVCRANVLyKuzHuEO2xmVcNkXQJkgvQPoIqhz0Govog9qzxG+YTEMDPA6R4WVxQGQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796318396;
+	c=relaxed/relaxed; t=1796318399;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=firUyxtO9KLRMcFx16aO8Scj7YJsAy+Cv+h0WgfxJdo=;
-	b=OGtiht/ZJwIgYPtYRTEX1OedgmYcvEkUBMW7y7d49FAI2wiJ0ZpQdpHnTSGNWsDJJMZl
-	 gbAUT34ClXeSoU+DxpUxpfHftJMBd0RhU4BcSPBYi6m1cH/xIDvdmiZHzajqknb77kKrV
-	 fn7YaECojxjUElTgvj/qzlk9a8WmMOW6EHSLHtQ2A/RG+v41el50eep+NpY4JBZx4SS6X
-	 F7+vjwaAlybs4FliO+DMAGDtoVmf12FCFbp6v1KtX5h+edw9M9IVVpMuUtFJ7kxBbRooa
-	 +gNio9Cx7Cnay0JM6qkXOxMJPGAuAYDkqunSohoKalMsKC/d5a5bC3s6bNzvhQd8I3A==
+	bh=lEY710OvZatuiQ88Rqbe3DFeYmoAL+mpbywTTyVyuTQ=;
+	b=AbS03w0ao3Ly9yq7bfRkTJJlHY7xlNgzL+bzi+iEdjY125qW/Z7c+p/8NpHtBpoMwyMB
+	 7e9SgDbf0sj60h7ZpDA5DDMfuVGksyGPlmwPqYZkoQUqDahO346U40XnVyVfzUkAN2xPK
+	 ZYs8fiQGbwn2IOz+ki3T8IOvDJL9NOUTq+wssB1B5PxxdApehdY3lUJQx40rLUZW7Ys3P
+	 iSxnUfcPPvXdiGkOaxAhYuo9rvYypqJAyfT/NpY7ju7wtxAGX5H3Fx/Qyni0ti+e6hhm2
+	 R8uvY+yzNTsMR1Ot7ZG5C011QAj2N460LMY/k7CcaAzRB4yeiB4jCREU8NBTyDh4UAA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796318396;
-	bh=firUyxtO9KLRMcFx16aO8Scj7YJsAy+Cv+h0WgfxJdo=;
+	d=lists.u-boot-project.org; s=default; t=1796318399;
+	bh=lEY710OvZatuiQ88Rqbe3DFeYmoAL+mpbywTTyVyuTQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=IMPZd7QYDHXj9XcVCylwwybA/xcu/V/btCh8RV9ADivKxBOXCAr7I8xfDidYhRK/m
-	 xDn2/Ea4dd9aF6yu3b/fklsYmWCbv+LQbVWIrJc/Rwk02fxHSA0vyLAjobOw1kNDB+
-	 xMnQ2Y7AQOWfk2vzeOPp/gURclah5y8C89I4JrJ17Y2sEJ0ZEdGEFtq2VYr+Hw5snB
-	 hgdvHO6le2uGtdDnzsw7rG1MUSOfsrlEdUPrhrK701ecTq3fIBpNGq4s5viarcC2mf
-	 EnDrNFdWHAwROzeZYI8jVDSxjCUKeySR0dyvQgq5XvTui965kwEWrpR43Og8EqaPgt
-	 eW4iGuxHLH9Fw==
+	b=I0MTbbiiUEgASv9EQLxO0dRb0q5X+QPGzyDgMdRSIhuAw9fKSCEjfZNddvMgSlfjX
+	 o82BfyHLz2e5rc3CEDi/n6f9F0igrFX6SZ6B1RytVkLedx2pE+rjLmEXJgZZygWim1
+	 L9xvyoSAsIx23v186XFyG4DKBHnQ2AzJNgdhm3/QXzatCJ3N7Sw2X+gyb06QBk/ZiW
+	 pTyOG9Z1aytLE85H9SzPU7KAfm2wBn/EIaCWASvUu+7cvn1o+P4xqvHfw4do62ypqS
+	 K4arjR50hd0t6DaIouFERNgH5qcyvZJdUjrIatL4Kl3T5vG6uoq5OS4M5oNa0Q/QbZ
+	 /JLKSHOHUVq3Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 13BD186778;
-	Thu,  3 Dec 2026 17:19:56 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 022DC2B0
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2808C8679E;
+	Thu,  3 Dec 2026 17:19:59 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7C86C3DB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E870B4051D
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:34 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6EB8940346
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id E_xTN57raz0D for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 17:19:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1928440486
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2t6y1Ujlhp6g for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 17:19:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6ACA840344
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
+ client-ip=2a00:1450:4864:20::42e; helo=mail-wr1-x42e.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=d3MGdGa4
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
- [IPv6:2a00:1450:4864:20::32c])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1928440486
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:33 +0000 (UTC)
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bb6886d30aso27465e9.3
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:33 -0800 (PST)
+ header.b=QJNhGyaD
+Received: from mail-wr1-x42e.google.com (mail-wr1-x42e.google.com
+ [IPv6:2a00:1450:4864:20::42e])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6ACA840344
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:34 +0000 (UTC)
+Received: by mail-wr1-x42e.google.com with SMTP id
+ ffacd0b85a97d-4a358881793so70430f8f.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796318372; x=1796923172;
+ d=amarulasolutions.com; s=google; t=1796318373; x=1796923173;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=firUyxtO9KLRMcFx16aO8Scj7YJsAy+Cv+h0WgfxJdo=;
- b=d3MGdGa4J30qXj5TKV7bfgv3r8AJAuhQR9mdUdHnPRRpeLpUDa3PjpVov58RswOo02
- PgN3tR7TJifDp6J89pdGtZBPBE5cOXE4g+6bJwzh0f9LEsBKA9w5NakLhdyDRwQfqPRY
- QPuJM1bQ8XEqDFYABIWtea24o/C+tlYFIPIp8=
+ bh=lEY710OvZatuiQ88Rqbe3DFeYmoAL+mpbywTTyVyuTQ=;
+ b=QJNhGyaDdv94XHQeqIkLTMcWTuT/UTx8etl1poWx3pxlv+4ST2yJsAdtr/8s1dvL+l
+ WwKWlh1cTT1m3I0SsW6360Iwa8bJ+b4enR859dBvgXGs5vU1TMRhPDll/5mOmxpreVUC
+ qE6R8dpL0XnrpqllwGP3w4V9E3VZ1e3E1n6F0=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796318372; x=1796923172;
+ d=1e100.net; s=20260707; t=1796318373; x=1796923173;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=firUyxtO9KLRMcFx16aO8Scj7YJsAy+Cv+h0WgfxJdo=;
- b=1J2j8UTKco54dvLp7ZJ+DAkS/CpGb3X9ZLBxfCiOeAV3G9lsYw4gveP7BCN3kgI5Ui
- hjkE8xmDEN4XkNCPmq8i0hUiHfh4IjYsT1gtaoHROHAetoAIgH5XIodHGd0b+oxymMU8
- wx5izDuiQa/4dPRj7GNhgEbGlx1v5KsdxckOMR31/LGLyJGc+26J3QBEqnaR4VeYcv2C
- L8YmBIW6KOy9j8XViMdfYxWr3pzjm0cQTUYFaKgrwTbT1PUfIwR8WtMl8AACbSpnrFyp
- Plci0QDmKjyYSfPkf/iXt5r2bIaoHLsnZMaN19wU4yWFcnd17EqTVumPEelzCgLbZjAz
- lK2g==
+ bh=lEY710OvZatuiQ88Rqbe3DFeYmoAL+mpbywTTyVyuTQ=;
+ b=TKvH7dihUHFbmqbALR4f5qKiklh11ayWxC3IXDYf8RtH9koTaxi00f4xwTXTNmqtD0
+ 0nhr1ugjQ3XDfn/NTauujawfb7NQCKLlDyqUzHIGOKCFGCMHrwLfi28YxcoeAFbxItDC
+ 7imU1BUOzblpfY5MMe45Wy5pDTzY0p8RCyYA2kuFk6QDlNZFP8z/gzqwbbM67fifQSnI
+ BJTWYagrhYVWizLglqxQY7QICUd2BWK4Xs15LknZiGGg+wZNCVWR/2uCFqBJAGew+HjI
+ HTjSf0V5K2G/0/lT9bT/Mwk//dC3Oijh1YE5aJhiwqnP/AL7CpxrESauH0tN/mx/AJNO
+ bctA==
 X-Forwarded-Encrypted: i=1;
- AL+hErECKRTPAU3EaJ98wmSQuhG/n5YXS0gDQW+Teq8+XyjgKTreYpHCnoy2hKioqE5IX33j92ikj3M=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z88fIWZLnBVhkcjkeUbqE2jDVMHSkdWEaffPiWO3ee8sTbxHtHH
- i8sakUmsSb+lzu+DzTNsQUOSnNDKSlMeLR86oMrfhezJ3gwfpr4YvLh8QvV073zXzAs=
-X-Gm-Gg: AZFdTZfDnD+KBa+pouTWQCRvI1TVLNE/eVaarF2D3a1tkmq56fGXspscbDHMlsFphCb
- l7R+l2s5evvmjpwuORkBgjTbqlUnNtpGPQ1H6kq7sX8pM/v8rQrnzCy2rPjg6Uc7CD2TxBhiB/T
- +s44C6KK3EEpxN7nw0L1Y8pk5D+c/B2/iuVTvDOt/TGQWHdR7f2G6+itLDl8LFW1Prkrn0b1eaS
- RWfi5lnPhl/XFMDtLYb4yPQuRw8NTsB5+EWhgl0Fi+HUPUuZQjESzzMndIXavMMT304R+OCGzLG
- qpEQDEmM6ZYR+qvWbK1sipWKJgFnGjGLZ6TdcsPYWh+4Lb+1zwC3RLD55FpWWmjsDi5qYWKGyva
- 1XbEl8zh5NE6Zd2p2nlU2Q1D4uGuCdoTgaXyH5u1JVlgOtMlK07zwK2DmWWjzjeQy01s3CIHMOF
- J1T2xFylLcXSXt2CVCDoMbZFkTaF1yB2xfdoI/dvEU8w/YjpMV1QmSKJol1e0rVC4JvP93j2uYg
- 85ktl/vNwW3bdQfNvJxAUsRS8SCEeN4WsTrbOmlPJJvLIrPYj62JcrHZH2rHCno0tsXplO60zl1
- 487nGsMC5mx5NNKzAeAhnStRwh7Yyuf7NlaC+OkL1iDn2Q4r4D68r32gJvxKlkqGphVozkB0VYm
- eufVWyrVzImOTf7GTSx0o+qzSYcnB3WzvoJF4MroYNf7jiOwUTLbhyIZ8s04AGGuH+ItnEnwmIk
- DgI2yuglonbPdxPQqH1k68Ba5m4w==
-X-Received: by 2002:a05:600c:4e16:b0:4bb:6f77:1e35 with SMTP id
- 5b1f17b1804b1-4bb88810991mr914917175e9.21.1796318371800; 
- Thu, 03 Dec 2026 09:19:31 -0800 (PST)
+ AL+hErFFAwbAMGrwXHZ3P0y0FEi83kkJXXUbtmkJA6pxC5o3INT22tLFyipyWRc9+2PhgX2/8c2bb1k=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/b7BccsezqTYBIIhdWBQEkgrOsDt3ouNXDZl0VZDp/PZejrZCf
+ nBhNA2CuQdn5iK9zMVGUfnpf2Ye5it+OenHO9kGIEJBgxrXb67o4vA5cd6U0vnR6cGQ=
+X-Gm-Gg: AZFdTZdF5mw8rSGhncopvCl0wSHqwFOLKwaMVB3z1bIeyKRml/44Imp6+CjSKoUOx09
+ tzJ1M4yKVLc5i2zjIiOYVr/C/FlbjnuVtJSjI33kqwwGhC+CFDzJ3xB6iJIQ1eussfN2JXYt5IY
+ HObPImtFw70Oukeshb52Pq9lySXFe7erNqBVNSN0ZX6p7TItEFR5QKscSUi+PTnAC+RYYtIKpVt
+ SPMeyCibMIFE2RwXQ9vdbGdLKA8z+0+3iD+33d2hubWUYcbIHbD9KVlR+Z4eFwy2S73DbtCzzyr
+ FCJCAhMhLml+ekvGUlsCDnwVqBJhFWcHX3HwW2uWHt8l70BrP8HT4YoGJcP9Uyh4uloQZlL5XSp
+ LaSpEv5spLnDuUrLPue/dQtr3Czp5C6IeUlfD6EcZiLCK+/NK/x95Hb0XiUm2j5yR79LXgwLzXi
+ LlHQQmG5jljVMsW/CLXthP2o2AKUn7LcgmLb12mjkUraXe5rGaaWpd2vm+e9+/sK0kHozwGzfNg
+ BcIV/UtBvHSdMaqxzOceZ6Jy23BdG3OutaxALNXVgWaBf4GzxfCroyLYJjqAD2my772AeIy77B3
+ exi1bgA2A6JDM56nTVFFa94mGV2abVj15aR/wKOYFCUCW46ozZd1/LNPeaTPot4Io2rOFkw+XVR
+ c+ZMYF0RrmY/2xbNm+LkzWX0Nyyz4TAw3NcOGn8PHFFCicmI+RhzeumHOToPwT/5cl2zv9xUxSM
+ LvE7rzQe4vbWXml/lzImRWdSGmMQ==
+X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id
+ ffacd0b85a97d-4abb5fa17f2mr92154839f8f.40.1796318373271; 
+ Thu, 03 Dec 2026 09:19:33 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.30
+ ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 09:19:31 -0800 (PST)
+ Thu, 03 Dec 2026 09:19:32 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Patrice Chotard <patrice.chotard@foss.st.com>,
  Patrick Delaunay <patrick.delaunay@foss.st.com>
 Cc: michael@amarulasolutions.com, Yannick Fertre <yannick.fertre@foss.st.com>,
  linux-amarula@amarulasolutions.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Tom Rini <trini@konsulko.com>, David Lechner <dlechner@baylibre.com>,
- u-boot@lists.u-boot-project.org (open list)
-Subject: [PATCH v4 19/29] splash: make splash_video_logo_load() available to
- boards
-Date: Thu,  3 Dec 2026 18:18:04 +0100
-Message-ID: <20261203171852.62649-20-dario.binacchi@amarulasolutions.com>
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
+Subject: [PATCH v4 20/29] arm: stm32mp: move FWU multi-bank support to SoC code
+Date: Thu,  3 Dec 2026 18:18:05 +0100
+Message-ID: <20261203171852.62649-21-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
 References: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
@@ -167,69 +166,59 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Boards providing their own splash_screen_prepare() to load the splash
-image from a board specific location have no way to fall back to the
-built-in logo when that image is missing.
+The FWU multi-bank support, i.e. the boot index read from the TAMP
+backup register and the selection of the partitions of the booted bank,
+only depends on the SoC and the TF-A, so it is not specific to the
+STMicroelectronics boards.
 
-Export splash_video_logo_load(), which copies the built-in logo to
-the "splashimage" address, so that they can use it as fallback.
+Move it from board/st/common to the SoC code, renaming it to fwu.c as
+the stm32mp_ prefix is redundant there, so that other vendor boards can
+use it too.
+
+No functional change intended.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Reviewed-by: Tom Rini <trini@konsulko.com>
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
 
 ---
 
-(no changes since v2)
+(no changes since v3)
 
-Changes in v2:
+Changes in v3:
 - Add Reviewed-by tag
 
- common/splash.c  | 4 +---
- include/splash.h | 9 +++++++++
- 2 files changed, 10 insertions(+), 3 deletions(-)
+ arch/arm/mach-stm32mp/Makefile                               | 1 +
+ board/st/common/stm32mp_fwu.c => arch/arm/mach-stm32mp/fwu.c | 0
+ board/st/common/Makefile                                     | 1 -
+ 3 files changed, 1 insertion(+), 1 deletion(-)
+ rename board/st/common/stm32mp_fwu.c => arch/arm/mach-stm32mp/fwu.c (100%)
 
-diff --git a/common/splash.c b/common/splash.c
-index 8a65ae597771..5502b4f5452f 100644
---- a/common/splash.c
-+++ b/common/splash.c
-@@ -70,7 +70,7 @@ static struct splash_location default_splash_locations[] = {
+diff --git a/arch/arm/mach-stm32mp/Makefile b/arch/arm/mach-stm32mp/Makefile
+index 853469f3c503..e22207465658 100644
+--- a/arch/arm/mach-stm32mp/Makefile
++++ b/arch/arm/mach-stm32mp/Makefile
+@@ -22,4 +22,5 @@ ifndef CONFIG_XPL_BUILD
+ obj-y += cmd_stm32prog/
+ obj-$(CONFIG_CMD_STM32KEY) += cmd_stm32key.o
+ obj-$(CONFIG_TFABOOT) += boot_params.o
++obj-$(CONFIG_FWU_MULTI_BANK_UPDATE) += fwu.o
+ endif
+diff --git a/board/st/common/stm32mp_fwu.c b/arch/arm/mach-stm32mp/fwu.c
+similarity index 100%
+rename from board/st/common/stm32mp_fwu.c
+rename to arch/arm/mach-stm32mp/fwu.c
+diff --git a/board/st/common/Makefile b/board/st/common/Makefile
+index 36dfaddfa0eb..122b13c3aa8d 100644
+--- a/board/st/common/Makefile
++++ b/board/st/common/Makefile
+@@ -9,7 +9,6 @@ obj-$(CONFIG_PMIC_STPMIC1) += stpmic1.o
+ ifeq ($(CONFIG_ARCH_STM32MP),y)
+ obj-$(CONFIG_SET_DFU_ALT_INFO) += stm32mp_dfu.o
+ obj-$(CONFIG_$(PHASE_)DFU_VIRT) += stm32mp_dfu_virt.o
+-obj-$(CONFIG_FWU_MULTI_BANK_UPDATE) += stm32mp_fwu.o
+ endif
  
- #include <bmp_logo_data.h>
- 
--static int splash_video_logo_load(void)
-+int splash_video_logo_load(void)
- {
- 	char *splashimage;
- 	ulong bmp_load_addr;
-@@ -90,8 +90,6 @@ static int splash_video_logo_load(void)
- 
- 	return 0;
- }
--#else
--static inline int splash_video_logo_load(void) { return -ENOSYS; }
- #endif
- 
- __weak int splash_screen_prepare(void)
-diff --git a/include/splash.h b/include/splash.h
-index 7671bd7e9c44..0a3ea0346030 100644
---- a/include/splash.h
-+++ b/include/splash.h
-@@ -61,6 +61,15 @@ static inline int splash_source_load(struct splash_location *locations,
- }
- #endif
- 
-+#if IS_ENABLED(CONFIG_VIDEO_LOGO)
-+int splash_video_logo_load(void);
-+#else
-+static inline int splash_video_logo_load(void)
-+{
-+	return -ENOSYS;
-+}
-+#endif
-+
- int splash_screen_prepare(void);
- void splash_get_pos(int *x, int *y);
- int splash_display(void);
+ obj-$(CONFIG_TYPEC_STUSB160X) += stusb160x.o
 -- 
 2.43.0
 
