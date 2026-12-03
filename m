@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84ACB606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89295606A334
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Gzt+ZJ82;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Sf2/gse6
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=k0gpR1Ot;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=PVV0c9LO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 53F738675D;
-	Thu,  3 Dec 2026 17:19:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D7D3686673;
+	Thu,  3 Dec 2026 17:19:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Q0MiVHidnM-j; Thu,  3 Dec 2026 17:19:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9BE468672F
+ id 0HipiAsg1_mu; Thu,  3 Dec 2026 17:19:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8824B86752
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318389;
-	b=TshPAc4OxNBGIELb/5W9KiHyivM4bVExspWLEEFMoF39m4KC5Fzm8Mv/dCqUuUWOn6aM
-	 pclniVQmurJEChmQE6tOgNebw/icr0piOcHUtCdvrc1CfKm3JK2ATVNdgOzW7YvzqM6Ev
-	 bqGLWvKZPVFBChbnv4WVCQN69pX4xzmis2zEDbf1Vnei9xPyehagvBLSj/N1dImhUJXT8
-	 X1OQLqX2SKvMJx/f35mGwe0UkIWt4o/HV6z695/Sl30KROClUoJk8qqfOWfAdqdokMbsa
-	 fCRlGvs/iSSm8hMOvhvBOBqRGT/pD86zyjrvP2+6ig3Kg1vyWJyWdIGJcOAq8ItguAQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318393;
+	b=C0yOj3ZrhUUEqhaxs3HQSU+4hLK1qfoiXq1kyV9p0qsuXXB4kB+Ov5x5pM4RrQtX9r9D
+	 i0n+fD1K9LF7PrClm9GpioiWo+kndTYIvFmuvVZZ+qRXv+cXvYF8DDKuatHgvRihRszYm
+	 K33AU7eRYTTFuAk3kDjNw1l7g5pvdeiafb0Y+V56dC/jwO0wqYw/YX28q8ga+WqN3M8MI
+	 P0oWE5dPySB+aPKVSv0A2ejOsthemjByiu3miJJo11eAxjxXwpFiZabhAb9P09LCjDp64
+	 MpxQrbNIkHu8MX1mxVotim0Au4g7dLA1IyThRAtcRIsdibgzqA1GG/jbRZ4HNkPFIIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796318389;
+	c=relaxed/relaxed; t=1796318393;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=mLeabquhLypPwGKl0y42DOfxQ184ltG1ldGGGUT4CXo=;
-	b=GG1F5pIVBVIy/NWXYHtG/ExetnlZEBeKw3J7YaQfryuPudeF58z6I+2X9+NltXiJ1ThY
-	 R8KsEalYrnrJPPYuhGHC3UD9xAG6CILp1/sIB5N6Lq+nUFs/3IA+0mYGUMKlnEl/xBXmW
-	 Xg+47RD4lt2EK+0IY3xs1TWsgApzdmCCT05cgYW6ktGfvfEBJFmhArx5vL9bhR9Qn0C6L
-	 JUp9TkMC5GVJ8qgIQxp82RM4AxXXouZ5j+sEymHvuhaQcGD8NEGU1nEqZtBhtN3r8fqCV
-	 I5ADsqa+6jU6m+vtTxiEvHdyRmbbcIv+v+PWoN7lMGwo+zSZeoGSxzWElGKdmIFy1Ig==
+	bh=tYqquPNi60jmN9Z0legA/bhrONNjIC49KfirirskFSk=;
+	b=e47Ehqq7nyrDoetU0DKZd/olhOGjwCtlBulL389yd3ozt1Jr0uZCyZmiwXcVl0SP4ada
+	 W3JKWKaNiTb2iXY/qTtWuHX2rQiUz60ZMeURtgxzuMV+pC1p3aEGVPOhJOCwVYQkNSyRJ
+	 EE+LpqN0n5uDJ7qX4Wcakx1LFlpqPEBySw8l3lSqE1/pTqZ76Nlkp5YzxOc4STeVHRH6m
+	 6SbgDd40xW+GujkCrxo0S9iWoAcjee3kabtlouQkzZR8OSv4U2S3Amc33UpMqqCOnuv7B
+	 RGBqlVaNsFeDNkDQTTLK0R0rEyWfhPpQMvW0kTmeOyoYtx/CaE+9xeKalbpkxgVhI+Q==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796318389;
-	bh=mLeabquhLypPwGKl0y42DOfxQ184ltG1ldGGGUT4CXo=;
+	d=lists.u-boot-project.org; s=default; t=1796318393;
+	bh=tYqquPNi60jmN9Z0legA/bhrONNjIC49KfirirskFSk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Gzt+ZJ829ZBe1PSxlCHt60lapNkCum+QuJjQiSIXk6j1NDmtx7yix4Nd4gYAPICd2
-	 GA1IZt6Rw1iTzaQO8RxV1sG+TjD23BRDlIc4UD7IoyChqdjpXec8G20umM0oOrr3VC
-	 +fRVrupjFQvZPfa5CXdwMLCpHXJCOtYpu1fi3zlirgdd/yyQZwaI8QqmmwPX+LF2FK
-	 CRyso23nT3nuFndsyx/x2A4XwyOshuftP45dwLhXcd0Dj2j+BkInK+tABoHOGMUCjr
-	 /eQCfJHlye9qpGK3hCI9XVZ5Ht1rMSMiblRdJU1tnedeAY64jfAqy8iaQqf+qqSbCj
-	 PYMITVgMSW7xw==
+	b=k0gpR1OtEQsG91tqrMBy+/7eLlJ/TrTEtOZzj2Ew0cOI3jExmaYAnYklZ77HHpqfd
+	 AynWEPbcpo2iwqnz325guEPqJpRTNM/Q0Sa1UZ3kCyw5ZbeULCdmpnDwXhOb2fBURC
+	 t77JfswIQhwCJkojXm/1xt6ISDIWh5wB7LDqW0C+Mtw4/lR5iHMmNTjY4jlP5fYwRL
+	 D8MoxqcKqZAHW1r729Gz8TzZBpn8zD8sgxT9WvSX3uo+6PcdvdY4fLzfUFRNUJdhyJ
+	 7FJ3Z6Xq+V+BCas+JgOUwVyJ1kOAVndwCdDZ4fxdac8Y1c9DQzEtD10PsR9mSDEKt4
+	 o3qNowjyi+NwQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9BE468672F;
-	Thu,  3 Dec 2026 17:19:49 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id C0E363DB
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8824B86752;
+	Thu,  3 Dec 2026 17:19:52 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 662713DB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B2BA361352
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:32 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 63B6A61352
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jWFHkHmBxM9n for <u-boot@lists.u-boot-project.org>;
+ id 2iO5w_MfUHfA for <u-boot@lists.u-boot-project.org>;
  Thu,  3 Dec 2026 17:19:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8CBB561330
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 490B36133C
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
+ client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=Sf2/gse6
-Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
- [IPv6:2a00:1450:4864:20::42a])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8CBB561330
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:30 +0000 (UTC)
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-491971ac844so79945f8f.2
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:30 -0800 (PST)
+ header.b=PVV0c9LO
+Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
+ [IPv6:2a00:1450:4864:20::42b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 490B36133C
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:31 +0000 (UTC)
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-4c84abcb7bdso62899f8f.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796318369; x=1796923169;
+ d=amarulasolutions.com; s=google; t=1796318370; x=1796923170;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=mLeabquhLypPwGKl0y42DOfxQ184ltG1ldGGGUT4CXo=;
- b=Sf2/gse6sBv3IdmRvC2tFOomnYxkWMyceqXCevveOCGLCSxIsHzLw8apKW9ec3qyjN
- zGlxKmZ7ruJA5US7i9vaGpu4QKhQUbFfod97yNEtxYTWOG5V59AmhTJQBlEAzWxh5ttl
- cULBKU/0PKNmFNFAuyLm7dUgYfE5w7N6pSZaM=
+ bh=tYqquPNi60jmN9Z0legA/bhrONNjIC49KfirirskFSk=;
+ b=PVV0c9LOmiwf7kbjpd051DUzibrcTo93yksTJL5hCKJA2wWnHKzSsmbndko+iycLgW
+ e7rB0kN53GuWhOWCmr2U1WegaXrYSby1Ij+jkHZZS9jlzY4kT8oMCwAqkD9BNMXPSsug
+ /deAT6n6ciLQfIuvxKixZyvNpjEfRAqbFalxI=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796318369; x=1796923169;
+ d=1e100.net; s=20260707; t=1796318370; x=1796923170;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=mLeabquhLypPwGKl0y42DOfxQ184ltG1ldGGGUT4CXo=;
- b=ImxSAQVePcfb5cMgRBjc5ShHzi4uDMfIlZ0lwfWH4G8Wf/tUpAo6Eb5wJsQBz3vJyF
- s6Wp2kvmrLR05jBe3ubZpUptAcnBKS6pn6RyeSBpKmUybW2OPH9MmpOQvXCup4bnpjcr
- rYXpy+nHO3885WiV8UsinG4ddW0P17fYDKIgwl8FnyhRmxT+cncObB5s31Qoa+/t61ir
- Lypw/1AAv8NHUXijlm2GrBrt6PYmtRXL72zoOq8XEw/x6aWbi0oGOiZoUx33ODsWZkzg
- sv4gB07r2ynbrHMHYshggR0hzwlanv6bzChBtPI7sw0jRGHAOLPhhCXFFeyKjgETsCcz
- l2KQ==
+ bh=tYqquPNi60jmN9Z0legA/bhrONNjIC49KfirirskFSk=;
+ b=KTbk/0nyn/4t5EFlvhccWaLybvUcB6rubtBWsOJMbfx/arsvqHGPlAFisBljZf3GoN
+ lcYcSyNxRpIUf5UBgUzQ6jKi/MssslMiCKMECaqtnVO4Foat18VRPFl1/L+U6cJ24hXd
+ 6artgJKJONV84/JMyVaBnr7BQxXXbnKUfj4613KSF3IXXZY/5TnZxjBc8kNCMIBAIKAd
+ tVAvnCv+eNypKOgpGd+XB20MDnGbkQFHa/qkltXRWmaOiWlTzDgtgPRr7944JjrT1+hN
+ cerVd5tHMcsOJB7Jib7ASmM3trfBC1rmZlkUA3Lm59KtCgaojl+Of8R2hsUQoxG+Nl+P
+ sn4Q==
 X-Forwarded-Encrypted: i=1;
- AL+hErEgmDriRSH0QHrFpCyoR5TL4xkCBdqo0iv9HPfu8QBT32wL9jM/2wZYSHk6A+eGR20jUIgClsg=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/X5gSF0/ouedOmuUXbareEJeJSVTqcd8plCv6Wwb0ikln0jGKU
- 2s53fMPbJvN4nk6C3xyKyDo2gKHtJiL1XEF6jwtXTFKd+Cx8QdU30zBl7EetEhoTRi4=
-X-Gm-Gg: AZFdTZcg+3sCfTSmZPNLf1dheNuHqIaDR4kZSSueg0FUSZPKwWILrA93NYyAQxaoccZ
- RgEGAbFG0pSHSPrlRA46zU1Hf0e8pKDN05GQQewhnlsWX/oaDqtcN5ZCIX7lS9IC1dlpw3irzwZ
- N18EYQR4vG7om7FvSVMuYqIGjCdc8NvntUJLcOwCe4zd9HLYjgeuZGgE7F9dhHwkAFqVoupe1ko
- 2eGcE3jRGhqqkA8g0RKq31DYhDCsTZ0DlUaA5JFaPMy5+Yw/myRk77sGr3LTiZ7KByYWW4JPNXs
- hOD0XT3p2pTUh7WCVk7tssjer1yRUl2hI+JEGjSy0w6hCWPIqjR6M+VebJls4fzX0mBjpWNUGje
- zGRvBcyeKKmF1eVzxYF/06rxxGyVmp6tmrtJUb9LE/wymnfZlyCiHgnhF5LMG/39KLngzpYHc2m
- xRqlXolAuH4SqiiMhaCLLGbjHu+9Hqssab1d2KfA+SIG4+ajcjXMowp8CKo03REFxJYG1mgqIUD
- AJER82jBSGwCiHrqYFvM+BTcEyzL7rLrlkED6XGZbQMmS9+b4BUKSBgp3+dgkfLmp4Ewjgdgde9
- 0/iyL/hami94S/rjG+GNc7ec0DEoZ7mQvtuzc55oTV6fOPI2bqMdJ3OiXlhNonvHsAUfbXyYKl1
- C44zKvdfadfxQjMNVG5fAI9m0Rxd3gSPBtXmWv+9MJRD9zH3gvkobnGEShqMNSfSXwiRlkuDvEi
- 5C/qgaZa2WuVu1cG8+Eu6TY8t+0Hc=
-X-Received: by 2002:a05:6000:4b15:b0:4bc:ae6f:3b64 with SMTP id
- ffacd0b85a97d-4bcae6f3c91mr42420682f8f.13.1796318368800; 
- Thu, 03 Dec 2026 09:19:28 -0800 (PST)
+ AL+hErFRKXlmqiHtihXwHHCn/hbIn78VhvL9gZ2wFAWEngmMy9ACIAFjn8i/b0d9ctbe/+qrPNtrXV0=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9za6UAbjva+apky4KT7VQdQJg0SyVjyzwxWzIg0qDTCWAtrBeM
+ sP2DmBnLIukwvwBBjsG0iJgG+WTQgdsk3oM8P80zmuN4At5zVLdoX5bVog14GdZ23Dw=
+X-Gm-Gg: AZFdTZchbjHOmG6+vnppo9tjh1eIfC+Y2a8oE++tQiBpRl10J9WlpbSzxWSzO85gukq
+ CD8F5m2Et4zfUp+EPUWN8tZrUPKib08+YNqsuiQml1gfmijHzWCcVSFseHLM8kWz750on7IyL+R
+ 4Fe2HN11V1wVFhDvRctw5zxDHdy1PyycuES0Sw2jkkxOEbs5+hYzttb1HCr3wpKD7633Yc/3Kwm
+ goPs1VB0t/dBp3tdT6bCLBTjBib3VCHSzjNR6wq0m6O0GygB48dYmtodKGrKANKCKgCK6NsHzeN
+ k2sky4b/YheZe0tm/fm2/DO6FscK/TtOdyjEZ/ijp/nTMvPVH2RW2vJpka7FzO2sz1M2WpzZJs8
+ 1p2aiX0illzBpMfymZUL82hFP8a6MyK6zigJhk8t3lpiM8s6PXbAPyQ1MD464IuRHhNX2PmGQrd
+ MwZu7sQW4vyEsOpnqKrVxCUDFOi8VLB+elQDdl0M2XA2OQlXpi4R3s8v8Gmt4mcbwZTk0MIJHjJ
+ v8FO4p7+sMxj9xk8oPbB34rM6DrkovFdU6NU9EZept+VzVVo/IsNBFU0gQl1evko5JA4zFdeOfz
+ Koo52XWXNaGw6RmOcqeYfAXCrneTW9+gu3nTe4CNXdxMjZLHFGOPLpVY+/RbC01JxsLf0F6sVfM
+ 0XkZtTl7Cso1fcxtSwx3Ny2OXDOd/fOKGaaLIkzBXWImaxFyEJA2a2OlMmIO7MbkRGZRYFbYrp5
+ PxiTU7EXYhbXIlHLOgXkCAhaH3cw==
+X-Received: by 2002:a05:6000:4704:b0:4a9:760f:183a with SMTP id
+ ffacd0b85a97d-4abb400aef0mr89483704f8f.32.1796318370247; 
+ Thu, 03 Dec 2026 09:19:30 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.27
+ ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 09:19:28 -0800 (PST)
+ Thu, 03 Dec 2026 09:19:29 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Patrice Chotard <patrice.chotard@foss.st.com>,
  Patrick Delaunay <patrick.delaunay@foss.st.com>
 Cc: michael@amarulasolutions.com, Yannick Fertre <yannick.fertre@foss.st.com>,
  linux-amarula@amarulasolutions.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Sumit Garg <sumit.garg@kernel.org>, Tom Rini <trini@konsulko.com>,
- u-boot@lists.u-boot-project.org (open list)
-Subject: [PATCH v4 17/29] arm64: dts: st: add Engicam MicroGEA-STM32MP257D-RMM
- LVDS display overlay
-Date: Thu,  3 Dec 2026 18:18:02 +0100
-Message-ID: <20261203171852.62649-18-dario.binacchi@amarulasolutions.com>
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
+Subject: [PATCH v4 18/29] arm: stm32mp: stm32mp2: move boot device environment
+ helpers to SoC code
+Date: Thu,  3 Dec 2026 18:18:03 +0100
+Message-ID: <20261203171852.62649-19-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
 References: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
@@ -163,117 +162,229 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an overlay for the variant fitted with the AM-1280800W8TZQW-T00H
-10.1" 1280x800 LVDS panel. Its touchscreen is connected over USB, so
-there is no touchscreen node.
+The environment location and the MMC environment device only depend on
+the boot device reported by the ROM code, so they are not specific to
+the STMicroelectronics boards.
+
+Move env_get_location(), mmc_get_env_dev() and the mmc_get_boot() helper
+to the SoC code, so that other vendor boards can use them too.
+
+No functional change intended.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Link: https://lore.kernel.org/r/20260923155333.610134-3-dario.binacchi@amarulasolutions.com
-Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
 
-[ upstream commit: 29ee49c0f82fffb8b0eed14b4ef3ff19ab89f455 ]
-
-(cherry picked from commit 535f863022c1f9491a2d224023f5a6e3419ebc6f)
 ---
 
-(no changes since v1)
+(no changes since v3)
 
- ...gea-rmm-overlay-am-1280800w8tzqw-t00h.dtso | 67 +++++++++++++++++++
- .../st/stm32mp257d-engicam-microgea-rmm.dts   |  2 +-
- 2 files changed, 68 insertions(+), 1 deletion(-)
- create mode 100644 dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-am-1280800w8tzqw-t00h.dtso
+Changes in v3:
+- Add Reviewed-by tag
 
-diff --git a/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-am-1280800w8tzqw-t00h.dtso b/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-am-1280800w8tzqw-t00h.dtso
+ arch/arm/mach-stm32mp/stm32mp2/Makefile |  1 +
+ arch/arm/mach-stm32mp/stm32mp2/env.c    | 82 +++++++++++++++++++++++++
+ board/st/stm32mp2/stm32mp2.c            | 71 +--------------------
+ 3 files changed, 84 insertions(+), 70 deletions(-)
+ create mode 100644 arch/arm/mach-stm32mp/stm32mp2/env.c
+
+diff --git a/arch/arm/mach-stm32mp/stm32mp2/Makefile b/arch/arm/mach-stm32mp/stm32mp2/Makefile
+index 8f2e641dcab6..f2def2d1283e 100644
+--- a/arch/arm/mach-stm32mp/stm32mp2/Makefile
++++ b/arch/arm/mach-stm32mp/stm32mp2/Makefile
+@@ -5,6 +5,7 @@
+ 
+ obj-y += cpu.o
+ obj-y += arm64-mmu.o
++obj-y += env.o
+ obj-y += rifsc.o
+ obj-y += stm32mp2x.o
+ obj-$(CONFIG_OF_SYSTEM_SETUP) += fdt.o
+diff --git a/arch/arm/mach-stm32mp/stm32mp2/env.c b/arch/arm/mach-stm32mp/stm32mp2/env.c
 new file mode 100644
-index 000000000000..7655c1bf56b1
+index 000000000000..9e7b5b882908
 --- /dev/null
-+++ b/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-am-1280800w8tzqw-t00h.dtso
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/arch/arm/mach-stm32mp/stm32mp2/env.c
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR BSD-3-Clause
 +/*
-+ * Copyright (C) 2026 Amarula Solutions, Dario Binacchi <dario.binacchi@amarulasolutions.com>
-+ * Copyright (C) 2026 Engicam srl
-+ *
-+ * Ampire AM-1280800W8TZQW-T00H 10.1" 1280x800 LVDS panel. Its touchscreen
-+ * controller is connected over USB.
++ * Copyright (C) 2023, STMicroelectronics - All Rights Reserved
 + */
 +
-+/dts-v1/;
-+/plugin/;
++#define LOG_CATEGORY LOGC_ARCH
 +
-+#include <dt-bindings/clock/st,stm32mp25-rcc.h>
++#include <config.h>
++#include <env_internal.h>
++#include <log.h>
++#include <mmc.h>
++#include <asm/arch/sys_proto.h>
++#include <dm/device.h>
++#include <dm/uclass.h>
 +
-+&{/} {
-+	panel-lvds {
-+		compatible = "ampire,am-1280800w8tzqw-t00h";
-+		backlight = <&backlight>;
-+		power-supply = <&reg_3v3>;
++enum env_location env_get_location(enum env_operation op, int prio)
++{
++	u32 bootmode = get_bootmode();
 +
-+		port {
-+			panel_in: endpoint {
-+				remote-endpoint = <&lvds_out>;
-+			};
-+		};
++	if (prio)
++		return ENVL_UNKNOWN;
++
++	switch (bootmode & TAMP_BOOT_DEVICE_MASK) {
++	case BOOT_FLASH_SD:
++	case BOOT_FLASH_EMMC:
++		if (CONFIG_IS_ENABLED(ENV_IS_IN_MMC))
++			return ENVL_MMC;
++		else
++			return ENVL_NOWHERE;
++
++	case BOOT_FLASH_NAND:
++	case BOOT_FLASH_SPINAND:
++		if (CONFIG_IS_ENABLED(ENV_IS_IN_UBI))
++			return ENVL_UBI;
++		else
++			return ENVL_NOWHERE;
++
++	case BOOT_FLASH_NOR:
++		if (CONFIG_IS_ENABLED(ENV_IS_IN_SPI_FLASH))
++			return ENVL_SPI_FLASH;
++		else
++			return ENVL_NOWHERE;
++	default:
++		return ENVL_NOWHERE;
++	}
++}
++
++static int mmc_get_boot(void)
++{
++	struct udevice *dev;
++	u32 boot_mode = get_bootmode();
++	unsigned int instance = (boot_mode & TAMP_BOOT_INSTANCE_MASK) - 1;
++	char cmd[20];
++	const u32 sdmmc_addr[] = {
++		STM32_SDMMC1_BASE,
++		STM32_SDMMC2_BASE,
++		STM32_SDMMC3_BASE
 +	};
-+};
 +
-+&framebuffer {
-+	clocks = <&rcc CK_BUS_LTDC>, <&rcc CK_KER_LTDC>,
-+		 <&rcc CK_BUS_LVDS>, <&rcc CK_KER_LVDSPHY>;
-+};
++	if (instance >= ARRAY_SIZE(sdmmc_addr))
++		return 0;
 +
-+&ltdc {
-+	status = "okay";
++	/* search associated sdmmc node in devicetree */
++	snprintf(cmd, sizeof(cmd), "mmc@%x", sdmmc_addr[instance]);
++	if (uclass_get_device_by_name(UCLASS_MMC, cmd, &dev)) {
++		log_err("mmc%d = %s not found in device tree!\n", instance, cmd);
++		return 0;
++	}
 +
-+	port {
-+		ltdc_out: endpoint {
-+			remote-endpoint = <&lvds_in>;
-+		};
-+	};
-+};
++	return dev_seq(dev);
++}
 +
-+&lvds {
-+	status = "okay";
++int mmc_get_env_dev(void)
++{
++	const int mmc_env_dev = CONFIG_IS_ENABLED(ENV_IS_IN_MMC, (CONFIG_ENV_MMC_DEVICE_INDEX), (-1));
 +
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
++	if (mmc_env_dev >= 0)
++		return mmc_env_dev;
 +
-+		port@0 {
-+			reg = <0>;
-+
-+			lvds_in: endpoint {
-+				remote-endpoint = <&ltdc_out>;
-+			};
-+		};
-+
-+		port@1 {
-+			reg = <1>;
-+
-+			lvds_out: endpoint {
-+				remote-endpoint = <&panel_in>;
-+			};
-+		};
-+	};
-+};
-diff --git a/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm.dts b/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm.dts
-index faedddc2c914..96b7cb6b5bc1 100644
---- a/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm.dts
-+++ b/dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm.dts
-@@ -43,7 +43,7 @@
- 		#size-cells = <2>;
- 		ranges;
++	/* use boot instance to select the correct mmc device identifier */
++	return mmc_get_boot();
++}
+diff --git a/board/st/stm32mp2/stm32mp2.c b/board/st/stm32mp2/stm32mp2.c
+index f2575339b990..96735fa9f8a1 100644
+--- a/board/st/stm32mp2/stm32mp2.c
++++ b/board/st/stm32mp2/stm32mp2.c
+@@ -7,12 +7,11 @@
  
--		framebuffer {
-+		framebuffer: framebuffer {
- 			compatible = "simple-framebuffer";
- 			clocks = <&rcc CK_BUS_LTDC>, <&rcc CK_KER_LTDC>;
- 			lcd-supply = <&reg_3v3>;
+ #include <button.h>
+ #include <config.h>
+-#include <env_internal.h>
++#include <env.h>
+ #include <fdt_support.h>
+ #include <led.h>
+ #include <log.h>
+ #include <misc.h>
+-#include <mmc.h>
+ #include <asm/global_data.h>
+ #include <asm/io.h>
+ #include <asm/arch/sys_proto.h>
+@@ -88,74 +87,6 @@ int board_init(void)
+ 	return 0;
+ }
+ 
+-enum env_location env_get_location(enum env_operation op, int prio)
+-{
+-	u32 bootmode = get_bootmode();
+-
+-	if (prio)
+-		return ENVL_UNKNOWN;
+-
+-	switch (bootmode & TAMP_BOOT_DEVICE_MASK) {
+-	case BOOT_FLASH_SD:
+-	case BOOT_FLASH_EMMC:
+-		if (CONFIG_IS_ENABLED(ENV_IS_IN_MMC))
+-			return ENVL_MMC;
+-		else
+-			return ENVL_NOWHERE;
+-
+-	case BOOT_FLASH_NAND:
+-	case BOOT_FLASH_SPINAND:
+-		if (CONFIG_IS_ENABLED(ENV_IS_IN_UBI))
+-			return ENVL_UBI;
+-		else
+-			return ENVL_NOWHERE;
+-
+-	case BOOT_FLASH_NOR:
+-		if (CONFIG_IS_ENABLED(ENV_IS_IN_SPI_FLASH))
+-			return ENVL_SPI_FLASH;
+-		else
+-			return ENVL_NOWHERE;
+-	default:
+-		return ENVL_NOWHERE;
+-	}
+-}
+-
+-int mmc_get_boot(void)
+-{
+-	struct udevice *dev;
+-	u32 boot_mode = get_bootmode();
+-	unsigned int instance = (boot_mode & TAMP_BOOT_INSTANCE_MASK) - 1;
+-	char cmd[20];
+-	const u32 sdmmc_addr[] = {
+-		STM32_SDMMC1_BASE,
+-		STM32_SDMMC2_BASE,
+-		STM32_SDMMC3_BASE
+-	};
+-
+-	if (instance >= ARRAY_SIZE(sdmmc_addr))
+-		return 0;
+-
+-	/* search associated sdmmc node in devicetree */
+-	snprintf(cmd, sizeof(cmd), "mmc@%x", sdmmc_addr[instance]);
+-	if (uclass_get_device_by_name(UCLASS_MMC, cmd, &dev)) {
+-		log_err("mmc%d = %s not found in device tree!\n", instance, cmd);
+-		return 0;
+-	}
+-
+-	return dev_seq(dev);
+-};
+-
+-int mmc_get_env_dev(void)
+-{
+-	const int mmc_env_dev = CONFIG_IS_ENABLED(ENV_IS_IN_MMC, (CONFIG_ENV_MMC_DEVICE_INDEX), (-1));
+-
+-	if (mmc_env_dev >= 0)
+-		return mmc_env_dev;
+-
+-	/* use boot instance to select the correct mmc device identifier */
+-	return mmc_get_boot();
+-}
+-
+ int board_late_init(void)
+ {
+ 	const void *fdt_compat;
 -- 
 2.43.0
 
