@@ -2,210 +2,156 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CC5606A32C
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:17:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E53F606A32C
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=w4QPsMpf;
-	dkim=pass (1024-bit key, unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=TEd10O/4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xzzVMAei;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=iS0cYLD6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A883886598;
-	Thu,  3 Dec 2026 17:17:57 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6A56F86030;
+	Thu,  3 Dec 2026 17:19:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qbAiYNBi4u0H; Thu,  3 Dec 2026 17:17:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6F0A4864C4
+ id JPFDc7ajcLum; Thu,  3 Dec 2026 17:19:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3B8A985ED4
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318276;
-	b=RMUTBj0BsIbT+rRSFjj0gsjJJQeDFdiTeMMkJgHmszBKNou8CzJcbyk00OdbJJ1iAL72
-	 NMuwu6d8z7KguOaBvgsQZZesEKoW/8pVhQcJ0pTpR9mGGs5nyBzn/qSfudJv2vNRzhYYh
-	 s6JYKGp1VU55iWQVfON6/3lOFC5izS599WE2+QPLCCi5VldzQMIXw/1xzvCwA/n+zPAE8
-	 WIxb3YpXPbsDOA96FYHyOK2rX3mC9J4WuSnymQ8TooEqvaIe9Sxgsau3sa+O60HaBlX51
-	 C5u6btklaULR0iSg0lqNewR87fU93DAo2we7/+Zf0EQcH7jong3GUNGBvc21fHnK5Xw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318346;
+	b=IBS0kuMzWDY+O8nDOQqE5a2FADAqHzrsiNk1fhHb+ozmwiaMbHM18Rxof/KYrQYmkddU
+	 y+rTzpcLI36gf48sothLHrZcs0z+jXnxmtgQlip6D+NqzSAkLJNxWfWQBHfCg++wwkLqI
+	 2iyigDvTVg8GbDKCP9ibxISQh5O4OZsnd0AJ+zJoWdGTkk5/GBc/dwbLZug/f+szngmSw
+	 8g14lGWuQKnmYKjnXNVm0i4GsIQL8CpDtEj51jNqUOZmM/ncRta17o3fK4pHOJFRZ+gqY
+	 Br9feDuKbN8LR3z1vxTy/ik1T3Xi8eoDP/zPl4xFvb0htkwX6jwutmIp5DVxm6qCUQw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796318276;
+	c=relaxed/relaxed; t=1796318346;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=yK3i+mEeMlRr6p+fEI4wk+F7dcoRHyq5ql/5OOYJbyI=;
-	b=JsBGXk2lKchORQmzWVE90Q1p2mvaLLwKk/zLGHDA/bZvhMFWxx548khvupNTkLh/eHbo
-	 2a/NfQ8J3r5QdEBSkTQK6FA4x9HUBt4hmQBk+Fs5BFGAcnFHh7u7GdgXZD53Q9MBDz0SG
-	 C0BYxBU/YeIX3/lovu8VGzSO9pdL5WzzD2iLIgkgoDLaIq+37KQzUW25YnSBNsbVBtqGl
-	 UjJjuuwu2FtVsX6cPSE1G+aXlWIdfFyGu2gMrvq5k3XPEMYTeUto40g/SSxXjZJ+ND7W+
-	 Q8pzaTlcLVOq6hyAbbXvAHUYDxHdaXWFVr2kJAss+HRRBxnE13iKp/dFuxgPi/Js2cw==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=3bifmVZHCvcfF8TLwx2JzPQOawLbLVQDbCffqHaPcJk=;
+	b=KET8KL3d/am/BrvXyvYMGPMTLEGbKeDkoRoXDr+Lsf+m2O/3hCA/vR4s4mjNp7HY7DXi
+	 W9qUPiqChkyT9TQzF8kIh0+w3x20Kr0xBGHfEf4w6mzDwgzJGOJnv6caCc+7ih6FhiaAQ
+	 jYA9QirHfLyh7TbpAVdHsh7BumicdiHgkOp2ph3avuNHx5GJZSrYurUjIJVLmBS+nBXKa
+	 yzeXxCn9wOWEenhOTqswk7P71ZHajYWZ+5qmISNnR58vJ8O1DfWaySl1PwYwCqRRIB3WR
+	 H/nxVgEW+nT5VeO4zpFuAddYp4EEHpEDdFs+HNDwxZkvGPxoSTmEJu18PiIk+c4S9KQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796318276;
-	bh=yK3i+mEeMlRr6p+fEI4wk+F7dcoRHyq5ql/5OOYJbyI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=w4QPsMpftZ6tK2lDoMS4SyqNtKHCAt+9St0sTYMka6+n4X6FjoLuTAg2Gygid47xT
-	 spRrDdfle3nB181Qif6iWWB9togmhyfRUM2wDPnoqhYdDApiRyDHi+qQmtnwrdtVj0
-	 ShpG247iuST3lEB2UFD1Qy8Zs/8vBVkL8GRgn6Z0VDYsjdl6Q9xGNEBVLShxlAcBi6
-	 8SM/er//pyuPHM7ZMGViANa+JmwyiZBZIby8Frr6Ky5gNI2Nf2xEAlVGVKBDjHAqUJ
-	 PiD+dHB27B7SnNiT4TBGknG6p2OwDcYYOUR9dyW6BWiEj0fBXhv2XN89woR5qLKVy8
-	 5GJCVK2Mo7iDQ==
+	d=lists.u-boot-project.org; s=default; t=1796318346;
+	bh=3bifmVZHCvcfF8TLwx2JzPQOawLbLVQDbCffqHaPcJk=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=xzzVMAeiEzz0Yw2pHQDp777zukdLyUnGx2pC7gr9z6JaGD49mMkfbwHpfHwbdxPDa
+	 SKdtuxw9IwPwNrxASU9Oh96BjqoyJjLgi4mj4bARHX1VDB3rGJG/FWdA1lCXyDAasI
+	 ZjVpPi9eM3IcbgzG1f/dG7qy7SYUjCJbuQwNx+MhqBW5Kz4oqVN3FuUrp43SDR2qfN
+	 MFVVir4jt4MN+bjPaNlDIUPf3Uisj1PnCcp2YRHVNME/1RdakGcEP6eB4f8s5extPB
+	 BRMvzUtlo4omhNKvjB+U56em8vkx9PX+3QYwaugSgGGD8onR+d5TKqwtRnfHAubAFA
+	 KWtaTYV9ajAew==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6F0A4864C4;
-	Thu,  3 Dec 2026 17:17:56 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 58D2C2B0
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:17:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3B8A985ED4;
+	Thu,  3 Dec 2026 17:19:06 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 745472B0
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4A5D640060
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:17:54 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6514940B1F
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ENlMYvB8s1-y for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 17:17:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 49ADF40344
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c201::3"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id W0rzStcpfG18 for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 17:19:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EB6C140AE6
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::436"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c201::3;
- helo=as8pr04cu009.outbound.protection.outlook.com;
- envelope-from=quentin.schulz@cherry.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=cherry.de
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256
- header.s=selector1 header.b=TEd10O/4
-Received: from AS8PR04CU009.outbound.protection.outlook.com
- (mail-westeuropeazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c201::3])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 49ADF40344
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:17:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cherry.de; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=yK3i+mEeMlRr6p+fEI4wk+F7dcoRHyq5ql/5OOYJbyI=;
- b=TEd10O/45L+1gNuJvjh6hMyM+H9jj0izzjh169uBZpq3JJW1t1774GVVIVM/fJMZ5E/x+Kp4TVSetmIQBXTTFlp+EpSdEjXTGG8o0hmz+/0/gEpz1FD91WlTbXqdmWmbYu9knfdelpJGL7BCclCKnGx0EDYbkCH9LH4Mma5gYjc=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cherry.de;
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com (2603:10a6:102:4ab::7)
- by PAWPR04MB11622.eurprd04.prod.outlook.com with HTTP via P2P;
- Thu, 3 Dec 2026 17:17:46 +0000
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d]) by PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 17:17:46 +0000
-Message-ID: <f01b8091-a33f-4f9e-be3b-7ffcb0201487@cherry.de>
-Date: Thu, 3 Dec 2026 18:17:44 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] lib: rsa: drop support for engines when OpenSSL
- doesn't support them
-To: Massimo Pegorer <massimo.pegorer+oss@gmail.com>,
- Quentin Schulz <foss+uboot@0leil.net>
-Cc: Philippe Reynes <philippe.reynes@softathome.com>,
- u-boot@lists.u-boot-project.org, Eddie Kovsky <ekovsky@redhat.com>,
- Sebastian Andrzej Siewior <sebastian@breakpoint.cc>,
- Enric Balletbo i Serra <eballetb@redhat.com>,
- Mark Kettenis <mark.kettenis@xs4all.nl>, Tom Rini <trini@konsulko.com>,
- Aristo Chen <aristo.chen@canonical.com>,
- Alper Nebi Yasak <alpernebiyasak@gmail.com>, Marek Vasut
- <marex@nabladev.com>,
- =?UTF-8?Q?J=C3=A9r=C3=A9mie_Dautheribes_=28Schneider_Electric=29?=
- <jeremie.dautheribes@bootlin.com>, Heinrich Schuchardt <xypron.glpk@gmx.de>
-References: <20261203-openssl-no-engine-v1-0-bf7928ad90ac@cherry.de>
- <20261203-openssl-no-engine-v1-2-bf7928ad90ac@cherry.de>
- <CAC928HZHkdsPU6CZLN5-+H4oXcHNZfEibFQsVKUn3isoSzbY=A@mail.gmail.com>
-Content-Language: en-US
-From: Quentin Schulz <quentin.schulz@cherry.de>
-In-Reply-To: <CAC928HZHkdsPU6CZLN5-+H4oXcHNZfEibFQsVKUn3isoSzbY=A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-X-ClientProxiedBy: VI1PR01CA0048.eurprd01.prod.exchangelabs.com
- (2603:10a6:803::27) To PA3PR04MB11153.eurprd04.prod.outlook.com
- (2603:10a6:102:4ab::7)
+ client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
+ envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=amarulasolutions.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=iS0cYLD6
+Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
+ [IPv6:2a00:1450:4864:20::436])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id EB6C140AE6
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:02 +0000 (UTC)
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-4a42b34e930so75633f8f.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1796318340; x=1796923140;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=3bifmVZHCvcfF8TLwx2JzPQOawLbLVQDbCffqHaPcJk=;
+ b=iS0cYLD6ozeh0JlJrPSJ7jISZkrUIPEppt9oUaLKUugFBif0Nw5nIXKrNlM6MaeUVf
+ /q4RRfBxSQbnjrd2BhBv+oafiqVRbNA1Qs21sK3plZP25YfZqX6Kl3Ej0lTbKs2U6M4l
+ BpJBWckFX/Ww5Z81DYnS1juMIKrkC9svfugqY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796318340; x=1796923140;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=3bifmVZHCvcfF8TLwx2JzPQOawLbLVQDbCffqHaPcJk=;
+ b=HFgTGkhg9lBZbGY/Td0+f3LeQojVeI615n7gFMXUS/M375TqLuSVTdhjg1uotLI1M0
+ Nk1LWMr4AzQvF2e1OaqEOemms00hWbu/jWk8ojoOSzoLsQ1Eh32L+SVPEJWyTW/Te5nJ
+ y+s/7VnyCXRc/IvgY6Z2D9ZwMG3qX9CvGqdNNbmUYCAy5GemVf99o+EpMJ6QJxZlqO3N
+ knzHUC5JKNIrkpSIjUPVodMhFbSndKaVPGf+nlV6OVhDMELYEfJO86FO4K3Rt5gltM8T
+ Wu5htugO7fo3y3IrKEvCtirHhHp4AGyxgtMi7a0tI2G0Y4mPhEAuwC362xMPTjhvpji1
+ QHvQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGuAUZWnmNXWmJ8LypbyaU8zkKEAhI2DDix5IFmU1etNZ+S5BTyQPKrccEWC8zTfoijYs/jZ4M=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9UeBMpGcrWxuyxXN7GrNdBa8Z/aczPvlCvbe/hvFl3fKD0xclV
+ xFPWM53gqEQ2P+oBcaKdoJ8beHeLIuymLDyqg23pcchoQhpIuRcRbhNuTC0gzcx/6TA=
+X-Gm-Gg: AZFdTZdOyxTG7Sef5e0+hSuPC7qqi77rrkJYmkCA6+khPPTYN7x4tgCyIT5EPsFMnBr
+ avipoYRmqiSyl48jviEvwR5ZLl6Wr3S7j0JeCxm06VIKDZ8y3D9E0ITGEI/zADPRM6WpL+zotZg
+ +QKfKcxRwb6GBiSsI6FELSm7q2VzLiRsdf6awyx4N++suLneKdX5ShpC4Jz+YAG2+x4KqQnz7Rl
+ pgGVQYaMkuyUi9YSkNaTTTO33ZnpI0DB+X/k6dgvWaxdd1vt7rHmmnr1sJteeiTAmWlUc3Hj2c2
+ ug1bFq0CuBGW8IyPRU5hLrc0ULKCQ0iw5uV9giDXKzRDK6Hcnr7ytH5H9F4IN+w2prVh2JH7fQx
+ zujwnDkdCH/gq8CQN+knKHEokcsGOZgG2cl6CYSLGBUxi/ndP2XUOFuI8GJRq4ZHwKZnPpcoqh2
+ IPfljnnU1qm9MFFkslWBEImvceO3Da6yDuxNdAyJEGr2IlD5irVAaOVG3x/EcpOF9+0S3zHuSdd
+ cvPCyRrFykGJ//aq6QD1rSNOMeMeJnb5qe6gIoiN7poW5Lm/2S4tLLnrmyDChmB5CytvbeG3lDu
+ 3B4GYMyJ2DDDX0rqjUKDfNU5BqBNuIhzo6ZcH76G3OMcI2t+JTdrM5+q92/qGew6PKFM5+fGbqH
+ S/gcvLciCWKiWi9bwtD43luy/eM10f9LO/RZXsYeSmGfqdjl/DCv2Id3POrN5HDv5hfVIrO5D/X
+ A7fD6ssKE3Z2SZ4l10oi4N9xkFzA==
+X-Received: by 2002:a05:6000:4812:b0:4a7:9630:7b32 with SMTP id
+ ffacd0b85a97d-4abb5518569mr81278403f8f.46.1796318340517; 
+ Thu, 03 Dec 2026 09:19:00 -0800 (PST)
+Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
+ (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.18.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 09:19:00 -0800 (PST)
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+ Patrick Delaunay <patrick.delaunay@foss.st.com>
+Cc: michael@amarulasolutions.com, Yannick Fertre <yannick.fertre@foss.st.com>,
+ linux-amarula@amarulasolutions.com,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Anatolij Gustschin <ag.dev.uboot@gmail.com>,
+ Andrew Goodbody <andrew.goodbody@linaro.org>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ David Lechner <dlechner@baylibre.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Johan Jonker <jbx6244@gmail.com>,
+ Kory Maincent <kory.maincent@bootlin.com>,
+ Sumit Garg <sumit.garg@kernel.org>, Tom Rini <trini@konsulko.com>,
+ Yao Zi <me@ziyao.cc>, u-boot@lists.u-boot-project.org
+Subject: [PATCH v4 00/29] Add Engicam MicroGEA-STM32MP257D-RMM board support
+Date: Thu,  3 Dec 2026 18:17:45 +0100
+Message-ID: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA3PR04MB11153:EE_|PAWPR04MB11622:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d008e918-9c0d-4a83-b84e-4cc88908d91e
-request-id: 9e5591e3-bc78-4813-dcde-08df51615945
-X-MS-Office365-Filtering-Correlation-Id: 9e5591e3-bc78-4813-dcde-08df51615945
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|10070799003|7416014|376014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|18002099003|22082099003|4133799003|10067099003|56012099006|261021123027099003|261102123227099003|261022115727099003|261022075727099003|261022113327099003|261022105027099003|261028144727099003|261021130227099003|261021135927099003|261021133027099003|261026135527099003|261021121427099003|261026140227099003|261026130827099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: YjMAkLliItZOMtT9YpvvG4rjJs+b66kinyYcZS5JfhxmMDH5pYbkn2ZY0+djIuWQxt5YZ6dwEAciZqX7DzBryoUpuIynRjnXWHm7eofyvhUWr+jfD9V5D90v76BzVfV3BfaMDKlt794esl2wwOUvffDaH3hs54eCrfBNHaSWtTQBh2lEg/7Cu7wzU4N8MWE8iLZJ5UR6Bk1SMbs4OFdjONP36wcKpYtbRXwru1yE55IO2ShZhioNLYmiHj2Mdz0WrKoc+rGDMElwAEKawF2Vk80Ly+VTniZSeP3BNqLHgv7pTiriytmxe46mNXIauqHWvqmZWpoAmnokD3tiFDlJJ+hytjCe+dko7L9EBDhYoMcRj9FYpTn1NGKSEEvZds55mBEzP/luW8bk8kBQ6LYnfPJCGAVPVvvHQpKIaYKl8O7X9hA+7xe+F+o6P4ZoDguMMNYadOnRxCg6C1w3BFFqOBmxzMKoTqtaokd8HRC8bYucnJWGeXEEttBKhb3FvlQog7Tp5+C5xyUZBsQG5m2q5BJ/fgOmL6al34LPy/U3NzGJfp0H9wBm//8fyFJogSBSeULRYzZpmCh7ePMcqKyvtaG4bxst+WOBMFeI32JhIu0mI8lYybFhlZHawPub6J9P
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(10070799003)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(18002099003)(22082099003)(4133799003)(10067099003)(56012099006)(261021123027099003)(261102123227099003)(261022115727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261028144727099003)(261021130227099003)(261021135927099003)(261021133027099003)(261026135527099003)(261021121427099003)(261026140227099003)(261026130827099003)(261026121527099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?N1U1S2kxRjEvbnlFTmlDVTZhVW5WMHBBNkVncmFueFZ5Vyt5Q0lDUjdCeEFm?=
- =?utf-8?B?Z3c2OUtCZlJUNjFIZ0pZVlBzd0tteC9tYXdCNk5zNWxiaytINHU2QkYvVktJ?=
- =?utf-8?B?M2s4WGhEaVlwalFEdUplTjNZMnF1TWw4cDV0d2x1K08zMkFXMkt3QUpOUjR6?=
- =?utf-8?B?cXRaTTBLSUxlQXdnZmdLamxPeWdtR3M4Wm9IMjdRZm5zSmRwZ0pZS0o3N0Js?=
- =?utf-8?B?bmF5azFBVmNsZXdmVHVOZVNFZFdPRDNWWTFrNjJwL2lTQzA1Q1hjNjhaaUpH?=
- =?utf-8?B?emJFSGxReTM1VUZZNDh5QmZkaXV1bEh0RFFwbTdzcEJrakM2YTg0V3Q1cnpM?=
- =?utf-8?B?Mzh1ODZiTXE1MFdDTVozQ2tWakJGRnBON3Y2VTF1ZXFDY0kyeG92TUd0MXN3?=
- =?utf-8?B?eHk4WVVtSXptL0t3cDh3UUlCNkdLbkN6QUQ3blo3RXBzVUVvQXZmWXNERE5q?=
- =?utf-8?B?T3M3S2JuVnFaRVdqNjNrTmh6OE1LYUk0eEZkYVBWRkI4dmlwV2V2NVlwK0tV?=
- =?utf-8?B?c2hHUExrYW1nWDdkanVCaC9zTHhVempBaStTMTU1TWNxckduVHR5dkhtNzBz?=
- =?utf-8?B?SE5XNTFYU1pNamx5TWJkMW9WT3A5ZHdKcmV3Z0NKU0JYVFpGL3h5YW1nRmQy?=
- =?utf-8?B?eStnVHFTUnJ4TGM1bThzZEZkbUMweGdLN2EzZ0h3SzNJTTJwVVhWVXZ2aEJq?=
- =?utf-8?B?c3dZV2JVR3FvcUFFNHZsVGhCV0lKUnp1cTdMUHlqdVJkTkp0NW1UTDhNYXRt?=
- =?utf-8?B?clRTbjBFdzR6WkFHUWMwZUt3bFc2YzhPL1h4QldJNTNzS0pBazRHb056cDIv?=
- =?utf-8?B?QUNHaVJ2M0tWTTdQeDBHeFgyV2ZCUzFTMWtkOHlmOU4xNDVCcjlMQ1NtMGlp?=
- =?utf-8?B?Z09ZZHRDRlVDWkp5QVRuSGdveXhCbSszaFZsbGQwaXF6WGZEU3F5VDVkSzVD?=
- =?utf-8?B?ZkN4ZmFsK1dsWFRiRE9qWDFvMGtESzg5aVp6c2dBMnIvS0RUYWJzQ09MVElJ?=
- =?utf-8?B?bnpzMnZXeEVoMnpob1R0NkE3TlhWcmdKbVFMME1pU1ZHbWQ1SGI5NW1jT3VR?=
- =?utf-8?B?TzMrRmU2emdFUWNPREJtWk9Ib24rcUlFVlYzbkd2YXhVaU5GNWVNMHg2Szg2?=
- =?utf-8?B?bGtoTTVqTk5xbGl1RDUwNXZpR3pYZlY0QnRXQ3FDKy9VL2MyQTdua3E1Y1lm?=
- =?utf-8?B?QmxkNUp6a3BBeXRKSjVNUnlqVHNrOWRHdURhWXBYaG5ueGd4clpzSzFmbTBR?=
- =?utf-8?B?WGNhQXMzWnV6Q1M2TzlTOElOOTM0TzR5THVRd3RlakQxalczQm5XdHVpbDBp?=
- =?utf-8?B?WlBNRW1RM2t3azdQMS9vSng0c3dNNXREUSsxNmVDb1FZN0s5aEsvYStIend6?=
- =?utf-8?B?QWxXMWVFcFFjbGVtdWRDc295SzM4SXJRb1g3bCtWR0NNdUl6d3ZJcVRDT0pU?=
- =?utf-8?B?ZHFOd2NjTUpqUUhOeFRvdzliZG5ZQnZMaTZzcFdqT2s3NHBtdzN6K1RBclhG?=
- =?utf-8?B?THJxc3hEb3JPMU5ZUzFIUlpoS3IxRlVGTG5nZUJpeVJKbjN4aHV4SkFFWjVH?=
- =?utf-8?B?NzdHS215d0VORG9sOXRVekt3bDQ3dlh0V0VYTExYMWcvWWNGbWhadzV0Ly96?=
- =?utf-8?B?dmR4VWgyWTdMYUdqZjdCOXpvb1pmajE5ZmYzVnFlNExlZ2ZpVzROYTEyZUpX?=
- =?utf-8?B?bUtrenRiYU8zQlRmdDJzQm51TzdCNUxOU2FJbnVBbnVEcVlkSGpaV05YMXdN?=
- =?utf-8?B?b2QvdnljblBjNEJRcWZ5SU42RHI2WGhhbTlQeHA3R3Z0SHFWQTF5aDNhRFZt?=
- =?utf-8?B?MFRna2V0UHdjQmRNZW92QmlMRG1xdUNhSExsL3EvQ0JOTnVBQUo1bjNNUDdF?=
- =?utf-8?B?SHdFSC85UmJQQ2VMUWNwZGpCMWFpdGJGMitLUWVMWmdlbkpKU001QW1kWGYv?=
- =?utf-8?B?MFhacWJLSTgwT3pCa2RBNlp0QU00cnhUeWxhd2JmQlYxREhObkdheWxvSUph?=
- =?utf-8?B?N0MwZHVMUkhSMFBZUjJNVk95Y0NXRStPK3dWdHdhL0UrcUtkVkc2L0xMTU9k?=
- =?utf-8?B?cStIbWphZlJXNmlROGNWSGZ2WDNBcmd0RFIvS3ZocStqYXJ0ZTN4bkZ4cm4z?=
- =?utf-8?B?dVlzQXhVZWpvV2ZDdmxpekI2Nk41QVdIQmZrK3RVdkQyaFJ5MjFrdzlMTTRj?=
- =?utf-8?B?UHYvanhhRXNmeUNuOUU3RytKTi9NYW4wdkFkTE1WM1Vuejh5d3hBOThiMlBL?=
- =?utf-8?B?dDdsSnZhWCtGeXlHWnVsVVhJMWxqRCtOUVBUNXNQRHFBeUxmbEE3d2JUVk1S?=
- =?utf-8?B?UXpnOFZXL3hUZG9jM3BWUXN1VElybkVHVEw1Y0txdVR0VmpWTVFGeFp0UGNJ?=
- =?utf-8?Q?z/qTt5xk412btrpsjaG+kKMgdsCNHpSxMKT3FzAHFz0OB?=
-X-MS-Exchange-AntiSpam-MessageData-1: U4pbtItHxgIcGrJKiSfGePYYqnLeH0mCs48=
-X-OriginatorOrg: cherry.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9e5591e3-bc78-4813-dcde-08df51615945
-X-MS-Exchange-CrossTenant-AuthSource: PA3PR04MB11153.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:17:46.3275 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5e0e1b52-21b5-4e7b-83bb-514ec460677e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: a1UdlTe/7iIGq55ULBP2PWyV4AtdubfE64cq+SOCfVPjzGN1BGlXc4lEagwdpE/JRJUE22ikX6kehFwsvsWsa3SynBOo6RdEqY/Lx4MbYFc=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB11622
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -215,161 +161,143 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Massimo,
+This series adds support for the Engicam MicroGEA-STM32MP257D-RMM
+board, with its RGB and LVDS displays and the FWU A/B update.
 
-On 12/3/26 6:09 PM, Massimo Pegorer wrote:
-> Hi Quentin,
-> 
-> Il giorno gio 3 dic 2026 alle ore 10:57 Quentin Schulz
-> <foss+uboot@0leil.net> ha scritto:
->>
->> From: Quentin Schulz <quentin.schulz@cherry.de>
->>
->> OpenSSL 4.x has dropped support for OpenSSL engines in favour of
->> providers.
->>
->> Fedora 41 through 44, still on OpenSSL 3.x, have "broken" OpenSSL engine
->> support on purpose[1], by removing /usr/include/openssl/engine.h
->> entirely from the openssl-devel package and moving it into a separate
->> package openssl-devel-engine[2]. The trick though is that OpenSSL
->> libcrypto.so is still built with engine support. So the breakage is only
->> intended for users in the default configuration, when they want to
->> compile an application that uses an engine, or an engine itself. Such is
->> the case of U-Boot (an application (the host signing part) using
->> engines).
->> However, OpenSSL engine packages, such as openssl-pkcs11[3], can still
->> be built on the Fedora infra and made available in the package feed,
->> even when openssl-devel-engine is not installed on the user machine (it
->> is only a build dependency after all). This adds to the confusion when
->> we talk about "OpenSSL without engine support" in general.
->> When the openssl-devel package is installed (but not
->> openssl-devel-engine), /usr/include/openssl/configuration-<arch>.h
->> defines OPENSSL_NO_ENGINE[4] so checking for that constant should be
->> enough on Fedora 41 through 44 to cover the default case, removing
->> support for building anything related to OpenSSL engines. Once
->> openssl-devel-engine is installed, the condition[5] on the absence of
->> the openssl/engine.h header file is unmet, thus OPENSSL_NO_ENGINE is not
->> set by OpenSSL itself and thus it becomes possible to build code with
->> engines on Fedora again (unless you define the constant in your code of
->> course).
->>
->> Now, the user may still want to disable building against deprecated API,
->> which they can do by defining OPENSSL_NO_DEPRECATED_3_0 constant which
->> removes all ENGINE API from the header[6] so we need to handle that case
->> as well.
->>
->> OpenSSL 1.x-based and OpenSSL 3.x-based (without the trick from Fedora,
->> and without OPENSSL_NO_DEPRECATED_3_0/OPENSSL_NO_ENGINE set) distros
->> should not change in behavior (or at best, simply build again, without
->> engine support).
->>
->> When rsa-sign.c is compiled without engine support, requesting an engine
->> from its API will hard fail. This is to avoid silently signing with a
->> local key if one somehow matches the internal name used in the engine
->> (via -k). Using -N when no engine is supported is expected to fail in
->> all cases.
->>
->> [1] https://fedoraproject.org/wiki/Changes/OpensslDeprecateEngine
->> [2] https://src.fedoraproject.org/rpms/openssl/c/e67e9d9c40cd2cb9547e539c658e2b63f2736762
->> [3] https://src.fedoraproject.org/rpms/openssl-pkcs11/blob/f41/f/openssl-pkcs11.spec#_28
->> [4] https://src.fedoraproject.org/rpms/openssl/blob/f41/f/openssl.spec#_456 lines 456 through 469
->> [5] https://src.fedoraproject.org/rpms/openssl/blob/f41/f/openssl.spec#_458
->> [6] https://github.com/openssl/openssl/commit/d43788bd207dd7e9ff0feb9dc981496b217809bb
->> Reported-by: Eddie Kovsky <ekovsky@redhat.com>
->> Reported-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
->> Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
->> ---
->>   lib/rsa/rsa-sign.c | 24 +++++++++++++++++++++++-
->>   1 file changed, 23 insertions(+), 1 deletion(-)
->>
->> diff --git a/lib/rsa/rsa-sign.c b/lib/rsa/rsa-sign.c
->> index 0e38c9e802fd..82dd161155ee 100644
->> --- a/lib/rsa/rsa-sign.c
->> +++ b/lib/rsa/rsa-sign.c
->> @@ -19,7 +19,10 @@
->>   #include <openssl/err.h>
->>   #include <openssl/ssl.h>
->>   #include <openssl/evp.h>
->> -#include <openssl/engine.h>
->> +#if OPENSSL_VERSION_NUMBER < 0x40000000L && !defined(OPENSSL_NO_ENGINE) && !defined(OPENSSL_NO_DEPRECATED_3_0)
->> +# define OSSL_ENGINE_SUPPORTED
->> +# include <openssl/engine.h>
->> +#endif
->>
->>   static int rsa_err(const char *msg)
->>   {
->> @@ -101,6 +104,7 @@ err_cert:
->>   static int rsa_engine_get_pub_key(const char *keydir, const char *name,
->>                                    ENGINE *engine, EVP_PKEY **evpp)
->>   {
->> +#ifdef OSSL_ENGINE_SUPPORTED
->>          const char *engine_id;
->>          char key_id[1024];
->>          EVP_PKEY *key = NULL;
->> @@ -156,6 +160,10 @@ static int rsa_engine_get_pub_key(const char *keydir, const char *name,
->>          *evpp = key;
->>
->>          return 0;
->> +#else
->> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
->> +       return -ENOTSUP;
->> +#endif
->>   }
->>
->>   /**
->> @@ -230,6 +238,7 @@ static int rsa_engine_get_priv_key(const char *keydir, const char *name,
->>                                     const char *keyfile,
->>                                     ENGINE *engine, EVP_PKEY **evpp)
->>   {
->> +#ifdef OSSL_ENGINE_SUPPORTED
->>          const char *engine_id;
->>          char key_id[1024];
->>          EVP_PKEY *key = NULL;
->> @@ -292,6 +301,10 @@ static int rsa_engine_get_priv_key(const char *keydir, const char *name,
->>          *evpp = key;
->>
->>          return 0;
->> +#else
->> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
->> +       return -ENOTSUP;
->> +#endif
->>   }
->>
->>   /**
->> @@ -327,6 +340,7 @@ static int rsa_init(void)
->>
->>   static int rsa_engine_init(const char *engine_id, ENGINE **pe)
->>   {
->> +#ifdef OSSL_ENGINE_SUPPORTED
->>          const char *key_pass;
->>          ENGINE *e;
->>          int ret;
->> @@ -371,14 +385,22 @@ err_set_rsa:
->>   err_engine_init:
->>          ENGINE_free(e);
->>          return ret;
->> +#else
->> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
-> 
-> This fprintf() in rsa_engine_init() is probably enough, as the other three
-> functions are never called when rsa_engine_init() returns error. Therefore
-> the fprintf() call can be dropped from the other functions.
-> 
+The first patches pick the board devicetrees, merged for Linux v7.4,
+from devicetree-rebasing. Then come the refactors moving the STM32MP2
+environment and FWU support to the SoC code, and the board support.
+The displays are described by the upstream overlays, which a new
+option applies to the U-Boot devicetree at build time. The bootph-all
+properties of the board have been sent to Linux [1].
 
-My thought process was: make sure none of the engine-specific function 
-can be used, now or in the future, in any calling order. This avoids to 
-rely on all code calling rsa_engine_init() first and handling the error 
-path properly. This way here costs very little and is more future-proof 
-(and also is a repeatable pattern throughout the file, so easier to 
-maintain IMO).
+Tested on the board, booting from the SD card and from the eMMC.
 
-Cheers,
-Quentin
+[1] https://lore.kernel.org/all/20261107141353.2228391-1-dario.binacchi@amarulasolutions.com/
+
+Changes in v4:
+- Select the LTDC kernel clock by default, as it is also needed by
+  the DSI bridge
+- Add Co-developed-by tag
+
+Changes in v3:
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Select the pixel clock source only on st,stm32mp255-ltdc
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- Drop the patches applied to u-boot/main
+
+Changes in v2:
+- Add Reviewed-by tag
+- Add Reviewed-by tag
+- New patch
+- Simplify the comments
+- Apply the upstream display overlays to the U-Boot devicetree instead
+  of describing the displays in the -u-boot.dtsi file
+- Do not leave the LTDC RGB pins configured with the LVDS display
+- Drop a redundant comment
+
+Dario Binacchi (29):
+  dt-bindings: arm: stm32: support Engicam MicroGEA-STM32MP257D-RMM
+    board
+  arm64: dts: st: add power-domains to sdmmc1 on stm32mp231
+  arm64: dts: st: add power-domains to sdmmc1 on stm32mp251
+  arm64: dts: st: add SDMMC2 support on stm32mp25
+  arm64: dts: st: add CAN1 support on stm32mp25
+  arm64: dts: st: add i2c1 pins for stm32mp25
+  arm64: dts: st: add ltdc pins for stm32mp25
+  arm64: dts: st: add can1 pins for stm32mp25
+  arm64: dts: st: add pwm2/pwm4 pins for stm32mp25
+  arm64: dts: st: add sai1 pins for stm32mp25
+  arm64: dts: st: add sdmmc2 pins for stm32mp25
+  arm64: dts: st: add spi1 pins for stm32mp25
+  arm64: dts: st: add usart1 pins for stm32mp25
+  arm64: dts: st: support Engicam MicroGEA-STM32MP257 SoM
+  arm64: dts: st: support Engicam MicroGEA-STM32MP257D-RMM board
+  arm64: dts: st: move Engicam MicroGEA-STM32MP257D-RMM display to an
+    overlay
+  arm64: dts: st: add Engicam MicroGEA-STM32MP257D-RMM LVDS display
+    overlay
+  arm: stm32mp: stm32mp2: move boot device environment helpers to SoC
+    code
+  splash: make splash_video_logo_load() available to boards
+  arm: stm32mp: move FWU multi-bank support to SoC code
+  configs: stm32mp25: move FWU A/B boot environment to common settings
+  video: simple_panel: add Ampire AM-1280800W8TZQW-T00H panel
+  video: stm32: ltdc: select the pixel clock source on STM32MP25
+  boot: extension: allow longer overlay file names
+  dts: support applying DT overlays to the control DT with OF_UPSTREAM
+  board: engicam: stm32mp2: add MicroGEA-STM32MP257D-RMM board
+  board: engicam: stm32mp2: add splash screen
+  board: engicam: stm32mp2: support FWU A/B bank bootup
+  board: engicam: stm32mp2: enable simple framebuffer for the splash
+    screen
+
+ ...m32mp257d-engicam-microgea-rmm-u-boot.dtsi |  38 ++
+ arch/arm/mach-stm32mp/Kconfig.25x             |  17 +
+ arch/arm/mach-stm32mp/Makefile                |   1 +
+ .../arm/mach-stm32mp/fwu.c                    |   0
+ arch/arm/mach-stm32mp/stm32mp2/Makefile       |   1 +
+ arch/arm/mach-stm32mp/stm32mp2/env.c          |  82 +++++
+ board/engicam/stm32mp2/Kconfig                |  12 +
+ board/engicam/stm32mp2/MAINTAINERS            |   7 +
+ board/engicam/stm32mp2/Makefile               |   7 +
+ board/engicam/stm32mp2/microgea-stm32mp2.env  |  13 +
+ board/engicam/stm32mp2/stm32mp2.c             | 340 ++++++++++++++++++
+ board/st/common/Makefile                      |   1 -
+ board/st/stm32mp2/stm32mp2.c                  |  71 +---
+ common/splash.c                               |   4 +-
+ configs/stm32mp25-microgea-rmm_defconfig      | 129 +++++++
+ drivers/video/simple_panel.c                  |  19 +
+ drivers/video/stm32/stm32_ltdc.c              |  52 +++
+ dts/Kconfig                                   |  10 +
+ dts/Makefile                                  |   2 +
+ dts/upstream/Bindings/arm/stm32/stm32.yaml    |   7 +
+ dts/upstream/src/arm64/st/stm32mp231.dtsi     |   1 +
+ .../src/arm64/st/stm32mp25-pinctrl.dtsi       | 328 +++++++++++++++++
+ dts/upstream/src/arm64/st/stm32mp251.dtsi     |  17 +
+ dts/upstream/src/arm64/st/stm32mp253.dtsi     |  16 +
+ .../arm64/st/stm32mp257-engicam-microgea.dtsi |  63 ++++
+ ...gea-rmm-overlay-am-1280800w8tzqw-t00h.dtso |  67 ++++
+ ...icrogea-rmm-overlay-rk050hr345-ct106a.dtso |  68 ++++
+ .../st/stm32mp257d-engicam-microgea-rmm.dts   | 275 ++++++++++++++
+ include/configs/stm32mp25_common.h            |  20 ++
+ include/configs/stm32mp25_st_common.h         |  15 -
+ include/extension_board.h                     |   2 +-
+ include/splash.h                              |   9 +
+ scripts/Makefile.dts                          |   7 +
+ 33 files changed, 1611 insertions(+), 90 deletions(-)
+ create mode 100644 arch/arm/dts/stm32mp257d-engicam-microgea-rmm-u-boot.dtsi
+ rename board/st/common/stm32mp_fwu.c => arch/arm/mach-stm32mp/fwu.c (100%)
+ create mode 100644 arch/arm/mach-stm32mp/stm32mp2/env.c
+ create mode 100644 board/engicam/stm32mp2/Kconfig
+ create mode 100644 board/engicam/stm32mp2/MAINTAINERS
+ create mode 100644 board/engicam/stm32mp2/Makefile
+ create mode 100644 board/engicam/stm32mp2/microgea-stm32mp2.env
+ create mode 100644 board/engicam/stm32mp2/stm32mp2.c
+ create mode 100644 configs/stm32mp25-microgea-rmm_defconfig
+ create mode 100644 dts/upstream/src/arm64/st/stm32mp257-engicam-microgea.dtsi
+ create mode 100644 dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-am-1280800w8tzqw-t00h.dtso
+ create mode 100644 dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm-overlay-rk050hr345-ct106a.dtso
+ create mode 100644 dts/upstream/src/arm64/st/stm32mp257d-engicam-microgea-rmm.dts
+
+---
+base-commit: d1caced3a435607435cb7969e34499051a4ac1e6
+branch: engicam-microgea-stm32mp257-rmm-v4
+
+-- 
+2.43.0
+
