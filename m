@@ -2,156 +2,152 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51552606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 16:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DDD2606A32C
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:09:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lbQXNpsM;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=hNX3+6lN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vhjTLc/2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oG6X++uP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 25C55865A6;
-	Thu,  3 Dec 2026 16:57:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D0ACE86179;
+	Thu,  3 Dec 2026 17:09:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6aAmSD0hCo0U; Thu,  3 Dec 2026 16:57:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0A46B86597
+ id iXYbuY0fslEf; Thu,  3 Dec 2026 17:09:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9816786137
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796317037;
-	b=p7TEQfoXjMj/S95WoPuvo4V4b153TOaTk3vxPgcC/7KlDp6BE8fecdtjQiqj0BMoPM3W
-	 oCKMvlPtbGrgUkNdSiI8Sp8oFeXgy8rtTke6TgEdoPyCGoP0ZQBv6AzXzoHRdDe77Q024
-	 IPVeT/gUI8IFPwfBimUeBbo1dBdQ85w8b9yPMiVZrM11awCeR0Ricfu1CAVDKXk5qWj62
-	 dVlHXHMW9t/rPGhOqqM44MttQSi6PbE/3XJAP/uncsGQCBm0LVTcDDbLK1L3lAKNx/mXO
-	 kZllvYzK6w8bynYPU3HfVBkGdXXpHAAaRoyRLKiolUSXGU9fw56/Ido8TQNOPCY7VjQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796317795;
+	b=rWYmoqxneT5mhASnBtLBbytHyk2cP900A+ePe76oOqQVa1jTbgbbQeqX74bq6RVqKzUu
+	 111TfG+unMylFZijX1KSZrcQRMRBkBfbeIuhJ/cfC3g8dxJN26iOTK6ulEdZojT/sIabM
+	 EVdXo8kcI7GO5/+T6/OMkUuqTosPwZy+EXBBQfFWmh+syd/QRLCLjE7wnOBHeBIc6unN8
+	 Lw7bkcyH2hD5MzWKPsIeWGo7tvz0uJXqglh1JwxGGYCmw5+DJbMoMhMgos7DqO4DVBbCw
+	 uPny8E7T52jbJgJm1AW33RtzfpXtryR/0ZVkm+h+RE1JDxLLQseb+lKIIftsWR/oP+w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796317037;
+	c=relaxed/relaxed; t=1796317795;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Fe3wV6SAjuSciPuOSy5fkzbZ9TNyOCOnSPXmRPTcqUY=;
-	b=h/uPUnCXf+tsVhg4lR8OTEusZ+HUKKUrbCDv/JwPDyGlmkeLPe6N9ap4Qs+p1MsZE3ms
-	 NdqyPq7hiZEA3YNvVm7OxVoNppZxtjv3CGia6kqpNR9YdnzZyD9kBrj7zGehPsnDk3KMl
-	 fG2ILI7b+Dx4Tn54D1j2/O42k7dDwJ3LfzixTqBHY2QSGkWRh1SkRM49YorFCFh3lYAa1
-	 6CGJYtwGajNO8Fv9s6x9AYlBKgq+WTNvTUt7seurBl7oYiqRqhe9kAR2CAVqfGDMj86xt
-	 KvwFlDpAZIjVYHVP2XdMUekNtq6q+dFePdQMQ643a6fTVFKqgEy5wgQfeEEFXbB5niA==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=oBqJOH4SXx+8WcaOkErM4xRQlpzZBb0qMa9kckva+ac=;
+	b=BaUr9zZt5w594cAQZuRyI69LSZZSP/jncMYfYxDK/fDujK+aqI3man3Ubiyglbq9l/FH
+	 C9NnFw00/540lNs0RaxNWpmC+zlxK4xXKdhMJH6VPtgYJeBpE8dorA/l/KeAWzTlfPSx/
+	 yeWHDi4kQcsPuA3NdB+SFBY+5tSSg98t8xqAa/RTjlfMjMAWuRq+vLAA0Ujm2QeS6uk8X
+	 60H4ncwaadVYjnp81WPnszQYDwscPNGhvLxF6i7DxxXqkXrh1eJRmwz+Pu0FO1Nk9VP9Y
+	 /ZSF6W9FccjBHLc3O9C4doqpuzGUt+EOfBLiwjAaJ02LzqJURM1mnOv5xz23qNCqvyg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796317037;
-	bh=Fe3wV6SAjuSciPuOSy5fkzbZ9TNyOCOnSPXmRPTcqUY=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=lbQXNpsMuOltUw94lBlGH/XlOXcdzphbPXkEHMqhtxsrIiU/SdBva4gHkrgZPzWiY
-	 x09qdeBUfwqO0dfOSLj7LvLwvafS6Mb+1rERBzs4dUeMrmhzs1z6igPTMQwnqJJ5KF
-	 40YDP/8l38WeXD53x/8qwTquMkSMDK/XnF+jdsqBp6N5/UY+BeWr+4EpmYDGJkuYg0
-	 fxdygoUGcVOk9bBJNHWAJ1X83vhjonBWLvNo0HnBzPQbFixUNfyNJt+xlH4wBWtrRt
-	 lzNL8WKNqW9DC1hToUzq+YFM2v2GoaW9DzdP6BwADgou8nFgnamJX5zUWJGgEC01SP
-	 mcaPoCbr/T80w==
+	d=lists.u-boot-project.org; s=default; t=1796317795;
+	bh=oBqJOH4SXx+8WcaOkErM4xRQlpzZBb0qMa9kckva+ac=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=vhjTLc/2QM2f3AGxqMKUxm5icecX2PO8V4vz4WOadlf+tcZRs5j6SDFVMZAQzvQii
+	 rTStJ0nujA84vf4bsmmJNdqCKfbSedrAIPIzU5De/2kIqIHoU5OT8t+6OXjPaJL4p6
+	 hAR/qBwe2FxR4gjU4p3fq2tRWXhBkXIUY0KP1bVrQYKqLuyqX1toWut3PhHPH8o/Sy
+	 sEF3mH/FToj1DTLEnx+/Sn2mlPtFpIUYrK6ORr/wI+B5AjlS95Kfx8+lRnY56L3SQx
+	 5+tiPw7BUl6vK3rKcb4DfdiPibCfZCsgVfuURMG5lUPvUuvNd4VTNtrsqqGjcvGsim
+	 7zNhqaMM5KWzQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0A46B86597;
-	Thu,  3 Dec 2026 16:57:17 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id CE4922FF
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 16:57:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9816786137;
+	Thu,  3 Dec 2026 17:09:55 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 17079109
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:09:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BFB74612B3
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 16:57:15 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 073F840344
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:09:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zObnj4wxt__7 for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 16:57:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2348D60697
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1134"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id N1auSUvohNKD for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 17:09:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A588C40060
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::634"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1134; helo=mail-yw1-x1134.google.com;
- envelope-from=asrinivasan@tenstorrent.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=oss.tenstorrent.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com
- header.a=rsa-sha256 header.s=google header.b=hNX3+6lN
-Received: from mail-yw1-x1134.google.com (mail-yw1-x1134.google.com
- [IPv6:2607:f8b0:4864:20::1134])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2348D60697
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 16:57:12 +0000 (UTC)
-Received: by mail-yw1-x1134.google.com with SMTP id
- 00721157ae682-8b4d86f5328so99828347b3.0
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 08:57:12 -0800 (PST)
+ client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com;
+ envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=oG6X++uP
+Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com
+ [IPv6:2a00:1450:4864:20::634])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A588C40060
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:09:51 +0000 (UTC)
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-c525857cddcso12973166b.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:09:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1796317032; x=1796921832;
+ d=gmail.com; s=20260707; t=1796317790; x=1796922590;
  darn=lists.u-boot-project.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=Fe3wV6SAjuSciPuOSy5fkzbZ9TNyOCOnSPXmRPTcqUY=;
- b=hNX3+6lNbrqBLleKzk1aetBrgLeudIR7Jf9WIL0Zdk6o4oKdVGh4SBqyw1Udvw/Jry
- 3BJNcSgM2yETaZXNBJdAqwwZ8Rb8U4ofMxSA9gfwBjhiUNpnDIjyqEZOjXUSC5n4InH/
- Z5O+6UAg9k3pqDbPrH2XZ41BF5DBPMDqSSYpZE6VqDLSsyupBC6PWVUCWd3jAJm7KpZ2
- Rha2+LbEyI69emIaBb4NU49l/Y2sAHje67ma1nGX0sBc0v00Tgeok9TzC43ytEBSS6OI
- eb60KFKDXoMFKXrkUvqJ5OMeTmy6W1NT1zIvfuMMEHxptkCo0VMuSEBcGbHog+v9G3Wh
- siAQ==
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=oBqJOH4SXx+8WcaOkErM4xRQlpzZBb0qMa9kckva+ac=;
+ b=oG6X++uPevPTpeD+eOl26oBnDtYKSlXJjRr0mFVLlNXXX5Tw1E0O9uK4/c92Xc+vOU
+ xqxuEUVbuCQsOEsOckTAaSEUfeyN0zgWPzR0pnj5FtlllPubrp2PLvcOgWQgnUbUjzGU
+ IBnSUQbGTnO+o1mFT+0geq0cO/IF4A1sjSYDuZJn714rUc8xzVzASv8ndWDueRobB2KS
+ E5pNnM/IB0UGhr8X5EMaoQV5Kfqc6YJhJYDEyfD3MPbvkVTp4Ywe9mL3xcLO/kf3dQLy
+ +LUYb0gaCFoqv2EieixVHtY6pM08dHumQnxd/VttrlhzYZNQxp07ve7RIe6lYJ/Qiyt8
+ 1XYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796317032; x=1796921832;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=Fe3wV6SAjuSciPuOSy5fkzbZ9TNyOCOnSPXmRPTcqUY=;
- b=rDyizAHcgPJfzYiOsq78gx0emHAJhaFsA0Y8CV6GXEuMnFMnD1yWbW+QlXm7sbmNqr
- CoIcxhLouUcFPm+8oadbegpRfw0XticVy41mjftmTleFCjcOFmAK9QYqZaE6PnakPsbE
- FtTgXTgT1BuiyJ6D/3nbfNhVOOrNxOWEJ6O5p+yIDq+DM9TOqUJMzondQKEh5SD/li95
- iFSiB8dkICOndUyI7bhLHBWPccOacDH87H4pCb9tSbukCc4i92vA7p+snSHPS7EzSFwG
- jex7IfMIxHgnqyx2uos4VI2hJczwSMX2hRBuloHrkQruztHcGOJsfGtgANuFXs0jq+/0
- g5jw==
+ d=1e100.net; s=20260707; t=1796317790; x=1796922590;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=oBqJOH4SXx+8WcaOkErM4xRQlpzZBb0qMa9kckva+ac=;
+ b=cnB+isqre54Enu/ito3h9v8kjulRBga6Rcx9Vr8bLSEtDs2u3mD2Ek4xLX037k7FAo
+ O5d7qjKzS8JBYDBVdKg+ZAaLPepjmRjawE1W+J15wNK52Ugs86i3G1OmCmtY//kF4bvb
+ fd+hJ0zVMHZP4WkrEuSWqqqol5QkV5xQTdT9xScSq2Rfv+BwOJwOjiLVRfQWTjwqGrSq
+ i6VYsKlw3xc0qbzFBFZr5zk1WofzFeyEZRDUwYXmTw98QJGWdnPc8dVpS48kFtYp11NU
+ n6w+FPKBPeSbQ5qMtneWBW7ojfY5OKaEptDh+kLf8RsGCO+FmWBKYLuqplmfT6lvbrv9
+ 49HA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHJs6NIYP/437s0peS0Uk7YU+xy/eQlf1KuKgjBaJskD/0MiuJWb42hBQeIszGBviZiKisdN4Y=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z8tOZG2Cxy+0pc+y3WVRdWDlG0FPQwO4ZR93ntp+3VIjlYA4nna
- A6TyIKotpVqxmD0Y6Jz+U7lOt2bjsaTcMqZIqtpl4ISdY3zqStXBjxdHNpSmDb+waFU=
-X-Gm-Gg: AZFdTZeEiMkWWLV2ZvPob3Hyrs7mrobyjcTvVHNWxrp6AoJGsWi+b4TnX/TlxWEGTLM
- UVcC80RI6cKqCRul5O2dGjUwfZ0kLFyCr7wHzPJnt8xyo37rxIj1hM2PJZbwS6x9paRpkhhtdIl
- d718mlNzwqdql3/z1hu40fldKWX+NCc5uf7grFz33ytjFbMh5p3TkfpTY9bkBDhYWMebXa/HbzI
- C34XNvaCrd7qv43OCwq3syXL2uptzIug8tLRi+5VXtXRe4UZB77bqWxunMm0fSMCwRYKnIAn2PZ
- zxoNDTCszaRv5O+R5wo8LNIhfwps2ZAMPpdHIH0apQd7xTaElIcE385TytC5ZnNxNzIdgySDoOJ
- Qcq055y+0uxoxNRsMVTcTTywHYNk8S+GPMoXMdwMmV7HENGCz9eTbhRLAPg7B9KOCqkopuDjhNJ
- jKv1AW/xaLOO1ozU96OhL0/w/KbbRxoSRE1HlCG6179jtR/p1XpHQlIPyAyDfQi9zNoahfS0zET
- vKUkIxE8De7X/Zh50cenZNvcm5s9011fo1mrorP4YHK72mEtjd6eABoTuAagqTnrLbXaoeb1ViB
- H0zeVculiy9ZcMf8S7V1xn3tY0nSMH1t2UjlQQpmplEY94AsmRfzUZI8Aa34zW8XzN8rDsivpqq
- c1RY=
-X-Received: by 2002:a05:690c:6d8f:b0:8b5:28c:b96b with SMTP id
- 00721157ae682-8b5204ef9c7mr245340427b3.54.1796317031904; 
- Thu, 03 Dec 2026 08:57:11 -0800 (PST)
-Received: from [10.200.24.109] ([12.55.13.134])
- by smtp.gmail.com with ESMTPSA id
- 00721157ae682-8b5201bb6c7sm174509997b3.6.2026.12.03.08.57.11
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 08:57:11 -0800 (PST)
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Thu, 03 Dec 2026 10:56:57 -0600
-Subject: [PATCH v4] riscv: Mark M-IMSIC and M-APLIC nodes as reserved in DT
- passed to next stage in S mode
+ AL+hErHLVru3nrmGQPvt8enEcwXyMM5CzcHfdlnz1Qk1RIN+CcqElhaMADCqQv2ij6Qx50UtqriqovE=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z8MHktq2HB4JWoLPfbxqwsm/ZLe77w1tBbxr8cgfLLQEXVvobgf
+ hyeIkUKCzxFlXErc5JmLdVkqw8MDp03VocGyeJsk97Sdm3WOSlfOoyq0xSqhlvkg4zbIdQbMU8I
+ NI/S3qlf65vz3YjACGaS2pp2RlbwBoHQ=
+X-Gm-Gg: AZFdTZfv7Kwgyty6LUh40V2Ne8dwr5YpU4jDJ3ztNXopkkD4/8tMAmEQZjp0Fwfh3de
+ qTiLN5xLG6GCjUucripkA0mL/bwNkSdBW6E1Hd0rcxsjUrqSt9LVaTJeYebArZVOpD+1KEs0b0q
+ OMI+0JzhNTzWha/Q0P6q9dbJ8VolepshROAlBRHmgVjArsOSEkeoMzOePS1C3nYz1QYIPscQHqP
+ CDRfZeiXZ4nskV97wYiRvo/szSwrRg01qXkZ9VgiBH3As13RqgTU/ZsAl9f0lNKd651QxTw+GKT
+ Jszw6CT6ai6l2mfgKiWv2Q7ctn2V/uLMFlAaGHzkrISY1zGbgZXyC3fUzs5QWfFLHxS7y87c39W
+ vymqOSQbK2n7aG6FfqbzqcNju4eCZz/e26e6JzA==
+X-Received: by 2002:a17:907:3ea6:b0:c52:5860:87f6 with SMTP id
+ a640c23a62f3a-c5258608854mr39307466b.22.1796317789973; Thu, 03 Dec 2026
+ 09:09:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-mimsic_maplic_fixup-v4-1-41acf30f9b68@oss.tenstorrent.com>
-X-B4-Tracking: v=1; b=H4sIAFifEWsC/43NTQ7CIBAF4KsY1tIA/QNX3sMYU9qpxQhtoCWap
- ncX6sZFNa4mLzPzvRk5sAocOuxmZMErp3oTQrbfobqrzBWwakJGjLCCUsqxVtqp+qKr4R5Gqx7
- TgElOZZPyhgieo/A5WAiLVT2d39lN8gb1GKl40Sk39va51noa7343eIopzlkDFW9TUZbi2DuXj
- GAiY8GMSd1rFLs8+9TEtsaCBkwAyWRLZVl819I/tDRqhHFgvJUi59vasiwvTtH53m4BAAA=
-X-Change-ID: 20261118-mimsic_maplic_fixup-051bd38d0985
-To: Yao Zi <me@ziyao.cc>, u-boot@lists.u-boot-project.org
-Cc: Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>, 
- Tom Rini <trini@konsulko.com>, E Shattow <e@freeshell.de>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-X-Mailer: b4 0.15.1
+References: <20261203-openssl-no-engine-v1-0-bf7928ad90ac@cherry.de>
+ <20261203-openssl-no-engine-v1-2-bf7928ad90ac@cherry.de>
+In-Reply-To: <20261203-openssl-no-engine-v1-2-bf7928ad90ac@cherry.de>
+From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Date: Thu, 3 Dec 2026 18:09:38 +0100
+X-Gm-Features: Aa3M54o5ez_mWJ0MmkqpAU47OLUnaBoA5A8UOlI3hdw4bvmFmcWrIJ-HiIdGA-Q
+Message-ID: <CAC928HZHkdsPU6CZLN5-+H4oXcHNZfEibFQsVKUn3isoSzbY=A@mail.gmail.com>
+Subject: Re: [PATCH 2/4] lib: rsa: drop support for engines when OpenSSL
+ doesn't support them
+To: Quentin Schulz <foss+uboot@0leil.net>
+Cc: Philippe Reynes <philippe.reynes@softathome.com>,
+ u-boot@lists.u-boot-project.org, Eddie Kovsky <ekovsky@redhat.com>,
+ Sebastian Andrzej Siewior <sebastian@breakpoint.cc>, 
+ Enric Balletbo i Serra <eballetb@redhat.com>,
+ Mark Kettenis <mark.kettenis@xs4all.nl>, 
+ Tom Rini <trini@konsulko.com>, Aristo Chen <aristo.chen@canonical.com>, 
+ Alper Nebi Yasak <alpernebiyasak@gmail.com>, Marek Vasut <marex@nabladev.com>, 
+ =?UTF-8?Q?J=C3=A9r=C3=A9mie_Dautheribes_=28Schneider_Electric=29?=
+ <jeremie.dautheribes@bootlin.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -161,172 +157,172 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When U-Boot is running in S mode, the DT passed to the next S mode stage
-can either be the bundled in DT U-Boot and the previous M mode stage
-use, or be loaded by U-Boot from some boot media. In the former case,
-the M mode stage can fix up the DT to disable the M-IMSIC and M-APLIC
-nodes on an AIA system (for example, OpenSBI does this fixup). These
-controllers are to be managed by M-mode software, so this is done to
-prevent S mode software from trying to probe them.
+Hi Quentin,
 
-This fixup doesn't happen in the latter case because U-Boot loads a
-fresh DT from boot media. Add a fdt fixup to do this, marking these
-nodes as reserved. This gets rid of prints like this during linux boots.
+Il giorno gio 3 dic 2026 alle ore 10:57 Quentin Schulz
+<foss+uboot@0leil.net> ha scritto:
+>
+> From: Quentin Schulz <quentin.schulz@cherry.de>
+>
+> OpenSSL 4.x has dropped support for OpenSSL engines in favour of
+> providers.
+>
+> Fedora 41 through 44, still on OpenSSL 3.x, have "broken" OpenSSL engine
+> support on purpose[1], by removing /usr/include/openssl/engine.h
+> entirely from the openssl-devel package and moving it into a separate
+> package openssl-devel-engine[2]. The trick though is that OpenSSL
+> libcrypto.so is still built with engine support. So the breakage is only
+> intended for users in the default configuration, when they want to
+> compile an application that uses an engine, or an engine itself. Such is
+> the case of U-Boot (an application (the host signing part) using
+> engines).
+> However, OpenSSL engine packages, such as openssl-pkcs11[3], can still
+> be built on the Fedora infra and made available in the package feed,
+> even when openssl-devel-engine is not installed on the user machine (it
+> is only a build dependency after all). This adds to the confusion when
+> we talk about "OpenSSL without engine support" in general.
+> When the openssl-devel package is installed (but not
+> openssl-devel-engine), /usr/include/openssl/configuration-<arch>.h
+> defines OPENSSL_NO_ENGINE[4] so checking for that constant should be
+> enough on Fedora 41 through 44 to cover the default case, removing
+> support for building anything related to OpenSSL engines. Once
+> openssl-devel-engine is installed, the condition[5] on the absence of
+> the openssl/engine.h header file is unmet, thus OPENSSL_NO_ENGINE is not
+> set by OpenSSL itself and thus it becomes possible to build code with
+> engines on Fedora again (unless you define the constant in your code of
+> course).
+>
+> Now, the user may still want to disable building against deprecated API,
+> which they can do by defining OPENSSL_NO_DEPRECATED_3_0 constant which
+> removes all ENGINE API from the header[6] so we need to handle that case
+> as well.
+>
+> OpenSSL 1.x-based and OpenSSL 3.x-based (without the trick from Fedora,
+> and without OPENSSL_NO_DEPRECATED_3_0/OPENSSL_NO_ENGINE set) distros
+> should not change in behavior (or at best, simply build again, without
+> engine support).
+>
+> When rsa-sign.c is compiled without engine support, requesting an engine
+> from its API will hard fail. This is to avoid silently signing with a
+> local key if one somehow matches the internal name used in the engine
+> (via -k). Using -N when no engine is supported is expected to fail in
+> all cases.
+>
+> [1] https://fedoraproject.org/wiki/Changes/OpensslDeprecateEngine
+> [2] https://src.fedoraproject.org/rpms/openssl/c/e67e9d9c40cd2cb9547e539c658e2b63f2736762
+> [3] https://src.fedoraproject.org/rpms/openssl-pkcs11/blob/f41/f/openssl-pkcs11.spec#_28
+> [4] https://src.fedoraproject.org/rpms/openssl/blob/f41/f/openssl.spec#_456 lines 456 through 469
+> [5] https://src.fedoraproject.org/rpms/openssl/blob/f41/f/openssl.spec#_458
+> [6] https://github.com/openssl/openssl/commit/d43788bd207dd7e9ff0feb9dc981496b217809bb
+> Reported-by: Eddie Kovsky <ekovsky@redhat.com>
+> Reported-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
+> ---
+>  lib/rsa/rsa-sign.c | 24 +++++++++++++++++++++++-
+>  1 file changed, 23 insertions(+), 1 deletion(-)
+>
+> diff --git a/lib/rsa/rsa-sign.c b/lib/rsa/rsa-sign.c
+> index 0e38c9e802fd..82dd161155ee 100644
+> --- a/lib/rsa/rsa-sign.c
+> +++ b/lib/rsa/rsa-sign.c
+> @@ -19,7 +19,10 @@
+>  #include <openssl/err.h>
+>  #include <openssl/ssl.h>
+>  #include <openssl/evp.h>
+> -#include <openssl/engine.h>
+> +#if OPENSSL_VERSION_NUMBER < 0x40000000L && !defined(OPENSSL_NO_ENGINE) && !defined(OPENSSL_NO_DEPRECATED_3_0)
+> +# define OSSL_ENGINE_SUPPORTED
+> +# include <openssl/engine.h>
+> +#endif
+>
+>  static int rsa_err(const char *msg)
+>  {
+> @@ -101,6 +104,7 @@ err_cert:
+>  static int rsa_engine_get_pub_key(const char *keydir, const char *name,
+>                                   ENGINE *engine, EVP_PKEY **evpp)
+>  {
+> +#ifdef OSSL_ENGINE_SUPPORTED
+>         const char *engine_id;
+>         char key_id[1024];
+>         EVP_PKEY *key = NULL;
+> @@ -156,6 +160,10 @@ static int rsa_engine_get_pub_key(const char *keydir, const char *name,
+>         *evpp = key;
+>
+>         return 0;
+> +#else
+> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
+> +       return -ENOTSUP;
+> +#endif
+>  }
+>
+>  /**
+> @@ -230,6 +238,7 @@ static int rsa_engine_get_priv_key(const char *keydir, const char *name,
+>                                    const char *keyfile,
+>                                    ENGINE *engine, EVP_PKEY **evpp)
+>  {
+> +#ifdef OSSL_ENGINE_SUPPORTED
+>         const char *engine_id;
+>         char key_id[1024];
+>         EVP_PKEY *key = NULL;
+> @@ -292,6 +301,10 @@ static int rsa_engine_get_priv_key(const char *keydir, const char *name,
+>         *evpp = key;
+>
+>         return 0;
+> +#else
+> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
+> +       return -ENOTSUP;
+> +#endif
+>  }
+>
+>  /**
+> @@ -327,6 +340,7 @@ static int rsa_init(void)
+>
+>  static int rsa_engine_init(const char *engine_id, ENGINE **pe)
+>  {
+> +#ifdef OSSL_ENGINE_SUPPORTED
+>         const char *key_pass;
+>         ENGINE *e;
+>         int ret;
+> @@ -371,14 +385,22 @@ err_set_rsa:
+>  err_engine_init:
+>         ENGINE_free(e);
+>         return ret;
+> +#else
+> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
 
-[    0.000000] riscv-imsic: interrupt-controller@a0000000: no parent irqs available
-[    0.000000] riscv-imsic: interrupt-controller@a0000000: failed to setup state (error -22)
-[    0.000000] OF: of_irq_init: Failed to init /soc/interrupt-controller@a0000000 ((____ptrval____)), parent (____ptrval____)
+This fprintf() in rsa_engine_init() is probably enough, as the other three
+functions are never called when rsa_engine_init() returns error. Therefore
+the fprintf() call can be dropped from the other functions.
 
-[   10.727605] platform cc000000.interrupt-controller: deferred probe pending: platform: supplier a0000000.interrupt-controller not ready
+Regards,
+Massimo
 
-Reviewed-by: E Shattow <e@freeshell.de>
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
----
-Changes in v4:
-- Mark nodes as reserved instead of disabled
-- Added blank lines for readability
-- Check if APLIC/IMSIC nodes are enabled before reserving them
-- Reorder node disabling blocks so that APLIC-only config is disabled at the end
-- Checkpath warning about fdtdec_get_is_enabled() can be ignored as we aren't modifying
-the live DT that u-boot is using
-- Link to v3: https://patch.msgid.link/20261119-mimsic_maplic_fixup-v3-1-e028e28fb958@oss.tenstorrent.com
-
-Changes in v3:
-- Reword commit title to say M-APLIC/M-IMSIC and drop references to M Mode to avoid any confusion
-- Link to v2: https://patch.msgid.link/20261119-mimsic_maplic_fixup-v2-1-e29e04bf1b76@oss.tenstorrent.com
-
-Changes in v2:
-- Rename riscv_aia_mmode_aplic_imsic_fixup to riscv_aia_mimsic_maplic_fixup
-- Drop most references to OpenSBI/Linux in commit message and just use M-mode/s-mode software
-- Link to v1: https://patch.msgid.link/20261118-mimsic_maplic_fixup-v1-1-52dea8f39779@oss.tenstorrent.com
----
- arch/riscv/lib/fdt_fixup.c | 94 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
-
-diff --git a/arch/riscv/lib/fdt_fixup.c b/arch/riscv/lib/fdt_fixup.c
-index 6dfd1a2d5b8..09b6e122cb2 100644
---- a/arch/riscv/lib/fdt_fixup.c
-+++ b/arch/riscv/lib/fdt_fixup.c
-@@ -117,6 +117,93 @@ int riscv_board_reserved_mem_fixup(void *fdt)
- 	return 0;
- }
- 
-+/**
-+ * riscv_node_handles_mmode_external_interrupts() - Check if interrupt controller handles M-mode
-+ * external interrupts
-+ * @fdt: Pointer to the device tree
-+ * @offset: Offset of node in DT to check
-+ *
-+ * Return: true if controller handles M-mode external interrupts IRQ_M_EXT (11), else false
-+ */
-+static bool riscv_node_handles_mmode_external_interrupts(void *fdt, int offset)
-+{
-+	int i, len;
-+	const fdt32_t *interrupts_extended = fdt_getprop(fdt, offset, "interrupts-extended", &len);
-+
-+	/*
-+	 * Each entry is <phandle irq>. The phandle points to a riscv,cpu-intc
-+	 * node, whose DT binding sets #interrupt-cells = <1>, so each entry is
-+	 * 2 cells.
-+	 */
-+	if (!interrupts_extended || !len || len % (2 * sizeof(u32)))
-+		return false;
-+
-+	for (i = 1; i < len / sizeof(u32); i += 2) {
-+		if (fdt32_to_cpu(interrupts_extended[i]) == IRQ_M_EXT)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+/**
-+ * riscv_aia_mimsic_maplic_fixup() - Mark M-APLIC and M-IMSIC nodes in DT as reserved
-+ * @fdt: Pointer to the device tree in which nodes are to be fixed up
-+ *
-+ * On RISC-V AIA systems, M-mode software manages the M-APLIC and M-IMSIC.
-+ * If S-mode U-Boot loads a device tree from boot media, the DT nodes for these
-+ * could still be enabled, so fixup the DT to mark these nodes as reserved before passing
-+ * it to the next S-mode stage.
-+ *
-+ * Return: 0 on success or error otherwise.
-+ */
-+static int riscv_aia_mimsic_maplic_fixup(void *fdt)
-+{
-+	int offset, err;
-+
-+	/* Mark M-IMSIC in APLIC-IMSIC configuration as reserved */
-+	fdt_for_each_node_by_compatible(offset, fdt, -1, "riscv,imsics") {
-+		if (riscv_node_handles_mmode_external_interrupts(fdt, offset)) {
-+			if (fdtdec_get_is_enabled(fdt, offset)) {
-+				err = fdt_setprop_string(fdt, offset, "status", "reserved");
-+				if (err < 0)
-+					return err;
-+			}
-+		}
-+	}
-+
-+	/* Mark M-APLIC in APLIC-IMSIC configuration as reserved */
-+	fdt_for_each_node_by_compatible(offset, fdt, -1, "riscv,aplic") {
-+		int len, imsic_offset;
-+		const fdt32_t *msi_parent = fdt_getprop(fdt, offset, "msi-parent", &len);
-+
-+		if (msi_parent && len >= sizeof(fdt32_t)) {
-+			imsic_offset = fdt_node_offset_by_phandle(fdt, fdt32_to_cpu(*msi_parent));
-+			if (imsic_offset >= 0 &&
-+			    riscv_node_handles_mmode_external_interrupts(fdt, imsic_offset)) {
-+				if (fdtdec_get_is_enabled(fdt, offset)) {
-+					err = fdt_setprop_string(fdt, offset, "status", "reserved");
-+					if (err < 0)
-+						return err;
-+				}
-+			}
-+		}
-+	}
-+
-+	/* Mark M-APLIC in APLIC only configuration as reserved */
-+	fdt_for_each_node_by_compatible(offset, fdt, -1, "riscv,aplic") {
-+		if (riscv_node_handles_mmode_external_interrupts(fdt, offset)) {
-+			if (fdtdec_get_is_enabled(fdt, offset)) {
-+				err = fdt_setprop_string(fdt, offset, "status", "reserved");
-+				if (err < 0)
-+					return err;
-+			}
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- #ifdef CONFIG_OF_BOARD_FIXUP
- int board_fix_fdt(void *fdt)
- {
-@@ -165,5 +252,12 @@ int arch_fixup_fdt(void *blob)
- 	if (err < 0)
- 		return err;
- 
-+	/* Mark M-IMSIC and M-APLIC nodes as reserved when we're not in M-mode */
-+	if (!CONFIG_IS_ENABLED(RISCV_MMODE)) {
-+		err = riscv_aia_mimsic_maplic_fixup(blob);
-+		if (err < 0)
-+			return err;
-+	}
-+
- 	return 0;
- }
-
----
-base-commit: 83b1ec64ede9998566e6a82b22848c20a33f4aff
-change-id: 20261118-mimsic_maplic_fixup-051bd38d0985
-
-Best regards,
---  
-Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-
+> +       return -ENOTSUP;
+> +#endif
+>  }
+>
+>  static void rsa_engine_remove(ENGINE *e)
+>  {
+> +#ifdef OSSL_ENGINE_SUPPORTED
+>         if (e) {
+>                 ENGINE_finish(e);
+>                 ENGINE_free(e);
+>         }
+> +#else
+> +       fprintf(stderr, "rsa-sign compiled without engine support\n");
+> +#endif
+>  }
+>
+>  static int rsa_sign_with_key(EVP_PKEY *pkey, struct padding_algo *padding_algo,
+>
+> --
+> 2.56.1
+>
