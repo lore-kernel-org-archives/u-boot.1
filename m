@@ -1,114 +1,114 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1ABFB606A330
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8FD606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Ah8RIkNF;
-	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=mERPTY98
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eyNbgBYk;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=QAuUwTKK
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E5F8F616D7;
-	Thu,  3 Dec 2026 14:04:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D9D7040A98;
+	Thu,  3 Dec 2026 14:04:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PnZptqUwnJWK; Thu,  3 Dec 2026 14:04:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 47C44615B5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306657;
-	b=LFOL9BtzHcy9vYQeS3/aoJDPhBu6/QGloTU0bP2HWPANhh4Ygo6Qd+sVTmOF6nWuGlHi
-	 GZ1xnBJbQNflKrgV4eoF9fS/wLFRlZimpWj66KWNNGYj30y8D0kzaWKiXrxRkxFeWgq1N
-	 w9Vy0gFXYLsgxWu5H2rnEmJGan8i4xIdEn+uqid+85hnt7zqdtQ6lNt9oMipMn1t5uqaW
-	 4pBORz9A7/e32WUo6990v2LdlfNd+WYoKQGTu7kkrKQW1gCAATwFnQWU+iZ5K/ozGkOBY
-	 iZY4mPNEwXX5BSl1sGluZGfQyw0lZ/5eo2qBfYsv1Aqq5eZqDz5/u9B8GtcA8ColKFw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xHjL0DJnnlJ1; Thu,  3 Dec 2026 14:04:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E8CC140B0D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306659;
+	b=Js2L1m2YRlzzqxOHSQP4hwSu2kBvXguDqD+fYBHgWQZf2ww8WLxZ8OFnZxjuHpCHbyj0
+	 zL+xGtbSR9Z1lBnlJocvcaHAx4lTbv8cBF/D+EBJ9xSN+EKRRkQWPRxRU50m4P7vsJXp1
+	 9akm/1LLgkV6giOtwuuTfVS1OliWe8LbCnuFWUeUxCA9n85ZqSIU/Q2F5epViX32+/6hz
+	 1+7UnWKqsu8rP/28x3hADyrgLHw4EOxIVUgCeiDAb9zoSIzsdYcp2mFgQBPEfk7URjKrd
+	 OiAitcfnRKEzct3zRdxakr+g/kEofjVLhaK6JASHE5kCRx8/R2jlkv96CQCAOGWGyfA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796306657;
+	c=relaxed/relaxed; t=1796306659;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=XoYgSODjS7kZFrB5PWefJJL5uhGk814Ux9gSBE3zKmg=;
-	b=oBeHi/DJLGOYdLmgt9KcvnrPbwwr+oQOnKJF+YpdqdmSYsvd+unr1H6cy2WRhJO+FtAN
-	 Z2KH8D48fdKahSsTWKzEIlOeUEnB4iGwxfm/QLczpBzDAbVc8Gog1rOyIG5n7V4o4UHgd
-	 aMR24aInzRjWx76TTx6WquJM9izqXveBSJIkJr0ZtoVfswtsrIeBLXeGBVaVHN3zsGh8L
-	 sM/O8cWX3zNNOg4W/Zx1qtRXXhQiMwO4qQzekaIXFGr7bB8jGB5x9k2irI66QQWrpjDB+
-	 CtVYSTteVsR2a4jYXAC4cQo52AT9H4+0rwoHDZz+MJ2T9DLRvrsyYaig3ZR17SoiN0A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=0leil.net;
-	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=mERPTY98;
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Infomaniak-Routing:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=Xb+EePHEbxJHDENjv24044pfb+NMEmCb8dxARMvah4A=;
+	b=F9b+i73+jr7zSZrwXjIl14i70MIK2T6zgMdXvT8B8OTGiChPGSQH/zUAu74WKg97Tijg
+	 FmT+3gFqdrhTiKys9IKQP9K+8sqQtfMhFERavxvFnJVM4uF+sZ3b6w3BeSZ4RgYXRjGqu
+	 yHjxhDlGO0IgJM76sMqTLQjAI+ZxOZtNT7VXFh9Q7t9PhuDTrIxSaRowDWEgUYVT3RPtu
+	 GeU2J2NSRqGVcNVIccwH+UagWxmIh95jGsT6XFoA3rSeqsbVWrSnD767ae82o4Tgv9Oij
+	 2dP5mRJ51yL1qDQC25v6DIvTZCwPsCniil70SL9K2LW/lM+zGmfvrFyByGkyWkff03g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796306657;
-	bh=XoYgSODjS7kZFrB5PWefJJL5uhGk814Ux9gSBE3zKmg=;
+	d=lists.u-boot-project.org; s=default; t=1796306659;
+	bh=Xb+EePHEbxJHDENjv24044pfb+NMEmCb8dxARMvah4A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Ah8RIkNFX/qk7/4pCi7WSezRT/ZJyxB4xG/wAJvDQ25x0fDCBAWdVDp7qdHul+2fQ
-	 lgOFu9GuzTqGQ803LEk2X7MwrLhi+BvzcyJTro1Eczj6Vm3S0oKTHoB+qAYzf7xzYj
-	 bp3VeeVvzoV03LHHIrg+aLniURwf8a0pcmvYexYCpUSWGdbNKz7SLhGsTYX1QI/VM9
-	 ZCiJFqHHD2omlHPYq6+u63LvqtA4U6vfOmaXYtmr6/poeUEAnEm1X7Ab7i3u06DgDX
-	 Ep6aXIdHm0MlbQf7YcFMOJgiss4/wjhgooDxS5IS8+doULYXLvTpM93R6N1bo43Jnq
-	 tFpShfEPedNsg==
+	b=eyNbgBYkq7A/sUcq0QebK9fEXa1Bb2r0esdP8huyNxwy9vTspGvZylIhw0vIldnab
+	 tA95Uyg6qr2xY7XbslLvgxpceLVd8GQ10SGoMQ/hsXCr7RPQP+A0ihGG0w3ydtS3hM
+	 mYfoLkkISg6yXNw3Ntv+6cU/p3RkWNLvcV2gwX8HS0fmiKxTHgxhgYkZRJg64FQlEJ
+	 LTQhpC3rN7Nm1n+TzsygyQzGGUojpIgzgUqTH0zHucBP+9MkyuW3Gh0cGa7xzNxLcv
+	 uRZuTmBmyyNNmhQKQOti2Tsb8ARvii1rDnnRLUJoRU9GT5AfL/P2M6Hm0WrwmsqkS4
+	 oNHRQC/mr8bHw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 47C44615B5;
-	Thu,  3 Dec 2026 14:04:17 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9192B3DB
+	by smtp4.osuosl.org (Postfix) with ESMTP id E8CC140B0D;
+	Thu,  3 Dec 2026 14:04:18 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id E4C8D3DB
  for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 77D41615A6
+ by smtp1.osuosl.org (Postfix) with ESMTP id CB10D861BA
  for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TC1amviuFLvH for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 14:04:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5E121615A2
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:1600:19:5550::42ac"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:1600:19:5550::42ac; helo=smtp-42ac.mail.infomaniak.ch;
- envelope-from=foss+uboot@0leil.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1SRU_nQSQPw8 for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 14:04:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9E433861A6
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2001:1600:19:b8b8::42ab"
+X-Greylist: delayed 14819 seconds by postgrey-1.37 at util1.osuosl.org;
+ Thu, 03 Dec 2026 14:04:14 UTC
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
- header.a=rsa-sha256 header.s=20231125 header.b=mERPTY98
-Received: from smtp-42ac.mail.infomaniak.ch (smtp-42ac.mail.infomaniak.ch
- [IPv6:2001:1600:19:5550::42ac])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5E121615A2
+ header.a=rsa-sha256 header.s=20231125 header.b=QAuUwTKK
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:1600:19:b8b8::42ab; helo=smtp-42ab.mail.infomaniak.ch;
+ envelope-from=foss+uboot@0leil.net; receiver=<UNKNOWN> 
+Received: from smtp-42ab.mail.infomaniak.ch (smtp-42ab.mail.infomaniak.ch
+ [IPv6:2001:1600:19:b8b8::42ab])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 9E433861A6
  for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:13 +0000 (UTC)
 Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch
  [10.7.10.108])
- by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgGZf33JSzB8;
- Thu,  3 Dec 2026 15:04:10 +0100 (CET)
+ by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgGZg4Bn3z19wr;
+ Thu,  3 Dec 2026 15:04:11 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796306650;
- bh=XoYgSODjS7kZFrB5PWefJJL5uhGk814Ux9gSBE3zKmg=;
+ s=20231125; t=1796306651;
+ bh=Xb+EePHEbxJHDENjv24044pfb+NMEmCb8dxARMvah4A=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=mERPTY984N41DN/5kjE+qhwpZjPIp1StcdGvqW+N4PJYgOIWXmhwxasLc7uiqgPOS
- oOe5XW9+q43qlRB1zcALvzUWF+u3X1nG0oDfMZGxZjftEe0/lID37xY05w/Llx916E
- 4Vj88xreFkl+8aTdZ3MgYY2TZ85ga70QqTfrjlklQms4YDK2cbKzZFI2ukoNGxs+T+
- NHrDN63+iR30+kghbk6wof8Cv6SahhpWQlsjyZzbx5vGQFrWMXvQcap8XadGryl0FN
- J5m8iQLkJWsqFhRUpOpg7nOtU2eASVyC6roKvkMh+7if4Tc0i4TO3C/4WVY5Xy+qZI
- ytCPLfLlmF9WA==
+ b=QAuUwTKKdWJsHPI66MrfmFe6RsJ4k8kFy4L2wcQEdV+EBRoV+8qQoN5aInM2hhG4X
+ r/1uUMPwhoxUybRSZ94qVd/M/XNAw4ACJgoN77u+VWyTAqHq1080d2Ti2HnIO6yGrp
+ d1IspWzMfWMLNEA4cfnaqHcgojG1zVjl7v9qswmggicTPmb5YBNQ3nCT8/jshTFsHS
+ xkvhkGjOd1IoHGZ8V0l9GK1WY5L4L84dyDoMu3UMYhxBpXGUEzoLB9r7xDgwhHqII8
+ MhdbfV/wkVXotzaWWa0svOqEzzJ70tn/xPWiVjHOcqztI2/xv4qdAqz7A4jbrRPLkK
+ DU+DS/K7QZDSg==
 Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jgGZd1QGZzddH; Thu,  3 Dec 2026 15:04:09 +0100 (CET)
+ id 4jgGZf35B9zhhb; Thu,  3 Dec 2026 15:04:10 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Date: Thu, 03 Dec 2026 15:03:39 +0100
-Subject: [PATCH 01/10] binman: cbfs_util_test: fix test_cbfs_raw_compress
- failing on systems without lzma
+Date: Thu, 03 Dec 2026 15:03:40 +0100
+Subject: [PATCH 02/10] binman: skip lzma-dependent tests when lzma is not
+ installed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-binman-test-misc-v1-1-eb7dcb980c12@cherry.de>
+Message-Id: <20261203-binman-test-misc-v1-2-eb7dcb980c12@cherry.de>
 References: <20261203-binman-test-misc-v1-0-eb7dcb980c12@cherry.de>
 In-Reply-To: <20261203-binman-test-misc-v1-0-eb7dcb980c12@cherry.de>
 To: u-boot@lists.u-boot-project.org, 
@@ -134,45 +134,58 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Quentin Schulz <quentin.schulz@cherry.de>
 
 Fedora doesn't have lzma_alone (and it's unclear to me what it could be
-replaced with) and using lzma compression in test_cbfs_raw_compress
-fails the test.
+replaced with). Those tests all build fdt/list_fdtmap.dts which uses
+lzma compression for /binman/section/cbfs/u-boot-dtb, thus failing the
+test as no data is produced when lzma is missing.
 
 Skip the test if lzma is not installed.
 
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- tools/binman/cbfs_util_test.py | 4 ++++
- 1 file changed, 4 insertions(+)
+ tools/binman/ftest.py | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/tools/binman/cbfs_util_test.py b/tools/binman/cbfs_util_test.py
-index 2494a6b94051..ce62e931864d 100755
---- a/tools/binman/cbfs_util_test.py
-+++ b/tools/binman/cbfs_util_test.py
-@@ -52,6 +52,8 @@ class TestCbfs(unittest.TestCase):
+diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
+index 14d44091d97c..849b3260ee34 100644
+--- a/tools/binman/ftest.py
++++ b/tools/binman/ftest.py
+@@ -2918,6 +2918,9 @@ class TestFunctional(unittest.TestCase):
+     def testListCmd(self):
+         """Test listing the files in an image using an Fdtmap"""
+         self._CheckLz4()
++        # /binman/section/cbfs/u-boot-dtb is compressed using lzma
++        bintool = self.comp_bintools['lzma_alone']
++        self._CheckBintool(bintool)
+         data = self._DoReadFileRealDtb('fdt/list_fdtmap.dts')
  
-         lz4 = bintool.Bintool.create('lz4')
-         cls.have_lz4 = lz4.is_present()
-+        lzma_alone = bintool.Bintool.create('lzma_alone')
-+        cls.have_lzma = lzma_alone.is_present()
+         # lz4 compression size differs depending on the version
+@@ -3056,6 +3059,9 @@ class TestFunctional(unittest.TestCase):
  
-     @classmethod
-     def tearDownClass(cls):
-@@ -510,6 +512,8 @@ class TestCbfs(unittest.TestCase):
-         """Test base handling of compressing raw files"""
-         if not self.have_lz4:
-             self.skipTest('lz4 --no-frame-crc not available')
-+        if not self.have_lzma:
-+            self.skipTest('lzma_alone not available')
-         size = 0x140
-         cbw = CbfsWriter(size)
-         cbw.add_file_raw('u-boot', COMPRESS_DATA, None,
+     def testExtractCbfsCompressed(self):
+         """Test extracting CBFS compressed data"""
++        # /binman/section/cbfs/u-boot-dtb is compressed using lzma
++        bintool = self.comp_bintools['lzma_alone']
++        self._CheckBintool(bintool)
+         data = self._RunExtractCmd('section/cbfs/u-boot-dtb')
+         self.assertEqual(EXTRACT_DTB_SIZE, len(data))
+ 
+@@ -3202,6 +3208,9 @@ class TestFunctional(unittest.TestCase):
+     def testExtractAllEntries(self):
+         """Test extracting all entries"""
+         self._CheckLz4()
++        # /binman/section/cbfs/u-boot-dtb is compressed using lzma
++        bintool = self.comp_bintools['lzma_alone']
++        self._CheckBintool(bintool)
+         self._CheckExtractOutput(decomp=True)
+ 
+     def testExtractAllEntriesRaw(self):
 
 -- 
 2.56.1
