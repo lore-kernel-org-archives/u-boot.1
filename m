@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66798606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B35E606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 14:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=AqHDvIsp;
-	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=UhUJmxZq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Wgo0rLGk;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=WP2GjCYI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3E5FD40B52;
-	Thu,  3 Dec 2026 14:04:28 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6823F61B84;
+	Thu,  3 Dec 2026 14:04:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gmlDSVKG-57n; Thu,  3 Dec 2026 14:04:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EA25640C66
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306667;
-	b=parj8Cx2PXhoTTtMOWAT/QwbF5g21+rAGbNPv4PrgDjuPsZ6dxeE5GFhqqpSBqzsOwQE
-	 XOWIsNqmp/ypwYyib5lxRXKrbl0KOc9K0GsvKbhIgo5EYyYk03vmoTFFFlWfiNiMx7BAM
-	 kAax2uhHlLC/AKJ/anuPAzGYON0KuTwTMIrCB89m684F6WR2dZ+Iuh8T+b7Eq0QNL+hEb
-	 G/htZbEW4y1m14tmPdVCsEJlOfF2TUsO5T9CHLCla7pMe0nZK9Lj8DUm6lY14U2I1bUlo
-	 TVA1z5L/QgPScEjNL0PrGO2Qi6ZKQLHIKZ7rimmqo5oIAX9Inf+eNC4KqsXJIZ4yFvA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iVKJASXAbfbD; Thu,  3 Dec 2026 14:04:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7558E61B68
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796306669;
+	b=TxGDbhOlHlrDUsWW0IQZGEJLDR0LHaAPxkWrAvbUMejrWN9E+1AfVT9a42pRTqj61FqW
+	 6s5syAi+T2/B0MeAk0zPc5ccij9I2RjCvnfyP4vFU1VvC6ZFcN7lXozFhhBHt2dHu8c9Z
+	 wfX15oOQpKr9mUhHpH8hiRwAnlIryVGD58LZOc2Q7+jP5SjANG1X7i6+p6OxWINo/4D+9
+	 LXmCaV4oArFBafraP1SuJsMr+L8Sg64+MpQ5ylG8prL9bkow3JubxgfEJ/L3PbSMBsBkJ
+	 zk4UiihBkIAeuCbFvDlrssv9yuafoBQIISczshWXWnCTyKv0HbxHSsGZoxe4gUTaifQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796306667;
+	c=relaxed/relaxed; t=1796306669;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=N4wsuFbUF6QXPILSheRbuqaNzQXhjdxQBxxK7NJhrPw=;
-	b=D+hv3yqH8SQ2qSXWaVAmeI2skCQJc6XCS9WpaQDKiKrFzJaT1lMRuza95sezLOJCoRb+
-	 zsRrsmH1Q7RNhKKjaAwh2N1ae3qcr0CvPKZqVDyBjvqfd2/X29tCrBUd4u96SxovPUQJL
-	 m80F5zVpyRj2amk9rAcHHhv6gr0h7GEQ+cpDDP1xA0S9fbmhhXSUyIMrvWIqyIFU4xy3w
-	 0fmHBbOt9h13Q7+zT8MtJZVEqcu2aDuPtjyJ78Ej4fMxRVqkeEMv27jWhJiyxdaAY9p2Z
-	 aQVeIn2gsm78T69SrffwdBv7mzrR2H+faGNx7/6mi38QnDx0vBhePeJOmrXn9EHAR6A==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=mFgmwgrG61YnQcygfnEhIi1hz34Wvb8o4tIH8CPfFJs=;
+	b=YPhBDuqsy9XBvcYY6dx9Zdpw+RhU8617wZXE8v1fYLhdgDDX2SZRVlg9esI8ZVUIK8ks
+	 YsE22teYrnygWnJ221Tm4e0gHXKGQ0Rp5jJF9rh7pA3K2Klm6H9/FhlLNnoyI/0Zr9ZBl
+	 dRPXF4vT0y0AWPDrxVGTAkOqW1AEumy9RpO+jaHMkvPaaoHsxFbfRM2ENoRqdQg4cjoae
+	 ghOoNj3UNmGWXettfXhg7nq60qXF33LR4LZbP9BLBBu9mE1TUjYXs/eIETBpePmqlkVJV
+	 2WfBCaAevy6+TiaRR5P3Ttj/TKfsoEKnXn4kvgm7oTDBpwTDMiW3ts+DwQETjJWWU3w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796306667;
-	bh=N4wsuFbUF6QXPILSheRbuqaNzQXhjdxQBxxK7NJhrPw=;
+	d=lists.u-boot-project.org; s=default; t=1796306669;
+	bh=mFgmwgrG61YnQcygfnEhIi1hz34Wvb8o4tIH8CPfFJs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=AqHDvIspeg2zd8NJylCQXd9/5JzqiQNM7nqTX2E8BEwwZ/MTTotog6iaDsfL2RRzl
-	 ZuskVdLyKL/LV4vmGk9+JPLSIy98VbVChB8MqtO/BSP1pv3cyvbrSbCRK5uaLSSzFm
-	 LgJ6pSLcxXUSOiAWnZkdaHCQwSIlTe3E/db6iKfLPG2zbiPd1WyVlts5EUK8yEXLbJ
-	 6TcNtyNhQzbnp60RCKcb9c7N6kenzs+PcEb+BGp76oRMRFZpwDbpVza4QzyIEfRZg2
-	 p9qxzXsMiCVNg13Z5jiAN1VEEcWjUrQWqQ5n4UQpqgNGUL85mEwLvCbK0KA3tST6DX
-	 w7JQwb46YMceA==
+	b=Wgo0rLGkA+VJhnKLbm2OqYxiPgFy4OOaNnD8Rm0SA8699q+Lp2RK8imACrQ7rriSE
+	 3GWiFnZnYDYFcqy2VvzDE81yE8SP33IF5DE3YR30k/4Sa5Pt+34QVT6er267RsG03w
+	 yjmLUPAxxw8bFM+ehSTuS9jTN6mG+hmzM7fTb+vKjCK/8gMkNXGosbmUFUBN5hpp02
+	 dpVmh1+iXLbKyQLGmEu9r1z5KKGVnTlS4wT5S0bI+40rz4O++OJ14vp8EU8TvpaE25
+	 EJ8vQiSkL4aJJfbYX3eVf/ApnGmGkdgAEgZ/ksRs21hf2Rq7QLQVlnvAjNUm6DDGl4
+	 SPkijjBEzn9Gg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EA25640C66;
-	Thu,  3 Dec 2026 14:04:26 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id DBB509C7
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7558E61B68;
+	Thu,  3 Dec 2026 14:04:29 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 96DC42C7
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C0DCE615B5
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:19 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7C7A7861E4
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7067hs2gnHDO for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 14:04:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F07B761ABB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=45.157.188.10
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=45.157.188.10;
- helo=smtp-bc0a.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dGlOw83481Lk for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 14:04:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8475B861D4
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=83.166.143.171
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=83.166.143.171;
+ helo=smtp-8fab.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
- header.a=rsa-sha256 header.s=20231125 header.b=UhUJmxZq
-Received: from smtp-bc0a.mail.infomaniak.ch (smtp-bc0a.mail.infomaniak.ch
- [45.157.188.10])
- by smtp3.osuosl.org (Postfix) with ESMTPS id F07B761ABB
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:16 +0000 (UTC)
+ header.a=rsa-sha256 header.s=20231125 header.b=WP2GjCYI
+Received: from smtp-8fab.mail.infomaniak.ch (smtp-8fab.mail.infomaniak.ch
+ [83.166.143.171])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 8475B861D4
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 14:04:18 +0000 (UTC)
 Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch
  [10.7.10.108])
- by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgGZl0VfSz1g6;
- Thu,  3 Dec 2026 15:04:15 +0100 (CET)
+ by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgGZn2zkGz19dH;
+ Thu,  3 Dec 2026 15:04:17 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796306654;
- bh=N4wsuFbUF6QXPILSheRbuqaNzQXhjdxQBxxK7NJhrPw=;
+ s=20231125; t=1796306657;
+ bh=mFgmwgrG61YnQcygfnEhIi1hz34Wvb8o4tIH8CPfFJs=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=UhUJmxZq/L6ZKVsZ00zEu8mBhu2SEaN0DoUTA48kAZkS+ZAEHt47bDhunMLxpby8g
- b1Q/WyyKKEpNg37DAR8LfyxQArxbDyANxoeRJkJudxGvuM6+Hh/3WQa2MBDtDltytF
- kbcDleycIOSyNkMmhqi1opkeceSuYJJ4G5PpC4gyFJpiXQl0nby5TpbwHj7EPaW2Am
- 8LkGuJrbC9e3m/68PWxxu8BghvJQcoStCtZHneu/PpW28NLVSQiXBqb8fSYZjKkVRv
- YJ4q3ia8uSoQD2bNuqXTykMs1vmB/V4yGpMo6rkPxtFcB5BcAPSZmq+ZjC5xZcKMEp
- 7dDrCN0g2ltrg==
+ b=WP2GjCYIABx9g61IQA6645s3ytDFtVTyLa0+j6YJ2upcaE4GqHZQ68iUOGaQjb2tA
+ IFC1iDDq753jVJNZQz2pF9Fz6CxIiwtCRfTaZ173Xmv0cwX3k5HrBKNjXJXDZ/dSuR
+ ThwCcTqzJihPcAneVXUBhmueeYvgNBD3E+cLgPY3wliFgpGxZAhDUp2tLD496fk5m8
+ FDwm1VKSNy00unDQNvuU6nvUniCCCPfQgXWNS0nqcknzEwA6pzlT/iSCGyLC0VSavH
+ paCVzjGv5j4J7uaXvntZJgt2oSjeJOB/KuoTK1og/NGRsn0cObj9Dhy3xOSIC5YN9U
+ XjRSt+g2LXjaQ==
 Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jgGZj3cTlzgjB; Thu,  3 Dec 2026 15:04:13 +0100 (CET)
+ id 4jgGZl75Hdzfyk; Thu,  3 Dec 2026 15:04:15 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Date: Thu, 03 Dec 2026 15:03:43 +0100
-Subject: [PATCH 05/10] binman: test: fix _CheckSign passing with control
- DTB without signature node
+Date: Thu, 03 Dec 2026 15:03:45 +0100
+Subject: [PATCH 07/10] binman: test: verify FIT signature with local keys
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-binman-test-misc-v1-5-eb7dcb980c12@cherry.de>
+Message-Id: <20261203-binman-test-misc-v1-7-eb7dcb980c12@cherry.de>
 References: <20261203-binman-test-misc-v1-0-eb7dcb980c12@cherry.de>
 In-Reply-To: <20261203-binman-test-misc-v1-0-eb7dcb980c12@cherry.de>
 To: u-boot@lists.u-boot-project.org, 
@@ -137,87 +137,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Quentin Schulz <quentin.schulz@cherry.de>
 
-fit_check_sign happily succeeds if it is provided a control DTB without
-any signature node. This is obviously not what we want to do when
-checking whether a fit FIT is properly signed in our unit tests,
-therefore let's add safeguards such that no control DTB without a
-signature node can pass _CheckSign.
+When using OpenSSL engines to sign a FIT image, we not only test that a
+signature exists, but that it is actually valid. This is something we
+aren't currently doing when testing signing a FIT image with local keys,
+so let's add this additional check.
 
-Note that no existing tests checking FIT signature is impacted by the
-issue, I only hit this while making a mistake when developing new tests.
+For that, we need a certificate that goes with the private key used to
+sign, it is generated with:
+
+openssl req -new -x509 -days 36500 \
+	-key tools/binman/test/fit/rsa2048.key -nodes \
+	-out tools/binman/test/fit/rsa2048.crt
+
+and when prompted, hit the Enter key.
 
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- tools/binman/ftest.py | 41 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 37 insertions(+), 4 deletions(-)
+ tools/binman/ftest.py             | 31 +++++++++++++++++++++++++++++++
+ tools/binman/test/fit/rsa2048.crt | 21 +++++++++++++++++++++
+ 2 files changed, 52 insertions(+)
 
 diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
-index d23b186aa84d..8c6c190a22e1 100644
+index db3334de1619..985059eaad13 100644
 --- a/tools/binman/ftest.py
 +++ b/tools/binman/ftest.py
-@@ -767,9 +767,42 @@ class TestFunctional(unittest.TestCase):
-         AddNode(dtb.GetRoot(), '')
-         return tree
+@@ -8463,6 +8463,10 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         data = tools.read_file(self.TestFile("fit/rsa2048.key"))
+         self._MakeInputFile("keys/rsa2048.key", data)
  
--    def _CheckSign(self, fit, key):
-+    def _CheckSign(self, fit, dtb, key, required):
-+        """Verify signature of fit FIT with control DTB dtb.
++        x509_pubkey = 'fit/rsa2048.crt'
++        data = tools.read_file(self.TestFile(x509_pubkey))
++        self._MakeInputFile('rsa2048.crt', data)
 +
-+        Args:
-+            fit: filepath of the FIT image to verify
-+            dtb: filepath of the control DTB used to verify fit FIT
-+            key: suffix of the key- signature node in dtb
-+            required: conf or image, value of required property in dtb signature
-+                      node
-+
-+        Returns:
-+            - True if fit_check_sign verifies fit with dtb and dtb contains a
-+              signature node named after key with the appropriate required
-+              property,
-+            - False otherwise,
-+        """
-+        # fit_check_sign happily succeeds if the control DTB doesn't have a
-+        # signature node, so let's make sure there's one and it contains what
-+        # we're expecting.
-+        dtb_data = fdt.Fdt(dtb)
+         test_subdir = os.path.join(self._indir, TEST_FDT_SUBDIR)
+         keys_subdir = os.path.join(self._indir, "keys")
+         data = self._DoReadFileDtb(
+@@ -8486,6 +8490,17 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+             self.assertIsNotNone(signature)
+             self.assertIsNotNone(signature.props.get('value'))
+ 
++        fit = tools.get_output_filename('fit.fit')
++        some_dtb = tools.get_output_filename('source.dtb')
++        dtb_data = fdt.Fdt(some_dtb)
 +        dtb_data.Scan()
 +        signature_node = dtb_data.GetNode('/signature')
-+        if signature_node is None:
-+            self.fail('Expected signature node')
-+            return False
++        self.assertIsNone(signature_node,
++                          "source.dtb mustn't already have a signature node")
++        tools.run('fdt_add_pubkey', '-a', 'sha256,rsa2048', '-k', self._indir,
++                  '-n', 'rsa2048', '-r', 'conf', some_dtb)
++        self._CheckSign(fit, some_dtb, 'rsa2048', 'conf')
 +
-+        key_node = signature_node.FindNode(f"key-{key}")
-+        if key_node is None:
-+            self.fail(f'Expected key-{key} node')
-+            return False
-+        if fdt_util.GetString(key_node, "required") != required:
-+            self.fail(f'Expected required = "{required}" in key-{key} node')
-+            return False
+     def testFitSignKeydir(self):
+         """Test that the keydir EntryArg is passed to mkimage"""
+         if not elf.ELF_TOOLS:
+@@ -8493,6 +8508,10 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         data = tools.read_file(self.TestFile("fit/rsa2048.key"))
+         self._MakeInputFile("keys/rsa2048.key", data)
+ 
++        x509_pubkey = 'fit/rsa2048.crt'
++        data = tools.read_file(self.TestFile(x509_pubkey))
++        self._MakeInputFile('keys/rsa2048.crt', data)
 +
-         try:
--            tools.run('fit_check_sign', '-k', key, '-f', fit)
-+            tools.run('fit_check_sign', '-k', dtb, '-f', fit)
-         except:
-             self.fail('Expected signed FIT container')
-             return False
-@@ -7035,7 +7068,7 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         # do sign with private key
-         control.SignEntries(fname, None, private_key, 'sha256,rsa4096',
-                             ['fit'])
--        is_signed = self._CheckSign(fit, dtb)
-+        is_signed = self._CheckSign(fit, dtb, 'test_key', 'conf')
+         test_subdir = os.path.join(self._indir, TEST_FDT_SUBDIR)
+         keys_subdir = os.path.join(self._indir, "keys")
+         entry_args = {
+@@ -8511,6 +8530,18 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         signature = dtb.GetNode('/configurations/conf-uboot-1/signature')
+         self.assertIsNotNone(signature.props.get('value'))
  
-         self.assertEqual(is_signed, True)
- 
-@@ -7053,7 +7086,7 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         # do sign with private key
-         self._DoBinman(*args, 'sign', '-i', fname, '-k', private_key, '-a',
-                        'sha256,rsa4096', '-f', fit, 'fit')
--        is_signed = self._CheckSign(fit, dtb)
-+        is_signed = self._CheckSign(fit, dtb, 'test_key', 'conf')
- 
-         self.assertEqual(is_signed, True)
- 
++        fit = tools.get_output_filename('fit.fit')
++        some_dtb = tools.get_output_filename('source.dtb')
++        dtb_data = fdt.Fdt(some_dtb)
++        dtb_data.Scan()
++        signature_node = dtb_data.GetNode('/signature')
++        self.assertIsNone(signature_node,
++                          "source.dtb mustn't already have a signature node")
++        tools.run('fdt_add_pubkey', '-a', 'sha256,rsa2048',
++                  '-k', f"{self._indir}/keys",
++                  '-n', 'rsa2048', '-r', 'conf', some_dtb)
++        self._CheckSign(fit, some_dtb, 'rsa2048', 'conf')
++
+     def testFitSignEngineSimple(self):
+         """Test that image with FIT and signature nodes can be signed with an
+            OpenSSL Engine"""
+diff --git a/tools/binman/test/fit/rsa2048.crt b/tools/binman/test/fit/rsa2048.crt
+new file mode 100644
+index 000000000000..765d4a2702f2
+--- /dev/null
++++ b/tools/binman/test/fit/rsa2048.crt
+@@ -0,0 +1,21 @@
++-----BEGIN CERTIFICATE-----
++MIIDZzCCAk+gAwIBAgIUM8rV5BbpHXIuGWB1HGa3ceVl7LEwDQYJKoZIhvcNAQEL
++BQAwQjELMAkGA1UEBhMCWFgxFTATBgNVBAcMDERlZmF1bHQgQ2l0eTEcMBoGA1UE
++CgwTRGVmYXVsdCBDb21wYW55IEx0ZDAgFw0yNjA2MzAxMzI0NTBaGA8yMTI2MDYw
++NjEzMjQ1MFowQjELMAkGA1UEBhMCWFgxFTATBgNVBAcMDERlZmF1bHQgQ2l0eTEc
++MBoGA1UECgwTRGVmYXVsdCBDb21wYW55IEx0ZDCCASIwDQYJKoZIhvcNAQEBBQAD
++ggEPADCCAQoCggEBANVSJPYkAXwCNzHddMHmp0bG48xUVxcokf7gvrqhK3hhQEaL
++VsKWjzRTZrO7TwFPOTYnO/qF7P+a/MuEG8vdac/AyXm907FvWS9RDIotLDZuQzxU
++HRfWMawqwqPMCuD9ojxGSd+JpJzmO5raWrBQXC/ZEwXyO8gw3/UadMt0QJ4wVWBU
++VIWTMihwhIAcY+gZQ7FN/zErujTHhFc3MH73lG0ipNDkDP8o9UI5xBHkROtQFccX
++UjStiMmMcc7h1THF8OoVpu3rQTND9Hahm7nwLjLROtEj3yDiFU8FhqmKV1aNo1Cb
++UTFrhlpINWXTU5ewVb0ObzQ+p9bi1McKbie4KrkCAwEAAaNTMFEwHQYDVR0OBBYE
++FMO8uqyZV9TBMGh3tERS0WRxuCDPMB8GA1UdIwQYMBaAFMO8uqyZV9TBMGh3tERS
++0WRxuCDPMA8GA1UdEwEB/wQFMAMBAf8wDQYJKoZIhvcNAQELBQADggEBAAoFW67k
++WYMnYJ4AduJ7wUG0jHtTHygwvuJLa0ftybtXpGgO0zu79HEfvYQfZYK9RJ4jX/3R
++9XPFifOIacEx6c4ZXMVJZu6TL33na/qqfclJCGrtnC2HGY847TFQckR8Oia3rmTB
++SbNOcc3PIW4lU6BtQPm2JV78inmkxM+A3k1ZTAZtCzVWN4p6xbyZzwj1AoNBzLgy
++e5nKvehozKKM0R/4JL1YZ3HzAElu2WgCrdhZK7v09WVXi+1Z+E2Rm26GkvjrYnC2
++JawpXTuxMqz4ZP2+sYlVFB/PrKJVswCU+p2OSR1irxzPjKP6vsKd1FDjskW2Ycst
++Ej8HaazYJTco98w=
++-----END CERTIFICATE-----
 
 -- 
 2.56.1
