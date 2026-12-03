@@ -1,169 +1,140 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 414D5606A692
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 19:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F633606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 20:09:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bvS/jApU;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=pX+Jq38k
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=I18XDUCy;
+	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn;
+	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=jI4WM51i
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0E6DA86118;
-	Thu,  3 Dec 2026 19:26:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 98E5B60FCA;
+	Thu,  3 Dec 2026 20:09:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gJP7Tiik3a7t; Thu,  3 Dec 2026 19:26:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2830F8610D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796326006;
-	b=J7QQ+3TIgOmqLZsT40VMtX/otx5FndBTsgDWuEXqKsmw1wAaMAIjcCM2F/OtL+497bWt
-	 zA0JO3UuVnTDpbby/ml4kxmE07B5IAxFAciHMpuWHb7xWvR12lqLzkanmQ26LDt86P959
-	 WyRn1AVxau5xYhIPtCYwk7G+gx92IYG5JyvgfVPsPEf9xgaGRN95e2+4o4ZZAIy2hfWwn
-	 U4xYErGleOFKR3I/EPIo1tpmFNz2LMANQoj1cKZXBk/xmIrKztv9Qe8HPQ+2AqFe6T7s6
-	 1nf4Z2BX7Dq4T6PHpsNnhWmnMfvNxM8fxq3jRfiLS5cmtSncBBLxcPy/LkOodSmkSzA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hb5emPstw1nx; Thu,  3 Dec 2026 20:09:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B45B060ED4
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796328546;
+	b=KB6rl8O4HlCtHGcI4wF1SkrTozKozMqPFv7tSufxUQgvUy8ypLTYpwWU68zyPSwZeEJh
+	 Ijc7UQrNuGPjGe3k8Tv7pozS2rT5J1k+8F9wUqio3pCrNbD/48MY4ndv3b7WHw+6GL1ZY
+	 KLoaFKcw2uDL8T9uF0gfAZAc8/Ru9UQCFnZMQsgRtpuSBd6Lxjq+o3iTqvdOJPA2Do1Zk
+	 V8BmzLvz2MQbJW6gCJpnY4ZnDg22NJwkM3pz+S8eMtel8J918XP6en2Wnj3G6426G6TG0
+	 g0OqcKmh/kGiqBjejyNWJbB51GWh6kNFcJSgyGeTI2ECZG5IUL+FhxhiIFIk/iZFCSQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796326006;
+	c=relaxed/relaxed; t=1796328546;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:CFBL-Address:
+	 X-Forward-Email-ID:X-Forward-Email-Sender:X-Forward-Email-Version:
+	 X-Forward-Email-Website:X-Complaints-To:X-Report-Abuse:
+	 X-Report-Abuse-To:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=GAjbmDnOg4lSWb1AmTljd32AcuQN7+6P/78y5yEjqyU=;
-	b=dl/JVpQG4q+TwLhxmvLWyP8eOS3pqWZpVYgCVn2IsisNadVP6vlkFXTNcBgxacfmcYPx
-	 ePDxSBrLyHo4oYMjgsduRyFsl/Pa99CKbEgBHBY4hQ3YwJTzd+2djTO0KOabloGylM7/q
-	 i6I3uawoBex9heww73wnHNJuq0WFQf5olBnYQRGJb0T9Z7IqYv5O9mEqMgMDmPWOat7wY
-	 0hm04zmUnaghiIu4jjvaIh1+IPfNTHjqeYZGDiHEpBmKTgDfPQ1tI0J6RiaUpud0/GL/v
-	 wi3NNMOjJmwFvErlvK6xC8F7ZMnEw7VuO/uYdbKJrHheDtbMaMk2bj3Xb3L9RngfMKQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
+	b=PQyR7s1+rdrWNsCwKoNqZ28rqAjc4E5dNdbr2JN3m9onMiqiW2t05Tw5mXid0PXWt3A0
+	 GKDwOwLr4v0Uy8srDPcARNut+Q2HyCvEyeAqGyDV+tjt7UCPzadm6FGugUmJCB1PrRomJ
+	 FQ4tS4DHMkEKohv6kulPaoum7DPUHmw20HqbuOFwwJ6IgXUrEitPd42IGSev4O0LNYuTq
+	 3jL+0fuxbGVeGxc132P+AGtMlNqE3fooyKr2VaYoC/ifINBAexOcHlNEzsViu5+Irim/+
+	 FuVknd6zJDNhJ957a4IHfirMNhT5jFx5Kh6VIFbQWoQT4myANT4b3BFO7aWJHmgCzlA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kwiboo.se;
+	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn;
+	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=jI4WM51i;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796326006;
-	bh=GAjbmDnOg4lSWb1AmTljd32AcuQN7+6P/78y5yEjqyU=;
+	d=lists.u-boot-project.org; s=default; t=1796328546;
+	bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=bvS/jApU2kcEjKwDtux60FvsW0f+OmjSd8D5n19bs8KSNXRD7Q/YFAfXlrV/BzGmb
-	 VWTQzOzu3Q3kfgxQJU543DuhEUl+SI+FQSdLJr4GigOLg402evGE+DUNAyB0XPOLUu
-	 pWQmC9RC3mSbUyaAufkT6tOWayANaLjrq+J3iP9POrI+ZHDrXixR7oA9LotQBURCXs
-	 HW1naQZbxhChmMqp5bkLBBRpzRHaWOf+zSvcKji+37fE1L7GLhJgf5iqvJhjp/9wu7
-	 w5bfvSBGpJxDJy4mk6L0DYQFtnHDij75Sa7o5v6Cm/GrBTBlvcDKVLVwVlEA0MM3B/
-	 FyKeQMQen2TfA==
+	b=I18XDUCy2f8YBJgNpePso/K7jzPASOOfgRvS8TFhxxTgw/EXyNm/TQWcCE23pwc3G
+	 tN9Ur7ZahXp61lXP/XUe8KMSE2A/2WXbuYDfVHU9iPsKhKqhZggp/wcZKv9C7Q+qys
+	 5Ti302nvIVXCKsWFIAffkACUDp0B/uxwQO/p8dgn8A6JrlusR4uRz/z8srsHHSCwC+
+	 FbU+cwNQYtFF1+PRCB1tvmedsX+0Hxp6Xk8DgbEejXhnGAFSZmflefgkVIXach+Mub
+	 2urT+kZ6/qyPwS4Jee2iuHOtv0qmM3o+fFbnbpKvX3nuIAURYejVam2j1WRmGW3L2U
+	 0dNK8PEDMKumw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2830F8610D;
-	Thu,  3 Dec 2026 19:26:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 267C42C7
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 19:26:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B45B060ED4;
+	Thu,  3 Dec 2026 20:09:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2648436A
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 182BC400E7
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 19:26:45 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 17FB560ED4
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V2HiV4OO1KgF for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 19:26:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 119E1400BA
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
- envelope-from=clegoffic@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=pX+Jq38k
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
- [IPv6:2a00:1450:4864:20::32c])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 119E1400BA
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 19:26:43 +0000 (UTC)
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-4bb72b44a97so1050185e9.0
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 11:26:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796326001; x=1796930801;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=GAjbmDnOg4lSWb1AmTljd32AcuQN7+6P/78y5yEjqyU=;
- b=pX+Jq38kbhMGoxz5F01B50Kx8A6sXuy2F2/qgAx203m/5zQ6iMTo/NBxj4sGBES3QU
- AVBa91/DZ+pJ9tzY6Wpeg7QXIGb32AW453eJMTfPEAq2OzJD3k47Q4ycjpUQbA9gE2Ur
- WM+22YpBiPTg6DlyGK8JW9+niXkPfd9Qdj+JiNvP+DfCl3UnfnePuYS1P0jX0jYro1sX
- 7aGR6O7KadaU3r76z3iQH3JGNXrfbxR4+pOQFlNaBW1t66Ov0BL4TSbjSHLxSYUsMhS7
- POf9XGt90Taxru5RWsuQVCEMdnj1OTBl1YEWBhrAO/g/KmjIj2lv6GAKQPszeQwCEZzD
- IkSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796326001; x=1796930801;
- h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=GAjbmDnOg4lSWb1AmTljd32AcuQN7+6P/78y5yEjqyU=;
- b=fTObwtKE0aU9tpPPbyZJwTB5hH/tyq4LFMQASxjreNjzhlTgbRB8AyUaCebWT5rXSI
- 81kdqew3BnXJgsxKmQ7/TLuPUiCWOx85cEYDsKjft10LqdEWsv+ulG8d6rEPyGl+0hpV
- n4bJv6D5RFz/QYOg5XF92hnErW8CXlnQBCs1Y/3HmkDw5bqqlN///81aYgio+excuVKs
- Km9ASwNRcabFyOsTQOKRKGpbaPPVhpBwpGfCJe2cojTvnjKrY4vjifaNXP6AbJ44GIKM
- /o35ccocz8zTqFPSBJrGoWQqCvbxUf+lBqE7ZpxE8TjWSzAfAFATz7UmLWoK8GC3x0iv
- sQ2w==
-X-Gm-Message-State: APuU4Z+42Od0wKJ3kpnhBFodurOgJoSxsF5R51q17nIcd4tCaB/3PJJm
- QL7ddyvBOgS3nWlwJytFzZUdg4aDa5EbZEC7m0knviCe5VBwW//XGQtV2H+KG64Vm0I=
-X-Gm-Gg: AZFdTZddOFmqVp4nGKgM4dnP/LjB7cULwZD5rbwfdEbrn4Hrq1B6iNgTevCFnsDGvcN
- +psY5EStA7zlhjqzsbW30qKL0bfoArw1wLbSDKlAdXK7u3/mIWIbiY15+9nkko1fnjGiy98zdiD
- nTJOMpkZtJtnNdZYgbjKwRcItojaMlgBSpR2kCj+KR9v3KE5hUR7sczZLyrJrGSKyrhh/zm7/Ah
- rrGK+s6/okhz9ao+Uo/46JO36gN9fR1Gy+MoaCtp4mGmY/cJ19IJUUIR9a9l4dtLAGZYpmkdkQy
- NT/x9GB2h8Lm0ld0UH2Nep6lOQRfycDXexl7wQadm+umw3GmHII1BjKL3EbTdINv4OQzy4XKlwy
- Dl+6IR87/hBxXueEG8HsLpTN4+MryDmvOkPY74IvFa3m52hMviLnXcxK76rRA2IYBXMe6nFWUIs
- LSLefLBgpw5RzQ8nVaFHZYFZlA8cb1IoKTHMEtvbPa2+hGyLr7KjRTnBueAnaXwiuAYVlN2g+q5
- xnrRwlFWIL6jXBGhT9VwcAN1GlqgDLiqphRzh1oCQTdtOEsKfSeg1Pi6k/5HuCQJELodADQmjD9
- KZ3FYF5qOgeMNvdsbrEp1xM5XA55v3Rl
-X-Received: by 2002:a05:600c:8b11:b0:4bb:e306:b046 with SMTP id
- 5b1f17b1804b1-4bbe306b2demr49531345e9.27.1796326001412; 
- Thu, 03 Dec 2026 11:26:41 -0800 (PST)
-Received: from [10.60.1.119] ([212.133.41.29])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bbe005543esm109928555e9.5.2026.12.03.11.26.39
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 03 Dec 2026 11:26:40 -0800 (PST)
-Message-ID: <329680f8-7ffa-472d-ad96-573ca80b96f8@baylibre.com>
-Date: Thu, 3 Dec 2026 20:26:35 +0100
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YTFGpopHyFsn for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 20:09:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3462B608AB
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=121.127.44.66
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=121.127.44.66;
+ helo=smtp.forwardemail.net;
+ envelope-from=srs0=d0ac=jx=kwiboo.se=jonas@fe-bounces.kwiboo.se;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kwiboo.se
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se
+ header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn; 
+ dkim=pass (1024-bit key,
+ unprotected) header.d=forwardemail.net header.i=@forwardemail.net
+ header.a=rsa-sha256 header.s=default header.b=jI4WM51i
+Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3462B608AB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
+ t=1796328541; bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
+ b=EfWSkyHnMkHjtL/1bN/QUdNU2BcMjeUZryT/kfaRmOgLHQxBgsSzWDEdRGNS/9f/hPFjWw+1j
+ cX0TboVj93iI2Y1wQjkpgtDskk1pRqs+hcWhK8v6Ti6C91va2hkcFijnJMUp5sIh5M692LZPHSM
+ /TYsti/rEBTmNnz85WN6dP2xhpxx0y5rxwBh+BQ1/OhmtXnTxSXOVtYjMDktzjxUZDbnyvChClR
+ MN4nw3RqlVZY07PRinM4iry6v8GG9RoX5RvgMK/PnDzGc0KQqyT0XsbQoJJiQbZ7rVrrXwH/5ci
+ zDRMHcNWo9A5jB0MkfpL1gQV+A/hAs3AoJ+JDsPd5PWQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
+ t=1796328541; bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
+ b=jI4WM51ipBd9LOXQfzW/TVYQAvghAxMc1M/QrLEw+3qJHqyUHiLqmCYNd6WnAdxBpRsKAnKmz
+ +K3A5IWnbs3hFyTJzlRSt4CzMBaNQmgWy/+UE9kxKWwuP3805sF4d36hn4iFQiPVIQs8Xh7H4L2
+ iXAEYbocHMutGCS6g0sP4HU=
+CFBL-Feedback-ID: 6b11cc5b04cbf6cac14c2b3f:a3578b03252fd9ebdedd4086ae47a40a
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b11cc5b04cbf6cac14c2b3f
+X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
+ 121.127.44.66
+X-Forward-Email-Version: 2.19.47
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <2e4c5f16-6015-42c1-8827-b0d38d5fd02b@kwiboo.se>
+Date: Thu, 3 Dec 2026 21:08:56 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/11] env: flash: Add env erase and enable it on R-Car
-To: Tom Rini <trini@konsulko.com>
-Cc: u-boot@lists.u-boot-project.org,
- Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Nobuhiro Iwamatsu <iwamatsu@nigauri.org>,
- Aristo Chen <aristo.chen@canonical.com>,
- James Hilliard <james.hilliard1@gmail.com>,
- Jerome Forissier <jerome.forissier@arm.com>, Johan Jonker
- <jbx6244@gmail.com>, Simon Glass <sjg@chromium.org>,
- Weijie Gao <weijie.gao@mediatek.com>, Fiona Klute <fiona.klute@gmx.de>,
- Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
-References: <20261125-clegoffic-env-flash-erase-v2-0-8d31a33a54d2@baylibre.com>
- <20261203191359.GB3176972@bill-the-cat>
-Content-Language: en-US, fr
-From: =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>
-Autocrypt: addr=clegoffic@baylibre.com; keydata=
- xjMEafx9bxYJKwYBBAHaRw8BAQdAtc85GIwDXLz0rh9thWXC80Lji0otVDVncXT4qaS4j1fN
- K0Nsw6ltZW50IExlIEdvZmZpYyA8Y2xlZ29mZmljQGJheWxpYnJlLmNvbT7ClgQTFgoAPhYh
- BJjMiHuM4ZUwFqUPr36EW4KtCh6TBQJp/H1vAhsDBQkJZgGABQsJCAcCBhUKCQgLAgQWAgMB
- Ah4BAheAAAoJEH6EW4KtCh6Tt+sA/jVC35rY1npFlOy7YnncTdrID8Qf855JA78IzXgvzpGp
- AP9FkuuT80m66PP3DvgYX9kVnG17mSDKO0+v2W18v6ZgCM44BGn8fW8SCisGAQQBl1UBBQEB
- B0DMwF4u//aQyzsFlO8rPJ/cqsAuPH80IeIA3HOEo5mlVgMBCAfCfgQYFgoAJhYhBJjMiHuM
- 4ZUwFqUPr36EW4KtCh6TBQJp/H1vAhsMBQkJZgGAAAoJEH6EW4KtCh6TdSgBAMDS0MiWCivt
- LjzZc9bs+P/xdXywUjDKq3lpQGJ6vZ0GAP9vI6DnN7vwVK6jt6/+0aBGkog5Ura9+WwRFEdM
- vLfPDQ==
-In-Reply-To: <20261203191359.GB3176972@bill-the-cat>
+Subject: Re: [PATCH] rockchip: bootrom: don't return to a boot ROM that loaded
+ SPL over USB
+To: Weihong Guan <weihong.guan@gmail.com>
+Cc: Quentin Schulz <u-boot@0leil.net>, Tom Rini <trini@konsulko.com>,
+ "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
+References: <20261203114139.678360-1-weihong.guan@gmail.com>
+Content-Language: en-US
+From: Jonas Karlman <jonas@kwiboo.se>
+In-Reply-To: <20261203114139.678360-1-weihong.guan@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -173,23 +144,123 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tom,
+Hi Weihong Guan,
 
-On 12/3/26 8:13 PM, Tom Rini wrote:
-> This seems fine, thanks. Did you put this through CI? That's important
-> for such a widespread change.
-> https://docs.u-boot-project.org/en/latest/develop/ci_testing.html
+On 12/3/2026 12:41 PM, Weihong Guan wrote:
+> SPL returns to the boot ROM for its download mode when it finds
+> BOOT_BROM_DOWNLOAD in the boot mode register, set by boot_mode.c when
+> the download key is held or by a vendor loader (Rockchip's rbrom).
+> When the boot ROM loaded SPL over USB it is in download mode already,
+> and on the RV1103 the return hangs: the board needs a power cycle.
+> 
+> That's what happens when the flag put the board into MaskROM in the
+> first place: the RV1103's boot ROM enters download mode on the flag by
+> itself and leaves it set, and the SPL a host then sends over USB finds
+> it and returns.
+> 
+> Clear the flag as before, but return to the boot ROM only if it didn't
+> load SPL over USB, going by the boot source ID it leaves in SRAM, as
+> spl-boot-order.c does for the same case. read_brom_bootsource_id() is
+> part of the common SPL board code, so check only there; TPL and other
+> SPL builds behave as before.
+> 
+> Assisted-by: Claude:claude-opus-5.5
+> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+> ---
+> Seen on an RV1103 board (Luckfox Pico Plus) with Simon Glass's RV1106/
+> RV1103 series applied, which isn't in mainline yet. Build-tested on next
+> for the boards that build bootrom.o: rock, neu2-io-rv1126,
+> sonoff-ihost-rv1126, mk808, evb-rv1108, elgin-rv1108.
+> 
+>  arch/arm/mach-rockchip/bootrom.c | 16 +++++++++++++++-
+>  1 file changed, 15 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/mach-rockchip/bootrom.c b/arch/arm/mach-rockchip/bootrom.c
+> index 1db38546d..c7dd58e6f 100644
+> --- a/arch/arm/mach-rockchip/bootrom.c
+> +++ b/arch/arm/mach-rockchip/bootrom.c
+> @@ -5,6 +5,7 @@
+>  
+>  #include <hang.h>
+>  #include <setjmp.h>
+> +#include <spl.h>
+>  #include <asm/arch-rockchip/bootrom.h>
+>  #include <asm/arch-rockchip/boot_mode.h>
+>  #include <asm/cache.h>
+> @@ -30,6 +31,19 @@ void back_to_bootrom(enum rockchip_bootrom_cmd brom_cmd)
+>  	_back_to_bootrom(brom_cmd);
+>  }
+>  
+> +/*
+> + * A boot ROM that loaded SPL over USB is in download mode already, and
+> + * a return to it for download mode hangs, at least on the RV1103: the
+> + * board needs a power cycle. The boot source ID is only read where SPL
+> + * reads it anyway (spl.c, the common board code).
+> + */
+> +static bool brom_loaded_spl_over_usb(void)
+> +{
+> +	return xpl_phase() == PHASE_SPL &&
+> +	       IS_ENABLED(CONFIG_SPL_ROCKCHIP_COMMON_BOARD) &&
+> +	       read_brom_bootsource_id() == BROM_BOOTSOURCE_USB;
+> +}
+> +
+>  /*
+>   * we back to bootrom download mode if get a
+>   * BOOT_BROM_DOWNLOAD flag in boot mode register
+> @@ -51,7 +65,7 @@ static bool check_back_to_brom_dnl_flag(void)
+>  		boot_mode = readl(CONFIG_ROCKCHIP_BOOT_MODE_REG);
+>  		if (boot_mode == BOOT_BROM_DOWNLOAD) {
+>  			writel(0, CONFIG_ROCKCHIP_BOOT_MODE_REG);
+> -			return true;
+> +			return !brom_loaded_spl_over_usb();
 
-Thanks ! No I didn't know about it.
-I'll try that and will keep you updated.
+A better approach is likely to just return early from this function when
+IS_ENABLED(CONFIG_ROCKCHIP_EXTERNAL_TPL) is true.
 
-Best regards,
-Clément 
+Normally the first blob that runs after BootROM should check for the
+BOOT_BROM_DOWNLOAD flag in ROCKCHIP_BOOT_MODE_REG, then clear it and
+return to BootROM with x0/r0 = -1 to trigger download mode.
+
+This is already handled in vendor ddr init blobs, so there should be no
+need to do same check in SPL when ROCKCHIP_EXTERNAL_TPL=y.
+
+Running a small emulation on rv1106_ddr_ddr2_528MHz_ddr3_924MHz_v1.20.bin
+also show that it already handles BOOT_BROM_DOWNLOAD, however it does
+not seem to clear the register before returning to BootROM.
+
+Unicorn emulation where BOOT_MODE_REG (ff020200) reads back as
+BOOT_BROM_DOWNLOAD (ef08a53c):
+
+  [ff6c4a4e] R32 ff020200 -> ef08a53c  PMU_GRF
+  stopped: pc=00000000 cpsr=800001d3 r0=ffffffff
+
+and where BOOT_MODE_REG reads back as 0x0 (and UART2 access excluded):
+
+  [ff6c4a4e] R32 ff020200 -> 00000000  PMU_GRF
+  [ff6c118a] R32 ff020224 -> 00000000  PMU_GRF
+  [ff6c4b0a] CNTFRQ <- r3 (skipped)
+  [ff6c4b12] W32 ff2f0004 <- 00000000  TIMER_HP
+  [ff6c4b1e] W32 ff2f0014 <- ffffffff  TIMER_HP
+  [ff6c4b20] W32 ff2f0018 <- ffffffff  TIMER_HP
+  [ff6c4b26] W32 ff2f0008 <- 00000004  TIMER_HP
+  [ff6c4b2e] W32 ff2f0004 <- 00000005  TIMER_HP
+  [ff6c1078] W32 ff538008 <- 77002200  GPIO1_IOC
+  UART2: DDR 7a228454e5 wesley.yao 26/09/04-19:58:50,fwver: v1.20
+  [ff6c1246] R32 ff3bc808 -> 00000000  VO_CRU
+  [ff6c124e] W32 ff3bc808 <- 80000000  VO_CRU
+  ...
+
+Regards,
+Jonas
+
+>  		}
+>  	}
+>  
 
