@@ -2,139 +2,200 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F633606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 20:09:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C49606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 21:20:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=I18XDUCy;
-	dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn;
-	dkim=pass (1024-bit key, unprotected) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=jI4WM51i
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nnGQhKGJ;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WZYNcbQG;
+	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gcCdeelS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 98E5B60FCA;
-	Thu,  3 Dec 2026 20:09:07 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AC8916170A;
+	Thu,  3 Dec 2026 21:20:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hb5emPstw1nx; Thu,  3 Dec 2026 20:09:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B45B060ED4
+ id fgufyQENih7E; Thu,  3 Dec 2026 21:20:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C740F60D7C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796328546;
-	b=KB6rl8O4HlCtHGcI4wF1SkrTozKozMqPFv7tSufxUQgvUy8ypLTYpwWU68zyPSwZeEJh
-	 Ijc7UQrNuGPjGe3k8Tv7pozS2rT5J1k+8F9wUqio3pCrNbD/48MY4ndv3b7WHw+6GL1ZY
-	 KLoaFKcw2uDL8T9uF0gfAZAc8/Ru9UQCFnZMQsgRtpuSBd6Lxjq+o3iTqvdOJPA2Do1Zk
-	 V8BmzLvz2MQbJW6gCJpnY4ZnDg22NJwkM3pz+S8eMtel8J918XP6en2Wnj3G6426G6TG0
-	 g0OqcKmh/kGiqBjejyNWJbB51GWh6kNFcJSgyGeTI2ECZG5IUL+FhxhiIFIk/iZFCSQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796332829;
+	b=gC1UsOW9TgVdF8img+koVVm0oskC4J4z9GlAnfbne+L3tsx5wvc+qvhLyjKFbP1ecaOZ
+	 8Hc2hT00wRisuR4UniTawkoFbPW7NgIBTsYxj6w9v6lmvghx+JtUWKUZDA9tiVgg/HsQ3
+	 IdYZNpdWfAHq2+rT5gl8saK5/7KAdbGWpYbEFJzjh283LL2BGqtO1kTyPveJJ5+9JjBMb
+	 xGdkPZr/s8ta6Z2+AAM6mXweidQ4oUIqmUN/sSsKUvHKH3Re/kiZr5bgKgkbAOx1+OFBb
+	 wLyjG5x9hisAgPBsNTGdY0HyA1CgIaEdccUSRRSXBoPlGI2jwm36JRQKw81IHC3sijQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796328546;
+	c=relaxed/relaxed; t=1796332829;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:CFBL-Address:
-	 X-Forward-Email-ID:X-Forward-Email-Sender:X-Forward-Email-Version:
-	 X-Forward-Email-Website:X-Complaints-To:X-Report-Abuse:
-	 X-Report-Abuse-To:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
-	b=PQyR7s1+rdrWNsCwKoNqZ28rqAjc4E5dNdbr2JN3m9onMiqiW2t05Tw5mXid0PXWt3A0
-	 GKDwOwLr4v0Uy8srDPcARNut+Q2HyCvEyeAqGyDV+tjt7UCPzadm6FGugUmJCB1PrRomJ
-	 FQ4tS4DHMkEKohv6kulPaoum7DPUHmw20HqbuOFwwJ6IgXUrEitPd42IGSev4O0LNYuTq
-	 3jL+0fuxbGVeGxc132P+AGtMlNqE3fooyKr2VaYoC/ifINBAexOcHlNEzsViu5+Irim/+
-	 FuVknd6zJDNhJ957a4IHfirMNhT5jFx5Kh6VIFbQWoQT4myANT4b3BFO7aWJHmgCzlA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=U3krF25uvNBLl8lhtk1xT31F1NYgems6UWFiPNPHBME=;
+	b=kAHSE8/4dSt4fFZakWrzrjGKw/xHsT4nzNg98sXmicb6/wy0eQO+LFWwkIMsxRLcKSY4
+	 4OZmmuF/99itbpvjLYb9loSFNv818fWNk2re23thGHV5ItN3QEQXizd5e7RSqETHX8o22
+	 rfxJvIGezX/RO/s3sIKu0fjusDxtmWrSKecD09twmD6VqPyG1Kb4YLBSLuroujb/lz68t
+	 ltr0zd7izfAug3NbngBlc8xd+Hf/hspmVhgyHEWFunTgJVei5RoovbcFhi5EqIy1Bm3fR
+	 d2CoLKFmwZfLB1agN4zC8T+A3YTeGG2CInyp0ttjG02NxaYNu2sv2IRY5dlyeBBvi5A==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kwiboo.se;
-	dkim=pass header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=jI4WM51i;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796328546;
-	bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=I18XDUCy2f8YBJgNpePso/K7jzPASOOfgRvS8TFhxxTgw/EXyNm/TQWcCE23pwc3G
-	 tN9Ur7ZahXp61lXP/XUe8KMSE2A/2WXbuYDfVHU9iPsKhKqhZggp/wcZKv9C7Q+qys
-	 5Ti302nvIVXCKsWFIAffkACUDp0B/uxwQO/p8dgn8A6JrlusR4uRz/z8srsHHSCwC+
-	 FbU+cwNQYtFF1+PRCB1tvmedsX+0Hxp6Xk8DgbEejXhnGAFSZmflefgkVIXach+Mub
-	 2urT+kZ6/qyPwS4Jee2iuHOtv0qmM3o+fFbnbpKvX3nuIAURYejVam2j1WRmGW3L2U
-	 0dNK8PEDMKumw==
+	d=lists.u-boot-project.org; s=default; t=1796332828;
+	bh=U3krF25uvNBLl8lhtk1xT31F1NYgems6UWFiPNPHBME=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=nnGQhKGJ4V3zOciVYws9UdObJQfv5yLgXlxCoYBuWiSnFooG/oZHars97knoBqhzj
+	 l86zGjm2Lp0jRtE3lStWddDos0JCfJBAOQPlKgUDmCedYmfPiO0nZ5d/+bUwddVoJN
+	 EaW/7EuzzN1bsTEx6txQddnUlTBgyGGX6nlMXhPpsTwH60F0VFbK98/8vCg1h9s52L
+	 fSGafCAJfFGTbz986zOjS/Paao4msTDFYVd0mFj7VhHeyGVZQx9xc6jstqIgVH6Qin
+	 Gn6gboN1mhZW3l3oqeA1kusshGUU9n8AnY6y7zGmZeX2RJyVLQ+1JAFxsQVNkL9T1Z
+	 PEOYcwjf3uPCQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B45B060ED4;
-	Thu,  3 Dec 2026 20:09:06 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2648436A
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C740F60D7C;
+	Thu,  3 Dec 2026 21:20:28 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 66996932
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 21:20:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 17FB560ED4
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:05 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 4D4C740D21
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 21:20:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YTFGpopHyFsn for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 20:09:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3462B608AB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=121.127.44.66
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=121.127.44.66;
- helo=smtp.forwardemail.net;
- envelope-from=srs0=d0ac=jx=kwiboo.se=jonas@fe-bounces.kwiboo.se;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NQ64yZc6LuiH for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 21:20:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A50FC40CEE
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=205.220.180.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
+ helo=mx0b-0031df01.pphosted.com; envelope-from=tyler.baker@oss.qualcomm.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kwiboo.se
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=kwiboo.se header.i=@kwiboo.se
- header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=EfWSkyHn; 
- dkim=pass (1024-bit key,
- unprotected) header.d=forwardemail.net header.i=@forwardemail.net
- header.a=rsa-sha256 header.s=default header.b=jI4WM51i
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.66])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3462B608AB
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 20:09:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
- t=1796328541; bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
- b=EfWSkyHnMkHjtL/1bN/QUdNU2BcMjeUZryT/kfaRmOgLHQxBgsSzWDEdRGNS/9f/hPFjWw+1j
- cX0TboVj93iI2Y1wQjkpgtDskk1pRqs+hcWhK8v6Ti6C91va2hkcFijnJMUp5sIh5M692LZPHSM
- /TYsti/rEBTmNnz85WN6dP2xhpxx0y5rxwBh+BQ1/OhmtXnTxSXOVtYjMDktzjxUZDbnyvChClR
- MN4nw3RqlVZY07PRinM4iry6v8GG9RoX5RvgMK/PnDzGc0KQqyT0XsbQoJJiQbZ7rVrrXwH/5ci
- zDRMHcNWo9A5jB0MkfpL1gQV+A/hAs3AoJ+JDsPd5PWQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
- Content-Language: References: Cc: To: Subject: MIME-Version: Date:
- Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796328541; bh=TxZdZDqDZrtOvOvXHiVZc6X/LzYdx7oYqwNdGgOU2ho=;
- b=jI4WM51ipBd9LOXQfzW/TVYQAvghAxMc1M/QrLEw+3qJHqyUHiLqmCYNd6WnAdxBpRsKAnKmz
- +K3A5IWnbs3hFyTJzlRSt4CzMBaNQmgWy/+UE9kxKWwuP3805sF4d36hn4iFQiPVIQs8Xh7H4L2
- iXAEYbocHMutGCS6g0sP4HU=
-CFBL-Feedback-ID: 6b11cc5b04cbf6cac14c2b3f:a3578b03252fd9ebdedd4086ae47a40a
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b11cc5b04cbf6cac14c2b3f
-X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
- 121.127.44.66
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-Message-ID: <2e4c5f16-6015-42c1-8827-b0d38d5fd02b@kwiboo.se>
-Date: Thu, 3 Dec 2026 21:08:56 +0100
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=oss.qualcomm.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=WZYNcbQG; 
+ dkim=pass (2048-bit key,
+ unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=gcCdeelS
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A50FC40CEE
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 21:20:23 +0000 (UTC)
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B3L6Leu989197
+ for <u-boot@lists.u-boot-project.org>; Thu, 3 Dec 2026 21:20:22 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=U3krF25uvNBLl8lhtk1xT31F1NYgems6UWF
+ iPNPHBME=; b=WZYNcbQGUUt9t3dl0O4+zD9hZIWpzFbvslm2Gs3oXFZccKev21x
+ AjyOvUFMSV2HpVB3mNaeXzl1AG0qN9eW+5OgzOrWpHo+XunCIGF0CAdLw6JDKz9r
+ wv1b0Ags4y8sWYe4WU0KeCdM+8BW+nn5v68G8hERvk0uYRFtU2J4GNMkzAxGxRcE
+ voOSi2pd0fl65G4+ywOQCjVCB7myAsQjM1CwCIe50r4r8rnu8b2hALsjZx+xjiM+
+ WVOvUR3o1GQDaASyQzQRCxNuskEePhZCT5PXdYLA7XJvU+qENyM9obgxlE84DJOW
+ p0RO+fxr0tGmHAl7SWnXw3yoWVTNIuHGJWQ==
+Received: from mail-yx1-f72.google.com (mail-yx1-f72.google.com
+ [74.125.224.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jbg20r1k7-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 21:20:22 +0000 (GMT)
+Received: by mail-yx1-f72.google.com with SMTP id
+ 956f58d0204a3-67dcb5f084cso469241d50.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 13:20:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1796332822; x=1796937622;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=U3krF25uvNBLl8lhtk1xT31F1NYgems6UWFiPNPHBME=;
+ b=gcCdeelS/+pK4+MQ+8mzyrIqrtyFZ8ZwxHlgRMxyEagWVq5OsHNApQEnAxtSsK+82B
+ 6nJkJgJUiUOfUWZkThXEG9d5txTvvPOuNcZitpgRJn0J7ZO/91hsVoIahKk0dR/slR8r
+ DO9OVMBKs2PE4y/TwCzF5aVWyJc2y0dEnHVpigLmF6zIBuO9y5Jq9+Xk8LiHU9+bEFQb
+ lTmC61fGvgl88rEYA5JODEBoJXn6U/dFjrDZ3O+d8CtAKs9vcV8RO/Eu1a9koJuvn9ib
+ eQBon7GGH0Y97DOtbAmNUs4ABL4+lnJQ1zz5ojmdmXsuW1T1qQnSevaFi8beRJf26Tvs
+ A5KQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796332822; x=1796937622;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=U3krF25uvNBLl8lhtk1xT31F1NYgems6UWFiPNPHBME=;
+ b=m2nZI0gyMe86UYTsl40uFd30ZfvVCt+nCrzQQcD70+6VW+Wi5lMR7qsQCxttNedKJ0
+ E7YlALmxVtM6fFQh/GTQhsvNQkshBDyisyQNwxzrsvmlzglozXvp1vrxCgaCyctVfc9n
+ wlMqmtXGgTMczAj9KOZRUY+n6BmSEta5sFgcBZ1C8KHzMQ3JG8UTgMfsKXgjmBL9ptio
+ yXQNH4K68Z0noWAhw1CSZE0R350jzN+ztn31UDIxUtXSbY/m46YTAtk0608BmRNOffiL
+ XohG0SOwuPmoewDH9WuTcCqX0kQlfGZlLKmwweH6Pv9eoxmiAraIB1BpAfIC85030N8F
+ 9S0w==
+X-Gm-Message-State: APuU4Z/4rP00whYj0gljSn1ybYqmRTADr49SpQ3cTbNPeztLWZG6jkL8
+ veg0tP0QNTvN555vMwVmt2UpHGigxftoJJ7n8OmPfngMhER/nTQMyaJSk8ZM+Oycq0/X1ZPB9gd
+ /BDK5hoHt3ut6mQ6+0L9p5KmxYmp7nUSuXLGUqd/SyBWjckk+hLB3HeSfkY8ObZoNvdfZjkX9c5
+ 6vUC8=
+X-Gm-Gg: AZFdTZfCCxxfnt++97XIJpgxSpQqJLfqeupwrfFTOYAAF8Wk1Veth6kndpIV5ME08QJ
+ 6jLvQWP/euf8dZbCOZY7A+Zw4fwSRsh8wx6Ofw6tW9E//GMLeDX6fMcLpjDWnC8oBjj8JSfkxe1
+ UOB+jJ/+LDTbtd9lE60XNLGnp6X4JKMmV3+AgNJmc4tS/al6LlgYv0LWS7iycfl4khPdtnwRwPO
+ jpdjq21sjOeSi32ZerveParE+bb6xNuIZ7NAzcp0bo6D40RBHFVOp5ZK5l4Alp1m2S+0aqjIfCD
+ nnCGppzVdGf0+K2Fq3bHuyRCPeHx1HI/L16uQVWq/YRwpSQCIRWf8B/p5FemiVpwUNR7m/eEjRl
+ nzkkUlUFQj88GaF1m3lAi6SJe/E6BxEF3cvpyLqaREsCDW9wMBmBF8VSJNItpgzVD2XaQ0YGRvd
+ ztfpxo+UC7jrvFk5CSK3hA8e5yjDArLSmj5w==
+X-Received: by 2002:a05:690e:43c3:b0:679:a4ee:84c3 with SMTP id
+ 956f58d0204a3-67df445911dmr10146531d50.99.1796332822027; 
+ Thu, 03 Dec 2026 13:20:22 -0800 (PST)
+X-Received: by 2002:a05:690e:43c3:b0:679:a4ee:84c3 with SMTP id
+ 956f58d0204a3-67df445911dmr10146519d50.99.1796332821337; 
+ Thu, 03 Dec 2026 13:20:21 -0800 (PST)
+Received: from x2e.lan (108-208-224-205.lightspeed.gnbonc.sbcglobal.net.
+ [108.208.224.205]) by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-67f0c08875bsm158358d50.5.2026.12.03.13.20.20
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 03 Dec 2026 13:20:20 -0800 (PST)
+From: Tyler Baker <tyler.baker@oss.qualcomm.com>
+To: u-boot@lists.u-boot-project.org, u-boot-qcom@groups.io
+Cc: Casey Connolly <casey.connolly@linaro.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Tom Rini <trini@konsulko.com>,
+ Aswin Murugan <aswin.murugan@oss.qualcomm.com>,
+ Tyler Baker <tyler.baker@oss.qualcomm.com>
+Subject: [PATCH] soc: qcom: smem: check mmu_status before mapping regions
+Date: Thu,  3 Dec 2026 16:20:19 -0500
+Message-ID: <20261203212019.1628891-1-tyler.baker@oss.qualcomm.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] rockchip: bootrom: don't return to a boot ROM that loaded
- SPL over USB
-To: Weihong Guan <weihong.guan@gmail.com>
-Cc: Quentin Schulz <u-boot@0leil.net>, Tom Rini <trini@konsulko.com>,
- "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-References: <20261203114139.678360-1-weihong.guan@gmail.com>
-Content-Language: en-US
-From: Jonas Karlman <jonas@kwiboo.se>
-In-Reply-To: <20261203114139.678360-1-weihong.guan@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=YYIodARf c=1 sm=1 tr=0 ts=6b11dd16 cx=c_pps
+ a=VEzVgl358Dq0xwHDEbsOzA==:117 a=PFxtTy0squD/fJwW5Be2sw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=0_UV9VoaAAcPzooO4CUA:9 a=uujmmnXaIg8lM0-o0HFK:22
+X-Proofpoint-GUID: kz6f-X-BrRKGwjFfEuCdw-QVMpJXWrT_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA4NCBTYWx0ZWRfX4dNHC39brD+L
+ QPvVOORrZukOty8Jn2d/0auUgHDf9Q8qgo6JQSjdZd/Xygwo/oEZCfWM/ear6Hz3IC9SsNIENTM
+ TZ6kDy0dyyaieokmhacnO7UQKDo1yLI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA4NCBTYWx0ZWRfX5c0Da022wZnW
+ 5MZjMWpmKJqpqOCf4by6hh0T8FUoUoZsyCoi/rhPm/IM93Uo9cQa+3TAtdEu9gZSOT5Yt+Cq0GS
+ 2OaAOWIXtEOayA4fbOjiQbKUksqh6o8RJmauFAMZ2+AsYqLMv/QmU+r8H6mFi8JgWNsi9y6AWR4
+ J5PlOL6+RAyB1yENXCYP8tQ/fiFpHEAOGYWiJvQguY6lTvJA/p6wWc72+wuNw/wr7jkx1qmUkl2
+ JcRJe9lKpa0hNGHp5KKr3BkTNkupZPoe000cRtcHSkqsJ7+3zaCgo6zViEA1m/JxL0mylRLv4Q3
+ 8r16hesLvkDj7ndSuKvUhfOhtCcrf5V6EDpkigywVmqyg7ftKCNhwCtXMeqtJw4hl68CwXaTw3b
+ OSnGZnNLlhj1SOoL6VCXNYFWCXBigr9ibW9wnKiUNFVdHSDAemuT05tvdIsCGUG4MKeBFU2/sJm
+ pHqwojrk0kHve9YzzMA==
+X-Proofpoint-ORIG-GUID: kz6f-X-BrRKGwjFfEuCdw-QVMpJXWrT_
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_05,2026-12-03_04,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 phishscore=0 adultscore=0 malwarescore=0
+ priorityscore=1501 lowpriorityscore=0 spamscore=0 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612010000 definitions=main-2612030084
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -144,123 +205,59 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Weihong Guan,
+qcom_smem_init and qcom_smem_map_toc use dcache_status to decide if
+mmu_map_region is safe. dcache_status only reads SCTLR.C, which an
+earlier boot stage can leave set with the MMU off. Before relocation
+there are no page tables yet, so mmu_map_region walks an unset
+gd->arch.tlb_addr and hangs.
 
-On 12/3/2026 12:41 PM, Weihong Guan wrote:
-> SPL returns to the boot ROM for its download mode when it finds
-> BOOT_BROM_DOWNLOAD in the boot mode register, set by boot_mode.c when
-> the download key is held or by a vendor loader (Rockchip's rbrom).
-> When the boot ROM loaded SPL over USB it is in download mode already,
-> and on the RV1103 the return hangs: the board needs a power cycle.
-> 
-> That's what happens when the flag put the board into MaskROM in the
-> first place: the RV1103's boot ROM enters download mode on the flag by
-> itself and leaves it set, and the SPL a host then sends over USB finds
-> it and returns.
-> 
-> Clear the flag as before, but return to the boot ROM only if it didn't
-> load SPL over USB, going by the boot source ID it leaves in SRAM, as
-> spl-boot-order.c does for the same case. read_brom_bootsource_id() is
-> part of the common SPL board code, so check only there; TPL and other
-> SPL builds behave as before.
-> 
-> Assisted-by: Claude:claude-opus-5.5
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
-> ---
-> Seen on an RV1103 board (Luckfox Pico Plus) with Simon Glass's RV1106/
-> RV1103 series applied, which isn't in mainline yet. Build-tested on next
-> for the boards that build bootrom.o: rock, neu2-io-rv1126,
-> sonoff-ihost-rv1126, mk808, evb-rv1108, elgin-rv1108.
-> 
->  arch/arm/mach-rockchip/bootrom.c | 16 +++++++++++++++-
->  1 file changed, 15 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm/mach-rockchip/bootrom.c b/arch/arm/mach-rockchip/bootrom.c
-> index 1db38546d..c7dd58e6f 100644
-> --- a/arch/arm/mach-rockchip/bootrom.c
-> +++ b/arch/arm/mach-rockchip/bootrom.c
-> @@ -5,6 +5,7 @@
->  
->  #include <hang.h>
->  #include <setjmp.h>
-> +#include <spl.h>
->  #include <asm/arch-rockchip/bootrom.h>
->  #include <asm/arch-rockchip/boot_mode.h>
->  #include <asm/cache.h>
-> @@ -30,6 +31,19 @@ void back_to_bootrom(enum rockchip_bootrom_cmd brom_cmd)
->  	_back_to_bootrom(brom_cmd);
->  }
->  
-> +/*
-> + * A boot ROM that loaded SPL over USB is in download mode already, and
-> + * a return to it for download mode hangs, at least on the RV1103: the
-> + * board needs a power cycle. The boot source ID is only read where SPL
-> + * reads it anyway (spl.c, the common board code).
-> + */
-> +static bool brom_loaded_spl_over_usb(void)
-> +{
-> +	return xpl_phase() == PHASE_SPL &&
-> +	       IS_ENABLED(CONFIG_SPL_ROCKCHIP_COMMON_BOARD) &&
-> +	       read_brom_bootsource_id() == BROM_BOOTSOURCE_USB;
-> +}
-> +
->  /*
->   * we back to bootrom download mode if get a
->   * BOOT_BROM_DOWNLOAD flag in boot mode register
-> @@ -51,7 +65,7 @@ static bool check_back_to_brom_dnl_flag(void)
->  		boot_mode = readl(CONFIG_ROCKCHIP_BOOT_MODE_REG);
->  		if (boot_mode == BOOT_BROM_DOWNLOAD) {
->  			writel(0, CONFIG_ROCKCHIP_BOOT_MODE_REG);
-> -			return true;
-> +			return !brom_loaded_spl_over_usb();
+This shows up when U-Boot is entered at EL2 from the Gunyah exit and
+the board reads SMEM from fdtdec_setup to size RAM. qcs9100-ride does
+both since commit b0f80cb42ff9 ("dts: qcom: remove hardcoded memory
+maps"), and now hangs right after XBL. At EL1 SCTLR.C is clear, which
+is why it has gone unnoticed.
 
-A better approach is likely to just return early from this function when
-IS_ENABLED(CONFIG_ROCKCHIP_EXTERNAL_TPL) is true.
+Use mmu_status instead, as Aswin suggested when the driver was posted.
 
-Normally the first blob that runs after BootROM should check for the
-BOOT_BROM_DOWNLOAD flag in ROCKCHIP_BOOT_MODE_REG, then clear it and
-return to BootROM with x0/r0 = -1 to trigger download mode.
+Fixes: b429ef216098 ("soc: qcom: smem: adjust for U-Boot")
+Suggested-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+Link: https://lore.kernel.org/u-boot/6ce5b9ab-d6b3-47d2-81f9-56b4ee1edc67@oss.qualcomm.com/
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+---
+ drivers/soc/qcom/smem.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-This is already handled in vendor ddr init blobs, so there should be no
-need to do same check in SPL when ROCKCHIP_EXTERNAL_TPL=y.
+diff --git a/drivers/soc/qcom/smem.c b/drivers/soc/qcom/smem.c
+index e20523e2c..fe3d75059 100644
+--- a/drivers/soc/qcom/smem.c
++++ b/drivers/soc/qcom/smem.c
+@@ -973,7 +973,7 @@ static int qcom_smem_map_toc(struct qcom_smem *smem, struct smem_region *region)
+ 	if (!region->virt_base || !smem->ptable)
+ 		return -ENOMEM;
+ 
+-	if (dcache_status())
++	if (mmu_status())
+ 		mmu_map_region(region->aux_base, region->size, false);
+ 
+ 	return 0;
+@@ -1029,7 +1029,7 @@ int qcom_smem_init(void)
+ 	int ret;
+ 	int i;
+ 
+-	if (dcache_status() && smem)
++	if (mmu_status() && smem)
+ 		mmu_map_region(smem->regions[0].aux_base, smem->regions[0].size, false);
+ 
+ 	if (smem)
 
-Running a small emulation on rv1106_ddr_ddr2_528MHz_ddr3_924MHz_v1.20.bin
-also show that it already handles BOOT_BROM_DOWNLOAD, however it does
-not seem to clear the register before returning to BootROM.
-
-Unicorn emulation where BOOT_MODE_REG (ff020200) reads back as
-BOOT_BROM_DOWNLOAD (ef08a53c):
-
-  [ff6c4a4e] R32 ff020200 -> ef08a53c  PMU_GRF
-  stopped: pc=00000000 cpsr=800001d3 r0=ffffffff
-
-and where BOOT_MODE_REG reads back as 0x0 (and UART2 access excluded):
-
-  [ff6c4a4e] R32 ff020200 -> 00000000  PMU_GRF
-  [ff6c118a] R32 ff020224 -> 00000000  PMU_GRF
-  [ff6c4b0a] CNTFRQ <- r3 (skipped)
-  [ff6c4b12] W32 ff2f0004 <- 00000000  TIMER_HP
-  [ff6c4b1e] W32 ff2f0014 <- ffffffff  TIMER_HP
-  [ff6c4b20] W32 ff2f0018 <- ffffffff  TIMER_HP
-  [ff6c4b26] W32 ff2f0008 <- 00000004  TIMER_HP
-  [ff6c4b2e] W32 ff2f0004 <- 00000005  TIMER_HP
-  [ff6c1078] W32 ff538008 <- 77002200  GPIO1_IOC
-  UART2: DDR 7a228454e5 wesley.yao 26/09/04-19:58:50,fwver: v1.20
-  [ff6c1246] R32 ff3bc808 -> 00000000  VO_CRU
-  [ff6c124e] W32 ff3bc808 <- 80000000  VO_CRU
-  ...
-
-Regards,
-Jonas
-
->  		}
->  	}
->  
+base-commit: d1caced3a435607435cb7969e34499051a4ac1e6
+-- 
+2.47.3
 
