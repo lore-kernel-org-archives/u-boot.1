@@ -1,113 +1,175 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A3F606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 06:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C45E606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 07:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=B7m8cbd3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=VqAWjzQC
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=clUn/LKd;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CmlliELk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1B8C340AAA;
-	Thu,  3 Dec 2026 06:30:37 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id j_4K_cXWhSbj; Thu,  3 Dec 2026 06:30:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4505840A50
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796279436;
-	b=KMMpkW3OUDSs3WVup+dRMwxZTJj5vjqsneqwzZ5+rmYDswVB8aPSfPnvS2wItqn2YKkN
-	 P/ipOg/Hee8/jhf6YsrtsR9qzM2oOoJIJ4G6mV0t2XbooT6Fzts/FFn538wDQQ0BIvNRe
-	 NUpvULAQbNJsG/1v2n2egYAldq50nf+d/KpZl07KjKHLKaf5F5sAXt5usgBF9rsOsRuWV
-	 IoKraT/QitFv7I2iBGCXTKb5gIANvjokDdkQCLdneuQmM7y60wJnnFlqn+F0aSVkP3pEZ
-	 qNgPqYTJBN4nYghQHsynRxUiDgcgqrga2bNwbzon436/856gwHQpnOwct0uBs/YKkjg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796279436;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=CI/pSU6lTDf4MhHdZ87+RGALadavjRc6zqcfszlO32c=;
-	b=U4t4mwS+vYYckylKHkT7n9l/Vf1xHNoohcuBtrKnya8vx2bH6xAcM48cxioIpXAc52fD
-	 F/H/ftCPJzL+CT7mQNMqKhSxUSNhb+Z8F3k/A4ZFe7er0nfCdx5q/PeXJaH/GzZ5ILZzQ
-	 XqkPpbYCvOtEXVjfFuPo15BZzMIWkr7J5bNY0X4CxWSRRzTOt7rZ8O8EKqgBmV9JG18q7
-	 z9q/2TCPvjC4BaEQhRr7Ezoaqm+99mtjwZcVqXC+a3HoPIbqFot94ZGeEfcQ1lX48j9+v
-	 TtgQRkjz+oK6WcSNWtMBTlcT/5krD3SaMJRKPTiKECN456zO9wpHx0Ww/zq2c0wI4Vg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796279436;
-	bh=CI/pSU6lTDf4MhHdZ87+RGALadavjRc6zqcfszlO32c=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=B7m8cbd3MxuYqr3dEgZnGNRHfj3lX61rt5fKnar1gs445Qh0PnLcsPb+vSV0AySQp
-	 MN4RFvIYb3q4WL/Puqb68rwFVy1F1TVLU6SCReySU4ZBjJjd+xhktIEh46TtaA3ZnY
-	 J36z136Af530JTv91OAnCGcOf9o8Kaxyvz9E8lLc5GcUjKkq7OE3zJ4nz9Ye50ou8T
-	 hVAPosVDdf6BHYM212Dbe37G1qQjJZ4DEThN5QDlbpg3p6O+bD+E2TH7pI/BAeuoCQ
-	 wA4tmBjjMoWlUnGvkxDiooyex/D8ymjuMXycXp5SBb9vVYS7kGPsXWyHzmy4PU3yRB
-	 0KtHIjITs43YA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4505840A50;
-	Thu,  3 Dec 2026 06:30:36 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2A5363DB
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:30:35 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1BE2F61075
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:30:35 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 25FAF61B7B;
+	Thu,  3 Dec 2026 07:11:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zK5hk4di4Ng4 for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 06:30:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 444CE60A5B
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech
- header.a=rsa-sha256 header.s=zmail header.b=VqAWjzQC
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 444CE60A5B
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:30:33 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=VqAWjzQCjOlTKmMGAtpnl0s50PkTssBAJ0trR5p0F/nya9WVfmpXo04rrOPAX4CnBfTbP9Rbeqlc7TlwtZscizEeoacsYVaPKYIbLulCPnq9Va59zqNIZg9G3Llqf2QoM75+Bcydoawuv7QqieW7tqBPiBC9y8Day8/kk/V3h+8=;
- c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
- bh=CI/pSU6lTDf4MhHdZ87+RGALadavjRc6zqcfszlO32c=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796279418969784.4300449176654;
- Wed, 2 Dec 2026 22:30:18 -0800 (PST)
+ id HVqpz95aVjJ7; Thu,  3 Dec 2026 07:11:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5AF3661ACA
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796281901;
+	b=DTGdWz6oAlS3C19oEYL4rhgDZqjTKwPmzXqodj+6nrQWtKq3Iots/MVkGGdWnveiKBok
+	 JGiWEqZ3M3/ah+0SJH1q1SJbEnBJW4yVz8QlLTpKX4O2z9s9A2dEmak0gfzqXIL2wdMPy
+	 /DMuih4wJx4a0ptMSRdpkWgzDRBxshJpCPxeIedI8j/cZ6C+CpomrRXGyJzd7G39jH2Mc
+	 /NSLPoBcJabS5gO32pgpwIKwnV1zbhgHijlL5zUcorMgE+rGatRtPbMJ6XOiNHU709rOJ
+	 qAz/vcQckSWHODxobv4e6pcs+a9xG6/eXIUhfFk4ghPehU7a4tQ86icWs83TDNuxziw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796281901;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Received:Received:From:To:CC:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=/Fa5Iqu267z+Q530L+pfdaro0Ts7MCz/X3oTbwM3hZc=;
+	b=h1ExFc5B2Hb7P9YBAN5dqmYb+QrUqawOKPjDohe1GP2sIsZKmoih+/oSCnbimrC5A+8r
+	 tE2OsI7ul1mQ8ZCp7OlYkzpwOomwBheHE4AuNlB36NMAJmVvyT0zmGP5OF9uYFyavw0wN
+	 U6vNdgCy0n6h1Rjn3Ok6f4K1PWgiksuid+lME6a5QXAE72Aqj5zZzOTibfUztxkm6m/Vv
+	 SIksbIJBO2o0ra1GDq99QjSGXSuqoplNksrnFw1PjOo+dPO7Jzd5rAWs3VaskT+e9Vd/n
+	 6kdEqU3lX+cI0mmidtPVk7P6O+sfhLh8VE5xxaCIpz4Q6aAVUOqyvyPlEj8LodorP6Q==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1796281901;
+	bh=/Fa5Iqu267z+Q530L+pfdaro0Ts7MCz/X3oTbwM3hZc=;
+	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=clUn/LKd/q4sR4hThDaq+txySnr6D0n/+pXMsbzri7kS7DirSHMx13GAeWQGxUUT8
+	 1ks2ri82Bp0VwoFtL0YDtRGoxID9PHDEcg8mYEZGMAcGzW4dn5kWRNUA82Z+pjQxk0
+	 1GRFKaRWkEatzp6srU5jMmveLZO+/StBLl3g/5flrASlv7XRmIMMAaC2HjSqdQVi9x
+	 ENBz89AubqN97qfXHo3VpDoAw7o0g7nlbEI9wiRhYYzWM8uAZjrbzxwaEauTr9bGLn
+	 wHZJNPdHxsVP+6AypX6Frj/TIuWxePeXF5lNrqMKDJWXYTi3xzSwGD+hrPGZ/cY+hq
+	 tx/Uo55a6Ltvg==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5AF3661ACA;
+	Thu,  3 Dec 2026 07:11:41 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 980D1158
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 07:11:40 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 953EE40645
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 07:11:40 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id APq4CfNhRbcp for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 07:11:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AC4A14063E
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c105::1"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c105::1;
+ helo=ch1pr05cu001.outbound.protection.outlook.com;
+ envelope-from=pranav.sanwal@amd.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
+ header.s=selector1 header.b=CmlliELk
+Received: from CH1PR05CU001.outbound.protection.outlook.com
+ (mail-northcentralusazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c105::1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AC4A14063E
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 07:11:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=/Fa5Iqu267z+Q530L+pfdaro0Ts7MCz/X3oTbwM3hZc=;
+ b=CmlliELkq6WNqRdE9M8/xrPPqdQtc+jptGvYA7GmICfAQj3R3Xf8DkxWU26FgCv6flC9MBiz7/b84aQZKbBNzt67kPDuTV5cMv+MAtW2lOZHJbGxCf9x0vBUQxR6/5kTvR4p5vCXJgizTH3EBkj6cHv7kpbVmvUGJ8xonuupKys=
+Received: from DS1PR04CA0022.namprd04.prod.outlook.com (2603:10b6:8:243::9) by
+ MW4PR12MB7334.namprd12.prod.outlook.com (2603:10b6:303:219::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
+ 2026 07:11:31 +0000
+Received: from DS2PEPF00007108.namprd05.prod.outlook.com
+ (2603:10b6:8:243:cafe::3b) by DS1PR04CA0022.outlook.office365.com
+ (2603:10b6:8:243::9) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 07:11:31 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com;
+ dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ DS2PEPF00007108.mail.protection.outlook.com (10.167.23.71) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 07:11:31 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 01:11:28 -0600
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
+ (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 01:11:28 -0600
+Received: from xhdamitn41.xilinx.com (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57 via Frontend
+ Transport; Thu, 3 Dec 2026 01:11:27 -0600
+From: Pranav Sanwal <pranav.sanwal@amd.com>
+To: <u-boot@lists.u-boot-project.org>
+CC: <git@amd.com>, <michal.simek@amd.com>
+Subject: [UBOOT PATCH 0/2] Versal Premium Gen 2 CPM6 PCIe support updates
+Date: Thu, 3 Dec 2026 12:41:18 +0530
+Message-ID: <cover.1793351784.git.pranav.sanwal@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 14:30:09 +0800
-Message-Id: <DNAVWOTA4PTQ.36CEG180440VI@pigmoral.tech>
-Cc: "Tom Rini" <trini@konsulko.com>, "Yixun Lan" <dlan@kernel.org>, "Tim
- Ouyang" <tim609@andestech.com>, "Leo Liang" <leo.liang@sifive.com>, "Huan
- Zhou" <pericycle.cc@gmail.com>, "Eric Chung" <eric.chung@riscstar.com>
-Subject: Re: [PATCH 0/5] riscv: spacemit: k3: Add SPL LPDDR5 initialization
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "E Shattow" <e@freeshell.de>, "Junhui Liu" <junhui.liu@pigmoral.tech>,
- <u-boot@lists.u-boot-project.org>, "Yao Zi" <me@ziyao.cc>,
- <u-boot-spacemit@groups.io>
-X-Mailer: aerc 0.22.0
-References: <20261106-k3-ddr-v1-0-1e60e1d78020@pigmoral.tech>
- <c9981f92-c8b9-4fef-9944-61ca4de8c7f9@freeshell.de>
-In-Reply-To: <c9981f92-c8b9-4fef-9944-61ca4de8c7f9@freeshell.de>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00007108:EE_|MW4PR12MB7334:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7342b64c-9859-4a3c-559a-08df510ca80a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|18002099003|10067099003|56012099006|261021123027099003|261028144727099003|261102123227099003|261021121427099003|261026140227099003|261022105027099003|261009223027099003|11063799006;
+X-Microsoft-Antispam-Message-Info: DDypgD8jMByeCxsXuCk99Prphu+Es4fjZLdPB9YGanQ75P55Hlk6ZDY2fAMCT4gVToKKatRX5Ng6WZcmX1jvVTpjc+ao3FCRrTyLEgaNYZ9FoE1eu02o7tc0BKZxKLlBjZCQMH8zjIPIuLtSSj7xHm+Lu603BJG/cbFAdewaicIuxoKFrDykQd3CWqWSgaWvz2H9uxul4slEKIkvxr61VSs7dkGaknhhqfPZX9IdwksjD5+BkFFkoBU+8/ZSzwgCGduOPJeu6KlY2k1qu2OLeupuGMxRYzt9Bc+JV7NRqPhypOKPytYQwKP0U1l9ZSeGjlP7XWMMkrIrilDf0om9E7SrKa0Jo4QKdsk9H+mpzcUi/MLVuTRFc5osT0KtmKavTI/fihBew7X+jxE7ONzgWejHC4xZ+dMBMJyJqhmQ222sBMMrk08rmr27ZkrY33Vc1/dGAIwznfMiKyO0DUzl2myViXWoOoBb//PayPWvShMghmZEV3EdIP1Xra8/oqzW/4fYlP1SQY0Z3Mq87kzmUNMc9tJj6dlbwX/ZgiErk4mB37HBP7NNyYxsy+8V+OZdr6HfFb9kMnbIRBHj0D6E6vMF/h/tPflEaK67JGHeIstC0OML4z9ry0eUS4p0R9N1TLqwvATJeQoqPVZ//Q7ZfHoDyFm3jIXvj9mRRzG7KiNTzlSv5vhhFTQMBJ99RDOLx1eHBH2ByAoMFPx91t7kSw==
+X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(18002099003)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: V4CrTbR8JfZ/HdEJ1d7eEu+LPznzSzrG5i7qYzlfepjUE6JmzELtvA19/scjVBdquiJCy7DRjeg2O7UE3tkY6WWIVLJtYucfoov6Q555HPQoRwWqE9c/uhT6DWt2syBq4nhXqFwzkeRSo5JRWS0pE7hwyCUWZjGztbJq0vH4ioOnbARHiBR7/v7wBO5Sw1Rt/XTryQ2YCmbZgPWYDJIVLFjFAG+9wMV6/+MVR6x2LD6kAIauHINg8dZ6h2lZDzxUKP14NdGqcbp9ie5Vw9WmVKJHGB7GgGgOAo1dqSnv6AJ6kSmeGHEski3bw3fz/zTfbDqBn4I9VimKARn2mXpq6K5IJT2LEv3Jrn9eMP1lQmjRPVrLQXQIEBYqcaW+shRKFgAtIjfXHWJZjWznU0niqGtFG7lnr0f05hysj9PVHpkms9xGlOEO1AEs+S6J4fQ9
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 07:11:31.0153 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7342b64c-9859-4a3c-559a-08df510ca80a
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
+ Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: DS2PEPF00007108.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR12MB7334
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,111 +179,31 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi E,
+Map the CPM6 PCIe register regions for PCIE_DW_AMD and release the
+optional CPM6 controller reset before link training.
 
-On Fri Nov 27, 2026 at 12:46 PM CST, E Shattow wrote:
-> Hi Junhui,
->
-> On 11/5/26 08:40, Junhui Liu wrote:
->> Add initial SPL support for LPDDR5 initialization on the SpacemiT K3
->> SoC.
->>=20
->> The DDR driver follows the vendor initialization sequence, selects a
->> memory profile using the DDR part number read from the board's EEPROM,
->> and configures both DDR controllers and PHYs to perform LPDDR5 training.
->>=20
->> Loading the next boot stage is not implemented yet. SPL currently
->> returns BOOT_DEVICE_NONE and stops with "Unsupported Boot Device!"
->> after successful DRAM initialization. No LPDDR4X boards are currently
->> available for testing, so LPDDR4X support will be added in a separate
->> series in the future.
->>=20
->> Tested on 8 GiB and 16 GiB Pico-ITX boards and an 8 GiB COM260 board by
->> entering BootROM USB download mode and running:
->>=20
->> fastboot stage spl/u-boot-spl-mkimage.bin && fastboot continue
->>=20
->> ---
->> Junhui Liu (5):
->>       ram: spacemit: Add DDR driver for K3 SoC
->>       riscv: spacemit: k3: Add SPL initialization support
->>       riscv: dts: spacemit: k3: Add SPL device and image descriptions
->>       configs: spacemit: k3: Enable SPL support
->>       doc: spacemit: k3: Add SPL build instructions
->>=20
->>  arch/riscv/cpu/k3/Kconfig                      |    6 +-
->>  arch/riscv/cpu/k3/Makefile                     |    1 +
->>  arch/riscv/cpu/k3/spl.c                        |   52 +
->>  arch/riscv/dts/spacemit-k3-binman.dtsi         |   24 +
->>  arch/riscv/dts/spacemit-k3-u-boot.dtsi         |   54 +
->>  arch/riscv/include/asm/arch-k3/csr.h           |   20 +
->>  arch/riscv/include/asm/arch-k3/spl.h           |   11 +
->>  board/spacemit/k3/Makefile                     |    5 +
->>  board/spacemit/k3/spl.c                        |  127 ++
->>  configs/spacemit_k3_defconfig                  |   22 +
->>  doc/board/spacemit/spacemit-pico-itx.rst       |   12 +-
->>  drivers/ram/Kconfig                            |    1 +
->>  drivers/ram/Makefile                           |    1 +
->>  drivers/ram/spacemit/Kconfig                   |    6 +
->>  drivers/ram/spacemit/Makefile                  |    3 +
->>  drivers/ram/spacemit/k3/Makefile               |    9 +
->>  drivers/ram/spacemit/k3/k3_ddr.c               |  134 ++
->>  drivers/ram/spacemit/k3/k3_ddr.h               |  169 +++
->>  drivers/ram/spacemit/k3/k3_ddr_ctrl.c          |   73 ++
->>  drivers/ram/spacemit/k3/k3_ddr_lpddr5.c        |  538 ++++++++
->>  drivers/ram/spacemit/k3/k3_ddr_lpddr5_tables.c | 1668 +++++++++++++++++=
-+++++++
->>  drivers/ram/spacemit/k3/k3_ddr_phy.c           |  149 +++
->>  drivers/ram/spacemit/k3/k3_ddr_profile.c       |   54 +
->>  include/configs/spacemit-k3.h                  |    3 +
->>  include/soc/spacemit/k3-ddr.h                  |   13 +
->>  25 files changed, 3150 insertions(+), 5 deletions(-)
->> ---
->> base-commit: d1d45c926a571fb6c1e6d7105c280833646915ea
->> change-id: 20261104-k3-ddr-85685cac0f02
->>=20
->> Best regards,
->> -- =20
->> Junhui Liu <junhui.liu@pigmoral.tech>
->>=20
->
-> Can we enable default YMODEM load of u-boot.itb in this series? I
-> propose in your series:
+The reset takes effect with the series:
+  [U-BOOT PATCH v2 0/2] arm64: versal: dts: Add CPM6 controller 0 reset
 
-I've sent v2 without YMODEM boot support. I initially overlooked that
-loading u-boot.itb also requires the FIT loading and OpenSBI handoff
-support added by Yixun's SPI NOR series, so enabling YMODEM alone would
-not be sufficient.
+CR-1286609
+Branch: master-next-test
 
-I'll send a separate series on top of the v2 DDR series and Yixun's
-SPI NOR series to add boot device detection and YMODEM loading.
+Pranav Sanwal (2):
+  arm64: versal: Map PCIe 0x6/0x7 regions for PCIE_DW_AMD
+  pci: dw_amd: Release CPM6 controller reset before link training
 
-Best regards,
-Junhui Liu
+ arch/arm/mach-versal/cpu.c |  4 ++--
+ drivers/pci/pcie_dw_amd.c  | 45 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 47 insertions(+), 2 deletions(-)
 
->
-> 1. SPL with DDR init and boot U-Boot main app via UART YMODEM (this serie=
-s)
->
-> ... and then other series applied after this:
->
-> 2. Add support in SPL to check for boot signal state. Replace
-> unconditional YMODEM loading with depending on boot flag for BootROM
-> UART mode, and keep default to YMODEM loading. Effectively no change in
-> behavior and prepared for adding support of other boot methods.
->
-> 3. Add SPI NOR boot support in SPL (Yixun)
->
-> 4. Add SPL fastboot.
->
-> 5. Add eMMC/SD boot (Yixun? I think mentioned this)
->
-> -E
+-- 
+2.43.7
 
