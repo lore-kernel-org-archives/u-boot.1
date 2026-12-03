@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 322AD606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07031606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 17:19:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xq8ha7BO;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=XEg3GTIi
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=PwnD3DsQ;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=EwOK/3g3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0B658866C9;
-	Thu,  3 Dec 2026 17:19:37 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B0323865FA;
+	Thu,  3 Dec 2026 17:19:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yAy0K_WJjdBC; Thu,  3 Dec 2026 17:19:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A8D28865F9
+ id n-jTd5GAAQtQ; Thu,  3 Dec 2026 17:19:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 25D0A866B0
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318376;
-	b=tZiet4swIsjkuiBReNVUAagSIgcTF3yFJfLiItWT48CpfZjSNFm0dMT+Wwa6If6iby3c
-	 8/APsf/Sm8plvo7Tcuc0X8am5aEz++IOyqNbyoU0f9/zEznbX6uv6GvYQ6XVRnvxzMUFd
-	 L3lbiq34rTnxYlOcZerUPo/hM9RRQcsPJbz0Sk3WSlrmfsYL48iSfweeG5OiwzsRelNJ/
-	 8ARrOXlVz7FPP0oCMP25s7JIpCAtRyqOqDYENy6W0x1UnuqrcHeob0LBWPTbkJ2+xj/0w
-	 ZTN+fDklmOcIk+CqhLs0c51BLMU5EX1Mx8Q3gLtE/aqhCffN3SJiuLJBMKZ277x7C+w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796318378;
+	b=U55pY/dEl21KsSiJ93zIck34jcSjibOeEXtLarMf+OaQwSoVEyZAE7Y3fKMVMYfrj5fJ
+	 2JI8T0qqlfkPkaT/MgU/cayxS/tOMKo6CL+e+IKXQdiDr57g6IBHOb4J/0qu5hKXr7I6S
+	 cjXe/POkrWV9CjPEwq0E10LG1K4YeViXsDwqYz/Qvzc8pyrKY7KDYq5g/5qUvshd007P7
+	 o2PAwcGAhEqZ7uPJiCCKX1Cahjcf+v5qUknYfV7ZuTvk12KYMEicRx/QUI3C4EgPAgHFO
+	 IHO+3rEaO2S8rR4Wec9N9FoOZvp5xpAIE0nfpTSKasWRVBQUSf9ZSUqzQF6QoOQpOsw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796318376;
+	c=relaxed/relaxed; t=1796318378;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,106 +33,108 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=yVglleHJr50nJjOfAZiN68jsAQhepsUZHpndLyT8FWA=;
-	b=oW23kc85/hWrPTewiYaKoZcvumC3ISriphI+0gJ8Y1Eh3ejgWoglvhIWSqfx3Hh9ugdO
-	 s5VhVXqaeiyq6PnK9zyQKJG+Poup+Bj6X39pwSCtjpXUq3UuyDihP+QPXsom1+SmN+PIh
-	 plrszlWRYDGG6AAG9oSMhLILqGOcfFWUOnbku0hgpJO0F3Pl6HB3Z20p1gFqxupt3d119
-	 QDOJ9rujpBdu51p/pnx2RkznWvc/tmD4VeuakRn10wPWCZIpoofrcNhh4XV2HKQCXW7kF
-	 JLDQxZbe3nwh/oMSinEzQhyhuYIK0nbkXZxwgx3WsvA0vudClNqDF/OAAQqrirj9Kcg==
+	bh=BXIsB4O0tF0T9HLMGeJ5ncXP0yiRX61C5rrmO5oVYz4=;
+	b=qg/4GQaYBrx3l8AksTbSulvVnH96TeLZEwK0PznbTCS0NKdTrc+DDgboMuajNOT9vnIG
+	 Zue3k8Pup+dgW12nVp600xx7isUXZSpyjiWI4ytHi81i0P9EtMiAN8ldU1kAA3+fauu4+
+	 w8gWWRQ33XgaQAehKw4yutID3sblTQoGwr4bIQbi9P36EhWLUs6ue0PvYyOmy5lRa+LNP
+	 kOVA95cit98RePlx/LoYOM4Sk5Lv73AZyYbEjLdWFuhtYxgzZzzoLjyIakKD/6YKKMU7b
+	 SCPBhih5nd+Q36v3R2Ux1i+NC43CW+gOLD/k596L5bKqNDcoWEZX2bRcJ3K4Vkdqs6w==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b="EwOK/3g3";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796318376;
-	bh=yVglleHJr50nJjOfAZiN68jsAQhepsUZHpndLyT8FWA=;
+	d=lists.u-boot-project.org; s=default; t=1796318378;
+	bh=BXIsB4O0tF0T9HLMGeJ5ncXP0yiRX61C5rrmO5oVYz4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xq8ha7BOKXK/sCMV0GNRv6wWL44hVjCqHjAoMGeT+//kNlvQ0ltK4bzCDMFhk88MN
-	 f0XJYGSs1T/uFRHe1AycwUac43jyLmTXl8CxNcWKiGLtJUB8S3lzPjBDfy9a/Fy6Rp
-	 UYEyoo9VMwFWGXZWQThdEIorG0qrkBXPxqyBHR12KKg+521396q0SO24yI15NIK3qW
-	 8R3O1h+VP7/zcrF8u8ZCwoq7kzWkxawzehI5cB3tS2+gU1bo/rxnmTB1dOD7RtLucm
-	 CAI0IPSZjd/9Nlwd1c0NSyni+9e2hDb37RxHDgz6YJqEMefQGiXYFHxa1JNwN44ol4
-	 CwZY3O+T+sbqg==
+	b=PwnD3DsQBXHiAwJPP6oQxIOk6TQYaxNeH54N5bGyfCI0vR+OcmZ/zURCbuA7+Ic+S
+	 b4fopKdeT2uYuKxbkCssYgXMSWH/Dh+UcBAuLrxkGetw0gYjjsNvTmXhapPTEKqgzK
+	 BRS/EXMaIS8t4x2nytQYL/JvXoBBFlCP75trR/sdm1i3JnMx2Vh4XCkl/pDUrPjZOQ
+	 xY2hW3rF6cqjXDNUh2AgNVB6eQMhp1pbopoQMnmVPgGdPECyexd0hpgDKWUTCeJYe0
+	 0rLzLRUbee+AAxy/jqqkiZuybWZ9UJzJNFaynX5y4eXx5iYLolNQmXd5UejB1P+gv5
+	 Z7SAUAa87zvKw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A8D28865F9;
-	Thu,  3 Dec 2026 17:19:35 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 0E854109
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 25D0A866B0;
+	Thu,  3 Dec 2026 17:19:38 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B69DF109
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E945740312
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:21 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B255C8620B
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id een3v7ldUkaI for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 17:19:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C2D6F40401
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id psIzGKUURUR2 for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 17:19:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 72B8E86650
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::336"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
+ client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=XEg3GTIi
-Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
- [IPv6:2a00:1450:4864:20::32c])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C2D6F40401
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:20 +0000 (UTC)
-Received: by mail-wm1-x32c.google.com with SMTP id
- 5b1f17b1804b1-49d05d51553so100204745e9.2
- for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:20 -0800 (PST)
+ header.b=EwOK/3g3
+Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
+ [IPv6:2a00:1450:4864:20::336])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 72B8E86650
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 17:19:22 +0000 (UTC)
+Received: by mail-wm1-x336.google.com with SMTP id
+ 5b1f17b1804b1-4bb64c99d2fso126521905e9.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 03 Dec 2026 09:19:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796318359; x=1796923159;
+ d=amarulasolutions.com; s=google; t=1796318360; x=1796923160;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=yVglleHJr50nJjOfAZiN68jsAQhepsUZHpndLyT8FWA=;
- b=XEg3GTIiq9x/UTcN0DqejrTKP8IfK//+JJOSxEizrUixNDyKJL3+Q/9wkb7tZPRB3S
- 99o0xdTmEKYlJjhH/USbB2dTwK6Fan6rtzd/mWR4lagFczPngqDh+xRJAZHkH8Vtvr4l
- 2WS5HqBDrATzOT/aUbsq6GAlgejp6bXE3NRQA=
+ bh=BXIsB4O0tF0T9HLMGeJ5ncXP0yiRX61C5rrmO5oVYz4=;
+ b=EwOK/3g3KbYMQ+VvD+nMk5Z9CZ4QA21JE1AozbbSi5kBkMb5J5dqTgiNfcxh78q/2x
+ vYPDxOrBKsvjbxnk9LSBArdODEHZc68ZJrIQjLUWCOp5ifcBjDmA5avcB7jOD3O0/2hJ
+ 8gis5t4sEqxSMtiIwIff76cjwo3UiYXQbiq10=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796318359; x=1796923159;
+ d=1e100.net; s=20260707; t=1796318360; x=1796923160;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=yVglleHJr50nJjOfAZiN68jsAQhepsUZHpndLyT8FWA=;
- b=vwEEJM/luOr1EK++VJHeqEtY9p/6GaOFioxlpjFi2i3cBHD7NVSbh9Zhwi+WjUjVkc
- 0uon/etxNabRYhtvh+ffoIG6hhURtHbQXwOymmosLH4Ee+Uk9ksIdXS6t6iZL6+yuG3y
- sa0GbdsoH5vTAfswVP2qObcqHNko7T6JTnMzS/9YauwKDPaqJ7ZW8DWBSJ/MIC9sFSg+
- YLbBP3DfuoUFhC5T3KeFBI1GX2+v7eS5sgnBChFIFVf8bbjF2hyWj5O6VBq3ZwG2gFWJ
- vixcSO4aKwlCOcAscttCJIrWu0aI+u6au32/D8hpEAp7U3lrzmzZahLZFvHeboh2+x/X
- cziQ==
+ bh=BXIsB4O0tF0T9HLMGeJ5ncXP0yiRX61C5rrmO5oVYz4=;
+ b=IziGxEm4WiwKyrVXS5bOq76txRytWfFnzM/AEyBVLQiN3tZuINEFqwzI1mXCny54Rb
+ /Ds/js4lHBV4Yi4tgmqKo6WnhfxcJ1Za2UBp3s6ty79CzPJDSpRkHitvjIruB3cX+p4G
+ //xN1/5ugmUwEQWwz8m+iBfz6BcSA1MNZrHx4iHNS8jJRmKfK9FfC9kf6m7QgdzDKXjP
+ J8AnGb58XJcKdaq6YAoZXfomxNY1qyu6IIck/3kSivVD+qs4PqpYwn3ezFfLwQ6JI/Zp
+ whkK63/WXYvJUNdHpCX5gb/HJ7s9+KGmhTpbQLcrMrVihf0kGspfSij7giiY1mIDkfhe
+ WZ8g==
 X-Forwarded-Encrypted: i=1;
- AL+hErGu4GMfc27n1CKQSJ1XFNwvXLCEevP1IwokJ6t74aAKUrskPHOXFBBV/eIaAFoH/eBBcCCP1pw=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z+Fv8GEcoGTA7309Sa7QPLDRUPsbg/5mYWNhQ70dDWKI25i7212
- dHeUDGp4g7OUAQVpd/F2VFcgxx6r8fMqIOfHZjnRhVQjTCbf6/gFVYc48zPXVTVdRNk=
-X-Gm-Gg: AZFdTZd5QJDGS8y3vZXaIGOddYBFv+eK1bu81NEP5qLgJl1oMrfXGTwUBvH7995dNnD
- 1F1iVselez+iglndjoxi+13S9Xvu31Jh6gFofcdbnuSZQq2BxxT3h31jCuj0LOJEM3C/F3kwYTK
- 6KGNoaRrwWjQ3toreK67ljVp35slYXGj9xPmLxmuKie19CWSy/tysjmXVQyCMeL8YaOFU2XnQsk
- nxgD2amrLu6VZrlhASYMEMaX/LSlV8vW8OYIT5Gs1MGIZWhSVlIg1sAfsABmOYDeCYFtYf0visk
- YKzG999lhPfOqjeTmZ48GhwGqFMB7Jsi+yFeGvXgod3a4ZAMLjgR7t7pGoW27ohfgTqmhp9OBiN
- skrmYvgFv3LWQY7VNVi43Ep5F9mX5aoy+NUWCzueYx4VMHdHUO8CwP3MrbnNAodflTC7ia42hT5
- pLf8YUvjmTCPrR1Hxx/KgaC4Lts7Zvf5I1WcKFL7H0wjsuOP6QksqNUAOtkgeX+aqT9YY2YXL/e
- GnoGBZJ6Zw6y3K9fdkhFQYOjZ1RBKvjgX4rASCS36kMjZVJXj48fuLMB8NzMYequ/Gy974sRFiv
- NKKmtttGTMqm+o2ET3NE3RGXuAEw0vHws7Q7tzDBN9Mlm8JIVMtyAf3ldBwp9ndbULfQtBr1gEL
- bYdB2hgTAi1ZAxEXlR4Mf1Dl1qJ3WEAsesKXxhPBZ7Utp6t0kpZ2V/URz05anB6P+OG59a3iIoz
- GEJUcsYJL9aAQGckGdUrrlGB+qTx087Nut5V1rHaTzQhv/Zaw=
-X-Received: by 2002:a05:600d:6510:10b0:4a1:811c:8078 with SMTP id
- 5b1f17b1804b1-4bb8881de57mr631264455e9.26.1796318358757; 
- Thu, 03 Dec 2026 09:19:18 -0800 (PST)
+ AL+hErEkk0Us1HhZ8T9RtDeQlrCDmXCo5z7XNtlLpUmg4z3EUyK6kkzeoNdRwzyCoIxC6uMC3bI3rvw=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/CUSrwDlKD/xlAcQ7384eIyCgh8MIP31mJiB6QgZMcduPkvrKe
+ lmgvO9gRDbBh7n1e0KNKnuI1z6KZ/vMwaK2Rnml9k+jXG3qzO0Cqe/2X9HVjmxle2b4=
+X-Gm-Gg: AZFdTZdK3I5MMybNQs9jF06dS3zDDMTrIzkHQG/qRXi70IWRQzxKtRyerLyM+V/exj6
+ qZzOAhx7wowKBxfxgOoKif7jsa7xmVM/z3kxKbMcdKbMD5gTTm5oAnvYwdZxcaAu29zZscI41+7
+ Ssh7cNR8o8OBkGeFmOP1ZKMboEtz4w0XalEGSuaTmI97WgGmED+uue8eTtLdrpwqY2oeQUGPoxD
+ eegsMU726caSTaz8sO4J/ApuBQspZTGMoY06BlWfmrjcKy6iAczYuiFWGmyy0yG+F+sz/UlRyGR
+ Nyjzg5iQ08ov6rgSO0Xa3qKpc8KNr2CYjpqjj6wNd7K0bgmOPsj0J8jK0tEv19xoFz6YPN99Ws/
+ 7fTb2adH15/ptFeqviTpLJoYuAtQZPqSeWiPKBZdo+m/+ri0xvB2/FoalvFet+6xS1QsVrs1fnH
+ mMfC/bc1OCQ1tf/J3iTUu38zh7mu/xQgk9S/PzHeeKrVCzAEOVL0WIddDZJ2UtlEvFEZOs0jtlT
+ Kp5HaU1Doxa8RiCn20YY6+0cCgeXeE3UbJwvX0v1ewqjBEo7z9veDUWqjNDzeU3mE7KHPjkJiVL
+ JHqkCHvNQjm484HMTme0GUEb8G9zD6t7mgU2PUpZS7XZMaY5S1Jqih+Epx11LP9LjX4cKrtOnQf
+ qbKwDM00RoflFhnQDNu9erY447A8HB+At1NwsI4vDk2Z3KTohvGR1GfWYJXTRG2OOR41xEIh4zl
+ T2aumYsctvgriU6KNKVU4qu1xszw==
+X-Received: by 2002:a05:600c:4e02:b0:4bb:8636:dd7d with SMTP id
+ 5b1f17b1804b1-4bb88817f77mr848436665e9.24.1796318360432; 
+ Thu, 03 Dec 2026 09:19:20 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.17
+ ffacd0b85a97d-4d173ab8e3fsm329012f8f.42.2026.12.03.09.19.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 03 Dec 2026 09:19:18 -0800 (PST)
+ Thu, 03 Dec 2026 09:19:20 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: Patrice Chotard <patrice.chotard@foss.st.com>,
  Patrick Delaunay <patrick.delaunay@foss.st.com>
@@ -142,9 +144,9 @@ Cc: michael@amarulasolutions.com, Yannick Fertre <yannick.fertre@foss.st.com>,
  Alexandre Torgue <alexandre.torgue@foss.st.com>,
  Sumit Garg <sumit.garg@kernel.org>, Tom Rini <trini@konsulko.com>,
  u-boot@lists.u-boot-project.org (open list)
-Subject: [PATCH v4 11/29] arm64: dts: st: add sdmmc2 pins for stm32mp25
-Date: Thu,  3 Dec 2026 18:17:56 +0100
-Message-ID: <20261203171852.62649-12-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v4 12/29] arm64: dts: st: add spi1 pins for stm32mp25
+Date: Thu,  3 Dec 2026 18:17:57 +0100
+Message-ID: <20261203171852.62649-13-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
 References: <20261203171852.62649-1-dario.binacchi@amarulasolutions.com>
@@ -162,112 +164,56 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the sdmmc2 pins used on MicroGEA-STM32MP257D-RMM board.
+Add the spi1 pins used on MicroGEA-STM32MP257D-RMM board.
 
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Link: https://lore.kernel.org/r/20260820091652.43541-12-dario.binacchi@amarulasolutions.com
+Link: https://lore.kernel.org/r/20260820091652.43541-13-dario.binacchi@amarulasolutions.com
 Signed-off-by: Alexandre Torgue <alexandre.torgue@foss.st.com>
 
-[ upstream commit: 17d813da16896a7ced144acf41bf7edc419a9fe5 ]
+[ upstream commit: 4759748985fe4d4c25c87edeeca4b96dfa47a280 ]
 
-(cherry picked from commit 9bf2959090b5831f7ac2caf05aa880768def9f32)
+(cherry picked from commit fdfa69e2fb0f024e72ddf590f82468e63ef9bd76)
 ---
 
 (no changes since v1)
 
- .../src/arm64/st/stm32mp25-pinctrl.dtsi       | 80 +++++++++++++++++++
- 1 file changed, 80 insertions(+)
+ .../src/arm64/st/stm32mp25-pinctrl.dtsi       | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
 diff --git a/dts/upstream/src/arm64/st/stm32mp25-pinctrl.dtsi b/dts/upstream/src/arm64/st/stm32mp25-pinctrl.dtsi
-index 002fbc724b9d..c816a6aece47 100644
+index c816a6aece47..4e570e2e5157 100644
 --- a/dts/upstream/src/arm64/st/stm32mp25-pinctrl.dtsi
 +++ b/dts/upstream/src/arm64/st/stm32mp25-pinctrl.dtsi
-@@ -622,6 +622,86 @@
+@@ -702,6 +702,30 @@
  		};
  	};
  
 +	/omit-if-no-ref/
-+	sdmmc2_b4_pins_a: sdmmc2-b4-0 {
++	spi1_pins_a: spi1-0 {
 +		pins1 {
-+			pinmux = <STM32_PINMUX('E', 13, AF12)>, /* SDMMC2_D0 */
-+				 <STM32_PINMUX('E', 11, AF12)>, /* SDMMC2_D1 */
-+				 <STM32_PINMUX('E', 8, AF12)>, /* SDMMC2_D2 */
-+				 <STM32_PINMUX('E', 12, AF12)>, /* SDMMC2_D3 */
-+				 <STM32_PINMUX('E', 15, AF12)>; /* SDMMC2_CMD */
-+			slew-rate = <1>;
++			pinmux = <STM32_PINMUX('G', 6, AF3)>, /* SPI1_SCK */
++				 <STM32_PINMUX('I', 5, AF3)>; /* SPI1_MOSI */
 +			drive-push-pull;
-+			bias-pull-up;
++			bias-disable;
++			slew-rate = <1>;
 +		};
 +		pins2 {
-+			pinmux = <STM32_PINMUX('E', 14, AF12)>; /* SDMMC2_CK */
-+			slew-rate = <2>;
-+			drive-push-pull;
++			pinmux = <STM32_PINMUX('F', 12, AF3)>; /* SPI1_MISO */
 +			bias-disable;
 +		};
 +	};
 +
 +	/omit-if-no-ref/
-+	sdmmc2_b4_od_pins_a: sdmmc2-b4-od-0 {
++	spi1_sleep_pins_a: spi1-sleep-0 {
 +		pins1 {
-+			pinmux = <STM32_PINMUX('E', 13, AF12)>, /* SDMMC2_D0 */
-+				 <STM32_PINMUX('E', 11, AF12)>, /* SDMMC2_D1 */
-+				 <STM32_PINMUX('E', 8, AF12)>, /* SDMMC2_D2 */
-+				 <STM32_PINMUX('E', 12, AF12)>; /* SDMMC2_D3 */
-+			slew-rate = <1>;
-+			drive-push-pull;
-+			bias-pull-up;
-+		};
-+		pins2 {
-+			pinmux = <STM32_PINMUX('E', 14, AF12)>; /* SDMMC2_CK */
-+			slew-rate = <2>;
-+			drive-push-pull;
-+			bias-disable;
-+		};
-+		pins3 {
-+			pinmux = <STM32_PINMUX('E', 15, AF12)>; /* SDMMC2_CMD */
-+			slew-rate = <1>;
-+			drive-open-drain;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	/omit-if-no-ref/
-+	sdmmc2_b4_sleep_pins_a: sdmmc2-b4-sleep-0 {
-+		pins {
-+			pinmux = <STM32_PINMUX('E', 13, ANALOG)>, /* SDMMC2_D0 */
-+				 <STM32_PINMUX('E', 11, ANALOG)>, /* SDMMC2_D1 */
-+				 <STM32_PINMUX('E', 8, ANALOG)>, /* SDMMC2_D2 */
-+				 <STM32_PINMUX('E', 12, ANALOG)>, /* SDMMC2_D3 */
-+				 <STM32_PINMUX('E', 14, ANALOG)>, /* SDMMC2_CK */
-+				 <STM32_PINMUX('E', 15, ANALOG)>; /* SDMMC2_CMD */
-+		};
-+	};
-+
-+	/omit-if-no-ref/
-+	sdmmc2_d47_pins_a: sdmmc2-d47-0 {
-+		pins {
-+			pinmux = <STM32_PINMUX('E', 10, AF12)>, /* SDMMC2_D4 */
-+				 <STM32_PINMUX('E', 9, AF12)>, /* SDMMC2_D5 */
-+				 <STM32_PINMUX('E', 6, AF12)>, /* SDMMC2_D6 */
-+				 <STM32_PINMUX('E', 7, AF12)>; /* SDMMC2_D7 */
-+			slew-rate = <1>;
-+			drive-push-pull;
-+			bias-pull-up;
-+		};
-+	};
-+
-+	/omit-if-no-ref/
-+	sdmmc2_d47_sleep_pins_a: sdmmc2-d47-sleep-0 {
-+		pins {
-+			pinmux = <STM32_PINMUX('E', 10, ANALOG)>, /* SDMMC2_D4 */
-+				 <STM32_PINMUX('E', 9, ANALOG)>, /* SDMMC2_D5 */
-+				 <STM32_PINMUX('E', 6, ANALOG)>, /* SDMMC2_D6 */
-+				 <STM32_PINMUX('E', 7, ANALOG)>; /* SDMMC2_D7 */
++			pinmux = <STM32_PINMUX('G', 6, ANALOG)>, /* SPI1_SCK */
++				 <STM32_PINMUX('I', 5, ANALOG)>, /* SPI1_MOSI */
++				 <STM32_PINMUX('F', 12, ANALOG)>; /* SPI1_MISO */
 +		};
 +	};
 +
