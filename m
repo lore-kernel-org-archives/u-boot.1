@@ -1,109 +1,104 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68CDB606A322
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 06:28:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDDDC606A322
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 06:28:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Nt1AIWoJ;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=m691iV7M
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Uu/d+fft;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=rZMKcXwB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 35A6C80769;
-	Thu,  3 Dec 2026 06:28:03 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2453440A0C;
+	Thu,  3 Dec 2026 06:28:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FB0nHs2FAVpI; Thu,  3 Dec 2026 06:28:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 91FC786871
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796279281;
-	b=PR58yWaEPRFj4P80+CqBd7tfNPMWkyG+L2vPt0sVpezB6v0+AaZmt23I53HwOqjoSc6B
-	 /Yd8VgtKFWch9uzlnoFlrk+dcaZeoVIVtGsK9tiQ2F1osCgZB8HM8VrWp7W1iAGuTS3vT
-	 wVEllpKD2k7iIC6ynpDSjeBusF+JFHbcOZRVGJOe581o0P4mkFpM1rayVSSUyetVx1MiL
-	 xh1O6e/SXF5jbExi8ixobI+izq3rfPpNicb79rB+Rja/b0l7vzmPAVwYjILjOOL99Dq7s
-	 c35q3arSLCXGc3HQ6T2QoZDvI2pWA5ENXfljFJWp6Tzf4I/cC4kfK7FCmdt7eV1bipA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ex-Ah79ypx1c; Thu,  3 Dec 2026 06:28:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3E4AF40A50
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796279290;
+	b=T5OhcaWy1eQfcVTUZ+JLIllaZ6rmhOtWCNDgVHNkh0X7Es1Vr3AQQ4UJXFMYb858YwAU
+	 JQUR1BpBxF97GS8i9uiSNau4/k00Sa+4TvhpjnjcUNYmaV5EYwyIlaiBkXdktmC7VR67H
+	 kH+e6iNycQDuF28X9FZDmO4fNHsdRgbkXnUrCXqYrM5Ve19eQ6sJGJ8CvxbNFqvjiE6RV
+	 iWHTRIky24t3ZaJfb/ZtzpZdHTBkzksoyXXvzU0qaJ7/CxLRUXZZsKr39zxtfCUkxAaWV
+	 og+vsR/owmAJRpJYIAqjsQsfXXPiunTtBw1PDhF8RLDNfB8f7/6owxQIyL8jjeuAKYQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796279281;
+	c=relaxed/relaxed; t=1796279290;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-ZohoMailClient:
+	 DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-ZohoMailClient:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=C/yiS6iYllqOWxXYP280q6GGRdj8km5UkP7JwWAl9gI=;
-	b=c5OTvgLLXTDdk9tCCcOjoN+Y+KlppW5WqJ7YG1q2kfEZvdCouKtNK3TL4iPaCOv4YbYm
-	 exDmLaz4myrO5qoqTvyXkPMDL1nqMwpKBs24fZSz2rMkqloHTrUED3j3RgkxhkPwyEmWU
-	 3tONCMiFy60lBPW/msUr59RNTSPQCs0sUhD8YQMPtLmOpsNYmWlgBQmexQpp+ypHY8Q7T
-	 7we0bXL6YSP35D3lbph//8IDbXST7BwWgoPifGIqrmtZWi3gHVONZ5f7BnWinRrHeAjbF
-	 WC7WjG0nOVD2sLVMg2Buecfz9+8hs7xF1G0ej4dZLWxpUu8avB9dahWSkPNkehL8g7w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=none header.from=pigmoral.tech;
-	dkim=pass header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=m691iV7M;
+	bh=v8VP20Dv0BVPNmx0G0nCMSE7NsBdp240FQBl3T1rzNw=;
+	b=KWzfdSNVGX4mnc6b1Eo/w3m4NaW/IieDxQ6SFTSiZ47EAtIw00MAuiE4XBZs5BGN6cxn
+	 PZH+BOkh5rOVexKlIhTgdCh7TSjRjsuIgLVGG83+GN8FaRakx7+2EJAS7PNGFpVo2o7gC
+	 QW8sN4/RwUQ8QwFaXGX+oIJPbbJFcEGFy2wFXLudP9Wk8C+b4zBkpW9dKxYlAKy13IjX4
+	 gTfAwTVLYQXOSlp37KLqGjoDz9n6RTwbOdM0MPer6Wqi0+i+k3z8lHQdHm69OR7qSxaqt
+	 mRt/r+xSYLYGTHNQ5ZE5IblmDsktsEIJgdbv3enf0s8yqkXInxlEP9mMyWnsKn2mkrA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796279281;
-	bh=C/yiS6iYllqOWxXYP280q6GGRdj8km5UkP7JwWAl9gI=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=Nt1AIWoJC9LTN93KE0p/kuAg0yAd0CGNSuNJSk+h695eAa6XmPROmgptsmfbcQQnO
-	 05e9L68nj7Dter3GZTW5U8oJ9pdOfliQf7cR05fFUiNR/DJBC6ztlI3svNlvv12Tl4
-	 oH8Xm0xkbkJ2Rdb4KWN854ecSKCIG7clgy35Vg9qKVc6o0sXjSmFc1khW2DemDRZju
-	 Bw+o7dYG8PMDCYpwJffaaVTL8UcWgoVmwZov6ttFJpvnCcZDbJcYLqln/kop52LQRT
-	 IKhxvSzI8NwuEiqtN3sNevtFG3IDM620nKh5viqR4QgtNEw/qi1Hu5lC3pLBX2a07T
-	 JIHwtaMrzc+HQ==
+	d=lists.u-boot-project.org; s=default; t=1796279290;
+	bh=v8VP20Dv0BVPNmx0G0nCMSE7NsBdp240FQBl3T1rzNw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Uu/d+fftg7LG9UUv+76IR7tBeib57Z3DSxLnL7zjkE4sHxUvj9dEIKH/comE/vjrP
+	 M5wZIgwTXoz5eFFBNuWw5VWUSa/QFL85RPCiR/YU+4EIFiod4ZQNsqRlCQvP8RbiVx
+	 dUu9DMEECTRB+5OLLHk+LkQPVf6PG6clWEuDJ4xf3XxVClbSoWP1Axprv9s1wnh8KW
+	 PFSoTQkAx9BgUnWFgPMYXsDkbk5O2bn5/mB4JuqiYoJPFToa02txaXQOSbBbBJ23Uc
+	 N04lA7ENQbt3bTlNCkifLuKU0TfCs9WAKi7sMQtQ7xc4cVfMZ68d15qsnz73ofMUTf
+	 B69KgbudqoUuw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 91FC786871;
-	Thu,  3 Dec 2026 06:28:01 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id B0A4C3DB
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3E4AF40A50;
+	Thu,  3 Dec 2026 06:28:10 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1A70433E
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id ADED186871
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:00 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0CCE7400A0
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZkkEayYb3Q-7 for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 06:27:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9F06785A59
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9DjxAiBzzQkH for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 06:28:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B633C40087
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=165.173.182.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
  helo=sender5-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech
- header.a=rsa-sha256 header.s=zmail header.b=m691iV7M
+ header.a=rsa-sha256 header.s=zmail header.b=rZMKcXwB
 Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
  [165.173.182.15])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9F06785A59
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:27:56 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id B633C40087
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 06:28:05 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=m691iV7MUrig5YJukQQO/lBEjklsaKYx4pycyxBvywi6m4nX39FA1N/YO6dWssPSNXNp2d2M97RfWXtC/DwcPJnqUoQc7nxVIPyGwcFgE8hjii77UYqdjgasEDoSueBA2ew4KbTvn3mlGSm04z60XWkki10PbkuYvZD39wFzrpM=;
+ b=rZMKcXwBLKuBW5DMTxFsyftEdLG/hCFUl1nbJ0zpmR/6YrpfzXeXO7QOc8jJacsrNTlCwdD1ku4sMIol/lgQHJyoUVVltzRXqQ770jKol2FJtaM4bBBeFRaSTs33x7pb4JOGxnw5PAfOxoxc8TlHJeiVzY7WyTiXQ2S19mdEbJU=;
  c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
- bh=C/yiS6iYllqOWxXYP280q6GGRdj8km5UkP7JwWAl9gI=;
+ bh=v8VP20Dv0BVPNmx0G0nCMSE7NsBdp240FQBl3T1rzNw=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796279248273614.4586434769552;
- Wed, 2 Dec 2026 22:27:28 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796279268660144.6533954708501;
+ Wed, 2 Dec 2026 22:27:48 -0800 (PST)
 From: Junhui Liu <junhui.liu@pigmoral.tech>
-Subject: [PATCH v2 0/5] riscv: spacemit: k3: Add SPL LPDDR5 initialization
-Date: Thu, 03 Dec 2026 14:26:29 +0800
-Message-Id: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
+Date: Thu, 03 Dec 2026 14:26:31 +0800
+Subject: [PATCH v2 2/5] riscv: spacemit: k3: Add SPL initialization support
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/zWPTW7DIBCFr4JmHaoBbIxZ5R5VFhjG8bR1nAKxW
- kW+exUnXT7pe393KJSZCnhxh0wrF14u4IU+CIhTuJxJcgIvQKO2SmEjP41MKUvXWtfGEHFEDQc
- B10wj/+xB76enLrfhg2J9uF9Epu8bF65PDIZQSMZlnrl6kVQMkZIJjdnpUOMkOXmh0KoB9Ygt9
- mSM661JZJVTfYjJEdmms4E6B4/aiUtd8u9+Z1V7y2u5/V++KolSkUVSqXOo8Xjl87zk8PVWKU5
- w2rbtD8r8+oYXAQAA
-X-Change-ID: 20261104-k3-ddr-85685cac0f02
+Message-Id: <20261203-k3-ddr-v2-2-44ee34164537@pigmoral.tech>
+References: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
+In-Reply-To: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
 To: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>, 
  Hung-Chun Tseng <alan.tseng.cs@gmail.com>, u-boot-spacemit@groups.io
 Cc: Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>, 
@@ -112,13 +107,13 @@ Cc: Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>,
  Leo Liang <leo.liang@sifive.com>, E Shattow <e@freeshell.de>, 
  Eric Chung <eric.chung@riscstar.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3408;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7843;
  i=junhui.liu@pigmoral.tech; h=from:subject:message-id;
- bh=3wgwZFmbCqHD/TyQiW63jd9bTwa3BFWiNOF+EpFzb78=;
- b=owGbwMvMwCWWvDb1VEXc8j+Mp9WSGLIFuZf5Sf8UENxazyIzO3GzU76f2FXHw+cDi5TsPikE3
- or/6r62o5SFQYyLQVZMkYXLX/yftQ7PtyMCrfdh5rAygQxh4OIUgIlYX2L47yfNeVN3ZZbUS9NZ
- 2sw5x08Y/MgQ5Np6bgOj07Oq7rdh8owMl3tuGnlkf3voZmR/PzL3YJX1urvqXNUrTH4a+H9/5+z
- CCQA=
+ bh=RcIdJtadN3sJEMS3UpdXUfMHSH3u3bCEG3k5y7ZyZw4=;
+ b=kA0DAAoWY61lynhep/wByyZiAGsRC7OiuqbgNU7wwDAC0biBK13L+SiLord63DF6rPox+K1tN
+ Ih1BAAWCgAdFiEECk8X/jssDPbEEIXfY61lynhep/wFAmsRC7MACgkQY61lynhep/x4vgEArzyP
+ lcbep/20Awev8ZyOhnp7ehtJVYXtZ4yWf7zJgckBAJIUEW8S9IoTxvD85dnjhzAAr0dPobudIFi
+ NndnVBHIC
 X-Developer-Key: i=junhui.liu@pigmoral.tech; a=openpgp;
  fpr=15B30CC69C4BF0CC3C08F85A2A90CDC122DF37BF
 X-ZohoMailClient: External
@@ -131,84 +126,301 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add initial SPL support for LPDDR5 initialization on the SpacemiT K3
-SoC.
+Add the K3 CPU and board initialization needed to bring up DRAM in SPL,
+including early hart setup, M-mode timer configuration, EEPROM-based
+memory identification and integration with the RAM driver.
 
-The DDR driver follows the vendor initialization sequence, selects a
-memory profile using the DDR part number read from the board's EEPROM,
-and configures both DDR controllers and PHYs to perform LPDDR5 training.
+Enable dcache and icache in harts_early_init(), and enable snooping after
+dcache. With dcache disabled, the hart lottery's amoswap.w triggers a
+Store/AMO access fault on K3. With snooping disabled, SPL has been observed
+to encounter a Load access fault during early initialization.
 
-Loading the next boot stage is not implemented yet. SPL currently
-returns BOOT_DEVICE_NONE and stops with "Unsupported Boot Device!"
-after successful DRAM initialization. No LPDDR4X boards are currently
-available for testing, so LPDDR4X support will be added in a separate
-series in the future.
+Read the DDR part number from the board's TLV EEPROM, relying on driver
+model to probe the I2C bus and apply its default pinctrl state.
+Pass the part number to the RAM driver through platform data before
+probing it to initialize DRAM. Set the DRAM PMA boundary and record the
+RAM base and size in global data.
 
-Tested on 8 GiB and 16 GiB Pico-ITX boards and an 8 GiB COM260 board by
-entering BootROM USB download mode and running:
+Loading the next boot stage is not yet supported.
 
-  fastboot stage spl/u-boot-spl-mkimage.bin && fastboot continue
-
-This series depends on:
-[PATCH v3 05/13] pinctrl: spacemit: Add SPL support for K1/K3 pinctrl driver
-https://lore.kernel.org/u-boot/20261127103030.4647-6-linux.amoon@gmail.com/
-
+Signed-off-by: Junhui Liu <junhui.liu@pigmoral.tech>
 ---
-Changes in v2:
-- Fall back to MT62F1G32D2DS for missing or unsupported part numbers
-  in the DDR driver.
-- Replace manual I2C pinmux setup with the SPL pinctrl driver.
-- Rename the DDR controller node to memory-controller@cb000000.
-- Revise commit messages.
-- Link to v1: https://patch.msgid.link/20261106-k3-ddr-v1-0-1e60e1d78020@pigmoral.tech
+ arch/riscv/cpu/k3/Kconfig            |  6 ++-
+ arch/riscv/cpu/k3/Makefile           |  1 +
+ arch/riscv/cpu/k3/spl.c              | 52 +++++++++++++++++++
+ arch/riscv/include/asm/arch-k3/csr.h | 20 ++++++++
+ arch/riscv/include/asm/arch-k3/spl.h | 11 ++++
+ board/spacemit/k3/Makefile           |  5 ++
+ board/spacemit/k3/spl.c              | 97 ++++++++++++++++++++++++++++++++++++
+ include/configs/spacemit-k3.h        |  3 ++
+ 8 files changed, 194 insertions(+), 1 deletion(-)
 
----
-Junhui Liu (5):
-      ram: spacemit: Add DDR driver for K3 SoC
-      riscv: spacemit: k3: Add SPL initialization support
-      riscv: dts: spacemit: k3: Add SPL device and image descriptions
-      configs: spacemit: k3: Enable SPL support
-      doc: spacemit: k3: Add SPL build instructions
+diff --git a/arch/riscv/cpu/k3/Kconfig b/arch/riscv/cpu/k3/Kconfig
+index 5474ac11243..dee79644b87 100644
+--- a/arch/riscv/cpu/k3/Kconfig
++++ b/arch/riscv/cpu/k3/Kconfig
+@@ -9,10 +9,14 @@ config SPACEMIT_K3
+ 	select BINMAN
+ 	select ARCH_EARLY_INIT_R
+ 	select SYS_CACHE_SHIFT_6
++	select SUPPORT_SPL
+ 	imply CPU
+ 	imply CPU_RISCV
+-	imply RISCV_TIMER if RISCV_SMODE
++	imply RISCV_TIMER if (RISCV_SMODE || SPL_RISCV_SMODE)
++	imply RISCV_ACLINT if RISCV_MMODE
++	imply SPL_RISCV_ACLINT if SPL_RISCV_MMODE
+ 	imply CMD_CPU
++	imply SPL_CPU
+ 	imply OF_UPSTREAM
+ 
+ endif
+diff --git a/arch/riscv/cpu/k3/Makefile b/arch/riscv/cpu/k3/Makefile
+index fba4e4b0a3f..6afe6caac69 100644
+--- a/arch/riscv/cpu/k3/Makefile
++++ b/arch/riscv/cpu/k3/Makefile
+@@ -3,3 +3,4 @@
+ # Copyright (C) 2026 Yixun Lan <dlan@kernel.org>
+ 
+ obj-y += dram.o
++obj-$(CONFIG_XPL_BUILD) += spl.o
+diff --git a/arch/riscv/cpu/k3/spl.c b/arch/riscv/cpu/k3/spl.c
+new file mode 100644
+index 00000000000..e8ee32e37fd
+--- /dev/null
++++ b/arch/riscv/cpu/k3/spl.c
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
++ */
++
++#include <asm/arch/csr.h>
++#include <asm/arch/spl.h>
++#include <asm/csr.h>
++#include <asm/global_data.h>
++#include <dm.h>
++#include <ram.h>
++
++#define K3_DRAM_UPPER_LIMIT_ADDR	0x1100000000ULL
++
++DECLARE_GLOBAL_DATA_PTR;
++
++static void setup_dram_pma(void)
++{
++	csr_write(CSR_X100_PMAADDR8, K3_DRAM_UPPER_LIMIT_ADDR >> 2);
++	asm volatile("sfence.vma zero, zero" ::: "memory");
++}
++
++int spl_dram_init(void)
++{
++	struct ram_info info;
++	struct udevice *dev;
++	int ret;
++
++	ret = uclass_get_device(UCLASS_RAM, 0, &dev);
++	if (ret) {
++		printf("DRAM init failed: %d\n", ret);
++		return ret;
++	}
++
++	setup_dram_pma();
++
++	ret = ram_get_info(dev, &info);
++	if (ret)
++		return ret;
++
++	gd->ram_base = info.base;
++	gd->ram_size = info.size;
++
++	return 0;
++}
++
++void harts_early_init(void)
++{
++	csr_set(CSR_X100_CACHE_CTL, CSR_X100_CACHE_CTL_ICACHE_EN |
++				    CSR_X100_CACHE_CTL_DCACHE_EN);
++	csr_set(CSR_X100_SNOOP_CTL, CSR_X100_SNOOP_CTL_EN);
++}
+diff --git a/arch/riscv/include/asm/arch-k3/csr.h b/arch/riscv/include/asm/arch-k3/csr.h
+new file mode 100644
+index 00000000000..a6c3e6af9f5
+--- /dev/null
++++ b/arch/riscv/include/asm/arch-k3/csr.h
+@@ -0,0 +1,20 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
++ */
++
++#ifndef _ASM_ARCH_K3_CSR_H_
++#define _ASM_ARCH_K3_CSR_H_
++
++#include <linux/bitops.h>
++
++#define CSR_X100_CACHE_CTL		0x7c0
++#define  CSR_X100_CACHE_CTL_ICACHE_EN	BIT(1)
++#define  CSR_X100_CACHE_CTL_DCACHE_EN	BIT(0)
++
++#define CSR_X100_SNOOP_CTL		0x7f0
++#define  CSR_X100_SNOOP_CTL_EN		BIT(0)
++
++#define CSR_X100_PMAADDR8		0x7e8
++
++#endif /* _ASM_ARCH_K3_CSR_H_ */
+diff --git a/arch/riscv/include/asm/arch-k3/spl.h b/arch/riscv/include/asm/arch-k3/spl.h
+new file mode 100644
+index 00000000000..7dda93cfda8
+--- /dev/null
++++ b/arch/riscv/include/asm/arch-k3/spl.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
++ */
++
++#ifndef _ASM_ARCH_K3_SPL_H_
++#define _ASM_ARCH_K3_SPL_H_
++
++int spl_dram_init(void);
++
++#endif /* _ASM_ARCH_K3_SPL_H_ */
+diff --git a/board/spacemit/k3/Makefile b/board/spacemit/k3/Makefile
+new file mode 100644
+index 00000000000..67f30a40e6c
+--- /dev/null
++++ b/board/spacemit/k3/Makefile
+@@ -0,0 +1,5 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++#
++# Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
++
++obj-$(CONFIG_SPL_BUILD) += spl.o
+diff --git a/board/spacemit/k3/spl.c b/board/spacemit/k3/spl.c
+new file mode 100644
+index 00000000000..390ec9e73d7
+--- /dev/null
++++ b/board/spacemit/k3/spl.c
+@@ -0,0 +1,97 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Copyright (C) 2026 Junhui Liu <junhui.liu@pigmoral.tech>
++ */
++
++#include <asm/arch/spl.h>
++#include <asm/global_data.h>
++#include <display_options.h>
++#include <dm/device.h>
++#include <dm/uclass.h>
++#include <errno.h>
++#include <linux/string.h>
++#include <soc/spacemit/k3-ddr.h>
++#include <spl.h>
++#include <tlv_eeprom.h>
++
++#define K3_TLV_CODE_DDR_PART_NUMBER	0x45
++
++DECLARE_GLOBAL_DATA_PTR;
++
++static int read_ddr_part_number(char *part, size_t part_size)
++{
++	struct tlvinfo_header *header;
++	u8 contents[TLV_INFO_MAX_LEN];
++	struct tlvinfo_tlv *entry;
++	u8 *end;
++	int ret;
++
++	ret = read_tlvinfo_tlv_eeprom(contents, &header, &entry, 0);
++	if (ret)
++		return ret;
++
++	end = (u8 *)(header + 1) + be16_to_cpu(header->totallen);
++
++	while ((u8 *)entry + sizeof(*entry) <= end) {
++		if ((u8 *)entry + sizeof(*entry) + entry->length > end)
++			return -EINVAL;
++
++		if (entry->type == TLV_CODE_CRC_32)
++			break;
++
++		if (entry->type == K3_TLV_CODE_DDR_PART_NUMBER) {
++			if (!entry->length || entry->length >= part_size)
++				return -EINVAL;
++
++			memcpy(part, entry->value, entry->length);
++			part[entry->length] = '\0';
++
++			return 0;
++		}
++
++		entry = (void *)(entry->value + entry->length);
++	}
++
++	return -ENOENT;
++}
++
++static int setup_ddr_plat(void)
++{
++	struct k3_ddr_plat *plat;
++	struct udevice *dev;
++
++	dev = uclass_try_first_device(UCLASS_RAM);
++	if (!dev)
++		return -ENODEV;
++
++	if (!device_is_compatible(dev, "spacemit,k3-ddrc"))
++		return -ENODEV;
++
++	plat = dev_get_plat(dev);
++
++	return read_ddr_part_number(plat->part_number, sizeof(plat->part_number));
++}
++
++int spl_board_init_f(void)
++{
++	int ret;
++
++	ret = setup_ddr_plat();
++	if (ret) {
++		printf("DDR identification failed: %d\n", ret);
++		return ret;
++	}
++
++	puts("DRAM:  ");
++	ret = spl_dram_init();
++	if (ret)
++		return ret;
++	print_size(gd->ram_size, "\n");
++
++	return 0;
++}
++
++u32 spl_boot_device(void)
++{
++	return BOOT_DEVICE_NONE;
++}
+diff --git a/include/configs/spacemit-k3.h b/include/configs/spacemit-k3.h
+index 39d10059926..ae481a0c7ba 100644
+--- a/include/configs/spacemit-k3.h
++++ b/include/configs/spacemit-k3.h
+@@ -14,6 +14,9 @@
+ 
+ #define CFG_SYS_NS16550_IER	0x40
+ 
++#define RISCV_MMODE_TIMERBASE	0xf1810000
++#define RISCV_MMODE_TIMEROFF	0xbff8
++#define RISCV_MMODE_TIMER_FREQ	24000000
+ #define RISCV_SMODE_TIMER_FREQ	24000000
+ 
+ #endif /* __SPACEMIT_K3_H */
 
- arch/riscv/cpu/k3/Kconfig                      |    6 +-
- arch/riscv/cpu/k3/Makefile                     |    1 +
- arch/riscv/cpu/k3/spl.c                        |   52 +
- arch/riscv/dts/spacemit-k3-binman.dtsi         |   24 +
- arch/riscv/dts/spacemit-k3-u-boot.dtsi         |   66 +
- arch/riscv/include/asm/arch-k3/csr.h           |   20 +
- arch/riscv/include/asm/arch-k3/spl.h           |   11 +
- board/spacemit/k3/Makefile                     |    5 +
- board/spacemit/k3/spl.c                        |   97 ++
- configs/spacemit_k3_defconfig                  |   25 +-
- doc/board/spacemit/spacemit-pico-itx.rst       |   12 +-
- drivers/ram/Kconfig                            |    1 +
- drivers/ram/Makefile                           |    1 +
- drivers/ram/spacemit/Kconfig                   |    6 +
- drivers/ram/spacemit/Makefile                  |    3 +
- drivers/ram/spacemit/k3/Makefile               |    9 +
- drivers/ram/spacemit/k3/k3_ddr.c               |  125 ++
- drivers/ram/spacemit/k3/k3_ddr.h               |  169 +++
- drivers/ram/spacemit/k3/k3_ddr_ctrl.c          |   73 ++
- drivers/ram/spacemit/k3/k3_ddr_lpddr5.c        |  538 ++++++++
- drivers/ram/spacemit/k3/k3_ddr_lpddr5_tables.c | 1668 ++++++++++++++++++++++++
- drivers/ram/spacemit/k3/k3_ddr_phy.c           |  149 +++
- drivers/ram/spacemit/k3/k3_ddr_profile.c       |   57 +
- include/configs/spacemit-k3.h                  |    3 +
- include/soc/spacemit/k3-ddr.h                  |   13 +
- 25 files changed, 3128 insertions(+), 6 deletions(-)
----
-base-commit: d1caced3a435607435cb7969e34499051a4ac1e6
-change-id: 20261104-k3-ddr-85685cac0f02
-prerequisite-patch-id: 1061b02f0509e338963de61819acd8ee6476ae78
-
-Best regards,
---  
-Junhui Liu <junhui.liu@pigmoral.tech>
+-- 
+2.56.1
 
