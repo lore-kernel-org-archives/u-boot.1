@@ -1,113 +1,115 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF04F606A330
-	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 09:57:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C83C606A337
+	for <u-boot@archiver.kernel.org>; Thu,  3 Dec 2026 09:57:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lyJe+kzE;
-	dkim=pass (2048-bit key, unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=kOO4kZYU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XLknFsPP;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=dMme1em3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 90DD8616FC;
-	Thu,  3 Dec 2026 09:57:20 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rIHj9xZinx86; Thu,  3 Dec 2026 09:57:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 04363616E1
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796291839;
-	b=hN6Q69VbOKJZZmrhPIzjeh3cCNVACv3JatUGMSM+gQWPz2SjlU95k5ibuVYfCBpW6qoS
-	 kaZFdUp3Wq7LQmBFN1FlZcdKnaqxF9BU3A5JDe3+Qym6iDVwKyd2DqpsgfARNBGLdmxZU
-	 BnBBkoj14++Gg5UCg/pqVGupPhnQy3mnOqt77ZWw3X7LcOwvyev/V1RaNQGC1mK6zi7N9
-	 YdZ8FmoZcWgz7RFolHwKIJaQmh5OLATIuV+8xRxn4t5GEdFkHaYyBHHAJMNYASBsIi+WC
-	 GFPjkZvMUS04UXMB6CFDOyrDcCOBomlphD02f5pbP0/Qk8U9YQRdNbjvQ75Ya+0xBfg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796291839;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=im7c8bZ4vQOtDH15VvqM+roIldLd6L9kG1eJkMyefj8=;
-	b=O7Chwx2Tl+yQySCMKoKt+BpNozu7px9KTfymb/P1yrV6lDPU3M1ARXxS2SW+b/oZAKEz
-	 Tl+iNioaGgC1PUArXXibOf4TIhCGAFk5x4hWpRHGoiGyzelbUwgX4IQZzvcfinKcBOLaU
-	 OOHQtJnwL/7iJs9PKatYzEbtifgsvIF8vP/JQ5uQriBuBqdn4tGXlvvlXxoIJOS8uREVL
-	 bQBHgTUv8B0uec+w2l8oMJCsYR1PWEvBIoj/EbWrnXcoK0fv4CtDjQrAsnCzvjkgaCqtK
-	 hVKTO7K2jyP00SIliFj5HWvpaA9nnhYGgTRGmlIzVU8kK+AtcaK+1Gd/p9b6YeZ9XLg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796291839;
-	bh=im7c8bZ4vQOtDH15VvqM+roIldLd6L9kG1eJkMyefj8=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=lyJe+kzEf0KrSr+wyaPxGyH2XUQ+dVJtdpWNAgjXYHvA95VsPckt3L/ljFmOYZKCB
-	 prF0GfNvSA5x3xuF/CNfPO4DycBk7GgOq4nt+1n1xHiuTBAWl1E3yMkaJP/sG45kny
-	 VOen0Xotz7QJWtDmFAAxFYMuQBgQeNcQbAmI5iwXOeTvERnz/qAcMggpdhC16HkyRW
-	 khT5JW9/91zj1Hh+Qt6qSQvlciErvM0B9ose8vuUzAyrj9VxqUPSW897a1XEo7dPtL
-	 VbnEWwWx4UlXPQ0cYYNn//F6+T0fNxUJDYQP3AxfPyolFCC4WCYdyhi/ySUtzN8IDP
-	 Hp5MQ+YjFBARw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 04363616E1;
-	Thu,  3 Dec 2026 09:57:19 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id EDDC82FF
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:16 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id D3B2085EBE
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4515E86342;
+	Thu,  3 Dec 2026 09:57:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id I9Hm78cx4tAr for <u-boot@lists.u-boot-project.org>;
- Thu,  3 Dec 2026 09:57:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7EEC185EB4
+ id 7_Ld_AzAjDIX; Thu,  3 Dec 2026 09:57:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 71C8485E96
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796291841;
+	b=KjaHL3xJN9v96ZD42cakxymrtcnDurK7EAz/wCrWj4IMI/jjNYvfgBYeS/kG9HBSzXOG
+	 MPeFUcjrTgoe0oH8YNpmdSS61DNta6JntFmo6diZ9J1CWJ1uyP5g57Bis2il2EJ8NVVWM
+	 O+l9Zf64zyVUBihK89dkN6j407kkg9RFbmmlFDsfJEBxA2RX6ScqGZv+Ht8O2jmeqP6KX
+	 vTwGnAuJ0ob8nHCt+5gpuGlRcU0e3xWB+DY8XwnbI4WOy9sY8ISp6tAv5u4ceWW4G9G1n
+	 c4bSrO/9mF1dPFDq/+C2tGjfVbJruBf3BFVVqc0V2N9mrnU3JuLElt9Og9FtJdKvWHg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796291841;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=QDlUVxDAKdsuhOKyW1GRDpSPyrsevxqSBXNnsiNbuwk=;
+	b=sbhnP2jVp9A7IHv1f+ntOM8haXqO9ksVIRb9TuOzUJ2DHUn1Pm4I5ov0fFARFYx1wqK4
+	 WjKUL/UXan2YeUuYzTfGbStLfopEVXptvYVCdYZEWS9telO4b7YrdxiNrLfXwwNLoXF3N
+	 SUSzMjaNqopC+3qIJLW/GIc/3o/35/xx4GTDyAi0skJENaF647wtXLeLbVp5rP/lKByu6
+	 nLgtdOxyxlfvco/M+MqbjGU3d+Blv9pZBE0I9KMVODYpHgQKVILdaRZZrU/KrbeKRJsJJ
+	 fGfL6A10oDAsGHXDIEtwI7bSxvagOTi61ttvqJWNHu2ZbRnd/m7Pk4QB6O7M2HgP11w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=0leil.net;
+	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=dMme1em3;
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1796291841;
+	bh=QDlUVxDAKdsuhOKyW1GRDpSPyrsevxqSBXNnsiNbuwk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=XLknFsPP5qtSfNaF5olfQpUn/qQSjZaIdSTjMgffN9t0vMPNKcJ04n392tOtEkUME
+	 0ftXvekjRSwIsErdE1BI8JTNCqIAtAFqrpR5dKrqFfhNVrTYManV727ssQif+yI8io
+	 jDVDnLtEG1aM9e7YYZsntUa0fgFlGHvWHlKL93yVHSnqYrFMzIFnEOl0t1xKUyaBcF
+	 enDOHonirAflUfUFnpnDFTYnqavq86/1PTXYpKWWfPZXdafXwFsZugQ9AtSHGxECXi
+	 LyN2llpOT8DjjSb/xq5vmkNaEqq46BxmxH6+Gz1Nh2q2WfP3EBbxBo366qacooz5zo
+	 ahFlfjTvHK+Kw==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 71C8485E96;
+	Thu,  3 Dec 2026 09:57:21 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4558D3DB
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:19 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2B52085EBE
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:19 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id IPyW4DxCtWS0 for <u-boot@lists.u-boot-project.org>;
+ Thu,  3 Dec 2026 09:57:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 54F9185EB4
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=84.16.66.170
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=84.16.66.170;
  helo=smtp-42aa.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256
- header.s=20231125 header.b=kOO4kZYU
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
+ header.a=rsa-sha256 header.s=20231125 header.b=dMme1em3
 Received: from smtp-42aa.mail.infomaniak.ch (smtp-42aa.mail.infomaniak.ch
  [84.16.66.170])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7EEC185EB4
- for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:13 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 54F9185EB4
+ for <u-boot@lists.u-boot-project.org>; Thu,  3 Dec 2026 09:57:17 +0000 (UTC)
 Received: from smtp-4-0000.mail.infomaniak.ch (smtp-4-0000.mail.infomaniak.ch
  [10.7.10.107])
- by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jg95f334qzfm3;
- Thu,  3 Dec 2026 10:57:10 +0100 (CET)
+ by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jg95m1C5rzhcb;
+ Thu,  3 Dec 2026 10:57:16 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796291830;
- bh=im7c8bZ4vQOtDH15VvqM+roIldLd6L9kG1eJkMyefj8=;
- h=From:Subject:Date:To:Cc:From;
- b=kOO4kZYU2rCqpzJ8e8HoxKyDTdLBMqmYPyGYardSwIdy0VV/XE5lCqXR3zD9/gM4r
- aaRrJLWvS7b5HG0zHmy1XskenZ0n+Lk8jj0qKmObREjWsUOeKA1D3RFc1m8ph28Sqr
- 88PFEjjYuc3WMwZigkQezrrEWrir3WAMT9oraJzcqqu+iqmQDjr8VeoUbt/BVaNGE1
- JxqGCzGZscd4+YMAlhjj80LznX/DVT9oGWQsQOhJfxMuIH0VDifPxHvWweztv16sgw
- ZgO4uh+V0T2Sz3zPpVhbntPbyz1QTAxSGpX7+SJhBomaR27nMnQFBNtcfsvEIR90BR
- ksBLsGrLcHO3w==
+ s=20231125; t=1796291835;
+ bh=QDlUVxDAKdsuhOKyW1GRDpSPyrsevxqSBXNnsiNbuwk=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+ b=dMme1em30zW54gqVWyYcPsuSg6FfO7g9LjtK8Se4bVvp9JhCYKrq2yc+cZ/Q23qJk
+ ojeBRE0JLGkUAEO2cSmbZSd8mIgWQ1vpKgBhWLF6V84gCmb3Sr2MrkIeInWsJCT7UR
+ 9VwW/xDkOM4bGJzpxGg9DBtbRCyiw/ryxv6VxMYNxXkm+k12l+rJdmnSpp80h/03GB
+ lnsUDxCuYKiNWIyhVLXFUPAKiXxDucR60stXsiwVPAoA1tGdeKfV9KINQP41mEszGZ
+ ur7cdKFn7WORkGsuCBYEwoJAD5iX31csxf7Pgi+LaCdjAjaEMndqIgAGgh6oJ1XrYz
+ fgayFSjYkZUTg==
 Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jg95b1fM6zTMq; Thu,  3 Dec 2026 10:57:07 +0100 (CET)
+ id 4jg95k4Zw8zVMm; Thu,  3 Dec 2026 10:57:14 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Subject: [PATCH 0/4] fix build on engine-less OpenSSL versions/configurations
-Date: Thu, 03 Dec 2026 10:56:48 +0100
-Message-Id: <20261203-openssl-no-engine-v1-0-bf7928ad90ac@cherry.de>
+Date: Thu, 03 Dec 2026 10:56:52 +0100
+Subject: [PATCH 4/4] binman: test: mkimage without engine support must fail
+ when requested to use one
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXMQQrCMBAF0KuEv+6AibVqrlJcpOlYR2RSMipC6
- d2lunybt8C4ChuiW1D5LSZFEZ1vHPIt6cQkI6JD2IXO+9BSmVnNHqSFWCdRpnBK+zyM6XzsDmg
- c5spX+fzO/vK3vYY75+cWYV2/4ZZIgHUAAAA=
-X-Change-ID: 20261124-openssl-no-engine-28a3cbda9765
+Message-Id: <20261203-openssl-no-engine-v1-4-bf7928ad90ac@cherry.de>
+References: <20261203-openssl-no-engine-v1-0-bf7928ad90ac@cherry.de>
+In-Reply-To: <20261203-openssl-no-engine-v1-0-bf7928ad90ac@cherry.de>
 To: Philippe Reynes <philippe.reynes@softathome.com>, 
  u-boot@lists.u-boot-project.org
 Cc: Eddie Kovsky <ekovsky@redhat.com>, 
@@ -132,435 +134,80 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-23.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This fixes build issues on OpenSSL 4.x and later, and on some OpenSSL
-3.x-based distros that did some tricks to "disable" engine support
-(Fedora 41 to 44). It disables engine support wherever unsupported, and
-fails hard if a user requests an engine through mkimage when it's built
-without support for it.
+From: Quentin Schulz <quentin.schulz@cherry.de>
 
-This has been reported in multiple places already and patches have been
-offered[1][2][3]. I was not happy with them, so here's my stab at it.
-
-OpenEmbedded carries[4] a patch from our mailing list. With more and
-more distros switching to OpenSSL 4.x, I'm expecting we'll get more
-people to complain about this in the near future. Note that this doesn't
-add support for OpenSSL providers as that's orthogonal to fixing build
-issues. OpenSSL provider support will be added later on.
-
-If your distro supports building against OpenSSL with engine support,
-this series should not change anything. If it does, please report ASAP.
-
-I particularly dislike my (ab)use of the binman test suite to validate
-mkimage works as expected, regardless of engine support. I've taken this
-shortcut because we already have a proper signing infrastructure in the
-binman test suite and I wouldn't know where to start for handling this
-in the mkimage test suite instead. If anyone has a better idea, please
-tell :)
-
-I didn't test on FreeBSD as I've booted it for the first time in a VM
-today but buildman fails at finding a toolchain for building sandbox and
-I have no clue how to fix that. Tom, maybe you can help here?
-
-I didn't test with OPENSSL_NO_DEPRECATED_3_0 set.
-
-The changes made to lib/rsa/rsa-sign.c actually are only reachable in a
-few scenario:
-- fit_image_add_verification_data or fit_config_add_verification_data is
-  called,
-  - only called with mkimage -f / -F with signature nodes in the fit, or
-  - with mkimage -fauto -g, or
-  - with mkimage -fauto-conf -g -o <algo>,
-  When the requested algo is RSA.
-- crypto_algos->add_verify_data() is called,
-  - only called with mkimage -f/-F -K, or
-  - with fdt_add_pubkey -a <algo>, or
-  - with fdt_add_pubkey without a -a argument,
-  When the requested algo is RSA.
-
-A manual search was done to identify which tests exercise these paths.
-I found:
-- All tests in test/py/tests/test_vboot.py (we could remove the ecdsa
-  ones as it doesn't exercise anything in lib/rsa),
-- test_fit_kernel_load, test_fit_kernel_fdt_load,
-  test_fit_kernel_fdt_ramdisk_load, test_fit_loadables_load,
-  test_fit_compressed_images_load, test_fit_no_kernel_load from
-  test/py/tests/test_fit.py,
-- All tests in test/py/tests/test_fit_auto_signed.py,
-- All tests in test/py/tests/test_fit_verity_sign.py,
-- The following binman tests: testFitSignEncryptEngine,
-  testFitSignKeydir, testFitSignKeyNotFound,
-  testFitSignMultipleKeyPaths, testFitSignNoSignatureNodes,
-  testFitSignSimple, testKeyNameHintIsPathSimpleFit,
-  testKeyNameHintIsPathSplPubkeyDtb, testPreLoadEncryptedFit,
-  testSignExactFIT, testSignMissingMkimage, testSignNonFit,
-  testSignSimple, testSimpleFitEncryptedData,
-  testSimpleFitEncryptedDataKeydir,
-  testSimpleFitEncryptedDataMissingKey, testSplPubkeyDtb.
-- For engine tests, the following binman tests: testFitSignEngineSimple,
-  testFitSignPKCS11Object, testFitSignPKCS11Simple must work on OpenSSL
-  versions where engines are supported. Otherwise, they must be skipped
-  and the newly added testFitSignEngineNotSupp must pass.
-Having had bad experiences in the past with running various U-Boot test
-suites on Fedora, I decided to limit the tests to those to avoid having
-to debug too much the test suite itself.
-
-Results (see below for the test setup and instructions):
-- No engine test passes on Debian Buster. Not a regression.
-- No PKCS11 engine test pass on Debian Forky. No PKCS11 engine available
-  anymore, libengine-pkcs11-openssl is now actually only a provider. Not
-  a regression.
-- testFitSignEngineSimple fails/segfaults on Debian Bullseye. Not a
-  regression.
-- testFitSignPKCS11Object and testFitSignPKCS11Simple fail on Alpine,
-  very likely due to a misconfiguration of pkcs11/p11/openssl as simple
-  openssl commands fail. Not a regression.
-- OpenSSL 1.x with engine is essentially tested with Debian Bullseye,
-- OpenSSL 3.x without engine is essentially tested with Fedora 44
-  without openssl-devel-engine package,
-- OpenSSL 4.x (no engine support) is essentially tested with Ubuntu
-  26.10 and Fedora 45,
-- LibreSSL (OpenSSL 1.x "compatible" API, without engine support) is
-  essentially tested with OpenSUSE Leap 16.1 with
-  libressl/libressl-devel packages installed,
-- All other setups essentially validate OpenSSL 3.x with engine support,
-
-Here come the setup and test instructions.
-
-You must apply the following diff to avoid running all Python tests in
-test/py/tests/:
- diff --git a/test/py/test.py b/test/py/test.py
- index 7c477903d6b3..cc60874cf7f1 100755
- --- a/test/py/test.py
- +++ b/test/py/test.py
- @@ -14,7 +14,7 @@ import pytest
-  
-  if __name__ == '__main__':
-      # argv; py.test test_directory_name user-supplied-arguments
- -    args = [os.path.dirname(__file__) + '/tests']
- +    args = []
-      args.extend(sys.argv)
-  
-      # Use short format by default
-
-Container setup for Debian Buster, Bullseye, Bookworm, Trixie, Forky and
-Ubuntu 22.04, 24.04, 26.04 and 26.10:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer <debian|ubuntu>:<version>
- # For Debian Buster and Bullseye:
-podman exec -it --user root -l \
-	sed -i 's#http://deb\.debian\.org#http://archive.debian.org#' \
-	/etc/apt/sources.list
- # For Debian Buster: remove package versions for setuptools, filelock,
- # pytest, coverage, importlib_resource, jsonschema, yamllint in all
- # requirements.txt
- # For Debian Bullseye and Ubuntu 22.04: remove package version for
- # filelock from all requirements.txt
-podman exec -it --user root -l sh -c ' \
-	export DEBIAN_FRONTEND=noninteractive; \
-	apt-get update && apt-get install -y \
-		build-essential \
-		make \
-		python3-pip \
-		python3-virtualenv \
-		python3-venv \
-		bison \
-		flex \
-		diffutils \
-		swig \
-		python3-dev \
-		perl \
-		libssl-dev \
-		softhsm2 \
-		python3-coverage \
-		libengine-pkcs11-openssl \
-		python3-setuptools \
-		python3-pyelftools \
-		gnutls-dev \
-		efitools \
-		device-tree-compiler \
-		cryptsetup-bin'
- # For all Debian, and Ubuntu 22.04, 24.04 and 26.04
-export ENGINE=1
- # For Ubuntu 26.10
-export ENGINE=0
-
-Container setup for ArchLinux:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer archlinux:latest
-podman exec -it --user root -l sh -c 'pacman -Syu \
-	       gcc \
-	       make \
-	       python-pip \
-	       python-virtualenv \
-	       bison \
-	       flex \
-	       diffutils \
-	       swig \
-	       perl \
-	       softhsm \
-	       python-coverage \
-	       libp11 \
-	       python-setuptools \
-	       python-pyelftools \
-	       gnutls \
-	       efitools \
-	       dtc \
-	       cryptsetup \
-	       openssl \
-	       bash'
-export ENGINE=0
-
-Container setup for Fedora 44 (without engine support) and 45:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer fedora:<version>
-podman exec -it --user root --latest dnf install -y \
-	       gcc \
-	       make \
-	       python3-pip \
-	       python3-virtualenv \
-	       bison \
-	       flex \
-	       cmp \
-	       swig \
-	       python3-devel \
-	       gnutls-devel \
-	       perl \
-	       openssl \
-	       softhsm2-util \
-	       python3-coverage \
-	       openssl-devel \
-	       pkcs11-tool \
-	       openssl-pkcs11 \
-	       efitools \
-	       dtc \
-	       veritysetup
-export ENGINE=0
-
-Container setup for Fedora 44 (with engine support):
- # YOU MUST START WITH A FRESH CONTAINER, DO NOT REUSE THE ONE ABOVE
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer fedora:44
-podman exec -it --user root --latest dnf install -y \
-	       gcc \
-	       make \
-	       python3-pip \
-	       python3-virtualenv \
-	       bison \
-	       flex \
-	       cmp \
-	       swig \
-	       python3-devel \
-	       gnutls-devel \
-	       perl \
-	       openssl \
-	       softhsm2-util \
-	       python3-coverage \
-	       openssl-devel \
-	       pkcs11-tool \
-	       openssl-pkcs11 \
-	       efitools \
-	       dtc \
-	       veritysetup\
-	       openssl-devel-engine
-export ENGINE=1
-
-Container setup for OpenSUSE Leap 16.1:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer opensuse/leap:16.1
-podman exec -it --user root --latest zypper install \
-	       gcc \
-	       make \
-	       python3-pip \
-	       python3-virtualenv \
-	       bison \
-	       flex \
-	       swig \
-	       python3-devel \
-	       gnutls-devel \
-	       perl \
-	       openssl \
-	       python3-coverage \
-	       openssl-devel \
-	       openssl-pkcs11 \
-	       efitools \
-	       dtc \
-	       veritysetup \
-	       diffutils \
-	       find \
-	       softhsm \
-	       openssl-engine-libp11
-export ENGINE=1
-
-Container setup for OpenSUSE Leap 16.1 with LibreSSL:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer opensuse/leap:16.1
-podman exec -it --user root --latest zypper install \
-	       gcc \
-	       make \
-	       python3-pip \
-	       python3-virtualenv \
-	       bison \
-	       flex \
-	       swig \
-	       python3-devel \
-	       gnutls-devel \
-	       perl \
-	       python3-coverage \
-	       libressl-devel \
-	       libressl \
-	       efitools \
-	       dtc \
-	       veritysetup \
-	       diffutils \
-	       find \
-	       softhsm
-podman exec -it --user root --latest sed -i 's/^countryName_min.*//' /etc/libressl/openssl.cnf
-podman exec -it --user root --latest sed -i 's/^countryName_max.*//' /etc/libressl/openssl.cnf
-podman exec -it --user root --latest sed -i 's/^commonName_max.*//' /etc/libressl/openssl.cnf
-podman exec -it --user root --latest sed -i 's/^emailAddress_max.*//' /etc/libressl/openssl.cnf
-podman exec -it --user root --latest sed -i 's/^countryName.*/countryName = US/' /etc/libressl/openssl.cnf
-podman exec -it --user root --latest sed -i 's/^\[ req_distinguished_name/prompt = no\n\[ req_distinguished_name/' /etc/libressl/openssl.cnf
-export ENGINE=0
-
-Container setup for Alpine 3.24.4:
-podman run -it --rm --security-opt label=disable --userns=keep-id \
-	-w $PWD -v $PWD:$PWD:O --pull=newer alpine:3.24.4
-podman exec -it --user root -l sh -c 'apk add \
-	       bash \
-	       bc \
-	       bison \
-	       dtc \
-	       flex \
-	       gawk \
-	       gnutls-dev \
-	       linux-headers \
-	       ncurses-dev \
-	       openssl-dev \
-	       perl \
-	       py3-elftools \
-	       py3-setuptools \
-	       python3-dev \
-	       swig \
-	       util-linux-dev \
-	       openssl \
-	       alpine-sdk \
-	       efitools \
-	       cryptsetup \
-	       softhsm \
-	       libp11'
-export ENGINE=1
-
-Test script:
-podman exec --env ENGINE="$ENGINE" -it -l bash -c '\
-	export OPENSSL_ENABLE_SHA1_SIGNATURES="1"; \
-	cat /etc/os-release; \
-	set -eux; \
-	! command -v mkimage; \
-	! command -v fdt_add_pubkey; \
-	openssl version; \
-	python3 -m venv /tmp/venv; \
-	. /tmp/venv/bin/activate; \
-	pip install \
-		-r test/py/requirements.txt \
-		-r tools/binman/requirements.txt \
-		-r tools/buildman/requirements.txt \
-		-r tools/u_boot_pylib/requirements.txt \
-		-r scripts/dtc/pylibfdt/requirements.txt; \
-	pip install pytest-error-for-skips; \
-	export UBOOT_TRAVIS_BUILD_DIR=/tmp/tools-only; \
-	export PYTHONPATH="${UBOOT_TRAVIS_BUILD_DIR}/scripts/dtc/pylibfdt"; \
-	export PATH="${UBOOT_TRAVIS_BUILD_DIR}/scripts/dtc:${PATH}"; \
-	./tools/buildman/buildman -T0 -o ${UBOOT_TRAVIS_BUILD_DIR} -w -W --board tools-only; \
-	export TOOLPATH="--toolpath ${UBOOT_TRAVIS_BUILD_DIR}/tools --toolpath /opt/coreboot"; \
-	./test/py/test.py --bd sandbox --build --error-for-skips \
-		test/py/tests/test_vboot.py \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_kernel_load \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_kernel_fdt_load \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_kernel_fdt_ramdisk_load \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_loadables_load \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_compressed_images_load \
-		test/py/tests/test_fit.py::TestFitImage::test_fit_no_kernel_load \
-		test/py/tests/test_fit_auto_signed.py \
-		test/py/tests/test_fit_verity_sign.py; \
-	for test in \
-		testFitSignEncryptEngine \
-		testFitSignKeydir \
-		testFitSignKeyNotFound \
-		testFitSignMultipleKeyPaths \
-		testFitSignNoSignatureNodes \
-		testFitSignSimple \
-		testKeyNameHintIsPathSimpleFit \
-		testKeyNameHintIsPathSplPubkeyDtb \
-		testPreLoadEncryptedFit \
-		testSignExactFIT \
-		testSignMissingMkimage \
-		testSignNonFit \
-		testSignSimple \
-		testSimpleFitEncryptedData \
-		testSimpleFitEncryptedDataKeydir \
-		testSimpleFitEncryptedDataMissingKey \
-		testSplPubkeyDtb; \
-	do \
-		./tools/binman/binman ${TOOLPATH} -v 2 test $test; \
-	done; \
-	echo "Checking testFitSignEngineNotSupp" \;
-	OUTPUT=$(./tools/binman/binman ${TOOLPATH} -v 2 test testFitSignEngineNotSupp); \
-	echo "$OUTPUT"; \
-	if [ "$ENGINE" = "0" ]; then \
-		if echo "$OUTPUT" | grep -q -E "^SKIP: "; then \
-			false; \
-		fi; \
-	fi; \
-	for test in \
-		testFitSignEngineSimple \
-		testFitSignPKCS11Object \
-		testFitSignPKCS11Simple; \
-	do \
-		echo "Checking $test" \;
-		OUTPUT=$(./tools/binman/binman ${TOOLPATH} -v 2 test $test); \
-		echo "$OUTPUT"; \
-		if [ "$ENGINE" = "1" ]; then \
-			if echo "$OUTPUT" | grep -q -E "^SKIP: "; then \
-				false; \
-			fi; \
-		fi; \
-	done; \
-	echo "SUCCESS!!!!!"; \
-	'
-
-[1] https://lore.kernel.org/u-boot/20261029201348.730274-1-ekovsky@redhat.com/
-[2] https://lore.kernel.org/u-boot/20260615160718.94366-1-heinrich.schuchardt@canonical.com/
-[3] https://lore.kernel.org/u-boot/20261110-rsa-no-engine-v1-1-8dfdd9e5dd7f@gmail.com/
-[4] https://git.openembedded.org/openembedded-core/tree/meta/recipes-bsp/u-boot/files/0001-Add-support-for-OpenSSL-Provider-API.patch
+Add a test to make sure mkimage -N engine will fail whenever mkimage is
+built without OpenSSL engine support as we do not want to be able to
+silently fallback to a local key when an engine is requested.
 
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
-Quentin Schulz (4):
-      lib: aes: remove unneeded OpenSSL engine header file include
-      lib: rsa: drop support for engines when OpenSSL doesn't support them
-      binman: test: only run OpenSSL engine tests when engines are supported
-      binman: test: mkimage without engine support must fail when requested to use one
+ tools/binman/ftest.py | 44 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
 
- lib/aes/aes-encrypt.c                        |  1 -
- lib/rsa/rsa-sign.c                           | 25 +++++++++-
- tools/binman/ftest.py                        | 74 +++++++++++++++++++++++++++-
- tools/binman/test/Makefile                   | 13 +++--
- tools/binman/test/openssl-engine-supported.c | 12 +++++
- 5 files changed, 119 insertions(+), 6 deletions(-)
----
-base-commit: d1caced3a435607435cb7969e34499051a4ac1e6
-base-tree: https://git.u-boot-project.org/u-boot/u-boot.git main
-change-id: 20261124-openssl-no-engine-28a3cbda9765
+diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
+index 73551929bc84..14d44091d97c 100644
+--- a/tools/binman/ftest.py
++++ b/tools/binman/ftest.py
+@@ -8520,6 +8520,50 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         tools.run('fit_check_sign', '-k', some_dtb,
+                   '-f', tools.get_output_filename('fit.fit'))
+ 
++    def testFitSignEngineNotSupp(self):
++        """Test that attempting to sign an image with FIT with an OpenSSL Engine
++        fails when engines aren't supported
++
++        This is one way to exercise mkimage -N engine when mkimage is built
++        without engine support.
++        """
++        if not elf.ELF_TOOLS:
++            self.skipTest('Python elftools not available')
++
++        ossl_engines_path = TestFunctional._elf_testdir
++        try:
++            tools.run(ossl_engines_path + '/openssl-engine-supported')
++        except ValueError:
++            # We are expecting this to fail
++            pass
++        else:
++            self.skipTest('OpenSSL supports engines')
++
++        entry_args = {
++            'of-list': 'test-fdt1',
++            'default-dt': 'test-fdt1',
++            'atf-bl31-path': 'bl31.elf',
++        }
++
++        x509_pubkey = 'fit/dummy-rsa4096.crt'
++        data = tools.read_file(self.TestFile(x509_pubkey))
++        self._MakeInputFile('dev.crt', data)
++
++        test_subdir = os.path.join(self._indir, TEST_FDT_SUBDIR)
++        # Make OpenSSL find our dummy-rsa-engine engine
++        with unittest.mock.patch.dict('os.environ',
++                                      {'OPENSSL_ENGINES': ossl_engines_path}), \
++             self.assertRaises(ValueError,
++                               msg="_DoReadFileDtb didn't raise ValueError") as cm:
++            data = self._DoReadFileDtb(
++                'fit/signature_engine.dts',
++                entry_args=entry_args,
++                extra_indirs=[test_subdir])[0]
++
++        self.assertRegex(str(cm.exception),
++                         r".*rsa-sign compiled without engine support.*",
++                         "_DoReadFileDtb raised an exception with unexpected text")
++
+     def testFitSignEncryptEngine(self):
+         """Test that FIT image binman is requested to sign with engine does not
+            request to encrypt as well"""
 
-Best regards,
---  
-Quentin Schulz <quentin.schulz@cherry.de>
+-- 
+2.56.1
 
