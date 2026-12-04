@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C844D606A322
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 12:08:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D77F0606A322
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 12:14:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NHqaBVF6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z87E7gh3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vIY/a8pi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+HEKRt9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3532A61BBC;
-	Fri,  4 Dec 2026 12:08:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ADF3984D47;
+	Fri,  4 Dec 2026 12:14:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EKfB7Q39qrD8; Fri,  4 Dec 2026 12:08:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4074361B81
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796386098;
-	b=S/ABK0fpIBVVwRy20k07GI8sK9BFYsJ6jYGRkbTWMb5yD60iA6mil2F2gWvphqiSm7l0
-	 Nc2crPiIaByj4jKxp9VIeiNRcyqs0TyQ/bPiK07wBCe3caMgMDceiSYLXucOY26rnejFg
-	 ucTxto3t8gN2nsEybMny2UK2xZQfcLjmdFu+OLjOinLR9KAto5YYKM2v8/71ElmpuY9Ix
-	 8PA50enSD8RYAzU6LDffw8m0bf7s21afZLFRwTbeBnARyp8CDQSjNAJMTuG158ZLscQ0Y
-	 3GV7cDgjaMJBMWdqJeN/7AxAnxuLKYluZtzDPjIBKUFO+MmmYwfj7zm8B+CHdZf50ow==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TfZEm_9stdnh; Fri,  4 Dec 2026 12:14:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A9E8484C98
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796386442;
+	b=hYuf3jIx4bBio5GKCQwyUXwi7h9YyKH7whI/saxcU45RLnncA4TWqQOyBgsEk6yCXrPE
+	 m9i3BApfXDFFIK5j8bO0uT4rJztvh6Kc0hmascI0T7GpVNgqtKWXBvEV9MwbkBPBsrAVe
+	 Y1UePtaOUk4dRQM8HPWgweC7Osgszzt8En1p+cMg+T4/1osnoktLS8BpSifNl6uh5Fp2+
+	 5Odg10NGLdubbP4b5627Qx3VX6n/4OjATw3VOK2v1UPjf8ORGxayZ8RVHjZNq2ysezTEZ
+	 Xs+U0ijxIHppQ/X8AOtax7xZiAdpkEqYqqebuxyIJX8JDbqGMDXYGV4A7pWoBhDwWMQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796386098;
+	c=relaxed/relaxed; t=1796386442;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,79 +31,78 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Content-Type:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=R588OljFVR4e7FGtx6uXRV91us9YPrBZQNl/wH4MVcU=;
-	b=fAH1XNb0vb/tr6zkHvnT7FeDk9PBvIaC88A0GxgCfC+3seX97IUjUnTBmEO6+9GPzzs+
-	 Ue0KSgt4w0rTNIutAM4in/CWECwSUCZsmGGC+daUpEjBCp5UAhSoFpIrDqWYdlRVuyhnT
-	 hyn6FoI1LiwvMNBU3ObqrBuWBRzOPRbpQRFEHnE+XdMuky6G0+sYOMyD6V86ZyScYqv0C
-	 qaJHJdc2cDg27OEnXTIqZUTS5+2SjQQBP/HB7JIJd646gcqvLS/TGuV7F0zYySYMGT+D2
-	 lPVvKWnwzBy5beq2Z2dffQ3aHl9MEOklUjTSkzYC0zMwGqWi+SUdBB2k1Urqw0F1Kgg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=KPbeT+5XOi9OeWyOKvU6WKW9catT6QtFMGCEMFJrTXU=;
+	b=kbwbXisGx9kQgFmPlsmzDEETU4D4I2XUhkqexc74KfTSbkhQNqPZZuvV5eEOfk4Kxj66
+	 /FX4BIKKU5PsDE6clG0ljMlw5YmeLbJ9cw8KgdHOT/HcASwm/N7kuyhcp0v7AXizMUSwG
+	 TODH307zqdDSC9B6ApT7pXy9zwn3eCEZMj4kwY4qRssoxQSDMjMq1biMpxvtUVGE05uB4
+	 qOhBc4e4xVDp4DWxccgcdQU8T6nOwZOb3X55C4f26Uostpv0wB5DA1Nt7I9Fe32T7O69s
+	 sg1Sje1vX3pOZkz7jVW9KD8xz2AvR8pqyPACU/eeMLeVTcu0/B5dPlDYgnGpaViYO+Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z87E7gh3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S+HEKRt9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796386098;
-	bh=R588OljFVR4e7FGtx6uXRV91us9YPrBZQNl/wH4MVcU=;
+	d=lists.u-boot-project.org; s=default; t=1796386442;
+	bh=KPbeT+5XOi9OeWyOKvU6WKW9catT6QtFMGCEMFJrTXU=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=NHqaBVF6gb/QTGmHobcbJYaUgnCoNb2NV8BiVsWu5/d3MGWQg6pprvzI6kDihFvCI
-	 MlnyhRij4vIHHNW2pdVucMgsWXRpY/XChGuXqUfjpAQih28usONgkJ8HpNfV51MaJG
-	 PNwNpCwbnbS2eM7iVTjGONWfiMToyIAsaeatxWuYgRvpgXI/m7mFVSYJtg71V43Lc/
-	 3THdOJDzNp5ckcIgB3k2EuVb7FizIq4xmPGChWQVerIz4KD0AP14mJtFmaYrlF4dhF
-	 WslSQS4wBYCohJulVUdshqJs8jgJhfsS90+hdVfUJcRLHVlPCAVjmqmSvMf5pCKQ0j
-	 08geQpivGfiUA==
+	b=vIY/a8piarQhDCfhBpjQ5iNj4QcrugJ5tKDOKVviqyJiCurKRtA6je8Swztf9g1mD
+	 m73naKdYJhz/+nyFyQ7zW54jf6VWIVWUtJz1/0KtoP+JB+w9/mnefmxtmZrmALO3Bp
+	 0cpjosVqyer/Q4hC72Altz7sqp5HhUHDLeLN2pMNsPxBr6JLpJ+pJR2wd8L9HHWLuv
+	 S9EG9u8ZeLaZVvDi4vZD9+/ciaiQWCUT6zrckDxaWspsqdYQrA75H7cjHFRaGgGL7j
+	 ElXqCDCKP6G5S76TXVDMnz8rmrisevyOiEmJvt6eSKKEAql//A8XzKWh4nYwU+XRmN
+	 /1hh+OC73wglw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4074361B81;
-	Fri,  4 Dec 2026 12:08:18 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id DD089158
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:08:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A9E8484C98;
+	Fri,  4 Dec 2026 12:14:02 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id BAAE5E0
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:14:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CEE5B61B32
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:08:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B84F484CAC
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:14:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7OGrN5ef33vt for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 12:08:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 180E061772
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pNbAbiOrXNRv for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 12:14:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D737984ACD
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org; envelope-from=mkorpershoek@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Z87E7gh3
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=S+HEKRt9
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 180E061772
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:08:15 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D737984ACD
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 12:13:59 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id DFBD140AAB;
- Fri,  4 Dec 2026 12:08:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 397411F000C2;
- Fri,  4 Dec 2026 12:08:14 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id D4F4242AC9;
+ Fri,  4 Dec 2026 12:13:58 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B5F81F0092C;
+ Fri,  4 Dec 2026 12:13:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796386094;
- bh=R588OljFVR4e7FGtx6uXRV91us9YPrBZQNl/wH4MVcU=;
+ s=k20260515; t=1796386438;
+ bh=KPbeT+5XOi9OeWyOKvU6WKW9catT6QtFMGCEMFJrTXU=;
  h=From:To:Cc:Subject:Date;
- b=Z87E7gh3GaL1vl03yvMv/a/hL9wmExF40+MvtWNnIGOt+WDHIpwCdG9swWFRCVa+s
- 3vVjGCV5Hfe+sySfEJNBEu1r/UyD5mgZF5oDThi2vsatOppUcV+pkoE8Tn+E4h2n4H
- jHWzdN2/gAYPygm+oBY9vAheSw3JwOklrf/Z0OzBkuyfgL37mAu6tU1jGX3FRvabTK
- XaH3ibP4OXY9wHkd7F6z3Z2NkZr1lxAIpqKHDUQlnyZklxnVyNxhOBaUP20LiL0iqT
- /hhLYUcOpKdLDv8AGXlABsu9TQ+ocpfzQx6i/dHmyg+bUDrpi3vPsfKQCzSxF+kIwu
- sdEj4qmvCwZow==
+ b=S+HEKRt9iqwC3VnAFw6nGtyu+wV3W73VDcW/6XxXfh/mASxBn1Gh+rWVVa0ahaNaU
+ bP0gTXfUm+SWfLFAsB4uKnU4L9NnKdY19M3YXK0DOMPrjqegsn4rQsF/y54DvOJ8Y0
+ 4h7HW4c9DlLRuyU4Dcbzl7KFbtGXrjnbzQTCGLFLUSUmNe3nBCU1KV7VgM9R9fXJ7Z
+ sJS1gLiLN7iZnPzKe4ON5WnesdDGYZPKc8OUUYMU4Ha/jJWbcjyLI6dFK0egbgC7wU
+ MPfcXSc7jLSMe7WxuGYMhJMNNz0ZgRxr9szHVP8rW2ghMKnghzyVWIeOg6aA/E278l
+ hQzRg2NCj083g==
 From: Mattijs Korpershoek <mkorpershoek@kernel.org>
 To: Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
-Cc: Lukasz Majewski <lukma@nabladev.com>, Arnaud Ferraris
- <arnaud.ferraris@collabora.com>, David Lechner <dlechner@baylibre.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>
-Subject: [GIT PULL] Please pull u-boot-dfu-20261204 into main
-Date: Fri, 04 Dec 2026 13:08:12 +0100
-Message-ID: <xhkdbzeul2qqb.fsf@mkorpers-koolstof.csb>
+Cc: Lukasz Majewski <lukma@nabladev.com>, Igor Opaniuk
+ <igor.opaniuk@oss.qualcomm.com>
+Subject: [GIT PULL] Please pull u-boot-dfu-next-20261204 into next
+Date: Fri, 04 Dec 2026 13:13:55 +0100
+Message-ID: <xhkdbwlpp2qgs.fsf@mkorpers-koolstof.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -126,61 +125,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi Tom,
 
-Please find the following PR for main:
+Please find the following PR for next:
+
+Android:
+* tests: Fix partial disk image creation
+
+Avb:
+* tests: Test the hex persistent value commands
+* tests: Test lock/unlock commands on sandbox
+* tests: Test preloaded partitions verification
+
+Bootstd:
+* Create the bootstd images for a ut test run on its own
 
 Fastboot:
-* spi: Handle spi_flash_probe_bus_cs() errors properly
-* spi: Notify host with FAIL reponse in failure paths
-* spi: Add missing newline to erase error message
+* tests: Test the flashing commands in sandbox
 
-Sparse:
-* Service the watchdog using schedule() when writing each chunk
-* Include lib/image-sparse as part of FASTBOOT in MAINTAINERS listing
+Sandbox:
+* tee: Don't truncate strings at first '\0' for persistent values
 
 CI:
-* https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/pipelines/2254
+* https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/pipelines/2255
 
 Thanks,
 Mattijs
 
-The following changes since commit 9d67454e920b3908529c9fc642a8c911db040896:
 
-  Merge tag 'fsl-qoriq-for-2027-01-rc3' of https://git.u-boot-project.org/u-boot/custodians/u-boot-fsl-qoriq (2026-11-24 09:35:00 -0600)
+The following changes since commit a1ce46a6689641dd83d725edbfc3f5719abf3a94:
+
+  Merge tag 'net-next-20261123' of https://git.u-boot-project.org/u-boot/custodians/u-boot-net into next (2026-11-24 10:45:40 -0600)
 
 are available in the Git repository at:
 
-  https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu.git tags/u-boot-dfu-20261204
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu.git tags/u-boot-dfu-next-20261204
 
-for you to fetch changes up to 3bc50ef4229d4563dc63e1a0eae404948584cce6:
+for you to fetch changes up to 524feceaf96a06d1a12dada1674541feb27ccc13:
 
-  MAINTAINERS: Add lib/image-sparse to FASTBOOT entry (2026-12-02 14:36:31 +0100)
+  test: dm: fastboot: test the flashing commands (2026-11-27 15:14:34 +0100)
 
 ----------------------------------------------------------------
-u-boot-dfu-20261204
+u-boot-dfu-next-20261204
+
+Android:
+* tests: Fix partial disk image creation
+
+Avb:
+* tests: Test the hex persistent value commands
+* tests: Test lock/unlock commands on sandbox
+* tests: Test preloaded partitions verification
+
+Bootstd:
+* Create the bootstd images for a ut test run on its own
 
 Fastboot:
-* spi: Handle spi_flash_probe_bus_cs() errors properly
-* spi: Notify host with FAIL reponse in failure paths
-* spi: Add missing newline to erase error message
+* tests: Test the flashing commands in sandbox
 
-Sparse:
-* Service the watchdog using schedule() when writing each chunk
-* Include lib/image-sparse as part of FASTBOOT in MAINTAINERS listing
+Sandbox:
+* tee: Don't truncate strings at first '\0' for persistent values
 
 ----------------------------------------------------------------
-Arnaud Ferraris (1):
-      lib: sparse: call schedule() during image write
+Igor Opaniuk (7):
+      tee: sandbox: keep zero bytes in persistent values
+      test: avb: test the hex persistent value commands
+      test: avb: test the lock and unlock commands
+      test: py: android: replace a disk image in one step
+      test: py: create the bootstd images for a ut test run on its own
+      test: avb: test verification of preloaded partitions
+      test: dm: fastboot: test the flashing commands
 
-David Lechner (4):
-      fastboot: spi_flash: fix getvar partition-size of raw partitions
-      fastboot: spi_flash: fix probe error check
-      fastboot: spi_flash: fix missing failure responses
-      fastboot: spi_flash: add missing newline to erase error message
-
-Mattijs Korpershoek (1):
-      MAINTAINERS: Add lib/image-sparse to FASTBOOT entry
-
- MAINTAINERS                     |  2 ++
- drivers/fastboot/fb_spi_flash.c | 48 +++++++++++++++++++++++++----------------
- lib/image-sparse.c              |  1 +
- 3 files changed, 33 insertions(+), 18 deletions(-)
+ MAINTAINERS                                 |   1 +
+ configs/sandbox_defconfig                   |   1 +
+ drivers/tee/sandbox.c                       |  22 ++++-
+ test/boot/Makefile                          |   1 +
+ test/boot/avb.c                             | 117 ++++++++++++++++++++++
+ test/dm/fastboot.c                          | 146 ++++++++++++++++++++++++++++
+ test/py/conftest.py                         |   7 +-
+ test/py/tests/test_android/android_image.py |   7 +-
+ test/py/tests/test_android/test_avb.py      |  93 ++++++++++++++++++
+ test/py/tests/test_ut.py                    |  63 +++++++++++-
+ 10 files changed, 448 insertions(+), 10 deletions(-)
+ create mode 100644 test/boot/avb.c
