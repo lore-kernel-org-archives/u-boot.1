@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F4E606A333
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E03606A322
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YmjjwACR;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ebugZMwo
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YGhdaRnj;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ogkdBlex
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 63B8140976;
-	Fri,  4 Dec 2026 18:14:12 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8B76C61175;
+	Fri,  4 Dec 2026 18:14:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WFxUGO6VM5ja; Fri,  4 Dec 2026 18:14:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5F0BB404F8
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796408051;
-	b=mDgc6nxH3Kn9r5rvz/kmgUMVfXoqyCEeY4yTXplkBqy5ta5fgTvut6m/EWDkrc8KqK3p
-	 J2KZMUCuQJ3fXlu7YKauFNB0cJpNSwYtp//8YunpXm6qG0O2DQWOb5rX9hI1v9tsVw5Hx
-	 IU1MjmQIeHDcrey0ETkjFotMA6c4QWbiBCuO0AQdl7DXNqmITRBovo8BjcqYNGsN0lsO/
-	 fxfKf3E0ecUzV65A3tyb+g+vuQbnc4AM/1yTWXRpeOtbFsyA2xaYr/CMqBUwLJE9L3V4T
-	 P35CTf+1WUdXvJwjysfow+8Duu6qJeeLz6+1ub+JUehJ1Nin0MFgsHgpTEqGg9xF4JQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id C8ruXm6W3VqO; Fri,  4 Dec 2026 18:14:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CD4A9610B7
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796408053;
+	b=G+w6PQSlncmbdb37tK+w8QG8tw/IFPPEiNBEo+7ccsYgHXbma7iG+7N6rWWFbUE7kf+k
+	 P9pnlz4wZktYQ+mEG6cOyXIPPmCeeSCjqRz0bgai+PhD9Ww36mj5YeLiCtyT5TrJecnXO
+	 SFrc2ttGkz++AEj0hsVTCILO5oxAR1ig1jUV3/EKxGllczQeWLJdE9cWBS7BErGS8c2cO
+	 IRRNYKb+YOcUuIjuAG4HqRhVRk+g9wcsyjuzIjBRhvt4FUMvVjm2olsBQETK4J3YIyGo6
+	 ZCPiGpo1f7ZpQ909OWOvegcpvIcRdO63Hddn4ZqZKe87ESPfzNrwPtPCVmTHCZiXbSw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796408051;
+	c=relaxed/relaxed; t=1796408053;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,112 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=bfUa/dKMcT3opgzvWPj6qRcoNHYRPU1zhljUm3ssN0o=;
-	b=RcgBsUMhnEaiV5EZ4MCqewFL3SX7MjK95Oipf7mDy5JScv0UFdJ5E6bZe4937xH4w6Hd
-	 efsvDfueztl8b+SmuiAkJSj58TwZdFWcv3EzlAZ+/3nfAhCF4uvtUM4QWdpoPPTMyGvR4
-	 ftkz8Vdfh4qN9InxNmpdSmU0kQ1cBoXSeDIsscPYRKU1PVVemOnynlnfZsybUw6xIZCC+
-	 xVs6dii75AaOwU8hwBmHwRANSdJtF2XGSBi9FdYOkZpzeTaxAl1I245vIjaYyzVdh+MAQ
-	 Bo3MPsqWKY1SJ7sj1dYTvsB1EtYKK5z0XSx0eM6VtEkB8fLAq8rnfQrVCCNeTxXy+Pg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=Avxb48KubXYGpJcZ4ROl9DfW3cLYFq7amkowpJH+4so=;
+	b=iYztVPOGVYveJay5Gxpy0VAmp4RavACueMYhxdNO8lBL4VIh5Xu6zlCM+h/L8dC2WNHs
+	 Gq7voDZeQzbxlmQa+j43wQ6RjHOeAUdtDztgzXlH7ueb6blhSs2ZpT1YJQNPR3dVhLD4F
+	 Jn4nPC9GtlitLVVMESrd/nhZB6Y4X+QjjhaGe8ZP7aKHSiO7QnJfM+a+4Rn4Ro///6SRv
+	 p+usZZQvE6nCqr9eHEfpOBE36DPCICewxGbmHCESTZStjNuduE3Uo0PUcCXpHWr9A1fxq
+	 t5jKq2A7TNwk7yaz+pSRLKaqJGseJ9AzEMALreoNVCY1054/AJ9e2IWXUlSpPWOva7w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ogkdBlex;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796408051;
-	bh=bfUa/dKMcT3opgzvWPj6qRcoNHYRPU1zhljUm3ssN0o=;
+	d=lists.u-boot-project.org; s=default; t=1796408052;
+	bh=Avxb48KubXYGpJcZ4ROl9DfW3cLYFq7amkowpJH+4so=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YmjjwACRLrD1yXbZqDf1B4gfykgH0xRBBD50HMk77KujOKKnecZOIRFIbKUnc1zt0
-	 /8lYLWob9b3708DfTyo78kpGFnSIOym593vC9leR6MaQ2wuiqPvFSuuVRFoBtE+EF2
-	 OVqJzWLU+qSsxgkclIBGhRgkBbjzoS3pqVfb+GpQ4rwaQruxCeWRSmIupETFGUefX8
-	 7+hE8HlgNVlyvhVGA7YsSp2xTVOTvq3upJJgGlDjxlNNsv0bP6YnxI1JXPIyccv3Sa
-	 gXbBfBu9ADYmyrS1KUEtbpec6xjCOIaKX5q5aB3A41YHoTXPnF1rcmIxhZ7vQbceub
-	 Ke72Nf7mvSQFw==
+	b=YGhdaRnjFAqgKgP1fRtoIW0BHXOQgp8/FiruXluOGIKRo8f6+yl4QT9TncC0vjwy+
+	 gOmbKaNIg2pm6ObTLDFErA8rqURdNCyLy4LQy/yeykqcR7JyJqH/SlmIMnBf6D1Gsr
+	 7C11vJOzJObdn/MCrJw68D+chOwxkdTtwSVIV6ACUbN1q6AJF64687P5mnklxNWBF1
+	 RV6HP7aQiW1hdaNm2JcOsxr6+b4/7B3RcnFB9UMXFewuLUOZIyzNiGGgLMrQexJ/l0
+	 zcVERkOuIsCP89N/iyFyVhJ7cgaEms8xe2mjxCILtxFWLJcBE8ks42v9hZfo9vv/11
+	 VOHWirgAukDhw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5F0BB404F8;
-	Fri,  4 Dec 2026 18:14:11 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id BFF792E0
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:14:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CD4A9610B7;
+	Fri,  4 Dec 2026 18:14:12 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id EDDC8BF4
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:14:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B1DE583ABE
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:14:00 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id D4A12611B3
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:14:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yj8n9EwUoXrc for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 18:14:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9007683ABA
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RaXKYb8aQoBM for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 18:14:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7315961189
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::435"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com;
  envelope-from=andrew.goodbody@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=ebugZMwo
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9007683ABA
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:13:58 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-48dfc0421d9so1080962f8f.1
- for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 10:13:58 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=ogkdBlex
+Received: from mail-wr1-x435.google.com (mail-wr1-x435.google.com
+ [IPv6:2a00:1450:4864:20::435])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7315961189
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:13:59 +0000 (UTC)
+Received: by mail-wr1-x435.google.com with SMTP id
+ ffacd0b85a97d-4a34ffd3e39so787650f8f.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 10:13:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796408036; x=1797012836;
+ d=linaro.org; s=google; t=1796408037; x=1797012837;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=bfUa/dKMcT3opgzvWPj6qRcoNHYRPU1zhljUm3ssN0o=;
- b=ebugZMwouikIygaoPji8SZAxfSHZkXj+HNfWJiZ4VtCc8KJuh2/b46D8Yeg6hpUHkt
- P5XZ9dsGK9Egwo+rZI9brs/Gxu5dl+UeD7UIQRHO3n2PcaB3qhMZmJ9hpWMAy2fmDVX1
- 7ksGZaObJnQoYiUjzOWQ5coko+LFlD2oByWhK+bDO78QmhJCYHyntrCRJIxhgnXynwu6
- ic7nxfG6OBN0cEH3DEMnFElXak0xy++4dyyWaqf6x+7A3J0ES1KN5qN/Ryv/U0Xtmd0z
- MwVUfUAMBsbDRq3gGvLHWQ99Oftk+5wPWvYb5oVsBFrZmXpFNhXb/M5VAeUmF63qVYD+
- BqAA==
+ bh=Avxb48KubXYGpJcZ4ROl9DfW3cLYFq7amkowpJH+4so=;
+ b=ogkdBlexqiCxfBZ/zEfLcmjJh7k+ADs+AGZywunTBB0HIUPeMoZTXP40Oh5hDhRCx8
+ 2u4hMm1roHKsbSoWSjyyRfZQDaamsGUTNHyD4Jf8wtNQi8wqnZBTPIFPS5HDa/+Cv9pl
+ bbcnZHIYweU8tNM1ZNdXzPI4dBaSwn94/IrTL499Iw1nNcYB0iHurj0i2hIZ0WP+339u
+ OuehZUvqj/wVkHGUd3aXkXZ3xsJYZKM6Td7cruCf7roFmFYKqYVLZBJqieJ0EPGEn0Vx
+ OqWDSb5BPsQ4x/GUKlrkaKiA22+U8pe6NAl1blonKg2TPffNXEc7jY/QnxMgmopWycnr
+ EWdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796408036; x=1797012836;
+ d=1e100.net; s=20260707; t=1796408037; x=1797012837;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=bfUa/dKMcT3opgzvWPj6qRcoNHYRPU1zhljUm3ssN0o=;
- b=K3D6AisuuPQWccvoZzBSlpikH2b5Seyh68gIt0fZEkTaiFVcUko0lNT0ykoakXjq3Y
- dIqQLFipCJ7LGc1Id2Fkmo7LmEexfQMuP3foglnLfXE+g7GQAKn/Om+XaofanmTLwwuu
- igUVOPhBzyiF5TwhlabEq4VKFHKiBKPnLBjGtCudlFG1Vb8YEkULA07HVXClCkcKWmAq
- v0g4dnXQedSwyjOdDgfB5gPeMJcSJ/kX2W+NngqDOqJmclt/I00O2BlBKZEDflc+AQKH
- /heAD1kDL/hW55t29PXo/oEFCBNiTKBYKXlcmSxeU6nrcE4pA3WR0h/i1lKXbiBmaXL8
- GnXw==
-X-Gm-Message-State: AB4q+uG2mkOPO/eljPBQp80oMl+nI0m7hmLhWiP5QOKv5y5rCgPE9TOz
- TYNoduP2Z9b4bL7m6aDH08lStgizDjhHzHy8rW9lmxXmjeMnr3zlVmezmr2yz7dsiYw=
-X-Gm-Gg: AZFdTZe3JZRJ4tB2E9pEyPpDjXIiCijYhT25QcF67+pfIoNIIiCS8v6B/ucU4nWRFnW
- e5/5/ZhmVpphGoftOjKWi62RPmPJ8bm3EiiI0Gjpqo2pEdMpL4CPomfIMc2Ldx5E6DCUeSErL5U
- gIi4Z3PdLU2Ra/+g3wZcyI6MB6b5/LbHYpEzLeBRmTBgKcWyZrh6uXS+DQQIeZ3J8FWUlp3y9lU
- wO3loCdcBtThxnKxMLwkmE63gavxzknsLKLYBOLQNAeCCrRIfC8tCOh3RUri8pHNic/8xlTfUaR
- cnghRCmGm2BrcdUx0wOQgob5jZlMwTiyPCYL0tvTQTX1mQ5BiKZD0j6TrMGHfaKEhY9AAh5qnzG
- h00gpXxVpIOFiYty4ehIDaz50g87h7DYG2EgaCY6H+FRQmnawCCgel/jw+GgtSusaBnQpxzbL+P
- hZZ1l8xmuzmXT9wB1WHelMpjPxzukhUsiOSjLP7MIxZQNDZJnEAPZKdgGMJhQTtGHoX8oSMWaBB
- aloFPmWv+hTGPRZeNeXJonONmUYrs47CzrXzouH7pYzkaFJnQ94FvKSjqVw3bLnyORgnk2ph/cA
- eFU83TZNonDocKdeJJ0mzxjbbo8WPFZf1uHP+FsHmXNjp7fU
-X-Received: by 2002:a05:6000:2c09:b0:4a5:4367:dc84 with SMTP id
- ffacd0b85a97d-4d1e8cc360dmr5872054f8f.18.1796408036245; 
- Fri, 04 Dec 2026 10:13:56 -0800 (PST)
+ bh=Avxb48KubXYGpJcZ4ROl9DfW3cLYFq7amkowpJH+4so=;
+ b=OBuYoegMPxiQXQUDciUoH7nbezkDJYsoIoztb/fE1EaJdBvuxwn5NjT+NUCdTF4Clg
+ go8PNicPHo6XsGeIVFy2+1r3z5TMcpLJzdy4sjqAB34VpcQL/gn/VaO5oP97BhwNffSM
+ DMGxroILLLwofD4oe6Tt1dANbEqZ8pm9nTrxaHzwMGST2KOLvlrjQi/Veh1uPSZ6x3m1
+ soDN2hfbtgeJktuW+mMrKqAnLF+cWN0DpRE7ylmhciV10DNZC9awpUw1iDAAaZppdHNR
+ icP4JdDHm/WzbjMrZ75dnPMXQDVn3oE9ZMw2VBxZVG3e1h+bSRnm7Srnntj+WHiWC6d9
+ a/qQ==
+X-Gm-Message-State: AB4q+uHH/G9gJ1LUO6eAxzspLZxL99eOx/YRAVKnNm1lsH+Opao8EbNv
+ Kmn6mmYtHZLrm7HP3Vn1BigRYX/2qse219oEZAtEQlWQc+Nc06pcmuQt9cRPPDvWYqk=
+X-Gm-Gg: AZFdTZcs4Ehbn7VIdP7deGViPXUiXLp4+TCfUKharKT4Fq5U2C6ctgG5FsOcxWRHkEK
+ wMy57cmOLQLxB5U+iqFm3zpLxAlZmZJeg8a25DbUUwx4lX+DghcRrtKKo+ca6Ab6BndB/P81jit
+ gf+BLUsgO8sp+HaP5xYGIrD8lw0hdgwucRG4tWCPESxZ3arntXqO4xk+CzVrPXEKQ5vpnD6Q9pb
+ 4Dv2gRXUjMJAq41xnMj4Fu7//VpnwYUgBNnzeYjLStmdQBhYCZnISpP23pIbHmZ5B7BXpW/p/cf
+ dMILAR66kMUEF/1MPEG6Q4HINOFgHA9IhxhrqIbQ4NcGkAx7w+KaXSAjC/S+NBpCm09j0ZACUVa
+ HmfTLSO+SUpotLFsJSY/FAGyqMmB5TqthhcB83o6mohwU3H/IBQ7J9X8yxtME06FOdblWj1loPp
+ sOQ6qcNwxq5RfxB7JpYpZ4xn8iVPhKF7atqcmhmXj7Y2j2zLgzj0LjrSV81b3P+LCy1FDX3MKJn
+ eNIhYvOBVREN4r/pkIhEjzOzXKst6EKH0xIH0TJXpDCw67rziDDls4xy9NqB4P9WS4eCXnN+cFW
+ 3WTvoFZIdZ2TnTvVmVwkhWG+wF78zKR7r3xxvmPvn8ng3HT7
+X-Received: by 2002:a05:6000:22c6:b0:4ac:4592:19ab with SMTP id
+ ffacd0b85a97d-4d1e9b20852mr5958143f8f.18.1796408037378; 
+ Fri, 04 Dec 2026 10:13:57 -0800 (PST)
 Received: from artemis3.elfringham ([2a0a:ef40:ee3:3401:7071:3a81:cc99:9c2c])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d174452809sm6915361f8f.53.2026.12.04.10.13.54
+ ffacd0b85a97d-4d174452809sm6915361f8f.53.2026.12.04.10.13.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 10:13:55 -0800 (PST)
+ Fri, 04 Dec 2026 10:13:56 -0800 (PST)
 From: Andrew Goodbody <andrew.goodbody@linaro.org>
-Date: Fri, 04 Dec 2026 18:13:47 +0000
-Subject: [PATCH v4 12/14] buildman: Cope with CPP="gcc -E"
+Date: Fri, 04 Dec 2026 18:13:48 +0000
+Subject: [PATCH v4 13/14] test: Fix test_basic file system tests
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-qcheck_fix-v4-12-3cdf2e164297@linaro.org>
+Message-Id: <20261204-qcheck_fix-v4-13-3cdf2e164297@linaro.org>
 References: <20261204-qcheck_fix-v4-0-3cdf2e164297@linaro.org>
 In-Reply-To: <20261204-qcheck_fix-v4-0-3cdf2e164297@linaro.org>
 To: u-boot@lists.u-boot-project.org, 
@@ -170,72 +172,44 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow the use of "gcc -E" as an alternative to "cpp" when set in the
-environment as the value of CPP. Accept it as a valid command for
-running the preprocessor and adjust the test to not depend on a fixed
-number of arguments. Also split it into parts for constructing the
-command list so that the validation for running a command does not fail
-when it tries to find an executable named "gcc -E".
-As well as -E accept --preprocess. Also accept clang instead of gcc.
+Ensure that /sbin is on the path so that distributions that do not have
+it will still be able to successfully run these tests that need fsck.
 
 Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>
 Signed-off-by: Andrew Goodbody <andrew.goodbody@linaro.org>
 ---
- tools/buildman/boards.py    |  4 ++--
- tools/buildman/func_test.py | 11 +++++++++--
- 2 files changed, 11 insertions(+), 4 deletions(-)
+ test/py/tests/test_fs/fstest_helpers.py | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/tools/buildman/boards.py b/tools/buildman/boards.py
-index 5d5d3a3822b..1e871c9921d 100644
---- a/tools/buildman/boards.py
-+++ b/tools/buildman/boards.py
-@@ -12,6 +12,7 @@ import glob
- import multiprocessing
- import os
- import re
-+import shlex
- import sys
- import tempfile
- import time
-@@ -244,8 +245,7 @@ class KconfigScanner:
+diff --git a/test/py/tests/test_fs/fstest_helpers.py b/test/py/tests/test_fs/fstest_helpers.py
+index d25326ee993..c8fa0b006ae 100644
+--- a/test/py/tests/test_fs/fstest_helpers.py
++++ b/test/py/tests/test_fs/fstest_helpers.py
+@@ -3,15 +3,21 @@
+ # Author: JJ Hiblot <jjhiblot@ti.com>
+ #
  
-         temp = None
-         if b'#include' in tools.read_file(defconfig):
--            cmd = [
--                os.getenv('CPP', 'cpp'),
-+            cmd = shlex.split(os.getenv('CPP', 'cpp')) + [
-                 '-nostdinc', '-P',
-                 '-I', self._srctree,
-                 '-undef',
-diff --git a/tools/buildman/func_test.py b/tools/buildman/func_test.py
-index fce615ba8b8..4122e7cdc51 100644
---- a/tools/buildman/func_test.py
-+++ b/tools/buildman/func_test.py
-@@ -378,7 +378,12 @@ class TestFunctional(unittest.TestCase):
-     def _HandleCommandCpp(self, args):
-         # args ['-nostdinc', '-P', '-I', '/tmp/tmp7f17xk_o/src', '-undef',
-         # '-x', 'assembler-with-cpp', fname]
--        fname = args[7]
-+        # If 'gcc -E' is defined as the preprocessor then the args list will
-+        # have an additional item, '-E', at the beginning which changes the
-+        # number of items in the argument list. In order to guarantee picking
-+        # up the filename use -1 as the position which will always be the last
-+        # item
-+        fname = args[-1]
-         buf = io.StringIO()
-         for line in tools.read_file(fname, False).splitlines():
-             if line.startswith('#include'):
-@@ -424,7 +429,9 @@ class TestFunctional(unittest.TestCase):
-             return self._HandleCommandObjcopy(args)
-         elif cmd.endswith( 'size'):
-             return self._HandleCommandSize(args)
--        elif cmd.endswith( 'cpp'):
-+        elif cmd.endswith('cpp') \
-+                or ((cmd.endswith(('gcc', 'clang'))) \
-+                and ('-E' in pipe_list[0] or '--preprocess' in pipe_list[0])):
-             return self._HandleCommandCpp(args)
++import os
+ from subprocess import check_call, CalledProcessError
  
-         if not result:
+ def assert_fs_integrity(fs_type, fs_img):
++    # Some distributions do not add /sbin to the default PATH, where fsck lives
++    local_env = os.environ.copy()
++    if '/sbin' not in local_env["PATH"].split(os.pathsep):
++        local_env["PATH"] += os.pathsep + '/sbin'
++
+     try:
+         if fs_type == 'ext4':
+-            check_call('fsck.ext4 -n -f %s' % fs_img, shell=True)
++            check_call('fsck.ext4 -n -f %s' % fs_img, shell=True, env=local_env)
+         elif fs_type == 'exfat':
+-            check_call('fsck.exfat -n %s' % fs_img, shell=True)
++            check_call('fsck.exfat -n %s' % fs_img, shell=True, env=local_env)
+         elif fs_type in ['fat12', 'fat16', 'fat32']:
+-            check_call('fsck.fat -n %s' % fs_img, shell=True)
++            check_call('fsck.fat -n %s' % fs_img, shell=True, env=local_env)
+     except CalledProcessError:
+         raise
 
 -- 
 2.47.3
