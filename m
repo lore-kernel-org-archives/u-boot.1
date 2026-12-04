@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1D9606A332
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:53:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 674EB606A689
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kfpQ9Tzx;
-	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=YmlhHbkO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qytC75DJ;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=cjJghTmC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E73EC83A5D;
-	Fri,  4 Dec 2026 18:53:29 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 44A9183BF4;
+	Fri,  4 Dec 2026 18:53:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vDCySAiySHoY; Fri,  4 Dec 2026 18:53:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2D26B834B6
+ id OenoD8L9iHZy; Fri,  4 Dec 2026 18:53:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A481983AE0
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796410408;
-	b=W/9Q/k6R6pGktWKKKhcv+ROUyEXHDQ/ho3NUXc/1Mp8ou6eUFc9btH0BXT6MB2MT35w+
-	 AGI50rN0MfMf5K9x0qQWxksipD89CA732nd6Jpv+WB9/y4VIV2lagNb6t0guokuw9i+AT
-	 EP4B+vyAySbJeFQy8pMVuILJpjnPkJLn6bRdYgUCdzK125xIXidsL74sMasTyXeqEz+CB
-	 nP4AqktWjep+u1CO41mAad+ZNV1XlPvkNUSMqG03ISiGQ805KH8r6xjD6tDW9rlCnPFdh
-	 bkdi8BM2KEq4NnXFcvDEHUM8kncw7uS5olzhQws7OiG6kf4P/1uiebUanGkc5njMP0g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796410411;
+	b=jFUlE5BnvMJr/9pRCksof95w+Z6JyawnEFZOdUwcHsDA0H8BIoFopg1MAw7PUL1oj5y+
+	 V3q6BudLpLQXO5+/aBUtNQY1s1lQ/bed/dYwyLP7/WdD4WNaJXIJLid+m7N8AgZovcACK
+	 lZGBKlLxVSMaS/a9rl35Mp6xTDxh6v5PMqDrF8NHMzlIRixdfgIYfPbs+4YMV5nmMMWBr
+	 mwIrKTVdbOp6vE5QwNuawW7g6dQo2N67ysbxI228PgMhZkvvNAUKV4oxKsCF+T1Ed74Qn
+	 8Ay9AFaQlFzNlLtSKiybGhBpO9JrjRQbU67tPSnABL0ul68q66bzSS7fs6LAdK0w6ZA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796410408;
+	c=relaxed/relaxed; t=1796410411;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=FIlFcEDALx9pLX59fsXGkrj9Lf6WrTXWW44Pa+6Yzsg=;
-	b=h9ZCLjqubiGiBCv7iUSUvBtBAMpZiItKd7H/UDKEKG0SfpaffnXK1Z9bxdjLoiEf9RoQ
-	 nxe8t+co2gfDr2lfTmUhKXVgMBKPwx0RsadGn/3ST+F1CfvXwtIApzsTT2kq2B8nAe4OQ
-	 gpQqToG+IrMs4Wg8S96szni1nTAn685vI3pkGxZX5XBSlXrL4ElcaXR68J++4rmReZ5yR
-	 EHXBBD0ZKeXLrNg1n5O9cIhEK4KiLdZ3625vD6HZS4WAsEMgB5MpApA0ymve9WwDWskzk
-	 HSeQAwkZMBx6dD6NVnqutNiGNoil/p3f70nToHCl6m2B6+NeiuasRMB4A6sG2h2J5LA==
+	bh=sQESevxg1GrV7qQH7VOH1iZY08toqRyQ6h+FBOdD4JI=;
+	b=ZGg+oRvx9AqAvoQQ+xAmZpZN6Q9dB/+1emQcq4BrlBxvXDif8JYthaKyBJ1gsmXAbNy7
+	 lDQCv1X8kSzl40pSPyfvaXvI1Z0pYJiv7r0QJFJhwucz6QDxk5OZ9jYweWYmPGmGy9Wp/
+	 XG0YRuzHvbPNa/s1W78L2DTlTwVbXFPC1sz7SGdE3htfw8DOg0ZR70Z8I5Smu4TRw/LaB
+	 4XOWj4b2OCzV2vniqMYr7AxvkoOKA7B3js7yPelFsE3b56hLAeKNjMLa1cn/owFcUCntf
+	 GZ8ZzLGrouMitA3KygGdNY54HaLWHhYD6bZ1EmaWayK7pPg7q47jKKq1f5f9I8WDYxw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=0leil.net;
-	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=YmlhHbkO;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796410408;
-	bh=FIlFcEDALx9pLX59fsXGkrj9Lf6WrTXWW44Pa+6Yzsg=;
+	d=lists.u-boot-project.org; s=default; t=1796410411;
+	bh=sQESevxg1GrV7qQH7VOH1iZY08toqRyQ6h+FBOdD4JI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=kfpQ9TzxRTd8gEn6cx/mfcBy2QQsBAE4z7wZUAhZBBLTo3T8w6Y+cfy0wjW8KjJcI
-	 3pbX0k8ZV9PQwnUWH/cWraQVf/Ch4XNiw1edfm/T8yaMFBvbCeNuiMfMSjwvgNHKJY
-	 BNBHmL9kFKGEOm+HxK82W8MLNFDajuxZELQLovGsqYx3eM0aBU3RNXQNdwgwY8Uiad
-	 dNbzLaWD5Amcd34TBVE60MVK+dlfBIgcSUEh7BmsCABrGFBFgiIOU+O0EB+T+AiLFf
-	 R/vGQJgPy5m+SbD1DbpGnKxDJFagxuw5cIq+fhjN2n/sDTf3DxeR02bSE0x/rJHRL5
-	 ZORbXXT20A/fQ==
+	b=qytC75DJKqjNkAPPvk8uS4QIFVuD9wuOEm/HTL7iRYlPkESdzaIIWKbx4ExIqrPHt
+	 PxhqU0crGqnt39Ok6Pgxw1H2fbWpMTT8Awn4qK4zfME3LbWUAX4DPfm898kzuPAC55
+	 YNiIiC7GBEMSgaZoYqFdxKJksWpao/eXSYEk89VINWFTIyF834wGt86kdxMk1yUJPR
+	 a8Kk4z2PT09szF1YufdhiCwkcwY2oYa43mJjcxwsjcUwgrGjQERWO4lT5sQdGZCzni
+	 O5Mz284v0sP5s+iMUnYHbxAo4iudAzCZ71WjmiGAp0VApoalZUeEJPmb9ODMuAmQQm
+	 uHVRhPr7lqApg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2D26B834B6;
-	Fri,  4 Dec 2026 18:53:28 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 394A52BD
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A481983AE0;
+	Fri,  4 Dec 2026 18:53:31 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0B4BB158
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 36F4981F5D
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:22 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id E4F39400AC
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id edpCDA8t7jfe for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 18:53:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 587F281F58
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=84.16.66.173
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=84.16.66.173;
- helo=smtp-42ad.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id P5s9wYw0h5l7 for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 18:53:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A766440068
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=45.157.188.11
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=45.157.188.11;
+ helo=smtp-bc0b.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
- header.a=rsa-sha256 header.s=20231125 header.b=YmlhHbkO
-Received: from smtp-42ad.mail.infomaniak.ch (smtp-42ad.mail.infomaniak.ch
- [84.16.66.173])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 587F281F58
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:20 +0000 (UTC)
+ header.a=rsa-sha256 header.s=20231125 header.b=cjJghTmC
+Received: from smtp-bc0b.mail.infomaniak.ch (smtp-bc0b.mail.infomaniak.ch
+ [45.157.188.11])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A766440068
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:53:22 +0000 (UTC)
 Received: from smtp-4-0001.mail.infomaniak.ch (smtp-4-0001.mail.infomaniak.ch
  [10.7.10.108])
- by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jh0xp54PRzSL7;
- Fri,  4 Dec 2026 19:53:18 +0100 (CET)
+ by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jh0xr22BGzTyS;
+ Fri,  4 Dec 2026 19:53:20 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796410398;
- bh=FIlFcEDALx9pLX59fsXGkrj9Lf6WrTXWW44Pa+6Yzsg=;
+ s=20231125; t=1796410399;
+ bh=sQESevxg1GrV7qQH7VOH1iZY08toqRyQ6h+FBOdD4JI=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=YmlhHbkOpPkL3v3a51Jgku+C5aG/0fXjfUEGXksYjyknhJ0KcZuh4/bYldQBnD8jz
- ng4vJ9T/9QX3b3KHDj7qIpIwl6ibq7WtyNVJu7/B69iLWB/nntnpoqQLuZAsuM3APR
- xiLzGY8rquqygk6EVMzUf9H3PoYQD/82SjqHjGtp5vrO6upLzKWIg3mHbF+uJRvt3M
- V1MePTRrk1VOE239Ue1OtfcaXSYrjq5RLgYI6CwqShdGvWhp0FyxPnTzZcRIi1GEB1
- uY5CfRobpZAu7EbdHJh4FcZdE7GRkjotb/7ZhliyD88ZrTW4Rw6SGWFunOkvEblXUj
- smTtLjkIIgqmg==
+ b=cjJghTmCXpcJM7CrjhhSEYdpVMvk+bUILyy/JFtNc9933HxtIPdRaaFAkZhAqEi77
+ P+7tz4ZKBrUQMexsHviP2gez/K1ruo/OE06HX+blkCoz5Dsjnud2dIrfnrafwy36PL
+ cBhcBm5OgVly9B3w6/23wCb4RIoeCrOKIHjxTv03eWjUEMO/dPySn//aRI5DW0gW45
+ uXgmB6SPMQSBJWfh1olADhe+EbLAAw8AdqWTVp0Qox9CXIAekk0RX4C4NNJSlRNGep
+ 4xYmZvkSyWjkZX9kilk3XyqZm7UA9YHG3dbHQbtObOlSvw5wlZx1A6Os599vSlhgCE
+ l9bT0NAUMl1jw==
 Received: from unknown by smtp-4-0001.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jh0xn14cdzsCR; Fri,  4 Dec 2026 19:53:17 +0100 (CET)
+ id 4jh0xp48JgzsCS; Fri,  4 Dec 2026 19:53:18 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Date: Fri, 04 Dec 2026 19:53:00 +0100
-Subject: [PATCH v2 3/5] binman: test: dummy-rsa-engine: make a stub if
- engines aren't supported
+Date: Fri, 04 Dec 2026 19:53:01 +0100
+Subject: [PATCH v2 4/5] binman: test: only run OpenSSL engine tests when
+ engines are supported
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-openssl-no-engine-v2-3-b93d0d3f1986@cherry.de>
+Message-Id: <20261204-openssl-no-engine-v2-4-b93d0d3f1986@cherry.de>
 References: <20261204-openssl-no-engine-v2-0-b93d0d3f1986@cherry.de>
 In-Reply-To: <20261204-openssl-no-engine-v2-0-b93d0d3f1986@cherry.de>
 To: Philippe Reynes <philippe.reynes@softathome.com>, 
@@ -143,37 +141,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Quentin Schulz <quentin.schulz@cherry.de>
 
-Engine support has been removed in OpenSSL 4.x, so this won't compile
-anymore. Just guard the whole engine code and make it a stub for OpenSSL
-versions without engine support.
+We have tests making use of OpenSSL engines, and they depend on engines
+being supported by OpenSSL at build time both for compiling our dummy
+OpenSSL engine but also for mkimage to be able to make use of engines
+(via lib/rsa/rsa-sign.c).
+
+This is an issue because OpenSSL engine support has been deprecated in
+OpenSSL 3.x and is removed in OpenSSL 4.x. This is an even bigger issue
+because Fedora decided starting f41 it'll not ship openssl/engine.h
+anymore by default (one needs to install openssl-devel-engine) so the
+binman test suite will fail when attempting to compile our dummy engine
+or when trying to sign with a PKCS11 OpenSSL engine.
+
+There's a bit of a dependency issue because *technically* Fedora (41-44)
+still supports engines even though it declares it does not, it just
+discourages you to *build* software with engine support (you need to
+install openssl-devel-engine to work around this). So you *could*
+theoretically use engines for signing FIT images, provided you have a
+lib/rsa/rsa-sign.c (via mkimage) compiled with support for engines.
+Considering we build tools in CI just before running the binman test
+suite and that I'm assuming people will follow this to run the test
+suite (I do), I made the decision to have mkimage and binman come from
+the same U-Boot tree and thus trust what Fedora tells us is possible or
+not by having a small tool follow the same ifdefery we have in
+lib/rsa/rsa-sign.c to gate engine support.
+
+Note that I know binman tests isn't the right place to test mkimage, but
+the signing infrastructure already exists so I'm abusing it right now
+for that purpose, until we figure out a better way to test signing with
+mkimage (without needing to run the binman test suite).
 
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- tools/binman/test/fit/dummy-rsa-engine.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ tools/binman/ftest.py                        | 30 +++++++++++++++++++++++++++-
+ tools/binman/test/Makefile                   |  5 ++++-
+ tools/binman/test/openssl-engine-supported.c | 11 ++++++++++
+ 3 files changed, 44 insertions(+), 2 deletions(-)
 
-diff --git a/tools/binman/test/fit/dummy-rsa-engine.c b/tools/binman/test/fit/dummy-rsa-engine.c
-index d163e917a8b3..083c5e7fa5ab 100644
---- a/tools/binman/test/fit/dummy-rsa-engine.c
-+++ b/tools/binman/test/fit/dummy-rsa-engine.c
-@@ -6,9 +6,10 @@
-  * OpenSSL can call it with 'dummy-rsa'. The only supported key_id is "dev".
-  */
+diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
+index 567ffa96b2b4..73551929bc84 100644
+--- a/tools/binman/ftest.py
++++ b/tools/binman/ftest.py
+@@ -8472,6 +8472,13 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+            OpenSSL Engine"""
+         if not elf.ELF_TOOLS:
+             self.skipTest('Python elftools not available')
++
++        ossl_engines_path = TestFunctional._elf_testdir
++        try:
++            tools.run(ossl_engines_path + '/openssl-engine-supported')
++        except ValueError:
++            self.skipTest('OpenSSL does not support engines')
++
+         entry_args = {
+             'of-list': 'test-fdt1',
+             'default-dt': 'test-fdt1',
+@@ -8483,7 +8490,6 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         self._MakeInputFile('dev.crt', data)
  
--#define OPENSSL_API_COMPAT 0x10101000L
-+#include "../../../../include/u-boot/openssl-engine.h"
+         test_subdir = os.path.join(self._indir, TEST_FDT_SUBDIR)
+-        ossl_engines_path = TestFunctional._elf_testdir
+         # Make OpenSSL find our dummy-rsa-engine engine
+         with unittest.mock.patch.dict('os.environ',
+                                       {'OPENSSL_ENGINES': ossl_engines_path}):
+@@ -8545,6 +8551,17 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         softhsm2_util = bintool.Bintool.create('softhsm2_util')
+         self._CheckBintool(softhsm2_util)
  
--#include <openssl/engine.h>
++        # Technically, if we get an mkimage from the distro built with engine
++        # supported, instead of building it ourselves, and there's a pkcs11
++        # engine package available for that distro, this test should pass and
++        # not be skipped. This corner case is however difficult to detect so we
++        # just skip this test for now.
++        ossl_engines_path = TestFunctional._elf_testdir
++        try:
++            tools.run(ossl_engines_path + '/openssl-engine-supported')
++        except ValueError:
++            self.skipTest('OpenSSL does not support engines')
++
+         try:
+             tools.run('openssl', 'engine', 'dynamic', '-c', 'pkcs11')
+         except ValueError:
+@@ -8620,6 +8637,17 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         softhsm2_util = bintool.Bintool.create('softhsm2_util')
+         self._CheckBintool(softhsm2_util)
+ 
++        # Technically, if we get an mkimage from the distro built with engine
++        # supported, instead of building it ourselves, and there's a pkcs11
++        # engine package available for that distro, this test should pass and
++        # not be skipped. This corner case is however difficult to detect so we
++        # just skip this test for now.
++        ossl_engines_path = TestFunctional._elf_testdir
++        try:
++            tools.run(ossl_engines_path + '/openssl-engine-supported')
++        except ValueError:
++            self.skipTest('OpenSSL does not support engines')
++
+         try:
+             tools.run('openssl', 'engine', 'dynamic', '-c', 'pkcs11')
+         except ValueError:
+diff --git a/tools/binman/test/Makefile b/tools/binman/test/Makefile
+index 783bb4f62cd0..338d02c092e4 100644
+--- a/tools/binman/test/Makefile
++++ b/tools/binman/test/Makefile
+@@ -37,7 +37,7 @@ TARGETS = u_boot_ucode_ptr u_boot_no_ucode_ptr bss_data bss_data_zero \
+ 	u_boot_binman_syms u_boot_binman_syms.bin u_boot_binman_syms_bad \
+ 	u_boot_binman_syms_size u_boot_binman_syms_x86 embed_data \
+ 	u_boot_binman_embed u_boot_binman_embed_sm elf_sections \
+-	elf_sections_tee blob_syms.bin dummy-rsa-engine.so
++	elf_sections_tee blob_syms.bin dummy-rsa-engine.so openssl-engine-supported
+ 
+ all: $(TARGETS)
+ 
+@@ -89,6 +89,9 @@ elf_sections: elf_sections.c
+ elf_sections_tee: CFLAGS += $(LDS_EFL_SECTIONS_TEE)
+ elf_sections_tee: elf_sections_tee.c
+ 
++openssl-engine-supported: $(SRC)openssl-engine-supported.c
++	$(CC) -fPIC -o $@ $<
++
+ dummy-rsa-engine.so: $(SRC)fit/dummy-rsa-engine.c
+ 	$(CC) -fPIC -shared -lcrypto -lssl -o $@ $<
+ 
+diff --git a/tools/binman/test/openssl-engine-supported.c b/tools/binman/test/openssl-engine-supported.c
+new file mode 100644
+index 000000000000..5be677fdead9
+--- /dev/null
++++ b/tools/binman/test/openssl-engine-supported.c
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: GPL-2.0+
++#include "../../../include/u-boot/openssl-engine.h"
++
++int main(void)
++{
 +#ifdef OSSL_ENGINE_SUPPORTED
-+#define OPENSSL_API_COMPAT 0x10101000L
- 
- #define OPENSSL_SUPPRESS_DEPRECATED
- 
-@@ -147,3 +148,4 @@ static int bind_helper(ENGINE *e, const char *id)
- 
- IMPLEMENT_DYNAMIC_CHECK_FN()
- IMPLEMENT_DYNAMIC_BIND_FN(bind_helper)
++	return 0;
++#else
++	return 1;
 +#endif
++}
 
 -- 
 2.56.1
