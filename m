@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1E4606A322
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:15:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3B56606A32C
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 18:15:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dv8el981;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAEWLK7+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TF3qHbFn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOhYfvNg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DCA3140E6F;
-	Fri,  4 Dec 2026 18:15:33 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 810E9610D8;
+	Fri,  4 Dec 2026 18:15:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id W-clnoden0pX; Fri,  4 Dec 2026 18:15:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 31AF140EDD
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796408133;
-	b=QmP1Xt0julC6eoOxqE3TIQg6u6iZ7XmfKLq7AaHWJjdxnWXPwDU0LPPbXExJXF/vdJN1
-	 POSFR27Dh5w3M2XraSDCh42mNuc9G33lpx1lmKDCKDDuEzoqijc01nWmfgHgPWOQ4hNqc
-	 kiHlBO5eCYKEEHmYmShW9kEpaq74CUFVjXW8jM+lBRrkjOWdEox64BSsPTxPGpigG4IoF
-	 y1kKUXbRBQa5SVFCOqAP36WluqZtG+b7X1kB0huU3VEXiFGkhKQTCy3waSD7BVyEBcYzk
-	 g+KEGF78t0MEve/MTBX/MjB9IKSYbNsdf/ki4StaCDsh7zpN5Nhdz6YWoPdRmKGBWcg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V5Qa9iTPg-Mh; Fri,  4 Dec 2026 18:15:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BAE136116B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796408134;
+	b=g4dRnfbi4eIk6/LjDpkctp+cb7giDeVpksUplhO7N7RdZEmZ+IaVX/fHXw45t5b82DML
+	 OYb2E9pIf0ZwSyUt+h8POX+7TAWlDk03ys+uN5+xUDNTlF+4TtqvY5LSFp4htJW4sSaLd
+	 ggLzwcIopuo+RMpWDVS67RT/Kz9jU8Qvow4GfxLeCHJEmwy9FUO8BY/vAsQaWhvg7wmD+
+	 R3F4P9M7G3UFhM3BPkYz9ci0ssy5P5AOU2oI0+LyrOM1QMbL/h8QpaiChKwkCBgq50MAe
+	 2gytNfStxaKhvH3dpLn37niJ3tEDwJCf16LjEAThPKMD3WJuGxaWdYeKjpoC8sf9uaQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796408133;
+	c=relaxed/relaxed; t=1796408134;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,118 +34,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Developer-Key:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=3b5Jbilybp5zskzJI52VbcaHXInsje1OgMksyE/dj1U=;
-	b=Z9bdIcqoy6WdVIq6GqUhwDtWdkTLrq/MS0YRyGiBxLcO46GczuFXy/p6EjCboIHROuDD
-	 nzxZwzRKqjjROalawnAYjRLsnPzY/7bIf+x10MmnyQScoBV7ECirab9zBgkZO2OEoyogU
-	 oNhVBub+8llaTxHdAzBU7nw9y+gF7mkfIs5k33AaF0keMdQ39LTgKyu04LEJq+wpQcWFh
-	 G7XfmNVx9TbBR+pxF6ukHVwdMtbH7WsbCOjx5yValvIHYOdh+rIVYJzOzhAZiT4ngUTdP
-	 MbFbRfUaOvj4X0yZI/lp9xa7zxHGFNoEb4d4TRQOmtJtVPsSBFx9xKr4/dIyApaY+bQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=WwauE5ZM0kisLGt9oTjAk/weInza/bEisGJQ25uq0Es=;
+	b=WYYGFiO3jqDJrViJfvytDsu/JivcHEwbG9xGcN2HZBHNtwlFYEdX1kOo2HiJkBzzxbT7
+	 PjTvjm1ecQWyBw3qfJQCmLYIDQ0PjEMi/6pSr6hOQydJRQ7H9Ow4NP/dHtXDWp2W2pcVQ
+	 oLfjZZIJ/eB0BN5RbNNHgJLV8qEEprdSyN2mYTbyVzZ7nCoQLtb7FdFoOKjfamJqUkKxS
+	 nV/GE4WHEgEvmqONREOufpmW4BPpS04uePxnOxcUNXaHmnlr2O2d/uN7IRQO4JcfYHQ7r
+	 zX8gB/L1g5j87bOL4bm2fX9zTtBz4QfAMFmYSfityMq/zUUAeAUHt33mSRu48SHZKDg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RAEWLK7+;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EOhYfvNg;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796408133;
-	bh=3b5Jbilybp5zskzJI52VbcaHXInsje1OgMksyE/dj1U=;
+	d=lists.u-boot-project.org; s=default; t=1796408134;
+	bh=WwauE5ZM0kisLGt9oTjAk/weInza/bEisGJQ25uq0Es=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=dv8el981pFUh4qvygpghGjvJqqCs2MDC723DJxsMtTJ03Ok89VpAHTEMmGC+fUk8x
-	 Ry4yNlaifgD+Q7+yi0yYJn1PBmuOQwOWw9G7UQHNDy6PSHnlH9Ro9CXum2h04a5/Zi
-	 U8GFPsqGM9nxNGMEcJzU2xp2EEBGMaOPvVitj5UfMItWE//JV+vltGG6IjkrMWe6LD
-	 U2/k+HekNaHV9yHInmL+apQd/nE2Ho3BaxuQ6QItDfpqiBBQnWstmi2MBgMANp+E0F
-	 Btl6XeEgJYTDbHzrImT+cxj68m8GESNWw7LkCKCFKcvC3Tq8SkcDINksQ1Zsv77y1q
-	 skjAnwFUPcdVA==
+	b=TF3qHbFnbWuBQee2x1iJO6FJorU2jk5TCX2yzuxeYL8XxpY0h2yTL1LdtjB7M0vb7
+	 3Is8L8HCxAo3BB7ZeeVhfTK7qQ2YE7TTG7Z3kKpYqoF4f95P48DqrzXL/V2D7aHNHW
+	 xljhAFp2Pfwz6Gt+I0YkbOPqSmn141pZL3sdbkw8W4FFpvDoQUFVsEzyaChAawX4NK
+	 x6/6fln1TJl3U+NDGuqLPyk60WXroLA4uxiva6ACjWHqFTIOd+QUqljKcgtUCJyIGC
+	 0wz6oWq2f4VPerjOc0157STO6JdZV+4KuAOhhuyhjhoMKdpJvl0oc+IlHvjg5wyQlN
+	 6qc2n3RMnr2uQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 31AF140EDD;
-	Fri,  4 Dec 2026 18:15:33 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 843239BA
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BAE136116B;
+	Fri,  4 Dec 2026 18:15:34 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 610D5158
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6A0F940AAB
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:56 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5278F61B68
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ef7sJrrm-PRU for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 17:14:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8078E40A55
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::431"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NC_vnjI2WVdG for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 17:14:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5E65B605AF
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::429"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
+ client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
  envelope-from=effeffe99@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=RAEWLK7+
-Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
- [IPv6:2a00:1450:4864:20::431])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8078E40A55
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:53 +0000 (UTC)
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-4c84abcb7bdso739998f8f.1
- for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 09:14:53 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=EOhYfvNg
+Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
+ [IPv6:2a00:1450:4864:20::429])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 5E65B605AF
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:14:55 +0000 (UTC)
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-4c3f0acc1easo868063f8f.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 09:14:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796404491; x=1797009291;
+ d=gmail.com; s=20260707; t=1796404494; x=1797009294;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3b5Jbilybp5zskzJI52VbcaHXInsje1OgMksyE/dj1U=;
- b=RAEWLK7+RvqsZ7U9OFjK/FQ70K+IyW2/8Y0fqqfHvvbr+m+lW/RzKCzsvmnYHi0K+3
- 6hVhxI0RNzwFUIE9UBMGlPBRAqTxThwVGW9+hhy2LsQ6d3QJZzjfgyRl/UEMPOQViDh+
- w1gsfi2y6sn40nM57PsRffZz6dTMeOaeYrk+vLwQpp1uMGvAS0YQMmYKVpQ0clD/K0bp
- G8RElQzdN8A755Kn/QGKF+v0aR6hCFqIYvixH6aHJ0oic63tg2tqxLMUSkGfwObeMbhD
- nrvvz3eA/mpkYCax9mbAJpYf4DTXTcU28G8KRunvwz2rTBIae1CSIMM+rNr/VThs4ZyJ
- Ht1A==
+ bh=WwauE5ZM0kisLGt9oTjAk/weInza/bEisGJQ25uq0Es=;
+ b=EOhYfvNgm7Vl/Q2r+/Zt2YBFnxRjEB+Tq0/JrVPEsed0jM2smeV0TM22eKvuIQ2mrR
+ e3tzVVixTRhEfNRa0D1FIYON3V/+5STIbNI3j8JstbxNtcLhWs2kb/3EcPrkoqdJr/N/
+ f7k7UlLv8qe4WFWI+2OqL3x3T13cCZRTTI5b6rfEhJPNQlcxu0EyLmbHrR2JmdHJiL5/
+ S2Job9jWg7hvwIX96APdhKeXWtpzXEL29HKSyqKX01ZZ5IZZq9aesnQ4hLAVLEL2R/MK
+ YAMmnb+O1lAf3juCAq5jZAkAt7sxY1UwekAKKyyHjlaYVfdxKiKPFZzXX//hVl4immBh
+ ay/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796404491; x=1797009291;
+ d=1e100.net; s=20260707; t=1796404494; x=1797009294;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=3b5Jbilybp5zskzJI52VbcaHXInsje1OgMksyE/dj1U=;
- b=wc5hIF5Ncdoy4ALGwBLszBkJWUQiV2XV+znr8jWgY6dEaGFZZfU8LwF+iRXNxqztNz
- BUyXRG8bKiyViJ+gUjJguUk/LzMWddXDMd+PKCe2BtQmO1XIp4raNV9KbOKRXS5nePmV
- 5gOxkA2vU4oVE2lZfU4+U5Jj6exl8vX6jifbymg/l4V7qB1n1ccnkj5G5AlXZJf0riky
- HVTvSmfRqRcQDOJvXAXC0poADx6NslVWNvSBxReMieMCZPFj7YTSwgbZ7REI6sm2w2SA
- nDrkggh0+LKdkRhCtI65aJITCRlXMfkdk3ZikSGt4nXo/dfBhnI1QQsqNrfqM6MycPnL
- KQog==
+ bh=WwauE5ZM0kisLGt9oTjAk/weInza/bEisGJQ25uq0Es=;
+ b=RK2iQdL5dVREXbD/GxNFVIiHHenXB9z8McGy33EDQTMr6FxMLOchuXUvZvUJ0amNs+
+ IyqjI0MRSSl+fajgYILinIldmev1N6LzOTScobkZ2rqm3Md9tGm218gWq2SF2Y2Vhkz8
+ 1s/6hHFkJ/+KEhyHBKJpMI9inE9XAd1krpHueNlZw3gsVdFZG24x6MtUb9whTu+lHAd7
+ q49PW/IL1AAXIyjG2ieMpNLdEW4Llk1ABk6OeebqktULEZwJUSk8Ot/iI96RFdTCGKWt
+ ENs3f3LFy2eNLl8gznA0NHaeBVLihqrmSO8UltW9mNFwGswIpdRqADjIXHB/0t13gxPW
+ xobw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGwnIdT995QPsiFw25TvOBYVCPdkJ9wV4lDDoeFwVgMcMtpDwMq/SMeXLO9iamNC1VaHNoFOH0=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uGvTQijSKBgRMzxDz0Xqhtn+r5qIK/9pHY4mgDlDhIqIRxrqWUN
- hS+cKrfz7YxdL09zzsepyNAzxLeRzj0pZBhJRAX0xSczGwk8epHuSqXF
-X-Gm-Gg: AZFdTZePdz7jxwt79LLlSshERd8S1PrHQAcCnVopqT8ifkHmz7o/qv/NtIsG5D61WML
- StBU8NYhPdshcuHH7hTRuRH3pv49YhrjQO8v0a4GxODEMiLhWa+wyCATBoolE+wT+FBEunJ6748
- M+94GRhQrbp2bfGT2UjoV1b0SKjk+EeWMoHW6bmK58k6Ku4NP32lu/ZmRQkQcUnxvdOQCHcsb9A
- oEjOQ6L+AZxZCBaBFrrSBPINAuu42IFq/1OvS3XIboTvBbauC9k1U0b49Sl808cpk/menRnv/+Z
- lKxdH/nhyHBq4+ysaKGqiyrONEtPVNRbzD/qU3QLt9NhK7k2v3Z25p9pZh4J1CiOCQx3qBBr/v/
- zMhTZ41kQCht8HB+8QZlCKuADYLf0ljRqwisRb7VhufBsS76d7w3PvIxOdUu4x3qEXGz6hpWpDE
- TCBMgSiUcODSP2X2AfoPgjAnv1Scl7XTekXtrtdAw0N/MMqV1awLB3RDtB4fsny9rbz5wwWoR1F
- 3yBAGlYGveXRYLPXKQDhFFNGyLgISqSe5SQ2/SqnfeF00GhVf/9WagAQ5OkhQ6r9LRPohgBxtRd
- s0Fdp8LLvWKDAsfTaoJ0gUmTEO0pkGkzHxhd0ZsHVXNRtpBT9G9VvGOfSGNJR/ouUtw4P/dgOmW
- DsGW46qYDY6K5
-X-Received: by 2002:a05:6000:26c9:b0:4c6:5d10:b9d7 with SMTP id
- ffacd0b85a97d-4d1eced857fmr6022108f8f.53.1796404491222; 
- Fri, 04 Dec 2026 09:14:51 -0800 (PST)
+ AL+hErGdb6bnUv3SeIHXFv50m4FXWrEIZwjtBuOKxNikkGN2PhOLPMzY0FQYmsSqpupW/UqMWpHtvO8=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uE1uNM7eAD2HjUlQK0HyqFmjvrdHCXW2J8u/cvnSh0kBsu8aZIH
+ wbF6qUfIrX+iBsnphjV9MncJDDLvxArdmf+btwPP9qoszMHfAn2lj3Q7
+X-Gm-Gg: AZFdTZeYcQammMZvFiuM//KBvR4qeamin6hJ2u+omVAw3FzZ9gv/L/ezAHMqgy4eB17
+ ZTbvxOCPWYHTFY5/A32HiObi1MUMAY8HhKY1x1HFG8t4E+/9KqJtksbqcoKTrZ6aHSGbd4n2o8Q
+ FKOJOHGhHzDyrzr2E3A1TFVVtxdD1DYiuoYBg7KvCQpAqzz58jeuupG72GR7V7/8G88UUPx44K3
+ iUnnabtyL+1RJRklyBgonRI9rf4LbZTkERVEuTAKKAP/sT/YPjnDSQv8qpkyPzO4VvinPZGpt2y
+ OiaAnY2p245bgoIubSbu18mR3nik4UQk1nlTonq3q11MCP5bAInb40YkkVYmZ3k0oPc5ip3ot6y
+ LhP4dzv7gM3IJrIarM/4BkfH5uKsS7+63u2D011Y65K76c/1t2ZrJzARwWhXDNEWJDVnclDMH/s
+ dcTqpNqyIpvZusgKtPZT0GyALfQ1aQ+/kCs7CgSTGaO7wHYCOZwQMsg+ccF931x0trDygAg3gMw
+ MKQ8OKVAV/cF8VYVcwuj/aPw0iWmryO7QR7HSqXC0rl9AFxempiop4dRuTa8yyQTPoQbqDL2s/r
+ LKyceILr5xvFnsAv+BkOCXgS6y5EMWtPIMmV+jmnqKJKoPc7IfvPRdWKp4oqkbqi20gE4K29bkO
+ u2f19XXR+cgBz
+X-Received: by 2002:a05:6000:29ce:b0:4c8:135e:b43c with SMTP id
+ ffacd0b85a97d-4cf48b3d19bmr8569024f8f.6.1796404494063; 
+ Fri, 04 Dec 2026 09:14:54 -0800 (PST)
 Received: from [127.0.0.1]
  (smal-20-b2-v4wan-173097-cust1152.vm20.cable.virginm.net. [77.97.36.129])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ace7csm5869388f8f.14.2026.12.04.09.14.49
+ ffacd0b85a97d-4d1724ace7csm5869388f8f.14.2026.12.04.09.14.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 09:14:50 -0800 (PST)
+ Fri, 04 Dec 2026 09:14:53 -0800 (PST)
 From: Filippo Falezza <effeffe99@gmail.com>
-Date: Fri, 04 Dec 2026 17:14:44 +0000
-Subject: [PATCH 1/3] lib: image-sparse: Cap the bounce buffer at 8 MiB
+Date: Fri, 04 Dec 2026 17:14:45 +0000
+Subject: [PATCH 2/3] fastboot: nand: Count bad blocks in reserve()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261204-fastboot-nand-v1-1-ca2c67e58c99@gmail.com>
+Message-Id: <20261204-fastboot-nand-v1-2-ca2c67e58c99@gmail.com>
 References: <20261204-fastboot-nand-v1-0-ca2c67e58c99@gmail.com>
 In-Reply-To: <20261204-fastboot-nand-v1-0-ca2c67e58c99@gmail.com>
 To: Sean Anderson <sean.anderson@linux.dev>, 
@@ -156,11 +156,11 @@ Cc: Tom Rini <trini@konsulko.com>,
  Mattijs Korpershoek <mkorpershoek@kernel.org>, 
  Carlo Caione <ccaione@baylibre.com>, Filippo Falezza <effeffe99@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796404485; l=1959;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796404485; l=3051;
  i=effeffe99@gmail.com; s=20261022; h=from:subject:message-id;
- bh=H2YKFZMiEnz/xtYIDWQM9KJLhD8qmJiWbs9vTHbpGHQ=;
- b=NR6K00C/GzwZtdKFxAUeuRwrkAxkfxmXDHdMJoUcVtjBg2xwFFHc26cwEV/FpSnUMaXEofTu6
- oplHx/ENAlaDCyC3NJOqk+GKhJ5+tvZ3sfeOawqCmZne5RJsowIJE/E
+ bh=Nu6elmjzKTLutyjrO6gobaT1m20W8tS1SNoSgsGaCIM=;
+ b=1CS6Rj+QPSKJ1B1Ezh+rXdJoEz9f/4+dW3udHVVV3KbQ0WseLltMdGIuGZc1E9YcquRFe2a7x
+ bwg5Zs7PBqfCXg02uXJLbnXjznN3fC4i5z6CZ9EuvFqRPhdyIYtzk5O
 X-Developer-Key: i=effeffe99@gmail.com; a=ed25519;
  pk=7PPwl4QILojrh+ATB5QOpvXVmmoxaxyLQhrLRLWEL0I=
 X-Mailman-Approved-At: Fri, 04 Dec 2026 18:15:16 +0000
@@ -176,57 +176,88 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-write_sparse_chunk_raw() copies each raw chunk through an aligned
-bounce buffer of FASTBOOT_MAX_BLK_WRITE blocks. That is a block count,
-16384, which makes an 8 MiB buffer with 512-byte blocks. But the
-sparse block size is the storage's, and for NAND it's the page size:
-32 MiB with 2 KiB pages, and 256 MiB with the 16 KiB pages of the MLC
-NAND on the NextThing Co. CHIP. There memalign() fails on the 64 MiB
-malloc pool, and every 'fastboot flash' of a sparse image fails with
-"error writing the image" before anything is written.
+A sparse image describes skipped areas with DONT_CARE chunks, and
+write_sparse_image() asks the storage's reserve() callback how many
+blocks such a chunk takes, so that the next chunk lands at the right
+place. On NAND, fb_nand_sparse_write() writes with
+nand_write_skip_bad(), which steps over bad eraseblocks and counts
+them in what it returns, but fb_nand_sparse_reserve() is still the
+stub from when reserve() was added: it returns blkcnt, with a TODO to
+count the bad blocks. After a DONT_CARE chunk that spans a bad
+eraseblock, the next chunk is written one eraseblock earlier than it
+should be, and so is everything after it.
 
-Size the buffer in bytes instead, FASTBOOT_MAX_BLK_WRITE * 512 bytes
-but at least one block, so that it stays at 8 MiB. Nothing changes
-for 512-byte blocks.
+Walk the eraseblocks of the reserved area the way nand_write_skip_bad()
+does, stepping over bad ones, and return the space used, bad
+eraseblocks included.
 
-Fixes: 62649165cb02 ("lib: sparse: Make CHUNK_TYPE_RAW buffer aligned")
+Fixes: 2c72404687f1 ("fastboot: sparse: implement reserve()")
 Signed-off-by: Filippo Falezza <effeffe99@gmail.com>
 ---
 Hello there,
 
-found when flashing a 1.4 GB UBI image into the CHIP's NAND with
-fastboot: the first 30 MiB piece failed right away. With this patch
-all 46 pieces were written, in two full runs, and the board boots from
-the result.
+the area I flashed on the CHIP has no bad blocks, so on hardware only
+the path without them ran: 46 sparse pieces of a 1.4 GB image, each
+starting with a DONT_CARE chunk up to its data, all landed in place.
+The bad block path follows nand_write_skip_bad() and is untested.
 ---
- lib/image-sparse.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ drivers/fastboot/fb_nand.c | 35 ++++++++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
 
-diff --git a/lib/image-sparse.c b/lib/image-sparse.c
-index 48e5d8ee869..63fa26799be 100644
---- a/lib/image-sparse.c
-+++ b/lib/image-sparse.c
-@@ -55,7 +55,14 @@ static lbaint_t write_sparse_chunk_raw(struct sparse_storage *info,
- 				       char *response)
+diff --git a/drivers/fastboot/fb_nand.c b/drivers/fastboot/fb_nand.c
+index 1d8db1c8b11..c022e87bd86 100644
+--- a/drivers/fastboot/fb_nand.c
++++ b/drivers/fastboot/fb_nand.c
+@@ -130,20 +130,33 @@ static lbaint_t fb_nand_sparse_write(struct sparse_storage *info,
+ static lbaint_t fb_nand_sparse_reserve(struct sparse_storage *info,
+ 		lbaint_t blk, lbaint_t blkcnt)
  {
- 	lbaint_t n = blkcnt, write_blks, blks = 0;
--	lbaint_t aligned_buf_blks = FASTBOOT_MAX_BLK_WRITE;
-+	/*
-+	 * FASTBOOT_MAX_BLK_WRITE blocks of 512 bytes, an 8 MiB bounce buffer.
-+	 * Keep that size for larger blocks: with the 16 KiB pages of some NAND
-+	 * the block count alone would ask malloc for 256 MiB.
-+	 */
-+	lbaint_t aligned_buf_blks = max_t(lbaint_t, 1,
-+					  FASTBOOT_MAX_BLK_WRITE * 512 /
-+					  info->blksz);
- 	uint32_t *aligned_buf = NULL;
+-	int bad_blocks = 0;
+-
+-/*
+- * TODO - implement a function to determine the total number
+- * of blocks which must be used in order to reserve the specified
+- * number ("blkcnt") of "good-blocks", starting at "blk"...
+- * ( possibly something like the "check_skip_len()" function )
+- */
++	struct fb_nand_sparse *sparse = info->priv;
++	struct mtd_info *mtd = sparse->mtd;
++	loff_t end = sparse->part->offset + sparse->part->size;
++	loff_t ofs = (loff_t)blk * info->blksz;
++	u64 left = (u64)blkcnt * info->blksz;
++	u64 used = 0;
  
- 	if (CONFIG_IS_ENABLED(SYS_DCACHE_OFF)) {
+ 	/*
+-	 * the return value must be 'blkcnt' ("good-blocks") plus the
+-	 * number of "bad-blocks" encountered within this space...
++	 * Skip "blkcnt" good blocks' worth of space, stepping over bad
++	 * eraseblocks the way nand_write_skip_bad() does for the data, so
++	 * that the next chunk lands where it would have without the gap.
++	 * Returns the space used in blocks, bad eraseblocks included.
+ 	 */
+-	return blkcnt + bad_blocks;
++	while (left && ofs < end) {
++		loff_t eb = ofs & ~(loff_t)(mtd->erasesize - 1);
++		u64 in_eb = mtd->erasesize - (ofs - eb);
++
++		if (!mtd_block_isbad(mtd, eb)) {
++			if (in_eb > left)
++				in_eb = left;
++			left -= in_eb;
++		}
++		used += in_eb;
++		ofs += in_eb;
++	}
++
++	return used / info->blksz;
+ }
+ 
+ /**
 
 -- 
 2.56.1
