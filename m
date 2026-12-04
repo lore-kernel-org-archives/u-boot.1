@@ -2,117 +2,156 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58BC606A322
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 09:04:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C93B606A322
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 09:05:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=d05cIuwb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=nfoIIN9o
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=a6dgCAgP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s+tNXw45
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 95EC7847E1;
-	Fri,  4 Dec 2026 09:04:33 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 31F1785D0B;
+	Fri,  4 Dec 2026 09:05:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vlBblMURvuT3; Fri,  4 Dec 2026 09:04:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B00AF850F1
+ id 8oXO6BeNqGok; Fri,  4 Dec 2026 09:05:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 68A1285C4B
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796375072;
-	b=CekaaRg8JTGWrTLHXEWmuFTCiakhNEasuTUSn9/aKAh2hPWttsXTSVUS2zCYCkdbWHf1
-	 83zo3UuOBszjljP9CwGNu8biUh04GMQpsVaaXBGtDL3GnwCq4pBxyDHRcf+en9sbQ/P5L
-	 HuwZ+pDWdOdBc298oErHbS1Fsq92nS8PmoAVKlgMf4hV1aUYPTVT7PqgMZ+bzaQeW9yml
-	 0cGTrimQBlPSuNkD3qgfWOu16TUyc+xZ0sY8h/mpj9pOoeSHCqx2nYXJOwUE9/OKzDxrS
-	 wdVHL3Kh/c7cZzqXdIWlFad6mXDW0dlpYM+KsUuuzooap1BtBRV6PRH3LoImx7bD8Xw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796375123;
+	b=FAzNBJxdzOCUw2HojjwQcjIjrsSEXhYPhOmI8CABFYvFENqGb9bHQd1JPVD6FHvIrk58
+	 VC14Qzq2CRvwPtPgQc6/WhvI3Ve9u+KBsRDlt+kud909o6ySp9nsCHFBRfBGIDpKyVbJZ
+	 W7toLfvxM2t+4ixiZh4/3FWCljCu+/jEW3slB64TH/7ygPD7X2XWcnk6QjoAGLTqiAA+5
+	 fTHZJibLIHtQ/dQC/FhQMGhjFpxluFt84zmSc5Nm4KyTgLN0QkZyxhVDMbg2id98d3Eyb
+	 EMQme6t7Dx/y2EhruTXIAVlIaLNIIlQ1oZvopnJMWTy7Ce8i/hN5EqI2/ac8LNEsy+A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796375072;
+	c=relaxed/relaxed; t=1796375123;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=01gztLCD96aM0W1e9HaWJOTi8SPpodAaGyoCzcOf0d0=;
-	b=F52LHVMleGNzg6d0/xylJm2Jhu2Yvx8yZ3OuVL/GqqnsGURCZNcrqtloZDLSgL+v6m9c
-	 zxSddl5i62fF9ZbFfJmTMlSyLlXjPN1EUvlDPdL8gc1pwzP3hczL1SwaKm1RR+n1vID9c
-	 mxsDoEU1W+vTvLYo0gtaXZecYtDcf13U+QQzFjSGpjtBpPFcUCpSu+ejT8Yku7p3F8nZv
-	 DOap3Z+k1MsTZWiMhzCKnk0q4cAsVqXMr6nu/pAQJzN42RT3uO9ZdyIVU3qWuWpYq1eV2
-	 IQPUVrle9PK7cS21TD5c6F3ODgoE7qKmCU9/IP80MLQGWnbqchqYWtJICeGJQnv5NuA==
+	bh=vIdYZr2upKrDeCTZSJRAntS+MuCattPohmPjLkWMxog=;
+	b=P/77X+XhE5g6ui3Y7UbjTESF/8HA1LGUgtpKANto/RBhSjivFFMMygHOTGl9IGRWoXFA
+	 pLE5K0uuL7+EchGIOp8YZACRwggY1S3Fd/yLGioSrXqPv6USJuU3HfaFEFSuwk0KKt+Bb
+	 hbGYhb69dpp3OEHs2s+EBNP+eRSy1sk5Q3cE4tquOThcnf6YNWGXaAWrLcC6x5g2/5wi8
+	 QcMTVkYi0VGxyIYgQuSbquHsPdsC3aKPAlSYKL8JnpMxDQV0usCC889LMkBLf4diRPdgN
+	 WU8P1dCcD0p8GHZNy1SD3VdSHTwHfOeqfnosmrstxX8KHB3iUzgZ1P2j3J1IDRCbC6A==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796375072;
-	bh=01gztLCD96aM0W1e9HaWJOTi8SPpodAaGyoCzcOf0d0=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796375123;
+	bh=vIdYZr2upKrDeCTZSJRAntS+MuCattPohmPjLkWMxog=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=d05cIuwb8FV9bYJY0XuUW/AUsKooSKL27hnVs0UnV7Re6LchYNVt6FqwkPAVl6keA
-	 QO4X1hC67+akFvTKf1wrbBStyUFgJtnsF4yK2+Y41zHA2q6QwKMDrpOTJ7sEUgfZTq
-	 ybP3K7y5/U45Zwt6ZwX2iqRtl1VSARltMt6tZ/DZBo38HIOPHB1CtQVDEkXeLTs1JR
-	 tMeiCct43iNOBdWXEOg+zbvuGMepjVvOv6mhOR57Tk08a9d8uT0oqgKxfcYJS117Zo
-	 +9LOSMxAf5s30Zo0O6HNsDdGLmAyKclWWTouLYZySK9Sbik5kaFLKfDt/i76I/lIR9
-	 Z68eAZ6oEn//g==
+	b=a6dgCAgPLzPM4VUEnyxqH3wk4TjMliCs+jF9Ju1nJVFY4PqBU5fe8CngMpp77DX/S
+	 XewkdQobzN5FnH4vQUleofqwCgHWrE09uxQaQ5hOhGiuJQaCfSMyE1pfB7wu26vZ8W
+	 BuwWL0Pk683K8keYmoo1SgUmZUqkx8x6UJd9o5o42wWJVi22fXFzKw8KNi1BytrWXt
+	 XORciH5y4zK+CKWEQU3+eoAByz5Ap0ilBf2kps/7gIb7gnaL+PptG0TUq17w9Y3rMK
+	 frOGYREnNk/TWIjqt5sG3OlkwUR+sAaY00vx/2cmQgk3fWv1OUWCziEi/3QQYSLQni
+	 f+pHWE2zyNcAA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B00AF850F1;
-	Fri,  4 Dec 2026 09:04:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 68A1285C4B;
+	Fri,  4 Dec 2026 09:05:23 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 7EF6833E
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:04:30 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id E281F2FF
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:05:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 70C1340929
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:04:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C8C2240D9B
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:05:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aMm6nuzRlmN7 for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 09:04:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 80FA6408F9
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.182.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
- helo=sender5-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
- receiver=<UNKNOWN> 
+ id AqahK4Ewrq5T for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 09:05:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D1EB640D78
 Authentication-Results: smtp4.osuosl.org;
- dmarc=none (p=none dis=none) header.from=pigmoral.tech
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
+ envelope-from=mehmet.fide@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
- dkim=pass (1024-bit key) header.d=pigmoral.tech header.i=@pigmoral.tech
- header.a=rsa-sha256 header.s=zmail header.b=nfoIIN9o
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
- [165.173.182.15])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 80FA6408F9
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:04:28 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=nfoIIN9o8FacKcvMpZJNyDWNfq0qgm4M/E0S3dxTzQyxL1qhT40nP9S7IEdQag0bxx2B6SDyA9EYQOePd7tJHqmXYP5xr/WTl2sDlyPEgynIKLdqZ1NAcVRbgtAADCr0HTxBSk6I/0nNTpQqvaFMuL5l1lERQwQDNBHxOq7S+/4=;
- c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
- bh=01gztLCD96aM0W1e9HaWJOTi8SPpodAaGyoCzcOf0d0=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796375040227604.1259026557341;
- Fri, 4 Dec 2026 01:04:00 -0800 (PST)
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=s+tNXw45
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D1EB640D78
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 09:05:19 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4c3f0acc1easo459756f8f.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 01:05:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796375118; x=1796979918;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=vIdYZr2upKrDeCTZSJRAntS+MuCattPohmPjLkWMxog=;
+ b=s+tNXw45HCV+lL5MiDmTV2GgQruYDeFH1Q8OnRneUdGK89YL4uFSdugCUN9kkW4jRU
+ PM1D0huC/eyxAuF1w+ji25Bdl3GZnpAeAXmFz5UixFFUnRbfE1PFVdQKRkJmqx1KAkov
+ 2dnvQkfQ0JBCG6czHBseIW23QsKXW8RI003Va/6qQtgcJiYIZJUkDaasldrw/3PdPoLX
+ EfspKSWVag6Y5NrJ50ThYyCJpJ1WewIIs2RJwmnhoLRaKinqsXLTXxYRBmK7KJN1SZat
+ Rf+vlBj7S9XoDr2yfi7lCAa4M/DJLVP0p6FubTvS4VX91SsAUV3LmIezRwZtz5xAR+dg
+ gqmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796375118; x=1796979918;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=vIdYZr2upKrDeCTZSJRAntS+MuCattPohmPjLkWMxog=;
+ b=k5YbmOgrCcdEsJpT4+XgHm8y5pC5H+ro74GUQKwUg0qBmyaF2l0ONLd0xAxA9daPuf
+ hfwxtauyGAFtLN8UY2H9URDoAnyyovNf+mxs8A4e8cpFF1MsZFbrmVVBIK6wJmT2KsXc
+ +t0YI+rolmuBrjmeTBX8kHvIOu3HQTMg/TG6OeYnIgHb+rtzr1xva8ilpkqUULPcFGoX
+ 2X7KbGF0JdQfmkJhJR41QbXbQ/gDkyd9q89cTY5p2OHcQ5tsNVvZbmJ4TUwI3ZzG/1TG
+ MYOoNvhtV8whKPxOwpuWy/2Xq1ucU92Fg0Iuyp9BH6qKUQoliRCevOfZOu7tBuAfwgzW
+ +bvw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFHfuShu89MPSc7TsLU+eY26GvKp/jV0drGSq0PagaOYjldUGK+VJbT7432xbyunn/KT+MOjPM=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+1Soat284SIoePxmwDhbdhcYk9WcbcRUYotvS9TrutxdVQfUmn
+ qpt5BQjrrZ6hapg9XMLGHk7XqPH4t7Md0Oz5fXx17SABY+RlXLhvt9sW
+X-Gm-Gg: AZFdTZcZRUQEVJkrozneuS5C6JmIBfMGmOT5GMKI7294msRJtmOWORru0EWLdc4zRxN
+ WH10IBG/IcGGgvYDZekOaRqKsuFZIMvD1w0uEgnrfNp5b3U2bsIrwomBf/YzcWYXqYhm2aa6TX8
+ 169G2DY00Vd6ZzeFZLi19ghhZwxMANi4Hj+ywRVkcEqHMyIcEhGk4sk0SX250V/HJtdkwCFM/cO
+ bkDWLtb12/8lqwJhIB5H9L/nBPp1acZbbNlj1JDTuSKY2vI1Bq20isH8DVkL2xbQ09ke7H3sVyI
+ aSJRe1YEu7IPlgQOcCa3EhBSALOe7VxZWPZ39pMotL+PlMrWduD1AvCWcdr1/1mOeueVCBX/dzQ
+ rX/jj+c0Om0ZqE6SqjKrlnyrTzj9qTVMvtIr434rz32O63EYPtii84ALFcveaJOudaOiheEFRzt
+ BBAs3Sol5fXYkBefVKDW/8PQuujVEL4Hjh+4ohCwBpO8s1ID3/JdD7SddLJzYmHTE7rd/HMx3ys
+ 9MSOWq2HSzLRohG3DdseSKGV8ju75YnD3dmK+gxNE9m3TKGOtKueob78Ew1OuaxtRVoO2LPafaW
+ vQy8JPfw/wMuXECZ+NFy7iR5szthyS04uaI=
+X-Received: by 2002:a05:6000:18a5:b0:4b8:6c3e:95f5 with SMTP id
+ ffacd0b85a97d-4cf4cb7f9fbmr10462632f8f.30.1796375117912; 
+ Fri, 04 Dec 2026 01:05:17 -0800 (PST)
+Received: from deb05.proceq.com ([213.160.61.66])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d16e1a59a3sm4087946f8f.7.2026.12.04.01.05.17
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 01:05:17 -0800 (PST)
+From: Mehmet Fide <mehmet.fide@gmail.com>
+To: Marek Vasut <marek.vasut+usb@mailbox.org>,
+ Fabio Estevam <festevam@gmail.com>
+Cc: Lukasz Majewski <lukma@nabladev.com>, Peng Fan <peng.fan@nxp.com>,
+ Stefano Babic <sbabic@nabladev.com>,
+ "NXP i . MX U-Boot Team" <uboot-imx@nxp.com>,
+ Tom Rini <trini@konsulko.com>,
+ Francesco Dolcini <francesco.dolcini@toradex.com>,
+ Stefan Eichenberger <stefan.eichenberger@toradex.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ u-boot@lists.u-boot-project.org, mehmet.fide@screeningeagle.com
+Subject: [PATCH v2 1/8] clk: imx: pllv3: add the PLL types of the VF610
+Date: Fri,  4 Dec 2026 10:05:08 +0100
+Message-ID: <20261204090515.2230210-2-mehmet.fide@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261204090515.2230210-1-mehmet.fide@gmail.com>
+References: <20261204090515.2230210-1-mehmet.fide@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 04 Dec 2026 17:03:50 +0800
-Message-Id: <DNBTSWKTZEUU.3GLO9A06DDC7K@pigmoral.tech>
-Cc: "Junhui Liu" <junhui.liu@pigmoral.tech>,
- <u-boot@lists.u-boot-project.org>, "Yao Zi" <me@ziyao.cc>, "Hung-Chun
- Tseng" <alan.tseng.cs@gmail.com>, <u-boot-spacemit@groups.io>, "Tom Rini"
- <trini@konsulko.com>, "Yixun Lan" <dlan@kernel.org>, "Udit Kumar"
- <u-kumar1@ti.com>, "Bin Liu" <b-liu@ti.com>, "Tim Ouyang"
- <tim609@andestech.com>, "Leo Liang" <leo.liang@sifive.com>, "E Shattow"
- <e@freeshell.de>, "Eric Chung" <eric.chung@riscstar.com>
-Subject: Re: [PATCH v2 2/5] riscv: spacemit: k3: Add SPL initialization support
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "Anirudh Srinivasan" <asrinivasan@oss.tenstorrent.com>, "Guillaume La
- Roque" <glaroque@baylibre.com>
-X-Mailer: aerc 0.22.0
-References: <20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech>
- <20261203-k3-ddr-v2-2-44ee34164537@pigmoral.tech>
- <179632113397.1655575.325906576681536214.b4-review@b4>
- <nt2rz7gn2nfds7diosawqmqscblmgehgcqya5ev5vugk7awy67@ffjwfdfawra6>
-In-Reply-To: <nt2rz7gn2nfds7diosawqmqscblmgehgcqya5ev5vugk7awy67@ffjwfdfawra6>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,81 +161,96 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Anirudh,
+From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-On Fri Dec 4, 2026 at 8:09 AM CST, Anirudh Srinivasan wrote:
-> On Thu, Dec 03, 2026 at 07:05:33PM +0100, Guillaume La Roque wrote:
->> On Thu, 03 Dec 2026 14:26:31 +0800, Junhui Liu <junhui.liu@pigmoral.tech=
-> wrote:
->>=20
->> Hi Junhui,
->>=20
->> >
->> > diff --git a/board/spacemit/k3/spl.c b/board/spacemit/k3/spl.c
->> > new file mode 100644
->> > index 000000000000..390ec9e73d77
->> > --- /dev/null
->> > +++ b/board/spacemit/k3/spl.c
->> > @@ -0,0 +1,97 @@
->> > [ ... skip 75 lines ... ]
->> > +{
->> > +	int ret;
->> > +
->> > +	ret =3D setup_ddr_plat();
->> > +	if (ret) {
->> > +		printf("DDR identification failed: %d\n", ret);
->>=20
->> The cover letter changelog and the commit message of 1/5 say the
->> driver falls back to MT62F1G32D2DS when the part number is missing or
->> unsupported, but the code only does it for an unsupported one. When
->> the EEPROM has no part number entry, read_ddr_part_number() returns
->> -ENOENT, spl_board_init_f() returns the error here and SPL panics
->> before the driver is probed. Either this error path or the description
->> should be updated.
->
-> Also to add, if read_tlvinfo_tlv_eeprom() fails, the error it returns is
-> passed along directly and the DDR initializaiton failed message is
-> printed.
->
-> I was testing this series out on the spacemit-k3 QEMU machine [1] that
-> doesn't have I2C implemented yet and it fails like this:
->
-> qemu-system-riscv64: Failed to get sd
-> qemu-system-riscv64: Booting from SD failed, trying NOR
->
-> <debug_uart>
-> clk_register: failed to get external_clk device (parent of espi_sclk)
->
-> U-Boot SPL 2027.01-rc2-00190-gf895ace2d7f9 (Dec 03 2026 - 23:50:29 +0000)
-> DDR identification failed: -19
-> spl_board_init_f() failed: -19
->
-> resetting ...
-> reset not supported yet
-> ### ERROR ### Please RESET the board ###
->
-> [1] https://lore.kernel.org/qemu-riscv/20261129-spacemit_k3-v2-0-462c0784=
-63e9@oss.tenstorrent.com/
+PLL1 and PLL2 of the VF610 are fractional PLLs, and PLL3 and PLL7 work
+as the USB PLL of the i.MX6. Add both types, as the Linux driver does.
 
-Thanks for your work and for testing this series. I'll also test on this
-platform during further development.
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+ drivers/clk/imx/clk-pllv3.c | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
 
->
->>=20
->> Thanks,
->> Guillaume
->>=20
->> --=20
->> Guillaume La Roque <glaroque@baylibre.com>
-
---=20
-Best regards,
-Junhui Liu
+diff --git a/drivers/clk/imx/clk-pllv3.c b/drivers/clk/imx/clk-pllv3.c
+index 4a3f1d088dd..517f4797aea 100644
+--- a/drivers/clk/imx/clk-pllv3.c
++++ b/drivers/clk/imx/clk-pllv3.c
+@@ -22,9 +22,12 @@
+ #define UBOOT_DM_CLK_IMX_PLLV3_AV	"imx_clk_pllv3_av"
+ #define UBOOT_DM_CLK_IMX_PLLV3_ENET     "imx_clk_pllv3_enet"
+ #define UBOOT_DM_CLK_IMX_PLLV3_GENV2	"imx_clk_pllv3_genericv2"
++#define UBOOT_DM_CLK_IMX_PLLV3_SYS_VF610	"imx_clk_pllv3_sys_vf610"
+ 
+ #define PLL_NUM_OFFSET		0x10
+ #define PLL_DENOM_OFFSET	0x20
++#define PLL_VF610_NUM_OFFSET	0x20
++#define PLL_VF610_DENOM_OFFSET	0x30
+ 
+ #define BM_PLL_POWER		(0x1 << 12)
+ #define BM_PLL_POWER_V2		(0x1 << 21)
+@@ -271,6 +274,27 @@ static const struct clk_ops clk_pllv3_av_ops = {
+ 	.set_rate	= clk_pllv3_av_set_rate,
+ };
+ 
++static ulong clk_pllv3_vf610_get_rate(struct clk *clk)
++{
++	struct clk_pllv3 *pll = to_clk_pllv3(dev_get_clk_ptr(clk->dev));
++	unsigned long parent_rate = clk_get_parent_rate(clk);
++	u32 mfn = readl(pll->base + PLL_VF610_NUM_OFFSET);
++	u32 mfd = readl(pll->base + PLL_VF610_DENOM_OFFSET);
++	u32 mfi = (readl(pll->base) & pll->div_mask) ? 22 : 20;
++	u64 temp64 = parent_rate;
++
++	temp64 *= mfn;
++	do_div(temp64, mfd);
++
++	return parent_rate * mfi + temp64;
++}
++
++static const struct clk_ops clk_pllv3_vf610_ops = {
++	.enable		= clk_pllv3_generic_enable,
++	.disable	= clk_pllv3_generic_disable,
++	.get_rate	= clk_pllv3_vf610_get_rate,
++};
++
+ static ulong clk_pllv3_enet_get_rate(struct clk *clk)
+ {
+ 	struct clk_pllv3 *pll = to_clk_pllv3(clk);
+@@ -333,6 +357,12 @@ struct clk *imx_clk_pllv3(struct udevice *dev, enum imx_pllv3_type type,
+ 		pll->div_shift = 0;
+ 		pll->powerup_set = false;
+ 		break;
++	case IMX_PLLV3_SYS_VF610:
++		drv_name = UBOOT_DM_CLK_IMX_PLLV3_SYS_VF610;
++		pll->div_shift = 0;
++		pll->powerup_set = false;
++		break;
++	case IMX_PLLV3_USB_VF610:
+ 	case IMX_PLLV3_USB:
+ 		drv_name = UBOOT_DM_CLK_IMX_PLLV3_USB;
+ 		pll->div_shift = 1;
+@@ -389,6 +419,13 @@ U_BOOT_DRIVER(clk_pllv3_sys) = {
+ 	.flags = DM_FLAG_PRE_RELOC,
+ };
+ 
++U_BOOT_DRIVER(clk_pllv3_sys_vf610) = {
++	.name	= UBOOT_DM_CLK_IMX_PLLV3_SYS_VF610,
++	.id	= UCLASS_CLK,
++	.ops	= &clk_pllv3_vf610_ops,
++	.flags = DM_FLAG_PRE_RELOC,
++};
++
+ U_BOOT_DRIVER(clk_pllv3_usb) = {
+ 	.name	= UBOOT_DM_CLK_IMX_PLLV3_USB,
+ 	.id	= UCLASS_CLK,
+-- 
+2.56.0
 
