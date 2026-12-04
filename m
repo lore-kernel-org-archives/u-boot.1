@@ -2,124 +2,150 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0971606A682
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCC9606A32C
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 17:41:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cYKX+lfk;
-	dkim=pass (2048-bit key, unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=a8PqN28B
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wBVitTK1;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=GsYpMPfm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A723380E70;
-	Fri,  4 Dec 2026 17:24:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A38CF81EE9;
+	Fri,  4 Dec 2026 17:41:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mT-0K2BDkwKs; Fri,  4 Dec 2026 17:24:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5EF9A80E45
+ id 4Vz_xh1UGums; Fri,  4 Dec 2026 17:41:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9DF9381E5B
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796405093;
-	b=eiAt/fuG2C0P904+cu3aJH/QiF/2PZGyHHvK7RbF1pJHpj+8DE0VCa9j09xBvB+hV8Lv
-	 /+1bbZFZxJXdiDV5z6lfFumMWRarsce4Ew8R9KNJQmhk2mGYHubJga47gZQxVTAzq91Gs
-	 aUaPwcTW02Otm4MEMUKzMUKIeJG/FmVv2eL5as8S6e39z5EHEgjs7oqNw769tRKj4ahj9
-	 PsyFk8WrHWTrJhjJzuJWeGPNpSboeRZJFtuo6goj+EC+NZ7drWmgRs1UzrvO8b2Trnw5B
-	 +nzSk9AcEWcpglj1J/eZQpDTOOGK4nKKPj84fn8dBEcE48NkW4k+GhXcuSuzKkdc25g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796406092;
+	b=ef3wYdlL0ZWHWkqCKpxITcRPsnrHJZ8tmOpJkNL7QPZuEjki/e57iq1HqDPWC04Qz7Bt
+	 XOBR8LlBcVxIVnv+RPYZkuC0Dn2eP472ZxLaFA95SaUcfS937zdkZY82ivhusJRNZOy3I
+	 Ex1t/nEKTjK3imIImEDdrRYTk5uyZpOAb92NjbJIWpHYkKDo+vgbiXMpWfoKAn30feCsT
+	 9OEAFscV7fJhr4Be1iXb5/a0EGMq7djY6IaqeyP+1KWCzF/hcgKeLQGAefpLzTMqDq+xi
+	 Xiv8YvA+LK2u7gzoYp+54YBkIPyvCfmnXLlCNsq/gZrBrchjJpqiXA4pIZvx1DHgL5w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796405093;
+	c=relaxed/relaxed; t=1796406092;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Infomaniak-Routing:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=VM7UWCoYgoiEOwTQVVgIxXiN1F69SRs9f+qHJybASkw=;
-	b=mSHzUwMoie0VvuVn9BdFE/Zufyc1I5vQn8fGcmV/Q8aJzO+g3+b3h4qbc7CHitVaUIil
-	 fCOJJkqnF7+jneTbQnVgWiOu9uvk+0TZ9W1FTPcRbbatfIa9ps+Y/Zr3TmEPbtMfXjjg4
-	 7jNJnlhNrRwmeMhDsATYT86XIH5TLEbfI31lBpBqP3L7Zt/sHixArV96/81zZ7QXmWaX7
-	 UqjZbiHZiR5AxTmvJZ1VMsLdJKHxXqLZepa9xnRuxXLBq5onSJFixSebRmI9i2S4yvAj7
-	 W6QflI2HPpA4ADR+1Rs2F343qkvsEHKNyvIMQQDBHApAqIXfEDgy80EMswxc18NSEtA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=rFZrn+32xjkrc1GxoEMG5JVzEyBxyvwnMWIoKb1fwOY=;
+	b=DzU4MROAT/gm06+ls5Q5BOe45kWtdielE77TYusDNQSSef2IVKij23ERjWC/kfuOsL/X
+	 FvaIuI/4/PQy0xhAVB46GSBz8rbjM6Un3YKm1/lhDaVSZaTuISsEVxBcr/C/r5B+1y+kd
+	 Wfjft7wQgOma9jweP0nJAy4tmtEW9DNtsxZ7x2f633xO3XuUUpLNgzhRN8oGLWkJhM97z
+	 tTANuXLrHgxDuc0BGBmyruXpf5spxC6h1DwIhIaZ+EhQa5WUrUfxuaSCOXpQPGGzlBmYL
+	 A9LKGvbY/ywx5oPvNI6Gz7sZpnKGcRdM8jZ0Q2mPeVApLMXtZ/MjUs/Tkz4ozwgblWw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=0leil.net;
-	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=a8PqN28B;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796405093;
-	bh=VM7UWCoYgoiEOwTQVVgIxXiN1F69SRs9f+qHJybASkw=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796406092;
+	bh=rFZrn+32xjkrc1GxoEMG5JVzEyBxyvwnMWIoKb1fwOY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=cYKX+lfkkvizebv04O80Q2/cec3XyrFUuBz2xngUXRXhhHqtsmU21FAc/jhOFJbpP
-	 NbsWKgIjutHQnzGs6R9WnjNVr4x589yNxlxHUB956YR34w9OodNxWRIKblDTOCahrM
-	 VPL81INCCgCUVBcJBb8hQcXcIjJwQpKrIqushm6igsFT0JYujUUBTGjlBKXkL/F5FS
-	 DXam3feXc1qQ0KiHRGlaa7s1ykDHl4nneQXGjs0PReGMwDpalvIJUTEbbprBe6hN4I
-	 G3z6dFb8vxu8xz/Xy2w10QZFFVO7AbZFYP2YiNLyXzgcs1nsSRcetQZD8D9QlnhNw2
-	 8H6wC/40/7S8Q==
+	b=wBVitTK1UAjNHTGIV1CRhgk8Wqa7Hvq6s7f4uj4tkD3FRV7poKtc6tJVu63lGtK9p
+	 AX+HC2961LCYKgBE96dyQiSi86VKWWNIObihLSwk+ly9lmsbMxmdxR4seuPft/EHiK
+	 WcE9JbuSeExQQLUInPA9N4cfd/LaENsZh+FUT39IYn3HhLI/VduG8IIO4OcE1gaEb2
+	 ZggdrZ26HrAAlc3cVEnGuDKSHPRMXJmlzOqpuPZNOKQkdU2PZlQXakhe70iEDZ1Rlg
+	 P1BIcvhekk64f0zs1SGGCPP6ldtZSdpaHpTPfgvXtjdq3LP35Wm9bNTONHhfs6EjG1
+	 HYhVEMsgoBDnA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5EF9A80E45;
-	Fri,  4 Dec 2026 17:24:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C3A8EBF4
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:24:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9DF9381E5B;
+	Fri,  4 Dec 2026 17:41:32 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 81794784
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:41:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A9981805AC
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:24:51 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 66F70607ED
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:41:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Os-lHsZ-NKtX for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 17:24:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5723E80E42
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2001:1600:19:38e0::bc0a"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id akP3UBbX34wM for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 17:41:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3ED3A607EA
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::233"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:1600:19:38e0::bc0a; helo=smtp-bc0a.mail.infomaniak.ch;
- envelope-from=u-boot@0leil.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256
- header.s=20231125 header.b=a8PqN28B
-Received: from smtp-bc0a.mail.infomaniak.ch (smtp-bc0a.mail.infomaniak.ch
- [IPv6:2001:1600:19:38e0::bc0a])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5723E80E42
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:24:48 +0000 (UTC)
-Received: from smtp-3-0001.mail.infomaniak.ch (unknown
- [IPv6:2001:1600:4:17::246c])
- by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jgyzc6ZkBzybR
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 18:24:44 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796405084;
- bh=VM7UWCoYgoiEOwTQVVgIxXiN1F69SRs9f+qHJybASkw=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=a8PqN28Bxbfi6wW0HzY0RCsaN0V8gy6/TaKHxOkenwsTotR9XPnDIxCa67P1GkjNZ
- 7tC24CxDDPjzdvBPuwNL9SctkxAGuYzLb9MiFWPRisU1SGN2MVk/bkHyuDmPylYyCu
- KYp7pKbxAZMb0AmrPYncFo9i6MEz3MAs/PhkuY5yADyXroYtiZViIunx4gxoPI53ds
- cOU2rxnzZ5SsZxXseH/SRUzOL95ERcgzWSZuNs48DZ/Tim4vci3cvO3xsqPgjIfHxv
- NgcFlygQ8Syl4VAb3vW4Nyk/ZImxnvVmlUD04MTk6ywiZbJzTRb/IfoTZH6bpYmLk9
- UcwADx2TL4Cww==
-Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jgyzb1Pfczmvk; Fri,  4 Dec 2026 18:24:43 +0100 (CET)
-Message-ID: <c059b590-88a9-4eca-9fa5-231b1006fb76@0leil.net>
-Date: Fri, 4 Dec 2026 18:24:42 +0100
+ client-ip=2607:f8b0:4864:20::233; helo=mail-oi1-x233.google.com;
+ envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=GsYpMPfm
+Received: from mail-oi1-x233.google.com (mail-oi1-x233.google.com
+ [IPv6:2607:f8b0:4864:20::233])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3ED3A607EA
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 17:41:28 +0000 (UTC)
+Received: by mail-oi1-x233.google.com with SMTP id
+ 5614622812f47-4e4a4d77e5bso1637896b6e.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 09:41:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=konsulko.com; s=google; t=1796406087; x=1797010887;
+ darn=lists.u-boot-project.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=rFZrn+32xjkrc1GxoEMG5JVzEyBxyvwnMWIoKb1fwOY=;
+ b=GsYpMPfm1pUDcKs7l8lOnu1vhToF3P4P/pI1hBLvbsCxczR0AN38lPNEf4XQcSn2y4
+ Q2VRJ0lzK63PLkxEH7gaQlFSMa1CqFwCE0ODqvl1AyIVYnmj2cGr0e36AD+BjeZAx7Cm
+ OlcoQysMfqPdw8n5/19AcEu/T8zatO4bQVwlk=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796406087; x=1797010887;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=rFZrn+32xjkrc1GxoEMG5JVzEyBxyvwnMWIoKb1fwOY=;
+ b=cXdQBVP6tpanbKvMYqBksTE9wmZZBUfjy8y4Ws17XlGvcMTxO/WFzspDQcqzshTctN
+ q9iJFzaUYy2Jkv3QSDQdnAucyMQzYRn8Od6L9TydluB2gAqpcwLXKUYZgUgek+v5UdsV
+ SqXJRAXkbGcrvflkjU6T/Csfyxv3rlrXpYmKgtn9kt5SS1B1iJ2j3RPvjqUieglvtPju
+ TBOkMl56DyPTd9ECggTvwgZRlyK35m/MqlrYVRQ/Bar/Zehso/FVqsB3YKxswvBucnEl
+ s/6WUKJy5fcrA3wfy1kUE9vTes72DRtFTVpQ4i90WTKYDnCN1wWmOEMveBhcFsZbkokw
+ x9xQ==
+X-Gm-Message-State: APuU4Z8PrLm04wPp6LB+pMOkFtvtG08hOytBsdkS0/84lcuDE6nfc6bN
+ Jz8zT0ZCWolubl5xFiCK7XCbDE65iBfromLkbaacO365CpkL/2qiOCaOPUKsOCaU8zU=
+X-Gm-Gg: AZFdTZfDNLtag9eByKQXuI8hbCJg7vEAYXU+34OOgCHVwmnc/KCBPIsFi8AqZj4q+0b
+ jOyXLDJpZpc68kWDk/mjJUPiT4qLEl3B9Kc2VSfKcUHPg1h+QM6ThnkrVLPdM/xKLt23aTp8lqj
+ fC/UopGXX8qGbiRSohuz7+t9/dK9dJ0lOKdcbdqCjteMkuR18E/u5Oq0KagsQbHTSvp5ImXrSX4
+ QG8nrVN7xNjrMJcpUjRf8xhfTgXVQeMbI0bUTwwSbQHOGid2++awxQkpbUQdYoInU1ZIfF4xbHc
+ fEhPH3Neo9/5644P/DMPKxGgR4kZkMUHJUJerzqPVznGz9nn3Vs/wtMtRYhvxMlgeHMgvtilAwZ
+ FZLvOdpVRBw32kLXhKa8N3z7aHAzVhXM3WMw7K28OQUy67HdtSzW1ohE1JWrFR02M7Gdemele9Q
+ 9AhgkFg+g4FUuj5YgpRwGtij8mzxN0847yWY5JYQSjNjPnw6M15xSnhLFaIizmutu/Vhk37sXol
+ MX1fLudpYJ6jDWBS67srocnlKv8syQ8Sen64F73zDlA0zWyMNU8YScF/pmBexuAsVp27retHagX
+ rE5IvBlfggLjti5vG5QORWjYxnh46mWnVXUsy5Ue3Pck2YdtonmICXlBvQf/dCODK4n4GSPcc6J
+ goZZZ8df/kdq8l6XdTTFuELjb4D7K5D2Zpo5bDheLDEzY0xUwuRdvpf8S/NOyCx/wLiCtJUvEvN
+ +HWJTU/AWTIzL4Fi6JOfMI7GXT9F2IQA==
+X-Received: by 2002:a05:6808:bc1:b0:573:9bd:3ff8 with SMTP id
+ 5614622812f47-57f20858abcmr2034687b6e.33.1796406086826; 
+ Fri, 04 Dec 2026 09:41:26 -0800 (PST)
+Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-57f1f66752csm2005117b6e.3.2026.12.04.09.41.25
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 04 Dec 2026 09:41:26 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:41:23 -0600
+From: Tom Rini <trini@konsulko.com>
+To: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+Cc: u-boot@lists.u-boot-project.org, Daniel Golle <daniel@makrotopia.org>,
+ Quentin Schulz <u-boot@0leil.net>
+Subject: Re: [RFC PATCH] boot: fit: Accept Rockchip 2017.09 signature layout
+ per key
+Message-ID: <20261204174123.GG3176972@bill-the-cat>
+References: <20261204023749.159339-1-congthanh.ml.2509@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] rockchip: Use one memory layout for the default
- load addresses
-To: Alexey Charkov <alchark@flipper.net>, Jonas Karlman <jonas@kwiboo.se>,
- u-boot@lists.u-boot-project.org, Quentin Schulz <quentin.schulz@cherry.de>
-Cc: Tom Rini <trini@konsulko.com>
-References: <20261023-rk3576-load-addr-v2-0-d2a42a1e90df@flipper.net>
- <CAKTNdwFiLosr+8DiXpsvLkVu77hgGC1VUcmBbcp9CGCK58qAnw@mail.gmail.com>
- <CAKTNdwG_6TOtGhgm7TbfLT=wf9HU76acdGzvGLABgXAKeQ+mvQ@mail.gmail.com>
- <CAKTNdwGxsfn3jE+Bp87p5nai+aSFsAiEC_3HvcBnPWNx7OGN-Q@mail.gmail.com>
-Content-Language: en-US
-From: Quentin Schulz <u-boot@0leil.net>
-In-Reply-To: <CAKTNdwGxsfn3jE+Bp87p5nai+aSFsAiEC_3HvcBnPWNx7OGN-Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="L14R3pmimcy/tFwa"
+Content-Disposition: inline
+In-Reply-To: <20261204023749.159339-1-congthanh.ml.2509@gmail.com>
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -129,124 +155,142 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
+--L14R3pmimcy/tFwa
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-On 12/4/26 5:40 PM, Alexey Charkov wrote:
-> Hi Quentin,
-> 
-> On Sun, Nov 22, 2026 at 10:27 PM Alexey Charkov <alchark@flipper.net> wrote:
->>
->> On Mon, Nov 9, 2026 at 6:10 PM Alexey Charkov <alchark@flipper.net> wrote:
->>>
->>> On Fri, Oct 23, 2026 at 6:36 PM Alexey Charkov <alchark@flipper.net> wrote:
->>>>
->>>> v1 moved SYS_LOAD_ADDR on RK3576 only. As Jonas pointed out, the other
->>>> SoCs using ROCKCHIP_COMMON_STACK_ADDR share the same DRAM layout, so this
->>>> version gives all of them a common SYS_LOAD_ADDR default, and applies the
->>>> same treatment to the default environment, which so far came in three
->>>> different variants.
->>>>
->>>> The resulting layout, as offsets from the start of DRAM:
->>>>
->>>>    0x00000000  SPL, then TF-A from 0x40000 (first 2 MiB reserved)
->>>>    0x00200000  SPL: RAM boot FIT (SPL_LOAD_FIT_ADDRESS)
->>>>                U-Boot: scriptaddr, pxefile_addr_r, fdt_addr_r,
->>>>                        fdtoverlay_addr_r
->>>>    0x00600000  U-Boot: kernel_addr_r
->>>>    0x00800000  SPL: U-Boot proper (TEXT_BASE)
->>>>    0x03b00000  SPL: stack, heap and BSS, up to 0x03f88000
->>>>    0x04000000  SYS_LOAD_ADDR (SPL staging buffer, U-Boot loadaddr)
->>>>    0x05000000  U-Boot: ramdisk_addr_r
->>>>    0x0b000000  U-Boot: kernel_comp_addr_r
->>>>
->>>> SPL stages the data of a GZIP or LZMA compressed FIT image at
->>>> SYS_LOAD_ADDR before unpacking it. On PX30, RK3328 and RK3399 the old
->>>> 0x800800 has sat inside U-Boot proper since TEXT_BASE moved to 8 MiB, so
->>>> enabling SPL_GZIP or SPL_LZMA there makes SPL unpack U-Boot over its own
->>>> input. Elsewhere, the old values cap a RAM boot FIT at 6-10 MiB. 64 MiB
->>>> is the first round address above SPL's own memory, which already caps a
->>>> RAM boot FIT at some 57 MiB, and still leaves room to stage into on RK3506
->>>> boards with 128 MiB of DRAM.
->>>>
->>>> The environment layout keeps everything up to the ramdisk below U-Boot
->>>> proper relocated to the top of 128 MiB of DRAM, and keeps loadaddr out of
->>>> the windows the other addresses need. On larger boards that trades some
->>>> headroom: 74 MiB for the kernel in bootstd flows, which never use
->>>> loadaddr, and 96 MiB for the ramdisk, where most SoCs had 128 MiB and
->>>> unlimited respectively. As far as I can tell, this is the only way to
->>>> make the layout uniform across every board with the common memory
->>>> layout, the small RK3506 ones included. I'd like to follow up with an RFC
->>>> series that sizes the load windows at runtime from the available DRAM,
->>>> so that boards with more memory can again afford larger images.
->>>>
->>>> OP-TEE, when present, is a FIT loadable that SPL places at its link
->>>> address: 768 MiB into DRAM for upstream OP-TEE, clear of everything above,
->>>> and 132 MiB for the rkbin binaries, which the default environment does not
->>>> account for, as before. The SPL staging buffer cannot reach either, since
->>>> in the FITs binman generates the only compressed image, U-Boot proper (or
->>>> the kernel, with the Falcon mode series [1]), loads before any TEE.
->>>>
->>>> Tested with buildman on all 156 Rockchip boards, and on Flipper One rev.
->>>> F0B1C2 and F0B0C1 (RK3576), RAM booting from maskrom: BLS boot of a
->>>> compressed kernel through booti, a zstd compressed U-Boot proper, and
->>>> Falcon mode [1] with a zstd compressed kernel, both staged at
->>>> SYS_LOAD_ADDR.
->>>>
->>>> CI for this series: https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fgit.u-boot-project.org%2Fu-boot%2Fcontributors%2Falchark%2Fu-boot%2F-%2Fpipelines%2F1708&data=05%7C02%7Cquentin.schulz%40cherry.de%7Cff35d93f88f240cf1ed608df52254e00%7C5e0e1b5221b54e7b83bb514ec460677e%7C0%7C0%7C639319992319720485%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=W0zK5meuWn%2F9nY0kjC%2Foiu%2FK5W2y38oNH9HqimC%2FzvM%3D&reserved=0
->>>>
->>>> [1] https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpatch.msgid.link%2F20260731-atf-falcon-v2-0-acb97c172993%40flipper.net&data=05%7C02%7Cquentin.schulz%40cherry.de%7Cff35d93f88f240cf1ed608df52254e00%7C5e0e1b5221b54e7b83bb514ec460677e%7C0%7C0%7C639319992319745425%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=hi66d%2B4E%2Bkk0A%2BPtRHlhcvvL59vLVirBc9%2FNNdzIdoA%3D&reserved=0
->>>>
->>>> Signed-off-by: Alexey Charkov <alchark@flipper.net>
->>>> ---
->>>> Changes in v2:
->>>> - Set SYS_LOAD_ADDR from a Kconfig default for every SoC with the common
->>>>    memory layout, instead of in each defconfig (Jonas)
->>>> - Move it to 64 MiB into DRAM (0x44000000 on RK3576, was 0x48000000)
->>>> - Add a shared default env memory layout for the same SoCs
->>>> - Link to v1: https://eur02.safelinks.protection.outlook.com/?url=https%3A%2F%2Fpatch.msgid.link%2F20261021-rk3576-load-addr-v1-1-2b38b39044ac%40flipper.net&data=05%7C02%7Cquentin.schulz%40cherry.de%7Cff35d93f88f240cf1ed608df52254e00%7C5e0e1b5221b54e7b83bb514ec460677e%7C0%7C0%7C639319992319769335%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=5S1DPNcw5d90PBBZ5BFM%2ByCVfccyT7dZ4H6roUvAkDk%3D&reserved=0
->>>>
->>>> ---
->>>> Alexey Charkov (3):
->>>>        rockchip: Use a common SYS_LOAD_ADDR clear of SPL and the RAM boot FIT
->>>>        rockchip: Define the env memory layout before rockchip-common.h
->>>>        rockchip: Share one default env memory layout between common-stack SoCs
->>>
->>> Quentin, could you please give this series a look? It touches quite a
->>> few files, so it would be great to have it merged (if it looks okay)
->>> to minimize future conflicts.
->>>
->>> Jonas, your thoughts would be very much appreciated, too, given your
->>> extensive experience with all the different Rockchip SoCs.
->>
->> Gentle ping. It's been a month with no reaction to this series, and it
->> would be great to get merged in order to unblock the other updates
->> I've been doing, starting with SPL decompression. As it is, a lot of
->> boards would fail to boot with decompression enabled due to overlaps
->> in the memory layout, which this series removes.
-> 
-> Another gentle ping :) WDYT?
-> 
-> I'd like to get this merged first before I rework my decompression and
-> Falcon mode series on top - that would reduce the churn somewhat.
-> 
+On Fri, Dec 04, 2026 at 09:37:49AM +0700, Nguyen Cong Thanh wrote:
 
-I had your series opened yesterday, and got carried away by the series 
-around support for OpenSSL engines and providers. Then got carried away 
-by many tests in CI being skipped (and the CI being very weird). I will 
-work a bit more on the OpenSSL providers thing next week, specifically 
-testing it doesn't break anything (and works with providers) for all 
-major distributions, and then I'll finally have some time to review 
-patches again (and yours is still open in my mail client so it'll likely 
-be first :) ). Ping again if nothing happens before Friday next week 
-(short week here next week).
+> Rockchip's U-Boot, based on 2017.09, and its mkimage sign a FIT
+> configuration over the nodes listed in hashed-nodes and leave only the
+> "data" property out, so data-size and data-position of external data
+> are signed. Leaving only "data" out is what U-Boot itself did in 2017.
+> The verifier has left data-size and data-position out since
+> commit c522949a29d4 ("rsa: sig: fix config signature check for fit
+> with padding"), data-offset since commit 8edecd3110e6 ("fit: Fix
+> verification of images with external data"), and mkimage has done the
+> same since commit 0abe3323f506 ("mkimage: fit: Fix signing of configs
+> with external data"). Rockchip's mkimage also adds /configurations to
+> hashed-nodes, which U-Boot's never did, and since
+> commit 2092322b31cc ("boot: Add fit_config_get_hash_list() to build
+> signed node list") the verifier builds the node list from the
+> configuration instead of reading hashed-nodes.
+>=20
+> The two layouts now hash different bytes: a FIT with external data
+> signed by Rockchip's mkimage does not verify in U-Boot, and a FIT with
+> external data signed by U-Boot's mkimage does not verify in Rockchip's
+> U-Boot, whose loader for FITs in a boot partition takes external data
+> only. A board that moves from Rockchip's U-Boot cannot boot
+> the FITs it already holds, for example in A/B slots.
+>=20
+> Add FIT_SIGNATURE_ROCKCHIP_2017, and TOOLS_FIT_SIGNATURE_ROCKCHIP_2017
+> for fit_check_sign. A key in the control devicetree with
+> signature-layout =3D "rockchip-2017" checks configuration signatures in
+> Rockchip's layout: the node list built from the configuration, plus
+> /configurations, with only "data" left out. The bytes hashed are a
+> superset of the ones of the current layout. The FIT never selects the
+> layout, each key gives one layout with no second try, and hashed-nodes
+> is still not read, so the signature must cover every image the
+> configuration references, as in the current layout: Rockchip's mkimage
+> signs only kernel and fdt when sign-images is not given, and a FIT
+> whose configuration also references a ramdisk is then refused. A key
+> with another value is refused. The property is read only on keys with
+> required =3D "conf", the keys that check configurations; keys without it
+> and image signatures are not affected. SPL has no such option and
+> refuses a key with the property.
+>=20
+> With required-mode =3D "any" and required =3D "conf" on both keys, a
+> board can hold the old key with the property and a new key without it,
+> so a slot signed either way boots while the slots move to the new key.
+>=20
+> Signed-off-by: Nguyen Cong Thanh <congthanh.ml.2509@gmail.com>
+> ---
+> I used Claude to investigate the issue and draft the patch and commit
+> message, and Codex to review the patch.
+>=20
+> RFC, three questions before tests and documentation:
+> - Is a path for Rockchip's layout acceptable at all, given that it only
+>   serves boards moving off Rockchip's U-Boot?
+> - Is the key in the control devicetree the right place to declare the
+>   layout, and is signature-layout a good name? An earlier version
+>   tried the Rockchip layout after a failed mainline check. I dropped it:
+>   the FIT then chose which check ran, and the first error was lost.
+> - If the direction is fine, v2 adds test_vboot.py cases, among them a
+>   Rockchip-signed FIT whose configuration references a ramdisk left
+>   out by sign-images (refused), and a section in
+>   doc/usage/fit/signature.rst.
+>=20
+> The case behind it: an RK3566 gateway with A/B slots, each holding a
+> FIT signed by Rockchip's mkimage (external data), moving to mainline
+> U-Boot. Re-signing the slots for mainline first does not help: until
+> the bootloader is replaced, Rockchip's U-Boot refuses them. A FIT
+> carrying both layouts could not be made with the stock tools either
+> (re-signing with mainline mkimage -F broke the Rockchip signature).
+>=20
+> Tested on next (b087acc3a357):
+> - boot/image-fit-sig.o with W=3D1, before and after: sandbox with the
+>   option off and on, generic-rk3568 (arm64) with it on; no warnings.
+>   Full sandbox builds with the option off and on, and a tools-only
+>   build with it on: no warnings.
+>   The sandbox builds had EFI_CAPSULE_AUTHENTICATE off, as efitools is
+>   not installed on the build host.
+> - fit_check_sign from this patch, with throw-away RSA-4096 keys: k1
+>   signs with Rockchip's 2017.09 mkimage, k2 with this mkimage, both with
+>   external data at 0x1000. Control devicetree with k1 marked
+>   "rockchip-2017", k2 unmarked, required-mode "any":
+>     Rockchip-signed (k1)                     verified
+>     mainline-signed (k2)                     verified
+>     mainline-signed with k1 (marked key)     refused
+>     Rockchip-signed, data-size changed       refused
+>     Rockchip-signed, a config property
+>       changed                                refused
+>     Rockchip-signed, hashed-nodes =3D "/"      verified (not read)
+>     k1 marked "foo"                          k1 refused
+>     k1 unmarked                              Rockchip-signed refused
+>     k1 without required =3D "conf"             Rockchip-signed refused
+>     Rockchip-signed without sign-images,
+>       config also refers to a ramdisk        refused (Rockchip's
+>                                              verifier: verified)
+>   Rockchip's own fit_check_sign still refuses both mainline-signed FITs.
+> - test/py -k vboot on sandbox (37 tests): all pass with the option
+>   off and on. The host has Python 3.10, so filelock 4.1.0 was used in
+>   place of the pinned 4.2.10.
+> - An earlier version (the retry one) ran in U-Boot loaded over USB on an
+>   RK3566 board: with verify=3Dyes and the release key required, it booted
+>   a slot FIT signed by Rockchip's mkimage. This version has not run on
+>   the board.
+>=20
+>  boot/Kconfig         | 19 +++++++++++++++++++
+>  boot/image-fit-sig.c | 43 ++++++++++++++++++++++++++++++++++++++++---
+>  tools/Kconfig        |  8 ++++++++
+>  3 files changed, 67 insertions(+), 3 deletions(-)
 
-Cheers,
-Quentin
+Thank you for being upfront about your LLM usage. Please look up the
+threads from when bringing some sort of compatibility for these images
+was previously discussed. The most likely best path forward is some
+intermediate migration tool.
+
+--=20
+Tom
+
+--L14R3pmimcy/tFwa
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCaxL7PwAKCRAr4qD1Cr/k
+Cs3xAQDOOIeNbemCCDKqmlhR2sDuiLYcaMzAm671jiJ24YFbmQEAp8QM6tx4+els
+F9agQg4jRxurD+6EiWfuLDo3uFnkvwc=
+=/H+3
+-----END PGP SIGNATURE-----
+
+--L14R3pmimcy/tFwa--
