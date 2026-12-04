@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C6A606A322
-	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 14:31:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B9A606A322
+	for <u-boot@archiver.kernel.org>; Fri,  4 Dec 2026 14:31:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EOP6AL2L;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HwUYViHm
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xLXhkpCa;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PqEI77AY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3377D6ECC1;
-	Fri,  4 Dec 2026 14:31:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6E7116F4B6;
+	Fri,  4 Dec 2026 14:31:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 47ZsoGnhYHfr; Fri,  4 Dec 2026 14:31:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 640686F295
+ id aywgOJ0jNH-C; Fri,  4 Dec 2026 14:31:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5A8C66F4B0
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796394706;
-	b=HahTs/R5Iqfub5XdpbEN4rEUZHbKAplZ/1y7cgExuRcvQbgEYRu3ClQQJ9C+Fs+4ojhx
-	 fw3CtsmcvA655NH+CzCWBsDvlQglM73c2l+iK37GxYCS1n7zm2RB9S1gD1wiQtzauQIh0
-	 m502STO+DL5ZC8e3HgiZWbSTIWSUkNqvhxV0aMZyvWugUF+F0uncDfJFt+KiPe7Mb1HUh
-	 n0sm5Ukih3iEyRPR3m7vG/awoZXL5zXvVyq3NecWUnmiEZFt/ZIlWlyN/uNgzIvgy7bdv
-	 MCgCI+vIvLU2UFF5Lh+tJmwFuWz0US6VhqZ2l2fHenbZ6eqPVjBfzhuQki/T7JS0MLA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796394708;
+	b=UWOt1ZyKSgKC8LlSrvygiN2U8Yh5mlZXVA7NyLIFajTXPHwNo31wtxeFiCffSy/BTmEN
+	 Or68QqrNxfJTmeoxkiTwF0FziQ4lwI0x3TsPSNHCx8AeW3lnWNpIzPAs9dBOJEcoOV9/e
+	 GFV+5imb7UVDqVeyE7wCT8oJ7YffQkQgoymmRhp8Rh5T0cqE4d1gxGPqdbmxnFuDC5Dn6
+	 uQm0Cjpf9OoATp02ZI+bcDZV1L2P/qzpfMeIYdVOgSKETM/ZgiKJjnmjz9fGQtdA1nq7o
+	 kvChbJmm1VGO6am/5THcVapSv74HEhC0YWONPsy0S7aCI0EMHtCuo7VAFv6zcpePpdA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796394706;
+	c=relaxed/relaxed; t=1796394708;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,111 +34,111 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=Ve3mOZsmTEm+Jv4S0g91EC7qIZbJF7k136a+FPnk0XY=;
-	b=QajfEZ51hvmxsNuWd3kiw52YOE5JmQsmY4Tly1Lpt2S46mStAFlZs1PJzHz+ZsE/4JQM
-	 C0wXRRw9nZpcxP+PSFj6u5P7F/3E1UNIEE7+2kZ/ybHtZUpAnctYicAO6fXFwcc17m7+I
-	 UGNodRaL4pJHuuYJHCDvEo29vj0CNJ09/J5DfVuZFZKlAQNIOQmHmqpj98Hrcdt0PRYkx
-	 pt5w+7f+MPzP0ifBDimEmiGaaV/B1UdLLmLx7hsEw+I1Xky/04dWFVL9BSWWSw65Pn4j1
-	 keWdHn4C7w7xurILtJ7OSZtmci547GRTsnIJOyCITsN1ZQg/08gce9F9fbDrxDzTwlQ==
+	bh=ztcYD3pcZSQhQAbsm0DSD4zsDYt5iNyE64zynj0ZiFM=;
+	b=g0CEBwsyKHfbcsd2rxW16rPPAepIKRPcW8VRa+IvgPHeXDGhP0DNjzZSJFJD2CFAlP7q
+	 PuNmOTAyu7AXNEC0xJOPAP2Dh/lyp2EEAN7u79rBsHMB2TJF1YIAKDWeaaehOHlngjftf
+	 nLzqgxO/3gAs9v5JmuHwz23Aa9SsielYXEukZvVRd8ZcyAUXyLP9J/pcKMRDHFGjRmpur
+	 xwinjwNw77S5szG1Cywkhg5rSp9xOBVDq8/4Xnkm8WBaAZRkzRADbOIBh0Ouvv5SDfhCs
+	 nzZFABe4WmBxIgKbs9IYSG8nCJpnGMMUsH4oPDJd1nz4PEVHajx26MHDkJE7eK4dodQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796394706;
-	bh=Ve3mOZsmTEm+Jv4S0g91EC7qIZbJF7k136a+FPnk0XY=;
+	d=lists.u-boot-project.org; s=default; t=1796394708;
+	bh=ztcYD3pcZSQhQAbsm0DSD4zsDYt5iNyE64zynj0ZiFM=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EOP6AL2L1FUXyeEd7pl5sLsjFkn1fviIPSeXx/DnD0ItcM2IcU0kqlrCVYnP6OXC3
-	 I9UaPW3lEWHJR6CMyVF9CtDLa/a9rTmnW27tCFOvbyM/xy54Fvp3toStfVm42gchs+
-	 rZ5fwU7D41dblu0+nUo6MEnXOSltLEnLRasSzkjkRE0NuMs925wdW8G7Iny51r8FZ7
-	 7f+NnlinD3mAUaciOp5T/73P/jZoPm9rCEI8Xoels5Pl9+J329efftIJH+ZCYkTwaE
-	 VM3uGBhKKezGuSunU4uwVMK1FzktsuLQGHZOmmXyAS6kGdEyybqO2GgJ8C7eGCkKJw
-	 MFRllSYwJvD4A==
+	b=xLXhkpCajhifHO2OyL42eY2D0UUZLnWvQY8MTsJvSFygbmN96Rzq/0+SEllz85EnU
+	 bweKDiMw/cxBrqtfMPe/Po7+iQkPs+HZVOYepq8lbEsRFLw4gr9q9Hc0Rgsu8K5n/F
+	 F54Mir99CsvCk205RzNMJJlf1YA2Pv5HcJ4/yunZBGEMYBch2W0M/D5jCzaSnY7Eip
+	 PhmHCcNydXghWi9QKIfFktSCKLR5b2KAx0cTrzqPSgXuTf5KaYNzSBo4GfEsXQm3Ju
+	 xiCe3at7/WO9Pmwid6I9zJJ/c2PWcq/eHaVyQovp3qd0X/z3z64u5Fa9XVRDL0oGIP
+	 lXSf4puDct58A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 640686F295;
-	Fri,  4 Dec 2026 14:31:46 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 64DD7932
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 14:31:36 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5A8C66F4B0;
+	Fri,  4 Dec 2026 14:31:48 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 08024932
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 14:31:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 568ED86028
+ by smtp1.osuosl.org (Postfix) with ESMTP id EE284846AC
  for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 14:31:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hzLEAjt9HAWa for <u-boot@lists.u-boot-project.org>;
- Fri,  4 Dec 2026 14:31:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6522A846AC
+ id HXXLARP4Xskt for <u-boot@lists.u-boot-project.org>;
+ Fri,  4 Dec 2026 14:31:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 19D7B85F40
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::429"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::431"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
+ client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
  envelope-from=glaroque@baylibre.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=HwUYViHm
-Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
- [IPv6:2a00:1450:4864:20::429])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6522A846AC
- for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 14:31:34 +0000 (UTC)
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-4a32576da88so601079f8f.3
- for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 06:31:34 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=PqEI77AY
+Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
+ [IPv6:2a00:1450:4864:20::431])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 19D7B85F40
+ for <u-boot@lists.u-boot-project.org>; Fri,  4 Dec 2026 14:31:35 +0000 (UTC)
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-490c3ae81d3so614275f8f.2
+ for <u-boot@lists.u-boot-project.org>; Fri, 04 Dec 2026 06:31:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796394693; x=1796999493;
+ d=baylibre.com; s=google; t=1796394694; x=1796999494;
  darn=lists.u-boot-project.org; 
  h=message-id:date:references:in-reply-to:cc:to:from:subject
  :content-transfer-encoding:content-type:mime-version:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=Ve3mOZsmTEm+Jv4S0g91EC7qIZbJF7k136a+FPnk0XY=;
- b=HwUYViHmSqtdaz4utx3HQInggcVt5XmvFzB2x4/1uDu1Z2g4IpLpNAPRJVjRZONcyS
- UaYmYTO1uNDLQErt/nlAjbTZCBaeiRYre9oSO/DecDyN02xTxnxZ6JAodJIya0WNNTWe
- N+3yTruhVDVN6HWiYWJu4xuiNjdeD6qPuL/OrTv/I8z2SZiwe3kLYDhVJSSUAgbtaxGf
- vAgIf7OrbmAA37+G6/xuRzyOkeMLA6nlelXYIlQ8pUOUCzq94kgq1nWFreXH+2lqkqvY
- BQP7eq/cjEgwCpCkfJj5M5bakfzqt5vVQ6yMg1NKbn1W5fgC6kdW3JYQpIf/X7oCT56A
- qHnw==
+ bh=ztcYD3pcZSQhQAbsm0DSD4zsDYt5iNyE64zynj0ZiFM=;
+ b=PqEI77AYpHKrYv2p6Nypzw5Hya7eqJs4kRJBgiL3xIIY6jm4jn5Cnd5PlcXUkpXTVw
+ 6R2q/Jw2+E5NPd5NFViUycRy91EOL6BunSCsEk6Rh1TenjEu0hj2CIGT6FkfAjp+T4sN
+ GTKjz8D53qZYoe8JuYrwu9wXE+1T65cpHjz2kSCwsopexUKmEx5AqynnF7XcEgkgu+bd
+ EGi8V2Gt6tpYvl7lAWZiAXVYZOyRKRBp1Psm1wnMeIY2my9Zd1/KS8BtHGu6z1X8Kdio
+ 1rkYO2zJ4SYk1AOIs1rzVOywEdw6mgAXXD2TcinZm8CjJ+0wQq3O3v6f7JPff7pHMRHV
+ Eq0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796394693; x=1796999493;
+ d=1e100.net; s=20260707; t=1796394694; x=1796999494;
  h=message-id:date:references:in-reply-to:cc:to:from:subject
  :content-transfer-encoding:content-type:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ve3mOZsmTEm+Jv4S0g91EC7qIZbJF7k136a+FPnk0XY=;
- b=sGqd3URxs3cMUW4gl1Ab62sOtXuHF5VKTt2wRulYHaHIoMsK6G7yuDDxd56QETo82N
- U1+O4tkJxMeb2lTTZVtgGpNHPF6S/TnHxAvgMXlIG+uDlipbw8fU45QGoBBL2wiw9byk
- oDXnzuZ2ccu/iif2GsUAvIVvTF1bch8/TZXVv6GxQEjXf2cczK97mys7N5fDs6sAYq1D
- ziN2qSa5RphM71kj3E7hU80xe++wuQIt7TcGVC8PpzS4pDzeqSB1PJquYuo+LVevtYFJ
- DrxgJ6F57JqfFq+YRSxdT/UEw+m9QirPLXVBZzN+KdMEtn4WX0W9/HhHYrB4j1Q/9BHq
- sERw==
+ bh=ztcYD3pcZSQhQAbsm0DSD4zsDYt5iNyE64zynj0ZiFM=;
+ b=hXfZde3zV2xyPflUiXcjiBWO5hr5eU8hprpIOEwCgeIp2zDI/Drd7sj8PAgRXPFkSE
+ 9qbCJl0MDHMVU3vRKp4Ci8Gl95PmR5oqe57E0x/GZB5eegCU8D0l4YwxlYQkc3Ykce2D
+ jFA1XzcZIUXKIoGhbAT9H408P51DAj3CStGe2GJJeEtocYgszqtHec9ALDzLynjNAhO2
+ PDFRQ1SQi170xZZPuwEUNpJiIi+FDoFUisXHICxOz4RoISE2cg+00iIK7sb34IupcEmj
+ 04qVsyK0ZUxppgjioe7BoRHxD9fHAKACrY3eYsq3w4Y+pfMHKpWa+J2UwZKx1PJyi7SX
+ 7NSA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGYJYmOPKrR3GC5aFtkRPDNyjFAPfPiGhX8tVVEAYEqp3x3GIBg+nqDdIbFzDxlxTgn4OxXlqc=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uE4l4kI7Qxvn8291R8j3EaAUWQVGzeGiD5aKYLP/iOzX1J3xhhv
- +pR7wCVxMeoFrROSQiw9LQBxkVWR4cQJD9bBVHasu+wriByTa6cs4MsgexhL6OcYu2k=
-X-Gm-Gg: AZFdTZfnIHNaUDTBuP8sj7FlhMT73UxHrpB2Xgf7cVlVdvLitQKaPZk7hkNvkgCXuBH
- /bDlw0jMoiov3v7LR9P0iUwsTjZLrf86fsDRuTaV443FswOGP1kUcAuNWpY7oaSlOwUbBLL3j0v
- l8wFYLxTrmM6Uwzoh6ZwH4iotvuxfSUSNDurS16uc8KldAVPFXh3f09iTQJ9J3jzgy/5hhEqMLS
- 4JR64OlhCYgQrIsTf3sBtneOZkSuaFo/EdAZIkC+foG8lx8hEX4S14+zZCELcZnroadE7J6BXzK
- 1m9PTxAHiqldHNFAEWy7KwoAXK2iNJDaYfzjE5F26GRz4L9AhWQWcwSgcdNq5VRrNgMNz+u92RU
- CpiWw66TGjdjlByjlyS43U2BCnzyEYc6ptmKbtpyQnYObaIqxF4812rFV0NurY3KoSorDX3o8qu
- asrmPaYwj86xZ84+ILTaKci7xzwg316LR6PesqI3A6lC1B2Rcmthsn3mlmissJvSQ0eE+swUXB/
- NhlczFMlCAEaI4KA7HSVoxZW99tzcmIYX/i5yxGHGplyOV9oi5gao5NxT5mhbvma6gjWEkCvUeM
- UsHb+dXptC+J64Br7X5emdPXLT3xGssCsopKYD7lDcAUgxtQd0g=
-X-Received: by 2002:a05:6000:4616:b0:4a7:e4c7:2775 with SMTP id
- ffacd0b85a97d-4d1ea1d5ca1mr4139728f8f.45.1796394692624; 
- Fri, 04 Dec 2026 06:31:32 -0800 (PST)
+ AL+hErELv7v1fFm3PohvHx0e/kGp4F4PPtRGkFi32eRapTg9dmbLHk1d+6n290tPhwC+OVlMtvr8xZ4=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEZQEf+Wc3tJFbq9Bk9sB08HBFIyMavPhS9yCSZ5HBkVcaKdl09
+ tKYqIIm9qzwyGDj4a+7p85sRK/sf0S2Gv8B5i8FpiR6iXQl0Cfo0VlQvMBKq/6RlH9g=
+X-Gm-Gg: AZFdTZc3W24BhKjZSJeD7GnJzmSXrNJ4kR4aEpo01rjXwVZeNTDxtn2UTe26J0s6X77
+ y+b7rFvsmuVisVsUjPnJdWrGWLUCtd3MObB8+Pq38UNFqDeGm00ifwHsItiLr4lFfu3Y1W4SgjJ
+ awVLTOoYcruRhdJ5/gxG1HaMwddOp3Ya8ogOFyiF0aH4OFGUqzzdwcrFnRAX5NU48ljqE6Gh/La
+ FngohDNB6H1mxu3wE4TCwOM9VT7KyBBTRiBvE7sUnlzCuWXUyXUqePVVfBNAXsVMXLlqUOllFj8
+ W+66UOrGqOQVGGj+AGzHMMFSGYjPJwPmNIGiFwOUfa/lTw211IqrLTJ3RaUCPxhXq3J05u+K6cT
+ /AvSoEXJGxuo6ZzJPJu9y00bL7rBNPEPEId1y9sTAu+5FXupqmaiWGtekJ0NTfhF3lr396s13e0
+ SUgae8H+h1C/K3h4lELTy+nJSEUqBZ7y0w1cMt1V59gdT+SDSX3OjuhH7fcOuCt0o+OWgnPbWRk
+ Oy2IgiInR2kiT7xmwLGzoH6E8YGQbOGY0HJj4e02ItE2vSv87KjXAT82WpyIAU8Dxl3KZ4OsvJI
+ qQAvundp5w8X0wt5qu4sRMxiRRqTXdiSTwtlDrY/lJfPix5DqNU=
+X-Received: by 2002:a05:6000:2011:b0:4a8:cf12:6f34 with SMTP id
+ ffacd0b85a97d-4d1e236036dmr4895001f8f.4.1796394693752; 
+ Fri, 04 Dec 2026 06:31:33 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4d1724ad3a5sm7037333f8f.9.2026.12.04.06.31.31
+ ffacd0b85a97d-4d1724ad3a5sm7037333f8f.9.2026.12.04.06.31.32
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 04 Dec 2026 06:31:32 -0800 (PST)
+ Fri, 04 Dec 2026 06:31:33 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 09/11] net: lwip: add UDP Fastboot server
+Subject: Re: [PATCH v3 10/11] net: lwip: add TCP Fastboot server
 From: Guillaume La Roque <glaroque@baylibre.com>
 To: James Hilliard <james.hilliard1@gmail.com>
 Cc: Jerome Forissier <jerome.forissier@arm.com>, 
@@ -157,17 +157,17 @@ Cc: Jerome Forissier <jerome.forissier@arm.com>,
  Casey Connolly <casey.connolly@linaro.org>, Sam Day <me@samcday.com>, 
  Pengpeng Hou <pengpeng@iscas.ac.cn>, Alessandro Rubini <rubini@gnudd.com>, 
  Julien Masson <jmasson@baylibre.com>
-In-Reply-To: <20261201-submit-lwip-fastboot-v1-v3-9-bcde28f6d2f2@gmail.com>
+In-Reply-To: <20261201-submit-lwip-fastboot-v1-v3-10-bcde28f6d2f2@gmail.com>
 References: <20261201-submit-lwip-fastboot-v1-v3-0-bcde28f6d2f2@gmail.com>
- <20261201-submit-lwip-fastboot-v1-v3-9-bcde28f6d2f2@gmail.com>
+ <20261201-submit-lwip-fastboot-v1-v3-10-bcde28f6d2f2@gmail.com>
 Date: Fri, 04 Dec 2026 15:31:18 +0100
-Message-Id: <179639467891.4144025.14546308470948211662.b4-review@b4>
+Message-Id: <179639467891.4144025.1451015521727860190.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796394680; l=3559;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796394680; l=591;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=JrXsWWO48qsjxcJ2TNnMx2djDAo6V7JB/UJJMsuUqYs=;
- b=7buJTDVkKrkyxoC2rh5xic0sQPs155hJIxSK8OIVBuSOv4nLLpPu1bTDtx3lfPgp5coN2T4lW
- 9B1kWTtCIKtCKuq4hUvawxU6C3MFM/XgF2l/qCmme5DiNdK7LrxHgEq
+ bh=OLBHr3B5pZ58NXKjeJ32eLTlqW05zWHquYP7wEBsPcY=;
+ b=K2NVZucMz0mI9MZPgURr/lm6LqplUOeLOFLL56McmGKg8FvMR6tdoX8GHyhGvrRUBoVuriDOd
+ fx4byR7eDr+CYT6BQkpsv56yRKWUnXN+IAo23pYI/e+BX/l60pfI5nH
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -179,113 +179,25 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
-
-> Add the lwIP UDP transport for the shared Fastboot protocol engine.
-> Enable the UDP Fastboot command with either network stack. Configure
-> IPv6 when the listener starts, so a host can connect without first
-> running another IPv6 command. IPv4 can serve requests while duplicate
-> address detection runs and remains available if IPv6 setup fails.
+On Tue, 01 Dec 2026 14:32:51 -0700, James Hilliard <james.hilliard1@gmail.com> wrote:
+> Add the lwIP TCP transport for Fastboot commands and downloads, and
+> select it from the fastboot command when enabled.
 > 
-> Mark replies as non-queueable while resolving a neighbor. Boot and
-> continue can stop networking after a successful send; if the reply
-> was not sent, the protocol engine keeps it available for
-> retransmission instead.
+> A TCP frame can contain a command larger than the local buffer but
+> within the protocol limit. Consume the complete frame and reply FAIL so
+> the stream remains usable for the next command. Reject lengths above
+> the protocol limit as malformed.
 > 
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-> ---
->  MAINTAINERS                |   2 +
->  cmd/fastboot.c             |   8 +--
->  drivers/fastboot/Kconfig   |   4 +-
->  include/net/fastboot_udp.h |   7 +++
->  net/Makefile               |   3 +-
->  net/lwip/Makefile          |   1 +
->  net/lwip/fastboot-lwip.h   |  21 ++++++++
->  net/lwip/fastboot_udp.c    | 120 +++++++++++++++++++++++++++++++++++++++++++++
->  8 files changed, 161 insertions(+), 5 deletions(-)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index e987fca5c5db..7ee38bb9a307 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -1046,6 +1046,8 @@ F:	drivers/usb/gadget/f_fastboot.c
->  F:	net/fastboot-udp-common.c
->  F:	net/fastboot_tcp.c
->  F:	net/fastboot_udp.c
-> +F:	net/lwip/fastboot-lwip.h
-> +F:	net/lwip/fastboot_udp.c
->  F:	test/dm/fastboot.c
->  F:	test/dm/fastboot_udp.c
->  
-> diff --git a/cmd/fastboot.c b/cmd/fastboot.c
-> index 795c3138cbb3..baa73d9ee4c7 100644
-> --- a/cmd/fastboot.c
-> +++ b/cmd/fastboot.c
-> @@ -10,11 +10,11 @@
->  #include <env.h>
->  #include <fastboot.h>
->  #include <net.h>
-> +#include <net/fastboot_udp.h>
->  #include <vsprintf.h>
->  #include <linux/printk.h>
->  #include <linux/stringify.h>
->  
-> -#if CONFIG_IS_ENABLED(NET_LEGACY)
->  static int do_fastboot_udp(int argc, char *const argv[],
->  			   uintptr_t buf_addr, size_t buf_size)
->  {
-> @@ -26,7 +26,8 @@ static int do_fastboot_udp(int argc, char *const argv[],
->  	}
->  
->  	fastboot_init((void *)buf_addr, buf_size);
-> -	err = net_loop(FASTBOOT_UDP);
-> +	err = CONFIG_IS_ENABLED(NET_LEGACY, (net_loop(FASTBOOT_UDP)),
-> +			       (fastboot_udp_run()));
->  
->  	if (err < 0) {
->  		printf("fastboot udp error: %d\n", err);
-> @@ -36,6 +37,7 @@ static int do_fastboot_udp(int argc, char *const argv[],
->  	return CMD_RET_SUCCESS;
->  }
->  
-> +#if CONFIG_IS_ENABLED(NET_LEGACY)
->  static int do_fastboot_tcp(int argc, char *const argv[],
->  			   uintptr_t buf_addr, size_t buf_size)
->  {
-> @@ -128,9 +130,9 @@ NXTARG:
->  		return CMD_RET_USAGE;
->  	}
->  
-> -#if CONFIG_IS_ENABLED(NET_LEGACY)
->  	if (!strcmp(argv[1], "udp"))
->  		return do_fastboot_udp(argc, argv, buf_addr, buf_size);
-> +#if CONFIG_IS_ENABLED(NET_LEGACY)
->  	if (!strcmp(argv[1], "tcp"))
->  		return do_fastboot_tcp(argc, argv, buf_addr, buf_size);
->  #endif
-> diff --git a/drivers/fastboot/Kconfig b/drivers/fastboot/Kconfig
-> index b56cd4fafb3a..3c3aabe26f5a 100644
-> --- a/drivers/fastboot/Kconfig
-> +++ b/drivers/fastboot/Kconfig
-> @@ -28,7 +28,9 @@ config USB_FUNCTION_FASTBOOT
->  	  This enables the USB part of the fastboot gadget.
->  
->  config UDP_FUNCTION_FASTBOOT
-> -	depends on NET_LEGACY
-> +	depends on NET
-> +	select PROT_UDP if NET_LEGACY
-Why PROT_UDP is needed now , it was not before and if i'm not worng you
-dont change this part for net legacy ?
+> [...]
 
-Regards
-Guillaume
+Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
 
 -- 
 Guillaume La Roque <glaroque@baylibre.com>
