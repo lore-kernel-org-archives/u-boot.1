@@ -1,118 +1,151 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 302C9606A31F
-	for <u-boot@archiver.kernel.org>; Sat,  5 Dec 2026 21:54:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D893606A31F
+	for <u-boot@archiver.kernel.org>; Sat,  5 Dec 2026 22:01:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=f7KsTQtu;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=OrqSnNuE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=niCYZr3O;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uvF1ShbX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9FDB9406BD;
-	Sat,  5 Dec 2026 21:54:54 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PkxTot9yfhf2; Sat,  5 Dec 2026 21:54:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A20B3405EF
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796507693;
-	b=M3ujeAiX2eyeSP5ep5OzvUJi3/mfqsXK+XD4LSm7EaSDG6vBZk/7N81928ExxKBejMvy
-	 NceansaLOnBQ4i1qE5IQzXFjOomU3WHpwy+Z6VtAL4OjjqpsllbOZtw+wC1gFDuLM1xO1
-	 nq7F7PTASh6RQpJ1S9X3KZB1EuxDJKcn10xMt5ZHNcwNGImjUrc39w9SazRWyVwnzMeLa
-	 /iaE6gOgA+ArtfgkV0aOokEhE2BQDvmeAIr7SPRVsH5AWbIkGnrqFlBkR66zj2PuwqgM4
-	 DkfEC3GABHuWM9e2lijfk0P1HCQvGN7+z1Iv+ZGFdzSQ4M9xqpX3CGxk9Ajvyo8LtIg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796507693;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=/lCJjl/FHzMp23vnoxLmQuj8POv82rbDaxGO7NcbylA=;
-	b=nRvDphQh6TFwGrYvpBL/2AodE2aMb8LuuXHk0ejv72ZE6AHtg+0092vefrvJbTrWP3zV
-	 hRhO3UMZdV2BCEK/jXRv8lx+xmkKYYYEYMt68RrDTXPV1ss6XCRxgaZXuhBpfiHjnYZgr
-	 MMPtDfLTQFehqJRlQQk6BGoZ9yM5pdnOv/hfokdsLehYbAMWZyWjtDtoP5UfYOVMZ4xtK
-	 sqpZZHkCQ3rgaSSTrdBRu9toF6881GBeey5LI600KY5sMQRQ/ajQZLG7kdVVwvKei7d6C
-	 wSDkUKxFZ2n++Qq2GWupzJPXtArKwpBShYJdQgHEm5BS6KQ5bOYaAV96EK2esFPGyiQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796507693;
-	bh=/lCJjl/FHzMp23vnoxLmQuj8POv82rbDaxGO7NcbylA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=f7KsTQtuxbOWwz1LTZbHnOJMxffuDpBeIspETqFVfUBjxk0gT7AhidOb0vxCOmDWW
-	 uX29kMdjDViYq+gu0sbdqwE/pe52fuUHRuq0yujeeWFxqNI9i+m0/oGBRjLNKQefT4
-	 nVFeEnlFEhWt5Mt6u4tVJU7LI+EoqjB7NmnZxePrI9wxhYRJI4lO4RItmVShzw6XmG
-	 9L6KUQtY5wBqqnR6KGOk1jUaR3oROAl1AY/TspAZDbCcVpef8IDNFjqW5JgqM/+Fb1
-	 E3FIYmooagAZix+cC55J5nkS8Lemd8v99nT1lf8yfM1+gOt+7a8UmhW5qHbLUvhyVq
-	 ln2v7Mr6DZVPQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A20B3405EF;
-	Sat,  5 Dec 2026 21:54:53 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 27A7A325
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 21:54:52 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 192BF60632
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 21:54:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DBF7B6064A;
+	Sat,  5 Dec 2026 22:01:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id I18kuUouS9oq for <u-boot@lists.u-boot-project.org>;
- Sat,  5 Dec 2026 21:54:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2648660609
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=ziyao.cc
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
- header.s=zmail header.b=OrqSnNuE
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2648660609
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 21:54:50 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=OrqSnNuED1z+oXQeqB7dpcXJBcMcYAKCHbDnCDBKbEaBsLDqrxp6ij6k24MthCIYH/gR+lOlIaidIQ9NZYOpH2yJdzraS3HD0gWAZkSEXrqPnEq47Uyt3I9krDzjqARmEsHfVhJDleriuV4lYqNrDREs+zH4bJ7H1107VJDwRRM=;
- c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=/lCJjl/FHzMp23vnoxLmQuj8POv82rbDaxGO7NcbylA=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796507663219411.793036329091;
- Sat, 5 Dec 2026 13:54:23 -0800 (PST)
-Date: Sat, 5 Dec 2026 21:54:10 +0000
-From: Yao Zi <me@ziyao.cc>
-To: E Shattow <e@freeshell.de>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Cc: Yao Zi <me@ziyao.cc>, u-boot@lists.u-boot-project.org,
- Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>,
- Tom Rini <trini@konsulko.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [PATCH v4] riscv: Mark M-IMSIC and M-APLIC nodes as reserved in
- DT passed to next stage in S mode
-Message-ID: <axSIAmcUDCZXGkNU@pie>
-References: <20261203-mimsic_maplic_fixup-v4-1-41acf30f9b68@oss.tenstorrent.com>
- <c8bd8b8a-b0cc-4a87-989d-e8007874620e@freeshell.de>
- <CAEev2e8xUBzS8_9xCvz+AVXkQ8cGBUOWptddEgcMhQ8cHbfwnw@mail.gmail.com>
- <a238eba0-31aa-4fe3-aead-7aae70de0e18@freeshell.de>
+ id CI6JoYzl0J-v; Sat,  5 Dec 2026 22:01:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0E1126062B
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796508060;
+	b=DjCH/uzln5amTeuRLZdwJzk+S3mvTB1ldleWpRTTw8452XyyXlGVNf9ZJtY+jAeESjwq
+	 rgYVtngaNRWfjW+uSqJGefpg7ZfzWRQbpB3KiqNSEIpVRRkBB1GM5x5wv+DPWBzexLS3U
+	 nEVpZWUDO+h96CHhAfUH/8K+/hDHneKfizFN2uKwgaY24PDbMuNqQgwJ+8h3RoP5Se+dO
+	 Z1dbGLVS25qDIDYlHog/GzDAmfKfJBUaSwQQ8AJNemC23OVNjDuU43+ZGfMP/tptvhvBc
+	 LrUKclewbpUkOpN4nGDLHVUdY63PejSSfQNnBIw2YuU5vhAIBbXJU0z+N8MhZBQKQtQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796508060;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=k4KC/RvizLccHWCA2D5kqVwDEXByeIxoY2VZtY+p30g=;
+	b=iwJKwLPH4iwbmtV5W1djPtoW0n3LurMHSjJhJIvFlb0fgwpbvD9jxMrWTu+53tifgNwc
+	 LDfVwrDqmz67z4aqTjsTVwx8HBhjWcUkq66xL/3BdZHEefJD9YmGLWa4GFHglZCIpit+c
+	 mo2QO22pNWpeVT2glX0g3XWxvwtq7ZH4gYHWaCjzZ94rzhX2OrRsI9ez1jyo5vQpVI13X
+	 4kgJB3JRoLnxP8Q33rcjpQ+F86oHFF3cMEXjXsisX0yqAqjqsd6NlWHlLoFfqq14Tx/PF
+	 /SiTLOfIdyqMmDWkIma/c9yfWS01fV/aBmPOusizWDK6/L3TqovTYe255WieN8JgejQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1796508060;
+	bh=k4KC/RvizLccHWCA2D5kqVwDEXByeIxoY2VZtY+p30g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=niCYZr3OwAzVcAA6r1CO6PrJ76U8KPPeLDPzXXMWXEsnJhfw8Fk4IJrM797Q3icIe
+	 C5aot8mwcoar3iWfox3MP/k3hiq4mRUSlsCZcERDczOekdDf+REcl6zJlHPThzvpmE
+	 XbU3iWq21IxAP+oEO7cd7QiT4gI2hxPrBGOKGZ52D7jkxcIgTOTMOieEVc3MauJRcu
+	 TNtz5KfdDV0XVPilZthopPAkhvusRnL/c3MRbzF0IaT4fQBg5O49TXA7yroqGA2hLM
+	 AWODIk9Us9p4DWapSk5gk8RwStOFdmFPJnBYpZ4YYV6KXDUyStkWIhzwydVKS4w8/J
+	 nBejCrIN6Q2pw==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0E1126062B;
+	Sat,  5 Dec 2026 22:01:00 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 324F0325
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 22:00:59 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 23FBC4005F
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 22:00:59 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RWVTorsgicDO for <u-boot@lists.u-boot-project.org>;
+ Sat,  5 Dec 2026 22:00:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0291240052
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::132"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::132; helo=mail-lf1-x132.google.com;
+ envelope-from=festevam@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=uvF1ShbX
+Received: from mail-lf1-x132.google.com (mail-lf1-x132.google.com
+ [IPv6:2a00:1450:4864:20::132])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0291240052
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 22:00:57 +0000 (UTC)
+Received: by mail-lf1-x132.google.com with SMTP id
+ 2adb3069b0e04-5c1a947b4adso1511206e87.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 05 Dec 2026 14:00:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796508055; x=1797112855;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=k4KC/RvizLccHWCA2D5kqVwDEXByeIxoY2VZtY+p30g=;
+ b=uvF1ShbXO2odyTWoImSvn4Y5ypYTOTIvsDZ2Itz8wuusv0GJ4R1vGgNmR/4Jg36QJl
+ 2K+A3UttuY9AiYiricWydhP5HafWi5Vyp+CttLWY7hvuRXaa0fXtQeq+zZDCT1LoXDJH
+ /7JNJ7fkbPa4nLEhVpBxvo4KXbj/CItLtNk832p453KNcHuhgGj3pacGJ2oOCakZOJrR
+ klqfl9V6uGMihqKKE38vWqF5zQHOXv/hZ+iAkUNyhO/KO65Lhn6WeJ7j1ha+TP5+o+8K
+ YY3ED46+xMmaAg5V2f4vKWY3jPWMr6Vj1rRKoGd1LKalkxgB0JoYzGcr8CFtc7I6Lzr/
+ vZUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796508055; x=1797112855;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=k4KC/RvizLccHWCA2D5kqVwDEXByeIxoY2VZtY+p30g=;
+ b=EfDPG5t9P83aAxXb4gUCIXdq+1wzJlznJQ0kWGWLixhS2+OMF8QWvj0afXn/Eh172F
+ TsHjQkgs/5j0XFct5D21ePoWZ+1//bZv6g1/iphWhcMXhVAFnvS+mn2KTixtjcPJaAGp
+ 2eRsN7SOBJST1cHdK8/UC2xHRhZtNChJbBWzf4LNaw+Txae0GL6FroSHYGZKYvud0zrw
+ +LLcg5sjc0/dRMn0G4TdPH7IIe54HNva0Z5XANfDFQPDhbeiCMPJezyR9Cdh6Bpm18+4
+ LO5HIc5pIH54qHczKF6HPTqGMEkPW3KUh8PNa0lFtDJhiydvoC2iH8WpCjSEyKaDg/Ra
+ tbrA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF6K338bUXV3/g9aQEDB/KxOzb86QDzWxw0h4QAJUm6KR3QokJOPcg67ytHQDeCOuu1VioLCuI=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFIwqOZHT+25z8wO9/xYQ4hfqosYW0M44+Yzx11CkG12+pVACWC
+ fsnzBwvgw3rHhORx++7TguYr5AJvGa/rJKapG/kALSGaQ0lszWFB4YuxHCB+U38UNXbJEAMD8QJ
+ PveUzc208IoA8G/F2DcdBwYh/dLIS7iA=
+X-Gm-Gg: AZFdTZcmJZ+rUO5+6LV54OlNr+Vgl3rxuwkHgO8pd6H9CWDq9wm0b7IoBBY+BffdU3z
+ WhQMgeK6qX4KYJWPeswHCE21AmkbQO0Biy/Rc7iJAdC66xdxtDokJFiE71Y+c6LgxL69pBMbeAf
+ vlm7YBjQMKNnsFa0LctxaiflgxZMfUqwvq/KXgZvDfgmZ6Q+zWZbiQXgWhnAYfHJMDDztHlbYuu
+ vPZCDFEWurHQk6gpvs+QxAIlb/lxvGZqh4mWb1Ef9hZV5K02xuTG/1Dl5hKSIlpJ+4RoZKqz9wt
+ ihEA331WbBo8neF0yfktjejna+WtH4mXuk0i13L7bXTrpYgDgCapa1+KH1AIXVCe3X1VuB0v0Vd
+ bDHEe7oOUHehre/J/AsMcwbkrJiNltQa5sYnWqB/bZwNEfmQnwEhfFQE1L+2BFlAgxv3dEEMH3Z
+ AWCJBFkbh0PPE9VgobKpPTjRhsZQ==
+X-Received: by 2002:a05:6512:3d27:b0:5c1:ac31:b13b with SMTP id
+ 2adb3069b0e04-5c386188688mr1497162e87.32.1796508054916; Sat, 05 Dec 2026
+ 14:00:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <a238eba0-31aa-4fe3-aead-7aae70de0e18@freeshell.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.487.71
-X-ZohoMailClient: External
+References: <20261130-imx8mp-mipi-dsi-pd-v1-0-5f4fe604564f@mechasystems.com>
+In-Reply-To: <20261130-imx8mp-mipi-dsi-pd-v1-0-5f4fe604564f@mechasystems.com>
+From: Fabio Estevam <festevam@gmail.com>
+Date: Sat, 5 Dec 2026 19:00:43 -0300
+X-Gm-Features: Aa3M54p27Qkb23szmgGHltEDdhnohbHnSOQCDZT8FFd5BQ8DpyWhLWQbx-CAVQc
+Message-ID: <CAOMZO5Cq=KJO+GUaFeRW8t2_5ao80yJ2gq2dEasp+93ZnLMsxA@mail.gmail.com>
+Subject: Re: [PATCH 0/3] imx8mp: enable LCDIF1 -> MIPI DSI clocks and power
+ domains
+To: Advait Dhamorikar <advaitd@mechasystems.com>
+Cc: "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>, u-boot@lists.u-boot-project.org,
+ Lukasz Majewski <lukma@nabladev.com>, Stefano Babic <sbabic@nabladev.com>,
+ Tom Rini <trini@konsulko.com>, 
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>, 
+ Marek Vasut <marex@nabladev.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,130 +155,37 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 09:40:16AM -0800, E Shattow wrote:
-> Hi Anirudh,
-> 
-> Thanks for your patience :) replying my questions.
-> 
-> On 12/4/26 06:25, Anirudh Srinivasan wrote:
-> > Hi E,
-> > 
-> > On Fri, Dec 4, 2026 at 5:10 AM E Shattow <e@freeshell.de> wrote:
-> >>
-> >> Hi Anirudh,
-> >>
-> >> On 12/3/26 08:56, Anirudh Srinivasan wrote:
-> >>> When U-Boot is running in S mode, the DT passed to the next S mode stage
-> >>> can either be the bundled in DT U-Boot and the previous M mode stage
-> >>> use, or be loaded by U-Boot from some boot media. In the former case,
-> >>> the M mode stage can fix up the DT to disable the M-IMSIC and M-APLIC
-> >>> nodes on an AIA system (for example, OpenSBI does this fixup). These
-> >>> controllers are to be managed by M-mode software, so this is done to
-> >>> prevent S mode software from trying to probe them.
-> >>>
-> >>
-> >> The way it reads now (in my point of view) is as:
-> >>
-> >> "M-IMSIC and M-APLIC controllers are to be managed by M-mode software,
-> >> and so enforce any M-mode M-IMSIC and M-APLIC nodes are effectively
-> >> status 'reserved' in S-mode U-Boot with a fixup to the received control
-> > 
-> > This is what OpenSBI does.
-> > 
-> >> Fdt from preceding M-Mode software (e.g. OpenSBI). Enforce again this
-> >> same fixup when entering the next S-mode kernel to prevent S-mode
-> >> software from trying to probe them.
-> > 
-> > We're doing this again here cause we may possibly not use the DT
-> > passed by OpenSBI and use a fresh DT from boot media.
-> > 
-> > Regards
-> > Anirudh srinivasan
-> 
-> If we did not call out to an M-Mode SBI for the transition to S-Mode
-> then we would be managing these with a fix-up at M-Mode U-Boot SPL when
-> handing off to S-Mode U-Boot main app; I see the problem now, M-Mode
-> U-Boot SPL loads U-Boot main multi-fit image which begins code execution
-> with M-Mode SBI (e.g. OpenSBI or RustSBI, etc.) and we have no domain
-> over the Fdt control state as S-Mode U-Boot main app is loaded and
-> begins code execution because that is done by the 3rd party M-Mode SBI.
-> We again incur this problem exiting from S-Mode U-Boot Main app because
-> there are provisions for a user to again load data to the Fdt for
-> hand-off to the next boot phase.
-> 
-> I think it would be appropriate to log a warning (or even log "info"
-> level) that this particular M-mode <=> S-Mode fix-up consistency
-> enforcement is being done, as for example:
-> 
-> "Enforce reserved M-mode Fdt property status for handoff to S-Mode kernel:
-> *  M-IMSIC okay => reserved
-> *  M-APLIC okay => reserved"
-> 
-> or when the fix-up is activated but no nodes are changed then as:
-> 
-> "Enforce reserved M-mode Fdt property status for handoff to S-Mode
-> kernel: (n/a)"
+Hi Advait,
 
-A message at warning or info level sounds too verbose. A message at
-debug level would indeed help debugging when problems occur.
+On Mon, Nov 30, 2026 at 7:16=E2=80=AFAM Advait Dhamorikar
+<advaitd@mechasystems.com> wrote:
+>
+> This series adds the clock and power-domain support needed to drive a
+> MIPI DSI panel from LCDIF1 on the i.MX8MP platform.
+>
+> Without it:
+> - The MIPI PHY reference clock is not registered, so enabling it fails
+>   with -ENOENT.
+> - The GPC has no MIPI PHY1 domain entry.
+> - The media block control driver only handles LCDIF2 (the LVDS path),
+>   so LCDIF1 and the DSI block are never taken out of reset.
+>
+> The register bits follow the Linux clk-imx8mp, gpcv2 and
+> imx8mp-blk-ctrl drivers.
+>
+> Tested on the i.MX8MP Mecha Comet with a MIPI DSI panel, with
+> Dario Binacchi's Samsung DSIM series:
+> https://lore.kernel.org/all/20261121123451.2471185-1-dario.binacchi@amaru=
+lasolutions.com/
 
-> Also for consistency we should enforce this twice, at both S-Mode U-Boot
-> main app initialization and at hand-off exiting S-Mode U-Boot main app.
+Do you plan to upstream the i.MX8MP Mecha Comet board?
 
-What do you mean by "enforce this twice"? Do you mean to fix up the FDT
-both on entry of the U-Boot proper and on hand-off to the OS?
-
-If my understanding is correct, this doesn't make sense. U-Boot makes no
-use of interrupts, thus imsic/aplic means nothing to it.
-
-> I would like an explicit opt-in / opt-out strategy for the M-mode <=>
-> S-mode Fdt fix-up. A compile-time option is fine, here, and to make this
-> implicit for all RISC-V makes sense to me unless disabled explicitly
-> with "=n".... something so it appears in the .config but that it is a
-> sensible default so we don't require an opt-in. Presumably this is only
-> applicable to RISC-V platform?
-
-It makes sense to have a configurable option, but it should probably be
-off by default. At the time of writing, we don't have a lot of RISC-V
-SoCs implementing IMSIC/APLIC. AFAIK all in-tree RISC-V platforms except
-SpacemiT K3 don't require this fixup, so disabling it by default would
-avoid increase their binary size while keeping the code change minimal.
-
-> I think this also would apply to U-Boot SPL, in terms of consistency
-> this fix-up should be instrumented so that you can require it to run
-> when exiting the SPL (but this would of course be disabled when there is
-> an SBI). This should not incur any code size overhead as a config option
-> it would simply not be compiled-in. This gives it an explicit
-> application at build time and be visible in the .config
-
-arch_fixup_fdt() is already invoked in SPL when transferring control to
-Linux. We should probably also do so when transferring control to
-OpenSBI, but this has nothing to do with this patch. Code included in
-this patch only gets executed in S-mode, in which case OpenSBI couldn't
-be invoked at all.
-
-> With the above suggestions implemented, I think the commit message does
-> not require to mention "OpenSBI" at all. It simply becomes a matter of
-> informing the user and being a consistency enforcement SPL and Main app
-> boot phases.
-
-No, introducing this fixup to both SPL and U-Boot proper has nothing to
-do with the issue it solves. The original problem is that fixups
-performed by M-mode firmware are lost when loading a fresh devicetree,
-and it's good to describe the issue clearly in the commit message. I'm
-fine with this commit message.
-
-> -E
-
--- 
-Thanks,
-Yao Zi
-
-Meow-mrrp-mrow, I'm a cat.
+We need to have at least one user for the i.MX8MP MIPI DSI support
+you're adding here.
