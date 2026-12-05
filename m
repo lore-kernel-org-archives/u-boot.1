@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30EB7606A33D
-	for <u-boot@archiver.kernel.org>; Sat,  5 Dec 2026 10:06:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5273D606A683
+	for <u-boot@archiver.kernel.org>; Sat,  5 Dec 2026 10:06:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=swKdROE7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umhIasAQ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MEXOK6aa;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZMkwN16
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0C76D608F9;
-	Sat,  5 Dec 2026 10:06:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3806D60A41;
+	Sat,  5 Dec 2026 10:06:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Cu9IIb058IqH; Sat,  5 Dec 2026 10:06:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4651660904
+ id zX1WYpOYLSWg; Sat,  5 Dec 2026 10:06:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5919560A45
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796465199;
-	b=cz38sKholLtnlhO5v60WZxzyQkAwtY60HlyM/9YnDUpKVFRmLGvLkE1jw5WSR37hVWJk
-	 javMdQ6VNJ2FtmJqNrUavS/g3qZYDIMCh1EwhlOkt9dcD93nahG0jcRoOVwMFAi0i6bqy
-	 cSsjV1x8TPY0kRunUnXlrJz2wDL5EytFDNpnB6fdldRfv2Te4/T2JZZZmZZ0BWQ4IO+nw
-	 SjXpzUTotZop97CCi39iNVvWkXJ1eLcCMx5OC11TF2DaTprQ8fiIHShujCCctuki7TeVk
-	 LXpM0UmDZCFkKiORnLNvd0SBJUWgv3ZQeLL+ppiJZzmUrGWmU63p+OCLStX0n5Jtywg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796465202;
+	b=q2IoRe1XTms78G6CGCpxnSHxV/sFhZ+ZAYzY595WfAhrtoyhyF2YBqpTd9aAqlRA4X6r
+	 1HgMUioueKLJzawDea5sv330QTecdHTdIgzRsRcgS/Pp8Jflq11CtabIYZ4wuyH2AhK9F
+	 dTRSbdEvEnhRW91QMDmW9t6MT/r8960unHB/FUmeWRXsX6KVCLNQQhUZzOhQXQcJfwpHj
+	 yKwPP7uzOzbXRMekCkP2BTcTI5/M115hiSB5bt01zHQgWTHtvMTZMxglTTFbBTp9pnMr2
+	 UlvEB/2po57TKikq9xKHDMB79aPP52J7k1RtrXUSx5We5iKx+G6p3jlb7FEbayEncDQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796465199;
+	c=relaxed/relaxed; t=1796465202;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
@@ -33,115 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=AIOVVCAw09T3SyTMPTYcttqbQjXtyfUzo31OUKTIKoI=;
-	b=X8iy7zawLka6CVLKpZmRKqs8jbe2cCeEWLq2TAiCmiAYtIcmueYUyxLWjLMYpvOMz7AD
-	 ReKqzcQjleB0zMVR7G6ZqCcTuqIAgpmkdhXOt69UzIjdEC4OBpGZbryNEoUkp1k3R5G1A
-	 irOn9sXtcj2Z76KEqDupVIlr51VKd0NmIUsv2W42e0jf7qybV9nXLyIPbPvs8uvH7DSNx
-	 FzTmT4amAaZDbsDbuJp6UyM5dAC3kQ4b+UJPpGVPO6hV+bHBNFXVdWMXK+Y+iOSh+Vzct
-	 39MZeRxQkug7x3Y17dhWqHGEQYn515MccRmHlzM71Xo9Cu128hLoc0X2ECTWzRwjy4w==
+	bh=Sx1BVn0nuZyNNNUbQbfbIQC5BkYyjKcWecoBkbXwOEs=;
+	b=oA87+c58u3299t4k2eaAJa/r7LrYz36Np5y9criSL65YRZ5A9K+8vNzbsYVw5Lc8tiqz
+	 9D8EbVSZtf7TsZejDFh0AfQpJYm+JxR75Vu2xIiCndY4TyGU8xlq1U+t4mPDzRN9AaqCx
+	 4gEI0H0hDxbSpHVtGIaB8emKTdMQFSl5CSeBfOm9np33Y8SFZV2ACC4L3FBWRb9yLVRQd
+	 q9oqG440L97YQ1YNYKs4Csb5k5bE3YgSVJhY+S3s4y6ZcQWj26L+lpcVCtjw9k/WRlF3Z
+	 QxoLgVYhZ4rnpIEsEsnTRObC2GSLMyB63hE+1JuZ/8upZCpU17QQIJ2Qdu1DQ2UOmdw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=fail smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=umhIasAQ;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vZMkwN16;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796465199;
-	bh=AIOVVCAw09T3SyTMPTYcttqbQjXtyfUzo31OUKTIKoI=;
+	d=lists.u-boot-project.org; s=default; t=1796465202;
+	bh=Sx1BVn0nuZyNNNUbQbfbIQC5BkYyjKcWecoBkbXwOEs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=swKdROE7DrL8veLntyGIeqz6VVs+gRAjx3TwwgHiZK/gC+KU4e79IAT5wCnVR34zH
-	 OcbgFrREkbZIO/kjuGbSKj/Jh9Px7/6UTSZOpaUPCzVXouqInLvOrEq0X1QBzk1Egf
-	 whWbZ+H3NpP/P6J22XvtTL99Lm4osoSy7EcUfhIfyDwniG9Ucci8/wYiYLtAIcKg9O
-	 EvvWTGf5eKrYOEw0UV1Tapmg8WbQEFgUgziRvAklIMxFFrgE4TPmytRIEMv7ABEJzh
-	 EFFRINh4jGw9xkEAZnqtW7mYVC6+ivKh6i3do2gRsxtX2rA2eivXKHxo79gAFVwaX1
-	 YLMYxq0WbJ6Vg==
+	b=MEXOK6aaO//FWl/bIqMBfXBCUEajcNW6DvsHU8gyH7LPJmt5qg4lWlsD7HW+LC03P
+	 FJoSRJHXqa0fO/ZMBHUx80d0lJXElEQr7p2V+Q59ovk/KEUNeau/+DziNYboubUE9G
+	 Wk2fzAAyTkSLRzCtWwsLIRAxhvE3P+Xo5rWnwOC/NoYfzYywD8q/sggdIQxQbB83uv
+	 DA0KNl5LqBX2zoQwMe3CFJxrq3+ivmFuXntk6Ql4kZvG9JFN1i6/FfPhvh9GLZ/blH
+	 cjTYi1VQ6q+v/9l2B4AIpgQmWpoUOMh1b3gFUHmaSIehd9BSPWw20tvBa4QHmvVjrP
+	 z5iV+Zl+n26uA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4651660904;
-	Sat,  5 Dec 2026 10:06:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5919560A45;
+	Sat,  5 Dec 2026 10:06:42 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 6F9E29BA
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:29 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 55C802C7
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 4DB356066C
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:29 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 39F366067B
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5nQn05t1LxGY for <u-boot@lists.u-boot-project.org>;
- Sat,  5 Dec 2026 10:06:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9CC1560689
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
-X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
- helo=phobos.denx.de; envelope-from=clamor95@gmail.com; receiver=<UNKNOWN> 
+ id XIewx59oPato for <u-boot@lists.u-boot-project.org>;
+ Sat,  5 Dec 2026 10:06:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2FBEE60677
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
+X-Comment: SPF check N/A for local connections -
+ client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
+ envelope-from=clamor95@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=gmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=umhIasAQ
-Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9CC1560689
- for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:27 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=vZMkwN16
+Received: from phobos.denx.de (phobos.denx.de
+ [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2FBEE60677
+ for <u-boot@lists.u-boot-project.org>; Sat,  5 Dec 2026 10:06:31 +0000 (UTC)
 Received: by phobos.denx.de (Postfix, from userid 109)
- id CFEE084717; Sat,  5 Dec 2026 11:06:25 +0100 (CET)
-Received: from mail-ej1-x636.google.com (mail-ej1-x636.google.com
- [IPv6:2a00:1450:4864:20::636])
+ id 81A13847EC; Sat,  5 Dec 2026 11:06:29 +0100 (CET)
+Received: from mail-ej1-x630.google.com (mail-ej1-x630.google.com
+ [IPv6:2a00:1450:4864:20::630])
  (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits))
  (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 1A960847F0
- for <u-boot@lists.denx.de>; Sat,  5 Dec 2026 11:06:18 +0100 (CET)
+ by phobos.denx.de (Postfix) with ESMTPS id A8B57846F7
+ for <u-boot@lists.denx.de>; Sat,  5 Dec 2026 11:06:22 +0100 (CET)
 Authentication-Results: phobos.denx.de;
  dmarc=fail (p=none dis=none) header.from=gmail.com
 Authentication-Results: phobos.denx.de;
  spf=pass smtp.mailfrom=clamor95@gmail.com
-Received: by mail-ej1-x636.google.com with SMTP id
- a640c23a62f3a-c55429585ecso5536766b.3
- for <u-boot@lists.denx.de>; Sat, 05 Dec 2026 02:06:18 -0800 (PST)
+Received: by mail-ej1-x630.google.com with SMTP id
+ a640c23a62f3a-c5235be7be9so270274666b.2
+ for <u-boot@lists.denx.de>; Sat, 05 Dec 2026 02:06:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796465177; x=1797069977; darn=lists.denx.de;
+ d=gmail.com; s=20260707; t=1796465182; x=1797069982; darn=lists.denx.de;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=AIOVVCAw09T3SyTMPTYcttqbQjXtyfUzo31OUKTIKoI=;
- b=umhIasAQ4zmwtHJPlpIiMEaL6s9gECKUNupEaKKq5vIAdKLAg51Qz+hGz7vZSckBTG
- thd8ed+tPYrRTd7F19dpf3TJmOyMSetn6rukNf6sMgvfISWboHMezMqanpbsrFGchLVB
- McfRYRKgv0wivvrfOZA9yN6Ymj2P4WFS59vuddiRDHlSb88uM2utomi51tAceqQ1PS02
- mttYxXBXltyRN1V+sl+jxBqEA+tmariOgCdDBSwmjTf7qwd1CbxoM2qyImQICX20Y/cb
- 1bA1agBx1OZjap2xdK3S3iJB4/u8aoi+G8H6Z4r2PSwHfb1lNqpZgpyh4hBz1/IPnypa
- yO8Q==
+ bh=Sx1BVn0nuZyNNNUbQbfbIQC5BkYyjKcWecoBkbXwOEs=;
+ b=vZMkwN16OcfL0G3GzVOMKdE+RSsU2J5mATGkRvo3TcctowDPotiACFFnerHTZ0cBce
+ g6uFy06UxuG9Lii91gtLrQXYB+uB/BJHOz3HWZWRPfwMyvhOJZ6wwNSF/PSy+4rq0apO
+ E5LFmgmj6EJpVgqIfHfyIgqaFNnGLyO4dIantLNugqutLF3gFbMCRKirZeEPgMM1ltIW
+ dr8YCAyzV3M5j08Xnch3+5hLHNMZ9ptf21KvLbmvRc2eIuip511FzWZrupT+9qYn/O5P
+ kQiaQT7gtOcXLS/rLrToFcrufuKXjAPY+GjhgisbjD664ecZgMP1pF9TdCea2Sqlh608
+ qz3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796465177; x=1797069977;
+ d=1e100.net; s=20260707; t=1796465182; x=1797069982;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=AIOVVCAw09T3SyTMPTYcttqbQjXtyfUzo31OUKTIKoI=;
- b=ZODD2bq9+SxTESCHkf8CFf+lYNQ6pnEMfvczBz307/t6M/MO5kxuvY99U/2lb8orJr
- z+dAE8znSQ0X6j7jBLQ9/ScDBTxfppPp6sQseIbagFSXZRconDz4UKpeeZv6ySklCNNN
- wAoVA5o6Yvde86hKut8alPUaEkQa0fn8hYkA3MgKZLQhUHpfyqB4wOOv4f4amj75KNXl
- pBQk+gp0ybCLe4CvfsSulolk6hZ57jtC8c8wIVGyJ3Zs2DivyEXh1LT9r2Er/NASwrIB
- KioR2c9k0m16GUUqXhdlyHAKPoJudSFeZQmqQUz4RBeMxLPgyGqv0spRGrzJtgZOgQK7
- ZkIA==
-X-Gm-Message-State: APuU4Z/x+mVkcqf7KZT/3VFEF9g8RoZisa8Xx4o9WAHORu+jx0Imecyy
- b00bFlmo3B0G+L/MkFH1fmU0/mTnJqtCaYDXT03xK9WahX713qNK8aCv
-X-Gm-Gg: AZFdTZcsi395hDSFkWZkWrdLIy7czYKI/Ui82A8rJMhk4qmstVyYteA9NFxaQeY16Lr
- vv2JVxm6JrhqdA1TOrxSSlEyJLXfbidx3tyRt2wmnwl4+tl+EGU58bBEX7pHOqGcDy+rynoLdud
- uRNBDN6cbqNR0uqOqZ8LWlF5IYlnTlwMO/bYu6SM77X8EK4mcpgoKKeirte49moVo6tUX7ySHJd
- vqeg6Q55w0hUlcGtWO37bBYhmWV2SE31VtMHy8g0U1/awr48pHDsfp5NlZH4SIP1vcA+XiJ5cd0
- WCDQ6vjVVot+M5rSU+eMO4ivZ8kiYkcAYs6fGUl7jUPCe0gVzvPsQCbQW8uscDsRVaFlzXZXD8F
- M50TFiMhZF8uxvd0MwhztGvv/0QuWts2RdRcgdKGjGYpSVOlmLUQ1yZaoZa11yZRecmoVoQxmhm
- T3fnav0UkRLWgSy+gQ/UqUloBzdyCWncis2L/NgdEoTXohOlbwjrc4lSoqWfqrHZoRmAy6oUHr7
- hUD94GJcKPXyrB961N4S6a1rhwarG/FC/ou9glNUcf66WGOkJ1HWLxGbmQmxJMvPrQrYEpYpIir
- tNLK3A9C3FQiD0EiFJOAdWBMOrxz/q9vXhHT00+MD28dAbo/fG2wqN9I3c+U+RgYUEU1h5+CqGz
- b4HBpVsQmgQ==
-X-Received: by 2002:a17:907:3e1a:b0:c51:40e:847a with SMTP id
- a640c23a62f3a-c5261831cb8mr293371866b.0.1796465177489; 
- Sat, 05 Dec 2026 02:06:17 -0800 (PST)
+ bh=Sx1BVn0nuZyNNNUbQbfbIQC5BkYyjKcWecoBkbXwOEs=;
+ b=KLMyOIKJA2pPZ/ad5j2AtbzKqlT7/ccFuyeMtBUPeVPpc2F8tlzo5NRiPWdAPhhm+0
+ vDmNxIojV1K0UVEwhFcgbieZEcIlQildc6xJ7eqwfXNqhvHmFdKEa6T/71pum8LSpL87
+ DoYkper/8PpD2Q/vjOapVawBDNCg6ooByc6WpQ9HIrbBnk5DJKhCueNgI7wUg1pOQjOI
+ dsB9EyccpGcjjpTflM58J4zoWq5Fb7j+cqtEeKR/WsT3prGZ1Yye6CzcBEo5EGAAyJkH
+ 0T7QTrmVbOVFrSFt9M7dA4ZsYBCeOY4J1rB0c+lLJXdKZUyZ9axPQZCiFpkWlDD712cd
+ wZRQ==
+X-Gm-Message-State: APuU4Z8A6cHXlxNSnRpbckiPsxowWsLChnTgfbHpz70+drVZPrscxTSy
+ 2m13+h3ur+xhdAmDzQSOHxHEffyhHQ/bqyOTCpflEayLjzrwWdRXa7a9
+X-Gm-Gg: AZFdTZcyRoZQD0fE6HcUuhhd3ReiN65jl6547cYMHOwXcuLtp0xylCs3rc0lWS9BoxR
+ oh7RxSZfNVBH1j6lbT2bYjwKszPVxUQTtEPnxl8GXrRCKlk5V7SkemvZmhEiIH/oC57P4s65ZVV
+ QDWNioPAMzFaV1PQ0ERw+xykkEKmMi5zkREg3+oauvX9jwzIf5BqMp4UFt+a8bbxSrK/e4X6BVB
+ zYzWz94k+tLABYsleWD0LqC6+LMktY6pgz7TqAKzA//7Rqia5XZOudg1SXCAeKg2kNl10zZ1mIm
+ oPre55A0BWHcwVAsnBk9UhRsvuD0kwP89AzXeE0P61pzE8M0D+VLquh0hIBfsv64papMSxPjln0
+ +CBaq39wj1VNhR3lK7sel0Y7othB27iQcoQ8fUtVsgIn98DNtz9oQxmPRwN7SiYNAdd3Y1Klg4T
+ 50DvTlesp7xyaRQTsBd8u8o5DezKZPjU4f3JztODhh1mikqjWuU6Hf/TPrE/QI+B5BUUXaTZ9Vt
+ oKiLB2aGzNAiyvHMvxBPZsdO+akRc8rje+RQ/2IBwxliYBs0MVdFssGIQDKS8+kE55AvEpZnxd0
+ mKCwqRv8OhIiHiExpiMFfgweKQe9MAlJEubD1mQVZjQqpL2p5rwqHZBErRmZziFa64/nHrsKPvt
+ uyHd2nM+1PA==
+X-Received: by 2002:a17:907:1b21:b0:c50:5545:b66f with SMTP id
+ a640c23a62f3a-c52624b80b2mr349327666b.23.1796465182115; 
+ Sat, 05 Dec 2026 02:06:22 -0800 (PST)
 Received: from xeon ([188.163.112.54]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c525b64dd0dsm231759366b.83.2026.12.05.02.06.16
+ a640c23a62f3a-c525b64dd0dsm231759366b.83.2026.12.05.02.06.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 05 Dec 2026 02:06:17 -0800 (PST)
+ Sat, 05 Dec 2026 02:06:21 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Svyatoslav Ryhel <clamor95@gmail.com>, Thierry Reding <treding@nvidia.com>,
  Tom Rini <trini@konsulko.com>,
@@ -151,9 +154,9 @@ To: Svyatoslav Ryhel <clamor95@gmail.com>, Thierry Reding <treding@nvidia.com>,
  Mattijs Korpershoek <mkorpershoek@kernel.org>,
  Guillaume La Roque <glaroque@baylibre.com>
 Cc: u-boot@lists.denx.de
-Subject: [PATCH v2 5/9] crypto: tegra_aes: Add support for Tegra124
-Date: Sat,  5 Dec 2026 12:05:41 +0200
-Message-ID: <20261205100545.106967-6-clamor95@gmail.com>
+Subject: [PATCH v2 7/9] ARM: tegra: n1: Add bsev node
+Date: Sat,  5 Dec 2026 12:05:43 +0200
+Message-ID: <20261205100545.106967-8-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261205100545.106967-1-clamor95@gmail.com>
 References: <20261205100545.106967-1-clamor95@gmail.com>
@@ -181,28 +184,31 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ion Agorria <ion@agorria.com>
 
-Existing Tegra AES driver is compatible with Tegra124 BSEV AES function.
-Other functions differ hence compatible is SoC specific.
+Now that we can handle flashing on these devices enable it for AES engine
+support. This is specially important for samsung-bose as it is production
+device.
 
 Signed-off-by: Ion Agorria <ion@agorria.com>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- drivers/crypto/tegra/tegra_aes.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm/dts/tegra20-samsung-n1-common.dtsi | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/crypto/tegra/tegra_aes.c b/drivers/crypto/tegra/tegra_aes.c
-index 55a4cec525b..974f9d2db93 100644
---- a/drivers/crypto/tegra/tegra_aes.c
-+++ b/drivers/crypto/tegra/tegra_aes.c
-@@ -578,6 +578,8 @@ static const struct udevice_id tegra_aes_ids[] = {
- 	{ .compatible = "nvidia,tegra20-bsev" },
- 	{ .compatible = "nvidia,tegra30-bsea" },
- 	{ .compatible = "nvidia,tegra30-bsev" },
-+	{ .compatible = "nvidia,tegra124-bsea" },
-+	{ .compatible = "nvidia,tegra124-bsev" },
- 	{ }
- };
+diff --git a/arch/arm/dts/tegra20-samsung-n1-common.dtsi b/arch/arm/dts/tegra20-samsung-n1-common.dtsi
+index b82e6464248..4e97dac113e 100644
+--- a/arch/arm/dts/tegra20-samsung-n1-common.dtsi
++++ b/arch/arm/dts/tegra20-samsung-n1-common.dtsi
+@@ -25,6 +25,10 @@
+ 		reg = <0x00000000 0x40000000>; /* 1 GB */
+ 	};
  
++	bsev@6001b000 {
++		status = "okay";
++	};
++
+ 	pinmux@70000014 {
+ 		pinctrl-names = "default";
+ 		pinctrl-0 = <&state_default>;
 -- 
 2.53.0
 
