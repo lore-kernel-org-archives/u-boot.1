@@ -1,153 +1,150 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65437606A339
-	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 12:43:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA2C606A321
+	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 12:43:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WQDDPFjU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeG6IO0F
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=W5KqCY+E;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i2akJYdM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AA3FF406EB;
-	Sun,  6 Dec 2026 12:43:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6FF1E80D98;
+	Sun,  6 Dec 2026 12:43:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vvWAQ4jQwGHw; Sun,  6 Dec 2026 12:43:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 95D21406D6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796560991;
-	b=ZIQOrDQWR3CegAt2eYkOezKvVJZYXkMTvYuxbudCFa9V6LCGDXtSarDA/ILU9Iqv+I0b
-	 qS2E+BraG1r8bULz+3eKtuUE9vJYoLDG9TkDkAtwnIJRKGH/FVz/3itOSSxrw9fdxNkOD
-	 +ebP0cPKytnpeu4s+eSKJVOePsdw9LuEG4l4J8n6VT9lc9gH2unxSHNhCIGMCBrHP1d/h
-	 /eOUfoea1jll3l1z1aqgMuZ9JheV/RG/AoIKz7N7fuBkxnmO9gunJYZFqylSPbEmePSRY
-	 ujvd1VfTd/nJ/muOpGZk4F0398sGqJY2XSmLb/Q3s5fBwVN1Isx8PbWvrFe9TXnjX4w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5s9Z1Herycgf; Sun,  6 Dec 2026 12:43:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7F9D780D9D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796560994;
+	b=TVRBPEf1EjQHy//z5f7TlhrNiLZotz1D8VeslFxA3PcLXGKnzA47LzFs+SFKCfh/KM59
+	 esXBTXCJlcI66Hw5AgeZxppzIolinn+X5awsBfIDdsQgdqA1u6KFnEAiFpqOn1a2s5wmD
+	 9uW0x29s69hXrhh4ScFyX0Z0C90GH+54xvzIX3HjNoBryLEinA4KyAz/9qzAAx2jbPYKI
+	 k/uEKjmMxWzZwjLdWi5TOHxNhCpkcYr/HPfUk8p2JtPlEaLuNz3SqcVT3lvBllzngN45/
+	 yXjJut37OilHELByedP53T5Y3O2/hHiZrF7KSn39lQSa/Cw826MFT8ZLXlainSJnNmQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796560991;
+	c=relaxed/relaxed; t=1796560994;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
-	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=QOfZ1v6nbIzkxm3vGCdJ52T9q1sfAaVlxZBTElVraxo=;
-	b=Maf/7fdW31/HJi9itCxeOdugvI83IaeDE2bpVESVfw/UFeLo1xmNms51dxomVPkZcKmm
-	 oq9dR+dH85qc/gzRbcgA+ol5NPJrOezUJSn7PPAstUaviEQxjTf963hqMTf0ced1UsHjW
-	 c/hNIqVl5gnt9EchCXUx265qCcs5wtuGHyPkK+20dSWKgQfYGEUPv2OxW83+J31SFVft2
-	 iVRZKOKSGrc9Oo5GkHKU0VJwEoVofZJLlyKiLTKdRodAvLXAgYt8vxi324+lp13ZCg7kc
-	 q85mK1FcRNjWQzXodQnz2jCUQiECUUbYUu8RF1gl8s0UwCiz4oVzYpTHYvjAnBdN5hQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QeG6IO0F;
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=X5raHxFXq2QG5KVFPWVdWL7Nl7bjeh1cGKtw1W01u44=;
+	b=L4YiOnWubW+myJZ6wG+T5DwEFVTqPzhRxOBud6Ye0A8nkMCVYEcUCiuhnjuSNKke8MZQ
+	 4qmJ4Q//qgY3qqU/rsdveqW5xrEdXav/w3+D3jiDW4TE1I47143LsGfnPmrLGh/E1MOHY
+	 SqFLEl+F+J8mgQpnTEPep1SQbwXFphmb3la5Nli9r6Rf6qAUpn5wu3p+WfDczdAugVVoz
+	 7sXKyXekRquuMZ5d/R15ZPkGGXeACSRHJGSud2aaH/EcFnKONZVoDtv3miYkBgGrI0daJ
+	 LT8GQVH3SY+RyT6GAWlW0OP/ahFqSFrUbItMrjliZxdHe4Cn4KP8ra3md3r4Fpo4Wag==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796560991;
-	bh=QOfZ1v6nbIzkxm3vGCdJ52T9q1sfAaVlxZBTElVraxo=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=WQDDPFjU0YyQBYi6/SBsLQLb24aStbyKjDcvRtvuR6ezfSwS/jqokhXu+laaCyeEZ
-	 qaEGILCzuHXsWzMMaU26Fkg/sH/WVVpLrfxUiplUymouDK8N3CW9LJikIf7EqpOVpb
-	 lIux2mjLTdKt6ULc5ykOakynrea5Xuo6wzmoZGYxswscugWjWFWQqoF6AVrYAleuKr
-	 VgxLirOLksWuNmTg+uvY//EfZC07baGQV50wSvSDfcCbvjKidoxKxCN4amPMeN8Q10
-	 usbuusvVj/1VSWPfiEBd9Jd0oCdq8L1hfxLeY5fccZwlve7ZHek7WBWhmSnO2ieZkO
-	 fTYEV+OIixaGA==
+	d=lists.u-boot-project.org; s=default; t=1796560994;
+	bh=X5raHxFXq2QG5KVFPWVdWL7Nl7bjeh1cGKtw1W01u44=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=W5KqCY+EJIE4PfD6tnbGqAXHP+x3vcL1U04BcaEDY5O9Fer3f9cyEkXSXLEcK3vsn
+	 /lx2SmrQx6xQlWUBby9TXxJhG6TJmGS4F8unuVGYaZSYRk2HgQyzc72GZYVMDDGlIE
+	 jHC0mV+VLZpFdECF1yfXCDykGKII9JIPp1o04a6vrmsKxYDyAUMN1VwZ+/bYFrrGN1
+	 MwBXZZo+4whTHXOGivA6G22DJ+jMuGHOmh9byYtstMfpMMwMdJdYW0Da2ITH0Uwpdy
+	 RU/IJVdfJHwHJmt2kqYn/ZZHaIUlOiX1QLhvNZTBZ99uypzU334b1oiVRo3vqnM3bR
+	 U+VOMw4zqzhAQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 95D21406D6;
-	Sun,  6 Dec 2026 12:43:11 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 6EA502FF
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7F9D780D9D;
+	Sun,  6 Dec 2026 12:43:14 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 98119325
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 54CC9406D6
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:10 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 85C8D6061F
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HpcZqkGVDWxz for <u-boot@lists.u-boot-project.org>;
- Sun,  6 Dec 2026 12:43:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 18DFC406C7
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c32"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id f7wabX2tReTA for <u-boot@lists.u-boot-project.org>;
+ Sun,  6 Dec 2026 12:43:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 617276061C
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::c31"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c32; helo=mail-oo1-xc32.google.com;
+ client-ip=2607:f8b0:4864:20::c31; helo=mail-oo1-xc31.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=QeG6IO0F
-Received: from mail-oo1-xc32.google.com (mail-oo1-xc32.google.com
- [IPv6:2607:f8b0:4864:20::c32])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 18DFC406C7
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:08 +0000 (UTC)
-Received: by mail-oo1-xc32.google.com with SMTP id
- 006d021491bc7-71ac798b8bbso1291965eaf.1
- for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 04:43:08 -0800 (PST)
+ header.s=20260707 header.b=i2akJYdM
+Received: from mail-oo1-xc31.google.com (mail-oo1-xc31.google.com
+ [IPv6:2607:f8b0:4864:20::c31])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 617276061C
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:43:10 +0000 (UTC)
+Received: by mail-oo1-xc31.google.com with SMTP id
+ 006d021491bc7-70b875f6f13so2087210eaf.0
+ for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 04:43:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796560988; x=1797165788;
+ d=gmail.com; s=20260707; t=1796560989; x=1797165789;
  darn=lists.u-boot-project.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=QOfZ1v6nbIzkxm3vGCdJ52T9q1sfAaVlxZBTElVraxo=;
- b=QeG6IO0F2TCnbbfUEoCa3ByuGvwTw6aYirj8IOmsCW+sINOACzm/Y2yeA/flGvWET3
- CFy7C3JfCcyNL9+AIsw7/E5Q7vl/87e5zJrCEc52qZmWzfnHeWcQ+cHybvBwZp97mfdl
- Vp1dlNhRZU1JSJ4dwLbgj+h9NBRdm9J1aig87UH+gmzlGVOxw8qQHd6hHNS6n+fOOrzZ
- MHaXQRSN3uNXySnsOJQNFJfJi6e2Vz03WKXoU3FFbDlRlFHp9HeLrjNSKhBaEelQAxvG
- AVd+kpjlcXxYsjvkefo0KKlhSVVljdQTCz8J7mFRsJcGvjlwyiy9H+Kw+NzJ/BWJ+zX3
- 5Q1g==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=X5raHxFXq2QG5KVFPWVdWL7Nl7bjeh1cGKtw1W01u44=;
+ b=i2akJYdMy/rrX1H+PM7u/zWV0yBQtBsyts/JHqBgZXOq2FnA1lZKmwfz7aRdiOKFvB
+ kLaB5e6RP4Qt2DJYJjBJXzRmvr6cOhSrguv8f1ICsgLL9zW8+Um+jrfmxKzz0Z8PanAO
+ tz6K9wIdrKvFnzOKyHYL8qIc176ic8AAhRxvQxUJklrsWN9Q9ocYQF1NX8S0eoht4j2m
+ 4DFYVAaPFxJv5qrSsuXCIdzpPDxaE/7eDIw5kkU7nxLuIVzcHL/lZo5TdICo44K183mF
+ acSgs3I1UmeXF9z9I0X6jgv2XfzivkdtMaUVMuSB/yMyho2Czi00BJjCDa1U04kMkyPI
+ NkdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796560988; x=1797165788;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=QOfZ1v6nbIzkxm3vGCdJ52T9q1sfAaVlxZBTElVraxo=;
- b=zLrT9hbBqdiA+hutCxsZ107/OQsnfzsF2Cc971OJOhXeZHAYJOYgxcuc0FhKhzCEk3
- OYWDqb8+lsJm5IIrLjRs/RdRMs1gL8F/7y/qPG2s8FNJVxMdmap7PIppvMbqAflcIJk1
- DBIRgjRbO7QYddDjNg8x7PIqWt5gEygTAHPGccazC5R9n106EWOpMvTUgq63pVSj1En+
- LLF4cN6+/LysEiLljkyksTqCC2IrMrkLks7QpvcTeKStqQdcShQLzH89d7Grwp3w8jYJ
- 37nkfvjh1flfTFkS7mVD6J9YMz0Q63TER8xyxSD8V3IHalseeDX+jxLJwY9X/MRppoHf
- 8A+A==
+ d=1e100.net; s=20260707; t=1796560989; x=1797165789;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=X5raHxFXq2QG5KVFPWVdWL7Nl7bjeh1cGKtw1W01u44=;
+ b=MDLW0NkYbrq+M0WmrtI2P286tpOkoUwDZl/rQ0HOGQChUJHNZHAcHmCLuOySqHcoua
+ xTz0Ws0+AHCT+Glvsb447lgTWeWDTIptzgsWyaVU9aHbjPY/SHDu57jcmvrSS6/FhWT6
+ jdYHFLk7qjZ4EleEmP/dPz5eE3uMsXb559JBSC/ugc0pMPTU6JrKeT6ARVZ9tKSGQB1+
+ AK6oXTtuPQsJoyA2tTIhPiusSflBVHJp/beQNi+5dh6ABoDZppkXyJwWPvJPydcpUBJp
+ YL6ISvaIFkoF7fASv7eKZ3YmemLZ5d0cDlxgL5nPFRfTp9gFPH+arIFbE8vCbGYKRxx1
+ ycHw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEE1An6UMVAGAGNASWiwGrE+MlucstbyjwzmGeiewhnU10MeCUcMlqmdvBFMI8/3WiXmK/Ld+A=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z9ZTUZTqNxB7qAodyBK73AIE7ufP1n2ZFAXQ8qMVCfpluwhqZaJ
- VAaMU1OnzoggdXOiuQDlb5/QyKXgUl/rkqJl+/ekJaF3UJhBalYITLgy
-X-Gm-Gg: AZFdTZeRI7BZ+47QvpZ2exeJrRTTkAf+H2W3UrJgBvbH3QG/VUaRPOuDhDVWqk7gFPp
- 5A1UIuu89vl86tN4TFUmJnvvadwxE7qzCiHe6+KXyUTtXJ0ayWGzeAya1WWPUDad1ta2UMjXu2/
- Sl5tVBiX2MDb+X2l+bWU42800nyVGU1WqwYiN1kVdcz1atMiZOUq6b2WlljPA2KFp8e5waLeDT2
- Qtpy3Bjw6tLG8R2AuPDNAMn4z0gLZzdmnLO0zegPRZkr9C64mfelOZ1dtmN+7JC/0KGeHvqkPEK
- XoLw4VrGW/Yd/lssD9jb0ghQEs4L0g6OC2d2bQxkYwm2PB8L51XIgTM9jQCN0TZ5HVKxnBy1k4y
- Gqp4sAWVqZVaQ/bYB9wka+8fZ5Lq8hkkm6h+eEk++wWz7Gf2UMDGjsi8ZFKEHH0TIc+I3ePI1AL
- iLkc/aupmYPWmcVSuQPPQt3dXj1rvNxBBQLlGfoejZwxIaf9Zroa1jWUXWen1BbSAhCidMchhXJ
- 4OgahzqLc+NPJYuC0RUCfeAIpHI6Pm2CnrjTM4qos5/hIz9DqwZ73A4096loaRnxKFJOSLv7WF8
- MYWQpXuCKKcUGoS/gXAXv4sU0gnCa32ptSW/PUBlvJ8jRts+ny8D/3fKKYoFboyc9RZfFGORJHL
- 8HL+tCAemeUdaeQwCIgEDZaydtk/cikI+OFWriA7512yjGoqYoV5Eo3NHH96kJ+Xu7DT3uU79BQ
- bv3/P2s0ElguAzdpJA672/ZbUE8amtPhLuegifHhSK0L7YfAD9KEt2bg==
-X-Received: by 2002:a05:6820:7097:10b0:71a:f637:e5ea with SMTP id
- 006d021491bc7-71bf20703b7mr4173435eaf.22.1796560987664; 
- Sun, 06 Dec 2026 04:43:07 -0800 (PST)
+ AL+hErHZuxdXox8Ju3RGu/eg/JWtRYWLykuCv/H2ItoReJsi2KgDe6b1MxDQgRCdLlqvQO6w0AW2OAw=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9Kwznk5EZXOFYkbrB/1we1ttrnAqbg5ds+imV602l/ZFwqYKDG
+ eeAY2WKfAhhJI4FefL7XhrXj6mvujMfNtau8yQ6EXCDc1aXj42pEHXZG
+X-Gm-Gg: AZFdTZfIq0HOfmFezMCyJsxbTjmpv6VUrLadE7Kwt/JOTNIwHc3oZaj8kPTi9fuJGWz
+ hwLwVed1+qTEnQotlMqEFYAvE7mq/1HSuTEabXbQ4A3+vxYRH3WAsi45MB2kD+nf0HnZGSup/oA
+ RxTurNBZX2soXcRFmhZ/2P4pcqcLlgDnd0+NaXHrZSHCtbmb8uWRSSVVv5Y56wqWsZf1mdV4pQW
+ os9Z+GhLqeIDJw5HobUXcBWpj1Xje/hQNr6TfzjU+qU1PX6HYpZg2th7UWRGIxNCM0fta1LiAaW
+ MfVBP8tLGVsQ9cGwHp6axQgeWnx3nHS+njqqc2Yb/F6Cx5baTOf9uIqRrkiZUEzpmwQ53MopNdC
+ OCDj7WoAbyP++vKIjQ9a65o1gfq1oDufpAu/kxsn+ttPtwl+X5UH42L4kOoH7uDagiCtlF4lqLY
+ vVltUdxS+Ty4XWqE7201tqoNoDC9aRN5dkkIobgyi4fMzdEHchYUnZB6UrwJg91KapuDvb3N9LV
+ 9pyWezEQ8aBslYrrljjBBiZzCxt82fHYaES27uQRaqGPPxc9n8S/i/lrnlKZfL5BBxJXs1BFIQj
+ 05UAsuRaI6oqSvwzLvWnmRG4Z49ofcncKT0K+Z7S5HvTgBOQsv+kzjm2LAP5tCbfQXnEn4TdBzc
+ S0OOcZiFPxKCN9bi8SNdBfUS4F0BJ0m1MCViC1h1G+I+um49nxS+2AiGHFhnB51ABnAYnnR36mb
+ kIKfzn/4jqGS6fQUQ+8dCFizQJhwjpzkVveaq1ei67NniYEFoQyDT/lQ==
+X-Received: by 2002:a05:6820:151a:b0:71a:faf1:737f with SMTP id
+ 006d021491bc7-71bf1ac3575mr6431072eaf.12.1796560989114; 
+ Sun, 06 Dec 2026 04:43:09 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71bef100275sm6725770eaf.6.2026.12.06.04.43.06
+ 006d021491bc7-71bef100275sm6725770eaf.6.2026.12.06.04.43.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 04:43:07 -0800 (PST)
+ Sun, 06 Dec 2026 04:43:08 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH 00/29] mtd: rawnand: fix sunxi NAND timings, transfers and
- ECC handling
-Date: Sun, 06 Dec 2026 05:42:57 -0700
-Message-Id: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-0-0b50b0d379ec@gmail.com>
+Date: Sun, 06 Dec 2026 05:42:58 -0700
+Subject: [PATCH 01/29] mtd: rawnand: sunxi: group the controller timing tables
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXM0QrCMAyF4VcZuTawtripryJe1Da6iIvSzDEYe
- /fF7erwc+CbQakwKVyqGQqNrPwRC3eoIHVRnoScrcHXvnG+PqL+7j0PNjIxSpSMfWR5sxA+eCL
- F0WHIrqUQzimdIpj0LbR9Bl1vexvzojT8aViWFRW+/BaHAAAA
-X-Change-ID: 20261205-submit-sunxi-nand-mainline-fixes-v1-3d17e339cc8a
+Message-Id: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-1-0b50b0d379ec@gmail.com>
+References: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-0-0b50b0d379ec@gmail.com>
+In-Reply-To: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-0-0b50b0d379ec@gmail.com>
 To: Michael Trimarchi <michael@amarulasolutions.com>, 
  u-boot@lists.u-boot-project.org, Stefan Roese <sr@denx.de>, 
  "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>
@@ -170,101 +167,115 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On H6 and H616, using the A10 encoding for tADL or tWHR can select
-no delay when the NAND requires one. The first three patches select the
-delays and clock from the controller's timing data and account for when
-read data becomes valid. They replace the timing fix posted separately
-in July.
+Move the existing tWB and tRHW lookup tables into the controller
+capability data. Both compatibles select the same tables for now, so
+the clock and register values stay unchanged.
 
-A failed NAND command can leave U-Boot returning data from an unfinished
-read. A successful ECC read can also return the wrong spare bytes if a
-later command replaces the controller's ECC status, or if an erased page
-contains a programmed bad-block marker.
-
-The remaining patches carry the transfer and ECC fixes into the legacy
-U-Boot driver. They keep the byte count for completed pages when a later
-transfer fails, preserve the physical bad-block marker, and expose the
-same BCH-protected spare bytes through automatic OOB placement as Linux.
-Both drivers select the fixed A10 or programmable H616 layout from
-controller match data and use the same calculation for each ECC step.
-
-Program and erase now return an error when the NAND never becomes ready.
-OOB-only reads report the maximum number of bitflips in any ECC step,
-so MTD applies the same threshold as for data reads. For multi-page
-reads, the OOB offset applies to the first page only.
-
+Link: https://git.kernel.org/linus/9f2e033754c6c023150f184b4e72bbcc5d6eea13
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
-Timing patches (previously posted separately):
+ drivers/mtd/nand/raw/sunxi_nand.c | 23 ++++++++++++++++++-----
+ drivers/mtd/nand/raw/sunxi_nand.h |  2 ++
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
-Changes in v2:
-- Split the A10 table refactoring, tADL/tWHR encoding, and H616 fix as
-  in the merged Linux series. Keep the existing lookup helper.
-- Account for the longest encodable delays when choosing the clock, and
-  for tREA when sampling reads without EDO.
-- Link to v1: https://patch.msgid.link/20260714232001.491769-1-james.hilliard1@gmail.com
+diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sunxi_nand.c
+index 49748fddf80..1705441e570 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand.c
++++ b/drivers/mtd/nand/raw/sunxi_nand.c
+@@ -1249,8 +1249,18 @@ static int sunxi_nfc_hw_syndrome_ecc_write_page(struct mtd_info *mtd,
+ 	return 0;
+ }
+ 
+-static const s32 tWB_lut[] = {6, 12, 16, 20};
+-static const s32 tRHW_lut[] = {4, 8, 12, 20};
++#define SUNXI_NFC_TIMING_STEPS 4
++
++/* Internal NDFC clock cycles for timing field values 0 to 3. */
++struct sunxi_nfc_timings {
++	s32 tWB[SUNXI_NFC_TIMING_STEPS];
++	s32 tRHW[SUNXI_NFC_TIMING_STEPS];
++};
++
++static const struct sunxi_nfc_timings sun4i_a10_nfc_timings = {
++	.tWB = { 6, 12, 16, 20 },
++	.tRHW = { 4, 8, 12, 20 },
++};
+ 
+ static int _sunxi_nand_lookup_timing(const s32 *lut, int lut_size, u32 duration,
+ 		u32 clk_period)
+@@ -1274,6 +1284,7 @@ static int sunxi_nand_chip_set_timings(struct sunxi_nfc *nfc,
+ 				       struct sunxi_nand_chip *chip,
+ 				       const struct nand_sdr_timings *timings)
+ {
++	const struct sunxi_nfc_timings *nfc_timings = nfc->caps->timings;
+ 	u32 min_clk_period = 0;
+ 	s32 tWB, tADL, tWHR, tRHW, tCAD;
+ 
+@@ -1338,8 +1349,8 @@ static int sunxi_nand_chip_set_timings(struct sunxi_nfc *nfc,
+ 		min_clk_period = DIV_ROUND_UP(timings->tWC_min, 2);
+ 
+ 	/* T16 - T19 + tCAD */
+-	tWB  = sunxi_nand_lookup_timing(tWB_lut, timings->tWB_max,
+-					min_clk_period);
++	tWB = sunxi_nand_lookup_timing(nfc_timings->tWB, timings->tWB_max,
++				       min_clk_period);
+ 	if (tWB < 0) {
+ 		dev_err(nfc->dev, "unsupported tWB\n");
+ 		return tWB;
+@@ -1357,7 +1368,7 @@ static int sunxi_nand_chip_set_timings(struct sunxi_nfc *nfc,
+ 		return -EINVAL;
+ 	}
+ 
+-	tRHW = sunxi_nand_lookup_timing(tRHW_lut, timings->tRHW_min,
++	tRHW = sunxi_nand_lookup_timing(nfc_timings->tRHW, timings->tRHW_min,
+ 					min_clk_period);
+ 	if (tRHW < 0) {
+ 		dev_err(nfc->dev, "unsupported tRHW\n");
+@@ -1944,6 +1955,7 @@ static const u8 sunxi_user_data_len_h6[] = {
+ };
+ 
+ static const struct sunxi_nfc_caps sunxi_nfc_a10_caps = {
++	.timings = &sun4i_a10_nfc_timings,
+ 	.has_ecc_block_512 = true,
+ 	.nstrengths = ARRAY_SIZE(sunxi_ecc_strengths_a10),
+ 	.ecc_strengths = sunxi_ecc_strengths_a10,
+@@ -1959,6 +1971,7 @@ static const struct sunxi_nfc_caps sunxi_nfc_a10_caps = {
+ };
+ 
+ static const struct sunxi_nfc_caps sunxi_nfc_h616_caps = {
++	.timings = &sun4i_a10_nfc_timings,
+ 	.nstrengths = ARRAY_SIZE(sunxi_ecc_strengths_h6),
+ 	.ecc_strengths = sunxi_ecc_strengths_h6,
+ 	.reg_ecc_err_cnt = NFC_REG_H6_ECC_ERR_CNT,
+diff --git a/drivers/mtd/nand/raw/sunxi_nand.h b/drivers/mtd/nand/raw/sunxi_nand.h
+index 1b2c514852d..ad696e8cf1c 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand.h
++++ b/drivers/mtd/nand/raw/sunxi_nand.h
+@@ -185,6 +185,7 @@
+  * NAND Controller capabilities structure: stores NAND controller capabilities
+  * for distinction between compatible strings.
+  *
++ * @timings:		Controller-specific timing characteristics
+  * @has_ecc_block_512:	If the ECC can handle 512B or only 1024B chuncks
+  * @nstrengths:		Number of element of ECC strengths array
+  * @ecc_strengths:	available ECC strengths array
+@@ -207,6 +208,7 @@
+  *			number of user data registers
+  */
+ struct sunxi_nfc_caps {
++	const struct sunxi_nfc_timings *timings;
+ 	bool has_ecc_block_512;
+ 	unsigned int nstrengths;
+ 	const u8 *ecc_strengths;
 
----
-James Hilliard (28):
-      mtd: rawnand: sunxi: group the controller timing tables
-      mtd: rawnand: sunxi: describe tADL and tWHR delays
-      mtd: rawnand: sunxi: fix H6/H616 controller timings
-      mtd: rawnand: account OOB bytes after each completed page
-      mtd: rawnand: check legacy I/O errors before counting a page
-      mtd: nand: sunxi: report and recover from controller transfer errors
-      mtd: nand: sunxi: pack one byte per address cycle
-      mtd: nand: sunxi: program the user-data length for one PIO step
-      mtd: nand: sunxi: write every protected user-data word
-      mtd: nand: sunxi: position spare transfers at the physical column
-      mtd: nand: sunxi: preserve the ECC result before reading spare data
-      mtd: nand: sunxi: reject ECC layouts that overlap the bad-block marker
-      mtd: nand: sunxi: preserve the marker in ECC page reads
-      mtd: nand: sunxi: reserve the terminator in the free OOB layout
-      mtd: nand: sunxi: expose only protected bytes as free OOB
-      mtd: nand: sunxi: skip spare transfers on successful data-only reads
-      mtd: nand: sunxi: use the ECC page path for normal OOB access
-      mtd: nand: publish a device only after MTD registration succeeds
-      mtd: nand: sunxi: finish scanning chips before registering MTDs
-      mtd: nand: sunxi: select the protected OOB layout from match data
-      mtd: nand: sunxi: derive protected spare offsets from the page geometry
-      mtd: nand: sunxi: avoid redundant PIO ECC register accesses
-      mtd: nand: sunxi: share protected OOB register accesses
-      mtd: rawnand: propagate ready timeouts through legacy NAND I/O
-      mtd: rawnand: report maximum bitflips on OOB-only reads
-      mtd: rawnand: bypass the corrected page cache for raw reads
-      mtd: nand: sunxi: advertise subpage reads with the ECC callback
-      mtd: rawnand: apply the OOB read offset to the first page only
-
-Richard Genoud (1):
-      mtd: rawnand: sunxi: validate and maximize ECC geometry
-
- drivers/mtd/nand/raw/atmel/nand-controller.c |    7 +-
- drivers/mtd/nand/raw/davinci_nand.c          |    8 +-
- drivers/mtd/nand/raw/denali.c                |    6 +-
- drivers/mtd/nand/raw/lpc32xx_nand_mlc.c      |   38 +-
- drivers/mtd/nand/raw/mxc_nand.c              |    8 +-
- drivers/mtd/nand/raw/mxs_nand.c              |    7 +-
- drivers/mtd/nand/raw/nand.c                  |   13 +-
- drivers/mtd/nand/raw/nand_base.c             |  338 +++++----
- drivers/mtd/nand/raw/nand_util.c             |   17 +-
- drivers/mtd/nand/raw/sunxi_nand.c            | 1026 ++++++++++++++++++--------
- drivers/mtd/nand/raw/sunxi_nand.h            |   22 +-
- drivers/mtd/nand/raw/zynq_nand.c             |    8 +-
- include/linux/mtd/rawnand.h                  |   10 +-
- 13 files changed, 969 insertions(+), 539 deletions(-)
----
-base-commit: 3257d2b37be49c8570b31c0f56adfef15671f76b
-change-id: 20261205-submit-sunxi-nand-mainline-fixes-v1-3d17e339cc8a
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
