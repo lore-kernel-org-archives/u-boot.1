@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D04606A335
-	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 12:53:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E120606A33F
+	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 12:59:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UhWpOS7I;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=W8eibXzz
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=CFL9BUBO;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=oEEY+eg/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7007B80E79;
-	Sun,  6 Dec 2026 12:53:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E87584069F;
+	Sun,  6 Dec 2026 12:59:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zJ4qp3w1V-yD; Sun,  6 Dec 2026 12:53:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6D82380E52
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796561597;
-	b=hFk1DqNc/CscJ7pIIFY+ih7Ul3jfeyMgIt5Rsy4VG6IIBiHvQFyTI78XhurSH8FD8hFI
-	 3qG5jGRGM3lIhuruC65kunzHpGU1d7TllWZuU8mDxEgCXaA9OY8XREpWNPhnNKMrx89Pq
-	 I+IcLGaCY/qw07XTOfvBzPdCos9D99ZKLYz+4tbwBI5Uv/LrzfleU+oeM0ec9j3LF2RRa
-	 ioSXZpzMNEfgi4n9dg9WVAIzqBJxfyBzqrW+iON8dcH0MvnEkLvIZrGZetgrWbPvIY5fR
-	 HO0D8XkFwyCo/wAMQKzKJ/AbCBJnOGSLLMGlxFMR0eDV0zpu02Lx4dbmF85cXxZZF5g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PIIcFHXUfjKb; Sun,  6 Dec 2026 12:59:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CECBD40670
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796561988;
+	b=hvqBQqStWiDwyKjLA5S8uxpZIMPRm47p/v2M15Y9/D2im1LBuXaDb31ulJRZIM+xekUf
+	 RbbGRquEfStqF4xUQZlOJapTE8//mdk9tDskMYpEa7hQ++Ev7PE8HDVtUMX+aYA7YWLEU
+	 7wo3DK8+FlruAe872EiiUvQ856ao8Lg/KhJIke4wvUmFD3gwBG6GqqyuPsss382BdBESg
+	 ZinUykpEHMipRcfbklGM6PLuwLICleJXa81D7x+6rN7Cp18JQ9Oa1nrF9wkkOgT6CLTFu
+	 ppJXAHUPru5S00UftjJbbDv81jrmOmXbUePaOCa1+zXig77/wKihbq/nHB4MUEwKt/g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796561597;
+	c=relaxed/relaxed; t=1796561988;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,104 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=sstSObCmoK/bPJ/1prhOs2wIryaahVN1lOWojxh7G70=;
-	b=CTkqltPDdmdl9excJqasOnXMkj7eBBy2wanEmwo5phLBHJ6p1h1EEc2Xp0wPqbVmPEEB
-	 KyN7idb064ov5myYv7ensUgqpLwqMD6jQpzXgSd5VxjC3HxMlRSSZkIQmdJkX+nw8mdVa
-	 137SwWWUzpKHmOGH85lfs048McyQnxecUPVoQWWgAe82zpveXS3QfTeYQTAPBjdRixt9g
-	 UWn1faqtJ1ACujsHeQMuZXtr3SU5viQeUkJYPTP/7Ud0go4kn9YeawcRXPxtw/OIrA2Xl
-	 +yOjh+oDkxltv/fq/wC4huOK49lS2oysGSce0PoK1g72qUtCq8F9GkNywC9WtwfoHWQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=nvnWH8/4R/hlu04RgnM+BgMv10l5wyBi3Ck12AGvCts=;
+	b=eBI4pUjjSeix/e7qcbQJLBXYKZubuz1MJ5XJEolEEqe0G1Dv6cDlXqOZLi24xu6RHH2O
+	 jqWiPHAHnI9iGQ1GbAlyQ0i3lEDoRWptN0Dl2JSB1HDlHHfdlDQe7pgv6beZhzvl/AEZ5
+	 Vh39H8MEzDyydgEgepOMCLG++X5Pl58BYbbmkazhvdwrCZO6CAf62+OEXZTA9CwOLBc0y
+	 /efJREYCLhUPdZdx2LVlgzPAfvEw0+UApUqZ7J/RIUE88v7GS3bQ21heCcnJ4nvqPc6/A
+	 0rsbyN6zKdEd7EmUCCrUD/n9KAk/xtNDOQcLASdbcn6NrybjKCDYlbFoc0Xj1WAwSrw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796561597;
-	bh=sstSObCmoK/bPJ/1prhOs2wIryaahVN1lOWojxh7G70=;
+	d=lists.u-boot-project.org; s=default; t=1796561987;
+	bh=nvnWH8/4R/hlu04RgnM+BgMv10l5wyBi3Ck12AGvCts=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=UhWpOS7IQ3yTTZAH1SCu2+gl+BKqrY0EywUf4tNGG4OR0uHKqFuRxl6hmcjdjxSgx
-	 k+a6KVeN3Lfom9SzGuzXDdZhCfc3QayXA9LFvpO0AEaifc0S8VqCasHz4t0iZguqnK
-	 jenNMlVSXeM706y/hCwHa2avjK9m9/ZyfD0aWwF62EGq1oqr3iXxZgKokWjX5Fkmux
-	 mCosu1wiRgN+VOM6M98oc1iURvYTF3SPtZebROZi2YysOwjMmGG2xN8+cfS/hcaJua
-	 AhoZzviVUCxOWeNm7wI0hJXuCg+dHAATUd40TbndohWTNurY54gGVviTYsg4U97PZQ
-	 uf8OtMRL32dpw==
+	b=CFL9BUBOYkGhFtGZGvL4RKKRMVrR+8jIHn07HIBCgmfR99eWsHxdJ8GtSvzXJoHlg
+	 8+ZS8x+xRSnK+6i5Im1DeCahI1+SQ3Gwhi14O0y86moQ41ViqMEIJYBwHJ4LAi+rua
+	 W1GsoSI0450rKMz1GwCIAz/emvCIG6xFiPj/5gsqUmMvN9ST55zNppTUbDHcvgvzj8
+	 3r1dSNSx0yt2jPYuXsb5DNwmT5YzKXqzh3vOk2R2Xffyb8glE8s6WFrvVWQr87ugUZ
+	 Vb0HMsj+ANgoMtcXYwd2zOyur0uV6zrHOLj9kg1hnDNELi9zYywjmnFM50s1GLJHKm
+	 M3clcRGsdfQ8A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6D82380E52;
-	Sun,  6 Dec 2026 12:53:17 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id F3B57325
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:53:15 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CECBD40670;
+	Sun,  6 Dec 2026 12:59:47 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2FF91325
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:59:46 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D96B94061F
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:53:15 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2B6B96061F
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:59:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MgTyFmNlPvkv for <u-boot@lists.u-boot-project.org>;
- Sun,  6 Dec 2026 12:53:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8E992405EF
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::132f"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jYQ6XFZ7xk9M for <u-boot@lists.u-boot-project.org>;
+ Sun,  6 Dec 2026 12:59:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D2D6460614
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::132c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com;
+ client-ip=2607:f8b0:4864:20::132c; helo=mail-dy1-x132c.google.com;
  envelope-from=michael@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=W8eibXzz
-Received: from mail-dy1-x132f.google.com (mail-dy1-x132f.google.com
- [IPv6:2607:f8b0:4864:20::132f])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8E992405EF
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:53:13 +0000 (UTC)
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-38699cf08dfso3613641eec.1
- for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 04:53:13 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=oEEY+eg/
+Received: from mail-dy1-x132c.google.com (mail-dy1-x132c.google.com
+ [IPv6:2607:f8b0:4864:20::132c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id D2D6460614
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 12:59:44 +0000 (UTC)
+Received: by mail-dy1-x132c.google.com with SMTP id
+ 5a478bee46e88-386c336eab8so4247995eec.0
+ for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 04:59:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796561593; x=1797166393;
+ d=amarulasolutions.com; s=google; t=1796561984; x=1797166784;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=sstSObCmoK/bPJ/1prhOs2wIryaahVN1lOWojxh7G70=;
- b=W8eibXzz922eiLGGcdlzW67rCNUAhR05SyEhaWbVplXkblctDROnXv8net4qP6PlOv
- +oBKhigELlGw/Gw5ha67kRGN8YpJBlXow33EVfTePiIEejzzSlj+v9zMQvi/K7gST2Kd
- WzPcXopKCsTLOD8x37LtHLEmzS5FUPhjXgJJY=
+ bh=nvnWH8/4R/hlu04RgnM+BgMv10l5wyBi3Ck12AGvCts=;
+ b=oEEY+eg/sCg+QcaH3A6+lGRJzfI5uBVyAaffOaNYxsgsKj+ok/IuvybJz3gzqzMYmr
+ fsdtW6SMV5JY+4H43oBHkWUWBr9PsZk23Gxwi9pcSlKfKtaqKSv9zJj2rlSf5BdKoLGK
+ Iqh6EPc0fPgW4W5bUmmfsBihpjPrEmtMqpOak=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796561593; x=1797166393;
+ d=1e100.net; s=20260707; t=1796561984; x=1797166784;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=sstSObCmoK/bPJ/1prhOs2wIryaahVN1lOWojxh7G70=;
- b=JiGzSZSTqHYtF3UBZHebG8EScLBlCN21lRnZ+4L6YVo70sR+Udx8JapYlqgBXExCkr
- plxsTgU90VZJMJvux9OMbtLw46VrQ2HjHzkHG/8fSXsd0/hcT2U9ZJfiirC7wH5aal8g
- 7WUxrtO9RDvFJTe6UymePu4f6tBAQDYmTVukUGc8rIPhrVINmaNnt0n4F7xXGVQ0oCnC
- cNPQsqNqRv2F67ICyTTjmj6dOs7knmEdZJkUbkAYIGR9Q9I4CdxXwpPTUWh6n/zTxep1
- Ir56y3KlLuHJw2L/niLXQA1FdbT908j9IdAKpjSjAUyD0dLDqm+s/94JxFahsHimN5zP
- Of2w==
-X-Gm-Message-State: AB4q+uEw+WN9YeBkIw7TJKTdunKcOjpLB5qFfKYaIDzCkGIADJqU3ku8
- Fp828OU+zsNpEdzQKsl4Te0vNvvmXYIGPcU7BLrdAfhQ7Rs3TTdFJ+OdEpksJw8pZQbJ5Rs1zq6
- c63MT3UQJ/MDw9rAr686S3Pep6nn3VVN3uuUouCItLQ==
-X-Gm-Gg: AZFdTZeukpA0pESawGiJeGsIgnfnqY5EMk0AMpB52URh40Gc8gRog53gG/gT4JRywvC
- 8iR0F9R2+BzhfPcxG7WCVRvK3wOfBPbz7RV1Y4zx8/zSA6kmnS7weowcPISSY8ktZspOBjPjBwF
- ti4WgzbUJhMaCTn0KvbR0v3/wcyUFCZVofgiHZM2Kp6qSXhGqrwxyqpiQFf/Cl4iJygONVBAGiX
- IepoR3rUEsJKcm1keHn9KY61FOtQggH++JMZSOvjx98G1h36EKYadu8WTXfDG5865Xd/VMNFVlF
- WBGi9LNRAthcVCLcmtnav10xlLGwr97JHidQDj2iVdxCqPCNp5iBie2eF3NoRHvjrbb9GqJ+rjI
- Jd1y2AhDbtCiZK5YoKvQ7TMJrezjUyDCP7fSDKg9LlaHiEqkdV58iOZ04ZRI2nNZohw==
-X-Received: by 2002:a05:693c:65d1:b0:376:13e5:e8fe with SMTP id
- 5a478bee46e88-38751fe5019mr7035435eec.3.1796561592901; Sun, 06 Dec 2026
- 04:53:12 -0800 (PST)
+ bh=nvnWH8/4R/hlu04RgnM+BgMv10l5wyBi3Ck12AGvCts=;
+ b=c8g2R1Vk6EkJ8m4Qy+Ky08aoMl05J7a8v5W4uDCqBbDMgJRRdN8IkYlXRfF1Lds1cV
+ 3DXz5WQCapGKnZjwzibYX1MPdA+ntOTfbNMVwPhMQ6ZIkDBHmXDoSxrjlQq+HHZKpDmU
+ +1nJ2oaqZ8W76mpyFJkeUOCTEsXe3tzAHtiEcf/E7P9FQADQ41/4sv0OZZnYeE2t/n2c
+ u9JDrNzc3BEW2ljKlyAMhybGHHeoBnixvdkWjnAQk0ZfmJ4i5kxMZbwUVR4OruGpzkxG
+ xEykzqqDZ9VtdNI6fJhu8ztK0BAwsaL+FtLSMyBPX97LdXEAIwNlhLHFPjrgNoT1TvPj
+ h+Ng==
+X-Gm-Message-State: AB4q+uEExnbpEWzdJKuyHEkChSEYcOGuVi80JM4sbrqkKobo+JckwAes
+ WCnWtZ9eniHBzJUeHOjt5NeI6g2sjIl4Kgz0mF4FnhnbSuLkS+u8WvwNOGOTwE1iAck742j1P6j
+ CvVJFRc/0q3UlIr8DzNS+pGjcHApTwee8RRj6qMMBXA==
+X-Gm-Gg: AZFdTZeKaCZoU7FqLNzp2nVHupoZQwDIxACT04b2jMAdouehC6oCYqupkI6qkzUZRnf
+ 1+/IsYdInAfodmzoXvrE485Oo3HKmLhFeLPDCjGhHKs1UUMXafhciF47jpVEjpPWZIXKgKf+2sO
+ QAkK/EE10duSAc0RoiwNhcvWOcR6R/M2tQKMor0zTnEkLmWzNxFto/YQkOIquz/NBVhHshSFYKr
+ g96jQNJo8ba52OELeCn2KK6FGC0HYMPMxwwG8lLNucQTMyY0b3VxzwyKeU0Cqp1ox7i3Xh1A4J6
+ ngxG0FSY0QgvY5hTcS512Xr7PwoBogDajjEVgPISeXLORAzS1b+ef16PHZE4z3J4ipA0oVLZ2GS
+ qeCClmT6csP4R5ThyBFAjxcFCWOWgsEDoNrCZwx8BeBwdy+pVMZTRt/KfEBuONewsYw==
+X-Received: by 2002:a05:693c:8310:b0:384:fef7:5876 with SMTP id
+ 5a478bee46e88-38742de3913mr10048859eec.24.1796561983531; Sun, 06 Dec 2026
+ 04:59:43 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-0-0b50b0d379ec@gmail.com>
- <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-1-0b50b0d379ec@gmail.com>
-In-Reply-To: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-1-0b50b0d379ec@gmail.com>
+ <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-2-0b50b0d379ec@gmail.com>
+In-Reply-To: <20261206-submit-sunxi-nand-mainline-fixes-v1-v1-2-0b50b0d379ec@gmail.com>
 From: Michael Nazzareno Trimarchi <michael@amarulasolutions.com>
-Date: Sun, 6 Dec 2026 13:53:01 +0100
-X-Gm-Features: Aa3M54qSYTvpNbbKWAReD1-T_QpiGFlA1dsHEAUIQVJs0K_qKZGhYBPn7uxLERE
-Message-ID: <CAOf5uwkNZyBtVOkdvgWssaM3EeP7M9v=R17HGF4FbFA+njOVxA@mail.gmail.com>
-Subject: Re: [PATCH 01/29] mtd: rawnand: sunxi: group the controller timing
- tables
+Date: Sun, 6 Dec 2026 13:59:31 +0100
+X-Gm-Features: Aa3M54omfoAM1e7n-jIYcrZ7WKokY-MtZx7wilt8Niz7h3EphwAWiPB_EZNbd2g
+Message-ID: <CAOf5uwktEaGvy+R5jJ0UOXq3vUbim5MepRvkeVEKwGw1fwfd8A@mail.gmail.com>
+Subject: Re: [PATCH 02/29] mtd: rawnand: sunxi: describe tADL and tWHR delays
 To: James Hilliard <james.hilliard1@gmail.com>
 Cc: u-boot@lists.u-boot-project.org, Stefan Roese <sr@denx.de>, 
  "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>,
@@ -164,127 +163,116 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi
 
-
 On Sun, Dec 6, 2026 at 1:43=E2=80=AFPM James Hilliard <james.hilliard1@gmai=
 l.com> wrote:
 >
-> Move the existing tWB and tRHW lookup tables into the controller
-> capability data. Both compatibles select the same tables for now, so
-> the clock and register values stay unchanged.
+> A NAND delay longer than the largest field value at the selected clock
+> makes timing setup fail even when a slower clock would work.
 >
-> Link: https://git.kernel.org/linus/9f2e033754c6c023150f184b4e72bbcc5d6eea=
-13
+> Describe tADL and tWHR as lookup tables. On A10 the old shift selected
+> fields 0 through 3 for up to 7, 15, 23 and 31 cycles; keep those
+> thresholds. Use the maximum delay of each of the four fields to bound
+> the clock before doing the lookups.
+>
+> Link: https://git.kernel.org/linus/147f2a5743f8864bfc265654b1856af11c8c00=
+31
 > Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 > ---
->  drivers/mtd/nand/raw/sunxi_nand.c | 23 ++++++++++++++++++-----
->  drivers/mtd/nand/raw/sunxi_nand.h |  2 ++
->  2 files changed, 20 insertions(+), 5 deletions(-)
+>  drivers/mtd/nand/raw/sunxi_nand.c | 30 +++++++++++++++++++++++-------
+>  1 file changed, 23 insertions(+), 7 deletions(-)
 >
 > diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sun=
 xi_nand.c
-> index 49748fddf80..1705441e570 100644
+> index 1705441e570..baea6dd2c41 100644
 > --- a/drivers/mtd/nand/raw/sunxi_nand.c
 > +++ b/drivers/mtd/nand/raw/sunxi_nand.c
-> @@ -1249,8 +1249,18 @@ static int sunxi_nfc_hw_syndrome_ecc_write_page(st=
-ruct mtd_info *mtd,
->         return 0;
->  }
+> @@ -1254,11 +1254,15 @@ static int sunxi_nfc_hw_syndrome_ecc_write_page(s=
+truct mtd_info *mtd,
+>  /* Internal NDFC clock cycles for timing field values 0 to 3. */
+>  struct sunxi_nfc_timings {
+>         s32 tWB[SUNXI_NFC_TIMING_STEPS];
+> +       s32 tADL[SUNXI_NFC_TIMING_STEPS];
+> +       s32 tWHR[SUNXI_NFC_TIMING_STEPS];
+>         s32 tRHW[SUNXI_NFC_TIMING_STEPS];
+>  };
 >
-> -static const s32 tWB_lut[] =3D {6, 12, 16, 20};
-> -static const s32 tRHW_lut[] =3D {4, 8, 12, 20};
-> +#define SUNXI_NFC_TIMING_STEPS 4
-> +
-> +/* Internal NDFC clock cycles for timing field values 0 to 3. */
-> +struct sunxi_nfc_timings {
-> +       s32 tWB[SUNXI_NFC_TIMING_STEPS];
-> +       s32 tRHW[SUNXI_NFC_TIMING_STEPS];
-> +};
-> +
-> +static const struct sunxi_nfc_timings sun4i_a10_nfc_timings =3D {
-> +       .tWB =3D { 6, 12, 16, 20 },
-> +       .tRHW =3D { 4, 8, 12, 20 },
-> +};
+>  static const struct sunxi_nfc_timings sun4i_a10_nfc_timings =3D {
+>         .tWB =3D { 6, 12, 16, 20 },
+> +       .tADL =3D { 7, 15, 23, 31 },
+> +       .tWHR =3D { 7, 15, 23, 31 },
+>         .tRHW =3D { 4, 8, 12, 20 },
+>  };
 >
->  static int _sunxi_nand_lookup_timing(const s32 *lut, int lut_size, u32 d=
-uration,
->                 u32 clk_period)
-> @@ -1274,6 +1284,7 @@ static int sunxi_nand_chip_set_timings(struct sunxi=
+> @@ -1285,6 +1289,7 @@ static int sunxi_nand_chip_set_timings(struct sunxi=
 _nfc *nfc,
->                                        struct sunxi_nand_chip *chip,
 >                                        const struct nand_sdr_timings *tim=
 ings)
 >  {
-> +       const struct sunxi_nfc_timings *nfc_timings =3D nfc->caps->timing=
+>         const struct sunxi_nfc_timings *nfc_timings =3D nfc->caps->timing=
 s;
+> +       const unsigned int last =3D SUNXI_NFC_TIMING_STEPS - 1;
 >         u32 min_clk_period =3D 0;
 >         s32 tWB, tADL, tWHR, tRHW, tCAD;
 >
-> @@ -1338,8 +1349,8 @@ static int sunxi_nand_chip_set_timings(struct sunxi=
-_nfc *nfc,
+> @@ -1348,7 +1353,16 @@ static int sunxi_nand_chip_set_timings(struct sunx=
+i_nfc *nfc,
+>         if (timings->tWC_min > (min_clk_period * 2))
 >                 min_clk_period =3D DIV_ROUND_UP(timings->tWC_min, 2);
 >
->         /* T16 - T19 + tCAD */
-> -       tWB  =3D sunxi_nand_lookup_timing(tWB_lut, timings->tWB_max,
-> -                                       min_clk_period);
-> +       tWB =3D sunxi_nand_lookup_timing(nfc_timings->tWB, timings->tWB_m=
+> -       /* T16 - T19 + tCAD */
+> +       /* T16 - T19 must fit even at the longest programmable delay. */
+> +       min_clk_period =3D max(min_clk_period, DIV_ROUND_UP(timings->tWB_=
+max,
+> +                                                         nfc_timings->tW=
+B[last]));
+> +       min_clk_period =3D max(min_clk_period, DIV_ROUND_UP(timings->tADL=
+_min,
+> +                                                         nfc_timings->tA=
+DL[last]));
+> +       min_clk_period =3D max(min_clk_period, DIV_ROUND_UP(timings->tWHR=
+_min,
+> +                                                         nfc_timings->tW=
+HR[last]));
+> +       min_clk_period =3D max(min_clk_period, DIV_ROUND_UP(timings->tRHW=
+_min,
+> +                                                         nfc_timings->tR=
+HW[last]));
+> +
+>         tWB =3D sunxi_nand_lookup_timing(nfc_timings->tWB, timings->tWB_m=
 ax,
-> +                                      min_clk_period);
+>                                        min_clk_period);
 >         if (tWB < 0) {
->                 dev_err(nfc->dev, "unsupported tWB\n");
+> @@ -1356,16 +1370,18 @@ static int sunxi_nand_chip_set_timings(struct sun=
+xi_nfc *nfc,
 >                 return tWB;
-> @@ -1357,7 +1368,7 @@ static int sunxi_nand_chip_set_timings(struct sunxi=
-_nfc *nfc,
->                 return -EINVAL;
 >         }
 >
-> -       tRHW =3D sunxi_nand_lookup_timing(tRHW_lut, timings->tRHW_min,
-> +       tRHW =3D sunxi_nand_lookup_timing(nfc_timings->tRHW, timings->tRH=
+> -       tADL =3D DIV_ROUND_UP(timings->tADL_min, min_clk_period) >> 3;
+> -       if (tADL > 3) {
+> +       tADL =3D sunxi_nand_lookup_timing(nfc_timings->tADL, timings->tAD=
+L_min,
+> +                                       min_clk_period);
+> +       if (tADL < 0) {
+>                 dev_err(nfc->dev, "unsupported tADL\n");
+> -               return -EINVAL;
+> +               return tADL;
+>         }
+>
+> -       tWHR =3D DIV_ROUND_UP(timings->tWHR_min, min_clk_period) >> 3;
+> -       if (tWHR > 3) {
+> +       tWHR =3D sunxi_nand_lookup_timing(nfc_timings->tWHR, timings->tWH=
+R_min,
+> +                                       min_clk_period);
+> +       if (tWHR < 0) {
+>                 dev_err(nfc->dev, "unsupported tWHR\n");
+> -               return -EINVAL;
+> +               return tWHR;
+>         }
+>
+>         tRHW =3D sunxi_nand_lookup_timing(nfc_timings->tRHW, timings->tRH=
 W_min,
->                                         min_clk_period);
->         if (tRHW < 0) {
->                 dev_err(nfc->dev, "unsupported tRHW\n");
-> @@ -1944,6 +1955,7 @@ static const u8 sunxi_user_data_len_h6[] =3D {
->  };
->
->  static const struct sunxi_nfc_caps sunxi_nfc_a10_caps =3D {
-> +       .timings =3D &sun4i_a10_nfc_timings,
->         .has_ecc_block_512 =3D true,
->         .nstrengths =3D ARRAY_SIZE(sunxi_ecc_strengths_a10),
->         .ecc_strengths =3D sunxi_ecc_strengths_a10,
-> @@ -1959,6 +1971,7 @@ static const struct sunxi_nfc_caps sunxi_nfc_a10_ca=
-ps =3D {
->  };
->
->  static const struct sunxi_nfc_caps sunxi_nfc_h616_caps =3D {
-> +       .timings =3D &sun4i_a10_nfc_timings,
->         .nstrengths =3D ARRAY_SIZE(sunxi_ecc_strengths_h6),
->         .ecc_strengths =3D sunxi_ecc_strengths_h6,
->         .reg_ecc_err_cnt =3D NFC_REG_H6_ECC_ERR_CNT,
-> diff --git a/drivers/mtd/nand/raw/sunxi_nand.h b/drivers/mtd/nand/raw/sun=
-xi_nand.h
-> index 1b2c514852d..ad696e8cf1c 100644
-> --- a/drivers/mtd/nand/raw/sunxi_nand.h
-> +++ b/drivers/mtd/nand/raw/sunxi_nand.h
-> @@ -185,6 +185,7 @@
->   * NAND Controller capabilities structure: stores NAND controller capabi=
-lities
->   * for distinction between compatible strings.
->   *
-> + * @timings:           Controller-specific timing characteristics
->   * @has_ecc_block_512: If the ECC can handle 512B or only 1024B chuncks
->   * @nstrengths:                Number of element of ECC strengths array
->   * @ecc_strengths:     available ECC strengths array
-> @@ -207,6 +208,7 @@
->   *                     number of user data registers
->   */
->  struct sunxi_nfc_caps {
-> +       const struct sunxi_nfc_timings *timings;
->         bool has_ecc_block_512;
->         unsigned int nstrengths;
->         const u8 *ecc_strengths;
 >
 > --
 > 2.53.0
 >
-
 Reviewed-By: Michael Trimarchi <michael@amarulasolutions.com>
