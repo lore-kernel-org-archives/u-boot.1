@@ -1,121 +1,117 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647CC606A31F
-	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 00:23:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 881D9606A31F
+	for <u-boot@archiver.kernel.org>; Sun,  6 Dec 2026 00:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EOHhkv1i;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=iSnDnoIv
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uPaSpOOA;
+	dkim=pass (2048-bit key, unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=Qz2LgYkJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 926BF4072B;
-	Sun,  6 Dec 2026 00:23:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4E14180F5E;
+	Sun,  6 Dec 2026 00:48:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EiFjnzNbaXOR; Sun,  6 Dec 2026 00:23:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5011D40712
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796516628;
-	b=fJo/HWECBPPsV5Y2OQALDVvBVdcJSLqIPelhzaI4WQWCk1qKy+Br2iX9LKxHlxyB623y
-	 z+6RPb+b11C0xx0zB9j7zmepNwuttfsb8eK+AdiMtwkijou4OEuarcgB1g7vnvBJVmV7n
-	 S/JcjGPwfznUywehk16Jidy5oH+G0t1wLjGoFMM9OZGSiO6jAcj/omNcdnkVb0bIjacfr
-	 NVIVuj6Tv7KK5rpO73oAZxZGGq13BGCx3TxEezzrQ4N7U3Y+2V2zQ5v4F3y1tTfMWQJJ2
-	 qHFiMUqwBGDAIMRs4WPeio7VDxZWhs6Lt9P6eDYnAsu4oY1XK7TWxz41TAzLqU46yfw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3rk7NDX4mmX5; Sun,  6 Dec 2026 00:48:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C366C80F3D
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796518135;
+	b=Mh63Asx0YdkjdYra3W9Q5AACnCBF0is3r8zborAV9EOEZ+p19Lw6OUHJaHWaB8MWYpuL
+	 4gfVV0G9xCNWdu0WoUkRtmzgBR0wj/B2q3BDO0aYDkdH7oM1YLTPejIKYq53CwmQSg45z
+	 bEPnekbIM3GGu/SGqQPjaP1OjeWlW6vfz0q6dKodBtqWN7JvoW0s+roZ6tQ1cAgDrFQe8
+	 vz3fkv4jBaBY7hLeu5Bc1P4OzlmkVRzZZXdfu1jYRvJQ0+rXrxRtX62E1R0zSpitK7DG2
+	 gxqf3EJbjClSF5TtKnaayLeiuIVzEPJl4ATJbR/LBnLebPbcRTcveVGkdTHNnxnJyng==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796516628;
+	c=relaxed/relaxed; t=1796518135;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Zoho-Virus-Status:
-	 X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:X-Mailman-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=g9QWy8dSoAslbv/MzQpKZ1sd2ScpbUsudagf5ivpABg=;
-	b=BQcbpySzmLag1RWklof0ghOSKsYLrOZsPi7g66FQCRiwgicRqR8LHU3sdVnKgdghxGHd
-	 ElJk9On3e8APCUtDNfbE6ovjXVtHMr60LQ+T/3jjgw9IzcYlhG7PAMp6doHOl7dmnLDzf
-	 Lm8rU4dRmnjf+XgamDr8ACa2/2NC68FiavfIPHHKGS3orsJgvI5KbkeVSt4WEqxpQ1ags
-	 2l3GA+8axe4NWCNE/7S2PyaD0Sq64IWU9vJtOFAubUGZWQUkWDvhTqdDfhg6pagtledka
-	 eYug+WdnOk1icxUx7Oy1TL9VIik9L325g+TU7aHivCK0IXksnYgdksHtlk2EFfvsDcQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=ziyao.cc;
-	dkim=pass header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=iSnDnoIv;
+	bh=DpGC26aWwVq6XmQMMA0aeWam0VtSg7xNzoeR+8AXEI8=;
+	b=jpSI4zgxhC8zaCAcS64MnDm/tsyL6E04+o1dFmVhD2385pWW1p/pzXNlO5S3EklLrkMT
+	 0srdOsL2UPE5jDPgIpsFMmCiUYcA419gY/cxT7WtWrMKSMCH368XkQ0qHELPN9n5YgyEo
+	 pqaaITy3GYfEDPHaekn5HLWlmNYFC+xaw5rlfQodLKpxK5rV8p3keu+hVgBhfZ0QcS/jQ
+	 /mWEF9azgpg4mICGyUxvyprknC/HaunKi6kv+fXqzFHnsLvvbDG28KDaMFQ19m71YkNFp
+	 Al7/n4ic27tExH+35aoGN2QgNm8RWvS0IB+3oze8zaGR4sIL5zDJcNYfhyEcPUg3mUQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796516628;
-	bh=g9QWy8dSoAslbv/MzQpKZ1sd2ScpbUsudagf5ivpABg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=EOHhkv1iDWxgJklc+FmMd/0v501GEOkk150v+sLsLEyaK228P2ZsdS6UrT3EqrZT9
-	 SH5htWbv/IGwd3LlZ8gaIxItt7YaKlt/cI+eQbXgX6z3EmzGNV3rta93099SFDsKHG
-	 CgMTyvqwkwcZPL5609Onpe/VV5wSDzJNuYzpQN7SUSGoMSfxnFnKwe7cOEoekfbObw
-	 XF2ZZ9/ZkB3np6CH2SYQMd27mfICXsU27pjlp1Y6VAhiWX0T6WyHOenv8BGG0ifkU0
-	 4YGDXKk2DTGXB7XPfWNDOEilrXrON3kYxp2jXo3NaZo7JaW9N4oGhTP+zlx999j2PU
-	 1fEIxfSCLikRQ==
+	d=lists.u-boot-project.org; s=default; t=1796518135;
+	bh=DpGC26aWwVq6XmQMMA0aeWam0VtSg7xNzoeR+8AXEI8=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=uPaSpOOAKLgeKZJH6vzG7IpGS4QLaLDHxmquUM0ILp5qlE3reEIBrxUOMVQy0kPHl
+	 JmaNdNc41HJt6o374ygIxBjn7NTrConfcibLtrIGsALla8i1WeusdsgOTbBpf7/15Q
+	 PlxVjaqfB5CVsHLuFY/5zRwESQeEHPGnaoq2pYon0WbBKu21rDNUJT6XZRreKkIIb0
+	 eVO7R5HXaNbgjq7aAXs0vZbwpJf18s6cHtkU8WvmuHLBczogTG+qMdXi43Zl6A2dPM
+	 ZgK8VZNnAhiyQowodFZ/eeH5gJRiKloFVSkcrEgsJoB7Sv3SxrYhYY2hzuk2ZofCGp
+	 qyXeXV4XE7sBw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5011D40712;
-	Sun,  6 Dec 2026 00:23:48 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 721BD158
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:23:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C366C80F3D;
+	Sun,  6 Dec 2026 00:48:55 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5FDCB784
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:48:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 632DB40712
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:23:46 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3D73440715
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:48:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KVZubDa-mwfi for <u-boot@lists.u-boot-project.org>;
- Sun,  6 Dec 2026 00:23:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2292A40705
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=ziyao.cc
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
- header.s=zmail header.b=iSnDnoIv
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 2292A40705
- for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:23:44 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=iSnDnoIv1LYI2xNLXEKA0ZM9bphrMTvh3x9aSyn+CkLcu957stxFY/yIP1ki0LDQlAxTpy55zKTrQPpmzDC02w/1j/2jvUV6NkNhQLPPRWqngmAYiuzmePxStNKUaFQQ2qonYGNLAieEghqQLUfR6yHl7GNo5GVVO3yD1tIvudk=;
- c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=g9QWy8dSoAslbv/MzQpKZ1sd2ScpbUsudagf5ivpABg=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179651659549147.48682622623096;
- Sat, 5 Dec 2026 16:23:15 -0800 (PST)
-Date: Sun, 6 Dec 2026 00:23:04 +0000
-From: Yao Zi <me@ziyao.cc>
-To: E Shattow <e@freeshell.de>, Yao Zi <me@ziyao.cc>,
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Cc: u-boot@lists.u-boot-project.org, Tim Ouyang <tim609@andestech.com>,
- Leo Liang <leo.liang@sifive.com>, Tom Rini <trini@konsulko.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Subject: Re: [PATCH v4] riscv: Mark M-IMSIC and M-APLIC nodes as reserved in
- DT passed to next stage in S mode
-Message-ID: <axSq6EHJw6UV16N8@pie>
-References: <20261203-mimsic_maplic_fixup-v4-1-41acf30f9b68@oss.tenstorrent.com>
- <c8bd8b8a-b0cc-4a87-989d-e8007874620e@freeshell.de>
- <CAEev2e8xUBzS8_9xCvz+AVXkQ8cGBUOWptddEgcMhQ8cHbfwnw@mail.gmail.com>
- <a238eba0-31aa-4fe3-aead-7aae70de0e18@freeshell.de>
- <axSIAmcUDCZXGkNU@pie>
- <aef3af29-e024-4e34-8d03-4a45758dd182@freeshell.de>
+ id Zn7_lMSbl3FD for <u-boot@lists.u-boot-project.org>;
+ Sun,  6 Dec 2026 00:48:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 33F5040718
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a01:e0c:1:1599::12"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::12;
+ helo=smtp3-g21.free.fr; envelope-from=vjardin@free.fr; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=quarantine dis=none) header.from=free.fr
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=free.fr header.i=@free.fr header.a=rsa-sha256
+ header.s=smtp-20201208 header.b=Qz2LgYkJ
+Received: from smtp3-g21.free.fr (smtp3-g21.free.fr [IPv6:2a01:e0c:1:1599::12])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 33F5040718
+ for <u-boot@lists.u-boot-project.org>; Sun,  6 Dec 2026 00:48:51 +0000 (UTC)
+Received: from localhost.localdomain (unknown [82.65.104.223])
+ (Authenticated sender: vjardin@free.fr)
+ by smtp3-g21.free.fr (Postfix) with ESMTPSA id 67C6013F880;
+ Sun,  6 Dec 2026 01:48:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
+ s=smtp-20201208; t=1796518129;
+ bh=hJ6CcmQ0THRbHkOpHX0rpgWBJ2eo2zmYLqNiBRVT/aI=;
+ h=From:To:Cc:Subject:Date:From;
+ b=Qz2LgYkJpFJ7aq/TzmrpIVyC/b/ZGqz6/Po3mFhExYTGB+0H/UN/IDFAa53C2TPy4
+ 4N9tucIlFlsyoijZDbHJ0VcpjrCufwtwIhfp8WCiu38ltxaoTB0NXPJnQ8qVzczAyd
+ w7HsLUIDn2avcAn01QCCE1fLEOOOFcth17Rsx6kesr+MmGRifoh/jtJF07LVvZDhpC
+ 1xxBXpZ7R+Ag2wKTWfXdutQJkrNqV0kLsUAhC/UxvTJyydhkTxZtIDJfwyLfpSwlIa
+ RLMp3+j0T2IEQB5s5co4/U+DSxOoxMFyvVjoguuANb4CLoweMVtwIyQ5L0+lObUxH1
+ U2v8mHgApPLlg==
+From: Vincent Jardin <vjardin@free.fr>
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>,
+ Markus Schneider-Pargmann <msp@baylibre.com>,
+ Simon Glass <sjg@chromium.org>, Denis Mukhin <dmukhin@ford.com>,
+ Rasmus Villemoes <rv@rasmusvillemoes.dk>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Suraj Kakade <suraj.hanumantkakade@amd.com>, E Shattow <e@freeshell.de>,
+ Vincent Jardin <vjardin@free.fr>,
+ Daniel Schwierzeck <daniel.schwierzeck@gmail.com>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ =?UTF-8?q?J=C3=A9r=C3=A9mie=20Dautheribes=20=28Schneider=20Electric=29?=
+ <jeremie.dautheribes@bootlin.com>, Sumit Garg <sumit.garg@kernel.org>
+Subject: [PATCH v4 0/4] dts: build the DTS from a directory outside the tree
+Date: Sun,  6 Dec 2026 01:48:15 +0100
+Message-ID: <20261206004826.2156344-1-vjardin@free.fr>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <aef3af29-e024-4e34-8d03-4a45758dd182@freeshell.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.511.11
-X-ZohoMailClient: External
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -125,193 +121,112 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 05, 2026 at 02:34:02PM -0800, E Shattow wrote:
-> On 12/5/26 13:54, Yao Zi wrote:
-> > On Sat, Dec 05, 2026 at 09:40:16AM -0800, E Shattow wrote:
-> >> Hi Anirudh,
-> >>
-> >> Thanks for your patience :) replying my questions.
-> >>
-> >> On 12/4/26 06:25, Anirudh Srinivasan wrote:
-> >>> Hi E,
-> >>>
-> >>> On Fri, Dec 4, 2026 at 5:10 AM E Shattow <e@freeshell.de> wrote:
-> >>>>
-> >>>> Hi Anirudh,
-> >>>>
-> >>>> On 12/3/26 08:56, Anirudh Srinivasan wrote:
-> >>>>> When U-Boot is running in S mode, the DT passed to the next S mode stage
-> >>>>> can either be the bundled in DT U-Boot and the previous M mode stage
-> >>>>> use, or be loaded by U-Boot from some boot media. In the former case,
-> >>>>> the M mode stage can fix up the DT to disable the M-IMSIC and M-APLIC
-> >>>>> nodes on an AIA system (for example, OpenSBI does this fixup). These
-> >>>>> controllers are to be managed by M-mode software, so this is done to
-> >>>>> prevent S mode software from trying to probe them.
-> >>>>>
-> >>>>
-> >>>> The way it reads now (in my point of view) is as:
-> >>>>
-> >>>> "M-IMSIC and M-APLIC controllers are to be managed by M-mode software,
-> >>>> and so enforce any M-mode M-IMSIC and M-APLIC nodes are effectively
-> >>>> status 'reserved' in S-mode U-Boot with a fixup to the received control
-> >>>
-> >>> This is what OpenSBI does.
-> >>>
-> >>>> Fdt from preceding M-Mode software (e.g. OpenSBI). Enforce again this
-> >>>> same fixup when entering the next S-mode kernel to prevent S-mode
-> >>>> software from trying to probe them.
-> >>>
-> >>> We're doing this again here cause we may possibly not use the DT
-> >>> passed by OpenSBI and use a fresh DT from boot media.
-> >>>
-> >>> Regards
-> >>> Anirudh srinivasan
-> >>
-> >> If we did not call out to an M-Mode SBI for the transition to S-Mode
-> >> then we would be managing these with a fix-up at M-Mode U-Boot SPL when
-> >> handing off to S-Mode U-Boot main app; I see the problem now, M-Mode
-> >> U-Boot SPL loads U-Boot main multi-fit image which begins code execution
-> >> with M-Mode SBI (e.g. OpenSBI or RustSBI, etc.) and we have no domain
-> >> over the Fdt control state as S-Mode U-Boot main app is loaded and
-> >> begins code execution because that is done by the 3rd party M-Mode SBI.
-> >> We again incur this problem exiting from S-Mode U-Boot Main app because
-> >> there are provisions for a user to again load data to the Fdt for
-> >> hand-off to the next boot phase.
-> >>
-> >> I think it would be appropriate to log a warning (or even log "info"
-> >> level) that this particular M-mode <=> S-Mode fix-up consistency
-> >> enforcement is being done, as for example:
-> >>
-> >> "Enforce reserved M-mode Fdt property status for handoff to S-Mode kernel:
-> >> *  M-IMSIC okay => reserved
-> >> *  M-APLIC okay => reserved"
-> >>
-> >> or when the fix-up is activated but no nodes are changed then as:
-> >>
-> >> "Enforce reserved M-mode Fdt property status for handoff to S-Mode
-> >> kernel: (n/a)"
-> > 
-> > A message at warning or info level sounds too verbose. A message at
-> > debug level would indeed help debugging when problems occur.
-> > 
-> >> Also for consistency we should enforce this twice, at both S-Mode U-Boot
-> >> main app initialization and at hand-off exiting S-Mode U-Boot main app.
-> > 
-> > What do you mean by "enforce this twice"? Do you mean to fix up the FDT
-> > both on entry of the U-Boot proper and on hand-off to the OS?
-> > 
-> > If my understanding is correct, this doesn't make sense. U-Boot makes no
-> > use of interrupts, thus imsic/aplic means nothing to it.
-> > 
-> 
-> Also running the fix-up at the entry of S-mode U-Boot Main app serves as
-> a user-facing warning when the Fdt is not consistent for the S-mode
-> operation. That is a hint that the SBI did not do its job. We don't know
-> all the possible things a user-defined SBI might do so just posture this
-> as input validation on both the entry to S-mode U-Boot and the hand-off
-> to exit from S-mode U-Boot. It's not relevant that U-Boot itself has no
-> interaction with interrupts or what the particular node is, only that it
-> is a fix-up that enforces M-mode <=> S-mode changeover.
+A board whose DTS is not in U-Boot does not have a clean way to build it.
 
-We couldn't validate every possible defect in the devicetree in a
-reasonable way, and I don't see anything different for the IMSIC/APLIC
-from other devicetree nodes. It's not U-Boot's job to take care of other
-components' issues.
+Today the build systems copy the sources into the tree and follow its
+layout: Buildroot has copied BR2_TARGET_UBOOT_CUSTOM_DTS_PATH into
+arch/<arch>/dts since 2017 [1][2], and had to learn
+dts/upstream/src/<arch>/<vendor> for OF_UPSTREAM boards this September [3];
+Yocto layers copy their .dts into arch/<arch>/dts and sed a dtb-y line
+into its Makefile [4], copy their -u-boot.dtsi there [5], or tell the user
+to patch the dts into the U-Boot source [6].
 
-> >> I would like an explicit opt-in / opt-out strategy for the M-mode <=>
-> >> S-mode Fdt fix-up. A compile-time option is fine, here, and to make this
-> >> implicit for all RISC-V makes sense to me unless disabled explicitly
-> >> with "=n".... something so it appears in the .config but that it is a
-> >> sensible default so we don't require an opt-in. Presumably this is only
-> >> applicable to RISC-V platform?
-> > 
-> > It makes sense to have a configurable option, but it should probably be
-> > off by default. At the time of writing, we don't have a lot of RISC-V
-> > SoCs implementing IMSIC/APLIC. AFAIK all in-tree RISC-V platforms except
-> > SpacemiT K3 don't require this fixup, so disabling it by default would
-> > avoid increase their binary size while keeping the code change minimal.
-> > 
-> 
-> I consider this as belonging to a group of M-mode <=> S-mode domain
-> specific Fdt properties that need to be input validated... not specific
-> to the peripherals or SoC features implemented by those.
+This series adds a way to build it from a directory outside the tree:
 
-U-Boot is not even the consumer of this property, it's not U-Boot's job
-to do the validation. You probably want to add a check to the OS side
-instead.
+    make EXT_DTS_DIR=/path/to/dts DEVICE_TREE=myboard
 
-> >> I think this also would apply to U-Boot SPL, in terms of consistency
-> >> this fix-up should be instrumented so that you can require it to run
-> >> when exiting the SPL (but this would of course be disabled when there is
-> >> an SBI). This should not incur any code size overhead as a config option
-> >> it would simply not be compiled-in. This gives it an explicit
-> >> application at build time and be visible in the .config
-> > 
-> > arch_fixup_fdt() is already invoked in SPL when transferring control to
-> > Linux. We should probably also do so when transferring control to
-> > OpenSBI, but this has nothing to do with this patch. Code included in
-> > this patch only gets executed in S-mode, in which case OpenSBI couldn't
-> > be invoked at all.
-> > 
-> 
-> Okay fine with me to keep the scope narrower, but I see nothing here
-> that restricts this to IMSIC/APLIC hardware features, or to "OpenSBI".
-> This is logically just input and output validation.
+The benefits for the build systems:
 
-See my previous replies, U-Boot isn't responsible for validating stuff
-about which it doesn't care.
+- Buildroot: BR2_TARGET_UBOOT_CUSTOM_DTS_PATH could become a make option,
+  EXT_DTS_DIR=<dir> in UBOOT_MAKE_OPTS, for every U-Boot layout at once,
+  without the copy, the sed, or the question of where the -u-boot.dtsi
+  goes: next to the .dts. A U-Boot upgrade no longer moves the files.
 
-> >> With the above suggestions implemented, I think the commit message does
-> >> not require to mention "OpenSBI" at all. It simply becomes a matter of
-> >> informing the user and being a consistency enforcement SPL and Main app
-> >> boot phases.
-> > 
-> > No, introducing this fixup to both SPL and U-Boot proper has nothing to
-> > do with the issue it solves. The original problem is that fixups
-> > performed by M-mode firmware are lost when loading a fresh devicetree,
-> > and it's good to describe the issue clearly in the commit message. I'm
-> > fine with this commit message.
-> > 
-> 
-> The issue IMO is not being addressed by this patch as it is;  as-is this
-> is merely a workaround for a specific circumstance that depends on what
-> OpenSBI is or is not doing.
+- Yocto: a BSP layer adds EXTRA_OEMAKE += "EXT_DTS_DIR=${UNPACKDIR}/dts"
+  and keeps its device trees in the layer, versioned with the board, not
+  with the U-Boot recipe; a UBOOT_CONFIG with several configurations
+  passes its DEVICE_TREE per configuration as before.
 
-Replacing devicetrees in the middle of the boot chain is always a
-dangerous operation, since you'll lose all changes that previous
-firmware commits. It's impossible to have a generic solution to this,
-because you couldn't infer the purpose of the changes without
-overfitting a specific implementation.
+- A bring-up, or a board whose device tree is maintained with the
+  kernel's, keeps one device tree repository for both; nothing is copied
+  into U-Boot until the board goes upstream.
 
-However, supporting replacing devicetrees does matter, since it does a
-good job for debugging/development purposes, etc.. Without a generic
-solution, we could only play the whack-a-mole like this patch, which is
-probably okay as long as we only cover the common cases, considering
-that we already have fixups for reserved-memory, etc...
+Patch 1 drops the dtbs rule that dts/upstream/src/mips/Makefile repeats,
+which makes the boston builds warn. Patch 2 makes "make DEVICE_TREE=<name>"
+build that device tree in the directories built through
+scripts/Makefile.dts, which listed Kconfig's only (the VisionFive 2
+report [7]). Patch 3 looks for <name>-u-boot.dtsi next to the .dts before
+arch/<arch>/dts. Patch 4 adds EXT_DTS_DIR, and EXT_DTS_INCLUDE for the
+headers of a Linux tree.
 
-> Look at it from the view of M-mode <=>
-> S-mode input validation and it's clear what to do, and the explanation
-> doesn't have to be so "what-about-..." explaining what OpenSBI does,
-> what U-Boot does, when and where. It is simply on every edge where
-> U-Boot goes M-mode <=> S-Mode we validate and enforce Fdt properties
-> that need to be adjusted for the new mode, no exceptions or inconsistencies.
+It was tested on next at ecdcf9e365d (v2027.01-rc2) using:
 
-Generalizing the problem too much doesn't help others to understand
-what is happening, and this patch isn't going to validate properties.
-For the reason I've mentioned before, it's not U-Boot's job to
-validate things of which it doesn't make use.
+- imx8mp_evk (OF_UPSTREAM, SPL, binman): with its .dts copied out of the
+  tree, the external build gives dt.dtb, u-boot.dtb, u-boot.itb,
+  spl/u-boot-spl.bin and flash.bin identical to the in-tree build,
+  in the <vendor>/ layout. A *-u-boot.dtsi next to the source is taken
+  first. Touching the source rebuilds, nothing else does.
 
-> -E
+- the same board built from a Linux tree as is (v7.4-rc3, net-next),
+  EXT_DTS_DIR=<linux>/arch/arm64/boot/dts: the .dtb is identical to the
+  in-tree one, with the dt-bindings headers of U-Boot, or with those of
+  Linux using EXT_DTS_INCLUDE=<linux>/scripts/dtc/include-prefixes.
+
+[1] https://lists.buildroot.org/pipermail/buildroot/2017-April/553477.html
+[2] https://gitlab.com/buildroot.org/buildroot/-/blob/master/boot/uboot/uboot.mk
+[3] https://lists.buildroot.org/pipermail/buildroot/2026-September/809302.html
+[4] https://github.com/karo-electronics/meta-karo/blob/85984e583a110855586938454964a259a323054f/recipes-bsp/u-boot/u-boot-karo.inc
+[5] https://github.com/toradex/meta-toradex-tezi/blob/b53871a3df70e8a1d960523d9a4f186e2e1e2bd1/recipes-bsp/u-boot/u-boot-toradex-tezi.inc
+[6] https://github.com/Xilinx/meta-xilinx/blob/f55a2890a9fdca73e14253d2383823eff513ba9b/meta-xilinx-core/recipes-bsp/u-boot/u-boot-xlnx.inc
+[7] https://lore.kernel.org/u-boot/034a4ae4-b579-42b0-b6b0-3a204737156f@proton.me/
+
+Changes in v4:
+- EXT_DTS_DIR can be a directory of a Linux tree (E Shattow)
+- EXT_DTS_INCLUDE: include directories searched first, eg. headers
+  of the Linux tree the sources come from (E Shattow)
+- Patches 1 to 3 are not changed
+
+Changes in v3:
+- New patch. The boston builds already warned about the dtbs rule that
+  the MIPS Makefile repeats; "scripts: Makefile.dts: build the device
+  tree with DEVICE_TREE= too" (Tom Rini)
+- Patches 2 to 4 are the patches 1 to 3 of v2, not changed
+
+Changes in v2:
+- Rebase on next, v2027.01-rc2
+- control.rst: for a WIP board that (Tom Rini)
+- 3/3 log: wording: directories, not folders (Marek Vasut)
+
+Vincent Jardin (4):
+  dts/upstream: mips: no repeat of the dtbs rule of scripts/Makefile.dts
+  scripts: Makefile.dts: build the device tree with DEVICE_TREE= too
+  scripts: Makefile.lib: add check of -u-boot.dtsi in the device tree
+    source
+  dts: build the device tree from a directory outside the tree,
+    EXT_DTS_DIR
+
+ .gitignore                         |  1 +
+ Makefile                           |  9 ++++-
+ doc/develop/devicetree/control.rst | 63 ++++++++++++++++++++++++++++--
+ dts/Makefile                       | 24 +++++++++++-
+ dts/upstream/src/mips/Makefile     |  6 ---
+ scripts/Makefile.build             | 11 +++++-
+ scripts/Makefile.dts               | 12 +++++-
+ scripts/Makefile.lib               | 17 ++++++--
+ 8 files changed, 126 insertions(+), 17 deletions(-)
+
+---
+base-commit: ecdcf9e365df6249a57cd8cc946e7026804ff4ae
+branch: for-upstream/ext-dts-dir-v4
 
 -- 
-Thanks,
-Yao Zi
+2.43.0
 
-Meow-mrrp-mrow, I'm a cat.
