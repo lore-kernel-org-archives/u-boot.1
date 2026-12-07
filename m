@@ -2,104 +2,100 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28722606A695
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:08:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DBE6606A330
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=q5pBnhcu;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=iGgTXLqb
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=O7WbHLRk;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=Pe335/cG
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E8989406E4;
-	Mon,  7 Dec 2026 18:08:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 02C154069F;
+	Mon,  7 Dec 2026 18:08:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MpstlGIrXk3T; Mon,  7 Dec 2026 18:08:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E06BC406A2
+ id 9V3j9lwqFe3W; Mon,  7 Dec 2026 18:08:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A597F406F0
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796666920;
-	b=VaWSI6h7dJjhQpfEvXLBkG8a0e69mhpk2pVYBndyTD8uYRRHiypU37baPSl/o/+JPeNC
-	 7zumevgphpXzwzFs86L/Srk6B3K6enGdWSt+q2u5+f+oOvsaBdQzWVPWKyM8BMOteWi5M
-	 olTXaRryxT65xepiCIvq3UqD0pQkl8iN2PG0BFjQxGFGpcxX6nd1ZxB32V3shAUtWW3e4
-	 BxkJoO4GsJXN2bBhOHknof6WXafXC212vXQBgiBF/bZlbIlB8sxRmL4Pm2HR5hbuX4lM5
-	 IfXDzFggjBQRYVirZ9RoxTDYRgfqugHMNvNNlb4Zl6oSkZqtvq6xkBVUIEfWSsybMjw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796666922;
+	b=A41TLIghEhFTcKHKV7tSh9Ws2uaWi394rcb8vnTPVDXMLL9CfvMTp44MVhSMk+qRT8w4
+	 1bglnJIMeXtjbOk6Oh+g+YtBK3pyjkaDZDJSJx68UextJJHRhW1JKU/4hIMzYZjVRyPVT
+	 Flea9PT4BcDq+HNmKGYbNtU3EE4hjVmQr1AQ2AKDH0ai5gjxW2PsYWzXDd2/f68Djm88Q
+	 FeJDOdAe66ZR3uNNrRzXkCONdy7lwbLj4MQQP1JvR0zxxlIELo6B0VKysjU3km2Iu+fjL
+	 +mMKHFHdWBlhsDwmzKjEjFwD+QQp5ALlvWyERaue0VlWikVpB03VGmwY1aWF2O0lF+g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796666920;
+	c=relaxed/relaxed; t=1796666922;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=8m7Ig7jrIJr22icwyOHOgZinh+Bc96NkQhpaGdRXKoo=;
-	b=OBJJAg9JnBn4RoZhu+bPcmGlt/Al4pI/QmurlcCXEO6oIIWSJsQTyAuPwWpEWTGgI/H4
-	 4pDArgJbd/kw1gB9tTDycgw4/sY18OmYIJMXnZHI42yEXy3+lbKXdHLLWZO1eQcCe5xxy
-	 rxHuH0ZjciIWMFMOM33p3eoQevoxUw3aX+CfkaYoM8GylSjdiq1Sue0x3TsXT8YxY2Fiu
-	 cxYepNjjgmZxnYqzZ4efFKVZUjqdXWJ61/se4czuxcyx0EHHMiZsiAa42ud+IE0wUtQ9X
-	 g3NpdzAIAuLQvH3pviXTW2FF58BjUFQkQhlqxabsol4CNbTDj9goS9OKUSbaR+nXAyA==
+	 MIME-Version:Content-Transfer-Encoding:X-ZohoMailClient:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=VmM4OHCrPou6dWJKNgcFvj33+IYM/TjHGQqlPhmOWko=;
+	b=ib9SW1Bp9qk+jrmoFVRZTAbxgDg0mduFPBYLCDLLRoA1T/53EfliZtkwH1VBX2XZnRqo
+	 yE/7eAZE+LX3x+qljU2G1ao2sUaF9QqQwJNBXBrMXy22CpKiyhZungwNB7FSPeIicaYSz
+	 H+TgSqTEE3YNzvLxzKeMH4NxT3az+UaMK+6ILWxaAc+Zwev/olK3EMAzlTRqxz8aYv1UH
+	 73wZlokWuGe5af6paCulzadVAnTGZ1UF9Zei7AKtOsH5a6y8QFTfLBnja22P2Pm87AQNi
+	 KGGSBa5jRtv4kX0Qx6vCXnADMMHz2PiYB4Wh8At+LkzbL/uq+8WY0n674xrqQNGEj/A==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796666920;
-	bh=8m7Ig7jrIJr22icwyOHOgZinh+Bc96NkQhpaGdRXKoo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=q5pBnhcusD1l7xtgqL8N+PHYetgmrfdE5/Kmn0SpBYSgfeNpqhNPP5y9ZX68Elosv
-	 hA8kkIuen+DHhcq+gD+wvZaqoUiAPVYuO++X1CMC746gT6BR01ALvJ12CVeqdtcmkT
-	 et5yyvfstdlUdac/m6Szgsom/liD1vuzwybFW+FlCDHiY/ecipplAnDUGWUIvMQhbV
-	 8NpEVYV19ihcXkO6iL4BgK3qlnAy972Tz3qg37weWAwL74+wa6mmD+wRPz8fIgtvmI
-	 7tDt3eT5t46eklN3El4IbZ1tmKhaZkYl3w6LIdW4iatBxVqnn2p+vS6UjHB6du0iiA
-	 /kKsZ/V3C6I2w==
+	d=lists.u-boot-project.org; s=default; t=1796666922;
+	bh=VmM4OHCrPou6dWJKNgcFvj33+IYM/TjHGQqlPhmOWko=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=O7WbHLRksNDzVRtCub8WG/Z7yYznOM8jlPIEySx11YSbewDry+bwEWG2EYXt/bNTr
+	 CcgTOch8ZAhiAQyi4hcZS8jPWTLEkDPf3VA6RFkvUz8bGRJ7ZDIZs38LfSqiKXU1xh
+	 rb9Ew7wkH4hhUTU6Mcy+tqM2vyNB6qWaNNYqEQQVRTdNfPLrV5CIfVIzNaT/f/I327
+	 cP9BHNOV3QBH79a0KVgxCuJfuqID8czbBMYc+1bFnWXoPWfRr7TT6P2YGFaC/OAb7v
+	 vAKuYK9sCA/u6kWrNKhYKXTp8osYzmHAO62wHpEvp0K3jxlQXHpgA8UvfPyhVi3Wok
+	 NLIWQC+51n9pQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E06BC406A2;
-	Mon,  7 Dec 2026 18:08:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A597F406F0;
+	Mon,  7 Dec 2026 18:08:41 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id D9A8E25C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:37 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 5647E25C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BF164606E0
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:37 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 47D52606B6
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zRECYfDDproD for <u-boot@lists.u-boot-project.org>;
+ id F8JJHrXRrY2k for <u-boot@lists.u-boot-project.org>;
  Mon,  7 Dec 2026 18:08:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CDA73606B6
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C8FC7605B1
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=165.173.182.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
  helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ziyao.cc
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=iGgTXLqb
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
+ header.s=zmail header.b=Pe335/cG
 Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
  [165.173.182.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id CDA73606B6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:36 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C8FC7605B1
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:34 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=iGgTXLqbZ+fNomUxt0dFMbFwu7D8xS51JUS4sfG0gIh5v1VxXVyv6BdFqNgXlh8TzmJlw5klkNPaA6ilKyqpmeDMOgP0YOCVsnV2CKU3qnHqF6ALhSTJzlUkw0tDAQNmJvlA20phsQHpnw5zn2mFKHCfsirm6AnnaGrdMwJN7r4=;
+ b=Pe335/cGsd0++FHv5VerfPXTI0cWxPfSd5Pw3ufuC52qC8NNf6G0vidTGsgODyAHgoOulHwnRW3AzPGWc1QUTYpTxAG77t24VW8+nG3HqCQUE1W0c3iCcuAhouLqfCY/uCRoyBFqVr8/28LWa4LYd8cmuJFFXnhH0JiOJWc3NgE=;
  c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=8m7Ig7jrIJr22icwyOHOgZinh+Bc96NkQhpaGdRXKoo=;
+ bh=VmM4OHCrPou6dWJKNgcFvj33+IYM/TjHGQqlPhmOWko=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179666690764475.42284324258719;
- Mon, 7 Dec 2026 10:08:27 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796666904760372.23877714838875; 
+ Mon, 7 Dec 2026 10:08:24 -0800 (PST)
 From: Yao Zi <me@ziyao.cc>
 To: Tom Rini <trini@konsulko.com>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
- Simon Glass <sjg@chromium.org>
-Subject: [PATCH v8 01/20] lib: fdtdec: Handle multiple memory nodes
-Date: Mon,  7 Dec 2026 18:07:41 +0000
-Message-ID: <20261207180800.860744-2-me@ziyao.cc>
+Cc: u-boot@lists.u-boot-project.org,
+	Yao Zi <me@ziyao.cc>
+Subject: [PATCH v8 00/20] LoongArch initial support
+Date: Mon,  7 Dec 2026 18:07:40 +0000
+Message-ID: <20261207180800.860744-1-me@ziyao.cc>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261207180800.860744-1-me@ziyao.cc>
-References: <20261207180800.860744-1-me@ziyao.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -114,246 +110,265 @@ List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiaxun Yang <jiaxun.yang@flygoat.com>
+Hi all,
 
-Current code only tries to fetch the first memory node found in
-fdt tree and determine memory banks from multiple reg properties.
+So far this series has implemented general support for initializing CPU,
+exceptions, kernel booting, CPU and timer drivers, QEMU LoongArch virt
+machine support and UEFI standard compliant EFI booting support.
 
-Specification allows multiple memory nodes in devicetree, rework
-fdtdec_setup_mem_size_base_lowest and fdtdec_setup_memory_banksize
-to iterate over all memory nodes.
+LoongArch had defined 3 ISA variants, LA64, LA32 and LA32R (Reduced,
+intended for MCUs and education purpose). This is a little-endian only
+architecture. Only LA64 is implemented in this series since the hardware
+is more widely available, and I'll work on 32bit support later.
 
-Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-Signed-off-by: Yao Zi <me@ziyao.cc>
-Reviewed-by: Simon Glass <sjg@chromium.org>
----
+This series had passed checkpatch with exceptions on some false alarms
+and headers imported elsewhere. I've tested virtio devices, direct
+kernel booting, efistub kernel booting, grub, and hello/selftests EFI
+app.
 
-No changes since v6
+LoongArch CI depends on some already-merged dockerfile[1] and buildman[2]
+changes to run. With the docker image replaced with one built by myself,
+this series passes the Azure CI[3].
 
-Changed from v5
-- Drop the redundant 0x prefix when printing debug message
+Toolchain can be found at [4] or using upstream one, to build
 
-Changed from v4
-- Do not fail fdtdec_setup_memory_banksize() with -EINVAL when there are
-  more memory banks than CONFIG_DR_DRAM_BANKS to avoid breaking existing
-  boards
+	make qemu-loongarch64_defconfig
+	make
 
-No changes since v3
+To run in QEMU:
 
-Changed from v2
-- Return directly from the inner loop of fdtdec_setup_memory_banksize(),
-  instead of using a goto
-- Use %pap instead of %llx when appropriate
-- Use phys_addr_t for base in fdtdec_get_next_memory_node()
+	qemu-system-loongarch64 -nographic -machine virt -bios u-boot.bin
 
-Changed from v1
-- Reword commit message to reflect the fact that dtspec allows multiple
-  memory nodes
-- Replace sort_memory_banks() with qsort()
-- Do not use CONFIG_VAL when referencing NR_DRAM_BANKS to avoid breaking
-  SPL build
-- print gd->ram_size with %pap instead of %lx, drop unnecessary cast for
-  gd->ram_base in fdtdec_setup_size_base_lowest()
-- Style improvements
----
- include/asm-generic/global_data.h |   2 +-
- lib/fdtdec.c                      | 127 +++++++++++++++++-------------
- 2 files changed, 74 insertions(+), 55 deletions(-)
+TODOs on the architecture & board:
+- loongson,ls7a-rtc driver
+  - The only device on QEMU board haven't been supported yet
+- LoongArch sandbox host support
+- TLB enablement
+  - This is required for real CPU to utilize caches
+- Possibly EFI-APP support for real machine
 
-diff --git a/include/asm-generic/global_data.h b/include/asm-generic/global_data.h
-index 886c12900ddb..75c80c8a0db4 100644
---- a/include/asm-generic/global_data.h
-+++ b/include/asm-generic/global_data.h
-@@ -462,7 +462,7 @@ struct global_data {
- 	/**
- 	 * @dram: array describing DRAM banks (start address and size for each bank)
- 	 */
--	struct {			/* RAM configuration */
-+	struct dram_bank {		/* RAM configuration */
- 		phys_addr_t start;
- 		phys_size_t size;
- 	} dram[CONFIG_NR_DRAM_BANKS];
-diff --git a/lib/fdtdec.c b/lib/fdtdec.c
-index 5fe7e85a9431..5d185021c4dc 100644
---- a/lib/fdtdec.c
-+++ b/lib/fdtdec.c
-@@ -36,6 +36,7 @@
- #include <linux/lzo.h>
- #include <linux/ioport.h>
- #include <asm/global_data.h>
-+#include <sort.h>
- 
- DECLARE_GLOBAL_DATA_PTR;
- 
-@@ -1132,90 +1133,108 @@ ofnode fdtdec_get_next_memory_node(ofnode mem)
- 	return get_next_memory_node(mem);
- }
- 
-+static int cmp_memory_bank(const void *a, const void *b)
-+{
-+	const struct dram_bank *a1 = a, *b1 = b;
-+
-+	return a1->start > b1->start ? 1 :
-+	       a1->start < b1->start ? -1 : 0;
-+}
-+
- int fdtdec_setup_memory_banksize(void)
- {
--	int bank, ret, reg = 0;
--	struct resource res;
-+	int bank = 0;
- 	ofnode mem = ofnode_null();
- 
--	mem = get_next_memory_node(mem);
--	if (!ofnode_valid(mem)) {
--		debug("%s: Missing /memory node\n", __func__);
--		return -EINVAL;
--	}
-+	while (true) {
-+		struct resource res;
-+		int reg = 0;
- 
--	for (bank = 0; bank < CONFIG_NR_DRAM_BANKS; bank++) {
--		ret = ofnode_read_resource(mem, reg++, &res);
--		if (ret < 0) {
--			reg = 0;
--			mem = get_next_memory_node(mem);
--			if (!ofnode_valid(mem))
--				break;
-+		mem = get_next_memory_node(mem);
-+		if (!ofnode_valid(mem))
-+			break;
-+
-+		while (true) {
-+			int ret = ofnode_read_resource(mem, reg, &res);
- 
--			ret = ofnode_read_resource(mem, reg++, &res);
- 			if (ret < 0)
- 				break;
--		}
- 
--		if (ret != 0)
--			return -EINVAL;
-+			if (bank >= CONFIG_NR_DRAM_BANKS) {
-+				log_warning("%s: Too many memory banks\n", __func__);
-+				return 0;
-+			}
- 
--		gd->dram[bank].start = (phys_addr_t)res.start;
--		gd->dram[bank].size =
--			(phys_size_t)(res.end - res.start + 1);
-+			gd->dram[bank].start = res.start;
-+			gd->dram[bank].size =
-+					(phys_size_t)(res.end - res.start + 1);
- 
--		debug("%s: DRAM Bank #%d: start = %pap, size = %pap\n",
--		      __func__, bank,
--		      &gd->dram[bank].start,
--		      &gd->dram[bank].size);
-+			log_debug("%s: DRAM Bank #%d %s.%d: start = %pap, size = %pap\n",
-+				  __func__, bank, ofnode_get_name(mem), reg,
-+				  &gd->dram[bank].start, &gd->dram[bank].size);
-+			reg++;
-+			bank++;
-+		}
- 	}
- 
-+	if (!bank) {
-+		log_warning("%s: Missing /memory node\n", __func__);
-+		return -EINVAL;
-+	}
-+
-+	qsort(gd->dram, bank, sizeof(gd->dram[0]), cmp_memory_bank);
-+
- 	return 0;
- }
- 
- int fdtdec_setup_mem_size_base_lowest(void)
- {
--	int bank, ret, reg = 0;
--	struct resource res;
--	unsigned long base;
--	phys_size_t size;
-+	int bank = 0;
- 	ofnode mem = ofnode_null();
-+	__maybe_unused const char *final_name;
-+	__maybe_unused int final_reg;
- 
--	gd->ram_base = (unsigned long)~0;
-+	gd->ram_base = ULONG_MAX;
- 
--	mem = get_next_memory_node(mem);
--	if (!ofnode_valid(mem)) {
--		debug("%s: Missing /memory node\n", __func__);
--		return -EINVAL;
--	}
-+	while (true) {
-+		struct resource res;
-+		phys_addr_t base;
-+		phys_size_t size;
-+		int reg = 0;
- 
--	for (bank = 0; bank < CONFIG_NR_DRAM_BANKS; bank++) {
--		ret = ofnode_read_resource(mem, reg++, &res);
--		if (ret < 0) {
--			reg = 0;
--			mem = get_next_memory_node(mem);
--			if (!ofnode_valid(mem))
--				break;
-+		mem = get_next_memory_node(mem);
-+		if (!ofnode_valid(mem))
-+			break;
-+
-+		while (true) {
-+			int ret = ofnode_read_resource(mem, reg, &res);
- 
--			ret = ofnode_read_resource(mem, reg++, &res);
- 			if (ret < 0)
- 				break;
--		}
- 
--		if (ret != 0)
--			return -EINVAL;
--
--		base = (unsigned long)res.start;
--		size = (phys_size_t)(res.end - res.start + 1);
-+			base = res.start;
-+			size = res.end - res.start + 1;
-+			if (gd->ram_base > base && size) {
-+				gd->ram_base = base;
-+				gd->ram_size = size;
-+				final_name = ofnode_get_name(mem);
-+				final_reg = reg;
-+			}
- 
--		if (gd->ram_base > base && size) {
--			gd->ram_base = base;
--			gd->ram_size = size;
--			debug("%s: Initial DRAM base %lx size %lx\n",
--			      __func__, base, (unsigned long)size);
-+			reg++;
-+			bank++;
- 		}
- 	}
- 
-+	if (!bank) {
-+		log_warning("%s: Missing /memory node\n", __func__);
-+		return -EINVAL;
-+	}
-+
-+	log_debug("%s: Initial DRAM %s.%d: base %lx size %pap\n",
-+		  __func__, final_name, final_reg,
-+		  gd->ram_base, &gd->ram_size);
-+
- 	return 0;
- }
- 
+Thanks for your time and review!
+
+Link to v7: https://lore.kernel.org/u-boot/20261112115438.1837663-1-me@ziyao.cc/
+Link to v6: https://lore.kernel.org/u-boot/20261029050738.1107663-1-me@ziyao.cc/
+Link to v5: https://lore.kernel.org/u-boot/20261016065500.137544-1-me@ziyao.cc/
+Link to v4: https://lore.kernel.org/u-boot/20260911104604.2910944-1-me@ziyao.cc/
+Link to v3: https://lore.kernel.org/u-boot/20260821084219.1703743-1-me@ziyao.cc/
+Link to v2: https://lore.kernel.org/u-boot/20260701111808.870705-1-me@ziyao.cc/
+Link to v1: https://lore.kernel.org/u-boot/20240522-loongarch-v1-0-1407e0b69678@flygoat.com/
+
+[1]: https://lore.kernel.org/u-boot/20260731120750.2212394-1-me@ziyao.cc/
+[2]: https://lore.kernel.org/u-boot/20260806122957.101125-1-me@ziyao.cc/
+[3]: https://github.com/u-boot/u-boot/pull/1095
+[4]: https://mirrors.edge.kernel.org/pub/tools/crosstool/files/bin/x86_64/14.2.0/x86_64-gcc-14.2.0-nolibc-loongarch64-linux.tar.gz
+
+Jiaxun Yang (16):
+  lib: fdtdec: Handle multiple memory nodes
+  linux/io.h: Use map_physmem to implement ioremap
+  image: Take entry point as an output of booti_setup
+  elf: Define LoongArch bits
+  image: Define IH_ARCH_LOONGARCH
+  LoongArch: skeleton and headers
+  LoongArch: lib: General routines
+  LoongArch: CPU assembly routines
+  LoongArch: Exception handling
+  LoongArch: Boot Image bits
+  LoongArch: Generic platform type
+  cpu: Add loongarch_cpu driver
+  timer: Add loongarch_timer driver
+  board: emulation: Add qemu-loongarch
+  efi: LoongArch: Define LoongArch bits everywhere
+  efi: LoongArch: Implement everything
+
+Yao Zi (4):
+  board_f: Add LoongArch path of mon_len calculation
+  doc: arch: Add documentation for LoongArch
+  MAINTAINERS: Add entry for LoongArch
+  CI: Wire up qemu-loongarch64
+
+ .azure-pipelines.yml                          |   11 +-
+ .gitlab-ci.yml                                |    6 +
+ MAINTAINERS                                   |   11 +
+ Makefile                                      |    2 +
+ arch/Kconfig                                  |   17 +
+ arch/arm/lib/image.c                          |    3 +-
+ arch/loongarch/Kconfig                        |   64 +
+ arch/loongarch/Makefile                       |   21 +
+ arch/loongarch/config.mk                      |   27 +
+ arch/loongarch/cpu/Makefile                   |    9 +
+ arch/loongarch/cpu/cpu.c                      |   17 +
+ arch/loongarch/cpu/generic/Kconfig            |   13 +
+ arch/loongarch/cpu/generic/Makefile           |    7 +
+ arch/loongarch/cpu/generic/cpu.c              |   23 +
+ arch/loongarch/cpu/generic/dram.c             |   16 +
+ arch/loongarch/cpu/genex.S                    |   21 +
+ arch/loongarch/cpu/smp_secondary.S            |   55 +
+ arch/loongarch/cpu/start.S                    |  166 ++
+ arch/loongarch/cpu/u-boot.lds                 |   85 +
+ arch/loongarch/dts/Makefile                   |    6 +
+ arch/loongarch/include/asm/acpi_table.h       |    8 +
+ arch/loongarch/include/asm/addrspace.h        |   86 +
+ .../include/asm/arch-generic/entry-init.h     |   15 +
+ arch/loongarch/include/asm/asm.h              |  186 +++
+ arch/loongarch/include/asm/atomic.h           |   12 +
+ arch/loongarch/include/asm/barrier.h          |  138 ++
+ arch/loongarch/include/asm/bitops.h           |  156 ++
+ arch/loongarch/include/asm/byteorder.h        |   22 +
+ arch/loongarch/include/asm/cache.h            |   35 +
+ arch/loongarch/include/asm/config.h           |   11 +
+ arch/loongarch/include/asm/cpu.h              |  123 ++
+ arch/loongarch/include/asm/dma-mapping.h      |   27 +
+ arch/loongarch/include/asm/global_data.h      |   50 +
+ arch/loongarch/include/asm/gpio.h             |   11 +
+ arch/loongarch/include/asm/io.h               |  371 +++++
+ arch/loongarch/include/asm/linkage.h          |   11 +
+ arch/loongarch/include/asm/loongarch.h        | 1467 +++++++++++++++++
+ arch/loongarch/include/asm/posix_types.h      |   87 +
+ arch/loongarch/include/asm/processor.h        |   11 +
+ arch/loongarch/include/asm/ptrace.h           |   35 +
+ arch/loongarch/include/asm/regdef.h           |   42 +
+ arch/loongarch/include/asm/sections.h         |    8 +
+ arch/loongarch/include/asm/setjmp.h           |   20 +
+ arch/loongarch/include/asm/spl.h              |   11 +
+ arch/loongarch/include/asm/stackframe.h       |  171 ++
+ arch/loongarch/include/asm/string.h           |   11 +
+ arch/loongarch/include/asm/system.h           |   72 +
+ arch/loongarch/include/asm/tlb.h              |   14 +
+ arch/loongarch/include/asm/types.h            |   37 +
+ arch/loongarch/include/asm/u-boot-loongarch.h |   23 +
+ arch/loongarch/include/asm/u-boot.h           |   30 +
+ arch/loongarch/include/asm/unaligned.h        |   11 +
+ arch/loongarch/lib/Makefile                   |   22 +
+ arch/loongarch/lib/asm-offsets.c              |   66 +
+ arch/loongarch/lib/boot.c                     |   14 +
+ arch/loongarch/lib/bootm.c                    |  129 ++
+ arch/loongarch/lib/cache.c                    |  233 +++
+ arch/loongarch/lib/crt0_loongarch_efi.S       |  182 ++
+ arch/loongarch/lib/elf_loongarch_efi.lds      |   76 +
+ arch/loongarch/lib/image.c                    |   77 +
+ arch/loongarch/lib/interrupts.c               |  184 +++
+ arch/loongarch/lib/reloc_loongarch_efi.c      |  101 ++
+ arch/loongarch/lib/reset.c                    |   14 +
+ arch/loongarch/lib/setjmp.S                   |   52 +
+ arch/riscv/lib/image.c                        |    4 +-
+ arch/sandbox/lib/bootm.c                      |    2 +-
+ board/emulation/qemu-loongarch/Kconfig        |   68 +
+ board/emulation/qemu-loongarch/MAINTAINERS    |    9 +
+ board/emulation/qemu-loongarch/Makefile       |    6 +
+ .../emulation/qemu-loongarch/qemu-loongarch.c |   67 +
+ .../qemu-loongarch/qemu-loongarch.env         |    5 +
+ boot/Kconfig                                  |    1 +
+ boot/bootm.c                                  |    5 +-
+ boot/image.c                                  |    1 +
+ cmd/Kconfig                                   |    2 +-
+ cmd/booti.c                                   |    5 +-
+ common/board_f.c                              |    2 +-
+ common/spl/spl.c                              |    9 +-
+ configs/qemu-loongarch64_defconfig            |   35 +
+ doc/arch/index.rst                            |    1 +
+ doc/arch/loongarch.rst                        |   31 +
+ doc/board/emulation/index.rst                 |    1 +
+ doc/board/emulation/qemu-loongarch.rst        |   39 +
+ drivers/cpu/Kconfig                           |    6 +
+ drivers/cpu/Makefile                          |    1 +
+ drivers/cpu/loongarch_cpu.c                   |  145 ++
+ drivers/timer/Kconfig                         |    8 +
+ drivers/timer/Makefile                        |    1 +
+ drivers/timer/loongarch_timer.c               |  132 ++
+ include/asm-generic/global_data.h             |    2 +-
+ include/asm-generic/pe.h                      |    2 +
+ include/config_distro_bootcmd.h               |    5 +
+ include/configs/qemu-loongarch.h              |   17 +
+ include/elf.h                                 |    9 +-
+ include/host_arch.h                           |    2 +
+ include/image.h                               |    8 +-
+ include/linux/io.h                            |    3 +-
+ include/pe.h                                  |    2 +
+ lib/efi_loader/Kconfig                        |    2 +-
+ lib/efi_loader/efi_helper.c                   |    7 +
+ lib/efi_loader/efi_image_loader.c             |   40 +
+ lib/efi_loader/efi_runtime.c                  |    4 +
+ .../efi_selftest_miniapp_exception.c          |    3 +
+ lib/fdtdec.c                                  |  127 +-
+ 104 files changed, 5783 insertions(+), 78 deletions(-)
+ create mode 100644 arch/loongarch/Kconfig
+ create mode 100644 arch/loongarch/Makefile
+ create mode 100644 arch/loongarch/config.mk
+ create mode 100644 arch/loongarch/cpu/Makefile
+ create mode 100644 arch/loongarch/cpu/cpu.c
+ create mode 100644 arch/loongarch/cpu/generic/Kconfig
+ create mode 100644 arch/loongarch/cpu/generic/Makefile
+ create mode 100644 arch/loongarch/cpu/generic/cpu.c
+ create mode 100644 arch/loongarch/cpu/generic/dram.c
+ create mode 100644 arch/loongarch/cpu/genex.S
+ create mode 100644 arch/loongarch/cpu/smp_secondary.S
+ create mode 100644 arch/loongarch/cpu/start.S
+ create mode 100644 arch/loongarch/cpu/u-boot.lds
+ create mode 100644 arch/loongarch/dts/Makefile
+ create mode 100644 arch/loongarch/include/asm/acpi_table.h
+ create mode 100644 arch/loongarch/include/asm/addrspace.h
+ create mode 100644 arch/loongarch/include/asm/arch-generic/entry-init.h
+ create mode 100644 arch/loongarch/include/asm/asm.h
+ create mode 100644 arch/loongarch/include/asm/atomic.h
+ create mode 100644 arch/loongarch/include/asm/barrier.h
+ create mode 100644 arch/loongarch/include/asm/bitops.h
+ create mode 100644 arch/loongarch/include/asm/byteorder.h
+ create mode 100644 arch/loongarch/include/asm/cache.h
+ create mode 100644 arch/loongarch/include/asm/config.h
+ create mode 100644 arch/loongarch/include/asm/cpu.h
+ create mode 100644 arch/loongarch/include/asm/dma-mapping.h
+ create mode 100644 arch/loongarch/include/asm/global_data.h
+ create mode 100644 arch/loongarch/include/asm/gpio.h
+ create mode 100644 arch/loongarch/include/asm/io.h
+ create mode 100644 arch/loongarch/include/asm/linkage.h
+ create mode 100644 arch/loongarch/include/asm/loongarch.h
+ create mode 100644 arch/loongarch/include/asm/posix_types.h
+ create mode 100644 arch/loongarch/include/asm/processor.h
+ create mode 100644 arch/loongarch/include/asm/ptrace.h
+ create mode 100644 arch/loongarch/include/asm/regdef.h
+ create mode 100644 arch/loongarch/include/asm/sections.h
+ create mode 100644 arch/loongarch/include/asm/setjmp.h
+ create mode 100644 arch/loongarch/include/asm/spl.h
+ create mode 100644 arch/loongarch/include/asm/stackframe.h
+ create mode 100644 arch/loongarch/include/asm/string.h
+ create mode 100644 arch/loongarch/include/asm/system.h
+ create mode 100644 arch/loongarch/include/asm/tlb.h
+ create mode 100644 arch/loongarch/include/asm/types.h
+ create mode 100644 arch/loongarch/include/asm/u-boot-loongarch.h
+ create mode 100644 arch/loongarch/include/asm/u-boot.h
+ create mode 100644 arch/loongarch/include/asm/unaligned.h
+ create mode 100644 arch/loongarch/lib/Makefile
+ create mode 100644 arch/loongarch/lib/asm-offsets.c
+ create mode 100644 arch/loongarch/lib/boot.c
+ create mode 100644 arch/loongarch/lib/bootm.c
+ create mode 100644 arch/loongarch/lib/cache.c
+ create mode 100644 arch/loongarch/lib/crt0_loongarch_efi.S
+ create mode 100644 arch/loongarch/lib/elf_loongarch_efi.lds
+ create mode 100644 arch/loongarch/lib/image.c
+ create mode 100644 arch/loongarch/lib/interrupts.c
+ create mode 100644 arch/loongarch/lib/reloc_loongarch_efi.c
+ create mode 100644 arch/loongarch/lib/reset.c
+ create mode 100644 arch/loongarch/lib/setjmp.S
+ create mode 100644 board/emulation/qemu-loongarch/Kconfig
+ create mode 100644 board/emulation/qemu-loongarch/MAINTAINERS
+ create mode 100644 board/emulation/qemu-loongarch/Makefile
+ create mode 100644 board/emulation/qemu-loongarch/qemu-loongarch.c
+ create mode 100644 board/emulation/qemu-loongarch/qemu-loongarch.env
+ create mode 100644 configs/qemu-loongarch64_defconfig
+ create mode 100644 doc/arch/loongarch.rst
+ create mode 100644 doc/board/emulation/qemu-loongarch.rst
+ create mode 100644 drivers/cpu/loongarch_cpu.c
+ create mode 100644 drivers/timer/loongarch_timer.c
+ create mode 100644 include/configs/qemu-loongarch.h
+
+
+base-commit: e82ab63cb18f9abefde245ac9757e112749dcabf
 -- 
 2.56.0
 
