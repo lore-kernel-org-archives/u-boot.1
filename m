@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC377606A333
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 20:00:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEE7A606A31C
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 20:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bCVHhTxN;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=k9V8TtbK
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zUBfF8sU;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NNYxoR2y
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7A1C1403E0;
-	Mon,  7 Dec 2026 20:00:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 843EA605F1;
+	Mon,  7 Dec 2026 20:00:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tcvInkIh8JOW; Mon,  7 Dec 2026 20:00:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E343240359
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673612;
-	b=RKwjVsDs4eFzjqmpHN0BwS21D3yyn+Kx6K9Ekb/Wrq6jOsh/dupgUfBbGjO+jjbz0vaF
-	 5MVvMvMWJwj3eOIwhY+TQ+wo7mdIli6zKNp0H2igm202DMuwlR4Xz5lOulDmODIPNEUq0
-	 xWR9aSN9N/aUjdK2yuPW4c7N0WeE204Ufu1WbFIypZkThH3B2d2sqFvtI970bQtQH0k59
-	 U+uqDGEerSr/YtTlZGbvTF5JMhd/lyAqsmQw06uPbFIKgDlAc7JD4ZRf2qG9iKu5m8rqG
-	 y3Cw9VzXiKM8m655JlyJsI09sUEJyW52eOtm3DbHSFsccDtj09Fpt4EKXoaU4hMB66g==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id T0XnIIa9EAU5; Mon,  7 Dec 2026 20:00:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6290B60618
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673614;
+	b=eALoiSc8C3UcRlHAv26p7qO+7aoyalXw0Sg227BZbEgAwSfdBT5lGExPBVK5HyDuAaQV
+	 qXTp+KbNBI1Ap1l6OUGlW/TcJyBNPlH03gtKCGpR8AlQhtVOpISqbYIXoo9AM/Ta4W+N3
+	 2zi1QRN+FcEe6J9rX0nmeqM7jbmcY24Hf6eKhoflLa1twLh/nlOi/50cNvWiw0xLpG+sU
+	 u0qb61W9vwRxD18gbLKjYa0jj8XAPdJaQ64eTdMN8qErAfIMb4do/Kspm9fXJbZxEO3CV
+	 PkZqGlfOGB9YLLqUKuw2REGCfS2nvz4yZdFnKEuNoLS54CPmXnAbhuROAbFEBaKsC1w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796673612;
+	c=relaxed/relaxed; t=1796673614;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=0mBZrxXUO0Ha767dHKqixMwWdvCDV7CtWNo2A+3etQE=;
-	b=QUyRqQsahQaA79ABWFPdiWFrLsOoJxG6xRQKHgoaGGxpIDn2bJWzkcsM39LLH/6Bfe9v
-	 3YeMo0C4KPgZJD6fvKw4xY4A7RPJMpJHquY/f4Kwe8RcmzgzHEHN+9GX2EkehUIH8PTsZ
-	 ejnE3oihvBI73BHw5kUp7/mnwomwsVbsaguyfCFbnTs1Jl/CVgUR9cnS0VACaohD7RXiy
-	 xnw+VOrzBNkyRCktYnFqP/sVPfs99eOg1p2g5+x6myHe5K8WR1IXdD6L/iGlNfA2dqGIN
-	 ycWZz+4gdMiylHTL2ZXBycD86AEuUIc19bz1ztZIJzR4XHDqrHWnSIx+QFYxBcj/vkg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=Vdawi66C7VqwJL5jTrmSld+q6Dy5t7xo18VKG3qqBR0=;
+	b=ZnRo9MnjMaa3mxgBX2aTnYfYtwkrGKB9WMobFntTYkPEsws+dXSgyzA1Lsc5Ta+nIRCD
+	 x/gX5PBa0PxuyGZ4GTD88NPGiEh4UUvXRvd8qpy9sa2bLlKVYyw/1EY146MjioWbibma3
+	 /gdKxmO13vXigtK7TN2MJF3yitqTe6Bv6YAt6a4rqxWDbroZj4voomMiMio3yWzNgkGWm
+	 Bw1uEjZEUklWlBIM8UoKqBYRXocvQ+nFTCQgheQ3adF9P6BKsSlMPPJBeLzY0OjGKjpf0
+	 9LNY7fQy1Ph6LgGWQnli+z7fpBRBYBPUEwDuthXlINg1AAVoGZ6wONrbgpHupyAtpRw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=NNYxoR2y;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796673612;
-	bh=0mBZrxXUO0Ha767dHKqixMwWdvCDV7CtWNo2A+3etQE=;
+	d=lists.u-boot-project.org; s=default; t=1796673614;
+	bh=Vdawi66C7VqwJL5jTrmSld+q6Dy5t7xo18VKG3qqBR0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=bCVHhTxNRnjXWUCn3qKs6pZ8g1TIF/LXuYMaUnHUj+PAmJD7dyj9NhP7rxVlKWUjI
-	 gM2N0bFSzaS8IN2Otr+pVVbegW8YBpwKgKjjrv2WZY0JcCBuRzij1ujPzRtQ1bSdPp
-	 LZb0sC/UP91WX3e+64gOMn8ylS4StLC706B4n55rI7rOhE/NxFItEPyFagWAyTGRKA
-	 JO7IN0RfZLphNRfw8CTPGmeDOqyCs+qwT0Rt9NvOrFaTvrOBtuPJARlas6G9MuZ4Xf
-	 +MXme63T7mZnXzLoEVMEJJpREglsV//HKIJw8GnELU0Bn83NQ2NN/ckA7GmYalovAV
-	 RAoOwWkFG4IsQ==
+	b=zUBfF8sU9A/FSQZqxkXD1/pt8xnmIKVPfQlLGHpasiwlqQDq9X9ipUCbY1wxLT/v1
+	 9ehhoXNFztkZ39pDDi/LwXMgP0kgU5wcF2ZnaejBKk0evs6EKbu3dgpMd/o3PAuIA4
+	 UIw7gkpboT8TB3Da8qD3jV+D+RcEBM6I8+M26IfhZve6JnlOVBzxZuoYOwzZvd675a
+	 5Jj1PQr1ooT3s0Q/xGPT0kMYh7umF6t/kwoWYQjNyCkJcEFoS/yRAL48ri9ic/MHQZ
+	 jwaGqAlcacS80GE1c3TwEMRuylOp95O7C178EB4I1gVbYVyRKsFMJLK+O9YmGEEH1a
+	 Od9vNv+exbAfQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E343240359;
-	Mon,  7 Dec 2026 20:00:11 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4947E2FF
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:09 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6290B60618;
+	Mon,  7 Dec 2026 20:00:14 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 361D1158
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 3B8BF80DC4
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:09 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id CCC7560618
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2q5Qyi385Qyx for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 20:00:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9208280DD1
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c35"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7rzXMT5jZy9J for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 20:00:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9F514605F1
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2001:4860:4864:20::2a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c35; helo=mail-oo1-xc35.google.com;
+ client-ip=2001:4860:4864:20::2a; helo=mail-oa1-x2a.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=k9V8TtbK
-Received: from mail-oo1-xc35.google.com (mail-oo1-xc35.google.com
- [IPv6:2607:f8b0:4864:20::c35])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9208280DD1
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:07 +0000 (UTC)
-Received: by mail-oo1-xc35.google.com with SMTP id
- 006d021491bc7-716c0217635so290139eaf.0
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:00:07 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=NNYxoR2y
+Received: from mail-oa1-x2a.google.com (mail-oa1-x2a.google.com
+ [IPv6:2001:4860:4864:20::2a])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 9F514605F1
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:09 +0000 (UTC)
+Received: by mail-oa1-x2a.google.com with SMTP id
+ 586e51a60fabf-483c607ccb4so1917569fac.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:00:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796673606; x=1797278406;
+ d=baylibre.com; s=google; t=1796673608; x=1797278408;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=0mBZrxXUO0Ha767dHKqixMwWdvCDV7CtWNo2A+3etQE=;
- b=k9V8TtbKvUgdtrf45JJOVhEFAEt+yx8XjoqpHTX6FqoQMdvd6aKkU5/euTsXdLI6cN
- nN8hnTuDAqFoguwzYqZzgf8cyG3p/tKimIgetMw6uwHy4qhVQnfiKCszp3f/tULYENA1
- 5HW2W92qOAyZK+I/4yVDDEUM1Bb7k9Pv74kQuO6YGpdR3r/L8qG+D2hfCB7Nln/IB1Bf
- p6o9E3DzxIFXfu8QBzF+MV5/Em75ijMGGUWcGqm+UU9HKQMyeQp3F+zBiDUw6QpewuBR
- Fu0tTpbinWPwDe97spGWKQvAybjzFNQv7wYRbRuXM8gx7ecSP+FNcnim/xNIhwNjRKaa
- HyQQ==
+ bh=Vdawi66C7VqwJL5jTrmSld+q6Dy5t7xo18VKG3qqBR0=;
+ b=NNYxoR2yRdXKZ6Mp7mLYoUJalARSU9VBeZihesNePJChet7oQ+GSvhJvitFl1L0H5f
+ uHLtxx6fF4yScMne0tVxcLCIeM8OyUXsaSw68B6HMgDdf5ywJKB7/6SN9UsGMjyKUB0W
+ yGCG5iRw8kjKUPnR4tIE2KCzics3FHdxCSU23EBTJd1zOL05Bj0Aus83PXlXQbVj6Uo4
+ vUNhY++iuuuvhJDDWke2nebnhsieeDhOt1w/EXWVrerllNCwDiX+vFyJhDQQYZWE8Shc
+ 9WY5+Wnah239JSPRP7Mz0xYOid5j/Xg4eeXm0mOX/moavgmCUlJz+7vlUPLGIomm1AN1
+ 0eSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796673606; x=1797278406;
+ d=1e100.net; s=20260707; t=1796673608; x=1797278408;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=0mBZrxXUO0Ha767dHKqixMwWdvCDV7CtWNo2A+3etQE=;
- b=LHiBiNMgrijATVgPQGMBxAHszaqznBDfH/ELLr14XGbY0pKVi7sIV6ns10dKeMLJNB
- TNZBBbZDHVlZNjBbQHiD5xPpHT8YdSV4D55ilx2arAx3lGHy5hA5VKULQZC9JSQkJQ+I
- F1vTX+pTv1B/ZQskLWanDDbjqcqX2lJhlEo3HCduemCUuHFmxBSG6133gUJ+dK1avokU
- h6SFPYE3mZzqIIaea6MWruhdRvwo3ZnRZtHKYYtYlQck07aZ8viwCxD6LuuqFf/d4jB2
- hAjuNKA7wSGeIAjvJXCfPVfLMiXEE7WDu2MLNqKDopbItHFyF92W5QzgycVdh4d5FxTM
- 6WEw==
-X-Gm-Message-State: APuU4Z+viyLYTSiTWvEjrnrvwAenKtdjdnmCqpouEUu+EefUmQSwm4iV
- 8K2Erl2zvyX8KEKjGKVGmKoqyMgXDyyOINp/+Qvo0/cJKZg4r0loua933bEIceWwfrE=
-X-Gm-Gg: AZFdTZclSCYfq2qlx384T6AVpuTNTIWuexaMWzYsYStBkARckVAz/g0LddhZIqubFGu
- UL1wRqT8pOHXACFp74+QgCpFOwQR6BbyNEMYbOjECMdHjB6OdFI7iJxaevSy4I1MpX9Lz0meV6r
- PBHEbgvtwdklYIRivD8TnrB0ykQd+2/z8es7J8zBiQeM/k5XIr2sPKfVaGlBTTBfO5jKoqFyWls
- eYXkWacaULkK/j/0NQk99A9i8V5d9arV/1B/BDO+KfHk8JOgn36cGPjuNKdRxekbfM1LjW9EvNQ
- RuqqO+NoAgNChc+h5dFhaLsmCvTejHiX2fp8FPBkn4MdGft9bke9vV3UBZzTpJ42eUWmpiApa7e
- fHWUpJXiw22ug2r8dv3REs+wKrfJyJlumdk0smkW1Xp/4Nul5q6E5tgGDVpmmQbZXXy2JQfu6dk
- a6Azgys9/QRY6Gm6mhI+UhpC4/YTzDO0NNgOp4+WMbeP893g3d1t/Sc9X+pY7Rc35Pj5mJ3el8B
- GQVd7hjCKyGfGHOSVe9vAHG52VwIIOQpl2DwZEFZrQpGrimUIGZspHtMmvmwwWrPsl1iWv2dNBy
- oefRdE8a43rR2mnYDMDpZZ+TqD60mj1vYxnY9hR5pBqld6hrvhjN2/w=
-X-Received: by 2002:a05:6820:1381:b0:6d3:abd1:9b87 with SMTP id
- 006d021491bc7-71c1b05041amr411612eaf.45.1796673606039; 
- Mon, 07 Dec 2026 12:00:06 -0800 (PST)
+ bh=Vdawi66C7VqwJL5jTrmSld+q6Dy5t7xo18VKG3qqBR0=;
+ b=V5W00topgd0eotRgIKVGmEHWd4+gt28G+eEYbOzANgfXBJLo2oXPfOJiAL/kDe4GeT
+ F8wI/o8A9qDd9qbd7DDzRpi627MXAG8vtRqCGMDnHxAfdDbsK0Ni11fyMbE5mKldg3eh
+ SziCcUItFpqgqoT/0cB1naKgCbtpJvz3azgMV6YXmkhigOEQEC9cggJXFqfoy4MWE/5O
+ q7Z2AoRpYJAOT6iQ8NNZZWBUl5+/a9QbglrTY7OZNS6ADC/hYzZ1nSzYukLs26TtcQKw
+ DdK8faTbGwbV72SMHP4o+p/xw+ZDj7C0tf2uOk/45rkakBxTP7qq2AY/TZAbnynVKwDK
+ Rplw==
+X-Gm-Message-State: AB4q+uG5rZpg7UuLzIV2Id1GdYiGzGJvEbu61D/n/YEjc3uXKD2EBp47
+ 1T38fbDFgpyNH7LaTj2aaqkvgaPv/5A220PpbNTAY7Ymr3OXXXQ8nGqZGgZuH86xHbk=
+X-Gm-Gg: AZFdTZetTlg0QmnD9TpKnsleyTGWk6EB9BJnjSLeGskirTZVo1vb8hHX1J2434bHJyR
+ tZ22aTlptW6kYYog2Mll3xc9v0EeMMXWaq7huo3JwNT4XOg92EOhk52HEOiKq/21lgfSrEbuMJT
+ 6fHJ7su47A4gcXM9fyEJ69AxubA+yPMCS7gY7bUAD+ySOIS39Hxmt4MB6kyOMsU23eq2cBOdf+3
+ U6RQwl4DS2IVYSLbGo1o/CgEnYHM5hVw1PoLZEtF44IVCZlmAPXTgTRqSctQgbG/G2sFUsnVKkf
+ QidZbyTTFF+SKuGMAF3G1md+Rz2mh8PDJ2wdfow/+L4UKdzZTq3EYpjT25CACYApt3rwBnumEQR
+ 07XwHXfHmkSt/QR90/GHchzZxBXYg9ZF6499EE5EQNp97Xx9OO7fbXUEq9SEKqZNsAVwJsezcTF
+ jU6pgFUM9gY4xA6oKRrdkViaUFJyz4G46S5dtMvQJHsPJZM1y+mVaNJl0yZOJ6stwkMsUGsKiAx
+ antRKKfJrTSntrpok60JZGyEMbAO/boC0KJmvDiGvV0dSTpmF7WODIfe84TTMnGOWGCSB4A96qU
+ bI/0s3CtBzWdRamzemLOD4f9vyMkkyqRUgjXurS0UzIQld0zdaiVmDQ=
+X-Received: by 2002:a05:6870:f229:b0:493:7742:f0f7 with SMTP id
+ 586e51a60fabf-4e3d4e686c7mr9291957fac.11.1796673608181; 
+ Mon, 07 Dec 2026 12:00:08 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:976e:cf51:d4bd:f446])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4e3bea3f11csm8838489fac.4.2026.12.07.12.00.04
+ 586e51a60fabf-4e3bea3f11csm8838489fac.4.2026.12.07.12.00.06
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 12:00:05 -0800 (PST)
+ Mon, 07 Dec 2026 12:00:07 -0800 (PST)
 From: David Lechner <dlechner@baylibre.com>
-Date: Mon, 07 Dec 2026 13:59:07 -0600
-Subject: [PATCH 1/8] fastboot: let the flash backends report an unknown
- partition
+Date: Mon, 07 Dec 2026 13:59:08 -0600
+Subject: [PATCH 2/8] fastboot: send each partition to the flash backend
+ that contains it
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-fastboot-multiple-flash-backends-v1-1-611b03ff70e5@baylibre.com>
+Message-Id: <20261207-fastboot-multiple-flash-backends-v1-2-611b03ff70e5@baylibre.com>
 References: <20261207-fastboot-multiple-flash-backends-v1-0-611b03ff70e5@baylibre.com>
 In-Reply-To: <20261207-fastboot-multiple-flash-backends-v1-0-611b03ff70e5@baylibre.com>
 To: Mattijs Korpershoek <mkorpershoek@kernel.org>, 
@@ -150,17 +152,17 @@ Cc: u-boot@lists.u-boot-project.org, Carlo Caione <ccaione@baylibre.com>,
  Julien Stephan <jstephan@baylibre.com>, 
  David Lechner <dlechner@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=20286;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=13001;
  i=dlechner@baylibre.com; h=from:subject:message-id;
- bh=eBpZoVqJdPdTuirs3x5Q1l+C3cABirgb6cXJFK//Txo=;
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFxAdNM+NLMc77Me7FSu0rVri6j7QkCLk+XGPe
- pfbj4Y7KC2JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxcQHRYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/A284H/Al1MDrvywpp36I9G7mg6A8AoWmqOVuwnLVbCAQ
- BqL1+qnUO2zweYUX+F1chqBATagK8kW4D4YmooSS7YuV8A/2mmsphzcUKueqa8D85p82LnQWQwE
- a+/ktqfZ71Q+ncB6KKG2M7k1oGpm94ucVvpo7M0M2BmvOriw9Wafothi0krNuGMZM0Y3Yvimyj6
- coGllJJeDXhUtSz4nRCMFSzhe7ZCMNxIMrT9/7MRsIj9ptCDbqO7EOCTk1X/Uuql8WAhAswDFcc
- c0tfzFwuWrEdkzB45SibT53wVCfEvyZMcaWa77+dXS46MomXk3yPHlpQKgGvfxuOBoAZrgQ3SWC
- c8ZI=
+ bh=OriuOgIk60ELlxTmTtlWl6uhuEYaYQNgZfok8hJKzVw=;
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFxAhPbyvhiLThgUwsAZGlo9T+SGzJeST4RSUo
+ au6meopMR+JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxcQIRYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AxNEH/3luk7bOYwmC7ojRnnvlqE1czmdDj3muRs3SpkX
+ yHquLO04FrAtJe66i14iiScSCsRzMi3ILzhcFZ6Rcf3BSm0ctIV+8TrcgPeLCVNU1xd+0gTii/N
+ TM33H1wTuIKsaEvFdpdH/QeHy1Fap8eTqFqu7k0z/50gUTDQsVJXGYj840LZx2xDSuxZijmxYKj
+ lFGby/dkZdsDXJ16ffdsYvkbu5vxsNKii6KJZ91DSL0Nt3Nm7pdePARXmmazua7ajJbDaEUPMl7
+ s5jS0AwIK/eBHf7kz9tkN4IJHR8h1h6TULCps6BOY4sK5nUatjg30lnAAMPEHlgplrQJ5xB6XoZ
+ aK7o=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -179,590 +181,372 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Make the flash and erase functions of the block, MMC, NAND and SPI
-flash backends return -ENOENT, without touching the device, when the
-name they were given does not match any of their partitions or other
-targets. When it does match, they return 0 after setting the fastboot
-response to OKAY or FAIL as before, so the return value only tells the
-caller whether the backend handled the name, not whether the operation
-succeeded.
+Offer the partition name of the flash and erase commands, and of getvar
+partition-size and has-slot, to each enabled flash backend in turn, until
+one of them has a partition by that name. When none does, the host gets
+the failure from the first one. The backends are asked in the order
+getvar already used: block, MMC, NAND and then SPI flash.
 
-This allows more than one backend to be enabled, with each name sent to
-the backend that contains it. Nothing uses the return value yet.
+Only one backend can be enabled so far, for which this behaves as
+before. It prepares for allowing more: flash and erase would otherwise
+run on every backend, with the last response winning, and getvar would
+only ever ask one of them.
+
+The flashing lock and unlock commands also looked up the frp and
+metadata partitions on one fixed device, which would not match where
+flash and erase find them. Look up frp on the block backend and then the
+MMC one, and skip metadata when no backend contains it.
 
 Signed-off-by: David Lechner <dlechner@baylibre.com>
 ---
- drivers/fastboot/fb_block.c     | 31 +++++++++-----
- drivers/fastboot/fb_mmc.c       | 91 ++++++++++++++++++++++++++---------------
- drivers/fastboot/fb_nand.c      | 29 +++++++++----
- drivers/fastboot/fb_spi_flash.c | 22 ++++++----
- include/fb_block.h              | 12 ++++--
- include/fb_mmc.h                | 12 ++++--
- include/fb_nand.h               | 12 ++++--
- include/fb_spi_flash.h          | 12 ++++--
- 8 files changed, 148 insertions(+), 73 deletions(-)
+ drivers/fastboot/fb_command.c | 154 +++++++++++++++++++++++++++++-------------
+ drivers/fastboot/fb_getvar.c  |  70 ++++++++++++++-----
+ 2 files changed, 159 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/fastboot/fb_block.c b/drivers/fastboot/fb_block.c
-index f6fbc18f8f7..8c8697fa8e4 100644
---- a/drivers/fastboot/fb_block.c
-+++ b/drivers/fastboot/fb_block.c
-@@ -11,6 +11,7 @@
- #include <image-sparse.h>
- #include <malloc.h>
- #include <part.h>
+diff --git a/drivers/fastboot/fb_command.c b/drivers/fastboot/fb_command.c
+index 6685420fb56..d5c48aefb76 100644
+--- a/drivers/fastboot/fb_command.c
++++ b/drivers/fastboot/fb_command.c
+@@ -18,7 +18,10 @@
+ #include <stdlib.h>
+ #include <video_console.h>
+ #include <vsprintf.h>
 +#include <linux/errno.h>
- 
- /**
-  * FASTBOOT_MAX_BLOCKS_ERASE - maximum blocks to erase per derase call
-@@ -261,16 +262,18 @@ void fastboot_block_raw_erase(struct blk_desc *dev_desc, struct disk_partition *
- 	fastboot_okay(NULL, response);
- }
- 
--void fastboot_block_erase(const char *part_name, char *response)
-+int fastboot_block_erase(const char *part_name, char *response)
- {
- 	struct blk_desc *dev_desc;
- 	struct disk_partition part_info;
- 
- 	if (fastboot_block_get_part_info(part_name, &dev_desc, &part_info, response) < 0)
--		return;
-+		return -ENOENT;
- 
- 	fastboot_block_raw_erase(dev_desc, &part_info, part_name,
- 				 fb_mmc_get_boot_offset(), response);
-+
-+	return 0;
- }
- 
- void fastboot_block_write_raw_disk(struct blk_desc *dev_desc, const char *disk_name,
-@@ -426,8 +429,8 @@ void fastboot_block_flash_mbr(struct blk_desc *dev_desc, void *buffer,
++#include <linux/kernel.h>
+ #include <linux/printk.h>
++#include <linux/string.h>
+ #if CONFIG_IS_ENABLED(FASTBOOT_CMD_FLASHING)
+ #include <avb_verify.h>
+ #include <blk.h>
+@@ -488,6 +491,63 @@ u32 fastboot_get_boot_image(void **buf)
  }
  #endif
  
--void fastboot_block_flash_write(const char *part_name, void *download_buffer,
--				u32 download_bytes, char *response)
-+int fastboot_block_flash_write(const char *part_name, void *download_buffer,
-+			       u32 download_bytes, char *response)
- {
- 	struct blk_desc *dev_desc;
- 	struct disk_partition part_info;
-@@ -438,10 +441,12 @@ void fastboot_block_flash_write(const char *part_name, void *download_buffer,
- 					   part_name,
- 					   CONFIG_VAL(FASTBOOT_GPT_NAME),
- 					   &dev_desc, response);
--	if (ret > 0)
-+	if (ret < 0)
-+		return -ENOENT;
-+	if (ret) {
- 		fastboot_block_flash_gpt(dev_desc, download_buffer, response);
--	if (ret)
--		return;
-+		return 0;
++/* Flash backends, in the order in which they are offered a partition name */
++static const struct {
++	int (*write)(const char *name, void *buffer, u32 size, char *response);
++	int (*erase)(const char *name, char *response);
++} __maybe_unused flash_backends[] = {
++#if CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK)
++	{ fastboot_block_flash_write, fastboot_block_erase },
++#endif
++#if CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC)
++	{ fastboot_mmc_flash_write, fastboot_mmc_erase },
++#endif
++#if CONFIG_IS_ENABLED(FASTBOOT_FLASH_NAND)
++	{ fastboot_nand_flash_write, fastboot_nand_erase },
++#endif
++#if CONFIG_IS_ENABLED(FASTBOOT_FLASH_SPI)
++	{ fastboot_spi_flash_write, fastboot_spi_flash_erase },
++#endif
++};
++
++/**
++ * flash_dispatch() - write or erase a partition on the backend containing it
++ *
++ * @name: Partition name
++ * @erase: Erase the partition instead of writing the downloaded image to it
++ * @response: Pointer to fastboot response buffer
++ *
++ * Offers @name to each enabled flash backend in turn, until one of them has a
++ * partition by that name. If none does, the response is the failure reported
++ * by the first backend.
++ *
++ * Return: 0 if a backend handled @name (see @response for the outcome),
++ * -ENOENT if none contains it
++ */
++static int __maybe_unused flash_dispatch(const char *name, bool erase,
++					 char *response)
++{
++	char first[FASTBOOT_RESPONSE_LEN] = "";
++	int i, ret;
++
++	for (i = 0; i < ARRAY_SIZE(flash_backends); i++) {
++		if (erase)
++			ret = flash_backends[i].erase(name, response);
++		else
++			ret = flash_backends[i].write(name, fastboot_buf_addr,
++						      image_size, response);
++		if (ret != -ENOENT)
++			return 0;
++
++		if (!i)
++			strlcpy(first, response, sizeof(first));
 +	}
- #endif
- 
- #if CONFIG_IS_ENABLED(DOS_PARTITION)
-@@ -449,14 +454,16 @@ void fastboot_block_flash_write(const char *part_name, void *download_buffer,
- 					   part_name,
- 					   CONFIG_VAL(FASTBOOT_MBR_NAME),
- 					   &dev_desc, response);
--	if (ret > 0)
-+	if (ret < 0)
-+		return -ENOENT;
-+	if (ret) {
- 		fastboot_block_flash_mbr(dev_desc, download_buffer, response);
--	if (ret)
--		return;
-+		return 0;
-+	}
- #endif
- 
- 	if (fastboot_block_get_part_info(part_name, &dev_desc, &part_info, response) < 0)
--		return;
-+		return -ENOENT;
- 
- 	if (is_sparse_image(download_buffer)) {
- 		fastboot_block_write_sparse_image(dev_desc, &part_info, part_name,
-@@ -465,4 +472,6 @@ void fastboot_block_flash_write(const char *part_name, void *download_buffer,
- 		fastboot_block_write_raw_image(dev_desc, &part_info, part_name,
- 					       download_buffer, download_bytes, response);
- 	}
 +
-+	return 0;
- }
-diff --git a/drivers/fastboot/fb_mmc.c b/drivers/fastboot/fb_mmc.c
-index 289f1046e19..72d13ae8fcd 100644
---- a/drivers/fastboot/fb_mmc.c
-+++ b/drivers/fastboot/fb_mmc.c
-@@ -16,6 +16,7 @@
- #include <part.h>
- #include <mmc.h>
- #include <div64.h>
-+#include <linux/errno.h>
- #include <linux/compat.h>
- #include <android_image.h>
- 
-@@ -370,9 +371,12 @@ static struct blk_desc *fastboot_mmc_get_dev(char *response)
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if @cmd is neither a partition of this backend nor one
-+ * of its special names (such as "gpt" or "zimage"), in which case nothing
-+ * is done. Otherwise 0, and @response holds the result (OKAY or FAIL).
-  */
--void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
--			      u32 download_bytes, char *response)
-+int fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
-+			     u32 download_bytes, char *response)
- {
- 	struct blk_desc *dev_desc;
- 	struct disk_partition info = {0};
-@@ -380,47 +384,55 @@ void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
- #if CONFIG_IS_ENABLED(FASTBOOT_MMC_BOOT_SUPPORT)
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MMC_BOOT1_NAME))) {
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fb_mmc_boot_ops(dev_desc, download_buffer, 1,
--					download_bytes, response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
++	strlcpy(response, first, FASTBOOT_RESPONSE_LEN);
 +
-+		fb_mmc_boot_ops(dev_desc, download_buffer, 1, download_bytes,
-+				response);
-+		return 0;
- 	}
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MMC_BOOT2_NAME))) {
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fb_mmc_boot_ops(dev_desc, download_buffer, 2,
--					download_bytes, response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
++	return -ENOENT;
++}
 +
-+		fb_mmc_boot_ops(dev_desc, download_buffer, 2, download_bytes,
-+				response);
-+		return 0;
- 	}
- #endif
- 
- #if CONFIG_IS_ENABLED(EFI_PARTITION)
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_GPT_NAME))) {
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fastboot_block_flash_gpt(dev_desc, download_buffer,
--						 response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
-+
-+		fastboot_block_flash_gpt(dev_desc, download_buffer, response);
-+		return 0;
- 	}
- #endif
- 
- #if CONFIG_IS_ENABLED(DOS_PARTITION)
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MBR_NAME))) {
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fastboot_block_flash_mbr(dev_desc, download_buffer,
--						 response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
-+
-+		fastboot_block_flash_mbr(dev_desc, download_buffer, response);
-+		return 0;
- 	}
- #endif
- 
- #if CONFIG_IS_ENABLED(ANDROID_BOOT_IMAGE)
- 	if (strncasecmp(cmd, "zimage", 6) == 0) {
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fb_mmc_update_zimage(dev_desc, download_buffer,
--					     download_bytes, response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
-+
-+		fb_mmc_update_zimage(dev_desc, download_buffer, download_bytes,
-+				     response);
-+		return 0;
- 	}
- #endif
- 
-@@ -428,7 +440,7 @@ void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MMC_USER_NAME))) {
- 		dev_desc = fastboot_mmc_get_dev(response);
- 		if (!dev_desc)
--			return;
-+			return -ENOENT;
- 
- 		strlcpy((char *)&info.name, cmd, sizeof(info.name));
- 		info.size	= dev_desc->lba;
-@@ -438,7 +450,7 @@ void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
- 
- 	if (!info.name[0] &&
- 	    fastboot_mmc_get_part_info(cmd, &dev_desc, &info, response) < 0)
--		return;
-+		return -ENOENT;
- 
- 	if (is_sparse_image(download_buffer)) {
- 		fastboot_block_write_sparse_image(dev_desc, &info, cmd,
-@@ -447,6 +459,8 @@ void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
- 		fastboot_block_write_raw_image(dev_desc, &info, cmd, download_buffer,
- 					       download_bytes, response);
- 	}
-+
-+	return 0;
- }
- 
  /**
-@@ -454,8 +468,11 @@ void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
+  * flash() - write the downloaded image to the indicated partition.
   *
-  * @cmd: Named partition to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if @cmd is neither a partition of this backend nor one
-+ * of its special names (such as "mmc0boot0"), in which case nothing is
-+ * done. Otherwise 0, and @response holds the result (OKAY or FAIL).
-  */
--void fastboot_mmc_erase(const char *cmd, char *response)
-+int fastboot_mmc_erase(const char *cmd, char *response)
- {
- 	struct blk_desc *dev_desc;
- 	struct disk_partition info;
-@@ -465,16 +482,20 @@ void fastboot_mmc_erase(const char *cmd, char *response)
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MMC_BOOT1_NAME))) {
- 		/* erase EMMC boot1 */
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fb_mmc_boot_ops(dev_desc, NULL, 1, 0, response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
-+
-+		fb_mmc_boot_ops(dev_desc, NULL, 1, 0, response);
-+		return 0;
- 	}
- 	if (!strcmp(cmd, CONFIG_VAL(FASTBOOT_MMC_BOOT2_NAME))) {
- 		/* erase EMMC boot2 */
- 		dev_desc = fastboot_mmc_get_dev(response);
--		if (dev_desc)
--			fb_mmc_boot_ops(dev_desc, NULL, 2, 0, response);
--		return;
-+		if (!dev_desc)
-+			return -ENOENT;
-+
-+		fb_mmc_boot_ops(dev_desc, NULL, 2, 0, response);
-+		return 0;
- 	}
- #endif
+@@ -502,45 +562,24 @@ static void __maybe_unused flash(char *cmd_parameter, char *response)
+ 	if (flashing_refuse_if_locked(response))
+ 		return;
  
-@@ -483,16 +504,18 @@ void fastboot_mmc_erase(const char *cmd, char *response)
- 		/* erase EMMC userdata */
- 		dev_desc = fastboot_mmc_get_dev(response);
- 		if (!dev_desc)
--			return;
-+			return -ENOENT;
- 
- 		fastboot_block_raw_erase_disk(dev_desc, "EMMC_USER", response);
--		return;
-+		return 0;
- 	}
- #endif
- 
- 	if (fastboot_mmc_get_part_info(cmd, &dev_desc, &info, response) < 0)
--		return;
-+		return -ENOENT;
- 
- 	/* Align blocks to erase group size to avoid erasing other partitions */
- 	fastboot_block_raw_erase(dev_desc, &info, cmd, mmc->erase_grp_size, response);
-+
-+	return 0;
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK))
+-		fastboot_block_flash_write(cmd_parameter, fastboot_buf_addr,
+-					   image_size, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC))
+-		fastboot_mmc_flash_write(cmd_parameter, fastboot_buf_addr,
+-					 image_size, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_NAND))
+-		fastboot_nand_flash_write(cmd_parameter, fastboot_buf_addr,
+-					  image_size, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_SPI))
+-		fastboot_spi_flash_write(cmd_parameter, fastboot_buf_addr,
+-					 image_size, response);
++	flash_dispatch(cmd_parameter, false, response);
  }
-diff --git a/drivers/fastboot/fb_nand.c b/drivers/fastboot/fb_nand.c
-index 1d8db1c8b11..9162c8d0638 100644
---- a/drivers/fastboot/fb_nand.c
-+++ b/drivers/fastboot/fb_nand.c
-@@ -10,6 +10,7 @@
- #include <fastboot.h>
- #include <image-sparse.h>
  
+ /**
+- * erase() - erase the indicated partition.
++ * erase_partition() - erase the indicated partition
+  *
+- * @cmd_parameter: Pointer to partition name
++ * @name: Partition name
+  * @response: Pointer to fastboot response buffer
+  *
+- * Erases the partition indicated by cmd_parameter (clear to 0x00s). Writes
+- * to response.
++ * Erases the partition on the flash backend that contains it. Writes to
++ * response.
++ *
++ * Return: 0 if a backend handled @name (see @response for the outcome),
++ * -ENOENT if none contains it
+  */
+-static void __maybe_unused erase_partition(const char *name, char *response)
++static int __maybe_unused erase_partition(const char *name, char *response)
+ {
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK))
+-		fastboot_block_erase(name, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC))
+-		fastboot_mmc_erase(name, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_NAND))
+-		fastboot_nand_erase(name, response);
+-
+-	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_SPI))
+-		fastboot_spi_flash_erase(name, response);
++	return flash_dispatch(name, true, response);
+ }
+ 
+ static void __maybe_unused erase(char *cmd_parameter, char *response)
+@@ -905,32 +944,25 @@ static int flashing_set_lock(bool locked, char *response)
+  * AVB requires user data to be wiped on every change of the device state,
+  * in either direction, so userdata (and metadata, which holds the file
+  * based encryption keys) are erased before the state changes. The erase
+- * goes through the configured flash back end, like the "erase" command,
+- * but without the lock check, since this is how a locked device gets
+- * unlocked.
++ * goes through the flash backends, like the "erase" command, but without
++ * the lock check, since this is how a locked device gets unlocked.
+  *
+  * @response: fastboot response buffer, filled on failure
+  * Return: 0 on success, -1 when a partition could not be erased
+  */
+ static int flashing_wipe_userdata(char *response)
+ {
+-	struct disk_partition info;
+-	struct blk_desc *desc;
+-
+ 	erase_partition("userdata", response);
+ 	if (!strncmp(response, "FAIL", 4))
+ 		return -1;
+ 
+ 	/*
+-	 * metadata is optional on older layouts: skip it when the flash
+-	 * device has a partition table without it, otherwise its erase has
+-	 * to succeed like the one of userdata.
++	 * metadata is optional on older layouts: skip it when no flash
++	 * backend contains it, otherwise its erase has to succeed like the
++	 * one of userdata.
+ 	 */
+-	desc = flashing_flash_dev();
+-	if (desc && part_get_info_by_name(desc, "metadata", &info) < 0)
++	if (erase_partition("metadata", response) == -ENOENT)
+ 		return 0;
+-
+-	erase_partition("metadata", response);
+ 	if (!strncmp(response, "FAIL", 4))
+ 		return -1;
+ 
+@@ -940,6 +972,33 @@ static int flashing_wipe_userdata(char *response)
+ /* blocks of the frp partition hashed per read */
+ #define FLASHING_FRP_CHUNK	128
+ 
++/**
++ * flashing_find_part() - look up a partition on the flash back ends
++ *
++ * Offers @name to the block and mmc back ends, in the order in which they
++ * are offered partition names by flash and erase.
++ *
++ * @name: partition name
++ * @desc: returns the block device holding the partition
++ * @info: returns the partition
++ * Return: 0 if found, -ENOENT otherwise
++ */
++static int flashing_find_part(const char *name, struct blk_desc **desc,
++			      struct disk_partition *info)
++{
++	char response[FASTBOOT_RESPONSE_LEN];
++
++	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK) &&
++	    fastboot_block_get_part_info(name, desc, info, response) >= 0)
++		return 0;
++
++	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC) &&
++	    fastboot_mmc_get_part_info(name, desc, info, response) >= 0)
++		return 0;
++
++	return -ENOENT;
++}
++
+ /**
+  * flashing_unlock_allowed() - evaluate Android's "OEM unlocking" setting
+  *
+@@ -949,8 +1008,8 @@ static int flashing_wipe_userdata(char *response)
+  * and guards the partition with a SHA-256 digest in its first 32 bytes,
+  * computed over the whole partition with those bytes taken as zero; on a
+  * mismatch it formats the partition, which clears the option. Apply the
+- * same rules: no frp partition (or no block device behind the flash back
+- * end), a read error, a bad digest or a zero byte all refuse unlocking.
++ * same rules: no frp partition on a block or mmc flash back end, a read
++ * error, a bad digest or a zero byte all refuse unlocking.
+  *
+  * Return: true if "flashing unlock" may proceed
+  */
+@@ -965,8 +1024,7 @@ static bool flashing_unlock_allowed(void)
+ 	u8 last = 0;
+ 	u8 *buf;
+ 
+-	desc = flashing_flash_dev();
+-	if (!desc || part_get_info_by_name(desc, "frp", &info) < 0)
++	if (flashing_find_part("frp", &desc, &info))
+ 		return false;
+ 
+ 	buf = malloc_cache_aligned(FLASHING_FRP_CHUNK * info.blksz);
+diff --git a/drivers/fastboot/fb_getvar.c b/drivers/fastboot/fb_getvar.c
+index a85e1b0915a..2b26e7d05f5 100644
+--- a/drivers/fastboot/fb_getvar.c
++++ b/drivers/fastboot/fb_getvar.c
+@@ -14,7 +14,9 @@
+ #include <part.h>
+ #include <version.h>
+ #include <vsprintf.h>
 +#include <linux/errno.h>
  #include <linux/printk.h>
- #include <linux/mtd/mtd.h>
- #include <jffs2/jffs2.h>
-@@ -173,9 +174,12 @@ int fastboot_nand_get_part_info(const char *part_name,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_nand_flash_write(const char *cmd, void *download_buffer,
--			       u32 download_bytes, char *response)
-+int fastboot_nand_flash_write(const char *cmd, void *download_buffer,
-+			      u32 download_bytes, char *response)
- {
- 	struct part_info *part;
- 	struct mtd_info *mtd = NULL;
-@@ -185,12 +189,12 @@ void fastboot_nand_flash_write(const char *cmd, void *download_buffer,
- 	if (ret) {
- 		pr_err("invalid NAND device");
- 		fastboot_fail("invalid NAND device", response);
--		return;
-+		return -ENOENT;
++#include <linux/string.h>
+ 
+ static void getvar_version(char *var_parameter, char *response);
+ static void getvar_version_bootloader(char *var_parameter, char *response);
+@@ -104,13 +106,22 @@ static const struct {
  	}
+ };
  
- 	ret = board_fastboot_write_partition_setup(part->name);
- 	if (ret)
--		return;
-+		return 0;
- 
- 	if (is_sparse_image(download_buffer)) {
- 		struct fb_nand_sparse sparse_priv;
-@@ -227,10 +231,12 @@ void fastboot_nand_flash_write(const char *cmd, void *download_buffer,
- 
- 	if (ret) {
- 		fastboot_fail("error writing the image", response);
--		return;
-+		return 0;
- 	}
- 
- 	fastboot_okay(NULL, response);
++/* Remember the failure response of the first backend that was asked */
++static void __maybe_unused keep_first_failure(char *first, const char *response)
++{
++	if (!first[0])
++		strlcpy(first, response, FASTBOOT_RESPONSE_LEN);
++}
 +
-+	return 0;
- }
- 
  /**
-@@ -238,8 +244,11 @@ void fastboot_nand_flash_write(const char *cmd, void *download_buffer,
+  * Get partition number and size for any storage type.
   *
-  * @cmd: Named device to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_nand_erase(const char *cmd, char *response)
-+int fastboot_nand_erase(const char *cmd, char *response)
+- * Can be used to check if partition with specified name exists.
++ * Can be used to check if partition with specified name exists. Each enabled
++ * flash backend is asked in turn, until one of them has the partition.
+  *
+  * If error occurs, this function guarantees to fill @p response with fail
+- * string. @p response can be rewritten in caller, if needed.
++ * string, the one from the first backend asked. @p response can be rewritten
++ * in caller, if needed.
+  *
+  * @param[in] part_name Info for which partition name to look for
+  * @param[in,out] response Pointer to fastboot response buffer
+@@ -120,7 +131,8 @@ static const struct {
+ static int getvar_get_part_info(const char *part_name, char *response,
+ 				size_t *size)
  {
- 	struct part_info *part;
- 	struct mtd_info *mtd = NULL;
-@@ -249,19 +258,21 @@ void fastboot_nand_erase(const char *cmd, char *response)
- 	if (ret) {
- 		pr_err("invalid NAND device");
- 		fastboot_fail("invalid NAND device", response);
--		return;
-+		return -ENOENT;
- 	}
- 
- 	ret = board_fastboot_erase_partition_setup(part->name);
- 	if (ret)
--		return;
-+		return 0;
- 
- 	ret = _fb_nand_erase(mtd, part);
- 	if (ret) {
- 		pr_err("failed erasing from device %s", mtd->name);
- 		fastboot_fail("failed erasing from device", response);
--		return;
-+		return 0;
- 	}
- 
- 	fastboot_okay(NULL, response);
+-	int r;
++	char first[FASTBOOT_RESPONSE_LEN] = "";
++	int r = -ENODEV;
+ 	struct blk_desc *dev_desc;
+ 	struct disk_partition disk_part;
+ 	struct part_info *part_info;
+@@ -128,27 +140,51 @@ static int getvar_get_part_info(const char *part_name, char *response,
+ 	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK)) {
+ 		r = fastboot_block_get_part_info(part_name, &dev_desc, &disk_part,
+ 						 response);
+-		if (r >= 0 && size)
+-			*size = disk_part.size * disk_part.blksz;
+-	} else if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC)) {
++		if (r >= 0) {
++			if (size)
++				*size = disk_part.size * disk_part.blksz;
++			return r;
++		}
++		keep_first_failure(first, response);
++	}
 +
-+	return 0;
- }
-diff --git a/drivers/fastboot/fb_spi_flash.c b/drivers/fastboot/fb_spi_flash.c
-index 1d292f81146..49002652b59 100644
---- a/drivers/fastboot/fb_spi_flash.c
-+++ b/drivers/fastboot/fb_spi_flash.c
-@@ -163,15 +163,18 @@ int fastboot_spi_flash_get_part_info(const char *part_name,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_spi_flash_write(const char *cmd, void *download_buffer,
--			      u32 download_bytes, char *response)
-+int fastboot_spi_flash_write(const char *cmd, void *download_buffer,
-+			     u32 download_bytes, char *response)
- {
- 	struct disk_partition part_info;
- 	int ret;
- 
- 	if (fastboot_spi_flash_get_part_info(cmd, &part_info, response))
--		return;
-+		return -ENOENT;
- 
- 	if (fastboot_spi_flash_probe())
- 		goto fail;
-@@ -220,10 +223,11 @@ void fastboot_spi_flash_write(const char *cmd, void *download_buffer,
- 		goto fail;
- 
- 	fastboot_okay(NULL, response);
--	return;
-+	return 0;
- 
- fail:
- 	fastboot_fail("error writing the image", response);
-+	return 0;
- }
- 
- /**
-@@ -231,14 +235,17 @@ fail:
-  *
-  * @cmd: Named device to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_spi_flash_erase(const char *cmd, char *response)
-+int fastboot_spi_flash_erase(const char *cmd, char *response)
- {
- 	struct disk_partition part_info;
- 	int ret;
- 
- 	if (fastboot_spi_flash_get_part_info(cmd, &part_info, response))
--		return;
-+		return -ENOENT;
- 
- 	if (fastboot_spi_flash_probe())
- 		goto fail;
-@@ -256,8 +263,9 @@ void fastboot_spi_flash_erase(const char *cmd, char *response)
++	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_MMC)) {
+ 		r = fastboot_mmc_get_part_info(part_name, &dev_desc, &disk_part,
+ 					       response);
+-		if (r >= 0 && size)
+-			*size = disk_part.size * disk_part.blksz;
+-	} else if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_NAND)) {
++		if (r >= 0) {
++			if (size)
++				*size = disk_part.size * disk_part.blksz;
++			return r;
++		}
++		keep_first_failure(first, response);
++	}
++
++	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_NAND)) {
+ 		r = fastboot_nand_get_part_info(part_name, &part_info, response);
+-		if (r >= 0 && size)
+-			*size = part_info->size;
+-	} else if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_SPI)) {
++		if (r >= 0) {
++			if (size)
++				*size = part_info->size;
++			return r;
++		}
++		keep_first_failure(first, response);
++	}
++
++	if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_SPI)) {
+ 		r = fastboot_spi_flash_get_part_info(part_name, &disk_part,
+ 						     response);
+-		if (r >= 0 && size)
+-			*size = disk_part.size * disk_part.blksz;
+-	} else {
+-		fastboot_fail("this storage is not supported in bootloader", response);
+-		r = -ENODEV;
++		if (r >= 0) {
++			if (size)
++				*size = disk_part.size * disk_part.blksz;
++			return r;
++		}
++		keep_first_failure(first, response);
  	}
  
- 	fastboot_okay(NULL, response);
--	return;
-+	return 0;
- 
- fail:
- 	fastboot_fail("failed erasing from SPI flash", response);
-+	return 0;
++	if (first[0])
++		strlcpy(response, first, FASTBOOT_RESPONSE_LEN);
++	else
++		fastboot_fail("this storage is not supported in bootloader", response);
++
+ 	return r;
  }
-diff --git a/include/fb_block.h b/include/fb_block.h
-index 031cd7fbdae..f519906ec69 100644
---- a/include/fb_block.h
-+++ b/include/fb_block.h
-@@ -76,8 +76,11 @@ void fastboot_block_raw_erase_disk(struct blk_desc *dev_desc, const char *disk_n
-  *
-  * @part_name: Named partition to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @part_name, in
-+ * which case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_block_erase(const char *part_name, char *response);
-+int fastboot_block_erase(const char *part_name, char *response);
  
- /**
-  * fastboot_block_write_raw_disk() - Write raw image to block device
-@@ -150,8 +153,11 @@ void fastboot_block_flash_mbr(struct blk_desc *dev_desc, void *buffer,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if @part_name is neither a partition of this backend nor
-+ * one of its special names (such as "gpt"), in which case nothing is done.
-+ * Otherwise 0, and @response holds the result (OKAY or FAIL).
-  */
--void fastboot_block_flash_write(const char *part_name, void *download_buffer,
--				u32 download_bytes, char *response);
-+int fastboot_block_flash_write(const char *part_name, void *download_buffer,
-+			       u32 download_bytes, char *response);
- 
- #endif // _FB_BLOCK_H_
-diff --git a/include/fb_mmc.h b/include/fb_mmc.h
-index 76ed7cd6be1..dc1cd0f31e1 100644
---- a/include/fb_mmc.h
-+++ b/include/fb_mmc.h
-@@ -29,14 +29,20 @@ int fastboot_mmc_get_part_info(const char *part_name,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if @cmd is neither a partition of this backend nor one
-+ * of its special names (such as "gpt" or "zimage"), in which case nothing
-+ * is done. Otherwise 0, and @response holds the result (OKAY or FAIL).
-  */
--void fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
--			      u32 download_bytes, char *response);
-+int fastboot_mmc_flash_write(const char *cmd, void *download_buffer,
-+			     u32 download_bytes, char *response);
- /**
-  * fastboot_mmc_flash_erase() - Erase eMMC for fastboot
-  *
-  * @cmd: Named partition to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if @cmd is neither a partition of this backend nor one
-+ * of its special names (such as "mmc0boot0"), in which case nothing is
-+ * done. Otherwise 0, and @response holds the result (OKAY or FAIL).
-  */
--void fastboot_mmc_erase(const char *cmd, char *response);
-+int fastboot_mmc_erase(const char *cmd, char *response);
- #endif
-diff --git a/include/fb_nand.h b/include/fb_nand.h
-index 6d7999f262f..3e2e684be10 100644
---- a/include/fb_nand.h
-+++ b/include/fb_nand.h
-@@ -26,15 +26,21 @@ int fastboot_nand_get_part_info(const char *part_name,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_nand_flash_write(const char *cmd, void *download_buffer,
--			       u32 download_bytes, char *response);
-+int fastboot_nand_flash_write(const char *cmd, void *download_buffer,
-+			      u32 download_bytes, char *response);
- 
- /**
-  * fastboot_nand_flash_erase() - Erase NAND for fastboot
-  *
-  * @cmd: Named device to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_nand_erase(const char *cmd, char *response);
-+int fastboot_nand_erase(const char *cmd, char *response);
- #endif
-diff --git a/include/fb_spi_flash.h b/include/fb_spi_flash.h
-index 904654748a4..e285601ccab 100644
---- a/include/fb_spi_flash.h
-+++ b/include/fb_spi_flash.h
-@@ -28,15 +28,21 @@ int fastboot_spi_flash_get_part_info(const char *part_name,
-  * @download_buffer: Pointer to image data
-  * @download_bytes: Size of image data
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_spi_flash_write(const char *cmd, void *download_buffer,
--			      u32 download_bytes, char *response);
-+int fastboot_spi_flash_write(const char *cmd, void *download_buffer,
-+			     u32 download_bytes, char *response);
- 
- /**
-  * fastboot_spi_flash_erase() - Erase SPI flash for fastboot
-  *
-  * @cmd: Named device to erase
-  * @response: Pointer to fastboot response buffer
-+ * Return: -ENOENT if this backend has no partition named @cmd, in which
-+ * case nothing is done. Otherwise 0, and @response holds the result
-+ * (OKAY or FAIL).
-  */
--void fastboot_spi_flash_erase(const char *cmd, char *response);
-+int fastboot_spi_flash_erase(const char *cmd, char *response);
- #endif
 
 -- 
 2.53.0
