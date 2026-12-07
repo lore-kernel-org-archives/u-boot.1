@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2853A606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 13:15:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04E79606A321
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 13:15:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xYirzQ+J;
-	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=qQUeW2O9
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=O6CJDcqA;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tTuD9Qk8
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F16454067D;
-	Mon,  7 Dec 2026 13:15:28 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D6E4560741;
+	Mon,  7 Dec 2026 13:15:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KG4IJFHwMKBi; Mon,  7 Dec 2026 13:15:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B646940761
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796649326;
-	b=fFt3vowbrlSkES2VljMXgLVKqzr7mouCj9xxfhsidOKE9q7HDN5oHIJfAR3OjRhlbjUn
-	 J5r1d11VdwaWvRTGRz3cIf91qXYB4YdZnszzf8SD1WlHQ7q34zoFsIeNAJyldDbseDXUm
-	 NqMAmAkY535AZZEPsPj9pn/05KqIEu8mIBGIyCmSo2hK3BHuu5gOTE0mgIzQ2r3qKmSg+
-	 gKf3XLG9k/buRC9is5yLks0lPalMJ266a04CiohvaVytgLkpQjl6oLSnkzn4pQ4yxSZIn
-	 ikDMsc3IkoCt0xcgH5J/e2Zhzebh1E4gQnI10aLgWakjWhdFES6yo4BBMHwS6A9in5Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jyL1_Tb7j9Z1; Mon,  7 Dec 2026 13:15:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1CAE8606F2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796649329;
+	b=m+sNQom7mTwfE7/P+e89KemvQSgAcXo946b37J9letHsijaYiYEDD2EA7oZSm0oJassN
+	 OzzN8jy6RZx3dzKSwmp43R8Pk9/nJNJsxI/XFa5c7GdD3ZLmCobjRS28rj0Qyl+Y7mvSK
+	 1YbTxfICxhs+Jlj43Gll7kg5HlX752XaQnJUlwmgJpIwdEeZ0drZIb4MVbjEggaH4UQwg
+	 7PE8ZqEuVX6OCBFBupqC/dI7wCniK4vFQ1LocthoGX42J84rE9lpeupzWcR7A41lcERjI
+	 0B89LUzatdqg6b56e2s/qTKPNlN2trOGsu7gDEX7V4SFTVsGypmEsMZ+GBPuLmVbaYw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649326;
+	c=relaxed/relaxed; t=1796649329;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,42 +33,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=RiTHOfbfyVd3dslxDRzncjGo2AX+PbQ3MOI0rAKAhVw=;
-	b=rkSiGGUZu6FxTn5judu8Wc5593kyuDHo9Kna1EPqsyGHpG2r1Ix+k+XLotLdr3UYcVxE
-	 VlhzGayBqd4fc2DpDdS7uifqJkXZBAJ//MO4Se6WmD65WG/LiYlE5t1LKSl7/1+SJdZMS
-	 3UKwJnpubTujNQLEjwYkZXgmUkGJD0rr2hVpo2jm2gbmiEu8z+lAHD0svFmrtPoCIMGe1
-	 P72I7vtu4SNruBCRHE25UW/e0cMoqk0rEk5QXtb0r3j9+cRT+lNYJbB5xLTjBDqQ8voUH
-	 ucBZQTFABOdFotvdKbzvN5Ix3VJDIZS20Qy17ydPH4wIW0abYNzzY4fjyM/Tnr3iobg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=6bRKwQ8JUwwqega/cp3fLvZsR6itvcbr/tFa9/mBdkQ=;
+	b=JA2ZZf3/vfL6RaGAAAfTP1W/Vv9Zg6iwS8v2wnW0U0cUSOZVJIlpk0HC9kWFW47LuHI8
+	 ndikoB2/L2AJXXvAHVC+xn+HachL9qZ7Luc2sHbfP1rQPaLW+7i4Q28ivw6v1Ysd8kUpL
+	 dJiyLtitnrPuZHrjbKrYzYeMyzEGg1jtDLXIgu8M+N/scibywKocWV0pVzGCGkqySmh9w
+	 O3d3lR9+X5HGwvIrLXnTPEFnssaTviyBnpTumORWvw9n9SeL2HHWIA1UGF5VJMw56HvGA
+	 PVo7jw+AFndN+LK7UvrwM3XuxN+CtKBQ4KOtTTT8y/owa38UYt+cNiXH7C1FN2TiLbA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=tTuD9Qk8;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796649326;
-	bh=RiTHOfbfyVd3dslxDRzncjGo2AX+PbQ3MOI0rAKAhVw=;
+	d=lists.u-boot-project.org; s=default; t=1796649329;
+	bh=6bRKwQ8JUwwqega/cp3fLvZsR6itvcbr/tFa9/mBdkQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xYirzQ+Juw8mRW2wat2jv9U1H3utXDhyWa7BSGHMbLZVGfAuLiJ6rSFyUoQF1LYD4
-	 DHNeNsRYVgL3u7RHGkyUNy0SpOvDEyXpM6Q3vPZjbh5c+xrYqfvDQEiJn/r3P5Mfhg
-	 0QvuK1hBI/JnMEnOkB3XxYTeqJ8LHNGGk8YbG0CKTEqBdUssVzc+DiQv6uq21QpTLJ
-	 24Za4vkSzck+FEWZEoAhCzWrdSTbe0pay5LIj3+cOC1y5n2b8XQ+Far55mLAhaAjvI
-	 W/qI8IS5a+zor2eK4XmDH6tc7Wo96cN+B/sPw5ynW97jnynuWupnVKJTbbXn2sAKCx
-	 BsmcfTwEJqAIQ==
+	b=O6CJDcqAXirbiY0gbLgmHu8pv7jr4URCu6Uklj9dDLluvK0YMRfpFs9t3BT5qumrr
+	 1aciCJyVbFfl6qbsbuZljyUaPPqkttFNvOFPMpzcDe2Hmi/7osqV0t5zsyBFnNxI8k
+	 Q/bYmEChmt8iqIvwweApoqOVhjs9p8vKxd5ElZdcFjMjxW6Mp6Cptitr4l1HQ74S47
+	 Ee26tmgMQ7nlPxDdTYwEprC2MUE1Zbh7QBGwNEOIL1LovqeuI01YIKM2YghxS1EWrz
+	 BY+TiPHBm1mVGIOm68/TccSBqNr3Uzv/3iBCEpBnKiYhyQtnfRQRRHJdE8H+X9PfcA
+	 il/tb38UvYwXQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B646940761;
-	Mon,  7 Dec 2026 13:15:26 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 392D01C6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1CAE8606F2;
+	Mon,  7 Dec 2026 13:15:29 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5E6A5D36
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1F3D8606DA
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:26 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 5C29D606D7
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u4B6shJetTFE for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 07:35:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CDA1E606B3
+ id jcdy_tTOt0_a for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 07:35:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DF5C3606D6
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=185.125.188.123
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
@@ -76,85 +78,84 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
  envelope-from=aristo.chen@canonical.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
  header.from=canonical.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (4096-bit key,
- unprotected) header.d=canonical.com header.i=@canonical.com
- header.a=rsa-sha256 header.s=20251003 header.b=qQUeW2O9
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com
+ header.a=rsa-sha256 header.s=20251003 header.b=tTuD9Qk8
 Received: from smtp-relay-internal-1.canonical.com
  (smtp-relay-internal-1.canonical.com [185.125.188.123])
- by smtp3.osuosl.org (Postfix) with ESMTPS id CDA1E606B3
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:24 +0000 (UTC)
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com
- [209.85.214.197])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id DF5C3606D6
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:25 +0000 (UTC)
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com
+ [209.85.216.71])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 1775541149
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:22 +0000 (UTC)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 304D041047
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 07:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20251003; t=1796628922;
- bh=RiTHOfbfyVd3dslxDRzncjGo2AX+PbQ3MOI0rAKAhVw=;
+ s=20251003; t=1796628924;
+ bh=6bRKwQ8JUwwqega/cp3fLvZsR6itvcbr/tFa9/mBdkQ=;
  h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
  MIME-Version;
- b=qQUeW2O9EsZA9JnGiQV/Kfx5CLftIRdIINXzob9ZVod6U81nASQ1ZHK8XLlS2F9u7
- Thts0v2GoAC1lxp8yLVNGgWC5M5hIt+x2s7YDSJp/ZFDDGDHvO8gKJ1qG2zita5WuP
- s43HuTh+uHllD9MaBPZv2EXu0n/QycaW+G1fmqdOsU8uQYzoWOT6lKVDmEPka8L57F
- 0pB4G/LeI37wegd5bJEieW3GRuGs3wjKsbZkqeZ3ntk7GuApw0Q8+fbOhrRyQ9cIco
- oJoPYaAUgc8DuOaaQHMtn4hs410Wn0AudkM7zdj57mhkcODCyRATvFQwkGJlr1+Raf
- tUpY95yDUrexs29lS1Z9j7bTWsMsxGsndy/VtrJmEsdl7IbU2m05pFszKL+aOkCvz6
- H2lA5Q4FDoLRMzaO4yLzrAS000w/bF9F5jQphkTsP86TF01hM6AtjfP7uc2FEh/UkU
- VkyqKPMesuJvujjd0MflbVBh6VtJFBQcu0eCNsiS1Hq57bDQrfNMKSlcje5d0a0MBh
- f/td3Od1fz1EULc9kcHGw9s/Lg21VHdaOBqhdfi/I37bVV7bG3eQTI+/JKURY6ymd0
- Y4gMe6fJGpkkNq4uEqzyZAsJYF5SXJf78dv29lvCxODzP4eah76HGKvNK09AI9zzkP
- gETymHCWNBoRZSk9PmKY8NbY=
-Received: by mail-pl1-f197.google.com with SMTP id
- d9443c01a7336-2f040056fd0so29117555ad.1
- for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 23:35:22 -0800 (PST)
+ b=tTuD9Qk8crDetPQOo2G3+05M9oOchmIC7/cvfpxctFkw7To3b/yYFWifMW5aZlICV
+ zq0cmQZRIaTKs9XPjaQlMSm0T4vCImOp6dbIP+mSNHuu63TEQSpBVGBZp4dkpCjM3M
+ q6yslbcuKtu0CAl5N8zEVeH9JJX8vvjha9wSkHT8W3ZxZL3Mg5Yt6Q0IaQ2DsrSgM1
+ iZ5NlGYe7AqAIJvO5QPfj6Fz/eqBw81Es6FZUpjHkOA0YmF2MQprsIgL8nMkKwBc7w
+ XUil5zbRASltjzXs5mHOgOuDQoPhZj5hRcPOU1YaV4g2RicR5TDhpkbkXNU6i9q/43
+ pFDxn52dyhGzFMgGhtGodkGQxlKdVDbo+EAF1jtBVpvTxx+wg9n7CFDd9hDaZpRpL1
+ 5MRDlpEhJNI7X/bYZ2smCtjs5vT1jq7DJk31Q/J6Fou+zfOoXUwAV25B7WoZtEdQUj
+ R29Tac8Y0OyGLED0JXHcU+6/nV3FDHVUrSOtGl6QquWYGXqrJPml80XKe4k9FdF7ew
+ Q4LS42EnwmPrxpkOVyWUJwOrmD4nE0u86+xd9gUEreh5AU5PJDzSXIle/VT1LS2mBb
+ YmAqss3KYfI4F6JZ87jPSQMZFseFm64AHSKH5PcVszG7Xr6gE5eEp1DLN6GoW7Gb4C
+ 1Rv+0+jXSo8UVc6zEyY5r3cY=
+Received: by mail-pj1-f71.google.com with SMTP id
+ 98e67ed59e1d1-3b57ee0749fso2666598a91.1
+ for <u-boot@lists.u-boot-project.org>; Sun, 06 Dec 2026 23:35:24 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796628920; x=1797233720;
+ d=1e100.net; s=20260707; t=1796628923; x=1797233723;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=RiTHOfbfyVd3dslxDRzncjGo2AX+PbQ3MOI0rAKAhVw=;
- b=Nr8GYZMvILdfNXFp8C57KCDNLcqcw1WL9DUyT04OLoSquCPBV4m/9vPskNEvUOHHW1
- foo3xk5Kes7PCZ6k9/7T186a4LKVVTjERRY91W97nifDp82B+c817srueZj08qjBT1n3
- /l5LR9j7L6SlrjVSjEfJjrkp4qm3um/2mcEtSNfcfvkUQZmBB6fWiViFgDMN7sTMwMXi
- C7lNqk8r+2705MrHjYDdpZ7ObTOjkEorh5wgDq0+A7LjxabkkKxnBqwSXV5d9MMJD2fh
- WMrDy69bliZ6ImsAGZ7DtfJrgrJLJPPj6Rr71FDPBq7AvlrKSFrjPrzPlS74ZZZswpc3
- iBEg==
-X-Gm-Message-State: AB4q+uH99fxXfQdW7gVmEFlhHmDJMCd/Tlpnn6viHpmrOw4gUkpTAJ21
- goffin4hGwM5jbNXlee1mHuOppqG8fMg8ogaBYplti1bm8x6If1eJNx/e+AqjMyw7oY8nrbpi3h
- 7XSYED8s1CB3tHSpvdnr8g1aFsdPbytssJ5I3oj/DhaguYEKb5fIqe6PXj2mFPsJ7w17HNMXSbu
- tOi3RaE1OoBW0+KhYL0A==
-X-Gm-Gg: AZFdTZdRouu0l5n5lddNMdMCoyBqLNMG5uu5j9/VzJfVNZ6G3tsWB3DROgZTfxakMjL
- jVz0fvGzWFf2WIycZJ/U6NdustHbH/HQAB25MPNMo21pDWVKm5yh9KUZ5bzLzGFWFXtsnSwoQfM
- cL9f3dxr0eHbWyR5l8yXAw9VJIqnt3xtD335FFTgKilj2eD8CNrOw1cGro5TtZ7tvT59ES7dnV/
- j4FUEFVvexZaHkitSvttZxzcYIiJmIgkLmNFukjLjBj716klaEF5KxsHbm2en/9I3NjEr7Qoefu
- QyH6PlO8gWmctlDvCSURBjsaQt3TtFCEvj7oj6KKHP07SF6MctIjihSwf2kUHwmkKFPzwtox9i0
- AjwBfuQTarMJh7G/zmI5TCrQ+QnBfOkQb3Glecx8RggAu+sbGBj3Q+AtoKAbQswfrEDyfUbvzBN
- 69oRdUUprBJndkB/NDDNm4SmohXGazvb6a8hnsE2wQVzrrm5YPbwAyFzY4KrqRd7KJtrLxNzmCd
- Ls93x/x
-X-Received: by 2002:a17:90b:17c3:b0:3a0:e568:ed63 with SMTP id
- 98e67ed59e1d1-3b5e061968dmr6003361a91.8.1796628920221; 
- Sun, 06 Dec 2026 23:35:20 -0800 (PST)
-X-Received: by 2002:a17:90b:17c3:b0:3a0:e568:ed63 with SMTP id
- 98e67ed59e1d1-3b5e061968dmr6003350a91.8.1796628919777; 
- Sun, 06 Dec 2026 23:35:19 -0800 (PST)
+ bh=6bRKwQ8JUwwqega/cp3fLvZsR6itvcbr/tFa9/mBdkQ=;
+ b=tZPgdFWSHe9FG5WPRxumWa2Qf09wKbl1CbvWFSTv5bTGxUwTBYcOjhmc1yo8WJ5Thn
+ 9Oh31cVd2rj3LO9OytCWPsAezNnZKlopU4OseA8VZQtJda5WuOBjcNf+hb9xC+GV/4qe
+ iWOmPyZ0Ov7f9gC0TiM2T00CqzjyCBud/HpGpSV8IVNleS+a9x5Cpm9sYsAC6eY92lKA
+ GP2Tckdk3hjFSNucudLooTKWNKnB0g1jsLhQxaR1xMnSSEB7hN/YSYxle3nBr9uNYBIY
+ jph74uFI6gd8WmF5NIdx5Ugh3eGAWRj43By8F7L74y8qUx/wwKETHgSJi8abodnqSU48
+ GmfA==
+X-Gm-Message-State: AB4q+uEPJNmlGzyEnWP+W5hRQBpxUnS+PUZVBm3AfYW8qL5oXLihI7YF
+ oa5M3VywK5TgdlRclf+O2TNUE+T7e8EpCRpIdhm+fr1XEuQr50qhfiLYOTKjy2NOpzY+AoQH802
+ dkHnsc5LNYZlL+ApMT2KMWAReZ9RL8NZaWGFdKVKqyuLh7IwCg32vpL97zyOYaam4HBaP649MeK
+ 2bj0SXxJYx3hnTVb4aEQ==
+X-Gm-Gg: AZFdTZccR8gDsFLmwy5pyJGiudcKM8aN7cMZioVpEw1RwvG3QF93gz2jmUc8hyXkMRk
+ 5lK8VB5FMDWP6eDeyEMdPdNWvPgGn/zoV8G1BZ3RhiP4Idsfu7HE2qev/KOEAJe6FhJJ+iv0JPX
+ ya31CEjhSN5oGRNn+PN5DFKMUfp3XGRCJVodw6hTL4U9POURaKGBlK4YeREaxK6LlFkJUdBCAN5
+ nSsEZx2SAyIARvrMUMzr4tWEmK5NWiAXeh0wKlp4f/FPgnAnTuv+9umv8JNwExCoZksV9yNps12
+ N4LbAv8rTG9N0DF/t4oNTReixMZXO4ihg1DbyYDB6so7CMcprIXm5rJ4UrB33MlFNXgcfWFYOzl
+ DA7fsawykGEcOiAHNocYF1RAWZnvt5jbiOrncZhbzUpp8OFdyQZaxmm72MJ7O4D4DsfMmUl1jib
+ ATI/Z04LR1VF3ppFHo4EouiqIjIGbYCjWOCCz7nIu6J4N486FA1bFLG5MqV6B3tE5HrNmnD9tGy
+ ePK68Z2
+X-Received: by 2002:a17:90b:4cc9:b0:3ab:413:49b6 with SMTP id
+ 98e67ed59e1d1-3b5e06241bcmr8836782a91.41.1796628922655; 
+ Sun, 06 Dec 2026 23:35:22 -0800 (PST)
+X-Received: by 2002:a17:90b:4cc9:b0:3ab:413:49b6 with SMTP id
+ 98e67ed59e1d1-3b5e06241bcmr8836762a91.41.1796628922170; 
+ Sun, 06 Dec 2026 23:35:22 -0800 (PST)
 Received: from noble-uboot.tail872496.ts.net
  (2001-b011-3808-d923-ff43-a2f6-7089-d868.dynamic-ip6.hinet.net.
  [2001:b011:3808:d923:ff43:a2f6:7089:d868])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b5c7d486efsm21210359a91.9.2026.12.06.23.35.17
+ 98e67ed59e1d1-3b5c7d486efsm21210359a91.9.2026.12.06.23.35.20
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 06 Dec 2026 23:35:19 -0800 (PST)
+ Sun, 06 Dec 2026 23:35:21 -0800 (PST)
 From: Aristo Chen <aristo.chen@canonical.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Anatolij Gustschin <ag.dev.uboot@gmail.com>, Tom Rini <trini@konsulko.com>,
  Aristo Chen <aristo.chen@canonical.com>,
- Shahriyar Jalayeri <shahriyar@byteray.co.uk>,
- Julien Stephan <jstephan@baylibre.com>
-Subject: [PATCH v1 1/2] video: bmp: check the position against the display
-Date: Mon,  7 Dec 2026 07:32:15 +0000
-Message-ID: <20261207073239.178366-2-aristo.chen@canonical.com>
+ Shahriyar Jalayeri <shahriyar@byteray.co.uk>
+Subject: [PATCH v1 2/2] test: video: check a bitmap positioned off the display
+Date: Mon,  7 Dec 2026 07:32:16 +0000
+Message-ID: <20261207073239.178366-3-aristo.chen@canonical.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207073239.178366-1-aristo.chen@canonical.com>
 References: <20261207073239.178366-1-aristo.chen@canonical.com>
@@ -174,100 +175,65 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-video_bmp_display() clips a bitmap that crosses the right or bottom
-edge of the display with
+Display a bitmap at a position beyond the right edge of the display,
+then at one beyond the bottom edge, and check that both calls return
+0. Check that a negative x and a negative y, which are not supported
+without alignment, are each rejected with -EINVAL. Then check that the
+display is still blank, using the compressed size of the frame buffer
+as the other tests in this file do.
 
-	if ((x + width) > pwidth)
-		width = pwidth - x;
-	if ((y + height) > priv->ysize)
-		height = priv->ysize - y;
+Without the position check in video_bmp_display(), the first of these
+calls ends in a faulting write in write_pix8(), as a sandbox build
+with CONFIG_ASAN reports.
 
-x and y are int while width and height are unsigned long, so this only
-works while x and y are neither negative nor beyond those edges. With
-x beyond the right edge or y beyond the bottom edge, the width or
-height ends up as a huge unsigned value. A negative x or y, which is
-used as is unless the caller asks for alignment, is converted to a
-huge unsigned value in these sums. The clip is then either skipped,
-when the sum wraps to a value that fits the display, or leaves a width
-or height larger than the display. In each case the row loops can
-write outside the frame buffer. Where unsigned long has 32 bits, the
-sum can also wrap for a bitmap whose header holds a huge width or
-height.
-
-The position can come from the arguments of "bmp display" and, with
-CONFIG_SPLASH_SCREEN_ALIGN, from the splashpos environment variable.
-Neither is checked against the size of the display. For example, on
-sandbox started with -T, which has a 1366x768 display:
-
-	=> host load hostfs - 1000000 tools/logos/denx.bmp
-	=> bmp display 1000000 5000 0
-
-Without this change, a build with CONFIG_ASAN reports a faulting write
-in write_pix8() for the second command.
-
-Check the position first. Return -EINVAL for a negative coordinate,
-since clipping at the left and top edges is not implemented. Otherwise
-draw nothing and return 0 for a position at or beyond the right or
-bottom edge. For a bitmap of ordinary size, a position exactly on that
-edge already ends up with a width or height of zero and draws nothing,
-and an error would not be a good fit: expo does not check the position
-of an image against the display and the graphical boot menu puts the
-U-Boot logo (CONFIG_VIDEO_LOGO) at x = 1165, so on a display that is
-not wider than that the whole menu would fail to render. Then compare
-width and height with the room that is left, which cannot wrap.
-
-Fixes: b01c7923e392 ("dm: video: Implement the bmp command for driver model")
 Signed-off-by: Aristo Chen <aristo.chen@canonical.com>
 ---
- drivers/video/video_bmp.c | 12 ++++++++++--
- include/video.h           |  5 +++++
- 2 files changed, 15 insertions(+), 2 deletions(-)
+ test/dm/video.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
 
-diff --git a/drivers/video/video_bmp.c b/drivers/video/video_bmp.c
-index c6710f898da..00fe37d196d 100644
---- a/drivers/video/video_bmp.c
-+++ b/drivers/video/video_bmp.c
-@@ -328,9 +328,17 @@ int video_bmp_display(struct udevice *dev, ulong bmp_image, int x, int y,
- 		video_splash_align_axis(&y, priv->ysize, height);
- 	}
+diff --git a/test/dm/video.c b/test/dm/video.c
+index cc854d0e042..07d4e8913c7 100644
+--- a/test/dm/video.c
++++ b/test/dm/video.c
+@@ -471,6 +471,33 @@ static int dm_test_video_bmp_rle8_oob(struct unit_test_state *uts)
+ }
+ DM_TEST(dm_test_video_bmp_rle8_oob, UTF_SCAN_PDATA | UTF_SCAN_FDT);
  
--	if ((x + width) > pwidth)
++/* A bitmap placed off the display must not be drawn */
++static int dm_test_video_bmp_offscreen(struct unit_test_state *uts)
++{
++	struct udevice *dev;
++	int xsize, ysize;
++	ulong addr;
++
++	ut_assertok(video_get_nologo(uts, &dev));
++	ut_assertok(read_file(uts, "tools/logos/denx.bmp", &addr));
++	xsize = video_get_xsize(dev);
++	ysize = video_get_ysize(dev);
++
++	/* Beyond the right or bottom edge there is nothing to draw */
++	ut_assertok(video_bmp_display(dev, addr, xsize + 1, 0, false));
++	ut_assertok(video_bmp_display(dev, addr, 0, ysize + 1, false));
++
 +	/* Clipping at the left and top edges is not supported */
-+	if (x < 0 || y < 0)
-+		return -EINVAL;
++	ut_asserteq(-EINVAL, video_bmp_display(dev, addr, -1, 0, false));
++	ut_asserteq(-EINVAL, video_bmp_display(dev, addr, 0, -1, false));
 +
-+	/* Nothing to draw beyond the right or bottom edge */
-+	if (x >= pwidth || y >= priv->ysize)
-+		return 0;
++	/* The display is still blank */
++	ut_asserteq(46, video_compress_fb(uts, dev, false));
 +
-+	if (width > pwidth - x)
- 		width = pwidth - x;
--	if ((y + height) > priv->ysize)
-+	if (height > priv->ysize - y)
- 		height = priv->ysize - y;
- 
- 	bmap = (uchar *)bmp + get_unaligned_le32(&bmp->header.data_offset);
-diff --git a/include/video.h b/include/video.h
-index 8e4c1544e56..cec3d48d0f0 100644
---- a/include/video.h
-+++ b/include/video.h
-@@ -328,6 +328,11 @@ void video_bmp_get_info(void *bmp_image, ulong *widthp, ulong *heightp,
-  *		- if a coordinate is -ve then it will be offset to the
-  *		  left/top of the centre by that many pixels
-  *		- if a coordinate is positive it will be used unchanged.
-+ *
-+ * The bitmap is clipped at the right and bottom edges of the display, so
-+ * nothing is drawn if its position is at or beyond one of them. A coordinate
-+ * which is still negative after any alignment is rejected with -EINVAL.
-+ *
-  * Return: 0 if OK, -ve on error
-  */
- int video_bmp_display(struct udevice *dev, ulong bmp_image, int x, int y,
++	return 0;
++}
++DM_TEST(dm_test_video_bmp_offscreen, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++
+ /* Test drawing a bitmap file on a 16bpp display */
+ static int dm_test_video_bmp16(struct unit_test_state *uts)
+ {
 -- 
 2.43.0
 
