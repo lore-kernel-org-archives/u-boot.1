@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59213606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 20:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E013606A31C
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 20:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ymMGSK83;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VxiobNMV
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0eIQ+Zn0;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PinPanOX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2DFFE60667;
-	Mon,  7 Dec 2026 20:00:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EF8C080DF5;
+	Mon,  7 Dec 2026 20:00:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hgNpw2xkwOWt; Mon,  7 Dec 2026 20:00:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 514546065E
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673621;
-	b=abBNUBqEHc+VI8PM55ASSW8ad/5ylEWhGrTZmCqBqbA3cvEExGA7glrWeyk4aQFjr8Nl
-	 dn+5swIIFKFmTVu+nhxomdloVohKlcN6VLIgF5fFRvSBQby6rGrBTbtyv1LNbK20Jc0S2
-	 uwa+5+emfnE6es394SfNunkYWHNkpFET4+ERxGeh1MuGmlHlHUzLn+p4gP5qdnV1MPk17
-	 U3N4HYWtBiCb7hW8lGuwbugt2mFI44m40ZkypuXMjoP/w38RD9KyJiQcJE1ClyTPfN2Gi
-	 nCw7EUvVGKzqbD2FKX65e4AKYm/xiCzVPwKbocyojGrpHrfZ7ixCw4Lmf06kkkeaz8w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Y0h0fDZxRbmz; Mon,  7 Dec 2026 20:00:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 278EF80DF9
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796673624;
+	b=VmuxhiA/06H6L+fIXGwWBDRMHsuHeOKa0KdQRzKqykn5YoUhMioecvzpdoDZDRGTncYh
+	 +RATD2Ehgrl+qHQUvl8JAoRsBAF2RMNyJDuh4XBrFJYyrEzC7KqRhy+jWSdzaRvQ6dpHD
+	 WmrmqNwbN0ioOZWNz1fOxt123KXP/rUaVkcUMlWZZp2fthS6QvxtGea8KJ5EZFtlCVm57
+	 x/gA5wr8SKpYqqzeMB4R7FY2L9oWR1T9iwo2+b5XvnooRi1IIkRedIkjQU+CFW88RhalW
+	 71jrgqpcLNcKpM3RfUkcUHz7ZFStcsa82P67Xi/QBmsT8nHU2DHzKg+jHrDeCPZOWTA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796673621;
+	c=relaxed/relaxed; t=1796673624;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,112 +33,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=btzcCzRR+4EK2n6hs9SLwpDkEa3i7/xHI7S+H8W5EQg=;
-	b=M7PSRFzYi3kEppYCTejYnzPNEsF8/4vOgGSClmuZNaC6ABoUaX+cAIB92BAEz8mi5GJr
-	 cQF1ouM+TWsNvA6AVbzEapiB4JeiHPLJy9oln8EIGKKPMgSKrDm2+2hHFrw/FSoyzDo02
-	 IVjYVLJJY4aL5HG7RogcINIW3KMPvAINUl6X7JqrP1VwXZjQmiz/OBYNI+DHRqealnyvP
-	 Ac+wm/aSUMgBf8ipg1p+NN14SyeUgCfvx54TGuOSF/SY/n+EI5fhrj0Lal0hGHlFafoDE
-	 Q2RnVtkKCybpzaMgI9M/YDVxdnPmxHErZMdIJazAbWKOoPyyvkoDwj8kYvGJMt3kc4w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=+Ecqmig5Xm1fyoEOGDIKZgvJQx9yOW4qRfSSKgMzwsY=;
+	b=C0mnTGzJZCilvoGRU3ghXAghCtkK234scOqah75OAUuNCKJNoqvMKW3QRJmH1lLNMXBF
+	 8bUxl445KXtDB5pTwHwZIbBWl1M+YvngfZJxmHm+kleygjkPfG3fFNE08pJWhuTugA++G
+	 ljozKSGFiDyXuLNehsv+gOZKIekhmdz5FBQd0Gz9PmmPhLurG1nxkl8u9aA8O2wgdintp
+	 YUTRfnX8rZ6Gynso0NKd1u81nMxQfe/Rom3dUaj4KUsH+ZvyGYfd7pm6AGS0jnpPHHexx
+	 T3RKOVG48xWHsa7GxSbidV1oZstdJ3Yh4DBCDYKBD5epHehKjD9i/t3V857usvlo0Gg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796673621;
-	bh=btzcCzRR+4EK2n6hs9SLwpDkEa3i7/xHI7S+H8W5EQg=;
+	d=lists.u-boot-project.org; s=default; t=1796673624;
+	bh=+Ecqmig5Xm1fyoEOGDIKZgvJQx9yOW4qRfSSKgMzwsY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ymMGSK83j/qaZGlQp1IVXnljUGOnP47VdQpUrRF0On24oMF+7NG+o9jRht7mvEiJ5
-	 w0n4zh8ccztUGCAjDX3EVvsr58UdY8b208NPTLgVb4sMqcEXdcFOe/15VuL9eSI/sC
-	 e8ha8E6BeX2cojH66IWDhFJHnIOm5PmH4mCxx0CqKE5cdO+/S4Biin7Dx+2xdIKIK7
-	 n0uAOvIuCRDkd9DWBPwSOjnbvkzP43UZlujAjKVdZYI7cUVlMfCDugRwaLIdtMHb7h
-	 AiEMc86xQ832OeVwnnj+SiTLr3AeFWaF5Cm3MJb1gSwgbLASpm4FxBiVAyy2pXZKNN
-	 atQe5eyI85vkw==
+	b=0eIQ+Zn0KzWs2HGTBORmy4HhIap4yEKSiZ272xPHacpT/PS7UXUzh+JLdIOIR/kMU
+	 glSU7EXSzVq+6eSpAaFN+TObA07rEzvDFOfF/ZxnqvI/0W96WWkWpw39hrB/C1vAul
+	 +c+2opODTFjaHrW+by4J8JDFUrn/CIiQI1HAI5KBNR6xajffc9KO1srZn9EOqKYHIb
+	 wqIOc/E/sisjrkKzMGL3hoa3cYwKb6TMZN++DBcrgNv4xZiTk7YRn2OpUDr+w9OJ48
+	 uFTPqZbnFsvR3+i2g0ywX4tysb03MvOfSLmLcsZsccsEL1G7od8zFkRaGeQr/iUfkO
+	 oB4sdPA315y0Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 514546065E;
-	Mon,  7 Dec 2026 20:00:21 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D7E0E372
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 278EF80DF9;
+	Mon,  7 Dec 2026 20:00:24 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1AAB8372
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id BD06180E70
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:19 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 0AD8A405B7
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LkUmL5PbGBRD for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 20:00:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D280A80DF6
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c34"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1domXttOA0km for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 20:00:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 299C8405BD
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2001:4860:4864:20::2a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c34; helo=mail-oo1-xc34.google.com;
+ client-ip=2001:4860:4864:20::2a; helo=mail-oa1-x2a.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=VxiobNMV
-Received: from mail-oo1-xc34.google.com (mail-oo1-xc34.google.com
- [IPv6:2607:f8b0:4864:20::c34])
- by smtp1.osuosl.org (Postfix) with ESMTPS id D280A80DF6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:18 +0000 (UTC)
-Received: by mail-oo1-xc34.google.com with SMTP id
- 006d021491bc7-6ddef424972so3268313eaf.3
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:00:18 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=PinPanOX
+Received: from mail-oa1-x2a.google.com (mail-oa1-x2a.google.com
+ [IPv6:2001:4860:4864:20::2a])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 299C8405BD
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 20:00:20 +0000 (UTC)
+Received: by mail-oa1-x2a.google.com with SMTP id
+ 586e51a60fabf-4d3dc583029so2230364fac.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:00:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796673617; x=1797278417;
+ d=baylibre.com; s=google; t=1796673620; x=1797278420;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=btzcCzRR+4EK2n6hs9SLwpDkEa3i7/xHI7S+H8W5EQg=;
- b=VxiobNMVHpZLzR3GyGHYoyC4u+U5Vn5HwgOznQ0uriF/515Am/ZcDk6sfAUg6OJWqe
- 1YyK5vOLyh0I+5GsxY5doVTtlwSk/vZUdQtWPgFlux/TXrUz779SE41qgfFDB2MGFVrl
- uTWx3stTcB0bvJlOrda94tMoyeMeEDnJCU1S083u6YrtUd5TEGPKIoN9VvrzqYOPuDGd
- x/lJggKXeTWm+ruvB+mRx0KJJrlD+93QPEsWFVXG/yeQo5zK0bKrjIi6R7dc4y1dy5+1
- 0vgx2DUsYuScX7hN9OU0vlT8C9rzt6QDOAITKjytqXWMu6LDca4cVpE6py9fsVNZ/JH4
- l99w==
+ bh=+Ecqmig5Xm1fyoEOGDIKZgvJQx9yOW4qRfSSKgMzwsY=;
+ b=PinPanOXuWNxZMiW/tMOerQx4BdaWZfF0SJyuAjI9dbxxU7ABh+xs+2CaV34xakvPL
+ YYtPwFvKSBBUUwmZArrdMY4w0YUQhIJHQuY6DAB5rLcQN+lYgU4ZIQe8z1JxcdzA21Ih
+ HPnMtHzYyCuH6HQAnP2k8SduBwbxGj62LNDZFmgkT1U7x9kEOSSxWEikd+REJqSTfCDS
+ GV6Og3F7GRD5pljUPhvbgnthVEy6Ar+/e50FuAnBHez9Fop0xecWKHyLi55uoYUKatwM
+ 6+Z7o6B2yYWGvWV7QPuOwNDNYdV4mdlpc+IUcjU2XI9xH6Ey7yj38UPBkF+FZQ3YDmhL
+ 4G8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796673617; x=1797278417;
+ d=1e100.net; s=20260707; t=1796673620; x=1797278420;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=btzcCzRR+4EK2n6hs9SLwpDkEa3i7/xHI7S+H8W5EQg=;
- b=b0cfqvlAKEJs7lQA/kXHFl8apeni+nlR13ggcGRZN13HKaczK8rIegAsuxmruxt8za
- wfoN5uRMh+PTFz8T/3FyKIiikhXU2uQ3DjuLJF6mL2NbmxiPDw9UEbTukJVMW5L37pbK
- JCsqNVcmwqrgtIFI/C45GMDVX8t+DRU49AdfYA9DrXVQma1wANjXEpPWLL0nWMpCcXUq
- RER1Pgus+GAw504TAtwUBiIuTTTuqGPYhCHi0xyp2zC26RX9k0TxSfSFQRmYXpcXv0tV
- pkqE51b6rRatxKwvv5GT3g8NLhlwP4bgZZNWnmIuFknvhvfurOZxOnoBsWEfRBcTlLiU
- dO5w==
-X-Gm-Message-State: APuU4Z82U0xtqzpNuuoYsq3v5Uh51d0GmT/3ddJx0PiL5D6ENe2tp2NO
- RbOtWUERNggakMVgK+f6B8xB+clA4Ktv27H1COY+8gv5OuMsBJbza0nxxPNOiO4zqlc=
-X-Gm-Gg: AZFdTZeOWgYlPm2zJPgl5+wx7Sl6t6hG6znHslqMOF7hpnQeE1JZJDALqHkY/RpOY1M
- R6qb0btatIqdreTbwjkChnHje0t1S+6ykd1ygGu/I54q4XIivGa2qrAycZwH60p4DsKW0SOwqpq
- FC6SarlJ9y1N9nzF+nFH2LshNtlQ3jxgT+ZgCgG9C0ANv4NQwQs9vpJaqqBdga5PotlNghvY9Tp
- RRfnql0IIhvFZr5deZeqO6r96m8W7580Yar/dl10bgeIpZSBt2cd5tURr7g/odka1rD78OSZmBl
- EV8HJFmJe7mJ2Nk9cWjmLT/ERm9w0jeU4omdYtgI15hFfqh1phZ5F4khzYzgAbqO7SRtBNckyc4
- wre/XGptPgxEYOGJwQLOfdFOTG6FuBuGX37lIpkdTMK8vCJUhOj4t4Fl8eu3mxCpq4ZwVnzpza+
- 7M6+9xkpgPLQ/PgyKJrs348vdx+FpS7G8S8D+b1nt1D1smb3XFBZekMrETan80lho9ZyaoX/cqE
- E4AcdO3csbYhc4037Ip7o4mLUKcAYQFCTl47OHB/EDYDRyLYnC8/OVRoO4DJmE7nNyIBdsHQ3Bp
- eF/Ffj5a8Si8m0tO17ov/Mq1MWlcGokDPA==
-X-Received: by 2002:a05:6820:c752:b0:71a:f64a:2fe2 with SMTP id
- 006d021491bc7-71bf2097ceamr6943209eaf.48.1796673617496; 
- Mon, 07 Dec 2026 12:00:17 -0800 (PST)
+ bh=+Ecqmig5Xm1fyoEOGDIKZgvJQx9yOW4qRfSSKgMzwsY=;
+ b=dH2MaXZLIc6/36XDUXWUApGgshlR+6vuOs6n1RDlYjCxmjPPWaNFb5u9lweRo2PfiC
+ Hnl356v9jJtEtFWm3oBBgQERqqWjkJZyErRYK/GE9KUMf0cN5YbrGSJWSs9Ca9W4/rVF
+ wTtgT/UHx0fY9K+J2Q6QwYgzNoy8NocjQ4jajW4mpYAx1sx8z/IMB7f/KpaE0K+pfk5A
+ dkgaeWOMZ+5oGsLVNERFQM+z475ODjWGbwePSMwXlhjDBYnHNSfTajleYAOJ1tCJuwHY
+ N0dCS+9KzD7LVi5ZQlOh5n6dEHeGSk309mjhbi4p9USE7q9SLsSSQen2M3HTBPYhJHU0
+ JK5g==
+X-Gm-Message-State: AB4q+uGhHBOcQHeyTRoYJ/VcyI1VankJmDl+jNw2LWDMpMj0+w+caP9H
+ EyZDOuX1z7Gg6BB/tVHafYV/4zTJxhLiyTi2jkWa+9Na6f+vNC3o/CG2pYn/1DKb+q4=
+X-Gm-Gg: AZFdTZfqpldsc/Rc2tLT4I5A/Pu5g5LjL2VZ5sLYl3LDyHhqk2ZkE+M4zGr1pPBtTNt
+ Ykf4hT014VyH41A6Ak+Cuwa7kofg/PSoTarfe9gFYSTFl6jwyJOfmsqXliKj/d9AmblB8Hctm8Q
+ 0hiqCNR8ysAD5pBItBXmJYDrpxpdq3ZRmP1RYIrcxmhWSoxvJ18vpsnp0FV9lWTAYHc9V7pbYKG
+ dxtDbVQ/WZEELr6kPlbsgsfVMwoo1B4zLeV5fXL5YLSHe9VpzzznsOd+O7vVa4KNULYCmJsmAlN
+ lzi2d9u2uDvr6XVw1ccyEyiUMtVUE5N7tGoxumYSG+62mfM8lrhEp0abRpTvrOuds4KcDrb5Ldr
+ s/jWWSPeLa2z8M9szA0ikUW/rasHuju2VfkOnyJ1Y8uHebWoLUD8bMISZQfOY3DZKBuHjhtIERd
+ yyViSyC7fahFFY6dHf1Q8xFy2NoOpkzKf+wvTHJNILLZbp+0Mm5goboFFOi8/2eF2zbO+iUO3PB
+ Ms2mFbHMBsS5FxrJfbji9I2fz2lxtUFEuNa/1GLi/Fzsq5mh12GOftQvTa0FUHsMUnkuzKivN2g
+ 8iWntE/Q9tgUXMITYzRK
+X-Received: by 2002:a05:6870:15ce:b0:494:888b:33e8 with SMTP id
+ 586e51a60fabf-4e3d5a43626mr8883032fac.20.1796673619599; 
+ Mon, 07 Dec 2026 12:00:19 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:976e:cf51:d4bd:f446])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4e3bea3f11csm8838489fac.4.2026.12.07.12.00.14
+ 586e51a60fabf-4e3bea3f11csm8838489fac.4.2026.12.07.12.00.17
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 12:00:15 -0800 (PST)
+ Mon, 07 Dec 2026 12:00:18 -0800 (PST)
 From: David Lechner <dlechner@baylibre.com>
-Date: Mon, 07 Dec 2026 13:59:11 -0600
-Subject: [PATCH 5/8] fastboot: add the SPI flash backend to SPL
+Date: Mon, 07 Dec 2026 13:59:12 -0600
+Subject: [PATCH 6/8] fastboot: block: let boards name whole block devices
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-fastboot-multiple-flash-backends-v1-5-611b03ff70e5@baylibre.com>
+Message-Id: <20261207-fastboot-multiple-flash-backends-v1-6-611b03ff70e5@baylibre.com>
 References: <20261207-fastboot-multiple-flash-backends-v1-0-611b03ff70e5@baylibre.com>
 In-Reply-To: <20261207-fastboot-multiple-flash-backends-v1-0-611b03ff70e5@baylibre.com>
 To: Mattijs Korpershoek <mkorpershoek@kernel.org>, 
@@ -149,17 +149,17 @@ Cc: u-boot@lists.u-boot-project.org, Carlo Caione <ccaione@baylibre.com>,
  Julien Stephan <jstephan@baylibre.com>, 
  David Lechner <dlechner@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2788; i=dlechner@baylibre.com; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4485; i=dlechner@baylibre.com; 
  h=from:subject:message-id;
- bh=Oiev7+tcFzs0HLG1BkXdgxLhvr9X9Q6rz4R5teK++N8=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFxAuqNRRQCLx0UgA2JgA5rArHnJ+v6fZrlh0L
- 9I8UP9PMIyJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxcQLhYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/A/rAH/RrwWnkNCwzc1QDLvG/5e6VjIPJmNtJjMp+lEfc
- 1Xygq6lSoqIrjY6vw6dT/8Xh6jf3UKj5l6vvI75OnLiM9WSiLQRfWT5gwx0UHFPIyrKs8K0ex+G
- ekTP6P+qW5iU+8skQpgvpcxXLN+ZRKgrlqX4bxA62J/Epy1tN8inuDk1sE0PBApJz8pIfGgHZLy
- QkZaHtrm4huy56S7iTSOgmgmI55t1YbYgP50XgVgZTDSo+cONzUy3LvrFg9BT6JwYOZWDl+LWv+
- BOqiaZazMQy51MSfph5cB06d/vJPQSeJJRNPXrK0tk5ZHp85BOhSkYsB8cwh/xBeExoGM2pRmz0
- Gf9U=
+ bh=wWm936ZKvyq/og9Kq798OJuDOqd+y8IHOOAdSoDWJqU=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFxAzQj0j7+kp+pH5NLcmtS++ZO4IIGdkFiTR+
+ p7Pe+6wlMWJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxcQMxYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AbEwH/RsqlJobmwAEXT5Qw78E9JMSmHmaIwSyF5O+cTH
+ f493zYIyR/MiqKubMG6/Vef3ONQWLQ9YasAyVMhhyVRd1bhjmZzM65wrRfvITUtqDaW6X+HKU95
+ 5LQH2R6ikCmmJuk48mLJDFcvWsBtIK4b4RahgQ/uSgsEHOhJmo0tA0DxDoBZtJJXwHF13wGwYcW
+ JNyma5b0O6VRrb5stFHEqHA2yGYrdoWUyUTiK/YmEzZEmjDji89CbkNb1/VdXapNf8QwBSwqobj
+ 0rqWBWEdoZ5Q1NqTqxCry98Zjl6Q5mM8N0imF8GkrkdfNjhrCP7JcPgLGvNBdBO4PWn+UF9Sy9n
+ btn4=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -178,70 +178,124 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow the fastboot SPI flash backend to be built into SPL. It needs the
-full SPL SPI flash driver, since the tiny one cannot write, and SPL
-environment support, since its partitions are only described by
-environment variables.
+Add a fastboot_block_get_disk() hook that boards can implement to map a
+name from the host to a whole block device. When it does, flash, erase
+and getvar partition-size act on the whole device instead of a partition
+on the configured one.
 
-With this, fastboot running in SPL can also provision boot firmware
-kept in SPI NOR flash, alongside a block device or MMC for the operating
-system.
+This allows flashing devices that have no partition table entry, such
+as the logical units of a UFS device, which hold the boot loader and a
+disk image of their own. The hook is checked before partition names so
+that a board can keep using names its host tools already send.
 
 Signed-off-by: David Lechner <dlechner@baylibre.com>
 ---
- doc/android/fastboot.rst |  6 ++++++
- drivers/fastboot/Kconfig | 16 +++++++++++++++-
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ doc/android/fastboot.rst    |  7 +++++++
+ drivers/fastboot/fb_block.c | 20 ++++++++++++++++++++
+ include/fb_block.h          | 20 +++++++++++++++++---
+ 3 files changed, 44 insertions(+), 3 deletions(-)
 
 diff --git a/doc/android/fastboot.rst b/doc/android/fastboot.rst
-index 22a32b0439c..73df1c27429 100644
+index 73df1c27429..c3fc14aa434 100644
 --- a/doc/android/fastboot.rst
 +++ b/doc/android/fastboot.rst
-@@ -114,6 +114,12 @@ Block device flash and erase support is enabled with
- and allocator requirements as the MMC backend. The board must make the device
- available before it starts the session, for example by scanning its SCSI bus.
+@@ -328,6 +328,13 @@ than one backend accepts, such as device specs and the partition table names,
+ go to the first of them. With the block backend enabled, ``gpt`` and ``mbr``
+ write the block device's table.
  
-+Flash and erase support for SPI flash is enabled with
-+``CONFIG_SPL_FASTBOOT_FLASH_SPI``. It needs the full SPL SPI flash driver,
-+not ``CONFIG_SPL_SPI_FLASH_TINY``, which cannot write. Its partitions are only
-+described by ``fastboot_raw_partition_<name>`` variables, so it also needs
-+``CONFIG_SPL_ENV_SUPPORT``.
++The block backend can also give whole block devices a name, for example the
++logical units of a UFS device, which do not have a partition table entry
++describing them. The board does this by implementing
++``fastboot_block_get_disk()``. These names are checked before partition names,
++and ``flash``, ``erase`` and ``getvar partition-size`` then act on the whole
++device.
 +
- SPL reports ``raw`` for ``partition-type`` because it does not add filesystem
- probing for this getvar. The special ``flash:zimage`` path is not available
- because Android boot-image support is not enabled for SPL.
-diff --git a/drivers/fastboot/Kconfig b/drivers/fastboot/Kconfig
-index f310c6c10ca..fcc060e2965 100644
---- a/drivers/fastboot/Kconfig
-+++ b/drivers/fastboot/Kconfig
-@@ -371,7 +371,8 @@ endif # FASTBOOT
+ Writing Partition Table
+ -----------------------
  
- config SPL_FASTBOOT_FLASH
- 	bool
--	default y if SPL_FASTBOOT_FLASH_MMC || SPL_FASTBOOT_FLASH_BLOCK
-+	default y if SPL_FASTBOOT_FLASH_MMC || SPL_FASTBOOT_FLASH_BLOCK || \
-+		     SPL_FASTBOOT_FLASH_SPI
- 	select SPL_IMAGE_SPARSE
+diff --git a/drivers/fastboot/fb_block.c b/drivers/fastboot/fb_block.c
+index 8c8697fa8e4..3555fef9ac4 100644
+--- a/drivers/fastboot/fb_block.c
++++ b/drivers/fastboot/fb_block.c
+@@ -12,6 +12,7 @@
+ #include <malloc.h>
+ #include <part.h>
+ #include <linux/errno.h>
++#include <linux/string.h>
  
- config SPL_FASTBOOT_FLASH_MMC
-@@ -457,4 +458,17 @@ config SPL_FASTBOOT_FLASH_BLOCK_DEVICE_ID
- 	help
- 	  The block device number that the SPL fastboot flash backend uses.
+ /**
+  * FASTBOOT_MAX_BLOCKS_ERASE - maximum blocks to erase per derase call
+@@ -41,6 +42,11 @@ __weak lbaint_t fb_mmc_get_boot_offset(void)
+ 	return 0;
+ }
  
-+config SPL_FASTBOOT_FLASH_SPI
-+	bool "Enable fastboot SPI flash flashing in SPL"
-+	depends on SPL_FASTBOOT && SPL_DM_SPI_FLASH && SPL_SPI_FLASH_SUPPORT
-+	depends on DM_SPI_FLASH
-+	depends on !SPL_SPI_FLASH_TINY
-+	depends on SPL_ENV_SUPPORT
-+	help
-+	  Build the fastboot SPI flash flashing backend into SPL. This allows
-+	  the fastboot flash and erase commands to operate on regions of the
-+	  SPI flash at CONFIG_SF_DEFAULT_BUS and CONFIG_SF_DEFAULT_CS. Each
-+	  region is described by a fastboot_raw_partition_<name> environment
-+	  variable, so SPL environment support is required.
++__weak int fastboot_block_get_disk(const char *name, struct blk_desc **dev_desc)
++{
++	return -ENOENT;
++}
 +
- endmenu
+ struct fb_block_sparse {
+ 	struct blk_desc	*dev_desc;
+ };
+@@ -145,6 +151,20 @@ int fastboot_block_get_part_info(const char *part_name,
+ 		fastboot_fail("partition not given", response);
+ 		return -ENOENT;
+ 	}
++
++	ret = fastboot_block_get_disk(part_name, dev_desc);
++	if (!ret) {
++		memset(part_info, 0, sizeof(*part_info));
++		part_info->size = (*dev_desc)->lba;
++		part_info->blksz = (*dev_desc)->blksz;
++		strlcpy((char *)part_info->name, part_name, sizeof(part_info->name));
++		return 0;
++	}
++	if (ret != -ENOENT) {
++		fastboot_fail("no such device", response);
++		return ret;
++	}
++
+ 	if (!interface || !strcmp(interface, "")) {
+ 		fastboot_fail("block interface isn't provided", response);
+ 		return -EINVAL;
+diff --git a/include/fb_block.h b/include/fb_block.h
+index f519906ec69..5c9aedc6a02 100644
+--- a/include/fb_block.h
++++ b/include/fb_block.h
+@@ -9,6 +9,20 @@
+ struct blk_desc;
+ struct disk_partition;
+ 
++/**
++ * fastboot_block_get_disk() - Look up a whole block device by name
++ *
++ * Boards can implement this to let fastboot flash and erase whole block
++ * devices, for example the logical units of a UFS device, under names of
++ * their choice. These names take precedence over partition names.
++ *
++ * @name: Name given by the host
++ * @dev_desc: Pointer to returned blk_desc pointer
++ * Return: 0 if @name names a block device, -ENOENT if it does not, other
++ * -ve on error looking it up
++ */
++int fastboot_block_get_disk(const char *name, struct blk_desc **dev_desc);
++
+ /**
+  * fastboot_block_get_part_info() - Lookup block partition by name
+  *
+@@ -76,9 +90,9 @@ void fastboot_block_raw_erase_disk(struct blk_desc *dev_desc, const char *disk_n
+  *
+  * @part_name: Named partition to erase
+  * @response: Pointer to fastboot response buffer
+- * Return: -ENOENT if this backend has no partition named @part_name, in
+- * which case nothing is done. Otherwise 0, and @response holds the result
+- * (OKAY or FAIL).
++ * Return: -ENOENT if @part_name is neither a partition of this backend nor
++ * a whole device named by the board, in which case nothing is done.
++ * Otherwise 0, and @response holds the result (OKAY or FAIL).
+  */
+ int fastboot_block_erase(const char *part_name, char *response);
+ 
 
 -- 
 2.53.0
