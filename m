@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C15EA606A689
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37FF1606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xlj9Ygb5;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=LlrLe4NK
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KuV609Vn;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=fdpflW6/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 982D940766;
-	Mon,  7 Dec 2026 18:09:49 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 13B8B407D0;
+	Mon,  7 Dec 2026 18:10:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3vvjPIF8fIRe; Mon,  7 Dec 2026 18:09:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 24EE3406AB
+ id 6c0t3hDFvjuQ; Mon,  7 Dec 2026 18:10:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AA9D8407C8
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796666979;
-	b=lv82uG4B7jLfS5P+jlaDKusjDkQMqvkQVa6naUOEPPKbRc0U+NEI2Ouzu6a2AUTODXfL
-	 oEoBkaYf8UTmaRws3nfZbiUA5qKBcYilG/Ukw2O5vuzWe8PcBpHYr/MPeyP999sHSlgwY
-	 k6i3yt4ofhmNFpDHMqRdmDmKa9kHjFH3hJZaaBapK2KZB/kS0K5OEK+5Xci0i0RHMEp14
-	 bf/ysxTfhvkhXuGn1Q0UdJMNKYjr6MUwTq2/rNk9Lwn09AUVl9cfsSSb2MnxVyN5Tjoz4
-	 EAm9ZE+THQ/96aAYZM3B1BVIcplgEq7vKRqqcTrbKl1rm71uOcru7+hunnTB3k9fC2Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796667013;
+	b=afxvcVjXEl+dxpPGeO/ZSTwPz113n8zpy9DNToQRhGZ2M1C1E4Kg3tXJ6I/jXrI0kelv
+	 qTS8c4sWyvjzLPt9uxxZJeNptJyAJ7/hiy0QdEJWUpEhaLCYXyETP0MBjPG1Z80rybeM3
+	 6Ts05teeCSRzcEfJupsgRHxG5JHZChzE9ffGFgeRuvVeQpMpgzhvSyuo+nnJCRTPKOZTK
+	 1ZZiegDCdkuvi2IR1iVLIHVeyfUIAREamusxf6wxezs7MuF2bsIBM6IzcRc+VrD2KvCpd
+	 KsBJER22bJmst0GyLJA2VBA3qiUHi5THt7qjtuAqPSXMU3nKhU85D8PdTijsUPi11ZQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796666979;
+	c=relaxed/relaxed; t=1796667013;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,71 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=rHa8GduMY5dNJxsTjGp0yH0lrEuxD2DvSKcVeaxJf+A=;
-	b=dUsgCnj8JViAgTPhvQ48cjtcfExS0OnxZpnvWiTqWn/cSh4YqYRXwNgn+Tg6lcNHkEKo
-	 mamaPGHpGF+zJ3pokSFSwTiurzPr0kb51UKYV9oLNvWsDLmg46NeqzOyyZ2vZq3WiNN6R
-	 fT8hDKmmxiYsV5/lQ/M0MSdKK0YC1I0mYPaGeTo8J5EdFC/oaSD0LQfZ7EYmYq8hSnrl0
-	 6J7ONuGgV/VIgwGUffIXg7Ol8khUXNkD6JRsBOEJNQjBg12WX3Ja+BlFS9ZTBJcD0vFMM
-	 Q7sJ2TPx4iiaq1VaUkKtc66mPiXz2wK3uE01ZH+ySlbSsg7+PUh2S+qrtC1nEo31BOQ==
+	bh=MD2YFblfr9AsxZYWfdWycl9jcgWdK8wJdyunsLpcwbQ=;
+	b=NIv/ZNLFLwD6MxdePebHzLdrEh1LQlkcQEkqsmw0VLq9DZnR9ddLuo9yemmjBPbcegcE
+	 h3fvfiBpkFbjsO0zecF+3zvdUITQEBHl/m5N9MpHdaxUeOnr+W6G0qOm/Ft7K3nbikF3v
+	 0sgz5cw04/FA2D/j26wXoijFiXQWXDdemnG/7xrHXyBio+CCCy7C7VQXQi0+X980ZbMZ2
+	 GWQMzcxIweCMGAsSAA5kFYDM4nhFcU8Xl8Lh1H6u75fA+pANHTwMou7BcJx0ZU0SYfBWE
+	 bZrqqRAKBUZsD6roabzbEbw22J5W10G6936Ckjcn3cPoKkm5OEDuk5SfiivRhsON+xA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796666979;
-	bh=rHa8GduMY5dNJxsTjGp0yH0lrEuxD2DvSKcVeaxJf+A=;
+	d=lists.u-boot-project.org; s=default; t=1796667013;
+	bh=MD2YFblfr9AsxZYWfdWycl9jcgWdK8wJdyunsLpcwbQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xlj9Ygb5K6CFUbzFjraB0BJhU9KpFNJLQYCw/15w8lt1UT11GUrOX1zzG0i6K7Sgj
-	 anuI6MTj3hj6FhV6ufRWQoAVpYj706gbKCKX1dueyrkcYFo2o3HotzrI6Xqon1GaSV
-	 YPvpClXtb2ymAOBIsHcNZmz+02MRk33IerhAs0WO0rtNLItpyNdwdcASS7P0CFTBfB
-	 iwr99iYE7qSVyjq/sLLUaD8kMqJiQ4PxStaYTD75NZrAwDhbbacXWin7f3z4lnuEty
-	 BQpFe5WrcnYOXlp8k/nqE1o/1C5eoDSNg4Cmf5Vr8zQHU6LSJAGDkXjt+9vDiooecz
-	 KV1s3yFYO1f7w==
+	b=KuV609VnPbeV2/59T8H28Yltcn4y1HL45UMsI11NK6dddL8WkqO8lYVZ/TVNXnOsl
+	 Ylq738QEIU3r+mA/z/MfzdhexxmlloVw/GMWfumGWCpBSzr16iLv2fhV7zo1WJwTmb
+	 1gX708L+/0x3c0zTdQGA5EA/+qv5DJaThJTx7He7Tc97PMajOGBu9f39UPGh72zd4q
+	 ZgDtc0IM4TZwt6HG/MJhBxN+r+fZWbXDvRORjQVmEYwAKh+2dbEQEiJAtM9iMj3qyW
+	 I4K80NcoxzfTNdHtmq5f4PgFFeXE/WJN/FVk8nBg51/kpQWd+9w4Tu2Se3Wlq2Jot7
+	 0lORWoWhrDaYQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 24EE3406AB;
-	Mon,  7 Dec 2026 18:09:39 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 21280E0
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:09:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AA9D8407C8;
+	Mon,  7 Dec 2026 18:10:13 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D12AF158
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 1388940085
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:09:37 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C2E388101A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1B7cusKGpsN8 for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 18:09:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F047540012
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.182.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
- helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dA1jNThD1dVJ for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 18:10:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B853980F5F
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=165.173.180.15
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
+ helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ziyao.cc
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=LlrLe4NK
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
- [165.173.182.15])
- by smtp2.osuosl.org (Postfix) with ESMTPS id F047540012
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:09:35 +0000 (UTC)
+ header.a=rsa-sha256 header.s=zmail header.b=fdpflW6/
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
+ [165.173.180.15])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id B853980F5F
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:11 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=LlrLe4NKkkk75Z6HSqkfkAUeeEX2dL0K2N3z4m3QsbeeQCdCWI8qCvncKq3npINqAp01xZo0iatH/oirVVNWHK0sk8X+SBWtrZS4B1uJEsRih5dPH/oFM8QuzVK7ZKAk2fUup0SexEMEsrtfob5VJ2uPBovEJEh+9HnWHsulyaM=;
+ b=fdpflW6/6qurwIpgC4610YdWVg2jarSatjDt6mp+R6n6+fv2PAzRpIdY6ATmPhFfObpc+X781LDnpsWZfe2i4jMKB/oUCGdnn2D+IpGZ+8Czn6GU0xHMfD6RanJcM+4V6l5VY3EL6yhg4zhdrg89n+dCEphSHALvV1BfLkgdsOg=;
  c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=rHa8GduMY5dNJxsTjGp0yH0lrEuxD2DvSKcVeaxJf+A=;
+ bh=MD2YFblfr9AsxZYWfdWycl9jcgWdK8wJdyunsLpcwbQ=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796666966722518.9387566897095;
- Mon, 7 Dec 2026 10:09:26 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 179666700249777.48758145789088;
+ Mon, 7 Dec 2026 10:10:02 -0800 (PST)
 From: Yao Zi <me@ziyao.cc>
 To: Tom Rini <trini@konsulko.com>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
  Simon Glass <sjg@chromium.org>
-Subject: [PATCH v8 09/20] LoongArch: Exception handling
-Date: Mon,  7 Dec 2026 18:07:49 +0000
-Message-ID: <20261207180800.860744-10-me@ziyao.cc>
+Subject: [PATCH v8 10/20] LoongArch: Boot Image bits
+Date: Mon,  7 Dec 2026 18:07:50 +0000
+Message-ID: <20261207180800.860744-11-me@ziyao.cc>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207180800.860744-1-me@ziyao.cc>
 References: <20261207180800.860744-1-me@ziyao.cc>
@@ -122,480 +122,323 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
-Add exception entry assembly code, import stackframe.h
-from Linux, provide debug prints when exception happens.
+Implement loading and booting functions for LoongArch
+standard kernel image as per spec.
 
+LoongArch kernel do expect us to fake a efi systemtable
+for passing fdt to kernel, we don't need to implement any
+EFI functions for kernel because it won't look into anything
+beside devicetree from that table if we tell kernel we are
+not efi compatible by setting a0 boot argument to zero.
+
+Link: https://docs.kernel.org/arch/loongarch/booting.html
 Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Yao Zi <me@ziyao.cc>
 Reviewed-by: Simon Glass <sjg@chromium.org>
 ---
 
-Changed from v7
-- Correctly save sp onto stack in SAVE_SOME
-- Move invocation of RELOAD_T0T1 out of SAVE_TEMP, so future exception
-  handlers could use other scratch registers like TLBRSAVE while still
-  reusing stackframe.h
-- Remove meaningless check against PT_PRMD in RESTORE_SOME
-
-Changed from v6
-- Guard call to show_regs() with a plain branch instead of #if
+Changes since v6
+- Replace uint32_t/uint64_t with u32/u64 in definition of linux_image_h
 
 No changes since v4
 
 Changed from v3
-- Drop unused and unimplemented set_resume()
+- Do not include bootm.o twice for compilation in
+  arch/loongarch/lib/Makefile
+- Declare LoongArch-specific, LIB_BOOTM's dependency on CRC32 in
+  boot/Kconfig instead of arch/loongarch/Kconfig
+- Store the fake EFI system table in gd->bd->bi_boot_params instead of
+  images->kbd->bi_boot_params, since the latter isn't automatically
+  initialized
 
 Changed from v2
-- Guard show_regs at the callsite
-- Provide a macro for $fp offset in pt_regs.regs
-- Add help text for SHOW_REGS, make it enabled by default
+- Use LIB_BOOT[MI] instead of CMD_BOOT[MI] in
+  arch/loongarch/lib/Makefile
+- Drop now redundant definition of board_quiesce_devices() stub
+- Replace announce_and_cleanup() with generic bootm_final() in bootm.c
+- Remove usage of USB_DEVICE
+- Clean up header includes in lib/bootm.c
+- Use u-boot/crc.h for CRC32 in lib/bootm.c, select CRC32 for LIB_BOOTM
+  on LoongArch
+- Don't align the generated systab to 64K
+- Correctly pass cmdline_start to Linux kernel
+- Hang if either OF_LIBFDT is disabled or images->ft_len is zero in
+  boot_jump_linux()
+- Tidy up comments for linux_image_h
+- Explain the kernel bug fixed by clearing the highest 4bits of kernel
+  entry address.
+- Clear only the highest 4bits of kernel entry address, instead of
+  the highest 16bits with TO_PHYS(), to ensure compatibility with
+  future kernels supporting wider address ranges.
 
-No functional changes since v1
+Changed from v1
+- Remove now unused arch_lmb_reserve()
 ---
- arch/loongarch/Kconfig                  |  19 +++
- arch/loongarch/cpu/Makefile             |   2 +-
- arch/loongarch/cpu/genex.S              |  21 +++
- arch/loongarch/include/asm/stackframe.h | 171 ++++++++++++++++++++++
- arch/loongarch/lib/interrupts.c         | 184 ++++++++++++++++++++++++
- 5 files changed, 396 insertions(+), 1 deletion(-)
- create mode 100644 arch/loongarch/cpu/genex.S
- create mode 100644 arch/loongarch/include/asm/stackframe.h
- create mode 100644 arch/loongarch/lib/interrupts.c
+ arch/loongarch/lib/Makefile |   2 +
+ arch/loongarch/lib/bootm.c  | 129 ++++++++++++++++++++++++++++++++++++
+ arch/loongarch/lib/image.c  |  77 +++++++++++++++++++++
+ boot/Kconfig                |   1 +
+ cmd/Kconfig                 |   2 +-
+ 5 files changed, 210 insertions(+), 1 deletion(-)
+ create mode 100644 arch/loongarch/lib/bootm.c
+ create mode 100644 arch/loongarch/lib/image.c
 
-diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-index 4e8e9d4ee88b..ac4be2c837c0 100644
---- a/arch/loongarch/Kconfig
-+++ b/arch/loongarch/Kconfig
-@@ -30,6 +30,25 @@ config DMA_ADDR_T_64BIT
- 	bool
- 	default y if 64BIT
+diff --git a/arch/loongarch/lib/Makefile b/arch/loongarch/lib/Makefile
+index 3c17b9cd85af..9eb9662066a5 100644
+--- a/arch/loongarch/lib/Makefile
++++ b/arch/loongarch/lib/Makefile
+@@ -3,6 +3,8 @@
+ # Copyright (C) 2024 Jiaxun yang <jiaxun.yang@flygoat.com>
+ #
  
-+config SHOW_REGS
-+	bool "Show registers on unhandled exception"
-+	default y
-+	help
-+	  By default only the program counter and the return address register
-+	  are shown in crash dumps. Enable this symbol to show all registers
-+	  in main U-Boot.
-+
-+config FRAMEPOINTER
-+	bool "Build with frame pointer for stack unwinding"
-+	default y
-+	help
-+	  Choose this option to use the framepointer so the stack can be
-+	  unwound if needed. This is useful for tracing where faults came
-+	  from as the source may be several functions back.
-+
-+	  If you say Y here, the code size will increase due to having to
-+	  store the fp.
-+
- config STACK_SIZE_SHIFT
- 	int
- 	default 14
-diff --git a/arch/loongarch/cpu/Makefile b/arch/loongarch/cpu/Makefile
-index d3c38a16d057..6b3dd7ad7d69 100644
---- a/arch/loongarch/cpu/Makefile
-+++ b/arch/loongarch/cpu/Makefile
-@@ -6,4 +6,4 @@
- extra-y = start.o
- 
- obj-y += cpu.o
--obj-y += smp_secondary.o
-+obj-y += smp_secondary.o genex.o
-diff --git a/arch/loongarch/cpu/genex.S b/arch/loongarch/cpu/genex.S
++obj-$(CONFIG_$(PHASE_)LIB_BOOTM) += bootm.o
++obj-$(CONFIG_$(PHASE_)LIB_BOOTI) += image.o
+ obj-$(CONFIG_CMD_GO) += boot.o
+ obj-y	+= cache.o
+ obj-y	+= interrupts.o
+diff --git a/arch/loongarch/lib/bootm.c b/arch/loongarch/lib/bootm.c
 new file mode 100644
-index 000000000000..18d183a352b9
+index 000000000000..1d58556cd78b
 --- /dev/null
-+++ b/arch/loongarch/cpu/genex.S
-@@ -0,0 +1,21 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Exception entry for LoongArch CPU
-+ *
-+ * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
-+ */
-+
-+#include <linux/linkage.h>
-+#include <asm/asm.h>
-+#include <asm/loongarch.h>
-+#include <asm/stackframe.h>
-+
-+.align 12
-+ENTRY(exception_entry)
-+	BACKUP_T0T1
-+	SAVE_ALL
-+	move		a0, sp
-+	la.pcrel	t0, do_exceptions
-+	jirl		ra, t0, 0
-+	RESTORE_ALL_AND_RET
-+END(exception_entry)
-diff --git a/arch/loongarch/include/asm/stackframe.h b/arch/loongarch/include/asm/stackframe.h
-new file mode 100644
-index 000000000000..3e9887176539
---- /dev/null
-+++ b/arch/loongarch/include/asm/stackframe.h
-@@ -0,0 +1,171 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2020-2022 Loongson Technology Corporation Limited
-+ * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
-+ */
-+#ifndef _ASM_STACKFRAME_H
-+#define _ASM_STACKFRAME_H
-+
-+#include <asm/addrspace.h>
-+#include <asm/asm.h>
-+#include <generated/asm-offsets.h>
-+#include <asm/loongarch.h>
-+
-+/* Make the addition of cfi info a little easier. */
-+	.macro cfi_rel_offset reg offset=0 docfi=0
-+	.if \docfi
-+	.cfi_rel_offset \reg, \offset
-+	.endif
-+	.endm
-+
-+	.macro cfi_st reg offset=0 docfi=0
-+	cfi_rel_offset \reg, \offset, \docfi
-+	LONG_S	\reg, sp, \offset
-+	.endm
-+
-+	.macro cfi_restore reg offset=0 docfi=0
-+	.if \docfi
-+	.cfi_restore \reg
-+	.endif
-+	.endm
-+
-+	.macro cfi_ld reg offset=0 docfi=0
-+	LONG_L	\reg, sp, \offset
-+	cfi_restore \reg \offset \docfi
-+	.endm
-+
-+	.macro BACKUP_T0T1
-+	csrwr	t0, EXCEPTION_KS0
-+	csrwr	t1, EXCEPTION_KS1
-+	.endm
-+
-+	.macro RELOAD_T0T1
-+	csrrd   t0, EXCEPTION_KS0
-+	csrrd   t1, EXCEPTION_KS1
-+	.endm
-+
-+	.macro	SAVE_TEMP docfi=0
-+	cfi_st	t0, PT_R12, \docfi
-+	cfi_st	t1, PT_R13, \docfi
-+	cfi_st	t2, PT_R14, \docfi
-+	cfi_st	t3, PT_R15, \docfi
-+	cfi_st	t4, PT_R16, \docfi
-+	cfi_st	t5, PT_R17, \docfi
-+	cfi_st	t6, PT_R18, \docfi
-+	cfi_st	t7, PT_R19, \docfi
-+	cfi_st	t8, PT_R20, \docfi
-+	.endm
-+
-+	.macro	SAVE_STATIC docfi=0
-+	cfi_st	s0, PT_R23, \docfi
-+	cfi_st	s1, PT_R24, \docfi
-+	cfi_st	s2, PT_R25, \docfi
-+	cfi_st	s3, PT_R26, \docfi
-+	cfi_st	s4, PT_R27, \docfi
-+	cfi_st	s5, PT_R28, \docfi
-+	cfi_st	s6, PT_R29, \docfi
-+	cfi_st	s7, PT_R30, \docfi
-+	cfi_st	s8, PT_R31, \docfi
-+	.endm
-+
-+	.macro	SAVE_SOME docfi=0
-+	move	t0, sp
-+	PTR_ADDI sp, sp, -PT_SIZE
-+	.if \docfi
-+	.cfi_def_cfa sp, 0
-+	.endif
-+	cfi_st	t0, PT_R3, \docfi
-+	cfi_rel_offset  sp, PT_R3, \docfi
-+	LONG_S	zero, sp, PT_R0
-+	csrrd	t0, LOONGARCH_CSR_PRMD
-+	LONG_S	t0, sp, PT_PRMD
-+	csrrd	t0, LOONGARCH_CSR_CRMD
-+	LONG_S	t0, sp, PT_CRMD
-+	csrrd	t0, LOONGARCH_CSR_EUEN
-+	LONG_S  t0, sp, PT_EUEN
-+	csrrd	t0, LOONGARCH_CSR_ECFG
-+	LONG_S	t0, sp, PT_ECFG
-+	csrrd	t0, LOONGARCH_CSR_ESTAT
-+	PTR_S	t0, sp, PT_ESTAT
-+	cfi_st	ra, PT_R1, \docfi
-+	cfi_st	a0, PT_R4, \docfi
-+	cfi_st	a1, PT_R5, \docfi
-+	cfi_st	a2, PT_R6, \docfi
-+	cfi_st	a3, PT_R7, \docfi
-+	cfi_st	a4, PT_R8, \docfi
-+	cfi_st	a5, PT_R9, \docfi
-+	cfi_st	a6, PT_R10, \docfi
-+	cfi_st	a7, PT_R11, \docfi
-+	csrrd	ra, LOONGARCH_CSR_ERA
-+	LONG_S	ra, sp, PT_ERA
-+	.if \docfi
-+	.cfi_rel_offset ra, PT_ERA
-+	.endif
-+	cfi_st	tp, PT_R2, \docfi
-+	cfi_st	fp, PT_R22, \docfi
-+	/* Save U0 for sanity */
-+	cfi_st  u0, PT_R21, \docfi
-+	.endm
-+
-+	.macro	SAVE_ALL docfi=0
-+	SAVE_SOME \docfi
-+	RELOAD_T0T1
-+	SAVE_TEMP \docfi
-+	SAVE_STATIC \docfi
-+	.endm
-+
-+	.macro	RESTORE_TEMP docfi=0
-+	cfi_ld	t0, PT_R12, \docfi
-+	cfi_ld	t1, PT_R13, \docfi
-+	cfi_ld	t2, PT_R14, \docfi
-+	cfi_ld	t3, PT_R15, \docfi
-+	cfi_ld	t4, PT_R16, \docfi
-+	cfi_ld	t5, PT_R17, \docfi
-+	cfi_ld	t6, PT_R18, \docfi
-+	cfi_ld	t7, PT_R19, \docfi
-+	cfi_ld	t8, PT_R20, \docfi
-+	.endm
-+
-+	.macro	RESTORE_STATIC docfi=0
-+	cfi_ld	s0, PT_R23, \docfi
-+	cfi_ld	s1, PT_R24, \docfi
-+	cfi_ld	s2, PT_R25, \docfi
-+	cfi_ld	s3, PT_R26, \docfi
-+	cfi_ld	s4, PT_R27, \docfi
-+	cfi_ld	s5, PT_R28, \docfi
-+	cfi_ld	s6, PT_R29, \docfi
-+	cfi_ld	s7, PT_R30, \docfi
-+	cfi_ld	s8, PT_R31, \docfi
-+	.endm
-+
-+	.macro	RESTORE_SOME docfi=0
-+	LONG_L	a0, sp, PT_ERA
-+	csrwr	a0, LOONGARCH_CSR_ERA
-+	LONG_L	a0, sp, PT_PRMD
-+	csrwr	a0, LOONGARCH_CSR_PRMD
-+	cfi_ld	ra, PT_R1, \docfi
-+	cfi_ld	a0, PT_R4, \docfi
-+	cfi_ld	a1, PT_R5, \docfi
-+	cfi_ld	a2, PT_R6, \docfi
-+	cfi_ld	a3, PT_R7, \docfi
-+	cfi_ld	a4, PT_R8, \docfi
-+	cfi_ld	a5, PT_R9, \docfi
-+	cfi_ld	a6, PT_R10, \docfi
-+	cfi_ld	a7, PT_R11, \docfi
-+	cfi_ld	tp, PT_R2, \docfi
-+	cfi_ld	fp, PT_R22, \docfi
-+	.endm
-+
-+	.macro	RESTORE_SP_AND_RET docfi=0
-+	cfi_ld	sp, PT_R3, \docfi
-+	ertn
-+	.endm
-+
-+	.macro	RESTORE_ALL_AND_RET docfi=0
-+	RESTORE_STATIC \docfi
-+	RESTORE_TEMP \docfi
-+	RESTORE_SOME \docfi
-+	RESTORE_SP_AND_RET \docfi
-+	.endm
-+
-+#endif /* _ASM_STACKFRAME_H */
-diff --git a/arch/loongarch/lib/interrupts.c b/arch/loongarch/lib/interrupts.c
-new file mode 100644
-index 000000000000..c49da172d247
---- /dev/null
-+++ b/arch/loongarch/lib/interrupts.c
-@@ -0,0 +1,184 @@
++++ b/arch/loongarch/lib/bootm.c
+@@ -0,0 +1,129 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
 + */
 +
-+#include <linux/compat.h>
-+#include <linux/bitfield.h>
-+#include <linux/linkage.h>
-+#include <hang.h>
-+#include <interrupt.h>
-+#include <irq_func.h>
 +#include <asm/global_data.h>
-+#include <asm/ptrace.h>
-+#include <asm/system.h>
-+#include <asm/regdef.h>
-+#include <asm/loongarch.h>
++#include <bootstage.h>
++#include <bootm.h>
++#include <command.h>
++#include <dm.h>
++#include <dm/device.h>
++#include <dm/root.h>
++#include <efi.h>
++#include <efi_api.h>
++#include <fdt_support.h>
++#include <hang.h>
++#include <image.h>
++#include <linux/sizes.h>
++#include <log.h>
++#include <memalign.h>
++#include <u-boot/crc.h>
 +
 +DECLARE_GLOBAL_DATA_PTR;
 +
-+#define REG_FP 22
++static const efi_guid_t efi_guid_fdt = EFI_FDT_GUID;
 +
-+static void __maybe_unused show_regs(struct pt_regs *regs)
++/* LoongArch do expect a EFI style systab */
++static int generate_systab(struct bootm_headers *images)
 +{
-+	const int field = 2 * sizeof(unsigned long);
++	const int nr_cfgtab = 1;
++	struct efi_system_table *systab;
++	struct efi_configuration_table *cfgtab;
++	size_t table_size = sizeof(struct efi_system_table) +
++			    nr_cfgtab * sizeof(struct efi_configuration_table);
 +
-+#define GPR_FIELD(x) field, regs->regs[x]
-+	printf("pc %0*lx ra %0*lx tp %0*lx sp %0*lx\n",
-+	       field, regs->csr_era, GPR_FIELD(1), GPR_FIELD(2), GPR_FIELD(3));
-+	printf("a0 %0*lx a1 %0*lx a2 %0*lx a3 %0*lx\n",
-+	       GPR_FIELD(4), GPR_FIELD(5), GPR_FIELD(6), GPR_FIELD(7));
-+	printf("a4 %0*lx a5 %0*lx a6 %0*lx a7 %0*lx\n",
-+	       GPR_FIELD(8), GPR_FIELD(9), GPR_FIELD(10), GPR_FIELD(11));
-+	printf("t0 %0*lx t1 %0*lx t2 %0*lx t3 %0*lx\n",
-+	       GPR_FIELD(12), GPR_FIELD(13), GPR_FIELD(14), GPR_FIELD(15));
-+	printf("t4 %0*lx t5 %0*lx t6 %0*lx t7 %0*lx\n",
-+	       GPR_FIELD(16), GPR_FIELD(17), GPR_FIELD(18), GPR_FIELD(19));
-+	printf("t8 %0*lx u0 %0*lx s9 %0*lx s0 %0*lx\n",
-+	       GPR_FIELD(20), GPR_FIELD(21), GPR_FIELD(22), GPR_FIELD(23));
-+	printf("s1 %0*lx s2 %0*lx s3 %0*lx s4 %0*lx\n",
-+	       GPR_FIELD(24), GPR_FIELD(25), GPR_FIELD(26), GPR_FIELD(27));
-+	printf("s5 %0*lx s6 %0*lx s7 %0*lx s8 %0*lx\n",
-+	       GPR_FIELD(28), GPR_FIELD(29), GPR_FIELD(30), GPR_FIELD(31));
-+}
-+
-+static void __maybe_unused show_backtrace(struct pt_regs *regs)
-+{
-+	uintptr_t *fp = (uintptr_t *)regs->regs[REG_FP];
-+	unsigned int count = 0;
-+	ulong ra;
-+
-+	printf("\nbacktrace:\n");
-+
-+	/*
-+	 * there are a few entry points where the s0 register is
-+	 * set to gd, so to avoid changing those, just abort if
-+	 * the value is the same.
-+	 */
-+	while (fp && fp != (uintptr_t *)gd) {
-+		ra = fp[-1];
-+		printf("%3d: fp: " REG_FMT " ra: " REG_FMT,
-+		       count, (ulong)fp, ra);
-+
-+		if (gd && gd->flags & GD_FLG_RELOC)
-+			printf(" - ra: " REG_FMT " reloc adjusted\n",
-+			       ra - gd->reloc_off);
-+		else
-+			printf("\n");
-+
-+		fp = (uintptr_t *)fp[-2];
-+		count++;
++	systab = malloc(table_size);
++	if (!systab) {
++		log_warning("Failed to allocate memory for systab\n");
++		return -ENOMEM;
 +	}
-+}
++	memset(systab, 0, table_size);
 +
-+static const char *humanize_exc_name(unsigned int ecode, unsigned int esubcode)
-+{
-+	/*
-+	 * LoongArch users and developers are probably more familiar with
-+	 * those names found in the ISA manual, so we are going to print out
-+	 * the latter. This will require some mapping.
-+	 */
-+	switch (ecode) {
-+	case EXCCODE_RSV: return "INT";
-+	case EXCCODE_TLBL: return "PIL";
-+	case EXCCODE_TLBS: return "PIS";
-+	case EXCCODE_TLBI: return "PIF";
-+	case EXCCODE_TLBM: return "PME";
-+	case EXCCODE_TLBNR: return "PNR";
-+	case EXCCODE_TLBNX: return "PNX";
-+	case EXCCODE_TLBPE: return "PPI";
-+	case EXCCODE_ADE:
-+		switch (esubcode) {
-+		case EXSUBCODE_ADEF: return "ADEF";
-+		case EXSUBCODE_ADEM: return "ADEM";
-+		}
-+		break;
-+	case EXCCODE_ALE: return "ALE";
-+	case EXCCODE_BCE: return "BCE";
-+	case EXCCODE_SYS: return "SYS";
-+	case EXCCODE_BP: return "BRK";
-+	case EXCCODE_INE: return "INE";
-+	case EXCCODE_IPE: return "IPE";
-+	case EXCCODE_FPDIS: return "FPD";
-+	case EXCCODE_LSXDIS: return "SXD";
-+	case EXCCODE_LASXDIS: return "ASXD";
-+	case EXCCODE_FPE:
-+		switch (esubcode) {
-+		case EXCSUBCODE_FPE: return "FPE";
-+		case EXCSUBCODE_VFPE: return "VFPE";
-+		}
-+		break;
-+	case EXCCODE_WATCH:
-+		switch (esubcode) {
-+		case EXCSUBCODE_WPEF: return "WPEF";
-+		case EXCSUBCODE_WPEM: return "WPEM";
-+		}
-+		break;
-+	case EXCCODE_BTDIS: return "BTD";
-+	case EXCCODE_BTE: return "BTE";
-+	case EXCCODE_GSPR: return "GSPR";
-+	case EXCCODE_HVC: return "HVC";
-+	case EXCCODE_GCM:
-+		switch (esubcode) {
-+		case EXCSUBCODE_GCSC: return "GCSC";
-+		case EXCSUBCODE_GCHC: return "GCHC";
-+		}
-+		break;
-+	/*
-+	 * The manual did not mention the EXCCODE_SE case, but print out it
-+	 * nevertheless.
-+	 */
-+	case EXCCODE_SE: return "SE";
-+	}
++	cfgtab = (void *)systab + sizeof(struct efi_system_table);
 +
-+	return "???";
-+}
++	systab->hdr.signature = EFI_SYSTEM_TABLE_SIGNATURE;
++	systab->hdr.headersize = sizeof(struct efi_system_table);
++	systab->nr_tables = nr_cfgtab;
++	systab->tables = cfgtab;
++	systab->hdr.crc32 = crc32(0, (const unsigned char *)systab,
++				  systab->hdr.headersize);
 +
-+asmlinkage void do_exceptions(struct pt_regs *regs)
-+{
-+	unsigned int ecode = FIELD_GET(CSR_ESTAT_EXC, regs->csr_estat);
-+	unsigned int esubcode = FIELD_GET(CSR_ESTAT_ESUBCODE, regs->csr_estat);
++	cfgtab[0].guid = efi_guid_fdt;
++	cfgtab[0].table = images->ft_addr;
 +
-+	printf("Unhandled exception: %s\n", humanize_exc_name(ecode, esubcode));
++	gd->bd->bi_boot_params = (ulong)systab;
 +
-+	printf("ERA: " REG_FMT " ra: " REG_FMT "\n",
-+	       regs->csr_era, regs->regs[1]);
-+	/* Print relocation adjustments, but only if gd is initialized */
-+	if (gd && gd->flags & GD_FLG_RELOC)
-+		printf("ERA: " REG_FMT " ra: " REG_FMT " reloc adjusted\n",
-+		       regs->csr_era - gd->reloc_off, regs->regs[1] - gd->reloc_off);
-+
-+	printf("CRMD: " REG_FMT "\n", regs->csr_crmd);
-+	if (ecode >= EXCCODE_TLBL && ecode <= EXCCODE_ALE)
-+		printf("BADV: " REG_FMT "\n", regs->csr_badvaddr);
-+
-+	printf("\n");
-+
-+	if (CONFIG_IS_ENABLED(SHOW_REGS))
-+		show_regs(regs);
-+
-+	if (CONFIG_IS_ENABLED(FRAMEPOINTER))
-+		show_backtrace(regs);
-+
-+	panic("\n");
-+}
-+
-+int interrupt_init(void)
-+{
 +	return 0;
 +}
 +
-+/*
-+ * enable interrupts
-+ */
-+void enable_interrupts(void)
++static void boot_prep_linux(struct bootm_headers *images)
 +{
++	if (CONFIG_IS_ENABLED(OF_LIBFDT) && IS_ENABLED(CONFIG_LMB) && images->ft_len) {
++		debug("using: FDT\n");
++		if (image_setup_linux(images)) {
++			printf("FDT creation failed! hanging...");
++			hang();
++		}
++		if (generate_systab(images)) {
++			printf("Failed to generate EFI systab\n");
++			hang();
++		}
++	} else {
++		printf("Device tree not found or missing FDT support\n");
++		hang();
++	}
 +}
 +
-+/*
-+ * disable interrupts
-+ */
-+int disable_interrupts(void)
++static void boot_jump_linux(struct bootm_headers *images, int flag)
 +{
++	void (*kernel)(ulong efi_boot, char *cmdline, void *systab);
++	int fake = (flag & BOOTM_STATE_OS_FAKE_GO);
++
++	kernel = (void (*)(ulong efi_boot, char *cmdline, void *systab))images->ep;
++
++	bootstage_mark(BOOTSTAGE_ID_RUN_OS);
++
++	debug("## Transferring control to kernel (at address %08lx) ...\n",
++	      (ulong)kernel);
++
++	bootm_final(fake);
++	cleanup_before_linux();
++
++	if (!fake) {
++		if (CONFIG_IS_ENABLED(OF_LIBFDT) && images->ft_len) {
++			kernel(0, (char *)images->cmdline_start,
++			       (void *)gd->bd->bi_boot_params);
++		} else {
++			printf("Device tree not found or missing FDT support\n");
++			hang();
++		}
++	}
++}
++
++int do_bootm_linux(int flag, struct bootm_info *bmi)
++{
++	struct bootm_headers *images = bmi->images;
++
++	if (flag & BOOTM_STATE_OS_BD_T || flag & BOOTM_STATE_OS_CMDLINE)
++		return -1;
++
++	if (flag & BOOTM_STATE_OS_PREP) {
++		boot_prep_linux(images);
++		return 0;
++	}
++
++	if (flag & (BOOTM_STATE_OS_GO | BOOTM_STATE_OS_FAKE_GO)) {
++		boot_jump_linux(images, flag);
++		return 0;
++	}
++
++	boot_prep_linux(images);
++	boot_jump_linux(images, flag);
 +	return 0;
 +}
++
++int do_bootm_vxworks(int flag, struct bootm_info *bmi)
++{
++	return do_bootm_linux(flag, bmi);
++}
+diff --git a/arch/loongarch/lib/image.c b/arch/loongarch/lib/image.c
+new file mode 100644
+index 000000000000..1ef8089330a6
+--- /dev/null
++++ b/arch/loongarch/lib/image.c
+@@ -0,0 +1,77 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
++ *
++ * Based on riscv/lib/image.c
++ */
++
++#include <asm/global_data.h>
++#include <errno.h>
++#include <image.h>
++#include <linux/bitfield.h>
++#include <linux/sizes.h>
++#include <linux/stddef.h>
++#include <mapmem.h>
++
++DECLARE_GLOBAL_DATA_PTR;
++
++#define LINUX_LOONGARCH_IMAGE_MAGIC	0x818223cd
++
++struct linux_image_h {
++	u32	code0;			/* Executable code */
++	u32	code1;			/* Executable code */
++	u64	kernel_entry;		/* Kernel entry point */
++	u64	image_size;		/* Effective Image size */
++	u64	load_offset;		/* load offset */
++	u64	res1;			/* reserved */
++	u64	res2;			/* reserved */
++	u64	res3;			/* reserved */
++	u32	magic;			/* Magic number */
++	u32	pe_header;		/* Offset to the PE header */
++};
++
++int booti_setup(ulong image, ulong *relocated_addr, ulong *size, ulong *ep,
++		bool force_reloc)
++{
++	struct linux_image_h *lhdr;
++	phys_addr_t ep_phys;
++
++	lhdr = (struct linux_image_h *)map_sysmem(image, 0);
++
++	if (lhdr->magic != LINUX_LOONGARCH_IMAGE_MAGIC) {
++		puts("Bad Linux LoongArch Image magic!\n");
++		return -EINVAL;
++	}
++
++	if (lhdr->image_size == 0) {
++		puts("Image lacks image_size field, error!\n");
++		return -EINVAL;
++	}
++
++	*size = lhdr->image_size;
++	if (force_reloc ||
++	    (gd->ram_base <= image && image < gd->ram_base + gd->ram_size)) {
++		*relocated_addr = gd->ram_base + lhdr->load_offset;
++	} else {
++		*relocated_addr = image;
++	}
++
++	/*
++	 * Before Linux commit beb2800074c1 ("LoongArch: Fix entry point in
++	 * kernel image header"), kernel_entry is filled with a DMW-mapped
++	 * virtual address instead of a physical address, we must convert it
++	 * back to physical address.
++	 *
++	 * On loongarch64, the lowest 60 bits of DMW-mapped address are
++	 * identical to the physical address, and the highest 4 bits are for
++	 * determining access privileges and types. So clearing the highest 4
++	 * bits works around the issue, and is a no-op since the length of
++	 * physical addresses never exceed 60 bits.
++	 */
++	ep_phys = lhdr->kernel_entry & GENMASK(59, 0);
++	*ep = *relocated_addr + (ep_phys - lhdr->load_offset);
++
++	unmap_sysmem(lhdr);
++
++	return 0;
++}
+diff --git a/boot/Kconfig b/boot/Kconfig
+index 8eff7035d7e6..218081118190 100644
+--- a/boot/Kconfig
++++ b/boot/Kconfig
+@@ -38,6 +38,7 @@ config LIB_BOOTI
+ 
+ config LIB_BOOTM
+ 	bool
++	select CRC32 if LOONGARCH
+ 
+ config LIB_BOOTZ
+ 	bool
+diff --git a/cmd/Kconfig b/cmd/Kconfig
+index 894fb776eebb..08e685c4c0fe 100644
+--- a/cmd/Kconfig
++++ b/cmd/Kconfig
+@@ -405,7 +405,7 @@ config CMD_BOOTZ
+ 
+ config CMD_BOOTI
+ 	bool "booti"
+-	depends on ARM64 || RISCV || SANDBOX
++	depends on ARM64 || LOONGARCH || RISCV || SANDBOX
+ 	depends on LMB
+ 	default y
+ 	select LIB_BOOTI
 -- 
 2.56.0
 
