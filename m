@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2C8606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 15:54:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00924606A698
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zkcg3XGU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SqWka9vv
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hWjiS7fF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DCY87CgR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E54CD80F62;
-	Mon,  7 Dec 2026 15:54:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B56D7406F5;
+	Mon,  7 Dec 2026 16:11:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dWVjwGQmW-tL; Mon,  7 Dec 2026 15:54:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6AE5F80E15
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796658885;
-	b=tILGv7yP2sNcHCNzGg0XGoWLgxgXxThuGWLUTPakkeZ15aD08D2GUbDvxu5fU9Yzgw8q
-	 a3JbE12bP5pjZ4MXxPiKG4ZwgdS0mZazGKFynXWTDPdJlm3ma1Zi+p3T94bYY0FwvgN/F
-	 m0x6A4uh593SkQtdXx0JYlSpSeXomhfoHjOW+/esa8arZabrwxOqyUkZD1YoBdhudTuHG
-	 I/JzeI+uNPmiWoIUVjsnA0hwAQHLLfOCUoTfUDsKDGAd0amPscj8OXGQOkuJ/pZXj+kfc
-	 AcC621K3Yb0bjAUSzxWPrXCzbiL7gKeuObLWsFoVy4L/O0pHANtdwVn0hp5ZQhXS5qA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FLSlrf8Rs4UZ; Mon,  7 Dec 2026 16:11:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B841540692
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796659913;
+	b=Bd732txmp5HUA/lmzJqwtGWS8akq5SmeJY3DEqsrPmpkk8bkjqbMx/yahYTLVlszTU62
+	 BwlWm69TXOTKhN4mphWjVSWNQCOKBlEfcyvWyYcshFpO07EVEpCaSHUkO20K0ZFWPIkpm
+	 0jz88q0/dxQ7mAgIob4P33C53zLASE41rthXtUF1ce8uRDcIem8Ko/+kvqpWsySHXo/hL
+	 6+auvk9WIxzOtiKzeza3n2m13w5AVYcBXBLoKGCWrsWRIRi0peukNKsKPQs1jer/Rwjpo
+	 VFGBjMzb+UmTw8OaSQWy5BTQAepmQ/L0dMlWDMbO8gZvHnPbtPABH7LlpMh1h2IAyRQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796658885;
+	c=relaxed/relaxed; t=1796659913;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,106 +33,107 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=8YYgUylY3qspUOSM+JFoIo7SrSebs+8dGywj2dd72i0=;
-	b=hw14yaQiEQ0QFPBLDIxt7o3jwGJ7cvZVgvpWnJavBt2HosStLmR/KlOppQBnjg9SRHv+
-	 leD94ncK0TTvAaa+mkT9WTTLs3HKcZ8KMQhN806iKucl7Ms5Q+baZaqs+7DyY6RQIxO1i
-	 qMdQr12q7+R6b24hVRPWPIt7PjqdJqvbsH+BU5AHi+ADhmcDqo11B9UW0/7Qj0sywTtK0
-	 PLheMbxsrD7WXl96QCt/fskELH3mWlj9smXLoMhIYv1rg6P3VIy8VLBUCnN2zoY0BOk6d
-	 Gvy5iTpR77JCfRuXuUaLgsOXZ/PpGtzdo1hRPEzpEeGWsIDQ9D1t53dudihIn+Jeprg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=y+sq8rGiKCzUyjiyNHhDtB5dwJ35jrRpOyYd+zhG1Ug=;
+	b=gx9k1Q9Uf4w1dzd/SASVQUZ0EkyOu5jyg46pp95012HkE98+wO8gCxjWRUtrhdE+rhq9
+	 RvmSCeA57EOEDtw7UYA/M8CEAbq4kTKDkK1F57NUlwtA8dCzcvzBvoNC0t85QrL9xG0xA
+	 Q+/f6UVB6RvbiekyLvBKkEID5Ws3sBFyrNkbNnwdhrJKBSSCsyd+G1vCh1jDHLlz1tthV
+	 81DCZS9wl1fFuvBCkpETFKM4mPJAcd94htKQWuA0i0AYov248r4F+rXd/8sxmC4ZRUfx8
+	 sL9kDxNl/zk4PXzYNDjpqbfrxP60rOo+Vz1c+aoJqW9arEk50NxYGgNW5gQwMHOFrhQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796658885;
-	bh=8YYgUylY3qspUOSM+JFoIo7SrSebs+8dGywj2dd72i0=;
+	d=lists.u-boot-project.org; s=default; t=1796659913;
+	bh=y+sq8rGiKCzUyjiyNHhDtB5dwJ35jrRpOyYd+zhG1Ug=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=zkcg3XGUWUN1haPPznncG11x139sk4acTTkUixDOWlAi+pQ4FtKO9L/jNYtLN61+u
-	 MU22CfsjE57uKPb7RPhNG1VG/bJRKkfdrIaYkSyEc7M3AeBDeggm7K21almH81GqL7
-	 OprcQX4B+jaX5jmx2DJ7SEwnufipj4cO9O/S10JSN7zsuInTxH9UpScguirt7iPbOy
-	 qRrZWGtCXDzxwqgSwrXxqGUoeuhSWvgseZZJZb7PK0oeKRoK+t/9CO4K4ruqXPFSrc
-	 QdAeLzzmpRjfAQUfWCUdtM4wSneaBgJxXMLSZLl5W9XAjsW1/coSFfOKlPV7ECzkcR
-	 Y832DDfd83aRQ==
+	b=hWjiS7fFrtWdoFJu2FNrDOTFpwtwqSneOXJn04N/dUsr0QTExZTWNd//pQWCXiOvR
+	 Z+rRMbiaBg7nVGXmPohOC1/7MUCqbsJJ/RQShdODlf9Y78gvzfNk1QUkQfkPu/O/Ii
+	 hEisZk9CKpEdPwgORgjenDyXPYb3K2wOGqkwrOSl6xSvXDZeQxXQ4N8GP4TGGWB/3L
+	 X+isHd0nIXTqoHsBKcK5vGdTOwMhT2c1CY8BOxle6QI6o5xHfVh2HtzJCgggybOOQa
+	 XrGpoXmA6m2EhtRrT3qf2Tml5v/dPZw3h9dshNllWJwoJyW8qmRJPb9PK6DE4WEWE2
+	 oLdHBToks/1UQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6AE5F80E15;
-	Mon,  7 Dec 2026 15:54:45 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8853DE0
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 15:54:44 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B841540692;
+	Mon,  7 Dec 2026 16:11:53 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4DAB62FF
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:11:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6DBC84066E
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 15:54:44 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 3F7864016B
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:11:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id df4l73MeDbnx for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 15:54:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AF3B04063A
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::636"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rifAVBcJb9wn for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 16:11:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 49E5540085
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::62b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com;
+ client-ip=2a00:1450:4864:20::62b; helo=mail-ej1-x62b.google.com;
  envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=SqWka9vv
-Received: from mail-ej1-x636.google.com (mail-ej1-x636.google.com
- [IPv6:2a00:1450:4864:20::636])
- by smtp4.osuosl.org (Postfix) with ESMTPS id AF3B04063A
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 15:54:42 +0000 (UTC)
-Received: by mail-ej1-x636.google.com with SMTP id
- a640c23a62f3a-c554563b826so289290966b.1
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 07:54:42 -0800 (PST)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=DCY87CgR
+Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
+ [IPv6:2a00:1450:4864:20::62b])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 49E5540085
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:11:50 +0000 (UTC)
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-c521de65d01so553615166b.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:11:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796658881; x=1797263681;
+ d=gmail.com; s=20260707; t=1796659909; x=1797264709;
  darn=lists.u-boot-project.org; 
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=8YYgUylY3qspUOSM+JFoIo7SrSebs+8dGywj2dd72i0=;
- b=SqWka9vvL0y0149PLZl+M6/XXJYPy1oI/TJ9zGO3fHOYXyUYE/wrDigfOobxcVt0wR
- PfRwyraI0FtEmwa1OCIvZNdOisiG6kBMDPuvtMcymNnnvjwUiS6Xfp7/8HTZCDz/9PsL
- o4OMiUraQY5E0NhdtiWAmFL/GCNPp1N5yhim4SliLM2ezvj1jYm24Qhxxttm6YvgmkjD
- L6Mf5UlzrdIaXNZSCawOnzLC1b3aOSQBMD0tkziJTXGQphoa/nZfQCy1bvwSyTTEGF0l
- vKCi0bbMOO1EQKNIhfaAD6iFwzNEPEACD3lSoFiP8CIR7pWr+j27gC6eCRlbqitZFFDh
- C5SA==
+ :content-type; bh=y+sq8rGiKCzUyjiyNHhDtB5dwJ35jrRpOyYd+zhG1Ug=;
+ b=DCY87CgRaxJIFC9XaS6YFGUOtpNgVhS02LzKjhneDNxVNL9oLnYSaKimxmSSEeocBS
+ gnorNj+Ashpx2ugCEk+vUkoMiRZgGNMJsCYFU5UDgCkkBAi4b7FxXoeUT8U9dk7MiSly
+ BVzmLMpRkmOEqYRqEIkxvcM/2UDTGT7bB0FaGzxqGXeSL3V1Dbj/bRJgP2zDif3TdS4H
+ IDbbeADhhTrdppBqx9sfRKXMw4GXUrloFvV3SZRe9YZgeYckM/73bTo7he3iAkmTkjN/
+ 5GQbLR412O4lnUNp1e2mSW6aVhRiGk1BQb1ESrH51BX9dKRdUIKg82ks1T/dNvwZzS++
+ 1hIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796658881; x=1797263681;
+ d=1e100.net; s=20260707; t=1796659909; x=1797264709;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=8YYgUylY3qspUOSM+JFoIo7SrSebs+8dGywj2dd72i0=;
- b=UCfk0IinbUohRFTVbGuQh9dCrKOp7AuGt0hZUgeGiJB4Aolye8PG9Dw9od5ViHSOfs
- s6WV/AyLbxHwyT2SKxEKzEY3aVTHVKyhEuqbm8GrUcu/4kMAgfLhXH1QHoHVkX5/miKM
- bwPSnzyt93mDFj9l1LdX15DhJeBm8zofoelQOdTfGxkuY5XRpNek7eiuxFoMLBYTxMav
- 27sIxTOHg+ZHhGtMUphUKDJCQOtSDweT0qFqf/ZUodtihORsD8LAKdR4CwyN9raPaouc
- pBSgrn1WQxZz5GBnYp9WFyGNG2vYenpQ2pCY9k3dtikqJ3XFarInD1zCR8AHsgUBM6+n
- VMvA==
+ bh=y+sq8rGiKCzUyjiyNHhDtB5dwJ35jrRpOyYd+zhG1Ug=;
+ b=x0qzt5v7QNRjJSWtl4aU8vH2aDAucg5iKqT9gkgRZHOoIhsiA8Apsczq0YRzWtHExP
+ 4OapT4VK5FDVVNq1ppG3VcEQ/c5J7EDfJ1wqgl4YDOJkOvNCweXpv2Z79sMylOlr5MnA
+ Bj+fbl0gERkww/0eTfZfmre9H3bg0XYGERm+gg0qADe2xArELfVNZl8AgD31qyyQORFk
+ iL3g2/rhJIu5n0Asuf5a0NsUJORKuMnxqIpLu4MN7a3Ku7mLYDJ7T7qOhy2EhJGIT7v6
+ W+tgCI511UNemjUagKEGiZky/UXinK8w3/QBfMD6XGn6pwMG/X9o1lfKGeHaavuS0Eb2
+ 92Ig==
 X-Forwarded-Encrypted: i=1;
- AL+hErHXsNpKAwp9z5/8As83Be7JdkrP+1F7NBpLY1bucOPKovWrxD1dtd/hl/7OTeUR3nlRfHggihk=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/Vv5Ly2bRIhJ48NiwtOg5Gz3CpQfY5T2u83XOrjDvyebOuipAc
- oihx91DhLAyZfi1fgbK4tL7Ca4nvcwZalhlg/ksAVHUf4GW442m8Mm0ZA3szlRz5Ncys0natM4N
- lZmE5ueh6trK2JS1sxBw5GfNT1+TLMwU=
-X-Gm-Gg: AZFdTZdUdH74X7a7ReWb2+21BgF5UDfxRj9Hji+hpd604IxIFUV/Bsv9fZEqBcDiIz5
- cELqFMU9gnPYvMyn4cFgyxYcXOdxj8GJOkc34J4VJVKYGVOnZwaIzb22N/aagr0OVsXC+0Kn4fd
- //G38sWO1hSFIUWpvTmz8Wz7nz3l7okITWKI5B5uahU4Zt4CA6t2EPr92F5Fbt1mN5d/3STRsxo
- /ph/xULjTWfChOlIatsSuuq4ELun/CZoEnKRw6M0HpQprG6fL3zFt6AlE3IqL3iDsyr1vkVsiMp
- dqM1j4qLLOjm/VvAWaLjGA7d7DLtNgmo98OytXUbb/hnFUTf+/Rlk55ljmcLg+YHv72doioH2FS
- 7f80YSZ8j/PruCIthVYyNzhpWLZAETbQSLZk1
-X-Received: by 2002:a17:907:3e96:b0:c51:3382:8ff0 with SMTP id
- a640c23a62f3a-c5249082701mr973173766b.12.1796658880353; Mon, 07 Dec 2026
- 07:54:40 -0800 (PST)
+ AL+hErGJylnDE+VU1I5ph8qDdxIZo3kcOwzTF7pxE3I6m8/CoE1KkIMzEskiulWBEDb1cv4kvRjD6to=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uErj/Ze+Kcn/83He6BpR97T++lpo6rJ8x+akVMbU9Wzzq1RYtLe
+ OUT2Moa6YWwcrvoWfNL/V0ZiSqmLnkXwf0L6UQUC55xfi+uQJykcCe4cyhYt4OENrDl/86fN+9/
+ 99cYcCvEgzkjMmFT1KMRojCNk3rfayJ0=
+X-Gm-Gg: AZFdTZdFFnAkpr/16z2QTa8Ftsgt9vRSCGL8HJIa6gyXnClEtZWpLz+OTLtZ35phXac
+ K1/Jgqc1Pnt/4IT+xiAy4T5AFlYRxdo3cGFeQ2NlrVAj2kQ4FP+mgV3Xvu2rknrDo3AR/zUSBKM
+ oDWn+nH67Zw+C7yxE5TvQQ6wXxDr906kjSOMe0j9t5kpXQOs0GWQ90WyXimbcF/tfMHG3ZxWJ8z
+ FqwbgMPcOwCnMMCAODeUBwNAa7JGoa6lZu+ekjtIMciwUdB9lObYX/A4oiaznfL9TRflEdnfT1u
+ QttjSNtHbGR/ASTQoCzDI4pgSp4F6MSINPd9zUUwgmORaDXNhwR4OPN53KonwRpY3t8oF7X1G3z
+ hkSENN+8bEy5Ii7KuaDYyRg9YKzjROLRMSHWv
+X-Received: by 2002:a17:907:3fa6:b0:c54:b32f:4710 with SMTP id
+ a640c23a62f3a-c54b32f49afmr449956666b.29.1796659908778; Mon, 07 Dec 2026
+ 08:11:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261203-rk3568-sdmmc-clk-v3-0-8dc993f6078f@iav.lv>
  <20261203-rk3568-sdmmc-clk-v3-2-8dc993f6078f@iav.lv>
-In-Reply-To: <20261203-rk3568-sdmmc-clk-v3-2-8dc993f6078f@iav.lv>
+ <CAC928HZ7-0c3TLw+X=U2MY2SZFNpVnnWq+8qM0jA9G2fVmFuMQ@mail.gmail.com>
+In-Reply-To: <CAC928HZ7-0c3TLw+X=U2MY2SZFNpVnnWq+8qM0jA9G2fVmFuMQ@mail.gmail.com>
 From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
-Date: Mon, 7 Dec 2026 16:54:28 +0100
-X-Gm-Features: Aa3M54o9speKMrOWPw0NXfcfoyfp6Y4zqeIyOfkrXFSjg6bl4cwHBe9ZnvZYO3s
-Message-ID: <CAC928HZ7-0c3TLw+X=U2MY2SZFNpVnnWq+8qM0jA9G2fVmFuMQ@mail.gmail.com>
+Date: Mon, 7 Dec 2026 17:11:37 +0100
+X-Gm-Features: Aa3M54o7wuBBU1sZk5eoeDvfn36VMQxjq8Pn4gf_eLXxgAMi03UQ-QY2fCsq5jA
+Message-ID: <CAC928Hbe3ne6JyyUGPKpNxS-CE2Oeo8aOcOgvcX4SG+upFFDMg@mail.gmail.com>
 Subject: Re: [PATCH v3 2/2] rockchip: Move the dw_mmc clock doubling into the
  mmc driver
 To: iav@iav.lv, Quentin Schulz <u-boot@0leil.net>,
@@ -152,483 +153,53 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi,
 
-Il giorno gio 3 dic 2026 alle ore 23:59 Igor Velkov ha scritto:
+Il giorno lun 7 dic 2026 alle ore 16:54 Massimo Pegorer ha scritto:
+> Hi,
 >
-> From: Igor Velkov <iav@iav.lv>
+> Il giorno gio 3 dic 2026 alle ore 23:59 Igor Velkov ha scritto:
+> >
+> > From: Igor Velkov <iav@iav.lv>
+> >
+> > The CLKGEN unit of the Rockchip dw_mmc controllers divides the input
+> > clock cclkin by 2 to make the CIU clock, which the card clock comes
+> > from. Thirteen clock drivers make up for it by setting twice the
+> > requested rate. Those of RK3506, RK3528, RK3568, RK3576 and RK3588 do
+> > not, so there the card runs at half the requested clock: 25 MHz instead
+> > of 50 MHz in high speed mode.
+> >
+> > Request twice the card clock in rockchip_dw_mmc, as the Linux driver
+> > does, and let the clock drivers set and report the rate of cclkin
+> > itself. The thirteen drivers write the same CRU values as before.
+> >
+> > Linux does not double for rockchip,rk2928-dw-mshc, which RK3066 and
+> > RK3188 use. Their clock drivers did, so keep doubling for them.
 >
-> The CLKGEN unit of the Rockchip dw_mmc controllers divides the input
-> clock cclkin by 2 to make the CIU clock, which the card clock comes
-> from. Thirteen clock drivers make up for it by setting twice the
-> requested rate. Those of RK3506, RK3528, RK3568, RK3576 and RK3588 do
-> not, so there the card runs at half the requested clock: 25 MHz instead
-> of 50 MHz in high speed mode.
+> Looking at the code, I have some doubts about this point. I do not know
+> how Linux initializes the clocks for "rockchip,rk2928-dw-mshc" compatible,
+> but for sure it does not use any code in dw_mmc-rockchip.c relying on
+> RK3288_CLKGEN_DIV for this specific compatible.
 >
-> Request twice the card clock in rockchip_dw_mmc, as the Linux driver
-> does, and let the clock drivers set and report the rate of cclkin
-> itself. The thirteen drivers write the same CRU values as before.
+> In U-Boot, instead, all the compatibles in rockchip_dw_mmc.c seem
+> managed in the same way: the rockchip_dwmmc_probe(), as the driver's
+> .probe, calls dwmci_probe() -> dwmci_init() -> dwmci_setup_bus() ->
+> rockchip_dwmmc_get_mmc_clk() (as host->get_mmc_clk). Therefore, I am
+> worried that doubling the frequency in rockchip_dwmmc_get_mmc_clk()
+> and again in RK3066 and RK3188 clock drivers would cause MMC/SD/SDIO
+> clocks not to be set properly for the boards equipped with these SoCs.
 >
-> Linux does not double for rockchip,rk2928-dw-mshc, which RK3066 and
-> RK3188 use. Their clock drivers did, so keep doubling for them.
+> Unfortunately, I have no board to test on.
 
-Looking at the code, I have some doubts about this point. I do not know
-how Linux initializes the clocks for "rockchip,rk2928-dw-mshc" compatible,
-but for sure it does not use any code in dw_mmc-rockchip.c relying on
-RK3288_CLKGEN_DIV for this specific compatible.
-
-In U-Boot, instead, all the compatibles in rockchip_dw_mmc.c seem
-managed in the same way: the rockchip_dwmmc_probe(), as the driver's
-.probe, calls dwmci_probe() -> dwmci_init() -> dwmci_setup_bus() ->
-rockchip_dwmmc_get_mmc_clk() (as host->get_mmc_clk). Therefore, I am
-worried that doubling the frequency in rockchip_dwmmc_get_mmc_clk()
-and again in RK3066 and RK3188 clock drivers would cause MMC/SD/SDIO
-clocks not to be set properly for the boards equipped with these SoCs.
-
-Unfortunately, I have no board to test on.
+Please, ignore my comment. I had misunderstood yours and did not notice
+you had aligned the RK3066 and RK3188 clock drivers too. Thanks.
 
 Regards,
 Massimo
-
->
-> On ODROID-M1 (RK3568), reading 512 MiB from an SD card in high speed
-> mode takes 22.3 s instead of 44.5 s.
->
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
->  drivers/clk/rockchip/clk_px30.c   |  9 ++++-----
->  drivers/clk/rockchip/clk_rk3036.c |  7 +++----
->  drivers/clk/rockchip/clk_rk3066.c |  7 +++----
->  drivers/clk/rockchip/clk_rk3128.c |  5 ++---
->  drivers/clk/rockchip/clk_rk3188.c |  7 +++----
->  drivers/clk/rockchip/clk_rk322x.c |  7 +++----
->  drivers/clk/rockchip/clk_rk3288.c |  5 ++---
->  drivers/clk/rockchip/clk_rk3308.c |  9 ++++-----
->  drivers/clk/rockchip/clk_rk3328.c |  9 ++++-----
->  drivers/clk/rockchip/clk_rk3368.c |  6 +++---
->  drivers/clk/rockchip/clk_rk3399.c | 12 +++---------
->  drivers/clk/rockchip/clk_rv1108.c |  8 ++++----
->  drivers/clk/rockchip/clk_rv1126.c | 11 +++++------
->  drivers/mmc/rockchip_dw_mmc.c     |  5 ++++-
->  14 files changed, 47 insertions(+), 60 deletions(-)
->
-> diff --git a/drivers/clk/rockchip/clk_px30.c b/drivers/clk/rockchip/clk_px30.c
-> index d143a6b85ee..29f0fed9bc2 100644
-> --- a/drivers/clk/rockchip/clk_px30.c
-> +++ b/drivers/clk/rockchip/clk_px30.c
-> @@ -528,9 +528,9 @@ static ulong px30_mmc_get_clk(struct px30_clk_priv *priv, uint clk_id)
->
->         if ((con & EMMC_PLL_MASK) >> EMMC_PLL_SHIFT
->             == EMMC_SEL_24M)
-> -               return DIV_TO_RATE(OSC_HZ, div) / 2;
-> +               return DIV_TO_RATE(OSC_HZ, div);
->         else
-> -               return DIV_TO_RATE(priv->gpll_hz, div) / 2;
-> +               return DIV_TO_RATE(priv->gpll_hz, div);
->  }
->
->  static ulong px30_mmc_set_clk(struct px30_clk_priv *priv,
-> @@ -554,12 +554,11 @@ static ulong px30_mmc_set_clk(struct px30_clk_priv *priv,
->         }
->
->         /* Select clk_sdmmc/emmc source from GPLL by default */
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(priv->gpll_hz / 2, set_rate);
-> +       src_clk_div = DIV_ROUND_UP(priv->gpll_hz, set_rate);
->
->         if (src_clk_div > 127) {
->                 /* use 24MHz source for 400KHz clock */
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, set_rate);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, set_rate);
->                 rk_clrsetreg(&cru->clksel_con[con_id],
->                              EMMC_PLL_MASK | EMMC_DIV_MASK,
->                              EMMC_SEL_24M << EMMC_PLL_SHIFT |
-> diff --git a/drivers/clk/rockchip/clk_rk3036.c b/drivers/clk/rockchip/clk_rk3036.c
-> index 274428f2b4b..43f35561249 100644
-> --- a/drivers/clk/rockchip/clk_rk3036.c
-> +++ b/drivers/clk/rockchip/clk_rk3036.c
-> @@ -235,7 +235,7 @@ static ulong rockchip_mmc_get_clk(struct rk3036_cru *cru, uint clk_general_rate,
->         }
->
->         src_rate = mux == EMMC_SEL_24M ? OSC_HZ : clk_general_rate;
-> -       return DIV_TO_RATE(src_rate, div) / 2;
-> +       return DIV_TO_RATE(src_rate, div);
->  }
->
->  static ulong rockchip_mmc_set_clk(struct rk3036_cru *cru, uint clk_general_rate,
-> @@ -246,11 +246,10 @@ static ulong rockchip_mmc_set_clk(struct rk3036_cru *cru, uint clk_general_rate,
->
->         debug("%s: clk_general_rate=%u\n", __func__, clk_general_rate);
->
-> -       /* mmc clock auto divide 2 in internal */
-> -       src_clk_div = DIV_ROUND_UP(clk_general_rate / 2, freq);
-> +       src_clk_div = DIV_ROUND_UP(clk_general_rate, freq);
->
->         if (src_clk_div > 128) {
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, freq);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, freq);
->                 assert(src_clk_div - 1 < 128);
->                 mux = EMMC_SEL_24M;
->         } else {
-> diff --git a/drivers/clk/rockchip/clk_rk3066.c b/drivers/clk/rockchip/clk_rk3066.c
-> index f7dea7859f7..bfe6a7e8e7d 100644
-> --- a/drivers/clk/rockchip/clk_rk3066.c
-> +++ b/drivers/clk/rockchip/clk_rk3066.c
-> @@ -275,7 +275,7 @@ static ulong rk3066_clk_mmc_get_clk(struct rk3066_cru *cru, uint gclk_rate,
->                 return -EINVAL;
->         }
->
-> -       return DIV_TO_RATE(gclk_rate, div) / 2;
-> +       return DIV_TO_RATE(gclk_rate, div);
->  }
->
->  static ulong rk3066_clk_mmc_set_clk(struct rk3066_cru *cru, uint gclk_rate,
-> @@ -284,8 +284,7 @@ static ulong rk3066_clk_mmc_set_clk(struct rk3066_cru *cru, uint gclk_rate,
->         int src_clk_div;
->
->         debug("%s: gclk_rate=%u\n", __func__, gclk_rate);
-> -       /* MMC clock by default divides by 2 internally, so need to provide double in CRU. */
-> -       src_clk_div = DIV_ROUND_UP(gclk_rate / 2, freq) - 1;
-> +       src_clk_div = DIV_ROUND_UP(gclk_rate, freq) - 1;
->         assert(src_clk_div <= 0x3f);
->
->         switch (periph) {
-> @@ -488,7 +487,7 @@ static void rk3066_clk_init(struct rk3066_cru *cru, struct rk3066_grf *grf)
->                      PLL_MODE_NORMAL << GPLL_MODE_SHIFT |
->                      PLL_MODE_NORMAL << CPLL_MODE_SHIFT);
->
-> -       rk3066_clk_mmc_set_clk(cru, PERI_HCLK_HZ, HCLK_SDMMC, 16000000);
-> +       rk3066_clk_mmc_set_clk(cru, PERI_HCLK_HZ, HCLK_SDMMC, 32000000);
->  }
->
->  static ulong rk3066_clk_get_rate(struct clk *clk)
-> diff --git a/drivers/clk/rockchip/clk_rk3128.c b/drivers/clk/rockchip/clk_rk3128.c
-> index a07285593b5..f8bd32f9804 100644
-> --- a/drivers/clk/rockchip/clk_rk3128.c
-> +++ b/drivers/clk/rockchip/clk_rk3128.c
-> @@ -314,11 +314,10 @@ static ulong rockchip_mmc_set_clk(struct rk3128_cru *cru, uint clk_general_rate,
->
->         debug("%s: clk_general_rate=%u\n", __func__, clk_general_rate);
->
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(clk_general_rate / 2, freq);
-> +       src_clk_div = DIV_ROUND_UP(clk_general_rate, freq);
->
->         if (src_clk_div > 128) {
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, freq);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, freq);
->                 mux = EMMC_SEL_24M;
->         } else {
->                 mux = EMMC_SEL_GPLL;
-> diff --git a/drivers/clk/rockchip/clk_rk3188.c b/drivers/clk/rockchip/clk_rk3188.c
-> index d8b03e1d7ab..13d782a060d 100644
-> --- a/drivers/clk/rockchip/clk_rk3188.c
-> +++ b/drivers/clk/rockchip/clk_rk3188.c
-> @@ -284,7 +284,7 @@ static ulong rockchip_mmc_get_clk(struct rk3188_cru *cru, uint gclk_rate,
->                 return -EINVAL;
->         }
->
-> -       return DIV_TO_RATE(gclk_rate, div) / 2;
-> +       return DIV_TO_RATE(gclk_rate, div);
->  }
->
->  static ulong rockchip_mmc_set_clk(struct rk3188_cru *cru, uint gclk_rate,
-> @@ -293,8 +293,7 @@ static ulong rockchip_mmc_set_clk(struct rk3188_cru *cru, uint gclk_rate,
->         int src_clk_div;
->
->         debug("%s: gclk_rate=%u\n", __func__, gclk_rate);
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(gclk_rate / 2, freq) - 1;
-> +       src_clk_div = DIV_ROUND_UP(gclk_rate, freq) - 1;
->         assert(src_clk_div <= 0x3f);
->
->         switch (periph) {
-> @@ -454,7 +453,7 @@ static void rkclk_init(struct rk3188_cru *cru, struct rk3188_grf *grf,
->                      GPLL_MODE_NORMAL << GPLL_MODE_SHIFT |
->                      CPLL_MODE_NORMAL << CPLL_MODE_SHIFT);
->
-> -       rockchip_mmc_set_clk(cru, PERI_HCLK_HZ, HCLK_SDMMC, 16000000);
-> +       rockchip_mmc_set_clk(cru, PERI_HCLK_HZ, HCLK_SDMMC, 32000000);
->  }
->  #endif
->
-> diff --git a/drivers/clk/rockchip/clk_rk322x.c b/drivers/clk/rockchip/clk_rk322x.c
-> index 9b71fd863ba..f6651e0eb56 100644
-> --- a/drivers/clk/rockchip/clk_rk322x.c
-> +++ b/drivers/clk/rockchip/clk_rk322x.c
-> @@ -238,7 +238,7 @@ static ulong rockchip_mmc_get_clk(struct rk322x_cru *cru, uint clk_general_rate,
->         }
->
->         src_rate = mux == EMMC_SEL_24M ? OSC_HZ : clk_general_rate;
-> -       return DIV_TO_RATE(src_rate, div) / 2;
-> +       return DIV_TO_RATE(src_rate, div);
->  }
->
->  static ulong rk322x_mac_set_clk(struct rk322x_cru *cru, uint freq)
-> @@ -284,11 +284,10 @@ static ulong rockchip_mmc_set_clk(struct rk322x_cru *cru, uint clk_general_rate,
->
->         debug("%s: clk_general_rate=%u\n", __func__, clk_general_rate);
->
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(clk_general_rate / 2, freq);
-> +       src_clk_div = DIV_ROUND_UP(clk_general_rate, freq);
->
->         if (src_clk_div > 128) {
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, freq);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, freq);
->                 assert(src_clk_div - 1 < 128);
->                 mux = EMMC_SEL_24M;
->         } else {
-> diff --git a/drivers/clk/rockchip/clk_rk3288.c b/drivers/clk/rockchip/clk_rk3288.c
-> index a4ff1c41abb..1a1afc532e4 100644
-> --- a/drivers/clk/rockchip/clk_rk3288.c
-> +++ b/drivers/clk/rockchip/clk_rk3288.c
-> @@ -613,11 +613,10 @@ static ulong rockchip_mmc_set_clk(struct rockchip_cru *cru, uint gclk_rate,
->         int mux;
->
->         debug("%s: gclk_rate=%u\n", __func__, gclk_rate);
-> -       /* mmc clock default div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(gclk_rate / 2, freq);
-> +       src_clk_div = DIV_ROUND_UP(gclk_rate, freq);
->
->         if (src_clk_div > 0x3f) {
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, freq);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, freq);
->                 assert(src_clk_div < 0x40);
->                 mux = EMMC_PLL_SELECT_24MHZ;
->                 assert((int)EMMC_PLL_SELECT_24MHZ ==
-> diff --git a/drivers/clk/rockchip/clk_rk3308.c b/drivers/clk/rockchip/clk_rk3308.c
-> index 97043b8693c..e23d0a12e27 100644
-> --- a/drivers/clk/rockchip/clk_rk3308.c
-> +++ b/drivers/clk/rockchip/clk_rk3308.c
-> @@ -306,9 +306,9 @@ static ulong rk3308_mmc_get_clk(struct clk *clk)
->
->         if ((con & EMMC_PLL_MASK) >> EMMC_PLL_SHIFT
->             == EMMC_SEL_24M)
-> -               return DIV_TO_RATE(OSC_HZ, div) / 2;
-> +               return DIV_TO_RATE(OSC_HZ, div);
->         else
-> -               return DIV_TO_RATE(priv->vpll0_hz, div) / 2;
-> +               return DIV_TO_RATE(priv->vpll0_hz, div);
->  }
->
->  static ulong rk3308_mmc_set_clk(struct clk *clk, ulong set_rate)
-> @@ -331,12 +331,11 @@ static ulong rk3308_mmc_set_clk(struct clk *clk, ulong set_rate)
->                 return -EINVAL;
->         }
->         /* Select clk_sdmmc/emmc source from VPLL0 by default */
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(priv->vpll0_hz / 2, set_rate);
-> +       src_clk_div = DIV_ROUND_UP(priv->vpll0_hz, set_rate);
->
->         if (src_clk_div > 127) {
->                 /* use 24MHz source for 400KHz clock */
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, set_rate);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, set_rate);
->                 rk_clrsetreg(&cru->clksel_con[con_id],
->                              EMMC_PLL_MASK | EMMC_DIV_MASK | EMMC_CLK_SEL_MASK,
->                              EMMC_CLK_SEL_EMMC << EMMC_CLK_SEL_SHIFT |
-> diff --git a/drivers/clk/rockchip/clk_rk3328.c b/drivers/clk/rockchip/clk_rk3328.c
-> index 7701a9734ee..2daeae5ef33 100644
-> --- a/drivers/clk/rockchip/clk_rk3328.c
-> +++ b/drivers/clk/rockchip/clk_rk3328.c
-> @@ -466,9 +466,9 @@ static ulong rk3328_mmc_get_clk(struct rk3328_cru *cru, uint clk_id)
->
->         if ((con & CLK_EMMC_PLL_MASK) >> CLK_EMMC_PLL_SHIFT
->             == CLK_EMMC_PLL_SEL_24M)
-> -               return DIV_TO_RATE(OSC_HZ, div) / 2;
-> +               return DIV_TO_RATE(OSC_HZ, div);
->         else
-> -               return DIV_TO_RATE(GPLL_HZ, div) / 2;
-> +               return DIV_TO_RATE(GPLL_HZ, div);
->  }
->
->  static ulong rk3328_mmc_set_clk(struct rk3328_cru *cru,
-> @@ -490,12 +490,11 @@ static ulong rk3328_mmc_set_clk(struct rk3328_cru *cru,
->                 return -EINVAL;
->         }
->         /* Select clk_sdmmc/emmc source from GPLL by default */
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(GPLL_HZ / 2, set_rate);
-> +       src_clk_div = DIV_ROUND_UP(GPLL_HZ, set_rate);
->
->         if (src_clk_div > 127) {
->                 /* use 24MHz source for 400KHz clock */
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, set_rate);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, set_rate);
->                 rk_clrsetreg(&cru->clksel_con[con_id],
->                              CLK_EMMC_PLL_MASK | CLK_EMMC_DIV_CON_MASK,
->                              CLK_EMMC_PLL_SEL_24M << CLK_EMMC_PLL_SHIFT |
-> diff --git a/drivers/clk/rockchip/clk_rk3368.c b/drivers/clk/rockchip/clk_rk3368.c
-> index 630253fbb1d..e1adbee4198 100644
-> --- a/drivers/clk/rockchip/clk_rk3368.c
-> +++ b/drivers/clk/rockchip/clk_rk3368.c
-> @@ -195,8 +195,8 @@ static ulong rk3368_mmc_get_clk(struct rk3368_cru *cru, uint clk_id)
->         div = (con & MMC_CLK_DIV_MASK) >> MMC_CLK_DIV_SHIFT;
->         rate = DIV_TO_RATE(pll_rate, div);
->
-> -       debug("%s: raw rate %d (post-divide by 2)\n", __func__, rate);
-> -       return rate >> 1;
-> +       debug("%s: rate %d\n", __func__, rate);
-> +       return rate;
->  }
->
->  static ulong rk3368_mmc_find_best_rate_and_parent(struct clk *clk,
-> @@ -258,7 +258,7 @@ static ulong rk3368_mmc_set_clk(struct clk *clk, ulong rate)
->         u32 con_id, mux = 0, div = 0;
->
->         /* Find the best parent and rate */
-> -       rk3368_mmc_find_best_rate_and_parent(clk, rate << 1, &mux, &div);
-> +       rk3368_mmc_find_best_rate_and_parent(clk, rate, &mux, &div);
->
->         switch (clk_id) {
->         case HCLK_SDMMC:
-> diff --git a/drivers/clk/rockchip/clk_rk3399.c b/drivers/clk/rockchip/clk_rk3399.c
-> index 6e87db18be0..b32fb2c0c6e 100644
-> --- a/drivers/clk/rockchip/clk_rk3399.c
-> +++ b/drivers/clk/rockchip/clk_rk3399.c
-> @@ -730,24 +730,19 @@ static ulong rk3399_mmc_get_clk(struct rockchip_cru *cru, uint clk_id)
->         case HCLK_SDIO:
->         case SCLK_SDIO:
->                 con = readl(&cru->clksel_con[15]);
-> -               /* dwmmc controller have internal div 2 */
-> -               div = 2;
->                 break;
->         case HCLK_SDMMC:
->         case SCLK_SDMMC:
->                 con = readl(&cru->clksel_con[16]);
-> -               /* dwmmc controller have internal div 2 */
-> -               div = 2;
->                 break;
->         case SCLK_EMMC:
->                 con = readl(&cru->clksel_con[22]);
-> -               div = 1;
->                 break;
->         default:
->                 return -EINVAL;
->         }
->
-> -       div *= (con & CLK_EMMC_DIV_CON_MASK) >> CLK_EMMC_DIV_CON_SHIFT;
-> +       div = (con & CLK_EMMC_DIV_CON_MASK) >> CLK_EMMC_DIV_CON_SHIFT;
->         if ((con & CLK_EMMC_PLL_MASK) >> CLK_EMMC_PLL_SHIFT
->                         == CLK_EMMC_PLL_SEL_24M)
->                 return DIV_TO_RATE(OSC_HZ, div);
-> @@ -759,12 +754,11 @@ static void rk3399_dwmmc_set_clk(struct rockchip_cru *cru,
->                                  unsigned int con, ulong set_rate)
->  {
->         /* Select clk_sdmmc source from GPLL by default */
-> -       /* mmc clock defaulg div 2 internal, provide double in cru */
-> -       int src_clk_div = DIV_ROUND_UP(GPLL_HZ / 2, set_rate);
-> +       int src_clk_div = DIV_ROUND_UP(GPLL_HZ, set_rate);
->
->         if (src_clk_div > 128) {
->                 /* use 24MHz source for 400KHz clock */
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, set_rate);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, set_rate);
->                 assert(src_clk_div - 1 < 128);
->                 rk_clrsetreg(&cru->clksel_con[con],
->                              CLK_EMMC_PLL_MASK | CLK_EMMC_DIV_CON_MASK,
-> diff --git a/drivers/clk/rockchip/clk_rv1108.c b/drivers/clk/rockchip/clk_rv1108.c
-> index e1b9ccf1236..72faa7907f0 100644
-> --- a/drivers/clk/rockchip/clk_rv1108.c
-> +++ b/drivers/clk/rockchip/clk_rv1108.c
-> @@ -496,9 +496,9 @@ static ulong rv1108_mmc_get_clk(struct rv1108_cru *cru)
->         con = readl(&cru->clksel_con[25]);
->
->         if ((con & EMMC_PLL_SEL_MASK) >> EMMC_PLL_SEL_SHIFT == EMMC_PLL_SEL_OSC)
-> -               mmc_clk = DIV_TO_RATE(OSC_HZ, div) / 2;
-> +               mmc_clk = DIV_TO_RATE(OSC_HZ, div);
->         else
-> -               mmc_clk = DIV_TO_RATE(GPLL_HZ, div) / 2;
-> +               mmc_clk = DIV_TO_RATE(GPLL_HZ, div);
->
->         debug("%s div %d get_clk %ld\n", __func__, div, mmc_clk);
->         return mmc_clk;
-> @@ -511,7 +511,7 @@ static ulong rv1108_mmc_set_clk(struct rv1108_cru *cru, ulong rate)
->
->         div = DIV_ROUND_UP(rkclk_pll_get_rate(cru, CLK_GENERAL), rate);
->
-> -       if (div < 127) {
-> +       if (div < 64) {
->                 debug("%s source gpll\n", __func__);
->                 rk_clrsetreg(&cru->clksel_con[25], EMMC_PLL_SEL_MASK,
->                             (EMMC_PLL_SEL_GPLL << EMMC_PLL_SEL_SHIFT));
-> @@ -523,7 +523,7 @@ static ulong rv1108_mmc_set_clk(struct rv1108_cru *cru, ulong rate)
->                 pll_rate = OSC_HZ;
->         }
->
-> -       div = DIV_ROUND_UP(pll_rate / 2, rate);
-> +       div = DIV_ROUND_UP(pll_rate, rate);
->         rk_clrsetreg(&cru->clksel_con[26], EMMC_CLK_DIV_MASK,
->                     ((div - 1) << EMMC_CLK_DIV_SHIFT));
->
-> diff --git a/drivers/clk/rockchip/clk_rv1126.c b/drivers/clk/rockchip/clk_rv1126.c
-> index 39920d34b75..0c3bb64f468 100644
-> --- a/drivers/clk/rockchip/clk_rv1126.c
-> +++ b/drivers/clk/rockchip/clk_rv1126.c
-> @@ -1016,11 +1016,11 @@ static ulong rv1126_mmc_get_clk(struct rv1126_clk_priv *priv, ulong clk_id)
->         div = (con & EMMC_DIV_MASK) >> EMMC_DIV_SHIFT;
->         sel = (con & EMMC_SEL_MASK) >> EMMC_SEL_SHIFT;
->         if (sel == EMMC_SEL_GPLL)
-> -               return DIV_TO_RATE(priv->gpll_hz, div) / 2;
-> +               return DIV_TO_RATE(priv->gpll_hz, div);
->         else if (sel == EMMC_SEL_CPLL)
-> -               return DIV_TO_RATE(priv->cpll_hz, div) / 2;
-> +               return DIV_TO_RATE(priv->cpll_hz, div);
->         else if (sel == EMMC_SEL_XIN24M)
-> -               return DIV_TO_RATE(OSC_HZ, div) / 2;
-> +               return DIV_TO_RATE(OSC_HZ, div);
->
->         return -ENOENT;
->  }
-> @@ -1050,12 +1050,11 @@ static ulong rv1126_mmc_set_clk(struct rv1126_clk_priv *priv, ulong clk_id,
->         }
->
->         /* Select clk_sdmmc/emmc source from GPLL by default */
-> -       /* mmc clock defaulg div 2 internal, need provide double in cru */
-> -       src_clk_div = DIV_ROUND_UP(priv->gpll_hz / 2, rate);
-> +       src_clk_div = DIV_ROUND_UP(priv->gpll_hz, rate);
->
->         if (src_clk_div > 127) {
->                 /* use 24MHz source for 400KHz clock */
-> -               src_clk_div = DIV_ROUND_UP(OSC_HZ / 2, rate);
-> +               src_clk_div = DIV_ROUND_UP(OSC_HZ, rate);
->                 rk_clrsetreg(&cru->clksel_con[con_id],
->                              EMMC_SEL_MASK | EMMC_DIV_MASK,
->                              EMMC_SEL_XIN24M << EMMC_SEL_SHIFT |
-> diff --git a/drivers/mmc/rockchip_dw_mmc.c b/drivers/mmc/rockchip_dw_mmc.c
-> index 7a72abaa38a..d15a6d753ef 100644
-> --- a/drivers/mmc/rockchip_dw_mmc.c
-> +++ b/drivers/mmc/rockchip_dw_mmc.c
-> @@ -18,6 +18,9 @@
->  #include <linux/delay.h>
->  #include <linux/err.h>
->
-> +/* CLKGEN divides the input clock cclkin by this to make the CIU clock */
-> +#define RK3288_CLKGEN_DIV      2
-> +
->  struct rockchip_mmc_plat {
->  #if CONFIG_IS_ENABLED(OF_PLATDATA)
->         struct dtd_rockchip_rk3288_dw_mshc dtplat;
-> @@ -48,7 +51,7 @@ static uint rockchip_dwmmc_get_mmc_clk(struct dwmci_host *host, uint freq)
->         if (host->mmc->selected_mode == MMC_DDR_52 && host->mmc->bus_width == 8)
->                 freq *= 2;
->
-> -       ret = clk_set_rate(&priv->clk, freq);
-> +       ret = clk_set_rate(&priv->clk, freq * RK3288_CLKGEN_DIV);
->         if (ret < 0) {
->                 debug("%s: err=%d\n", __func__, ret);
->                 return 0;
->
-> --
-> 2.43.0
->
->
