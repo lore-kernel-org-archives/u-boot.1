@@ -2,171 +2,169 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7006606A681
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 22:41:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C2F606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 23:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tO8G9y5r;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WXND8226
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RAnZZSld;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=MwrICtd4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 839FF6079D;
-	Mon,  7 Dec 2026 22:41:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6276C605F1;
+	Mon,  7 Dec 2026 23:06:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kOos_DTBGPS0; Mon,  7 Dec 2026 22:41:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CDD386067C
+ id JkQFz9z-6GNt; Mon,  7 Dec 2026 23:06:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A0DB560659
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796683305;
-	b=oMmIpzb2C0prt+oNNVgxpMJBXEFPv8Fpl+lHR3hSIV6rbued8f2nt6bFs2u4E1pYRLT/
-	 JBHNGFV23PKdxxIeh5Ksu1gMYVmqTn3+I4/jYvNrHr9HS7mq1Oxz0iEVr5U0l2b1r+Uka
-	 LhWAXxXlEwJQ2tl/kMeQWCNJNLtAn3C4Hk01xF8GSk0jiBDDpiQ3NRam5i7yzf2v6bXJC
-	 KSM0YdWqJQYDxx7/66ubOL/yOnKtdOcIRW2lzv4rmR+8NeRqBTalZfGxCxjee0xo4Gi7A
-	 X9KmqvoXyrcyAbbuvc7015x4UN4pdmxJjKChchgSckN0koPvuHuItzGARZY2Uco6x/A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796684779;
+	b=YOsNyxmXluirE8SJajgVS5K232yQDrBcjg5IVNKuYlzuMG48IB3VQ2+O/NDjj7hrZpFg
+	 mepMAj7+thZMVkM9mDtTn05FCitIe1ceBWT3zwI9PpBkJRGiJseSUGSqiET9auXAgAI/3
+	 6xHRJiKiUSGYIpY8BTJOQXdDVHQ5Yp2owtmFH8AUBUBovJE3mDNr7YdNg3/8vH5uunBes
+	 y+VHI0MASX7OQbM0UMApmpdqKOou61fUeNrhO67aoU44Rit5NQXfkXxKkr+l0iJg/qDiy
+	 S6JQWVfI+wCvkJBQNdb1FuIuZ44aKr+KdTKlP4tULcm3VlymVGazLgDKI5hxxFxtRuQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796683305;
+	c=relaxed/relaxed; t=1796684779;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
-	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=jZhoJVFuMI/mmUdowD8SCJpnvFApdf7/bYh+kzbkXbg=;
-	b=CLaKxYO8DdqyUKPm3M+FtnY9DfI7DOWEbF7WHzpDoAajbLF39lejttGQvNkwf/iDqnB6
-	 JJKAXjntXTUaLNGAhpPhQ8rKj3KcGxvAU/Vo1OVtmHWdLEOGds0PAKpirdcFMpgaL2w0r
-	 lU4Q221N9qrMWbeDYpBRYSuVaSSZxnAg9iZ0k+TGA5OXtdOuoNrycd7/b7eXsyxROY/w5
-	 fOEx6oLnTM2LocqHkJeR3si1d5VI/c13ZtDtWfa02oQ51BA09UxwU7W9pRGOmSnXqONR8
-	 HSGRlUrWYAdRGyWSWZzexYKAiYs54hF94XQbINiFqFcX8xTRSoo4T+vE14EsnoE9UCw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=nTxJfACLUHgu4z3ibKQG+Vd2E7lN6jfkOZdIzWeHpEQ=;
+	b=HtChrPlfLp2B5AWBHvFkP7acc54N0G984YIm+0rIcp2GW3MfypN9kb8l26ynhcpRglpT
+	 QBlayDK0vr5t/ktzHEpsYVUU0MzmlQw8IkL7RkwPKXT/fiPZcTI3Qx4bq8P6kOxr4QFxC
+	 8niLGQz4X6p/CTlTRnXUK0mu1nKmogd2NNLof+fOHPVSvmiZJ7iYFBzIwr8iUS1n0Lbnx
+	 TgUIJdxqvAcwX5B5ezBZos4J8d41eWl3ihfkfZEJrhZWd2AjlpBDzVliEHb+HsZBPAo06
+	 34ZlyG1bJv+b0mEApg1q2Kwjgn0lgeYw6UC9zZrxeg7kb+tp8RsLdJ8UtY6TEL1Ggqg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796683305;
-	bh=jZhoJVFuMI/mmUdowD8SCJpnvFApdf7/bYh+kzbkXbg=;
+	d=lists.u-boot-project.org; s=default; t=1796684779;
+	bh=nTxJfACLUHgu4z3ibKQG+Vd2E7lN6jfkOZdIzWeHpEQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=tO8G9y5rIM9oij/OWEiQg4mrIeehD3MwH52QsW3WKKwUFgCLOB59D7D1KR+UgJDTC
-	 ZSglStkiAfDepdHuYgpiH2Mdr2jXP5owJbXkoku0YhhxijAS8HDMYgVK7kCb2BB160
-	 wjjbH0rhmDuStZyP8KIUmZ+0YwQ0jwkBbrNwNc0jwYS27nPqPoEmzlYH8Q+krY/R2Y
-	 GbA+gsWr2itCnFIrCRV4J/1UGn6TwLgWGLrvPGsokvowTRiRgoE7Mwv2cBBWiSbWgN
-	 K0U/fF7ESNVrHWpaW0rp3BYaEEIYakjiwZC4lZvxsXhONZHcSYCPFVn0izouUDY+2n
-	 VixWSuPMGdnxQ==
+	b=RAnZZSldEY4jxK7ZVsAVNPlAAp+Mvjbkp4WiQSteAUctfyksIgQiFPtQBCQelwam9
+	 hyT1xg42qnDOpcIEwIi7Bi6224fpUpMmVULEdJT30FpJSkZJZu8eCgvdO/e0Rserr8
+	 CKRqPSFCWZpUi6GWyJLhYdO5+Nt8RvGkUqZa06F+AjAlcswPEtixwgiTCn5uyY4AYU
+	 br59+vhMXsF3Xsy6gQ7r3csFTrKib+etPRkA8oNUjwEQdNDA+Fn42Es/xxg4eF6sHu
+	 C9qp7i/0+ZPrCLLuZzd69vLC3HNniorG0LfurxjKV8Q/csRjcbtyGAecPRAN2NmBpj
+	 lbHmXkPdfuI2Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CDD386067C;
-	Mon,  7 Dec 2026 22:41:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 6FE8B49E
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:41:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A0DB560659;
+	Mon,  7 Dec 2026 23:06:19 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 07E8B109A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 23:06:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 55D04810BF
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:41:43 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id EDC37401A3
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 23:06:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gKToypZEoHlv for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 22:41:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A89FB810BE
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2001:4860:4864:20::2c"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5H3YyfZVhf8q for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 23:06:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4DAF34019E
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::2c; helo=mail-oa1-x2c.google.com;
+ client-ip=2607:f8b0:4864:20::32d; helo=mail-ot1-x32d.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=WXND8226
-Received: from mail-oa1-x2c.google.com (mail-oa1-x2c.google.com
- [IPv6:2001:4860:4864:20::2c])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A89FB810BE
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:41:41 +0000 (UTC)
-Received: by mail-oa1-x2c.google.com with SMTP id
- 586e51a60fabf-4877837890fso1775337fac.2
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 14:41:41 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=MwrICtd4
+Received: from mail-ot1-x32d.google.com (mail-ot1-x32d.google.com
+ [IPv6:2607:f8b0:4864:20::32d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4DAF34019E
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 23:06:17 +0000 (UTC)
+Received: by mail-ot1-x32d.google.com with SMTP id
+ 46e09a7af769-862b3938d98so1971099a34.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 15:06:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796683301; x=1797288101;
+ d=baylibre.com; s=google; t=1796684777; x=1797289577;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jZhoJVFuMI/mmUdowD8SCJpnvFApdf7/bYh+kzbkXbg=;
- b=WXND8226TuRrs5EE/1pob8v27H6WZ+9VWHO/hkQtsDdHc7D4neNWl2Qi0KMktKsICt
- usRUuOGOok/mNbnGP7pPVMdia/fiKtcHSjargoF/kR0zzZMefRlkC4iiGBk54aUgEii8
- C5j6IPfAufRtysKW17FPNKgFXQzLHgOgvwAgrJmIHxPLRxxixbeCkgPjQ8fIzEZXEVJW
- fGNow66NgMH83/W8Md7heg1Nj/fnJ3hn/fzy1RPIpJWoheCsfWpek663dglufIxbafEJ
- eM4psSex6ib/fKsqhMJh63UTFXaEm4aihabv16exybKvfpYHCgt5S+f3eW9sbNMpxoEn
- Nb4g==
+ bh=nTxJfACLUHgu4z3ibKQG+Vd2E7lN6jfkOZdIzWeHpEQ=;
+ b=MwrICtd4eJHFVgxkf7r67fEeIfykamY5rA1s5afOYma0lvnPlbw96N5Fxm2NnOlVWH
+ eH62DnoHf+/DAROQA9iDIWOJMs+sdBKKSj+xAgcczSp/2TQiTLiHw2myglGIbAXeo7Ql
+ m1+jGS/+zSh7TIGao043Wzf8eoTm3z/W7K1tKOjgm75sCibG7vJzcqFgQ6n/faGCs19X
+ GyVoVE/j4092RwN+r303VotV3m2PiNChSMqMbmBFopwsPcGT0EU5ez7p9F5h8edRiUi8
+ 3DjJKDA4GlXBJmRlPRbX+gNtkirsNLhiI5+J2HGE0mKH56VdKe9BwjiiERO0+nm6BCg6
+ epkw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796683301; x=1797288101;
+ d=1e100.net; s=20260707; t=1796684777; x=1797289577;
  h=content-transfer-encoding:content-type:mime-version:date:message-id
  :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=jZhoJVFuMI/mmUdowD8SCJpnvFApdf7/bYh+kzbkXbg=;
- b=P4k+fLta2dC0Xf3grjAIiKzNXAd96HJuhudwZOc+q4uRdhrsSWRjUTRASlziCxDcUT
- gbDl3HubAwkn2RqhtWc5pNk/DX8eRUOzhtCvvmM/P+QL6lDHydlgfi4yNsSp2rvPrgDZ
- 7Gir1fLLuqXidxG+jb1POUB2IqJTvhyvWltyVerqTcoknsu5wYglUXhEqbpGYEU4pQZH
- 4uYr6s1emJOh2NNQpEGrYkYMWp6Ezgx/26k1fD+JamZRGKmnq0bcwQQkYgqYo0pwFEyT
- F/NHxfmBRyRGzuvy9mOL/DCHp3fY62h3lX97HAQjPySqUaumuqckI4EVnowr/H304fMG
- qD2w==
-X-Forwarded-Encrypted: i=1;
- AL+hErErU5Nu16R7GSfQPQxk5G5BN+9usBrkpzS3tLhMQwsAgXapxf2DNV65BkPbZo8FsMZ028ofNaY=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z8VW6Jo45IYuaHiZFelP0zSCbKz7uU7eVNytbVUQmbfNdiEFTsD
- mWnEqhujXHtgB0YILTyFO+jb5CK7MJzbJSuf00i81NkI5rAm5He+GJdo1O2OUYbNinM=
-X-Gm-Gg: AZFdTZfAO7gwxNVSL82MR8SLqbj3YvH2EZ0N3IfOuF8wGogPEYcKpHzzd7J6G1GqXqn
- /RBm8WBoPAGi/qJuUUMcdzL7Q4hVsArd/uh5XAqxknob59lthL28q3TkTx8AokqBp9ou2TpQRii
- hcg98ERPHZVuE4pPtSmZGe5jtZTu7OW0WU9CW5iTKx8yys/LPoFoeelQiQIfVOAFypoznagAJWd
- Aci7vnPo9MV8RnKCyX6/BvgnVzbBJf83rbKZ4VBu4g2+/YcTBYz6VEX/PoUf6p4jCLjxSR5ItjC
- sPOBKi493EQul4QrMRZ1t/os+CDisf5bK6FJJ74OTLcGtg+zRWVOLD7Gt8NlTUiMVuwO1QwtTbQ
- UeMX4rvPaGbeBhtnrlW5qMSEtLyK4hqCumWUarOp7lLfkqc33xCTuWAOjCaQ9uz08nmoL9MxVwU
- hg3YqWIgULJSrFFETJJhXEBlH8SmR5ZXgfLbbY+NDHnOlFsN87BVGfpkbR52D72jefbxDJ2uyn1
- N6EyjlV/CpPu4giw0LkMwjGiqa9d8q1S7u/4FfyAzZFb3LDmtEo6Cb0pgkSY2iYH0QW17CEndo9
- M69z40XqXQX6M030+dwj2TyoaL5/nRE2dYRTFTBnGWwinvPOosa9DPEG
-X-Received: by 2002:a05:6808:e85:b0:573:b76a:32c8 with SMTP id
- 5614622812f47-57f207c8455mr10503046b6e.42.1796683301043; 
- Mon, 07 Dec 2026 14:41:41 -0800 (PST)
+ bh=nTxJfACLUHgu4z3ibKQG+Vd2E7lN6jfkOZdIzWeHpEQ=;
+ b=abdK/uci1N1+uqorst15GAfPvr8c2KGKxKsde9TMF6hn4u8D58dNgti3Dkw0n36Lkp
+ EIROb2ZS3YpgEzmWExcyUO/2DPhNJchLBCR4jphiL0lGtlyv943rqQS1ngpUikiW7Nra
+ W69Gr/C/o8kckzb/Afj8q0+X3B326XbUJLZ8NTZPKLPMeijaZC8/J/aC5ESIKKQVWdTu
+ mP1bzty4VFUgM8tfIU35cus4MNy5hcWkAX3JmkAo3oEzMcbTDumFs2l709pIuQnrY1VK
+ 466Sa73ujDBCPsxj1WTYtpVc9rowTr3vB4CemdvSxsbxlfcF/uuesOUmBKILet1nRY/N
+ oP8g==
+X-Gm-Message-State: APuU4Z9xFJm8uZME+38QGdvvSjUo7BMiDVmv/MhJOJQkYUGJPzf1QZhn
+ 4/peTWm+JgcB8dAuDpIt6JhnsvoLEXuB4l+v76l2Bp2w52av6nFtuGs4jMWRFMYMHV8=
+X-Gm-Gg: AZFdTZf5C/Zza/9VVgRgThu9SqcMGT3mQmGkOXMJIHwsSzKFmY8M7gD+y23IbcJQ58Q
+ YPQQVPC6CTVRXaAB5sQkPZf7Tl0pEEodhD3bX2YUxsyP/Uc0Vbg4+aybIpfYkCpmdE9umEhnIFJ
+ OBoSDWSg8Qd2peDTrrpEWIv+6E+NtOpydP6KUXFdjMyfKk2BUirBrViWzJ85K4HNNBcnkuuKOow
+ lTg6hzCfoMhGsjfV3BUOsF86L8MH0o3SNr4ifcwD2JUxtyVc7etGs8ccPMSYaOGGfIDCWJNiqFZ
+ F2nFPFgp0JH++a8SKNt0rT8NlQJm50XWpaQpb5je196KMLIulvnvvQxbT717S6vEhnWyw5LD2Om
+ EfC85ViHds6cjImVCVG5DxQ6nvl0JVLJhxwV/gpLPHIro3TtYExX4czZJyFPI9Pz86zSPRaHy2s
+ rGyAaL/F1oyS/Ct4bWDspmk9tmCQHtdLXeO++SI5f31GH57Rm5fD/fYf7HBDb/3zjLRDWIzhvn3
+ 3KoAqQKBDPaeCQPNADmxf28Pnzdy+Y5pKhNw+3J2SxXftQOCCNSahZoD6msilMPAKNoZSA9mKGk
+ EKli+NAsYXFusI/UJ0vGn+FjN79pDrzNfSs=
+X-Received: by 2002:a05:6820:1381:b0:71b:817f:63aa with SMTP id
+ 006d021491bc7-71bf2071a4emr9824120eaf.30.1796684776843; 
+ Mon, 07 Dec 2026 15:06:16 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:976e:cf51:d4bd:f446])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57f1f664f91sm8920778b6e.5.2026.12.07.14.41.38
+ 586e51a60fabf-4e3c1443901sm8496912fac.14.2026.12.07.15.06.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 14:41:40 -0800 (PST)
+ Mon, 07 Dec 2026 15:06:15 -0800 (PST)
 From: David Lechner <dlechner@baylibre.com>
-To: GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>, 
- u-boot@lists.u-boot-project.org, Chris Chen <chris-qj.chen@mediatek.com>, 
- Carlo Caione <ccaione@baylibre.com>
-Cc: Heiko Schocher <hs@nabladev.com>, Ryder Lee <ryder.lee@mediatek.com>, 
- Weijie Gao <weijie.gao@mediatek.com>, 
+To: Tom Rini <trini@konsulko.com>, Macpaul Lin <macpaul.lin@mediatek.com>, 
+ Raymond Mao <raymondmaoca@gmail.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>, 
  Chunfeng Yun <chunfeng.yun@mediatek.com>, 
  Igor Belwon <igor.belwon@mentallysanemainliners.org>, 
- Julien Stephan <jstephan@baylibre.com>, Tom Rini <trini@konsulko.com>, 
- Lukasz Majewski <lukma@nabladev.com>, 
- Macpaul Lin <macpaul.lin@mediatek.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-In-Reply-To: <20261123-ccaione-upstream-mtk-g720-i2c-v2-0-7d3f843db7ef@baylibre.com>
-References: <20261123-ccaione-upstream-mtk-g720-i2c-v2-0-7d3f843db7ef@baylibre.com>
-Subject: Re: [PATCH v2 0/8] Enable I2C on the MediaTek Genio 520 and 720 EVKs
-Message-Id: <179668329100.2113561.10079995098959153509.b4-ty@b4>
-Date: Mon, 07 Dec 2026 16:41:31 -0600
+ David Lechner <dlechner@baylibre.com>
+Cc: u-boot@lists.u-boot-project.org, 
+ GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>, 
+ Julien Stephan <jstephan@baylibre.com>, Carlo Caione <ccaione@baylibre.com>, 
+ Steffen Dirkwinkel <s.dirkwinkel@beckhoff.com>
+In-Reply-To: <20261116-mtk-mt8189-tfa-fdt-v3-0-ca423d2d8038@baylibre.com>
+References: <20261116-mtk-mt8189-tfa-fdt-v3-0-ca423d2d8038@baylibre.com>
+Subject: Re: [PATCH v3 0/8] mediatek: mt8189: apply the DRAM description
+ from the bloblist
+Message-Id: <179668476105.2113561.18264327659600431182.b4-ty@b4>
+Date: Mon, 07 Dec 2026 17:06:01 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1420; i=dlechner@baylibre.com; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1503; i=dlechner@baylibre.com; 
  h=from:subject:message-id;
- bh=EqBQtF9E3YJiJJsUiHSKNgIA3xMkdn9KigCWILleqTg=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFzYcO5QLqsQGnqnD+KbUuGWz3TTXJ33SlIkXG
- 4Oh0kxYElmJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxc2HBYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/Ah3YH/iZT8zo+RY0kJwxnqQcPkLFepi0/6rnXw89IlI4
- XJhFDRdWZ7oGHeiVpo6rSf1jVnPcIsOzTzZc1GHr1BEz3N5phoS3omnJ7g//mSBIxpGaACxqgGR
- 0K4e1SD5fMbkaOZJ2W416srDH9oWz2rBCIy8EvjSOR7RPCw6PrgFrn7Rcmpw2UGFJNFIqXis03f
- X0F0px93deC9GGGTSaod7UnSyvup9wep4/Nr0imoQTHEroEIsAwC/pjZ7EeCSd4sCtXk7CB/ZXo
- 56c4mp+yToXUcZggL5bPu2gVvi/PKIbCDVDlfahNpf8vO0Ct8hVjV3/6A3f58llrf/BUKoDofvw
- tqus=
+ bh=2UJlcDbBY3JVe9GOMv6H26OmZbrZjuz3d0/anVWJYxA=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrFzvbiBwWnKB/vEReh8UTnxUM4RoM6vUwtqhBA
+ ZeX/HlFOVmJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxc72xYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AjesH/3lPNMZQ5Z8SH7CWAamUZpvFt83r9+qqyZ+nAhp
+ jl+czty3iOouENXlMoYEW2oqZ7nfomWh2AykdoVojDceStVeNI7VU/510bXMxztQwYtx6c75Dzs
+ cgMTAPrrlZIiC2U/jHPk/8IdWoSdvZIIzXdYo3nRiIwkT5k/6sPCpiqJ6ns1uuuAzdFOiPpxT5k
+ iCk0CYOjnG2ssOoHb+TWxDyBIjWeKkX3EjccsBZ7l6lGlUdkhfbMLn66x5pG9H1DfClHVL81df8
+ bEC3X88sOQtGfLHuGkqQfHOh+gD51Yb5Kx2PicgvupVyFLlGW00yc9dbBh29rc9WpUxzsuHEXMB
+ eUQY=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -185,34 +183,34 @@ X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 23 Nov 2026 11:22:15 +0100, Carlo Caione wrote:
-> Enable I2C on the MediaTek Genio 520 and 720 EVKs
+On Mon, 16 Nov 2026 16:32:41 -0600, David Lechner wrote:
+> mediatek: mt8189: apply the DRAM description from the bloblist
 > 
-> The Genio 520 and 720 EVKs share the same I2C wiring: an MT6375 on
-> I2C4 and an RT1715 on I2C5. Add support for the MT8188 I2C controller
-> and enable both buses. The series also fixes clock gating, pin pull-ups
-> and DMA buffer handling.
+> On the Genio 520 and 720 EVKs (MT8189), the DRAM size and some memory
+> reserved for the DRAM controller depend on the DRAM fitted to the board.
+> The devicetree built into U-Boot can't describe them, but the DDR loader
+> that starts U-Boot SPL has this information.
 > 
 > [...]
 
 Applied to mediatek-for-next, thanks!
 
-[1/8] i2c: mediatek: align DMA buffers to cache lines
-      commit: 45430a774ea35944f7f151ca2838f4217785947c
-[2/8] i2c: mediatek: skip DMA for address-only probes
-      commit: 7f14b2c99462d008a637fcd53d4329fe59d6698d
-[3/8] i2c: mediatek: support 36-bit DMA addresses
-      commit: 7454578809441fbe2ff62009c3460ab23b85d629
-[4/8] i2c: mediatek: support the MT8188 controller
-      commit: cf0e371b055cb2997d84d313d024e3f8e1dbf9ad
-[5/8] clk: mediatek: mt8189: index I2C gates by wrapper-local ID
-      commit: 8d79d934dd46ce9d9794b82529d8f83b56073ded
-[6/8] pinctrl: mediatek: mt8189: fix the I2C3-6 pull resistor offset
-      commit: e9544a870b329029d0986d01df32010fc7344903
-[7/8] arm: dts: mt8189: describe the I2C controllers and wrapper clocks
-      commit: fcfb1197a5764a0270849f350dd01e4f0ae16731
-[8/8] arm: mediatek: enable I2C4 and I2C5 on the Genio 520 and 720 EVKs
-      commit: 780a209f9bebc04171e22257e1aaa54767d44c21
+[1/8] bloblist: limit BLOBLIST_PASSAGE_MANDATORY to U-Boot proper
+      commit: f3e57109e0dea6ecf69ea1349725ec196d66e861
+[2/8] spl: add the devicetree of the next phase to the bloblist
+      commit: 73d2defbf0b79c728ed95256921a6aeff527a93b
+[3/8] configs: mt8189: enable bloblist support
+      commit: 4b4968924c137f5f3b146105b3d33170937a53b9
+[4/8] arm: mediatek: require the DRAM description from the earlier boot stage
+      commit: eb6430e0ed727097d418d9227eb5b0c47ed685a4
+[5/8] configs: mt8189: pass the DRAM description from SPL to U-Boot proper
+      commit: a4d8abbfb4fdec9562ff6562f14a100dacf41b02
+[6/8] arm: dts: mediatek: drop the DSI reserved memory on Genio 520/720
+      commit: e8a8fca12820b52065cf907d899a50b4d1fd468d
+[7/8] arm: mediatek: pass reserved memory on to the OS
+      commit: 6c45e3788c180e43c282eda9400208b2fb90307b
+[8/8] doc: board: mediatek: describe the Genio 520 and 720 DRAM handoff
+      commit: df2062439688f7e6f4ecbfe6742a7337f39573f1
 
 Best regards,
 -- 
