@@ -2,126 +2,167 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BEF0606A322
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 13:16:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2A0B606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 14:35:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xpTA6Feo;
-	dkim=pass (1024-bit key) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=iW5EmhNG
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=i2wep26r;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=G+ntFfzd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DAEC36077B;
-	Mon,  7 Dec 2026 13:16:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A237660717;
+	Mon,  7 Dec 2026 14:35:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kqC66FYgDVWL; Mon,  7 Dec 2026 13:16:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org F408960715
+ id EWxToAjtwc8A; Mon,  7 Dec 2026 14:35:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AF253606F2
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796649360;
-	b=TamLG+oM+XDgYGuH2RBcRl8iYYnEsgyU6WELxM3PaFo7IIm8oMxpSvzt798zfGd0rasI
-	 NFBF/gtd9WW7N3H2Q89Gow5eeCa3bcEmSMQIqA0cDWNpcEG6eymG5zKZHPa/YPivaXa1M
-	 2TI34v6GL/CZ8XlXQZz2Vth3ZrE4K8tTRKFDNOkvc4wXuLpowodKt6B6EkTFlKqS3J2cz
-	 gog/WYPy58AOLXkAbh12JnNkhDCkbwaEiyQbx3X9u/7TXh6GfIqIxMDlO1j5iUbTMQy0/
-	 2JYvJUETYmrWEJyKZr0kWF+TLc9Guk0HVoaWsZoVNi/f2AYb/92h61oqbWdU5Ib2Vuw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796654148;
+	b=RmzqCVpYy/cYn/mQ9PPL0KrgcY5d5Obf7xMk6ezU1lb1cuvs8Dv2h+kypeoSpKjMRaf9
+	 30+sTExSDwpBLNfpbGsSALtCc50yV9JtERanKkgeNSsXwflXD1iRezBzez3aeXAoqB7YN
+	 5qS9zLXds/gXlWBQIANwDzIuNchdRIuMpLBSiBjkrd6nSbggxFgGKSAIvw4Hse2XTac5J
+	 DXW8TYc0CNh8en7vcWQKd7I2SKGweXz3TnzAAVI6FT23WkPCZ2fuYNGrv0UMx9jm/mTO3
+	 oirKtBD42zp/p/SDG9VcFmB9DkF9bOaHJgOEwzVfCndZT2ymvpdXiCDyx77EWlIzZhg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796649360;
+	c=relaxed/relaxed; t=1796654148;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam:X-Virus-Scanned:X-Virus-Status:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=xsze9XioJ3/OorS4S1esKj5aKCN0uWPTvYThz64R/pc=;
-	b=tJ0o1qY4j8irLsutceRr3FLmj72q55rmUIgNBrrm0NFuvS9+qqxD/6RGMZZoCQOvrRts
-	 4tZzXrp1Gl3YWUz3nd/SNBYiHuxpU7Kq66cZwLnOeubUWqK4pYAWs6+2ogdirx48FBrsc
-	 j2jtrZ7EA2BFc3VgxReB3TEpOnLLLn2dsLtJWnuArbMS5jwTXtTg7ed2EqJRbUwx09SLa
-	 D10hJT/9ZOgWSIHO9EYexGR/CCjpz7HSd5VoKVBBAcAEG64YgX31JuhMWU3Zq17c/JxiA
-	 QdweA3FhBDHRx20/sbvR8SFwPH7B19pax5Lo9MwgwcukyVZ5m2FZIE2gINevzIU1vcw==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:Autocrypt:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=cz902pDFec82TYpzhDCXkKq4YPjw93Fca8psTVMI1QU=;
+	b=quq277HHRnzdwJc2mEFYxfjoCXZwjMr5khgZCVeqYpI9mQoOQbo+l8wCwH1gMTIQ8dke
+	 b08YY0bwNcX3lIcUhbht0oZuMRoixiBkhcPeEinx16weM6wBKZSfboPaJHfKGdQYAVWWN
+	 tni0QDphAdcuP+y50dzKLMi+/m48/i/BXBngJ2TiB2DRajjNlF6z2ymbN/g2CX9gq4gjE
+	 gA+5h3EapvpOmLOmjgTwe28h/jEA5rZWGCzv3veu55wB9MtE27tgd2vTlVNYXBJrDbgIv
+	 smCw0IjbcdZaAcUAYC7aGiGyJYEIaaoWHlcUsU22gMUR1zmKySpRCeNqH6xbwUUQzDw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796649360;
-	bh=xsze9XioJ3/OorS4S1esKj5aKCN0uWPTvYThz64R/pc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796654148;
+	bh=cz902pDFec82TYpzhDCXkKq4YPjw93Fca8psTVMI1QU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xpTA6FeozGkxGXUWP/OKhydVab9aqUpMaUY+lytSZthMFab7FOOTYFlHIghh/dWJ6
-	 +E88qk2dbTx2qNTXuasri/lhy60h50gOz6rmJw9HJOfLY+9wBkvXpXluNG2mx13kxK
-	 WHCghWlZXK7oy61k6WWEaWFrTCuaA9AUujYwreGsUSSwW47ONJdha1DC/jbRrY5yaK
-	 /TYFFf1Yp8yrs9TpNVDqENMd8xrrzQRR282CEEECPxR2tV+D4ecD2crBDkc25XfWgB
-	 b411/vyOTL7O5adCnxHmdG3Prh6xjTJ3aeX0kLmFv1p5CwxJVacpIc84cwehqrjIlU
-	 enCAEjdWMFihw==
+	b=i2wep26r8OEhEFi3xG5B6ZszQu/eIwY+iqbjWULgWJ7mJdjcEG1qN4QS3Z/6agS3a
+	 pM3UbjgZuTc2dnoylm2AQYhtwJspWCnynIUtIqcOSUVtgXZvEZAl67Fa61rZr0ktTd
+	 KL2LB1cZ9RbIWyCCQNlnbHJNZ1gK357R2+jCyN6JU7BHRVHriwOg9BeY2kW+t3mBXp
+	 Zj8VFsgNOoZkIfkSC2xNi/QkI1/zgZixETFykYGpM5BpgneU3LaJieg5XdvfGX7+yl
+	 WFWRm1Ohgh2+Zdn269g1RuiMqhMHv8NtLdjhLddPMXyVoKbevWM+8scmrsN0nPtw4i
+	 l0gulHWJ3WTCw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F408960715;
-	Mon,  7 Dec 2026 13:15:59 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4EAE02FF
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:54:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AF253606F2;
+	Mon,  7 Dec 2026 14:35:48 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C9F1E2A8
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 14:35:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 404F440652
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:54:55 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id AF9A880F86
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 14:35:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id F4WkTZqiDP68 for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 12:54:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1E39A40651
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
-X-Comment: SPF check N/A for local connections -
- client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
- envelope-from=minimumlaw@rambler.ru; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=rambler.ru
-Authentication-Results: smtp4.osuosl.org; spf=fail smtp.mailfrom=rambler.ru
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256
- header.s=mail header.b=iW5EmhNG
-Received: from phobos.denx.de (phobos.denx.de
- [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1E39A40651
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:54:48 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id DFC6F844F6; Mon,  7 Dec 2026 13:54:45 +0100 (CET)
-Received: from carlos102.mail.rambler.ru (carlos102.mail.rambler.ru
- [81.19.78.5])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id B2CE983108
- for <u-boot@lists.denx.de>; Mon,  7 Dec 2026 13:54:38 +0100 (CET)
-Authentication-Results: phobos.denx.de; dmarc=fail (p=quarantine dis=none)
- header.from=rambler.ru
-Authentication-Results: phobos.denx.de;
- spf=pass smtp.mailfrom=minimumlaw@rambler.ru
-Received: from localhost (localhost [127.0.0.1])
- (Authenticated sender: minimumlaw@rambler.ru)
- by carlos102.mail.rambler.ru (Postfix) with ESMTPA id B03E0330375B;
- Mon,  7 Dec 2026 15:54:37 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
- t=1796648077; bh=xsze9XioJ3/OorS4S1esKj5aKCN0uWPTvYThz64R/pc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=iW5EmhNGavM+OZc1sUBNJ+HFllwPYK0HjqYrtk2/Bz7XtvyePO9RC09KyyuhH/u0o
- iGwIIarUd79TtRbQZ3usSCwC0qmFCwxHGcGCQrr7MGrfTZ292w41JDx4H7BoILExbH
- 89aCbgkUj37PY/h743mjOVicji8ZRBVCn+y+j6lw=
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-To: u-boot@lists.denx.de
-Cc: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-Subject: [PATCH 4/4] board: firefly: roc-pc-rk3568j: add SPI flash boot support
-Date: Mon,  7 Dec 2026 15:54:29 +0300
-Message-ID: <20261207125429.53160-1-minimumlaw@rambler.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207095117.236795-1-minimumlaw@rambler.ru>
-References: <20261207095117.236795-1-minimumlaw@rambler.ru>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gfb_nIRAvJzm for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 14:35:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3BB1E810E9
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
+ envelope-from=clegoffic@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256
+ header.s=google header.b=G+ntFfzd
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3BB1E810E9
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 14:35:43 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4bb72b44a97so25457045e9.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 06:35:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1796654142; x=1797258942;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=cz902pDFec82TYpzhDCXkKq4YPjw93Fca8psTVMI1QU=;
+ b=G+ntFfzdamAo2ip0J5Isajf3616D55rpJjC4698vz9Ru4wEJ5y9CIaHlmZQFqU4eEG
+ 72RxVkdNk3F+MwvKyKpEuDh43/2v6LdfGVzdVzGvTrL/OEiQcd/mCUwryrRB4hZnB7lo
+ aodsR3bBTu+Ay9eQ0vo2gfbGxw79qrm2Tign5/poI+2qoCpopz1qqxzf6DtS1+Nbp85j
+ qzp6uWAt9wTbtush0V2/GOC0AJ4MxuUUJHSuhFD8K7udMS705NBFGzwxR+9J7/Kwmi4H
+ /8YjhkL3TmO4VIVs/clnvEfkFL20yUwTQp+09EZdDejfawkYgbVbcZEwE5o5Uzwa6hsY
+ NtsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796654142; x=1797258942;
+ h=content-transfer-encoding:content-type:in-reply-to:autocrypt:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=cz902pDFec82TYpzhDCXkKq4YPjw93Fca8psTVMI1QU=;
+ b=f6YU+ecYkQtR2dzQgvNsha4gY69g9dpLpSO02zBZ0ZConEsM8Sj92Gw+sZFhGN7cB/
+ N9zRR1Ql1REo9gPAqzX789b6FPKuM+7CIzornnFyO4HMY5tCeKe7yFKTh/fu4Yq3TZL2
+ aRnOCaUgk7CCac+4aaLj1XFvOh6SFM+ll26fW5ASpYrDOFq5NH3wrtoKRxHdVwjD2XxS
+ NvN37Wm3bYYusgHt5H8Yx1Hn3QhM2ufp6YsoGB9jtzQ6/hWl3dTUPb5OiLKtVQcvjypR
+ cQFxYFILkSzGHgL1DBNfwu9N5E6C7P++sCybZxmIW/rtTlt2KUVmXWNZthFNRltkBKEA
+ +1KA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGRCmuoFhagjs9hlsGiCf3aL13P5lNrcbs2tPR4DwwM8t/beQtaG1TxiWFrY+a6B9Co/A8jS9s=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+daXuH+fDh6QATfehtu1nEdUXqowMlWxLa42+oW1kL1b4Sjxmp
+ dwYyyI/6HrfAdxyVPaO23Xd89tSlE/2I2SPUCw7SatthbV92IHvG5P/sc+cw0NWuLx9oodvPE5k
+ Sk8qaZ4ZH7w==
+X-Gm-Gg: AZFdTZf9pW+yxj2cpnzVmW08n8Ovq3a/nq8zVAwq8Q+KDaQS0vN8Cp+3F+611/I7xjs
+ X1qp5UjwkstuX/k4zpI96+haEDFkDd8QajoobLkzo3augZ6zYGtxlsmEEOFVD0d7sH+8AP1Wsqp
+ GGjefHd3jiFILztd0V4vhWRcvKuvv8MxtTW2umOvBgSrgyFBkzQ3hZ8ugOrTEr3UPRyIUNewKyF
+ EP8xEHsUloAQvQLDmPGZFYXzWSXB7AcWoO4wfjoBOS+VyU9PlKo4RG2c7YoUrGYBhN36BvqPGba
+ MDuoRzSND7zXacIEiV13tBzFjkfNxqY8P6UMZwvRhvsJXnrqPWeHxSiIAotbUPzp/C74hoGvTQA
+ jK9Vr4KAiYFm+c3VXnkEf2u11YmRiRf/JfN8Ij+QLRxBbbzHo1efMtMrds3Sdr0jlIzXI15FQvM
+ cjjR8bYpVETCWxagDilqyaHglDBvy19Y9Jj8NxO4tN6/G8GTHksy/R2IIZ0+FxySXA5xfMdAGKY
+ FT2F0+dw72A0zMVu1gpBFDavHU2ulS/gJlM95+tG0ijhC/F2OIQ8DbXbufqoLZs+CmqtfywLxn1
+ p5/SLplvMW/BSCzXcFj4GGCGTidQCSwXWiWJ5m8iLcFKEHnqnxbe0qMtc7lwcdxHrZ8ikfiXfwJ
+ uIw==
+X-Received: by 2002:a05:600c:2307:b0:4b7:6942:39bd with SMTP id
+ 5b1f17b1804b1-4bbeb8eb2a0mr159441985e9.26.1796654141729; 
+ Mon, 07 Dec 2026 06:35:41 -0800 (PST)
+Received: from [192.168.1.62] (140.30.66.37.rev.sfr.net. [37.66.30.140])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4d1723b8b6fsm25891316f8f.10.2026.12.07.06.35.41
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Dec 2026 06:35:41 -0800 (PST)
+Message-ID: <0e93d02f-c708-434f-8f9f-4cac16e393e5@baylibre.com>
+Date: Mon, 7 Dec 2026 15:35:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] configs: rcar-gen5: Enable env erase on the Ironhide
+ Cortex-A U-Boot
+To: Marek Vasut <marek.vasut@mailbox.org>, u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Nobuhiro Iwamatsu <iwamatsu@nigauri.org>,
+ Aristo Chen <aristo.chen@canonical.com>
+References: <20261026-clegoffic-env-flash-erase-v1-0-18777abd1bde@baylibre.com>
+ <20261026-clegoffic-env-flash-erase-v1-3-18777abd1bde@baylibre.com>
+ <976abcd3-f947-4273-ac2a-97f7eb10f367@mailbox.org>
+Content-Language: en-US, fr
+From: =?UTF-8?Q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>
+Autocrypt: addr=clegoffic@baylibre.com; keydata=
+ xjMEafx9bxYJKwYBBAHaRw8BAQdAtc85GIwDXLz0rh9thWXC80Lji0otVDVncXT4qaS4j1fN
+ K0Nsw6ltZW50IExlIEdvZmZpYyA8Y2xlZ29mZmljQGJheWxpYnJlLmNvbT7ClgQTFgoAPhYh
+ BJjMiHuM4ZUwFqUPr36EW4KtCh6TBQJp/H1vAhsDBQkJZgGABQsJCAcCBhUKCQgLAgQWAgMB
+ Ah4BAheAAAoJEH6EW4KtCh6Tt+sA/jVC35rY1npFlOy7YnncTdrID8Qf855JA78IzXgvzpGp
+ AP9FkuuT80m66PP3DvgYX9kVnG17mSDKO0+v2W18v6ZgCM44BGn8fW8SCisGAQQBl1UBBQEB
+ B0DMwF4u//aQyzsFlO8rPJ/cqsAuPH80IeIA3HOEo5mlVgMBCAfCfgQYFgoAJhYhBJjMiHuM
+ 4ZUwFqUPr36EW4KtCh6TBQJp/H1vAhsMBQkJZgGAAAoJEH6EW4KtCh6TdSgBAMDS0MiWCivt
+ LjzZc9bs+P/xdXywUjDKq3lpQGJ6vZ0GAP9vI6DnN7vwVK6jt6/+0aBGkog5Ura9+WwRFEdM
+ vLfPDQ==
+In-Reply-To: <976abcd3-f947-4273-ac2a-97f7eb10f367@mailbox.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Spam: yes
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
-X-Mailman-Approved-At: Mon, 07 Dec 2026 13:14:56 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,262 +172,47 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_NONE,
-	UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add U-Boot device tree additions and a dedicated defconfig for booting
-the Firefly ROC-RK3568-PC (Station P2) from the onboard SPI NOR flash
-with U-Boot environment stored in SPI flash, PCIe/NVMe, SATA, USB
-keyboard, and VOP2/HDMI console enabled.
+Hi Marek,
 
-Signed-off-by: Alex A. Mihaylov <minimumlaw@rambler.ru>
----
- arch/arm/dts/rk3568-roc-pc-u-boot.dtsi    |  83 +++++++++++++
- configs/roc-pc-rk3568j-spiflash_defconfig | 139 ++++++++++++++++++++++
- 2 files changed, 222 insertions(+)
- create mode 100644 arch/arm/dts/rk3568-roc-pc-u-boot.dtsi
- create mode 100644 configs/roc-pc-rk3568j-spiflash_defconfig
+On 11/4/26 6:08 AM, Marek Vasut wrote:
+> On 10/26/26 3:41 PM, Clément Le Goffic wrote:
+>> Enable CONFIG_CMD_ERASEENV so that env erase drops the environment saved
+>> in the eMMC boot partition.
+>>
+>> Assisted-by: Claude:claude-opus-5-5
+>> Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
+>> ---
+>>   configs/r8a78000_ironhide_defconfig | 1 +
+>>   1 file changed, 1 insertion(+)
+>>
+>> diff --git a/configs/r8a78000_ironhide_defconfig b/configs/r8a78000_ironhide_defconfig
+>> index 527d338a663a..bb11166092e1 100644
+>> --- a/configs/r8a78000_ironhide_defconfig
+>> +++ b/configs/r8a78000_ironhide_defconfig
+>> @@ -16,6 +16,7 @@ CONFIG_CLK_COMPOSITE_CCF=y
+>>   CONFIG_CLK_SCMI=y
+>>   CONFIG_CMD_CLK=y
+>>   CONFIG_CMD_ARMFFA=y
+>> +CONFIG_CMD_ERASEENV=y
+>>   CONFIG_CMD_MEMTEST=y
+>>   CONFIG_CMD_SCMI=y
+>>   CONFIG_CMD_UFS=y
+> This should be enabled in configs/renesas_rcar.config once , not for every board separately, that only leads to inconsistency.
 
-diff --git a/arch/arm/dts/rk3568-roc-pc-u-boot.dtsi b/arch/arm/dts/rk3568-roc-pc-u-boot.dtsi
-new file mode 100644
-index 0000000000..68e21a7fd1
---- /dev/null
-+++ b/arch/arm/dts/rk3568-roc-pc-u-boot.dtsi
-@@ -0,0 +1,83 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+
-+#include "rk3568-u-boot.dtsi"
-+
-+/ {
-+	aliases {
-+		spi0 = &sfc;
-+	};
-+
-+	config {
-+		u-boot,spl-payload-offset = <0x60000>;
-+	};
-+};
-+
-+&fspi_pins {
-+	bootph-all;
-+};
-+
-+&sfc {
-+	bootph-pre-ram;
-+	u-boot,spl-sfc-no-dma;
-+	#address-cells = <1>;
-+	#size-cells = <0>;
-+	status = "okay";
-+
-+	flash@0 {
-+		bootph-pre-ram;
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <24000000>;
-+		spi-rx-bus-width = <1>;
-+		spi-tx-bus-width = <1>;
-+	};
-+};
-+
-+&cru {
-+	bootph-all;
-+};
-+
-+&pmucru {
-+	bootph-all;
-+};
-+
-+&grf {
-+	bootph-all;
-+};
-+
-+&pmugrf {
-+	bootph-all;
-+};
-+
-+&vop {
-+	bootph-all;
-+	status = "okay";
-+};
-+
-+&vop_mmu {
-+	bootph-all;
-+	status = "okay";
-+};
-+
-+&vp0 {
-+	bootph-all;
-+};
-+
-+&hdmi {
-+	bootph-all;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	bootph-all;
-+};
-+
-+&vdda0v9_image {
-+	regulator-always-on;
-+	regulator-boot-on;
-+};
-+
-+&vcca1v8_image {
-+	regulator-always-on;
-+	regulator-boot-on;
-+};
-diff --git a/configs/roc-pc-rk3568j-spiflash_defconfig b/configs/roc-pc-rk3568j-spiflash_defconfig
-new file mode 100644
-index 0000000000..760325edc8
---- /dev/null
-+++ b/configs/roc-pc-rk3568j-spiflash_defconfig
-@@ -0,0 +1,139 @@
-+CONFIG_ARM=y
-+CONFIG_SKIP_LOWLEVEL_INIT=y
-+CONFIG_COUNTER_FREQUENCY=24000000
-+CONFIG_ARCH_ROCKCHIP=y
-+CONFIG_SYS_MALLOC_F_LEN=0x8000
-+CONFIG_SPL_LIBCOMMON_SUPPORT=y
-+CONFIG_NR_DRAM_BANKS=2
-+CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR=y
-+CONFIG_CUSTOM_SYS_INIT_SP_ADDR=0xc00000
-+CONFIG_SF_DEFAULT_SPEED=24000000
-+CONFIG_ENV_SIZE=0x10000
-+CONFIG_ENV_OFFSET=0x800000
-+CONFIG_ENV_SECT_SIZE=0x1000
-+CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3568-roc-pc"
-+CONFIG_ROCKCHIP_RK3568=y
-+CONFIG_SPL_ROCKCHIP_BACK_TO_BROM=y
-+CONFIG_SPL_ROCKCHIP_COMMON_BOARD=y
-+CONFIG_SPL_MMC=y
-+CONFIG_ROCKCHIP_SPI_IMAGE=y
-+CONFIG_SPL_SERIAL=y
-+CONFIG_SPL_STACK_R_ADDR=0x600000
-+CONFIG_SPL_HAS_BSS_LINKER_SECTION=y
-+CONFIG_SPL_BSS_START_ADDR=0x4000000
-+CONFIG_SPL_BSS_MAX_SIZE=0x4000
-+CONFIG_SPL_STACK_R=y
-+CONFIG_SYS_LOAD_ADDR=0xc00800
-+CONFIG_DEBUG_UART_BASE=0xFE660000
-+CONFIG_DEBUG_UART_CLOCK=24000000
-+CONFIG_SPL_SPI_FLASH_SUPPORT=y
-+CONFIG_SPL_SPI=y
-+CONFIG_ARMV8_PSCI=y
-+CONFIG_PCI=y
-+CONFIG_DEBUG_UART=y
-+CONFIG_FIT=y
-+CONFIG_FIT_VERBOSE=y
-+CONFIG_SPL_LOAD_FIT=y
-+CONFIG_SPL_LOAD_FIT_ADDRESS=0x10000000
-+CONFIG_BOOTDELAY=5
-+CONFIG_USE_PREBOOT=y
-+CONFIG_DEFAULT_FDT_FILE="rockchip/rk3568-roc-pc.dtb"
-+# CONFIG_SYS_DEVICE_NULLDEV is not set
-+# CONFIG_DISPLAY_CPUINFO is not set
-+CONFIG_DISPLAY_BOARDINFO_LATE=y
-+# CONFIG_CYCLIC is not set
-+CONFIG_SPL_MAX_SIZE=0x20000
-+# CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
-+# CONFIG_SPL_SHARES_INIT_SP_ADDR is not set
-+CONFIG_SPL_SPI_LOAD=y
-+CONFIG_SYS_SPI_U_BOOT_OFFS=0x60000
-+CONFIG_SPL_ATF=y
-+CONFIG_CMD_GPT=y
-+# CONFIG_CMD_LOADS is not set
-+CONFIG_CMD_MMC=y
-+CONFIG_CMD_PCI=y
-+CONFIG_CMD_USB=y
-+# CONFIG_CMD_SETEXPR is not set
-+# CONFIG_CMD_CLS is not set
-+CONFIG_CMD_SELECT_FONT=y
-+# CONFIG_SPL_DOS_PARTITION is not set
-+CONFIG_SPL_OF_CONTROL=y
-+CONFIG_OF_LIVE=y
-+CONFIG_OF_SPL_REMOVE_PROPS=""
-+CONFIG_ENV_IS_IN_SPI_FLASH=y
-+CONFIG_ENV_SPI_MAX_HZ=1000000
-+CONFIG_NETCONSOLE=y
-+# CONFIG_BOOTDEV_ETH is not set
-+CONFIG_NET_RANDOM_ETHADDR=y
-+CONFIG_SPL_DM_SEQ_ALIAS=y
-+CONFIG_SPL_SYSCON=y
-+CONFIG_AHCI=y
-+CONFIG_DWC_AHCI=y
-+CONFIG_SPL_CLK=y
-+CONFIG_CLK_CCF=y
-+CONFIG_ROCKCHIP_GPIO=y
-+CONFIG_SYS_I2C_ROCKCHIP=y
-+CONFIG_MISC=y
-+CONFIG_SUPPORT_EMMC_RPMB=y
-+CONFIG_MMC_DW=y
-+CONFIG_MMC_DW_ROCKCHIP=y
-+CONFIG_MMC_SDHCI=y
-+CONFIG_MMC_SDHCI_SDMA=y
-+CONFIG_MMC_SDHCI_ROCKCHIP=y
-+CONFIG_SPI_FLASH_BAR=y
-+CONFIG_SPI_FLASH_GIGADEVICE=y
-+CONFIG_SPI_FLASH_MACRONIX=y
-+CONFIG_SPI_FLASH_WINBOND=y
-+CONFIG_SPI_FLASH_XTX=y
-+CONFIG_SPI_FLASH_ZBIT=y
-+CONFIG_DM_MDIO=y
-+CONFIG_DM_MDIO_MUX=y
-+# CONFIG_PHY_GIGE is not set
-+CONFIG_DWC_ETH_QOS=y
-+CONFIG_DWC_ETH_QOS_ROCKCHIP=y
-+CONFIG_ETH_DESIGNWARE=y
-+CONFIG_RGMII=y
-+CONFIG_GMAC_ROCKCHIP=y
-+CONFIG_PHY_MOTORCOMM=y
-+CONFIG_PHY_REALTEK=y
-+CONFIG_PHY_ETHERNET_ID=y
-+CONFIG_NVME_PCI=y
-+CONFIG_PCIE_DW_ROCKCHIP=y
-+CONFIG_SPL_PHY=y
-+CONFIG_NOP_PHY=y
-+CONFIG_SPL_NOP_PHY=y
-+CONFIG_PHY_ROCKCHIP_INNO_USB2=y
-+CONFIG_PHY_ROCKCHIP_NANENG_COMBOPHY=y
-+CONFIG_POWER_DOMAIN=y
-+CONFIG_DM_PMIC=y
-+CONFIG_PMIC_RK8XX=y
-+CONFIG_SPL_PMIC_RK8XX=y
-+CONFIG_REGULATOR_PWM=y
-+CONFIG_SPL_DM_REGULATOR_FIXED=y
-+CONFIG_DM_REGULATOR_GPIO=y
-+CONFIG_REGULATOR_RK8XX=y
-+CONFIG_PWM_ROCKCHIP=y
-+CONFIG_SPL_RAM=y
-+CONFIG_SCSI=y
-+CONFIG_DEBUG_UART_SHIFT=2
-+CONFIG_SYS_NS16550_MEM32=y
-+CONFIG_ROCKCHIP_SFC=y
-+CONFIG_SYSRESET=y
-+CONFIG_USB=y
-+CONFIG_USB_XHCI_HCD=y
-+CONFIG_USB_XHCI_DWC3=y
-+CONFIG_USB_EHCI_HCD=y
-+CONFIG_USB_EHCI_GENERIC=y
-+CONFIG_USB_OHCI_HCD=y
-+CONFIG_USB_OHCI_GENERIC=y
-+CONFIG_USB_DWC3=y
-+CONFIG_USB_DWC3_GENERIC=y
-+CONFIG_USB_KEYBOARD=y
-+CONFIG_USB_ONBOARD_HUB=y
-+CONFIG_VIDEO=y
-+CONFIG_DISPLAY=y
-+CONFIG_VIDEO_ROCKCHIP=y
-+CONFIG_DISPLAY_ROCKCHIP_HDMI=y
-+CONFIG_VIDEO_BRIDGE=y
-+CONFIG_VIDEO_DT_SIMPLEFB=y
-+CONFIG_ERRNO_STR=y
--- 
-2.53.0
+I did that in v2 [1], but rcar3_salvator-x then fail to build in U-Boot CI with "u-boot.img exceeds file size limit" [2].
 
+In v3, I will disable it in rcar3_salvator-x_defconfig only.
+
+[1] https://lore.kernel.org/u-boot/20261125-clegoffic-env-flash-erase-v2-9-8d31a33a54d2@baylibre.com/
+[2] https://dev.azure.com/u-boot/a1096300-2999-4ec4-a21a-4c22075e3771/_build/results?buildId=13811&view=logs&jobId=5999bdd5-54a0-5a16-613f-e50223f219db
+
+Best regards,
+Clément
