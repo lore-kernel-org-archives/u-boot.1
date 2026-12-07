@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD67606A32F
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:08:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C91F606A335
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uc7DV8Pr;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=BjHJiD+h
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iU8gw67c;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=pAt2ta7+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C6BA040708;
-	Mon,  7 Dec 2026 18:08:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 489B040763;
+	Mon,  7 Dec 2026 18:08:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4LrgcV1LS4PG; Mon,  7 Dec 2026 18:08:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 460AB4071D
+ id lTSp4D8Y_ffN; Mon,  7 Dec 2026 18:08:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1920840750
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796666927;
-	b=Ucg5YmmeuIQ/Bf+XJvVx/uCLZPp7sOi/Os1nj9yqyNQgj2kQhvwVvJ36dPYnp1PgNntb
-	 tMwiSkb8sjQXF6VjtS4WBAIu2RdTo85jFqRUwhr74G3BiiCdnwephTRJRRLAiYSIDt/7L
-	 IhKmIqqIurKJShfzZoAS0r6dwQUJq9/RSHq09KP6XA36dKA+GSx65FkY/IWuaehxyWdDO
-	 PH4Ax6W0L6qDK7qzEYV7hB/Glm7iK8ALUalJoyDxtwtamTCubqO44xkf/worFhync5eo3
-	 WAzW2ZNVjaODmdY1cHvy1LEmUjX2DPodwILqx+DA/M8fRzkmGQWWlLWAXQndCCe6mnw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796666930;
+	b=HkD7cDloE0QoI5JV9KhW7FPXweb/eFQdYnkUGQeInF9dlA439eRD5IyiYZMUsMtlM9LP
+	 Zqj64kxHXYAbco6cryi62VVVocKN+wcXYInW7pd6m+K3zRr7RSktDfnyRf6CM2Lr6nzDD
+	 O7iHXPZvXlJRn22K24G62O2LAvcJgL2AhdAm45gXqrdpHgt/7OYd4OKS9Yd6YBnrUe6Um
+	 QzGICH5XZBP/9CcttYl9mQiCloO2wn4UF2Li4BLB16UgjngM+UdFoowj8kyGCH+kKp1zY
+	 zQ1yWuxf93KwroXkORMM8RUHOw2lX4JnEPzCOVWWNxvFJxyWl+1vkuKGmvDi1D/+yCA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796666927;
+	c=relaxed/relaxed; t=1796666930;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,71 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=Q4AR7vFUW1z5SdALHETYJxgs0sv+H/u1UJszGcSkBRI=;
-	b=PMMjLav4zlnJcJTZ5EuNNT18BVFBidJOsrH22PouRRZ37GXtOjiqyrCK8UtL1/lERumw
-	 TVLy1OHxif7PAou7EL9muTa+CkxN/t2ybo6sESb/FXCYEWZbI06Mq/BrXhj93pLPqJiop
-	 KghbWUcoiCiIEyAPoCyag7tqtfWXssRsd+xfjCTgXY/ttiqFuFX6Js4T59iLk1MxTH6ij
-	 /o6+KTri87RklnDMke66Yl8KJOEMdLQBjGocFmfABIWI5rgm8Ig7VYyunqR4YMSBmX4ox
-	 JBDV8T/kSr428OyCeFOgBFHaaA77Q7a/8dLAh8BT1LmNB8jnVtp1HR+pRhEdPrUp+Dg==
+	bh=sbgF7+Pns7F77tVPpxMJ37RO9bTDAekap75eVx9+MzQ=;
+	b=qX9AtxBWTEDTN2Ha7dPp31IV3IHnP8ax9mnegTZGxf6NYnDtg64v6Zjzr6IOLa56BwV7
+	 6jNTW3QmbpxIpJlZUarqo9AL0eAMWfXPuyAW0IYP4pOG+zgOTU/t70fgVBfAxh4wh7Bkg
+	 vektJuIVokhLtPZ4MAFzJxzlZqpxueWjFq5W5s87scUVrP9velsh76X18sEZ2gUq3PtDK
+	 1MnjDPWcxrM9DT5B28/DDWswsjBL/9CbARTdLhbExPH66eWm76J9GdIkZh5+GCEUkRe9b
+	 NK/GXA3K0n69QQsT2XMJ4NaYR8TRBl+ZkCO98aqS8u7P3VCbAv0ThWC/bkjQP2QusxQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796666927;
-	bh=Q4AR7vFUW1z5SdALHETYJxgs0sv+H/u1UJszGcSkBRI=;
+	d=lists.u-boot-project.org; s=default; t=1796666930;
+	bh=sbgF7+Pns7F77tVPpxMJ37RO9bTDAekap75eVx9+MzQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=uc7DV8Pr0cDhydzwcbtqSU7oRHQ00niTqM2zHypzqwQRuGDwniL4Nk6FnFs8++aSV
-	 GPDVD47V74himWlIbjH/yE5gl2+m4dATCHBb67tqhNXB4nfxvZvBoRm732dkQd23iQ
-	 2cBU3jnRc1jh7cuo2MHNveNUipmtZoiZaQgZ4r+FR3T+xFUKePc+LAfW+h6im0rdnl
-	 HKfyV721RQnMEbTtk4Bs6SRGYc6OhnhQuNQrSFL8wex3brMqJH+rUz/G5ujKg+T6hr
-	 NQrbtuRu3GN25TKOwG8tFzKfUWLu+24lKsXwixmqMWbzTdW3JTXTH3YM14pvqFAaAj
-	 Xm0g5EDi+yqiQ==
+	b=iU8gw67c//58U+LB9VK+62i8+Q4Qs4wH/nOqk7x5BjQoPf3YJKETrSQvudIrEuw7H
+	 4dvK0dvXOpHFM7//yPHlvmLlY9CsjZg8TKvSw8818EQUTYrPVWW5Er3FxzkwEyoEfZ
+	 3kOrrPFOCCen37wqm9C2HWc307uglb0kGE7NtE0AHnaq1PW3aN3EtqxXRkek59oawK
+	 vihrfSXU54HzXnZV/javSB/HU2FRmwRiD4+5FX2wm4fp0cJj7esXmP9CxGPL73m6aU
+	 UTeW9k+hZMRawIri56fKRdDi368W/xoEj7XhoJZg43e/m6HLsQ2tka9itS4+Z0/qQL
+	 B2ZfW4XeSf08Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 460AB4071D;
-	Mon,  7 Dec 2026 18:08:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id ACE66158
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1920840750;
+	Mon,  7 Dec 2026 18:08:50 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C951925C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 92ECE606B6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B00F080BE5
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4PkRM6_w9bop for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 18:08:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 83133605B1
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id b-oE1HGQlt3h for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 18:08:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1212080998
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=165.173.182.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
  helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ziyao.cc
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=BjHJiD+h
+ header.a=rsa-sha256 header.s=zmail header.b=pAt2ta7+
 Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
  [165.173.182.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 83133605B1
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:41 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 1212080998
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:08:42 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=BjHJiD+hOw5mH9zGqkzs+F5ZhtJBKgYEwvARpyxv2XgYR1jyxnzxvjZqqtyQP6PtMVoOYXMwUqvF4eZj5eHNf3ss5VKR9tLTRMePjCW89SZkVRq64J282VQ78DARddB+USY/M06nF1B8PxzP7w0LlgyQcYNfwyArBNe2cfsIVkM=;
+ b=pAt2ta7+G35sE+LExzqZZ6kM5I4vs+JeUTFurua/QEtANsk+PqmrCw2mWsuDuGH5/zWXax3NL9GPEQItGZ/o8DhOIuZzkNqZxRvlTmmoDlc5hrLalvxG6VRfJAAIzVhLOqF+k5t26/YLSw3paTKr/A+JcxLmveZlPna8ZHAJ3aM=;
  c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=Q4AR7vFUW1z5SdALHETYJxgs0sv+H/u1UJszGcSkBRI=;
+ bh=sbgF7+Pns7F77tVPpxMJ37RO9bTDAekap75eVx9+MzQ=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796666911985966.1161351717733;
- Mon, 7 Dec 2026 10:08:31 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796666914228463.60047896192486; 
+ Mon, 7 Dec 2026 10:08:34 -0800 (PST)
 From: Yao Zi <me@ziyao.cc>
 To: Tom Rini <trini@konsulko.com>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
  Simon Glass <sjg@chromium.org>
-Subject: [PATCH v8 03/20] image: Take entry point as an output of booti_setup
-Date: Mon,  7 Dec 2026 18:07:43 +0000
-Message-ID: <20261207180800.860744-4-me@ziyao.cc>
+Subject: [PATCH v8 04/20] elf: Define LoongArch bits
+Date: Mon,  7 Dec 2026 18:07:44 +0000
+Message-ID: <20261207180800.860744-5-me@ziyao.cc>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207180800.860744-1-me@ziyao.cc>
 References: <20261207180800.860744-1-me@ziyao.cc>
@@ -122,212 +122,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
-For LoongArch, the start of the image is not the entry point. Refactor
-the code base to allow entry point to be supplied by booti_setup().
-Also update the kerneldoc comment for booti_setup() to reflect the
-latest argument lists.
+They all come from glibc's elf.h
 
-Link: https://www.kernel.org/doc/html/v7.2/arch/loongarch/booting.html#header-of-linux-loongarch-kernel-images
 Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Yao Zi <me@ziyao.cc>
-Reviewed-by: Tom Rini <trini@konsulko.com>
+Reviewed-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
 Reviewed-by: Simon Glass <sjg@chromium.org>
 ---
 
-No changes since v6
+No changes since v5
 
-Changed from v5
-- Re-title, change "setup_boot" to "booti_setup"
+Changed since v4
+- Add back the accidentally-removed EM_NUM
 
-No changes since v4
-
-Changed from v3
-- Collect Tom's review tags
+No changes since v3
 
 Changed from v2
-- Improve commit message, attach a link to documentation of LoongArch
-  kernel image format
-- Update kerneldoc comment for booti_setup()
+- Collect tags
+- Drop a redundant blank line between /* Version */ comment and
+  EM_LOONGARCH definition
 
 Changed from v1
-- Correct type of "entry" argument for RISC-V and sandbox
+- Re-title to "elf: Define LoongArch bits" (with the semicolon)
+- No function changes involved
 ---
- arch/arm/lib/image.c     | 3 ++-
- arch/riscv/lib/image.c   | 4 +++-
- arch/sandbox/lib/bootm.c | 2 +-
- boot/bootm.c             | 5 +++--
- cmd/booti.c              | 5 +++--
- common/spl/spl.c         | 9 +++++----
- include/image.h          | 7 ++++---
- 7 files changed, 21 insertions(+), 14 deletions(-)
+ include/elf.h | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/lib/image.c b/arch/arm/lib/image.c
-index 2268661de93a..62c28b8310a5 100644
---- a/arch/arm/lib/image.c
-+++ b/arch/arm/lib/image.c
-@@ -29,7 +29,7 @@ struct Image_header {
- };
+diff --git a/include/elf.h b/include/elf.h
+index b88e6cf4032b..23157f5d6b4c 100644
+--- a/include/elf.h
++++ b/include/elf.h
+@@ -225,7 +225,8 @@ typedef struct {
+ #define EM_MN10300	89		/* Matsushita MN10200 */
+ #define EM_MN10200	90		/* Matsushita MN10200 */
+ #define EM_PJ		91		/* picoJava */
+-#define EM_NUM		92		/* number of machine types */
++#define EM_LOONGARCH	258		/* LoongArch */
++#define EM_NUM		259
  
- int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
--		bool force_reloc)
-+		ulong *entry, bool force_reloc)
- {
- 	struct Image_header *ih;
- 	uint64_t dst;
-@@ -72,6 +72,7 @@ int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
- 		dst = gd->dram[0].start;
+ /* Version */
+ #define EV_NONE		0		/* Invalid */
+@@ -705,6 +706,12 @@ unsigned long elf_hash(const unsigned char *name);
+ #define R_RISCV_64		2
+ #define R_RISCV_RELATIVE	3
  
- 	*relocated_addr = ALIGN(dst, SZ_2M) + text_offset;
-+	*entry = *relocated_addr;
- 
- 	unmap_sysmem(ih);
- 
-diff --git a/arch/riscv/lib/image.c b/arch/riscv/lib/image.c
-index a82f48e9a505..300be365ddfd 100644
---- a/arch/riscv/lib/image.c
-+++ b/arch/riscv/lib/image.c
-@@ -33,7 +33,7 @@ struct linux_image_h {
- };
- 
- int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
--		bool force_reloc)
-+		ulong *entry, bool force_reloc)
- {
- 	struct linux_image_h *lhdr;
- 
-@@ -56,6 +56,8 @@ int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
- 		*relocated_addr = image;
- 	}
- 
-+	*entry = *relocated_addr;
++/* LoongArch Relocations */
++#define R_LARCH_NONE				0
++#define R_LARCH_32				1
++#define R_LARCH_64				2
++#define R_LARCH_RELATIVE			3
 +
- 	unmap_sysmem(lhdr);
- 
- 	return 0;
-diff --git a/arch/sandbox/lib/bootm.c b/arch/sandbox/lib/bootm.c
-index da03f4516712..0e6c214922de 100644
---- a/arch/sandbox/lib/bootm.c
-+++ b/arch/sandbox/lib/bootm.c
-@@ -89,7 +89,7 @@ int do_bootm_linux(int flag, struct bootm_info *bmi)
- 
- /* used for testing 'booti' command */
- int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
--		bool force_reloc)
-+		ulong *entry, bool force_reloc)
- {
- 	log_err("Booting is not supported on the sandbox.\n");
- 
-diff --git a/boot/bootm.c b/boot/bootm.c
-index daf67be3e0c5..403eb682ebb7 100644
---- a/boot/bootm.c
-+++ b/boot/bootm.c
-@@ -890,9 +890,10 @@ static int bootm_load_os(struct bootm_headers *images, int boot_progress)
- 	    (images->os.arch == IH_ARCH_ARM64 || images->os.arch == IH_ARCH_RISCV)) {
- 		ulong relocated_addr;
- 		ulong image_size;
-+		ulong entry;
- 		int ret;
- 
--		ret = booti_setup(load, &relocated_addr, &image_size, false);
-+		ret = booti_setup(load, &relocated_addr, &image_size, &entry, false);
- 		if (ret) {
- 			printf("Failed to prep kernel image (err=%d)\n", ret);
- 			return BOOTM_ERR_RESET;
-@@ -906,7 +907,7 @@ static int bootm_load_os(struct bootm_headers *images, int boot_progress)
- 			memmove((void *)relocated_addr, load_buf, image_size);
- 		}
- 
--		images->ep = relocated_addr;
-+		images->ep = entry;
- 		images->os.start = relocated_addr;
- 		images->os.end = relocated_addr + image_size;
- 	}
-diff --git a/cmd/booti.c b/cmd/booti.c
-index e6f67d6e1368..24c55ff92a27 100644
---- a/cmd/booti.c
-+++ b/cmd/booti.c
-@@ -27,6 +27,7 @@ static int booti_start(struct bootm_info *bmi)
- 	ulong ld;
- 	ulong relocated_addr;
- 	ulong image_size;
-+	ulong entry;
- 	uint8_t *temp;
- 	ulong dest;
- 	ulong dest_end;
-@@ -74,7 +75,7 @@ static int booti_start(struct bootm_info *bmi)
- 	}
- 	unmap_sysmem((void *)ld);
- 
--	ret = booti_setup(ld, &relocated_addr, &image_size, false);
-+	ret = booti_setup(ld, &relocated_addr, &image_size, &entry, false);
- 	if (ret)
- 		return 1;
- 
-@@ -85,7 +86,7 @@ static int booti_start(struct bootm_info *bmi)
- 		memmove((void *)relocated_addr, (void *)ld, image_size);
- 	}
- 
--	images->ep = relocated_addr;
-+	images->ep = entry;
- 	images->os.start = relocated_addr;
- 	images->os.end = relocated_addr + image_size;
- 
-diff --git a/common/spl/spl.c b/common/spl/spl.c
-index 5130176487f4..b0810af20d56 100644
---- a/common/spl/spl.c
-+++ b/common/spl/spl.c
-@@ -115,7 +115,8 @@ int __weak bootz_setup(ulong image, ulong *start, ulong *end)
- 	 return 1;
- }
- 
--int __weak booti_setup(ulong image, ulong *relocated_addr, ulong *size, bool force_reloc)
-+int __weak booti_setup(ulong image, ulong *relocated_addr, ulong *size,
-+		       ulong *entry, bool force_reloc)
- {
- 	 return 1;
- }
-@@ -351,13 +352,13 @@ int spl_parse_image_header_size(struct spl_image_info *spl_image,
- 	}
- 
- 	if (IS_ENABLED(CONFIG_SPL_OS_BOOT) && IS_ENABLED(CONFIG_SPL_BOOTI)) {
--		ulong start, size;
-+		ulong start, size, entry;
- 
--		if (!booti_setup((ulong)header, &start, &size, 0)) {
-+		if (!booti_setup((ulong)header, &start, &size, &entry, 0)) {
- 			spl_image->name = "Linux";
- 			spl_image->os = IH_OS_LINUX;
- 			spl_image->load_addr = start;
--			spl_image->entry_point = start;
-+			spl_image->entry_point = entry;
- 			spl_image->size = size;
- 			debug(PHASE_PROMPT
- 			      "payload Image, load addr: 0x%lx size: %d\n",
-diff --git a/include/image.h b/include/image.h
-index 15bfb3a65e59..e81f64a8539e 100644
---- a/include/image.h
-+++ b/include/image.h
-@@ -1171,16 +1171,17 @@ int image_setup_linux(struct bootm_headers *images);
- int bootz_setup(ulong image, ulong *start, ulong *end);
- 
- /**
-- * Return the correct start address and size of a Linux aarch64 Image.
-+ * Return the correct start address and size of a Linux Image.
-  *
-  * @image: Address of image
-- * @start: Returns start address of image
-+ * @relocated_addr: Returns start address of image
-  * @size : Returns size image
-+ * @entry: Returns entry point of image
-  * @force_reloc: Ignore image->ep field, always place image to RAM start
-  * Return: 0 if OK, 1 if the image was not recognised
-  */
- int booti_setup(ulong image, ulong *relocated_addr, ulong *size,
--		bool force_reloc);
-+		ulong *entry, bool force_reloc);
- 
- /*******************************************************************/
- /* New uImage format specific code (prefixed with fit_) */
+ #ifndef __ASSEMBLY__
+ unsigned long bootelf_exec(ulong (*entry)(int, char * const[]),
+ 			   int argc, char *const argv[]);
 -- 
 2.56.0
 
