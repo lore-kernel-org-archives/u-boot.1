@@ -2,148 +2,123 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7527F606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:57:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C017606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 17:06:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=y/h/QWMd;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=EjJEIlgt
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Pjz+ybZG;
+	dkim=pass (2048-bit key, unprotected) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=kZz18SkV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4CC77406F0;
-	Mon,  7 Dec 2026 16:57:56 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EEB9C406D8;
+	Mon,  7 Dec 2026 17:06:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0l6Tkcg_p_JV; Mon,  7 Dec 2026 16:57:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9888D406CD
+ id g-H5aivxK13Q; Mon,  7 Dec 2026 17:06:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 69F61406E4
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662675;
-	b=TUU4mNOgBGCLULDuaRpQuViYHw+Hc+UrZ1tIBFL/X0FvgViXGqS2pLK+QgiWfDPPNGuU
-	 SrHTkJgzkPrQv0dI/Qp9JiXXCEagzFyfwR0BSMaFtq4aS/py+SKH6eyzJ6lIukbBYZmsh
-	 RZbWTt+0lSPxyamtvXqPnveJjibmEK/jCHC3S0eQEcg4UTxgym01x10SlSYA30u4ahb38
-	 ED2q8JzMkno4mARanJrwh/x2zgNmKjYm+8zbhPQeUkV9BN8MFBjy6kwBI56AGdyE5afGt
-	 qBVnXCHoDQSnvIb0rpqvUoWIJYWiu7I6CukvDSEiozcQkCiWajtPznbFbdheESYMs7A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796663178;
+	b=ajgSraUFS43VMc2d2VlJA5teZ7KnvskklyJV4Q38zCJN2DvJ4WzuHhX3833aii+Dgq7G
+	 miFQahYqDoAD0syuxdRaMIZYm0bLybsd7NdJH5iodJmSTFHfug4SQissAaNspVjlx2lrB
+	 ZJpQ6I7eSbgUVgtwJtHtKtCXOyKRla0iqsTjpVf3wt6wyoeyC7Ib+s7Mlwb1285DhY91e
+	 /XEnR+Cu8RQUUnujUVUBaqNMdh2dWDoogk6nB+PToWnJGxHnryA8qMfY0JmVd4knoBiBT
+	 KkfPyphVVh5iR/YCg0tGf1Y+b7BlfzTEpufZEmf4ecfNcyDLXsW8U1E8vTSUompVyDQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796662675;
+	c=relaxed/relaxed; t=1796663178;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=rLrnYRh6i0rXvK+zGPfkKTRZjcGDvnzblGSAlkEs5v0=;
-	b=s/X3NAYuwGCRRo5G92rgCkgY1EelUXYcA5BKJUsmBd5AbaMiYkC3Ra8fswYMc66QOLKs
-	 ht9hZgM+45XV4the0v0fOwK4I1AO+9ulziDKEAiswae17ig4V9n5Otx2SrMWDAC64M846
-	 UQAEWo32IvtBnzPho5aGaSgwU1Uzrg9cYwC8lLtpE6wdqD4dzzQEjWb5xiScvmDUscdEw
-	 DlHvOlXbAdbKWGvOeJPiv/uEcdjwzcntG/QEqB8/ubIWTi4e5eG44jLInZVI339zrt/tN
-	 /TEF3kgArJOr5IwvPATNF/+QjxjYz1UsqwF/TJZNMaBOEkm4seQqUyP3AtgzJ/8z88w==
+	bh=W7m7bqnambfAsDLqtV7qE63Lv9v0/n5LVhiwjykQs7c=;
+	b=bVUJKDxNch5mrNyzYHuiviWxrlhEDC0Az1lekJyxBe8qEwHygJOAXcNohsF8Ht6wFMss
+	 Yx/gVgQkSoMLO9iOdHxiE9akAZD+Vxhv4F156k0AeLf+Ejhg/czz2aU8HWtyjeVcBoj41
+	 ocRb4/UgAp7wYKDbSgOtqX8KFbrSmu3dviClLieOeogOyQU9m6QMxo9eQfQ/mzfuv/Swd
+	 TI1MY5mLpq86nUPTlVtLpj16lKde0LmqJdaI4MoNaCk1Y71gI2Zn/eUiMFV0EnMtmXMxC
+	 Vpiy4rNzWOt6reFZYHh6laHq/+243PAxHSBZHIuy5Ikx2tkTGy0GA5muTXFaegYH7Vg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796662675;
-	bh=rLrnYRh6i0rXvK+zGPfkKTRZjcGDvnzblGSAlkEs5v0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796663178;
+	bh=W7m7bqnambfAsDLqtV7qE63Lv9v0/n5LVhiwjykQs7c=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=y/h/QWMdp3DcLafiTVQRPClA7LrY0XL6Zz7KBN6lV+Jk+njp1k2qstuYdL0gYWfKV
-	 LTio0WaUQ9oOf3DGzVu1bMtIGynQ9oUjzTXawfelK8KzFyE/zlh9//xdZeeAHxv5CZ
-	 ExSh0T4xjXF+WbGSzTAMXY1oUdwVeq3CoqR33CnXwoUn1URGvJDlAqMeWZyIYG1saX
-	 0YQ47gpypsUPOOzpzMkLVcvJOBm8/MyZCYlAe/6hQOsfBHs6pLkxtu6G1c24KmT7I5
-	 Hlx7JUt/nsNAlk3JkDSsM2byuBzEfBvQuX3BstFoQVkbSR5HVP7PX5QkGKEzKwLcPQ
-	 DXkq7kIjxaNZA==
+	b=Pjz+ybZGrKDnpd6z552p2lamlnRQjWx+9CqIrhGI1OcPEmGWnAkDGsN746TDcLxU0
+	 LQDpXngWBwN16hxetz27VqmlIrqGfs+L7ZkdAe0gxKNa5y75XtDOjgxjtB0cRZFJMf
+	 Saat/s6TwO/YdmuqN199SqWtfpklJlTEFmdRsL1FHeznB7dNUuyNHW4xc+Im4VcMyE
+	 uXUBG3+0KHpu3NQD0x+BGpNF9dBIqvFIb5p1c3SKJjZmuSKb+LuGpCc6iX0zgJfnlK
+	 cwEg38YV/ajQOP8ayl4toMkPLK0837Iy0MSopUeBP0/pKtEl3fdvue+PWuXy0c8Skr
+	 4gdgtJuG62iQw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9888D406CD;
-	Mon,  7 Dec 2026 16:57:55 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 330B3B6C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:57:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 69F61406E4;
+	Mon,  7 Dec 2026 17:06:18 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 34C6936A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:06:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 30DCA400C1
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:57:54 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2605060618
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:06:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id o1qqN1EcsjQK for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 16:57:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 5D08740085
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::b12b"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com;
- envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (1024-bit key) header.d=amarulasolutions.com
- header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=EjJEIlgt
-Received: from mail-yx1-xb12b.google.com (mail-yx1-xb12b.google.com
- [IPv6:2607:f8b0:4864:20::b12b])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 5D08740085
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:57:50 +0000 (UTC)
-Received: by mail-yx1-xb12b.google.com with SMTP id
- 956f58d0204a3-68016b3c93eso182851d50.2
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:57:50 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796662670; x=1797267470;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=rLrnYRh6i0rXvK+zGPfkKTRZjcGDvnzblGSAlkEs5v0=;
- b=EjJEIlgtMD/zxOhSDgJH28dXNmgUiyxiSSoaLsr/Ji5UGJoU30kXdxwrgBFM3q3Q4W
- ummec8m7U4ttWCnDNsjSSzHPFEA+DXZzPv2ewPVQcqDfhmpLo7iYhrzMHpEvjl2Kfdh9
- TpQ71T0DS+m12OVbKPKHABeM7kYmYFVj/rYfo=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662670; x=1797267470;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=rLrnYRh6i0rXvK+zGPfkKTRZjcGDvnzblGSAlkEs5v0=;
- b=pRlG51RV9qBEYsN1cCPZw76JQi5iqgnHBcomXNmHUlJVanJrGTqCsGBJaGpENELihP
- 5xJBS1/hauvNSN5fjtwnLNtD8G9/w++s+jb/BH8AHhrRl2BxtZL0ZWiNONHp7XIDVbq+
- iTB86PM3qJ1w4ckl70/sZF7TlkNf8ww0fbWiKE2xJczqXRpW3UQdNIZcPdK9Zn7ITaBI
- llxIS1PXqpHSj6B98zERTbY1JUeenNwIFXh/N+soHLPq3w7tB7rZuzzKdrQRC0dir3VZ
- edRzkHhToPUFUkBrtJ6zM2QApL3S521jmzFNFqvOdHc21w/c4WYfBL4Eo2PJXbSUmiS0
- lqhg==
-X-Gm-Message-State: AB4q+uHy9rCoDFFD2HYDves1JbOo53UteeSHYXsRVqP8bgZhkzF42j5O
- cFer0L6Mc6QTgUwKxO2koDE5XcLyaEfm4XpTsHK16tquClgsuBM8jXdJEVgQqu0Qja/DngQwwdm
- KuuJUtaIoh6vdHxs321/EbDX9flWS4npS0BMeX6Hr1g==
-X-Gm-Gg: AZFdTZcd/TU2/ii0HFIpI3WOgqjn8CJvsGlsfouMyLRRLXyN+f1TxjcREI02eNtbeNW
- V+58AlrFtYDjVRRgDLWBP/5HXGyGQA37kUM46+Ejwl3l0vkS05pa5bJc66GbENP0pg5yauoLr2a
- y3MGY8gQkFN1X0+88PLQG4QgTVZblWYuDOZTrsZxnFo7JRh+2Y4aWmBDp0yTNRZwQz8T7OPK0ve
- WiHetCFBv8DgOEHON+dzl1QntFTojhnYfHBshz/xoBzyxSsu46rVZx+qqVGI4vLMwzbbcWq2HGR
- sWovozzjLSLGnr9k50dlFOJZXuXb6cqk8WhPoFlOht90kjcd6m91PsnPwvnIrP1nF2oGOi9eRzJ
- tlqi7go95NKnCqGpmBYtwFfDzWXTEme+E3A5+pDvp7j+GKmDhZIokENYzpZfl0xtrAw==
-X-Received: by 2002:a05:690e:1181:b0:67e:a0b9:92d with SMTP id
- 956f58d0204a3-67f724c060amr3815705d50.113.1796662669780; Mon, 07 Dec 2026
- 08:57:49 -0800 (PST)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id No2f71UoAzZ2 for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 17:06:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8030F60609
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=116.202.128.144
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=116.202.128.144;
+ helo=freeshell.de; envelope-from=e@freeshell.de; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=freeshell.de
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256
+ header.s=s2025 header.b=kZz18SkV
+Received: from freeshell.de (freeshell.de [116.202.128.144])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 8030F60609
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:06:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
+ s=s2025; t=1796663126;
+ bh=W7m7bqnambfAsDLqtV7qE63Lv9v0/n5LVhiwjykQs7c=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=kZz18SkVke7pK/QNvYrnZfIu5CzQ5gtLu16FJCbaOJruLWvhA0wj9ZmlfmUj2sesr
+ 4kFe1t13LcZ+x7CdADx0LFlLaGWDGCuxdGRilup1EtyJLIzssAXiTICW/o6az6vTej
+ QP6aiy9aPlPQJFnJ3KL4owOWa3IWIhrRKnfXUuJM+lfKgM6secU/SLyzuzu7sloKqe
+ TkFAamnOQb39Ws0vYKzPn4sO3mv7xWQQhWPdqhz98Vz4adbbDx6mP+Xt5ZTKKVsDei
+ 1TXcUG2zyrIMt1CUkhG874Qn/N7QxoIChq9TmtHgOR/dTvnFlHousW2zYPml5oNgkF
+ qoT94VTJCWb7A==
+Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown
+ [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
+ (Authenticated sender: e)
+ by freeshell.de (Postfix) with ESMTPSA id BE7D6B2215B4;
+ Mon,  7 Dec 2026 18:05:23 +0100 (CET)
+Message-ID: <0bf02a94-41c4-4b7e-b029-2ec3ac07cd2d@freeshell.de>
+Date: Mon, 7 Dec 2026 09:05:14 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
- <20261202102716.572884-14-dario.binacchi@amarulasolutions.com>
- <CAOMZO5DFr1DBuJE86Qf8qufkY_ovijT+Wa7QOMueNWMrbp3Y_Q@mail.gmail.com>
-In-Reply-To: <CAOMZO5DFr1DBuJE86Qf8qufkY_ovijT+Wa7QOMueNWMrbp3Y_Q@mail.gmail.com>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Mon, 7 Dec 2026 17:57:38 +0100
-X-Gm-Features: Aa3M54p0J5JPf7nx06n8m-iMJY3YEeTlkI3TH2Xu8xhWjtcUVo0xICuU-UKAx3M
-Message-ID: <CABGWkvpA_jfQGf-eybsQspPn1V9oyn9MbacQqxvxSKGcwzWZ0A@mail.gmail.com>
-Subject: Re: [PATCH v3 13/26] video: Update mxsfb video drivers for
- iMX8MM/iMX8MN display
-To: Fabio Estevam <festevam@gmail.com>
-Cc: u-boot@lists.u-boot-project.org, Heiko Schocher <hs@nabladev.com>, 
- linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
- simon.holesch@bshg.com, Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Valeriy.Yatsenko@bshg.com, Leonhard Hesse <leonhard.hesse@bshg.com>, 
- michael@amarulasolutions.com, Miquel Raynal <miquel.raynal@bootlin.com>, 
- Ye Li <ye.li@nxp.com>, Anatolij Gustschin <ag.dev.uboot@gmail.com>,
- Tom Rini <trini@konsulko.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 5/6] riscv: dts: spacemit: k3: add UFS host controller to
+ Pico-ITX
+To: Julien Stephan <jstephan@baylibre.com>, u-boot@lists.u-boot-project.org,
+ Yao Zi <me@ziyao.cc>
+Cc: Lukasz Majewski <lukma@nabladev.com>, Yixun Lan <dlan@kernel.org>,
+ Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Bhupesh Sharma <bhupesh.linux@gmail.com>,
+ Neha Malcom Francis <n-francis@ti.com>,
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+ Quentin Schulz <quentin.schulz@cherry.de>, Marek Vasut <marex@nabladev.com>,
+ Michal Simek <michal.simek@amd.com>, Johan Jonker <jbx6244@gmail.com>,
+ Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>
+References: <20261207-k3-pico-itx-add-ufs-support-v1-0-d806b6d2db00@baylibre.com>
+ <20261207-k3-pico-itx-add-ufs-support-v1-5-d806b6d2db00@baylibre.com>
+Content-Language: en-US
+From: E Shattow <e@freeshell.de>
+In-Reply-To: <20261207-k3-pico-itx-add-ufs-support-v1-5-d806b6d2db00@baylibre.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,52 +128,154 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Fabio,
+Hi Julien,
 
-On Sun, Dec 6, 2026 at 4:55=E2=80=AFPM Fabio Estevam <festevam@gmail.com> w=
-rote:
->
-> On Wed, Dec 2, 2026 at 7:28=E2=80=AFAM Dario Binacchi
-> <dario.binacchi@amarulasolutions.com> wrote:
->
-> > -       plat->size =3D timings.hactive.typ * timings.vactive.typ * byte=
-s_pp;
-> > +       /* Max size supported by LCDIF, because in bind, we can't probe=
- panel */
-> > +       plat->size =3D 1920 * 1080 * 4 * 2;
->
-> This change significantly increases the framebuffer memory reservation
-> for all existing mxsfb users,
-> including memory-constrained i.MX28 and i.MX6 boards.
->
-> Could we retain the existing framebuffer size calculation for boards
-> using the legacy display binding
-> and only use the maximum reservation when the video link framework is nee=
-ded?
+On 12/7/26 08:18, Julien Stephan wrote:
+> The UFS host controller node is not in the upstream k3.dtsi yet. Copy
+> it verbatim from the pending Linux DT patch [1] into a U-Boot specific
+> dtsi, and enable it on the Pico-ITX board.
+> 
+> The dtsi is included from the board -u-boot.dtsi as those are pulled
+> in before CONFIG_DEVICE_TREE_INCLUDES. Drop it once the node lands in
+> dts/upstream.
+> 
+> [1]: https://patch.msgid.link/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org
+> 
+> Signed-off-by: Julien Stephan <jstephan@baylibre.com>
+> ---
+>  arch/riscv/dts/k3-pico-itx-u-boot.dtsi |  6 ++++++
+>  arch/riscv/dts/spacemit-k3-ufshc.dtsi  | 34 ++++++++++++++++++++++++++++++++++
+>  board/spacemit/k3/MAINTAINERS          |  1 +
+>  3 files changed, 41 insertions(+)
+> 
+> diff --git a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi b/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
+> index 8995d5e137e..615ab4fc326 100644
+> --- a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
+> +++ b/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
+> @@ -3,7 +3,13 @@
+>   * Copyright (c) 2026 E Shattow <e@freeshell.de>
+>   */
+>  
 
-In v4 the framebuffer size calculation of the legacy display
-binding is kept as it is. The maximum size is reserved only when
-CONFIG_VIDEO_LINK is enabled and the node has no display-timings.
+> +#include "spacemit-k3-ufshc.dtsi"
 
-Thanks and regards,
-Dario
+Delete, follow instead the example:
 
+> +
+>  /* https://lore.kernel.org/linux-riscv/20261115195112.32120-3-e@freeshell.de/
+>   * riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
+>   */
+>  / { memory@100000000 { reg = <0x1 0x00000000 0x2 0x00000000>; }; };
 
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+There should be a comment with the upstream series or patch description
+and link to that LKML discussion. In this situation it would be as:
+
+/*
+https://lore.kernel.org/all/20261203-08-k3-ufs-add-dts-v6-1-8e0fe7290c6c@kernel.org/
+*  riscv: dts: spacemit: k3: Add UFS support
+*/
+&soc {
+	ufshc: ufshc@c0e00000 {
+		compatible = "spacemit,k3-ufshc";
+		reg = <0x0 0xc0e00000 0x0 0x40000>;
+		clocks = <&syscon_apmu CLK_APMU_UFS_ACLK>,
+			 <&syscon_apmu CLK_APMU_UFS_REFCLK>;
+		clock-names = "axi", "ref_clk";
+		resets = <&syscon_apmu RESET_APMU_UFS_ACLK>;
+		interrupts = <135 IRQ_TYPE_LEVEL_HIGH>;
+		lanes-per-direction = <2>;
+		operating-points-v2 = <&ufs_opp_table>;
+		status = "disabled";
+
+		ufs_opp_table: opp-table {
+			compatible = "operating-points-v2";
+
+			opp-1 {
+				opp-hz = /bits/ 64 <491520000>,
+					 /bits/ 64 <19200000>;
+			};
+		};
+	};
+};
+
+> +
+> +&ufshc {
+> +	status = "okay";
+> +};
+
+Delete, this instead goes in each of board-specific -u-boot.dtsi files
+k3-com260-u-boot.dtsi and k3-pico-itx-u-boot.dtsi each again with an
+upstream series description and link to the LKML discussion. The order
+of precedence is intentionally such that spacemit-k3-u-boot.dtsi is
+explicitly included before the automatic inclusion of upstream
+dts-specific board files, so that this order of operations functions
+correctly.
+
+> diff --git a/arch/riscv/dts/spacemit-k3-ufshc.dtsi b/arch/riscv/dts/spacemit-k3-ufshc.dtsi
+> new file mode 100644
+> index 00000000000..3576876b372
+> --- /dev/null
+> +++ b/arch/riscv/dts/spacemit-k3-ufshc.dtsi
+> @@ -0,0 +1,34 @@
+> +// SPDX-License-Identifier: GPL-2.0-only OR MIT
+> +/*
+> + * SpacemiT K3 UFS host controller.
+> + *
+> + * Copyright (c) 2026 SpacemiT (Hangzhou) Technology Co. Ltd
+> + *
+> + * Not part of the upstream k3.dtsi yet. Copied verbatim from the Linux patch
+> + * "riscv: dts: spacemit: k3: Add UFS support" (v6), drop this file once the
+> + * node lands in dts/upstream.
+> + */
+> +
+> +&soc {
+> +	ufshc: ufshc@c0e00000 {
+> +		compatible = "spacemit,k3-ufshc";
+> +		reg = <0x0 0xc0e00000 0x0 0x40000>;
+> +		clocks = <&syscon_apmu CLK_APMU_UFS_ACLK>,
+> +			 <&syscon_apmu CLK_APMU_UFS_REFCLK>;
+> +		clock-names = "axi", "ref_clk";
+> +		resets = <&syscon_apmu RESET_APMU_UFS_ACLK>;
+> +		interrupts = <135 IRQ_TYPE_LEVEL_HIGH>;
+> +		lanes-per-direction = <2>;
+> +		operating-points-v2 = <&ufs_opp_table>;
+> +		status = "disabled";
+> +
+> +		ufs_opp_table: opp-table {
+> +			compatible = "operating-points-v2";
+> +
+> +			opp-1 {
+> +				opp-hz = /bits/ 64 <491520000>,
+> +					 /bits/ 64 <19200000>;
+> +			};
+> +		};
+> +	};
+> +};
+> diff --git a/board/spacemit/k3/MAINTAINERS b/board/spacemit/k3/MAINTAINERS
+> index c37ca985b46..f144d73edf2 100644
+> --- a/board/spacemit/k3/MAINTAINERS
+> +++ b/board/spacemit/k3/MAINTAINERS
+> @@ -7,3 +7,4 @@ F:	configs/spacemit_k3_defconfig
+>  F:	include/configs/spacemit-k3.h
+>  F:	arch/riscv/dts/spacemit-k3-binman.dtsi
+>  F:	arch/riscv/dts/spacemit-k3-u-boot.dtsi
+> +F:	arch/riscv/dts/spacemit-k3-ufshc.dtsi
+> 
+
+Delete above, arbitrary dtsi file and MAINTAINERS entry are not needed.
+
+We would know from the context of the comment with description and
+mailing list link what this is, giving us both permission and context of
+when to drop this in the future. See for example U-Boot commit
+ffdf122644c9 ("riscv: dts: spacemit: k3: adopt com260/pico-itx 8gb
+memory override") which also expands in the commit log body to a link to
+the upstream LKML discussion for its purpose.
+
+-E
