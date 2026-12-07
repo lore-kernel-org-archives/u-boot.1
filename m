@@ -2,160 +2,197 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBC5606A321
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 17:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37B2B606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 17:10:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YeX0YVHV;
-	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=WGxehFW7
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jA8oM1Al;
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=haY5wxbB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 613CD40689;
-	Mon,  7 Dec 2026 17:10:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 187F5406E4;
+	Mon,  7 Dec 2026 17:10:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id h81By3SAj1sf; Mon,  7 Dec 2026 17:10:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 60EE940619
+ id ZprZm1ramIV7; Mon,  7 Dec 2026 17:10:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 875D5406F6
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796663426;
-	b=DHvfafo/cO7z0yEyJ9pHdTwrkN7BFhiyK/byHa9hO4ex+TyuPatIlpkHX1ds29VwmXzT
-	 FknhEUGlrqQZbcy0VRnZqoBrQlzlzN4V/6kraPCiBdz7OnjDDncmT51rnbOhVwOYW6iLd
-	 bUbedd0l8ZIpNjqdY2INpIrm3Ox49z68/SHTjb9ivkLMO1S0762bkU8Qxn3uoJy8iCkii
-	 rjxDhLKO4Bzmo1mjrI2zIIMc6eGgrUOwEMyN3J4vGypu6mfv3tXIaDIF6QJGS4T3f5vYj
-	 SBiE53LSLfKCENI4cTCN8LSdwCRwdr9bQf/rqkw64yioA8K0oZaWGh65gDVdOelO1lA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796663429;
+	b=lFzs5mMbkUiEzzKsXBldmoXcMvb39Q3x2oh1+i9zQ+IULvKmls9BpLZ4GAT6fr2ENxwb
+	 ZT3GJEDUE+/nfo29EHu5MLcxnyZi2bvYEPRod4MJ3kTNqDaTVLFbP+5FsPNjMuQQ0NJTW
+	 KTwVBRtL5s0mBpY+rQoTDK8ktfNSSudU+d2miSBTUErJ7TGgDSpCrC8SWk2kUfFDhftn4
+	 AG+on2a8J6XXGMMjGVDFOszQ9CyWwi6o7XRNv1IpiHxQzWz3gIge2IwDb0sNll8UjQwbn
+	 0k/5AZ7cTeSRWSMGRBb+RSrvdMZcEGSTbPcljkUF6hisn2U6GheuaTb4NoeuLafp7mA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796663426;
+	c=relaxed/relaxed; t=1796663429;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=q2r/Qs2tIcEjBLVkWW3OYHqvKn0VfPs4M54DvQwOjuk=;
-	b=NI2jSG7PpAZn9lOHdzs/hlBKtiEvDIlv5kdOOzi/882CEg+anLfJYXgKHjIMMo3ErCpG
-	 DU9fwY6gUICUspxnl6cxJo1VrGoVSDU+cscPHQPNkndFPTssbQcdDjTk+TmpBsyOIwPaN
-	 IOB9R46B8Rlcaw2hQplqEHM5xOG2M58bfqIeEatSL0ThLI2v8LWnpAlQVTCh69G3gCu7q
-	 EjIewkme5kDGPwwd9QwmZp1ExdPGB0misVlpZHUJXWokl9OJ59TOiFj5xFkZSayqv20gw
-	 jq1DcMc+1m/tUFhwq1C1OQ+mRgxkko0ZihekxBjiYjcPskG9lgf6VskksOZ00BADbvA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:In-Reply-To:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=5+lmLjCljxoPezNu4K+ViyDqbBUL8p6vV6ysWECCWpk=;
+	b=O+mogdclR7L587czVBZKycpqA1qQDTTVRS5wi477zqPCB/OsaHOUELO1tEKZ+znBGjmH
+	 OZHIbhbtB/rOeh2wldCQMmoRF5d+YuHsQFyDODz5Oiyoms3RXQOKw+oR/xQCZ/Vo6SyYQ
+	 3I3Z4pR0RoFavNxzO+ZXofjkDgy1zvN9svMnnqM26bvc6fA+LygNfsanymPc9vfmiqgXJ
+	 d123OB0NDdwhWsByIBYpUMWPtTR3vcbtWPa7zxrqhkveUDftCj+kEXWUCN+QYYXDkT9Ts
+	 60V+Pt+c8+qT6Ec8zjrygLeiVxBKn3DfbURKMIvb8sMtNsl5HN1AukOs/nqB/RQDUSQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=hotmail.com;
+	dkim=pass header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=haY5wxbB;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796663426;
-	bh=q2r/Qs2tIcEjBLVkWW3OYHqvKn0VfPs4M54DvQwOjuk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796663429;
+	bh=5+lmLjCljxoPezNu4K+ViyDqbBUL8p6vV6ysWECCWpk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YeX0YVHVZMqRsUbkc8P4d/cnXqCbsDK9sWj9e+U/inTazzEldNiE+TbbN9XEyndsw
-	 uYdCWUlDq+lXyTIJ95QNawcDH3scNnDA3ZVFZhoUgDE/KeFNpYHGz6c9Yq8lp0Ricc
-	 rhYfB1OvnJcN/ZV1bwW+UeehkjNSAwlWz9pJpHZ06CKbhZdi1NYnn5hFjQNmQEkAWT
-	 Nld4S/NO7faOjcfQFJc3gQWKTIwmSgc60b6JrFLaTqs5PGsZ300Xq10VC2x4ZA/0gY
-	 drR+ZwQXV4Xzj/Zfz0V9pfrx/aPRA3Jm9Yxfn/zjwKbGrUAssf/WMmqTtMbB98Ge+8
-	 cU01hHpCcg0ig==
+	b=jA8oM1AlqFl4b2Odq6YC/kbgJnPajerhgyw+psSIMp/xNhtml4Ass68aNRu7nBTvb
+	 f4zn9L6fmtVVFQpBMo65BELUlQ8YDb8g0EzxiL40o5/C5rrxHHG6eYIM16bscOXiS9
+	 NTEnA2HnJBq53Lvym+lr443x/4LSXqXytlKZMpcftV+TTE1me2IDaIgkz7AFQFHZ6V
+	 QyMBp9iPvTPRNki3aZGyXsgsHbq+fhVs5uE6KPktyIFDYtk6D8R1Py38iWTjKA4yLi
+	 CN8ZCbUIystyLeR+8s0oK6wBzK42tWQOdVh0u2XPuLlkH8vY9DeY1Q1LalRewq9Gpb
+	 7TxjF5fWtHHmQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 60EE940619;
-	Mon,  7 Dec 2026 17:10:26 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 3071525C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:59:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 875D5406F6;
+	Mon,  7 Dec 2026 17:10:28 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2A49136A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:05:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 1688A400C1
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:59:55 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 1BE90406CD
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:05:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id etZ76c4GZYrV for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 16:59:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F024740085
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::b136"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::b136; helo=mail-yx1-xb136.google.com;
- envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=WGxehFW7
-Received: from mail-yx1-xb136.google.com (mail-yx1-xb136.google.com
- [IPv6:2607:f8b0:4864:20::b136])
- by smtp2.osuosl.org (Postfix) with ESMTPS id F024740085
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:59:52 +0000 (UTC)
-Received: by mail-yx1-xb136.google.com with SMTP id
- 956f58d0204a3-67dae7d3f7dso3675262d50.2
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:59:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796662791; x=1797267591;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=q2r/Qs2tIcEjBLVkWW3OYHqvKn0VfPs4M54DvQwOjuk=;
- b=WGxehFW7E/KFRGqnN4LSKR8ka8eg6tTgcGVmbZAlRKlf2E7qxZD74dajmYkHkdkAWj
- i3oz/gaB5FnRs+stqfVJp9zk8JOZ01Ll5be4cL8xuyqFkpAWQ6364QRO8GQabNsnN5n2
- FWj0wgWJu5I3GwSC/n2SlvqIRP9/AY1/755a0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662791; x=1797267591;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=q2r/Qs2tIcEjBLVkWW3OYHqvKn0VfPs4M54DvQwOjuk=;
- b=kzHNnVN2omxjc7IW7xLgNHNN9XKTQrtSpqhQKZmBCfHq6xI9wJessYg4VkPtfKsnom
- ixsHXBSVm+zuJHlf/GTO/PFerWnPMuARbvc8kXaGOjJGs0mYQ93wJ4l/zzUW6OLzqdhn
- SofP48f2pvBbvvpDfElZWXBqKlHOUIWgtieIi7WbVEdddT7rG+qo2tWSv6dIoRPufkAp
- ESzAfvlFEwcXxynNtyfQmYY3J2akaL8QtTJkqL5CJRI9E0gj9y4Es8zYxmjiUqmPXYrB
- LCeR8dvsWh61atDXCWC6HxtEGr5M1T990JLMw7++yqVQgwz+NEKDD0FVz2F4LRk2magi
- 0WkA==
-X-Gm-Message-State: AB4q+uFrjAPV9mhbLd80/JA6pAqnKVe5LxtmcsIQtqcXFVGoXaVISVt6
- M2uWu7DD+y0kPnEMhxkei1XK2XmhnlkPnAtw+5y3+243YZ0RB50RVmFwITKWx5vNT0hHdg8zQDN
- D+Te+PS8e2HZeIsfR46J5fq/egkDc6dt4MZP//821CA==
-X-Gm-Gg: AZFdTZcs89V4lUSnkq5q6cct91HCUEkVurPIKv42NNBaJxD6RlW7qyHwKoP1FYAuMR+
- QmGeVDMZqxRsEP94YIBuIycSFDMWsKS3wz9LYoSVQsPp+SpEkO2oWtcRqwyIh3oQju87d10fCw2
- 5LcdoUyL/fs5s3RDiiOxDYKMUwvI5OvbdBsumwwJq82uZPkytqa2iBqJpZ4PGZJ5hXYD3spYNxL
- JYr16KYrPHgqOax5Vw557FTEGE6jhkxZwiaMV0vVcTL8wWwLBZDbW/y8oVTyXvTVm8oRVuMbv/v
- R9pyGQ+mnoQXgdQHI5OMU0k823/YcmV73EGcb2LcCZRATPYqLvr29yMovl9CoNWSF7ItvtlCL15
- gAJ/ACun7+MpF/pUC7phGRYQLlbGcA4skifpnZbakrDPjmRccyWBT1sw6CE3coSiGU1Wb3d+Yyd
- BJtq7bLvW6VMA=
-X-Received: by 2002:a05:690e:4092:b0:67d:bff8:c405 with SMTP id
- 956f58d0204a3-67f6a3bd171mr3712427d50.5.1796662791325; Mon, 07 Dec 2026
- 08:59:51 -0800 (PST)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 02xfz7_nbylu for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 17:05:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 07EB34067A
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:d107::"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:111:f403:d107::;
+ helo=dm1pr04cu001.outbound.protection.outlook.com;
+ envelope-from=macromorgan@hotmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256
+ header.s=selector1 header.b=haY5wxbB
+Received: from DM1PR04CU001.outbound.protection.outlook.com
+ (mail-centralusazolkn190100000.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:d107::])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 07EB34067A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 17:05:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=5+lmLjCljxoPezNu4K+ViyDqbBUL8p6vV6ysWECCWpk=;
+ b=haY5wxbB6emxYEyXVYgdUuqKLM8e1kbtLqak3qldCc20cvhkZmV9Jj8+cZ+PEtk+nfuoAYISnFke1sDbqvJQ6wsQ/E4a3IiZciscJ3lm2gzFcGr/uy+Fpr3ba0sQnQr4LBKQCZ8NroR6jk7PED/uMTtJl/yvQZIxLCOMpH4gSY1Ti03A8LG+wEAMYBL/CSPV0+vp61w5EQ4krFU7pEAdgmhWi15WrhzqN/IUWBUQuS5hGmRHfAS1PdQkyj6BbLq4ek5diYRenG4Wp4tFEUT6WOtP/RweMnPOAQaK33MFp+aCRQSH0QaUPk+DRfSTTqaxfrSW2QHrl0zq36QJBAbWjQ==
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18) by LY0PR19MB403781.namprd19.prod.outlook.com
+ (2603:10b6:404:20e::20) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
+ 2026 17:05:39 +0000
+Received: from PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172]) by PH0PR19MB997338.namprd19.prod.outlook.com
+ ([fe80::fd22:ee23:3e25:3172%4]) with mapi id 15.21.0688.013; Mon, 7 Dec 2026
+ 17:05:39 +0000
+Date: Mon, 7 Dec 2026 11:05:35 -0600
+From: Chris Morgan <macromorgan@hotmail.com>
+To: Peng Fan <peng.fan@oss.nxp.com>
+Cc: Chris Morgan <macroalpha82@gmail.com>, u-boot@lists.u-boot-project.org,
+ trini@konsulko.com, u-boot@0leil.net, peng.fan@nxp.com,
+ jh80.chung@samsung.com, clamor95@gmail.com,
+ zhangqing@rock-chips.com, kever.yang@rock-chips.com,
+ power.xu@rock-chips.com
+Subject: Re: [PATCH v2] power: pmic: rk8xx: Don't set RK817_POWER_EN_SAVE bits
+Message-ID: <PH0PR19MB9973383917F9C2D742CCF5AD15A5572@PH0PR19MB997338.namprd19.prod.outlook.com>
+References: <20261125223444.603529-1-macroalpha82@gmail.com>
+ <axZ3xDgXsBYD4Wt4@nxa18884-linux-1.ap.freescale.net>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axZ3xDgXsBYD4Wt4@nxa18884-linux-1.ap.freescale.net>
+X-ClientProxiedBy: DS7P221CA0041.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:8:25e::17) To PH0PR19MB997338.namprd19.prod.outlook.com
+ (2603:10b6:510:3b1::18)
+X-Microsoft-Original-Message-ID: <axbnX0rl59heQ4xe@wintermute.localhost.fail>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202102716.572884-1-dario.binacchi@amarulasolutions.com>
- <CAOMZO5BPABGY6jWobGub4WBqCLc6KKJCX=kA0hzCFaAMK7DvHg@mail.gmail.com>
-In-Reply-To: <CAOMZO5BPABGY6jWobGub4WBqCLc6KKJCX=kA0hzCFaAMK7DvHg@mail.gmail.com>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Mon, 7 Dec 2026 17:59:40 +0100
-X-Gm-Features: Aa3M54r8K8rXWwnfG0SFbTX8R_-MhIxlhLqByssUp-KauxQU8jpXR_8uOzzDIJU
-Message-ID: <CABGWkvoTBP9OBjZA5d+XtAn=8=aanS+xH30FB_hhw8PG_Ghj8g@mail.gmail.com>
-Subject: Re: [PATCH v3 00/26] Support display on the BSH SMM S2/PRO boards
-To: Fabio Estevam <festevam@gmail.com>
-Cc: u-boot@lists.u-boot-project.org, Heiko Schocher <hs@nabladev.com>, 
- linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
- simon.holesch@bshg.com, Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Valeriy.Yatsenko@bshg.com, Leonhard Hesse <leonhard.hesse@bshg.com>, 
- michael@amarulasolutions.com, Miquel Raynal <miquel.raynal@bootlin.com>, 
- Anatolij Gustschin <ag.dev.uboot@gmail.com>,
- Andrzej Hajda <andrzej.hajda@intel.com>, 
- Brian Ruley <brian.ruley@gehealthcare.com>,
- David Lechner <dlechner@baylibre.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Jaehoon Chung <jh80.chung@samsung.com>, 
- Joe Hershberger <joe.hershberger@ni.com>, Johan Jonker <jbx6244@gmail.com>, 
- Julien Stephan <jstephan@baylibre.com>, Lukasz Majewski <lukma@nabladev.com>, 
- Maksim Kiselev <bigunclemax@gmail.com>,
- "Markus Schneider-Pargmann (TI)" <msp@baylibre.com>, 
- Minkyu Kang <mk7.kang@samsung.com>, "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>,
- Vinod Koul <vkoul@kernel.org>, 
- Ye Li <ye.li@nxp.com>, u-boot-amlogic@groups.io
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH0PR19MB997338:EE_|LY0PR19MB403781:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0fdb835f-8495-4984-b5f3-08df548451a3
+X-Microsoft-Antispam: BCL:0;
+ ARA:14566002|22141099003|19110799012|8060799015|55001999006|15080799012|24021099003|5072599009|23021999003|6090799003|4140399003|25031999004|37011999003|25010399006|39105399006|12091999003|11031999003|10035399007|40105399003|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info: =?us-ascii?Q?TxWTcJONr7SRYa2gIiH70YNQVfva2JSO8662rbfwLQ0GVl3m185r3tKdtzgS?=
+ =?us-ascii?Q?q2wcDhu8ld99KTlQkW3FTjSYRdDa2sdurVFW5+OKGrEU7CpiIdX7xThTszx0?=
+ =?us-ascii?Q?SH7h0oDIx71Va3Z/64FbT3TwMiyIj4vWriIi5G63UfjvwF5uKJ3nchDav2Ge?=
+ =?us-ascii?Q?IBL3rZgVqAfw0Tk6xbjyJ1oNx05yDCybk+0Ko7rIukqY6Q9obaKwFhjqoEmC?=
+ =?us-ascii?Q?4PjLJ3k64mtTS0EM9oIeMSYGkBWo7BmmNdvQTPazNwMygD53ncwm2bytVH3y?=
+ =?us-ascii?Q?a1s8xs4tBIU/1UMz/7wm4qbEeqUZSLD//dPx7z4iw/Zbpqe044rnpEIFCggH?=
+ =?us-ascii?Q?W0/WgaIjOs1ZfvSHkmr4ztzSdFDXvZq7xGo3Q+8Z5dn8RDpxmWpvtxoxRQmx?=
+ =?us-ascii?Q?COiKAu9FsOdaoY/6ZtutpfoEsT0vXK7AoSGHWC5CJJ0uLXRfAW+tHuo/bvVn?=
+ =?us-ascii?Q?VNcsO/Gxq9ZSCB0nbTdKR2fSplFBXAQ2LH22Msfz95sMGg5gVos3+8pizgKO?=
+ =?us-ascii?Q?jb/Xm9fetFpCvd9+f0G4EPUro4v6B5drI6PdY4dJgEX6fYpVFNgdGdvqTmSs?=
+ =?us-ascii?Q?vJHFvJGewzI/KVexq/O66V1p2dAKZ42RQN8blhoqBuh3199JXpoJ6rSHpCRr?=
+ =?us-ascii?Q?0rG7gdioZ60we9sLyMLwj4FnT2lErN2D8g9R6ZjEym8M6DI9/UUvl1rcGfnY?=
+ =?us-ascii?Q?7HXNI7kT22v0GiH0F/nnPoR1n5OzfOc8zoPqMDwmsfD2XZebcxGBXWtDIyzI?=
+ =?us-ascii?Q?aqfZlvE0nBIrsBLqlJ4kHhnVwJ99VmpclJpy3Q1eZEqXp7pt3HzG1n8vD1z1?=
+ =?us-ascii?Q?5PPrtZSZSUT3r1EBr03s6c3FP5u4uGac6nU6iHO1UYEjXgVIv7u5rOEP5RQD?=
+ =?us-ascii?Q?5CvqwUwnHmHznhJA89eOkC1+OsFAOSBBS7KdddN1oyqZEVqVzLhq71i1aw12?=
+ =?us-ascii?Q?cHphJZSSFi9SBcNg3Rb9IvU7iu2+eXQgU1QkkglAio1N4Ku65i6xx/DAJ8yb?=
+ =?us-ascii?Q?1BmyY1uwHErg61msGySyrZUGhQEmpDTCeiVeiNefg2YveFCC+TJ9nscEPAlP?=
+ =?us-ascii?Q?i20vbWnP+FEVnEijVZf30ALQi8+GvZtVBOw7NCVn+WV2N/Jn8urM3ubK0m9m?=
+ =?us-ascii?Q?ddbqdoicCCXT1sgQKOLGjkoJCFfCHR0HRw=3D=3D?=
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0Qui9wW+2YGRs5Mb8ynYvdRvZSRhtjMRKdeKRGN41qXIUXatPVrTsM/L7Akg?=
+ =?us-ascii?Q?6Tu13nqZOGGE93sRCdGtnbuHKP0tYeQ+qjpsXY8PX2VA0ErEmiJ9xNfaNWer?=
+ =?us-ascii?Q?h6QyBr9RZOdtCpwUEZS+7MH6nTixYv2cWxwfL7TY3JRST497OJeF1DllYjr+?=
+ =?us-ascii?Q?Cg4R2iD34hXXNb+Sx6OtKSXOjw9SEMS9h+ildNwXpCwDooMXepPc0YI3iL71?=
+ =?us-ascii?Q?hNqXl2bPFaK9pyPWwH86FFWtNOT/v/OxbGpp1AEWNNW3nw9tKWBbEHAsGvIj?=
+ =?us-ascii?Q?stfDghFKeINjt3hADIlkhX9k1lEArlE655JVERK4V1gNLkx2ujCPDIKXSz+K?=
+ =?us-ascii?Q?R5LwXc04tVVxWXPFBtaAE5+61zC/OtC+TKY/cj279Yt0QZyKmbNAo/8CxZh6?=
+ =?us-ascii?Q?5HoQLuyS4l70DovxbQQI3/EXc8aPcJUxr6J49HYlEQMMUji2uFaawxe0INmK?=
+ =?us-ascii?Q?Q9qhnTipSOYBFTF765nuJf9O0jCisoFSQi5miy9DRb90sdOxErbNEqnKIQJ9?=
+ =?us-ascii?Q?5fJaNxjV4qXeZKyv4UR3mZWOTgOk658AAMKDL5azOaprTWoWgxHUwk8YLs5X?=
+ =?us-ascii?Q?719DefqWwcpLqZNowEPkXgGEvw1yHkwVUZ6h9Np95VGdfDqzdAqxQ2rMem9E?=
+ =?us-ascii?Q?YrG3+MYjTRuNf2OJMD38feTaN+HDCIdroT/JshbwUuM0v6XUiTWpPTx3URwA?=
+ =?us-ascii?Q?+7CZEAy7csKriawzhSxhijG74mN9DVDNff9E38ghXbEN8y3aXeFwK5RI0z/F?=
+ =?us-ascii?Q?Vj/hwJ3K1K6yP9wZlPVBfV2m0/c/OVtau3e0ons957VhjJBlhI7UdP1uMaIk?=
+ =?us-ascii?Q?5Dzf8ocIE3DGDUNrTYR12JdvyC86qyTwm3wWoduX6JNcmZ6Ela0F4i/HIalE?=
+ =?us-ascii?Q?xVWuAoWhsarIigcvUJIOhpxmlZoOUxUi8nLpl61yP2/7wO8dOYAZPk/5rwJ/?=
+ =?us-ascii?Q?4AfYpbzdgDjvzhw4s0zysCFkd4d8SC8ekBxp0fWOZXpAD9ikRkuL8oS/xBfC?=
+ =?us-ascii?Q?lJMbh0xlGrRCVMF8TdTtTVZd32DQaonlJVS9Pt40uosHECnVfq9rvdfbrcXQ?=
+ =?us-ascii?Q?nC2aEVKs8N8I/92rwMQZxnqwSJycQ0yRtRAPhikbyLKWw412ANGEmA13FL0T?=
+ =?us-ascii?Q?uLU2bXzUJrsuAB8DeljA2lV/NZAfRgTdNSg7QGDaVTZBMffJsiVvkZ3EqZeH?=
+ =?us-ascii?Q?TqbpvxHTpbtZULADr2/C1uPXN2o4l+JLvLNM0c/TQUWqC0UuFvyb0u/KDT+/?=
+ =?us-ascii?Q?yBvd6aIwgRmp1WV4/cTwa8e5k1UX+pMgR3k0Tx9E794Oys28N2/YPJpr/x+P?=
+ =?us-ascii?Q?lRSHRksu+QQdmvzKaYG+SFlbgxnHdgmolaLO7Y752csnXtbjrfRbnKens1Cw?=
+ =?us-ascii?Q?IHVeWZ2L3/rgizxQBp5wH/uWI9Yw?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-990eb.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0fdb835f-8495-4984-b5f3-08df548451a3
+X-MS-Exchange-CrossTenant-AuthSource: PH0PR19MB997338.namprd19.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 17:05:39.5474 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LY0PR19MB403781
 X-Mailman-Approved-At: Mon, 07 Dec 2026 17:10:22 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -166,77 +203,74 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Fabio,
-
-On Sun, Dec 6, 2026 at 1:58=E2=80=AFAM Fabio Estevam <festevam@gmail.com> w=
-rote:
->
-> Hi Dario,
->
-> On Wed, Dec 2, 2026 at 7:27=E2=80=AFAM Dario Binacchi
-> <dario.binacchi@amarulasolutions.com> wrote:
+On Mon, Dec 07, 2026 at 05:09:24PM +0800, Peng Fan wrote:
+> On Wed, Nov 25, 2026 at 04:34:44PM -0600, Chris Morgan wrote:
+> >From: Chris Morgan <macromorgan@hotmail.com>
 > >
-> > This series was created out of the need to support simple-framebuffer
-> > for BSH boards SMM_S2 and SMM_S2PRO. To achieve this goal, it was
-> > necessary to develop additional code and/or drivers for all the require=
-d
-> > components (i. e. clock, power domain, video, etc.).
+> >Don't set the RK817_POWER_EN_SAVE0 or RK817_POWER_EN_SAVE1 bits, unless
+> >the device-tree property of "not-save-power-en" is present and set to 0.
 > >
-> > Compared to v2, the panel runs at 60 Hz, as in the changes submitted
-> > for the Linux driver [1], and the DSIM bridge is set up as the Linux
-> > driver does, so that Linux can take over the running display without
-> > a modeset [2].
+> >Per a discussion on the mailing list these registers are used by the
+> >BSP kernel to save the regulator state at early power-on so that
+> >late shutdown can ensure the regulators stay at this state to prevent
+> >a possible overvolt situation. However, these registers are not used by
+> >mainline Linux and actively setting them in U-boot interferes with
+> >their function for BSP kernels, causing systems to hang when
+> >regulators are enabled or disabled incorrectly. [1]
 > >
-> > Tested on the BSH SMM S2 PRO.
+> >By skipping this behavior except when the BSP only parameter is
+> >present and set to 0, we can preserve the registers function without
+> >creating additional problems.
 > >
-> > [1] https://lore.kernel.org/r/20261202100443.565075-1-dario.binacchi@am=
-arulasolutions.com
-> > [2] https://lore.kernel.org/r/20261122153032.2782768-1-dario.binacchi@a=
-marulasolutions.com
->
-> Thanks for working on this.
->
-> This series touches several independent subsystems and introduces
-> significant changes to the common clock, PHY and video frameworks.
->
-> Could you please split it into smaller, subsystem-specific series?
->
-> In particular, it would be good to have the common clock framework
-> changes, D-PHY changes and video framework changes reviewed separately
-> by the respective subsystem maintainers.
->
-> This would make the review process easier and allow independent fixes
-> and improvements to be merged without having to wait for the entire
-> display enablement series.
->
-> Providing a branch with all the patches applied would also be helpful
-> for integration
-> testing.
+> >[1] https://gist.github.com/fr0z3n-cs/047b24a6fd430e816fe02a877ad7ab8c
+> >
+> >Signed-off-by: Chris Morgan <macromorgan@hotmail.com>
+> >---
+> > drivers/power/pmic/rk8xx.c | 26 +++++++++++++++++---------
+> > 1 file changed, 17 insertions(+), 9 deletions(-)
+> >
+> >diff --git a/drivers/power/pmic/rk8xx.c b/drivers/power/pmic/rk8xx.c
+> >index 95b71d2fe49..614d749d5ff 100644
+> >--- a/drivers/power/pmic/rk8xx.c
+> >+++ b/drivers/power/pmic/rk8xx.c
+> >@@ -293,15 +293,23 @@ static int rk8xx_probe(struct udevice *dev)
+> > 		off_source = RK817_OFF_SOURCE;
+> > 		init_data = rk817_init_reg;
+> > 		init_data_num = ARRAY_SIZE(rk817_init_reg);
+> >-		power_en0 = pmic_reg_read(dev, RK817_POWER_EN0);
+> >-		power_en1 = pmic_reg_read(dev, RK817_POWER_EN1);
+> >-		power_en2 = pmic_reg_read(dev, RK817_POWER_EN2);
+> >-		power_en3 = pmic_reg_read(dev, RK817_POWER_EN3);
+> >-
+> >-		value = (power_en0 & 0x0f) | ((power_en1 & 0x0f) << 4);
+> >-		pmic_reg_write(dev, RK817_POWER_EN_SAVE0, value);
+> >-		value = (power_en2 & 0x0f) | ((power_en3 & 0x0f) << 4);
+> >-		pmic_reg_write(dev, RK817_POWER_EN_SAVE1, value);
+> >+		/*
+> >+		 * If the BSP only attribute of "not-save-power-en" is present
+> >+		 * and if it is 0, only then would we save the register values
+> >+		 * for use by the BSP kernel for use on shutdown. If the value
+> >+		 * is not present or not 0, we skip this.
+> >+		 */
+> >+		if (!dev_read_u32_default(dev, "not-save-power-en", 1)) {
+> 
+> I not find this property in device tree or dt-bindings.
 
-I have split the series per subsystem and sent the v4 as five series
-(clk, power domain, D-PHY, video and board).
+This property is in the vendor kernel, but not in the mainline kernel.
+Unfortunately users who switch back and forth between the two
+experience problems unless we care for this variable correctly.
 
-A branch with all of them applied is available here:
-https://github.com/passgat/u-boot/tree/imx8mn-bsh-smm-s2-display-v4
+Thank you,
+Chris
 
-Thanks and regards,
-Dario
-
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+> 
+> Regards
+> Peng
