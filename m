@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA30606A335
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25970606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:14:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nPQoZUJw;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mtz3jK0O
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=SKYNEksu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJ4/8BOg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BA302407EC;
-	Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F25D9407A0;
+	Mon,  7 Dec 2026 18:14:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YGx-RCU3AMZe; Mon,  7 Dec 2026 18:14:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E50B1407A0
+ id 5yyjD94JnKyF; Mon,  7 Dec 2026 18:14:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 944B0408A5
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796667287;
-	b=Pv6xkRkOxTsQ7sQWbzQFVNI6OrJujebqOVBg2iIbQ4nLloh0SdZbMVoN4l8mJirA+q0R
-	 j9+2ghS2ILA6TqVwOSSnd4F/cxL6v/h4tT7L0QBkkfub9x1dEUeo1LAy4ylYwn5sa+9/Z
-	 JJdeWwU75+8S+IRIbNciDwziH96EiiJS6PMl8HR311MMH9jK7OA5SPZ4y6tS0qZ66540G
-	 TZIW2fcJzhDsl68ct4nio5+5Z+R+kUhdKJbNf+0rkeYy6YQ1VDn2P5+0c1pO+Rf7rJpKn
-	 a7AnRDKvdGxsnvjt7kJk9I8z9uD1KSUlgJOOADMjs/vP6DdQQE9fNLZtCkJnUrUo5VA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796667288;
+	b=Rg+C4Wjg6zh5XYbJ+pirkxeQiLGOwAQ/l2cqg4J7lpT1TsuHuP3L4gkKmyisH6PvdYFd
+	 JNOIdpaQApMwo77Zt5zABKtGXtzI2HATjHmM7N/Y/ML4JGVWOcVgyWqWuAdvWxvW9z13e
+	 tht55teH0aGWe9+GklmpttWUGMXpQZY6pRP14pyOJ7GgYYBs9knfexs5AM6We0VT7ta5M
+	 LPWLUISsnTCpapGy/B4kqKIpzOf0pB07Zfy8PywdjSciWu7mKBHQtT7vc7xjurrBedlz4
+	 JTqGUUmhO+6V6RT+yE0ao1PCfGLEX7kkuCthLqFsaV2w6blnTZDwqUBA3ePFgp3C2aw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796667287;
+	c=relaxed/relaxed; t=1796667288;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=q8S0+s9gmWYTWkmu+wjD7vt1Sp5wvBNIVqZRb/zKlJA=;
-	b=bvmwFmDinGnXMHNl9PVocPN86/AKxayjo97hAy9iDKWe4/V0FdaViTasU5NPedCLzVvv
-	 JQcR7HGuSGxB14ZT1g8OJ4CPZcFPPaAVNjtUM4o2afi/JH4hcfYX3a/rjFIkb+UYXHHf2
-	 n1EUcaq0LLHA8ag4THqlzKfLY8XHo0iMVuOdjXhO4bdh59EQcpeNJzPM/xW7zFtZZFqDX
-	 bxwHxJVRkj4wUT+xjKAsmJbTt4YzJc0akizihxXxm3zmAvS/RQN5PlJl7uThsUaZ/HH0Q
-	 G6YDy7mSRZlFFpXomcQRlFmLT3WTL2dEQ2ry0fvoqorrKy5Y/BXwgW2uFB6XAvhgdQA==
+	bh=jX0rlwqeJUYbVPqdaMcQCUiLiSxRey5agd7mg30YFUM=;
+	b=GdwAXAnh5OHhK+6of2kfJtPAbx7MdefG+oh18lhFj1oU+/wEnna/3zfpdDmPBzhhXx4q
+	 kdX87oS26rNS0NzHwlfiGIwEO1gCuu44387V1u+qjiHx4gqb6WrZlxmeH/cgcbLjksqXW
+	 vGO3HN0Xaj/+bdhb96aPV08R8cq2fKs/3IbDnHEO2+bkRAJHABsmY80VlcG0ZWco1cLuf
+	 f2a0VElQT+EQ9CV6djwjZJ34E8iJKiWf64jpips8f8URZwCuDOTVRnfi9gIssosj7Qd/j
+	 GfGS4pQ+sokqaCXxMbWW+H2NddrwapOO/QZd0NcwNBWWYIdg+JB25ZAISZ+cWi9hP3Q==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DJ4/8BOg";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796667287;
-	bh=q8S0+s9gmWYTWkmu+wjD7vt1Sp5wvBNIVqZRb/zKlJA=;
+	d=lists.u-boot-project.org; s=default; t=1796667288;
+	bh=jX0rlwqeJUYbVPqdaMcQCUiLiSxRey5agd7mg30YFUM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nPQoZUJwY/DVwKN3BGyUBbYYo9Ko6RYdw3tPOpx6Nljc6TbLhezHiTf4i0meu11eN
-	 fwv7w5G6NaFXHLTKbjb8Y0tszVerLf198iKBuswnxcUu0Ire2uxVidYntrAZlgB0vl
-	 25qkBkt2GrzdgCQRv3eerirUCKdNwrcPfnfx20zNeZuQlh8yp5LpL3l/xWRUmjwqrX
-	 F/CFvS3kGpqkJT+N+5S5TH7UNOZTF0S2nwCr1pESOdPusKYOdO3qaKZBqVxU4t6jME
-	 1bpo381IcVnwtjqadgeWMlAOBJR9Uv0vTRHx7T89RR7tseHavBiEC0O71tG6wgbaie
-	 RP+sxc4KO6OiA==
+	b=SKYNEksuQZJEMpwaGEnfbD20hOjaBNYzTCE6yy7g9z2z/Q5VY6NDiInParxflW0nW
+	 oZm7p6SuTMmPlMxDvNqXgKHfq59aXDvBU0aeWD1XgivddY29doMBevHJhiv8deq0HA
+	 1yB4h6UClXd3bEQIavhYOypiQPUxMXU98YdVgwvMqQz3OMsqWJ9nXGVA327hbbxPOp
+	 fxBzwqH8wSKfM9fVu+S9vw7j7IvVr3MQXbKrk/ghGuQrkqIeSZn6+GFO2vgLkztMn+
+	 WnYS9iJJSLnYi0mFWO1l3uZsWlvl5luGc8GmlZnQB6aJWu52eXdOVTQaSeurKSsGnZ
+	 Z8GK8uiQhX61A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E50B1407A0;
-	Mon,  7 Dec 2026 18:14:46 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 93C3BD36
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 944B0408A5;
+	Mon,  7 Dec 2026 18:14:48 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EF1E8E0
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id DE7A880D9F
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:42 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id EA9A6406DD
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9o70XmNtdX6j for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 18:14:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1A6C680D99
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::331"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Bp2vJlm9m2on for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 18:14:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1EA7E40735
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::331; helo=mail-ot1-x331.google.com;
+ client-ip=2607:f8b0:4864:20::32f; helo=mail-ot1-x32f.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=Mtz3jK0O
-Received: from mail-ot1-x331.google.com (mail-ot1-x331.google.com
- [IPv6:2607:f8b0:4864:20::331])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 1A6C680D99
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:41 +0000 (UTC)
-Received: by mail-ot1-x331.google.com with SMTP id
- 46e09a7af769-8631e07b756so2040625a34.3
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 10:14:41 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=DJ4/8BOg
+Received: from mail-ot1-x32f.google.com (mail-ot1-x32f.google.com
+ [IPv6:2607:f8b0:4864:20::32f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1EA7E40735
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:14:42 +0000 (UTC)
+Received: by mail-ot1-x32f.google.com with SMTP id
+ 46e09a7af769-845788309b4so1586953a34.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 10:14:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796667280; x=1797272080;
+ d=gmail.com; s=20260707; t=1796667281; x=1797272081;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=q8S0+s9gmWYTWkmu+wjD7vt1Sp5wvBNIVqZRb/zKlJA=;
- b=Mtz3jK0OdOoxAtigt/k6FIwc2FC7eDc8RYY4Fe0XrRmMYaE7gcbPj5ujaokvzGlzB3
- 93VXNCfoB0k8ENyhyTgXNw1c3Vvq3jE2RBCGo8uysbXLywMN0AbOc95lIqVeZEQkkcAb
- lIq1m3fR5yBchDriRdv8G8fXyyXZQHidyUFCom96SsJPvqnDj9f3g50Namqw+6sBuan5
- O4a64NQLkYnUR7cT8M4nN7BVcg8J4ZXO4XVD9Ym8ExNNsdIrLRxaD2bMJ5DCV8cE/xo7
- oNbkqGCdfh9qFanr6+rWaDJoGRPy9n5IN1mtHapFOdx6zIy461d2sMZoQd5Y3S1+ing/
- HSxQ==
+ bh=jX0rlwqeJUYbVPqdaMcQCUiLiSxRey5agd7mg30YFUM=;
+ b=DJ4/8BOgwsbCjyD8OS2Pp4+6TcmuZW76GUdZjBZgMWbh6QC7YDlH9tqwjRj8naRnAr
+ pqn+IL8gyewnBGlwjfB5FY+oRNOBkyFa0QFBw2n3Xd8wqUSYyWBJXGn4heiHuB8DeVmM
+ t6CFa/DvVPLcSPtnvtw5qYAfNp9j/Kdt7bvKVKFnldrEFNgDO3N1gO9LCWGgkr+gO1Nk
+ MwWnvVK2TRbeuhhUh7ZDw739D20fRU5Nh6XiF7Lv4W6ZMNgOGybRcG1ETHm1b7FblbQv
+ DZaCRYJzgZUUi3g74n70f2saj6QJa4UBGUpBRhmbmgo+JFUj8oNNooGGhzlq+dtNdRXD
+ YJOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796667280; x=1797272080;
+ d=1e100.net; s=20260707; t=1796667281; x=1797272081;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=q8S0+s9gmWYTWkmu+wjD7vt1Sp5wvBNIVqZRb/zKlJA=;
- b=uf2WCukg1T3q02/LV69rGkweAFPgDQmiYGENkocIn68mEIcEK5NYITXcwrW9CDcbxc
- PKlTmZyfUGvzZYdN8HMzVkAdgPzx/+RQ5p6pEAbTVOeuDL+Aqy9G9pRb9EXNw6qn7etg
- /ozE5LPtGolUwJG//uliZZkq22uh5qAkY1Muwn05cPP5f0+oVrFDPP2yeqImiaz3Scn9
- SDAFalsTm7FwpTZ8MBa2tiXuCkStiH3lO+82UScTwpPiLxqlcQ6hKK/OXDbtmC2aQxVm
- EI6XWGwUWHwsiUiYskpDwinoEA9MVYR3/TufsQwdoCISgrogw6DXIyy1wKu0SUBHebsM
- hLrg==
-X-Gm-Message-State: APuU4Z+q5lIn3eDwj69jfXWEx78qTfbV07qjOeJb+jebNq8LE2XM63g4
- rpIzBkexH+BphMESrfBQCA7oUi5IOpjn+PLKQNbvYy/MWB6s8TZYJ81n1faXVw0S
-X-Gm-Gg: AZFdTZdVDUf8AgbdLwc4FYxPR/uAyrHFnqWwi49hYz14Ei+TVKD5EWLl26rfYVHWvPq
- wNmk/+lDTCgobyrI/Yc9R6QOCKKBtf/zRE90uCYEWKiDxbxUYKd/q6t2N10ln04LEMF0R7E5r0Y
- uQbqr7lwvlN7o1rcLgokqgxWdwKjOae/xgLDQY7vHqiHFmUvHzp20hhsMDPBrLgZD3UvKw/Ui1u
- +Y5q2ibEDsjCud8TeS8vjQBkEqHHwWVgQ7JFcl4iDpGNIi4jt8CU132ndgow2KqKpXC63grahfK
- FukBHFDyDqvIFSYXRdKkzGpL2EBG3vf8Etwr34iVKsHE6d/sHlg0LCfMgonxErKBlOO0OGgbfAO
- plgPTjy7Ja/DfJOjukmPzJ0BVaNtLpoLju6bZaAYHdzzIrFgsiSyPHXCwKc+OHBknvZ7VbUmtXo
- NFHPV9wodfUk3pVyF3Utr31Kzkv/N1WPTQXjMnSoWC/S2vOJ2TpLd/5SfPW8JKLHxVc+psS6k4i
- u7hw/ehEkOc5MZPKkRjElNFdeIJ6IWivkZ5uvaqOQQWPLb/XNPGRJhRcbKOo7ZV9dRwXNsQRSwb
- coxYJjlMMXd+R+kIuX8zrXJeuT5Lm9vmKJS3DF4gD/sEeFXUHcBa5dJegbwbCPOZ9ZmMMz9jodh
- xDjlT9nQ+4rGggaI0J/LD8Urmo888xmIuLD3dARV5T7ATjE9AhtNUFeUwwVnVU3+5XibmDWUc9l
- jMgS+H2QZFM/9ORvoynzNp06JBSKaaReIdWdf1SF+jd9Cu4Rt8SgJHix4=
-X-Received: by 2002:a05:6830:6759:b0:864:9d4:8397 with SMTP id
- 46e09a7af769-86409d48736mr5213857a34.7.1796667280294; 
- Mon, 07 Dec 2026 10:14:40 -0800 (PST)
+ bh=jX0rlwqeJUYbVPqdaMcQCUiLiSxRey5agd7mg30YFUM=;
+ b=B1J4VZhBWrvebxF2nS+H6HJyFQqoi4rFQRGQoMCocQrK3z7NaoDlgaRvY5XYpmZYe1
+ Yb/0jJ/cA/ay3IgQjID4aGGFrd0BzMbcfL2fK3cGFDHoYDJmC/gyB8gNvjQGjWMiPPCY
+ ZSuet7fnEgMTAomZDHy2kv1hGzLAsewY33JqvgTGUFP/+pYtZ4t8eAoNfi4Jl9i/b3n3
+ wmor5AQKmMqs8fCWbxN/bQmyxeLV80bYQAlWmaZnHC03AgAlQsvgmqAzOLYpmoLkmR/z
+ tSSwJyx8nBkrj4Z2YWPdhKAZjsPJ0MQfx/f9zjYDJnEL2rpNDSjoyoHTqHIKS5vC64iU
+ niZw==
+X-Gm-Message-State: APuU4Z/ph6zMl4NAI/XsLylIda1o6GNukVIQ1/dFuGEcJj9yPYq+nomG
+ vR5UVWsBkcnScR4L+LHOvB7Rxlu+osU3BWZKDGnpsfiyoAC2wiQCmAfe
+X-Gm-Gg: AZFdTZdW6nqzjh9fBYvnM2X0Zm3ezqiQJ8nVLCRw45/vJkfAxhJlcl8o455QqsI1msA
+ 2ZjAk9lf6D+04ce4M9/MnLjJ/7tHqUJS/1OL+gDn50R9nSN4+b1OqgrMZPbaAbgM/kN5+osp47+
+ 9OXQe1iwdSKMOaCx/FQpAglT39tKdZ0XhS2RHtemWHfn/ax+ile9uICWehsjOG8+6i6z3LlqcBq
+ wEMqTAOPaE6s2zwMWehicDMsuzpwdhgSEiKLjSmjULPDL1r/wPMwv4SDYf3B2sJAqc/jvt3xYHu
+ a7PpVFuX01LDsX6GIb8nqlPbGdXpAJnp/4c74Yh4QjOSQfUvZpenfekC0vzc0BG/hTWOqeXESOc
+ S8la5gfUKCCM15VFPRiZLSDL272z/qRHBMCvQiC1lmP7T3YIz50s3zWOFSfNAZLUa27lWv2Pty6
+ mMH9Taw3wXEu5SWGMp8HXMn9ZVBL8FAOtX6HtqMY5d5NOvkwRM/IJ8AuNQfIHrp/gq98j7BJl9g
+ HyuEWjvP4f3o4xHa0qSAFzzYT7VyJdhEFPqAsXT0kyCawJA4mD+/mQ5c9pqR9tAxfpumfko7BFn
+ 2YXttYkcCI+FvA4X2BL5z/Q1UnTw8SLrukZFd64is/DolGESwRFLn0snP4XgA6CDB839sD/t1/r
+ eYlYazPDmbIZDnDkbXR5PG7Rp/KVHSP7sk6Y6Qz3PJPCLV6n6yzVM3KtphkTShuhI7MxWA9efLY
+ xH732GikFpOKovAb5b3GTImX/YLkuNtdbFCeUz2VcIkXaD0Spwb/+qM/I=
+X-Received: by 2002:a05:6830:4ac9:b0:829:2af1:a07d with SMTP id
+ 46e09a7af769-863f898bf7dmr11803237a34.5.1796667281587; 
+ Mon, 07 Dec 2026 10:14:41 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-863f815f267sm11798774a34.2.2026.12.07.10.14.38
+ 46e09a7af769-863f815f267sm11798774a34.2.2026.12.07.10.14.40
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 10:14:39 -0800 (PST)
+ Mon, 07 Dec 2026 10:14:41 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 07 Dec 2026 11:14:08 -0700
-Subject: [PATCH v4 02/11] net: fastboot: pass complete UDP packets to transport
+Date: Mon, 07 Dec 2026 11:14:09 -0700
+Subject: [PATCH v4 03/11] net: fastboot: preserve UDP reply cache across Query
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-submit-lwip-fastboot-v1-v4-2-32df5fe57584@gmail.com>
+Message-Id: <20261207-submit-lwip-fastboot-v1-v4-3-32df5fe57584@gmail.com>
 References: <20261207-submit-lwip-fastboot-v1-v4-0-32df5fe57584@gmail.com>
 In-Reply-To: <20261207-submit-lwip-fastboot-v1-v4-0-32df5fe57584@gmail.com>
 To: Jerome Forissier <jerome.forissier@arm.com>, 
@@ -178,142 +180,71 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The UDP protocol engine currently builds packets in the legacy stack's TX
-buffer. Move packet construction into the shared engine and pass complete
-packets to a transport output hook so the engine can also run over lwIP.
+A Query can resynchronize the host with the next expected sequence
+number. If its reply replaces the saved Fastboot response, retransmitting
+the preceding request receives the Query packet instead of the cached
+response.
 
-Keep legacy transport behavior unchanged while making packet output
-independent of the network stack's buffer.
+Build the Query reply separately and keep the last sequenced response
+available for retransmission.
 
 Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- include/net/fastboot_udp.h | 24 +++++++++++++++++++++---
- net/fastboot-udp-common.c  | 17 +++++------------
- net/fastboot_udp.c         | 12 ++++--------
- 3 files changed, 30 insertions(+), 23 deletions(-)
+ net/fastboot-udp-common.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/include/net/fastboot_udp.h b/include/net/fastboot_udp.h
-index b50863964f5..d08ad6cdc81 100644
---- a/include/net/fastboot_udp.h
-+++ b/include/net/fastboot_udp.h
-@@ -6,16 +6,34 @@
- #ifndef __NET_FASTBOOT_H__
- #define __NET_FASTBOOT_H__
- 
-+#include <stdbool.h>
-+#include <linux/types.h>
-+
- /**
-  * Wait for incoming UDP fastboot comands.
-  */
- void fastboot_udp_start_server(void);
- 
--/* Transport hooks used by the common UDP protocol engine. */
--uchar *fastboot_udp_tx_buffer(void);
--void fastboot_udp_output(unsigned int len);
-+/**
-+ * fastboot_udp_output() - Send a complete Fastboot UDP packet
-+ *
-+ * @packet: Packet bytes, including the UDP Fastboot header
-+ * @len: Packet length
-+ * Return: true if the packet was accepted by the transport
-+ */
-+bool fastboot_udp_output(const u8 *packet, unsigned int len);
- 
-+/**
-+ * fastboot_udp_input() - Process a received Fastboot UDP packet
-+ *
-+ * @packet: Packet bytes, including the UDP Fastboot header
-+ * @len: Packet length
-+ */
- void fastboot_udp_input(uchar *packet, unsigned int len);
-+
-+/**
-+ * fastboot_udp_init() - Initialize Fastboot UDP protocol state
-+ */
- void fastboot_udp_init(void);
- 
- #endif /* __NET_FASTBOOT_H__ */
 diff --git a/net/fastboot-udp-common.c b/net/fastboot-udp-common.c
-index 95f2fa310dd..ce26ece494c 100644
+index ce26ece494c..a45551700de 100644
 --- a/net/fastboot-udp-common.c
 +++ b/net/fastboot-udp-common.c
-@@ -51,7 +51,7 @@ static void fastboot_udp_send_response(const char *response)
+@@ -30,6 +30,8 @@ static unsigned short sequence_number = 1;
+ static const unsigned short packet_size = PACKET_SIZE;
+ static const unsigned short udp_version = 1;
+ 
++static uchar tx_packet[PACKET_SIZE];
++
+ /* Keep track of last packet for resubmission */
+ static uchar last_packet[PACKET_SIZE];
+ static unsigned int last_packet_len;
+@@ -51,7 +53,7 @@ static void fastboot_udp_send_response(const char *response)
  		.seq = htons(sequence_number)
  	};
  	++sequence_number;
--	packet = fastboot_udp_tx_buffer();
-+	packet = last_packet;
+-	packet = last_packet;
++	packet = tx_packet;
  	packet_base = packet;
  
  	/* Write headers */
-@@ -63,11 +63,8 @@ static void fastboot_udp_send_response(const char *response)
- 
+@@ -64,6 +66,7 @@ static void fastboot_udp_send_response(const char *response)
  	len = packet - packet_base;
  
--	/* Save packet for retransmitting */
  	last_packet_len = len;
--	memcpy(last_packet, packet_base, last_packet_len);
--
--	fastboot_udp_output(len);
-+	fastboot_udp_output(packet_base, len);
++	memcpy(last_packet, packet_base, len);
+ 	fastboot_udp_output(packet_base, len);
  }
  
- /**
-@@ -121,13 +118,12 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
+@@ -118,7 +121,7 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
  	 * We will always be sending some sort of packet, so
  	 * cobble together the packet headers now.
  	 */
--	packet = fastboot_udp_tx_buffer();
-+	packet = last_packet;
+-	packet = last_packet;
++	packet = tx_packet;
  	packet_base = packet;
  
  	/* Resend last packet */
- 	if (retransmit) {
--		memcpy(packet, last_packet, last_packet_len);
--		fastboot_udp_output(last_packet_len);
-+		fastboot_udp_output(last_packet, last_packet_len);
- 		return;
- 	}
- 
-@@ -208,11 +204,8 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
+@@ -204,7 +207,10 @@ static void fastboot_send(struct fastboot_header header, char *fastboot_data,
  
  	len = packet - packet_base;
  
--	/* Save packet for retransmitting */
- 	last_packet_len = len;
--	memcpy(last_packet, packet_base, last_packet_len);
--
--	fastboot_udp_output(len);
-+	fastboot_udp_output(packet_base, len);
+-	last_packet_len = len;
++	if (header.id != FASTBOOT_QUERY) {
++		last_packet_len = len;
++		memcpy(last_packet, packet_base, len);
++	}
+ 	fastboot_udp_output(packet_base, len);
  
  	fastboot_handle_boot(cmd, strncmp("OKAY", response, 4) == 0);
- 
-diff --git a/net/fastboot_udp.c b/net/fastboot_udp.c
-index 606ace1e89f..ef96c4dd6e9 100644
---- a/net/fastboot_udp.c
-+++ b/net/fastboot_udp.c
-@@ -10,15 +10,11 @@ static struct in_addr fastboot_remote_ip;
- static int fastboot_remote_port;
- static int fastboot_our_port;
- 
--uchar *fastboot_udp_tx_buffer(void)
-+bool fastboot_udp_output(const u8 *packet, unsigned int len)
- {
--	return net_tx_packet + net_eth_hdr_size() + IP_UDP_HDR_SIZE;
--}
--
--void fastboot_udp_output(unsigned int len)
--{
--	net_send_udp_packet(net_server_ethaddr, fastboot_remote_ip,
--			    fastboot_remote_port, fastboot_our_port, len);
-+	memcpy(net_tx_packet + net_eth_hdr_size() + IP_UDP_HDR_SIZE, packet, len);
-+	return net_send_udp_packet(net_server_ethaddr, fastboot_remote_ip,
-+				   fastboot_remote_port, fastboot_our_port, len) >= 0;
- }
- 
- static void fastboot_handler(uchar *packet, unsigned int dport,
 
 -- 
 2.53.0
