@@ -1,246 +1,217 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37D3B606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 09:36:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC90B606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 09:51:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nRnWF5J/;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=a1I0SCc8;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=E+MtmNZ+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LGsgX7Uu;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YD+Oun6z;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=K3fb9exA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5BCA880F97;
-	Mon,  7 Dec 2026 09:36:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AAA024069C;
+	Mon,  7 Dec 2026 09:51:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Shh3PRb-DjGU; Mon,  7 Dec 2026 09:36:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2DCE380E70
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796636209;
-	b=llkOR81gqav+aGPfIRksNI5yxPXqT88PFhVZEKhciGNlNcx1uw8mMqiRw5Py9ewNq9+7
-	 6wOPyZbXijHiXhhtLUwj6Inoy71xRWQs3wcIN5KthE+/U3t4i4ez1UVodnokyAsthA7VP
-	 QA9djmNkfuOcDwto3tAo3UAiQbHveB2F7pSXSH7hldS1EwIx5K52XVoQUG4K6VMzKQR3I
-	 t2jpy/I2upvTZxP1WkjQym6/4Iryil+Oa+DzxXcyA7epTPkgkBtV/1vwXZNOyoxFpcyCS
-	 pNB9/Uc7Ud2O2kkh7AXOqKu8iWP3hvBHsoTJicuVwx0xNMyr8kKPYAZDe1RD+Iup23g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 778_g79q6Gre; Mon,  7 Dec 2026 09:51:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D98844068E
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796637072;
+	b=hRAcOv7I2JGIs4UpwiQrJtAlOSgYAwaNzQXEfySSYUghqNxmxvBW2zL9JiaiU+xd8+l2
+	 s2KnGEuoXCGM9Bj3wcHe/k687I2pM0PtRyAy4NuXxz87eEggK2MICTzVcEVrxTpBkqGel
+	 Rc2+job4oP9UsBa6XVzpRCdLSuO5mjExsGi5RB9D8MtvPXGa+YFyCgW9SEDcXcAOG0pP/
+	 Fm0TaQNGXewLzGv6IcHaw0D7EYjagtFG0+RB3dHoM3T14japJ/x7W3DjrUFfLXZ/nFBJ5
+	 seP/u0VKl8Eqm1++Gc8HcLhMddaaH1oH0tlYOnZvMao7BAbXnyAknaLrONdm3NIyT8g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796636209;
+	c=relaxed/relaxed; t=1796637072;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=/g84VJbA8xH5/h3lCkp4GdLukle0ffaDkngNjv+PdNI=;
-	b=hJqRXALlRQ8mYGCISGC8iEWijEh4R6V+Tef46g560nIaW5yW2NvezMgk93C+HKpT2lqb
-	 vjJOowjopkcprQtwEkj5UBgtmQ3vw3LxHThtKIK41PsMytCzKrXhiiT7aZclaAqcjtYMv
-	 mYKqseMHweaNuXeAhHvpUoT4Rroh9WOPdJYYiiCrXLjy3DZ7A8F+jb6O4kOkw7q5EgVQ9
-	 cFViAiSnRs3TBfW9W5YUl8BsUt9ReFm9wH/TuoBat5745AesvCzVhdB53DziCKd+pVwuj
-	 Dgg3oVLJb15OMCLqUAqCK8v6063I8Lv6WFMOSjhDZdasCeLlEMiaQ2LnCcEoUG+dAuw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=xqXsmNqt7jXgytcTufvosR9B1jg0w0+Wk73daV5B0ds=;
+	b=lPx+ajR2DrGhf2wdX8Jx5yNMRwxlmfNEaOC0xJ/jxNJEZxpEDtMn1XQ8MOZM7MS6PYzY
+	 v/2aOt/kDD7Zd+yLb8yGS9p6cscd5EQ2gsPQByQaZslDIJKROzgF0XVyck2Vj6ec5oJ37
+	 N+3BdeOnxrzs9OOxWzl08oazI1GMeI0WRkCl34sRDbM+f6cRyn6h4SnP0DioHuJdsGkhA
+	 IJdPtNgavtKQddJVWgrb+AgHU0oM2QU6p6Jck5PPn7LR2lFUUrhwmCzcElsShAsWOpp6d
+	 T+V4v/g9K6888gb2QIMj34ueUXuX6q4HhQzFxP0kIdIbgg3bOAqhWzpQMlFJC3/miVg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796636209;
-	bh=/g84VJbA8xH5/h3lCkp4GdLukle0ffaDkngNjv+PdNI=;
-	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796637072;
+	bh=xqXsmNqt7jXgytcTufvosR9B1jg0w0+Wk73daV5B0ds=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nRnWF5J/1nRXWzNOoMMWYmxOdcvgI7CL5YzIsWD8m1S7BnvEk8ZVdpykDvi+SbW1f
-	 fH+rscFRiV5tPswwMDGB6sSnrJ3rpNuXyxfd0Rz8RpWS4GHIcZglKfr0fYwY/hZxAk
-	 8zq0zvFt17RenF+M19TC2jPz2r7wLHZRGubARowrXSDIMEMr8uuHDmd93j7no8h1qV
-	 wonC7FKAjc5Ov4STmv0JPCcQ8P2U6BRFt0ozM7klUTgwqQec7ndfRtyMhCnWZhmFQU
-	 xsWnAd2aqq7BkKIyIN0x4Ly1PR2gbsB3OT0FvPixWxQus0kxynOYz0rpUN/uyM060u
-	 VYzvpUqGz3Mnw==
+	b=LGsgX7UuoPOFfgutogQcUVl798OyVybIVXdXaeeWFODJr4yDnstLCFfIxQKca1CPY
+	 t6sikHWtodqDP0O3DgEYJ1MylZkZGXyEq/T3tIWBeQ3VqEegn3dLyDRyhbUUSUcs71
+	 3cHLMt5VY+o1zilqU3NsZOEhCkjNmNfrXQMcAf8aKCmhGKRiGaUKEZboexgG6HVjmz
+	 Wm0eFk2TAdpj3RKHcrU2EKBpsU6Q6GYiQ31iBhiq7utEm+R0yB7wzBwRDvWnj41Lkk
+	 5l5tk1SZjQUHtIi5pGlgdR/utUvhuBNsu9zSJrKXTJoYfGhQYzK4bId0/IuLqvLtzm
+	 zdF/Qd38KvA2g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2DCE380E70;
-	Mon,  7 Dec 2026 09:36:49 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2DDBE95F
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:36:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D98844068E;
+	Mon,  7 Dec 2026 09:51:11 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 454C2B6C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:51:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 13D6C60618
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:36:48 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 29AC9606AE
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:51:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id v5vegYi34XDC for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 09:36:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EEA0860613
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=148.163.150.75
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.163.150.75;
- helo=mx0a-0002e601.pphosted.com; envelope-from=u-kumar1@ti.com;
+ id bJ_qdPv1hr_l for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 09:51:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A828B606A6
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=205.220.168.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
+ helo=mx0a-0031df01.pphosted.com; envelope-from=aswin.murugan@oss.qualcomm.com;
  receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=oss.qualcomm.com
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256
- header.s=proofpoint-05-2026 header.b=a1I0SCc8; 
- dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com
- header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256
- header.s=selector1-ticloud-onmicrosoft-com header.b=E+MtmNZ+
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com
- [148.163.150.75])
- by smtp3.osuosl.org (Postfix) with ESMTPS id EEA0860613
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:36:46 +0000 (UTC)
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
- by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B76jXwv2620744;
- Mon, 7 Dec 2026 03:36:44 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
- :content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=
- proofpoint-05-2026; bh=/g84VJbA8xH5/h3lCkp4GdLukle0ffaDkngNjv+Pd
- NI=; b=a1I0SCc893OIteqsfpftSnCJ7+USEo4ThIMN6gsR6j/jVig/WPkaHZKFc
- gl/7KqJzT37n7bkkBsWQ8U/aGhs3LfNe9Z7pn70yBhntZAOzIr53lsF3TxQtzZES
- Uo4hTKVAFsNnydo8ORAXAPp5xB3ee1SV3q/iDoQMa6oFDJSjDsYNb0ocfXmWhryx
- 5gieSpSJEYsdL7TGZNgO81VcGrJlKFg4JKd4LoAMHMQn/GRn3qG4XHeNghLSj2kV
- QDJxyaNtYuOV9u1IhEiP859wSRh6mpVNgLIm7CC/FbaPE25cQiQKwy+vonCEnB4T
- DnKVc0XzWskQprFpGXpt6rk0BlT2A==
-Received: from dm1pr04cu001.outbound.protection.outlook.com
- (mail-centralusazon11010012.outbound.protection.outlook.com [52.101.61.12])
- by m0384305.ppops.net (PPS) with ESMTPS id 4jdnqxsb5p-1
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Mon, 07 Dec 2026 03:36:44 -0600 (CST)
+ dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
+ header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
+ header.b=YD+Oun6z; dkim=pass (2048-bit key,
+ unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=K3fb9exA
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A828B606A6
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 09:51:08 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6B76jsPg2839526
+ for <u-boot@lists.u-boot-project.org>; Mon, 7 Dec 2026 09:51:08 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ xqXsmNqt7jXgytcTufvosR9B1jg0w0+Wk73daV5B0ds=; b=YD+Oun6z8oT7xUXn
+ dWTGXKWA9MKmo3oYoKZFVx+U3UDytzgU2y2l5rzJw3AROgITobCVtOFNaEO2dEYn
+ 56BeAju/Y6LYSRe4OzIsxz+Asauh2MoOS7TINrclwkI6CRlWPDXaFGHf3c6+MLw8
+ Jdpxs10EdtLaR63vd/7LQcn9LG6teuFMxkvmlE9kyj6U+tF4XjonZ2jKTDaAFwYB
+ tPYgW3vSZNhDHqb/2oS/WdnJ/oO24nBmibRGNDsuZDAo7xCMgVpAHRbz+5MzAHZ5
+ Ixht8dFG1sqSDYZ/9J5Ge6X/FGLLqwebSKVmpW7AL5lSb4iz0P63rjK1e2IU1vqh
+ CP50lQ==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbk56rtm-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 09:51:08 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-383ec96a7deso5370252eec.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 01:51:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/g84VJbA8xH5/h3lCkp4GdLukle0ffaDkngNjv+PdNI=;
- b=E+MtmNZ+5+o4Y1roMeMwj53lU/LIayUdghSk/X95A1ZwmqqHtaOj+IbhcAui/Js53HGvN2gKXWTfGj0bomVy4VfxNHxuVY+kPx3Qsobnoyguc2QlJEA5B0JjmnZTACEVbu67zrO6dLmtXm/m+YsYkyINXapEblVug1+UZpTG7R4=
-Received: from DM6PR07CA0144.namprd07.prod.outlook.com (2603:10b6:5:74::22) by
- SN7PR10MB6406.namprd10.prod.outlook.com (2603:10b6:806:26a::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Mon, 7 Dec
- 2026 09:36:39 +0000
-Received: from DM3PEPF000265B2.namprd02.prod.outlook.com
- (2603:10b6:5:74:cafe::75) by DM6PR07CA0144.outlook.office365.com
- (2603:10b6:5:74::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.15 via Frontend Transport; Mon, 7
- Dec 2026 09:36:39 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- DM3PEPF000265B2.mail.protection.outlook.com (10.167.23.41) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Mon, 7 Dec 2026 09:36:38 +0000
-Received: from DLEE205.ent.ti.com (157.170.170.85) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 03:36:25 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE205.ent.ti.com
- (157.170.170.85) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Mon, 7 Dec
- 2026 03:36:25 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Mon, 7 Dec 2026 03:36:24 -0600
-Received: from [172.24.22.255] (lt5cg60819vj.dhcp.ti.com [172.24.22.255])
- by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B79Zxdg2821113;
- Mon, 7 Dec 2026 03:36:23 -0600
-Message-ID: <868e2f2e-4cb9-487b-991b-97e915c7d57d@ti.com>
-Date: Mon, 7 Dec 2026 15:06:22 +0530
+ d=oss.qualcomm.com; s=google; t=1796637068; x=1797241868;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=xqXsmNqt7jXgytcTufvosR9B1jg0w0+Wk73daV5B0ds=;
+ b=K3fb9exA6ps9vMjkrizYc3nCPPqghM76hZ6xIEMxCpXQUkAgx3l2WnJg8ISJqENOB6
+ xMD4jelacmZA0G782niP0HaAe3Ien0SQJ/+yUMXAJMTbLRB+tE1CNtTjPlnVM5psMtvv
+ 6+B2WR6Za+T7sYBaqsmjZCYm7jir54OthFBPbah/oJWQ1K2Y0DDoJH1fesYUXMbxe347
+ OnF1IV59EWgA2LbEcSfweb54b9GafDd7ZbSuaqXirzSNDHBI2y53IVJzAzl2CxOC7JE1
+ m5c/FywuK0R4lXCDLICcuct5KqZ1WOn/HOhxDk4Bf+rGpjmhD8vqPkgvH3v0UKVKS2On
+ AIWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796637068; x=1797241868;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=xqXsmNqt7jXgytcTufvosR9B1jg0w0+Wk73daV5B0ds=;
+ b=o089+cSheCUsqkj7o5GxtSj/RlKrg9D5wN7sPNamn3xssFXnc/cwvVwYHvZ5TV4LMq
+ +Nyhl7YlVmTQmFMdPAkKj8sN0AJb8b4o72COVoXMADaySdp9ql2l/DK54Vrkt5MnmlM3
+ arqOt0CB10B3t/TxXVLHaspejbVYhVX/L2d0o7IpjK23Pfo6Re4ikK1J16v6Y0pTVyOm
+ MctVbmTN3fPj113wCJGE7zSAjNnDUtXwbow9jlQnm8lIjc0lav1tM8kMpUwAzHQRwGV5
+ jNfgj6j78CGbhSwOr2OSIiZX3s6rDJEEoFpgTTdFJ+K+JZs/cVKKRNfKG7qbRI6HcJgj
+ swiA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErF0wUa1xEAgaNaIHyC+JQyjJH9yE7bp5AzrC/WziT/Yd3MJavLDxDGT8eosYZWEGV1+HEvu6Rk=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+jWkvMiG4ACQF9WXSvawY/m+TuI14BYYGdwlV5Kj4ir9pAxCMM
+ ZkDpgs1Ne/y04egMoi9P35wxll/bB4H5BDeQdNNkbWQ+gyHVJLTbamnU0eiUbsoIN4MrX0VXbXy
+ YBxRY2vgDckPTlSjOFDKyqm16vfGZJod0++fUm6oJqVAyrR5vM2gvn7Kt+SINFpV8B8v8A6Q=
+X-Gm-Gg: AZFdTZdSGUKdh5t4hAbw90CrZrsA/UbNa3JVoCYuuFp+ItMRhyfdWgPH0EQz3QNj2Vz
+ BWYR0xWyo/e8sxpOG2skNqAFUupC0soYlPpqwxN4lt7NZjHN6+ijawJKbaodukzCLWbZp08VoPJ
+ orKJlPpa+PzKE+bbyWGHp2OXvJUjBISYpgX3Zp8es3Tmk+ZkfIFZ4QYXAFIEGf1jVMSfuUISPxk
+ fw5gn+NO9sXNp82u63us65SaLnip8h8bsXXCjgwQCq/u4YyyuwRMOFOA3pGPUGhfIqmiUTpiYQA
+ 9fGEk2NOGVmslHuxcZg5qfWmWzSRxnV4xtzJ7viwqf5zyqItj/RGTgTfOtPbVg1FoFSPui6PKJd
+ EJt7aq5ohVLzQNivqlWhxvVC1m9vPeULs/S0uav9yGEe9AgjADRsmnhMhi1TtQev1QU0l/BJSJL
+ 08tGoX
+X-Received: by 2002:a05:701b:4587:b0:1b5:1a6c:af64 with SMTP id
+ a92af1059eb24-1b5d7117d0fmr7812801c88.17.1796637067282; 
+ Mon, 07 Dec 2026 01:51:07 -0800 (PST)
+X-Received: by 2002:a05:701b:4587:b0:1b5:1a6c:af64 with SMTP id
+ a92af1059eb24-1b5d7117d0fmr7812792c88.17.1796637066761; 
+ Mon, 07 Dec 2026 01:51:06 -0800 (PST)
+Received: from [10.152.202.155] ([202.46.23.19])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d6487115sm32451956c88.15.2026.12.07.01.51.01
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 07 Dec 2026 01:51:06 -0800 (PST)
+Message-ID: <dbef633f-a91c-4090-ae59-ed7558a96db1@oss.qualcomm.com>
+Date: Mon, 7 Dec 2026 15:20:59 +0530
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] configs: j721e_evm_a72_defconfig: Enable config to
- auto-probe the Sierra PHY
-To: "Garg, Aksh" <a-garg7@ti.com>, "trini@konsulko.com" <trini@konsulko.com>, 
- "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-CC: "Vadapalli, Siddharth" <s-vadapalli@ti.com>, "Anwar, Md Danish"
- <danishanwar@ti.com>, <u-kumar1@ti.com>
-References: <20261204105549.667127-1-a-garg7@ti.com>
- <20261204105549.667127-3-a-garg7@ti.com>
- <4f03f416-2420-4794-a16f-5dcffb8fa6d6@ti.com>
- <f4767951-c3d0-4e98-8f5f-04994c8a8de5@ti.com>
- <55a96ba4-e6d5-4b89-95a0-82883378df94@ti.com>
- <dc7cd234-e8db-4d72-9645-67bc70fa1a2d@ti.com>
+Subject: Re: [PATCH v6 5/9] qcom: smem: ignore partition entries with
+ unsupported host IDs
+To: Sumit Garg <sumit.garg@kernel.org>
+Cc: casey.connolly@linaro.org, neil.armstrong@linaro.org, trini@konsulko.com, 
+ lukma@nabladev.com, marek.vasut+usb@mailbox.org,
+ balaji.selvanathan@oss.qualcomm.com, Michael.Srba@seznam.cz,
+ quentin.schulz@cherry.de, william.bright@imd-tec.com,
+ nikroks@mainlining.org, macpaul.lin@mediatek.com,
+ dlechner@baylibre.com, xerikasxx@gmail.com, jbx6244@gmail.com,
+ u-boot-qcom@groups.io, u-boot@lists.u-boot-project.org
+References: <20261124164700.1606518-1-aswin.murugan@oss.qualcomm.com>
+ <20261124164700.1606518-6-aswin.murugan@oss.qualcomm.com>
+ <179570251039.130558.7019012907538146753.b4-reply@b4>
 Content-Language: en-US
-From: "Kumar, Udit" <u-kumar1@ti.com>
-In-Reply-To: <dc7cd234-e8db-4d72-9645-67bc70fa1a2d@ti.com>
-Content-Type: text/plain; charset="UTF-8"
+From: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+In-Reply-To: <179570251039.130558.7019012907538146753.b4-reply@b4>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DM3PEPF000265B2:EE_|SN7PR10MB6406:EE_
-X-MS-Office365-Filtering-Correlation-Id: e1092a8f-ab83-47d3-b107-08df544597d9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|36860700016|23010399003|1800799024|82310400026|10067099003|56012099006|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261026121527099003|261009223027099003|261028144727099003|261102123227099003|22082099003|18002099003|4143699003|6133799003|13003099007;
-X-Microsoft-Antispam-Message-Info: D5LQoS9ROxdf8xM7kI8BuAvqe/04b7lYxPshnVNG3uS3Ij8f1ksTa6HuNGO4eRDZ7MqGqBajuVhY2LbD0lYc4kKtkANbohQJjaZyEWh9b5mflti5pYP9ZhrtCInbkAejXe5IgVgSreDbOYR+WMMmbpyhrlyO/Cw0Za8PrZezCEhk3/vOFRDq8mxuOZhArd8O97YNHbcKYhyf5DBuBUVr/puYIlVzfSHrh9PtLtBaF42BM/CIv12W9EEY/e547OepmJVM0RRm3ZGrYx89U5Nta5mVQLKuW2YUPRDvksGJt/1WjouediuU5IqUTLzdu1fLGpPzjuDaRtnkd8yKu3hbEEHN/q3e2x1EsQQaP3bwgjGs9r9sA0O5UW/wOwEOezTbyz06tKPz6gc50znxpzro6EMrE6vm5GhQ1ea6CFGyBBFhXPsP0fCyOeezqWBQ6r12rL/GoYAd88VhbJ2NZk49Lx4Had4hVx60ru6zhQk/KaGj6sDXJj02s+EYoHUEYl+PJlyA3epXSW3vCFLMSiH0PLRkx/0rsWVqtD68R3q4NmEGD5wh/1w147c6vLcFyXhddv4qNEDCFHC3hb723Rl/Fdeuit+gLEntALLPkyAR2kFkmZgsjkb0VTAre93RvFAm/WECdzLOxxg2f79/TuEicQR+z1Omw+S9wcsAXpFfiaI=
-X-Forefront-Antispam-Report: CIP:198.47.23.194; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:lewvzet200.ext.ti.com; PTR:InfoDomainNonexistent;
- CAT:NONE;
- SFS:(13230040)(376014)(36860700016)(23010399003)(1800799024)(82310400026)(10067099003)(56012099006)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261026121527099003)(261009223027099003)(261028144727099003)(261102123227099003)(22082099003)(18002099003)(4143699003)(6133799003)(13003099007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: Jrstwe0BPb6dOhwVM2IlrSbWdv7IwEELJoSgBGBL9ec5boxG/TsY+/6pGWVPOxXLJ8xo53oa/i9NJMkFzk/qSHkUMm6d4qiht/Fhu/EsoYLzN2RLUDNYz7FvM/lSbsxz9SD7sbVGCRuNjnt9NR/k4Hot4wduGvA+8B3dnjYW4fAjIJe43+mF5ynNvNxxLvAuiLSw6kvFouFNHwHJNlQ5uWCbI7YUxcREp0L1TCvCDbOK9bRoQwCSKAqj4yNjuW+IQ5CsK20Ml4+q1MKlDhMj0SZvsnXA3+7W09tdaasenEpiQRilU5SlBV2CQNLh0o3gUg+bkE0LCtmrBFrQxEZ24epqp3JanX2OKrvc6f0gN/uG7JgKFxXRomDT8+86/sP9zpvsCqeqsU5zogP0Ok8+m/yFbE3Kod88B3RvF1+uNKnmFBR/PQuiZDLcTNpRkJgy
-X-Exchange-RoutingPolicyChecked: YnlmZmU2xiG0cIGn3pKtTMNjYiJd19p/PSX46wXlh+KiGa/7ccDzQbG33RygyeCGLrTokCZUbVbr+kdgfGdueuiUBLSd7Bf9bErL+bBi42XqYMDf/f4jBgBHaaH6z1e3ae2KmuQqjPsCQOaYaxDCpzurL1r08Xr9UuFAdYgtgV3adJaQYVsD1RFzvUiDoyozpzCvIeZa4zTmRLWQAwA8APNEQbMDEp35hiOEIDHYKWuxBwfUUCFNyuQuG+qbYkzcYZcQ69zvjtkjm4LWAgzF285pIXpGugNutabRshnFeHDqLAweXlWzacLokM0wHU/UF0znjl+9aL5ZU+GgZgq7AA==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 07 Dec 2026 09:36:38.5957 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e1092a8f-ab83-47d3-b107-08df544597d9
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7; Ip=[198.47.23.194];
- Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: DM3PEPF000265B2.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR10MB6406
-X-Authority-Analysis: v=2.4 cv=a7GlZkSF c=1 sm=1 tr=0 ts=6b167e2c cx=c_pps
- a=Os0crU6ZVxYeJaTskmJGZw==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=P-IC7800AAAA:8
- a=sozttTNsAAAA:8 a=Y6oNIXs18f6W01oWag0A:9 a=QEXdDO2ut3YA:10
- a=d3PnA9EDa4IxuAV0gXij:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX8HnYZWYPGbtz
- MVAMfItk3eDpID/h5sDxQzIcT1B78b5xn8aC1H/iTiVWY30IsI1gp3mJugRuQw2ZMCoDSqinmi/
- H5k7EXn38FzlLSpJhrTP/tXhfUItbHA=
-X-Proofpoint-ORIG-GUID: HB6xVD_OlaO5e4rZi2Y2zn5Z4xs-QqEb
-X-Proofpoint-GUID: HB6xVD_OlaO5e4rZi2Y2zn5Z4xs-QqEb
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOCBTYWx0ZWRfX0mCAFSbyGRjK
- MQsyTT0wpPVGfDb9FQSfl1M0VysMBhGzGGXiZ+nRlVQ4C5bZwUllD/xtORuVVgjx32FsxboAxL1
- Hjc596Aw9gPEK4nXRNJ8Llq4uEahFvf0APEZQzKjCnRQKsWMF9PKGRdqs3AXDV+Bm/jZWHr4GCI
- MW3loq+k4/k+LOaNBMQDS+dq/pgg+hadhfOaTaOCUiVuI1BsuqSkM/hGbP8DfYn348DKROAxviO
- i2zeFM+qDxd1fpiz157ST0yqXfVvW18RG2j5cEcCsKxzecacpsIupQfvPgd2KAcYbQJpVOd96rj
- 5sXCzMCh0aB+Bcv88NqOoWSV4k7sUYLNcjcUUlshqJL5UNkB8oyeU4v1FvnJg9luOjUvnYxOfTp
- vZTixbkPV4efV4cGXlTLQhYtq/AzN10OrBOFYvD7y8JMRUmCE/P6BITda0xYo87TZbEwYdG4q+W
- 4UGvjMKM6L/+sEZ5xUw==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfXz/VKGslYK3YT
+ f3vugOa32anijEatHCXwdCaSNRzeUfpbFfWz+fmXZWax0sKis73v88cJUdMYCQNcL6UVvXsXi4q
+ f2HkShl0lMq+5a22cNjTTmx7KpXIDoc=
+X-Authority-Analysis: v=2.4 cv=S51MU4sP c=1 sm=1 tr=0 ts=6b16818c cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=j4ogTh8yFefVWWEFDRgCtg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=GTllLYnYKGKIdJnLBbQA:9 a=QEXdDO2ut3YA:10
+ a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-GUID: 1dnCTZI_lUNiWI0ZkuHymg-iqFiJdwAb
+X-Proofpoint-ORIG-GUID: 1dnCTZI_lUNiWI0ZkuHymg-iqFiJdwAb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDAyOSBTYWx0ZWRfX9u0fJiVP5Pb5
+ Jbr/rdzbDMdocV2q4u5xpNfao3/xK2e2yy3gltX/9DGnMBzBzztWWqMEOU+BuzE4WnKRAPowTyC
+ 0wPY8j8DO6B1q2vzkPXESiZHUF3tOwDIForfOo888bvV8jLnNuu4cshA6nW+qz1YPHzyLBCMAuO
+ 6moih9SxRc5iKyQOO9++2rT+CFhISYViI9GZAcm5grQ9v1nyF11XrRkgsU3dONpxFGeMJcEz7yf
+ /KhD/VIBq22X6Pj+CfgbwsodTYxX1s3Yv5u9svSC/QDuNswCtyw4y7nE282l2M0kxLRmXFPcNxB
+ eP2bd5LHcJakJ4cblfSKRZU0pX9DU50wTXvMhTSu5J5gH2JY1foGemRDI2PDQW2gzeNNSq6dLRf
+ gqUkOtjl41ygX2N06sxJRQkZTmMJg5uAysv0ZEi70uwamO+2J/BjzVAhUHWgnI0OU6f/iqQW1IB
+ S8E/OJIqVR81TLPG/yg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_02,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 spamscore=0 priorityscore=1501
- impostorscore=0 bulkscore=0 suspectscore=0 adultscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070028
+ malwarescore=0 spamscore=0 phishscore=0 priorityscore=1501 suspectscore=0
+ impostorscore=0 lowpriorityscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070029
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -252,116 +223,77 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Sumit,
 
-
-On 12/7/2026 2:52 PM, Garg, Aksh wrote:
-> On 07/12/26 13:07, Kumar, Udit wrote:
+On 11/26/2026 7:45 PM, Sumit Garg wrote:
+> On 2026-11-24 22:16 +0530, Aswin Murugan wrote:
+>> Shikra and other newer Qualcomm SoCs report remote processor/host
+>> IDs in SMEM's partition table that exceed SMEM_HOST_COUNT. The
+>> current code treats such entries as an error and aborts partition
+>> enumeration, preventing SMEM initialization from completing.
 >>
+>> U-Boot does not use these remote partitions, as all current SMEM
+>> consumers access items through QCOM_SMEM_HOST_ANY, which resolves to
+>> the global partition. Supporting the larger host IDs by increasing
+>> SMEM_HOST_COUNT would unnecessarily increase the size of the
+>> statically allocated partitions[] array.
 >>
->> On 12/7/2026 10:43 AM, Garg, Aksh wrote:
->>> On 05/12/26 14:05, Kumar, Udit wrote:
->>>>
->>>>
->>>> On 12/4/2026 4:25 PM, Aksh Garg wrote:
->>>>> TI's J721E EVM requires U-Boot to configure the Cadence Sierra PHY
->>>>> unconditionally after binding. This prevents any rproc firmware to
->>>>> configure the PHY, preventing multi-core race conditions.
->>>>>
->>>>> Enable the PHY_CADENCE_SIERRA_AUTO_PROBE config for this purpose.
->>>>>
->>>>> Signed-off-by: Aksh Garg <a-garg7@ti.com>
->>>>> ---
->>>>>    configs/j721e_evm_a72_defconfig | 1 +
->>>>>    1 file changed, 1 insertion(+)
->>>>>
->>>>> diff --git a/configs/j721e_evm_a72_defconfig b/configs/j721e_evm_a72_defconfig
->>>>> index ed94fff08853..e1c218062666 100644
->>>>> --- a/configs/j721e_evm_a72_defconfig
->>>>> +++ b/configs/j721e_evm_a72_defconfig
->>>>> @@ -155,6 +155,7 @@ CONFIG_TI_AM65_CPSW_NUSS=y
->>>>>    CONFIG_PHY=y
->>>>>    CONFIG_SPL_PHY=y
->>>>>    CONFIG_PHY_CADENCE_SIERRA=y
->>>>> +CONFIG_PHY_CADENCE_SIERRA_AUTO_PROBE=y
->>>>
->>>> Do you think adding this config in R5 stage will be better place to
->>>> configure this phy.
->>>> in case of falcon boot, this stage might be skipped
->>>
->>> During falcon boot, the rproc firmwares are not loaded by U-Boot, but it
->>> would be the rproc framework of Linux which would load these firmwares
->>> later. In this case, we won't face the issue of multiple cores trying to
->>> configure the PHY.
->>>
+>> Skip partition entries with unsupported host IDs and continue
+>> enumeration of the remaining entries.
 >>
+>> Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+>> ---
+>>   drivers/soc/qcom/smem.c | 5 +++--
+>>   1 file changed, 3 insertions(+), 2 deletions(-)
 >>
->> In normal boot
->> Step 1) Load rproc fw (rproc fw configures phy)
->> step 2) Linux comes up, since phy is already configured, Linux skip phy
->> configurations [0][1]
->>
->> With this patch, you are doing step 0), where A core configure the phy
->> and later rproc and Linux skip phy configuration
-> 
-> For Linux to read the regmap to check for already_configured, it has to
-> send power_on request for that PHY instance to DM. If rproc firmware
-> (running on R5 core) configured the PHY instance, this request from
-> Linux (running on A72 core) would be rejected by DM resulting in the
-> probe to be deferred. Hence, step 0 becomes a necessary step here.
-> 
-
-This is what i said, step 0 is fixing issue with A core u-boot comes in
-flow.
-
->>
->> Problem is same even with falcon boot.
->> How will you ensure, Linux phy system comes first before rproc loading
-> 
-> As I mentioned before, we cannot configure the PHY at the R5 stage, as
-> we would end-up in the same issue as mentioned above.
+>> diff --git a/drivers/soc/qcom/smem.c b/drivers/soc/qcom/smem.c
+>> index e20523e2cec..7a5a43e1274 100644
+>> --- a/drivers/soc/qcom/smem.c
+>> +++ b/drivers/soc/qcom/smem.c
+>> @@ -936,9 +936,10 @@ qcom_smem_enumerate_partitions(struct qcom_smem *smem, u16 local_host)
+>>   		else
+>>   			continue;
+>>   
+>> +		/* Skip hosts we don't track; other entries may still be valid */
+>>   		if (remote_host >= SMEM_HOST_COUNT) {
+>> -			log_err("bad host %u\n", remote_host);
+>> -			return -EINVAL;
+>> +			log_debug("skipping out-of-range host %u\n", remote_host);
+>> +			continue;
+> I don't see this to be the appropriate thing to do since you never know
+> when a use-case comes alive and it keeps silently failing here.
 >
+> Kernel SMEM driver switched to using xarray for efficiency, can't we
+> handle it in a similar manner?
+>
+> -Sumit
 
-How you will end up same situation ?
+Thanks for the suggestion. I agree that dynamically handling larger host 
+IDs would be a better solution. However, the kernel implementation 
+relies on xarray, which is not available in U-Boot today, and porting a 
+similar mechanism would add code and memory overhead for a use case that 
+U-Boot currently does not support.
+At present, all U-Boot SMEM consumers access items via 
+QCOM_SMEM_HOST_ANY, which resolves to the global partition. The 
+out-of-range host partitions are not used, but their presence prevents 
+SMEM initialization from completing on newer SoCs.
+Given that, I think skipping unsupported host IDs is a reasonable and 
+minimal fix for the current issue. If a future U-Boot use case requires 
+access to these remote partitions, we can evaluate and adopt a more 
+appropriate dynamic data structure at that point.
 
-R5 stage configure the phy, now on some or this core, you load other
-firmware and firmware skip phy configuration if already configured.
+Thanks,
+Aswin
 
-
-
-> Typically, the rproc firmwares are loaded by Linux at the later stage.
-> However, if we encounter the rproc firmwares to be loaded even before
-> the PHY is configured by Linux during falcon mode, we can eliminate this
-> issue by making the PHY as built-in module, keeping ti_k3_r5_remoteproc
-> as loaded module in Linux for falcon mode.
-> 
-
-Phy as built-in does not have upstream path.
-
->>  > [0]
->> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/phy/cadence/phy-cadence-torrent.c#L2968
->> [1]
->> https://elixir.bootlin.com/linux/v7.3.4/source/drivers/phy/cadence/phy-cadence-torrent.c#L1612
+>>   		}
+>>   
+>>   		if (smem->partitions[remote_host].virt_base) {
+>> -- 
+>> 2.34.1
 >>
 >>
->>> Other than this, if we configure PHY from the R5 stage, we create the
->>> same multi-core conflict problem: when Linux boots later and the PHY
->>> subsystem (running on A72) attempts to configure the same PHY instance,
->>> it gets rejected as multiple cores cannot configure the same instance.
->>> Hence, the A72 core (where Linux runs) should be the one configuring the
->>> PHY.
->>>
->>>>
->>>>>    CONFIG_PHY_J721E_WIZ=y
->>>>>    CONFIG_PINCTRL=y
->>>>>    # CONFIG_PINCTRL_GENERIC is not set
->>>>
->>>
->>
-> 
-
