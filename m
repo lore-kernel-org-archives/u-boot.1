@@ -1,99 +1,103 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8BC3606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 19:05:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8612C606A335
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 19:05:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TkA19b3c;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=DwhdNH5n
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iur7YaDQ;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=RADVmtQO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A51D280EE8;
-	Mon,  7 Dec 2026 19:05:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4E7BA405ED;
+	Mon,  7 Dec 2026 19:05:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MDPKe9zWOkOo; Mon,  7 Dec 2026 19:05:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 99A2D80EBE
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796670337;
-	b=QG+SgpxPogGex2kSU/PmI/DbOEPW64kiHYQiJjQJwku7GdK6Jssa6DaFHFENz1fGYM4b
-	 /+JSndmWgrjX8EWyBzRMcpJi7wWIa1VuBEjxQICGOzA/8C38bseRXzizxhd9jfZYaJ7SZ
-	 TzBftxnyXvD4soRHmMlRKbbV+sCdXOEaC3Y4JkjWgPH125wvThwv3nqNCA1SPY+Qbcyps
-	 NMU1DbYD6Img5/ODtD9WS7KMU8RjfWVbmA6rh2+8lbsLUvRpkTfL9RGFYaRhPj4JqWpdb
-	 gYrENM6dfMgKe095bsWtUB0NVCe1MPCOYQh2ZV5BvE+256TMdJU2BXCMwYqebMBp+Dg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aVHHIeX_hT0F; Mon,  7 Dec 2026 19:05:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 632C7405CE
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796670339;
+	b=Iu7bWkHb3Qta//k3Z2581kwH921HMgAoLgwWlv/dI2kbsbrDY1zxa28M6qJYUKSM8Smx
+	 IfkH+x0ifhEbImTqysmMhxV7mEN8iuk8vqwsrTaG+ihstpQh5rHFBRt34fd7qlhk+/RO7
+	 GwXOVEzkQvIKx/iPybASm5XXcDlN7HRpH3/097mghtXNsMWuKARCuHLB966t/NlUWjzki
+	 H6brheuza4IsdaJyNnAHA1Q0iA4azedFuYToUMGQbLqNn6CzsV46d4VuRFnzxuC5Fjk8C
+	 kB7JaJ1txci8rfNm9TOlzyC1tXHzDtyW16nOs5ptLzgOCMXE9nJSchVNSAT0riRHc4g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796670337;
+	c=relaxed/relaxed; t=1796670339;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-ZohoMailClient:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=zXiOinFk0fX14BJCmT/WyQt+M6p9GGQVVF+eZBg5AwY=;
-	b=GX8+5d1XMOh1kPHeVqFXIMaOjzAKjlEza9DHUmHMLZP8/nURWMAj0IuEtr8/ro3DA0qY
-	 mfmWU1UJoKgvB2ZYfWUy9AO2bvoEFDsIgB7elhDNCwMmMCcNLJRZQlIed9VqbzXsQ4NuE
-	 Z0AlpNLVZMwlrU+b6KY4RiKVNVfC048M0zg1+2halFUwjcYIl7jS+8Q64Kym4XB+3i78i
-	 oA5L3rJ99vIDrpGDYL4tNZYs78M4Wx2urg3pOxbj9oxhuFX7TY4Q+zg7mXV1GJ6s9GUpZ
-	 RjAFLHtzA42VTyDbKA5JxImy5iSEtXBPh3Wc1+ZYoXkC0t1NgtFEYgI5nc2SRqq16EQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=RWmnJLomT31tE3u6mMU0gwxwyF4uofiwsoz1io3K+Yo=;
+	b=r7OIUURGv265lJ+Pa9/fjuucDFpwtniJpIEy4Y5kak4fbi8LaUt/4n/nOn5ZJxI4IKSU
+	 pm2Zr+87y2aABlfaS8DV1vGF3ugUWG9XE0l+S95yDWv4cp+wCIIAqrt3blVtxbd6XJSui
+	 fWds5TZn2347pbtbPZDrHhKtzEg8SLWxd+cPfG78zVb66xwOP4d6sH+v3IJjKZnisPDrT
+	 UvxKETpBoz91Ty7Nw11Z7XUOdUwvLqHICkufeOI1QgwdIxQahFhXuneeg6tZ2436W6MkM
+	 blPLIye4YjCn1U96kfjWfPsKmKXMS6if62k1SmcNyCGAkkI8DQclD1LBFWNv5ex2pCQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796670337;
-	bh=zXiOinFk0fX14BJCmT/WyQt+M6p9GGQVVF+eZBg5AwY=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=TkA19b3c/qZ5DVNNDYEAjunvTderS8gbZY63V1QY4r+7IxdBHC0OHE8zF7OF7gLvU
-	 W+gpS2FCwFT6rfv8WTJbCyDy7m6Ucq1yMqme9Stcvoj9JYrU5kZm3Dn/2QNgoolqll
-	 wymDQRFlOSTnrcTpkKi6zXgDKQqQ96w0PBuz6/59a9DPc62m0nqDkMq/vLDCyU9Uev
-	 yU7Gt3FYy9LUnPfXEvGHMvqLGfD504+Aqh7Mn32oEOcLPmxbQRgofUB+eNEQJXd+XJ
-	 4JixRdafAmgFMyCP6ddd49QTmPnu27nJ0tKVEYTwGnqxKmXIpww3bkYo77503P/ZDX
-	 TSn8Vu3jfeI3Q==
+	d=lists.u-boot-project.org; s=default; t=1796670339;
+	bh=RWmnJLomT31tE3u6mMU0gwxwyF4uofiwsoz1io3K+Yo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=iur7YaDQOsHgJ45f7ZcMEiqTELE0t7D4GT2s0awSYqpRavHTodA4UeWEoiLLQtPC3
+	 diFQZ8MPFl5HInyxhYRnrpIo1k7x4Q7YEk0eRSJtgwAeoG4ndFnNRreXSpBGaLv9KM
+	 UywquPhLXEv9jgTk/Txf66OrWEpNrw6lmm4tb4Kfip6xyuXC/GdaLD/RWu+lOnUHBe
+	 7G6jkQHatyJYAq2ckJ36pWX/p6Hu3LlXsJMR3NDEg8ZUXI390Ulrkv68wxzV2VCS40
+	 j8AvzSnOdrpLXbX+zxw2wiiRk3xI//xKqKwGvJS6swKmTetkd5KFBp9h86f+Ui6boc
+	 /l1x0NATy/KWw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 99A2D80EBE;
-	Mon,  7 Dec 2026 19:05:37 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id A3ABB372
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 632C7405CE;
+	Mon,  7 Dec 2026 19:05:39 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3220332A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id A146A605F5
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:35 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 2388A40082
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y_yijrwU1Lsk for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 19:05:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 902AE605D6
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3Iw0vI87yO0U for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 19:05:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 3A55740049
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=165.173.180.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
  helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ziyao.cc
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=DwhdNH5n
+ header.a=rsa-sha256 header.s=zmail header.b=RADVmtQO
 Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
  [165.173.180.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 902AE605D6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:34 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 3A55740049
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 19:05:36 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=DwhdNH5nOcUpwvfVAg1b1EBt4mfLjcIxDD8MfO3p0HKlvA7Y0bcPyExH+fVq4YDgocurJNhE+bs6SibTZWQEPs0AudLCHQc0JPTZwFFp8qkV+mMKwgnVaPCGARqugEoz1xzEmE1kpZ8m6EZ0zOqbtXRnY/HCaT5jpG9vIt7Fdjc=;
+ b=RADVmtQOzDiZ91eZW18VxCYjK0f6T7M1xTA1fvTB87T1bf7rjpwHuknzAgHgFEJ6op82POpPDw5KNUHT8iwxw7WG6+fNagCriK82+EGOpepNylLRrBJaWaXZ8pFIZEaz0dJOz8ShbxvJLTBq49S8ALm5WRnUcHfQ9ziNvwXFO1Q=;
  c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=zXiOinFk0fX14BJCmT/WyQt+M6p9GGQVVF+eZBg5AwY=;
+ bh=RWmnJLomT31tE3u6mMU0gwxwyF4uofiwsoz1io3K+Yo=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796670327039594.0504412347154;
- Mon, 7 Dec 2026 11:05:27 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796670328648396.47460667498115; 
+ Mon, 7 Dec 2026 11:05:28 -0800 (PST)
 From: Yao Zi <me@ziyao.cc>
 To: Jiaxun Yang <jiaxun.yang@flygoat.com>, Yao Zi <me@ziyao.cc>,
  Tom Rini <trini@konsulko.com>
 Cc: u-boot@lists.u-boot-project.org
-Subject: [PATCH 0/3] LoongArch cache support
-Date: Mon,  7 Dec 2026 19:04:07 +0000
-Message-ID: <20261207190410.861346-1-me@ziyao.cc>
+Subject: [PATCH 1/3] LoongArch: cache: Support enabling D-cache
+Date: Mon,  7 Dec 2026 19:04:08 +0000
+Message-ID: <20261207190410.861346-2-me@ziyao.cc>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261207190410.861346-1-me@ziyao.cc>
+References: <20261207190410.861346-1-me@ziyao.cc>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -108,92 +112,254 @@ List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series makes our LoongArch port utilize caches correctly.
+Like ARM's case, the cachability of memory operations on LoongArch are
+determined by page attributes. The difference is that TLB on LoongArch
+could be managed by software.
 
-The attributes of memory access could be determined in three different
-ways on LoongArch,
+This patch enables paging when enabling D-cache, and introduces a TLB
+refill exception handler, creating 1:1 mappings with cachability
+determined by whether the address is part of the main memory.
 
-1. DACM/DACF fields in the CRMD CSR, which defines attributes for
-   instruction fetching and other memory accesses, respectively, when
-   paging is disabled.
-2. Direct mapping windows (DMW), which creates an aligned, continuous
-   256TiB region in the virtual address space when paging is enabled.
-   There are four DMWs defined for LoongArch.
-3. TLB entries filled by software in exception handler, similar to MIPS
-   Of course only available with paging turned on.
-
-We don't want IO accesses to be cached, but they can't be distinguished
-with main memory ones with option 1.
-
-Option 2 is simple, but U-Boot's memory layout would be hard to deal
-with, since DMWs can only be set to 256TiB boundary. With option 2, we
-are limited to at most 4 mappings, which might be an issue with many
-main memory banks, or when introducing MMU_PGPROT support in the future.
-
-This series introduces a simple TLB refill exception handler, which
-fills 1:1 mappings with cacheability determined by whether the address
-belongs to gd->dram[], and modifies dcache_*() helpers to utilize the
-mechanism. The handler can be probably re-used when introducing
-MMU_PGPROT support in the future.
-
-I've verified the changes on a LS2K0300 board with some downstream
-platform-specific changes[1]. It booted fine, and loaded files through
-tftp at 12.5MB/s, comparing to 1.2MB/s when cache is disabled.
-
-This depends on v8 of the LoongArch initial support series[2] to apply,
-and has passed the Azure CI[3] with the Docker image replaced by the
-one built by myself.
-
-Thanks for your time and review!
-
-[1]: https://github.com/ziyao233/u-boot/tree/2k0300/demo-v2
-[2]: https://lore.kernel.org/u-boot/20261207180800.860744-1-me@ziyao.cc/
-[3]: https://github.com/u-boot/u-boot/pull/1096
-
-Yao Zi (3):
-  LoongArch: cache: Support enabling D-cache
-  common: board_r: Run initr_caches() for LoongArch
-  doc: arch: LoongArch: Add a note for D-cache support
-
+Signed-off-by: Yao Zi <me@ziyao.cc>
+---
  arch/loongarch/cpu/Makefile            |  2 +-
  arch/loongarch/cpu/generic/cpu.c       |  3 +-
  arch/loongarch/cpu/tlbex.S             | 26 +++++++++
  arch/loongarch/include/asm/loongarch.h |  6 ++
  arch/loongarch/include/asm/tlb.h       | 25 +++++++++
  arch/loongarch/lib/cache.c             | 78 +++++++++++++++++++++-----
- common/board_r.c                       |  5 +-
- doc/arch/loongarch.rst                 |  5 ++
- 8 files changed, 133 insertions(+), 17 deletions(-)
+ 6 files changed, 125 insertions(+), 15 deletions(-)
  create mode 100644 arch/loongarch/cpu/tlbex.S
 
-
-base-commit: e82ab63cb18f9abefde245ac9757e112749dcabf
-prerequisite-patch-id: 3023d6ed4b7edfeb64942f4338573e20909b6350
-prerequisite-patch-id: 4250cfa64a3a9e263d08d7a92e49ceb618375db7
-prerequisite-patch-id: c83852f233c7b51b23c58bcbb7a2a9834a615641
-prerequisite-patch-id: e8784b21f50296154164291640c0ca48e0efb4b0
-prerequisite-patch-id: de87e85739a76c6336da832b6af5c5cb7edeff0a
-prerequisite-patch-id: 2dbaa5c83945410e209da36123b2b0abf954687b
-prerequisite-patch-id: 397c62612c6a90881ad2e7008bdcdb5012c6f06d
-prerequisite-patch-id: ed84f3a27ee7cebbd2e5feba4ce6d7f4384573ae
-prerequisite-patch-id: 6a1efa933ef91a67c7534d0dcfde08461acbeef2
-prerequisite-patch-id: 5085f982d0f0138937d11815af78bfe927905679
-prerequisite-patch-id: 6fcb650cb790ba101b4f9be89701296ac9e2afad
-prerequisite-patch-id: 41204b637d936c57628272fe2ff8efc874b0cb27
-prerequisite-patch-id: 1f420d097bbed8796d897f5ef9a5a6f8bfbf84c5
-prerequisite-patch-id: 088b5e17c7057cc77fc9f72573e8ed7e8bdb26ca
-prerequisite-patch-id: 441871fdb6552a684888c317a82f447ae6326dd7
-prerequisite-patch-id: 18cf3fbe6edefb909d35e34da5ace7f0ce0797b4
-prerequisite-patch-id: aca3251428588883876961548eeca15aff9a906d
-prerequisite-patch-id: a5dbad78fa279b6bc9d93e5bfe1a99423c39ea25
-prerequisite-patch-id: c5498165ebdab186adcacf99aaf13e724bb1a08a
-prerequisite-patch-id: 2963967adfcea9b5baa534efd06840e62d5301d4
+diff --git a/arch/loongarch/cpu/Makefile b/arch/loongarch/cpu/Makefile
+index 6b3dd7ad7d69..72c7bf0b9c4b 100644
+--- a/arch/loongarch/cpu/Makefile
++++ b/arch/loongarch/cpu/Makefile
+@@ -6,4 +6,4 @@
+ extra-y = start.o
+ 
+ obj-y += cpu.o
+-obj-y += smp_secondary.o genex.o
++obj-y += smp_secondary.o genex.o tlbex.o
+diff --git a/arch/loongarch/cpu/generic/cpu.c b/arch/loongarch/cpu/generic/cpu.c
+index eb11f1349856..741e227501d0 100644
+--- a/arch/loongarch/cpu/generic/cpu.c
++++ b/arch/loongarch/cpu/generic/cpu.c
+@@ -10,11 +10,12 @@
+  * cleanup_before_linux() is called just before we call Linux, it prepares the
+  * processor for linux
+  *
+- * We disable interrupts and flush caches.
++ * We disable interrupts and caches.
+  */
+ int cleanup_before_linux(void)
+ {
+ 	disable_interrupts();
++	dcache_disable();
+ 
+ 	flush_dcache_all();
+ 	invalidate_icache_all();
+diff --git a/arch/loongarch/cpu/tlbex.S b/arch/loongarch/cpu/tlbex.S
+new file mode 100644
+index 000000000000..8213220b824f
+--- /dev/null
++++ b/arch/loongarch/cpu/tlbex.S
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * TLB Refill Exception entry for LoongArch CPU
++ *
++ * Copyright (C) 2026 Jiaxun Yang <jiaxun.yang@flygoat.com>
++ */
++
++#include <linux/linkage.h>
++#include <asm/asm.h>
++#include <asm/loongarch.h>
++#include <asm/stackframe.h>
++
++.align 12
++ENTRY(tlb_refill_entry)
++	csrwr		t0, LOONGARCH_CSR_TLBRSAVE
++	SAVE_SOME
++	csrrd		t0, LOONGARCH_CSR_TLBRSAVE
++	SAVE_TEMP
++	SAVE_STATIC
++
++	move		a0, sp
++	la.pcrel	t0, do_tlb_refill
++	jirl		ra, t0, 0
++
++	RESTORE_ALL_AND_RET
++ENDPROC(tlb_refill_entry)
+diff --git a/arch/loongarch/include/asm/loongarch.h b/arch/loongarch/include/asm/loongarch.h
+index 72625b38c9a7..b33b64a83e78 100644
+--- a/arch/loongarch/include/asm/loongarch.h
++++ b/arch/loongarch/include/asm/loongarch.h
+@@ -1233,6 +1233,12 @@ static inline void write_csr_tlbrefill_pagesize(unsigned int size)
+ #define read_csr_impctl1()		csr_read64(LOONGARCH_CSR_IMPCTL1)
+ #define write_csr_impctl1(val)		csr_write64(val, LOONGARCH_CSR_IMPCTL1)
+ #define write_csr_impctl2(val)		csr_write64(val, LOONGARCH_CSR_IMPCTL2)
++#define write_csr_tlbrentry(val)	csr_write64(val, LOONGARCH_CSR_TLBRENTRY)
++#define read_csr_tlbrbadv()		csr_read64(LOONGARCH_CSR_TLBRBADV)
++#define write_csr_tlbrelo0(val)		csr_write64(val, LOONGARCH_CSR_TLBRELO0)
++#define write_csr_tlbrelo1(val)		csr_write64(val, LOONGARCH_CSR_TLBRELO1)
++#define read_csr_tlbrehi()		csr_read64(LOONGARCH_CSR_TLBREHI)
++#define write_csr_tlbrehi(val)		csr_write64(val, LOONGARCH_CSR_TLBREHI)
+ 
+ #define read_csr_perfctrl0()		csr_read64(LOONGARCH_CSR_PERFCTRL0)
+ #define read_csr_perfcntr0()		csr_read64(LOONGARCH_CSR_PERFCNTR0)
+diff --git a/arch/loongarch/include/asm/tlb.h b/arch/loongarch/include/asm/tlb.h
+index dcdc745babaa..f8fb6ed67b73 100644
+--- a/arch/loongarch/include/asm/tlb.h
++++ b/arch/loongarch/include/asm/tlb.h
+@@ -6,9 +6,34 @@
+ #ifndef _ASM_LOONGARCH_TLB_H
+ #define _ASM_LOONGARCH_TLB_H
+ 
++#include <asm-offsets.h>
++#ifndef __ASSEMBLY__
++#include <asm/ptrace.h>
++#include <linux/linkage.h>
++#endif /* !__ASSEMBLY__ */
++
+ /* Memory Access Types */
+ #define MAT_SUC		0x0	/* Strong-ordered Uncached */
+ #define MAT_CC		0x1	/* Coherent Cached */
+ #define MAT_WUC		0x2	/* Weakly-ordered Uncached */
+ 
++#define PAGE_SHIFT	14
++#define PAGE_SIZE	(1 << PAGE_SHIFT)
++
++#ifndef __ASSEMBLY__
++
++static inline void tlbclr(void)
++{
++	__asm__ __volatile__("tlbclr");
++}
++
++static inline void tlb_fill(void)
++{
++	__asm__ __volatile__("tlbfill");
++}
++
++asmlinkage void tlb_refill_entry(void);
++asmlinkage void do_tlb_refill(struct pt_regs *regs);
++
++#endif /* !__ASSEMBLY__ */
+ #endif /* _ASM_LOONGARCH_TLB_H */
+diff --git a/arch/loongarch/lib/cache.c b/arch/loongarch/lib/cache.c
+index e4ee54085941..20dcecb237ae 100644
+--- a/arch/loongarch/lib/cache.c
++++ b/arch/loongarch/lib/cache.c
+@@ -7,10 +7,12 @@
+ #include <asm/cache.h>
+ #include <asm/global_data.h>
+ #include <asm/loongarch.h>
++#include <asm/tlb.h>
+ #include <cpu_func.h>
+ #include <linux/bitfield.h>
+ #include <linux/bitops.h>
+ #include <linux/kernel.h>
++#include <linux/sizes.h>
+ 
+ #define CPUCFG_LX_IUPRE		BIT(0)
+ #define CPUCFG_LX_IUUNIFY	BIT(1)
+@@ -160,19 +162,6 @@ __weak void flush_cache(unsigned long addr, unsigned long size)
+ 	flush_dcache_range(addr, addr + size);
+ }
+ 
+-__weak void dcache_enable(void)
+-{
+-}
+-
+-__weak void dcache_disable(void)
+-{
+-}
+-
+-__weak int dcache_status(void)
+-{
+-	return 0;
+-}
+-
+ static void populate_dcache_properties(u32 cfg0, unsigned int level,
+ 				       unsigned int cfgoff)
+ {
+@@ -228,6 +217,69 @@ void probe_caches(void)
+ 	gd->arch.dcache_levels = level;
+ }
+ 
++static u64 page_get_mat(phys_addr_t addr)
++{
++	int i;
++
++	for (i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
++		struct dram_bank *bank = &gd->dram[i];
++
++		if (bank->start <= addr && addr < bank->start + bank->size)
++			return MAT_CC;
++	}
++
++	return MAT_SUC;
++}
++
++static inline u64 page_entrylo(phys_addr_t addr)
++{
++	u64 mat = page_get_mat(addr);
++
++	return FIELD_PREP(CSR_TLBLO0_PFN, addr >> 12)	|
++	       CSR_TLBLO0_GLOBAL			|
++	       FIELD_PREP(CSR_TLBLO0_CCA, mat)		|
++	       FIELD_PREP(CSR_TLBLO0_PLV, 0)		|
++	       CSR_TLBLO0_WE				|
++	       CSR_TLBLO0_V;
++}
++
++asmlinkage void do_tlb_refill(struct pt_regs *regs)
++{
++	phys_addr_t addr = ALIGN_DOWN(read_csr_tlbrbadv(), PAGE_SIZE * 2);
++
++	write_csr_tlbrelo0(page_entrylo(addr));
++	write_csr_tlbrelo1(page_entrylo(addr + PAGE_SIZE));
++
++	tlb_fill();
++}
++
++__weak void dcache_enable(void)
++{
++	csr_write64(0, LOONGARCH_CSR_DMWIN0);
++	csr_write64(0, LOONGARCH_CSR_DMWIN1);
++	csr_write64(0, LOONGARCH_CSR_DMWIN2);
++	csr_write64(0, LOONGARCH_CSR_DMWIN3);
++
++	write_csr_stlbpgsize(PAGE_SHIFT);
++	write_csr_tlbrentry((unsigned long)&tlb_refill_entry);
++	write_csr_tlbrehi(FIELD_PREP(CSR_TLBREHI_PS, PAGE_SHIFT));
++	write_csr_asid(0);
++	tlbclr();
++
++	csr_xchg64(CSR_CRMD_PG, CSR_CRMD_DA | CSR_CRMD_PG, LOONGARCH_CSR_CRMD);
++}
++
++__weak void dcache_disable(void)
++{
++	csr_xchg64(CSR_CRMD_DA, CSR_CRMD_DA | CSR_CRMD_PG, LOONGARCH_CSR_CRMD);
++}
++
++__weak int dcache_status(void)
++{
++	return !!(csr_read64(LOONGARCH_CSR_CRMD) & CSR_CRMD_PG);
++}
++
+ __weak void enable_caches(void)
+ {
++	dcache_enable();
+ }
 -- 
 2.56.0
 
