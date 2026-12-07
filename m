@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 728C9606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:11:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E349D606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 18:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tD7ZEkpZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=Rg9S9I4G
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rJcq0ZR7;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=DEVI4foJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4E16380D84;
-	Mon,  7 Dec 2026 18:11:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BAEB84074E;
+	Mon,  7 Dec 2026 18:11:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EYsGHoFiUImB; Mon,  7 Dec 2026 18:11:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 356C480E54
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796667060;
-	b=OQ/v1L1DuYlJNhbDbpIRyP7gZX5Qjy4d4gM5QgJJ0+mFTItnbQNRw4F1OAPTlkkRitV+
-	 3VvxcOKQmio7/V9gp+PUJLDhLldzjElXiSqwen8/rxsj+/etQrFatKAnK4vXyH01uSGoF
-	 k4JZkYtXmM8ouPAOmRJAiyI/iumyu5JV6XBtxHPLAOkmdLaXOHTTLVLskHGzB1VxQmhyK
-	 Qn4t2HbRfxCUIvAHP8Jm8RCjVoYo/2Z4pVJTYTkLOYsRJu9pt8IuEZXvzI+zdDrQ8fkch
-	 KCVfBRVLrdrS8a+dn0emxPnL2gnA0o6f0wQ64VdBUHjht+Fjb5xZFgNGboAIt7dmQqw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rsCpEaLpXmed; Mon,  7 Dec 2026 18:11:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D9F0E40733
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796667063;
+	b=AmDiMWF1oVmCAWqqAi/UVU0BbfIH+ji+VTIHiO9I+9GfyJDKn3Q8RYVX4xHmK7MmmXoc
+	 gZU9Bju+WUopwsOA4u9G9/eWsNhoqYJtZ/zglKxylbIJOxFuxnEgs06m0JY0vMZudLYdx
+	 FeyYsRMThODgnChc3UxDF/FubOFWpxk95ZBnPaHJ8bbM7L83fftAWtI0WEJH7KGi3eiO8
+	 h8cH3ET1QoO8X2e0tyavw+7ZQQKm6xyhvd05N5jprkeEmqVCwHSMNIV86BHPR/ZYEdsZU
+	 +OcIDD/sUoneNRc2zzlHAwfWOkvFPMnhf4febvEY9qSCfAzqISbYUsMMfulOEaWtobw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796667060;
+	c=relaxed/relaxed; t=1796667063;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,71 +32,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=sSfucrxNDwMIZd+PINRhQfnqGnrErH1idqhHuAs7aC0=;
-	b=WrTrY/jNQ8PaX+nLh/5cVTYsWt66JxB9uthBPfKcynzkXzyvnAnfYcL2jEqIjkwO7Fk9
-	 gqkTkpjLkbxL+MppaxxQFiEf/1Ri+/ksORLXztTSu5DmejJVKEalowyomEAJqcijcW2kh
-	 d/jIlVpKL/jRtQyE0yANN/yW2xAxGe2FlohMf0LNauXeJDpm1Fc4/0Cz504s96JeY9QDF
-	 Gg6YCrWgfayYir4kLcFckZgsBSA6j1DqtwraENSSeObBQcD4B9yKffVIBMPHXMQU0Zvm0
-	 CqKGxchgNrySoGXTDTRbjr/Pr8iZEtd4uX/mHuylzueQAqltVsF0i6TkEAiDNFK6Xrg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=JGhgrWEi6AqWqLhu77uvupPuKYfBjq7SozpH7YUU9zA=;
+	b=qVSR7njImRmasqIl8kace7ucEKDHPV4Gg09x1oPLrxw5253WnH8YwOovTG74pDddamgA
+	 iT/+zbkTDC7cHvUVFR1kjsMM+14wLwRD15v/gs+Txqh8S3dk7H2Jdz2s4K4lkXx9+aVYm
+	 pLifVeRb5su8RPw4WQlsHVMU9pXMzUhFiVkQ3jpOYssOuyTvQUEsxWyLW32HzVQ9ceZtU
+	 v5GUhspDOWukrOSH/BeeULpI+G2RGShlG6nSENRmXvsVfVMG4XY/oOaJtgtx7FDXb4Wew
+	 nxQOIPjlvLqGXWFKf9R54wlOr+pftcD1oFmLHzm2HknfKI4g7pMdPZ/zVxQq3eaaoGg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=ziyao.cc;
+	dkim=pass header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=DEVI4foJ;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796667060;
-	bh=sSfucrxNDwMIZd+PINRhQfnqGnrErH1idqhHuAs7aC0=;
+	d=lists.u-boot-project.org; s=default; t=1796667063;
+	bh=JGhgrWEi6AqWqLhu77uvupPuKYfBjq7SozpH7YUU9zA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=tD7ZEkpZswy5hRiv7k3atgpJLaBVrqMHSZ3gFVz771hQzY408nAoLCp3U/Q69W+ex
-	 fPLgytdCoSu+JtNmhjF39e79+LVbHBzxWBFc62sfYMrgjPgoLLt1tqaRDSEiY3EPmQ
-	 kg1WfrCdSEnc+zk4VBtw7563HGX4MEjXATWQ5SHFkoRW1cpHPcD6K6/EN+t9KyHMgA
-	 B/5zQXAGTvlVqRbGgxKRC2YYfFWf7iQGEl55/WalcTYZ5JskSvLzjFrGnNGId9AO+o
-	 tycooZTGstSxS12OSZEgEYRR3JvD8b/yMRDf4jJY1fn3CQpCskwp7PmSxzPuXWWwLL
-	 0/WNi8so4y71w==
+	b=rJcq0ZR7k0/ac4RP+lFsGDWVQLlz4c20Y6N3EJ/n7hpbo61BJq9uKZFvlGjdypEUQ
+	 7yixGTg89Y5rm9BgzG2MeUsgYOryYx2LQaNG125oXHutmTPwHvNpOtShKQI7xhIKlq
+	 m/nSRg9wmjVkUJM00pIMveIwmkwjPVFM5+kqasLrET9J7acTh7824HykGV6ae9jBa1
+	 F9G32j7x1pmwWAv79UyvDki23wY/Tc8mvZg2Oo/kLQKY8aDx2lF2ArQCdKp+J2K12W
+	 pPmI46hi2hrQozmOqkPTGcsnq8Z0ReIOiACDmtCtPQp+XfE+NS/jugWXiGlt67J9PZ
+	 FT0KI4JCJc2PQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 356C480E54;
-	Mon,  7 Dec 2026 18:11:00 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 4343CE0
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:59 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D9F0E40733;
+	Mon,  7 Dec 2026 18:11:02 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0C00C158
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:11:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 353C1606B6
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:59 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id F2B1E40733
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:11:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xtG2AkgUKm0N for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 18:10:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2B45A605E1
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qDf_qMtdT1kx for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 18:11:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 120FD4062A
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=165.173.182.15
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
  helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ziyao.cc
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=Rg9S9I4G
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
+ header.s=zmail header.b=DEVI4foJ
 Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
  [165.173.182.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2B45A605E1
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:57 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 120FD4062A
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 18:10:59 +0000 (UTC)
 DKIM-Signature: a=rsa-sha256;
- b=Rg9S9I4GHpQuYFvhlIHPxWjGlvABF/8qMc6QcVU0o+M2IMn/a2YlPS3w0kiz5rCYeFc2RWxtOUjuCmSzyzsqjngK9cGS7D6bZSGz78G6JlWh5AZTSS3Ar3rmvu9+r83PTXixVrxKdwYXjej/1swKk7tOomHyFwpVphpftmlbh2Y=;
+ b=DEVI4foJ2rNWVgedo/Pun11zn45ewncXiHlEBCCa4yJu1LaHNuty7hz03Oj2cvX/QxJOdsODyyxoG9Bkx3YM7BaPV/jZ65+hUxSZW1z7kUkNkiUxcxf1xYCV7lMCYqpmHfQCdhkvi2l7sAOaSuaw5o1CcPzOeR7hEAc24jxtRTA=;
  c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=sSfucrxNDwMIZd+PINRhQfnqGnrErH1idqhHuAs7aC0=;
+ bh=JGhgrWEi6AqWqLhu77uvupPuKYfBjq7SozpH7YUU9zA=;
  h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179666704784742.3741175474089;
- Mon, 7 Dec 2026 10:10:47 -0800 (PST)
+Received: by smtp.zohomail.com with SMTPS id 1796667050149725.5990726302774;
+ Mon, 7 Dec 2026 10:10:50 -0800 (PST)
 From: Yao Zi <me@ziyao.cc>
 To: Tom Rini <trini@konsulko.com>, Jiaxun Yang <jiaxun.yang@flygoat.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
 Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
  Simon Glass <sjg@chromium.org>
-Subject: [PATCH v8 15/20] board: emulation: Add qemu-loongarch
-Date: Mon,  7 Dec 2026 18:07:55 +0000
-Message-ID: <20261207180800.860744-16-me@ziyao.cc>
+Subject: [PATCH v8 16/20] efi: LoongArch: Define LoongArch bits everywhere
+Date: Mon,  7 Dec 2026 18:07:56 +0000
+Message-ID: <20261207180800.860744-17-me@ziyao.cc>
 X-Mailer: git-send-email 2.56.0
 In-Reply-To: <20261207180800.860744-1-me@ziyao.cc>
 References: <20261207180800.860744-1-me@ziyao.cc>
@@ -115,393 +117,166 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 
-Yet another generic QEMU VIRT machine.
-
-LoongArch QEMU splits the main RAM into two parts: the first 512M is
-placed at 0x0, and the rest is placed at 0x8000000. FDT locates at
-0x100000. BIOS is mapped to the first flash mapped to 0x1c000000, where
-U-Boot starts execution.
+Add PE machine type, removable boot image name, vendor class identifier,
+client architecture identifier, relative ELF relocation, and undefined
+instruction for LoongArch. They are all coming from UEFI specification,
+PE-COFF specification, or IANA websites.
 
 Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 Signed-off-by: Yao Zi <me@ziyao.cc>
 Reviewed-by: Simon Glass <sjg@chromium.org>
+Acked-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
 
-No changes since v4
-
-Changed from v3
-- Remove the dummy empty devicetree
-- Fix the typo when limiting top usable RAM address top (0x1000_0000 ->
-  0x1_0000_0000)
+No changes since v3
 
 Changed from v2
-- Add board-level documentation for qemu-loongarch
-- Mention the memory layout and booting process in commit message
-- Move TARGET_QEMU_LOONGARCH_VIRT to
-  board/emulation/qemu-loongarch/Kconfig
-- Drop duplicated selection of BOARD_LATE_INIT in
-  TARGET_QEMU_LOONGARCH_VIRT
-- Explain why RAM is limited to the lowest 4GiB
-- Drop unused board_init()
-- Rework comment in board_fdt_blob_setup()
-- Define FDT address, 0x100000, as a meaningful constant
-- Clarify how CFG_SYS_INIT_RAM_[ADDR,SIZE] are chosen
-- Add myself to MAINTAINERS
+- Describe what has been added in commit message
+- Drop extra paretheses in elif condition in config_distro_bootcmd.h
+- Define IMAGE_REL_BASED_LOONGARCH32_MARK_LA as well in include/pe.h
 
 Changed from v1
-- Remove dynamic setup for environment variables
+- Reword commit message, replacing "PE spec" with "PE-COFF specification"
+- Replace obsolete __loongarch64 macro with __loongarch__ and
+  __loongarch_grlen
+- Use a true undefined instruction in efi_selftest_miniapp_exception.c
+- Define HOST_BOOTEFI_NAME and HOST_PXE_ARCH
+- Introduce definition for IMAGE_REL_BASEd_LOONGARCH64_MARK_LA
 ---
- arch/loongarch/Kconfig                        |  4 ++
- board/emulation/qemu-loongarch/Kconfig        | 68 +++++++++++++++++++
- board/emulation/qemu-loongarch/MAINTAINERS    |  9 +++
- board/emulation/qemu-loongarch/Makefile       |  6 ++
- .../emulation/qemu-loongarch/qemu-loongarch.c | 67 ++++++++++++++++++
- .../qemu-loongarch/qemu-loongarch.env         |  5 ++
- configs/qemu-loongarch64_defconfig            | 35 ++++++++++
- doc/board/emulation/index.rst                 |  1 +
- doc/board/emulation/qemu-loongarch.rst        | 39 +++++++++++
- include/configs/qemu-loongarch.h              | 17 +++++
- 10 files changed, 251 insertions(+)
- create mode 100644 board/emulation/qemu-loongarch/Kconfig
- create mode 100644 board/emulation/qemu-loongarch/MAINTAINERS
- create mode 100644 board/emulation/qemu-loongarch/Makefile
- create mode 100644 board/emulation/qemu-loongarch/qemu-loongarch.c
- create mode 100644 board/emulation/qemu-loongarch/qemu-loongarch.env
- create mode 100644 configs/qemu-loongarch64_defconfig
- create mode 100644 doc/board/emulation/qemu-loongarch.rst
- create mode 100644 include/configs/qemu-loongarch.h
+ include/asm-generic/pe.h                          | 2 ++
+ include/config_distro_bootcmd.h                   | 5 +++++
+ include/pe.h                                      | 2 ++
+ lib/efi_loader/efi_helper.c                       | 4 ++++
+ lib/efi_loader/efi_image_loader.c                 | 7 +++++++
+ lib/efi_loader/efi_runtime.c                      | 4 ++++
+ lib/efi_selftest/efi_selftest_miniapp_exception.c | 3 +++
+ 7 files changed, 27 insertions(+)
 
-diff --git a/arch/loongarch/Kconfig b/arch/loongarch/Kconfig
-index 1f376ca291c1..a53d26a59497 100644
---- a/arch/loongarch/Kconfig
-+++ b/arch/loongarch/Kconfig
-@@ -7,9 +7,13 @@ config SYS_ARCH
- choice
- 	prompt "Target select"
+diff --git a/include/asm-generic/pe.h b/include/asm-generic/pe.h
+index cd5b6ad62bf0..fb93f2621715 100644
+--- a/include/asm-generic/pe.h
++++ b/include/asm-generic/pe.h
+@@ -38,6 +38,8 @@
+ #define IMAGE_FILE_MACHINE_ARM64		0xaa64
+ #define IMAGE_FILE_MACHINE_RISCV32		0x5032
+ #define IMAGE_FILE_MACHINE_RISCV64		0x5064
++#define IMAGE_FILE_MACHINE_LOONGARCH32	0x6232
++#define IMAGE_FILE_MACHINE_LOONGARCH64	0x6264
  
-+config TARGET_QEMU_LOONGARCH_VIRT
-+	bool "Support QEMU Virt Board"
-+
- endchoice
+ /* Header magic constants */
+ #define IMAGE_NT_OPTIONAL_HDR32_MAGIC		0x010b
+diff --git a/include/config_distro_bootcmd.h b/include/config_distro_bootcmd.h
+index 8d6f80a0ce5c..0eb6bd742b9f 100644
+--- a/include/config_distro_bootcmd.h
++++ b/include/config_distro_bootcmd.h
+@@ -118,6 +118,8 @@
+ #define BOOTEFI_NAME "bootriscv32.efi"
+ #elif defined(CONFIG_ARCH_RV64I)
+ #define BOOTEFI_NAME "bootriscv64.efi"
++#elif defined(CONFIG_ARCH_LA64)
++#define BOOTEFI_NAME "bootloongarch64.efi"
+ #endif
+ #endif
  
- # board-specific options below
-+source "board/emulation/qemu-loongarch/Kconfig"
+@@ -371,6 +373,9 @@
+ #elif defined(CONFIG_ARCH_RV64I) || ((defined(__riscv) && __riscv_xlen == 64))
+ #define BOOTENV_EFI_PXE_ARCH "0x1b"
+ #define BOOTENV_EFI_PXE_VCI "PXEClient:Arch:00027:UNDI:003000"
++#elif defined(CONFIG_ARCH_LA64) || (defined(__loongarch__) && __loongarch_grlen == 64)
++#define BOOTENV_EFI_PXE_ARCH "0x27"
++#define BOOTENV_EFI_PXE_VCI "PXEClient:Arch:00039:UNDI:003000"
+ #elif defined(CONFIG_SANDBOX)
+ # error "sandbox EFI support is only supported on ARM and x86"
+ #else
+diff --git a/include/pe.h b/include/pe.h
+index 086f2b860e99..eac9eb25ce47 100644
+--- a/include/pe.h
++++ b/include/pe.h
+@@ -194,6 +194,8 @@ typedef struct _IMAGE_RELOCATION
+ #define IMAGE_REL_BASED_THUMB_MOV32             7 /* yes, 7 too */
+ #define IMAGE_REL_BASED_RISCV_LOW12I		7 /* yes, 7 too */
+ #define IMAGE_REL_BASED_RISCV_LOW12S		8
++#define IMAGE_REL_BASED_LOONGARCH32_MARK_LA	8 /* yes, 8 too */
++#define IMAGE_REL_BASED_LOONGARCH64_MARK_LA	8 /* yes, 8 too */
+ #define IMAGE_REL_BASED_MIPS_JMPADDR16          9
+ #define IMAGE_REL_BASED_IA64_IMM64              9 /* yes, 9 too */
+ #define IMAGE_REL_BASED_DIR64                   10
+diff --git a/lib/efi_loader/efi_helper.c b/lib/efi_loader/efi_helper.c
+index 44b806aadc4f..bc48e265b901 100644
+--- a/lib/efi_loader/efi_helper.c
++++ b/lib/efi_loader/efi_helper.c
+@@ -62,6 +62,8 @@
+ #define BOOTEFI_NAME "BOOTRISCV32.EFI"
+ #elif defined(CONFIG_ARCH_RV64I)
+ #define BOOTEFI_NAME "BOOTRISCV64.EFI"
++#elif defined(CONFIG_ARCH_LA64)
++#define BOOTEFI_NAME "BOOTLOONGARCH64.EFI"
+ #else
+ #error Unsupported UEFI architecture
+ #endif
+@@ -94,6 +96,8 @@ int efi_get_pxe_arch(void)
+ 		return 0x19;
+ 	else if (IS_ENABLED(CONFIG_ARCH_RV64I))
+ 		return 0x1b;
++	else if (IS_ENABLED(CONFIG_ARCH_LA64))
++		return 0x27;
  
- # platform-specific options below
- source "arch/loongarch/cpu/generic/Kconfig"
-diff --git a/board/emulation/qemu-loongarch/Kconfig b/board/emulation/qemu-loongarch/Kconfig
-new file mode 100644
-index 000000000000..94f42091e0be
---- /dev/null
-+++ b/board/emulation/qemu-loongarch/Kconfig
-@@ -0,0 +1,68 @@
-+if TARGET_QEMU_LOONGARCH_VIRT
+ 	return -EINVAL;
+ }
+diff --git a/lib/efi_loader/efi_image_loader.c b/lib/efi_loader/efi_image_loader.c
+index a03866c29072..fb5a464508e9 100644
+--- a/lib/efi_loader/efi_image_loader.c
++++ b/lib/efi_loader/efi_image_loader.c
+@@ -51,6 +51,13 @@ static int machines[] = {
+ #if defined(__riscv) && (__riscv_xlen == 64)
+ 	IMAGE_FILE_MACHINE_RISCV64,
+ #endif
 +
-+config SYS_BOARD
-+	default "qemu-loongarch"
-+
-+config SYS_VENDOR
-+	default "emulation"
-+
-+config SYS_CPU
-+	default "generic"
-+
-+config SYS_CONFIG_NAME
-+	default "qemu-loongarch"
-+
-+config TEXT_BASE
-+	default 0x1c000000
-+
-+config BOARD_SPECIFIC_OPTIONS # dummy
-+	def_bool y
-+	select GENERIC_LOONGARCH
-+	imply AHCI
-+	imply PCI_INIT_R
-+	imply CMD_PCI
-+	imply CMD_POWEROFF
-+	imply CMD_SCSI
-+	imply CMD_PING
-+	imply CMD_EXT2
-+	imply CMD_EXT4
-+	imply CMD_FAT
-+	imply CMD_FS_GENERIC
-+	imply DOS_PARTITION
-+	imply ISO_PARTITION
-+	imply EFI_PARTITION
-+	imply SCSI_AHCI
-+	imply AHCI_PCI
-+	imply E1000
-+	imply PCI
-+	imply NVME_PCI
-+	imply PCIE_ECAM_GENERIC
-+	imply DM_RNG
-+	imply DM_RTC
-+	imply QFW
-+	imply QFW_MMIO
-+	imply SCSI
-+	imply SYS_NS16550
-+	imply SYSRESET
-+	imply SYSRESET_CMD_POWEROFF
-+	imply SYSRESET_SYSCON
-+	imply VIRTIO_MMIO
-+	imply VIRTIO_PCI
-+	imply VIRTIO_NET
-+	imply VIRTIO_BLK
-+	imply MTD_NOR_FLASH
-+	imply CFI_FLASH
-+	imply OF_HAS_PRIOR_STAGE
-+	imply VIDEO
-+	imply VIDEO_BOCHS
-+	imply SYS_WHITE_ON_BLACK
-+	imply USB
-+	imply USB_XHCI_HCD
-+	imply USB_XHCI_PCI
-+	imply USB_KEYBOARD
-+	imply CMD_USB
-+	imply UFS
-+	imply UFS_PCI
-+	imply BOARD_LATE_INIT
-+
-+endif
-diff --git a/board/emulation/qemu-loongarch/MAINTAINERS b/board/emulation/qemu-loongarch/MAINTAINERS
-new file mode 100644
-index 000000000000..cd9636d6dc9b
---- /dev/null
-+++ b/board/emulation/qemu-loongarch/MAINTAINERS
-@@ -0,0 +1,9 @@
-+QEMU LOONGARCH 'VIRT' BOARD
-+M:	Jiaxun Yang <jiaxun.yang@flygoat.com>
-+M:	Yao Zi <me@ziyao.cc>
-+S:	Maintained
-+F:	board/emulation/qemu-loongarch/
-+F:	board/emulation/common/
-+F:	include/configs/qemu-loongarch.h
-+F:	configs/qemu-loongarch64_defconfig
-+F:	doc/board/emulation/qemu-loongarch.rst
-diff --git a/board/emulation/qemu-loongarch/Makefile b/board/emulation/qemu-loongarch/Makefile
-new file mode 100644
-index 000000000000..a928b90780e9
---- /dev/null
-+++ b/board/emulation/qemu-loongarch/Makefile
-@@ -0,0 +1,6 @@
-+# SPDX-License-Identifier: GPL-2.0+
-+#
-+# Copyright (C) 2024 Jiaxun yang <jiaxun.yang@flygoat.com>
-+#
-+
-+obj-y	+= qemu-loongarch.o
-diff --git a/board/emulation/qemu-loongarch/qemu-loongarch.c b/board/emulation/qemu-loongarch/qemu-loongarch.c
-new file mode 100644
-index 000000000000..9370e81bc276
---- /dev/null
-+++ b/board/emulation/qemu-loongarch/qemu-loongarch.c
-@@ -0,0 +1,67 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
-+ */
-+
-+#include <dm.h>
-+#include <dm/ofnode.h>
-+#include <env.h>
-+#include <fdtdec.h>
-+#include <image.h>
-+#include <linux/sizes.h>
-+#include <lmb.h>
-+#include <log.h>
-+#include <spl.h>
-+#include <init.h>
-+#include <usb.h>
-+#include <virtio_types.h>
-+#include <virtio.h>
-+
-+DECLARE_GLOBAL_DATA_PTR;
-+
-+#define VIRT_FDT_BASE 0x100000
-+
-+#if IS_ENABLED(CONFIG_MTD_NOR_FLASH)
-+int is_flash_available(void)
-+{
-+	if (!ofnode_equal(ofnode_by_compatible(ofnode_null(), "cfi-flash"),
-+			  ofnode_null()))
-+		return 1;
-+
-+	return 0;
-+}
++#if defined(__loongarch__) && __loongarch_grlen == 64
++	IMAGE_FILE_MACHINE_LOONGARCH64,
 +#endif
-+
-+phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
-+{
-+	/*
-+	 * Limit RAM used by U-Boot to 4GiB to keep compatible with 32-bit-only
-+	 * DMA peripherals, for example, emulated PCI cards.
-+	 */
-+	if (gd->ram_top > 0x100000000ULL)
-+		return 0x100000000ULL;
-+
-+	return gd->ram_top;
-+}
-+
-+int board_late_init(void)
-+{
-+	/* start usb so that usb keyboard can be used as input device */
-+	if (CONFIG_IS_ENABLED(USB_KEYBOARD))
-+		usb_init();
-+
-+	/*
-+	 * Make sure virtio bus is enumerated so that peripherals
-+	 * on the virtio bus can be discovered by their drivers
-+	 */
-+	virtio_init();
-+
-+	return 0;
-+}
-+
-+int board_fdt_blob_setup(void **fdtp)
-+{
-+	/* QEMU stores the DTB to 0x100000 */
-+	*fdtp = (void *)VIRT_FDT_BASE;
-+	return 0;
-+}
-diff --git a/board/emulation/qemu-loongarch/qemu-loongarch.env b/board/emulation/qemu-loongarch/qemu-loongarch.env
-new file mode 100644
-index 000000000000..7655f26d8d6b
---- /dev/null
-+++ b/board/emulation/qemu-loongarch/qemu-loongarch.env
-@@ -0,0 +1,5 @@
-+stdin=serial,usbkbd
-+stdout=serial,vidconsole
-+stderr=serial,vidconsole
-+
-+boot_targets=qfw usb scsi virtio nvme dhcp
-diff --git a/configs/qemu-loongarch64_defconfig b/configs/qemu-loongarch64_defconfig
-new file mode 100644
-index 000000000000..5d5ae44f8e56
---- /dev/null
-+++ b/configs/qemu-loongarch64_defconfig
-@@ -0,0 +1,35 @@
-+CONFIG_LOONGARCH=y
-+CONFIG_SYS_MALLOC_LEN=0x800000
-+CONFIG_SYS_MALLOC_F_LEN=0x4000
-+CONFIG_NR_DRAM_BANKS=8
-+CONFIG_ENV_SIZE=0x20000
-+CONFIG_DM_RESET=y
-+CONFIG_SYS_LOAD_ADDR=0x02000000
-+CONFIG_SHOW_REGS=y
-+# CONFIG_OF_BOARD_FIXUP is not set
-+CONFIG_SYS_PCI_64BIT=y
-+CONFIG_FIT=y
-+CONFIG_BOOTSTD_FULL=y
-+CONFIG_SYS_BOOTM_LEN=0x4000000
-+CONFIG_USE_BOOTARGS=y
-+CONFIG_BOOTARGS_SUBST=y
-+CONFIG_DISPLAY_CPUINFO=y
-+CONFIG_DISPLAY_BOARDINFO=y
-+# CONFIG_CMD_MII is not set
-+CONFIG_CMD_2048=y
-+CONFIG_CMD_RTC=y
-+CONFIG_CMD_TIME=y
-+CONFIG_CMD_SYSBOOT=y
-+CONFIG_CMD_QFW=y
-+CONFIG_PARTITION_TYPE_GUID=y
-+CONFIG_SYS_RELOC_GD_ENV_ADDR=y
-+CONFIG_BLKMAP=y
-+CONFIG_EFI_MEDIA=y
-+CONFIG_DM_MMC=y
-+CONFIG_DM_MTD=y
-+CONFIG_FLASH_SHOW_PROGRESS=0
-+CONFIG_SYS_MAX_FLASH_BANKS=2
-+CONFIG_PCI_REGION_MULTI_ENTRY=y
-+CONFIG_DM_REBOOT_MODE=y
-+CONFIG_RESET_SYSCON=y
-+CONFIG_HEXDUMP=y
-diff --git a/doc/board/emulation/index.rst b/doc/board/emulation/index.rst
-index 5d0dd83d8aca..a142cd3360ac 100644
---- a/doc/board/emulation/index.rst
-+++ b/doc/board/emulation/index.rst
-@@ -11,6 +11,7 @@ Emulation
-    network
-    video
-    qemu-arm
-+   qemu-loongarch
-    qemu-mips
-    qemu-ppce500
-    qemu-riscv
-diff --git a/doc/board/emulation/qemu-loongarch.rst b/doc/board/emulation/qemu-loongarch.rst
-new file mode 100644
-index 000000000000..0d97dc7df797
---- /dev/null
-+++ b/doc/board/emulation/qemu-loongarch.rst
-@@ -0,0 +1,39 @@
-+.. SPDX-License-Identifier: GPL-2.0-or-later
-+.. Copyright (C) 2026 Yao Zi <me@ziyao.cc>
-+
-+QEMU LoongArch
-+==============
-+
-+QEMU for LoongArch supports a special 'virt' machine designed for emulation
-+and virtualization purpose. This document describes how to run U-Boot under it.
-+Only 64-bit LoongArch is supported at this time.
-+
-+The 'virt' platform provides the following as the basic functionality:
-+
-+    - A freely configurable amount of CPU cores
-+    - U-Boot loaded and executing in the emulated flash, mapped to 0x1c000000.
-+    - A generated device tree blob placed at 0x100000.
-+    - A freely configurable amount of RAM, described by the DTB, starting at
-+      0x0. RAM above 512MiB is placed at 0x80000000.
-+    - A NS16550A serial port, discoverable via the DTB.
-+    - An in-core constant frequency timer.
-+    - syscon-reboot and syscon-poweroff for powering off and rebooting the
-+      system.
-+    - A generic ECAM-based PCI host controller, discoverable via the DTB.
-+
-+Additionally, a number of optional peripherals can be added to the PCI bus.
-+
-+See :doc:`../../develop/devicetree/dt_qemu` for information on how to see the
-+devicetree actually generated by QEMU.
-+
-+Building and Running
-+--------------------
-+
-+Set the CROSS_COMPILE environment variable as usual, and run::
-+
-+    make qemu-loongarch64_defconfig
-+    make
-+
-+The minimal QEMU command line to get U-Boot up and running is::
-+
-+    qemu-system-loongarch64 -M virt -nographic -bios u-boot.bin
-diff --git a/include/configs/qemu-loongarch.h b/include/configs/qemu-loongarch.h
-new file mode 100644
-index 000000000000..7103dc1b02ef
---- /dev/null
-+++ b/include/configs/qemu-loongarch.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright (c) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
-+ */
-+
-+#ifndef __CONFIG_H
-+#define __CONFIG_H
-+
-+/*
-+ * LoongArch QEMU always places a part of the RAM at 0x0. These options are only
-+ * intended to specify the initial stack pointer address, and can be replaced
-+ * with CUSTOM_SYS_INIT_SP_ADDR when it's supported in the future.
-+ */
-+#define CFG_SYS_INIT_RAM_ADDR	0x0
-+#define CFG_SYS_INIT_RAM_SIZE	0x80000
-+
++#if defined(__loongarch__) && __loongarch_grlen == 32
++	IMAGE_FILE_MACHINE_LOONGARCH32,
 +#endif
+ 	0 };
+ 
+ /**
+diff --git a/lib/efi_loader/efi_runtime.c b/lib/efi_loader/efi_runtime.c
+index 73d4097464c0..de50d72d634a 100644
+--- a/lib/efi_loader/efi_runtime.c
++++ b/lib/efi_loader/efi_runtime.c
+@@ -78,6 +78,10 @@ struct dyn_sym {
+ #else
+ #error unknown riscv target
+ #endif
++#elif defined(__loongarch__)
++#define R_RELATIVE	R_LARCH_RELATIVE
++#define R_MASK		0xffffffffULL
++#define IS_RELA		1
+ #else
+ #error Need to add relocation awareness
+ #endif
+diff --git a/lib/efi_selftest/efi_selftest_miniapp_exception.c b/lib/efi_selftest/efi_selftest_miniapp_exception.c
+index f668cdac4ab2..648206c17098 100644
+--- a/lib/efi_selftest/efi_selftest_miniapp_exception.c
++++ b/lib/efi_selftest/efi_selftest_miniapp_exception.c
+@@ -35,6 +35,9 @@ efi_status_t EFIAPI efi_main(efi_handle_t handle,
+ 	asm volatile (".word 0xffffffff\n");
+ #elif defined(CONFIG_X86)
+ 	asm volatile (".word 0xffff\n");
++#elif defined(CONFIG_LOONGARCH)
++	/* ud 31 */
++	asm volatile (".word 0x386007ff\n");
+ #elif defined(CONFIG_SANDBOX)
+ #if (HOST_ARCH == HOST_ARCH_ARM || HOST_ARCH == HOST_ARCH_AARCH64)
+ 	asm volatile (".word 0xe7f7defb\n");
 -- 
 2.56.0
 
