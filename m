@@ -2,29 +2,29 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99FC8606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 12:37:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4509606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 12:38:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QJgynzvH;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=PDh6LjzO;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WxsewJ/Y
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=n+TxbAiw;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f0mfOPaa;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eSx3Py7j
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 764C280D29;
-	Mon,  7 Dec 2026 12:37:59 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5978480EA9;
+	Mon,  7 Dec 2026 12:38:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FsnWkzkRA4_w; Mon,  7 Dec 2026 12:37:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E4BAA80C4E
+ id D_HnpOG6ZZOl; Mon,  7 Dec 2026 12:38:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8867280DAC
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796647078;
-	b=dyMIKcXKOJx/xC98AkD+DJb1LJdoMqgB7VjlHWn6N75unh+Uwi/En3leJpcWYQnEwAeQ
-	 siOieHpa4onzNrpwNqAovPAfW6j5ajkU1HJiEzSNxY9OT7NEspHFUVnHFc10BfeWeEbdm
-	 PEqbEDBDxfRdp8dRQGwgLiWTSJQJSHHFliXagahwXsJiwWhFC4CVeNNooYbEbckOgapno
-	 7OzrRcJ6uxkZJjeR+HyiybDn+7UIM61HcFabJv0bWiEElp46jX2CC7gtjD6I0xLuH4Oq0
-	 ero8TCDzpFGxZNkFgEA7W1x+OsKRu43jN2yGr8BQkRyLr0ZwaVHPkCi8JpGSzuEg/Bg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796647081;
+	b=lXEp56htIogemqiFfQHZe2sQMa31hvZsV9HoSyfRUOh7451EzBQvB7jYsZwIm78CU42G
+	 2kIY4IjOlF4v/J+eGIZ/7A/8Ih0ZDSOFYbGxMwR6ZNVDrjtMaxf1biWWsQmwACUhwZzaO
+	 0tP1A5acnu/rd135zCVJiGeseWgrPynR9SqVMg1Teu7OIPTl6HtLb+jraljaQtGVqTzX2
+	 35ioneBEAQR/x3Wz5wug+nv5Pr717rmAGj2Ne6sCj30KOMb1ojYJdCprR1FiFOn8PfxjB
+	 gaAbs/PprHZMyOqa8FrHkElhdzaqmE49Q1eQW6ZxFsrFDhUcwdFAt6Rp5W91vNiA1SA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796647078;
+	c=relaxed/relaxed; t=1796647081;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,143 +33,143 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=dpCHs9iNMig6rXXaDdZW1zbykqv98kkOpNroIOl4KwQ=;
-	b=XrseD2tuVBF1lciX3L84GZODvsTCMyRwIzvd6mOKpyeCwxFdgppCeGMRI3WWSq6vkPTl
-	 eN/CXeM9EBgGT3lT88wJxeZSymRCqEE1OspNUvQSNa3pXr3kgwljl68ArsZApyfAl0guw
-	 bzkxGKdN2dQAVptKaVMrW3RnMGu+c6OoWbIgTiS2tFgxnd79FYs75Cn7D6kHiKUC2/xKk
-	 Xj2f0kzHCx5lMbRe3S8Pui5UajInMBzbJ/lA7jRW0UB+RcfSTHymiHjfzgflJik+bdkxu
-	 wGeHGi4B3/8NPugwQAQgWn+tcNe/rMJ0/0Ojcna1gjzDZkP7a04Fbz7z33OI2A5lxCw==
+	bh=oKp7+l6s2daQkV3JqcVnTZuS2H3QXRqeemkl5UlAfxk=;
+	b=tGlkCcRVx0pXj6WcBmxmGoWLmsRShtDv/VgFgaw2DHgpWPGZysVs16GXyvriaujei3HJ
+	 5Q/D52yQ3Q+61V3e+ZTYte309Oo5QYGeEomcaYcPlBY+zfPm/ZUY9gXWuW/lOvcYB/GId
+	 u4wIpR3r8FfbZIuvH9RlWKRjrRcyynTfprLkwcr8KL06+IuksaXIml0T9nKAz2k8Mqknb
+	 jYEDX9fwQ/oqLEsRWww2PIfUt6k3mu7JOX43WSxVJais011/5mO3tQ8/oocEKiXPZcwYp
+	 OgCtqGcVauZKKfq6jfleClu4Lwg7BCNQKBAROCLgUSf3ngLUnVOU1DM+vlwZZ2opsLQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796647078;
-	bh=dpCHs9iNMig6rXXaDdZW1zbykqv98kkOpNroIOl4KwQ=;
+	d=lists.u-boot-project.org; s=default; t=1796647081;
+	bh=oKp7+l6s2daQkV3JqcVnTZuS2H3QXRqeemkl5UlAfxk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=QJgynzvH9MKS5lwJREyzt9vtvlMf6EV8y3+hsFf0sIVYaiU9aRcGy0e7vOAsMnt5i
-	 mBUlAyVThgRpOiBuCVvhKF0R5KZTqiRlNc4uGzdTVpGl3TjFISnlwdgNmM85NrH9NJ
-	 Rj08Hq9F2mLyDvFK0X0ZaAJ79hwJ8mNq1H+eTTfpLO6T7HCaOZ/yT4BFFTEjeZixvI
-	 1fdz3eXnMo7vjZjD0ABZHkuj3vf32IYCaLyO009Jii5zpENbMk7aIP5yJpabX/7nuQ
-	 KPF68Dvef987f9wq9Em2WN2Ztnye8kCxKVKWfAwUtMyKJSy3SCeC4JxF1Se4HEmCel
-	 v6Wq2KEL6GJWA==
+	b=n+TxbAiwCkl+GePnG9DXHq2fP+c5SHAghqYDc3bU+abe/qCF/Sj5LkQP0mFrZC0hz
+	 4ws2hywYzU5YKczP0u1ITZw0s+hRtAdKUPi1XeyDooTr16sdR98knvKeXhmUQmam2t
+	 m6usRc3OwPj7xwUzA1T9sUgEUAAGr6rm8JlX2TjkU+S0wx4F2+QeN0Cp9uEF4Xzlc6
+	 3zeKsOiC/FwBGDe41eb+DdeHVCjencxVZpQdotPdxODxVbuMX5yOgMloct7cCZr/G3
+	 z/biiU/N6coBlHw4nmpNQbTSeURz7G4VoXjIR5GvK2PIyqo9od5OwCiskljEggUZpt
+	 CHJhTiitAV/Lw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E4BAA80C4E;
-	Mon,  7 Dec 2026 12:37:57 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 01E8C25C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:37:56 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8867280DAC;
+	Mon,  7 Dec 2026 12:38:01 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id B4D5F2FF
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:38:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id DA21B60618
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:37:55 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id A6B594010C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:38:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zobIGK0D2i7b for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 12:37:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 68042606F2
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=badhrinath.s@oss.qualcomm.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5aw-VOMZYcU7 for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 12:38:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org EFFED40085
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=205.220.168.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
+ helo=mx0a-0031df01.pphosted.com; envelope-from=badhrinath.s@oss.qualcomm.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=PDh6LjzO; 
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=f0mfOPaa; 
  dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=WxsewJ/Y
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 68042606F2
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:37:53 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=eSx3Py7j
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id EFFED40085
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 12:37:58 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6B7AQB2O1408788
- for <u-boot@lists.u-boot-project.org>; Mon, 7 Dec 2026 12:37:52 GMT
+ 6B7APp4C069097
+ for <u-boot@lists.u-boot-project.org>; Mon, 7 Dec 2026 12:37:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- dpCHs9iNMig6rXXaDdZW1zbykqv98kkOpNroIOl4KwQ=; b=PDh6LjzOKe0YZBng
- iBbigXnY32C/0ASBBCCqsyMEJbjOOOxgQBIu1SNrrPJQNZUn5/Oi0X6S5oGN72j0
- yNtNMjbCXC6IWIeI7hyZZw7bOJDS8TLxXSVUWU29XA0DwB4sNb6yCK0QktZ8CVvY
- qwdLbZ5Mr6HQuvEgQfZxxE5yOJVHpAQTHT/4zVr5lb/3+m9QwqBbmwuYQpWPLno6
- sr516Fba6UcMLMnRhd07Sb68Ee8iSV5GgJERssKb1Qph2jNqMwg4RCCcNQzsrnJK
- edlu2LDRGva9ZGKIrWG1DRvKuxOI2YDN81hKx2gPHHA5ZoTlkDypFzEhiqvYiofi
- 5vVGYw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
- [209.85.214.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jcbnvyhjx-1
+ oKp7+l6s2daQkV3JqcVnTZuS2H3QXRqeemkl5UlAfxk=; b=f0mfOPaaCQ/7gqgJ
+ I2RD8fe6zEJym76XiGkTWq4NnMs5gjDQvw3nXGzh2Q+VIKmT6ngWGdhj9JQGxVcx
+ uK/dROl7AUnJ2XD0L/BBr1ckSy6E6Dw/EkuRR+83S4IZ0Qq6Q9mEjTnBNnWjT2/E
+ azsMTkVzRrB1IDLVWtdw2XrXi0urXwEoKvl89h7TTigRdcxxqbT/xnbNh8XlkJ3a
+ vBl3weNkWuoDS5iC9b2Ysxs45V7J9f/OgaZ6O42ieX6kg/F2E/ZDOhrsavObvg0U
+ Xv9dr9ix5E2lMaSspkK2OEPm+dRBPQNnVehgNmIHhn90lr/Q3VVMIU6J2/oI56Pq
+ T6tvFw==
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com
+ [209.85.214.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jdst8gtvb-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:37:52 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id
- d9443c01a7336-2f0578f1d51so47200395ad.3
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 04:37:52 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 12:37:57 +0000 (GMT)
+Received: by mail-pl1-f200.google.com with SMTP id
+ d9443c01a7336-2f17334f36fso31732815ad.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 04:37:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1796647072; x=1797251872;
+ d=oss.qualcomm.com; s=google; t=1796647077; x=1797251877;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dpCHs9iNMig6rXXaDdZW1zbykqv98kkOpNroIOl4KwQ=;
- b=WxsewJ/YkZrhQW130knZQLS8xTIfRluLyUiEgirdrzJviN1IYz9JCmpSKMG7k8yjg9
- ojs2OLd78+yVgkjGo6cKRPbMMQ2mlA1lrjYS+/lmosPgTJUaGVFkuMQuViOhy+jtwUw6
- pmrQvL5LWWPJBvQtRJOjF5xDWmxJDv1oe0TQZFL2iBJ83ZYRJCrEdNxu9ogJhHZtUXFm
- SeVz9SYLtwNvfUe8d0nus4uMtgDUGlQHNo73gTpe59DP0TJa507iuB0P+3PsEMABSsMl
- RtiZOGX+dNOMYM9J9C+nzDKg1+q/TL8Qlu9VTvTpSidBiv/LuhcHvC156Awocn2RR+9A
- eW4g==
+ bh=oKp7+l6s2daQkV3JqcVnTZuS2H3QXRqeemkl5UlAfxk=;
+ b=eSx3Py7jzBLOb93Wyh1iKNWpEtXeOTAVAoc9ti780/8RaX+P+QMqkb7LGHpXUyI02C
+ cwWNzip2lsdCCEriJZDX9wq1WTqxTRwKySzGTnwaMOcHsZZtvJ5xEMw031dEtJPQ5OfA
+ jquGOEWyw8TTyKjW/vfhAbQ8qSyLIr6flDJQlCEZi3mteq6syoZYK4oxqKhOSNcMOvcv
+ /79IwO6qvLUIBylMtIb4ywkG7P13RG4nHfiio0OMxjDswiUODY9NssDdOLzRpIqkvu9y
+ VbZb86V0MmC9qIrhbFkrA903Z/L66Gg1TEJbejLYHIJmFImc87vI3Cp64cW2rN1RYmg4
+ 6qEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796647072; x=1797251872;
+ d=1e100.net; s=20260707; t=1796647077; x=1797251877;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=dpCHs9iNMig6rXXaDdZW1zbykqv98kkOpNroIOl4KwQ=;
- b=lByVqU7ie2vI7a7L2sou5aKcSNT7sA5jl/5annUEPOMb6C+UivXdFm4vwlQNJ5v1LU
- ID1W3Og+y8TzVZTW+h2OhnGWvvbOh4cVAkNCWrEJmcyo29GI5Iw0NT3eO/gtfzduEvOn
- uyBHpOP9tsoRSHxrFvI2u9fWKIi4ynibweCnSb1NcQmePfUrpR2R9v7hqQO1Q0hlKQ/P
- SLNZkHZxIMxq24zziJ5o8bfgkpc8sVHBsXIhj4CwrO2c2+/OcmE+ZAgFCm9IQdITYflg
- oQ///A+wNzEnfIBUSm0M3piPIGhfH/Kocyy3KoE54l/4hzT1iDe6ta15NB5Kmx5nugqc
- 1vQw==
+ bh=oKp7+l6s2daQkV3JqcVnTZuS2H3QXRqeemkl5UlAfxk=;
+ b=GJTQIHinp5jqlbLSL+NsqglL5sspdL5FpJBwge5UOOia/hXwpzs1OMJYOmOvM88qmT
+ 8MQCrx2CkE/Xa+GwfSu0EI8Z9MgBIVvTr0oiovILB55TWq5eBdcupn9U0hSCXcFOg2pE
+ PuJTru0s+YV+aRjGAPAgsYpIR01KtQL6Dj6wUlfimBFUYYyqG6jl1AobnTT5Hl5jOvi6
+ g2cQREQe8XzZLrX4cEJ3qrWCgoZ+2lpunp3r4sLDneKTkl+I4yKe0wZKHSWxF12RoMOG
+ 94cQZVltlq5XQDszOd3pciFJAoiHL8Pkv2Y0v2pG4kEDK11nNG3/Cvku3XgeCVU//LO1
+ jkKQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFHBXdT8ijkhN1uxxnT1k1636qpUsnvvYkFBiNke3Av3RcHArNQ0kN9IDRWbkJxZU5NKLrSY44=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uF0x7r0Ag08McB7DpAZ+uzhlNIjXduTgayHXG6AVGdMmo3ClNfN
- fQSf911DiDosajnwiYWqCm6tDSsWhnnjfT4ylGgoIgNv5YncjmvSSs2jB7gmryexrQd8ohYuahg
- Pe3v+Xw7Oq8zSoQLX1iwydCFeV3XgPRk95ZJIU2I3otjOP2SYCRboSvhmzFFSbtLlWZI7kvM=
-X-Gm-Gg: AZFdTZd9WcsCVoNLwtDuM5fy6gVl1RpCPf0PVAii/+qjwxbFcpjlloPw8IS1G9H+2iN
- ZJVAqB0VXjP0BLhu4VHmf0GcQFPV4fqDL9lqYOR+w8dx8viSjEQKxREMLvFrHbdpmsoj0GOv/pR
- Hy+2HdUkPVagq0/kb2nW41xHBRatKIdvdo+w8MsinOhZmNI67UBdLLgZMdMiQaJQkUyo+gH6owr
- Dgukorg5kFmTGP47PWs7i+fIKYmsOn6RN3EP47tY2Mj7DKHL+fpVSW/UZCztDsMcJkZc5BswE3s
- GPOxG9OHvL2doyav1pVrOunY57TgbvqtDcFXYbtCAh665f8/mRbyEWJJQqVbL0B0TptRvtI8HKr
- GPRmm8hvz/gSaCB11NJ6FvS8e85LinoI4U+y07S3N8oZHCM4BJ/MCVS1U29tA42PSkGtUjqFBBi
- o/FKNI037dA8DQ1n80vb+duHbWqgCoW4exQULkRlWFhwQHZASFkr/4qFwdXyhZsjTOQA6A7Q==
-X-Received: by 2002:a17:902:ced2:b0:2ef:e1a8:ef1f with SMTP id
- d9443c01a7336-2f1b9eab4c0mr107789165ad.5.1796647071441; 
- Mon, 07 Dec 2026 04:37:51 -0800 (PST)
-X-Received: by 2002:a17:902:ced2:b0:2ef:e1a8:ef1f with SMTP id
- d9443c01a7336-2f1b9eab4c0mr107788855ad.5.1796647070962; 
- Mon, 07 Dec 2026 04:37:50 -0800 (PST)
+ AL+hErHeabzDe9M06m+VQGxiKde35v4bmWPKGKs4KSdbE1lBqdgW4ybFJ2/VJf/sI0FLD3dkBGhY3iI=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHsAKt0Rmejc4/11FfsGHafPXMVpq1VAGxu4rXLZuxVDsFwpmso
+ uHmfAy28z1CknTOMPJg1M9wzE4h1vh3t/AsMAljKgX1pPIK0WGZjrdIEjqqkvtEmwlUVPpmukUJ
+ s4L7ymT1DmI+xrwls/nDlUncnd8qzWLkeEPJULYF95X8tLJzBkpOreVkZuLz28Z0rhc6jO7E=
+X-Gm-Gg: AZFdTZdjbcUcmEH5X1swAc1K6PKD2xYsaUit7UJARcXgf9sFAuriYYrNO+tivwwcXF3
+ YZqyutEmQvmIO2c+pGlAIGmjzDUKY9/zdFw7fjALXgWnU9hhiwt+Ta+nALU62/DbGXfzuS4HPxt
+ ZEHm4MMcI559Gr2PWr3MkBZ0LUEHmJ5vvf/E8sZHhVFGZBXyx3S+jmXa6w7lZQoHRhOIxkKj4Cm
+ wYSsMBKCzY2NJOw2EFKfRz1Mi4CgaN0QlBMOA/oAVlCH4p/3ecxBTiVxQSJS2e9hRQLA8UhtV/I
+ EkYILmrTkaep29yG7lqA3p4z9jrzo6n14VKIuBjQSxjLfltQed6RMuDg96ZGc4VktVJjUYmXJZd
+ 0zQzxhOcwtY8DQbFYl2EOBQarr6DZpW5cV3hE6WZOTMT4zGaMoRPLJrE/NBQs2QG4JBYNcoN4P5
+ GkEOiMj22jN20nwIBbJ9KDRuOwth1xhI7DiyhOkjY6qorXXeijmcYvLZ4Oo0rwMNj5spKmyw==
+X-Received: by 2002:a17:902:ec8c:b0:2f0:7707:22a0 with SMTP id
+ d9443c01a7336-2f1ba0c8428mr90391315ad.16.1796647076894; 
+ Mon, 07 Dec 2026 04:37:56 -0800 (PST)
+X-Received: by 2002:a17:902:ec8c:b0:2f0:7707:22a0 with SMTP id
+ d9443c01a7336-2f1ba0c8428mr90391045ad.16.1796647076451; 
+ Mon, 07 Dec 2026 04:37:56 -0800 (PST)
 Received: from hu-badhrina-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f1b784e830sm50129815ad.3.2026.12.07.04.37.45
+ d9443c01a7336-2f1b784e830sm50129815ad.3.2026.12.07.04.37.51
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 04:37:50 -0800 (PST)
+ Mon, 07 Dec 2026 04:37:56 -0800 (PST)
 From: Badhrinath S <badhrinath.s@oss.qualcomm.com>
-Date: Mon, 07 Dec 2026 18:07:34 +0530
-Subject: [PATCH v10 2/3] pinctrl: qcom: Add ipq9650 pinctrl driver
+Date: Mon, 07 Dec 2026 18:07:35 +0530
+Subject: [PATCH v10 3/3] configs: Add defconfig for ipq9650 RDP488
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-ipq9650-v8-v10-2-29f1e63cb1d7@oss.qualcomm.com>
+Message-Id: <20261207-ipq9650-v8-v10-3-29f1e63cb1d7@oss.qualcomm.com>
 References: <20261207-ipq9650-v8-v10-0-29f1e63cb1d7@oss.qualcomm.com>
 In-Reply-To: <20261207-ipq9650-v8-v10-0-29f1e63cb1d7@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org,
@@ -187,41 +187,40 @@ Cc: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>,
  Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
  Erikas Bitovtas <xerikasxx@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647054; l=16760;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647054; l=873;
  i=badhrinath.s@oss.qualcomm.com; s=20261106; h=from:subject:message-id;
- bh=iXgcasNhpb0N+mmZPEMLZpsMaymA6+3gIUEvTwIYzg0=;
- b=Gk4rxGhEYXc5SV9P8azmbY1x9qB81mYauzzTVOSWy9Up01maiauk0lmJpZK0H9wKVrpSvaa22
- lasM1rJGF9GAAR/HztAu81mMAZ51JC4Pyhn3I5tK9NiTOTN3oOJtqIg
+ bh=sRJGjZh++MDuRpj2DdYHxSjiN0xauNt+sLRFTcX7qeE=;
+ b=GI6ertqLlE360rVmXuEtUZZ6jGCjJyuNmVtB1t1dexI3znC3TMFo0Z4xXZxYvuDTum+tIUnNq
+ 8jwePtnndavDPRvQQYdiOXLqJ1jTpAWS8RTWoLKk+w4YLWdw9f7e4RX
 X-Developer-Key: i=badhrinath.s@oss.qualcomm.com; a=ed25519;
  pk=ZJCDwDnSPTkkqcC32xlBRlzhvdSO5FnWlOjVr6IVBGQ=
-X-Proofpoint-GUID: zXEmY6CYk_HYSERADsoV_le_kyV0bu5K
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfXy74Pkf0PId/r
- HPL6JOaQgRskfz5jVrNJHtlYy888rubYBdDDW00zuDL5blyoJYmC5HNUvEr8t23kUyUrugQNB52
- 0mNGgfVF5vYgw3KIlN3BlVFb+wTeWRtk3Abrk/78rA1loPl57avRny3TF6JjQKgDM6dLyIUPpUv
- ku5Xd7TtxBMRJFw1bfXlLbtkMo8IjTi6v7nAOF2jrMs2ypBKvtMRE8x88jO0XALQb9gxDpS4NaU
- HSAQFfryOnk98FXsD+5wEq6hc0AkhW2YxV+AKC8gLS7WqP1Y2BLv0YolXR/erk1kiTUt8IDn7Xy
- kyOjesGzQtF5BtlVcBpHKjmRLbRGxqJis4owxW9Cd1lxjOjF0f5ipayExcb4gRoDjVrCGtzaOqZ
- fF69+Fjnu79OLu/lTjeVJTyNt0W8+u/jpOi2Ud/ERZJW7cmbkT+SE0r/UciOikDUH1qSuNv9NrQ
- /O9/kqtJUwcHnftdKvw==
-X-Authority-Analysis: v=2.4 cv=N5e8hG9B c=1 sm=1 tr=0 ts=6b16a8a0 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX2VSt6ApYx5QD
+ xDJllbluQd4w1FvWXChJPCEa8BkzqrDcpQ8y3AdwpHg3FuE+j3BLMhPhMRuR4sZluQKtBU0f3ui
+ WzDj8r0o2brVjRc0FmzGrBXmd8LB52E=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX7bUMlvTQIKuL
+ akYG97/YS4MSJy0T6X4Cb9UcNlu/gKRsCnAHrGzzFGTiHzwYdcGVp4HNWcNmUIIz+SZgQw+3rnv
+ 0XLwABCZgQznVJ15d0z6pt28b3LdVatBort8vXycDSqLGevDYb/IfuZZgaa4Ay/uAh1uUrBZb+L
+ 5TqiUjq53IZyRJXuW0NgMJJ2Ct+kllnjEJj+XeO/3kagHlVDi2lNVc39aIa+Wz45bt+qjF1BXOB
+ W9XOBuDlpJC5edqcrnLFkrU2W4Muc7So+4zi5ItTanpSjy8jKbOm2uUxjkthMok8YiGY9R5kx/Q
+ c4e05MISY9C+x/s9Vj2+KE/TAHIqdkDycUx1gQEEe/T6SlgxyHXC42bgFx7iOAE3o4yfJizd7wN
+ y/GPnCcA893+KD8qwC62kZlqQ+yG7cQXMeFC1svzLw56V3HY2T1Q/lXK5tuTY4iUhwsoPppYWmL
+ IUYRUo5Kaz2HsOsn0IA==
+X-Proofpoint-GUID: rnZ8i99BeydH9E9XDHVfC6oUUnyBqusJ
+X-Authority-Analysis: v=2.4 cv=Mt/HeGae c=1 sm=1 tr=0 ts=6b16a8a5 cx=c_pps
+ a=IZJwPbhc+fLeJZngyXXI0A==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
- a=EUspDBNiAAAA:8 a=sqB9GGOAUEJllpBDIggA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: zXEmY6CYk_HYSERADsoV_le_kyV0bu5K
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA3MDA0MCBTYWx0ZWRfX2Ukmbh+pETk+
- FQkkoOovJrPzfdGVujZiG13bdwQ/jkzG7oeO9TSDTrfbbYVsCkMFsPl0sqvUBk9mvZ9HV+HF9mg
- 3BL6Mc/4aAPJgHsZQ2tD0kwaJcHEUo0=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=EUspDBNiAAAA:8 a=mQc7bITJZTUyZwZ8QxgA:9 a=QEXdDO2ut3YA:10
+ a=uG9DUKGECoFWVXl0Dc02:22
+X-Proofpoint-ORIG-GUID: rnZ8i99BeydH9E9XDHVfC6oUUnyBqusJ
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-07_03,2026-12-03_04,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
- priorityscore=1501 spamscore=0 malwarescore=0 bulkscore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612070040
+ spamscore=0 malwarescore=0 impostorscore=0 adultscore=0 suspectscore=0
+ bulkscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612070040
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -238,486 +237,35 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add pinctrl driver for TLMM block found in the Qualcomm IPQ9650 SoC.
-
-This driver supports 54 GPIO pins with various pin functions including
-UART, SPI, I2C, SDCC, PCIe, and other peripherals.
+Add default configuration for the IPQ9650 RDP488 board with eMMC boot
+support.
 
 Signed-off-by: Badhrinath S <badhrinath.s@oss.qualcomm.com>
-Reviewed-by: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
 ---
- drivers/pinctrl/qcom/Kconfig           |   8 +
- drivers/pinctrl/qcom/Makefile          |   1 +
- drivers/pinctrl/qcom/pinctrl-ipq9650.c | 430 +++++++++++++++++++++++++++++++++
- 3 files changed, 439 insertions(+)
+ configs/qcom_ipq9650_mmc_defconfig | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/drivers/pinctrl/qcom/Kconfig b/drivers/pinctrl/qcom/Kconfig
-index fa0385f159a3..dfc7801f49d4 100644
---- a/drivers/pinctrl/qcom/Kconfig
-+++ b/drivers/pinctrl/qcom/Kconfig
-@@ -54,6 +54,14 @@ config PINCTRL_QCOM_IPQ9574
- 	  Say Y here to enable support for pinctrl on the IPQ9574 SoC,
- 	  as well as the associated GPIO driver.
- 
-+config PINCTRL_QCOM_IPQ9650
-+	bool "Qualcomm IPQ9650 Pinctrl"
-+	default y if PINCTRL_QCOM_GENERIC
-+	select PINCTRL_QCOM
-+	help
-+	  Say Y here to enable support for pinctrl on the IPQ9650 SoC,
-+	  as well as the associated GPIO driver.
-+
- config PINCTRL_QCOM_MILOS
- 	bool "Qualcomm Milos Pinctrl"
- 	default y if PINCTRL_QCOM_GENERIC
-diff --git a/drivers/pinctrl/qcom/Makefile b/drivers/pinctrl/qcom/Makefile
-index 97d59f5eac03..1301d7742ce2 100644
---- a/drivers/pinctrl/qcom/Makefile
-+++ b/drivers/pinctrl/qcom/Makefile
-@@ -7,6 +7,7 @@ obj-$(CONFIG_PINCTRL_QCOM_APQ8016) += pinctrl-apq8016.o
- obj-$(CONFIG_PINCTRL_QCOM_IPQ4019) += pinctrl-ipq4019.o
- obj-$(CONFIG_PINCTRL_QCOM_IPQ5424) += pinctrl-ipq5424.o
- obj-$(CONFIG_PINCTRL_QCOM_IPQ9574) += pinctrl-ipq9574.o
-+obj-$(CONFIG_PINCTRL_QCOM_IPQ9650) += pinctrl-ipq9650.o
- obj-$(CONFIG_PINCTRL_QCOM_APQ8096) += pinctrl-apq8096.o
- obj-$(CONFIG_PINCTRL_QCOM_MILOS) += pinctrl-milos.o
- obj-$(CONFIG_PINCTRL_QCOM_QCM2290) += pinctrl-qcm2290.o
-diff --git a/drivers/pinctrl/qcom/pinctrl-ipq9650.c b/drivers/pinctrl/qcom/pinctrl-ipq9650.c
+diff --git a/configs/qcom_ipq9650_mmc_defconfig b/configs/qcom_ipq9650_mmc_defconfig
 new file mode 100644
-index 000000000000..6496405ae32d
+index 000000000000..eb72b06bafe0
 --- /dev/null
-+++ b/drivers/pinctrl/qcom/pinctrl-ipq9650.c
-@@ -0,0 +1,430 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
++++ b/configs/qcom_ipq9650_mmc_defconfig
+@@ -0,0 +1,15 @@
++#include "qcom_defconfig"
 +
-+#include <dm.h>
-+
-+#include "pinctrl-qcom.h"
-+
-+#define MAX_PIN_NAME_LEN 32
-+static char pin_name[MAX_PIN_NAME_LEN] __section(".data");
-+
-+enum ipq9650_functions {
-+	msm_mux_gpio,
-+	msm_mux_atest_char_start,
-+	msm_mux_atest_char_status0,
-+	msm_mux_atest_char_status1,
-+	msm_mux_atest_char_status2,
-+	msm_mux_atest_char_status3,
-+	msm_mux_atest_tic_en,
-+	msm_mux_audio_pri0,
-+	msm_mux_audio_pri1,
-+	msm_mux_audio_pri_d0,
-+	msm_mux_audio_pri_d1,
-+	msm_mux_audio_pri_fsync,
-+	msm_mux_audio_pri_pclk,
-+	msm_mux_audio_sec0,
-+	msm_mux_audio_sec1,
-+	msm_mux_audio_sec_d0,
-+	msm_mux_audio_sec_d1,
-+	msm_mux_audio_sec_fsync,
-+	msm_mux_audio_sec_pclk,
-+	msm_mux_core_voltage_0,
-+	msm_mux_core_voltage_1,
-+	msm_mux_core_voltage_2,
-+	msm_mux_core_voltage_3,
-+	msm_mux_core_voltage_4,
-+	msm_mux_cri_rng0,
-+	msm_mux_cri_rng1,
-+	msm_mux_cri_rng2,
-+	msm_mux_dbg_out_clk,
-+	msm_mux_gcc_plltest_bypassnl,
-+	msm_mux_gcc_plltest_resetn,
-+	msm_mux_gcc_tlmm,
-+	msm_mux_mdc_mst,
-+	msm_mux_mdc_slv0,
-+	msm_mux_mdc_slv1,
-+	msm_mux_mdio_mst,
-+	msm_mux_mdio_slv,
-+	msm_mux_mdio_slv0,
-+	msm_mux_mdio_slv1,
-+	msm_mux_pcie0_clk_req_n,
-+	msm_mux_pcie0_wake,
-+	msm_mux_pcie1_clk_req_n,
-+	msm_mux_pcie1_wake,
-+	msm_mux_pcie2_clk_req_n,
-+	msm_mux_pcie2_wake,
-+	msm_mux_pcie3_clk_req_n,
-+	msm_mux_pcie3_wake,
-+	msm_mux_pcie4_clk_req_n,
-+	msm_mux_pcie4_wake,
-+	msm_mux_pll_bist_sync,
-+	msm_mux_pll_test,
-+	msm_mux_pwm_out00,
-+	msm_mux_pwm_out01,
-+	msm_mux_pwm_out02,
-+	msm_mux_pwm_out10,
-+	msm_mux_pwm_out11,
-+	msm_mux_pwm_out12,
-+	msm_mux_pwm_out20,
-+	msm_mux_pwm_out21,
-+	msm_mux_pwm_out22,
-+	msm_mux_pwm_out30,
-+	msm_mux_pwm_out31,
-+	msm_mux_pwm_out32,
-+	msm_mux_pwm_out40,
-+	msm_mux_pwm_out41,
-+	msm_mux_pwm_out42,
-+	msm_mux_pwm_out50,
-+	msm_mux_pwm_out51,
-+	msm_mux_qdss_cti_trig_in_a0,
-+	msm_mux_qdss_cti_trig_in_a1,
-+	msm_mux_qdss_cti_trig_in_b0,
-+	msm_mux_qdss_cti_trig_in_b1,
-+	msm_mux_qdss_cti_trig_out_a0,
-+	msm_mux_qdss_cti_trig_out_a1,
-+	msm_mux_qdss_cti_trig_out_b0,
-+	msm_mux_qdss_cti_trig_out_b1,
-+	msm_mux_qdss_traceclk_a,
-+	msm_mux_qdss_tracectl_a,
-+	msm_mux_qdss_tracedata_a,
-+	msm_mux_qspi_data,
-+	msm_mux_qspi_clk,
-+	msm_mux_qspi_cs,
-+	msm_mux_qup_se0_l0,
-+	msm_mux_qup_se0_l1,
-+	msm_mux_qup_se0_l2,
-+	msm_mux_qup_se0_l3,
-+	msm_mux_qup_se0_l4,
-+	msm_mux_qup_se0_l5,
-+	msm_mux_qup_se1_l0,
-+	msm_mux_qup_se1_l1,
-+	msm_mux_qup_se1_l2,
-+	msm_mux_qup_se1_l3,
-+	msm_mux_qup_se1_l4,
-+	msm_mux_qup_se1_l5,
-+	msm_mux_qup_se2_l0,
-+	msm_mux_qup_se2_l1,
-+	msm_mux_qup_se2_l2,
-+	msm_mux_qup_se2_l3,
-+	msm_mux_qup_se3_l0,
-+	msm_mux_qup_se3_l1,
-+	msm_mux_qup_se3_l2,
-+	msm_mux_qup_se3_l3,
-+	msm_mux_qup_se4_l0,
-+	msm_mux_qup_se4_l1,
-+	msm_mux_qup_se4_l2,
-+	msm_mux_qup_se4_l3,
-+	msm_mux_qup_se4_l4,
-+	msm_mux_qup_se4_l5,
-+	msm_mux_qup_se5_l0,
-+	msm_mux_qup_se5_l1,
-+	msm_mux_qup_se5_l2,
-+	msm_mux_qup_se5_l3,
-+	msm_mux_qup_se5_l4,
-+	msm_mux_qup_se5_l5,
-+	msm_mux_qup_se6,
-+	msm_mux_qup_se6_l0,
-+	msm_mux_qup_se6_l1,
-+	msm_mux_qup_se6_l2,
-+	msm_mux_qup_se6_l3,
-+	msm_mux_qup_se7_l0,
-+	msm_mux_qup_se7_l1,
-+	msm_mux_qup_se7_l2,
-+	msm_mux_qup_se7_l3,
-+	msm_mux_resout,
-+	msm_mux_rx_los00,
-+	msm_mux_rx_los01,
-+	msm_mux_rx_los02,
-+	msm_mux_rx_los10,
-+	msm_mux_rx_los11,
-+	msm_mux_rx_los20,
-+	msm_mux_rx_los21,
-+	msm_mux_sdc_clk,
-+	msm_mux_sdc_cmd,
-+	msm_mux_sdc_data,
-+	msm_mux_tsens_max,
-+	msm_mux_tsn,
-+
-+	msm_mux_NA,
-+};
-+
-+#define MSM_PIN_FUNCTION(fname)				\
-+	[msm_mux_##fname] = {#fname, msm_mux_##fname}
-+
-+static const struct pinctrl_function msm_pinctrl_functions[] = {
-+	MSM_PIN_FUNCTION(gpio),
-+	MSM_PIN_FUNCTION(atest_char_start),
-+	MSM_PIN_FUNCTION(atest_char_status0),
-+	MSM_PIN_FUNCTION(atest_char_status1),
-+	MSM_PIN_FUNCTION(atest_char_status2),
-+	MSM_PIN_FUNCTION(atest_char_status3),
-+	MSM_PIN_FUNCTION(atest_tic_en),
-+	MSM_PIN_FUNCTION(audio_pri0),
-+	MSM_PIN_FUNCTION(audio_pri1),
-+	MSM_PIN_FUNCTION(audio_pri_d0),
-+	MSM_PIN_FUNCTION(audio_pri_d1),
-+	MSM_PIN_FUNCTION(audio_pri_fsync),
-+	MSM_PIN_FUNCTION(audio_pri_pclk),
-+	MSM_PIN_FUNCTION(audio_sec0),
-+	MSM_PIN_FUNCTION(audio_sec1),
-+	MSM_PIN_FUNCTION(audio_sec_d0),
-+	MSM_PIN_FUNCTION(audio_sec_d1),
-+	MSM_PIN_FUNCTION(audio_sec_fsync),
-+	MSM_PIN_FUNCTION(audio_sec_pclk),
-+	MSM_PIN_FUNCTION(core_voltage_0),
-+	MSM_PIN_FUNCTION(core_voltage_1),
-+	MSM_PIN_FUNCTION(core_voltage_2),
-+	MSM_PIN_FUNCTION(core_voltage_3),
-+	MSM_PIN_FUNCTION(core_voltage_4),
-+	MSM_PIN_FUNCTION(cri_rng0),
-+	MSM_PIN_FUNCTION(cri_rng1),
-+	MSM_PIN_FUNCTION(cri_rng2),
-+	MSM_PIN_FUNCTION(dbg_out_clk),
-+	MSM_PIN_FUNCTION(gcc_plltest_bypassnl),
-+	MSM_PIN_FUNCTION(gcc_plltest_resetn),
-+	MSM_PIN_FUNCTION(gcc_tlmm),
-+	MSM_PIN_FUNCTION(mdc_mst),
-+	MSM_PIN_FUNCTION(mdc_slv0),
-+	MSM_PIN_FUNCTION(mdc_slv1),
-+	MSM_PIN_FUNCTION(mdio_mst),
-+	MSM_PIN_FUNCTION(mdio_slv),
-+	MSM_PIN_FUNCTION(mdio_slv0),
-+	MSM_PIN_FUNCTION(mdio_slv1),
-+	MSM_PIN_FUNCTION(pcie0_clk_req_n),
-+	MSM_PIN_FUNCTION(pcie0_wake),
-+	MSM_PIN_FUNCTION(pcie1_clk_req_n),
-+	MSM_PIN_FUNCTION(pcie1_wake),
-+	MSM_PIN_FUNCTION(pcie2_clk_req_n),
-+	MSM_PIN_FUNCTION(pcie2_wake),
-+	MSM_PIN_FUNCTION(pcie3_clk_req_n),
-+	MSM_PIN_FUNCTION(pcie3_wake),
-+	MSM_PIN_FUNCTION(pcie4_clk_req_n),
-+	MSM_PIN_FUNCTION(pcie4_wake),
-+	MSM_PIN_FUNCTION(pll_bist_sync),
-+	MSM_PIN_FUNCTION(pll_test),
-+	MSM_PIN_FUNCTION(pwm_out00),
-+	MSM_PIN_FUNCTION(pwm_out01),
-+	MSM_PIN_FUNCTION(pwm_out02),
-+	MSM_PIN_FUNCTION(pwm_out10),
-+	MSM_PIN_FUNCTION(pwm_out11),
-+	MSM_PIN_FUNCTION(pwm_out12),
-+	MSM_PIN_FUNCTION(pwm_out20),
-+	MSM_PIN_FUNCTION(pwm_out21),
-+	MSM_PIN_FUNCTION(pwm_out22),
-+	MSM_PIN_FUNCTION(pwm_out30),
-+	MSM_PIN_FUNCTION(pwm_out31),
-+	MSM_PIN_FUNCTION(pwm_out32),
-+	MSM_PIN_FUNCTION(pwm_out40),
-+	MSM_PIN_FUNCTION(pwm_out41),
-+	MSM_PIN_FUNCTION(pwm_out42),
-+	MSM_PIN_FUNCTION(pwm_out50),
-+	MSM_PIN_FUNCTION(pwm_out51),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_in_a0),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_in_a1),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_in_b0),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_in_b1),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_out_a0),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_out_a1),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_out_b0),
-+	MSM_PIN_FUNCTION(qdss_cti_trig_out_b1),
-+	MSM_PIN_FUNCTION(qdss_traceclk_a),
-+	MSM_PIN_FUNCTION(qdss_tracectl_a),
-+	MSM_PIN_FUNCTION(qdss_tracedata_a),
-+	MSM_PIN_FUNCTION(qspi_data),
-+	MSM_PIN_FUNCTION(qspi_clk),
-+	MSM_PIN_FUNCTION(qspi_cs),
-+	MSM_PIN_FUNCTION(qup_se0_l0),
-+	MSM_PIN_FUNCTION(qup_se0_l1),
-+	MSM_PIN_FUNCTION(qup_se0_l2),
-+	MSM_PIN_FUNCTION(qup_se0_l3),
-+	MSM_PIN_FUNCTION(qup_se0_l4),
-+	MSM_PIN_FUNCTION(qup_se0_l5),
-+	MSM_PIN_FUNCTION(qup_se1_l0),
-+	MSM_PIN_FUNCTION(qup_se1_l1),
-+	MSM_PIN_FUNCTION(qup_se1_l2),
-+	MSM_PIN_FUNCTION(qup_se1_l3),
-+	MSM_PIN_FUNCTION(qup_se1_l4),
-+	MSM_PIN_FUNCTION(qup_se1_l5),
-+	MSM_PIN_FUNCTION(qup_se2_l0),
-+	MSM_PIN_FUNCTION(qup_se2_l1),
-+	MSM_PIN_FUNCTION(qup_se2_l2),
-+	MSM_PIN_FUNCTION(qup_se2_l3),
-+	MSM_PIN_FUNCTION(qup_se3_l0),
-+	MSM_PIN_FUNCTION(qup_se3_l1),
-+	MSM_PIN_FUNCTION(qup_se3_l2),
-+	MSM_PIN_FUNCTION(qup_se3_l3),
-+	MSM_PIN_FUNCTION(qup_se4_l0),
-+	MSM_PIN_FUNCTION(qup_se4_l1),
-+	MSM_PIN_FUNCTION(qup_se4_l2),
-+	MSM_PIN_FUNCTION(qup_se4_l3),
-+	MSM_PIN_FUNCTION(qup_se4_l4),
-+	MSM_PIN_FUNCTION(qup_se4_l5),
-+	MSM_PIN_FUNCTION(qup_se5_l0),
-+	MSM_PIN_FUNCTION(qup_se5_l1),
-+	MSM_PIN_FUNCTION(qup_se5_l2),
-+	MSM_PIN_FUNCTION(qup_se5_l3),
-+	MSM_PIN_FUNCTION(qup_se5_l4),
-+	MSM_PIN_FUNCTION(qup_se5_l5),
-+	MSM_PIN_FUNCTION(qup_se6),
-+	MSM_PIN_FUNCTION(qup_se6_l0),
-+	MSM_PIN_FUNCTION(qup_se6_l1),
-+	MSM_PIN_FUNCTION(qup_se6_l2),
-+	MSM_PIN_FUNCTION(qup_se6_l3),
-+	MSM_PIN_FUNCTION(qup_se7_l0),
-+	MSM_PIN_FUNCTION(qup_se7_l1),
-+	MSM_PIN_FUNCTION(qup_se7_l2),
-+	MSM_PIN_FUNCTION(qup_se7_l3),
-+	MSM_PIN_FUNCTION(resout),
-+	MSM_PIN_FUNCTION(rx_los00),
-+	MSM_PIN_FUNCTION(rx_los01),
-+	MSM_PIN_FUNCTION(rx_los02),
-+	MSM_PIN_FUNCTION(rx_los10),
-+	MSM_PIN_FUNCTION(rx_los11),
-+	MSM_PIN_FUNCTION(rx_los20),
-+	MSM_PIN_FUNCTION(rx_los21),
-+	MSM_PIN_FUNCTION(sdc_clk),
-+	MSM_PIN_FUNCTION(sdc_cmd),
-+	MSM_PIN_FUNCTION(sdc_data),
-+	MSM_PIN_FUNCTION(tsens_max),
-+	MSM_PIN_FUNCTION(tsn),
-+
-+};
-+
-+typedef unsigned int msm_pin_function[10];
-+
-+#define PINGROUP(id, f1, f2, f3, f4, f5, f6, f7, f8, f9) \
-+	[id] = {        msm_mux_gpio, /* gpio mode */	\
-+			msm_mux_##f1,			\
-+			msm_mux_##f2,			\
-+			msm_mux_##f3,			\
-+			msm_mux_##f4,			\
-+			msm_mux_##f5,			\
-+			msm_mux_##f6,			\
-+			msm_mux_##f7,			\
-+			msm_mux_##f8,			\
-+			msm_mux_##f9,			\
-+	}
-+
-+static const msm_pin_function ipq9650_pin_functions[] = {
-+	PINGROUP(0, sdc_data, qspi_data, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(1, sdc_data, qspi_data, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(2, sdc_data, qspi_data, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(3, sdc_data, qspi_data, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(4, sdc_cmd, qspi_cs, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(5, sdc_clk, qspi_clk, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(6, qup_se0_l2, pwm_out51, NA, cri_rng0, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(7, qup_se0_l3, pwm_out41, NA, cri_rng1, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(8, qup_se0_l0, pwm_out31, NA, cri_rng2, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(9, qup_se0_l1, pwm_out21, NA, qdss_tracedata_a, NA, NA, NA, NA, NA),
-+	PINGROUP(10, qup_se1_l1, pwm_out11, NA, NA, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(11, qup_se1_l0, pwm_out01, NA, NA, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(12, qup_se1_l3, NA, qdss_tracedata_a, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(13, qup_se1_l2, NA, qdss_tracedata_a, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(14, qup_se4_l1, mdc_slv1, tsens_max, NA, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(15, qup_se4_l0, mdio_slv1, NA, qdss_tracedata_a, NA, NA, NA, NA, NA),
-+	PINGROUP(16, core_voltage_0, qup_se3_l1, pwm_out02, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(17, core_voltage_1, qup_se3_l0, pwm_out12, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(18, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(19, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(20, mdc_slv0, qup_se3_l3, NA, qdss_tracedata_a, NA, NA, NA, NA, NA),
-+	PINGROUP(21, mdio_slv0, qup_se3_l2, atest_char_start, NA, qdss_tracedata_a, NA, NA, NA, NA),
-+	PINGROUP(22, mdc_mst, atest_char_status2, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(23, mdio_mst, atest_char_status3, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(24, pcie0_clk_req_n, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(25, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(26, pcie0_wake, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(27, pcie1_clk_req_n, qup_se2_l3, qup_se1_l4,
-+		 NA, qdss_cti_trig_out_a1, NA, NA, NA, NA),
-+	PINGROUP(28, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(29, pcie1_wake, qup_se2_l2, qup_se1_l5, NA, qdss_cti_trig_in_a1, NA, NA, NA, NA),
-+	PINGROUP(30, pcie4_clk_req_n, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(31, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(32, pcie4_wake, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(33, core_voltage_2, qup_se2_l1, gcc_plltest_bypassnl,
-+		 pwm_out22, atest_char_status0, NA, NA, NA, NA),
-+	PINGROUP(34, core_voltage_3, qup_se2_l0, gcc_tlmm, pwm_out32, NA, NA, NA, NA, NA),
-+	PINGROUP(35, core_voltage_4, gcc_plltest_resetn, pwm_out42,
-+		 atest_char_status1, NA, NA, NA, NA, NA),
-+	PINGROUP(36, audio_pri_d0, qup_se7_l2, qdss_tracedata_a, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(37, audio_pri_d1, qup_se7_l3, audio_sec0,
-+		 audio_sec0, rx_los21, qdss_tracedata_a, NA, NA, NA),
-+	PINGROUP(38, audio_pri_fsync, qup_se7_l0, rx_los11, qdss_tracedata_a, NA, NA, NA, NA, NA),
-+	PINGROUP(39, audio_pri_pclk, qup_se7_l1, audio_sec1,
-+		 audio_sec1, pll_test, rx_los01, NA, qdss_tracedata_a, NA),
-+	PINGROUP(40, pcie3_clk_req_n, qup_se5_l4, qup_se4_l4,
-+		 NA, qdss_cti_trig_out_b0, NA, NA, NA, NA),
-+	PINGROUP(41, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(42, pcie3_wake, qup_se5_l5, qup_se4_l5,
-+		 NA, qdss_cti_trig_in_b0, NA, NA, NA, NA),
-+	PINGROUP(43, qup_se4_l3, qup_se6, pwm_out50, NA, qdss_cti_trig_in_b1, NA, NA, NA, NA),
-+	PINGROUP(44, qup_se4_l2, qup_se6, pwm_out40, NA, qdss_cti_trig_out_b1, NA, NA, NA, NA),
-+	PINGROUP(45, qup_se5_l2, rx_los20, audio_sec_fsync,
-+		 pwm_out30, NA, qdss_traceclk_a, NA, NA, NA),
-+	PINGROUP(46, qup_se5_l3, rx_los10, audio_sec_pclk,
-+		 mdio_slv, pwm_out20, dbg_out_clk, qdss_tracectl_a, NA, NA),
-+	PINGROUP(47, qup_se5_l0, rx_los00, audio_sec_d1,
-+		 mdio_slv, pll_bist_sync, pwm_out10, NA, NA, NA),
-+	PINGROUP(48, qup_se5_l1, audio_sec_d0, pwm_out00, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(49, resout, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(50, tsn, rx_los02, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(51, pcie2_clk_req_n, qup_se6_l0, qup_se0_l4,
-+		 audio_pri1, audio_pri1, qdss_cti_trig_out_a0, NA, NA, NA),
-+	PINGROUP(52, NA, NA, NA, NA, NA, NA, NA, NA, NA),
-+	PINGROUP(53, pcie2_wake, qup_se6_l1, qup_se0_l5,
-+		 audio_pri0, audio_pri0, qdss_cti_trig_in_a0, NA, atest_tic_en, NA),
-+};
-+
-+static const char *ipq9650_get_function_name(struct udevice *dev,
-+					     unsigned int selector)
-+{
-+	return msm_pinctrl_functions[selector].name;
-+}
-+
-+static const char *ipq9650_get_pin_name(struct udevice *dev,
-+					unsigned int selector)
-+{
-+	snprintf(pin_name, MAX_PIN_NAME_LEN, "gpio%u", selector);
-+	return pin_name;
-+}
-+
-+static int ipq9650_get_function_mux(unsigned int pin, unsigned int selector)
-+{
-+	unsigned int i;
-+	const msm_pin_function *func = ipq9650_pin_functions + pin;
-+
-+	for (i = 0; i < 10; i++)
-+		if ((*func)[i] == selector)
-+			return i;
-+
-+	debug("Can't find requested function for pin:selector %u:%u\n",
-+	      pin, selector);
-+
-+	return -EINVAL;
-+}
-+
-+static const struct msm_pinctrl_data ipq9650_data = {
-+	.pin_data = {
-+		.pin_count = 54,
-+		.special_pins_start = 54,
-+	},
-+	.functions_count = ARRAY_SIZE(msm_pinctrl_functions),
-+	.get_function_name = ipq9650_get_function_name,
-+	.get_function_mux = ipq9650_get_function_mux,
-+	.get_pin_name = ipq9650_get_pin_name,
-+};
-+
-+static const struct udevice_id msm_pinctrl_ids[] = {
-+	{ .compatible = "qcom,ipq9650-tlmm", .data = (ulong)&ipq9650_data },
-+	{ /* Sentinel */ }
-+};
-+
-+U_BOOT_DRIVER(pinctrl_ipq9650) = {
-+	.name		= "pinctrl_ipq9650",
-+	.id		= UCLASS_NOP,
-+	.of_match	= msm_pinctrl_ids,
-+	.ops		= &msm_pinctrl_ops,
-+	.bind		= msm_pinctrl_bind,
-+	.flags = DM_FLAG_PRE_RELOC,
-+};
++CONFIG_REMAKE_ELF=y
++# CONFIG_EFI_LOADER is not set
++CONFIG_HUSH_PARSER=y
++CONFIG_CMD_PART=y
++CONFIG_SOC_QCOM=y
++CONFIG_TEXT_BASE=0x80280000
++CONFIG_ENV_SIZE=0x40000
++CONFIG_ENV_OFFSET=0
++CONFIG_DEFAULT_DEVICE_TREE="qcom/ipq9650-rdp488"
++CONFIG_SYS_LOAD_ADDR=0x90000000
++CONFIG_CLK_QCOM_IPQ9650=y
++CONFIG_ENV_IS_IN_MMC=y
++CONFIG_SYS_MALLOC_LEN=0xC0000
 
 -- 
 2.34.1
