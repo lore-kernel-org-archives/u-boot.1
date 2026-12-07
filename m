@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1458606A322
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:56:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D4D3606A337
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:56:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=pRJKx01u;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=S1DzlnFR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xSUm581K;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=KIqApljl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6B658408F0;
-	Mon,  7 Dec 2026 16:56:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D9BF140763;
+	Mon,  7 Dec 2026 16:56:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id H6-G98TdbHWr; Mon,  7 Dec 2026 16:55:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F0B94408AB
+ id BDxFJyvy_Kxc; Mon,  7 Dec 2026 16:56:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 37C98407E3
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662553;
-	b=TjkrdjV6z95qiNmaRfX/g+X4sJsnhD9wqsY4Oddnn383fYToR/y3Em+zGN+D3cUCvcLN
-	 5t0r9Zv6pURp/SlZaO3F5oYWOvcT77tdrSnyQbbOxJ6Xjql/0nVGszoEVpwIT68g6xObG
-	 hqx2R63yj5SfHGJgreTNBObyAkPxPdMnI3X4U2qMoQmwral43sJgC1X6eQoDuxEwr+YdI
-	 zyMs2YBBVAXF3ahzkSX9jwgtocfVsHJtuTz8zwswjMwj9bOLIwd24/aVhN5/gsDQEVkjl
-	 WcF8suJk6QTx2kmka+hiM+Ido0gcWA5m4BSFHf/czWq3g8sFnQn2sen5LBMkZHRlGZQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662555;
+	b=BgYFjr/Wkxw7Xr8YegfNLsz680y+Hh1IxNnNbQdhncj6f1tSW0zivHPhCr+vD/qWPGHb
+	 w9o8MSDT2n7+oJM/vXbd/HSCDYrxsrEQzI8FjF5rVIsBZaxRGgJQAJbKoVGNS4lfT12oE
+	 eQt15yN/S5WDaXtv+S/2W8Y/e5rIqYfUF2yDEWOgDfhTpc4LFUK18om2MHZvV0zKAkC+Z
+	 kj56OfikS73820l0GUmU5uH7+s377XV1Q+WLkgCVL8juz6G9NzMF6X/laKkvzETds/Eq/
+	 uwHoBeizcjDGjr+RgKtHtFzKfB9/w4X3nKY6BWEq5+mZmezBMX8meSpH/KsPCiJiAgQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796662553;
+	c=relaxed/relaxed; t=1796662555;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,107 +32,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
-	b=jjXuAuAIg9jMaGAq2ObW62ENjESIwyx1py1+zirUzCp36rw3jb2n3wepcVBuilg0uFA5
-	 fg3Qxp9f7gr5mWFmn8zoeI3VG+aUSYS/PC4Xqbj4MpOyNzYvnjm0HyQotaboMSJHlTNtP
-	 Prs+ZYI7LQrmbd850ni9uUDL9zTi9OEVQ2G5sA1/Hff1odhjooRKInyTLGHdzf8HHEMmM
-	 fcB0I+D0qTpQiAgFZPU3A2jOGTcxWAeLYBndpyYzG3MsRA1LiTk5R1sbtdt4ujOc5S4/+
-	 yaitWabdIgpB8AnP6SkA7AyL5b5lrTufSDumEJ7Kw8BkJTm9EfWXb3ml2gGMbn5jPhA==
+	bh=gy+Prt5mqtqN0v7KQhVmImZULDVPHqy6qf/puUt/Hvc=;
+	b=PaGR8zpiXbievzLZPCzGka9DK1uscqYe01h1yUgSs9seJc+8e5M1hSK2gBTD2I+gEpo4
+	 mokOZTQPupiBo7ONlc+K41mu+oqfmA8RXyEP43dNGpJ0WyJvbYpyB0xnu381J1uZpwlW+
+	 wltGpZDDl5Lj2nAJw/QTOMDsjYQmuGL8JM6rJZl30WssEghiBiSwqveCkOQrYvKl/1Fle
+	 6lFwUUF1kY9IFVal1t8P4mTu72zXWzws9vlsUylji53qOaPImKOlMHjsB5anfOSkRKsEL
+	 BjO9spu/pxSa5rHhrXmippvUAFvWmG+KyQ+w5T9CupU9h4WH5mSC8CGfKg1U43S1LVA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=amarulasolutions.com;
-	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=S1DzlnFR;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796662553;
-	bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
+	d=lists.u-boot-project.org; s=default; t=1796662555;
+	bh=gy+Prt5mqtqN0v7KQhVmImZULDVPHqy6qf/puUt/Hvc=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pRJKx01u0aW0Ebwc/s20vOwftGGxkusQ+vB043XKw+bI1TB5LOvN0st3CpEtWAL86
-	 4hNITulMMD8DE+9k2H9eFOxqIcJCTMjlEFQlVDvAiVvGnLEFhYYZhsYO4iz3y3pQvO
-	 59K8CSUi/EqAmjN8Mzkx05UoR646bzj7JrM4ce19J2CfCcl67mgEtykkml+JvugmYv
-	 7X92wmDqtxEtKNnnq2g4THhVwIlszlxjYtW7VoOSNwtEQTkkIKtq93iLWRWGA8f/Bg
-	 PHQ3wYmMjc9cAyxHsyxdxs230ZMz3944wepnVaMVKhM57zl5Vdjz2oTTDP4FxLh8YB
-	 H3/TEKIbGz48A==
+	b=xSUm581KZqutZChb2pEmp11E4YsdQSiKRyKn0ENi2mu0fsZ+GjfDrDHMCp0iDuePy
+	 gfWeTv6+51dFJrcf95V01ebkJz9ORLPf/taEPUcrItYwDIqpgFeaMBBRpl3MNBzJ6t
+	 rXKOtzTXynd70RMA2wlOkxKe17fsfzpWegQlGEpWkEAy2X1cFK02vBqo85xTdKnngL
+	 ctkn5BSVNyOG/j61+Zlm3yy3R2MVi44VsYkiyQViBkiP1cku+r/YY3Kp3cf6HGskQ3
+	 oXdWrpxPDn3Yq4p4G/5MOzY14OuxKWXNT3s7xCpm0RGl8pHet4a+MtK9ucPJelrMb9
+	 y9u9yNDi36yGQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F0B94408AB;
-	Mon,  7 Dec 2026 16:55:52 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 2E6C2158
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:49 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 37C98407E3;
+	Mon,  7 Dec 2026 16:55:55 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 032A9B6C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 1EA86408A8
+ by smtp1.osuosl.org (Postfix) with ESMTP id E907E80EF9
  for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QVNvTwa3pvjU for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 16:55:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DF52540718
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VZOp7Xi6c1TQ for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 16:55:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C074980E12
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::330"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ client-ip=2a00:1450:4864:20::330; helo=mail-wm1-x330.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=S1DzlnFR
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
- [IPv6:2a00:1450:4864:20::42b])
- by smtp4.osuosl.org (Postfix) with ESMTPS id DF52540718
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:45 +0000 (UTC)
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-4a68190a2a7so2698028f8f.1
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:45 -0800 (PST)
+ header.b=KIqApljl
+Received: from mail-wm1-x330.google.com (mail-wm1-x330.google.com
+ [IPv6:2a00:1450:4864:20::330])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C074980E12
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:48 +0000 (UTC)
+Received: by mail-wm1-x330.google.com with SMTP id
+ 5b1f17b1804b1-4bb85e07aadso41321665e9.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796662544; x=1797267344;
+ d=amarulasolutions.com; s=google; t=1796662546; x=1797267346;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
- b=S1DzlnFR1SWx0GLjRIH7MYrWc9IUeGqKgkrlvS5g+rHuBwg8mYLjt0tQ9RH8knc3en
- ssxJmeOUvQoeVQt6JNbIEC20t7V8uhQr8vu+3if7xqZMz8jaZQVA9G5XTgVthgBP99tz
- 8Wk2ITVF8lDdy2+n+EVvjn14xGJm8O88xcrcQ=
+ bh=gy+Prt5mqtqN0v7KQhVmImZULDVPHqy6qf/puUt/Hvc=;
+ b=KIqApljlpy6IAU6DfVel0JtZj5gzzjizkX2AUktx7K9cpKttGYK46Is2AiaFM3vo20
+ rEEgsH05IgTiwltr6buywJnCU/zWb2NXG/qCRg2cup4myz2IOsmr6q2gl1E5cxI5jVPu
+ wADLV7P/CsnpMhMAMnfzhHcdDf5wPOnaIIA/Q=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662544; x=1797267344;
+ d=1e100.net; s=20260707; t=1796662546; x=1797267346;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=gQvHJG//p2n/R6jCoEOTdx7IVV8MCPiepPvYPEPDPEo=;
- b=SIr/Ty1aLFA1T/hsXojyKxh1JRIDOi63m3+uzAVnNDWJai82nAElehWutuzzrauG4c
- hXCURoeUHeNSZMIRsfX0FAiEMd+uPSBHqv75D8lvcx8CZq/S8UwC6AfwJq1Qqs0/6WxG
- smHxK9CXodIG6clZiNMEzVsk5OkSR//boCFUrxQzLfHsr6gpnZid9djPPXcfbG6Yq1KQ
- fSZCjIh31wnvWdRoKIi/wNRY3w3bJfYbP/1L12rmF4KIn5k9HBkiwjBqvFE4Om+6TYhy
- +cAfRKylTCkZuEf1MM8MIZ8BBWstZ/KdPYo/tzowme2++F8fIB03RbuhlR2Ep1KPfscb
- dMzA==
-X-Gm-Message-State: APuU4Z/YP8Fx+GjXHA3rP9HjQpxxoRJtkzRpyEOPJdquv5yHYdK3wU4R
- VEcNOPcWBWwqCqlmLikQZotwkvLqLWVjxO804mSkrf+Ci0d0UCKpi1l42CGATKMmUse6eG+HnxH
- ya1db
-X-Gm-Gg: AZFdTZdL/MoHT/QedeTLaCFxhCNtKKJR0xuMLdLJJqh9KlcjHIZjWj6bMw84BfDdO95
- o3R1sjcour+NzXe8iiJXooX1C8aPXNLDQdhK9q6sdNGuQoYTQ83XFmiQtN+bf7dyetQy+nAMUnq
- 4b/pIs3HdyQj+x8egvHcuTMjzCb/SSoqNLkN9Bet3RZ1Hs3dFLm34fvPbnYL/xQuo3I8ay0IBYR
- MIEhO+AaRe32QIdn84I1vgsgVIpUtT7xZlGL3WJXYCDs56u+JiIwBDfXCAqYei7wpqm/meqhNjI
- nukKUtV89fRDW50FU+gaBu9oERxVrKarcr3ipumyNTvqcwTrn83VMvPMGrwWoNV8TneDWAe1J2j
- kqpD7R4Ry3w88q5zYSbgaGQ8N1CWWndfSykl/zBR+Y0ULTNxP2CaQZxXazA3AF3IVipjGh8onlz
- 2mm8V0Lv94KBw2C8k7miZ2jFvbZ+/pYCKhNHJQiMO0PM/OkePz8HTHXG7l9l8w8+Y36pIybBh72
- Y/q3gSQEuw1s/HF1Iasl7nHmeBhRrAsu/UuZ/BAF2waFE1Z1FRi09CRaeWxe40CoU12cS8oxElO
- xsEAeZx15pvRCPzvzaRByc/wFKQnvEbjeO1cQu+FoAkFf4i1Du3YXc5a8MnKnbR5gtQLBgBzHhz
- eockyCVhDOLRoOkyt9qj4Igumh33igzMO3wwu6dxPHhHdq53D2G6TFqGSaTdykKxif2PllD8rAM
- wXwNeO++wGrVtXIb0otFSO1+5FHwCBv5EO
-X-Received: by 2002:a05:600c:348f:b0:4a3:5aea:21e5 with SMTP id
- 5b1f17b1804b1-4bbeb84ccc3mr209147645e9.9.1796662543941; 
- Mon, 07 Dec 2026 08:55:43 -0800 (PST)
+ bh=gy+Prt5mqtqN0v7KQhVmImZULDVPHqy6qf/puUt/Hvc=;
+ b=cCnI0WWg/L0a1HGw1rE/ycKlH2hTPuD4pxBEYKCxlSC6vmgyugoko6lJDAy1e8kSkj
+ T6/OREhaHMfsc1ZlU925hPZfGaUFDZ33dmvRDVKHM0HYOrZeGHTMlZyNLxOwMyrTpsI1
+ L590QH7yusLIWwQStRV3Ngz5LqE+guCyBBaMy4uQzJZ2uozJLcR/ctXKUB82SWA4/aF8
+ 9j56gzJFPpFi6x9DFBz4vORxTx9jDziJwyxILMh8vQHUO7NvQAZM1Fc6JafXmAxtOSCP
+ IlIdOOD6Ed6piTdltK4KWh7Od8yafEaaQji/nVYEQ8p7F9SDY/jBH5EJHc83fYoGvQKD
+ dxDQ==
+X-Gm-Message-State: APuU4Z9IhoeLk0Fj3ukFrlTSKZgCMOBNpym9lJIdPbCEGEeZ9UkTZ5uI
+ re1JZpzKctFp0JVpVVKWBh8FqmQcr4osYv7NYJuP0kAC4AjGfBOKMTlAlUOeKSUfbll2r/EO4zs
+ iAT+f
+X-Gm-Gg: AZFdTZeP2ZOxo79SADupSD3PfHezpQcXa5WTf5GZfIMmdf5GXCFxxqd39NuR14kLZPk
+ VFVu6IG6eFreUuzBVGWPX5EEDaCidPYJ28dbbf0Vtd/DOWvz+tc1Y3yiYotKkxkgIMpdPrWfp+9
+ 2FO35QwCkTIB5By1oZUchAw3aG4GdYkJp0lr5W5HXIhyf0L9gzF7Miz3QhdrsEgs/c7hf87JuEt
+ kQBUmI3ElzjtQaxbgituKYDF4jG+E3iPkD8U61oK/jd54UILr2r6VRpKFO5dLJyuB4jCX4hT/Ca
+ qv/Jvm2ghniJk9SYYDKF+9ZdbU5Lw2MkFOZGL0C6A8F2kTOBiRHm1ROEMdsHZTij0bH6MiNyr+1
+ 4meUZFWbsk3gDo+fozJgWlYKnWGUC9XqX72ZqcaWAM+qBwdpnyXbelgNsqNGFMkcdlp1VXQZBdT
+ z5Te0o0BUFGHcIdlJiL/YE12SnUJOxhUuSGxsbUKhraMd0/qvKrW50XPGxyB6I445lDREHiDJy/
+ 985iwK3fAAVccs7s5AJ1XSkX+aj4xPLwrfoE6rEERVzHMKxLtATydoLPZ3lBqo5Ew5lzFXKibtG
+ RczViRM/iMlV4qUBjtsFmZkVlr00Vkjzw3SzWV0q3MOVu26PL2mlbaPvMa1AiXDoq4Y+lbhAUkS
+ 4x4mQeB4z0NUR2uS3dh3229TyOgqHkHWx1XSF4ghq+pAvlyJGREBmDDfv2pi/XUk+2GdOVW7YhI
+ E+qmjv/DBv7/LuZSLtjAf/s0kqiQ==
+X-Received: by 2002:a05:600c:b8d:b0:4a1:cfa7:e968 with SMTP id
+ 5b1f17b1804b1-4bbeb8b8b6bmr223238245e9.21.1796662546522; 
+ Mon, 07 Dec 2026 08:55:46 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc06aa8ea5sm3017505e9.0.2026.12.07.08.55.42
+ 5b1f17b1804b1-4bc06aa8ea5sm3017505e9.0.2026.12.07.08.55.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 08:55:42 -0800 (PST)
+ Mon, 07 Dec 2026 08:55:46 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: simon.holesch@bshg.com, linux-amarula@amarulasolutions.com,
@@ -141,9 +139,9 @@ Cc: simon.holesch@bshg.com, linux-amarula@amarulasolutions.com,
  Fabio Estevam <festevam@gmail.com>,
  "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>,
  Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v4 2/4] imx8mn_bsh_smm_s2/pro: support simple frame-buffer
-Date: Mon,  7 Dec 2026 17:55:31 +0100
-Message-ID: <20261207165536.1403238-3-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v4 4/4] imx8mn_bsh_smm_s2/pro: add splash screen with BSH logo
+Date: Mon,  7 Dec 2026 17:55:33 +0100
+Message-ID: <20261207165536.1403238-5-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207165536.1403238-1-dario.binacchi@amarulasolutions.com>
 References: <20261207165536.1403238-1-dario.binacchi@amarulasolutions.com>
@@ -166,114 +164,201 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If you want to pass the frame-buffer to the kernel, the video output is
-initialized by U-Boot, and kept by the kernel. The commit modifies the
-device tree to be passed to the kernel just before launching it, to
-prevent the kernel from reinitializing hardware that has already been
-configured by the bootloader.
+Display the BSH logo with features VIDEO_LOGO and SPLASH_SCREEN on
+imx8mn_bsh_smm_s2/pro boards.
+
+With CONFIG_SYS_VENDOR = "bsh", the logo bsh.bmp is selected, loaded at
+the address indicated by splashimage and centered with "splashpos=m,m".
 
 Co-developed-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
 
-(no changes since v2)
+(no changes since v1)
 
-Changes in v2:
-- Drop the custom boot-on properties added to the Linux device tree
-- Drop the #if guard around smm_s2_setup_simplefb()
-- Fix the style of a comment
+ configs/imx8mn_bsh_smm_s2_defconfig        |   3 +++
+ configs/imx8mn_bsh_smm_s2pro_defconfig     |   3 +++
+ include/configs/imx8mn_bsh_smm_s2.h        |   1 +
+ include/configs/imx8mn_bsh_smm_s2_common.h |   4 ++++
+ include/configs/imx8mn_bsh_smm_s2pro.h     |   1 +
+ tools/logos/bsh.bmp                        | Bin 0 -> 10644 bytes
+ 6 files changed, 12 insertions(+)
+ create mode 100644 tools/logos/bsh.bmp
 
- board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c | 72 +++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+diff --git a/configs/imx8mn_bsh_smm_s2_defconfig b/configs/imx8mn_bsh_smm_s2_defconfig
+index fd463981d91f..ac61617814a7 100644
+--- a/configs/imx8mn_bsh_smm_s2_defconfig
++++ b/configs/imx8mn_bsh_smm_s2_defconfig
+@@ -121,10 +121,13 @@ CONFIG_USB_GADGET_VENDOR_NUM=0x0525
+ CONFIG_USB_GADGET_PRODUCT_NUM=0xa4a5
+ CONFIG_CI_UDC=y
+ CONFIG_VIDEO=y
++CONFIG_VIDEO_LOGO=y
+ CONFIG_VIDEO_LCD_SYNAPTICS_R63353=y
+ CONFIG_VIDEO_BRIDGE_SAMSUNG_DSIM=y
+ CONFIG_VIDEO_MXS=y
+ CONFIG_VIDEO_DT_SIMPLEFB=y
++CONFIG_SPLASH_SCREEN=y
++CONFIG_SPLASH_SCREEN_ALIGN=y
+ CONFIG_BMP_16BPP=y
+ CONFIG_BMP_24BPP=y
+ CONFIG_BMP_32BPP=y
+diff --git a/configs/imx8mn_bsh_smm_s2pro_defconfig b/configs/imx8mn_bsh_smm_s2pro_defconfig
+index 304e8dd0266b..6e42f5451608 100644
+--- a/configs/imx8mn_bsh_smm_s2pro_defconfig
++++ b/configs/imx8mn_bsh_smm_s2pro_defconfig
+@@ -110,10 +110,13 @@ CONFIG_USB_GADGET_VENDOR_NUM=0x0525
+ CONFIG_USB_GADGET_PRODUCT_NUM=0xa4a5
+ CONFIG_CI_UDC=y
+ CONFIG_VIDEO=y
++CONFIG_VIDEO_LOGO=y
+ CONFIG_VIDEO_LCD_SYNAPTICS_R63353=y
+ CONFIG_VIDEO_BRIDGE_SAMSUNG_DSIM=y
+ CONFIG_VIDEO_MXS=y
+ CONFIG_VIDEO_DT_SIMPLEFB=y
++CONFIG_SPLASH_SCREEN=y
++CONFIG_SPLASH_SCREEN_ALIGN=y
+ CONFIG_BMP_16BPP=y
+ CONFIG_BMP_24BPP=y
+ CONFIG_BMP_32BPP=y
+diff --git a/include/configs/imx8mn_bsh_smm_s2.h b/include/configs/imx8mn_bsh_smm_s2.h
+index deeed9c2f582..c8bd55fd3744 100644
+--- a/include/configs/imx8mn_bsh_smm_s2.h
++++ b/include/configs/imx8mn_bsh_smm_s2.h
+@@ -38,6 +38,7 @@
+ #define CFG_EXTRA_ENV_SETTINGS \
+ 	MEM_LAYOUT_ENV_SETTINGS \
+ 	NANDARGS \
++	SPLASH_ENV_SETTINGS \
+ 	BOOTENV
+ 
+ #define PHYS_SDRAM_SIZE			SZ_256M
+diff --git a/include/configs/imx8mn_bsh_smm_s2_common.h b/include/configs/imx8mn_bsh_smm_s2_common.h
+index 204fc4b31647..5d6b22e04139 100644
+--- a/include/configs/imx8mn_bsh_smm_s2_common.h
++++ b/include/configs/imx8mn_bsh_smm_s2_common.h
+@@ -21,6 +21,10 @@
+ 	"fdtfile=" CONFIG_DEFAULT_FDT_FILE "\0" \
+ 	"bootcmd_mfg=echo Running fastboot mode; fastboot usb 0\0" \
+ 
++#define SPLASH_ENV_SETTINGS \
++	"splashimage=0x5bb00000\0" \
++	"splashpos=m,m\0" \
++
+ /* Link Definitions */
+ 
+ #define CFG_SYS_INIT_RAM_ADDR	0x40000000
+diff --git a/include/configs/imx8mn_bsh_smm_s2pro.h b/include/configs/imx8mn_bsh_smm_s2pro.h
+index 8619fdde7fdb..dd26e0b885d2 100644
+--- a/include/configs/imx8mn_bsh_smm_s2pro.h
++++ b/include/configs/imx8mn_bsh_smm_s2pro.h
+@@ -25,6 +25,7 @@
+ #define CFG_EXTRA_ENV_SETTINGS \
+ 	MEM_LAYOUT_ENV_SETTINGS \
+ 	EMMCARGS \
++	SPLASH_ENV_SETTINGS \
+ 	BOOTENV
+ 
+ #define PHYS_SDRAM_SIZE			SZ_512M
+diff --git a/tools/logos/bsh.bmp b/tools/logos/bsh.bmp
+new file mode 100644
+index 0000000000000000000000000000000000000000..5b6fb1ebd50d70c7f5ce4a51042271e9634d8d81
+GIT binary patch
+literal 10644
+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
+EzX&OIXaE2J
 
-diff --git a/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c b/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
-index c4a85c4aa440..902d5304249a 100644
---- a/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
-+++ b/board/bsh/imx8mn_smm_s2/imx8mn_smm_s2.c
-@@ -5,6 +5,8 @@
- 
- #include <asm/arch/sys_proto.h>
- #include <env.h>
-+#include <fdt_simplefb.h>
-+#include <fdt_support.h>
- 
- int board_late_init(void)
- {
-@@ -15,3 +17,73 @@ int board_late_init(void)
- 
- 	return 0;
- }
-+
-+static void smm_s2_setup_simplefb(void *blob)
-+{
-+#define DT_BLK_CTRL_NODE_PATH "/soc@0/bus@32c00000/blk-ctrl@32e28000"
-+#define DT_GPC_NODE_PATH "/soc@0/bus@30000000/gpc@303a0000"
-+#define DT_LCDIF_NODE_PATH "/soc@0/bus@32c00000/lcdif@32e00000"
-+
-+	struct dt_addprop {
-+		const char *node;
-+		const char *prop;
-+		const u32 *val;
-+		int len;
-+	} dt_addprops[] = {
-+		{"/regulator-3v3-O2", "regulator-boot-on", NULL, 0},
-+		{"/regulator-3v3-O3", "regulator-boot-on", NULL, 0},
-+	};
-+	const char *dt_delprops[][2] = {
-+		{DT_BLK_CTRL_NODE_PATH, "assigned-clock-rates"},
-+		/* pgc_dispmix */
-+		{DT_GPC_NODE_PATH "/pgc/power-domain@3", "assigned-clock-rates"},
-+		{DT_LCDIF_NODE_PATH, "assigned-clock-rates"},
-+	};
-+	int i, ret, offset;
-+
-+	ret = fdt_simplefb_enable_and_mem_rsv(blob);
-+	if (ret) {
-+		printf("Failed to enable framebuffer DTS node\n");
-+		return;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(dt_addprops); i++) {
-+		const char *node = dt_addprops[i].node;
-+		const char *prop = dt_addprops[i].prop;
-+		const void *val = dt_addprops[i].val;
-+		const int len = dt_addprops[i].len;
-+
-+		ret = fdt_find_and_setprop(blob, node, prop, val, len, 1);
-+		if (ret < 0)
-+			printf("Failed to add property %s:%s, err=%s\n", node, prop,
-+			       fdt_strerror(ret));
-+		else
-+			debug("Add property %s:%s\n", node, prop);
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(dt_delprops); i++) {
-+		const char *node = dt_delprops[i][0];
-+		const char *prop = dt_delprops[i][1];
-+
-+		offset = fdt_path_offset(blob, node);
-+		if (offset < 0) {
-+			printf("Missing node %s\n", node);
-+			continue;
-+		}
-+
-+		ret = fdt_delprop(blob, offset, prop);
-+		if (ret < 0)
-+			printf("Failed to delete property %s:%s\n", node, prop);
-+		else
-+			debug("Delete property %s:%s\n", node, prop);
-+	}
-+}
-+
-+int ft_board_setup(void *blob, struct bd_info *bd)
-+{
-+	if (IS_ENABLED(CONFIG_OF_LIBFDT) && IS_ENABLED(CONFIG_FDT_SIMPLEFB) &&
-+	    IS_ENABLED(CONFIG_VIDEO))
-+		smm_s2_setup_simplefb(blob);
-+
-+	return 0;
-+}
+literal 0
+HcmV?d00001
+
 -- 
 2.43.0
 
