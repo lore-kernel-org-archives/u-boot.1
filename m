@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D72606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34E2606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kRTk9T1X;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=oZALPvkQ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=b6PiNvxZ;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Hb6xqtO1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EC94740725;
-	Mon,  7 Dec 2026 16:55:24 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5C1FC40754;
+	Mon,  7 Dec 2026 16:55:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lTV5m1dF1IPA; Mon,  7 Dec 2026 16:55:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D2AEC40754
+ id CxbUthQcVD5k; Mon,  7 Dec 2026 16:55:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AAB784076C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662524;
-	b=QeImV6zuQuaC6k8ojLfk/s9XV+0qWChFvNgyApj51Quo5FnGixBCHhhNp7kLLmCQh0cX
-	 /fZ8W6tHm3RJz5+Ust+Q4/Uou6MnCvO4t9dh2dtEk2tXhHa31eXZXQNINlj72aqrSsCTH
-	 QJd8HrsLySUyK6XCahwTygTKIz5l3T0zpRmMCQNP0FQnDKHkBA7U7rQuREyUzshHGDmdY
-	 H5QbPJaJ/BtZ9BEjtkosaJJm3wvKCGO/RaJj4nYCC87akUsNchf3NlwSc3HUQ+TTVCo5Z
-	 m3hrqJNo0Gtv6l/4WHKJYVgO9o9FxNXayViXC5gZxYgrBQK2kjscukchxValHnzV2Ag==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662525;
+	b=r3M6ImjSLqzYrX5CPn/Sm2wzbkTQc2GNAJFlWbClW2Ex5HB/AP3Ddvi6A/o3aE04J0Xm
+	 4VVbJGh5lA69PggknFyGfVaHaTF+8EpHY+vrncgFLXaBxoO+OuVCa+OKm59TfdtBiqZrG
+	 0lyNUbGbWfZUMqwwmG0kycPnfB/5rMY1UYG1TnmTGXWngv2G7qbADy4QDCM/h0NFcckDK
+	 h79u89fH3r2Y0t/M7fu5T/Jj+ZEuxEu8Hx3hL3ccR1/hbWWo1XiXMkdvW9uGauKkalyLp
+	 4Y8JiAE89G8JsRMs4yIFG0LKoXng+H3tAZzLl/y1qc3PPFETbRLPRty5G0pOOu6XlVA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796662524;
+	c=relaxed/relaxed; t=1796662525;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,105 +32,107 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=J99QwT0Si7URCw28Hz0stqxv1m1dAODm+YOn6gAvP1o=;
-	b=HuvKA4fNvoV9fli9tCbdy1jiSC1jt3p2jEmNOt9tfB6Txny600qKCJqXfB/nhB5pMbeG
-	 qoKK2kuppYXQCoNKNMNtg2i2Rk6YcTyqWHH6kBecl8NeEnclQzlVeVV8HOPBSTpcKlV/O
-	 y5p2xJV3xK6n85GWmOFOQV7WmbxKhesN5KCsqJLc6Lu96iD/tHpSLQmC/82fPxjWRNKSi
-	 hnHTqNuKZVNcJRKDerbzix9idO08lswPklVm7iSHSm4xIkfGGFfWeGEHfdR1yVr6oTp5B
-	 NSVQM4/4ilJenyhv87T9WpZLc7VGMSdFDYcIajMS53Mi9f2+4AUnwznX6OL2sVlht1A==
+	bh=wR9k5LXAW3WgvphEwuUyr1K+Mr2Emkj3HV9kkuYPGFM=;
+	b=QzsYMzjbtvnfELl7ULSp1ZPbnTJoZRBiN/I6De00UXtb7QMXLyJT+2snMFbY1DghInNc
+	 xvjL4p/tcb79rGwjS29JzqG4hrKE3ql44VBb90Y/AYant3OTofHrihNuhBQw+qsqqwB4h
+	 y5nZxmmMauUCxs3YasroOmcYEbO/p4e8xml1cU+fb4j1YTYB+wWPFjvbaofD0OiaeglTd
+	 EB5oBDap4eLHhsPMWGeKQYVSa5hKzf0sA9DZFAWv+fUfU2idYJEvjsZVL5lMUTrETYBNG
+	 unYw0xoMfIlzAWU5zc3YWX5wzraErttIQ/u1MxzmCcKHedOB63S0oWSb87vV0BGQiDA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=Hb6xqtO1;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796662524;
-	bh=J99QwT0Si7URCw28Hz0stqxv1m1dAODm+YOn6gAvP1o=;
+	d=lists.u-boot-project.org; s=default; t=1796662525;
+	bh=wR9k5LXAW3WgvphEwuUyr1K+Mr2Emkj3HV9kkuYPGFM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=kRTk9T1Xu5UrIEY280LVTWl6mrDm+jraJ3A1xoo0bf2+LNf2jyAXYhepec4QYRAJO
-	 ohRpQWdhIlrRTJutuUa9HQNhwCn/DonvtAjphwd9XPrgIznoKKPzF9itx3gS4e0l/+
-	 Cam2dZZpbPZzKbLoHuKuvbZT2iMuzprGr3BWp7RVN9DMNgfWYOnQSL3aws7EQIhX4i
-	 ymQBvFqC+CzhLTjnk/g4xcjQrhZxva69YRHANoZblSh/UCXkcVVQZZpwQZod0GEuge
-	 KsnYFb1/L9cy81TEBShFwSIPCH95dHnNl+LclAsx52pXSSG4l5AXFtJJ2NaNHHcPdS
-	 Fu4BqI/pbtQfQ==
+	b=b6PiNvxZuzLk9F7CiCR3zQ/92yD07YIbGXWjYtw/qwenH9Ss/MMG0dGdWSK5oR94X
+	 Ais3CXbVO6GmnIos/guP9Nc0plD/IdMVs0cqIKigVuz33uauxyYwjyH0bwYXUWP2W0
+	 ab9uFOSHQQOwnp5c9C3eFHvaDJs2HfT6MnWVix0uS8LhR7SMDtYDyh9+965AHSeTj6
+	 +0jrc3CZ7xTZuQY613h82OKFUicxG09yLFOeVFc4e17P6LfXvoslydXrkTuDpZp7n7
+	 /+tXF8IVQt9u41qHfH4f/YXBVVQZsl+c2vNaic6Dux6gXJg/ywgI9tx02KkMK3uLBo
+	 axFh8MS2ky4fg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D2AEC40754;
-	Mon,  7 Dec 2026 16:55:23 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id D1369372
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AAB784076C;
+	Mon,  7 Dec 2026 16:55:25 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1BA872A8
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C2E6A80EF9
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 0CFE04075F
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u6eoemZ53p-F for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A734880E12
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::433"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id B_VUCrjhkDUJ for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 16:55:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C336E40765
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com;
+ client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=oZALPvkQ
-Received: from mail-wr1-x433.google.com (mail-wr1-x433.google.com
- [IPv6:2a00:1450:4864:20::433])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A734880E12
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:17 +0000 (UTC)
-Received: by mail-wr1-x433.google.com with SMTP id
- ffacd0b85a97d-491f34b4e0fso1550130f8f.2
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:17 -0800 (PST)
+ header.b=Hb6xqtO1
+Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
+ [IPv6:2a00:1450:4864:20::42a])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C336E40765
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+Received: by mail-wr1-x42a.google.com with SMTP id
+ ffacd0b85a97d-4a358881793so2096729f8f.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796662516; x=1797267316;
+ d=amarulasolutions.com; s=google; t=1796662517; x=1797267317;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=J99QwT0Si7URCw28Hz0stqxv1m1dAODm+YOn6gAvP1o=;
- b=oZALPvkQpFlJYITQyYTrzDTs+7CTA4pd3foWtsn/By+sICXAUzrq800227dyu+27M+
- 8NODoQiuZyarJdsKO4c7gEqjETPiSQ/Ceb2ilKV/ICl3T9saDO2MTnU/h5f7enoiEEwW
- qRDD8cNmDT1iCIM03FRU70fKHwx4TuXR3SWk4=
+ bh=wR9k5LXAW3WgvphEwuUyr1K+Mr2Emkj3HV9kkuYPGFM=;
+ b=Hb6xqtO1gNpan7zTDl3g9XZseXnzHTQC2xbCmRw4YJTODVekEbKjjuDdw9OL0VhVdo
+ JwDDMCKPkOm4lHCxIq1t2dAEOyEKLPaCpGvDnz/6mj5OUmxI6P2zkkYxr+SWkT0WfhwJ
+ h6aPEMARghn9QpwPjnCeiDPP3UzXW05TLpHfs=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662516; x=1797267316;
+ d=1e100.net; s=20260707; t=1796662517; x=1797267317;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=J99QwT0Si7URCw28Hz0stqxv1m1dAODm+YOn6gAvP1o=;
- b=hfFuBpnqzTo5w3IujFsjZ7XHvIcsda/PcJDj+iCf5SDo6w4da4fl+aA4HeG37CWoDn
- chAQo2nqMmnnQER8/GdURb0KpRt4iOagEEU5OeVmxGgyxTJlhD3g4diJH63C+AOr2Fnx
- wFHIATdD2ZrrtnXw//AcK8CAZhoxasT+s4bG4lB9DRwHgzltYGPWAXCnxvhtbUG6CziF
- LwixDfd3giPK0d0ThbeqnVOj5SW/bTUaXxYw1eJgdQzTtDgTIBexCE+SEgffOjO3Ek0L
- xnLGcHIlHHteh1DZXBTvvctr6CnuBM5hiUWSibOt7R8hwmrYV9wcXtCC3tWLHlKL8rqT
- 7E9g==
-X-Gm-Message-State: AB4q+uFfsBiydK3oFEDNAr3Aa1LnzvbdqeyVKcLsAnCjqMSuVddxUqdu
- W0K/td3r9qRz4jmi+bOG4STRiF25w3bNHgZLZOEfLbq8+G9w5VFopR50Mz6sYqkBs54zFRoWnEv
- IpOJP
-X-Gm-Gg: AZFdTZfMMwd/2PN//ygOwCKPR+LbvdtfjPnHaktYqikAzMHZ6EwNGXLujYIFSlEFvD7
- bmL9Y9DglFeI3SHv5iIaasqY1knoCyhxgHNf/UScjwqK5CLBPRLxtqZ8hy5qTnU18B/t/VlvD07
- AFCw2EuIyn/jydUQ3vFP3ocIMHwNaY2vLkKa234pEpFPVIImSa2m/34nPsFpDyjgZCf+LeaMt4N
- dG5821eDzh7geohmSlR4gym1jvZlNuLY7Kuyz5Sb0PGYh510VGH+wwDKnDu7BZm9vUI/DZtllqG
- 8fajsBlJo5TPE8gnPEGQHVONjiAgbF2sy9iZjEp5LwaN7GlY1zkGaqHkzCQu7Widl9CNlsfHDjd
- sf1ncrmBLnNvUVWpWQ7ZgbXWSAq26PrFqeMbEb5Ud50aH0BV04wBAZfvY73FQg/9ctYtsEpnfjY
- y2o6deIZq9L8r+5RLzLGZDTY6FQgClAFjnUPftwI09qu90G0LD5FkCWk5Yexl0ijRIg8QpIokK7
- kOvLb0lH9eDTJ87BqqLJxwuhHU1DmYlVabdL7vcZa6tNmOXNHUvnu7O7O0HOVvZGjspYzoz62fy
- jMT2zmUxXeAK0lqtOM/Q6ln8XkD6QcjwHKEGgqTiirI0Cai934jpkgWQYOesm+bw3a0+oil2m95
- OyWFktPkuNcXlLkv5Vmw7wtIX6qzcz5bQ0Q8gJ81+4QFHCjiDkSjyCbpdWvA0JkTUe7sHDS3PLp
- 3QbawzWQVH651T6nLa0cIwL9sBPg==
-X-Received: by 2002:a05:6000:4311:b0:4aa:5396:a7ad with SMTP id
- ffacd0b85a97d-4d1ea1d3e04mr19673853f8f.31.1796662515658; 
- Mon, 07 Dec 2026 08:55:15 -0800 (PST)
+ bh=wR9k5LXAW3WgvphEwuUyr1K+Mr2Emkj3HV9kkuYPGFM=;
+ b=d2yOp+F30iR6HCQAzGEtafzNbfALbhuHB5fGWb5k02/S7xZFrQomOI8jmmu1efC17S
+ o6RQ9gMbp9ZixMnJmygTsY5DM8fTryNE6h7bwLEYtdqWBg7YPpMTtnUBYlHdY3Q586nH
+ 3e0HoFmY7OFPaPciKOa7jMeouzYX/BP2xh0Ara16SZFYLmyEeYvM66nRyPpxbQC2RQ3k
+ JJHAq8nm4rTzMP+21nmN7SpqgYsh+zcygkR3HZX6edHZiPZZ4JPopVlkYBr23eTUgaPu
+ 2B3CDHOKfCH8yKc1GJ+8b+4RRjj7TTlRr2bMehT4kfsJSx5b3+ncHGm/Ce73K9rcaTLm
+ YrAw==
+X-Gm-Message-State: AB4q+uF1D/8q8PU67PnNDrm1Yk4vajoH9oPDrqYODWH5xwqn+kaR9cO0
+ FrqMzpD4dGhMyUmbEXb3Bs3ArP3E61nCNRrWjXxKrKjtst7k8lWGKFTrt6212VIpiV82kHu4zU1
+ YRQ9j
+X-Gm-Gg: AZFdTZcyqlWtTjSI9k7yoQ0CvXoUXwns1dVrdZ5DdMl8aJw+AJCK86IObqhQWad9wOs
+ Uwnv1IjHDVyaGv1i/rbRuBC/r6QaAQtsIRXj4pdrau0UJfsErBXBGXkxhaLtwQ09wO5SPaMec09
+ V7yYmv85k+yULhgZnZKyf4FnrTiWCbEgWMgUfxL9ouC8jn/Q15QYxr7pv0dkVeGbHC5N50sifG9
+ msaILACFzNHLu3zgvqCdmnpw/0GHUYWqSnb2AZD2JK3OwnUZn0rOGO2GwkUcBlN6kdZGNbyEYSn
+ m8MSJCGJS3LTEnLTvy8tMI9k2XEtI8QEdArwV3NvD1D1s8mjxh6VozQaIc/RLdJEIKbCE9JCIIS
+ gXxAl4BWEjsgXMReSvdNp65L9mjWRS2fwD0tRBvVqvqEKy4dz1Kfu7Vxui2mf6taxUZAW4Ix07F
+ h/+UOrLEFyMp5E0ffZvcdaENaw+19Tqgl46ls1+UW3gJQ1ePMX3TLyV16wPe5X4k7C61IpFtzCR
+ mU2pPZcRZas2CFBDP389MBq9vsSZ8SADs5bfAxPpI4c4jwBgdJivGBu0dX8uFJlImmr/eNb17cc
+ 5w4hLX6577lPDJqvz0cHnFoMcM9zUH582lIogeAMkb5AHuWWKkYsmH8BmpP5eOzmTio3gGUpyXI
+ qQwqVFIMMlVGyHwR6m/m7ofAB1AH5lfTa+XJoRT44uZvO3+PPEf1GfbJSMRuj0vArWGzYmTbQAv
+ dLoye9yHHAPfgDlAYFPxukniXydQ==
+X-Received: by 2002:a05:6000:2907:b0:4aa:8da8:4bbc with SMTP id
+ ffacd0b85a97d-4d1eae45516mr22492480f8f.36.1796662517031; 
+ Mon, 07 Dec 2026 08:55:17 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4dbf82ff3adsm4717316f8f.19.2026.12.07.08.55.14
+ ffacd0b85a97d-4dbf82ff3adsm4717316f8f.19.2026.12.07.08.55.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 08:55:15 -0800 (PST)
+ Mon, 07 Dec 2026 08:55:16 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: simon.holesch@bshg.com, Fabio Estevam <festevam@gmail.com>,
@@ -138,10 +140,10 @@ Cc: simon.holesch@bshg.com, Fabio Estevam <festevam@gmail.com>,
  Ye Li <ye.li@nxp.com>,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
  Anatolij Gustschin <ag.dev.uboot@gmail.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v4 06/12] video: Update mxsfb video drivers for iMX8MM/iMX8MN
- display
-Date: Mon,  7 Dec 2026 17:54:53 +0100
-Message-ID: <20261207165503.1402830-7-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v4 07/12] video: Enable DM_UC_FLAG_SEQ_ALIAS for display and
+ bridge
+Date: Mon,  7 Dec 2026 17:54:54 +0100
+Message-ID: <20261207165503.1402830-8-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207165503.1402830-1-dario.binacchi@amarulasolutions.com>
 References: <20261207165503.1402830-1-dario.binacchi@amarulasolutions.com>
@@ -166,291 +168,42 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Michael Trimarchi <michael@amarulasolutions.com>
 
-Update mxsfb for LCD video driver
+To support multiple display or bridge devices, enable the flag,
+so we can assign the req seq via DTB alias
 
 Signed-off-by: Ye Li <ye.li@nxp.com>
 Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
 
-Changes in v4:
-- Keep the framebuffer size calculation for the legacy display
-  binding and reserve the maximum size only with the video link
-  framework, as suggested by Fabio Estevam
+(no changes since v1)
 
-Changes in v2:
-- Move the coding style fix and the DE polarity change to separate
-  patches
+ drivers/video/bridge/video-bridge-uclass.c | 1 +
+ drivers/video/display-uclass.c             | 1 +
+ 2 files changed, 2 insertions(+)
 
- drivers/video/mxsfb.c | 132 ++++++++++++++++++++++++++++++++++++------
- 1 file changed, 114 insertions(+), 18 deletions(-)
-
-diff --git a/drivers/video/mxsfb.c b/drivers/video/mxsfb.c
-index bc082c334577..566aa3217f72 100644
---- a/drivers/video/mxsfb.c
-+++ b/drivers/video/mxsfb.c
-@@ -21,8 +21,13 @@
- #include <asm/global_data.h>
- #include <asm/mach-imx/dma.h>
- #include <asm/io.h>
-+#include <reset.h>
-+#include <panel.h>
-+#include <video_bridge.h>
-+#include <video_link.h>
- 
- #include "videomodes.h"
-+#include <dm/device-internal.h>
- 
- #define	PS2KHZ(ps)	(1000000000UL / (ps))
- #define HZ2PS(hz)	(1000000000UL / ((hz) / 1000))
-@@ -30,6 +35,11 @@
- #define BITS_PP		18
- #define BYTES_PP	4
- 
-+struct mxsfb_priv {
-+	fdt_addr_t reg_base;
-+	struct udevice *disp_dev;
-+};
-+
- struct mxs_dma_desc desc;
- 
- /**
-@@ -56,9 +66,10 @@ __weak void mxsfb_system_setup(void)
-  */
- 
- static void mxs_lcd_init(struct udevice *dev, u32 fb_addr,
--			 struct display_timing *timings, int bpp)
-+			 struct display_timing *timings, int bpp, bool bridge)
- {
--	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)MXS_LCDIF_BASE;
-+	struct mxsfb_priv *priv = dev_get_priv(dev);
-+	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)priv->reg_base;
- 	const enum display_flags flags = timings->flags;
- 	uint32_t word_len = 0, bus_width = 0;
- 	uint8_t valid_data = 0;
-@@ -109,7 +120,7 @@ static void mxs_lcd_init(struct udevice *dev, u32 fb_addr,
- 	}
- #else
- 	/* Kick in the LCDIF clock */
--	mxs_set_lcdclk(MXS_LCDIF_BASE, timings->pixelclock.typ / 1000);
-+	mxs_set_lcdclk(priv->reg_base, timings->pixelclock.typ / 1000);
- #endif
- 
- 	/* Restart the LCDIF block */
-@@ -142,9 +153,13 @@ static void mxs_lcd_init(struct udevice *dev, u32 fb_addr,
- 		LCDIF_CTRL_BYPASS_COUNT | LCDIF_CTRL_LCDIF_MASTER,
- 		&regs->hw_lcdif_ctrl);
- 
--	writel(valid_data << LCDIF_CTRL1_BYTE_PACKING_FORMAT_OFFSET,
-+	writel((valid_data << LCDIF_CTRL1_BYTE_PACKING_FORMAT_OFFSET) |
-+		LCDIF_CTRL1_RECOVER_ON_UNDERFLOW,
- 		&regs->hw_lcdif_ctrl1);
- 
-+	if (bridge)
-+		writel(LCDIF_CTRL2_OUTSTANDING_REQS_REQ_16, &regs->hw_lcdif_ctrl2);
-+
- 	mxsfb_system_setup();
- 
- 	writel((timings->vactive.typ << LCDIF_TRANSFER_COUNT_V_COUNT_OFFSET) |
-@@ -198,10 +213,10 @@ static void mxs_lcd_init(struct udevice *dev, u32 fb_addr,
- }
- 
- static int mxs_probe_common(struct udevice *dev, struct display_timing *timings,
--			    int bpp, u32 fb)
-+			    int bpp, u32 fb, bool bridge)
- {
- 	/* Start framebuffer */
--	mxs_lcd_init(dev, fb, timings, bpp);
-+	mxs_lcd_init(dev, fb, timings, bpp, bridge);
- 
- #ifdef CONFIG_VIDEO_MXS_MODE_SYSTEM
- 	/*
-@@ -212,7 +227,8 @@ static int mxs_probe_common(struct udevice *dev, struct display_timing *timings,
- 	 * sets the RUN bit, then waits until it gets cleared and repeats this
- 	 * infinitelly. This way, we get smooth continuous updates of the LCD.
- 	 */
--	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)MXS_LCDIF_BASE;
-+	struct mxsfb_priv *priv = dev_get_priv(dev);
-+	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)priv->reg_base;
- 
- 	memset(&desc, 0, sizeof(struct mxs_dma_desc));
- 	desc.address = (dma_addr_t)&desc;
-@@ -229,9 +245,9 @@ static int mxs_probe_common(struct udevice *dev, struct display_timing *timings,
- 	return 0;
- }
- 
--static int mxs_remove_common(u32 fb)
-+static int mxs_remove_common(phys_addr_t reg_base, u32 fb)
- {
--	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)MXS_LCDIF_BASE;
-+	struct mxs_lcdif_regs *regs = (struct mxs_lcdif_regs *)(reg_base);
- 	int timeout = 1000000;
- 
- 	if (!fb)
-@@ -251,7 +267,7 @@ static int mxs_remove_common(u32 fb)
- 	return 0;
- }
- 
--static int mxs_of_get_timings(struct udevice *dev,
-+static int mxs_of_get_timings(struct udevice *dev, struct udevice *disp_dev,
- 			      struct display_timing *timings,
- 			      u32 *bpp)
- {
-@@ -278,10 +294,18 @@ static int mxs_of_get_timings(struct udevice *dev,
- 		return -EINVAL;
- 	}
- 
--	ret = ofnode_decode_display_timing(display_node, 0, timings);
--	if (ret) {
--		dev_err(dev, "failed to get any display timings\n");
--		return -EINVAL;
-+	if (disp_dev) {
-+		ret = video_link_get_display_timings(timings);
-+		if (ret) {
-+			dev_err(dev, "failed to get any video link display timings\n");
-+			return -EINVAL;
-+		}
-+	} else {
-+		ret = ofnode_decode_display_timing(display_node, 0, timings);
-+		if (ret) {
-+			dev_err(dev, "failed to get any display timings\n");
-+			return -EINVAL;
-+		}
- 	}
- 
- 	return ret;
-@@ -291,20 +315,60 @@ static int mxs_video_probe(struct udevice *dev)
- {
- 	struct video_uc_plat *plat = dev_get_uclass_plat(dev);
- 	struct video_priv *uc_priv = dev_get_uclass_priv(dev);
-+	struct mxsfb_priv *priv = dev_get_priv(dev);
- 
- 	struct display_timing timings;
- 	u32 bpp = 0;
- 	u32 fb_start, fb_end;
- 	int ret;
-+	bool enable_bridge = false;
- 
- 	debug("%s() plat: base 0x%lx, size 0x%x\n",
- 	       __func__, plat->base, plat->size);
- 
--	ret = mxs_of_get_timings(dev, &timings, &bpp);
-+	priv->reg_base = dev_read_addr(dev);
-+	if (priv->reg_base == FDT_ADDR_T_NONE) {
-+		dev_err(dev, "lcdif base address is not found\n");
-+		return -EINVAL;
-+	}
-+
-+	priv->disp_dev = video_link_get_next_device(dev);
-+
-+	ret = mxs_of_get_timings(dev, priv->disp_dev, &timings, &bpp);
- 	if (ret)
- 		return ret;
- 
--	ret = mxs_probe_common(dev, &timings, bpp, plat->base);
-+	if (priv->disp_dev) {
-+		if (IS_ENABLED(CONFIG_VIDEO_BRIDGE)) {
-+			if (device_get_uclass_id(priv->disp_dev) == UCLASS_VIDEO_BRIDGE) {
-+				ret = video_bridge_attach(priv->disp_dev);
-+				if (ret) {
-+					dev_err(dev, "fail to attach bridge\n");
-+					return ret;
-+				}
-+
-+				ret = video_bridge_set_backlight(priv->disp_dev, 80);
-+				if (ret) {
-+					dev_err(dev, "fail to set backlight\n");
-+					return ret;
-+				}
-+
-+				enable_bridge = true;
-+				video_bridge_check_timing(priv->disp_dev, &timings);
-+			}
-+		}
-+
-+		if (device_get_uclass_id(priv->disp_dev) == UCLASS_PANEL) {
-+			ret = panel_enable_backlight(priv->disp_dev);
-+			if (ret) {
-+				dev_err(dev, "panel %s enable backlight error %d\n",
-+					priv->disp_dev->name, ret);
-+				return ret;
-+			}
-+		}
-+	}
-+
-+	ret = mxs_probe_common(dev, &timings, bpp, plat->base, enable_bridge);
- 	if (ret)
- 		return ret;
- 
-@@ -339,6 +403,22 @@ static int mxs_video_probe(struct udevice *dev)
- 	return ret;
- }
- 
-+static bool mxs_of_has_timings(struct udevice *dev)
-+{
-+	u32 display_phandle;
-+	ofnode display_node;
-+
-+	if (ofnode_read_u32(dev_ofnode(dev), "display", &display_phandle))
-+		return false;
-+
-+	display_node = ofnode_get_by_phandle(display_phandle);
-+	if (!ofnode_valid(display_node))
-+		return false;
-+
-+	return ofnode_valid(ofnode_find_subnode(display_node,
-+						"display-timings"));
-+}
-+
- static int mxs_video_bind(struct udevice *dev)
- {
- 	struct video_uc_plat *plat = dev_get_uclass_plat(dev);
-@@ -347,7 +427,16 @@ static int mxs_video_bind(struct udevice *dev)
- 	u32 bytes_pp = 0;
- 	int ret;
- 
--	ret = mxs_of_get_timings(dev, &timings, &bpp);
-+	if (IS_ENABLED(CONFIG_VIDEO_LINK) && !mxs_of_has_timings(dev)) {
-+		/*
-+		 * Max size supported by LCDIF, because in bind, we can't
-+		 * probe panel
-+		 */
-+		plat->size = 1920 * 1080 * 4 * 2;
-+		return 0;
-+	}
-+
-+	ret = mxs_of_get_timings(dev, NULL, &timings, &bpp);
- 	if (ret)
- 		return ret;
- 
-@@ -376,8 +465,12 @@ static int mxs_video_bind(struct udevice *dev)
- static int mxs_video_remove(struct udevice *dev)
- {
- 	struct video_uc_plat *plat = dev_get_uclass_plat(dev);
-+	struct mxsfb_priv *priv = dev_get_priv(dev);
-+
-+	if (priv->disp_dev)
-+		device_remove(priv->disp_dev, DM_REMOVE_NORMAL);
- 
--	mxs_remove_common(plat->base);
-+	mxs_remove_common(priv->reg_base, plat->base);
- 
- 	return 0;
- }
-@@ -388,6 +481,8 @@ static const struct udevice_id mxs_video_ids[] = {
- 	{ .compatible = "fsl,imx6sx-lcdif" },
- 	{ .compatible = "fsl,imx7ulp-lcdif" },
- 	{ .compatible = "fsl,imxrt-lcdif" },
-+	{ .compatible = "fsl,imx8mm-lcdif" },
-+	{ .compatible = "fsl,imx8mn-lcdif" },
- 	{ /* sentinel */ }
+diff --git a/drivers/video/bridge/video-bridge-uclass.c b/drivers/video/bridge/video-bridge-uclass.c
+index 599090141e4d..ec2b43002a74 100644
+--- a/drivers/video/bridge/video-bridge-uclass.c
++++ b/drivers/video/bridge/video-bridge-uclass.c
+@@ -156,6 +156,7 @@ int video_bridge_set_active(struct udevice *dev, bool active)
+ UCLASS_DRIVER(video_bridge) = {
+ 	.id		= UCLASS_VIDEO_BRIDGE,
+ 	.name		= "video_bridge",
++	.flags		= DM_UC_FLAG_SEQ_ALIAS,
+ 	.per_device_auto	= sizeof(struct video_bridge_priv),
+ 	.pre_probe	= video_bridge_pre_probe,
  };
- 
-@@ -399,4 +494,5 @@ U_BOOT_DRIVER(mxs_video) = {
- 	.probe	= mxs_video_probe,
- 	.remove = mxs_video_remove,
- 	.flags	= DM_FLAG_PRE_RELOC | DM_FLAG_OS_PREPARE,
-+	.priv_auto   = sizeof(struct mxsfb_priv),
+diff --git a/drivers/video/display-uclass.c b/drivers/video/display-uclass.c
+index 85dac12a197e..1bf45a8e5d29 100644
+--- a/drivers/video/display-uclass.c
++++ b/drivers/video/display-uclass.c
+@@ -78,5 +78,6 @@ bool display_in_use(struct udevice *dev)
+ UCLASS_DRIVER(display) = {
+ 	.id		= UCLASS_DISPLAY,
+ 	.name		= "display",
++	.flags          = DM_UC_FLAG_SEQ_ALIAS,
+ 	.per_device_plat_auto	= sizeof(struct display_plat),
  };
 -- 
 2.43.0
