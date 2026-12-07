@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69790606A31C
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 21:43:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F35D6606A31D
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 22:02:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MR7TpxdJ;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Uuw6GeGG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=aizi4O/K;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=mrU9k2KU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 372C860644;
-	Mon,  7 Dec 2026 21:43:15 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 909E740607;
+	Mon,  7 Dec 2026 22:02:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Q6-03R5mFouS; Mon,  7 Dec 2026 21:43:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6A3E760600
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796679792;
-	b=SDWAlzU13Tov531OUO1YwT64TDmUquvMMyGPZyO1dWxHEUq0SuX5RiQh4CftRPwKxQWc
-	 SuS80HIZjKvTl4NTaR2ZvkLeftPnNqpfOOwlc8krCzX7EEPm+yFeGaL9PjMFG96SueOXm
-	 ZgAK1V5cwr5pqLXAxBEQgm+HvbYQQmVtlesjXS56nIDcn10A19i+yMQ9WD+tIGaga5NN+
-	 55ZzpbOtFy6BWCiunRGwhrQKtdKp2ZA19vaC44M7vpRE8m+a1g/mxlzYgvhkzvHR4671U
-	 hrcifjzNM0Rj6Xg0ZmKRFz8gcbLDI5Asuv6/Mg6VgNbuyJiAxiEESBs54SYfLIyzADw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id G66RqC0z1xTA; Mon,  7 Dec 2026 22:02:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 47D13405DD
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796680970;
+	b=LBgIisGS75sfZlgoEHB/33yUggTS9QFg0iOh5MVt7MLmMGQLhkBOoQ/MMlhXnAykH6TS
+	 kvqKS6E+sRfWQK0uQBfbkfgEMDmjFC7XQ/hPm5bs5mo8WkBenAXDA+quo6/m51zIAIWeN
+	 sXSeT6MXDElyLdR+30SShju/qbsIoNQ/DuoDIYKZ/+lPq6Hn2qMQDJUDjZWQO7ohaBdPt
+	 6cx3+o68YVy/GLTq1gafFiG4S0xt6MG+KG2EnWcX7xmzkNA6X9llXfn+Ab1VyhmeU174A
+	 EsHLnXyDhQff2E0i4YQU97DURqI4Xgqpz52n6TQTROYLMxfAu08fWZalbxEkBc4DUhw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796679792;
+	c=relaxed/relaxed; t=1796680970;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,209 +33,209 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Provags-ID:UI-OutboundReport:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=he7UBE/yXuketF7Wgy6TUqJqm36G/oIlDHS4EqteLAY=;
-	b=sozwc2ReeuRBIUnqtgz11Dz/wIHRFnctgEkgQ3xZoqUz+wB4YUzSMVtKyp6O0E0Y201e
-	 gwTp4s5SdPj4mA3zUiLpQDGiUzxGkJG1swulYfkQXaI2008Rfczt6od1zrOzvBN4K13el
-	 stvShBOan5MSACYneAlVJTvMhPexnEqvNcIDSggOyeSaor+9sUoPrfGmtxwtTqLNqylmn
-	 F6FW9jbS+2/kgo36gICOzwHEKR5q09iASQslUf8ic95VCD8LGlyh5lHE9r0m3lP3WgOVn
-	 BhK+nu1znsqC0gwTSto5MQH8W8q4p16fdAZ/Tm+k+jBXQajz25Gc86ARq6TNEAzPITw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=wtgm6S5yt9JNVM25ioZ9RMgMPsfd30+y1I3eWP24f5A=;
+	b=gYmC+50Q/H+DROjx3LfqPw6N3MxvN4OIhy66ZoH2HubJMqDYwib0QfCPi+qVA0AtdMKP
+	 6VY/8ASro942LnPSNSndqs5xz8zuQoqkNXirVmKUy64Pus//mMpc7VfZAxvb4V1api5fc
+	 tkqw/P5Rx0zbq2wihPYv+rkpmTFkexmAao1o8j0oeYFHGHCOVTvfrF5eCdaoXGGgcr9gf
+	 KD1M7S2bIrJ4yQXl1aNOk2Q6eoj7Dc0NFNOokGCM0AM26MYq3Mx56kyyQCbrnwW9YZOY1
+	 ymbGagyYldtnTnJgIfUbDjGDi40tiyJLAo/hc9gik6L9xAsMzNb59rxUDGT6qF6WOtg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796679792;
-	bh=he7UBE/yXuketF7Wgy6TUqJqm36G/oIlDHS4EqteLAY=;
+	d=lists.u-boot-project.org; s=default; t=1796680970;
+	bh=wtgm6S5yt9JNVM25ioZ9RMgMPsfd30+y1I3eWP24f5A=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MR7TpxdJAV7vjhtr1ZEcerl0Mb02ef/SLIFXKFWarqNlr0gDgUf/zRRhEVj6FvZN8
-	 aCKqkfr4UENGenoe6dwlmvUwBUE8D3QfzNhi/zl8aXyW2kNVM5uUQwpjQVHPKquS4J
-	 7y8ToL3pbpBgn+Ihl/Yegxx4kshIAdIPJY9HBQTPThH6cIwdDauiEwbSGusT/yLAmV
-	 SRDRmEvvJMB3zY1hGsPXIpR84lmIXR50XssBqimdF2xsKe9jp9zShhLMJvqxtCROlk
-	 Fs9b7hdl/a4HHdheMGs3olUj9f1PzrEA0AK3kRkWCaImKInUmrkA1xGe5unhCQHYqD
-	 WpPSg72Qwm/FA==
+	b=aizi4O/KeHnRwKIpXO6E0u98DcBGHwqH+9sdLv2PSjv300rH56FCqo8sIco1LXYoQ
+	 MFJF29gX4DyZNu5fDOhFvkwTs9aogzYeCI9jQbij3gBparq1tzQjEMgunq52iXV6/H
+	 vwJcNF+VB3/eJ4WUY74C8Ub3FsacaZwKrAIYsYxykpAZ3uFHJSoz5gMEzXIfYIgezt
+	 ZVWfP3LNTyFhACNGNLE5SuCkal8L5jDM0wATJoolIVUJDcmbxqUw9doq0IYZ5qsZG1
+	 Vy6N//Eup6rXXWk/R7lb5Wy7G5YW4MARoxIbFUW505swK74arpsfkFA1afHlnYB061
+	 bqbwnGLWoQm4A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6A3E760600;
-	Mon,  7 Dec 2026 21:43:12 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 135DC372
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 21:43:11 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 47D13405DD;
+	Mon,  7 Dec 2026 22:02:50 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 56B0525C
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:02:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 04DC980934
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 21:43:11 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3EC6560648
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:02:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CxXbidIQy11p for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 21:43:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6C598808C8
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=212.227.15.18
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id l7pJEzKGv-dd for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 22:02:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2699A60633
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=212.227.15.18
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.15.18;
  helo=mout.gmx.net; envelope-from=xypron.glpk@gmx.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de
- header.a=rsa-sha256 header.s=s31663417 header.b=Uuw6GeGG
+ header.a=rsa-sha256 header.s=s31663417 header.b=mrU9k2KU
 Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6C598808C8
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 21:43:07 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1796679785; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2699A60633
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 22:02:45 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1796680962; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
  rt=PHUtYm9vdEBsaXN0cy51LWJvb3QtcHJvamVjdC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:UHcYUzWVTYsobBHuLobi4mm+S/RD
- yJJjep2Y7cbtTez6HdrMW/UwyWjYT/dp5fSDTJLbncsujONndWkWdhnq6OnlhhlUk4w7mMw/5jI
- 6hhFvBv7KmAYpwiSzzY5GETDMbeH3aYe1cldn0sOGpww5VKqd6DSNZzksgpHBCV/IUqsTRuCCVx
- ESgOPNipwixhrxOdRvesZTGs1L+SOTUJ+meQlxjaqfzAZgCGn3rFJcXrYrP/Qqp8KRKkydF6ppq
- 3HHUUeecHou1dUXAYgMNuuailyIt65c3AU/EpzbOQrudKGfkp7m7kjbfvyhMaDyRDgWeSRZWEnU
- 6sTylrbro5u86A==;
-Message-Instance: m=1; h=sha256: lMZ54Hy2/ZXodkwt/I6EYG06RXC+tih/LPbbKI+3QOg=:
- ZSw71W/+9DivWvS2iiCj/YIwNRVk6JEEomsX+ge24KE=, sha512:
- fKFzDZwGDkoxmRZppug1eSf5c99gD8pWHjIrr9QJfJw+p2HPmbtZKQl2eoWSSY7Wd2TGVssRUWPtEbLG0Au7zw==:
- vXIG75ro09hen8IUoiInIVssNe4QWy8o+I2Iudh9v8TH8Su30pdfIop9eDGLRSnvxJyPARCtPihGlAIBlwXVCA==;
+ s=s31663417:rsa-sha256:LuB3VqH7AZ6IBWNm2y2bcpeNuWGV
+ AiNC9rUaLGOgPnX7jofURE4TzqOsCx9wBReZBb8ZZA7Aoz+A3suz0bitK3j0jvhF9lrUanePjeJ
+ OqOaDlLjTJ+wuZslDJ6+R+Npurh9cet3kG7zyIC1vRE5hggpQ+4v98I1uWvw+8z+I2aNYKF3r5N
+ rHWZh3wGY98ti5Zd+VIskCMV2ewjULTgDL5/xRLK9ywDaZZHLHfN90+HE+Oi5k4jzKi3JI65hHb
+ DhPlLgPpY9B31mcMvutn2vku6Bcq51h2dDqoiW7yI3uCjZleq9N772DU05BboYqrRhfHZXh2n2X
+ hwNTgmXWnUSMPA==;
+Message-Instance: m=1; h=sha256: E+NwyeAb7OwfarYUI/1LzWW2zCwC6ZC67Vj9+4F5siE=:
+ hZEYLEs8wR/zw8lajWcsLH0ahqxat+N14YJrfjSd680=, sha512:
+ wtEwh78RFm6zwPRfisTs5b1KuS3aokS/Brh/pbBanqEK1iAY3651RT8lYC0gpvnO8758G2DBvBjhT++ywiubdw==:
+ Sm6o8DkHEYlDCyPDOl+9qSLU4dRNHrUMkn741OQkmQuNkuz0f1T9D7KBUOWAA5Ut5qBg45lHqLDm8Y0ildAXOQ==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1796679781; x=1797284581; i=xypron.glpk@gmx.de;
- bh=he7UBE/yXuketF7Wgy6TUqJqm36G/oIlDHS4EqteLAY=;
+ s=s31663417; t=1796680955; x=1797285755; i=xypron.glpk@gmx.de;
+ bh=wtgm6S5yt9JNVM25ioZ9RMgMPsfd30+y1I3eWP24f5A=;
  h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
  References:From:In-Reply-To:Content-Type:
  Content-Transfer-Encoding:cc:content-transfer-encoding:
  content-type:date:from:message-id:mime-version:reply-to:subject:
  to;
- b=Uuw6GeGGkwzqeAwEctjd3CdWS4HUqLaP8nh7cWDa5BdddT40eACP8DclQhMSre89
- cQjIxFshnFnvIbMxcwb3Cg6u/LDuKpm0uT2h0HapWzBDcBri+GtzR1oJu3NU4HmCX
- 9hfPLbUCk705m/ZbHxImtcWGAwpeS34Rzysu271mg4Vid/7iPM4X5aOYR9AQkcw/t
- sVrWF0gCmtVlV4RChHQdBnYoEL2JYHcdgwP3JDlF3N2HgYjC6i8s28DVmobqCI93s
- l3X1t1k1JLCX0EpWc2NtRyfTLf/t21TXuIPJtW/UgdHFhbh2/Ze4pY95JdgbzGwPx
- u+D0Oavu5rPp6AwY4A==
+ b=mrU9k2KUfZeWMT3AmPET2R4hOyg/8keRxFY+PXFbqzhb9kECWEHbHfnan4q/ASVh
+ eCz4W6pWUuuY2W1DZmKjf/drkPOEUTu1F+DYD51Prt3QuvBXEyApzHWsloWwKU6Ut
+ ZIXHYQ+mlIcZownxv9HC/cmfF/J8IkAbfGeFMvozUkJBAzGTJ+Pcn8KmsHWB6kipD
+ rYMFc2pztod0BRUtVS/YOyhfoKVKORafB4rxQf4f9FBM6nQ7Vw8p5I0a0dNL3YdIS
+ 0yWYRbcADlLOyh/jG6eeIko9Lb1ihUoMv0m9lXt14f+eIM/6bCH+KBwGPwyxUd+cU
+ pNeXyPf4YPVFe6fHiA==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M4axg-1xZ2ah1O6w-00BbWz; Mon, 07
- Dec 2026 22:43:01 +0100
-Message-ID: <1a4c3805-a804-4d7f-be6a-da1b3a8ff682@gmx.de>
-Date: Mon, 7 Dec 2026 22:42:55 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MOiDd-1xoEtQ2SfH-00VSpd; Mon, 07
+ Dec 2026 23:02:35 +0100
+Message-ID: <72d01287-9f86-4d71-9b5c-65cff7bb9aab@gmx.de>
+Date: Mon, 7 Dec 2026 23:02:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 17/20] efi: LoongArch: Implement everything
+Subject: Re: [PATCH v8 08/20] LoongArch: CPU assembly routines
 To: Yao Zi <me@ziyao.cc>
 Cc: u-boot@lists.u-boot-project.org,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  Jiaxun Yang <jiaxun.yang@flygoat.com>, Tom Rini <trini@konsulko.com>
 References: <20261207180800.860744-1-me@ziyao.cc>
- <20261207180800.860744-18-me@ziyao.cc>
+ <20261207180800.860744-9-me@ziyao.cc>
 Content-Language: en-US
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <20261207180800.860744-18-me@ziyao.cc>
+In-Reply-To: <20261207180800.860744-9-me@ziyao.cc>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:7LGXhhWDc7ke7RCqgpLrTRAQlObmOQs44u/dJXSL9+7vNuIVcbE
- tYce1SU+NJ321jkzKngtG/7iHMfVBhv3oydjnrTN39e43c60TRrZBZ0J4SyPRLojtZRJ2a1
- opOQJCcAgNZrtRYwMZ2k2khwjLTebPJkttYMt0TGWMt9qIwHlGCrm46jHlpanmezuS+jfCM
- nEbGHe5kNJv4TF0gc64pQ==
-UI-OutboundReport: notjunk:1;M01:P0:mE/8MM3kxU0=;89AoDUOzZxW9wlyAbUzw0Q7Aao6
- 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
+X-Provags-ID: V03:K1:7xYTOJyookpZz6uttgm8XiB62GFKBlj7VnSCdRXNiyVnuz6F8LD
+ /kCXhpm/KHNWdHS27p5nXauG4XjxGGx9G4HA31WaQe7aV2stN7kiR76zNdwkGQg972Rwyci
+ 60cTvLA0bkn2YnfJ3T96lkpXNyE6izB5adqdijy+Uu5t0MCgGav1W3KKDl0UNJdDIf4cEu2
+ LS88wYbLVzwZ5iaRU2jZw==
+UI-OutboundReport: notjunk:1;M01:P0:k8zgry/PSmQ=;QuMpZ97VWv9F+HnBqwV5oovno5x
+ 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
+ wXxrSr
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -245,10 +245,10 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
@@ -256,577 +256,324 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 12/7/26 19:07, Yao Zi wrote:
 > From: Jiaxun Yang <jiaxun.yang@flygoat.com>
 >=20
-> Implement crt, relocator, linker scripts, and handling of PE relocation
-> IMAGE_REL_BASED_LOONGARCH64_MARK_LA. Wire things up in Makefiles and
-> Kconfig. The relocator originates from gnu-efi project.
+> start.S for initialisation, smp_secondary routine for
+> a spin-table like interface for secondary cpus.
 >=20
 > Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
 > Signed-off-by: Yao Zi <me@ziyao.cc>
 > Reviewed-by: Simon Glass <sjg@chromium.org>
-> Acked-by: Ilias Apalodimas <ilias.apalodimas@linaro.org> #for the efi lo=
-ader bits
 > ---
 >=20
-> No changes since v6
+> Changed since v7
+> - Explicitly disable paging and setup memory access types on entry
+> - Remove setup of direct mapping window
+> - Don't invoke enable_caches() from start.S, cache operations aren't
+>    really supported with this series
 >=20
-> Changed from v5:
-> - Remove unnecessary settings of extra-$(CONFIG_*) in
->    arch/loongarch/lib/Makefile for EFI applications
-> - Whitespace/empty line clean up
-> - Localize the temporary variable used only by loongarch in
->    efi_loader_relocate()
-> - Fix grammar nits in the commit message
->=20
-> No changes since v4
->=20
-> Changed from v3
-> - Read addend from Rela entry when processing relative relocations in
->    reloc_loongarch_efi.c
->    - This has been submitted to gnu-efi upstream[1]
+> No changes since v3
 >=20
 > Changed from v2
-> - Mention IMAGE_REL_BASED_LOONGARCH64_MARK_LA handling in the commit
->    message, explain the instruction sequence in comments
-> - Mention the origin of reloc_loongarch_efi.c
-> - Fix typo in copyright of crt0_loongarch_efi.S
-> - Clean up whitespaces in crt0_loongarch_efi.S
-> - Fix SPDX identifier for reloc_loongarch_efi.c
-> - Drop the meaningless branch for DT_PLTGOT in reloc_loongarch_efi.c
+> - Add copyright to cpu/cpu.c
+> - Drop unnecessary includes from cpu/cpu.c
+> - Drop "resetting..." message from reset_cpu()
+> - Fix misleading comment about t1 in start.S
+> - Remove "move sp, s0" after board_init_f_alloc_reserve from start.S
+> - Clean up whitespaces in start.S
 >=20
 > Changed from v1
-> - Replace obsolete macro __loongarch64 with __loongarch__ and
->    __loongarch_grlen
-> - Support relocation of IMAGE_REL_BASED_LOONGARCH64_MARK_LA
->=20
-> [1]: https://github.com/ncroxon/gnu-efi/pull/109
+> - Replace t6, which is volatile across C function boundaries, with s5
+>    to hold relocation offset in start.S
+> - Fix typo "CLear" in smp_secondary.S
 > ---
->   arch/loongarch/config.mk                 |   4 +
->   arch/loongarch/lib/Makefile              |   8 +
->   arch/loongarch/lib/crt0_loongarch_efi.S  | 182 +++++++++++++++++++++++
->   arch/loongarch/lib/elf_loongarch_efi.lds |  76 ++++++++++
->   arch/loongarch/lib/reloc_loongarch_efi.c | 101 +++++++++++++
->   lib/efi_loader/Kconfig                   |   2 +-
->   lib/efi_loader/efi_helper.c              |   3 +
->   lib/efi_loader/efi_image_loader.c        |  33 ++++
->   8 files changed, 408 insertions(+), 1 deletion(-)
->   create mode 100644 arch/loongarch/lib/crt0_loongarch_efi.S
->   create mode 100644 arch/loongarch/lib/elf_loongarch_efi.lds
->   create mode 100644 arch/loongarch/lib/reloc_loongarch_efi.c
+>   arch/loongarch/cpu/Makefile        |   4 +
+>   arch/loongarch/cpu/cpu.c           |  17 +++
+>   arch/loongarch/cpu/smp_secondary.S |  55 ++++++++++
+>   arch/loongarch/cpu/start.S         | 166 +++++++++++++++++++++++++++++
+>   4 files changed, 242 insertions(+)
+>   create mode 100644 arch/loongarch/cpu/cpu.c
+>   create mode 100644 arch/loongarch/cpu/smp_secondary.S
+>   create mode 100644 arch/loongarch/cpu/start.S
 >=20
-> diff --git a/arch/loongarch/config.mk b/arch/loongarch/config.mk
-> index 7c247400e361..bae4566e9b62 100644
-> --- a/arch/loongarch/config.mk
-> +++ b/arch/loongarch/config.mk
-> @@ -21,3 +21,7 @@ endif
->   PLATFORM_CPPFLAGS	+=3D -fpic
->   PLATFORM_RELFLAGS	+=3D -fno-common -ffunction-sections -fdata-sections
->   LDFLAGS_u-boot		+=3D --gc-sections -static -pie
+> diff --git a/arch/loongarch/cpu/Makefile b/arch/loongarch/cpu/Makefile
+> index 3dbed94cc624..d3c38a16d057 100644
+> --- a/arch/loongarch/cpu/Makefile
+> +++ b/arch/loongarch/cpu/Makefile
+> @@ -3,3 +3,7 @@
+>   # Copyright (C) 2024 Jiaxun yang <jiaxun.yang@flygoat.com>
+>   #
+>  =20
+> +extra-y =3D start.o
 > +
-> +EFI_LDS				:=3D elf_loongarch_efi.lds
-> +EFI_CRT0			:=3D crt0_loongarch_efi.o
-> +EFI_RELOC			:=3D reloc_loongarch_efi.o
-> diff --git a/arch/loongarch/lib/Makefile b/arch/loongarch/lib/Makefile
-> index 9eb9662066a5..d67cfa9ed18c 100644
-> --- a/arch/loongarch/lib/Makefile
-> +++ b/arch/loongarch/lib/Makefile
-> @@ -12,3 +12,11 @@ ifeq ($(CONFIG_$(SPL_)SYSRESET),)
->   obj-y	+=3D reset.o
->   endif
->   obj-y	+=3D setjmp.o
-> +
-> +# For building EFI apps
-> +CFLAGS_NON_EFI :=3D -fstack-protector-strong
-> +CFLAGS_$(EFI_CRT0) :=3D $(CFLAGS_EFI)
-> +CFLAGS_REMOVE_$(EFI_CRT0) :=3D $(CFLAGS_NON_EFI)
-> +
-> +CFLAGS_$(EFI_RELOC) :=3D $(CFLAGS_EFI)
-> +CFLAGS_REMOVE_$(EFI_RELOC) :=3D $(CFLAGS_NON_EFI)
-> diff --git a/arch/loongarch/lib/crt0_loongarch_efi.S b/arch/loongarch/li=
-b/crt0_loongarch_efi.S
+> +obj-y +=3D cpu.o
+> +obj-y +=3D smp_secondary.o
+> diff --git a/arch/loongarch/cpu/cpu.c b/arch/loongarch/cpu/cpu.c
 > new file mode 100644
-> index 000000000000..ba3d9b4ad71d
+> index 000000000000..38005d576458
 > --- /dev/null
-> +++ b/arch/loongarch/lib/crt0_loongarch_efi.S
-> @@ -0,0 +1,182 @@
+> +++ b/arch/loongarch/cpu/cpu.c
+> @@ -0,0 +1,17 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + * Copyright (C) 2018, Bin Meng <bmeng.cn@gmail.com>
+> + * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
+> + * Copyright (C) 2026 Yao Zi <me@ziyao.cc>
+> + */
+> +
+> +#include <hang.h>
+> +#include <stdio.h>
+> +
+> +#if !CONFIG_IS_ENABLED(SYSRESET)
+> +void reset_cpu(void)
+> +{
+> +	printf("reset not supported yet\n");
+> +	hang();
+> +}
+> +#endif
+> diff --git a/arch/loongarch/cpu/smp_secondary.S b/arch/loongarch/cpu/smp=
+_secondary.S
+> new file mode 100644
+> index 000000000000..4ef4b16a3fb6
+> --- /dev/null
+> +++ b/arch/loongarch/cpu/smp_secondary.S
+> @@ -0,0 +1,55 @@
 > +/* SPDX-License-Identifier: GPL-2.0+ */
 > +/*
-> + * crt0-efi-loongarch.S - PE/COFF header for LoongArch EFI applications
+> + * Loop to run on secondary cores for LoongArch CPU
 > + *
 > + * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
 > + */
 > +
-> +#include <asm-generic/pe.h>
+> +#include <linux/linkage.h>
 > +#include <asm/asm.h>
+> +#include <asm/loongarch.h>
+> +#include <asm/arch/entry-init.h>
 > +
-> +#if __loongarch_grlen =3D=3D 64
-> +#define PE_MACHINE	IMAGE_FILE_MACHINE_LOONGARCH64
-> +#define PE_MAGIC    IMAGE_NT_OPTIONAL_HDR64_MAGIC
-> +#define IMG_CHARACTERISTICS \
-> +	(IMAGE_FILE_EXECUTABLE_IMAGE | \
-> +	 IMAGE_FILE_LINE_NUMS_STRIPPED | \
-> +	 IMAGE_FILE_LOCAL_SYMS_STRIPPED | \
-> +	 IMAGE_FILE_LARGE_ADDRESS_AWARE | \
-> +	 IMAGE_FILE_DEBUG_STRIPPED)
-> +#else
-> +#define PE_MACHINE	IMAGE_FILE_MACHINE_LOONGARCH32
-> +#define PE_MAGIC    IMAGE_NT_OPTIONAL_HDR32_MAGIC
-> +#define IMG_CHARACTERISTICS \
-> +	(IMAGE_FILE_EXECUTABLE_IMAGE | \
-> +	 IMAGE_FILE_LINE_NUMS_STRIPPED | \
-> +	 IMAGE_FILE_LOCAL_SYMS_STRIPPED | \
-> +	 IMAGE_FILE_DEBUG_STRIPPED)
-> +#endif
+> +ENTRY(secondary_core_loop)
+> +	smp_secondary_setup
 > +
-> +	.section	.text.head
+> +	PTR_LI		t0, LOONGARCH_IOCSR_MBUF0
+> +	LONG_IOCSRWR	zero, t0
 > +
-> +	/*
-> +	 * Magic "MZ" signature for PE/COFF
-> +	 */
-> +	.globl	ImageBase
-> +ImageBase:
-> +	.short	IMAGE_DOS_SIGNATURE		/* 'MZ' */
-> +	.skip	58
-> +	.long	pe_header - ImageBase		/* Offset to the PE header */
-> +pe_header:
-> +	.long	IMAGE_NT_SIGNATURE		/* 'PE' */
-> +coff_header:
-> +	.short	PE_MACHINE			/* LoongArch 64/32-bit */
-> +	.short	3				/* nr_sections */
-> +	.long	0				/* TimeDateStamp */
-> +	.long	0				/* PointerToSymbolTable */
-> +	.long	0				/* NumberOfSymbols */
-> +	.short	section_table - optional_header	/* SizeOfOptionalHeader */
-> +	.short	IMG_CHARACTERISTICS		/* Characteristics */
-> +optional_header:
-> +	.short	PE_MAGIC			/* PE32(+) format */
-> +	.byte	0x02				/* MajorLinkerVersion */
-> +	.byte	0x14				/* MinorLinkerVersion */
-> +	.long	_edata - _start			/* SizeOfCode */
-> +	.long	0				/* SizeOfInitializedData */
-> +	.long	0				/* SizeOfUninitializedData */
-> +	.long	_start - ImageBase		/* AddressOfEntryPoint */
-> +	.long	_start - ImageBase		/* BaseOfCode */
-> +#if __loongarch_grlen !=3D 64
-> +	.long	0				/* BaseOfData */
-> +#endif
+> +	/* Enable IPI interrupt for wakeup */
+> +	LONG_LI		t0, ECFGF_IPI
+> +	csrxchg		t0, t0, LOONGARCH_CSR_ECFG
 > +
-> +extra_header_fields:
-> +	LONG	0
-> +	.long	0x200				/* SectionAlignment */
-> +	.long	0x200				/* FileAlignment */
-> +	.short	0				/* MajorOperatingSystemVersion */
-> +	.short	0				/* MinorOperatingSystemVersion */
-> +	.short	1				/* MajorImageVersion */
-> +	.short	0				/* MinorImageVersion */
-> +	.short	0				/* MajorSubsystemVersion */
-> +	.short	0				/* MinorSubsystemVersion */
-> +	.long	0				/* Win32VersionValue */
+> +	LONG_LI		t0, 0xffffffff
+> +	li.w		t1, LOONGARCH_IOCSR_IPI_CLEAR
+> +	iocsrwr.w	t0, t1
+> +	li.w		t1, LOONGARCH_IOCSR_IPI_EN
+> +	iocsrwr.w	t0, t1
 > +
-> +	.long	_edata - ImageBase		/* SizeOfImage */
+> +	/* t1 for spin table */
+> +	PTR_LI		t1, LOONGARCH_IOCSR_MBUF0
 > +
-> +	/*
-> +	 * Everything before the kernel image is considered part of the header
-> +	 */
-> +	.long	_start - ImageBase		/* SizeOfHeaders */
-> +	.long	0				/* CheckSum */
-> +	.short	IMAGE_SUBSYSTEM_EFI_APPLICATION /* Subsystem */
-> +#if CONFIG_VENDOR_EFI
-> +	.short	0				/* DllCharacteristics */
-> +#else
-> +	.short	IMAGE_DLLCHARACTERISTICS_NX_COMPAT
-> +#endif
-> +	LONG	0				/* SizeOfStackReserve */
-> +	LONG	0				/* SizeOfStackCommit */
-> +	LONG	0				/* SizeOfHeapReserve */
-> +	LONG	0				/* SizeOfHeapCommit */
+> +1:
+> +	/* Query spin table */
+> +	idle 0
+> +	nop
+> +	iocsrrd.w	t0, t1
+> +	beqz		t0, 1b
 > +
-> +	.long	0				/* LoaderFlags */
-> +	.long	0x6				/* NumberOfRvaAndSizes */
+> +	/* Clear IPI interrupt */
+> +	PTR_LI		t1, LOONGARCH_IOCSR_IPI_STATUS
+> +	iocsrrd.w	t0, t1
+> +	PTR_LI		t1, LOONGARCH_IOCSR_IPI_CLEAR
+> +	iocsrwr.w	t0, t1
 > +
-> +	.quad	0				/* ExportTable */
-> +	.quad	0				/* ImportTable */
-> +	.quad	0				/* ResourceTable */
-> +	.quad	0				/* ExceptionTable */
-> +	.quad	0				/* CertificationTable */
-> +	.quad	0				/* BaseRelocationTable */
+> +	/* Mask all interrupts */
+> +	LONG_LI		t0, ECFG0_IM
+> +	csrxchg		zero, t0, LOONGARCH_CSR_ECFG
 > +
-> +	/* Section table */
-> +section_table:
-> +
-> +	/*
-> +	 * The EFI application loader requires a relocation section
-> +	 * because EFI applications must be relocatable.  This is a
-> +	 * dummy section as far as we are concerned.
-> +	 */
-> +	.ascii	".reloc"
-> +	.byte	0
-> +	.byte	0			/* end of 0 padding of section name */
-> +	.long	0
-> +	.long	0
-> +	.long	0			/* SizeOfRawData */
-> +	.long	0			/* PointerToRawData */
-> +	.long	0			/* PointerToRelocations */
-> +	.long	0			/* PointerToLineNumbers */
-> +	.short	0			/* NumberOfRelocations */
-> +	.short	0			/* NumberOfLineNumbers */
-> +	.long	0x42100040		/* Characteristics (section flags) */
-
-Hello Yao,
-
-IMAGE_SCN_ALIGN_1BYTES should only be used for object files according to=
-=20
-the PE-COFF specification and not in executables.
-
-Please, split the remaining value into
-
-IMAGE_SCN_MEM_READ | \
-IMAGE_SCN_MEM_DISCARDABLE | \
-IMAGE_SCN_CNT_INITIALIZED_DATA
-
-> +
-> +
-> +	.ascii	".text"
-> +	.byte	0
-> +	.byte	0
-> +	.byte	0			/* end of 0 padding of section name */
-> +	.long	_etext - _start		/* VirtualSize */
-> +	.long	_start - ImageBase	/* VirtualAddress */
-> +	.long	_etext - _start		/* SizeOfRawData */
-> +	.long	_start - ImageBase	/* PointerToRawData */
-> +	.long	0			/* PointerToRelocations (0 for executables) */
-> +	.long	0			/* PointerToLineNumbers (0 for executables) */
-> +	.short	0			/* NumberOfRelocations  (0 for executables) */
-> +	.short	0			/* NumberOfLineNumbers  (0 for executables) */
-> +	/* Characteristics (section flags) */
-> +	.long	(IMAGE_SCN_MEM_READ | \
-> +		 IMAGE_SCN_MEM_EXECUTE | \
-> +		 IMAGE_SCN_CNT_CODE)
-> +
-> +	.ascii	".data"
-> +	.byte	0
-> +	.byte	0
-> +	.byte	0			/* end of 0 padding of section name */
-> +	.long	_edata - _data		/* VirtualSize */
-> +	.long	_data - ImageBase	/* VirtualAddress */
-> +	.long	_edata - _data		/* SizeOfRawData */
-> +	.long	_data - ImageBase	/* PointerToRawData */
-> +	.long	0			/* PointerToRelocations */
-> +	.long	0			/* PointerToLineNumbers */
-> +	.short	0			/* NumberOfRelocations */
-> +	.short	0			/* NumberOfLineNumbers */
-> +	/* Characteristics (section flags) */
-> +	.long	(IMAGE_SCN_MEM_WRITE | \
-> +		 IMAGE_SCN_MEM_READ | \
-> +		 IMAGE_SCN_CNT_INITIALIZED_DATA)
-> +
-> +	.align		12
-> +	.globl	_start
-> +	.type	_start, @function
-> +_start:
-> +	PTR_ADDI	sp, sp, -(3 * LONGSIZE)
-> +	LONG_S		ra, sp, 0
-> +	LONG_S		a0, sp, (1 * LONGSIZE)
-> +	LONG_S		a1, sp, (2 * LONGSIZE)
-> +
-> +	move		a2, a0		/* a2: ImageHandle */
-> +	move		a3, a1		/* a3: SystemTable */
-> +	la.local	a0, ImageBase	/* a0: ImageBase */
-> +	la.local	a1, _DYNAMIC	/* a1: DynamicSection */
-> +	bl		_relocate
-> +	bnez		a0, 0f
-> +
-> +	LONG_L		a0, sp, (1 * LONGSIZE)
-> +	LONG_L		a1, sp, (2 * LONGSIZE)
-> +	bl		efi_main
-> +
-> +0:	LONG_L		ra, sp, 0
-> +	PTR_ADDI	sp, sp, (3 * LONGSIZE)
-> +	jr		ra
-> +	.end	_start
-> diff --git a/arch/loongarch/lib/elf_loongarch_efi.lds b/arch/loongarch/l=
-ib/elf_loongarch_efi.lds
+> +	/* Jump to secondary core */
+> +	PTR_LI		t1, LOONGARCH_IOCSR_MBUF0
+> +	LONG_IOCSRRD	t0, t1
+> +	/* If we ever return, put us back to the loop */
+> +	la.pcrel	ra, secondary_core_loop
+> +	jirl		zero, t0, 0
+> +END(secondary_core_loop)
+> diff --git a/arch/loongarch/cpu/start.S b/arch/loongarch/cpu/start.S
 > new file mode 100644
-> index 000000000000..050e5a52a0b3
+> index 000000000000..60db1cad5e0e
 > --- /dev/null
-> +++ b/arch/loongarch/lib/elf_loongarch_efi.lds
-> @@ -0,0 +1,76 @@
-> +/* SPDX-License-Identifier: BSD-2-Clause */
+> +++ b/arch/loongarch/cpu/start.S
+> @@ -0,0 +1,166 @@
+> +/* SPDX-License-Identifier: GPL-2.0+ */
 > +/*
-> + * U-Boot LoongArch
+> + * Startup Code for LoongArch CPU
 > + *
-> + * Modified from arch/riscv/lib/elf_riscv64_efi.lds
+> + * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
 > + */
 > +
-> +OUTPUT_ARCH(loongarch)
+> +#include <asm-offsets.h>
+> +#include <config.h>
+> +#include <elf.h>
+> +#include <system-constants.h>
+> +#include <asm/addrspace.h>
+> +#include <asm/asm.h>
+> +#include <asm/loongarch.h>
+> +#include <asm/tlb.h>
+> +#include <asm/arch/entry-init.h>
+> +
+> +#define BOOTCORE_ID		0
+> +
+> +.section .text
+> +.globl _start
+> +_start:
+> +	/* Allow arch specific setup code for MCSR stuff */
+> +	entry_setup
+> +
+> +	/* Disable interrupt, enter direct addressing mode */
+> +	LONG_LI		t0, CSR_CRMD_IE | CSR_CRMD_DA | CSR_CRMD_PG	| \
+> +			    (MAT_SUC << CSR_CRMD_DACM_SHIFT)		| \
+> +			    (MAT_CC << CSR_CRMD_DACF_SHIFT)
+> +	LONG_LI		t1, CSR_CRMD_DA				| \
+> +			    (MAT_SUC << CSR_CRMD_DACM_SHIFT)	| \
+> +			    (MAT_CC << CSR_CRMD_DACF_SHIFT)
+> +	csrxchg		t1, t0, LOONGARCH_CSR_CRMD
+> +
+> +	/* Configure reset ebase */
+> +	la.pcrel	t0, exception_entry
+> +	csrwr		t0, LOONGARCH_CSR_EENTRY
+> +
+> +	/* Branch out for nonboot core */
+> +	csrrd		t0, LOONGARCH_CSR_CPUID
+> +	andi		t0, t0, CSR_CPUID_COREID
+> +	LONG_LI		t1, BOOTCORE_ID
+> +	bne		t1, t0, secondary_core_loop
+> +
+> +/*
+> + * Set stackpointer in internal/ex RAM to call board_init_f
+> + */
+> +call_board_init_f:
+> +	PTR_LI		t0, (SYS_INIT_SP_ADDR & STACK_ALIGN)
+> +	move		sp, t0			/* save stack pointer */
+> +/*
+> + * Now sp points to the right stack belonging to current CPU.
+> + * It's essential before any function call, otherwise, we get data-race=
+.
+> + */
+> +
+> +call_board_init_f_0:
+> +	/* find top of reserve space */
+> +	PTR_LI		t1, 1
+> +	PTR_SLL		t1, t1, CONFIG_STACK_SIZE_SHIFT
+> +	PTR_SUB		a0, t0, t1		/* t1 -> size of one CPU stack */
+> +	bl		board_init_f_alloc_reserve
+> +
+> +	/* Set global pointer to u0 ($r21) */
+> +	move		u0, a0
+> +	bl		board_init_f_init_reserve
+> +
+> +	bl		probe_caches
+> +
+> +#ifdef CONFIG_DEBUG_UART
+> +	bl		debug_uart_init
+> +#endif
+> +
+> +	move		a0, zero		/* a0 <-- boot_flags =3D 0 */
+> +	la.pcrel	t5, board_init_f
+> +	jirl		ra, t5, 0		/* jump to board_init_f() */
+> +
+> +/*
+> + * void relocate_code(addr_sp, gd, addr_moni)
+> + *
+> + * This "function" does not return, instead it continues in RAM
+> + * after relocating the monitor code.
+> + *
+> + */
+> +.globl relocate_code
+> +relocate_code:
+> +	move		s2, a0			/* save addr_sp */
+> +	move		s3, a1			/* save addr of gd */
+> +	move		s4, a2			/* save addr of destination */
+> +
+> +/*
+> + *Set up the stack
+> + */
+> +stack_setup:
+> +	move		sp, s2
+> +	la.pcrel	t0, _start
+> +	PTR_SUB		s5, s4, t0		/* s5 <- relocation offset */
+> +	beq		t0, s4, clear_bss	/* skip relocation */
+> +
+> +	move		t1, s4			/* t1 <- scratch for copy_loop */
+> +	la.pcrel	t2, __bss_start		/* t2 <- source end address */
+> +
+> +copy_loop:
+> +	LONG_L		t5, t0, 0
+> +	PTR_ADDI	t0, t0, LONGSIZE
+> +	LONG_S		t5, t1, 0
+> +	PTR_ADDI	t1, t1, LONGSIZE
+> +	blt		t0, t2, copy_loop
+> +
+> +/*
+> + * Update dynamic relocations after board_init_f
+> + */
+> +fix_rela_dyn:
+> +	la.pcrel	t1, __rel_dyn_start
+> +	la.pcrel	t2, __rel_dyn_end
+> +	beq		t1, t2, clear_bss
+> +	PTR_ADD		t1, t1, s5		/* t1 <- rela_dyn_start in RAM */
+> +	PTR_ADD		t2, t2, s5		/* t2 <- rela_dyn_end in RAM */
+> +
+> +6:
+> +	PTR_L		t5, t1, PTRSIZE		/* t5 <-- relocation info:type */
+> +	PTR_LI		t3, R_LARCH_RELATIVE	/* reloc type R_LARCH_RELATIVE */
+> +	bne		t5, t3, 8f		/* skip non-RELATIVE entries */
+> +	PTR_L		t3, t1, 0
+> +	PTR_L		t5, t1, (PTRSIZE * 2)	/* t5 <-- addend */
+> +	PTR_ADD		t5, t5, s5		/* t5 <-- location to fix up in RAM */
+> +	PTR_ADD		t3, t3, s5		/* t3 <-- location to fix up in RAM */
+> +	PTR_S		t5, t3, 0
+> +8:
+> +	PTR_ADDI	t1, t1, (PTRSIZE * 3)
+> +	blt		t1, t2, 6b
+> +
+> +
+> +	/* Update exception entry */
+> +	la.pcrel	t0, exception_entry
+> +	PTR_ADD		t0, t0, s5
+> +	csrwr		t0, LOONGARCH_CSR_EENTRY
+> +
+> +clear_bss:
+> +	la.pcrel	t0, __bss_start		/* t0 <- rel __bss_start in FLASH */
+> +	PTR_ADD		t0, t0, s5		/* t0 <- rel __bss_start in RAM */
+> +	la.pcrel	t1, __bss_end		/* t1 <- rel __bss_end in FLASH */
+> +	PTR_ADD		t1, t1, s5		/* t1 <- rel __bss_end in RAM */
+> +
+> +clbss_l:
+> +	LONG_S		zero, t0, 0		/* clear loop... */
+> +	PTR_ADDI	t0, t0, LONGSIZE
+> +	blt		t0, t1, clbss_l
+> +
+> +
+> +/*
+> + * We are done. Do not return, instead branch to second part of board
+> + * initialization, now running from RAM.
+> + */
+> +call_board_init_r:
+> +	bl		invalidate_icache_all
+> +	bl		flush_dcache_all
+> +	la.pcrel	t0, board_init_r        /* offset of board_init_r() */
+> +	PTR_ADD		t4, t0, s5		/* real address of board_init_r() */
+> +/*
+> + * setup parameters for board_init_r
+> + */
+> +	move		a0, s3			/* gd_t */
+> +	move		a1, s4			/* dest_addr */
+> +	move		s0, zero		/* fp =3D=3D NULL */
+> +	jirl		ra, t4, 0		/* jump to board_init_r() */
 > +
 
-Why did
-INCLUDE lib/efi_loader/elf_efi.ldsi
-not work for loongarch?
+Nits.
 
-Is there something wrong in the include?
+Applying: LoongArch: CPU assembly routines
+.git/rebase-apply/patch:278: new blank line at EOF.
++
+warning: 1 line adds whitespace errors.
 
-Maintaining a single layout for all architectures would preferable.
+Please, avoid empty lines at the end of files.
 
 Best regards
 
 Heinrich
-
-> +PHDRS
-> +{
-> +	data PT_LOAD FLAGS(3); /* SHF_WRITE | SHF_ALLOC */
-> +}
-> +
-> +ENTRY(_start)
-> +SECTIONS
-> +{
-> +	.text 0x0 : {
-> +		_text =3D .;
-> +		*(.text.head)
-> +		*(.text)
-> +		*(.text.*)
-> +		*(.gnu.linkonce.t.*)
-> +		*(.srodata)
-> +		*(.rodata*)
-> +		. =3D ALIGN(16);
-> +		*(.dynamic);
-> +		. =3D ALIGN(512);
-> +	}
-> +	.rela.dyn : { *(.rela.dyn) }
-> +	.rela.plt : { *(.rela.plt) }
-> +	.rela.got : { *(.rela.got) }
-> +	.rela.data : { *(.rela.data) *(.rela.data*) }
-> +	_etext =3D .;
-> +	_text_size =3D . - _text;
-> +	. =3D ALIGN(4096);
-> +	.data : {
-> +		_data =3D .;
-> +		*(.sdata)
-> +		*(.data)
-> +		*(.data1)
-> +		*(.data.*)
-> +		*(.got.plt)
-> +		*(.got)
-> +
-> +		/*
-> +		 * The EFI loader doesn't seem to like a .bss section, so we
-> +		 * stick it all into .data:
-> +		 */
-> +		. =3D ALIGN(16);
-> +		_bss =3D .;
-> +		*(.sbss)
-> +		*(.scommon)
-> +		*(.dynbss)
-> +		*(.bss)
-> +		*(.bss.*)
-> +		*(COMMON)
-> +		. =3D ALIGN(512);
-> +		_bss_end =3D .;
-> +		_edata =3D .;
-> +	} :data
-> +	_data_size =3D _edata - _data;
-> +
-> +	. =3D ALIGN(4096);
-> +	.dynsym   : { *(.dynsym) }
-> +	. =3D ALIGN(4096);
-> +	.dynstr   : { *(.dynstr) }
-> +	. =3D ALIGN(4096);
-> +	.note.gnu.build-id : { *(.note.gnu.build-id) }
-> +	/DISCARD/ : {
-> +		*(.rel.reloc)
-> +		*(.eh_frame)
-> +		*(.note.GNU-stack)
-> +	}
-> +	.comment 0 : { *(.comment) }
-> +}
-> diff --git a/arch/loongarch/lib/reloc_loongarch_efi.c b/arch/loongarch/l=
-ib/reloc_loongarch_efi.c
-> new file mode 100644
-> index 000000000000..72acfe525c3f
-> --- /dev/null
-> +++ b/arch/loongarch/lib/reloc_loongarch_efi.c
-> @@ -0,0 +1,101 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/* reloc_loongarch.c - position independent ELF shared object relocator
-> +   Copyright (C) 2018 Alexander Graf <agraf@suse.de>
-> +   Copyright (C) 2014 Linaro Ltd. <ard.biesheuvel@linaro.org>
-> +   Copyright (C) 1999 Hewlett-Packard Co.
-> +	Contributed by David Mosberger <davidm@hpl.hp.com>.
-> +
-> +    All rights reserved.
-> +
-> +    Redistribution and use in source and binary forms, with or without
-> +    modification, are permitted provided that the following conditions
-> +    are met:
-> +
-> +    * Redistributions of source code must retain the above copyright
-> +      notice, this list of conditions and the following disclaimer.
-> +    * Redistributions in binary form must reproduce the above
-> +      copyright notice, this list of conditions and the following
-> +      disclaimer in the documentation and/or other materials
-> +      provided with the distribution.
-> +    * Neither the name of Hewlett-Packard Co. nor the names of its
-> +      contributors may be used to endorse or promote products derived
-> +      from this software without specific prior written permission.
-> +
-> +    THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND
-> +    CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES,
-> +    INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
-> +    MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-> +    DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
-> +    BE LIABLE FOR ANYDIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY,
-> +    OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
-> +    PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
-> +    PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-> +    THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR
-> +    TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF
-> +    THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
-> +    SUCH DAMAGE.
-> +*/
-> +
-> +#include <efi.h>
-> +
-> +#include <elf.h>
-> +
-> +#if __loongarch_grlen =3D=3D 64
-> +#define Elf_Dyn		Elf64_Dyn
-> +#define Elf_Rela	Elf64_Rela
-> +#define ELF_R_TYPE	ELF64_R_TYPE
-> +#else
-> +#define Elf_Dyn		Elf32_Dyn
-> +#define Elf_Rela	Elf32_Rela
-> +#define ELF_R_TYPE	ELF32_R_TYPE
-> +#endif
-> +
-> +efi_status_t EFIAPI _relocate(long ldbase, Elf_Dyn *dyn)
-> +{
-> +	long relsz =3D 0, relent =3D 0;
-> +	Elf_Rela *rel =3D 0;
-> +	unsigned long *addr;
-> +	int i;
-> +
-> +	for (i =3D 0; dyn[i].d_tag !=3D DT_NULL; ++i) {
-> +		switch (dyn[i].d_tag) {
-> +		case DT_RELA:
-> +			rel =3D (Elf_Rela *)
-> +				((unsigned long)dyn[i].d_un.d_ptr
-> +					+ ldbase);
-> +			break;
-> +		case DT_RELASZ:
-> +			relsz =3D dyn[i].d_un.d_val;
-> +			break;
-> +		case DT_RELAENT:
-> +			relent =3D dyn[i].d_un.d_val;
-> +			break;
-> +		default:
-> +			break;
-> +		}
-> +	}
-> +
-> +	if (!rel && relent =3D=3D 0)
-> +		return EFI_SUCCESS;
-> +
-> +	if (!rel || relent =3D=3D 0)
-> +		return EFI_LOAD_ERROR;
-> +
-> +	while (relsz > 0) {
-> +		/* apply the relocs */
-> +		switch (ELF_R_TYPE(rel->r_info)) {
-> +		case R_LARCH_NONE:
-> +			break;
-> +		case R_LARCH_RELATIVE:
-> +			addr =3D (unsigned long *)
-> +				(ldbase + rel->r_offset);
-> +			*addr =3D ldbase + rel->r_addend;
-> +			break;
-> +		default:
-> +			break;
-> +		}
-> +		rel =3D (Elf_Rela *)((char *)rel + relent);
-> +		relsz -=3D relent;
-> +	}
-> +	return EFI_SUCCESS;
-> +}
-> diff --git a/lib/efi_loader/Kconfig b/lib/efi_loader/Kconfig
-> index d9667fbd7242..ec9d4f1c6f17 100644
-> --- a/lib/efi_loader/Kconfig
-> +++ b/lib/efi_loader/Kconfig
-> @@ -7,7 +7,7 @@ config EFI_LOADER
->   			SYS_CPU =3D arm1176 || \
->   			SYS_CPU =3D armv7   || \
->   			SYS_CPU =3D armv8)  || \
-> -		X86 || RISCV || SANDBOX)
-> +		X86 || RISCV || LOONGARCH || SANDBOX)
->   	# We have not fully removed the requirement for some block device
->   	depends on BLK
->   	# We need EFI_STUB_64BIT to be set on x86_64 with EFI_STUB
-> diff --git a/lib/efi_loader/efi_helper.c b/lib/efi_loader/efi_helper.c
-> index bc48e265b901..641b001a9a16 100644
-> --- a/lib/efi_loader/efi_helper.c
-> +++ b/lib/efi_loader/efi_helper.c
-> @@ -44,6 +44,9 @@
->   #elif HOST_ARCH =3D=3D HOST_ARCH_RISCV64
->   #define HOST_BOOTEFI_NAME "BOOTRISCV64.EFI"
->   #define HOST_PXE_ARCH 0x1b
-> +#elif HOST_ARCH =3D=3D HOST_ARCH_LOONGARCH64
-> +#define HOST_BOOTEFI_NAME "BOOTLOONGARCH64.EFI"
-> +#define HOST_PXE_ARCH 0x27
->   #else
->   #error Unsupported Host architecture
->   #endif
-> diff --git a/lib/efi_loader/efi_image_loader.c b/lib/efi_loader/efi_imag=
-e_loader.c
-> index fb5a464508e9..b6011711b8e6 100644
-> --- a/lib/efi_loader/efi_image_loader.c
-> +++ b/lib/efi_loader/efi_image_loader.c
-> @@ -19,6 +19,7 @@
->   #include <crypto/mscode.h>
->   #include <crypto/pkcs7_parser.h>
->   #include <linux/err.h>
-> +#include <linux/bitfield.h>
->  =20
->   const efi_guid_t efi_global_variable_guid =3D EFI_GLOBAL_VARIABLE_GUID=
-;
->   const efi_guid_t efi_guid_device_path =3D EFI_DEVICE_PATH_PROTOCOL_GUI=
-D;
-> @@ -231,6 +232,38 @@ static efi_status_t efi_loader_relocate(const IMAGE=
-_BASE_RELOCATION *rel,
->   					return EFI_LOAD_ERROR;
->   				}
->   				break;
-> +#elif defined(__loongarch__) && __loongarch_grlen =3D=3D 64
-> +			case IMAGE_REL_BASED_LOONGARCH64_MARK_LA: {
-> +				uint64_t tmp;
-> +
-> +				if (virt_size - offset < 16) {
-> +					log_debug("relocation address out of bounds\n");
-> +					return EFI_LOAD_ERROR;
-> +				}
-> +
-> +				/*
-> +				 * Apply an offset to a 64-bit immediate loaded
-> +				 * by four instructions, lu12i.w, ori, lu32i.d,
-> +				 * and lu52i.d.
-> +				 */
-> +				tmp =3D FIELD_GET(GENMASK(24, 5), x32[0]) << 12;
-> +				tmp |=3D FIELD_GET(GENMASK(21, 10), x32[1]);
-> +				tmp |=3D FIELD_GET(GENMASK(24, 5), x32[2]) << 32;
-> +				tmp |=3D FIELD_GET(GENMASK(21, 10), x32[3]) << 52;
-> +				tmp +=3D (uint64_t)delta;
-> +
-> +				x32[0] &=3D ~GENMASK(24, 5);
-> +				x32[0] |=3D FIELD_PREP(GENMASK(24, 5), tmp >> 12);
-> +				x32[1] &=3D ~GENMASK(21, 10);
-> +				x32[1] |=3D FIELD_PREP(GENMASK(21, 10), tmp);
-> +				x32[2] &=3D ~GENMASK(24, 5);
-> +				x32[2] |=3D FIELD_PREP(GENMASK(24, 5), tmp >> 32);
-> +				x32[3] &=3D ~GENMASK(21, 10);
-> +				x32[3] |=3D FIELD_PREP(GENMASK(21, 10),
-> +						     tmp >> 52);
-> +
-> +				break;
-> +			}
->   #endif
->   			default:
->   				log_err("Unknown Relocation off %lx type %x\n",
-
