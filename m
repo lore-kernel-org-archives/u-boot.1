@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC002606A31D
-	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66622606A321
+	for <u-boot@archiver.kernel.org>; Mon,  7 Dec 2026 16:55:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=v9dTZwmm;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=rgMm22gU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QSxSIvFa;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=rs0JfeOr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C9C1840756;
-	Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3ADA940765;
+	Mon,  7 Dec 2026 16:55:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Tu6jVJAwhoTv; Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0570240754
+ id YA-k-1cBiQ2f; Mon,  7 Dec 2026 16:55:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BC59E40764
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662518;
-	b=LSJ4D7QUEo+hdfWy8QEyjNdd1HLmGB/LXlm8rbvVp0lWvTzQ4lzs4/cgHwkydNDoa2+W
-	 MWcVCkqi5RnDyz5D7YxnhZEvXFlD5YLEvhbhdDEzbznLzS7cTi/9k4bU5R9EdNRaMUqU1
-	 TZLGDCe36IpEXzrZTmMTVXRNhKAZxsWbI3DcgDq+fu3QiOk+llLBQhfheab1b6IE68ks9
-	 XAU+DEPS3yGsOqQ8szy+vSNUx6mPPxPaMyXxbXx7AK55vchKHX4G2Ce0tN37/z2T830FJ
-	 noh4JQLtiVnManxWlSscmYTE+2vWECvfuf7T53tKeYK26mMIefseWogdBU1QlRPwAgw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796662520;
+	b=NAtDVMRFozwcB6K+pm33hocTv9eG2aiGhjvrE2khTrIqZCIkwZ+R45gLlcWaBVh1qzBS
+	 F43a+AtTl/+yOufsoUXix2aCepOdmXIKooNFTJNZH5EhjShkOwvAXyUgECZvl1Hn1f7Gb
+	 n8kmJUR9xzomcrJhzRkmzaAujnnJZdCar7ZTl+c6r2BTZTqWG4ZUmqqc7QPc+OgjXo0cB
+	 H5g/eqKjvopcGlzeDxCYHT4vgzBj898H7j+DdfOdrNEBLNwljDYEZKycz1KBFVPTXrmni
+	 YbbPk+cr4o0/+ah2er6wcngZ3D73Iwfhkd2DWuDIcJ7X2yRsZqpllqia6Gh4uIQtOtA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796662518;
+	c=relaxed/relaxed; t=1796662520;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,115 +32,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=YSD9g6FFXv0vRxyn/97d+a5eAOdcqaL2sKElpiqE8M8=;
-	b=J3xUBJU/muNWLe2CoK8Ld31DYZEEYoXy3mEluWihOUZx5OD87WbfC59ogJpCu49W/ACd
-	 1YucXMrArIC518+a5QOrFNDSf7EIwjHCMp6BX10CUIv8un1AUfJaC1JNEl3CIDDSceqRc
-	 /fNO8SPT/MOkhf3Uj2dM9z1y+DTrX8GKkGgASwqkvVLah9m5j/0s7LeOCRxLTVibIq+mT
-	 yEt3V01BH8Asz2nSfMO2hZrWb6NyR3n6QfKprEpbx8Ie6oRDJV2mBc3z+149k5I32D0Hp
-	 f0f61NTNHTDY63dr34zvaCuPseItPQg/Mvyzfu2L0IT66mNiK9g2346dU+B0TemTyVg==
+	bh=dOJ5kbjUcJmrNp3GfxyHEWuKgwTZgy+EX8ZjP3RYXfo=;
+	b=CfWrn4oRcUPbms9c5TQZehWMgxn+xv5CxSB5buTitjLv6VhvlRaITxW/EAp/BJbQvu+M
+	 ms+rTtjpZr/0QcI4+asqFsYmhSMTZsD4uKlWgZIvWzK2qEMH1C0sp2vP8nJD//3kfhbAW
+	 g1Iy/AjfKu2Dh3NVuzqe/bIFX9ESvPduWfCVCMZ9qkL73VoGc4rvkyA+KommghOKLiLI+
+	 2z4FuLepx5KX9Ibw0F9F+cLGoGp8vV4s2slCBVSV1G1AE02QD+I8Gt7ykr/BEa8LyiMyd
+	 H3p9C91a+yJ+XbEr8g6gUIRdG1ShaXi7nofsfaPT7cOmoYkJ2fVpUznWPwuf6wrmTqg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796662518;
-	bh=YSD9g6FFXv0vRxyn/97d+a5eAOdcqaL2sKElpiqE8M8=;
+	d=lists.u-boot-project.org; s=default; t=1796662520;
+	bh=dOJ5kbjUcJmrNp3GfxyHEWuKgwTZgy+EX8ZjP3RYXfo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=v9dTZwmmRVg/0vXf92k37WhMiHE9AthqqLVZ319UxFxyDRqJrQFRTgPBThygUqUAH
-	 j3M0V3QDwKC+yNwo5nYC6DMbCwrnveoVgO4D8BMzqYdGeKjKwngXPt0lBhuuxb2oNO
-	 1F/yBVcEGJggbxZ3d0CDNeWPdG1/FspE/80UpLZYu02v8s3mgvNP0MtrEPbbzGpRNK
-	 cv37De7Wep8NuQZi+IUhPSTvVT/vRa288nAuAwqOvoCLUTVyDwyZTlyy7WJUyg6VIi
-	 rs0cDzqIs471660uUSJjWJf95NjgTRzd1EY8HFcBozgmPtEpAHiSGMXIgsLsSKlLpf
-	 VGNqnaSoai4xg==
+	b=QSxSIvFagV1y7Zvi1wEW1sjwis9kmwBq4Y/EHU7mcjuxEnGBCFAgookLBVAEba6xR
+	 m96AFoIvA9dNj6oPaL/f7sRYIRMPe5sWfe0lCSm/27Ov8+XSWYwUUvVXi1M7NdX//y
+	 Va4D4CcCQtC/y6w1gBrvv9x44W8l7MlaFIk555Cxu5EXfhKNF6c7TJEXxpm6N4naTH
+	 rzXAokg1MdoUXPM5P4V7B0oIqrUI6qfjSQ15ci00ef/oDUxarSpqn89JJewbjNOt8p
+	 8MipT3M8NyU3BTSReO8RcPY9341P0EPwQodUNAVWMoF8Bd82PtyUd8Wsr5guqJWFE9
+	 p5RWcJR3drNAg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0570240754;
-	Mon,  7 Dec 2026 16:55:18 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id C981DB6C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BC59E40764;
+	Mon,  7 Dec 2026 16:55:19 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id ED3C7372
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AFDAC80EF9
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:13 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id EB0D0400C1
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id p0B4Y3Z5YXJ1 for <u-boot@lists.u-boot-project.org>;
- Mon,  7 Dec 2026 16:55:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CCE2880F4C
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UWmiCKZjDPZC for <u-boot@lists.u-boot-project.org>;
+ Mon,  7 Dec 2026 16:55:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 13AFB40085
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::331"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ client-ip=2a00:1450:4864:20::331; helo=mail-wm1-x331.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (1024-bit key) header.d=amarulasolutions.com
  header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=rgMm22gU
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
- [IPv6:2a00:1450:4864:20::42b])
- by smtp1.osuosl.org (Postfix) with ESMTPS id CCE2880F4C
- for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:12 +0000 (UTC)
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-4c4b8e58cfeso2981845f8f.3
- for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:12 -0800 (PST)
+ header.b=rs0JfeOr
+Received: from mail-wm1-x331.google.com (mail-wm1-x331.google.com
+ [IPv6:2a00:1450:4864:20::331])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 13AFB40085
+ for <u-boot@lists.u-boot-project.org>; Mon,  7 Dec 2026 16:55:13 +0000 (UTC)
+Received: by mail-wm1-x331.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so30100675e9.2
+ for <u-boot@lists.u-boot-project.org>; Mon, 07 Dec 2026 08:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1796662511; x=1797267311;
+ d=amarulasolutions.com; s=google; t=1796662512; x=1797267312;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=YSD9g6FFXv0vRxyn/97d+a5eAOdcqaL2sKElpiqE8M8=;
- b=rgMm22gUUnkZ0dKRW3SwMUqFPz1e5iczt+YXbBnP8yIaoylKWtpWCAF2GgUSmoH6dz
- SCvdtxJ23WrM34QSBFVawqrLfzwW9hewPTcAVybq068ZKR22Z9h6gcKWvrt5hbz9axLc
- mxCmq4S00hDdqAdBEkkrIsm7KrDvnXAsnUNf0=
+ bh=dOJ5kbjUcJmrNp3GfxyHEWuKgwTZgy+EX8ZjP3RYXfo=;
+ b=rs0JfeOrimzsNOYBHoAKK0vxibNWLe16XNqnhLYKZb10A6oX6KucSXkIQPt/uVbSKc
+ Tv3xDN4KQqn2vjGT7yCcU/GY1RmdrX79rslVuTGDMyRnoHeHZT8AlfjDNxbaMN8grlwF
+ 4sFGEaqGrM23qVVWJbveKYEzhe59Sb0QK7gfk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796662511; x=1797267311;
+ d=1e100.net; s=20260707; t=1796662512; x=1797267312;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=YSD9g6FFXv0vRxyn/97d+a5eAOdcqaL2sKElpiqE8M8=;
- b=kj7I6JbVpDC6WV3sA7ZBp8RCFQkZB1LFjtptqKuhBLZXcH74P/vSsy9H3pEgmM6/Wy
- yZA+VG5ghkeXM7uxxGPtlmYw18ElaAKYXtbaDa0D69RkqW5xssFTK1rdTQF8zQvnKjYA
- SLMxSXVRNBXhIcPVIY9/NQza5TmdWxitnNcELc1eVrosfSK2eLfpqlfGdK5QFzgYY9Y1
- STlAxzPlNttlmH+T5nLUcwQDiJtgnVl57+yX7k4zu2Tgg1rkbgsrVp+JY9IGF1s00E2n
- GMa//UvkcqKFkc5ReBGW0aCgamI1vPqiWgf9faNExNj4xQniRxYfXSuGbBGUlWuUukUI
- CIYw==
-X-Gm-Message-State: AB4q+uGS9r+Of2WfTrzKRcECE1L+3iXSzkGzEO4OVOs0KBx2rS1+Opql
- Z9slFSGXizpgY6iXZmuuLNSOpse0e06JWUNk0melVjhEMp0aFq1ys9yaQF8bLrJIOnurloK4upb
- EzR4A
-X-Gm-Gg: AZFdTZcmxGvvErQUKI1Vb38XPpMgiytDTICENoWaixRUVcSYSjEfPEdufXXtGMSfrmL
- dVHNRi95QZEA19r7HkdBDoCMttFSxIaUaAVPCHe5DSvQYlnrdMsT2sTwKAdsjuuqNgbduDObJxp
- zeXBJWTBgsG5sPB4CLr8HwgWuk7PAE/rK7psGr6A9fiz7+6Vk8Nbac+hMyKLyRR8lUSRzXAjT1l
- /FBlUgEuK3vhjH9Ih8p1b0JeQLkSfJ6jjtAiYsZd9bnS9LQOvYP8NzwXPHU+mY4wPBCu4qoWY1V
- U80ghlC6Kuh4dw9/pZLoQv4jlU5qD7B/ceeqEWXuK41UO/UU1ysB82crUnlF22+teo+J+8Mw6no
- uTbAfHjnVetZtj14l4RgKIXhlkn2HweQUmMtWdK3WrmQjFiv3G07ANuctv0hldjAtffoi3hHW4V
- r9L0jr8/2zMh59rWOBLZOz4NmrnxQueSQ5dRcZ9aMu1UAuQuaiqLPiuJFWC50qDPcbEhtNXCkSC
- 3of1Xf4v52C/lg9LEIXgP/iIuq8biOHSDl7vZCkxQGV2KLtONdkvXMwGDmNBAB5hm2sVloKumJp
- T1E5vIY//0AfHuyyHDnFtZ6+05Ag6RnWpEopSie7SXONODglTE0hGHVuPXihn4U4XPIlq71TeXY
- U19SUfi+VzLsSj1wHZeeKrFe3RcLfES8Mvc5MhEESz2B3rWP6bT/wvcXesgBNetz4kxdHIvmxVy
- GbD6Fz1wmFzNUjZGfOnXNQMRwfDg==
-X-Received: by 2002:a05:6000:470c:b0:4a3:8b21:51c1 with SMTP id
- ffacd0b85a97d-4d1ec44abc7mr21982123f8f.53.1796662510700; 
- Mon, 07 Dec 2026 08:55:10 -0800 (PST)
+ bh=dOJ5kbjUcJmrNp3GfxyHEWuKgwTZgy+EX8ZjP3RYXfo=;
+ b=FjCsWjhv2t0kEruaL0DeKIERpmxFoBNM1F2GnA5UxsoeFTf26X3jTKf3c9UG0cGZsK
+ rWjJ51EQV82X8zGrG0ImOKYBDQOV2JOWKQJRNHMEzUtKu0gX4Pk30Lo0UG5RNLAwIlXd
+ ezg4pMZQ6KVB80CvYR5/eugNn/j8CpnEp03Xl7szxJpD7pJc1s2itrRuWaVAFqFECGnV
+ I/XFLDvccmqEayWoIzpZbfaGjoA0Wl1JKO/la/rh0m4g2belbt98Yl4fNrTVy8t9cD7P
+ CBMD/C96+ktCZuVf+vmFbkNSq4wY7fJiqMngTLqSjJRjXQHLwP8gzLzKdIHRizgpZqRb
+ 4wBg==
+X-Gm-Message-State: APuU4Z9SA+85mtNIvmwHBdgDbq6x21YEDzQf+QouUzc0OtEzHoZho6Fi
+ M2wfYY/FQNBuJ6FkoWbraFn8NnvbAsHiJeEIosxqo7My5kMUVLIcpkoJyOztRfQKprM+icFa/jp
+ lhlZY
+X-Gm-Gg: AZFdTZdqHsvUa0rLm/0WrJGMEeG2pujK4/aKl1Zno6LNcr0q8h7KUU5TY4yd1ILScXK
+ SyzqWt/RL7v3WSb54h80IWimBXpohXw1+M7WHyn0nYOinjEc/3YHzFCcgPywVKy3LjRn7jcMsDJ
+ IlgZ1kXA5HOOP0nFf7YU6S6JZXJyZjDMblWiiPVocT2H+6cAkq4GY4aJhNuhqQl83qc1xhTi44x
+ Mi/e5P5U4b2bcDfXjgDjvk0e65MM8kO44UG40Kehqo6ZZEG0I0WqkY3nsu1OanmWePTI+Bo8Y3t
+ 6RFGpLxw82nzDnlGNcMdfXZ1T0Wsql9yoNdSK3fgpDtqh1ExPbJzTEjrl4HEdmYVS99bHQfT83P
+ KkvXEl7R/XsAV+VKNLzAw28bRwCvdDobX9JCENcmmHp6pYixV6Vh68d0IrZIXLZ1ixD6BYpxXrY
+ oHr+q2Wngl/HJu9xaAjffcsxWeZUjhNAOddgxr+870YkjOkR2KfHH2cmV2VLfxixvG+oJIi0QQQ
+ fZozk57ogHTopRLtpMr0eknfzLyMR8pe6ACbv6lF2+ACj4NtQp/RLAvFSXWGSXXL4PB8Rvh06Gl
+ IpqPPuk+8TOAWpsuL07jrQqrQFQR9F6KxhJQ0MPcJ/CWw0tSrSP7rt1wLXCOu5qDiwOs8Qi8JP5
+ PQJdqTQtwzip/ZCm+RR3pelSqrw0pRN+SzL4wzZlz1degZRfYuN71g4A/n2GVoERpgBPBKmkksh
+ 2arSBzA7qR9DJFEW0dAfn+bhE15g==
+X-Received: by 2002:a05:600c:4595:b0:4bb:68c4:2044 with SMTP id
+ 5b1f17b1804b1-4bbeb84ccb2mr210436735e9.11.1796662512249; 
+ Mon, 07 Dec 2026 08:55:12 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-79-14-29-58.business.telecomitalia.it. [79.14.29.58])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4dbf82ff3adsm4717316f8f.19.2026.12.07.08.55.09
+ ffacd0b85a97d-4dbf82ff3adsm4717316f8f.19.2026.12.07.08.55.11
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 07 Dec 2026 08:55:10 -0800 (PST)
+ Mon, 07 Dec 2026 08:55:11 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: simon.holesch@bshg.com, Fabio Estevam <festevam@gmail.com>,
  linux-amarula@amarulasolutions.com, michael@amarulasolutions.com,
- Ye Li <ye.li@nxp.com>,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
  Anatolij Gustschin <ag.dev.uboot@gmail.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v4 03/12] video: dsi_host: add disable host interface
-Date: Mon,  7 Dec 2026 17:54:50 +0100
-Message-ID: <20261207165503.1402830-4-dario.binacchi@amarulasolutions.com>
+Subject: [PATCH v4 04/12] video: mxsfb: add missing space after if
+Date: Mon,  7 Dec 2026 17:54:51 +0100
+Message-ID: <20261207165503.1402830-5-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261207165503.1402830-1-dario.binacchi@amarulasolutions.com>
 References: <20261207165503.1402830-1-dario.binacchi@amarulasolutions.com>
@@ -163,63 +162,42 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michael Trimarchi <michael@amarulasolutions.com>
+Fix the checkpatch "space required before the open parenthesis '('"
+errors in mxs_lcd_init().
 
-Current operations structure has provided disable callback, but
-there is no API from dsi_host uclass to use it.
-
-Add this disable host interface, so that dsi bridge can call it
-to disable host
-
-Signed-off-by: Ye Li <ye.li@nxp.com>
-Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 ---
 
-(no changes since v1)
+(no changes since v2)
 
- drivers/video/dsi-host-uclass.c | 10 ++++++++++
- include/dsi_host.h              |  8 ++++++++
- 2 files changed, 18 insertions(+)
+Changes in v2:
+- Add patch, split from "video: Update mxsfb video drivers for
+  iMX8MM/iMX8MN display"
 
-diff --git a/drivers/video/dsi-host-uclass.c b/drivers/video/dsi-host-uclass.c
-index fde275ad7e2e..745991f8dd94 100644
---- a/drivers/video/dsi-host-uclass.c
-+++ b/drivers/video/dsi-host-uclass.c
-@@ -34,6 +34,16 @@ int dsi_host_enable(struct udevice *dev)
- 	return ops->enable(dev);
- }
+ drivers/video/mxsfb.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/video/mxsfb.c b/drivers/video/mxsfb.c
+index 71429a43e064..d7a6214e5a6f 100644
+--- a/drivers/video/mxsfb.c
++++ b/drivers/video/mxsfb.c
+@@ -155,13 +155,13 @@ static void mxs_lcd_init(struct udevice *dev, u32 fb_addr,
+ 		  LCDIF_VDCTRL0_VSYNC_PULSE_WIDTH_UNIT |
+ 		  timings->vsync_len.typ;
  
-+int dsi_host_disable(struct udevice *dev)
-+{
-+	struct dsi_host_ops *ops = dsi_host_get_ops(dev);
-+
-+	if (!ops->disable)
-+		return -ENOSYS;
-+
-+	return ops->disable(dev);
-+}
-+
- UCLASS_DRIVER(dsi_host) = {
- 	.id		= UCLASS_DSI_HOST,
- 	.name		= "dsi_host",
-diff --git a/include/dsi_host.h b/include/dsi_host.h
-index 83f8839db68d..5873ab698d9e 100644
---- a/include/dsi_host.h
-+++ b/include/dsi_host.h
-@@ -70,4 +70,12 @@ int dsi_host_init(struct udevice *dev,
-  */
- int dsi_host_enable(struct udevice *dev);
+-	if(flags & DISPLAY_FLAGS_HSYNC_HIGH)
++	if (flags & DISPLAY_FLAGS_HSYNC_HIGH)
+ 		vdctrl0 |= LCDIF_VDCTRL0_HSYNC_POL;
+-	if(flags & DISPLAY_FLAGS_VSYNC_HIGH)
++	if (flags & DISPLAY_FLAGS_VSYNC_HIGH)
+ 		vdctrl0 |= LCDIF_VDCTRL0_VSYNC_POL;
+ 	if (flags & DISPLAY_FLAGS_PIXDATA_POSEDGE)
+ 		vdctrl0 |= LCDIF_VDCTRL0_DOTCLK_POL;
+-	if(flags & DISPLAY_FLAGS_DE_HIGH)
++	if (flags & DISPLAY_FLAGS_DE_HIGH)
+ 		vdctrl0 |= LCDIF_VDCTRL0_ENABLE_POL;
  
-+/**
-+ * dsi_host_disable
-+ *
-+ * @dev:	dsi host device
-+ * @return 0 if OK, -ve on error
-+ */
-+int dsi_host_disable(struct udevice *dev);
-+
- #endif
+ 	writel(vdctrl0, &regs->hw_lcdif_vdctrl0);
 -- 
 2.43.0
 
