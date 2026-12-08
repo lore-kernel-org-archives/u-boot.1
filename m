@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D205E606A31D
-	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 15:53:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CB7606A33E
+	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 15:53:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=p6rNHvKX;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XC7u1pGk
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Jm0ItoXv;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=L2fDcbYg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 080D860AD2;
-	Tue,  8 Dec 2026 15:53:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A59DA60ADD;
+	Tue,  8 Dec 2026 15:53:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DiB2Bg-bop5S; Tue,  8 Dec 2026 15:53:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EC3E860ACC
+ id EBso1Ehyd9Xd; Tue,  8 Dec 2026 15:53:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9706A60ADE
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796745221;
-	b=ih5+gZB9n3ljk8fZlV07qkKhvpJntEky7T1kjZIYqLD18MHGc25x0jT6eRrm22qMQj4J
-	 hhUex0kYcPqUIbaS+dg9FSNWFK06Dx3CxjZ9qfCCGMnq2+MAzKNih4jpASk0Ydw6Yb6cr
-	 XpnU1H5Fh0FmhKfKKrzhnN8gxS9vSZOqO+4XXA4OKYzxUoUlimTuaukhNRmF3qoYrbef+
-	 hWPJAkXmhehQce0CmFVOyndFxpwiBj+/LNi2Pu8gVVyv7odRyW98RTbysCmjnM6p1Cck7
-	 bcHl2wF2Av5ddowbvZqjg6uFleKlfDc9oKTqI4OZKzw1hlylkOMpcSbUUCD3LWrvVmw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796745224;
+	b=BEhkywgvhjQjUZzZkahVdCLc9hFp9vjbW/JpVgMguUuYf317sBqqsTNwfxKir3pWEbsz
+	 T1xyZvGba3R28jYwwnttbQqBtxKd587xJovGitlcyIBdEqQM1tmIEr9V1hTQy8GrLTfXg
+	 6B0iYP8kLvHE82x/Jy08YAC01waJQyjd5asUWxGM02Pp9KnydlM/0sGstUqrIxY8dAkTs
+	 2pswBCs+CGxINZaM2DlIqTVU8LYcfJWmEZy/ccl1Fpq5COdA3S/aE6BpWCIwExA/Zdx/9
+	 yTvq9IF1Nfg8kpyCYeuvWJWbKFCmg0ETLhOQc0N4g14RQTdvFz5n1Hqm7G02w18jaNw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796745221;
+	c=relaxed/relaxed; t=1796745224;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
-	b=TIlVU7jXflBGbSaJ5iDmIY1b3L/Uvqjh376KpCMEU7/8V8wi+XTlTzKjQ3KPAw0HSe2W
-	 cJQVCfEkO03f79Csc/yKcDpJ65ho81jVkyOzAZko0M6NlooODDfiwuXK1Kmpe/jzm4uSL
-	 MNAjFzbtLreRQ+oGqEFjmuPdtqrz5uhmzMG7m9UObCSWYFRHh/O1JxRUBmFpKml7OKfho
-	 uo7lnse/SYduDJ3H8ZSdugV5WXY27s80Si3gV59337k7kTc0L89I6rmzu/A2rBGzocfQJ
-	 vhYlCrfWm8jQJ4K9NkiwA5GIVP04gMY6p68Pm7DTvcSWxceMJTIgcHKrUdbMgUVwr6w==
+	bh=TdsukrF8jlnR9JI4TJ5+xy6iOo0q6urrOASVQ38M6yI=;
+	b=nWLqgMswUvBxyQgpj4Fb0HSZOn1iiopkbXyo6uTrxal0wCxHkLNKYqbzEwBaU8tscQSU
+	 wZj2WbNm1M0o5YL9IzNn/lbkXGv19oxt5kfW9+iqyV3OI0P6W2y6KYv5MHhzsL5k6Q/iQ
+	 mK9N1YmBUB2p34R7nGY95J/Qgq6SvYge3fvMxFDjn5C412P6rtOqQsu53ljWuiUEcWts3
+	 ffNNe37u39I0Z0kjjQOwtvyth0FwaMgdJDk7a8eVrt3/HzmjVl8DCTzFee4/82rpBX7xP
+	 iU8IVbQHAW3cJm5+L9KWtDZ2GZL+36waLvD683hb43jKIeHBP8sGS4DLEC6LVGT+t5w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796745221;
-	bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
+	d=lists.u-boot-project.org; s=default; t=1796745224;
+	bh=TdsukrF8jlnR9JI4TJ5+xy6iOo0q6urrOASVQ38M6yI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=p6rNHvKX2DdUoNPWZuKnydVwXmCAeBXNQISRYybs4lObSmZ3IcKt4Cch6TKCuKZvH
-	 fQZ3nzyPY01wgvTPDoII3lH7VvZDQAOuscX7AdwAXCfMw+hr0iWTgv/979/x5UnVl8
-	 bR652r7nXC2UqZhBp0lmsiDNPKxodVm/4HvHbwoedY2tmSep0QVAKhX1CwAV4wlS/M
-	 2IXJ5WehpRZeJse1WHMQCfhMQ0gcf8utD7u7Yy9bSORpe0fQVS95d0doR07W/o8qKe
-	 +5kjQgFn0cGm4AsH7ayseHljQJ7V14nRjb/NXNRobW8DXEAvl2XoOC7jklyG4WDrkK
-	 7xqjfgXnBBMIQ==
+	b=Jm0ItoXvT9ouQKvSojotqBLN5LZUHG7Cd24MLx8PkdHoO0is/IrG37oTwpKN09Kuy
+	 knyvEemAb71y34VDAXlX5gha2+Qoh/XAFaZgO9+YodRsNae/dOez4ms39lAMezFhTU
+	 tI+GB/0AwW06zzVzATdAGEtGxMBYrIng2yW8z2GKKCOfDKWT8p3npc0klVLvzAO6vI
+	 G/tAnvQOjbae0ad7tvRoTeuvlgUaMrXYMkf7O8bTgjQLHKMyABgYLvqBhWMoO5XoNT
+	 rrtyEGGiavL9N/qVS+W2HZSvz0lEO5yTpVzX6v3+T0smWTYa3f7pE+nEFNBWEukzoE
+	 ztSmzcst/0fNQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EC3E860ACC;
-	Tue,  8 Dec 2026 15:53:40 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 54E7B317
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9706A60ADE;
+	Tue,  8 Dec 2026 15:53:43 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id E27FB25C
  for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 46EA3405CC
+ by smtp4.osuosl.org (Postfix) with ESMTP id C910140676
  for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id faJRO6w6FW3c for <u-boot@lists.u-boot-project.org>;
- Tue,  8 Dec 2026 15:53:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 64FA6405AE
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bhlxgrR66OQF for <u-boot@lists.u-boot-project.org>;
+ Tue,  8 Dec 2026 15:53:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F21E7405C2
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
  envelope-from=jstephan@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=XC7u1pGk
+ header.a=rsa-sha256 header.s=google header.b=L2fDcbYg
 Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
  [IPv6:2a00:1450:4864:20::329])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 64FA6405AE
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:32 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id F21E7405C2
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:33 +0000 (UTC)
 Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4a5177d78c7so45817625e9.2
- for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 07:53:32 -0800 (PST)
+ 5b1f17b1804b1-4bba5e17cbeso42391575e9.1
+ for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 07:53:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796745211; x=1797350011;
+ d=baylibre.com; s=google; t=1796745212; x=1797350012;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
- b=XC7u1pGkrU4rXcFBpHtZbNlED3sNZNjSqAvVMemC77hUP5+sduI5u/Izhl/SFE/RLq
- U+8KTJT6YgW9Ser4FRTDloDIeRcVrlnP2AAjhS22L5ik43+VW64SuAbSkGoeMTbALuub
- aceC/ltY8F5bdIzj9XOg8JMhMORWdq0YYhAoR07/CCc6O6v/t7Nh99YbDNAU4ebFO6qJ
- 3FFbpsdAvBuc1CV8fMFLODj5bAEHmQmWqGVEzZDEyQm1uL3BZdoutob9RlZeocL2rwFt
- UrIwhSA7L9sVu4NGZE1/L0UOLw8fdMdUtnYzX0rlbqRQH6Y0VqVmwojwzqAl/rlf0WQy
- WTGw==
+ bh=TdsukrF8jlnR9JI4TJ5+xy6iOo0q6urrOASVQ38M6yI=;
+ b=L2fDcbYgC6Hnfk5AGdIt/hJkOFVqiHhcYUn7hm9PTXkU69Z25ptCgmUrMTYWFqraGa
+ a5JbxcVgxHQpHcPziXtIsW58pYY6DRlB9mfBhjdnAPtr0irX9ESKOIKreHM1Sis6b/DI
+ oBcPtYyZTBN1YJD3t/aBgqj2l+KBJqPuATM4fz52M/ECkPUWnf06FwTds2Ce6ooORGfW
+ muD1F09DpYat0TzZODgjWYJKD4aLXpTN5EeIN+RA5taJTMktoFkeT/P9TyfnIRHplwgU
+ FD6sA3yGup1Rs4JWC0ZUyV5X7CD9QJxrbAvnYJaHctfxN2tywvW24aJ56vX6MLc7G7aa
+ 7zMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796745211; x=1797350011;
+ d=1e100.net; s=20260707; t=1796745212; x=1797350012;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
- b=WTFH10AGp9R5DRj5Mlvb+UbvhkVj1PmUepjT1Y8hMgn7THZ49Q28baOfoE4F9kJU7F
- xu4abLAPtzoxoAtTi3gPjbPLqwQkiv0pKrFbnfkkq7yjVyphbyZFTSzdw1uWsg+v1BHX
- V0k4IBmA/iGQiloVMAgmenj2e58oVyot7Hby/Vn23oJTUmcNwEqtOSs4GZePdxkDjIUW
- 9+SKU9UqK9FDZ62hUEnYCB3j9Yjg3tjbrubmJ1LLbZipDL2agI1wO2Lm1y+VqjC+zzCC
- guEwTojFkHCixGOvJ7QzbU4/+fWFqCJYjnd+bgOuqXTzaALygJJvpGm0Uc6vNP09nNUQ
- rGeg==
-X-Gm-Message-State: APuU4Z+3Y/SjEVawuhda7Xe04rywHcJeUKT7wXEqk3KdpJbuYOuT8SF4
- mP9ioiPORHWw+zQcaKHY6TZY21pOgGngjBdNdIvi25i8wLQS9NbSrfwhYcC6vtmn7Jonytj+sZQ
- +LqOGXV4=
-X-Gm-Gg: AZFdTZfYqxj+dvJbY4imaKNsYF8Cc2M7muk2NjiH1n0erV44xnHmC32vOThfI3mgpDh
- ahy6fQTC8Kph+l7iWf8hUKVw81OUdlOXOo/XW83IfLdNmYB4rFUvu6IW7TA4PcqIS9wN9uuPhwT
- zOoNdNmpSpfI8NEvAa1hHTGtV6qH9hLR5s6Hi0JHii5mCzK3wWrbtyciWmRfx3SMIah2uqTnBPC
- oRTjo287iq/WWplAKmnjvhcN1D8i1fVRlQkN7V4wdS0Me4hfgm1dSPGcG7TDJBURj7sPqZmvlsU
- E+FFQ69TXyTVkKwlRODypGfdlSVFhzfJxHhuvxcIKeUO4ahKtt/eUryKhzY7HLFPf0fi+X7uLBf
- 0J51eUdPAExajIL+JXO+d0RWhutx2stffozYzLLdRjO13KAYYJvf1zD8qWCQTIG9EfZ/keMWvzQ
- W6Eef0iHAvhvSIcavYTK1XeVo2hPImeuEruuLLnoV29yvh+qcPsgKjx/TnpMCsWNXpwIczhtZ/K
- Rwocwe9rBHuWxcucktkqWJh1jqleqHtHF6mToSlel0R7FwYnrmfLFECu9+r22vMDVncGS025NMH
- 70PrdOJNrHWFmPU1WZwo6AvqTcnrhBA3q0tsw4riK2Dk7ebsAEN7c+J6KiPEqUutp5lMrvDugZm
- CgIieAxrg1W09oGXp+6uC4yvdYDBD/ThgNghE0Ksv1BPeYdtaFNpMDX4WF9SbzAqIpKFyOTvSIc
- u677cRTzkFeyE=
-X-Received: by 2002:a05:600c:6285:b0:4a2:1a:a116 with SMTP id
- 5b1f17b1804b1-4bbeb60138fmr279893535e9.0.1796745211133; 
+ bh=TdsukrF8jlnR9JI4TJ5+xy6iOo0q6urrOASVQ38M6yI=;
+ b=yP1ylMPUW6Rm7fxswzOGtyMnGq/OmweH4L7K5aNADYfd5sTEI1y8RiEnvUndPiytC9
+ 1HhDMuxl5oIHJRklQf+/XoUqTEOEx9Vk49QV3ZaqNYBUSdOBxpCvaXvgq8TB4r1mkVno
+ 5FQYktFF+GirE2jZDmEgyWZoAEE/uq0bGwz4JKXdUapGoMUe8lDFPIwopIZVC+kUxvFz
+ iJMoyOzZaGpF5wADPLA11BoEIuJhOzmeJw9CHt33oe9pFOEvwaCYTinGPDdJWHBo5ijF
+ MnRecQqMVlT9qMx2NszkhbIl0rnzv2kcAXV9EdnUBsNgWqXpzkjDWSjMkeY3iJcY+SGi
+ vTng==
+X-Gm-Message-State: APuU4Z9jIBi9EWb8OIcu3SLmEO7TGZE/ajDjp71QAFWKG1frpy0DyFYw
+ 0D3hIL/NRc6Tf2mZVcO7jvBhdTCnUNDgFEdmOpOpnme4n0DKsFDMDYdbNAWV9dYtQwsgDURQ9vF
+ uFsSCTgI=
+X-Gm-Gg: AZFdTZcJGn2fIcV5GI1hUDdJwsGJtJ3Lj9PSTCxKwO+e9esr4y+9x0HuNzY/TOcEDP0
+ QSFB/M9QYHXt2KmtGxLEjaRNmYq58goZfI/lgntkfb6n74LYeYAVPM+AG58IIl7KuJf3hZLDJQv
+ zlkkaWXIW7+iExIPR17e3PlZQrQI4w/q9y8vJlHpNw4ehfggT+rbaD3xIlhUzHxbadCKVXjG8Al
+ EasJtudGHXZ4yQMwO05l5hsXCb/t18MEClHAPDDFzzKgDQP5gxYMrGpKJZiGEJE/tW9yeCjsXKv
+ TKyPtpBx0gWu+Wu5V3foh5cJ2ZHCu8qzYBVbyOatD53R7TVVx0Kk6SF5280erW5EKDXqXEOItbu
+ XnUuo9Q04SclgKI+wvlgmjiPaSPVZmqe0if+CSRW0Y1gqJIeKo1//V7G0Kpmp/o6f1eueSPxlKF
+ pkXepI68sX/aP4QBe73jbOlHDatvvDPtDOvKbl4oEVn/5g/DOwwb2zgyrkBV2yUz068senbJial
+ 1vKZMRnRDgVEotpapo2CpRxk4YFqYbCYDlA8xhMwY1AHb+N6OwFsiIkZYelHyINPqAlQNj1WQ7c
+ YMg4WzU1qM1JQNcWccv4tLVIB3SbsUVjy8E+3zd+/ln4J8qPtNF9sHb5GjeYxwCR18xKkzaKfDX
+ u8Xm3emjQi5Ufm6/WvmMLOLlNKSw1AFdeRlmMKemf6XJYz07JxcqoHjTcFe7G7g5xfIcOheR7Q6
+ rGsCymjRMcFw==
+X-Received: by 2002:a05:600c:4743:b0:4bb:5f95:c014 with SMTP id
+ 5b1f17b1804b1-4bbeb8ac513mr267991915e9.19.1796745211581; 
  Tue, 08 Dec 2026 07:53:31 -0800 (PST)
 Received: from [192.168.1.100]
  (2a02-8434-7c41-c701-8278-849f-666b-c282.rev.sfr.net.
  [2a02:8434:7c41:c701:8278:849f:666b:c282])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc07f60385sm107107255e9.4.2026.12.08.07.53.30
+ 5b1f17b1804b1-4bc07f60385sm107107255e9.4.2026.12.08.07.53.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 07:53:30 -0800 (PST)
+ Tue, 08 Dec 2026 07:53:31 -0800 (PST)
 From: Julien Stephan <jstephan@baylibre.com>
-Date: Tue, 08 Dec 2026 16:53:57 +0100
-Subject: [PATCH 3/7] doc: pdfdocs: instruct LaTeX to cope with deeper nesting
+Date: Tue, 08 Dec 2026 16:53:58 +0100
+Subject: [PATCH 4/7] doc: pdfdocs: adjust \headheight for fancyhdr
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-doc-building-v1-3-4e3a406b9748@baylibre.com>
+Message-Id: <20261208-fix-doc-building-v1-4-4e3a406b9748@baylibre.com>
 References: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
 In-Reply-To: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
 To: u-boot@lists.u-boot-project.org
@@ -160,42 +160,44 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some pages nest lists deeper than LaTeX supports by default, making
-pdfdocs fail with:
+Since fancyhdr v4.0, pdfdocs prints the following warning on every
+page:
 
-  ! LaTeX Error: Too deeply nested.
+  Package fancyhdr Warning: \headheight is too small (12.0pt):
+  (fancyhdr)                Make it at least 13.59999pt, for example:
+  (fancyhdr)                \setlength{\headheight}{13.59999pt}.
+  (fancyhdr)                You might also make \topmargin smaller:
+  (fancyhdr)                \addtolength{\topmargin}{-1.59999pt}.
 
-Increase the "maxlistdepth" parameter so LaTeX deals with the deeper
-nesting.
+Silence it by adjusting \headheight and \topmargin in the preamble.
 
-Based on Linux commit 0df8669f69a8 ("docs: Instruct LaTeX to cope with
-deeper nesting").
+Based on Linux commit aa872e0647dc ("docs: pdfdocs: Adjust \headheight
+for fancyhdr").
 
 Signed-off-by: Julien Stephan <jstephan@baylibre.com>
 ---
- doc/conf.py | 4 ++++
- 1 file changed, 4 insertions(+)
+ doc/conf.py | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/doc/conf.py b/doc/conf.py
-index 0d56e4f7c3c..c634e83b815 100644
+index c634e83b815..c2f8140d722 100644
 --- a/doc/conf.py
 +++ b/doc/conf.py
-@@ -360,6 +360,10 @@ latex_elements = {
-     # Latex figure (float) alignment
-     #'figure_align': 'htbp',
+@@ -382,6 +382,9 @@ latex_elements = {
+         \\setsansfont{DejaVu Sans}
+         \\setromanfont{DejaVu Serif}
+         \\setmonofont{DejaVu Sans Mono}
++        % Adjust \\headheight for fancyhdr
++        \\addtolength{\\headheight}{1.6pt}
++        \\addtolength{\\topmargin}{-1.6pt}
+      ''',
+ }
  
-+    # Some of our authors are fond of deep nesting; tell latex to
-+    # cope.
-+    'maxlistdepth': '10',
-+
-     # Don't mangle with UTF-8 chars
-     'inputenc': '',
-     'utf8extra': '',
 
 -- 
 2.56.1
