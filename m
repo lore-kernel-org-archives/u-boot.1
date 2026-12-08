@@ -2,131 +2,154 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF63E606A31D
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 02:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEB2606A31D
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 02:18:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xP6XqNoF
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=i+JPxX6B;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DVzPSYZ0
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8CD86811D3;
-	Wed,  9 Dec 2026 02:18:01 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id DFFE4811DB;
+	Wed,  9 Dec 2026 02:18:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Mi37MmPU4Amd; Wed,  9 Dec 2026 02:17:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A2A2E81121
+ id IgVs6IrGqe8v; Wed,  9 Dec 2026 02:18:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AEFB9810B5
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796782674;
-	b=hB+NrOhvyfAKwaaXVzOPU19o+BX7IvmYNFWvvfq1Wh4eyCUZyg4P+QIYt1/li/beYFfd
-	 49txtXVyljs87K8E4ppchE4MJwXvA0IjU0fXm0FyG8BwBSU0sqYV9UEsHOpyGoFkqxp6e
-	 Pe+nwNnbH4t/8FvZnKr8EoMi63LParDgHgqApcTjzWdHn81rdKmNoyyDQnZnmSRFNQ6Oe
-	 /H9RhZWKnN44PAncIjbQD2ZfdYTkPN3CUrsYzKXN5JWOIdGrRKjkhRvfAXWRL0RmWkME1
-	 MNAotuVcAiAeSJLlNOs7YzD1UJNfVGPX3rbbaRl3SVQWVvLyzUdlGwMni/p51uaThNA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796782677;
+	b=JoFx5A+yMjH4byO+KnAdJtUBj4Wx++Uk5ImcmoTGZVz7T3ieBVSoorPsLHlDhGt3BLgf
+	 XfCTdQmqvqOvYprLQ3Udc1RD2VoyWy7DyH8vBU2sCN1AMCLYdxrfM+O1fzdcnz6ibWFY/
+	 JeGEsuRjaNr4QkRmns4ay2RDQMN6IEQyMamee69IZ3IsfDX0yISW4nZQMuROLh6EsGDlr
+	 9TOJ8ebQYGDJeHAVWIIAJMaeZPMrGMJ4ubzeR93x1oiftlE730khnmuL6GeXW8ExjR0x8
+	 2dPpv4kyY9sPULd8ySX7PU0FHHAgSnfEQ+zl2WeoJFssHDFygRagoSRaohhykqMcbgA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796782674;
+	c=relaxed/relaxed; t=1796782677;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=tgM7NDnXWnklfAv8iDEzJYyyTray74nU/wttGz6jHyo=;
-	b=pZAFr73x1GJEyZlHKoEa6euv65wq9W9Eqe3W5eacfRgwWlTBZw+ngjQF9POAugNLbDDy
-	 dom9yB/OF8OBkDIs5QigXdt9ARG4wJfK/6ESHtmvHjjBAvyukBhcTnq/3nzOcb2bpfq53
-	 zx1WMpv2You9mLUXNXlBNX3hqStH/gQs/Q6w3dbXEQ2ftb+4o0bwtbpqZEEInbGI0VLx/
-	 l0eiYjwa1TaS21U+TqbpbPGcVfwXnuDrvHPgsq6Ked0o5PdaEswFs1cqiTUVvNmtSX5sR
-	 j3SGCt0DBxlHqn9Sj8vJEobjPDIcOmQA4qnTEZj4uOkS5rBYp/FpMQTHtXJVJjnKfIg==
+	bh=M/XCGgNuq7wc/6Eph/TjeQ264lfJ7pjdJBM5p/J2DPs=;
+	b=gcivqnRRyaKdK2A/1yXkWp5BbCuns3RvQogDmUFe6P/3RtTPPNBuyKZywsthCjsdR8am
+	 uo9lQy1TgrF8T9V/BRmhSxXI7XATI5Hax15i7RFS7Np7wudcqOCg3jD8qTFD27IRlZzOS
+	 wzcYOAAHd5DeXDPzY7Qd00sNz+gEpx/zWUK/DTK4NlOtaZHJcuzN+YwSib43OQDlkL19X
+	 AeOGpeMXmec3F6njqdLQblOJimZVnGlXejXFwu3lcr1IxRnNr0QTKf4J0QJdzzQRRu819
+	 Aqm9s06cKN1GiCbd/dyYUJ63mr9Wa+YAYskFQBhdn6IOGp4r2v4xdo+w3S2y2aOGymQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796782674;
-	bh=tgM7NDnXWnklfAv8iDEzJYyyTray74nU/wttGz6jHyo=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	d=lists.u-boot-project.org; s=default; t=1796782677;
+	bh=M/XCGgNuq7wc/6Eph/TjeQ264lfJ7pjdJBM5p/J2DPs=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=xP6XqNoFVcLgjsaRRggs4FJ0Ko9ZszrzK6ScJh80UcAbdlQNuED8K7FjOCBAhu+7d
-	 Ugt5sj/0mAShq9mF6MbCia1Mtd+Kiau8aTCY1/L7OqlOcEsZBzPZtfdX0x2gvd7Va0
-	 seGxDrJV5BH5AYDciaTrLSKrXBhhvgpNAy3q0146ZK3CEG4jkgN9F5OnOIDL62adip
-	 3SUNP6uGhGi5ym4rQjRmdb7p8faZOqf1WhVvwSUzcBemmDC/oXlyN8rdktV0itteul
-	 jazzkosFG2YnxwjY0TjhLmKMAYen9MlhMsp37kRPjmOv08kC48IxNOnvuBiu57EU4/
-	 A3zscVrw+vWpw==
+	b=i+JPxX6BXT8xqU9XsKBBO00FdEw5Z1Ute0w3g7LXwlMO9kFIKIYSCVNL3B1zYjtbP
+	 UVWzZct/rnAUP4B98wm9Lq6OHp0AOEEIEl4CFDrAuhj82bszgOPNE+9Jq5j31CbnJx
+	 XGxl5KEdikx9houQtOWot+vuCUEnfUdlX8xbKbXctg2M1n7fIOSe9vUsAA6vKhTerd
+	 xdDc0R9PmgSBPCsusBjOUvPD4NEjKy8goUueayZRXGBIa7xRb+ioNmBFiI2MkfHJ2G
+	 ljeCIl5FI4KZZEq+vDbp3Jff9L7/3brDHiLInAFOotUgUCpEkEFvT375RB0HM2BK6J
+	 +jTIFSV+Su5iw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A2A2E81121;
-	Wed,  9 Dec 2026 02:17:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 8B8101BF
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 18:22:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id AEFB9810B5;
+	Wed,  9 Dec 2026 02:17:57 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 52C1C25C
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 19:02:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 70F1E402DE
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 18:22:44 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 37020606EA
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 19:02:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UW9sAe-H23w6 for <u-boot@lists.u-boot-project.org>;
- Tue,  8 Dec 2026 18:22:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 835FB4007E
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=74.125.82.41
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=74.125.82.41;
- helo=mail-dl1-f41.google.com; envelope-from=emacsray@gmail.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=none (p=none dis=none) header.from=maskray.me
-Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 835FB4007E
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 18:22:43 +0000 (UTC)
-Received: by mail-dl1-f41.google.com with SMTP id
- a92af1059eb24-15ea896ddc8so102110c88.0
- for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 10:22:43 -0800 (PST)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1Iesg80WAbr8 for <u-boot@lists.u-boot-project.org>;
+ Tue,  8 Dec 2026 19:02:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 844B6606E7
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::333"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::333; helo=mail-ot1-x333.google.com;
+ envelope-from=petedietl@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=DVzPSYZ0
+Received: from mail-ot1-x333.google.com (mail-ot1-x333.google.com
+ [IPv6:2607:f8b0:4864:20::333])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 844B6606E7
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 19:02:49 +0000 (UTC)
+Received: by mail-ot1-x333.google.com with SMTP id
+ 46e09a7af769-864199c81d2so9720a34.0
+ for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 11:02:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796756568; x=1797361368;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=M/XCGgNuq7wc/6Eph/TjeQ264lfJ7pjdJBM5p/J2DPs=;
+ b=DVzPSYZ0eXn65q8d4m4jfBnUtES/dR5yRfPkE4F7bAccMnQhIR6On1JwdvjQKcJQPk
+ Nd8swIDkDnxF7ZlgI14jNS1eNMBGXMXpdIlDypm7J/VkwIUNc1/jG6t7B1iZ78ZBi+hL
+ ba7M0v/uAbP8Qq/WYEEeK2XP+BdH/dV4ESlEBpVmFoHiMpAoG9Yv4pfRdkiCAqZUiLnx
+ BH/iqNUu2o6K6n0rtXtBpT0VCGQok80XVA6vPNengHeJDzsryZ2PcHYnpgKEd1RohXhO
+ m9RPRJG4WNW8nh6c2f/XskxSDM9zbNnysp4llKQwDyMbgtxrfLyNoHSErk0IB5RVTj2p
+ dI+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796754162; x=1797358962;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=tgM7NDnXWnklfAv8iDEzJYyyTray74nU/wttGz6jHyo=;
- b=y3KDDbq2tzIuaXZkVrd1odAYqC+r12s+ifbZMbk0118EbxlDgEVIRHdX69tklHppE4
- yymjq0DKeKbsIHdRfCcqvlcDGP199rNaFkWYi4vuj5a8B9ashKxsIWqRo1g5MYnj6P2B
- sua238+maByPWVIH2eRMntbPJ2TVGhaFmq+CtzBbxpilxo1PHSk1pLBNmoXYMeO9sHR1
- UbBNs/YirW3Up2aqdnGZYVq5xHV+HKQiIv4LwPJ+6QoIZqsllv75yvHkD64a0TZHxK4Z
- nDGagIgWdmRyx+4O+ESXkaTIwC4FrbLzoAj8xqwNglPvHzW3qXDX1UuPF6BOoWmFUOdQ
- I/PA==
-X-Gm-Message-State: APuU4Z9HRLxhNRgdWEWRudpDHOicbLdMBqb8uEtWZtevA6qoQRArZhVY
- B29SS1opKFLgWr1QTLtg8pLUmsCTd61cSuREjPdOQSElG3EySgYlQN1IR2f0dg==
-X-Gm-Gg: AZFdTZc2tnWB+jFqvIyDdlVC7DneeiDdlJbKVraXQ3i4Q2eihMyXdl+++qPV2VBdHfD
- Acj3uIdAYnRoTxWqwpipWIjJ8TyCyfk/dwfcir8Dxe8xseLJldkIypsDRerqcShNW/vfE1cnSCg
- H5DPdexVaMmP4FoPBUirkyxDJhsjkNo0TV6ViFQ2oQpjhUw4V1qAvTsCrOouKagWwlreBMP4qMF
- 9sdCHr0+4gXJddM+MbQwRIilCVreH/oofs393uILPJrNPJ3rP/q5xIBZdQ8OEBcfONQ9ffXwLDD
- gt21C0ZetoMH2cr/xZABJwC2b+W3Dno+bNXaCzPAkdDIfrqxyPDCMvMDkmXo/c/zFpcrBtO9Nno
- /GEkYpqnnIfL1CeVrsVbu7OKigPaUiC337N4Thsh6Kxc/m4W9NSbBXzKto3PuTjNhDzRflt1czN
- pM+gdjdmJ1/toEF5UjVtdfMDqP6UW9sMfczALs6gNELYec5eixmQSeDctwf3L+lTlmsWaPxEXEj
- lxwagDVzmx+I5zHhVrAzSreTc1mWOqy2v/9Da4hiAJiu7mE04iEqkspYXH7MLckL761uz0YmCjh
- Ru5hX/Pzqof5STgC0PvMemgVZdYjzPibu5XQdMZq0SGhkjfI+8jB06esGjNgXaTI+88=
-X-Received: by 2002:a05:7022:ea43:b0:14a:8cff:fbb8 with SMTP id
- a92af1059eb24-1b5fe86a1f3mr4127c88.28.1796754162074; 
- Tue, 08 Dec 2026 10:22:42 -0800 (PST)
-Received: from localhost ([2601:647:4100:10b4::3c9])
+ d=1e100.net; s=20260707; t=1796756568; x=1797361368;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=M/XCGgNuq7wc/6Eph/TjeQ264lfJ7pjdJBM5p/J2DPs=;
+ b=XiKGQOlqnR1odPqA5/y20xFNCLDGE9HWT9AVaYRhM+cQxhlqFdLf6n5JRa1VYkuiCX
+ UgxRRRnoC8S6557ep6nze8X24zqsZl8in9QMnwkyQSLwaGSW+WTSGIkKi5xWb8LoGFIK
+ V81FxmCfPb7YgMzGHIldkYy+hYfbDfMDOv65v0qrXOZm7B/EUU+HfdVpFdlw3J1o4+cf
+ q3AEHl+eQ25U2miTUPtHIHUiaYpzBBUGNYVxZPpIpxblF6uaL32r5qfTtPgHXafOTK1d
+ Hr1blwXOkd7+HsNBRUK9gUwWEmQO/mby3oiSpfMPF2fNp+l5XzlY7CsVSiZb1viNjJzt
+ pfHQ==
+X-Gm-Message-State: APuU4Z83B7YxKo3+FoJxUIxECUPHjmVsQqTgpawKrD0kLAf1+VUwdOjD
+ t9BUOWjSza3J2HVjGVS8e8vbhrRWTlnzsFLmiHAjw+KrIDNzqmrII7mAPllny3VW
+X-Gm-Gg: AZFdTZfg4qruzf65v2qOnnmWqSU9b8nwIZrNpGFfkBS5tB4yfbMw7a5g/KfyeHjPE+U
+ vk95mSSi2AqnuvFyaqxj0UNEhlNlqHat0SLYoeKs6dXHClA1OJA1PeFc/KJui8KUndanTZiQkW8
+ R5gCz599VsV67RMriSE8vOuG1PKTDVHlq716xN4Qmr/+fdBDCPu/rgvzwBcrVOddyKPC++ubSan
+ Lx2QbjRUo8LpJPFt3UOt2mNyfiEIZXrm068qpwTA+H4L6OenDy0GDNIxaqhvQ2FaItUAD9ykMHz
+ n9d5AKDZDds1zbAB/aAOgSryBFaRAfcp2N17kOrhCq/D4+P0LFeXoJQJs9839QBlTFFubIhfriw
+ NlAceE7hLLcZeb8v18yB/ZApDsAZr99Vjkul1sk+34fkdVAcJ5xdjefx/HweFqPSo1PBG6/XN12
+ Yd+v2l4J2CPNmb/NLfP1e7aam7kIJFasM8uLF3APV2zZHeMVvRxpeG8cWab3YNd6/HI1r2P7SV4
+ JDk1kWFzfSc2Y1cYBA675CC9huMWbLJDRhG4pGbUF1FLd0HCllncaO1NZW0ZwbB1qWRRENawBnm
+ wBxB2nRTmWSRqhFAKBvfCvf1EF11xlcdyRtjOnvKMX7bg0C2XWBgVGDjRZ7rV9beBQTK3caWtU9
+ Y/cFbR8ijTDdiWFatoMciZfSLJ4s+4rjK44jWJw==
+X-Received: by 2002:a05:6830:7189:b0:862:c4ae:7fea with SMTP id
+ 46e09a7af769-8643c448915mr204417a34.17.1796756568158; 
+ Tue, 08 Dec 2026 11:02:48 -0800 (PST)
+Received: from pdietl-laptop-wwan.tail2c2307.ts.net ([24.173.47.234])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b5fe6ad149sm95094c88.14.2026.12.08.10.22.41
+ 46e09a7af769-863f81e76bdsm14386227a34.8.2026.12.08.11.02.47
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 08 Dec 2026 10:22:41 -0800 (PST)
-From: Fangrui Song <i@maskray.me>
-Date: Tue, 08 Dec 2026 10:22:29 -0800
-Subject: [PATCH] arm64: Use an OVERLAY command for .rela.dyn and .bss
+ Tue, 08 Dec 2026 11:02:47 -0800 (PST)
+From: Pete Dietl <petedietl@gmail.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Igor Belwon <igor.belwon@mentallysanemainliners.org>,
+ David Lechner <dlechner@baylibre.com>,
+ Julien Stephan <jstephan@baylibre.com>,
+ GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>,
+ Tom Rini <trini@konsulko.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Peng Fan <peng.fan@nxp.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>,
+ Frank Wunderlich <frank-w@public-files.de>
+Subject: [PATCH] arm: dts: mediatek: limit BPI-R3 eMMC to 26 MHz on a 4-bit bus
+Date: Tue,  8 Dec 2026 13:02:43 -0600
+Message-ID: <20261208190243.1025162-1-petedietl@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-lld-overlay-v1-1-ca4541b74ea4@maskray.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBBA0avIrDVpJyLiKmLR6mCkQVoaIu6uW
- L7F/xcE8kwB6uwCT5EDL3OCyjPoRj0PJNgmA0osFcpKOGfFEsk7fQq0BRqURiuJkIrVU8/Hd2v
- a32E3E3Xbu4D7fgC2Kd3LbwAAAA==
-X-Change-ID: 20261208-lld-overlay-2d42b20ba102
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Peter Smith <peter.smith@arm.com>, Fangrui Song <i@maskray.me>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Wed, 09 Dec 2026 02:17:35 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -137,105 +160,59 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-.bss shares memory with .rela.dyn. The script expresses this with the
-(OVERLAY) section type, which makes .bss non-allocatable. GNU ld still
-assigns it the address ADDR(.rela.dyn), but ld.lld gives non-allocatable
-sections address 0, so __bss_start is 0 and U-Boot linked with ld.lld
-does not boot.
+On the BananaPi BPI-R3, mmc0 declares cap-mmc-highspeed and a 200 MHz
+max-frequency, so U-Boot runs the eMMC in High Speed mode at 52 MHz.
+mtk-sd applies no sample tuning below HS200, and on some boards reads at
+52 MHz fail intermittently at every bus width ("mmc fail to send stop
+cmd", then environment and GPT read errors). Because
+mmc_select_mode_and_width() accepts a mode after a single EXT_CSD read,
+most boots settle on 52 MHz and then fail to read the environment and
+the kernel; boots whose check happens to fail fall back to 26 MHz and
+are reliable. The 8-bit bus also fails that check on affected boards,
+even at 26 MHz.
 
-Describe the sharing with an OVERLAY command instead. Both sections
-stay allocatable and start at the same address. Define _end inside
-.rela.dyn, since . after the OVERLAY is past the larger of the two.
+Cap mmc0 at 26 MHz on a 4-bit bus. On an affected board this took eMMC
+boots from failing about two times in three to 20 of 20 soft resets and
+10 of 10 power cycles. U-Boot moves only the environment and the kernel
+image over the eMMC, so the slower bus costs well under a second per
+boot. Linux is unaffected: it uses its own device tree and runs the eMMC
+in HS200/HS400.
 
-With GNU ld, u-boot.bin for qemu_arm64 is unchanged, with and without
-CONFIG_MMU_PGPROT. With ld.lld, qemu_arm64 now boots.
-
-LLM-aided
-
-Signed-off-by: Fangrui Song <i@maskray.me>
+Signed-off-by: Pete Dietl <petedietl@gmail.com>
 ---
-The ld.lld behavior was discussed at
-https://github.com/llvm/llvm-project/issues/202266
+I prepared this patch with an AI assistant (Claude) and reviewed it
+myself. The boot results above are from the same two-line change on
+OpenWrt 24.10's U-Boot 2024.10 (an R3 with a Samsung 8GTF4R eMMC); the
+node is unchanged on main.
 
-ld.lld supports symbol assignments in OVERLAY output sections since
-LLVM 23 [1]. With LLVM 23, a board whose .bss is larger than .rela.dyn
-also needs --hash-style=gnu, because ld.lld may place the orphan .hash
-inside the OVERLAY; LLVM 24 fixes that [2]. An older ld.lld now fails
-at link time instead of producing an image that does not boot.
+🤖 Pete Dietl
 
-[1] https://github.com/llvm/llvm-project/pull/203524
-[2] https://github.com/llvm/llvm-project/pull/250072
----
- arch/arm/cpu/armv8/u-boot.lds | 37 +++++++++++++++++++++----------------
- 1 file changed, 21 insertions(+), 16 deletions(-)
+ arch/arm/dts/mt7986a-bpi-r3-emmc.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/cpu/armv8/u-boot.lds b/arch/arm/cpu/armv8/u-boot.lds
-index 231ab28b..bc6e93f4 100644
---- a/arch/arm/cpu/armv8/u-boot.lds
-+++ b/arch/arm/cpu/armv8/u-boot.lds
-@@ -142,27 +142,32 @@ SECTIONS
- 	. = ALIGN(8);
- 	__image_copy_end = .;
- 
--	.rela.dyn ALIGN(8) : {
--		__rel_dyn_start = .;
--		*(.rela*)
--		__rel_dyn_end = .;
--		. = ALIGN(8);
--	}
--
--	_end = .;
--
- 	/*
-+	 * These sections occupy the same memory, but their lifetimes do
-+	 * not overlap: U-Boot initializes .bss only after applying dynamic
-+	 * relocations and therefore after it doesn't need .rela.dyn any more.
-+	 *
- 	 * arch/arm/lib/crt0_64.S assumes __bss_start - __bss_end % 8 == 0
- 	 */
--	.bss ADDR(.rela.dyn) (OVERLAY) : {
--		__bss_start = .;
--		*(.bss*)
--		. = ALIGN(8);
--		__bss_end = .;
-+	OVERLAY ALIGN(8) : {
-+		.rela.dyn {
-+			__rel_dyn_start = .;
-+			*(.rela*)
-+			__rel_dyn_end = .;
-+			. = ALIGN(8);
-+			/* _end is the image end, which excludes .bss */
-+			_end = .;
-+		}
-+		.bss {
-+			__bss_start = .;
-+			*(.bss*)
-+			. = ALIGN(8);
-+			__bss_end = .;
- #ifdef CONFIG_MMU_PGPROT
--		. = ALIGN(CONSTANT(COMMONPAGESIZE));
-+			. = ALIGN(CONSTANT(COMMONPAGESIZE));
- #endif
--		__end_data = .;
-+			__end_data = .;
-+		}
- 	}
- 
- 	/DISCARD/ : { *(.dynsym) }
-
----
-base-commit: ddb50d58ee013903c11cb9a8f066cfe0b845b842
-change-id: 20261208-lld-overlay-2d42b20ba102
-
-Best regards,
---  
-Fangrui Song <i@maskray.me>
+diff --git a/arch/arm/dts/mt7986a-bpi-r3-emmc.dts b/arch/arm/dts/mt7986a-bpi-r3-emmc.dts
+index 4e2e5262f5..889b0ffb08 100644
+--- a/arch/arm/dts/mt7986a-bpi-r3-emmc.dts
++++ b/arch/arm/dts/mt7986a-bpi-r3-emmc.dts
+@@ -21,8 +21,8 @@
+ &mmc0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&mmc0_pins_default>;
+-	bus-width = <8>;
+-	max-frequency = <200000000>;
++	bus-width = <4>;
++	max-frequency = <26000000>;
+ 	cap-mmc-highspeed;
+ 	cap-mmc-hw-reset;
+ 	vmmc-supply = <&reg_3p3v>;
+-- 
+2.53.0
 
