@@ -1,36 +1,37 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C51F9606A31D
-	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 01:37:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5836606A336
+	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 01:37:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vK4oADIV;
-	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=c4YIcVaC
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=u6xN5s/k;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=OL7/jtk/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8DAC2405E0;
-	Tue,  8 Dec 2026 01:37:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7C42D60808;
+	Tue,  8 Dec 2026 01:37:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4eBkw55nX0bU; Tue,  8 Dec 2026 01:37:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 19E9A405E3
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796693845;
-	b=VPuly1XCP/4nTMTtOM2h8EhHp5QacbH9m0cIWqCI6Q9UdSRiwPeaoSyjlaDwrf+/z67Q
-	 dSWaNrJH4ItE+nzSNKc7Ll+VqHfpPdNzUptMUYZxziOwsuRYyOJjDtLXIhVDacnmE4Pjz
-	 cLQI17Xsk0dvKdVgEkG2qWYxP7Xi2QEOUzJLpu579rxb/Hm7eJ2c7S5pX/DNDV0+Q+wsq
-	 gvDrTbGboHiwtYfrqBOX6SQ32fd+x3GtzEWU5j3aKYgxipZcmVVU/xldQY35bbkWNX5za
-	 vXjU6w8Rjt1zJF4lnb3O6Vw0wKWpF1g2UaI3Qy87mu7VclURKan8XIV2KYKMyEy6OgQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LGEss93mnDEu; Tue,  8 Dec 2026 01:37:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 84E3960727
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796693853;
+	b=Jd2aYKFWTmylJN3zo0D+bRoKbNECMGyrvOzq1TAEqJ71FenV0QSVC8oJgojhBxIjbfk1
+	 GuJJGIfH95Hw1TCzg5aX1DIQKKYg7sNP7pRZisodSoimmh8cGCA91pP7cy5WFUlP5ky0F
+	 lla89j0rNC3CJiR88me+VAFq3cZxhZmAdP+jTnPmQ8KFDB14TuOGOtW8bYwaIkGMFcMJJ
+	 qkyQOuTtOjwdA2jsv+PEaKcHeTU5l9Z+hcPIaxgHTxhykuNoTdo3AeHDkdGqFRHrdVkiz
+	 LnDx2KXpVITZjCBMAcPrq3RP+BKeSqU3J5EqUEDvIGZu5T/M3/UAG/E50jd6ZyqzMnw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796693845;
+	c=relaxed/relaxed; t=1796693853;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
@@ -45,71 +46,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=jf+6qyg7TdKfBZFz+oMihLjyxP8g7GgefSBQCVZPBkE=;
-	b=d80xhvdmo7yEmG5tv7FaA7J0pfWRVRYWbpx74eKS8WG/qYGyUDkXgvgm6JYU20K0oXar
-	 TrFu0u541WnGUHIQWgghsqKnlddBENpZ62FCXVIdxWfFwSBd3nu6nfKXQZsizMs3+gP2x
-	 sy3ZXEP5QM6hOqrfCdPMK0+1quQOWNhCFkZXZ6ExuNWJnDLzsC0U8YG9Qqqw5WYbIh61Q
-	 i+PkBOiqHSUauVcchloDVY7EmhGHi88NuuU8TK1jIQSRB49qmbzCJbHrAg2dsiUqJOB6v
-	 xale45vGvOW8DkbJUrU+nhU+MknQ25gQ49DiRbWEZj5hoTCNwuGy1pev5x4X9R5MYig==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=oVpK8J/1PYjxN7FySE1+od3YRNTgVisW9f9Z6vdHPO4=;
+	b=jUKeCvk+VuQdb5tUcky+C67ns6oYRQwfqes3QbRs0HbU8Nn1gyMvs+Rzi+e4g6UgV3Ka
+	 /1JyG27YjlGJfTcZf3AP0mUl+ZJ9D6XRDMgDa5N2fAUcCv1DKkEteLLY2cQlTLLr3lQM9
+	 1Uj41OLfDuVuCJXCa1BESzb1fTMsc2H3+Fvxb6rG5pUg/HC52cZWDl+H1CmRfT+/h5AA+
+	 YkPU2AuU9yyuzmvGHMV3+9TsfHRbdkE+4CrV+Axi7KvCm1+5ySIxNNpvk5t5f4Tt8BeW7
+	 nnJRmYXiGhVBfLsXPcjx7wNFP1vg27M17qrLGw8+BbxWQEl8JBJYXMJXZDHqXI+0Xsg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=fail header.from=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="OL7/jtk/";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796693845;
-	bh=jf+6qyg7TdKfBZFz+oMihLjyxP8g7GgefSBQCVZPBkE=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=vK4oADIVFN9Mmjqnj/y9RnXdjCuMPbuvLMg58WxwXxjCDWB0zTQ8MjhElMscA4CSq
-	 2Ml+5gEgsZg1KhEqhl/ovBe2P/nNQnQ0np/366jrD+T3WV6hiMDdBsYhtF3PClhKKb
-	 /ZCMVsx8V7MTlhJhglmjB8xFB7UyGz7IaDys6t1OdRtkOIB1ihKD2zc/NBelpKKBhR
-	 k3wAZHtVu7aLQLBvBYzaJrssteK8qep1s45LNca2ZwxAFB+vALIk1zz5SsnYHyFzFP
-	 PK45pjofyhMrXFPSC0L986Dw1dDc4W5J7ITZEZtDIXWkwVuxfUfFPUvMf4Eqqrejgo
-	 ZZ2vBmixMV+YA==
+	d=lists.u-boot-project.org; s=default; t=1796693853;
+	bh=oVpK8J/1PYjxN7FySE1+od3YRNTgVisW9f9Z6vdHPO4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=u6xN5s/kADXOTxGmmCh0R2M5JCJ0EWjP/6XdFPWuzhc41irXwKi+pHY9CYqvpi+fc
+	 OgFRfscnNZAre43d5FcDJYIRzTAsjsXf9jc2JreBDFFepUsk5X+T2JUZ2J6tnN3sRw
+	 +pkMnjzwb5Dc8rpkStZqZW5IYRL6ghQKx48YaB5lA4lbIC+LVrNsOILm0UIlsV0oX0
+	 2lD9H/lEtVE3VbtZRNagvxJD7rZTzzFAmxZKVd5v+8/wIbK+IuKAR1CxYfds2jZZsi
+	 7rtS8ODZQJnly3on457Fc98J+TY+b4RSRbLRsaTW34NlU+nx0oTFD2didfnMFiiHNA
+	 f3SzMXaoguSmw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 19E9A405E3;
-	Tue,  8 Dec 2026 01:37:25 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 7EAC2325
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 84E3960727;
+	Tue,  8 Dec 2026 01:37:33 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 491EE1C6
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 644436071B
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:23 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2EB5960727
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wHFUqwLyBBxb for <u-boot@lists.u-boot-project.org>;
- Tue,  8 Dec 2026 01:37:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 437E660639
+ id BuwlPdjpy94u for <u-boot@lists.u-boot-project.org>;
+ Tue,  8 Dec 2026 01:37:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B3D486071B
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c20f::7"
+ smtp.remote-ip="2a01:111:f403:c201::6"
 Received-SPF: Permerror (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c20f::7;
- helo=osppr02cu001.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c201::6;
+ helo=am0pr02cu008.outbound.protection.outlook.com;
  envelope-from=ye.li@oss.nxp.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=fail (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com
- header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=c4YIcVaC
-Received: from OSPPR02CU001.outbound.protection.outlook.com
- (mail-norwayeastazlp170130007.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c20f::7])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 437E660639
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:20 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com
+ header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256
+ header.s=selector1-NXP1-onmicrosoft-com header.b=OL7/jtk/
+Received: from AM0PR02CU008.outbound.protection.outlook.com
+ (mail-westeuropeazlp170130006.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::6])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id B3D486071B
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 01:37:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jf+6qyg7TdKfBZFz+oMihLjyxP8g7GgefSBQCVZPBkE=;
- b=c4YIcVaCJ0ANYN2VeoOWRHhu8Xr1LFdV0msfJG5TEYz88F7gLSX2vh8YcT8xBbDYSVEf8YOzUsf+RbfxhQGE9l30ca8bWToGnUarbPp1oANhU/5k/bXczG0mq0OZM3Ff9Pe9WHtrG10mWGrZPwy44EHisc2XKR0N+uheiKZ7Tc9OXAjyhTse7L1g/nMbYAj/JX9iBrKY7J8HlXTJmiNe7d5OL4K8xFJxvY30cgkq41JUvdT0i9AShuU+FL/iF6Ud8udW5nTCJI/e5MDJBkzliVYKvYpXCKcHJ0DJm/jzYPq5km68ANARx7iJr6F7lUtzBsVUExzPM7M7d/dPXDQ63A==
+ bh=oVpK8J/1PYjxN7FySE1+od3YRNTgVisW9f9Z6vdHPO4=;
+ b=OL7/jtk/JySstyDZZ4JM7DqE6F+AVQtjX1rL47YUHt8l/DTvx5whODO30GMRqff0yqUjie1gVR+0uzeokM1mtIWEvHWGN5kFb9rHIgoKFSt7oQn8FJSDh9vpNjd5rie4z4jn0V+bz5O1eVQhJ2u3WlAdVqejyspfETZCg/BzlA3ZWXsl2xoeQcpST2P23RovpzCzNfzBkpVLbTzaTnvQu0GIhiq5b9g1MgBvQ9islyBnO39dRvCJzGckYbkphAyUa0bW0kzyRM52MGVocGT9EWDmtKsz8CKilRbuiz1e9ONiem/3lfTOf6nusEHUw/+XIZY+Doc5wUfisXiVnYJb7Q==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from DB7PR04MB5130.eurprd04.prod.outlook.com (2603:10a6:10:14::32)
- by AS8PR04MB9096.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 01:37:16 +0000
+ by PAXPR04MB8896.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 01:37:24 +0000
 Received: from DB7PR04MB5130.eurprd04.prod.outlook.com
  ([fe80::299:61d2:8995:f85b]) by DB7PR04MB5130.eurprd04.prod.outlook.com
  ([fe80::299:61d2:8995:f85b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
- 01:37:15 +0000
+ 01:37:24 +0000
 From: ye.li@oss.nxp.com
 To: festevam@gmail.com,
 	u-boot@lists.u-boot-project.org,
@@ -117,72 +122,74 @@ To: festevam@gmail.com,
 Cc: uboot-imx@nxp.com,
 	alice.guo@nxp.com,
 	ye.li@nxp.com
-Subject: [PATCH v2 1/4] firmware: scmi: add sensor protocol support
-Date: Tue,  8 Dec 2026 09:42:25 +0800
-Message-Id: <20261208014228.2025706-1-ye.li@oss.nxp.com>
+Subject: [PATCH v2 2/4] thermal: add SCMI sensor thermal zone support
+Date: Tue,  8 Dec 2026 09:42:26 +0800
+Message-Id: <20261208014228.2025706-2-ye.li@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261208014228.2025706-1-ye.li@oss.nxp.com>
+References: <20261208014228.2025706-1-ye.li@oss.nxp.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: SI3PR01CA0005.apcprd01.prod.exchangelabs.com
- (2603:1096:4:296::13) To DB7PR04MB5130.eurprd04.prod.outlook.com
- (2603:10a6:10:14::32)
+X-ClientProxiedBy: SI2P153CA0018.APCP153.PROD.OUTLOOK.COM (2603:1096:4:140::9)
+ To AM0PR04MB5121.eurprd04.prod.outlook.com
+ (2603:10a6:208:c1::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB7PR04MB5130:EE_|AS8PR04MB9096:EE_
+X-MS-TrafficTypeDiagnostic: DB7PR04MB5130:EE_|PAXPR04MB8896:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: ea275aae-411d-4055-b36a-d496b8328313
-request-id: 45ddd3ed-1768-48fa-01c5-08df54cbc921
-X-MS-Office365-Filtering-Correlation-Id: 45ddd3ed-1768-48fa-01c5-08df54cbc921
+client-request-id: af9cfbac-5bc0-4013-8cc0-b9e12b186dd0
+request-id: 3859e7dd-a5ef-4242-daa1-08df54cbce99
+X-MS-Office365-Filtering-Correlation-Id: 3859e7dd-a5ef-4242-daa1-08df54cbce99
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|19092799006|366016|376014|1800799024|5023799004|11063799006|6133799003|18002099003|3023799007|10067099003|56012099006|261026130827099003|261026140227099003|261026121527099003|261026135527099003|261028144727099003|261022105027099003|261022113327099003|261021130227099003|261021135927099003|261009223027099003|261021121427099003|261022115727099003|261022075727099003|261021123027099003|261021133027099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: GP8wx4kvliMh6tbfHlljbBJv4t9oPipg3ixWf7WDb69bSzWxhN6grxIqJqnhXjBfC5IaIZPfqWQDjEr1+h2pQ4kmDjfUocrnJNZRXIIsOGBCM0avxvkVZ34ieTHbSd9BVv+pJoaIJUUpU+htrTTYPoTojC4GQJY9LtJBaKgyEST1WxjAExCaQw6bEDaO+5eSwQngkBFo2fYP5MweLkpGt00gyqxmnw+HzuBmnE15mD3CHulXH87HqzRXDZunqyH9edB4xRVHZC3axU7cW/4BX785PxGUGmMn4XsSHgE7hisplQWa+jEKnp92C/o5IPwqEhSc0xwVei9TbzM81eshw+VANHmgqt5Bseva2Pp90m6RTvIseFPf85ybwgMA2CqsHfmYJU8HpVGeUAbQJIo6cbgoIgGor/GNmzBNqGwybYBj5yCaYj2im+6XR2vvrfxyyZS1a05yU3E3nXsA70P90YV7X5BJqGYiNUcIFVDvrbQPmjnDRjEnKDBEwQc0U7gp7GcSsyLsGu9kRJaIMRsPl1keRC1dJE3gxcAyHWLiIQ3djLaAv1moMzda8kqKyDR7zV5XfZx40gS3egL8SHv0gjf4JWM/OMpsDanfpif1OiZtDxLJVtuZA1KlIgidSHZB6rMOpvQCt/XpetuoGIflsrHZOMIPOug/4qvTeLl19YI=
+ ARA:13230040|23010399003|366016|19092799006|1800799024|376014|10067099003|56012099006|261102123227099003|261021121427099003|261009223027099003|261022075727099003|261022105027099003|261026140227099003|261022115727099003|261028144727099003|22082099003|18002099003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: kgQ9y/GVyCayt+VLL14LZNrS/jFNuAFd14/lasNE82TnhxFHXvWF44Ihe7ZIn6Z78sDK1JsrjmheH0AikrcbJafrTQtazQSrQf9vIHwVCOVYZqcs69Nw6lbUaXs3OlUGlSOx95yeK9cVK9quHuvNKAyhZzjp6nrdl7F8Sj24IDE9LIlfsRIT3BISWN2KBqRtXI/x3jbdsYHmnmawCLLgGH8UlmSH7UbOn6AncRfu0glan6FwEdTukU+pn1/deN5GaNa9CeFssQ8hHgWYiaLJmYjm/3BDC4A3lco0DhnhAuco/AETQiZjvAvmpa2ojRuVX7XEwyW8ykU3lTVNGhW0aesV5R4+Wkddf3LroAeQwe2ZjB7mHys/i7R8bQh4iBovlA0bYVBpsB8eex2nu57VRk+QdTuQ9l+fHDFqjUOwzS9+3WGn1BnyTYSiyKg0Q5a9pXuBIVh6TCM+op9tp4VFQ3RLHsPO+eVrloOe6Rz4/WULrsSuqpxMXSFZIroWZ4ruZEF1GP5svuzEIPoZzsgiqPlShbtbyhfglMSFAtMlorNLjuSG2x3JzEA/9qZ7IN/LcsjiYDWqMDi3pcHKZ7lr29tOKex6FpuFHIsUXSwSsI9rgHoAhyD6uN6VEOTPeV0d+6yj/j6l7oXaqlKnatrHnNsEFKttoY1D8/0914+IeF0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(1800799024)(5023799004)(11063799006)(6133799003)(18002099003)(3023799007)(10067099003)(56012099006)(261026130827099003)(261026140227099003)(261026121527099003)(261026135527099003)(261028144727099003)(261022105027099003)(261022113327099003)(261021130227099003)(261021135927099003)(261009223027099003)(261021121427099003)(261022115727099003)(261022075727099003)(261021123027099003)(261021133027099003)(261102123227099003);
+ SFS:(13230040)(23010399003)(366016)(19092799006)(1800799024)(376014)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261009223027099003)(261022075727099003)(261022105027099003)(261026140227099003)(261022115727099003)(261028144727099003)(22082099003)(18002099003)(11063799006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fD5WmKoAbaAaGKuKnkbpAtFsWOhmeKRAiEWkHhQN2rVJdpBeVOBvcg04j2Ca?=
- =?us-ascii?Q?qOJ0AgIZjtSqabHUt48aCndbIYV/vJ1jxo02gDPVha723/4+U//1oB8uJpii?=
- =?us-ascii?Q?+F0fjbZOv6/HglJklhFK0xEOoTeAwBkFjSjYNQfnU4gbrnVWy0i+AqskQzgz?=
- =?us-ascii?Q?b4CzF+qE1mq+4GqXlKn12Z0wlaE1t4mrEaBhQ6WwR4rrg/11ishDp54Tsyrj?=
- =?us-ascii?Q?8fqRKgL6lELfpP1v8zN6snYe5RqQFa2BX5BwouXnov+rV4AtlaJTpd6Mdu5Q?=
- =?us-ascii?Q?N3a1m7dtJCLQUMfDmDQEDc68sLdoqZxgMnO9oOK9HtTRI3jIMJUpWtcnSZ/1?=
- =?us-ascii?Q?zPGDJauUTuYBJwcRGcASsIsa7ubWQzlfRLf/0ZuHYRu5b6+/81yK//V8COmT?=
- =?us-ascii?Q?ZKRAqGxe8exJdeDrZIPI3xHeWIPfb7Txt6XdHSBRuzKwRty82XcbohpddNUv?=
- =?us-ascii?Q?JWPK+qLopX5ggunFd2WF015ivI3s+n3uuHHAgOA3+tiUW1MEznIshxGHKwMX?=
- =?us-ascii?Q?6hmyPmKWaiD7+SU0EsNpYJ5uMzZhyCZDL2t3/LidlVBeGqtOJjQsAnNK9rJr?=
- =?us-ascii?Q?sxWqMy+bAWZKaF/gOruyFuM1afb6BLp5l+lRdkbejLHK5Fj+FiC/FH8P/pu9?=
- =?us-ascii?Q?Qxj0gK+vLJYkHKDVzf4M3FPCGQwZF6OzCYt1j+AyyFPOf3qbgVl87YHsq/QZ?=
- =?us-ascii?Q?3dSsk/6tENMjE8vkAUSfRtYGIwau+QyrwWL1V/cTP4JHv2HGtLhHAhlBDibo?=
- =?us-ascii?Q?PhrPp3ML7abU2CwUiw5TRBSNVKohJFDCADeofiwCbHwtUJkdkIUzFFbtI5yT?=
- =?us-ascii?Q?Yz8zLoAjKsZoQPDH35wl8lATL2/CKaOf1sS6bpILvYOSP9tZkAd7gcPBp1r4?=
- =?us-ascii?Q?u83sqAdsybHGi5liuwO56FC8cHCRfDqJhJCkfMjOzYn2J4RD/Zot6hGZXLu7?=
- =?us-ascii?Q?K2TtHtb/1yW1nYPGxAusnrQMN7AE85u4WHC0OSjDkwBSrlGHgFJQraprNhaa?=
- =?us-ascii?Q?OJAJm5ujWnPSjNW/XqcNutDkSqUQpruhZrDR4JY5nvRTECCBObpK7GSXHRzF?=
- =?us-ascii?Q?Tz3wHmHXB54o6jgmGoKFmO2F80Ir6H98S0/va2gcmS6Ms+T7geBKGAW9ifj5?=
- =?us-ascii?Q?Xqj1+dIh3iiHkDDwHuz9mNtHD/aW+rC1JX6B7aFjSXr4e2n+bPHxg2cMin6w?=
- =?us-ascii?Q?ujrQxZQH2JZ09nSjEwRcP4mkv8NkBevf9Wg44MJ+9seE39HeX53Aj7igsSFD?=
- =?us-ascii?Q?oN35AZQCm2JGQLno5gnVvAAU8Qa7v41DNo7cnPhqEIr2HlHXp6A3qiXSMXzT?=
- =?us-ascii?Q?0yD3I2cDtaUEu9796q4E4fRS689LfmSpL+duYCTfOmB5H3oV0H++KlviyD4n?=
- =?us-ascii?Q?7APkHFByhQ0CKLaS/fl3c5+/AVYPU+eld6yGMYcFoPwGrFPTB7KB7V4aKsmL?=
- =?us-ascii?Q?mIlR9RqYv8ypgAn5hG2oQy0BBnhWYYptB1Na65Qc1oBg4kwdefk7cvdcJUC9?=
- =?us-ascii?Q?nhI6pWCaADzFCCBnPBt0T3DETIz4i+qGOHn1y564pkvkXIZ/4GSJyifvNbdQ?=
- =?us-ascii?Q?MUr9H0d0GWdzkf1lvoqXJLDCz60KDzRP6pz1AdJixd63IcEZOMOXzE7mNCm0?=
- =?us-ascii?Q?nvfLw/l7dMl7Yu9lb8HHGgzhE1usIvlipQu8XBaVG+JCmp7H9fsmRAtCjPcK?=
- =?us-ascii?Q?emQUcOIbMl0N6EIbfzsNAnQJLLuWh37yNZ6KIPI1NdC4lJKRJEtNeVH4kEKP?=
- =?us-ascii?Q?PY2CmTus4Qp6KUepCAZ8r/LgblET7HQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?bkNsQDo1rKbuREWHTHOrHhDVmiYdXkryMz40Nut5X79gd0lWXTDPp+aIO4eN?=
+ =?us-ascii?Q?p0d7Yml7ShxKkd2bmnGmW7IRZWj1KR5aNq5zLUlu87tuIR4gMczDCx/HWzWf?=
+ =?us-ascii?Q?lr+PY5GCZZG/Cjulli+v5GsiVYQRj/uGQ9fg7+pMKSpOfXBa6SRyQD+6MtnT?=
+ =?us-ascii?Q?JBpznug5l8q2y1ld88Qr+Aalpe7PinP6YNxwFqgLp+R50ObKDkFP85dekPKV?=
+ =?us-ascii?Q?GqIlY4/yDDIdaF46+ou1Km0x4HmV5dQ6HElRaUIEFHSHQvwPjkOVIdPROQTo?=
+ =?us-ascii?Q?/Yu8hF+JBtUQolmrsSC2F2n5/4aKjIy6cQHV0j5dbOsghtFuZuh9HrNeqS8n?=
+ =?us-ascii?Q?FDKFGUr/BP6QG37WU22VOV9H94ItOpPpY7ynyrMJQnF4XisGEhIj/EInSOY+?=
+ =?us-ascii?Q?0NGtxQVkd3OLzvoBMwmIBdt/hhBTrc7Zif1skT0LcDth3DWEu9QJZsg+N0ft?=
+ =?us-ascii?Q?7zkywKcT5Bks6MOy1rl+ZKIPCxDhrG5AvrWCc3k/MaynQC7Stk5I2JuIeXKC?=
+ =?us-ascii?Q?wMefyCegedAmwOpuFKEBR/r/vZyrRy9qBeI55hv4nAZftgxWgCDoYK1yPBr7?=
+ =?us-ascii?Q?mMoFvpQispi0K8xqb2yFtlLwLnqy8sbAZwj/5T5ADIGvJ+kpZ3msqd6+PKQO?=
+ =?us-ascii?Q?UJ+/9JOzz+RiGssnGqotEoCEFc+x/ZgPUKGG1hnXVG2TOuUT0k5E1XI8+FqQ?=
+ =?us-ascii?Q?DKt6BmH63I3aIGchWQBcWq8xiItf/HYVzz5xd3ZC4ufaEL7HxKgu7eEKqs6q?=
+ =?us-ascii?Q?qzwZs7ApoF8TCIUUzW0PRVfDHkuJ0Sm/iv6JqMpIASghfruZKVEGuQaYLvCj?=
+ =?us-ascii?Q?nIc1c4F/w67qbji+pciFFpXzBVOiGkg2vkcCj/52EAx+TblEuCK1PpROiemC?=
+ =?us-ascii?Q?eqQ4uYmD/T4lfHF62pBYcirhKGNh6gM3ldCrwAL/SU4JYdIhq5iTTAPnEe1m?=
+ =?us-ascii?Q?rVGWDyqBB2GUcMGUj8FX5JHSn63kqDnnxAPsCYyFAZUFTCVLSzXCs9woCpjg?=
+ =?us-ascii?Q?hntYYGHfIlyYm7t8ymiVvRFnLfIGwfShy46emDWQMzrPD3MM0c1GEMLv9qA/?=
+ =?us-ascii?Q?Q73WVV7zbBUyEpMgrf6ptC2huvaiPqoW2muQppB90UMpJB/XkkRmFAqbxKDd?=
+ =?us-ascii?Q?7tK3zqSu1OgKujFVk0YPZAm2QZvXdP9vHNZSfx7lt8nw7aUtvyeP4Zgjju70?=
+ =?us-ascii?Q?A3wXpCulYOzHXXaGVXCVT2Koaz9XjnFDDZcwfMUEezfdVf64UCkkGOMuuvi9?=
+ =?us-ascii?Q?B7zgTA1yONLpjw7dRwrGHdYhcys+KTVafFYTSFgqd13LA1+i3EaW5YNnpbz0?=
+ =?us-ascii?Q?OMX0qwSGa5QK+yicXPccNYYUqL+dn2Bs8gV1++6cOaouqHSPLsYuD0UY7MKk?=
+ =?us-ascii?Q?nd8ooW3BOIVI9bto+h7E2ObB98AIfFwxihZjXQAKqR3Pv3pOzEkNSyblbjF2?=
+ =?us-ascii?Q?WXAh5gc6IMDhJyDm0d+q1QLUk+y3ys3ouLJqJjdISVJfrlLkT1xyTF943P2s?=
+ =?us-ascii?Q?rFlpMU0mp/3UMDqajl26vaj+uNabAg5kImtoBukOMK03zP1TK6b3ohH/IQ5F?=
+ =?us-ascii?Q?VeW6ddZjwfxzw5aU0aCfBcFO6XEEfnQOnvx2fpcWqAqf1KLFqKlez2mw/CPV?=
+ =?us-ascii?Q?VCpdNaZH0g/D10gYWiYp8RTIZnpMum29wVX392v/AkERT6ztRkFkbKjrZR/p?=
+ =?us-ascii?Q?YjzSKF0uZPPlxC1yjYemJQ1OScXV14lCL4egEw6PS6AQYlZSS3EhvZz7828N?=
+ =?us-ascii?Q?nEi4uetzuGHFzwRMkaCjl/nH2Uehbpg=3D?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 45ddd3ed-1768-48fa-01c5-08df54cbc921
-X-MS-Exchange-CrossTenant-AuthSource: DB7PR04MB5130.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3859e7dd-a5ef-4242-daa1-08df54cbce99
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB5121.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:37:15.7626 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 01:37:23.8164 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CzWAfv2YHRpxD1ZuRXzhMTUSsJq5fWbFDquki9VliMtu9AgPyf6inXaxhKEV1WLAhV8DK64LA7t9xvJmdz3dMEmsrfoSHCfIsBlb+XUE5mU=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9096
+X-MS-Exchange-CrossTenant-UserPrincipalName: ZCBCNZMpdCPreSUscVgB6QedYlCrS1CZiBHH74JZaXt0Qo5Yplk/TZuDIfE0yq3wCqhC98ZDSrm2zwmnoZG63GyE2vABp0oLo8B2keN/TJg=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8896
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -192,627 +199,298 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FORGED_SPF_HELO,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	T_SPF_PERMERROR,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ye Li <ye.li@nxp.com>
 
-Add an SCMI sensor protocol driver with APIs for sensor discovery,
-metadata, scalar readings and configuration. Support Sensor protocol
-versions 1.0, 2 and 3, including paginated descriptor responses.
+Add a thermal driver for DT thermal zones backed by SCMI sensors.
+Use thermal-sensors references to select each zone's sensor ID,
+and require a scalar Celsius sensor.
 
-Register the protocol with the SCMI agent so consumers can access
-sensors independently of the thermal framework.
+Enable the selected sensor and convert readings to millidegrees
+Celsius with overflow checking. Support pre-relocation binding
+without issuing SCMI commands during device binding.
 
 Signed-off-by: Ye Li <ye.li@nxp.com>
 ---
 Changes in v2:
- - Resolve conflicts in include/scmi_protocols.h
  - Remove Assisted-by 
 
- drivers/firmware/scmi/Kconfig             |  11 +
- drivers/firmware/scmi/Makefile            |   1 +
- drivers/firmware/scmi/scmi_agent-uclass.c |  10 +
- drivers/firmware/scmi/sensor.c            | 335 ++++++++++++++++++++++
- include/scmi_agent-uclass.h               |   5 +
- include/scmi_protocols.h                  |  69 +++++
- include/scmi_sensor.h                     |  65 +++++
- 7 files changed, 496 insertions(+)
- create mode 100644 drivers/firmware/scmi/sensor.c
- create mode 100644 include/scmi_sensor.h
+ drivers/firmware/scmi/sensor.c |  11 ++
+ drivers/thermal/Kconfig        |  12 +++
+ drivers/thermal/Makefile       |   1 +
+ drivers/thermal/scmi_thermal.c | 185 +++++++++++++++++++++++++++++++++
+ 4 files changed, 209 insertions(+)
+ create mode 100644 drivers/thermal/scmi_thermal.c
 
-diff --git a/drivers/firmware/scmi/Kconfig b/drivers/firmware/scmi/Kconfig
-index 64bc9aef5af..85b73d462d9 100644
---- a/drivers/firmware/scmi/Kconfig
-+++ b/drivers/firmware/scmi/Kconfig
-@@ -43,6 +43,17 @@ config SCMI_AGENT_OPTEE
- 	  Enable the SCMI communication channel based on OP-TEE transport
- 	  for compatible "linaro,scmi-optee".
- 
-+config SCMI_SENSOR
-+	bool "Enable SCMI sensor protocol"
-+	depends on SCMI_FIRMWARE
-+	help
-+	  Provide generic discovery, signed scalar readings and configuration
-+	  for SCMI sensors, independently of the thermal adapter. Axis metadata
-+	  is retained, but axis descriptions and readings are not implemented.
-+	  Firmware must paginate descriptor responses within a 100-byte
-+	  payload, compatible with a 128-byte SMT channel. This is a platform
-+	  payload limit, not a limit on the total number of sensors.
-+
- config SCMI_ID_VENDOR_80
- 	bool
- 
-diff --git a/drivers/firmware/scmi/Makefile b/drivers/firmware/scmi/Makefile
-index 761d89a1161..75ee44520d4 100644
---- a/drivers/firmware/scmi/Makefile
-+++ b/drivers/firmware/scmi/Makefile
-@@ -1,5 +1,6 @@
- obj-y	+= scmi_agent-uclass.o
- obj-y	+= base.o
-+obj-$(CONFIG_SCMI_SENSOR)		+= sensor.o
- obj-y	+= smt.o
- obj-$(CONFIG_SCMI_AGENT_SMCCC)		+= smccc_agent.o
- obj-$(CONFIG_SCMI_AGENT_MAILBOX)	+= mailbox_agent.o
-diff --git a/drivers/firmware/scmi/scmi_agent-uclass.c b/drivers/firmware/scmi/scmi_agent-uclass.c
-index 9159e59385b..42d1359db46 100644
---- a/drivers/firmware/scmi/scmi_agent-uclass.c
-+++ b/drivers/firmware/scmi/scmi_agent-uclass.c
-@@ -111,6 +111,11 @@ struct udevice *scmi_get_protocol(struct udevice *dev,
- 		proto = priv->pinctrl_dev;
- 		break;
- #endif
-+#if IS_ENABLED(CONFIG_SCMI_SENSOR)
-+	case SCMI_PROTOCOL_ID_SENSOR:
-+		proto = priv->sensor_dev;
-+		break;
-+#endif
- #if IS_ENABLED(CONFIG_SCMI_ID_VENDOR_80)
- 	case SCMI_PROTOCOL_ID_VENDOR_80:
- 		proto = priv->vendor_dev_80;
-@@ -189,6 +194,11 @@ static int scmi_add_protocol(struct udevice *dev,
- 		priv->pinctrl_dev = proto;
- 		break;
- #endif
-+#if IS_ENABLED(CONFIG_SCMI_SENSOR)
-+	case SCMI_PROTOCOL_ID_SENSOR:
-+		priv->sensor_dev = proto;
-+		break;
-+#endif
- #if IS_ENABLED(CONFIG_SCMI_ID_VENDOR_80)
- 	case SCMI_PROTOCOL_ID_VENDOR_80:
- 		priv->vendor_dev_80 = proto;
 diff --git a/drivers/firmware/scmi/sensor.c b/drivers/firmware/scmi/sensor.c
-new file mode 100644
-index 00000000000..4d22287d15e
---- /dev/null
+index 4d22287d15e..03fe3189742 100644
+--- a/drivers/firmware/scmi/sensor.c
 +++ b/drivers/firmware/scmi/sensor.c
-@@ -0,0 +1,335 @@
+@@ -8,6 +8,7 @@
+ #include <scmi_agent-uclass.h>
+ #include <scmi_sensor.h>
+ #include <asm/unaligned.h>
++#include <dm/lists.h>
+ #include <linux/errno.h>
+ 
+ /*
+@@ -296,6 +297,15 @@ int scmi_sensor_enable(struct udevice *dev, u32 id)
+ 	return scmi_sensor_config_set(dev, id, config);
+ }
+ 
++static int scmi_sensor_bind(struct udevice *dev)
++{
++	if (IS_ENABLED(CONFIG_SCMI_THERMAL))
++		device_bind_driver(dev, "scmi_thermal_zones",
++				   "scmi_thermal_zones", NULL);
++
++	return 0;
++}
++
+ static int scmi_sensor_probe(struct udevice *dev)
+ {
+ 	struct scmi_sensor_priv *priv = dev_get_priv(dev);
+@@ -322,6 +332,7 @@ static int scmi_sensor_probe(struct udevice *dev)
+ U_BOOT_DRIVER(scmi_sensor) = {
+ 	.name = "scmi_sensor",
+ 	.id = UCLASS_NOP,
++	.bind = scmi_sensor_bind,
+ 	.probe = scmi_sensor_probe,
+ 	.flags = DM_FLAG_PRE_RELOC,
+ 	.priv_auto = sizeof(struct scmi_sensor_priv),
+diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
+index 3b7e807a024..54301eea6d0 100644
+--- a/drivers/thermal/Kconfig
++++ b/drivers/thermal/Kconfig
+@@ -8,6 +8,18 @@ config DM_THERMAL
+ 
+ if DM_THERMAL
+ 
++config SCMI_THERMAL
++	bool "Thermal adapter for SCMI sensors"
++	depends on SCMI_FIRMWARE
++	select SCMI_SENSOR
++	help
++	  Bind enabled /thermal-zones nodes directly under their SCMI sensor
++	  protocol device. The provider needs #thermal-sensor-cells = <1>, and
++	  each zone must reference one SCMI sensor ID in thermal-sensors.
++	  At probe time, discover that ID, require a scalar Celsius sensor and
++	  enable it. Readings are in millidegrees Celsius. Missing zones create
++	  no thermal devices; other sensor types remain usable through SCMI.
++
+ config IMX_THERMAL
+ 	bool "Temperature sensor driver for Freescale i.MX SoCs"
+ 	depends on MX6 || MX7
+diff --git a/drivers/thermal/Makefile b/drivers/thermal/Makefile
+index 475026a5ab2..530e7d1a1cb 100644
+--- a/drivers/thermal/Makefile
++++ b/drivers/thermal/Makefile
+@@ -4,6 +4,7 @@
+ # Author: Nitin Garg <nitin.garg@freescale.com>
+ 
+ obj-$(CONFIG_DM_THERMAL) += thermal-uclass.o
++obj-$(CONFIG_SCMI_THERMAL) += scmi_thermal.o
+ obj-$(CONFIG_IMX_SCU_THERMAL) += imx_scu_thermal.o
+ obj-$(CONFIG_IMX_THERMAL) += imx_thermal.o
+ obj-$(CONFIG_IMX_TMU) += imx_tmu.o
+diff --git a/drivers/thermal/scmi_thermal.c b/drivers/thermal/scmi_thermal.c
+new file mode 100644
+index 00000000000..b5b6b810098
+--- /dev/null
++++ b/drivers/thermal/scmi_thermal.c
+@@ -0,0 +1,185 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright 2026 NXP
 + */
 +
 +#include <dm.h>
-+#include <scmi_agent.h>
-+#include <scmi_agent-uclass.h>
++#include <limits.h>
++#include <dm/device-internal.h>
++#include <dm/device_compat.h>
++#include <dm/read.h>
++#include <thermal.h>
 +#include <scmi_sensor.h>
-+#include <asm/unaligned.h>
 +#include <linux/errno.h>
++#include <linux/math64.h>
 +
-+/*
-+ * Use one response page, not a buffer for the complete sensor list. A
-+ * 100-byte payload fits a 128-byte SMT channel including its 28-byte header.
-+ * Firmware must paginate within this payload limit; it is not a limit on
-+ * the total number of sensors or a requested descriptor count.
-+ */
-+#define SCMI_SENSOR_PAGE_SIZE	100
-+#define SCMI_SENSOR_DESC_SIZE	28
-+
-+struct scmi_sensor_priv {
-+	u32 version;
++struct scmi_thermal_plat {
++	u32 id;
 +};
 +
-+/* Decode status even for a status-only error response. Never inspect fields
-+ * outside the actual payload, even when the transport buffer is larger.
++struct scmi_thermal_priv {
++	struct scmi_sensor_info sensor;
++	bool found;
++};
++
++static int scmi_thermal_sensor_id(ofnode zone, ofnode provider, u32 *id)
++{
++	struct ofnode_phandle_args args;
++	int len, ret;
++
++	/* Exactly one phandle and one ID; reject partial trailing cells too. */
++	if (!ofnode_get_property(zone, "thermal-sensors", &len))
++		return -ENOENT;
++	if (len != 2 * sizeof(u32))
++		return -EINVAL;
++
++	ret = ofnode_parse_phandle_with_args(zone, "thermal-sensors",
++					     "#thermal-sensor-cells", 0, 0, &args);
++	if (ret)
++		return ret;
++	if (!ofnode_equal(args.node, provider) || args.args_count != 1)
++		return -EINVAL;
++	*id = args.args[0];
++
++	return 0;
++}
++
++static int scmi_thermal_of_to_plat(struct udevice *dev)
++{
++	struct scmi_thermal_plat *plat = dev_get_plat(dev);
++
++	return scmi_thermal_sensor_id(dev_ofnode(dev), dev_ofnode(dev->parent),
++				      &plat->id);
++}
++
++/* Convert using unsigned magnitude, including S64_MIN. This avoids signed
++ * overflow and gives truncation toward zero for negative division.
 + */
-+static int sensor_xfer(struct udevice *dev, u32 command, const void *in,
-+		       size_t in_size, void *out, size_t capacity,
-+		       size_t minimum, size_t *actual)
++static int scmi_thermal_convert(s64 value, int exponent, int *temp)
 +{
-+	struct scmi_msg msg = {
-+		.protocol_id = SCMI_PROTOCOL_ID_SENSOR,
-+		.message_id = command,
-+		.in_msg = (u8 *)in,
-+		.in_msg_sz = in_size,
-+		.out_msg = out,
-+		.out_msg_sz = capacity,
-+	};
-+	int ret;
++	bool negative = value < 0;
++	u64 magnitude = negative ? 0ULL - (u64)value : (u64)value;
++	u64 limit = negative ? (u64)INT_MAX + 1 : INT_MAX;
++	u64 divisor = 1;
++	int scale;
 +
-+	ret = devm_scmi_process_msg(dev, &msg);
-+	if (ret)
-+		return ret;
-+	if (msg.out_msg_sz < sizeof(u32) || msg.out_msg_sz > capacity)
-+		return -EPROTO;
-+	ret = scmi_to_linux_errno((s32)get_unaligned_le32(out));
-+	if (ret)
-+		return ret;
-+	if (msg.out_msg_sz < minimum)
-+		return -EPROTO;
-+	if (actual)
-+		*actual = msg.out_msg_sz;
-+
-+	return 0;
-+}
-+
-+static bool sensor_is_legacy(struct udevice *dev)
-+{
-+	struct scmi_sensor_priv *priv = dev_get_priv(dev);
-+
-+	return priv->version == 0x10000;
-+}
-+
-+int scmi_sensor_get_count(struct udevice *dev, u16 *count)
-+{
-+	u8 out[sizeof(struct scmi_sensor_protocol_attrs_out)] = { 0 };
-+	int ret;
-+
-+	if (!count)
++	if (!temp || exponent < -16 || exponent > 15)
 +		return -EINVAL;
-+	ret = sensor_xfer(dev, SCMI_PROTOCOL_ATTRIBUTES, NULL, 0, out,
-+			  sizeof(out), sizeof(out), NULL);
-+	if (!ret)
-+		*count = get_unaligned_le16(out + 4);
-+
-+	return ret;
-+}
-+
-+static int sensor_decode(struct udevice *dev, const u8 *buf, size_t size,
-+			 struct scmi_sensor_info *info, size_t *used)
-+{
-+	struct scmi_sensor_info desc = { 0 };
-+	size_t length = SCMI_SENSOR_DESC_SIZE;
-+	int exponent;
-+
-+	if (size < length)
-+		return -EPROTO;
-+	desc.id = get_unaligned_le32(buf);
-+	desc.attr_low = get_unaligned_le32(buf + 4);
-+	desc.attr_high = get_unaligned_le32(buf + 8);
-+	memcpy(desc.name, buf + 12, SCMI_SENSOR_NAME_LEN);
-+	desc.type = desc.attr_high & 0xff;
-+	exponent = (desc.attr_high >> 11) & 0x1f;
-+	desc.exponent = exponent >= 16 ? exponent - 32 : exponent;
-+	if (!sensor_is_legacy(dev)) {
-+		desc.has_axes = !!(desc.attr_high & SCMI_SENSOR_HAS_AXES);
-+		if (desc.has_axes) {
-+			desc.num_axes = (desc.attr_high >> 16) & 0x3f;
-+			if (!desc.num_axes)
-+				return -EPROTO;
++	scale = exponent + 3;
++	if (scale >= 0) {
++		while (scale--) {
++			if (magnitude > div64_u64(limit, 10))
++				return -ERANGE;
++			magnitude *= 10;
 +		}
-+		desc.extended = !!(desc.attr_low & SCMI_SENSOR_EXT_ATTRS);
-+		if (desc.extended) {
-+			length += 4;
-+			if (!desc.has_axes)
-+				length += 20;
-+			if (size < length)
-+				return -EPROTO;
-+			desc.power = get_unaligned_le32(buf + 28);
-+			if (!desc.has_axes) {
-+				desc.resolution = get_unaligned_le32(buf + 32);
-+				desc.min_range = (s64)get_unaligned_le64(buf + 36);
-+				desc.max_range = (s64)get_unaligned_le64(buf + 44);
-+			}
-+		}
++	} else {
++		while (scale++)
++			divisor *= 10;
++		magnitude = div64_u64(magnitude, divisor);
 +	}
-+	*info = desc;
-+	*used = length;
-+
-+	return 0;
-+}
-+
-+/* Validate the whole page before returning metadata to consumers. */
-+static int sensor_page(struct udevice *dev, u32 index, u16 total, u8 *buf,
-+		       size_t capacity, u16 *returned, u16 *left,
-+		       size_t *length)
-+{
-+	struct scmi_sensor_description_in in;
-+	struct scmi_sensor_info info;
-+	u32 flags, count, remaining;
-+	size_t offset = 8, used, size;
-+	int ret;
-+	u32 i;
-+
-+	put_unaligned_le32(index, &in.index);
-+	memset(buf, 0, capacity);
-+	ret = sensor_xfer(dev, SCMI_SENSOR_DESCRIPTION_GET, &in, sizeof(in),
-+			  buf, capacity, 8, &size);
-+	if (ret)
-+		return ret;
-+	flags = get_unaligned_le32(buf + 4);
-+	count = flags & 0xfff;
-+	remaining = flags >> 16;
-+	if (!count || index >= total || count > total - index ||
-+	    remaining != total - index - count)
-+		return -EPROTO;
-+	for (i = 0; i < count; i++) {
-+		ret = sensor_decode(dev, buf + offset, size - offset, &info,
-+				    &used);
-+		if (ret)
-+			return ret;
-+		offset += used;
-+	}
-+	if (offset != size)
-+		return -EPROTO;
-+	*returned = count;
-+	*left = remaining;
-+	*length = size;
-+
-+	return 0;
-+}
-+
-+int scmi_sensor_get_info(struct udevice *dev, u32 index,
-+			 struct scmi_sensor_info *info)
-+{
-+	struct scmi_sensor_info desc;
-+	u8 buf[SCMI_SENSOR_PAGE_SIZE];
-+	u16 total, returned, remaining;
-+	size_t size, used;
-+	int ret;
-+
-+	if (!info)
-+		return -EINVAL;
-+	ret = scmi_sensor_get_count(dev, &total);
-+	if (ret)
-+		return ret;
-+	if (index >= total)
++	if (magnitude > limit)
 +		return -ERANGE;
-+	ret = sensor_page(dev, index, total, buf, sizeof(buf), &returned,
-+			  &remaining, &size);
-+	if (!ret)
-+		ret = sensor_decode(dev, buf + 8, size - 8, &desc, &used);
-+	if (!ret)
-+		*info = desc;
-+
-+	return ret;
-+}
-+
-+int scmi_sensor_discover(struct udevice *dev,
-+			 int (*visit)(const struct scmi_sensor_info *info, void *ctx),
-+			 void *ctx)
-+{
-+	struct scmi_sensor_info info;
-+	u8 buf[SCMI_SENSOR_PAGE_SIZE];
-+	u16 total, returned, remaining;
-+	u32 index = 0;
-+	size_t size, offset, used;
-+	int ret, i;
-+
-+	if (!visit)
-+		return -EINVAL;
-+	ret = scmi_sensor_get_count(dev, &total);
-+	if (ret || !total)
-+		return ret;
-+	do {
-+		ret = sensor_page(dev, index, total, buf, sizeof(buf), &returned,
-+				  &remaining, &size);
-+		if (ret)
-+			return ret;
-+		offset = 8;
-+		for (i = 0; i < returned; i++) {
-+			ret = sensor_decode(dev, buf + offset, size - offset,
-+					    &info, &used);
-+			if (ret)
-+				return ret;
-+			offset += used;
-+			ret = visit(&info, ctx);
-+			if (ret)
-+				return ret > 0 ? 0 : ret;
-+		}
-+		index += returned;
-+	} while (remaining);
++	if (negative && magnitude == (u64)INT_MAX + 1)
++		*temp = INT_MIN;
++	else
++		*temp = negative ? -(int)magnitude : (int)magnitude;
 +
 +	return 0;
 +}
 +
-+int scmi_sensor_read(struct udevice *dev, const struct scmi_sensor_info *info,
-+		     s64 *value)
++static int scmi_thermal_get_temp(struct udevice *dev, int *temp)
 +{
-+	struct scmi_sensor_reading_in in = { 0 };
-+	u8 out[sizeof(struct scmi_sensor_reading_out)] = { 0 };
-+	size_t size = sensor_is_legacy(dev) ? 12 : sizeof(out);
++	struct scmi_thermal_priv *priv = dev_get_priv(dev);
++	s64 value;
 +	int ret;
 +
-+	if (!info || !value)
++	if (!temp)
 +		return -EINVAL;
-+	if (info->has_axes)
-+		return -EOPNOTSUPP;
-+	put_unaligned_le32(info->id, &in.id);
-+	ret = sensor_xfer(dev, SCMI_SENSOR_READING_GET, &in, sizeof(in),
-+			  out, size, size, NULL);
-+	if (!ret)
-+		*value = (s64)get_unaligned_le64(out + 4);
++	ret = scmi_sensor_read(dev->parent, &priv->sensor, &value);
++	if (ret)
++		return ret;
 +
-+	return ret;
++	return scmi_thermal_convert(value, priv->sensor.exponent, temp);
 +}
 +
-+int scmi_sensor_config_get(struct udevice *dev, u32 id, u32 *config)
++static int scmi_thermal_find(const struct scmi_sensor_info *info, void *ctx)
 +{
-+	u32 in;
-+	u8 out[sizeof(struct scmi_sensor_config_out)] = { 0 };
-+	int ret;
++	struct scmi_thermal_priv *priv = ctx;
 +
-+	if (!config)
-+		return -EINVAL;
-+	if (sensor_is_legacy(dev))
-+		return -EOPNOTSUPP;
-+	put_unaligned_le32(id, &in);
-+	ret = sensor_xfer(dev, SCMI_SENSOR_CONFIG_GET, &in, sizeof(in),
-+			  out, sizeof(out), sizeof(out), NULL);
-+	if (!ret)
-+		*config = get_unaligned_le32(out + 4);
-+
-+	return ret;
-+}
-+
-+int scmi_sensor_config_set(struct udevice *dev, u32 id, u32 config)
-+{
-+	struct scmi_sensor_config_in in;
-+	u32 out = 0;
-+
-+	if (sensor_is_legacy(dev))
-+		return -EOPNOTSUPP;
-+	put_unaligned_le32(id, &in.id);
-+	put_unaligned_le32(config, &in.config);
-+	return sensor_xfer(dev, SCMI_SENSOR_CONFIG_SET, &in, sizeof(in),
-+			   &out, sizeof(out), sizeof(out), NULL);
-+}
-+
-+int scmi_sensor_enable(struct udevice *dev, u32 id)
-+{
-+	u32 config;
-+	int ret;
-+
-+	if (sensor_is_legacy(dev))
++	if (info->id != priv->sensor.id)
 +		return 0;
-+	ret = scmi_sensor_config_get(dev, id, &config);
-+	if (ret)
-+		return ret;
-+	if (config & SCMI_SENSOR_CFG_ENABLE)
-+		return 0;
-+	config = (config & SCMI_SENSOR_CFG_TIMESTAMP) | SCMI_SENSOR_CFG_ENABLE;
++	if (info->has_axes || info->type != SCMI_SENSOR_TYPE_CELSIUS)
++		return -ENODEV;
++	priv->sensor = *info;
++	priv->found = true;
 +
-+	return scmi_sensor_config_set(dev, id, config);
++	return 1;
 +}
 +
-+static int scmi_sensor_probe(struct udevice *dev)
++static int scmi_thermal_probe(struct udevice *dev)
 +{
-+	struct scmi_sensor_priv *priv = dev_get_priv(dev);
-+	u8 out[sizeof(struct scmi_protocol_version_out)] = { 0 };
-+	u32 version;
++	struct scmi_thermal_plat *plat = dev_get_plat(dev);
++	struct scmi_thermal_priv *priv = dev_get_priv(dev);
 +	int ret;
 +
-+	ret = devm_scmi_of_get_channel(dev);
++	priv->sensor.id = plat->id;
++	priv->found = false;
++	ret = scmi_sensor_discover(dev->parent, scmi_thermal_find, priv);
 +	if (ret)
 +		return ret;
-+	ret = sensor_xfer(dev, SCMI_PROTOCOL_VERSION, NULL, 0, out,
-+			  sizeof(out), sizeof(out), NULL);
-+	if (ret)
-+		return ret;
-+	version = get_unaligned_le32(out + 4);
-+	if (version != 0x10000 && (version >> 16) != 2 &&
-+	    (version >> 16) != 3)
-+		return -EPROTONOSUPPORT;
-+	priv->version = version;
++	if (!priv->found)
++		return -ENODEV;
 +
-+	return 0;
++	return scmi_sensor_enable(dev->parent, priv->sensor.id);
 +}
 +
-+U_BOOT_DRIVER(scmi_sensor) = {
-+	.name = "scmi_sensor",
-+	.id = UCLASS_NOP,
-+	.probe = scmi_sensor_probe,
++static const struct dm_thermal_ops scmi_thermal_ops = {
++	.get_temp = scmi_thermal_get_temp,
++};
++
++U_BOOT_DRIVER(scmi_thermal) = {
++	.name = "scmi_thermal",
++	.id = UCLASS_THERMAL,
++	.ops = &scmi_thermal_ops,
++	.probe = scmi_thermal_probe,
++	.of_to_plat = scmi_thermal_of_to_plat,
 +	.flags = DM_FLAG_PRE_RELOC,
-+	.priv_auto = sizeof(struct scmi_sensor_priv),
++	.plat_auto = sizeof(struct scmi_thermal_plat),
++	.priv_auto = sizeof(struct scmi_thermal_priv),
 +};
 +
-+static const struct scmi_proto_match scmi_sensor_match[] = {
-+	{ .proto_id = SCMI_PROTOCOL_ID_SENSOR },
-+	{ }
++static int scmi_thermal_zones_bind(struct udevice *dev)
++{
++	ofnode provider = dev_ofnode(dev->parent);
++	ofnode zones = ofnode_path("/thermal-zones");
++	ofnode zone;
++	int ret;
++
++	if (!ofnode_valid(zones) || !ofnode_is_enabled(zones))
++		return 0;
++	ofnode_for_each_subnode(zone, zones) {
++		if (!ofnode_is_enabled(zone))
++			continue;
++		/* Ignore zones belonging to another thermal provider. */
++		if (!ofnode_equal(ofnode_parse_phandle(zone, "thermal-sensors", 0),
++				  provider))
++			continue;
++		ret = device_bind_with_driver_data(dev->parent,
++						   DM_DRIVER_GET(scmi_thermal),
++						   ofnode_get_name(zone), 0, zone,
++						   NULL);
++		/* Keep the protocol and other zones usable if one bind fails. */
++		if (ret)
++			dev_err(dev, "Error binding thermal zone %s: %d\n",
++				ofnode_get_name(zone), ret);
++	}
++
++	return 0;
++}
++
++U_BOOT_DRIVER(scmi_thermal_zones) = {
++	.name = "scmi_thermal_zones",
++	.id = UCLASS_NOP,
++	.bind = scmi_thermal_zones_bind,
++	.flags = DM_FLAG_PRE_RELOC,
 +};
-+
-+U_BOOT_SCMI_PROTO_DRIVER(scmi_sensor, scmi_sensor_match);
-diff --git a/include/scmi_agent-uclass.h b/include/scmi_agent-uclass.h
-index c9d77ad8ec7..2d34851f2de 100644
---- a/include/scmi_agent-uclass.h
-+++ b/include/scmi_agent-uclass.h
-@@ -1,6 +1,7 @@
- /* SPDX-License-Identifier: GPL-2.0+ */
- /*
-  * Copyright (C) 2019-2020 Linaro Limited.
-+ * Copyright 2026 NXP
-  */
- #ifndef _SCMI_AGENT_UCLASS_H
- #define _SCMI_AGENT_UCLASS_H
-@@ -28,6 +29,7 @@ struct scmi_channel;
-  * @resetdom_dev:	SCMI reset domain protocol device
-  * @voltagedom_dev:	SCMI voltage domain protocol device
-  * @pinctrl_dev:	SCMI pin control protocol device
-+ * @sensor_dev:		SCMI sensor protocol device
-  */
- struct scmi_agent_priv {
- 	u32 version;
-@@ -55,6 +57,9 @@ struct scmi_agent_priv {
- #if IS_ENABLED(CONFIG_PINCTRL_SCMI) || IS_ENABLED(CONFIG_PINCTRL_IMX_SCMI)
- 	struct udevice *pinctrl_dev;
- #endif
-+#if IS_ENABLED(CONFIG_SCMI_SENSOR)
-+	struct udevice *sensor_dev;
-+#endif
- #if IS_ENABLED(CONFIG_SCMI_ID_VENDOR_80)
- 	struct udevice *vendor_dev_80;
- #endif
-diff --git a/include/scmi_protocols.h b/include/scmi_protocols.h
-index fbba5a3baed..867be81b660 100644
---- a/include/scmi_protocols.h
-+++ b/include/scmi_protocols.h
-@@ -2,6 +2,7 @@
- /*
-  * Copyright (c) 2015-2019, Arm Limited and Contributors. All rights reserved.
-  * Copyright (C) 2019-2020, Linaro Limited
-+ * Copyright 2026 NXP
-  */
- #ifndef _SCMI_PROTOCOLS_H
- #define _SCMI_PROTOCOLS_H
-@@ -1631,4 +1632,72 @@ int scmi_voltd_protocol_attrs(struct udevice *dev, int *num_voltdoms);
-  */
- int scmi_voltd_attrs(struct udevice *dev, u32 domain_id, u32 *attributes, u8 **name);
- 
-+/* SCMI Sensor Management Protocol (versions 1.0, 2.x and 3.x). */
-+enum scmi_sensor_message_id {
-+	SCMI_SENSOR_DESCRIPTION_GET = 0x3,
-+	SCMI_SENSOR_READING_GET = 0x6,
-+	SCMI_SENSOR_AXIS_DESCRIPTION_GET = 0x7,
-+	SCMI_SENSOR_CONFIG_GET = 0x9,
-+	SCMI_SENSOR_CONFIG_SET = 0xa,
-+};
-+
-+#define SCMI_SENSOR_NAME_LEN		16
-+#define SCMI_SENSOR_TYPE_CELSIUS		2
-+#define SCMI_SENSOR_EXT_ATTRS		BIT(8)
-+#define SCMI_SENSOR_HAS_AXES		BIT(8)
-+#define SCMI_SENSOR_CFG_ENABLE		BIT(0)
-+#define SCMI_SENSOR_CFG_TIMESTAMP	BIT(1)
-+
-+struct scmi_sensor_protocol_attrs_out {
-+	s32 status;
-+	u16 num_sensors;
-+	u8 max_requests;
-+	u8 reserved;
-+	u32 reg_addr_low;
-+	u32 reg_addr_high;
-+	u32 reg_size;
-+};
-+
-+/* Only the fixed prefix: optional fields must be decoded by version/flags. */
-+struct scmi_sensor_desc {
-+	u32 id;
-+	u32 attr_low;
-+	u32 attr_high;
-+	char name[SCMI_SENSOR_NAME_LEN];
-+};
-+
-+struct scmi_sensor_description_in {
-+	u32 index;
-+};
-+
-+struct scmi_sensor_description_out {
-+	s32 status;
-+	u32 flags; /* returned count [11:0], remaining count [31:16] */
-+	u8 descriptors[];
-+};
-+
-+struct scmi_sensor_reading_in {
-+	u32 id;
-+	u32 flags;
-+};
-+
-+/* v1.0 ends after value_high; modern scalar replies also have a timestamp. */
-+struct scmi_sensor_reading_out {
-+	s32 status;
-+	u32 value_low;
-+	u32 value_high;
-+	u32 timestamp_low;
-+	u32 timestamp_high;
-+};
-+
-+struct scmi_sensor_config_in {
-+	u32 id;
-+	u32 config;
-+};
-+
-+struct scmi_sensor_config_out {
-+	s32 status;
-+	u32 config;
-+};
-+
- #endif /* _SCMI_PROTOCOLS_H */
-diff --git a/include/scmi_sensor.h b/include/scmi_sensor.h
-new file mode 100644
-index 00000000000..dd93c624a18
---- /dev/null
-+++ b/include/scmi_sensor.h
-@@ -0,0 +1,65 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright 2026 NXP
-+ */
-+#ifndef _SCMI_SENSOR_H
-+#define _SCMI_SENSOR_H
-+
-+#include <linux/types.h>
-+#include <scmi_protocols.h>
-+
-+struct udevice;
-+
-+/* Host-endian metadata. Axis metadata is retained, but axis reads are not
-+ * implemented. Extended scalar fields are valid only when extended is true
-+ * and has_axes is false. Names are always NUL terminated.
-+ */
-+struct scmi_sensor_info {
-+	u32 id;
-+	u32 attr_low;
-+	u32 attr_high;
-+	char name[SCMI_SENSOR_NAME_LEN + 1];
-+	u8 type;
-+	s8 exponent;
-+	bool has_axes;
-+	u8 num_axes;
-+	bool extended;
-+	u32 power;
-+	u32 resolution;
-+	s64 min_range;
-+	s64 max_range;
-+};
-+
-+/* All interfaces take a probed sensor protocol device, not a thermal child.
-+ * Return zero or negative errno; output arguments remain untouched on error.
-+ */
-+int scmi_sensor_get_count(struct udevice *dev, u16 *count);
-+int scmi_sensor_get_info(struct udevice *dev, u32 index,
-+			 struct scmi_sensor_info *info);
-+
-+/* Walk descriptor pages by index, not sensor ID. Callback metadata is valid
-+ * only during the call. Callback: 0 continues, positive stops successfully,
-+ * negative aborts with that errno. Pages are completely validated before any
-+ * callback. Reuses a 100-byte stack page until the returned remaining count
-+ * is zero; firmware must paginate within this payload limit. Larger pages
-+ * fail rather than being truncated. No sensor-count-proportional allocation.
-+ */
-+int scmi_sensor_discover(struct udevice *dev,
-+			 int (*visit)(const struct scmi_sensor_info *info, void *ctx),
-+			 void *ctx);
-+
-+/* Synchronous signed scalar reading. Axis-bearing descriptors return
-+ * -EOPNOTSUPP; timestamps and axis-description/read commands are not exposed.
-+ */
-+int scmi_sensor_read(struct udevice *dev, const struct scmi_sensor_info *info,
-+		     s64 *value);
-+int scmi_sensor_config_get(struct udevice *dev, u32 id, u32 *config);
-+int scmi_sensor_config_set(struct udevice *dev, u32 id, u32 config);
-+
-+/* v1.0 needs no configuration and succeeds without messages. Modern versions
-+ * propagate get/set errors. Preserve only timestamp enable, enable the sensor,
-+ * and leave the update interval unchanged (interval field zero).
-+ */
-+int scmi_sensor_enable(struct udevice *dev, u32 id);
-+
-+#endif /* _SCMI_SENSOR_H */
 -- 
 2.50.1
 
