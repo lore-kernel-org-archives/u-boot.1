@@ -1,126 +1,158 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9725606A33E
-	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 12:50:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED93606A32F
+	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 12:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tT/o5JZh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gK8DYvWZ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Is5WrBfK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q8rnLHGD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4CBC560658;
-	Tue,  8 Dec 2026 12:50:21 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 609D24041A;
+	Tue,  8 Dec 2026 12:50:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZnMskgybaXjc; Tue,  8 Dec 2026 12:50:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3C724605E5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796734220;
-	b=UH0cYisoFmXoM8lHQKM2XAR6EaO/Q5tSr3PUvYw4QfeRvUvAuiC0iOhd6QsDmpUtU4gz
-	 otII8fn96rzfWaQHW6Wz2UwIJW5Qrhoh29xrU8RCAtU68PGuD5E2xv4fkdDZ+1bWesdpQ
-	 +U2F5bs5w0LjhtbqiEVctbgJ42E2VbT9uv71q6MddhcZtU488Ox300TG5XzvoecXclNLz
-	 2VZAtlsRZMRMtgWESTJi8gVWZDQLSippbPzHh5+FIYSx1AidjMGXt2vOAEDQ+yO0DPo+z
-	 eh0K5t5jUkxfqNl5gj0+Lra/Jux6ToArIps7IEjLvbFhctTM7zctIoTmUmwV7OAlhRA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CADi8zyZL7y0; Tue,  8 Dec 2026 12:50:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4D35A40553
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796734222;
+	b=Dr9KqKauhjDro8w0XWVHg7HNemni2n1MZBVm0UpgZFGSChIdTDHXRrGGby8w8N6ICyBV
+	 O/h82TOvkKUT+szqcPSqWBVyPN+LNTl/180AFHgIbPVcrHx6ChRzm0t3cDWir+LV7okE6
+	 HqIbk56zJNdpTrNMo0EdGzQ1AYcE86p42GNIRsYttDyaeS967Y13T3BCQi+xNpj4uep0Q
+	 yF3GNk/QL5UIexYbbnjBjWE/uaK2OxZQCK6+OWNlYM4PG57y/RutIQBwbCaacBRjSrr+k
+	 mQqwaAuXHAfcgY2++IKeOxULF4gX2FagJ7OlDKENuqpgCfvXD3sBoLmFhGIPMVFGhFg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796734220;
+	c=relaxed/relaxed; t=1796734222;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=bDhrqXZJF0Oarr9vKQzgde4anpRHG5SwMLkunGEma+U=;
-	b=MRNEkH2Pd21JQ1tXxk6MFQGilF3kWV9O9LN45dR/lgPvtbwqW+3jzhnytWcGBF5v6w6v
-	 JM1JeMGBaRB/mxZ6u6TjSW6Q2F753r1ayXPZ6pVPiKM8TJHH/dwj06tMOEqsW0K+LsEoL
-	 tvpJNxZvCgQIVhundF8SuHvA/+zwycXaDD4BGgc9FsgogI6OAyGzeaV/vyJwoQgLpnOCc
-	 4SbsmGF/ekGGQAHZsaUlToLSPIHm6IBgzc5Obtng5cyG+O+G8fo6LOODbHemNE3g+3vCV
-	 z1t5uLk2tiWGhwFnyVJPx0nW99Lmur0vsKgjNiyodqIKCqrGkwiFGFzj4eGUpykrguQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gK8DYvWZ;
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Virus-Scanned:X-Virus-Status:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=e8ySMd8s192e/NQlayhlcIBx+DBHVEU3ZuprJ/u9O5s=;
+	b=rhwxJBsTFnQ136Tq0jCFjOZz+MjjSHtdVYTXHQ8IHKzBx5+LOsValeVPj0L8vQZ3fPC+
+	 sIfEUdguJW+wHsItyTALQiXBP2auuU/teHd0kGRX9TPjgEZPtsXmyVFVS1UFEbfc8F44d
+	 rnQDhqtmyz/vSaQt9pQSBakHZFYhVUeXTwfO4p7mROaCz7L/w5yBUw21CD5MszHROFt9B
+	 pWVYSnswEByJlAzFBYJEo2+Qew0VBD2NyKDz5oJb9rN+ttx2TGmbmFci2UOP6YvvP8YJ8
+	 F9JmfbigKmgUWzvttcRHVQ/sNA/0a9GSXK8Lf3hqkJeO0m0metzE79MOOYAPA+yBgcA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796734220;
-	bh=bDhrqXZJF0Oarr9vKQzgde4anpRHG5SwMLkunGEma+U=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=tT/o5JZhXoPDLtDQpJO30op+t41zGQA960Nf2yLAoRVCh5vzl86nsgN5FjH2YqrCH
-	 O5dIpQkljax3xdNeBB7nrgFGAXy/ZsO64FBYo226K2isBjBzcIp7bU3Dmogk5eWn5T
-	 1QgdwROGb42sqCbzdOjhxQAY8FWJiV78U8uq+ryHiexPtztoO5mP+fHzMxF6btYjSY
-	 F4zWGUHVVoN3tu55yORN9kFIeEveRwBo6GnDQEIkL2ckkYdawuu1ri5ybE3QVopA4V
-	 CwATr9UW83KSKrgLl3b1OzFSSIqV5j+XKZ88OReq/Nu5D2F44PQkiJTlL0LvJW285z
-	 xPUHAH/d30BNg==
+	d=lists.u-boot-project.org; s=default; t=1796734222;
+	bh=e8ySMd8s192e/NQlayhlcIBx+DBHVEU3ZuprJ/u9O5s=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Is5WrBfKvnshuDxlGmJEiseyWeQRwYGgAXSla9Z2wXpYjqZ14Ut3BO/2zkSRbXmLE
+	 xew6MO5ZzYMCBMJlrKc3YY0JveNsIZwP5YFz5UUyIaEIXzKmKOHoQSCiCOmtwJKMNF
+	 b1vC8lWD4D3kOkEmm2IvUFHbvX47Fs50SsCjr9j0Ko5uNlUZ7OKbhOkPjfHjPepuAs
+	 jhJ4vzrXuZ2/MG3M9vd9Q4X0qj93d+s/yXLmAM7vQ3B2j3oYPVr661wzHSWEIUOwBI
+	 4vBypX5AiPDxDUC+LyCIFbPMk2E3sftvBmAJ6D0MMBEPC/xATKEnjZ6rQ4eNhdujqp
+	 Cl84olel8amkQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3C724605E5;
-	Tue,  8 Dec 2026 12:50:20 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id D0F8C109A
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 07:23:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4D35A40553;
+	Tue,  8 Dec 2026 12:50:22 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5534295F
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 09:54:28 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C30AA60659
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 07:23:33 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 523C480D5B
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 09:54:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id i4vrpmgWQtqM for <u-boot@lists.u-boot-project.org>;
- Tue,  8 Dec 2026 07:23:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AFAA860633
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=vkoul@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=gK8DYvWZ
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id AFAA860633
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 07:23:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2A11361210;
- Tue,  8 Dec 2026 07:23:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3471F00936;
- Tue,  8 Dec 2026 07:23:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796714609;
- bh=bDhrqXZJF0Oarr9vKQzgde4anpRHG5SwMLkunGEma+U=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=gK8DYvWZQUjS68KWDd5PVsDgDuVVkm/1gl3wtmoXWjyCIKg6WcgyPYGuUk0iAZ7n+
- AsGe7g/czonCx5x0Eps4xMDpKEUxZecW82aZ4vRG0tCfxKCDAEGu2enjcVVGo71tmA
- COqYU3bB9luAKvEepn+h4r4M9bramPfPDOgS4d6/Ae2Sdaajc48zxIfnYKWkhkYGL7
- 2UpGmvvaQMfdp6AE54o2RRy4M+oXr/tjLRvLiyX/yh7D9R7QY8k9IorPyCLiIJ/F0y
- kGqJ1SAMEPsmrAgjjCFRwujwBS7MsjcM299V0dDQa9YjkDTm2HYi6r2Del/vpr0Z2Z
- QKFQ/6TwSqGZA==
-Date: Tue, 8 Dec 2026 12:53:24 +0530
-From: Vinod Koul <vkoul@kernel.org>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: u-boot@lists.u-boot-project.org, michael@amarulasolutions.com,
- linux-amarula@amarulasolutions.com,
- Fabio Estevam <festevam@gmail.com>, simon.holesch@bshg.com,
- Liu Ying <victor.liu@nxp.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <narmstrong@baylibre.com>,
- Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Jerome Forissier <jerome.forissier@arm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Tom Rini <trini@konsulko.com>, u-boot-amlogic@groups.io
-Subject: Re: [PATCH v4 3/3] phy: dphy: Correct clk_pre parameter
-Message-ID: <axewbPj1lYJOhGjm@parshuram>
-References: <20261207165435.1402468-1-dario.binacchi@amarulasolutions.com>
- <20261207165435.1402468-4-dario.binacchi@amarulasolutions.com>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zpYuAxO81ViQ for <u-boot@lists.u-boot-project.org>;
+ Tue,  8 Dec 2026 09:54:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CACEC80D5A
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
+X-Comment: SPF check N/A for local connections -
+ client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
+ envelope-from=bhargavdas100@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org; spf=fail smtp.mailfrom=gmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=Q8rnLHGD
+Received: from phobos.denx.de (phobos.denx.de
+ [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id CACEC80D5A
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 09:54:26 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id E01DF83108; Tue,  8 Dec 2026 10:54:23 +0100 (CET)
+Received: from mail-dl1-x122d.google.com (mail-dl1-x122d.google.com
+ [IPv6:2607:f8b0:4864:20::122d])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits))
+ (No client certificate requested)
+ by phobos.denx.de (Postfix) with ESMTPS id 3766D83108
+ for <u-boot@lists.denx.de>; Tue,  8 Dec 2026 10:54:16 +0100 (CET)
+Authentication-Results: phobos.denx.de;
+ dmarc=fail (p=none dis=none) header.from=gmail.com
+Authentication-Results: phobos.denx.de;
+ spf=pass smtp.mailfrom=bhargavdas100@gmail.com
+Received: by mail-dl1-x122d.google.com with SMTP id
+ a92af1059eb24-1b5d5f3d5b8so803971c88.0
+ for <u-boot@lists.denx.de>; Tue, 08 Dec 2026 01:54:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796723654; x=1797328454; darn=lists.denx.de;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=e8ySMd8s192e/NQlayhlcIBx+DBHVEU3ZuprJ/u9O5s=;
+ b=Q8rnLHGDEfugihChlHBSbCoiUDo40YIOur9PFQ6306g0qY3zmHaFRdGQ4SvQ6iPlV0
+ DLRTjywjlL7yIGXcf96jMqQkvJtVoHEhZnSUzrV8QV9hasfDk0YOnPVI8sqZyDF1tR+b
+ HCttwP35ZBr1tQVOMyGF5FmPPoPzI/mHdBYZf9hFhYCuDpLeS1EeQ8hRlSzDeddNwtwz
+ qadROmjEZBn/KiIgqaHuDLuFi7vWB+cssHlJvKNjM9JjsUtwQcy9XHBVNFCFuK6tYdas
+ Hgaqz70+tCKMfV1RqXd/SmjUKQAwEL8Io8zooOXxyz5P4mTvM462bXdF5zxGrSEU0q+7
+ TDuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796723654; x=1797328454;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=e8ySMd8s192e/NQlayhlcIBx+DBHVEU3ZuprJ/u9O5s=;
+ b=tbnfpB0lTFLXaR0ZVukCB4z6YCd6aY7OaAD2LdsqUwrtJZ59mfX0eza41+Ex7StHym
+ xkdUnSBp9TeqMFqDQn/Ta0orBhypmHV3OB9hupBG+yHke+K22sEIAAwa8UTl7Viu4mXT
+ dfzxJrMlzaQJHy2z5JoKq4Fpca03UscXE3MCrNd7fqzZmGfAgOuIQD9dBXcqh1zNH3cm
+ G38E6RH0CjqzLEJWSQgGRpZIr9DNQ0od81uImKkNetBKyp/TvlDdAZutltYFIb9vDi2/
+ xyTwHB/0pstYz4uUUNQG5L45nBt08SizniFlqcVyv2GBUz0NddNFBRuRnaB8C5Vgv2NH
+ NeRQ==
+X-Gm-Message-State: APuU4Z8r4Msnty0rR0E+0k6Bj1VbJO3RxH6qNEzAXom7BLtosZeRO6PB
+ wPKXjFEKDE94Oejuez5zeKEwiLCVRdp0LLLbawxQx3zW4CtiJg2mKvp14Z3TLrY+
+X-Gm-Gg: AZFdTZd3ZvPKz/SWob6xA9/A4KvnTRdUO28FmNalL2P0qv++Yx+mZTJy0Oqc9Iu3Kel
+ DfiVFH9IdXrkGbD2c7NlIUyBpv+nLcgezjMvF+aiYuSHYG8mSqavOIb6EWyW7Pivogpk1sUMh1w
+ ntE17GwHUk9QxUmphknXZsJYEpF/rSae9K2n9hyp6Dp4RP1R6pHnQFEzfMtiUpdINzFE5WdjVVB
+ JJiR1NeqMDPSsPwEbtSRMdqY1E6xgS5oHoUOZJ0zc9tsJo8GDoMd+y0Im99EA3PuS2K20XVk2zp
+ nteUNQMRax+zQgYdT4BYcQd7VQ53zGCCCzTh5o/79Ad7eW3qYBCAOKmI0yMh6efUxdef5qmCzhE
+ BXvjUYw9ru48ClLBRh6bLysJGuqe+JfFYjngAz2ZR9x5Ejmqzx3Cs82I2tpDQyLTV6O5+W5kyAf
+ byWpji9VQ1+RuRWDlHG0KZElc1wfOn1onD9KWBOEShkinIGayKIZMbfzx95B3VPaHxrbRdqcvSa
+ ETw6o2jGEWbMLwMBamQAafuUn4O+QBF0qikz/m5CITDKTnSvXNPMitjkgkP5RAaHkVTwWcad2vx
+ JQ4rvtoQGw4sQZpsqAzmKayC9LYCz4t+MvaVx6WIhtKzdg==
+X-Received: by 2002:a05:7022:10d:b0:1b3:af3a:e78f with SMTP id
+ a92af1059eb24-1b5d723a8f8mr17583394c88.27.1796723653932; 
+ Tue, 08 Dec 2026 01:54:13 -0800 (PST)
+Received: from bhargav-Legion-Y540.. ([49.207.225.166])
+ by smtp.gmail.com with ESMTPSA id
+ a92af1059eb24-1b5d646217esm38615854c88.11.2026.12.08.01.54.11
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 08 Dec 2026 01:54:13 -0800 (PST)
+From: Bhargav Das <bhargavdas100@gmail.com>
+To: u-boot@lists.denx.de
+Cc: trini@konsulko.com, sjg@chromium.org, Bhargav Das <bhargavdas100@gmail.com>
+Subject: [PATCH v3 0/5] Add initial support for Raspberry Pi Pico 2 (RP2350)
+Date: Tue,  8 Dec 2026 15:23:47 +0530
+Message-ID: <20261208095355.99398-1-bhargavdas100@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261207165435.1402468-4-dario.binacchi@amarulasolutions.com>
-X-Mailman-Approved-At: Tue, 08 Dec 2026 12:50:15 +0000
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
+X-Mailman-Approved-At: Tue, 08 Dec 2026 12:50:14 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,91 +162,183 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 07-12-26, 17:54, Dario Binacchi wrote:
-> From: Michael Trimarchi <michael@amarulasolutions.com>
-> 
-> Upstream linux commit 9a8406ba1a9a29.
-> 
-> The D-PHY specification (v1.2) explicitly mentions that the T-CLK-PRE
-> parameter's unit is Unit Interval(UI) and the minimum value is 8.  Also,
-> kernel doc of the 'clk_pre' member of struct phy_configure_opts_mipi_dphy
-> mentions that it should be in UI.  However, the dphy core driver wrongly
-> sets 'clk_pre' to 8000, which seems to hint that it's in picoseconds.
-> 
-> So, let's fix the dphy core driver to correctly reflect the T-CLK-PRE
-> parameter's minimum value according to the D-PHY specification.
-> 
-> I'm assuming that all impacted custom drivers shall program values in
-> TxByteClkHS cycles into hardware for the T-CLK-PRE parameter.  The D-PHY
-> specification mentions that the frequency of TxByteClkHS is exactly 1/8
-> the High-Speed(HS) bit rate(each HS bit consumes one UI).  So, relevant
-> custom driver code is changed to program those values as
-> DIV_ROUND_UP(cfg->clk_pre, BITS_PER_BYTE), then.
-> 
-> Note that I've only tested the patch with RM67191 DSI panel on i.MX8mq EVK.
-> Help is needed to test with other i.MX8mq, Meson and Rockchip platforms,
-> as I don't have the hardwares.
-> 
-> Tested-by: Liu Ying <victor.liu@nxp.com> # RM67191 DSI panel on i.MX8mq EVK
-> Reviewed-by: Andrzej Hajda <andrzej.hajda@intel.com>
-> Reviewed-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
-> Tested-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
-> Tested-by: Guido Günther <agx@sigxcpu.org> # Librem 5 (imx8mq) with it's rather picky panel
-> Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-> Signed-off-by: Liu Ying <victor.liu@nxp.com>
-> Link: https://lore.kernel.org/r/20220124024007.1465018-1-victor.liu@nxp.com
-> Signed-off-by: Vinod Koul <vkoul@kernel.org>
+This series introduces initial U-Boot support for the Raspberry Pi Pico 2
+board and its RP2350 SoC. It supports the Cortex-M33 Armv8-M core.
 
-And this...
+The port provides early clock initialization, debug UART support, on-chip
+SRAM and device-tree setup, reset and timer drivers, and the Pico 2 board
+configuration. UART1 on GPIO 4 (TX) and GPIO 5 (RX) is enabled by default.
 
-Can you fix these, post on phy ML as well
+Previous version: https://lists.u-boot-project.org/pipermail/u-boot/2026-September/630702.html
 
-> Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
-> Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-> ---
-> 
-> (no changes since v1)
-> 
->  drivers/phy/meson-axg-mipi-dphy.c | 2 +-
->  drivers/phy/phy-core-mipi-dphy.c  | 2 +-
->  2 files changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/phy/meson-axg-mipi-dphy.c b/drivers/phy/meson-axg-mipi-dphy.c
-> index 3f89de19970b..fb10ccca6ac1 100644
-> --- a/drivers/phy/meson-axg-mipi-dphy.c
-> +++ b/drivers/phy/meson-axg-mipi-dphy.c
-> @@ -237,7 +237,7 @@ static int phy_meson_axg_mipi_dphy_power_on(struct phy *phy)
->  		     (DIV_ROUND_UP(priv->config.clk_zero, temp) << 16) |
->  		     (DIV_ROUND_UP(priv->config.clk_prepare, temp) << 24));
->  	regmap_write(priv->regmap, MIPI_DSI_CLK_TIM1,
-> -		     DIV_ROUND_UP(priv->config.clk_pre, temp));
-> +		     DIV_ROUND_UP(priv->config.clk_pre, BITS_PER_BYTE));
->  
->  	regmap_write(priv->regmap, MIPI_DSI_HS_TIM,
->  		     DIV_ROUND_UP(priv->config.hs_exit, temp) |
-> diff --git a/drivers/phy/phy-core-mipi-dphy.c b/drivers/phy/phy-core-mipi-dphy.c
-> index 79cab9125002..27cff85709d9 100644
-> --- a/drivers/phy/phy-core-mipi-dphy.c
-> +++ b/drivers/phy/phy-core-mipi-dphy.c
-> @@ -36,7 +36,7 @@ static int phy_mipi_dphy_calc_config(unsigned long pixel_clock,
->  
->  	cfg->clk_miss = 0;
->  	cfg->clk_post = 60000 + 52 * ui;
-> -	cfg->clk_pre = 8000;
-> +	cfg->clk_pre = 8;
->  	cfg->clk_prepare = 38000;
->  	cfg->clk_settle = 95000;
->  	cfg->clk_term_en = 0;
-> -- 
-> 2.43.0
+Motivation and testing
+----------------------
+
+This port provides a basic U-Boot environment for RP2350-based boards,
+including the shell, environment support, memory setup, serial console,
+and timing services. It can serve as a foundation for more complete boot
+script, payload handoff, and future clock and watchdog support.
+
+Booting Linux is likely not practical on this hardware. In earlier testing,
+the port was used to chain-load a downstream Zephyr image from the U-Boot
+shell.
+
+The Zephyr image was linked at 0x10040000 to avoid overlapping U-Boot at
+0x10000000. It was loaded and executed on the hardware as follows:
+
+    picotool load build/zephyr/zephyr.uf2 -v
+
+    RP2350> md.l 0x10040000 2
+    10040000: 20002f00 10045fd1                    ./. ._..
+    RP2350> go 10045fd1
+    ## Starting application at 0x10045FD1 ...
+
+    uart:~$
+    uart:~$ version
+    Zephyr version 4.4.99
+
+Flashing procedure
+------------------
+
+Put the Pico 2 into BOOTSEL mode, then convert and load U-Boot:
+
+    picotool uf2 convert u-boot.bin u-boot.uf2 --family rp2350-arm-s \
+        --offset 0x10000000
+    picotool load u-boot.uf2 -v -x
+
+The -x option executes U-Boot after loading it.
+
+Bootlog:
+--------
+    U-Boot 2027.01-rc3-00068-g02c9417699b7 (Dec 08 2026 - 13:59:44 +0530)
+
+    CPU:   Raspberry Pi RP2350
+    Model: Raspberry Pi Pico 2
+    DRAM:  520 KiB
+    Core:  8 devices, 8 uclasses, devicetree: separate
+    MMC:
+    Loading Environment from nowhere... OK
+    In:    serial@40078000
+    Out:   serial@40078000
+    Err:   serial@40078000
+    RP2350>
+
+Changes in v3
+-------------
+
+The series is reordered to place the SoC, reset and timer drivers before
+the device tree and board support.
+
+1. SoC architecture support:
+   - Select CPU_V8M and build with Armv8-M Cortex-M33 support.
+   - Select DM, DM_SERIAL and OF_CONTROL from the RP2xxx architecture.
+   - Move board-independent SoC bring-up to arch/arm/mach-rp2xxx/.
+   - Add bounded waits for XOSC, PLL and reset readiness.
+   - Switch clock sources before resetting PLL_SYS and program its feedback
+     divider before powering up the VCO.
+   - Keep RP2350 IMAGE_DEF metadata in the common ARM linker script.
+   - Remove private early-UART configuration and use the existing debug UART
+     and PL011 support.
+
+2. Reset support:
+   - Add a DM reset controller driver for RP2350.
+   - Add reset DT bindings and the RP2350 reset ID header.
+   - Add reset-controller coverage to MAINTAINERS.
+
+3. Timer support:
+   - Move timer reset and tick-generator setup into the DM timer probe.
+   - Initialize only the probed timer and derive its tick divisor from the
+     clock-frequency property.
+   - Add bootph-all for pre-relocation timer probing.
+   - Remove the separate rp2350_timer_init() from SoC initialization.
+
+4. Device tree support:
+   - Use a consistent dual license for the SoC and board device trees.
+   - Use the standard fixed-clock binding for CLK_PERI.
+   - Add reset and timer nodes with reset phandle references.
+   - Enable UART1 and TIMER0 on the Pico 2 board.
+   - Use OF_SEPARATE instead of OF_EMBED.
+
+5. Board support:
+   - Add the Pico 2 board Kconfig and defconfig.
+   - Use fdtdec_setup_mem_size_base() and
+     fdtdec_setup_memory_banksize() for SRAM setup.
+   - Remove the placeholder misc_init_r() serial-number setup.
+   - Remove unused board initialization and console-index configuration.
+   - Document building, flashing, UART1 pins and Zephyr chain-loading.
+   - Add Pico 2 documentation and MAINTAINERS entries.
+
+Work in progress and limitations
+--------------------------------
+
+  - PMSAv8 MPU support is not included yet.
+  - A general RP2350 clock controller and watchdog driver can be submitted
+    in follow-up series.
+  - UART1 is the default console.
+
+Bhargav Das (5):
+  arm: Add RP2350 architecture support
+  drivers: reset: Add reset driver for RP2350
+  drivers: timer: Add driver for RP2350 hardware timers
+  arm: dts: Add RP2350 device tree
+  board: raspberrypi: Add Pico 2 support
+
+ MAINTAINERS                                   |  16 +
+ arch/arm/Kconfig                              |  15 +
+ arch/arm/Makefile                             |   1 +
+ arch/arm/cpu/u-boot.lds                       |   2 +
+ arch/arm/dts/Makefile                         |   1 +
+ arch/arm/dts/rp2350-pico2.dts                 |  30 ++
+ arch/arm/dts/rp2350.dtsi                      |  69 ++++
+ arch/arm/include/asm/arch-rp2xxx/rp2350.h     | 357 ++++++++++++++++++
+ arch/arm/mach-rp2xxx/Kconfig                  |  10 +
+ arch/arm/mach-rp2xxx/Makefile                 |   4 +
+ arch/arm/mach-rp2xxx/image_def.S              |  23 ++
+ arch/arm/mach-rp2xxx/rp2350.c                 | 196 ++++++++++
+ board/raspberrypi/pico2/Kconfig               |  36 ++
+ board/raspberrypi/pico2/MAINTAINERS           |   7 +
+ board/raspberrypi/pico2/Makefile              |   3 +
+ board/raspberrypi/pico2/pico2.c               |  49 +++
+ configs/rpi_pico2_defconfig                   |  30 ++
+ doc/board/raspberrypi/pico2.txt               |  71 ++++
+ .../reset/reset-rp2350.txt                    |  29 ++
+ .../timer/rp2350_timer.txt                    |  38 ++
+ drivers/reset/Kconfig                         |   8 +
+ drivers/reset/Makefile                        |   1 +
+ drivers/reset/reset-rp2350.c                  | 105 ++++++
+ drivers/timer/Kconfig                         |   8 +
+ drivers/timer/Makefile                        |   1 +
+ drivers/timer/rp2350_timer.c                  | 132 +++++++
+ include/configs/rpi_pico2.h                   |   8 +
+ include/dt-bindings/reset/rp2350-reset.h      |  19 +
+ 28 files changed, 1269 insertions(+)
+ create mode 100644 arch/arm/dts/rp2350-pico2.dts
+ create mode 100644 arch/arm/dts/rp2350.dtsi
+ create mode 100644 arch/arm/include/asm/arch-rp2xxx/rp2350.h
+ create mode 100644 arch/arm/mach-rp2xxx/Kconfig
+ create mode 100644 arch/arm/mach-rp2xxx/Makefile
+ create mode 100644 arch/arm/mach-rp2xxx/image_def.S
+ create mode 100644 arch/arm/mach-rp2xxx/rp2350.c
+ create mode 100644 board/raspberrypi/pico2/Kconfig
+ create mode 100644 board/raspberrypi/pico2/MAINTAINERS
+ create mode 100644 board/raspberrypi/pico2/Makefile
+ create mode 100644 board/raspberrypi/pico2/pico2.c
+ create mode 100644 configs/rpi_pico2_defconfig
+ create mode 100644 doc/board/raspberrypi/pico2.txt
+ create mode 100644 doc/device-tree-bindings/reset/reset-rp2350.txt
+ create mode 100644 doc/device-tree-bindings/timer/rp2350_timer.txt
+ create mode 100644 drivers/reset/reset-rp2350.c
+ create mode 100644 drivers/timer/rp2350_timer.c
+ create mode 100644 include/configs/rpi_pico2.h
+ create mode 100644 include/dt-bindings/reset/rp2350-reset.h
 
 -- 
-~Vinod
+2.43.0
