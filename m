@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38841606A31D
-	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 15:53:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D205E606A31D
+	for <u-boot@archiver.kernel.org>; Tue,  8 Dec 2026 15:53:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MW024ai1;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DvkCyoCh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=p6rNHvKX;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=XC7u1pGk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B1BEC60A9A;
-	Tue,  8 Dec 2026 15:53:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 080D860AD2;
+	Tue,  8 Dec 2026 15:53:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eU6IidakovOD; Tue,  8 Dec 2026 15:53:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5BF5B60AB0
+ id DiB2Bg-bop5S; Tue,  8 Dec 2026 15:53:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EC3E860ACC
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796745219;
-	b=EYAZMqQ7X9lcxDtQd6rY4501CoD07dCB5t2aQu+PBuhmeIw7rDltKVyb+r8+2Z7y1LV2
-	 EFWbbgBP7ApqdVT+84GbQ9/YRCFwLA/90iY0oI+hGtX0GDndNTc0lp4VQmhXAe2/bgFou
-	 N/GLG06iPxnTIW+buhE0mBuAXm3Z3wzAff4eg/I+a9PX7T38b9Lt/grdZflj+I61Qloh5
-	 pU/CdYJ2pyPW71yKd8pAH4/On2BRP/hnlNcp0YK4w19dWeCXCLr59Y6SShYubN+ITGyQI
-	 RkrLa4u+XjQA/n1a208oAwCaOoHmAOvmsr+gI58zF//xlxU73qxOkKMaSbsyeUCnbaQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796745221;
+	b=ih5+gZB9n3ljk8fZlV07qkKhvpJntEky7T1kjZIYqLD18MHGc25x0jT6eRrm22qMQj4J
+	 hhUex0kYcPqUIbaS+dg9FSNWFK06Dx3CxjZ9qfCCGMnq2+MAzKNih4jpASk0Ydw6Yb6cr
+	 XpnU1H5Fh0FmhKfKKrzhnN8gxS9vSZOqO+4XXA4OKYzxUoUlimTuaukhNRmF3qoYrbef+
+	 hWPJAkXmhehQce0CmFVOyndFxpwiBj+/LNi2Pu8gVVyv7odRyW98RTbysCmjnM6p1Cck7
+	 bcHl2wF2Av5ddowbvZqjg6uFleKlfDc9oKTqI4OZKzw1hlylkOMpcSbUUCD3LWrvVmw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796745219;
+	c=relaxed/relaxed; t=1796745221;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,58 +33,58 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=9zZ2ZPqUdJJjb82/ubCsqDlI0CrDQdMc2ea6O6SnfmQ=;
-	b=YTK1mO7+Vbe2wCQwackLKc47ib6yV5nfCZ4ZC7ybTBNQKpr8g3Z8WAfim6ee3ILtjzDM
-	 E3yuUgaC1j7tZ3tnibL3llmM8rV1Ze6XAVfdF12rWInWC30HbVnfPbsYor+rL6vA++AEZ
-	 IzJhjcU565DJcEUhT2QwufS5d2F7c4ZWykmuOscqW+tp31WmhuRfkyMyBzg+ZqWHHHKQu
-	 7gZbkmlYeL2/J9tCR0NXyJreRvzmXaxsC+KUzkoMTFqobUutbDIr1+U26yBtg6YLYGdN7
-	 mptru7VTzaZ95goWdryv6iX859uYkR/aj7nH+K9UpzWFcH/7c/wh+cdAqZT7kMF2P7w==
+	bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
+	b=TIlVU7jXflBGbSaJ5iDmIY1b3L/Uvqjh376KpCMEU7/8V8wi+XTlTzKjQ3KPAw0HSe2W
+	 cJQVCfEkO03f79Csc/yKcDpJ65ho81jVkyOzAZko0M6NlooODDfiwuXK1Kmpe/jzm4uSL
+	 MNAjFzbtLreRQ+oGqEFjmuPdtqrz5uhmzMG7m9UObCSWYFRHh/O1JxRUBmFpKml7OKfho
+	 uo7lnse/SYduDJ3H8ZSdugV5WXY27s80Si3gV59337k7kTc0L89I6rmzu/A2rBGzocfQJ
+	 vhYlCrfWm8jQJ4K9NkiwA5GIVP04gMY6p68Pm7DTvcSWxceMJTIgcHKrUdbMgUVwr6w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796745218;
-	bh=9zZ2ZPqUdJJjb82/ubCsqDlI0CrDQdMc2ea6O6SnfmQ=;
+	d=lists.u-boot-project.org; s=default; t=1796745221;
+	bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MW024ai1NPaYbidQzKvnXxD2cO7FJg5lXWrhiGaYf0z6zhI/W/1YAVfgvLDFnRRpc
-	 Kh1oMANwUVJQ/WtUXK0ZrQVeLBKYSi0eCzrAIYcybWLFJYFxuE88ntcC9sBhaL7Qq/
-	 qE6w1uFQkddDrQRLrIfn408/Lsh8SXVMuG2xJQjM5N4nc4Ysw1jE6DqoLPpCChHiQO
-	 1ZTgBZGi3UT3BQkXC0SdxiFdUwGK5qBKjtlNsuog2X/H6RmhKnnGUEsiG3De2ex12p
-	 7WjHULUg1mcsW00gMJI1cKAD7U0jaUMgUk2nHiITTsHu/NoqFCkw5vGPoa13Ch+VYS
-	 VRupLnpxFzYkg==
+	b=p6rNHvKX2DdUoNPWZuKnydVwXmCAeBXNQISRYybs4lObSmZ3IcKt4Cch6TKCuKZvH
+	 fQZ3nzyPY01wgvTPDoII3lH7VvZDQAOuscX7AdwAXCfMw+hr0iWTgv/979/x5UnVl8
+	 bR652r7nXC2UqZhBp0lmsiDNPKxodVm/4HvHbwoedY2tmSep0QVAKhX1CwAV4wlS/M
+	 2IXJ5WehpRZeJse1WHMQCfhMQ0gcf8utD7u7Yy9bSORpe0fQVS95d0doR07W/o8qKe
+	 +5kjQgFn0cGm4AsH7ayseHljQJ7V14nRjb/NXNRobW8DXEAvl2XoOC7jklyG4WDrkK
+	 7xqjfgXnBBMIQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5BF5B60AB0;
-	Tue,  8 Dec 2026 15:53:38 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 04246317
+	by smtp3.osuosl.org (Postfix) with ESMTP id EC3E860ACC;
+	Tue,  8 Dec 2026 15:53:40 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 54E7B317
  for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id DD716405CF
- for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:33 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 46EA3405CC
+ for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id v6xb_A1c_nSU for <u-boot@lists.u-boot-project.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id faJRO6w6FW3c for <u-boot@lists.u-boot-project.org>;
  Tue,  8 Dec 2026 15:53:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EFC02405C2
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::335"
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 64FA6405AE
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::329"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::335; helo=mail-wm1-x335.google.com;
+ client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
  envelope-from=jstephan@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=DvkCyoCh
-Received: from mail-wm1-x335.google.com (mail-wm1-x335.google.com
- [IPv6:2a00:1450:4864:20::335])
- by smtp4.osuosl.org (Postfix) with ESMTPS id EFC02405C2
+ header.a=rsa-sha256 header.s=google header.b=XC7u1pGk
+Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
+ [IPv6:2a00:1450:4864:20::329])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 64FA6405AE
  for <u-boot@lists.u-boot-project.org>; Tue,  8 Dec 2026 15:53:32 +0000 (UTC)
-Received: by mail-wm1-x335.google.com with SMTP id
- 5b1f17b1804b1-4bb6886d30aso44993345e9.3
+Received: by mail-wm1-x329.google.com with SMTP id
+ 5b1f17b1804b1-4a5177d78c7so45817625e9.2
  for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 07:53:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=baylibre.com; s=google; t=1796745211; x=1797350011;
@@ -92,43 +92,43 @@ DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9zZ2ZPqUdJJjb82/ubCsqDlI0CrDQdMc2ea6O6SnfmQ=;
- b=DvkCyoCh8wW90xu0c9gIUvmvWOxfm2SBgkeHGzvf6caZA3lIiMnCsk8PoyttkdEVL9
- weJHeOPGQDRVBo4w2RnnN2VOgdFZU/U2IrdMkfVL0P2camNbE+TqEEoeQKXzPDa+JKgV
- CJpjJ9EuivyZwm0O54/arOAn+KlEnlJoyydPDkyxa2ZYIAfegvJs4cP5cHmkCesRjBbS
- kI/GCVnw0PRGmkFPDIda6Q3O2kH1aKiqYxnEMcSlXkEWpjiDTOs3VjC/3EneND//JBkr
- jsBQfHPvn10zn70qMZxB/8wrAxWMf3Kiv1hv1LD0N7YoEv+KlKkrI/yDCPqQxuXpSNRY
- BeIA==
+ bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
+ b=XC7u1pGkrU4rXcFBpHtZbNlED3sNZNjSqAvVMemC77hUP5+sduI5u/Izhl/SFE/RLq
+ U+8KTJT6YgW9Ser4FRTDloDIeRcVrlnP2AAjhS22L5ik43+VW64SuAbSkGoeMTbALuub
+ aceC/ltY8F5bdIzj9XOg8JMhMORWdq0YYhAoR07/CCc6O6v/t7Nh99YbDNAU4ebFO6qJ
+ 3FFbpsdAvBuc1CV8fMFLODj5bAEHmQmWqGVEzZDEyQm1uL3BZdoutob9RlZeocL2rwFt
+ UrIwhSA7L9sVu4NGZE1/L0UOLw8fdMdUtnYzX0rlbqRQH6Y0VqVmwojwzqAl/rlf0WQy
+ WTGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1796745211; x=1797350011;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=9zZ2ZPqUdJJjb82/ubCsqDlI0CrDQdMc2ea6O6SnfmQ=;
- b=kdkcfXkZGD2fPVnzOxDuqDHNd/tpj+Ka/ZboxJvxVZAMORbVNapiOP7VhwYCH4Rzhg
- SJmcFfDa5NTNzdXDP6cMFQsbG2RhyocwSRckNn5OYC2M6tUAgKBAijqoCzxsjV4/eoT0
- Vdlvqu41tudzCV3FEzzFttQj7LsmGPtaMrSEoBO6cnp1Bd3VCKIch3UTwmA+cMB37zSq
- Ow13wOUMu9Cp6fDuCnEEoZ5yWRVmJ1bHCKylFX76FAs4lcVzVek7Bo6Yx7FVlKDctVs3
- ReZxSyIYTCCNY3veNOM7y9AoaxiIZJK5UjXCsYFiU8hg2eTyBcv46dVGS1dOHZBKlqSZ
- RvWQ==
-X-Gm-Message-State: APuU4Z87HJts0+cLCEXHbrwaFD2fx+O+m4x88IcKnCeFkENik+CccaUq
- fBmW+Y7yi8GrtqRV8m8iiF1MDzjQz+sK9QjQmCTpLl1JPP/TAdSBviSHE2L9xmai/XgmdC2kmSw
- QWbfSeO8=
-X-Gm-Gg: AZFdTZftKBDY8dDYwvCqAXn7GpcDR74l+bYedm3CmjFkYr680+joj/tWzGIfOvp4oUV
- w209B5xEFbOGcA7HyQkGZJVA4kdcM+4WQkXga/6SEZeqxSXE2HNNYaY28U5C91IDnVqL0nHTZCE
- WrYgUkrPhVeFZPJhy9ZlVrXjB1ymU+zBZb34CI5pCU1AKwU4nwogjQ68J+07I6EWT7QC0FnUMx1
- ncXthg4u9UaftREV+2MS34Z/4Da9xZi+cKmFWRESH35sessUjnUwqP9SugaZeotneeNHgujW5dR
- 6/zHCxssKdKL05akVHfXjkU7jxiu295HY3stdOSYLHvG+BhLEyYXRXICoOZBrYHXs6+5WSeN/KT
- zBQFbiprVYJUUEvb2hETXJbpQRF1dgbSKpDB7BrfW/NCP65BWcwqu06CY9S63m/C/13KpkV1flV
- JkStlYhWR0GrisJN7bgsMgqJ19Lr7+EzCkj8pdz2JUCDSafZxMBKN3wW8jsdgxS0kNW10sks82X
- Qrne8jO83Kegv1x2HJGqz9by17HxQkxCZ/y2nwPUTt2hvbzja4asaQ9+C6TwLDp4pSIyvJrOfMS
- wsD+7id2lkqeEoeld8+7Z7UBVMOY6A2RpfwgKp9EqY04Bppa5DBQ9mNhh3QVFkp3+zMlklajBKG
- xAgTEfLsF0dgbKTyvjdQ7J1NDkl1GSb69nFa7M2kNFILUMyw/TNJzCLm5Mhz2vYZoP0z+EPl3Xu
- JyBSPvNXDJNQ==
-X-Received: by 2002:a05:600c:4595:b0:4a1:e00b:a10b with SMTP id
- 5b1f17b1804b1-4bbeb851335mr269517555e9.7.1796745210706; 
- Tue, 08 Dec 2026 07:53:30 -0800 (PST)
+ bh=D0lUF4mZfU52gJb8cd5k4t044dWbUvdyGtXntFQt1Rs=;
+ b=WTFH10AGp9R5DRj5Mlvb+UbvhkVj1PmUepjT1Y8hMgn7THZ49Q28baOfoE4F9kJU7F
+ xu4abLAPtzoxoAtTi3gPjbPLqwQkiv0pKrFbnfkkq7yjVyphbyZFTSzdw1uWsg+v1BHX
+ V0k4IBmA/iGQiloVMAgmenj2e58oVyot7Hby/Vn23oJTUmcNwEqtOSs4GZePdxkDjIUW
+ 9+SKU9UqK9FDZ62hUEnYCB3j9Yjg3tjbrubmJ1LLbZipDL2agI1wO2Lm1y+VqjC+zzCC
+ guEwTojFkHCixGOvJ7QzbU4/+fWFqCJYjnd+bgOuqXTzaALygJJvpGm0Uc6vNP09nNUQ
+ rGeg==
+X-Gm-Message-State: APuU4Z+3Y/SjEVawuhda7Xe04rywHcJeUKT7wXEqk3KdpJbuYOuT8SF4
+ mP9ioiPORHWw+zQcaKHY6TZY21pOgGngjBdNdIvi25i8wLQS9NbSrfwhYcC6vtmn7Jonytj+sZQ
+ +LqOGXV4=
+X-Gm-Gg: AZFdTZfYqxj+dvJbY4imaKNsYF8Cc2M7muk2NjiH1n0erV44xnHmC32vOThfI3mgpDh
+ ahy6fQTC8Kph+l7iWf8hUKVw81OUdlOXOo/XW83IfLdNmYB4rFUvu6IW7TA4PcqIS9wN9uuPhwT
+ zOoNdNmpSpfI8NEvAa1hHTGtV6qH9hLR5s6Hi0JHii5mCzK3wWrbtyciWmRfx3SMIah2uqTnBPC
+ oRTjo287iq/WWplAKmnjvhcN1D8i1fVRlQkN7V4wdS0Me4hfgm1dSPGcG7TDJBURj7sPqZmvlsU
+ E+FFQ69TXyTVkKwlRODypGfdlSVFhzfJxHhuvxcIKeUO4ahKtt/eUryKhzY7HLFPf0fi+X7uLBf
+ 0J51eUdPAExajIL+JXO+d0RWhutx2stffozYzLLdRjO13KAYYJvf1zD8qWCQTIG9EfZ/keMWvzQ
+ W6Eef0iHAvhvSIcavYTK1XeVo2hPImeuEruuLLnoV29yvh+qcPsgKjx/TnpMCsWNXpwIczhtZ/K
+ Rwocwe9rBHuWxcucktkqWJh1jqleqHtHF6mToSlel0R7FwYnrmfLFECu9+r22vMDVncGS025NMH
+ 70PrdOJNrHWFmPU1WZwo6AvqTcnrhBA3q0tsw4riK2Dk7ebsAEN7c+J6KiPEqUutp5lMrvDugZm
+ CgIieAxrg1W09oGXp+6uC4yvdYDBD/ThgNghE0Ksv1BPeYdtaFNpMDX4WF9SbzAqIpKFyOTvSIc
+ u677cRTzkFeyE=
+X-Received: by 2002:a05:600c:6285:b0:4a2:1a:a116 with SMTP id
+ 5b1f17b1804b1-4bbeb60138fmr279893535e9.0.1796745211133; 
+ Tue, 08 Dec 2026 07:53:31 -0800 (PST)
 Received: from [192.168.1.100]
  (2a02-8434-7c41-c701-8278-849f-666b-c282.rev.sfr.net.
  [2a02:8434:7c41:c701:8278:849f:666b:c282])
@@ -137,14 +137,13 @@ Received: from [192.168.1.100]
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
  Tue, 08 Dec 2026 07:53:30 -0800 (PST)
 From: Julien Stephan <jstephan@baylibre.com>
-Date: Tue, 08 Dec 2026 16:53:56 +0100
-Subject: [PATCH 2/7] doc: build: install test/py requirements to build the
- documentation
+Date: Tue, 08 Dec 2026 16:53:57 +0100
+Subject: [PATCH 3/7] doc: pdfdocs: instruct LaTeX to cope with deeper nesting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261208-fix-doc-building-v1-2-4e3a406b9748@baylibre.com>
+Message-Id: <20261208-fix-doc-building-v1-3-4e3a406b9748@baylibre.com>
 References: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
 In-Reply-To: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
 To: u-boot@lists.u-boot-project.org
@@ -166,80 +165,37 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The documentation pulls in the pytest test modules through autodoc,
-which fails to import them when pytest is not installed:
+Some pages nest lists deeper than LaTeX supports by default, making
+pdfdocs fail with:
 
-  WARNING: autodoc: failed to import module 'test_9p'; the following
-  exception was raised:
-  No module named 'pytest' [autodoc.import_object]
+  ! LaTeX Error: Too deeply nested.
 
-As warnings are treated as errors, the build fails. The documentation
-is still generated, but the develop/pytest/test_* pages are incomplete.
+Increase the "maxlistdepth" parameter so LaTeX deals with the deeper
+nesting.
 
-CI and Read the Docs already install test/py/requirements.txt alongside
-doc/sphinx/requirements.txt, so do the same in the instructions.
+Based on Linux commit 0df8669f69a8 ("docs: Instruct LaTeX to cope with
+deeper nesting").
 
 Signed-off-by: Julien Stephan <jstephan@baylibre.com>
 ---
- doc/build/documentation.rst | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ doc/conf.py | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/doc/build/documentation.rst b/doc/build/documentation.rst
-index 65f767440bd..afc6bf830cc 100644
---- a/doc/build/documentation.rst
-+++ b/doc/build/documentation.rst
-@@ -5,8 +5,9 @@ Building documentation
+diff --git a/doc/conf.py b/doc/conf.py
+index 0d56e4f7c3c..c634e83b815 100644
+--- a/doc/conf.py
++++ b/doc/conf.py
+@@ -360,6 +360,10 @@ latex_elements = {
+     # Latex figure (float) alignment
+     #'figure_align': 'htbp',
  
- The U-Boot documentation is based on the Sphinx documentation generator.
- 
--In addition to the Python packages listed in ``doc/sphinx/requirements.txt``,
--the following dependencies are needed to build the documentation:
-+In addition to the Python packages listed in ``doc/sphinx/requirements.txt``
-+and ``test/py/requirements.txt`` (needed by autodoc to import the pytest
-+modules), the following dependencies are needed to build the documentation:
- 
- * fontconfig
- 
-@@ -32,7 +33,8 @@ The *htmldocs* target is used to build the HTML documentation. It uses the
-     # Activate the Python environment
-     . myenv/bin/activate
-     # Install build requirements
--    python3 -m pip install -r doc/sphinx/requirements.txt
-+    python3 -m pip install -r doc/sphinx/requirements.txt \
-+        -r test/py/requirements.txt
-     # Build the documentation
-     make htmldocs
-     # Deactivate the Python environment
-@@ -55,7 +57,8 @@ The *infodocs* target builds both a texinfo and an info file:
-     # Activate the Python environment
-     . myenv/bin/activate
-     # Install build requirements
--    python3 -m pip install -r doc/sphinx/requirements.txt
-+    python3 -m pip install -r doc/sphinx/requirements.txt \
-+        -r test/py/requirements.txt
-     # Build the documentation
-     make infodocs
-     # Deactivate the Python environment
-@@ -78,7 +81,8 @@ We can use texi2pdf instead:
-     # Activate the Python environment
-     . myenv/bin/activate
-     # Install build requirements
--    python3 -m pip install -r doc/sphinx/requirements.txt
-+    python3 -m pip install -r doc/sphinx/requirements.txt \
-+        -r test/py/requirements.txt
-     # Build the documentation
-     make texinfodocs
-     # Deactivate the Python environment
-@@ -98,7 +102,8 @@ To build only the texinfo documentation the *texinfodocs* target is used:
-     # Activate the Python environment
-     . myenv/bin/activate
-     # Install build requirements
--    python3 -m pip install -r doc/sphinx/requirements.txt
-+    python3 -m pip install -r doc/sphinx/requirements.txt \
-+        -r test/py/requirements.txt
-     # Build the documentation
-     make texinfodocs
-     # Deactivate the Python environment
++    # Some of our authors are fond of deep nesting; tell latex to
++    # cope.
++    'maxlistdepth': '10',
++
+     # Don't mangle with UTF-8 chars
+     'inputenc': '',
+     'utf8extra': '',
 
 -- 
 2.56.1
