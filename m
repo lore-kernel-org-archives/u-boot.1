@@ -1,211 +1,167 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 102B0606A32D
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 11:02:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FE41606A32D
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 11:58:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kYjWvAc0;
-	dkim=pass (1024-bit key, unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=WzDYWAQf
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Mv9vu2OT;
+	dkim=pass (2048-bit key, unprotected) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dQkErY6/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8ED798079B;
-	Wed,  9 Dec 2026 11:02:05 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E7EE3403E0;
+	Wed,  9 Dec 2026 11:58:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6NQcA3Mr1Mu1; Wed,  9 Dec 2026 11:02:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C5ED0807B6
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796814125;
-	b=nDjQC5CVegmBK04vLio1ftIvA3kVzTnBoBH4vQVnWleXbN0ijDJYSJpFgWlQ8r1k6GDE
-	 b/tj5wWLsaNwGGLDQnjdXKnZVAiWWByq4WUB5WpgoiB6VlA+MNZtUvm7YGdRIfJhC/Dps
-	 H0pFtDTt9HyPs32wcQNSjM9AJ7dPHJkrvVufVJKcOYKi6uNm8Q3qyJKRJd7u3MpA/I6KG
-	 W83ZHRkgoas1rQj29Cr3JQMnlLAET2MhvuAGZpmMh7NtKKi8D8+Emy3TPP8QVSUqaH9Dg
-	 NDJpNDwbqi21JKZ+ni+fM9u+8cEgYg9gyQTTDxfHDUv7/Mdqb0dQnt7XjoTCo3Vj2kg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pvOpbvnWaAxL; Wed,  9 Dec 2026 11:58:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4646D403F4
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796817523;
+	b=fVYkIrAQ+XcdFpSrWyDH/2y7Yk9zctK/wgelcJPol18axGgktrXBe4SC78fp02q886oe
+	 xE4zwnaUh0wTu6P4zGWj7OqVJcyv++dyFbuQ32teMrBMPjlWANHw/f8yyZCoDaLQLI/EK
+	 yQJOsfld0RNM/2PHTLBmja8ZZRnyt/NxZQbx9x/d1JtZvjrkFgsb/CE/RbegFOJcTc1z1
+	 IJAuAaCKeQE1+gvujmoqz2Uh4GqfpSaEaOMzhhXrLA205Mm5STp1/9FGwxZ1z/bZlEqwI
+	 mvOI9VBTP8XEtyZgImbdBaQGadYFnSSQ991qt72171BoMSmyU/WOwt9y6gYSG3PjJWg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796814125;
+	c=relaxed/relaxed; t=1796817523;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=n+iacaeCCDw70rS1XJ2rsD9Z5z+yXXaqrPbK58i37xs=;
-	b=dLcILjOarTKw43pbX9bXcECZYGxRxJiQuwA9IIa6POQFnu1Zs9cwSSVfH4EuMl5saL37
-	 lbGku3vT2AxKlvn0HutLuHXuhiGilFBtzqyZIqLtfEf9S19js4y8cRac0AryWv8K6A81S
-	 q7ozNcqcDOt90UaXnE8T9t6j/B8x+u0jpY53kb2dlpEyiY7/arhexdgNrAJjO0IBHYuSq
-	 73rhIQ7krUn0LUBNfz9PP2q6KusCbzDhUxilIL9JmnIqGF3r8aDKU7bK7FtPoKo1J8k4c
-	 Ux8LTAg6V3zjO5A+JXygITeOm03KaXp1IHBnji6Ke04JbeM9QC3AG00XMsJmea0OsNA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=hzId3zecKvrk80pwiSENuVAXXsr46cibzIFpTP48044=;
+	b=qnbZuPyFzkElf52K9Jt7cbrQ3oMedG9BWUQ5TbKR5qJinC/NtZnIrAyccOXtiXkReO8O
+	 Tb1Lyg3McAJC3OhgiD5sl1whYzGYYNIkGwizLYmurui2lpiRW/7QjjsRqWzKkJvQvzX0P
+	 M+/I2GJDu11sZBl3tQsHLEjhNKyc/U7QvJV5B4axLHHLsoW22sg64F17fl0ZT1jW87YgZ
+	 kZwQSSLh64+Po+GcEECM36WU0qp4YHghFTlCy6kWfJrIp4Mdg1ZXmf0Ti6TOrAT8pxJPK
+	 4tUJb12DYt16SIowvN6ZoXD+vd5MT9zo19r1uIBRVFrYgNXCQVADM1MMIfGhQF4Bzzw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796814124;
-	bh=n+iacaeCCDw70rS1XJ2rsD9Z5z+yXXaqrPbK58i37xs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796817523;
+	bh=hzId3zecKvrk80pwiSENuVAXXsr46cibzIFpTP48044=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=kYjWvAc0JRohuP2PCeShP4Z9K6eFq57W6HeVZvgZHX1JeQgegmEab2dNC6bBKLUgk
-	 yIp9/S7y/26I4Ogo8Nm32JstWKvUrhXrDbhnv2w6HP03Pyc0VZI0AoADtuSeDXz2Qp
-	 DHm9w+l+80vcpg9CfHIj9BTzKoUz6fRomY0R8FjQ69M5f+VJx9CXaUpyAzQ4nfJqT8
-	 Tv8AyxxjgI8ezB3+F2z/PUTuH4lQNeFXsMxg8f8Q+hkSyi7gb1KuX2+FEdVJh0yIii
-	 cd5jkcbuGCDuJeB+d/VMrl3T3o4SYgTA1IQ23eDTJ7uj7ExBxcESk94t4suVnFvMiB
-	 GQrQAWUs2L8vg==
+	b=Mv9vu2OTaxbtw1Bp9tGHIQ2r2tDu5gA6LAvY4PXgkgLe1TWm6YgfqyzRqffEqSIvM
+	 FIK9VMLTKQXeuTBRI8cK78M028Ul0t1sqHvmO8r/hq/Rw7z/wN15sxsqJRKUaOaMch
+	 H2gG3Se0Knn+ceA3d1rqUwnI8cMPBIIO5Q5eRJjN6F0aSy65ZvD5KGib7J26yTYSiU
+	 n+bOEpje9fFafPDYEMwjg/01zvxytlVKYTfXM0QkNPs/JGH/4uPzKFRyPChD1LD94s
+	 uY2NQdqr1OwnbyA5ey+N8r7/2w3lceiLGZLzHqbTX7XSy1JQtQuZMo1qprL8Hj3I1h
+	 KoYGVcJAYmtTg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C5ED0807B6;
-	Wed,  9 Dec 2026 11:02:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4646D403F4;
+	Wed,  9 Dec 2026 11:58:43 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4D7441C6
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:02:04 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 0D7011BF
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:58:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 32DF2400E2
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:02:04 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id E6BCA40105
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:58:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RROCjYFxE1Ua for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 11:02:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2F97740076
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c201::1"
+ id 7Bs8xLcr_5W1 for <u-boot@lists.u-boot-project.org>;
+ Wed,  9 Dec 2026 11:58:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F245E40076
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::332"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c201::1;
- helo=am0pr83cu005.outbound.protection.outlook.com;
- envelope-from=quentin.schulz@cherry.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=cherry.de
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256
- header.s=selector1 header.b=WzDYWAQf
-Received: from AM0PR83CU005.outbound.protection.outlook.com
- (mail-westeuropeazlp170100001.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c201::1])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2F97740076
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:02:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cherry.de; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n+iacaeCCDw70rS1XJ2rsD9Z5z+yXXaqrPbK58i37xs=;
- b=WzDYWAQf5L1knOgf/+9CJUUZmsqenS2BiSj3EtHJ+Ft6raUfS/tvn8IWa3dhTnHnc2hUFIFTRc4M+KJ8tTOd3qZeQIcHwFL+DhddC3WCU0JocSzmBsZZeXhQnAn9oyYr19/6ctxoHfXEbpRGBoJqhrrI3fg6GTXGu0hEgbjeqxY=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=cherry.de;
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com (2603:10a6:102:4ab::7)
- by PAXPR04MB8845.eurprd04.prod.outlook.com with HTTP via P2P;
- Wed, 9 Dec 2026 11:01:55 +0000
-Received: from PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d]) by PA3PR04MB11153.eurprd04.prod.outlook.com
- ([fe80::6b02:c0eb:95a4:3c3d%5]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
- 11:01:55 +0000
-Message-ID: <0302fbaa-3b32-4b74-847d-0136859a2946@cherry.de>
-Date: Wed, 9 Dec 2026 12:01:53 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 12/14] buildman: Cope with CPP="gcc -E"
-To: David Lechner <dlechner@baylibre.com>,
- Andrew Goodbody <andrew.goodbody@linaro.org>
-Cc: u-boot@lists.u-boot-project.org, Kory Maincent
- <kory.maincent@bootlin.com>, Linus Walleij <linusw@kernel.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, Tom Rini
- <trini@konsulko.com>, Anshul Dalal <anshuld@ti.com>,
- Alexey Charkov <alchark@flipper.net>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Carlo Caione <ccaione@baylibre.com>, Yao Zi <me@ziyao.cc>,
- Michal Simek <michal.simek@amd.com>, Marek Vasut <marex@nabladev.com>
-References: <20261204-qcheck_fix-v4-0-3cdf2e164297@linaro.org>
- <20261204-qcheck_fix-v4-12-3cdf2e164297@linaro.org>
- <179677152463.2112139.12678250920886257719.b4-review@b4>
-Content-Language: en-US
-From: Quentin Schulz <quentin.schulz@cherry.de>
-In-Reply-To: <179677152463.2112139.12678250920886257719.b4-review@b4>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VI4PEPF000001C9.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:808:1::856) To PA3PR04MB11153.eurprd04.prod.outlook.com
- (2603:10a6:102:4ab::7)
+ client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
+ envelope-from=glaroque@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
+ header.a=rsa-sha256 header.s=google header.b=dQkErY6/
+Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
+ [IPv6:2a00:1450:4864:20::332])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F245E40076
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 11:58:38 +0000 (UTC)
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4bc0b0c5eefso6267505e9.1
+ for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 03:58:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1796817516; x=1797422316;
+ darn=lists.u-boot-project.org; 
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=hzId3zecKvrk80pwiSENuVAXXsr46cibzIFpTP48044=;
+ b=dQkErY6/PPJq5wQPeQ+i4MwUeR+qNkUh25i2Afsr3MmVXe1c2d3pt4Msd0IUT6sAgT
+ mz9/kz6Y08y6fUcYDp7UbRS1fNHaJoswTp9+0Z0aGbHDifjxWaLLQcD9IIbX+7P2SQh9
+ oGSaJUcP6TRGf7OGqIzyZIcIvy16ntvZ4HS1qkPfq7OOMKpDWmDItfVwJRun2yiqqROH
+ nD3IdJSRpyc+YnpxeLpgOHMqEGiEeHHSWF8Nj84P/UDnjfjc6JoSexupfc+j7ScRoGYs
+ 9nia4+3NKMOW891eU+cNz3ZYOaDp82iiCkrP9EFC+N4aMr3nnjwbWRiUOzAR550NE1gv
+ i+9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796817516; x=1797422316;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=hzId3zecKvrk80pwiSENuVAXXsr46cibzIFpTP48044=;
+ b=rqFSX1+iZgseehWSCWjj7xDAdaQxaL7wx7iRoxmDVMP57PYaqff4bf7d9/wo/xOtpS
+ 5seE4mB5cQ8TApANMT872tPQW2N3D47H6YtXSvd5/KuJtHm8CNfqDEREc4ADEAh0W6Hi
+ moFtterN0nstA5mF+BEL1p4VWMbXJS68+JFCVMw4l2uynmTGsd3UeI70UFtALkcHOdrK
+ y0lCS7vHV0Tks+n44XQw8Z0ABL2GKTQHzTlum0rAV5IOLrfJPuYzDvUrO4j11h1sZM1R
+ BV8m7tjVoHYR2a4Ysu5gH66g01kbxor4rNWc8FAn6R71Amldbab74SUaRfFk/ph6DvsG
+ 3y3Q==
+X-Gm-Message-State: APuU4Z+hhcEQ3TK2vxRopnw1qK9+W0EV91pR2Ga2M4g1heXglcgJ1BMq
+ PkZFvGep6LUi8n6Tlar10NICp9iyCfXG6NIMnQaBKne4Ftm0R7l83/sYW54EsqQPxec=
+X-Gm-Gg: AZFdTZds89pvcxBCxs2j/HFagBKLMlqBPJ7L4oUnoOuTDjvvP7ZLUYgUPvRgSQlw8uc
+ Nde6JouZHwOXwNvxTS5rUr+iAtWjjWerwGzDDw0eB5GPXQPowXqUJMw/nfzk9Gl8GBRhVP8YqEA
+ N/N9inu5ctKSpZzSAPxiGRrWeBkXp2Dnh7JdowI6atQ5WggO2Qkw8VGlsUb3M1VWBTx+0uNXtUX
+ h9HDOtF3uY0v6mItUC0nIghqwDG+BWv+AS2nNJ+fLXI63MVl6tNxTYi76+eTxGF68wso7yRac45
+ ww3Dk4EzWIlQvRDcoLRsfQ72jmgx+7kVIetXUDUMCm0K6ts+19FBojUCHm+Ya6LEHG7vFJ0yKDr
+ LFI9ZhoSXPGaLeMGcd6SAtAXshhqo+CBTgdkYTmVKwV9y0gB/6m14kGVWRPcVOk5BDIML4IoboD
+ Ec7wtQk/dasXoVRaWpoWatD6p4R/UDoXSZ5kYD+nXWz/pnBII1pytJVQIsAil/2n5LnZdcphyw+
+ gwdaV8B/3nq8OXFQf/w1ULBlZXmkZAE0n5GqF2gbMWdMsoT6fdrrNDqjsxepHtg/B8R9tcYYRc6
+ 58Dn6HMjIUCduI4HsM2CaPHsQEfYnGhgGw5Y12NT5b0E6UsV4Wk=
+X-Received: by 2002:a05:600c:828f:b0:4bb:be79:2d with SMTP id
+ 5b1f17b1804b1-4bc0ed48007mr44911885e9.12.1796817516100; 
+ Wed, 09 Dec 2026 03:58:36 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+ by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc11cf9aa0sm33000995e9.9.2026.12.09.03.58.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 03:58:35 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA3PR04MB11153:EE_|PAXPR04MB8845:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d4981009-7e0a-4a45-a71e-3a6651cdd516
-request-id: b26c5ed2-9de9-479a-5cb1-08df55e3d5fd
-X-MS-Office365-Filtering-Correlation-Id: b26c5ed2-9de9-479a-5cb1-08df55e3d5fd
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|10070799003|366016|23010399003|1800799024|11063799006|4143699003|56012099006|6133799003|261009223027099003|18002099003|22082099003|17002099007|261022105027099003|261102123227099003|261026121527099003|261026140227099003|261021121427099003|261021123027099003|10067099003|261028144727099003;
-X-Microsoft-Antispam-Message-Info: ekWydnAK7G/jTUgV9hlSTLzfilH3rnF9lgMmb1+IIFBeIY+QReUq2cTpmrwdf6ZO1kAHVtnq5L1Skd8USBZgmHTzIe/akROzt4WsW/HjWxeMQAibmEuNxaV45t5K0M6Xpa6IJbCnjpsikPvhI9RYumJlaSyxGWRkXXOzdAsEZtB3/5jmxhvDqtbSZDxOakiHriAS/q5yx/vZOIRCwDGaIt5CaMlStuovpQiCUvG+MaruYHBpLatVeQ8xm95PQhqUVqEz5TuawD1zuO4VrzIiTal+YNYQ4hwOKxReFIwUtd7tm6eB7a/EM33xQuLM7e7Y3eCvAXW5QTE/qFKNg1+T31RmyqJmfanKQQQau4hSTedkI2cEACVyXj+j+nORX63DdnJ9noaVVmh41nzVg1MsPuXgo7P/B5gVoAAf83Le5JeTpjSLbRq3Vt0ETRfvtlBii5BAIGtqayxSBy9AMcQg1bw5AuKeDVwytT+Zt/p++4BqsgwOnyxZ7w6a7J3wZq5OLzhWa9ozx5qqepjY5lX0UHkLsAnh+/Knbqaz13og99KDlOGEvnroW29Fzw2e8SYiL8zF4z+bLlnop+7q90Y9ceIoJB2fz4aXKlwUfBmRRaB22xUrF7X1fS33vIoomrTjSV++fcIp81TCLo+9U7po4rNosxSjhZxkqIApgZHlXtc=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(10070799003)(366016)(23010399003)(1800799024)(11063799006)(4143699003)(56012099006)(6133799003)(261009223027099003)(18002099003)(22082099003)(17002099007)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021121427099003)(261021123027099003)(10067099003)(261028144727099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Rzlkd3d2Q2QwVHBnTU9LOXVLQjdJODdrWFBmUVFrbHdhMjlZNkpFRG9KUlg3?=
- =?utf-8?B?THMrYmovck1qcG1PNEcrMEVNam8wZXZ4eG80b1FFQllTMnBiWE0vTkNHVUxE?=
- =?utf-8?B?Qy9rV1JaV0ttNGRrK1JBeDl4MEd0SS9zV2FuSEE0aWRzajZnSXd5VktYT0tX?=
- =?utf-8?B?ZnNweWR5a2sycWwyUE1EZVpKWWlwRkF0TDNmS2NaNVJvMWdNM3NNNjRUNUJr?=
- =?utf-8?B?eXdwT3hkdHJwNU85Q3pDWktZV200ZzVhYVY5MlBvVGM0MDJWSmNlcUphWWRG?=
- =?utf-8?B?Zm81UTU5am5IUGs5RVlneDdNajNPZ25OMkFlaXdaMFlQbVArbGdpTDhiUC9R?=
- =?utf-8?B?OXByeWFZTFJYbDdPTFBxVkJPcktyQmQ5TUpVVmhkMThaR1grTjlDenczc0VU?=
- =?utf-8?B?d3FhUnlyMUhRZXEzYjBKblczZ0NDZlMyZUlOdythUmt1bDlEZllzQThzeFcv?=
- =?utf-8?B?Q2VQK2N0ZTBHcWJQMVJpeUU0elljc2V6UG10RzFoWmw0dTNDeEo1ejNNS0pR?=
- =?utf-8?B?SGdrejRtTU9LQXJMSDJDUTlqTXJpVVBWWGNBbml0TXhpcjBtTmlLa3l3cGdt?=
- =?utf-8?B?bEg4R3hYdHU5VEpoOUhOM2JjQUFpeit6MkJScEhPVmhVVnV6UisrRjIxNmZt?=
- =?utf-8?B?dzI5SlRDcGoydGFsZi9Bc2JQYklCOGxhdEFOSHJwTVRIUnhqQU40d0FvR2hK?=
- =?utf-8?B?VXRKeERpcjgyeHVMZ2ZiYTNIZnprV3lTbXB4b1RzaGs5amZaT0plaEdYdm9S?=
- =?utf-8?B?SVQ1YTZMNWswM0tveGd5RU43OUZiRjlRTmIxTW84WXl5SlZqMDhFUDJvOTF0?=
- =?utf-8?B?NXh1MDNHbFdQRVZIeng3aEN6ZTNyVHo2Q0pPL1AvUmNmUW51eDFBMjgyK2JI?=
- =?utf-8?B?MmNqckJXQ2FTTlQwZEV4NTNGV09udTVWZVhNZ2xVVjhXMTN2R2hqWnNLZENF?=
- =?utf-8?B?bEJJR1BRWTFrQ1g4aHQwYlNWRGVnamVrQWxDVDVzM1lnZnZtS3lhTFhLUnIw?=
- =?utf-8?B?ajNvUmVBS1A3U3dpRk1xM1lTNGhSWlpRdmFHT3ViUzR0U3RhZHdxcUF1OE1F?=
- =?utf-8?B?a2FaRVFxQkJzZTYxOS92RkNCNXRCdkdJTTNKRWVuMkNYYzJEeCtBNmh6dlJ6?=
- =?utf-8?B?S1YyM3JQSTRHWlRtQWpQNGJLUzVmdUtSV3BuSnVGaHQrZkhUUDFodllPbnJO?=
- =?utf-8?B?c2NFb3VLcjFOUUtxZUxCTXJxR3FTVXRkTGFwZWZieFF2TFEwRjlmWk84dFU2?=
- =?utf-8?B?ekw2bldRVVRsVjJ5WmNOT2VKRGFUdGg2Y0d4M3RsMWNObGF6R3hicEdQc2Y3?=
- =?utf-8?B?eWRoNmlnS0dmNHBqZFM4R3l3bkRHNUN6RVRFd0dZeEZQaktPM0FvWG8vRCtQ?=
- =?utf-8?B?S2toNUlPWU5ieGVSTnBwZVdMRWU0SGFzNHNMdmsxV1Z6MHZ6NkNSV1QrZ2Rp?=
- =?utf-8?B?dWtXSlk5VVRsNGZoVHlJL2FUZGhSK2V2YzRyK1NjNjVMTVZYWC9HeHkyOXNF?=
- =?utf-8?B?aUoyQThuV21WUzFiYlFvU01vbHhlTzlRVkFnZHpWR0JkeU1pRjVvRythdmt4?=
- =?utf-8?B?clR1VUFaUS9tV3A1c1dIMi9NNmtxc0JkUjBmRWVGQXRzcGhxRzlidVQ3Z0xN?=
- =?utf-8?B?TXZzTWcvMExrR004MVI2ck8wMk1QOGY5OWkrOWo5TFBKdXQwcDBHSEFHSXRs?=
- =?utf-8?B?dXpsVzhxY3RYSFRUWlRtYU50ODgyR0VHRU5ZTGhreWlRemhUbGtaL3JNSUht?=
- =?utf-8?B?VmFnNXBIZjA4RlJkN0FSMTRiQXlDdHN1R0JFOFp2MWVLKzR0RWYzRGdyQlNY?=
- =?utf-8?B?dU80WXRSQk9icXEzUnM1WjJ5ZWtTZk1kQVRJdXpEanJRK2ZMSTVNL0JGeXNr?=
- =?utf-8?B?enBKaTlISWI0TGFvR085anBtVmpSSmg4cngyRHNQdWZrRlBReVFwd1ZOb0lL?=
- =?utf-8?B?NmJiZHBray82eTE0UHRUdi9ZTUNtbUI4aGtwVndjVXJtKzlCTUlON3pnQ3dw?=
- =?utf-8?B?UkIxODQ4SU1Od3ZSTE52cDlYVHZzNnN1Q05DZlF6Q2Vwd25XMjdCd3ZySzVC?=
- =?utf-8?B?SDRoS1orZjBVZkZjQmJEWFZXbmZQbHp3b0hteTRnTUpJZUY3TVlTTWZxdFdB?=
- =?utf-8?B?dTRwZjdrcmRnS3hPdkJ1ZnMycVpvNmRqWTlSY2pBK0Z2TUZxeUdIaENtTGxm?=
- =?utf-8?B?bFFxdm0vMVB4Q0lOMWUvQkxMVitrcHhRVHV3YkVoQzR6VXozVnk4enViQVhk?=
- =?utf-8?B?aG9tejVCbjdiY2k5RndiRXd1SGpnakw0WUUxVmhWMEhTb3BBWmxIQTNtSEVD?=
- =?utf-8?B?TEx0M2J3bDZFVTR0eS9vcWNlMUlTZDAvZ3ZReklRMmljNEVmcElncEZtcVBC?=
- =?utf-8?Q?OHiaWy5JhEi65VDNWig03tjyVEftkqgS25EKqB33SPIzv?=
-X-MS-Exchange-AntiSpam-MessageData-1: /lYCtik36ftAFg==
-X-OriginatorOrg: cherry.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: b26c5ed2-9de9-479a-5cb1-08df55e3d5fd
-X-MS-Exchange-CrossTenant-AuthSource: PA3PR04MB11153.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 11:01:54.9004 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 5e0e1b52-21b5-4e7b-83bb-514ec460677e
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BIMzw21ldiMs8Q9gkQccQYaEIWk7SD8F9obP7X9bIHYVe3gIMSA8wt43z39gcaMNUmFe4iYSMtyiugyGYJGXnku853OivBZZiMOINI4VI94=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8845
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 4/6] ufs: add SpacemiT K3 UFS host controller driver
+From: Guillaume La Roque <glaroque@baylibre.com>
+To: Julien Stephan <jstephan@baylibre.com>
+Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>, 
+ Lukasz Majewski <lukma@nabladev.com>, Yixun Lan <dlan@kernel.org>, 
+ Tom Rini <trini@konsulko.com>, E Shattow <e@freeshell.de>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Bhupesh Sharma <bhupesh.linux@gmail.com>, 
+ Neha Malcom Francis <n-francis@ti.com>, 
+ Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, Marek Vasut <marex@nabladev.com>, 
+ Michal Simek <michal.simek@amd.com>, Johan Jonker <jbx6244@gmail.com>, 
+ Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>, 
+ Guillaume La Roque <glaroque@baylibre.com>
+In-Reply-To: <20261209-k3-pico-itx-add-ufs-support-v2-4-e56f07aec547@baylibre.com>
+References: <20261209-k3-pico-itx-add-ufs-support-v2-0-e56f07aec547@baylibre.com>
+ <20261209-k3-pico-itx-add-ufs-support-v2-4-e56f07aec547@baylibre.com>
+Date: Wed, 09 Dec 2026 12:58:33 +0100
+Message-Id: <179681751323.2323793.8005703106186733453.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796817514; l=697;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=72lCkbAEJiySrZhUZcUXFZomgDsnURINbt2B2o6HawM=;
+ b=eIJGu2p9KSxpF9dAZOxRBkX+o2jUEErrwihetildIg2KX7BB18Z9BfB6cNJysQKXHcqztFBRe
+ O8NsuOQvNrcC1b6rFNJpItPTJqe5LwYStZHMKfx0BG5uJfWEKcvsNah
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -215,76 +171,29 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi David,
-
-On 12/9/26 12:12 AM, David Lechner wrote:
->> Allow the use of "gcc -E" as an alternative to "cpp" when set in the
->> environment as the value of CPP. Accept it as a valid command for
->> running the preprocessor and adjust the test to not depend on a fixed
->> number of arguments. Also split it into parts for constructing the
->> command list so that the validation for running a command does not fail
->> when it tries to find an executable named "gcc -E".
->> As well as -E accept --preprocess. Also accept clang instead of gcc.
->>
->> Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>
->> Signed-off-by: Andrew Goodbody <andrew.goodbody@linaro.org>
->> ---
->>   tools/buildman/boards.py    |  4 ++--
->>   tools/buildman/func_test.py | 11 +++++++++--
->>   2 files changed, 11 insertions(+), 4 deletions(-)
->>
->> diff --git a/tools/buildman/boards.py b/tools/buildman/boards.py
->> index 5d5d3a3822b..1e871c9921d 100644
->> --- a/tools/buildman/boards.py
->> +++ b/tools/buildman/boards.py
->> @@ -12,6 +12,7 @@ import glob
->>   import multiprocessing
->>   import os
->>   import re
->> +import shlex
->>   import sys
->>   import tempfile
->>   import time
->> @@ -244,8 +245,7 @@ class KconfigScanner:
->>   
->>           temp = None
->>           if b'#include' in tools.read_file(defconfig):
->> -            cmd = [
->> -                os.getenv('CPP', 'cpp'),
->> +            cmd = shlex.split(os.getenv('CPP', 'cpp')) + [
->>                   '-nostdinc', '-P',
->>                   '-I', self._srctree,
->>                   '-undef',
->> diff --git a/tools/buildman/func_test.py b/tools/buildman/func_test.py
->> index fce615ba8b8..4122e7cdc51 100644
->> --- a/tools/buildman/func_test.py
->> +++ b/tools/buildman/func_test.py
->> @@ -378,7 +378,12 @@ class TestFunctional(unittest.TestCase):
->>       def _HandleCommandCpp(self, args):
->>           # args ['-nostdinc', '-P', '-I', '/tmp/tmp7f17xk_o/src', '-undef',
->>           # '-x', 'assembler-with-cpp', fname]
->> -        fname = args[7]
->> +        # If 'gcc -E' is defined as the preprocessor then the args list will
->> +        # have an additional item, '-E', at the beginning which changes the
->> +        # number of items in the argument list. In order to guarantee picking
->> +        # up the filename use -1 as the position which will always be the last
->> +        # item
+On Wed, 09 Dec 2026 10:03:34 +0100, Julien Stephan <jstephan@baylibre.com> wrote:
+> Add support for the UFS host controller found on the SpacemiT K3
+> SoC. The controller needs vendor specific M-PHY bring-up, UniPro
+> attribute tuning before link startup and analog tuning around the
+> power mode change. The M-PHY supports up to HS-G3 on two lanes.
 > 
-> nit: Comment seems a bit unnecessary. If you know Python, you know that -1
-> means the last item in the list. And the existing comment above already shows
-> fname in the last position.
+> Ported from the Linux driver posted by Yixun Lan [1], keeping its naming
+> and structure to ease comparison; the hibernate, event and PM hooks are
+> left out as U-Boot does not use them.
 > 
+> [...]
 
-Maybe the last sentence, but I feel like the first is important (I 
-requested it to be added).
+Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
 
-Cheers,
-Quentin
+Regards,
+Guillaume
+
+-- 
+Guillaume La Roque <glaroque@baylibre.com>
