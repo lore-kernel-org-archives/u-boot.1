@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CECF606A31D
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 16:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01048606A32F
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 16:59:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DIMvonkI;
-	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=f4qJFcW3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bY8WyWa9;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=bpKpmxmb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CFB878149D;
-	Wed,  9 Dec 2026 16:59:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A8C3640AC1;
+	Wed,  9 Dec 2026 16:59:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pGiPMfhUYZEh; Wed,  9 Dec 2026 16:59:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3FBA3812EE
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796835587;
-	b=r3FmWy9ZALGXH02Vlt+9AFBSvYlwm3pdwQ4UgIQmD+e8bEyv18dWFw8yvjNim40ez8Gp
-	 LHSmDLr6ibRna9xeC5cWimk5evg1fAmcr6wXG6xBtCb3xU6wLX5MOl2z9iaP2voN0I8yr
-	 VL6IgKfl8ROgrKIFtJjbCKiBuAkeWAriPI5X2qW285u0tJLqIpAHKFhS1vzkyAPqwtVj4
-	 RvMAz/T1cF1hBb9uWK5TuILgi62xJLidzpWcof2WBVMVNFcwUykD6WksrU3knGJOaOUtH
-	 QsXTRjyvivyKUD7DNLe8ADnLj4Ly3K8Lrv33J6I2oshg6UDwtGxs/KcmCaaioJO4mjA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Z13wGcr87NDI; Wed,  9 Dec 2026 16:59:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A3DAE40AB0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796835589;
+	b=PTUeqvrYh0Q14BJDf4W0Mx/aMF4RjxNWXA54HAnD4lbuh/LicehxMjgqm/Ond0kAm2Z6
+	 NB7sb7obPf3cC0CuR8YxipK+oMzb8rNbJNO4MNci6DLWtMpfsMWlTIcNBnis7rKJz/F4y
+	 IHX7hlT7lvgZ0zoFjt3A9sGHCSR53SLtmU5rE54qw9WPxEkMFeLV4qZUkbKrZjs4qtAK5
+	 vsdoIEaSSAkM74YigyfkerdGQBYMn0woSot6cJnWoAgi8yplB+A/WnL92nBhOKGEAIhCv
+	 73dahboiWqFZ8GmfgDvVdSFiKcc0zLQwwSZ704/r/EMz/70YrcbxwZTo6Yli6f9bEKQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796835587;
+	c=relaxed/relaxed; t=1796835589;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,82 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=qayqylKAd5nsSS1NuEH+TBtI40ZsBHYiRLh2pY+digg=;
-	b=pygKAdl7nCNPJv/QZvsB0TC+wICtxrxeIZXuuWg3jyOt3PdVDQ0zegtX1Z0tEmI456F4
-	 Ax9+bJZDUmzqpJ48fEp52QukHiCnj2a8xmHJU7Y+nGN9kFTF551XjobbQsxf8xTSF7V9m
-	 uNf+Smc19hYU60Fdqt6EWrsBq3NytMN5bgOEgjxIoqlbpZYBfBDPlXhX4deqYxdFHmAo9
-	 52jRcY1tY6H8nOH1pCbYtbCgurMPyPJ3ftIa3Lzo2FR2VRLc3B8vVq2bvCdYz13tpyC9b
-	 4jgk4ULct8zYsk5xVVGnwbArVQaydyUhBpto+3DFpN44IX1PLZcVTzakdnXrwu6igbg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=0leil.net;
-	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=f4qJFcW3;
+	bh=hFE5ZGUQXyDvaLW2nwX3fGO4Y5S94gsa4aDePR/MJ40=;
+	b=qjU6iwYHRWIy0ss7BMwmYOuHR6Wr2Tg+GE1Y99KnIlV3RI7Y9ZG5NUghZ9ibOO+nj62A
+	 f/OtAS64Zpdk/DhLHnkQ718sUHcZTmvdpMtWVfC1UbYjCfPAs9bEHY+P3cWuFvApZTWvx
+	 I6ItJeVFDYaLFLbpe/U7Rrn6j07LnvoZIZ40LJ1XHcihX7QL9q+UkvGaxnB7aBqdDjZZH
+	 QEY9zI4ZSfrAfIAUcxRIIm0vsLoOGGCJpWPs7PBzOCoW7Yo62AzBItm32N12zZ5zN+7YT
+	 iXpPl/9Aas9+UOAM6KoU7Hqvat+y6kznIfHuDsnbBk/ClS8sxRyVTyZVrLl34jOfC2Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796835587;
-	bh=qayqylKAd5nsSS1NuEH+TBtI40ZsBHYiRLh2pY+digg=;
+	d=lists.u-boot-project.org; s=default; t=1796835589;
+	bh=hFE5ZGUQXyDvaLW2nwX3fGO4Y5S94gsa4aDePR/MJ40=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=DIMvonkIlEJ/6FUU5c5qeCx+R9/9jucpl5T9h3nf3WYhta7HnATiDsQaGkul9spOW
-	 Fhocmb2pK4DoppyB03wZunemCZ2I6dAA+FDbKahdKTdX93EJ+pPHKRovubLrXQ0qfj
-	 oasN3ZSMDPtdiRUebtz4fDCfZv5VAkIVor576DrfPLK42Pa3VrYHekteFU5TZH77WK
-	 VWCRDC/z3Zirr7V6cCcyTH7Zmyw58BJToJIqZGlSSyzf8BxQDghwoec3odimrc8GqQ
-	 k7sCl+HbHNMhtDSV1GU2mmpgxF97WK2+sMUTpW+FOwdMh0yVtZdc0Lu3jww9hYZDJY
-	 MSqegYDi4BLPw==
+	b=bY8WyWa9ZTHVTdh2YQbgEFV0P2SMwS3P7QFiKgqOpMPbnMMUDi6U9BD+hyhZH2WaO
+	 C0oyOT98Da+mLqe1ApXpkCxbNIC5BLXH/PjnO84TWJDJWKN6giinWnem4WF1ilQmc6
+	 fz1MgkkYJjMad/+vAwIA67A1kz3eZ8Y+6dRYZQAemiYnkAP2ZusOTFu7bd5JHW15C3
+	 Pe54pttZNMGierAcma75cJxkBImiuX3PSzlXPVPfR3ldrqvsQFEuoINUKO6k4Zzz3M
+	 zCmMsfPQEP+zKp5DsGh1E9YLc4x8CF4hjBRz0G9NcCTYMFyIMWhwbdjuL1MOsrJb1I
+	 VEWE751X1FoPw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3FBA3812EE;
-	Wed,  9 Dec 2026 16:59:47 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 44CDC2BD
+	by smtp4.osuosl.org (Postfix) with ESMTP id A3DAE40AB0;
+	Wed,  9 Dec 2026 16:59:49 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 984DE9E2
  for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 16:59:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 27E4381226
+ by smtp3.osuosl.org (Postfix) with ESMTP id 8A4ED608DA
  for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 16:59:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hn_fkQHuRw8X for <u-boot@lists.u-boot-project.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pD_te60jwD3h for <u-boot@lists.u-boot-project.org>;
  Wed,  9 Dec 2026 16:59:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2D821811DD
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=185.125.25.9
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.25.9;
- helo=smtp-1909.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 729B0608C7
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=185.125.25.12
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.25.12;
+ helo=smtp-190c.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
- header.a=rsa-sha256 header.s=20231125 header.b=f4qJFcW3
-Received: from smtp-1909.mail.infomaniak.ch (smtp-1909.mail.infomaniak.ch
- [185.125.25.9])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2D821811DD
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 16:59:33 +0000 (UTC)
+ header.a=rsa-sha256 header.s=20231125 header.b=bpKpmxmb
+Received: from smtp-190c.mail.infomaniak.ch (smtp-190c.mail.infomaniak.ch
+ [185.125.25.12])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 729B0608C7
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 16:59:34 +0000 (UTC)
 Received: from smtp-3-0001.mail.infomaniak.ch (smtp-3-0001.mail.infomaniak.ch
  [10.4.36.108])
- by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jl2BC4kRtzykD;
- Wed,  9 Dec 2026 17:59:31 +0100 (CET)
+ by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jl2BD5xzpz7NS;
+ Wed,  9 Dec 2026 17:59:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1796835571;
- bh=qayqylKAd5nsSS1NuEH+TBtI40ZsBHYiRLh2pY+digg=;
+ s=20231125; t=1796835572;
+ bh=hFE5ZGUQXyDvaLW2nwX3fGO4Y5S94gsa4aDePR/MJ40=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=f4qJFcW32QSmUOPGX378sWnViSFpcoCwNHGdcEdCofY0Q8be26uw0HbiWlj6opM3j
- weIgrKxXxx4J5rlLLUFrkFE9d8NDOvAhu/ZxgwclT873dWVM5gTnRw8dA0QXuQFmf/
- vSyluGTODMv18130wBOitFVGGuaEO0oaqyZ6G3XIlCCX7r2eQCt4XpQguC1y7WmCK1
- 1AdeSdPgXB6lvMaxvjsUTgbq9nfMEnHX5EVHcb6N6ffrZ2RLQM5d/JNGtbx/ZJnhUV
- +oFrzICnigAPgtwz8YzNSQx5LXLSDhnuwFaRVL+3KcBfFBrKAfN6i3AtLv5QUKk/z8
- 1EBiGr0h1pIuQ==
+ b=bpKpmxmbxBrjYJdPBbknGKL0x/6DZKEY5YSYWJeJwHsVK/Cfj4mvslRXcwpPLO4Q1
+ ftxQTQ7neQMqlkmHzT6/8Jz40Wb068nY8eEeMLLst4lSWvAN696H1dGnopKnK6ZaCy
+ 9k/aHkz5oYQXiqYOEv9LMsdmON2MH+DJXACJkgDjpI/Gy7aPMoLMvoR0MBcfnFaiBD
+ DCmp9Qw6n+jWF6lB2apINfKVVohrOR+SHO/cNnwbv3gQwcLrKEgSFaYpQGR45SzqOR
+ ccymarXXy/Ma/dmIE28tWRY49sK8cEJr4EQ0cxpgwaMKLYqOLWgN7JcA5/+lgnEdnI
+ 3UhYoBzXzU4EQ==
 Received: from unknown by smtp-3-0001.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jl2BB1pmTzfnH; Wed,  9 Dec 2026 17:59:30 +0100 (CET)
+ id 4jl2BC3rZSzfnK; Wed,  9 Dec 2026 17:59:31 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Date: Wed, 09 Dec 2026 17:59:07 +0100
-Subject: [PATCH v2 11/13] binman: test: check image signatures for signed
- FIT images
+Date: Wed, 09 Dec 2026 17:59:08 +0100
+Subject: [PATCH v2 12/13] binman: test: exercise public key only stored in
+ OpenSSL engine
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-binman-test-misc-v2-11-1063ff54c402@cherry.de>
+Message-Id: <20261209-binman-test-misc-v2-12-1063ff54c402@cherry.de>
 References: <20261209-binman-test-misc-v2-0-1063ff54c402@cherry.de>
 In-Reply-To: <20261209-binman-test-misc-v2-0-1063ff54c402@cherry.de>
 To: u-boot@lists.u-boot-project.org, 
@@ -135,71 +133,93 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Quentin Schulz <quentin.schulz@cherry.de>
 
-The FIT images generated in these tests actually have both
-per-configuration-node and per-image-node signatures, so we can test all
-are properly signed in the same test by simply adding an additional
-check with only the "required" property of the pubkey DTB changed to
-"image" and run self._CheckSign again with the new pubkey DTB.
+Some OpenSSL engines have the ability to store a public key.
+lib/rsa/rsa-sign.c is actually capable of returning a public key only
+accessible through engines, if it is passed the engine to use (and the
+optional key_dir as "argument" to the engine, similarly to how private
+keys through engines are handled).
+
+This adds two tests for the PKCS11 engine to exercise this path by
+simply requesting mkimage to re-sign a FIT and generate a DTB with the
+public key gotten from the engine, and then verifying this new DTB can
+verify the signature from the re-signed FIT. It's technically the wrong
+location for this test as we're only calling mkimage to generate files
+and not binman, but the whole infrastructure is already setup in this
+test so I'm shamelessly reusing it instead of re-implementing it in
+mkimage-specific tests.
 
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- tools/binman/ftest.py | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ tools/binman/ftest.py | 47 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
 
 diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
-index c16c02bafdfe..690ed0c53d68 100644
+index 690ed0c53d68..c00c63e64dc9 100644
 --- a/tools/binman/ftest.py
 +++ b/tools/binman/ftest.py
-@@ -8487,6 +8487,10 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-                                                 'sha256,rsa2048', 'conf',
-                                                 'pubkey-cnf')
-         self._CheckSign(fit, pubkey_cnf_dtb, 'rsa2048', 'conf')
-+        pubkey_img_dtb = self._PreparePubkeyDTB('rsa2048', self._indir,
-+                                                'sha256,rsa2048', 'image',
-+                                                'pubkey-img')
-+        self._CheckSign(fit, pubkey_img_dtb, 'rsa2048', 'image')
+@@ -8681,6 +8681,28 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+                                                 'pubkey-img')
+         self._CheckSign(fit, pubkey_img_dtb, 'test_key', 'image')
  
-     def testFitSignKeydir(self):
-         """Test that the keydir EntryArg is passed to mkimage"""
-@@ -8568,6 +8572,10 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-                                                 'sha256,rsa4096', 'conf',
-                                                 'pubkey-cnf')
-         self._CheckSign(fit, pubkey_cnf_dtb, 'dev', 'conf')
-+        pubkey_img_dtb = self._PreparePubkeyDTB('dev', self._indir,
-+                                                'sha256,rsa4096', 'image',
-+                                                'pubkey-img')
-+        self._CheckSign(fit, pubkey_img_dtb, 'dev', 'image')
- 
-     def testFitSignEncryptEngine(self):
-         """Test that FIT image binman is requested to sign with engine does not
-@@ -8667,6 +8675,12 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         fit = tools.get_output_filename('fit.fit')
-         self._CheckSign(fit, pubkey_dtb, 'test_key', 'conf')
- 
-+        keydir = os.path.dirname(pubkey_dtb)
-+        pubkey_img_dtb = self._PreparePubkeyDTB('test_key', keydir,
-+                                                'sha256,rsa4096', 'image',
-+                                                'pubkey-img')
-+        self._CheckSign(fit, pubkey_img_dtb, 'test_key', 'image')
++        # Exercise public key only stored in engine by removing it from disk and
++        # re-signing with a blank pubkey_dtb to store the public key.
++        # This is necessary because only mkimage supports specifying an engine,
++        # fdt_add_pubkey for example does not allow that.
++        # We don't care too much about the fact that the FIT is technically
++        # already signed with the same private key, because we only care about
++        # checking that the public key from the engine can be used to verify
++        # what's signed with the associated private key.
++        public_key = os.path.join(keydir, 'test_key.crt')
++        os.remove(public_key)
++
++        some_dtb = tools.get_output_filename('source-pubkey-in-engine.dtb')
++        empty_dtb = os.path.join(self._indir, 'empty.dtb')
++        shutil.copy(empty_dtb, some_dtb)
++        with unittest.mock.patch.dict('os.environ',
++                                      {'OPENSSL_CONF': ossl_conf,
++                                       'SOFTHSM2_CONF': softhsm2_conf}):
++            tools.run('mkimage', '-K', some_dtb, '-F', fit, '-r',
++                      # Match fit,engine in FIT node
++                      '-N', 'pkcs11')
++        self._CheckSign(fit, some_dtb, 'test_key', 'conf')
 +
      def testFitSignPKCS11Object(self):
          """Test that image with FIT and signature nodes can be signed with a
             PKCS11 OpenSSL Engine with a specified object="""
-@@ -8745,6 +8759,12 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         fit = tools.get_output_filename('fit.fit')
-         self._CheckSign(fit, pubkey_dtb, 'test_key', 'conf')
+@@ -8765,6 +8787,31 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+                                                 'pubkey-img')
+         self._CheckSign(fit, pubkey_img_dtb, 'test_key', 'image')
  
-+        keydir = os.path.dirname(pubkey_dtb)
-+        pubkey_img_dtb = self._PreparePubkeyDTB('test_key', keydir,
-+                                                'sha256,rsa4096', 'image',
-+                                                'pubkey-img')
-+        self._CheckSign(fit, pubkey_img_dtb, 'test_key', 'image')
++        # Exercise public key only stored in engine by removing it from disk and
++        # re-signing with a blank pubkey_dtb to store the public key.
++        # This is necessary because only mkimage supports specifying an engine,
++        # fdt_add_pubkey for example does not allow that.
++        # We don't care too much about the fact that the FIT is technically
++        # already signed with the same private key, because we only care about
++        # checking that the public key from the engine can be used to verify
++        # what's signed with the associated private key.
++        public_key = os.path.join(keydir, 'test_key.crt')
++        os.remove(public_key)
++
++        some_dtb = tools.get_output_filename('source-pubkey-in-engine.dtb')
++        empty_dtb = os.path.join(self._indir, 'empty.dtb')
++        shutil.copy(empty_dtb, some_dtb)
++        with unittest.mock.patch.dict('os.environ',
++                                      {'OPENSSL_CONF': ossl_conf,
++                                       'SOFTHSM2_CONF': softhsm2_conf,
++                                       'MKIMAGE_SIGN_PIN': '1234'}):
++            tools.run('mkimage', '-K', some_dtb, '-F', fit, '-r',
++                      # Match fit,engine in FIT node
++                      '-N', 'pkcs11',
++                      # Match fit,engine-keydir in FIT node
++                      '-k', 'pkcs11:object=prod')
++        self._CheckSign(fit, some_dtb, 'test_key', 'conf')
 +
      def testFitSignKeyNotFound(self):
          """Test that missing keys raise an error"""
