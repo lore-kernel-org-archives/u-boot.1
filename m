@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CC52606A31A
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 20:23:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF19B606A31D
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 20:23:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GQUfFgA/;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=q96wIgw3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BknF8rjY;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nwE1BTGw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 25D9B820BD;
-	Wed,  9 Dec 2026 20:23:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 06A2340D9D;
+	Wed,  9 Dec 2026 20:23:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V4UH1kYEqZ45; Wed,  9 Dec 2026 20:23:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E12E0826FF
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796847822;
-	b=ULk3OIJ5HMjFf16lzAYRgd6w/lBcsMruCq3V8WAAEmFQwiXppg6wgbsB/5JnWKIxZnIv
-	 Ld4cBcu1mcr7NrN3m1hpg/eZIh9JgV4cSTCuMsN69hWy+cAMtN4AZMeCfeezDwAjv2yAR
-	 qscnGBePQq37ZBl1zp6e1+/Ag9VsIz01qr6YjDX0IAi1hXMti74PHduTTfcv9An1X3CnI
-	 2B4Pq5lbh4yOcEImhpvZjPpZAZ6GTTdY0sQBB5vEchx/nDWeOhgxVIabBAqpTLxZ//Kh0
-	 9p2uCwYPy0rthI1RUUqnr8DM7m2832hOBYaZptJMQX/7qRgbCNPguE01biXSwfzUTpw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wf19BP6huLw9; Wed,  9 Dec 2026 20:23:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5D94040CE2
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796847820;
+	b=lZKxkauoilchp5MvPR3M8GyAanwV+4ABLD5VshvWeonoBSZ9+8xMCJWvUMcTH0ngxZZE
+	 HQAMAxqkgwUjD4EqjjVUOyNPe8ab8RiLWtYUQRIO5zfTeer2CCvA0yXKTMSWwaO3bdVB5
+	 +tl3BABV78l1p2OlxZ3h3mQGWlexukTvduYg2kLuuE8/1CH/tFKGgvrxBJN7p82cJF8X/
+	 I5iTvXDclI0kUUFcATL0QfN3syOqPONofFogLvL7169qYxri92W5xOhiI6cspDjVl7Ei/
+	 MuMFT+3Jskf7BmJ/+/Poe+AFfgfrgPPgaWQPWRDgYnv00r6Q9qs05sirLTctz8DJQyQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796847822;
+	c=relaxed/relaxed; t=1796847820;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,115 +34,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=wxHHP69/qFfrW8TimHdTb0M6fq+FAGsfhPIuJhT9wfc=;
-	b=mv+zzgm3x2PM048qt14KxvhB0sZT3DYqBIU/QEL1y+l4KxETHTtq6+bHwY2H4y89yB+K
-	 Vo3XYnwl7uY+WYKYXb4bcAGTL+W5af9SjeNGezIiwMfZVU69ppiBl7HD0R69nd1vwRTup
-	 qw12K1lYTpr+gD6oCvooJe2CMqJLXD+0mrlXhw+16Wgz0ho0RzQ5huIuiVtanPV/IgGZ7
-	 EJx5HeqsQOOBLIdnLkmBZ9rORobpmd9iPMyNXxKXyYL6tmXoYm6+Wjc99C6PxnJq9NMph
-	 RQVBQQRh5Dn4bZg5YELGeqj52WXIAm9SmZR3PKmXNJ8xJ+rSCRKKkILpOQyYj8x3Ppw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=iOJ7ZJlDzsk6xcsgi8wyviLoa4R90mZfn7AhL5bO4D0=;
+	b=D1O2aSY2qJzlzVO8t08waPfOOc4XUHhT5qF/nGejtoCqz5k6pnXAbVVSiI1ww6XiJEzD
+	 /ZpzwcmAEK2qscFXFsYgvJsBC5vf2CflvHr/l0sdOtzkhyRek7QbAK30tuqAyY7LhGrEz
+	 PTP5a+XXx/w+gSJR54tIpylrmcbvbSS8aoMcKoaHdvVIQXwONt/rBTpPkry3RgcTcgMTj
+	 yZZWW2LUKVfALaJddMEtvOdxQeX1tVVoLfN42sKQmZ/Bg9pXY5pFsjE8Y/CQJIiT8QTOi
+	 2zA6cReKSiqzGTI2MG26P422v3bLQNTNvpROcUe/fbufebAupqOPsTCSUcbKyCAJ96A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796847822;
-	bh=wxHHP69/qFfrW8TimHdTb0M6fq+FAGsfhPIuJhT9wfc=;
+	d=lists.u-boot-project.org; s=default; t=1796847820;
+	bh=iOJ7ZJlDzsk6xcsgi8wyviLoa4R90mZfn7AhL5bO4D0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GQUfFgA/vdzVSpGSq70OGKANMbzuFMJeUk3xJW0krF45P+0GUKWEFJI6aa7qrUngH
-	 D+uTDkj6KH+fLnFinggbMm7bVSSkjQ3AzefnBHWyLgroXR8Mz2qmVJaf0bHFg8DDQd
-	 5XXJFtikUWN3tvKWbE7ds9Iit8EMhrs7Oo5xmODfNmgxMAk43RsE0b3df0riE3W274
-	 j5+PWHPQKtzipr1LPYGrhSq7yR8/CCvwfgKoRXDu6JqEIVp1SFG5clbpXtAil7uZHG
-	 VXUrpmcO37xxdWUO+QXsvT2Ba7UWGaaMsJZ9BaubUkuPKQ2bS6lx9af7+G5OqAu+ie
-	 vTLXUXnhmAEfA==
+	b=BknF8rjYwP13TsgqIr21UVWTqDjMeDLaoNNjEntqXmGZEY5/E61llftLK8I9IKVcH
+	 kaECqZ5GKvsgaoIgHL9e2jli2bLo3We8EdH0GcpyPFpBjtfCnnMrzSTARXdBdXPizH
+	 842BrXh6uEg5ukzYE2qETBr61i2obiGKeJUmx/drUKClNjBtkdlVyeNWH5Sz01LW/X
+	 iMYaMH1YDEsH2aH60NOxj5KISiptr0kCHfll+DorlWyS6zeeHeXfJWl0MLNT9iEoRn
+	 ZP9lVc2JRerlOWD3x7GVzJ0RaNPUAUjFsqR1HuqSsSbTELC5UpjLPlzfZvd2DyVLgF
+	 sBGc4OzMPl0KQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E12E0826FF;
-	Wed,  9 Dec 2026 20:23:41 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 7E5DC1BF
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5D94040CE2;
+	Wed,  9 Dec 2026 20:23:40 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id BC2832FF
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7B74140112
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:37 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id AD1CC820CA
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hV-p48qV3KdV for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 20:23:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 164B7400F3
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::430"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KN3S4gdKvaeD for <u-boot@lists.u-boot-project.org>;
+ Wed,  9 Dec 2026 20:23:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ADDBC82285
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::431"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com;
+ client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
  envelope-from=casey.connolly@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=q96wIgw3
-Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com
- [IPv6:2a00:1450:4864:20::430])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 164B7400F3
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:35 +0000 (UTC)
-Received: by mail-wr1-x430.google.com with SMTP id
- ffacd0b85a97d-4a34ffd3e39so937348f8f.0
- for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 12:23:35 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=nwE1BTGw
+Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
+ [IPv6:2a00:1450:4864:20::431])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id ADDBC82285
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:32 +0000 (UTC)
+Received: by mail-wr1-x431.google.com with SMTP id
+ ffacd0b85a97d-4c4b8e58c9aso801965f8f.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 12:23:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847814; x=1797452614;
+ d=linaro.org; s=google; t=1796847811; x=1797452611;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=wxHHP69/qFfrW8TimHdTb0M6fq+FAGsfhPIuJhT9wfc=;
- b=q96wIgw3XAAG4uIEK8ZGi52Gpx9V+evNoBFezDy/Gxs/Ed0QdjWHRkBOaAt/llzszO
- X5sKzbTMlCdv/lqexHJGP5JCGWSpZicZXG/r68mYJOfLywmEhX+dWzWaBo9zekJSZ6Ma
- 7c48OMXlac2sBxlY0KkfvT7pHvPPWAoEtdwv/FrZX8OsPR9f28VNqImCahVuTn8FwDx9
- CworpDE02UmpSCrYuE38guVbQiLPFOlKmBxcn1zojLvObNyxqDWUooqIwDQ8VAuFRE9r
- pSPahOLoOxS0t7NbgXkkHWBjZwnyvCbE56A7iRklIcKeODROFaBjto01HCAofQlo22iC
- Q2bQ==
+ bh=iOJ7ZJlDzsk6xcsgi8wyviLoa4R90mZfn7AhL5bO4D0=;
+ b=nwE1BTGwBFd6zeW5Qub8Z2Qvr+y5maQBMTgr5sNglqTynM6HrHQw97tDOm10O6BJZn
+ vzZ1AKh611o5JIOSznSE2iY7gXLYLFQHZY3VrNxJA/DgMn8Am5wxsn3wlnHJY3JcRGBL
+ mfknnr9m6Q+Uht5QBA4p5Wfyjn754bG7Cp/CfF20yeWdVwbCwLTGv+uAdcLhNdQaPY0D
+ +wnm8evdYlJ3nOtaeMNuZOQeVa0LxPcijxqSq9JpYaPfPZENPEGourR+2+jEUmcZmc+v
+ RLojl/gSm/CAxqXCbtyXYwnVjxFglm1C/me+SACEgUEUJTtGzSHn0j9a/c4TzWVUW30y
+ /Ufg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847814; x=1797452614;
+ d=1e100.net; s=20260707; t=1796847811; x=1797452611;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=wxHHP69/qFfrW8TimHdTb0M6fq+FAGsfhPIuJhT9wfc=;
- b=BiOFfF2VNEyJWEHfvgdfX0xnWf7d+7ZlSwP+N6p1tOi2Qt8Wa80dESBiSxuYX9C7BI
- LMdEaT2mhVyaIiRVTEgsOfc5OZHpxAM/VVbDWOCZzUmZPBOJkhaasED2vWn8xkWgiorr
- sF8MwvW/6UmiXDeFNkdnCkV39nVcuoJl/rBM+97zBoiUNlMsziqXQx6L0Sh3T82sO8qm
- uLLssr7iX1iH6rbCk/HeeRR+5qNEI/Q+iEReHawl+NmDCmr9iKeModjE/4tbGSsbLVrZ
- ggF1HYK0ckm966XDJ/9f20f7sGGov4Bu+J6Xv9HQSGZMOwoGYf29BFsFqM41B+MQwvlp
- hd8g==
+ bh=iOJ7ZJlDzsk6xcsgi8wyviLoa4R90mZfn7AhL5bO4D0=;
+ b=NxlX3h2t38VQUHGpW70hQTOLxo3VDDqjUCFEJRr6BNegl/VUb2k8vlnn93Um7fpZLd
+ NCLrORnu+svi2Jn4j5ivi2H5YghwOIGnAZ0cVJImZQLfESAVPUWJPBCK04ymtAX59BwM
+ iPBT1KhfghF4XkXbqjAb9c/2vEOxyhZA+TWU5c0gCJWl40NQBLxu9kwknSRs3Dg6lTtG
+ iWAoAF8LUbty/1KD9QwUyO0un3biojqOddCBPy2xaw8S+7jC1pWEMHOkaNHghCVtMCdk
+ 0voVgInLAUfk3644VtQemWbfPHbQlcF+KN+L6wlR2gSOpYJvTxZoCHtD5xaB5Rt2DVQx
+ skvg==
 X-Forwarded-Encrypted: i=1;
- AL+hErFtKs0Iw8kQV48RjruhTYLlTqwrt4uGZzAsOJp9gtLlrEZIrgr72ln0FeWapvvwQr4OpqXchUo=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uET9Y7o4EKIG8FzbEXw6pPDmclOROSDCHTxJPtF1hZrrOdtu3wR
- shTPBSm/4l8qpQeBeDlzwxMfB7iA0TXGApMejBVQbUdjnpOqcpUczvPByaHuGgdX0yE=
-X-Gm-Gg: AZFdTZeW7BoFGxY24dsOvJ10FVlNFJ1SSOkiOiPKb3f79k3IskO7S8wEL6iHGatnN/i
- iZ09qGCeeVQBWzWoDaznSzqcaA9lrH50aLr8KF+ZTovPuji+FzG92NlN+aHWo8xahqSYekb/YCO
- KYfzSjpOi705cBulnkxuSHHFh3V+zqsG4Afp0kV0tXrDG3vzZU8jDRafEZSf1g5LRBHa9/y91q4
- Z+QHXFO7ZwyZI4Ss7fy5BcXIr6k3As3iq2lp2l0OW65TjY6Lxvm3y2VznLFK+KKtCUB+T9+VoLv
- VgfsgY9OKpJsKtguRtZf63Lq9icLxLdGiQ/dih+4j2h1BRR1UfYZONSPX4PJ6GaK6GR5y7BZxnX
- CSWotCd7+dXMyGdVrs6eVoCaG51HtIlXmBjcR1VLJsDgvpM+cJq22wqqE2S/Pc9r7RWeeCn3F3v
- ChPM8xkd5Q4wIkaij4/QiT8glDUufKnD7Vi7wOZMZkORzYn1A1y8uRKj3paiJLfFDWObGHpxfr8
- m4foBKPM760Nmy2NVCLS6D3zXilz1OQuV1TcI36WFkG0vTRjjMefRzKeNxDSjjS4x2RFow31Nhv
- GJVRMh4Jxwttadl3fVoVNP7fWsCsvIgZAS+gvSM+4T2NJt7EoTodIHJf
-X-Received: by 2002:a05:6000:2997:10b0:48e:7508:bc12 with SMTP id
- ffacd0b85a97d-4e045b74daamr5646303f8f.10.1796847813657; 
- Wed, 09 Dec 2026 12:23:33 -0800 (PST)
+ AL+hErExN+UfwSNNntLhzF5avqGVV4N0TPFDJ6alFv4HhlW02DqjyEPZcaPSsdhiJvel/+QfPwRL1Ck=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z8UBEi6KXAVm0tLfqMPbrSsynEDNl8WwNmS+MXtk1ddd9xe6n8w
+ KgxttqtTrYU+61sHZ98jQ8yln+z2mJL5d3RwG2Zbk7bXVkmW5fOAiVPyAdPphLfVI9E=
+X-Gm-Gg: AZFdTZc22WRQajmJ2QQedMXi18G8PqeU9UNk/st/mzths29lqdiw58o8/Vby+Jz38JS
+ 5c35uScNgmFi566KPbvgD520LiMpMQ8ze5pCE/4iOIFeCgRHKo3+q3qtl19WjhazrGwK0Msamla
+ MyUkjhQ4nL3689N1mN+zzkabxitjAitf56MFzvBHR1D44Gyklk8mYNGfcPzyH6aeRJfo3EfFtqa
+ RqlUj7h5zwiDXMdskoM0ww7McAGkhE6anK6t/GT8QWbzloC8NHbfsZyQy2BFbkcoLYvPmeAgDw5
+ DjMKYKw79CJuoOSnLsBKkBPqLi7+GLgingYGHGBET2R82w+2iIe2jFcUXMvjtMdJj1DCJrP9iqh
+ 18xhIfiq08dTiGOdNEJXIu5ObuN+OJLKhlSHjQB3DISlvDvtGLLlMgUpgg+3QFwoVS96f76K+zh
+ v9OFCUJuR8fHmqcbMZaKQM8HP0YWQlwXhEqVG75iHNBbPqn5MfG+5hkYEQtkPlyoYD0cIkzNrcO
+ 895a/XPMd3qNNfTVRq3FSW33MsHDVUcHiZ01xP9E2+64rGcigO8WsDIar/loZ8tpYGGSXnlO2PO
+ SGwdRtgN4JNgHA1VtiZXyHyZ0dE1y1PcrGIjAu+mhn8EC4KHR6+MJGgNPSYn6EnXtCzoe1H/1IB
+ OOQ==
+X-Received: by 2002:a05:600c:8709:b0:4bc:d9d:530b with SMTP id
+ 5b1f17b1804b1-4bc0ed29500mr83288755e9.23.1796847810818; 
+ Wed, 09 Dec 2026 12:23:30 -0800 (PST)
 Received: from toyger.tail248178.ts.net
  ([2a0a:ef40:13a6:7601:aa3e:e0e0:c114:a058])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e029007665sm8913786f8f.38.2026.12.09.12.23.32
+ ffacd0b85a97d-4e029007665sm8913786f8f.38.2026.12.09.12.23.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:23:32 -0800 (PST)
+ Wed, 09 Dec 2026 12:23:29 -0800 (PST)
 From: Casey Connolly <casey.connolly@linaro.org>
-Date: Wed, 09 Dec 2026 20:23:16 +0000
-Subject: [PATCH v3 08/11] clk: split clk-uclass.c into clk-common.c
+Date: Wed, 09 Dec 2026 20:23:14 +0000
+Subject: [PATCH v3 06/11] clk: move clk_sandbox to clk/basic
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-casey-ccf-clk-prep-v3-8-ed8c4cf6fe1f@linaro.org>
+Message-Id: <20261209-casey-ccf-clk-prep-v3-6-ed8c4cf6fe1f@linaro.org>
 References: <20261209-casey-ccf-clk-prep-v3-0-ed8c4cf6fe1f@linaro.org>
 In-Reply-To: <20261209-casey-ccf-clk-prep-v3-0-ed8c4cf6fe1f@linaro.org>
 To: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>, 
@@ -154,21 +155,21 @@ Cc: Casey Connolly <casey.connolly@linaro.org>,
  u-boot@lists.u-boot-project.org, u-boot-amlogic@groups.io, 
  u-boot-qcom@groups.io
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13391;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1490;
  i=casey.connolly@linaro.org; h=from:subject:message-id;
- bh=xI6Pio8Z4Scu7wq1qrRjTw8UREhcUYMgrUn2PyL3nrk=;
- b=owEBiQJ2/ZANAwAKAQWDMSsZX2S2AcsmYgBrGbi4/lr5ifjn9nkTr4gNrtdNB72aKzjjnnWIT
- eBGz/ly87CJAk8EAAEKADkWIQS2UaFGPGq+0GkMVc0FgzErGV9ktgUCaxm4uBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwzLDIACgkQBYMxKxlfZLZhlQ/9GFr3txMzI5BZ9uQMscI97ZuJLKxP0FQ
- xCelNL/GqVwR6Uskuwx+I0QsxL8jaHpkIggafYGw0x/h1UvIzYHNRBGdDTINlsoI+qnA7qoABFz
- jMA/lfrThBSn9SvxwydWJ/nf6qaVwjS3Q/nMvtXBDt6nkL/qKBYMj4Z+xpPX15DFokSkJYZjTnM
- Z4NdYgbPP2Xss60lkphSy8Y0fYb7lM9/VlQwQqttWM5uBDPBbY6pUE689n2lVn2KLFEcowLJ1c8
- z56PA5KYGzRz0X4TRFDdENEj9vZMKeU8jziminGSvMwU3/F4Ksylggg7wMNnBdeLAix3rw04+Kk
- I0Mg5Qa6+397/Dmx2Og7ENTBP0i2krme4f7CFDXvbPAgci8cDk4pF1k8GbVAykB17HoDzhKCMbs
- lzt5wLPLIjR8u3gVY09Otv/haX+YfMrXnBrGU1epN9dgw5lyrvBuWI3ZKkWSFRmrXFcv2AuE6bX
- W5pns9J3jTH6fX9xjc++WBK5GvEWKiqhC3LmxZkXua7sSadrEh6dCatNOJPaM9gIyq1emLiQ8UY
- wbfeK4WCNFY9x4/JenhUAnChvDrMrnDkAnISM5tsqh7P0G/Xn8pOCFtgcSK5sLQUaZ5LrCowBWf
- Q5mQot+Qf71fOqbnKeJpD/g69KtSbL3mTfE8Kg8BqOVeiC1BdXXs=
+ bh=M2/KhNv5Jat8L103GdPfU07d/v9YrKkvF6Qv4m9vVqc=;
+ b=owEBiQJ2/ZANAwAKAQWDMSsZX2S2AcsmYgBrGbi3Nfc9vlKRGN2TDLGchI00+Tmzzey43CzYM
+ hEeYjSSyyKJAk8EAAEKADkWIQS2UaFGPGq+0GkMVc0FgzErGV9ktgUCaxm4txsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwzLDIACgkQBYMxKxlfZLZ2uQ/8CgryPIOnh8gZ0ckwW24I9gEY4we1b7/
+ zsaMuugIJzolxK5RFDCrKzF7IKkxv3+k32/xpHoPcV9I6R9EkNCyVlzvKwxUSgzDgSSJ51PIm7W
+ aBAudy3w+CXdMxvM7Wr51Mb2zKZYp3qPsNxBrvgWuHYZJ1GEdb9KJ54uKWzvzlWn1HD/shxAztk
+ QDEJ9VSzPuTj3+clC7WfiEXeQ8vKRZ/mtZGaSwqkc2bJDhIfY/X44FRaYvgINK5rYsRKxhBI7i0
+ lfrLOlS/qYyxRPwinBDTLrVwIg4n9taHgcSEeQGyp5V9cxAGjMaqV6FhTkJqF7McnHqWSHdONiM
+ b5Aih7/Hr8MU57FKCRco3yu7B0Q/Q8UWH46K3BC9CD3PaxGEFOQcXdr+kP9yLTYaSJQpsmakAVE
+ JaVkLPHKTmd+w8SJHFucCEwVR4Q20ErCC3OcDqNZEvKN7JvPWzvjiZs1Fwj+j7cEo7ey7ypsLWA
+ MZaYlqroPrW6mSrXcEbc+JwE1JQtqytlePKy7aYLRUx+NyPZBNddTWcELro87bsZS+cShIIs24n
+ aGgmt2OxLSaPHBHx1vYpAQUHu1RJEb+vRRlECzFyFaXd05hZ9sGCqoUBXhx23ZO0Qbno58GLQMu
+ kRTJa+8nWWWfZYeRhBVbdGLdIfaBwCtRStHIu333dvLZImRGhgMU=
 X-Developer-Key: i=casey.connolly@linaro.org; a=openpgp;
  fpr=83B24DA7FE145076BC38BB250CD904EB673A7C47
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -187,547 +188,42 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-clk-uclass.c contains all of the UCLASS_CLK specific code but it also
-contains common clk functionality which is generic between UCLASS_CLK
-and CCF.
-
-Split this functionality out so that we can reuse it with CCF and avoid
-building clk-uclass.c entirely. This is a pure code move, the only
-changes are that clk_get_by_index_tail(), clk_set_default_parents() and
-clk_set_default_rates() are used by the moved code so they are made
-non-static and declared in a new clk-common.h.
+clk_sandbox.c is the UCLASS_CLK sandbox clock driver, so keep it with
+the other basic U-Boot clock drivers in clk/basic. This makes room for a
+full CCF version of the driver. There is no functional change.
 
 Signed-off-by: Casey Connolly <casey.connolly@linaro.org>
 ---
- drivers/clk/Makefile     |   1 +
- drivers/clk/clk-common.c | 195 +++++++++++++++++++++++++++++++++++++++++++++++
- drivers/clk/clk-common.h |  23 ++++++
- drivers/clk/clk-uclass.c | 183 +++-----------------------------------------
- 4 files changed, 229 insertions(+), 173 deletions(-)
+ drivers/clk/Makefile                  | 1 -
+ drivers/clk/basic/Makefile            | 1 +
+ drivers/clk/{ => basic}/clk_sandbox.c | 0
+ 3 files changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/clk/Makefile b/drivers/clk/Makefile
-index 072b36cf9f95..2cdbaf25e3aa 100644
+index 30a51b1cf116..072b36cf9f95 100644
 --- a/drivers/clk/Makefile
 +++ b/drivers/clk/Makefile
-@@ -4,8 +4,9 @@
- # Wolfgang Denk, DENX Software Engineering, wd@denx.de.
+@@ -60,6 +60,5 @@ obj-$(CONFIG_CLK_XLNX_CLKWZRD) += clk-xlnx-clock-wizard.o
+ obj-$(CONFIG_CLK_ZYNQ) += clk_zynq.o
+ obj-$(CONFIG_CLK_ZYNQMP) += clk_zynqmp.o
+ obj-$(CONFIG_CLK_ICS8N3QV01) += ics8n3qv01.o
+ obj-$(CONFIG_MACH_PIC32) += clk_pic32.o
+-obj-$(CONFIG_SANDBOX) += clk_sandbox.o
+ obj-$(CONFIG_SANDBOX) += clk_sandbox_test.o
+diff --git a/drivers/clk/basic/Makefile b/drivers/clk/basic/Makefile
+index 4cf9469d2312..bc0282d4e247 100644
+--- a/drivers/clk/basic/Makefile
++++ b/drivers/clk/basic/Makefile
+@@ -4,4 +4,5 @@
  #
  
- obj-$(CONFIG_$(PHASE_)CLK) += clk-uclass.o
-+obj-$(CONFIG_$(PHASE_)CLK) += clk-common.o
- obj-$(CONFIG_$(PHASE_)CLK_GPIO) += clk-gpio.o
- obj-$(CONFIG_$(PHASE_)CLK_STUB) += clk-stub.o
- 
- # U-Boot/IMX "micro" CCF port
-diff --git a/drivers/clk/clk-common.c b/drivers/clk/clk-common.c
-new file mode 100644
-index 000000000000..fe0003ed10d4
---- /dev/null
-+++ b/drivers/clk/clk-common.c
-@@ -0,0 +1,195 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2015 Google, Inc
-+ * Written by Simon Glass <sjg@chromium.org>
-+ * Copyright (c) 2016, NVIDIA CORPORATION.
-+ * Copyright (c) 2018, Theobroma Systems Design und Consulting GmbH
-+ *
-+ * Common clock support code, independent of the clock provider implementation
-+ */
-+
-+#include <clk.h>
-+#include <clk-uclass.h>
-+#include <dm.h>
-+#include <dt-structs.h>
-+#include <log.h>
-+#include <malloc.h>
-+#include <asm/global_data.h>
-+#include <dm/device_compat.h>
-+#include <dm/device-internal.h>
-+#include <dm/devres.h>
-+#include <dm/read.h>
-+#include <linux/bug.h>
-+#include <linux/clk-provider.h>
-+#include <linux/err.h>
-+
-+#include "clk-common.h"
-+
-+#if CONFIG_IS_ENABLED(OF_REAL)
-+int clk_get_by_index(struct udevice *dev, int index, struct clk *clk)
-+{
-+	return clk_get_by_index_nodev(dev_ofnode(dev), index, clk);
-+}
-+
-+int clk_get_by_index_nodev(ofnode node, int index, struct clk *clk)
-+{
-+	struct ofnode_phandle_args args;
-+	int ret;
-+
-+	ret = ofnode_parse_phandle_with_args(node, "clocks", "#clock-cells", 0,
-+					     index, &args);
-+
-+	return clk_get_by_index_tail(ret, node, &args, "clocks",
-+				     index, clk);
-+}
-+
-+int clk_get_bulk(struct udevice *dev, struct clk_bulk *bulk)
-+{
-+	int i, ret, err, count;
-+
-+	bulk->count = 0;
-+
-+	count = dev_count_phandle_with_args(dev, "clocks", "#clock-cells", 0);
-+	if (count < 1)
-+		return count;
-+
-+	bulk->clks = devm_kcalloc(dev, count, sizeof(struct clk), GFP_KERNEL);
-+	if (!bulk->clks)
-+		return -ENOMEM;
-+
-+	for (i = 0; i < count; i++) {
-+		ret = clk_get_by_index(dev, i, &bulk->clks[i]);
-+		if (ret < 0)
-+			goto bulk_get_err;
-+
-+		++bulk->count;
-+	}
-+
-+	return 0;
-+
-+bulk_get_err:
-+	err = clk_release_all(bulk->clks, bulk->count);
-+	if (err)
-+		debug("%s: could not release all clocks for %s\n",
-+		      __func__, dev_read_name(dev));
-+
-+	return ret;
-+}
-+
-+int clk_get_by_name(struct udevice *dev, const char *name, struct clk *clk)
-+{
-+	return clk_get_by_name_nodev(dev_ofnode(dev), name, clk);
-+}
-+#endif /* OF_REAL */
-+
-+int clk_get_by_name_nodev(ofnode node, const char *name, struct clk *clk)
-+{
-+	int index = 0;
-+
-+	debug("%s(node=%s, name=%s, clk=%p)\n", __func__,
-+		ofnode_get_name(node), name, clk);
-+	clk->dev = NULL;
-+
-+	if (name) {
-+		index = ofnode_stringlist_search(node, "clock-names", name);
-+		if (index < 0) {
-+			debug("fdt_stringlist_search() failed: %d\n", index);
-+			return index;
-+		}
-+	}
-+
-+	return clk_get_by_index_nodev(node, index, clk);
-+}
-+
-+int clk_release_all(struct clk *clk, unsigned int count)
-+{
-+	unsigned int i;
-+	int ret;
-+
-+	for (i = 0; i < count; i++) {
-+		debug("%s(clk[%u]=%p)\n", __func__, i, &clk[i]);
-+
-+		/* check if clock has been previously requested */
-+		if (!clk[i].dev)
-+			continue;
-+
-+		ret = clk_disable(&clk[i]);
-+		if (ret && ret != -ENOSYS)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+#if CONFIG_IS_ENABLED(OF_REAL)
-+int clk_set_defaults(struct udevice *dev, enum clk_defaults_stage stage)
-+{
-+	int ret;
-+
-+	if (!dev_has_ofnode(dev))
-+		return 0;
-+
-+	/*
-+	 * To avoid setting defaults twice, don't set them before relocation.
-+	 * However, still set them for SPL. And still set them if explicitly
-+	 * asked.
-+	 */
-+	if (!(IS_ENABLED(CONFIG_XPL_BUILD) || (gd->flags & GD_FLG_RELOC)))
-+		if (stage != CLK_DEFAULTS_POST_FORCE)
-+			return 0;
-+
-+	debug("%s(%s)\n", __func__, dev_read_name(dev));
-+
-+	ret = clk_set_default_parents(dev, stage);
-+	if (ret)
-+		return ret;
-+
-+	ret = clk_set_default_rates(dev, stage);
-+	if (ret < 0)
-+		return ret;
-+
-+	return 0;
-+}
-+#endif /* OF_REAL */
-+
-+struct clk *devm_clk_get(struct udevice *dev, const char *id)
-+{
-+	int rc;
-+	struct clk *clk;
-+
-+	clk = devm_kzalloc(dev, sizeof(*clk), GFP_KERNEL);
-+	if (unlikely(!clk))
-+		return ERR_PTR(-ENOMEM);
-+
-+	rc = clk_get_by_name(dev, id, clk);
-+	if (rc)
-+		return ERR_PTR(rc);
-+
-+	return clk;
-+}
-+
-+int clk_enable_bulk(struct clk_bulk *bulk)
-+{
-+	int i, ret;
-+
-+	for (i = 0; i < bulk->count; i++) {
-+		ret = clk_enable(&bulk->clks[i]);
-+		if (ret < 0 && ret != -ENOSYS)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+int clk_disable_bulk(struct clk_bulk *bulk)
-+{
-+	int i, ret;
-+
-+	for (i = 0; i < bulk->count; i++) {
-+		ret = clk_disable(&bulk->clks[i]);
-+		if (ret < 0 && ret != -ENOSYS)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/clk/clk-common.h b/drivers/clk/clk-common.h
-new file mode 100644
-index 000000000000..24d3112a2152
---- /dev/null
-+++ b/drivers/clk/clk-common.h
-@@ -0,0 +1,23 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Declarations shared between clk-uclass.c and clk-common.c
-+ */
-+
-+#ifndef __CLK_COMMON_H__
-+#define __CLK_COMMON_H__
-+
-+#include <clk.h>
-+#include <dm/ofnode.h>
-+
-+int clk_get_by_index_tail(int ret, ofnode node,
-+			  struct ofnode_phandle_args *args,
-+			  const char *list_name, int index,
-+			  struct clk *clk);
-+
-+int clk_set_default_parents(struct udevice *dev,
-+			    enum clk_defaults_stage stage);
-+
-+int clk_set_default_rates(struct udevice *dev,
-+			  enum clk_defaults_stage stage);
-+
-+#endif /* __CLK_COMMON_H__ */
-diff --git a/drivers/clk/clk-uclass.c b/drivers/clk/clk-uclass.c
-index 56430862c8c7..41b7562e731c 100644
---- a/drivers/clk/clk-uclass.c
-+++ b/drivers/clk/clk-uclass.c
-@@ -23,8 +23,10 @@
- #include <linux/bug.h>
- #include <linux/clk-provider.h>
- #include <linux/err.h>
- 
-+#include "clk-common.h"
-+
- static inline const struct clk_ops_uboot *clk_dev_ops(struct udevice *dev)
- {
- 	return (const struct clk_ops_uboot *)dev->driver->ops;
- }
-@@ -74,12 +76,12 @@ static int clk_of_xlate_default(struct clk *clk,
- 
- 	return 0;
- }
- 
--static int clk_get_by_index_tail(int ret, ofnode node,
--				 struct ofnode_phandle_args *args,
--				 const char *list_name, int index,
--				 struct clk *clk)
-+int clk_get_by_index_tail(int ret, ofnode node,
-+			  struct ofnode_phandle_args *args,
-+			  const char *list_name, int index,
-+			  struct clk *clk)
- {
- 	struct udevice *dev_clk;
- 	const struct clk_ops_uboot *ops;
- 
-@@ -139,58 +141,8 @@ static int clk_get_by_indexed_prop(struct udevice *dev, const char *prop_name,
- 	return clk_get_by_index_tail(ret, dev_ofnode(dev), &args, "clocks",
- 				     index, clk);
- }
- 
--int clk_get_by_index(struct udevice *dev, int index, struct clk *clk)
--{
--	return clk_get_by_index_nodev(dev_ofnode(dev), index, clk);
--}
--
--int clk_get_by_index_nodev(ofnode node, int index, struct clk *clk)
--{
--	struct ofnode_phandle_args args;
--	int ret;
--
--	ret = ofnode_parse_phandle_with_args(node, "clocks", "#clock-cells", 0,
--					     index, &args);
--
--	return clk_get_by_index_tail(ret, node, &args, "clocks",
--				     index, clk);
--}
--
--int clk_get_bulk(struct udevice *dev, struct clk_bulk *bulk)
--{
--	int i, ret, err, count;
--
--	bulk->count = 0;
--
--	count = dev_count_phandle_with_args(dev, "clocks", "#clock-cells", 0);
--	if (count < 1)
--		return count;
--
--	bulk->clks = devm_kcalloc(dev, count, sizeof(struct clk), GFP_KERNEL);
--	if (!bulk->clks)
--		return -ENOMEM;
--
--	for (i = 0; i < count; i++) {
--		ret = clk_get_by_index(dev, i, &bulk->clks[i]);
--		if (ret < 0)
--			goto bulk_get_err;
--
--		++bulk->count;
--	}
--
--	return 0;
--
--bulk_get_err:
--	err = clk_release_all(bulk->clks, bulk->count);
--	if (err)
--		debug("%s: could not release all clocks for %s\n",
--		      __func__, dev_read_name(dev));
--
--	return ret;
--}
--
- static struct clk *clk_set_default_get_by_id(struct clk *clk)
- {
- 	struct clk *c = clk;
- 
-@@ -206,10 +158,10 @@ static struct clk *clk_set_default_get_by_id(struct clk *clk)
- 
- 	return c;
- }
- 
--static int clk_set_default_parents(struct udevice *dev,
--				   enum clk_defaults_stage stage)
-+int clk_set_default_parents(struct udevice *dev,
-+			    enum clk_defaults_stage stage)
- {
- 	struct clk clk, parent_clk, *c, *p;
- 	int index;
- 	int num_parents;
-@@ -289,10 +241,10 @@ static int clk_set_default_parents(struct udevice *dev,
- 
- 	return 0;
- }
- 
--static int clk_set_default_rates(struct udevice *dev,
--				 enum clk_defaults_stage stage)
-+int clk_set_default_rates(struct udevice *dev,
-+			  enum clk_defaults_stage stage)
- {
- 	struct clk clk, *c;
- 	int index;
- 	int num_rates;
-@@ -379,63 +331,10 @@ static int clk_set_default_rates(struct udevice *dev,
- fail:
- 	free(rates);
- 	return ret;
- }
--
--int clk_set_defaults(struct udevice *dev, enum clk_defaults_stage stage)
--{
--	int ret;
--
--	if (!dev_has_ofnode(dev))
--		return 0;
--
--	/*
--	 * To avoid setting defaults twice, don't set them before relocation.
--	 * However, still set them for SPL. And still set them if explicitly
--	 * asked.
--	 */
--	if (!(IS_ENABLED(CONFIG_XPL_BUILD) || (gd->flags & GD_FLG_RELOC)))
--		if (stage != CLK_DEFAULTS_POST_FORCE)
--			return 0;
--
--	debug("%s(%s)\n", __func__, dev_read_name(dev));
--
--	ret = clk_set_default_parents(dev, stage);
--	if (ret)
--		return ret;
--
--	ret = clk_set_default_rates(dev, stage);
--	if (ret < 0)
--		return ret;
--
--	return 0;
--}
--
--int clk_get_by_name(struct udevice *dev, const char *name, struct clk *clk)
--{
--	return clk_get_by_name_nodev(dev_ofnode(dev), name, clk);
--}
- #endif /* OF_REAL */
- 
--int clk_get_by_name_nodev(ofnode node, const char *name, struct clk *clk)
--{
--	int index = 0;
--
--	debug("%s(node=%s, name=%s, clk=%p)\n", __func__,
--		ofnode_get_name(node), name, clk);
--	clk->dev = NULL;
--
--	if (name) {
--		index = ofnode_stringlist_search(node, "clock-names", name);
--		if (index < 0) {
--			debug("fdt_stringlist_search() failed: %d\n", index);
--			return index;
--		}
--	}
--
--	return clk_get_by_index_nodev(node, index, clk);
--}
--
- const char *
- clk_resolve_parent_clk(struct udevice *dev, const char *name)
- {
- 	struct udevice *parent;
-@@ -452,28 +351,8 @@ clk_resolve_parent_clk(struct udevice *dev, const char *name)
- 
- 	return clk.dev->name;
- }
- 
--int clk_release_all(struct clk *clk, unsigned int count)
--{
--	unsigned int i;
--	int ret;
--
--	for (i = 0; i < count; i++) {
--		debug("%s(clk[%u]=%p)\n", __func__, i, &clk[i]);
--
--		/* check if clock has been previously requested */
--		if (!clk[i].dev)
--			continue;
--
--		ret = clk_disable(&clk[i]);
--		if (ret && ret != -ENOSYS)
--			return ret;
--	}
--
--	return 0;
--}
--
- int clk_request(struct udevice *dev, struct clk *clk)
- {
- 	const struct clk_ops_uboot *ops;
- 
-@@ -713,21 +592,8 @@ int clk_enable(struct clk *clk)
- 
- 	return 0;
- }
- 
--int clk_enable_bulk(struct clk_bulk *bulk)
--{
--	int i, ret;
--
--	for (i = 0; i < bulk->count; i++) {
--		ret = clk_enable(&bulk->clks[i]);
--		if (ret < 0 && ret != -ENOSYS)
--			return ret;
--	}
--
--	return 0;
--}
--
- int clk_disable(struct clk *clk)
- {
- 	const struct clk_ops_uboot *ops;
- 	struct clk *clkp = NULL;
-@@ -778,21 +644,8 @@ int clk_disable(struct clk *clk)
- 
- 	return 0;
- }
- 
--int clk_disable_bulk(struct clk_bulk *bulk)
--{
--	int i, ret;
--
--	for (i = 0; i < bulk->count; i++) {
--		ret = clk_disable(&bulk->clks[i]);
--		if (ret < 0 && ret != -ENOSYS)
--			return ret;
--	}
--
--	return 0;
--}
--
- int clk_get_by_id(ulong id, struct clk **clkp)
- {
- 	struct udevice *dev;
- 	struct uclass *uc;
-@@ -830,24 +683,8 @@ bool clk_is_match(const struct clk *p, const struct clk *q)
- 
- 	return false;
- }
- 
--struct clk *devm_clk_get(struct udevice *dev, const char *id)
--{
--	int rc;
--	struct clk *clk;
--
--	clk = devm_kzalloc(dev, sizeof(*clk), GFP_KERNEL);
--	if (unlikely(!clk))
--		return ERR_PTR(-ENOMEM);
--
--	rc = clk_get_by_name(dev, id, clk);
--	if (rc)
--		return ERR_PTR(rc);
--
--	return clk;
--}
--
- int clk_uclass_post_probe(struct udevice *dev)
- {
- 	/*
- 	 * when a clock provider is probed. Call clk_set_defaults()
+ obj-$(CONFIG_$(PHASE_)CLK) += clk_fixed_rate.o
+ obj-$(CONFIG_$(PHASE_)CLK) += clk_fixed_factor.o
++obj-$(CONFIG_SANDBOX) += clk_sandbox.o
+diff --git a/drivers/clk/clk_sandbox.c b/drivers/clk/basic/clk_sandbox.c
+similarity index 100%
+rename from drivers/clk/clk_sandbox.c
+rename to drivers/clk/basic/clk_sandbox.c
 
 -- 
 2.56.1
