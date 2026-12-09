@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A255606A325
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 20:24:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ADCB606A680
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 20:23:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JXtrCF/c;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ss0EIzZA
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tSXzpUZF;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R4Jtep/f
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0D2B940DE6;
-	Wed,  9 Dec 2026 20:24:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1250240DDB;
+	Wed,  9 Dec 2026 20:23:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7vkKieiNxmYS; Wed,  9 Dec 2026 20:23:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7155C40D03
+ id Kx0_qyn4Oit9; Wed,  9 Dec 2026 20:23:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6842440D75
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796847831;
-	b=iCf/ekBKm86QoNNsSOeKt/3+dN7WhH3TeAOfw05BrTIK9nGpJUjJjB41J5ck31vqNOwP
-	 5Qkw9kck7mmXjZrh0up6DvleSdJv22hXu9h8KKG7RHoa17NlCB5Q8aN9Gyxmuc5XBAmZ4
-	 HQ/YCH/W6BF44oIiPiJg1evG986S//2uHTUHGNh8bSY0lxFbjhLSfC6k1zZNri6cWmZ9f
-	 sXqV7QUo+jPAVR6tBpDdIZprk8367HOA66rKUtCIAAnPMzGtSfRT1/t1Hxgz1Cf4qaT+4
-	 svcN5PSTrCN7Cp1quUnw4al/cF5LjnRPzDhTkg01IKAnqgwkvNwFw7PwC4IjmcCT82Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796847825;
+	b=pPCYpG7emYBzonaYs5lDDUduScFjSMVcmqfmuOan/+1xb0nGRO4TXLtt9fRDFlzkqLv1
+	 /n/THYur7MbbtQWDvlMs7FXsqQnRq7PWFvQ2UDpy/0Y8gBFu9sHVBvR7DlesNUfRw5noW
+	 JflBwY3l+ebCDz4KMVtChrRdXSAGA4bskdJojQhcPZe85D/AYzK7M29kZPuxkBkT5OG0i
+	 Nhs2EABy9YfGk5Iun2YEASk5xSHTY037PEn9Zm14pZKsZfcLwMmvnOaK5S8GCFx6SjDz1
+	 9gV056wA+xKxyBvy7LUgYWpaBdnErfq/NwowAlrcg3bR1cqMZzcOI5001mX5s29LVzQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796847831;
+	c=relaxed/relaxed; t=1796847825;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,115 +34,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=88yVipPypsX8qTkXh7+fWe7PXi6JCCF5VA8wxNDMMuw=;
-	b=lb1VC7YVHYhsg8vdJGXRe0RDS4Rjz/SBBH/LN9opPqESOmpHzcX7ak7UWJSfZzGxqSzP
-	 v+64nu1IelaJ/dY7P7cZ+TWWQvzX6sD3BnLx8WD/XRs6jcGnwYAdYu25t4yDNpEN2UePX
-	 sy4A3w6NtEsdXv85qAhet33xnM64gSsdKgpOaJ7zHnfJ8BAf2swb+Bjx0OUwESx0AKSTp
-	 tq6bQqfH9rJ5kcC85uF7GYJZNzXY3vcEtt9ub2ErTL3WMDmpQtP8jgoMsUTdc70weOYgp
-	 xBK0izn4DK/uf9pBbmKWknx89YSFSXkx91nwp5deh2mn+ij+zRXGDDTA99+J66b//Mg==
+	bh=RwdWdyyXGqS3qTZr2dNf9KdoU5qRKhdmeS3AMwmU2YY=;
+	b=KqjFIvpFr3vai0wXCDzzwZHbRR6C5fmZwXQu4iOzwsV3LBkjvmmzWGYWWoni+gkXidtj
+	 MZDgdiELpvX53JCRxL1PLowr41aelpUMDK4MmEx02lf6pOEmnSFzTJKIBT15KeD813/ef
+	 Gt/zA1kl4Iurz6QeegveGvTVnbMMF8tDXLgYdAOvelAPKCJ75R68FikvaUxE8G1g1M2Bj
+	 dru9ekRdez8/aIeAQe7O+5uWjrnxxpiP3sSe8toLXnS/g2YIWJATRtFdhfGCzmSwqDkBE
+	 sYO3kXAOA57s5ZYLhVqdgAKsOKLvz2xupjDolk9NY+DhQyMjjO++53lZvpm2HWs6f0Q==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796847831;
-	bh=88yVipPypsX8qTkXh7+fWe7PXi6JCCF5VA8wxNDMMuw=;
+	d=lists.u-boot-project.org; s=default; t=1796847825;
+	bh=RwdWdyyXGqS3qTZr2dNf9KdoU5qRKhdmeS3AMwmU2YY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=JXtrCF/cyQtRnLHzhC7gpBWyyfI9tqOIvfUCiFF4+Nklm3pIhYZSUq6653jYrbwoH
-	 kPywEFnCZXeMg2RBhIUGHr/xk2v55TS7YarJRCBnXmqZB3HgbGmSP622DFVHKiW5Er
-	 YPtBp4tpYN8gGosKH7FTz4/AgdzAlk5oJ8C4mHKbtYzgTHpUl96nxkQsdcVK+odIaI
-	 LbqEwpNmLHLsdqdY/pAldlogC5lQbsdhLth/nY9a6bDXjL46N2JAUCKdFT7APciUEf
-	 qZOp4UtIaTjOiie9qqOl7VAsA9fAKcjGPtsEBD7qae1S98U4BhdvEWo6oB8VnDR3H/
-	 9JOH2wNmyU6AA==
+	b=tSXzpUZFfJ3NfUdaYKSbFS2us+rMeBd+Sq5TGwqKmp+C4UgqaQu3R4ZMmbFPGlmDE
+	 8NyDm3lmUUcPYEZHe6dxJaOOUYMFGL3ZwmE4WBPS6exG9CvA42T3rAUqFQGsZBBVG0
+	 u7PnKNZ0JNtdNMRHpIdz2fk2mpjmpkCIcTYthc767Ij8l0LzV2QgtDngT6FYwc5OMH
+	 4yRamlbPGx8KYW0morCnvUfokH6QYg54CAM/S1j1vCh3uHDje1tDGkWicknfbSUWb0
+	 ac1870HKCNZ1NG53skVv9d2WqTNvf3NeszT7hgXcZIo+MkPWgkQlzeB9qvW0Md3Zfu
+	 QkKDkPZ+lGX/w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7155C40D03;
-	Wed,  9 Dec 2026 20:23:51 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 4E00147A
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:42 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3FA8360DE2
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:42 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Cbhik-8Mvhqi for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 20:23:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4879A60E04
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
- envelope-from=casey.connolly@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=Ss0EIzZA
-Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
- [IPv6:2a00:1450:4864:20::42b])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 4879A60E04
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6842440D75;
+	Wed,  9 Dec 2026 20:23:45 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A9E0747A
  for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:40 +0000 (UTC)
-Received: by mail-wr1-x42b.google.com with SMTP id
- ffacd0b85a97d-48e47347279so798338f8f.1
- for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 12:23:40 -0800 (PST)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8FAFA820CB
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:40 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ilPPMEOzCcge for <u-boot@lists.u-boot-project.org>;
+ Wed,  9 Dec 2026 20:23:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E98E0824DC
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::436"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
+ envelope-from=casey.connolly@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
+ header.a=rsa-sha256 header.s=google header.b=R4Jtep/f
+Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
+ [IPv6:2a00:1450:4864:20::436])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E98E0824DC
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 20:23:37 +0000 (UTC)
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-48e3b22e971so775016f8f.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 12:23:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796847819; x=1797452619;
+ d=linaro.org; s=google; t=1796847816; x=1797452616;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=88yVipPypsX8qTkXh7+fWe7PXi6JCCF5VA8wxNDMMuw=;
- b=Ss0EIzZAW0IjpOUAP7daV0WY+2VGWBAVL0BI/peJPxJopjpTUMlXu7c63JzxzPI26w
- lOO3hjD2pYjeW2tMkAsCvGd3hUvBqRRV55x46kFUtevezfEyCZYs8B1HpgRNfbF+SMPr
- aNr0xxtntEnxnxlUl2qdbO2ZWe3jaQHfTEdBpEJh2v7AdjGhHpnEmbEwrRYVic+NoG96
- 0T3XzYJaDPPYzO+XVT6Nf9sdsWXZ/Q32Ue0NMQpCuXkd6EHh1deqiFme5uajmqI53yLI
- xYyanONMLCD1fvqXS6uovOUhbrY3ROAcyzLB4m87fi3RTAitq4zLzyvQJCIu7HMe6X3V
- FY1w==
+ bh=RwdWdyyXGqS3qTZr2dNf9KdoU5qRKhdmeS3AMwmU2YY=;
+ b=R4Jtep/f7VjkD4mKqdm0SupK6geS3lQhoYU/0/mmrerKMc2DrM9bEtsDdzGEhfXQRC
+ F3mK6R5dIjxSN3XqgaWlyvQRy6T4XCDFx98g50hvF69cWjDAAjbqlmgfCw+OLocvwKY/
+ 5VMoCaIEMy7wq3XkdP+3wKwpfhkrjPZVR2HtsS05j3Qx6s5JQe9CBB48Hd2hpZf2nUsa
+ b2RMbo/E0E+Zx5DmehCLfyeO4NgSUt4lvIBawoSucgXXaHszxQdfvDOT9Og685AibTF8
+ gzAX5CUBRQhYWxsCyg/CkVEcK0uhtn4xJ9VEp85srnWFeFY9pJWk7xMHRdhbV7noEU+K
+ 6xBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796847819; x=1797452619;
+ d=1e100.net; s=20260707; t=1796847816; x=1797452616;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=88yVipPypsX8qTkXh7+fWe7PXi6JCCF5VA8wxNDMMuw=;
- b=Xxg/o0DugYzj0buo1372uBiiGqdyWZFdC7jXG1cUj0dzJqce+Br0vbQytwph9Sscpw
- UClgxJIltUEcFFBv7Wv3Z6jkhXdmOqAK51v8Rz4zW+zPQjKjseYGKn4vuZ6yeCCGIPwv
- +gt8+txiUTT3PSy1f7MDNddN1QOMn0+inS/Ur/Dp9zYIKWXfIZ2xP7LH1VyOP6gSsjoj
- 2RoYAIGNUFuUZVZEcCDLPn2BjOdW2xnkJz3IHyHGOP3bqCw1++HtoorjB9ew2+fBUCOF
- YEaGHSS8gBO0EUHKWMYA395SA8fM5DqAiRXxVVDlxeg1FXby+B26WLh2Qt3rQk9BR/iZ
- DgMQ==
+ bh=RwdWdyyXGqS3qTZr2dNf9KdoU5qRKhdmeS3AMwmU2YY=;
+ b=XNRiND6UPW0qjVVlf0QcIGYKK8dA9OJ6CWzF1kAJlGKsTTiXKp1RzdJtLcRi/DCz3N
+ 3NBdH0M0xoxkZbqP1GjuAZ/pwJoJc5DzNvAP0Zo7+kAu7qaEofS/ehxyGKmsbGyZhSsF
+ I6wW/lYHSNk0d1y0IwuAh+uJzbE8EqUOKF7CxX4MrxnP2k9w/eG17WbQJvKlsajpCYy9
+ uvVwD5H7yPLaYZcnY4MEoa45hXLvxb365Yk9JwHy+Z6GCwllIZTzmJFlO7YE1UaK4IWE
+ sdAQFb8zzEOlDhxb326vKa1+5VSiVi2lMsCvob+5F9qRYdc3NJ3jqC1WA1Ma/WSCo75I
+ JDew==
 X-Forwarded-Encrypted: i=1;
- AL+hErGn/99zf7o13DXIzxppbcRNm3vOmJs34KgoC/jPfuDdVS4jvpC7SnlxvyEkHyqXdfQe+8XN8k4=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHBdZsTaKTg2aMzrSXgpjZwEQzLTF0mkHM/r5GBsS/2jnxCyvKj
- obtLYh4ijMBB8FpzBMigsTjhxhqOVjBWjwZrMxxcrS3fDI+lx/qHin3jtfrS463J+qc=
-X-Gm-Gg: AZFdTZdlMtKNUDFpEpK4IuUDVYWLBcERBmEXUpfxmJOFLSDdTBAXxN6H9Cko/rGrAEP
- H9aIYo4JEHWDRggUC+mAD8LmffeqooptgjOfC4hXlaZqa/yVr2VK2Km+e1PrrWaQ5fiT4Mt45jS
- 5Tb9t4OKv/519B0yoNLcNLr/ZzIRpMMAnDmePKQ3skbbEGfnDOUHvWXNcEXI/UJgNOdvFO3rFNX
- Xdyfjsvx0eHZJreY2B2c5pzL5o2f81UBiAAHQaa+CcfonufriTweVDmjgxVnTV6fPSCIRrTaZ4q
- II4psc+fXkv9r+0HehS7D2k7i69ayh5y39mx43RTwvIOOJO5kdSpnC38o6R94wAAgs5SwFQ8PhS
- bzt4SgKndRqnZm9Lb9wFUnqfamXe35CogVxN/7dZS71LulBMSJSvka8CNjNtMfH5xoErhvlAu/8
- s+RJ0bXgs3eYvr/Qsfdu58z5In2hcIYnGAFus/O2Jn4czhZylPphtRVF9R06LLqZwCC5UgFwg5t
- 5saWbcmj9U6mlmp3U7nJFCmXHhxy42R6gFcj1PzgeckkWJpMDpHPMG8gwG0sYxdKhwl/KPq0oaY
- fJ7cROytsfIh9mo9rps0E5tu3dZ4o2QX2N9nbAuIQ+Jc/1o+1sytBXzO
-X-Received: by 2002:a5d:5958:0:b0:48c:7386:af18 with SMTP id
- ffacd0b85a97d-4e03fc98d12mr5192628f8f.8.1796847819205; 
- Wed, 09 Dec 2026 12:23:39 -0800 (PST)
+ AL+hErHOFfSwPht9fk/s2rwXuICFRanbfOL9hJYgK9+VoUEXhqHIUDrSu3ZEb+81BRqBN9AHlA7Z5NE=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uH6/zaFDa1ySUiUBqkMAYJ5U4yTu66YlMB0xCY//I0CtbPBIEpQ
+ UeZ209Yx2oIiDZYkTDOzbvCMyFpi8PZkrkhzgoLxA83UmYripv3dTjt0ayRgJ6S/ftA=
+X-Gm-Gg: AZFdTZftgMmFbehU4DQxzowsH9o1w03/Qf4IslBMwWiXCI6OiUzl5UgDNxyDyIWM28e
+ D/JZony+8jH1Cn9HgjCtwIbWz3szhYCwr3xhXamwdZMWjI7V9nL9oImlp3j5WDi1wkUgL1AYag6
+ 3cVr2MsCV8Fxv1scXYcmHJELqMbAF4FuO0i3YUbFkOMrEUBh+k3sdn+DpXWRYdAbL0zom6OqT2b
+ +kBzanHbT+3z/KNOYwLvjFUmIznwSKs6hjg48F2HQ6rGof+S+rbzbFcr0rKcEIoJDGGdQ5Yx6gV
+ IVMze1FXsjQ/skFiNvy9bqXmXgmDT+LLPBEg/Bidi8WebHkw7vN8axcFXkeGL0OixD0svqDG6aW
+ Y2iE9qSqB6bbma5AwtGKYnVFQ7GVNCHnvcThfGwEmTB4bZvVHzqvgSHxlMcjkhEBqcCbchV3kJ4
+ o1aaHFQY1Md7N++dZwv0rTuqFUxJEHE7aVRGEY4Ybiq6brqp4qGANDXTJnBRkYx9Li7DUNB6DYi
+ 5hsj0phlE1SMan2IEDQ1qPkk5mCZnKnCVsq/9aAEBmgZjgr4Ncd3mYPExoWe9ilZN3VrMTZW6eb
+ ii44pmo0RulTTGp1d5FyKc3dFaWL8kbqPFxD2NAfffV9Sgur7sTJM3pR
+X-Received: by 2002:a05:6000:4b06:b0:4b7:75cf:37fc with SMTP id
+ ffacd0b85a97d-4e047fedb77mr7604569f8f.52.1796847815806; 
+ Wed, 09 Dec 2026 12:23:35 -0800 (PST)
 Received: from toyger.tail248178.ts.net
  ([2a0a:ef40:13a6:7601:aa3e:e0e0:c114:a058])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e029007665sm8913786f8f.38.2026.12.09.12.23.37
+ ffacd0b85a97d-4e029007665sm8913786f8f.38.2026.12.09.12.23.33
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 09 Dec 2026 12:23:37 -0800 (PST)
+ Wed, 09 Dec 2026 12:23:34 -0800 (PST)
 From: Casey Connolly <casey.connolly@linaro.org>
-Date: Wed, 09 Dec 2026 20:23:19 +0000
-Subject: [PATCH v3 11/11] clk: move clock flags to common clk-provider.h
+Date: Wed, 09 Dec 2026 20:23:17 +0000
+Subject: [PATCH v3 09/11] clk: add clk_prepare()/clk_unprepare() and
+ helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261209-casey-ccf-clk-prep-v3-11-ed8c4cf6fe1f@linaro.org>
+Message-Id: <20261209-casey-ccf-clk-prep-v3-9-ed8c4cf6fe1f@linaro.org>
 References: <20261209-casey-ccf-clk-prep-v3-0-ed8c4cf6fe1f@linaro.org>
 In-Reply-To: <20261209-casey-ccf-clk-prep-v3-0-ed8c4cf6fe1f@linaro.org>
 To: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>, 
@@ -154,21 +155,21 @@ Cc: Casey Connolly <casey.connolly@linaro.org>,
  u-boot@lists.u-boot-project.org, u-boot-amlogic@groups.io, 
  u-boot-qcom@groups.io
 X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4185;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=7188;
  i=casey.connolly@linaro.org; h=from:subject:message-id;
- bh=vIBs0CpGPSEoLClJEwVzKjFEEfJxr1Uo8+dNAZiKkdI=;
- b=owEBiQJ2/ZANAwAKAQWDMSsZX2S2AcsmYgBrGbi410yaQaZRc+veadfbOdRf1a9Yyc45LopR5
- tGXpFHvD5KJAk8EAAEKADkWIQS2UaFGPGq+0GkMVc0FgzErGV9ktgUCaxm4uBsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwzLDIACgkQBYMxKxlfZLYpEg/+IB126HEECipIaU4Z2/xf3YaVniaatn1
- 4+h5h+mpmkjGMJXEnMO/gkrQA26Cx68f4oOoyyQCwTo3Z3QqLo4MiMUxp3UOVgeTkTBe8FsoBIZ
- AJ0YbGdOQ66UdsXEZ+e3LJLkEcBChEJ/ClISjEXJyxRwNnzuIDIv+0lfCychh4aUuA3HtHiMKNL
- Mx4rC7aXT624PkOrxpjtZLz3URTQPCZK6u8CVIb43OvCh2Qp9ER7FFa4hBmXtUZv1B/FcU9THB7
- HhXVQevh33jJMxe8bJLxC85s5XiZ2hyIjvB1YlJOVvV6MJC4vFsXKiShDbFAGZsSDXyn+kHoITF
- ZN2i1q7iqERydmj1J3IHAvnjwgf2EjtV5nDhwtBuOs/TNOHzihwqIR3gmeqIxXZ4jb2cCGfeVcp
- ObdQrVLNT40YGUHHlPMYNfFf8JfdxdaGg/TQ0MXEzv8bCzGqatXi3nUR/ZWJLz+fOeX9vtBVnbV
- oYveb613rHIFsIoW3KQ/E647PcJcTfp2qe52wfa13y//TOa2esXSy2DRNXD0C/plvlAPzahJPQl
- X5rvXZ1UeOc7otLcHz/4AYaQBb8wtuhn6FaLKJZjUwsT2Ma59bXQfcqkc5qITrUpPeb5+ToXM8G
- MaV9togZ/lvbNijMrVj0erTvmX1BLPR9YLDJWOb80AVvG8vjsskE=
+ bh=SU8y/gaseTiesRahjYwpJB/gHnKHYA5Ev5QQWRhmgXo=;
+ b=owEBiQJ2/ZANAwAKAQWDMSsZX2S2AcsmYgBrGbi4Y7T2TGEIfIh53DxO2sHgVzckyiG5n8eFC
+ 8LIS/jmN1qJAk8EAAEKADkWIQS2UaFGPGq+0GkMVc0FgzErGV9ktgUCaxm4uBsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwzLDIACgkQBYMxKxlfZLYAog//QRhkU7BUeEtvl6msI051AYsakOb0WKR
+ i/LK2tIN0U1Waeqc90PxZItBL89H8Y+C8fy0uw8gjh3CbEjH0tzmfhj9QUzJ4mxacFrjWg0F0Xq
+ OsUPeL9ZzoibRRARGtnM67b9oKyh5zO3Yys7XOQ30aD0Dxco6r/nxKSrdW0A1Tkq0M8meOvOzTJ
+ BLmIFRwVNgJz1ngJ9y1s0CyesowevHxFZ+rvgxcRBlsDQjS3tjnyZqotyEJKUAYMbGNuX9Qc4F8
+ gtWiXmU+JBJQuN2JDVJaC54ZWYtwu8iDAGxjl/i0lVv2gBEj4bL9I2C+QtQ+WLTX0QVXkNc5/fI
+ KftdHPt4EMhJsocYrv7BIoEQ+R1Y1hVKmvuXSmwDWr0s7qgjPYctdK5VHsKDwHvAABGSZWklp7Z
+ tsL+sYCuIuJqwQNW0DA3OtkafTqqFWD/1qWXOwabjsmSLURggUvWmVaOH7pS//L3nbN+1oKLzJy
+ DauAEgaPw/mXVxc+8gtmUToba7ZJnhRZ1Un80DSu+M2GYwL047xk7FRIISNlLacEB9gGg/H5GU5
+ 3AnnaHQT+RHnNF/GYCv4DAK6tGbFSc2Bmypp4ZxiYn1DnrXPpldPpXvOuYJbE95KQZb+Gcr0icP
+ bOoJKEqwi3pdag44fj5k9EqzmQhTJNC+48v0cN+AL1ogqrfvRK1A=
 X-Developer-Key: i=casey.connolly@linaro.org; a=openpgp;
  fpr=83B24DA7FE145076BC38BB250CD904EB673A7C47
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -182,101 +183,277 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The CLK_* flags are the same as the ones in Linux, move them out to
-clk-provider.h so we only keep a single copy ahead of the
-per-implementation header and can ensure they stay in sync.
+Introduce clk_prepare() and clk_unprepare(), their bulk variants, and
+the clk_prepare_enable()/clk_disable_unprepare() wrappers. The latter
+replace the old macros that just called clk_enable()/clk_disable().
 
-The uCCF copy also had CLK_IS_BASIC (BIT(5)), which doesn't exist in
-Linux and isn't used anywhere in the tree, so drop it while we're here.
+For UCLASS_CLK the prepare/unprepare functions are no-ops, but this lets
+drivers shared with Linux use the Linux API, and they will do real work
+with the full CCF. The bulk variants are implemented in clk-common.c.
+Like Linux's clk_bulk_prepare(), clk_prepare_bulk() undoes the clocks it
+already prepared on failure, and clk_prepare_enable() unprepares if
+clk_enable() fails. clk_disable_unprepare() always unprepares, even if
+clk_disable() fails, since U-Boot providers often return -ENOSYS.
+
+Stubs are provided for !CONFIG_CLK.
 
 Signed-off-by: Casey Connolly <casey.connolly@linaro.org>
 ---
- include/linux/clk-provider-uccf.h | 24 ------------------------
- include/linux/clk-provider.h      | 27 +++++++++++++++++++++++++++
- 2 files changed, 27 insertions(+), 24 deletions(-)
+ drivers/clk/clk-common.c |  29 +++++++++
+ drivers/clk/clk-uclass.c |   9 +++
+ include/clk.h            | 152 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 187 insertions(+), 3 deletions(-)
 
-diff --git a/include/linux/clk-provider-uccf.h b/include/linux/clk-provider-uccf.h
-index 739dd23ebea3..48fcb6e290ab 100644
---- a/include/linux/clk-provider-uccf.h
-+++ b/include/linux/clk-provider-uccf.h
-@@ -27,32 +27,8 @@ static inline void clk_dm(ulong id, struct clk *clk)
- 	if (!IS_ERR(clk))
- 		clk->id = CLK_ID(clk->dev, id);
+diff --git a/drivers/clk/clk-common.c b/drivers/clk/clk-common.c
+index fe0003ed10d4..551c46745af0 100644
+--- a/drivers/clk/clk-common.c
++++ b/drivers/clk/clk-common.c
+@@ -167,8 +167,37 @@ struct clk *devm_clk_get(struct udevice *dev, const char *id)
+ 
+ 	return clk;
  }
  
--/*
-- * flags used across common struct clk.  these flags should only affect the
-- * top-level framework.  custom flags for dealing with hardware specifics
-- * belong in struct clk_foo
-- *
-- * Please update clk_flags[] in drivers/clk/clk.c when making changes here!
-- */
--#define CLK_SET_RATE_GATE	BIT(0) /* must be gated across rate change */
--#define CLK_SET_PARENT_GATE	BIT(1) /* must be gated across re-parent */
--#define CLK_SET_RATE_PARENT	BIT(2) /* propagate rate change up one level */
--#define CLK_IGNORE_UNUSED	BIT(3) /* do not gate even if unused */
--				/* unused */
--#define CLK_IS_BASIC		BIT(5) /* Basic clk, can't do a to_clk_foo() */
--#define CLK_GET_RATE_NOCACHE	BIT(6) /* do not use the cached clk rate */
--#define CLK_SET_RATE_NO_REPARENT BIT(7) /* don't re-parent on rate change */
--#define CLK_GET_ACCURACY_NOCACHE BIT(8) /* do not use the cached clk accuracy */
--#define CLK_RECALC_NEW_RATES	BIT(9) /* recalc rates after notifications */
--#define CLK_SET_RATE_UNGATE	BIT(10) /* clock needs to run to set rate */
--#define CLK_IS_CRITICAL		BIT(11) /* do not gate, ever */
--/* parents need enable during gate/ungate, set rate and re-parent */
--#define CLK_OPS_PARENT_ENABLE	BIT(12)
--/* duty cycle call may be forwarded to the parent clock */
--#define CLK_DUTY_CYCLE_PARENT	BIT(13)
--
- #define CLK_MUX_INDEX_ONE		BIT(0)
- #define CLK_MUX_INDEX_BIT		BIT(1)
- #define CLK_MUX_HIWORD_MASK		BIT(2)
- #define CLK_MUX_READ_ONLY		BIT(3) /* mux can't be changed */
-diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
-index 5dadd0176276..45196ed5f015 100644
---- a/include/linux/clk-provider.h
-+++ b/include/linux/clk-provider.h
-@@ -8,8 +8,35 @@
-  */
- #ifndef __LINUX_CLK_PROVIDER_H
- #define __LINUX_CLK_PROVIDER_H
++int clk_prepare_bulk(struct clk_bulk *bulk)
++{
++	int i, ret;
++
++	for (i = 0; i < bulk->count; i++) {
++		ret = clk_prepare(&bulk->clks[i]);
++		if (ret < 0 && ret != -ENOSYS)
++			goto err;
++	}
++
++	return 0;
++
++err:
++	while (--i >= 0)
++		clk_unprepare(&bulk->clks[i]);
++
++	return ret;
++}
++
++int clk_unprepare_bulk(struct clk_bulk *bulk)
++{
++	int i;
++
++	for (i = 0; i < bulk->count; i++)
++		clk_unprepare(&bulk->clks[i]);
++
++	return 0;
++}
++
+ int clk_enable_bulk(struct clk_bulk *bulk)
+ {
+ 	int i, ret;
  
-+#include <linux/bitops.h>
+diff --git a/drivers/clk/clk-uclass.c b/drivers/clk/clk-uclass.c
+index 41b7562e731c..b7f8ffd6811d 100644
+--- a/drivers/clk/clk-uclass.c
++++ b/drivers/clk/clk-uclass.c
+@@ -683,8 +683,17 @@ bool clk_is_match(const struct clk *p, const struct clk *q)
+ 
+ 	return false;
+ }
+ 
++int clk_prepare(struct clk *clk)
++{
++	return 0;
++}
 +
-+/*
-+ * flags used across common struct clk.  these flags should only affect the
-+ * top-level framework.  custom flags for dealing with hardware specifics
-+ * belong in struct clk_foo
-+ *
-+ * These are the same as in Linux, keep them in sync when making changes
-+ * here!
-+ */
-+#define CLK_SET_RATE_GATE	BIT(0) /* must be gated across rate change */
-+#define CLK_SET_PARENT_GATE	BIT(1) /* must be gated across re-parent */
-+#define CLK_SET_RATE_PARENT	BIT(2) /* propagate rate change up one level */
-+#define CLK_IGNORE_UNUSED	BIT(3) /* do not gate even if unused */
-+				/* unused */
-+				/* unused */
-+#define CLK_GET_RATE_NOCACHE	BIT(6) /* do not use the cached clk rate */
-+#define CLK_SET_RATE_NO_REPARENT BIT(7) /* don't re-parent on rate change */
-+#define CLK_GET_ACCURACY_NOCACHE BIT(8) /* do not use the cached clk accuracy */
-+#define CLK_RECALC_NEW_RATES	BIT(9) /* recalc rates after notifications */
-+#define CLK_SET_RATE_UNGATE	BIT(10) /* clock needs to run to set rate */
-+#define CLK_IS_CRITICAL		BIT(11) /* do not gate, ever */
-+/* parents need enable during gate/ungate, set rate and re-parent */
-+#define CLK_OPS_PARENT_ENABLE	BIT(12)
-+/* duty cycle call may be forwarded to the parent clock */
-+#define CLK_DUTY_CYCLE_PARENT	BIT(13)
++void clk_unprepare(struct clk *clk)
++{
++}
 +
- /*
-  * U-Boot: the provider API is implemented by the uccf (U-Boot CCF) header,
-  * this wrapper keeps the Linux include path working.
+ int clk_uclass_post_probe(struct udevice *dev)
+ {
+ 	/*
+ 	 * when a clock provider is probed. Call clk_set_defaults()
+diff --git a/include/clk.h b/include/clk.h
+index 683865ba9d1b..a4057c6a07f2 100644
+--- a/include/clk.h
++++ b/include/clk.h
+@@ -514,8 +514,52 @@ long clk_set_rate(struct clk *clk, ulong rate);
+  * Return: new rate, or -ve error code.
   */
+ int clk_set_parent(struct clk *clk, struct clk *parent);
+ 
++/**
++ * clk_prepare() - Prepare a clock for use.
++ * @clk:	A clock struct that was previously successfully requested by
++ *		clk_request/get_by_*().
++ *
++ * This prepares the clock source for use. It must be called before
++ * clk_enable() for clocks that need it (e.g. to wait for a PLL to lock).
++ * Each call must be balanced by a call to clk_unprepare().
++ *
++ * U-Boot: this is a no-op for UCLASS_CLK clocks.
++ *
++ * Return: zero on success, or -ve error code.
++ */
++int clk_prepare(struct clk *clk);
++
++/**
++ * clk_prepare_bulk() - Prepare all clocks in a bulk.
++ * @clks:	A clock bulk struct that was previously successfully filled
++ *		by clk_get_bulk().
++ *
++ * Return: zero on success, or -ve error code.
++ */
++int clk_prepare_bulk(struct clk_bulk *clks);
++
++/**
++ * clk_unprepare() - Undo the preparation of a clock.
++ * @clk:	A clock struct that was previously successfully prepared by
++ *		clk_prepare().
++ *
++ * The caller must balance the number of prepare and unprepare calls.
++ *
++ * U-Boot: this is a no-op for UCLASS_CLK clocks.
++ */
++void clk_unprepare(struct clk *clk);
++
++/**
++ * clk_unprepare_bulk() - Undo the preparation of all clocks in a bulk.
++ * @clks:	A clock bulk struct that was previously successfully prepared
++ *		by clk_prepare_bulk().
++ *
++ * Return: zero on success, or -ve error code.
++ */
++int clk_unprepare_bulk(struct clk_bulk *clks);
++
+ /**
+  * clk_enable() - Enable (turn on) a clock.
+  * @clk:	A clock struct that was previously successfully requested by
+  *		clk_request/get_by_*().
+@@ -665,10 +709,115 @@ static inline bool clk_dev_binded(struct clk *clk)
+ static inline ulong clk_get_id(const struct clk *clk)
+ {
+ 	return 0;
+ }
++
++static inline int clk_prepare(struct clk *clk)
++{
++	return 0;
++}
++
++static inline int clk_prepare_bulk(struct clk_bulk *bulk)
++{
++	return 0;
++}
++
++static inline void clk_unprepare(struct clk *clk)
++{
++}
++
++static inline int clk_unprepare_bulk(struct clk_bulk *bulk)
++{
++	return 0;
++}
+ #endif /* CONFIG_IS_ENABLED(CLK) */
+ 
++/**
++ * clk_prepare_enable() - Prepare and enable a clock.
++ * @clk:	A clock struct that was previously successfully requested by
++ *		clk_request/get_by_*().
++ *
++ * This is the preferred way for drivers to turn a clock on. On failure
++ * the clock is left unprepared.
++ *
++ * Return: zero on success, or -ve error code.
++ */
++static inline int clk_prepare_enable(struct clk *clk)
++{
++	int ret;
++
++	ret = clk_prepare(clk);
++	if (ret)
++		return ret;
++
++	ret = clk_enable(clk);
++	if (ret)
++		clk_unprepare(clk);
++
++	return ret;
++}
++
++/**
++ * clk_disable_unprepare() - Disable and unprepare a clock.
++ * @clk:	A clock struct that was previously successfully enabled by
++ *		clk_prepare_enable().
++ *
++ * The clock is always unprepared, even if disabling it failed.
++ *
++ * Return: result of clk_disable(): zero on success, or -ve error code.
++ */
++static inline int clk_disable_unprepare(struct clk *clk)
++{
++	int ret;
++
++	ret = clk_disable(clk);
++	clk_unprepare(clk);
++
++	return ret;
++}
++
++/**
++ * clk_prepare_enable_bulk() - Prepare and enable all clocks in a bulk.
++ * @clks:	A clock bulk struct that was previously successfully filled
++ *		by clk_get_bulk().
++ *
++ * On failure the clocks are left unprepared (but clocks enabled before
++ * the failing one are not disabled, as for clk_enable_bulk()).
++ *
++ * Return: zero on success, or -ve error code.
++ */
++static inline int clk_prepare_enable_bulk(struct clk_bulk *clks)
++{
++	int ret;
++
++	ret = clk_prepare_bulk(clks);
++	if (ret)
++		return ret;
++
++	ret = clk_enable_bulk(clks);
++	if (ret)
++		clk_unprepare_bulk(clks);
++
++	return ret;
++}
++
++/**
++ * clk_disable_unprepare_bulk() - Disable and unprepare all clocks in a bulk.
++ * @clks:	A clock bulk struct that was previously successfully enabled
++ *		by clk_prepare_enable_bulk().
++ *
++ * Return: zero on success, or the first -ve error code.
++ */
++static inline int clk_disable_unprepare_bulk(struct clk_bulk *clks)
++{
++	int ret, uret;
++
++	ret = clk_disable_bulk(clks);
++	uret = clk_unprepare_bulk(clks);
++
++	return ret ? ret : uret;
++}
++
+ /**
+  * clk_valid() - check if clk is valid
+  * @clk:	the clock to check
+  *
+@@ -679,7 +828,4 @@ static inline bool clk_valid(struct clk *clk)
+ 	return clk && !!clk->dev;
+ }
+ 
+ #endif
+-
+-#define clk_prepare_enable(clk) clk_enable(clk)
+-#define clk_disable_unprepare(clk) clk_disable(clk)
 
 -- 
 2.56.1
