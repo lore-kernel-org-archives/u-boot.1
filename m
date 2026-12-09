@@ -1,142 +1,186 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2AAC606A31D
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 07:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BFA5606A32D
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 08:43:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=h3lgxxGq;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U3XBQ6+q
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=w6ZXJT9i;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pO2INdyt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E736E60909;
-	Wed,  9 Dec 2026 07:30:00 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6ol8CLXmBoOY; Wed,  9 Dec 2026 07:30:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EFC67608A3
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796801400;
-	b=pdDkgI+oL3Rz+qi0DZ18gM9R/pDrOBsH4IYnoT5tndtUHcpH5t8vCAW0D/1ULG/Wicts
-	 8cJTOKXkf8moOSmZ+Quf4WpoUvAumOk8d0mx3O7jPFB7bdMAqCPADM9YoX8kbV/oLt9qf
-	 XrQhE8+psUU8MLx4Gx5OPV1EIQpbt8YT/N8frihv7hnl4xxhX/vk6lxCu5wt2yQG8nhCR
-	 JOXoWpvLnrB4LLFujOhPSUb5OuFBlQsSykQq0TFaarDVrNM1zrSus8MYWvw0gKfowM+nB
-	 87cvZ8ooJTVBRPCrA0ff8NmuqwpPQgIe85Vbj2nRcSIiVcXY9cjsQfXUyRcSXFJ+4XQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796801400;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=EPT3nC0bkownF908Pdvc1spQ6hRQkfTPtFt/vC6V5Eg=;
-	b=aJU+za93AdSGlClj6eNNwAQCGY0HRSkMfpQ5WM4pAmzr5t2dIwue5ZO/pGfWV611Yk1E
-	 eMETKFnjAk1gvEDdY3wKzjvKVNRg9+HP70iDugsohpguh/2y1X+ikJeNpWWUtYacV9v8F
-	 GzBkAm/DBDr51JOd2k0drSs1cmNA0v8qZfRa99zcXEKVK3L4VGmlQ7+NDGKS64/kI93vT
-	 l5KOQJKsB+uc43yLVtX0rtaUK3JxJNc8b7KtEj8NIVBVx/447myrE2hs6Oyzy00QRB9to
-	 su18iKIKi6p10MDmGji/KLNg9B71do6QCGBTJruT3h/muN6lWK0vRxH38aHYmoI3wPw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796801400;
-	bh=EPT3nC0bkownF908Pdvc1spQ6hRQkfTPtFt/vC6V5Eg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=h3lgxxGq2wO+7q33glpcJy93qrCmjvbyvb1SoNSyjkodRhqezo84ceGM0IBDk7mzS
-	 GS1D4xIrkBkOEcz1PsoBmGf+uwGrTD2ku9GOTtrlUGLm11nqMWOprD+4oQrETIZEeS
-	 aLolNvCeuWM634Vw8Oh4GBVkGFHiN61FwtJ1caSX9Vz+StqW+DLd+9ayOyt2QTlm1N
-	 4zp59GRP3QlB42HFHonMZfxbITNwws49R4hp5RQ/Ca76duCh5vive5Nm1EFrLtFgVQ
-	 zttgc1PwPA4jJBHqLC+TxX8sE4/0pi9p11LTs7DelzQ0YRwBBu9E2JsFpOZlSnuIqG
-	 l+NzbIZMzRxKg==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EFC67608A3;
-	Wed,  9 Dec 2026 07:29:59 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 74D3D1BF
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 07:29:59 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 65F9140497
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 07:29:59 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EA112406F2;
+	Wed,  9 Dec 2026 08:43:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id E1rdnNdIEsEh for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 07:29:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 50C9B40467
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::529"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::529; helo=mail-ed1-x529.google.com;
- envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=U3XBQ6+q
-Received: from mail-ed1-x529.google.com (mail-ed1-x529.google.com
- [IPv6:2a00:1450:4864:20::529])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 50C9B40467
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 07:29:57 +0000 (UTC)
-Received: by mail-ed1-x529.google.com with SMTP id
- 4fb4d7f45d1cf-6b8815693e2so664853a12.0
- for <u-boot@lists.u-boot-project.org>; Tue, 08 Dec 2026 23:29:57 -0800 (PST)
+ id n0FKIvvoN9Yz; Wed,  9 Dec 2026 08:43:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EA9D6405A7
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796805797;
+	b=LqSqCmLqtGA9jsYReokg9HZEcQWYMZyebzKjcBn/HPqKC2t8tq7UdCeanMA6yx6cjlR5
+	 M6VYwo47uqsnFEh+b3nFkwM6G/qDDkt6eERijmZvEV2JJNyaDqPM/akCyZHK83r80VAVH
+	 U8MsOVSjjegrze8zYvhjDtws4XYAhTd8pUFmOehJQTzJgAxfsfMQXr2wH9KBUr+MzrcXd
+	 /5VEAVRAFa1EHkF3MXWlQFfVEHFvT2HmxGNl0chI1AhcrROsN5/cisJICD/K9UfRDcn4T
+	 thmbfReeZIb3C6y3FGyjE8LrM4UKsxd+8tNUiEOlrKi/pjiDcWcPnkQXjjUgJkXi5bg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796805797;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=DU22xoYm6c5EmsaZ0UtZi5w5JjG5u5FqldB1qX03HSw=;
+	b=dcIcsvNIgNjsia0UCL49VAJC6sg2NdGzriv/tVJWei3s6GxuCv08CZvWATLGWOE1nN5p
+	 2+eeApXKAR7uf+1X+k5usvBBNcMmjHJ3HIkf/TW8JXmPNowYzZygxkxa9u7WQUKD932+f
+	 okj6KJbRS3XhKPE+AVmpQ9RaG0tbghG4c3U1jGW5DOYQbf2htQvYvJd7MVrD3vUyygNyO
+	 zFHVMJtrKLfCdsYXHxhNrELcop5Fva+8gYoAOj1jUyMATr66m4U5sGDzHX52oK90XWQ4v
+	 hgkVWE2Jfq/X8cJWo8la9tZEofHdiMGeDn026re/O5ZQ08kvfcxjAfmPpQxwvyqWYrw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796801396; x=1797406196;
- darn=lists.u-boot-project.org; 
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=EPT3nC0bkownF908Pdvc1spQ6hRQkfTPtFt/vC6V5Eg=;
- b=U3XBQ6+qB/ycyqutL/zY9RfF2XJ5Dqo7XS3CHfYmEHDXVqouRh2JxSAzbwLCtKOOk/
- QuV59xxUkFVCP2WipGxGKjogcxzjvbj7tlTvaoo/5yFvcpUvXOZmpacIccRUGNpaJ448
- SApA5BhKvdl+07TtkdFkbz1YE8vx/8+/xgYEqJ4rZMlUEiKtEYJZ83yG5cUtEv+QJvtU
- nxlzD0K0jv5XWBqOM5L1hfURii4JugGhNbRUaIUbRkQcMBd3rAy8ar6kek97F+m5T7Lq
- RKLqvIEaGUWTWYk8Dh/D0fEmXM6Uf32ydHCGZfexIf+SOYkLJIDXPXe47KMv12+3o9o+
- oBiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796801396; x=1797406196;
- h=content-type:cc:to:subject:message-id:date:from:in-reply-to
- :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=EPT3nC0bkownF908Pdvc1spQ6hRQkfTPtFt/vC6V5Eg=;
- b=ioifHaWRxg6HWMjPDyr0Qp6e9nlLXYFW3FJNyIETCZkbOeRDIYwjwlADQBCCgg1Kwd
- /IrEePtnYwtmrzkBOCcCRIz7WwX5OTlfnNR5so8y/x4y8PvhacId66xMoYmYlSX/sK71
- cSYo1qwHThTnvg4zsdAT8sDC5Tv2wR1+fuCSr7Q/mUy/cSOsKm1mpdlKP13L2sdeWQ2n
- iknKfEuRt5ZPpsXRMt7s29p4ec5D0gVrdkxN9eEfEuAGfM8hykY6c92qYySun6bJ+/7a
- TrY0GO+i4lupBgZSaOsNmuZRXov6PVbAoSx8h+AJnspAAU93O4c3+VcrL0y9z9tpM3qx
- fJTg==
-X-Gm-Message-State: AB4q+uF4yZnPKjhuBS/aYTD1BFucM2ZvmJlLEpO/vIyArpayAsIhDHej
- kfmzXs2r4eEQ9W+UYcaQgagUNbPTIXO4z8I+cp5FK1ImRvmPG7kmKEXIISpU5f2IZzUczV6Nz5I
- YGcCSiyohAIdj7yh/SR+dwCwDfMwqUqg=
-X-Gm-Gg: AZFdTZebuJhO1UWd8c+hTqkLudeDREo3AI4TlnD2pYVoAB7RZHIy8cGM1WQRCWWcs5S
- 4fcXBzJHdMIYyJSsUz+77MxBpFMVEaXanVztAUC4bAIpUSDnPm7j81wLrxwIWE791nQujo6VjpC
- vquUEbietaoaTNIeGC8ugQwjUNUc7NWJA2RhBkeQGbxay3coZL0Ke56suSTMuGPan9Y4IGQ5bw9
- C6hHmhsvOeRsneq7VBtkgVPwSHgfaH6ac9Nyj7eLvpPmYGIzrfNnOsEJXwMzxsKCfXqrAM6+31s
- b/hCtZVkMVGslC7ACXRZ6VkHDtgXC91nIZmKLb/eFiNI5EoNyNl+2kQUTrXQHMBpjPKPFqRK/EY
- LrgGEsgl6KhPfMAsXJm3hTZuVt2Wsm2ihXG8EzoDt8MZLE9z0JR69hsxU088=
-X-Received: by 2002:a17:906:b207:b0:c52:58d6:d69d with SMTP id
- a640c23a62f3a-c55961f83efmr107860966b.39.1796801395667; Tue, 08 Dec 2026
- 23:29:55 -0800 (PST)
+	d=lists.u-boot-project.org; s=default; t=1796805797;
+	bh=DU22xoYm6c5EmsaZ0UtZi5w5JjG5u5FqldB1qX03HSw=;
+	h=Date:From:To:Cc:Subject:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=w6ZXJT9izTLluQ2CGXJiKg8WshcGCvNNbsdHYxiKWnI8TpsyCvVmVogsQQM50mTEI
+	 f92ux90Y1Q3PV4rl7p54xiCLGlNqBIb+yQaIJJlHApRXkhchRI/BNBWWksX0hNSrmH
+	 x8UT3NWnjEeBNHPDKjEQacVMgSl4NBfhL1GS/OdUT1ua3i8CNzxgVF/sk6BzZP2zB+
+	 tVapWF5jQD/jrnLoCrPODj7iG31GCcW6rPpW/gp1dsZrSuQXFoQ/AOQLzj3e5sLI64
+	 07JP+Mxl1hJFxEogkvU4W6i22EDwieLP/uMkUa+5KZc3nyTt9wfIweM0hJR3C6DjBr
+	 s6xzgEkkAcBuQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id EA9D6405A7;
+	Wed,  9 Dec 2026 08:43:16 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 657EA2FF
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 08:43:15 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 4B01840105
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 08:43:15 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id e2luSu2bNaQ4 for <u-boot@lists.u-boot-project.org>;
+ Wed,  9 Dec 2026 08:43:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 97E00400EA
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::1"
+Received-SPF: Permerror (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c200::1;
+ helo=db3pr0202cu003.outbound.protection.outlook.com;
+ envelope-from=peng.fan@oss.nxp.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com
+ header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pO2INdyt
+Received: from DB3PR0202CU003.outbound.protection.outlook.com
+ (mail-northeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::1])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 97E00400EA
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 08:43:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DU22xoYm6c5EmsaZ0UtZi5w5JjG5u5FqldB1qX03HSw=;
+ b=pO2INdytMriEH6L/j4e2x4yWR9J7RyqHCvQ3OipfPuCGOyUdzukk6mqZ7xlZGLhfzUBdclfwWqwAyP7P4VDbJY2LWC347/iwQ58+norWUrxQbIauJoik1jLXFzrvZsC1Pd4idHGvdqXCYW20OOcdPdrIKboEGkGjT8f/WbcdCInhY/WTOku2Zopuojw7Ivo34wHaS9buUUn+dpbuGGtauPIspsztp+WRs37ayn22L/izY2OxXZci6GWcH6LxepXw6ztwXIt6j+T9BmxLdG1pvWIiK770TmqC0VZI/WsVVC2WCXI4fZjigFIEsN2hKf4pZG2Z/YcCA+gZMpr5HKAJdg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com (2603:10a6:20b:24d::9)
+ by AM0PR04MB6786.eurprd04.prod.outlook.com with HTTP via P2P;
+ Wed, 9 Dec 2026 08:43:09 +0000
+Received: from AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9]) by AM8PR04MB7874.eurprd04.prod.outlook.com
+ ([fe80::ac38:1699:6f18:c5d9%5]) with mapi id 15.21.0709.009; Wed, 9 Dec 2026
+ 08:43:09 +0000
+Date: Wed, 9 Dec 2026 16:39:40 +0800
+From: Peng Fan <peng.fan@oss.nxp.com>
+To: Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, Ye Li <ye.li@nxp.com>,
+ Anthony Pighin <anthony.pighin@nokia.com>, vincent.stehle@arm.com,
+ marek.vasut+renesas@mailbox.org
+Subject: [GIT PULL] Please pull fsl-qoriq-next-2026-12-09
+Message-ID: <axkTzHEWMCmceCUf@nxa18884-linux-1.ap.freescale.net>
+Content-Type: text/plain; charset=unknown-8bit
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI2PR04CA0003.apcprd04.prod.outlook.com
+ (2603:1096:4:197::23) To AM8PR04MB7874.eurprd04.prod.outlook.com
+ (2603:10a6:20b:24d::9)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <TY4PR01MB1577709B08E0BD871323F505BC9562@TY4PR01MB15777.jpnprd01.prod.outlook.com>
- <TY4PR01MB157773DEF7247B593131025B5C9562@TY4PR01MB15777.jpnprd01.prod.outlook.com>
-In-Reply-To: <TY4PR01MB157773DEF7247B593131025B5C9562@TY4PR01MB15777.jpnprd01.prod.outlook.com>
-From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
-Date: Wed, 9 Dec 2026 08:29:44 +0100
-X-Gm-Features: Aa3M54p0acCzH4-6Y4ZOg6NoH-glCyqTCT18y9E8KXLp1tU8tmhRRJFX-Mf2XOY
-Message-ID: <CAC928HbQTwVaUEL4hL8fJtj50aBHGEPxaCiRhOcRZfN1GAJ_NA@mail.gmail.com>
-Subject: Re: [PATCH 4/4] rockchip: rk3308: Retire active BootROM USB IRQ
- before leaving SPL
-To: zjm54321 <zhang_jia_ming@outlook.com>
-Cc: u-boot@lists.u-boot-project.org, Quentin Schulz <u-boot@0leil.net>, 
- Tom Rini <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Lukasz Majewski <lukma@nabladev.com>, Kever Yang <kever.yang@rock-chips.com>
-Content-Type: text/plain; charset="UTF-8"
+X-MS-TrafficTypeDiagnostic: AM8PR04MB7874:EE_|AM0PR04MB6786:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 02a6a30c-58f2-4005-8a32-9998fe51460d
+request-id: ad459fec-32f6-4f2c-9252-08df55d0737a
+X-MS-Office365-Filtering-Correlation-Id: ad459fec-32f6-4f2c-9252-08df55d0737a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|19092799006|366016|1800799024|23010399003|376014|56012099006|11063799006|6133799003|18002099003|3023799007|261022105027099003|261026121527099003|261028144727099003|10067099003|261021123027099003|261021121427099003|261009221727099003|261102123227099003|261009220027099003|261009221227099003|261009223027099003|261009223327099003|261102130727099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: Xx7NzXTzXgQyEa0RWM42tfede5dFooYEg17j/Arz2H3n5i9kbGM5S0tQeMN73BXUDmlDWKXzRPuRhQemWU0yTFtwg/jl5VTXty+lC1XQ9z8A8eTeKFlSOQRWc1dgqrdHuxhJkdkV/DjKI6umfnFrZuYp4VvP8iuRhJM3aSh9nMolZT7XsZEbY0MCy+UCtX4sIg9OT0QnIkxxbkY6opI0dV+rPUEplTBWyhCrfws0WRiSYK+6PF7Qnb3ifOJriQOEZRnloJKhmUKPe6okTYTpTB3RVXB7At8Mb/IwSqfuKOtkt1AJbL6JAaAWGhWpZCk65NOFWyUfyYmouVKIomMxToYlbvJIxeL2G+shIynZBWqm3ixP4cdBZULKwQES4AFXahiShcbTJ3BwXJZhXs1iDxAMpcWCYfwA/7ueJt4rDaCF0hlzWTipydxzP1kMyh/fNEXUQy0DCKQ0aZS/y8stCoq0AmYyjipt8pESuB5HGCIHq8vda2F0utv108RJ8TbRAqVaIJurdd5qfFWxx56KYHaytK3U8G5QsdJET453/0NH/Jhv+sppzXhAfMqMEhr+7twEEWUiJxAlno1hqv2yNC+iyExtiUfRUZiJNWsPUSKYm3dkA47mGo+Ybc58MrAf
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(3023799007)(261022105027099003)(261026121527099003)(261028144727099003)(10067099003)(261021123027099003)(261021121427099003)(261009221727099003)(261102123227099003)(261009220027099003)(261009221227099003)(261009223027099003)(261009223327099003)(261102130727099003)(261026140227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?fBhx8VsFp43AONi9+Qu/gjVmeI4Cy0WNIuO/NwKSgCH0hUPj2QxVCaGXV942?=
+ =?us-ascii?Q?kd7bYzVVwv2sAWbT/h595WyEIxobYr+a9zH44oucLQbU00Ji5EDfK5fowkCS?=
+ =?us-ascii?Q?Xre5JAp1H4eJvkxVc5ibQ7ku1VKByFL1SWyne3itmNvPDSJF3sKYXe4kend1?=
+ =?us-ascii?Q?HQ7mcGtDMuE5y2w8jiirGuHvBvTxSM7t4eJTsP1of8P6GsdWnRZgSws8Xggz?=
+ =?us-ascii?Q?uECZclvRWAuBGT2DJ9Sr9kYs8TBovlkjUduGF/e1ZionLdLqEJRMxzsfHfCg?=
+ =?us-ascii?Q?61aP8fuPqE/CC/O5BmyX5u5ZsngzwM6JKYPaHcxaw95GtIog9Betwk5gnUvF?=
+ =?us-ascii?Q?jp+ZCWuOA067XZr20xdOOoph3mJZxua+R0DwbWNkIppK2nC3NtfZrGgn30jS?=
+ =?us-ascii?Q?bPAqrByF9ZyQWqqey8G5PBOcPhSRf/7x5p4xdtwfjZGjkO5uETtBaXHKSMa8?=
+ =?us-ascii?Q?5bpzayCEV5aPGrzPywqNpQIsE26CzBHAAbDl1b5lbVAd5JbM5GGedmmuJiZG?=
+ =?us-ascii?Q?GULoBsesfFLIXGy+ZDoqCgf+od0Psfh559tAcd0Ed6OUE6+rSe7hKG1miile?=
+ =?us-ascii?Q?glLkAKO4ZuO2MsQo2U7HBnH4DfWJtxifCLuhRrBxfRN+FLXl9aXv9V6adiiL?=
+ =?us-ascii?Q?nAg8FiyxXUF5Z8Xte+NGrRvoHhSc+xauN4VLCG3XPcipaD+c2Q0i84Nlc/mh?=
+ =?us-ascii?Q?NflQD7uPUhnhWr7gzqdqR1DgRJ5VKJ8+61sYYtEHOHUh0L1b06hJHHzPJJaK?=
+ =?us-ascii?Q?hJJv5ZygJfrFaVOSdPa14NZf/cnWQLjXmBZQVFL4S0e8tCzZbFiN08JWDVR0?=
+ =?us-ascii?Q?Bwq/UeP9T+y+ekUArW7Kdi50ScnwTFoVOkpBcs5aysXDmYLc7VfePsWVOW1u?=
+ =?us-ascii?Q?TdrXjMuvocaO65stZ5+zO4yTyf6I08rPsN7ISW/TnxCpZqtQwcjhnov/Kgzj?=
+ =?us-ascii?Q?zZrQDv3umCuENMmL5/CygeNk6xtLLccJ460yEFH3RnIX2Z+Gbvr4Ih0P+PPz?=
+ =?us-ascii?Q?Bl9CgDTtXFvyQWCU8M7Agd3IeKZOQbDOrmmjziqTDnIjWCe4Nq+vZqo1Y7sU?=
+ =?us-ascii?Q?NqkLpUeEqWbUqiVIIat05zFzc90ZDvnrvdJq3QfWwp9AR4azqUqpcLVDy3sR?=
+ =?us-ascii?Q?PHpsXNjGcpohecL2U1z2TWv/FxvLryDJNNbqKDQWqibvt2sqo/0f211GzXJk?=
+ =?us-ascii?Q?Ct5ByEd2Y4sR5Qi6ZT53Zs1KpAAaRg/4P3b1pcZjI54Yi6Jc+Q1iFueHoOAm?=
+ =?us-ascii?Q?y285Tmo2lKsTJmpsvvaMiujApV7HGO6Iiiw6KtuixvOgW+fJqweLiFYbhqyT?=
+ =?us-ascii?Q?+48hhaHIswXZFaTwjMvsaVA3Kd/H1MUwTQX1a/JcnM+bw9zpOS4CJnzEMbxW?=
+ =?us-ascii?Q?mrIMGl7oD33iHzyMrU1jbRZ54EZfbGlRbt2EPGnPr5WyZRil+BRxxS1ZoY7j?=
+ =?us-ascii?Q?hb51Jx0h/Dbt5DKRBc57AutpLuXzkPn0RZ3TMTy4S1UO6wC6D2VjKjCp+rDP?=
+ =?us-ascii?Q?KRMvqNBqB7K2i3LddTZejAXvJ6TCLm+k5s/Elm2Givr+CZvac28OMqy5jc1F?=
+ =?us-ascii?Q?ubIv3TlmmZZBX5ekgOyQ/v/DQbsbc9F4ooGq4Q1EdCy0vXHhtkE71eIXry9W?=
+ =?us-ascii?Q?MAU6rz9b5ApPD4UySmaQkIz49A5Od0LIHg476sxPUHIfoZorumiIe3kvh10b?=
+ =?us-ascii?Q?ixRo8wUEhUffbQjmsJ/tnDb4VBs6gTZIbD8qXWMIBBzCeic+F0C8ktWAOQiI?=
+ =?us-ascii?Q?e7NZMNLQKTyV+6Z/elgdqaSovC+qUg9qacXjx3RQj/ynLO6I4XEy?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ad459fec-32f6-4f2c-9252-08df55d0737a
+X-MS-Exchange-CrossTenant-AuthSource: AM8PR04MB7874.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 08:43:09.1842 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nqgWZDR6jgiNHOlMoNVZuSCE96FtKSAPRQUGOZdGt2WFw5x0DhZP0Kmyc2FY7byYJiZ7jJuQNAvzBP9TOP6dSHybs2xCs0EQQ57vXHjrbTC5gsBXRHncqulnY28Idsi1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR04MB6786
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -146,144 +190,111 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FORGED_SPF_HELO,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,T_SPF_PERMERROR autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jia Ming,
+Hi Tom,
 
-Il giorno mar 8 dic 2026 alle ore 05:36 zjm54321 ha scritto:
-> When SPL is loaded over USB Maskrom (0x0472), the RK3308 BootROM jumps
-> to the downloaded payload from inside its DWC2 USB OTG interrupt handler
-> (GIC_SPI 66, INTID 98 / 0x62) without writing GICC_EOIR.
->
-> As a result, INTID 98 remains active in GICD_ISACTIVER3 and CPU0 keeps
-> an elevated active priority in the GIC-400 CPU interface. Rockchip's
-> proprietary Boot1 explicitly writes 0x62 to GICC_EOIR and disables
-> GICD_ICENABLER0..3 before handing off to BL31, whereas mainline U-Boot
-> SPL does not. Because BL31 does not clear active SPIs or active
-> priorities, Linux subsequently hangs during secondary CPU bring-up
-> (IPI), TSADC, and FIQ debugger initialization.
->
-> Add a weak spl_soc_prepare_for_boot() hook called from Rockchip's
-> spl_board_prepare_for_boot(), and implement it on RK3308 to retire
-> INTID 98 and clear GIC-400 distributor and CPU interface active state
-> when INTID 98 is still active on SPL exit. Cold boots from eMMC/SD/SPI
-> leave INTID 98 inactive and return immediately without touching the GIC.
->
-> Tested on an RK3308B board booting mainline U-Boot SPL over USB Maskrom
-> (0x0472) into BL31 and Linux 6.12: all 4 CPU cores, TSADC, and
-> fiq-debugger initialize and operate normally.
->
-> Signed-off-by: zjm54321 <zhang_jia_ming@outlook.com>
-> ---
->  arch/arm/mach-rockchip/rk3308/rk3308.c | 39 ++++++++++++++++++++++++++
->  arch/arm/mach-rockchip/spl.c           |  6 ++++
->  2 files changed, 45 insertions(+)
->
-> diff --git a/arch/arm/mach-rockchip/rk3308/rk3308.c b/arch/arm/mach-rockchip/rk3308/rk3308.c
-> index ac2aa2f5..688c719d 100644
-> --- a/arch/arm/mach-rockchip/rk3308/rk3308.c
-> +++ b/arch/arm/mach-rockchip/rk3308/rk3308.c
-> @@ -4,6 +4,7 @@
->   */
->  #include <init.h>
->  #include <asm/armv8/mmu.h>
-> +#include <asm/gic.h>
->  #include <asm/arch-rockchip/bootrom.h>
->  #include <asm/arch-rockchip/cru_rk3308.h>
->  #include <asm/arch-rockchip/grf_rk3308.h>
-> @@ -36,6 +37,10 @@ struct mm_region *mem_map = rk3308_mem_map;
->  #define GRF_BASE       0xff000000
->  #define SGRF_BASE      0xff2b0000
->  #define CRU_BASE       0xff500000
-> +#define GICD_BASE      0xff581000
-> +#define GICC_BASE      0xff582000
+Please pull fsl-qoriq-next-2026-12-09 for next
 
-To be consistent with what has been done for PX0 and RV1126, these should be
-in include/configs/rk3308_common.h probably.
+--------------------------------------------------------------
+Several updates regarding scmi:
+ - Handle domain version/protocol attribute for reset/voltage
+ - Add scmi thermal/powercap/telemetry support
+ - Export discovery functions for clk/reset/regulator
+ - Avoid buffer leak when discover protocol lists
+ - Add scmi impl command
+fsl crypto update:
+Add DCP SHA1/SHA256 hardware acceleration
+Invalidate of the output ring before each read
+Drop abandoned jobs' results.
+-------------------------------------------------------------
 
-> +#define GICC_CTLR_EOIMODES     BIT(9)
-> +#define RK3308_USB_OTG_INTID   98      /* GIC_SPI 66 + 32 */
->
->  enum {
->         GPIO4D3_SHIFT           = 6,
-> @@ -155,6 +160,40 @@ int arch_cpu_init(void)
->
->         return 0;
->  }
-> +
-> +void spl_soc_prepare_for_boot(void)
-> +{
-> +       void __iomem *gicd = (void *)GICD_BASE;
-> +       void __iomem *gicc = (void *)GICC_BASE;
-> +       u32 reg = GICD_ISACTIVERn + (RK3308_USB_OTG_INTID / 32) * 4;
-> +       u32 bit = BIT(RK3308_USB_OTG_INTID % 32);
-> +       u32 lines, i;
-> +
-> +       if (!IS_ENABLED(CONFIG_SPL_BUILD))
-> +               return;
+CI: https://git.u-boot-project.org/u-boot/custodians/u-boot-fsl-qoriq/-/pipelines/2331
 
-This function is designed to be an SPL specific function, therefore it is not
-expected to be used in other context, and the check seems unnecessary.
+CI 1 hour timeout, my local CI for the board build pass.
 
-> +
-> +       /*
-> +        * On USB Maskrom (0x0472) boot, the RK3308 BootROM jumps to SPL from
-> +        * inside its DWC2 USB IRQ handler (INTID 98) without issuing GICC_EOIR.
-> +        * Retire the active IRQ and clear GIC-400 state before entering BL31.
-> +        */
-> +       if (!(readl(gicd + reg) & bit))
-> +               return;
-> +
-> +       writel(RK3308_USB_OTG_INTID, gicc + GICC_EOIR);
-> +       if (readl(gicc + GICC_CTLR) & GICC_CTLR_EOIMODES)
-> +               writel(RK3308_USB_OTG_INTID, gicc + GICC_DIR);
-> +
-> +       lines = (readl(gicd + GICD_TYPER) & 0x1f) + 1;
-> +       for (i = 0; i < lines; i++) {
-> +               writel(0xffffffff, gicd + GICD_ICENABLERn + i * 4);
-> +               writel(0xffffffff, gicd + GICD_ICPENDRn + i * 4);
-> +               writel(0xffffffff, gicd + GICD_ICACTIVERn + i * 4);
-> +       }
-> +
-> +       writel(0, gicc + GICC_APRn);
-> +       writel(0, gicc + GICC_NSAPRn);
-> +}
->  #endif
->
->  #define RK3308_GRF_CHIP_ID     0xFF000800
-> diff --git a/arch/arm/mach-rockchip/spl.c b/arch/arm/mach-rockchip/spl.c
-> index e989c148..9bb24371 100644
-> --- a/arch/arm/mach-rockchip/spl.c
-> +++ b/arch/arm/mach-rockchip/spl.c
-> @@ -145,8 +145,14 @@ void board_init_f(ulong dummy)
->         preloader_console_init();
->  }
->
-> +__weak void spl_soc_prepare_for_boot(void)
-> +{
-> +}
-> +
->  void spl_board_prepare_for_boot(void)
->  {
-> +       spl_soc_prepare_for_boot();
+Thanks
+Peng
 
-I would prefer the interrupt condition to be cleared as soon as possible at the
-start of SPL execution, instead of doing it at the end, just before booting the
-next stage. What do you think about managing it in arch_cpu_init(), instead?
+The following changes since commit e82ab63cb18f9abefde245ac9757e112749dcabf:
 
-Thanks. Regards,
-Massimo
+  Merge patch series "arm: dts: am43xx: Switch to OF_UPSTREAM" (2026-12-04 14:51:52 -0600)
 
-> +
->         if (!IS_ENABLED(CONFIG_ARM64) || CONFIG_IS_ENABLED(SYS_DCACHE_OFF))
->                 return;
->
-> --
-> 2.56.1
->
+are available in the Git repository at:
+
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-fsl-qoriq.git tags/fsl-qoriq-next-2026-12-09
+
+for you to fetch changes up to c461ff4b9f3312a5706891d082979654ac2c27ec:
+
+  board: nxp: imx9{5,43}evk: Enable SCMI thermal (2026-12-09 14:56:48 +0800)
+
+----------------------------------------------------------------
+Anthony Pighin (2):
+      crypto: fsl: invalidate the output ring before each read
+      crypto: fsl: drop the results of abandoned jobs
+
+Marek Vasut (10):
+      firmware: scmi: sandbox: Add SCMI reset domain version attribute handling
+      firmware: scmi: sandbox: Add SCMI reset domain protocol attribute handling
+      firmware: scmi: sandbox: Add SCMI voltage domain version attribute handling
+      firmware: scmi: sandbox: Add SCMI voltage domain protocol attribute handling
+      scmi: Add powercap and telemetry protocols
+      clk: scmi: Export discovery functions
+      reset: scmi: Export discovery functions
+      regulator: scmi: Export discovery functions
+      cmd: scmi: Add verbose protocol information printing
+      cmd: scmi: Add scmi impl subcommand
+
+Peng Fan (1):
+      scmi: sandbox: Update reset id to zero
+
+Tomas Paukrt (1):
+      crypto: fsl: add DCP SHA1/SHA256 hardware acceleration
+
+Vincent Stehlé (1):
+      firmware: scmi: fix temporary buffer leak
+
+Ye Li (4):
+      firmware: scmi: add sensor protocol support
+      thermal: add SCMI sensor thermal zone support
+      test: dm: add basic SCMI sensor and thermal coverage
+      board: nxp: imx9{5,43}evk: Enable SCMI thermal
+
+ arch/sandbox/dts/test.dts                  |  36 ++-
+ arch/sandbox/include/asm/scmi_test.h       |  31 +++
+ cmd/scmi.c                                 | 307 ++++++++++++++++++++++++-
+ configs/imx943_evk_defconfig               |   4 +-
+ configs/imx95_evk.config                   |   3 +
+ configs/sandbox_defconfig                  |   1 +
+ drivers/clk/clk_scmi.c                     |  18 +-
+ drivers/crypto/fsl/Kconfig                 |  10 +
+ drivers/crypto/fsl/Makefile                |   1 +
+ drivers/crypto/fsl/dcp_sha.c               | 320 ++++++++++++++++++++++++++
+ drivers/crypto/fsl/jr.c                    |  23 ++
+ drivers/firmware/scmi/Kconfig              |  11 +
+ drivers/firmware/scmi/Makefile             |   1 +
+ drivers/firmware/scmi/base.c               |   1 +
+ drivers/firmware/scmi/sandbox-scmi_agent.c | 255 ++++++++++++++++++++-
+ drivers/firmware/scmi/scmi_agent-uclass.c  |  10 +
+ drivers/firmware/scmi/sensor.c             | 346 +++++++++++++++++++++++++++++
+ drivers/power/regulator/scmi_regulator.c   |  60 ++++-
+ drivers/reset/reset-scmi.c                 |  62 +++++-
+ drivers/thermal/Kconfig                    |  12 +
+ drivers/thermal/Makefile                   |   1 +
+ drivers/thermal/scmi_thermal.c             | 185 +++++++++++++++
+ include/scmi_agent-uclass.h                |   5 +
+ include/scmi_protocols.h                   | 196 ++++++++++++++++
+ include/scmi_sensor.h                      |  65 ++++++
+ test/cmd/temperature.c                     |   6 +-
+ test/dm/scmi.c                             | 158 ++++++++++++-
+ 27 files changed, 2096 insertions(+), 32 deletions(-)
+ create mode 100644 drivers/crypto/fsl/dcp_sha.c
+ create mode 100644 drivers/firmware/scmi/sensor.c
+ create mode 100644 drivers/thermal/scmi_thermal.c
+ create mode 100644 include/scmi_sensor.h
