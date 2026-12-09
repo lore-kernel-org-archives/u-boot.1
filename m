@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CBC6606A31D
-	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 09:19:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543DC606A31D
+	for <u-boot@archiver.kernel.org>; Wed,  9 Dec 2026 09:19:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Yf51SA7J;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E97h9w3W
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vy/Z2h9E;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=zj/JuNll
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5FBCB60860;
-	Wed,  9 Dec 2026 09:19:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 271878064C;
+	Wed,  9 Dec 2026 09:19:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OJnmyBc3iweA; Wed,  9 Dec 2026 09:19:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 836EF60883
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796807984;
-	b=rTYsY55RPO/QukhlZmYv/FG5ts75vvtNjVnWHlzGOswSc4QEZYfet/dtu9H31jt/Gg8K
-	 EZiilrFypvZZed0dINNGoHpX2NSJLc/lAq5vHAy0kTwxnpj+KiMMdalM4ocWg2AWLWvkM
-	 OAoLgSrL9gWVIiF0T+vYUw9J67Em5bhIKDiJDhXbH4f6amc90CYBJLqRgrQfh0AYeE6CD
-	 VAIs+Z+xPGOZYNPh4gownaOGpPZgFZ/BmW9kWuu+3clR6oWUXDLlEWOOOiu5gPjNYhpH+
-	 HfchmpT6IDSRL/MKH/4DL5/w7sp37GT+t/PJ6lQoRNge8Il77cM+nxnQXzK9Eby+gMg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fJFaRVDZ1Y1U; Wed,  9 Dec 2026 09:19:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7EA1C80C53
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796807993;
+	b=d6Iotgh/oi24WcElwknFMLAz4EXrK2mgWUcxPv5S31TPAip61Y514g66tiDUgxS7SJLr
+	 wrafhVfnCE2xne88B9dSHwwV7UOAfxkD0Wj9XDxh0CUAqelKO9zlhqOrTAK00orILlTB6
+	 6jCi5tkpqi1YKxnE873Wx8w8K2Y60T9hHoZq/73Wxr8AMxdKj09a1drTUd56EbFsBnfV/
+	 lxDAqKCL8h++ZgJcz55X4+YT7aK6PN7lTHDZ4DgEBaLgcG+SXzVHPhs9cEyowgpxtyMxp
+	 o+DWY1P3stU5xz/BgiwAZeGhuvEpeN5ufAAlIlmbU9TGOcXXP0V/dabykek8871pwDg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796807984;
+	c=relaxed/relaxed; t=1796807993;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -34,116 +34,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Reply-To:Errors-To;
-	bh=EPG/WjPFclirMA815g44vrqncbKWwQd+bgEEsysm1VQ=;
-	b=jjCshAk7CaEdDDLrmNgBLuYkPvjXVLEUdl/aKqr7ZAkvisfZGz3cUtkIWHwZQZ+rzXno
-	 gnLFDqo/0+tXSDhLhlH1HWJbd+n2J9Q80qnADccu2TvsdszNAPAUnTnfbOsnKXKoPGd7Z
-	 js9vfPmRxmX1qJ9q6qTmIsxGeGWwF8wo1AsHFIhY5hzgSL5Mee4KKi977Bk1YdhPLALxK
-	 6o53gtu3mTLtDEtnQ3171SRMzsDQSSFmOKdlFNB27/2oYOZ8/v9JcXGHmPr9GnA1utf+a
-	 0VYU1RfJmmg2eMoo1YTniX1YPzfg1fjSqDCTRAYiVX9xTo9n/w/5TobZ7pWPi2qYEIA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=TayhE1YvwhpZN9sw++H9WtTqMcnI5EqIIRCfA5rM0QA=;
+	b=RvYAA6m5t8Am2h9zZjkvqA45yfKZrqu5z5dE9lmqlND6RaRy5CWPOYG2x68Qi/1xYBQV
+	 Xf0o+QM0uQS/oK3nACASzcXu0TJpZZwc7FCOfVg8bB6H/w4MyxEd6VUckGEYZFWLjLUoK
+	 a7BwRaH9qaXI+seilxLGQslN/WLkHn+M76x5YCszZMgUUTliL2lwHQ60y+c97DD9knCwM
+	 A7GczkrkgP8PXOXRPuH4qO6amFqK8AxIsgGiQBYACf0GXMw9/mlYCwB4vtP3dFUV9qsGm
+	 0LHy3haVlLJr5JsZGqp0JSZmmPE9dKcKFYoO1z47uvIQ9saJb9V/2i7F7McnmY6B04A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="zj/JuNll";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796807984;
-	bh=EPG/WjPFclirMA815g44vrqncbKWwQd+bgEEsysm1VQ=;
+	d=lists.u-boot-project.org; s=default; t=1796807993;
+	bh=TayhE1YvwhpZN9sw++H9WtTqMcnI5EqIIRCfA5rM0QA=;
 	h=Date:From:Subject:To:Cc:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=Yf51SA7JPKDxtnegtlVhuwFu2HLivW9W7Q8yqR2xjGzG1wllLs7n4Vlq+5wxQm+x6
-	 NNCVuPVPQ2ayafTAVwhMRrCovOjk6YLkZvgU9ks2hAzh524FE953k89FyjBnIrYw4O
-	 7b+kTUOLuEVXSmxtVcQ85auu6DNiXiPyWvt4KzKcYjs/vGvPWSAlh8zOLCGg2YodCG
-	 lcpZtc5glr7D0H9GcP1mjNdSF9mo3PkdeLBIaCcrSjcnG9PmyxQOA6GorkuxO/LdgX
-	 fneLINA4HuPgEQBb1L5WTeRLDqCgwEHGUcgiEqglcwWX/AzaMom1fc2ZXT37buWuVa
-	 1vsVC5XygIu5w==
+	b=vy/Z2h9Ef7bmJ4bmHRMMqog0bvDyXHKWdbcJA6qHGr/mYvsAUzo2LyJVw/857pzU9
+	 PAGAETbWYvfSZxJgcGp2wpBv/ZfT6loo7DSlA/IA+NsHddR1szUBnrNqvpO7FkRLY4
+	 CTLaIRYv1UPiPGgXGWQrNWLcfjZz2FjSRZjAoNlimF2/RcESsc+5AK8i+932TRvm49
+	 QoXB5NIjc2q4LM9DUdNDNB/JxSpHrxDIiXNTfJcVPuTWb/2d97ltMj3YSIijUp7xtA
+	 tcwj/L/l/O3CQJ651sJyUVz2SBb5fiTzCv8ckRI6CPcPvUB2v+6gTRx9IJXNsbVuc2
+	 eCSEjevN4os0A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 836EF60883;
-	Wed,  9 Dec 2026 09:19:44 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 5BD8E325
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7EA1C80C53;
+	Wed,  9 Dec 2026 09:19:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id DE8C62FF
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 4CD4140448
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C43BE80C53
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Z_aWtubW7Ikw for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 09:19:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 312E94043C
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::332"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3dzwiC_cRmqm for <u-boot@lists.u-boot-project.org>;
+ Wed,  9 Dec 2026 09:19:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DE01D8064C
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
+ client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
  envelope-from=neil.armstrong@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=E97h9w3W
-Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
- [IPv6:2a00:1450:4864:20::332])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 312E94043C
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:41 +0000 (UTC)
-Received: by mail-wm1-x332.google.com with SMTP id
- 5b1f17b1804b1-4bb61185057so4062255e9.1
- for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 01:19:41 -0800 (PST)
+ header.s=google header.b=zj/JuNll
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [IPv6:2a00:1450:4864:20::32f])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id DE01D8064C
+ for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 09:19:50 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so4414435e9.2
+ for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 01:19:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796807980; x=1797412780;
+ d=linaro.org; s=google; t=1796807989; x=1797412789;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=EPG/WjPFclirMA815g44vrqncbKWwQd+bgEEsysm1VQ=;
- b=E97h9w3W7GxNzXswYRJpAJnpn5Nr5aUh16wV8/6N5ghTb6UpexfDEmh4ruYTdfm5gI
- /wP2OLU2lIqFCxxXi+rYzLEKmtIKW1QCnt8KdgdMoNikX2hLItBuNJtRqL/GVGRjcJ7x
- KY5R7sYYgFPJ4c9MPp6fVgnMi923jDTQD6K1E+uykz4Z66RRGUn0bvz4qwp8ynDHCP/I
- NgLbKR8HjhbSUnq5oN4mxCqybzg8RgfDtBKB+W9Kh8jbCJxZsfapYexJ19Wy5Na+wuS5
- iRioIYo9+oTeEgvi/tmHvVHto52DvdS3ZTxdT5tltcFpDk4kVhTuwvlPvl7yiUeN3kUZ
- 8PcQ==
+ bh=TayhE1YvwhpZN9sw++H9WtTqMcnI5EqIIRCfA5rM0QA=;
+ b=zj/JuNllzW738sBsrlpQ9I9L5mNF2uOTkgTu1toAGsrF8P1rPTxBXWEaudrPCedfXi
+ k3Jac2yYbpZJmN3Riq8KI1sZEK+U5VRa2bEtb5zBjFJMT15SzkpfIElC/gyhvUdZKx8+
+ bIleJCMqZrzTpZ/QsNtWMFbt1WWxtXExZpjmnz0gMie3/A2sXu64c+sfga+uk/2TO3qB
+ OhLXSu5yjjKsKyC7tcK1z1KfkbaYxJg8WQyDpBXw/BM4+wYbk0Ee8a03p01xFFgXOtz1
+ Nr9AyAshQXykr2f2rgjENLOsVCICEvoaHFrhkw7dN+jVvDXwsmZWa9Xo0/+2ZFT77VGp
+ rVMg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796807980; x=1797412780;
+ d=1e100.net; s=20260707; t=1796807989; x=1797412789;
  h=content-transfer-encoding:content-type:in-reply-to:organization
  :autocrypt:content-language:references:cc:to:subject:reply-to:from
  :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
  :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EPG/WjPFclirMA815g44vrqncbKWwQd+bgEEsysm1VQ=;
- b=XgNhxFVuAup9QFkDK4qjeTbH/csItuO2ia6Ajby+GTH1G3m11QJa+vyWx01iJWubM4
- Ydl4UQQcO1usMITdcimXatFyRThFe1Bcovtgs1SkwfKuybF+0lxsOGs+UihF/rS2ISl+
- JFb/DkmiXomxqwQtEWEkaUR8KubfMBBONbNdJKOoMhjxmR6K8Rc5UkFbx0X6/OpMPmxb
- QYJ38upREsypSRg+ZV8yk0hVciU4EMx0NskT5eF5MrsK5bkd9yokzyl3PbPK1p5/XQHV
- YMeF8+M+5vw+E2eoc0KzVIVvKJgVaPfa6c0OZProkXJjrKqd4CYOSLNF7DmlPkwmiPUa
- FKxw==
+ bh=TayhE1YvwhpZN9sw++H9WtTqMcnI5EqIIRCfA5rM0QA=;
+ b=gezf5lNqcVyDjzYLtkRGmooloaT6VpATUrOwlDEglPxe+V7VE7WU0qZ44kT6hoTA20
+ ep+rZWVCtCdHj9kDM8knv/KvayM8aOhU/tEMSMjRmG1Jz79ok00RXIylQ3JiIcUI6+Mu
+ ABmPYdW9SSPTVdVFusbC2KJt+Om+Lmy2B4ofTDUPgMbk20BYG+xKEFRjfwIlY0/Yy6TK
+ wq17SlCWP9kQFCtk5jnlbYGuU6Xm3JYsiwOS/Eym0xSx4wHjwONG5Loa6UDYhmnH4LGI
+ qcCIR0OrhY7/oVTmkaQGUbbhFHTocbCM1m3o502nh2yD/swspWsXsuGgB8DtURRRwoLx
+ dueQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErGg8VLoioJvsrLrLNERz+Z4Br/0rD4Kqdo1Mzz8jbcDurcDCE3JkhxHl0G3w2VZL4O3WTziOM0=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/nbEDEFDvWy85h04ADvSdh9Zd1nHkocjRRhHQeYzkYDeK43ICl
- fjwmIO8Pa7CIRDmcAPZWzTUpUGN7e43WcritxMGsImazqQJYZ3w1AGaDTvKI8aHlxhs=
-X-Gm-Gg: AZFdTZeJhzXzs+wj0pIT4PpxnhptjJLFcF2jY+y/85zVrN67q7PaKP38y+JUxTGSxhA
- 1fcNAXhECsAlGoO5ZQwcgBydkYm+35BVNNtsaWs4GDBxaGc8uJA/o5BTRvEpibqbvhtxw1nyJlR
- aoIU74+I+TcAd8JR73UX/8SZ844EpgK0FtTjNkv8FWfh4gnV/4GKV1mdu+oPA042D160/iqwB+F
- bZtaMT01+xcBBQ6VKypmQ0gS6cnPisBa3cUTXtaFUClvp5AGZMzL8bRHuxlMLsaT80blJpE3DWD
- PRPXf1gjFyPXbTJUhIdjC389aa7nLZgF8c9TJmxCdbxG7RbzfORYyiETQU6mDh6n+iBPmwRk06K
- xEAeRcrRDVotd6G3AtC4XZJI9D+4GI1OGB26ceXk4/v+ylojGIuaobfxy713P89Hz6ySPrJroJW
- Z7leMXC0KdpSLFRj3UmusA5hOPwvJ1+vIj5bprjDmezsvPZb6Zu8etqABt18emsT9Z7KX4i0lwY
- 1wbOIf6dXK+ItRplzbO+j96LrxuFV0miqAqpsijI5nwUEHBdiPcXJmw9w2O5KRLtslX9g600vze
- zlMPYqUH39t2NQoOH4fo9kS1RjyJGH+pJaigB4VqTRWpMen3gtPQH9fNsOZKOcFRMDwDsxTtNQb
- PAuJNGgU=
-X-Received: by 2002:a05:600c:c093:b0:4bb:a5e1:8288 with SMTP id
- 5b1f17b1804b1-4bc0ed27e28mr32891805e9.6.1796807979591; 
- Wed, 09 Dec 2026 01:19:39 -0800 (PST)
+ AL+hErHLh/XxePIfN0xedj7YGAb752Xr2pf1Qe6z24DDFoDsrxJTyPDoCLEeQy5mtSihWSZYXuCOXss=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/UfNB+aanLrMLlDkU6i8sDlSyVNUOz9whjslEd4oPG8gqQhVc3
+ ipE6S6a+CJ1AMJTCDhO90SyKLmkC6CqcV9uGg2B4stbcK5AHv++AvckWRRxE1ticRl8=
+X-Gm-Gg: AZFdTZd6Reb8y0Cwi/JJO+8tvmHHQe0Akhy4+2vUAYRgB9AuOY/fZnk+1O7mnhQUf/1
+ I4KjVEL7W2Og9DktxvCQSNbKCfzXW5EWCT7cp2L4iv3orCdZDX3xdDoj/IDX9mXIrY3eTeDaAvD
+ gCpL5vCCALES2lCOGspWFkpL+hTE+KrNR25DNQ2FljPuoDSpmnASl/hN5ouBH1ahcw8APbv9VC7
+ Yd3KuYSUe5dN9V4aIFnTVAIkwU+LjKPYM1Hr7dIPIFwul3kMUax46tDj/j6zmijQRjQzjK60q9r
+ vsO5Ii/CvxaDWo5SU56F/q0yZfOTAnoe3JHdEGqbfnyBeWR7ztTYfx1HDBJc8b0CY+5H8Q+ErHu
+ mE5mlSVjweO+hYt2rgEGOSLY3WrZQvewMlRTj3wJV86mzNAtdyxfXTY2s/aqTWof3WOSdKh9OP5
+ VYj87+hvxxujRrujrk0yzAfOMVenAU2XOoATxgqxWGW8wVNy+7WO70UeVLX37gQssaVlf4KdpVU
+ LL/vg3YG5lCCs/Ydc9ehezOWgaXxtig2AS2sY/v/+a4O0OBEol3UGsegCszK9CSwsL2y53KFnP8
+ JoH9O4KK4/lQdsXby3XZ53gDNadtPCY3s6oJMua1UCZ0212/mY9CZWw+rOvVE4fEg/Za0T9P++K
+ pmF5ksSST
+X-Received: by 2002:a05:600d:41c9:b0:4bb:e1f0:1fd6 with SMTP id
+ 5b1f17b1804b1-4bc0ecc433amr39274915e9.4.1796807988752; 
+ Wed, 09 Dec 2026 01:19:48 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:c0dc:3650:11eb:d2ab?
  ([2a01:e0a:106d:1080:c0dc:3650:11eb:d2ab])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bc11cda245sm30348665e9.4.2026.12.09.01.19.38
+ 5b1f17b1804b1-4bc11c83ca8sm21045245e9.1.2026.12.09.01.19.47
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Wed, 09 Dec 2026 01:19:39 -0800 (PST)
-Message-ID: <c83a1dea-f629-4b20-a3cc-1800d456c632@linaro.org>
-Date: Wed, 9 Dec 2026 10:19:38 +0100
+ Wed, 09 Dec 2026 01:19:48 -0800 (PST)
+Message-ID: <ba1f8f13-88df-420d-bd13-25b49aff9a13@linaro.org>
+Date: Wed, 9 Dec 2026 10:19:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 2/6] ufs: add a power mode change notify hook
+Subject: Re: [PATCH v2 3/6] ufs: unipro: add HS gear sync length PHY adapter
+ attributes
 To: Julien Stephan <jstephan@baylibre.com>, u-boot@lists.u-boot-project.org,
  Yao Zi <me@ziyao.cc>
 Cc: Lukasz Majewski <lukma@nabladev.com>, Yixun Lan <dlan@kernel.org>,
@@ -157,7 +160,7 @@ Cc: Lukasz Majewski <lukma@nabladev.com>, Yixun Lan <dlan@kernel.org>,
  Guillaume La Roque <glaroque@baylibre.com>,
  Trevor Gamblin <tgamblin@baylibre.com>
 References: <20261209-k3-pico-itx-add-ufs-support-v2-0-e56f07aec547@baylibre.com>
- <20261209-k3-pico-itx-add-ufs-support-v2-2-e56f07aec547@baylibre.com>
+ <20261209-k3-pico-itx-add-ufs-support-v2-3-e56f07aec547@baylibre.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -184,7 +187,7 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261209-k3-pico-itx-add-ufs-support-v2-2-e56f07aec547@baylibre.com>
+In-Reply-To: <20261209-k3-pico-itx-add-ufs-support-v2-3-e56f07aec547@baylibre.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -206,96 +209,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/9/26 10:03, Julien Stephan wrote:
-> Some host controllers need vendor specific configuration around the
-> power mode change, e.g. to tune the PHY before switching to HS mode
-> and to wait for its PLL to relock afterwards.
-> 
-> Add a pwr_change_notify() op, called with PRE_CHANGE before the PA
-> attributes are programmed and with POST_CHANGE once the UIC power mode
-> change succeeded. This mirrors the pwr_change_notify() variant op of
-> the Linux UFS core, introduced in commit 7eb584db73be ("ufs: refactor
-> configuring power mode").
-> 
-> Unlike Linux, which ignores the POST_CHANGE return value, an error
-> from either call fails the power mode change. Linux keeps the link
-> under runtime error handling and can recover later, while U-Boot
-> configures the power mode once at probe: if the host could not
-> complete its post change sequence (e.g. the PHY PLL did not relock),
-> the link is unusable and it is better to fail the probe right away
-> than on the first transfer.
+> Add the PA_TXHSG1SYNCLENGTH, PA_TXHSG2SYNCLENGTH and
+> PA_TXHSG3SYNCLENGTH attributes, as defined in the Linux unipro.h, for
+> use by host controller drivers.
 > 
 > Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
 > Tested-by: Guillaume La Roque <glaroque@baylibre.com>
 > Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
 > Signed-off-by: Julien Stephan <jstephan@baylibre.com>
 > ---
->   drivers/ufs/ufs-uclass.c | 14 ++++++++++++++
->   drivers/ufs/ufs.h        | 13 +++++++++++++
->   2 files changed, 27 insertions(+)
+>   drivers/ufs/unipro.h | 3 +++
+>   1 file changed, 3 insertions(+)
 > 
-> diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-> index 2ca4fb2a020..c2306075d7b 100644
-> --- a/drivers/ufs/ufs-uclass.c
-> +++ b/drivers/ufs/ufs-uclass.c
-> @@ -2031,6 +2031,13 @@ static int ufshcd_change_power_mode(struct ufs_hba *hba,
->   		return 0;
->   	}
->   
-> +	ret = ufshcd_ops_pwr_change_notify(hba, PRE_CHANGE, pwr_mode);
-> +	if (ret) {
-> +		dev_err(hba->dev, "%s: pre power mode change notify failed %d\n",
-> +			__func__, ret);
-> +		return ret;
-> +	}
-> +
->   	/*
->   	 * Configure attributes for power mode change with below.
->   	 * - PA_RXGEAR, PA_ACTIVERXDATALANES, PA_RXTERMINATION,
-> @@ -2070,6 +2077,13 @@ static int ufshcd_change_power_mode(struct ufs_hba *hba,
->   		return ret;
->   	}
->   
-> +	ret = ufshcd_ops_pwr_change_notify(hba, POST_CHANGE, pwr_mode);
-> +	if (ret) {
-> +		dev_err(hba->dev, "%s: post power mode change notify failed %d\n",
-> +			__func__, ret);
-> +		return ret;
-> +	}
-> +
->   	/* Copy new Power Mode to power info */
->   	memcpy(&hba->pwr_info, pwr_mode, sizeof(struct ufs_pa_layer_attr));
->   
-> diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-> index 9f55735602b..e303eef5237 100644
-> --- a/drivers/ufs/ufs.h
-> +++ b/drivers/ufs/ufs.h
-> @@ -529,6 +529,9 @@ struct ufs_hba_ops {
->   				 enum ufs_notify_change_status);
->   	int (*link_startup_notify)(struct ufs_hba *hba,
->   				   enum ufs_notify_change_status);
-> +	int (*pwr_change_notify)(struct ufs_hba *hba,
-> +				 enum ufs_notify_change_status status,
-> +				 struct ufs_pa_layer_attr *pwr_mode);
->   	int (*phy_initialization)(struct ufs_hba *hba);
->   	int (*device_reset)(struct ufs_hba *hba);
->   };
-> @@ -759,6 +762,16 @@ static inline int ufshcd_ops_link_startup_notify(struct ufs_hba *hba,
->   	return 0;
->   }
->   
-> +static inline int ufshcd_ops_pwr_change_notify(struct ufs_hba *hba,
-> +					       enum ufs_notify_change_status status,
-> +					       struct ufs_pa_layer_attr *pwr_mode)
-> +{
-> +	if (hba->ops && hba->ops->pwr_change_notify)
-> +		return hba->ops->pwr_change_notify(hba, status, pwr_mode);
-> +
-> +	return 0;
-> +}
-> +
->   static inline int ufshcd_ops_phy_initialization(struct ufs_hba *hba)
->   {
->   	if (hba->ops && hba->ops->phy_initialization)
+> diff --git a/drivers/ufs/unipro.h b/drivers/ufs/unipro.h
+> index bde1490397c..6e6db972a10 100644
+> --- a/drivers/ufs/unipro.h
+> +++ b/drivers/ufs/unipro.h
+> @@ -106,6 +106,9 @@
+>   #define PA_TXLINKSTARTUPHS	0x1544
+>   #define PA_AVAILRXDATALANES	0x1540
+>   #define PA_MINRXTRAILINGCLOCKS	0x1543
+> +#define PA_TXHSG1SYNCLENGTH	0x1552
+> +#define PA_TXHSG2SYNCLENGTH	0x1554
+> +#define PA_TXHSG3SYNCLENGTH	0x1556
+>   #define PA_LOCAL_TX_LCC_ENABLE	0x155E
+>   #define PA_ACTIVETXDATALANES	0x1560
+>   #define PA_CONNECTEDTXDATALANES	0x1561
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
