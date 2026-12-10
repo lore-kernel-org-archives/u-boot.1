@@ -2,146 +2,156 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A3B9606A325
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 13:48:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20D3606A32D
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 13:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uUyb83Lh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jsomnoal
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=SkEkfUul;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=X442I5lw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D269E81F46;
-	Thu, 10 Dec 2026 13:48:56 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C51CC81169;
+	Thu, 10 Dec 2026 13:58:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V6KlerKj8SxF; Thu, 10 Dec 2026 13:48:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A9F0781F0B
+ id 9IbzdNsnIqoh; Thu, 10 Dec 2026 13:58:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0B67681183
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796910535;
-	b=JM2YZEyHBYo4wOEy/mC1dWAPFmg4qdpm8EPGWsWAx4R5ejaS3iBjZJ7bqVsHr4eQd3zx
-	 oQ815YTu/zkc6BBaRUqzVr0kYUh3E8QByi8kYwJ14pEI7XwoAbiAVp86X4sERlX5dB5yp
-	 Co7dwtRRi3KmxlkIVvYJ6VS+BVgfRSXySBQ88rroEA7/tqR0ZC5RHQWqxvNT2XdEztumv
-	 hHQqLRLLfs8+KGiHUVWLESOHqDww/DV8sRXq7WvYt90ELfJe5jmcURn3/c7oMOW3/AAJS
-	 fvAYI5+1mLpEy3lrYM/Rz9EtD+24xwpPOLiEJzgaXvRfXCqFCjFT/nBBkOxnbvljz9Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796911082;
+	b=OCRz97pqUprrMWXOgHnjjjBNVN7W+yzISjlvfmoN+zZlTeGTlHnROVrmat8eceKsTM2c
+	 Uvx4sveuE6xB8uR13+g6jjEjLg/8yg17ogSo+ArWYPtvgqFjHvFeDQaqMum9hRxGc/DRY
+	 524LeKWWO8kdvcYUKsJm4vglxGWxacihP0+MBGIFistzH1x+Kzi/JqAk2Ce/54/NfZEyN
+	 x04MkNjYYwKesnyO+A4T3neHJm2cL7Ee0usA2lShY377mprNKcnzMFB0ZBq5ipELEsXGD
+	 MwaJukWRfEUObfq83OFnVdBWA5L4Pswi6y2Aou3ir6i98jG1iPu6a5Lyb3M6LriA2NQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796910535;
+	c=relaxed/relaxed; t=1796911082;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:Received:Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Virus-Scanned:X-Virus-Status:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=vSLjZtF7Ixkvoq0WyYYy44I6mBS6Dpq8k43isC6naEY=;
-	b=aNNbzdUwzd0XVJsoxgTD0giPbAWSolL9vPxgpKbsTU8Vpjli0gpE7Ax5INukEMtwj1qM
-	 8q3SsXSc0g5729PyksE0Q7ZzHZSJrCCtB88UkzMNjXX3T2LezpBErSazxjvzCHaEku1Eq
-	 EgFs6atw7jPJ2D4IZxBDC+50BY2TToQJ1aU2Be2AgAfq+6x3Zd1XGDa6m6pESa08okIIc
-	 gA98ROBOJ0cHwYuy4fELAZXHeXN4iW1nTdkAnug6JKGyVHMCPkTOBFHya8gi5i5wr7HRF
-	 IPiB3bdP0kcgDJkecVphc0OEGCzwL12b++jMhLRVzwdUvhfdq/s4kioqdSIWHfnw2Zg==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=mL4BNPzA/H5/aJ5EuopsGKj4OqKvC8sErjj0Q6hyiJc=;
+	b=TaAxAWy9fmEANapXZQL77O8663WP+HigbJUlqQsq3Q/cs+PkvRis2CinwN/P6kd71PVq
+	 E3ONnlyxCc/XPD4SXcDodFhLdUNA3VtxFeR1dipqA+2Hd9aJWEiEYjt8lxGWjTnZLeG2B
+	 vkT7d87jEx70OA0JViW6ywt2Iov+yHhkXsf82h5pI7RJDv2pue1BY2Womba8VAyZNp+OR
+	 EqzGuQW+Bd+yvzwq/uW59lN4ZZFMZiR1Ag/UTny9f1/0NlF9TxG94mZKUwA/0cAqc3z//
+	 hF0z4WgZAg26XMj8XcFNPqEYh244gWwWrwQP9UL+kbPR6SF7+YOG1RB5ifXUHw/hqoA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=konsulko.com;
+	dkim=pass header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=X442I5lw;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796910535;
-	bh=vSLjZtF7Ixkvoq0WyYYy44I6mBS6Dpq8k43isC6naEY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796911082;
+	bh=mL4BNPzA/H5/aJ5EuopsGKj4OqKvC8sErjj0Q6hyiJc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=uUyb83Lh2aQ8jkhjmeVAf6N2RLVsWIpZv3uU01pxASClCzwizdbSTneguvs4r3o0m
-	 aqMBgg/1NgBhf3hkM6GulTJuarrENp2kfSHYPah6+N+JmILT45/61U+AVHn2F7soP1
-	 S3/57giN1LBRXbjAeDj5ACOKbAdOZ8Ur5Tng8XDwBEua3o60VRcn/fUt2l7k2qacHg
-	 USWDl/qX5C+3wuo/rajlFYJwwmenkeeLDCmDTN5UkeAINsMncwZW3dRNT/7Hfd7wh4
-	 m0crH8K98TEYUyYmHEjkt49A4zZYCKmWTmqBOCDxuzj5XiaMObmrzgAo57qx05bCMf
-	 6XLL/68P69Xuw==
+	b=SkEkfUulFWb3ls1RSpGLjVbLbhBB05HGJHT8IDAp1+Pp8N6K2Uexo7qFltvVgF8/B
+	 JlKN6h/5OQ0QDd5nywFSYWO7lGYuJ1FIJpDLbnVy7MITNddRcFM6NTnG4kLTmp2QjW
+	 PO0NvShZtFczff4hieO9zNPgAB8llw3ajFPzC/hpus4ud/lkzhlnUAQA5hoM4sdWXM
+	 3FCQEZPaczRytHh07dk5JRBvMM+IsCMuewBxN1DIaL+PipYNd3ORnnGG+MVlsWRHHU
+	 cru+B14Lgj85/r0f76yYluRSLCGA/wX26QHRAeh71iS7AcrcUHGz/oWHLv0zY9Vzwx
+	 uCv6JJX2hZkug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A9F0781F0B;
-	Thu, 10 Dec 2026 13:48:55 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8E8F2372
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:48:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0B67681183;
+	Thu, 10 Dec 2026 13:58:02 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 24A2F478
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:58:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A3DA940B2E
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:48:52 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 0A81081183
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:58:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ORLl1jPwAbvd for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 13:48:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 205D740AEB
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
-X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
- helo=phobos.denx.de; envelope-from=mkorpershoek@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; spf=fail smtp.mailfrom=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Jsomnoal
-Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 205D740AEB
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:48:50 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id 9750A847DF; Thu, 10 Dec 2026 14:48:47 +0100 (CET)
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 26E3B83108
- for <u-boot@lists.denx.de>; Thu, 10 Dec 2026 14:48:40 +0100 (CET)
-Authentication-Results: phobos.denx.de; dmarc=fail (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: phobos.denx.de;
- spf=pass smtp.mailfrom=mkorpershoek@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 816CB453C5;
- Thu, 10 Dec 2026 13:48:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DFBC31F00936;
- Thu, 10 Dec 2026 13:48:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796910518;
- bh=vSLjZtF7Ixkvoq0WyYYy44I6mBS6Dpq8k43isC6naEY=;
- h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=JsomnoalBbuHWVNMwpUhfJnQXkrgUiY0JzdGAdo8sbFYnGamIvZOCFbJB8HGgbmhw
- jsP8VUpy8mG83z3bhk8gE/g9XCHQA4fqpC7HGyxD0rHyo5xngYoSyD/zKlj6Pgjzn7
- kQYdJ/jY9RP4q1mieECVTld92DxISuhzRwIdv5aCN2A4SIy2bbRy/ZSCxKui6z1TC6
- LsYAZ0eH8jsT/kCdyJOYsePh/WjwiCz0RdzWR7AWQO9zFekQYnvRDcMfSh1LFF08As
- HKZV8vX3tuhS8FvPvaZiaZ2wmyMuocFNMG6/0jHTrfIWpYaksNcK+cSVtj/WQL7O6v
- Kg3LQGbcTMeUQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qcq_YNZElhoD for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 13:57:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 257F581169
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::22b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::22b; helo=mail-oi1-x22b.google.com;
+ envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=X442I5lw
+Received: from mail-oi1-x22b.google.com (mail-oi1-x22b.google.com
+ [IPv6:2607:f8b0:4864:20::22b])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 257F581169
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 13:57:57 +0000 (UTC)
+Received: by mail-oi1-x22b.google.com with SMTP id
+ 5614622812f47-57148b8ec14so815140b6e.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 05:57:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=konsulko.com; s=google; t=1796911076; x=1797515876;
+ darn=lists.u-boot-project.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mL4BNPzA/H5/aJ5EuopsGKj4OqKvC8sErjj0Q6hyiJc=;
+ b=X442I5lwkB+tjXntWKuUyitXBLOn1aCDqLw6lAYchy04t9DlEmIKrsCXrpVROCrr1F
+ fRy6170Asu462oeUFP83MpCrKICNDrv8cP25CARgzwxdpFw+e87hxvfDEd7e80ajtwOU
+ jxRujrtPnhjTQRFEYNIX2qNz7PWzi3cxB1NRs=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796911076; x=1797515876;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mL4BNPzA/H5/aJ5EuopsGKj4OqKvC8sErjj0Q6hyiJc=;
+ b=J8YPuqERyjNKi7g5LrVI+nT2gn1LwgRv+zRS0Y+VyVspMgrDsLxQkhCzYgYV58Idg4
+ hYH3bY7C8O7oF1zwnQwfK+RdpbXpIlJFWOg1dfRjB+X3syFuI0iNY/tqMtP5GVY8Qj+q
+ qCUT7pF90edrnbAfQvbPnrvU0n6DHniKuTOTCpyWzX6PKbXbowimK5qR94bBW5htLIfL
+ 6VLB7s5UmQT7W2MGmIY4hdmFNpva80I9RgqQeQRQ4J7mSmjSzD9RmRRS0GcGIIlJEDXd
+ lSqxImMATyWQ0w3DofYNHwiprPqwTnwiDG5nKevs0QAF873IgIjiato/TjLCDR2P3eRj
+ Yo/A==
+X-Gm-Message-State: APuU4Z+cldqt2g5dupcU9Zu1NVUT2z5wMkD+zUyy6JWm/Q8V/CvgTeCm
+ h+6RLjncHI31jvncdqmEiPuikbhCFEpgXCzVD3esy3PXZNtUOX6Xo2O7+Rud+k7TtM4=
+X-Gm-Gg: AZFdTZe8WoI8qAdj9a9tPAWcuaEUy0a4T6m+O10eJljFpCNU8UkoPyftShZcFXZ5BY3
+ AYOwe9o3NbgYu8NcyKHFw32Zktu9Vlt4ZHL0G381GkG6r96kts74v2wgCXe32VStLvDuX9R1yMF
+ PvIvyzpcMfcXA9bXlRl6a0XsB6T0tC2T10GZiCpRVi5aw5LsFwkc/zz4I+R/DhV6bYTDrC55zmg
+ RvbKlVPZLA56n9gNk3if+SA3A/XnlmGjKHadR6emp7CKZikvgd1/2PH/s7uBKraUPw5rzv1ta0Q
+ W4cK4yLwTH10vVVO9a5VgvmvZDnLbVbhPnHTRCHXnrXTkhc06dCT6hVte4QmYYAYUGuc9HlGroG
+ C+fViVJgyN4lgA5jnJOi5o9mOmIrItAs9I2ASxe4DQAPFywKJrJdg2Wgd1r+nvsO7ZmQ3gaqgQ6
+ 3ecocHBi2l2KCk1sdE2qXA89pZC1oCtjGLMPNbN+1flRM2+ynLO4rSTxDgzK9pjDf8x31+N0veM
+ OjbNim398nzwjdx96zOQ9pjbLtoxfvKj9bB3dqLYW+VHpF0iHPpiXZnNZB/QIpJtqGGQw8VEe2n
+ B5pvvQEFh5TCYj/mGJvztB4dz9F5S4igNg7kVIKFURNZeQ2FIig2fDppQxoIBWh2WIsnAId13yO
+ cYGgZfyStj/M+WPU1RoBlBaWoxCvl7nx8KO0x79D2eZgcBXR0RSHnt2g+IvpAMficOAzcMweNhm
+ zzqkqCs3lH0dJUml+Mt9qnJuAeTpBMhzo=
+X-Received: by 2002:a05:6808:302a:b0:53a:65aa:152e with SMTP id
+ 5614622812f47-57f93eb420fmr5230621b6e.35.1796911076235; 
+ Thu, 10 Dec 2026 05:57:56 -0800 (PST)
+Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-57f960d276csm3856500b6e.17.2026.12.10.05.57.55
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 05:57:55 -0800 (PST)
+Date: Thu, 10 Dec 2026 07:57:53 -0600
+From: Tom Rini <trini@konsulko.com>
+To: Marek Vasut <marek.vasut@mailbox.org>
+Cc: u-boot@lists.u-boot-project.org,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: Re: [PATCH] arm64: renesas: Reduce size on Renesas R-Car Gen3
+ Salvator-X(S) again
+Message-ID: <20261210135753.GZ3176972@bill-the-cat>
+References: <20261124142648.947401-1-trini@konsulko.com>
+ <3dc6575e-792a-4e51-83fa-fcb64ff880c5@mailbox.org>
+ <20261124182201.GU3176972@bill-the-cat>
+ <20261208200442.GT3176972@bill-the-cat>
+ <f9fe0cf2-03de-466e-9d06-5a57fcd6f45e@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] lib: sparse: Reject sparse images that are shorter
- than they claim
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Cc: u-boot@lists.denx.de, Peng Fan <peng.fan@nxp.com>, 
- Jaehoon Chung <jh80.chung@samsung.com>, Tom Rini <trini@konsulko.com>, 
- Mattijs Korpershoek <mkorpershoek@kernel.org>, Yao Zi <me@ziyao.cc>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Heiko Schocher <hs@nabladev.com>, 
- Adrian Freihofer <adrian.freihofer@siemens.com>, 
- Francois Berder <fberder@outlook.fr>
-In-Reply-To: <20261124-sparse-bounds-check-v1-1-2382566b6a0b@oss.qualcomm.com>
-References: <20261124-sparse-bounds-check-v1-1-2382566b6a0b@oss.qualcomm.com>
-Date: Thu, 10 Dec 2026 14:48:34 +0100
-Message-Id: <179691051436.91736.16541842613479153811.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4722;
- i=mkorpershoek@kernel.org; h=from:subject:message-id;
- bh=PNfge6+L6F5vWxmji5T2SAWjsIQsmALBxNFN2bcKi3E=;
- b=kA0DAAoBGQ0dtGZOGTUByyZiAGsarbTInGjw2llwNrC0fUGz8klmAufjWjXJNxR5xBK8cUhji
- okBMwQAAQoAHRYhBC7pQqe2H2q+UxOtABkNHbRmThk1BQJrGq20AAoJEBkNHbRmThk16ZAH/j/h
- NnoFsRxNQP3rIHDhEbx27L/Bz4ANwOT76LtgsFZ0IfgEaAjQNPvlIusFHE5hW9r1QSH1+SUctBb
- uFhTFQ8tPyI+Tsq24ws899krlTKatalX6zjgar9Wo6cHBgiXEOvC/y+MhLtYOeaE0KGl/nUHFbl
- 6IOEwKkCjmvRFv77n7k5UM6OWWLv0NqSKVhjzgtXL2gdaBZrxm8qshrDwSa0lH9tWmVU2a72jkB
- h0JTdkpSQJCHhgXZOFf2K9JLCL3uUUHQ2FPhC8Bgkgx8I7+/3nHFHApn/D8gNEHeku6SjmdbYO/
- RVWkstxlAjMLkbanT/xBg06xuKcsey/GZnZiSeo=
-X-Developer-Key: i=mkorpershoek@kernel.org; a=openpgp;
- fpr=8234A35B45C0D26B31C1A2DA570338B018144F28
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="s8eXHxgC8kHKU9Xb"
+Content-Disposition: inline
+In-Reply-To: <f9fe0cf2-03de-466e-9d06-5a57fcd6f45e@mailbox.org>
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -151,142 +161,103 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_NONE,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Balaji,
 
-Thank you for the patch.
+--s8eXHxgC8kHKU9Xb
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> write_sparse_image() walks the sparse header's total_chunks without
-> knowing how many bytes were actually downloaded. If the image data ends
-> early, it keeps reading chunk headers from whatever is left in the
-> download buffer and treats that stale data as a chunk, so the user only
-> sees a misleading "Unknown chunk type: 0x14" error. A stale RAW or FILL
-> header could also make it read and write data from past the end of the
-> download.
-> 
-> This happens in practice: when host fastboot splits a raw image whose
-> size is not a multiple of the 4096 byte sparse block size, libsparse
-> cannot write the trailing "don't care" chunk. It reports
-> "write_sparse_skip_chunk: don't care size ... is not a multiple of the
-> block size" but still sends the sparse header with the original
-> total_chunks, so the stream is one chunk short.
-> 
-> Pass the size of the downloaded data to write_sparse_image() and check
-> the sparse header, each chunk header and the data of RAW and FILL chunks
-> against it. A short image now fails with "sparse image truncated"
-> instead of reading past the end of the data.
+On Thu, Dec 10, 2026 at 09:15:44AM +0100, Marek Vasut wrote:
+> On 12/8/26 9:04 PM, Tom Rini wrote:
+> > On Tue, Nov 24, 2026 at 12:22:01PM -0600, Tom Rini wrote:
+> > > On Tue, Nov 24, 2026 at 03:51:32PM +0100, Marek Vasut wrote:
+> > > > On 11/24/26 3:26 PM, Tom Rini wrote:
+> > > > > To save even more space, as it is an issue again, disable the exp=
+anded
+> > > > > help text for commands.
+> > > > >=20
+> > > > > Signed-off-by: Tom Rini <trini@konsulko.com>
+> > > > > ---
+> > > > >    configs/rcar3_salvator-x_defconfig | 1 +
+> > > > >    1 file changed, 1 insertion(+)
+> > > > >=20
+> > > > > diff --git a/configs/rcar3_salvator-x_defconfig b/configs/rcar3_s=
+alvator-x_defconfig
+> > > > > index 50bfa1853241..3a51886fcf2b 100644
+> > > > > --- a/configs/rcar3_salvator-x_defconfig
+> > > > > +++ b/configs/rcar3_salvator-x_defconfig
+> > > > > @@ -31,6 +31,7 @@ CONFIG_BOOTCOMMAND=3D"setexpr dloadaddr ${loada=
+ddr} + 0x200000 && setexpr dloadadd
+> > > > >    CONFIG_DEFAULT_FDT_FILE=3D"r8a77951-salvator-x.dtb"
+> > > > >    # CONFIG_SPL_SHARES_INIT_SP_ADDR is not set
+> > > > >    CONFIG_SYS_EEPROM_PAGE_WRITE_DELAY_MS=3D10
+> > > > > +# CONFIG_SYS_LONGHELP is not set
+> > > > >    CONFIG_CMD_DFU=3Dy
+> > > > >    CONFIG_CMD_MMC=3Dy
+> > > > >    CONFIG_CMD_PCI=3Dy
+> > > >=20
+> > > > Where did this show up ?
+> > >=20
+> > > When merging the rc3 tag in to the next branch.
+> > >=20
+> > > > I don't want to disable longhelp, that is a really bad user-facing =
+change.
+> > >=20
+> > > I disagree. I'm not sure there's a case where users are relying on
+> > > longhelp and don't have access to the internet to verify syntax of
+> > > something. Your DFU patch also resolves the issue, so I'm happy to
+> > > reject my patch.
+> >=20
+> > So, with trying to merge -rc4 to next, we hit this problem again. Maybe
+> > lwIP needs to be turned off on this platform?
+> Why is the S-XS growing so much in such a late rc ?
 
-The commit message is quite verbose, but does not mention why we could
-not calculate the size in '=> mmc swrite'.
+It's an interesting question. It's not growing in main, it's growing
+when re-synced back to next.
 
-Please rephrase it to be shorter and include a justification for mmc
-swrite.
+> And no, I very much do not want to turn off LwIP on this platform since I
+> spent this year repeatedly optimizing the size of exactly this platform to
+> be able to turn LwIP on consistently on all of the R-Car. And for some
+> reason, the platform keep growing, without gaining any new functionality.
 
-> 
-> Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-> ---
->  cmd/mmc.c                       |  2 +-
->  drivers/fastboot/fb_block.c     |  8 +++---
->  drivers/fastboot/fb_mmc.c       |  3 ++-
->  drivers/fastboot/fb_nand.c      |  2 +-
->  drivers/fastboot/fb_spi_flash.c |  2 +-
->  include/fb_block.h              |  4 ++-
->  include/image-sparse.h          | 13 +++++++++-
->  lib/image-sparse.c              | 57 ++++++++++++++++++++++++++++++++++++++---
->  8 files changed, 78 insertions(+), 13 deletions(-)
->
-> diff --git a/cmd/mmc.c b/cmd/mmc.c
-> index 81b1ca4ad846..8afccded47f5 100644
-> --- a/cmd/mmc.c
-> +++ b/cmd/mmc.c
-> @@ -434,7 +434,7 @@ static int do_mmc_sparse_write(struct cmd_tbl *cmdtp, int flag,
->  	sparse.mssg = NULL;
->  	sprintf(dest, "0x" LBAF, sparse.start * sparse.blksz);
->  
-> -	if (write_sparse_image(&sparse, dest, addr, NULL))
-> +	if (write_sparse_image(&sparse, dest, addr, 0, NULL))
->  		return CMD_RET_FAILURE;
->  	else
+OK.
 
-[...]
+> Maybe this growth needs to be stopped or better controlled, instead of
+> removing functionality due to out of control bloat ?
 
-> -int write_sparse_image(struct sparse_storage *info,
-> -		       const char *part_name, void *data, char *response)
-> +/**
-> + * sparse_overrun() - check whether a read would go past the downloaded data
-> + *
-> + * @data: current read position
-> + * @end: end of the downloaded data, or NULL if the size is unknown
-> + * @need: number of bytes about to be read from @data
-> + * Return: true if reading @need bytes at @data runs past @end
-> + */
-> +static bool sparse_overrun(const void *data, const void *end, u64 need)
-> +{
-> +	return end && (data > end || need > (u64)(end - data));
+See, that's the problem. There's not some uncontrolled bloat going on.
 
-Why do we have to do pointer arithmetic here? Can't we track the byte
-counts instead?
+> Alternatively, how about landing the RELR support from Ilias, then this
+> problem goes away as the S-XS size drops by about 100k ?
 
-I'd like to avoid doing pointer arithmetic here since that can cause
-undefined behaviour if data and end do not point to the same object.
+That's probably going in for the April release. It wouldn't help here
+because it can't be enabled on platforms with EFI Loader enabled yet,
+but he's working on that for the next posting.
 
-This can happen, since we call data += sizeof(chunk_header_t);
-It's totally possible that in that case, data no longer points to the
-downloaded data.
+> Otherwise, I can take a look, but earliest on 2026-12-12.
 
-See https://lwn.net/Articles/278137/
+I'll turn off the help for now then, until you or I have time to dig
+deeper in to what's going on, so the next branch isn't just blocked.
 
-> +}
-> +
-> +int write_sparse_image(struct sparse_storage *info, const char *part_name,
-> +		       void *data, size_t data_sz, char *response)
->  {
-> +	const void *end = data_sz ? data + data_sz : NULL;
+--=20
+Tom
 
-As mentioned previously, let's use the amount of bytes that have been
-written instead of doing pointer arithmetics
+--s8eXHxgC8kHKU9Xb
+Content-Type: application/pgp-signature; name="signature.asc"
 
->  	lbaint_t blk;
->  	lbaint_t blkcnt;
->  	lbaint_t blks;
-> @@ -127,6 +141,15 @@ int write_sparse_image(struct sparse_storage *info,
->  
->  	fill_buf_num_blks = CONFIG_IMAGE_SPARSE_FILLBUF_SIZE / info->blksz;
->  
-> +	if (!info->mssg)
-> +		info->mssg = default_log;
-> +
-> +	if (data_sz && data_sz < sizeof(sparse_header_t)) {
-> +		printf("%s: Sparse image truncated\n", __func__);
-> +		info->mssg("sparse image truncated", response);
-> +		return -1;
-> +	}
-> +
+-----BEGIN PGP SIGNATURE-----
 
-With this check this early, we no longer print the debug() section that
-shows all the entries of sparse_header.
+iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCaxqv3gAKCRAr4qD1Cr/k
+Cv4bAQDnKRaTUb2NYR73ko0fCnSn6e5z9vZQOdiabTJF/fIg+QD/Z7j1ocJI7Ulg
+68JPpfrwNfLMPiOmAth45pv3JjgwPgo=
+=nlHR
+-----END PGP SIGNATURE-----
 
-Why can't we call it after the debug section?
-
-Thanks,
-Mattijs
-
->  	/* Read and skip over sparse image header */
->  	sparse_header = (sparse_header_t *)data;
->  
-> @@ -139,8 +162,11 @@ int write_sparse_image(struct sparse_storage *info,
->  		data += (sparse_header->file_hdr_sz - sizeof(sparse_header_t));
->  	}
->  
-
-[...]
-
--- 
-Mattijs Korpershoek <mkorpershoek@kernel.org>
+--s8eXHxgC8kHKU9Xb--
