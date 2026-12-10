@@ -1,115 +1,114 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91B60606A325
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 15:35:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DCDE606A325
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 15:35:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TqvRUAPk;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=fVh5ja8Y
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Rf6RBNXj;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=iWESqVz5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6C249607D4;
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5520940C6A;
 	Thu, 10 Dec 2026 15:35:32 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xek0_vytOSa2; Thu, 10 Dec 2026 15:35:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 65AB760AB0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796916931;
-	b=DKhpTMu05CoN7lAU644JBENvfkTC7D4o+NDnMjZTWaEWiBGvrFU6Doi22KIjp3RUGR1x
-	 BP6roUz9fO2ktAfwvqpj3wi4LrOjuznoTOgdrxDC79/Q+RQZ/3NtVTKJFKQTmwdJao/lW
-	 Qg/ivURk8quvSeFrGEe9iAbuvQfUtVL/GbqhZYish/IfpT/0d3zZ1FXKLl65z5H0CADNS
-	 F6jOXGLVS2M+p5NcCnFrdgv3+/Wt/+mbv8kQr+t6gWZFigm6qyMIeYNmCyV3Q4HcyaStB
-	 ruKXMezevww2o3DoSD/ffIpd+FggXKtcr7fibxDc8hyXmDeH1Kxmga/eIFLf4eQTCvg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796916931;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=eLvtwww0Skc5GVALYvsfd4Z7EXwBH9UU7DLGpAVfSRM=;
-	b=sI1darQy5MgMA8n0QcSW/NjhfBTZ9tqF+hC5fV4Y2ifm6jdwYEb7PSwsromDolb3NqkP
-	 yD8Pt5WgXZTuwUPQUL32NKMvecMoXeTykqOK6QtgwvJO+EvcvjGGFgN6N+i4L4NN6QA5V
-	 F+9CENvFh1kYc0+fpt/UkZiN1gqkPeX333NE/+GYqQ9RAV+6FAZzxrerDi7MZ7p5Blz9R
-	 R0fAWxcQ12AGOnlTOmNzkGQGaXZWXLxbemcdZn/jtJcx0LZoZ1Qr2nFJT4YmsFHWUVZSy
-	 H5rxU/R7B/gq4h2I8nP4LsOtRTJAuafofvyZQiU5+/0FNrbeN0DcwN4uNxcF/T8dxcw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796916931;
-	bh=eLvtwww0Skc5GVALYvsfd4Z7EXwBH9UU7DLGpAVfSRM=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=TqvRUAPkuONBSs+IOQwrCIJAzIufdNnPDii3+laka0wBQsXoUHo9W5e14ZSJNWuRv
-	 D0uOVzEeYUXpEB5N35OWRYAgCmFNeT/jP7BfXmSx6M/BY/GvH5xjPYAhZExH+SSqdN
-	 QRRA9BLtX21c6caHmcwJcNj6Rj9uPdvTjqwjjZfmnvoNVSyb2gpRGGe0qLZL9BfCFi
-	 s8cMYqoDfrYFI01JtFvzDQR/UmQ5oqNYZkUGzkeK4LXAr07mm1bRzCGDxKkU43oUP3
-	 KrTs9lyu1jNo0E4EkAylSGsLzOh4/DEmo6zlpPcgBUxZ48LEYaS43S7psqWcN6FkUF
-	 kW8RHwqRB9YGA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 65AB760AB0;
-	Thu, 10 Dec 2026 15:35:31 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id CD299372
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:26 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B311240AFD
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rVnmymVG9gw2 for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 15:35:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8305240AB5
-Authentication-Results: smtp4.osuosl.org;
+ id eSFheRjCcG0c; Thu, 10 Dec 2026 15:35:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4168040B9F
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796916929;
+	b=Pm5E+Ce6e/OnzeNQf+eLjG3RqjK8rRHD39OPC+AlxV12cxIOvMaByAiIfc6FXdeKnyn1
+	 OMYcEhXrJeZL2IgjtI9fTuHYtKk5WMG+jDt44dXlzCnZOqKd67I9X7xFPmCvm6MxvOfRb
+	 xp+H/MCNdUaItItnIC1x5dff1e9J7sRAAso6Y8bzt1qo/BeakrpI4y7Zs5ZoDN4FDe52Z
+	 uxauQB4Mf9etIYIHF6ahIgy9IFrEwp6bidb/Lkvjp9zbYqDVs+cfD2+XyEjMYpgKGDqYI
+	 /8SHyk1qf0PhilIVRFhG0LEEFT95OIJAHnJwMrv4IliJDOs0Du138UcxcvzIDnyhEzQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796916929;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=e3x2Tx1UP4FZ89xTzSzUzqfeBBqdchEDdVeTrbRN2oY=;
+	b=ap8W2mhrZSh+uIcBPQs6SZ53mlS/vHvh7hkbsmc4+1ngqXzG/35vNwrZiboZtrvtyDoH
+	 vB0loJ0yvZ4Bu4dvNMAMCDzJLZiPAsWtZkZdZHOI4EP2Y5kK2bU4AaxvSrzPflhih4tGf
+	 psjuEHsWym3rk3bhu6CB+vTwQCPYi8sRdlz4UriD2wA307KPg96DLD3MNK729uF4Qo52/
+	 0Qv45+6K1a2ip/Sm6HqqQvn8mD+C7bhR7nZPE65hNejvN3oqnhIZ5EgsJlXUuk+N2XF1a
+	 76O7IewPSkPNBHhgcdm6ilikf6zkPa0hJ1IwF/CpxDP7aJKNiAOzS2MYL5IiPNcmw+g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1796916929;
+	bh=e3x2Tx1UP4FZ89xTzSzUzqfeBBqdchEDdVeTrbRN2oY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Rf6RBNXjOiVPrKVOH56MXTwO++MU6QzhuoUhbQxq8k0OiZb6mPfr6Aigh+QrQL4Jc
+	 wF3TjHZQXHQFd8au6ko8Emg+0vLWCmKABMWjq+RDo27gijVAzWGzTAOmmGNzz3egUH
+	 BCOEMrOK4PjZTGBrbVaiBm4lLRVZY3efcb1NFTO8aY61FbJfmGsaRunjTKNjLdDhfW
+	 grKixHMEZyKCWwma27o8Txea57jn3pbU/4B9a+hQ7aYibvbjv/w5wEE6GVxdxTC4X7
+	 Cl+YzIHsKhSIp74sDYGCHnu2aPVphVMQFzNgs5Tb81RmIS9uzvk3fGMS530MBPoyki
+	 Mi/MnJuNmCvPw==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4168040B9F;
+	Thu, 10 Dec 2026 15:35:29 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 07F9D36A
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:26 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id E1CB88201E
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:25 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n1xhOixdhiIp for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 15:35:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E710482004
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip="2a01:4f8:201:9162::2"
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:4f8:201:9162::2;
  helo=bali.collaboradmins.com; envelope-from=arnaud.ferraris@collabora.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=collabora.com header.i=@collabora.com
- header.a=rsa-sha256 header.s=mail header.b=fVh5ja8Y
+ header.a=rsa-sha256 header.s=mail header.b=iWESqVz5
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
  [IPv6:2a01:4f8:201:9162::2])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8305240AB5
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:25 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E710482004
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:35:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
- s=mail; t=1796916920;
- bh=v34SwUbGDr8b5elK7AD1LKeygq+wdjhNJN0wK9PVKXI=;
- h=From:Subject:Date:To:Cc:From;
- b=fVh5ja8YVCsFp0puHlQJWHCQR7l/zidodNPbXEhrIwvcID1AKdHi4uUwqxPVUCxn5
- YoNlYvzZ4BiyTCjYFeAYO5hrJT6g4WlNGkDXi0m9tT3UBnWahgsIrVGBiA+Rsfh+/G
- VGHtzTUDEPPgSTsUF0dAJB3k2BqvxMkoaesf7fc1kjz3CalGCbrrRAGYmwlQ0CS5XW
- 8PpuKwZRiNqcntgWFSRFcJhNIKsD9nxQkPvSLfDB3z9IssKFuXT9KEgZPrddWp4Uby
- TdPxjSBxhDxteEOvE7Od/wcGAG57gB1TgUkEcPDM+aquQ0tmv3lHaKSoMUYYRogn+4
- mMApHBlgR+ilA==
+ s=mail; t=1796916921;
+ bh=dClFxIXM6Acs96+DmuRdA4voDih21hSAapaRYOJUXR4=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+ b=iWESqVz5J7O4I1kC7Z0+j36iMzO7Lvy2RzE0VateERSFiRKSkUj8QefXR7E2Wq/b/
+ kuCvSCldxL69f9JjTWXnIG3FfBdcOymu5GG0nwX//F+dp65iS3pFyUijVZPuQ+eaZh
+ AiqYQkY13oDi7/sj0FpP7snHjmx4bGItONhEPmyG3puw0+NcsRPs8swf8wGMJysLso
+ xfOebblk6hkJcCEgzOP02NujBIhEBYZBEdweq6vbJfvUdGeSnIJ40cL7YWj2tXwX9r
+ +5bIsh0JD4hbbncVrpl8I9gKBH6vr0rMbuGCSVs6Kx3PxtTC7yQDxEqgnC2ieGjjp+
+ uHn5bMjJq84qQ==
 Received: from johnny.home (unknown [100.64.1.83])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: aferraris)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 3FFBA17E0183;
- Thu, 10 Dec 2026 16:35:19 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 0C8E417E0B72;
+ Thu, 10 Dec 2026 16:35:21 +0100 (CET)
 From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Subject: [PATCH v2 0/2] drivers: add support for MediaTek PMICs over SPMI
-Date: Thu, 10 Dec 2026 16:35:09 +0100
-Message-Id: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
+Date: Thu, 10 Dec 2026 16:35:11 +0100
+Subject: [PATCH v2 2/2] drivers: power: pmic: add driver for MediaTek PMICs
+ over SPMI
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/1WNQQ6CMBBFr0JmbU07JVVccQ/DorSjjAFKWiQaw
- t0FjAuXL3n//RkSRaYEl2yGSBMnDv0KeMjANba/k2C/MqBEIwvUohvPqjAiDR0L4yyeyBullYV
- 1MUS68WuvXasvp2f9IDduic1oOI0hvve7SW3er5z/lSclpPAe0ehcalOo0oW2tXWI9uhCB9WyL
- B/ZQOFevAAAAA==
-X-Change-ID: 20260923-mt8196-spmi-6ca27ed6131a
+Message-Id: <20261210-mt8196-spmi-v2-2-430268fa8342@collabora.com>
+References: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
+In-Reply-To: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
 To: GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>, 
  u-boot@lists.u-boot-project.org
 Cc: Arnaud Ferraris <arnaud.ferraris@collabora.com>, 
@@ -126,21 +125,21 @@ Cc: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
  Guodong Xu <guodong@riscstar.com>, Raymond Mao <raymond.mao@riscstar.com>, 
  Joy Zou <joy.zou@nxp.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2887;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4168;
  i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=v34SwUbGDr8b5elK7AD1LKeygq+wdjhNJN0wK9PVKXI=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrGsa2F/eNt/Ms1+Wo1w9DpKj5fWlkS5oZukDkK
- X8b4O3IlluJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxrGtgAKCRDT67WWa7mR
- liZ8D/oD5snGMeMKOYaLo9cAJ5pGcVAkSMl5xCPEW9YPg5lA/jI9sfqsuA9OCSJSObuDRkk4xvF
- f1TTO3Yt9mys1KRBQWr27hmzoaTbPCigPohzovmoWrzzY56/UlGyFAt1mj37F3HVrEDx4dn7hD6
- UomKZEVLtpyNS4SiAHcJp4kXt92kdis8lIwr/poxlPA0W/h5cL/gsNXteurIL1GATuxeWkvhlSa
- pXmKZ3le25kn3a89xzz0O0bUYv34wpV6ZaSFo6rPMdoRe/yYG5YE+z8iStmGmGIuavs0M2pCR77
- o7AQqVF1k3orBvFcgWolBfbyK0U4SHY9Mc+F9PL5zEfZOoBXD4f2uvig7hHEnt1RDHjlXVlaykp
- tZ5xjQHYrf8KrxpESQMI6hFNmsl4R6/uKMdIqNd2EB2jboIXFlg/TSyeitota1QSBz6SOp+rvFy
- lx1Pe+s8T7EUVApet6VE3w4crP8IDAP4WDf8UuBOjiB005NS6QDuQRQy26GMgPtPTSaEYgagEzT
- 7ug0OPbCwtFKHDv8P7rZtXvzTtXjt11Dw9fFlu+1NaLdNV2Zb9PkDq+sFRujJHyKf5rycMCr9Wn
- UEH65vtotQOYx6zP9aBiYzyWBJFNLnizK52SrM4pMY4kpw6j6jqzWc0iQDo4FNx2VAxRV887Kp7
- fZh4ikoEnEF2lcA==
+ bh=dClFxIXM6Acs96+DmuRdA4voDih21hSAapaRYOJUXR4=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrGsa3KKTvLKhMh3Xrc6WXyw59Wj9KR//9l2mhJ
+ K9KzslxIsuJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCaxrGtwAKCRDT67WWa7mR
+ lgEXEADBhLhMX1lKEOn1SluKxtuSxGN9TlAsD22VTFOtuPSlilBsy5OlbvsJBREmwIqUTWMNdrX
+ 3QHIKLFgY8XJI9OjxN8Fyr2r/FLyHBnmCZEoar40228222x9G5r4ngob80GJ39y8SrHx26JZDwW
+ Xmm9l+0y+7iPN0ngt96EwQBSRuhEz5ko3yad5wRJTVpZTfT81PWPVdtFGf4pyQ5q7aij0pagZUK
+ h36CG/neTxKjPvB8YReW9ZVwrEO/UJDY+6zXhy/UQVQ/ko08tcKaN24x5K62ysqFW1ceHXTnaJu
+ YQQ/h9PiIctQy40aLbDQ9qTwZaZpRlRLdMcCxx5zFrYylji80d8rsCnkbaTJg5KyU9tr9imXeC+
+ k8lhcQAkTp8o+DQTOMFFMQtXWxl0E4ziFn/7MA8KHaAIX4i5rmjqZtueepAhwUC9NJmNE8UWsKL
+ MBdz2ZcPHf5fGD3Q2im8fvJmpYJMwLbDM28apPcvdzFE4Woslls7HbDgReQSDlAg3vRo9fTgAAf
+ ncGhpJKbcAH2MuzSD05cT6Rwt+FBm0d4uADngzVxXhfBJOaLj7YDQPaaI59Uj4LppVkqc+8ypsy
+ 9T6Yl+GH3VL3elfNxENBVYvBQPet0DB7tMAKxPdWtbYntl5c3Hp3sYbRv9PwQcmOcKgfDVRcPEY
+ C/uGTMq3dYc2FOw==
 X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
  fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -154,77 +153,154 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds the drivers required to use the PMICs used on the Genio
-Pro 5100 EVK, based on the MT8894 SoC (derived from MT8196).
+This driver acts mostly as an interface between PMIC/regulator devices
+connected to MediaTek SoCs over SPMI, providing read/write functions to
+those devices.
 
-Unlike other Genio boards (which go through the PMIC Wrapper block),
-the PMICs used on Genio Pro directly through SPMI. This requires drivers
-to be added for the SPMI controller found in MT8196 (and MT8195 as
-they're nearly identical). As we don't need the full SPMI functionality,
-this implementation is limited to 8-bits wide I/O, matching the
-capabilities of the SPMI DM.
-
-A simple PMIC glue driver is also included, tested with MT6373 and
-MT6363 but normally compatible with other PMICs.
-
-Those drivers are all based on the corresponding Linux drivers and have
-been tested on Genio Pro 5100 EVK.
+It has been successfully tested with the MT6373 and MT6363 PMICs but
+should work just as well with other PMICs as long as the corresponding
+compatible string is added to the driver.
 
 Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 ---
-Changes in v2:
-- Drop MT6373 regulators driver as it needs more work
-- Drop unneeded definitions and includes from the SPMI driver
-- Split the monolithic SPMI driver into arbiter and bus drivers
-  - The arbiter driver is only used to bind sub-nodes to the bus driver
-  - Arbiter-only features (e.g. IRQ setup and handling) are left
-    unimplemented as irrelevant to the bootloader
-- Limit the PMIC register count to 0x1FFF
-- Fix formatting in both drivers
-- Link to v1: https://patch.msgid.link/20260924-mt8196-spmi-v1-0-dd2263403691@collabora.com
+ drivers/power/pmic/Kconfig    |  7 ++++
+ drivers/power/pmic/Makefile   |  1 +
+ drivers/power/pmic/mtk-spmi.c | 91 +++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 99 insertions(+)
 
-To: GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>
-Cc: Mateusz Kulikowski <mateusz.kulikowski@gmail.com>
-Cc: Ryder Lee <ryder.lee@mediatek.com>
-Cc: Weijie Gao <weijie.gao@mediatek.com>
-Cc: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Cc: Igor Belwon <igor.belwon@mentallysanemainliners.org>
-Cc: David Lechner <dlechner@baylibre.com>
-Cc: Julien Stephan <jstephan@baylibre.com>
-Cc: Casey Connolly <casey.connolly@linaro.org>
-Cc: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Cc: Michael Srba <Michael.Srba@seznam.cz>
-Cc: Johan Jonker <jbx6244@gmail.com>
-Cc: Jaehoon Chung <jh80.chung@samsung.com>
-Cc: Peng Fan <peng.fan@nxp.com>
-Cc: Guodong Xu <guodong@riscstar.com>
-Cc: Raymond Mao <raymond.mao@riscstar.com>
-Cc: Joy Zou <joy.zou@nxp.com>
+diff --git a/drivers/power/pmic/Kconfig b/drivers/power/pmic/Kconfig
+index 95687d0bdfd..65df851fbc8 100644
+--- a/drivers/power/pmic/Kconfig
++++ b/drivers/power/pmic/Kconfig
+@@ -464,6 +464,13 @@ config DM_PMIC_MTK_PWRAP
+ 	  on different MediaTek SoCs. The PMIC wrapper is a proprietary
+ 	  hardware to connect the PMIC.
+ 
++config DM_PMIC_MTK_SPMI
++	bool "Enable driver for MediaTek PMIC Support over SPMI"
++	depends on SPMI
++	help
++	  Say yes here to add support for controlling MediaTek PMICs using the
++	  SPMI bus.
++
+ endif
+ 
+ config PMIC_TPS65217
+diff --git a/drivers/power/pmic/Makefile b/drivers/power/pmic/Makefile
+index da9b810de90..a6a16b90bc6 100644
+--- a/drivers/power/pmic/Makefile
++++ b/drivers/power/pmic/Makefile
+@@ -42,6 +42,7 @@ obj-$(CONFIG_PMIC_RAA215300) += raa215300.o
+ obj-$(CONFIG_POWER_TPS65218) += pmic_tps65218.o
+ obj-$(CONFIG_$(PHASE_)DM_PMIC_CPCAP) += cpcap.o
+ obj-$(CONFIG_DM_PMIC_MTK_PWRAP) += mtk-pwrap.o
++obj-$(CONFIG_DM_PMIC_MTK_SPMI) += mtk-spmi.o
+ 
+ ifeq ($(CONFIG_$(PHASE_)POWER_LEGACY),y)
+ obj-$(CONFIG_POWER_LTC3676) += pmic_ltc3676.o
+diff --git a/drivers/power/pmic/mtk-spmi.c b/drivers/power/pmic/mtk-spmi.c
+new file mode 100644
+index 00000000000..757efe25dc9
+--- /dev/null
++++ b/drivers/power/pmic/mtk-spmi.c
+@@ -0,0 +1,91 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * MediaTek generic PMIC driver
++ *
++ * (C) Copyright 2015 Mateusz Kulikowski <mateusz.kulikowski@gmail.com>
++ * (C) Copyright 2026 Collabora Ltd
++ * Author: Arnaud Ferraris <arnaud.ferraris@collabora.com>
++ */
++#include <dm.h>
++#include <power/pmic.h>
++#include <spmi/spmi.h>
++
++#define PMIC_PID	0
++#define REG_MASK	0xFFFF
++
++struct pmic_mtk_spmi {
++	u32 usid; /* Slave ID on SPMI bus */
++};
++
++static int pmic_mtk_spmi_reg_count(struct udevice *dev)
++{
++	return 0x1FFF;
++}
++
++static int pmic_mtk_spmi_write(struct udevice *dev, uint reg, const u8 *buff, int len)
++{
++	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
++
++	if (len != 1)
++		return -EINVAL;
++
++	return spmi_reg_write(dev->parent, priv->usid, PMIC_PID, reg & REG_MASK, *buff);
++}
++
++static int pmic_mtk_spmi_read(struct udevice *dev, uint reg, u8 *buff, int len)
++{
++	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
++	int val;
++
++	if (len != 1)
++		return -EINVAL;
++
++	val = spmi_reg_read(dev->parent, priv->usid, PMIC_PID, reg & REG_MASK);
++	if (val < 0)
++		return val;
++
++	*buff = val;
++
++	return 0;
++}
++
++static struct dm_pmic_ops pmic_mtk_spmi_ops = {
++	.reg_count = pmic_mtk_spmi_reg_count,
++	.read = pmic_mtk_spmi_read,
++	.write = pmic_mtk_spmi_write,
++};
++
++static const struct udevice_id pmic_mtk_spmi_ids[] = {
++	{ .compatible = "mediatek,mt6363" },
++	{ .compatible = "mediatek,mt6373" },
++	{ }
++};
++
++static int pmic_mtk_spmi_probe(struct udevice *dev)
++{
++	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
++	int ret;
++
++	/*
++	 * dev_read_addr() can't be used here because the reg property actually
++	 * contains two discrete values, not a single 64-bit address.
++	 * The address is the first value.
++	 */
++	ret = ofnode_read_u32_index(dev_ofnode(dev), "reg", 0, &priv->usid);
++	if (ret < 0)
++		return -EINVAL;
++
++	debug("usid: %d\n", priv->usid);
++
++	return 0;
++}
++
++U_BOOT_DRIVER(pmic_mtk_spmi) = {
++	.name = "pmic-mtk-spmi",
++	.id = UCLASS_PMIC,
++	.of_match = pmic_mtk_spmi_ids,
++	.bind = dm_scan_fdt_dev,
++	.probe = pmic_mtk_spmi_probe,
++	.ops = &pmic_mtk_spmi_ops,
++	.priv_auto = sizeof(struct pmic_mtk_spmi),
++};
 
----
-Arnaud Ferraris (2):
-      drivers: spmi: add driver for MediaTek's SPMI PMIF
-      drivers: power: pmic: add driver for MediaTek PMICs over SPMI
-
- drivers/power/pmic/Kconfig    |   7 +
- drivers/power/pmic/Makefile   |   1 +
- drivers/power/pmic/mtk-spmi.c |  91 +++++++++++++
- drivers/spmi/Kconfig          |   7 +
- drivers/spmi/Makefile         |   1 +
- drivers/spmi/spmi-mtk-pmif.c  | 309 ++++++++++++++++++++++++++++++++++++++++++
- 6 files changed, 416 insertions(+)
----
-base-commit: fd64f94c4404609b9abef32494396dbaaacec62c
-change-id: 20260923-mt8196-spmi-6ca27ed6131a
-
-Best regards,
---  
-Arnaud Ferraris <arnaud.ferraris@collabora.com>
+-- 
+2.53.0
 
