@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76288606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 23:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD93F606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 23:10:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=j9zX9y1r;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ctw1Tw6c
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eCOe5/NZ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qiRFllsP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 51AF581FEA;
-	Thu, 10 Dec 2026 23:10:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8921D820BF;
+	Thu, 10 Dec 2026 23:10:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RzhzeXNKk2ZQ; Thu, 10 Dec 2026 23:10:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8753E820FA
+ id vEAJiGLWSEv0; Thu, 10 Dec 2026 23:10:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3703A82099
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796944210;
-	b=d8IgA0plkl8GVSVHcaemif5n7x3bUHJcrtvGBmtNxmpRjSUCc9YYvl38cZRQRABYUIrO
-	 a00MjiMGi/UY2bWy5ERyHpX797K2DDgQmyQTHlPSEApEgsGaWa5ecwkPj1gqfsxL0leUR
-	 aRL3E6nU72dMYsv55NuFkcYdI41JRSsXMg75JTg6Ct6A8X8d3euICq/cfWqbkdzmSxNNt
-	 GIl/7R6VhuQRAfr7Gb6XbdQNUCw/tc7Q/i36rh7kumUy9eexdJ1fuk/tbw6alvhYKEqAT
-	 b3WRcnJQK71kiMRXmGKyExHphl4rHmO7l4EEGHime6vRbG3czKQ/t+Zd3/HZlBWlouA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796944213;
+	b=bHwDUVVhzwX6m94lraO3erE/agcfZeV5sPFvMBPRTrmCzqFjufs+Jk6xkAikQ/TOM5Mn
+	 KE3i9OT3U4T8D3lxrGFuWoNkxDouJLSrrPoYyt4ccZgBXLjKrxkSPwIYpWS17PAXhpLFG
+	 Al8aeFAC6XTfKeNVqlKwQr5KQMOCBws/e7ewh+se4/gKYdH6YWl2CpxR4nzfLV5dlksHP
+	 FMQnQR70TqimrQCd8nEFDQ9ZPEsH7gGJwOMWLKU9wm1ls07XkqmyLhf63tBn9CB6uplkW
+	 vuGqVyFDf/CP0/+JPcH1gjvLVd3cjEg0dG8tfYEIH5nwzD2m/9PGcEhUBlrvgipXDcQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796944210;
+	c=relaxed/relaxed; t=1796944213;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=p45GCDTn6P+DK9/chU2VPxM9Nj+4ThaJdALXOCYwvFg=;
-	b=BiNOyjm7mvqahCzlTNkYG/Wc8s4qDQw+wDHVt8g1i8zLL6QSEAnOABde15A2Cr8Lbuc9
-	 MZp7kfyVvTQdB7KdYTltNYSUhFj02A8efQJP6vZENWuNXerOzfvJYFxz30+GqPFqkuaV4
-	 lZIgsC5b7sLh1aEU2X1yCAvu+3GPc8bRx+twv/qTaQpcHV+ouA9CAtmYzko+3ZLtjeQZK
-	 NbiiG0oX/xjXA7cxwxPKH4UcqcUR1vG53C2abVEg54XqSZDk7EDc6aOBhhwuM77+hubxf
-	 QaV/x7oR/fyFi54zva5LAqOVCoI2cKTRXPYVwCf1KhXpdBCYPsgBpI+SZzGeR2fGi8g==
+	bh=ujV0foOvK+RhIFE1HocHKgAWvXgesuYhb6deRDsaKjY=;
+	b=JzD9I/lEajZNqhd5ellN6QC76JMiHDBaTGNyGJDuJ8zZJYPTjxuM67IgzKHD0+PqaDZ7
+	 917TvTvPyY4Jph0Up09B7D0sW4neesxVXMoPT2HGay9gWH6UFb3Y7r4G53xwC1Mnsq2q0
+	 NxfwAV14yzKtbyO2PRKJ5rSsW7aIYVe1X6xJ0eKOriNDzn2ZjOadXhppeSstem4B34qU8
+	 nWi8bj4J+sfVrDpYZhWq90ZVryT/+vX2Ept8k0dZkpKAFqcUbRsALGsjW66JsoCuenaPS
+	 ZiZJz0mOWnxC5u3ZzIxS5uC2ad7qQti0yIyCNqHxqLNfSPMBAnjrwRI0VtgAlSfoCbQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qiRFllsP;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796944210;
-	bh=p45GCDTn6P+DK9/chU2VPxM9Nj+4ThaJdALXOCYwvFg=;
+	d=lists.u-boot-project.org; s=default; t=1796944213;
+	bh=ujV0foOvK+RhIFE1HocHKgAWvXgesuYhb6deRDsaKjY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=j9zX9y1rXA4c+HN/rivtdu4cR7O+n06omNPN2lBJlS0rnfRsLUs9dc9rzI4/m5q5s
-	 IvqZMjoRfkZCAB2g/RX1WMdb8khz+9p7NwylAS7J3Y9f0kowqgw/yrfo9m5Mx1Ck+p
-	 ZZX9DRA1Patc6l8TFxFna6HaF7B7dLVslnoYcp1AOPDwbIqCHFwzq0HkaBEW6/M3/O
-	 xILDD2DscL/VVsviYfKPAdf6kcZJGVGsGN5qvUzbBY4oHr19AzRrWgbBh2XFLaDIct
-	 /lDbJROrtyqRb6N8uxnAs6CBzFTvmm9ATanVlTmmJTCG9kcEWWL7B1JxHumsTJkIfp
-	 w3tJQaaeR5Iog==
+	b=eCOe5/NZXlbt0O9zp2w2nBxUrdP7HDCWRMP/0pfG/422yeaC/3X47DPnDFsJ5bIBP
+	 3hJ/rHuIQyVwtQGzDnaXVFZ/ZtFVFz/l8xw3vMemdPcVFdAzDg+J40WvhZbzUO9uhI
+	 +aGOTwi5mluYVp3uvbbjhFise5XcrUQ4zaxUslVWTjp5gEYfDRZG48z8nPPnnZyj/Y
+	 owEq4C8UVCeW6pZsohkFQ45yiX6d9ggX1K1/+XOQnx33L26pZ1GiTF0MNKN/ffVjmK
+	 vfio9NPzwPY2VcroMpNG3ceUwAjs52BB9GrXR+gis2PC56ciQgODBzYFNQrk3Jftcm
+	 RBRDVmkPMYvEw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8753E820FA;
-	Thu, 10 Dec 2026 23:10:10 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 24516364
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3703A82099;
+	Thu, 10 Dec 2026 23:10:13 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id AE47E317
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 43A0560B7C
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:48 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8D00082070
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id lCmufvkzYnwg for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 23:09:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BBE1A60BBC
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::22f"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RLQH8HXHWklG for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 23:09:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 99B3882087
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::229"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::22f; helo=mail-oi1-x22f.google.com;
+ client-ip=2607:f8b0:4864:20::229; helo=mail-oi1-x229.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=ctw1Tw6c
-Received: from mail-oi1-x22f.google.com (mail-oi1-x22f.google.com
- [IPv6:2607:f8b0:4864:20::22f])
- by smtp3.osuosl.org (Postfix) with ESMTPS id BBE1A60BBC
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:46 +0000 (UTC)
-Received: by mail-oi1-x22f.google.com with SMTP id
- 5614622812f47-51f2e9e6987so52310b6e.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:09:46 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=qiRFllsP
+Received: from mail-oi1-x229.google.com (mail-oi1-x229.google.com
+ [IPv6:2607:f8b0:4864:20::229])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 99B3882087
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:49 +0000 (UTC)
+Received: by mail-oi1-x229.google.com with SMTP id
+ 5614622812f47-4d198f1a591so94124b6e.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:09:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796944186; x=1797548986;
+ d=gmail.com; s=20260707; t=1796944188; x=1797548988;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=p45GCDTn6P+DK9/chU2VPxM9Nj+4ThaJdALXOCYwvFg=;
- b=ctw1Tw6c+nlds8Ijn6PV3/q7cGLY8Mdmq/BH1HTrAg4+Agzk7cPRHUcWt6pv9iyIZJ
- MTjebByIC3hbtbAH8HJi3zBBDGtz0I8a9PpapWqq8PqiGFNYYUXvtjooa7mBFQ8LrQ/2
- +4FqL3ZY1D9sXA4mJbIsxw19j49z/e3yt5fbp6XgrE1HLw7hb0huGozjicB4AeWKlGgA
- AghRAJRgEFQ+PLyc/oq2e2K1RYlnZlFOM2nF+hZSx2H0axHNCKDRGIsOXi6lwIIPYzsc
- hy/EQA+Y9zyjiZCxE2ZK5mhJmGFZGAnwO+9kTPjunmiDmFNGD1O9YSb5jDI13x1Biahd
- Z9wQ==
+ bh=ujV0foOvK+RhIFE1HocHKgAWvXgesuYhb6deRDsaKjY=;
+ b=qiRFllsPgaVdbTKXUNbwtcfcrJP6DWtSjhDfMeMN9XrikP8VfO5GBe9UZHbWe35QzM
+ F3q0P+3Alg8j6rGwIXmyP1m0WUN9bAgLQZmQPYj/nCjRV0ysg+Mud5DZzkavqpl3NPGs
+ oG610i7GvdwJtJRtCWugYPlHCm8JuMwqYazwVmzWHGWkTwkyJpNTODeDASaRBdV2kRyz
+ vfFwYqH1NQ3Xh/5BWt/6n9Xf7swNj0VjOi/pD39w1YFLPpeA9aQqDiPbr81eQiolfe+b
+ KI0sDxuTY9AYJzVUk+FifiHyy9tcvaYOLc0/tgXQANg/L1aK+KZouILmVljmNWLprK83
+ FFdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796944186; x=1797548986;
+ d=1e100.net; s=20260707; t=1796944188; x=1797548988;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=p45GCDTn6P+DK9/chU2VPxM9Nj+4ThaJdALXOCYwvFg=;
- b=q+MSnqjRWPG6CAQTL2DGkhWMAAlLF8HJYpewVdEmaJ9HjMKAua18mH8NowS7zK4Ii8
- YO3WY//MZuLzM9M2RMHtrlrgU+n+NcqddWTFKzeEujWTY7OKczVEfAX3uifCY0mhym5I
- hJwl6s2WY9r1kv7QMHs7k9STq4S3d0qlctT/b067AvvXIDujbaNxmlgad3aTZtc5pXUx
- A1b4XKscMQHVAepGwTIWc/r29Q2iyhGp9l3pr5UwQj927azsdWkwCgAwAFKbTG71OfpI
- k/ukkajldc5QPdxaTcBhKxS4amQxkUrirln9d6pnj6C/jq/az5G8c9Xgl3pT+6Og2/2M
- EbYA==
+ bh=ujV0foOvK+RhIFE1HocHKgAWvXgesuYhb6deRDsaKjY=;
+ b=BZDC0L//+ryAAUs8sITLzrxdI+OGhKvc+Nd3vNVWi3dn1GrlfSfVd+durbkVRsk29z
+ xtMiKh2YicKhV4QtWXBqg+5cBdjU+7xMaJnEihXfWhhvfu64jemtL6CFqnX9EcrWUpDI
+ Vs2Cqddm4ILdAodLLjoEypypDv6TgKHptR7WPtZ5WwUta7G6AD46L/evd7R8nQGEkSYn
+ DjUtzisDWvUhlGwKRBWNwqYDLFzblEjK188qOuHcTqS2YVvvX+P+qwqgRMtIw0087Jmw
+ x+2RPKSUrUyxMVeEvxdekODxzEKCzKpzeQ4v43dMpGjPP9YL0ShqW/ySgVHGIWcpa7Lv
+ wI2g==
 X-Forwarded-Encrypted: i=1;
- AL+hErEELmwA7uIG92YYR6Q9tH03AdnhIURGnKu4Ldaz4Jie9V91DL0dUevzxxgwJBiiAcD3e2LMhxk=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/DaBaqFDHdRaN+YVgd4AjWyCKy73JTG6RWQ+x81dYDgUaSC3GU
- bhsrCpOxzaGA4nHdFaHaf4UNBViQHER/XHr27cRLGBaIvjP7tRRJOltvtXyeJEMqhRM=
-X-Gm-Gg: AZFdTZcvJdWvYcq9X0oSibq4yo5qD+8cf6GNix/n8CzTo+LfUUteZjQidJvTzSpwLyl
- yPOb9fd9edatkQkPx6BL21rl9mQJmYXp8Mue68gM289J1vQpfj6nIAOKTOCRgCn4n+r5L3BlbpX
- SXZ+I2SmVDmkE9tcwj1Ct4CU7P04AD4Ws++v74Xmiml8V9UnN2oyDafBBJzmx/wCgjgrkSs+Acz
- e7+5rJNmvuUSTmjr5BsIb3wtfrTRem7wBhtC4VZcPapLoMxcIai1k6Au6t26EuGH3MXVDMhGlAi
- W80dz/MwHBmcNvZDL21E5/K7W31umoq/PfmpiLBgVrmm7VwVrmwhnyrwQN+MbmjDKN4fJtI68k9
- Bif7u9TxZnTA4+ATl5G8rj2BCCLp9UJIxSPgdkn9BnjKCY4lc71YNJyupYRht+/bGm+B2I89BJh
- oJZuLRlGtM6to77z2MLKOJcV+l9LTcKWTS1Grq8cJY9gHpjCt/0dgaCYlvlGK34X8g4w62ACOOl
- /I5p2DjyxDHFOfva3svOA/cAQyWoJ4AnHL9rxWUbAX1Grxy892rSdq1rNRqMvGxIeewqIgw+8Ax
- D/xEO48XrFEifBJHJ1NNEivwWmztNRO2CAztQtyfVzZzH7n+1s1iDBz/pYYdFWIr+8IWGS751yS
- jvs+ZUOJCicjHYlLXVuFjcWqmG4aVBwzeVByv5vrM1hpv46Hwb/5vAg+jDvULXgeDQTQY28Npzi
- dMnaNebRlY7ZCXsOfJ6sUvC5fhgW4/pkS94ilFFav1iWpUijyT7wL6GobDC0zr+4cfF/sM2/DYQ
- 4s=
-X-Received: by 2002:a05:6808:1905:b0:564:3fe1:2f9a with SMTP id
- 5614622812f47-57fc9bcdf57mr238595b6e.17.1796944185556; 
- Thu, 10 Dec 2026 15:09:45 -0800 (PST)
+ AL+hErHv23y0mQ92GDpIjS6vbAXT96q5k+k7mK+JLR1DbkYChcjnIaFtUtqnQy/sOSxaS0WVe5c6I+k=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFRIZ2NlxavgUk9QRfBHy7XWz3bv2aI8wBYKm0BrdTC59mcJdT9
+ tedBfS1f4/CHDxJUiM0wb7zwnbPqXjWE7ro31080LPY3Oi9zgL1DyDsV
+X-Gm-Gg: AZFdTZfeJh+TCk81EHghqa2pc0P/xSH59ZNLiYNwhbYD3FHB6AfiCY25hAkgXHY5/uC
+ Fgs/63MakJRRws8S48HSxs5GJyg/D4oH+/AyJLfLI4CYRrgkZ9dmumsK4vEZkdTADwdgpVwmqrw
+ zT7oVRCT7xGu11CEcgSB7pgiMiBOfXJo9d4LVApnw+gcFlqzJ90e4Gj6AZcmp4W4Fz07zMqX3Jd
+ Hy7rRA/aG11D4ziC/U/kz7m0xYHWIx/ou96LBjlhNnqN+r0Zst57pnpWjhX9ePKoJjEDiu4eUYg
+ BD/rrpQ0rOKOL2NZ8y0BwX9rSNNk+V/bpNlwXItCsBkoU7BM83dGfLgNdrX/ozM+eXTSCZr1UBy
+ 7WeBbU8EvOby898bdK6uZHsGoBBwOtniZdpPSjzobjUKKedeXKwrcS48ITkm0QvkezQyzo6qXwz
+ Y7bla2t/fM2GGDnLI49cBEKBsrLPzbbpgnxE9f3JV7e0XhQezZGNrHAM387TQ9kJsHVmvEjyXyT
+ Td9oTuXPzNcoiC9qCgWJyKWZHJS9Kr4MCTlc5FzSB3YwR+SIsD3HIhv/Aor8wGZ6UZcPGTrW5Ks
+ 453SiEMK+Y0I+hS+m3g9nMZo2+icJjziPwgJkA/W09A9swsrAUmBfumtEXGkX5gFF3o+g1uzkWn
+ Lcee8nvHpQi5RTur+1zetvsPKKdf/WJbFzOez2P6uVkoyaKaVLimXZXCVZLl+UBV71VK0g3FV6y
+ 2eNdZj/4u/f6PW7x6qCuKlNLwKz4+R09B75lFT+z5/+NDL/7nVshSgIbH315beCp6GcX/WsLpnN
+ CA=
+X-Received: by 2002:a05:6808:1812:b0:4e5:a74e:d6c0 with SMTP id
+ 5614622812f47-57fc632548dmr1044376b6e.64.1796944188170; 
+ Thu, 10 Dec 2026 15:09:48 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57fc94f5f4esm246645b6e.13.2026.12.10.15.09.44
+ 5614622812f47-57fc94f5f4esm246645b6e.13.2026.12.10.15.09.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 15:09:44 -0800 (PST)
+ Thu, 10 Dec 2026 15:09:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 16:09:27 -0700
-Subject: [PATCH v2 25/29] mtd: rawnand: propagate ready timeouts through
- legacy NAND I/O
+Date: Thu, 10 Dec 2026 16:09:29 -0700
+Subject: [PATCH v2 27/29] mtd: rawnand: bypass the corrected page cache for
+ raw reads
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-25-d1da81f81c67@gmail.com>
+Message-Id: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-27-d1da81f81c67@gmail.com>
 References: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-0-d1da81f81c67@gmail.com>
 In-Reply-To: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-0-d1da81f81c67@gmail.com>
 To: Michael Trimarchi <michael@amarulasolutions.com>, 
@@ -172,627 +174,40 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a NAND stays busy without setting FAIL, a program or erase can
-report success. The default wait only warns about a busy status, and
-several callers test the FAIL bit even on negative return values.
-An errno such as -ETIMEDOUT has that bit clear.
+A data-only raw read can return ECC-corrected bytes and a stale
+bitflip count if a previous read cached the same page. For example,
+an unaligned normal read caches the full page when the chip has no
+subpage reader. The next read checks the page number and OOB buffer,
+but not the access mode, before deciding whether to call the driver.
 
-Return a timeout from pin and status polling. Let the core record the
-first error in the same latch as the sunxi controller so void command
-callbacks stop the current transfer and the next request runs recovery.
-Preserve the ECC result when a post-read wait succeeds.
-
-Decode waitfunc errors before testing status bits. Use the common
-program-confirm path where drivers previously issued the same command
-and decoded the status themselves. Preserve erase errors and the failing
-block address at the MTD interface.
+Bypass the cache lookup for raw reads so the caller gets the bytes
+from the raw page accessor. Normal data reads can still use the cache.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/nand/raw/atmel/nand-controller.c |   7 +-
- drivers/mtd/nand/raw/davinci_nand.c          |   8 +-
- drivers/mtd/nand/raw/denali.c                |   6 +-
- drivers/mtd/nand/raw/mxc_nand.c              |   6 +-
- drivers/mtd/nand/raw/mxs_nand.c              |   7 +-
- drivers/mtd/nand/raw/nand_base.c             | 184 +++++++++++++--------------
- drivers/mtd/nand/raw/nand_util.c             |  17 +--
- drivers/mtd/nand/raw/sunxi_nand.c            |   7 +-
- drivers/mtd/nand/raw/zynq_nand.c             |   8 +-
- include/linux/mtd/rawnand.h                  |  10 +-
- 10 files changed, 108 insertions(+), 152 deletions(-)
+ drivers/mtd/nand/raw/nand_base.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/atmel/nand-controller.c b/drivers/mtd/nand/raw/atmel/nand-controller.c
-index d6e940d4a90..9a1b859fa05 100644
---- a/drivers/mtd/nand/raw/atmel/nand-controller.c
-+++ b/drivers/mtd/nand/raw/atmel/nand-controller.c
-@@ -857,11 +857,8 @@ static int atmel_hsmc_nand_pmecc_write_pg(struct nand_chip *chip,
- 		dev_err(nc->base.dev, "Failed to program NAND page (err = %d)\n",
- 			ret);
- 
--	status = chip->waitfunc(mtd, chip);
--	if (status & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return ret;
-+	status = nand_wait_for_completion(chip);
-+	return ret ?: status;
- }
- 
- static int
-diff --git a/drivers/mtd/nand/raw/davinci_nand.c b/drivers/mtd/nand/raw/davinci_nand.c
-index d4daf06b8de..cc2044facfa 100644
---- a/drivers/mtd/nand/raw/davinci_nand.c
-+++ b/drivers/mtd/nand/raw/davinci_nand.c
-@@ -394,13 +394,7 @@ static int nand_davinci_write_page(struct mtd_info *mtd, struct nand_chip *chip,
- 		goto err;
- 	}
- 
--	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
--	status = chip->waitfunc(mtd, chip);
--
--	if (status & NAND_STATUS_FAIL) {
--		ret = -EIO;
--		goto err;
--	}
-+	ret = nand_prog_page_end_op(chip);
- 
- err:
- 	/* restore ECC layout */
-diff --git a/drivers/mtd/nand/raw/denali.c b/drivers/mtd/nand/raw/denali.c
-index 39cb641e0b3..fc8b2d7db9a 100644
---- a/drivers/mtd/nand/raw/denali.c
-+++ b/drivers/mtd/nand/raw/denali.c
-@@ -749,16 +749,12 @@ static int denali_write_oob(struct mtd_info *mtd, struct nand_chip *chip,
- 			    int page)
- {
- 	struct denali_nand_info *denali = mtd_to_denali(mtd);
--	int status;
- 
- 	denali_reset_irq(denali);
- 
- 	denali_oob_xfer(mtd, chip, page, 1);
- 
--	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
--	status = chip->waitfunc(mtd, chip);
--
--	return status & NAND_STATUS_FAIL ? -EIO : 0;
-+	return nand_prog_page_end_op(chip);
- }
- 
- static int denali_read_page(struct mtd_info *mtd, struct nand_chip *chip,
-diff --git a/drivers/mtd/nand/raw/mxc_nand.c b/drivers/mtd/nand/raw/mxc_nand.c
-index 0750b38f708..2182fb6c628 100644
---- a/drivers/mtd/nand/raw/mxc_nand.c
-+++ b/drivers/mtd/nand/raw/mxc_nand.c
-@@ -553,7 +553,7 @@ static int mxc_nand_write_oob_syndrome(struct mtd_info *mtd,
- 	struct mxc_nand_host *host = nand_get_controller_data(chip);
- 	int eccpitch = chip->ecc.bytes + chip->ecc.prepad + chip->ecc.postpad;
- 	int length = mtd->oobsize;
--	int i, len, status, steps = chip->ecc.steps;
-+	int i, len, steps = chip->ecc.steps;
- 	const uint8_t *bufpoi = chip->oob_poi;
- 
- 	chip->cmdfunc(mtd, NAND_CMD_SEQIN, mtd->writesize, page);
-@@ -568,9 +568,7 @@ static int mxc_nand_write_oob_syndrome(struct mtd_info *mtd,
- 	if (length > 0)
- 		chip->write_buf(mtd, bufpoi, length);
- 
--	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
--	status = chip->waitfunc(mtd, chip);
--	return status & NAND_STATUS_FAIL ? -EIO : 0;
-+	return nand_prog_page_end_op(chip);
- }
- 
- static int mxc_nand_write_page_raw_syndrome(struct mtd_info *mtd,
-diff --git a/drivers/mtd/nand/raw/mxs_nand.c b/drivers/mtd/nand/raw/mxs_nand.c
-index fecf1f5ba91..5ed8ae24071 100644
---- a/drivers/mtd/nand/raw/mxs_nand.c
-+++ b/drivers/mtd/nand/raw/mxs_nand.c
-@@ -1095,13 +1095,8 @@ static int mxs_nand_ecc_write_oob(struct mtd_info *mtd, struct nand_chip *nand,
- 	/* Write the block mark. */
- 	nand->cmdfunc(mtd, NAND_CMD_SEQIN, mtd->writesize, page);
- 	nand->write_buf(mtd, &block_mark, 1);
--	nand->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
- 
--	/* Check if it worked. */
--	if (nand->waitfunc(mtd, nand) & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return 0;
-+	return nand_prog_page_end_op(nand);
- }
- 
- /*
 diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index 4a93eb0eca3..cdb0aa7b8ec 100644
+index 84a0af68cfb..6a5640a6e16 100644
 --- a/drivers/mtd/nand/raw/nand_base.c
 +++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -546,28 +546,48 @@ static int nand_block_checkbad(struct mtd_info *mtd, loff_t ofs, int allowbbt)
- #endif
- }
- 
-+static int nand_io_status(struct nand_chip *chip, int ret)
-+{
-+	return chip->legacy_io_error && *chip->legacy_io_error ?
-+		*chip->legacy_io_error : ret;
-+}
-+
-+/* A legacy cmdfunc cannot return a timeout to its caller. */
-+static int nand_latch_io_error(struct nand_chip *chip, int err)
-+{
-+	if (chip->legacy_io_error && !*chip->legacy_io_error)
-+		*chip->legacy_io_error = err;
-+
-+	return nand_io_status(chip, err);
-+}
-+
- /**
-  * nand_wait_ready - [GENERIC] Wait for the ready pin after commands.
-  * @mtd: MTD device structure
-  *
-- * Wait for the ready pin after a command, and warn if a timeout occurs.
-+ * Return: zero when ready, or a negative error.
-  */
--void nand_wait_ready(struct mtd_info *mtd)
-+int nand_wait_ready(struct mtd_info *mtd)
- {
- 	struct nand_chip *chip = mtd_to_nand(mtd);
- 	u32 timeo = (CONFIG_SYS_HZ * 400) / 1000;
--	u32 time_start;
--
--	time_start = get_timer(0);
--	/* Wait until command is processed or timeout occurs */
--	while (get_timer(time_start) < timeo) {
--		if (chip->dev_ready)
--			if (chip->dev_ready(mtd))
-+	u32 time_start = get_timer(0);
-+	int ready;
-+
-+	if (chip->dev_ready) {
-+		for (;;) {
-+			ready = nand_io_status(chip, chip->dev_ready(mtd));
-+			if (ready < 0)
-+				return nand_latch_io_error(chip, ready);
-+			if (ready)
-+				return 0;
-+			if (get_timer(time_start) >= timeo)
- 				break;
-+		}
- 	}
- 
--	if (!chip->dev_ready || !chip->dev_ready(mtd))
--		pr_warn("timeout while waiting for chip to become ready\n");
-+	pr_warn("timeout while waiting for chip to become ready\n");
-+	return nand_latch_io_error(chip, -ETIMEDOUT);
- }
- EXPORT_SYMBOL_GPL(nand_wait_ready);
- 
-@@ -578,26 +598,29 @@ EXPORT_SYMBOL_GPL(nand_wait_ready);
-  *
-  * Wait for status ready (i.e. command done) or timeout.
-  */
--static void nand_wait_status_ready(struct mtd_info *mtd, unsigned long timeo)
-+static int nand_wait_status_ready(struct mtd_info *mtd, unsigned long timeo)
- {
--	register struct nand_chip *chip = mtd_to_nand(mtd);
-+	struct nand_chip *chip = mtd_to_nand(mtd);
- 	u32 time_start;
-+	u8 status;
- 	int ret;
- 
- 	timeo = (CONFIG_SYS_HZ * timeo) / 1000;
- 	time_start = get_timer(0);
--	while (get_timer(time_start) < timeo) {
--		u8 status;
--
-+	for (;;) {
- 		ret = nand_read_data_op(chip, &status, sizeof(status), true);
-+		ret = nand_io_status(chip, ret);
- 		if (ret)
--			return;
--
-+			return nand_latch_io_error(chip, ret);
- 		if (status & NAND_STATUS_READY)
-+			return status;
-+		if (get_timer(time_start) >= timeo)
- 			break;
- 		schedule();
- 	}
--};
-+
-+	return nand_latch_io_error(chip, -ETIMEDOUT);
-+}
- 
- /**
-  * nand_command - [DEFAULT] Send command to NAND device
-@@ -890,7 +913,6 @@ static void panic_nand_wait(struct mtd_info *mtd, struct nand_chip *chip,
-  */
- static int nand_wait(struct mtd_info *mtd, struct nand_chip *chip)
- {
--	unsigned long timeo = 400;
- 	u8 status;
- 	int ret;
- 
-@@ -903,36 +925,38 @@ static int nand_wait(struct mtd_info *mtd, struct nand_chip *chip)
- 	ndelay(100);
- 
- 	ret = nand_status_op(chip, NULL);
-+	ret = nand_io_status(chip, ret);
- 	if (ret)
--		return ret;
-+		goto out;
- 
--	u32 timer = (CONFIG_SYS_HZ * timeo) / 1000;
--	u32 time_start;
-+	if (!chip->dev_ready) {
-+		ret = nand_wait_status_ready(mtd, 400);
-+		goto out;
-+	}
- 
--	time_start = get_timer(0);
--	while (get_timer(time_start) < timer) {
--		if (chip->dev_ready) {
--			if (chip->dev_ready(mtd))
--				break;
--		} else {
--			ret = nand_read_data_op(chip, &status,
--						sizeof(status), true);
--			if (ret)
--				return ret;
-+	ret = nand_wait_ready(mtd);
-+	if (ret)
-+		goto out;
- 
--			if (status & NAND_STATUS_READY)
--				break;
--		}
--	}
-+	ret = nand_read_data_op(chip, &status, sizeof(status), true);
-+	ret = nand_io_status(chip, ret);
-+	if (!ret)
-+		ret = status & NAND_STATUS_READY ? status :
-+			nand_latch_io_error(chip, -ETIMEDOUT);
-+out:
- 	led_trigger_event(nand_led_trigger, LED_OFF);
-+	return ret;
-+}
- 
--	ret = nand_read_data_op(chip, &status, sizeof(status), true);
--	if (ret)
--		return ret;
-+/* Legacy waitfuncs return a NAND status byte or a negative errno. */
-+int nand_wait_for_completion(struct nand_chip *chip)
-+{
-+	int status = chip->waitfunc(nand_to_mtd(chip), chip);
-+
-+	if (status < 0)
-+		return status;
- 
--	/* This can happen if in case of timeout or buggy dev_ready */
--	WARN_ON(!(status & NAND_STATUS_READY));
--	return status;
-+	return status & NAND_STATUS_FAIL ? -EIO : 0;
- }
- 
- /**
-@@ -1261,15 +1285,10 @@ EXPORT_SYMBOL_GPL(nand_prog_page_begin_op);
- int nand_prog_page_end_op(struct nand_chip *chip)
- {
- 	struct mtd_info *mtd = nand_to_mtd(chip);
--	int status;
- 
- 	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
- 
--	status = chip->waitfunc(mtd, chip);
--	if (status & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return 0;
-+	return nand_wait_for_completion(chip);
- }
- EXPORT_SYMBOL_GPL(nand_prog_page_end_op);
- 
-@@ -1291,7 +1310,6 @@ int nand_prog_page_op(struct nand_chip *chip, unsigned int page,
- 		      unsigned int len)
- {
- 	struct mtd_info *mtd = nand_to_mtd(chip);
--	int status;
- 
- 	if (!len || !buf)
- 		return -EINVAL;
-@@ -1301,13 +1319,8 @@ int nand_prog_page_op(struct nand_chip *chip, unsigned int page,
- 
- 	chip->cmdfunc(mtd, NAND_CMD_SEQIN, offset_in_page, page);
- 	chip->write_buf(mtd, buf, len);
--	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
- 
--	status = chip->waitfunc(mtd, chip);
--	if (status & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return 0;
-+	return nand_prog_page_end_op(chip);
- }
- EXPORT_SYMBOL_GPL(nand_prog_page_op);
- 
-@@ -1437,19 +1450,11 @@ int nand_erase_op(struct nand_chip *chip, unsigned int eraseblock)
- 	struct mtd_info *mtd = nand_to_mtd(chip);
- 	unsigned int page = eraseblock <<
- 			    (chip->phys_erase_shift - chip->page_shift);
--	int status;
- 
- 	chip->cmdfunc(mtd, NAND_CMD_ERASE1, -1, page);
- 	chip->cmdfunc(mtd, NAND_CMD_ERASE2, -1, -1);
- 
--	status = chip->waitfunc(mtd, chip);
--	if (status < 0)
--		return status;
--
--	if (status & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return 0;
-+	return nand_wait_for_completion(chip);
- }
- EXPORT_SYMBOL_GPL(nand_erase_op);
- 
-@@ -1470,17 +1475,13 @@ static int nand_set_features_op(struct nand_chip *chip, u8 feature,
- {
- 	struct mtd_info *mtd = nand_to_mtd(chip);
- 	const u8 *params = data;
--	int i, status;
-+	int i;
- 
- 	chip->cmdfunc(mtd, NAND_CMD_SET_FEATURES, feature, -1);
- 	for (i = 0; i < ONFI_SUBFEATURE_PARAM_LEN; ++i)
- 		chip->write_byte(mtd, params[i]);
- 
--	status = chip->waitfunc(mtd, chip);
--	if (status & NAND_STATUS_FAIL)
--		return -EIO;
--
--	return 0;
-+	return nand_wait_for_completion(chip);
- }
- 
- /**
-@@ -2304,11 +2305,18 @@ static int nand_setup_read_retry(struct mtd_info *mtd, int retry_mode)
- 	return chip->setup_read_retry(mtd, retry_mode);
- }
- 
--static int nand_io_status(struct nand_chip *chip, int ret)
-+/* Keep the ECC result if the optional post-read wait completes. */
-+static int nand_read_status(struct nand_chip *chip, int ret)
- {
--	int err = chip->get_io_error ? chip->get_io_error(chip) : 0;
-+	ret = nand_io_status(chip, ret);
-+	if (ret < 0 || !(chip->options & NAND_NEED_READRDY))
-+		return ret;
-+
-+	if (chip->dev_ready)
-+		return nand_wait_ready(nand_to_mtd(chip)) ?: ret;
- 
--	return err ?: ret;
-+	udelay(chip->chip_delay);
-+	return ret;
- }
- 
- /**
-@@ -2396,13 +2404,7 @@ read_retry:
- 			else
- 				ret = chip->ecc.read_page(mtd, chip, bufpoi,
- 							  oob_required, page);
--			if (ret >= 0 && (chip->options & NAND_NEED_READRDY)) {
--				if (!chip->dev_ready)
--					udelay(chip->chip_delay);
--				else
--					nand_wait_ready(mtd);
--			}
--			ret = nand_io_status(chip, ret);
-+			ret = nand_read_status(chip, ret);
- 			if (ret < 0) {
- 				if (use_bufpoi)
- 					/* Invalidate page cache */
-@@ -2711,15 +2713,7 @@ static int nand_do_read_oob(struct mtd_info *mtd, loff_t from,
+@@ -2373,8 +2373,8 @@ static int nand_do_read_ops(struct mtd_info *mtd, loff_t from,
  		else
- 			ret = chip->ecc.read_oob(mtd, chip, page);
+ 			use_bufpoi = 0;
  
--		if (ret >= 0 && (chip->options & NAND_NEED_READRDY)) {
--			/* Apply delay or wait for ready/busy pin */
--			if (!chip->dev_ready)
--				udelay(chip->chip_delay);
--			else
--				nand_wait_ready(mtd);
--		}
--
--		ret = nand_io_status(chip, ret);
-+		ret = nand_read_status(chip, ret);
- 		if (ret < 0)
- 			break;
- 		len = min(len, readlen);
-@@ -3526,7 +3520,8 @@ static int nand_erase(struct mtd_info *mtd, struct erase_info *instr)
- int nand_erase_nand(struct mtd_info *mtd, struct erase_info *instr,
- 		    int allowbbt)
- {
--	int page, status, pages_per_block, ret, chipnr;
-+	int page, status, pages_per_block, chipnr;
-+	int ret = -EIO;
- 	struct nand_chip *chip = mtd_to_nand(mtd);
- 	loff_t len;
+-		/* Is the current page in the buffer? */
+-		if (realpage != chip->pagebuf || oob) {
++		/* A raw read must not reuse data read with ECC. */
++		if (realpage != chip->pagebuf || oob || ops->mode == MTD_OPS_RAW) {
+ 			bufpoi = use_bufpoi ? chip->buffers->databuf : buf;
  
-@@ -3588,7 +3583,9 @@ int nand_erase_nand(struct mtd_info *mtd, struct erase_info *instr,
- 		status = chip->erase(mtd, page & chip->pagemask);
- 
- 		/* See if block erase succeeded */
--		if (status & NAND_STATUS_FAIL) {
-+		if (status < 0 || (status & NAND_STATUS_FAIL)) {
-+			if (status < 0)
-+				ret = status;
- 			pr_debug("%s: failed erase, page 0x%08x\n",
- 					__func__, page);
- 			instr->state = MTD_ERASE_FAILED;
-@@ -3609,11 +3606,10 @@ int nand_erase_nand(struct mtd_info *mtd, struct erase_info *instr,
- 		}
- 	}
- 	instr->state = MTD_ERASE_DONE;
-+	ret = 0;
- 
- erase_exit:
- 
--	ret = instr->state == MTD_ERASE_DONE ? 0 : -EIO;
--
- 	/* Deselect and wake up anyone waiting on the device */
- 	chip->select_chip(mtd, -1);
- 	nand_release_device(mtd);
-diff --git a/drivers/mtd/nand/raw/nand_util.c b/drivers/mtd/nand/raw/nand_util.c
-index dd79bfdb5de..c595891bbd5 100644
---- a/drivers/mtd/nand/raw/nand_util.c
-+++ b/drivers/mtd/nand/raw/nand_util.c
-@@ -219,7 +219,6 @@ int nand_erase_opts(struct mtd_info *mtd,
- int nand_lock(struct mtd_info *mtd, int tight)
- {
- 	int ret = 0;
--	int status;
- 	struct nand_chip *chip = mtd_to_nand(mtd);
- 
- 	/* select the NAND device */
-@@ -237,13 +236,8 @@ int nand_lock(struct mtd_info *mtd, int tight)
- 		      (tight ? NAND_CMD_LOCK_TIGHT : NAND_CMD_LOCK),
- 		      -1, -1);
- 
--	/* call wait ready function */
--	status = chip->waitfunc(mtd, chip);
--
--	/* see if device thinks it succeeded */
--	if (status & 0x01) {
-+	if (nand_wait_for_completion(chip))
- 		ret = -1;
--	}
- 
-  out:
- 	/* de-select the NAND device */
-@@ -314,7 +308,6 @@ int nand_unlock(struct mtd_info *mtd, loff_t start, size_t length,
- {
- 	int ret = 0;
- 	int chipnr;
--	int status;
- 	int page;
- 	struct nand_chip *chip = mtd_to_nand(mtd);
- 
-@@ -378,14 +371,8 @@ int nand_unlock(struct mtd_info *mtd, loff_t start, size_t length,
- 
- 	chip->cmdfunc(mtd, NAND_CMD_UNLOCK2, -1, page & chip->pagemask);
- 
--	/* call wait ready function */
--	status = chip->waitfunc(mtd, chip);
--	/* see if device thinks it succeeded */
--	if (status & 0x01) {
--		/* there was an error */
-+	if (nand_wait_for_completion(chip))
- 		ret = -1;
--		goto out;
--	}
- 
-  out:
- 	/* de-select the NAND device */
-diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sunxi_nand.c
-index dfe3616b69d..63e15265f13 100644
---- a/drivers/mtd/nand/raw/sunxi_nand.c
-+++ b/drivers/mtd/nand/raw/sunxi_nand.c
-@@ -578,11 +578,6 @@ failed:
- static int sunxi_nand_chip_reset(struct sunxi_nfc *nfc,
- 				 struct sunxi_nand_chip *chip);
- 
--static int sunxi_nfc_get_io_error(struct nand_chip *nand)
--{
--	return to_sunxi_nfc(nand->controller)->io_error;
--}
--
- /* The legacy NAND callbacks cannot return command and buffer I/O errors. */
- static int sunxi_nfc_begin_io(struct mtd_info *mtd)
- {
-@@ -2197,7 +2192,7 @@ static int sunxi_nand_chip_init(struct udevice *dev, struct sunxi_nfc *nfc,
- 	nand->select_chip = sunxi_nfc_select_chip;
- 	nand->cmd_ctrl = sunxi_nfc_cmd_ctrl;
- 	nand->read_buf = sunxi_nfc_read_buf;
--	nand->get_io_error = sunxi_nfc_get_io_error;
-+	nand->legacy_io_error = &nfc->io_error;
- 	nand->write_buf = sunxi_nfc_write_buf;
- 	nand->read_byte = sunxi_nfc_read_byte;
- 
-diff --git a/drivers/mtd/nand/raw/zynq_nand.c b/drivers/mtd/nand/raw/zynq_nand.c
-index ca1aff25a52..74d01274946 100644
---- a/drivers/mtd/nand/raw/zynq_nand.c
-+++ b/drivers/mtd/nand/raw/zynq_nand.c
-@@ -467,7 +467,7 @@ static int zynq_nand_read_oob(struct mtd_info *mtd, struct nand_chip *chip,
- static int zynq_nand_write_oob(struct mtd_info *mtd, struct nand_chip *chip,
- 			     int page)
- {
--	int status = 0, data_width = 4;
-+	int data_width = 4;
- 	const u8 *buf = chip->oob_poi;
- 	unsigned long data_phase_addr = 0;
- 
-@@ -482,11 +482,7 @@ static int zynq_nand_write_oob(struct mtd_info *mtd, struct nand_chip *chip,
- 	chip->IO_ADDR_W = (void __iomem *)data_phase_addr;
- 	chip->write_buf(mtd, buf, data_width);
- 
--	/* Send command to program the OOB data */
--	chip->cmdfunc(mtd, NAND_CMD_PAGEPROG, -1, -1);
--	status = chip->waitfunc(mtd, chip);
--
--	return status & NAND_STATUS_FAIL ? -EIO : 0;
-+	return nand_prog_page_end_op(chip);
- }
- 
- /*
-diff --git a/include/linux/mtd/rawnand.h b/include/linux/mtd/rawnand.h
-index cdf90532fea..d941de23cc2 100644
---- a/include/linux/mtd/rawnand.h
-+++ b/include/linux/mtd/rawnand.h
-@@ -46,7 +46,7 @@ int nand_scan_tail(struct mtd_info *mtd);
- void nand_release(struct mtd_info *mtd);
- 
- /* Internal helper for board drivers which need to override command function */
--void nand_wait_ready(struct mtd_info *mtd);
-+int nand_wait_ready(struct mtd_info *mtd);
- 
- /*
-  * This constant declares the max. oobsize / page, which
-@@ -821,8 +821,9 @@ struct nand_manufacturer_ops {
-  *			low 8 I/O lines
-  * @write_buf:		[REPLACEABLE] write data from the buffer to the chip
-  * @read_buf:		[REPLACEABLE] read data from the chip into the buffer
-- * @get_io_error:	[OPTIONAL] report a latched error from the legacy I/O
-- *			callbacks without clearing it
-+ * @legacy_io_error:	[OPTIONAL] controller-owned error latch shared by the
-+ *			legacy callbacks and core waits. The driver clears the
-+ *			first error only after recovering the controller.
-  * @select_chip:	[REPLACEABLE] select chip nr
-  * @block_bad:		[REPLACEABLE] check if a block is bad, using OOB markers
-  * @block_markbad:	[REPLACEABLE] mark a block bad
-@@ -927,7 +928,7 @@ struct nand_chip {
- 	void (*write_byte)(struct mtd_info *mtd, uint8_t byte);
- 	void (*write_buf)(struct mtd_info *mtd, const uint8_t *buf, int len);
- 	void (*read_buf)(struct mtd_info *mtd, uint8_t *buf, int len);
--	int (*get_io_error)(struct nand_chip *chip);
-+	int *legacy_io_error;
- 	void (*select_chip)(struct mtd_info *mtd, int chip);
- 	int (*block_bad)(struct mtd_info *mtd, loff_t ofs);
- 	int (*block_markbad)(struct mtd_info *mtd, loff_t ofs);
-@@ -1374,6 +1375,7 @@ int nand_prog_page_begin_op(struct nand_chip *chip, unsigned int page,
- 			    unsigned int offset_in_page, const void *buf,
- 			    unsigned int len);
- int nand_prog_page_end_op(struct nand_chip *chip);
-+int nand_wait_for_completion(struct nand_chip *chip);
- int nand_prog_page_op(struct nand_chip *chip, unsigned int page,
- 		      unsigned int offset_in_page, const void *buf,
- 		      unsigned int len);
+ 			if (use_bufpoi && aligned)
 
 -- 
 2.53.0
