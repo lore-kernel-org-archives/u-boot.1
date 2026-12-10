@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 429FF606A323
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 10:14:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFE84606A686
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 10:14:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UUY5gRRe;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=biUePwDo
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MPixUSIY;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0BzGYzt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 210FE40BD8;
-	Thu, 10 Dec 2026 10:14:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8CE1581EA5;
+	Thu, 10 Dec 2026 10:14:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ulN93akTu3t4; Thu, 10 Dec 2026 10:14:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 133B140536
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796897660;
-	b=YKtpGxqCd04sJlw+oq3lolQbUVRheBlb6gWNx28vG2ebSh+0tXnXX4WWYplcFTbaKuf8
-	 ezgF79nNq2xkIMg+QgqChb4sniQAJb+MRSlUbYJhWqAyOmNTDRwslYa8qlNOS78yBQXAT
-	 xZOIJ3MLg5ypnaWp1HmQ7ydgx2d7aJ+DJRrv8//bG0CLsre/zdKfUegKL8sghPX/W63H6
-	 X9xy1nQiEb6q+99pXA3MuTy4gNQ5g1/csNuUSOJJEc2O2PRyHYJoyrqyj5NWMaKcuxuHU
-	 JlZPdlydPgJshXca5K0aG647mzZwz+cxmgabcpkPTz5LRSeJpTH+Jy66LK1cmhlBXLA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ATLsSa3CNMKL; Thu, 10 Dec 2026 10:14:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B6CEC81F89
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796897667;
+	b=dlkkNlaLyeteFR3FlWHj8f59o3kGZlg30BuSsgFdQqY3rx8ME/PaVFiVEQwBA00Ktnst
+	 aSO9QixvQliODeRb3HV1TPkEZLGWw5OeFYMP1KBdMK4gY8ftSxNHL3XhbRg5bOI7skhGW
+	 xyGR5DbHMEwlxWmrEIBWP1wEizBZa1Pni1JMmX2uhU17yqjIR9HbfWPGut421czd2hFmI
+	 ijd6reml8UPNgJHa19ZgqEEid/m91R8OnBK4t1OOJiYGh7wVqdU1kbagabsbxsBWH79+j
+	 gYACFBye9hf2JXCCahrXH6XSyXrBky6YLYRqnv/YdX/QPlr0k0Qgc0EIi2hN6DdlL5A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796897660;
+	c=relaxed/relaxed; t=1796897667;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -46,103 +46,106 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=UOOxDuOK3jVhJYFOLh8YCQXmb+HglWroIYLVIOhGhco=;
-	b=HAz2JibKB1vuGcvLJewor75T2bSFL/DN2p9TQ5CUxznuntGSwGamPZ5de53DqpciyzDU
-	 IjNiPQAB42dNWhEPzmdlRjl1lToEc6Ox59kQpzx03uQNLXkAdxrig7u3sj+A7ZYF2LjaA
-	 8Oz24HIF28ZXaucbfYatGious8qBdQm40uN/AoG9vk+P8PSG1guVPTn9R67bhPdelbfFB
-	 7QFIrzO4DEKNibjw88ArNbf1uyPZdtX+rCqbG3YIiORAxD4bjotsF/XOvmuohqN41aNpT
-	 9Bqx7TLcR415gC9hUjLEVsgh25hgXST8ObSZ3IHckabHMOOy+Rt/Zha4qNwq50/sVpg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=3QPxKZEug1PzSTNfH19NsGNUV4HqYVPwaW9LKRq0N9Y=;
+	b=ndq58MsdfUbSxKOPssgKMi66gnjhSAo8C0Rze/wxo6hVMQjCioFNtFvcoDX1Vv5zR7WB
+	 q3LDrgWW7fcQTHz47r5sS/tsF845mkRP1yiUVvUZoc0gul0g390NLl61iwDM+pBY7GilE
+	 MUkPvvrISmU+VNnL+9W87zaI17CNrKIxZ3a+Sf/VDEY6yLlx26Zd5x+oSSZVLFWuRNOhm
+	 /1HFpiVuBj2QvTZ+Ciq8dlvCSRV8SOHBiot1x3Mii2clK7W9OmUNTC6vGawfd8ZRZr4st
+	 5Po+FWeM1MOEq9ZOJHo40eFHkLKHc8UXBtK0BmDRqsgOK9jq+w5cfdA9JBBt3Zw/yOA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=T0BzGYzt;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796897660;
-	bh=UOOxDuOK3jVhJYFOLh8YCQXmb+HglWroIYLVIOhGhco=;
+	d=lists.u-boot-project.org; s=default; t=1796897667;
+	bh=3QPxKZEug1PzSTNfH19NsGNUV4HqYVPwaW9LKRq0N9Y=;
 	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=UUY5gRRe1DSYneD/v86ZOEbqOET5abcwZUVAjSgdHyyZitoI/DRu8lt5aHw0g3AF2
-	 sIqVf9bC9yuAd/KxAtT2a3gdHSxwP1D2Z/cK5nEIbUMwgs2UucSZQOBaIfEOhkCNOV
-	 t5M9QNs2yBAXMip8ZahrFIYutBEgvmbrbTjl01yDATaSgk/75ZOTQupm9lkNBDP6Iz
-	 ADNfVRsNsAdZV0VJQ3K4/ot/ArPOZRHYSoF8qmhKPlCwbQSbiX8RwyvSHaXktyi91V
-	 BjC6Fc/fBaMcae0yy4YF8X2MWnZYNeUdlWhW7XGs0mY98FDR13DlPWP5v9tcurG0YX
-	 L/lptIGZSjR6g==
+	b=MPixUSIYXKLA173YprxWEMI61pWCZIkmjwFllfqeNusZPUe5Bcy78ZPsvu3pswix/
+	 b6LKCkgA+tTBlDEhWHATTJQJDruqOA/SbRNIMk/bZRQICsF7MjZXNRKh089oo+KLdL
+	 QOVxPWU4W1oHQKllhtuhDgj+RKNo0BqdS8KqPoKz/+k/PoUqj8pxCa6rtbV7cg7Z7g
+	 fLJ6JUOjDtMdjAmgmTPwQdZ1DAVtHS9GpNqEIxRsdAaq67FjH1VlNeOu9SD+D14Xbq
+	 DEsjdo7eVl53Fldz+2GF0K2KZ/neRnBwrB1HrEtU2h5HEpz6E/B9Ns3H06Z9FMiMxP
+	 b2ux52m6zcriA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 133B140536;
-	Thu, 10 Dec 2026 10:14:20 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id B5DFE36A
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B6CEC81F89;
+	Thu, 10 Dec 2026 10:14:27 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 90977111
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9B5BB40613
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:18 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8D53E81F89
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iuOtH0vwd1ep for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 10:14:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7DCE540071
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rNJ7Ktsccf2w for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 10:14:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A4B4781EA5
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2a01:111:f403:c107::9"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2a01:111:f403:c107::9;
  helo=ph7pr06cu001.outbound.protection.outlook.com;
  envelope-from=pranav.vinaytilak@amd.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
- header.s=selector1 header.b=biUePwDo
+ header.s=selector1 header.b=T0BzGYzt
 Received: from PH7PR06CU001.outbound.protection.outlook.com
  (mail-westus3azlp170100009.outbound.protection.outlook.com
  [IPv6:2a01:111:f403:c107::9])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7DCE540071
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id A4B4781EA5
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:14:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UOOxDuOK3jVhJYFOLh8YCQXmb+HglWroIYLVIOhGhco=;
- b=biUePwDoYm+1KESgLXEhZ/s/1DFWjU3w3+HZrrkoFzmx67jIyaYOHRIjo+ult/+waUiL4uFLSQ+CB3RsdfJhZ5EH5VXY9gOph88nvJO6mQCqZnQ//AsxQOZvSKpGjw2G8LwpEXwosUkFSC1n3Kb54csjifCAHtzSUGC0QWFCdtc=
-Received: from SJ0PR05CA0002.namprd05.prod.outlook.com (2603:10b6:a03:33b::7)
- by DS7PPF5A996E821.namprd12.prod.outlook.com (2603:10b6:f:fc02::946)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 10:14:14 +0000
-Received: from SJ5PEPF000001ED.namprd05.prod.outlook.com
- (2603:10b6:a03:33b:cafe::56) by SJ0PR05CA0002.outlook.office365.com
- (2603:10b6:a03:33b::7) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.3 via Frontend Transport; Thu, 10
- Dec 2026 10:14:13 +0000
+ bh=3QPxKZEug1PzSTNfH19NsGNUV4HqYVPwaW9LKRq0N9Y=;
+ b=T0BzGYztwFl6t0nb/tWsLodtArFYM2nzK+ispQtl1V6nbXe3gpNOLF9S5uj0dRTUyO/t5h9EKJjPj5aTciCzsJnaZfpocOG10PIQotSTXjIhYisAiLrdcMgj+GmSSRZhJPFad+FiW0lriwmhAxaMtO1WgIgN60ND6bJTCoE2q00=
+Received: from MN2PR13CA0007.namprd13.prod.outlook.com (2603:10b6:208:160::39)
+ by DS7PR12MB6359.namprd12.prod.outlook.com (2603:10b6:8:94::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
+ 2026 10:14:17 +0000
+Received: from MN1PEPF000793FB.namprd05.prod.outlook.com
+ (2603:10b6:208:160:cafe::9) by MN2PR13CA0007.outlook.office365.com
+ (2603:10b6:208:160::39) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.2 via Frontend Transport; Thu, 10
+ Dec 2026 10:14:16 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com;
  dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
 Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ5PEPF000001ED.mail.protection.outlook.com (10.167.242.201) with Microsoft
+ client-ip=165.204.84.17; helo=satlexmb08.amd.com; pr=C
+Received: from satlexmb08.amd.com (165.204.84.17) by
+ MN1PEPF000793FB.mail.protection.outlook.com (10.167.249.198) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 10:14:13 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 10:14:16 +0000
+Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 04:14:10 -0600
+ 2026 04:14:16 -0600
 Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
  (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 04:14:09 -0600
+ 2026 04:14:15 -0600
 Received: from xhdpvinayti50x.xilinx.com (10.180.168.240) by
  satlexmb08.amd.com (10.181.42.217) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:14:07 -0600
+ 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:14:13 -0600
 From: Pranav Tilak <pranav.vinaytilak@amd.com>
 To: <u-boot@lists.u-boot-project.org>, <michal.simek@amd.com>
 CC: <git@amd.com>, <padmarao.begari@amd.com>, Pranav Tilak
- <pranav.vinaytilak@amd.com>, Tom Rini <trini@konsulko.com>, Jerome Forissier
- <jerome.forissier@arm.com>, James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH 1/3] net: Add Ethernet RX filter flags and a net flags command
-Date: Thu, 10 Dec 2026 15:42:25 +0530
-Message-ID: <20261210101314.2917153-2-pranav.vinaytilak@amd.com>
+ <pranav.vinaytilak@amd.com>, Jerome Forissier <jerome.forissier@arm.com>, Tom
+ Rini <trini@konsulko.com>
+Subject: [PATCH 2/3] net: zynq_gem: Make broadcast filtering configurable via
+ net flags
+Date: Thu, 10 Dec 2026 15:42:26 +0530
+Message-ID: <20261210101314.2917153-3-pranav.vinaytilak@amd.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261210101314.2917153-1-pranav.vinaytilak@amd.com>
 References: <20261210101314.2917153-1-pranav.vinaytilak@amd.com>
@@ -152,29 +155,29 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001ED:EE_|DS7PPF5A996E821:EE_
-X-MS-Office365-Filtering-Correlation-Id: efefb5f4-8a44-4fe7-9511-08df56a65736
+X-MS-TrafficTypeDiagnostic: MN1PEPF000793FB:EE_|DS7PR12MB6359:EE_
+X-MS-Office365-Filtering-Correlation-Id: 10b037e0-b0af-49f2-e165-08df56a658ee
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|82310400026|36860700016|376014|1800799024|23010399003|11063799006|6133799003|56012099006|22082099003|18002099003|10067099003|261022075727099003|261022105027099003|261028144727099003|261022113327099003|261026140227099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info: H9+hgqgZzdub2HLGkauJVvRewdGEoKT1IU0/jlIL6rmIRVS+Gv1P/u1r7QFfUfxTNNozTvMEdu5aeSa3UeosjxXbs6eNAXLSJcplRdDbC3s762nRk3NAkq+TvhYQyaJbOEFdgvxAPwJ6V3xDFLtpL+8HyxPocWDX616vv8CI8nJXAmCDAJbXvIm9IVZaiRKtGHK4bghk8SCMwbVeAfuJzNz2zSph+gmYF011Ok3L5egV6J6213bRg955MRzviu12F4ysUZ/XQfYwvVovwV3gZ3F5s0uyVjXkF82CyWZtKHiPi7gZjOz3mU8iqZ8CC6izBOz7sZqf0f9BOlOpQ5331z6vx9vGA104rsKDv1r2M4djfK1p7gMP3WNFuZdTeBBKVkIASHiZX4hXKHmAm3bLzMtf8H8eJeAEzE3zGxc09hgOJfsiJ28JeMdjraXZKq6n9PPZyP9xfOSM3lkxUYMh7rm3UfocRGKJi8hAkZiPwUHPqVNFKEEHf4pA+OTKgL5eJTnNcmJ3kv3bbBFZwbkzAd3vbRc+v9//ErP4g74tBgye3dRWrgCSBEJNdsRCL+AiIQYCQ4rvhhiYNIhXlJuQHJr+Lupg74OF2ZqnYtQD6qNnsI6mW1d87AW09QfMbiYPGKdsIlN+57aTfozjNa2ZSaixgNXIrLu5gQ9wGe0Fk8uIkraFA6EC99o41Habx7ftrm9VqAhEkWI2wxouIlektw==
+ ARA:13230040|82310400026|376014|23010399003|36860700016|1800799024|11063799006|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261021123027099003|261026121527099003|261022075727099003|261021121427099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: mLXDn7dOaZSfkL3P+q272BWBamhqaODLfu0r/r+9Qv9hY1Z/SoQrmEIyuQAuVX/GQdJOYye+TEn0euR6Eml7otqRRIJouv+5hOCocu7e2jnzqQTPJGHBmdhXRDNJTPfvOuhcSo85miZDE09jzKtVGpfcDkUJBhmH1AuDegCAuD9GxyOemDq0p9OrkzPFUTCknfDy9UpvaifODZbIPgUP7vtEnhX+fdgnDD1UYXdL6Pcbyia4OqkjaOO7D2tJ049GbBF398sdZTQ6pE2YCfLnhb5VJfZb4wCRMnZTI90UprovLVTML4uS3AADZAnKeBk8oVx0x2VskkKVuYNk2X+8CYXlI9QI2BnU/ned0ILbxPxyYRZ6Zmg202gpwwvgm3pKCaH8EXZLwkLqW9FsrhoDRyMRPO+jm0StbSKzgydo9AAWBJwkSVP0Vis8DTcaA79cP4/Euz6UT762ie88wjC9wosFtjLcM1ButTuSC4NFu35AjBwLhcAtku7AZi5NIgwU/TgPzWCnPz9+oU/45vlCk1E1k0fB7eIpAhDBg+8IfODt+9UMiEgZyn6XtGKl3LsLNggr1QA9+i/NNMFIqNUcjBx9V5Rg7w5yuX60gSHtEFgRTIssPTSr2SKmUkGVsP38/OfVi1nMl0i/mEAGo2zhqRcgdkgZtkVsmdhi2/giib39O06NtsucEi1TvLNVXGHwyxMuHzhM45VYmFUK5sZDgg==
 X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(82310400026)(36860700016)(376014)(1800799024)(23010399003)(11063799006)(6133799003)(56012099006)(22082099003)(18002099003)(10067099003)(261022075727099003)(261022105027099003)(261028144727099003)(261022113327099003)(261026140227099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(261026121527099003);
+ IPV:NLI; SFV:NSPM; H:satlexmb08.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(376014)(23010399003)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261021123027099003)(261026121527099003)(261022075727099003)(261021121427099003)(261102123227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: na4qaa4lCAwn2VKpFz9KIVER4khs+5eJ9lHCHtpuKNqHDy65mqX9gOhDmTW4KpvUySjqFopLlv77lTbZWoPiZB9K7DBtDxO1tiIpXieUO8t6UEZjtquAsX6uoOX10Sl909NOxfw/jqDZJk6bGIOvTUSsmZNL8OOWMyDujle0v3gOp13Ru7kVrHrvcSJIApaWB18B3BnKFrEpfrDo+1EB/AVKjQMkglrCboylmFo5deaSQZEUmU98zmYp8zKt8uiVBX710DtgvDxRDtn1J6Ef8CDRddsSRqC60DgA574X3x1QWU/bq/hAzoicsMtOnwuxL7IBKqsOgBjNhDHvUtmA49xriHt1zIghoOrFjqexKyEN991ph9F5aneL4c9VCVT9fYnn+XzA4t5M32lbpMuhV1i1BufvlWFSA4w9XjUw8yxn7SFSeQUM6FJMBWpRfIA6
+X-MS-Exchange-AntiSpam-MessageData-0: PGNkZCkke9MUQfA0QC7bPNFbAKN95D+xTra6fMFTG9cSDIYKdEj33D5i9DWV/aP/YPdFvm+C0a2/+ziu5aejDszXiV2aMDFpgc6zBkVXVzfV8wSNBDY1IxebfnSjTTfCcrrroPMSA2hwGCPUzXXrPtJHC4olzIQ63PufbZGlwrV8JQIkspOws8kMEKYiHfm5BHhWR+HLTJ0MrC1BbKT5CXW/0vrBFOBphL6aypPiUDxV68ERKWhKwDue6UvVJA5Syg3PufOmjlOm4on83Pah2JfW8a25g1EwucopEUdH3AKiOzBCIzSqd2ZExc/gcxnMfz4OH4zZ3Usx1Nap49TFdzQn8sACPQEUUHaDFzd3oAcXhHkG9NkLBGs7Of9KMPNCbQCeCREh440jlvJbjVBuOHAnLKaAyQYrtRVZVG+70kV8VzcPtsibZNRr9I1zZzMZ
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:14:13.6943 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: efefb5f4-8a44-4fe7-9511-08df56a65736
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:14:16.6066 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 10b037e0-b0af-49f2-e165-08df56a658ee
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: SJ5PEPF000001ED.namprd05.prod.outlook.com
+ Helo=[satlexmb08.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MN1PEPF000793FB.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PPF5A996E821
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6359
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -192,250 +195,107 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-There is no generic way to configure the RX filtering of an Ethernet MAC.
-Some drivers hard-code it, e.g. to drop broadcast frames, which then
-breaks setups which need them, like ARP requests and DHCP offers coming
-from QEMU slirp.
+Commit 3371da09c570 ("net: zynq_gem: Disable broadcast packets")
+unconditionally sets the no-broadcast bit in the network configuration
+register. That improves performance and stability on real hardware but
+breaks setups which depend on broadcast frames, like QEMU slirp.
 
-Add a small set of RX filter flags (ETH_RXF_BROADCAST, ETH_RXF_MULTICAST
-and ETH_RXF_PROMISC) which are kept per device in the uclass. Drivers list
-the flags they can honour in eth_ops::rx_flags_supported, read the current
-value with eth_get_rx_flags() when they start and may implement the
-optional eth_ops::set_rx_flags() to apply a change to a running device.
-After probe, broadcast and multicast are enabled, limited to the flags the
-driver supports.
+Use the RX filter flags from the Ethernet uclass instead of hard-coding
+the bit. Broadcast is accepted by default, and can be dropped at runtime
+with "net flags <dev> broadcast off", which is applied immediately if the
+device is already running. Also support promiscuous mode by mapping it to
+the copy all frames bit.
 
-Add "net flags <device> [broadcast|multicast|promisc on|off]" to show or
-change the flags. The flags survive stopping and starting the device, so
-it works the same way with the legacy and lwIP network stacks.
+The NBC and CAF bits are now cleared on every start so that a value from
+a previous run does not stay in the register.
 
+Fixes: 3371da09c570 ("net: zynq_gem: Disable broadcast packets")
 Signed-off-by: Michal Simek <michal.simek@amd.com>
 Signed-off-by: Pranav Tilak <pranav.vinaytilak@amd.com>
 ---
- cmd/net-common.c     | 71 ++++++++++++++++++++++++++++++++++++++++++--
- include/net-common.h | 42 ++++++++++++++++++++++++++
- net/eth-uclass.c     | 33 ++++++++++++++++++++
- 3 files changed, 144 insertions(+), 2 deletions(-)
+ drivers/net/zynq_gem.c | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-diff --git a/cmd/net-common.c b/cmd/net-common.c
-index 6f33d15d695..7b1005d1ca1 100644
---- a/cmd/net-common.c
-+++ b/cmd/net-common.c
-@@ -78,9 +78,75 @@ err_free_strings:
- 	return CMD_RET_FAILURE;
- }
+diff --git a/drivers/net/zynq_gem.c b/drivers/net/zynq_gem.c
+index f7f5a995938..5328c504e1a 100644
+--- a/drivers/net/zynq_gem.c
++++ b/drivers/net/zynq_gem.c
+@@ -64,6 +64,7 @@
+ #define ZYNQ_GEM_NWCFG_SPEED100		0x00000001 /* 100 Mbps operation */
+ #define ZYNQ_GEM_NWCFG_SPEED1000	0x00000400 /* 1Gbps operation */
+ #define ZYNQ_GEM_NWCFG_FDEN		0x00000002 /* Full Duplex mode */
++#define ZYNQ_GEM_NWCFG_CAF		0x00000010 /* Copy all frames */
+ #define ZYNQ_GEM_NWCFG_NBC		0x00000020 /* No broadcast */
+ #define ZYNQ_GEM_NWCFG_FSREM		0x00020000 /* FCS removal */
+ #define ZYNQ_GEM_NWCFG_SGMII_ENBL	0x08000000 /* SGMII Enable */
+@@ -80,7 +81,6 @@
  
-+static const struct {
-+	const char *name;
-+	u32 flag;
-+} net_rx_flags[] = {
-+	{ "broadcast", ETH_RXF_BROADCAST },
-+	{ "multicast", ETH_RXF_MULTICAST },
-+	{ "promisc", ETH_RXF_PROMISC },
-+};
-+
-+static int do_net_flags(struct cmd_tbl *cmdtp, int flag, int argc,
-+			char *const argv[])
-+{
-+	struct udevice *dev;
-+	bool enable = false;
-+	int i, ret;
-+	u32 flags;
-+
-+	if (argc != 2 && argc != 4)
-+		return CMD_RET_USAGE;
-+
-+	ret = uclass_get_device_by_name(UCLASS_ETH, argv[1], &dev);
-+	if (ret) {
-+		printf("Could not find device %s\n", argv[1]);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (!eth_get_ops(dev)->rx_flags_supported) {
-+		printf("Driver does not implement RX flags!\n");
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (argc == 4) {
-+		if (!strcmp(argv[3], "on"))
-+			enable = true;
-+		else if (strcmp(argv[3], "off"))
-+			return CMD_RET_USAGE;
-+
-+		for (i = 0; i < ARRAY_SIZE(net_rx_flags); i++)
-+			if (!strcmp(argv[2], net_rx_flags[i].name))
-+				break;
-+		if (i == ARRAY_SIZE(net_rx_flags))
-+			return CMD_RET_USAGE;
-+
-+		ret = eth_set_rx_flags(dev, net_rx_flags[i].flag,
-+				       enable ? net_rx_flags[i].flag : 0);
-+		if (ret == -EOPNOTSUPP)
-+			printf("Driver does not support %s\n", argv[2]);
-+		else if (ret)
-+			printf("Failed to set %s: %d\n", argv[2], ret);
-+		if (ret)
-+			return CMD_RET_FAILURE;
-+	}
-+
-+	flags = eth_get_rx_flags(dev);
-+	for (i = 0; i < ARRAY_SIZE(net_rx_flags); i++) {
-+		if (!(eth_get_ops(dev)->rx_flags_supported &
-+		      net_rx_flags[i].flag))
-+			continue;
-+		printf("%s: %s\n", net_rx_flags[i].name,
-+		       flags & net_rx_flags[i].flag ? "on" : "off");
-+	}
-+
-+	return CMD_RET_SUCCESS;
-+}
-+
- static struct cmd_tbl cmd_net[] = {
- 	U_BOOT_CMD_MKENT(list, 1, 0, do_net_list, "", ""),
- 	U_BOOT_CMD_MKENT(stats, 2, 0, do_net_stats, "", ""),
-+	U_BOOT_CMD_MKENT(flags, 4, 0, do_net_flags, "", ""),
+ #define ZYNQ_GEM_NWCFG_INIT		(ZYNQ_GEM_DBUS_WIDTH | \
+ 					ZYNQ_GEM_NWCFG_FDEN | \
+-					ZYNQ_GEM_NWCFG_NBC | \
+ 					ZYNQ_GEM_NWCFG_FSREM)
+ 
+ #define ZYNQ_GEM_NWSR_MDIOIDLE_MASK	0x00000004 /* PHY management idle */
+@@ -269,6 +269,30 @@ struct zynq_gem_priv {
+ 	struct reset_ctl_bulk resets;
  };
  
- static int do_net(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
-@@ -101,6 +167,7 @@ static int do_net(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- 	return cp->cmd(cmdtp, flag, argc, argv);
- }
- 
--U_BOOT_CMD(net, 3, 1, do_net, "NET sub-system",
-+U_BOOT_CMD(net, 5, 1, do_net, "NET sub-system",
- 	   "list - list available devices\n"
--	   "net stats <device> - dump statistics for specified device\n");
-+	   "net stats <device> - dump statistics for specified device\n"
-+	   "net flags <device> [broadcast|multicast|promisc on|off] - show or set RX filter flags\n");
-diff --git a/include/net-common.h b/include/net-common.h
-index 844840ce59c..fb585d3c3b0 100644
---- a/include/net-common.h
-+++ b/include/net-common.h
-@@ -297,6 +297,12 @@ enum eth_recv_flags {
-  *		    to the network stack. This function should fill in the
-  *		    eth_pdata::enetaddr field - optional
-  * set_promisc: Enable or Disable promiscuous mode
-+ * set_rx_flags: Apply new RX filter flags (ETH_RXF_*) to a running device -
-+ *		 optional. The flags are kept by the uclass and can be read by
-+ *		 the driver with eth_get_rx_flags() when it starts, so this is
-+ *		 only called to update a device which is already started.
-+ * rx_flags_supported: ETH_RXF_* flags which the driver is able to honour.
-+ *		       Leave 0 if the driver has no RX filter control
-  * get_sset_count: Number of statistics counters
-  * get_string: Names of the statistic counters
-  * get_stats: The values of the statistic counters
-@@ -311,6 +317,8 @@ struct eth_ops {
- 	int (*write_hwaddr)(struct udevice *dev);
- 	int (*read_rom_hwaddr)(struct udevice *dev);
- 	int (*set_promisc)(struct udevice *dev, bool enable);
-+	int (*set_rx_flags)(struct udevice *dev, u32 flags);
-+	u32 rx_flags_supported;
- 	int (*get_sset_count)(struct udevice *dev);
- 	void (*get_strings)(struct udevice *dev, u8 *data);
- 	void (*get_stats)(struct udevice *dev, u64 *data);
-@@ -330,6 +338,40 @@ int eth_initialize(void);		/* Initialize network subsystem */
- void eth_try_another(int first_restart);	/* Change the device */
- void eth_set_current(void);		/* set nterface to ethcur var */
- 
-+/* RX filter flags, see eth_set_rx_flags() */
-+#define ETH_RXF_BROADCAST	BIT(0)	/* receive broadcast frames */
-+#define ETH_RXF_MULTICAST	BIT(1)	/* receive multicast frames */
-+#define ETH_RXF_PROMISC		BIT(2)	/* receive all frames */
-+
-+/*
-+ * Flags of every Ethernet device after probe, limited to the flags which
-+ * the driver lists in eth_ops::rx_flags_supported
-+ */
-+#define ETH_RXF_DEFAULT		(ETH_RXF_BROADCAST | ETH_RXF_MULTICAST)
-+
-+/**
-+ * eth_get_rx_flags() - get the RX filter flags of an Ethernet device
-+ *
-+ * @dev: Ethernet device
-+ * Return: ETH_RXF_* flags
-+ */
-+u32 eth_get_rx_flags(struct udevice *dev);
-+
-+/**
-+ * eth_set_rx_flags() - change RX filter flags of an Ethernet device
-+ *
-+ * The new flags are remembered and applied by the driver the next time it
-+ * starts. If the device is already started and the driver supports it, they
-+ * are applied immediately.
-+ *
-+ * @dev: Ethernet device
-+ * @mask: ETH_RXF_* flags to change
-+ * @val: new value of the flags selected by @mask
-+ * Return: 0 if OK, -EOPNOTSUPP if the driver does not support one of the
-+ *	   flags in @mask, other -ve on error
-+ */
-+int eth_set_rx_flags(struct udevice *dev, u32 mask, u32 val);
-+
- enum eth_state_t {
- 	ETH_STATE_INIT,
- 	ETH_STATE_PASSIVE,
-diff --git a/net/eth-uclass.c b/net/eth-uclass.c
-index 18efbfeda71..f85118c100e 100644
---- a/net/eth-uclass.c
-+++ b/net/eth-uclass.c
-@@ -24,10 +24,13 @@
-  * struct eth_device_priv - private structure for each Ethernet device
-  *
-  * @state: The state of the Ethernet MAC driver (defined by enum eth_state_t)
-+ * @running: true if the driver has been started
-+ * @rx_flags: RX filter flags, ETH_RXF_*
-  */
- struct eth_device_priv {
- 	enum eth_state_t state;
- 	bool running;
-+	u32 rx_flags;
- };
- 
- /**
-@@ -281,6 +284,34 @@ static int on_ethaddr(const char *name, const char *value, enum env_op op,
- }
- U_BOOT_ENV_CALLBACK(ethaddr, on_ethaddr);
- 
-+u32 eth_get_rx_flags(struct udevice *dev)
++/* Translate ETH_RXF_* flags to the RX filter bits of the network config reg */
++static u32 zynq_gem_rx_flags_to_nwcfg(u32 flags)
 +{
-+	struct eth_device_priv *priv = dev_get_uclass_priv(dev);
++	u32 nwcfg = 0;
 +
-+	return priv->rx_flags;
++	if (!(flags & ETH_RXF_BROADCAST))
++		nwcfg |= ZYNQ_GEM_NWCFG_NBC;
++	if (flags & ETH_RXF_PROMISC)
++		nwcfg |= ZYNQ_GEM_NWCFG_CAF;
++
++	return nwcfg;
 +}
 +
-+int eth_set_rx_flags(struct udevice *dev, u32 mask, u32 val)
++static int zynq_gem_set_rx_flags(struct udevice *dev, u32 flags)
 +{
-+	struct eth_device_priv *priv = dev_get_uclass_priv(dev);
-+	u32 flags = (priv->rx_flags & ~mask) | (val & mask);
-+	const struct eth_ops *ops = eth_get_ops(dev);
-+	int ret;
++	struct zynq_gem_priv *priv = dev_get_priv(dev);
++	struct zynq_gem_regs *regs = priv->iobase;
 +
-+	if (mask & ~ops->rx_flags_supported)
-+		return -EOPNOTSUPP;
-+
-+	if (priv->running && ops->set_rx_flags) {
-+		ret = ops->set_rx_flags(dev, flags);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	priv->rx_flags = flags;
++	clrsetbits_le32(&regs->nwcfg, ZYNQ_GEM_NWCFG_NBC | ZYNQ_GEM_NWCFG_CAF,
++			zynq_gem_rx_flags_to_nwcfg(flags));
 +
 +	return 0;
 +}
 +
- int eth_start_udev(struct udevice *dev)
+ static int phy_setup_op(struct zynq_gem_priv *priv, u32 phy_addr, u32 regnum,
+ 			u32 op, u16 *data)
  {
- 	struct eth_device_priv *priv = dev_get_uclass_priv(dev);
-@@ -592,6 +623,8 @@ static int eth_post_probe(struct udevice *dev)
+@@ -542,7 +566,8 @@ static int zynq_gem_init(struct udevice *dev)
+ 		return -1;
+ 	}
  
- 	priv->state = ETH_STATE_INIT;
- 	priv->running = false;
-+	priv->rx_flags = ETH_RXF_DEFAULT &
-+			 eth_get_ops(dev)->rx_flags_supported;
+-	nwconfig = ZYNQ_GEM_NWCFG_INIT;
++	nwconfig = ZYNQ_GEM_NWCFG_INIT |
++		   zynq_gem_rx_flags_to_nwcfg(eth_get_rx_flags(dev));
  
- 	/* Check if the device has a valid MAC address in device tree */
- 	if (!eth_dev_get_mac_address(dev, pdata->enetaddr) ||
+ 	if (device_is_compatible(dev, "amd,versal2-10gbe")) {
+ 		nwconfig &= ~ZYNQ_GEM_DBUS_WIDTH_MASK;
+@@ -633,7 +658,8 @@ static int zynq_gem_init(struct udevice *dev)
+ 		break;
+ 	}
+ 	nwcfg = readl(&regs->nwcfg);
+-	nwcfg &= ~(ZYNQ_GEM_NWCFG_SPEED100 | ZYNQ_GEM_NWCFG_SPEED1000);
++	nwcfg &= ~(ZYNQ_GEM_NWCFG_SPEED100 | ZYNQ_GEM_NWCFG_SPEED1000 |
++		   ZYNQ_GEM_NWCFG_NBC | ZYNQ_GEM_NWCFG_CAF);
+ 	nwcfg |= nwconfig;
+ 	if (nwcfg)
+ 		writel(nwcfg, &regs->nwcfg);
+@@ -1090,6 +1116,8 @@ static const struct eth_ops zynq_gem_ops = {
+ 	.free_pkt		= zynq_gem_free_pkt,
+ 	.stop			= zynq_gem_halt,
+ 	.write_hwaddr		= zynq_gem_setup_mac,
++	.set_rx_flags		= zynq_gem_set_rx_flags,
++	.rx_flags_supported	= ETH_RXF_BROADCAST | ETH_RXF_PROMISC,
+ };
+ 
+ static int zynq_gem_of_to_plat(struct udevice *dev)
 -- 
 2.43.0
 
