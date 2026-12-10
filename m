@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DE4606A329
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 22:37:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B027C606A338
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 22:37:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rW2EKcVN;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n3rkmku4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ffzHZ6n9;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=auwfRSwF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0000F40C72;
-	Thu, 10 Dec 2026 22:37:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 868AC40C25;
+	Thu, 10 Dec 2026 22:37:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qujDrhdTrbAN; Thu, 10 Dec 2026 22:37:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3CE1B40C38
+ id v8JmoDWWUF9A; Thu, 10 Dec 2026 22:37:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3F90440C75
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942224;
-	b=VV4DaIECnpGazxOVrpghFxrjLV9xZX246MbG0pN6NqS9xEuJq3X25ksprdFWZZfq36U5
-	 icJQnV8E7z+0A8sCoOe3YTfdhf7rs6RPp2EGCeGc6icvmKAcVZKn8SvfxkPLBHl9zM4gt
-	 qinR/MB24PAR6zERCIY6dUgP/Oqp1dQjnf0KycxmnBdF/zmVPaZWUswKZfn4u3VxU9Obs
-	 LvCeTmjP57Zcjz7xMjJYakedYnAjUe3oo8mg5Vc/aBQDin3HTH5d9mpH1vOsXG842Y5fP
-	 KtOQHSIK3C/oMrP7GeZsB0GblRoxp61B8IlPafdoduii/FPe0wqNaMbIvJlh/oCy7mQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942226;
+	b=BDw5qphX7nmhx97oXq+QZ9PI7Hl2o7JAvRBa0WjpAYtmhpToMDteaGFGFxWzoUsp7OjZ
+	 KU3/BrwjgJiTocLf+qAkzMzx5oP09XpCoDX7iCqt59FShc84iA5fRqfuT3q/ODPsboppE
+	 coJXZjrTOvKdH7SBfPUklEmf8NVRWShs1NpC5UliTiTE3Qngtwskp5IyfJ/3k6d+ArAkC
+	 LA+eZahlqtKT6+KsZAZbqyOG4Tz6O1n4/hl0MwG+Ho0sRpm2I5iGDk9qmFYXcxCPv3JtY
+	 e3yHEcLNGDkQKBb7pvf7MUprw+n3myIGthEq3xtBpxiCirQ1TLEX1ZnrKN7O4ui6xdA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796942224;
+	c=relaxed/relaxed; t=1796942226;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=3JbAPTy3aL6Zd4CyaCkOvd0Bmf0FvfYSApB0Pcfqsi0=;
-	b=Q3qbde+/gXBsNci16ctqCG+BZsZvutaj2uuvFmEwMh7EtM1bgmJKcswcUO5Sks7C8RgO
-	 d1wgI//Mb9jgxq7F6f9UwXo18BKO1GtxGigREvjIhNUIxtfc6I5MhzL8b1zCmyRxELSe6
-	 /cuG843Tfa1k04ttcz0X/ZpXZCFy/sBuxUZximx8OB00AOkFiIVTJ3WgSFqpZLnzm/igP
-	 hVO8oPS0s0S6kXybxBGKn1hgp/rvJ7v6KGrMQKbcbxcVxmcjCdsGAwhg79sdMCSTjhhfK
-	 UqoT7kWWwrP53Yy+eQA6Wyx7qtX3wV5Jy/JwIYuYMiG0EbQwleTOCNHbbYR23PiH7+g==
+	bh=wKtbIninv2cJiCW+HliRpAzvc3fbs6zVxbR0Bd2K7Aw=;
+	b=WQ6IUZGSdl/0n2z1+fBECzat8BzHk8iim92DRznm4llUEFrGKKEstvc+yROMGM8goQrz
+	 YAZDR1rZFpciFs9M3sILpLfgYLSEBQ0STBKLk89NQI37V56+KCMTVB1v+eM5fyOuGS5o2
+	 9Yr2BxaVn9Bd7zbYCGM6UGl3A4N0b9SyWexeSN9Oejjui0cuifkHV7W5GOdq4E5NW45JR
+	 AzvZY9aCspSAY8UuPmhu+Fuc12eiL8mPZ7s7W9ApbzIbwiMlQtLmjAaw71OJ0RXK5zp9e
+	 7RIFrwcLs+44TLpwaNdGbazuHnmM5VImDflLUoasNxnyXF0WCWWL0j3MzXY4bcuRUOg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n3rkmku4;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=auwfRSwF;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796942224;
-	bh=3JbAPTy3aL6Zd4CyaCkOvd0Bmf0FvfYSApB0Pcfqsi0=;
+	d=lists.u-boot-project.org; s=default; t=1796942226;
+	bh=wKtbIninv2cJiCW+HliRpAzvc3fbs6zVxbR0Bd2K7Aw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rW2EKcVNHE9gnM+pZauPuilQXCHLVQYdmXLFe1OMRfzfwwCErqrIDz0AxBmsDi3WC
-	 USGH++jGCKvElOEAi+FrCQMNFeGihnPbSE/yTPAkPQroDlXyFuJvOZrBwVfu1maiki
-	 rLiDSUrd3qOYkMdHo5s67HEB+Amn+jjwxGGOyAiY9y2mY53puTwp7Ux40/XFuWUikJ
-	 eyks/ruUJ3AGrVa/oOVrX4cl9RlpWEgkLzpdtF1jN+Dxf4fgAx08ko+4Iy3XhvPL48
-	 6WgMANda+mhvwFwa+NEm6rujqcXhetfM/OH0zWBOfcWcZSIMhOi0iIhT4MIaWY21OV
-	 If1qZfRQjq6Rw==
+	b=ffzHZ6n9HaJsUyLuzb0kJEZhAQRXE481jjSzl00abUeJSLv4bRJIkV1xs1K+8W2V6
+	 ZW3HEhF3m4xBF0Suzd3ohivobBeG9hvSXtK14VgUtV0bzk7HXETO85ftftcBz+/xeJ
+	 mW1YcKrH4rrGNLqnxHDpUANhJo+WX5b1KfOAYOmp3WhAfy4q4M+Byl5AfKGztceO+N
+	 YqHJSU6BpCUeEzi1iGWcNlAQUuIKdEw46Ri8GA7h5VnUp037iGf3Fm8pirEbTRoDrb
+	 XURg2SqBGXt0tqPxULbWafhuE63rIBeSks2o9eyYl5jqSJGRSuHcFUM4vdSwfwuRzT
+	 vp8tGH2C9u/EQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3CE1B40C38;
-	Thu, 10 Dec 2026 22:37:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3F90440C75;
+	Thu, 10 Dec 2026 22:37:06 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id CE32C364
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 9F1D3364
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id CBA0840BBE
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8F1A540BD9
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id S60ToOawNPYG for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 19CC140BAB
+ id ndHZP4QUFd2y for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 22:36:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A689E40BBE
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::22f"
+ arc=none smtp.remote-ip="2001:4860:4864:20::34"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::22f; helo=mail-oi1-x22f.google.com;
+ client-ip=2001:4860:4864:20::34; helo=mail-oa1-x34.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=n3rkmku4
-Received: from mail-oi1-x22f.google.com (mail-oi1-x22f.google.com
- [IPv6:2607:f8b0:4864:20::22f])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 19CC140BAB
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:55 +0000 (UTC)
-Received: by mail-oi1-x22f.google.com with SMTP id
- 5614622812f47-57728d859e9so210630b6e.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:36:55 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=auwfRSwF
+Received: from mail-oa1-x34.google.com (mail-oa1-x34.google.com
+ [IPv6:2001:4860:4864:20::34])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A689E40BBE
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:57 +0000 (UTC)
+Received: by mail-oa1-x34.google.com with SMTP id
+ 586e51a60fabf-4d3796f9f13so100270fac.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:36:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796942215; x=1797547015;
+ d=gmail.com; s=20260707; t=1796942216; x=1797547016;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=3JbAPTy3aL6Zd4CyaCkOvd0Bmf0FvfYSApB0Pcfqsi0=;
- b=n3rkmku4xh2FEZ39lBh/emftembLcg4S6JGA5crrI3lNk7h4fZRcH7fM9yJZLcP7yk
- DUkMavJ3FjUT1JeL1SRq9+AbyH/s4nNWa6yfzA92zsM9UDARZ3aQMbAB8ygUh0imGxph
- d/x8OcHlfMryXPIhhyBHU57LAqgUqs3ohMKKum4Onqi5+HX0uOCB9aC3Qm3ZeqyiCfp7
- euBdAJvDHCH6m0pw8vKysQDy57ws+vqdJIdBX7pgSkkbptNgs0Myv1vJckq6gPU70uHi
- ilgCVdx1Y7Q7u+HDGGgPTk/AL6Ykx1iJo3L7WPRQPwdmkqTLO4diEWBr2euHb3Wwrj7w
- CKtw==
+ bh=wKtbIninv2cJiCW+HliRpAzvc3fbs6zVxbR0Bd2K7Aw=;
+ b=auwfRSwFTjGVcvS0S6QiEV0JDF+BkKUqqIALzyT+kJYFBXS02gX8JNtGIDtWB2gXyn
+ IXOKNcbQ2EQEIAnY03lm/7uhaxyfYvWrZ3yKyXRk+ab5We7PL5fttTIahGcfjBF1IquY
+ EqDMg/WGNzPdEmOjM7yKrJSdzidioAQhgKowyOJerbgEVoQs0tsJ/RC7aLIhhc3TA6lM
+ iYa0yO1FyVB7dD5t6UqSBpEGL6917S6hNhAVdY4L/UsAAnZAUI6bjwOcPX7HV/KqGeZQ
+ eDWZpXSV7tYnGFx8vTjgcRirKn2tpJWEsngJ9QRZvuMko0FcR+EWWIfDuhfCLUXDJX1V
+ lgGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796942215; x=1797547015;
+ d=1e100.net; s=20260707; t=1796942216; x=1797547016;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=3JbAPTy3aL6Zd4CyaCkOvd0Bmf0FvfYSApB0Pcfqsi0=;
- b=HXGO0vuNKBBMvUFQawaVjvlBCS/cQHEvf746NqL1/slMkE5WTiYb+ySTg6Kg03Xau0
- 6P5On2kwdFKl+BFg9F38O2/HqQgCs7qf0mURqntc23HmhyNLp5eCRpXw5ZJbZ23v0IxG
- 4L6Hfnhv4GV8/ai+5Z17Htw+i08ON9q2mdOXBqA0MgiAtuer2+EW8QmPm9+UCZhLSYkQ
- VUeEIvk1WHl6zQVU/9NnSjpRvbDmDB4yCFVntFq5HJQpwzYM2cDzF4PfJzPHA35auHlM
- 0glQHymc3MfX1Lhlv1OT71eftICWxCeXPU+JSxrXULEjUFqVRKLgtNnVkB51qJY/ajhk
- e9Vg==
-X-Gm-Message-State: APuU4Z+C1bGoSNAK7I5InTAB6WvaoISmAcYEpQ4LsQo6zLtHbIeUtPfU
- KJwFjC45fAJ7LQgthxYHcC3F2G9Q23jzoRl2o8iAm0AnlBPqKUqPov+Q
-X-Gm-Gg: AZFdTZfi4gIHMWYLodU+uDZvKZwOBpMr1YfDwVS/JUDr9ZTsjGCfW1NwJSCMupl8CrC
- SXeY9k4aYCh3BslhNMVSAXJTXtH/k5umiV29vFIqADr9rYURjkoW6A/RbzycI005NaT9ZlPL/74
- UtbT15vyHe1MmVDuVIKNRnEaKLXUWtqjjxcba1SFeVOJRTFQnjDHOqPPATLyKGRN3vcWuwbamKw
- cTj/xIcQpBiA8Jpw/TxpWs/mkN8QMJv1u9iIyU+e637fRjzLnK3OeFnDP4Fq7UelFh38gDfZwUD
- bwyEHIMTfsfr1zlbn+pA3SRPYFdK2gD8h4V2Yp83wjHAPfFvVWUcgT+nANhKdsq7wSrse5BRm5x
- WEDhHxygvrkzeO0A/QJQSF1sTRgF9/QhGYDznrh6JRdvnltC/ASrl5YWXEfTucWHtITFEMXFu+Z
- ClTcxjtO6XG4WR7G2jpHRCRVFP0PSoBkDi5O2WMQJvqoaPDUibhvDNkfXOvQVtJhbxkkD7MzN80
- gsrzt0tPf14vYo7yWrMJuzNCQRQVXcuBJY2bxZv8TxJRc0CkWD95+VAclvnf6OBBB4EtmO8tRoS
- BC8clpXsQ3YHXkvNkrfbmivZQwBiA0b2ON1YrE2zCJy/x/kADzoTiEnaBhdirhXZhB4VqyQX32m
- OBB4cauuRO5hMjnJgOkVDVe8fQdMSj13HBwDal3YrmFRXQ/1H+VWCx+KBZJSNopJvdfQ7SJdXIE
- IDKLWm0bXtdlUfX84m88tADlyb0BapZEV5fBLX0Rv25PZJtQCRQM4g2S71ogWl9LF9CV92GARB7
- QQ2
-X-Received: by 2002:a05:6808:c1fc:b0:567:bfc4:c94f with SMTP id
- 5614622812f47-57fc63c317bmr894540b6e.67.1796942214751; 
- Thu, 10 Dec 2026 14:36:54 -0800 (PST)
+ bh=wKtbIninv2cJiCW+HliRpAzvc3fbs6zVxbR0Bd2K7Aw=;
+ b=0F4baDNXkyNT6SPO87to0wEL7RRJQJzWmHH3quNz82tInpaN7eaZUIZi/cHTFt2txs
+ P8STPGr8zfPX75GJOgF9pT2dyqPuqtlhDVFyX2WVgkcNZDScxysdgX07TB434Ao6IBaX
+ pXZZs10KPxdOkEi9UrhrVA4XWUQR+IhLlfPOkLomOBNC6n8aycXC/zoDyiOTdBMix/zn
+ LKzcQ7owa4vd6Z/kW8VLhBfiaS4vkBF8iE88kzxT/zIo36nQfnoEmFR+nFxFiy3FawY0
+ VMq7flX4YEWnnlKDzll8w1txEfTrIZLgrVnI+IovxmPAh5He9pY1QFytg5f9fX+Hfyvl
+ mR/g==
+X-Gm-Message-State: APuU4Z+M8/XFImMb0scgOaPPmXdMLrhVWISUjnZ580B5mBTGl9+77FUr
+ uTb4LjnT2105pACaPI+XVsacQRYQX88iugITCY8iWdEOus+7QT7pLcaJ
+X-Gm-Gg: AZFdTZeU8EL5bgpwEiNg5jPv0xO0BJE9pF/dWFyIxrdfHHDhQi8EbOlTFudjc4tRPjC
+ QeJhMOlzuePjrZzw72KwiYvIrwtxqRkYEVlZn1AJHf6cx++lW0JvmQB/W9FhD5IORgB0C2GRaH/
+ SuWeI9eVZOACdj4y3ivTQIX3hYV8RSTAY9xEjQpXYMkMY7atSV4H+hc03XW68b9HzDLsLAL1BRJ
+ EKbtJhxUpZXbF4dtLN7hTr0VA6emzsJyxspGvkVUSovY3S4dO28Cagt5lCDNfI8NEvLHBmtiLIu
+ Oa46Ph15F2bD1IFK2GD+IJoLFOEkO3w9Yawf2JJphYTWKyYLSfleNVEOZpVM6hW/5DsAomOq30g
+ HQvvy++3Q9hU8bJlmndaggIRGG0UruHwov5ibejgahOganhJpIaBK+jHssPVba4qe2j19+1Wiji
+ ojcS+Oub4nqaKnPH0DW9iwvMRJkfAlSbAzD7rA6XM1UsemOziC/NTOX7kxtrLWwuOugzMDYZBg6
+ djMGjm/xRbBal/CG7KSqRm03UDDyIt0OWIuaJT416o88AEQ5HNX+geW+rLGZbbyMxWwn8zZtsQL
+ oiKcLfpAF55XXJvuPruz5mQeG3pqA17hdj0ANvT1vqYlhG18Tr4lbo62JNeFCPYB6CjVTzbJC5k
+ eRcNdn5IsYJkrzKvB+Dsthfbw4L9oydGCqmx+HQoJW77g8Qp0QD21CMSmGTZ6Lmv1n6t12oW6w6
+ q+mbI9bgfaBT+1DkCamwCR6N+4A68pncvQCIgpM2U8TsQwYSuNxqaHr38+yoUJqg1C1pXDICkPq
+ o9oghdC9DdBpy9rVW/wgXFbLw==
+X-Received: by 2002:a05:6808:c136:b0:573:7a6b:f32c with SMTP id
+ 5614622812f47-57fc630fa1dmr1018470b6e.50.1796942216434; 
+ Thu, 10 Dec 2026 14:36:56 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4fadf54167dsm361260fac.15.2026.12.10.14.36.53
+ 586e51a60fabf-4fadf54167dsm361260fac.15.2026.12.10.14.36.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 14:36:54 -0800 (PST)
+ Thu, 10 Dec 2026 14:36:55 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 15:35:04 -0700
-Subject: [PATCH v2 5/9] net: sun8i-emac: add H616 EMAC1 support
+Date: Thu, 10 Dec 2026 15:35:05 -0700
+Subject: [PATCH v2 6/9] nvmem: add node-based cell lookup helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-5-8a9d94a39df9@gmail.com>
+Message-Id: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-6-8a9d94a39df9@gmail.com>
 References: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-0-8a9d94a39df9@gmail.com>
 In-Reply-To: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-0-8a9d94a39df9@gmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -186,43 +186,163 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The H616 second Ethernet MAC uses the H6-family controller with
-RMII support, but its syscon control register is at offset 0x34 rather
-than the first MAC's offset.
+Some firmware-described consumers do not have a corresponding
+driver-model device. They still need to resolve named NVMEM cells from
+their own device-tree node.
 
-Add the dedicated compatible and variant data so Linux-compatible
-H616 EMAC1 nodes can bind.
+Factor the existing index and name lookups through node-based
+helpers, while retaining the device-based interfaces as wrappers.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/net/sun8i_emac.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/misc/nvmem.c | 36 ++++++++++++++++++++++++------------
+ include/nvmem.h      | 41 +++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 65 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/net/sun8i_emac.c b/drivers/net/sun8i_emac.c
-index 29562e14e16..30e3553647f 100644
---- a/drivers/net/sun8i_emac.c
-+++ b/drivers/net/sun8i_emac.c
-@@ -918,6 +918,11 @@ static const struct emac_variant emac_variant_h6 = {
- 	.support_rmii		= true,
- };
+diff --git a/drivers/misc/nvmem.c b/drivers/misc/nvmem.c
+index 33e80858565..736b59bffec 100644
+--- a/drivers/misc/nvmem.c
++++ b/drivers/misc/nvmem.c
+@@ -95,8 +95,8 @@ static int nvmem_get_device(ofnode node, struct nvmem_cell *cell)
+ 	return -ENODEV;
+ }
  
-+static const struct emac_variant emac_variant_h616_emac1 = {
-+	.syscon_offset		= 0x34,
-+	.support_rmii		= true,
-+};
+-int nvmem_cell_get_by_index(struct udevice *dev, int index,
+-			    struct nvmem_cell *cell)
++int nvmem_cell_get_by_index_nodev(ofnode node, int index,
++				  struct nvmem_cell *cell)
+ {
+ 	fdt_addr_t offset;
+ 	fdt_size_t size = FDT_SIZE_T_NONE;
+@@ -104,10 +104,8 @@ int nvmem_cell_get_by_index(struct udevice *dev, int index,
+ 	struct ofnode_phandle_args args;
+ 	ofnode par;
+ 
+-	dev_dbg(dev, "%s: index=%d\n", __func__, index);
+-
+-	ret = dev_read_phandle_with_args(dev, "nvmem-cells", NULL, 0, index,
+-					 &args);
++	ret = ofnode_parse_phandle_with_args(node, "nvmem-cells", NULL, 0,
++					     index, &args);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -131,16 +129,30 @@ int nvmem_cell_get_by_index(struct udevice *dev, int index,
+ 	return 0;
+ }
+ 
+-int nvmem_cell_get_by_name(struct udevice *dev, const char *name,
+-			   struct nvmem_cell *cell)
++int nvmem_cell_get_by_index(struct udevice *dev, int index,
++			    struct nvmem_cell *cell)
+ {
+-	int index;
++	dev_dbg(dev, "%s: index=%d\n", __func__, index);
+ 
+-	dev_dbg(dev, "%s, name=%s\n", __func__, name);
++	return nvmem_cell_get_by_index_nodev(dev_ofnode(dev), index, cell);
++}
 +
- static const struct udevice_id sun8i_emac_eth_ids[] = {
- 	{ .compatible = "allwinner,sun8i-a83t-emac",
- 	  .data = (ulong)&emac_variant_a83t },
-@@ -931,6 +936,8 @@ static const struct udevice_id sun8i_emac_eth_ids[] = {
- 	  .data = (ulong)&emac_variant_a64 },
- 	{ .compatible = "allwinner,sun50i-h6-emac",
- 	  .data = (ulong)&emac_variant_h6 },
-+	{ .compatible = "allwinner,sun50i-h616-emac1",
-+	  .data = (ulong)&emac_variant_h616_emac1 },
- 	{ }
- };
++int nvmem_cell_get_by_name_nodev(ofnode node, const char *name,
++				 struct nvmem_cell *cell)
++{
++	int index;
  
+-	index = dev_read_stringlist_search(dev, "nvmem-cell-names", name);
++	index = ofnode_stringlist_search(node, "nvmem-cell-names", name);
+ 	if (index < 0)
+ 		return index;
+ 
+-	return nvmem_cell_get_by_index(dev, index, cell);
++	return nvmem_cell_get_by_index_nodev(node, index, cell);
++}
++
++int nvmem_cell_get_by_name(struct udevice *dev, const char *name,
++			   struct nvmem_cell *cell)
++{
++	dev_dbg(dev, "%s, name=%s\n", __func__, name);
++
++	return nvmem_cell_get_by_name_nodev(dev_ofnode(dev), name, cell);
+ }
+diff --git a/include/nvmem.h b/include/nvmem.h
+index e6a8a98828b..94205fc2763 100644
+--- a/include/nvmem.h
++++ b/include/nvmem.h
+@@ -6,6 +6,7 @@
+ #ifndef NVMEM_H
+ #define NVMEM_H
+ 
++#include <dm/ofnode.h>
+ #include <linux/errno.h>
+ 
+ /**
+@@ -85,6 +86,20 @@ int nvmem_cell_write(struct nvmem_cell *cell, const void *buf, size_t size);
+ int nvmem_cell_get_by_index(struct udevice *dev, int index,
+ 			    struct nvmem_cell *cell);
+ 
++/**
++ * nvmem_cell_get_by_index_nodev() - Get an NVMEM cell from an ofnode
++ * @node: Device-tree node that uses the NVMEM cell
++ * @index: Index of the cell in nvmem-cells
++ * @cell: Cell to initialize
++ *
++ * This is the node-based form of nvmem_cell_get_by_index(), for consumers
++ * which do not have a corresponding driver-model device.
++ *
++ * Return: 0 on success or a negative error code on failure
++ */
++int nvmem_cell_get_by_index_nodev(ofnode node, int index,
++				  struct nvmem_cell *cell);
++
+ /**
+  * nvmem_cell_get_by_name() - Get an nvmem cell from a given device and name
+  * @dev: The device that uses the nvmem cell
+@@ -106,6 +121,20 @@ int nvmem_cell_get_by_index(struct udevice *dev, int index,
+ int nvmem_cell_get_by_name(struct udevice *dev, const char *name,
+ 			   struct nvmem_cell *cell);
+ 
++/**
++ * nvmem_cell_get_by_name_nodev() - Get a named NVMEM cell from an ofnode
++ * @node: Device-tree node that uses the NVMEM cell
++ * @name: Name in the nvmem-cell-names property
++ * @cell: Cell to initialize
++ *
++ * This is the node-based form of nvmem_cell_get_by_name(), for consumers
++ * which do not have a corresponding driver-model device.
++ *
++ * Return: 0 on success or a negative error code on failure
++ */
++int nvmem_cell_get_by_name_nodev(ofnode node, const char *name,
++				 struct nvmem_cell *cell);
++
+ #else /* CONFIG_NVMEM */
+ 
+ static inline int nvmem_cell_read(struct nvmem_cell *cell, void *buf, int size)
+@@ -125,12 +154,24 @@ static inline int nvmem_cell_get_by_index(struct udevice *dev, int index,
+ 	return -ENOSYS;
+ }
+ 
++static inline int nvmem_cell_get_by_index_nodev(ofnode node, int index,
++						struct nvmem_cell *cell)
++{
++	return -ENOSYS;
++}
++
+ static inline int nvmem_cell_get_by_name(struct udevice *dev, const char *name,
+ 					 struct nvmem_cell *cell)
+ {
+ 	return -ENOSYS;
+ }
+ 
++static inline int nvmem_cell_get_by_name_nodev(ofnode node, const char *name,
++					       struct nvmem_cell *cell)
++{
++	return -ENOSYS;
++}
++
+ #endif /* CONFIG_NVMEM */
+ 
+ #endif /* NVMEM_H */
 
 -- 
 2.53.0
