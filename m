@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C6B6606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 12:58:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E0A4606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 12:58:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Mk1X3nld;
-	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=Yrsejy4Z
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0yVxZdxq;
+	dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=FbfBSdxH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 01B25605AC;
-	Thu, 10 Dec 2026 12:58:06 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 4A5B781EDA;
+	Thu, 10 Dec 2026 12:58:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id u5iw44PPli7v; Thu, 10 Dec 2026 12:58:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4F67160684
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796907485;
-	b=VdxUGm2BpY88v3xwyURRA287o+YsXPDkrNM4XKRY4UBoZsuYcgJQ+KpZYI2FD+DHucQ3
-	 NdLBdD9tm/V2i1erc/mgI1o3ry0YRhIuFbrdGCC0fzXmNzuYhvA+YsycdoC3orx1sJ/hu
-	 R/qQc1l8sFKnLH4ZI9pIxE2siFxnidown3uMpMr2xCQrGsVVikwAxlGybPcjU07fLUUxx
-	 x5oNrSRqIWRvJlfCL5MUlx1CpjWtdlN0BSr4Czs9zqE5SJyx1tbwrcnaCiNS+FZ9MlFu1
-	 TpqWJqA3K7HxpEIyjkYFS+hwbgKbYCIYRoYAG+6cTeFQoI+z0/h16PG+si++jWX5utA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id d-MnaMHyr4UU; Thu, 10 Dec 2026 12:58:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 19A3E81EA1
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796907487;
+	b=QwRDVE/x6l2DJj4nZxu9FV2MlCM4NNJQwwFNqOSPUaknFxQ8DGMkQiM78QTrM2SmhErz
+	 jutwFebB+7i9sDmZ6ElIMC2iFGMsE3xy+kfYHmQrw1VA5kQn7nrmeM4/B8JtjGTjTWTA+
+	 tiA85mOU5RO01cfx8IUGoQCFScaoakj9D/D7tYyPh/F2kzUgjaomoXeIXyEtwVLsLEEZ1
+	 wlo8lD64CJoetrh8ZXo4Npk29evm3wANkmkIVc61g9N7WLO+CKVIcV6tbxzXd7Bj7GZXJ
+	 gSG5BP6NuKezBKvhxR2jg9EYOGIhFMz3W4zsZ5vejC0ybX/fooC+lezClUqdWlSH+yA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796907485;
+	c=relaxed/relaxed; t=1796907487;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,84 +32,81 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:To:Cc:X-Mailer:X-Virus-Scanned:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=5vETV181ke7KUE/3mvv9kAhSBGycDqKZyDehvO4pa2Q=;
-	b=o3HN4zLd8uZHPCkgNMrANNXE6cAmmPybzSyiG34cYqdy3Dex39YIFCeF4wPls+JkjoLg
-	 +z4CFILFidb22FlBu9e2rfMdTPwh5Rgajs/sCut69uRbxJn9S8EjqO9xzzAFS26U9CtxC
-	 Uj04TzY4rjSv+pWRifEIf3tvwZFZ+XHByrIjN38FcHxkturdIcZUWhdxU7mEEjR2Y0H5s
-	 vqg2x3XmoKfQPXT8c4D/4vnsma0evPVZzhUHj6joaAJWNrahpBZKcdIKX9WDYVmnk/C+E
-	 XH+F9iKIHNlMqPWsKBEI/vtl7GGyL7PIwzgMnrkLa2HV6pYKBnUGzkpzDXzlneYSlWA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=ew.tq-group.com;
-	dkim=pass header.d=ew.tq-group.com header.i=@ew.tq-group.com header.a=rsa-sha256 header.s=default2602 header.b=Yrsejy4Z;
+	bh=a/TZG4xb0WWJFB8X8VNCckCMfoxyJ00Nt4Gs/7cGfs0=;
+	b=JS3Ss9FYgzeYO3EU9tRDGVFLjfL4Uqk2CgKU9SMZnK3ENgFWymKLl3/h3zxdFyroibfx
+	 ZAxPCaGkl+66aF1pvujxEtnV9tYAq0KBqDe2lsPGkofJYw3/G5WXFgrJM88uI0qZ+aiOE
+	 sodaKL5r5SrvU+4WhGBH7ROc3qgq+rSw1ZVHvXumdls1H16eYxggq02IpthXaImP6Fdmw
+	 c8FkEq5pRX0F2/p0ReE+rPVBmGL8X7U+ASKWQFJHnLIb5HQJNNQtppTgnA5H9I+16Ouuq
+	 B7WRqI/IwvPCFB3zUHihwttEeTS0xZYI/Uq8vS/MbFB5ZE4wIiLxe0ZN/O+hBhd8A4w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796907485;
-	bh=5vETV181ke7KUE/3mvv9kAhSBGycDqKZyDehvO4pa2Q=;
+	d=lists.u-boot-project.org; s=default; t=1796907487;
+	bh=a/TZG4xb0WWJFB8X8VNCckCMfoxyJ00Nt4Gs/7cGfs0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Mk1X3nldhmYKt+8zHixOus9PzzYPRiYMb71lbI/m5QqIxvaXAlPbZnkRFhvhyoqUS
-	 IwWoCQq3BjW6RUxmIx5E1cTeEZmbvhpyk5EOhWgREUgECak4obhwWrepRENv9nt3KA
-	 CRSrkLwZXaV1/ZIwkJP9+3xMtIuLHUNNTT2DwNGMeIJZVnMulkDWtE8FEd41JFniGz
-	 qDGsn6l1NMGk7q0Vn5HjfTh7dVonctDJ+Bu7w8vlKZWB885OPrZWNEyqqMMpnBkqeG
-	 GBcxufx190pUoa44WtFb/04cOf+WWh5DlE6OwFzfVz/X8LvwMlv7ELadOjj5OgiYjg
-	 83gactv0Li3HQ==
+	b=0yVxZdxq9fP06t9hB4BjMFRrCvCZcXmF8GUqygY+bdoJ7XSlHMEJF6lcyN/td9EWA
+	 U3oJFZ1uDUJnq1A2eq8HTmSyzWPTF4gBbJc/9T1NNHhxU65WSXSwiaU4stEZpZQ/cf
+	 MWJ+D/1q89i3yHdDqm4EK1mnVXg4rqAIrFkTORNht7PwjkJWT8F8yrkWLZKqI6p8m1
+	 YUwdIV1zguZt0y2gR84jnXkzbjDPH35Lb7gTK5gVNOo0oePFglXkW2i1d5OpF6qPnx
+	 FMRadl+lp+PcvP1xTEPAU8yh2owVBfLiXgWPsjwaZ0uILCq0/B2KEnAY9FDVPgLdhA
+	 ct0qqM5w/LHFg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4F67160684;
-	Thu, 10 Dec 2026 12:58:05 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 8473F778
+	by smtp1.osuosl.org (Postfix) with ESMTP id 19A3E81EA1;
+	Thu, 10 Dec 2026 12:58:07 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id B7AE7478
  for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 12:58:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 66FFA60697
+ by smtp4.osuosl.org (Postfix) with ESMTP id A937D40AF1
  for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 12:58:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id evAybiCmlin0 for <u-boot@lists.u-boot-project.org>;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id NNwlQNyEvDFk for <u-boot@lists.u-boot-project.org>;
  Thu, 10 Dec 2026 12:58:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3E6C1605D3
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=188.40.3.216
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3EF1E40BBC
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=188.40.3.216
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=188.40.3.216;
  helo=www537.your-server.de; envelope-from=max.merchel@ew.tq-group.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=ew.tq-group.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=ew.tq-group.com header.i=@ew.tq-group.com
- header.a=rsa-sha256 header.s=default2602 header.b=Yrsejy4Z
+ header.a=rsa-sha256 header.s=default2602 header.b=FbfBSdxH
 Received: from www537.your-server.de (www537.your-server.de [188.40.3.216])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3E6C1605D3
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3EF1E40BBC
  for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 12:58:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
  d=ew.tq-group.com; s=default2602; h=Cc:To:In-Reply-To:References:Message-Id:
  Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
  Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
  :Resent-To:Resent-Cc:Resent-Message-ID;
- bh=5vETV181ke7KUE/3mvv9kAhSBGycDqKZyDehvO4pa2Q=; b=Yrsejy4ZlwJEDOcPfvdePSugk4
- 7TNko+XtJD3U7CLhbNWCrf9g7Nja0Ts1fvsPe1Xr2SNEXQXkBpmlYtR9dMORPUU5v9tr/BuSeB5Fl
- +XtVzpRN5UgOwJqf5Aztl/wb5wII6YcwgmfaYSCu1WreFA02q7MyLMXy2jTRQsEPYEFa8nZrplegQ
- jfuUCom3FUsHRgew83tHxltCJoXvyrLoqGxcEjpcicnRJZ2Rqb2f76M53fDhaYCY3TPBqooDncY/+
- Ly8g8LFhew1KzesqJyD7c9fcHIir9Gc9eUJi5J222R8htJbn1mk2So1p8iY4cuPtVBqMX02u/kExt
- Gj+j4sxA==;
+ bh=a/TZG4xb0WWJFB8X8VNCckCMfoxyJ00Nt4Gs/7cGfs0=; b=FbfBSdxHt/+qDrxFsrrg5JupxU
+ u8/NqbkL5pF7kGGDR+hPdjYID52BFTw/LuCzEX7Gq0MCMzYQvlEoBwYwxYGvtY9WuBEkZHbFiBTEP
+ l/cSFFFiCn8zgxMMs0funjqiWREJ3mAurgJCsxv2SKbOWr1FVfkyeY2mf/WvrPJR1jnO4/3SYP1al
+ 090ng9spQrQ2y0GeIIYY3uZ40hj66QbmVNjR5qnmUbvM6W33OyUVLrdKACkBq4mmzTwECgIM1Y3pi
+ Gck896h6uHxq+FPQlQTPQX0V39Ile42WZzryrN5S+PPXjI0tgvyRXvuY6YsQQfUJ70WZla4kTEVEU
+ P5rtfEbQ==;
 Received: from sslproxy03.your-server.de ([88.198.220.132])
  by www537.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
  (Exim 4.96.2) (envelope-from <Max.Merchel@ew.tq-group.com>)
- id 1xbdig-000Gvk-0d; Thu, 10 Dec 2026 13:57:57 +0100
+ id 1xbdig-000Gvr-2A; Thu, 10 Dec 2026 13:57:57 +0100
 Received: from localhost ([127.0.0.1])
  by sslproxy03.your-server.de with esmtpsa (TLS1.3) tls TLS_AES_256_GCM_SHA384
  (Exim 4.96) (envelope-from <Max.Merchel@ew.tq-group.com>)
- id 1xbdie-000O7g-2n; Thu, 10 Dec 2026 13:57:56 +0100
+ id 1xbdif-000O7g-1N; Thu, 10 Dec 2026 13:57:57 +0100
 From: Max Merchel <Max.Merchel@ew.tq-group.com>
-Date: Thu, 10 Dec 2026 13:57:47 +0100
-Subject: [PATCH v2 1/3] boards: tqma6_mba6: Check environment configuration
- before returning values
+Date: Thu, 10 Dec 2026 13:57:49 +0100
+Subject: [PATCH v2 3/3] doc: board: Add TQMa6 README
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-tqma6-uuu-v2-1-611aaa9820cc@ew.tq-group.com>
+Message-Id: <20261210-tqma6-uuu-v2-3-611aaa9820cc@ew.tq-group.com>
 References: <20261210-tqma6-uuu-v2-0-611aaa9820cc@ew.tq-group.com>
 In-Reply-To: <20261210-tqma6-uuu-v2-0-611aaa9820cc@ew.tq-group.com>
 To: u-boot@lists.u-boot-project.org, u-boot@ew.tq-group.com
@@ -136,64 +133,181 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Check whether the corresponding environment configuration is enabled before
-returning a value that is only available with that configuration.
+- Convert the old documentation to RST format
+- Add basic hardware information
+- Add important notes on using USB Ethernet
+- Add a link to the TQ Support Wiki for further information
 
 Signed-off-by: Max Merchel <Max.Merchel@ew.tq-group.com>
-
 ---
-Changes in v2:
-    - Fix SPL hang during boot from MMC/SPI.
----
- board/tq/tqma6/tqma6_mba6.c | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ board/tq/tqma6/README  |  38 ------------------
+ doc/board/tq/index.rst |   1 +
+ doc/board/tq/tqma6.rst | 102 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 103 insertions(+), 38 deletions(-)
 
-diff --git a/board/tq/tqma6/tqma6_mba6.c b/board/tq/tqma6/tqma6_mba6.c
-index 136c75b6dc8..482fc91d8f7 100644
---- a/board/tq/tqma6/tqma6_mba6.c
-+++ b/board/tq/tqma6/tqma6_mba6.c
-@@ -111,12 +111,15 @@ enum env_location env_get_location(enum env_operation op, int prio)
- 	u32 bmode = imx6_src_get_boot_mode();
- 	u8 imx6_bmode = (bmode & IMX6_BMODE_MASK) >> IMX6_BMODE_SHIFT;
+diff --git a/board/tq/tqma6/README b/board/tq/tqma6/README
+deleted file mode 100644
+index bd2466c60a2..00000000000
+--- a/board/tq/tqma6/README
++++ /dev/null
+@@ -1,38 +0,0 @@
+-U-Boot for the TQ-Systems TQMa6 modules
+-
+-This file contains information for the port of
+-U-Boot to the TQ-Systems TQMa6 modules.
+-
+-1. Boot source
+---------------
+-
+-The following boot source is supported:
+-
+-- SD/eMMC
+-- SPI NOR
+-
+-2. Building
+-------------
+-
+-To build U-Boot for the TQ-Systems TQMa6 modules:
+-
+-	make tqma6<x>_<baseboard>_<boot>_config
+-	make
+-
+-x is a placeholder for the CPU variant
+-q - means i.MX6Q/D: TQMa6Q (i.MX6Q) and TQMa6D  (i.MX6D)
+-dl - means i.MX6DL: TQMa6DL  (i.MX6DL)
+-s - means i.MX6S: TQMa6S  (i.MX6S)
+-
+-baseboard is a placeholder for the boot device
+-mmc - means eMMC
+-spi - mean SPI NOR
+-
+-This gives the following configurations:
+-
+-tqma6q_mba6_mmc_config
+-tqma6q_mba6_spi_config
+-tqma6dl_mba6_mmc_config
+-tqma6dl_mba6_spi_config
+-tqma6s_mba6_mmc_config
+-tqma6s_mba6_spi_config
+diff --git a/doc/board/tq/index.rst b/doc/board/tq/index.rst
+index 775957474e7..f1f60181fa5 100644
+--- a/doc/board/tq/index.rst
++++ b/doc/board/tq/index.rst
+@@ -9,5 +9,6 @@ TQ-Systems
+ .. toctree::
+    :maxdepth: 2
  
-+	if (prio)
-+		return ENVL_UNKNOWN;
++   tqma6
+    tqma6ul
+    tqma7
+diff --git a/doc/board/tq/tqma6.rst b/doc/board/tq/tqma6.rst
+new file mode 100644
+index 00000000000..cb4dc9e0146
+--- /dev/null
++++ b/doc/board/tq/tqma6.rst
+@@ -0,0 +1,102 @@
++.. SPDX-License-Identifier: GPL-2.0-or-later or CC-BY-4.0
 +
- 	switch (imx6_bmode) {
- 	case IMX6_BMODE_SD:
- 	case IMX6_BMODE_ESD:
- 	case IMX6_BMODE_MMC:
- 	case IMX6_BMODE_EMMC:
--		if (prio == 0)
-+		if (IS_ENABLED(CONFIG_ENV_IS_IN_MMC))
- 			return ENVL_MMC;
- 		break;
- 	case IMX6_BMODE_SERIAL_ROM:
-@@ -127,20 +130,19 @@ enum env_location env_get_location(enum env_operation op, int prio)
- 		case IMX6_BMODE_ECSPI3:
- 		case IMX6_BMODE_ECSPI4:
- 		case IMX6_BMODE_ECSPI5:
--			if (prio == 0)
-+			if (IS_ENABLED(CONFIG_ENV_IS_IN_SPI_FLASH))
- 				return ENVL_SPI_FLASH;
- 			break;
- 		default:
--			if (prio == 0)
--				return ENVL_NOWHERE;
- 			break;
- 		}
- 	default:
--		if (prio == 0)
--			return ENVL_NOWHERE;
- 		break;
- 	}
- 
-+	if (IS_ENABLED(CONFIG_ENV_IS_NOWHERE))
-+		return ENVL_NOWHERE;
++.. Copyright (c) 2014-2026 TQ-Systems GmbH <u-boot@ew.tq-group.com>,
++.. D-82229 Seefeld, Germany.
 +
- 	return ENVL_UNKNOWN;
- }
- 
++########################################
++U-Boot for the TQ-Systems TQMa6x modules
++########################################
++
++The following hardware revisions are supported:
++
++Modules:
++
+++--------+---------------------+
++| TQMa6x | REV.020x - Rev.040x |
+++--------+---------------------+
++
++Mainboards:
++
+++--------+----------+
++| MBa6x  | REV.020x |
+++--------+----------+
++
++Hardware on TQMa6x SOM
++
++- eMMC (optional)
++- RTC (optional)
++- PMIC
++- SPI-NOR (optional)
++- EEPROM
++- Temperature sensor (optional)
++- RAM (512 MiB / 1 GiB /2 GiB)
++
++Supported hardware on Starterkit MBa6x:
++
++- 2 Ethernet PHY connected to FEC0 / USB
++- SD-card slot
++- UART
++- USB
++
++***************
++Important notes
++***************
++
++MBa6x:
++
++- USB Ethernet (LAN9500 / X12) is only usable after ``usb start`` and with valid MAC in ``eth1addr`` environment variable.
++  - The MAC address can be read from the EEPROM of the MBa6.
++
++***********
++Boot source
++***********
++
++- SD/eMMC
++- USB/SDP (with NXP UUU tool)
++- SPI NOR
++
++********
++Building
++********
++
++To build U-Boot for the TQ-Systems TQMa6 modules:
++
++.. code-block:: bash
++
++	make <som>_<baseboard>_[<boot>_]defconfig
++	make
++
++
++**som**  is a placeholder for the module base variant:
++
+++---------+-------------------+------------+------------+
++| SOM     | TQ SOM            | CPU        | RAM size   |
+++---------+-------------------+------------+------------+
++| tqma6qp | TQMa6QP / TQMa6DP | i.MX6QP/DP | 1 GiB      |
+++---------+-------------------+------------+------------+
++| tqma6q  | TQMa6Q / TQMa6D   | i.MX6Q/D   | 1 / 2 GiB  |
+++---------+-------------------+------------+------------+
++| tqma6dl | TQMa6U            | i.MX6DL    | 1 / 2 GiB  |
+++---------+-------------------+------------+------------+
++| tqma6s  | TQMa6S            | i.MX6S     | 512 MiB    |
+++---------+-------------------+------------+------------+
++
++**baseboard** is a placeholder for the mainboard to compile for:
++
+++------+---------+
++| mba6 | MBa6x   |
+++------+---------+
++
++**boot** is a optional placeholder for the boot device:
++
+++------+-------------+
++|      | SD/eMMC/SPI |
+++------+-------------+
++| uuu  | USB/SDP     |
+++------+-------------+
++
++************
++Support Wiki
++************
++
++See `TQ Embedded Wiki for TQMa6x <https://support.tq-group.com/en/arm/tqma6x>`_.
 
 -- 
 2.53.0
