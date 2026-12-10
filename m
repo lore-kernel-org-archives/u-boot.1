@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB43606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 11:14:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49DAD606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 11:14:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=udj3lieC;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KyM/QOI4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tx0i5IR5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fc7JhyaR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4203540BCC;
-	Thu, 10 Dec 2026 11:14:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 234F640C3C;
+	Thu, 10 Dec 2026 11:14:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7Z1rQATr9ziO; Thu, 10 Dec 2026 11:14:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4F26840C26
+ id xbRL7LKOj34X; Thu, 10 Dec 2026 11:14:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 79F5040C2B
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796901256;
-	b=i4tsK4/8mUSbbRrajGiB9FRQNz2Q/2lFdC26eYrMOSXEoOsz2EyNBrXR89uSJr7TlDTb
-	 FmqfcLPJdjrytucmHqRO59vjwLmiMtvnpat0KikjN4wvmrCAB0a0WrX0oztQdnNgfd4JY
-	 mbnPG9Ur5/rnrrJCRp3F1YzyxS5l5UiDa5qv67GvcZ3f30OmAcFq7U30pWXVgT8waVLk3
-	 O4v6RBCuDaUX40BNIH+CrChjhd4/v+3/QQmoFLV7tU8NhmD+o7NCpJNMhoTcSg0TK20iR
-	 qrtJ0teN3+E8BsRwg/+EqZ0AdS4SyCAuF/a0r1jVDSh54t7nqsViOvJX45lXmmLfTPg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796901260;
+	b=nl4iH9DQOgXUzLt8fwp7y7nZq7kWwBMPGE9W7CwpWtYe5RJGb8SVvz0yX7XkN+rRKY6B
+	 6TwldXTn7abSFyInd3WhDFPVGazTsyniF9o6HaEAH3WOo1sCW6A7bPNiuBoZ+x4T/1Oke
+	 EE//z7kF3CAydKlkfmDBincmkywMkrpzKzIj5D8GHqVh3Z0FFOpWk0zoIe7yYK+4sQUsg
+	 TKgebZ2mypH90Yy9bo8Bbm3bE/yt90jPLYDaGzak5gnCPrQhU5DUtRt5MIwFyTrFBasrj
+	 ujPBb2Xd3bhf8yH3mFvwvR+fB5J+HYVQpxk9upGBzo2sw182P6/pzHmAGtK0gLYdOwQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796901256;
+	c=relaxed/relaxed; t=1796901260;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,103 +32,103 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=TfcXdPIOl58u48UdMtb6wgASIlOBPjGwditmz5H54Wg=;
-	b=HRptTdz+Se1QCen+tZQRKKyra2EuMxmMQqtnkkmaY8nKnO2e5tKOp9zyVfDQ6bH5Awt9
-	 xYstdGU0YMQ+BIcH/M1rB0+Id9dLAX7bfgon6oN/v3WoFVdq05aDwxmeJqmT4Y4iPmyES
-	 QSicl/YwHq2ZYxCuLzMdJl2tx5cHi/eJaI68k49TWLOqNgrSomBgZkRszpfQHTXZiET9N
-	 sSQxC0c7EU3QSeN5yYP+FX04w8j7zKiCZ3/JVAC4Z8LXL6kKiOAUDy0LDiIjpTGN80ZtT
-	 LfZF/jCNT6iD/jpnD08eu6T/SzSxj8bHKZSA0VL1j+LNe9RGzlBVyVLtDi1vJpXF7Kg==
+	bh=I2cRZLYoizp9sagP6ffYgeFwRP+fap4bxLAtVcZr9BI=;
+	b=JrIhAt+R/RwLGUmYR9ueVkQ8noj0ACmHG4uPHcE02ulR+0R2z+fRBNSYnyHcYT64q4PP
+	 UBoEYyDVoYXpYrllvlyrdBU5Q6WEGMdGe3Q533lOt1iM7OmkHkODKxTX00qHu3ddaZMze
+	 xbrKfUDd3ta087jn27twmOrrDsBKeWk5wZ+rOPwooVqT2eQnrdjw0Tk4qynRJJNki2GKm
+	 +L5M/XlULrQHSYmJsHrKYo17WBGsaCi2yYkQoQM9OZpz3ozcvl2BNTDo8GGhsgjSO9hP7
+	 GpZa1Onp4D/LBShxR3yqZgU1AkgHLOqiPedyznhgvAPyZwZnk0xRDxNNmq4vOEkx7Qw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796901256;
-	bh=TfcXdPIOl58u48UdMtb6wgASIlOBPjGwditmz5H54Wg=;
+	d=lists.u-boot-project.org; s=default; t=1796901260;
+	bh=I2cRZLYoizp9sagP6ffYgeFwRP+fap4bxLAtVcZr9BI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=udj3lieCIopr1SNoZkMYzyKq2iQKG7tBGQfZtCoIu5zl6PjzEfWqWRk0Fum4iUhzh
-	 3jHhVUP3d3Ai6V+69ChHzBkmEjrN/AxmrHym/Jk0SPGy9FDcryLa91fx4HtOSkJykk
-	 qKGUQ1CbV/h+wB6NPWcPQarQ3oZ59B2V4mCvU73k6sn9u8gsyhWyfKJC5OXkeM6C57
-	 jUWRL3H28/pdTQw89xxw5mNkWbcIfwdtprNEGRz4qWYYKw7U8GtFY19+luA8ZQyIXM
-	 vm1w4Bj/Vqpm6BwDVGDHuIMyC85fuaiBF8eJofBSp1rpC0c151ghXpS5+i+SlXXdDL
-	 78Yn7F2UwWcIw==
+	b=tx0i5IR58jroVWZt9hjbtLdQVn5hGpg4db117fOmUiC8LoxdPKzVO5/gpWmC7tWdy
+	 Q1Tj8Bh13IZjc7KJw6HdiOaOFSgJVOq9FA76UsT0396VySXpHueWg7L5uqGfAT4o0R
+	 A2AhuGibELyBm7eStSnoTmljQYHc/Dliztc77/ChO4C9Nx3fisH7VoEDUd+8kU3PM6
+	 xGyeOWB4jHHFRMoOmi14MfukXPSbRb7e7DoQ8zew2CDKGhSHbPShLfI5tS1WhijVZz
+	 7rQVHISVOsx+5g9t2fupem5LvMBKSTRu2PTqX8R7Dzfp66LKlNKzkIrDQmcWJ6UuQC
+	 hlW0FpK8JN+DA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4F26840C26;
-	Thu, 10 Dec 2026 11:14:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 79F5040C2B;
+	Thu, 10 Dec 2026 11:14:20 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 1D523372
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:14 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 2AFF52FF
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0518E6086C
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:14 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 11594608BB
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id dnVbg9LMSkud for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 11:14:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7D876605F3
+ id Cc3gk0Z-FOVb for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 11:14:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C10B36086C
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
+ client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
  envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=KyM/QOI4
-Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
- [IPv6:2a00:1450:4864:20::42f])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7D876605F3
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:10 +0000 (UTC)
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4b52fcb410dso551023f8f.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 03:14:10 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=fc7JhyaR
+Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
+ [IPv6:2a00:1450:4864:20::32b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C10B36086C
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:14 +0000 (UTC)
+Received: by mail-wm1-x32b.google.com with SMTP id
+ 5b1f17b1804b1-4ba013938d7so16433985e9.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 03:14:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796901249; x=1797506049;
+ d=gmail.com; s=20260707; t=1796901253; x=1797506053;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=TfcXdPIOl58u48UdMtb6wgASIlOBPjGwditmz5H54Wg=;
- b=KyM/QOI4MU10/RluKhpNwksguaIRtSHOkDw9YCAIJPoZAUsMh0kcmeYKlcQSSbA0jo
- 5yXT6m0p4U0b0hDG//YrrfDTL7FinrSGp6XoeGmgFQNuKtcBxwSZ1q0Wi9QEnqfWm/tR
- G1k+1PxahOOUNIC+uAwK8q5FBlArLAgTHlcpkY8GbltFWzzTyGXGQfjonFOskldJ4CGA
- MOua2Y0cfF0CNaOfBy7ICXOqKKjeU2lb9BvXFb9ACgtEVcYLXuVhvLf2+OrXKL+UC5Mr
- 7Om0P9XAmQEjvwfco+TisJ9AKkKc+VDsgRrLurBC8rPKHT+nNAt7bLoR7/6Skn8kCCKM
- 9kGQ==
+ bh=I2cRZLYoizp9sagP6ffYgeFwRP+fap4bxLAtVcZr9BI=;
+ b=fc7JhyaRy4lG8OrLlmvPnn4F+YzlIhcbADZ9QTPJZ5LxupWTxcs4bmkB1/jALuBTdf
+ RIO4+5B7Ampy3znmT0EASsHJxrJEorG3fW//KBHndVBWvGJpDF6KpevcWhP2NHi5D0pB
+ 5o0mi7WYKW6toNx7QNU23mQwoJU7HJaLeqOEKZWA+qCwQt5ocJSzxmrzeDandL8fckbm
+ ZtHu1hl/LqowxUeSiMqRhXcyFZlsJPRKOjSENAhaZ2wu8VLL2y+9wqeSq6ys+eDOFr+f
+ royTddS8D/S9x/ahR4ItR9GianAb/sYEJ3U1f7JQC/7jOyYYaxgETmTwaLquEHr0xYW2
+ oIrQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796901249; x=1797506049;
+ d=1e100.net; s=20260707; t=1796901253; x=1797506053;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=TfcXdPIOl58u48UdMtb6wgASIlOBPjGwditmz5H54Wg=;
- b=Ab2nCVIbPmQFsNViacRiFZmkT0Az4wChvzd3/5JQqPZtGOoHtFrzQlK/eyKgTW9s5x
- orhUx0w8gw3TDlwZEheO07XbBimFFZRrgbRcEexfsqneeRZNKEllhVExTm/KT4c6V4jJ
- O9G3SPPuDCSnGGt36AEeJi07I1U7D/7SIDRPM1A2X2lSVtMXSY202B4rdzqE/aA5ivvz
- I50spvKs/6cvn99MafF7ATCRRMeaztRLs3DYqUXuT8IV/pBu0QdIV3qjIfXMO6O8uaQG
- AuNMbgBhtKuh4bouBSaJ4GEtP4ChKXl/SbdHb+Ri1TCI972bBjOlUtqnM34HLnHmERS8
- st7A==
-X-Gm-Message-State: APuU4Z+09zokErP9mJ1YFOGDxVG/BV5bV/mmHKIMxIhktsyj8+gNTSG9
- j/y1a7mECIJ4gsTfAupYYTGsQ9zXfsHtFYy46iGBBzFTqIHggeaODp21a9HHFm3PLU4=
-X-Gm-Gg: AZFdTZfwSpZiCud8cfw940SCcE9xjUWvhWrZkw1bK07C4XyUplDWFWUDKlZmdzDaZCY
- /vwaafx9e8QoVL8Omh1hie/MwNXuNjWpCCztzbpvzDEaYB1ZMgpnAW/YM9D9sNQ0LvDdYKxE5bB
- sETYNcTDTmVXrx5vv2p7FdsHSWOmSHWGlUGhrJUznFqcJvz9Qv+9lLO+TRrsvWxp6zqAxnNp/4c
- g7BHpl8T95uKQ2WxaFE0D18npPUawUOFwXUkN06MMJeNPD6zq5VFABtsd1+C6vkHxKV9nmSLrNp
- qYoniyJVeYeMcmhwH8rzzCg0uASsERZpUImh0DYhFnkhbtVJWMeUa/QLOEcM8hJUdFEAckdbnvc
- luhUVVAdg6NWgVucDkGYYxDf1dbaBfGG9grJV40wVBykPusnfh+8bAUM8R12poZ12l6n9AzbU7L
- 3EziaATcriVeqmji6IIAIvUVBdZX6CfUVgJOInTBBdeydZkHyqL0rBQ6SshPzqc3PV24qdjnTyK
- KBZl6MhMPY9sIiimd4MZt9cvtA0rYWlzkLRI5K4mnDuTOXPz/eca/zhVSf9vAJenijcRO4NtS86
- 5Oddu+z8p1cY99FwTmc+vcIKPhjtfyc7MF7BwBKqBn65ZjQUegI=
-X-Received: by 2002:a05:600c:8693:b0:4bb:7ad9:311d with SMTP id
- 5b1f17b1804b1-4bc19dc1e39mr29401915e9.19.1796901248819; 
- Thu, 10 Dec 2026 03:14:08 -0800 (PST)
+ bh=I2cRZLYoizp9sagP6ffYgeFwRP+fap4bxLAtVcZr9BI=;
+ b=v5uG02afcsrS1Cg+B2AWxwTNgm2s8HkHXYy1m+yPnurGWJ3s7uwjNaf1ODCqQZFUnK
+ 6Qlhn75C+FSDYGlArj+3gssfLhhLRkFJW/zk1w3JyZx0DvgUqsODM1cchW8fLLXRCcMr
+ k97j77wmUDUU7GxYblvC8J7lnQzv9XjLP8uinadq2gzZUMGqIILMT89ivvo8xDR7SRxQ
+ ZSfhX6w5rwUYuhVwRIVkF3QBt3eEYsmpPy5r/20NfGIt+XKsO8LWr1yQYaCK+/i4fuCE
+ IHEotAt0xWVqmWBbfn5jUkzcP7oKo57/x5K3OVFCP+ZlA2/qxKNRIlkViNV2GZUxhO9m
+ omIA==
+X-Gm-Message-State: APuU4Z+E4//rruI584c1VSROyABV4V+YmPCWHkNkX8jazalR/Qoi1gST
+ O1D4xt4mToIIhxGgxSq2qq0iVgSSIXwkecVeGPiPheRX05A7gbiNrQWBdY+HuqSYgvY=
+X-Gm-Gg: AZFdTZeLfgFmOzN+yGK963Ic7zDVgWFsOW+gAGetnntXDFcyhoObpc920ftUIHRAck5
+ CVQuUfJ41r+JhtGyRLMh0+YzoqzcZd9F6xTPxLref6sGZBdeqR7WJ25TtMtMGr80DSr0BmdAP02
+ oT12lwcTOVf6GwjOi6DZunTGrvfmQgg5ZBgWsQrWkpkIb+QolEBtSfRyXLtxIl44VLG6N8Dxj6c
+ 2IfR8bPau6d8SVXKaLNO28V39MQrgLCz0qfOHvZb6d7IRc8aT0yTaFwlNbXHfgEhkl2lNHFCNLa
+ XFXR7FnVF2KHCS8ViLlo/UK3S/TBIsWO98HDRO/MGLuEwbFREpTrQ1KB/0Gr3JRglPqh9aiMla/
+ tu3n5DiI+rQPiPBky6nWfrChKnBy1Y5fKdjacOVTY+m7lm3grezHbST3occq0KXc8fZCJ7CX9C/
+ nrslDdHFeYPV2h5Oth2WncxdzdpJ1YfpYMcrudMijfq5Gm53Ux1U3avcC6+evv8tPzMoZoUyZzn
+ SntUAqtbAUFSvI4SzXuEvOlEaQeEkzq/6MyaCtVG9XmViO6cJuYpsButi3m/4Xva9tJ+bwXlYDG
+ g29wps133/WOp7id3Y+VMujIVfxToYBFAxTISb0GkIhYGSygHwOCkoRXgho0yPPW/QympibK
+X-Received: by 2002:a05:600c:8184:b0:4bb:d46d:a400 with SMTP id
+ 5b1f17b1804b1-4bc0ed277d4mr98822595e9.25.1796901252655; 
+ Thu, 10 Dec 2026 03:14:12 -0800 (PST)
 Received: from angelo-Precision-7550 ([2.58.136.216])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e029c81365sm12676324f8f.52.2026.12.10.03.14.07
+ ffacd0b85a97d-4e029c81365sm12676324f8f.52.2026.12.10.03.14.10
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 03:14:08 -0800 (PST)
+ Thu, 10 Dec 2026 03:14:12 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, Kever Yang <kever.yang@rock-chips.com>,
@@ -143,9 +143,9 @@ Cc: Tom Rini <trini@konsulko.com>, Kever Yang <kever.yang@rock-chips.com>,
  Bastien Curutchet <bastien.curutchet@bootlin.com>,
  Carlo Caione <ccaione@baylibre.com>, Coia Prant <coiaprant@gmail.com>,
  Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [RFC PATCH v4 05/11] ARM: dts: Add the RV1103/RV1106 devicetree files
-Date: Thu, 10 Dec 2026 12:13:51 +0100
-Message-ID: <1b4114a8d94de1fbb09674ce5697363b1bd899cc.1796900951.git.angelo.compagnucci@gmail.com>
+Subject: [RFC PATCH v4 07/11] rockchip: rv1106: Add SoC support
+Date: Thu, 10 Dec 2026 12:13:53 +0100
+Message-ID: <fe728055a6d087b8a89befc3c3c104f9616e89a1.1796900951.git.angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1796900951.git.angelo.compagnucci@gmail.com>
 References: <cover.1796900951.git.angelo.compagnucci@gmail.com>
@@ -161,1518 +161,400 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Simon Glass <sjg@chromium.org>
 
-Add the SoC devicetree files for the Rockchip RV1106 and its RV1103
-package variant, based on the devicetrees in the Rockchip vendor tree,
-trimmed to the devices that U-Boot supports.
+The RV1106 is an ARM-based SoC with a single Cortex-A7 32-bit core
+which integrates NEON and FPU. It contains a built-in NPU for AI
+related applications. The RV1103 is a package variant of the RV1106
+with fewer pins.
 
-The files come from the Luckfox Pico SDK [1] at commit 824b817f8:
-rv1106-pinctrl.dtsi is a verbatim copy from its U-Boot tree
-(2017.09-based, with only the pinconf include path adjusted),
-rv1106.dtsi is a trimmed version of the same tree's file with the
-camera, codec and other vendor-only nodes removed, and rv1103.dtsi
-follows the pattern of the corresponding file in its kernel tree
-(Linux 5.10.160).
-
-The clock IDs come from the rockchip,rv1106-cru.h binding merged in
-Linux, from dts/upstream. The reset binding is not in Linux yet, so
-the SARADC and watchdog nodes have no resets property: both U-Boot
-drivers work without it.
-
-The RV1106 devicetrees are not in Linux yet. Once they are, the
-OF_UPSTREAM mechanism can be enabled and these files dropped.
-
-[1] https://github.com/LuckfoxTECH/luckfox-pico
+Add the core SoC support for it: the Kconfig and Makefile entries, the
+boot0 hook, the SoC init code (firewall setup, watchdog release and
+the pvtpll reboot workaround from the vendor tree), the syscon driver
+and the SoC u-boot.dtsi
 
 Signed-off-by: Simon Glass <sjg@chromium.org>
-Co-developed-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
-Changes in v4:
-- Use the rockchip,rv1106-cru.h clock binding merged in Linux, from
-  dts/upstream, instead of the vendor one
-- Drop the resets of the SARADC and watchdog nodes, the reset binding
-  is not in Linux yet
+(no changes since v1)
 
- arch/arm/dts/rv1103.dtsi         |   16 +
- arch/arm/dts/rv1106-pinctrl.dtsi | 1102 ++++++++++++++++++++++++++++++
- arch/arm/dts/rv1106.dtsi         |  326 +++++++++
- 3 files changed, 1444 insertions(+)
- create mode 100644 arch/arm/dts/rv1103.dtsi
- create mode 100644 arch/arm/dts/rv1106-pinctrl.dtsi
- create mode 100644 arch/arm/dts/rv1106.dtsi
+ arch/arm/dts/rv1106-u-boot.dtsi               |   4 +
+ arch/arm/include/asm/arch-rv1106/boot0.h      |  11 ++
+ arch/arm/mach-rockchip/Kconfig                |  15 +++
+ arch/arm/mach-rockchip/Makefile               |   1 +
+ arch/arm/mach-rockchip/rv1106/Kconfig         |  28 +++++
+ arch/arm/mach-rockchip/rv1106/Makefile        |  12 ++
+ arch/arm/mach-rockchip/rv1106/clk_rv1106.c    |  31 +++++
+ arch/arm/mach-rockchip/rv1106/rv1106.c        | 118 ++++++++++++++++++
+ arch/arm/mach-rockchip/rv1106/syscon_rv1106.c |  19 +++
+ board/luckfox/pico/Kconfig                    |  12 ++
+ include/configs/rv1106_common.h               |  13 ++
+ 11 files changed, 264 insertions(+)
+ create mode 100644 arch/arm/dts/rv1106-u-boot.dtsi
+ create mode 100644 arch/arm/include/asm/arch-rv1106/boot0.h
+ create mode 100644 arch/arm/mach-rockchip/rv1106/Kconfig
+ create mode 100644 arch/arm/mach-rockchip/rv1106/Makefile
+ create mode 100644 arch/arm/mach-rockchip/rv1106/clk_rv1106.c
+ create mode 100644 arch/arm/mach-rockchip/rv1106/rv1106.c
+ create mode 100644 arch/arm/mach-rockchip/rv1106/syscon_rv1106.c
+ create mode 100644 board/luckfox/pico/Kconfig
+ create mode 100644 include/configs/rv1106_common.h
 
-diff --git a/arch/arm/dts/rv1103.dtsi b/arch/arm/dts/rv1103.dtsi
+diff --git a/arch/arm/dts/rv1106-u-boot.dtsi b/arch/arm/dts/rv1106-u-boot.dtsi
 new file mode 100644
-index 00000000000..025fde5bf09
+index 00000000000..fa062c8ee84
 --- /dev/null
-+++ b/arch/arm/dts/rv1103.dtsi
-@@ -0,0 +1,16 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++++ b/arch/arm/dts/rv1106-u-boot.dtsi
+@@ -0,0 +1,4 @@
++// SPDX-License-Identifier: GPL-2.0+
++// (C) Copyright 2022 Rockchip Electronics Co., Ltd
++
++#include "rockchip-u-boot.dtsi"
+diff --git a/arch/arm/include/asm/arch-rv1106/boot0.h b/arch/arm/include/asm/arch-rv1106/boot0.h
+new file mode 100644
+index 00000000000..e132eb98116
+--- /dev/null
++++ b/arch/arm/include/asm/arch-rv1106/boot0.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ * (C) Copyright 2022 Rockchip Electronics Co., Ltd
 + */
 +
-+#include "rv1106.dtsi"
++#ifndef __ASM_ARCH_BOOT0_H__
++#define __ASM_ARCH_BOOT0_H__
 +
-+/ {
-+	compatible = "rockchip,rv1103";
++#include <asm/arch-rockchip/boot0.h>
 +
-+	aliases {
-+		/delete-property/ gpio2;
-+	};
++#endif
+diff --git a/arch/arm/mach-rockchip/Kconfig b/arch/arm/mach-rockchip/Kconfig
+index 1a2e7847c9e..cba60a535a5 100644
+--- a/arch/arm/mach-rockchip/Kconfig
++++ b/arch/arm/mach-rockchip/Kconfig
+@@ -532,6 +532,20 @@ config ROCKCHIP_RK3588
+ 	  SD3.0/MMC4.5, USB OTG 3.0, Type-C, USB 2.0, PCIe 3.0, SATA 3, Ethernet,
+ 	  SDIO3.0 I2C, UART, SPI, GPIO and PWM.
+ 
++config ROCKCHIP_RV1106
++	bool "Support Rockchip RV1106"
++	select CPU_V7A
++	select SPL_ARMV7_SET_CORTEX_SMPEN
++	select SUPPORT_SPL
++	select SPL
++	imply ROCKCHIP_COMMON_BOARD
++	help
++	  The Rockchip RV1106 is an ARM-based SoC with a single Cortex-A7
++	  32-bit core which integrates NEON and FPU. It contains a built-in
++	  NPU for AI related applications. The RV1103 is a package variant
++	  of the RV1106 with fewer pins and is also supported by this
++	  option.
++
+ config ROCKCHIP_RV1108
+ 	bool "Support Rockchip RV1108"
+ 	select CPU_V7A
+@@ -795,6 +809,7 @@ source "arch/arm/mach-rockchip/rk3528/Kconfig"
+ source "arch/arm/mach-rockchip/rk3568/Kconfig"
+ source "arch/arm/mach-rockchip/rk3576/Kconfig"
+ source "arch/arm/mach-rockchip/rk3588/Kconfig"
++source "arch/arm/mach-rockchip/rv1106/Kconfig"
+ source "arch/arm/mach-rockchip/rv1108/Kconfig"
+ source "arch/arm/mach-rockchip/rv1126/Kconfig"
+ 
+diff --git a/arch/arm/mach-rockchip/Makefile b/arch/arm/mach-rockchip/Makefile
+index d3bc0689f89..2863ab73034 100644
+--- a/arch/arm/mach-rockchip/Makefile
++++ b/arch/arm/mach-rockchip/Makefile
+@@ -47,6 +47,7 @@ obj-$(CONFIG_ROCKCHIP_RK3528) += rk3528/
+ obj-$(CONFIG_ROCKCHIP_RK3568) += rk3568/
+ obj-$(CONFIG_ROCKCHIP_RK3576) += rk3576/
+ obj-$(CONFIG_ROCKCHIP_RK3588) += rk3588/
++obj-$(CONFIG_ROCKCHIP_RV1106) += rv1106/
+ obj-$(CONFIG_ROCKCHIP_RV1108) += rv1108/
+ obj-$(CONFIG_ROCKCHIP_RV1126) += rv1126/
+ 
+diff --git a/arch/arm/mach-rockchip/rv1106/Kconfig b/arch/arm/mach-rockchip/rv1106/Kconfig
+new file mode 100644
+index 00000000000..05eafd96833
+--- /dev/null
++++ b/arch/arm/mach-rockchip/rv1106/Kconfig
+@@ -0,0 +1,28 @@
++if ROCKCHIP_RV1106
++
++config TARGET_LUCKFOX_PICO_RV1103
++	bool "LUCKFOX_PICO_RV1103"
++	help
++	  Support Luckfox's Pico series of RV1103 boards, such as the Pico
++	  Mini B. These are small, low-cost boards with 64MB of in-package
++	  DDR2, a microSD slot and a USB-C port used for both power and
++	  maskrom-mode USB download; most I/O is on castellated edge pins.
++	  The Mini B adds a 128MB Winbond SPI NAND, from which it boots.
++	  U-Boot can also run entirely from RAM over USB, with nothing
++	  written to the flash.
++
++config ROCKCHIP_BOOT_MODE_REG
++	default 0xff020200
++
++config ROCKCHIP_STIMER_BASE
++	default 0xff590020
++
++config SYS_SOC
++	default "rv1106"
++
++config SYS_MALLOC_F_LEN
++	default 0x400
++
++source "board/luckfox/pico/Kconfig"
++
++endif
+diff --git a/arch/arm/mach-rockchip/rv1106/Makefile b/arch/arm/mach-rockchip/rv1106/Makefile
+new file mode 100644
+index 00000000000..66aba9fbfe2
+--- /dev/null
++++ b/arch/arm/mach-rockchip/rv1106/Makefile
+@@ -0,0 +1,12 @@
++#
++# (C) Copyright 2022 Rockchip Electronics Co., Ltd
++#
++# SPDX-License-Identifier:     GPL-2.0+
++#
++
++obj-y += rv1106.o
++obj-y += clk_rv1106.o
++
++ifndef CONFIG_XPL_BUILD
++obj-y += syscon_rv1106.o
++endif
+diff --git a/arch/arm/mach-rockchip/rv1106/clk_rv1106.c b/arch/arm/mach-rockchip/rv1106/clk_rv1106.c
+new file mode 100644
+index 00000000000..86020c45c22
+--- /dev/null
++++ b/arch/arm/mach-rockchip/rv1106/clk_rv1106.c
+@@ -0,0 +1,31 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * (C) Copyright 2022 Rockchip Electronics Co., Ltd
++ */
++
++#include <dm.h>
++#include <syscon.h>
++#include <asm/arch-rockchip/clock.h>
++#include <asm/arch-rockchip/cru_rv1106.h>
++#include <linux/err.h>
++
++int rockchip_get_clk(struct udevice **devp)
++{
++	return uclass_get_device_by_driver(UCLASS_CLK,
++			DM_DRIVER_GET(rockchip_rv1106_cru), devp);
++}
++
++void *rockchip_get_cru(void)
++{
++	struct rv1106_clk_priv *priv;
++	struct udevice *dev;
++	int ret;
++
++	ret = rockchip_get_clk(&dev);
++	if (ret)
++		return ERR_PTR(ret);
++
++	priv = dev_get_priv(dev);
++
++	return priv->cru;
++}
+diff --git a/arch/arm/mach-rockchip/rv1106/rv1106.c b/arch/arm/mach-rockchip/rv1106/rv1106.c
+new file mode 100644
+index 00000000000..a93c3e5f2fe
+--- /dev/null
++++ b/arch/arm/mach-rockchip/rv1106/rv1106.c
+@@ -0,0 +1,118 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * (C) Copyright 2022 Rockchip Electronics Co., Ltd
++ */
++
++#include <dm.h>
++#include <spl.h>
++#include <asm/io.h>
++#include <linux/delay.h>
++
++DECLARE_GLOBAL_DATA_PTR;
++
++#define PERI_GRF_BASE			0xff000000
++#define PERI_GRF_PERI_CON1		0x0004
++
++#define PERI_SGRF_BASE			0xff070000
++#define PERI_SGRF_FIREWALL_CON0		0x0020
++#define PERI_SGRF_FIREWALL_CON1		0x0024
++#define PERI_SGRF_FIREWALL_CON2		0x0028
++#define PERI_SGRF_FIREWALL_CON3		0x002c
++#define PERI_SGRF_FIREWALL_CON4		0x0030
++#define PERI_SGRF_SOC_CON3		0x00bc
++
++#define CORE_SGRF_BASE			0xff076000
++#define CORE_SGRF_FIREWALL_CON0		0x0020
++#define CORE_SGRF_FIREWALL_CON1		0x0024
++#define CORE_SGRF_FIREWALL_CON2		0x0028
++#define CORE_SGRF_FIREWALL_CON3		0x002c
++#define CORE_SGRF_FIREWALL_CON4		0x0030
++#define CORE_SGRF_CPU_CTRL_CON		0x0040
++
++#define PMU_SGRF_BASE			0xff080000
++
++#define FW_DDR_BASE			0xff900000
++#define FW_DDR_MST3_REG			0x4c
++#define FW_SHRM_BASE			0xff910000
++#define FW_SHRM_MST1_REG		0x44
++
++#define CRU_BASE			0xff3b0000
++#define CRU_GLB_RST_CON			0x0c10
++#define CRU_PVTPLL0_CON0_L		0x1000
++#define CRU_PVTPLL0_CON1_L		0x1008
++#define CRU_PVTPLL1_CON0_L		0x1030
++#define CRU_PVTPLL1_CON1_L		0x1038
++
++#define VICRU_BASE			0xff3b4000
++#define VICRU_VISOFTRST_CON01		0x0a04
++
++#define CHIP_VER_REG			0xff020204
++#define CHIP_VER_MSK			0x7
++#define V(x)				((x) - 1)
++#define ROM_VER_REG			0xffff4ffc
++#define ROM_V2				0x30303256
++
++void board_debug_uart_init(void)
++{
++	/* The BootROM leaves the debug UART configured */
++}
++
++static void rv1106_xpl_init(void)
++{
++	/* Save the chip version to OS_REG1[2:0] */
++	if (readl(ROM_VER_REG) == ROM_V2)
++		writel((readl(CHIP_VER_REG) & ~CHIP_VER_MSK) | V(2),
++		       CHIP_VER_REG);
++	else
++		writel((readl(CHIP_VER_REG) & ~CHIP_VER_MSK) | V(1),
++		       CHIP_VER_REG);
++
++	/* Set all devices to non-secure */
++	writel(0xffff0000, PERI_SGRF_BASE + PERI_SGRF_FIREWALL_CON0);
++	writel(0xffff0000, PERI_SGRF_BASE + PERI_SGRF_FIREWALL_CON1);
++	writel(0xffff0000, PERI_SGRF_BASE + PERI_SGRF_FIREWALL_CON2);
++	writel(0xffff0000, PERI_SGRF_BASE + PERI_SGRF_FIREWALL_CON3);
++	writel(0xffff0000, PERI_SGRF_BASE + PERI_SGRF_FIREWALL_CON4);
++	writel(0x000f0000, PERI_SGRF_BASE + PERI_SGRF_SOC_CON3);
++	writel(0xffff0000, CORE_SGRF_BASE + CORE_SGRF_FIREWALL_CON0);
++	writel(0xffff0000, CORE_SGRF_BASE + CORE_SGRF_FIREWALL_CON1);
++	writel(0xffff0000, CORE_SGRF_BASE + CORE_SGRF_FIREWALL_CON2);
++	writel(0xffff0000, CORE_SGRF_BASE + CORE_SGRF_FIREWALL_CON3);
++	writel(0xffff0000, CORE_SGRF_BASE + CORE_SGRF_FIREWALL_CON4);
++	writel(0x00030002, CORE_SGRF_BASE + CORE_SGRF_CPU_CTRL_CON);
++	writel(0x20000000, PMU_SGRF_BASE);
++
++	/* Allow the eMMC and FSPI to access the secure area */
++	writel(0x00000000, FW_DDR_BASE + FW_DDR_MST3_REG);
++	writel(0xff00ffff, FW_SHRM_BASE + FW_SHRM_MST1_REG);
++
++	/* Release the watchdog */
++	writel(0x2000200, PERI_GRF_BASE + PERI_GRF_PERI_CON1);
++	writel(0x400040, CRU_BASE + CRU_GLB_RST_CON);
++
++	/*
++	 * When the venc/npu use the pvtpll, a reboot fails because the
++	 * pvtpll is reset before the venc/npu reset, so the venc/npu is
++	 * not completely reset and the system blocks when accessing the
++	 * NoC in SPL. Enable the pvtpll so that the venc/npu reset can
++	 * complete.
++	 */
++	writel(0xffff0018, CRU_BASE + CRU_PVTPLL0_CON1_L);
++	writel(0x00030003, CRU_BASE + CRU_PVTPLL0_CON0_L);
++	writel(0xffff0018, CRU_BASE + CRU_PVTPLL1_CON1_L);
++	writel(0x00030003, CRU_BASE + CRU_PVTPLL1_CON0_L);
++	udelay(2);
++}
++
++int arch_cpu_init(void)
++{
++	if (is_xpl())
++		rv1106_xpl_init();
++
++	/* Reset the sdmmc0 to prevent a power leak */
++	writel(0x30003000, VICRU_BASE + VICRU_VISOFTRST_CON01);
++	udelay(1);
++	writel(0x30000000, VICRU_BASE + VICRU_VISOFTRST_CON01);
++
++	return 0;
++}
+diff --git a/arch/arm/mach-rockchip/rv1106/syscon_rv1106.c b/arch/arm/mach-rockchip/rv1106/syscon_rv1106.c
+new file mode 100644
+index 00000000000..d669991fbc5
+--- /dev/null
++++ b/arch/arm/mach-rockchip/rv1106/syscon_rv1106.c
+@@ -0,0 +1,19 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * (C) Copyright 2022 Rockchip Electronics Co., Ltd
++ */
++
++#include <dm.h>
++#include <syscon.h>
++#include <asm/arch-rockchip/clock.h>
++
++static const struct udevice_id rv1106_syscon_ids[] = {
++	{ .compatible = "rockchip,rv1106-grf", .data = ROCKCHIP_SYSCON_GRF },
++	{ }
 +};
 +
-+/delete-node/ &gpio2;
-diff --git a/arch/arm/dts/rv1106-pinctrl.dtsi b/arch/arm/dts/rv1106-pinctrl.dtsi
-new file mode 100644
-index 00000000000..8338556dafd
---- /dev/null
-+++ b/arch/arm/dts/rv1106-pinctrl.dtsi
-@@ -0,0 +1,1102 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
-+ */
-+
-+#include <dt-bindings/pinctrl/rockchip.h>
-+#include <arm64/rockchip/rockchip-pinconf.dtsi>
-+
-+/*
-+ * This file is auto generated by pin2dts tool, please keep these code
-+ * by adding changes at end of this file.
-+ */
-+&pinctrl {
-+	adc {
-+		adc_pins: adc-pins {
-+			rockchip,pins =
-+				/* adc_in0 */
-+				<4 RK_PC0 1 &pcfg_pull_none>,
-+				/* adc_in1 */
-+				<4 RK_PC1 1 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	avs {
-+		avs_pins: avs-pins {
-+			rockchip,pins =
-+				/* avs_arm */
-+				<1 RK_PA2 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	clk {
-+		clk_32k: clk-32k {
-+			rockchip,pins =
-+				/* clk_32k */
-+				<0 RK_PA0 2 &pcfg_pull_none>;
-+		};
-+		clk_refout: clk-refout {
-+			rockchip,pins =
-+				/* clk_refout */
-+				<0 RK_PA0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	dsmaudio {
-+		dsmaudio_pins: dsmaudio-pins {
-+			rockchip,pins =
-+				/* dsmaudio_n */
-+				<1 RK_PD3 7 &pcfg_pull_none>,
-+				/* dsmaudio_p */
-+				<1 RK_PD2 7 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	emmc {
-+		emmc_bus8: emmc-bus8 {
-+			rockchip,pins =
-+				/* emmc_d0 */
-+				<4 RK_PA4 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d1 */
-+				<4 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d2 */
-+				<4 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d3 */
-+				<4 RK_PA6 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d4 */
-+				<4 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d5 */
-+				<4 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d6 */
-+				<4 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
-+				/* emmc_d7 */
-+				<4 RK_PA0 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		emmc_clk: emmc-clk {
-+			rockchip,pins =
-+				/* emmc_clk */
-+				<4 RK_PB1 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		emmc_cmd: emmc-cmd {
-+			rockchip,pins =
-+				/* emmc_cmd */
-+				<4 RK_PB0 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+	};
-+
-+	flash {
-+		flash_pins: flash-pins {
-+			rockchip,pins =
-+				/* flash_trig_out */
-+				<2 RK_PA6 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	fspi {
-+		fspi_pins: fspi-pins {
-+			rockchip,pins =
-+				/* fspi_clk */
-+				<4 RK_PB1 2 &pcfg_pull_up_drv_level_2>,
-+				/* fspi_d0 */
-+				<4 RK_PA4 2 &pcfg_pull_none>,
-+				/* fspi_d1 */
-+				<4 RK_PA3 2 &pcfg_pull_none>,
-+				/* fspi_d2 */
-+				<4 RK_PA2 2 &pcfg_pull_none>,
-+				/* fspi_d3 */
-+				<4 RK_PA6 2 &pcfg_pull_none>;
-+		};
-+
-+		fspi_cs0: fspi-cs0 {
-+			rockchip,pins =
-+				/* fspi_cs0n */
-+				<4 RK_PB0 2 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	hpmcu {
-+		hpmcum0_pins: hpmcum0-pins {
-+			rockchip,pins =
-+				/* hpmcu_jtag_tck_m0 */
-+				<1 RK_PB2 3 &pcfg_pull_none>,
-+				/* hpmcu_jtag_tms_m0 */
-+				<1 RK_PB3 3 &pcfg_pull_none>;
-+		};
-+
-+		hpmcum1_pins: hpmcum1-pins {
-+			rockchip,pins =
-+				/* hpmcu_jtag_tck_m1 */
-+				<3 RK_PA7 4 &pcfg_pull_none>,
-+				/* hpmcu_jtag_tms_m1 */
-+				<3 RK_PA6 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	i2c0 {
-+		i2c0m0_xfer: i2c0m0-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m0 */
-+				<1 RK_PA3 2 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m0 */
-+				<1 RK_PA4 2 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c0m1_xfer: i2c0m1-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m1 */
-+				<4 RK_PA1 4 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m1 */
-+				<4 RK_PA0 4 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c0m2_xfer: i2c0m2-xfer {
-+			rockchip,pins =
-+				/* i2c0_scl_m2 */
-+				<3 RK_PA4 3 &pcfg_pull_none_smt>,
-+				/* i2c0_sda_m2 */
-+				<3 RK_PA5 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c1 {
-+		i2c1m0_xfer: i2c1m0-xfer {
-+			rockchip,pins =
-+				/* i2c1_scl_m0 */
-+				<0 RK_PA5 1 &pcfg_pull_none_smt>,
-+				/* i2c1_sda_m0 */
-+				<0 RK_PA6 1 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c1m1_xfer: i2c1m1-xfer {
-+			rockchip,pins =
-+				/* i2c1_scl_m1 */
-+				<2 RK_PB0 2 &pcfg_pull_none_smt>,
-+				/* i2c1_sda_m1 */
-+				<2 RK_PB1 2 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c2 {
-+		i2c2m0_xfer: i2c2m0-xfer {
-+			rockchip,pins =
-+				/* i2c2_scl_m0 */
-+				<1 RK_PA0 2 &pcfg_pull_none_smt>,
-+				/* i2c2_sda_m0 */
-+				<1 RK_PA1 2 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c2m1_xfer: i2c2m1-xfer {
-+			rockchip,pins =
-+				/* i2c2_scl_m1 */
-+				<4 RK_PA7 4 &pcfg_pull_none_smt>,
-+				/* i2c2_sda_m1 */
-+				<4 RK_PA5 4 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c3 {
-+		i2c3m0_xfer: i2c3m0-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m0 */
-+				<2 RK_PA6 5 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m0 */
-+				<2 RK_PA7 5 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c3m1_xfer: i2c3m1-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m1 */
-+				<1 RK_PD3 3 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m1 */
-+				<1 RK_PD2 3 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c3m2_xfer: i2c3m2-xfer {
-+			rockchip,pins =
-+				/* i2c3_scl_m2 */
-+				<3 RK_PD1 3 &pcfg_pull_none_smt>,
-+				/* i2c3_sda_m2 */
-+				<3 RK_PD2 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2c4 {
-+		i2c4m0_xfer: i2c4m0-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m0 */
-+				<2 RK_PA1 5 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m0 */
-+				<2 RK_PA0 5 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c4m1_xfer: i2c4m1-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m1 */
-+				<1 RK_PC2 4 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m1 */
-+				<1 RK_PC3 4 &pcfg_pull_none_smt>;
-+		};
-+
-+		i2c4m2_xfer: i2c4m2-xfer {
-+			rockchip,pins =
-+				/* i2c4_scl_m2 */
-+				<3 RK_PC7 3 &pcfg_pull_none_smt>,
-+				/* i2c4_sda_m2 */
-+				<3 RK_PD0 3 &pcfg_pull_none_smt>;
-+		};
-+	};
-+
-+	i2s0 {
-+		i2s0_pins: i2s0-pins {
-+			rockchip,pins =
-+				/* i2s0_lrck */
-+				<2 RK_PA1 2 &pcfg_pull_none>,
-+				/* i2s0_mclk */
-+				<2 RK_PA2 2 &pcfg_pull_none>,
-+				/* i2s0_sclk */
-+				<2 RK_PA0 2 &pcfg_pull_none>,
-+				/* i2s0_sdi0 */
-+				<2 RK_PA5 2 &pcfg_pull_none>,
-+				/* i2s0_sdo0 */
-+				<2 RK_PA4 2 &pcfg_pull_none>,
-+				/* i2s0_sdo1_sdi3 */
-+				<2 RK_PA7 2 &pcfg_pull_none>,
-+				/* i2s0_sdo2_sdi2 */
-+				<2 RK_PA6 2 &pcfg_pull_none>,
-+				/* i2s0_sdo3_sdi1 */
-+				<2 RK_PA3 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	lcd {
-+		lcd_pins: lcd-pins {
-+			rockchip,pins =
-+				/* lcd_clk */
-+				<1 RK_PD3 1 &pcfg_pull_none>,
-+				/* lcd_d0 */
-+				<1 RK_PC7 1 &pcfg_pull_none>,
-+				/* lcd_d1 */
-+				<1 RK_PC6 1 &pcfg_pull_none>,
-+				/* lcd_d2 */
-+				<1 RK_PC5 1 &pcfg_pull_none>,
-+				/* lcd_d3 */
-+				<1 RK_PC4 1 &pcfg_pull_none>,
-+				/* lcd_d4 */
-+				<1 RK_PC3 1 &pcfg_pull_none>,
-+				/* lcd_d5 */
-+				<1 RK_PC2 1 &pcfg_pull_none>,
-+				/* lcd_d6 */
-+				<1 RK_PC1 1 &pcfg_pull_none>,
-+				/* lcd_d7 */
-+				<1 RK_PC0 1 &pcfg_pull_none>,
-+				/* lcd_d8 */
-+				<2 RK_PA0 3 &pcfg_pull_none>,
-+				/* lcd_d9 */
-+				<2 RK_PA1 3 &pcfg_pull_none>,
-+				/* lcd_d10 */
-+				<2 RK_PA2 3 &pcfg_pull_none>,
-+				/* lcd_d11 */
-+				<2 RK_PA3 3 &pcfg_pull_none>,
-+				/* lcd_d12 */
-+				<2 RK_PA4 3 &pcfg_pull_none>,
-+				/* lcd_d13 */
-+				<2 RK_PA5 3 &pcfg_pull_none>,
-+				/* lcd_d14 */
-+				<2 RK_PA6 3 &pcfg_pull_none>,
-+				/* lcd_d15 */
-+				<2 RK_PA7 3 &pcfg_pull_none>,
-+				/* lcd_d16 */
-+				<2 RK_PB0 3 &pcfg_pull_none>,
-+				/* lcd_d17 */
-+				<2 RK_PB1 3 &pcfg_pull_none>,
-+				/* lcd_den */
-+				<1 RK_PD0 1 &pcfg_pull_none>,
-+				/* lcd_hsync */
-+				<1 RK_PD1 1 &pcfg_pull_none>,
-+				/* lcd_vsync */
-+				<1 RK_PD2 1 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	lpmcu {
-+		lpmcum0_pins: lpmcum0-pins {
-+			rockchip,pins =
-+				/* lpmcu_jtag_tck_m0 */
-+				<1 RK_PB2 4 &pcfg_pull_none>,
-+				/* lpmcu_jtag_tms_m0 */
-+				<1 RK_PB3 4 &pcfg_pull_none>;
-+		};
-+
-+		lpmcum1_pins: lpmcum1-pins {
-+			rockchip,pins =
-+				/* lpmcu_jtag_tck_m1 */
-+				<3 RK_PA4 4 &pcfg_pull_none>,
-+				/* lpmcu_jtag_tms_m1 */
-+				<3 RK_PA5 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	mipi {
-+		mipi_pins: mipi-pins {
-+			rockchip,pins =
-+				/* mipi_lvds_ck0n */
-+				<3 RK_PC0 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck0p */
-+				<3 RK_PC1 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck1n */
-+				<3 RK_PB2 2 &pcfg_pull_none>,
-+				/* mipi_lvds_ck1p */
-+				<3 RK_PB3 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d0n */
-+				<3 RK_PC2 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d0p */
-+				<3 RK_PC3 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d1n */
-+				<3 RK_PB6 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d1p */
-+				<3 RK_PB7 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d2n */
-+				<3 RK_PB4 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d2p */
-+				<3 RK_PB5 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d3n */
-+				<3 RK_PB0 2 &pcfg_pull_none>,
-+				/* mipi_lvds_d3p */
-+				<3 RK_PB1 2 &pcfg_pull_none>,
-+				/* mipi_refclk_out0 */
-+				<3 RK_PC4 2 &pcfg_pull_none>,
-+				/* mipi_refclk_out1 */
-+				<3 RK_PC6 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmic {
-+		pmicm0_pins: pmicm0-pins {
-+			rockchip,pins =
-+				/* pmic_sleep_m0 */
-+				<0 RK_PA4 1 &pcfg_pull_none>;
-+		};
-+
-+		pmicm1_pins: pmicm1-pins {
-+			rockchip,pins =
-+				/* pmic_sleep_m1 */
-+				<0 RK_PA3 1 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pmu {
-+		pmu_pins: pmu-pins {
-+			rockchip,pins =
-+				/* pmu_debug */
-+				<1 RK_PA1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	prelight {
-+		prelight_pins: prelight-pins {
-+			rockchip,pins =
-+				/* prelight_trig_out */
-+				<2 RK_PA7 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm0 {
-+		pwm0m0_pins: pwm0m0-pins {
-+			rockchip,pins =
-+				/* pwm0_m0 */
-+				<1 RK_PA2 1 &pcfg_pull_none>;
-+		};
-+
-+		pwm0m1_pins: pwm0m1-pins {
-+			rockchip,pins =
-+				/* pwm0_m1 */
-+				<1 RK_PD2 6 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm1 {
-+		pwm1m0_pins: pwm1m0-pins {
-+			rockchip,pins =
-+				/* pwm1_m0 */
-+				<0 RK_PA4 2 &pcfg_pull_none>;
-+		};
-+
-+		pwm1m1_pins: pwm1m1-pins {
-+			rockchip,pins =
-+				/* pwm1_m1 */
-+				<4 RK_PC1 2 &pcfg_pull_none>;
-+		};
-+
-+		pwm1m2_pins: pwm1m2-pins {
-+			rockchip,pins =
-+				/* pwm1_m2 */
-+				<3 RK_PD3 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm2 {
-+		pwm2m0_pins: pwm2m0-pins {
-+			rockchip,pins =
-+				/* pwm2_m0 */
-+				<0 RK_PA1 2 &pcfg_pull_none>;
-+		};
-+
-+		pwm2m1_pins: pwm2m1-pins {
-+			rockchip,pins =
-+				/* pwm2_m1 */
-+				<2 RK_PA6 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm2m2_pins: pwm2m2-pins {
-+			rockchip,pins =
-+				/* pwm2_m2 */
-+				<1 RK_PC0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm3 {
-+		pwm3m0_pins: pwm3m0-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m0 */
-+				<0 RK_PA2 1 &pcfg_pull_none>;
-+		};
-+
-+		pwm3m1_pins: pwm3m1-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m1 */
-+				<1 RK_PB0 2 &pcfg_pull_none>;
-+		};
-+
-+		pwm3m2_pins: pwm3m2-pins {
-+			rockchip,pins =
-+				/* pwm3_ir_m2 */
-+				<1 RK_PD0 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm4 {
-+		pwm4m0_pins: pwm4m0-pins {
-+			rockchip,pins =
-+				/* pwm4_m0 */
-+				<1 RK_PA1 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm4m1_pins: pwm4m1-pins {
-+			rockchip,pins =
-+				/* pwm4_m1 */
-+				<2 RK_PA7 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm4m2_pins: pwm4m2-pins {
-+			rockchip,pins =
-+				/* pwm4_m2 */
-+				<1 RK_PC1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm5 {
-+		pwm5m0_pins: pwm5m0-pins {
-+			rockchip,pins =
-+				/* pwm5_m0 */
-+				<0 RK_PA5 3 &pcfg_pull_none>;
-+		};
-+
-+		pwm5m1_pins: pwm5m1-pins {
-+			rockchip,pins =
-+				/* pwm5_m1 */
-+				<2 RK_PB0 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm5m2_pins: pwm5m2-pins {
-+			rockchip,pins =
-+				/* pwm5_m2 */
-+				<1 RK_PC2 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm6 {
-+		pwm6m0_pins: pwm6m0-pins {
-+			rockchip,pins =
-+				/* pwm6_m0 */
-+				<0 RK_PA6 3 &pcfg_pull_none>;
-+		};
-+
-+		pwm6m1_pins: pwm6m1-pins {
-+			rockchip,pins =
-+				/* pwm6_m1 */
-+				<2 RK_PB1 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm6m2_pins: pwm6m2-pins {
-+			rockchip,pins =
-+				/* pwm6_m2 */
-+				<1 RK_PC3 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm7 {
-+		pwm7m0_pins: pwm7m0-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m0 */
-+				<1 RK_PA0 3 &pcfg_pull_none>;
-+		};
-+
-+		pwm7m1_pins: pwm7m1-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m1 */
-+				<1 RK_PB1 2 &pcfg_pull_none>;
-+		};
-+
-+		pwm7m2_pins: pwm7m2-pins {
-+			rockchip,pins =
-+				/* pwm7_ir_m2 */
-+				<3 RK_PC6 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm8 {
-+		pwm8m0_pins: pwm8m0-pins {
-+			rockchip,pins =
-+				/* pwm8_m0 */
-+				<3 RK_PA3 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm8m1_pins: pwm8m1-pins {
-+			rockchip,pins =
-+				/* pwm8_m1 */
-+				<1 RK_PC4 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm9 {
-+		pwm9m0_pins: pwm9m0-pins {
-+			rockchip,pins =
-+				/* pwm9_m0 */
-+				<3 RK_PA2 4 &pcfg_pull_none>;
-+		};
-+
-+		pwm9m1_pins: pwm9m1-pins {
-+			rockchip,pins =
-+				/* pwm9_m1 */
-+				<1 RK_PC5 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm10 {
-+		pwm10m0_pins: pwm10m0-pins {
-+			rockchip,pins =
-+				/* pwm10_m0 */
-+				<3 RK_PA4 5 &pcfg_pull_none>;
-+		};
-+
-+		pwm10m1_pins: pwm10m1-pins {
-+			rockchip,pins =
-+				/* pwm10_m1 */
-+				<1 RK_PC6 3 &pcfg_pull_none>;
-+		};
-+
-+		pwm10m2_pins: pwm10m2-pins {
-+			rockchip,pins =
-+				/* pwm10_m2 */
-+				<1 RK_PD1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	pwm11 {
-+		pwm11m0_pins: pwm11m0-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m0 */
-+				<3 RK_PA5 5 &pcfg_pull_none>;
-+		};
-+
-+		pwm11m1_pins: pwm11m1-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m1 */
-+				<1 RK_PC7 3 &pcfg_pull_none>;
-+		};
-+
-+		pwm11m2_pins: pwm11m2-pins {
-+			rockchip,pins =
-+				/* pwm11_ir_m2 */
-+				<1 RK_PD3 5 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	rtc {
-+		rtc_pins: rtc-pins {
-+			rockchip,pins =
-+				/* rtc_clko */
-+				<0 RK_PA0 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	sdmmc0: sdmmc0 {
-+		sdmmc0_bus4: sdmmc0-bus4 {
-+			rockchip,pins =
-+				/* sdmmc0_d0 */
-+				<3 RK_PA3 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d1 */
-+				<3 RK_PA2 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d2 */
-+				<3 RK_PA7 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc0_d3 */
-+				<3 RK_PA6 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc0_clk: sdmmc0-clk {
-+			rockchip,pins =
-+				/* sdmmc0_clk */
-+				<3 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc0_cmd: sdmmc0-cmd {
-+			rockchip,pins =
-+				/* sdmmc0_cmd */
-+				<3 RK_PA5 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc0_det: sdmmc0-det {
-+			rockchip,pins =
-+				/* sdmmc0_det */
-+				<3 RK_PA1 1 &pcfg_pull_up>;
-+		};
-+
-+		sdmmc0_idle_pins: sdmmc0-idle-pins {
-+			rockchip,pins =
-+				/* sdmmc0_d0 */
-+				<3 RK_PA3 1 &pcfg_pull_down>,
-+				/* sdmmc0_d1 */
-+				<3 RK_PA2 1 &pcfg_pull_down>,
-+				/* sdmmc0_d2 */
-+				<3 RK_PA7 1 &pcfg_pull_down>,
-+				/* sdmmc0_d3 */
-+				<3 RK_PA6 1 &pcfg_pull_down>,
-+				/* sdmmc0_clk */
-+				<3 RK_PA4 1 &pcfg_pull_down>,
-+				/* sdmmc0_cmd */
-+				<3 RK_PA5 1 &pcfg_pull_down>;
-+		};
-+	};
-+
-+	sdmmc1 {
-+		sdmmc1m0_bus4: sdmmc1m0-bus4 {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m0 */
-+				<2 RK_PA1 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d1_m0 */
-+				<2 RK_PA0 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d2_m0 */
-+				<2 RK_PA5 1 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d3_m0 */
-+				<2 RK_PA4 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m0_clk: sdmmc1m0-clk {
-+			rockchip,pins =
-+				/* sdmmc1_clk_m0 */
-+				<2 RK_PA2 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m0_cmd: sdmmc1m0-cmd {
-+			rockchip,pins =
-+				/* sdmmc1_cmd_m0 */
-+				<2 RK_PA3 1 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m1_bus4: sdmmc1m1-bus4 {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m1 */
-+				<1 RK_PC1 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d1_m1 */
-+				<1 RK_PC0 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d2_m1 */
-+				<1 RK_PC5 5 &pcfg_pull_up_drv_level_2>,
-+				/* sdmmc1_d3_m1 */
-+				<1 RK_PC4 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m1_clk: sdmmc1m1-clk {
-+			rockchip,pins =
-+				/* sdmmc1_clk_m1 */
-+				<1 RK_PC2 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m1_cmd: sdmmc1m1-cmd {
-+			rockchip,pins =
-+				/* sdmmc1_cmd_m1 */
-+				<1 RK_PC3 5 &pcfg_pull_up_drv_level_2>;
-+		};
-+
-+		sdmmc1m1_idle_pins: sdmmc1m1-idle-pins {
-+			rockchip,pins =
-+				/* sdmmc1_d0_m1 */
-+				<1 RK_PC1 5 &pcfg_pull_down>,
-+				/* sdmmc1_d1_m1 */
-+				<1 RK_PC0 5 &pcfg_pull_down>,
-+				/* sdmmc1_d2_m1 */
-+				<1 RK_PC5 5 &pcfg_pull_down>,
-+				/* sdmmc1_d3_m1 */
-+				<1 RK_PC4 5 &pcfg_pull_down>,
-+				/* sdmmc1_clk_m1 */
-+				<1 RK_PC2 5 &pcfg_pull_down>,
-+				/* sdmmc1_cmd_m1 */
-+				<1 RK_PC3 5 &pcfg_pull_down>;
-+		};
-+	};
-+
-+	spi0 {
-+		spi0m0_pins: spi0m0-pins {
-+			rockchip,pins =
-+				/* spi0_clk_m0 */
-+				<1 RK_PC1 4 &pcfg_pull_none>,
-+				/* spi0_miso_m0 */
-+				<1 RK_PC3 6 &pcfg_pull_none>,
-+				/* spi0_mosi_m0 */
-+				<1 RK_PC2 6 &pcfg_pull_none>;
-+		};
-+
-+		spi0m0_cs0: spi0m0-cs0 {
-+			rockchip,pins =
-+				/* spi0_cs0n_m0 */
-+				<1 RK_PC0 4 &pcfg_pull_none>;
-+		};
-+
-+		spi0m0_cs1: spi0m0-cs1 {
-+			rockchip,pins =
-+				/* spi0_cs1n_m0 */
-+				<1 RK_PD2 5 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	spi1 {
-+		spi1m0_pins: spi1m0-pins {
-+			rockchip,pins =
-+				/* spi1_clk_m0 */
-+				<4 RK_PA7 2 &pcfg_pull_none>,
-+				/* spi1_miso_m0 */
-+				<4 RK_PA0 2 &pcfg_pull_none>,
-+				/* spi1_mosi_m0 */
-+				<4 RK_PA1 2 &pcfg_pull_none>;
-+		};
-+
-+		spi1m0_cs0: spi1m0-cs0 {
-+			rockchip,pins =
-+				/* spi1_cs0n_m0 */
-+				<4 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+
-+		spi1m0_cs1: spi1m0-cs1 {
-+			rockchip,pins =
-+				/* spi1_cs1n_m0 */
-+				<1 RK_PB1 3 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	uart0 {
-+		uart0m0_xfer: uart0m0-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m0 */
-+				<0 RK_PA0 1 &pcfg_pull_up>,
-+				/* uart0_tx_m0 */
-+				<0 RK_PA1 1 &pcfg_pull_up>;
-+		};
-+
-+		uart0m1_xfer: uart0m1-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m1 */
-+				<2 RK_PB0 1 &pcfg_pull_up>,
-+				/* uart0_tx_m1 */
-+				<2 RK_PB1 1 &pcfg_pull_up>;
-+		};
-+
-+		uart0m1_ctsn: uart0m1-ctsn {
-+			rockchip,pins =
-+				/* uart0m1_ctsn */
-+				<2 RK_PA7 1 &pcfg_pull_none>;
-+		};
-+		uart0m1_rtsn: uart0m1-rtsn {
-+			rockchip,pins =
-+				/* uart0m1_rtsn */
-+				<2 RK_PA6 1 &pcfg_pull_none>;
-+		};
-+
-+		uart0m2_xfer: uart0m2-xfer {
-+			rockchip,pins =
-+				/* uart0_rx_m2 */
-+				<4 RK_PA0 3 &pcfg_pull_up>,
-+				/* uart0_tx_m2 */
-+				<4 RK_PA1 3 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart1 {
-+		uart1m0_xfer: uart1m0-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m0 */
-+				<1 RK_PA4 1 &pcfg_pull_up>,
-+				/* uart1_tx_m0 */
-+				<1 RK_PA3 1 &pcfg_pull_up>;
-+		};
-+
-+		uart1m0_ctsn: uart1m0-ctsn {
-+			rockchip,pins =
-+				/* uart1m0_ctsn */
-+				<0 RK_PA6 2 &pcfg_pull_none>;
-+		};
-+		uart1m0_rtsn: uart1m0-rtsn {
-+			rockchip,pins =
-+				/* uart1m0_rtsn */
-+				<0 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+
-+		uart1m1_xfer: uart1m1-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m1 */
-+				<2 RK_PA5 4 &pcfg_pull_up>,
-+				/* uart1_tx_m1 */
-+				<2 RK_PA4 4 &pcfg_pull_up>;
-+		};
-+
-+		uart1m1_ctsn: uart1m1-ctsn {
-+			rockchip,pins =
-+				/* uart1m1_ctsn */
-+				<2 RK_PA0 4 &pcfg_pull_none>;
-+		};
-+		uart1m1_rtsn: uart1m1-rtsn {
-+			rockchip,pins =
-+				/* uart1m1_rtsn */
-+				<2 RK_PA1 4 &pcfg_pull_none>;
-+		};
-+
-+		uart1m2_xfer: uart1m2-xfer {
-+			rockchip,pins =
-+				/* uart1_rx_m2 */
-+				<4 RK_PA7 3 &pcfg_pull_up>,
-+				/* uart1_tx_m2 */
-+				<4 RK_PA5 3 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart2 {
-+		uart2m0_xfer: uart2m0-xfer {
-+			rockchip,pins =
-+				/* uart2_rx_m0 */
-+				<3 RK_PA3 2 &pcfg_pull_up>,
-+				/* uart2_tx_m0 */
-+				<3 RK_PA2 2 &pcfg_pull_up>;
-+		};
-+
-+		uart2m1_xfer: uart2m1-xfer {
-+			rockchip,pins =
-+				/* uart2_rx_m1 */
-+				<1 RK_PB3 2 &pcfg_pull_up>,
-+				/* uart2_tx_m1 */
-+				<1 RK_PB2 2 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart3 {
-+		uart3m0_xfer: uart3m0-xfer {
-+			rockchip,pins =
-+				/* uart3_rx_m0 */
-+				<1 RK_PA1 1 &pcfg_pull_up>,
-+				/* uart3_tx_m0 */
-+				<1 RK_PA0 1 &pcfg_pull_up>;
-+		};
-+
-+		uart3m1_xfer: uart3m1-xfer {
-+			rockchip,pins =
-+				/* uart3_rx_m1 */
-+				<1 RK_PD1 5 &pcfg_pull_up>,
-+				/* uart3_tx_m1 */
-+				<1 RK_PD0 5 &pcfg_pull_up>;
-+		};
-+	};
-+
-+	uart4 {
-+		uart4m0_xfer: uart4m0-xfer {
-+			rockchip,pins =
-+				/* uart4_rx_m0 */
-+				<1 RK_PB0 1 &pcfg_pull_up>,
-+				/* uart4_tx_m0 */
-+				<1 RK_PB1 1 &pcfg_pull_up>;
-+		};
-+
-+		uart4m1_xfer: uart4m1-xfer {
-+			rockchip,pins =
-+				/* uart4_rx_m1 */
-+				<1 RK_PC4 4 &pcfg_pull_up>,
-+				/* uart4_tx_m1 */
-+				<1 RK_PC5 4 &pcfg_pull_up>;
-+		};
-+
-+		uart4m1_ctsn: uart4m1-ctsn {
-+			rockchip,pins =
-+				/* uart4m1_ctsn */
-+				<1 RK_PC7 4 &pcfg_pull_none>;
-+		};
-+		uart4m1_rtsn: uart4m1-rtsn {
-+			rockchip,pins =
-+				/* uart4m1_rtsn */
-+				<1 RK_PC6 4 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	uart5 {
-+		uart5m0_xfer: uart5m0-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m0 */
-+				<3 RK_PA7 2 &pcfg_pull_up>,
-+				/* uart5_tx_m0 */
-+				<3 RK_PA6 2 &pcfg_pull_up>;
-+		};
-+
-+		uart5m0_ctsn: uart5m0-ctsn {
-+			rockchip,pins =
-+				/* uart5m0_ctsn */
-+				<3 RK_PA5 2 &pcfg_pull_none>;
-+		};
-+		uart5m0_rtsn: uart5m0-rtsn {
-+			rockchip,pins =
-+				/* uart5m0_rtsn */
-+				<3 RK_PA4 2 &pcfg_pull_none>;
-+		};
-+
-+		uart5m1_xfer: uart5m1-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m1 */
-+				<1 RK_PD2 4 &pcfg_pull_up>,
-+				/* uart5_tx_m1 */
-+				<1 RK_PD3 4 &pcfg_pull_up>;
-+		};
-+
-+		uart5m1_ctsn: uart5m1-ctsn {
-+			rockchip,pins =
-+				/* uart5m1_ctsn */
-+				<1 RK_PD1 4 &pcfg_pull_none>;
-+		};
-+		uart5m1_rtsn: uart5m1-rtsn {
-+			rockchip,pins =
-+				/* uart5m1_rtsn */
-+				<1 RK_PD0 4 &pcfg_pull_none>;
-+		};
-+
-+		uart5m2_xfer: uart5m2-xfer {
-+			rockchip,pins =
-+				/* uart5_rx_m2 */
-+				<3 RK_PD0 2 &pcfg_pull_up>,
-+				/* uart5_tx_m2 */
-+				<3 RK_PC7 2 &pcfg_pull_up>;
-+		};
-+
-+		uart5m2_ctsn: uart5m2-ctsn {
-+			rockchip,pins =
-+				/* uart5m2_ctsn */
-+				<3 RK_PD2 2 &pcfg_pull_none>;
-+		};
-+		uart5m2_rtsn: uart5m2-rtsn {
-+			rockchip,pins =
-+				/* uart5m2_rtsn */
-+				<3 RK_PD1 2 &pcfg_pull_none>;
-+		};
-+	};
-+
-+	vicap {
-+		vicapm0_pins: vicapm0-pins {
-+			rockchip,pins =
-+				/* vicap_clkin_m0 */
-+				<3 RK_PC2 1 &pcfg_pull_none>,
-+				/* vicap_clkout_m0 */
-+				<3 RK_PC4 1 &pcfg_pull_none>,
-+				/* vicap_d0_m0 */
-+				<3 RK_PB0 1 &pcfg_pull_none>,
-+				/* vicap_d1_m0 */
-+				<3 RK_PB1 1 &pcfg_pull_none>,
-+				/* vicap_d2_m0 */
-+				<3 RK_PB2 1 &pcfg_pull_none>,
-+				/* vicap_d3_m0 */
-+				<3 RK_PB3 1 &pcfg_pull_none>,
-+				/* vicap_d4_m0 */
-+				<3 RK_PB4 1 &pcfg_pull_none>,
-+				/* vicap_d5_m0 */
-+				<3 RK_PB5 1 &pcfg_pull_none>,
-+				/* vicap_d6_m0 */
-+				<3 RK_PB6 1 &pcfg_pull_none>,
-+				/* vicap_d7_m0 */
-+				<3 RK_PB7 1 &pcfg_pull_none>,
-+				/* vicap_d8_m0 */
-+				<3 RK_PC0 1 &pcfg_pull_none>,
-+				/* vicap_d9_m0 */
-+				<3 RK_PC1 1 &pcfg_pull_none>,
-+				/* vicap_hsync_m0 */
-+				<3 RK_PC3 1 &pcfg_pull_none>,
-+				/* vicap_vsync_m0 */
-+				<3 RK_PC5 1 &pcfg_pull_none>;
-+		};
-+
-+		vicapm1_pins: vicapm1-pins {
-+			rockchip,pins =
-+				/* vicap_clkin_m1 */
-+				<1 RK_PD0 2 &pcfg_pull_none>,
-+				/* vicap_clkout_m1 */
-+				<1 RK_PD3 2 &pcfg_pull_none>,
-+				/* vicap_d0_m1 */
-+				<1 RK_PA2 3 &pcfg_pull_none>,
-+				/* vicap_d1_m1 */
-+				<1 RK_PB1 4 &pcfg_pull_none>,
-+				/* vicap_d2_m1 */
-+				<1 RK_PC0 2 &pcfg_pull_none>,
-+				/* vicap_d3_m1 */
-+				<1 RK_PC1 2 &pcfg_pull_none>,
-+				/* vicap_d4_m1 */
-+				<1 RK_PC2 2 &pcfg_pull_none>,
-+				/* vicap_d5_m1 */
-+				<1 RK_PC3 2 &pcfg_pull_none>,
-+				/* vicap_d6_m1 */
-+				<1 RK_PC4 2 &pcfg_pull_none>,
-+				/* vicap_d7_m1 */
-+				<1 RK_PC5 2 &pcfg_pull_none>,
-+				/* vicap_d8_m1 */
-+				<1 RK_PC6 2 &pcfg_pull_none>,
-+				/* vicap_d9_m1 */
-+				<1 RK_PC7 2 &pcfg_pull_none>,
-+				/* vicap_hsync_m1 */
-+				<1 RK_PD1 2 &pcfg_pull_none>,
-+				/* vicap_vsync_m1 */
-+				<1 RK_PD2 2 &pcfg_pull_none>;
-+		};
-+
-+		vicap_d10: vicap-d10 {
-+			rockchip,pins =
-+				/* vicap_d10 */
-+				<3 RK_PC6 1 &pcfg_pull_none>;
-+		};
-+		vicap_d11: vicap-d11 {
-+			rockchip,pins =
-+				/* vicap_d11 */
-+				<3 RK_PC7 1 &pcfg_pull_none>;
-+		};
-+		vicap_d12: vicap-d12 {
-+			rockchip,pins =
-+				/* vicap_d12 */
-+				<3 RK_PD0 1 &pcfg_pull_none>;
-+		};
-+		vicap_d13: vicap-d13 {
-+			rockchip,pins =
-+				/* vicap_d13 */
-+				<3 RK_PD1 1 &pcfg_pull_none>;
-+		};
-+		vicap_d14: vicap-d14 {
-+			rockchip,pins =
-+				/* vicap_d14 */
-+				<3 RK_PD2 1 &pcfg_pull_none>;
-+		};
-+		vicap_d15: vicap-d15 {
-+			rockchip,pins =
-+				/* vicap_d15 */
-+				<3 RK_PD3 1 &pcfg_pull_none>;
-+		};
-+	};
++U_BOOT_DRIVER(syscon_rv1106) = {
++	.name = "rv1106_syscon",
++	.id = UCLASS_SYSCON,
++	.of_match = rv1106_syscon_ids,
 +};
-diff --git a/arch/arm/dts/rv1106.dtsi b/arch/arm/dts/rv1106.dtsi
+diff --git a/board/luckfox/pico/Kconfig b/board/luckfox/pico/Kconfig
 new file mode 100644
-index 00000000000..28e856ab2a6
+index 00000000000..62176b3779f
 --- /dev/null
-+++ b/arch/arm/dts/rv1106.dtsi
-@@ -0,0 +1,326 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++++ b/board/luckfox/pico/Kconfig
+@@ -0,0 +1,12 @@
++if TARGET_LUCKFOX_PICO_RV1103
++
++config SYS_BOARD
++	default "pico"
++
++config SYS_VENDOR
++	default "luckfox"
++
++config SYS_CONFIG_NAME
++	default "luckfox_pico"
++
++endif
+diff --git a/include/configs/rv1106_common.h b/include/configs/rv1106_common.h
+new file mode 100644
+index 00000000000..1678fe54676
+--- /dev/null
++++ b/include/configs/rv1106_common.h
+@@ -0,0 +1,13 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
-+ * Copyright (c) 2022 Rockchip Electronics Co., Ltd.
++ * (C) Copyright 2022 Rockchip Electronics Co., Ltd
 + */
++#ifndef __CONFIG_RV1106_COMMON_H
++#define __CONFIG_RV1106_COMMON_H
 +
-+#include <dt-bindings/clock/rockchip,rv1106-cru.h>
-+#include <dt-bindings/gpio/gpio.h>
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+#include <dt-bindings/pinctrl/rockchip.h>
++#include "rockchip-common.h"
 +
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
++#define CFG_IRAM_BASE			0xff6c0000
++#define CFG_SYS_SDRAM_BASE		0x00000000
 +
-+	compatible = "rockchip,rv1106";
-+
-+	interrupt-parent = <&gic>;
-+
-+	aliases {
-+		gpio0 = &gpio0;
-+		gpio1 = &gpio1;
-+		gpio2 = &gpio2;
-+		gpio3 = &gpio3;
-+		gpio4 = &gpio4;
-+		serial0 = &uart0;
-+		serial1 = &uart1;
-+		serial2 = &uart2;
-+		serial3 = &uart3;
-+		serial4 = &uart4;
-+		serial5 = &uart5;
-+	};
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@f00 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a7";
-+			reg = <0xf00>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv7-timer";
-+		interrupts = <GIC_PPI 13 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
-+		clock-frequency = <24000000>;
-+	};
-+
-+	xin24m: oscillator {
-+		compatible = "fixed-clock";
-+		clock-frequency = <24000000>;
-+		clock-output-names = "xin24m";
-+		#clock-cells = <0>;
-+	};
-+
-+	grf: syscon@ff000000 {
-+		compatible = "rockchip,rv1106-grf", "syscon", "simple-mfd";
-+		reg = <0xff000000 0x68000>;
-+
-+		grf_cru: grf-clock-controller {
-+			compatible = "rockchip,rv1106-grf-cru";
-+			#clock-cells = <1>;
-+		};
-+	};
-+
-+	gic: interrupt-controller@ff1f0000 {
-+		compatible = "arm,gic-400";
-+		interrupt-controller;
-+		#interrupt-cells = <3>;
-+		#address-cells = <0>;
-+
-+		reg = <0xff1f1000 0x1000>,
-+		      <0xff1f2000 0x2000>,
-+		      <0xff1f4000 0x2000>,
-+		      <0xff1f6000 0x2000>;
-+		interrupts = <GIC_PPI 9 (GIC_CPU_MASK_SIMPLE(1) | IRQ_TYPE_LEVEL_HIGH)>;
-+	};
-+
-+	pmuioc: syscon@ff388000 {
-+		compatible = "rockchip,rv1106-pmuioc", "syscon";
-+		reg = <0xff388000 0x1000>;
-+	};
-+
-+	cru: clock-controller@ff3a0000 {
-+		compatible = "rockchip,rv1106-cru";
-+		reg = <0xff3a0000 0x20000>;
-+		rockchip,grf = <&grf>;
-+		#clock-cells = <1>;
-+		#reset-cells = <1>;
-+
-+		assigned-clocks =
-+			<&cru PLL_GPLL>, <&cru PLL_CPLL>,
-+			<&cru ARMCLK>,
-+			<&cru ACLK_PERI_ROOT>, <&cru HCLK_PERI_ROOT>,
-+			<&cru PCLK_PERI_ROOT>, <&cru ACLK_BUS_ROOT>,
-+			<&cru PCLK_TOP_ROOT>, <&cru PCLK_PMU_ROOT>,
-+			<&cru HCLK_PMU_ROOT>;
-+		assigned-clock-rates =
-+			<1188000000>, <1000000000>,
-+			<816000000>,
-+			<400000000>, <200000000>,
-+			<100000000>, <300000000>,
-+			<100000000>, <100000000>,
-+			<200000000>;
-+	};
-+
-+	saradc: saradc@ff3c0000 {
-+		compatible = "rockchip,rv1106-saradc";
-+		reg = <0xff3c0000 0x100>;
-+		interrupts = <GIC_SPI 62 IRQ_TYPE_LEVEL_HIGH>;
-+		#io-channel-cells = <1>;
-+		clocks = <&cru CLK_SARADC>, <&cru PCLK_SARADC>;
-+		clock-names = "saradc", "apb_pclk";
-+		reset-names = "saradc-apb";
-+		status = "disabled";
-+	};
-+
-+	uart0: serial@ff4a0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4a0000 0x100>;
-+		interrupts = <GIC_SPI 25 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART0>, <&cru PCLK_UART0>;
-+		clock-names = "baudclk", "apb_pclk";
-+		status = "disabled";
-+	};
-+
-+	uart1: serial@ff4b0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4b0000 0x100>;
-+		interrupts = <GIC_SPI 26 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART1>, <&cru PCLK_UART1>;
-+		clock-names = "baudclk", "apb_pclk";
-+		status = "disabled";
-+	};
-+
-+	uart2: serial@ff4c0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4c0000 0x100>;
-+		interrupts = <GIC_SPI 27 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART2>, <&cru PCLK_UART2>;
-+		clock-names = "baudclk", "apb_pclk";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&uart2m1_xfer>;
-+		status = "disabled";
-+	};
-+
-+	uart3: serial@ff4d0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4d0000 0x100>;
-+		interrupts = <GIC_SPI 28 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART3>, <&cru PCLK_UART3>;
-+		clock-names = "baudclk", "apb_pclk";
-+		status = "disabled";
-+	};
-+
-+	uart4: serial@ff4e0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4e0000 0x100>;
-+		interrupts = <GIC_SPI 29 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART4>, <&cru PCLK_UART4>;
-+		clock-names = "baudclk", "apb_pclk";
-+		status = "disabled";
-+	};
-+
-+	uart5: serial@ff4f0000 {
-+		compatible = "rockchip,rv1106-uart", "snps,dw-apb-uart";
-+		reg = <0xff4f0000 0x100>;
-+		interrupts = <GIC_SPI 30 IRQ_TYPE_LEVEL_HIGH>;
-+		reg-shift = <2>;
-+		reg-io-width = <4>;
-+		clock-frequency = <24000000>;
-+		clocks = <&cru SCLK_UART5>, <&cru PCLK_UART5>;
-+		clock-names = "baudclk", "apb_pclk";
-+		status = "disabled";
-+	};
-+
-+	ioc: syscon@ff538000 {
-+		compatible = "rockchip,rv1106-ioc", "syscon";
-+		reg = <0xff538000 0x40000>;
-+	};
-+
-+	wdt: watchdog@ff5a0000 {
-+		compatible = "rockchip,rv1106-wdt", "snps,dw-wdt";
-+		reg = <0xff5a0000 0x100>;
-+		clocks = <&cru TCLK_WDT_NS>, <&cru PCLK_WDT_NS>;
-+		clock-names = "tclk", "pclk";
-+		interrupts = <GIC_SPI 46 IRQ_TYPE_LEVEL_HIGH>;
-+		reset-names = "reset";
-+		status = "disabled";
-+	};
-+
-+	emmc: mmc@ffa90000 {
-+		compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
-+		reg = <0xffa90000 0x4000>;
-+		interrupts = <GIC_SPI 48 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru HCLK_EMMC>, <&cru CCLK_SRC_EMMC>,
-+			 <&grf_cru SCLK_EMMC_DRV>, <&grf_cru SCLK_EMMC_SAMPLE>;
-+		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
-+		fifo-depth = <0x100>;
-+		max-frequency = <200000000>;
-+		status = "disabled";
-+	};
-+
-+	sdmmc: mmc@ffaa0000 {
-+		compatible = "rockchip,rv1106-dw-mshc", "rockchip,rk3288-dw-mshc";
-+		reg = <0xffaa0000 0x4000>;
-+		interrupts = <GIC_SPI 52 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru HCLK_SDMMC>, <&cru CCLK_SRC_SDMMC>,
-+			 <&grf_cru SCLK_SDMMC_DRV>, <&grf_cru SCLK_SDMMC_SAMPLE>;
-+		clock-names = "biu", "ciu", "ciu-drive", "ciu-sample";
-+		cd-gpios = <&gpio3 RK_PA1 GPIO_ACTIVE_HIGH>;
-+		fifo-depth = <0x100>;
-+		max-frequency = <200000000>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&sdmmc0_clk &sdmmc0_cmd &sdmmc0_det &sdmmc0_bus4>;
-+		status = "disabled";
-+	};
-+
-+	sfc: spi@ffac0000 {
-+		compatible = "rockchip,sfc";
-+		reg = <0xffac0000 0x4000>;
-+		interrupts = <GIC_SPI 53 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru SCLK_SFC>, <&cru HCLK_SFC>;
-+		clock-names = "clk_sfc", "hclk_sfc";
-+		assigned-clocks = <&cru SCLK_SFC>;
-+		assigned-clock-rates = <75000000>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&fspi_pins &fspi_cs0>;
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		status = "disabled";
-+	};
-+
-+	pinctrl: pinctrl {
-+		compatible = "rockchip,rv1106-pinctrl";
-+		rockchip,grf = <&ioc>;
-+		rockchip,pmu = <&pmuioc>;
-+		#address-cells = <1>;
-+		#size-cells = <1>;
-+		ranges;
-+
-+		gpio0: gpio@ff380000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff380000 0x100>;
-+			interrupts = <GIC_SPI 5 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_PMU_GPIO0>, <&cru DBCLK_PMU_GPIO0>;
-+
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 0 32>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio1: gpio@ff530000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff530000 0x100>;
-+			interrupts = <GIC_SPI 7 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO1>, <&cru DBCLK_GPIO1>;
-+
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 32 32>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio2: gpio@ff540000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff540000 0x100>;
-+			interrupts = <GIC_SPI 9 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO2>, <&cru DBCLK_GPIO2>;
-+
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 64 32>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio3: gpio@ff550000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff550000 0x100>;
-+			interrupts = <GIC_SPI 11 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO3>, <&cru DBCLK_GPIO3>;
-+
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 96 32>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+
-+		gpio4: gpio@ff560000 {
-+			compatible = "rockchip,gpio-bank";
-+			reg = <0xff560000 0x100>;
-+			interrupts = <GIC_SPI 13 IRQ_TYPE_LEVEL_HIGH>;
-+			clocks = <&cru PCLK_GPIO4>, <&cru DBCLK_GPIO4>;
-+
-+			gpio-controller;
-+			#gpio-cells = <2>;
-+			gpio-ranges = <&pinctrl 0 128 32>;
-+			interrupt-controller;
-+			#interrupt-cells = <2>;
-+		};
-+	};
-+};
-+
-+#include "rv1106-pinctrl.dtsi"
++#endif
 -- 
 2.53.0
 
