@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08958606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 23:09:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3A7E606A32F
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 23:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dChmWa/+;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z03z2Jgr
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cfo793oo;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=enXuLGyb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C662081EEA;
-	Thu, 10 Dec 2026 23:09:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AF8B960B78;
+	Thu, 10 Dec 2026 23:09:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id efugco3JnST8; Thu, 10 Dec 2026 23:09:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6675F81EBD
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796944165;
-	b=Ur3xHkEbMqDmXsTsZq9anLYTnS9ND/LXsJx8W246EuCP7/X8yJHfQY2iaLVRDcmlwN6x
-	 iYJxQOX75bFlwdIeTvGZBIePEIbjbwVZWYLdhcWTzXairOKDN3cZ1tYbFe0uXpAOZcRaM
-	 Q9QA7vpQUQIJhLukhK40SLemvpTvlFfyFP4lg5WxBk/j5wnQVod2PV2lEIoTomUdbuHaW
-	 F+BHkbCSTIAbYGLeW8DEodfwMsqE6DlZMDa/pH2K36Ze2QQuO6hlqY3mtbSSXdD3eqoZr
-	 qtEwiqhbiivRSR5gw49t76Wc8NwS2LnYZa9iXCsrGprAs/InLclrPkqI4vVLudZzcbA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id L1Jkj9IEI83k; Thu, 10 Dec 2026 23:09:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A40A460B79
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796944168;
+	b=bASXpvdzbzgrNql6OsawvwkbgzqJvQNDgLSUFf7Z9Fs1XHTDoKqERPBiVcnKyn3s6ULn
+	 85gNu27vnK6Sl/Bb3/ESRKfQ0VL8MD+FxggSwUzCWXH6r1tn5fSEnkf89J3y3zIPgatJK
+	 q2UtYDBfvMC2+uDIeAYGFSCzMunYOO59lWLiy+YODBK+A9DgGfcrERmJFNSJkRj8KJF9V
+	 QLUtDMgWbYBmUAgDwbpnRTETJUruuziVqoHbfTGYoY6JHyNyNfrD31NFBHkvdNRbLVhox
+	 nB8HPpiszFglcvKumHDVghrTCLncCfFvBz4z6Kh/s/47dveLzq0Wh1tEu/ZhdhTowGw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796944165;
+	c=relaxed/relaxed; t=1796944168;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=VTsGaU7rTFK3pkCP04grcS/9uz4rnuMnCt/MdNIIH7E=;
-	b=OuFj+AAXdFGiW0Gb0p31RmxVyX06v9BIn2xtAJxhk+sqpP7x4OB3b1OgX4SD346I3Uj0
-	 kES8vQunIJlAeo34MJ/CPu39elipS7SGciZl6FmxPJKSmLKFBLZrruELGgmWBcBSJzkyl
-	 Hq4bZ4eHWJlLtRrXShOKjjLkXP3GYPS8d0Toa8e8rMGuHpXvIzBmDrwepcVrBuexnS3Ku
-	 VFfRzeef6jWWxpTPidm+73Ao35m8XP4mBcppYZv/OOTRnxCjqrVCpynZlS453NUsISH1g
-	 sNvC6HZvmMkYo1UVzo1/epld6bf48B0+jQJ5eU5ngmNC1n9B5/IHTUEhx5RPo41CPTg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=4uaZG3r8p3WIExNiGQgGiiF9RsUglVzwbigNPBsrG5Q=;
+	b=Z2JKDrEOIuCoYGQFud1qKg/WR5MD7RvbQcPkktsbBgOIMETYiHb0wH2pL/f6wQPx0TnG
+	 SDJA8D2qMbJOwcSC62mbQKHkAFjn4WCQCkS72sAk9+rfrFJJpp3UgSezyEdZiy8xb+VBy
+	 XjWyXUub77VpwhWJFVhwtzUe8AMNfFF6+aS4/LXh6IiC+t8afKD/QAy7vThf+BIrqnfrP
+	 iPq/XEpAOajzEEoBBNHFESghsDF7ilA/r65vOT26bYGhHdrFXglZfV55I9QSMumNrIHp2
+	 79Dri4NHXtoHKRQRgFXvrVZUshRRvelatn+ToPCcIfg1bPiGGVys/Ah1oQx/Qxyn43g==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796944165;
-	bh=VTsGaU7rTFK3pkCP04grcS/9uz4rnuMnCt/MdNIIH7E=;
+	d=lists.u-boot-project.org; s=default; t=1796944168;
+	bh=4uaZG3r8p3WIExNiGQgGiiF9RsUglVzwbigNPBsrG5Q=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=dChmWa/+L1U7IFBat68g8wYaYaXrwxbezZydYOGwoFDpQg0y7QJbK3P+TqLKviwlU
-	 0No8JTO9zYrbbGcErNlIF9J8+7m1Xc6ZbZ5J5dk6ZKM9/7kwBaMFy+ueGrny0tpeQu
-	 jkfIpFEAYuI5XbL3SVhnltwq2seWGEU0MH8fhjocNn6wIJv6QL5BH18v58SXgOuSGQ
-	 6fjwwJDFuIQwhiWj6eXmdpLpvtrxFCt4Y0z9AfMlSNIBHi38YdX5R2CKx5eMworOmO
-	 FdAl/ZNth8WqOlTjkaIGIYBeXPrltvslfTRfDjOV32mLI64mE63YCoachaA+U6ZBFz
-	 4Uu6VL8KNSptQ==
+	b=cfo793ooItE+fhQZDmhsETLICRzehxjxErGg69RrJzOcr99VWCT7h2gXC8ev+rwLD
+	 DcTnbLRZWlLYhzpwF20kxRB3z+wdiqNa1oUhozvLnrxZlvBtIa36HhR9bheAxrWot1
+	 gxnGL+KveJj566pnebEHm5tNGUB2vCwmSf6OHWlPMmYKHOZIe5tMu2NtWnpoJJ2NMm
+	 U73f2GFwwVkcmsqnxPDcTN2lcEACEt2OtM7lJ4m3iolfLHfLSOhHzcwrRNxGbw3AJ+
+	 HVq7cp31pEw1VdvOTDYA9wDJkqqwSVVS8449b2/SzKmXm2lnGBWK5K6ouHggQp3XLm
+	 +xHLw6Pj6Plhg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6675F81EBD;
-	Thu, 10 Dec 2026 23:09:25 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6303A778
+	by smtp3.osuosl.org (Postfix) with ESMTP id A40A460B79;
+	Thu, 10 Dec 2026 23:09:28 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 455F4426
  for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4B2FA40658
+ by smtp1.osuosl.org (Postfix) with ESMTP id 207F1812E4
  for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Oo_MuD9P1mNR for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 23:09:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9164A40149
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::231"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6_lfsV6RGew6 for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 23:09:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 41904812C9
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2001:4860:4864:20::2d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::231; helo=mail-oi1-x231.google.com;
+ client-ip=2001:4860:4864:20::2d; helo=mail-oa1-x2d.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=Z03z2Jgr
-Received: from mail-oi1-x231.google.com (mail-oi1-x231.google.com
- [IPv6:2607:f8b0:4864:20::231])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9164A40149
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:19 +0000 (UTC)
-Received: by mail-oi1-x231.google.com with SMTP id
- 5614622812f47-4c5d8c7f326so162352b6e.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:09:19 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=enXuLGyb
+Received: from mail-oa1-x2d.google.com (mail-oa1-x2d.google.com
+ [IPv6:2001:4860:4864:20::2d])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 41904812C9
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 23:09:17 +0000 (UTC)
+Received: by mail-oa1-x2d.google.com with SMTP id
+ 586e51a60fabf-48ed188ee81so119227fac.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 15:09:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796944158; x=1797548958;
+ d=gmail.com; s=20260707; t=1796944157; x=1797548957;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=VTsGaU7rTFK3pkCP04grcS/9uz4rnuMnCt/MdNIIH7E=;
- b=Z03z2Jgrxb+cJ+ipjFmyTNVpAkSfNOekBiACrKIl+0fgK3spqAV2t2Obg8/OYkI7eu
- eOKeQVxF9AuxZ/EtqFF6pF8/QbpLp1Gd5K3Tfz0ikGt28LhUWt57MR88yUEXuUvZKpZh
- a6wkANI05DwjQXmUX1t1nULOt7+LcTxRhj2Pi++fImFFK9IupulvLFHfQKPf1smbA91f
- nGprRvkq79uAe8J6z9ZsThNImgnQpWLksQ2NLIeNu1MD3hgKJpZpkdDiiWljeGVJELdt
- dTyvglPabqitYHcT56wMcQV25J+f6Zf2Rumn+NDaNZZ3Ydwy75txajU2CMAVguJ1i3kR
- 0rsg==
+ bh=4uaZG3r8p3WIExNiGQgGiiF9RsUglVzwbigNPBsrG5Q=;
+ b=enXuLGyb3+Qz6oFiIkBQpuy+9K5Ld4oyf/uFkYIXVLxq/0wiQ/tVhYnWP20HVXe189
+ F65v4U6yan8BDbFZhW57MUnb65OQ4ozY2nfBHFJM8kFKqw6HlKEBvipcz1b84uhkVAgn
+ Y0JMmfmipFBmRo0d4KeE9RIHsVh/XyX/67lxtqOG5+2SVvNmShTBWz66qWaSazt2aqrj
+ 3pSpbbTzxJkuy+WZX2Rw/+PfVliPYEV5zyYY/5XAbiucpcQo+C+rh3XsoG8565U+41iV
+ wg2uYFGmtZYImeFFqP+ngc+XNpe9UABe1w+xD0ifuO9csX9ss/jAi253439WhfDlbmx7
+ lsJA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796944158; x=1797548958;
+ d=1e100.net; s=20260707; t=1796944157; x=1797548957;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=VTsGaU7rTFK3pkCP04grcS/9uz4rnuMnCt/MdNIIH7E=;
- b=TuSLCbi7jBgbXfvrtTpRrz53LNLYGwyUIhb7sCHK4+DCwAY70k44DvbkTJ/llEXjEE
- Jt3c6Yseymnisdf8gpZ4Ofmcu7GRbDdaAdv0r0S5z7QBVmAFPxqyrcBIXgP6d8jlif+U
- PUHdmAT2a0+N+0lcqiHam0vkb14JxuuVIRU3mbIL9FhGDmh7/UFZXXoKUexN8zwgP4B1
- i2zzbFSFS1pqYOjVWjKh+zKvq/dqaef3A0bAPTVg62x5JmCol0gWXKQwGz6cNAlk+nRl
- a2h6sLHEAFb2e/PNX2p2riZEHIFCmx/JX8au2huX1RvZSm17bRwE6cUfMPKnwWawnrfV
- xaEg==
+ bh=4uaZG3r8p3WIExNiGQgGiiF9RsUglVzwbigNPBsrG5Q=;
+ b=ElKbztBwJ7ECZPX9quzA0STH8ivN4ColMMfQwRgZP9HT95B7GqUcYd4kCA73pTtJug
+ FLEkI79QmKhfybl5eGZIaF5/2YcHnAotDboXsz64qOAD2LrI4miCfQdkCQeEFSCQe75A
+ 0BfKFF6RGpG4aAZ5POcOSJH4/MJrNnIEaIRB/aK/GuY6FedYqHRMAMm5/GXQrI43uH+i
+ qOCl959RDnX5g4l716DsoD6d0Lci3AbdmX6q+DppzCjth5qgfgoxqEFnUMhD0UA1KsCT
+ IKJwqrQwuOnu8SfreSs2y3gE2vPCISjqq79uSeF8z7j57FatbwQmyNeRgBH3olflY64W
+ 8nOQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEHRhiwenbj2GXqNEl3mvXqLtj31fgGox5E7mj+yE6a7qwmjHQnSGxPk4VXFosjl8KrW052NZM=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z9GaAqDXFcCdqPgkrwQ8iATIr8LruXINZVF3DWXndRkK0KJnsKN
- 1nExl7tvPvkslu1Vgv+CfU5We60mWooJ4Wz8F//zTEgRaWk+3YQONwHy
-X-Gm-Gg: AZFdTZcK30thdu65KYqBYyYktr8ESckAw+1+JXAJB5fZCfOG6qjQ3QMiEY/miyKLBNG
- L7CAG8H8FBuFZ1T8qNJsQv0IHDE0nVedTcspojdKyv76CuruEroJCf+hLD4gNGDV7Ah01O3lnIB
- cjei1kcdneIriaZWj2b5YmHNsuq9pUvu8u7OJ9965iRaUh/h8rbU8+8VWxSIiF6zo73GMJheJmj
- NIqEamy3CQFPUni90o9rlGIdNfEJ4gQMoYSqd1SgGAX+FkIoWHbqNmlgmqdgj3I/bZlgsEknau/
- 6ONspD7G9uKFtjXRs/0vcrHw7jCDDKv5CQjjVa4xjk1t6DtKIZMt1SSfX+uHipuUMUqJ+v4Y1ZO
- e1d9eWkUtXfVWlC5O4K/e6nVtPb0w4cC1ayyQ08DYNHpfgsgUuSKMFE8uBBQfJBUh8MqLj25dOS
- 8+NP4IUesMCdVfOViSQTztPVktLXQG1p2fJBSwJKwfSqObmjrzhlvpV6wMvJwYJ3431ANNCatW/
- EZVmTDZm5abSNzYKx5avAyNVHTRD6gDwiJxGDF3VbCBS9PJ9JeJ+yHenBtuNHE8yCdnAdCRjR5I
- L2/j1AtDPQ5px2rXrLANwNZEAhQieLUajLLDQDZCzs8St6hoGZeQZKd7OyibPynGuri37Ri2+/R
- opQ2H7hHJHk+c1w1UASqInsU7u0sGPnlyhCHNVzQyNsjInWUOWQsQQtTC7zj3jZYq50MElDwnfP
- ReQkVQQVZyqiIgRr1rSLRajy2QxLaY1Ay9GMbyxztMDYTApOuBtNPI6lZumxjfPAxcSTxulS7S2
- lI=
-X-Received: by 2002:a05:6808:11c4:b0:573:30a5:f24d with SMTP id
- 5614622812f47-57fc6272eb9mr978931b6e.17.1796944158367; 
- Thu, 10 Dec 2026 15:09:18 -0800 (PST)
+ AL+hErEFptp461uzUTh+f+r6v2t9LPq+wrH0PlF6ZRrXRs100w/j8GInPfqv6bzLqttA3Rv0heZQNoE=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/+nU19YohwmT3WuBadRXuZ3awWu4UafaUEuHp8MVT/AzRlfwAS
+ zdu2FvZnflWiAxtlqqPCJAaixuhYnDG8wG+X7ERohY8MwmKkv8W2qeaX
+X-Gm-Gg: AZFdTZfZn1+a/OyBWtV1fOwljAZS0+w/NyWBqVwmUWpMfiKgcyZ+Zpb8sSoT25AcooF
+ JZwrdowLRiPILWG+uvyeUpS0UYCYiiXKQYqKuqttu2ORfzMMuIMcd5lJN8lpCYEh+s7gED0+ZrF
+ Q8qP//oztpdbhF3/zlmByUeFtdGBS9vEzcPxXMMX7J+ThSmeiOAhY5JbWTLRS/5r1HBEqGdGYAx
+ ynSMcHvtgpcZiy3HLLKkamvi5XVdeoWZnV2sp9+WMh5TaiTwTrhZaKEHq1zPp7Z6UFE4ZpK9t0L
+ LqIWwArsE6C1qrQIcexueoGdWA+5fh3Y/wcLSgIHZAj82QULlMbIpPy69rDOm6ZKJ+jXoDvY3ir
+ 0DN1N5ob67U8bF2cBu/tqbaQitorL0ODNveyML7QPxO4lfyH5Kyz+UqiD6vp4FKGfV0XuUMKjkQ
+ OMhn/WjDYnLyKHf5h3stGfJqS1EREV1WwTSp/e2zyyR64sCkHHEREHDhBjVESZdOlBn5FClGEPB
+ IKZf8uOhSbl82GB3BlQIYUM2RtNus9pkpwnsjnPZcni4g3ivNtjSeX5/XGCW8Su7tPnXspLrFdn
+ I+7QIkkdOOsRLYyhu3f0HQ6ZCHR3UflLBT7FgW7pGDZeV66bF1plWRiLL6OISBRjCV/IDc32c+a
+ mXhwEAiGooOisoMLdTQf920ko2YjiVbAoPGw9a92o1iBIUoF92M0kJsVAJkgOFzOXm5fUb1BJ2T
+ K1cNlTy2nC38aTtIXyLQUPB0d3ztwczhFTFcrJwbjCaLi0wqiOJva96I/qkhZZK9soq5yjPJYlt
+ pU=
+X-Received: by 2002:a05:6808:660f:b0:4e9:69e9:59c3 with SMTP id
+ 5614622812f47-57fc63d2650mr956671b6e.67.1796944156877; 
+ Thu, 10 Dec 2026 15:09:16 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 5614622812f47-57fc94f5f4esm246645b6e.13.2026.12.10.15.09.17
+ 5614622812f47-57fc94f5f4esm246645b6e.13.2026.12.10.15.09.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 15:09:17 -0800 (PST)
+ Thu, 10 Dec 2026 15:09:16 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 16:09:07 -0700
-Subject: [PATCH v2 05/29] mtd: rawnand: account OOB bytes after each
- completed page
+Date: Thu, 10 Dec 2026 16:09:06 -0700
+Subject: [PATCH v2 04/29] mtd: rawnand: sunxi: validate and maximize ECC
+ geometry
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-5-d1da81f81c67@gmail.com>
+Message-Id: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-4-d1da81f81c67@gmail.com>
 References: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-0-d1da81f81c67@gmail.com>
 In-Reply-To: <20261210-submit-sunxi-nand-mainline-fixes-v1-v2-0-d1da81f81c67@gmail.com>
 To: Michael Trimarchi <michael@amarulasolutions.com>, 
@@ -177,92 +177,265 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a multi-page write fails, the returned OOB length includes the
-failed page and pages never attempted. On read retry the OOB pointer
-also advances before the core knows whether it will retry the page.
+From: Richard Genoud <richard.genoud@bootlin.com>
 
-Count write metadata only after a successful page program and publish
-the actual total. Copy read metadata only after the retry decision.
+Choose the strongest supported BCH code that fits the requested page
+when nand-ecc-maximize is set. Preserve the fixed layout's historical
+BBM allowance so U-Boot and Linux select the same on-flash format. On
+2 KiB pages with 120 spare bytes this selects BCH28 instead of BCH32.
 
+Check page divisibility, controller step limits and the legacy layout
+array sizes before populating them. Use the physical offsets for parity
+and preserve the requested correction strength when moving from 512-byte
+to 1 KiB ECC steps.
+
+Signed-off-by: Richard Genoud <richard.genoud@bootlin.com>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/mtd/nand/raw/nand_base.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+ drivers/mtd/nand/raw/sunxi_nand.c | 144 ++++++++++++++++++++++++++------------
+ 1 file changed, 101 insertions(+), 43 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/nand_base.c b/drivers/mtd/nand/raw/nand_base.c
-index 7271b6989da..2790aa10e27 100644
---- a/drivers/mtd/nand/raw/nand_base.c
-+++ b/drivers/mtd/nand/raw/nand_base.c
-@@ -2409,16 +2409,6 @@ read_retry:
- 				memcpy(buf, chip->buffers->databuf + col, bytes);
- 			}
+diff --git a/drivers/mtd/nand/raw/sunxi_nand.c b/drivers/mtd/nand/raw/sunxi_nand.c
+index 19443020366..5c26167d8c7 100644
+--- a/drivers/mtd/nand/raw/sunxi_nand.c
++++ b/drivers/mtd/nand/raw/sunxi_nand.c
+@@ -1460,30 +1460,48 @@ static int sunxi_nand_chip_init_timings(struct sunxi_nfc *nfc,
+ 	return sunxi_nand_chip_set_timings(nfc, chip, timings);
+ }
  
--			if (unlikely(oob)) {
--				int toread = min(oobreadlen, max_oobsize);
--
--				if (toread) {
--					oob = nand_transfer_oob(chip,
--						oob, ops, toread);
--					oobreadlen -= toread;
--				}
--			}
--
- 			if (chip->options & NAND_NEED_READRDY) {
- 				/* Apply delay or wait for ready/busy pin */
- 				if (!chip->dev_ready)
-@@ -2444,6 +2434,15 @@ read_retry:
- 				}
- 			}
- 
-+			if (unlikely(oob)) {
-+				int toread = min(oobreadlen, max_oobsize);
+-static int sunxi_nfc_maximize_user_data(struct nand_chip *nand, uint32_t oobsize,
+-					int ecc_bytes, int nsectors)
++static int sunxi_nfc_ecc_steps(struct mtd_info *mtd, unsigned int step_size)
++{
++	struct sunxi_nfc *nfc = to_sunxi_nfc(mtd_to_nand(mtd)->controller);
 +
-+				if (toread) {
-+					oob = nand_transfer_oob(chip, oob, ops, toread);
-+					oobreadlen -= toread;
-+				}
-+			}
++	if (!step_size || mtd->writesize < step_size ||
++	    mtd->writesize % step_size ||
++	    mtd->writesize / step_size > nfc->caps->max_ecc_steps)
++		return -EINVAL;
 +
- 			buf += bytes;
- 		} else {
- 			memcpy(buf, chip->buffers->databuf + col, bytes);
-@@ -3249,6 +3248,7 @@ static int nand_do_write_ops(struct mtd_info *mtd, loff_t to,
++	return mtd->writesize / step_size;
++}
++
++static int sunxi_nfc_init_user_data(struct nand_chip *nand, u32 oobsize,
++				    int ecc_bytes, int nsectors)
+ {
+ 	struct sunxi_nand_chip *sunxi_nand = to_sunxi_nand(nand);
+ 	struct sunxi_nfc *nfc = to_sunxi_nfc(nand->controller);
+-	const struct sunxi_nfc_caps *c = nfc->caps;
++	const struct sunxi_nfc_caps *caps = nfc->caps;
+ 	int remaining_bytes = oobsize - (ecc_bytes * nsectors);
+ 	int i, step;
  
- 	while (1) {
- 		int bytes = mtd->writesize;
-+		size_t oob_bytes = 0;
- 		uint8_t *wbuf = buf;
- 		int use_bufpoi;
- 		int part_pagewr = (column || writelen < mtd->writesize);
-@@ -3275,9 +3275,8 @@ static int nand_do_write_ops(struct mtd_info *mtd, loff_t to,
++	if (nsectors <= 0)
++		return -EINVAL;
++
+ 	sunxi_nand->user_data_bytes = devm_kzalloc(nfc->dev, nsectors,
+ 						   GFP_KERNEL);
+ 	if (!sunxi_nand->user_data_bytes)
+ 		return -ENOMEM;
+ 
+ 	for (step = 0; (step < nsectors) && (remaining_bytes > 0); step++) {
+-		for (i = 0; i < c->nuser_data_tab; i++) {
+-			if (c->user_data_len_tab[i] > remaining_bytes)
++		for (i = 0; i < caps->nuser_data_tab; i++) {
++			if (caps->user_data_len_tab[i] > remaining_bytes)
+ 				break;
+-			sunxi_nand->user_data_bytes[step] = c->user_data_len_tab[i];
++			sunxi_nand->user_data_bytes[step] =
++				caps->user_data_len_tab[i];
  		}
- 
- 		if (unlikely(oob)) {
--			size_t len = min(oobwritelen, oobmaxlen);
--			oob = nand_fill_oob(mtd, oob, len, ops);
--			oobwritelen -= len;
-+			oob_bytes = min(oobwritelen, oobmaxlen);
-+			oob = nand_fill_oob(mtd, oob, oob_bytes, ops);
- 		} else {
- 			/* We still need to erase leftover OOB data */
- 			memset(chip->oob_poi, 0xff, mtd->oobsize);
-@@ -3288,6 +3287,7 @@ static int nand_do_write_ops(struct mtd_info *mtd, loff_t to,
- 		if (ret)
+ 		remaining_bytes -= sunxi_nand->user_data_bytes[step];
+ 		if (sunxi_nand->user_data_bytes[step] == 0)
  			break;
+ 	}
++	if (sunxi_nand->user_data_bytes[0] < USER_DATA_SZ)
++		return -EINVAL;
  
-+		oobwritelen -= oob_bytes;
- 		writelen -= bytes;
- 		if (!writelen)
- 			break;
-@@ -3307,7 +3307,7 @@ static int nand_do_write_ops(struct mtd_info *mtd, loff_t to,
+ 	return 0;
+ }
+@@ -1496,11 +1514,51 @@ static int sunxi_nand_hw_common_ecc_ctrl_init(struct mtd_info *mtd,
+ 	struct sunxi_nfc *nfc = to_sunxi_nfc(sunxi_nand->nand.controller);
+ 	struct sunxi_nand_hw_ecc *data;
+ 	struct nand_ecclayout *layout;
++	const u8 *strengths = nfc->caps->ecc_strengths;
+ 	unsigned int total_user_data_sz = 0;
+ 	int nsectors;
+ 	int ret;
+ 	int i;
  
- 	ops->retlen = ops->len - writelen;
- 	if (unlikely(oob))
--		ops->oobretlen = ops->ooblen;
-+		ops->oobretlen = ops->ooblen - oobwritelen;
++	if (nand->ecc.options & NAND_ECC_MAXIMIZE) {
++		int bytes = mtd->oobsize;
++
++		ecc->size = 1024;
++		nsectors = sunxi_nfc_ecc_steps(mtd, ecc->size);
++		if (nsectors < 0)
++			return nsectors;
++
++		if (!nfc->caps->reg_user_data_len) {
++			/* Preserve the fixed layout's historical two-byte BBM allowance. */
++			bytes -= nsectors * USER_DATA_SZ + 2;
++		} else {
++			/* Reserve the complete user-data word containing the BBM. */
++			bytes -= USER_DATA_SZ;
++		}
++
++		/*
++		 * Once all user data has been subtracted, the rest can be used
++		 * for ECC bytes
++		 */
++		bytes /= nsectors;
++
++		/* and bytes has to be even. */
++		if (bytes % 2)
++			bytes--;
++
++		ecc->strength = bytes * 8 / fls(8 * ecc->size);
++
++		for (i = 0; i < nfc->caps->nstrengths; i++) {
++			if (strengths[i] > ecc->strength)
++				break;
++		}
++
++		if (!i)
++			ecc->strength = 0;
++		else
++			ecc->strength = strengths[i - 1];
++	}
++
+ 	data = kzalloc(sizeof(*data), GFP_KERNEL);
+ 	if (!data)
+ 		return -ENOMEM;
+@@ -1543,13 +1601,20 @@ static int sunxi_nand_hw_common_ecc_ctrl_init(struct mtd_info *mtd,
+ 	ecc->bytes = ALIGN(ecc->bytes, 2);
  
- err_out:
- 	chip->select_chip(mtd, -1);
+ 	layout = &data->layout;
+-	nsectors = mtd->writesize / ecc->size;
++	nsectors = sunxi_nfc_ecc_steps(mtd, ecc->size);
++	if (nsectors < 0) {
++		ret = nsectors;
++		goto err;
++	}
+ 
+-	/* Use the remaining OOB space for user data */
+-	if (nfc->caps->reg_user_data_len)
+-		sunxi_nfc_maximize_user_data(nand, mtd->oobsize, ecc->bytes,
+-					     nsectors);
++	if (nfc->caps->reg_user_data_len) {
++		ret = sunxi_nfc_init_user_data(nand, mtd->oobsize,
++					       ecc->bytes, nsectors);
++		if (ret)
++			goto err;
++	}
+ 
++	total_user_data_sz = 0;
+ 	for (i = 0; i < nsectors; i++)
+ 		total_user_data_sz += sunxi_nfc_user_data_sz(sunxi_nand, i);
+ 
+@@ -1559,6 +1624,11 @@ static int sunxi_nand_hw_common_ecc_ctrl_init(struct mtd_info *mtd,
+ 	}
+ 
+ 	layout->eccbytes = (ecc->bytes * nsectors);
++	if (layout->eccbytes > ARRAY_SIZE(layout->eccpos) ||
++	    nsectors + 1 > ARRAY_SIZE(layout->oobfree)) {
++		ret = -EINVAL;
++		goto err;
++	}
+ 
+ 	ecc->layout = layout;
+ 	ecc->priv = data;
+@@ -1586,7 +1656,7 @@ static int sunxi_nand_hw_ecc_ctrl_init(struct mtd_info *mtd,
+ 	struct nand_chip *nand = mtd_to_nand(mtd);
+ 	struct sunxi_nand_chip *sunxi_nand = to_sunxi_nand(nand);
+ 	struct nand_ecclayout *layout;
+-	unsigned int total_user_data_sz = 0;
++	unsigned int off = 0, nfree = 0;
+ 	int nsectors;
+ 	int i, j;
+ 	int ret;
+@@ -1603,38 +1673,23 @@ static int sunxi_nand_hw_ecc_ctrl_init(struct mtd_info *mtd,
+ 	nsectors = mtd->writesize / ecc->size;
+ 
+ 	for (i = 0; i < nsectors; i++) {
+-		if (i) {
+-			layout->oobfree[i].offset =
+-				layout->oobfree[i - 1].offset +
+-				layout->oobfree[i - 1].length +
+-				ecc->bytes;
+-			layout->oobfree[i].length = sunxi_nfc_user_data_sz(sunxi_nand, i);
+-		} else {
+-			/*
+-			 * The first 2 bytes are used for BB markers, hence we
+-			 * only have user_data_len(0) - 2 bytes available in the
+-			 * first user data section.
+-			 */
+-			layout->oobfree[i].length = sunxi_nfc_user_data_sz(sunxi_nand, i) - 2;
+-			layout->oobfree[i].offset = 2;
+-		}
++		unsigned int user_data_sz = sunxi_nfc_user_data_sz(sunxi_nand, i);
++		unsigned int bbm = i ? 0 : 2;
+ 
++		/* A zero-length entry terminates the legacy free-section array. */
++		if (user_data_sz > bbm) {
++			layout->oobfree[nfree].offset = off + bbm;
++			layout->oobfree[nfree++].length = user_data_sz - bbm;
++		}
++		off += user_data_sz;
+ 		for (j = 0; j < ecc->bytes; j++)
+-			layout->eccpos[(ecc->bytes * i) + j] =
+-					layout->oobfree[i].offset +
+-					layout->oobfree[i].length + j;
++			layout->eccpos[ecc->bytes * i + j] = off + j;
++		off += ecc->bytes;
+ 	}
+ 
+-	for (i = 0; i < nsectors; i++)
+-		total_user_data_sz += sunxi_nfc_user_data_sz(sunxi_nand, i);
+-
+-	if (mtd->oobsize > ecc->bytes * nsectors + total_user_data_sz) {
+-		layout->oobfree[nsectors].offset =
+-				layout->oobfree[nsectors - 1].offset +
+-				layout->oobfree[nsectors - 1].length +
+-				ecc->bytes;
+-		layout->oobfree[nsectors].length = mtd->oobsize -
+-				(ecc->bytes * nsectors + total_user_data_sz);
++	if (mtd->oobsize > off) {
++		layout->oobfree[nfree].offset = off;
++		layout->oobfree[nfree].length = mtd->oobsize - off;
+ 	}
+ 
+ 	return 0;
+@@ -1653,6 +1708,9 @@ static int sunxi_nand_hw_syndrome_ecc_ctrl_init(struct mtd_info *mtd,
+ 	ret = sunxi_nand_hw_common_ecc_ctrl_init(mtd, ecc);
+ 	if (ret)
+ 		return ret;
++	nsectors = sunxi_nfc_ecc_steps(mtd, ecc->size);
++	if (nsectors < 0)
++		return nsectors;
+ 
+ 	for (i = 0; i < nsectors; i++)
+ 		if (sunxi_nfc_user_data_sz(sunxi_nand, i) !=
+@@ -1665,8 +1723,6 @@ static int sunxi_nand_hw_syndrome_ecc_ctrl_init(struct mtd_info *mtd,
+ 	ecc->write_page = sunxi_nfc_hw_syndrome_ecc_write_page;
+ 
+ 	layout = ecc->layout;
+-	nsectors = mtd->writesize / ecc->size;
+-
+ 	for (i = 0; i < (ecc->bytes * nsectors); i++)
+ 		layout->eccpos[i] = i;
+ 
+@@ -1708,8 +1764,10 @@ static int sunxi_nand_ecc_init(struct mtd_info *mtd, struct nand_ecc_ctrl *ecc)
+ 		return -EINVAL;
+ 
+ 	/* If 512B ECC is not supported, switch to 1024 */
+-	if (ecc->size == 512 && !nfc->caps->has_ecc_block_512)
++	if (ecc->size == 512 && !nfc->caps->has_ecc_block_512) {
+ 		ecc->size = 1024;
++		ecc->strength *= 2;
++	}
+ 
+ 	switch (ecc->mode) {
+ 	case NAND_ECC_SOFT_BCH:
 
 -- 
 2.53.0
