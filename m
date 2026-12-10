@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B77606A325
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DE01606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 22:36:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jiEG+jk0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S6xNAgst
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=o1HW9h3k;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s82WsGSP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A2439809B3;
-	Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 76A7240C0D;
+	Thu, 10 Dec 2026 22:36:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7ZIfSWbZI354; Thu, 10 Dec 2026 22:36:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E7309809C0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942216;
-	b=sIeThv01bHvbFg2fhij0lDcw5y23gdDAij8vs8ETURKb8afzncvNQywjM4V5Whr6/tO8
-	 E/6sWZrPHbNj1Yy1zVgmH+pgnZngtYKgjzil2sQ3X5co7dNNdSFEE2cZu4BLP1Taew0fb
-	 ptZDpCSAxbD8AWKPnb+MOrFsZwwLo4J0gQ9bB6SqnVNFteieqsXsGc/b6E+6bkz7GcH2b
-	 iAD9oNbjIiNuCY/BVbLqLqBBgUDlrnPszq+ejJXRw4TEn48umim311HTRq7IxSsazI2M0
-	 YFOqWpUReYDlgLaceHS/GX+WEDN+zItflS2VCsTBFfjmEmjxFSxbLgwry8l2vuvBP/g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1ExXHHi3X3T9; Thu, 10 Dec 2026 22:36:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A8FB840BD9
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796942217;
+	b=B/vP2IIh+0JkcL2+SjAtOntCbMAl1zfFZEmABmi8ogEJzHH1NWdyyfCNBYMu5MXJSo1I
+	 9jES4lMPNx4a72l2rgt169YFk9yK+fE/aGul+srsK9/BLrda7hUONv9EG1Fj31PK9VuPE
+	 oaE/6Rgw6XvbbC1RQOELPLLkT2ZnTaykp9VrLP5qlNsGmkfXGRV2v0Elj7uyeUrMp01CG
+	 FI9tRZhYYeIPXf58BAeiZEpbzQhqjUxPyIH7X8pCfapjLiGPHNdL8oIdc2bkrumodv9cD
+	 XwDkFLforxg0UmW1mc6bx8kJebUu7tYvPpuk+BKF49cjYsACOfTPjQcnjidSdgOvTmw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796942216;
+	c=relaxed/relaxed; t=1796942217;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,116 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=6tnI5kzsZVZh/c3uDkZzJBQ9eVJ9XkpQkaN/8Hf9G3Q=;
-	b=N0GnDgDfvqjr8TwpotMj6bZt299AM24SzdDaTsSqAomwEMe6NQ/m7JyKVy/Xpf+27pOG
-	 S+SMcu03mT65EWX3L50NHdCRgYjzmeZqN1U/4ENbx7mFY6TxMPUSsQI2AD8ckD+3UPvJA
-	 mROb7GeasNMWqoFmpfwz0+Cl2T9jqsapJuLG0EDCSrql48myGyEW6QLsHAEkVS9sOI7gY
-	 wr0jviw5B8B+UpB9sncmXXP4UttnlWqBWxjehn+sEyITeZeGYDWfo55WFxyw915InENW7
-	 Ua7b6jSCBqCB0WjbYa3UKNV6pqbX+pZKZltv5Q3lipUftu68nFnJZx00tUKL44ZGhpQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=+h8v5saCzp/qPU8/3zei3XFLlH3u2/7xMIXOMcjNQ18=;
+	b=Ka51HsoBeWPzKKg1OPNtHmv8pQiHTPgaPCc4hoGoQVOVqp/V/s371xm2L2esHvxT1BIZ
+	 UTEbiTiMlj5AWhvXuJ/88SQuMpVzdYTPkf8u5KiF4WL3aocMSmYzPN7ZhPb3eTGtHEe2Y
+	 KZomdsZXhMmKWgK8h6e0SnEf5FcZNZPVVL2aNxV8if7L+BESccKihcYwek2Rdn3mBVjpw
+	 hB7FHP3NF6VEC4blC78BMKylQgAze0MKcBEbEbtLlsJvwXvX+0g50qEW3kKMsVgxPpSR+
+	 cqrgrUpRptkUCiTdQvup0dlKd1DjFZXd6TmBNNeWZ6vbcy7vKOVJVNrO+RtVArguOXg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796942216;
-	bh=6tnI5kzsZVZh/c3uDkZzJBQ9eVJ9XkpQkaN/8Hf9G3Q=;
+	d=lists.u-boot-project.org; s=default; t=1796942217;
+	bh=+h8v5saCzp/qPU8/3zei3XFLlH3u2/7xMIXOMcjNQ18=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jiEG+jk0jLjpEtUi/bUXyPhXjcOiT+g0v/18o27FQNYcL6tZx1mwp8JCstBPAzOa/
-	 f/HrFXfnjfchwLhB7jSQipP2S2Uf7fqjIuIJ2uiBJVnNckn9M+s1DB6jPC6iTq2yY8
-	 d5l9HCRnybcUl9JhXkjS+Wfjnd67hdCv/Lam9/n757N7cR/JrhyVEZVF4/IbKK+Du+
-	 iOJO8lOSUi9hD37L3T6KQvxT6oaemBAxN0r3A22Vfd8o4Dhdq0G88RJ8ziGX1orMh9
-	 uXZaxI0n0Tv02lP7mW5yU+RDJgURi9FG2YVqXt4K9BM2VkGJd9fz+n7/N2zIom5kk5
-	 o7qxeOSv6jQTA==
+	b=o1HW9h3kzKmrKmd0ndRPDYtpYNbSyU/oTn/55gJ+nLQSedrwRC6N28v8TLREpUt0Y
+	 KELZA+0I4yOzIIuOyd9+Rw5sfY8HX1zBadj1h4XeoNd6lQkRtbzLs+apfXHJTSBUZm
+	 BK8o4ayoP7TS3+IPbz3r9CAD3RY3XJraLxq1qO2M94I1zvgj+l5RzV8FD8SZw+pBxG
+	 hGTWaEK3Pu0wtQ3uRvV/uiyb6+lROOMpL8inLNmMojeJVu5DD06iNhwBOG1Ya/DDWS
+	 kU+MtuCKAxpwagGS24YevYcXiHrytwr6x/arCnvHMTAb82rlKVXljzkyDhSPUT8bd3
+	 94dArJq2M4HSw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E7309809C0;
-	Thu, 10 Dec 2026 22:36:55 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id BE3DCD3
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A8FB840BD9;
+	Thu, 10 Dec 2026 22:36:57 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id BB92C364
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BAC3B60AE4
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 985C7809C0
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1z7zHq4b4LS1 for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 22:36:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D993160661
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:4860:4864:20::35"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Xre222LY_Y7S for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 22:36:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CE7F2809B3
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2001:4860:4864:20::32"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::35; helo=mail-oa1-x35.google.com;
+ client-ip=2001:4860:4864:20::32; helo=mail-oa1-x32.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=S6xNAgst
-Received: from mail-oa1-x35.google.com (mail-oa1-x35.google.com
- [IPv6:2001:4860:4864:20::35])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D993160661
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:50 +0000 (UTC)
-Received: by mail-oa1-x35.google.com with SMTP id
- 586e51a60fabf-4d113bb814eso95761fac.0
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:36:50 -0800 (PST)
+ header.s=20260707 header.b=s82WsGSP
+Received: from mail-oa1-x32.google.com (mail-oa1-x32.google.com
+ [IPv6:2001:4860:4864:20::32])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id CE7F2809B3
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:36:48 +0000 (UTC)
+Received: by mail-oa1-x32.google.com with SMTP id
+ 586e51a60fabf-4877837890fso92129fac.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:36:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1796942209; x=1797547009;
+ d=gmail.com; s=20260707; t=1796942207; x=1797547007;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=6tnI5kzsZVZh/c3uDkZzJBQ9eVJ9XkpQkaN/8Hf9G3Q=;
- b=S6xNAgstktRFhxRTE5uRgqxitjlp+712L/hZUQ4ND6G+canYnnSwC+73siT3m5JTuJ
- 1LZQIzURqW4EHkNwWPr6Tm4CMYdtDaBtceuVLvaAZxiSMLWsXI3841Z/ioPQj+dKSPTb
- 4f4nft07EHnKRRETWlbMvAYj59P/TF8x0fikdlkoyYvIW7x2h6jpDncFpcjpbL8hN6DW
- MU/+4CRvP4iTPc5bN4NI2YZ/oO+tKLvxo1Eo0J5GxThhrv6M4rKtG/rjr4p5V0AjuauA
- TNUOxel9rFhZOWRsvqDOsy1d+OQcVxbvjG2TbyoOnxNvRa9o+B1d+oghFa1ZAzUdm0Tf
- PaNQ==
+ bh=+h8v5saCzp/qPU8/3zei3XFLlH3u2/7xMIXOMcjNQ18=;
+ b=s82WsGSPuw4DpNCPwPUYkZk62ixaIbO7kHKKh2maHvbNAxSMzwQU6qKKP48hMD3FCe
+ 632rL+Y1UIvibEJvoA37ilVrHzXysKWQ/fk4YPGHMzOQZfzkmkI3KCqfs/r7hmaRWrx3
+ x+UKWL2mkgErUXvsEpcX1KsBCiFdznhVx1yfJeGWTFfE1ffzoFHXyJcZUsxhe+G50VGE
+ rpK57VnVEhveA0GJXv6kbjvnqZgsOx8dIuIg3fHf/xsdHxyVULZpcv4JZil702fdYqkw
+ 2YTfHaOK3D6zDz/bFu0s2LA1kfoDHWYXN2VthWEYmwv5Sue1IhKFeF5SQ4qPtpm8pYAE
+ 9o/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796942209; x=1797547009;
+ d=1e100.net; s=20260707; t=1796942207; x=1797547007;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=6tnI5kzsZVZh/c3uDkZzJBQ9eVJ9XkpQkaN/8Hf9G3Q=;
- b=ALUOfLlePNFoC4/hI85h+WG3nHy4TUakZQ8ommu80yHb+2E09xGbKADqmrj1S90OiM
- ZTLpDE1xJKkqN6DU6QpBw600AASmcXIu8KVzaiBpop5qjjEdJAsh8vSSEWZU7cx7KrE8
- LvxeSLfnfqyRgqOI8rbZnEdeXSzV4Bw053fmchnfkTVtq7WR27pA/CKc7cPWgD8+dwyy
- YRQKysKccGgxpRWzqgd7WqaulGX0LIe+ygrGOZXmCqEr28fTou4j00xwcbvtVAPooKN2
- UnOG7g4ElX8iVtfw4gSu/lgbDUJUhGPVWuauCCVI9hmkjtSkoopA0WPUBBa+eGQTd7M9
- 8OWg==
-X-Gm-Message-State: AB4q+uF6Yhgk44/PghX7w1+6iAB9GXEGWAX1vaqxruFf33WE4WUxn5sI
- kK/FG97vzTkV5cZaeo5d2WKwFIcMB9PkLRvrC07gVCPNVMbBSkTfnANr
-X-Gm-Gg: AZFdTZegLUfJ11kDIvtesUQN51le58P7vHvVA1+aDnINVAvj+eSwJv0ki11oknLCFnK
- AoYSkamPBM9KKeBHWq0Rs5crAIJihMmwtOyjnSK3jyCdrw/oUJgmXA3gHM0+Xis60yP/2+mWRPD
- HMS8eoDEYgywmeMAfli8MmSRPoYjvuScfP8968vwpANQ4A04Y2KePgdDRdpLG4noohsVmWkDUiE
- 4Xez04+VPqfPofBbucLtlfszfgD7xGf7J1+ObfFpTuqJE8iWHiv8umIHRGydZ0Qj3jfgrDN/as8
- Tqt+kmVLotU3IA9zZBKxjAdHg02X8BjMmciT8Ria2tojzayxRbV1hv9qS+WsEsiVNas3KPxjzti
- 406/m8DdN/Pg3pAsyUrWfVEbE2/HU9C1Ipzh2if2uCzT/Y2Zl/qv/OXazjd++O2NvuxQ8SHUUGR
- R0uZlKKVXCR0l26PlginCJRnGfnWEXpEfQ2EFi2LQlzRBYeAhw+7DLynTDyjxVyHfjcN2yeASEx
- 4Fv92mR/MEkKuPs3eTErfSrcOJRT0G5LLtsMvr9dvMSjWk7R7Sn/Skhg0blEMuTlFaR8mq4Wt3Y
- xV0c0g2EPKXGZGQteI/ntw+CFBOtxdq6Hbj/hMPIS7HoTT4/zXHi52V+xa6A+1+d75uveY/Y777
- f4sLO99JnDxBwBART1FB2C+Q3ZZIeUKfu6DmdTenljZA5ROWb4sdasnAPK/nQ8aWYuvcgSpc0Ko
- syQgCUM7hVtDQ+qFFO/iQQCVqWpX9pFVA3qV39lEArCDLhvprPYCCnCyWAOLdFx6lnIAQ7ndUlR
- w5q
-X-Received: by 2002:a05:6870:b295:b0:4a7:20e8:8d1c with SMTP id
- 586e51a60fabf-4faec8bdf0bmr264112fac.27.1796942209669; 
- Thu, 10 Dec 2026 14:36:49 -0800 (PST)
+ bh=+h8v5saCzp/qPU8/3zei3XFLlH3u2/7xMIXOMcjNQ18=;
+ b=mQQbPjuvkOw9ojJ8ULuT5Df63QjZaTM7NIhBRDR4YrdbMKG4UqLN2QuMnc3YcJeZnG
+ UFxR8Q572wtn87W9EF3Ws1F0ThbZ49oTEc77EcVCEFIjpls/4kNOuLJ/pf0srAN3XeLX
+ IcoSTRiPhSamO6AvxGvR+b9WnBdwidfGCLvDx3ezKND8qTgNaFzvrQDHHot98565IiSn
+ K/HICA7Aiks3oaACYdGkm8i74z7jIxssHtps4dBaVjmfm53pt4p/Zq65n1GhPXCGT+80
+ pgwJLFBYJK6hKSa5hB9Rh5MbU2lup3qHGG+ICq6gX5C/QWpvgbp/sZJ7Do2w46/6DsbA
+ 8BFw==
+X-Gm-Message-State: AB4q+uGlOkNzIKCVwsdXJXJaXrss5BCn9ff+e37DSdlC0FOflCuU4wWM
+ cmk1KzEkDy+XwjOyNqg+wXIckn0L4wpyoC86B6AcuJVABAQpgbtvqup4
+X-Gm-Gg: AZFdTZfaZ1ivnfvc/S4Yhb+y9po9DLlmQkEDEe+EXgc1iVGlUxzZHsZ8/j3xVEyJYhV
+ Z8flJ3mrmVZdA0Hph/BGH2ln5hjwKX85uGHnWRQVDKgDEqlfrADg7qnrWO59o6aiILvsG4jexbu
+ 3ljiBhrNIxuqwaohJWm8izcKEFZ5sN3GssiY7bm4Ss2rv0UbQ/C6OH5lOjo4paxC4mcwLQe70iB
+ oa+izJL+QLDX14lPnjmqU8KMWNUEnjOpFLgpe+BT6OcgrqgssCrGSBhaYIOcRVQUJYDRbaCSaxG
+ q7pV6XySRNdWpTklXCUibv1TtgS0pAignV6DtPLzjWzmAeqF4z6euSdxqTzSIogLdKi/QFlPDHW
+ 0hDAe+GNZ+Duus/+05yi3EBQMzMm+Muc65GPxJMSQsSEmI44r9zP/ti+A2fOehsRbojcFZMYuRw
+ epD1cEIAUHV5xFOYslS9isezEMu1yaLdeUX+HvGsS8LaboZ6QqVseSNXTONCkxaHtc/t4koLhAi
+ FmzPut+NU7Cpe3BCF7f+IHZxbxTdugl7JUC9eMlBMqVNyHmmU6phKyAZw2E39vWyBDRxzmTfuJA
+ NISedS4zrxxFziqHGVY0D77FWzF8UeayQTvQ2LoOuqnz3gHjQ8NHt4DJxkiHy+gfu0fQsasWkSj
+ Uq8HQzpl5TXvHFHcq54e+NFwbXNAj0hndNRhWW7BK9DSwXyM3kUI6v4TDyualKRDBpEvnM2HSNV
+ KdRaYoPZ236V9sS2gUncpXHCPqa7FSXphBb9uGxp5vTOGIAE6Ma2LHmmUyXbXQXc1WIDeT4q8ln
+ +Z0
+X-Received: by 2002:a05:6870:a449:b0:4ba:d01:c3f5 with SMTP id
+ 586e51a60fabf-4fac4c2b155mr559345fac.51.1796942207505; 
+ Thu, 10 Dec 2026 14:36:47 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4fadf54167dsm361260fac.15.2026.12.10.14.36.47
+ 586e51a60fabf-4fadf54167dsm361260fac.15.2026.12.10.14.36.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 14:36:48 -0800 (PST)
+ Thu, 10 Dec 2026 14:36:47 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Thu, 10 Dec 2026 15:35:01 -0700
-Subject: [PATCH v2 2/9] net: sun8i-emac: propagate MDIO and PHY setup
- errors
+Date: Thu, 10 Dec 2026 15:35:00 -0700
+Subject: [PATCH v2 1/9] net: phy: check the first status read when
+ resetting a PHY
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-2-8a9d94a39df9@gmail.com>
+Message-Id: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-1-8a9d94a39df9@gmail.com>
 References: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-0-8a9d94a39df9@gmail.com>
 In-Reply-To: <20261210-submit-xpowers-acx00-ephy-mainline-v1-v2-0-8a9d94a39df9@gmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -180,101 +180,61 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-sun8i_emac_eth_probe() currently ignores errors from registering its
-MDIO bus, and sun8i_phy_init() ignores errors returned while configuring
-the attached PHY. A failed PHY configuration can therefore leave the
-Ethernet device registered even though it cannot operate.
+A failed first BMCR read can have BMCR_RESET set in its negative errno.
+The reset loop then retries the read, discarding the error if the next
+read succeeds.
 
-Return both errors to the driver model. Retain the newly registered bus
-directly instead of looking it up again by name. Free an unregistered bus
-if registration fails, and release the PHY and unregister the bus if PHY
-setup fails. This lets a later probe retry without a stale MDIO bus
-referencing the private storage released after the failed probe.
+Poll in a do-while loop so every read, including the first, is checked
+before inspecting the reset bit. Return the MDIO error consistently and
+finish immediately once reset completes. Keep the initial PHY reset
+delay and the budget of 500 one-millisecond waits.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/net/sun8i_emac.c | 36 +++++++++++++++++++++++++++---------
- 1 file changed, 27 insertions(+), 9 deletions(-)
+ drivers/net/phy/phy.c | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/net/sun8i_emac.c b/drivers/net/sun8i_emac.c
-index 41c52f56d7a..29562e14e16 100644
---- a/drivers/net/sun8i_emac.c
-+++ b/drivers/net/sun8i_emac.c
-@@ -353,9 +353,8 @@ static int sun8i_phy_init(struct emac_eth_dev *priv, void *dev)
- 		return -ENODEV;
+diff --git a/drivers/net/phy/phy.c b/drivers/net/phy/phy.c
+index cb4fba93391..1c894bde7d4 100644
+--- a/drivers/net/phy/phy.c
++++ b/drivers/net/phy/phy.c
+@@ -742,23 +742,21 @@ int phy_reset(struct phy_device *phydev)
+ 	 * auto-clearing).  This should happen within 0.5 seconds per the
+ 	 * IEEE spec.
+ 	 */
+-	reg = phy_read(phydev, devad, MII_BMCR);
+-	while ((reg & BMCR_RESET) && timeout--) {
++	do {
+ 		reg = phy_read(phydev, devad, MII_BMCR);
  
- 	priv->phydev = phydev;
--	phy_config(priv->phydev);
+ 		if (reg < 0) {
+ 			debug("PHY status read failed\n");
+-			return -1;
++			return reg;
+ 		}
+-		udelay(1000);
+-	}
++		if (!(reg & BMCR_RESET))
++			return 0;
+ 
+-	if (reg & BMCR_RESET) {
+-		puts("PHY reset timed out\n");
+-		return -1;
+-	}
++		udelay(1000);
++	} while (--timeout);
  
 -	return 0;
-+	return phy_config(priv->phydev);
++	puts("PHY reset timed out\n");
++	return -1;
  }
  
- #define cache_clean_descriptor(desc)					\
-@@ -635,9 +634,11 @@ static int sun8i_mdio_reset(struct mii_dev *bus)
- 	return 0;
- }
- 
--static int sun8i_mdio_init(const char *name, struct udevice *priv)
-+static int sun8i_mdio_init(struct udevice *dev)
- {
-+	struct emac_eth_dev *priv = dev_get_priv(dev);
- 	struct mii_dev *bus = mdio_alloc();
-+	int ret;
- 
- 	if (!bus) {
- 		debug("Failed to allocate MDIO bus\n");
-@@ -646,11 +647,18 @@ static int sun8i_mdio_init(const char *name, struct udevice *priv)
- 
- 	bus->read = sun8i_mdio_read;
- 	bus->write = sun8i_mdio_write;
--	snprintf(bus->name, sizeof(bus->name), name);
--	bus->priv = (void *)priv;
-+	snprintf(bus->name, sizeof(bus->name), "%s", dev->name);
-+	bus->priv = dev;
- 	bus->reset = sun8i_mdio_reset;
- 
--	return  mdio_register(bus);
-+	ret = mdio_register(bus);
-+	if (ret) {
-+		mdio_free(bus);
-+		return ret;
-+	}
-+	priv->bus = bus;
-+
-+	return 0;
- }
- 
- static int sun8i_eth_free_pkt(struct udevice *dev, uchar *packet,
-@@ -707,10 +715,20 @@ static int sun8i_emac_eth_probe(struct udevice *dev)
- 	if (priv->phy_reg)
- 		regulator_set_enable(priv->phy_reg, true);
- 
--	sun8i_mdio_init(dev->name, dev);
--	priv->bus = miiphy_get_dev_by_name(dev->name);
-+	ret = sun8i_mdio_init(dev);
-+	if (ret)
-+		return ret;
- 
--	return sun8i_phy_init(priv, dev);
-+	ret = sun8i_phy_init(priv, dev);
-+	if (ret) {
-+		free(priv->phydev);
-+		priv->phydev = NULL;
-+		mdio_unregister(priv->bus);
-+		mdio_free(priv->bus);
-+		priv->bus = NULL;
-+	}
-+
-+	return ret;
- }
- 
- static const struct eth_ops sun8i_emac_eth_ops = {
+ int miiphy_reset(const char *devname, unsigned char addr)
 
 -- 
 2.53.0
