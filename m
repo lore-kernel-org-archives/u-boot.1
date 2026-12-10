@@ -2,177 +2,154 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D15606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 10:57:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7252B606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 11:14:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=piabUIo/;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=0g2PlzJy
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Rz8VGfWM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBeivYxD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A3F3540BFC;
-	Thu, 10 Dec 2026 10:57:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 41CED40B07;
+	Thu, 10 Dec 2026 11:14:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kgk8X6-50REr; Thu, 10 Dec 2026 10:57:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E270640BE1
+ id cCxcUpiy_zKd; Thu, 10 Dec 2026 11:14:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3093A409A4
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796900247;
-	b=OIukl41NoGqMRjl9ssXy9CQYKHy0kbhXXEh7D8yqZT0v7urQrRVGzd7ITpNMvbjdSDzg
-	 ZEnCVCXPBpnow7nOwRevkpzkMbRCcAoORl3Zmjkp1gQEevydpDNkdEThHWuGIMvK63YzZ
-	 CFtgfOEVMFlZLH45SxoAGBIKX2vhL96rfCwtaqD2gPcgOoPp/mZkoNUr7rlkthBIsoiEC
-	 /YEv6KtO/ui0xnCTwch4KY+psbqasw9Okjccdgq9MdHkNbqdrrrxrNFECeQND72O5l6pf
-	 mO8dkHSXvXI1xDgH4dr37FhQZxMdKNlGFVxGfpdpb1YISIF+ZCly1R2jm8Fg0e534Bg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796901246;
+	b=Tk+/HdbMwuaNEPUlOyha6OeAwv91yXctagOILCZepJvOKTL0dYm0T23QC6A6M5Ej4Edt
+	 cqg/9e/kCSF9GfGWAnk8qBFjisQKQ8nd+RWmDJFotpFQTvrW4jO25SnG95OrYjO22eEZF
+	 tW9gKnWm4ZM+HeIrJGe8+4FIaUmrz5NNmDLr0hfZl32rIHKKgKzSNeMvGZcwMHRWhf4lA
+	 1/nvl1XtvfBLzi7E9M+IU2NubVTZPtDOI4U3lk6+QTird/CE2TS60NdRZM81N849HNUVz
+	 1rfjoiNOU3rLxpzP+gVUYIcNZKqkBYSzo/f+Ry5D76aOr+2N9mSVjjRtqVHMRN0K0zA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796900247;
+	c=relaxed/relaxed; t=1796901246;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 Content-Type:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=74lIBqsx4xKDbvYHPzzj89NgDk+ozWgJ/sUI7iwK1eY=;
-	b=D52b1NPm7DWBpAbLeDFnQ5FWWg2TnHO2Ax9gGCrGpl5wRlyHN1NepbxHi6Q+dxO66zp9
-	 BvKQu/Wpnq4ua/R9USJOQkhLXpcF2g6H8N+zPTSWs5GbgHjHJLpVOrfjEh9uMjwqJdZLq
-	 FeqCGAt6LAPEdi+FgdbU1XZijNfFD+uj0JFBv8QD093ho+/thJyebe6OJ5UWqyl5LXanD
-	 AET5DYBZMzT6/lnAYu5iH4Y9jkZ2lHSKmH0INXm6L832ylqkdacd3/bpvCNE4dfcWRxRa
-	 m6dVtrD9eCzz99VPv/Y47OGqnHQMxkS53LnWNhV32eoga1UeWohOezvohX2ifYq9F9Q==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=WUpoXBNdVCxLmMgJCFhgrsi/3vWJFZibUN1bAats2pk=;
+	b=IvwzxVYimjbq+TdYQuQ5Qt7A4q//+yftR8CSrbt39Yt6hf0UXYbHbfAwQvykFe/mYFkh
+	 4C8Tzrk7TV6gsULRJZC3hVmQlZ+5l7G31d6sVSshY7u6hebMd6XAGeQbTdRc1JCHSkbuy
+	 FSimnUeDLUd/nf5D3XTYJJxmYyNWrzDVKvrvVO7O5wvRRhnIxxynzoDBIDn9SwOdZfwOh
+	 3l1SuB2IroE8ERVpbys4cQ+Ae78Z02IIqAirf/fBNWuuu4pJHt06hIXZhUrNmLf+fJpSu
+	 lW6Hjg3c60g8yPt3TGfUwOSaUUJokHAbaCzvi5CIPd+Kxw/Ipd0OkwMg2ggHpUfU5Vw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBeivYxD;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796900247;
-	bh=74lIBqsx4xKDbvYHPzzj89NgDk+ozWgJ/sUI7iwK1eY=;
-	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	d=lists.u-boot-project.org; s=default; t=1796901246;
+	bh=WUpoXBNdVCxLmMgJCFhgrsi/3vWJFZibUN1bAats2pk=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=piabUIo/mcKT5CTrrdUUj0ennLh+yncDq0QtfFijQazaGEh5YwXGxi0smsNi2UFXb
-	 GVEmnCtKk8pD42i56Iopgr6PMYfPGXLhzKFo7QskGRZGqxvWJuRu7gRlydCH4L153c
-	 PcXWU7KIhzOhOuRKht5NRDJjYh6WkdEEVcSvj2sTNzmZeg6MKUJHntuSfRc+caaTMp
-	 pQydpSvnxBrEagNHpHZvPv6QAOrT8VExJQ5ucDaRg037y8sIRaHswlObiHY97N3CIe
-	 prGFDgfRUgAkObfSA7wjTEVpGrupgODMtSgsLrQpU1HVQ4bHynrgV5ISKYTKuumJ+2
-	 MK9LZ5QXIX6wg==
+	b=Rz8VGfWMG5L6TiGE49WxCc4aiQNYh5G+LDnUsKKn9akc1LOHJQjAcsYSyYf+zYwdU
+	 oTuuNKqpM2v/9r/XQCg4ygTJ/WJARmhD+ZO2Uipql6jfQ4HC3T677Up4YCt1pDH79x
+	 T7xsj+dlfmJ5Bvr1qObYCoWbhe0uKMA04kXZk/wcV+rQ8otuHO7cw42PqAQKOiWxRl
+	 Zg3laKTe1m+0bKZOrHMldOg27YOOVM3O8tqqF185M0U/Uf4aZNtEGrpsl4Z9sqgnki
+	 v1kVZJzeWUgPgQTTzmpwLnQ6CJhy3PyWdbFG85A1STRrLeuYS1wW45YlJ/jURicN1s
+	 RIJSv6zS7pYmw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E270640BE1;
-	Thu, 10 Dec 2026 10:57:26 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id C50D2372
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:57:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3093A409A4;
+	Thu, 10 Dec 2026 11:14:06 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9233C372
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id AA01D6085E
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:57:25 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6385C40B07
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id M70hIpImS8f0 for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 10:57:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8DB946080F
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c110::1"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lPvTUAgBlAei for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 11:14:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 243EF409A4
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c110::1;
- helo=bn1pr04cu002.outbound.protection.outlook.com;
- envelope-from=padmarao.begari@amd.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256
- header.s=selector1 header.b=0g2PlzJy
-Received: from BN1PR04CU002.outbound.protection.outlook.com
- (mail-eastus2azlp170100001.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c110::1])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8DB946080F
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 10:57:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=74lIBqsx4xKDbvYHPzzj89NgDk+ozWgJ/sUI7iwK1eY=;
- b=0g2PlzJylZzFniUTGQVb7ZqtIdrq5p0jLZz9ER7mx2duBWCzPIN5ffYn2NKo/xPKgcobtO26zOge8c2LHkFacPjLI34RVspCtIERTdgXhuUytFSnJQ//hkwi6lrURbb42x+AArJSx1SYCiPvkFfQ/Pn/PV8rIwYpEHR7NqWD95s=
-Received: from DS1PR07CA0019.namprd07.prod.outlook.com (2603:10b6:8:44d::10)
- by SAWPR12MB999115.namprd12.prod.outlook.com (2603:10b6:806:4e3::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Thu, 10 Dec
- 2026 10:57:20 +0000
-Received: from CY6PEPF0000004D.namprd03.prod.outlook.com
- (2603:10b6:8:44d:cafe::1a) by DS1PR07CA0019.outlook.office365.com
- (2603:10b6:8:44d::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 10 Dec 2026 10:57:20 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com;
- dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY6PEPF0000004D.mail.protection.outlook.com (10.167.247.138) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 10:57:19 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 04:57:15 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 10 Dec
- 2026 04:57:14 -0600
-Received: from xhdpabegari40x.xilinx.com (10.180.168.240) by
- satlexmb08.amd.com (10.181.42.217) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Thu, 10 Dec 2026 04:57:11 -0600
-From: Padmarao Begari <padmarao.begari@amd.com>
-To: <u-boot@lists.u-boot-project.org>, <michal.simek@amd.com>
-CC: <git@amd.com>, <padmarao.begari@amd.com>, Prasad Kummari
- <prasad.kummari@amd.com>, Tom Rini <trini@konsulko.com>, Suraj Kakade
- <suraj.hanumantkakade@amd.com>, Jagan Teki <jagan@openedev.com>, "Siva Durga
- Prasad Paladugu" <siva.durga.prasad.paladugu@amd.com>
-Subject: [PATCH] spi: zynqmp_gqspi: Clear DLY0 for ZynqMP above 100 MHz
-Date: Thu, 10 Dec 2026 16:26:33 +0530
-Message-ID: <20261210105659.1190288-1-padmarao.begari@amd.com>
-X-Mailer: git-send-email 2.34.1
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
+ envelope-from=angelo.compagnucci@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=OBeivYxD
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 243EF409A4
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 11:14:01 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4a7b8abe209so1403474f8f.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 03:14:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1796901240; x=1797506040;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WUpoXBNdVCxLmMgJCFhgrsi/3vWJFZibUN1bAats2pk=;
+ b=OBeivYxDNRvHX/szNYKysHwH5VbhT9htr9tiIN8A3DVW7I9/TrCRkcMhA76/wjdPEo
+ D2lufQ1gHE92iUhIhWOFIIL6cutV1n6urnsI5myezISj9qjnaElAuvipl2Ehet4EnXWL
+ u5bvg5gQO96LPWX+VEIPTTonOUmH1JYkVqAOLZotvL8u0P2edYZbbDzBabuGWX78KFM9
+ IjJ8E00GKK1pX4L5AgD4t+GdevMo580I07g/53y8NsBcABgpJxkdVvsr2M2BCo63uiu5
+ socKEqqokZvSzQzkKW3vm/A6dcelSV6n8RkegNYBbfCWthw0WVFWD3Zy6hvjVbHAn1FV
+ TSgQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796901240; x=1797506040;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=WUpoXBNdVCxLmMgJCFhgrsi/3vWJFZibUN1bAats2pk=;
+ b=FHwiN3Ec10I39InqeDMBFO+a4BpMbwsuH6oUd4RY/0kDtOGSbwpVQ4MERqyokfhdj+
+ gfw2iJHGh+40ahLenb/K7iLRKsGO2M1ceOHeN3lqaZMxdsg1WJ0ziGrXzg1At2gBU38V
+ Q/mCFlQ3pKg8IDNUkyMxt1XMmhF1r3fYrZoGqBKHsYjAlOovpdSoBSUoLj5ZzvMoL/N/
+ R440/07Ao3TuYa6/09z8qkWPZxrhGj3EOXxbpQhZIQaxa3z/CvDXxnYaAWiCLiviji75
+ zUbSI48CGgfwQu8WSMb/8y3j++E6URMVqA1lKzbWTEXti/0p+4O2lc1ZnfB69LYDKolf
+ JAHg==
+X-Gm-Message-State: AB4q+uHlz+CbuaN30lhnk5T6Xynr8W+h2tzdCmWB1uUeG0+q65Z88d+Z
+ x/7mwaWiJeMHr65e1mfh/AUhWZvpmm7+F7Ypw4S4qBOpu44FIh2diR5Rk3zAJVyon0Y=
+X-Gm-Gg: AZFdTZftt4yfJXavMmmXXDEaB9Rv9QtaDFtDFbqcDESPq94yrOxWWmSmuwByBlmm5lE
+ 8XD7l6tl33779oE7kkIsC0UvrJtPJur3iKWUdB2WzbT3wDjBbz8JzIXAUTCliVfwuL0MII+5h6z
+ jU/a96KWtvJkHX8JgZeg9zIvZyrpPXDBOqHPtce631cqbmugrs48XC8wwgMrd2s+ySW7EjP7Kx/
+ i9RFNYc0Se1VRuGLwTy3MeMKQeGRNyFuhAST9OQqUk/ykVNIGOPSoU9rrqUc1yfUdryXTPJzAIg
+ m9xB0py0y8alE0OHyin/r5oHa/vbR+dIqopzfVwurhTvcqaZQ1g8W+I4pHsjDvms2AsyLiFcBa6
+ NFNSdGK7ojgIp/CsQTaCHV1H9mADDbieenw1BOYtSGfXqXwOXVOB7mbWtPCK9G6vrrkiLQg9HqS
+ B4wxD5PTLiASIxCJZ/qHirRdOF8isRwk+nDsFrQs6aNF0K0say2JB5YDChNDEq17zXMfN3fsCSr
+ qFWzYwvdXPmI+vdsvmY34r1XcSPQp7Mz21ypUR5Z9IZbFtVPSmZEmWFsjPjpOjfLlG+Umn1VUYB
+ 4hlLmqkN/2tVkevXKbtg0NwBnxtBkvlkarQy+I2JtnjgyUVVJ7zE
+X-Received: by 2002:a05:6000:2483:b0:4a6:bc53:2478 with SMTP id
+ ffacd0b85a97d-4e048797f5emr9178339f8f.13.1796901239687; 
+ Thu, 10 Dec 2026 03:13:59 -0800 (PST)
+Received: from angelo-Precision-7550 ([2.58.136.216])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4e029c81365sm12676324f8f.52.2026.12.10.03.13.58
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 03:13:59 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Kever Yang <kever.yang@rock-chips.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Quentin Schulz <u-boot@0leil.net>,
+ Simon Glass <sjg@chromium.org>, Fabio Estevam <festevam@gmail.com>,
+ Fabio Estevam <festevam@nabladev.com>,
+ Elaine Zhang <zhangqing@rock-chips.com>,
+ Ye Zhang <ye.zhang@rock-chips.com>, Lukasz Majewski <lukma@nabladev.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Johan Jonker <jbx6244@gmail.com>, Chris Packham <judge.packham@gmail.com>,
+ Adam Ford <aford173@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Bastien Curutchet <bastien.curutchet@bootlin.com>,
+ Carlo Caione <ccaione@baylibre.com>, Coia Prant <coiaprant@gmail.com>,
+ Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [RFC PATCH v4 00/11] rockchip: Add support for the RV1106 and RV1103
+Date: Thu, 10 Dec 2026 12:13:46 +0100
+Message-ID: <cover.1796900951.git.angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY6PEPF0000004D:EE_|SAWPR12MB999115:EE_
-X-MS-Office365-Filtering-Correlation-Id: a9af572e-a3cd-49c9-eb4b-08df56ac5cab
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|82310400026|376014|1800799024|36860700016|11063799006|261009223027099003|261009221227099003|261009221727099003|261009223327099003|261009220027099003|18002099003|56012099006|261102123227099003|261021121427099003|10067099003|261022113327099003|261021123027099003;
-X-Microsoft-Antispam-Message-Info: 8Lnmt0o3gT4sMNCfmZ4bfY/SK8W0Fho8uTJadgbw1XdsqaOScpmc0tMJmjDcMACCz0n2xSOaovwDlZbLULctREqHVzfF5xz+TbAK5VLsib1OEqfTICD/VFaiCSkm1MNf4fxwSiZbCWlAKCbCB5Oicu5rodFbObqF2Uc6VnkWqokLy+MIiI3W4UwbUWbN0Tv4dwIQGaZMShr957jTN8qnicuWHzqKGDli4dzJV950RSNlISavlTkSsmO6zt4Pnm1d2Uw8rBiLGwd6TbXL6ZkyyD68wvgQKMI2EW6mBmXREFF7oseWV/dkbxAP7tO0t5uI3LrbGdVlDVsXdLoCl4un/mq1bdbJOHDmpxpioQvLUg60Pkuj8BU9Zb512VucMmV7ukvtXaVojCezA2yhPXC14T628F8GZjb97VMVewfK+Cwsbul8EbXtYX4u6mTqr5OEA0ABRN74VcEG13b0/xmy5ZJnrjLrpW6S1kUVfWmpFPA+QFd/O2p33uGJdoRMHII4GQjqMSF1X2tPb+nLyDvCbtkibBpQaWy+Pnth801BrZztKeheKfw8oht65kXDxEQKGfkG9AP3ff0dtqfpKAnrziwYokBvvKnK37/0EDTkABwDQG+CYctrgOsAIVu8sEflXgO0p2cEHWJDu8X/dxqZucEOF0OwPp761/7TtzCoCp0ICvBLZh+f5JCdH4H5/SMCzDji072vgAekHpDoJ7aS7g==
-X-Forefront-Antispam-Report: CIP:165.204.84.17; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:satlexmb07.amd.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(82310400026)(376014)(1800799024)(36860700016)(11063799006)(261009223027099003)(261009221227099003)(261009221727099003)(261009223327099003)(261009220027099003)(18002099003)(56012099006)(261102123227099003)(261021121427099003)(10067099003)(261022113327099003)(261021123027099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: hILqugVx5cnao8A2mYcLgWstP6spiqFf0Fm8HHKZgU0hR2PBUPZjWrmWD/jNB+JSL7oGzUAlDaw5PhRoUJQsES23V+EllZgaSIrVLeep/DG6GBd3i2WOACXKchXnnsAxkbtRV2r4Dsj/RLJ/M/fWF9jHnDjvhd9MDp9kv2heJesRsOEXgm336dE5BhnLO+Bzsr0Vqe6Io9OStKcjYth1e2B9yGeozb8bPZMHLv9efrZe/LMEdB9it0XpwUEQ0i5yD8WaD98u6s3KkMKd9dx/oxZPFlwbXsAJ0HkVf0Px4gO3bRDueEnFWciM1ZNRtxEIll5xF6HwzZFyv/y8BzXv2LYq4Rgmt0w+a35UUK3tRXokMh5oQLvch5ehdRwj0mrPVeX16O/Sg3us8QPzh+2pu2MGYIb09KhUceBnQD4KAYH5DI8D5+ET1QQaDNYI5T31
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 10:57:19.8177 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a9af572e-a3cd-49c9-eb4b-08df56ac5cab
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d; Ip=[165.204.84.17];
- Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource: CY6PEPF0000004D.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SAWPR12MB999115
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -182,51 +159,147 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Prasad Kummari <prasad.kummari@amd.com>
+This series adds support for the Rockchip RV1106 and its RV1103
+package variant, and for the Luckfox Pico Mini A and B boards.
 
-For 100 MHz < SCK <= 150 MHz the ZynqMP path programs
-GQSPI_LPBK_DLY_ADJ to 0x23 (DLY0=011). UG1085 Table 24-14 and the
-Linux and standalone drivers use 0x20, as DLY0 must be 0 when the
-loopback clock is used. Program only the loopback enable bit and
-drop the now unused DLY0 define.
+It is the RV1106/RV1103 part of the v3 series from Simon Glass [1].
 
-Fixes: 22cca1730ec4 ("spi: zynqmp_gqspi: Add support for ZynqMP qspi driver")
-Signed-off-by: Prasad Kummari <prasad.kummari@amd.com>
-Signed-off-by: Padmarao Begari <padmarao.begari@amd.com>
----
- drivers/spi/zynqmp_gqspi.c | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+It applies on main. From the RV1103B part of the same series, it only
+keeps the two SPI NAND patches from Fabio Estevam, which the SPL of the
+Pico Mini B needs to load U-Boot from the SPI NAND.
 
-diff --git a/drivers/spi/zynqmp_gqspi.c b/drivers/spi/zynqmp_gqspi.c
-index f572f2b3f15..c5b2a85d3f6 100644
---- a/drivers/spi/zynqmp_gqspi.c
-+++ b/drivers/spi/zynqmp_gqspi.c
-@@ -102,7 +102,6 @@
- #define GQSPI_LPBK_DLY_ADJ_LPBK_SHIFT	5
- #define GQSPI_LPBK_DLY_ADJ_DLY_1	0x1
- #define GQSPI_LPBK_DLY_ADJ_DLY_1_SHIFT	3
--#define GQSPI_LPBK_DLY_ADJ_DLY_0	0x3
- #define GQSPI_USE_DATA_DLY		0x1
- #define GQSPI_USE_DATA_DLY_SHIFT	31
- #define GQSPI_DATA_DLY_ADJ_VALUE	0x2
-@@ -380,8 +379,7 @@ static void zynqmp_qspi_set_tapdelay(struct udevice *bus, u32 baudrateval)
- 				       (GQSPI_DATA_DLY_ADJ_VALUE <<
- 					GQSPI_DATA_DLY_ADJ_SHIFT);
- 		} else if (reqhz <= GQSPI_FREQ_150MHZ) {
--			lpbkdlyadj = GQSPI_LPBK_DLY_ADJ_LPBK_MASK |
--				      GQSPI_LPBK_DLY_ADJ_DLY_0;
-+			lpbkdlyadj = GQSPI_LPBK_DLY_ADJ_LPBK_MASK;
- 		}
- 		zynqmp_mmio_write(IOU_TAPDLY_BYPASS_OFST,
- 				  IOU_TAPDLY_BYPASS_MASK, tapdlybypass);
+I added two patches for the Luckfox boards:
+
+- the SPL of the Pico Mini B could not load U-Boot from the SPI NAND,
+  as the clock and pin controllers were missing from its devicetree
+- the Pico Mini A, the Pico Mini B without the SPI NAND, booting from
+  the microSD card
+
+It is an RFC, as the RV1106 devicetrees are local copies from the
+Rockchip vendor tree. The Linux devicetrees from Simon are still under
+review, and the Rockchip platform only takes boards using dts/upstream.
+
+To get closer to them, the clock driver and the devicetrees now use the
+rockchip,rv1106-cru.h clock binding merged in Linux, from
+dts/upstream, instead of the vendor one: all the clock IDs differ
+between the two. I checked that every clock reference in the
+devicetrees of both boards names the same clock as before. The reset
+binding is not in Linux yet, so the SARADC and watchdog nodes lose
+their resets property, which both U-Boot drivers can do without.
+
+Tested on a Luckfox Pico Mini B with this series on v2027.01-rc4: U-Boot
+boots from the SPI NAND and loads Linux, with a writable UBIFS root. The
+Pico Mini A defconfig was tested on a Pico Mini B with an erased SPI
+NAND, which then boots from the microSD card and loads Linux, with a
+writable ext4 root.
+
+[1] https://patchwork.ozlabs.org/project/uboot/cover/20260707153135.2048115-1-sjg@chromium.org/
+
+Changes in v4:
+- Drop the RV1103B and Omega4 patches, keep the two SPI NAND patches
+- Use the clock binding merged in Linux instead of the vendor one
+- Add "luckfox-pico: Fix booting from the SPI NAND"
+- Add "luckfox-pico: Add the Pico Mini A"
+- Rebase on main
+
+Angelo Compagnucci (2):
+  luckfox-pico: Fix booting from the SPI NAND
+  luckfox-pico: Add the Pico Mini A
+
+Fabio Estevam (2):
+  rockchip: spl-boot-order: Add SPI NAND support
+  spl: Add SPI NAND support via MTD in SPL
+
+Simon Glass (7):
+  tools: rkcommon: Add RV1106 support
+  pinctrl: rockchip: Add RV1106 support
+  ARM: dts: Add the RV1103/RV1106 devicetree files
+  clk: rockchip: Add RV1106 clock driver
+  rockchip: rv1106: Add SoC support
+  luckfox-pico: Add the initial support
+  rockchip: Support legacy images when booting from RAM
+
+ .../rv1103-luckfox-pico-mini-a-u-boot.dtsi    |   79 +
+ arch/arm/dts/rv1103-luckfox-pico-mini-a.dts   |   37 +
+ .../rv1103-luckfox-pico-mini-b-u-boot.dtsi    |   65 +
+ arch/arm/dts/rv1103-luckfox-pico-mini-b.dts   |   85 ++
+ arch/arm/dts/rv1103.dtsi                      |   16 +
+ arch/arm/dts/rv1106-pinctrl.dtsi              | 1102 ++++++++++++++
+ arch/arm/dts/rv1106-u-boot.dtsi               |    4 +
+ arch/arm/dts/rv1106.dtsi                      |  326 ++++
+ .../include/asm/arch-rockchip/cru_rv1106.h    |  305 ++++
+ arch/arm/include/asm/arch-rv1106/boot0.h      |   11 +
+ arch/arm/mach-rockchip/Kconfig                |   15 +
+ arch/arm/mach-rockchip/Makefile               |    1 +
+ arch/arm/mach-rockchip/rv1106/Kconfig         |   28 +
+ arch/arm/mach-rockchip/rv1106/Makefile        |   12 +
+ arch/arm/mach-rockchip/rv1106/clk_rv1106.c    |   31 +
+ arch/arm/mach-rockchip/rv1106/rv1106.c        |  118 ++
+ arch/arm/mach-rockchip/rv1106/syscon_rv1106.c |   19 +
+ arch/arm/mach-rockchip/spl-boot-order.c       |   12 +-
+ arch/arm/mach-rockchip/spl.c                  |   53 +-
+ board/luckfox/pico/Kconfig                    |   12 +
+ board/luckfox/pico/MAINTAINERS                |    7 +
+ board/luckfox/pico/Makefile                   |    7 +
+ board/luckfox/pico/pico.c                     |   19 +
+ board/luckfox/pico/pico.env                   |    4 +
+ common/spl/Kconfig                            |   10 +-
+ common/spl/Makefile                           |    1 +
+ common/spl/spl_spi_nand.c                     |   82 +
+ configs/luckfox-pico-mini-a-rv1103_defconfig  |   65 +
+ configs/luckfox-pico-mini-b-rv1103_defconfig  |   79 +
+ doc/board/index.rst                           |    1 +
+ doc/board/luckfox/index.rst                   |    9 +
+ doc/board/luckfox/luckfox-pico.rst            |   88 ++
+ doc/board/rockchip/rockchip.rst               |    6 +
+ drivers/clk/rockchip/Makefile                 |    1 +
+ drivers/clk/rockchip/clk_rv1106.c             | 1319 +++++++++++++++++
+ drivers/mtd/Makefile                          |    1 +
+ drivers/mtd/nand/Makefile                     |   13 +-
+ drivers/pinctrl/rockchip/Makefile             |    1 +
+ drivers/pinctrl/rockchip/pinctrl-rv1106.c     |  320 ++++
+ include/configs/luckfox_pico.h                |   11 +
+ include/configs/rv1106_common.h               |   13 +
+ tools/rkcommon.c                              |    1 +
+ 42 files changed, 4367 insertions(+), 22 deletions(-)
+ create mode 100644 arch/arm/dts/rv1103-luckfox-pico-mini-a-u-boot.dtsi
+ create mode 100644 arch/arm/dts/rv1103-luckfox-pico-mini-a.dts
+ create mode 100644 arch/arm/dts/rv1103-luckfox-pico-mini-b-u-boot.dtsi
+ create mode 100644 arch/arm/dts/rv1103-luckfox-pico-mini-b.dts
+ create mode 100644 arch/arm/dts/rv1103.dtsi
+ create mode 100644 arch/arm/dts/rv1106-pinctrl.dtsi
+ create mode 100644 arch/arm/dts/rv1106-u-boot.dtsi
+ create mode 100644 arch/arm/dts/rv1106.dtsi
+ create mode 100644 arch/arm/include/asm/arch-rockchip/cru_rv1106.h
+ create mode 100644 arch/arm/include/asm/arch-rv1106/boot0.h
+ create mode 100644 arch/arm/mach-rockchip/rv1106/Kconfig
+ create mode 100644 arch/arm/mach-rockchip/rv1106/Makefile
+ create mode 100644 arch/arm/mach-rockchip/rv1106/clk_rv1106.c
+ create mode 100644 arch/arm/mach-rockchip/rv1106/rv1106.c
+ create mode 100644 arch/arm/mach-rockchip/rv1106/syscon_rv1106.c
+ create mode 100644 board/luckfox/pico/Kconfig
+ create mode 100644 board/luckfox/pico/MAINTAINERS
+ create mode 100644 board/luckfox/pico/Makefile
+ create mode 100644 board/luckfox/pico/pico.c
+ create mode 100644 board/luckfox/pico/pico.env
+ create mode 100644 common/spl/spl_spi_nand.c
+ create mode 100644 configs/luckfox-pico-mini-a-rv1103_defconfig
+ create mode 100644 configs/luckfox-pico-mini-b-rv1103_defconfig
+ create mode 100644 doc/board/luckfox/index.rst
+ create mode 100644 doc/board/luckfox/luckfox-pico.rst
+ create mode 100644 drivers/clk/rockchip/clk_rv1106.c
+ create mode 100644 drivers/pinctrl/rockchip/pinctrl-rv1106.c
+ create mode 100644 include/configs/luckfox_pico.h
+ create mode 100644 include/configs/rv1106_common.h
+
 -- 
-2.34.1
+2.53.0
 
