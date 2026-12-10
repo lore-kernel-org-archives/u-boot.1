@@ -1,144 +1,127 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF33606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 16:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8CB2606A32D
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 16:32:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BJuRPxJB;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=q1H7jpnG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=j/D9wij6;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S+jfRi6M
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9F7356061B;
-	Thu, 10 Dec 2026 16:28:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2CF8B40C96;
+	Thu, 10 Dec 2026 16:32:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VWxjfxbxxPYe; Thu, 10 Dec 2026 16:28:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AC38D60AE4
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796920086;
-	b=K5UrzlwrJejyz3QkFPt9v14V0G+o6z9atjULQdJCr9lQ0yfrbVM1BLXdGK1sZE1Xxl9g
-	 7AX0TbugxW74AADMbOoroQhrky9kEV8YISKyI3pm/xR2yW4dO5K7dKkYDNY3FhpwtaN/7
-	 +JO9VDK8ymK/t5E0jyEPqpb9XQrRyLikJT5RKpfdo87QXYTLyUQtULYriRcAQcvKcQIsm
-	 vViXKYaPuc7IPL9v1GK4syZEkQ/9rsLCjck00U+AmnwBC0JfQibOMeTKa0WlKMJvxS9Fx
-	 sooqsNgXAGY6G5YpUbbobyXW1igN6j8asuVErpWfxFxSOPKM4PaQIjp9fFmHl8IGK2w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lXqCQZPdFVsN; Thu, 10 Dec 2026 16:32:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6A03E40C88
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796920364;
+	b=Z9772S6zFaAMtQfptWIx2dC1bvnpkTzNHW3x/01+LJR3teFdtUOnwc7C6/OFu4JtitEO
+	 4AZQWOiEuj9gVtjyZZCPAA1gv93Y2654W/sGL19hcI4sSos6VgIv6HYgR5DA5KS7PEBd9
+	 XAHA/C0MgTdYh1lhVn6wRiWVTWsH9o7yuHk4y95/Ms+QYxT15Ai/f/HF1h++iUlA9a9+I
+	 Y3anXw55B/El/3MQQkIn78h4jpHV4xkEiRPF0kROnsyGGmkDTTW0+MXnZA1ar/OVQsSJk
+	 /CSsAgSSxf+P/pnIFk+3WHhnxw/5/Cu7mp0s6MoMrZabjO993ilRIlGfD8SNGq+uj4w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796920086;
+	c=relaxed/relaxed; t=1796920364;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=EESdtl3kch4HzL3FORvM3FLAl9KZ/iBlGjHCIGH4Jsk=;
-	b=Dk895bOW45W48Zn+D5HR/8CML3V4iUS6n1cmwkg7W/WeNTqGLJQbEpPVmjdpufmJei1X
-	 7nX08xBVpJOQpXhdzP4kyIIwf1nQt8orCpVokliVjoOEqx6kJxuCqcTrVnvsag3/RYv0I
-	 N4tjUi/kmkI3VNiiMP74JjbBg+k0CAFHKY8NVs6aEiX0p3as5L5mLC55c6JWdz5k1GISx
-	 +mM4Jpn+vF3DxYN3Klot7wFwPNfyO4UYA0yDRMlSnGLSvph8TdsUpfI2oBYbHCzEe+Y3H
-	 +oDUD/YQhdkBRgRaMMNaEdTMbjx/TRiS+U+jpsoN5Hu2Uwc9OfSlxtdd8gIwNiCidRA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Received:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Last-TLS-Session-Version:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=76mkZSMXU0q6EYRCUb/X7IKs2LR2b77cjHsIBaaLlQI=;
+	b=ZKGmK9oBPbBPxiPC3kRaiY6zO0HyVdlrPRPJ07gIKmuVa8F7pWkr6Fd3mJlhMlLO8VlB
+	 i5CLpaJA48mBN94q8MRLWLK9LHb5tP/F3dpFqoiLPzN1t/grtsReipflsZjvU6K5D/rxN
+	 ql4tIDSacln9y579gI1hIB0tG8BnF68r+ZPWdsvUsiuhAoOlDCSX6SCHsdrXbLOCDxHkt
+	 SRRqIigBfiOUr81/USfDwW3Wm2cdPMfGQLlxjVLUqG0w+DrWVlsHT/oTFip5XPssdtFX2
+	 sxEfJb+yyUkzjBgjmHZ2hvyv7SjOTKdpfSfcgySVGL6DxQTs5153WHoe2udg9GN1xOA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=S+jfRi6M;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796920086;
-	bh=EESdtl3kch4HzL3FORvM3FLAl9KZ/iBlGjHCIGH4Jsk=;
-	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=BJuRPxJB82PFYJ6eECg9st/1d+H+lFGCuBFNHY7foFWkScxFSXIU3+3HrkI9OWbpJ
-	 wTfN3u6x9AxrYv83soUDs+1KLj9A2+LjjkJJR4ujcPnnIyspllPLDq+ep8yN/Ym3pv
-	 /gGDdhzqFVpnsCwyktuEalQ3cx4uHIlHUBugfKUXsRbNBh1WJ9rqqV/Dw3LWeP5pOC
-	 IgyiYVNWhQbaC9lIt0Mwnlp8HZ3b39cowNtX03fF3zZUYh1q3lImZlT7/k5JiAye+T
-	 s1odcldjvD8489TlBbNxDqdaxlVpQKtn2YLAnPGZrr86sU66n/6fK/gPiCVNM30/R1
-	 E2+nkKnNxUKJw==
+	d=lists.u-boot-project.org; s=default; t=1796920364;
+	bh=76mkZSMXU0q6EYRCUb/X7IKs2LR2b77cjHsIBaaLlQI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=j/D9wij6NMwTp20FFGsIBhEWXd7uCECrPh+tgp9RTVdwzauWEp1VWZpMF0WEKwyOb
+	 9wO5Gxdak1y5Qm/9zJHnM7GwCKXaySiFWy0J5ikyngtRbDAlSmftVMDZarT+t24Z1A
+	 34fG89NqLoCU9Qu0P44qtwyt+i9kdGQmlNSRzgJEtXCCnIrX8dOlGmJitikhgFqN57
+	 lUGYZ3p4yH6f944xkT7HMJjTNyMrXZilMKiqgyH2bQVpGSLVEQmHUfpFVkHmFY8fHb
+	 LhxYzAjRmU3UQtTkzEiPeh+fZOPGvgfzDWihiW70SiUYypJmfhSynpn2F9T8VT4qb6
+	 W+eNMLMwhEoPw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AC38D60AE4;
-	Thu, 10 Dec 2026 16:28:06 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B8FB42FF
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:28:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6A03E40C88;
+	Thu, 10 Dec 2026 16:32:44 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 13BE92FF
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:32:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9EE74400BE
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:28:04 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 05D8240C85
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:32:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id IUk5tOkFJRbp for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 16:28:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9E0BB400A8
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:30::a"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2607:f8b0:4864:30::a;
- helo=mail-oa2-x0a.google.com; envelope-from=trini@konsulko.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tchZIgwiMzB5 for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 16:32:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A80C540C70
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=185.171.202.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=romain.gantois@bootlin.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=q1H7jpnG
-Received: from mail-oa2-x0a.google.com (mail-oa2-x0a.google.com
- [IPv6:2607:f8b0:4864:30::a])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9E0BB400A8
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:28:02 +0000 (UTC)
-Received: by mail-oa2-x0a.google.com with SMTP id
- 586e51a60fabf-4ae5a7c2df9so1560591fac.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 08:28:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1796920082; x=1797524882;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:to
- :from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=EESdtl3kch4HzL3FORvM3FLAl9KZ/iBlGjHCIGH4Jsk=;
- b=q1H7jpnGtvPS8gR5ShZnLHMcn9CCJpMtYFUj+8fC6TKCRm6v3aSYkqwmKgkg4wEoAl
- 3ZOvfs1iDiRJVi3zjpMY94hDVm6mCnERcbWdhALavDCUFqVfLs/QxLM63E6W1bQAYnhC
- shU/pc2lJ7q5IRimo9q0cS8I/qSukwel50xyg=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796920082; x=1797524882;
- h=content-transfer-encoding:mime-version:message-id:date:subject:to
- :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=EESdtl3kch4HzL3FORvM3FLAl9KZ/iBlGjHCIGH4Jsk=;
- b=0MYqzpS+v892WCyPaGsJPK9RkvN0m/2IkCgUfmEbg9uQRk+NhD1Vp+LLzHvIsjmZq7
- VgqICzXIkqdYt6s6lb7wMji6WngL7vjRbPF8+Z0dZZUGis/J7K3vMJ2yig26rMVAmIPL
- LCtV4uQMEgqrXtVeEXO/hB4DwZ38Jmei65wCtIBDxJBXT+HsxTheto+CXfzM4EZAJ3nY
- 3j5j3vp2kmcp7Mq2oLS9k0vZWsInluLOZTeQr074MDSC09HL2m3hvYyoLPaUZnxXzE2k
- Ra6c0WfUOobHhjpuIBYd5k2EHyHRXT24665jxjtBM3ZREWGixG6FvivQ/Qx9lHrz97Es
- 3Ddg==
-X-Gm-Message-State: AB4q+uEmbPYc+hRpZ7ob2rpduq98+emf4rs6DdMIGdYaryfv+uY+wlTE
- Ne0kq26XTM1AuIiabzrOWvjifDNqVDqGLNubFN+Prby79CPeU/JyBsQjeMx9PI58ncpWmQDj3r/
- cyFAC/GcaQF6px6E=
-X-Gm-Gg: AZFdTZduY5R2Ndi+bWKL9DfkQZJA8TNKzdho7iSR6uOAEZKaWIeCQO5qfapkkxC4pWt
- M3HjxjCMPTisNdfWtdykJ8ta5qG7iDVeSc8eO7oOy/Ha7xHEKrAs3ypyM4g8zwBeK+rvFAbRkbT
- +61RxbGaO8ZG57Hm8J2OquRZk/KZ47JITHmlb48rai9JXP8RtMhLyBWcOF05U8PsaowEamf0V7f
- spMzYRrV4neuQUjvhZZwUaE/AuVIqf4sFwyiaJP/v3gyck9s2vni0j98B0MK/ke2Y9OLZbU+q8H
- 3Q3/0yUD6wn7EgdTqlbRDqCTVDvlM3tD4Z60Gsi/x8F5GcTc6ub2nuMs9HRPkSZ/25XSM8xPJ+0
- o4nRPl8t4PNyX4hIwV8IVGiyO3EMgiVXgYuxbjIoc7AKKc4YLQJ2OL5ewB3oPKSlDVyMsL1V91j
- 2tI6g8FT4X8J9cfureLVVT8L5DQnMFicUd0nVbLKJKH1m5lC1a0mj4lhNqauRFkqOdMLE5v3RER
- mX0HCtL0xovSsoNR0j4wz2Pif3HWJwapFa4QEGUZafKNLr1PyZBZ4c/y4fvjjuDw0Bxvyjx+tzz
- h/QxodrEr7nqKFzt+JYHQtQLdCF0jEPLxa+2T5gK5dS0a/ynvKDlPFmieZlyBZesaDudnBq9nmJ
- txXeMfdYy1SCOJ0VzN6/3UhNc07PUVxAodYDznLagpRTWb0i07o9qX24tl99h8LIoO5B55GM94t
- FMuger1OpNrQ/uN9/hOLYN2wOwq5+kIBXdbNZr+4WRUXFM+vV7DG+34e4MohiNqu0G5Hl4fXsKO
- MDI
-X-Received: by 2002:a05:6870:c191:b0:49e:45d7:f3c with SMTP id
- 586e51a60fabf-4f5135b7ef5mr5579234fac.28.1796920081960; 
- Thu, 10 Dec 2026 08:28:01 -0800 (PST)
-Received: from bill-the-cat.tailc58245.ts.net
- (fixed-189-203-100-56.totalplay.net. [189.203.100.56])
- by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-4f4c1f0e648sm4511967fac.16.2026.12.10.08.28.01
- for <u-boot@lists.u-boot-project.org>
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 08:28:01 -0800 (PST)
-From: Tom Rini <trini@konsulko.com>
-To: u-boot@lists.u-boot-project.org
-Subject: [PATCH] labgrid-trini: Refer to hosts by name
-Date: Thu, 10 Dec 2026 10:28:00 -0600
-Message-ID: <20261210162800.2986866-1-trini@konsulko.com>
-X-Mailer: git-send-email 2.43.0
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
+ header.s=dkim header.b=S+jfRi6M
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A80C540C70
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 16:32:38 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id 47621C026F0;
+ Thu, 10 Dec 2026 16:32:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id AB40560861;
+ Thu, 10 Dec 2026 16:32:36 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 16F2811ED12A4; Thu, 10 Dec 2026 17:32:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796920355; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:in-reply-to:references;
+ bh=76mkZSMXU0q6EYRCUb/X7IKs2LR2b77cjHsIBaaLlQI=;
+ b=S+jfRi6M1Jhw+5phZd1qcd8YKNAxMk/h2lQ4UJYr4OqSxxwsNmaIq7h3Cy5IKe6ri1N68c
+ n9tTuDFN7osdK13z60g5RRSH6JkG5QMgKFkLezjGpDw7Ot3mU7ZKKJtEGQzZa7qHZQ0+XM
+ A5sau/1GVVxWsf61qGPRXLQt65St/g0NVN2r7w/mQKMe8eXzI9xZ3PJlFUtytmrmOqFjFB
+ 7UdrSt+OM8AUSWX6/hbrWCQxSVLR+KE2ancrbKQFRwpbszsGE4MRFujk5gzjEEYnMwnj6u
+ /RrciO1iALLzU4DDYVZ0Pr/vZgLNPOeJTgYlfqR5N5pW3DbTbrKbEQGOLVUEDw==
+From: Romain Gantois <romain.gantois@bootlin.com>
+Date: Thu, 10 Dec 2026 17:32:17 +0100
+Subject: [PATCH v5 1/2] linux/list.h: Add list_is_first()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261210-rzn1-usbf-v5-1-32c741284727@bootlin.com>
+References: <20261210-rzn1-usbf-v5-0-32c741284727@bootlin.com>
+In-Reply-To: <20261210-rzn1-usbf-v5-0-32c741284727@bootlin.com>
+To: u-boot@lists.u-boot-project.org, u-boot@lists.u-boot-project.org
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ Tom Rini <trini@konsulko.com>, Herve Codina <herve.codina@bootlin.com>, 
+ Romain Gantois <romain.gantois@bootlin.com>, 
+ Mattijs Korpershoek <mkorpershoek@kernel.org>, 
+ Julien Masson <jmasson@baylibre.com>, Johan Jonker <jbx6244@gmail.com>, 
+ Lukasz Majewski <lukma@nabladev.com>, 
+ Marek Vasut <marek.vasut+usb@mailbox.org>, 
+ Carlo Caione <ccaione@baylibre.com>, Marek Vasut <marex@nabladev.com>, 
+ Simon Glass <sjg@chromium.org>
+X-Mailer: b4 0.15.2
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,243 +133,44 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-As part of cleaning up the underlying lab, refer to the coordinator and
-PDU by name rather than IP.
+Include the list_is_first() kernel function, which will be used by the
+Renesas USBF driver.
 
-Signed-off-by: Tom Rini <trini@konsulko.com>
+Reviewed-by: Simon Glass <sjg@chromium.org>
+Reviewed-by: Herve Codina <herve.codina@bootlin.com>
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+Signed-off-by: Romain Gantois <romain.gantois@bootlin.com>
 ---
- bin/sage/bbb-1-env.yaml                  | 6 +++---
- bin/sage/hb-1-env.yaml                   | 6 +++---
- bin/sage/pine64-1-env.yaml               | 6 +++---
- bin/sage/rpi3-1-env.yaml                 | 6 +++---
- bin/sage/rpi4-1-env.yaml                 | 6 +++---
- bin/sage/sage-exporter-bbb-1-env.yaml    | 6 +++---
- bin/sage/sage-exporter-hb-1-env.yaml     | 6 +++---
- bin/sage/sage-exporter-pine64-1-env.yaml | 6 +++---
- bin/sage/sage-exporter-rpi3-1-env.yaml   | 6 +++---
- bin/sage/sage-exporter-rpi4-1-env.yaml   | 6 +++---
- 10 files changed, 30 insertions(+), 30 deletions(-)
+ include/linux/list.h | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/bin/sage/bbb-1-env.yaml b/bin/sage/bbb-1-env.yaml
-index 9f79759b92ea..915bc5dd2d25 100644
---- a/bin/sage/bbb-1-env.yaml
-+++ b/bin/sage/bbb-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   bbb-1:
-     resources:
-@@ -8,8 +8,8 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.9 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.9 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.9 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.9 i 2
-       mux:
-         cls: USBSDMuxDriver
-       storage:
-diff --git a/bin/sage/hb-1-env.yaml b/bin/sage/hb-1-env.yaml
-index 6858213d619c..33f8de050bd3 100644
---- a/bin/sage/hb-1-env.yaml
-+++ b/bin/sage/hb-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   hb-1:
-     resources:
-@@ -8,8 +8,8 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.3 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.3 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.3 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.3 i 2
-       mux:
-         cls: USBSDMuxDriver
-       storage:
-diff --git a/bin/sage/pine64-1-env.yaml b/bin/sage/pine64-1-env.yaml
-index 9ad5a56c6396..443ff92e3b41 100644
---- a/bin/sage/pine64-1-env.yaml
-+++ b/bin/sage/pine64-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   pine64-1:
-     resources:
-@@ -8,8 +8,8 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.4 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.4 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.4 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.4 i 2
-       mux:
-         cls: USBSDMuxDriver
-       storage:
-diff --git a/bin/sage/rpi3-1-env.yaml b/bin/sage/rpi3-1-env.yaml
-index ced8c46b05b0..3654c991ac54 100644
---- a/bin/sage/rpi3-1-env.yaml
-+++ b/bin/sage/rpi3-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   rpi3-1:
-     resources:
-@@ -8,8 +8,8 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.1 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.1 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.1 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.1 i 2
-       mux:
-         cls: USBSDMuxDriver
-       storage:
-diff --git a/bin/sage/rpi4-1-env.yaml b/bin/sage/rpi4-1-env.yaml
-index 24b81bc4571d..a007cb518f6b 100644
---- a/bin/sage/rpi4-1-env.yaml
-+++ b/bin/sage/rpi4-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   rpi4-1:
-     resources:
-@@ -8,8 +8,8 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.2 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.2 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.2 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.2 i 2
-       mux:
-         cls: USBSDMuxDriver
-       storage:
-diff --git a/bin/sage/sage-exporter-bbb-1-env.yaml b/bin/sage/sage-exporter-bbb-1-env.yaml
-index be82a5e58bf5..aaed996a34a8 100644
---- a/bin/sage/sage-exporter-bbb-1-env.yaml
-+++ b/bin/sage/sage-exporter-bbb-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   sage-exporter-bbb-1:
-     resources:
-@@ -8,7 +8,7 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.13 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.13 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.13 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.13 i 2
-       ssh:
-         cls: SSHDriver
-diff --git a/bin/sage/sage-exporter-hb-1-env.yaml b/bin/sage/sage-exporter-hb-1-env.yaml
-index 1b5bd3f1c45e..0836586e42ff 100644
---- a/bin/sage/sage-exporter-hb-1-env.yaml
-+++ b/bin/sage/sage-exporter-hb-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   sage-exporter-hb-1:
-     resources:
-@@ -8,7 +8,7 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.7 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.7 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.7 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.7 i 2
-       ssh:
-         cls: SSHDriver
-diff --git a/bin/sage/sage-exporter-pine64-1-env.yaml b/bin/sage/sage-exporter-pine64-1-env.yaml
-index 34b3409904b4..cb7afc083fb1 100644
---- a/bin/sage/sage-exporter-pine64-1-env.yaml
-+++ b/bin/sage/sage-exporter-pine64-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   sage-exporter-pine64-1:
-     resources:
-@@ -8,7 +8,7 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.8 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.8 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.8 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.8 i 2
-       ssh:
-         cls: SSHDriver
-diff --git a/bin/sage/sage-exporter-rpi3-1-env.yaml b/bin/sage/sage-exporter-rpi3-1-env.yaml
-index b6d1b0bd7e41..07a6eee1a9b5 100644
---- a/bin/sage/sage-exporter-rpi3-1-env.yaml
-+++ b/bin/sage/sage-exporter-rpi3-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   sage-exporter-rpi3-1:
-     resources:
-@@ -8,7 +8,7 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.5 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.5 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.5 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.5 i 2
-       ssh:
-         cls: SSHDriver
-diff --git a/bin/sage/sage-exporter-rpi4-1-env.yaml b/bin/sage/sage-exporter-rpi4-1-env.yaml
-index 79b4fb9d9c5c..7624cc9bc4c3 100644
---- a/bin/sage/sage-exporter-rpi4-1-env.yaml
-+++ b/bin/sage/sage-exporter-rpi4-1-env.yaml
-@@ -1,5 +1,5 @@
- options:
--  coordinator_address: 192.168.1.10:20408
-+  coordinator_address: sage.sage:20408
- targets:
-   sage-exporter-rpi4-1:
-     resources:
-@@ -8,7 +8,7 @@ targets:
-     drivers:
-       power:
-         cls: ExternalPowerDriver
--        cmd_on: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.6 i 1
--        cmd_off: snmpset -v1 -c private 192.168.1.254 .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.6 i 2
-+        cmd_on: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.6 i 1
-+        cmd_off: snmpset -v1 -c private pdu-1.sage .1.3.6.1.4.1.1718.3.2.3.1.11.1.1.6 i 2
-       ssh:
-         cls: SSHDriver
+diff --git a/include/linux/list.h b/include/linux/list.h
+index 3dc38279716..dc788b1cb69 100644
+--- a/include/linux/list.h
++++ b/include/linux/list.h
+@@ -153,6 +153,16 @@ static inline void list_move_tail(struct list_head *list,
+ 	list_add_tail(list, head);
+ }
+ 
++/**
++ * list_is_first -- tests whether @list is the first entry in list @head
++ * @list: the entry to test
++ * @head: the head of the list
++ */
++static inline int list_is_first(const struct list_head *list, const struct list_head *head)
++{
++	return list->prev == head;
++}
++
+ /**
+  * list_is_last - tests whether @list is the last entry in list @head
+  * @list: the entry to test
+
 -- 
-2.43.0
+2.56.1
 
