@@ -2,194 +2,147 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B19E1606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 02:06:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3B40606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 02:06:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=P8M8hG3M;
-	dkim=pass (2048-bit key, unprotected) header.d=digi.com header.i=@digi.com header.a=rsa-sha256 header.s=selector1 header.b=XYRoADe+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ByBC63R+;
+	dkim=pass (2048-bit key, unprotected) header.d=praqsys-net.20260707.gappssmtp.com header.i=@praqsys-net.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ryIfyz+n
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1024840B65;
-	Thu, 10 Dec 2026 02:06:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 62D9740B67;
+	Thu, 10 Dec 2026 02:06:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2Vj0v9rV4QAC; Thu, 10 Dec 2026 02:06:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D961740A80
+ id bgmbv6K2zYPo; Thu, 10 Dec 2026 02:06:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7657E40B70
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796868360;
-	b=G8KlV9+cZbNX9AO4g5heTguzWkGyvU/OxX4lP7vzrDMkURnGIyXtKp/A3GT1NIYnOr0c
-	 cD37oiWbVZFdk7yHhfvrV00TLXpNAZoHfk7fQL+9cau+Gy4oS8wtVqteAcMKCz6uLSrTt
-	 xpSR+eGu8NpI96RM47pb85A6i7xi+FNQjCSl3vYPrfxgSpzHF1WX28S8XK5me+5Ew65Ss
-	 w3axmKbBQBX7K3T7uPnNurtA0wxMgPDQ5cSvypLFvY4Mus0CKhSfOSqAkV7bniHVpMREB
-	 Grq65C0YGHGNMlWKGKYExvJyyTzGVJyzEo13uvPxhSV6P+UDIhfmcR+g5ySI6T4hJKw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796868364;
+	b=BhlDugeu4dPfrOWy2JYABkawabNOKg+Zu9IspQvTklA8v1Wz7/hGOF+EyctVnW5G1kbW
+	 HFrajnfif1OlG17JdszKVdwLN0oxdDHbmUZNf/ZaDKmeUJ2uY1tsD/9s5+iHxOf05cU2w
+	 p0ZYEzIKLXB0thBI/IBIVrLX3L4tE0XtFQJoBPXGc2P7AgpoFp4tPyWiU473Tug+fE29O
+	 t+pF+szl7tvqW2Fl5B9iwPaPwYxh30aqHFO6sottMr9WVaeqF02mvUJO59DwEGQ96icHh
+	 OWwDBwbPO0MLFkmiSbUEJlDJVHE5huAz7mYl3mQyvSwURjWpgD6DLK90EdMgYjk10RA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796868360;
+	c=relaxed/relaxed; t=1796868364;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:From:To:CC:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-BESS-ID:X-BESS-VER:X-BESS-Apparent-Source-IP:X-BESS-Parts:
-	 X-BESS-Outbound-Spam-Score:X-BESS-Outbound-Spam-Report:
-	 X-BESS-Outbound-Spam-Status:X-BESS-BRTS-Status:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=b3tDrgYo54GOHd/ed1NIwt9xTfUz+eQydEz9lEymghE=;
-	b=m2UXjw7e13CvQEaZ+mdxsrFC9bpvYpb/TM1aas75AxkGVEzJ+ceulPdaJVu47WsyisMp
-	 2EsuAdEQ4hfBxPvA1XOnbeYACxP8Y8abMwpYBKNSy+C1UBU4AQGGIxG0zD9RydcKt7581
-	 IuSB2HlpMyLktZ4o8+JZGUzaRsikGR4+9/7v+9kRpdwmp9LZPDO3e+eNhlJa0v4KhISkd
-	 GXhbTvGcxbECqf1o0UkjgNii2oABO+Mz/Zv3fuJaOSQSY5+thNY8TIX6DkGRW4GuA7TAG
-	 a4NXxqBfOrWPCn06d9AMYhgN1vJ6HXN9zfsj6cYkAxXhRRpMRqyyO5Mq7IHBQ/7yogw==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=XQx3ryCHbvg+IYawXVJzGGYFbPNtOWCqZT+pfCzaCk4=;
+	b=Nu4SF35n82OkuLwIct5mIYcmkvpwEn5IgjU7OFXHPlctZF68lfXCXcwSyJ7QUqBr5aha
+	 jpnbfC3yZwBOYTBKu+HkCOIlJw95wOrzOICAFLoZu2o0wrwtFm0tRFTlolxWjwWOlZGlZ
+	 +6TnrmDJcg+VvmAGgF8tP4kV1XvkhT+1kPDHT4ks4BDqbswv+4mnsRyU34U/Nm6Mh0Pih
+	 HE6b+pI8gCEthawEiZwa3wXxlsZhSbTfHoQbup/86yPvKITUmBrXW0ASsl4OHO7NASo9r
+	 6b4bPcXRhzTa7ocx3QSxC/nkeJ2AQ8axgdSAHM9BLseBqxOt4iAfAbZJItDFhufabLg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796868360;
-	bh=b3tDrgYo54GOHd/ed1NIwt9xTfUz+eQydEz9lEymghE=;
-	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=P8M8hG3MneJFevqsEJyQDyepqlcjRBX1f3U5aI3nLydfsfiMD8QEg+F/7JWKAAxgB
-	 yBgq0gCD0TxMoKFtGrR7aFN7ZEdC2fKM/buNstysqI6LiULJMfRCyPG5gKHbTQv5ut
-	 O84niocsKYf5B7AH3MZpV9R3QRRvvJ3GamdkCILIo8vKV151qXRMWVYF6rW5UTelWM
-	 vnpZvgSdOU4lkUyXr/p7iFryxH2/RWJpA3aCvF4S51YCrBwn+SwgzirSKIUDObYvBZ
-	 D9i1HtUP7ByFjysd/S9QIaSi1fysGMnlm6aOKTTVmaRhVEwbZxQcSFdM9jpcc7OmcZ
-	 GofKDlcY1ewvQ==
+	d=lists.u-boot-project.org; s=default; t=1796868364;
+	bh=XQx3ryCHbvg+IYawXVJzGGYFbPNtOWCqZT+pfCzaCk4=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=ByBC63R+6mX8zmVP5m8WEF/GGJ/FEeE3gb+ITIr305yla6A9wkB+/G+Fp/g6Uj1Br
+	 C/cqAxHhZLAEoahqoe9gHhZyNcQKoUVI8Eky4k9R4JIT5yhei7LuloUpYhxCzQG9Zz
+	 7aut+0E1LURV6UimLPCEra4QN3eR1n6Lbh5mAU0jBqqUdvwExlliVSnynXT02Ulut7
+	 qW1vB6EQdmMAMeEMjds9THG/Z0quuJZqJixt26pL51LYsQ4NAhLGvmnJcw0Zg9d0m7
+	 cvl+CI2chy2FcYydicY+KEKK4h92H7ouhxiVhAxmF8SM0f1+5PxY1QDePZauPbuw2y
+	 NLzoE5iNsaEXg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D961740A80;
-	Thu, 10 Dec 2026 02:05:59 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 30DEA426
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 23:29:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7657E40B70;
+	Thu, 10 Dec 2026 02:06:03 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5B13A2FF
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 01:41:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2302860822
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 23:29:02 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 4035383B6A
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 01:41:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cXP6x33__F-H for <u-boot@lists.u-boot-project.org>;
- Wed,  9 Dec 2026 23:29:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 33C076080F
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=209.222.82.137
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.222.82.137;
- helo=outbound-ip199b.ess.barracuda.com; envelope-from=arturo.buzarra@digi.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=digi.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=digi.com header.i=@digi.com header.a=rsa-sha256
- header.s=selector1 header.b=XYRoADe+
-Received: from outbound-ip199b.ess.barracuda.com
- (outbound-ip199b.ess.barracuda.com [209.222.82.137])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 33C076080F
- for <u-boot@lists.u-boot-project.org>; Wed,  9 Dec 2026 23:28:59 +0000 (UTC)
-Received: from MW6PR02CU001.outbound.protection.outlook.com
- (mail-westus2azon11022111.outbound.protection.outlook.com [52.101.48.111]) by
- mx-outbound21-244.us-east-2b.ess.aws.cudaops.com (version=TLSv1.2
- cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
- Wed, 09 Dec 2026 23:28:58 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digi.com; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=b3tDrgYo54GOHd/ed1NIwt9xTfUz+eQydEz9lEymghE=;
- b=XYRoADe+KiAU4SnowFM19MKpKoTVVcVFrB+0RIjzmn7mo9nJWQiVGp9QIxFyeeveJOzNiKJF3xPpmUkbUCfBo3fbG+0zkSisugwxagrVrgmcQz/1FU6HBwYHAL951aWESgFQYXJ+vgAv8haqaGDcndHzfagqOjTP8IYQv5s9uxHwA44549xiqhr680tHc3YQvkHdQ1z58f4hEUHeaWVSAjvR8AMR7smWcJoJAOkaoh7XGRS+8z1m5E4jiLjozejDqz9BsBHU7bly3GHIssbBb2Bk4Y3PbU9le/NwHyj2UrXuF1pBhsRNGByANSz838VQmlAksy4VL1vzi8rb323ZEg==
-Received: from CH5P223CA0003.NAMP223.PROD.OUTLOOK.COM (2603:10b6:610:1f3::19)
- by PH0PR10MB7077.namprd10.prod.outlook.com (2603:10b6:510:286::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 9 Dec
- 2026 22:55:04 +0000
-Received: from CH01EPF000BE947.namprd02.prod.outlook.com
- (2603:10b6:610:1f3:cafe::6d) by CH5P223CA0003.outlook.office365.com
- (2603:10b6:610:1f3::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed, 9
- Dec 2026 22:55:04 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 198.51.192.30)
- smtp.mailfrom=digi.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=oreject header.from=digi.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- digi.com discourages use of 198.51.192.30 as permitted sender)
-Received: from HPK-MSS-XCH19.digi.com (198.51.192.30) by
- CH01EPF000BE947.mail.protection.outlook.com (10.167.244.139) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Wed, 9 Dec 2026 22:55:02 +0000
-Received: from localhost.localdomain (172.26.106.200) by
- HPK-MSS-XCH19.digi.com (10.10.8.195) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.1748.39; Wed, 9 Dec 2026 16:54:59 -0600
-From: Arturo Buzarra <arturo.buzarra@digi.com>
-To: <u-boot@lists.u-boot-project.org>
-CC: <sughosh.ganu@arm.com>, <kory.maincent@bootlin.com>
-Subject: [PATCH 1/2] tools: fwumdata: Reject short metadata writes
-Date: Wed, 9 Dec 2026 23:54:37 +0100
-Message-ID: <20261209225438.48744-2-arturo.buzarra@digi.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261209225438.48744-1-arturo.buzarra@digi.com>
-References: <20261209225438.48744-1-arturo.buzarra@digi.com>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ssODYc4TstF0 for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 01:41:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 423EC83B67
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::102c"
+Received-SPF: None (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com;
+ envelope-from=chris@praqsys.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=fail (p=none dis=none) header.from=praqsys.net
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=praqsys-net.20260707.gappssmtp.com
+ header.i=@praqsys-net.20260707.gappssmtp.com header.a=rsa-sha256
+ header.s=20260707 header.b=ryIfyz+n
+Received: from mail-pj1-x102c.google.com (mail-pj1-x102c.google.com
+ [IPv6:2607:f8b0:4864:20::102c])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 423EC83B67
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 01:41:04 +0000 (UTC)
+Received: by mail-pj1-x102c.google.com with SMTP id
+ 98e67ed59e1d1-3b59eb092f9so451267a91.1
+ for <u-boot@lists.u-boot-project.org>; Wed, 09 Dec 2026 17:41:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=praqsys-net.20260707.gappssmtp.com; s=20260707; t=1796866864; x=1797471664;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=XQx3ryCHbvg+IYawXVJzGGYFbPNtOWCqZT+pfCzaCk4=;
+ b=ryIfyz+n9vawYXEGrIrG98onGCwg2Nb56k/1ZwWBP4afljowOPhN4hB3qaxapD4sX4
+ zPH94REK3xiU7GbZ143MfcRChiyaJJKApNpVfryjEBKUmPYT/3PENPBiuyWr63dvTIFd
+ fifFKSkCrrN79+rzkudeK+E7HddJ7YN/0UiaMigW2gxV/YR2/c4BfFeZlpeRwzqj6DRG
+ 3glncT7xmWKCINkCgRSxhW20PB1gEXMGRMFPycmO0eQfoIGPS3HYsOFLJvzafPjfskek
+ QJZJjjfkKbXaeuu6W7Z2m3t0r5IvI00D1Zm41TTIw4qVvz6ERSqt2Hbd/D6ihhsIuKKc
+ j/Zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796866864; x=1797471664;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=XQx3ryCHbvg+IYawXVJzGGYFbPNtOWCqZT+pfCzaCk4=;
+ b=JPAy/r3t1oVt2Dj0MQL7hYiEZITHx4mEGNzOVEcU0dnu/eXd42c77Y2uFuuFCoGhXt
+ /oib2m3xnbntcgc+WYeKCwPKtwKc9ozjDrpctRRD9oLqa1KVVN/HodmbkH8xqfKl99UR
+ +F5m+rPYVPtglJCpkwBuyVpaKOP1Tn9pfeNZ4uMq7sJQjIzj8vCi5ABf6hvxk/XZD9GJ
+ 8gii/JjixTtY6KkQByZoWVI9K3bSjxVgOlNCb6t8Jf/uNfwfl840sS7VMczA6uLtx8/1
+ 3ghlWO+XWq98IMlqe5XEKMYqP4JUPYbglYB2IwhBcwU2Jlo7kYLYfW7y/hcDWDYXBkwU
+ 1omQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFM04DCbaJthbEntlxPBZuQTETba1L/yqxrOGHmPdi4uhvx+9nZGDXsG0Tk8FlLyZLGaG1DgSY=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uG2BEjBvhvzdHsus2s9rpNlC0LMoqUHfNJts+NJkfp28XYlGBmz
+ 5fgPVi7W4aMLG3/oaDeqJSXHo5o4Y3vCcSboQAehIEx8YgaXdjU20oPwAUY3YSTc+tn5
+X-Gm-Gg: AZFdTZe5sEkdzsvcFgs23OJyaYsABiQxNOqyvtOnBeqtIjwYbItLpoZJFtRXXVcrZZe
+ ahH5pjtEWelRl1B4M+VZS9rDeE1y2bAtGZsntnhzwda7xU7qnMTP+NfMg4bfld1hb/f7U1Rd/z5
+ hwhd6oc43kSVowxJX/cmPqNHDMrn71b5l4o+zOfs0rOkg3uOo5ERaDWhZ0Ml7R7I9RLtxxjptLj
+ k3EW8rHg2AmqN5vIcgk1+aJUquLrKTlyI+ePPZCLnvvQQeGgU1mfnseFlpP4zafTGhx++u4lbbS
+ Lnmm8niulFVyu0TBECGMhfHRtVxaHjZs+pZh2W6z+1t9wQ21hb41WpOwGZLJaNstvrOShAb5kRZ
+ 5LDkSjXuYC6SG83Xw33EDIOtcScamOqlv7W+0xRyWa3ROU5d2u8FG7fZ9pXDoMqySw5B368w94Y
+ Ajgf+y3gtmaakHYtR8RiO54Ql+9Zmf8yZaEvvyea+ITAk+z5KOV4pKwNjEcj/JpNIlB5VEa61Ch
+ xVo4hCIDsSRZG2UQoDERblFRIMoA52xCfKoYFq987w/f7PBVUDzhxfCgPvO3S4Uaj+Xf/EB2Dmt
+ NAiq0o9wT6uHg+1em34rJR5htGWG16fAy32UuGM=
+X-Received: by 2002:a17:90b:4c46:b0:3a4:b509:88bd with SMTP id
+ 98e67ed59e1d1-3b89ce2177bmr739745a91.2.1796866864091; 
+ Wed, 09 Dec 2026 17:41:04 -0800 (PST)
+Received: from malchior.. ([79.127.233.140]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3b89f5f7155sm701643a91.0.2026.12.09.17.41.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Wed, 09 Dec 2026 17:41:03 -0800 (PST)
+From: Chris Slothouber <chris@praqsys.net>
+To: Quentin Schulz <u-boot@0leil.net>
+Cc: Chris Slothouber <chris@praqsys.net>, Tom Rini <trini@konsulko.com>,
+ Lukasz Majewski <lukma@nabladev.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ u-boot@lists.u-boot-project.org
+Subject: [PATCH 0/2] rockchip: rk3328: Make the watchdog recover the board
+Date: Wed,  9 Dec 2026 17:37:31 -0800
+Message-Id: <20261210013733.576688-1-chris@praqsys.net>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: HPK-MSS-XCH19.digi.com (10.10.8.195) To
- HPK-MSS-XCH19.digi.com (10.10.8.195)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE947:EE_|PH0PR10MB7077:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9d9d7355-2d3a-4e3f-2934-08df56477577
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|36860700016|376014|82310400026|18002099003|22082099003|10067099003|56012099006|261028144727099003|261021121427099003|261021123027099003|261026140227099003|261009223027099003|261022105027099003|261102123227099003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info: Ly2kNJN0xqI7rkMMkA9E/gASel4Kw2Eai2BslqUxskiLzGUHg0I6evuNRkR7UVVJ2KwxVQ2xlIIMUjSoVOH26GGbzc5/AQcKA8zqRWiQ2tTl5c3zey2qt1PbBRJIhyomb1VpbLGn+6i+WLzb6WPzlvTF8YhVgYtKT2a4IMKuhK2vL/Inf6Z5Glaa2WgOPlIjwXfY6o72OLUkF7EmtJ9invQxzWZh7Dklq79cr7NbE9fBENzV+bTelO+w9ewJJ9UuH5SlX16XSHPOLw8r5MeY9BSDbv0abvFqTMAu/HVbRfROXCIVvE0U8LEicVzcDCMCmfpitl9wluKEF6IdJOH7ghQBhsLcyt1gz/ERsbDtRfBI9d5E3J25o0z+lgT8nZhOstnWrqKWVwc7vZlLHNNNFoZ0VjwdAMIktSrix2OTwjtFheRSBWwdpxghfKn6cgU8YIwvIidgYpnlOPmLLP6LYHCVYTOar1WeQmo09c5wovgx5pABTGTksxbuU1exdzO9m3VuYoiq/U9rbFV4AGnZW2b0/h0Bb+610NF6o5K1cXeI35rVmY0XN3Ym3IfOjJc6xBwlu4++Uh4j1+9IQtqEqsHUGNplY5SMUtwPpUVDDaF6JrPYwqQGvPXE+Rpb86ShMevtAasx+vldNdbuEWnaMKK4oHk2xIFkhZ064rGjj5Qcit5gKvMztLHii2/kqNw7SR/S3tNpXAbl4vqhoZUexg==
-X-Forefront-Antispam-Report: CIP:198.51.192.30; CTRY:US; LANG:en; SCL:1; SRV:;
- IPV:CAL; SFV:NSPM; H:HPK-MSS-XCH19.digi.com; PTR:ErrorRetry; CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(36860700016)(376014)(82310400026)(18002099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261009223027099003)(261022105027099003)(261102123227099003)(11063799006)(6133799003);
- DIR:OUT; SFP:1102; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: 1wVEmfYavu/uNHvc2VYmf8VF4dDAgVj3vUWHTmwJDM8swDe9XiggKegh9z1u+8v6Riu1j8OxBEL8i6+KodNHVkSV9ClM2BDgy0n22u4HGW8qD+M1gLR004eeB4NcGr5RHFpogdJwa3DOZJiXP4RpdmneWDDeEYs9gtVg48nd4t9HpefMjNF8HBEvYf7rYiqHwgPQ9kjw221GuDrZ7j0np9qfNnNhOBdF9DrHr6p2u435v8spi+U1DWvahFNeMZ+ZGIHdPm9DCit54SMDT3rWaVix/jkVxea2JAkAsWfrjl6ZX4jWgzqkZn3hIqcvpjfQiuF989ZQokNdrcPXhGV4kQoKyNmWLJP5cu8TvdtaqslOmxoyhh6FeNcXhjTjypF52vkd6pZOFk9rqBiRNT3YDJzzh7nx01liD+tGog4pe+EfnEKuRp1W1Trme8NJwp1c
-X-Exchange-RoutingPolicyChecked: OPK1xSegIK66YuUVxlCyZg6dusNTgYqtLs4UKlbJX6/Qdy/noTnS/9HvbxGDolY38wq6mjTIJ5cK47jFmfN+l54u+JytpCdkPRtzo7OY4hUixfN3+pbarqjpu5nJ26OSBuQu+4oBeGXRxXo/RS7YV3Z5gfgSIYjqhVn1dHSF1c63WTOr61RxFRjnDWquNQF2LOGVjXCbeyJQpxqECXSBtAZNBgQ/V7dxPvQmdUCz3Sq2AB6h0m7/0BGLKYcw6MvlTEwWlUBsOmiwk6BO7dvW/8pnLhr+8I4wfQA0V3GEC7S+gHFNQ2Kg0NilRexs0y68jjJLAI6lDVHp6r+jJ41HTA==
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 09 Dec 2026 22:55:02.2958 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9d9d7355-2d3a-4e3f-2934-08df56477577
-X-MS-Exchange-CrossTenant-Id: abb4cdb7-1b7e-483e-a143-7ebfd1184b9e
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=abb4cdb7-1b7e-483e-a143-7ebfd1184b9e; Ip=[198.51.192.30];
- Helo=[HPK-MSS-XCH19.digi.com]
-X-MS-Exchange-CrossTenant-AuthSource: CH01EPF000BE947.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB7077
-X-OriginatorOrg: digi.com
-X-BESS-ID: 1796858938-105620-15696-6428-1
-X-BESS-VER: 2019.1_20261207.2037
-X-BESS-Apparent-Source-IP: 52.101.48.111
-X-BESS-Parts: H4sIAAAAAAACA4uuVkqtKFGyUioBkjpK+cVKVoYmhuZAVgZQ0NjA0MLAwtzSwN
- LY0sQoLcXM0CgxxTTZ2NIs2SA10TRNqTYWAG57yUZBAAAA
-X-BESS-Outbound-Spam-Score: 0.00
-X-BESS-Outbound-Spam-Report: Code version 3.2,
- rules version 3.2.2.278181 [from 
- cloudscan10-179.us-east-2a.ess.aws.cudaops.com]
- Rule breakdown below
- pts rule name              description
- ---- ---------------------- --------------------------------
- 0.00 BSF_BESS_OUTBOUND      META: BESS Outbound 
-X-BESS-Outbound-Spam-Status: SCORE=0.00 using account:ESS112744 scores of
- KILL_LEVEL=7.0 tests=BSF_BESS_OUTBOUND
-X-BESS-BRTS-Status: 1
 X-Mailman-Approved-At: Thu, 10 Dec 2026 02:05:55 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -200,57 +153,45 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A positive short write currently reports success and may leave an
-incomplete metadata copy. Return -EIO in that case and preserve errno
-when write() fails.
+On RK3328 the hardware watchdog doesn't bring a hung board back, for
+two reasons that these patches fix:
 
-Signed-off-by: Arturo Buzarra <arturo.buzarra@digi.com>
----
- tools/fwumdata_src/fwumdata.c | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+1. The watchdog (and the TSADC) trigger a second global reset by
+   default, which keeps the GRF and the GPIOs as the OS left them. On a
+   ROC-RK3328-CC booting from SD, the board stayed dark after each
+   watchdog reset until it was power cycled. Patch 1 selects the first
+   global reset, as PX30 and RK3399 already do.
 
-diff --git a/tools/fwumdata_src/fwumdata.c b/tools/fwumdata_src/fwumdata.c
-index 44195ce2bf2..7f89902dfd0 100644
---- a/tools/fwumdata_src/fwumdata.c
-+++ b/tools/fwumdata_src/fwumdata.c
-@@ -197,10 +197,11 @@ static int read_device(struct fwumdata_device *dev, void *buf, size_t count)
- 
- static int write_device(struct fwumdata_device *dev, const void *buf,
- 			size_t count)
- {
- 	int ret;
-+	ssize_t written;
- 
- 	/* Erase if MTD device */
- 	if (dev->is_mtd) {
- 		ret = mtd_erase(dev->fd, dev->devoff, dev->erase_size);
- 		if (ret)
-@@ -210,13 +211,15 @@ static int write_device(struct fwumdata_device *dev, const void *buf,
- 	if (lseek(dev->fd, dev->devoff, SEEK_SET) < 0) {
- 		fprintf(stderr, "Seek failed: %s\n", strerror(errno));
- 		return -errno;
- 	}
- 
--	if (write(dev->fd, buf, count) < 0) {
--		fprintf(stderr, "Write failed: %s\n", strerror(errno));
--		return -errno;
-+	written = write(dev->fd, buf, count);
-+	if (written < 0 || (size_t)written != count) {
-+		ret = written < 0 ? errno : EIO;
-+		fprintf(stderr, "Write failed: %s\n", strerror(ret));
-+		return -ret;
- 	}
- 
- 	return 0;
- }
- 
+2. U-Boot never starts the watchdog on RK3328, even with
+   CONFIG_WATCHDOG_AUTOSTART: the clock driver has no rate for
+   PCLK_WDT, so the designware driver's probe fails. Patch 2 adds the
+   rate (pclk_bus). The designware driver's handling of -ENOSYS from
+   clk_enable(), needed as well, is already in master.
+
+The same problem on RK3566/RK3568 is addressed by Andreas Zdziarstek's
+series "rockchip: odroid-m1/m1s/rk3566 watchdog support" (v5, July 2026),
+where the same SD boot failure after a watchdog reset came up for PX30
+as well. Patch 1 here does for RK3328 what commit 4b564460023a did for
+PX30.
+
+Tested on a ROC-RK3328-CC (2 GiB) from SD with both changes applied to
+v2026.01; the details are in each patch.
+
+Chris Slothouber (2):
+  rockchip: rk3328: Make WDT and TSADC trigger a first global reset
+  clk: rockchip: rk3328: Add the PCLK_WDT rate
+
+ arch/arm/mach-rockchip/rk3328/rk3328.c | 14 ++++++++++++++
+ drivers/clk/rockchip/clk_rk3328.c      | 26 ++++++++++++++++++++++++++
+ 2 files changed, 40 insertions(+)
+
 -- 
-2.34.1
+2.39.5
 
