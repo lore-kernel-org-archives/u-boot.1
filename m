@@ -1,37 +1,37 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE12606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 09:50:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49616606A339
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 09:50:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kEH69UNu;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FzPYbEPB
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=oAaBgM65;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=KtR0LCcl
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3CC50605E7;
-	Thu, 10 Dec 2026 09:50:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 206B381F74;
+	Thu, 10 Dec 2026 09:50:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HixPzRiAZqkD; Thu, 10 Dec 2026 09:50:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 62D2560787
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796896230;
-	b=hSZwMeVABYvQEodUi4Z6PLYREmvY9Oe5JmXptlFsPljzneUPK5sxc82gNJyrmYjAiIkR
-	 mdDwzO7liB/9H1PO75QYim7Nni1mLU1QLqKkjL8qMmfS0MEF+1eFKd8Zb/vqO22egDaNC
-	 0OEZB84pXUR+w+WMF3TmwarAmAgU1YHPdoAb4rb1zk6BBBmwou5WbELUv53NGKvqjcJ6w
-	 8culN/EEYP2C8u7u9QbGFArUnjTTHpxBIdRf9DCZQKtwRj88J5y1uVe66aEvPbBSY17g7
-	 emUpRwuCDzIfqM+2wd97WbkPs68vGNOzHNxNB/A0NCnylDioG0y1Hv+A9FzOlYBkDbg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VJlcHgDA7K3n; Thu, 10 Dec 2026 09:50:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5BE5A81F66
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796896233;
+	b=AxGs3vhGfGQ4Gx9EfpJIO1pYZTrOJ+7CMgvGKMRG3VA3y7KmCo/8gPgNwWM8X6Fv37Qc
+	 XzhyLaER9S8+3a8amTIBZnkUq+3IYyi+9bNdBBR/PmmQ0lg1jb/8q69AuS/4ckfFT5oCz
+	 0RfFEmFdDm2D6s2hOxG3xa62O4wXMxkYH6Yo5eD8+gZQd9HDlvKKHPnJiG6m/4XY0hvQ/
+	 30b8mcJQfJs2MJ0HgsuxbnHT9QUlBrEfd/KmZQ5PEEFeofAADsrCGWB1Uu2GwKcqo0OXa
+	 0raSV71YyHOJAE9tSLbTJfaZglQyDiGt/M4OupUSaeyRTmmxq+Q+bLeOxnDYp40aH2Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796896230;
+	c=relaxed/relaxed; t=1796896233;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 Received-SPF:Received:Received:Received:From:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:CC:X-Mailer:X-Originating-IP:X-ClientProxiedBy:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
 	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
@@ -47,104 +47,103 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=OyySY+bE/PEz1/mq01abHvBvp38uOy6QROGJS0NI7ww=;
-	b=pph7iOqMRbF3UM0jvjWgJ8/e8dLk/k2eV5ip2BjnCyRqDxQ51Qh1XTjJq75FOuFUku2v
-	 XYI+wcOTtUk4ahmlTVygaMVNqvnrm2Co/OkJ7p6Yb3Q94RM+mPN25oitMj3Gu9r1CqVpd
-	 oCEUd4VWkv96hP4gfwR+JcveIk5Dk4q+KBltfkfdZu2GtoGjEBKi00j3ASNeNscRmrBo6
-	 TS6WDtCqPeQX4G2Q/WPjf0lb77eOxb5ZPPwJbhEl2GcgqSzGDjhoV0Zv4vU1lHYFQq20s
-	 tJGt4SpWlkKvCcbSaYoJGx0WY3ucUCmvIz3rXnIgOcQB6VTAMKNLmEC95jMhPhaE24Q==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FzPYbEPB;
+	bh=5CwVKjFfjDmOWdyBigRL7cHJVq65ap95vXnYae15GzU=;
+	b=RPqdsSfqDolWSWozYz81FtSsojiCPA1i6yBeUHLL1fvdLDLQ9HrkIa/JWSZTKT9+85Lt
+	 vZX3CqJUi3FRrt1dZhh9kPU930OYAxwzJlvASbNzgol2Q9LyTWcmbh6PL/6/tPFgDzvJA
+	 RzGhrO1kQ98iO4lzjc+yk3bW25ERm79kjmG/zUKwAzm9dXOnLehBsYEjoUtE0XaM80Xow
+	 49DJ5rjs8zD8Sbvd3o9nsgM9NTuLcfr/gSMEnPyRuTAr73MxuigZXBAoc84QjjYryTSMV
+	 G/qh+zhdJxS9E+G4PlNmOYtgZPb/TnM7nshejuFWAJ64ymEQhxLzMJW+P7ijr9kSY+Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796896230;
-	bh=OyySY+bE/PEz1/mq01abHvBvp38uOy6QROGJS0NI7ww=;
-	h=From:Date:Subject:References:In-Reply-To:To:CC:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=kEH69UNuFBosxw+j1M8jhSZemQuuikdiGVHsEX25TFrLWai3P6AsiW1z+GI/bkf1R
-	 BhfLCcZA4LjND1CruK8uTEouksBBuoWhcNv5x/bD57TjLbCKqOyl99nm0iofnuRogK
-	 pEemQ7JaQDIbSvrJl73k1u37m9H8eTqkV6RSOe9YcXCwwGiuBId+Nglw7fkXHFmith
-	 ko1NJyoVHpzhFdwm51zEWo/UWqN00sQTdwXkHflQCLDTEJj3EFLsB2EWa2vElDIcii
-	 sbMsrPPu3kIFhCsCdYbRvM9+g19VmJmMzuVISByh+GGM5ojgi2kYLEvRuuhoeHgjzG
-	 lUtHHELAW1K8g==
+	d=lists.u-boot-project.org; s=default; t=1796896233;
+	bh=5CwVKjFfjDmOWdyBigRL7cHJVq65ap95vXnYae15GzU=;
+	h=From:Subject:Date:To:CC:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=oAaBgM65QxbAZ3SfP2GQabZy8Tor+Vx7H5X5hphTKkCwEE/DV8qDqFc2t0ad/fQ7C
+	 o9rsTNMx9lVKU+tKOKyyimuN1MVucbR1sG77fvoWYoRW1hthfpKlxY+bvpTlzap0n/
+	 S8C149gos9dL9PAkpf2vpRiv6p+d9usUxHqZ/k4IkyEawC6e2Guma4EsxGZdZMyX1h
+	 e3kh62aOZqAMwtrU3SmV7319+0EtULtlye4ddYsreUBVudKJnWldRvR+p66Toqhtd7
+	 Ewjt4Cr1bNBjfcZH4sd5oiCmZro2oYoDmMxnv7vgDWPRuOfkpZUE4XZsxk8nne5frg
+	 a3UubTaKZtwLQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 62D2560787;
-	Thu, 10 Dec 2026 09:50:30 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 30015762
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:29 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5BE5A81F66;
+	Thu, 10 Dec 2026 09:50:33 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9F18D762
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 21F4E60787
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:29 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8511F400BC
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id leTWtiK7Rhfk for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 09:50:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 72475605E7
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c200::1"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rasNSCH_-qwO for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 09:50:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7946C40071
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c20a::7"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::1;
- helo=db3pr0202cu003.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c20a::7;
+ helo=pa4pr04cu001.outbound.protection.outlook.com;
  envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
- header.s=selector2 header.b=FzPYbEPB
-Received: from DB3PR0202CU003.outbound.protection.outlook.com
- (mail-northeuropeazlp170100001.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::1])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 72475605E7
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:27 +0000 (UTC)
+ header.s=selector2 header.b=KtR0LCcl
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c20a::7])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7946C40071
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=OyySY+bE/PEz1/mq01abHvBvp38uOy6QROGJS0NI7ww=;
- b=FzPYbEPBtFLebz/tN1WDFvg+rKfANWqfp40wPjWAGwedHndb648HVXhn/f1/xQVumebQWNUpg2kVWslZRmLEaBlk4PgZtAc6uLZdnGwdBww6T+UzD9qUMqMYdKNX0RVqq1TpEmtI/GLLZhDWJh3bOOuoqsf7rgz3VssrQaKix3CUhOPuWZ0lDL5U8j1w+tdw3PdwcpvrfrnSUQeZrB+KjB9/2m/m8L5uEwNAOBfP7b0MnB+VJmwGHRCNKbJETosZXE3uUbkCrWQb2kb5jdzXJ1dACfGeENTXv++qNBqy4ZtBQTayvBV/wuNOczYcnX1oaTOC0T7oYakxfi3MTUBW0Q==
-Received: from DB9PR01CA0024.eurprd01.prod.exchangelabs.com
- (2603:10a6:10:1d8::29) by WA4PR10MB840233.EURPRD10.PROD.OUTLOOK.COM
- (2603:10a6:1d0:30::14) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Thu, 10 Dec
- 2026 09:50:22 +0000
-Received: from MAD0EPF000008B0.eurprd04.prod.outlook.com
- (2603:10a6:10:1d8:cafe::2b) by DB9PR01CA0024.outlook.office365.com
- (2603:10a6:10:1d8::29) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.10 via Frontend Transport; Thu,
- 10 Dec 2026 09:50:22 +0000
+ bh=5CwVKjFfjDmOWdyBigRL7cHJVq65ap95vXnYae15GzU=;
+ b=KtR0LCclFkP+Y52xZdDnxTOqbcTLjerO+3YBh2Yp9aYtek7JdNszcVKupRTns0Oi6WlA6SR0rDkMlhCo2c5v7zLRKD0pG+/Di6X7OfPiW5DZHVVRXYEqsagkSuxERH7tkZejzqUkvFvEZx3xtUWBSh91SbDCjU24TUV/uour1VEcNlEcwuSgcoT8zJpWED8aPeCK42O4WR7Et4rErBVzjEtN9pgWC27PvsxrzhjjIQD+MYasHCluaz4zNcOIoU/eq25rxSMGEPe3XuT1UhIzoG9GAzbr2O7qoRZi8zAeIn2bvMWxopxsdbuPAilVJ0H4Ot4dENPWA1/62wqOHuCT5A==
+Received: from DU7P189CA0014.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:552::21)
+ by DB3PR10MB6858.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:43a::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.2; Thu, 10 Dec
+ 2026 09:50:23 +0000
+Received: from DB1PEPF00050A01.eurprd03.prod.outlook.com
+ (2603:10a6:10:552:cafe::9e) by DU7P189CA0014.outlook.office365.com
+ (2603:10a6:10:552::21) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 10 Dec 2026 09:50:23 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60)
+ is 164.130.1.59)
  smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- MAD0EPF000008B0.mail.protection.outlook.com (10.167.241.132) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DB1PEPF00050A01.mail.protection.outlook.com (10.167.242.43) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 09:50:21 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 09:50:22 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:51:45 +0100
+ 2026 10:51:30 +0100
 Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:50:21 +0100
+ 2026 10:50:19 +0100
 From: Patrice Chotard <patrice.chotard@foss.st.com>
-Date: Thu, 10 Dec 2026 10:49:41 +0100
-Subject: [PATCH 3/3] gpio: stm32: Isolate RIF related code
+Subject: [PATCH 0/3] STM32: PINCTRL and GPIO fixes
+Date: Thu, 10 Dec 2026 10:49:38 +0100
+Message-ID: <20261210-upstream_pinctrl_gpio_fixes-v1-0-6994e8ba4faa@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-upstream_pinctrl_gpio_fixes-v1-3-6994e8ba4faa@foss.st.com>
-References: <20261210-upstream_pinctrl_gpio_fixes-v1-0-6994e8ba4faa@foss.st.com>
-In-Reply-To: <20261210-upstream_pinctrl_gpio_fixes-v1-0-6994e8ba4faa@foss.st.com>
+X-B4-Tracking: v=1; b=H4sIALJ1GmsC/yXM0QrCMAxA0V8ZebbQVB3ir4iUtoszol1JOhHG/
+ t06Hw8X7gJKwqRw7hYQerPylBtw10G6hzyS4aEZnHU9OrRmLlqFwssXzqnK04+FJ3/jD6mJFg/
+ UH0+4DxHaoQhtoQ0u1791jg9K9beEdf0CBtQ5s38AAAA=
+X-Change-ID: 20261210-upstream_pinctrl_gpio_fixes-b014e65813ab
 To: <u-boot@lists.u-boot-project.org>,
  <uboot-stm32@st-md-mailman.stormreply.com>
 CC: Tom Rini <trini@konsulko.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
@@ -157,29 +156,29 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
  (10.75.128.132)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008B0:EE_|WA4PR10MB840233:EE_
-X-MS-Office365-Filtering-Correlation-Id: b367ce4e-4f93-4c5b-3fd6-08df56a301bd
+X-MS-TrafficTypeDiagnostic: DB1PEPF00050A01:EE_|DB3PR10MB6858:EE_
+X-MS-Office365-Filtering-Correlation-Id: bb968c05-b65e-4694-7f35-08df56a30257
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|36860700016|376014|82310400026|10067099003|56012099006|261021121427099003|261009223027099003|261022105027099003|261026140227099003|261021123027099003|261102123227099003|261028144727099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info: rF3aMS2i5uga/3oyKLUhyVhu2QaApHETCewLaPiNblTuYAjbDZqeVxiZdGpNnrkpZh5mGD4jLZNBY6kete4mRng3V4Clh0jz9oCmH2XarGjnsc5oCubmEo8g1daOsfEzxviF3q7SKvzoDc0AGmr33oaINlw4Yx+GqGCBBnmW8VlQELCYgdZOMbZWn7Ndu0deW0Lxon4ytcCNdpEdPBeGKIUikKPwjVSMF93UQKndGIHbiFMrwQ+fbTiYupDUlsLiEnbUP2FnowgUvw93X16Oom5caQqq3LaTCjAfDRKy+EltRr/p0Yqase3V0xjknvel3GatsaTILX44H2cpE4vKyzo62Xmfv6QaUvLAzu4m4rNfW1IbdVzQBCiW95PPE7/SmwVEdD0u7nzGMyhGP2yc1Dq5gAj4Ln0L/Yd8p1coE5kV7rr2v875E86OUn+arAPtTDoAWQ9zP4X2+dRNVeWfuqycURMNVWN6lKruSPYIhp/33DtSg8XVE/4fAif1tWmrzhtPNi6jet2Jfc8dGQNiHb7lH4u5nwGccB5x83maGEhIaZnUgDwyvFfPPtwuc32Fktu+S3IO87zW7DxJEoid4YQccNbEF5P8TtInVYU/n1pJUdvGn8EmpeE+97ObQ1NbGZmBPlfD0d/vD7KKp7LaijViEnxXNYVfMgkzQpPQccIxvpDOOttstfTFnaqLlx1Sf4m1ze5pHXu+u5RBRt63JQ==
-X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
+ ARA:13230040|23010399003|36860700016|1800799024|376014|82310400026|18002099003|10067099003|261022105027099003|261021121427099003|261009223027099003|261102123227099003|261021123027099003|261028144727099003|261026140227099003|11063799006|56012099006|6133799003;
+X-Microsoft-Antispam-Message-Info: OoiMYzMnynd6qrxl3io9S1Oa9uOgKf9I+cNivaFVssozV2Y7nO7mbzYrF6T1950M17QYImaedsEknbl9C3Jzuq51zcGy7ENwt+94np1LL50LbT05JGVeQd/MnuU2Azg6KicxP+rIRMA/OaP7fONI3z9+ZXgWb6ApmytUFjdMcm6jJeyulueSYEa4LlrROb5EIKLZW6/IyFBDU1S0kGQDaFuDZO9WTDv3nZUWbInwDRR8E5Cj90gnt1Ju4yADdTxD8/UDKxcZZj8s8n3+ZguSb9acze83GfQ6beSHFu9nLwFxXjOeF4SxOVmjJVQWIqEQxPWBX1sGBdkKMos+iQqyxx4STXtGNnDnHNOkAZn+0Jp4Sv9lYkDeDNAtLFFLLhO44i06fCyNgBG99pdBTXtoDB7oGX7GDxVPg3NZ+pOwRgwbFqLqJiZjKBcSalLzMVEEe8IeumMyUW0Kg0njFJM+9LxUq94Dvpnl7ChD8/IfYTe8hMl9UEZq832vgCiy3th/lwODysSsWCcJsmu6dTEoLVfs1UBtZH2ajlmhxQTytNnIkCdLhbFAsXic+ap27AwdIi18e5d6xBBfpRPrPxzSF/Gh/CB+rWi5thRyphJ1Y5WqYxIcBOelLQCpEZI875LvCfgsDQW+DgXV+JyW7GNPQOH39nhPIETJ/MF/dPAzV92m0jbDH1OuJMnDAZYGwXx3
+X-Forefront-Antispam-Report: CIP:164.130.1.59; CTRY:IT; LANG:en; SCL:1; SRV:;
  IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(36860700016)(376014)(82310400026)(10067099003)(56012099006)(261021121427099003)(261009223027099003)(261022105027099003)(261026140227099003)(261021123027099003)(261102123227099003)(261028144727099003)(18002099003)(22082099003)(11063799006);
+ SFS:(13230040)(23010399003)(36860700016)(1800799024)(376014)(82310400026)(18002099003)(10067099003)(261022105027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261021123027099003)(261028144727099003)(261026140227099003)(11063799006)(56012099006)(6133799003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: nFV8POgTdtAeEWMq3lnPGmjcRwmOdiIKUtbcdTQuc7PocreW8a70xLgjGqhJH6frzEKKotGobcaXdfExbZdWd37V0JEwInhAgQ+R/ulmAHykl55qfisx7vqNZnFulM7dK07STas4eMhYYKEaXIW3YzerYK1kwchMoitzUUZ8SxPtOmJ7uWrL6FAuvjDP4H+ahpoXdqHxGb9Lc6dP40mU9yrXp8JO9rR2BRngYpOwt1lyhRGDSbtmoRmhCPL7kFtPolOFXSRg7oAy6g19K2uN9O0t6dOGVYAgFJRx8pfT0vw9tv/o1YHGCVizHcui83nwdu+eBptJDtkE5i3fWVh9QtjzihQqYDqGBIeqFbpZ9ce4JJzHyQ9fEERv4exFTU15oeeAM+b1Kv55PQgsTaHEX5TwdkZp7J5eNeKJuSWhdJA47R70JPJ7R2BRhp4Re6xc
+X-MS-Exchange-AntiSpam-MessageData-0: c27nrXOmTzye/9nHa8AokKlkDQ7hhbLWyAF18H7RilVfesWGyePStUmemb6VeL/O9gdeZVPV+UyKKJjYbmpQBLUxPtCo1khVUe24GQZ/JKyMJxa/mcDjICuMWR7lOF4Ec3W4uCWr5LOcZ9flvFWOOUM+rnGtQwbp/y0+KjvkclIBC2/yxRO6A7k8RECBDwZEoHSV3lmqx4k+NfTjPif84DPzfBilya6KykkJLnfXyiSq1YOO3tL5f/TBVrwMBXfac9kIbmdKuhQtpiVKc8KwWUBkA79S7sTO8zURUP9UP716x9Zh9wliiO+lay3kdWy5BcbEFYp22QKJgEAI8VhjcaerhVw1kgcYIJBhV40Oy2G/r2DzB0HnQB3orhjEpDlWDFr0QXbdgndkB14VyArJozmpQ2FaQetBGK3SLkSrRwVe+VBTmSaiC//FBvzJ3vug
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:50:21.7660 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b367ce4e-4f93-4c5b-3fd6-08df56a301bd
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:50:22.7645 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: bb968c05-b65e-4694-7f35-08df56a30257
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.59];
  Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: MAD0EPF000008B0.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF00050A01.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: WA4PR10MB840233
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB3PR10MB6858
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -196,119 +195,34 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Isolate RIF semaphore code using STM32MP2XX flags as this feature is
-only available on STM32MP2 SoCs family.
-It allows to keep STM32F769 SPL code under the 0x9000 bytes limit.
+On current STM32_U-boot_custodian/next branch HEAD (564eafd8c7fb)
+several issues made CI build failed:
+ - STM32F769-DISCO SPL binary size exceeds the 0x9000 bytes limit.
+ - Sandbox build failed.
+
+SPL size can be fixed by putting pinctrl IO SYNC and gpio RIF code
+under compilation flag as these feature are only available for
+STM32MP2XX SoC family.
+
+Sandbox builds PINCTRL_STM32 without STM32_GPIO which trigger an
+undefined reference. Make PINCTRL_STM32 depends on STM32_GPIO.
 
 Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
 ---
- drivers/gpio/stm32_gpio.c | 67 +++++++++++++++++++++++++++--------------------
- 1 file changed, 39 insertions(+), 28 deletions(-)
+Patrice Chotard (3):
+      pinctrl: stm32: depend on STM32_GPIO
+      pinctrl: stm32: Isolate IO sync code
+      gpio: stm32: Isolate RIF related code
 
-diff --git a/drivers/gpio/stm32_gpio.c b/drivers/gpio/stm32_gpio.c
-index aa933aa3716..cf04346a8f4 100644
---- a/drivers/gpio/stm32_gpio.c
-+++ b/drivers/gpio/stm32_gpio.c
-@@ -107,50 +107,58 @@ bool stm32_gpio_rif_valid(struct stm32_gpio_regs *regs, unsigned int offset)
- {
- 	u32 cid, sem;
- 
--	cid = readl(&regs->rif[offset].cidcfgr);
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		cid = readl(&regs->rif[offset].cidcfgr);
- 
--	if (!(cid & STM32_GPIO_CIDCFGR_CFEN))
--		return true;
--
--	if (!(cid & STM32_GPIO_CIDCFGR_SEMEN)) {
--		if (FIELD_GET(STM32_GPIO_CIDCFGR_SCID_MASK, cid) == STM32_GPIO_CID1)
-+		if (!(cid & STM32_GPIO_CIDCFGR_CFEN))
- 			return true;
- 
--		return false;
--	}
-+		if (!(cid & STM32_GPIO_CIDCFGR_SEMEN)) {
-+			if (FIELD_GET(STM32_GPIO_CIDCFGR_SCID_MASK, cid) == STM32_GPIO_CID1)
-+				return true;
- 
--	if (!(cid & STM32_GPIO_CIDCFGR_SEMWL_CID1))
--		return false;
-+			return false;
-+		}
-+
-+		if (!(cid & STM32_GPIO_CIDCFGR_SEMWL_CID1))
-+			return false;
-+
-+		sem = readl(&regs->rif[offset].semcr);
-+
-+		if (sem & STM32_GPIO_SEMCR_SEM_MUTEX) {
-+			if (FIELD_GET(STM32_GPIO_SEMCR_SEMCID_MASK, sem) == STM32_GPIO_CID1)
-+				return true;
- 
--	sem = readl(&regs->rif[offset].semcr);
-+			return false;
-+		}
- 
--	if (sem & STM32_GPIO_SEMCR_SEM_MUTEX) {
--		if (FIELD_GET(STM32_GPIO_SEMCR_SEMCID_MASK, sem) == STM32_GPIO_CID1)
-+		writel(STM32_GPIO_SEMCR_SEM_MUTEX, &regs->rif[offset].semcr);
-+		sem = readl(&regs->rif[offset].semcr);
-+		if (sem & STM32_GPIO_SEMCR_SEM_MUTEX &&
-+		    FIELD_GET(STM32_GPIO_SEMCR_SEMCID_MASK, sem) == STM32_GPIO_CID1)
- 			return true;
- 
- 		return false;
--	}
--
--	writel(STM32_GPIO_SEMCR_SEM_MUTEX, &regs->rif[offset].semcr);
--	sem = readl(&regs->rif[offset].semcr);
--	if (sem & STM32_GPIO_SEMCR_SEM_MUTEX &&
--	    FIELD_GET(STM32_GPIO_SEMCR_SEMCID_MASK, sem) == STM32_GPIO_CID1)
-+	} else {
- 		return true;
--
--	return false;
-+	}
- }
- 
- static void stm32_gpio_rif_release(struct stm32_gpio_regs *regs, unsigned int offset)
- {
- 	u32 cid;
- 
--	cid = readl(&regs->rif[offset].cidcfgr);
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		cid = readl(&regs->rif[offset].cidcfgr);
- 
--	if (!(cid & STM32_GPIO_CIDCFGR_CFEN))
--		return;
-+		if (!(cid & STM32_GPIO_CIDCFGR_CFEN))
-+			return;
- 
--	if (cid & STM32_GPIO_CIDCFGR_SEMEN && cid & STM32_GPIO_CIDCFGR_SEMWL_CID1)
--		writel(0, &regs->rif[offset].semcr);
-+		if (cid & STM32_GPIO_CIDCFGR_SEMEN && cid & STM32_GPIO_CIDCFGR_SEMWL_CID1)
-+			writel(0, &regs->rif[offset].semcr);
-+	}
- }
- 
- static int stm32_gpio_request(struct udevice *dev, unsigned int offset, const char *label)
-@@ -188,8 +196,11 @@ static int stm32_gpio_rfree(struct udevice *dev, unsigned int offset)
- 	struct stm32_gpio_regs *regs = priv->regs;
- 	ulong drv_data = dev_get_driver_data(dev);
- 
--	if (drv_data & STM32_GPIO_FLAG_RIF_CTRL)
--		stm32_gpio_rif_release(regs, offset);
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		if (drv_data & STM32_GPIO_FLAG_RIF_CTRL)
-+			stm32_gpio_rif_release(regs, offset);
-+	}
- 
- 	return 0;
- }
+ drivers/gpio/stm32_gpio.c       |  67 ++++++++++++---------
+ drivers/pinctrl/Kconfig         |   2 +-
+ drivers/pinctrl/pinctrl_stm32.c | 130 ++++++++++++++++++++++------------------
+ 3 files changed, 111 insertions(+), 88 deletions(-)
+---
+base-commit: 564eafd8c7fb404c9f1efffcff3e84e2b97dfc03
+change-id: 20261210-upstream_pinctrl_gpio_fixes-b014e65813ab
 
--- 
-2.43.0
+Best regards,
+--  
+Patrice Chotard <patrice.chotard@foss.st.com>
 
