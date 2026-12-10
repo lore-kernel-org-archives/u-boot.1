@@ -2,193 +2,166 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5DB3606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 14:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4FA2606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 14:51:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=o0dmEN/6;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JvATecYc
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TwwGXpI8;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ECDA65Mp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 763FD40550;
-	Thu, 10 Dec 2026 14:48:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8EEB440C29;
+	Thu, 10 Dec 2026 14:51:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Qezvlu4v6IRf; Thu, 10 Dec 2026 14:48:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 925B14055C
+ id 6mYfljiOuZZ7; Thu, 10 Dec 2026 14:51:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4A16540C2C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796914112;
-	b=Nw2lLnkeg9cjJXi9LfRksppz5R3ZpYgU2ptVbJsasSaMF4bPrm9dtYjhawXf8KLJYP0x
-	 TRviICgYQJIDCDkaLXnlPE6W+ESaVN19sSkgJs09FLUy60LhzwoEloLtjH9IfCSmZZrdM
-	 E/zhPykjT9Qyr6fZuoIZkzHuKC7lbY1h4Kuv/I6m8K97wr3ieBjYCG35uwFBo/+oVOmjs
-	 SAqHPmY6hG9+vCPJGrmf33D+nXq6U0zr2qNboqRG8zcrpdPRbqDuH/IA2vqYUS6RK78xy
-	 CKdtQsSjmnrCPS/SHv1zBLikbwxXliOh3fFCsYM1RTWgFP1Vbor7nceIMPudNqRz/3g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796914305;
+	b=cXVMEF2EugvVXRug54rik/5TcOpySA/QCrigeGDfFYMFRFG7fiPs7U2SkyLkMmFczw99
+	 lHNWTd/cWLVXN5b7tNsc/25iHmAA9UYScYcV882poSD7B2XE16xlHc1p++ilfO5hOIFki
+	 1MQ3dICAStB9BpneFCQGLLo/NvSuC+qjs5tzbNBL68AJCOWvVD/H/ZDoas1IRxbk7RC7p
+	 vej/Wr+KrOBKmxSIWKahGzekfvvs2WUdwqI7IEVeHGSjh53cphSFhXdU25AOueomSou56
+	 byh/cwSL40N6TYSZFbIEgv5G4u3SHvaMeL9zUkuEw6mfByAALv19cnz3A02HfCshiBg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796914112;
+	c=relaxed/relaxed; t=1796914305;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:From:Subject:To:Cc:References:
-	 Content-Language:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Reply-To:Errors-To;
-	bh=plOWn4E6e5KC34R0wh16m9EAjgP+2tcIeIM/SIG0lUE=;
-	b=eTE1TEIm5Xa3frq+S0hkhvBYp05PCSErZtAjBUDBXKXZpB7WPYtxXogIb2Cc84AIlvlx
-	 z2zG3l3aIb6k4bYPD8CqXrifLFAaOud5MMg5XLKr+WA/1nHs3FQAcnn98EaMtupqw8NAC
-	 0+5tIOhC9rIChElcCysV26CsP9DW/nqOzFqANgHdLdUMQ4pFkGKQJDoT5tV6TWyhYP/q1
-	 0ssWMwI+U+DkvSRaxd7ZrqT9a4hA8St4VnGNTr6X9al0Q60zghXketvCCLFs9hg6eYL9v
-	 8koI5SA8sz5l7anwOQnUPfTXO9Fjc9Fv+NxZRfov57q29whGBWif3ufkvpAIJGMnzZA==
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned:X-Virus-Status:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=7ByjRXhLyuoi65SrTwJpt6kIfKPO0GZBBBh95a8lSB8=;
+	b=dFUvyHrTpkiB1y3E0q+Ucxhdj/yQ+106q9zHCZ6Vbi2bwsYbVFurIkC5NIxOb1vlRfn1
+	 7HrIrZUb3PDzUT4q9CrmFN4UPI9dcdfpGrWZEfWzrOGnBKbr7YinVb+ig8LMq0D/l/ys5
+	 M36OnySt68rcPrTKqezyLEQgo2FJwNKOC+DKLQDa6NSIoeUi0dmnbhQSUlX2HCz5NKw+3
+	 C8+lesI1lLv6pgecr39lO5sm4MXPpCZckSZvzsTYORMqQF4qBEF+iL9lkNMdiGcnehqq+
+	 oUH0JqA2hYFRrKp9mf3bWLNS1bwOjA2TDz+9SCykOxaoIdDnHCgEzoM9t8FYazlcCbw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796914112;
-	bh=plOWn4E6e5KC34R0wh16m9EAjgP+2tcIeIM/SIG0lUE=;
-	h=Date:From:Subject:To:Cc:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796914305;
+	bh=7ByjRXhLyuoi65SrTwJpt6kIfKPO0GZBBBh95a8lSB8=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=o0dmEN/63J3O5mJWE1G5Dd+AajIHUAeRhyS0rc29KetgrsffOzTusqgG/UozIrdl9
-	 2siE/hlADqXwK85mximddeOCR/InX1tYODC7zwBxvPMJt9ToXZJBM49NYHF7lmpvvQ
-	 uUrd06WBD7rvtFdxgaEkJsKByLRterDowtX4F/K6U72QzMfwtUoLTXpWUgBQ0PidDU
-	 bGqU/6YkqYh/mbbrQ9npWacCTjT/ymXsBw3BxiSGRjCvj09oHlvyPwf80Of8oJ0QBa
-	 AfYFSZsU3D/U+0joMRqkn3zf9rvObW6MsXSnSEzebwIjLcjBf7Ydlt7YI1Ux4fOuEj
-	 lEjrBV1auhNoQ==
+	 From;
+	b=TwwGXpI8qQKYLpa8Jip7M6FUq2FSdh2NeSI8kkdJSr8mtZkqzLjcyp9KNmSQ0p3U2
+	 hotk6fy+AC+mjwAo+GgNfBFUH35EBOBu21UqC6qS7y4b9XlGAziYWcNK68PEu7cXs1
+	 beZ1dXo2NaGk0+MKuseElLZcgF5Hg2GdH9gTN2UjwjSz/S2roDq1mgvrUSUzI8FTfe
+	 9RtcFfvgO7/7hbmNERir2PnmTkpacbDV25iFmndTOSCELVZK3hBwFvcn0fuLah93Uv
+	 6lFcqHj66NzS3PN9Jgw2cHrXTJ4nGFDSqXhqRz/ciqxCdAxJ0vtiY7fv5DdVReUymT
+	 dZMwH6wjf1/VQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 925B14055C;
-	Thu, 10 Dec 2026 14:48:32 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id DDDF0317
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:48:31 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4A16540C2C;
+	Thu, 10 Dec 2026 14:51:45 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 06A8F325
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:51:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C3EEF606A8
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:48:31 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id ECCBD60A58
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:51:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XHJRIrpL2eXx for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 14:48:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 87C8360653
+ id fU0WqRYuODkQ for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 14:51:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 542C660AB0
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=85.214.62.61
+X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
+ helo=phobos.denx.de; envelope-from=clamor95@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
- envelope-from=neil.armstrong@linaro.org; receiver=<UNKNOWN> 
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=gmail.com
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=JvATecYc
-Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
- [IPv6:2a00:1450:4864:20::42a])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 87C8360653
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:48:30 +0000 (UTC)
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-492690dd5daso647205f8f.1
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 06:48:30 -0800 (PST)
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=ECDA65Mp
+Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 542C660AB0
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 14:51:41 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id C1669847DF; Thu, 10 Dec 2026 15:51:38 +0100 (CET)
+Received: from mail-dl1-x122d.google.com (mail-dl1-x122d.google.com
+ [IPv6:2607:f8b0:4864:20::122d])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits))
+ (No client certificate requested)
+ by phobos.denx.de (Postfix) with ESMTPS id 57FDC83108
+ for <u-boot@lists.denx.de>; Thu, 10 Dec 2026 15:51:31 +0100 (CET)
+Authentication-Results: phobos.denx.de;
+ dmarc=fail (p=none dis=none) header.from=gmail.com
+Authentication-Results: phobos.denx.de;
+ spf=pass smtp.mailfrom=clamor95@gmail.com
+Received: by mail-dl1-x122d.google.com with SMTP id
+ a92af1059eb24-18818daa3e7so575685c88.0
+ for <u-boot@lists.denx.de>; Thu, 10 Dec 2026 06:51:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1796914108; x=1797518908;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=plOWn4E6e5KC34R0wh16m9EAjgP+2tcIeIM/SIG0lUE=;
- b=JvATecYc0qtLfKTcZzDDwcbZhJDKEkQ44R709L6XqZX4Hl4O84kv093EmM8T3XOK3i
- RtmAGmwO071sla+z6ssqr2cULHEXsKNtjRpZoAk3GRGb8F4Ea98CFZp/FgjRjdwuXrfn
- mCjK2RCc+JVHDS+ajTGNYOK7jkN0rBClVnWuipiCFAQ9YMXTrzWAHAM9foNbi77aUMaP
- g+uTNGCoZb7RlAZCHHZkK7n8guZJx0RKh6kH202qbb8RvIMxxjx2sPqiIMmB/ClDxPxr
- 4Ez+Dugdi3F2cQwVb82ej5fOsYCXFtpIV26VK0phsrgYYv1jryp8Dff4fSKl6dvX3FKE
- Bw4A==
+ d=gmail.com; s=20260707; t=1796914289; x=1797519089; darn=lists.denx.de;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=7ByjRXhLyuoi65SrTwJpt6kIfKPO0GZBBBh95a8lSB8=;
+ b=ECDA65MpW+6L874CJLpcsB0D2ODzvlhhb8yNTOUjYrS94togs8TIePA47PkzRKlaKG
+ R4+EQbqSo52m1tiQIm3/rpUS4Tut27sBf8Wduu7NB9k3yWVMsX4YusCpBSEQxceWLJrP
+ FvRa+l6U3aeGDEBqOMkFtTsGp0KT92faBaQ9dW5tUDDLPCgJ6Z5f/IyynZJ7koh5IFOc
+ IpJadTifBE8YxDs71rQ6JarHAKcXazVDMIHCX857TXcj9R7M1/rffHmqhtLNB7qezryd
+ FFbq+LdET0J2QzcltrtC2rnQ4YrfwTQIInOPVqvULf+b6Yzh1PYwiebl0H3kVAvqxsLS
+ 1q+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796914108; x=1797518908;
- h=content-transfer-encoding:content-type:in-reply-to:organization
- :autocrypt:content-language:references:cc:to:subject:reply-to:from
- :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
- :from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=plOWn4E6e5KC34R0wh16m9EAjgP+2tcIeIM/SIG0lUE=;
- b=TGiq0GIsqzFHOcaXXhLGU4QJQWgSeFmbmYqOsprrBQjcghjUA3kEQgzVz3hsbUwXCG
- /rq/SUn1EkxDxeO4RVigx635yNNgsPS0Mozi50SHJaylAF/R7bJeifVddVvUx8oX0jCR
- SbILHDw2Ho4RG9X+iB97VsdLnX6slH4LIHR4jBRDddshoCqpyBdAaWslen4Hrm4An9N/
- HWpW4iW3nX1oyNe5Du2K8nchRNBVDKStisxdBme+kKUuFkKkcEkWQq+17+o43uakjecw
- e95uhQ6eOI1TSu4aXsgHNlQB4/PnKh//3QxcnHybZMYB7gsHRKUMCLG5qEnkqeJfUAFv
- tq+Q==
+ d=1e100.net; s=20260707; t=1796914289; x=1797519089;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=7ByjRXhLyuoi65SrTwJpt6kIfKPO0GZBBBh95a8lSB8=;
+ b=Bdc7lPZNZxLvMOJWvbxg/7Mdxk0eYfC8sH3WwS2r1O5U7JXnFLHxIWl0aIF6T8Uisw
+ qJh8WjzGr6c7DmDYCs/wO8wYOKW0x2Z2/gBnY8fj4xd0z+eXKUFhnvnPWsVslabiKvc3
+ uGVUehQqVX6ApEl+uiR46qxN/xXrQrCVeJUG/SHmj1TK/zi4qNqHRBpZhTcYN/3oNch5
+ SV+g6WUjOT569NR7yDneBpvq3cIWTAR3l5fxvpf6+eriuIjlQXQYBFIFB17n3SVCTyFu
+ pKDeIhrK2XXvneMybZfZsCwOriaVc0UBce0/6sAgHT40A/Qfht2akYYsfZDU9oEUjRob
+ 2GLw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFdHS5NjYerog2ZnhXPvv/pNxgfxuRcmjuXED6nW9u8llNndU8Z6M9goagNhDnM8J2JF+5P9GU=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHW63PMwauzH08IT6rJhZ0A1HUtx5SMdWdarD/0txXazSHvLrEB
- Q7i7/q8h34IGGU/IfXSIfNthW+w33NBuc96P/J4IMotqzz8aGfwicrHMOiNcXTvXSDs=
-X-Gm-Gg: AZFdTZerDh28TALTjYYECCL645jynzBnicH7LGUfpq52BLDKeKpMls2b8NFv1yXPKzQ
- swM3/j7i/CsZnZohrUUXDGN53FWBfaJ/09npMTZDQ8211+gLkGRq+JS1418lhNAy7r8ue8RzyNO
- Axkt3JuCWOXLLYgSOaKucsTp8S5JuTDfsx7eSVEtIQ6LINl2KpyzVwwy6H0CTa/fh3ZHyoc7IXB
- 5Yc1PR8TQrcvOk7FDEf08Mykyw/KdAlpgSJuL17kk9aX8X32dbvxg4VDGvRKqsNI7dA+5Xs1CfE
- 5hVEpC6k9C0S6CBVG8+JepgFZnWgDHJYZzFjbzZ6lwl7WxRJVoYb/l9fPTmZ7Xd+ZJjXdqxuQI3
- JVghwk7ghm6UaMmuEDKk7HGWqaG3eoN9RFaxqIFpv2Kz8Nu2v0pIsP3ga5zI/QL/SfleMZAx0FU
- tfRIgSxQqm6D0bina8o51DtV3AVRCqDAtfDTOeU0ssR0Iaewe3rsJ5rRYW3+5PBA52fe8QLnbGl
- J11d1OInefOzhmLI4/sQ/kcQYI7/yfoU6sq4jBj8xelIrHIb8Au+AbtsbLpw8Atuv1XicaCZVug
- S7/VWMd2zyeH1Yrdy1is1B5cng/tN43E08ZXiCRZIyTCZZ5o1iURMWQHXN2a0yQOzL068RHc9sT
- Nnll2d72J
-X-Received: by 2002:a05:6000:18ac:b0:4d7:a608:3795 with SMTP id
- ffacd0b85a97d-4e04888e294mr11416215f8f.23.1796914107888; 
- Thu, 10 Dec 2026 06:48:27 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:89c4:c895:3c9d:1268?
- ([2a01:e0a:106d:1080:89c4:c895:3c9d:1268])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4e192e12b29sm7123137f8f.8.2026.12.10.06.48.26
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Thu, 10 Dec 2026 06:48:27 -0800 (PST)
-Message-ID: <93195ce2-d516-4338-8bee-348ba42be916@linaro.org>
-Date: Thu, 10 Dec 2026 15:48:26 +0100
+ AL+hErFN2A2ueqxJxOViu724el3XtqfQzoHhSscwPDc7SOU3LxrJDfUgiF+AaP5Wt1cBZI95Ud6xxhc=@lists.denx.de
+X-Gm-Message-State: AB4q+uHxPLABcuLAGAmPMicIMp/mYCguniJReF71GBO5uCMCxtyqXR81
+ 7Qj3RaMxu5muSvoUgPUrVRlKsnz2gl1viJzEi/ZquC09z/x8LXJkcgR6/mX1WWsUDLsI5FfNHPU
+ rbtdDKOv/K7kaV0PKnrBoT7T4tUVn5z0=
+X-Gm-Gg: AZFdTZfY9eA2ERO8WhNLUtKdVWNUIpDUIX01I/8lvyxS6VER360+TCkrJrafVEcMbKu
+ 4nxdGxstyJrkRmh6FA7MNkJeeFU5MNI5jSkizt2bXcRb3MqBgtWpiakC23MGHvFBkACir2vVUCL
+ oYtL5H0qa+ql0w70YcXefD2LOK0RV7HEVV8SG2CZ8fMUPsWPMGjiWcWAe2XzcT8XzDGiTFIYLWz
+ S5sgz7atLtzUCfOc6/rYaT+oShfGbjDHcyoeY7vYa00Mm/UhBOYOuMFoGNZ2Xu6w2+88Wt6WzOV
+ zwNbNofvTeq6cXdBdlDAUYpEKIFh3zGzrlNGQDZmSPfYNa40Y8CfZYKfv4DGneevO+3Ng3gwDjd
+ q81E/L0/gPtQHU5b5tVPQpoNma1kUBIvntBmDQoUv5kldeF+Cs49q03CpjWS85pUHZQZl3q6lrl
+ ARJcb6A8J0YJUnY4L5x2S5dAi8p3X9fw==
+X-Received: by 2002:a05:693c:68dc:b0:386:d466:51f1 with SMTP id
+ 5a478bee46e88-389ccb867cemr2916714eec.4.1796914289129; Thu, 10 Dec 2026
+ 06:51:29 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v4 4/5] ufs: core: wire MCQ into probe, operational setup, 
- and command path
-To: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>,
- u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
- u-boot-qcom@groups.io
-Cc: Bhupesh Sharma <bhupesh.linux@gmail.com>,
- Neha Malcom Francis <n-francis@ti.com>, Tom Rini <trini@konsulko.com>,
- Julien Stephan <jstephan@baylibre.com>,
- Macpaul Lin <macpaul.lin@mediatek.com>, =?UTF-8?Q?=C5=81ukasz_Majewski?=
- <lukma@nabladev.com>, Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Padmarao Begari <padmarao.begari@amd.com>,
- Casey Connolly <casey.connolly@linaro.org>,
- Gopinath Sekar <gopinath.sekar@oss.qualcomm.com>,
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
- Federico Amedeo Izzo <federico@izzo.pro>, Johan Jonker <jbx6244@gmail.com>
-References: <20261210-ufs-mcq-v4-0-65b56cb79cf3@oss.qualcomm.com>
- <20261210-ufs-mcq-v4-4-65b56cb79cf3@oss.qualcomm.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261210-ufs-mcq-v4-4-65b56cb79cf3@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261205100545.106967-1-clamor95@gmail.com>
+ <20261205100545.106967-2-clamor95@gmail.com>
+ <179676399294.839739.6764328372501882126.b4-review@b4>
+ <xhkdbld5xnrlo.fsf@mkorpers-koolstof.csb>
+In-Reply-To: <xhkdbld5xnrlo.fsf@mkorpers-koolstof.csb>
+From: Svyatoslav Ryhel <clamor95@gmail.com>
+Date: Thu, 10 Dec 2026 16:51:15 +0200
+X-Gm-Features: Aa3M54rhMyFlFxMPclblBur7nAmVHDsIUZ5THED6Q6c9R14feRz_P1liBCucBc0
+Message-ID: <CAPVz0n2K2zzCireomN0Ms_WDx4Dx6M0diL+umTi2DFPfqUZo2A@mail.gmail.com>
+Subject: Re: [PATCH v2 1/9] fastboot: Add
+ board_fastboot_flash/erase/get_part_info hooks
+To: Mattijs Korpershoek <mkorpershoek@kernel.org>
+Cc: Guillaume La Roque <glaroque@baylibre.com>,
+ Thierry Reding <treding@nvidia.com>, 
+ Tom Rini <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ =?UTF-8?Q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
+ Ion Agorria <ion@agorria.com>, Peter Geis <pgwipeout@gmail.com>,
+ u-boot@lists.denx.de
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -198,179 +171,337 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 15:42, Bhaskar Valaboju wrote:
-> Select MCQ at probe time the way Linux does: use it when the
-> controller advertises MASK_MCQ_SUPPORT and the vendor
-> mcq_config_resource hook can locate the MCQ register banks, with no
-> U-Boot-specific devicetree property. The hook is called before memory
-> allocation, so a controller whose MCQ register banks cannot be
-> located (for example because its devicetree node has no "mcq" reg
-> region) keeps using SDB instead of failing link startup.
-> 
-> When hba->mcq_enabled, route the transfer-request list base
-> programming, run-stop enable, memory allocation, command submission,
-> and OCS readback through the new ufshcd_mcq_*() calls instead of the
-> legacy SDB doorbell path; task management (UTMRL) is unaffected
-> either way, since MCQ only replaces the transfer-request path.
-> 
-> Signed-off-by: Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
-> ---
->   drivers/ufs/ufs-uclass.c | 71 ++++++++++++++++++++++++++++++++++++++++++++----
->   1 file changed, 65 insertions(+), 6 deletions(-)
-> 
-> diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-> index b922012b740..608fff1cd51 100644
-> --- a/drivers/ufs/ufs-uclass.c
-> +++ b/drivers/ufs/ufs-uclass.c
-> @@ -29,6 +29,7 @@
->   #include <linux/dma-mapping.h>
->   
->   #include "ufs.h"
-> +#include "ufshcd-mcq.h"
->   
->   #define UFSHCD_ENABLE_INTRS	(UTP_TRANSFER_REQ_COMPL |\
->   				 UTP_TASK_REQ_COMPL |\
-> @@ -416,13 +417,21 @@ static inline int ufshcd_get_lists_status(u32 reg)
->    * ufshcd_enable_run_stop_reg - Enable run-stop registers,
->    *			When run-stop registers are set to 1, it indicates the
->    *			host controller that it can process the requests
-> + *
-> + *			Task management is independent of SDB vs. MCQ
-> + *			selection (MCQ only replaces the transfer-request
-> + *			path), so its run-stop bit is always set. The
-> + *			transfer-request run-stop bit only applies to the
-> + *			legacy SDB path - in MCQ mode the queue itself was
-> + *			already enabled by ufshcd_mcq_make_operational().
->    */
->   static void ufshcd_enable_run_stop_reg(struct ufs_hba *hba)
->   {
->   	ufshcd_writel(hba, UTP_TASK_REQ_LIST_RUN_STOP_BIT,
->   		      REG_UTP_TASK_REQ_LIST_RUN_STOP);
-> -	ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
-> -		      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
-> +	if (!hba->mcq_enabled)
-> +		ufshcd_writel(hba, UTP_TRANSFER_REQ_LIST_RUN_STOP_BIT,
-> +			      REG_UTP_TRANSFER_REQ_LIST_RUN_STOP);
->   }
->   
->   /**
-> @@ -467,15 +476,27 @@ static int ufshcd_make_hba_operational(struct ufs_hba *hba)
->   	ufshcd_disable_intr_aggr(hba);
->   
->   	/* Configure UTRL and UTMRL base address registers */
-> -	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
-> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
-> -	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl))),
-> -		      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
-> +	if (!hba->mcq_enabled) {
-> +		/* In MCQ mode the SQ/CQ replace the UTRL */
-> +		dma_addr_t utrdl_dma_addr =
-> +			dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utrdl));
-> +
-> +		ufshcd_writel(hba, lower_32_bits(utrdl_dma_addr),
-> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_L);
-> +		ufshcd_writel(hba, upper_32_bits(utrdl_dma_addr),
-> +			      REG_UTP_TRANSFER_REQ_LIST_BASE_H);
-> +	}
->   	ufshcd_writel(hba, lower_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
->   		      REG_UTP_TASK_REQ_LIST_BASE_L);
->   	ufshcd_writel(hba, upper_32_bits(dev_phys_to_bus(hba->dev, (phys_addr_t)(uintptr_t)(hba->utmrdl))),
->   		      REG_UTP_TASK_REQ_LIST_BASE_H);
->   
-> +	if (hba->mcq_enabled) {
-> +		err = ufshcd_mcq_make_operational(hba);
-> +		if (err)
-> +			goto out;
-> +	}
-> +
->   	/*
->   	 * Make sure base address and interrupt setup are updated before
->   	 * enabling the run/stop registers below.
-> @@ -709,6 +730,9 @@ static int ufshcd_memory_alloc(struct ufs_hba *hba)
->   		return -ENOMEM;
->   	}
->   
-> +	if (hba->mcq_enabled)
-> +		return ufshcd_mcq_alloc(hba);
-> +
->   	return 0;
->   }
->   
-> @@ -915,6 +939,9 @@ static int ufshcd_send_command(struct ufs_hba *hba, unsigned int task_tag)
->   	u32 intr_status;
->   	u32 enabled_intr_status;
->   
-> +	if (hba->mcq_enabled)
-> +		return ufshcd_mcq_send_command(hba);
-> +
->   	ufshcd_writel(hba, 1 << task_tag, REG_UTP_TRANSFER_REQ_DOOR_BELL);
->   
->   	/* Make sure doorbell reg is updated before reading interrupt status */
-> @@ -964,6 +991,9 @@ static inline int ufshcd_get_tr_ocs(struct ufs_hba *hba)
->   {
->   	struct utp_transfer_req_desc *req_desc = hba->utrdl;
->   
-> +	if (hba->mcq_enabled)
-> +		return ufshcd_mcq_get_tr_ocs(hba);
-> +
->   	ufshcd_cache_invalidate(req_desc, sizeof(*req_desc));
->   
->   	return le32_to_cpu(req_desc->header.dword_2) & MASK_OCS;
-> @@ -2201,6 +2231,33 @@ static int ufs_start(struct ufs_hba *hba)
->   	return 0;
->   }
->   
-> +/**
-> + * ufshcd_mcq_init - Select MCQ or SDB for transfer requests
-> + *
-> + * As in Linux, MCQ is used whenever the controller advertises it and
-> + * the vendor hook can locate the MCQ register banks (for example from
-> + * the devicetree "mcq" reg region); otherwise fall back to SDB.
-> + */
-> +static void ufshcd_mcq_init(struct ufs_hba *hba)
-> +{
-> +	int err;
-> +
-> +	if (!ufshcd_mcq_capable(hba)) {
-> +		dev_dbg(hba->dev, "MCQ not supported, using SDB\n");
-> +		return;
-> +	}
-> +
-> +	err = ufshcd_vops_mcq_config_resource(hba);
-> +	if (err) {
-> +		dev_dbg(hba->dev, "MCQ resources unavailable: %d, using SDB\n",
-> +			err);
-> +		return;
-> +	}
-> +
-> +	hba->mcq_enabled = true;
-> +	dev_dbg(hba->dev, "using MCQ\n");
-> +}
-> +
->   int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
->   {
->   	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-> @@ -2243,6 +2300,8 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
->   	if (hba->quirks & UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS)
->   		hba->capabilities &= ~MASK_64_ADDRESSING_SUPPORT;
->   
-> +	ufshcd_mcq_init(hba);
-> +
->   	/* Get UFS version supported by the controller */
->   	hba->version = ufshcd_get_ufs_version(hba);
->   	if (hba->version != UFSHCI_VERSION_10 &&
-> 
+=D1=87=D1=82, 10 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 16:2=
+1 Mattijs Korpershoek <mkorpershoek@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
+>
+> Hi Svyatoslav,
+>
+> Thank your the patch.
+>
+> On Tue, Dec 08, 2026 at 22:06, Guillaume La Roque <glaroque@baylibre.com>=
+ wrote:
+>
+> > Hi,
+> >
+> >
+> >> This allows boards to intercept fastboot flash/erase and modify/change
+> >> behavior according to board specifics like AES encryption or RSA signi=
+ng.
+> >> Add board_fastboot_get_part_info to provide info as fastboot tool quer=
+ies
+> >> during flash/erase.
+> >>
+> >> Signed-off-by: Ion Agorria <ion@agorria.com>
+> >> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> >> ---
+> >>  doc/android/fastboot.rst      | 28 ++++++++++++++
+> >>  drivers/fastboot/fb_command.c | 70 ++++++++++++++++++++++++++++++++++=
++
+> >>  drivers/fastboot/fb_getvar.c  | 30 +++++++++++++++
+> >>  3 files changed, 128 insertions(+)
+> >>
+> >> diff --git a/doc/android/fastboot.rst b/doc/android/fastboot.rst
+> >> index 8e15f287f9b4..e97a20365a7c 100644
+> >> --- a/doc/android/fastboot.rst
+> >> +++ b/doc/android/fastboot.rst
+> >> @@ -331,6 +331,34 @@ In this case, ``cmd_parameter`` argument of the f=
+unction ``fastboot_oem_board()`
+> >>  will contain string "write_bootloader" and ``data`` argument is a poi=
+nter to
+> >>  fastboot input buffer, which contains the contents of bootloader.img =
+file.
+> >>
+> >> +Adding Custom Flashing/Erasing Hooks
+> >> +^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> >> +
+> >> +U-Boot allows adding a custom hook that intercepts fastboot flash and=
+ erase
+> >> +commands for partitions requiring special handling. The hook requires
+> >> +FASTBOOT_FLASH to be enabled and is implemented via the ``board_fastb=
+oot_flash()``,
+> >> +``board_fastboot_erase()``, and ``board_fastboot_get_part_info()`` he=
+lpers.
+> >> +
+> >> +``board_fastboot_flash()`` and ``board_fastboot_erase()`` intercept f=
+lash and erase
+> >> +operations. The ``char *cmd_parameter`` argument contains the partiti=
+on name and
+> >> +should be used to determine which partition to operate on, even if it=
+ is not a
+> >> +physical partition. For example, Tegra devices require the bootloader=
+ to be
+> >> +encrypted with the internal AES engine (for production devices pre-Te=
+gra 4) and
+> >> +the BCT to be decrypted, updated, and re-encrypted. This hook lets yo=
+u perform
+> >> +this operation seamlessly for the end user via just::
+> >> +
+> >> +    $ fastboot flash bootloader u-boot-dtb-tegra.bin
+> >> +
+> >> +``board_fastboot_get_part_info()`` reports the size of special partit=
+ions. For
+> >> +example, Tegra devices use boot0/boot1 to store the bootloader and BC=
+T. This
+> >> +allows exposing the entire mmcblk0 to the user without risking the bo=
+ot chain,
+> >> +while none of those special partitions can be exposed through standar=
+d means.
+> >> +This helper resolves that limitation.
+> >> +
+> >> +Helpers that handle the request must return 0, after which no further=
+ handlers
+> >> +for this parameter are called. Returning -ENOTSUPP continues normal e=
+xecution,
+> >> +while returning a negative error code (-error) aborts.
+>
+> This looks good and is very helpful for other implementers. Thank you.
+>
+> >> +
+> >>  References
+> >>  ----------
+> >>
+> >> diff --git a/drivers/fastboot/fb_command.c b/drivers/fastboot/fb_comma=
+nd.c
+> >> index 63b0f5705fe3..8a336913839f 100644
+> >> --- a/drivers/fastboot/fb_command.c
+> >> +++ b/drivers/fastboot/fb_command.c
+> >> @@ -27,6 +27,49 @@
+> >>
+> >>  #define FASTBOOT_DOT_LINE_WIDTH_DEFAULT     74
+> >>
+> >> +/**
+> >> + * board_fastboot_flash() - board-specific hook for flashing
+> >> + *
+> >> + * @cmd_parameter: Pointer to command parameter
+> >> + * @download_buffer: Pointer to fastboot download parameter
+> >> + * @download_bytes: Size of downloaded file in bytes
+> >> + * @response: Pointer to fastboot response buffer
+> >> + *
+> >> + * Implement a board-specific hook for partitions that require specif=
+ic
+> >> + * treatment, such as encryption, dependency updates, etc.
+> >> + *
+> >> + * This call is triggered first, before any other fastboot flash help=
+ers.
+> >> + *
+> >> + * Return: 0 on success, or a negative errno on failure, which will t=
+rigger an
+> >> + * abort of any fastboot flash events. Returning -ENOTSUPP will not t=
+rigger a
+> >> + * stop of fastboot flash events.
+> >> + */
+> >> +__weak int board_fastboot_flash(char *cmd_parameter, void *download_b=
+uffer,
+> >> +                            u32 download_bytes, char *response)
+> >> +{
+> >> +    return -ENOTSUPP;
+> >> +}
+> >> +
+> >> +/**
+> >> + * board_fastboot_erase() - board-specific hook for erasing
+> >> + *
+> >> + * @cmd_parameter: Pointer to command parameter
+> >> + * @response: Pointer to fastboot response buffer
+> >> + *
+> >> + * Implement a board-specific hook for partitions that require specif=
+ic
+> >> + * treatment, such as dependency updates, flags setting, etc.
+> >> + *
+> >> + * This call is triggered first, before any other fastboot erase help=
+ers.
+> >> + *
+> >> + * Return: 0 on success, or a negative errno on failure, which will t=
+rigger an
+> >> + * abort of any fastboot erase events. Returning -ENOTSUPP will not t=
+rigger a
+> >> + * stop of fastboot erase events.
+> >> + */
+> >> +__weak int board_fastboot_erase(const char *cmd_parameter, char *resp=
+onse)
+> >> +{
+> >> +    return -ENOTSUPP;
+> >> +}
+> >> +
+> >>  /**
+> >>   * image_size - final fastboot image size
+> >>   */
+> >> @@ -458,9 +501,23 @@ void fastboot_data_complete(char *response)
+> >>   */
+> >>  static void __maybe_unused flash(char *cmd_parameter, char *response)
+> >>  {
+> >> +    int ret;
+> >> +
+> >>      if (flashing_refuse_if_locked(response))
+> >>              return;
+> >>
+> >> +    if (CONFIG_IS_ENABLED(FASTBOOT_FLASH)) {
+> >
+> > not needed flash was enable only if FASTBOOT_FLASH is set.
+>
+> Agreed with Guillaume, do we have to add __maybe_unused to
+> board_fastboot_*() ?
+>
+> >
+> >> +            ret =3D board_fastboot_flash(cmd_parameter, fastboot_buf_=
+addr,
+> >> +                                       image_size, response);
+> >> +            if (!ret)
+> >> +                    return;
+> >> +
+> >> +            if (ret && ret !=3D -ENOTSUPP) {
+> >> +                    pr_debug("board_fastboot_flash failed with %d", r=
+et);
+> >> +                    return;
+> >> +            }
+> >> +    }
+> >> +
+> >>      if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK))
+> >>              fastboot_block_flash_write(cmd_parameter, fastboot_buf_ad=
+dr,
+> >>                                         image_size, response);
+> >> @@ -489,6 +546,19 @@ static void __maybe_unused flash(char *cmd_parame=
+ter, char *response)
+> >>   */
+> >>  static void __maybe_unused erase_partition(const char *name, char *re=
+sponse)
+> >>  {
+> >> +    int ret;
+> >> +
+> >> +    if (CONFIG_IS_ENABLED(FASTBOOT_FLASH)) {
+> >
+> > Same here
+> >
+> >> +            ret =3D board_fastboot_erase(name, response);
+> >> +            if (!ret)
+> >> +                    return;
+> >> +
+> >> +            if (ret && ret !=3D -ENOTSUPP) {
+> >> +                    pr_debug("board_fastboot_flash failed with %d", r=
+et);
+> > nit flash instead of erase
+> >> +                    return;
+> >> +            }
+> >> +    }
+> >> +
+> >
+> > erase_partition() is also called by flashing_wipe_userdata(), for
+> > "userdata" and "metadata" on every lock state change. A board hook
+> > that returns 0 for those without erasing them would skip that wipe.
+> > Could you mention it in the kernel-doc, so boards know this hook is
+> > on that path too?
+>
+> Yes, maybe we can add something in the lines of:
+>
+> """
+> board_fastboot_erase() will also be called via flashing_wipe_userdata().
+> To make sure that userdata/metadata are erased, you should
+> return -ENOTSUPP in your board specific handler.
+> """
+>
+> To the doc of board_fastboot_erase(), after
+> "This call is triggered first, before any other fastboot erase helpers."
+>
+> With both Guillaume's remarks fixed, please add
+>
+> Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+>
+> And feel free to take the fastboot patch through tegra.
+>
+> Do please let me know when this gets picked up though (for example by
+> including me in your pull request to Tom) as there are quite some
+> in-flight series on fastboot.
+> I anticipate conflicts.
+>
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+I will resend v3 with this commit only asap, so that you could pick it
+via your tree, would that be okay? The rest of commits will go through
+Tegra tree.
 
-Thanks,
-Neil
+> Thanks
+> Mattijs
+>
+> >
+> > Guillaume
+> >
+> >>      if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK))
+> >>              fastboot_block_erase(name, response);
+> >>
+> >> diff --git a/drivers/fastboot/fb_getvar.c b/drivers/fastboot/fb_getvar=
+.c
+> >> index a85e1b0915a8..fee269b5d856 100644
+> >> --- a/drivers/fastboot/fb_getvar.c
+> >> +++ b/drivers/fastboot/fb_getvar.c
+> >> @@ -32,6 +32,30 @@ static void getvar_is_userspace(char *var_parameter=
+, char *response);
+> >>  static void getvar_unlocked(char *var_parameter, char *response);
+> >>  #endif
+> >>
+> >> +/**
+> >> + * board_fastboot_get_part_info() - board-specific hook to get partit=
+ion size
+> >> + *
+> >> + * @part_name: Info for which partition name to look for
+> >> + * @response: Pointer to fastboot response buffer
+> >> + * @size: If not NULL, will contain partition size
+> >> + *
+> >> + * Implement a board-specific size check hook for partitions that req=
+uire
+> >> + * specific treatment, such as composed or hidden partitions etc.
+> >> + *
+> >> + * This call is triggered first, before any other fastboot get_part_i=
+nfo
+> >> + * helpers.
+> >> + *
+> >> + * Return: the partition number on match (starting on 0), -1 on no ma=
+tch, or
+> >> + * a negative errno on failure, which will trigger an abort of any fa=
+stboot
+> >> + * get_part_info events. Returning -ENOTSUPP will not trigger a stop =
+of
+> >> + * fastboot get_part_info events.
+> >> + */
+> >> +__weak int board_fastboot_get_part_info(const char *part_name, char *=
+response,
+> >> +                                    size_t *size)
+> >> +{
+> >> +    return -ENOTSUPP;
+> >> +}
+> >> +
+> >>  static const struct {
+> >>      const char *variable;
+> >>      bool list;
+> >> @@ -125,6 +149,12 @@ static int getvar_get_part_info(const char *part_=
+name, char *response,
+> >>      struct disk_partition disk_part;
+> >>      struct part_info *part_info;
+> >>
+> >> +    if (CONFIG_IS_ENABLED(FASTBOOT_FLASH)) {
+> >
+> > same here
+> >
+> >
+> >> +            r =3D board_fastboot_get_part_info(part_name, response, s=
+ize);
+> >> +            if (r !=3D -ENOTSUPP)
+> >> +                    return r;
+> >> +    }
+> >> +
+> >>      if (CONFIG_IS_ENABLED(FASTBOOT_FLASH_BLOCK)) {
+> >>              r =3D fastboot_block_get_part_info(part_name, &dev_desc, =
+&disk_part,
+> >>                                               response);
+> > Guillaume
+> >
+> > Regards,
+> > Guillaume
+> >
+> > --
+> > Guillaume La Roque <glaroque@baylibre.com>
