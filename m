@@ -1,183 +1,143 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76D18606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 09:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0D38606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 10 Dec 2026 09:51:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YSUmgulp;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=U6T93Uax
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=H77a6+Bc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAj3qxqK
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4FDB181F85;
-	Thu, 10 Dec 2026 09:50:41 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A78DC6083B;
+	Thu, 10 Dec 2026 09:51:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AmqEdaFyIEXl; Thu, 10 Dec 2026 09:50:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 378C281F67
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796896240;
-	b=XiJEhvtmrWmbJLHa7NQ93qPS99pi03pPJTxQp1DMfwMo5XmNAMIl27vi1sw7iuxroG2C
-	 dUUPAica0ro+xLloAVjN/qCfH0SmjE1rBkOWqEMcOziwVvkr+Mm+LCe930cSs9g9TEHiX
-	 y9YG5pFwBcl/KM5cf2iAIzagvXtQ9AN8A4Wj0weN2Od4F34JWcQKdoJmj9ua8zt3kumuP
-	 VtvOydJYI+SHbwudijJsIvgWh3V8TXVecyETl1NT9aZ/8BB9ztQ+GTTELRgFtfXSozeZH
-	 ITx7MsBfNkZ1gkfKy5ynXdnTyTQ9yqWh8z22j8jWdCZBxX3imrgaUzPHERCLl0uRMCg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wr9jwL6Hc2Cn; Thu, 10 Dec 2026 09:51:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 03E0560787
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796896284;
+	b=YtFV22D6VslDB++bEcr0O3N9TnxU9Ge1N7xni1+jsQyp9T4vLJFeg8dA9IXtynz4HqMY
+	 nhZbzAKYOmrgc/M6sb+9fA30Oh95EGRDfVdGV47vNOO9JwcrZ1zeIINtJpZIRqfDyUsqT
+	 BI70k6Tfg2AyJrrt2f8NNzVOzPf+gbC49wXODt+s4gjBaAfCVAptvkkVzxRfmDGvh4FcE
+	 q910t5qKi/H6Mc2pvc6g1R0+pX/rtKnyI78OUjz2rpvGFZ/t5xyuM/mjo+TgUOZkVNEL9
+	 djUM1vAdUdU6KOecis4zVRoig1mZuU4fDxpKtWpJjnOZIEbj8HY2B1VquUvG9Pt142g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796896240;
+	c=relaxed/relaxed; t=1796896284;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
-	 References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=XKOzb8ZQN441BShaAN89Wm+Z7XG97LTNy8AcVL/ZFNk=;
-	b=LkWvzqQeZIrw0I7SUa+hr8cX+AbJiUyDFVCEtfphtG8n4fhw8qw78yCnlcyh82yp8yV1
-	 S1u4cK8cFR3VeUaJXK5DpPJm6HUmn1duCcAS+gpume7n5qiICD5dyd/Hpf2/Gy2XFKEHJ
-	 ZhU7sDSNXBpJmzYZodvnZGjID+5Ph4glN9nPcx36JF4cQdxgAPK0sPHyAW2oUAXdbFSEp
-	 2ZueRLx3ObNT2vMwcK/43bR7EQImojByZ35Spn3CB7Vufiju2QhQpDfhe/fBoMOU+VFNz
-	 fUxRoKYE+bAqwqEdRECMulxYf0eORrFPeExU4A0ONn7/h5nEaNIfl54LC0OXqkdoabg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=Kis2HvZEjXweoDIhsFi6U4ii864tpQFDztt6oWGQCgs=;
+	b=WIjgvIDmoBNH07Nq8w9oERAN6d6ZC7Jdswuq8TgMiAH19aFLdElgAO73rOE5qymNVFtE
+	 i7sQDQvi7MUqD0xYigntcR6c88Zymj6doajZlBhwZCjmYELSgYdvUx399LBRrBXxOPsLc
+	 UvJCqRopIA0xRJNk8ohdVInmuXSfx5hmtqjGI/sSUAobTUvA2OFmLZKenRn1u0s8BrwIC
+	 O2ywSzNIPzlZqwB6dICRZDPLFEc+ajK6CgmOyBGBjl2EE8MtbKk5ubSe6JElm9yl/8uDX
+	 eQb+1RBKZWBUo+KbxSiEu2kXNLLVAg10EA8D9Iub00RQQ7LZQU9wHUbLwhZ2jLks03Q==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nAj3qxqK;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796896240;
-	bh=XKOzb8ZQN441BShaAN89Wm+Z7XG97LTNy8AcVL/ZFNk=;
-	h=From:Date:Subject:References:In-Reply-To:To:CC:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796896284;
+	bh=Kis2HvZEjXweoDIhsFi6U4ii864tpQFDztt6oWGQCgs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YSUmgulptBBCmCqefdov3IYNc9pyBUQeAk0F7Ya3rcDNfpsh4Z974osTbhHv2BHZQ
-	 OVZI/2br0rm6frhgd0+eiqW3PEBH3TH6S3yzNa+PBxFNug5TjLBfdeJgP3OA9S41JY
-	 YYXiCdNKI5E7gYGzG95vbjVv+9NRXN45QlTP3gAqDux8cQlnSeZT6WFnbMYamHHZhu
-	 WQugqkT1OFNoc2xpHXiQ357bJ1vwefqtJBtZxvQbs4US9qZjnK6cMtstMI3bK/Bzic
-	 d22ZJ/3ysUVvcsOllWRKwSjP4zNsi1Jl9LtDmcjHggPF9+N8bbdg5cmS7PS7MgYCAN
-	 XhnF0R73aqxBw==
+	b=H77a6+BcwAdmH9VOYJT8Q/d1XNMN08mMmeuzOBWRFFJEKelYvI99UFoQmhGJ60gYp
+	 MRVYfgJHn0UTprWban7eP9dWhXSmu/9xWMk9SKb06ZtvpsnEfFI35RRxUp26yvfXAg
+	 Uqb61PLyYVxt7Vwuf8QlZFpoL6UBQYFiEq6aXhGJjRI3iNnc+G2O5n00ZlW5pKvAtE
+	 aAXsvPSx8Nv+pK6LmVqheX3SWAJCH4NUcNwir+yQTJHEfPTBDj24JeteEDX7qUCz+d
+	 fBJVcMCc1JdqLBYRjfMFRz4hDY2+RA/56gWLVkRnKKVrvLjMGyPIs/dQBJJaSrfq2B
+	 sacNhOtnofJ6A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 378C281F67;
-	Thu, 10 Dec 2026 09:50:40 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 50C45372
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:38 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 03E0560787;
+	Thu, 10 Dec 2026 09:51:24 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id B791A372
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:51:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 4233840AE3
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:38 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id A9A7B60787
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:51:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id o4mgFFSYOtYZ for <u-boot@lists.u-boot-project.org>;
- Thu, 10 Dec 2026 09:50:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1E35440ACB
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c200::5"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id F9uj975mCdK7 for <u-boot@lists.u-boot-project.org>;
+ Thu, 10 Dec 2026 09:51:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 071A2605E7
+Authentication-Results: smtp3.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::5;
- helo=duzpr83cu001.outbound.protection.outlook.com;
- envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
- header.s=selector2 header.b=U6T93Uax
-Received: from DUZPR83CU001.outbound.protection.outlook.com
- (mail-northeuropeazlp170120005.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::5])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1E35440ACB
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:50:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=XKOzb8ZQN441BShaAN89Wm+Z7XG97LTNy8AcVL/ZFNk=;
- b=U6T93UaxeAf7y82FyeqKS+yj8bEDcFvyReyIulGVt78/RbQ7Gz9YCxeEy183fJI7fU3y99AawS0wBFE+H+egPiTdhwrCJGR/kQwKMvEMYSEydU98Sg4ZbxVKpwTemmF4prDUVT84LrkKVU9YrxKOQHPH6db2es4Opad/Q268ercZuLyaW7wxhxzY9vzQ3WMzuNgwjsRHldNSp2OKrc5NxAET5p497Psx9Df2TlCVsDllp5UUGYol0QcoBE8j/weOfG+AChaLf8QEufmDg+RctbiySenxrhGiFXsiq+Fv1wET3hkPU96qMufK5PhjrSjI695sV3QRDQSYBm2AcOF8aQ==
-Received: from DU7P189CA0020.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:552::30)
- by PAVPR10MB7115.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:102:316::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.2; Thu, 10 Dec
- 2026 09:50:25 +0000
-Received: from DB1PEPF00050A01.eurprd03.prod.outlook.com
- (2603:10a6:10:552:cafe::a2) by DU7P189CA0020.outlook.office365.com
- (2603:10a6:10:552::30) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
- 10 Dec 2026 09:50:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59)
- smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DB1PEPF00050A01.mail.protection.outlook.com (10.167.242.43) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 10 Dec 2026 09:50:23 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:51:31 +0100
-Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 10 Dec
- 2026 10:50:20 +0100
-From: Patrice Chotard <patrice.chotard@foss.st.com>
-Date: Thu, 10 Dec 2026 10:49:40 +0100
-Subject: [PATCH 2/3] pinctrl: stm32: Isolate IO sync code
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=mkorpershoek@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=nAj3qxqK
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 071A2605E7
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 09:51:21 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id BF76D41FB3;
+ Thu, 10 Dec 2026 09:51:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31F5A1F0092B;
+ Thu, 10 Dec 2026 09:51:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1796896280;
+ bh=Kis2HvZEjXweoDIhsFi6U4ii864tpQFDztt6oWGQCgs=;
+ h=Subject:From:To:Cc:In-Reply-To:References:Date;
+ b=nAj3qxqKHowVOZQ+5hhW3KvkyJxf4nbYYBzjPA+nMVqNYtmL2CoAuQM57X9noLIKQ
+ ld0aQYeeOhN5GjSQa+P9XjxDPjwjKmFAr5kxPtFfRMMlk/CT9AfqZnIlNiAWlY22G2
+ zH/A9JmFtUT+AoAgQhoENGnMoBSj7BRVt3SEEl7aPk0lUFBttNOOZK4knrV4PEs9gC
+ YUKXPHSPXnef9tNHXwu8Zen9bzQH3s3WBlIMRAzhwCLuOCrzqbk/af5r3uDM6/mVog
+ Mf/NDMFSCzyZj+6avkxu41TJUh1+nF3usmVH/a0XupOcZWTCs0HxguOMm8cNlLz81v
+ /xYlHhubPNdug==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261210-upstream_pinctrl_gpio_fixes-v1-2-6994e8ba4faa@foss.st.com>
-References: <20261210-upstream_pinctrl_gpio_fixes-v1-0-6994e8ba4faa@foss.st.com>
-In-Reply-To: <20261210-upstream_pinctrl_gpio_fixes-v1-0-6994e8ba4faa@foss.st.com>
-To: <u-boot@lists.u-boot-project.org>,
- <uboot-stm32@st-md-mailman.stormreply.com>
-CC: Tom Rini <trini@konsulko.com>, Billy Tsai <billy_tsai@aspeedtech.com>,
- Linus Walleij <linusw@kernel.org>, Patrick Delaunay
- <patrick.delaunay@foss.st.com>, Antonio Borneo <antonio.borneo@foss.st.com>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>, Fabien Dessenne
- <fabien.dessenne@foss.st.com>, Patrice Chotard <patrice.chotard@foss.st.com>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DB1PEPF00050A01:EE_|PAVPR10MB7115:EE_
-X-MS-Office365-Filtering-Correlation-Id: 54e2a4dd-ef58-4eb9-49a8-08df56a302cc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|23010399003|1800799024|82310400026|376014|22082099003|18002099003|10067099003|260925021311599003|56012099006|260925022911599003|260925021911599003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|261009221227099003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: cfj8YnjWPRWFaYoSzbO94JSnpHRduyBh63/xW6jSkA7iUcgQTUr1y2o+Aa/Qv3mTLouWKk06BwxadpDlthPe1suOftMhxXV5kSIxKCloITTUYzDVMvNaQh/IYP5cEbtDI9HQgLgzVb+YCd5HGyUXaxhHrP5a0Ljy3BVfjlX2/mI93CyzTf7FGT6l93//MdlbZcdJfUcfh0VKUCwB6/SIFReRzq6CZwQZEiJDIMzy7UVY7mB1Xl3NWokEdS3HwIZ23UKgiMdUPUbrnvEMZ9BNpGBc9aRXc89MAJlRjAJ0eOZRFVj9hZ+yPxJ5giXNSY5ykwncI5W3h3EXabu0UyDJ9ATz8/EKWpHSWYG1LXFs/YtPFifJlAzO1O7PxPXMh6ya5Q1rsAzd78a8EmW/iZOKyXogjkKf28+//wCc1i5gdD9SSiGHbDxPQkrwp9Tjs/DaWKodESacyXC7ltw/CuAKqDgVoe9MkAggm+IuVNogyQLVqbpTMk4wd5IhmJ0lnDjHFHw3xwdg3dLoBpIzxrgN3u6ZC5xdMZi0kbqW2PJhdWUDZRBANfOe4Bypgl/msyUKFdlMi1wBib3uIT4tik98qkqHsH9TGoCDUsBwPcoO0BOsqh0WMKRoTjZEtBNPaU9FpF31h2nhi02GTG81QNR2eTAPesw7BqKSSWmbAihRcrHF9Ke5qMOhusCg4Kn3dsO+AMlaf8q3XjPmdqIiWjzxXw==
-X-Forefront-Antispam-Report: CIP:164.130.1.59; CTRY:IT; LANG:en; SCL:1; SRV:;
- IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(22082099003)(18002099003)(10067099003)(260925021311599003)(56012099006)(260925022911599003)(260925021911599003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(261009221227099003)(11063799006)(3023799007);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: npHOB7752Qjf4IukVZeGdJuTDzdigcm29o0Ju4ykM3tYclEhChuWzJ2bqR3F4r9DhggKNsnS3/LbO8vDMIEuiDwz8b4FSZsg3Aijxgiry0+7Yi73T7sA+nQZo6zsuL2ZsnTEruoy6v2VSJb7VLhJVgASyxMPz1kZbqX5tjnF3HyDSbZJms2O7Zi3wwXxq0X/Q/pjtnL+2QCFAkyGin/+KlM2tJ+4pz6sSD/lYRe6Bf1hwosxaguanjeEgIgmTPOCkN8npIgg0FRVx6X2ksP7wxNn8j2DKpJGZH8NOKUCE9/h32WtC/QDZAAmb2puZahn/reX4AcX2gAtnsQ35Vs1HbSddt9m6IWdqYsktLjgue8I46hZvt6WrA+IuOvwGHt/U5TzSvyx+6jqEFJJ8ASrKrECmRjXXINlph4BXZsi6hf6Di4D8sqN7mp5nUP23JOH
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 10 Dec 2026 09:50:23.5265 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 54e2a4dd-ef58-4eb9-49a8-08df56a302cc
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.59];
- Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: DB1PEPF00050A01.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAVPR10MB7115
+Subject: Re: [PATCH v3 1/6] fastboot: block: Fix NULL check on
+ blk_get_dev() result
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+Cc: Guillaume La Roque <glaroque@baylibre.com>, 
+ Mattijs Korpershoek <mkorpershoek@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, u-boot@lists.u-boot-project.org, 
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>, 
+ Tom Rini <trini@konsulko.com>, Carlo Caione <ccaione@baylibre.com>, 
+ Dmitrii Merkurev <dimorinny@google.com>, Peng Fan <peng.fan@nxp.com>, 
+ Jaehoon Chung <jh80.chung@samsung.com>, 
+ Julien Masson <jmasson@baylibre.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, 
+ Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, 
+ Simon Glass <sjg@chromium.org>, Sam Day <me@samcday.com>, 
+ Francois Berder <fberder@outlook.fr>, 
+ Vitor Sato Eschholz <vsatoes@baylibre.com>
+In-Reply-To: <20261115-fb_gpt-v3-1-7ddd7ef832f6@oss.qualcomm.com>
+References: <20261115-fb_gpt-v3-0-7ddd7ef832f6@oss.qualcomm.com>
+ <20261115-fb_gpt-v3-1-7ddd7ef832f6@oss.qualcomm.com>
+Date: Thu, 10 Dec 2026 10:51:15 +0100
+Message-Id: <179689627552.91736.807913961341694651.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=546;
+ i=mkorpershoek@kernel.org; h=from:subject:message-id;
+ bh=7nH9qx3CrlKJvRVfw+Y3zDOdSju5jXWGdPJR2Bebl2M=;
+ b=owEBbQGS/pANAwAKARkNHbRmThk1AcsmYgBrGnYWj9EBhhZcXKOyp90HszE1tr12nj58Ismjt
+ P+kZ3AIutmJATMEAAEKAB0WIQQu6UKnth9qvlMTrQAZDR20Zk4ZNQUCaxp2FgAKCRAZDR20Zk4Z
+ NdGFCACGtOoFxOQeCJEUGw8hXu/e/8ExOox01mb4gBC2V35DxAtN0wRPIRCb8HGC4t8tU6/vtpt
+ u2n4IEtIP8XMC+dN3czvsVnUg738CYUKDIDBDshGK4+J1xedQVQV2JGIue6cG5zfUhQdoM27L7+
+ MQLMIQtidjj/XJ4noVeYR0mvG1gsq/RuMYuvy97BlacMuf3pjFgVDXmtQLXso0sHPnrvO26btER
+ Vo9nK6xc4kHVjMLtpV6PenkiCGjGgaopMUatzz9C5soy8IfvUgKMmDdPO39MDLZGCKzO/G2mXgK
+ gHDeQu/LCkA66FtJt4iMtwEzxWHbbXbbvnOaDJKyPdZ8Q8sa
+X-Developer-Key: i=mkorpershoek@kernel.org; a=openpgp;
+ fpr=8234A35B45C0D26B31C1A2DA570338B018144F28
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -187,195 +147,25 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Isolate IO sync code using STM32MP2XX flags as this feature is
-only available on STM32MP2 SoCs family.
-It allows to keep STM32F769 SPL code under the 0x9000 bytes limit.
+On Sun, 15 Nov 2026 16:35:08 +0530, Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com> wrote:
+> fastboot_block_get_part_info() stores the result of blk_get_dev() in
+> *dev_desc but then tests dev_desc, which is the caller's pointer and
+> never NULL. If the configured device does not exist, the error is
+> missed and part_get_info_by_name() is called with a NULL descriptor.
+> 
+> Test *dev_desc instead.
+> 
+> [...]
 
-Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
----
- drivers/pinctrl/pinctrl_stm32.c | 130 ++++++++++++++++++++++------------------
- 1 file changed, 71 insertions(+), 59 deletions(-)
-
-diff --git a/drivers/pinctrl/pinctrl_stm32.c b/drivers/pinctrl/pinctrl_stm32.c
-index ee213c26654..d5411204670 100644
---- a/drivers/pinctrl/pinctrl_stm32.c
-+++ b/drivers/pinctrl/pinctrl_stm32.c
-@@ -29,6 +29,7 @@
- #define OTYPE_MSK			1
- #define AFR_MASK			0xF
- #define SECCFG_MSK			1
-+
- #define ADVCFGR_MASK			0xF
- #define DELAYR_MASK			0xF
- #define ADVCFGR_DLYPATH_POS		0
-@@ -333,13 +334,16 @@ static int stm32_gpio_config(ofnode node,
- 	    ctl->pupd > 2 || ctl->speed > 3)
- 		return -EINVAL;
- 
--	io_sync = dev_get_driver_data(desc->dev) & STM32_GPIO_FLAG_IO_SYNC_CTRL;
--	if (io_sync && (ctl->delay_path > STM32_GPIO_DELAY_PATH_IN ||
--			ctl->clk_edge > STM32_GPIO_CLK_EDGE_DOUBLE ||
--			ctl->clk_type > STM32_GPIO_CLK_TYPE_INVERT ||
--			ctl->retime > STM32_GPIO_RETIME_ENABLED ||
--			ctl->delay > STM32_GPIO_DELAY_3_25))
--		return -EINVAL;
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		io_sync = dev_get_driver_data(desc->dev) & STM32_GPIO_FLAG_IO_SYNC_CTRL;
-+		if (io_sync && (ctl->delay_path > STM32_GPIO_DELAY_PATH_IN ||
-+				ctl->clk_edge > STM32_GPIO_CLK_EDGE_DOUBLE ||
-+				ctl->clk_type > STM32_GPIO_CLK_TYPE_INVERT ||
-+				ctl->retime > STM32_GPIO_RETIME_ENABLED ||
-+				ctl->delay > STM32_GPIO_DELAY_3_25))
-+			return -EINVAL;
-+	}
- 
- 	ctrl_priv = dev_get_priv(dev_get_parent(desc->dev));
- 	ret = hwspinlock_lock_timeout(&ctrl_priv->hws, 10);
-@@ -362,20 +366,22 @@ static int stm32_gpio_config(ofnode node,
- 	index = desc->offset;
- 	clrsetbits_le32(&regs->otyper, OTYPE_MSK << index, ctl->otype << index);
- 
--	if (io_sync) {
--		index = (desc->offset & 0x07) * 4;
--		advcfg = (ctl->delay_path << ADVCFGR_DLYPATH_POS) |
--			 (ctl->clk_edge << ADVCFGR_DE_POS) |
--			 (ctl->clk_type << ADVCFGR_INVCLK_POS) |
--			 (ctl->retime << ADVCFGR_RET_POS);
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		if (io_sync) {
-+			index = (desc->offset & 0x07) * 4;
-+			advcfg = (ctl->delay_path << ADVCFGR_DLYPATH_POS) |
-+				 (ctl->clk_edge << ADVCFGR_DE_POS) |
-+				 (ctl->clk_type << ADVCFGR_INVCLK_POS) |
-+				 (ctl->retime << ADVCFGR_RET_POS);
- 
--		clrsetbits_le32(&regs->advcfgr[desc->offset >> 3],
--				ADVCFGR_MASK << index, advcfg << index);
-+			clrsetbits_le32(&regs->advcfgr[desc->offset >> 3],
-+					ADVCFGR_MASK << index, advcfg << index);
- 
--		clrsetbits_le32(&regs->delayr[desc->offset >> 3],
--				DELAYR_MASK << index, ctl->delay << index);
-+			clrsetbits_le32(&regs->delayr[desc->offset >> 3],
-+					DELAYR_MASK << index, ctl->delay << index);
-+		}
- 	}
--
- 	uc_priv->name[desc->offset] = strdup(ofnode_get_name(node));
- 
- 	hwspinlock_unlock(&ctrl_priv->hws);
-@@ -431,54 +437,60 @@ static int prep_gpio_ctl(struct stm32_gpio_ctl *gpio_ctl, u32 gpio_fn,
- 	else
- 		gpio_ctl->pupd = STM32_GPIO_PUPD_NO;
- 
--	s = ofnode_read_string(node, "st,io-sync");
--	if (!s || !strcmp(s, "pass-through")) {
--		gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
--		gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
--		gpio_ctl->retime = STM32_GPIO_RETIME_DISABLED;
--	} else if (!strcmp(s, "clock inverted")) {
--		gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
--		gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_INVERT;
--		gpio_ctl->retime = STM32_GPIO_RETIME_DISABLED;
--	} else if (!strcmp(s, "data on rising edge")) {
--		gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
--		gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
--		gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
--	} else if (!strcmp(s, "data on falling edge")) {
--		gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
--		gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_INVERT;
--		gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
--	} else if (!strcmp(s, "data on both edges")) {
--		gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_DOUBLE;
--		gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
--		gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
--	} else {
--		return -EINVAL;
--	}
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		s = ofnode_read_string(node, "st,io-sync");
-+		if (!s || !strcmp(s, "pass-through")) {
-+			gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
-+			gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
-+			gpio_ctl->retime = STM32_GPIO_RETIME_DISABLED;
-+		} else if (!strcmp(s, "clock inverted")) {
-+			gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
-+			gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_INVERT;
-+			gpio_ctl->retime = STM32_GPIO_RETIME_DISABLED;
-+		} else if (!strcmp(s, "data on rising edge")) {
-+			gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
-+			gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
-+			gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
-+		} else if (!strcmp(s, "data on falling edge")) {
-+			gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_SINGLE;
-+			gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_INVERT;
-+			gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
-+		} else if (!strcmp(s, "data on both edges")) {
-+			gpio_ctl->clk_edge = STM32_GPIO_CLK_EDGE_DOUBLE;
-+			gpio_ctl->clk_type = STM32_GPIO_CLK_TYPE_NOT_INVERT;
-+			gpio_ctl->retime = STM32_GPIO_RETIME_ENABLED;
-+		} else {
-+			return -EINVAL;
-+		}
- 
--	if (!ofnode_read_u32(node, "skew-delay-input-ps", &delay)) {
--		gpio_ctl->delay = delay / DELAYRL_UNITS_PS;
--		gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_IN;
--	} else if (!ofnode_read_u32(node, "skew-delay-output-ps", &delay)) {
--		gpio_ctl->delay = delay / DELAYRL_UNITS_PS;
--		gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_OUT;
--	} else {
--		gpio_ctl->delay = STM32_GPIO_DELAY_NONE;
--		gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_OUT;
-+		if (!ofnode_read_u32(node, "skew-delay-input-ps", &delay)) {
-+			gpio_ctl->delay = delay / DELAYRL_UNITS_PS;
-+			gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_IN;
-+		} else if (!ofnode_read_u32(node, "skew-delay-output-ps", &delay)) {
-+			gpio_ctl->delay = delay / DELAYRL_UNITS_PS;
-+			gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_OUT;
-+		} else {
-+			gpio_ctl->delay = STM32_GPIO_DELAY_NONE;
-+			gpio_ctl->delay_path = STM32_GPIO_DELAY_PATH_OUT;
-+		}
- 	}
- 
- 	log_debug("gpio fn= %d, slew-rate= %x, op type= %x, pull-upd is = %x\n",
- 		  gpio_fn, gpio_ctl->speed, gpio_ctl->otype,
- 		  gpio_ctl->pupd);
- 
--	if (gpio_ctl->retime || gpio_ctl->clk_type || gpio_ctl->clk_edge || gpio_ctl->delay_path ||
--	    gpio_ctl->delay)
--		log_debug("	Retime:%d InvClk:%d DblEdge:%d DelayIn:%d\n",
--			  gpio_ctl->retime, gpio_ctl->clk_type, gpio_ctl->clk_edge,
--			  gpio_ctl->delay_path);
--	if (gpio_ctl->delay)
--		log_debug("	Delay: %d (%d ps)\n", gpio_ctl->delay,
--			  gpio_ctl->delay * DELAYRL_UNITS_PS);
-+	if (IS_ENABLED(CONFIG_STM32MP21X) || IS_ENABLED(CONFIG_STM32MP23X) ||
-+	    IS_ENABLED(CONFIG_STM32MP25X)) {
-+		if (gpio_ctl->retime || gpio_ctl->clk_type || gpio_ctl->clk_edge ||
-+		    gpio_ctl->delay_path || gpio_ctl->delay)
-+			log_debug("	Retime:%d InvClk:%d DblEdge:%d DelayIn:%d\n",
-+				  gpio_ctl->retime, gpio_ctl->clk_type, gpio_ctl->clk_edge,
-+				  gpio_ctl->delay_path);
-+		if (gpio_ctl->delay)
-+			log_debug("	Delay: %d (%d ps)\n", gpio_ctl->delay,
-+				  gpio_ctl->delay * DELAYRL_UNITS_PS);
-+	}
- 
- 	return 0;
- }
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 
 -- 
-2.43.0
-
+Mattijs Korpershoek <mkorpershoek@kernel.org>
