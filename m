@@ -1,115 +1,147 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 061FD606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 06:02:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25DD8606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 06:05:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HjMa4r21;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech header.a=rsa-sha256 header.s=zmail header.b=SwEqaON0
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kFrd3mxQ;
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=m7v3MhTv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0569860697;
-	Fri, 11 Dec 2026 06:02:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id DC92A810E3;
+	Fri, 11 Dec 2026 06:05:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pt0FNE1L2h1n; Fri, 11 Dec 2026 06:02:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 03B566066C
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796968937;
-	b=m+CTkTvpRWBdEEIgAacqo8AMAagKQr8LpKnrz61v9TCYyAbBkewXBVm8QAi2tBSMUWGd
-	 iMaBcy8DSi+/d6VsI2NQ8hV/4XPV32MEfgeRIIE8GfAj1NUpQVl7C2Tp5dlo/4ShjiqNc
-	 k7TtfxB0lj1Fpsd8Rz3RTmWHuH7AZXNIIzTfZ7N0gPiVmYYxmyoy5oasW+TlR31g1QOCx
-	 72fK5vs05xSE4nsyr3tNXjgU0vmShMGrN8o+MS+FjZEqS23ROafjYrcbkuSNTPFYQ1myu
-	 j3Y6ZjNla/hztEB23ppHKbjidqFsyKgm5sqDiX3UpMdzIGco8oHmO43CfrTq1lMUVUw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id neQBHGk1Kxki; Fri, 11 Dec 2026 06:05:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BF8A4810FE
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796969121;
+	b=qBHIp7iqPdeAAIDMt1XvynM9GvkG4HRxDJU+mU9E9IQoBPbrzmmAaMDZ7tjchHdaL6WA
+	 fI5wgHHCWQmX799USfWHAOc4Ne3dY1nvs+vwIP2JMTIHSt3ZT8Y+ddJ5IWX7qrLe84wMH
+	 GKBZ4krb707ZzCHLSdvAarZbjeC+lqyr4gqTXTrMGeLaKmZwS05nAoNnUQPE6c5wDvuxg
+	 QSIlrlORLqZJR2gHBeO4nlzQM+0xjIwO83TH1b30AruyT800ZftjEWvZcFwGoeoaQGKqx
+	 Qev6A6eEbY/SYizTjW/5qS+8Sg8rniQCGE08uMBmyPXnYUDOYrMgI4zn7TU0qSOlosA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796968937;
+	c=relaxed/relaxed; t=1796969121;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:Cc:Subject:From:To:X-Mailer:References:
-	 In-Reply-To:X-ZohoMailClient:X-BeenThere:X-Mailman-Version:Precedence:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=zPxLC0TfutTSsRJ9Mzu/IkHj/UgNOjDzUsa4c7JWBoc=;
-	b=YktyiDyaPUOc01myi3QFejVP1vM0jUpvmVx5ICBhfE8LUnSEkxTMdtYv4SFsxCOHVTTp
-	 rDmqtp6KZuDnCRddFuaoK6DEsYH9V3gsdYFkjjFPqjRT6X2zlEYzLCpernS+439QmBgHn
-	 I18yRwBFUow2wjBGQLYA7HJNdqYcZ+higW03fWtXNu1aev0UrbWtS3VDZkzYkcMrA0UNt
-	 v4AXuRxAm83vc4v/1NxS43c0z2ZYBB7ioUcoeIME74veEZWybLqSocchZUktGZXaqiZV4
-	 II1LY9ZBJV5ID/TIUSEpRYOeqrl6IDcHFmamNm8rBVQTo9crNl7pE6Apg/sJY49F7nQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=OrT5M1+RqxiHXlQphk2CJjneGApStWXxxmMYryijxqs=;
+	b=MdFrQak+bBCFNt2JICjnKqDE//F+dNNOQKrPH7QQOf5bGG20ZetNhKykmXgRrTTg98xu
+	 ZLT3TnFTYFXwJ14HopkSrHgaiXceIVsymLm29bS6KYakm6oNmmeA2yVtVqPj3nSva8rWm
+	 zCZlKcWBqlPahI2resTaznTqoMea6LB96KygdP48fbj5jSx+NWubLV2g2msaDEsF7+ElX
+	 aiZPDflyaMLElxmVWpIjrkBBOEhArz9VE7Sv1dJEEyTdhDjpfFNuqtx8Yn3jT8Vi//u6Q
+	 T1DvGgcvQfZzS8p5UP6N70lmaf8aAgMGRn1bt8Vq0QlXfqEXhcLo8dbnf7WMIn8jn9A==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796968937;
-	bh=zPxLC0TfutTSsRJ9Mzu/IkHj/UgNOjDzUsa4c7JWBoc=;
-	h=Date:Cc:Subject:From:To:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=HjMa4r21wQ5HbYuobVUdDX3yNAt3Z+y8sBc1CjakqEavjfNHGxPH730xa0iPqrDWV
-	 mxpqno0awg2kKnW1Z+RYcAWRuNB0WeZ0YtQlHH8gPG63iQbuuoX45+cmKvMnhD1J1l
-	 jkgD5tyzbiEGtJoF1tGZ2DegoNyw8IUCRSkFXfHW9OqcHjrbO6BL+gbfocer2dFEta
-	 zbBdhsxkGP1sOai9LoC/prm2frRpfFw+mw4Zf/1xE0WIAi7dDX5ZXDFyzDdr8uZbYL
-	 0GzWpfYjKNOvpqwxYhtcvTR8v9eYFUO6cl981vvX0MjPoomuQWLftYATQ+AHUFz6gx
-	 pxr2FScSW78xw==
+	d=lists.u-boot-project.org; s=default; t=1796969121;
+	bh=OrT5M1+RqxiHXlQphk2CJjneGApStWXxxmMYryijxqs=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=kFrd3mxQSVQ/nH2BRQ227MTbMhuCsvqBFWFDxN1rbcqX2LWKSapibcEKYmYRtaXa6
+	 0LwyeVZ/NYBX6mqTPmFepxjDzuy907RXpSP9IrLQ5BRv8FpkZ8yz53MgAOGyJf5ksc
+	 AfhUSLqriYMIA+gNuTaz1Kh46gBOkhdkFtVPQxDw9nXN2mIyGntcNUcantFlTZxP/T
+	 KIz8cFmWrmB73TTHtTv6JHUbigE9mI6SnVcfdeTBOI89iCBkbjq9nCTq7XrFsRI4Wc
+	 nKFTBHEMCEBi0MlDx4CMrQ5m9+WbETTFSYrJHBjPtq9f9iPK2b7gdli8750Ghc/dqE
+	 ie6h0lo2FEV9Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 03B566066C;
-	Fri, 11 Dec 2026 06:02:17 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id EBE00426
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:02:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BF8A4810FE;
+	Fri, 11 Dec 2026 06:05:21 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id BF260778
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:05:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id C97EA40B0E
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:02:15 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 4EFEB60665
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:05:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id t2QftWBXRgeI for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 06:02:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D18BE40B06
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.182.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
- helo=sender5-op-o15.zoho.com; envelope-from=junhui.liu@pigmoral.tech;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=none (p=none dis=none) header.from=pigmoral.tech
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=pigmoral.tech header.i=@pigmoral.tech
- header.a=rsa-sha256 header.s=zmail header.b=SwEqaON0
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
- [165.173.182.15])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D18BE40B06
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:02:10 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=SwEqaON0YYiISw9/ExA5LiwHeQyBtxtohPEDBD1Rovn9QDeKlYr11b0vL/RMlGdrRva15A5NFSsMnXwZi7bUfFf5WsPMV7iAA1i63VFepzohbEqE8cAcczU4f+BejjMxBQvzGRtd3hoXKek/rRvtGavpArdi9L3uY4w76x9eZ0o=;
- c=relaxed/relaxed; s=zmail; d=pigmoral.tech; v=1;
- bh=zPxLC0TfutTSsRJ9Mzu/IkHj/UgNOjDzUsa4c7JWBoc=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796968900470663.7307222726433;
- Thu, 10 Dec 2026 22:01:40 -0800 (PST)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4UslU0J9eh0E for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 06:05:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A50C36061B
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1232"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1232; helo=mail-dl1-x1232.google.com;
+ envelope-from=leo.liang@sifive.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256
+ header.s=google header.b=m7v3MhTv
+Received: from mail-dl1-x1232.google.com (mail-dl1-x1232.google.com
+ [IPv6:2607:f8b0:4864:20::1232])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A50C36061B
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:05:17 +0000 (UTC)
+Received: by mail-dl1-x1232.google.com with SMTP id
+ a92af1059eb24-1b589050416so1054565c88.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:05:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sifive.com; s=google; t=1796969116; x=1797573916;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=OrT5M1+RqxiHXlQphk2CJjneGApStWXxxmMYryijxqs=;
+ b=m7v3MhTvefs1kePbXFKg2lrD5ooL7z8RKafNFQWNzVHWC1544vyTd/2whJpbgUQNZO
+ BY4Lh4VSGQNs3fcf7BXBU30+JrrN5EtJCobrWOsAAjGBxEg5lmQnPpseftyvHOnutY0g
+ CRuJEv5WERXrlWlysu6rdVa01n4c9KzSrey7Y2f9z06GX1yiLZzCbKPLIzbEjXGQZI+S
+ wpHUGcoPGF4LWUD+xcHEGeD5Ub9BCFjf8y7a3zW9jvzmtWUeto1NFdcX54WzmfB0OJJ2
+ orrzAAEbn+Vml/NpUPVfCCPo9UjOTRmhnAh0u//6oTJL1GFqmIzfH6vTXc/v+eY6B5zF
+ 1EmQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796969116; x=1797573916;
+ h=content-transfer-encoding:content-type:mime-version:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=OrT5M1+RqxiHXlQphk2CJjneGApStWXxxmMYryijxqs=;
+ b=tYTt2nUO3V3an5xzTsc0Gc56Tla2jZ8/9gLUDjes+nIulxwHTyQ2hzF7NNJSnJO5i4
+ pGKph0//iBmic0d5P8SpU2XZ9GgmZ6OZ/1ZWTVnRfl6pWEc8P2MCqrkByRGXLzvp7udk
+ gccRc4h/zdixZ4Lxezx7i8sC7cwNWQ1NfdgeLI/a/tJzq/r9AVfxH0JfwgvQGT3GObzT
+ dsaxQ1Pb3HhfzVdm682avS1ZM/YxEqJVP6DUHjqFo6eEZpR9scP/b5V78syujLhn5TLw
+ qgmgMJ8wZn9phoVYM467DokxKZMiHz/u9ZA2GQ16W2yQxi7PyiWfHZOjKqNZZLG1mCm7
+ 413A==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEokqk3nCaFvl2nXev/jbYXVijBWGZ/nwCbN7V+v502Gaic4GSY6bOiNAoRs1gEwmWV/B0M0Ew=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uESNxgkT4vuFfM7WyYh91s3KE3egwzAarTGjPIfbeIVziepA8vq
+ e6EMAel1TRDkoezLwEoNuFzzQbmppXbZFIJxQTelv8BfrS18VyY2QSRFzIukXabRXNc=
+X-Gm-Gg: AZFdTZd+DWzyWXYlmXjR1GyAS9MEmu1EFQf9dDe+xvhPQ7Uy/K7gHSlrCy74MReScjV
+ e9TpWPCAX+tp2y+RD5pUg43lkV6gUNVcF9wbF5Oyo6JpoC/1MCcsNJ1x9g1+ila2ePR42xVnZvu
+ r+VYD28vyVXDINvCrfpydpk1OZRF4C9vHkWs4mD048zZun3nIs2SwNmeSBWNszu4QcxRavUSYty
+ TIBUO3ik2zIV9YUxN423vNQWUmaC8aIO8cQBQsPfLmCxohlO+VwJ7GF1llhKQBwFDpTeA+03OVF
+ sxSZa/3Hc8HXditGoSurEAYLtnsrYpLvwqMiJpnlYGTMoCefDpqhx2Gdn5f7wiM86pMsOxIcCOX
+ MhvfyNHJTbnW+TymO5DbaD52Rh/jFjN4JIuveHgych7EDErvj3RD5N51t18dllLk7xsx7Qa0G1b
+ 0XfTifT57k0xWHULTGpAQ4V/0NXyx5UYGD1hoUpEEl3O3CPbBQJftCZIo/68MVfeW/pS8hhQPUV
+ QyNn/FmDeLg67CqgMBTx8BMsk1YT2NvQ0Lra0bTJBQAtRgW5fm8yKc2343jtwNg936CntN/+ZL6
+ XVXsEnU7MY/sPr2NzeqQSLScaRsh9bEOe/dlIEdIlCY1JJivklwTTAxCi057SyB9Vg==
+X-Received: by 2002:a05:7301:e2b:b0:386:a816:ca16 with SMTP id
+ 5a478bee46e88-389e3623316mr1603530eec.15.1796969116115; 
+ Thu, 10 Dec 2026 22:05:16 -0800 (PST)
+Received: from sw08.internal.sifive.com ([4.53.31.132])
+ by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389e7460b94sm3553136eec.3.2026.12.10.22.05.15
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 22:05:15 -0800 (PST)
+From: Leo Yu-Chi Liang <leo.liang@sifive.com>
+To: Tom Rini <trini@konsulko.com>
+Cc: Leo Yu-Chi Liang <leo.liang@sifive.com>, u-boot@lists.u-boot-project.org,
+ Tim Ouyang <tim609@andestech.com>, Yao Zi <me@ziyao.cc>
+Subject: [GIT PULL] u-boot-riscv/riscv-features-for-next
+Date: Thu, 10 Dec 2026 22:04:40 -0800
+Message-ID: <20261211060441.1941036-2-leo.liang@sifive.com>
+X-Mailer: git-send-email 2.56.0
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Fri, 11 Dec 2026 14:01:33 +0800
-Message-Id: <DNHOB5FDPBCF.1NVXBO49W0D26@pigmoral.tech>
-Cc: <u-boot@lists.u-boot-project.org>, "Yao Zi" <me@ziyao.cc>, "Hung-Chun
- Tseng" <alan.tseng.cs@gmail.com>, <u-boot-spacemit@groups.io>, "Tom Rini"
- <trini@konsulko.com>, "Guillaume La Roque" <glaroque@baylibre.com>, "Bin
- Liu" <b-liu@ti.com>, "Tim Ouyang" <tim609@andestech.com>, "Leo Liang"
- <leo.liang@sifive.com>, "Eric Chung" <eric.chung@riscstar.com>
-Subject: Re: [PATCH v3 0/5] riscv: spacemit: k3: Add SPL LPDDR5 initialization
-From: "Junhui Liu" <junhui.liu@pigmoral.tech>
-To: "E Shattow" <e@freeshell.de>, "Yixun Lan" <dlan@kernel.org>, "Junhui
- Liu" <junhui.liu@pigmoral.tech>
-X-Mailer: aerc 0.22.0
-References: <20261210-k3-ddr-v3-0-291af23695f7@pigmoral.tech>
- <20261211005931-GKE92780@kernel.org>
- <0eab8a29-7ca3-4e6b-a5c0-24787df7ed58@freeshell.de>
-In-Reply-To: <0eab8a29-7ca3-4e6b-a5c0-24787df7ed58@freeshell.de>
-X-ZohoMailClient: External
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -119,129 +151,157 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi E,
+Hi Tom,
 
-On Fri Dec 11, 2026 at 9:46 AM CST, E Shattow wrote:
-> Hi all,
->
-> On 12/10/26 16:59, Yixun Lan wrote:
->> Hi Junhui,
->>=20
->> On 19:31 Thu 10 Dec     , Junhui Liu wrote:
->>> Add initial SPL support for LPDDR5 initialization on the SpacemiT K3
->>> SoC.
->>>
->>> The DDR driver follows the vendor initialization sequence, selects a
->>> memory profile using the DDR part number read from the board's EEPROM,
->>> and configures both DDR controllers and PHYs to perform LPDDR5 training=
-.
->>>
->>> Loading the next boot stage is not implemented yet. SPL currently
->>> returns BOOT_DEVICE_NONE and stops with "Unsupported Boot Device!"
->> I think above is obsolete, as we do implement SPL support now..
->>=20
->>> after successful DRAM initialization. No LPDDR4X boards are currently
->>> available for testing, so LPDDR4X support will be added in a separate
->>> series in the future.
->>>
->>> Tested on 8 GiB and 16 GiB Pico-ITX boards and an 8 GiB COM260 board by
->>> entering BootROM USB download mode and running:
->>>
->>>   fastboot stage spl/u-boot-spl-mkimage.bin && fastboot continue
->>>
->>> This series depends on:
->>> [PATCH v3 05/13] pinctrl: spacemit: Add SPL support for K1/K3 pinctrl d=
-river
->>> https://lore.kernel.org/u-boot/20261127103030.4647-6-linux.amoon@gmail.=
-com/
->>>
->>> ---
->>> Changes in v3:
->>> - Allow DDR profile fallback when reading the part number from EEPROM
->>>   fails.
->>> - Collect tags.
->>> - Link to v2: https://patch.msgid.link/20261203-k3-ddr-v2-0-44ee3416453=
-7@pigmoral.tech
->>>
->>> Changes in v2:
->>> - Fall back to MT62F1G32D2DS for missing or unsupported part numbers
->>>   in the DDR driver.
->>> - Replace manual I2C pinmux setup with the SPL pinctrl driver.
->>> - Rename the DDR controller node to memory-controller@cb000000.
->>> - Revise commit messages.
->>> - Link to v1: https://patch.msgid.link/20261106-k3-ddr-v1-0-1e60e1d7802=
-0@pigmoral.tech
->>>
->>> ---
->>> Junhui Liu (5):
->>>       ram: spacemit: Add DDR driver for K3 SoC
->>>       riscv: spacemit: k3: Add SPL initialization support
->>>       riscv: dts: spacemit: k3: Add SPL device and image descriptions
->>>       configs: spacemit: k3: Enable SPL support
->>>       doc: spacemit: k3: Add SPL build instructions
->>>
->> As all subsequent patches depend on this series, I would take it
->>=20
->> Reviewed-by: Yixun Lan <dlan@kernel.org>
->>=20
->
-> The suggestion in U-Boot IRC discussions is to describe in documentation
-> how to build from source any blob dependency when source is available,
-> in particular the I-mem training blob that is described by this series.
->
-> Is there a reason this I-mem training blob source code is not imported
-> into U-Boot directly?
+The following changes since commit 1ee9117fd7025b47e53dbed378e7d583bc5710e8:
 
-The vendor tree also embeds the I-mem blob as a precompiled binary
-array, without the blob source code or build rules to regenerate it.
-Keeping such a large array of opaque binary data in the source tree
-would make the code harder to read, so we extracted it into an external
-file.
+  Merge patch series "tqma6: add uuu config" (2026-12-10 10:58:20 -0600)
 
-And as explained in the commit message of patch 1, D-mem initialization
-is kept in the driver because its parameters need to be adjusted for
-the selected memory profile, and keeping it in source form makes it
-easier to add profiles and incorporate future vendor updates.
+are available in the Git repository at:
 
-Best regards,
-Junhui Liu
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-riscv.git riscv-features-for-next
 
->
->>>  arch/riscv/cpu/k3/Kconfig                      |    6 +-
->>>  arch/riscv/cpu/k3/Makefile                     |    1 +
->>>  arch/riscv/cpu/k3/spl.c                        |   52 +
->>>  arch/riscv/dts/spacemit-k3-binman.dtsi         |   24 +
->>>  arch/riscv/dts/spacemit-k3-u-boot.dtsi         |   66 +
->>>  arch/riscv/include/asm/arch-k3/csr.h           |   20 +
->>>  arch/riscv/include/asm/arch-k3/spl.h           |   11 +
->>>  board/spacemit/k3/Makefile                     |    5 +
->>>  board/spacemit/k3/spl.c                        |  100 ++
->>>  configs/spacemit_k3_defconfig                  |   25 +-
->>>  doc/board/spacemit/spacemit-pico-itx.rst       |   12 +-
->>>  drivers/ram/Kconfig                            |    1 +
->>>  drivers/ram/Makefile                           |    1 +
->>>  drivers/ram/spacemit/Kconfig                   |    6 +
->>>  drivers/ram/spacemit/Makefile                  |    3 +
->>>  drivers/ram/spacemit/k3/Makefile               |    9 +
->>>  drivers/ram/spacemit/k3/k3_ddr.c               |  125 ++
->>>  drivers/ram/spacemit/k3/k3_ddr.h               |  169 +++
->>>  drivers/ram/spacemit/k3/k3_ddr_ctrl.c          |   73 ++
->>>  drivers/ram/spacemit/k3/k3_ddr_lpddr5.c        |  538 ++++++++
->>>  drivers/ram/spacemit/k3/k3_ddr_lpddr5_tables.c | 1668 ++++++++++++++++=
-++++++++
->>>  drivers/ram/spacemit/k3/k3_ddr_phy.c           |  149 +++
->>>  drivers/ram/spacemit/k3/k3_ddr_profile.c       |   57 +
->>>  include/configs/spacemit-k3.h                  |    3 +
->>>  include/soc/spacemit/k3-ddr.h                  |   13 +
->>>  25 files changed, 3131 insertions(+), 6 deletions(-)
->>=20
->
-> -E
+for you to fetch changes up to 6e33afb5f7977d72d4763feb3fdd9752326aa218:
 
+  configs: microchip_mpfs_generic: enable MMC I/O voltage switching and UHS support (2026-12-10 19:46:49 -0800)
+
+CI result shows no issue: https://git.u-boot-project.org/u-boot/custodians/u-boot-riscv/-/pipelines/2396
+---------------------------------------------------------------
+- RISC-V: Add RPMI and m-mode IMSIC support
+- RISC-V: Add BOOT_DEVICE_UFS support
+- Board: Add BeagleV-Ahead board
+- Board: mpfs_generic cleanups
+----------------------------------------------------------------
+Anirudh Srinivasan (2):
+      riscv: move ACLINT MSWI based IPIs to separate Kconfig symbol
+      riscv: Add driver for M-mode IPIs using M-mode IMSIC
+
+Charles Perry (7):
+      firmware: add support for RPMI
+      firmware: rpmi: add support for the SBI MPXY transport
+      firmware: rpmi: add support for shared memory transport
+      drivers: clk: add support for RPMI clocks
+      firmware: rpmi: add a test and a sandbox driver
+      configs: qemu-riscv[32|64]_smode_defconfig: add RPMI configs
+      configs: qemu-riscv[32|64]_defconfig: add RPMI configs
+
+Jamie Gibbons (6):
+      configs: remove SYS_MEM_TOP_HIDE address
+      riscv: dts: remove dtb build for Microchip Icicle target
+      board: microchip: mpfs_generic: add system controller config ifdefs
+      riscv: cpu: mpfs: enable MPFS RNG support
+      configs: microchip_mpfs_generic: remove RNG configs
+      configs: microchip_mpfs_generic: enable MMC I/O voltage switching and UHS support
+
+Rahul Pathak (1):
+      drivers: firmware: rpmi: Add the mpxy command
+
+Thomas Perrot (3):
+      ram: thead: th1520: Add single rank support
+      board: beagle: Add BeagleV-Ahead board support
+      doc: board: beagle: Add BeagleV-Ahead documentation
+
+Urvashi Sharma (2):
+      riscv: spl: Move BOOT_DEVICE enum to asm-generic/spl.h
+      spl: Add BOOT_DEVICE_UFS
+
+Zhouqi Jiang (2):
+      riscv: Describe SBI_V02 in terms of the SBI version
+      doc: riscv: Document SBI firmware inputs
+
+ MAINTAINERS                                     |   8 +
+ arch/riscv/Kconfig                              |  41 +-
+ arch/riscv/cpu/fu540/Kconfig                    |   1 +
+ arch/riscv/cpu/fu740/Kconfig                    |   1 +
+ arch/riscv/cpu/generic/Kconfig                  |   2 +
+ arch/riscv/cpu/jh7110/Kconfig                   |   1 +
+ arch/riscv/cpu/k1/Kconfig                       |   2 +
+ arch/riscv/cpu/mpfs/Kconfig                     |   2 +
+ arch/riscv/cpu/start.S                          |  32 +
+ arch/riscv/cpu/th1520/Kconfig                   |   2 +
+ arch/riscv/dts/Makefile                         |   1 -
+ arch/riscv/dts/th1520-beaglev-ahead-u-boot.dtsi |  32 +
+ arch/riscv/include/asm/csr.h                    |  11 +
+ arch/riscv/include/asm/global_data.h            |   5 +
+ arch/riscv/include/asm/sbi.h                    |  57 ++
+ arch/riscv/include/asm/spl.h                    |  23 +-
+ arch/riscv/include/asm/syscon.h                 |   1 +
+ arch/riscv/lib/Makefile                         |   3 +-
+ arch/riscv/lib/mimsic_ipi.c                     | 103 +++
+ arch/sandbox/dts/test.dts                       |  12 +
+ board/beagle/beaglev_ahead/Kconfig              |  43 ++
+ board/beagle/beaglev_ahead/MAINTAINERS          |   8 +
+ board/beagle/beaglev_ahead/Makefile             |   7 +
+ board/beagle/beaglev_ahead/board.c              |  14 +
+ board/beagle/beaglev_ahead/spl.c                |  51 ++
+ board/microchip/mpfs_generic/mpfs_generic.c     |   6 +
+ board/openpiton/riscv64/Kconfig                 |   1 +
+ board/sipeed/maix/Kconfig                       |   1 +
+ configs/beaglev_ahead_defconfig                 | 110 ++++
+ configs/microchip_mpfs_generic_defconfig        |   6 +-
+ configs/qemu-riscv32_defconfig                  |   3 +
+ configs/qemu-riscv32_smode_defconfig            |   4 +
+ configs/qemu-riscv64_defconfig                  |   3 +
+ configs/qemu-riscv64_smode_defconfig            |   4 +
+ configs/sandbox_defconfig                       |   2 +
+ doc/arch/riscv.rst                              |  20 +
+ doc/board/beagle/beaglev_ahead.rst              | 102 +++
+ doc/board/beagle/index.rst                      |   9 +
+ drivers/clk/Kconfig                             |   7 +
+ drivers/clk/Makefile                            |   1 +
+ drivers/clk/clk_rpmi.c                          | 344 ++++++++++
+ drivers/firmware/Kconfig                        |   1 +
+ drivers/firmware/Makefile                       |   1 +
+ drivers/firmware/rpmi/Kconfig                   |  34 +
+ drivers/firmware/rpmi/Makefile                  |   6 +
+ drivers/firmware/rpmi/rpmi-sandbox-clock.c      | 357 +++++++++++
+ drivers/firmware/rpmi/rpmi-sandbox.c            | 156 +++++
+ drivers/firmware/rpmi/rpmi-sandbox.h            |  47 ++
+ drivers/firmware/rpmi/rpmi-sbi-mpxy.c           | 820 ++++++++++++++++++++++++
+ drivers/firmware/rpmi/rpmi-shmem.c              | 496 ++++++++++++++
+ drivers/firmware/rpmi/rpmi-uclass.c             | 144 +++++
+ drivers/ram/thead/th1520_ddr.c                  |  13 +-
+ include/asm-generic/spl.h                       |  38 ++
+ include/configs/beaglev_ahead.h                 |  20 +
+ include/dm/uclass-id.h                          |   1 +
+ include/rpmi-uclass.h                           |  79 +++
+ include/rpmi.h                                  | 159 +++++
+ include/rpmi_proto.h                            | 125 ++++
+ test/dm/Makefile                                |   1 +
+ test/dm/rpmi.c                                  |  48 ++
+ 60 files changed, 3599 insertions(+), 33 deletions(-)
+ create mode 100644 arch/riscv/dts/th1520-beaglev-ahead-u-boot.dtsi
+ create mode 100644 arch/riscv/lib/mimsic_ipi.c
+ create mode 100644 board/beagle/beaglev_ahead/Kconfig
+ create mode 100644 board/beagle/beaglev_ahead/MAINTAINERS
+ create mode 100644 board/beagle/beaglev_ahead/Makefile
+ create mode 100644 board/beagle/beaglev_ahead/board.c
+ create mode 100644 board/beagle/beaglev_ahead/spl.c
+ create mode 100644 configs/beaglev_ahead_defconfig
+ create mode 100644 doc/board/beagle/beaglev_ahead.rst
+ create mode 100644 drivers/clk/clk_rpmi.c
+ create mode 100644 drivers/firmware/rpmi/Kconfig
+ create mode 100644 drivers/firmware/rpmi/Makefile
+ create mode 100644 drivers/firmware/rpmi/rpmi-sandbox-clock.c
+ create mode 100644 drivers/firmware/rpmi/rpmi-sandbox.c
+ create mode 100644 drivers/firmware/rpmi/rpmi-sandbox.h
+ create mode 100644 drivers/firmware/rpmi/rpmi-sbi-mpxy.c
+ create mode 100644 drivers/firmware/rpmi/rpmi-shmem.c
+ create mode 100644 drivers/firmware/rpmi/rpmi-uclass.c
+ create mode 100644 include/asm-generic/spl.h
+ create mode 100644 include/configs/beaglev_ahead.h
+ create mode 100644 include/rpmi-uclass.h
+ create mode 100644 include/rpmi.h
+ create mode 100644 include/rpmi_proto.h
+ create mode 100644 test/dm/rpmi.c
+
+ Best regards,
+ Leo
