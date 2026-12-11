@@ -1,127 +1,123 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4A9E606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 07:54:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F71606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 07:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DM7e+cX0;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=d8fA+Hsp
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VXMlEBmL;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mMhPV0RJ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1684D40B2F;
-	Fri, 11 Dec 2026 07:54:27 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CC97C606BE;
+	Fri, 11 Dec 2026 07:55:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cdfMo3moxooq; Fri, 11 Dec 2026 07:54:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C12F840B11
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796975666;
-	b=NfNBNcNGTNClc3Aw0A9i0N4KnIAGw3wjH6BxvKtuH8ZQ+6TVSLJBHca9aROJllNPxcIi
-	 0Cu0JFlGIegxg7gVr1M6TQuPHpce/lykBn8AVQ4Xtf99t9zW0P33GKdVDBkx0ioFaid1n
-	 h9WJtsK2OWkfI9gXOrfA7AiaGkGf7Z5kmuEzCagPx91KX6dLjVf+5Niq8lZ5ryw/NUiv3
-	 uvBQZQGCJ2PLGnn7INnuuusnWJ/gGl/CjOHAdUTFVY2lk7ckoQ5bBLx9OCTWF/QBUuysf
-	 x/r9JlJwboSc0HjBLklIW57Us/zH1GEXC1vwI4tzL78ypo68ncALsfYDED2SeY+WDNA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VdRBRyzX0-a9; Fri, 11 Dec 2026 07:55:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 814A06066C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796975734;
+	b=VuVhNRns31FLUUXK6wJ9BtF87TGKHIiYLnDGVl6hm9dG4KQvKMp0hUKtWpqocP9WvYZR
+	 Un0uvr23ccgyO55LFoGSYOjUu//QZ+RbqoYWqKL7UQx4U1gXdSr7FoipLiv0XP1NTt5MN
+	 ZEU1YWWxAmpPB38JVz2O+BQCG+B6j2rYpTXrnWMmU7leTkOZvWHQ2fRsKOmIfyYsRXKO9
+	 6AgIE/tWOHa19dXMLkJYQdp31FcLNlrpF2jAQxHq+jEScebaS2pZhgMJQQ4poZok2Zq6l
+	 GWka/LlYHf5fua+k2+XGB3nK6zuhxgwZMlpKaYRFkBEOTgU/BPNf/To7mTVaui7Rh3A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796975666;
+	c=relaxed/relaxed; t=1796975734;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo:X-Virus-Scanned:
-	 X-Virus-Status:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=O8EhMYraG2cxaPoGcyjWxZVrK7AUiQY+Q4ZGptD+OzA=;
-	b=HNmYdWfvnfw7udL+l5+yVzVQ6FfZojdHevjsWx1Kk5gPwD0uBXDcJR9lfe7x9ZHuJ45u
-	 R03Ru35RLQidLs2qOrjnixdg1riL0BtqObWlIRoZ8s9weqkRZPMP5Y5JMJhSYSC7AOLas
-	 FwTgrWWTcq6pRzQrPBeo5h/RFdfglM9a1tcYZSTCJ+ZCcFEQRll006kTBH/UQKSPKtfFr
-	 HSXSZv4714uICJMbTV3xLbZEtWn43XM+w/0LJkLdb0/yVHRxDD6KXKC/Aj2RQAUIKj3nC
-	 isaloZyksNytvhwRx7Mc4wD4/43vaoH6Aipi2ERE1Ips5YZbJiMhb1AqSNCI+dkegGQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:
+	 Organization:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=2K+sfjxu8Q1qK4C/nucyIVIbWULXkkKJCNXiHp3tYqQ=;
+	b=aKQAyxrtMBzcuK87BgDIwICumJmm/JJ9PnOSL1O6HFgXfHeMjPqNBAZh0C+CWqazdflK
+	 1Ki78dquN9IvER1TnC5tRIxf9l+eVHc3jJ9QDqoa/gaMim6q02g4xjZ6loBrY/cyZGGji
+	 C/rOb4sB0w3oWvaA4Dnb5hwc8DdPFS1jKrmJTIuOf9sOmBWVOPmiHcVLXzu4BpCb96QoG
+	 RWufUZ3qLXcJy9etcnauJAQwcllQVuQDVSSUZm89DeqNf56fUdK8cTWqxyqBO7UKKNUUL
+	 JLfsrUK/2wf1QTHeu+z1rMiJhXl+lLfvhK7uWXwOmkpIQyz8b4e8ECgi6vGs8DR6eHw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796975666;
-	bh=O8EhMYraG2cxaPoGcyjWxZVrK7AUiQY+Q4ZGptD+OzA=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=DM7e+cX0Nm9YLiorzK1xGrEg9q+ELzIoiTTpXw1APN149Blu78NVt5N/e+Aa1xkMP
-	 mxv5Ti+dPyRV/Jil7Zyf5Tf6sNrCr7+o0jwvwYGxFMw40DhLzmkNLylYXGVDgLO1UO
-	 amnZcOMDqM1h2Ynlzrrz0td5CWLD1eveY92pDKKI+2askf+hbaQT2KEgXrioz7sZvB
-	 9tlMQuB0d7V3IO+xW9LGJqK66z/SSQD2BCAaxVP/6FYiki3O9IMUTXwzKo/u1tt47H
-	 Jj9xGzIB6wR6LeGgYqr7bUTSipxXZnHW2EKuUUwdl5PPaX7zLvwi1M7QWEKKayzIal
-	 oTYzLicvX8aAA==
+	d=lists.u-boot-project.org; s=default; t=1796975734;
+	bh=2K+sfjxu8Q1qK4C/nucyIVIbWULXkkKJCNXiHp3tYqQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=VXMlEBmLB0wd/MhLCUoH6z9axDJa3KR6Bl/CpXd5z1n1fXuXi0wfkHvdzYyqSpHA+
+	 KkPjj/vU613lk7jwb+gbQHJ2Hd76JNMTjPF7zQKF1LoaFOJtkM1UBkAjXB4wSsz3kZ
+	 tpCICAe55MZhN/GCCPLYbk1gyR5Se7qUABjMzpPGm1WVDi0fRUKx7sWX9R/swUlxng
+	 w9bPtsZQui0zI4c13WBdOCaQCXhS9ibXTEx3jAXPZXF36h9bd+etIrIJ8xqpYTUSQS
+	 oqIzWBJRTeMXQJ4vaAOCYkQ6SYLnwNgQjjuVImM/1ZNS6GHsN0yiKS4eNvf4yAqFNK
+	 yGmzy2bmLLyRQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C12F840B11;
-	Fri, 11 Dec 2026 07:54:25 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D929E778
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:54:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 814A06066C;
+	Fri, 11 Dec 2026 07:55:34 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9DEC8372
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:55:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CB0F580DE9
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:54:22 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8369440AFA
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:55:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8jiBwwgxjoRO for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 07:54:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E0CE2810F7
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
-X-Comment: SPF check N/A for local connections -
- client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
- envelope-from=sgdfkk@163.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp1.osuosl.org; spf=fail smtp.mailfrom=163.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256
- header.s=s110527 header.b=d8fA+Hsp
-Received: from phobos.denx.de (phobos.denx.de
- [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E0CE2810F7
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:54:15 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id E6CFA83108; Fri, 11 Dec 2026 08:54:12 +0100 (CET)
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id E3637839DF
- for <u-boot@lists.denx.de>; Fri, 11 Dec 2026 08:54:04 +0100 (CET)
-Authentication-Results: phobos.denx.de;
- dmarc=fail (p=none dis=none) header.from=163.com
-Authentication-Results: phobos.denx.de; spf=pass smtp.mailfrom=sgdfkk@163.com
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
- s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=O8
- EhMYraG2cxaPoGcyjWxZVrK7AUiQY+Q4ZGptD+OzA=; b=d8fA+HsphTeUyiHj5L
- XFYHSZx/60aOFEXo4YmAWiv0bLCyM61zYdwrVz113IwrVnscmfZk29PFb1G89s+6
- CcN+wX7NdJbP35S4JCRJiG36Au0EJIGjXsEP5Ih9M6PLfp6e38c7N9KK+0jNeMFs
- znswW6NThr99RwhVZOFrrbZXw=
-Received: from localhost (unknown [])
- by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id
- _____wD3X80KrBtr8BPPNw--.23224S2; 
- Fri, 11 Dec 2026 15:53:46 +0800 (CST)
-From: Du Huanpeng <sgdfkk@163.com>
-To: u-boot@lists.denx.de
-Cc: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>,
- Du Huanpeng <u74147@gmail.com>
-Subject: [PATCH 1/2] phy: davicom: add DM9161B/C PHY ID
-Date: Fri, 11 Dec 2026 15:53:45 +0800
-Message-ID: <20261211075346.1954770-1-sgdfkk@163.com>
-X-Mailer: git-send-email 2.43.0
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tLi0K2m2n87w for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 07:55:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD2F240AA4
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=185.171.202.116
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
+ helo=smtpout-04.galae.net; envelope-from=richard.genoud@bootlin.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
+ header.s=dkim header.b=mMhPV0RJ
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AD2F240AA4
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 07:55:30 +0000 (UTC)
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+ by smtpout-04.galae.net (Postfix) with ESMTPS id E39DEC026F3;
+ Fri, 11 Dec 2026 07:55:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 0D1EE60223;
+ Fri, 11 Dec 2026 07:55:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 49E7311ED01B5; Fri, 11 Dec 2026 08:55:25 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+ t=1796975727; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=2K+sfjxu8Q1qK4C/nucyIVIbWULXkkKJCNXiHp3tYqQ=;
+ b=mMhPV0RJSRd4iMEq6+AVkXe7gxXL0d/FXmCT85lJOn66qr/tW/inxQuvw/6ejpiMnF0Zhm
+ MwQNtsii7j0O2XT5QJdmdDWzSuN5eYTjhTqX5xIwo6mMDEtDgri3wvN1DhXgcB57vcOaD6
+ 3Ogt/oSPI8CqWgCDML9hjbp6USXr5MwiOgIY0Vs1V/dQFBxw19tpfdMp0SPmukGm6/lJ7F
+ nHDHbxRk1Iw2lk5yPCpwqp8Jb4jAl2x8tGnY/gwn1jwKFWsuuXGTaM0QGr6T0b+lf0bGKm
+ Zi3dYp9fz7wP0DNWqnj8FeI8ahiQWW01o6pCFQ3r8+IlG1LqX679OlA1+bDLmg==
+Message-ID: <dfed5f7d-e114-428c-b3d0-36654337fcb7@bootlin.com>
+Date: Fri, 11 Dec 2026 08:55:25 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] fs/squashfs: Fix reading on big-endian systems
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>,
+ Joao Marcos Costa <joaomarcos.costa@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, Tom Rini <trini@konsulko.com>,
+ u-boot@lists.u-boot-project.org
+References: <20261209223915.33811-1-pepe.schlehofer@gmail.com>
+From: Richard GENOUD <richard.genoud@bootlin.com>
+Content-Language: en-US, fr
+Organization: Bootlin
+In-Reply-To: <20261209223915.33811-1-pepe.schlehofer@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3X80KrBtr8BPPNw--.23224S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ur4UCw4DJr4rtr4fAF4kXrb_yoW8JFW5pa
- 1Sqr13ArWjq3WIyw4Iyw10gFy3ZFyfArW3KFZFgwnYqw1DJa4UXr98K3W2yw15Jrs8WFW3
- ta1Dt3s3WasrX37anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
- 9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U0Ap5UUUUU=
-X-CM-SenderInfo: xvjgwyrn6rljoofrz/xtbC5wzPJ2sbrAwk4QAA3W
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,53 +127,49 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HK_RANDOM_FROM,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_FAIL,SPF_HELO_NONE,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Du Huanpeng <u74147@gmail.com>
+Le 09/12/2026 à 23:39, Josef Schlehofer a écrit :
+> Richard noticed in the v1 review that the compressed fragment path
+> passes the raw fragment size to the decompressor. That is not about
+> byte order, so it is now a separate first patch. Patch 2 is the
+> big-endian fix from v1 without that line.
+> 
+> Patch 2 conflicts with patch 2 of the 64-bit division series [1] in
+> sqfs_read_nest(). I will rebase whichever of them goes in second.
+> Patch 1 applies on top of that series as is.
+> 
+> Patch 1 was tested on sandbox under valgrind with a crafted image.
+> Before, inflate() read past the fragment buffer. After, the load fails
+> with an error. Valid images still load. Patch 2 was tested again on
+> qemu-ppce500 and qemu_arm as in v1.
+> 
+> Changes in v2:
+> - New patch 1 (Richard)
+> - Patch 2: no longer changes the fragment size passed to the decompressor
+> - Rebased on v2027.01-rc4
+> 
+> v1: https://lore.kernel.org/u-boot/20261125095537.37979-1-pepe.schlehofer@gmail.com/
+> [1] https://lore.kernel.org/u-boot/20261125124259.95636-1-pepe.schlehofer@gmail.com/
+> 
+> Josef Schlehofer (2):
+>    fs/squashfs: Pass the masked fragment size to the decompressor
+>    fs/squashfs: Fix reading on big-endian systems
+> 
+>   fs/squashfs/sqfs.c            | 53 ++++++++++++++++++++---------------
+>   fs/squashfs/sqfs_filesystem.h | 28 +++++++++---------
+>   fs/squashfs/sqfs_inode.c      |  2 +-
+>   3 files changed, 45 insertions(+), 38 deletions(-)
+> 
+> 
+> base-commit: ddb50d58ee013903c11cb9a8f066cfe0b845b842
 
-Add PHY ID for Davicom DM9161B/C (0x0181b8b0, mask 0xffffff0), which
-was added in Linux commit 1059261e7d6a ("net: phy: davicom: add IDs for
-DM9161B and C variants"), in preparation for Loongson LS1C300B
-Smartloong-1C board support.
+On the whole series:
+Reviewed-by: Richard Genoud <richard.genoud@bootlin.com>
 
-As that Linux commit notes, DM9161B/C use the same model ID as DM9161A
-(only the revision LSB differs, which is masked out) and are for
-practical purposes the same.
-
-Tested on Smartloong-1C (LS1C300B, DM9161C, RMII mode, 10 Mbps).
-Link: https://git.kernel.org/torvalds/c/1059261e7d6a
-
-Signed-off-by: Du Huanpeng <u74147@gmail.com>
----
- drivers/net/phy/davicom.c | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/drivers/net/phy/davicom.c b/drivers/net/phy/davicom.c
-index 52c7189b904..88a61c3cc43 100644
---- a/drivers/net/phy/davicom.c
-+++ b/drivers/net/phy/davicom.c
-@@ -76,3 +76,14 @@ U_BOOT_PHY_DRIVER(dm9161) = {
- 	.startup = &dm9161_startup,
- 	.shutdown = &genphy_shutdown,
- };
-+
-+/* Davicom DM9161B/C */
-+U_BOOT_PHY_DRIVER(dm9161bc) = {
-+	.name = "Davicom DM9161B/C",
-+	.uid = 0x0181b8b0,
-+	.mask = 0xffffff0,
-+	.features = PHY_BASIC_FEATURES,
-+	.config = &dm9161_config,
-+	.startup = &dm9161_startup,
-+	.shutdown = &genphy_shutdown,
-+};
--- 
-2.43.0
-
+Thanks!
