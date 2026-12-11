@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7CF606A31D
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B70C606A31D
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qF5xNigf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cH8kY7IL
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=agUtX7Xa;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dYpDvzMc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CD84D6086D;
-	Fri, 11 Dec 2026 02:14:29 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 19019608FC;
+	Fri, 11 Dec 2026 02:14:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pKEXP2zUYFOd; Fri, 11 Dec 2026 02:14:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 26DEA60671
+ id RB3Jfu5G5Be4; Fri, 11 Dec 2026 02:14:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B9E7D60876
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796955268;
-	b=mBaaGSz/S+68sfyb4zFyYW0/lzki9srVPd+sKbd9y00ReLCwtDU+DJ6Ijahx8tw+/M9c
-	 SBS9VP29WDZGEeUIfdVd6sDg5cVDGDX1YFX99rABVRKZu+t0jrODJ2O7V9jc7DGDGy0WQ
-	 jrPA+HbDTbgD6xohOg/JKIJVvFi6EwW/Rw07IXHyWAbUqGgqCR8rQNhAEUMnbNHh+Znkf
-	 in5Nvu187bguJ7/DffC28/0UbVOFm/A0EY5zSrCMNn25kaoX2YwcFyp5VBTW/yrkwxnIg
-	 f6lG1vZ4RJtMG4dgYHmram/kcTsjIVengAVvHdr+8Xz7C9Xo7DsLEWWdAF+1H0zbliA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796955272;
+	b=KG+xzE884l5TP3mSd+cJUjCM6f1WmBKIifH2WN1/z3gDei5PpFWAcxCKpCtlN6LIQljG
+	 fSsCD2/CJv30W+Mi47SP+hLLssBS7qsBWurlx26jn8LIQUYBkExwE3BZV1iF05tZGTLiG
+	 /FZfloB/m7YrVt3bVJLcSVsY10SmAS7z5D0OT+R/u/AdI4y0pwoZhkqg/lZ7YorVKQZzZ
+	 1wdFueXEvtmSGOCHJccihiK15DS0B/ws2uyjaqXRN4olV4mvmBSayx451ltXq55sV59rd
+	 796VibovLZ3PPVWmfuaVKy/iN7DCVEM0rI942pAHXZ4ouRZ1H0xg7R7afblvVjoLkPA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796955268;
+	c=relaxed/relaxed; t=1796955272;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,85 +33,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
-	b=CSxjFsccT6LmW46h/YV3LESl6L/qG7VfX4IZD4RWTSq1rCAIKklJRU7fHYNC4dm4mYoN
-	 s2cudk9EyJBENla8PdInrY8LOdSkJyeBBHIrqhqkOtj/Ql65qk54KCTO2U6mX+pCvOkmj
-	 ytgIGEqgTQ5XuGpO+8QlO4LR+T3LLFVJbastwY63OxC3N5+zQ2mJZ507KZsGlNeUcmWCX
-	 BdZhVR+s2nNbxW+r1NTzX/hOY2DgBDWsnATjN0az43l9VUv8+MipdC8f9f+RFM9s807lt
-	 HWTEBUaPUq4eSOmWaHi6m3Oein6O9TxQJmjCNBAqY+qB/g1sZvJqbJT99nkc0I1jtxQ==
+	bh=3ZOuaNogGyGgsbs5msngi7IFPumYMq+/h34QGueVaik=;
+	b=ThFoGYjDRXfS02G5NpSq28eUJqWem3JrGMrUyXHJA16Yj9k3TkdwffsKJSo1TuRJU7YK
+	 W5Qox8LkIEvqB42sH3q1Ru5NhocpYirOJ22G9Ed+Z2/XZV1QO6Ck9pwBvTRDZ5l3vdTBW
+	 6Zh/PNDhBT/6X3Magkf8a+oOWLuvA+0sgg4CBf4Vp/lE1hFSGRjwNkVSC6aYRXOz0uPeA
+	 duhzww/a9IjjM3/taUWA0ZnNxUc50TCkcvICwfADG+DYjvwvnjIWwcIunq2ivDKxb/EA/
+	 qWyqbkDirbvLR/eh32SSlPS2i3zcPihsctW3Ie70H+shwJf4G1L2Pj66Fq6kR0QVizQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796955268;
-	bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
+	d=lists.u-boot-project.org; s=default; t=1796955272;
+	bh=3ZOuaNogGyGgsbs5msngi7IFPumYMq+/h34QGueVaik=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=qF5xNigfkMgjvjiQzmTwcJNFQNcn9omKRYmOD/vFuN14bHd9IZ75gTm54Ok1IJ4QW
-	 WtPvEDZb7BGhJ3tmWaJ5ykYnSqtoXbM9gs9AE76bKq7WHjW3EsADc2nGRYtUKr94HB
-	 sy8i/ocuiZoU0Bj9vGiPl4GSLQrsfyb4OrDeluy4kECgt9fsAY1uZBB/5C4uSmDLKo
-	 4urCDiNQ7qy/a16f/P+AiF4nxM/tEPjFlGeQ4V/D+T9MHy79fkdqV8XMU02UYOVBJe
-	 B3ddLGC0Ha75fKvW0cFNCbJgmmFeIzUfEU5nfHBA97QWnTenPCqH48IUuBno4pK4rr
-	 bJPC+8tI17ZSg==
+	b=agUtX7XaCmyWf4vcgMmObkYbAhnov1yOC8+vfq2ffADSBhYEHXzvYYJm8p9LOeE3X
+	 7jAle35XgoORQAqVqW5/TRmwqXmVkEv5rXkZl2PfUsPROqnap4xQ0nQGhdtfTRPkcO
+	 zrxJWLz1pS+hr0//MjYx3A04xvoL5Cr5IRKztz87NljNH2is78mCcbGjKzr63lQ0lp
+	 wTLiJXpwBFYv447UZzurhcN4KzIW8ufhcWwE3GSNpepH8d2c64foRM10yt39U6KqLm
+	 oZ2W2KaM4UMMyUyQR6vPJdTe8M2ReC0eLvB52z2ctFTeRnyH2WRIkMCZEhGTUEVzhs
+	 mkE9BXHc+zbwQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 26DEA60671;
-	Fri, 11 Dec 2026 02:14:28 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B9E7D60876;
+	Fri, 11 Dec 2026 02:14:31 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id DAD0B372
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:24 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 8311A778
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id CCA3940680
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:24 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 7229940149
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mVtDIhSM9Na5 for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 02:14:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6322340149
+ id 8YGWI7m3NOyg for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 02:14:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org DBA054067E
 Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=devnull+iav.iav.lv@kernel.org;
- receiver=<UNKNOWN> 
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=devnull+iav.iav.lv@kernel.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=cH8kY7IL
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 6322340149
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:22 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=dYpDvzMc
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id DBA054067E
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8EC6845890;
+ by tor.source.kernel.org (Postfix) with ESMTP id 8F97561842;
  Fri, 11 Dec 2026 02:14:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id A6A211F0093B;
+ by smtp.kernel.org (Postfix) with ESMTPS id A46A21F0092B;
  Fri, 11 Dec 2026 02:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1796955262;
- bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
+ bh=3ZOuaNogGyGgsbs5msngi7IFPumYMq+/h34QGueVaik=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=cH8kY7ILXiFfjP6cOfK4uPmIMidnt37c18+sZ94UHGtLmbZYdxVJHVt/rZoSqmgpf
- t60ztNIp/BSU4RXcHYQEzalzwarLD4Yqhw/gq+wqgVipwB/MyqtTv4BXiMJExj48JM
- +Py83KiMqGrNCPCJSuTjKRQHFKgoSVRXSFODp/bmIYL3mOb8aG3doAWG1sFtAnPaFf
- 7tw03Dd/ByeeFxXzLThAsPjxOmfhMWlRrthqTizfdClOuhVczoA3o6AvwaC6Mq2HNo
- MRUHkBRWSI4jC5gIXQbLe8eHVlnt7vS+ye/2t64Bc+N6yvE/RhPCkeAG/YYGmIg1DF
- ZVxW2mqFMLaeQ==
+ b=dYpDvzMc4jY4MrDOatzEdXwFg5agupwd6RVHHWLupngwBfc/hFOYcTXPa8LPXiU8l
+ BXllzaA9/+0qS1fYOh6kH+aShvWw6EhlwhUgwmqc9GVpAHUjQTJZdRLSwHUvoEJI1U
+ azFOSmGkdyCmqPIwVnRv7mXqI3cLIaSOBPpFGJxZo9Jo9mVnurgxHzXydw2IE1q2Fd
+ qt9Qj+8b2x5eT19Py6JvJ/r0JPXwrpBM1v+BZist7w2a/DL61CSGg+Val9WA9s2ZA0
+ bglv7S9Z3OekSrBSM7iiYe3JrSCsoEa5HCp0Pa2PUCsdvtH45+sezqNjX0/mKietmL
+ KU5YpSo0mcC4g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3A46C52454;
+ by lkml.kernel.org (Postfix) with ESMTP id 0995052450;
  Fri, 11 Dec 2026 02:14:20 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 11 Dec 2026 02:14:19 +0000
-Subject: [PATCH 6/6] cmd: add zstdwrite
+Date: Fri, 11 Dec 2026 02:14:18 +0000
+Subject: [PATCH 5/6] cmd: lwip: wget: decompress while downloading
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-wget-unpack-v1-6-f1224fdfb171@iav.lv>
+Message-Id: <20261211-b4-wget-unpack-v1-5-f1224fdfb171@iav.lv>
 References: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
 In-Reply-To: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
 To: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>
@@ -121,13 +122,13 @@ Cc: Simon Glass <sjg@chromium.org>, Heinrich Schuchardt <xypron.glpk@gmx.de>,
  James Hilliard <james.hilliard1@gmail.com>, u-boot@lists.u-boot-project.org, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14211; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11435; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=PSxRQltwssvXdt1MUfmMreSn7R87QR5pjmSc/qGnJrY=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSMZXCeZGStnLLkrg+vojg7/xg/Xxe41vO//s8TE3nL
- D0RoOvTUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYy35jhf3TL1Ty+7rbUVe9d
- Z0lftVoQIXJn1eHwP59DvXS32zYWeTL8T/fy/7zQaHpcd8iWKLEc+9SMBxkLtmY5ScTNeWVxRCm
- RCwA=
+ bh=TZXErd/D0CsD0X9z/m2mL9C9fOiRePO3zAoHQDduJxw=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSMZXbGr8c3jmp2+ib6n4Zt75bjXEWRx1Z7klJ6Vrfc
+ v29mKepo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAExk31NGhhltgm+EKhcySTYE
+ qbtvuf38U/M+1S/iFzylf/1fyL2MK4Xhf9nWhAwRzgN/Nm73WPu4cJHcr/+pvuc+ueYunRUXWBp
+ 1lhkA
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -153,411 +154,294 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Igor Velkov <iav@iav.lv>
 
-Add zstdwrite, which decompresses a zstd image in memory and writes it
-to a block device or a partition of it, as gzwrite does for gzip. Only
-the compressed image has to be in memory, and the target is named as for
-wget -o, so that a partition can be given by number or by name.
+Add -d none|gz|zstd, which decompresses the download as it arrives and
+writes out only the result: to the block device that -o names, or else
+into memory at the load address. The compressed file is never kept, so
+a compressed disk image can go straight from the server to the disk.
 
-The image is reserved in LMB first, so that a zstd window which has to
-come from LMB does not land on it. LMB reserves all of it or nothing: an
-image in RAM that it refuses is refused too, and one outside RAM, such
-as in flash, is decoded as it is. Ctrl-C stops the command between two
-pieces of 64 KiB of input. The test writes an image
-1 KiB into mmc2 and checks the data, the block before it and the padding
-after it, and refuses numbers that are not hex or do not fit 64 bits.
+In memory the output goes as far as LMB lets a download go, and
+fileaddr and filesize describe the output. Such a download does not set
+the EFI boot device, so its stale value is cleared: bootefi needs the
+address and size. As with a plain download, an empty result does not
+start autostart. With -o, the length of compressed data does not bound
+the output, so the early check against the target area applies only to
+-d none and to no -d at all.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- cmd/Kconfig                 |  10 ++++
- cmd/Makefile                |   1 +
- cmd/zstdwrite.c             | 115 ++++++++++++++++++++++++++++++++++++++++++++
- configs/sandbox_defconfig   |   3 +-
- doc/usage/cmd/zstdwrite.rst |  77 +++++++++++++++++++++++++++++
- test/cmd/Makefile           |   1 +
- test/cmd/zstdwrite.c        | 104 +++++++++++++++++++++++++++++++++++++++
- 7 files changed, 309 insertions(+), 2 deletions(-)
+ cmd/Kconfig            |  6 ++--
+ cmd/lwip/wget.c        | 89 +++++++++++++++++++++++++++++++++++++++++---------
+ doc/usage/cmd/wget.rst | 44 +++++++++++++++++++++++--
+ 3 files changed, 120 insertions(+), 19 deletions(-)
 
 diff --git a/cmd/Kconfig b/cmd/Kconfig
-index 492b50bb45a..209dcc12acd 100644
+index 894fb776eeb..492b50bb45a 100644
 --- a/cmd/Kconfig
 +++ b/cmd/Kconfig
-@@ -1118,6 +1118,16 @@ config CMD_UNZIP
- 	help
- 	  Uncompress a zip-compressed memory region.
+@@ -2359,14 +2359,16 @@ config WGET_HTTPS
+ 	  Enable TLS over http for wget.
  
-+config CMD_ZSTDWRITE
-+	bool "zstdwrite"
-+	depends on BLK && PARTITIONS && LMB
-+	select STREAM_SINK
-+	select STREAM_SINK_ZSTD
-+	help
-+	  Decompress a zstd image from memory and write it to a block
-+	  device or a partition of it, as gzwrite does for gzip. The image
-+	  may be larger than RAM once decompressed.
-+
- config CMD_ZIP
- 	bool "zip"
- 	select GZIP_COMPRESSED
-diff --git a/cmd/Makefile b/cmd/Makefile
-index 7c3db81e524..24e25f2db78 100644
---- a/cmd/Makefile
-+++ b/cmd/Makefile
-@@ -203,6 +203,7 @@ obj-$(CONFIG_CMD_UPL) += upl.o
- obj-$(CONFIG_CMD_VIRTIO) += virtio.o
- obj-$(CONFIG_CMD_WDT) += wdt.o
- obj-$(CONFIG_CMD_LZMADEC) += lzmadec.o
-+obj-$(CONFIG_CMD_ZSTDWRITE) += zstdwrite.o
- obj-$(CONFIG_CMD_UFS) += ufs.o
- obj-$(CONFIG_CMD_USB) += usb.o disk.o
- obj-$(CONFIG_CMD_VIDCONSOLE) += video.o
-diff --git a/cmd/zstdwrite.c b/cmd/zstdwrite.c
-new file mode 100644
-index 00000000000..085a1849f05
---- /dev/null
-+++ b/cmd/zstdwrite.c
-@@ -0,0 +1,115 @@
-+// SPDX-License-Identifier: GPL-2.0+
+ config WGET_STREAM
+-	bool "wget -o: write the download to a block device"
++	bool "wget -o and -d: write or decompress the download as it arrives"
+ 	depends on CMD_WGET && NET_LWIP && BLK && PARTITIONS
+ 	default y
+ 	select STREAM_SINK
+ 	help
+ 	  Add wget options that write the download to a block device, or
+ 	  a partition of it, while it arrives, so a disk image never has
+-	  to fit in RAM.
++	  to fit in RAM, and that decompress it on the way, to a block
++	  device or into memory. STREAM_SINK_GZIP and STREAM_SINK_ZSTD
++	  choose the formats.
+ 
+ config WGET_CACERT
+ 	bool "wget cacert"
+diff --git a/cmd/lwip/wget.c b/cmd/lwip/wget.c
+index 63f6cf4bd8f..6c185cb99ac 100644
+--- a/cmd/lwip/wget.c
++++ b/cmd/lwip/wget.c
+@@ -2,6 +2,7 @@
+ /* Copyright (C) 2024-2025 Linaro Ltd. */
+ 
+ #include <command.h>
++#include <efi_loader.h>
+ #include <env.h>
+ #include <image.h>
+ #include <mapmem.h>
+@@ -18,7 +19,7 @@
+ #include <linux/sizes.h>
+ #endif
+ 
+-U_BOOT_CMD(wget, 9, 1, do_wget,
++U_BOOT_CMD(wget, 11, 1, do_wget,
+ 	   "boot image via network using HTTP/HTTPS protocol"
+ #if defined(CONFIG_WGET_CACERT)
+ 	   "\nwget cacert - configure wget root certificates"
+@@ -29,11 +30,14 @@ U_BOOT_CMD(wget, 9, 1, do_wget,
+ 	   "    - load file"
+ #if defined(CONFIG_WGET_STREAM)
+ 	   "\nwget -o <interface> <dev>[.<hwpart>][:<part>|#<name>]\n"
+-	   "     [-s offs] [-b wbuf] url\n"
++	   "     [-s offs] [-b wbuf] [-d format] url\n"
+ 	   "    - write the file to a block device while it arrives;\n"
+ 	   "      without a partition to the whole device; offs is a byte\n"
+ 	   "      offset (hex) into the device or partition; wbuf is the\n"
+ 	   "      write buffer size (hex, default 100000)"
++	   "\nwget -d format [loadAddress] url\n"
++	   "    - decompress the file into memory while it arrives;\n"
++	   "      format is none, gz or zstd, as the build supports"
+ #endif
+ #if defined(CONFIG_WGET_CACERT)
+ 	   "\nwget cacert <address> <length>\n"
+@@ -225,9 +229,13 @@ static int parse_hex_u64(const char *str, u64 *val)
+ 	return 0;
+ }
+ 
+-/* Download @url and write it to a block device while it arrives. */
 +/*
-+ * Decompress a zstd image from memory onto a block device
++ * Download @url and write it, decoded from @format, while it arrives: to a
++ * block device when @ifname is set, else into memory at @dst_addr.
 + */
-+
-+#include <command.h>
-+#include <console.h>
-+#include <limits.h>
-+#include <lmb.h>
-+#include <mapmem.h>
-+#include <stream_sink.h>
-+#include <vsprintf.h>
-+#include <asm/global_data.h>
-+#include <linux/ctype.h>
-+#include <linux/errno.h>
-+#include <linux/kernel.h>
-+#include <linux/sizes.h>
-+
-+/* input fed to the decoder between two checks for Ctrl-C */
-+#define PIECE	SZ_64K
-+
-+DECLARE_GLOBAL_DATA_PTR;
-+
-+/*
-+ * Parse a hex number of 1 to 16 digits, with or without 0x; 0 on success.
-+ * simple_strtoull() alone takes "0x" for 0 and wraps a longer number.
-+ */
-+static int zstdwrite_hex(const char *str, u64 *val)
-+{
-+	const char *digits = str;
-+	char *end;
-+
-+	if (digits[0] == '0' && tolower(digits[1]) == 'x')
-+		digits += 2;
-+	*val = simple_strtoull(str, &end, 16);
-+	if (end == digits || end - digits > 16 || *end)
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int do_zstdwrite(struct cmd_tbl *cmdtp, int flag, int argc,
-+			char *const argv[])
-+{
-+	u64 addr, len, wbuf = SZ_1M, offs = 0, done, n, outlen;
-+	struct stream_sink *s;
-+	lbaint_t start, count;
-+	struct blk_desc *dev;
-+	const u8 *src;
-+	int ret = 0;
-+
-+	if (argc < 5 || zstdwrite_hex(argv[3], &addr) ||
-+	    zstdwrite_hex(argv[4], &len) ||
-+	    (argc > 5 && zstdwrite_hex(argv[5], &wbuf)) ||
-+	    (argc > 6 && zstdwrite_hex(argv[6], &offs)) ||
-+	    addr > ULONG_MAX || len > ULONG_MAX - addr || wbuf > ULONG_MAX)
-+		return CMD_RET_USAGE;
-+	if (sink_blk_area(argv[1], argv[2], offs, &dev, &start, &count))
+ static int wget_stream(const char *ifname, const char *dev_part, u64 offs,
+-		       ulong wbuf, char *url)
++		       ulong wbuf, enum sink_format format, ulong dst_addr,
++		       char *url, u64 *written)
+ {
+ 	struct wget_http_info info = {
+ 		.method = WGET_HTTP_METHOD_GET,
+@@ -240,15 +248,29 @@ static int wget_stream(const char *ifname, const char *dev_part, u64 offs,
+ 	u64 outlen;
+ 	int ret;
+ 
+-	if (sink_blk_area(ifname, dev_part, offs, &dev, &start, &count))
+-		return CMD_RET_FAILURE;
+-	s = sink_to_blk(dev, start, count, wbuf);
++	if (ifname) {
++		if (sink_blk_area(ifname, dev_part, offs, &dev, &start, &count))
++			return CMD_RET_FAILURE;
++		s = sink_to_blk(dev, start, count, wbuf);
++	} else {
++		/* as far as LMB lets the output go, as for any download */
++		s = sink_to_mem(dst_addr, ULONG_MAX - dst_addr);
++	}
+ 	if (!s)
+ 		return CMD_RET_FAILURE;
++	if (sink_set_format(s, format)) {
++		sink_abort(s);
 +		return CMD_RET_FAILURE;
-+
++	}
+ 
+-	/* refuse a file that cannot fit before any of it is written */
+-	info.buffer_size = (u64)count * dev->blksz;
+-	info.check_buffer_size = true;
 +	/*
-+	 * Keep the zstd window, which may come from LMB, off the input. LMB
-+	 * reserves all of it or nothing, and gives out no memory outside
-+	 * ram_base..ram_top: an input it refuses is used only if none of it
-+	 * lies there, such as one in flash.
++	 * Refuse a file that cannot fit before any of it is written. The
++	 * length of compressed data does not tell the length of the output.
 +	 */
-+	if (lmb_read_check(addr, len) && addr < gd->ram_top &&
-+	    addr + len > gd->ram_base) {
-+		printf("zstdwrite: cannot reserve the input at %#llx in LMB\n",
-+		       addr);
-+		return CMD_RET_FAILURE;
++	if (ifname && format == SINK_RAW) {
++		info.buffer_size = (u64)count * dev->blksz;
++		info.check_buffer_size = true;
 +	}
-+
-+	s = sink_to_blk(dev, start, count, wbuf);
-+	if (!s)
-+		return CMD_RET_FAILURE;
-+	if (sink_set_format(s, SINK_ZSTD)) {
-+		sink_abort(s);
-+		return CMD_RET_FAILURE;
+ 	info.sink_priv = s;
+ 	ret = wget_request(0, url, &info);
+ 	wget_info = &default_wget_info;
+@@ -261,13 +283,21 @@ static int wget_stream(const char *ifname, const char *dev_part, u64 offs,
+ 	if (sink_finish(s, &outlen))
+ 		return CMD_RET_FAILURE;
+ 
+-	/* the file is not in memory: no fileaddr goes with this filesize */
+ 	snprintf(size, sizeof(size), "%llx", outlen);
+-	if (env_set("filesize", size) || env_set("fileaddr", NULL)) {
+-		log_err("Could not set filesize or delete fileaddr\n");
++	if (ifname) {
++		/* the file is not in memory: no fileaddr goes with this filesize */
++		ret = env_set("filesize", size) || env_set("fileaddr", NULL);
++	} else {
++		ret = env_set("filesize", size) ||
++		      env_set_hex("fileaddr", dst_addr);
 +	}
-+
-+	src = map_sysmem(addr, len);
-+	for (done = 0; done < len && !ret; done += n) {
-+		n = min(len - done, (u64)PIECE);
-+		ret = sink_write(s, src + done, n);
-+		/* after the last piece only the finish is left: no stop there */
-+		if (!ret && done + n < len && ctrlc()) {
-+			puts("abort\n");
-+			ret = -EINTR;
-+		}
-+	}
-+	unmap_sysmem(src);
-+
 +	if (ret) {
-+		sink_abort(s);
-+		return CMD_RET_FAILURE;
++		log_err("Could not set filesize or fileaddr\n");
+ 		return CMD_RET_FAILURE;
+ 	}
+ 	printf("%llu bytes written\n", outlen);
++	if (written)
++		*written = outlen;
+ 
+ 	return CMD_RET_SUCCESS;
+ }
+@@ -284,6 +314,8 @@ int do_wget(struct cmd_tbl *cmdtp, int flag, int argc, char * const argv[])
+ 	u64 offs = 0, val;
+ 	ulong wbuf = SZ_1M;
+ 	bool has_offs = false, has_wbuf = false;
++	int format = -1;
++	u64 written;
+ #endif
+ 
+ 	wget_info = &default_wget_info;
+@@ -308,8 +340,14 @@ int do_wget(struct cmd_tbl *cmdtp, int flag, int argc, char * const argv[])
+ 			has_wbuf = true;
+ 			argc -= 2;
+ 			argv += 2;
++		} else if (!strcmp(argv[1], "-d") && argc > 2 && format < 0) {
++			format = sink_format_parse(argv[2]);
++			if (format < 0)
++				return CMD_RET_USAGE;
++			argc -= 2;
++			argv += 2;
+ 		} else if (!strcmp(argv[1], "-o") || !strcmp(argv[1], "-s") ||
+-			   !strcmp(argv[1], "-b")) {
++			   !strcmp(argv[1], "-b") || !strcmp(argv[1], "-d")) {
+ 			return CMD_RET_USAGE;
+ 		} else {
+ 			/* a path that starts with '-' */
+@@ -321,6 +359,13 @@ int do_wget(struct cmd_tbl *cmdtp, int flag, int argc, char * const argv[])
+ 		return CMD_RET_USAGE;
+ 	if (ifname && argc != 2)
+ 		return CMD_RET_USAGE;
++	/*
++	 * -d downloads a file: it does not go with the cacert subcommand,
++	 * which takes the forms that the checks below take
++	 */
++	if (format >= 0 && (argc == 3 || argc == 4) &&
++	    !strncmp(argv[1], "cacert", strlen("cacert")))
++		return CMD_RET_USAGE;
+ 	/* an empty line must not write the device again */
+ 	if (ifname && (flag & CMD_FLAG_REPEAT))
+ 		return CMD_RET_SUCCESS;
+@@ -362,7 +407,21 @@ int do_wget(struct cmd_tbl *cmdtp, int flag, int argc, char * const argv[])
+ 
+ #if CONFIG_IS_ENABLED(WGET_STREAM)
+ 	if (ifname)
+-		return wget_stream(ifname, dev_part, offs, wbuf, nurl);
++		return wget_stream(ifname, dev_part, offs, wbuf,
++				   format < 0 ? SINK_RAW : format, 0, nurl, NULL);
++	if (format >= 0) {
++		if (wget_stream(NULL, NULL, 0, 0, format, dst_addr, nurl,
++				&written))
++			return CMD_RET_FAILURE;
++		/* the EFI boot device must not describe an earlier download */
++		efi_clear_bootdev();
++		/* nothing to boot, as for an empty plain download */
++		if (!written)
++			return CMD_RET_SUCCESS;
++		image_load_addr = dst_addr;
++		/* argv[0] is past the options here */
++		return bootm_maybe_autostart(cmdtp, cmdtp->name);
 +	}
-+	if (sink_finish(s, &outlen))
-+		return CMD_RET_FAILURE;
-+	printf("%llu bytes written\n", outlen);
+ #endif
+ 
+ 	if (wget_do_request(dst_addr, nurl))
+diff --git a/doc/usage/cmd/wget.rst b/doc/usage/cmd/wget.rst
+index d14b70844c7..c12c6a39e85 100644
+--- a/doc/usage/cmd/wget.rst
++++ b/doc/usage/cmd/wget.rst
+@@ -16,7 +16,8 @@ Synopsis
+     wget cacert none|optional|required  # lwIP only
+     wget cacert <address> <size>        # lwIP only
+     wget -o <interface> <dev>[.<hwpart>][:<part>|#<name>]
+-         [-s offs] [-b wbuf] url        # lwIP only
++         [-s offs] [-b wbuf] [-d format] url  # lwIP only
++    wget -d format [address] url        # lwIP only
+ 
+ 
+ Description
+@@ -121,6 +122,43 @@ bytes written and deletes fileaddr. Each option may be given once.
+ 
+ -s and -b need -o; a download into memory goes to the address given.
+ 
++Decompressing while downloading (lwIP only)
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 +
-+	return CMD_RET_SUCCESS;
-+}
++With -d, wget decompresses the file as it arrives and writes out only the
++result, to the block device that -o names or else into memory. The
++compressed file is never kept: with -o neither it nor the output has to fit
++in RAM, and in memory only the output has to.
 +
-+U_BOOT_CMD(
-+	zstdwrite, 7, 0, do_zstdwrite,
-+	"decompress zstd from memory and write it to a block device",
-+	"<interface> <dev>[.<hwpart>][:<part>|#<name>] <addr> <length>\n"
-+	"    [wbuf=100000 [offs=0]]\n"
-+	"\twithout a partition, zstdwrite writes to the whole device\n"
-+	"\twbuf is the size in bytes (hex) of the write buffer,\n"
-+	"\t\ta multiple of the block size\n"
-+	"\toffs is the output start offset in bytes (hex) into the\n"
-+	"\t\tdevice or partition, a multiple of the block size"
-+);
-diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
-index 6e92e22c96f..5330de09733 100644
---- a/configs/sandbox_defconfig
-+++ b/configs/sandbox_defconfig
-@@ -81,6 +81,7 @@ CONFIG_CMD_MD5SUM=y
- CONFIG_CMD_MEM_SEARCH=y
- CONFIG_CMD_MX_CYCLIC=y
- CONFIG_CMD_MEMTEST=y
-+CONFIG_CMD_ZSTDWRITE=y
- CONFIG_CMD_ZIP=y
- CONFIG_CMD_CLK=y
- CONFIG_CMD_DEMO=y
-@@ -411,9 +412,7 @@ CONFIG_ECDSA_VERIFY=y
- CONFIG_RSASSA_PSS=y
- CONFIG_TPM=y
- CONFIG_TPM_AUTOSTART=y
--CONFIG_STREAM_SINK=y
- CONFIG_STREAM_SINK_GZIP=y
--CONFIG_STREAM_SINK_ZSTD=y
- CONFIG_ERRNO_STR=y
- CONFIG_GETOPT=y
- CONFIG_TEST_FDTDEC=y
-diff --git a/doc/usage/cmd/zstdwrite.rst b/doc/usage/cmd/zstdwrite.rst
-new file mode 100644
-index 00000000000..7728447eb8b
---- /dev/null
-+++ b/doc/usage/cmd/zstdwrite.rst
-@@ -0,0 +1,77 @@
-+.. SPDX-License-Identifier: GPL-2.0+:
++\-d format
++    format of the file: none, gz or zstd. gz takes one or more gzip members
++    and zstd one or more zstd frames, one after the other. none writes the
++    file as it is. A format that the build cannot decode is refused.
 +
-+.. index::
-+   single: zstdwrite (command)
++Output stops with an error where it would not fit: at the end of the target
++area of -o, or in memory where it reaches memory that LMB does not let a
++download take, such as U-Boot itself, or the end of RAM. It may take memory
++that a previous download used. A file that stops before the end of its last
++member or frame
++fails, and so does one whose checksum does not match, where the file carries
++one; what was written before the error stays.
++With -o, the length of a compressed file does not bound its output, so such
++a file is not refused before the download begins.
 +
-+zstdwrite command
-+=================
++On success wget sets filesize to the number of bytes written; in memory it
++sets fileaddr to the address, and with -o it deletes fileaddr. A file
++decompressed into memory is not an EFI boot source: boot it with
++"bootefi <address>:<size>". zstd needs a window as large as the first frame
++asks for, up to 1 GiB; one that malloc() cannot hold comes from memory that
++is free in LMB. A later frame that needs a larger window may fail.
 +
-+Synopsis
-+--------
++Writing a compressed disk image to an eMMC, and a gzip file into memory:
 +
 +::
 +
-+    zstdwrite <interface> <dev>[.<hwpart>][:<part>|#<name>] <addr> <length>
-+              [wbuf [offs]]
++   => wget -d zstd -o mmc 0 http://192.168.1.65/disk.img.zst
++   => wget -d gz ${loadaddr} http://192.168.1.65/Image.gz
 +
-+Description
-+-----------
-+
-+The zstdwrite command decompresses a zstd image in memory and writes it to a
-+block device, or a partition of it, as gzwrite does for gzip. Only the
-+compressed image has to be in memory: the output goes to the device through
-+the write buffer, so it may be larger than RAM.
-+
-+The image may hold more than one zstd frame; they are decoded one after the
-+other. The decoder window is sized for the first frame, up to 1 GiB, so a
-+later frame that needs a larger one may fail; a window that malloc() cannot
-+hold comes from memory that is free in LMB. zstdwrite reserves the image in
-+LMB first, so that the window does not land on it, and refuses an image in
-+RAM that it cannot reserve; one outside RAM, such as in flash, is used as it
-+is. zstdwrite pads the last partial block with zeroes. It fails when the
-+image stops before the end of its last frame, when a checksum that the image
-+carries does not match, and when the output does not fit in the target; what
-+was written before the error stays. Ctrl-C stops it between two pieces of
-+64 KiB of input, which may decompress to much more.
-+
-+interface, dev, hwpart, part, name
-+    the target, given as for wget -o (see :doc:`wget`): without a partition
-+    the whole device (or hardware partition), also when the device has a
-+    partition table; with a partition number (hex) or name, that partition.
-+
-+addr
-+    address (hex) of the image in memory
-+
-+length
-+    size (hex) of the image in bytes
-+
-+wbuf
-+    size (hex) of the write buffer, a multiple of the block size; 100000
-+    (1 MiB) by default
-+
-+offs
-+    byte offset (hex) into the target where the output starts, a multiple
-+    of the block size; 0 by default
-+
-+Example
-+-------
-+
-+::
-+
-+    => wget ${loadaddr} http://192.168.1.65/disk.img.zst
-+    => zstdwrite mmc 0 ${loadaddr} ${filesize}
-+    => zstdwrite mmc 0#rootfs ${loadaddr} ${filesize} 400000
-+    => zstdwrite mmc 0 ${loadaddr} ${filesize} 100000 8000
-+
-+The second form writes into the partition named "rootfs" with a 4 MiB write
-+buffer; the third writes 32 KiB into the device.
-+
-+Configuration
-+-------------
-+
-+The command is available if CONFIG_CMD_ZSTDWRITE=y.
-+
-+Return value
-+------------
-+
-+The return value $? is 0 (true) on success and 1 (false) on failure.
-diff --git a/test/cmd/Makefile b/test/cmd/Makefile
-index 9ecc665262a..de50ceeff8f 100644
---- a/test/cmd/Makefile
-+++ b/test/cmd/Makefile
-@@ -43,6 +43,7 @@ obj-$(CONFIG_CMD_PWM) += pwm.o
- obj-$(CONFIG_CMD_READ) += rw.o
- obj-$(CONFIG_CMD_SETEXPR) += setexpr.o
- obj-$(CONFIG_CMD_TEMPERATURE) += temperature.o
-+obj-$(CONFIG_CMD_ZSTDWRITE) += zstdwrite.o
- ifeq ($(CONFIG_CMD_WDT)$(CONFIG_WDT_GPIO)$(CONFIG_WDT_SANDBOX),yyy)
- obj-y += wdt.o
- endif
-diff --git a/test/cmd/zstdwrite.c b/test/cmd/zstdwrite.c
-new file mode 100644
-index 00000000000..21f59eb20ac
---- /dev/null
-+++ b/test/cmd/zstdwrite.c
-@@ -0,0 +1,104 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Test for the zstdwrite command
-+ */
-+
-+#include <blk.h>
-+#include <command.h>
-+#include <env.h>
-+#include <mapmem.h>
-+#include <part.h>
-+#include <test/cmd.h>
-+#include <test/test.h>
-+#include <test/ut.h>
-+#include <linux/string.h>
-+
-+/* 256 bytes from the generator below with seed 4, then zeroes, 4000 in all */
-+#define VEC_LEN		4000
-+#define VEC_FILLED	256
-+
-+/* zstd -19, with a checksum */
-+static const u8 vec_zst[] = {
-+	0x28, 0xb5, 0x2f, 0xfd, 0x64, 0xa0, 0x0e, 0x55, 0x08, 0x00, 0x14, 0x10,
-+	0x00, 0x19, 0x66, 0xfb, 0x7f, 0x2f, 0x90, 0x82, 0x95, 0x42, 0x4b, 0x45,
-+	0x79, 0x9d, 0x17, 0x67, 0xe5, 0xb5, 0x93, 0x80, 0x81, 0x29, 0xca, 0xf3,
-+	0x10, 0x7a, 0x43, 0x0f, 0x5d, 0x8a, 0xc7, 0xe8, 0xe3, 0xd6, 0xf0, 0xf3,
-+	0x3f, 0x73, 0x76, 0x64, 0x56, 0xca, 0x39, 0x48, 0x46, 0x13, 0x0e, 0x61,
-+	0x0e, 0x92, 0x4a, 0xc5, 0xfc, 0x94, 0x0f, 0x35, 0xda, 0x28, 0x59, 0x3e,
-+	0xd7, 0x9e, 0xc7, 0x12, 0x37, 0xc1, 0x2a, 0x24, 0xba, 0xd3, 0xcf, 0x85,
-+	0xcd, 0x4d, 0x8c, 0x01, 0x73, 0x53, 0x8d, 0xf8, 0xf2, 0xf9, 0xdc, 0xfe,
-+	0x3d, 0x38, 0xb1, 0x32, 0x25, 0xae, 0x7f, 0x5f, 0x3e, 0x19, 0xbb, 0xd4,
-+	0x92, 0x92, 0x6a, 0x03, 0x08, 0x89, 0x71, 0xdc, 0x92, 0x84, 0x9c, 0xe7,
-+	0x1a, 0x97, 0x6c, 0x24, 0x2a, 0xa2, 0xa1, 0xa3, 0x5d, 0x4d, 0x8a, 0xe2,
-+	0x89, 0xc4, 0x0f, 0xe9, 0xaa, 0x33, 0x7b, 0x27, 0x8d, 0x00, 0x0a, 0x0b,
-+	0x41, 0xcb, 0x36, 0x62, 0x3d, 0x27, 0xc2, 0x73, 0x51, 0x15, 0x83, 0xdc,
-+	0x4e, 0x45, 0xf1, 0x2a, 0x74, 0x0b, 0x71, 0x3b, 0xa0, 0x22, 0x60, 0x54,
-+	0x32, 0x24, 0xdf, 0x02, 0xbf, 0xc5, 0x61, 0xb1, 0x7c, 0xd3, 0xf5, 0x0e,
-+	0x65, 0xee, 0x54, 0x1c, 0x30, 0x07, 0xaa, 0x18, 0xf5, 0x99, 0x25, 0x0e,
-+	0x9a, 0xaa, 0x3e, 0x37, 0x00, 0x80, 0xca, 0x19, 0xef, 0x24, 0xbf, 0x5d,
-+	0xc2, 0x98, 0xc7, 0x6f, 0xd2, 0xd7, 0x87, 0xd8, 0xa3, 0x91, 0xac, 0x5b,
-+	0xd1, 0xa3, 0xba, 0xd1, 0xb8, 0x58, 0x93, 0xc4, 0xe6, 0x62, 0xca, 0xce,
-+	0x42, 0x96, 0xa5, 0xb0, 0xf9, 0x6b, 0xf4, 0x31, 0x2c, 0x30, 0x94, 0xbd,
-+	0x5a, 0x10, 0xc2, 0xb9, 0x8f, 0xc8, 0x21, 0xa7, 0x4a, 0x22, 0x89, 0xfe,
-+	0x2f, 0x38, 0x95, 0xc7, 0x71, 0x6a, 0xeb, 0xf7, 0xfd, 0x1c, 0x4a, 0x8f,
-+	0x67, 0x30, 0x55, 0x76, 0x00, 0x01, 0x00, 0x01, 0x9c, 0xf6, 0xc1, 0x14,
-+	0x5c, 0x1b, 0x4e, 0x70,
-+};
-+
-+static void fill(u8 *buf, size_t len, unsigned int seed)
-+{
-+	while (len--) {
-+		*buf++ = seed >> 16;
-+		seed = seed * 1103515245 + 12345;
-+	}
-+}
-+
-+static int cmd_test_zstdwrite(struct unit_test_state *uts)
-+{
-+	ulong addr = env_get_ulong("loadaddr", 16, 0);
-+	u8 back[4608], head[VEC_FILLED];
-+	struct blk_desc *desc;
-+	u8 *in;
-+
-+	ut_asserteq(2, blk_get_device_by_str("mmc", "2", &desc));
-+	in = map_sysmem(addr, sizeof(vec_zst));
-+	memcpy(in, vec_zst, sizeof(vec_zst));
-+
-+	/* 1 KiB into the device, through a 1 KiB write buffer */
-+	memset(back, 0xff, sizeof(back));
-+	ut_asserteq(sizeof(back) / 512, blk_dwrite(desc, 1, 9, back));
-+	ut_assertok(run_commandf("zstdwrite mmc 2 %lx %zx 400 400", addr,
-+				 sizeof(vec_zst)));
-+	ut_assert_nextline("%u bytes written", VEC_LEN);
-+	ut_assert_console_end();
-+	ut_asserteq(sizeof(back) / 512, blk_dread(desc, 1, 9, back));
-+	fill(head, sizeof(head), 4);
-+	/* block 1 lies before the offset and keeps what it held */
-+	ut_assert(!memchr_inv(back, 0xff, 512));
-+	ut_asserteq_mem(head, back + 512, VEC_FILLED);
-+	/* the output, then the padding of its last block */
-+	ut_assert(!memchr_inv(back + 512 + VEC_FILLED, 0, 4096 - VEC_FILLED));
-+
-+	/* arguments that are not hex numbers, or one too long to read */
-+	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx 12x", addr));
-+	ut_assert_skip_to_line("Usage:");
-+	console_record_reset();
-+	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx 0x", addr));
-+	ut_assert_skip_to_line("Usage:");
-+	console_record_reset();
-+	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx %zx 400 10000000000000000",
-+				    addr, sizeof(vec_zst)));
-+	ut_assert_skip_to_line("Usage:");
-+	console_record_reset();
-+
-+	/* input that is not zstd */
-+	in[0] ^= 1;
-+	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx %zx", addr,
-+				    sizeof(vec_zst)));
-+	console_record_reset();
-+
-+	unmap_sysmem(in);
-+
-+	return 0;
-+}
-+CMD_TEST(cmd_test_zstdwrite, UTF_CONSOLE | UTF_DM | UTF_SCAN_FDT);
+ 
+ Examples
+ --------
+@@ -272,7 +310,9 @@ To enable lwIP support set CONFIG_NET_LWIP=y. In this case, root certificates
+ support can be enabled via CONFIG_WGET_BUILTIN_CACERT=y
+ CONFIG_WGET_BUILTIN_CACERT_PATH=<some path> (for built-in certificates) and/or
+ CONFIG_WGET_CACERT=y (for the wget cacert command). CONFIG_WGET_STREAM=y adds
+-the -o, -s and -b options.
++the -o, -s, -b and -d options; CONFIG_STREAM_SINK_GZIP=y and
++CONFIG_STREAM_SINK_ZSTD=y let -d decode gz and zstd, and -d into memory needs
++CONFIG_LMB=y.
+ 
+ TCP Selective Acknowledgments in the legacy network stack can be enabled via
+ CONFIG_PROT_TCP_SACK=y. This will improve the download speed. Selective
 
 -- 
 2.43.0
