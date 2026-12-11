@@ -1,143 +1,124 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF059606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 11:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42660606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 11:42:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mh7PhK0j;
-	dkim=pass (2048-bit key, unprotected) header.d=embetrix.com header.i=@embetrix.com header.a=rsa-sha256 header.s=rsa1 header.b=kcrFmHNM;
-	dkim=pass header.d=embetrix.com header.i=@embetrix.com header.a=ed25519-sha256 header.s=ed1 header.b=ABIkx6vO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Zehdi7K9;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256 header.s=default header.b=NPLVbPCE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 584EB40B2F;
-	Fri, 11 Dec 2026 11:32:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 62E32608EB;
+	Fri, 11 Dec 2026 11:42:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4b85H6hgqi5O; Fri, 11 Dec 2026 11:32:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B91DA406FE
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796988730;
-	b=Z/cRHXFjPBWLIUFPpQU8kricISjJKsYzn5ENcK9Kiz83GXbcd6qYf4IL0nnnbqB4m7Am
-	 MLufgpMNGpF1XBe0srGj9Vqmw9J4N2ZqQ9YAnFB9QJTSHylT5g2NC1hHort0pNdiJskBk
-	 NMpolWK8TLHAeUG7u1wnvOH0ZG/1bP9dTTyjp99wmUVot8FcykdCKDeYAgEywAkiUmF+/
-	 c/oIiuBL3P5mjiEgq2UM9lbcfTapVr8Rlcl0WlTXU3wn5C94BqG77EhT4d1invcgN2qB/
-	 n/nTb5cYoVpAC+kV/dMxEEjjPhi2evzs7+eRTcseI3Jm5ckDfDVO23onKEU28FMnPPQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id EkGCpjwC6mGU; Fri, 11 Dec 2026 11:42:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 358BF60665
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796989370;
+	b=TmSSCAPRjWA7RpzbVGYIrY1HlVJO8Ues95FrLcl6wc3KdE+uJbaTV5GlXie6lhNUhgg9
+	 2rsT6o1oI45ZWQH6KQ4kSZ8XTyRTfkyQW60Lc77x9X8doH10krMhRv8qz2r53qa0YtjUw
+	 BpUbFPKrzBozX75ygCPGuZvkf0sHZiHp85BT42cZLfFNGrPbeRWz5Hy2lCB1ch9yAPXOR
+	 iwD0tsXNn0GZ3+nxmQ2lVZdNigRCeFGyHDlpGBMbZUs520S02dsmf7i6cOwJfr6hV7rxf
+	 HNneoLlChH8zlwW4GNtZ927iqoMV10QjhkPWoTiBwRxK6PSHtU6eeFo61mfjaJyLQcg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796988730;
+	c=relaxed/relaxed; t=1796989370;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Fyy6X/Jevw5xuO3b9ALPKzWxUE1DlIaW8tX6nETO/wo=;
-	b=CJ2GoYTFoOSQN102cZHsrd0/xHpGCoT//QIycIjgh6GPhtdoQ5qKq73Bf6jrO9gJznZE
-	 X6eG3YUjhQB0Un/aK9Q5NGlUUHReN+q55SwkWQGDx35IcIUJvrFLyoLPySlzfenBxvyhF
-	 hyCCa19lIq6tO3LeWG1smbiUHbssFVZ7mvo7DqQc5uwbzliLr+f6RmFQVi/x6/aWXHyNS
-	 rLPV1d4vfWp2ubuWnKh8AfFv8SKlc6gnnxi7YxVvlhYuMV5SJv0EsmTTC4M4CTb7yhCgU
-	 XbXNZr+v1C8lDOgf2HgtEwFa9WzgxCnEiKv/xGtTMLG+yW6wZXVebY3Yd4ppliZWKxw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-Get-Message-Sender-Via:
+	 X-Authenticated-Sender:X-Source:X-Source-Args:X-Source-Dir:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=LH8tcm5zzyvT/lDp3VurVGkqMxT5NPF72cpPSYYhzTU=;
+	b=NpiAv3qB6qLIRevwHCDDIxzhPBE2LJjCFWm9/0ADa0iyEP6u2zWBt8LoTxL55rWK9bzo
+	 BONYzx0pkdSFGJWz6u39kI7izBsprpEwr9o7wD766LegQ32S0Z89lN/drpk+xWi3Bgmje
+	 WILYQwCQq3toRPy+CR38IZocO4R/aVJlQygI+o+/MnVZOxDSnaHGZFVBfzyXdndSJCLii
+	 WwRAIK6b44szhtbRi5ogyUw9WK2Ln8BDWiTxZTsJf71+Z2C+Ka3YxCCYSgmckfT8CI91j
+	 V+fjFAMabNotZGMsj/3hPXPUNjxVrn2l3ilvaYIaLp9xyqlqNIXjWcT8Xa4+TzriHhA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796988730;
-	bh=Fyy6X/Jevw5xuO3b9ALPKzWxUE1DlIaW8tX6nETO/wo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=mh7PhK0jL/i1TLZBbbGDtA8UaS1mPvluVWeis5RT5/6jAvN8YN/rS8gGu8aG7rgS9
-	 kYdcCXf4SP0k5RiVmgPp4skJ3cULuydZ/S2cif0/leaBRKFKf7uA8awCc8xt4cWrxc
-	 p44caFrRfKZ9QUGEx+CdygFBRTMHARLDlP2Ks8mVW60uq6WcZk8o1ZdOL16ZNMXVY9
-	 fkNVl1bQq8cdUtFteKzODShTjUur1+mypfpivUDS2rISXd5Gq8YtwSNXnNBMbiH5ZP
-	 UEginex3KPaxhhMbK+Hv6o9WdmweVP1kGAVdLou41KEp9oy3om8Zua3nd+SO86zxEf
-	 Zher65pqKwGLA==
+	d=lists.u-boot-project.org; s=default; t=1796989370;
+	bh=LH8tcm5zzyvT/lDp3VurVGkqMxT5NPF72cpPSYYhzTU=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Zehdi7K9jbessxxcDBwnleHkFAnLM7cWwAprHKJdDZJ9+8EEJXJ9YE6+ECnVvMOeE
+	 osHa0vC5q3tWNH396pKONOq2VhnbuJlEdD9nRjpKiHXFBtahGDUF5wQDL0pkQClD0C
+	 23d4YRK8Z1eETqCTD841B+INr4uRKK2+5op04nZF7X8cjCLbcnj5d4p+jlUizi64JF
+	 86ZdB1+gKLNfVuLhcJTPbdSn+mhfAUGfI4J0UiZHBn+5i6Ko1nmYwDoMVEwnjP/ZQQ
+	 e1UW17DAokf4or4F1NyVxkmLtaqjvvx6tReh8zDZ5WDJfD4VFc1GLIpfU0ktu4g+YO
+	 1hfvC5g7WiQlg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B91DA406FE;
-	Fri, 11 Dec 2026 11:32:10 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 520A6426
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:32:09 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 358BF60665;
+	Fri, 11 Dec 2026 11:42:50 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C52CA426
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:42:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4FA9E80A98
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:32:09 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B772F40150
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:42:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2hY4X_DA-4ai for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 11:32:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 894FA80A90
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a02:2350:5:505::1"
-X-Greylist: delayed 65 seconds by postgrey-1.37 at util1.osuosl.org;
- Fri, 11 Dec 2026 11:32:04 UTC
-Authentication-Results: smtp1.osuosl.org;
- dmarc=none (p=none dis=none) header.from=embetrix.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=embetrix.com
- header.i=@embetrix.com header.a=rsa-sha256 header.s=rsa1 header.b=kcrFmHNM; 
- dkim=pass header.d=embetrix.com header.i=@embetrix.com header.a=ed25519-sha256
- header.s=ed1 header.b=ABIkx6vO
-Received-SPF: Pass (sender SPF authorized) identity=helo;
- client-ip=2a02:2350:5:505::1;
- helo=mailrelay-egress18.pub.mailoutpod2-cph3.one.com;
- envelope-from=ayoub.zaki@embetrix.com; receiver=<UNKNOWN> 
-Received: from mailrelay-egress18.pub.mailoutpod2-cph3.one.com
- (mailrelay-egress18.pub.mailoutpod2-cph3.one.com [IPv6:2a02:2350:5:505::1])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 894FA80A90
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:32:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796988653;
- x=1797593453; d=embetrix.com; s=rsa1;
- h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
- subject:mime-version:date:message-id:from;
- bh=Fyy6X/Jevw5xuO3b9ALPKzWxUE1DlIaW8tX6nETO/wo=;
- b=kcrFmHNMOl3sy46fI/XUwPGCBC+/QQzk6RE29cjLdZTwgwvphQy14JBkH6yLDuFJzcH3GS198vDCl
- CVrjTWV2gAOWi7fnIkF5vjs+RaYpYhjKuHMCkm93j3MkXT1n29kcsMIX6XXK9x0OYTG5nuxvRFhotx
- ullEMCHuPS4poZDTgpa8anF9o5SNrcTk/KW0jtp+E/61mkpmhgR32SdhKX44saWdm22ZfSOMYZtFJ7
- xV0Aa2EdjzZR20kYQ/lSnEYXWF9ujeS3X3b/ptM3RxKMiZAVTIYVj1t0XDAKnvEmdXbHhzNQOSqRye
- 0WXu0+Fig9rUTFeq2Ahwdmg7cRdfgpg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796988653;
- x=1797593453; d=embetrix.com; s=ed1;
- h=content-transfer-encoding:content-type:in-reply-to:from:references:cc:to:
- subject:mime-version:date:message-id:from;
- bh=Fyy6X/Jevw5xuO3b9ALPKzWxUE1DlIaW8tX6nETO/wo=;
- b=ABIkx6vOVksuk+LxK7US6E7F6Yf6/XZJzc6jpRpwuj4Kr7wIp5MqUNph+lIVmid0v/FFeQbQa4NcH
- F7MrAUMDg==
-X-HalOne-ID: 51aedcc2-f556-11f1-bee1-c96c54b4d3b1
-Received: from [192.168.178.180] (ip-092-050-095-085.um29.pools.vodafone-ip.de
- [92.50.95.85])
- by mailrelay5.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
- id 51aedcc2-f556-11f1-bee1-c96c54b4d3b1;
- Fri, 11 Dec 2026 11:30:52 +0000 (UTC)
-Message-ID: <f177504b-3838-4f79-987c-5eefe8a30abb@embetrix.com>
-Date: Fri, 11 Dec 2026 12:30:51 +0100
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rUSbNQEXfF1G for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 11:42:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 56B8E400CB
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=46.19.12.180
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=46.19.12.180;
+ helo=cp2.siel.si; envelope-from=primoz.fiser@norik.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=norik.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=norik.com header.i=@norik.com header.a=rsa-sha256
+ header.s=default header.b=NPLVbPCE
+Received: from cp2.siel.si (cp2.siel.si [46.19.12.180])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 56B8E400CB
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:42:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=norik.com; 
+ s=default;
+ h=Content-Transfer-Encoding:MIME-Version:Message-Id:Date:Subject:
+ Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:Content-Description:
+ Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+ In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+ List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+ bh=LH8tcm5zzyvT/lDp3VurVGkqMxT5NPF72cpPSYYhzTU=; b=NPLVbPCEr2hlrvQgGGNwnZZ0DP
+ j2DMBeu7kefLvD6nLiIshabKGvXmNW0OjItv1AxPGb41+ulzI16FQ2ZlH/WX6v2qw2n3kYTkOJdCE
+ z4ajzjeVKC0xY96Fjnpf9AAcftijVrDBEcYtcTsKPWRdyfmBeoq0BBY1+SssOPAcmbq+Uv0lgPUAP
+ nvkNg2Y2OVCUGOucf+OdqdHLFcbiGgX2iba3GISyL8Z029+0wXuxlyoHZdDlSCll7STbhO2a3MDCh
+ EXjYTTVjXH6t3J2eVECe6LoOppDunlUwleJ/jwzRfEWYWbqXGyvqpvtDwQ2D0UcphDvDbuXBEBc2R
+ WcH0lE1w==;
+Received: from 89-212-21-243.static.t-2.net ([89.212.21.243]:35426
+ helo=z840.taila37813.ts.net)
+ by cp2.siel.si with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
+ (Exim 4.100.3) (envelope-from <primoz.fiser@norik.com>)
+ id 1xbz1Q-00000002y9B-0xha; Fri, 11 Dec 2026 12:42:44 +0100
+From: Primoz Fiser <primoz.fiser@norik.com>
+To: u-boot@lists.u-boot-project.org,
+	Tom Rini <trini@konsulko.com>
+Cc: Guodong Xu <guodong@riscstar.com>, Raymond Mao <raymond.mao@riscstar.com>
+Subject: [PATCH RESEND] cmd: tlv_eeprom: fix accessing invalid parameter
+Date: Fri, 11 Dec 2026 12:42:43 +0100
+Message-Id: <20261211114243.2121502-1-primoz.fiser@norik.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [EXT] Re: [RFC PATCH 0/4] crypto: add FIPS 204 ML-DSA verification
-To: Ji Luo <ji.luo@nxp.com>, Tom Rini <trini@konsulko.com>
-Cc: "ilias.apalodimas@linaro.org" <ilias.apalodimas@linaro.org>,
- "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>,
- "mkorpershoek@kernel.org" <mkorpershoek@kernel.org>,
- "sjg@chromium.org" <sjg@chromium.org>,
- "marek.vasut+renesas@mailbox.org" <marek.vasut+renesas@mailbox.org>,
- "pbrobinson@gmail.com" <pbrobinson@gmail.com>,
- "dlechner@baylibre.com" <dlechner@baylibre.com>,
- "hs@nabladev.com" <hs@nabladev.com>, "xypron.glpk@gmx.de"
- <xypron.glpk@gmx.de>, "heiko@sntech.de" <heiko@sntech.de>,
- "raymondmaoca@gmail.com" <raymondmaoca@gmail.com>,
- Xuegang Liu <xuegang.liu@nxp.com>, Ye Li <ye.li@nxp.com>,
- Elven Wang <elven.wang@nxp.com>, Maximus Sun <maximus.sun@nxp.com>
-References: <GV2PR04MB584179A52FB5AB12D8BEAF4F4988562@GV2PR04MB584179.eurprd04.prod.outlook.com>
- <20261208161853.GP3176972@bill-the-cat>
- <GV2PR04MB584179B40548C200285C6001DA88532@GV2PR04MB584179.eurprd04.prod.outlook.com>
-Content-Language: en-US
-From: Ayoub Zaki <ayoub.zaki@embetrix.com>
-In-Reply-To: <GV2PR04MB584179B40548C200285C6001DA88532@GV2PR04MB584179.eurprd04.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-AntiAbuse: This header was added to track abuse,
+ please include it with any abuse report
+X-AntiAbuse: Primary Hostname - cp2.siel.si
+X-AntiAbuse: Original Domain - lists.u-boot-project.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - norik.com
+X-Get-Message-Sender-Via: cp2.siel.si: authenticated_id: primoz.fiser@norik.com
+X-Authenticated-Sender: cp2.siel.si: primoz.fiser@norik.com
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,109 +128,72 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ji,
+From: Guodong Xu <guodong@riscstar.com>
 
-On 12/11/26 03:39, Ji Luo wrote:
-> Thanks Tom!
-> 
-> Do you think if we can have an ETA for the target?
-> 
-> BRs,
-> Ji Luo
+=> tlv_eeprom dev
+Unhandled exception: Load access fault
+EPC: 000000007ffb351a RA: 000000007ff7c302 TVAL: 0000000000000000
+EPC: 000000000024b51a RA: 0000000000214302 reloc adjusted
 
+SP:  000000007ef3ec90 GP:  000000007ef48e40 TP:  0000000000000000
+T0:  000000007ef3eda0 T1:  0000000000000000 T2:  0000000000000000
+S0:  0000000000000002 S1:  000000007f05c0a0 A0:  0000000000000000
+A1:  0000000000000000 A2:  0000000000000000 A3:  00000000d4017000
+A4:  0000000000000002 A5:  00000000d4017000 A6:  0000000000000001
+A7:  0000000000000000 S2:  0000000000000001 S3:  000000007f05c0a0
+S4:  0000000000000002 S5:  000000007fffbbec S6:  0000000000000000
+S7:  000000007f05c080 S8:  000000007f05c0a0 S9:  0000000000000000
+S10: 0000000000000000 S11: 000000007f05afa0 T3:  0000000000000005
+T4:  0000000000000009 T5:  0000000000000006 T6:  000000007ef3ed80
 
-I stopped following up on the RFC as soon as it was agreed to go with 
-Mbed TLS. TF-PSA-Crypto already has driver-level support for ML-DSA-87 
-only , but the upstream issue for exposing it through the public PSA 
-Crypto API is still open.
+Code: 0007 3513 0015 70a2 7402 64e2 6145 8082 (4683 0005)
 
-U-Boot would also need to move the relevant FIT verification code over 
-to PSA Crypto. Given those two dependencies I don’t see this landing in 
-U-Boot anytime soon...
+Command "tlv_eeprom dev" should not access argv[2]. argv[2] should be
+only accessed by command "tlv_eeprom dev [dev]" command.
 
-There’s also the question of the root of trust. If the ROM still 
-authenticates U-Boot with a classical signature, anyone who can forge 
-that signature can replace U-Boot and skip the ML-DSA check entirely.
+So add a guard to prevent this invalid access.
 
-On the i.MX95 (silicon B0 PQC), I’ve already used a different approach 
-by wrapping the FIT image in an ML-DSA-signed AHAB container and used 
-ELE to authenticate it.
+Signed-off-by: Guodong Xu <guodong@riscstar.com>
+Signed-off-by: Raymond Mao <raymond.mao@riscstar.com>
+Tested-by: Primoz Fiser <primoz.fiser@norik.com> # sandbox, i.MX93
+Signed-off-by: Primoz Fiser <primoz.fiser@norik.com>
+---
+This patch was posted as 8/8 of the SpacemiT K1 SD/eMMC series [1], but
+received no review and was dropped from later versions of that series,
+which got merged without it. Resending it standalone.
 
-That extends the hardware-rooted PQC boot chain through to the FIT image:
+Besides the crash on RISC-V, on sandbox "tlv_eeprom dev" segfaults as
+well. On arm64 (i.MX93) it silently selects device 0 instead: argv[2] is
+NULL, but reading address 0 (boot ROM) does not fault there and
+simple_strtoul() finds no digits. On boards where device 0 is a whole
+EEPROM split into partitions, a subsequent "tlv_eeprom write" then
+overwrites the data at the beginning of the EEPROM.
 
-https://embetrix.com/2026/12/08/sec-boot-pqc/
+[1] https://lore.kernel.org/u-boot/20260612201901.73657-9-raymondmaoca@gmail.com/
 
-U-Boot could also delegate ML-DSA verification to an OP-TEE trusted 
-application for example:
+ cmd/tlv_eeprom.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-https://github.com/embetrix/optee-pqc
-
-
-
-> 
->> -----Original Message-----
->> From: Tom Rini <trini@konsulko.com>
->> Sent: Wednesday, December 9, 2026 12:19 AM
->> To: Ji Luo <ji.luo@nxp.com>
->> Cc: ayoub.zaki@embetrix.com; ilias.apalodimas@linaro.org; u-boot@lists.u-
->> boot-project.org; mkorpershoek@kernel.org; sjg@chromium.org;
->> marek.vasut+renesas@mailbox.org; pbrobinson@gmail.com;
->> dlechner@baylibre.com; hs@nabladev.com; xypron.glpk@gmx.de;
->> heiko@sntech.de; raymondmaoca@gmail.com; Xuegang Liu
->> <xuegang.liu@nxp.com>; Ye Li <ye.li@nxp.com>; Elven Wang
->> <elven.wang@nxp.com>; Maximus Sun <maximus.sun@nxp.com>
->> Subject: [EXT] Re: [RFC PATCH 0/4] crypto: add FIPS 204 ML-DSA
-> verification
->>
->> On Tue, Dec 08, 2026 at 02:38:44AM +0000, Ji Luo wrote:
->>
->>> Hi Ayoub,
->>>
->>> I'd like to revisit this RFC in light of recent reports of advances in
->>> AI-assisted cryptanalysis and the NSA's guidance urging U.S. National
->>> Security Systems to accelerate their transition to post-quantum
->>> cryptography:
->>> https://www.frontier-enterprise.com/nsa-advises-immediate-transition-t
->>> o-pqc/ . This seems like a good time to revisit ML-DSA implementation
->>> in U-Boot.
->>>
->>> Has there been any progress on the series, or is the plan still to
->>> wait for Mbed TLS support before deciding on the backend?
->>>
->>> Thank you!
->>>
->>> BRs,
->>> Ji Luo
->>>
->>> MPU Software Android Team
->>> NXP Semiconductor,lnc.
->>
->> The general plan is to be able to move forward with Mbed TLS (which I
-> think
->> is generally viable now?), and some additional resources to help move in
-> that
->> direction would be much appreciated by all.
->>
->> --
->> Tom
-
-Mit freundlichen Grüßen / Kind regards
-
+diff --git a/cmd/tlv_eeprom.c b/cmd/tlv_eeprom.c
+index 3127660dd9e0..b2b0b5a6fab9 100644
+--- a/cmd/tlv_eeprom.c
++++ b/cmd/tlv_eeprom.c
+@@ -450,7 +450,7 @@ int do_tlv_eeprom(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
+ 	cmd = argv[1][0];
+ 
+ 	// select device
+-	if (cmd == 'd') {
++	if (cmd == 'd' && argc > 2) {
+ 		 /* 'dev' command */
+ 		unsigned int devnum;
+ 
 -- 
-Ayoub Zaki
-Embedded Systems Consultant
-
-Vaihinger Straße 2/1
-D-71634 Ludwigsburg
-
-Email    : ayoub.zaki@embetrix.com
-Homepage : https://embetrix.com
-VAT No.  : DE313902634
+2.34.1
 
