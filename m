@@ -2,137 +2,207 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C48A606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDEE606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=u1IBbdz2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ifmktPdx
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RDVLG6hh;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=B78/bdgD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 402076085E;
-	Fri, 11 Dec 2026 02:14:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 69836606C6;
+	Fri, 11 Dec 2026 02:39:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8RI6ewFAu-y8; Fri, 11 Dec 2026 02:14:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A3EFC60A9F
+ id 0q1ejsBY_-Pf; Fri, 11 Dec 2026 02:39:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5FC6360671
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796955279;
-	b=MLZ0eVxGYyboYC66W/GtHoQuAHLbIZ1nIymR9hWRrxpqUGcwkKzDU45MPvZabrZD07Z6
-	 6I6nXqv5yVgcFIfNSvwBd+BiZYNRy4tPbfbKayfP2nzxGPzwm3ZGHJCRV2SwmNpp6zXkX
-	 wAjV4BGT5/kmJP98AMd0uF49RtwqWgvUHS5NdWiAf/dndP75dKkX7y49XfQXy/uXeXmwP
-	 PN+LfbiU7xzAMq/SPbPIt/YAy2ttMDuJqp2hDWhQOPyn2FnnnBnqtTk4/bAnVEak1zSPZ
-	 XYwnAosEE8S71nvfDZ1idGCeQi0vacKbNQxpgesMF1MzEZ8IWzcxJo1Grh//TQJvZTw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796956750;
+	b=EeWP1SGpZRy+uw8+0mPadTgY1kZ3OlUVnQ2EOai0UaE0VR2bW7nQ2PYQNMikXo1JLETt
+	 Y+E8VeqYJ8yxAiqtM5Cj6/UDVrn5wndHoIOpE3GgeUtvaFKYvArNxHXUd3M9wIP3IFfth
+	 BxT3ogokNwyXTQ46oMKNWgIiJSPq+R1VfHfkBawOLQTtK8mXWosCmXEo3ZXnQEGs+P92W
+	 KO7iZApJ8+UqEpQYEyNzYjYCCB8fTRY8oR/F76IZTNyBhSWKA2GBMq3BVpcPJ4dAVBBvR
+	 o64gUPinNMjN22GNYn7dlq7OU+ASobKKZUNGu3Otg9yWpDdCJsVDuPKKUNFwTgHqw+w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796955279;
+	c=relaxed/relaxed; t=1796956750;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
+	 request-id:x-ms-office365-filtering-correlation-id:
+	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
+	 x-microsoft-antispam:x-microsoft-antispam-message-info:
+	 x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=ASM66Lc4lMa2dhiWJLnCa6pYG0hFqMBlgRT6rRwuU+Y=;
-	b=O0wLK0S/xUsi8WzcIxfzEXN+5VvxVDjrONTwh6Bva0xN5Mn9uM9oJKEhQvzGeax0y5zy
-	 hUo6q3VWMMIyS/zWKFZ3FJIllcl5G5ap+Pili8XquUTUtTo/m50z6uddGk6Xxt657FyiC
-	 GP6bbzaASDlZEGlOmazVaHiStiLhPRkNU7DaxPAqEEZ4ttWdvYSVRCzrAxl93RoU1y8Sx
-	 pDRZfrYGMW/SCRU/U4wiRZ6J3WofR3WVOTdtV4VtA+Cebm0taExRevDoGqaBaA+6/nQhC
-	 iEpDqcdR0qkcD3jAIzeRS08cGx87sqUHTsYFtiYJ6Jzb2X5xWAL1s8RuRpXDSMXSp8w==
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=MbcSuGplxWM8ZQprzBHD4hZ6WMtXrg9E52ipO6wyMvQ=;
+	b=FM08HrQqF+YK2GJZ9LIJj266AdSfpEjAs/s0zOaGx7XradcSMAcJspPVIIX4zfGNuofx
+	 isDP8UJh9GM03Svxx2m9m9C9NnBwhO9hgMlQaPVBe4PskqweuxVprFEQrR1gk1g8iYwN0
+	 3qnKJUlPjVb8etRdVZleWWx0jfDsG+pT+4DDsP+FDZzNED3M73Um2PzGd5jHMmmIMTiXx
+	 ufNbwjlYI+AHgzYAxTb4A9779oEzNYH5HLAud3p8SLEpgNwDe9iPNZ++gZh6G5AEt8hdr
+	 UpVcHqQWg9zGAhR17Pgep+8JudBXo2zt7aw+pfdfCnp1ATQikq4K7G0hs2d/38KFlOQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796955279;
-	bh=ASM66Lc4lMa2dhiWJLnCa6pYG0hFqMBlgRT6rRwuU+Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796956750;
+	bh=MbcSuGplxWM8ZQprzBHD4hZ6WMtXrg9E52ipO6wyMvQ=;
+	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=u1IBbdz28qjcfSlo3/WFCjbW84B6CrdHmpk2sNqHZJVboQtOubpqAOcT+GYxxSwrz
-	 Gto7kzI5cI+ufO8C2xMGpFCQwQMDPiJFaKocsBg90aAD2IAiJl9kiP7eNefNwK310c
-	 LglPRNK0J7SPT9+V+9UzccN7f/hV7tTLDthdmx24BVtXCCiWl4uo+p+NCkpg1UaqDA
-	 7wntcr/gWlr98XLafhOZbqoWPD7u4DM9LGURWzHE7wth/eu4PXpphTdOZOKFo7FANE
-	 qIugfQ6Sghdnz+uiQwqtT/MOWq1pzxbJvPgKEf+ZJsNYDoH162iSAOiw5n7e4sn32M
-	 RmU5LG6jeSojA==
+	 From;
+	b=RDVLG6hhhMh2JzMEzzSt9gFgjdjcDEy1wd1S5Y6APibcHNNLeVHx6xwWlnBGVWg1m
+	 S5/zixvTOWmlxQKpuqTS9iGcx/2HZvl3QaiOgZPyRFV6RMvNetWzsvv3nKdQlF7VWE
+	 lg87fr4eogh7x83u42pVC6ZAyAtyb3gtBg5vuiHxeDGHuU8NIsMK4JSUL39uKpLhg1
+	 SQhLrNHas5q4WaMoVsO9Yj354iIeHGhXEEoMJFU9wPvp4cLOHF3gTrMegKd4JbFqWq
+	 +xUqZjw6Oi5qpVkKUeWjQc4MuSq59Byznt+hVEJeM5IhtGUi5+fr+bjd5DSkBY5e54
+	 WB1AxqbOq180g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A3EFC60A9F;
-	Fri, 11 Dec 2026 02:14:38 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id E2181426
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5FC6360671;
+	Fri, 11 Dec 2026 02:39:10 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id AFB00372
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:39:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D44C94074A
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:26 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 95D8D400EC
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:39:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iGj_cTG-voAa for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 02:14:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 55ABD409CE
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=devnull+iav.iav.lv@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=ifmktPdx
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 55ABD409CE
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:21 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 71200437B6;
- Fri, 11 Dec 2026 02:14:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id DEFDF1F00A04;
- Fri, 11 Dec 2026 02:14:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955261;
- bh=ASM66Lc4lMa2dhiWJLnCa6pYG0hFqMBlgRT6rRwuU+Y=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ifmktPdxkNpmc4xWqIIdF3Xk8O2bVmrWFvNun5iIIfIm7j1RKKyTvfDXQB6w3390C
- Nc1T3RRA+8xlfFMI/86ySz9bZRvTaJZEvgeG9DBCpRQgs3DZvkBWiMa0SrIrk1MZTF
- 48gnWMGC1h8v18mM0cyagV/nGkJVql0zWfcao7GQozTdh7+Ov9zTNzfDiu1m8c/8P7
- PwIuM8NMU1Qghci98jjt5Kxj6HMQMv5S5SwRlGN9zxhKL8D/DLCtOGlWHamEIQUmWE
- UpAz6sVTXEWhkwkldEhE4NUcE6FD3bvpCJupDEagBSTHbU0diDzjmnwYfkzuuirOZF
- QLH0Q7Q7AyYcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 73B4E52444;
- Fri, 11 Dec 2026 02:14:19 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 11 Dec 2026 02:14:15 +0000
-Subject: [PATCH 2/6] lib: stream_sink: write to memory
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BoPuLf-ffyyK for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 02:39:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0F1F740074
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c20f::7"
+Received-SPF: Permerror (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c20f::7;
+ helo=osppr02cu001.outbound.protection.outlook.com;
+ envelope-from=ji.luo@nxp.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=nxp.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256
+ header.s=selector1 header.b=B78/bdgD
+Received: from OSPPR02CU001.outbound.protection.outlook.com
+ (mail-norwayeastazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c20f::7])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0F1F740074
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:39:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=MbcSuGplxWM8ZQprzBHD4hZ6WMtXrg9E52ipO6wyMvQ=;
+ b=B78/bdgD/0qxOxLfnBUp1znFjHTUrY7LIth8CE5H46ITghN5NuTuMRkqhjolEL6Bo1/+2litECCalzRpzs37kvgXdG4C6fpv1myBZZBWf/S2tb1t5XqnA4edwp6ISmkY6Yt87xSOdJaeoiyeSkkvx8REWNkMbzJbAD78sh4bQ1t6mdEtIfsCxtipZCEeyuDl2vIZe+h6L5LaiZQQotss4RlZ52QrS0zr51lHgkr19I1HCHG9/ziVeQJogGHruzuox+IXCdP5qNyumI3Eh50QwHVssC1oNK9QhI14pEI10lcwBFiFTHqstUnFesBZ87/3LvrxpKjJG+n9hFPczd8xzQ==
+Received: from GV2PR04MB584179.eurprd04.prod.outlook.com
+ (2603:10a6:150:398::17) by MI9PR04MB129350.eurprd04.prod.outlook.com with
+ HTTP via P2P; Fri, 11 Dec 2026 02:39:01 +0000
+Received: from GV2PR04MB584179.eurprd04.prod.outlook.com
+ ([fe80::18bf:5476:c78d:d5d3]) by GV2PR04MB584179.eurprd04.prod.outlook.com
+ ([fe80::18bf:5476:c78d:d5d3%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 02:39:01 +0000
+From: Ji Luo <ji.luo@nxp.com>
+To: Tom Rini <trini@konsulko.com>
+CC: "ayoub.zaki@embetrix.com" <ayoub.zaki@embetrix.com>,
+ "ilias.apalodimas@linaro.org" <ilias.apalodimas@linaro.org>,
+ "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>,
+ "mkorpershoek@kernel.org" <mkorpershoek@kernel.org>, "sjg@chromium.org"
+ <sjg@chromium.org>, "marek.vasut+renesas@mailbox.org"
+ <marek.vasut+renesas@mailbox.org>, "pbrobinson@gmail.com"
+ <pbrobinson@gmail.com>, "dlechner@baylibre.com" <dlechner@baylibre.com>,
+ "hs@nabladev.com" <hs@nabladev.com>, "xypron.glpk@gmx.de"
+ <xypron.glpk@gmx.de>, "heiko@sntech.de" <heiko@sntech.de>,
+ "raymondmaoca@gmail.com" <raymondmaoca@gmail.com>, Xuegang Liu
+ <xuegang.liu@nxp.com>, Ye Li <ye.li@nxp.com>, Elven Wang
+ <elven.wang@nxp.com>, Maximus Sun <maximus.sun@nxp.com>
+Subject: RE: [EXT] Re: [RFC PATCH 0/4] crypto: add FIPS 204 ML-DSA verification
+Thread-Topic: [EXT] Re: [RFC PATCH 0/4] crypto: add FIPS 204 ML-DSA
+ verification
+Thread-Index: Ad2GusopD+NcMSmMSx2BB97nGeAHagAdQbOAAFVZbZA=
+Date: Fri, 11 Dec 2026 02:39:01 +0000
+Message-ID: <GV2PR04MB584179B40548C200285C6001DA88532@GV2PR04MB584179.eurprd04.prod.outlook.com>
+References: <GV2PR04MB584179A52FB5AB12D8BEAF4F4988562@GV2PR04MB584179.eurprd04.prod.outlook.com>
+ <20261208161853.GP3176972@bill-the-cat>
+In-Reply-To: <20261208161853.GP3176972@bill-the-cat>
+Accept-Language: en-US, zh-CN
+Content-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+msip_labels: MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Enabled=True;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SiteId=686ea1d3-bc2b-4c6f-a92c-d99c5c301635;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_SetDate=2026-12-10T09:02:42.0000000Z;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Name=NXP
+ Confidential; MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_ContentBits=3;
+ MSIP_Label_0d9c909a-577b-4ba2-96de-69ada94b137a_Method=Standard
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: GV2PR04MB584179:EE_|MI9PR04MB129350:EE_
+x-ms-publictraffictype: Email
+client-request-id: 6753096f-f394-4670-be3b-8b9bcf06d64c
+request-id: 933e69a2-f43e-4f03-2672-08df572fea25
+x-ms-office365-filtering-correlation-id: 933e69a2-f43e-4f03-2672-08df572fea25
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|1800799024|42112799006|19092799006|376014|7416014|6049299003|366016|23010399003|56012099006|4143699003|11063799006|18002099003|4053099003|22082099003|261022075727099003|261028144727099003|261026140227099003|10067099003|261009223027099003|38070700021|261026121527099003|261022105027099003;
+x-microsoft-antispam-message-info: 1zW1oXCj7lQnonZlUPfOTRiQsFygj6OfGsCM7HkS1OIKYdinXjb2dHbk8pKuZMiEDz/oTEWf29nt47bIhHixlH0tLCyBlP6Qj/X9zER4rhzImeFtr5TIAhaZ1e9tay3nFTSRGfKdBpXqmOgj0WEtmLennCQbk4w1d6RgVRDYcjF7acZ074RGyc0MyCtB4LOua2sgoyRIRYQ4WqwzUsYcK/wUYpUZPxl5+hpUCS7+02h2Ir9Rnv33ujIXIEmosCL8ch9DZNKLnUHYljgoq9tNeJOS4owcNbz5MW6wgKjAdiJm9eWxsVMR8DonFMyisFfpmdAtvHLurk11IxlXpkfMs/rjRYJvKntaWGRH6EAx91VUdch6eloITBREFVZKcE4DPy4MYepYK8QA3JH3WevDNvZUHukuaqU7bjAR57GV8h0y2O/IIIR/60yy/dZKyU7Zxpx+AplohHq63ruyYb9/Gbz0KethtBRVB6AgO7ET7ZveoWTk4MGX/xC/p+fTJzQosUpMJCBpVQLzvZ/9G/VvTyAjfMMxsk3am56v5IOM78FZAHPH7Z/3zAnkU72RE/WvvB8NrSgc8IEwW/T8I+BWT7a/LtWDsTXW7uIcWRmKDQ1gBui5mIM1upCipOBsivouKbJotqa08011v/aUrSkwgEmS6Sf+w0Zgc6WCt5EEsgk=
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(42112799006)(19092799006)(376014)(7416014)(6049299003)(366016)(23010399003)(56012099006)(4143699003)(11063799006)(18002099003)(4053099003)(22082099003)(261022075727099003)(261028144727099003)(261026140227099003)(10067099003)(261009223027099003)(38070700021)(261026121527099003)(261022105027099003);
+ DIR:OUT; SFP:1101; 
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?iferZLCM9D++5JvRwjvNQyQF2fBfV9KqUcTmiKC+Wg7Ke4wvR3wl15ESDiys?=
+ =?us-ascii?Q?spjwgVR0h6ktea3FyvLfTiaTUxH+LbRzzReFus2PLW7gQan4DtkqXcARcjdT?=
+ =?us-ascii?Q?rQPf26FJbJ99xMxTwyyFyof7k/mmmlRZkXRsEPIjCV/NVL/9fkZ0h1bYerzX?=
+ =?us-ascii?Q?6Y1sR4wFBN9enkAsfLaAVp4EdP+qp9WrZcWGNCHwfp53CBTRwTj6dQ1trO+D?=
+ =?us-ascii?Q?n2VLbl9sutuVr2G1MGhR9nKPKgYYAQ6tXGX0Del/CB3YRUo8B+zmeBik7o0X?=
+ =?us-ascii?Q?8RZVZEorNI3ifBwTLwRNT4WGwem2P4SznJKKw3leD2HRtcoU8gfxo2+9hC8b?=
+ =?us-ascii?Q?Iz0496TZEDkDCw8o5D3IYa5rvoxtgMdy1QBmCJxD7UUAMrCyAvY4gsLziu4D?=
+ =?us-ascii?Q?sRoyBxDvoFBu/SFsnl6xc6BmWzedkS+FCzVGPSTaKy5syuTQNw242GkqJgCR?=
+ =?us-ascii?Q?/hRU1Fvx682WoWA8D/y80CTBBbzD9JSlw4CH5nfmeDywPmFQ7FogS6rsYL3Z?=
+ =?us-ascii?Q?A6MN4K9X1Pfn0K/Ppg1KRH3avQyicTNkEdYp79svnfFLVpgRS6YoLsnIj6pR?=
+ =?us-ascii?Q?XwUWpPMVXgWXAmfVA0/ymejRnP26ghBxKB4gZkyosNq7tKbI2Zw0H+D10TAQ?=
+ =?us-ascii?Q?VTiiNZLtboeAAmlLF5Xnfkov9IfrKM9Sdsj/nuDmCc9UH/SwATGQ3kYwAH34?=
+ =?us-ascii?Q?oVPdgnuNL3FMMpRHtfrg7xSzgBPqh4dJelErMayjpN1AyrmKx3cENwJN+f/y?=
+ =?us-ascii?Q?3n73XRCXeFzynnEUMc24Uhl+FVH/m2Dt8fdqLICsakJMHNMMfD7N5Rx7nwuN?=
+ =?us-ascii?Q?7l7gRyjWGYrxL1noh4tN+XbjR/ZHycopOtfwyHxfArvXv0Lo+CyNV7C0UE3T?=
+ =?us-ascii?Q?rZoAjVP/C6VQNU+ToVj08M5nK0NGviEEshkYL1CfBk1nA/2fvTNumfWc1o8t?=
+ =?us-ascii?Q?EJH4955FQDUH70TyA8ksGMZqKENRnPf6EmOVoxUCj1hzwqxB9HJDho/2p7oU?=
+ =?us-ascii?Q?cA0zAJ6pJh97vaGs6YDO3HdANwfI0N3FIVvZHA6Qv1lQZ3qkNxfxguqDMYIm?=
+ =?us-ascii?Q?torvagPYOW4xtE684vZKoXZQIdJe9sd9mhyikMWH95HN2RPXV7poFzo7lxrj?=
+ =?us-ascii?Q?Nf5o6zhmXjY5idn39e39ZShT0ii84xrXFGDyWzRuY08MnGSEiQoXRS8PFVDe?=
+ =?us-ascii?Q?JeHVsWNGqOZ643BMfzlj4wOXJvCypy6kuWHe9gaT7ZH0Zr4FyL/sjNbgO6LF?=
+ =?us-ascii?Q?ngd/YHiQ/n2nrU+LH3mtWxEm7zBnnXWJDJvAWXyriFO9dS1Q2LcnN9ymFJ1b?=
+ =?us-ascii?Q?cIE9R9Dq12WKFAj93ci6Y5CvHZtgLV37HTXwT/Zb+Zmqs0Xxs+PSwcVSBz9J?=
+ =?us-ascii?Q?9DsGNyBsMP8/km9H8oXoWvKwzAp7UUYYKc5mJavywJPhCFOZlE538FR+UjZU?=
+ =?us-ascii?Q?tDoy+cfEXIX+6clUGFumzSMiA+v9SU/crI+5TkLbr1YLdptauUTzP96z7jis?=
+ =?us-ascii?Q?NHWXk5bEfNnLq0Y4Hljw/lsCN3OWYkIRM8vwR4MJerhjpcnflq7CvLe3HIuI?=
+ =?us-ascii?Q?ms61koTGBlnlyFWwqFGVFqlEYCtd0JNtNDjwz/8GBJb7KjoKd95yMReUqLsf?=
+ =?us-ascii?Q?duPkuQS7LGQYr9ivp3X73dE/PFJX+tx+xKc2M3ll+SqReolEXz8g8WbLOjmL?=
+ =?us-ascii?Q?jy0QiIcWTdEIsUhtOafoCa3tE6Y=3D?=
+Content-Type: multipart/signed; protocol="application/x-pkcs7-signature";
+ micalg=SHA1; boundary="----=_NextPart_000_0D9D_01DD895B.D435D570"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-wget-unpack-v1-2-f1224fdfb171@iav.lv>
-References: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
-In-Reply-To: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
-To: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>
-Cc: Simon Glass <sjg@chromium.org>, Heinrich Schuchardt <xypron.glpk@gmx.de>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Adriano Cordova <adrianox@gmail.com>, 
- James Hilliard <james.hilliard1@gmail.com>, u-boot@lists.u-boot-project.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12622; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=Mr95XLZyskxTLVKjBUWsVIjD/3MJX7AblqJj3GyZgus=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSMeVHHENffvL4K5y3unzeZf1pK4tVg/nUttY9WrFp/
- 2yW8NyqjlIWBjEuBlkxRZYJhzRuZSy5+tffw/wBzBxWJpAhDFycAjAR2QcM/9QWbXa9YuUfMjFX
- 7NUaTq35cytyv0RLBazoUN65sce2+Cgjw/O7LHfapO3FRbLMFz56P89ckvOyrEczV/zLylLxnf8
- qeAA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB584179.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 933e69a2-f43e-4f03-2672-08df572fea25
+X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 02:39:01.2903 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: TeM8QCoTOS7h9Y2DnMCLabs8LwTM6vAV1o49R+ObJbhBn81YgSc0C7vOolrSpCP9
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB129350
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -142,450 +212,274 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: iav@iav.lv
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_SPF_HELO,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	T_SPF_PERMERROR autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+------=_NextPart_000_0D9D_01DD895B.D435D570
+Content-Type: text/plain;
+	charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 
-Add sink_to_mem(), so that a stream which is decoded while it arrives
-can also land in memory. The output goes where LMB lets a download go:
-it may take memory that a previous download left reserved, but stops
-with an error at any other reservation, such as U-Boot itself, and at
-the end of RAM. It is reserved in steps of up to 1 MiB, each taken only
-once the output reaches it; near reserved memory the step shrinks, down
-to a single byte, so that output which fits is written.
+Thanks Tom!
 
-Writes now go through a reserve/commit pair, which a decoder needs to
-put its output straight into the write buffer or memory. Where a memory
-target has no more room, at its end or at reserved memory, the room
-handed out is a small spill buffer, so that a decoder can still tell
-whether it has more output; any byte put there fails the stream.
+Do you think if we can have an ETA for the target?
 
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- include/stream_sink.h  |  22 +++++--
- lib/Kconfig            |   7 ++-
- lib/stream_sink.c      | 157 +++++++++++++++++++++++++++++++++++++++++++++----
- test/lib/stream_sink.c |  75 ++++++++++++++++++++++-
- 4 files changed, 243 insertions(+), 18 deletions(-)
+BRs,
+Ji Luo
 
-diff --git a/include/stream_sink.h b/include/stream_sink.h
-index 0f80e72bf9c..42372119e30 100644
---- a/include/stream_sink.h
-+++ b/include/stream_sink.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0+ */
- /*
-- * Write a stream to a block device
-+ * Write a stream to a block device or to memory
-  */
- 
- #ifndef __STREAM_SINK_H
-@@ -23,6 +23,20 @@ struct stream_sink;
- struct stream_sink *sink_to_blk(struct blk_desc *dev, lbaint_t start,
- 				lbaint_t count, size_t wbuf);
- 
-+/**
-+ * sink_to_mem() - start writing a stream to memory
-+ *
-+ * The output goes where LMB lets a download go: it may take memory that a
-+ * previous download left reserved, but output that reaches any other
-+ * reservation, such as U-Boot itself, or the end of RAM fails the stream.
-+ * LMB keeps the output reserved, in steps of up to 1 MiB. Needs LMB.
-+ *
-+ * @addr:	where the output goes
-+ * @size:	room at @addr; more output fails the stream
-+ * Return:	the sink, or NULL with the reason printed
-+ */
-+struct stream_sink *sink_to_mem(ulong addr, ulong size);
-+
- /**
-  * sink_blk_area() - find the blocks that a command line names
-  *
-@@ -61,8 +75,8 @@ int sink_write(struct stream_sink *s, const void *buf, size_t len);
-  * This writes out what is still buffered, the last partial block padded with
-  * zeroes, and frees @s. After a failed sink_write() it only frees @s and
-  * returns that error.
-- * Either way it reads the partition table again: the stream may have
-- * replaced it.
-+ * Either way, for a block device it reads the partition table again: the
-+ * stream may have replaced it.
-  *
-  * @s:		the sink
-  * @outlen:	if not NULL, receives the number of bytes that sink_write()
-@@ -75,7 +89,7 @@ int sink_finish(struct stream_sink *s, u64 *outlen);
-  * sink_abort() - release the sink of a stream that did not complete
-  *
-  * Output already written stays where it is; this drops the buffered tail
-- * and reads the partition table again.
-+ * and, for a block device, reads the partition table again.
-  *
-  * @s:		the sink
-  */
-diff --git a/lib/Kconfig b/lib/Kconfig
-index 6cf72b0aaa0..f5c8e82ee7d 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -1097,12 +1097,13 @@ config SPL_ZSTD
- endmenu
- 
- config STREAM_SINK
--	bool "Write a stream to a block device"
-+	bool "Write a stream to a block device or to memory"
- 	depends on BLK && PARTITIONS
- 	help
- 	  Write data piece by piece as it arrives, for example from wget,
--	  to a block device. Memory use does not grow with the data: the
--	  sink needs only its write buffer.
-+	  to a block device, or with LMB to memory. Memory use does not
-+	  grow with the data: the sink needs its write buffer, and a
-+	  decoder its own state and window.
- 
- config ERRNO_STR
- 	bool "Enable function for getting errno-related string message"
-diff --git a/lib/stream_sink.c b/lib/stream_sink.c
-index e05e9ff7152..dbfadac63f6 100644
---- a/lib/stream_sink.c
-+++ b/lib/stream_sink.c
-@@ -1,6 +1,6 @@
- // SPDX-License-Identifier: GPL-2.0+
- /*
-- * Write a stream to a block device
-+ * Write a stream to a block device or to memory
-  *
-  * The input arrives in pieces of any size, and memory use does not depend
-  * on the size of the data.
-@@ -8,8 +8,10 @@
- 
- #include <blk.h>
- #include <limits.h>
-+#include <lmb.h>
- #include <log.h>
- #include <malloc.h>
-+#include <mapmem.h>
- #include <memalign.h>
- #include <mmc.h>
- #include <part.h>
-@@ -20,13 +22,18 @@
- #include <linux/errno.h>
- #include <linux/kernel.h>
- #include <linux/math64.h>
-+#include <linux/sizes.h>
- #include <linux/string.h>
- 
-+/* largest piece of memory output reserved and mapped at a time */
-+#define MEM_STEP	SZ_1M
-+
- struct stream_sink {
- 	u64 outlen;
- 	/* first error of sink_write(), returned by every later call */
- 	int err;
- 
-+	/* block device output; NULL for memory output */
- 	struct blk_desc *dev;
- 	lbaint_t blk;
- 	/* first block past the target area */
-@@ -34,6 +41,16 @@ struct stream_sink {
- 	u8 *wbuf;
- 	size_t wbuf_size;
- 	size_t fill;
-+
-+	/* memory output */
-+	ulong addr;
-+	ulong size;
-+	/* output from @addr up to this offset is reserved in LMB */
-+	u64 reserved;
-+	/* output that has no room lands here and fails the stream */
-+	u8 spill[64];
-+	/* while the spill buffer is handed out: the error that output gets */
-+	int spill_err;
- };
- 
- static int sink_blk_flush(struct stream_sink *s)
-@@ -60,21 +77,116 @@ static int sink_blk_flush(struct stream_sink *s)
- 	return 0;
- }
- 
--static int sink_blk_write(struct stream_sink *s, const u8 *buf, size_t len)
-+/*
-+ * Find up to @want bytes at the output that LMB lets a download take,
-+ * fewer where another reservation or the end of RAM begins.
-+ */
-+static int sink_mem_reserve(struct stream_sink *s, size_t want, void **p,
-+			    size_t *avail)
-+{
-+	ulong at = s->addr + s->outlen;
-+
-+	if (s->outlen < s->reserved) {
-+		/* room that an earlier step reserved */
-+		want = min_t(u64, want, s->reserved - s->outlen);
-+	} else {
-+		if (!CONFIG_IS_ENABLED(LMB))
-+			return -ENOSYS;
-+		while (lmb_read_check(at, want)) {
-+			if (want == 1)
-+				return -EFAULT;
-+			want /= 2;
-+		}
-+		s->reserved = s->outlen + want;
-+	}
-+	*p = map_sysmem(at, want);
-+	*avail = want;
-+
-+	return 0;
-+}
-+
-+/* Hand out the spill buffer; any output put there fails with @err. */
-+static int sink_spill(struct stream_sink *s, int err, size_t want, void **p,
-+		      size_t *avail)
-+{
-+	s->spill_err = err;
-+	*p = s->spill;
-+	*avail = min(want, sizeof(s->spill));
-+
-+	return 0;
-+}
-+
-+/*
-+ * Find room for at most @want bytes of the next output; sink_commit() takes
-+ * what was put there. Where there is no room the room is a spill buffer, so
-+ * a decoder can tell whether it has more output.
-+ */
-+static int sink_reserve(struct stream_sink *s, size_t want, void **p,
-+			size_t *avail)
- {
--	size_t n;
- 	int ret;
- 
--	while (len) {
-+	if (s->dev) {
- 		if (s->fill == s->wbuf_size) {
- 			ret = sink_blk_flush(s);
- 			if (ret)
- 				return ret;
- 		}
--		n = min(len, s->wbuf_size - s->fill);
--		memcpy(s->wbuf + s->fill, buf, n);
-+		*p = s->wbuf + s->fill;
-+		*avail = min(want, s->wbuf_size - s->fill);
-+		return 0;
-+	}
-+
-+	if (s->outlen >= s->size)
-+		return sink_spill(s, -ENOSPC, want, p, avail);
-+	if (sink_mem_reserve(s, min_t(u64, want,
-+				      min_t(u64, s->size - s->outlen, MEM_STEP)),
-+			     p, avail))
-+		return sink_spill(s, -EFAULT, want, p, avail);
-+
-+	return 0;
-+}
-+
-+static int sink_commit(struct stream_sink *s, void *p, size_t n)
-+{
-+	int err = s->spill_err;
-+
-+	if (err) {
-+		s->spill_err = 0;
-+		if (!n)
-+			return 0;
-+		if (err == -ENOSPC)
-+			log_err("sink: output exceeds %#lx bytes\n", s->size);
-+		else
-+			log_err("sink: no free memory for output at %#llx\n",
-+				s->addr + s->outlen);
-+		return err;
-+	}
-+
-+	if (s->dev)
- 		s->fill += n;
--		s->outlen += n;
-+	else
-+		unmap_sysmem(p);
-+	s->outlen += n;
-+
-+	return 0;
-+}
-+
-+static int sink_raw_write(struct stream_sink *s, const u8 *buf, size_t len)
-+{
-+	size_t avail, n;
-+	void *p;
-+	int ret;
-+
-+	while (len) {
-+		ret = sink_reserve(s, len, &p, &avail);
-+		if (ret)
-+			return ret;
-+		n = min(len, avail);
-+		memcpy(p, buf, n);
-+		ret = sink_commit(s, p, n);
-+		if (ret)
-+			return ret;
- 		buf += n;
- 		len -= n;
- 	}
-@@ -91,7 +203,8 @@ static void sink_free(struct stream_sink *s)
- /* The stream may have replaced the partition table: read it again. */
- static void sink_close(struct stream_sink *s)
- {
--	part_init(s->dev);
-+	if (s->dev)
-+		part_init(s->dev);
- 	sink_free(s);
- }
- 
-@@ -241,10 +354,34 @@ struct stream_sink *sink_to_blk(struct blk_desc *dev, lbaint_t start,
- 	return s;
- }
- 
-+struct stream_sink *sink_to_mem(ulong addr, ulong size)
-+{
-+	struct stream_sink *s;
-+
-+	if (!CONFIG_IS_ENABLED(LMB)) {
-+		log_err("sink: memory output needs LMB\n");
-+		return NULL;
-+	}
-+	if (addr + size < addr) {
-+		log_err("sink: %#lx bytes at %#lx wrap around\n", size, addr);
-+		return NULL;
-+	}
-+
-+	s = calloc(1, sizeof(*s));
-+	if (!s) {
-+		log_err("sink: out of memory\n");
-+		return NULL;
-+	}
-+	s->addr = addr;
-+	s->size = size;
-+
-+	return s;
-+}
-+
- int sink_write(struct stream_sink *s, const void *buf, size_t len)
- {
- 	if (!s->err)
--		s->err = sink_blk_write(s, buf, len);
-+		s->err = sink_raw_write(s, buf, len);
- 
- 	return s->err;
- }
-@@ -253,7 +390,7 @@ int sink_finish(struct stream_sink *s, u64 *outlen)
- {
- 	int ret = s->err;
- 
--	if (!ret)
-+	if (!ret && s->dev)
- 		ret = sink_blk_flush(s);
- 	if (outlen)
- 		*outlen = s->outlen;
-diff --git a/test/lib/stream_sink.c b/test/lib/stream_sink.c
-index 42396041dbf..7364c7ff3e2 100644
---- a/test/lib/stream_sink.c
-+++ b/test/lib/stream_sink.c
-@@ -1,15 +1,21 @@
- // SPDX-License-Identifier: GPL-2.0+
- /*
-- * Tests for writing a stream to a block device
-+ * Tests for writing a stream to a block device or to memory
-  */
- 
- #include <blk.h>
-+#include <lmb.h>
-+#include <mapmem.h>
- #include <part.h>
- #include <stream_sink.h>
-+#include <asm/global_data.h>
- #include <u-boot/uuid.h>
- #include <test/lib.h>
- #include <test/test.h>
- #include <test/ut.h>
-+#include <linux/sizes.h>
-+
-+DECLARE_GLOBAL_DATA_PTR;
- 
- #define DATA_LEN	3000
- 
-@@ -202,3 +208,70 @@ static int lib_test_sink_blk(struct unit_test_state *uts)
- 	return 0;
- }
- LIB_TEST(lib_test_sink_blk, UTF_DM | UTF_SCAN_FDT | UTF_CONSOLE);
-+
-+static int sink_mem_run(struct unit_test_state *uts, ulong addr)
-+{
-+	phys_addr_t noov = addr + SZ_2M;
-+	u8 src[DATA_LEN], *out;
-+	struct stream_sink *s;
-+	u64 outlen;
-+
-+	fill(src, sizeof(src), 3);
-+	out = map_sysmem(addr, SZ_2M);
-+
-+	/* exactly the room there is, in pieces of 7 bytes */
-+	memset(out, 0xff, DATA_LEN + 1);
-+	s = sink_to_mem(addr, DATA_LEN);
-+	ut_assertnonnull(s);
-+	ut_assertok(feed(s, src, sizeof(src), 7));
-+	ut_assertok(sink_finish(s, &outlen));
-+	ut_asserteq(DATA_LEN, outlen);
-+	ut_asserteq_mem(src, out, DATA_LEN);
-+	ut_asserteq(0xff, out[DATA_LEN]);
-+
-+	/* the same place again: the first stream's memory is free to take */
-+	s = sink_to_mem(addr, DATA_LEN);
-+	ut_assertnonnull(s);
-+	ut_assertok(feed(s, src, sizeof(src), sizeof(src)));
-+	ut_assertok(sink_finish(s, NULL));
-+
-+	/* one byte too many */
-+	s = sink_to_mem(addr, DATA_LEN - 1);
-+	ut_assertnonnull(s);
-+	ut_asserteq(-ENOSPC, feed(s, src, sizeof(src), sizeof(src)));
-+	ut_asserteq(-ENOSPC, sink_finish(s, &outlen));
-+	ut_asserteq(DATA_LEN - 1, outlen);
-+
-+	/* memory reserved with LMB_NOOVERWRITE stops the output */
-+	ut_assertok(lmb_alloc_mem(LMB_MEM_ALLOC_ADDR, 0, &noov, SZ_4K,
-+				  LMB_NOOVERWRITE));
-+	s = sink_to_mem(noov - 1000, SZ_1M);
-+	ut_assertnonnull(s);
-+	ut_assertok(feed(s, src, 1000, 1000));
-+	ut_asserteq(-EFAULT, feed(s, src, 1, 1));
-+	ut_asserteq(-EFAULT, sink_finish(s, &outlen));
-+	ut_asserteq(1000, outlen);
-+
-+	/* an area that wraps around the address space */
-+	ut_assertnull(sink_to_mem(~0UL - 10, 100));
-+
-+	unmap_sysmem(out);
-+
-+	return 0;
-+}
-+
-+static int lib_test_sink_mem(struct unit_test_state *uts)
-+{
-+	ulong addr = gd->ram_base + SZ_4M;
-+	struct lmb store;
-+	int ret;
-+
-+	ut_assertok(lmb_push(&store));
-+	ret = lmb_add(gd->ram_base, gd->ram_size);
-+	if (!ret)
-+		ret = sink_mem_run(uts, addr);
-+	lmb_pop(&store);
-+
-+	return ret;
-+}
-+LIB_TEST(lib_test_sink_mem, UTF_CONSOLE);
+> -----Original Message-----
+> From: Tom Rini <trini@konsulko.com>
+> Sent: Wednesday, December 9, 2026 12:19 AM
+> To: Ji Luo <ji.luo@nxp.com>
+> Cc: ayoub.zaki@embetrix.com; ilias.apalodimas@linaro.org; u-boot@lists.u-
+> boot-project.org; mkorpershoek@kernel.org; sjg@chromium.org;
+> marek.vasut+renesas@mailbox.org; pbrobinson@gmail.com;
+> dlechner@baylibre.com; hs@nabladev.com; xypron.glpk@gmx.de;
+> heiko@sntech.de; raymondmaoca@gmail.com; Xuegang Liu
+> <xuegang.liu@nxp.com>; Ye Li <ye.li@nxp.com>; Elven Wang
+> <elven.wang@nxp.com>; Maximus Sun <maximus.sun@nxp.com>
+> Subject: [EXT] Re: [RFC PATCH 0/4] crypto: add FIPS 204 ML-DSA
+verification
+> 
+> On Tue, Dec 08, 2026 at 02:38:44AM +0000, Ji Luo wrote:
+> 
+> > Hi Ayoub,
+> >
+> > I'd like to revisit this RFC in light of recent reports of advances in
+> > AI-assisted cryptanalysis and the NSA's guidance urging U.S. National
+> > Security Systems to accelerate their transition to post-quantum
+> > cryptography:
+> > https://www.frontier-enterprise.com/nsa-advises-immediate-transition-t
+> > o-pqc/ . This seems like a good time to revisit ML-DSA implementation
+> > in U-Boot.
+> >
+> > Has there been any progress on the series, or is the plan still to
+> > wait for Mbed TLS support before deciding on the backend?
+> >
+> > Thank you!
+> >
+> > BRs,
+> > Ji Luo
+> >
+> > MPU Software Android Team
+> > NXP Semiconductor,lnc.
+> 
+> The general plan is to be able to move forward with Mbed TLS (which I
+think
+> is generally viable now?), and some additional resources to help move in
+that
+> direction would be much appreciated by all.
+> 
+> --
+> Tom
 
--- 
-2.43.0
+------=_NextPart_000_0D9D_01DD895B.D435D570
+Content-Type: application/pkcs7-signature;
+	name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+	filename="smime.p7s"
 
+MIAGCSqGSIb3DQEHAqCAMIACAQExCzAJBgUrDgMCGgUAMIAGCSqGSIb3DQEHAQAAoIImtzCCBaIw
+ggOKoAMCAQICCE4Rpu+H69FRMA0GCSqGSIb3DQEBCwUAMGUxIjAgBgNVBAMMGU5YUCBJbnRlcm5h
+bCBQb2xpY3kgQ0EgRzIxCzAJBgNVBAsMAklUMREwDwYDVQQKDAhOWFAgQi5WLjESMBAGA1UEBwwJ
+RWluZGhvdmVuMQswCQYDVQQGEwJOTDAeFw0yMzA0MjEwNjQzNDVaFw0yODA0MTkwNjQzNDVaMIG2
+MRwwGgYDVQQDDBNOWFAgRW50ZXJwcmlzZSBDQSA1MQswCQYDVQQLDAJJVDERMA8GA1UECgwITlhQ
+IEIuVi4xEjAQBgNVBAcMCUVpbmRob3ZlbjEWMBQGA1UECAwNTm9vcmQtQnJhYmFudDETMBEGCgmS
+JomT8ixkARkWA3diaTETMBEGCgmSJomT8ixkARkWA254cDETMBEGCgmSJomT8ixkARkWA2NvbTEL
+MAkGA1UEBhMCTkwwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDAWrnSkYP60A8wj4AO
+kATDjnbdgLv6waFfyXE/hvatdWz2YYtb1YSRi5/wXW+Pz8rsTmSj7iusI+FcLP8WEaMVLn4sEIQY
+NI8KJUCz21tsIArYs0hMKEUFeCq3mxTJfPqzdj9CExJBlZ5vWS4er8eJI8U8kZrt4CoY7De0FdJh
+35Pi5QGzUFmFuaLgXfV1N5yukTzEhqz36kODoSRw+eDHH9YqbzefzEHK9d93TNiLaVlln42O0qaI
+MmxK1aNcZx+nQkFsF/VrV9M9iLGA+Qb/MFmR20MJAU5kRGkJ2/QzgVQM3Nlmp/bF/3HWOJ2j2mpg
+axvzxHNN+5rSNvkG2vSpAgMBAAGjggECMIH/MFIGCCsGAQUFBwEBBEYwRDBCBggrBgEFBQcwAoY2
+aHR0cDovL253dy5wa2kubnhwLmNvbS9jZXJ0cy9OWFBJbnRlcm5hbFBvbGljeUNBRzIuY2VyMB0G
+A1UdDgQWBBRYlWDuTnTvZSKqve0ZqSt6jhedBzASBgNVHRMBAf8ECDAGAQH/AgEAMEUGA1UdHwQ+
+MDwwOqA4oDaGNGh0dHA6Ly9ud3cucGtpLm54cC5jb20vY3JsL05YUEludGVybmFsUG9saWN5Q0FH
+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
+EwJDTjEWMBQGA1UECxMNTWFuYWdlZCBVc2VyczETMBEGA1UECxMKRGV2ZWxvcGVyczERMA8GA1UE
+AxMIbnhmMzYyMDEwggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIBAQDGnKMv2GXiylcztJxV
+8T0mg7AiCsktJ3OshnLnc5wEVwRucbax8xcSDYXxC0XMrFSb6OYRtB/0eU9xP+UyIXxsXA+DakSE
+speov3tISQ2beNAi4M9MxxBwXRcwPpgpJf7Z/8mRjUw1HlMDpYIrlp5y3623QMGwzl4tjdfpF/Gn
+iAiC0vZiXLdzmRGDklLporl+sPoSJ2qjuAb9ovTbKIpYgUZFgewKAVNYHNjBKitbzDTlBgdlfhc6
+oxpTMwbCC83wAjUlP0aG9eTxt0MbmrwX6DqaQ28JIQ05H1AesxGNCwTL40lkZmjfWQM1Kaho+DQw
+Y/R5C0cWD6lBLP7+YcHtAgMBAAGjggOSMIIDjjAOBgNVHQ8BAf8EBAMCB4AwHQYDVR0lBBYwFAYI
+KwYBBQUHAwIGCCsGAQUFBwMEMAwGA1UdEwEB/wQCMAAwHQYDVR0OBBYEFKPp53rTVzVI/FXOgyYo
+TvPNeD3/MDkGA1UdEQQyMDCgHgYKKwYBBAGCNxQCA6AQDA5qaS5sdW9AbnhwLmNvbYEOamkubHVv
+QG54cC5jb20wHwYDVR0jBBgwFoAUO7W2krzInxYfENQ500PamibxwfswggFTBgNVHR8EggFKMIIB
+RjCCAUKgggE+oIIBOoaBy2xkYXA6Ly8vQ049TlhQJTIwRW50ZXJwcmlzZSUyMENBJTIwNCg2KSxD
+Tj1ubGFtc3BraTAwMDQsQ049Q0RQLENOPVB1YmxpYyUyMEtleSUyMFNlcnZpY2VzLENOPVNlcnZp
+Y2VzLENOPUNvbmZpZ3VyYXRpb24sREM9d2JpLERDPW54cCxEQz1jb20/Y2VydGlmaWNhdGVSZXZv
+Y2F0aW9uTGlzdD9iYXNlP29iamVjdENsYXNzPWNSTERpc3RyaWJ1dGlvblBvaW50hjRodHRwOi8v
+bnd3LnBraS5ueHAuY29tL2NybC9OWFAtRW50ZXJwcmlzZS1DQTQoNikuY3JshjRodHRwOi8vd3d3
+LnBraS5ueHAuY29tL2NybC9OWFAtRW50ZXJwcmlzZS1DQTQoNikuY3JsMIIBFAYIKwYBBQUHAQEE
+ggEGMIIBAjCBuwYIKwYBBQUHMAKGga5sZGFwOi8vL0NOPU5YUCUyMEVudGVycHJpc2UlMjBDQSUy
+MDQsQ049QUlBLENOPVB1YmxpYyUyMEtleSUyMFNlcnZpY2VzLENOPVNlcnZpY2VzLENOPUNvbmZp
+Z3VyYXRpb24sREM9d2JpLERDPW54cCxEQz1jb20/Y0FDZXJ0aWZpY2F0ZT9iYXNlP29iamVjdENs
+YXNzPWNlcnRpZmljYXRpb25BdXRob3JpdHkwQgYIKwYBBQUHMAKGNmh0dHA6Ly9ud3cucGtpLm54
+cC5jb20vY2VydHMvTlhQLUVudGVycHJpc2UtQ0E0KDYpLmNlcjA8BgkrBgEEAYI3FQcELzAtBiUr
+BgEEAYI3FQiFgsB+gY70VYbthTiC65lLmpJWP4TGzVyC5Y1+AgFkAgFBMCcGCSsGAQQBgjcVCgQa
+MBgwCgYIKwYBBQUHAwIwCgYIKwYBBQUHAwQwDQYJKoZIhvcNAQELBQADggEBAHzWH4dds8ij30FZ
+WGV67bfvfXlbeHjFbnirVnS4ACb75dI0CdZmA88RUlx6JCiM2OzFpEiVqmnf3vgW7LkXHA+nlplO
+PdemSi7PCKdp/gJouRmdo3leu2p5ocZWc3QsU/DHrqj32lvgxquqZ7/uWmGUOPCx8lop36vsIeCu
+7FXNotU6xPBRDoQ4jCScJMVplOpiahV0xoZ46YYQ5Sm55LcMgL86Ym/yfDtQu0N2B1C88zSOYj++
+OUCLaDB3aIhQtfFeP/8csrxz2tONd4xcIJrO4+yxIcvYwAsI0TlQ9kI2ofS1IUmt/pnCeRIjweZ9
+7cXaUlguMm9YlDDSLCD8JcUwggfjMIIGy6ADAgECAhMtAA9QmX7YXspYRTEBAAEAD1CZMA0GCSqG
+SIb3DQEBCwUAMIG2MRwwGgYDVQQDDBNOWFAgRW50ZXJwcmlzZSBDQSA1MQswCQYDVQQLDAJJVDER
+MA8GA1UECgwITlhQIEIuVi4xEjAQBgNVBAcMCUVpbmRob3ZlbjEWMBQGA1UECAwNTm9vcmQtQnJh
+YmFudDETMBEGCgmSJomT8ixkARkWA3diaTETMBEGCgmSJomT8ixkARkWA254cDETMBEGCgmSJomT
+8ixkARkWA2NvbTELMAkGA1UEBhMCTkwwHhcNMjYwMjEzMDQwMzIxWhcNMjgwMjEzMDQwMzIxWjCB
+mjETMBEGCgmSJomT8ixkARkWA2NvbTETMBEGCgmSJomT8ixkARkWA254cDETMBEGCgmSJomT8ixk
+ARkWA3diaTEMMAoGA1UECxMDTlhQMQswCQYDVQQLEwJDTjEWMBQGA1UECxMNTWFuYWdlZCBVc2Vy
+czETMBEGA1UECxMKRGV2ZWxvcGVyczERMA8GA1UEAxMIbnhmMzYyMDEwggEiMA0GCSqGSIb3DQEB
+AQUAA4IBDwAwggEKAoIBAQDRkQOSogKWhF5fEaw8ZREZpVN4DDC0z0PMIdCFeeGMt0qhf5fHXqEG
+46QHRd7tof1wax+K6+Kv0a8BYKKHa7IRvqDm66YOYd2pql/gv8nJzl15hNRkqr6k12C1PNqGbtZU
+6+O1rEK+r1gBf8QVDOEHP4l6JsBwo3WUoZ8zi9Qo2h1I+mTIm8v58ehT2rB4YdmNT4o7G5M3Vzm8
+FAIZbvK9YHuD1iDosh0fPfOQ6Ss3UwwpFXKPKp9xT/j8wkXbwGh8nUc0MAuxfQCymVZe28jpTmED
+ssvXrkycVSbOTbj/cTpJBLJpCu05bOVn2vyYf8ECxiqlRgcy/x5WRr+PHZH9AgMBAAGjggQCMIID
+/jA8BgkrBgEEAYI3FQcELzAtBiUrBgEEAYI3FQiFgsB+gY70VYbthTiC65lLmpJWP4G3gjyD7Ycy
+AgFkAgFHMBMGA1UdJQQMMAoGCCsGAQUFBwMEMA4GA1UdDwEB/wQEAwIFIDAMBgNVHRMBAf8EAjAA
+MBsGCSsGAQQBgjcVCgQOMAwwCgYIKwYBBQUHAwQwgZQGCSqGSIb3DQEJDwSBhjCBgzALBglghkgB
+ZQMEASowCwYJYIZIAWUDBAEtMAsGCWCGSAFlAwQBFjALBglghkgBZQMEARkwCwYJYIZIAWUDBAEC
+MAsGCWCGSAFlAwQBBTAKBggqhkiG9w0DBzAHBgUrDgMCBzAOBggqhkiG9w0DAgICAIAwDgYIKoZI
+hvcNAwQCAgIAMB0GA1UdDgQWBBQBz4uHUDwtU8xb2MsDHLMRafgGFzA5BgNVHREEMjAwoB4GCisG
+AQQBgjcUAgOgEAwOamkubHVvQG54cC5jb22BDmppLmx1b0BueHAuY29tMB8GA1UdIwQYMBaAFFiV
+YO5OdO9lIqq97RmpK3qOF50HMIIBRgYDVR0fBIIBPTCCATkwggE1oIIBMaCCAS2GgchsZGFwOi8v
+L0NOPU5YUCUyMEVudGVycHJpc2UlMjBDQSUyMDUsQ049bmxhbXNwa2kwMDA1LENOPUNEUCxDTj1Q
+dWJsaWMlMjBLZXklMjBTZXJ2aWNlcyxDTj1TZXJ2aWNlcyxDTj1Db25maWd1cmF0aW9uLERDPXdi
+aSxEQz1ueHAsREM9Y29tP2NlcnRpZmljYXRlUmV2b2NhdGlvbkxpc3Q/YmFzZT9vYmplY3RDbGFz
+cz1jUkxEaXN0cmlidXRpb25Qb2ludIYvaHR0cDovL253dy5wa2kubnhwLmNvbS9jcmwvTlhQRW50
+ZXJwcmlzZUNBNS5jcmyGL2h0dHA6Ly93d3cucGtpLm54cC5jb20vY3JsL05YUEVudGVycHJpc2VD
+QTUuY3JsMIIBEAYIKwYBBQUHAQEEggECMIH/MIG7BggrBgEFBQcwAoaBrmxkYXA6Ly8vQ049TlhQ
+JTIwRW50ZXJwcmlzZSUyMENBJTIwNSxDTj1BSUEsQ049UHVibGljJTIwS2V5JTIwU2VydmljZXMs
+Q049U2VydmljZXMsQ049Q29uZmlndXJhdGlvbixEQz13YmksREM9bnhwLERDPWNvbT9jQUNlcnRp
+ZmljYXRlP2Jhc2U/b2JqZWN0Q2xhc3M9Y2VydGlmaWNhdGlvbkF1dGhvcml0eTA/BggrBgEFBQcw
+AoYzaHR0cDovL253dy5wa2kubnhwLmNvbS9jZXJ0cy9OWFAtRW50ZXJwcmlzZS1DQTUuY2VyMA0G
+CSqGSIb3DQEBCwUAA4IBAQA8mboucHryMHGLAPaJwJqZIBFKxgwVXhi2GGeljsoSf9Rj36iOJ4iA
+EJLQmL44IE09D1/DbYWzcfQsedAHMfUuQDqN4IKdq6hSI7wVTZwr4Y3J2f8OriOKDvWd2OISi4y8
+j9RDvhp2m2rg51JQ8CL20EmQF95K2YEGsP3YZNFW+msAOJhIwe/DlxabaNSu92uu2Q1dwBOcVadj
+KiykZrWB5VCN5rMmsN+zPrAJ+lS1EcKdlanC/nRP0+ekYJU758AXlRVhBKcnhyJPFGFFyyRc5X+8
+iJQ40FLAAV6U7ndMMNWPYt5q1JXlnmKKQtm2iuHc+jLPBMI62ehbc5OPrsQ/MYIEszCCBK8CAQEw
+gc4wgbYxCzAJBgNVBAYTAk5MMRMwEQYKCZImiZPyLGQBGRYDY29tMRMwEQYKCZImiZPyLGQBGRYD
+bnhwMRMwEQYKCZImiZPyLGQBGRYDd2JpMRYwFAYDVQQIEw1Ob29yZC1CcmFiYW50MRIwEAYDVQQH
+EwlFaW5kaG92ZW4xETAPBgNVBAoTCE5YUCBCLlYuMQswCQYDVQQLEwJJVDEcMBoGA1UEAxMTTlhQ
+IEVudGVycHJpc2UgQ0EgNAITPwAJay7IgpDMV8xlDQAGAAlrLjAJBgUrDgMCGgUAoIICuTAYBgkq
+hkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMTEwMjM4NThaMCMGCSqG
+SIb3DQEJBDEWBBQh4aW81h/yxKNkSCg50ccOtn6lLDCBkwYJKoZIhvcNAQkPMYGFMIGCMAsGCWCG
+SAFlAwQBKjALBglghkgBZQMEARYwCgYIKoZIhvcNAwcwCwYJYIZIAWUDBAECMA4GCCqGSIb3DQMC
+AgIAgDANBggqhkiG9w0DAgIBQDAHBgUrDgMCGjALBglghkgBZQMEAgMwCwYJYIZIAWUDBAICMAsG
+CWCGSAFlAwQCATCB3wYJKwYBBAGCNxAEMYHRMIHOMIG2MRwwGgYDVQQDDBNOWFAgRW50ZXJwcmlz
+ZSBDQSA1MQswCQYDVQQLDAJJVDERMA8GA1UECgwITlhQIEIuVi4xEjAQBgNVBAcMCUVpbmRob3Zl
+bjEWMBQGA1UECAwNTm9vcmQtQnJhYmFudDETMBEGCgmSJomT8ixkARkWA3diaTETMBEGCgmSJomT
+8ixkARkWA254cDETMBEGCgmSJomT8ixkARkWA2NvbTELMAkGA1UEBhMCTkwCEy0AD1CZftheylhF
+MQEAAQAPUJkwgeEGCyqGSIb3DQEJEAILMYHRoIHOMIG2MRwwGgYDVQQDDBNOWFAgRW50ZXJwcmlz
+ZSBDQSA1MQswCQYDVQQLDAJJVDERMA8GA1UECgwITlhQIEIuVi4xEjAQBgNVBAcMCUVpbmRob3Zl
+bjEWMBQGA1UECAwNTm9vcmQtQnJhYmFudDETMBEGCgmSJomT8ixkARkWA3diaTETMBEGCgmSJomT
+8ixkARkWA254cDETMBEGCgmSJomT8ixkARkWA2NvbTELMAkGA1UEBhMCTkwCEy0AD1CZftheylhF
+MQEAAQAPUJkwDQYJKoZIhvcNAQEBBQAEggEAhtPD0lxByXsyUJAltObVHtooyh7Fqx7406Q5F2aF
+airzldzZUMiJHU+KknLVVsmamivY29CW3Td/jGEVwzO5KDCFpMeeUQ+gqh0yde4aLWxCkXHXFFuk
+BRB7956h3QitX8J73sgQQYRpr+Yh/RpaLYDlS4McrqrusNM7ODKUrjDu1ZyLi4ECyvYga8+2t9T4
+jrtB6AZnXLIiK1vdMLmPaLg9Njl52vKV0aAqMq54C/a2gIp29hxMOsxroQVYbHJU+Q/V9hkoE5u+
+brZMIi35DcJ6N2EenKaWbhtS56YZMYupLfshM9GRCO34Y/ZUoJ8RAX39YbxASwW6B26aVZzeQwAA
+AAAAAA==
 
+------=_NextPart_000_0D9D_01DD895B.D435D570--
