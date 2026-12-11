@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98B2606A681
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 15:52:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0A6606A680
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 15:52:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rnGURpDr;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=f+4CP7WO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tTjob7oG;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=YBl3Bn6y
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8170C40BFC;
+	by smtp4.osuosl.org (Postfix) with ESMTP id D37B340BBA;
 	Fri, 11 Dec 2026 15:52:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7Oq0wEe90Dwc; Fri, 11 Dec 2026 15:52:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C9EA140BA7
+ id 43E3sL7Sa08S; Fri, 11 Dec 2026 15:52:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4481940BC0
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797004329;
-	b=DHLxy8LhhmxOJ6GHzOSGPWzpOR9NyOehIusLOvf6waf2/LM95v0t+NFnYI18flaLx9Sr
-	 Lxu2x6tduQLGIIqj+qyrqr6DM/3YmtWPn98b7hKiSt1Kbs6pHJ95MRluGjjZ0wmEwUqr0
-	 HsbZGyw7OiuRkRVcKIsYOq6S5G/agvHo8+yQmyc8jR14qL/BeNdqVgpajNcNYC28D+CGo
-	 ypbDPWcvZYHMxURtTMjtwvwjk9+rnK3Yjfwnsi0lC1BVDz32ptgWSwWaOeEkx/bReEDHt
-	 57Gl2n6zedt6EBGcIb0KBCVMLSBmAan4p6pBnhlaVOrsuomd1I8Hyv7UHJCWKsyRt/Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797004330;
+	b=Oyax6qqwIurCAQ154aAmGIg5YWenDN/FZviiBVSWqZHg1/4COE4Y4zEaspSlSueW1F36
+	 FWiYkx8EZ3V6S4sHLQqD2AbQ5Gf/KopvB0RHKxEbNjDosSG2bhmWWNg3heFngbYSeaqyy
+	 4QRCGFj8cE5Ij2Bo/JNUFOnmv45sJRCoicmjQXycbv7DHWOb+DGSMLmPtQgEK0vte7XoO
+	 C6EZtqZYZ5sAqkjLiNESQFCHgTx8Nwa0f3YHaqdSdx+TVcQ3zSChzkoRgTyb3qpyiuTJH
+	 d+4RVgwwTErT8nAdKLZ1t7+AtoL94iQMgw8nruoqmth48o+h+EAsE+sbDJZr55vOg6Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797004329;
+	c=relaxed/relaxed; t=1797004330;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,80 +33,79 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Last-TLS-Session-Version:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=BNIO57pzEK1tRsWjSIDOlWw8ZbRtuCx/tqeyUDzEc5o=;
-	b=L3Hkt1av/5VFFNLAQYcB29ICjOokOX9wMyI2CAxMmWIQhFhDGLwfPJg6rKQlduPAyA1d
-	 4EycbR5PvnDeC33XasWdXcckFl6ul6zrLig+3dQfYYNL8LxOtkss4UtmMRlm6SGGNWGe5
-	 L160jhXN3FEC85mGlY5kYpBnMR5ji7T6Gqpb1DxN1XPiuTlIus1OQa8zLS/VSDwt07Qi6
-	 RC/7YSpS8zJ6aZ/NdsobCfhyEjU32Xh4y+hgvVkhBHdDDSoAMa0xkoqdLYY7H1yQKJ8Lp
-	 F2vtyQN1iRwCtRqihW09FqYcDQsYKD2pfQxKykS47NJ0JbCODNgMBH+cg4i1uyO93ng==
+	bh=DwXIdqLtsdTlYaGpmZrTBvyyZxbHHTo8TPU1zcnfzt8=;
+	b=fu7s5oWyfGVtHstTolsQsti6U7XRjU55rwt08nSO92OYNmDmb609HZyk7Naghwdv5FbD
+	 zsRYgkvUwwjQscE2uQ9cqF7N+05UnL138zNPGX1/3SZ/bk4rxxbp1o7gYOnlc3zATxbKv
+	 a8gr3B9amIkQcBqy1pqKOh7Uw/15Y/w7TMuk5YI5M9BVKB42bdtnrL5rTpWCc3Y2u1juT
+	 yALwEV8w9LQLrA6dp9x0X3++ccKfZP4fRtlwnIsRweB6PaUHfxi9s+jImyMs1twungDr/
+	 2JHPfTg5eyhOnHxFjwOP1Sin2dsuLT2HiNlAEalf1N9xwvmAg7rMiU1aahYS+tg4qaw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797004328;
-	bh=BNIO57pzEK1tRsWjSIDOlWw8ZbRtuCx/tqeyUDzEc5o=;
+	d=lists.u-boot-project.org; s=default; t=1797004330;
+	bh=DwXIdqLtsdTlYaGpmZrTBvyyZxbHHTo8TPU1zcnfzt8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rnGURpDrMVqqBMj/qljdGtxw3nfNfk3Gnf3ICXfxPye3gDB1xcAdWtQqqTyM6mAxq
-	 5B3/y9lH2GIqn89dgXuhSYqQL1wbnGbLsz6YyQ5OzczV23ZKL0Hhq0xNMLbAwJc3Lg
-	 anCYrCYX7LAjFLfoKVn31qphAM8FJOuocsPU97ugNOm7XFQRNLUIHWlpzymE2y3446
-	 g9SlH2LdCQXYdGK6qMgo5CvEpIxpX+32wZu0qkMx/MZVO29VFUz6sKPYya+3+mEsJO
-	 ziQFOvG1wAFrcUNomLk5ZCPEdeV/fbNZ0QK41/4VTTGIqn/1xTelqbJqFcBecuJOHL
-	 jL/+lo4k+qbRg==
+	b=tTjob7oGj1UuNm31S3ge2OAItyOU70rt7n+wb10ue6XVMRI06wowOBMAIc6bxJZkg
+	 oyYjJ/2q86+1NF1AQeqErkxTImc6+6rldiP1UWQ8D76kTDlPkdt6OTgu6d22W6s22A
+	 a37JVV0832W9wY3bj2qQQ+IGsnRxTMUcxXAlOiexZDCy4ATGkaSzYKmmrOQj4hy+V9
+	 R1PgBOmNx9eOnyfoBBPBbqu/TW4AvBRCHF4/8ZYLoQxwkOHhs7f/7sVnnb8TsyxGge
+	 jWiKmm2FFDv1mVJmMyoCBJcWPJ7Kha7kU0iV7NmyXr4Jy4bpSm9qBcQaNeJsyb4zgr
+	 MrLck4SMtDEhA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C9EA140BA7;
-	Fri, 11 Dec 2026 15:52:08 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 97B11762
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4481940BC0;
+	Fri, 11 Dec 2026 15:52:10 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id C1B7B36A
  for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 15:52:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7DA25406C5
+ by smtp3.osuosl.org (Postfix) with ESMTP id B3DF6605A7
  for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 15:52:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ITXxLIeYnxxo for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 15:52:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2F661406C2
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hJM1fQMOuGSu for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 15:52:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BB75260AC9
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.bonnefille@bootlin.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=f+4CP7WO
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
+ header.a=rsa-sha256 header.s=dkim header.b=YBl3Bn6y
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2F661406C2
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 15:52:02 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BB75260AC9
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 15:52:03 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id F07321A1A51;
- Fri, 11 Dec 2026 15:52:00 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 049DF1A1A52
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 15:52:02 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id BFD7660223;
- Fri, 11 Dec 2026 15:52:00 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id C5BFB60223;
+ Fri, 11 Dec 2026 15:52:01 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 0AA2311ED0B6A; Fri, 11 Dec 2026 16:51:58 +0100 (CET)
+ with ESMTPSA id 60F3E11ED0B95; Fri, 11 Dec 2026 16:52:00 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797004320; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797004321; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=BNIO57pzEK1tRsWjSIDOlWw8ZbRtuCx/tqeyUDzEc5o=;
- b=f+4CP7WOLvl3aYQMpGf7rv2Nf+SCPVknKc7yiEwrzIHGc4CKORwxd0sKKFwLajxKyox/S6
- IB9uQ+3T6h72PS8mR1C9CEwP0wxyaXAqS8jlha3tNmhHKYId6D1431y4NCU+FrnwiBAjvh
- 6ODsTNxYzI6BMBjQW0FzRaEZXArXIlWQHkVHb07Bzlb/ecjTB152YNQ4//5Kgpg/Bo+CYw
- oQlRd7eF09G44CsjnjPcJVdHqzcePqwpDlOAkg/VdOoxtXaxrakcdkdlmcpmT/WLNqWTSF
- nqBUrCtFvaLJZDHPg05WUKvuVa9ddO76OYmHY8QXBE+Jdthey+N/nI0dXbOrMQ==
+ bh=DwXIdqLtsdTlYaGpmZrTBvyyZxbHHTo8TPU1zcnfzt8=;
+ b=YBl3Bn6yU5EySvr/nS+JXHc+7bAsJJOg/lel5y4p54zGCfXuZhZNhYEnPKdKsxn3wrS52H
+ 5Hnv+h9RKhI0SMWA5auRx+vykiUcdPDs0T8uQTGc827dgUNJHMHCpqoMBMHU/wBszjvq64
+ uhNgnn4AVOHTcVOA6Wq1+DSzLrcHTPZRUOW8+dI32+vcpnexRKWty5viwNmtDQgP5sKhDJ
+ lbYazqHQO0hWEmKYB2TK9T42pVXQ8L42tgFt9Gt6S+f3F/X5GBvu8bkmXxnRfbOwVlb025
+ nJSC8FDaPP6pA8A73LZtpziWxcwjs0+PZOu3Txh3Ty+C5dnBsW9KQzPFxkTguw==
 From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
-Date: Fri, 11 Dec 2026 16:51:53 +0100
-Subject: [PATCH 1/3] binman: etype: xilinx-bootgen: fix host triplet
- parsing
+Date: Fri, 11 Dec 2026 16:51:54 +0100
+Subject: [PATCH 2/3] binman: btool: bootgen: support the zynq architecture
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-zynq7000-signature-v1-1-bc41c11c41fa@bootlin.com>
+Message-Id: <20261211-zynq7000-signature-v1-2-bc41c11c41fa@bootlin.com>
 References: <20261211-zynq7000-signature-v1-0-bc41c11c41fa@bootlin.com>
 In-Reply-To: <20261211-zynq7000-signature-v1-0-bc41c11c41fa@bootlin.com>
 To: u-boot@lists.u-boot-project.org
@@ -117,13 +116,13 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Quentin Schulz <quentin.schulz@cherry.de>, 
  Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1304;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2464;
  i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
- bh=1bB0tO8Zf7G+v7Lo0BCcABiB/MOZkmTdo/OZ/6aeb3s=;
- b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWTLyEjrrlNbuH+6asEfuXfscd43nkxaP7WX+6TtWZFSe
- /voaQ/ndpSyMIhxMciKKbJc8E8tEVh8wjglPWwizBxWJpAhDFycAjART25GhpUGqr0WJ1uYk5d+
- 3rKJI/ygdpD6l+er78/3mbDDa59U2HNGhrWKelvfaOXpNDx8f+xhtt2bkPO3WLOYaoXfb076Pkd
- VixMA
+ bh=RsVYMETp1zRJGSa6Qh3XU4LsRGE2shvdt1yg8KhlPsc=;
+ b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWTLyEgbxXXEMhpMmcK2S7XhfPrxoPCvfDnZLAZ7OxRyC
+ vdHBa7uKGVhEONikBVTZLngn1oisPiEcUp62ESYOaxMIEMYuDgFYCKW7IwM+2bMFjOVYSi4+PC6
+ pNR6kf6snquadyKyY0Nqr17ccmiRMsP/mL6F2zu/Tp/RWT/hxKGVaflyM6ZubLVg0PON3PSsa+k
+ LXgA=
 X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
  fpr=D04F657410A3C83364675691DCB1F04923B3C43A
 X-Last-TLS-Session-Version: TLSv1.3
@@ -143,34 +142,57 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-_ToElf() assumes `cc -dumpmachine` command will always return a 3 part
-machine name but many cross-compiler can generate longer machine names.
-However a common component is that the first part is always the name of
-the architecture.
-Recover the name of the architecture using the first part of an N part
-machine name.
+The bootgen bintool always builds a ZynqMP BIF, hardcoding
+destination_cpu=a53-0 and a [pmufw_image] partition.
+Zynq-7000 SoC doesn't have a PMU nor an a53 core.
+
+Create two different BIF files depending on the SoC (Zynq/ZynqMP).
 
 Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 ---
- tools/binman/etype/xilinx_bootgen.py | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ tools/binman/btool/bootgen.py | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/tools/binman/etype/xilinx_bootgen.py b/tools/binman/etype/xilinx_bootgen.py
-index 70a4b2e2429..3fe1eeea5d6 100644
---- a/tools/binman/etype/xilinx_bootgen.py
-+++ b/tools/binman/etype/xilinx_bootgen.py
-@@ -143,8 +143,9 @@ class Entry_xilinx_bootgen(Entry_section):
-         gcc, args = tools.get_target_compile_tool('cc')
-         args += ['-dumpmachine']
-         stdout = command.output(gcc, *args)
--        # split target machine triplet (arch, vendor, os)
--        arch, _, _ = stdout.split('-')
-+        # Split the target machine tuple and use the leading field as the
-+        # architecture of the target.
-+        arch = stdout.split('-')[0]
+diff --git a/tools/binman/btool/bootgen.py b/tools/binman/btool/bootgen.py
+index f740381b704..ffa0ccd89da 100644
+--- a/tools/binman/btool/bootgen.py
++++ b/tools/binman/btool/bootgen.py
+@@ -48,12 +48,15 @@ class Bintoolbootgen(bintool.Bintool):
+         the same: load bitstream, bootstrap u-boot.
  
-         spl_elf = elf.DecodeElf(tools.read_file(
-             tools.get_input_filename('spl/u-boot-spl')), 0)
+         Args:
+-            arch (str): Xilinx SoC architecture. Currently only 'zynqmp' is
+-                supported.
++            arch (str): Xilinx SoC architecture. 'zynqmp' bundles the SPL
++                together with PMU firmware into a signed boot image. 'zynq'
++                (Zynq-7000) creates a signed FSBL/SPL boot image without any
++                PMU firmware.
+             spl_elf_fname (str): Filename of SPL ELF file. The filename must end
+                 with '.elf' in order for bootgen to recognized it as an ELF
+                 file. Otherwise the start address field is missinterpreted.
+-            pmufw_elf_fname (str): Filename PMU ELF firmware.
++            pmufw_elf_fname (str): Filename PMU ELF firmware. Only used for
++                'zynqmp'; ignored for 'zynq'.
+             psk_fname (str): Filename of the primary secret key (psk). The psk
+                 is a .pem file which holds the RSA private key used for signing
+                 the secondary secret key.
+@@ -107,7 +110,15 @@ class Bintoolbootgen(bintool.Bintool):
+         _auth_params = f"[auth_params] {auth_params}" if auth_params else ""
+         _keysrc_enc  = f"[keysrc_encryption] {keysrc_enc}" if keysrc_enc else ""
+ 
+-        bif_template = f"""u_boot_spl_aes_rsa: {{
++        if arch == 'zynq':
++            bif_template = f"""u_boot_spl_rsa: {{
++            [pskfile] {psk_fname}
++            [sskfile] {ssk_fname}
++            [ bootloader,
++              authentication = rsa] {spl_elf_fname}
++        }}"""
++        else:
++            bif_template = f"""u_boot_spl_aes_rsa: {{
+             [pskfile] {psk_fname}
+             [sskfile] {ssk_fname}
+             {_keysrc_enc}
 
 -- 
 2.56.1
