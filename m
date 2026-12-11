@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21179606A31D
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 16:54:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9469606A31D
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 16:54:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=z7ciEwfy;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f7FfYDwq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EyRhMWIy;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YSgHrGte
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id EDA8B40C32;
-	Fri, 11 Dec 2026 16:54:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B0AF581E62;
+	Fri, 11 Dec 2026 16:54:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0EgB-igL2POY; Fri, 11 Dec 2026 16:54:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 28B2040744
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797008045;
-	b=Qj93OH+o4SsnOv4SINTnGVcnEDtLdeyhzb4MR/tlp7DH8N9rJldyfbGWymp0lo0894r4
-	 Rinel2T1HBYDP/AFN7nXp4KD2c++env3UHV6BB2FsJwd7/c263oa0ZT6bzt4v0vPjKTZO
-	 jAgqu0g3PplIjjgVUny8kYkBfMct+hiM1vRBzF4MNO7JPkHzUFzHj054eTA6MI/sPuuaw
-	 J5rZbJQCQgsGXDPiE1kjaNaRsyEda+mjge/EFj0NFTcppEMbncMQ7pfEmeLxq0DHhufQG
-	 vAjFlb3zZQTdTlW3jw2zaAwkZnZkcF1NG/DFiG/87KVw9TIryQEj29N3cdL9nYTS2sA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FGjPZBwLnClR; Fri, 11 Dec 2026 16:54:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B98DE812E7
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797008046;
+	b=MlBjqIDl/DuxI8eo7dApgZh89KGFuTc/000W5xaEcnDj/53P6V6jBA/f25ATERGmPeVd
+	 3GnDy3JYMdpBVzpBDn+keJpoNUxgbQ0Ol2QYal7AYoNNrQF20lmdFktSlJyFUoEnTmCSC
+	 fee4DKIQzX85PSVHnYNZtl68RMKprdLzpjp4tm4qScgAeXiZ/HxRr1EYK1sBSqds5k8EH
+	 OKseNwOKalY+HPj2jXD0d7ayqGTLafpXVuRpV0qadOZ+AJ3xAP7SV8uolLPgukV/m1j+g
+	 WazED1wNL6ot57pW8WZngSUJmPblKWYHQWmFYUi7klKCC51eT2/c7AIJgnjjwwEP/dg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797008045;
+	c=relaxed/relaxed; t=1797008046;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,112 +33,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=NM4cAMqD2v2Xr4dhydDMIOpS+ne+FIdLjUVkwpBCzlM=;
-	b=cogmHWCKc/0/CZNtCkXSCKQtMHlfbkyxdOfk6whyEpC3D/j4zvmfb5hAUNoNgPihj+Iv
-	 98Z1vMyI+pv3HjWnCHx1vZmtBQLtwMX1aoG96dvdQ7PVAGLcbtYenzF0vVQ9GCB3E0xHx
-	 92uULtZ0x6d9C+rDaT5M5+O7a77qDdMJmWO/69i62P1EWcG1dAXU0Odb49lt4ZXl36A4s
-	 lkaDhSaBRkNm8vIAGVmC0fdrHueRtlgzXJ2fe+SSlwOh5SuiCV5PP14aAjcXXV1ZDt6pt
-	 13y1t6NywIJD0/Zy5x6uO2nd1Q71X3tr/pan6/lmZ4ZNKvNSU8Fw312DD4k/G5equJw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=FbcjfGqRG+/vb+BtA7u9Y9eZg6Z8Xs9NzODugcQy8mM=;
+	b=IVlWHBYnCS7ueNAfGQkePMhs3/SpQSFkQPCJbwNpgm7PrXSXtog63o3RROan8WHeQlhW
+	 QkBXY+att+vtwWAOjOPZBfak8EIS8Fq2CFP8BUFTquuPPptofZt+1OwoGdz76gRtMCtyz
+	 T1DVJ05PQ3C6USWMos/mpb30Hu+89rishq3lwXa6++8Goh4EkzVuBO0Q8YYXcg2HYvN6E
+	 0Wy55v+KPIxDvb9PNgZyfNxgktjoNP2BHlCwMKbZOgA76zOh9t/32L66ueC3deg6to5ML
+	 n+pSPhcDw6H/FqUJ1Ey4u44j75Vmo0Y4s+K9pUBExLf/LTNOeLMklh+mtxGEdM4oPYA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797008045;
-	bh=NM4cAMqD2v2Xr4dhydDMIOpS+ne+FIdLjUVkwpBCzlM=;
+	d=lists.u-boot-project.org; s=default; t=1797008046;
+	bh=FbcjfGqRG+/vb+BtA7u9Y9eZg6Z8Xs9NzODugcQy8mM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=z7ciEwfyxoGjcp9yk3B9mc231tJ2iM0654rOVuqwVxY+sEZJTMQR6Y0j6hZDE3+nu
-	 p60ajsqXWEdVROwLEfWh/eLWqtuSxRG/tMGGpjvN+rLO+Pw97EWyPsPHIFsI4h8AtG
-	 wFxgDqGloH1yPqHEzWRl7/PJp3z2fdl7eIr5M9Zmnm43Pjnm+LfY9WWbD/tTXfkFPv
-	 r00F0SiEXyFV67GRj30jI5ANCPW7+oNEsgc1lCBUI4YDD8mx5VpgaAwNvzfPk5LgqD
-	 U4cMavHviDxwUKdtxR9Lh7sLj0Y5GXrIjVLOZe6xLawRDEOz8sQ99bas7/DW6wh0GY
-	 28YaTvaBLzflQ==
+	b=EyRhMWIyRdB3qYQ4FAD9ijUclUc3cH0ptDu8TNfc3vKDZ2rw9h1JYqvpcVm7fBoCs
+	 4c5hNMvFLzjFaSkNEpFiyUR/EKyMpXCfIhom+JqjUS1pq1rNE0g9MORAJjZ0iua/ME
+	 pLiTdZ4OYUMxuRal6syFSmZOAvqQHf87JmtKBR/vz7j2L4ejtlhbt/07fFwpzYKQhV
+	 4XQ6ggvNQAGKRZcfD/ZBoz8aMJCBPP9nEcCDmieEO+MF10BE1c76bNYFKKhJLBUOaE
+	 VcRWE7TAD4sSr8bgBL5mJiWN8jmzrbKQOfhboBXl8+EawpC+hI+JLQQiS3ZLDbM/m4
+	 FT1Q5fm2xZBMQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 28B2040744;
-	Fri, 11 Dec 2026 16:54:05 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 434BFCC4
+	by smtp1.osuosl.org (Postfix) with ESMTP id B98DE812E7;
+	Fri, 11 Dec 2026 16:54:06 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A8F562FF
  for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:53:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 27D22812C3
+ by smtp4.osuosl.org (Postfix) with ESMTP id 99DCF406AE
  for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:53:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n9eBPUB12j-x for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 16:53:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F1025812FA
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c33"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 87Um99j9vDbq for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 16:53:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C800E40554
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::c34"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c33; helo=mail-oo1-xc33.google.com;
+ client-ip=2607:f8b0:4864:20::c34; helo=mail-oo1-xc34.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=f7FfYDwq
-Received: from mail-oo1-xc33.google.com (mail-oo1-xc33.google.com
- [IPv6:2607:f8b0:4864:20::c33])
- by smtp1.osuosl.org (Postfix) with ESMTPS id F1025812FA
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:53:57 +0000 (UTC)
-Received: by mail-oo1-xc33.google.com with SMTP id
- 006d021491bc7-70b875f6f13so1276494eaf.0
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 08:53:57 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=YSgHrGte
+Received: from mail-oo1-xc34.google.com (mail-oo1-xc34.google.com
+ [IPv6:2607:f8b0:4864:20::c34])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C800E40554
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:53:58 +0000 (UTC)
+Received: by mail-oo1-xc34.google.com with SMTP id
+ 006d021491bc7-717080a2d50so1490020eaf.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 08:53:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797008037; x=1797612837;
+ d=baylibre.com; s=google; t=1797008038; x=1797612838;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=NM4cAMqD2v2Xr4dhydDMIOpS+ne+FIdLjUVkwpBCzlM=;
- b=f7FfYDwqVKmPahlAXRpPoyB6N540t+4iI/rQ/ffInbd8mKq0I5ysORVqeAF26Q1rIr
- 13CO5XyJ8fSeW5KOUV9RFZnjgxeu0ph14zENHD1FgKVik5+Pq5piHOUC6PAnbH5pOE6q
- 37aIS+fdRVDDpbzX9FGUzT128NuC0I54aJWJhmBn7HsOajjIACwOXw+akv3xo4RV9/dB
- EG6iXXF/Xd7qT8nFMdVDf0dha4MepkKrlB/dCg5jt4H1njwKC5MyLWKYeb2xx7iJP/AV
- I88Db94uU9om+asoy0f+OtxgIvgxoQzKhH1Exset2+5Kgwu84UNMwCHEFuB4K5NtJA4B
- v24A==
+ bh=FbcjfGqRG+/vb+BtA7u9Y9eZg6Z8Xs9NzODugcQy8mM=;
+ b=YSgHrGter/uFcNyyAUQkWZBzM1IGBFe9mk5XFnVdQfRlu/GbU760yhcJk12jb+UE8f
+ bzplrDWInUo3Y7b3U6oKJ5tOe+bpxfZuesMFNtK/XT/c2/iZIyEF3sfvg82CmlKwTb2t
+ baRG9UiuGS9oSE9UgoviBqqkTllMUVAzQrwoPLleEpeSxG1Ql0XKzApsqnsvNln7SjDu
+ cNsfNxabx1YBzPEXRTtPGV0czW69FMiQKh8o0cSMS3oYf6ijpZmtufQDpUQ/cGlcOhkf
+ zpYjkhfZ/IHsAQZw185/DVV6pg1xVFWxSxXhsNvb2CfOntUOcKt1d2qWRGd28ySEVo9t
+ tRhQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797008037; x=1797612837;
+ d=1e100.net; s=20260707; t=1797008038; x=1797612838;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=NM4cAMqD2v2Xr4dhydDMIOpS+ne+FIdLjUVkwpBCzlM=;
- b=tPHvYVt3BD8XPfp1lMZ/SAbdKcjEYM9dm33mz0Vfikmak8uZH+GxosagjKcVdbFxYw
- h+mvJbRwsydQ4mGP31/hVyYp68qj18sfVKq6MvF9gTIzBvAkPzTUDAfKpwA5ia/cdWQB
- FsLaJfqP8GLcnDWLFCnKvBxAZMEhxmsoypM02WPH5plU1zmP06DV4+HIOaaMtcbLe3SF
- J1Wf4TZn0Cy62UW/VSHxpTWSNWmkvprbKiG7TNLV3TKIzftMFEgFsFPxe7LZvHLjdM9I
- TD6s+VtNi9p/aMnl+zXD3NiQelJXMB+DMpr6S62+nzje+XHRoJ5eq48wXFPrlxQ0rDk9
- WDxg==
-X-Gm-Message-State: APuU4Z/0Yqk0AVcDLSh0A6jk82rEx2QuXn2LzZYEInKDYqEqeDWQgFZL
- IXA7A5j1UnbBlpwcLDEphPOA3xpYbbT2SH+SpWMALL1tEj1LXDUX1iOU8a21BLKCwRE=
-X-Gm-Gg: AZFdTZcwpSFVHdjiLOC5f5TCKfu2vN86I2pvmzwJCam2ohjG9woCyi+OzMmWYyfzpzR
- DW33AZHvuH9+SjyK28JnyNSCi/WhjR2u0Lym36YaQp5w9BKUe67hYmWgSSxpjiBBu2GWRznm93Z
- 7JyfliJKGniOoH1SmAVKEhf3BrqHKs2wPlP6dEng2Fnqbzt+8f+UDcs0QKdQwBtSF0FS7R+HB3g
- N5ss+nfWUfpi+iQLVVL9I3gudSDf3KmtmymykjhAvxwdku3q8x/j8Xc7WqLnYEsDX3ajIBX+Xub
- yJwoqE8Mqtg8mstnd682tSuhhJAV21HSiQlREkJi6P9Y4uFyWITBR41NFLw3Yz3D5BQyUxtg4oH
- f1uSpBruzPzJ9F8JIfloeVEabKqI1DKfisZAMDF/3Ge5uFjsKif+iWwxeCaAjuVLA4zYM8uz+vE
- CBLiyJohHfoyoDnegCdh+MpdJFEGv8HESedPIeNO/bcJ293nP2qg1ECnZKHkDVQBrlt8CEOe1Cw
- uqd3Cq343Z50g5dM+ZKZIZ5rLSO0s1RAvqzjfslEw/ONolhYeC2+LgvtG0S4FaxWsaU7lXhBocU
- fhgrOUS5xFQW0l0j3pApl+2ALGCiCm3WnVfARixFyi06q7Xte5coCho=
-X-Received: by 2002:a05:6820:f027:b0:6fd:4277:16e7 with SMTP id
- 006d021491bc7-71c4cf03896mr2528539eaf.23.1797008036625; 
- Fri, 11 Dec 2026 08:53:56 -0800 (PST)
+ bh=FbcjfGqRG+/vb+BtA7u9Y9eZg6Z8Xs9NzODugcQy8mM=;
+ b=RPy8WLD+96ch0MfzEtR3EyzuWDvYTfS+9su62VZVtDFVbkvFV9YKUDUL6P1z6XAgfa
+ 2XHN2a+EtlFgkZfpm0/zQVIK94KUUJ0pa8gD3Y8FAHXFzh1qx5lIlxiURXRYCXg3G9Hp
+ knO1ASqS4LBgKm5jKgOlOFKUtW5bCFpixIvyCETQ74XuBQm4sGhJL3mnMzIZ1UwUTMm5
+ ARRmmszl+ZspITMeXl1239uFyC2JJy6rRWM4RJThsnOOvvENlK2VHSnx2IuldlJ9KxRw
+ kTvQyerEGMfpxnnRf1D+vmDJMFFa8V0Urwu4TRf9gJiMKMlBWzmFDdT8tzuwS8Is2DhR
+ 2pHg==
+X-Gm-Message-State: APuU4Z+ps0NYJn6e/gZzirOfljxWqbT8oCL6SBRHF4aZQZjCsl2wroPh
+ g+FJpHz30N+3wcuCtPivcjDA8M/MO/Yc/O46YLyzlinSb8bQyYLmdpqUuqeIp8ecvk0=
+X-Gm-Gg: AZFdTZc5COiCXe1GR2nAA1WOdgcqGNRUNqbQlJDY5vqib9y/2snXPh7ixMLykeGxpKw
+ y1fDjY/BhOAi9d6asYzIX+gDOTi9alGSAKu+7AchcWijSGuD5O/AEOalmWyDOm85Ev9hXbD1UI+
+ K4X163qrY4o5ZRYwhvj26jU2Plfpa60qwmvGsq//K0E1b807M8wfq3rwe98LJ74uGX+RgTXRzvU
+ yhpsTWPG64VXp0sfcPbDcfaPPY7dyXIeMqKHgax9+SEGjzlEveiozH3eAq2EtvariW13gyxWilr
+ l79avHz0KnIOR0v7mpxPr6swn8cOhTElWLJ1gENKz144UBtSPHZX4lL2EWvGZ9XJBEiMIaY0SrA
+ zQCEcO6nhl9HNKPA95+zhRNa0pJvgWiSfR8NZggR59qCBpM26J9sMVihKgf5l9nbskFFvyoF8ZF
+ Rl3CzwYfgDoqcrYLV1FkfSfcfqkcVpUXgXhGK+QGuiSY3DqMOa3ZgjaWicf8QkwHTx9SimHHYE9
+ FuPQY3hiKRL3kQ+eN2vrt7Bq/K7Zn0UQfCvsvgrrwifl/UQ7B9Uju7w0iquvxh4j1gnSb10qKHl
+ tKKvm8z4FMHGwhArIAsoDsbbKF4YQk/692E287/hKW8vDnaWRzlKXJ9q6RBXHTE10nFp5A7BYY/
+ i
+X-Received: by 2002:a05:6820:2904:b0:71b:911c:9d6c with SMTP id
+ 006d021491bc7-71c4ceebe0amr2502071eaf.26.1797008037702; 
+ Fri, 11 Dec 2026 08:53:57 -0800 (PST)
 Received: from [127.0.1.1] ([2600:8803:e7e4:500:508b:5afc:8cc2:e618])
  by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71c507bcca3sm2137715eaf.9.2026.12.11.08.53.55
+ 006d021491bc7-71c507bcca3sm2137715eaf.9.2026.12.11.08.53.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 08:53:56 -0800 (PST)
+ Fri, 11 Dec 2026 08:53:57 -0800 (PST)
 From: David Lechner <dlechner@baylibre.com>
-Date: Fri, 11 Dec 2026 10:51:57 -0600
-Subject: [PATCH 7/8] board: mediatek: add Banana Pi BPI-R4
+Date: Fri, 11 Dec 2026 10:51:58 -0600
+Subject: [PATCH 8/8] doc: board: mediatek: add Banana Pi BPI-R4
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-mt7988-bpi-r4-v1-7-92c9dd8019d9@baylibre.com>
+Message-Id: <20261211-mt7988-bpi-r4-v1-8-92c9dd8019d9@baylibre.com>
 References: <20261211-mt7988-bpi-r4-v1-0-92c9dd8019d9@baylibre.com>
 In-Reply-To: <20261211-mt7988-bpi-r4-v1-0-92c9dd8019d9@baylibre.com>
 To: Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>, 
@@ -153,17 +154,17 @@ To: Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>,
  Sam Shih <sam.shih@mediatek.com>
 Cc: u-boot@lists.u-boot-project.org, David Lechner <dlechner@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3307; i=dlechner@baylibre.com; 
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3794; i=dlechner@baylibre.com; 
  h=from:subject:message-id;
- bh=Ua8YKOxejSOXqrjqWHE9CccNr72T8Qlsut3PY7ZWr0E=; 
- b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrHCqQsBcm4t6YvpafG1PRTh/fsdRv12ybIkpp5
- ZCvTFb07KWJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxwqkBYcZGxlY2huZXJA
- YmF5bGlicmUuY29tAAoJEMLMIAH/AY/AYlwH/3t+bj0RyGCTaE0BSWTdVUg5vvACwofQu7/d/Tc
- WZsAAQEI8y8/K6E6Whqd6/ifdk6hMsAzU7zmvw2K+e6nakIOufMUptPUusCFSFc9fCq7EmLPmTR
- amuXc8VJj58sgHYCOpWpNjBy3SeTWqm3aLXHQxGm2foLldex3nApP0hunuBoAOjj3fsJAl0b/vD
- rYUfxpZg3dlEXccdCRH8crGDkSH6JXVVQJoKX0nIJtppRF1EFT1XyagjjDHIAWbe5+NN0qSMZtz
- DEP3e3r9PqsT7ex3lkrjYqoPyL9ewt2A12Nqlt8h6Lh05HjFN9q+Jx4eqk0DiL8xaDVyPlEAmLZ
- +ZGs=
+ bh=868JjJtHnBE5z6nKjJv0bkTOFekbxZGTafONrsnRuAc=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrHCqUR06DezkMWMBfW5NAl/YBbKvW/i6spAgof
+ xKaJk/BN1WJAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCaxwqlBYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/ATJsH/RS2WDGSAnDlAe5s3e2+vFY6hX1lpMGdJc5fGs4
+ qwuVjnMjz29a4WcXnnsZ25VBxmkt7w9nyWPJ3/0YxrHi6S3v9LgxD9SZVB+SM+EC1GsTMYUIeNI
+ ilcpkAFcBs7ySHxgvHGDPkYZZ+6uv1BbU4tFiCVGTe9an2Y+5eFgyDO690BpjdW69ePhJcUI6Wj
+ D63mF8Ay4vqYa7+vbCO/zpELcbSOOmB5184VzNAtN0QQY9aIc8P5luWxiHH0YZ7ETo31eeZzx/j
+ yGPa7CciVK9t6ZsHJyiT7+9VVng9yXXaGMgyppid1gPgiSdaEViYk6DIW6rHg9UwbySPolhXcdd
+ b6To=
 X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
  fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -177,113 +178,110 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a defconfig for the Banana Pi BPI-R4, using the upstream
-devicetree. Add config fragments for the SD card and eMMC variants,
-which apply the matching upstream overlay to the control devicetree:
-
-  make mt7988a_bpi_r4_defconfig bpi-r4-sd.config
-
-The defconfig alone is for booting from SPI-NAND, where the MMC
-controller is not used.
-
-The environment is not saved anywhere, so that the environment
-partition of another U-Boot on the same media is left alone.
-
-Ethernet is not enabled yet, since the driver does not support the
-upstream devicetree binding.
+Add a board page for the Banana Pi BPI-R4, describing the boot chain,
+which configuration to build for each boot medium and how to package
+U-Boot in a FIP.
 
 Signed-off-by: David Lechner <dlechner@baylibre.com>
 ---
- board/mediatek/mt7988/MAINTAINERS        |  6 +++++
- board/mediatek/mt7988/bpi-r4-emmc.config |  1 +
- board/mediatek/mt7988/bpi-r4-sd.config   |  1 +
- configs/mt7988a_bpi_r4_defconfig         | 45 ++++++++++++++++++++++++++++++++
- 4 files changed, 53 insertions(+)
+ board/mediatek/mt7988/MAINTAINERS     |  1 +
+ doc/board/mediatek/index.rst          |  1 +
+ doc/board/mediatek/mt7988a-bpi-r4.rst | 62 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 64 insertions(+)
 
 diff --git a/board/mediatek/mt7988/MAINTAINERS b/board/mediatek/mt7988/MAINTAINERS
-index c7e30342e5c..91317e4f776 100644
+index 91317e4f776..2eb1d5db66c 100644
 --- a/board/mediatek/mt7988/MAINTAINERS
 +++ b/board/mediatek/mt7988/MAINTAINERS
-@@ -4,3 +4,9 @@ S:	Maintained
- F:	board/mediatek/mt7988
- F:	configs/mt7988_rfb_defconfig
- F:	configs/mt7988_sd_rfb_defconfig
+@@ -10,3 +10,4 @@ M:	David Lechner <dlechner@baylibre.com>
+ S:	Maintained
+ F:	board/mediatek/mt7988/bpi-r4-*.config
+ F:	configs/mt7988a_bpi_r4_defconfig
++F:	doc/board/mediatek/mt7988a-bpi-r4.rst
+diff --git a/doc/board/mediatek/index.rst b/doc/board/mediatek/index.rst
+index 21f01ec88ad..106fe1ba27a 100644
+--- a/doc/board/mediatek/index.rst
++++ b/doc/board/mediatek/index.rst
+@@ -7,5 +7,6 @@ Mediatek
+    :maxdepth: 2
+ 
+    mt7621
++   mt7988a-bpi-r4
+    mt8188-genio-evk
+    mt8189-genio-evk
+diff --git a/doc/board/mediatek/mt7988a-bpi-r4.rst b/doc/board/mediatek/mt7988a-bpi-r4.rst
+new file mode 100644
+index 00000000000..40d96c10eb2
+--- /dev/null
++++ b/doc/board/mediatek/mt7988a-bpi-r4.rst
+@@ -0,0 +1,62 @@
++.. SPDX-License-Identifier: GPL-2.0-only
++.. Copyright (C) 2026 BayLibre SAS
 +
-+BANANA PI BPI-R4
-+M:	David Lechner <dlechner@baylibre.com>
-+S:	Maintained
-+F:	board/mediatek/mt7988/bpi-r4-*.config
-+F:	configs/mt7988a_bpi_r4_defconfig
-diff --git a/board/mediatek/mt7988/bpi-r4-emmc.config b/board/mediatek/mt7988/bpi-r4-emmc.config
-new file mode 100644
-index 00000000000..54ebbfb90be
---- /dev/null
-+++ b/board/mediatek/mt7988/bpi-r4-emmc.config
-@@ -0,0 +1 @@
-+CONFIG_OF_UPSTREAM_CONTROL_DT_OVERLAYS="mediatek/mt7988a-bananapi-bpi-r4-emmc"
-diff --git a/board/mediatek/mt7988/bpi-r4-sd.config b/board/mediatek/mt7988/bpi-r4-sd.config
-new file mode 100644
-index 00000000000..fdba49b7ce7
---- /dev/null
-+++ b/board/mediatek/mt7988/bpi-r4-sd.config
-@@ -0,0 +1 @@
-+CONFIG_OF_UPSTREAM_CONTROL_DT_OVERLAYS="mediatek/mt7988a-bananapi-bpi-r4-sd"
-diff --git a/configs/mt7988a_bpi_r4_defconfig b/configs/mt7988a_bpi_r4_defconfig
-new file mode 100644
-index 00000000000..5b3a9e6d79f
---- /dev/null
-+++ b/configs/mt7988a_bpi_r4_defconfig
-@@ -0,0 +1,45 @@
-+CONFIG_ARM=y
-+CONFIG_POSITION_INDEPENDENT=y
-+CONFIG_ARCH_MEDIATEK=y
-+CONFIG_TEXT_BASE=0x41e00000
-+CONFIG_SYS_MALLOC_F_LEN=0x4000
-+CONFIG_NR_DRAM_BANKS=1
-+CONFIG_DM_GPIO=y
-+CONFIG_DEFAULT_DEVICE_TREE="mediatek/mt7988a-bananapi-bpi-r4"
-+CONFIG_TARGET_MT7988=y
-+CONFIG_SYS_LOAD_ADDR=0x46000000
-+CONFIG_DEBUG_UART_BASE=0x11000000
-+CONFIG_DEBUG_UART_CLOCK=40000000
-+CONFIG_DEBUG_UART=y
-+CONFIG_SYS_CBSIZE=512
-+CONFIG_SYS_PBSIZE=1049
-+# CONFIG_BOARD_INIT is not set
-+CONFIG_SYS_PROMPT="MT7988> "
-+CONFIG_CMD_CLK=y
-+CONFIG_CMD_DM=y
-+CONFIG_CMD_GPIO=y
-+CONFIG_CMD_PWM=y
-+CONFIG_CMD_MMC=y
-+CONFIG_CMD_MTD=y
-+CONFIG_CMD_WDT=y
-+CONFIG_DOS_PARTITION=y
-+CONFIG_EFI_PARTITION=y
-+CONFIG_PARTITION_TYPE_GUID=y
-+CONFIG_OF_UPSTREAM=y
-+CONFIG_CLK=y
-+CONFIG_MMC_HS200_SUPPORT=y
-+CONFIG_MMC_MTK=y
-+CONFIG_MTD=y
-+CONFIG_DM_MTD=y
-+CONFIG_MTD_SPI_NAND=y
-+CONFIG_PINCTRL=y
-+CONFIG_DM_PWM=y
-+CONFIG_PWM_MTK=y
-+CONFIG_RAM=y
-+CONFIG_DM_SERIAL=y
-+CONFIG_MTK_SERIAL=y
-+CONFIG_SPI=y
-+CONFIG_DM_SPI=y
-+CONFIG_MTK_SPIM=y
-+CONFIG_WDT=y
-+CONFIG_WDT_MTK=y
++Banana Pi BPI-R4
++================
++
++The Banana Pi BPI-R4 is a router board with a MediaTek MT7988A SoC, 4 GiB or
++8 GiB of DRAM, a 128 MiB SPI-NAND flash, an 8 GB eMMC and a microSD card slot.
++The eMMC and the SD card slot share one MMC controller, so U-Boot uses one or
++the other.
++
++U-Boot uses the upstream devicetree, ``mediatek/mt7988a-bananapi-bpi-r4``. The
++storage on the MMC controller is described by the upstream
++``mt7988a-bananapi-bpi-r4-sd`` and ``mt7988a-bananapi-bpi-r4-emmc`` overlays,
++which a config fragment applies to the U-Boot devicetree at build time.
++
++Boot chain
++----------
++
++U-Boot runs as BL33::
++
++   BootROM
++     -> platform BL2
++     -> Arm Trusted Firmware-A (BL31)
++     -> U-Boot proper (BL33)
++
++The BootROM loads BL2 from the medium selected with the boot switch SW3. BL2
++initializes DRAM and loads a FIP containing BL31 and U-Boot from the same
++medium. U-Boot proper is linked at ``CONFIG_TEXT_BASE``, ``0x41e00000``.
++
++Each boot medium has its own copy of BL2 and of the FIP, so build U-Boot for
++the medium it is installed on:
++
++===========  =====  =====  =================================================
++Boot medium  SW3 A  SW3 B  Configuration
++===========  =====  =====  =================================================
++SPI-NAND     0      1      ``mt7988a_bpi_r4_defconfig``
++eMMC         1      0      ``mt7988a_bpi_r4_defconfig bpi-r4-emmc.config``
++SD card      1      1      ``mt7988a_bpi_r4_defconfig bpi-r4-sd.config``
++===========  =====  =====  =================================================
++
++U-Boot does not use the MMC controller when it is built for SPI-NAND.
++
++Building
++--------
++
++For example, to build U-Boot for the SD card::
++
++   $ export CROSS_COMPILE=aarch64-linux-gnu-
++   $ export KBUILD_OUTPUT=build
++   $ make mt7988a_bpi_r4_defconfig bpi-r4-sd.config
++   $ make
++
++This produces ``build/u-boot.bin``, the BL33 image. Package it in a FIP with
++BL31, for example with the ``fiptool`` from Arm Trusted Firmware-A::
++
++   $ fiptool create --soc-fw bl31.bin --nt-fw build/u-boot.bin fip.bin
++
++Install ``fip.bin`` where the platform BL2 loads the FIP on the boot medium.
++
++The environment is not saved, so that the environment of another U-Boot on
++the same medium is left alone.
 
 -- 
 2.53.0
