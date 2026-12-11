@@ -2,124 +2,116 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EE9D606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 11:14:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E637606A31D
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 11:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=040wTFi9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geOSkmqo
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OUnvAQXq;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=M4WWp8H4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5C0B960884;
-	Fri, 11 Dec 2026 11:14:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4E5BE6081B;
+	Fri, 11 Dec 2026 11:18:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XVZz8xNTP--e; Fri, 11 Dec 2026 11:14:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 563B760632
+ id PZseqgOZwTeb; Fri, 11 Dec 2026 11:18:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7D9B6608A8
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796987655;
-	b=Ul6VfWzkSl1qRdozNMk1J8qgI9zbNDYjPOEgyaWjKMHzipGBOcxUFY0gDSKkmUWRtYuX
-	 7QQb2U2NcYgSMcJ3O9FS6RP8thMlWU4dV62qLXeZLbNjoM5hCmCmLZlGhrqhxtk8qV/0Z
-	 9wKn5tnZjRb94wP38zMah7/BLlhlZDanqJbka/rJsYq4WifYb3rV8MqnuxcWWkyL/RCdN
-	 s9e3WJ3QmIa+id/coYMESoDHSX6b4fcvhMfyqXShi7TKniGBldrk8EAHwPghR14KQ9MGl
-	 /h1Es27hslKLKSpAko0xEqr8ZwIsiFn3X+OjgL/kP1zSZTzfWTZf2zKF9kz0Io6zSrg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796987893;
+	b=OqaDSQmw1VX9MjDISaxY0k5+FxTB65C1z8h/JUioGfnEhOnG4l2IHDIHxzQXL9c8R8Wn
+	 tHiVxsbcZ+aqLIychKXmqo7ld/BXF6k73l6NNEeBESwnsS6TqrEo4G5I83TGT4TY/tej0
+	 8iEI67YCjEiBBFfAFJR/OyREc0iT+Yzq4teue74QyDYWr4a8Kph6sTJqk71hrF2AHC+yW
+	 F6fTSxy7v9hWrxLtUdcn5jZmZld0akcux1mkLF5jtjxEGIUrGoNwjFuGHZVaxpOmdOjCM
+	 vImVeWKiAeT13hNGtTys83n1Knc5ZN8ad7E3NBAHb0reFNm+qJeVoKVtZ8tQk+Og0rA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796987655;
+	c=relaxed/relaxed; t=1796987893;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
+	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Wqs6fhnaJxElR4xX8ajD0UtcmhMabKQb/V9aPY+ykN0=;
-	b=h/fMN5B+7m7Kdyxn7v3hgc5c5fgBFYulpCdn3PK+8pSNzSIlvXcOoyWap0dq16lYjT1l
-	 V0yk4jIlVauoM6tLfufQnPmVYe8UXpAev/SziXRg6cM81y0X1Mc0NM+qhk81kgjJ1D9mq
-	 mo6uVBP0w6pHn8tG3qpB7+fwPQLtMvrhhlVbLv4M8naVy78cAl5jWiMOp4D4spJ9rbeAQ
-	 lLYOebmRvtq83Jzs5vq316k7cGiqAyj5S9OdsV7B8bLFU2PpnkCgH5LyBy+09vYLe48/b
-	 b0AJrV9HyljZ7zFYpYhgNOWlyJ2jAKbRSUw5H2iHTw12SawaKq8XlKXfGw900R2/KbQ==
+	bh=uKyTol2+Tu6MPz3XRnAlxYWbFS2rOQfsWl/l7MLs/b0=;
+	b=d8Cdy9cRsbwLiFfZdwFFH0cXozNZC70NPVEw7PNyA+ZHovImw6E0/LLwAi7WDuOw63rB
+	 n6KYyhtPaoVmHTYqMj5ephNsgwXoECqXuT0MLqjcFvo0kB5UxSZl8t+ZNbJmIInO048Vn
+	 YGtU7MsIsSDAftOquT6LY5+/gZ/lXzNSEvWm/Phg5ZdegSC/mgHqOVDVsEnahZWP6yL2k
+	 1TqwahA8jEHD17c1yyQYLn5cljZu8Chahpj/Sdfo9P2bNhFPfQvtZYJJooHV0+C0SGcp+
+	 0hCE/e5W5pjEax9r4SFIOtFuJHFkRJHL3Vo17MuJurjLjbQRM4E1Wgp9ROnHINXF3lg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=M4WWp8H4;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796987655;
-	bh=Wqs6fhnaJxElR4xX8ajD0UtcmhMabKQb/V9aPY+ykN0=;
+	d=lists.u-boot-project.org; s=default; t=1796987893;
+	bh=uKyTol2+Tu6MPz3XRnAlxYWbFS2rOQfsWl/l7MLs/b0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=040wTFi9xkL3RCy7Vp/Hagvi0dnN61fchWyFA6lTLYq/YXkm5U8KsgRxaz5wj66Vv
-	 AVUDnttH4pRYzZcKcxGOIMIlslQEtFIhBb0eTlakA4lXEJJi/1iGql0r8RapIARF1U
-	 m+2DDa870i7ZVky0XMEJFpdo3M05YFJg7T1yUw/wPC2uAYcuQzZEhZSWKhPIJNKO3W
-	 I5hOTWqLWOmRRU4BIHcnNmUH127lyF2nA0C8BSkhiUOYqVhbi94Q9/JSVlr6rG+PuI
-	 OrOuAXmeyJCaFfRSkE6Ztr9Cum4IdgWAh31CnhYnZD7EAwmIoMwjypq8bmZ5Yh1yXn
-	 5uc9LuK54/oPA==
+	b=OUnvAQXq8yStlVePmhQbEplmNGmEwxKAHBTA3SdUBCzidetZpA5vMoypvHZBIh6Ez
+	 MGbn2RWXmuMHxv8gj3SK/wUSRgzzPf0deIMjpxA34fysvJ2mlIZuuhYVUCoMrTGfP3
+	 g9dU6hDT/vCpIN2RA3sT7bxPzf8UjUKc5wA6KT/rd5dXFrTUGCTsXTonO4ry8XfjfF
+	 pxcz6lX7pFE799PvIZUcHh7IyssFWUpkh9rImqirYgZtWl/omBMSmQt5w4MB99lSNF
+	 aAtT0iM2c+LyprUlQZi3lH9q8oMut1f/QxgRT+nbuS1CkH38NMQnjw35fGyDEgFnAa
+	 eDbAYnbdw5LPQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 563B760632;
-	Fri, 11 Dec 2026 11:14:15 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8874A372
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:14:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7D9B6608A8;
+	Fri, 11 Dec 2026 11:18:13 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A818225E
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:18:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8570040904
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:14:14 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 99F71608A8
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:18:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tPyTVaHNXSpa for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 11:14:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D693F40902
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=dlan@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=geOSkmqo
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id D693F40902
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:14:13 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 51B4960E9E;
- Fri, 11 Dec 2026 11:14:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDA511F00A11;
- Fri, 11 Dec 2026 11:14:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796987652;
- bh=Wqs6fhnaJxElR4xX8ajD0UtcmhMabKQb/V9aPY+ykN0=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=geOSkmqofvuiUEAKUHAr1OPD3uV17KCMJEeViFM4unOmjVhrh5BVc3XVicGkfzRRT
- 7cHuvx+3rik3C8+6Arh4Snfns/UdxkZ9Y8F8/+7X6qr3Dixty2282kfTUBVDKGDUwe
- sTKj009cGO73VraRY3HPuRwkaFdx/Ad593PxRqfwQ1FHvNVN15CPnAdkaP/QOYhrhn
- O/gfjAkecFYE9mwIngcMA5l+oSTKUJrGKglK4R7d/4xRfPRs9jxDNl38Ab9tPpuqhh
- g6z7beZ/BHeduL3lhixLSZtZIfFykdjfcPAphViVD6Jc3Vz7UpZL874/ClDatr/3+Q
- EkHpzGeESrKWg==
-Date: Fri, 11 Dec 2026 11:14:08 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Julien Stephan <jstephan@baylibre.com>
-Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
- Lukasz Majewski <lukma@nabladev.com>, Tom Rini <trini@konsulko.com>,
- E Shattow <e@freeshell.de>, Neil Armstrong <neil.armstrong@linaro.org>,
- Bhupesh Sharma <bhupesh.linux@gmail.com>,
- Neha Malcom Francis <n-francis@ti.com>,
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
- Quentin Schulz <quentin.schulz@cherry.de>,
- Marek Vasut <marex@nabladev.com>, Michal Simek <michal.simek@amd.com>,
- Johan Jonker <jbx6244@gmail.com>, Tim Ouyang <tim609@andestech.com>,
- Leo Liang <leo.liang@sifive.com>,
- Guillaume La Roque <glaroque@baylibre.com>,
- Trevor Gamblin <tgamblin@baylibre.com>
-Subject: Re: [PATCH v3 6/6] configs: spacemit: k3: enable UFS support
-Message-ID: <20261211111408-GKE230918@kernel.org>
-References: <20261211-k3-pico-itx-add-ufs-support-v3-0-5623243c47e6@baylibre.com>
- <20261211-k3-pico-itx-add-ufs-support-v3-6-5623243c47e6@baylibre.com>
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qxbLjAv352c1 for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 11:18:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A6B916081B
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2001:4b7e:0:8::81"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2001:4b7e:0:8::81;
+ helo=mail11.truemail.it; envelope-from=francesco@dolcini.it;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256
+ header.s=default header.b=M4WWp8H4
+Received: from mail11.truemail.it (mail11.truemail.it [IPv6:2001:4b7e:0:8::81])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A6B916081B
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 11:18:07 +0000 (UTC)
+Received: from francesco-nb (93-49-2-63.ip317.fastwebnet.it [93.49.2.63])
+ by mail11.truemail.it (Postfix) with ESMTPA id B2ED91F9FE;
+ Fri, 11 Dec 2026 12:18:01 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+ s=default; t=1796987882;
+ bh=uKyTol2+Tu6MPz3XRnAlxYWbFS2rOQfsWl/l7MLs/b0=; h=From:To:Subject;
+ b=M4WWp8H4Rj1n1u8Ch0E/XoBC53iQdqi9wsx4b0Ug88nvrQ5zJPtWJk/vT0Y41bEi/
+ oyHHRlXIaZ2711Z1hur916BbSPPzrvHmg2ovLdz2AI6kq+OTuOlY091vIurT73znok
+ YQI43TL8V9p9sfb2r7ji1MQYOgHFXiALFmMr+7WDNih9CVfRHBM9IQy6zqxJmbQxHL
+ UrweQCLY4SCdUW8QB45zVjvj4JXyiabzzw4JNwBifQTfzvmYg+k8BMXDwVVm0s0Yes
+ zUg4fytwfybONtn0uC2DpJlEPfva14Vv6dnzwEtPTJAV7hGSFgRzCWBrC8wx8scGx5
+ wkq7Qh3mfOx+w==
+Date: Fri, 11 Dec 2026 12:17:57 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Peng Fan <peng.fan@nxp.com>, Ye Li <ye.li@nxp.com>,
+ Haibo Chen <haibo.chen@nxp.com>
+Cc: Jacky Bai <ping.bai@nxp.com>, Anson Huang <Anson.Huang@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>, Frank Li <Frank.Li@nxp.com>,
+ Teo Hall <teo.hall@nxp.com>, Stefano Babic <sbabic@nabladev.com>,
+ Fabio Estevam <festevam@gmail.com>,
+ "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>, u-boot@lists.u-boot-project.org
+Subject: Re: [U-Boot] [PATCH 18/41] imx8: add clock driver
+Message-ID: <20261211111757.GA105088@francesco-nb>
+References: <20180528122526.20597-1-peng.fan@nxp.com>
+ <20180528122526.20597-19-peng.fan@nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211-k3-pico-itx-add-ufs-support-v3-6-5623243c47e6@baylibre.com>
+In-Reply-To: <20180528122526.20597-19-peng.fan@nxp.com>
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -129,61 +121,81 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Julien,
+Hello Peng, Ye, Haibo, all
+sorry for replying to such an old patch, it is the only public place
+where I found this workaround explained.
 
-On 11:11 Fri 11 Dec     , Julien Stephan wrote:
-> Enable SCSI, the UFS core, the SpacemiT K3 UFS host controller driver
-> and the ufs command, so the Pico-ITX UFS storage can be used.
-> 
-> Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
-> Tested-by: Guillaume La Roque <glaroque@baylibre.com>
-> Tested-by: Trevor Gamblin <tgamblin@baylibre.com>
-> Signed-off-by: Julien Stephan <jstephan@baylibre.com>
+On Mon, May 28, 2018 at 08:25:03PM +0800, Peng Fan wrote:
+> Add clock driver for i.MX8, including get arm core clock, peripheral's
+> clock, configure I2C/flexspi/enet/gpmi-nand/usb clock.
 
-Reviewed-by: Yixun Lan <dlan@kernel.org>
+[...]
 
-> ---
->  configs/spacemit_k3_defconfig | 4 ++++
->  1 file changed, 4 insertions(+)
-> 
-> diff --git a/configs/spacemit_k3_defconfig b/configs/spacemit_k3_defconfig
-> index 9bf582564d0..6b8e80325a1 100644
-> --- a/configs/spacemit_k3_defconfig
-> +++ b/configs/spacemit_k3_defconfig
-> @@ -27,6 +27,7 @@ CONFIG_CMD_TLV_EEPROM=y
->  CONFIG_CMD_GPIO=y
->  CONFIG_CMD_I2C=y
->  CONFIG_CMD_MTD=y
-> +CONFIG_CMD_UFS=y
->  CONFIG_CMD_DNS=y
->  CONFIG_CMD_WGET=y
->  CONFIG_CMD_PMIC=y
-> @@ -62,6 +63,7 @@ CONFIG_PMIC_SPACEMIT_P1=y
->  CONFIG_DM_REGULATOR=y
->  CONFIG_DM_REGULATOR_FIXED=y
->  CONFIG_DM_REGULATOR_SPACEMIT_P1=y
-> +CONFIG_SCSI=y
->  CONFIG_DEBUG_UART_NS16550=y
->  CONFIG_DEBUG_UART_SHIFT=2
->  CONFIG_DEBUG_UART_ANNOUNCE=y
-> @@ -70,3 +72,5 @@ CONFIG_SYS_NS16550_MEM32=y
->  CONFIG_SPI=y
->  CONFIG_FSL_QSPI=y
->  CONFIG_TIMER_EARLY=y
-> +CONFIG_UFS=y
-> +CONFIG_UFS_SPACEMIT=y
-> 
-> -- 
-> 2.56.1
-> 
+> diff --git a/arch/arm/mach-imx/imx8/clock.c b/arch/arm/mach-imx/imx8/clock.c
+> new file mode 100644
+> index 0000000000..a12bfea633
+> --- /dev/null
+> +++ b/arch/arm/mach-imx/imx8/clock.c
 
--- 
-Yixun Lan (dlan)
+[...]
+
+> +	/*
+> +	 * IMX8QXP USDHC_CLK_ROOT default source from DPLL, but this DPLL
+> +	 * do not stable, will cause usdhc data transfer crc error. So here
+> +	 * is a workaround, let USDHC_CLK_ROOT source from AVPLL. Due to
+> +	 * AVPLL is fixed to 1000MHz, so here config USDHC1_CLK_ROOT to 333MHz,
+> +	 * USDHC2_CLK_ROOT to 200MHz, make eMMC HS400ES work at 166MHz, and SD
+> +	 * SDR104 work at 200MHz.
+> +	 */
+> +#ifdef CONFIG_IMX8QXP
+> +	err = sc_pm_set_clock_parent(ipc, usdhcs[index], 2, SC_PM_PARENT_PLL1);
+
+
+This code did not end up in mainline U-Boot, but the NXP downstream
+U-Boot still applies it to every i.MX8QXP/i.MX8DX, in init_clk_usdhc()
+and as assigned-clock-parents = <&clk IMX8QXP_CONN_PLL1_CLK> on usdhc1
+in fsl-imx8dx.dtsi. With it, the eMMC HS400 runs at 166 MHz. With
+mainline U-Boot the SDHC clock stays on the CONN DIG_PLL0 and the eMMC
+runs at 198 MHz; mainline Linux does not change the parent and requests
+400 MHz for usdhc1 since commit 1ddf34137c73 ("arm64: dts: imx8: add
+default clock rate for usdhc").
+
+The NXP downstream history, as far as I could reconstruct it:
+
+ - MLK-17188-2 (Linux) and MLK-17189 (U-Boot), 12/2017: move the SDHC
+   clock to the AV PLL, "PLL0 of CONN SS is not stable sometimes, root
+   cause is still under investigation in design team" and "When PLL0
+   unstable issue is fixed, will change back to use PLL0".
+ - MLK-18003 (Linux) and MLK-18230 (U-Boot), 4-5/2018: "8QXP B0 chip
+   already fix the PLL0 unstable issue", back to the DIG PLL, with the
+   AV PLL kept only for A0.
+ - MLK-19323 (Linux), 8/2018: "According to IC reply, 8QXP B0 still has
+   some issue on its DPLL. Though we still not find any issue when usdhc
+   use PLL0(DPLL), but better to change back to PLL1(APLL) just in case
+   any problem."
+ - MLK-21829 and MLK-21837-2 (U-Boot), 2019: AV PLL again for every
+   i.MX8QXP, without the A0 condition.
+
+Is the B0 DPLL issue from MLK-19323 this erratum?
+
+  ERR050061: ANALOG: DPLL loses lock under corner conditions
+  At cold temperatures, the DPLL does not lock for some parts at the
+  extreme edge of the supply voltage tolerance.
+
+ERR050061 is listed in the IMX8X_1N95W (B0) mask set errata, but not in
+the IMX8X_0N99Z (C0) one. If this is the same issue, is it correct that
+on C0 silicon the AV PLL workaround is no longer needed and the SDHC
+clock can stay on the DIG_PLL0, running HS400 at 198 MHz?
+
+If this is a different issue, is it documented anywhere, and does it
+also affect C0?
+
+Thanks,
+Francesco
