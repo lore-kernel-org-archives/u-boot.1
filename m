@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB67606A31D
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 943B5606A329
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:02:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gcYIKl2l;
-	dkim=pass (1024-bit key, unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=EiPTLefT
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JwYjsR4y;
+	dkim=pass (1024-bit key, unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=WxwBSLLx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id B7BB540C24;
-	Sat, 12 Dec 2026 07:02:29 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id F335281EB4;
+	Sat, 12 Dec 2026 07:02:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id avsAw67M-3We; Sat, 12 Dec 2026 07:02:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D01B440C2D
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058949;
-	b=HJmsbgRAzbiQR8BhAi4h7x/PpSftHLnN4rRahbNkavMB9gASkXMix7RkibnV6ZQYvR3m
-	 udjcRjzotDoIZVf0wp4ioLvtEnmRMMqMvsgidbf/oD8fEdUTBF3HRymiWdNrSLWarrS7M
-	 4JnSv01VZLmNcnpqQo0+2OfsnrmEuDjkKzroG5d5hnFP9K/W64HfkWn7wrWEHBK8WjIPz
-	 Gj3vLUDZ0FyVRcWfvpN0+S+FCaXD+6WeceJH9EDA6M4gJwZbmCHGfn2N5ehWC1SOvDmCG
-	 Nlt35iBnPbZlOAVmss0o2k9L6Cw4gB/FDwJr/RY4COZ5DMSs5X9zbB0R4A3a06pcGMg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XRx33nmg6214; Sat, 12 Dec 2026 07:02:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E417B8114C
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058951;
+	b=MPJ0LYere9Fcz7uNENlszTM2ugxTrTgvgDBVTACCnKnY/bZP8xQ4a8PHakVOFV4Id/88
+	 IjLVVapRPsz0QbR55QxyNtoeh3yqtfHU39vDkFHifxOFYA3biI6kjxftU+Av5XmM6WJzM
+	 pXR/vhSIpWxPB/GaB/4wjr7Y4CJdOAEccb5wz8pKdD6YOgmmlRbpKXrFjR7uOxFXzQ7Bz
+	 Wl8fC7cPSO01b0/azvRqTKr296FUYeMjiPc2zdsMQDBpiLHZxZZ3amyzFAU2hVDhFq/RB
+	 oHPbBL1JXz99KGgH1VQ999PCGfrljkH4Ynnvi1cuQNX4ci4WVQNLGVfFZ5RXOTlLS+Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797058949;
+	c=relaxed/relaxed; t=1797058951;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -48,78 +48,76 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=igKY6t6JrWAYMYZX7Y+1PUMzygnUDv/9sMtTSLYcZ4U=;
-	b=esc1svvQJq8MKZx+5fvRauNfOxF6iv4yDLevfIVeJG9d/hCKPT4traeYV/Bvr7z94Mms
-	 n/0UJXHLO4yxkrOxVuw0SMQouxZ1kPnexqE/0eDivGDFr5Z3pOWxmtiqT0/KOeU1aMEPm
-	 q8/ziEYB9Zl4xFPmHqN4lhmZkDCMLmL7drTnj0lEEoWTm5sHMwHl+5OOzZg9w8xQLfUS0
-	 29YjvmDTPVlwatV/9Hyp1FMl3OZcJGK2aUgPTEX5ViLbZlnL3zKwd39US/TTKTGmvmL+k
-	 aESN5szBm4LSTWeaarL5vcohvtZV3s18/y7AI5jWgVZ5R9zwqgUTWnDGPBHuWCMwYSA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=cherry.de;
-	dkim=pass header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256 header.s=selector1 header.b=EiPTLefT;
+	bh=0rCvdoRSTznFLoYQ1YXpQfFf9RjpQM1Wrccj9iMs3lg=;
+	b=o6l8xzio50+klP8/fpqPbjZthzylumW9uxLfCsco7ft0rTCz5CgD3nN6uy8cooq4nIfQ
+	 CWU3f6RVblekWAmF/BtoCsFbfrH6xyKD7M3dhQZLndS3Rz5mtRY7MCMfK2EtqhayiMWJG
+	 wgg2q+P7kt6HfjjV8TX9FCOAWnZWWM3AO+GeTkpnlBNvZwlSiSGe5sWqVCf/WeNeXfJS5
+	 PWq+OKvTLDV8SKoQw+RXKpXbJMHZDwbyiA+e1Q12J5osxA13z1c/wceV1F/InMyFYWSzS
+	 OHJgkfJ7DJwdUWCyVrB8jnLK05VpScg2VxsBHzdu24etRzlJ801GIFt8/LtQq24V6Aw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797058948;
-	bh=igKY6t6JrWAYMYZX7Y+1PUMzygnUDv/9sMtTSLYcZ4U=;
+	d=lists.u-boot-project.org; s=default; t=1797058951;
+	bh=0rCvdoRSTznFLoYQ1YXpQfFf9RjpQM1Wrccj9iMs3lg=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=gcYIKl2lt/LTnJKg/8yiyA22peJvB9cK69R33nxR8WqgJnrj6PD6s3iWF5/vzKYIK
-	 0Dt9FULsHbgyfkS99Y1hV+swaysuO9HJJGss9pONu82GDn548s/orSkiC/29oLQWH1
-	 3kOxklXwcDhqQ1ufcmxhcVFMdP9eBQpLBLeMAnJ01KPW+X4F0TptbO89I4gMJDun7P
-	 ECroy//EFOhIrcqGHdfD2XTghMIsCqg9eRzJ+sdjEPC5xjR5aBb7V7ap3AkSI8X7mb
-	 WOaVMutMdmQNQ2ZqWIzQtMQqdrIBRRiKNNgewk7IldX3TKuLrlPo5WSwl4Dk+x7/lE
-	 APpVDUOBB0sug==
+	b=JwYjsR4yAokudm51Y2gS4tvdZ7WvPfPUkX3ndRb5wfzRk/Tn8RZSBvtYFNUkNQrag
+	 PbGvSa2XOB4OdAFJLAA96ah9TFIan//9etaCjuEqU39yeMcSCeRZe7gzZgqJ1lKXEz
+	 sCD8LyECTcrDP6QxLTsR7cAOvp0UNnIqBxrF/YHEoBD8ZQTsH2JFWuGj7iMyxSSz1b
+	 KA/LEoHTzsq3A7656eQrslrNC0agK23me4ZpZfrzJLA2iFsX5n5NOF4AbrUUauu3v9
+	 rKenxSZA6QHwI39/Q+ccRYY6xU7CHaQ2k+kE/Wxs536l3UW3EZKXpDbGc5c13/S3o9
+	 Zcx9F/Yco9kMA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D01B440C2D;
-	Sat, 12 Dec 2026 07:02:28 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id E2370111
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:50:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E417B8114C;
+	Sat, 12 Dec 2026 07:02:30 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id CB05136A
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 17:41:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D05EF40AA6
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:50:32 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id B11C46061D
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 17:41:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id plLv5f7BuG3t for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 16:50:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4C97140744
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c200::3"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ggeY-3Ngxcor for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 17:41:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 45F9960616
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c20a::7"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::3;
- helo=du2pr03cu002.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c20a::7;
+ helo=pa4pr04cu001.outbound.protection.outlook.com;
  envelope-from=quentin.schulz@cherry.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=cherry.de
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=cherry.de header.i=@cherry.de header.a=rsa-sha256
- header.s=selector1 header.b=EiPTLefT
-Received: from DU2PR03CU002.outbound.protection.outlook.com
- (mail-northeuropeazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::3])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 4C97140744
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 16:50:30 +0000 (UTC)
+ header.s=selector1 header.b=WxwBSLLx
+Received: from PA4PR04CU001.outbound.protection.outlook.com
+ (mail-francecentralazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c20a::7])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 45F9960616
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 17:41:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cherry.de; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=igKY6t6JrWAYMYZX7Y+1PUMzygnUDv/9sMtTSLYcZ4U=;
- b=EiPTLefTa+UJWteTrAbw9DQ8ZiP3pwBwiUvJkC0PduG7NUX+K6fVGfJiBBroTZznm3dSBYeu1q/sfLgv8k0h7arG1QMtwpzzoo6Q4tK5GClTOGcrnhk0MRZxpBUgEz3PcwjKTSIBKzzAx7fn9zrbKf9GV4/23RqCSrvf7yc3j/A=
+ bh=0rCvdoRSTznFLoYQ1YXpQfFf9RjpQM1Wrccj9iMs3lg=;
+ b=WxwBSLLxNYPLP8HvgiL6mQJ22mCO8n2zZuhK0UDIc9gGk1KhfRER0mC2GG/VLhBMMhmPZEmb1zE4MVkgSWFMj6IMQ+Jrqi8BOzFDauFQw/FU5K9JY9ZkJLu2AsLbm3uW1+AAZrhQ3z9D4GaTp/EqueCt8pYlooYgvnEGcpyjI+Q=
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=cherry.de;
 Received: from PA3PR04MB11153.eurprd04.prod.outlook.com (2603:10a6:102:4ab::7)
- by DB9PR04MB8446.eurprd04.prod.outlook.com with HTTP via P2P;
- Fri, 11 Dec 2026 16:50:25 +0000
+ by VI1PR04MB6784.eurprd04.prod.outlook.com with HTTP via P2P;
+ Fri, 11 Dec 2026 17:41:42 +0000
 Received: from PA3PR04MB11153.eurprd04.prod.outlook.com
  ([fe80::6b02:c0eb:95a4:3c3d]) by PA3PR04MB11153.eurprd04.prod.outlook.com
  ([fe80::6b02:c0eb:95a4:3c3d%5]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 16:50:25 +0000
-Message-ID: <cc9d7e17-1ed4-4b3e-b40d-7ab7f7a7aa57@cherry.de>
-Date: Fri, 11 Dec 2026 17:50:22 +0100
+ 17:41:42 +0000
+Message-ID: <96b4a139-66b4-466a-ac82-cf6238b8a2a7@cherry.de>
+Date: Fri, 11 Dec 2026 18:41:39 +0100
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/3] rockchip: Use one memory layout for the default
- load addresses
+Subject: Re: [PATCH v2 3/3] rockchip: Share one default env memory layout
+ between common-stack SoCs
 To: Alexey Charkov <alchark@flipper.net>, Jonas Karlman <jonas@kwiboo.se>,
  Kever Yang <kever.yang@rock-chips.com>, u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>,
@@ -155,82 +153,83 @@ Cc: Tom Rini <trini@konsulko.com>,
  Johan Jonker <jbx6244@gmail.com>, Torsten Duwe <duwe@lst.de>,
  Heiko Stuebner <heiko@sntech.de>
 References: <20261023-rk3576-load-addr-v2-0-d2a42a1e90df@flipper.net>
+ <20261023-rk3576-load-addr-v2-3-d2a42a1e90df@flipper.net>
 Content-Language: en-US
 From: Quentin Schulz <quentin.schulz@cherry.de>
-In-Reply-To: <20261023-rk3576-load-addr-v2-0-d2a42a1e90df@flipper.net>
+In-Reply-To: <20261023-rk3576-load-addr-v2-3-d2a42a1e90df@flipper.net>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: VI1PR01CA0049.eurprd01.prod.exchangelabs.com
- (2603:10a6:803::37) To PA3PR04MB11153.eurprd04.prod.outlook.com
+X-ClientProxiedBy: VIVP296CA0126.AUTP296.PROD.OUTLOOK.COM
+ (2603:10a6:800:358::16) To PA3PR04MB11153.eurprd04.prod.outlook.com
  (2603:10a6:102:4ab::7)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PA3PR04MB11153:EE_|DB9PR04MB8446:EE_
+X-MS-TrafficTypeDiagnostic: PA3PR04MB11153:EE_|VI1PR04MB6784:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 89310d50-03f2-4e14-a1b3-16a4f750a810
-request-id: 2b2d60c1-8b2e-4955-5160-08df57a6da8e
-X-MS-Office365-Filtering-Correlation-Id: 2b2d60c1-8b2e-4955-5160-08df57a6da8e
+client-request-id: 9650b06d-1e7c-4459-a845-992b69a0c419
+request-id: 24affdf7-8c77-4652-c2bd-08df57ae049a
+X-MS-Office365-Filtering-Correlation-Id: 24affdf7-8c77-4652-c2bd-08df57ae049a
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|7416014|10070799003|376014|1800799024|22082099003|18002099003|261028144727099003|261022105027099003|261022115727099003|261022075727099003|261009223027099003|261021121427099003|261102123227099003|261022113327099003|261026140227099003|10067099003|261026121527099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: Ol8oqVG6O1IRrKauaaJ3ptb+LNHoA+Unb1UQM95S34+O+E1VHxjO0g6+g5vluAAJd6r3dm+7Y+Fr+GTZ9r34kHGz2aUwEixUkTdo6+P8XPeb0jsV9bwRJNTE7v8NFAfvYB+pr0GPTfYeux978qrWZDKmG0tAl7330Lh3pIh4wBN7d0y8BJFdmDfdnE9XXOKykcomRh+aCWBJevLZddNbdaK2SRWOiLsmGLwa1MAFIEHk2pj5VvqtWoT09u4Q9doW2JP9jgTpYtBhO3w0At2jvjhOZm0flKBum6z0phO8xGGh5oi+xCxVQOUrGohwyrrEJZSqwP1wRKXsjCoboCzIZYPAyN50TgRTKRThXP4Tk2MC7UMs8EKRzFeafc0NKloARjLmHih4GVlwIizIJ4O+LMoDEdNyNA718JYSMLuIpgetxm0TiAsIYK7X4Pw85BCvzc/07KY5Oh4HZqqFTM1J5mvjkvuJChvqHDbKyqyY6eC5RdGwnrVex0eBCnsQKQiy41/5ENBSJqFDT4d6jhSZk56YBqTQ1T4S7X5Mxqu+9czVV6lJxwJ7lC1KO7Wv0e3V1wGIIGD3Mip00lYep9KM5qvdf+JVncQe8Ui+gAh4eJiYAfVlpFEfUSHisfTAWeYYDkrldBZHocIbblrF7II97TlLACSoG+db975gtHlYKPk=
+ ARA:13230040|10070799003|366016|23010399003|1800799024|376014|7416014|4143699003|56012099006|5023799004|11063799006|22082099003|18002099003|10067099003|261026121527099003|261026140227099003|261021121427099003|261022113327099003|261009223027099003|261022105027099003|261022115727099003|261022075727099003|261028144727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info: MgUFY669/aIj76KPZsW1b01AZu0E4QZjww/J4ARnqnhQIUaGlqO01LZC21kA2HUI5rSEYQlvt9xilLam0Zzw2zBdZk/XCzt8Hc93NM9Z+mN/dbColBfPD+cwKH+H0FWGm99rdpk97EO1g9WyfUgsA4oVk5Dxwa5l3KUzpWGOO1kpxeyknhrvVZcQqfrIpDu2A9RpWsBosnKOApU79orAzw3fqCurLl104YpfOdXafkgv6wDyWffAq4NXpAo4Lqm1rUN5n6HioCMghUW4Ns2evoQqNzZlTchwbomTsvpk1Ro/JE7IOuHBA1uqEjIK3+v7WxenPXF7OaWdxiO6hG0R6rvtvtlaMqFnxqzXsL3NR2ztC+w1QJLcFlCAguo0oHbfFW3WT8Hq+I7jWT0XLtM8fKVCQUE+h2k1diWMc5LAuE8IS0VGn+8VguNFLyRBEmMZXLcNIrrj7LzNF4IoCRU9fHg3ud//44N/pdxXmG/0R7Gy6QpQWwgcpPmMIqklphQopYDTFgqVGC/abO8FZVG07/mT6LJ2IBT3qEHs+5Lk9copRim5w3u6P9tMadiTSirhAz0XexCQgejVJ8VnI8NNaDJPJvVjwTFTbCRPQYTiE2kQLDT8LTJ1wez07Xnm+xQ8StTJ/XxmBvd0oH0LutbYx4tyPN67pp0ZkOcjhF8RtNI=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(7416014)(10070799003)(376014)(1800799024)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261022115727099003)(261022075727099003)(261009223027099003)(261021121427099003)(261102123227099003)(261022113327099003)(261026140227099003)(10067099003)(261026121527099003)(11063799006)(56012099006);
+ SFS:(13230040)(10070799003)(366016)(23010399003)(1800799024)(376014)(7416014)(4143699003)(56012099006)(5023799004)(11063799006)(22082099003)(18002099003)(10067099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022113327099003)(261009223027099003)(261022105027099003)(261022115727099003)(261022075727099003)(261028144727099003)(261102123227099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZjdkK3EwSmRNZjFLYzBGWE9CZWs0VnB6ZXpyL2hZYk9iUUxib1NJdWI4dFZQ?=
- =?utf-8?B?M212bEd1cmRObjhhbmg0NlhlZmtrUXpRODRwZWJkd0ZYVFlxQk43dGU2WGxt?=
- =?utf-8?B?YXpYUDJNL0Z4Z21JUFQraEcwZGc2UG4xdTVQVEQ1MDhRVU9ub0FIY2RsTWxE?=
- =?utf-8?B?Z1lpMmdPTGFGYzdqK3RVYmswa0xxd3A3cmhWWE9HYkpVaE1Ud3pwSDJNUWNo?=
- =?utf-8?B?Z0puR2d0RGxBbkJ5Rm9kTXpwVWM5bThLbVdQclh5cnRYN1hnRnpRWCtXTWNU?=
- =?utf-8?B?M09rM05tYjNRRGxiTVZsSVdMWGUwYjVFdEpDNUsxYmFreHJPM292RHFobE13?=
- =?utf-8?B?YjR0N0J3RUZGYnpRdllFbmZjNU1uc3pkdEQwdWZndWxGTjh2b3Y1QVZDMWlT?=
- =?utf-8?B?ODIyc2QraG9hSE1hNWl1TGE4MjIvZEQvSlZGdzlxSUp2ZzluVnRFVnFYZ3BS?=
- =?utf-8?B?Tzk5bzRtalNHbi9tS0tQTE9ocVRvMjNLY2JOQmMwZEI3YnZBeUx2TTNQbWF1?=
- =?utf-8?B?TGVOQjFndi9MQnppcHVVQUhLUVFNSmtBMWN3VE80amRWK0xVaHJkOGRnb1pS?=
- =?utf-8?B?QU5JMkhQYVdxeE1NWFQ2azVhR0Q2NHJHQlVBdTdHNzhWcXRUbGtvVVVibTZN?=
- =?utf-8?B?ZU84bE5sTnpTVVNnbWdWYmFlbUxjQkxYYnpZL2lVUEFrKzRZc1YybWM0UytC?=
- =?utf-8?B?akhJZlRVbWF2Tzg0em5nVEF2MVVzZ3U3VllKLzRZU0YvVlRUZnRzcEtaUUd2?=
- =?utf-8?B?bTBHK1d0ZzhRUjR3Nml4M1ZqNTV2MjB0L0FhMmsyQVZLdE5pRFIyQjR4SzhY?=
- =?utf-8?B?NlI5czlISVFyVWc5UHV6eno3eFUreExPWmlwUU0wald4dmlWTmE0Mm5USDZI?=
- =?utf-8?B?b2ZOY0c1TUw5dEpESTVoTkhOSmd6ZjVldytVNFVacWdDOWNja0ppWm1iQ0VR?=
- =?utf-8?B?c1FhQzhiU0lPWnJ2Y3llTUNpbmhHWVhURHRLUEJidmRzUk4yR1hPOXRYMVVS?=
- =?utf-8?B?V2JPMm9ETGN5dVZ1bHRKeFNYSFBjMDdRM1lQSEREeGlNdVpPT3REZXZuTzJ3?=
- =?utf-8?B?bUxYOWJ2VWpOS2p3bGtWSzh3L2lzMThWZmtaV3RUdEQxMzB4UXFQdnlDTWpS?=
- =?utf-8?B?cUtNUGJWaUlLSHVsV3JuWFE0eER0VTB1TS9NZ1ova0NmMlF5VDhxemtEZFFh?=
- =?utf-8?B?TUIvTGFYZlRUTzJ2UUYvSTlnTWY1U1hrRXdpSVQ0MDFxOG1BQ0RZNzhxYW5u?=
- =?utf-8?B?Ym5IRkQzbmtZdTloc3hlY0lFMEx5bnZOZFdjYnphcmhJODdaVEJ1MlJIMkIx?=
- =?utf-8?B?c3VXV241YVZxMk5GaEMvY01RUDlWUVV2NGVVRmNRYjkrcy9iLzRIcmRCc3Fl?=
- =?utf-8?B?RTZtVlBJV0d0c2dYMkNHQ3pCeFRiQ3R4UlF3N3ZYeHJtVUlmbjJEOHgxN1Vu?=
- =?utf-8?B?ZU9EbHNMQ1YvbXowbS9WVEJBUEw5bmxUYVNWbUtRSklXRDFRVk0xUXoxUWxJ?=
- =?utf-8?B?bkR3NXZIdnhqSS9ZRm9FRGU5L21UdXAyK0E0OFQ0TmdYb1ZwZ0h6SkMyZFZs?=
- =?utf-8?B?RU5TakladDhJNnZrRmxxNCt4WWlxRXpqOWVEdjMxR2ttakNyOXpLWjhJSXhx?=
- =?utf-8?B?RDZIK294MVJVOGdtOUtqSjVVTlA5eWFJV09JdXVkUmg3dFpKSU5NcmQ3RlJi?=
- =?utf-8?B?czYzV3NIa0hMWGNZUXFqT25zVm5CcGJVckE2K1ZpTUZaMDJGd0lpeXV4UjV6?=
- =?utf-8?B?L3FPbHNmM3hRMWZ0U3FMYWIyVVYyUlp6YXAyMnhDc0VKdW1FUFlQSnlwcnYx?=
- =?utf-8?B?NnBFQjJlTHZROThzV1lBVnRwWWFQR0R5cUpNTXcxQmVPYXVTODFNcnA3SkJk?=
- =?utf-8?B?OWtqM243N0tMT2tkaEZXZ01lNUY1THRwM2doTjd1S0dsOHZCRW1DeWxoTlhT?=
- =?utf-8?B?MXR3bUs4TnJFbUFlUTc0QkNXK0h1Y0xqcnZZNWkzVVFrd1pPdzdSZzUwejVV?=
- =?utf-8?B?c3l5c2Y0alJYRmY3enV2K1lIVFFXU2ZnMDJyMTVMMXBZMU4vSU1nYTR5QzM5?=
- =?utf-8?B?YThpSUEwbzV3WGRWVlJVbjhtcGNCeExCczREMFJ6YVdiQm9OaXNYN0J3Sm4w?=
- =?utf-8?B?STdYUmhIVjhadjBDR1lSOUF1NGpqdHoyYVc0UEkvN3BtM216S1hLR04xb1Vx?=
- =?utf-8?B?cWY0cnl0eWh6Rm9jM1NnelVQeEVTU1l5djhtam50OW1BYjBCVTZ6dEZYWlNo?=
- =?utf-8?B?b1ZtKzIrWGQwOEFsN2k5M09ySmVxZmxVYnJkOEdHVjNrUFFqeGwyaU1BNjdX?=
- =?utf-8?B?eWZpb0ZrRUxMUEg1UGJIbGNESjFOZi9EWE5WemdLdkNvOWhwSERKT3pvbG9k?=
- =?utf-8?Q?4q1kG7V5r6dLqT+a5BCpO6lWm7RQ7taoCzA3Gnz0A374P?=
-X-MS-Exchange-AntiSpam-MessageData-1: kP1mDS0zQBZ2NTkoZQpmV9r4Ev7eFFkJESU=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eGZrR2c3OW5velVjdVRYSVQ3MlZUdC8vc2tNNTRRVk1lSDYwbGtRVWo1SWov?=
+ =?utf-8?B?MUdQOTRONDlhQkhFYVU3QzFQLzVMMkFSTFZMWVg0TWJlLzZRQlVBYkE0WUJH?=
+ =?utf-8?B?SUdnM2x1b2RySDdnRGxhTGlMVStRVCtFdWgrUVpoSmxTUzE5Y0E5QnVML1JG?=
+ =?utf-8?B?S1lNZmpyWXNoS1NFUElHUk04M0VnRmpiTDBtOU9DbDdZUnBROEJVK1dBZ25P?=
+ =?utf-8?B?RHZGMkhQdlFIQ1dzakxCUHdUKzlEMXArOWVUNUJEaWlTT2JYTmFxWmJPREhB?=
+ =?utf-8?B?dWw1eUN4NnFNWmtOeUVlSzR0R2RFc3VsRWdDRFVxTkJrSm9LRExORHlETzY0?=
+ =?utf-8?B?ZlgxekNYcVNFTWFhc3FmZHA4R2I0ZkcyeWU4amNVU1NPYjNFUFdjSUc2cVF1?=
+ =?utf-8?B?bmxadUxOWHZud0lmcmo3N1NSWXBGUjUwK2lMOUZPYWhxeHhjYk1FL3l5WjEr?=
+ =?utf-8?B?VmpQNzJnTU9qdmdqZXhYUWtSQ1g4SVVVWlRUWFlmRUd1Yys4S3lacXFIR3Rk?=
+ =?utf-8?B?bFNLaUsyNDhFUGtnT0JZZkE5OTAybHFsMk90OTFpaUw5UzNRT2FBc3QxOGdi?=
+ =?utf-8?B?QVBYUW5rcHVwTDlFTjZRaVczVHZidEJYWTZhOTRnYkdCU2s0QkhRK1ZaZXdh?=
+ =?utf-8?B?WEtxQnBRWHd6WnNXditiQ0x1N2toc3ZXU0xpOGl2Q1RJd0Npa2s5cWdHSnFZ?=
+ =?utf-8?B?d3ZFK2FCLzUyVHZlcHBHNjh3b3lzcXJndi9jRkRNc0JwQWNLcWRrNWViSmVj?=
+ =?utf-8?B?cS9lb3ZDK1hrU0oySzlRb1Jrb3hvTmNHc09vZ1I4OTZHczhkRjh6ZUFZY0xZ?=
+ =?utf-8?B?V2UzNk5QYmZCUmVFK1VhcVE4VUhPMER3S1hQZmxhcG1CQ3d6M2FhM0h5V3Mx?=
+ =?utf-8?B?UHZQTlBuMHU5bDVrT0xzbTFRZktib1pMUG5hNjJjQnlnVXR5aW80MzM1UXpz?=
+ =?utf-8?B?YVcvZVN2MmlCVWJXOEF5V1I1eE42UUIwbVlna3BoUzBCaGljSm01THNJN3E5?=
+ =?utf-8?B?Q1cxczlDVW8vOTJFSEVXa0M5WCt4TmNBRWkvMU8rNUd5U0tmUjg3T2F4NDlP?=
+ =?utf-8?B?L1IwdTNpcDBxQmtuYzdVZWFHYWdzTStEdHVBRTJtd0pXWVVyQkFGR3FVTmNt?=
+ =?utf-8?B?UlFJc2VlUDI4ODd2USt0VTR1WEZrZEpEZ0pmQUdPaEhDMUJJbExMd2FVNk1h?=
+ =?utf-8?B?QWRqQkZLd3dwOC81TE1PTGczbkw5VXBSR2svQWVyOW5rd2c3M0NsL2pQUGRo?=
+ =?utf-8?B?WTFFU2w0NFF1MFhpcithRE43WUZlUUVHMm9UQTRLbENLUVhETS9vWGxCSTJl?=
+ =?utf-8?B?WnFEaXhHaUtEcWF5R2FjeWNJc0NudlJLcVo1dXBDNStqTDFFd0pLZitkZWlP?=
+ =?utf-8?B?TFdGRnBJR01GRzUyNm1PcHhXUG9LRlhKeG1RYXcwT1g1dzN0TE1ZTmF6Z3p6?=
+ =?utf-8?B?RVU1UGhycWEzelc1emFRNnp2SWJIZWlDVEEvYVIvN1NoUkZSZjkwVzRCWEx0?=
+ =?utf-8?B?ZkRlT3ViMXRTNkhTdEpXekdjaTgyQmtoSUdaOVkrNnVrQWpjT3ZXYkxjOGZF?=
+ =?utf-8?B?YjBJOXVsTnN0cSsrWnZ1K2JOTHRzOC9ocm9wQzIwSkJhbVNoTEVFcnJmVms1?=
+ =?utf-8?B?YWxmeVlaNHZzcXJ1VjNXa05rTmk0S1R6N1k4V2x6aExUMWRzTjdjd1B1YXpT?=
+ =?utf-8?B?TTdnb2ZYZTN4ejdDdDRrbTcvLzhuRWZKNDVuU3FKWDZia2x5VXV2SU9UOXVD?=
+ =?utf-8?B?NXN6eXRtamR1cldya2FReEJPd1RMVDFMNkgzT1JuWDVIdFBJdGxwd2t5SUlN?=
+ =?utf-8?B?dzU5Q2JMQ2QzamNyRGR0aHZlaExvenZSVGpOTmhuQWlHWFlPcTJ4OEF3ek1S?=
+ =?utf-8?B?NTRraHJHeHdzM3FYQWk1dVQ0WHphTEhJdE5iVFpGaDJpNy9WVGQvWW9tcmp2?=
+ =?utf-8?B?YmFOYnBEV0RSMzZVeUlrREgwekRhYzRuSTErOEVNSy9EaTB1T2F2N2VEOTNB?=
+ =?utf-8?B?anBlY2RhdkhZdU15Z1JLdWxRTDZQWjBiVGt6K0FyRW5hT2VKa3ZVK09LZjVQ?=
+ =?utf-8?B?UmRaZ1dheGFxVkt4L2JEbTZWNE5KSVptSmxabDI1MWpKNFhXR2ZiS3RvdHlS?=
+ =?utf-8?B?czl4dnZlZU8xTW5Yaitib2ZBdEhIeG5BS1VaWndPTk1nY2RzNzZqQ2NwNDRz?=
+ =?utf-8?B?UUYvaGx6KzdUb21VZ2Rrd1A0OEdLSmU0bTBPWEM4MlMvOVlsLzV4b0pZTURO?=
+ =?utf-8?B?YzNyQkpzM3lrcUowWHBaSEw5WmtjR0lxVVgyRHU5MlNROHQ1TEgzdlZ2MFha?=
+ =?utf-8?B?Z2tBb0dCbmdudFFHUVBINW5FMW8vUldpbmczN1M4eHhoSXBXekc3L2tsdkRj?=
+ =?utf-8?Q?50ZS/C3d22TAad0Z2/P8bc75ou8lAt1fyKLv9CTC4wXXf?=
+X-MS-Exchange-AntiSpam-MessageData-1: OCCtSdNJHrUYKlvdWB9Zpw+L8T9EAcR9Vyw=
 X-OriginatorOrg: cherry.de
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2b2d60c1-8b2e-4955-5160-08df57a6da8e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 24affdf7-8c77-4652-c2bd-08df57ae049a
 X-MS-Exchange-CrossTenant-AuthSource: PA3PR04MB11153.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 16:50:25.4661 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 17:41:42.4868 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 5e0e1b52-21b5-4e7b-83bb-514ec460677e
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 2T/BdP8I0UCUdHM/ulPCgQ8cquk+098wyizRVeLOrkoCzsKrjkV61gcaYXxpXQq1zyx5vyJKD7Mr6UTXZaxOJ6psjbd0zIdl/rFR82yOxjY=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8446
+X-MS-Exchange-CrossTenant-UserPrincipalName: ko0YKZ1gev1R0er/C7XZl+Uu78zWYDe8+G1s2cSD36taSRllhfS7Gmdt+5cb0n1xg7mnC0NLjDQ0WqOo7+IIFvgVLOWQWRirVubQLXeRT2c=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB6784
 X-Mailman-Approved-At: Sat, 12 Dec 2026 07:02:23 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -241,69 +240,131 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi Alexey,
 
 On 10/23/26 4:35 PM, Alexey Charkov wrote:
-> v1 moved SYS_LOAD_ADDR on RK3576 only. As Jonas pointed out, the other
-> SoCs using ROCKCHIP_COMMON_STACK_ADDR share the same DRAM layout, so this
-> version gives all of them a common SYS_LOAD_ADDR default, and applies the
-> same treatment to the default environment, which so far came in three
-> different variants.
+> Each SoC with the common memory layout carries its own default load
+> addresses, in one of three variants. None of them suits every board:
+> the PX30/RK3308/RK3328/RK3506 one puts ramdisk_addr_r and
+> kernel_comp_addr_r in or beyond U-Boot proper relocated to the top of
+> 128 MiB of DRAM, all of them overlap the new SYS_LOAD_ADDR, and the
+> RK3288 one uses that very address as ramdisk_addr_r.
 > 
-> The resulting layout, as offsets from the start of DRAM:
+> Define a single layout in rockchip-common.h as offsets from the start of
+> DRAM, and drop the per-SoC copies. Keep everything up to the ramdisk
+> below 96 MiB so that it fits boards with 128 MiB, and stack the windows
+> so that loadaddr overlaps none of them:
 > 
->    0x00000000  SPL, then TF-A from 0x40000 (first 2 MiB reserved)
->    0x00200000  SPL: RAM boot FIT (SPL_LOAD_FIT_ADDRESS)
->                U-Boot: scriptaddr, pxefile_addr_r, fdt_addr_r,
->                        fdtoverlay_addr_r
->    0x00600000  U-Boot: kernel_addr_r
->    0x00800000  SPL: U-Boot proper (TEXT_BASE)
->    0x03b00000  SPL: stack, heap and BSS, up to 0x03f88000
+>    0x00200000  scriptaddr, pxefile_addr_r, fdt_addr_r, fdtoverlay_addr_r
+>    0x00600000  kernel_addr_r
+>    0x04000000  loadaddr
+>    0x05000000  ramdisk_addr_r
+>    0x0b000000  kernel_comp_addr_r
 
-Where did you get 0x03b0.0000 from?
+nitpick: mention kernel_comp_addr_r doesn't apply to ARM
 
-For me, SPL_STACK_R_ADDR is at 0x03e0.0000 and it's preceded by 
-0x0020.0000 of SPL_STACK_R_MALLOC_SIMPLE_LEN, which means 0x03c0.0000 
-here and not 0x03b0.0000. What did I miss?
+This is above 128MiB, but boards with that little amount of RAM are 
+usually Aarch32/ARM, so compressed kernels are self-decompressing and 
+this won't be used.
 
->    0x04000000  SYS_LOAD_ADDR (SPL staging buffer, U-Boot loadaddr)
->    0x05000000  U-Boot: ramdisk_addr_r
->    0x0b000000  U-Boot: kernel_comp_addr_r
 > 
-> SPL stages the data of a GZIP or LZMA compressed FIT image at
-> SYS_LOAD_ADDR before unpacking it. On PX30, RK3328 and RK3399 the old
-> 0x800800 has sat inside U-Boot proper since TEXT_BASE moved to 8 MiB, so
-> enabling SPL_GZIP or SPL_LZMA there makes SPL unpack U-Boot over its own
-> input. Elsewhere, the old values cap a RAM boot FIT at 6-10 MiB. 64 MiB
-> is the first round address above SPL's own memory, which already caps a
-> RAM boot FIT at some 57 MiB, and still leaves room to stage into on RK3506
-> boards with 128 MiB of DRAM.
+> This trades some headroom on larger boards: the kernel gets 58 MiB, or
+> 74 MiB with bootstd, which never uses loadaddr, instead of 128 MiB, and
+> the ramdisk 96 MiB instead of everything up to the end of DRAM. A 32-bit
+> zImage, loaded below 32 MiB, also relocates itself before decompressing.
 > 
 
-Thank you very much for taking the time to write this down and explain 
-where you got the addresses from, I learned a lot from it and will 
-likely go back to it regularly :)
+I'm not too concerned about the size limitation for the kernel, as I've 
+never seen a kernel that big. Ramdisk is another topic though, although 
+I think we don't need to decompress it for the kernel.
 
-> The environment layout keeps everything up to the ramdisk below U-Boot
-> proper relocated to the top of 128 MiB of DRAM, and keeps loadaddr out of
-> the windows the other addresses need. On larger boards that trades some
-> headroom: 74 MiB for the kernel in bootstd flows, which never use
-> loadaddr, and 96 MiB for the ramdisk, where most SoCs had 128 MiB and
-> unlimited respectively. As far as I can tell, this is the only way to
-> make the layout uniform across every board with the common memory
-> layout, the small RK3506 ones included. I'd like to follow up with an RFC
-> series that sizes the load windows at runtime from the available DRAM,
-> so that boards with more memory can again afford larger images.
+question: should we swap kernel_comp_addr_r and ramdisk_addr_r for Aarch64?
+
+I think this would allow us to have an unlimited size for the ramdisk? 
+On Aarch32, we don't need kernel_comp_addr_r as the kernel is 
+self-decompressing. So we can move ramdisk_addr_r back to 0x0500.0000 
+like in the above. This would mean a different layout for Aarch32 and 
+Aarch64, not sure if it is worth it? All this because of RK3506 and its 
+stupidly little amount of RAM :)
+
+> Require a layout from every SoC header including rockchip-common.h, so
+> that a board disabling ROCKCHIP_COMMON_STACK_ADDR fails to build rather
+> than coming up without load addresses.
 > 
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+[...]
+> diff --git a/include/configs/rockchip-common.h b/include/configs/rockchip-common.h
+> index d5550a46575a..ed2a026bcefb 100644
+> --- a/include/configs/rockchip-common.h
+> +++ b/include/configs/rockchip-common.h
+> @@ -30,6 +30,40 @@
+>   	"name=boot,size=112M,bootable,uuid=${uuid_gpt_boot};" \
+>   	"name=rootfs,size=-,uuid="ROOT_UUID
+>   
+> +#ifdef CONFIG_ROCKCHIP_COMMON_STACK_ADDR
+> +/*
+> + * Default load addresses as offsets from the start of DRAM, the same on
+> + * every SoC with the common memory layout. Everything up to the ramdisk
+> + * fits below U-Boot proper relocated to the top of 128 MiB of DRAM, and
+> + * loadaddr (SYS_LOAD_ADDR) sits just above SPL's own stack, heap and BSS.
+> + * Offsets are pasted after the DRAM base nibble, so they must stay below
+> + * 0x10000000.
+> + */
+> +#if CONFIG_SPL_TEXT_BASE == 0x60000000
+> +#define ROCKCHIP_DRAM_HI	"0x6"
+> +#elif CONFIG_SPL_TEXT_BASE == 0x40000000
+> +#define ROCKCHIP_DRAM_HI	"0x4"
+> +#else
+> +#define ROCKCHIP_DRAM_HI	"0x0"
+> +#endif
+> +
 
-That seems interesting, eager to see how this will look like.
+issue: do not provide a default
+
+Check for exactly 0x00000000 as we don't know what future SoCs will use 
+as DRAM base address (e.g. RK3576 is the first one at 0x400.0000 so we 
+could have missed if if we didn't have the proper check). If it isn't 
+any of the above:
+
+#error "Unsupported CONFIG_SPL_TEXT_BASE, couldn't find appropriate 
+ROCKCHIP_DRAM_HI"
+
+or something like that?
+
+thought: quite ugly way to deal with offsets
+
+I thought of using __stringify on CONFIG_SPL_TEXT_BASE + offset instead, 
+which would be more readable, but that doesn't work as the preprocessor 
+doesn't do maths outside of #if conditions :( Nothing better to suggest 
+right now as we're very limited with what we can do to generate a string 
+at build time, so I guess this'll do.
+
+> +#define ENV_MEM_LAYOUT_SETTINGS \
+> +	"scriptaddr="		ROCKCHIP_DRAM_HI "0200000\0" \
+> +	"script_offset_f=0xffe000\0" \
+> +	"script_size_f=0x2000\0" \
+> +	"pxefile_addr_r="	ROCKCHIP_DRAM_HI "0300000\0" \
+> +	"fdt_addr_r="		ROCKCHIP_DRAM_HI "0400000\0" \
+> +	"fdtoverlay_addr_r="	ROCKCHIP_DRAM_HI "0500000\0" \
+> +	"kernel_addr_r="	ROCKCHIP_DRAM_HI "0600000\0" \
+> +	"ramdisk_addr_r="	ROCKCHIP_DRAM_HI "5000000\0" \
+> +	"kernel_comp_addr_r="	ROCKCHIP_DRAM_HI "b000000\0" \
+> +	"kernel_comp_size=0x2000000\0"
+
+question: are we sure we want that little?
+
+0x2000000 is 32MiB uncompressed, I wager most distro kernels are above 
+that? Of the Aarch64 SoCs above, only RK3308, RK3328 and PX30 have it at 
+0x2000000, otherwise it's 0x8000000, which is 128MiB. Any reason for not 
+going with that? (or at the very least, 64MiB, or maybe 96MiB).
 
 Cheers,
 Quentin
