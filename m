@@ -2,154 +2,154 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A0BF606A31D
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 13:28:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22FCA606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 13:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GgMEGCoj;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=iLJTvZ7h
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RbN1D6p6;
+	dkim=pass (2048-bit key, unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=B9QhwAxn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B5D9660AB2;
-	Fri, 11 Dec 2026 13:28:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CB43A605C7;
+	Fri, 11 Dec 2026 13:37:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id s3WtJNHOUdcQ; Fri, 11 Dec 2026 13:28:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 76D4C60AAC
+ id nJQDGm-ObfEz; Fri, 11 Dec 2026 13:37:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 196F06061E
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796995695;
-	b=hWpdLI8I0LJjpK0M51THiSmklkbKITqAm1Jk0/wDWez38gi8Ek/HORPBPm91SuCe2gR8
-	 Q93Ztn87lT5fjO1hlOqz48VaUaOF5fz+ebOBR7o+Jb3L62jfiNoZ5BHk1oz7+7niLC/ay
-	 NQ28vwX7peaoUz8soJdlH8dXn+9HQiwcb/LSXmwSpvsYlwRcR+3GsRcIyMyrIvYfbCNdN
-	 NkX1ZaLBGVM34yORwja76jJNTwCwTXg7SUUzd4BEZaNXwRhgNcW2jyGqYOSTD8ljCGCxm
-	 2cFHw6CoxdIjgYdhYO/nsSc6i0xU+ixDH9MDoHZj1H7B9/9zu4olEKo+WHAReR+ULoQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796996268;
+	b=iopdpUtVIbaqPBULEM/KIlUqJbAkSmkqVI0fqZOfQpcIxI51oQnV1UiHQ9U2UGCYbEhc
+	 RHaLjbZJZ5gez51yqCfAN6QfNZVdDyZYiSsGbKsrkHWYI0J4i774XBo4qBV7HN/X6wOA1
+	 f7VLQ0pQFH0J3uXdGRqYtEpowC8Ari65gNXBYD6Ak5vZ6GwOYwQKxqvRsPuX1Mb0DSzGX
+	 guUHXlrkDXSfiWrA7iJPrFmaBDfAcqcii0M40bNHGsmfswUACrXyk3uiNIh+rmZY0HStu
+	 gOvzD3Co1qH+TjpoaP+IoIpRWyO3tDCm6SvRkEgrN19C4V5Mt3zBrVHGoGJd5/FaMZQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796995695;
+	c=relaxed/relaxed; t=1796996268;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=xd207aMGAHm8+ZN7xu6PMkKF6YfX8f3EruR2kuNkCXc=;
-	b=rZU1fXFXHXfAL6OrtIQjf65fxLbJV+IxJ83IAvIxSdEOPAHW7URfKkjIRTN/uOMboGT+
-	 ND8H3EXSG7oCk063J1HHJPCLamKBkvTT43gN8/6dSqbIjy1PDB8oTdCyOHa/UOWBqDUHs
-	 mBdIGSW4y53jM/u9Jvm1RSyj716NA2NYmZ81OJzEH37DNnNgfUwJ55CB0DLnHdSheUjaq
-	 cHtE6XrbAPFkwc4SDx9S8+ggYGec3YpnQCh/rCzyiqxKjcCjmXze9p3aqB7v5ynwHVE8J
-	 V8GpgX7nKu5JTWc5djEu3/U2mN2Tec2EbrkmRSDeYhlePC7KieTKRt6UYUc1x/kcm/A==
+	bh=op1WFra8wYpnvSZvQrJqIZDWVAAYkVJd3lCEiAEs8Ro=;
+	b=rvJJKTqnPE01lkJXqbsTVBKtrsSePnMGZjEF2QeHTJTunOq2DfrLxajeStElHZRFgjEc
+	 ieutS2XiRPxftYu+hS/J+1Zuc2UiMHw7xW1BxAjVbHr0siSVHftrPR1uE49myL5ebvCeG
+	 8V/tLEFs1KcCUtHv9o80DgUJS4Tg4eHmlqL3elRVkyckDPXKBNW2qqhLMzpdsnCVY/woH
+	 WrZu+iyTKWsOyUBLJAJTAlf/tRjSl8LHvxFo+EeZ4WJpZhFLhlXdsPdViSPvkUfdyjFTW
+	 TbwaAKzKF2oXyqf/2wuFAkmLMApN/6keohcerPbyAC7/Oz3VktD8cFHz4J1fCrzv0CQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796995695;
-	bh=xd207aMGAHm8+ZN7xu6PMkKF6YfX8f3EruR2kuNkCXc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796996268;
+	bh=op1WFra8wYpnvSZvQrJqIZDWVAAYkVJd3lCEiAEs8Ro=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GgMEGCojc0gZyKN2XNUfcKcTAMkzlRFnmKsz66d5ZjTGCRfkSGAOyyhKMbefzjsql
-	 Mlo7jHufYNJ65hXtdQo/YglUR4pvvgcN9Ak1vZclBdEgUsQDpMNanE/o1b3d++JQwI
-	 OZFhJhuVwGKuZq7ZmpvFhaC4ZL9Bt2p9g2zXwe3SNPz941ssM0+PvonGgtHq9sP0Yj
-	 Fea1jiWuUckd0ttPFPrAo+EP0mMi7NPWIfcctqIfhCt1F31hjgTFZreiOMf5O/s/vA
-	 UMj+Mf6gkEoKeI1/c/Hb/FLOmzhucOg1sLjBgEEKzPTfHhLn0KhW3htTvd+BQPIMup
-	 r9VLHD3YIXWgQ==
+	b=RbN1D6p6nO7VOdouPRRHar8rVAyb2MB5+WnNHi0ghkIpPuhyaEWCY14uf9jKI0gOG
+	 pT0G8rxAIceU5b038vnnKeCclDhlyoBifhrlcyn3K1py5piLc52AkP9Od1GQj9AJX4
+	 JNoaQ6/9GGAd/xEVpSz8t7/bcUF/pV1TgoirHV9W13GfTK1oRAt4lTDeMXCvFUVkGF
+	 3Vx2uhPQGTqC2+wMkW3pQGxod0wcIDA9S5EX2HcbhG47+7PtTcv9mLX6Hlkxz3sQgB
+	 gVFbWdVzMd38z+fCQPcMOG1KVBrmPmeH1v3KSV1vgLy6zbJv6K3kb7e6q7nKldXWiI
+	 BunClHm9ZoSLg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 76D4C60AAC;
-	Fri, 11 Dec 2026 13:28:15 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 786CF2FF
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:28:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 196F06061E;
+	Fri, 11 Dec 2026 13:37:48 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id B95CA2FF
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:37:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 75E0040505
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:28:13 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9F67340A99
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:37:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YaXz4dFlTFld for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 13:28:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1A140404F2
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::62d"
+ id nPtss6s5xd0T for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 13:37:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AAC0540A97
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::333"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
- envelope-from=jstephan@baylibre.com; receiver=<UNKNOWN> 
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=iLJTvZ7h
-Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
- [IPv6:2a00:1450:4864:20::62d])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1A140404F2
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:28:11 +0000 (UTC)
-Received: by mail-ej1-x62d.google.com with SMTP id
- a640c23a62f3a-c5235be7be9so106733966b.2
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 05:28:11 -0800 (PST)
+ dmarc=pass (p=reject dis=none) header.from=sartura.hr
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256
+ header.s=sartura header.b=B9QhwAxn
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AAC0540A97
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 13:37:43 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-4bc2a925194so5461595e9.3
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 05:37:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1796995689; x=1797600489;
+ d=sartura.hr; s=sartura; t=1796996262; x=1797601062;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=xd207aMGAHm8+ZN7xu6PMkKF6YfX8f3EruR2kuNkCXc=;
- b=iLJTvZ7hWUGe6w8KX+vP8cXwOz4lLHRjacNlauQn7BVKLxdxdJQW+QQcrqbnPZHL2q
- ccHK5kOPKNurn8cqvQxsrC1FIlbQEJcTn7pFeG6H0HYoEKJZPhj/69LOKTNVAKoUxxnL
- hl2cISdKb3E0Kkb6dACW0U+qUPtn1hg03ktMQNK+86ksGrNHu3Dr/xB/4l9ZjxJZdCwL
- SaEVs5jaNF6ts0E51s67U1lKpReMkLM8naNgOlTkBe9JqVKcWVk1zZe5Oifh8H6663ji
- jRip/XVXgDFKM1emrnnlEK5eO05PP1Gr7Qs59Daxhq81tP+tqnA8caKfc9uVn5W2Ry56
- S0Xw==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=op1WFra8wYpnvSZvQrJqIZDWVAAYkVJd3lCEiAEs8Ro=;
+ b=B9QhwAxnbhor9WadMa4dvuEBpuUsgw5ub2dFcPfJfXVOIrzsPJEzRHH0CPAneJLjfC
+ J0aZxo9kpNeDjeOMMQwl3l2Nv7XMlDzsyOAvC6v9lgb4xjQdz0DA6xYpO16E5kp/ZyhO
+ N7Hvwg/0vQZZiHvbNIq1K0p13VWCTgieEFkIa6tmfjnQB3cBHtccLIeH7BiErp6JdQMr
+ scAcOhbJ/HrRZLHIyKC53oJXzXwJuXKOvuNxNZPmPX/zbqVEXnDX56uFjiZZL+GRbesA
+ K3vuQllA2ytf0if4OW1Kx6wsCHAemCwVLHMI6OOmF2tYwdztet87jt1KEjPJNJIK8i7m
+ jsQw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796995689; x=1797600489;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=xd207aMGAHm8+ZN7xu6PMkKF6YfX8f3EruR2kuNkCXc=;
- b=khPMzXpGlcMpprUgQA3RjhCIUQ+F+L6TMdN/hPUNILC6LgGt8Gh1+XQsqMXprfSNOm
- fZS5NEYZgYo/cPuIo4oEPGoEumr5a1IkW7PqrGbEamOumdozzkAXTj0OikuedmiBPTzo
- 917/JDAo7SxyNkc+SjAORWBINOhlx8YPHfou7VZ3XXWs036V5sxcUh4VGZAEnnTGB3g6
- 1w6CPU+vf4FgNqtxeGEnLThkAhtuwPehs7SaxRgocazvkSGSWYbCWcY/dJnwCuYIOOmL
- p2IUp3mx8/BaZGPLZcDOzXvPeIqZxXshi6m0xglLzBTqGRILrm+PPcekcMvwaq4oBIrT
- Mqew==
-X-Gm-Message-State: APuU4Z+qGqP8B6nZB4HPBUyRKvRCq6F89Kb9uzOQyMvffGtKHOM1aZdQ
- Lu5CZkHuxkWtAoBF1ZPfvt5YAl86bVacVQraaXRQ78cYN5bfwQca/t+tU2RjOTw1oHOnqL5xPDr
- kq8FXU/CuvECzWkYIh5NlCYXSLcW4OU/QGSbqB/ylIw==
-X-Gm-Gg: AZFdTZf7XknusM5zPCFBeRgKW7WTc8dnrkozXwNLpYuYO9cUJEM4pSeN6/ctWhpmCKs
- Fix+b2H57/WyARCmzS1+U9m1dmS6ji0rQBDiZ0SDk4xtPXQrEJSpGljS51KWbYk5vf5C90LTYkw
- 2R1XKrzR14qYf0dz6ra+no+/JEJvnvAadoggMNazMbjOk6exZqAuDrr8Wtz5mPFtmW2BGJqw+zi
- 8wmXc280aB2w2C9onN0Z4aBHaDrbOY2+NFb2bzDfdXuHjRyfdAB3hMY0Uc5Ksd2vKHyTOfR5cwo
- XIj63LInm2Z0TYGQS4uS620+RI0/XYFl0WsG6b9ibfY/Mbrbzx7rZ1tDJom40h0zpTR0DzenZXh
- i2/+GV2c6mk88AemJr7Ciaiw972vtI07jw3czRFPpYixijii6TNVOyyruWT789XLPlz8nJM6FGI
- uHoHe+rTNIs2DKAH0IOBJ7bT0PHShtvK4v0LJwX0KKtsbbgZjRRvGIsau8
-X-Received: by 2002:a17:907:3e0a:b0:c55:c939:6ddf with SMTP id
- a640c23a62f3a-c55d1218664mr201007166b.40.1796995689377; Fri, 11 Dec 2026
- 05:28:09 -0800 (PST)
+ d=1e100.net; s=20260707; t=1796996262; x=1797601062;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=op1WFra8wYpnvSZvQrJqIZDWVAAYkVJd3lCEiAEs8Ro=;
+ b=REk9eHq2GrT8rC+0qFjZ26ATiTNCe2aJ6LZvfXMcFsRfrxG5To9Q+mVzUJFH+aLtNr
+ iYoQGMIyl3BJDAs+oK9UnC+8HQfrWjd6rB/j3pzQtOaGVqitVCoU+ixogQA3tSI7p0EY
+ v6C1qy7W09RLRzYhCPEzupbGq6do3kVLORuyMokBBu0quRpm4QcJAiKxZ7ntLBowvg6r
+ f42K6OvB2qBGjGrZPK88CmJI+EWwM0LnPmenvBqGPaZOgw3mSjlANmLoBxn5piJxDk1p
+ XYNSIvZYg8VFd+8Mr/lRc4GXujkwvcJDzAwc7idtIpxdLfPP2xb+0IKsTKGa2jSk4OQk
+ z/RA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErH0/zUTm7ucJTKyShHhXXYm+0iPgvE6t0Ta/cTVttb7vxwLo5PDYL/CYfcqbZ88s+y/ONV2/N8=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+73W+2NikO+XjAFRK8klEQmGjXVdfjAbgaGm+nO6V0DuE6bxDh
+ vXkd8tKZDMeZAZg4X6DJJOWLRxmoSSPbSsp1uN2EEmSB+E7P4Q7U/s2ldyh1Tgu3n/A=
+X-Gm-Gg: AZFdTZeVFK2d+3L0xD9d1QGJ8wkHG7Odpupqguhnsw8/RAxs3A4hms59nHNh4JPqgs5
+ 00IKRI+s/aB7mC8wtldVE1ss2gTDVrk7jQS4Jn8peZTK7Q2lxYJkgiLR3GlsopYXavnODTI3phX
+ uXb5oMAehE8WLQKNE+eHjyJAtFZ4hZc3fXUohWkGwq1Edng7bAOYnEmvqht4VAm3h0sWdC5qkZ7
+ N4m55et1aj40m6YH9xh6c2pa5dWEeqOsvgC5kLXQ8lm2jzYc8/io1ly2rUvF4FhUtMnoyDeGLKK
+ xOSS+WR+A0rc6r7eHzDSXPWCvv6B23PESuFKCd1E+zbiAo4jof8OqrEV2ONYoGywzd2V3Oip0R9
+ AD2QQzt4JkdgLLX2aWo1ttG62gyEXuceZeECjKW/EkW0fneYVHEGIFmpaO3qZK5kr+Bturxd7C5
+ tlB7hk3JDHW3ZqYKdMITQzNEau6NU5qHxQN8QFIXnFf6dvJHc6/DuT7+MqCnyur/ZZpmwvXEdNE
+ tznOEhEY1DpeUSebVunPudTrAg0R8QTgB1hXik9Pi8LDCRhkrrpP7mscjO3XIIICw+Q9hfTr7TH
+ H/R8N6tpTNykFZvbZVzGMS0XK3VKGBuT4A18YMvStHAM6g4L6R43YS92dNrj2CXZCs322PFL/ie
+ H7QsKFF0ktBmO+lfifeIHrOsKzc1I9GDFv/uuqs/ofciAlZNvjy6pW8AgQx2FtS5LxtO53NJ2eA
+ AsWH3Hndn9GTC8oNO61WoclC9k
+X-Received: by 2002:a05:600c:8011:b0:4bc:1bc5:6d79 with SMTP id
+ 5b1f17b1804b1-4bc27a17a59mr53113735e9.18.1796996262228; 
+ Fri, 11 Dec 2026 05:37:42 -0800 (PST)
+Received: from threadripper-fedora-workstation (d-zg2-143.globalnet.hr.
+ [213.149.37.143]) by smtp.gmail.com with ESMTPSA id
+ 5b1f17b1804b1-4bc2a469c03sm80647865e9.5.2026.12.11.05.37.41
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 05:37:41 -0800 (PST)
+From: Robert Marko <robert.marko@sartura.hr>
+To: trini@konsulko.com, lukma@nabladev.com, hs@nabladev.com,
+ ehristev@kernel.org, peng.fan@nxp.com, jh80.chung@samsung.com,
+ tanmay.kathpalia@altera.com, jerome.forissier@arm.com,
+ marek.vasut+usb@mailbox.org, u-boot@lists.u-boot-project.org
+Cc: luka.perkov@sartura.hr,
+	Robert Marko <robert.marko@sartura.hr>
+Subject: [PATCH v2 01/15] arm: define ARCH_MICROCHIPSW
+Date: Fri, 11 Dec 2026 14:36:19 +0100
+Message-ID: <20261211133730.975206-2-robert.marko@sartura.hr>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261211133730.975206-1-robert.marko@sartura.hr>
+References: <20261211133730.975206-1-robert.marko@sartura.hr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261211-k3-pico-itx-add-ufs-support-v3-0-5623243c47e6@baylibre.com>
- <20261211-k3-pico-itx-add-ufs-support-v3-5-5623243c47e6@baylibre.com>
- <20261211111231-GKD230918@kernel.org>
-In-Reply-To: <20261211111231-GKD230918@kernel.org>
-From: Julien Stephan <jstephan@baylibre.com>
-Date: Fri, 11 Dec 2026 14:28:29 +0100
-X-Gm-Features: Aa3M54pGtVQt-HQDm2WgTSKbM37O-dCdBWmH5E_X_1t9HTcmVu8hc1nCcRg6IiE
-Message-ID: <CAEHHSvZVzubDsWmJKQThS2N03coXKaGDtzGfuxRfpp6=JQUUsA@mail.gmail.com>
-Subject: Re: [PATCH v3 5/6] riscv: dts: spacemit: k3: add com260/pico-itx UFS
- host controller
-To: Yixun Lan <dlan@kernel.org>
-Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>, 
- Lukasz Majewski <lukma@nabladev.com>, Tom Rini <trini@konsulko.com>,
- E Shattow <e@freeshell.de>, Neil Armstrong <neil.armstrong@linaro.org>,
- Bhupesh Sharma <bhupesh.linux@gmail.com>, 
- Neha Malcom Francis <n-francis@ti.com>,
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
- Quentin Schulz <quentin.schulz@cherry.de>, Marek Vasut <marex@nabladev.com>, 
- Michal Simek <michal.simek@amd.com>, Johan Jonker <jbx6244@gmail.com>, 
- Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>, 
- Guillaume La Roque <glaroque@baylibre.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -159,161 +159,47 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yixun,
+Define the Microchip switch SoC architecture before the driver patches
+that reference it. Keep the option disabled until the first SoC and
+board support are added.
 
+Signed-off-by: Robert Marko <robert.marko@sartura.hr>
+---
 
-Le ven. 11 d=C3=A9c. 2026 =C3=A0 12:12, Yixun Lan <dlan@kernel.org> a =C3=
-=A9crit :
->
-> Hi Julien,
->
-> On 11:11 Fri 11 Dec     , Julien Stephan wrote:
-> > Adopt [1] "riscv: dts: spacemit: k3: Add UFS support" until it lands in
-> > dts/upstream, and enable it on the CoM260 and Pico-ITX boards.
-> >
-> > Only tested on the Pico-ITX.
-> >
-> > Link: https://lore.kernel.org/all/20261203-08-k3-ufs-add-dts-v6-1-8e0fe=
-7290c6c@kernel.org/ [1]
-> > Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
-> > Tested-by: Guillaume La Roque <glaroque@baylibre.com>
-> > Signed-off-by: Julien Stephan <jstephan@baylibre.com>
->
-> I'd be fine to accept device tree info into U-Boot specific DTSI file,
-> we could clean up once it lands into dts/upstream. Although I have some
-> minor comments, but with or without fixed, you can add
->
-> Reviewed-by: Yixun Lan <dlan@kernel.org>
->
-> > ---
-> >  arch/riscv/dts/k3-com260-ifx-u-boot.dtsi | 29 ++++++++++++++++++++++++=
-+++++
-> >  arch/riscv/dts/k3-pico-itx-u-boot.dtsi   | 29 ++++++++++++++++++++++++=
-+++++
-> >  2 files changed, 58 insertions(+)
-> >
-> > diff --git a/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi b/arch/riscv/dts/=
-k3-com260-ifx-u-boot.dtsi
-> > index cce42122a01..a456f367589 100644
-> > --- a/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi
-> > +++ b/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi
-> > @@ -7,3 +7,32 @@
-> >   * riscv: dts: spacemit: k3: use com260 8gb memory configuration
-> >   */
-> >  / { memory@100000000 { reg =3D <0x1 0x00000000 0x2 0x00000000>; }; };
-> > +
-> ..
-> > +/* https://lore.kernel.org/all/20261203-08-k3-ufs-add-dts-v6-1-8e0fe72=
-90c6c@kernel.org/
-> > + * riscv: dts: spacemit: k3: Add UFS support
-> > + */
-> I would drop above comment, already mentioned in commit message, quite re=
-dundant
->
+Changes in v2:
+- New patch. Define ARCH_MICROCHIPSW before its driver dependencies
+  and keep it unavailable until the LAN969x target is added.
 
-I prefer to keep it, to be consistent with the node just above. Anyway, it =
-will
-go away when upstream is merged and sync
-> > +&soc {
-> > +     ufshc: ufshc@c0e00000 {
-> > +             compatible =3D "spacemit,k3-ufshc";
-> > +             reg =3D <0x0 0xc0e00000 0x0 0x40000>;
-> > +             clocks =3D <&syscon_apmu CLK_APMU_UFS_ACLK>,
-> > +                      <&syscon_apmu CLK_APMU_UFS_REFCLK>;
-> > +             clock-names =3D "axi", "ref_clk";
-> > +             resets =3D <&syscon_apmu RESET_APMU_UFS_ACLK>;
-> > +             interrupts =3D <135 IRQ_TYPE_LEVEL_HIGH>;
-> > +             lanes-per-direction =3D <2>;
-> > +             operating-points-v2 =3D <&ufs_opp_table>;
-> > +             status =3D "disabled";
-> > +
-> > +             ufs_opp_table: opp-table {
-> > +                     compatible =3D "operating-points-v2";
-> > +
-> > +                     opp-1 {
-> > +                             opp-hz =3D /bits/ 64 <491520000>,
-> > +                                      /bits/ 64 <19200000>;
-> > +                     };
-> > +             };
-> > +     };
-> > +};
-> > +
-> ..
-> > +&ufshc { status =3D "okay"; };
-> why not merged into original "ufshc@c0e00000" section?
-> it's kind of tedious to override in same dts file
+ arch/arm/Kconfig | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-When the original "ufshc@c0e00000" will be merged upstream,
-it should be deleted from this file, but we do want to keep the status =3D =
-"okay"
-override. That's the reason why I keep it outside.
+diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+index 93a0c663043..b54e145ec2c 100644
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -883,6 +883,15 @@ config ARCH_MEDIATEK
+ 	  Support for the MediaTek SoCs family developed by MediaTek Inc.
+ 	  Please refer to doc/README.mediatek for more information.
+ 
++config ARCH_MICROCHIPSW
++	bool "Microchip switch SoCs"
++	depends on n
++	select DM
++	select OF_CONTROL
++	imply CMD_DM
++	help
++	  Support for Microchip switch SoCs.
++
+ config ARCH_MMP
+ 	bool "Marvell MMP"
+ 	select ARM64
+-- 
+2.56.1
 
->
-> > diff --git a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi b/arch/riscv/dts/k3=
--pico-itx-u-boot.dtsi
-> > index 8995d5e137e..7924699b74f 100644
-> > --- a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
-> > +++ b/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
-> > @@ -7,3 +7,32 @@
-> >   * riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
-> >   */
-> >  / { memory@100000000 { reg =3D <0x1 0x00000000 0x2 0x00000000>; }; };
-> > +
-> > +/* https://lore.kernel.org/all/20261203-08-k3-ufs-add-dts-v6-1-8e0fe72=
-90c6c@kernel.org/
-> > + * riscv: dts: spacemit: k3: Add UFS support
-> > + */
-> > +&soc {
-> > +     ufshc: ufshc@c0e00000 {
-> > +             compatible =3D "spacemit,k3-ufshc";
-> > +             reg =3D <0x0 0xc0e00000 0x0 0x40000>;
-> > +             clocks =3D <&syscon_apmu CLK_APMU_UFS_ACLK>,
-> > +                      <&syscon_apmu CLK_APMU_UFS_REFCLK>;
-> > +             clock-names =3D "axi", "ref_clk";
-> > +             resets =3D <&syscon_apmu RESET_APMU_UFS_ACLK>;
-> > +             interrupts =3D <135 IRQ_TYPE_LEVEL_HIGH>;
-> > +             lanes-per-direction =3D <2>;
-> > +             operating-points-v2 =3D <&ufs_opp_table>;
-> > +             status =3D "disabled";
-> > +
-> > +             ufs_opp_table: opp-table {
-> > +                     compatible =3D "operating-points-v2";
-> > +
-> > +                     opp-1 {
-> > +                             opp-hz =3D /bits/ 64 <491520000>,
-> > +                                      /bits/ 64 <19200000>;
-> > +                     };
-> > +             };
-> > +     };
-> > +};
-> > +
-> > +&ufshc { status =3D "okay"; };
-> There are some duplications, does it work if putting the ufshc node into
-> arch/riscv/dts/spacemit-k3-u-boot.dtsi ?
->
-
-As explained in a reply to E Shattow (v1),  I tried putting the node in
-spacemit-k3-u-boot.dtsi with only the status override in the board files, b=
-ut
-it does not build: cmd_dtc in scripts/Makefile.lib appends the automatic bo=
-ard
--u-boot.dtsi first and CONFIG_DEVICE_TREE_INCLUDES after it, so dtc hits &u=
-fshc
-before the label is defined.
-
-Having the status override in the board files, seems the correct place
-to me IMHO
-(and a request from E Shattow).
-
-Cheers
-Julien
-
-> --
-> Yixun Lan (dlan)
