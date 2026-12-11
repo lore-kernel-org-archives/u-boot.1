@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1322B606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D7CF606A31D
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 02:14:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=aNFq2pKx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eo1l2f83
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qF5xNigf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cH8kY7IL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id AF8AC81068;
-	Fri, 11 Dec 2026 02:14:27 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CD84D6086D;
+	Fri, 11 Dec 2026 02:14:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9_KrphWQlnqj; Fri, 11 Dec 2026 02:14:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8CAB4810FE
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796955266;
-	b=A+9/z8XH/BjJHUlyhfSjikGm/xzItirTlda0sDTx6MR14KZl85Z3WMRRAub6pPvngRnv
-	 Cag/qCYtg3MdmGxl7rdjCE4N73tL5jmRD2JPzRS9/6725/D0tYz0q7L1xLqZRY9buPaTP
-	 2DXrE3GNh4jlNDxuCqHBMxf36sbEEOC7m2mt3DIpjo7i10Y7MbICEHF8Zvj/IenQLrmCK
-	 MrKUvRxVSNJrkjD2QSFDrbc3arA5Br37RnO8X5oSHr9m9u3LxCI6NFpE5cGVQI1W5lpDt
-	 R0qCrC+xUdAYY3Ui6JAHPTvzRbKizMflvGeRk61s2oGfMgTbVBB8aRRlFObkIhorvaw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pKEXP2zUYFOd; Fri, 11 Dec 2026 02:14:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 26DEA60671
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796955268;
+	b=mBaaGSz/S+68sfyb4zFyYW0/lzki9srVPd+sKbd9y00ReLCwtDU+DJ6Ijahx8tw+/M9c
+	 SBS9VP29WDZGEeUIfdVd6sDg5cVDGDX1YFX99rABVRKZu+t0jrODJ2O7V9jc7DGDGy0WQ
+	 jrPA+HbDTbgD6xohOg/JKIJVvFi6EwW/Rw07IXHyWAbUqGgqCR8rQNhAEUMnbNHh+Znkf
+	 in5Nvu187bguJ7/DffC28/0UbVOFm/A0EY5zSrCMNn25kaoX2YwcFyp5VBTW/yrkwxnIg
+	 f6lG1vZ4RJtMG4dgYHmram/kcTsjIVengAVvHdr+8Xz7C9Xo7DsLEWWdAF+1H0zbliA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796955266;
+	c=relaxed/relaxed; t=1796955268;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=7JnQAsoA+MN7tfIYmyLkzdrulKkkYAS+vZmH6anW/dM=;
-	b=bHurtN9rYAjXaHqDfgzYdxXkJKOU8Z9iW0XkGPkt5BPtY7B9QVuFfrtwVXbnrVaByDl9
-	 Xr47QKub/ULPCdnGmI9Q9npnbx4D/3YEa/RWkBfsuSEpJziippDrsS/DdEH7Vteuhd6BH
-	 bC4NZE0C+e9kWUZ9dnxl29DIykOZoalehU3v1IT1vFQcVq/9SrlVz4JrUbNUHTUE+FltH
-	 oT3/YWhtByUwe3XQ1eimT6dIZYRgi/ZlyBHDp43jVCXBFTJLL4vjEumX81SYc2qWqLsf3
-	 uH1EwgESdHVRXqXGSDs70ZjnE7S3+XvPNlzDjMIZ3/LTT/blbXZK8B8pPxiVyQ25l0g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
+	b=CSxjFsccT6LmW46h/YV3LESl6L/qG7VfX4IZD4RWTSq1rCAIKklJRU7fHYNC4dm4mYoN
+	 s2cudk9EyJBENla8PdInrY8LOdSkJyeBBHIrqhqkOtj/Ql65qk54KCTO2U6mX+pCvOkmj
+	 ytgIGEqgTQ5XuGpO+8QlO4LR+T3LLFVJbastwY63OxC3N5+zQ2mJZ507KZsGlNeUcmWCX
+	 BdZhVR+s2nNbxW+r1NTzX/hOY2DgBDWsnATjN0az43l9VUv8+MipdC8f9f+RFM9s807lt
+	 HWTEBUaPUq4eSOmWaHi6m3Oein6O9TxQJmjCNBAqY+qB/g1sZvJqbJT99nkc0I1jtxQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796955266;
-	bh=7JnQAsoA+MN7tfIYmyLkzdrulKkkYAS+vZmH6anW/dM=;
+	d=lists.u-boot-project.org; s=default; t=1796955268;
+	bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=aNFq2pKxpKOt19LsYe26M0dHHBtHKD+96tcwJs3cP4diZVD5ZXZ3Nv//SC9UrrrBM
-	 SfHXdkipKkULrVEXzrSRZdiYUM3VzpEqmTUWz5EP7r8IAYyWoQZcmqV75eeICTCeZb
-	 5SnTMtzJBZ76K3SZqIDQvicuapnBF+g2QMPby6uaQbxVI7ht1e6b+kZJAouDzl2K7O
-	 qqCgfgkYxIRTKDRxjIiA7rYrI6Rq4qsww3eiH+JzGFXSRfuwUgoIwWmS2Hm/pMJwFR
-	 ZDU/j/j2FoXYa3V9b/oWF3OKtsGSjqYEqAoTjVjB6AO/b3n2hpvJXAPL+TlPAleXVI
-	 bPcWNSJVjQ6cA==
+	b=qF5xNigfkMgjvjiQzmTwcJNFQNcn9omKRYmOD/vFuN14bHd9IZ75gTm54Ok1IJ4QW
+	 WtPvEDZb7BGhJ3tmWaJ5ykYnSqtoXbM9gs9AE76bKq7WHjW3EsADc2nGRYtUKr94HB
+	 sy8i/ocuiZoU0Bj9vGiPl4GSLQrsfyb4OrDeluy4kECgt9fsAY1uZBB/5C4uSmDLKo
+	 4urCDiNQ7qy/a16f/P+AiF4nxM/tEPjFlGeQ4V/D+T9MHy79fkdqV8XMU02UYOVBJe
+	 B3ddLGC0Ha75fKvW0cFNCbJgmmFeIzUfEU5nfHBA97QWnTenPCqH48IUuBno4pK4rr
+	 bJPC+8tI17ZSg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8CAB4810FE;
-	Fri, 11 Dec 2026 02:14:26 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id F17C1426
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:23 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 26DEA60671;
+	Fri, 11 Dec 2026 02:14:28 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id DAD0B372
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:24 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id E33C040A97
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:23 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id CCA3940680
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ldqHQXbvwmtf for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 02:14:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7B83640A8C
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=devnull+iav.iav.lv@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mVtDIhSM9Na5 for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 02:14:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6322340149
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=devnull+iav.iav.lv@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=eo1l2f83
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 7B83640A8C
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=cH8kY7IL
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6322340149
  for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 02:14:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id C6CFB45643;
- Fri, 11 Dec 2026 02:14:21 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 8EC6845890;
+ Fri, 11 Dec 2026 02:14:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 488D91F00A07;
+ by smtp.kernel.org (Postfix) with ESMTPS id A6A211F0093B;
  Fri, 11 Dec 2026 02:14:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1796955261;
- bh=7JnQAsoA+MN7tfIYmyLkzdrulKkkYAS+vZmH6anW/dM=;
+ s=k20260515; t=1796955262;
+ bh=E6o4iiw3Acsn06e7mTO669MmNqRVqbY3hAWuFztJjSU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=eo1l2f8370bBdYP0Z7daJv40aQ5MUx96nRr7KoTTCHsAk3aKqDArBlMslAozBYBAk
- gfwaseDhYwZ59iOmLfW6Gxsv6Q5kJzTwwI/VowDvq1T3GbSs9G3caErg6IG9NCYuHV
- g2rUys1w7f/EMHrydeS3Q7ZAS+92GkDq+OJIdImqfajeIGjUAlAwz33hoCJb/u9SiL
- vu8vlcJBOLCH+RQVoASatixWacfhKUBRGRQFjo2TjFATkfyYj1V4npay+KHuDUqrDS
- jVHQgctqaj2P51htZ9/zgMAPGfpPXNgU7gR7AAG0uWSt8eXyHhIJizkxAtptCJhaax
- ydJLPbnFWSHxQ==
+ b=cH8kY7ILXiFfjP6cOfK4uPmIMidnt37c18+sZ94UHGtLmbZYdxVJHVt/rZoSqmgpf
+ t60ztNIp/BSU4RXcHYQEzalzwarLD4Yqhw/gq+wqgVipwB/MyqtTv4BXiMJExj48JM
+ +Py83KiMqGrNCPCJSuTjKRQHFKgoSVRXSFODp/bmIYL3mOb8aG3doAWG1sFtAnPaFf
+ 7tw03Dd/ByeeFxXzLThAsPjxOmfhMWlRrthqTizfdClOuhVczoA3o6AvwaC6Mq2HNo
+ MRUHkBRWSI4jC5gIXQbLe8eHVlnt7vS+ye/2t64Bc+N6yvE/RhPCkeAG/YYGmIg1DF
+ ZVxW2mqFMLaeQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id CF7165244C;
- Fri, 11 Dec 2026 02:14:19 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 3A46C52454;
+ Fri, 11 Dec 2026 02:14:20 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 11 Dec 2026 02:14:17 +0000
-Subject: [PATCH 4/6] lib: stream_sink: decompress zstd
+Date: Fri, 11 Dec 2026 02:14:19 +0000
+Subject: [PATCH 6/6] cmd: add zstdwrite
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-b4-wget-unpack-v1-4-f1224fdfb171@iav.lv>
+Message-Id: <20261211-b4-wget-unpack-v1-6-f1224fdfb171@iav.lv>
 References: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
 In-Reply-To: <20261211-b4-wget-unpack-v1-0-f1224fdfb171@iav.lv>
 To: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>
@@ -122,13 +121,13 @@ Cc: Simon Glass <sjg@chromium.org>, Heinrich Schuchardt <xypron.glpk@gmx.de>,
  James Hilliard <james.hilliard1@gmail.com>, u-boot@lists.u-boot-project.org, 
  Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13352; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=14211; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=0E8xzbZOFdPt0caV3Rb7ZU25J3tQYCW3/PPGpzwaZdk=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSMRXpl4M/1KUvEFmjeiPhjalg/aOdlYfzvm9+9TdY0
- z81k5Wxo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEyEfwHD/6o797Mb1/7XnFV5
- 5Sj7Wy7ZbTvr+NnEUlZXvlutNKnZqoqR4f+5jWwvzRtvzrasNtohJBTPFZdoaF7P11gk8Ozc1y+
- lzAA=
+ bh=PSxRQltwssvXdt1MUfmMreSn7R87QR5pjmSc/qGnJrY=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnSMZXCeZGStnLLkrg+vojg7/xg/Xxe41vO//s8TE3nL
+ D0RoOvTUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACYy35jhf3TL1Ty+7rbUVe9d
+ Z0lftVoQIXJn1eHwP59DvXS32zYWeTL8T/fy/7zQaHpcd8iWKLEc+9SMBxkLtmY5ScTNeWVxRCm
+ RCwA=
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -144,325 +143,335 @@ List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 Reply-To: iav@iav.lv
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,NUMERIC_HTTP_ADDR,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Igor Velkov <iav@iav.lv>
 
-Add zstd as a sink format. The input is held back until the first
-frame header is complete, and the decoder window is then sized for that
-frame: up to 1 GiB, or 128 MiB when the stream starts with a skippable
-frame. A window that malloc() cannot hold, such as the 128 MiB of
-"zstd --long=27", comes from LMB, reserved with LMB_NOOVERWRITE so that
-the output cannot run into it. zstd_init_dstream() ignores the window
-size it is given, and the decoder takes no window above 128 MiB by
-default, so the limit is raised for a larger one. More frames are
-decoded in turn; a later frame that needs a larger window than the
-first may fail. sink_finish() fails when the input stops inside a frame.
+Add zstdwrite, which decompresses a zstd image in memory and writes it
+to a block device or a partition of it, as gzwrite does for gzip. Only
+the compressed image has to be in memory, and the target is named as for
+wget -o, so that a partition can be given by number or by name.
 
-The decoder comes with STREAM_SINK_ZSTD, which selects ZSTD and is off
-by default.
+The image is reserved in LMB first, so that a zstd window which has to
+come from LMB does not land on it. LMB reserves all of it or nothing: an
+image in RAM that it refuses is refused too, and one outside RAM, such
+as in flash, is decoded as it is. Ctrl-C stops the command between two
+pieces of 64 KiB of input. The test writes an image
+1 KiB into mmc2 and checks the data, the block before it and the padding
+after it, and refuses numbers that are not hex or do not fit 64 bits.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- configs/sandbox_defconfig |   1 +
- include/stream_sink.h     |   5 +-
- lib/Kconfig               |  10 +++
- lib/stream_sink.c         | 152 ++++++++++++++++++++++++++++++++++++++++++++++
- test/lib/stream_sink.c    |  84 +++++++++++++++++++++++++
- 5 files changed, 251 insertions(+), 1 deletion(-)
+ cmd/Kconfig                 |  10 ++++
+ cmd/Makefile                |   1 +
+ cmd/zstdwrite.c             | 115 ++++++++++++++++++++++++++++++++++++++++++++
+ configs/sandbox_defconfig   |   3 +-
+ doc/usage/cmd/zstdwrite.rst |  77 +++++++++++++++++++++++++++++
+ test/cmd/Makefile           |   1 +
+ test/cmd/zstdwrite.c        | 104 +++++++++++++++++++++++++++++++++++++++
+ 7 files changed, 309 insertions(+), 2 deletions(-)
 
+diff --git a/cmd/Kconfig b/cmd/Kconfig
+index 492b50bb45a..209dcc12acd 100644
+--- a/cmd/Kconfig
++++ b/cmd/Kconfig
+@@ -1118,6 +1118,16 @@ config CMD_UNZIP
+ 	help
+ 	  Uncompress a zip-compressed memory region.
+ 
++config CMD_ZSTDWRITE
++	bool "zstdwrite"
++	depends on BLK && PARTITIONS && LMB
++	select STREAM_SINK
++	select STREAM_SINK_ZSTD
++	help
++	  Decompress a zstd image from memory and write it to a block
++	  device or a partition of it, as gzwrite does for gzip. The image
++	  may be larger than RAM once decompressed.
++
+ config CMD_ZIP
+ 	bool "zip"
+ 	select GZIP_COMPRESSED
+diff --git a/cmd/Makefile b/cmd/Makefile
+index 7c3db81e524..24e25f2db78 100644
+--- a/cmd/Makefile
++++ b/cmd/Makefile
+@@ -203,6 +203,7 @@ obj-$(CONFIG_CMD_UPL) += upl.o
+ obj-$(CONFIG_CMD_VIRTIO) += virtio.o
+ obj-$(CONFIG_CMD_WDT) += wdt.o
+ obj-$(CONFIG_CMD_LZMADEC) += lzmadec.o
++obj-$(CONFIG_CMD_ZSTDWRITE) += zstdwrite.o
+ obj-$(CONFIG_CMD_UFS) += ufs.o
+ obj-$(CONFIG_CMD_USB) += usb.o disk.o
+ obj-$(CONFIG_CMD_VIDCONSOLE) += video.o
+diff --git a/cmd/zstdwrite.c b/cmd/zstdwrite.c
+new file mode 100644
+index 00000000000..085a1849f05
+--- /dev/null
++++ b/cmd/zstdwrite.c
+@@ -0,0 +1,115 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Decompress a zstd image from memory onto a block device
++ */
++
++#include <command.h>
++#include <console.h>
++#include <limits.h>
++#include <lmb.h>
++#include <mapmem.h>
++#include <stream_sink.h>
++#include <vsprintf.h>
++#include <asm/global_data.h>
++#include <linux/ctype.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/sizes.h>
++
++/* input fed to the decoder between two checks for Ctrl-C */
++#define PIECE	SZ_64K
++
++DECLARE_GLOBAL_DATA_PTR;
++
++/*
++ * Parse a hex number of 1 to 16 digits, with or without 0x; 0 on success.
++ * simple_strtoull() alone takes "0x" for 0 and wraps a longer number.
++ */
++static int zstdwrite_hex(const char *str, u64 *val)
++{
++	const char *digits = str;
++	char *end;
++
++	if (digits[0] == '0' && tolower(digits[1]) == 'x')
++		digits += 2;
++	*val = simple_strtoull(str, &end, 16);
++	if (end == digits || end - digits > 16 || *end)
++		return -EINVAL;
++
++	return 0;
++}
++
++static int do_zstdwrite(struct cmd_tbl *cmdtp, int flag, int argc,
++			char *const argv[])
++{
++	u64 addr, len, wbuf = SZ_1M, offs = 0, done, n, outlen;
++	struct stream_sink *s;
++	lbaint_t start, count;
++	struct blk_desc *dev;
++	const u8 *src;
++	int ret = 0;
++
++	if (argc < 5 || zstdwrite_hex(argv[3], &addr) ||
++	    zstdwrite_hex(argv[4], &len) ||
++	    (argc > 5 && zstdwrite_hex(argv[5], &wbuf)) ||
++	    (argc > 6 && zstdwrite_hex(argv[6], &offs)) ||
++	    addr > ULONG_MAX || len > ULONG_MAX - addr || wbuf > ULONG_MAX)
++		return CMD_RET_USAGE;
++	if (sink_blk_area(argv[1], argv[2], offs, &dev, &start, &count))
++		return CMD_RET_FAILURE;
++
++	/*
++	 * Keep the zstd window, which may come from LMB, off the input. LMB
++	 * reserves all of it or nothing, and gives out no memory outside
++	 * ram_base..ram_top: an input it refuses is used only if none of it
++	 * lies there, such as one in flash.
++	 */
++	if (lmb_read_check(addr, len) && addr < gd->ram_top &&
++	    addr + len > gd->ram_base) {
++		printf("zstdwrite: cannot reserve the input at %#llx in LMB\n",
++		       addr);
++		return CMD_RET_FAILURE;
++	}
++
++	s = sink_to_blk(dev, start, count, wbuf);
++	if (!s)
++		return CMD_RET_FAILURE;
++	if (sink_set_format(s, SINK_ZSTD)) {
++		sink_abort(s);
++		return CMD_RET_FAILURE;
++	}
++
++	src = map_sysmem(addr, len);
++	for (done = 0; done < len && !ret; done += n) {
++		n = min(len - done, (u64)PIECE);
++		ret = sink_write(s, src + done, n);
++		/* after the last piece only the finish is left: no stop there */
++		if (!ret && done + n < len && ctrlc()) {
++			puts("abort\n");
++			ret = -EINTR;
++		}
++	}
++	unmap_sysmem(src);
++
++	if (ret) {
++		sink_abort(s);
++		return CMD_RET_FAILURE;
++	}
++	if (sink_finish(s, &outlen))
++		return CMD_RET_FAILURE;
++	printf("%llu bytes written\n", outlen);
++
++	return CMD_RET_SUCCESS;
++}
++
++U_BOOT_CMD(
++	zstdwrite, 7, 0, do_zstdwrite,
++	"decompress zstd from memory and write it to a block device",
++	"<interface> <dev>[.<hwpart>][:<part>|#<name>] <addr> <length>\n"
++	"    [wbuf=100000 [offs=0]]\n"
++	"\twithout a partition, zstdwrite writes to the whole device\n"
++	"\twbuf is the size in bytes (hex) of the write buffer,\n"
++	"\t\ta multiple of the block size\n"
++	"\toffs is the output start offset in bytes (hex) into the\n"
++	"\t\tdevice or partition, a multiple of the block size"
++);
 diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
-index 0e7ac3a948e..6e92e22c96f 100644
+index 6e92e22c96f..5330de09733 100644
 --- a/configs/sandbox_defconfig
 +++ b/configs/sandbox_defconfig
-@@ -413,6 +413,7 @@ CONFIG_TPM=y
+@@ -81,6 +81,7 @@ CONFIG_CMD_MD5SUM=y
+ CONFIG_CMD_MEM_SEARCH=y
+ CONFIG_CMD_MX_CYCLIC=y
+ CONFIG_CMD_MEMTEST=y
++CONFIG_CMD_ZSTDWRITE=y
+ CONFIG_CMD_ZIP=y
+ CONFIG_CMD_CLK=y
+ CONFIG_CMD_DEMO=y
+@@ -411,9 +412,7 @@ CONFIG_ECDSA_VERIFY=y
+ CONFIG_RSASSA_PSS=y
+ CONFIG_TPM=y
  CONFIG_TPM_AUTOSTART=y
- CONFIG_STREAM_SINK=y
+-CONFIG_STREAM_SINK=y
  CONFIG_STREAM_SINK_GZIP=y
-+CONFIG_STREAM_SINK_ZSTD=y
+-CONFIG_STREAM_SINK_ZSTD=y
  CONFIG_ERRNO_STR=y
  CONFIG_GETOPT=y
  CONFIG_TEST_FDTDEC=y
-diff --git a/include/stream_sink.h b/include/stream_sink.h
-index 8a86bc0d6ec..501923c0e7e 100644
---- a/include/stream_sink.h
-+++ b/include/stream_sink.h
-@@ -15,16 +15,19 @@ struct stream_sink;
-  * enum sink_format - format of the input of a sink
-  * @SINK_RAW:	the output is the input as is
-  * @SINK_GZIP:	gzip, one or more members
-+ * @SINK_ZSTD:	zstd, one or more frames; the decoder window is sized for the
-+ *		first frame, from malloc() or else from LMB
-  */
- enum sink_format {
- 	SINK_RAW,
- 	SINK_GZIP,
-+	SINK_ZSTD,
- };
- 
- /**
-  * sink_format_parse() - get an input format from its name
-  *
-- * @name:	"none" or "gz"
-+ * @name:	"none", "gz" or "zstd"
-  * Return:	the format, or -EINVAL for an unknown name or one that this
-  *		build cannot decode
-  */
-diff --git a/lib/Kconfig b/lib/Kconfig
-index b20d3b41531..806a1ad9f5e 100644
---- a/lib/Kconfig
-+++ b/lib/Kconfig
-@@ -1113,6 +1113,16 @@ config STREAM_SINK_GZIP
- 	  Let a stream sink take gzip input and write it out
- 	  decompressed, as "wget -d gz" does.
- 
-+config STREAM_SINK_ZSTD
-+	bool "Decompress zstd in a stream sink"
-+	depends on STREAM_SINK
-+	select ZSTD
-+	help
-+	  Let a stream sink take zstd input and write it out
-+	  decompressed, as "wget -d zstd" does. The decoder window comes
-+	  from malloc() or else from LMB: up to 1 GiB, as large as the
-+	  stream asks for.
+diff --git a/doc/usage/cmd/zstdwrite.rst b/doc/usage/cmd/zstdwrite.rst
+new file mode 100644
+index 00000000000..7728447eb8b
+--- /dev/null
++++ b/doc/usage/cmd/zstdwrite.rst
+@@ -0,0 +1,77 @@
++.. SPDX-License-Identifier: GPL-2.0+:
 +
- config ERRNO_STR
- 	bool "Enable function for getting errno-related string message"
- 	help
-diff --git a/lib/stream_sink.c b/lib/stream_sink.c
-index 1a48c59bdd5..52ada19dbee 100644
---- a/lib/stream_sink.c
-+++ b/lib/stream_sink.c
-@@ -22,12 +22,18 @@
- #include <linux/ctype.h>
- #include <linux/errno.h>
- #include <linux/kernel.h>
-+#include <linux/log2.h>
- #include <linux/math64.h>
- #include <linux/sizes.h>
- #include <linux/string.h>
-+#include <linux/zstd.h>
- 
- /* largest piece of memory output reserved and mapped at a time */
- #define MEM_STEP	SZ_1M
-+/* zstd window for a stream that starts with a skippable frame */
-+#define ZSTD_WINDOW_DEFAULT	SZ_128M
-+/* largest zstd window that a stream may ask for */
-+#define ZSTD_WINDOW_MAX		SZ_1G
- 
- struct stream_sink {
- 	u64 outlen;
-@@ -61,6 +67,17 @@ struct stream_sink {
- 	z_stream zs;
- 	bool zs_ready;
- 	bool member_done;
++.. index::
++   single: zstdwrite (command)
 +
-+	/* zstd */
-+	zstd_dstream *zd;
-+	void *ws;
-+	size_t ws_size;
-+	/* where LMB holds the window, when it is not from malloc() */
-+	phys_addr_t ws_lmb;
-+	u8 hdr[ZSTD_FRAMEHEADERSIZE_MAX];
-+	size_t hdr_len;
-+	/* last return of zstd_decompress_stream(): 0 at the end of a frame */
-+	size_t zret;
- };
- 
- static int sink_blk_flush(struct stream_sink *s)
-@@ -259,10 +276,128 @@ static int sink_gzip_write(struct stream_sink *s, const u8 *buf, size_t len)
- 	return 0;
- }
- 
-+static int sink_zstd_feed(struct stream_sink *s, const u8 *buf, size_t len)
-+{
-+	zstd_in_buffer in = { .src = buf, .size = len };
-+	zstd_out_buffer out;
-+	size_t avail, r;
-+	void *p;
-+	int ret;
++zstdwrite command
++=================
 +
-+	/* a call without input would overwrite @zret, which may mark a frame end */
-+	if (!len)
-+		return 0;
-+	do {
-+		ret = sink_reserve(s, SIZE_MAX, &p, &avail);
-+		if (ret)
-+			return ret;
-+		out.dst = p;
-+		out.size = avail;
-+		out.pos = 0;
-+		r = zstd_decompress_stream(s->zd, &out, &in);
-+		ret = sink_commit(s, p, out.pos);
-+		if (zstd_is_error(r)) {
-+			log_err("sink: zstd: %s\n", zstd_get_error_name(r));
-+			return -EINVAL;
-+		}
-+		if (ret)
-+			return ret;
-+		s->zret = r;
-+		schedule();
-+		/* a full output buffer may hide more output, unless the frame ended */
-+	} while (in.pos < in.size || (out.pos == out.size && r));
++Synopsis
++--------
 +
-+	return 0;
-+}
++::
 +
-+/* Size the decoder for the window that the first frame asks for. */
-+static int sink_zstd_start(struct stream_sink *s, const zstd_frame_header *fh)
-+{
-+	u64 window = ZSTD_WINDOW_DEFAULT;
++    zstdwrite <interface> <dev>[.<hwpart>][:<part>|#<name>] <addr> <length>
++              [wbuf [offs]]
 +
-+	if (fh->frameType == ZSTD_frame)
-+		window = fh->windowSize;
-+	if (window > ZSTD_WINDOW_MAX) {
-+		log_err("sink: zstd window of %llu bytes is too large\n",
-+			window);
-+		return -EINVAL;
-+	}
++Description
++-----------
 +
-+	s->ws_size = zstd_dstream_workspace_bound(window);
-+	s->ws = malloc(s->ws_size);
-+	if (!s->ws && CONFIG_IS_ENABLED(LMB) &&
-+	    !lmb_alloc_mem(LMB_MEM_ALLOC_ANY, SZ_4K, &s->ws_lmb, s->ws_size,
-+			   LMB_NOOVERWRITE))
-+		s->ws = map_sysmem(s->ws_lmb, s->ws_size);
-+	if (!s->ws) {
-+		log_err("sink: no memory for a zstd window of %llu bytes\n",
-+			window);
-+		s->ws_lmb = 0;
-+		return -ENOMEM;
-+	}
++The zstdwrite command decompresses a zstd image in memory and writes it to a
++block device, or a partition of it, as gzwrite does for gzip. Only the
++compressed image has to be in memory: the output goes to the device through
++the write buffer, so it may be larger than RAM.
 +
-+	s->zd = zstd_init_dstream(window, s->ws, s->ws_size);
-+	if (!s->zd) {
-+		log_err("sink: zstd_init_dstream() failed\n");
-+		return -EINVAL;
-+	}
-+	/* zstd_init_dstream() leaves the decoder at its default window limit */
-+	if (window > 1ULL << ZSTD_WINDOWLOG_LIMIT_DEFAULT &&
-+	    zstd_is_error(ZSTD_DCtx_setParameter(s->zd, ZSTD_d_windowLogMax,
-+						 order_base_2(window)))) {
-+		log_err("sink: zstd window of %llu bytes not accepted\n",
-+			window);
-+		return -EINVAL;
-+	}
++The image may hold more than one zstd frame; they are decoded one after the
++other. The decoder window is sized for the first frame, up to 1 GiB, so a
++later frame that needs a larger one may fail; a window that malloc() cannot
++hold comes from memory that is free in LMB. zstdwrite reserves the image in
++LMB first, so that the window does not land on it, and refuses an image in
++RAM that it cannot reserve; one outside RAM, such as in flash, is used as it
++is. zstdwrite pads the last partial block with zeroes. It fails when the
++image stops before the end of its last frame, when a checksum that the image
++carries does not match, and when the output does not fit in the target; what
++was written before the error stays. Ctrl-C stops it between two pieces of
++64 KiB of input, which may decompress to much more.
 +
-+	return 0;
-+}
++interface, dev, hwpart, part, name
++    the target, given as for wget -o (see :doc:`wget`): without a partition
++    the whole device (or hardware partition), also when the device has a
++    partition table; with a partition number (hex) or name, that partition.
 +
-+static int sink_zstd_write(struct stream_sink *s, const u8 *buf, size_t len)
-+{
-+	zstd_frame_header fh;
-+	size_t take, r;
-+	int ret;
++addr
++    address (hex) of the image in memory
 +
-+	if (s->zd)
-+		return sink_zstd_feed(s, buf, len);
++length
++    size (hex) of the image in bytes
 +
-+	/* hold the input back until the frame header is complete */
-+	take = min(len, sizeof(s->hdr) - s->hdr_len);
-+	memcpy(s->hdr + s->hdr_len, buf, take);
-+	s->hdr_len += take;
-+	r = zstd_get_frame_header(&fh, s->hdr, s->hdr_len);
-+	if (zstd_is_error(r)) {
-+		log_err("sink: not a zstd stream: %s\n", zstd_get_error_name(r));
-+		return -EINVAL;
-+	}
-+	/* r is the size that the header needs: more input is to come */
-+	if (r) {
-+		if (s->hdr_len < sizeof(s->hdr))
-+			return 0;
-+		log_err("sink: zstd frame header is too long\n");
-+		return -EINVAL;
-+	}
++wbuf
++    size (hex) of the write buffer, a multiple of the block size; 100000
++    (1 MiB) by default
 +
-+	ret = sink_zstd_start(s, &fh);
-+	if (!ret)
-+		ret = sink_zstd_feed(s, s->hdr, s->hdr_len);
-+	if (!ret)
-+		ret = sink_zstd_feed(s, buf + take, len - take);
++offs
++    byte offset (hex) into the target where the output starts, a multiple
++    of the block size; 0 by default
 +
-+	return ret;
-+}
++Example
++-------
 +
- static void sink_free(struct stream_sink *s)
- {
- 	if (CONFIG_IS_ENABLED(STREAM_SINK_GZIP) && s->zs_ready)
- 		inflateEnd(&s->zs);
-+	if (CONFIG_IS_ENABLED(LMB) && s->ws_lmb) {
-+		unmap_sysmem(s->ws);
-+		lmb_free(s->ws_lmb, s->ws_size, LMB_NOOVERWRITE);
-+	} else {
-+		free(s->ws);
-+	}
- 	free(s->wbuf);
- 	free(s);
- }
-@@ -451,6 +586,8 @@ int sink_format_parse(const char *name)
- 		return SINK_RAW;
- 	if (CONFIG_IS_ENABLED(STREAM_SINK_GZIP) && !strcmp(name, "gz"))
- 		return SINK_GZIP;
-+	if (CONFIG_IS_ENABLED(STREAM_SINK_ZSTD) && !strcmp(name, "zstd"))
-+		return SINK_ZSTD;
- 
- 	return -EINVAL;
- }
-@@ -470,6 +607,13 @@ int sink_set_format(struct stream_sink *s, enum sink_format format)
- 			break;
- 		s->format = format;
- 		return sink_gzip_start(s);
-+	case SINK_ZSTD:
-+		if (!CONFIG_IS_ENABLED(STREAM_SINK_ZSTD))
-+			break;
-+		/* the decoder starts once the first frame header is in */
-+		s->format = format;
-+		s->zret = 1;
-+		return 0;
- 	}
- 	log_err("sink: format %d is not supported\n", format);
- 
-@@ -485,6 +629,10 @@ static int sink_decode(struct stream_sink *s, const u8 *buf, size_t len)
- 		if (CONFIG_IS_ENABLED(STREAM_SINK_GZIP))
- 			return sink_gzip_write(s, buf, len);
- 		break;
-+	case SINK_ZSTD:
-+		if (CONFIG_IS_ENABLED(STREAM_SINK_ZSTD))
-+			return sink_zstd_write(s, buf, len);
-+		break;
- 	}
- 
- 	return -EINVAL;
-@@ -514,6 +662,10 @@ static int sink_check_end(struct stream_sink *s)
- 		log_err("sink: gzip stream is truncated\n");
- 		return -EINVAL;
- 	}
-+	if (s->format == SINK_ZSTD && s->zret) {
-+		log_err("sink: zstd stream is truncated\n");
-+		return -EINVAL;
-+	}
- 
- 	return 0;
- }
-diff --git a/test/lib/stream_sink.c b/test/lib/stream_sink.c
-index 0d674bc7b8f..677886197d6 100644
---- a/test/lib/stream_sink.c
-+++ b/test/lib/stream_sink.c
-@@ -53,6 +53,40 @@ static const u8 vec_gz[] = {
- 	0x0f, 0x00, 0x00,
- };
- 
-+/* zstd of no data at all */
-+static const u8 empty_zst[] = {
-+	0x28, 0xb5, 0x2f, 0xfd, 0x24, 0x00, 0x01, 0x00, 0x00, 0x99, 0xe9, 0xd8,
-+	0x51,
-+};
++::
++
++    => wget ${loadaddr} http://192.168.1.65/disk.img.zst
++    => zstdwrite mmc 0 ${loadaddr} ${filesize}
++    => zstdwrite mmc 0#rootfs ${loadaddr} ${filesize} 400000
++    => zstdwrite mmc 0 ${loadaddr} ${filesize} 100000 8000
++
++The second form writes into the partition named "rootfs" with a 4 MiB write
++buffer; the third writes 32 KiB into the device.
++
++Configuration
++-------------
++
++The command is available if CONFIG_CMD_ZSTDWRITE=y.
++
++Return value
++------------
++
++The return value $? is 0 (true) on success and 1 (false) on failure.
+diff --git a/test/cmd/Makefile b/test/cmd/Makefile
+index 9ecc665262a..de50ceeff8f 100644
+--- a/test/cmd/Makefile
++++ b/test/cmd/Makefile
+@@ -43,6 +43,7 @@ obj-$(CONFIG_CMD_PWM) += pwm.o
+ obj-$(CONFIG_CMD_READ) += rw.o
+ obj-$(CONFIG_CMD_SETEXPR) += setexpr.o
+ obj-$(CONFIG_CMD_TEMPERATURE) += temperature.o
++obj-$(CONFIG_CMD_ZSTDWRITE) += zstdwrite.o
+ ifeq ($(CONFIG_CMD_WDT)$(CONFIG_WDT_GPIO)$(CONFIG_WDT_SANDBOX),yyy)
+ obj-y += wdt.o
+ endif
+diff --git a/test/cmd/zstdwrite.c b/test/cmd/zstdwrite.c
+new file mode 100644
+index 00000000000..21f59eb20ac
+--- /dev/null
++++ b/test/cmd/zstdwrite.c
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Test for the zstdwrite command
++ */
++
++#include <blk.h>
++#include <command.h>
++#include <env.h>
++#include <mapmem.h>
++#include <part.h>
++#include <test/cmd.h>
++#include <test/test.h>
++#include <test/ut.h>
++#include <linux/string.h>
++
++/* 256 bytes from the generator below with seed 4, then zeroes, 4000 in all */
++#define VEC_LEN		4000
++#define VEC_FILLED	256
 +
 +/* zstd -19, with a checksum */
 +static const u8 vec_zst[] = {
@@ -492,63 +501,63 @@ index 0d674bc7b8f..677886197d6 100644
 +	0x5c, 0x1b, 0x4e, 0x70,
 +};
 +
- /* No two blocks of the data are alike, so that a misplaced one shows. */
- static void fill(u8 *buf, size_t len, unsigned int seed)
- {
-@@ -457,3 +491,53 @@ static int lib_test_sink_gzip(struct unit_test_state *uts)
- 	return with_lmb(uts, sink_gzip_run);
- }
- LIB_TEST(lib_test_sink_gzip, UTF_DM | UTF_SCAN_FDT | UTF_CONSOLE);
-+
-+static int sink_zstd_run(struct unit_test_state *uts, ulong addr)
++static void fill(u8 *buf, size_t len, unsigned int seed)
 +{
++	while (len--) {
++		*buf++ = seed >> 16;
++		seed = seed * 1103515245 + 12345;
++	}
++}
++
++static int cmd_test_zstdwrite(struct unit_test_state *uts)
++{
++	ulong addr = env_get_ulong("loadaddr", 16, 0);
++	u8 back[4608], head[VEC_FILLED];
 +	struct blk_desc *desc;
-+	struct stream_sink *s;
-+	u8 back[ALIGN(VEC_LEN, 512)];
-+	u64 outlen;
++	u8 *in;
 +
-+	ut_asserteq(SINK_ZSTD, sink_format_parse("zstd"));
-+	ut_assertok(sink_decode_run(uts, addr, SINK_ZSTD, vec_zst,
++	ut_asserteq(2, blk_get_device_by_str("mmc", "2", &desc));
++	in = map_sysmem(addr, sizeof(vec_zst));
++	memcpy(in, vec_zst, sizeof(vec_zst));
++
++	/* 1 KiB into the device, through a 1 KiB write buffer */
++	memset(back, 0xff, sizeof(back));
++	ut_asserteq(sizeof(back) / 512, blk_dwrite(desc, 1, 9, back));
++	ut_assertok(run_commandf("zstdwrite mmc 2 %lx %zx 400 400", addr,
++				 sizeof(vec_zst)));
++	ut_assert_nextline("%u bytes written", VEC_LEN);
++	ut_assert_console_end();
++	ut_asserteq(sizeof(back) / 512, blk_dread(desc, 1, 9, back));
++	fill(head, sizeof(head), 4);
++	/* block 1 lies before the offset and keeps what it held */
++	ut_assert(!memchr_inv(back, 0xff, 512));
++	ut_asserteq_mem(head, back + 512, VEC_FILLED);
++	/* the output, then the padding of its last block */
++	ut_assert(!memchr_inv(back + 512 + VEC_FILLED, 0, 4096 - VEC_FILLED));
++
++	/* arguments that are not hex numbers, or one too long to read */
++	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx 12x", addr));
++	ut_assert_skip_to_line("Usage:");
++	console_record_reset();
++	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx 0x", addr));
++	ut_assert_skip_to_line("Usage:");
++	console_record_reset();
++	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx %zx 400 10000000000000000",
++				    addr, sizeof(vec_zst)));
++	ut_assert_skip_to_line("Usage:");
++	console_record_reset();
++
++	/* input that is not zstd */
++	in[0] ^= 1;
++	ut_asserteq(1, run_commandf("zstdwrite mmc 2 %lx %zx", addr,
 +				    sizeof(vec_zst)));
++	console_record_reset();
 +
-+	/* a whole frame shorter than the largest frame header, in one piece */
-+	s = sink_to_mem(addr, VEC_LEN);
-+	ut_assertnonnull(s);
-+	ut_assertok(sink_set_format(s, SINK_ZSTD));
-+	ut_assertok(feed(s, empty_zst, sizeof(empty_zst), sizeof(empty_zst)));
-+	ut_assertok(sink_finish(s, &outlen));
-+	ut_asserteq(0, outlen);
-+
-+	/* not zstd at all */
-+	s = sink_to_mem(addr, VEC_LEN);
-+	ut_assertnonnull(s);
-+	ut_assertok(sink_set_format(s, SINK_ZSTD));
-+	ut_asserteq(-EINVAL, feed(s, vec_gz, sizeof(vec_gz), sizeof(vec_gz)));
-+	ut_asserteq(-EINVAL, sink_finish(s, NULL));
-+
-+	/* through a 1 KiB write buffer onto "log", the header byte by byte */
-+	ut_assertok(setup_partitions(uts, &desc));
-+	s = sink_to_blk(desc, 56, 16, 1024);
-+	ut_assertnonnull(s);
-+	ut_assertok(sink_set_format(s, SINK_ZSTD));
-+	ut_assertok(feed(s, vec_zst, sizeof(vec_zst), 1));
-+	ut_assertok(sink_finish(s, &outlen));
-+	ut_asserteq(VEC_LEN, outlen);
-+	ut_asserteq(DIV_ROUND_UP(VEC_LEN, 512),
-+		    blk_dread(desc, 56, DIV_ROUND_UP(VEC_LEN, 512), back));
-+	ut_assertok(check_vec(uts, back, 1));
++	unmap_sysmem(in);
 +
 +	return 0;
 +}
-+
-+static int lib_test_sink_zstd(struct unit_test_state *uts)
-+{
-+	if (!CONFIG_IS_ENABLED(STREAM_SINK_ZSTD))
-+		return -EAGAIN;
-+
-+	return with_lmb(uts, sink_zstd_run);
-+}
-+LIB_TEST(lib_test_sink_zstd, UTF_DM | UTF_SCAN_FDT | UTF_CONSOLE);
++CMD_TEST(cmd_test_zstdwrite, UTF_CONSOLE | UTF_DM | UTF_SCAN_FDT);
 
 -- 
 2.43.0
