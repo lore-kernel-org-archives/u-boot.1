@@ -1,122 +1,158 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC176606A680
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 06:26:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDED8606A680
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 06:26:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MSdsiEI8;
-	dkim=pass (2048-bit key) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=XMX3oZED
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zssx5UMk;
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=gfrx19FR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9BBAE810FF;
-	Fri, 11 Dec 2026 06:26:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A1D29406E1;
+	Fri, 11 Dec 2026 06:26:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LgwTKbA4K_yx; Fri, 11 Dec 2026 06:26:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8B22681089
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796970369;
-	b=nf23ntXA88ccP13bILTERShVHaBFPmEQB+QM3JBnRMVG2WeUZ5xRxmxnCmgdua7a6pYY
-	 LZj6b1PBxhATHL9kcUmEDnpNiWwoWL+y7If3b6GUC4k/CsHtCBxHyH6AR5+sJPubIJgJb
-	 KFFHdeqH6n2EcXrH525rO7bywhVOc0M9nGyRyMsrQCMeSi+68UMYbAokrdrTCVa65Egmk
-	 Wqjf104yE+WkHy/efF/CEtE4AgYz6Qc88FWCZJFRls28XJWlgszO4wwzB0u7v1Lkf7eqY
-	 QslQmzwUZVZoVu8duthGARbxxyphBAoffrVmEyVjNT/IM8XFiFFI+JR27HSXBduBRUw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id k8qAgMyenXqr; Fri, 11 Dec 2026 06:26:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 04A8340B05
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796970371;
+	b=h2jxG606yRxpQTjDOAGnwnSGNRQV4+FthwY31xI8FZx0d/p3lROYN3Kc6/tFhHGTKZcn
+	 zIK2E8Z4Ui8+NUhOmE8gmis0Mdh2kiX8tgl/p/2mEKPy2xThkFmVAEozCQazcz/z/otx2
+	 mWPs+vNBnfJXdEXIZsfuGsF3I7CEMiBhppY6tQ/FHbbQV2nno+EdUpqS3jp5A6K8n62/L
+	 LNRZCj9ob4to7re+raO+4KqatZCYrf95Au7HURV47uDtHrkdM5LRxhZ670tPgYDWemBQB
+	 /iROVLHs2gZyxgFOXKW9zuZtK0qre5rOz3g5Lt2f+g5Qk1C0DzjU7UqlrJPM9D8kT+Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796970369;
+	c=relaxed/relaxed; t=1796970371;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=buiHk5WavkGhATO2TYDD5YXe9CPDlgjEIDX1ZUklWn8=;
-	b=Rj1IQDqQpKcZ0CAmxmcqShjoIsf5uQxyuowbj/liAxUgnq2vWxi692Rli57PUDI3EfSj
-	 0fCqzgBmaQi/waCw44J0WlDsOtTwtdXM0h6DOWLQgNQj7wD6wLprraNUqGalnsY9nH+Om
-	 A7DzO/F7WJpF9d++DrE1M17X1AQfRTKM1Mm6Zj2nhbqQx9rRnwHJCQeVtzJNqdwIOg4oT
-	 RDZmGKGo7zEW5LgpbcPbp3a6gQgtnW8itvumPRmF0E4DJ2aPN54gExzrTP81lwIS/sUNe
-	 xI7LfSs77uSOVJZ+BaTdKIRoQWEHsjMgbBluWp+4m/KSyvcEM4JDbqKj61kRiX0Ngsg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=lw66SVGZsMnBjiOxPEAupErlSKvUD5GX8YEoTEOH0Yc=;
+	b=TpnTM6k0fc0HWsx8E2qGekhYg+AYsFlOYLKDidNPkejQIbrWT5Mo2mngkQbwiyTzW5vl
+	 kAhuuLlZvzoVUbWk4EsIxcryMbRhDYe6jh/7gHYo3RPzMfJ8eT4dstKcBPG+DSV9CBeYv
+	 QL0rWG/IndroVhzvD/oXSXZ5m9xPGypI2HK/3UwAP8CT72BbMe7gJX2fYv1DNpmFmeoT8
+	 I2qiOAs5KpT6ituOBbAvzzPlzr0tr6mnkGkb8VVKVvXhY34d+w0BDsSpGZXqzBDFHnhmR
+	 7iWq/ScCDLhTY/NwekXFHleM14/7WUPSCqymQQLmqf+nMFjm41d6cR5YdPz+7lF8FNw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=gfrx19FR;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796970369;
-	bh=buiHk5WavkGhATO2TYDD5YXe9CPDlgjEIDX1ZUklWn8=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1796970371;
+	bh=lw66SVGZsMnBjiOxPEAupErlSKvUD5GX8YEoTEOH0Yc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=MSdsiEI8Ddb9RurMlUky7+sUeYQJkJqIXo8FLpjKIqprV1XnEEX2AlUdw2qtQjDCv
-	 slx1BlfIfvuV+4P66LO5QcDOPFiy2xVViMPgwtDdivjYgH2VVTr3Fv9EM5vQs3M9pJ
-	 OGsXmS9lR6rsqANTm19styD6evOwLlWYf7QlfvieWLw9YrJ3N5W4SFcVOxDYcqle2r
-	 DpeZGeOMBES71F8oSe9afa1nzZ2YmSkhDbIhZAdsi7fo8GY19sAZZlxfmracnwSyjO
-	 tsBKRajfpq4g2sBsW7n5rKvoTBdDyVQFbWer+36Jk1OsM6HJxp/Qek32v37HJtKBJ9
-	 It2YbTI615O8g==
+	b=zssx5UMkkdHvtALjAV3yZSw2QVEhIflwHnQOYXyrT1nQa+qo3YIGKXUoI7W8ynW3/
+	 MEem8GnaYcbGBaxswAWRPKBH6bg1Sk2C0vx3Vxubqc7ly4uRs7adtCJvJrhcC8QrAL
+	 FoAQpexp805A2YRCM7rnZv72tfdhPZyn1dCWHGwBh9PwAJy4HXwzkHe7vnMqd/Wrm7
+	 1Iw/JfQmxbUekJuhARp6wpSfCbs7D3dbuIOba6PhQuCu2tB3Q71Ps7136cMfNIqFbW
+	 ppEby75VMYbaDvrZMvCQq8N2XNwGaTTPEEusn6WEpwuFWzeAaG9eLpINy5KcNID2wK
+	 kPqPVuDnrO8IA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8B22681089;
-	Fri, 11 Dec 2026 06:26:09 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 760A7325
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 04A8340B05;
+	Fri, 11 Dec 2026 06:26:11 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 29616325
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 5C4A160681
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:07 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 1B9BB40B0E
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tnqqNtdeet2S for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 06:26:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5FCAB6062B
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=116.202.128.144
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=116.202.128.144;
- helo=freeshell.de; envelope-from=e@freeshell.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=freeshell.de
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256
- header.s=s2025 header.b=XMX3oZED
-Received: from freeshell.de (freeshell.de [116.202.128.144])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 5FCAB6062B
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
- s=s2025; t=1796970340;
- bh=buiHk5WavkGhATO2TYDD5YXe9CPDlgjEIDX1ZUklWn8=;
- h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
- b=XMX3oZEDJzk7LITwhgP1n2bPy9DVJ43bL2gE3hwD1goXCe88pSR55fwITke8bCEUp
- LS2LRZsELqCiL+fsd0PTpF2vg841NqiVjGfxXZvubIy4xstQ9jmKuFDxUmCcErL7PV
- xGvCLUbtsu0YkQgM6Vjyq3Us2pJyA9SKM76j5Q+grNkI+yyaV4wNfqDxVDi8KMiHJ+
- T2WNQfpdsfV/FvvssVdlNB97UmMBWgb8JLdr3Oy4fXxZmrZSvPLOQeIGJAFZweJQF8
- qZOatMC0d8O/8OshlPAxZoHEWayWt/bkizOUol2xXMQ/mk/uRonoXX7JomlqVhqEtd
- B4mLs+kGqdgqA==
-Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown
- [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
- (Authenticated sender: e)
- by freeshell.de (Postfix) with ESMTPSA id 9CADDB221A8B;
- Fri, 11 Dec 2026 07:25:38 +0100 (CET)
-Message-ID: <9a9e6aa6-34d5-4867-a9c9-81b108aacf41@freeshell.de>
-Date: Thu, 10 Dec 2026 22:25:37 -0800
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id A6UADhMbWiOu for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 06:26:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1C70A40B06
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::62f"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::62f; helo=mail-pl1-x62f.google.com;
+ envelope-from=leo.liang@sifive.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256
+ header.s=google header.b=gfrx19FR
+Received: from mail-pl1-x62f.google.com (mail-pl1-x62f.google.com
+ [IPv6:2607:f8b0:4864:20::62f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1C70A40B06
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 06:26:06 +0000 (UTC)
+Received: by mail-pl1-x62f.google.com with SMTP id
+ d9443c01a7336-2f052ae3c86so2920235ad.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 22:26:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sifive.com; s=google; t=1796970366; x=1797575166;
+ darn=lists.u-boot-project.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=lw66SVGZsMnBjiOxPEAupErlSKvUD5GX8YEoTEOH0Yc=;
+ b=gfrx19FR5w7uBKOc9rJoGWX8pPW3r97LDQQrZ/gTD+8uCHkn85PpRErqXgg3cxUwGQ
+ zQXKH0vnXsC/rxrBe6aOsgNK9552eoi1Mjl+4VGZnw1urFfYPP+ie+rj66HmHThrLwJi
+ Fn9Sr9Kw9jVtDT+EsDaKxNTfE+2ya288dJPc4Mu8E/4xG0qSwEJUV0ee8XWWXpzlufmr
+ 8Mt2QQblNJngNVD9iPe5UD1aaUY2eqECKZ+ydKzNbtuhlU63+/GqbxfnB/ULC0Qv1K4P
+ wLkf9pr0zdisudXkMZwouvcqwPcNPwPEMbeI/rkSvZsLuF9TcqbrV53SdIhRUoNKivRn
+ y1sQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1796970366; x=1797575166;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=lw66SVGZsMnBjiOxPEAupErlSKvUD5GX8YEoTEOH0Yc=;
+ b=Gu/fIFwtUfk8pee5ARib1EoVDIrkwDtduNBs4CIx1jSr5zyl5OiTkE4Dplj2md1NaL
+ ReIRufDv+/jHvrnJN7k/BH6tFFN74TgNGSfOUeiBjqiEqC8pzRQegCtrmLE8KBjdfftX
+ pPj034MVopFxOFv/1H1QA4og+yI39l66/WQ+1XBFKDnTeHk/IZjGk7pDhDue7adSWi6O
+ SHq8922QyOyVfhqty7nlOkGQr5EzsgMgl9XuokmWtBU+4RK8YHPKvidPffAlvQaHNGhQ
+ 0lnO9fIEuKxNSuOpW2EVNyDzKTjF45DeIJwXURRnOileBzUh0hj1wTzH5bDzhz4WIxr+
+ FTSA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGsZ3hTbjM+5Rbhz/17t6v3Xg+NtTPLxUhkt2WclxkVsK9ulZlEVN4I9f88Z6tW1K4ctIMoReQ=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9vIiozzKrqAu1+BRsopG8V8dSq0D14CM671ZHTKt7pflI9wOoL
+ mU4z3o4i5Xt7/EDuk7+fGb1dGVwYYFKAlJrijDA5RcsyKOJXiH7R1NqXTpXYNh1yyUU=
+X-Gm-Gg: AZFdTZe0pC7TKr+6DU53MjdCWiO3gohOz67fFlm+ekytr6LVyeE6kwNfVuuW4h+fMrc
+ /RmYWwZ3BRauGrPws08z+grPrxFSKEFLLQHiw41028i/FFvsRS+0btGSzsW15l05kPwN6hAJQ9D
+ uGKqpLAa6ZwC9UfNgAO0MW2qPeo7wllwbkU5ukjIynrv8YeMHO7b2gmESvdAzu1qVddZHRX3XKF
+ 1A3Wqkp8Ur4Ry9IKztjlwTN0k7YtPzgd4/o9Y6ozS45qlcp1V1bjCJ7Kti9aa1bWjVd2XrKRuS9
+ IB4W3if51nMAXnwUni6i9xEvcLDqDCMvk/tNJltQ9/mbb+hkjpbhgFk+Yu6M7OVTxChFbvJ4AoK
+ l20eXxrNWyK3I3IzJFGkzdQjeL/SR1hwCViJ9G0jKWcchD7yLNjzMwZB/PDgPxxSw/sKsPtk4/M
+ DA/2Hs57FvOKTWNpSxo0pkwRY8VZ0Pihlqvi/JfU7XIOipC5X9HP2GhryVTaOVDXKKwP8yFaR+P
+ EdCjKGq70iU6IpsbJ+tUDprEnTcZ7Wm6hWJbKpiKyjS6rQ5cpGdlkc7S92oVBf9pRhE6mDfEWgh
+ CHPPglEVg4QNlxeIffKHPHwD/zLZ0f5qCyCW8q+OItJ1DG4=
+X-Received: by 2002:a17:903:2d2:b0:2f3:e984:8a12 with SMTP id
+ d9443c01a7336-2f47ba131f0mr16391255ad.47.1796970366266; 
+ Thu, 10 Dec 2026 22:26:06 -0800 (PST)
+Received: from lliang-1876.localdomain ([136.226.240.187])
+ by smtp.gmail.com with ESMTPSA id
+ d9443c01a7336-2f47d9a9524sm8960005ad.56.2026.12.10.22.26.03
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 10 Dec 2026 22:26:05 -0800 (PST)
+Date: Fri, 11 Dec 2026 14:26:01 +0800
+From: Leo Liang <leo.liang@sifive.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Jamie Gibbons <jamie.gibbons@microchip.com>,
+ u-boot@lists.u-boot-project.org, Conor Dooley <conor.dooley@microchip.com>,
+ Valentina Fernandez Alanis <valentina.fernandezalanis@microchip.com>,
+ Tom Rini <trini@konsulko.com>, Tim Ouyang <tim609@andestech.com>,
+ Yao Zi <me@ziyao.cc>
+Subject: Re: [PATCH 4/6] riscv: cpu: mpfs: enable MPFS RNG support
+Message-ID: <axuXeRDDlmPCKbz1@lliang-1876.localdomain>
+References: <20261207102247.66878-1-jamie.gibbons@microchip.com>
+ <20261207102247.66878-5-jamie.gibbons@microchip.com>
+ <20261208-unexposed-mammogram-c071aba1a0a7@spud>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/5] riscv: spacemit: k3: Add SPL LPDDR5 initialization
-From: E Shattow <e@freeshell.de>
-To: Junhui Liu <junhui.liu@pigmoral.tech>, Yixun Lan <dlan@kernel.org>
-Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, u-boot-spacemit@groups.io,
- Tom Rini <trini@konsulko.com>, Guillaume La Roque <glaroque@baylibre.com>,
- Bin Liu <b-liu@ti.com>, Tim Ouyang <tim609@andestech.com>,
- Leo Liang <leo.liang@sifive.com>, Eric Chung <eric.chung@riscstar.com>
-References: <20261210-k3-ddr-v3-0-291af23695f7@pigmoral.tech>
- <20261211005931-GKE92780@kernel.org>
- <0eab8a29-7ca3-4e6b-a5c0-24787df7ed58@freeshell.de>
- <DNHOB5FDPBCF.1NVXBO49W0D26@pigmoral.tech>
- <4fb41791-fd51-4bd0-b97b-c05d59692e35@freeshell.de>
-Content-Language: en-US
-In-Reply-To: <4fb41791-fd51-4bd0-b97b-c05d59692e35@freeshell.de>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208-unexposed-mammogram-c071aba1a0a7@spud>
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,146 +162,60 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Postscript,
+On Tue, Dec 08, 2026 at 06:06:47PM +0000, Conor Dooley wrote:
+> On Mon, Dec 07, 2026 at 10:22:45AM +0000, Jamie Gibbons wrote:
+> > The hardware RNG is a SoC-level feature shared by MPFS devices, rather
+> > than a board-specific option. Imply the MPFS RNG driver and driver-model
+> > infrastructure from the common MPFS CPU Kconfig so that all MPFS
+> > configurations enable support by default.
+> > 
+> > Keeping this in the CPU Kconfig avoids duplicating the settings across
+> > individual MPFS defconfigs and ensures future MPFS boards inherit the
+> > support automatically.
+> > 
+> > Signed-off-by: Jamie Gibbons <jamie.gibbons@microchip.com>
+> 
+> > Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
+> 
+> This shouldn't be here btw.
+> w/ it dropped
+> Acked-by: Conor Dooley <conor.dooley@microchip.com>
 
-On 12/10/26 22:19, E Shattow wrote:
-> Hi Junhui,
-> 
-> On 12/10/26 22:01, Junhui Liu wrote:
->> Hi E,
->>
->> On Fri Dec 11, 2026 at 9:46 AM CST, E Shattow wrote:
->>> Hi all,
->>>
->>> On 12/10/26 16:59, Yixun Lan wrote:
->>>> Hi Junhui,
->>>>
->>>> On 19:31 Thu 10 Dec     , Junhui Liu wrote:
->>>>> Add initial SPL support for LPDDR5 initialization on the SpacemiT K3
->>>>> SoC.
->>>>>
->>>>> The DDR driver follows the vendor initialization sequence, selects a
->>>>> memory profile using the DDR part number read from the board's EEPROM,
->>>>> and configures both DDR controllers and PHYs to perform LPDDR5 training.
->>>>>
->>>>> Loading the next boot stage is not implemented yet. SPL currently
->>>>> returns BOOT_DEVICE_NONE and stops with "Unsupported Boot Device!"
->>>> I think above is obsolete, as we do implement SPL support now..
->>>>
->>>>> after successful DRAM initialization. No LPDDR4X boards are currently
->>>>> available for testing, so LPDDR4X support will be added in a separate
->>>>> series in the future.
->>>>>
->>>>> Tested on 8 GiB and 16 GiB Pico-ITX boards and an 8 GiB COM260 board by
->>>>> entering BootROM USB download mode and running:
->>>>>
->>>>>   fastboot stage spl/u-boot-spl-mkimage.bin && fastboot continue
->>>>>
->>>>> This series depends on:
->>>>> [PATCH v3 05/13] pinctrl: spacemit: Add SPL support for K1/K3 pinctrl driver
->>>>> https://lore.kernel.org/u-boot/20261127103030.4647-6-linux.amoon@gmail.com/
->>>>>
->>>>> ---
->>>>> Changes in v3:
->>>>> - Allow DDR profile fallback when reading the part number from EEPROM
->>>>>   fails.
->>>>> - Collect tags.
->>>>> - Link to v2: https://patch.msgid.link/20261203-k3-ddr-v2-0-44ee34164537@pigmoral.tech
->>>>>
->>>>> Changes in v2:
->>>>> - Fall back to MT62F1G32D2DS for missing or unsupported part numbers
->>>>>   in the DDR driver.
->>>>> - Replace manual I2C pinmux setup with the SPL pinctrl driver.
->>>>> - Rename the DDR controller node to memory-controller@cb000000.
->>>>> - Revise commit messages.
->>>>> - Link to v1: https://patch.msgid.link/20261106-k3-ddr-v1-0-1e60e1d78020@pigmoral.tech
->>>>>
->>>>> ---
->>>>> Junhui Liu (5):
->>>>>       ram: spacemit: Add DDR driver for K3 SoC
->>>>>       riscv: spacemit: k3: Add SPL initialization support
->>>>>       riscv: dts: spacemit: k3: Add SPL device and image descriptions
->>>>>       configs: spacemit: k3: Enable SPL support
->>>>>       doc: spacemit: k3: Add SPL build instructions
->>>>>
->>>> As all subsequent patches depend on this series, I would take it
->>>>
->>>> Reviewed-by: Yixun Lan <dlan@kernel.org>
->>>>
->>>
->>> The suggestion in U-Boot IRC discussions is to describe in documentation
->>> how to build from source any blob dependency when source is available,
->>> in particular the I-mem training blob that is described by this series.
->>>
->>> Is there a reason this I-mem training blob source code is not imported
->>> into U-Boot directly?
->>
->> The vendor tree also embeds the I-mem blob as a precompiled binary
->> array, without the blob source code or build rules to regenerate it.
->> Keeping such a large array of opaque binary data in the source tree
->> would make the code harder to read, so we extracted it into an external
->> file.
-> 
-> That is a problem for U-Boot mainline if there is no instruction how to
-> obtain the source or to compile it. Without regard to code readability
-> for a large array of numerical values ***a pre-compiled blob from a
-> vendor fork of U-Boot is to be avoided for the mainline U-Boot
-> compilation process.***
-> 
-> The preferable outcome would be to separate out this data to a header
-> file (or files) and convince upstream to work with upstream firstly and
-> sync with upstream for their fork.
+Hi Conor,
 
-Correction, this should read "The preferable outcome would be to
-separate out this data to a header file (or files) and convince
-//VENDOR// to work with upstream firstly and sync with upstream for
-their fork."
+Thanks for the heads-up.
 
-It makes no sense why would upstream depend on a vendor fork... I cannot
-even write this out clearly without being confused by this thought.
+Hi Jamie,
 
-> 
-> If upstream is not cooperative, you also have the option to package a
+I have dropped it when applying the patch.
+There's no need to resend it.
 
-Again...  "If //VENDOR// is not cooperative, you also have the option to
-package a..."
+Best regards,
+Leo
+> 
+> > ---
+> >  arch/riscv/cpu/mpfs/Kconfig | 2 ++
+> >  1 file changed, 2 insertions(+)
+> > 
+> > diff --git a/arch/riscv/cpu/mpfs/Kconfig b/arch/riscv/cpu/mpfs/Kconfig
+> > index 8667ee6df64..2f1855019f3 100644
+> > --- a/arch/riscv/cpu/mpfs/Kconfig
+> > +++ b/arch/riscv/cpu/mpfs/Kconfig
+> > @@ -33,3 +33,5 @@ config MICROCHIP_MPFS
+> >  	imply MPFS_MBOX
+> >  	imply MISC
+> >  	imply MPFS_SYSCONTROLLER
+> > +	imply DM_RNG
+> > +	imply RNG_MPFS
+> > -- 
+> > 2.43.0
+> > 
 
-> small tool script to generate this file from an input file and generate
-> the include file(s) which shall in their header comment describe the
-> file as a generated output and also name the tool that produced it.
-> 
-> As a last resort (least preferable) is to update the documentation how
-> to obtain this vendor U-Boot fork source and build it out-of-tree. This
-> is the minimum of effort and there is an expectation to improve on it as
-> soon as is possible along with the continued development of support for
-> SpacemiT K1/K3 SoC.
-> 
->>
->> And as explained in the commit message of patch 1, D-mem initialization
->> is kept in the driver because its parameters need to be adjusted for
->> the selected memory profile, and keeping it in source form makes it
->> easier to add profiles and incorporate future vendor updates.
->>
->> Best regards,
->> Junhui Liu
->>
-> 
-> Please do the same (keep this in the driver as source) for all parts
-> applicable, without regard to the need for parameterized features. We
-> should not drive the user to a vendor fork of U-Boot for compilation of
-> mainline U-Boot, that plainly does not make sense to have dependencies
-> on downstream forks of the project which are said to be excluded from
-> upstream.
-> 
-> [...]
-> 
-> -E
-> 
 
