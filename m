@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA95B606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 03:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EB82606A31D
+	for <u-boot@archiver.kernel.org>; Fri, 11 Dec 2026 03:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qE0uv+0F;
-	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=GEPEHDKM
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hbp258FG;
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=LVliE+sO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8C0A2605D1;
-	Fri, 11 Dec 2026 03:04:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 43FF16083B;
+	Fri, 11 Dec 2026 03:04:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Asqiamn6iEDX; Fri, 11 Dec 2026 03:04:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D45F860616
+ id K2pHg8xg6BzR; Fri, 11 Dec 2026 03:04:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 85BE460670
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796958260;
-	b=iZKFPDIfPpQyQHefaCMaOR+uZfKnC0ZiJrfZhiYr8PZhyPHAbHc++G3tdDm9MomPw7QC
-	 uF7mFONnHOQCqrsBlPDyIQJRQP4N4sDDRX7waQQzlazErCdZnWHTFqlR18zqdCw2XXQa6
-	 hpYcqHHxOCSTS4dVHcL+/0+xP3uPOqfbvpRX2WPeqEPWCCcnrQOmq9IwaG56ld1/xW7ng
-	 v8fF3hsQOrLDVCVDPdae7xkgfC00nyOr0Z1FZCeJKdlVw09d74CvPXniyhgwmoZMh1Yji
-	 gaSM456EOE/SjZB+Oi2RP44wmxFkGOWIY+XzeCg9Ny9wu3Wp5nR2Y7umD7EtT3oGEkA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1796958262;
+	b=VEk+ijUnCxffwv95Xy9ewjfwBiUU4G9EN9xgbDrqi47WSxOvDyarAucubYlvIX7lVuQ0
+	 qPLBEo5jAqnRkHuFI8vbrxjFrYQBqTCCqTiWJmg2OeItSa5QRnzVM00cKa9Bjl0AKc1Tm
+	 mpngWrWWN6d5e9YooFapz4F5QKun9K0oBjXpDjh/VCfXPUE9Uk+1zUaP/XkR5ie4emEwW
+	 uivkKUWmRD5i+0AEQRd3bEOsxwdD7swBJpdgDf1KBYRplM4zKcRh2ES8pZNIogaXxdFLi
+	 yszROFgu9GXfyTAb8Eqn5Lq12GerPz749HUhTt3LKq82xnK4JJOYoBWfnqIkZ8lcyyQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796958260;
+	c=relaxed/relaxed; t=1796958262;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,120 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=v5GNGKt7x/ZpF4IHbHudHV35usEJTe8QOLjWtuzeNGc=;
-	b=c7inlHIoqoQ5vMJI+a11Z+AS0H3WGaNGXGbyvomYEQYqiV6R+OPlOClSMEii3Twwcz11
-	 onJAsWdyD3LN1mza7af/7hDBTFtMt7CDtINgKx40zkWzZfH9U95aw5SPwN3XSDZpVZqp2
-	 VK8LZSOjeTA+iIR5DdfndFo02rUiWDjLb3oRDzi0kqwkWZokFScyUOqQXoXnkmxunH5Jm
-	 yN1MipfWvZ1YEsx3ZoJwP8jnnz4RdvrICAojn/ML/cU1BzmhPAVOuR4Yx8naAyKoE3QIj
-	 mg/MsJSsQXIjabQsav9JILfSKmlujiGozqV2D7KSgqWKDZ4LYGduw89Iqexf4Fd+pYQ==
+	bh=whYdSzoBJJ1KJszEsV59sJQKij/yvX1PZiNOx6Z7SCg=;
+	b=a4Y3Cu4UTCVib3p657uZOn71daMetSLO47Jr0q3adpaxCwuKhjIwAzBu6jNNsMlPG9XD
+	 yR8hXYjuMNIFPf/SKv2cF48Wk0piNtu16JtLoh07hPOu8RaMuTNspHHXIrC2XRxmY1gVM
+	 vthvLM70B7ne2oYHDciPvUQPgQg0S1bPMa9VqdB+70j1bFs5SBWWzvg5ElLBAx+zKpISv
+	 TNl03Q2qL6eXJCONeE7SNN0a6aVrFhCEF8R2WOCgskzjuu1Kotdcnk8KOiM3QBwc33VzX
+	 X/1RkmEUYAq9xB9HpoE2idKEeTVQTBe6OfRFgexPc1sJUo7cjjN6HJ329AvnWlhE5XQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=sifive.com;
-	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=GEPEHDKM;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1796958259;
-	bh=v5GNGKt7x/ZpF4IHbHudHV35usEJTe8QOLjWtuzeNGc=;
+	d=lists.u-boot-project.org; s=default; t=1796958262;
+	bh=whYdSzoBJJ1KJszEsV59sJQKij/yvX1PZiNOx6Z7SCg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qE0uv+0F9UT92tvL8JGx8bLUf8eir4f8qYtGh30Mxu7uOTbcSGQALr3+hVM7mtaw+
-	 Dbo8cr58tpPQwp/0RnVSAcGYWgYa0M70q8T1RnK3g2Y5vCAgXZ6uO38oxXQcogwOFA
-	 elH2yNrNOxKdsegpYGSSJ4q0a/T8oO8TVgy5uX+u79JqgIV7zF/DSoauLLSH+jI2K/
-	 RWxT+EuV3EyjcvT8D1hGIOSNRZ2dcC8AIg81VvcRFByp9u0uzP2osip8z7jDAF/sU3
-	 MD35K+4pDdpGFEPJfz9qXWzj8kt2OhXo5SCKicDqtRvuzokZ3AZXS5eFH+BJKN10Vn
-	 gFauacNBDBMgA==
+	b=hbp258FGakXDrT/RtqKAcXh9wPU3apfuCUDFB/sekS9l7Kl+g/joRR/o0W7M5xYk6
+	 IQb5UH0iMwb2frQ/8MGGpFacaBoS60eAwNA2DYTPS/aKB+3HHJGarrlXAugyHjnDGk
+	 oMQRGTbbPfUXZhyqN7AI8k9835HbVoGffErigKkYVrvkQadVrpEYIpMomMPyiX21Gr
+	 gJcDDLTU5e3kyaiiHlV5WVkjhlnG0V0cZvJRqI5wz4vdutur9D4m4byvMNMXIR90Vr
+	 CHPipnJK+NAP4rt95gueyFiMdaK5H5rNwJupwDAIc3BTx+96HgUXeweGWvyQb2/U7I
+	 sbXDI/qgGl16A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D45F860616;
-	Fri, 11 Dec 2026 03:04:19 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id E40B2426
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 85BE460670;
+	Fri, 11 Dec 2026 03:04:22 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4205A325
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D336F60616
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:18 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 28ECD810E8
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MRKE4i-HZ2H9 for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 03:04:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1176B605D1
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::122b"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hr7k4965zhAn for <u-boot@lists.u-boot-project.org>;
+ Fri, 11 Dec 2026 03:04:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 42777810E3
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::1232"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::122b; helo=mail-dl1-x122b.google.com;
+ client-ip=2607:f8b0:4864:20::1232; helo=mail-dl1-x1232.google.com;
  envelope-from=leo.liang@sifive.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=sifive.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256
- header.s=google header.b=GEPEHDKM
-Received: from mail-dl1-x122b.google.com (mail-dl1-x122b.google.com
- [IPv6:2607:f8b0:4864:20::122b])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 1176B605D1
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:16 +0000 (UTC)
-Received: by mail-dl1-x122b.google.com with SMTP id
- a92af1059eb24-1a2af4c8d00so1112877c88.0
- for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 19:04:16 -0800 (PST)
+ header.s=google header.b=LVliE+sO
+Received: from mail-dl1-x1232.google.com (mail-dl1-x1232.google.com
+ [IPv6:2607:f8b0:4864:20::1232])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 42777810E3
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 03:04:19 +0000 (UTC)
+Received: by mail-dl1-x1232.google.com with SMTP id
+ a92af1059eb24-1b5adf7eacdso1362938c88.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 10 Dec 2026 19:04:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sifive.com; s=google; t=1796958255; x=1797563055;
+ d=sifive.com; s=google; t=1796958259; x=1797563059;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=v5GNGKt7x/ZpF4IHbHudHV35usEJTe8QOLjWtuzeNGc=;
- b=GEPEHDKM1rGn44T5faVt9RaFrvrBsEEF1UhvSPyNzyInPnFdky8JIEmnNvBYE7gK9N
- 4uungm7Ggi6DqRcdQq3Xn0c4j704Dl/3wcbMxy0U1s5QZWVPNiwbQsjl8jxvOk7f3hFO
- jmWut9l7IhrPFmfr/nWYk4FL4+2AmZv9Y3LvaIYyCx2+f/HrC0BtNJHL1y6NtN2344bw
- w7H6eqnxgWKFR3hbSpnzjB1QYtvWLED59PB/EPcm3iCSRXDiN0nmMq3Fgr67cjgy0xV/
- kbbuJzChPsmUvHpa0Gw2An3LgfKML2nAGdpHaNKBNc6GBIai1i5eotYkgAYGKZ4hlphX
- iKLQ==
+ bh=whYdSzoBJJ1KJszEsV59sJQKij/yvX1PZiNOx6Z7SCg=;
+ b=LVliE+sOS0cO3V6kweCa/khSCIbTa8Yv7u506/PtiH69XiluuJqJPtZL3HehjPL5sH
+ w4hG5OZS3k/Hp3zveGzHjSFfSLAaojsjv/uomSp7qw/dMIlKluvO/JeYxH2eD8DmCSJx
+ oaSjlhn1LkxJP+rCJ7m6p7J0kXXXtU17O6V+lcxHFf8Gz1DdHuZmC1WQ2rf+TKwIvszu
+ MAUeRzx8XrahRaekmLgV+dqldG5FaaP7/A6dX4cdeqWZXZyYaZghG/WJEQebYQXcXf34
+ 5bAU4a2T3cGHuKHdj7bbvboNznlMkIPm8lhpDVXFmO1YvgAN7kTPLo7plnWWVBwCdiBS
+ D2mA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1796958255; x=1797563055;
+ d=1e100.net; s=20260707; t=1796958259; x=1797563059;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=v5GNGKt7x/ZpF4IHbHudHV35usEJTe8QOLjWtuzeNGc=;
- b=lqYJKYRg7uPGSTbXnc1sYS1EJ65f80XfmQQekzLyd0eOp+eA/XK13+HGPQT9dlTEoG
- bwXhcUs4NcF/TPgQZIS/33mpLu83g7Zt92EDBt1yyDcv4Q2gowS5ScPJHuHTkMH7x69d
- ng6qz+I3ZQ3V4InDi1goPBOtWLE7GBwA3b/ZNSjH/DP3dvV06+2qnvpr4kHJXncrNc9s
- RwDv8dpMXLOvadz1ff+Eyhc2NsSFS4CPaM2Dfu6HDImbtyeJPuDV9QlNpropsOJyvq3o
- NJVlPiNoDUxg3dC60vJysY0WZACQoVc9pEjVKXPp4flKXcO4q+zlCE3EkoAGLkjdrhxA
- qFBA==
-X-Gm-Message-State: APuU4Z8qjos+vetc6RiwhB+4N3QJPK/iwUNEVoGhYr42r50tOUfuQYKO
- cW0b2yyg0tSugsltwr/Us4/HYucSL3WeEBJ52FmLC7CBShRfs91o53t8U1uqmEdahv1LNhcFKY6
- YX5onkxUx6+t/Xm5csHnZ37q7Qk/zYwIT66rpdG94BTj91G5zI78X6HBoTQbsm0mWyyCBIMXIQL
- 0iGTCKVmguiPyzQzwh3Lv/7d9Nqfk/iLe76kTr6AajTiqtjUdsicYIAkaQ
-X-Gm-Gg: AZFdTZfjalbhR1SwirBZ8pHP9Oo35wr7VLV6mmVc/O2oZNEWV9rYrKz/xf+U9BJbCxe
- SVbCsgKv9eVNgOkmr1l7DBFqRFdlPgDTM3v2ECXOMW8ZPE1VCKM50ldXSJcp+FSgH8z4813oCQD
- 0P7+K9EAUheCeyCrJtSxfDjYD2YYJ8xHUxOtzgOaWhAbW0jV0GSebkXWrpCiH/hp15KwJeLAxvB
- ViFu3+qEIqNeavXemgCRVAG/RI1ZTaZLadMDSfNYPa4YrMWOar1xHEbPCX983yRYyZdpnuQPt7G
- o/OW7MRIJZv5R/BfGAGXnJ72IusOQJtfb1u0rWLhhGycJYrzol6AsMW/UPlHKCpWN7QjM3tN1yX
- d5lVKEVc+xOIrPipCsC+0dFetNFOGLiupsrQjHCaOeRVjXQyCitm0odZWgyRSmeq3v7TQ99+IEs
- 8dJfOtlX5gz6M9jRNA3AJJ/8jA8v/mjGdyfccqotn1xDmaUHR/23XPtdQm5fk7yIHBDcU5DXBhA
- rsjsBHeOPD63bKWBZnOmsZ+5OEuCE4A60qinUof3XFIcYa+7Dp1hmtOclP+SBIWqOtQqxRSaTP2
- mxiW01dFA1O3BVHcqcNjSTqNBmQTO2geYBXRkdjuPNJy
-X-Received: by 2002:a05:7022:b052:10b0:1af:d88f:fc51 with SMTP id
- a92af1059eb24-1b614dca3f8mr1264896c88.30.1796958254977; 
- Thu, 10 Dec 2026 19:04:14 -0800 (PST)
+ bh=whYdSzoBJJ1KJszEsV59sJQKij/yvX1PZiNOx6Z7SCg=;
+ b=oGBaRrobrOEV49tbK+5U/DCTXy39qbojddvDqj8ooJJ3OCwRk20pJOpb44MnNAwR18
+ jePKum1XmrpzdOOxvLvVi37zpmlRFJvSk9kOyT4ZC8s+EgQ+/jZsKHUy24oilKycAMRK
+ n3cu7Ew2UgFHPv31O2K0rdQ66sunL8ieHV+jViMvBZjTuO/rW29DoOYc7S79Idh9XEUJ
+ L5s/0TEBeoikfGHawUt79E2zFYc++dFgkfopchlboBGgs6dAGllD8fEY29hUCino64JO
+ 4vMj11FEzw1kVVK9mqZMGD/E36ZTMaD1YSwUGLes3HW+lt+yeaIVQLS+DLYfBd8x4Dxm
+ oPnA==
+X-Gm-Message-State: APuU4Z8dmbhMBeXaUn/9uGujRNgbIWYkR+Ua1bGpBLm52syuk7iA4iPi
+ W4ZkOfXhWO5kDSpIP1yatKU8E321Z3OFKSl+5D1xb+RyJYnoNiabNU7jRQ5Zo8k+FNqf9UdUByj
+ FcRlmY2tYvYCvaDlgEG68/87pZ5Qj5GVynyYtBNvT2sQrtKg/6Z61XUXN5PGxvIhNFLnxiYBN/5
+ pgECEy/kIdp56Tm3TIwGw4EV2oNeYYuXiORcv9/cbJpP0ZZcBlnsnwuo/5
+X-Gm-Gg: AZFdTZfazFOq2eNkejP9K92U2TPy5OiX9z1UrtRiWIB3/w5uu+bXmk9iBSlFGdfhg4A
+ 6v5uV/X7g6tKGQvx9aPhBWeFS2C1cPed97jIXAyAJYRDan89uUoDd7WZS1lNGwCaoaocDOhNkA1
+ UKrBZS0UidbQidb01OR3a6KheaYvnSUZ5zC/OfWK1PXmhccvPDHGFV4VYRCcYvT9l14fFoKnU0U
+ NLxGxUlTHoVcIjyXCOJmC6CoHdJkiNg4O8ypDEduKGLnAouo9P5SYCQTKJEoR90tejVtvthLVKD
+ IgDXVtjHPkXQCsEDennzH8DqBguMouSzR9dg5wmmZEbQPOhXfoX8BXersI49/f1jdZzwUdf0c2e
+ uFQg5u/LoogJvvrtkNE93kl0GJ2zqo73AelM+PhYINNpBiJnAR1xubCaWZorj0MC5UjJoq2IYLd
+ U3SHXvdZ2qsTIZEXSLXeLupxCWPwIaSsx12pkQfGKIYMR/aifBVmv/4RpaZcd2q0IszHHx+8NfT
+ DI6UbwNKxG0mNzbobCO1BgNrYgvesoWv8yPSlDcrbxxZi20AyC59pHMZVnIUiAnrOf/kDYOjx2D
+ 0f4tr4OaJghSk9bhHlZ+h0jifJZbRwKJAWXaVMpWixnG
+X-Received: by 2002:a05:701a:cc9b:20b0:1b5:888a:a1a7 with SMTP id
+ a92af1059eb24-1b614da1f36mr1251722c88.19.1796958258863; 
+ Thu, 10 Dec 2026 19:04:18 -0800 (PST)
 Received: from sw08.internal.sifive.com ([4.53.31.132])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b618bef6fcsm877875c88.5.2026.12.10.19.04.14
+ a92af1059eb24-1b618bef6fcsm877875c88.5.2026.12.10.19.04.18
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 10 Dec 2026 19:04:14 -0800 (PST)
+ Thu, 10 Dec 2026 19:04:18 -0800 (PST)
 From: Leo Yu-Chi Liang <leo.liang@sifive.com>
 To: u-boot@lists.u-boot-project.org,
 	Dave Klotz <DaveWK225@protonmail.com>
 Cc: Leo Yu-Chi Liang <leo.liang@sifive.com>,
+ Huan Zhou <pericycle.cc@gmail.com>, Eric Chung <eric.chung@riscstar.com>,
  Neil Armstrong <neil.armstrong@linaro.org>, Yixun Lan <dlan@kernel.org>,
- Tom Rini <trini@konsulko.com>, Eric Chung <eric.chung@riscstar.com>
-Subject: Re: [PATCH 0/7] phy: spacemit: k1: fix the PCIe and combo PHY driver
-Date: Thu, 10 Dec 2026 19:04:06 -0800
-Message-ID: <179689878624.2819196.10259071941468438766.b4-ty@b4>
+ Tom Rini <trini@konsulko.com>, u-boot-spacemit@groups.io
+Subject: Re: [PATCH 0/9] pci: spacemit: fixes for the K1 PCIe host driver
+Date: Thu, 10 Dec 2026 19:04:07 -0800
+Message-ID: <179689878626.2819196.17983623116624971945.b4-ty@b4>
 X-Mailer: git-send-email 2.56.0
-In-Reply-To: <cover.1790975597.git.DaveWK225@protonmail.com>
-References: <cover.1790975597.git.DaveWK225@protonmail.com>
+In-Reply-To: <cover.1790975598.git.DaveWK225@protonmail.com>
+References: <cover.1790975598.git.DaveWK225@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
@@ -168,39 +167,47 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 02 Oct 2026 21:29:45 +0000, Dave Klotz wrote:
-> Fixes for the K1 PCIe/combo PHY driver from "phy: spacemit: add K1
-> PCIe/USB3 combo PHY driver", bringing it in line with the Linux driver:
+On Fri, 02 Oct 2026 21:30:32 +0000, Dave Klotz wrote:
+> Fixes for "pci: spacemit: add DesignWare PCIe host controller driver",
+> following the Linux driver and the bring-up order that works on the
+> boards I have:
 > 
-> - enable refclk and take the PHY out of reset at probe, using the clock
->   and reset the binding names, instead of fetching them unused;
-> - calibrate the termination values the way Linux does, without starting
->   port A's PLL in PCIe mode, and put port A back as it was afterwards;
-> - clear the termination fields before writing them, set EN_RTERM, set
->   CLKSEL on every lane, and update the PLL control registers with
->   read-modify-write instead of overwriting them;
-> - add a power_on op that brings the combo PHY up in USB 3 mode (select,
->   test control, timer adjust, SSC, PLL lock wait). Switching the select
->   bit alone leaves the PLL unlocked and the xHCI reset never completes.
+> - power the slot from the root port's vpcie3v3-supply (the vendor
+>   k1x,pwr_on property is not in any upstream device tree);
+> - keep the PHY interface in reset until LTSSM enable, and soft-reset
+>   the controller before bring-up so a warm reset starts clean;
+> - check clock, reset and iATU setup errors;
+> - report link up from the SMLH/RDLH bits in the link window;
+> - leave the link speed alone unless max-link-speed is set, instead of
+>   writing Gen1 into LNKCAP and LNKCTL2, so the OS can still train the
+>   link at its full speed;
+> - drop ASPM L1 from LNKCAP as Linux does for NVMe drives;
+> - set the link width from num-lanes;
+> - keep the probe successful when the link is down (an empty slot), and
+>   answer config cycles behind a down link with all ones.
 > 
 > [...]
 
 Applied to u-boot-riscv/riscv-fixes-for-next, thanks!
 
-[1/7] phy: spacemit: k1: enable refclk and deassert the PHY reset at probe
-      commit: a6121992dc149321708b9a69d5a5283eb6e1bbc0
-[2/7] phy: spacemit: k1: don't start the combo PHY PLL to calibrate
-      commit: e015961bc53f4ceb6aa633b5beca6900897b6737
-[3/7] phy: spacemit: k1: restore port A state after calibration
-      commit: eaab61565daa4b4e590ebda9f281eb0bd55990ec
-[4/7] phy: spacemit: k1: program the termination fields properly
-      commit: 5d9c691588073c8a3471d6607d28ce7bb955fc3a
-[5/7] phy: spacemit: k1: set CLKSEL on every lane
-      commit: 55e93a0dee399294a91339951d53011fbd8b50b5
-[6/7] phy: spacemit: k1: don't overwrite whole PLL control registers
-      commit: f9c1e18407274561ad632259d7fb1b9f4f9ee23d
-[7/7] phy: spacemit: k1: power on the combo PHY in USB 3 mode
-      commit: dbee35c2ee749736caa5f4f7f8c0843080d700c3
+[1/9] pci: spacemit: power the slot from vpcie3v3-supply
+      commit: 3deec33933ce55d7968d539687eb6e274afce9c6
+[2/9] pci: spacemit: hold the PHY interface in reset until link start
+      commit: 713ff1f1dc599ffbcd3807436fb2e8a605cf9161
+[3/9] pci: spacemit: soft reset the controller before bring-up
+      commit: a76602a4af895fd6af1df839310ebacb1c0615b2
+[4/9] pci: spacemit: check clock, reset and iATU setup results
+      commit: 6cbca8c755228548c80016d9f7e6d348e72715e2
+[5/9] pci: spacemit: report link up from the link status register
+      commit: 7724f3529a0f47f03527fe2c34d4f7158879c088
+[6/9] pci: spacemit: do not force the link to 2.5 GT/s
+      commit: ccc810e6cfe07ac428468aadf370eee8315bce12
+[7/9] pci: spacemit: do not advertise ASPM L1
+      commit: 74df8289b860fe4e469e6d19f49dac4411b540ab
+[8/9] pci: spacemit: set the link width from num-lanes
+      commit: 5c3e98f7d8687745475cf2daea650a7f6e412d94
+[9/9] pci: spacemit: do not fail the probe when the link is down
+      commit: c348776514c90ade7417e9511bc9f8a3c802beca
 
 Best regards,
 -- 
