@@ -2,29 +2,29 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AEBE606A31D
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 03:57:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6622606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 03:57:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dmNUWAxa;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=k0xlnQuE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dwyK8Nve
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VG0qKEhp;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VoyqA2+F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fWiMZBb/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D9AAE81240;
-	Sat, 12 Dec 2026 03:57:37 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B205781339;
+	Sat, 12 Dec 2026 03:57:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P5YyobyNmY_A; Sat, 12 Dec 2026 03:57:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 849DE81EB4
+ id McQlsCqDc2Ff; Sat, 12 Dec 2026 03:57:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B0B0681EAA
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797047854;
-	b=gVO4mPYXHdO5P8AmT9zQMaI00C8JVLBGYEktV63GlhENjZGMJwTgaNFO5wbzaq9G5E+3
-	 ql525sciKcbvTa1XE66Wf4WvBe6AvifGn0fdW6ybwxNngoTfla3k1Swz1G3maIugg4HnC
-	 dDGfmAbPKwrt9FndiwfH8I7+mNie27rROxUAx7sdEH+fCA1Gq8TKWX9qjKpgPTNzY6/NT
-	 NMbdXPB/h7UWrJCqrMX3w7XU9kxb05vKOLQsSr3BMaLRTAyrX1HdAoh377TmoKH9QochW
-	 c4+ndozZC0FYjoHJO1KGqbHqNTnaZZ6ZBCXkADZBq2BfP9mSLUJGLxhH29uVuUxCj0g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797047857;
+	b=dHmot40HpFvQt+ACehKSoSGYyp+s8pzb+jGrsRxEwcXBzEr3rtF1nP9Rw0yikL4kohXh
+	 WU/Ir1vo58ERInAD8mmL1T/Dx9r+yIndq3xHLhUMLtNW6kqZCPxVaDAYOMAOHQxU047Kv
+	 3Wu0Pv8iecpKEcQCH7UXVtncieBWbvDzZI6cJkYKPcq2rCLmwfzNYk48xHb1464030hia
+	 5K+FJxeYGRHjmMKDJdEBz3qi5jHWMKAbvkJ7N38Cyou5BbEddGMbUM5a8pIdfvJSmg3AN
+	 rltAlPGvttPxhATLgqBvG2KnnQbpCvblQ/whGjw/te6XWGunmKsm0u+4LAC4zJWusvA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797047854;
+	c=relaxed/relaxed; t=1797047857;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,131 +32,131 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=BwFXg5EFpVdBdZnMvA1iknYm9qluKuNX9DcQq0/dOIM=;
-	b=KY9xuvh96N8AgzN7KyXl1OKxWdW54ZaXTl+rqqypQ45t9G3t3FAXSdDzKU9JwVq3qdn/
-	 IFABrnbQ3uC469f+ZUqQrRPhhLBr74YsTYolgeNZrXMhtydKr1advcu3VI0JntxX+nWBn
-	 nZ+R1uZd6aZ4ey3Hcn9RJ0XS4hQOGqjzSikayD1420t2DTRMGoCgdJzchsy2KAZM4TeJr
-	 3BKOLAQzEvAvoZEwiHhb9gJXXKy36rc1JufQZ9aejUwh78okxCERrTt+HM/zgZWjMzG9G
-	 foD7eu0OCNf9M2sDk8aUlxBbGsz40GQlCiYIFLlUFlnhsMI6QZQvXlMRiGcuJZWvBVQ==
+	bh=6bd0f7CV5LEgiqqnqTT/hJG/GdqMx/Dx0CKPieq+XM0=;
+	b=VHsB4OcC76dn/OzfdZn0y+v/Tr8v5UXMtC4u0a7rdUSxF6u6SKoLm8WSl/UN9Y7qkb7i
+	 Bd2mQ/lQUCBRmhUMFE4JQmILt9t35zMIPC6F7vDOtrABoYJuPDH8kCC0I2ZHGK5oUAPQa
+	 xWbzSLKlOVdEPsys1Dp83sYeholRXUNiHcBSDXgunvi/nCQzcK7YS/xGpMQjwzxyKbZMX
+	 b1Zpv1VRfHpcpuEp6DL+50DcAAFwvX/rGhUt3e7Zu9FYyb8OuotcylOEpLFNNIS+AsQSL
+	 xjGMpSfpiE6cGyVbBDjowunZVib33WvmtnC3S2YcHyEImWnn84lhyflOByWsGoVJpBQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797047854;
-	bh=BwFXg5EFpVdBdZnMvA1iknYm9qluKuNX9DcQq0/dOIM=;
+	d=lists.u-boot-project.org; s=default; t=1797047857;
+	bh=6bd0f7CV5LEgiqqnqTT/hJG/GdqMx/Dx0CKPieq+XM0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=dmNUWAxaim3lqsMkjOrXVEqjGpy2m3bNMFQruBJ69Lx6aITKdTj18rLlUM7V2ek/2
-	 c23tHF9O3G+ahBYZvyl2JnUukMCiWbl4nPlpubYSU/APKvh0GD1H/JVEcAWR6BPDBj
-	 Z7JI9UAR8oRlmH/8T+xWbhrn1rFsigtqUPAIhpqDiKmqcS5I6+QzlqQXAy6Cge0EnX
-	 bkqB2pJm55azVocUgT4tFXEcRnJG18bjNlwByNoBB15fqgSjyPBsNVTRz4f7GggDmK
-	 5JjhU24Hb6rg2FTMreRuXU00AlWqglke75AhqHFBp36w+rdNyPvoXLblwJpmr/oKRn
-	 Fl8WbK3WyIs5w==
+	b=VG0qKEhpr0D2B//Y6evtVZsc+lOK66HtWRTag/qMOEUq4nY8HxQUddmyAImtsN9YJ
+	 VsuMoaZuVIKznaz6ftWWZ5F5PEpFkgxoSBmh1vye4AwxXBxYak1vzXnQPa4OEi9i4l
+	 D7RpD5uN0sUATPN6dzuLbcY3Szv7s5W4JugtfTOC7RYlIgvBbFonebA5D6iDcAUZr3
+	 BLtpJaXWK8XX0iTQmyLIzLmheZFKaO3pY8eDZKiSNGX6C8EO9aVw1mCDShNjuQJ7fB
+	 xQgv8SEfRihqxkgAqxDMh5hrKHDd0xEw8ca9/UXBdXHSupEl/Vr96cumqTdSodbqXz
+	 TTeWIv3kjoy2A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 849DE81EB4;
-	Sat, 12 Dec 2026 03:57:34 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 12D271BF
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:33 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B0B0681EAA;
+	Sat, 12 Dec 2026 03:57:37 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 528431BF
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 045BD40198
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:33 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 344BD40CB3
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id e1CO41Qqa4QH for <u-boot@lists.u-boot-project.org>;
- Sat, 12 Dec 2026 03:57:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C42FF4007C
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=urvashi.sharma@oss.qualcomm.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id DVVB81YoKHPq for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 03:57:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 21DD140CB1
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=205.220.168.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
+ helo=mx0a-0031df01.pphosted.com; envelope-from=urvashi.sharma@oss.qualcomm.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=k0xlnQuE; 
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=VoyqA2+F; 
  dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=dwyK8Nve
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C42FF4007C
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:30 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=fWiMZBb/
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 21DD140CB1
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:32 +0000 (UTC)
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BC3PZOM1961315
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:29 GMT
+ 6BC1SiPe3792934
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:32 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=BwFXg5EFpVd
- BdZnMvA1iknYm9qluKuNX9DcQq0/dOIM=; b=k0xlnQuEDinhBFTyzJSOsiuUW6T
- MZYTF80xaTcvY76JRZT8v4vILUr04MMhK0lLf7ghAHnBfm8AZoQPH1tonC1WcFHT
- 7oD9S7IqkwTiJIelSVoE/xEmP/paleVNFtdRj4l+uVQYIUGfYGk+rEpMrOuepj0x
- l5xISiO43kQyRFDyOxxGrxyzLS1loiKMt8XqtDvwt/oQX/tu2D3PnCojaNgze8nr
- 7o3UO893WV66t8KK+DTHyYscsfCQ94zcyEKvEFjrgJQz60jerPO6tFRXFH7C+9i8
- 2hy7J1R1RZFW1O2eDubCmemebzZIAqPTTYXrAQ2Rb8aZZ5ceXyu9knRKuZA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgxbug1rs-1
+ :mime-version:references:subject:to; s=qcppdkim1; bh=6bd0f7CV5LE
+ giqqnqTT/hJG/GdqMx/Dx0CKPieq+XM0=; b=VoyqA2+FIYBks/w1XkHv444RV+v
+ dUyYkm6TPztMgFd59QeKQBzR6JMyRpGKaBnFenf/dGbPj/Cvd8G4vowXJ/unRLwO
+ +qe2aUvqvWxfnQQwfuC6EDZKh8PmD5JRgJbMvwXDhSKalbZRI/r9vy0VV0r5fvLG
+ EHvS6k6z8SiEZyelUDrgFhG6y2rEEz6lznPhNwhs/bso38jP7ISFoxk7KXDkLaUQ
+ 6BHFcRhAxY14AdIYJ/W6X7JPo8F+gXfVrgavzSqlIFREFHzCMq9kuU8AOaBCAON7
+ wxjkYay/GMpSJ1OPD7K3OcIglwEhIKZhg+EDd26Wy/srEceEO0DEi2hDPyg==
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgrngs5cy-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:29 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-389f9109379so411559eec.0
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 19:57:29 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:57:32 +0000 (GMT)
+Received: by mail-dy1-f197.google.com with SMTP id
+ 5a478bee46e88-38355b03cb8so1703819eec.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 19:57:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797047848; x=1797652648;
+ d=oss.qualcomm.com; s=google; t=1797047851; x=1797652651;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=BwFXg5EFpVdBdZnMvA1iknYm9qluKuNX9DcQq0/dOIM=;
- b=dwyK8Nveygn7yNeH8x5W1eM2vFnFKyYpf1kkfFeY8D4MsuH0r08ANxQW8AtF5t8vvW
- Mx93rrnH9c2ElUH64WbC7fGVkgLc+jRzzcEVbBhpn+ZwZoMKaYXaqSTqvZ0dwTGGHBaL
- 95rH39Sl97Eez1UdVRRiyo2jK1rFVVm/rphAIPGEQ33xOUob8S23MkTA7mneNkxYuIIe
- 5c55G8MhkaGjT4vXPFa2rS4XcQR9RHET1+mOOKx79Ugxsg+gwq7ENuP2Hu3wIapx8aLJ
- cPcm3GZkA2K8bqBgIdhcPkhFyvAcU/CKVfiqJUm5y708dLlDnCzmSHHyhrF6Yn8/9tjT
- McdA==
+ bh=6bd0f7CV5LEgiqqnqTT/hJG/GdqMx/Dx0CKPieq+XM0=;
+ b=fWiMZBb/VKqlXyN0SQataMKkIBaAyWaz0VQjKCUhqOXMja3lqbZl9swapC/+lSFPPz
+ HdiXX/pH5ECBaC8dK2QFLB3K04/RbKk12A31WqFcx6IzBvkbHmhcAaDLGg+ebyh2WZk2
+ WQcGUNIVZbbFH98l79w6bxe7zw9+HfA6ORoLBTINVs0PQYQb2kVWpK9yjskuDYsv1y0z
+ Bd8BEw4Ob3iW+AWPFB9ig7cAK/xvy8eoi7UNcYvctd4exXM+FwHhWohXHZ/mKLKp/ej9
+ 1FgHbinVKJVNtwjc6Y39N8bhYbHEpz4zJ4HbXOFoZ8KmkT3ql2J73Pot6swtho7wTKrO
+ tyTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797047848; x=1797652648;
+ d=1e100.net; s=20260707; t=1797047851; x=1797652651;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=BwFXg5EFpVdBdZnMvA1iknYm9qluKuNX9DcQq0/dOIM=;
- b=jQ2pwDSyTsz4raIbsWNNz4n9lfx340Xo3uP7shf3Zqc0ivn4XBtrdBN8uT1DSjSVW/
- jTQ4YME5siet+Mpkv1IQBG+vDMFJazZOvs/HAlUQtCNqgP4FDd9MzvOUp1baZbs8/pqj
- yqmJb8neFamhXikvr5o3s/jSq70pXqnK59Jvg1dubKKlTDpKoQCUfO0zpoTbNlLChnRq
- Kj4TbI+yGcVeZTWpHoXByedGhLjoYy9NstpowTbNCvGXD2yzWv09l3NALWTqnr7qfNVa
- vhi+m96656mrcF1Yh6cU2PYm/j4ZpM8P0KuGqGJF82qs8aU7v5BXGP3JkwqSxHqaqBMH
- SDNg==
-X-Gm-Message-State: AB4q+uFVXeLZIB0j8DwL61EhcQXH7VwT7zwR/kKc1sgkd6HsWjAMnwuv
- In3h9qjljZ8qTPppA/N0KRrWtz5zacYUzvPZ03N5tM8eOqKUAmY+AE/PlQuJBPqwTREiLuxkqcZ
- 41WTbr8iAld5tOyrnDeSDlo5exL5tCqesJ2Nhby91OoeBAAUfv38UHmy7hBoU93jXG8kqWa8jqj
- EJwA4=
-X-Gm-Gg: AZFdTZc9VQTdzuyu7qEJkJzS2JraFCL0JUkGTJN0R0MQm+uTO1C0pI2YTWHSAraokbQ
- nLdHOVVy3cp49mPDR0hPX/ZUoU5JxyhaULCabP8LcsDa0c3FkF0QEXmT7kR3ttfjEA7r/NXUtUL
- a/AZEYM1nv5SP03jn5l2GjUvg3e+f8yELYCDKEaQNEx4324oAuFgieBgW2vd9FUZ9c/rFGUyU+/
- lVwEL0NjkeK5SaVGowU+mqe9ZomFV0sGFAi1pVkMEhO6pyYZpFfI//hP9EyM8W/HwNyoVXNU71W
- Gsz/VkvDENP7QjOYbV39v7sDm1PbOCviWd+vMpgqbIGkQ7XCYf4zTdhEiWYNL/FZMY9ac0yOnjZ
- vwjKki41qR8Tjc9/bHTExpDmHwi9ZHm+XJ6gNMEyegcjBhCj1m9y+xvmIc+4eF/CqiuUps5CJ4c
- husYFMSLqaFmsiTx2vi5JPnlyLe4hGAQ==
-X-Received: by 2002:a05:7300:8cac:b0:386:cf0c:8482 with SMTP id
- 5a478bee46e88-389e361de60mr4379814eec.24.1797047848239; 
- Fri, 11 Dec 2026 19:57:28 -0800 (PST)
-X-Received: by 2002:a05:7300:8cac:b0:386:cf0c:8482 with SMTP id
- 5a478bee46e88-389e361de60mr4379792eec.24.1797047847642; 
- Fri, 11 Dec 2026 19:57:27 -0800 (PST)
+ bh=6bd0f7CV5LEgiqqnqTT/hJG/GdqMx/Dx0CKPieq+XM0=;
+ b=tsxuo6ep1LC5iTCT0b79/j7scl/+6Eai2qfYYDcB+L2pMDZosui/3wiMe4IfGAVYzf
+ W/wBoZXY7R58DT7hwqze65det5wXPVgo0fmNvf6EhI6gFY6pmeY69eTh8jEuB3aIZzJO
+ kxD1zH19p2M77rHpqg3xXrVKmHulnhesB6PEBM9f6W0t2klOEayDxFSR1bT0YKO0ENAb
+ AMu+67kmNuJqTHiHNx/sxPtzhOWkMfwSBHfDtNwLaVYR50WiyZxAkCYXW+eiYPalSZKF
+ 0IO+QTxFPtuRGUVgMavbosfg+sruwYxpOpRo/qVahJ0rTY+ElnNgbgEawvHhxV57hkhr
+ vnqQ==
+X-Gm-Message-State: AB4q+uF5MCXkNSkjg0MyX3K6M4lo9gomD58/KXKpgQSMqh90/7Dxdjcp
+ 3xqLibprbkZ/Y0g45EFYfdodvPKfmt0CoSikJx6vgNNySgeniery57vRvk2ARk65zUWV15c46nd
+ 59c6i4OMwF6Tzh6OEju1uETDiufSBNNyEqpva0o5YnFRV6VPZsq0YeZeblnTOmx6hVO+wMjn7FB
+ ZAuBo=
+X-Gm-Gg: AZFdTZeG7S43Q+zZ89Y8s1s5EAy3/TDpb7X9w8BzZY2JhGC16FMEZC7bds/0fBtGgSV
+ X0szTT8cGGsK0i1sA0SOpAzkts3VZaTgUMCd6pLICcdALTdOghnbBmKXGpaorwmVEqsDkEzetSe
+ BiahimU2Eyxp+8mbQL6Uojd/9sQ3L1YaUlSy8kJtY3bDRadydqdWfHaLo8dvKkh+KNUlFBlt435
+ cklGi3tbpy0I1MMmaqCa37zhWzB4nWtHD+zSvvctLKwgEdi+OD3VtO7F58ktznjktBMSq5JR8Z/
+ kdrNBtZ4+RZeA7UAni6qXH6lvXa1pea3wfSaGXKo0TYkhYhzsmQeskGjJYWRtZmawkLjLfToxqb
+ ax3frS2I1wNnmOUqhUzggwRGSNURPlBdk9lW16yu3LGi6PYXfQCd1CTWj2vWlXHVYb8ePAXa9iG
+ sP4YJgeQl3p/rCaFiBxM3i+/8ChlBgRw==
+X-Received: by 2002:a05:7300:188b:b0:386:a8a1:9855 with SMTP id
+ 5a478bee46e88-389e3456a5amr5020529eec.1.1797047851342; 
+ Fri, 11 Dec 2026 19:57:31 -0800 (PST)
+X-Received: by 2002:a05:7300:188b:b0:386:a8a1:9855 with SMTP id
+ 5a478bee46e88-389e3456a5amr5020511eec.1.1797047850847; 
+ Fri, 11 Dec 2026 19:57:30 -0800 (PST)
 Received: from hu-urvashis-lv.qualcomm.com (Global_NAT1.qualcomm.com.
  [129.46.96.20]) by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1b622068289sm1992282c88.1.2026.12.11.19.57.27
+ a92af1059eb24-1b622068289sm1992282c88.1.2026.12.11.19.57.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 11 Dec 2026 19:57:27 -0800 (PST)
+ Fri, 11 Dec 2026 19:57:30 -0800 (PST)
 From: Urvashi Sharma <urvashi.sharma@oss.qualcomm.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -164,39 +164,39 @@ Cc: Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Neha Malcom Francis <n-francis@ti.com>,
  Digant Shah <digant.shah@oss.qualcomm.com>,
  Bhaskar Valaboju <bhaskar.valaboju@oss.qualcomm.com>
-Subject: [RFC PATCH 1/3] blk: add scatter-gather read support
-Date: Fri, 11 Dec 2026 19:57:17 -0800
-Message-Id: <20261212035719.878297-2-urvashi.sharma@oss.qualcomm.com>
+Subject: [RFC PATCH 3/3] ufs: add scatter-gather read support
+Date: Fri, 11 Dec 2026 19:57:19 -0800
+Message-Id: <20261212035719.878297-4-urvashi.sharma@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261212035719.878297-1-urvashi.sharma@oss.qualcomm.com>
 References: <20261212035719.878297-1-urvashi.sharma@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=Q4tHcI2a c=1 sm=1 tr=0 ts=6b1cc629 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAxNSBTYWx0ZWRfXwvkNKXiWBgY/
+ mQ+R15ivvsX9KZ3QTMrGFLzhqvONy/yt2RtCNpuskdhJiDsDofLv6aV9Qdz54F77Wo95ZpdRm+w
+ 23poYyDfbaYVvdkpGjhTFd33QlREoE8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAxNSBTYWx0ZWRfXya5HdZKfEOl0
+ UW/CMCpEtsCS0A6V+OhrZ+WFIKwx0JQ6QEUJnW2e9m6v9O0PJN+ye4dxvolneuJlH2/kXe7pPrQ
+ VYHMts33+mmC9ccj1grnsCp4KZfeSDk6xkl574LzKGaMQkwdGRdp2L8FdDFxHqL6ZNowd8t1BL0
+ NPq5+8x7jP2/T7k9dZ6e4rOkH4mMFhRvGoZwHt37LAwCctr2eKU0wisZrnIaPyUOVOjzvEQyBKp
+ QlCCnGP0bafEf0m0+Con/Jd8yrSuMHCIBGUolLoZ8AhA3GLLzcp5Jr1LADed/hfyhlYARWe7kkN
+ Nm51xzvwp5TClThQk3cDujp8Wv13G8O3zRcQ6lRCz/hCWmKjxfiBgT7VxmeOg9sihZlLorjlpsL
+ 7l39YxJ86ECzr9gns/t6WKlZq1To+XIliF6+C4WB7wVPy87ngBsWFA87BpavIDxNFRgxCjGgpwz
+ DAYBkwQn5YbJZsM/pxw==
+X-Authority-Analysis: v=2.4 cv=BeFNQbt2 c=1 sm=1 tr=0 ts=6b1cc62c cx=c_pps
+ a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=k1EWUMBCEO-BbWFXQrUA:9 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAxNSBTYWx0ZWRfX7nlzUhOWJrwI
- ETe0AL78IvSxecvk+80JXP1pSxTkscrnlqR/fpASv4eZ+cc9fYw5/q8XimTjaUlkGZ8QYKJRZiB
- RQVwaTtBC8Ab8JwtdmfCk4MdYzlrQwIDkkOh20zV/02FAYENqD+yk0IoDLj0SX92gtwTIVf4roq
- 56cIlgHX50mK6wegsCkxXtWJP1MRQWdQWS5IRHz0tpePtOJzC/XE2s3iriVln7qGxghHGNu0DIN
- Rw0/2VER964j9cWaxJff18bnZ44qnicXlvhmWUbCM7JkH1Lu6i5+KOcsxRKon8mGXSxQSMogdee
- Qa9Rf+RL7DS6N4cnAParqVUvLGubCW878ArS8rCI8xINbIFcePsldxP3bhTAmarx1g/+mgvAuJU
- 7xmstXH9CW4/blSThhBn6Kj/zZfElmFyxTESLvv0Z59DIpaBHFJPENC8386WHMXO2xyjjqOQ+SG
- KHMhp6YxB3aobo0drkQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAxNSBTYWx0ZWRfXzTUPjy3tGA4G
- Rz1BAIRxbqVz3LkYFC97kDRMEToL4bvi+umtGDshOWWQKnamwfti3g3JxsuzY6PJ14KZw6q09IZ
- kLIwFqYH4Dx1xyHgMNEHLtXx9VA0YP8=
-X-Proofpoint-GUID: FC7rIjLD9wOGOASTlmHHUd5pg-NIRw9R
-X-Proofpoint-ORIG-GUID: FC7rIjLD9wOGOASTlmHHUd5pg-NIRw9R
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=TslIWv8Q_k5keKgfKmsA:9 a=O8hF6Hzn-FEA:10 a=PxkB5W3o20Ba91AHUih5:22
+X-Proofpoint-ORIG-GUID: a-O6A3w4ll-wzcbXU23URE7ACln33DIb
+X-Proofpoint-GUID: a-O6A3w4ll-wzcbXU23URE7ACln33DIb
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 spamscore=0
- phishscore=0 impostorscore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015
+ phishscore=0 suspectscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ malwarescore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120015
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -210,241 +210,167 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Reading a contiguous range of blocks into several separate buffers
-currently requires one read request per buffer, since the block uclass
-has no way to pass a list of destination addresses to a driver.
+UFS describes the data buffers for a command with a PRDT, which can
+already hold more than one entry. So far only a single contiguous
+buffer is ever described, which means reading a block range into
+several buffers needs one command per buffer.
 
-Add an optional read_sg() block operation which takes a list of
-destination buffers, described by struct blk_sg_list, and a
-blk_read_sg() wrapper to drive it. The wrapper checks that every entry
-is a non-zero multiple of the block size and that the lengths add up
-to the requested block count, so drivers can rely on the list being
-sane.
+Build the PRDT from the scatter-gather list when the command carries
+one. Each buffer contributes one or more entries, long buffers are
+split as before, and the list is rejected with -EOPNOTSUPP if it
+needs more entries than the PRDT holds, or if a buffer lies above the
+32-bit boundary on controllers with
+UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS. In both cases the block uclass
+falls back to reading one buffer at a time.
 
-Drivers which do not implement read_sg(), or which reject a list with
--ENOSYS or -EOPNOTSUPP, fall back to one blk_read() per buffer.
-
-The feature is guarded by CONFIG_BLK_SCATTER_GATHER_READ.
+Cache maintenance follows the list rather than the single pdata
+range: each buffer is flushed before the command is sent and
+invalidated once it completes. Commands without a list keep using the
+existing path. The capability is reported to the SCSI layer in
+ufshcd_probe() so it only issues such commands when they can be
+handled.
 
 Signed-off-by: Urvashi Sharma <urvashi.sharma@oss.qualcomm.com>
 ---
- drivers/block/Kconfig      | 10 +++++
- drivers/block/blk-uclass.c | 75 ++++++++++++++++++++++++++++++++++++++
- include/blk.h              | 61 +++++++++++++++++++++++++++++++
- 3 files changed, 146 insertions(+)
+ drivers/ufs/Kconfig      |  8 +++++
+ drivers/ufs/ufs-uclass.c | 75 ++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 80 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/block/Kconfig b/drivers/block/Kconfig
-index adf338ab00c..93844f5017a 100644
---- a/drivers/block/Kconfig
-+++ b/drivers/block/Kconfig
-@@ -82,6 +82,16 @@ config BLKMAP
-             boundary. A common example is a filesystem image embedded in an FIT
-             image.
+diff --git a/drivers/ufs/Kconfig b/drivers/ufs/Kconfig
+index 49472933de3..df6502807c0 100644
+--- a/drivers/ufs/Kconfig
++++ b/drivers/ufs/Kconfig
+@@ -8,6 +8,14 @@ config UFS
+ 	  This selects support for Universal Flash Subsystem (UFS).
+ 	  Say Y here if you want UFS Support.
  
-+config BLK_SCATTER_GATHER_READ
-+	bool "Support scatter-gather reads on block devices"
-+	depends on BLK
++config UFS_SCATTER_GATHER
++	bool "Scatter-gather read support for UFS"
++	depends on UFS && BLK_SCATTER_GATHER_READ
 +	help
-+	  Add blk_read_sg(), which reads a contiguous range of blocks into a
-+	  list of separate buffers. Each buffer length must be a multiple of
-+	  the block size. Drivers which implement the read_sg() operation can
-+	  read the whole list with a single request, otherwise each buffer is
-+	  read separately.
++	  Build one PRDT entry per destination buffer so that blk_read_sg()
++	  reads into all buffers with a single UFS command. Without this,
++	  blk_read_sg() falls back to one read per buffer.
 +
- config SPL_BLOCK_CACHE
- 	bool "Use block device cache in SPL"
- 	depends on SPL_BLK
-diff --git a/drivers/block/blk-uclass.c b/drivers/block/blk-uclass.c
-index 73c24fd9176..024727431aa 100644
---- a/drivers/block/blk-uclass.c
-+++ b/drivers/block/blk-uclass.c
-@@ -467,6 +467,73 @@ long blk_read(struct udevice *dev, lbaint_t start, lbaint_t blkcnt, void *buf)
- 	return blks_read;
+ config UFS_AMD_VERSAL2
+ 	bool "AMD Versal Gen 2 UFS controller platform driver"
+ 	depends on UFS && ZYNQMP_FIRMWARE
+diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
+index 6a51f337e47..2d5efbd7db1 100644
+--- a/drivers/ufs/ufs-uclass.c
++++ b/drivers/ufs/ufs-uclass.c
+@@ -778,6 +778,20 @@ static void ufshcd_cache_invalidate(void *addr, unsigned long size)
+ 	invalidate_dcache_range(start_addr, end_addr);
  }
  
-+#if IS_ENABLED(CONFIG_BLK_SCATTER_GATHER_READ)
-+static long blk_read_sg_fallback(struct udevice *dev, lbaint_t start,
-+				 struct blk_sg_list *sgl)
++/**
++ * ufshcd_sg_cache_invalidate - Invalidate cache for scatter-gather buffers
++ *
++ * Invalidate cache for each buffer in the list.
++ */
++static void ufshcd_sg_cache_invalidate(struct blk_sg_list *sgl)
 +{
-+	struct blk_desc *desc = dev_get_uclass_plat(dev);
-+	lbaint_t blkcnt;
 +	unsigned int i;
-+	long ret;
++
++	for (i = 0; i < sgl->count; i++)
++		ufshcd_cache_invalidate(sgl->entries[i].addr,
++					sgl->entries[i].len);
++}
++
+ /**
+  * ufshcd_prepare_req_desc_hdr() - Fills the requests header
+  * descriptor according to request
+@@ -1656,6 +1670,50 @@ static void prepare_prdt_table(struct ufs_hba *hba, struct scsi_cmd *pccb)
+ 	ufshcd_cache_flush(req_desc, sizeof(*req_desc));
+ }
+ 
++static int prepare_sg_prdt_table(struct ufs_hba *hba, struct scsi_cmd *pccb)
++{
++	struct utp_transfer_req_desc *req_desc = hba->utrdl;
++	struct ufshcd_sg_entry *prd_table = hba->ucd_prdt_ptr;
++	struct blk_sg_list *sgl = pccb->sgl;
++	int table_length = 0;
++	ulong len, chunk;
++	unsigned int i;
++	u8 *buf;
 +
 +	for (i = 0; i < sgl->count; i++) {
-+		blkcnt = sgl->entries[i].len / desc->blksz;
-+		ret = blk_read(dev, start, blkcnt, sgl->entries[i].addr);
-+		if (ret != blkcnt)
-+			return ret < 0 ? ret : -EIO;
-+		start += blkcnt;
++		buf = sgl->entries[i].addr;
++		len = sgl->entries[i].len;
++
++		if ((hba->quirks & UFSHCD_QUIRK_BROKEN_64BIT_ADDRESS) &&
++		    upper_32_bits((uintptr_t)buf + len - 1)) {
++			dev_dbg(hba->dev, "Buffer above 32bit boundary %p\n",
++				buf);
++			return -EOPNOTSUPP;
++		}
++
++		ufshcd_cache_flush(buf, len);
++
++		while (len) {
++			if (table_length == MAX_BUFF) {
++				dev_dbg(hba->dev, "Too many PRDT entries\n");
++				return -EOPNOTSUPP;
++			}
++
++			chunk = min_t(ulong, len, MAX_PRDT_ENTRY);
++			prepare_prdt_desc(hba, &prd_table[table_length++], buf,
++					  chunk - 1);
++			buf += chunk;
++			len -= chunk;
++		}
 +	}
++
++	req_desc->prd_table_length = cpu_to_le16(table_length);
++	ufshcd_cache_flush(prd_table, sizeof(*prd_table) * table_length);
++	ufshcd_cache_flush(req_desc, sizeof(*req_desc));
 +
 +	return 0;
 +}
 +
-+long blk_read_sg(struct udevice *dev, lbaint_t start, lbaint_t blkcnt,
-+		 struct blk_sg_list *sgl)
-+{
-+	struct blk_desc *desc = dev_get_uclass_plat(dev);
-+	const struct blk_ops *ops = blk_get_ops(dev);
-+	struct blk_sg_entry *ent;
-+	lbaint_t cnt = 0;
-+	unsigned int i;
-+	long ret;
+ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
+ {
+ 	struct ufs_hba *hba = dev_get_uclass_priv(scsi_dev->parent);
+@@ -1665,13 +1723,23 @@ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
+ 
+ 	ufshcd_prepare_req_desc_hdr(hba, &upiu_flags, pccb->dma_dir);
+ 	ufshcd_prepare_utp_scsi_cmd_upiu(hba, pccb, upiu_flags);
+-	prepare_prdt_table(hba, pccb);
+ 
+-	ufshcd_cache_flush(pccb->pdata, pccb->datalen);
++	if (IS_ENABLED(CONFIG_UFS_SCATTER_GATHER) && pccb->sgl) {
++		int ret = prepare_sg_prdt_table(hba, pccb);
 +
-+	if (!blkcnt)
-+		return 0;
-+	if (!sgl || !sgl->count)
-+		return -EINVAL;
-+
-+	for (i = 0; i < sgl->count; i++) {
-+		ent = &sgl->entries[i];
-+		if (!ent->len || ent->len % desc->blksz)
-+			return -EINVAL;
-+		cnt += ent->len / desc->blksz;
-+	}
-+	if (cnt != blkcnt)
-+		return -EINVAL;
-+
-+	if (ops->read_sg) {
-+		ulong blks_read = ops->read_sg(dev, start, blkcnt, sgl);
-+
-+		if (blks_read == blkcnt)
-+			return blkcnt;
-+
-+		if (!IS_ERR_VALUE(blks_read))
-+			return -EIO;
-+
-+		ret = blks_read;
-+		if (ret != -ENOSYS && ret != -EOPNOTSUPP)
++		if (ret)
 +			return ret;
++	} else {
++		prepare_prdt_table(hba, pccb);
++		ufshcd_cache_flush(pccb->pdata, pccb->datalen);
 +	}
-+
-+	/* Fall back to one read per buffer */
-+	ret = blk_read_sg_fallback(dev, start, sgl);
-+	if (ret)
-+		return ret;
-+
-+	return blkcnt;
-+}
-+#endif	/* CONFIG_BLK_SCATTER_GATHER_READ */
-+
- long blk_write(struct udevice *dev, lbaint_t start, lbaint_t blkcnt,
- 	       const void *buf)
- {
-@@ -520,6 +587,14 @@ ulong blk_dread(struct blk_desc *desc, lbaint_t start, lbaint_t blkcnt,
- 	return blk_read(desc->bdev, start, blkcnt, buffer);
- }
  
-+#if IS_ENABLED(CONFIG_BLK_SCATTER_GATHER_READ)
-+ulong blk_dread_sg(struct blk_desc *desc, lbaint_t start, lbaint_t blkcnt,
-+		   struct blk_sg_list *sgl)
-+{
-+	return blk_read_sg(desc->bdev, start, blkcnt, sgl);
-+}
-+#endif	/* CONFIG_BLK_SCATTER_GATHER_READ */
-+
- ulong blk_dwrite(struct blk_desc *desc, lbaint_t start, lbaint_t blkcnt,
- 		 const void *buffer)
- {
-diff --git a/include/blk.h b/include/blk.h
-index 8d1b70cabd3..d5176077300 100644
---- a/include/blk.h
-+++ b/include/blk.h
-@@ -199,6 +199,28 @@ static inline void blkcache_free(void) {}
+ 	ufshcd_send_command(hba, TASK_TAG);
  
- struct udevice;
+-	ufshcd_cache_invalidate(pccb->pdata, pccb->datalen);
++	if (IS_ENABLED(CONFIG_UFS_SCATTER_GATHER) && pccb->sgl)
++		ufshcd_sg_cache_invalidate(pccb->sgl);
++	else
++		ufshcd_cache_invalidate(pccb->pdata, pccb->datalen);
  
-+/**
-+ * struct blk_sg_entry - destination buffer for a scatter-gather read
-+ *
-+ * @addr: Destination buffer address
-+ * @len: Buffer length in bytes, a multiple of the block size
-+ */
-+struct blk_sg_entry {
-+	void *addr;
-+	size_t len;
-+};
-+
-+/**
-+ * struct blk_sg_list - list of scatter-gather buffers, filled in order
-+ *
-+ * @entries: Array of buffers
-+ * @count: Number of entries in @entries
-+ */
-+struct blk_sg_list {
-+	struct blk_sg_entry *entries;
-+	unsigned int count;
-+};
-+
- /* Operations on block devices */
- struct blk_ops {
- 	/**
-@@ -214,6 +236,25 @@ struct blk_ops {
- 	unsigned long (*read)(struct udevice *dev, lbaint_t start,
- 			      lbaint_t blkcnt, void *buffer);
+ 	ocs = ufshcd_get_tr_ocs(hba);
+ 	switch (ocs) {
+@@ -2189,6 +2257,7 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
+ 	scsi_plat->max_id = UFSHCD_MAX_ID;
+ 	scsi_plat->max_lun = UFS_MAX_LUNS;
+ 	scsi_plat->max_bytes_per_req = UFS_MAX_BYTES;
++	scsi_plat->sg_supported = IS_ENABLED(CONFIG_UFS_SCATTER_GATHER);
  
-+#if IS_ENABLED(CONFIG_BLK_SCATTER_GATHER_READ)
-+	/**
-+	 * read_sg() - read from a block device into scatter-gather buffers
-+	 *
-+	 * This optional callback reads into the whole list with a single
-+	 * request. If it is not provided, or returns -ENOSYS or -EOPNOTSUPP,
-+	 * each buffer is read separately with read().
-+	 *
-+	 * @dev:	Device to read from
-+	 * @start:	Start block number to read (0=first)
-+	 * @blkcnt:	Number of blocks to read
-+	 * @sgl:	List of buffers to read into
-+	 * @return number of blocks read, or -ve error number (see the
-+	 * IS_ERR_VALUE() macro
-+	 */
-+	unsigned long (*read_sg)(struct udevice *dev, lbaint_t start,
-+				 lbaint_t blkcnt, struct blk_sg_list *sgl);
-+#endif	/* CONFIG_BLK_SCATTER_GATHER_READ */
-+
- 	/**
- 	 * write() - write to a block device
- 	 *
-@@ -287,6 +328,8 @@ struct blk_ops {
-  */
- unsigned long blk_dread(struct blk_desc *block_dev, lbaint_t start,
- 			lbaint_t blkcnt, void *buffer);
-+unsigned long blk_dread_sg(struct blk_desc *block_dev, lbaint_t start,
-+			   lbaint_t blkcnt, struct blk_sg_list *sgl);
- unsigned long blk_dwrite(struct blk_desc *block_dev, lbaint_t start,
- 			 lbaint_t blkcnt, const void *buffer);
- unsigned long blk_derase(struct blk_desc *block_dev, lbaint_t start,
-@@ -307,6 +350,24 @@ unsigned long blk_derase(struct blk_desc *block_dev, lbaint_t start,
- long blk_read(struct udevice *dev, lbaint_t start, lbaint_t blkcnt,
- 	      void *buffer);
- 
-+/**
-+ * blk_read_sg() - Read from a block device into scatter-gather buffers
-+ *
-+ * Each buffer length must be a multiple of the block size and the lengths
-+ * must add up to @blkcnt. If the driver cannot read into the buffers
-+ * directly, each buffer is read separately using blk_read().
-+ *
-+ * @dev: Device to read from
-+ * @start: Start block for the read
-+ * @blkcnt: Number of blocks to read
-+ * @sgl: List of buffers to read into
-+ * @return @blkcnt on success, or -ve on error (-EINVAL if the list is
-+ * invalid, -EIO if the device read only part of the data). This never
-+ * returns 0 unless @blkcnt is 0
-+ */
-+long blk_read_sg(struct udevice *dev, lbaint_t start, lbaint_t blkcnt,
-+		 struct blk_sg_list *sgl);
-+
- /**
-  * blk_write() - Write to a block device
-  *
+ 	hba->dev = ufs_dev;
+ 	hba->ops = hba_ops;
 -- 
 2.34.1
 
