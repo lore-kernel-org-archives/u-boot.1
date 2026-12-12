@@ -1,114 +1,117 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869F6606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 10:10:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2165F606A32E
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 10:24:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=k2M1nIit;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=fmG8oxgV
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=sHxqBO7x;
+	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fsOrkGBe
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 448DC81220;
-	Sat, 12 Dec 2026 10:10:08 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BECF640AE1;
+	Sat, 12 Dec 2026 10:24:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2VYDi9Ki1-eq; Sat, 12 Dec 2026 10:10:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 369B981223
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797070207;
-	b=dBraUEt8O7YiBIrQHgIkvKK/uZW6Si47YLXzOafBR8KIelJzNNv8EHOaj7zXcMTGa2Qn
-	 ezr4XIBAlN4/aQT+D7FRMWWhULqbUmgWbqIcKCWwRuzW1nH06WtOHvdUVdhcZwAn6Mwg1
-	 tUae9r9pJi6KYABoi7dQ1r0uddBQZ/opMKMYoz+mTfT0p/fFIB8FcYYUMDOIoXc7xndxE
-	 x+5Ch7w/uXZSDL8PSD4KoQArr5w6LmUj3lSxoUu7Dm4zWMQ305ezjgmGWSzBU/vtsVRDa
-	 WmmZChzRzxp1ybNQkxeMMRrUVonCXW/8V3W+1bdUX4NDEIkJR4c4vxNpUh16uTVATMg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cBelXVBgh1ay; Sat, 12 Dec 2026 10:24:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7B69140AAD
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797071097;
+	b=Repsm0OcPNldwCZ54TVIL9skuR+XhX+XRruF85UFu24AwuYz8+q2TWzMI2jVZRmBMNO+
+	 GCt5wOFEIDUgx0u6AQCrGbeHicnSAKHNQkgu286fr1uAQCZbw5GEy+UiGgk/iQAbMJSUk
+	 1rmn5uxayzCoNl2ZHzghaV9SSTIjAoYSUB2ZRCCGElUgxJDYpsQxM6xDAnDMJjpxfvMnm
+	 1Wec8DCaEoeRrWzmSC0BDPUNrE/nnX07o+TEZ1GX/ku5090HxHSNMS6zPTvJUQCTYSFlN
+	 Owy4DYU0/RHeju+z98g/f/EnOI5qLRXCo9nFylU4op2YI9qbn7QjAcQhBNNS8PotLlw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797070207;
+	c=relaxed/relaxed; t=1797071097;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:
+	 X-KPN-MessageId:Received:DKIM-Signature:X-KPN-MID:
+	 X-KPN-VerifiedSender:X-CMASSUN:X-Originating-IP:Received:Date:
+	 Message-Id:From:To:Cc:In-Reply-To:Subject:References:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=OxVQd25PnR53TqRCHsIsFs8tMMf6WdYVH45WcMExPVQ=;
-	b=pd038gizxjR+mLW2qlHTcMV7ZaS6S1SeIs5i1eAMEgLY2uhhiEo0VN0uzH94YpkBngMW
-	 iBag5Xy+qjYMOLhLqhvXCjZ/ujVG0jajDzqXRTa83aunkUc6yInPwePmlEzxXo3YlRfrK
-	 EDetmydMSbek7QiC/K36R+APFe0mVRDtpThIqraRPg1r0JPLmPBnTc0kvdqqG2EDWxiwI
-	 LnLMlN7USzYfBINBij5MFccILjCCZZ/z/w71JgmIKrs7a8Ftw0F9oef72meBDcP3j1txR
-	 AX8dz5d2GT81nHwP5zaPv8oHVkhpqTZMLMy4XGiEbNtAGqycJ8Ax5baEcZ7NgdJRhNw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=ziyao.cc;
-	dkim=pass header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=fmG8oxgV;
+	bh=xUZe6SYE4W++shdgXn6bHDDFZAX4Ae7HuRd9NfJUxCo=;
+	b=T2rtZynTR3mRBcmM/Qd/aJqBI5VGSeCNefLJTmndVUvAwUsd1guysDDi7QWGx5UU+m8o
+	 5eXhpsLHbTDnSI7pxpDtLvL4J18DPNDjG8VpZ91c+KrUON5vkMpDlB0LIGkgdvviLuwla
+	 V4BmMnmyoXcXY0Zkf4ihRkEeHpQRWLBdcsdtWq91FBmxYfohaAKO+LyVkruYnE5GtO97c
+	 nCvP/CN5XK1jiQ5KZ/7zyRAPC+rVvDSspYyy87sD3IFQvlvy2S5W31SS+SlC8YuD3YyvB
+	 5/iN92Nnuvd9MZYmhO+vh3WH7xMuWi08leZ7/jGiwZwSxOgWK5BEkNBs8DRNOCrFKLg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797070207;
-	bh=OxVQd25PnR53TqRCHsIsFs8tMMf6WdYVH45WcMExPVQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797071097;
+	bh=xUZe6SYE4W++shdgXn6bHDDFZAX4Ae7HuRd9NfJUxCo=;
+	h=Date:From:To:Cc:In-Reply-To:Subject:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=k2M1nIittQYtXCPPxdS0b+Cqj94hY8KI1LV/mcOMDo2tIlzcmVfTbjR4ZxQZfL0+t
-	 SXtZpoDe1S9qT6uRS+j9iAWD9CsXn4doBftDwCihpcbuKhSQzg0+x99BElJpzMZtaF
-	 wtKLIqJIbbANjo0/EXqFN2Gi3ND6sH+NV2UbZtOWVCDZ2ku3wLcPzrdbdc7flMl4N8
-	 EQY4dHO31zdPq6mqCtnrWuLJ67cp0IjBfmQE4jFZ6NzV+DoqRAH8wgGoz1qQE91vLR
-	 zHAP79bCFKU8FWC2PdjsnOHyD4q4vUCWBAU5HRcCYRwwUU+pc3y4c18KthosbjnL4x
-	 ZJbdCSMt9k4GQ==
+	b=sHxqBO7xx7KNnVUtiL5+myyPl+UUyta/AdkpPeXv6z5Fu/cUgLodXmDFzEmeoIoie
+	 KLfzpkV4sht21gtNyx2dTNV2KzZNkk1KpiHyjPGJwPZCBZ4dlVJtcmN0Dc8Xz/G13i
+	 rkwNqWKWPvDAi2yRFEzdDkoETQw4HlME/WcjHiH55BSYRi8URZ6IdT2lBFtxdQZMhp
+	 eU8y+YPZTLVzUbesEjd3ckCiixfjCPg0PmjAvFc769vbQ6V8VKMzD6tZo+GelCtFbr
+	 snYkYxQ2hSCPvnZA2QQlH+CCj9R7gcxwWhHs2p/n1sd180Tf4YI+pmo1B1t9szR/kT
+	 hFOTl+YVQ6IjA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 369B981223;
-	Sat, 12 Dec 2026 10:10:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7B69140AAD;
+	Sat, 12 Dec 2026 10:24:57 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id E1FCA325
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:10:05 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id C83BA372
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:24:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C8BDA81223
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:10:05 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id AE3338129B
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:24:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 08p1zAPvaOMR for <u-boot@lists.u-boot-project.org>;
- Sat, 12 Dec 2026 10:10:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DDD0681220
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.182.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
- helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=ziyao.cc
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
- header.s=zmail header.b=fmG8oxgV
-Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
- [165.173.182.15])
- by smtp1.osuosl.org (Postfix) with ESMTPS id DDD0681220
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:10:03 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=fmG8oxgV5QcZmuEHw4qTHmL1TskwnK8hvlHtu44anWyu78jd9bl/eDIvcLC9RuStT/Zai+v1Iq3nf1+PwAXUb5sXdIrSqEvwCCMwNzzEiKgFG5kWyLL5FQ6Qm0b169ax5M+icUFvY63ow97cIC4jZJSGfkD+7XB+6OIxNt9vvRw=;
- c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=OxVQd25PnR53TqRCHsIsFs8tMMf6WdYVH45WcMExPVQ=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179707019207055.417225975930705; 
- Sat, 12 Dec 2026 02:09:52 -0800 (PST)
-Date: Sat, 12 Dec 2026 10:09:42 +0000
-From: Yao Zi <me@ziyao.cc>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>, Yao Zi <me@ziyao.cc>
-Cc: u-boot@lists.u-boot-project.org,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Tom Rini <trini@konsulko.com>
-Subject: Re: [PATCH v8 08/20] LoongArch: CPU assembly routines
-Message-ID: <ax0dZgHDCOMPzGZY@pie>
-References: <20261207180800.860744-1-me@ziyao.cc>
- <20261207180800.860744-9-me@ziyao.cc>
- <72d01287-9f86-4d71-9b5c-65cff7bb9aab@gmx.de>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <72d01287-9f86-4d71-9b5c-65cff7bb9aab@gmx.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.49.42
-X-ZohoMailClient: External
+ id 3oRqzMJqUs3j for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 10:24:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 78F3181298
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=195.121.94.167
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.121.94.167;
+ helo=ewsoutbound.kpnmail.nl; envelope-from=mark.kettenis@xs4all.nl;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256
+ header.s=xs4all01 header.b=fsOrkGBe
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.167])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 78F3181298
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:24:52 +0000 (UTC)
+X-KPN-MessageId: 41f9021d-f616-11f1-a69b-005056abbe64
+Received: from smtp.kpnmail.nl (unknown [10.31.155.37])
+ by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+ id 41f9021d-f616-11f1-a69b-005056abbe64;
+ Sat, 12 Dec 2026 11:24:48 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=xs4all.nl; s=xs4all01;
+ h=subject:to:from:message-id:date;
+ bh=xUZe6SYE4W++shdgXn6bHDDFZAX4Ae7HuRd9NfJUxCo=;
+ b=fsOrkGBeyVEowQT7UctcHVAfbfG8BrJcWU2KA3ZNDNcyOCJ+4GUmCMAc6saBnZKioiVNqQdbsdfaM
+ bV9Dimbd9XnpPPtnfFZQqd7cSKl++w66yv+L09ieb6/Mj8c+te6r201NrQw8EdSKycSgd0dX8AqnEY
+ x+YeYBWkd/XW62sQCsId5zei2lkYG5QN5/ZYV3nOzIL4MLfPbn7JHiLYkWY6gEoTOhwfTdtqlIZ22Y
+ 4sQIMpjiWcZeZpo6H1xy1nHk/QMwB4n8RRCFco4mKii2umRmiIgTvg0HUpk6v3t/uBWwnpjAyVY2jP
+ pPMrgBdRlwwq8JekMbPaqIL5sSR47Fg==
+X-KPN-MID: 33|v9sPITVFKkQRDKuq5jEMGy+d97S5pEns5TfvVomqI2sWydFERjKNG87VdY252Nx
+ sYI36f6Uyek11xGZ1waEUidJfzM1vd955rCNs694osSw=
+X-KPN-VerifiedSender: Yes
+X-CMASSUN: 33|md0MMp7ydddu3JxhVyf3Wnjny4kIWanLvO45WJ1zraOq4kdrquNWaZAyPQDLy2Q
+ obnJXR1WR1O8iLUwtlbqXvA==
+Received: from bloch.sibelius.xs4all.nl (80-61-163-207.fixed.kpn.net
+ [80.61.163.207]) by smtp.xs4all.nl (Halon) with ESMTPSA
+ id 41827362-f616-11f1-af02-005056ab1411;
+ Sat, 12 Dec 2026 11:24:48 +0100 (CET)
+Date: Sat, 12 Dec 2026 11:24:47 +0100
+Message-Id: <87zeuag5jk.fsf@bloch.sibelius.xs4all.nl>
+From: Mark Kettenis <mark.kettenis@xs4all.nl>
+To: "iakov" <iakov@iakov.de>
+Cc: u-boot@lists.u-boot-project.org, trini@konsulko.com,
+ kettenis@openbsd.org, j@jannau.net, peng.fan@nxp.com, ye.li@nxp.com
+In-Reply-To: <ad93be56-7d0f-ef0f-6c46-3c0d3bca337a@iakov.de>
+Subject: Re: [PATCH] iommu: Fix IOMMU setup for PCI devices without a DT node
+References: <ad93be56-7d0f-ef0f-6c46-3c0d3bca337a@iakov.de>
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,247 +121,28 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
+X-Archived-By: <archiver.kernel.org>
 
-On Mon, Dec 07, 2026 at 11:02:33PM +0100, Heinrich Schuchardt wrote:
-> On 12/7/26 19:07, Yao Zi wrote:
-> > From: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> > 
-> > start.S for initialisation, smp_secondary routine for
-> > a spin-table like interface for secondary cpus.
-> > 
-> > Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> > Signed-off-by: Yao Zi <me@ziyao.cc>
-> > Reviewed-by: Simon Glass <sjg@chromium.org>
-> > ---
-> > 
-> > Changed since v7
-> > - Explicitly disable paging and setup memory access types on entry
-> > - Remove setup of direct mapping window
-> > - Don't invoke enable_caches() from start.S, cache operations aren't
-> >    really supported with this series
-> > 
-> > No changes since v3
-> > 
-> > Changed from v2
-> > - Add copyright to cpu/cpu.c
-> > - Drop unnecessary includes from cpu/cpu.c
-> > - Drop "resetting..." message from reset_cpu()
-> > - Fix misleading comment about t1 in start.S
-> > - Remove "move sp, s0" after board_init_f_alloc_reserve from start.S
-> > - Clean up whitespaces in start.S
-> > 
-> > Changed from v1
-> > - Replace t6, which is volatile across C function boundaries, with s5
-> >    to hold relocation offset in start.S
-> > - Fix typo "CLear" in smp_secondary.S
-> > ---
-> >   arch/loongarch/cpu/Makefile        |   4 +
-> >   arch/loongarch/cpu/cpu.c           |  17 +++
-> >   arch/loongarch/cpu/smp_secondary.S |  55 ++++++++++
-> >   arch/loongarch/cpu/start.S         | 166 +++++++++++++++++++++++++++++
-> >   4 files changed, 242 insertions(+)
-> >   create mode 100644 arch/loongarch/cpu/cpu.c
-> >   create mode 100644 arch/loongarch/cpu/smp_secondary.S
-> >   create mode 100644 arch/loongarch/cpu/start.S
+> From: "iakov" <iakov@iakov.de>
+> Date: Sat, 12 Dec 2026 01:55:31 +0100
 
-...
+Hi Iakov,
 
-> > diff --git a/arch/loongarch/cpu/start.S b/arch/loongarch/cpu/start.S
-> > new file mode 100644
-> > index 000000000000..60db1cad5e0e
-> > --- /dev/null
-> > +++ b/arch/loongarch/cpu/start.S
-> > @@ -0,0 +1,166 @@
-> > +/* SPDX-License-Identifier: GPL-2.0+ */
-> > +/*
-> > + * Startup Code for LoongArch CPU
-> > + *
-> > + * Copyright (C) 2024 Jiaxun Yang <jiaxun.yang@flygoat.com>
-> > + */
-> > +
-> > +#include <asm-offsets.h>
-> > +#include <config.h>
-> > +#include <elf.h>
-> > +#include <system-constants.h>
-> > +#include <asm/addrspace.h>
-> > +#include <asm/asm.h>
-> > +#include <asm/loongarch.h>
-> > +#include <asm/tlb.h>
-> > +#include <asm/arch/entry-init.h>
-> > +
-> > +#define BOOTCORE_ID		0
-> > +
-> > +.section .text
-> > +.globl _start
-> > +_start:
-> > +	/* Allow arch specific setup code for MCSR stuff */
-> > +	entry_setup
-> > +
-> > +	/* Disable interrupt, enter direct addressing mode */
-> > +	LONG_LI		t0, CSR_CRMD_IE | CSR_CRMD_DA | CSR_CRMD_PG	| \
-> > +			    (MAT_SUC << CSR_CRMD_DACM_SHIFT)		| \
-> > +			    (MAT_CC << CSR_CRMD_DACF_SHIFT)
-> > +	LONG_LI		t1, CSR_CRMD_DA				| \
-> > +			    (MAT_SUC << CSR_CRMD_DACM_SHIFT)	| \
-> > +			    (MAT_CC << CSR_CRMD_DACF_SHIFT)
-> > +	csrxchg		t1, t0, LOONGARCH_CSR_CRMD
-> > +
-> > +	/* Configure reset ebase */
-> > +	la.pcrel	t0, exception_entry
-> > +	csrwr		t0, LOONGARCH_CSR_EENTRY
-> > +
-> > +	/* Branch out for nonboot core */
-> > +	csrrd		t0, LOONGARCH_CSR_CPUID
-> > +	andi		t0, t0, CSR_CPUID_COREID
-> > +	LONG_LI		t1, BOOTCORE_ID
-> > +	bne		t1, t0, secondary_core_loop
-> > +
-> > +/*
-> > + * Set stackpointer in internal/ex RAM to call board_init_f
-> > + */
-> > +call_board_init_f:
-> > +	PTR_LI		t0, (SYS_INIT_SP_ADDR & STACK_ALIGN)
-> > +	move		sp, t0			/* save stack pointer */
-> > +/*
-> > + * Now sp points to the right stack belonging to current CPU.
-> > + * It's essential before any function call, otherwise, we get data-race.
-> > + */
-> > +
-> > +call_board_init_f_0:
-> > +	/* find top of reserve space */
-> > +	PTR_LI		t1, 1
-> > +	PTR_SLL		t1, t1, CONFIG_STACK_SIZE_SHIFT
-> > +	PTR_SUB		a0, t0, t1		/* t1 -> size of one CPU stack */
-> > +	bl		board_init_f_alloc_reserve
-> > +
-> > +	/* Set global pointer to u0 ($r21) */
-> > +	move		u0, a0
-> > +	bl		board_init_f_init_reserve
-> > +
-> > +	bl		probe_caches
-> > +
-> > +#ifdef CONFIG_DEBUG_UART
-> > +	bl		debug_uart_init
-> > +#endif
-> > +
-> > +	move		a0, zero		/* a0 <-- boot_flags = 0 */
-> > +	la.pcrel	t5, board_init_f
-> > +	jirl		ra, t5, 0		/* jump to board_init_f() */
-> > +
-> > +/*
-> > + * void relocate_code(addr_sp, gd, addr_moni)
-> > + *
-> > + * This "function" does not return, instead it continues in RAM
-> > + * after relocating the monitor code.
-> > + *
-> > + */
-> > +.globl relocate_code
-> > +relocate_code:
-> > +	move		s2, a0			/* save addr_sp */
-> > +	move		s3, a1			/* save addr of gd */
-> > +	move		s4, a2			/* save addr of destination */
-> > +
-> > +/*
-> > + *Set up the stack
-> > + */
-> > +stack_setup:
-> > +	move		sp, s2
-> > +	la.pcrel	t0, _start
-> > +	PTR_SUB		s5, s4, t0		/* s5 <- relocation offset */
-> > +	beq		t0, s4, clear_bss	/* skip relocation */
-> > +
-> > +	move		t1, s4			/* t1 <- scratch for copy_loop */
-> > +	la.pcrel	t2, __bss_start		/* t2 <- source end address */
-> > +
-> > +copy_loop:
-> > +	LONG_L		t5, t0, 0
-> > +	PTR_ADDI	t0, t0, LONGSIZE
-> > +	LONG_S		t5, t1, 0
-> > +	PTR_ADDI	t1, t1, LONGSIZE
-> > +	blt		t0, t2, copy_loop
-> > +
-> > +/*
-> > + * Update dynamic relocations after board_init_f
-> > + */
-> > +fix_rela_dyn:
-> > +	la.pcrel	t1, __rel_dyn_start
-> > +	la.pcrel	t2, __rel_dyn_end
-> > +	beq		t1, t2, clear_bss
-> > +	PTR_ADD		t1, t1, s5		/* t1 <- rela_dyn_start in RAM */
-> > +	PTR_ADD		t2, t2, s5		/* t2 <- rela_dyn_end in RAM */
-> > +
-> > +6:
-> > +	PTR_L		t5, t1, PTRSIZE		/* t5 <-- relocation info:type */
-> > +	PTR_LI		t3, R_LARCH_RELATIVE	/* reloc type R_LARCH_RELATIVE */
-> > +	bne		t5, t3, 8f		/* skip non-RELATIVE entries */
-> > +	PTR_L		t3, t1, 0
-> > +	PTR_L		t5, t1, (PTRSIZE * 2)	/* t5 <-- addend */
-> > +	PTR_ADD		t5, t5, s5		/* t5 <-- location to fix up in RAM */
-> > +	PTR_ADD		t3, t3, s5		/* t3 <-- location to fix up in RAM */
-> > +	PTR_S		t5, t3, 0
-> > +8:
-> > +	PTR_ADDI	t1, t1, (PTRSIZE * 3)
-> > +	blt		t1, t2, 6b
-> > +
-> > +
-> > +	/* Update exception entry */
-> > +	la.pcrel	t0, exception_entry
-> > +	PTR_ADD		t0, t0, s5
-> > +	csrwr		t0, LOONGARCH_CSR_EENTRY
-> > +
-> > +clear_bss:
-> > +	la.pcrel	t0, __bss_start		/* t0 <- rel __bss_start in FLASH */
-> > +	PTR_ADD		t0, t0, s5		/* t0 <- rel __bss_start in RAM */
-> > +	la.pcrel	t1, __bss_end		/* t1 <- rel __bss_end in FLASH */
-> > +	PTR_ADD		t1, t1, s5		/* t1 <- rel __bss_end in RAM */
-> > +
-> > +clbss_l:
-> > +	LONG_S		zero, t0, 0		/* clear loop... */
-> > +	PTR_ADDI	t0, t0, LONGSIZE
-> > +	blt		t0, t1, clbss_l
-> > +
-> > +
-> > +/*
-> > + * We are done. Do not return, instead branch to second part of board
-> > + * initialization, now running from RAM.
-> > + */
-> > +call_board_init_r:
-> > +	bl		invalidate_icache_all
-> > +	bl		flush_dcache_all
-> > +	la.pcrel	t0, board_init_r        /* offset of board_init_r() */
-> > +	PTR_ADD		t4, t0, s5		/* real address of board_init_r() */
-> > +/*
-> > + * setup parameters for board_init_r
-> > + */
-> > +	move		a0, s3			/* gd_t */
-> > +	move		a1, s4			/* dest_addr */
-> > +	move		s0, zero		/* fp == NULL */
-> > +	jirl		ra, t4, 0		/* jump to board_init_r() */
-> > +
+Looks like you attached the same diff twice, but with a slightly
+different commit message.  FWIW, the diff looks good to me and the
+message in "iommu-fix-setupfor-pci-devices-without-a-DT-1.patch" seems
+better.
+
+Reviewed-by: Mark Kettenis <kettenis@openbsd.org>
+
+> [2:text/x-patch Show Save:iommu-fix-setupfor-pci-devices-without-a-DT-1.patch (3kB)]
 > 
-> Nits.
 > 
-> Applying: LoongArch: CPU assembly routines
-> .git/rebase-apply/patch:278: new blank line at EOF.
-> +
-> warning: 1 line adds whitespace errors.
+> [3:text/x-patch Show Save:iommu-fix-setupfor-pci-devices-without-a-DT.patch (3kB)]
 > 
-> Please, avoid empty lines at the end of files.
-> 
-> Best regards
-> 
-> Heinrich
-
-Sure, will remove it in v10.
-
--- 
-Thanks,
-Yao Zi
-
-Meow-mrrp-mrow, I'm a cat.
