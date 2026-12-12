@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB53C606A329
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:02:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C291D606A33B
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:02:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tzklRU7L;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aktC7FTt
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XEa/3iSU;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ecn/0ike
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5F4DB81F3A;
-	Sat, 12 Dec 2026 07:02:49 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9AEAB80F7C;
+	Sat, 12 Dec 2026 07:02:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id U5GHjm2v_yYM; Sat, 12 Dec 2026 07:02:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 58DFC81F5E
+ id 9pr1MYP1WFuV; Sat, 12 Dec 2026 07:02:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8C56D81F6D
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058968;
-	b=HTjPsZB6C3Gf4xPEjkQNybNT/KYWKVRk/S6jsnmNfGHPGJSthvAqc5DjIYJ4osXqCbHb
-	 PMqFKsnewmCipOPrk7t+eKy9U1n0o/AC4md4U9SDSZz4pgPYSMylSMHJbB+MQzpvc47wC
-	 B6hVjq9pHmEII0Ef6l0WJtpnHzQbZ9cx06qrse+RSzt2zUlKeiIHeggoKyymv4A8g9IHw
-	 B9AtvYPwMK+orIbasVx+Ts44zieDImAQ6aELZndv2igmV/pCAc6TJBIy6hwt0aMDqI7y4
-	 CdQFOIZKolrNSbCUYFkVsLo/dMwFpW5zjKc/Jx0QQ4Mg4/1o1zuiMNzjtTLOh/Jk8Jg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058970;
+	b=faZ6lJOKH/bKpIAsX40htDnT3bXwVDwg1RiEzhoRQSZnw05b5jMJst8HUjsKLONf67IP
+	 lJn58cZinkg/MKao8RjbXGe9cDOP/65wRoeYY0WFf70j5hWOfSArwNpfpLmBTyRhIvvDD
+	 VeznvEr4hI1gc4BSMIm3TpGxN3uBPd/3QN8q4bp/2PVRBXc2hvgIpFt/iMQFlY3totJ2L
+	 ggViHYAmSr6hIeV2ZCCwA0uqBUUmC1b9UpFiVS7ek01whOsVGvVZPDUCZijVB/B5rOPye
+	 nghUz9XisVP0aB57DOCQJHavD1sJJlSr2FM95J9nyvLI8XspoRRIsvGWDt7sWN/mgAA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797058968;
+	c=relaxed/relaxed; t=1797058970;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=gvw/3d8Yzl8mWCYXVR5tZt6ZBz2+1Ti6foXOinI63w4=;
-	b=J4uOjEEeTbm9QgSGvfplihp+ARJKPe+p0K2R5ND5YBGAlEecpdu24ZBq7DYthMmbfKPe
-	 joIWSSVUtgDri1O9XdHJZ2Yyo6/g7y70SNn4ssmFvbzPwvmJcqFyCNNhI6iEHxoJHY4fW
-	 qumr9LUwqYYG3SAR6QT6BF44+5ZgWhjkM7XQhSXc0ZnZaP6bjge6hbPaaU5pCY49vOlDV
-	 VKGF8zdbCG6wXdqi0d1as9Kt4DE+Q8maoZgOKAe+yGErC+OAvjAjCAM2fu0BBtNEeYN0D
-	 EwHIfat5GyXRJfjr5svGZpvKR079vaWKhXepI/UOJzwKvVtqjK+dLDF4c58+kuxdmoA==
+	bh=gq6duIWtvL/eIIMnP0pmIreYFC/FtKJOFyPPVg9ZpE0=;
+	b=gL4OwtmQmIkTQ5mNkrlU6sNCLlkqDVWWxKQDAgrUrmMg8j5Edwnv61ecPRN2LMr+rqOJ
+	 r8+eoZjm/QxHvKAJR28Dyoufesh7lpfFXCmO+wt+d25A2LMCPL78h7d5MQui9sEkhYLWr
+	 HNaT16xBMZm6OOgyg04BT/AZWVeK7fqmOWe2jlD+Y7ka8+3LXKkXkGKnyDCaZZTbAih1k
+	 iaBZ0ou+4aQAJv/6672MckNhinUekQz8nMFEvZi88OVL0sAYc/IyByVfmQYHpn+sB+Swx
+	 14VC0/AhUExR/VRzXnuCNCqSMjA3CS0Tx1Cpf4tuq7wrcq2kYGuzaO2UQFIfyv5AxxQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797058968;
-	bh=gvw/3d8Yzl8mWCYXVR5tZt6ZBz2+1Ti6foXOinI63w4=;
+	d=lists.u-boot-project.org; s=default; t=1797058970;
+	bh=gq6duIWtvL/eIIMnP0pmIreYFC/FtKJOFyPPVg9ZpE0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=tzklRU7Le7XBELYQxtDbASOxe73R3eNJi11ZPta9d5j5STXLH9mgDFaG9r02Pc18D
-	 WvFeoesYloE5EePvs8wXJDSLZ6qC43MfswbN/2kMLt0y0JSEFkg/MPqkrF/BpH+Na+
-	 BR2vWBa3OiBBkgdfY10vIJNUHH6CET0Y3QuYGfzMsCQYrML0ZoRe+J3IwjH2BZbMe0
-	 +gqq22JOoJeXRFGseGgQrl3npXL6v+JkUX5Cqs5NLXEFxsWPzB+ku7CXLgTfBpzuCl
-	 fre8K2CJCrQt8urj5AO0hpTU3dLjfzVwTu3edka0/CH69dwyxshLBIJQH2YIWJVXHX
-	 M9b2NJVCKCeyA==
+	b=XEa/3iSUeaKJCZ4nCubta9BKqj73kUALrYCflHWKdNuJH87PYnj8drRYKG+7RK6qR
+	 raj1KiLOXSsNMXzQowpSgQ63Kzy8r6O9X/SFWqlgp0IFbJF2xYM2LB8dksnESx9B/2
+	 xRdLt1ea1/cgAtlh3vPbdftELHDlPyqck63i34gHE8qGEyzmkxCKOtPtAjdXyW5Uwu
+	 wsVNq9JA63xAojiMAKidTA29EoqCZIsK8R5UJQ8XXG3iF5H76e/fR/VaYnovVvDlNd
+	 dtercwnYoVuJvr8No5SbnUfguN3GmEIQXJqWLClZTHIAQUp1QOVVOli+fgTAuL83X4
+	 UPhgAMC2+tNCw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 58DFC81F5E;
-	Sat, 12 Dec 2026 07:02:48 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id DE1A836A
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8C56D81F6D;
+	Sat, 12 Dec 2026 07:02:50 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id ED8F1750
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id CFB5B40173
+ by smtp3.osuosl.org (Postfix) with ESMTP id DF5C560B7C
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JRrRV0q_mx7n for <u-boot@lists.u-boot-project.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cDjtFo17G0GB for <u-boot@lists.u-boot-project.org>;
  Sat, 12 Dec 2026 03:35:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2336E4007C
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 49BD260821
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org;
  envelope-from=devnull+guptarud.gmail.com@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=aktC7FTt
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2336E4007C
+ header.a=rsa-sha256 header.s=k20260515 header.b=Ecn/0ike
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 49BD260821
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:13 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id B286761256;
- Sat, 12 Dec 2026 03:35:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id A751E40B17;
+ Sat, 12 Dec 2026 03:35:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B44E21F01565;
- Sat, 12 Dec 2026 03:35:11 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id EF2101F01565;
+ Sat, 12 Dec 2026 03:35:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797046512;
- bh=gvw/3d8Yzl8mWCYXVR5tZt6ZBz2+1Ti6foXOinI63w4=;
+ s=k20260515; t=1797046513;
+ bh=gq6duIWtvL/eIIMnP0pmIreYFC/FtKJOFyPPVg9ZpE0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=aktC7FTtEswIoN4uOqvLMI9mzNVsPGv6hvQCTdsKLRguuf/Lw0wefcTYowt7SFdC5
- orpSDde+573AEyuRfGt1D1ijma4UyvZ861BMUIPD5K699kOEoiBnR2Ichx9fFZLjkc
- r1WCgS0SNqfF+U9hVSGnkdX8fpDcy2sSmFEZo4RbXc1co3k1rU/7Eyq1WMdrGKYJv6
- UkwwzJF/ZU8vYTNFQezFH8Idt6n9SEvonbRMOYGVK9OxW4ZorL6KF5GIvjw6KyqgtP
- 87s+Ne4tzRHWeZ3cf1s0j/yJoi6pTfzqx9pd4qLx6PyH7z4X9ixbLJbwFOkHsTkeus
- 3WI7yd76R+IhQ==
+ b=Ecn/0ikeFAjd0dcNRbIjY59dTp3qeVTXxSifyQMTsmAZfP6vWc98CchQjDnI3vzfz
+ bW3/VyyMLuLiiz3rGWJ+Kqf+3PEoPrM9+/nyirZfphjKng8anpYYz0Svvivq+iVsEQ
+ 2AN4eWeOX1OSieonvMpVf6IDEtqruwPty3q7oC7hzEg2GO1VL8TjVNrI3JtBLM/sk4
+ RDgu6A6RwBn/7fNCQL9PE2c6ZvrmGPv1zj9ICG1qMfgnsWuPbuwZMWSYl4QfL1AJ8i
+ 7YhLSExh6FNcgncjsGXUrPy/2znlO9iPBhOprSZGE9d/6OsXmH6xgOvjPX+hGS/TEq
+ 8vL70AX11or2A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3E37952C33;
- Sat, 12 Dec 2026 03:35:11 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 62BCF52C4A;
+ Sat, 12 Dec 2026 03:35:12 +0000 (UTC)
 From: Rudraksha Gupta via B4 Relay <devnull+guptarud.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 19:35:09 -0800
-Subject: [PATCH 03/10] video: rockchip: Select MIPI_DPHY_HELPERS from
- DISPLAY_ROCKCHIP_DW_MIPI
+Date: Fri, 11 Dec 2026 19:35:15 -0800
+Subject: [PATCH 09/10] rockchip: binman: Emit u-boot-rockchip-maskrom.bin
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ppp-v1-3-5752d3cc0ed1@gmail.com>
+Message-Id: <20261211-ppp-v1-9-5752d3cc0ed1@gmail.com>
 References: <20261211-ppp-v1-0-5752d3cc0ed1@gmail.com>
 In-Reply-To: <20261211-ppp-v1-0-5752d3cc0ed1@gmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -125,11 +124,11 @@ Cc: Lukasz Majewski <lukma@nabladev.com>, Quentin Schulz <u-boot@0leil.net>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
  Peter Robinson <pbrobinson@gmail.com>, Rudraksha Gupta <guptarud@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046507; l=800;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046507; l=2906;
  i=guptarud@gmail.com; s=20240916; h=from:subject:message-id;
- bh=BfKPDk5iIbwwVlB4qmTN1kr2xqARTPcf4vmDXyO7ya8=;
- b=VfR4fHLJZcZq0ZzI2TDJbNPeNN9/hyUGPgvRtZvVcxK4yfof6B8sgD91kbw1kL4UXtfb+I7L4
- 8op0uWWRp3dAAOM3HdAAfEPhLpG9skzkaKeispwdXx2ZM+7ugh/Jt/q
+ bh=NQoukw7LBT8CDhxElcjyiLKUNdHoyZOR0yshiay4hic=;
+ b=dVQm6yRZHpl4ry19lqxAnWsp53S5xApMFW13397nRkK70RSo+KmQhCvbqwBbQfEdzlSTAcmUT
+ hTPXZUql4z2BHqKMuREFPkI+YHL1lpY7+2ftkzPgbeFuYtVO59/5buq
 X-Developer-Key: i=guptarud@gmail.com; a=ed25519;
  pk=ETrudRugWAtOpr0OhRiheQ1lXM4Kk4KGFnBySlKDi2I=
 X-Endpoint-Received: by B4 Relay for guptarud@gmail.com/20240916 with
@@ -150,34 +149,111 @@ Reply-To: guptarud@gmail.com
 X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Rudraksha Gupta <guptarud@gmail.com>
 
-dw_mipi_dsi_rockchip calls phy_mipi_dphy_get_default_config(), which
-only exists with MIPI_DPHY_HELPERS. Unless another driver happens to
-select that option, the build fails to link. Select it.
+With ROCKCHIP_MASKROM_IMAGE, binman builds the raw MaskROM stages
+u-boot-rockchip-usb471.bin and u-boot-rockchip-usb472.bin. Also wrap
+them in u-boot-rockchip-maskrom.bin, an RKBOOT image that
+"rkdeveloptool db" can load directly.
+
+Move the two stage definitions into templates so both images share
+them, and document the new image in doc/board/rockchip/rockchip.rst.
 
 Signed-off-by: Rudraksha Gupta <guptarud@gmail.com>
 ---
- drivers/video/rockchip/Kconfig | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/dts/rockchip-u-boot.dtsi | 35 ++++++++++++++++++++++++++++++-----
+ doc/board/rockchip/rockchip.rst   | 13 +++++++++++++
+ 2 files changed, 43 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/video/rockchip/Kconfig b/drivers/video/rockchip/Kconfig
-index 41d249cb90c..ff2ec4e2721 100644
---- a/drivers/video/rockchip/Kconfig
-+++ b/drivers/video/rockchip/Kconfig
-@@ -74,6 +74,7 @@ config DISPLAY_ROCKCHIP_DW_MIPI
- 	bool "Rockchip Designware MIPI"
- 	depends on VIDEO_ROCKCHIP
- 	select VIDEO_DW_MIPI_DSI
-+	select MIPI_DPHY_HELPERS
- 	help
- 	  Select the Designware MIPI DSI controller in use on some Rockchip
- 	  SOCs.
+diff --git a/arch/arm/dts/rockchip-u-boot.dtsi b/arch/arm/dts/rockchip-u-boot.dtsi
+index 4ba6a87e78a..fd885b6e94c 100644
+--- a/arch/arm/dts/rockchip-u-boot.dtsi
++++ b/arch/arm/dts/rockchip-u-boot.dtsi
+@@ -228,9 +228,7 @@
+ #endif /* CONFIG_ROCKCHIP_SPI_IMAGE */
+ 
+ #ifdef CONFIG_ROCKCHIP_MASKROM_IMAGE
+-	simple-bin-usb471 {
+-		filename = "u-boot-rockchip-usb471.bin";
+-
++	usb471_template: template-usb471 {
+ #ifdef CONFIG_ROCKCHIP_EXTERNAL_TPL
+ 		rockchip-tpl {
+ 		};
+@@ -241,8 +239,7 @@
+ #endif
+ 	};
+ 
+-	simple-bin-usb472 {
+-		filename = "u-boot-rockchip-usb472.bin";
++	usb472_template: template-usb472 {
+ 		pad-byte = <0x00>;
+ 
+ 		u-boot-spl {
+@@ -260,6 +257,34 @@
+ 		};
+ 		};
+ 	};
++
++	simple-bin-usb471 {
++		filename = "u-boot-rockchip-usb471.bin";
++		insert-template = <&usb471_template>;
++	};
++
++	simple-bin-usb472 {
++		filename = "u-boot-rockchip-usb472.bin";
++		insert-template = <&usb472_template>;
++	};
++
++	simple-bin-maskrom {
++		filename = "u-boot-rockchip-maskrom.bin";
++
++		rockchip-rkboot {
++			chip = CONFIG_SYS_SOC;
++
++			code471 {
++				type = "section";
++				insert-template = <&usb471_template>;
++			};
++
++			code472 {
++				type = "section";
++				insert-template = <&usb472_template>;
++			};
++		};
++	};
+ #endif /* CONFIG_ROCKCHIP_MASKROM_IMAGE */
+ };
+ #endif /* CONFIG_SPL */
+diff --git a/doc/board/rockchip/rockchip.rst b/doc/board/rockchip/rockchip.rst
+index dd53a651c62..db9e0de2b0c 100644
+--- a/doc/board/rockchip/rockchip.rst
++++ b/doc/board/rockchip/rockchip.rst
+@@ -357,6 +357,19 @@ cannot locate any boot firmware and falls back into Mask ROM mode:
+ * NAND: connect pin 8 and 9 of the NAND flash with a needle.
+ * eMMC: connect the clock line to ground.
+ 
++Booting U-Boot in Mask ROM mode
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
++
++When ``CONFIG_ROCKCHIP_MASKROM_IMAGE`` is enabled (e.g. via
++``board/rockchip/rockchip-ramboot.config``), binman emits both the raw
++``u-boot-rockchip-usb471.bin`` / ``u-boot-rockchip-usb472.bin`` stages
++and a combined ``u-boot-rockchip-maskrom.bin`` RKBOOT container that can
++be booted directly into RAM using ``rkdeveloptool``:
++
++.. code-block:: bash
++
++        rkdeveloptool db u-boot-rockchip-maskrom.bin
++
+ Flashing
+ --------
+ 
 
 -- 
 2.56.1
