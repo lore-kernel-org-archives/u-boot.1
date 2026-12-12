@@ -2,193 +2,112 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EF9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81CFE606A329
 	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:02:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Wnd6rLeA;
-	dkim=pass (2048-bit key, unprotected) header.d=ufl.edu header.i=@ufl.edu header.a=rsa-sha256 header.s=selector1 header.b=cFOshErN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=D0iAfZJ+;
+	dkim=pass (2048-bit key, unprotected) header.d=iakov.de header.i=@iakov.de header.a=rsa-sha256 header.s=mail header.b=aIoZ+DhB
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 62E7A81F25;
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5B93281F27;
 	Sat, 12 Dec 2026 07:02:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Gdn0gFrVCU9z; Sat, 12 Dec 2026 07:02:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3586381F08
+ id IKY3L3LpuOfb; Sat, 12 Dec 2026 07:02:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 118A981F3A
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058959;
-	b=NIJh/dYq9DA03NAhLnCBGWH6S/76AhElxq18KLSVLMlAdbPlCiGjPP+LX5ZuvQSBAxXH
-	 YhV+2LplZdAY1sPvDhSXwROrKT7Ezkt9HcTxOBvYhMgjSSBM989t90Y9YaXwfCFvNqGcq
-	 vc5LFCIRFQDRx9YlXIJqgv7MUnMaBD/KogP8xlzg7RMeujfI/v5rVAT4YW0+aVmgpp9cA
-	 Ms9HuaQyR4PyiHP7V2Iu3Hro9Eyxyh/h+vt862noxybzd9RY+R9GTE4L2AJWNqMTDGKCM
-	 5I+HLKHGmvaO0nDtoBxoITjzw9rpZR31BbE6fOS3nvXEvabYU+o354FOrLnAY/WuAHw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058963;
+	b=aWb5zYqdPloNNzwjfSqBUrtlQ2EEOBaHXKfW9vcml9EJg8ylaJPCUq8KeNDKBoBQTBhx
+	 2yH6d1s/nYNiAEuKcH3jJaOZAXBP9XRbrhXghlJ/FPuP01W6U0/r+6xFMtzpU0mxnpL3U
+	 nbAPl6IltMKLmCSRrmbYo4yevYybBTz6j6i3T/MB//eJjVQjuzdmOb/JgSrjqvUHXdoTz
+	 hI0s+Pn/4IH5gu3rvl5HPJvdui6b/Gc3bxCQ+6VNnG6s7uBbRvsOuvB17feZ4B55s7aVu
+	 TBOef0Py44gkIToFU5EVMQJCdEsyEYk75GhcbIH1vsulp4EbN+ZCRUCBdKe+RVOuCNA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797058959;
+	c=relaxed/relaxed; t=1797058963;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-atpmessageproperties:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=alRgLau8pXLsC6Y52RJpfadJszcFkE5cYjOcFCYwUNw=;
-	b=CxuwH/l5kpXWV3xoifAAT+oW6XRUNFNLobFp3SvMciHVc8oWdGVOVP4T0Dzz/t9EY/4p
-	 HAs8a5++YZ8X/KlEZuN1rL2V3AMjob8oKR8Iok9e960/OQLsVUC77zYu+OOUCFrIzz5it
-	 vJsCVn276TB9IdoDuPGD51GZSRoaNYBcXbB96Z2l60mZVdBLZ/ou7IqPPa6wgS0tsFsly
-	 0FQ5ovfAemceiX1OnuO9SFjU/pVgB0XJTCGvJN4swMq7ZTInqEXDuw8fF6AMKf8jKgIuF
-	 zNq1oUPuZ5ou1C3WPeHen1OiDrycHyr1Y2+RNkyfel2NMg61NX5HmosO9/JbntDJZnw==
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 From:DKIM-Signature:Content-Type:X-Forward:Date:Cc:To:MIME-Version:
+	 Message-ID:Subject:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=2pkUqBIFoOQB5FxsGUKhBswbdASb6Kn/XW5KSfeF2gw=;
+	b=Gh7t/IfzBvDmUjr1CEwGrRKwVlvQ+7190A7eaBzKYfZMGZla5wDttrXa7U21DE4nBtaA
+	 m9BwMFXNfr+kgeEcqWuGxapkz3yXv0JtquHlSmPVTcwrqmgvT+fcBawWCxIhgbtv0RAtg
+	 Z2qz5zwcYMxd/H8Lz984VSwg415/aE1PfuX6wF/gU7tf98rQPSri5i4K0MCj+qiWQsOJl
+	 89EK5+15DQbhYzEFKiJBzumJEZcbk9p2NTHIwieFJdYLu7x3Bsl5S6rnj3FbrOwzqcTg+
+	 6MBCKrqHXdD7qfGM9MIxIHUroIqG2ekj/qfXLoc1+MsWKxLGVL+jnKgxoMFTT4GUrRA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=iakov.de;
+	dkim=pass header.d=iakov.de header.i=@iakov.de header.a=rsa-sha256 header.s=mail header.b=aIoZ+DhB;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797058959;
-	bh=alRgLau8pXLsC6Y52RJpfadJszcFkE5cYjOcFCYwUNw=;
-	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	d=lists.u-boot-project.org; s=default; t=1797058963;
+	bh=2pkUqBIFoOQB5FxsGUKhBswbdASb6Kn/XW5KSfeF2gw=;
+	h=From:Date:Cc:To:Subject:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=Wnd6rLeAHO1woz6jKeZolzcewXvbfcKLOjcS0d6I/3JPAKLxg25Vbd+X/UxZissoV
-	 WTuYsT6DqoAHR+TyFXKh+zOOjp1F44eS9uFpDPvrscr63e+/snwNObZwnDFsExZvlx
-	 FF+tVwbllLh8nBhVorFdKSyUToeJVZugvsdZ7Vwj1f9h05KuoeBJvVWCevILgqgE0f
-	 SYY3YULZ135V0ILpCVxfmEXg5wJeJIzJDZQGtOys+v6jFX5WWrzx7s+klhukEg0Fcv
-	 gYrfzL7MIRXzZHu5ZeXJCcAPLbIS0z5SDf8LUtmcYyl1V/zY+v+hLxfWYQt4NMGGN3
-	 XuQeYJhrT990w==
+	b=D0iAfZJ+imhmcrOdIr6Nzx8R37/BNjdH5M2fVCSBsxOYFkW9JX36Nb2kVpB2mIi7t
+	 Baj2q9geAJ3ec6IY0xmgjrsbkQ/UM5TKneMQVAuQGKCq4ZL41UrcFRcUapfB2zyXt0
+	 VhxEgMJumMjoh10wizdJnzqfbJE8dST4/+m5pkok1G0hl3zcZ0E3E7ILgHX3zsPTqj
+	 ResIPcY8ev9HSC6EYj6MUnm7CV4qK3KweTNo5pgfzQ0C0+Pil9X2KpoG+EMN/endpt
+	 8ec+/x4jHRJFcs+ltE+TN342U3e1TB5ElgHAoHDIuSNsVXys5iA7Sggbj4Dfo1ikJl
+	 ssJp4JeWZ2Mug==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3586381F08;
-	Sat, 12 Dec 2026 07:02:39 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 0B39D364
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 20:51:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 118A981F3A;
+	Sat, 12 Dec 2026 07:02:43 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2A606750
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:02:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0879D40C18
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 20:51:10 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 1657681E47
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:02:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vKUfsuXMyLFe for <u-boot@lists.u-boot-project.org>;
- Fri, 11 Dec 2026 20:51:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6099F40C17
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c107::3"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Fwcuj3NefYmA for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 01:02:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EB1D88146D
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a01:4f8:1c16:3e8f::1"
+X-Greylist: delayed 421 seconds by postgrey-1.37 at util1.osuosl.org;
+ Sat, 12 Dec 2026 01:02:41 UTC
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=iakov.de
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=iakov.de header.i=@iakov.de header.a=rsa-sha256
+ header.s=mail header.b=aIoZ+DhB
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c107::3;
- helo=ph0pr06cu001.outbound.protection.outlook.com;
- envelope-from=niklasekebergh@ufl.edu; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=ufl.edu
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=ufl.edu header.i=@ufl.edu header.a=rsa-sha256
- header.s=selector1 header.b=cFOshErN
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c107::3])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 6099F40C17
- for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 20:51:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ufl.edu; s=selector1; 
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=alRgLau8pXLsC6Y52RJpfadJszcFkE5cYjOcFCYwUNw=;
- b=cFOshErNQc+EKib59L11K+hGRCdLunwDM+vQYp4akN0p25eHaoF2/ouh5ipQmP2nBKAH+BGLJ+Qc6yzf+lJrEOapng1J72UUhnR6bL7fGiiJF5ehAcdnwsnd8sMJ2sYuyH3PpBnMETOi5jgMSFxTGkkQsq5q7wXOFJi3GWLLAz3AL3s+qkTDLX8CFFBfzAsVdmCu1vKgZWP/wCAIhVDKZzzMoVGV5aSC9VMqevyrU1/oKolCB8855rp5JNkmuRowggOI7SVt6sj41pAA14fp3EGmP7fO02LcxFC35aQH0gAm/BVhmoc0Vp71UNDuXuDfAsJpCyJH3RRMl+nBREf3gQ==
-Received: from SA1PR22MB4927.namprd22.prod.outlook.com (2603:10b6:806:3a5::18)
- by LV1PR22MB6015.namprd22.prod.outlook.com (2603:10b6:408:2b2::13)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 20:51:03 +0000
-Received: from SA1PR22MB4927.namprd22.prod.outlook.com
- ([fe80::b015:486c:5f78:1544]) by SA1PR22MB4927.namprd22.prod.outlook.com
- ([fe80::b015:486c:5f78:1544%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 20:51:03 +0000
-From: "Ekebergh, Niklas C." <niklasekebergh@ufl.edu>
-To: "xypron.glpk@gmx.de" <xypron.glpk@gmx.de>, "ilias.apalodimas@linaro.org"
- <ilias.apalodimas@linaro.org>, "trini@konsulko.com" <trini@konsulko.com>
-CC: "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-Subject: [SECURITY] Secure boot bypass with out-of-bounds write in
- efi_load_pe() on 32-bit
-Thread-Topic: [SECURITY] Secure boot bypass with out-of-bounds write in
- efi_load_pe() on 32-bit
-Thread-Index: AQHdias8h8lbxKAVXE2uK/zk6AWzJg==
-Date: Fri, 11 Dec 2026 20:51:02 +0000
-Message-ID: <SA1PR22MB492721DD859ADE42C65B2178DC532@SA1PR22MB4927.namprd22.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=ufl.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: SA1PR22MB4927:EE_|LV1PR22MB6015:EE_
-x-ms-office365-filtering-correlation-id: af65c6c8-ebf6-4952-de56-08df57c877da
-x-ms-exchange-atpmessageproperties: SA
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|31052699007|23010399003|376014|1800799024|366016|39142699007|786006|10067099003|55112099003|261022113327099003|38070700021|56012099006|261021123027099003|261021133027099003|261021130227099003|261022075727099003|261026135527099003|261009223027099003|261022105027099003|261028144727099003|261026140227099003|261026130827099003|261102123227099003|261022115727099003|261021121427099003|261026121527099003|261021135927099003|18002099003|11063799006|6133799003|8096899003;
-x-microsoft-antispam-message-info: W9C1py4uDfLOFGFYsVsPoQ9PPvbtoWvyNuVSVw1rWNPNKTF/xFP0vOT/PhQHnjEOTp0fGLRxGNEpOkgqHIKWgXXXWXxxDmvMTJJ3z+z91bufy4nPgQxQlQ04b2kRzt5Czw/Hwr9svMjQHHth6jkLQditi1LN8FYA/u6l/AYgQVf8saL6bXFEaKy11he4V7Fs/QV9/fmqbAKOQF43vN6s0CfJBMpZCy3BF74eXJ+xxqEgotAwPHZG4rZm1mJCG6dYjv9G5cp0YzSl0sggCakvfQ3aMvKdRH3TzHIWpAmiqC/n8TQErMPo0gLEEPE4PdMT4KGjKjh4gLJIgMfig3rHHjv8+71WCLg+4fNOS0HtVz2ciNSKee0zNlgRL+b192pc6cHSv5A3PGUoFxRSm5WhVlpNCWLNJE+P1ta0341+R9exFXGrzBqbtG23pi88atsOPrqwqrOUqso3UwYj2fbWj1B2h0QQeptoKzFXjCrQp6GDK/Q4bM4/zNTgNzDcCrj/d249ddHnxJoyhTxwtJzAI6gz8SEhDD//XB2pJOkmZ7vH3QPzn1yKjhzf1cQwdvOafbS0MuOkz/EY5ZS+Fllp+3PtMlAIOy69wGWx553QYkLmShv4HabcYrBVC3BHAYCEsBWLbuCGB8O2Uo1+zQLVTAUkzFS2B6HOOv6ruKp7xQaGRgT6zbTQEQDMeMYpPJx2631PkjWgS/pzgtIGX/RSxg==
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SA1PR22MB4927.namprd22.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(31052699007)(23010399003)(376014)(1800799024)(366016)(39142699007)(786006)(10067099003)(55112099003)(261022113327099003)(38070700021)(56012099006)(261021123027099003)(261021133027099003)(261021130227099003)(261022075727099003)(261026135527099003)(261009223027099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026130827099003)(261102123227099003)(261022115727099003)(261021121427099003)(261026121527099003)(261021135927099003)(18002099003)(11063799006)(6133799003)(8096899003);
- DIR:OUT; SFP:1101; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?IAJr0W5AayBBY9mBigiFErbs2dNYnZZwn/yzRf3WJdpJEh5J7O5zy1+KV0?=
- =?iso-8859-1?Q?pZnv0B6zNJeQFoads05LP3DUulXP5hfrnhG7UtEQshNv28ngGYD3wMC17E?=
- =?iso-8859-1?Q?96fJuYd6Bij8onX6ISWbac/spzY214LuxWaz7TKBDg3sZsM91DSg42hu0Z?=
- =?iso-8859-1?Q?CPKIgn1ZxWBksFjkPJI5iuG/woIA0GPD6u9goQKvN1fCkEydiJfo7e8T+q?=
- =?iso-8859-1?Q?x8dpSqGhjkiJe12g+KQyYaTAQH7jQDxQl5nOgHe7vDz1zbm4ESYgCPYa9r?=
- =?iso-8859-1?Q?jTYO4V4PRGsfMEKRh1I/wE+weRLo2T5VjUEIhsacyvw/gln+vqV8S+vNi5?=
- =?iso-8859-1?Q?+Dk8DteYo5xvYIm20tUR9oAjNkhE+vbt4519BTwRI3WaBfuGwHPARyxsBC?=
- =?iso-8859-1?Q?9TNt0feHNQAqHtg2qE68XMrAdB6KL1++yNYdcFK5dciG9BfppdlrpDOZuT?=
- =?iso-8859-1?Q?Jy9xxyADn+wNniTFdwqwcioduBS+we2Uo3NDysp14wxwMY+MYejaRbUtmg?=
- =?iso-8859-1?Q?BX203US24f7RbZZNLa+rrjfOkxRYXBrC2kR1muq/OpRzxNZpEYv3w+dJzo?=
- =?iso-8859-1?Q?0xKlW1AlWnrirMVkpVUJ7lMCk6Gf0QeumUMql0G2BXgyZ0W9Vgs0vg++It?=
- =?iso-8859-1?Q?JPz0CJD4UxesvMAjDORogEVVeuaUOl1gU4luMI5oyRnvhyWObKmjPCRhl/?=
- =?iso-8859-1?Q?Ium60DKiFHaxpWWf/PoYvtag2nGyX1iJEk0hla2tOY44cAzLIENnc1GNGj?=
- =?iso-8859-1?Q?E8bnGKu1Gw4V86XsfFXdnymGAA/rEUFszFRU79P6bRmq62JFzw037d3ybo?=
- =?iso-8859-1?Q?/Bfe95wxb2l3NilBNMcFAfIlsjo49kEcl0aAe8PCjP93EVDYD+R7q1sT4Q?=
- =?iso-8859-1?Q?qbyJKIfSyGvhqVGHqGUxbNQZQtrjvOt74v9ESP+Oulm37SAeVZEejXh3Br?=
- =?iso-8859-1?Q?xZAucrsVB4yl29hcfB9D0g5CZ1hgo1x/GI9HyYG0YIo4z9dqJi7afo6N35?=
- =?iso-8859-1?Q?OTf2OjLDetv5DWZH590KWXg8hKhrJUv7cu0oTZqqyIbxp0gy+H4mBPrGty?=
- =?iso-8859-1?Q?3oU9OgNwnx3QvpvpDSEPWwlL+XpK9LK2Uxe/zYaHyQBcUy17Tv2b75YDjj?=
- =?iso-8859-1?Q?fmRS3jnFUCfZDUDPFUdqGfkxAtZEGftZSNiH/EAflP1IJs+Qk5op7jKLog?=
- =?iso-8859-1?Q?AJ27qQeXNzdKf1YILElo7Wsvq4OvJe+wNdTBLPCxZiZUO39AYxgNF82XWm?=
- =?iso-8859-1?Q?Zo+O9EPaxLOwXnESaLLJLyUB6kXLTDbWZYgSXQDcHGVrY+W8V4sMorHmee?=
- =?iso-8859-1?Q?et9OdpqNI0P0qwvH/uu5clwFb3RAjOmlJoipjgFBW6i/BQZEdaYCh5AnKc?=
- =?iso-8859-1?Q?JwQOa3hnkPuMVvQJD4NWbyPeGHKrVv4+LaUirDnepJqGBqC+MCD9iJ4Hug?=
- =?iso-8859-1?Q?pKiV6/3TVNR+86CQwgZuMT+NsCifkDEWVCAWgMnBtGJcyLZsHB8By7ZSbX?=
- =?iso-8859-1?Q?+TPAwOSjbg7JW8YGECJiXz4bl7P9w8zOJFV4ikZW2Fhk9p9ugHE5nlTp6R?=
- =?iso-8859-1?Q?O8My+5nzYa2ypASR87cyfO9HRpY61TZrvdOAo48JsO3WE9yHRGjw8aT9ma?=
- =?iso-8859-1?Q?ZCb0rqTWSav4JFNEV8T5Cymtx6Y5/qrjF05jSa4k1ckWDYl5yothpSTvhc?=
- =?iso-8859-1?Q?s2U5NLqMRX/TvA9TTyjVSjaAPXrvtVJduyspdxW9JAUBJGWx/w67EtrQQw?=
- =?iso-8859-1?Q?M+H5xNoLGRqLfr1XiPxteiEYNVparYi3RIPWfD0DcVF1+o?=
-Content-Type: multipart/alternative;
- boundary="_000_SA1PR22MB492721DD859ADE42C65B2178DC532SA1PR22MB4927namp_"
+ client-ip=2a01:4f8:1c16:3e8f::1; helo=mail.iakov.de;
+ envelope-from=iakov@iakov.de; receiver=<UNKNOWN> 
+Received: from mail.iakov.de (mail.iakov.de [IPv6:2a01:4f8:1c16:3e8f::1])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id EB1D88146D
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:02:41 +0000 (UTC)
+From: "iakov" <iakov@iakov.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iakov.de; s=mail;
+ t=1797036931;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+ bh=2pkUqBIFoOQB5FxsGUKhBswbdASb6Kn/XW5KSfeF2gw=;
+ b=aIoZ+DhBXCp0+vmGyzvQPaGhZBvpO9idAgYjyNTOInkXF80/8RfDUfEJuMCdUxEcY00v43
+ Voo0VvdQV4RK4PSK5Helj6J1E49730wIcMZOIF1iKcIS6fcaW/gIwgJRCD1o7Bi6EHrN/4
+ UR7fK5xE8pxBtQTL8h8OmGKT2HJu1acFWuInRQAd89x2CjKKrU0hU5Y0BcUJbtiwTi0v4M
+ EQSnSQEbMsxq0yJHrJzQ0dc98B/0NmT0l33siRzhFm0z4QSCjGm7I3O8+UZdbDeIvgmyQX
+ aYcEEF/6365lMzmzJRkekHcV1OIjohagqAnZNY362107EqeJ10DV1bCdxjYSBA==
+Content-Type: multipart/mixed;
+ boundary="----=_=-_OpenGroupware_org_NGMime-1185070-1797036931.023049-5------"
+X-Forward: 127.0.0.1
+Date: Sat, 12 Dec 2026 01:55:31 +0100
+Cc: "Tom Rini" <trini@konsulko.com>, "Mark Kettenis" <kettenis@openbsd.org>,
+ "Janne Grunau" <j@jannau.net>, "Peng Fan" <peng.fan@nxp.com>,
+ "Ye Li" <ye.li@nxp.com>
+To: u-boot@lists.u-boot-project.org
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: ufl.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR22MB4927.namprd22.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: af65c6c8-ebf6-4952-de56-08df57c877da
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 20:51:02.5242 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0d4da0f8-4a31-4d76-ace6-0a62331e1b84
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: I4Hu4uuUZSqg6/CHwTCcUbRFcVvnn+OKGMbES72GFzXAHm/3cpS24LZA44vnF/Y7dqS/W0n44KVSEs9F2ae4kA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR22MB6015
-X-Mailman-Approved-At: Sat, 12 Dec 2026 07:02:23 +0000
+Message-ID: <ad93be56-7d0f-ef0f-6c46-3c0d3bca337a@iakov.de>
+Subject: [PATCH] =?utf-8?q?iommu=3A?= Fix IOMMU setup for PCI devices without
+ a DT node
+X-Mailman-Approved-At: Sat, 12 Dec 2026 07:02:22 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -198,187 +117,163 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_SA1PR22MB492721DD859ADE42C65B2178DC532SA1PR22MB4927namp_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+------=_=-_OpenGroupware_org_NGMime-1185070-1797036931.023049-5------
+Content-Type: text/plain; charset=utf-8
 
-Greetings maintainers,
 
-I have discovered a memory corruption vulnerability in the EFI loader (lib/=
-efi_loader/efi_image_loader.c) that allows arbitrary code execution with a =
-malicious EFI file on systems using UEFI Secure Boot. efi_load_pe() perform=
-s an out-of-bounds write when loading a crafted PE/COFF image specifically =
-on 32-bit builds. The write happens before the secure boot authentication r=
-esult is enforced, so an unsigned image can corrupt memory and gain code ex=
-ecution even when CONFIG_EFI_SECURE_BOOT rejects it. I've also requested a =
-CVE ID from the MITRE CNA-LR and will share it once assigned. The details a=
-re as follows:
 
-virt_size is accumulated as virt_size =3D max_t(unsigned long, virt_size, s=
-ec->VirtualAddress + section_size(sec)) using a 32-bit unsigned long. A lar=
-ge section VirtualAddress makes this sum wrap, so the relocation buffer (ef=
-i_reloc) is allocated far too small.
+------=_=-_OpenGroupware_org_NGMime-1185070-1797036931.023049-5------
+Content-Type: text/x-patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="iommu-fix-setupfor-pci-devices-without-a-DT-1.patch"
+Content-Length: 4809
 
-The section-load loop then does memcpy(efi_reloc + sec->VirtualAddress, efi=
- + sec->PointerToRawData, copy_size); writing attacker-controlled section d=
-ata past the end of the undersized buffer.
+RnJvbTogIklha292IEtob2xvZGtvdiIgPGlha292QGlha292LmRlPgoKQ29tbWl0IGVmYzli
+ZTc3ZDg1MSAoImlvbW11OiBWYWxpZGF0ZSBkZXZpY2UgdHJlZSBub2RlIGluCmRldl9pb21t
+dV9lbmFibGUiKSByZXR1cm5zIGVhcmx5IGZvciBkZXZpY2VzIHdpdGhvdXQgYSBkZXZpY2Ug
+dHJlZQpub2RlLiBQQ0kgZGV2aWNlcyBmb3VuZCBieSBidXMgZW51bWVyYXRpb24gaGF2ZSBu
+byBub2RlLCBzbyB0aGUKaW9tbXUtbWFwIGxvb2t1cCBpbiBkZXZfcGNpX2lvbW11X2VuYWJs
+ZSgpIGlzIG5ldmVyIHJlYWNoZWQgYW5kIHRoZXNlCmRldmljZXMgYXJlIGxlZnQgd2l0aG91
+dCBhbiBJT01NVS4KCk9uIEFwcGxlIHNpbGljb24gdGhpcyBicmVha3MgdGhlIFBDSWUgeEhD
+SSBjb250cm9sbGVyIChBU01lZGlhIEFTTTIxNDIpCmJlaGluZCB0aGUgdHlwZS1BIHBvcnRz
+OiBpdHMgREFSVCBpcyBuZXZlciBzZXQgdXAsIGV2ZXJ5IERNQSBmYXVsdHMKYW5kIG5vIFVT
+QiBkZXZpY2Ugb24gdGhvc2UgcG9ydHMgaXMgZGV0ZWN0ZWQuCgpEbyB0aGUgaW9tbXUtbWFw
+IGxvb2t1cCBmb3Igbm9kZS1sZXNzIFBDSSBkZXZpY2VzIGJlZm9yZSByZXR1cm5pbmcuCkFk
+ZCBhIHNhbmRib3ggdGVzdCB3aXRoIHN1Y2ggYSBkZXZpY2UuCgpGaXhlczogZWZjOWJlNzdk
+ODUxICgiaW9tbXU6IFZhbGlkYXRlIGRldmljZSB0cmVlIG5vZGUgaW4gZGV2X2lvbW11X2Vu
+YWJsZSIpClNpZ25lZC1vZmYtYnk6IElha292IEtob2xvZGtvdiA8aWFrb3ZAaWFrb3YuZGU+
+Ci0tLQpUZXN0ZWQgb24gYSBNYWMgbWluaSAoTTIgUHJvLCBNYWMxNCwxMikgb24gdG9wIG9m
+IGFzYWhpLXYyMDI2LjA3LTEgYW5kCmFzYWhpLXYyMDI2LjA3LTM6IGRldmljZXMgb24gdGhl
+IHR5cGUtQSBwb3J0cyB3b3JrIGFnYWluIGFuZCB0aGUgc3RhbGUKREFSVCB0cmFuc2xhdGlv
+biBmYXVsdCBubyBsb25nZXIgc2hvd3MgdXAgaW4gdGhlIExpbnV4IGxvZy4KVGhlIG5ldyBz
+YW5kYm94IHRlc3QgZmFpbHMgd2l0aG91dCB0aGlzIGZpeCBhbmQgcGFzc2VzIHdpdGggaXQu
+CgogYXJjaC9zYW5kYm94L2R0cy90ZXN0LmR0cyAgICB8ICAyICsrCiBkcml2ZXJzL2lvbW11
+L2lvbW11LXVjbGFzcy5jIHwgIDggKysrKysrKy0KIHRlc3QvZG0vaW9tbXUuYyAgICAgICAg
+ICAgICAgfCAyMyArKysrKysrKysrKysrKysrKysrKysrKwogMyBmaWxlcyBjaGFuZ2VkLCAz
+MiBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCgpkaWZmIC0tZ2l0IGEvYXJjaC9zYW5k
+Ym94L2R0cy90ZXN0LmR0cyBiL2FyY2gvc2FuZGJveC9kdHMvdGVzdC5kdHMKaW5kZXggNDc3
+OTNkN2VhZC4uMjk1MGQzNmQxZSAxMDA2NDQKLS0tIGEvYXJjaC9zYW5kYm94L2R0cy90ZXN0
+LmR0cworKysgYi9hcmNoL3NhbmRib3gvZHRzL3Rlc3QuZHRzCkBAIC0xNTAxLDYgKzE1MDEs
+OCBAQAogCQlzYW5kYm94LGRldi1pbmZvID0gPDB4MDggMHgwMCAweDEyMzQgMHg1Njc4CiAJ
+CQkJICAgIDB4MGMgMHgwMCAweDEyMzQgMHg1Njc4CiAJCQkJICAgIDB4MTAgMHgwMCAweDEy
+MzQgMHg1Njc4PjsKKwkJLyogT25seSAwMTowYy4wLCB3aGljaCBoYXMgbm8gZGV2aWNlIHRy
+ZWUgbm9kZSAqLworCQlpb21tdS1tYXAgPSA8MHgwMTYwICZpb21tdSAwIDE+OwogCQlwY2lA
+MTAsMCB7CiAJCQlyZWcgPSA8MHg4MDAwIDAgMCAwIDA+OwogCQl9OwpkaWZmIC0tZ2l0IGEv
+ZHJpdmVycy9pb21tdS9pb21tdS11Y2xhc3MuYyBiL2RyaXZlcnMvaW9tbXUvaW9tbXUtdWNs
+YXNzLmMKaW5kZXggMzFiNDBlNTcxMy4uMTU1Njg5ZDc2OSAxMDA2NDQKLS0tIGEvZHJpdmVy
+cy9pb21tdS9pb21tdS11Y2xhc3MuYworKysgYi9kcml2ZXJzL2lvbW11L2lvbW11LXVjbGFz
+cy5jCkBAIC03OSw4ICs3OSwxNCBAQCBpbnQgZGV2X2lvbW11X2VuYWJsZShzdHJ1Y3QgdWRl
+dmljZSAqZGV2KQogCWNvbnN0IHN0cnVjdCBpb21tdV9vcHMgKm9wczsKIAlpbnQgaSwgY291
+bnQsIHJldCA9IDA7CiAKLQlpZiAoIWRldl9oYXNfb2Zub2RlKGRldikpCisJaWYgKCFkZXZf
+aGFzX29mbm9kZShkZXYpKSB7CisjaWYgQ09ORklHX0lTX0VOQUJMRUQoUENJKQorCQkvKiBF
+bnVtZXJhdGVkIFBDSSBkZXZpY2VzIGhhdmUgbm8gbm9kZTsgdXNlIGlvbW11LW1hcCAqLwor
+CQlpZiAoZGV2aWNlX2lzX29uX3BjaV9idXMoZGV2KSkKKwkJCXJldHVybiBkZXZfcGNpX2lv
+bW11X2VuYWJsZShkZXYpOworI2VuZGlmCiAJCXJldHVybiAwOworCX0KIAogCWNvdW50ID0g
+ZGV2X2NvdW50X3BoYW5kbGVfd2l0aF9hcmdzKGRldiwgImlvbW11cyIsCiAJCQkJCSAgICAi
+I2lvbW11LWNlbGxzIiwgMCk7CmRpZmYgLS1naXQgYS90ZXN0L2RtL2lvbW11LmMgYi90ZXN0
+L2RtL2lvbW11LmMKaW5kZXggYzVkZDkxN2YwMC4uYzhlYmI1NmY0ZSAxMDA2NDQKLS0tIGEv
+dGVzdC9kbS9pb21tdS5jCisrKyBiL3Rlc3QvZG0vaW9tbXUuYwpAQCAtNCwxMCArNCwxMiBA
+QAogICovCiAKICNpbmNsdWRlIDxkbS5oPgorI2luY2x1ZGUgPGRtL2RldmljZS1pbnRlcm5h
+bC5oPgogI2luY2x1ZGUgPGRtL3Rlc3QuaD4KICNpbmNsdWRlIDxkbS91Y2xhc3MtaW50ZXJu
+YWwuaD4KICNpbmNsdWRlIDxpb21tdS5oPgogI2luY2x1ZGUgPG1hbGxvYy5oPgorI2luY2x1
+ZGUgPHBjaS5oPgogI2luY2x1ZGUgPHRlc3QvdGVzdC5oPgogI2luY2x1ZGUgPHRlc3QvdXQu
+aD4KICNpbmNsdWRlIDxhc20vaW8uaD4KQEAgLTk3LDMgKzk5LDI0IEBAIHN0YXRpYyBpbnQg
+ZG1fdGVzdF9pb21tdV9wY2lfbm9pb21tdShzdHJ1Y3QgdW5pdF90ZXN0X3N0YXRlICp1dHMp
+CiAJcmV0dXJuIDA7CiB9CiBETV9URVNUKGRtX3Rlc3RfaW9tbXVfcGNpX25vaW9tbXUsIFVU
+Rl9TQ0FOX0ZEVCk7CisKK3N0YXRpYyBpbnQgZG1fdGVzdF9pb21tdV9wY2lfbm9ub2RlKHN0
+cnVjdCB1bml0X3Rlc3Rfc3RhdGUgKnV0cykKK3sKKwlzdHJ1Y3QgdWRldmljZSAqYnVzLCAq
+ZGV2LCAqaW9tbXU7CisKKwl1dF9hc3NlcnRvayh1Y2xhc3NfZmluZF9kZXZpY2UoVUNMQVNT
+X0lPTU1VLCAwLCAmaW9tbXUpKTsKKwl1dF9hc3NlcnQoIShkZXZfZ2V0X2ZsYWdzKGlvbW11
+KSAmIERNX0ZMQUdfQUNUSVZBVEVEKSk7CisKKwkvKiBUaGlzIGRldmljZSBpcyBmb3VuZCBi
+eSBidXMgZW51bWVyYXRpb24gYW5kIGhhcyBubyBub2RlICovCisJdXRfYXNzZXJ0b2sodWNs
+YXNzX2dldF9kZXZpY2VfYnlfc2VxKFVDTEFTU19QQ0ksIDEsICZidXMpKTsKKwl1dF9hc3Nl
+cnRvayhkbV9wY2lfYnVzX2ZpbmRfYmRmKFBDSV9CREYoMSwgMHgwYywgMCksICZkZXYpKTsK
+Kwl1dF9hc3NlcnQoIWRldl9oYXNfb2Zub2RlKGRldikpOworCisJLyogUHJvYmluZyBpdCBw
+cm9iZXMgdGhlIElPTU1VIHRocm91Z2ggdGhlIGJ1cyAiaW9tbXUtbWFwIiBwcm9wZXJ0eSAq
+LworCXV0X2Fzc2VydG9rKGRldmljZV9wcm9iZShkZXYpKTsKKwl1dF9hc3NlcnQoZGV2X2dl
+dF9mbGFncyhpb21tdSkgJiBETV9GTEFHX0FDVElWQVRFRCk7CisJdXRfYXNzZXJ0ZXFfcHRy
+KGlvbW11LCBkZXYtPmlvbW11KTsKKworCXJldHVybiAwOworfQorRE1fVEVTVChkbV90ZXN0
+X2lvbW11X3BjaV9ub25vZGUsIFVURl9TQ0FOX0ZEVCk7Ci0tIAoyLjU2LjEKCg==
 
-efi_image_authenticate() only sets handle->auth_status and continues. auth_=
-status is not checked until the function's return, so the OOB memcpy execut=
-es regardless of the signature result. I have created a proof-of-concept EF=
-I file that writes the handle->auth_status enum to 1 with the memcpy throug=
-h ARM32 QEMU emulation. I confirmed the write with a GDB watchpoint, and th=
-en confirmed that the efi_load_pe function returns 0 (passed). However, in =
-order to get that specific wrap my VirtualSize was huge and clobbers subseq=
-uence memory, so a data abort occurs after the function returns. I can send=
- the PoC over if you guys would like. So essentially, anyone that can uploa=
-d an EFI through network boot, USB, or external media can bypass secure boo=
-t and implant their own EFI, or just take over the boot process since there=
- is little mitigations.
+------=_=-_OpenGroupware_org_NGMime-1185070-1797036931.023049-5------
+Content-Type: text/x-patch
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="iommu-fix-setupfor-pci-devices-without-a-DT.patch"
+Content-Length: 4809
 
-This is on v2027.01-rc3-63-g3257d2b37be, the most recent version.
+RnJvbTogIklha292IEtob2xvZGtvdiIgPGlha292QGlha292LmRlPgoKQ29tbWl0IGVmYzli
+ZTc3ZDg1MSAoImlvbW11OiBWYWxpZGF0ZSBkZXZpY2UgdHJlZSBub2RlIGluCmRldl9pb21t
+dV9lbmFibGUiKSByZXR1cm5zIGVhcmx5IGZvciBkZXZpY2VzIHdpdGhvdXQgYSBkZXZpY2Ug
+dHJlZQpub2RlLiBQQ0kgZGV2aWNlcyBmb3VuZCBieSBidXMgZW51bWVyYXRpb24gaGF2ZSBu
+byBub2RlLCBzbyB0aGUKaW9tbXUtbWFwIGxvb2t1cCBpbiBkZXZfcGNpX2lvbW11X2VuYWJs
+ZSgpIGlzIG5ldmVyIHJlYWNoZWQgYW5kIHRoZXNlCmRldmljZXMgYXJlIGxlZnQgd2l0aG91
+dCBhbiBJT01NVS4KCk9uIEFwcGxlIHNpbGljb24gdGhpcyBicmVha3MgdGhlIFBDSWUgeEhD
+SSBjb250cm9sbGVyIChBU01lZGlhIEFTTTIxNDIpCmJlaGluZCB0aGUgdHlwZS1BIHBvcnRz
+OiBpdHMgREFSVCBpcyBuZXZlciBzZXQgdXAsIGV2ZXJ5IERNQSBmYXVsdHMKYW5kIG5vIFVT
+QiBkZXZpY2Ugb24gdGhvc2UgcG9ydHMgaXMgZGV0ZWN0ZWQuCgpDaGFuZ2VzOgogIGlvbW11
+LW1hcCBsb29rdXAgZm9yIG5vZGUtbGVzcyBQQ0kgZGV2aWNlcyBiZWZvcmUgcmV0dXJuaW5n
+LgogIGEgc2FuZGJveCB0ZXN0IHdpdGggc3VjaCBhIGRldmljZS4KCkZpeGVzOiBlZmM5YmU3
+N2Q4NTEgKCJpb21tdTogVmFsaWRhdGUgZGV2aWNlIHRyZWUgbm9kZSBpbiBkZXZfaW9tbXVf
+ZW5hYmxlIikKU2lnbmVkLW9mZi1ieTogSWFrb3YgS2hvbG9ka292IDxpYWtvdkBpYWtvdi5k
+ZT4KLS0tClRlc3RlZCBvbiBhIE1hYyBtaW5pIChNMiBQcm8sIE1hYzE0LDEyKSBvbiB0b3Ag
+b2YgYXNhaGktdjIwMjYuMDctMSBhbmQKYXNhaGktdjIwMjYuMDctMzogZGV2aWNlcyBvbiB0
+aGUgdHlwZS1BIHBvcnRzIHdvcmsgYWdhaW4gYW5kIHRoZSBzdGFsZQpEQVJUIHRyYW5zbGF0
+aW9uIGZhdWx0IG5vIGxvbmdlciBzaG93cyB1cCBpbiB0aGUgTGludXggbG9nLgpUaGUgbmV3
+IHNhbmRib3ggdGVzdCBmYWlscyB3aXRob3V0IHRoaXMgZml4IGFuZCBwYXNzZXMgd2l0aCBp
+dC4KCiBhcmNoL3NhbmRib3gvZHRzL3Rlc3QuZHRzICAgIHwgIDIgKysKIGRyaXZlcnMvaW9t
+bXUvaW9tbXUtdWNsYXNzLmMgfCAgOCArKysrKysrLQogdGVzdC9kbS9pb21tdS5jICAgICAg
+ICAgICAgICB8IDIzICsrKysrKysrKysrKysrKysrKysrKysrCiAzIGZpbGVzIGNoYW5nZWQs
+IDMyIGluc2VydGlvbnMoKyksIDEgZGVsZXRpb24oLSkKCmRpZmYgLS1naXQgYS9hcmNoL3Nh
+bmRib3gvZHRzL3Rlc3QuZHRzIGIvYXJjaC9zYW5kYm94L2R0cy90ZXN0LmR0cwppbmRleCA0
+Nzc5M2Q3ZWFkLi4yOTUwZDM2ZDFlIDEwMDY0NAotLS0gYS9hcmNoL3NhbmRib3gvZHRzL3Rl
+c3QuZHRzCisrKyBiL2FyY2gvc2FuZGJveC9kdHMvdGVzdC5kdHMKQEAgLTE1MDEsNiArMTUw
+MSw4IEBACiAJCXNhbmRib3gsZGV2LWluZm8gPSA8MHgwOCAweDAwIDB4MTIzNCAweDU2NzgK
+IAkJCQkgICAgMHgwYyAweDAwIDB4MTIzNCAweDU2NzgKIAkJCQkgICAgMHgxMCAweDAwIDB4
+MTIzNCAweDU2Nzg+OworCQkvKiBPbmx5IDAxOjBjLjAsIHdoaWNoIGhhcyBubyBkZXZpY2Ug
+dHJlZSBub2RlICovCisJCWlvbW11LW1hcCA9IDwweDAxNjAgJmlvbW11IDAgMT47CiAJCXBj
+aUAxMCwwIHsKIAkJCXJlZyA9IDwweDgwMDAgMCAwIDAgMD47CiAJCX07CmRpZmYgLS1naXQg
+YS9kcml2ZXJzL2lvbW11L2lvbW11LXVjbGFzcy5jIGIvZHJpdmVycy9pb21tdS9pb21tdS11
+Y2xhc3MuYwppbmRleCAzMWI0MGU1NzEzLi4xNTU2ODlkNzY5IDEwMDY0NAotLS0gYS9kcml2
+ZXJzL2lvbW11L2lvbW11LXVjbGFzcy5jCisrKyBiL2RyaXZlcnMvaW9tbXUvaW9tbXUtdWNs
+YXNzLmMKQEAgLTc5LDggKzc5LDE0IEBAIGludCBkZXZfaW9tbXVfZW5hYmxlKHN0cnVjdCB1
+ZGV2aWNlICpkZXYpCiAJY29uc3Qgc3RydWN0IGlvbW11X29wcyAqb3BzOwogCWludCBpLCBj
+b3VudCwgcmV0ID0gMDsKIAotCWlmICghZGV2X2hhc19vZm5vZGUoZGV2KSkKKwlpZiAoIWRl
+dl9oYXNfb2Zub2RlKGRldikpIHsKKyNpZiBDT05GSUdfSVNfRU5BQkxFRChQQ0kpCisJCS8q
+IEVudW1lcmF0ZWQgUENJIGRldmljZXMgaGF2ZSBubyBub2RlOyB1c2UgaW9tbXUtbWFwICov
+CisJCWlmIChkZXZpY2VfaXNfb25fcGNpX2J1cyhkZXYpKQorCQkJcmV0dXJuIGRldl9wY2lf
+aW9tbXVfZW5hYmxlKGRldik7CisjZW5kaWYKIAkJcmV0dXJuIDA7CisJfQogCiAJY291bnQg
+PSBkZXZfY291bnRfcGhhbmRsZV93aXRoX2FyZ3MoZGV2LCAiaW9tbXVzIiwKIAkJCQkJICAg
+ICIjaW9tbXUtY2VsbHMiLCAwKTsKZGlmZiAtLWdpdCBhL3Rlc3QvZG0vaW9tbXUuYyBiL3Rl
+c3QvZG0vaW9tbXUuYwppbmRleCBjNWRkOTE3ZjAwLi5jOGViYjU2ZjRlIDEwMDY0NAotLS0g
+YS90ZXN0L2RtL2lvbW11LmMKKysrIGIvdGVzdC9kbS9pb21tdS5jCkBAIC00LDEwICs0LDEy
+IEBACiAgKi8KIAogI2luY2x1ZGUgPGRtLmg+CisjaW5jbHVkZSA8ZG0vZGV2aWNlLWludGVy
+bmFsLmg+CiAjaW5jbHVkZSA8ZG0vdGVzdC5oPgogI2luY2x1ZGUgPGRtL3VjbGFzcy1pbnRl
+cm5hbC5oPgogI2luY2x1ZGUgPGlvbW11Lmg+CiAjaW5jbHVkZSA8bWFsbG9jLmg+CisjaW5j
+bHVkZSA8cGNpLmg+CiAjaW5jbHVkZSA8dGVzdC90ZXN0Lmg+CiAjaW5jbHVkZSA8dGVzdC91
+dC5oPgogI2luY2x1ZGUgPGFzbS9pby5oPgpAQCAtOTcsMyArOTksMjQgQEAgc3RhdGljIGlu
+dCBkbV90ZXN0X2lvbW11X3BjaV9ub2lvbW11KHN0cnVjdCB1bml0X3Rlc3Rfc3RhdGUgKnV0
+cykKIAlyZXR1cm4gMDsKIH0KIERNX1RFU1QoZG1fdGVzdF9pb21tdV9wY2lfbm9pb21tdSwg
+VVRGX1NDQU5fRkRUKTsKKworc3RhdGljIGludCBkbV90ZXN0X2lvbW11X3BjaV9ub25vZGUo
+c3RydWN0IHVuaXRfdGVzdF9zdGF0ZSAqdXRzKQoreworCXN0cnVjdCB1ZGV2aWNlICpidXMs
+ICpkZXYsICppb21tdTsKKworCXV0X2Fzc2VydG9rKHVjbGFzc19maW5kX2RldmljZShVQ0xB
+U1NfSU9NTVUsIDAsICZpb21tdSkpOworCXV0X2Fzc2VydCghKGRldl9nZXRfZmxhZ3MoaW9t
+bXUpICYgRE1fRkxBR19BQ1RJVkFURUQpKTsKKworCS8qIFRoaXMgZGV2aWNlIGlzIGZvdW5k
+IGJ5IGJ1cyBlbnVtZXJhdGlvbiBhbmQgaGFzIG5vIG5vZGUgKi8KKwl1dF9hc3NlcnRvayh1
+Y2xhc3NfZ2V0X2RldmljZV9ieV9zZXEoVUNMQVNTX1BDSSwgMSwgJmJ1cykpOworCXV0X2Fz
+c2VydG9rKGRtX3BjaV9idXNfZmluZF9iZGYoUENJX0JERigxLCAweDBjLCAwKSwgJmRldikp
+OworCXV0X2Fzc2VydCghZGV2X2hhc19vZm5vZGUoZGV2KSk7CisKKwkvKiBQcm9iaW5nIGl0
+IHByb2JlcyB0aGUgSU9NTVUgdGhyb3VnaCB0aGUgYnVzICJpb21tdS1tYXAiIHByb3BlcnR5
+ICovCisJdXRfYXNzZXJ0b2soZGV2aWNlX3Byb2JlKGRldikpOworCXV0X2Fzc2VydChkZXZf
+Z2V0X2ZsYWdzKGlvbW11KSAmIERNX0ZMQUdfQUNUSVZBVEVEKTsKKwl1dF9hc3NlcnRlcV9w
+dHIoaW9tbXUsIGRldi0+aW9tbXUpOworCisJcmV0dXJuIDA7Cit9CitETV9URVNUKGRtX3Rl
+c3RfaW9tbXVfcGNpX25vbm9kZSwgVVRGX1NDQU5fRkRUKTsKLS0gCjIuNTYuMQoK
 
-For the patch, it's essentially that before the section-load memcpy, ensure=
- VirtualAddress + section size does not overflow and stays within the alloc=
-ated image size, and compute virt_size with overflow-safe arithmetic.
+------=_=-_OpenGroupware_org_NGMime-1185070-1797036931.023049-5--------
 
-Happy to help answer any follow up questions or test a fix. Please credit: =
-Niklas Ekebergh (finder).
-
-Best,
-Niklas Ekebergh
-
---_000_SA1PR22MB492721DD859ADE42C65B2178DC532SA1PR22MB4927namp_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
-1">
-<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
-ttom:0;} </style>
-</head>
-<body dir=3D"ltr">
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Greetings maintainers,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-I have discovered a memory corruption vulnerability in the EFI loader (lib/=
-efi_loader/efi_image_loader.c) that allows arbitrary code execution with a =
-malicious EFI file on systems using UEFI Secure Boot. efi_load_pe() perform=
-s an out-of-bounds write when loading
- a crafted PE/COFF image specifically on 32-bit builds. The write happens b=
-efore the secure boot authentication result is enforced, so an unsigned ima=
-ge can corrupt memory and gain code execution even when CONFIG_EFI_SECURE_B=
-OOT rejects it.&nbsp;I've also requested
- a CVE ID from the MITRE CNA-LR and will share it once assigned. The detail=
-s are as follows:</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-virt_size is accumulated as <b>virt_size =3D max_t(unsigned long, virt_size=
-, sec-&gt;VirtualAddress + section_size(sec))</b> using a 32-bit unsigned l=
-ong. A large section VirtualAddress makes this sum wrap, so the relocation =
-buffer (efi_reloc) is allocated far too
- small.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-The section-load loop then does <b>memcpy(efi_reloc + sec-&gt;VirtualAddres=
-s, efi + sec-&gt;PointerToRawData, copy_size);
-</b>writing attacker-controlled section data past the end of the undersized=
- buffer.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-efi_image_authenticate() only sets handle-&gt;auth_status and continues. au=
-th_status is not checked until the function's return, so the OOB memcpy exe=
-cutes regardless of the signature result. I have created a proof-of-concept=
- EFI file that writes the handle-&gt;auth_status
- enum to 1 with the memcpy through ARM32 QEMU emulation. I confirmed the wr=
-ite with a GDB watchpoint, and then confirmed that the efi_load_pe function=
- returns 0 (passed). However, in order to get that specific wrap my Virtual=
-Size was huge and clobbers subsequence
- memory, so a data abort occurs after the function returns. I can send the =
-PoC over if you guys would like. So essentially, anyone that can upload an =
-EFI through network boot, USB, or external media can bypass secure boot and=
- implant their own EFI, or just
- take over the boot process since there is little mitigations.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-This is on v2027.01-rc3-63-g3257d2b37be, the most recent version.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-For the patch, it's essentially that before the section-load memcpy, ensure=
- VirtualAddress + section size does not overflow and stays within the alloc=
-ated image size, and compute virt_size with overflow-safe arithmetic.</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Happy to help answer any follow up questions or test a fix. Please credit: =
-Niklas Ekebergh (finder).</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Best,</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 12pt; c=
-olor: rgb(0, 0, 0);">
-Niklas Ekebergh</div>
-</body>
-</html>
-
---_000_SA1PR22MB492721DD859ADE42C65B2178DC532SA1PR22MB4927namp_--
