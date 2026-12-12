@@ -1,237 +1,196 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE6E606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 01:31:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9768606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 02:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Uhyx2piN;
-	dkim=pass (2048-bit key, unprotected) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Bo+tTEoY
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Upq0TU9B;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=K/rCEDj8;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gv5TxKYC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3F9B940C38;
-	Sat, 12 Dec 2026 01:31:48 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id x-_rq0TyqdsF; Sat, 12 Dec 2026 01:31:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2EB4840C30
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797039107;
-	b=EyImwfqTXBL9HmNfO7u5+QOiMKQc4RCK5smaIYjphmKWdi8fkiC7gEPGl1pZlZMSDCqy
-	 KRj2nT2wvimjuyRKUf4mTu4V2Ce2252kwTrIxz54Tjpzv6VRzOkL8KioofGLBswr0guEx
-	 RPZgCQt50UD797j3VU2Q1cbVhdIZd5Fr2XGNxOdRCPzZqimHn8C2kgIlXHHtFprb0Gq25
-	 EhN0lYp7DQQgrDuBAdK9G91Zgn0qYCVpI47Cuz26C9UCoaPQ2QRO3f7FbVn1itsCZvLNE
-	 9p38+7u+3xdfVp10MU/qhNJ78PT8P0DokcEld4U5EqC7tEpo03KunAfg8sZSce2SqLw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797039107;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:DKIM-Signature:X-UI-Sender-Class:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:UI-OutboundReport:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Vp5WIwQObPvNBxsWJS7UsYQ4Bb4qv5up3jcZe2J0yFs=;
-	b=smYQPlc6R1RSkrB7ZJyPqY/usUKDwS7WIMml62qk7vRUl/EIf+2CRS2ZCx/lL9++wlfB
-	 5WBzG/sGSTCqePJUcT8wO5zFWY4rN6J5yG8eKv8xUIcAVxDIz1oq50S+aAPEUnqeRzo/B
-	 M4pqDFZclFFCqh4pOg6md2D8kB7ot5gOJgOC5CrMmD6KDx5Gvd2lsGjspmFZUmAUs4INd
-	 RzmFhTA1tAdyRl13dCFZRyeQn08dosGHhqfMJuWL+B1vNO8zTXZ9YNyayVesh6byffODq
-	 i04P/ABfbTtZB2l5E3zn2T8q18Q1Axp4iFqqEZ5gv5pi/6Lzz0jxKrXLBAA1ScduyMg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797039107;
-	bh=Vp5WIwQObPvNBxsWJS7UsYQ4Bb4qv5up3jcZe2J0yFs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Uhyx2piNTlJ4RJi1enlUDkZb2oGRela8/qrEkQeK9xfFd8kw+f2k+JUSsOZzlXFOF
-	 zrM6A//MBVgizy3eQwgWht+452SMb+rYi/3NldsiLLgGcJCePQoIe6aa1q/LV/o7jv
-	 rF9zUdKj+tPLvQSsBaJt/v5Wg/AGdvDjJQVCY1GTqgtUw+bytaoScCf9xIerzACqBw
-	 rPPyWs0hFQGD1OWLW/ITORpuxVbvONFOofvkQcveA+wIY/EDQ96p47F8uVw1obeMj6
-	 GwqOUizRRHvn6DasPPbBPGqIo4hg9qRVBA4i7yoRTqjDqT+l/sg4cpsTEAtQkW8uPJ
-	 LEHPclaY+yvVQ==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2EB4840C30;
-	Sat, 12 Dec 2026 01:31:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id CD1F3750
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:31:45 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id B369F606CB
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:31:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 060BD60821;
+	Sat, 12 Dec 2026 02:58:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id D2_B3a1YD3F9 for <u-boot@lists.u-boot-project.org>;
- Sat, 12 Dec 2026 01:31:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 23DA9606EC
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=212.227.15.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.15.15;
- helo=mout.gmx.net; envelope-from=xypron.glpk@gmx.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256
- header.s=s31663417 header.b=Bo+tTEoY
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.15])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 23DA9606EC
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 01:31:42 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1797039100; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
- rt=PHUtYm9vdEBsaXN0cy51LWJvb3QtcHJvamVjdC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:jHWME40J97iMTRXByNc1/jmKWq7K
- bsB4jVwaQat8RUq3mWpft8Z9Nl7LyZ+C3nUTtDBhRTd+q5ZD0jynuMwDQq5NpFpP1Nc+47ZMnuf
- cBX4hm/WZP8sq3y6DgV3t6nArETfGDQz6KcMzrN9MCtgStbR9k67wOhd3Lig+FYHkpoyXaWegnY
- w4Aw1qggH6QmanfN2q7Ln35TcESGLCoklJDMFGysiuJ45owOxwTIGrMpHle5MtJsJryNwM5VgQh
- JdFtnyFuPdqbD8jfRDWfCqSTLnqxIi+5SjaXXBYTFBhHcg2UAW9cZ4SUVQUWPtZkn8fdndQGGqQ
- 6FYK27VTX9gltw==;
-Message-Instance: m=1; h=sha256: L0eUuY/8dEtoOPc1kQuconpBKdQQjFwZVN8ecjFwo5Y=:
- eflClDrcanbG8sh0qtLic8YiY5Hw0KPXt+KAl7HQckk=, sha512:
- zfX9xSjCMfW9/zCEzKcR0P9p5Xck1+qHoK27ucDykJY2BtCGQkI/TNLy6B8xekWM3ag602WmM34ln3GYT0xw0Q==:
- 1ZgeW7rSdaVjPcSIARLMTRLcSEVN6OS8h9BNTRHfc448z37WNqn8l3FXimWbXqxTqXCpV8nZ0vLwgNJAYadz0A==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1797039099; x=1797643899; i=xypron.glpk@gmx.de;
- bh=Vp5WIwQObPvNBxsWJS7UsYQ4Bb4qv5up3jcZe2J0yFs=;
- h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
- References:From:In-Reply-To:Content-Type:
- Content-Transfer-Encoding:cc:content-transfer-encoding:
- content-type:date:from:message-id:mime-version:reply-to:subject:
- to;
- b=Bo+tTEoY81mwQ3g7T0DYW0bh60kuwhjgduOa0zUS/OE7TiOq0JEq5c9d1fBV4ETg
- tGT58lHOeXWVIvrW95FtRzwQvOI2HT3MQZ5rJK+u7GDUrX2NvwiGSgd/BT4zRrCyP
- K4bqgSOihc2NVN6/SMBgZUdFwyZ87fzyGJVdiuJCREWRtRu9Wdco6tilB+WyfpUyY
- zE4sT1/C5uAyiVv8LrPVr8d6gcLqnI6fYldqA7Dmd0XiMArZxpYDq2z45G63AHHME
- PGaMw5XhTNPlwq6Sm4ZJONgxiYEeSQDG5FrzYsIHuglTW4fbLY6cf14MQeO/ifYUD
- L5Ubejs5cmxlj6gS6A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MMXUD-1xtaM14AgJ-00Jc7Z; Sat, 12
- Dec 2026 02:31:39 +0100
-Message-ID: <0d1e444e-a085-48de-a1e0-759721fe8ea5@gmx.de>
-Date: Sat, 12 Dec 2026 02:31:31 +0100
+ id yJ1i6QqkrB0e; Sat, 12 Dec 2026 02:58:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 67033606A2
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797044334;
+	b=MIa3+lTsp662Re+i0r3Di9UAaxg+LXhYDzHdbXeJUQGUqaAeBqGykdMuG/Fkc8YHtr8w
+	 JlNvEhDqxije+g2pOITNEOlAsxxL3FxGCzp+Pj9F+kVexBxzcbwbdJ8cSoSgVP1w7apUt
+	 qgsVkJ5W5h0PJomxZbPnEeLJBJtDndvTJKzJpzNJ6FkWDXwDv8Wl8LQUoVVnM9WHKoP97
+	 CJcWrIgx14INAoJdx1/Xm4IaZmM9Veu/Yw7bk/Pzz4NLwja3CuY9/4H/qrv3JCf/yfDGw
+	 Q6NyKcdu//Htc4LZXiaoduHTv9AsBB27hDwk0DCKWfbxsdXuTM2GEq4hLfE5KZG1hrQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797044334;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=Gebn6SDUr1Hmn2x8QhvT8rKtg71/NfMzA0Qvbv2Ls5E=;
+	b=M6ECzNebICpHQ7fuz8Qvm+XpgMOvG8TwP8YTscUmA8RFVM5kiS99tJ+4FjBAoYBCBVgx
+	 v6AdC5pe2Euwsq6VbFtiUhW2F5XUB4AoiP9BqfOiL5LYNDSPDCUUShJqp+AII7TGDqCbA
+	 sN5XL/DZdRvP30/VeRa+aqdpU85OSi2FBpWopQpSRbT5dv4X8K1VK1I5SIQ8t/MPdawgL
+	 hN1imHEKc0Skagd0ofsYugl49eELxT0jVGtO4uYgl/8beSGoIvZxODtJ8dC81IzteC6AJ
+	 PqBhKaxGuaGUcRkOgwcGplz4z35odwN1K5wpRODoXeow1HbqorSk+8JZsVHSuhlaUnQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1797044334;
+	bh=Gebn6SDUr1Hmn2x8QhvT8rKtg71/NfMzA0Qvbv2Ls5E=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Upq0TU9BodQIiOfnlPFUGTHxAOHYNulmF1MgroRZb8ilBTx4PO24rlFDI3EaQv1Gp
+	 JeEcMwdWCHOIzz99EYXca0CRJek7ZhE/8iXJZSL86rCrx7XZCaiDyE+xDw1TilIr6l
+	 vJCsaNbWxrAVvT65HFg2yz3HJfFimfXhByoy7dH6MMlLKF5G7aPFbVqfLptfym5gn4
+	 QZ5JXdA04Ju4uT3CNLp7LdxPytcJLRq2cs6SxtmhzycAnJd6MXPvr4aNlNnH3NyIEK
+	 xLq3ho/xEP09AG23omvJstlgkGqFkHhRDTFtcl4ao0pwj7A4H4Bxg2Cj/qDR8FfIQq
+	 jf6ZhgZT0D3UQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 67033606A2;
+	Sat, 12 Dec 2026 02:58:54 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 87E7836A
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 02:58:52 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8560340C03
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 02:58:52 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZnE1yl4EiY-N for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 02:58:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D830540BC1
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=205.220.168.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
+ helo=mx0a-0031df01.pphosted.com; envelope-from=urvashi.sharma@oss.qualcomm.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=oss.qualcomm.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=K/rCEDj8; 
+ dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=gv5TxKYC
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D830540BC1
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 02:58:49 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BC1SKgL2461829
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 02:58:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ cc:content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=Gebn6SDUr1Hmn2x8QhvT8rKtg71/NfMzA0Q
+ vbv2Ls5E=; b=K/rCEDj8kxu0O7YXl+sdoT547LYgPpqlCEKu97ssBJwfVLZpSIo
+ rh16FEtGztfzYqf/FKy7h4L9a+L8dWzHZydkqjah6q+VHLgu3Bq6HpAKpL6vOjo6
+ oLbvXjLI4vbWq1iwNUDJ2kNthnpnHNXWKA3MuhXAvS7gI0K05ACXzfEPeiieORrZ
+ fk9w6CiBr1EopaPgTjIs7faSOujkESNMMnACHWJcBvg9xAognUY88YiEh3keado/
+ PiyshrF8qkosVYmvG0eBLl7wDf06LhIGTfdSn2pIi/mlPd4tbFMn5TpctSD2Hr8/
+ FBfiB2hAQwf2uxer06BEwvEkSIIYChQu3kw==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jguyf09ht-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 02:58:48 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id
+ 5a478bee46e88-38355b03cb8so1667603eec.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 11 Dec 2026 18:58:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797044328; x=1797649128;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=Gebn6SDUr1Hmn2x8QhvT8rKtg71/NfMzA0Qvbv2Ls5E=;
+ b=gv5TxKYC9s+MjsarUrBQP2WjUFfEmhxgfW+zzASAEhCO4QNXhyoCSlGjO+oQndECaA
+ jTJBQe7dU/2qkyrGA09Eete30p0CFHkbHYzFzOfNB/kvH5lPi5a2Tx2k4qyHNUEPbZn3
+ 3oGsPeDs12fKcX/ZeGH8VQoXxYCKcF1pPqKV56C40cSCmIVOSjSBf10M/2Vt/3o3vD4j
+ aix3dztlXB/EMPdeB3JdFqmjL8NkYvfS7Jm5Px6722lBJhmZXKOH3YDn54yFO5kefjtm
+ 11vQWGUZGryyEo6lRCqD3erkTM+aMng2OSOpKozTJeQd0JxfZIsJDFJK761fbfgRtJyc
+ 3uIA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797044328; x=1797649128;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=Gebn6SDUr1Hmn2x8QhvT8rKtg71/NfMzA0Qvbv2Ls5E=;
+ b=FxEI9n5PCfVKFMw1DLf7rHZTFtcZJut2JJILLT7Arw2RTpG6tNONsAIt+Q0j8FzPrS
+ VwgDN6Y6IwmGIEFyUiuWEyQPvjRvsnVinAXPILJ0CoNLi1Q/nYWycmKsKkkdMUbU+YVZ
+ A9jJrCmgF+U4ua3KioQzSvPomAez+IOalH1eQytFoe9ypcLpUVwZXm48EKVkg/un10WY
+ O2iFigJgiIAdUr0T1ao+lSYSKaGxav3rG2aIuozG6dHIRd9E1FG0+GAn8Gzyji/vMhkx
+ Y75aqep1s1Z549Ue8mVzOCrTCO8MKlPeIyRX+Fl+l3fnN1mqTCXEsmN8rxbF/+lWpo7B
+ uagw==
+X-Gm-Message-State: APuU4Z/pk6elp7/jYaf0TJguKhDyPWw5lK72TkUEo+QGOobPf0jIZXny
+ CUdkXMGxCj6yaLmpdWa+w1aqhRewjUSb5h8mze3FQoY99bRj1Pb1tKVELM+vwCCeR3eoZxcXPaX
+ 4Gj4SGGPgge+2YEnF7ns4JfNBCwisUxJ1YbGYPdmmOlXIBQSctTRFaNNZEF83k8ffhCIbxPDtS5
+ MbxDM=
+X-Gm-Gg: AZFdTZexvoTaz4p3Yk0A7ndeZgXyQkDuuceGZju/r1D52p0rzhPXfahHbVRHzyhNyqv
+ 7NstFeyoViA9JpOEVtD5lIjKpx1vUJwgFZ8oeZtwErs2c2iC6jlD2PNQSEfJYHEc+2KWnq5Jdky
+ 4VDC0/Sz8OmojwTaaDoX1mfBUTpGdH3qPxoyV28I10qAQwb2N1dGOahZF/CyhRMHwxnfXTNPnOO
+ eAkAHHywYroNiSXZGCpevX+EJEp38JCZlP+P5kzkypIkOhf1Uo8zibuhh+hKdsbaI7l4JHb/McJ
+ tNIQngNQTV8p/WTEIav7aI2pmK9R/efw1GcMKSCked9XdK46vBdEQ/F8r8ZQsWKJGBQTcdhyz7j
+ PYMQMvILQjyCnQFhWb7sSyNqfO370nTDg8jdwo+sQamD1prh7/HLSs3nwtgFaGJlwTMVHbepHfB
+ bCfxnB1DY8uxwelJhk/hqtwzKm7VTE+Q==
+X-Received: by 2002:a05:7300:8cac:b0:387:702a:f166 with SMTP id
+ 5a478bee46e88-389e3615995mr4379197eec.18.1797044328065; 
+ Fri, 11 Dec 2026 18:58:48 -0800 (PST)
+X-Received: by 2002:a05:7300:8cac:b0:387:702a:f166 with SMTP id
+ 5a478bee46e88-389e3615995mr4379169eec.18.1797044327505; 
+ Fri, 11 Dec 2026 18:58:47 -0800 (PST)
+Received: from hu-urvashis-lv.qualcomm.com (Global_NAT1.qualcomm.com.
+ [129.46.96.20]) by smtp.gmail.com with ESMTPSA id
+ 5a478bee46e88-389f770a967sm2104213eec.26.2026.12.11.18.58.46
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 11 Dec 2026 18:58:47 -0800 (PST)
+From: Urvashi Sharma <urvashi.sharma@oss.qualcomm.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Digant Shah <digant.shah@oss.qualcomm.com>
+Subject: [RFC PATCH 0/3] spl: Add support for loading ELF images
+Date: Fri, 11 Dec 2026 18:58:42 -0800
+Message-Id: <20261212025845.817597-1-urvashi.sharma@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] efi_loader: show drive details in the boot menu
-To: Padmarao Begari <padmarao.begari@amd.com>
-Cc: git@amd.com, michal.simek@amd.com, u-boot@lists.u-boot-project.org,
- Tom Rini <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>
-References: <20261105051715.215560-1-padmarao.begari@amd.com>
-Content-Language: en-US
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <20261105051715.215560-1-padmarao.begari@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:xd9YKcHNLLYx+9SB+23vwDhy3KVRWSIGR3KUcAF2CMR6t4UCPiS
- sA2vQkE/7sxSLLYN4mgCgrZjX2en86SzuvHE80ih+iy2Gz+nIJJI/2SK5n8r7zKrM6NogEG
- i6zBSHuPy1g43lE+YesFuYKtgKRvc4pG3i+61NNUttCx8f2pwRCA5epGjJ+NvAszDFZiMVv
- Lu82/VpQEHtbPAUUlcNNQ==
-UI-OutboundReport: notjunk:1;M01:P0:ka8qtY+zv5o=;ydpnkKMhKb6jo+lckZD84X4IBMG
- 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
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjEyMDAxMSBTYWx0ZWRfX2pAKcgWlhNJW
+ llEAr8AqrUjlnqhYL4i+bvffbH5f+GN14wJA6EgL0EjZmPFIjeTIZH39o4Kza5PPWnvq8SVe5kv
+ sZXhaMpZZlgws2jdKRnoBEBJnf6/2jk=
+X-Authority-Analysis: v=2.4 cv=VLJIDNPX c=1 sm=1 tr=0 ts=6b1cb868 cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=6NGGs4La7OiK2YL5-KMA:9 a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-GUID: Wxw5m7NDPa6jcmXdZj_18VTqed8k7Qpi
+X-Proofpoint-ORIG-GUID: Wxw5m7NDPa6jcmXdZj_18VTqed8k7Qpi
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjEyMDAxMSBTYWx0ZWRfX439p37XQo+xH
+ lvI/YphBJUfdkB3JUi0JSzLYXwXB0EulC6iQH0rLxY4hENP7fr4q6MigcSRRmCPSezvcKKHj7uH
+ ZWp7CZWj9M0PputoG7/HJonVpbEpIofZojGNYZqS+DmiFIxOyfByxQlnvXUum+rJv2Lkhz6sawG
+ GTUziMeBIh5fI43uXygBskaINhxHRsoJytWNiwVE+5meHmfVS6hoKiW6HSdK5JGvBQoAxRU3M02
+ wrw25GWr2VpTmKAJc5DUp55tbSvafMpf/p1FdsJ0rvjRwpq1UxOb31mmtB9aNQ8V+VcLAAOdyT6
+ 7+hI6GCPoJKg3oblODd8V2V/IxaIpfiVp8UtpF2RPZYLIXtkgmGK39elDc59KjuHPTD+ixxhwup
+ 7JiMHGrfJiUGLoLAdosOp1I9YpEQfrWZD9xGCOFPt3OgocIN4jdQWNrJlBW/jvTD0JQ8tw5sACE
+ YKJzHGtnETpuF+w/lKA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-11_06,2026-12-12_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 priorityscore=1501 impostorscore=0
+ clxscore=1015 lowpriorityscore=0 malwarescore=0 bulkscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612120011
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -241,89 +200,80 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/5/26 06:16, Padmarao Begari wrote:
-> The EFI boot menu only shows entries like "usb 0" or "scsi 0", which is
-> of little help when several drives of the same type are attached. Append
-> the capacity and the vendor/product strings of the drive so that the
-> entries read:
->=20
->      usb 0 (29.7 GiB, Generic Ultra HS-COMBO)
->      usb 1 (28.6 GiB, USB SanDisk 3.2Gen1)
->      scsi 0 (1 GiB, MICRON MT064GBCAV1U31AA)
->=20
-> As Heinrich suggested in the v2 review, patch 1 adds a Z suffix to the
-> %u printf() conversion, which prints a size with a binary unit, instead
-> of adding an snprint_size() helper:
->=20
->      printf("%lluZ\n", 0x113000ULL);      /* 1 MiB */
->      printf("%.3lluZ\n", 0x113000ULL);    /* 1.074 MiB */
->=20
-> "%.1lluZ" prints the same as print_size(), which a test checks. Patch 2
-> uses it for the capacity in the boot menu.
->=20
-> The roughly 100 callers of print_size() could then use the new format,
-> and print_size() be removed, but that is left for a separate series.
-> print_size() also works with the SPL and TPL tiny printf(), which does
-> not support the new format.
+SPL doesn't support loading an ELF image from storage. bootelf can run
+one, but only once it is already in memory, and a board whose next stage
+is built as an ELF would otherwise have to convert it to a flat binary
+or FIT.
 
-Hello Padmarao,
+This follows [1], where it was suggested that the existing load methods
+already fetch the content from the device, so only the ELF handling
+needs to be added. Patch 1 adds that, behind CONFIG_SPL_LOAD_ELF. It
+reads the PT_LOAD segments of an ELF32/ELF64 ET_EXEC image from the
+device straight to their physical addresses, so the whole file does not
+need to be in memory. The rest of each segment up to p_memsz is zeroed,
+the cache is flushed and the entry point is returned. Block devices use
+a bounce buffer for unaligned head and tail data.
 
-The size increase caused by this change leads to failures in the CI:
+Patch 2 calls the loader from _spl_load(), so it works with every load
+method which uses that function. Patch 3 adds tests.
 
-2026-12-11T22:29:50.946117Z 01O+   aarch64:  +   rcar3_salvator-x
-2026-12-11T22:29:50.946118Z 01O +u-boot.img exceeds file size limit:
-2026-12-11T22:29:50.946119Z 01O +  limit:  0x100000 bytes
-2026-12-11T22:29:50.946120Z 01O +  actual: 0x1001b1 bytes
-2026-12-11T22:29:50.946120Z 01O +  excess: 0x1b1 bytes
+The program headers are read in full before any segment is loaded, so
+the offset, address and size of each segment are known up front. That
+would allow several segments to be read in one request if the block
+scatter-gather series [2] is accepted. This series does not depend on
+it or use it: segments are read one at a time.
 
-2026-12-11T23:28:46.626947Z 01O+      mips:  +=20
-gardena-smart-gateway-mt7688
-2026-12-11T23:28:46.626973Z 01O +u-boot.img exceeds file size limit:
-2026-12-11T23:28:46.626974Z 01O +  limit:  0xa0000 bytes
-2026-12-11T23:28:46.626975Z 01O +  actual: 0xa017e bytes
-2026-12-11T23:28:46.626975Z 01O +  excess: 0x17e bytes
+Image verification is not part of this series. It can be done on the
+loaded image once spl_load_elf() returns. A board which wants to verify
+in stages can call the helpers in spl_elf.h and check each segment as it
+is loaded.
 
-I assume if completely replacing print_size() we should be fine.
+There is no in-tree user yet, so this is an RFC. I would like feedback
+on the approach before adding one.
 
-Best regards
+Testing:
 
-Heinrich
+- The ELF image type is added to the existing SPL load tests.
+- sandbox_spl: image and NOR tests pass.
+- sandbox_noinst: image, NOR, NAND, net and SPI tests pass.
 
->=20
-> Changes in v3:
-> - Replace the snprint_size() helper with a %uZ printf() format, as
->    suggested by Heinrich Schuchardt, with documentation and tests
-> - Print the capacity in the boot menu with "%.1lluZ"
->=20
-> Changes in v2:
-> - Address Heinrich Schuchardt review comments
-> - Reuse the print_size() formatting
-> - Add a new snprint_size() helper
-> - Build the suffix with a single snprintf() instead of a chain of
->    strlcat() calls.
-> - Limit the name to 64 instead of 128 characters.
-> - Document the limitation in the commit message.
->=20
-> Link to v2: https://patchwork.ozlabs.org/project/uboot/list/?series=3D52=
-0652
->=20
-> Padmarao Begari (2):
->    lib: vsprintf: add %uZ to print sizes
->    efi_loader: expand disk device names with drive details
->=20
->   doc/develop/printf.rst    | 30 ++++++++++++
->   include/efi_loader.h      | 13 +++++-
->   lib/efi_loader/efi_disk.c | 66 +++++++++++++++++++++++++-
->   lib/vsprintf.c            | 98 +++++++++++++++++++++++++++++++++++++++
->   test/common/print.c       | 97 ++++++++++++++++++++++++++++++++++++++
->   5 files changed, 301 insertions(+), 3 deletions(-)
->=20
+Based on u-boot/next (1ee9117fd70).
+
+[1] https://lore.kernel.org/u-boot/20260827214054.GG3959812@bill-the-cat/
+[2] https://lore.kernel.org/u-boot/cover.1794628845.git.urvashi.sharma@oss.qualcomm.com/
+
+Urvashi Sharma (3):
+  spl: Add support for loading ELF images
+  spl: Try the ELF loader in _spl_load()
+  test: spl: Add tests for loading ELF images
+
+ MAINTAINERS                      |   6 +
+ common/spl/Kconfig               |   8 +
+ common/spl/Makefile              |   1 +
+ common/spl/spl_elf.c             | 288 +++++++++++++++++++++++++++++++
+ configs/sandbox_noinst_defconfig |   1 +
+ configs/sandbox_spl_defconfig    |   1 +
+ include/spl.h                    |  14 ++
+ include/spl_elf.h                | 110 ++++++++++++
+ include/spl_load.h               |   4 +
+ include/test/spl.h               |   4 +
+ test/image/spl_load.c            |  56 +++++-
+ test/image/spl_load_fs.c         |   2 +
+ test/image/spl_load_nand.c       |   1 +
+ test/image/spl_load_net.c        |   1 +
+ test/image/spl_load_nor.c        |   1 +
+ test/image/spl_load_spi.c        |   1 +
+ 16 files changed, 497 insertions(+), 2 deletions(-)
+ create mode 100644 common/spl/spl_elf.c
+ create mode 100644 include/spl_elf.h
+
+-- 
+2.34.1
 
