@@ -2,127 +2,152 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D442606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 22:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B9B4606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 22:35:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mP9E+4Ek;
-	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=IZmrqINI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WiJyduab;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=AH890215
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4C24440BFE;
-	Sat, 12 Dec 2026 22:26:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3168740B8E;
+	Sat, 12 Dec 2026 22:35:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id g4Lypo71E3RT; Sat, 12 Dec 2026 22:26:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8700140D75
+ id oGaFtf8BPAU2; Sat, 12 Dec 2026 22:35:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 433AA40B41
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797114354;
-	b=MaLVgtmdqwWPuUw8KksbNm9hqcU9QdgTYzePmIUQzfBp9hEI3gdyJR43w5dYLFrP6t7z
-	 fAX4vnNRwjf9vvwoUJG7Cqi0P8U2cu+w1P+9wuTKaCsmtRSeocCR5LglqcPQEUEMOPRb3
-	 qRLNoiEnJyIBzRgmuT3e4NVBhqUoELTCct0oWN/hbNwx42ZcuGbF+bT55cK3WTb5c/Olv
-	 NeC7/baZNII6nom1PTdNg+sqgPe1B4o2gQX1ikjUq3L2eMfT7rScgueikUDI0YHANWcJx
-	 1YEFCViHFBsJyqL5IedwLoKVAXvzGU1S4IWvLFsBAioCdbiTUs6UkTHHPwggmNCf50A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797114953;
+	b=Ts2uRa8XAZ7GyiEKhy8bhzUMG7+0iKeEvx6UG37C8FXHw+3z6Aoe+Cl0JrKGAdDs9T4v
+	 YAJ8mN7H1M7L2BDaBwjFUWn+iNhQ5Ewa5/6W8Pqtya/HyXBtjH2c349x7Yt0SxAdWB0Rj
+	 +436DF09gAbO2/mDKHd6cYMoDoZjerUhnDNHdWtyutxoVc6YGLVLuQHdDO8N1qZTad99D
+	 ycs1bDE8DNikeGme+Vr1tjQRfDiEsGUd52MGRC0nu+oXJZnvLGMiSCeqB41iYI0Zcsibn
+	 eMx2g9I6poRC8CCAP0r8S5dDdAMLnUzLG6wGesgMHEtK9z+FT3qdQRStHjahyhbwCrQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797114354;
+	c=relaxed/relaxed; t=1797114953;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-GPT-Reason:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:In-Reply-To:
+	 References:Subject:Message-Id:Date:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=E367nILiu02uv7Y7+n2ZRox7xHbozaR5eia8c5CmUN4=;
-	b=pGNzmhcVoI+4hG6fhSDPo19JLcjvKRtTIFKdpMHViLyySWhaupe/B6MyDSMVadcfZq7r
-	 TSxszQbHa5xNAsZZa/TX01YzpX/2jzzGdiCoiNIfyn9evBezAihv8XJPWQTKIUvbRdkPF
-	 96VpPB2Rjlen0ATOi5WKAuskOP7yFnyGerDSbwUZWgyjGaEWbraU0UX5gYr99Dck9iwYj
-	 nfVrEkII1rn4V8njDQVn5Qz3pK/nljz/1GclgSj1fZ9gNqkvfDtStB+Pd4PYZKxFDOFJ8
-	 bI+JVQqpdZ1ECl8NoLEm5bpyv7/TGypAYqKrSuc+Rc9+9rCpgAQE5nfm9wQgpnWMZvg==
+	bh=hL6EWT0Y0sUMeqsqV6PhYaZ+iwPF7lIU6xhnQiwCe84=;
+	b=sgOpaD1wMCUP9jYfJh3JQ4/fOgwNeTC7Rsi21/VndL6TJteq+cFq+/6AND6iVAcaxS05
+	 E8hodcwxjOPQTk1qZGX0FYpykDKnOHispgQ/keGTfwKMU4Y3zVBZEAQ9y726vmUmp9Fnx
+	 Ly+MI7c/CTqGi8DQ3hkj+wh4TWulcKqtMF/k18A8TLGV34fpZ2UQXzMNyB40eAkw3jqI/
+	 NWA8sVMmB3nDOLMbXCGZshM1quBzkwyfv8wnM4dksH8wroc8impXtcmvBRcyv7tZl1VDg
+	 hn4v39et9hu15+plG5TJTkSU5Hu59K4XTM2YHc+1JZAJjClSgL6E8725Hw6RilNaM1g==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797114354;
-	bh=E367nILiu02uv7Y7+n2ZRox7xHbozaR5eia8c5CmUN4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797114953;
+	bh=hL6EWT0Y0sUMeqsqV6PhYaZ+iwPF7lIU6xhnQiwCe84=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=mP9E+4EkZ5gqbCtTqMyJzP1kEsvyqZTJfW1pFJbt9HTO+gVEmY4DzXoIjwPRMvVKq
-	 EUH5hWynkPhWV1UaLPOfgeiEhEDXzIgpluUkybXnI2GJ0rPNPzX8nSFth1YblZS5oo
-	 e54GPIOC8307AVxpTA4ipAGPvK5uACFaVMOQshtf8wBOi8hpPSK8Ih0dJkwqg3QA5C
-	 8vGuc22U7/e8Q48FapnwkGB8BwJJtmx7Rx5eDm//mVu5g+5tKwQ2JmPrXorOt4fBZ7
-	 ctM1UafNz775FWMa3+EqmSPT0CCsodjcnbB7WmSGg70/vEj7Jbr0TIoJ0elSSd/vLW
-	 MP8NtQs6t2s8w==
+	b=WiJyduabR8/nTBqJ1ivqT6vcOxsqcgtws6oadBe4wCyqHlykzFKOuo4epNrfX5qNo
+	 7m+0WWn9UoaTKoDcWGAxbull+OjooSCuBfLJqhrA3r1G4kxLPX6OwBUhfovw+Opq0K
+	 41iY7LNtuzHqHjy4DLrMYAIzix0ROZDd4mbQMQSnRvrOIDjDGKl7H6Y3f5Rc5ajPh5
+	 wRi+vlAUSGa6VPF9d6Il7KHinCkRUjhVS2bVVEfCLglBAZQHADWvYHA/VNCnlOlXX6
+	 Hn0XaITeVYCDRdaGAigM9mrm6gyQ2f5LQwYbeMNkzqeJl9fxHLF9y8/h+6bfePL8ys
+	 GOXlcv7p7fp9A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8700140D75;
-	Sat, 12 Dec 2026 22:25:54 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 28E60372
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:25:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 433AA40B41;
+	Sat, 12 Dec 2026 22:35:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A7336D7
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:35:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2710260638
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:25:52 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8B33681099
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:35:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3KRXDN2SJdRh for <u-boot@lists.u-boot-project.org>;
- Sat, 12 Dec 2026 22:25:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 489B760634
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=119.15.109.137
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=119.15.109.137;
- helo=www.nmnhosting.com; envelope-from=alastair@d-silva.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GtOKn1axdG1i for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 22:35:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BAF8081095
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:31::9"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2607:f8b0:4864:31::9;
+ helo=mail-oo2-x09.google.com; envelope-from=trini@konsulko.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=d-silva.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org
- header.a=rsa-sha256 header.s=2025a header.b=IZmrqINI
-Received: from www.nmnhosting.com (watt.d-silva.org [119.15.109.137])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 489B760634
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:25:49 +0000 (UTC)
-Received: from Hawking.lan (hawking.lan [10.0.1.4])
- by www.nmnhosting.com (Postfix) with ESMTP id E5BFB40B0C;
- Sun, 13 Dec 2026 09:25:39 +1100 (AEDT)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a; 
- t=1797114340;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding:
- in-reply-to:in-reply-to:references:references;
- bh=E367nILiu02uv7Y7+n2ZRox7xHbozaR5eia8c5CmUN4=;
- b=IZmrqINIIkAqZHGhrf19uef7bc7XeSLEVcr0P1skTN+cimYBKNetmJgYkcGu9LGL0BXPpH
- 88CQYwMLBideoQjq1NJfEqmTlNbZqBn4vIDZOfrb1k4x/ronD5zJ34v/nRzCyWS97lrOKH
- EkLR5IcCQxcBbEincN6mlErceh5spdHEMv81UvMQv+16jI2sGSLpflfk73tggjkyfprkiE
- SspfYk2iscp38+ETmLFrrefh8mgDO8oU95X2r8+xr8lArUCVM7cvFR7F8TlM2bq5paqRYp
- Ir5OeL4cl/KJu0MN1BmIkAo6fifGxhvRasDYnS5elxa+4SYjHXzIa2dzJ5SIhg==
-X-GPT-Reason: legitimate; this is a technical, personal-to-personal
- communication regarding software development and hardware documentation.
- The mailbox (alastair@d-silva.org) matches the sender identity
- (alastair@d-silva.org), and the content describes a specific kernel/firmware
- patch ([PATCH v2 7/7] doc: sunxi) rather than marketing or a scam.
- The presence of highly specific technical terms (Allwinner A733,
- LPDDR5, ARCv2 toolchain) and a "Signed-off-by" footer confirms
- it is a legitimate developer communication.
-From: Alastair D'Silva <alastair@d-silva.org>
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>, Andre Przywara <andre.przywara@arm.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Daniel Golle <daniel@makrotopia.org>,
- Quentin Schulz <quentin.schulz@cherry.de>,
- Marek Vasut <marex@nabladev.com>, Michal Simek <michal.simek@amd.com>,
- Junhui Liu <junhui.liu@pigmoral.tech>, Johan Jonker <jbx6244@gmail.com>
-Subject: [PATCH v2 7/7] doc: sunxi: Document Allwinner A733 LPDDR5 PMU
- architecture
-Date: Sun, 13 Dec 2026 09:24:52 +1100
-Message-ID: <20261212222452.2930528-8-alastair@d-silva.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261212222452.2930528-1-alastair@d-silva.org>
-References: <20261125231442.1266343-1-alastair@d-silva.org>
- <20261212222452.2930528-1-alastair@d-silva.org>
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=AH890215
+Received: from mail-oo2-x09.google.com (mail-oo2-x09.google.com
+ [IPv6:2607:f8b0:4864:31::9])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id BAF8081095
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 22:35:51 +0000 (UTC)
+Received: by mail-oo2-x09.google.com with SMTP id
+ 006d021491bc7-71bc47a6759so474501eaf.0
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 14:35:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=konsulko.com; s=google; t=1797114950; x=1797719750;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=hL6EWT0Y0sUMeqsqV6PhYaZ+iwPF7lIU6xhnQiwCe84=;
+ b=AH890215/f/xTd/8LIoJqeKUCXFs5ukiebGA8pMmsEWJAEk09TEdpoWb4WyRjEwlAj
+ eckFy6HLlZv6JuUVPbpxlvJc7Yeerowlu1XrUvzwaA9GWLO3O6nhGXPnCAapI+5ATaxu
+ 2jhiprM9WYnnir2fTqbmxvi2KLIxQtBW+Iem0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797114950; x=1797719750;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=hL6EWT0Y0sUMeqsqV6PhYaZ+iwPF7lIU6xhnQiwCe84=;
+ b=HAAp7+uC9hhLLhMYXIfZnr6uII9msrob5gCsi4FfiqznWyHikkHNysBcqq4I9/wYrM
+ dd5u8ogGqCvO1AituktFjWIqKcW418HewlNpxN6eoIrScde9rmRFfv2yxBfxcdLrDi3J
+ CIIOlV5N+ewwNqpzlj98pnB4wpICvEPir+jGMSDWCK7AZxeXs4SGliLYJUEhV/x3GJjI
+ ExKRYw+mV0jyyAur00I252fNgC5qHmCyIMbHeqtl/hbNpz1Wg3u4VweHd8MI1RQYIjFA
+ QkAi9yk909KpXkv/WlNk32f+HNtdN27EIaT5QUbRuHpK575ZSNI5FORrUgAqq+/bipnv
+ 6Asg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErETYeWNTxlil1tAWAByVeoPXzq8TgOFjtto39ryuabmeeg+oNGu9o1aRz7U/aBB1IWZKoxx0bk=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/vXc/DV2oAHBuiwpaL0NtH5o/0JgP+o8An5iT/m/UaPyQSZ3+8
+ 2J7wx+G0Q5P1kMl0xmrXKU+QVjvz+3xMFAO+MwVGGH+iln9n/QN7BHT0GxLLhmKJlyU=
+X-Gm-Gg: AZFdTZdYbdfNtU6TEzbOJ+hXssQ28t9G4LcUMXpOBbjedT5u4gAHPpnAs0MCDswkPqq
+ aQ0j9dOzt5FU0Po3m5xFikbFW3tRMl4y45XPDJF3lasCVBsENOxnd1HfCzc68tvssoJMccYcaIE
+ 02QZMb/mQRBRD0kcCXLkqK5aYyHMXO4uDetkNGjp3pT5h2ANQTrSaLjY8ziyk5GFMDq77uPDaMh
+ +uuASFGqnuJw6G86g4FKBnNJGst4hkXP6Cd6GXM1l6u3dHdt02ZOPGP419t7l99bq6rWjuTuS70
+ ONd1yvPGvQkQBuzABN3KxFHUJcPlVQrygU8gc6/9wnmIgA20ZuzYtIkrA9Ie/neSDend9ZQxDpL
+ 638NoW4gl+bLX0fF6UfGmrLrl8Bv1snG0d5caNju5XHv+S8UQUtfcwQmJ5SCEyxgkY3QbT3KOHA
+ wws0wwsmryiOPeIbSB66lUQdHrMjvvxNkOwthYgZfYQUukISs0EqH9gYjwC2AX0WXoa1OTmcA/7
+ gpr1XlTkkY/x+swTYKnjuBgLqkSCfOcy049MwDMpLJoFPXmz/fMqQIyEDYRU3W9wem75StsRuRo
+ KiAXqS4frubUGiUvWJR11paTztogZCoKfnP8Tlb+QYmvpS6m2q09Uwj8Tilk5Fy7GJz4xtWoR0X
+ jReQ/kai7yCz9MhIgsS8826S/iV4N2CLdvXY+g/uWKpYTq2jtrtXzQz0m0Skyqi3U+rJLRmFNzc
+ 9dRoquuMhP3PE9QDfwgIEILeUgMcX2/A==
+X-Received: by 2002:a05:6820:310a:b0:71a:fdba:b5a with SMTP id
+ 006d021491bc7-71c623d7c33mr2071774eaf.43.1797114950322; 
+ Sat, 12 Dec 2026 14:35:50 -0800 (PST)
+Received: from [127.0.1.1] (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 006d021491bc7-71c5dc3fa77sm3016742eaf.10.2026.12.12.14.35.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Sat, 12 Dec 2026 14:35:49 -0800 (PST)
+From: Tom Rini <trini@konsulko.com>
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
+ Dmitrii Merkurev <dimorinny@google.com>, 
+ Felix Moessbauer <felix.moessbauer@siemens.com>, 
+ u-boot@lists.u-boot-project.org
+In-Reply-To: <35cab7d4-0851-40a2-afd8-af806173d6d4@gmx.de>
+References: <35cab7d4-0851-40a2-afd8-af806173d6d4@gmx.de>
+Subject: Re: Pull request efi-next-20261212
+Message-Id: <179711494932.3701784.5385731114301275842.b4-ty@konsulko.com>
+Date: Sat, 12 Dec 2026 16:35:49 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.0
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,405 +157,30 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add documentation for the Allwinner A733 LPDDR5 PHY Management Unit
-(PMU), covering its clean-room two-team specification and C
-reimplementation provenance, hardware architecture, 4-phase Synopsys
-mailbox handshake, failure diagnostics, ARCv2 toolchain / PMU_FW /
-BINMAN_ALLOW_MISSING Kbuild integration, and SRAM A2 .init.rodata
-layout, and update the general sunxi board guide with A523/A733 TF-A
-platform targets.
+On Sat, 12 Dec 2026 10:30:37 +0100, Heinrich Schuchardt wrote:
 
-Assisted-by: LLM
-Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
----
- MAINTAINERS                      |   6 +
- doc/board/allwinner/a733-pmu.rst | 302 +++++++++++++++++++++++++++++++
- doc/board/allwinner/index.rst    |   1 +
- doc/board/allwinner/sunxi.rst    |  14 +-
- 4 files changed, 318 insertions(+), 5 deletions(-)
- create mode 100644 doc/board/allwinner/a733-pmu.rst
+> The following changes since commit 1ee9117fd7025b47e53dbed378e7d583bc5710e8:
+> 
+>    Merge patch series "tqma6: add uuu config" (2026-12-10 10:58:20 -0600)
+> 
+> are available in the Git repository at:
+> 
+>    https://git.u-boot-project.org/u-boot/custodians/u-boot-efi.git
+> tags/efi-next-20261212
+> 
+> [...]
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0e099ab379b..99cc0347d2f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -705,6 +705,12 @@ F:	drivers/pinctrl/sunxi/
- F:	drivers/video/sunxi/
- F:	tools/sunxi*
- 
-+ARM SUNXI A733 PMU
-+M:	Alastair D'Silva <alastair@d-silva.org>
-+S:	Maintained
-+F:	arch/arm/mach-sunxi/pmu/
-+F:	doc/board/allwinner/a733-pmu.rst
-+
- ARM TEGRA
- M:	Thierry Reding <treding@nvidia.com>
- M:	Svyatoslav Ryhel <clamor95@gmail.com>
-diff --git a/doc/board/allwinner/a733-pmu.rst b/doc/board/allwinner/a733-pmu.rst
-new file mode 100644
-index 00000000000..f7b4c604675
---- /dev/null
-+++ b/doc/board/allwinner/a733-pmu.rst
-@@ -0,0 +1,302 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2026 Alastair D'Silva <alastair@d-silva.org>
-+
-+Allwinner A733 LPDDR5 PHY Management Unit (PMU)
-+===============================================
-+
-+Introduction
-+------------
-+The Allwinner A733 (sun60iw2) SoC introduces a redesigned memory subsystem
-+differing substantially from earlier sunxi SoCs (such as the H6, H616, and A523).
-+While earlier generations performed DRAM delay line calibration directly on the
-+main ARM core, the A733 pairs a Synopsys DesignWare uMCTL2 controller with a
-+Synopsys DDR PHY containing an integrated 32-bit ARC EM4 microcontroller,
-+termed the PHY Management Unit (PMU).
-+
-+U-Boot provides a clean-room freestanding C training firmware implementation
-+(``arch/arm/mach-sunxi/pmu/``) that is compiled from source during the SPL
-+build (or optionally supplied via ``PMU_FW``) and loaded into the ARC EM4 PMU
-+at boot.
-+
-+Clean-Room Specification & Reimplementation Provenance
-+------------------------------------------------------
-+The ARC EM4 LPDDR5 training firmware in ``arch/arm/mach-sunxi/pmu/`` is an
-+original clean-room C implementation authored under ``GPL-2.0+`` using a strict
-+two-team clean-room process:
-+
-+1. **Specification Phase**: Hardware behavior, PHY register apertures, the DCCM
-+   message block ABI (``struct pmu_message_block``), the 4-phase Synopsys
-+   mailbox handshake, and the stage-by-stage LPDDR5 training state machine were
-+   documented as hardware/protocol specifications without transferring vendor
-+   source or machine code.
-+2. **Independent Implementation Phase**: The 7 freestanding C translation units
-+   and headers in ``arch/arm/mach-sunxi/pmu/`` were written independently from
-+   those functional specifications and the JEDEC JESD209-5 LPDDR5 standard, and
-+   validated against physical Allwinner A733 hardware.
-+
-+Background & Theory of Operation
-+--------------------------------
-+
-+Why High-Speed LPDDR5 Requires Training
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+On the A733 at 3600 MT/s (1800 MHz WCK), each individual data bit (DQ) is valid
-+for only ~278 picoseconds (the unit interval or "data eye").
-+
-+Because copper PCB traces have slightly different physical lengths, and silicon
-+transistors inside the SoC and DRAM vary with manufacturing process, operating
-+voltage, and temperature (PVT), signals arrive at slightly different times.
-+If the memory controller sampled data with fixed delays, electrical noise and
-+clock skew would corrupt reads and writes immediately.
-+
-+DRAM training electronically calibrates:
-+
-+* **Timing Deskew**: Adjusting per-bit programmable Local Clock Delay Lines
-+  (LCDLs) so all bits (DQ0..DQ7, DM) and byte strobes (DQS/DQSN) arrive aligned
-+  within the sampling window.
-+* **Vref Voltage Centering**: Adjusting internal DAC reference voltages to place
-+  the logic 0/1 decision threshold at the vertical center of the eye.
-+* **Command/Address (CA) Training**: Synchronizing command lines with the memory
-+  clock via Command Bus Training (CBT) and Low-Power CA (LPCA) training.
-+* **ZQ Impedance Calibration**: Matching output driver (Ron) and on-die termination
-+  (ODT) impedance against an external 240-ohm precision calibration resistor to
-+  suppress transmission line reflections.
-+
-+Role of the Integrated ARC PMU Core
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+Performing microsecond-precision analog delay line sweeps from the host ARM CPU
-+would require millions of slow cross-domain APB bus round-trips. Instead, the
-+PHY integrates a dedicated 32-bit ARC EM4 RISC core (the PMU) with direct
-+access to the PHY CSR bus, allowing it to sweep timing and voltage envelopes,
-+evaluate BIST patterns, and commit calibrated delays autonomously.
-+
-+Hardware Architecture
-+---------------------
-+The memory subsystem consists of:
-+
-+* **Synopsys DesignWare uMCTL2**: Dual-channel memory controller managing queuing,
-+  scheduling, refresh, low-power states, and AXI port arbitration.
-+* **Synopsys DesignWare DDR PHY**: High-speed physical layer interface supporting
-+  LPDDR5/LPDDR5X and LPDDR4X across two independent 16-bit channels.
-+* **ARC EM4 PMU Core**: Embedded 32-bit RISC core with Harvard architecture:
-+
-+  - **IMEM (Instruction Memory / ICCM)**: 64 KiB tightly coupled SRAM.
-+  - **DMEM (Data Memory / DCCM)**: 64 KiB tightly coupled SRAM.
-+  - **APB Master & Slave Interfaces**: Multiplexed PHY CSR bus shared between
-+    the host ARM CPU (when ``PMU_REG_APB_MUX == 0``) and the ARC EM4 core
-+    (when ``PMU_REG_APB_MUX == 1``).
-+
-+PHY Silicon Architecture & Slices
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+Inside the Synopsys DesignWare DDR PHY on the Allwinner A733:
-+
-+* **DBYTE Slices (Data Byte Slices 0..3)**:
-+  Each DBYTE slice manages one 8-bit byte lane (DQ0..DQ7, DMI, and differential
-+  strobe WCK/RDQS). Across the two 16-bit channels there are 4 DBYTE slices:
-+
-+  - **Slice 0**: Channel 0 Byte Lane 0 (DQ0..DQ7)
-+  - **Slice 1**: Channel 0 Byte Lane 1 (DQ8..DQ15)
-+  - **Slice 2**: Channel 1 Byte Lane 0 (DQ0..DQ7)
-+  - **Slice 3**: Channel 1 Byte Lane 1 (DQ8..DQ15)
-+
-+* **AC Slices (Address/Command Slices 0..1)**:
-+  Manage differential clocks (CK_t/CK_c), chip selects, and Command/Address
-+  (CA0..CA6) lines for each channel.
-+* **PUB (PHY Utility Block)**:
-+  Central control block housing master PLL configuration, clock gating, PMU
-+  mailboxes, analog bias generators, and the host APB mux.
-+* **LCDL (Local Clock Delay Line)**:
-+  Tapped analog delay lines at each pin driver and receiver compensating for
-+  PCB trace skew and PVT variation.
-+
-+Memory Map & Addressing
-+-----------------------
-+
-+PMU Microsequencer Register Offsets (PUB)
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+All PUB register accesses over the host APB interface are 16-bit wide
-+(``readw`` / ``writew``) relative to ``SUNXI_DRAM_PHY_CTRL_BASE``
-+(``0x0aaa0000``):
-+
-+===========================  ==================  ========================================
-+Register Name                Offset              Description
-+===========================  ==================  ========================================
-+``PMU_REG_APB_MUX``          ``0x0000``          0 = Host ARM owns APB; 1 = PMU ARC owns
-+``PMU_REG_POLL_STAT``        ``0x0008``          ``UctShadowRegs`` bit 0: 0 = msg pending
-+``PMU_REG_HANDOFF_0``        ``0x0060``          Handshake status 0
-+``PMU_REG_HANDOFF_1``        ``0x0062``          ``DctWriteProt`` (0 = ack, 1 = release)
-+``PMU_REG_STATUS_LO``        ``0x0064``          ``UctWriteOnlyShadow`` (status [15:0])
-+``PMU_REG_MAILBOX_INT``      ``0x0066``          ``UctDatWriteOnlyShadow`` / init trigger
-+``PMU_REG_STATUS_HI``        ``0x0068``          Status [31:16]
-+``PMU_REG_RESET``            ``0x0132``          ``MicroReset`` (bit 0: stall, bit 3: rst)
-+===========================  ==================  ========================================
-+
-+Related System Controllers:
-+
-+* **CCU Base (0x02002000)**:
-+
-+  - ``PLL_DDR_CTRL_REG`` (``0x02002020``): DRAM subsystem PLL control, programmed
-+    from ``CONFIG_DRAM_CLK`` in ``dram_sun60i_a733.c``.
-+  - ``MBUS_CLK_REG`` (``0x02002580``): MBUS clock control.
-+  - ``DRAM0_CLK_REG`` (``0x02002c00``): DRAM0 module clock control.
-+  - ``DRAM0_BGR_REG`` (``0x02002c0c``): DRAM0 bus gating and reset.
-+
-+* **STBY_PRCM Base (0x07010000)**:
-+
-+  - ``VCC_DRAM_ISO_REG`` (``0x07010250``): DRAM power domain isolation release.
-+  - ``CH0_DMC_CLK_REG`` (``0x07010310``): DMC clock and reset pulse control.
-+
-+* **CPUCFG Base (0x08000000)**:
-+
-+  - ``SUNXI_CPU_DA_DDR_CTRL_REG`` (``0x08000200``): CPU Direct Access DDR path
-+    mux, set to ``1`` (AXI2HIF) early in ``boot0.h`` and ``rmr_switch.S`` prior
-+    to the AArch32-to-AArch64 warm reset.
-+
-+Address Mapping from Host ARM Core
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+The host ARM CPU accesses the DDR PHY and PMU SRAMs over the internal APB
-+interconnect:
-+
-+=======================  ==================  ========================================
-+Region                   ARM Physical Base   ARC EM4 Local Address
-+=======================  ==================  ========================================
-+PMU IMEM (ICCM, 64 KiB)  ``0x0a9a0000``      ``0x00000000`` (vector table and code)
-+PMU DMEM (DCCM, 64 KiB)  ``0x0a9b0000``      ``0x80000000`` (message block & state)
-+PHY Control Registers    ``0x0aaa0000``      Internal CSR bus via APB master
-+uMCTL2 Channel 0         ``0x0a110000``      N/A (Host ARM only)
-+uMCTL2 Channel 1         ``0x0a510000``      N/A (Host ARM only)
-+=======================  ==================  ========================================
-+
-+Training Sequence & Firmware State Machine
-+------------------------------------------
-+
-+Training Sequence Flags (SequenceCtrl)
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+The host specifies the requested calibration stages via ``sequence_ctrl``
-+(offset ``0x10`` in ``struct pmu_message_block``):
-+
-+===========================  ======  ====================================================
-+Flag Name                    Bit     Description
-+===========================  ======  ====================================================
-+``PMU_SEQ_DEV_INIT``         Bit 0   Device init, PLL lock, CBT entry, ZQ calibration
-+``PMU_SEQ_STAGE_VREF``       Bit 1   Receiver Vref voltage centering sweep
-+``PMU_SEQ_STAGE_DCD``        Bit 2   Duty cycle distortion (DCD) correction
-+``PMU_SEQ_STAGE_DQS``        Bit 3   Read/Write DQS strobe timing centering
-+``PMU_SEQ_BIST_SEARCH_WIN``  Bit 4   BIST test pattern search window setup
-+``PMU_SEQ_SEARCH_WIN``       Bit 6   High-resolution 2D eye margin search
-+``PMU_SEQ_ZQ_CAL``           Bit 7   Standalone ZQ pad impedance calibration
-+``PMU_SEQ_DESKEW_SWEEP``     Bit 8   Per-bit DQ deskew delay line tuning
-+``PMU_SEQ_MARGIN_STEP``      Bit 9   Margin envelope boundary evaluation
-+``PMU_SEQ_LANE_WIN_SWEEP``   Bit 10  Lane window sweep & cross-lane matrix scan
-+``PMU_SEQ_LPCA_INIT``        Bit 12  Low-Power Command/Address (LPCA) training
-+===========================  ======  ====================================================
-+
-+SPL invokes ``PMU_SEQ_FULL_TRAIN`` (``0x125f``: bits 0, 1, 2, 3, 4, 6, 9, 12)
-+during cold boot. ``sunxi_dram_init()`` first attempts dual-rank training
-+(``rank_mask = 0x03``); if unpopulated Rank 1 causes training to fail on a
-+single-rank SKU, SPL pulses the DMC reset and automatically retries single-rank
-+training (``rank_mask = 0x01``).
-+
-+Execution & 4-Phase Mailbox Handshake
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+1. **Firmware & Message Block Loading**:
-+   ``mctl_phy_init()`` invokes ``mctl_pmu_load_sram()`` to set
-+   ``PMU_REG_APB_MUX = 0`` (host owns APB) and write all 32,768 16-bit
-+   halfwords (64 KiB) of IMEM (``0x0a9a0000``), applies pre-DMEM PHY
-+   configuration (``dram_phy_pre_dmem_regs``), loads DMEM (``0x0a9b0000``)
-+   with ``struct pmu_message_block`` (deriving ``dram_rate_mts`` from
-+   ``CONFIG_DRAM_CLK``), and programs the CA/DQ pin swizzle via
-+   ``mctl_phy_load_pin_swizzle()`` (when ``CONFIG_DRAM_SUN60I_A733_PIN_SWIZZLE=y``)
-+   while initializing SRAM parity bits across the full 64 KiB apertures.
-+2. **ARC Reset Release**:
-+   ``mctl_pmu_run_training()`` switches ``PMU_REG_APB_MUX = 1`` (PMU owns APB),
-+   sequences ``PMU_REG_RESET`` through ``0x0009 -> 0x0001 -> 0x0001 -> 0x0000``
-+   (asserting ``ResetToMicro`` + ``StallToMicro``, clearing ``ResetToMicro``,
-+   then releasing ``StallToMicro``), sets ``PMU_REG_HANDOFF_1 = 1`` and
-+   ``PMU_REG_MAILBOX_INT = 1``, and waits for ``PMU_REG_POLL_STAT`` bit 0 to
-+   rise to ``1``.
-+3. **4-Phase Synopsys Mailbox Loop**:
-+   Whenever the ARC core posts a streaming or terminal mailbox message, it
-+   writes the status word and clears ``UctWriteProt`` so ``PMU_REG_POLL_STAT``
-+   bit 0 drops to ``0``:
-+
-+   - Host reads ``status`` from ``PMU_REG_STATUS_LO`` and ``PMU_REG_STATUS_HI``.
-+   - Host writes ``0x0000`` to ``PMU_REG_HANDOFF_1`` (``DctWriteProt = 0``) to
-+     acknowledge receipt.
-+   - Host polls ``PMU_REG_POLL_STAT`` until the ARC core sets ``UctWriteProt = 1``
-+     (bit 0 returns to ``1``).
-+   - Host writes ``0x0001`` to ``PMU_REG_HANDOFF_1`` (``DctWriteProt = 1``) to
-+     re-arm the mailbox.
-+   - If ``status == PMU_STATUS_SUCCESS`` (``0x00000007``),
-+     ``mctl_pmu_run_training()`` stalls the ARC core (``PMU_REG_RESET = 1``)
-+     and ``mctl_phy_init()`` reclaims APB ownership (``PMU_REG_APB_MUX = 0``)
-+     immediately upon return.
-+   - If ``status == PMU_STATUS_FATAL_ERROR`` (``0x000000ff``), host stalls the
-+     ARC core (``PMU_REG_RESET = 1``), reclaims APB ownership
-+     (``PMU_REG_APB_MUX = 0``), logs diagnostics via ``mctl_pmu_log_error()``
-+     (when ``log_err`` is true, i.e., not a speculative dual-rank probe), and
-+     aborts the current rank attempt.
-+   - Intermediate messages (such as ``0x08`` streaming traces when
-+     ``post_threshold != 0xff``) are logged via ``debug()`` and the loop
-+     continues until terminal status.
-+
-+Diagnostics & Telemetry
-+-----------------------
-+* **Failure Diagnostics (``mctl_pmu_log_error``)**:
-+  On a fatal assertion or timeout, SPL stalls the ARC core
-+  (``PMU_REG_RESET = 1``), switches the APB mux back to host ARM access
-+  (``PMU_REG_APB_MUX = 0``), and reads both ``train_mode`` (DMEM offset
-+  ``0x14``) and ``assert_code`` (DMEM offset ``0x0c``) before printing an
-+  error diagnostic.
-+* **Trained Slice Inspection (``mctl_phy_dump_slices``)**:
-+  After successful training, SPL logs calibrated delay registers across DBYTE
-+  slices 0..3 via ``debug()`` while host APB access is active.
-+
-+Build System, Toolchain & SRAM Layout
-+-------------------------------------
-+The PMU firmware source resides in ``arch/arm/mach-sunxi/pmu/``:
-+
-+* ``pmu_primitives.c``: Reset vector, MMIO helpers, delays, and runtime primitives.
-+* ``pmu_clock.c``: PHY PLL control, bounded clock-gate handoff, and ratio math.
-+* ``pmu_telemetry.c``: 4-phase host mailbox IPC and diagnostic trace dispatch.
-+* ``pmu_cbt.c``: Command Bus Training (CBT) and LPCA calibration routines.
-+* ``pmu_deskew.c``: DBYTE & AC slice LCDL delay sweeps and BIST engines.
-+* ``pmu_eye.c``: 1D/2D eye margin search and Vref/delay centroid calculation.
-+* ``pmu_train.c``: Top-level firmware entry and ``sequence_ctrl`` state machine.
-+* ``pmu_fw.h``, ``dwc_ddrphy_pmu_regs.h``, ``sunxi_pmu_abi.h``, ``pmu.ld``:
-+  Internal prototypes, PHY register definitions, host/ARC ABI, and linker script.
-+* ``build_pmu_fw.py``: Standalone builder and C header generator.
-+
-+Kbuild Variables & Toolchain Resolution
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+During SPL builds with ``CONFIG_DRAM_SUN60I_A733_PMU=y`` (automatically enabled
-+when the companion ``CONFIG_DRAM_SUN60I_A733`` SoC DRAM driver is selected),
-+``arch/arm/mach-sunxi/Makefile`` generates
-+``spl/arch/arm/mach-sunxi/dram_sun60i_a733_pmu_fw.h`` in the build tree via
-+``$(call if_changed,pmu_fw)``:
-+
-+* **In-tree source build (default)**: ``build_pmu_fw.py`` locates an ARCv2 GCC
-+  toolchain via ``ARC_CROSS_COMPILE``, ``~/.buildman`` ``[toolchain]`` /
-+  ``[toolchain-prefix]`` entries, standard ``buildman-toolchains`` /
-+  ``/opt/gcc-*-nolibc/arc-linux/bin/`` paths, or ``arc-linux-gnu-`` /
-+  ``arc-linux-`` / ``arc-elf32-`` prefixes on ``PATH``.
-+* **Pre-built firmware override (``PMU_FW``)**: Passing
-+  ``make PMU_FW=/path/to/pmu_fw.bin`` wraps an existing raw ARC PMU binary
-+  directly without invoking an ARC cross-compiler.
-+* **Missing-blob CI fallback (``BINMAN_ALLOW_MISSING=1``)**: When building on a
-+  host without an ARCv2 compiler and ``BINMAN_ALLOW_MISSING=1`` (or
-+  ``ALLOW_MISSING=1``) is set, ``build_pmu_fw.py`` emits a zero-filled stub
-+  marked with ``SUN60I_A733_PMU_FW_MISSING`` so ``arm64`` compile-test CI
-+  completes cleanly without errors; booting such a stub image prints a clear
-+  runtime error in the companion SPL DRAM driver.
-+
-+Disposable ``.init.rodata`` & SRAM A2 Layout
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+In the companion A733 core bringup series, SPL runs in SRAM A2 starting at
-+``0x00047000`` while Trusted Firmware-A ``BL31`` loads at
-+``CONFIG_SUNXI_BL31_BASE`` (``0x00058000``). ``MACH_SUN60I_A733`` enables
-+``CONFIG_SPL_DISPOSABLE_INIT_RODATA``, placing the ~52 KiB
-+``sun60i_a733_pmu_imem`` array and one-time PHY register tables into
-+``.init.rodata`` *after* ``_image_binary_end``. ``CONFIG_SPL_ACTIVE_MAX_SIZE``
-+(``0x10fa0``) enforces at link time that persistent SPL code, rodata, and data
-+remain below ``0x00058000``, allowing ``BL31`` to safely reclaim the
-+``.init.rodata`` tail once ``sunxi_dram_init()`` has finished training DRAM.
-diff --git a/doc/board/allwinner/index.rst b/doc/board/allwinner/index.rst
-index 7352ccd5c0a..6e89552f3d3 100644
---- a/doc/board/allwinner/index.rst
-+++ b/doc/board/allwinner/index.rst
-@@ -7,3 +7,4 @@ Allwinner (sunxi) boards
-    :maxdepth: 2
- 
-    sunxi
-+   a733-pmu
-diff --git a/doc/board/allwinner/sunxi.rst b/doc/board/allwinner/sunxi.rst
-index 5c2406d3959..b6389490b26 100644
---- a/doc/board/allwinner/sunxi.rst
-+++ b/doc/board/allwinner/sunxi.rst
-@@ -35,9 +35,9 @@ For more details, and alternative boot locations or installations, see below.
- 
- Building Arm Trusted Firmware (TF-A)
- ------------------------------------
--Boards using a 64-bit Soc (A64, H5, H6, H616, R329) require the BL31 stage of
--the `Arm Trusted Firmware-A`_ firmware. This provides the reference
--implementation of secure software for Armv8-A, offering PSCI and SMCCC
-+Boards using a 64-bit SoC (A64, H5, H6, H616, R329, A523, A733) require the
-+BL31 stage of the `Arm Trusted Firmware-A`_ firmware. This provides the
-+reference implementation of secure software for Armv8-A, offering PSCI and SMCCC
- services. Allwinner support is fully mainlined. To build bl31.bin::
- 
-   $ git clone https://git.trustedfirmware.org/TF-A/trusted-firmware-a.git
-@@ -46,7 +46,8 @@ services. Allwinner support is fully mainlined. To build bl31.bin::
-   $ export BL31=$(pwd)/build/sun50i_a64/debug/bl31.bin
- 
- The target platform (``PLAT=``) for A64 and H5 SoCs is sun50i_a64, for the H6
--sun50i_h6, for the H616 sun50i_h616, and for the R329 sun50i_r329. Use::
-+sun50i_h6, for the H616 sun50i_h616, for the R329 sun50i_r329, for the A523
-+sun55i_a523, and for the A733 sun60i_a733 (pending upstream TF-A support). Use::
- 
-   $ find plat/allwinner -name platform.mk
- 
-@@ -97,7 +98,10 @@ build command line::
- 
-     $ make BL31=/src/tf-a.git/build/sun50i_h616/debug/bl31.bin
- 
--The same applies to the (optional) SCP firmware.
-+The same applies to the (optional) SCP firmware. Boards based on the Allwinner
-+A733 additionally compile the LPDDR5 PHY Management Unit (PMU) firmware during
-+the SPL build using an ARCv2 GCC cross-compiler (``ARC_CROSS_COMPILE``) or an
-+external ``PMU_FW`` binary; see :doc:`a733-pmu` for details.
- 
- The file containing everything you need is called ``u-boot-sunxi-with-spl.bin``,
- you will find it in the root folder of your U-Boot (build) tree. Except for
+Merged into u-boot/next, thanks!
+
 -- 
-2.53.0
+Tom
+
 
