@@ -2,113 +2,145 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB78606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 10:41:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75A24606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 12:44:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cAvCqYgS;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=QfBZtorS
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZxN5xvil;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YCnsmjeH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BCB2281E93;
-	Sat, 12 Dec 2026 10:41:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ADA4381E75;
+	Sat, 12 Dec 2026 12:44:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pDc3CsB-aM3Z; Sat, 12 Dec 2026 10:41:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 214528120B
+ id GXGKyWfafggV; Sat, 12 Dec 2026 12:44:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B15738168C
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797072083;
-	b=Hv4KQGP4jKvSmxGqHPTrvaNWAHLA6FsNovsWsSpiYlnRBIsKdCCFgDTvC7UneDvJ1owF
-	 tqSFG8hL02u2R5qRUyYp/r7dRx4diD/MErnRU+sW1eZGKgmUkInvYW8Kohv6jZOEFnrq9
-	 FZKAPd0Dc4eVCs2279iWLZAnu7Q/EapTL8+Uc8JKUQgmhPhl4B1QLuHmPke9txvFFssfR
-	 3e+DLG5DCa1u+2E0DOpxG7S+sFgzJa/B/mGkQWVrlV4Pw9cnFeItnDqtp5AvVyi0TGt52
-	 kZPmLV0o+KYsSptPJQu+37oiiro4bbDl/+hLjacrUYEcs/CPUD6e3zpoCPRrxyIlV+A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797079476;
+	b=EvBDmV0oBQgQfHSCch0TsHvnoSJTwIu36yPUV2cKpTiCYrLZUyI2jNac9vdk5vMykWsJ
+	 l2/PNddCFTeXiWxl2CCueCwOR6FVIOxyp3g3bzZ5d2mcvEC95sEk9OSuhevAmTMgMehhZ
+	 8Uh22k0YdrwZ83GHJfyDKvLhO6lC5KnDU5P1zyThJgoh42Nuj4BzfiO93EivR3omxf7cC
+	 8xFHhcpkjgHEIE+JfkWvcZVWKLZRFogNL4+T/aslJY8w7r32fOslBkNNzw0OWLAZLx8AB
+	 1YFz7VWeBvg+4Ql5qgL+PsvFO86X6MUAaS7Vl5DbbPYStwSZ+Dxobe2cOJBLh9sYZwg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797072083;
+	c=relaxed/relaxed; t=1797079476;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=LRM1hDT+gxdiQBaJYQLqasWCV6RbCTlxZi+1GZjvjx8=;
-	b=WVGMVYuu/6hLNp91epnv04Jc0K8vMzhM+XksmOAmubgjFFAkLkSSC95lCRJL8Ib52Esd
-	 mOtH15E3qh4iXu9NskOELWRxRl+rW312avKW+xYTl7fdYWxwujiPgwZxOdUYkvPeyRu+c
-	 8HO3jed4vFSSDTiXvqeAFikrvwZlzkdsmLx9MF2ESs8UrVc3keDLM64u8MNgoLtP9X9yg
-	 LPRppq0INjrG+i0iukmPzjVY+LjBR9OKy4/8dLD01bLoQZ9v44aQ9DIY+nFPsLcujHtd8
-	 wnsIpqbg6tYgLugM3GxJzguHfCVN6gTq19cLIBblsBHZpuA5PelYJda9H4Bd2k4p4eA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=BySZrrYfDlrBTXmbfYIjqM1i/KDkGMHEj+P02YQwB4g=;
+	b=iZz2SngNfrXRcqj0vlJHKV+OWivAUv4uFBOdDUgVtQaSwP2hB7fH8Lw3iF/s2QOL9o43
+	 Ea+mzm+2HNuzoInfV7VkmHBeor7TA8FGb9Hx7zeOFSYcE+d7AWyVBcy2B0lJJeZ3VHn6O
+	 wIYHESGj8QghaFJIU9ZRI95WY9ifjmkVBIDQ4Hix2lPRTAckbPkDuFE2wi7eZjJTHEph2
+	 wvzsTM8dpZvcsfsp/mywknC5F64aLskBD/bEpg1cYjHWpw8lPPIAkZpdZie2pTizycwjW
+	 nsGdsP5ffjrAUhSxIfgzt1tKlUwRzHzhVJa6nJzVKHHldy8lpgQ+lpwFCBTTRfI+7pA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=ziyao.cc;
-	dkim=pass header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=QfBZtorS;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797072083;
-	bh=LRM1hDT+gxdiQBaJYQLqasWCV6RbCTlxZi+1GZjvjx8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797079476;
+	bh=BySZrrYfDlrBTXmbfYIjqM1i/KDkGMHEj+P02YQwB4g=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=cAvCqYgS5/6qg4fKHLjHVKxYsWq4k4Ya2WGSaRaUnLlk96oDjo8r4Nz/tR/ihBjNK
-	 rgaPPV1elBITghdHaWCuaqxNWx6SO32uoNzFEb4KFdvu0RyYYvFioHz1j/tPr2744Z
-	 nWfvqYUBWyuw9Gg6FcMWNpZo7Z9kTi5dv5a66i56r4gl7wt7NgynhObULc5esC2QSn
-	 PW8t3FLN3tZlD2zBDkV3nOCQivsURnooSaJTJNYXet8uJIGQQZoQh8V3nF6rHxqoH2
-	 VDV7Bwby8UHfwRNbrEpksU1z+Dt6HbpsXa3w9lOHCmEKtuEuDx6ca7JOTCmdeAgVxr
-	 7/PJ4suMde5OA==
+	b=ZxN5xvilAC9sit132ol5lwIXp0Epur6qWYmjTiDOhBA+DhKRyziGHub2au9ESFYzQ
+	 LxsSsQ7Rl0AWCnM71AKkj5cXk1CH3P5Zjgsan6+DviOKCaWQJcOzpVw1hJjcP00Gys
+	 Pr9tpZKzBdz+7sp6mwqed17iNY2bxB88RGmoPDAHtJYWwXuYQL5n0giC2nkhMWgWQ1
+	 qgAM2lMWG5/nEyy3Yys33M6SaMHh2bwPaZHIwTY4UI619AuD21kNDiwQBJ7rKzHh2v
+	 go9KsJ6WiD63P6g8QbXDqmEAMpBH2xb1a4RziAMtz3Y5Bl5XIPRKxkRg5MXMGSDd+k
+	 qPlFhtuSU4y/A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 214528120B;
-	Sat, 12 Dec 2026 10:41:23 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9F83436A
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:41:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B15738168C;
+	Sat, 12 Dec 2026 12:44:36 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id CA29525E
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 12:44:35 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 915BB8120B
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:41:21 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id BBA34400C2
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 12:44:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id i8YrBv3be8Ta for <u-boot@lists.u-boot-project.org>;
- Sat, 12 Dec 2026 10:41:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 942998102F
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=ziyao.cc
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc
- header.a=rsa-sha256 header.s=zmail header.b=QfBZtorS
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 942998102F
- for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 10:41:20 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=QfBZtorSVldvlMWtzFsXHK5kUlpQKIU4c3TklUqImhdjLfL6qFmRlpD2BsebD5AiYQAFAhQWn37Oqd+6vYJQyYBUoLjSNHN3J2+ckazOzAdQKUrmX1R8HYBWd8NlLdIvoF+BM+aXSKKQuDy6u0Aznfzro1eiyiQdPVEuYp/QrbE=;
- c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=LRM1hDT+gxdiQBaJYQLqasWCV6RbCTlxZi+1GZjvjx8=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797072071181853.5454964466328;
- Sat, 12 Dec 2026 02:41:11 -0800 (PST)
-Date: Sat, 12 Dec 2026 10:41:00 +0000
-From: Yao Zi <me@ziyao.cc>
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>, Yao Zi <me@ziyao.cc>
-Cc: u-boot@lists.u-boot-project.org,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>, Tom Rini <trini@konsulko.com>
-Subject: Re: [PATCH v8 17/20] efi: LoongArch: Implement everything
-Message-ID: <ax0kvFPKr5ZR53Ly@pie>
-References: <20261207180800.860744-1-me@ziyao.cc>
- <20261207180800.860744-18-me@ziyao.cc>
- <1a4c3805-a804-4d7f-be6a-da1b3a8ff682@gmx.de>
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id yGP63MWVl4vD for <u-boot@lists.u-boot-project.org>;
+ Sat, 12 Dec 2026 12:44:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9691840098
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::636"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::636; helo=mail-ej1-x636.google.com;
+ envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=YCnsmjeH
+Received: from mail-ej1-x636.google.com (mail-ej1-x636.google.com
+ [IPv6:2a00:1450:4864:20::636])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 9691840098
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 12:44:34 +0000 (UTC)
+Received: by mail-ej1-x636.google.com with SMTP id
+ a640c23a62f3a-c521de65d01so300206166b.1
+ for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 04:44:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1797079472; x=1797684272;
+ darn=lists.u-boot-project.org; 
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=BySZrrYfDlrBTXmbfYIjqM1i/KDkGMHEj+P02YQwB4g=;
+ b=YCnsmjeHujKxE5SL1xZI8gam999ZcjeRpy575+XoLijOUUSznFZ3gqyP+fl/Tk5Mqt
+ Dorh24ohr0DIXHuO15q60SendWAE9u6IzqpN24XVUeJrMAjIbKWQi6rk7m2OdJNsMKLN
+ AEVrv7DVwwno9aGgFSK/jhiITJc10LO4B1HPCrYajlOiVELTTYHl1/ODem5kMqlbG2Bq
+ e4nv5xItZAobFLNG12VWaYIO+8hJqhZc0soOo6x/wbPU9UdqHE00IGhHKCLETJ/N6TQd
+ DbqMrzeglBadLPddE8XJsGSYYLgMVtTn/OzkqgP6WSgpmWTDYs1gxAIIXgwCi4LLxhav
+ IdJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797079472; x=1797684272;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=BySZrrYfDlrBTXmbfYIjqM1i/KDkGMHEj+P02YQwB4g=;
+ b=v//79TJRg+gzbP8tAVy6OPKI5MsTFZXCI9wUSbGfEeBw99PHi9EsGVZARxV3bi7gMK
+ CthG9mWSMDO0/ULdNgN2DCLI/SlIqYZGwCCjTBxvnDOQ9xo5ewIsGWnuCnbpnIdmBEDJ
+ NLR3k46TlXD5RBDnqD45T3WcCQnl07ijFqpyYJXsSSSv04oDFWpXeerlOElzT680eP30
+ ekTMXzQkKTBBdfUY68EaMq9yG19jibhlyemZYtiakCXx5jjnQq/oV6Vrcf8FpGuo6wuC
+ /Gbo5z1yGdknZzHhU03Vu7hOiV8o5m3gFklbe91W6yIYkE9EnpmVKH8xIp+kkCQ+akA7
+ MBUA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErELLmDIjnj7nJHmJJS+sM3iugtuhHN+hIttFImvsU6c+ZOlehM6Dz/IwGoU5xG+4bRYxRIuwUQ=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z8e8SL0hsaMlLqJSEHULF3WOTX62YQVLiDH1glr6Fka8Lqc2pGp
+ ekktvAtxZxZ9uF0HHsCF9YrQL8SXKYjcjRXkFFWPAZCuDVsBCQoFOLFypjn5VbYib/pu715AtMd
+ N5HQXbutuAKnzZTG5nnKo3ke75IAz35w=
+X-Gm-Gg: AZFdTZdI/UkcChX0A92Fbk5YJ27vA9zKOqBBVSdBUY5NaW1bSXoNQC7KWZ39GGuM//Z
+ iD4ct4fRc3W61i4AXRE02ksRG7YxtbAKRXqhVRRaPEYIBItHehdl7/i5c/QABh4ffO25sqkz+39
+ seLq0l9uE4FHoFbklR8Wlk11B7gSRjvdpd7Hm04Uo2+g2OKapLQHhPs8sD86hLa5zqBRclsPk9T
+ fgARSwRia0CeM+nzhLm4XKr3/+mgzfmR0IHziwVCM6O/ABG+ma2L632FruI6tO5Uzg/AeBnG/G6
+ Ph/pqidPMSnfF0SM3jtVy1mdPY005lGwmLZ0t07OBxKayzEeYt58EwFDkUIBARFSYyH3hWTUtah
+ gyBchoUC63bX2Mi78om1gyZkLdOsjuD/UiaIaiQWzJmJsEUJbKtk1WHZC1VQ=
+X-Received: by 2002:a17:907:3f88:b0:c52:6163:706f with SMTP id
+ a640c23a62f3a-c55ede195aemr102585466b.45.1797079472135; Sat, 12 Dec 2026
+ 04:44:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <1a4c3805-a804-4d7f-be6a-da1b3a8ff682@gmx.de>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.71.5
-X-ZohoMailClient: External
+References: <CAC928HYcetZN874F9HB+BN6voyqyXdM1CTLDT7Noi=5SSc05nw@mail.gmail.com>
+ <20261208125130.408950-1-asai.6265@gmail.com>
+In-Reply-To: <20261208125130.408950-1-asai.6265@gmail.com>
+From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Date: Sat, 12 Dec 2026 13:44:21 +0100
+X-Gm-Features: Aa3M54pOzrQrVqFF6X4RbdhjLyjbpAX2VFwFpahYNHyDJW7P0CQze9jjVwCT88c
+Message-ID: <CAC928Hbq3tLvM4kDKFoXaDaoToF3mGdbmFTSi5kM-yTm=9a8Vw@mail.gmail.com>
+Subject: Re: [RESEND PATCH 0/2] ram: rk3399: Fix LPDDR4 tRFCab for
+ high-density devices
+To: Shigeaki Asai <asai.6265@gmail.com>
+Cc: Kever Yang <kever.yang@rock-chips.com>, Quentin Schulz <u-boot@0leil.net>, 
+ Simon Glass <sjg@chromium.org>, Tom Rini <trini@konsulko.com>, 
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>, u-boot@lists.u-boot-project.org,
+ Shigeaki Asai <y-asai.0816@docomonet.jp>
+Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -118,155 +150,72 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
 	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 07, 2026 at 10:42:55PM +0100, Heinrich Schuchardt wrote:
-> On 12/7/26 19:07, Yao Zi wrote:
-> > From: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> > 
-> > Implement crt, relocator, linker scripts, and handling of PE relocation
-> > IMAGE_REL_BASED_LOONGARCH64_MARK_LA. Wire things up in Makefiles and
-> > Kconfig. The relocator originates from gnu-efi project.
-> > 
-> > Signed-off-by: Jiaxun Yang <jiaxun.yang@flygoat.com>
-> > Signed-off-by: Yao Zi <me@ziyao.cc>
-> > Reviewed-by: Simon Glass <sjg@chromium.org>
-> > Acked-by: Ilias Apalodimas <ilias.apalodimas@linaro.org> #for the efi loader bits
-> > ---
-> > 
-> > No changes since v6
-> > 
-> > Changed from v5:
-> > - Remove unnecessary settings of extra-$(CONFIG_*) in
-> >    arch/loongarch/lib/Makefile for EFI applications
-> > - Whitespace/empty line clean up
-> > - Localize the temporary variable used only by loongarch in
-> >    efi_loader_relocate()
-> > - Fix grammar nits in the commit message
-> > 
-> > No changes since v4
-> > 
-> > Changed from v3
-> > - Read addend from Rela entry when processing relative relocations in
-> >    reloc_loongarch_efi.c
-> >    - This has been submitted to gnu-efi upstream[1]
-> > 
-> > Changed from v2
-> > - Mention IMAGE_REL_BASED_LOONGARCH64_MARK_LA handling in the commit
-> >    message, explain the instruction sequence in comments
-> > - Mention the origin of reloc_loongarch_efi.c
-> > - Fix typo in copyright of crt0_loongarch_efi.S
-> > - Clean up whitespaces in crt0_loongarch_efi.S
-> > - Fix SPDX identifier for reloc_loongarch_efi.c
-> > - Drop the meaningless branch for DT_PLTGOT in reloc_loongarch_efi.c
-> > 
-> > Changed from v1
-> > - Replace obsolete macro __loongarch64 with __loongarch__ and
-> >    __loongarch_grlen
-> > - Support relocation of IMAGE_REL_BASED_LOONGARCH64_MARK_LA
-> > 
-> > [1]: https://github.com/ncroxon/gnu-efi/pull/109
-> > ---
-> >   arch/loongarch/config.mk                 |   4 +
-> >   arch/loongarch/lib/Makefile              |   8 +
-> >   arch/loongarch/lib/crt0_loongarch_efi.S  | 182 +++++++++++++++++++++++
-> >   arch/loongarch/lib/elf_loongarch_efi.lds |  76 ++++++++++
-> >   arch/loongarch/lib/reloc_loongarch_efi.c | 101 +++++++++++++
-> >   lib/efi_loader/Kconfig                   |   2 +-
-> >   lib/efi_loader/efi_helper.c              |   3 +
-> >   lib/efi_loader/efi_image_loader.c        |  33 ++++
-> >   8 files changed, 408 insertions(+), 1 deletion(-)
-> >   create mode 100644 arch/loongarch/lib/crt0_loongarch_efi.S
-> >   create mode 100644 arch/loongarch/lib/elf_loongarch_efi.lds
-> >   create mode 100644 arch/loongarch/lib/reloc_loongarch_efi.c
+Hi Shigeaki,
 
-[...]
+Il giorno mar 8 dic 2026 alle ore 13:51 Shigeaki Asai ha scritto:
+> Hi Massimo,
+>
+> On Mon, Dec 8, 2026, Massimo Pegorer wrote:
+> > > The cause is tRFCab in rk3399-sdram-lpddr4-100.dtsi, which is 180ns.
+> >
+> > Is this information in the public domain? I mean, the RK3399 registers used to
+> > configure tRFCab value, and how. Does it come from vendor U-Boot sources or any
+> > document?
+>
+> Thank you for reviewing. I did not use the vendor U-Boot sources.
+>
+> The DRAM driver for the RK3399 in ARM Trusted Firmware
+> (plat/rockchip/rk3399/drivers/dram/dfs.c) writes the tRFC value to
+> the very same registers, DENALI_CTL_48 and PI_46:
+>
+> https://github.com/ARM-software/arm-trusted-firmware/blob/87cc230066271910096e025cf07376dba6c361d8/plat/rockchip/rk3399/drivers/dram/dfs.c#L559-L561
+> https://github.com/ARM-software/arm-trusted-firmware/blob/87cc230066271910096e025cf07376dba6c361d8/plat/rockchip/rk3399/drivers/dram/dfs.c#L1065-L1066
+>
+> The current values in the dtsi correspond to 180ns, e.g. 0x48 (72
+> cycles) at 400MHz and 0x90 (144 cycles) at 800MHz.
 
-> > diff --git a/arch/loongarch/lib/crt0_loongarch_efi.S b/arch/loongarch/lib/crt0_loongarch_efi.S
-> > new file mode 100644
-> > index 000000000000..ba3d9b4ad71d
-> > --- /dev/null
-> > +++ b/arch/loongarch/lib/crt0_loongarch_efi.S
+Thank you very much for pointing out the TF-A sources as reference to
+help understanding the issue.
+I had a look at them, but unfortunately I have some concerns. The main
+one is that tRFC
+values used by TF-A are in agreement with those in the DTSI:
 
-[...]
+https://github.com/ARM-software/arm-trusted-firmware/blob/master/plat/rockchip/rk3399/drivers/dram/dram_spec_timing.c#L891-L893
 
-> > +	/* Section table */
-> > +section_table:
-> > +
-> > +	/*
-> > +	 * The EFI application loader requires a relocation section
-> > +	 * because EFI applications must be relocatable.  This is a
-> > +	 * dummy section as far as we are concerned.
-> > +	 */
-> > +	.ascii	".reloc"
-> > +	.byte	0
-> > +	.byte	0			/* end of 0 padding of section name */
-> > +	.long	0
-> > +	.long	0
-> > +	.long	0			/* SizeOfRawData */
-> > +	.long	0			/* PointerToRawData */
-> > +	.long	0			/* PointerToRelocations */
-> > +	.long	0			/* PointerToLineNumbers */
-> > +	.short	0			/* NumberOfRelocations */
-> > +	.short	0			/* NumberOfLineNumbers */
-> > +	.long	0x42100040		/* Characteristics (section flags) */
-> 
-> Hello Yao,
-> 
-> IMAGE_SCN_ALIGN_1BYTES should only be used for object files according to the
-> PE-COFF specification and not in executables.
-> 
-> Please, split the remaining value into
-> 
-> IMAGE_SCN_MEM_READ | \
-> IMAGE_SCN_MEM_DISCARDABLE | \
-> IMAGE_SCN_CNT_INITIALIZED_DATA
+#define LPDDR4_TRFC_12GBIT (280) /* tRFC, 280ns(>=12Gb) */
+#define LPDDR4_TRFC_6GBIT (180) /* 6Gb/8Gb 180ns */
+#define LPDDR4_TRFC_4GBIT (130) /* 4Gb 130ns */
 
-Okay, this make sense.
+Therefore it seems a deliberate choice by Rockchip (I have no idea why).
+You would probably propose the patch and start the discussion in the
+TF-A project,
+based on their source code.
 
-[...]
+Moreover, without your patches, do you see any problem on 4C+ boards after
+bootstrap? If, at runtime, on DDR frequency scaling, TF-A sets back 180 ns tRFC,
+I would expect the boards to have further RAM problems.
 
-> > diff --git a/arch/loongarch/lib/elf_loongarch_efi.lds b/arch/loongarch/lib/elf_loongarch_efi.lds
-> > new file mode 100644
-> > index 000000000000..050e5a52a0b3
-> > --- /dev/null
-> > +++ b/arch/loongarch/lib/elf_loongarch_efi.lds
-> > @@ -0,0 +1,76 @@
-> > +/* SPDX-License-Identifier: BSD-2-Clause */
-> > +/*
-> > + * U-Boot LoongArch
-> > + *
-> > + * Modified from arch/riscv/lib/elf_riscv64_efi.lds
-> > + */
-> > +
-> > +OUTPUT_ARCH(loongarch)
-> > +
-> 
-> Why did
-> INCLUDE lib/efi_loader/elf_efi.ldsi
-> not work for loongarch?
-> 
-> Is there something wrong in the include?
+I am sorry that I can't help further with your patch, but I don't have enough
+knowledge of the topic. Maybe Quentin can help. Kever is not active in the
+mailing list since months and is no longer a custodian [1].
 
-It'll probably work. This port was originally written in 2024, before
-this script existed. I'll try to switch to it in the next version.
+Regards,
+Massimo
 
-> Maintaining a single layout for all architectures would preferable.
-> 
-> Best regards
-> 
-> Heinrich
+[1] https://lore.kernel.org/all/20261109-rockchip-maintainers-update-v1-1-d8f568818a1a@cherry.de/
 
-[...]
-
--- 
-Thanks,
-Yao Zi
-
-Meow-mrrp-mrow, I'm a cat.
+>
+> The required tRFCab values come from the JEDEC LPDDR4 standard
+> (JESD209-4) and the Micron LPDDR4 datasheet of the DRAM on this
+> board (MT53E512M32D2NP): 280ns for 8Gb per channel.
+>
+> Thanks,
+> Shigeaki
