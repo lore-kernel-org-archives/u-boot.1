@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0809E606A31D
-	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03EFF606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 12 Dec 2026 07:03:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XdzrFKq2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VflUv+JD
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XTY21bb+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IivflNdv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C6CF681F97;
-	Sat, 12 Dec 2026 07:03:01 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D387981F8A;
+	Sat, 12 Dec 2026 07:03:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VnDd1SKgipsh; Sat, 12 Dec 2026 07:03:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BAAE781F7E
+ id 8VrlguAXR7ex; Sat, 12 Dec 2026 07:03:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 634F881F82
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058980;
-	b=HFo9P8Tp8++foe/8J2yr4QAB9GrRg+tlBKrBK59ZPlQ1fBaLhMT25rwNfLx9nNu7Za8T
-	 R0nZp4oVinr+cSXYsK4OFcgjOWx6+eNl7C9L7NCGbh5KrDMS6+Jjqp1kMqSClmkAhrhlr
-	 o4maOUz4IWYtkXtdnptG5Blwgff1lgU6ztMjwMGBos0lTs6iRk3lJgePIBmRqFLvMsVAu
-	 0G6qmaWVh+W8ZGi10VkHOfdEjw3uBvanDgFpAKm85ZEXQ7wIUIVyJ4mnv+wyabzlLSxyR
-	 rFZyKhMYRs6wFhfTXGCYM7nkGWSvuH/zfFf2hhDlLoJnHn73cXSmAAmy6AbLqX1gZFw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797058982;
+	b=HBcSD5Ki5PD3/9DY0WVRlgciincO5K+vGl6rpC7CXGwkdpk9D1UHRC1iYbLStYm51M14
+	 yQ22pijJZgH6PbMVgq7RnLCzbQXi/3l/MTLXZoAKx7GKDxaRE2D1slld5fCQdr9FwuO22
+	 aolfizXWKw/kOF1qfVC5EZ3Ti9fJ6Fz2iw+75+icjSnd8MpO1xMV20HMnssUSKknWbvTw
+	 unTjjNP6NLdPgonVaSQEBJiBJXpNEobPm1+ZNxohyzZpcvf08gRziyXTos/ncPGSzE737
+	 axayimIBRYjB1eQO1WgrfFaPklVinBnNLv0ESoJl4gV8fKhmN287bCkWtYDFJWx8ASQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797058980;
+	c=relaxed/relaxed; t=1797058982;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,87 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=tWUo60eJFZcZE900JNsdyNX+MjNrBUx5Zdg89jsYBrA=;
-	b=Oc6npH9Zm4ZBLDVvqb9MpagzPuyhmHuoHEceDMwGMLi2ZnQnWIhNU4aHbwQQg0KKnm0A
-	 rDm+6z2Ccsui+qBJGizqw2lQlehCzfy2yWUIPvE/PjeOCefVJWhkHGqqTXd/m5MoFhfVg
-	 n1PYquiiWVRRee15KtaZnsNs+vh/4UDGgFP6GxW1XNxPelqFHFU1k07nWcPXFGC99Ytm3
-	 ZUheLOyw2ECIs50O4EQQsRtEenbhUGp8aNyzWSiW9yFYZS+Tx+6h3zB3LeGJbmk4OGpHM
-	 23/svoyNswSp+CmHBcfMTOHJPcxWuFfIzXCkuw7dMW/oP1+AZA6InWTz71TWEIPcJIQ==
+	bh=L+bFyrLoFEVao0zKf5wTFulPP2SqtY+uWy6gRcFSOMw=;
+	b=TKE1sYa2P6ua10itWkfolIdmIgKV1vpeQhvHuhdoywp/xvdb3IS2dzvd0/vxjQRPg8xV
+	 CVGujYBt2cK+l3/HPHnGDa+I7+ygA3JW5RqFRkfnjYkCxS41OU4c+XfRzISK8GJK/Rs5M
+	 Qw5910VvuXSwY5ccpPQFidv4M/qPU1X0lulQ1nzUEtrO9BciPz7zvUpWXEIkVLhi0qbnE
+	 1nZ/iwiGUlBq2v0HdC872olowFWomDHTKn6rYrFjHZxrAzcM35JdJE/qzFvqkgKJRhKMU
+	 eeGooRiXD8z5f/EFh3TnmNZu45R+VyorEKyewiMhBAY03ecvBGzzWY+OCzGXxLoSyWw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797058980;
-	bh=tWUo60eJFZcZE900JNsdyNX+MjNrBUx5Zdg89jsYBrA=;
+	d=lists.u-boot-project.org; s=default; t=1797058982;
+	bh=L+bFyrLoFEVao0zKf5wTFulPP2SqtY+uWy6gRcFSOMw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=XdzrFKq2AxwXQUunJL/uv7D22HAWx1v3RtNRuWJv/ut8lxLJnTH9bgmkQiEEwWuyw
-	 /+vESorQ0pqW8AWlwppJ0lF+h/vvm8AFXlWrxZgAvMPWFIa+qtq3kMc1SoAfFNmP/C
-	 w5Ssd0Pn1Iz16QCC/FdP5nDuP96YOsYP6WOVy8kWLD1x2TCmMQr1bO1PvhTaguKXRP
-	 kXNr5ZbbdkUnM4pyOHegtikgKjoGBDolhSf3iL80sN5NX5u4JuzLqeHMiv3VU6Kh7Q
-	 gDbQSNxvc9eejkLseTGb0P8Gx6lj2BC7fdDicJvOJ6b57qKRsSxiD5FqjJxoDTS39B
-	 6atk3/b3Jmb/w==
+	b=XTY21bb+rGTPExo+XBpDr0XazFIld/RE9+I+yJ7GQqJ0+xd0sApj8teljOG+Jh72f
+	 YLAb1Z9jk2T/L7vK6h3S721xcr7BC4maJFP3P6DRc2ND9sQGdPFnxQqgiJjjrpG0dk
+	 OOUKyN8c5KsR0NYN5vK1X0T+qanWDnvQmWZnX8VwmxZlzpN92gyE1v2CPUdJDWMHmJ
+	 0yNf3qHxfIw2ZK2/QYliPcNkZjome9AbV4gJ5DgnJZY0l6lQsFEqXH9i1m+/Sn8nw0
+	 eK2u1VoHDhzEGHNqTjqFt4HIE9XCSMigfTjz6eOvkM0M5SpORAIMAeBdrFHrvgT4dd
+	 miGj9DMW8ztyA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BAAE781F7E;
-	Sat, 12 Dec 2026 07:03:00 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 5A108372
+	by smtp1.osuosl.org (Postfix) with ESMTP id 634F881F82;
+	Sat, 12 Dec 2026 07:03:02 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6DAE4F3
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 49E60401CE
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6013E40C75
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OOgMYbQ1zhFz for <u-boot@lists.u-boot-project.org>;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id usEvTa-kNoW9 for <u-boot@lists.u-boot-project.org>;
  Sat, 12 Dec 2026 03:35:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 638C34007C
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 708C740C70
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=devnull+guptarud.gmail.com@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=VflUv+JD
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 638C34007C
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=IivflNdv
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 708C740C70
  for <u-boot@lists.u-boot-project.org>; Sat, 12 Dec 2026 03:35:15 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2E600613FD;
+ by tor.source.kernel.org (Postfix) with ESMTP id 10A47612CD;
  Sat, 12 Dec 2026 03:35:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 659881F00936;
- Sat, 12 Dec 2026 03:35:12 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 13A1F1F01568;
+ Sat, 12 Dec 2026 03:35:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797046513;
- bh=tWUo60eJFZcZE900JNsdyNX+MjNrBUx5Zdg89jsYBrA=;
+ bh=L+bFyrLoFEVao0zKf5wTFulPP2SqtY+uWy6gRcFSOMw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=VflUv+JDUwQfErC2ERH7q0bBwvz6+r/aA69ccLZR67Lrz/N/iXecL3Vu7zkJs82OS
- un8n+dqiYk/3RGqOiYFEX8zbjLC0+HgGX9nu6YOAiE1ZuLCHC/CFme1lFdeWQWLKS1
- mHb99Ot338ha23U/szUkw9rELkv4bGDiF8K5ayhb+srFkE+f/UYMZzKbp3cwEZ0Dgs
- t5g1oDazWKsvj5hy0tgtIho3OigrCKzoRj41VlxuHkjS5V3Tyv4o9FxkQXHqN2z13G
- qYsckuY4nzb93qg/qCewaIW8LDhvq8e+kzkft4zf4NKMK8BtuG/JxgEI+Ir7z5KBoy
- iODBypVwzOlyg==
+ b=IivflNdv5CBBcxd46ENrsT5gcGH1laWc7Kh6VXASQCSfwZJ5s+4lTVJQj1V1VJJuu
+ Cx/BHZJFS0XFqzlJAjoU+VSOxFfOBa7VYUmKUebiE+MzLAPms6u+KS/aEyUWdwBFmL
+ ESsc4Mim/25sec0ocQwZCn7y6Aj8zkvoTqTqacGA7KSphfopdFSQliIDHdqS0QrIX2
+ y1DBkDYJ3KqSTgwl6mGRuz77EAXRYtl4qhx9Ozy8ReHvrCCRxGpAUbBpoxxhig6T/4
+ HxMzX8+IVRITMcjXTNA5EscdbDRM9XqvVgrAw31XyxANHdQUpAHQT4S6aQru1BSkEO
+ GqqNg3fa5EyvQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id C6C8452C3F;
- Sat, 12 Dec 2026 03:35:11 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 93E3D52C4E;
+ Sat, 12 Dec 2026 03:35:12 +0000 (UTC)
 From: Rudraksha Gupta via B4 Relay <devnull+guptarud.gmail.com@kernel.org>
-Date: Fri, 11 Dec 2026 19:35:12 -0800
-Subject: [PATCH 06/10] video: rockchip: rk_vop: Support UCLASS_VIDEO_BRIDGE
- encoders
+Date: Fri, 11 Dec 2026 19:35:16 -0800
+Subject: [PATCH 10/10] pinephone-pro-rk3399: Enable display, buttons, USB
+ gadget and bootmenu
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261211-ppp-v1-6-5752d3cc0ed1@gmail.com>
+Message-Id: <20261211-ppp-v1-10-5752d3cc0ed1@gmail.com>
 References: <20261211-ppp-v1-0-5752d3cc0ed1@gmail.com>
 In-Reply-To: <20261211-ppp-v1-0-5752d3cc0ed1@gmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -125,11 +126,11 @@ Cc: Lukasz Majewski <lukma@nabladev.com>, Quentin Schulz <u-boot@0leil.net>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
  Peter Robinson <pbrobinson@gmail.com>, Rudraksha Gupta <guptarud@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046507; l=6007;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797046507; l=4778;
  i=guptarud@gmail.com; s=20240916; h=from:subject:message-id;
- bh=oq0UVHXoXoWFrtHccVze84ZlYeji0ppH8ugUsKPTRcY=;
- b=Y5/G6iNaSePpQ5xKGOO8mWwvh/iPm+u22lRT7pGlaQIl/JJUZ+0c+oChF1q8h0Z9MiQRAGjG2
- fMWNm/HQrBTDioep4Xr2GDRDEJGCPn6l+oNvcv7xw8JW+ooGaEwkYSA
+ bh=b0NmXgFAHMQpTpdbkD59IsGzK6kRpKYQFh2k66VSHuY=;
+ b=7HinOGm5uRKcYvtTBTBAR1Jb4b+mAL1cIMHpk4yEOBF4chUFADvtdaej3qrbCUYOHyfvPhPL9
+ Ze7sivJREmQALCPyNNEtf3ZHYKuq0IAFidNMXRRkVpgmfMMYcDqyN7W
 X-Developer-Key: i=guptarud@gmail.com; a=ed25519;
  pk=ETrudRugWAtOpr0OhRiheQ1lXM4Kk4KGFnBySlKDi2I=
 X-Endpoint-Received: by B4 Relay for guptarud@gmail.com/20240916 with
@@ -157,190 +158,145 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Rudraksha Gupta <guptarud@gmail.com>
 
-rk_vop only drives UCLASS_DISPLAY encoders. The RK3399 MIPI DSI driver,
-dw_mipi_dsi_rockchip, is a UCLASS_VIDEO_BRIDGE device, so it cannot be
-used.
+Make U-Boot usable on the phone without a serial console:
 
-If no display device matches the remote endpoint, look for a video
-bridge instead, and:
-
-- probe and attach it, then read the panel timings from it
-- enable it with video_bridge_set_backlight(), as stm32_ltdc does
-- skip it if it is already active, since both VOPs have an endpoint to
-  each encoder
-
-The RK3399 GRF selects which VOP feeds each DSI controller and defaults
-to VOPB, so add dw_mipi_dsi_rockchip_select_vop() and call it for MIPI
-bridges.
+- Display: drive the HX8394 MIPI-DSI panel with dw_mipi_dsi_rockchip.
+  Use the 12x22 font so bootmenu lines fit the 720 pixel wide screen.
+- Buttons: volume up/down and power act as up/down/enter.
+- USB: enable the USB-C port in the -u-boot.dtsi
+  (rk3399-pinephone-pro.dts does not enable it yet), using only its
+  USB 2.0 PHY, for UMS (eMMC, microSD) and DFU (SPI flash).
+- Boot menu: replaces the autoboot prompt. It offers booting the first
+  OS found, picking from all OSes found, UMS, DFU, reboot and power
+  off. CMD_EFICONFIG is disabled so that bootmenu does not add UEFI
+  entries for whole disks.
+- MaskROM: enable ROCKCHIP_MASKROM_IMAGE so that the defconfig also
+  builds u-boot-rockchip-maskrom.bin for "rkdeveloptool db".
 
 Signed-off-by: Rudraksha Gupta <guptarud@gmail.com>
 ---
- drivers/video/rockchip/dw_mipi_dsi_rockchip.c | 11 ++++
- drivers/video/rockchip/rk_vop.c               | 73 ++++++++++++++++++++-------
- drivers/video/rockchip/rk_vop.h               |  8 +++
- 3 files changed, 73 insertions(+), 19 deletions(-)
+ arch/arm/dts/rk3399-pinephone-pro-u-boot.dtsi | 19 +++++++++++++++++++
+ configs/pinephone-pro-rk3399_defconfig        | 17 +++++++++++++++++
+ include/configs/pinephone-pro-rk3399.h        | 12 ++++++++++--
+ 3 files changed, 46 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/video/rockchip/dw_mipi_dsi_rockchip.c b/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
-index 32fc5617b0b..f7ad21215c5 100644
---- a/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
-+++ b/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
-@@ -33,6 +33,8 @@
- #include <asm/arch-rockchip/clock.h>
- #include <asm/arch-rockchip/hardware.h>
- 
-+#include "rk_vop.h"
-+
- /*
-  * DSI wrapper registers & bit definitions
-  * Note: registers are named as in the Reference Manual
-@@ -793,6 +795,15 @@ static int dw_mipi_dsi_rockchip_get_display_timing(struct udevice *dev,
- 	return ret;
- }
- 
-+void dw_mipi_dsi_rockchip_select_vop(struct udevice *dev, int vop_id)
-+{
-+	struct dw_rockchip_dsi_priv *dsi = dev_get_priv(dev);
-+
-+	if (dsi->cdata->lcdsel_grf_reg)
-+		writel(vop_id ? dsi->cdata->lcdsel_lit : dsi->cdata->lcdsel_big,
-+		       dsi->grf + dsi->cdata->lcdsel_grf_reg);
-+}
-+
- static void dw_mipi_dsi_rockchip_config(struct dw_rockchip_dsi_priv *dsi)
- {
- 	if (dsi->cdata->lanecfg1_grf_reg)
-diff --git a/drivers/video/rockchip/rk_vop.c b/drivers/video/rockchip/rk_vop.c
-index 17dfe62c9da..c7211f49e6a 100644
---- a/drivers/video/rockchip/rk_vop.c
-+++ b/drivers/video/rockchip/rk_vop.c
-@@ -14,6 +14,7 @@
- #include <reset.h>
- #include <syscon.h>
- #include <video.h>
-+#include <video_bridge.h>
- #include <asm/global_data.h>
- #include <asm/gpio.h>
- #include <asm/io.h>
-@@ -249,6 +250,7 @@ static int rk_display_init(struct udevice *dev, ulong fbbase, ofnode ep_node)
- 	int vop_id, remote_vop_id;
- 	struct display_timing timing;
- 	struct udevice *disp;
-+	struct udevice *bridge = NULL;
- 	int ret;
- 	u32 remote_phandle;
- 	struct display_plat *disp_uc_plat;
-@@ -301,6 +303,12 @@ static int rk_display_init(struct udevice *dev, ulong fbbase, ofnode ep_node)
- 		uclass_find_device_by_ofnode(UCLASS_DISPLAY, remote, &disp);
- 		if (disp)
- 			break;
-+		if (IS_ENABLED(CONFIG_VIDEO_BRIDGE)) {
-+			uclass_find_device_by_ofnode(UCLASS_VIDEO_BRIDGE,
-+						     remote, &bridge);
-+			if (bridge)
-+				break;
-+		}
+diff --git a/arch/arm/dts/rk3399-pinephone-pro-u-boot.dtsi b/arch/arm/dts/rk3399-pinephone-pro-u-boot.dtsi
+index 7438bec4ee6..f2527394d17 100644
+--- a/arch/arm/dts/rk3399-pinephone-pro-u-boot.dtsi
++++ b/arch/arm/dts/rk3399-pinephone-pro-u-boot.dtsi
+@@ -20,3 +20,22 @@
+ 		bootph-some-ram;
  	};
- 	compat = ofnode_get_property(remote, "compatible", NULL);
- 	if (!compat) {
-@@ -326,27 +334,51 @@ static int rk_display_init(struct udevice *dev, ulong fbbase, ofnode ep_node)
- 	}
- 	debug("vop_id=%d\n", vop_id);
- 
--	disp_uc_plat = dev_get_uclass_plat(disp);
--	debug("Found device '%s', disp_uc_priv=%p\n", disp->name, disp_uc_plat);
--	if (display_in_use(disp)) {
--		debug("   - device in use\n");
--		return -EBUSY;
--	}
-+	if (disp) {
-+		disp_uc_plat = dev_get_uclass_plat(disp);
-+		debug("Found device '%s', disp_uc_priv=%p\n", disp->name,
-+		      disp_uc_plat);
-+		if (display_in_use(disp)) {
-+			debug("   - device in use\n");
-+			return -EBUSY;
-+		}
- 
--	disp_uc_plat->source_id = remote_vop_id;
--	disp_uc_plat->src_dev = dev;
-+		disp_uc_plat->source_id = remote_vop_id;
-+		disp_uc_plat->src_dev = dev;
- 
--	ret = device_probe(disp);
--	if (ret) {
--		debug("%s: device '%s' display won't probe (ret=%d)\n",
--		      __func__, dev->name, ret);
--		return ret;
--	}
-+		ret = device_probe(disp);
-+		if (ret) {
-+			debug("%s: device '%s' display won't probe (ret=%d)\n",
-+			      __func__, dev->name, ret);
-+			return ret;
-+		}
- 
--	ret = display_read_timing(disp, &timing);
--	if (ret) {
--		debug("%s: Failed to read timings\n", __func__);
--		return ret;
-+		ret = display_read_timing(disp, &timing);
-+		if (ret) {
-+			debug("%s: Failed to read timings\n", __func__);
-+			return ret;
-+		}
-+	} else {
-+		if (device_active(bridge)) {
-+			debug("   - bridge in use\n");
-+			return -EBUSY;
-+		}
+ };
 +
-+		ret = device_probe(bridge);
-+		if (ret)
-+			return ret;
++&u2phy0 {
++	status = "okay";
++};
 +
-+		if (IS_ENABLED(CONFIG_DISPLAY_ROCKCHIP_DW_MIPI) &&
-+		    vop_id == VOP_MODE_MIPI)
-+			dw_mipi_dsi_rockchip_select_vop(bridge, remote_vop_id);
++&u2phy0_otg {
++	status = "okay";
++};
 +
-+		ret = video_bridge_attach(bridge);
-+		if (ret)
-+			return ret;
++&usbdrd3_0 {
++	status = "okay";
++};
 +
-+		ret = video_bridge_get_display_timing(bridge, &timing);
-+		if (ret)
-+			return ret;
- 	}
++&usbdrd_dwc3_0 {
++	maximum-speed = "high-speed";
++	phys = <&u2phy0_otg>;
++	phy-names = "usb2-phy";
++	status = "okay";
++};
+diff --git a/configs/pinephone-pro-rk3399_defconfig b/configs/pinephone-pro-rk3399_defconfig
+index 81bc6d5400d..ba52c2a7ec0 100644
+--- a/configs/pinephone-pro-rk3399_defconfig
++++ b/configs/pinephone-pro-rk3399_defconfig
+@@ -10,6 +10,7 @@ CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3399-pinephone-pro"
+ CONFIG_DM_RESET=y
+ CONFIG_ROCKCHIP_RK3399=y
+ CONFIG_ROCKCHIP_SPI_IMAGE=y
++CONFIG_ROCKCHIP_MASKROM_IMAGE=y
+ CONFIG_TARGET_PINEPHONE_PRO_RK3399=y
+ CONFIG_SYS_LOAD_ADDR=0x800800
+ CONFIG_SF_DEFAULT_BUS=1
+@@ -19,6 +20,7 @@ CONFIG_SPL_SPI_FLASH_SUPPORT=y
+ CONFIG_SPL_SPI=y
+ CONFIG_DEBUG_UART=y
+ CONFIG_BOOTDELAY=3
++CONFIG_AUTOBOOT_MENU_SHOW=y
+ CONFIG_USE_PREBOOT=y
+ CONFIG_DEFAULT_FDT_FILE="rockchip/rk3399-pinephone-pro.dtb"
+ CONFIG_DISPLAY_BOARDINFO_LATE=y
+@@ -29,12 +31,17 @@ CONFIG_SYS_SPI_U_BOOT_OFFS=0xE0000
+ CONFIG_SPL_ATF_NO_PLATFORM_PARAM=y
+ CONFIG_TPL=y
+ CONFIG_CMD_BOOTZ=y
++CONFIG_CMD_BOOTMENU=y
++CONFIG_CMD_DFU=y
+ CONFIG_CMD_GPIO=y
+ CONFIG_CMD_GPT=y
+ CONFIG_CMD_I2C=y
+ CONFIG_CMD_MMC=y
++CONFIG_CMD_POWEROFF=y
+ CONFIG_CMD_USB=y
++CONFIG_CMD_USB_MASS_STORAGE=y
+ # CONFIG_CMD_SETEXPR is not set
++# CONFIG_CMD_EFICONFIG is not set
+ CONFIG_CMD_TIME=y
+ CONFIG_CMD_PMIC=y
+ CONFIG_CMD_REGULATOR=y
+@@ -42,8 +49,12 @@ CONFIG_SPL_OF_CONTROL=y
+ CONFIG_OF_SPL_REMOVE_PROPS="clock-names interrupt-parent assigned-clocks assigned-clock-rates assigned-clock-parents"
+ CONFIG_ENV_IS_IN_SPI_FLASH=y
+ CONFIG_ENV_RELOC_GD_ENV_ADDR=y
++CONFIG_BUTTON_REMAP_PHONE_KEYS=y
++CONFIG_BUTTON_ADC=y
++CONFIG_DFU_SF=y
+ CONFIG_ROCKCHIP_GPIO=y
+ CONFIG_SYS_I2C_ROCKCHIP=y
++CONFIG_BUTTON_KEYBOARD=y
+ CONFIG_LED=y
+ CONFIG_LED_GPIO=y
+ CONFIG_MMC_DW=y
+@@ -80,8 +91,14 @@ CONFIG_SYS_USB_EVENT_POLL_VIA_INT_QUEUE=y
+ CONFIG_USB_HOST_ETHER=y
+ CONFIG_USB_ETHER_ASIX=y
+ CONFIG_USB_ETHER_RTL8152=y
++CONFIG_USB_GADGET=y
+ CONFIG_VIDEO=y
++# CONFIG_VIDEO_FONT_8X16 is not set
++CONFIG_VIDEO_FONT_SUN12X22=y
++CONFIG_VIDEO_LCD_HIMAX_HX8394=y
+ CONFIG_DISPLAY=y
+ CONFIG_VIDEO_ROCKCHIP=y
+ CONFIG_DISPLAY_ROCKCHIP_EDP=y
++CONFIG_DISPLAY_ROCKCHIP_DW_MIPI=y
++CONFIG_VIDEO_BRIDGE=y
+ CONFIG_ERRNO_STR=y
+diff --git a/include/configs/pinephone-pro-rk3399.h b/include/configs/pinephone-pro-rk3399.h
+index 9cd44473439..ba448de63fc 100644
+--- a/include/configs/pinephone-pro-rk3399.h
++++ b/include/configs/pinephone-pro-rk3399.h
+@@ -8,9 +8,17 @@
+ #define __PINEPHONE_PRO_RK3399_H
  
- 	ret = clk_get_by_index(dev, 1, &clk);
-@@ -383,7 +415,10 @@ static int rk_display_init(struct udevice *dev, ulong fbbase, ofnode ep_node)
+ #define ROCKCHIP_DEVICE_SETTINGS \
+-		"stdin=serial,usbkbd\0" \
++		"stdin=serial,usbkbd,button-kbd\0" \
+ 		"stdout=serial,vidconsole\0" \
+-		"stderr=serial,vidconsole\0"
++		"stderr=serial,vidconsole\0" \
++		"dfu_alt_info=sf 1:0=spi-nor raw 0 0x1000000\0" \
++		"bootmenu_0=Boot OS (auto)=bootflow scan -b; bootmenu -1\0" \
++		"bootmenu_1=Select OS=bootflow scan -mbt; bootmenu -1\0" \
++		"bootmenu_2=USB Mass Storage (eMMC)=ums 0 mmc 0\0" \
++		"bootmenu_3=USB Mass Storage (microSD)=ums 0 mmc 1\0" \
++		"bootmenu_4=Flash SPI-NOR (DFU)=dfu 0\0" \
++		"bootmenu_5=Reboot=reset\0" \
++		"bootmenu_6=Power off=poweroff\0"
  
- 	rkvop_enable(dev, fbbase, 1 << l2bpp, &timing, &dclk_rst);
+ #include <configs/rk3399_common.h>
  
--	ret = display_enable(disp, 1 << l2bpp, &timing);
-+	if (disp)
-+		ret = display_enable(disp, 1 << l2bpp, &timing);
-+	else
-+		ret = video_bridge_set_backlight(bridge, 80);
- 	if (ret)
- 		return ret;
- 
-diff --git a/drivers/video/rockchip/rk_vop.h b/drivers/video/rockchip/rk_vop.h
-index eba68d87c4b..5c163ded21b 100644
---- a/drivers/video/rockchip/rk_vop.h
-+++ b/drivers/video/rockchip/rk_vop.h
-@@ -67,4 +67,12 @@ int rk_vop_bind(struct udevice *dev);
- void rk_vop_probe_regulators(struct udevice *dev,
- 			     const char * const *names, int cnt);
- 
-+/**
-+ * dw_mipi_dsi_rockchip_select_vop() - select the VOP feeding a MIPI DSI bridge
-+ *
-+ * @dev:	dw-mipi-dsi-rockchip video bridge device
-+ * @vop_id:	remote endpoint id of the VOP (0 = VOPB, 1 = VOPL)
-+ */
-+void dw_mipi_dsi_rockchip_select_vop(struct udevice *dev, int vop_id);
-+
- #endif
 
 -- 
 2.56.1
