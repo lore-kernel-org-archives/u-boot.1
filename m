@@ -1,156 +1,160 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA4DD606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 13:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC12606A33A
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 13:39:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RcdjJkG5;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=Ca1YWemS
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KXX4gMOW;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=oiM3u+Hx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A993980E43;
-	Mon, 14 Dec 2026 13:39:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E733F406F6;
+	Mon, 14 Dec 2026 13:39:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AEygn8Q-fqQu; Mon, 14 Dec 2026 13:39:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BE61080DC7
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797255555;
-	b=V95Rcvzxjiw/nsZn0MG8U2JYGy3aVZl81DtColrZgebbdQ95rGSd3lMQqvLXLR79+hyK
-	 cCI0Kom/ORdGQeB0Eq4OPCUDzzQ39E9xMY4EpcaLU5SaXEwafPvN/Lt7P3I5UYAwWyelp
-	 YX0OZGAr2ZwY7XfJO+MtPS5UY88WLt8szDmAXNj3wDlykVXZ/YF8BljoFfRap3CzLu/A6
-	 zyT2n5iAgkRX/RwoZGuG7KmiW83wFINKuLFMAYno/FAbiJ8TkKumR7kqf46xo+UJi12p8
-	 /X/cuW2r6fdv3GbEMH52Ui5TBzi9l8+ljQWw/Gv2C553yzLOPBFtTvwEc8W8KjjhX8A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Ys63TzUxXbXK; Mon, 14 Dec 2026 13:39:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0D8C240608
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797255558;
+	b=ke61nXVR6loGE4+yKgc4l8XAhIHLvQLlaZPG7NUPLpm4+pF99R6coarAfUswrTzlWHyY
+	 cVzO+pZj5zYlrMH87/pHWPJqFWxAj6D9e8RHDxOJOEnqbGZ/oBTGvn7HCmS7e3wXBUzTf
+	 d3BGddMp2r4ZSdfSxeyfuPN01qV8kuPBtiVflU1c1bCMjciS6/acxtNzO3wF2RlNeVelI
+	 jdouJPKwhNEBXnw+ZLlX0Cftz+VkdXoYtuZ5NeIDPpcF80rt2+Zphq9ek4h0QtbrE0gbo
+	 kvYEMHGl/v8xPh4/Nde7RnjL5VpCZW4CYUUJNpxV3tLAdT/uYci779mvjGjeN1U56MA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797255555;
+	c=relaxed/relaxed; t=1797255558;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=m4v6ZKqmVyrVtVTV+JF+3gb1V0hRzfESwBn9AqQ5Xrg=;
-	b=XSqXwBNVX8Iii4C+lrpXvWlf650fWoWLIILOGhTwysymGrnuhQ5uEfngKma4sNJTuR0c
-	 qTrKtvIJYHRZXeDKAsXfYCm+krapMqth+UporJY6r5ZQ06regxhZuh+0gaOb+Et+oAJN0
-	 Sq8gucaPlgJuVnmnocsIURTuRLT+y4H0liVptYdumUX4e/JxhCgyboCaC9SZzIT8YUaMD
-	 XEalqVEamDAJz6osvEgbyYDYWld9b57+0FIrnpJgWJL9LdswUPt9HfE0nx17p6dkLF65q
-	 6eu//cDCjRPklIk/PND/EcM1nqdb9HfwpPy3AzRULYSPOUhC4lLfpzMHeViDPoUAaMg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=l63FMBG1ZK6GuVTN4TSVXTcJLK6cToQjPyT6eq5bB84=;
+	b=V5vSUMsosHax9YhbQpW12VzYey5dglOb4q0755qrRPq+oQ9Q9BCxsMuxSqlPsqCOqXZR
+	 qsrmvacYU2dPwX8s2Y2c7tecFTvUlhGTWcMvCeYPM9G7oV111wTL/G1ART37gIIveLjMi
+	 TMvSr81sHkf1/Qbo6A92f86xfAhEnYXqyq/8sSEKYN/9MLqM5zPxJRjZTJqBsx/HPTuKQ
+	 QDSTUGjEujJTfBiQJ/crZ+UUJ//xOSSOmhcshr+Yk+Wu7sCjIMiXtluzB+0psn1PqJPTS
+	 pZOd3xu0V3J4nZPDu49dEduh75H2Ox5OGnzkgTeWkAW/w2jeAKplOL0Usc43rgjAqbA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797255555;
-	bh=m4v6ZKqmVyrVtVTV+JF+3gb1V0hRzfESwBn9AqQ5Xrg=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=RcdjJkG5v8iq5ye8U0EKkDiTAFCaX4JlKWnFOU364X9hYB5nC+vwOJxvGZIydnt1O
-	 Fh/zLjSte3l6gbuZwyRjkGmKsD0HiI5Xq0D5fIvBVOWmViLakZOxAz+EHksVcOZfvG
-	 XBlngqdQXe9694DUy4uMJ2oFAm4FrMdaiuialhbLrUcRxYqwyKuS4ymdYCNl4RytRy
-	 6T6ovAFZS5pcNXeyvZmeA+mT8R5RbYe2k5VSwMKVgSsy+ZE04cpMzuhasrjZ5FEZ27
-	 8RRgDo8Ppxkx95wXIFZMCUIzPlAtJaYKBvv2NisXQvryXWK499L0d4e/AiltVb2Lpt
-	 SJFVehbs34+bA==
+	d=lists.u-boot-project.org; s=default; t=1797255558;
+	bh=l63FMBG1ZK6GuVTN4TSVXTcJLK6cToQjPyT6eq5bB84=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=KXX4gMOWYPBubN2vNvw3yVFIypU+2gYM/JrzZOJIUK/knXLQVBK/ZpZqF21UF+VT1
+	 6ezs6nuFmi9ARE7v+Bg0hrOSY+StjzLrYN3Kmk1zVCfcmJ2pWl/OK35Ui0a+z4mHWh
+	 FqtSUKCreSwejshqgEmGdDvjw69mAlxDy9kyvD3Vw++IGx8S3XOj3YBjUBi9F/kaAV
+	 645Mx+MParPPfpwqdd5jKBa8xYO3JAZgTV+mWpL9hSkY46vxaiQP7ttnGnAGq3ZYXv
+	 SDFQ56mwXpoO0FQqld5+v6/j+7AksJZrXXlU0xKuvdwUeNBPc+K3SlJ3Fd3lmjHA/o
+	 31niAGAfnO3hQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BE61080DC7;
-	Mon, 14 Dec 2026 13:39:15 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0D8C240608;
+	Mon, 14 Dec 2026 13:39:18 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 4B64D372
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:08 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 80D8A762
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 2F4D5606E0
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:08 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 72B81606E0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XKyyHDXLQYKQ for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 11:07:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 724F860649
+ id p0iYlCxB5G61 for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 11:07:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 58DA660649
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=185.125.188.122
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.122;
- helo=smtp-relay-internal-0.canonical.com;
+ arc=none smtp.remote-ip=185.125.188.123
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
+ helo=smtp-relay-internal-1.canonical.com;
  envelope-from=aristo.chen@canonical.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
  header.from=canonical.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (4096-bit key,
- unprotected) header.d=canonical.com header.i=@canonical.com
- header.a=rsa-sha256 header.s=20251003 header.b=Ca1YWemS
-Received: from smtp-relay-internal-0.canonical.com
- (smtp-relay-internal-0.canonical.com [185.125.188.122])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 724F860649
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:05 +0000 (UTC)
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com
- [209.85.215.198])
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com
+ header.a=rsa-sha256 header.s=20251003 header.b=oiM3u+Hx
+Received: from smtp-relay-internal-1.canonical.com
+ (smtp-relay-internal-1.canonical.com [185.125.188.123])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 58DA660649
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:07 +0000 (UTC)
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
  (No client certificate requested)
- by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 409F93F57C
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:03 +0000 (UTC)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id BF1363F332
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:07:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20251003; t=1797246423;
- bh=m4v6ZKqmVyrVtVTV+JF+3gb1V0hRzfESwBn9AqQ5Xrg=;
- h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
- b=Ca1YWemSWdl5zXiddlPmodutBzx2ivuEByCH050yEbiWChGi8wGGHShDowyUStKO6
- sl808y6J4AnE7ZI8dddjpeoAa/98RhMHCaT55Pk9wwPt4dXhdYz6Y9w881FZaYyt7X
- /W5UGVSt3L0MioUP8sXdeNHc8ck7k7o/MvbA04PtCCvdHdPFOEiej8qWJXlZFn+Oec
- qR7mzthPryR8uQ9a09BddPLluiLwxG5iVdJ9+m3R2l9XluDlHi8C8AbKF9igOoacH1
- ddlAs/AydahkOoCQL2xFUFnPOJZnd7it1Oi32UpF9/sTsPxbmDfwwq6gqJ/DYyV150
- 3o6DdogYYd+2z/CsvYTfFmkZigKDDFPEsSGUNyodWnArxSDiMwgIYo8kHiYQ87ESjY
- pjAmJI8zGBdz0PL9gF291egGpGfUnnHUmQ0RBMSJ8XEdXdCBgy4u5CS7NJHBf7qRlz
- r3i4ssvHGZYA7xfsypNiO7PZzpsinT9MnpKqeahzx2n6jk9rOiFJ7gkv5EmEE/Ocyg
- DCHP/SrPWafGElhB9qPHuW4x70ldKnbh6s5M0DoErlTT2CA+wWXiPr2rzSicIuHkCF
- bOiG46U5BSs6HyqSiusaJLCStiPnjP0W9NgRXetA2gZUYVv20QCWMf36bQK1R1jmBc
- TYzCECAfsTFaMnuGge7qp+vk=
-Received: by mail-pg1-f198.google.com with SMTP id
- 41be03b00d2f7-cd652c0385bso1956412a12.2
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:07:03 -0800 (PST)
+ s=20251003; t=1797246425;
+ bh=l63FMBG1ZK6GuVTN4TSVXTcJLK6cToQjPyT6eq5bB84=;
+ h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+ MIME-Version;
+ b=oiM3u+Hx8yhED2rpxwHt5tItaxG0pZbtwFX6RejZLZPtT5i9dBOH8DpHkFL1O1zar
+ KuG/UBvjpQqQ49OvcJ+1AYGWjJ2K6aZc5mUI1rsDBWznRrmkx8oDM0BMJFy/AqmNxF
+ EOx/XIJdrrfj6ADeKS84kkqzrlmV27ovHri8ljVQqWeCUgCqGjOP/Uty39UZz6f7EQ
+ sSSjzJCEDPSkJEbpBogvij7ahiBV/fTERiGX2MLAXRP2DhaDdvm9Lwjit5FyFwJ1/1
+ WQPf8nYhz9htcruKNyp6Kn9uF7JFWJIV4tOnlCJO4UtJEt/uvPog5ttD8qS8Ixc3fX
+ pbdaVlFm5//iSgjCOwyWDDJi+zjhxaFU3k4uJgtnAXGqZDvb0K/rNUX//F1w4mtxCF
+ dwWTcYXeRqZ1NokgPJRW35qZCmU0vtGz4RtbOamxeroVzoVmUErrDS41o06iUNid5M
+ oM1m0OMllPeh8WHFfwQY/K4py/fi3sZOkGnYzBY1gr6eMtuKh7xnMKudCMk44fKcA3
+ MgxDiPoaPQg840xp2jD0+hCqce+TNTztxvpXqfrXi+W7uz6GIpGE4PkAn/LTIcfQ1G
+ bSZDVunlOrY40AkR6H5HkQUbiyNe5+2r56dVL69kMOATh2iVXqdyX1zAmBGR2Oon0k
+ Coh8Lk4MMKVL1fncahb3cS+A=
+Received: by mail-pl1-f198.google.com with SMTP id
+ d9443c01a7336-2f022026e60so30668675ad.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:07:05 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797246421; x=1797851221;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=m4v6ZKqmVyrVtVTV+JF+3gb1V0hRzfESwBn9AqQ5Xrg=;
- b=KW0WyX2GGo56K9h72B8O9LqmoSSHHHWB7KThLnRMdCboxpCMJjM0ShDOeDA8eF8EBc
- TXx4SiMfRXyDSQgZUHM14UqNVy8eVmUfdLsMim59sS2g/Ejz5Ho84uR45++PI4ynMC+e
- RX2HH8fAi0SR2yz3Fs54P6QIVkY9Slo1Y1DjQKkt0JDAnJMDbytSPz48bDv/A/oGFBpY
- 9sgtqyPgvm0kVfCPpf+J1CyGc4Se8MPOTRbHwPtmC5jShromvHxQBBdnowI1bo9CHSu2
- 43x+pKyJMfMkwdDK4KYMyDPfZrYLApu3UGJ1GR1YEicngMr33w7zFy+f7XnZRiiNgXGV
- 023g==
-X-Gm-Message-State: AB4q+uGIztA32n3Nj0WeauI7C1mxyRt52U66hg7JfUjzil90AYfNwqJR
- xr7GN0uGHgkhm+6yoNqamjeXbnbTy+rzRigCpnesYeKVyS5L+DBarEXf+EobqvF9GcU5wBaSUIs
- 4mRdnlI1dqlGnUpKsxWOv5MDgKxZ3umq8/gZsdUKomLq2E2y1JMh5F4ztc+HNUEvSDhztBtrezp
- ZWngMQgX8on08tqeMEKg==
-X-Gm-Gg: AZFdTZfL9jsjsp498l14zxRB3P//dSI76mjWzqM9KDlgNfjqWveNueEqs3FMmLuUTds
- mfZoOmXWUs3reqOsfRm3xFacCHihVKN4Bk2v05rMFFNOiVCfGbLFuF/nMUreg6zsaKgurktCIDr
- 3lyZJRFBCs4a05/ru0sVp/d+mUOy01CNnv60I26h97hg4fJoqvM+ieelRgq0lhXoPq9nwdMNBhH
- XwQZmu6dYSc2tSFlvg23wbTrNergelC5F9oFhhd21CmOElXIXIY72hzXj4sAglWIYb+be4KKWYL
- IosBAb03VWLPbEe/nP475B7f504PSg/xva1fNu953cUAahop5EUr5WM5CLTG7bCRuuBA3QWOYYq
- r88AHyls44K9WWRTENG22cAPeV2ulg3PY+unxMa/Rsyz3z07MaPd85H700+uQ/Q6XQ8PT87zbQT
- PoNDtfdIz5PL1wzbqHyBxXwd671sz6UErGK0uBWJ38yPl301NFQZ2Bv+ovF0x46g==
-X-Received: by 2002:a17:903:298c:b0:2db:733c:fd1f with SMTP id
- d9443c01a7336-2f4a920d7e5mr48112575ad.8.1797246421553; 
- Mon, 14 Dec 2026 03:07:01 -0800 (PST)
-X-Received: by 2002:a17:903:298c:b0:2db:733c:fd1f with SMTP id
- d9443c01a7336-2f4a920d7e5mr48112355ad.8.1797246421080; 
- Mon, 14 Dec 2026 03:07:01 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797246424; x=1797851224;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=l63FMBG1ZK6GuVTN4TSVXTcJLK6cToQjPyT6eq5bB84=;
+ b=AiZbRgbZod5kPzQ7muoMg3GPbM8tAOY2bLmVax67wCiKiKfu4qlGp//ANpOjS9G05q
+ hGmTywuL0M4Rr058P6VUzES3o1OQ6W+BbuPfocWnii55XjLI+rD1VD4dYEAcg2daJ5A8
+ LjJowsjVseq/m3ClsrwsVqPecbXP9fAn3OvK35rJpNxo3ZE/lCikrwt2vjvkzA+5F7aL
+ Hiz/AkodSQ4mHL1L63xkyRqVRnz0bY/+fp03wZVR08+ph866V49ojWP5uz2s9EFb05uy
+ VNLrOQ0CENSIFGmwV/JSkYML16KLLZmfndIFyjZHkaM41YCNI9NlO1PoZvUB5T3XjhrA
+ 5Ccw==
+X-Gm-Message-State: AB4q+uFDkoDXrTF6P53ia6e0nQuMhhgrHB39V/0DpGXMYLva/nQDt4s+
+ ZCXkn4Nq/Fle5L72CEOIRGHFjSKMBLggPydLl+kKvLlTYQRVWErQX0Y0ZrsfuKsWOlQ/m9nOszC
+ B9stwIqaayYWSG06mkjbPpVBrwBtP6YJqfx3Xoov5r5bxQ6/vE6p46co2iyndNkbRWdbWoaE69s
+ PAuSJniwi2dtjnwKkDTg==
+X-Gm-Gg: AZFdTZc326hXM7EdCAbPG2tQl8g/VHFk5Pf5jLMeaPcBhqpi6lNvU3ZNa/d/2nJqA/z
+ 5zipHC82HZFyB0r+m7JYQnf6bMZtXP8HqiWTvtSLnaFmNLdYvjEkJBvaqY3YSmdEMvRbLLFp3qN
+ li62WzoJU30+cIe0zyUgXXBFpeDad33a8wWCAcDN9X2tMOuUc/tvYQUOVrvdu/BceqB1aIAcCgf
+ jHFY/T+m88EwgYmo7GaN0ygSpmu+bk4SQrSD5K51uo2SqJ05vm8vvrG2FGcFY8IvTUWiiyyT+8k
+ 5YsWJFyYiQpl97lOcp432M+vZ4hRrLCTMqur1nOHKQVMnoemlSPBQPvr9pmdqWr3OLoH1z67fgK
+ 3tBuhlIs5vW7nGikaz1xVe3HM4sYSvYRIBsRhMzzPSgzEzsj6LZhrSW8k2B6RQA+0Cn8xEDt5tj
+ 6euAdprV4bMy52pxjbm3PHrttAm+3KzPj3VPZIPoULbP4m2k/GYV47p79kVrV/PQ==
+X-Received: by 2002:a17:902:ebc2:b0:2f3:fd5a:8c8 with SMTP id
+ d9443c01a7336-2f49acc6420mr39224605ad.26.1797246424001; 
+ Mon, 14 Dec 2026 03:07:04 -0800 (PST)
+X-Received: by 2002:a17:902:ebc2:b0:2f3:fd5a:8c8 with SMTP id
+ d9443c01a7336-2f49acc6420mr39224465ad.26.1797246423631; 
+ Mon, 14 Dec 2026 03:07:03 -0800 (PST)
 Received: from noble-uboot.lxd
  (2001-b011-3808-be6e-17b5-cbb3-cd12-603c.dynamic-ip6.hinet.net.
  [2001:b011:3808:be6e:17b5:cbb3:cd12:603c])
  by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f4b30b328fsm39323725ad.32.2026.12.14.03.06.58
+ d9443c01a7336-2f4b30b328fsm39323725ad.32.2026.12.14.03.07.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 03:07:00 -0800 (PST)
+ Mon, 14 Dec 2026 03:07:03 -0800 (PST)
 From: Aristo Chen <aristo.chen@canonical.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Rasmus Villemoes <ravi@prevas.dk>, Tom Rini <trini@konsulko.com>,
  Aristo Chen <aristo.chen@canonical.com>
-Subject: [PATCH v1 0/3] slre: keep the compiler within the code array
-Date: Sun, 13 Dec 2026 12:31:11 +0000
-Message-ID: <20261214105815.720604-1-aristo.chen@canonical.com>
+Subject: [PATCH v1 1/3] slre: check that the code fits before moving it
+Date: Sun, 13 Dec 2026 12:31:12 +0000
+Message-ID: <20261214105815.720604-2-aristo.chen@canonical.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214105815.720604-1-aristo.chen@canonical.com>
+References: <20261214105815.720604-1-aristo.chen@canonical.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -164,80 +168,95 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+X-Spam-Status: No, score=-19.3 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
 	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The regex compiler in lib/slre.c writes the compiled regex to code[],
-an array of 256 bytes in struct slre. emit() sets an error when the
-array is full, but the compiler goes on after such an error, and two
-places in it can read or write past the end of code[].
+relocate() makes room for a BRANCH or for a quantifier in front of code
+that is already compiled, by moving that code up by three or two bytes.
+It does not check that the moved code still fits in code[], and it adds
+the shift to code_size even when emit() has just refused to add the END
+because the array is full. Once a regex is too long, each further '|'
+or quantifier therefore moves more bytes and moves them further: first
+into data[], then over the other members of struct slre, code_size
+among them, and then past the end of the struct, which every caller of
+slre_compile() keeps on its stack.
 
-relocate() moves compiled code up to make room for a BRANCH or for a
-quantifier, and it does not check that the code still fits. Once a
-regex is too long, each further '|' or quantifier writes further: into
-data[], over the other members of struct slre and then past the end of
-the struct, which every caller keeps on its stack. The callers are
-setexpr, the "=~" operator of test, env grep, the lookup in the .flags
-and .callbacks lists, and board_fit_config_name_match() of the Xilinx
-boards. CONFIG_REGEX is selected by EFI_LOADER and by ARCH_K3 and is on
-by default with NET_LEGACY.
-
-To see it, give setexpr a regex of 250 dots followed by 200 stars:
+For example, 254 dots fill code[], together with the two bytes that
+slre_compile() starts with, and with 100 bars after them
 
 	=> setexpr foo sub '<regex>' X abc
 
-On sandbox built from main with CONFIG_ASAN=y, AddressSanitizer reports
-a write past the end of the struct on the stack, from the memmove() in
-relocate(). With the series, setexpr prints "Error compiling regex: RE
-is too long (code overflow)" and returns 1.
+ends in a faulting read in memmove(), called from relocate(), on
+sandbox built with CONFIG_ASAN=y and without this change. With 250 dots
+and 200 stars the same build reports a write past the end of a variable
+on the stack, again from the memmove() in relocate().
 
-- Patch 1 makes relocate() refuse a move that does not fit, with the
-  message that emit() uses. No regex that fits is rejected.
-- Patch 2 makes quantifier() look at the op in front of it only if all
-  of that op lies within the code. It could read the first bytes of
-  data[] and decrement one of them, or read bytes that are not part of
-  the code when nothing precedes the quantifier.
-- Patch 3 adds tests for both. They fail without the fixes.
+Report the regex as too long, with the message that emit() uses, when
+the moved code would not fit, and do not move it. Tell the caller as
+well, which puts its operator into the room that the move makes: with
+no move, that operator would be written up to three bytes past the end
+of code[] when the block starts at or near the end of the array.
 
-Testing:
+This does not reject any regex that fits: when a move is refused, at
+least 254 bytes of code[] are in use, counting the END that relocate()
+adds first, and slre_compile() still has three to add. A move that fits
+is done as before.
 
-- Sandbox built with CONFIG_ASAN=y, at each of the two fix commits and
-  with the whole series: "ut lib lib_slre*", "ut setexpr", "ut env" and
-  "ut hush" pass. Without CONFIG_ASAN, with the series, "ut lib" and
-  "ut cmd" pass as well.
-- A host program compiled 800000 generated regexes with lib/slre.c from
-  before the series, with patch 1 and with both fixes. On 38463 of them
-  no copy returned within 5 ms of CPU time. For the others, patch 1
-  changes nothing where the old copy returns and never asks relocate()
-  for a move that does not fit, and it rejects the rest. Patch 2
-  changes the outcome only for a quantifier with nothing in front of
-  it, where it depended on what the struct held before the call.
-- The text of lib/slre.o grows by 64 bytes for anbernic-rgxx3-rk3566
-  (arm64) and by 44 bytes for pm9261 (arm).
+Fixes: a5ecbe62c25c ("Add SLRE - Super Light Regular Expression library")
+Signed-off-by: Aristo Chen <aristo.chen@canonical.com>
+---
+ lib/slre.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-The series does not make the compiler stop at the first error, and it
-does not touch the matcher. Other problems in the compiler, such as a
-')' with no '(' that makes slre_compile() call compile() without end,
-are left for separate patches.
-
-The series is based on main (496cb67596c) and also applies to next.
-
-Aristo Chen (3):
-  slre: check that the code fits before moving it
-  slre: look at the previous op only if it is all there
-  test: slre: check long regexes and leading quantifiers
-
- lib/slre.c      | 17 +++++++---
- test/lib/slre.c | 88 +++++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 101 insertions(+), 4 deletions(-)
-
-
-base-commit: 496cb67596cf83a0c75a9ccf138c6fb4069c730f
+diff --git a/lib/slre.c b/lib/slre.c
+index 117815a6d60..5b07c476d0b 100644
+--- a/lib/slre.c
++++ b/lib/slre.c
+@@ -287,12 +287,18 @@ anyof(struct slre *r, const char **re)
+ 	r->err_str = "No closing ']' bracket";
+ }
+ 
+-static void
++static int
+ relocate(struct slre *r, int begin, int shift)
+ {
+ 	emit(r, END);
++	if (r->code_size + shift > (int)sizeof(r->code)) {
++		r->err_str = "RE is too long (code overflow)";
++		return 0;
++	}
+ 	memmove(r->code + begin + shift, r->code + begin, r->code_size - begin);
+ 	r->code_size += shift;
++
++	return 1;
+ }
+ 
+ static void
+@@ -305,7 +311,8 @@ quantifier(struct slre *r, int prev, int op)
+ 		emit(r, 1);
+ 		prev = r->code_size - 3;
+ 	}
+-	relocate(r, prev, 2);
++	if (!relocate(r, prev, 2))
++		return;
+ 	r->code[prev] = op;
+ 	set_jump_offset(r, prev + 1, prev);
+ }
+@@ -405,7 +412,8 @@ compile(struct slre *r, const char **re)
+ 			break;
+ 		case '|':
+ 			fixup_branch(r, fixup);
+-			relocate(r, branch_start, 3);
++			if (!relocate(r, branch_start, 3))
++				break;
+ 			r->code[branch_start] = BRANCH;
+ 			set_jump_offset(r, branch_start + 1, branch_start);
+ 			fixup = branch_start + 2;
 -- 
 2.43.0
 
