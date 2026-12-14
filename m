@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECD5606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 12:00:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EF9606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 12:02:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uMEDCYmf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STi83OQS
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KYic0JSu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+tL8MVr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2DF17406C3;
-	Mon, 14 Dec 2026 12:00:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9F937406C3;
+	Mon, 14 Dec 2026 12:02:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fETq1AjThYht; Mon, 14 Dec 2026 12:00:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6F98D4067A
+ id aw8R-3r9Rzqq; Mon, 14 Dec 2026 12:02:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F1F764067A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797249651;
-	b=de6yY4NFCf4VBhl7rlQj+xiW5Q7ysM2Jw23Z6jqNGzosacMHeSonD5ebqJZ/MHop6D6C
-	 7TEFDH6y7/lnqYCBNp0Ug0KCI9xizuWPJpn8BN+kIsR4vO5YMpAj/NQXMBSSfnmMeUYgn
-	 N0gmNzbh/mC5eChdUtqurYH8h1RwC31/NJABf1VNLShVZ0zsaxuLCeFuVHNASSRWodz7r
-	 lMYpbK/vcVB8hZr5yJsdQ5ZR0BlGNDQOCzVk+dj+AndKDBnfPWI2INYQSfI7MqHHJa9WW
-	 PI9n4r7Aa6EJSOOC7yTUJQc2S8HH88f1rVpc8uAQgQ652OeMlQqOloWZ0ZCgj9q7ISA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797249727;
+	b=EKQ0tWU2HSzdrjF+G82FlaZpI8qjg5ewSvH9SL03EkvKhDJA3JRm2wlgccbNpYqNhZ9c
+	 IXX1lYzfS+Ur79GFbrvApNA+li0h3uaBltUazT+5/ilPMdkjhhaw19A940A7UUiPBtcRf
+	 g8fEGI1bKgrKdkAEZeQCb3g2lqjUfVGUXmWQBzKIL9dNiXKEAfEXrD8z1e5O/3YzOJ1+6
+	 CTTGojpkuhRa1lDfXIoTt8fjIWFnsPjvY3nbLJCyhn1rfwAoBUakK+0CHp56y7D6GnZeN
+	 fIYqF2177Z1zrXlWdEYGqOdhBcduiAq3fucFr8g/zy4oPjUn5NmYdskOuftHxn5/UCA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797249651;
+	c=relaxed/relaxed; t=1797249727;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,78 +32,77 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=KjCZcsBrWBOHKhYMp3cMOXGWyjXztjjgxkNC5FxcDVk=;
-	b=jA549MQ/hM1ihC0bpImzfHbY9MQQtaEmB9qqTP6RDYtpgFBP/c2X9QTgC8VsY+jXg12a
-	 9fZC7qbQkVBrU93rxAnTpQ13B5yuXef7/8RT7DZiADQ0U7S6cAl62rqVYN4tqNUFhalNk
-	 gdmeMRS24/W9hrAUShf1Cy+NJnRacG8qoWlP13UYK5z0D3RWe3q91DcxllQV3X/JKEu1w
-	 Pv7E0SnTsDvhqkOPv8SHu6SrgVIiOIFJiafkbPUgATPW34+ECN0mb8DSsXaPiU0+XotHP
-	 OozM3P92TslvzuBYXpHIwFZayGB6taPRoTxyooZJLZn1a9N2Jgi/XQko7zXcQsqBNGg==
+	bh=yqaspL1grH+wUByjTWuaInvMtuPIMUsQyLInVoglWx4=;
+	b=Hx2Z++B3kV0TsBLZm2T4rKFqF6vo61bbnFA/8GeouzxCwsMrCOkPIuT65hlkziIJesKP
+	 KElosnUPrMrP1+oR/S2IidXGBXqi2/sM9zkSghwMbbH11Kf9mxflKNAtmQfuEaACjBZeq
+	 UTdz10jGgWmTt2j39H3c7qHE1lANmyBZ9RnO38yyOz71YsTdtP2yGWOt9ry01GcH4Uwk7
+	 Qcl2hNqmHf8s0s34mP4pRRdG/wKNBXS+yVtxKbD/aLIzSf65X+DUVxQkzHV1HAoG/QOVI
+	 kNC7cDMtVARVUxd73bJt5DwO7XxpakVp9YdqdcGxCW64o0k4dPeyb3iWJ2pVU2Fv4EA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797249651;
-	bh=KjCZcsBrWBOHKhYMp3cMOXGWyjXztjjgxkNC5FxcDVk=;
+	d=lists.u-boot-project.org; s=default; t=1797249727;
+	bh=yqaspL1grH+wUByjTWuaInvMtuPIMUsQyLInVoglWx4=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=uMEDCYmf4cbvMYL1itkjch07JOUDGCxM115G+Muz7X3JODf1KYfis1KhpAOEbkVcS
-	 92xk/+pMIi7sCCvp2DAMtt/IiZs13rXqGhIRQx4X5HD1GLHVX6FxnyTnydJ4Q4Afjk
-	 RQlZU7rGigobEPvjrLlH2CjQxV74++aaQMG6FsM11jNCLBqEj3m0ThfbQ2nO08U5Gx
-	 oF2ydmVFY+EBwaxDwjtBUQGrnUQnMUV9mR3nFjfrZYaUY5YPi4SM6ln59Jx0IFSpoV
-	 quLNpOy8zS6ZtovZvxlqFVtbtQET2zKfVUnZyHsuq/Zenk09J8PP4LH6UBJJu3uOyt
-	 TIs+YawsVCcog==
+	b=KYic0JSuLwXGfZPcywuz3QClgRDPFuUkhO1G3F++92mqel3LGJMf8SO4fluqEdbDJ
+	 zACWnw8HbrMfT+mAgxpkNclUZAmry0Ki+pELzhR83ITKggIlSzZ8tZcXitmL0TNEm5
+	 VfcOM6GYqF2jkGi2G8hNE8Reg7AtPs3ez5iztUpW6zYhkmJJRB6ktGai49+juhoNiH
+	 E2DpfpiCgpc5byJOh+aIUGVx7OiQHMa3ue3QRNKi/R3vYhPILj8TjrBp8fX19FF7rk
+	 mdoT7/jNxah1tw5xdslFn+pkFytp//Vrqbs1MhWalsstURg2wP7PlgMkvGK35bB8uP
+	 gAWYK3RDIA8AA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 6F98D4067A;
-	Mon, 14 Dec 2026 12:00:51 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D21A5D7
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:00:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F1F764067A;
+	Mon, 14 Dec 2026 12:02:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5F2BB2DF
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:02:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B82D380D80
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:00:50 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 456B4606DE
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:02:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tpntPPi0QfHI for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 12:00:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8262B80D7D
-Authentication-Results: smtp1.osuosl.org; arc=none
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jYA1Sm--Z-bx for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 12:02:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7DA0F606DB
+Authentication-Results: smtp3.osuosl.org; arc=none
  smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=ehristev@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=STi83OQS
+ header.s=k20260515 header.b=Y+tL8MVr
 Received: from tor.source.kernel.org (tor.source.kernel.org
  [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 8262B80D7D
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:00:48 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7DA0F606DB
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:02:03 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 40AE362020;
- Mon, 14 Dec 2026 12:00:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516E61F00936;
- Mon, 14 Dec 2026 12:00:43 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 3DF9A61385;
+ Mon, 14 Dec 2026 12:02:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5001C1F00936;
+ Mon, 14 Dec 2026 12:01:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797249647;
- bh=KjCZcsBrWBOHKhYMp3cMOXGWyjXztjjgxkNC5FxcDVk=;
+ s=k20260515; t=1797249723;
+ bh=yqaspL1grH+wUByjTWuaInvMtuPIMUsQyLInVoglWx4=;
  h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=STi83OQSSY2F2r4YgCmEifd3Kb5FfpCfH8x/Fz7D15Ep1STMIqUyZCvgypawR3z1P
- qoDBaF075j2E6dkV0Bpt1YyC1TP7CJzkEu9P2FI+TW4XXB8iy9Bv9E6tskBVSLag4q
- MvpZXAZvkYaYwsBF+aqI0M1rINIlO5fptJ/nf0M3GAGH8ASnVE13soVHTzhUeZEeiq
- luRQUwIRDRgpa643WhU3rt7wfmWbuQUGSwXLfVyObdq4LemY1V2iJPCfea6unqdOcX
- OlgXTnkzWvMlraqEnnNlxKTDomnZdm8ItKPXyRGfuqiFzgelvHWIOXylhN2YHUdr8Y
- fyqWXY7Be0RTg==
-Message-ID: <d5cc8d60-e202-402f-95bb-7d6b754d1975@kernel.org>
-Date: Mon, 14 Dec 2026 14:00:14 +0200
+ b=Y+tL8MVrKf3a4bg3T5Y84Twp8Hs/SrbbPyI3PXra+B1a85LiWpaNHdnAk6bdv2Kwh
+ OuivLIP+9Q3H+Z976d57mfar6e29gt5JsAVF5A2gac1Lqvh4aMjeFcZZeMhoCETERU
+ td0iYg2kLkm6IYEDK6yChJ0NZNAraqC7Serwrma00LE99MC1eZ/Giaqt30hlclSc5X
+ 7vOekMt29UKZL5NlwKwZqb/MiLesRvIWLfWa9BiCUZiXnV43fX4Ws0txmj2KxB19X4
+ QSZdv+p8uPxORtON8d+pTWtCWrh7sO5+jxb3sB7fNGWmGUVwU0AE9fI8hbJAH3L5dL
+ CIxtp8SHetATQ==
+Message-ID: <5e66b499-c314-4b74-bc4b-e228db1e04fd@kernel.org>
+Date: Mon, 14 Dec 2026 14:01:52 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 06/15] mmc: atmel-sdhci: set GCK rate based on
- compatible
+Subject: Re: [PATCH v2 01/15] arm: define ARCH_MICROCHIPSW
 To: Robert Marko <robert.marko@sartura.hr>, trini@konsulko.com,
  lukma@nabladev.com, hs@nabladev.com, peng.fan@nxp.com,
  jh80.chung@samsung.com, tanmay.kathpalia@altera.com,
@@ -111,10 +110,10 @@ To: Robert Marko <robert.marko@sartura.hr>, trini@konsulko.com,
  u-boot@lists.u-boot-project.org
 Cc: luka.perkov@sartura.hr
 References: <20261211133730.975206-1-robert.marko@sartura.hr>
- <20261211133730.975206-7-robert.marko@sartura.hr>
+ <20261211133730.975206-2-robert.marko@sartura.hr>
 Content-Language: en-US
 From: Eugen Hristev <ehristev@kernel.org>
-In-Reply-To: <20261211133730.975206-7-robert.marko@sartura.hr>
+In-Reply-To: <20261211133730.975206-2-robert.marko@sartura.hr>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -134,57 +133,50 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Robert,
+
+ARM is caps,
+
 On 12/11/26 15:36, Robert Marko wrote:
-> In order to add support for LAN969x we need to set the GCK rate based on
-> compatible instead of defaulting to 240000000 Hz as LAN969x uses only
-> 100000000 Hz.
+> Define the Microchip switch SoC architecture before the driver patches
+> that reference it. Keep the option disabled until the first SoC and
+> board support are added.
 > 
 > Signed-off-by: Robert Marko <robert.marko@sartura.hr>
 > ---
 > 
 > Changes in v2:
-> - Patch unchanged.
+> - New patch. Define ARCH_MICROCHIPSW before its driver dependencies
+>   and keep it unavailable until the LAN969x target is added.
 > 
->  drivers/mmc/atmel_sdhci.c | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
+>  arch/arm/Kconfig | 9 +++++++++
+>  1 file changed, 9 insertions(+)
 > 
-> diff --git a/drivers/mmc/atmel_sdhci.c b/drivers/mmc/atmel_sdhci.c
-> index 0b265196f02..f3a030ffde5 100644
-> --- a/drivers/mmc/atmel_sdhci.c
-> +++ b/drivers/mmc/atmel_sdhci.c
-> @@ -96,6 +96,7 @@ static int atmel_sdhci_probe(struct udevice *dev)
->  	struct mmc_uclass_priv *upriv = dev_get_uclass_priv(dev);
->  	struct atmel_sdhci_plat *plat = dev_get_plat(dev);
->  	struct sdhci_host *host = dev_get_priv(dev);
-> +	u32 gck_rate = dev_get_driver_data(dev);
->  	u32 max_clk;
->  	struct clk clk;
->  	int ret;
-> @@ -119,7 +120,7 @@ static int atmel_sdhci_probe(struct udevice *dev)
->  	if (ret)
->  		return ret;
+> diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
+> index 93a0c663043..b54e145ec2c 100644
+> --- a/arch/arm/Kconfig
+> +++ b/arch/arm/Kconfig
+> @@ -883,6 +883,15 @@ config ARCH_MEDIATEK
+>  	  Support for the MediaTek SoCs family developed by MediaTek Inc.
+>  	  Please refer to doc/README.mediatek for more information.
 >  
-> -	clk_set_rate(&clk, ATMEL_SDHC_GCK_RATE);
-> +	clk_set_rate(&clk, gck_rate);
->  
->  	max_clk = clk_get_rate(&clk);
->  	if (!max_clk)
-> @@ -163,9 +164,9 @@ static int atmel_sdhci_bind(struct udevice *dev)
->  }
->  
->  static const struct udevice_id atmel_sdhci_ids[] = {
-> -	{ .compatible = "atmel,sama5d2-sdhci" },
-> -	{ .compatible = "microchip,sam9x60-sdhci" },
-> -	{ .compatible = "microchip,sama7g5-sdhci" },
-> +	{ .compatible = "atmel,sama5d2-sdhci", .data = ATMEL_SDHC_GCK_RATE },
-> +	{ .compatible = "microchip,sam9x60-sdhci", .data = ATMEL_SDHC_GCK_RATE },
-> +	{ .compatible = "microchip,sama7g5-sdhci", .data = ATMEL_SDHC_GCK_RATE },
+> +config ARCH_MICROCHIPSW
+> +	bool "Microchip switch SoCs"
+> +	depends on n
+depends on N is wierd
 
-I remember the GCK is connected in devicetree, so it's better to request
-the rate from the clock connected, through clock API.
-is that possible ?
+Please remove it, it does not make sense to add it now and remove it in
+a later patch.
 
->  	{ }
->  };
->  
+
+
+> +	select DM
+> +	select OF_CONTROL
+> +	imply CMD_DM
+> +	help
+> +	  Support for Microchip switch SoCs.
+> +
+>  config ARCH_MMP
+>  	bool "Marvell MMP"
+>  	select ARM64
 
