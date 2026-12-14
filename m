@@ -1,117 +1,169 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B8B606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 23:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94963606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 23:22:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=n0GEkTLG;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=dEbkM+LF
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nu5qM1Qn;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KehdQsZa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C523080C76;
-	Mon, 14 Dec 2026 23:19:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E561E60AB8;
+	Mon, 14 Dec 2026 23:22:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ohUj-H_dF0EY; Mon, 14 Dec 2026 23:19:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4DEA280D47
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797290378;
-	b=b6Sq20BgqDMeQd/lIRjv9c3G7O6qqnADwjkh7ZrTmjc2+pedzOp01YMy+k574QCySvZ1
-	 WJQ6jSGhiVAJOokKZqbbeus27nnArxNaEIvS1f1Z9+eBQ0xY0NDkBVQ8sShU89j2crkA0
-	 iu75gju5yxK+nyMWPcmOI6WGiQufNTazFoKWDzeGO9z5NSkADj2h4WQV3IOrtKOFGK1v7
-	 J7u+7WXLs7D6G7jcP6QvKZ+L4g4GY6oLmlJ9lyy6v5LCl2Mbfzu94GTqB0KG+hXhkjG+R
-	 cjo4keAryXrIA+e5i9qjLcJ835ww4bkv4H85d4skaHJHDOblJnw11nFaDpZ5rqIGkXQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kNuRM5WBIHR1; Mon, 14 Dec 2026 23:22:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E0F756089A
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797290575;
+	b=HDakXL9ceJxeMc6Vu+umW2MAafElGmjlXmk481p9AOqvtBi8ZXp8+42LQG1sSvmn/1wk
+	 qOA4aCrAfkU/V+AW8DdZ/jPtZ3mxplcXcBVx5FBb1EGVi0f6RL5i2oXpzc73xvJ1o4vPM
+	 /fiUybwBSGE+jihl0bhgzMil1rgz/behb1veV432oaXwgQ1bQNdhcxGvKHokItlcXdgts
+	 tw2dibEBoTt/MzlXPuXXnW9wan72hpY+Ill2+jj6IxQgZ1pZyX9KBDlkSaqu28sfMdUZu
+	 yMHbkZEvfIgeUZV7tNQh6IjSnMb8J+l6D6F58l84hYQnKt3ke2mx8bqmVYw1b88oj8w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797290378;
+	c=relaxed/relaxed; t=1797290575;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=9LBWFg6DGOElYxr7oeDfYWQgLg+GbzMrfbSFuSSewrI=;
-	b=jp3KJSNRCX0zdZvfIAne+Hu0qG1nbWJUlI+Dcp1tXDZBIQV2jc9KTydOOxG5yeiU5hwZ
-	 mwWwl0C289OPouwS1xDgth7wD+nSN7UEtweGzQiVUU6F1683ExMgaWWU2cd4d9W1UWWPF
-	 C62foZ7fksDX0GiNA3qtAwXwD0GBf7Qmvhf4Bb4PjiGrbQ8dKxSCq5tFOE6u2xodfVtZA
-	 p46c87fkiSrc/WdFVZztdC3/csdGxDFxbmnK4pcE/Yec0a9xxaybisDWhFIDmm9gw7AVI
-	 GZSVuJQd2MEgMk90s+02o4MNzYLtzyOBJoDbHLNSBCSvDtLfLaK+MSwzGHLLLYbXI4g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=dEbkM+LF;
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=59AVNuZ6WcLxmQHJxsYYe2po7Bick+lMBi4ifKTdiqY=;
+	b=mjtfwXylR1JjC0yntadxmdKz+POjjb79/vCLvCOMa0UlWPxDezfFQWSPxQ2a33EOfiL8
+	 kL/Jn/I4BwdRq0IVMP5H2fIoVL1LLK3ydpcA+koZByDDIeJN3f5h1YQAAKPEDHI2VUeYe
+	 P2Z0jlzTqqC8QUP6jiMCCrBeCmofFA4rHhxRQRo3hNFRA4fLxWxysz7qUygbo0XbYQhqk
+	 Lr3ohcT/tTvsdj109DifNM5EGXVTyjzvRMPsV1HyhY4lXHu0pUrQRZvDoNjsZdqqvvrJL
+	 +KTePM4qIG02LdasWK7bh0yt0N9KB9AnpE65/6fOSEwXCGD6NzHfJ8HxWEoi/dvrQAA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=KehdQsZa;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797290378;
-	bh=9LBWFg6DGOElYxr7oeDfYWQgLg+GbzMrfbSFuSSewrI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797290575;
+	bh=59AVNuZ6WcLxmQHJxsYYe2po7Bick+lMBi4ifKTdiqY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=n0GEkTLGFGgSnOio8BAd/uXcTJYd4LWYqWzmg7choJKJ4UjqrEAoAiLNNKy3GLEKy
-	 Z+2DZQanm7ocBs8Rcxh0qjunJGaCG72C+ZNvP5HRJNrZoIG2P7TfbZ7Tkbh5Eu1dQZ
-	 ccgFgE5AjzvAxe1vJNhEey5J7Dhsj2pB8XxP8/wo4Z0IV5/Ol0u/gfuWoCUtLNsqrs
-	 Nr1FzCFqFJBiHaQXtDCi5hQ1WclrXKfkFQrOPPCMU3tsSBHz/JVm5kxuuNHdE5vaE7
-	 5siuY/lCyaQ/1lWT5ZEIIVjCGhBCjlM/sTWvTvV+R5noxxsehESvKX6xapBdWXY/cG
-	 3YNVuET4ZZIdA==
+	b=nu5qM1QngYqoKoznNPV6AZBrjFPJJCblZ8yfmxbwRD7/HgnjHPOu54JIxun70SM1c
+	 j3wEzaRdNBoIdFQn97u26ErRpU3Q3benalsZ50sXhHHqgqa5MSRihzA36BWy7a6rOU
+	 eOgMEuvacxN3PASAMQrihfJFlcLxz2Mb+Dx/RAeqUAdHvwYmvWNNXiA4G1PELJJJyF
+	 l+iUysJLo2czTW1gycq5Cnb9t7R78cecttSp7Hqe6T69Y6s7YMEs4YCEyLpUx5IV05
+	 9lXQwmKEpbQHa3BpprxEXEyRGtvlnvHWxQB8nWFcWrxg0nX4hk8CJ8u1YeaZGjBBKx
+	 pbXR/7ZMTyfOg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4DEA280D47;
-	Mon, 14 Dec 2026 23:19:38 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id B6C5625C
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:19:36 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E0F756089A;
+	Mon, 14 Dec 2026 23:22:54 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2010513C
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:22:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A886C80D47
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:19:36 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 11D246089A
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:22:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id T4_j_omV0y-Q for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 23:19:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0C39080C76
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a01:e0c:1:1599::10"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:e0c:1:1599::10;
- helo=smtp1-g21.free.fr; envelope-from=vjardin@free.fr; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr
- header.a=rsa-sha256 header.s=smtp-20201208 header.b=dEbkM+LF
-Received: from smtp1-g21.free.fr (smtp1-g21.free.fr [IPv6:2a01:e0c:1:1599::10])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 0C39080C76
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:19:34 +0000 (UTC)
-Received: from localhost.localdomain (unknown [91.160.0.144])
- (Authenticated sender: vjardin@free.fr)
- by smtp1-g21.free.fr (Postfix) with ESMTPSA id 60DCDB00565;
- Tue, 15 Dec 2026 00:19:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
- s=smtp-20201208; t=1797290373;
- bh=z/U9FlX57XOh8pyqeR581uBxYWdenDDMTimG7w5kUhc=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
- b=dEbkM+LFxXXbL4zXTiqFv8DS+YsQPN1c/IF59T30PH48CaiDCllNY98MuHb9vP/ND
- 3etCQwqXArGVXd0WKxU2EazQhzp+dOUd908UqRcvaNQ4pjiqhHhVMGNfD/R9uxJSR7
- phbsy+5waGmqlOVR5insXxq3B8TK2A4RqhzA/8keIZXwZSVYbVAqgrWCwmtTZ6WPfJ
- ZgVADK8pI4BHf4TXTHuATEMrrqjQux9soHZLkBLMoIQ9dHedAGGyemCNJbWFsNqTzK
- Iyfqa6D0c1CY81R79uAnIxZ94M7rVW9w2q3KVRvuujq0LIaxx7Q4xUcv0TuWqUFgCK
- 1RvpCJLxiv8bQ==
-From: Vincent Jardin <vjardin@free.fr>
-To: u-boot@lists.u-boot-project.org
-Cc: "NXP i . MX U-Boot Team" <uboot-imx@nxp.com>, Peng Fan <peng.fan@nxp.com>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>,
- Fabio Estevam <festevam@gmail.com>, Vincent Jardin <vjardin@free.fr>,
- Marek Vasut <marex@nabladev.com>, Michal Simek <michal.simek@amd.com>,
- Quentin Schulz <quentin.schulz@cherry.de>
-Subject: [PATCH v2 2/2] pinctrl: nxp: add the Layerscape RCW pad-mux driver
-Date: Tue, 15 Dec 2026 00:18:18 +0100
-Message-ID: <20261214231819.4099429-3-vjardin@free.fr>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214231819.4099429-1-vjardin@free.fr>
-References: <20261214231819.4099429-1-vjardin@free.fr>
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Y4KhVZYZyUq7 for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 23:22:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 40922605F1
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2001:4860:4864:20::31"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:4860:4864:20::31; helo=mail-oa1-x31.google.com;
+ envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
+ header.a=rsa-sha256 header.s=google header.b=KehdQsZa
+Received: from mail-oa1-x31.google.com (mail-oa1-x31.google.com
+ [IPv6:2001:4860:4864:20::31])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 40922605F1
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 23:22:51 +0000 (UTC)
+Received: by mail-oa1-x31.google.com with SMTP id
+ 586e51a60fabf-4d37b7b345cso39590fac.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 15:22:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797290570; x=1797895370;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=59AVNuZ6WcLxmQHJxsYYe2po7Bick+lMBi4ifKTdiqY=;
+ b=KehdQsZaNfJl5Vo8eu2uG0UCkaKt082yrgmzARmebWg+afr9TEDeVrHON9ZyzKyspd
+ /mZEx5CNmfU6L4Ojn8g9buiAmp+4UknIA5YP1B3lin9M8SH+frblB4b+cxHffdTOwbox
+ qVC35IDPkbrRBS9OSqVX1NyU9Upf1QlOnHmnGBbk1jHhg+6a4sWruVHGa5XVrlLMXF6Z
+ ZGfhixMVueX+/CTDosd9n8mCYyZPsZIM0xQFfYf/dlTLk6o/7M38VOoHaQoyUHaLu/K4
+ UfUAVTJz+xjBEyzca2eRi/Po3Pfh2wbxmgMGDDLRhL59lR2uxJMTmw9PaTy9StN04BWg
+ 1lUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797290570; x=1797895370;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=59AVNuZ6WcLxmQHJxsYYe2po7Bick+lMBi4ifKTdiqY=;
+ b=gJuCOhJC+PMuD27e/+2bEUvqdgGRVdkNuc8zX8WqIY4ZRJowhRgpCmeFh8Iwgb2i7E
+ ZHTMe1SNTpXt9KbjT8s+ExEeGR33k5lhl3jrddYbTQ6LZdTBJLbKlwP5u5W9ic5qZ4Zu
+ DkCtGLH+p0AnbjsmBjVFhIQ/qLEv3h40psgXNhtgVc3l85TEDbbW18zqfg9Sg1jadL1I
+ UfI2GSFuyrbkGOXPdJMs94iz1l06DzqZP4cK+XWZbyrB2L6gINACCnLGh9AITvrSKTp1
+ tbWGopTL9yyWKhjT9MZVhreM5OUrsApNtreEeN+WjX1C4PfGWp6UAGNHJ2XtX5A+lUnb
+ bNaw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHKmes04u1SxlIjJ5wmKGMbRO2KQw3jXIp79U0Bu126FrK7F06LOBwRo9p7D7cRzLtbXnCfSF0=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/2LW6q790PU9HXuFgQcyxZmnABj73Am+XFe7pKedKCMziTd0h1
+ mvnwpMrkjZ3HaCytp00wFncad5lOkwsUNG+ZLeu3Cm0W/yta9wJvH//ILvcY5cp9IBA=
+X-Gm-Gg: AZFdTZfR9vUu9TrpthRVzMPowUDZo/HciJs+3Hy4bqrLKwyxciGWjRfRUAVuU7bwH6w
+ pDyIUm6qQVNK4w1afQj95fJsioIVhxzepcwXokrDygxjlKdSI4yMUBEXCtGQ2/g97D+gNNbmIYc
+ Ll0SzvJpl6mnyJ/l4Xp3EWLP0Q5gB2p4tVUgjAolLxaNnkE3FDk+D7peOubs34GE1lCIxxLAX8r
+ NyR1+NnY6fQqC2WGXSEhpDhop/GxLxevj10YFJGQdFLq0/vQuz+HbCg3la0dM68+T4pU78JWP/0
+ wTQa7EOlcpkUUjD6wA9eh2ENDYpVJ0ugOjygQWoen3H/HxV6WJ/aVREdY9bizPrAR6rky+O4nE+
+ BOoA+EI0nIrhBjn9oLrY7SUeypDfVJmTiW36rBxDrqUe89KfCR/9ZxOax4knUxdPdrHRX8waBDv
+ XpSZslEBugQEm3ohUlsRvqhezpXAWo2FMELYn1c+3/0vhjlW5vY2ylHHk78ZaqLETbeDMj2+xwO
+ BTgOk4S3tDEeaiak7usFBmFYgfmOKbMN2j0Xmb/wpkJOhlYhq7s/mAHYZW/K8S5jSqDKmnbj/Tz
+ syZLnBfLeb6wRxFAtH17R/d78duaDkhcS3vqTT6CRyDkWJmTbgjPV1U+LfBJyRW+weCh3dAImg2
+ au496TsBE/EUWHoEK5LGq1gbf
+X-Received: by 2002:a05:6871:c306:b0:4ad:7e96:27e7 with SMTP id
+ 586e51a60fabf-50662411c68mr448726fac.22.1797290570486; 
+ Mon, 14 Dec 2026 15:22:50 -0800 (PST)
+Received: from ?IPV6:2600:8803:e7e4:500:300e:26ab:7b88:ccd9?
+ ([2600:8803:e7e4:500:300e:26ab:7b88:ccd9])
+ by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-506bc013686sm8667fac.11.2026.12.14.15.22.47
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 15:22:48 -0800 (PST)
+Message-ID: <71b7463e-9319-44c1-8c3d-d70573d9b0a0@baylibre.com>
+Date: Mon, 14 Dec 2026 17:22:46 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/7] fastboot: block: Add device selection syntax
+To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>,
+ Guillaume La Roque <glaroque@baylibre.com>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, u-boot@lists.u-boot-project.org,
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>
+Cc: Tom Rini <trini@konsulko.com>, Carlo Caione <ccaione@baylibre.com>,
+ Dmitrii Merkurev <dimorinny@google.com>, Peng Fan <peng.fan@nxp.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Julien Masson
+ <jmasson@baylibre.com>, Quentin Schulz <quentin.schulz@cherry.de>,
+ Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, Simon Glass
+ <sjg@chromium.org>, Sam Day <me@samcday.com>,
+ Francois Berder <fberder@outlook.fr>,
+ Vitor Sato Eschholz <vsatoes@baylibre.com>,
+ Pengpeng Hou <pengpeng@iscas.ac.cn>
+References: <20261214-fb_gpt-v4-0-645c4b448c2b@oss.qualcomm.com>
+ <20261214-fb_gpt-v4-2-645c4b448c2b@oss.qualcomm.com>
+Content-Language: en-US
+From: David Lechner <dlechner@baylibre.com>
+In-Reply-To: <20261214-fb_gpt-v4-2-645c4b448c2b@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -121,527 +173,147 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The LX2160A muxes its IIC, XSPI, SDHC, UART, IRQ, EVT, EC and USB pads
-from fields of the RCW, read-only in RCWSR12..14 and RCWSR27 of DCFG
-and changed at runtime through the same fields of the override
-registers in its DCSR view, which read 0 until written.
+On 12/14/26 11:07 AM, Balaji Selvanathan wrote:
+> The block backend can only look up partitions by name on the device
+> set by CONFIG_FASTBOOT_FLASH_BLOCK_DEVICE_ID, so a board with more
+> than one device on the configured interface cannot flash or erase
+> partitions on the others.
+> 
+> Do the same as the MMC backend: look up the name on the default
+> device first, and if that fails, hand it to
+> part_get_info_by_dev_and_name_or_num(). This accepts "<dev>#<partname>"
+> to select a partition by name and "<dev>:<partnum>" to select it by
+> number, the same syntax used elsewhere in the disk layer. As in the
+> MMC backend, allow_whole_dev is set, so "<dev>:0" selects the whole
+> device. Since fastboot_block_get_part_info() is shared by flash, erase
+> and getvar, all of them accept the new forms.
+> 
+> A "<dev>.<hwpart>" name leaves the device on that hardware partition.
+> Switch the default device back to hardware partition 0 before using it,
+> so that a later plain name is not looked up on an eMMC boot partition
+> selected by an earlier command.
+> 
+> Example usage:
+>   fastboot flash 1#boot boot.img  # partition "boot" on device 1
+>   fastboot erase 1:3              # partition 3 on device 1
+>   fastboot erase 1.1:0            # all of hardware partition 1 of device 1
+>   fastboot flash boot boot.img    # partition "boot" on the default device
+> 
+> Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
+> Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+> ---
+> Changes in v4:
+> - Switch the default device back to hardware partition 0 before the
+>   lookup
+> - Document that "<dev>:0" selects the whole device
+> 
+> Changes in v3:
+> - Use '#' for name lookup to match the disk layer, instead of ':'
+> - Use part_get_info_by_dev_and_name_or_num() instead of a local parser,
+>   as fb_mmc.c does
+> - Move the NULL check fix to a separate patch
+> - Mention erase and getvar in the commit message
+> 
+> Changes in v2:
+> - Newly created in v2
+> - Has only device selection syntax related changes
+> ---
+>  drivers/fastboot/fb_block.c | 38 +++++++++++++++++++++++++++++++++-----
+>  include/fb_block.h          |  6 ++++++
+>  2 files changed, 39 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/fastboot/fb_block.c b/drivers/fastboot/fb_block.c
+> index 16b94b8a0b2..9607bbfee65 100644
+> --- a/drivers/fastboot/fb_block.c
+> +++ b/drivers/fastboot/fb_block.c
+> @@ -124,6 +124,30 @@ static lbaint_t fb_block_sparse_reserve(struct sparse_storage *info,
+>  	return blkcnt;
+>  }
+>  
+> +/**
+> + * fb_block_get_default_dev() - Get the default device on hardware partition 0
+> + *
+> + * A "<dev>.<hwpart>" name leaves the device on that hardware partition, so
+> + * switch back to hardware partition 0 before using the default device.
+> + *
+> + * @interface: Block interface name
+> + * @device: Device number
+> + * Return: block device, or NULL on error
+> + */
+> +static struct blk_desc *fb_block_get_default_dev(const char *interface,
+> +						 int device)
+> +{
+> +	struct blk_desc *desc = blk_get_dev(interface, device);
+> +
+> +	if (desc && desc->hwpart) {
+> +		if (blk_dselect_hwpart(desc, 0))
+> +			return NULL;
+> +		part_init(desc);
+> +	}
+> +
+> +	return desc;
+> +}
+> +
+>  int fastboot_block_get_part_info(const char *part_name,
+>  				 struct blk_desc **dev_desc,
+>  				 struct disk_partition *part_info,
+> @@ -146,13 +170,17 @@ int fastboot_block_get_part_info(const char *part_name,
+>  		return -EINVAL;
+>  	}
+>  
+> -	*dev_desc = blk_get_dev(interface, device);
+> -	if (!*dev_desc) {
+> -		fastboot_fail("no such device", response);
+> -		return -ENODEV;
+> +	/* First try a partition name on the default device */
+> +	*dev_desc = fb_block_get_default_dev(interface, device);
 
-The Linux DTS of the LX2160A, which U-Boot shares through dts/upstream,
-drives them with pinctrl-single on the override registers since Linux
-commit 8a1365c7bbc1 ("arm64: dts: lx2160a: add pinmux and i2c gpio to
-support bus recovery"), so its first pin state clears every other field
-of the word: a board whose RCW programs a non-zero pad mux loses those
-pads at the first I2C probe.
+Sorry, I think my v3 comment about hwpart was wrong after looking at this
+again. blk_get_dev() already selects hardware partition 0 (it calls
+get_dev_hwpart(ifname, dev, 0)), so the default device is never left on a
+boot partition, and the desc->hwpart branch in fb_block_get_default_dev()
+can never run. Please double-check this and if correct, we can drop
+fb_block_get_default_dev() and the commit message paragraph about it, and
+use blk_get_dev() directly here and in patch 5.
 
-Linux has now a generic Layerscape driver for these pads, a child of the
-DCFG node with the fsl,lx2160a-rcw-pinmux binding, so let's align
-with it.
 
-In Linux every change goes through the RCW override of fsl-guts. U-Boot
-has no such driver, so the override is done here, in the same way: read
-the status register in the CCSR view of DCFG, write the override
-register in its DCSR view and wait for the status register to follow.
-
-Signed-off-by: Vincent Jardin <vjardin@free.fr>
-Link: https://lore.kernel.org/all/20261118-for-upstream-lx2160a-rcw-pinmux-v1-v8-0-d01bc837593e@free.fr/
-Link: https://lore.kernel.org/all/CAD++jL=UmhmFCZye9B8a8mqZ5UfnaERPPBo+XE8qEz7_MWKC2g@mail.gmail.com/
-
----
-
-Changes in v2:
-- Drop pad-mux field masks and the check of the override: it is
-  only called from this driver (Vladimir)
-- Build by default on LX2160A and LX2162A (Vladimir)
-
- MAINTAINERS                                  |   5 +
- drivers/pinctrl/nxp/Kconfig                  |  11 +
- drivers/pinctrl/nxp/Makefile                 |   1 +
- drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c | 424 +++++++++++++++++++
- 4 files changed, 441 insertions(+)
- create mode 100644 drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 0e099ab379b..0ce3242ad64 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1381,6 +1381,11 @@ M:	Radu Pirea <radu-nicolae.pirea@oss.nxp.com>
- S:	Maintained
- F:	drivers/net/phy/nxp-c45-tja11xx.c
- 
-+NXP LAYERSCAPE RCW PAD-MUX DRIVER
-+M:	Vincent Jardin <vjardin@free.fr>
-+S:	Maintained
-+F:	drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c
-+
- ONENAND
- #M:	Lukasz Majewski <l.majewski@majess.pl>
- S:	Orphan (Since 2017-01)
-diff --git a/drivers/pinctrl/nxp/Kconfig b/drivers/pinctrl/nxp/Kconfig
-index b2a19557a27..33ae1887486 100644
---- a/drivers/pinctrl/nxp/Kconfig
-+++ b/drivers/pinctrl/nxp/Kconfig
-@@ -165,3 +165,14 @@ config PINCTRL_VYBRID
- 	  configuration. This driver is different from the linux one,
- 	  this is a simple implementation, only parses the 'fsl,pins'
- 	  property and configure related registers.
-+
-+config PINCTRL_LAYERSCAPE_RCW
-+	bool "NXP Layerscape RCW pad-mux driver"
-+	depends on FSL_LAYERSCAPE && PINMUX
-+	default y if ARCH_LX2160A || ARCH_LX2162A
-+	help
-+	  Say Y here to mux the pads of the Layerscape SoCs at runtime. The
-+	  pads are muxed by fields of the RCW: the driver changes it in the
-+	  DCSR view of DCFG, reading the fields from the status registers in
-+	  its CCSR view. Only the LX2160A is described.
-+	  The I2C bus recovery needs it to switch the pads of a bus to GPIO.
-diff --git a/drivers/pinctrl/nxp/Makefile b/drivers/pinctrl/nxp/Makefile
-index 7f1cc5a182f..50fe056da46 100644
---- a/drivers/pinctrl/nxp/Makefile
-+++ b/drivers/pinctrl/nxp/Makefile
-@@ -12,3 +12,4 @@ obj-$(CONFIG_PINCTRL_MXS)		+= pinctrl-mxs.o
- obj-$(CONFIG_PINCTRL_VYBRID)		+= pinctrl-vf610.o
- obj-$(CONFIG_PINCTRL_IMXRT)		+= pinctrl-imxrt.o
- obj-$(CONFIG_PINCTRL_IMX_SCMI)		+= pinctrl-imx-scmi.o
-+obj-$(CONFIG_PINCTRL_LAYERSCAPE_RCW)	+= pinctrl-layerscape-rcw.o
-diff --git a/drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c b/drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c
-new file mode 100644
-index 00000000000..9f3fb7f28b6
---- /dev/null
-+++ b/drivers/pinctrl/nxp/pinctrl-layerscape-rcw.c
-@@ -0,0 +1,424 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Layerscape pad muxes: fields of the RCW, changed at runtime.
-+ *
-+ * Same binding and same tables as the Linux driver,
-+ * drivers/pinctrl/freescale/pinctrl-layerscape-rcw.c. There the RCW is
-+ * overridden through fsl-guts: U-Boot has no such driver, so the override
-+ * is done here, in the same way.
-+ *
-+ * Copyright 2026 Free Mobile - Vincent Jardin
-+ */
-+
-+#include <dm.h>
-+#include <dm/device_compat.h>
-+#include <dm/pinctrl.h>
-+#include <mapmem.h>
-+#include <asm/io.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/iopoll.h>
-+#include <linux/string.h>
-+
-+/* RCWSRn and RCWCRn are at the same offset of the two views of DCFG */
-+#define RCW_PMUX_RCWSR1		0x100
-+#define RCW_PMUX_RCW_WORDS	32
-+#define RCW_PMUX_TIMEOUT_US	20
-+#define RCW_PMUX_MAX_FUNCS	32
-+
-+struct rcw_pmux_func {
-+	const char *name;
-+	u8 val;
-+};
-+
-+struct rcw_pmux_group {
-+	const char *name;
-+	u8 rcwsr; /* one-based, as in RCWSR12 */
-+	u8 shift;
-+	u8 width;
-+	const struct rcw_pmux_func *funcs;
-+	u8 nfuncs;
-+};
-+
-+/* The pad-mux groups of a SoC, one per field of its RCW */
-+struct rcw_pmux_soc {
-+	const struct rcw_pmux_group *groups;
-+	unsigned int ngroups;
-+};
-+
-+#define RCW_PMUX_FUNC(_name, _val)	{ .name = _name, .val = _val }
-+#define RCW_PMUX_GROUP(_name, _rcwsr, _shift, _width, _funcs)		\
-+	{								\
-+		.name = _name, .rcwsr = _rcwsr,				\
-+		.shift = _shift, .width = _width,			\
-+		.funcs = _funcs, .nfuncs = ARRAY_SIZE(_funcs),		\
-+	}
-+
-+/* LX2160A: RCWSR12..14 and RCWSR27 */
-+static const struct rcw_pmux_func lx2160a_iic2_funcs[] = {
-+	RCW_PMUX_FUNC("i2c", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("flextimer", 2), RCW_PMUX_FUNC("sdhc", 6),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_iic3_funcs[] = {
-+	RCW_PMUX_FUNC("i2c", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("can", 2), RCW_PMUX_FUNC("evt", 6),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_iic5_funcs[] = {
-+	RCW_PMUX_FUNC("i2c", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("sdhc-clk", 2), RCW_PMUX_FUNC("spi", 3),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_iic6_funcs[] = {
-+	RCW_PMUX_FUNC("i2c", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("sdhc-clk", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_xspi1_funcs[] = {
-+	RCW_PMUX_FUNC("flexspi", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_sdhc1_base_funcs[] = {
-+	RCW_PMUX_FUNC("sdhc", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("spi", 2), RCW_PMUX_FUNC("sdhc-spi", 3),
-+	RCW_PMUX_FUNC("sdhc-data4", 4),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_sdhc1_dir_funcs[] = {
-+	RCW_PMUX_FUNC("sdhc", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("spi", 3), RCW_PMUX_FUNC("sdhc-data", 4),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_sdhc2_data74_funcs[] = {
-+	RCW_PMUX_FUNC("sdhc", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("i2c", 2), RCW_PMUX_FUNC("flexspi", 6),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_sdhc2_base_funcs[] = {
-+	RCW_PMUX_FUNC("sdhc", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("spi", 2), RCW_PMUX_FUNC("flexspi", 6),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_uart_funcs[] = {
-+	RCW_PMUX_FUNC("uart", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_uart1_rtscts_funcs[] = {
-+	RCW_PMUX_FUNC("uart", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("uart3", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_uart2_rtscts_funcs[] = {
-+	RCW_PMUX_FUNC("uart", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("uart4", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_irq_funcs[] = {
-+	RCW_PMUX_FUNC("irq", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_irq_flextimer_funcs[] = {
-+	RCW_PMUX_FUNC("irq", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("flextimer", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_evt_funcs[] = {
-+	RCW_PMUX_FUNC("evt", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("flextimer", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_clk_out_funcs[] = {
-+	RCW_PMUX_FUNC("clk-out", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("flextimer", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_asleep_funcs[] = {
-+	RCW_PMUX_FUNC("asleep", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("evt", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_reset_req_funcs[] = {
-+	RCW_PMUX_FUNC("reset-req", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_iic1_funcs[] = {
-+	RCW_PMUX_FUNC("i2c", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_ec1_funcs[] = {
-+	RCW_PMUX_FUNC("rgmii", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_ec2_funcs[] = {
-+	RCW_PMUX_FUNC("rgmii", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("tsec-1588", 2),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_usb_ext_funcs[] = {
-+	RCW_PMUX_FUNC("usb", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_gtx_clk_funcs[] = {
-+	RCW_PMUX_FUNC("gtx-clk", 0), RCW_PMUX_FUNC("gpio", 1),
-+};
-+
-+static const struct rcw_pmux_func lx2160a_sdhc1_ds_funcs[] = {
-+	RCW_PMUX_FUNC("sdhc", 0), RCW_PMUX_FUNC("gpio", 1),
-+	RCW_PMUX_FUNC("spi", 2),
-+};
-+
-+static const struct rcw_pmux_group lx2160a_groups[] = {
-+	/* RCWSR12 */
-+	RCW_PMUX_GROUP("iic2", 12, 0, 3, lx2160a_iic2_funcs),
-+	RCW_PMUX_GROUP("iic3", 12, 3, 3, lx2160a_iic3_funcs),
-+	RCW_PMUX_GROUP("iic4", 12, 6, 3, lx2160a_iic3_funcs),
-+	RCW_PMUX_GROUP("iic5", 12, 9, 3, lx2160a_iic5_funcs),
-+	RCW_PMUX_GROUP("iic6", 12, 12, 3, lx2160a_iic6_funcs),
-+	RCW_PMUX_GROUP("xspi1-data74", 12, 15, 3, lx2160a_xspi1_funcs),
-+	RCW_PMUX_GROUP("xspi1-data30", 12, 18, 3, lx2160a_xspi1_funcs),
-+	RCW_PMUX_GROUP("xspi1-base", 12, 21, 3, lx2160a_xspi1_funcs),
-+	RCW_PMUX_GROUP("sdhc1-base", 12, 24, 3, lx2160a_sdhc1_base_funcs),
-+	RCW_PMUX_GROUP("sdhc1-dir", 12, 27, 3, lx2160a_sdhc1_dir_funcs),
-+	/* RCWSR13 */
-+	RCW_PMUX_GROUP("sdhc2-data74", 13, 0, 3, lx2160a_sdhc2_data74_funcs),
-+	RCW_PMUX_GROUP("sdhc2-base", 13, 3, 3, lx2160a_sdhc2_base_funcs),
-+	RCW_PMUX_GROUP("uart1-soutsin", 13, 6, 3, lx2160a_uart_funcs),
-+	RCW_PMUX_GROUP("uart1-rtscts", 13, 9, 3, lx2160a_uart1_rtscts_funcs),
-+	RCW_PMUX_GROUP("uart2-soutsin", 13, 12, 3, lx2160a_uart_funcs),
-+	RCW_PMUX_GROUP("uart2-rtscts", 13, 15, 3, lx2160a_uart2_rtscts_funcs),
-+	RCW_PMUX_GROUP("irq11-8", 13, 18, 3, lx2160a_irq_funcs),
-+	RCW_PMUX_GROUP("irq7-4", 13, 21, 3, lx2160a_irq_flextimer_funcs),
-+	RCW_PMUX_GROUP("irq3-0", 13, 24, 3, lx2160a_irq_flextimer_funcs),
-+	RCW_PMUX_GROUP("evt4-3", 13, 27, 3, lx2160a_evt_funcs),
-+	/* RCWSR14 */
-+	RCW_PMUX_GROUP("evt2-0", 14, 0, 3, lx2160a_evt_funcs),
-+	RCW_PMUX_GROUP("clk-out", 14, 3, 3, lx2160a_clk_out_funcs),
-+	RCW_PMUX_GROUP("asleep", 14, 6, 3, lx2160a_asleep_funcs),
-+	RCW_PMUX_GROUP("reset-req", 14, 9, 1, lx2160a_reset_req_funcs),
-+	RCW_PMUX_GROUP("iic1", 14, 10, 1, lx2160a_iic1_funcs),
-+	/* RCWSR27 */
-+	RCW_PMUX_GROUP("ec1", 27, 0, 2, lx2160a_ec1_funcs),
-+	RCW_PMUX_GROUP("ec2", 27, 2, 2, lx2160a_ec2_funcs),
-+	RCW_PMUX_GROUP("usb-ext", 27, 4, 1, lx2160a_usb_ext_funcs),
-+	RCW_PMUX_GROUP("gtx-clk", 27, 5, 1, lx2160a_gtx_clk_funcs),
-+	RCW_PMUX_GROUP("sdhc1-ds", 27, 6, 2, lx2160a_sdhc1_ds_funcs),
-+};
-+
-+static const struct rcw_pmux_soc lx2160a_soc = {
-+	.groups = lx2160a_groups,
-+	.ngroups = ARRAY_SIZE(lx2160a_groups),
-+};
-+
-+struct rcw_pmux {
-+	const struct rcw_pmux_soc *soc;
-+	void __iomem *rcwsr; /* CCSR view of DCFG: the status registers */
-+	void __iomem *rcwcr; /* DCSR view of DCFG: the override registers */
-+	const char *funcs[RCW_PMUX_MAX_FUNCS];
-+	unsigned int nfuncs;
-+};
-+
-+static u32 rcw_pmux_group_mask(const struct rcw_pmux_group *group)
-+{
-+	return GENMASK(group->shift + group->width - 1, group->shift);
-+}
-+
-+static const struct rcw_pmux_func *
-+rcw_pmux_find_func(const struct rcw_pmux_group *group, const char *name)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < group->nfuncs; i++) {
-+		if (!strcmp(group->funcs[i].name, name))
-+			return &group->funcs[i];
-+	}
-+
-+	return NULL;
-+}
-+
-+static u32 rcw_pmux_offset(unsigned int rcwsr)
-+{
-+	return RCW_PMUX_RCWSR1 + (rcwsr - 1) * 4;
-+}
-+
-+/*
-+ * Override fields of the RCW, as fsl_guts_pmux_override() does in Linux.
-+ * The fields outside @mask keep the value the status register shows: the
-+ * override register reads 0 until written. It is written and the status
-+ * register polled until it shows the result.
-+ */
-+static int rcw_pmux_override(struct udevice *dev, unsigned int rcwsr, u32 val,
-+			     u32 mask)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+	u32 off = rcw_pmux_offset(rcwsr);
-+	u32 rcwcr, cur;
-+	int ret;
-+
-+	rcwcr = readl(pmux->rcwsr + off) & ~mask;
-+	rcwcr |= val & mask;
-+	writel(rcwcr, pmux->rcwcr + off);
-+
-+	ret = readl_poll_timeout(pmux->rcwsr + off, cur, cur == rcwcr,
-+				 RCW_PMUX_TIMEOUT_US);
-+	if (ret)
-+		dev_err(dev, "RCWSR%u reads 0x%08x after the override 0x%08x\n",
-+			rcwsr, cur, rcwcr);
-+
-+	return ret;
-+}
-+
-+/* A group is one field of the RCW: it is the pin of the pinctrl uclass */
-+static int rcw_pmux_get_pins_count(struct udevice *dev)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+
-+	return pmux->soc->ngroups;
-+}
-+
-+static const char *rcw_pmux_get_pin_name(struct udevice *dev,
-+					 unsigned int selector)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+
-+	return pmux->soc->groups[selector].name;
-+}
-+
-+static int rcw_pmux_get_functions_count(struct udevice *dev)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+
-+	return pmux->nfuncs;
-+}
-+
-+static const char *rcw_pmux_get_function_name(struct udevice *dev,
-+					      unsigned int selector)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+
-+	return pmux->funcs[selector];
-+}
-+
-+static int rcw_pmux_group_set(struct udevice *dev, unsigned int gsel,
-+			      unsigned int fsel)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+	const struct rcw_pmux_group *group = &pmux->soc->groups[gsel];
-+	const char *name = pmux->funcs[fsel];
-+	const struct rcw_pmux_func *mux;
-+	u32 mask;
-+
-+	mux = rcw_pmux_find_func(group, name);
-+	if (!mux) {
-+		dev_err(dev, "%s has no %s function\n", group->name, name);
-+		return -EINVAL;
-+	}
-+
-+	mask = rcw_pmux_group_mask(group);
-+
-+	return rcw_pmux_override(dev, group->rcwsr, field_prep(mask, mux->val),
-+				 mask);
-+}
-+
-+static int rcw_pmux_get_pin_muxing(struct udevice *dev, unsigned int selector,
-+				   char *buf, int size)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+	const struct rcw_pmux_group *group = &pmux->soc->groups[selector];
-+	unsigned int i;
-+	u32 val;
-+
-+	val = field_get(rcw_pmux_group_mask(group),
-+			readl(pmux->rcwsr + rcw_pmux_offset(group->rcwsr)));
-+	for (i = 0; i < group->nfuncs; i++) {
-+		if (group->funcs[i].val == val) {
-+			snprintf(buf, size, "%s", group->funcs[i].name);
-+			return 0;
-+		}
-+	}
-+	snprintf(buf, size, "0x%x", val);
-+
-+	return 0;
-+}
-+
-+static const struct pinctrl_ops rcw_pmux_ops = {
-+	.get_pins_count = rcw_pmux_get_pins_count,
-+	.get_pin_name = rcw_pmux_get_pin_name,
-+	.get_groups_count = rcw_pmux_get_pins_count,
-+	.get_group_name = rcw_pmux_get_pin_name,
-+	.get_functions_count = rcw_pmux_get_functions_count,
-+	.get_function_name = rcw_pmux_get_function_name,
-+	.pinmux_group_set = rcw_pmux_group_set,
-+	.get_pin_muxing = rcw_pmux_get_pin_muxing,
-+	.set_state = pinctrl_generic_set_state,
-+};
-+
-+/* The functions of the SoC, each one once, in the order of its groups */
-+static int rcw_pmux_add_functions(struct rcw_pmux *pmux)
-+{
-+	const struct rcw_pmux_soc *soc = pmux->soc;
-+	const struct rcw_pmux_group *group;
-+	unsigned int i, j, k;
-+
-+	for (i = 0; i < soc->ngroups; i++) {
-+		group = &soc->groups[i];
-+		for (j = 0; j < group->nfuncs; j++) {
-+			const char *name = group->funcs[j].name;
-+
-+			/* already added from an earlier group? */
-+			for (k = 0; k < i; k++) {
-+				if (rcw_pmux_find_func(&soc->groups[k], name))
-+					break;
-+			}
-+			if (k < i)
-+				continue;
-+
-+			if (pmux->nfuncs == RCW_PMUX_MAX_FUNCS)
-+				return -ENOSPC;
-+			pmux->funcs[pmux->nfuncs++] = name;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int rcw_pmux_probe(struct udevice *dev)
-+{
-+	struct rcw_pmux *pmux = dev_get_priv(dev);
-+	struct udevice *dcfg = dev_get_parent(dev);
-+	fdt_size_t len = RCW_PMUX_RCWSR1 + RCW_PMUX_RCW_WORDS * 4;
-+	fdt_addr_t ccsr, dcsr;
-+
-+	pmux->soc = (const struct rcw_pmux_soc *)dev_get_driver_data(dev);
-+	if (!pmux->soc)
-+		return -ENODEV;
-+
-+	/* As for fsl-guts in Linux: the CCSR, then the DCSR view of DCFG */
-+	ccsr = dev_read_addr_index(dcfg, 0);
-+	dcsr = dev_read_addr_index(dcfg, 1);
-+	if (ccsr == FDT_ADDR_T_NONE || dcsr == FDT_ADDR_T_NONE) {
-+		dev_err(dev, "the dcfg node needs its DCSR reg\n");
-+		return -ENODEV;
-+	}
-+
-+	pmux->rcwsr = map_physmem(ccsr, len, MAP_NOCACHE);
-+	pmux->rcwcr = map_physmem(dcsr, len, MAP_NOCACHE);
-+	if (!pmux->rcwsr || !pmux->rcwcr)
-+		return -ENOMEM;
-+
-+	return rcw_pmux_add_functions(pmux);
-+}
-+
-+static const struct udevice_id rcw_pmux_ids[] = {
-+	{ .compatible = "fsl,lx2160a-rcw-pinmux", .data = (ulong)&lx2160a_soc },
-+	{ }
-+};
-+
-+U_BOOT_DRIVER(layerscape_rcw_pinmux) = {
-+	.name = "layerscape-rcw-pinmux",
-+	.id = UCLASS_PINCTRL,
-+	.of_match = rcw_pmux_ids,
-+	.priv_auto = sizeof(struct rcw_pmux),
-+	.ops = &rcw_pmux_ops,
-+	.probe = rcw_pmux_probe,
-+};
--- 
-2.43.0
+> +	if (*dev_desc) {
+> +		ret = part_get_info_by_name(*dev_desc, part_name, part_info);
+> +		if (ret >= 0)
+> +			return ret;
+>  	}
+>  
+> -	ret = part_get_info_by_name(*dev_desc, part_name, part_info);
+> +	/* Then try <dev>#<partname> or <dev>:<partnum> */
+> +	ret = part_get_info_by_dev_and_name_or_num(interface, part_name,
+> +						   dev_desc, part_info, true);
+>  	if (ret < 0)
+>  		fastboot_fail("failed to get partition info", response);
+>  
+> diff --git a/include/fb_block.h b/include/fb_block.h
+> index 189c708e2f0..8bbe58d4ff9 100644
+> --- a/include/fb_block.h
+> +++ b/include/fb_block.h
+> @@ -12,6 +12,12 @@ struct disk_partition;
+>  /**
+>   * fastboot_block_get_part_info() - Lookup block partition by name
+>   *
+> + * The partition is first looked up by name on the default device. If that
+> + * fails, @part_name is parsed as "<dev>#<partname>" or "<dev>:<partnum>",
+> + * as done by part_get_info_by_dev_and_name_or_num(). "<dev>:0" selects the
+> + * whole device. The default device is switched back to hardware partition 0
+> + * before the lookup.
+> + *
+>   * @part_name: Named partition to lookup
+>   * @dev_desc: Pointer to returned blk_desc pointer
+>   * @part_info: Pointer to returned struct disk_partition
+> 
 
