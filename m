@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A34606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 21:28:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F37F606A683
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 21:38:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=m4MQ8CdY;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jXOivfI3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=b+4VPono;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=h0n+kDto
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4AE7A80D07;
-	Mon, 14 Dec 2026 21:28:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B963F80D2C;
+	Mon, 14 Dec 2026 21:38:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9kG6ljUkpVqO; Mon, 14 Dec 2026 21:28:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D831580A76
+ id 7m5ZkIzAwJ79; Mon, 14 Dec 2026 21:38:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 70F7280C6F
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797283698;
-	b=hDFhTgmwWJD8nzPBIVt9a+3tPeP2R9nT3sAy32oPxMjk44rLY/xe5w1ezACUE5xvIJ9H
-	 MbIC8WBk17cjXXUkdHIelsXhF5TDGSldMX7NplZVxwDVVZ2cA5uf6Tw1cCFGmGRki/s99
-	 9rE0Ij4NYx1aJmmCQp4RnqQzmdWTXMvxFnokU5jRZXwY6thS3LImochyu2HSnX5fa2YaA
-	 qqsd9tuCRQKrF+K0/N6/I5j3lBRf7llXtnYBes0DYefO64aqe87QX5AuU8Rl6DAq9CxWd
-	 zFf/f1b2d+JeskMkOCXx5B3w2tDaskJbRyg6IKEJiig2SeLA1OAR7Qqq4nI6baQsy+w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797284319;
+	b=OUqcO/ybhq0yCq2mXFzlLKPdd0ON8olMP6zomsBSr/binwODhS6qVQj2HdkWAfHMTGnr
+	 CwKT6JLPS0X/QgNyKB7P25VhYys0rVDoc1TWU56GZF4dIwKgKAUDJPQ8zVzrb63Q/XAxB
+	 HBRpgtmq8oHBKbbhbXy+br12bXqMq+Xf0IkxILfjECglwB90SdFraY4nF7nNkQNr/HvaI
+	 DE9XOCTjstsQ3HMqHvqrGjFPt8NxBTIvdN9Fin3+F/Fsop9WkeDA/QLPHApZmFdqBVxWg
+	 TtLFZ6/ARcQM6Lbxdw6uM9ORcEfF56bi77+6R9NRQaTRifVlUIn3DNqt9+YNxWbYz1Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797283698;
+	c=relaxed/relaxed; t=1797284319;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,135 +33,137 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=dNMXnhxSXHdRlUoYsLmE6DLsRKjvjCh/X6YPa9GhtOU=;
-	b=Qx7IYaTASF+jiSTzPPci3bEvyXbwm0HM+DLiZ5ldoMx+wTSqXuTjsiYdV3tBOQu8Jx8O
-	 e3EQg8+ROrVPPZEhUFinnal/fPCAqX1Ue1jfAH9WSV/jPYIFkWJ1QgVijFf6l8optLV4J
-	 0g72qsWRVFgo5WfHImZOrztTioSrR7OC1WotS0CFdxcRHn2XVXJNRVBD0xB3l5Gu7WxmS
-	 FGVdIsH+GxabqtGHhmWn0QdgC5CN0wvmufksrqMJQGjWwh64g95WHdCts2rK1MqeYKvQv
-	 cuviwbVuvobiTC2VheicyZGBTASrqFFXdCkBHX6egwn+OWybdJF7k9VreNyeZpFmLAA==
+	bh=kyJuW9USGb+dOihUdaOD+RpSw3MfS7fX7wBEYvO2xrI=;
+	b=UFTwiyYL0U86nzwVzOsdwzYr1i9rQUJswWgsl+exFf4QpWin6yt1zboX/oOzDFjYgAwd
+	 +8PAniDeHKlq/JTLvOC3AttvItsxjemOBtJUA3zhEjGOgVnXK104DXeRZqD8yBzHYPIjZ
+	 WHFaBJcRJy4qQTBs18FSGjwc6ZkS8Mec9X5MXebS8z2+wNPrwDuBW0tpazZqOh7ZRN5vx
+	 igowoOaeRC1iJmC8zZNFg8O0A5/bjIc+VgvSx1h6HYM9lyYx+4hQa9UHpoiI8XRENG5H9
+	 CCQBRG70iEmltkmtBj6dj0aDgWE2XS0l+8YJWtAM7NlBvT2DoJZxyNAtCzTa+3nqGSA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797283698;
-	bh=dNMXnhxSXHdRlUoYsLmE6DLsRKjvjCh/X6YPa9GhtOU=;
+	d=lists.u-boot-project.org; s=default; t=1797284319;
+	bh=kyJuW9USGb+dOihUdaOD+RpSw3MfS7fX7wBEYvO2xrI=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=m4MQ8CdYiLT1e2ay2SMPopkmdAYeVvDZPJDJJ4cE1NSQfYOwqZL4V5YG03JTP5unQ
-	 Tg+h01p1yioBae4L8S3WdFiz9ZpasZ88UzqXk/1gtJETg78z9ojm93nlXJ0Vs7g2YF
-	 Ds4vdn54n0/ZHHmLFjUX+zjWyO7YCmzC2kt6b3sJCopAtbhfVrlGOGdrm4BKei3udk
-	 729lUftJMHtN2xV9kuP58xdoiHyemgef9Qs5BDKe43/4wi2pJVXtM67r5xMM7I6RNy
-	 P3B7/x3QDxMG9MFznBPQ87qiMH/DslB4Xz1DolF4iUw/sGnTIP98qCtZ3W6DB/Q+Go
-	 i/4OZR9jj1AjQ==
+	b=b+4VPonoa82SzgoHcNQqnq+TyCjC63NMbrEQhso9/Lwy4d7HIZUdOE6MIiIThhdrX
+	 YYlAm6lQWbygs51nKrOe5I8Ev69BG1sm7MNdkWq06qkUgp5KyHMbzr7hPkiXv8mLvb
+	 dGGkMVil8D0Rt8x9ul56bmthbUoMSWXvRRUUWdJIKYoxHtFBkua4kwLSSP2CV4wNf6
+	 6qGU6sbiuw/1xOPcn8qWj1NWB6yj7i8KihvyrLxcRIB5jEFXg+vuALADDxHbeNEQhQ
+	 PmtcCYu0mEtjZmnU4RPoRTVe3FmMVHqDKKecH8QMZSV9H+Km0rMj0ID0rAVjj9N8pn
+	 y5XkNhZNr6Zgw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D831580A76;
-	Mon, 14 Dec 2026 21:28:17 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 6EDF2D3
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:28:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 70F7280C6F;
+	Mon, 14 Dec 2026 21:38:39 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id B72D5D3
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:38:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 611F6608BE
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:28:16 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id A8C0F40136
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:38:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UIsga8w_WqrB for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 21:28:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1DEFB60656
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:4860:4864:20::2d"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ff1pj759vBeA for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 21:38:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B904D4008E
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::233"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:4860:4864:20::2d; helo=mail-oa1-x2d.google.com;
+ client-ip=2607:f8b0:4864:20::233; helo=mail-oi1-x233.google.com;
  envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=jXOivfI3
-Received: from mail-oa1-x2d.google.com (mail-oa1-x2d.google.com
- [IPv6:2001:4860:4864:20::2d])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 1DEFB60656
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:28:14 +0000 (UTC)
-Received: by mail-oa1-x2d.google.com with SMTP id
- 586e51a60fabf-49429181ce9so2174112fac.0
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 13:28:14 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=h0n+kDto
+Received: from mail-oi1-x233.google.com (mail-oi1-x233.google.com
+ [IPv6:2607:f8b0:4864:20::233])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id B904D4008E
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:38:37 +0000 (UTC)
+Received: by mail-oi1-x233.google.com with SMTP id
+ 5614622812f47-53ec2cc397aso24651b6e.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 13:38:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797283694; x=1797888494;
+ d=baylibre.com; s=google; t=1797284316; x=1797889116;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=dNMXnhxSXHdRlUoYsLmE6DLsRKjvjCh/X6YPa9GhtOU=;
- b=jXOivfI36/7wkjKtUoBiDuPwmgOqOiJBKqSbMRDTuXBp7Zz8XN6vBrIO35vauHrVkm
- qB/lmMlNDB/u2P/KeIFD+GvicDB9Cx9ONskse9NVUupLhJNkCTrDfk3e9bisBmj5hSw+
- DoqWfQ8I5DCafugfLbfDe/NYyTZxuq8gTUlM/9DZW54pw0mrAGNG4cVz+aQ+biK681op
- z+7ukqj6vT368Lp0EDvPVf5ecdrIleo6b77ZUm8c50IeMwHoMSVHF+3WC6vHXhRqQTQw
- Ib2xtOd8GzHEIgA0uZOu9/qaEGChi0KikvplyhlWUTK2xAbQgYVXgVjxrzx25EXjCSJA
- AGUQ==
+ :content-type; bh=kyJuW9USGb+dOihUdaOD+RpSw3MfS7fX7wBEYvO2xrI=;
+ b=h0n+kDtoFyudCeeFe1+LYapcy1X2GN3YWjDwOQtl0CqdvE2Yi/K0Avup2R2HpKfYhJ
+ kUZL/daWZjpWC9+oSn+cA779eFimIU4mVQgSgjnvzkac0vBCY3Q4fxAdpvMSNkPqj5rG
+ RxpFyEGhUv7+bhJKxgSRr5fYFb78xQBB2sSIFOKwUJxy2UDn6LT97EUfg/gZet7uHWux
+ cjB/W0VwmK+JykVJdS2qtc16s4ibbMJo8Py1pIMHX1XHeli+Q+vgcKNoOtnVTWAckV0H
+ Q+Xr6sX8Xnw8p+GaBp4tMMycQkJvMftJPwbqhMvQ3KGIIX6oeB0YRfLM7rK/XJ9CtmIR
+ ETVA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797283694; x=1797888494;
+ d=1e100.net; s=20260707; t=1797284316; x=1797889116;
  h=content-transfer-encoding:content-type:in-reply-to:from
  :content-language:references:cc:to:subject:user-agent:mime-version
  :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=dNMXnhxSXHdRlUoYsLmE6DLsRKjvjCh/X6YPa9GhtOU=;
- b=G6gj9EVW5WGdM3I7xBCTvUqUEUCu9r+uYHFTO/DGvzWJWabP9sIJjk36xbO5kw4ehy
- LmkEBHAkUgZkyN7Mh0vdid+Ons8E/ZjRJ62ZbeECO3EtrL8klGnkrnIK6ylrNZNQREra
- +K3PNBStgGLOXxHKEWgtNbNuSylP2Oj4XiIYjsu0EEhqDaMZIc4jvjIwZmAzX81UFvcZ
- qCSBmx6A6avhAvhHiI5cLejdAYs+I5PdlEe+YfDEtSN+D76yF8TKqg45+ogOnjjkc3hR
- aK3GXOf/v8uspBA/LZiIbgIxYPa5Bcu5rLKkJg2fr1dPaMaGLJR9Vgc4n7yMG45V4y7V
- QFpw==
+ bh=kyJuW9USGb+dOihUdaOD+RpSw3MfS7fX7wBEYvO2xrI=;
+ b=rGE2Dce0uUcBErm13ccPNsEhq1fTKtO633W3cta24jmnkDI0eb6nGd3dUAGiirUUnM
+ t1hZZQED0LnN87Al6gk6XogkHoljUzXxgnAEPnDfVkJbohh2mc7+mJGqR6l+U3cG/piM
+ 69bQtC6dc6orBEsbadriZ1iyKckUlA4SiFrj5p6WSIUOlhQeuWpu5JA8Jbgl0UZXPKCv
+ nKEW3CAOe+tZj5pyTYOOAAPvXqwPeVuQ4F5MeBdg4OaBXCGcgzcD4jI2nYbM5ULwipj1
+ kLRdh0FzJgn7evVazywRFSupZMNO0XxrPdIT0YO+mcykCrsobYlcVzreHi0X65NljInr
+ /PjA==
 X-Forwarded-Encrypted: i=1;
- AL+hErERPxOPFg7fWJKtzvbGMB6DoqheUeg0K71cunB9kyivWptLg8zgd4hW6K9eRM9y82a12n+hJ3I=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z/1NeoBddQLuxe2UV4SuvU0//ksvF+EaebbzKGdoknR8OwXOdSf
- ermIPhqPNdKNQo/cIb9m7GfEkhQ9SCxrVcQ6q8/3vH5OYm/ttMYfY35swjav7FF3Ae4=
-X-Gm-Gg: AZFdTZcGtrbCdzBRJeKG8JMsYzG7FOAh2P0KE/NKsy73iouShFjokNd3wcV2pMUXJou
- p4kCF1ZVdSJ4EwsUJqubh2HqUKDUMC+kr8SgRbleABBs8BAT6fFglgKr/MiZsQiLpaQhw+rvbbO
- h0G31NB7ipy2PS09NI2rqFB3oMZKmIaWMYLrzemtiNTZlyZ97yuiWeLKExVEP4fS92h9bgPmcxP
- SU1nI4AbdeoiMxbtX673J0A6AyFChehv/RCl1siUKT/p8tphZJhGElMqlbSGfnNgNy8ioR/c+Hm
- AK9CPfwzBCYyy6qCuRPJJF8KZyx/XLdWRCn8zzmWoUNQQ0nZR4ctWxSInkW5fo2idoXGJAH8luJ
- nSCY+lwXmAT4K+HPhWpTHHD1tcZ9JGueT8UN6kpyD9UXeI6XhRQK8wX7SQu3qkSCwZX3u8FW0Ch
- jnQxOcRvbrcg52fxgsCJEyJc4WAQRers+mc01zMu6PW+5AEXocvtkz5sbZrWZz4RiZY084OOCWo
- 8ABXtCxI1NeBhnhBpOI2zTJCSuCvk53ImpjePUTZZnwOdKTYU/aCfBz2gSt+Xlm1UWLIM0U2yG9
- 2KpPLn0NuUIt5U0NYMH26A+rDqzJKukDHz9ocfR8THgrbLGgqQgNz2L9IOMdsfzUUTd/PNvkFAz
- DSJeAI7BfOnT/iann5+NWxBW/
-X-Received: by 2002:a05:6870:829f:b0:503:f0f5:fd12 with SMTP id
- 586e51a60fabf-50660c4a5a5mr150463fac.21.1797283693756; 
- Mon, 14 Dec 2026 13:28:13 -0800 (PST)
+ AL+hErEE/L00bI4gD6N4B/9kUgLAgNLGGxcxIuTeI9XcMm4qxpOPK78OP00Jl7ItU/KATxsyXoIOz+E=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9TuN0XlJ+0zSXu5I5Y4p1EF5wTqDQNfCybDLUNRCoXkkM4e6t4
+ jprRNAcUD6aGjlGpoySOeb3eLYhccnL5CkiLJk87SFCUo7WnHRIwzmqTbUnGcnIUn8M=
+X-Gm-Gg: AZFdTZdwnYpVm0RtfK+MhJZl5OIOgma3A35emcg2Wm4RqXRn1cJVUJCqZ1TU5y/siiw
+ LV3WvXqM/MSqxLjoFUOpp+tJhh8g00f3vaPNiRr6va+SxPHJwaeZhJjwCvEO2z7HVBflh78XfwM
+ bG/o7fPXvlb/PB8UiSc9/yoEbphUpBZi0Xj2/45cseXQhgwjguT94+LJNNzp2GOyrIkyg6qPPc/
+ X71CavouBgMCiOZaOevPyuZajMgX3lIoyFg70ijcGKMIQ7oRGKlvD8Gc7og1zq9PvvrqKjTxDZX
+ zgGVQAsMd0wimi3jIwN2yDXVLuQeqcv1x4YqpGguZTVEwfVmLEnQfJWr/wGU+h2RYCRUL7h5+ty
+ ceFGkdsoLjp4gqH8lfaXzeZm9LQM3CHJuqBX9Pn+OcGD2/3FndDKMPrF/lLjE5rJsubjRGxwRPh
+ qJ2Be1g9XkwL1affGpai1HdCZZ3UIO8GgIvpBYCkTSpCAJcFXnu7vhbrFproaj4GCUouEiYdS6D
+ yfnnOnIzJNuWPD3iFAZUSrNQdUsYggHgmzuGdekP5EegREL9H2+fRjtZz1zj5hucyJBUlFv7hcp
+ Bk8cldsVWaDTBfPOL2YzKI5RRwnfZ/l3adiamayp8HcUkIyxidMu71i1xg7FfiqHNB7lqsbtOyf
+ X0tW59XFeoZlteaCGO9tFmGAQZovoChrNGGIQXwJ9QXuwMQ==
+X-Received: by 2002:a05:6808:c2f3:b0:571:d998:332a with SMTP id
+ 5614622812f47-57fedd4c83dmr8334671b6e.47.1797284316202; 
+ Mon, 14 Dec 2026 13:38:36 -0800 (PST)
 Received: from ?IPV6:2600:8803:e7e4:500:300e:26ab:7b88:ccd9?
  ([2600:8803:e7e4:500:300e:26ab:7b88:ccd9])
  by smtp.gmail.com with ESMTPSA id
- 586e51a60fabf-50672e1aff7sm75077fac.10.2026.12.14.13.28.12
+ 5614622812f47-57fe7137f67sm7542753b6e.9.2026.12.14.13.38.35
  (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 14 Dec 2026 13:28:13 -0800 (PST)
-Message-ID: <bbc96d0f-9877-488e-ab91-f8191e3a1681@baylibre.com>
-Date: Mon, 14 Dec 2026 15:28:12 -0600
+ Mon, 14 Dec 2026 13:38:35 -0800 (PST)
+Message-ID: <192aa4d3-24c8-46fc-bebe-28061c2e3ef3@baylibre.com>
+Date: Mon, 14 Dec 2026 15:38:34 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] drivers: spmi: add driver for MediaTek's SPMI PMIF
-To: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
- GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>,
- u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>,
- Mateusz Kulikowski <mateusz.kulikowski@gmail.com>,
- Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>,
- Chunfeng Yun <chunfeng.yun@mediatek.com>,
- Igor Belwon <igor.belwon@mentallysanemainliners.org>,
- Julien Stephan <jstephan@baylibre.com>,
- Casey Connolly <casey.connolly@linaro.org>,
- Michael Srba <Michael.Srba@seznam.cz>, Johan Jonker <jbx6244@gmail.com>,
- Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>,
- Guodong Xu <guodong@riscstar.com>, Raymond Mao <raymond.mao@riscstar.com>,
- Joy Zou <joy.zou@nxp.com>
-References: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
- <20261210-mt8196-spmi-v2-1-430268fa8342@collabora.com>
+Subject: Re: [PATCH v3 2/6] fastboot: block: Add device selection syntax
+To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+Cc: Guillaume La Roque <glaroque@baylibre.com>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, u-boot@lists.u-boot-project.org,
+ Tanmay Kathpalia <tanmay.kathpalia@altera.com>, Tom Rini
+ <trini@konsulko.com>, Carlo Caione <ccaione@baylibre.com>,
+ Dmitrii Merkurev <dimorinny@google.com>, Peng Fan <peng.fan@nxp.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Julien Masson
+ <jmasson@baylibre.com>, Quentin Schulz <quentin.schulz@cherry.de>,
+ Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, Simon Glass
+ <sjg@chromium.org>, Sam Day <me@samcday.com>,
+ Francois Berder <fberder@outlook.fr>,
+ Vitor Sato Eschholz <vsatoes@baylibre.com>
+References: <20261115-fb_gpt-v3-0-7ddd7ef832f6@oss.qualcomm.com>
+ <20261115-fb_gpt-v3-2-7ddd7ef832f6@oss.qualcomm.com>
+ <179510771079.2216103.5715688744743238662.b4-review@b4>
+ <179683557608.2113561.5985311394595006790.b4-reply@b4>
+ <3c638623-bae5-4578-9396-ec1b8bd1e539@oss.qualcomm.com>
 Content-Language: en-US
 From: David Lechner <dlechner@baylibre.com>
-In-Reply-To: <20261210-mt8196-spmi-v2-1-430268fa8342@collabora.com>
+In-Reply-To: <3c638623-bae5-4578-9396-ec1b8bd1e539@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -171,412 +173,110 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/10/26 9:35 AM, Arnaud Ferraris wrote:
-> This driver (ported from the Linux kernel) implements 1-byte wide read
-> and write operations for the SPMI-PMIF bus found on MediaTek SoCs. It
-> currently supports MT8195 and MT8196.
-
-It looks like there are some differences between this and the Linux driver.
-If these differences are intentional, we should say why here.
-
-For example, Linux has 84c72fc05f73 ("spmi: mtk-pmif: Add workaround for
-FSM lockup/error in read operation") [1]. Do we need that in U-Boot?
-
-[1]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=84c72fc05f73
-
+On 12/14/26 11:13 AM, Balaji Selvanathan wrote:
+> Hi David,
 > 
-> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-> ---
->  drivers/spmi/Kconfig         |   7 +
->  drivers/spmi/Makefile        |   1 +
->  drivers/spmi/spmi-mtk-pmif.c | 309 +++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 317 insertions(+)
+> On 12/9/2026 10:29 PM, David Lechner wrote:
+>> On 2026-11-19 11:01 -0600, David Lechner wrote:
+>>>> The block backend can only look up partitions by name on the device
+>>>> set by CONFIG_FASTBOOT_FLASH_BLOCK_DEVICE_ID, so a board with more
+>>>> than one device on the configured interface cannot flash or erase
+>>>> partitions on the others.
+>>>>
+>>>> Do the same as the MMC backend: look up the name on the default
+>>>> device first, and if that fails, hand it to
+>>>> part_get_info_by_dev_and_name_or_num(). This accepts "<dev>#<partname>"
+>>>> to select a partition by name and "<dev>:<partnum>" to select it by
+>>>> number, the same syntax used elsewhere in the disk layer. Since
+>>>> fastboot_block_get_part_info() is shared by flash, erase and getvar,
+>>>> all of them accept the new forms.
+>>>>
+>>>> Example usage:
+>>>>    fastboot flash 1#boot boot.img  # partition "boot" on device 1
+>>>>    fastboot erase 1:3              # partition 3 on device 1
+>>>>    fastboot flash boot boot.img    # partition "boot" on the default device
+>>>>
+>>>> Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+>>>> ---
+>>>> Changes in v3:
+>>>> - Use '#' for name lookup to match the disk layer, instead of ':'
+>>>> - Use part_get_info_by_dev_and_name_or_num() instead of a local parser,
+>>>>    as fb_mmc.c does
+>>>> - Move the NULL check fix to a separate patch
+>>>> - Mention erase and getvar in the commit message
+>>>>
+>>>> Changes in v2:
+>>>> - Newly created in v2
+>>>> - Has only device selection syntax related changes
+>>>> ---
+>>>>   drivers/fastboot/fb_block.c | 12 ++++++++----
+>>>>   include/fb_block.h          |  4 ++++
+>>>>   2 files changed, 12 insertions(+), 4 deletions(-)
+>>>>
+>>>> diff --git a/drivers/fastboot/fb_block.c b/drivers/fastboot/fb_block.c
+>>>> index 16b94b8a0b2..fb0face0429 100644
+>>>> --- a/drivers/fastboot/fb_block.c
+>>>> +++ b/drivers/fastboot/fb_block.c
+>>>> @@ -146,13 +146,17 @@ int fastboot_block_get_part_info(const char *part_name,
+>>>>           return -EINVAL;
+>>>>       }
+>>>>   +    /* First try a partition name on the default device */
+>>>>       *dev_desc = blk_get_dev(interface, device);
+>>>> -    if (!*dev_desc) {
+>>>> -        fastboot_fail("no such device", response);
+>>>> -        return -ENODEV;
+>>>> +    if (*dev_desc) {
+>>>> +        ret = part_get_info_by_name(*dev_desc, part_name, part_info);
+>>>> +        if (ret >= 0)
+>>>> +            return ret;
+>>>>       }
+>>>>   -    ret = part_get_info_by_name(*dev_desc, part_name, part_info);
+>>>> +    /* Then try <dev>#<partname> or <dev>:<partnum> */
+>>>> +    ret = part_get_info_by_dev_and_name_or_num(interface, part_name,
+>>>> +                           dev_desc, part_info, true);
+>>> I have been using this patch for some work I am doing and it is quite noisy.
+>>> part_get_info_by_dev_and_name_or_num() prints for every partition:
+>>>
+>>>    ** Bad device specification scsi foo_a **
+>>>    ** Bad device specification scsi foo_a **
+>>>    Couldn't find partition scsi foo_a
+>>>
+>>> even though everything works fine. Should we only be calling this if e.g. the
+>>> name contains '#' or ':' to avoid the irrelevant error messages?
+>>>
+>>>
+>>> And second point on the same line of code. Passing true for allow_whole_dev
+>>> means that "<dev>:0" selects the whole device, not just the first partition.
+>>> None of the commit message, documentation (patch 6), or code comments mention
+>>> this. I assume this was intentional so should just be documented.
+>>>
+>>> -- 
+>>> David Lechner <dlechner@baylibre.com>
+>>>
+>> I forgot I had made this comment and that this is still outstanding, so I sent a
+>> patch to "fix" it already. :-)
+>>
+>> https://lore.kernel.org/u-boot/20261207-fastboot-multiple-flash-backends-v1-8-611b03ff70e5@baylibre.com/
 > 
-> diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
-> index f8972371150..cab82e83c24 100644
-> --- a/drivers/spmi/Kconfig
-> +++ b/drivers/spmi/Kconfig
-> @@ -27,6 +27,13 @@ config SPL_SPMI_MSM
->  	  Support SPMI bus implementation found on Qualcomm Snapdragon SoCs
->  	  in SPL.
->  
-> +config SPMI_MTK_PMIF
-> +	bool "Support MediaTek SPMI-PMIF bus"
-> +	depends on SPMI
-> +	help
-> +	  Support SPMI bus implementation found on MediaTek SoCs. This
-> +	  driver currently support the MT8195 and MT8196 SoCs.
-
-supports
-
-making it a bullet list makes it easy to add more targets in the future if
-that is a possibility.
-
-> +
->  config SPMI_SANDBOX
->  	bool "Support for Sandbox SPMI bus"
->  	depends on SPMI
-> diff --git a/drivers/spmi/Makefile b/drivers/spmi/Makefile
-> index 8cb93c820e0..016a8e6b734 100644
-> --- a/drivers/spmi/Makefile
-> +++ b/drivers/spmi/Makefile
-> @@ -4,4 +4,5 @@
->  
->  obj-$(CONFIG_$(PHASE_)SPMI)  += spmi-uclass.o
->  obj-$(CONFIG_$(PHASE_)SPMI_MSM) += spmi-msm.o
-> +obj-$(CONFIG_SPMI_MTK_PMIF) += spmi-mtk-pmif.o
->  obj-$(CONFIG_SPMI_SANDBOX) += spmi-sandbox.o
-> diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
-> new file mode 100644
-> index 00000000000..603efd8ee86
-> --- /dev/null
-> +++ b/drivers/spmi/spmi-mtk-pmif.c
-> @@ -0,0 +1,309 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2021 MediaTek Inc.
-> + * Copyright (c) 2025-2026 Collabora Ltd
-> + * Authors: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> + *          Arnaud Ferraris <arnaud.ferraris@collabora.com>
-> + */
-> +
-> +#include <asm/io.h>
-> +#include <clk.h>
-> +#include <dm.h>
-> +#include <dm/device_compat.h>
-> +#include <dm/device-internal.h>
-> +#include <linux/iopoll.h>
-> +#include <spmi/spmi.h>
-
-missing <linux/bitops.h> for BIT() and <linux/errno.h> for EINVAL.
-
-> +
-> +#define SWINF_IDLE		0x00
-> +#define SWINF_WFVLDCLR		0x06
-> +#define GET_SWINF(x)		(((x) >> 1) & 0x7)
-> +
-> +#define PMIF_CMD_EXT_REG_LONG	3
-> +
-> +#define PMIF_DELAY_US		2
-> +#define PMIF_TIMEOUT_US		(10 * 1000)
-> +
-> +#define PMIF_CHAN_OFFSET	0x5
-> +
-> +struct ch_reg {
-> +	u32 ch_sta;
-> +	u32 wdata;
-> +	u32 rdata;
-> +	u32 ch_send;
-> +	u32 ch_rdy;
-> +};
-> +
-> +struct pmif_data {
-> +	const u32 *regs;
-> +	u32 soc_chan;
-
-> +	u8 spmi_ver;
-> +	u32 num_spmi_buses;
-
-I don't see where these 2 fields are used. Can we drop them?
-
-> +};
-> +
-> +struct pmif_bus {
-> +	void __iomem *base;
-> +	struct ch_reg chan;
-> +	const struct pmif_data *data;
-> +	struct clk_bulk clks;
-> +};
-> +
-> +enum pmif_regs {
-> +	PMIF_SWINF_0_STA,
-> +	PMIF_SWINF_0_WDATA_31_0,
-> +	PMIF_SWINF_0_RDATA_31_0,
-> +	PMIF_SWINF_0_ACC,
-> +	PMIF_SWINF_0_VLD_CLR,
-> +	PMIF_SWINF_1_STA,
-> +	PMIF_SWINF_1_WDATA_31_0,
-> +	PMIF_SWINF_1_RDATA_31_0,
-> +	PMIF_SWINF_1_ACC,
-> +	PMIF_SWINF_1_VLD_CLR,
-> +	PMIF_SWINF_2_STA,
-> +	PMIF_SWINF_2_WDATA_31_0,
-> +	PMIF_SWINF_2_RDATA_31_0,
-> +	PMIF_SWINF_2_ACC,
-> +	PMIF_SWINF_2_VLD_CLR,
-> +	PMIF_SWINF_3_STA,
-> +	PMIF_SWINF_3_WDATA_31_0,
-> +	PMIF_SWINF_3_RDATA_31_0,
-> +	PMIF_SWINF_3_ACC,
-> +	PMIF_SWINF_3_VLD_CLR,};
-
-missing newline for closing brace
-
-> +
-> +static const u32 mt8195_regs[] = {
-> +	[PMIF_SWINF_0_ACC] = 0x0800,
-> +	[PMIF_SWINF_0_WDATA_31_0] = 0x0804,
-> +	[PMIF_SWINF_0_RDATA_31_0] = 0x0814,
-> +	[PMIF_SWINF_0_VLD_CLR] = 0x0824,
-> +	[PMIF_SWINF_0_STA] = 0x0828,
-> +	[PMIF_SWINF_1_ACC] = 0x0840,
-> +	[PMIF_SWINF_1_WDATA_31_0] = 0x0844,
-> +	[PMIF_SWINF_1_RDATA_31_0] = 0x0854,
-> +	[PMIF_SWINF_1_VLD_CLR] = 0x0864,
-> +	[PMIF_SWINF_1_STA] = 0x0868,
-> +	[PMIF_SWINF_2_ACC] = 0x0880,
-> +	[PMIF_SWINF_2_WDATA_31_0] = 0x0884,
-> +	[PMIF_SWINF_2_RDATA_31_0] = 0x0894,
-> +	[PMIF_SWINF_2_VLD_CLR] = 0x08A4,
-> +	[PMIF_SWINF_2_STA] = 0x08A8,
-> +	[PMIF_SWINF_3_ACC] = 0x08C0,
-> +	[PMIF_SWINF_3_WDATA_31_0] = 0x08C4,
-> +	[PMIF_SWINF_3_RDATA_31_0] = 0x08D4,
-> +	[PMIF_SWINF_3_VLD_CLR] = 0x08E4,
-> +	[PMIF_SWINF_3_STA] = 0x08E8,
-> +};
-> +
-> +static u32 pmif_readl(struct pmif_bus *pbus, enum pmif_regs reg)
-> +{
-> +	return readl(pbus->base + pbus->data->regs[reg]);
-> +}
-> +
-> +static void pmif_writel(struct pmif_bus *pbus, u32 val, enum pmif_regs reg)
-> +{
-> +	writel(val, pbus->base + pbus->data->regs[reg]);
-> +}
-> +
-> +static bool pmif_is_fsm_vldclr(struct pmif_bus *pbus)
-> +{
-> +	u32 reg_rdata = pmif_readl(pbus, pbus->chan.ch_sta);
-> +
-> +	return GET_SWINF(reg_rdata) == SWINF_WFVLDCLR;
-> +}
-> +
-> +static int mtk_spmi_bus_read(struct udevice *dev, int sid, int pid, int reg)
-> +{
-> +	struct pmif_bus *pbus = dev_get_priv(dev);
-> +	struct ch_reg *inf_reg;
-> +	int ret, data;
-> +	u32 cmd;
-> +
-> +	/* Check for argument validation. */
-> +	if (sid & ~0xf) {
-> +		dev_err(dev, "exceed the max slv id\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	/* Wait for Software Interface FSM state to be IDLE. */
-> +	inf_reg = &pbus->chan;
-> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
-> +				       data, GET_SWINF(data) == SWINF_IDLE,
-> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
-> +	if (ret < 0) {
-> +		/* set channel ready if the data has transferred */
-> +		if (pmif_is_fsm_vldclr(pbus))
-> +			pmif_writel(pbus, 1, inf_reg->ch_rdy);
-> +		dev_err(dev, "failed to wait for SWINF_IDLE\n");
-> +		return ret;
-> +	}
-> +
-> +	/* Send the command. */
-> +	cmd = (PMIF_CMD_EXT_REG_LONG << 30) | (sid << 24) | reg;
-> +	pmif_writel(pbus, cmd, inf_reg->ch_send);
-> +
-> +	/*
-> +	 * Wait for Software Interface FSM state to be WFVLDCLR,
-> +	 * read the data and clear the valid flag.
-> +	 */
-> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
-> +				       data, GET_SWINF(data) == SWINF_WFVLDCLR,
-> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
-> +	if (ret < 0) {
-> +		dev_err(dev, "failed to wait for SWINF_WFVLDCLR\n");
-> +		return ret;
-> +	}
-> +
-> +	data = (int)(pmif_readl(pbus, inf_reg->rdata) & 0xff);
-> +	pmif_writel(pbus, 1, inf_reg->ch_rdy);
-> +
-> +	return data;
-> +}
-> +
-> +static int mtk_spmi_bus_write(struct udevice *dev, int sid, int pid, int reg, u8 val)
-> +{
-> +	struct pmif_bus *pbus = dev_get_priv(dev);
-> +	struct ch_reg *inf_reg;
-> +	int ret;
-> +	u32 data, cmd;
-> +
-> +	/* Check for argument validation. */
-> +	if (unlikely(sid & ~0xf)) {
-> +		dev_err(dev, "exceed the max slv id\n");
-> +		return -EINVAL;
-> +	}
-
-Should we check reg as well?
-
-> +
-> +	/* Wait for Software Interface FSM state to be IDLE. */
-> +	inf_reg = &pbus->chan;
-> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
-> +				       data, GET_SWINF(data) == SWINF_IDLE,
-> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
-> +	if (ret < 0) {
-> +		/* set channel ready if the data has transferred */
-> +		if (pmif_is_fsm_vldclr(pbus))
-> +			pmif_writel(pbus, 1, inf_reg->ch_rdy);
-> +		dev_err(dev, "failed to wait for SWINF_IDLE\n");
-> +		return ret;
-> +	}
-> +
-> +	pmif_writel(pbus, (u32)val, inf_reg->wdata);
-> +
-> +	/* Send the command. */
-> +	cmd = (PMIF_CMD_EXT_REG_LONG << 30) | BIT(29) | (sid << 24) | reg;
-> +	pmif_writel(pbus, cmd, inf_reg->ch_send);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct pmif_data mt8195_pmif_data = {
-> +	.regs = mt8195_regs,
-> +	.soc_chan = 2,
-> +};
-> +
-> +static const struct pmif_data mt8196_pmif_data = {
-> +	.regs = mt8195_regs,
-> +	.soc_chan = 2,
-> +	.spmi_ver = 2,
-> +	.num_spmi_buses = 2,
-> +};
-> +
-> +static int mtk_spmi_bus_probe(struct udevice *dev)
-> +{
-> +	struct pmif_data *drv_data = (struct pmif_data *)dev_get_driver_data(dev);
-> +	struct pmif_bus *pbus = dev_get_priv(dev);
-> +	u32 chan_offset;
-> +	int ret;
-> +
-> +	pbus->data = drv_data;
-> +	chan_offset = PMIF_CHAN_OFFSET * pbus->data->soc_chan;
-> +	pbus->chan.ch_sta = PMIF_SWINF_0_STA + chan_offset;
-> +	pbus->chan.wdata = PMIF_SWINF_0_WDATA_31_0 + chan_offset;
-> +	pbus->chan.rdata = PMIF_SWINF_0_RDATA_31_0 + chan_offset;
-> +	pbus->chan.ch_send = PMIF_SWINF_0_ACC + chan_offset;
-> +	pbus->chan.ch_rdy = PMIF_SWINF_0_VLD_CLR + chan_offset;
-> +
-> +	pbus->base = devfdt_remap_addr_name(dev, "pmif");
-
-I think usually we use dev_remap_addr_name() for this rather than assuming
-flat tree.
-
-> +	if (!pbus->base) {
-> +		dev_err(dev, "Failed to map PMIF address\n");
-> +		return -EINVAL;
-> +	}
-> +
-> +	ret = clk_get_bulk(dev, &pbus->clks);
-> +	if (ret < 0) {
-> +		dev_err(dev, "Failed to get clocks\n");
-> +		return ret;
-> +	}
-> +
-> +	ret = clk_enable_bulk(&pbus->clks);
-> +	if (ret) {
-> +		dev_err(dev, "Failed to enable clocks\n");
-> +		return ret;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct udevice_id mtk_spmi_bus_match_table[] = {
-> +	{
-> +		.compatible = "mediatek,mt8195-spmi",
-> +		.data = (unsigned long)&mt8195_pmif_data,
-> +	}, {
-> +		/* sentinel */
-> +	},
-> +};
-> +
-
-static const
-> +struct dm_spmi_ops mtk_spmi_bus_ops = {
-> +	.read = mtk_spmi_bus_read,
-> +	.write = mtk_spmi_bus_write,
-> +};
-> +
-> +U_BOOT_DRIVER(mtk_spmi_bus) = {
-> +	.name = "mtk-spmi-bus",
-> +	.id = UCLASS_SPMI,
-> +	.ops = &mtk_spmi_bus_ops,
-> +	.probe = mtk_spmi_bus_probe,
-> +	.of_match = mtk_spmi_bus_match_table,
-> +	.priv_auto = sizeof(struct pmif_bus),
-> +};
-> +
-> +/*
-> + * Note: This driver doesn't implement nor make use of any feature of the SPMI
-> + * arbiter. Instead it only processes the arbiter node in order to bind the
-> + * child busses to the relevant driver.
-> + */
-> +static int mtk_spmi_arb_bind(struct udevice *dev)
-> +{
-> +	struct pmif_data *drv_data = (struct pmif_data *)dev_get_driver_data(dev);
-> +	struct driver *drv = DM_DRIVER_GET(mtk_spmi_bus);
-> +	ofnode child, node = dev_ofnode(dev);
-> +	int ret;
-> +
-> +	ofnode_for_each_subnode(child, node) {
-> +		if (!ofnode_name_eq(child, "spmi"))
-> +			continue;
-
-Should we also have this check?
-
-		if (!ofnode_is_enabled(child))
-			continue;
-
-> +
-> +		/* Bind the subnode to the mtk-spmi-bus driver */
-> +		ret = device_bind_with_driver_data(dev, drv, ofnode_get_name(child),
-> +						   (ulong)drv_data, child, NULL);
-> +		if (ret) {
-> +			dev_err(dev, "Error binding '%s' to driver '%s': %d\n",
-> +				ofnode_get_name(child), drv->name, ret);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct udevice_id mtk_spmi_arb_match_table[] = {
-> +	{
-> +		.compatible = "mediatek,mt8196-spmi",
-> +		.data = (unsigned long)&mt8196_pmif_data,
-> +	}, {
-> +		/* sentinel */
-> +	},
-> +};
-> +
-> +U_BOOT_DRIVER(mtk_spmi_arb) = {
-> +	.name = "mtk-spmi-arb",
-> +	.id = UCLASS_SPMI,
-
-This is the arbiter, it doesn't provide SPMI function. Perhaps UCLASS_NOP
-is better here?
-
-> +	.bind = mtk_spmi_arb_bind,
-> +	.of_match = mtk_spmi_arb_match_table,
-> +};
+> Sorry, was not able to address the comments for this series and now able to address it.
 > 
+> Yes, it makes sense to call part_get_info_by_dev_and_name_or_num only when the name contains ":" or "#". Went through your patch and it does the job.
+> 
+> Thanks,
+> 
+> Balaji
+> 
+>>
+
+
+I should have been more clear with my last reply. I meant that you should
+fix up your patch so that my patch is not needed on top of it. 
 
