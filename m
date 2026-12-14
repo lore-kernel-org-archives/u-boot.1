@@ -2,29 +2,29 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15D86606A32C
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 11:15:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87E64606A33A
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 11:15:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HOgM8znn;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=anZoyrJy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OmUp+e18
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=diqwBqBF;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pYNr6cxT;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SYdRc/go
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A5FEF6072B;
-	Mon, 14 Dec 2026 11:15:50 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BBAB660678;
+	Mon, 14 Dec 2026 11:15:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RHy6fq1NE8l0; Mon, 14 Dec 2026 11:15:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C077C60724
+ id FXTq77-XznMM; Mon, 14 Dec 2026 11:15:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CFDD26072C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797246949;
-	b=FSMETCRT6wEeFHEgZUtGjcADqW2mk6DiusDbS9HChgcN5pLyR2YgAR14/TrWlx5qNmgY
-	 KIGPtGiznjPAAI8PTZ0t2Ye/OrkERrP3L9pr6iLNP8PAa8asV4jkQgawXUkubGgoklrvq
-	 P59jAMS+JzIAR0P8CQt1TMqTGdLZyFeZ7bnJQ89bb82QdrYtwIZMvjEGIWYnz4i6s80YH
-	 K3PojqScLsDMAKLWDrNPXLVZneu+Ch2D3LWmMDy0a3d4pXkCpsBUpcCWIKYWX5ycNNM7n
-	 4HewFKxUgRKBU726LBWnMd8cZlvYFydmTWfW9q6/8aJe71j2bEzYr50E45zgGM2krAw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797246953;
+	b=Pv4RJ5O/PVKMGkhgmUe6wroTA5o8XWhm0vIhklfuQOzgQdOh/Mu00yGgHROPm3HCkKbF
+	 ERqKNHiF6Svh2w1xRkyTcCeXkKtreRDXdIwSAu86dtoy0VoyXmN3JBpbJwnrmeB8kTBC1
+	 ASPLZmQzOSzKeZB+F27i2iRFBuro4rHyoMH9MJvVu2gQihoF8PNJoFknCt1KClmpQ219l
+	 8b0umkG9hgE1BH+nb0hB5L2j9kXYTrKsR8+DxSozuAfi3FIFWk/SdKGD1xlRxNck89AJZ
+	 dRTGVybxj5yJD/6VQlxXTOtOVFebxqbnwK9dD59jvy44l2nXG3VFXSN33M5YdibYtMg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797246949;
+	c=relaxed/relaxed; t=1797246953;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,144 +32,143 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
 	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=Yn+f5j2Gl3gStboA9zINPMGgnMdCuCHbmMe7BWsprTA=;
-	b=C/Ysf8vGh151uK75v3dKDgDhPke+AwwUg3zQw5vws/89mXZ9vuJ5vB5F5ctKPXUzJItM
-	 IuJia0EeQi6xYTAuMHk9lLG5weeQZmeYegDlfeIIRdQK4jtt5vPpuUtqpbqB1PljOS4Rf
-	 v4rs7wQaLtVkKvLqmH60F6xLtbvhKK3368ZgfUNupD1GyXhbFjzorkqmLK8fxxzRDlszk
-	 W+2gVf1gbFRN1MGDJgIRTCCP1azHD2F96/DUBbvTLMJF/9YzRL3JF5rGVbG/3k95to7qi
-	 s0ibljJJDWCMYCoPuScaFIn3zUQd/8aWu2mB9E/+gERx5nEKVKduAeT55tUJUpJb2qg==
+	bh=PhUtn1fg7HcFfg9ZWZhyfNY5mgXa534TxEt5DB1WKw4=;
+	b=Oj5ONqiJGo/DSkSMj+w1jIvSQ11oR/MegTJe14KyDAfseiE+FTt8rQ46QJbDLgQM409l
+	 QwGLe4kTWlhhe8wS2oFQgF6EuH4N007xvLIdLs5aYrywSVLMpUivEjRsIJZ947m/GVIgS
+	 1u7fnhrWi9H3W0+0InwN0se5qcetVIOeYy1P1kIBFHvoFleaO0eM+yd17Lv/cX2FwbgyF
+	 rjP9uTMPAs4ring+vQ2+Qce6fh0S3MavnUW7icau8jiMzQEJ8pwikaXHlzY57cLZ1F3OZ
+	 576yYNVgwVm4x5aWaavUzSuLprub5q7xfMpA2hevsTa2VnKOtlWHftXpu/bbbRTe3oA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797246948;
-	bh=Yn+f5j2Gl3gStboA9zINPMGgnMdCuCHbmMe7BWsprTA=;
+	d=lists.u-boot-project.org; s=default; t=1797246953;
+	bh=PhUtn1fg7HcFfg9ZWZhyfNY5mgXa534TxEt5DB1WKw4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HOgM8znnM/bIGKw/qH0ncQHk+nCD4dGAJNWJt3SPSSWIERqFs5fCZJTuii8T6xHaW
-	 91vtpTMOpeIHk7tvGi2do3fQy8Yu3qRxSNQ0RHwvBeprtkMse8NAcGklvhJdQosPyL
-	 dK2WEr93zDzo3xe6l3e5nJLJjUYsbx3YNONKiAz9nxdBFkTqlk/GI4oV8CxAhKJskY
-	 mD3eyoqGXsO3YaOAPtKX88oafC8TByAMmgTJElm0o0nBdrmCfPjrxn8GUJCBIH2Z5V
-	 63S7V0Kk/QhTpZ8PaIhZOoB8tYtCbSH7nnFB6HdSgBmvoVEXEVnvOqJ4Z+xpoKvT2b
-	 IIxCudCNLsFyg==
+	b=diqwBqBFz8NJk/utdZNRNIa5gHLjqqXoZOoKZTp+9Fl3kD88y5rOHAY2J2MEpfh7C
+	 NeHiDM1yqlvcAhjNRnebWEM5mPvqTQQs6PjQ+34pfaJUdQs+QxCBroBP9jtl6C2X/B
+	 C42WHzFrnOAbGzOhIiExLb7Iggqsp5S6mc5MIvrfKwu2SILfJr0/99hXJ+gSq8XtG/
+	 Siz6+oile0E17cV4a4daI8BIwIDV+pSeUM21oI9QcRoB7CoNy7QmRBKvOB456YpOjn
+	 +LMSR3Mrfb/4f3QKGYd0vLY6tLP+f3a1IvPQY4pUKZ/ljOksYwJalLGisUBAjuRFWz
+	 6AkF183148f0g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C077C60724;
-	Mon, 14 Dec 2026 11:15:48 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 27C124AB
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CFDD26072C;
+	Mon, 14 Dec 2026 11:15:52 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2BB04762
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:48 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 24F90401D5
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:47 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 1DCA380AD6
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6MHyTeqJ_blG for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 11:15:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B9300401CC
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=igor.opaniuk@oss.qualcomm.com;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cDm43HV2CGMX for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 11:15:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4A93B80E15
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=205.220.168.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
+ helo=mx0a-0031df01.pphosted.com; envelope-from=igor.opaniuk@oss.qualcomm.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=anZoyrJy; 
- dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=OmUp+e18
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B9300401CC
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:43 +0000 (UTC)
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=pYNr6cxT; 
+ dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=SYdRc/go
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
+ [205.220.168.131])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 4A93B80E15
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:46 +0000 (UTC)
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEAhBBJ554671
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:42 GMT
+ 6BEB3mx91047444
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:46 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Yn+f5j2Gl3gStboA9zINPMGgnMdCuCHbmMe7BWsprTA=; b=anZoyrJyPDaUVo11
- xLIIz50PB5Fm/vPxZMrzK1jQGpO2hyjprAPEnfy2l9gsIDWyFRATTgbYSVi1ea7K
- YJe0W33iPU+YTJV7+mT3ZXfaE5JC7owcjBT1OPX3eKrehaUKFacCZKp5g6Q9/CB1
- hvcnMgKxfSxJx8gUZWMJzbgAng9HS1YRZWGEr5yX1U0NFCl91XITQzDtQkkocDXM
- SaEtQCnT7HKjOtYI1+IYDfR0TG7gdWIlct1iYvxGTWr9rU97/SxhjHDB5Fkz3/oy
- SCp9ms4V3u8FvLjus2NAJnQi3aF5HS8Z9/OurPapMPCxuycdTXuF+33JrcrXGCZt
- azDuqQ==
-Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com
- [209.85.160.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jj5vshx04-1
+ PhUtn1fg7HcFfg9ZWZhyfNY5mgXa534TxEt5DB1WKw4=; b=pYNr6cxTk11nz+Yc
+ H6rvL7p0kDCSvcYuPkTExIkNmEJhCxU8KiJPxp+z1FbJJNGmDHysXvk0ZsGcTkLJ
+ UT+hsp/eeI3eJ4SsCWcYdfsAbCvXRCbhyfGLkAIs/k00eTPdnfAp+CQ39D4Lnw1B
+ o0aJRZiae+5ahJQYgVOfk7jZpi6BjN/LsQfzom8iTxdhPXRfl5fEEjTaONQvoEXv
+ gcXzbA7aRf8Y5xCaWXWX9KtNcKiUptdjaEHvzyZtIUC6Q0w0iC8bHfZ2IrapDizv
+ C7SOpJYj3y8Zx0BWotHYmmev+ubqVblyM/I7dYl1eLj7VX9YzL/PplSwRNYcF5IG
+ 2lyVZA==
+Received: from mail-qt1-f199.google.com (mail-qt1-f199.google.com
+ [209.85.160.199])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gr1qk-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:42 +0000 (GMT)
-Received: by mail-qt1-f197.google.com with SMTP id
- d75a77b69052e-55e6eed6e76so99013371cf.1
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:15:42 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:46 +0000 (GMT)
+Received: by mail-qt1-f199.google.com with SMTP id
+ d75a77b69052e-55db3f05536so79104931cf.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:15:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797246942; x=1797851742;
+ d=oss.qualcomm.com; s=google; t=1797246945; x=1797851745;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Yn+f5j2Gl3gStboA9zINPMGgnMdCuCHbmMe7BWsprTA=;
- b=OmUp+e18pm77m6ytXIaQJ0RByNSzgoUAHbxSUWBL1fM7E/0odmstVCQZh8KeMhu7Y0
- pccgvHBBWZ0d7mXU9w6R9Y/ItPC2E7S5pJdVLj6YQawNdqPzI9VL7rZa05W1bqWESjqF
- 2NWZMgYV2RhgKlgkly2zVkbWrQvH1LI6XH1jnvRJ3YlgiDZLNO5YkedvapYQiS/c14hN
- FAJt3c73i+EkW+VznJuU5lgeim4IV/5GC/nwaViEgTL1TSWBiYGKsUHpy9A1DssdrXsG
- nmezpAzx4W4xM/SA/pwNgWW+m+kBVxN50xB7wzkQCrlHzNvBt575YPo8V06M6KlHu1Ob
- mubw==
+ bh=PhUtn1fg7HcFfg9ZWZhyfNY5mgXa534TxEt5DB1WKw4=;
+ b=SYdRc/gocGypW4NOVE9DZupR2AJv430sked53QANQx4OsoiJU0SyFR61/ZVZNHOH0o
+ uVrP4w7O/ky1ccsczlkNHoEHI6BJFKvwcX1h/2UCXzTUDJ72TJE6Q76ufe4M8gOY/wIL
+ n+hiyxPFUf5kzfyWWBdAn7FrqB2D1u5iDf0/hZIup1B3kmCQ3P8rY/UMWZhbipDH137D
+ 42Np+fX2sI4ogEVfi3MCbaYjjXaYy+aBkJUDbvLEQEYPExWWMWaQFOQg+LSP6HKDB+WR
+ Z4Co2zM1Gcb4Ic8VUIKGQwaII9Qv2KEcieAQ5fgH5JAI3sF9S4SoWn1M3AwJXwy2TC/X
+ l0FA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797246942; x=1797851742;
+ d=1e100.net; s=20260707; t=1797246945; x=1797851745;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Yn+f5j2Gl3gStboA9zINPMGgnMdCuCHbmMe7BWsprTA=;
- b=Ei6aDQgJFOAbZtLQ/jW6ZC63dyAWd3i0/iAGS95+d2Wla54z1E04/AEYBgeohEGtE6
- OM43U3zOKsQlDHIZNeTyngSGPmcAl00Uhhu0sx0rK58ZqgWmA8wDTBj8OaIr/Bx6TxeX
- s0Z8ZmpVFPfq9EIWg/mlxH2WClY+TxMD+epXcL0RmHzmEdQSVaMxiCBydjGh1eQIDE1z
- MGi7+i6laUIEdBVovq4Zcyud7HT0VW5HiT/dcv1TiPAp5xc0W7RczCoHX0v7kIuWrqpO
- kZryIBYjZOY0xoh9yfYfXJP7+15r/RHMQdkYzpeQT2UMP5xJZndcrX47PT3Lh6Sj93bg
- SfYA==
+ bh=PhUtn1fg7HcFfg9ZWZhyfNY5mgXa534TxEt5DB1WKw4=;
+ b=SkARVRuehozPFagvkYjEMf0rQ9bl3nXznb4i5Lp/Ms9S4wfEG1Rh1CO1JjFhVNrGJW
+ jIV+SPPW3T3sXGKgt+ovO19tYXj14RauYyKeEu4AUI2Zz9oe3bmcq97N7iiKf2qfDVrC
+ YRTdQTDLRFmRiYLkWrwzgeaqsm+R6pgi/EHlnV0N34rfrEobB8snHHu/yTw51BkCTft7
+ uUbXFB0Zrd5eyjeancJeH42kx5ZXZRP2YrgCEVPXJk4ARsO2y1GEZDrZP0qP6xRPCB9X
+ aCog6+q9vhOBLUwArzb3tZHUgGNhyTcqN3acNYNR2uH1WBtL5c0jkhvP7oKwkeMpkboJ
+ bwAA==
 X-Forwarded-Encrypted: i=1;
- AL+hErFIyaMB5nyIOaZpzFCe+QidepE8sM6vJfFQZxH56pAWi6ka/3o5A5RNVuyxHkaiexaEMVK+Pbg=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z8DTh8DS/HZfFULscng6ECGC5Mm5ZkON4wql0L4Xgb3lAO0LzOU
- gEhJcEqlAGbY4Ovr5+Yhh9cEJmDiI1EMcGG9hk4yOP8jPt2Hi6xK2egyYNoel5EcGP2VSdzIZ9Z
- 8bOd9teymPTSfsXXpetd3VqwQ84ZRnBamGmW6p8w/QPKOESAqLqbJ4qHzISQTpyIpLlfpQOA=
-X-Gm-Gg: AZFdTZesd/gfQL2D2we4v4LKKUeiTTdaLLA8Zulo3zhVbXbfG0BMrWfOjZfd8ZwIZa9
- ezipi6u2y8OOifZUKrnm4xe+RJVIjiRsP0VLptI64pGR2ySFvqGUbBCaekfC36TvrI7kWDRrzQp
- eS+T1HQR0Rd1ieeSFt8Y2M8czVIDfBpL4ZX7dpW8u586y7TN9b8nmcaspXKMvAYTNMPxQwhO5wN
- DYh2S3JzHRBgRoqlsB6LDamGLfHDBZKTFHuxExsb+zVj6X/cCmWAxJsqdOC69AlXwShOcZe+k+7
- MLK7pxq5RpfSlGd70WUBtI2Luc3gRMraLTYrtw7vNZlS1Dp5uDc7dlLCfhalipBtG7X6Zhsl/Xw
- 6gTIE9WIbzHuHPOAO+hXuZuxfiF5Jvr5+GdhKbG5MrlfTh0djR0FRWYa5qn8FXD/KqmLnuVM16L
- DIZu+6TPQ1E4ei
-X-Received: by 2002:ac8:5a07:0:b0:55d:34f7:3d19 with SMTP id
- d75a77b69052e-55ea9d9fb5fmr122965301cf.56.1797246941232; 
- Mon, 14 Dec 2026 03:15:41 -0800 (PST)
-X-Received: by 2002:ac8:5a07:0:b0:55d:34f7:3d19 with SMTP id
- d75a77b69052e-55ea9d9fb5fmr122964651cf.56.1797246940495; 
- Mon, 14 Dec 2026 03:15:40 -0800 (PST)
+ AL+hErHhin7Ddms5g3suA+6xa3fVLAXMROfnRRNl91IXOY5ZmJrO3VHz+dpgqRn+BWIOhKMOz7kg6G8=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z9pBXx40hSzp+PuuntdlEkpf15kub4rT0SETSDcAuAOKsj5Mc3k
+ 4jxTsY+F5iMIi2q5MSUmwBI4FdsrJTmw+MwT5mUHsw+phl3dG5s1hVVkC5+raXPpMSnjNmwENyD
+ Y+nfHONLeRoBG69/HDjgG8zWBYLpbTavKeHpwJcGSK/m9lxCCQ5feLvnwnTFMCPqFgGDcMz0=
+X-Gm-Gg: AZFdTZfzwfkWcdA18J2ob+dHAaJ35UfJvxSV6dfJ6CMkbBeHJIABOAJ6O8ixC70dgJm
+ 1QNSpaU4+njRUMLzbp6NsDJJQDL9i+aaM+FbAbK6L9pe8Ru7vQY3QhCt35d2kXBMMPjUsBnfosK
+ bIjgCeH6iNsaQs5QZpiBxsQLZ1kFwtBpTmbNl1NVcVncyzf1rtcICOBvHuyf7AsiOF1tGR98Brl
+ NDT99I7X5GFkCchluZs1XQhN9nl9Jm33yfzmLabeS8Si3gX6fOCK/ispI2kwEUm1PJv+U8qSIci
+ RDegsgmaMaFEe1oK0T+YUYKC6Yvq2NRijDarerdSyM/jtJNwCVI9PMbeSWG68Ur1TS49/v5nYij
+ 9FYyVd1+HOYiMFgl/pzR6PZdmzqumyfkI3cv233hqoy4rhJ4KnIGqKVRBQqijvdSTDK/tUfKQXB
+ XtA3DZTYNs59FV
+X-Received: by 2002:a05:622a:34f:b0:535:a5fc:3b53 with SMTP id
+ d75a77b69052e-55ea9dcc3d7mr127496371cf.63.1797246944710; 
+ Mon, 14 Dec 2026 03:15:44 -0800 (PST)
+X-Received: by 2002:a05:622a:34f:b0:535:a5fc:3b53 with SMTP id
+ d75a77b69052e-55ea9dcc3d7mr127495861cf.63.1797246944019; 
+ Mon, 14 Dec 2026 03:15:44 -0800 (PST)
 Received: from [127.0.1.1] (93-159-22-70.cgnat.inetia.pl. [93.159.22.70])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c56017b6d35sm170181766b.52.2026.12.14.03.15.39
+ a640c23a62f3a-c56017b6d35sm170181766b.52.2026.12.14.03.15.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 03:15:39 -0800 (PST)
+ Mon, 14 Dec 2026 03:15:43 -0800 (PST)
 From: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 12:15:30 +0100
-Subject: [PATCH v3 2/6] soc: qcom: add the GLINK protocol
+Date: Mon, 14 Dec 2026 12:15:32 +0100
+Subject: [PATCH v3 4/6] soc: qcom: add the RPM resource request driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261214-qcom-rpm-glink-v3-2-30ae1820a81f@oss.qualcomm.com>
+Message-Id: <20261214-qcom-rpm-glink-v3-4-30ae1820a81f@oss.qualcomm.com>
 References: <20261214-qcom-rpm-glink-v3-0-30ae1820a81f@oss.qualcomm.com>
 In-Reply-To: <20261214-qcom-rpm-glink-v3-0-30ae1820a81f@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io,
@@ -182,34 +181,33 @@ Cc: Casey Connolly <casey.connolly@linaro.org>,
  Stephan Gerhold <stephan.gerhold@linaro.org>,
  Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX4+xtxOnh6pHe
- 3UF5x4dc8EeXI5Y8JqoSKMCTXnrbJk7c/BCJxHdeJ0PdA6OYPjgMXcE41ppbbE8VfFRkiNqF2XH
- om8015rTlFx68JcLEkVdhxBaeBrjkTo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX92+cCqSczadQ
- 7RBC3StWa6d+4qVo5HQa0z1XC9Oq6mFQmTzcKOjUNw9CCHFr7fAsoqYhsqkKyaEHTSBdwESEz/0
- Mg3a1NKEwVl5OHi9ht0mCwplOeEFXX09F73JJ22KfkF2PEEkFCNdZSrgXe0rl8Jys3Tn25Ejrnj
- wb/l+753DuyW8FBt38QSiYO59xzUjbCzC/aX0ecJfuIjoo8cCxSBVuKzyCWaSeDbHwEnDpnmxxP
- zYswJB9r0GDXmaxcmkkntWVwc84D1E6Pu/tPgSjcJyF0hM8d34GXbhOAkhmiJmcSCs71ofgtEQV
- 4EJfb3kdNqyXqnhGbd32766dmF0dfGIePtKq0UPB0VeLJxHOHh+OxiXJcqF9npnu5fI7b5Or9p4
- ifktNLyH4OrFADpDTbibgaBQv6MEI98IxGYdypolDCzci3tDhUQsGlWB6K0WxZDDC4MXOp4wHbH
- V8n9Rako8XFYF0bJ+Sw==
-X-Authority-Analysis: v=2.4 cv=CI2/zhrD c=1 sm=1 tr=0 ts=6b1fcfde cx=c_pps
- a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=ySe+0nHqNG5yihRO1pIWsw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX1AeLUpqtT9ft
+ pEnlETF4earnLSUtlxKbdjY2CighDKIvmNFLD8z2DNHpvBxyTMmzwzksGAQXerSETTroUPWxL0n
+ eHVkia/nRBG8TRkhK5slvVvgdB0y+OUv8IUKCGhAsqcchg1uwRgXBED9jlzO0HLouZDDX2NvKL1
+ ZRUQW0raglf9bBsg8LaZ1YVLxFQqzugAtJE15mB1THilKC3Rfreaqv1b+A831cU5hF/R1Ck3MlP
+ uyNlHMs7rr2vkHUp8QDzhBaM44Ha3FvTlD6E1hoDZaDG9bSCxmSBGWIPtzudk5yIEtw5iEBTy0W
+ 86/N7ivWq98K58oBzTFOr2dxShzjvO41s+vNiAOr8IMzMdG2zbWhT/WPT/n2VpN5H4otDaMstAS
+ XoH9cNlUyZuoJKMes3wxX+r9uqaJjXe0D6ZdIhRk5vgL4NJ364sW7e0kt2ZEwFM+z/qAIz820YJ
+ nM7OxEUA+5oM2Rb+xqw==
+X-Proofpoint-GUID: Tlu1zWYsUB_cN2jQeTQkz5sI0rgiquEI
+X-Proofpoint-ORIG-GUID: Tlu1zWYsUB_cN2jQeTQkz5sI0rgiquEI
+X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1fcfe2 cx=c_pps
+ a=WeENfcodrlLV9YRTxbY/uA==:117 a=ySe+0nHqNG5yihRO1pIWsw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=B91chKVHo-igwG2YxloA:9 a=QEXdDO2ut3YA:10
- a=a_PwQJl-kcHnX1M80qC6:22
-X-Proofpoint-ORIG-GUID: gZdKGuWCpFraAVIOEV7--iwKSQwhllda
-X-Proofpoint-GUID: gZdKGuWCpFraAVIOEV7--iwKSQwhllda
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=1Ci0ZB-NgpEEVOJOIbkA:9 a=QEXdDO2ut3YA:10
+ a=kacYvNCVWA4VmyqE58fU:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX/0kU2R0sJjTQ
+ fmZrfb9XIQxzGwuPRnCEUlAV8h6z6MPj6xwwh1sUjUJFcaU0qNkQf1bbCiJ8HIqDB3Ccn0cSyZi
+ vmfCnInR59qG6Z60ZHgYxEKeQJa1rnM=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 phishscore=0 spamscore=0 clxscore=1015 malwarescore=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612140044
+ phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
+ impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -221,642 +219,311 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-GLINK multiplexes named channels over a pair of FIFOs shared with a
-remote processor. Add the protocol on its own: the version handshake,
-opening channels and passing messages. The FIFOs and the doorbell
-belong to the transport (GLINK RPM, GLINK SMEM), which passes them in
-as pipe operations, so another transport can reuse it.
+The RPM of the Qualcomm SoCs before RPMh takes resource requests
+(power domains, regulators, clocks) as key/value messages on the
+"rpm_requests" channel and acknowledges each one. Add the request
+layer with the interface of the Linux smd-rpm driver,
+qcom_rpm_smd_write().
 
-Only what the RPM needs is implemented: no intents, messages of up to
-256 bytes, a polled receive FIFO.
+It only uses the message channel of its parent edge, whichever
+transport that edge has. Only "qcom,glink-smd-rpm" is matched for now,
+as no SMD transport exists yet.
 
-Based on the Linux qcom_glink_native driver.
+Based on the Linux smd-rpm driver.
 
 Signed-off-by: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
 ---
- drivers/soc/qcom/Kconfig      |   3 +
- drivers/soc/qcom/Makefile     |   1 +
- drivers/soc/qcom/qcom_glink.c | 458 ++++++++++++++++++++++++++++++++++++++++++
- drivers/soc/qcom/qcom_glink.h | 118 +++++++++++
- 4 files changed, 580 insertions(+)
+ drivers/soc/qcom/Kconfig   |  11 +++
+ drivers/soc/qcom/Makefile  |   1 +
+ drivers/soc/qcom/smd-rpm.c | 195 +++++++++++++++++++++++++++++++++++++++++++++
+ include/soc/qcom/smd-rpm.h |  41 ++++++++++
+ 4 files changed, 248 insertions(+)
 
 diff --git a/drivers/soc/qcom/Kconfig b/drivers/soc/qcom/Kconfig
-index cdd9e30f43e..a2da9a9c163 100644
+index 5d2bb132e37..66d1d6a5437 100644
 --- a/drivers/soc/qcom/Kconfig
 +++ b/drivers/soc/qcom/Kconfig
-@@ -25,6 +25,9 @@ config QCOM_RPMH
- 	  Say y here to support the Qualcomm RPMh (resource peripheral manager)
- 	  if you need to control regulators on Qualcomm platforms, say y here.
+@@ -46,6 +46,17 @@ config QCOM_GLINK_RPM
+ 	  bound to, with the RPM clock stub below it, which is why it is
+ 	  enabled along with CLK_STUB.
  
-+config QCOM_GLINK
-+	bool
++config QCOM_SMD_RPM
++	bool "Qualcomm RPM resource requests"
++	depends on ARCH_SNAPDRAGON
++	default QCOM_GLINK_RPM
++	help
++	  Say y here to send resource requests to the RPM (resource power
++	  manager) of Qualcomm SoCs that have no RPMh, such as QCM2290. The
++	  RPM power domain driver sends its requests through it. It needs
++	  the driver of the link to the RPM as well, QCOM_GLINK_RPM on the
++	  SoCs supported so far.
 +
  config QCOM_SMEM
  	bool "Qualcomm SMEM support"
  	help
 diff --git a/drivers/soc/qcom/Makefile b/drivers/soc/qcom/Makefile
-index f4102f9155a..186998d1bc7 100644
+index 2ceaf9a015e..0f2502db6cf 100644
 --- a/drivers/soc/qcom/Makefile
 +++ b/drivers/soc/qcom/Makefile
-@@ -2,4 +2,5 @@
- 
- obj-$(CONFIG_QCOM_COMMAND_DB) += cmd-db.o
+@@ -4,4 +4,5 @@ obj-$(CONFIG_QCOM_COMMAND_DB) += cmd-db.o
  obj-$(CONFIG_QCOM_RPMH) += rpmh-rsc.o rpmh.o
-+obj-$(CONFIG_QCOM_GLINK) += qcom_glink.o
+ obj-$(CONFIG_QCOM_GLINK) += qcom_glink.o
+ obj-$(CONFIG_QCOM_GLINK_RPM) += qcom_glink_rpm.o
++obj-$(CONFIG_QCOM_SMD_RPM) += smd-rpm.o
  obj-$(CONFIG_QCOM_SMEM) += smem.o
-diff --git a/drivers/soc/qcom/qcom_glink.c b/drivers/soc/qcom/qcom_glink.c
+diff --git a/drivers/soc/qcom/smd-rpm.c b/drivers/soc/qcom/smd-rpm.c
 new file mode 100644
-index 00000000000..0b14b17a9de
+index 00000000000..d3e8e114103
 --- /dev/null
-+++ b/drivers/soc/qcom/qcom_glink.c
-@@ -0,0 +1,458 @@
++++ b/drivers/soc/qcom/smd-rpm.c
+@@ -0,0 +1,195 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Qualcomm GLINK protocol.
++ * Qualcomm RPM resource requests ("SMD RPM").
 + *
-+ * GLINK multiplexes named channels over a pair of FIFOs shared with a
-+ * remote processor. This is the protocol itself: the version handshake,
-+ * opening channels and passing messages. The FIFOs and the way the remote
-+ * processor is signalled belong to the transport (GLINK RPM, GLINK SMEM),
-+ * which hands them in as pipe operations. U-Boot has no interrupts, so the
-+ * receive FIFO is polled.
++ * The RPM of the SoCs between MSM8974 and the RPMh generation takes
++ * resource requests (power domains, regulators, clocks, ...) as key/value
++ * messages on the "rpm_requests" channel and acknowledges each of them.
++ * The channel is carried by SMD on the older and by GLINK on the newer of
++ * these SoCs; this driver only uses the message channel its parent edge
++ * provides. The channel is opened when a consumer first needs the RPM.
 + *
-+ * Only what the RPM needs is implemented: intents are not used and a
-+ * message is limited to QCOM_GLINK_MAX_MSG_SIZE bytes.
-+ *
-+ * Based on the Linux qcom_glink_native driver:
-+ * Copyright (c) 2016-2017, Linaro Ltd
++ * Based on the Linux smd-rpm driver:
++ * Copyright (c) 2015, Sony Mobile Communications AB.
++ * Copyright (c) 2012-2013, The Linux Foundation. All rights reserved.
 + */
 +
-+#include <time.h>
-+#include <dm/device.h>
++#include <dm.h>
++#include <asm/unaligned.h>
 +#include <dm/device_compat.h>
-+#include <linux/delay.h>
 +#include <linux/errno.h>
 +#include <linux/kernel.h>
 +#include <linux/string.h>
++#include <soc/qcom/smd-rpm.h>
 +
-+#include "qcom_glink.h"
++#include "qcom_rpmsg.h"
 +
-+#define GLINK_VERSION_1			1
++#define RPM_CHANNEL_NAME		"rpm_requests"
++/* Packets to and from the RPM may not exceed 256 bytes */
++#define RPM_MAX_MSG_SIZE		256
 +
-+#define GLINK_CMD_VERSION		0
-+#define GLINK_CMD_VERSION_ACK		1
-+#define GLINK_CMD_OPEN			2
-+#define GLINK_CMD_CLOSE			3
-+#define GLINK_CMD_OPEN_ACK		4
-+#define GLINK_CMD_INTENT		5
-+#define GLINK_CMD_RX_DONE		6
-+#define GLINK_CMD_RX_INTENT_REQ		7
-+#define GLINK_CMD_RX_INTENT_REQ_ACK	8
-+#define GLINK_CMD_TX_DATA		9
-+#define GLINK_CMD_CLOSE_ACK		11
-+#define GLINK_CMD_TX_DATA_CONT		12
-+#define GLINK_CMD_READ_NOTIF		13
-+#define GLINK_CMD_RX_DONE_W_REUSE	14
-+#define GLINK_CMD_SIGNALS		15
++#define RPM_SERVICE_TYPE_REQUEST	0x00716572 /* "req\0" */
++#define RPM_MSG_TYPE_ERR		0x00727265 /* "err\0" */
++#define RPM_MSG_TYPE_MSG_ID		0x2367736d /* "msg#" */
 +
-+#define GLINK_INTENT_PAIR_SIZE		8
-+#define GLINK_TIMEOUT_US		(5 * 1000 * 1000)
++struct qcom_rpm_header {
++	__le32 service_type;
++	__le32 length;
++};
 +
-+struct glink_msg {
-+	__le16 cmd;
-+	__le16 param1;
-+	__le32 param2;
-+} __packed;
++struct qcom_rpm_request {
++	__le32 msg_id;
++	__le32 flags;
++	__le32 type;
++	__le32 id;
++	__le32 data_len;
++};
 +
-+struct glink_data_hdr {
-+	struct glink_msg msg;
-+	__le32 chunk_size;
-+	__le32 left_size;
-+} __packed;
++struct smd_rpm {
++	void *chan;
++	u32 msg_id;
++};
 +
-+static struct qcom_glink_channel *glink_find(struct qcom_glink *glink,
-+					     const char *name, bool alloc)
++/*
++ * An acknowledgment carries the id of the request ("msg#") and, when the
++ * RPM refused it, an error string. Anything that is not a well-formed
++ * acknowledgment with an id is an error: the caller must not take it for a
++ * granted request.
++ *
++ * Return -EAGAIN for the acknowledgment of an earlier request (one that
++ * timed out), so that the caller keeps waiting for its own.
++ */
++static int smd_rpm_parse_ack(struct udevice *dev, const u8 *data, u32 len,
++			     u32 msg_id)
 +{
-+	struct qcom_glink_channel *chan;
-+	int i;
++	u32 type, mlen, hdr_len, off, end;
++	bool acked = false;
++	char err[32];
++	int status = 0;
 +
-+	for (i = 0; i < QCOM_GLINK_MAX_CHANNELS; i++) {
-+		chan = &glink->channels[i];
-+		if (chan->lcid && !strcmp(chan->name, name))
-+			return chan;
-+	}
++	if (len < sizeof(struct qcom_rpm_header))
++		goto invalid;
 +
-+	if (!alloc)
-+		return NULL;
++	hdr_len = get_unaligned_le32(data + 4);
++	if (get_unaligned_le32(data) != RPM_SERVICE_TYPE_REQUEST ||
++	    hdr_len > len - sizeof(struct qcom_rpm_header))
++		goto invalid;
 +
-+	for (i = 0; i < QCOM_GLINK_MAX_CHANNELS; i++) {
-+		chan = &glink->channels[i];
-+		if (!chan->lcid) {
-+			strlcpy(chan->name, name, sizeof(chan->name));
-+			chan->lcid = i + 1;
-+			return chan;
++	off = sizeof(struct qcom_rpm_header);
++	end = off + hdr_len;
++	while (off < end) {
++		if (end - off < 8)
++			goto invalid;
++		type = get_unaligned_le32(data + off);
++		mlen = get_unaligned_le32(data + off + 4);
++		if (mlen > end - off - 8)
++			goto invalid;
++
++		if (type == RPM_MSG_TYPE_MSG_ID) {
++			if (mlen < 4)
++				goto invalid;
++			if (get_unaligned_le32(data + off + 8) != msg_id)
++				return -EAGAIN;
++			acked = true;
 +		}
-+	}
 +
-+	return NULL;
-+}
-+
-+static struct qcom_glink_channel *glink_find_rcid(struct qcom_glink *glink,
-+						  u16 rcid)
-+{
-+	int i;
-+
-+	for (i = 0; rcid && i < QCOM_GLINK_MAX_CHANNELS; i++) {
-+		if (glink->channels[i].rcid == rcid)
-+			return &glink->channels[i];
-+	}
-+
-+	return NULL;
-+}
-+
-+static int glink_tx(struct qcom_glink *glink, const void *hdr, u32 hlen,
-+		    const void *data, u32 dlen)
-+{
-+	u8 buf[sizeof(struct glink_data_hdr) + QCOM_GLINK_MAX_MSG_SIZE];
-+	u32 len = ALIGN(hlen + dlen, 8);
-+	ulong start = timer_get_us();
-+
-+	if (len > sizeof(buf))
-+		return -EINVAL;
-+
-+	memset(buf, 0, len);
-+	memcpy(buf, hdr, hlen);
-+	if (dlen)
-+		memcpy(buf + hlen, data, dlen);
-+
-+	/* Never fill the FIFO completely: head == tail means empty */
-+	while (glink->ops->tx_avail(glink->dev) <= len) {
-+		if (timer_get_us() - start > GLINK_TIMEOUT_US)
-+			return -ETIMEDOUT;
-+		udelay(10);
-+	}
-+
-+	glink->ops->tx_write(glink->dev, buf, len);
-+
-+	return glink->ops->kick(glink->dev);
-+}
-+
-+static int glink_send_cmd(struct qcom_glink *glink, u16 cmd, u16 param1,
-+			  u32 param2)
-+{
-+	struct glink_msg msg = {
-+		.cmd = cpu_to_le16(cmd),
-+		.param1 = cpu_to_le16(param1),
-+		.param2 = cpu_to_le32(param2),
-+	};
-+
-+	return glink_tx(glink, &msg, sizeof(msg), NULL, 0);
-+}
-+
-+static int glink_rx_data(struct qcom_glink *glink, u32 avail)
-+{
-+	const struct qcom_glink_pipe_ops *ops = glink->ops;
-+	struct qcom_glink_channel *chan;
-+	struct glink_data_hdr hdr;
-+	u32 chunk, left;
-+	u16 cmd;
-+
-+	if (avail < sizeof(hdr))
-+		return -EAGAIN;
-+
-+	ops->rx_peek(glink->dev, 0, &hdr, sizeof(hdr));
-+	cmd = le16_to_cpu(hdr.msg.cmd);
-+	chunk = le32_to_cpu(hdr.chunk_size);
-+	left = le32_to_cpu(hdr.left_size);
-+
-+	if (avail < sizeof(hdr) + chunk)
-+		return -EAGAIN;
-+
-+	chan = glink_find_rcid(glink, le16_to_cpu(hdr.msg.param1));
-+	if (chan) {
-+		if (cmd == GLINK_CMD_TX_DATA)
-+			chan->msg_len = 0;
-+
-+		if (chan->msg_len + chunk > sizeof(chan->msg)) {
-+			dev_err(glink->dev, "%s: message too long, dropped\n",
-+				chan->name);
-+			chan->msg_len = 0;
-+		} else {
-+			ops->rx_peek(glink->dev, sizeof(hdr),
-+				     chan->msg + chan->msg_len, chunk);
-+			chan->msg_len += chunk;
-+			if (!left)
-+				chan->msg_ready = true;
++		if (type == RPM_MSG_TYPE_ERR) {
++			memset(err, 0, sizeof(err));
++			memcpy(err, data + off + 8,
++			       min_t(u32, mlen, sizeof(err) - 1));
++			dev_dbg(dev, "RPM error: %s\n", err);
++			status = strcmp(err, "resource does not exist") ?
++				 -EIO : -ENXIO;
 +		}
++
++		off = ALIGN(off + 8 + mlen, 4);
 +	}
 +
-+	ops->rx_advance(glink->dev, ALIGN(sizeof(hdr) + chunk, 8));
++	if (!acked)
++		goto invalid;
 +
-+	return 0;
++	return status;
++
++invalid:
++	dev_err(dev, "invalid RPM response\n");
++
++	return -EINVAL;
 +}
 +
-+/* Handle everything the remote processor has sent so far */
-+static int glink_rx(struct qcom_glink *glink)
++int qcom_rpm_smd_ready(struct udevice *dev)
 +{
-+	const struct qcom_glink_pipe_ops *ops = glink->ops;
-+	struct udevice *dev = glink->dev;
-+	struct qcom_glink_channel *chan;
-+	char name[QCOM_GLINK_NAME_SIZE];
-+	struct glink_msg msg;
-+	u32 avail, extra, param2;
-+	u16 cmd, param1;
-+	int ret;
++	struct smd_rpm *rpm = dev_get_priv(dev);
++	const char *name;
 +
-+	for (;;) {
-+		avail = ops->rx_avail(dev);
-+		if (avail < sizeof(msg))
-+			return 0;
++	name = dev_read_string(dev, "qcom,glink-channels");
++	if (!name)
++		name = dev_read_string(dev, "qcom,smd-channels");
++	if (!name)
++		name = RPM_CHANNEL_NAME;
 +
-+		ops->rx_peek(dev, 0, &msg, sizeof(msg));
-+		cmd = le16_to_cpu(msg.cmd);
-+		param1 = le16_to_cpu(msg.param1);
-+		param2 = le32_to_cpu(msg.param2);
-+
-+		switch (cmd) {
-+		case GLINK_CMD_VERSION:
-+			ops->rx_advance(dev, sizeof(msg));
-+			if (param1 == GLINK_VERSION_1)
-+				glink->features &= param2;
-+			if (param1) {
-+				ret = glink_send_cmd(glink, GLINK_CMD_VERSION_ACK,
-+						     GLINK_VERSION_1,
-+						     glink->features);
-+				if (ret)
-+					return ret;
-+			}
-+			break;
-+		case GLINK_CMD_VERSION_ACK:
-+			ops->rx_advance(dev, sizeof(msg));
-+			if (!param1 || (param1 == GLINK_VERSION_1 &&
-+					param2 == glink->features))
-+				break;
-+			if (param1 == GLINK_VERSION_1)
-+				glink->features &= param2;
-+			ret = glink_send_cmd(glink, GLINK_CMD_VERSION,
-+					     GLINK_VERSION_1, glink->features);
-+			if (ret)
-+				return ret;
-+			break;
-+		case GLINK_CMD_OPEN:
-+			/* the upper 16 bits of param2 are the priority */
-+			extra = ALIGN(param2 & 0xffff, 8);
-+			if (avail < sizeof(msg) + extra)
-+				return 0;
-+			memset(name, 0, sizeof(name));
-+			ops->rx_peek(dev, sizeof(msg), name,
-+				     min_t(u32, extra, sizeof(name) - 1));
-+			ops->rx_advance(dev, sizeof(msg) + extra);
-+			/* only the channels somebody reserved are kept */
-+			chan = glink_find(glink, name, false);
-+			if (chan) {
-+				chan->rcid = param1;
-+				chan->remote_open = true;
-+			} else {
-+				dev_dbg(dev, "ignoring channel %s\n", name);
-+			}
-+			break;
-+		case GLINK_CMD_OPEN_ACK:
-+			ops->rx_advance(dev, sizeof(msg));
-+			if (param1 && param1 <= QCOM_GLINK_MAX_CHANNELS)
-+				glink->channels[param1 - 1].open_acked = true;
-+			break;
-+		case GLINK_CMD_CLOSE:
-+			ops->rx_advance(dev, sizeof(msg));
-+			chan = glink_find_rcid(glink, param1);
-+			if (chan) {
-+				/* refuse further requests instead of timing out */
-+				if (chan->open_acked)
-+					chan->err = -ENOTCONN;
-+				chan->remote_open = false;
-+				chan->open_acked = false;
-+				chan->rcid = 0;
-+			}
-+			ret = glink_send_cmd(glink, GLINK_CMD_CLOSE_ACK, param1,
-+					     0);
-+			if (ret)
-+				return ret;
-+			break;
-+		case GLINK_CMD_INTENT:
-+			extra = param2 * GLINK_INTENT_PAIR_SIZE;
-+			if (avail < sizeof(msg) + extra)
-+				return 0;
-+			ops->rx_advance(dev, ALIGN(sizeof(msg) + extra, 8));
-+			break;
-+		case GLINK_CMD_READ_NOTIF:
-+			ops->rx_advance(dev, sizeof(msg));
-+			ret = ops->kick(dev);
-+			if (ret)
-+				return ret;
-+			break;
-+		case GLINK_CMD_CLOSE_ACK:
-+		case GLINK_CMD_RX_DONE:
-+		case GLINK_CMD_RX_DONE_W_REUSE:
-+		case GLINK_CMD_RX_INTENT_REQ:
-+		case GLINK_CMD_RX_INTENT_REQ_ACK:
-+		case GLINK_CMD_SIGNALS:
-+			ops->rx_advance(dev, sizeof(msg));
-+			break;
-+		case GLINK_CMD_TX_DATA:
-+		case GLINK_CMD_TX_DATA_CONT:
-+			ret = glink_rx_data(glink, avail);
-+			if (ret == -EAGAIN)
-+				return 0;
-+			break;
-+		default:
-+			dev_err(dev, "unhandled GLINK command %u\n", cmd);
-+			return -EPROTO;
-+		}
-+	}
++	return qcom_rpmsg_open(dev_get_parent(dev), name, &rpm->chan);
 +}
 +
-+static int glink_wait(struct qcom_glink *glink, const bool *done)
++int qcom_rpm_smd_write(struct udevice *dev, int state, u32 type, u32 id,
++		       void *buf, size_t count)
 +{
-+	ulong start = timer_get_us();
-+	int ret;
-+
-+	for (;;) {
-+		ret = glink_rx(glink);
-+		if (ret)
-+			return ret;
-+		if (*done)
-+			return 0;
-+		if (timer_get_us() - start > GLINK_TIMEOUT_US)
-+			return -ETIMEDOUT;
-+		udelay(10);
-+	}
-+}
-+
-+void qcom_glink_init(struct qcom_glink *glink, struct udevice *dev,
-+		     const struct qcom_glink_pipe_ops *ops, int err)
-+{
-+	glink->dev = dev;
-+	glink->ops = ops;
-+	glink->link_err = err;
-+}
-+
-+int qcom_glink_reserve(struct qcom_glink *glink, const char *name)
-+{
-+	if (strlen(name) >= QCOM_GLINK_NAME_SIZE)
-+		return -EINVAL;
-+
-+	return glink_find(glink, name, true) ? 0 : -ENOSPC;
-+}
-+
-+int qcom_glink_open(struct qcom_glink *glink, const char *name,
-+		    struct qcom_glink_channel **chanp)
-+{
-+	struct qcom_glink_channel *chan;
++	struct udevice *edge = dev_get_parent(dev);
++	struct smd_rpm *rpm = dev_get_priv(dev);
 +	struct {
-+		struct glink_msg msg;
-+		char name[QCOM_GLINK_NAME_SIZE];
-+	} req;
-+	u32 name_len = strlen(name) + 1;
++		struct qcom_rpm_header hdr;
++		struct qcom_rpm_request req;
++		u8 payload[RPM_MAX_MSG_SIZE];
++	} pkt;
++	u32 size = sizeof(pkt.hdr) + sizeof(pkt.req) + count;
++	const void *ack;
++	size_t ack_len;
++	u32 msg_id;
 +	int ret;
 +
-+	if (glink->link_err)
-+		return glink->link_err;
-+	if (name_len > QCOM_GLINK_NAME_SIZE)
++	if (size >= RPM_MAX_MSG_SIZE)
 +		return -EINVAL;
 +
-+	chan = glink_find(glink, name, true);
-+	if (!chan)
-+		return -ENOSPC;
-+	if (chan->err)
-+		return chan->err;
-+	if (chan->open_acked)
-+		goto out;
-+
-+	if (!glink->started) {
-+		glink->started = true;
-+		if (glink->ops->reset)
-+			glink->ops->reset(glink->dev);
-+		ret = glink_send_cmd(glink, GLINK_CMD_VERSION, GLINK_VERSION_1,
-+				     glink->features);
-+		if (ret)
-+			goto err;
-+	}
-+
-+	/*
-+	 * The remote processor opens its channels once the versions are
-+	 * agreed on. Acknowledge that and open our end.
-+	 */
-+	ret = glink_wait(glink, &chan->remote_open);
-+	if (ret)
-+		goto err;
-+
-+	ret = glink_send_cmd(glink, GLINK_CMD_OPEN_ACK, chan->rcid, 0);
-+	if (ret)
-+		goto err;
-+
-+	memset(&req, 0, sizeof(req));
-+	req.msg.cmd = cpu_to_le16(GLINK_CMD_OPEN);
-+	req.msg.param1 = cpu_to_le16(chan->lcid);
-+	req.msg.param2 = cpu_to_le32(name_len);
-+	strlcpy(req.name, name, sizeof(req.name));
-+
-+	ret = glink_tx(glink, &req, ALIGN(sizeof(req.msg) + name_len, 8),
-+		       NULL, 0);
-+	if (ret)
-+		goto err;
-+
-+	ret = glink_wait(glink, &chan->open_acked);
-+	if (ret)
-+		goto err;
-+
-+out:
-+	*chanp = chan;
-+
-+	return 0;
-+
-+err:
-+	/* the link itself may be fine: only this channel is given up */
-+	chan->err = ret;
-+	dev_err(glink->dev, "channel %s did not open: %d\n", name, ret);
-+
-+	return ret;
-+}
-+
-+int qcom_glink_send(struct qcom_glink *glink, struct qcom_glink_channel *chan,
-+		    const void *data, u32 len)
-+{
-+	struct glink_data_hdr hdr;
-+
-+	if (glink->link_err)
-+		return glink->link_err;
-+	if (chan->err)
-+		return chan->err;
-+	if (len > QCOM_GLINK_MAX_MSG_SIZE)
-+		return -EINVAL;
-+
-+	hdr.msg.cmd = cpu_to_le16(GLINK_CMD_TX_DATA);
-+	hdr.msg.param1 = cpu_to_le16(chan->lcid);
-+	hdr.msg.param2 = 0;
-+	hdr.chunk_size = cpu_to_le32(len);
-+	hdr.left_size = 0;
-+
-+	chan->msg_ready = false;
-+
-+	return glink_tx(glink, &hdr, sizeof(hdr), data, len);
-+}
-+
-+int qcom_glink_recv(struct qcom_glink *glink, struct qcom_glink_channel *chan,
-+		    const void **data, u32 *len)
-+{
-+	int ret;
-+
-+	ret = glink_wait(glink, &chan->msg_ready);
++	ret = qcom_rpm_smd_ready(dev);
 +	if (ret)
 +		return ret;
 +
-+	chan->msg_ready = false;
-+	*data = chan->msg;
-+	*len = chan->msg_len;
++	pkt.hdr.service_type = cpu_to_le32(RPM_SERVICE_TYPE_REQUEST);
++	pkt.hdr.length = cpu_to_le32(sizeof(pkt.req) + count);
++	msg_id = ++rpm->msg_id;
++	pkt.req.msg_id = cpu_to_le32(msg_id);
++	pkt.req.flags = cpu_to_le32(state);
++	pkt.req.type = cpu_to_le32(type);
++	pkt.req.id = cpu_to_le32(id);
++	pkt.req.data_len = cpu_to_le32(count);
++	memcpy(pkt.payload, buf, count);
 +
-+	return 0;
++	ret = qcom_rpmsg_send(edge, rpm->chan, &pkt, size);
++	if (ret)
++		return ret;
++
++	for (;;) {
++		ret = qcom_rpmsg_recv(edge, rpm->chan, &ack, &ack_len);
++		if (ret) {
++			dev_err(dev, "no RPM response: %d\n", ret);
++			return ret;
++		}
++
++		ret = smd_rpm_parse_ack(dev, ack, ack_len, msg_id);
++		if (ret != -EAGAIN)
++			return ret;
++	}
 +}
 +
-+bool qcom_glink_started(struct qcom_glink *glink)
-+{
-+	return glink->started;
-+}
++static const struct udevice_id smd_rpm_ids[] = {
++	{ .compatible = "qcom,glink-smd-rpm" },
++	{ }
++};
 +
-+bool qcom_glink_announced(struct qcom_glink *glink, const char *name)
-+{
-+	struct qcom_glink_channel *chan = glink_find(glink, name, false);
-+
-+	return chan && chan->remote_open;
-+}
-diff --git a/drivers/soc/qcom/qcom_glink.h b/drivers/soc/qcom/qcom_glink.h
++U_BOOT_DRIVER(qcom_smd_rpm) = {
++	.name = "qcom_smd_rpm",
++	.id = UCLASS_NOP,
++	.of_match = smd_rpm_ids,
++	.bind = dm_scan_fdt_dev,
++	.priv_auto = sizeof(struct smd_rpm),
++	.flags = DM_FLAG_DEFAULT_PD_CTRL_OFF,
++};
+diff --git a/include/soc/qcom/smd-rpm.h b/include/soc/qcom/smd-rpm.h
 new file mode 100644
-index 00000000000..a6933c50a82
+index 00000000000..10d2f188b61
 --- /dev/null
-+++ b/drivers/soc/qcom/qcom_glink.h
-@@ -0,0 +1,118 @@
++++ b/include/soc/qcom/smd-rpm.h
+@@ -0,0 +1,41 @@
 +/* SPDX-License-Identifier: GPL-2.0-only */
 +/*
-+ * Qualcomm GLINK protocol, shared by the GLINK transports.
++ * Qualcomm SMD RPM interface, after Linux include/linux/soc/qcom/smd-rpm.h.
 + */
-+#ifndef __QCOM_GLINK_H__
-+#define __QCOM_GLINK_H__
++#ifndef __QCOM_SMD_RPM_H__
++#define __QCOM_SMD_RPM_H__
 +
 +#include <linux/types.h>
 +
 +struct udevice;
 +
-+/* The largest message a channel carries; the RPM does not exceed it */
-+#define QCOM_GLINK_MAX_MSG_SIZE		256
-+#define QCOM_GLINK_MAX_CHANNELS		4
-+#define QCOM_GLINK_NAME_SIZE		32
++#define QCOM_SMD_RPM_ACTIVE_STATE	0
++#define QCOM_SMD_RPM_SLEEP_STATE	1
 +
 +/**
-+ * struct qcom_glink_pipe_ops - the FIFOs of a GLINK transport
++ * qcom_rpm_smd_write() - send a resource request to the RPM and wait for
++ *			  its acknowledgment
 + *
-+ * @rx_avail:	number of bytes in the receive FIFO
-+ * @rx_peek:	copy @count bytes at @offset of the receive FIFO, without
-+ *		consuming them
-+ * @rx_advance:	consume @count bytes of the receive FIFO
-+ * @tx_avail:	free space in the transmit FIFO
-+ * @tx_write:	append @count bytes to the transmit FIFO
-+ * @kick:	signal the remote processor
-+ * @reset:	prepare the FIFOs for a new link (optional)
++ * @rpm:	the rpm-requests device (the parent of the RPM consumers)
++ * @state:	QCOM_SMD_RPM_ACTIVE_STATE or QCOM_SMD_RPM_SLEEP_STATE
++ * @type:	resource type, e.g. "rwcx" as a little-endian u32
++ * @id:		resource id
++ * @buf:	key/length/value triplets
++ * @count:	size of @buf in bytes
++ *
++ * Return: 0 on success, -ENXIO if the RPM does not know the resource, -EIO
++ * if it rejects the request, another negative errno on failure.
 + */
-+struct qcom_glink_pipe_ops {
-+	u32 (*rx_avail)(struct udevice *dev);
-+	void (*rx_peek)(struct udevice *dev, u32 offset, void *data,
-+			u32 count);
-+	void (*rx_advance)(struct udevice *dev, u32 count);
-+	u32 (*tx_avail)(struct udevice *dev);
-+	void (*tx_write)(struct udevice *dev, const void *data, u32 count);
-+	int (*kick)(struct udevice *dev);
-+	void (*reset)(struct udevice *dev);
-+};
-+
-+struct qcom_glink_channel {
-+	char name[QCOM_GLINK_NAME_SIZE];
-+	u16 lcid;
-+	u16 rcid;
-+	bool remote_open;
-+	bool open_acked;
-+	bool msg_ready;
-+	int err;
-+	u32 msg_len;
-+	u8 msg[QCOM_GLINK_MAX_MSG_SIZE];
-+};
-+
-+struct qcom_glink {
-+	struct udevice *dev;
-+	const struct qcom_glink_pipe_ops *ops;
-+	int link_err;
-+	bool started;
-+	u32 features;
-+	struct qcom_glink_channel channels[QCOM_GLINK_MAX_CHANNELS];
-+};
++int qcom_rpm_smd_write(struct udevice *rpm, int state, u32 type, u32 id,
++		       void *buf, size_t count);
 +
 +/**
-+ * qcom_glink_init() - set up the state of a link
++ * qcom_rpm_smd_ready() - bring the link to the RPM up if it is not yet
 + *
-+ * @glink:	link state, zeroed
-+ * @dev:	transport device, passed to the pipe operations
-+ * @ops:	pipe operations of the transport
-+ * @err:	0, or the reason the transport cannot be used; it is then
-+ *		returned to whoever opens a channel
++ * @rpm:	the rpm-requests device
++ *
++ * Return: 0 when requests can be sent, a negative errno otherwise.
 + */
-+void qcom_glink_init(struct qcom_glink *glink, struct udevice *dev,
-+		     const struct qcom_glink_pipe_ops *ops, int err);
++int qcom_rpm_smd_ready(struct udevice *rpm);
 +
-+/**
-+ * qcom_glink_reserve() - keep a channel slot for @name
-+ *
-+ * The remote processor announces its channels when the link comes up, and
-+ * only the announcements of known channels are kept. A transport reserves
-+ * the channels it opens later on, so that their announcement is not missed
-+ * and other channels cannot take their slot. qcom_glink_open() reserves
-+ * the channel it opens.
-+ *
-+ * Return: 0, or -ENOSPC when all QCOM_GLINK_MAX_CHANNELS slots are taken.
-+ */
-+int qcom_glink_reserve(struct qcom_glink *glink, const char *name);
-+
-+/**
-+ * qcom_glink_open() - open a channel, bringing the link up on first use
-+ *
-+ * The remote processor announces its channels once the versions are agreed
-+ * on; this waits for the announcement of @name and opens the local end.
-+ *
-+ * Return: 0 with the channel in @chanp, a negative errno otherwise. A
-+ * failure is remembered for this channel and returned to later callers
-+ * without waiting again; other channels of the link can still be opened.
-+ */
-+int qcom_glink_open(struct qcom_glink *glink, const char *name,
-+		    struct qcom_glink_channel **chanp);
-+
-+/** qcom_glink_send() - send one message on an open channel */
-+int qcom_glink_send(struct qcom_glink *glink, struct qcom_glink_channel *chan,
-+		    const void *data, u32 len);
-+
-+/**
-+ * qcom_glink_recv() - wait for the next message on an open channel
-+ *
-+ * There are no interrupts, so the receive FIFO is polled. @data points into
-+ * the channel and is valid until the next call for it.
-+ */
-+int qcom_glink_recv(struct qcom_glink *glink, struct qcom_glink_channel *chan,
-+		    const void **data, u32 *len);
-+
-+/** qcom_glink_started() - has the link been used since the boot */
-+bool qcom_glink_started(struct qcom_glink *glink);
-+
-+/** qcom_glink_announced() - has the remote processor announced @name */
-+bool qcom_glink_announced(struct qcom_glink *glink, const char *name);
-+
-+#endif /* __QCOM_GLINK_H__ */
++#endif /* __QCOM_SMD_RPM_H__ */
 
 -- 
 2.53.0
