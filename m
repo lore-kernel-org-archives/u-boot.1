@@ -1,177 +1,177 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BAAF606A6B1
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 11:15:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E487B606A6A4
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 11:15:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YJ6oCiB4;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Nnf0tvCg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=FAcyaoZP
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=sjHmpJLq;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HnuSW/Jk;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=N2ZLQMPn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5CE23406ED;
-	Mon, 14 Dec 2026 11:15:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B1511606EE;
+	Mon, 14 Dec 2026 11:15:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id i4wudGxnfqXx; Mon, 14 Dec 2026 11:15:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2F2D7406DD
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797246944;
-	b=iHFa44KeaOaqEHfN2Cc8sC5STqojzFjAjiJVetAOG49VtOlV8JRyHHcnQzLzn4J0VjsV
-	 ROgGkEdNRioAyQw7otcoYzbwosZDgU6baNr7kT5pcRWDuzpEwqttDUIqdVYPaTMdbyvZy
-	 v0VEFyqVuf5QPB509JCF4+bsbLRCmfwZLnpCMTSVG7ikkrkMAWHe0zosQ6MloIngd3Wbp
-	 VNczcfMwjZGQt2phySm8e6ghhQ90+zpqpCs9sWYrGoTjuZhP3RYdjUfp5AEqMgju8uEjt
-	 SB5YvADMoYNZJosyeeOaYuK7IQ53bHax4rf8Fcfaia7h/peXnBYexQrw7HbXjm7mqpg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uX7YcxGRux-b; Mon, 14 Dec 2026 11:15:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C417B606E0
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797246945;
+	b=DLdWKRd3ICSMuAh2rfLiP+DHx9S2uqSNdy9+K8/SaLDf2nNd9fiXfCgSJ7rHOwYb0tbt
+	 cW7+qYzgz9OWKWSR7TY65sHkdEWT8tYJpKdRk1Oh9U3C0YisKBxbTlZEPUff5R2ULQfm+
+	 x7fkXOPSK6eAgYGVEz6KhpUXSEuLsgXBFu4xQc51wc+7C4bkUPisLh0h6QFEPmLUylUHp
+	 WAjuK6Uob7K4uYq/EOy9iFRqQ8lc8TH0evqd5b/32X2MYnKD9rjkjWfT/ycfJBPoUhOQ1
+	 ShBUstUfkjsuXv0EfNv1p8UYwc2umnzCL/nrqRKN7r0pF+/otCtzx9nACtzMLL0Y0zA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797246944;
+	c=relaxed/relaxed; t=1797246945;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:Received:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=5jfVlkFaXaUSTfyvFj3kslbamF5UcxmEfjgibjvLyBQ=;
-	b=E0mzqLm8s2aUZ0cyp1hSVxcgbtyH50czHO1lb6dl0geXun6KrrbnYaOQBlOxM49W8bhC
-	 882yP+7uusJgFNnFNvL1kSIr32cLPlDYzEVgkHJvb6feG5HgdwmwBv6ZOz6kxie14LTtL
-	 vEaoFn0A4oC7FrK3PdXKAcLS5eOhI26wbaHkqGQKbByOI4AfNSF0GV/7JZK8csU3kTBB8
-	 z8xSpxAVCXZXNVNHj+RurrpLnm4weFEpELTvFA3xWJNHeBJ9GYm9nkckCTZiP+PH9Jj85
-	 dWjSnhj3m8gzBZf+pazn5OzOcG1r4NEZI7lxvZ+Yrm9XIPaJ7JvCTTjVcCEE1FvBg5Q==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=nVzQWt+6Spw5rc87I9Uto0Pxl64X2VycjWOZhqyn0SQ=;
+	b=h8l6SFakZvkbKvBiMy/vj+xSvSxK3QkmMYSNUAg8t+LTcYrp9xrhonLwxpxNlt4N/EB9
+	 Xf2Xq3IlR+H1gQgNQj8LlJdP9FJwnWeEDcCGsjEaefQ0UCHXgZM4sv6+/wCezohJa2FgC
+	 wEACZMpCo5pjboqXjz5BU4Qz7j34Y3gJo0vNAKuI79kTK4PCfZYFdvs/C71Kqv05+ifjw
+	 h19XI19eKPph9MYPM6O7KJg53PBB9W9pqhuZcl21xIiv94XZNeBUci0VR6H/yeEWHQuLm
+	 vhmj4TG7gawD6Vz03Hf8Da6/M9bCtwdmq1EYdjpv32fjacixl7R1B25D4LTPQQEKiFA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797246944;
-	bh=5jfVlkFaXaUSTfyvFj3kslbamF5UcxmEfjgibjvLyBQ=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=YJ6oCiB4bCqTQ8TKGyYauR3NiNd4TQfXyvvgK0HPFsTnQ+bTNCvHTho85TlOGu6d8
-	 WgiCtprPKJAo0XEWSJIRvpP0KkXhrtSOMSXRK3ZEWKHNbGABjPTIWQZU0fl8+S29e2
-	 k1pSq+ELsmUIKClJ9C4pBRzRTYqbCbrlxSaodaCTC37UxiDcNKQA/WVC3Go69dicTY
-	 7hgKM9fNPWAbMZLwfRUffc3zaCUZMBh5SkH/1SmAQWQDPfns2QW4EQZYOvfBPQngMq
-	 t/igELpddjqrvSnfnxBJ1sLZKxSG6hkWOpAOz3D6idjO6aujBvKgkfhRLWU7CoZ7bO
-	 J+7UzSfzBiIXw==
+	d=lists.u-boot-project.org; s=default; t=1797246945;
+	bh=nVzQWt+6Spw5rc87I9Uto0Pxl64X2VycjWOZhqyn0SQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=sjHmpJLqDeJqXCyvfime21ozAaLI0tHKjVN6DD40QdLQPOB/aH78s41R1lM6iYPgD
+	 vLrHxr6X5xakEJzzxbPDLgrfpXNRfatU1sfcpP2L8wu3+4mWvGGvu5k2cgRVvSmJvu
+	 K+REizjnWF7f2OzFdOBI+JwMVs9NzmWYTsuAutaLQlmj1JpZbtDUfdJnif741Ai8GX
+	 5rHSJ4UYV87v1ViutcP9DcgUoGpDMX8oGLx4bM+/hd0TCXRjqehuizlwnEonSjTujV
+	 SH9tIFMLKj0T/pjLt5ZjzYEhw7y/fTGF69GhYmTOPRcSSTFW3hhxKqQtVVouE9TDEt
+	 rSxQkZFcZ57hw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2F2D7406DD;
-	Mon, 14 Dec 2026 11:15:44 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 183C8762
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C417B606E0;
+	Mon, 14 Dec 2026 11:15:45 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 96E46111
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id F2779606E0
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 88665406DD
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OzPUWE-DCzQQ for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 11:15:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8D17460678
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=205.220.168.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
- helo=mx0a-0031df01.pphosted.com; envelope-from=igor.opaniuk@oss.qualcomm.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zVfdn57secBp for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 11:15:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 32CD2406AC
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=205.220.180.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
+ helo=mx0b-0031df01.pphosted.com; envelope-from=igor.opaniuk@oss.qualcomm.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
  header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=Nnf0tvCg; dkim=pass (2048-bit key,
+ header.b=HnuSW/Jk; dkim=pass (2048-bit key,
  unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=FAcyaoZP
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
- [205.220.168.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8D17460678
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:39 +0000 (UTC)
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+ header.a=rsa-sha256 header.s=google header.b=N2ZLQMPn
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 32CD2406AC
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:41 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEB3eNe1047370
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:39 GMT
+ 6BEAn42L3280913
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=5jfVlkFaXaUSTfyvFj3ksl
- bamF5UcxmEfjgibjvLyBQ=; b=Nnf0tvCgfgM0aKfAcezsXBXAG1K7tua9ALnExV
- Z2oUPxqBS9xXvF+g4aiGGu2yIbwArk3/gAgAa5aOhkAMFo0ZD+bD2yTw6UvqI7wy
- Qeex1QRGtQBvK9qVB07rpYz9MFG+UcZV2dr1my9C/GlZw+5kSip7fR4/ogjT+OML
- 4J0KW+lK7Of1PmNAZJI306iqPV5C9q0mWycTTji9+qLsMqEME7yoeL0y8OhNDIj1
- x3Lq0+AiWRL8C4X4JkYvD3YwmItrM3qQupoGYq/HBX2LNaj6vqB2lbVPaq40yvDO
- w7dYXxl9XGT3mkefhIC8sSGTrZB/EDyvdL2vREgBLN2ZAsAA==
-Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com
- [209.85.219.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf8gr1q5-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ nVzQWt+6Spw5rc87I9Uto0Pxl64X2VycjWOZhqyn0SQ=; b=HnuSW/JkrzUyMjlt
+ XMJ4tBzh04jP/zSGcxpcyG1fjGt/kkcItE9B92en9D2rQBwC+IVOOkk9XmRYeZMO
+ /0WCOy8ISqtYZgcX1LzT7I4dhS5vckdMIkVgbZFbjBM4Zg7f2x5GEM/TCvRav2Gp
+ xfGjJdi6g7QIARpXvC/qeI2izU+WMMdaG2RcgCu04DZvQhO40odbi3mwKFhQ6piZ
+ /0r9LzdMEEmu0rB52Ost37On6lvffoansUjPO2TXHqArbTRVfsVTjMRHwMLA2DxA
+ 8Q8KawJzgUJyAJyNooVV1CWfeT62dmo88au/4Q0MXxSHI6ixUSbX4PSwJBM54TBy
+ qiCoqQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com
+ [209.85.160.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kr32a-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:39 +0000 (GMT)
-Received: by mail-qv1-f72.google.com with SMTP id
- 6a1803df08f44-923b512be02so46506526d6.3
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:15:39 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 11:15:40 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id
+ d75a77b69052e-55f803d850aso20229391cf.2
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:15:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797246938; x=1797851738;
+ d=oss.qualcomm.com; s=google; t=1797246940; x=1797851740;
  darn=lists.u-boot-project.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=5jfVlkFaXaUSTfyvFj3kslbamF5UcxmEfjgibjvLyBQ=;
- b=FAcyaoZPSmpFIK+IuCE5HP+TvBI901yE+EzrWmiHtwQhpfr8sPbZZ/79NB1ixsKWyX
- 0FnH3JocyvHdwXNm0WD7eHe8NXOZiJnALMGZnaWpNCa7fRxv4v+GqtFIcJkoqKUmyWyN
- 3juntH6ZJvtas373NKb3aC2y78/IQmYriwP+1cfIZi+RIvkZ5QyFCNlRjkmC40ZCuSX1
- qUbT/uR5jVQKuydJbqdTLy1Q9D3dOFWZoRptECN7+3GNkW9MtcJwr5F0ig5q9ANOkGt1
- 7ywNltuJwc9GnEUUNCoA6aoWH3i6+HlYMQWZlM2ZHvgbG0eO60+x+ZJ7uFaKC1PWGCaG
- DlPA==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=nVzQWt+6Spw5rc87I9Uto0Pxl64X2VycjWOZhqyn0SQ=;
+ b=N2ZLQMPnEf8tp5TxHUT13/C0Rl9K7XWGBILjBGm++SxI8fHo6BEaZ5Ueav7eHa8EiZ
+ lMHsOJaW/Pe6A8nlUsMOS+d3zMKJws+Ccel/SzpLeSGadZZ3skmXSSjpgFO/bEGQVeg1
+ j36h2iJjDp2TPxSfL3X/sXAwePqpwJmmsZciigYrYMipzBAA0xRHqJPyl9GIHVKtb0Tm
+ Wo+8NLcaUshNakWMRXNIfNEseFXr4/ZYkb9KeLw8vaxoz6TzE+4U+HE6q4NGRPaB2n9O
+ 6lLTmSKkivGsmKWjyfPpoFqsK+cTzOmNlxfpdlFpOL1s7MBBNAReNa5k0R5GRHrUyqlx
+ CDGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797246938; x=1797851738;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=5jfVlkFaXaUSTfyvFj3kslbamF5UcxmEfjgibjvLyBQ=;
- b=qPS6dmDY37BJzg70wsSWumQmOR+5IzMGUDYzz3AYN6XhjfBz+OSmzVooAlgmDXlTeP
- n84f7838e+iy/U9k2j2R3WxGSTk94ZwCRwXknIa+0N85Nwqz3KUuaMyAI/JCO3JiY/l4
- oACRTaIxGURlsRWa//bBDSrgQ2DLwdjU9VgyKbqeuwSorkHlkFrpAlQZQWqrc1dkboue
- vH5Z7pakEMeT1+wltLHxq1S/y+KZFPFxFPHb1P3Fz7xbWkaO6zz0czdKF8m5Wi2dUdsu
- /+e51vyurp98z3LWX06zeft87ui3GgEiQQBhMvZH/m7NBdPU9rT4K2Ex5JRT7ljC2qA7
- G6Ig==
+ d=1e100.net; s=20260707; t=1797246940; x=1797851740;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=nVzQWt+6Spw5rc87I9Uto0Pxl64X2VycjWOZhqyn0SQ=;
+ b=f4sPlEisVrTzo8YY3wi29qgBLtCzGg8GWx+7hxkGJSeFlyaAK+JQBxV2FgifrKxWkN
+ 8m7SD7izCQ52M1JRwOSkb8y3YKHmIcrtPN9OAD+UO7kn43DF2rXt4qWszIwu3VeRGldS
+ fCGuWT3Yo3/dLCXhIFerBlse4+R+3Dy/0AFYsLrpqqVXISYI/+1WGidFOY3cC0/YIjLT
+ ChN61Rhr12YgZc+Dk3KvsFmAClRDvvQE4PEwhw9pmOQNOx74sLHgr+NnpebYzvnXn39p
+ e0fXMDVZbWISAuXlC3Rn4sdttx1yhErqK8tunbmXoPydq+5kTzfAExndE/OiQ6Z9Hvu1
+ D0Ww==
 X-Forwarded-Encrypted: i=1;
- AL+hErEK/nCoQLCs1irmv0GVMUvebhYMB+0E3uObDVM3A2d0AYBh1Bf6dI9ksebQLVxrBFWHAQURDdI=@lists.u-boot-project.org
-X-Gm-Message-State: APuU4Z+rV4VHGqvTjoVJEJL6dXPrJpwPJmbUHHa5rOioX3y6YIAK3TZv
- D3IanvMDNV8jteqHR7U6ACE33EVmXwfYDEKvTWMJHBE9aX8EX3BzdQMmz0rEWMY2S9q61h3bt5f
- kepEbnzrglcxkhMxhg9By42bJwJcRCtmgdKZP1tHk4Kc0eW0RxjnDBr6t98nu/QgupN6mhss=
-X-Gm-Gg: AZFdTZfCCCmmxiZTcb7WmM/Txjv8FzReFRo8oCRWdhmryttdVoqUcG13I6FKPKVr+C5
- GiZk/pFbQSiZMpgll0CMnwsRKlGl+PiZZHTqIgG6sMjWURdSKJzdAG0lmK7FYYpwf9QxyKtEDoX
- u8o9AqkYs3RL+WC/dEEvmEx08RzbbdEyNKxKx2pWuYFTbBCZCfkmWKIQ0bCv+n2xEz3gQHQfiYP
- z7nXHsnIa4fSkQMj0OJsna1I9Fz+t0wRMJZdw9gQuU7kukD8BKUsp0Eco4k/8wqMdopuLmIE/Qv
- UwTBxHfQoQSfht5srlmrSurT391e7qShWyYX+uRmJA5XvCEec11DfQxaZXG+kXcJ2qUtsrhDx/k
- n4aTGxBS+Bwr0qFMV3LyGwBSPo40EAanJqNC2NA4xYYz3aK66Jb25coUJqH/94lWfYuFJduGzmc
- 0NTB7wSwtLwgJz
-X-Received: by 2002:a05:622a:3d4:b0:532:abc9:8f4f with SMTP id
- d75a77b69052e-55eab59c0a9mr118581401cf.37.1797246937926; 
- Mon, 14 Dec 2026 03:15:37 -0800 (PST)
-X-Received: by 2002:a05:622a:3d4:b0:532:abc9:8f4f with SMTP id
- d75a77b69052e-55eab59c0a9mr118580961cf.37.1797246937287; 
- Mon, 14 Dec 2026 03:15:37 -0800 (PST)
+ AL+hErG72NHbmc9FQnqkhIZBYPx9zY88mlZy8O+1cBEPaEs2c0+hxn+v/mRpDmYtpvhjoSY5UkKYABk=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z+HA2Jh4PtV5Cduq+pKnyUTaoSZlwx75lbkRNDx2UzpRlIj4l6c
+ 0vpH7cYn+CLy3FMAFlJTeOBlN9ze7mVbL7fcwBijVMVCKOBwfd5b08I+sUaysTiTqElI4sqD2RF
+ a3JCb/ukUAZ+l9globBwI2gWviQ7tXCImrxvlditwhlz1V+Oq3xg1uDimQNxNMQYQxWhM7tU=
+X-Gm-Gg: AZFdTZeTfyJMTYjKPqkFpB7jYOyFszBVJsePjQfZzOvs4BkvcUYn41BhaAAQ8VtivxB
+ qu8TinM7IiG8DAVKhrgVXYiGVaHaMuoo3HPeg4nltO6y6go/4x1tqyu7V4ZnL68oLzyzqJ0o4Kv
+ qyDiIkOHQLNjPk0zsF0fW8ibevbxKTy4J3P5yXm+W1CIN4Vw8oesXYF3tmU2UjHeYNR4vcMDzwt
+ jSjjViP+sCLotOyeT88JtwfErmNdKiKuS1hmZwbbzPKe5r/DOh4xHvoqGfDwGM7OH03Y3CWleFa
+ /Gwi0iFNGd90byNJut1MU+06JIdBT7wnMsDuBO99KbcK7l3lXBtCeNNm+G+z+L0Zc2p4limpoa6
+ Kc9bgCKZaqyjw7wk20Aj42hwxzc291QvW4qnE3tmRvSKguiem8Rv5ElOmfE+yfoQlwpbaoY5G6h
+ xkkxX939UhjU50
+X-Received: by 2002:ac8:760e:0:b0:55e:c53e:6b5b with SMTP id
+ d75a77b69052e-55ec53e7163mr64089341cf.19.1797246939500; 
+ Mon, 14 Dec 2026 03:15:39 -0800 (PST)
+X-Received: by 2002:ac8:760e:0:b0:55e:c53e:6b5b with SMTP id
+ d75a77b69052e-55ec53e7163mr64088881cf.19.1797246938836; 
+ Mon, 14 Dec 2026 03:15:38 -0800 (PST)
 Received: from [127.0.1.1] (93-159-22-70.cgnat.inetia.pl. [93.159.22.70])
  by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c56017b6d35sm170181766b.52.2026.12.14.03.15.35
+ a640c23a62f3a-c56017b6d35sm170181766b.52.2026.12.14.03.15.37
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 03:15:36 -0800 (PST)
+ Mon, 14 Dec 2026 03:15:38 -0800 (PST)
 From: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Subject: [PATCH v3 0/6] qcom: RPM power domains over GLINK
-Date: Mon, 14 Dec 2026 12:15:28 +0100
-Message-Id: <20261214-qcom-rpm-glink-v3-0-30ae1820a81f@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 12:15:29 +0100
+Subject: [PATCH v3 1/6] mailbox: add the Qualcomm APCS IPC driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XMwQ6CMAyA4VchOzuyDjcyT76H8TDGgEVgsOmiI
- by7hZOJemnyN+23kGiDs5GcsoUEm1x0fsQoDhkxnR5bS12NTTjjEgAEnY0faJgG2vZuvFEBR1Y
- prTTTNcGnKdjGPXfwcsXuXLz78Nr9BNv2L5WAMiq5EJXVxqiiOvsY8/mhe7wbchxkExP/ULj8U
- jgqIEpW1kY2hZI/lHVd3x8dVRH5AAAA
-X-Change-ID: 20261115-qcom-rpm-glink-5140b9a9a0ad
+Message-Id: <20261214-qcom-rpm-glink-v3-1-30ae1820a81f@oss.qualcomm.com>
+References: <20261214-qcom-rpm-glink-v3-0-30ae1820a81f@oss.qualcomm.com>
+In-Reply-To: <20261214-qcom-rpm-glink-v3-0-30ae1820a81f@oss.qualcomm.com>
 To: Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io,
  u-boot@lists.u-boot-project.org
 Cc: Casey Connolly <casey.connolly@linaro.org>,
@@ -182,33 +182,33 @@ Cc: Casey Connolly <casey.connolly@linaro.org>,
  Stephan Gerhold <stephan.gerhold@linaro.org>,
  Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX2axQ/gY8CXEr
- q7eR0oThHR6nx84U60k34i9g7Hbo/q6sisDYIimCnyZtEkqg7fQQgmLIUBAGzWliHp6li0veIKH
- P+sd0nUONdFIZLhcWRn91eEUy//FWXQGos5qBdUECivIKH/7Jb2MlQ+98dd/EZavXggoJ5yrZaC
- TJnx/obZRrmHal5gqB4A3vHxdzjcGwRBJ3hUXkZIN8PhcJ+6wyBQG07mlTMhdfUSNQJJijxdM7f
- bt9lhcCcnPPyvmhLwxx5S8uneZyDBp93WUAgeMkjarBEx07Lpl13JahZZUeYhL0cgaMt6WFc8T3
- lFd7GqcDywMlrnmVJCIREKyvcRuYRaVMXDggArDyAmCmpBPDrCWTHZRgSt1M3sw03sAkD5aNiqE
- D8nDYJLM7WIVAh8s8IvF3Uw7J7BvWfkOFV+IukIA4furbWe9fwmhURscKZTofOTX7bB5hKcG17k
- Bz3hTE9gFB48ZTXl1kg==
-X-Proofpoint-GUID: bnfB-uYSKR3G8HHrJFQAZmzU-ugH5491
-X-Proofpoint-ORIG-GUID: bnfB-uYSKR3G8HHrJFQAZmzU-ugH5491
-X-Authority-Analysis: v=2.4 cv=L6eI0OT8 c=1 sm=1 tr=0 ts=6b1fcfdb cx=c_pps
- a=7E5Bxpl4vBhpaufnMqZlrw==:117 a=ySe+0nHqNG5yihRO1pIWsw==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfXwUzrblZLsr54
+ E8ZhD63oq+2QyL3/N47kexquoQODtOWdN7boR3Ab5MHTTOAp1rzqb5+ZRnrPrBTx+u1BXyzsRYA
+ SZDQ+diIvY5r43+LF9AI6K+DrHLcBjuUdqcrJnxNnDeuNW0hq2al2jEAWfYboSN1rlUbNOeCo/a
+ AtXj2xvp9Q+oP19vgyFjs1+AuVp1PDbdrFjWxs599jl58Z5usr0zubrYTcpOyp1aDe9tfQa18CG
+ dDyPSTYs7IaA23R47EzhfrfMW14ekK2JGzQrOR47gC2Ii0xvDM1nXpTv473LzAdaqKRx914XRSX
+ WhQNvLLTByzt93of6VzMkooPHSDPNqIrtWryqlSAt052yLaMoc/LAdgeMeDZrbrDFdw2S5rZplT
+ Aq+c3OdvfPD8qVLs17dMfvVOHO+XKUdMgrPV9Z0/TkZeCdcYwmLlDLnczL08KqeRDiTf66dCgg3
+ RF32mvTJ2b/5VUWh+OA==
+X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b1fcfdc cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=ySe+0nHqNG5yihRO1pIWsw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=iyuXYBwH-j8yeX-xmQoA:9 a=QEXdDO2ut3YA:10
- a=pJ04lnu7RYOZP9TFuWaZ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0MyBTYWx0ZWRfX1+JFckdJpSli
- rsxT0KMKSwuzWSA0iET8m0WOPitR+oCRCnGTEMl9MmE1rDaa0z85S1o2zmyJMCgAroHPrq11r5f
- CG9Z0m+4dkiUk1s/mvFeoOqC8doxXP4=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=9D0mPIKU8ckUToVstoAA:9 a=QEXdDO2ut3YA:10
+ a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-GUID: ujxnFF4YB5QIUObBeAKFbKUcn8ii4ZMd
+X-Proofpoint-ORIG-GUID: ujxnFF4YB5QIUObBeAKFbKUcn8ii4ZMd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0NCBTYWx0ZWRfX5FjyqSulqdl9
+ uniMp3+XjTqZ5te6itv6ISyILomPAjJMHrY4TUqoIMK1cAbQk8egtw/9PtiNkf+KKiFlOm3u1r8
+ 7fOItU8nmYjxqL136FkA1iVIO2AzImw=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_02,2026-12-12_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 bulkscore=0 priorityscore=1501 spamscore=0 malwarescore=0
- impostorscore=0 suspectscore=0 adultscore=0 clxscore=1015 lowpriorityscore=0
+ suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140043
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140044
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -218,122 +218,133 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-RPM-based Qualcomm SoCs (QCM2290, SM6115, SM6125, SDM630, MSM8998)
-vote for their rails through the RPM, which U-Boot only stubs today.
-On QCM2290 the eMMC therefore probes with "power-domain driver not
-found".
+The APCS IPC register is a write-only doorbell with one bit per remote
+processor. Add a mailbox driver for it, with the register offset per
+compatible as in Linux: 8 for QCM2290 and the
+qcom,msm8994-apcs-kpss-global fallback, 12 for the SDM845 APSS shared
+block.
 
-This series adds the APCS IPC mailbox, the GLINK protocol, the GLINK
-RPM transport, the RPM request driver and the rpmpd power domain
-driver. The link is brought up only when a consumer needs it and is
-handed back to the RPM before the OS boots.
-
-Since v2 the RPM driver is split in three, as Stephan asked:
-- qcom_glink.c: the GLINK protocol, on pipe operations a transport
-  provides;
-- qcom_glink_rpm.c: the GLINK RPM transport (message RAM FIFOs, APCS
-  doorbell, hand-over before the OS), the driver of the edge;
-- smd-rpm.c: the RPM requests, on the open/send/receive operations of
-  its parent edge (qcom_rpmsg.h), with no knowledge of the transport.
-An SMD transport or a GLINK SMEM edge can be added next to them. Only
-GLINK RPM is implemented and "qcom,glink-smd-rpm" is the only
-compatible matched, as nothing else can be tested here.
-qcom_rpm_smd_write() and qcom_rpm_smd_ready() are unchanged.
-
-The transport and the request driver default to y with CLK_STUB,
-because patch 6 takes the GLINK RPM nodes out of the clock stub: a
-configuration with the stub, an existing .config included, then keeps
-a driver on those nodes and its RPM clock stub keeps probing. The
-defconfigs need no entries for them; qcom_defconfig only gains the
-power domain driver.
-
-Testing of v3, on the Arduino UNO Q (QRB2210) with Linux next-20261211:
-- dm tree shows qcom_glink_rpm, qcom_smd_rpm, qcom_rpmpd and
-  qcom_apcs_ipc probed; the eMMC runs in HS400;
-- Linux then binds rpm_requests, rpmpd and the RPM regulators, without
-  "Invalid open ack packet";
-- with QCOM_RPM_POWER_DOMAIN off, which is what olddefconfig makes of
-  the current qcom_defconfig, the clock stub sits below the request
-  driver, the eMMC works with the old "power-domain driver not found"
-  warning and Linux boots.
-Not repeated from v1 and v2: the link forced unusable and 10
-power-cycle boots. The error paths (a channel that does not open, a
-malformed table of contents or acknowledgment) were not exercised.
-
-Biswapriyo Nath tested v1 on a Xiaomi Redmi Note 8 (SM6125), including
-a regulator driver of his own on top. His Tested-by is kept on the two
-patches that did not change (1 and 5) and dropped from the split ones.
-
-Not tested: the other glink-rpm SoCs (SM6115, SDM630, MSM8998) and
-Shikra. DragonBoard 820c (MSM8996) is build-tested only; a boot test
-there would be welcome.
-
+Tested-by: Biswapriyo Nath <nathbappai@gmail.com>
+Signed-off-by: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
 ---
-Changes in v3:
-- Split the RPM driver into the GLINK protocol (new patch 2), the GLINK
-  RPM transport (patch 3) and the RPM request driver (patch 4), with a
-  transport-independent edge interface between the last two (Stephan).
-- The hand-over of the link before the OS moved from the request driver
-  to the transport.
-- The request driver takes the channel name from qcom,glink-channels.
-- New Kconfig symbols QCOM_GLINK and QCOM_GLINK_RPM. QCOM_GLINK_RPM and
-  QCOM_SMD_RPM default to y with CLK_STUB, so patch 6 no longer touches
-  qcom_dragonboard820c_defconfig and an old .config keeps working.
-- A channel that fails to open no longer blocks the other channels, so
-  the link is still handed back before the OS.
-- Only reserved channels take a slot; glink_ssr is reserved at probe.
-- The FIFO bounds check covers the index words and rejects an empty
-  FIFO.
-- An acknowledgment must be well formed and carry the request id.
-- Link to v2: https://lore.kernel.org/r/20261126-qcom-rpm-glink-v2-0-15707dc6f396@oss.qualcomm.com
+ drivers/mailbox/Kconfig                 |  8 ++++
+ drivers/mailbox/Makefile                |  1 +
+ drivers/mailbox/qcom-apcs-ipc-mailbox.c | 68 +++++++++++++++++++++++++++++++++
+ 3 files changed, 77 insertions(+)
 
-Changes in v2:
-- Patch 2: no #if around the GLINK RPM nodes in the clock stub (Sumit).
-- Patch 4: drops those nodes from the clock stub in the same patch that
-  enables the drivers, and enables the transport in
-  qcom_dragonboard820c_defconfig; retitled. Tested-by not carried on
-  this patch.
-- Collected Tested-by from Biswapriyo on patches 1-3.
-- Link to v1: https://lore.kernel.org/r/20261115-qcom-rpm-glink-v1-0-6255beacc93b@oss.qualcomm.com
+diff --git a/drivers/mailbox/Kconfig b/drivers/mailbox/Kconfig
+index 1d9e284cfd1..63d4d5d4ee9 100644
+--- a/drivers/mailbox/Kconfig
++++ b/drivers/mailbox/Kconfig
+@@ -38,6 +38,14 @@ config MPFS_MBOX
+ 	  Enable support for the mailboxes that provide a communication
+ 	  channel with the system controller integrated on PolarFire SoC.
+ 
++config QCOM_APCS_IPC
++	bool "Qualcomm APCS IPC mailbox"
++	depends on DM_MAILBOX && ARCH_SNAPDRAGON
++	help
++	  Enable the APCS IPC doorbell, which the application processors
++	  use to interrupt the RPM and the other remote processors on
++	  Qualcomm SoCs.
++
+ config SANDBOX_MBOX
+ 	bool "Enable the sandbox mailbox test driver"
+ 	depends on DM_MAILBOX && SANDBOX
+diff --git a/drivers/mailbox/Makefile b/drivers/mailbox/Makefile
+index b3a36691497..7daf6eaba14 100644
+--- a/drivers/mailbox/Makefile
++++ b/drivers/mailbox/Makefile
+@@ -7,6 +7,7 @@ obj-$(CONFIG_$(PHASE_)DM_MAILBOX) += mailbox-uclass.o
+ obj-$(CONFIG_APPLE_MBOX) += apple-mbox.o
+ obj-$(CONFIG_IMX_MU_MBOX) += imx-mailbox.o
+ obj-$(CONFIG_MPFS_MBOX) += mpfs-mbox.o
++obj-$(CONFIG_QCOM_APCS_IPC) += qcom-apcs-ipc-mailbox.o
+ obj-$(CONFIG_SANDBOX_MBOX) += sandbox-mbox.o
+ obj-$(CONFIG_SANDBOX_MBOX) += sandbox-mbox-test.o
+ obj-$(CONFIG_STM32_IPCC) += stm32-ipcc.o
+diff --git a/drivers/mailbox/qcom-apcs-ipc-mailbox.c b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
+new file mode 100644
+index 00000000000..acff66a7403
+--- /dev/null
++++ b/drivers/mailbox/qcom-apcs-ipc-mailbox.c
+@@ -0,0 +1,68 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Qualcomm APCS IPC mailbox: a write-only doorbell register in the APCS
++ * global (or APSS shared) block, one bit per remote processor and channel.
++ *
++ * Based on the Linux qcom-apcs-ipc-mailbox driver:
++ * Copyright (c) 2017, Linaro Ltd
++ */
++
++#include <dm.h>
++#include <mailbox-uclass.h>
++#include <asm/io.h>
++#include <linux/bitops.h>
++
++struct qcom_apcs_ipc {
++	void __iomem *reg;
++};
++
++static int qcom_apcs_ipc_request(struct mbox_chan *chan)
++{
++	return chan->id < 32 ? 0 : -EINVAL;
++}
++
++static int qcom_apcs_ipc_send(struct mbox_chan *chan, const void *data)
++{
++	struct qcom_apcs_ipc *apcs = dev_get_priv(chan->dev);
++
++	writel(BIT(chan->id), apcs->reg);
++
++	return 0;
++}
++
++static int qcom_apcs_ipc_probe(struct udevice *dev)
++{
++	struct qcom_apcs_ipc *apcs = dev_get_priv(dev);
++	fdt_addr_t base;
++
++	base = dev_read_addr(dev);
++	if (base == FDT_ADDR_T_NONE)
++		return -EINVAL;
++
++	apcs->reg = (void __iomem *)(base + dev_get_driver_data(dev));
++
++	return 0;
++}
++
++static const struct mbox_ops qcom_apcs_ipc_ops = {
++	.request = qcom_apcs_ipc_request,
++	.send = qcom_apcs_ipc_send,
++};
++
++/* .data is the offset of the IPC register in the block */
++static const struct udevice_id qcom_apcs_ipc_ids[] = {
++	{ .compatible = "qcom,msm8994-apcs-kpss-global", .data = 8 },
++	{ .compatible = "qcom,qcm2290-apcs-hmss-global", .data = 8 },
++	{ .compatible = "qcom,sdm845-apss-shared", .data = 12 },
++	{ }
++};
++
++U_BOOT_DRIVER(qcom_apcs_ipc) = {
++	.name = "qcom_apcs_ipc",
++	.id = UCLASS_MAILBOX,
++	.of_match = qcom_apcs_ipc_ids,
++	.probe = qcom_apcs_ipc_probe,
++	.priv_auto = sizeof(struct qcom_apcs_ipc),
++	.ops = &qcom_apcs_ipc_ops,
++	.flags = DM_FLAG_DEFAULT_PD_CTRL_OFF,
++};
 
----
-Igor Opaniuk (6):
-      mailbox: add the Qualcomm APCS IPC driver
-      soc: qcom: add the GLINK protocol
-      soc: qcom: add the GLINK RPM transport
-      soc: qcom: add the RPM resource request driver
-      power: domain: add the Qualcomm RPM power domain driver
-      qcom: bind the RPM nodes to the RPM drivers
-
- configs/qcom_defconfig                  |   1 +
- drivers/clk/clk-stub.c                  |   2 -
- drivers/mailbox/Kconfig                 |   8 +
- drivers/mailbox/Makefile                |   1 +
- drivers/mailbox/qcom-apcs-ipc-mailbox.c |  68 +++++
- drivers/power/domain/Kconfig            |   7 +
- drivers/power/domain/Makefile           |   1 +
- drivers/power/domain/qcom-rpmpd.c       | 169 ++++++++++++
- drivers/soc/qcom/Kconfig                |  32 +++
- drivers/soc/qcom/Makefile               |   3 +
- drivers/soc/qcom/qcom_glink.c           | 458 ++++++++++++++++++++++++++++++++
- drivers/soc/qcom/qcom_glink.h           | 118 ++++++++
- drivers/soc/qcom/qcom_glink_rpm.c       | 370 ++++++++++++++++++++++++++
- drivers/soc/qcom/qcom_rpmsg.h           |  60 +++++
- drivers/soc/qcom/smd-rpm.c              | 195 ++++++++++++++
- include/soc/qcom/smd-rpm.h              |  41 +++
- 16 files changed, 1532 insertions(+), 2 deletions(-)
----
-base-commit: 496cb67596cf83a0c75a9ccf138c6fb4069c730f
-change-id: 20261115-qcom-rpm-glink-5140b9a9a0ad
-
-Best regards,
 -- 
-Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
+2.53.0
 
