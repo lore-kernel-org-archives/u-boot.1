@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14AF0606A327
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 09:59:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B184606A339
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 10:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UmVcUIbM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hah909Io
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mTNSQSUj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Gaomrjdv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E22A380DC7;
-	Mon, 14 Dec 2026 09:59:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 7828F80DCA;
+	Mon, 14 Dec 2026 10:00:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fXcNaAx5uE5Q; Mon, 14 Dec 2026 09:59:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0595B80DCA
+ id jQC3sg5m82JY; Mon, 14 Dec 2026 10:00:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B253E80DE9
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797242394;
-	b=NX8eijs/jnMmE5pFffNSFk4l1JcskLXbJuJT5HSw5EoDmR9jz4IYIaYRvAXpFj/UDLV5
-	 5l2khrKlXhJCOj1XePLFm0ZKSS+rRtRosGOYIvxhn+2+5zN0P4y9iaMVLsU2DxhbpNkzX
-	 IVovXJo3mp2UgBMUTfd4DSEouEuI35Jtf5gfuIyiGiH244fiRp8DdD+vSvwzgiKO5hRpn
-	 kwvWq2vV3wl3e9D8lcfBOuFM8v2yI9XnRoppIiUZzf38zR3WpBFG0LRWDYyt2qmWjEasu
-	 QZwvf/pTsITcm6M7is2V1T0Gcax4e85Q0ME5ooIoq2UnAhifmnE6iAhYs7Bqa2dUJeA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797242409;
+	b=ZC0W0oAxpwjcl5NOflAAEGhL7fzxLbkR80QWYLqzZgUD4Dbh3h++RYny02jF+0ZYqxi0
+	 tFGgwQIU4AvPg8qsfzxJ2A7EudBGAOgcBla0F9SpeLu9cJ97CE95SPfFxExLXjz4sqndt
+	 Q5cPxzVhP85E9tZRwEoA4XYIG2tDP9Ju3ulK2Pg7V95JN5mZchapGvMYSXpXokonEOVl0
+	 oWgks2i/vhV2msDPG1bNKa6RrVDRVU7fGBLbPj5dtDvzNXy5ApQfRz4KCyMloiSYo1Mne
+	 XDcRgQXwYolwgHJkTaYVDHRD9mp+x8NGa5WCcbxkBOQusYwW9l/UwfWDpzXEevoiShg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797242394;
+	c=relaxed/relaxed; t=1797242409;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,100 +32,97 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=7I2Wfbn4lSr2KHZSsFG+mtFI3wppH9JZ3auXm8jrTBk=;
-	b=s1NdyPniCaLCDLTTTnpGxhL+2Exy3y4wNqTe6+JrdNGThQZA+GeY3bDPgmjE/oJuCjia
-	 3YXKpW12jerZXcjuRSHGvtCF+Wol4HBdgr3h8DByxJ/wGcbtnY4gectevh5fCUj0WPeB0
-	 b0q2Sd5X9cEV98eMqTrFohn5jq/D3syHYy2ybcXvdBChgLe0YbSSyKnBXFE33ebXAvP4Y
-	 1lS0qck2Wbxe0oLucYVMufO6RpRYxz4Tfwy3xRxll4c+NrH5pz0uNWf19VWTPPwPKupXt
-	 1FkMjzvC+d3Z4mLKTMUqOqJA73GjdbETrbNzO2j8VEPjr+Q8QGaJUKL5cfTOsCxAmKA==
+	bh=yDQXILKY0YpEne873nqmdoVMLkoPlhZGBSx53rb6HD4=;
+	b=KqaeVCUuOiAY+37XQlS2QaoTfrlUFxhlrTMC0+2GwQvwhDzx1mP1mo7NGkKZTotlj24e
+	 6xxi0qeM2GUIEju4kpbNoEGG9uo6CIb/T3QBaSjGwckYq4FZIjPMETlkm3Y3hyfrOh39R
+	 33UqYWKyl4iBIOLxKgrK9uACCY7Gz1p9y7EsyZIef6rzPgSM8psvJVjSm2b5jaBjJxi0j
+	 dutcPcUF/Dt8ODQSX5PIjcER+CJZVnwlwCSa0h94E5YY7BNyYqitENk0W3nCc2ZYoOtf8
+	 0T7xxcrfaZCkvUEbnfNqFX+cjmI/g+PY5JKXjZs4GR0yFnOHrmu82BEK1kDoqEMHZGQ==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797242394;
-	bh=7I2Wfbn4lSr2KHZSsFG+mtFI3wppH9JZ3auXm8jrTBk=;
+	d=lists.u-boot-project.org; s=default; t=1797242409;
+	bh=yDQXILKY0YpEne873nqmdoVMLkoPlhZGBSx53rb6HD4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=UmVcUIbMnekJhQNmlHx2Ks59Rb3FSzz54rIsoITJ/yTV5M4sUnfOTXcQG2I0R86Es
-	 GFpdZNFe9XI1dCirrx+XCQyfu6OZaadakws+L6GbBiJfQGhgsDY3iqgQm/Uw6R8W2v
-	 BzPAHy/64h2vl3mn9Q6S+PDNWuGE9yV6ClM+uLBCTjS6UcRygrGEuTuPp+OWCLtySA
-	 kplqt06c2v2t5/v1Qm/LGmxIKHzLYqRwdXkpjYB1axDbpNURn1csMpjwbLgZtyzCBY
-	 RgZ6TrOW3a/Z1o9kkISfuwRBzxD9/VKAjrsRw7oBCG6iKupz1dfcM5O43ta1xF7Q2i
-	 cAtd+NXtNv77g==
+	b=mTNSQSUjUt9eu8y22oiXevZMZiER7z/2scaNl5iWmea31jtWIHNrmrISrpQ7Mx5yE
+	 QGFdXbng2LD/YahkI3GnIognC4E8l0dLi77Ac3pAty4IGnwECqmYf2BnRIqY3JausE
+	 Fu3nzEZ6Fv+iuSmYvwvo3VJuW5ejMdxEFxEIAZxFY09pLeigoES7/29HUGyEIfESN4
+	 Kcuz8cdQBNt+EKLuaChcz5tktBB2nunNB9luR/e1o1GgCPlbjOmsbzjE6UcaV7SJ51
+	 jpUvak0Fjm123PGNIhOMNa8WqoeHBB+0X3MWan/TWhkj3JEvMdpN2dTCBxtJFobuWL
+	 y0osEKmnyGlkg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0595B80DCA;
-	Mon, 14 Dec 2026 09:59:54 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 1F9D3778
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 09:59:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B253E80DE9;
+	Mon, 14 Dec 2026 10:00:09 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 24906778
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 10:00:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0ED99405BB
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 09:59:53 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 0B1946067B
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 10:00:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AfcyD5CdpWjy for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 09:59:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 483F0405B6
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=mkorpershoek@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BS_3xd6Lp03W for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 10:00:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 04F8C6060E
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=mkorpershoek@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Hah909Io
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 483F0405B6
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 09:59:50 +0000 (UTC)
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=Gaomrjdv
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 04F8C6060E
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 10:00:06 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id EA94461F7A;
- Mon, 14 Dec 2026 09:59:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2890D1F00936;
- Mon, 14 Dec 2026 09:59:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 8FE0F61F7A;
+ Mon, 14 Dec 2026 10:00:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C47EC1F01564;
+ Mon, 14 Dec 2026 10:00:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797242388;
- bh=7I2Wfbn4lSr2KHZSsFG+mtFI3wppH9JZ3auXm8jrTBk=;
+ s=k20260515; t=1797242405;
+ bh=yDQXILKY0YpEne873nqmdoVMLkoPlhZGBSx53rb6HD4=;
  h=From:To:Cc:In-Reply-To:References:Subject:Date;
- b=Hah909Io/hVOAfrIwdzVZec2jNDj2e+Jopd816noT0c5e9PWvE0k3k7fovmkw7ODC
- B4T8XqhljlpdI6FA08idtGvPQcCtP7GWEdIj0Aa5Y2sd7/MKklDQkl0IqrTRwOE7FV
- Piln5VudPnNLUOfHNHIblPHe45mYTmxZQVCDRLlqOBJiihlWzbRmnJUFZmrZxxC113
- aCd0SNPOr8QSC29CMCmyQXqX8KuLR6S/rGHyEyruJqSx4i5jLs4zOAryfcDx/36TSD
- VQgCE1E8VMG5YhpvZdFyfeEVBmq5Enei67xFA6RiEM1Pqsur+i+DDmN5kC5A9S/M6s
- yjZfY9iHKtNBw==
+ b=GaomrjdvaDo8FLZO9gzA89n9Va0/T3iy0WVhLgX87GP4d6iIZj6onRDfVpHumAZiR
+ mrl165ARIYWzmpPt03+R0JgzK9KkqrnwuW+a4l6vET9WOf653QDiru+Q+eio7YlD5M
+ 6eOvp6HGjn/McNjzulnHyakT9iDj52HtVdyvyYxToTC+evSHY0TiVWxCovsnCGedwV
+ Hk3JR/KwHQqwn3JfQ6EzYiys4HkVX5Q5G/R/6kW23AfESEJ2+aNNEvMIKUxmbsV467
+ mGxXCbo6ujVa7fqbNi+znTFdgtrL/qEp5iJXYCKJZxyqAXQAUKkzccViKYrvyabSZw
+ tvhY6RGmRoT1Q==
 From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: =?utf-8?q?Petr_Bene=C5=A1?= <petr.benes@ysoft.com>, 
- u-boot@lists.u-boot-project.org, Frieder Schrempf <frieder@fris.de>
+To: Peng Fan <peng.fan@nxp.com>, u-boot@lists.u-boot-project.org, 
+ Boerge Struempfel <bstruempfel@data-modul.com>
 Cc: Lukasz Majewski <lukma@nabladev.com>, 
  Marek Vasut <marek.vasut+usb@mailbox.org>, Tom Rini <trini@konsulko.com>, 
- Ye Li <ye.li@nxp.com>, Xu Yang <xu.yang_2@nxp.com>, 
- Oualid Derouiche <oualid.derouiche@kontron.de>, 
- Jason He <jason.he_1@nxp.com>, 
- Frieder Schrempf <frieder.schrempf@kontron.de>
-In-Reply-To: <20261202-ci-udc-clear-desc-v1-1-80ce059844f7@kontron.de>
-References: <20261202-ci-udc-clear-desc-v1-1-80ce059844f7@kontron.de>
-Subject: Re: [PATCH] usb: ci_udc: Clear endpoint descriptors on probe
-Message-Id: <179724238298.502074.16134632015984527597.b4-ty@b4>
-Date: Mon, 14 Dec 2026 10:59:42 +0100
+ Ye Li <ye.li@nxp.com>, Boerge Struempfel <boerge.struempfel@gmail.com>, 
+ Xu Yang <xu.yang_2@nxp.com>, Jason He <jason.he_1@nxp.com>
+In-Reply-To: <20261211-bst-main-ci-udc-dequeue-flush-v2-0-c75ce51f8abc@data-modul.com>
+References: <20261211-bst-main-ci-udc-dequeue-flush-v2-0-c75ce51f8abc@data-modul.com>
+Subject: Re: [PATCH v2 0/3] usb: ci_udc: fix a crash on a mass storage
+ reset
+Message-Id: <179724239994.502074.1981533397872154223.b4-ty@b4>
+Date: Mon, 14 Dec 2026 10:59:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=405;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1103;
  i=mkorpershoek@kernel.org; h=from:subject:message-id;
- bh=+zbVuMKr3gHiHE9PRd2BdeId/ekwu2Ikwag+cIlzSAU=;
- b=owEBbQGS/pANAwAKARkNHbRmThk1AcsmYgBrH74Rz4euI71ZVQGxW8VJNWkBFxMq0pNACw+21
- fp5JxJAvpyJATMEAAEKAB0WIQQu6UKnth9qvlMTrQAZDR20Zk4ZNQUCax++EQAKCRAZDR20Zk4Z
- NW4HCACgX59IKbIyVlRiPHvKufIX40okCmy2Pfwdt/H509P+1V9c0cOvUjNGqhyucgo7Xuf7QRF
- lwPkRQV7lBIBO3dBEO5jc2VdsS9MbRPv9WstuS9xIUzSBx6K2ZDySByAc8/Y3y76vxK3VXFzwnS
- Nhui7qejfxz0nB75qxf5txXIkIRD86lDEsXLUhwPYWBvA6h0hbeA03iBwt7+rxM8Td/hgj4BqHE
- AM08HnZTpEWg/D3BT1tHNmEtknjdKOWzXCeNSPIaQIz+AxwpCna7tHO4joDCNV5eFCabF1mi1K1
- 0fmnm8SWZOsatYRuV3mui7MMe+uXHmDaPMcyvLOjlld71cyx
+ bh=48En31BXwlDINuEEMvsX7b0XushFhjHULoiQH+H0LYc=;
+ b=owEBbQGS/pANAwAKARkNHbRmThk1AcsmYgBrH74jwQPoHq64u6gSMGAh5J4iRnKo6XxvxyzTM
+ e0eMDYMgYiJATMEAAEKAB0WIQQu6UKnth9qvlMTrQAZDR20Zk4ZNQUCax++IwAKCRAZDR20Zk4Z
+ NRRTCACWFnP5Uj99fFKGet6EoVXMZl0N9a9j++YJqauSIRE26rh2J95XCG8Q4FjJF8JSE2uFjpE
+ P4l/YfnxRAecNR+1SP4fzFasbIA0tvqtoFdTy6eQdBIGztqwO5vYBEceb4RgOWKXOKiB6XM5WHc
+ 1sRxVPTYs9VxynQ9Fwp8HoII2OU+L8QVr1JRNUIeI/1bc4BLwETgYHvEq9Avf9uNkuDyDt71lbE
+ wQltLJGyJnuzt+vo3GPEF1zrERxvhIBYWmnUv1RHfWDbbrgWF2tnSmxL+9Lok4RTY1DPx72xCsN
+ BeyXmsTgJTCKIM2klVihBGIeirbjFcrumHMWhXibArRs8PFh
 X-Developer-Key: i=mkorpershoek@kernel.org; a=openpgp;
  fpr=8234A35B45C0D26B31C1A2DA570338B018144F28
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -140,20 +137,32 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Hi,
 
-On Wed, 02 Dec 2026 14:56:05 +0100, Frieder Schrempf wrote:
-> usb: ci_udc: Clear endpoint descriptors on probe
+On Fri, 11 Dec 2026 23:45:48 +0100, Boerge Struempfel wrote:
+> usb: ci_udc: fix a crash on a mass storage reset
+> 
+> A Bulk-Only Mass Storage Reset during a ums transfer crashes U-Boot on
+> ChipIdea controllers: f_mass_storage dequeues a request the controller
+> still works on, and its late completion hits an empty queue. Patch 1
+> stops the crash, patches 2 and 3 take a dequeued request away from the
+> controller.
+> 
+> [...]
 
 Thanks, Applied to https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu (u-boot-dfu)
 
-[1/1] usb: ci_udc: Clear endpoint descriptors on probe
-      https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/c398ca4d4a4369f5168ea72bfab6506fa2951869
+[1/3] usb: ci_udc: ignore a completion on an empty queue
+      https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/b4527dd41bc45d3dbe76995a9cd07d9bb03316ce
+[2/3] usb: ci_udc: factor the endpoint flush out of ep_disable()
+      https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/f71c034050fa935804e65dd5d38d4c569459b214
+[3/3] usb: ci_udc: take a dequeued request away from the controller
+      https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/79163c61d095f087301577c48ac7d25c608db3db
 
 --
 Mattijs
