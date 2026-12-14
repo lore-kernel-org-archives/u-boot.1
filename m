@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ED0F606A33A
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 01:17:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC26606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 01:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qDEzQHLp;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Y+M622KR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hEeEHeMd;
+	dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Dwsg3njE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C891C40726;
-	Mon, 14 Dec 2026 01:17:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 12B5F80E43;
+	Mon, 14 Dec 2026 01:23:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n7sQDBvKNL3W; Mon, 14 Dec 2026 01:17:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C719A40707
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797211047;
-	b=VtEcms3vX+tDOJXaI8WERtH7mATU6wUf7hMsZGLkZOLuxDn2C+Ck1HsR4/IHD2J0OUeG
-	 tqHRWCJ9nkuuk7eQoTQQCJFTcIyG0r+YS1uKauzfPl70LFMldWvmiuZxdEZLmQ1mmf6/Y
-	 Wy1m0ciTveWR3K+AyfHsJb0TWzW5ggA+Skr9BCfOQ2+EWnWF2vOXwoSyGyoLZ66slSSSu
-	 5BIp+E1A579T87faQXYL1LpZaXsTvvDtOHQfEw4rtaiKNAyE0EZA0hYW7paweGVa/YNBP
-	 9YdUx4LVPe0BnrRBf9niAC5wvBm0Gxuujqf8WFQniIll2eRdpRmT4hP5bd3VOP5jEdw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id M70g58DY-_xJ; Mon, 14 Dec 2026 01:23:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DE48980DF9
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797211415;
+	b=hwpbu9MgHKfjYAu5za9Fdba+gSKWg2MziUXnLB6qRYJk+1lTPN4ziGoik/NlPxmKnwuZ
+	 eyPi6f99CwMVvI6lUF2MBJQBVvc/AwI91VJci93xNxwDHdwwD881tsLus5CcpreqLx8kc
+	 wT2sf7E/0kMXKEOYqG+QjBCYD1xHcUV344IKSfgtXCDAC5mOWtSioGUgDmpBcALgYiBEE
+	 NEE/f1I0nXDuNYRgxtXosLw/HhHXfykaLhY9i7wW3qhhXKtWx1GwBsLiza4wo2t1xgu95
+	 D4EvCpicEzULpkakHjYz8Vr7ZU/pGA2Nqg5BLPMuJJp58PYV4aw2MiBsVMolph6OZmg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797211047;
+	c=relaxed/relaxed; t=1797211415;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,204 +33,209 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Provags-ID:UI-OutboundReport:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=G0796gxaVdv6/HRL8WuxOANgW++niBYWXDoInV8aouM=;
-	b=EMtNzFBnGDVxu7AMKWy9Mal3GsAeKDOm/TxWulAZea59wjtDKinJ4lnB28AGUk6bS+/b
-	 rPrhTXsv5bCY+wD+RLoXhQEWgclVsGOgK/8RWMdzygQY+9umsx5qnFuuSnU/v4VrnSZnz
-	 MN3ccIy/KpuXo6An9BdEYwMD15YU47DzsL3nZtVjsVCgpNhgCnMABlsUFzNUW31b1ql/R
-	 CV/dFPuvxeylETU0R26jxih1eaebymgWLSmScZ4vfPiIIpb1auYE17HF1kAYhsDiVXbrD
-	 /8mwvdpHp4JMZL/9vp0ZxrN5aCljso0wu3ELxFuAWefCcHkBW+1F9ZYjDy44eDooTwA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
+	b=lOW3VQEhz2LAg8on57RiXOhJrdgclpVvEvc3leOffvzJouQRXVLQpdrX7oXCV+Eapotn
+	 +3IlMHuVVK1K4hrLeAmnL5yb3Mr43TqaQT5KTWkfmTMX791OFYlz9LOGYJ6o/I4v7scTs
+	 T/3UWPbpWFqTo+TgZPphcJWu0fDpdZv0xsibqo312Ilqv2b8oKAiL8Vqj0BaC3N4jaDf4
+	 axgfF+MCBNLzCPgAgBtxrbHr9tEh52AbDElzfmEn1PUVMIgfzY1/RhWAGDMpqNrYMs/BI
+	 qRXFkG8JXaky+BgD9hxCbZff/gE0eX+INUtmdPpS/3U7KzgEjuhuQGoj4y+DDZ4GGwQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797211046;
-	bh=G0796gxaVdv6/HRL8WuxOANgW++niBYWXDoInV8aouM=;
+	d=lists.u-boot-project.org; s=default; t=1797211415;
+	bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qDEzQHLptQ509uKVO/dL1857EMDk1XHmlAC8LaY0XAlCPE5wlOhUdXUfGIunlCEFi
-	 NBxGDqb0SSUk/jNxQQJ9BTGeJqRGd3LxLaNYPkUs51t68B8TPD2t5CaESOcZOISlaS
-	 9KiwqCBVtoTjzVVU/aQrAv07n8kIcQFF8AjetpkY6VqxSVn8pBEy7Khh9MnCHKwXiF
-	 A9YuBdoQtlToWLGDIuHUdJJ47GNB0kCKOA8gP8veT9vHo+av5we0XjnAIMWHFkXxIN
-	 8TQAbbzCTYqnUJbuS9uziZBUY5JNkgJb6+xXkg+CD+l/nOx3DiXf9Wv4e0VUw7XS/x
-	 XPHeL+XLI1BvA==
+	b=hEeEHeMdVjI846bPmzhQsZleNsHr5exDimG3dFxP3dTuxORu+A21BGEV7+gt1i4rl
+	 VkRfyASw5mmj807+3eGPQs50iRNDFBrzkDGFYnK8eLOY3U6zW2aR60mXMvA97ZyYjm
+	 1bijBhOdiqCa5FO7Zv80hd6jHf6TOX9b30IcSrSzRaJ6yQ+phMqEM0YbZi0bfHE6pU
+	 uv1YIG0eve4xhaeRtqCt8wOiSl7Da6rVR8OeIQFtPMBUPvC/y9aBZ4cfHt14sDPtue
+	 9pfx0PyXjG+7gt7SqqKMtvhzPyLhk9j6NYnmDiis27v1vRkigk17cX+5ln8k3+gLe8
+	 Xt8L19QJV7YAQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C719A40707;
-	Mon, 14 Dec 2026 01:17:26 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id A4D33111
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:17:25 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id DE48980DF9;
+	Mon, 14 Dec 2026 01:23:34 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id EE6ED25E
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9603F400E6
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:17:25 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id EBBD060683
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Wq9TC3hzOu_4 for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 01:17:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 00C024008D
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=212.227.15.18
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xMlSSa2d56hJ for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2F6EB60606
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=212.227.15.18
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.15.18;
  helo=mout.gmx.net; envelope-from=xypron.glpk@gmx.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256
- header.s=s31663417 header.b=Y+M622KR
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de
+ header.a=rsa-sha256 header.s=s31663417 header.b=Dwsg3njE
 Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 00C024008D
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:17:22 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1797211040; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2F6EB60606
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:30 +0000 (UTC)
+DKIM2-Signature: i=1; m=1; t=1797211408; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
  rt=PHUtYm9vdEBsaXN0cy51LWJvb3QtcHJvamVjdC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:FNWG3+U5WBHc+q4uEL1MCRKM3GEW
- MgkV9BvYz88Gx/JZD+yHRbfREik3lwDFAYy0RidEHdF6SXRKGazvCfVgtxb7LrSaV3c/jMG6kTm
- QRu2bmxflommBHni6d84sX/95WQesLKb1zhqTh0TJKWoX95Tp9ZUVI4ub1SlMu2r5sHRBX4Q5VX
- JcYOeN2xxgmsEU/deRBaNsSEUkhDa4W0v+O8HW+iK411o8iOoUj7Z+1fItHMCLc5pwgrtym8Rob
- MpntOpKP5RPf+QChFZgRYhlTlRWCEtFpBNaSASml4bAXbopdKIzg8HBdgBqHvQn/4tTGbHWN56e
- 66SYHlqfDGidlA==;
-Message-Instance: m=1; h=sha256: n/pFmywYUithycKqcFjl0qOfL8m1x+vZLlm3/ADKE6E=:
- W4KCvCjoHvqEFpu7UVJtK0HzcpDNAHxdHkG/qvJTMX8=, sha512:
- l4GY24cMr2a6WLblWAH2dDpom0/8ftAjlKhkaADydH4aIyKyMzJhJa+Sfrxug9v2C0YYnZwD75VkFMphnK3UQg==:
- mJ+Hs3F/pw4UU8L1aW3riT0N2MLPyTPTCSZhDUgbU/np+3E2x64mhBiORTCH+zVQSsnzimMKruEXYtZBnk8cdw==;
+ s=s31663417:rsa-sha256:aGldeGIguSqu38cdnc7RnDx2VQLD
+ Jxk6ZBoSK07IroS/7Hv5abAua0r65R7LXMt7AM1WxLHPiJ6EntSrD6QE9GoJQz9oLFSMYRBaQaA
+ Gsi9IwiysE2qxh9c2Qjnwos97w6nuXFvk4Hz3/JORvZgzRq1qVs43lfJN4QFEN278Cqn/Hasoxz
+ lB+QEuAAGoYXybpSvKAPb6nnTcYxIuoxbG5IQ3wdDSHoIATaZG3jeeEnP1FEkz3jOhz7R1UjfXI
+ eQMArv1PRstWvNbroSS37CDW/heHBDtlsv9YZ75CQ3F7yU4p2z87di2IqdaI50zM49zT6i+C8ed
+ LeDGdANNPFdVRw==;
+Message-Instance: m=1; h=sha256: wvppulSJbVt92s93ajyWtI4ghVBiljgQce9RLOz5+nY=:
+ OegM50viu3ivA6/CfwhJK5UcHAR+ggCYsYPYwykhWDI=, sha512:
+ aHD/tIn1/hAc8tAfXltioHTzui6yqY4n5R377/A+Zi86Z571AL+Np+OKHmnBmDgxoLbbwSCTaUkVYXj+gpv7gQ==:
+ lqbboXd28g2uQZiNN8dUFD+y2iVqw62bmFp6wDAzbKaf4iOWFMKZSy6oYohLOKgDk/Jm9jwD50Xn5MfzTRrghg==;
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1797211040; x=1797815840; i=xypron.glpk@gmx.de;
- bh=G0796gxaVdv6/HRL8WuxOANgW++niBYWXDoInV8aouM=;
+ s=s31663417; t=1797211408; x=1797816208; i=xypron.glpk@gmx.de;
+ bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
  h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
  References:From:In-Reply-To:Content-Type:
  Content-Transfer-Encoding:cc:content-transfer-encoding:
  content-type:date:from:message-id:mime-version:reply-to:subject:
  to;
- b=Y+M622KRdwSTK8kGzt/SrZDXLiznz4ptmaR21aglLLLbxvqIjw/f67Wgg5NSQGjA
- A1czuAxqYK7ttu+Isf/8HoJrzS8JimjUd4kiQfFE6M3z8cWozCw4nXLI0rfQGnFsi
- 8YrvKfSjZqvVboy6+GakzA+udYq6/cNTfeCN9pEnb3kgS3p8+NtSI3HDHtJQLyX0R
- FAHVxwZR2iKL/Gf7fmR6/fMeIJ17crmo1b0cTN6BXOBfAEjil2U7pFHODUfgncrOf
- 3u/0iepnoDeLCfjcRezxrlmznTHlXUlrEgUZqpPJTFwbJLLapaXgBq2GU/EM7CPAJ
- 9vzzmDSMIJR+y7dsiA==
+ b=Dwsg3njEowWBHDK7sGw4EPl9CU3jbmRMU710ZittWUR6hfKd7tEbHhtviciPAgoz
+ nsm78rLZdInwSXprRlWYYRCpAGU4LcB+/V/p8ekbBIOOMsqB7CVQSJkmkZdPQwxef
+ dZz3w6RRu96BCKmp9t9YbEADpchbpFR/irYIks0WOGLIx9vobhy4ciSLC5k6MAaSs
+ prpqr474iEvAW/a7AnO6o8x9N/Cby+tlwtEfIUZZPRn6cZavugnjoR74IVz/CTSWS
+ KA/ztIMdfnQ46NOUgX9MSODqazS4QhcqHyApa6ge7lr8shY0YwJZaRk0p+Y2uBaIm
+ 8ziWLwocaPlRxqSe/A==
 X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MatVh-1y9EEW3Wo7-00cNYj; Mon, 14
- Dec 2026 02:17:19 +0100
-Message-ID: <8d01f888-8e8f-4993-9564-ef533b5e76d6@gmx.de>
-Date: Mon, 14 Dec 2026 02:17:17 +0100
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1M9nxn-1xX9UL10Cr-00FRvq; Mon, 14
+ Dec 2026 02:23:28 +0100
+Message-ID: <f447ade2-0a5f-44a6-9b5a-7dcb5d2d84ec@gmx.de>
+Date: Mon, 14 Dec 2026 02:23:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/7] doc: fix building the documentation
-To: Julien Stephan <jstephan@baylibre.com>
-Cc: Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
-References: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
+Subject: Re: [PATCH next v2] doc: uefi: Add Android GBL protocol documentation
+To: Dmitrii Merkurev <dimorinny@google.com>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Tom Rini <trini@konsulko.com>, Mattijs Korpershoek
+ <mkorpershoek@kernel.org>, Ji Luo <ji.luo@nxp.com>,
+ Ram Muthiah <rammuthiah@google.com>, Dmitrii Merkurev <didika914@gmail.com>,
+ u-boot@lists.u-boot-project.org
+References: <20261214001826.3159927-1-dimorinny@google.com>
 Content-Language: en-US
 From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <20261208-fix-doc-building-v1-0-4e3a406b9748@baylibre.com>
+In-Reply-To: <20261214001826.3159927-1-dimorinny@google.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:t4RI0jvCag8/avnPSEIb4vtxvX+HH95vn+PZMtPEiZ1ZEf54RZB
- IqAqdl4e7yjjEXsVZoc9SwVrU/sLClrNxMoF3nO3FkIeP6nxUzDMaFY0aimCp45mYHcTylT
- e6LTyhb5dzWU3bDCG1hHidOk24MTpAkIkS3mCTagOBG+P49GacDGUsHgWRYRJhSyHeFbCQf
- h2x3UjOYU8DymsYJn7Y2g==
-UI-OutboundReport: notjunk:1;M01:P0:cpWRsX+zQpI=;mtVBta+7xN+FjJ2oaofNopr4thX
- p4QiqlbX31SyQYoOkpm48wnFOQWuVtRaaF2calujn9laHmzCG3pDaF1O03v/k70rTk1Tnr3mC
- THOQxRvDZRRRBySGvdZDRSXCfOzmi1eyew86cYEtLJpXNQ3uvN/pKg77o82AML6JoC7kvmEfP
- uNjP5Y/SbS6RtlT2RIO0U8anANE6yZNF5Aat1RA8Hg550rHxNIvML0pMDTe2+/3kksY2JkgDE
- paYbnpM1Eyoc4l2W8IQ/m8k15qT/Yd1i3H8899R+WVGkpDUBA8v4+e1j3CCv9P+2v4zr0uQA2
- 8oOZKCAYNgYdzYrtvLlTo0sr3KZjuhjhSUHR+vIFBVhY3rkyZ7YK0vgIDBYSWOOFv42ZrKG8p
- VJhXLCLJXsek791bAU/APVSpavnTEIQmnPMjdREr8iacNeTlXowxpp0t04vv/kNmwnEsB7VrT
- 6YC6/MF0lGfkkJxr+p/XOOat4ZszApQNZ6Vu/GtnpAWdFdHaLeIsjB083ShhkLwz0x2vk1lad
- fVU6rcj0dt4hch+7xehalLt3oX12s0vWfBXD6jgmgDKEWiFN+gGv0UKHPLq5D3qVvn7+N6zXM
- Ep/0AXwmIq/818C3as/i2gPi1FZj3pKFOpSLt1Mxiwt98bIfAeegXd1Ft9PRu8EphntXhsBNs
- ywoVhUfWsC0j6vBSwopoEBZa/0VaJ/SJgSKtBIRACg6zRPy8oJ71gyRI5hihLOCKekjy+0c9r
- voLr6SPr4fTGn25r+yx7hx3084eATncyvx1QlanKsObrbiniu6DPmRDGPKHeOAIg/RoT+SV+D
- WX4vpCkBS9Jxrfq59OAKkFxuBeXQA+FmkYytJI1N/+7EBbbEn9+9Tp10ZEA3ZwB6VSpRCj1Wq
- 9OjuiGvZKnyudJ5K3ZjuxT+HIjepvN0cA6l+aqv/gjzKiLK9mo3kM8lmzgj3htGOPs9XALEuJ
- zYahB5x9WvkvAT0Eyxo5fSGUTEn2PCCa0Bv21lX9DAD0us3Ndfd+j3/sVyiklWTScEYpv24NE
- lESiFq7ueo58wTsvD616IFs4FssBPHXKEyLrJNty/+jWr9osjRsjgEjDg1oez/fcXwO3Q9Euj
- sjtPL2AP8LTucZE1nyPwMQEgng8yIg4u5jtKkvcQ7tltxYlE1GjXuVy1UvOnJOT2z++XAxHH7
- uMQ/bmLBJl75MTDIeBf1pXkE5ohapgGMeiQFzrTPZOOT+a1QCQkDdeSQhIduTV/HpdKZe/FUL
- RvtVok90rpZ+CIkPRU2A/9xAlprIX2pyeylfykOlOxALkmfdLDrHE+QRuv/YBtztfocMGlCKk
- /64l9lbMN1s4exjmr9pRLsbYEyzYYisTPjqLCXcY2XScYir/fRRwk9c45vrw/1idwAmRLUoa3
- FDzBdKz19mOjIhEMp22z9tcifbv15MbaEZlLuprOcMVDcGyAif3QKoWRImuXjZpiwcDvkZ1eu
- AMTl7vnG39KwPsRLVXzbvJ7IU4GpAx8ErBdQJFdXiRGSlXVyyVSP+TwLaNwzPXbw6ONZLHcN8
- OGO4+r3bq31m6dTpU6TFdfoHJPZ9yaTD7/oYNCKICJEnelqvhPquwYByJKJzMqNnMEer4qKs4
- ERMo5CdoFBKN6O6T2VoBBze2qM06fDY+WFRlM7ChsF1oZqtTCRBXxw6VDIXpRqzP9/l75bBrK
- +f7x6gXCtiuGlpoR76ZLQKofZLMDMr8mOGQYBbXO7KiX1hiTUY+pdjboW4MagJVtfhF9qfOr+
- V2tUUdmwM8vY+ZLNCFAi29ZH2iVrKqIWFCz4IfGBCdvreZDe+9LGoNh/M2tAWoOWMdW5Y9IpV
- 2/N2KUekG3jo+BIIjqPvAIdDw/dfkqCOOnEHPrLBPwvMOJb1a0Iv6KgUdzB3vCTRH3dlg08OT
- iOKsFiaWUSa4QQ8h8bAZ65Z5lWcOyLmLfy7f9JRGU8LuncKMluIRooqZfHKfRHBXCOUn3LqCR
- 4tPA4VmSkOsyl55AuIfM5oaUa0rKdTS4xsbAghA5ldkrf41gWr5a5lGxKpoN/hviaQ0xcSrxI
- 8S3VZcUedCim9MF6K0HuB8xgUHJQDvpH/TYAZYVHf0dH/jDjiAwyEiZdd1X2XuwRgD7yEzYgS
- u6RcjtQFOkzvrCGeFx0QPNpu0BTtDLSaI/5Urigk4rNdPB08FbR4s368Dh9+DYgUwkMkw3kb1
- oq4jhOZtX/N4AoWEi7/W7n8MaIqlPW2UPANqyMfc4gSE2/6DKcqyf8yNiK4NRU956Ol9PrQ/Y
- /alx+JPrrGfMWAFzlrwRJ0Wl2XTV05g/J8SkHLmdOft+d2tcEIGZy4rjj2mQPOkHA2U7LrcYb
- 1EHlzvXkYLxyE8w03vb04TAUFYiryvj2j+3syRRIZL72TrZexr70UNZCXOVoKI7YOlT6EzJyv
- FRm09x6eJ73Z3HmwiaCT7luAJISVRWQ/s0DUwo1NxeJ4Lf2yUPFMvS7YmyKieECcWnEYX8E/6
- sHH5ofOvQCk9ZlZrjOp1RjZ5RXNKEL39DA6aPJG3BdY/nmzJlPrjTcIj38SZABJc5+MrnoFfY
- UZfmMhpc85ogCZ/IvNpERxK8Am+HMEPifmJJH5cjP/24YMhA3TYGhw8CgNgM9dKImnN2HYTsu
- zCQR8v2uH8i+mh9wuQGJnbxqxEa/zqYcMnkU+2GUjfcrZlAdmJLBifCcteRgIHM/FxXuHg8PH
- TL0+DO7US69la60IHEgi1VKUqOkeELoa6d1g+b0NcwIuQb23R+2Kxy0bz0cpV7AdckeZG+AWK
- 44IGoc71y7l9MlUJ72PWX0MY+2WNgZDIJxntl7k7b8kdWQbm0MgvTVVAMryhEufAW2b6oT2VS
- XVKLsHw7RTshnv87qanppQaUZXT/CVd9gY0Vg0abA0LnNQExELAAc55N6bHhtM7mBMbTMSUCg
- L6VHSVoJEsUNA4cmox5xANkNWrIFfY3m584I8A3ng/OLRtQfmhPzRQ84WMpZQ86Ni7iRlpzd7
- UUXprWk2gblag0fh4iToqT7aj6pJfrexqpZ5UFydU/rqaOqS8AmIwMKrjLAMTiW+hCML7dvzs
- T3cFNUBTxl6iyS9AmMKRZYK9IKK/B8w/WFtwd6XTFxuq/znt6GU3Vqal3m1/i89FC59aR2VMM
- rkPaKRkipk8q9o2gRXrrFzP5B2uz8O+oWiamlm3vwgaxMgSm7lMFxC1tDtvMc4D5mtJxOPOXe
- J9s1QeS/dZdPl1P0ARf0W6XVBJuz6vrQn5rzBVMAkrhrabhiMhiQNxh2k6CGEPo2rqpDl/hk8
- EuWyc/1hnJ3TGBdRt65fbInS7ZmpnxekoFhkXg3xoAmdRkhpcaZv39BfXgdJNva+2/DJlNbGr
- 3Y8/wl58yndRP2cNaoZYqC9gsnSjLWS5dm6pgu3ChVXMzHmaYEq8A3lANMwKkw14evEcdvlPj
- zP056GLzJGkDGjZQ9GFIvbFDKRT1JhIMe2E9a4drj0l/3pKOU+coA8UOZtiVEaLl1cVro6msr
- 9nZi+/1d5bqkdVFrtrGg4tvEdXmW5EnZK8vnqcIUfx4Gae+GzZT+BT4y3zJtbmfANMudC2Swv
- ym2TpJvRqzebjMTUJvXe3H/yfhSYWCh7dH5PAy58efudqH6JOyz08QDkkxOVcSZqNIhRd3cd6
- ei6bIsFi6wWT0tGNbzG39MC5WtfMv95CWdQ82hmc9odklIzfLjf10Cv45l/66gb/9rw7t3gW+
- b+1py+jGGFjPmjX0zCTIICpVoj5q6Rdeq0vj43krybj+MIZB/4O6uvJbj63RNizF7sfLlZuNW
- FhmsuU1JC/tcToAkvSe1Oa8AK4YPIg1APaVqQqzXH7taAaA+/Dr6zAfo2FhdfN7nVgO9U8FQF
- 5unCU7XuB6IPdoFrH4k6QWklbSUOhPbMO4PzWGs/hYnGXDHuYCCACfBwt+1L4eEF9ZH3czYGL
- IPl8q9ifTj0oQ0lLvgmyw/1gPzolDu7TGobtG7nU8eBOTCXq6QEAPINQtoCbvFUMYAcIJvTED
- fLnsYwcyP9l5zVuigPtmvsH8Vjzw7ORtvABJ4Ev6oTFkGhYWaqUdql5iYUOoc2Z8qPEePNdoT
- hC9z8MarW4An4VOzcVSO/EBhlWA8vDxkOnt5GQR5r/KdhYb4nTQv/JhoiX0VSnqCvylgRhTG1
- gCXIZ9zvDf/CjqyGzQN1cgQPA7tJkpbD7HMJm2kXX0rHNhTQs0Wdm5Mtg8iIL+NTZjKg0HSsL
- kRYjgzg1UEOtCtKEYMKFpi+mN6jH/6L16LYxfgXveZ+A0fTXzM0uzH5MpvkvuCszraeEgIWpJ
- HKd53Ne6yeZlCdFA6DXHaUX1I2mxAInYQTxSBCmx2R/4itCpzonMhMLcHldoMDzmbkJJbfuDf
- 557dFD0iio++eVwp6o7JE324u4+7JyTFXxUcYWINUgX+gsc7SMwBVmZpYUf5fzBh2/73wosBf
- /uEW9Da1n3i6Zj5Dsx3eq2ZYUD6Ju6uVY0iSwKLzdDj7BL5g0/kW+AOqu6dk9dQmHICu1X49S
- F2G3BHkvwDDRiUUbWMeLHT1CUpw4DonWrxVH0G4Dz8FeBkwnhXY+GC9qmIX9g8bWhB4ZNoXE/
- bFN6IUysGcXnBY6Btqa1MqQauGsDyYiCXawlbR/JjmoTO6EXHgbkjSQ9chxgoqkgQ9Nfa6Nb8
- u29m0o99VOc0ZkcGy3m9YOHkVV/80XhaQ+DzD/eCKgUQB1mfOYZzO6YeojWgoY+12vnEnWFtG
- 2037fbVTHMJb1F0OsWpjE0yXBqYaXSpqYbUJTgffTHe4Fa6O2OukarOzTXX3oTSEEgcUvJ8Ib
- vwkrBDe2sAAEJNCMPA4QnJA4+sM4npJMXR5S/DmwVHles18hAvt8VZr3wPwlQSJePyWtSr+WZ
- j8QdTpBsJC4AR7ZAhrF8GR6DmPQxN8Cha/8qU/jNLWOc0S0FJ9zPvzlsaJF/i6NMymc7KWkiN
- 45eBZpaUGA4Y4ji0f9Bi+dcuOFS+8W8Bn5MJYYeIPOsLnjXQsrOz7DELyb8sQsxBlHJoJHEYW
- GrvX5vY9hY3xv9841zY71Do8iQ2MxO83jlsQxrhW+9pON5VbkiLkkqpSSTvjHvpKShibWQmYs
- yXPVQ5DJwJWvGv5+PS35g2B4ge1drAJGUmjG9BqVvEOYcxMCjSObwoDjW3hsLKUw96UgIeZzh
- oOgghYLwa6HR0PrCudE8oUX1y3xOfpMYJWAb96Djxu2dx7I00K6azqBhI67CS4BPMbJOyOpdd
- 0I1TnRS3isT4T10IUVlCSE6oagytzo07r4pNr6Hr1qplta7YYbCsu4irxQLzi9zQxtvqXC0rS
- McZJHG+snUnoz3Uwp/FtvJVH4su7ZawBiwywq+YvMjyBi7RJPGSXOm88DB7IiFD1SZQ2E3YI2
- qlYF8N8g9lwBuljWNqcPE22J5Rkz8u4KVIhNHYElrboH5gqrFhsGiCfGq392RdjKUlL6x/BYH
- 5aWWUmVAHi+rMcbJnY7qXb5DCZWKNq++9qGyZ1Frs1ySB2VzWTolJEvTv92J1WP9hYmWnNs2F
- 3wrSNlQW4GADxgTDpUZBMj0P06oIpQ0j9wvqTPb87Uqn9HcSoI69EUzNzDR1cKvc1Pw/eiLJc
- 88sZygX5YQrj6zRIqmQ7OKl5OuD75P5AJsaoZ1G7hcUeQZWp9ahZZkA+TDj6wVPKAxD6pwooe
- MHgfLWUC3xGJUAbt+sLVAv+OMyJh0t3/buUV7BvyyvCWcyeHShICrj4UDO6KVAHGz7IgTEDtt
- H+VKZO0NCgvvLKKDTWcM1FYt7JSHYATvP0vlX7Ss/sth1effEVti+xbcQOM9YmWGS4N9OzGW5
- AGPgp6CrjsZlePJWcVKpdwDefHfZ35sWAi2lhIAncOPeE8OBGTfA5ZxsBQOFbBuCT3qfI9i8b
- V8KjFHrflKs/NUHpq7tI75fjpn7yHsP/xI0ZZbJl1BrCLSIizt9gHIwwV4FGfCCCVWFhH5khZ
- s6P0GF4HkNPZ4a2lLrgt/LdMtCSDNbUX69CKMOSQBAPffjKuCiolOu64XdIWKw5bMnt/ML0wT
- nKrrMutO2SIimtW3ckL6e2Xhz/6rs7u6HaC2pHI6fkWF+pCN4RS8EuIYD8clyiuUmts/Be2xS
- JcSmYSsWXi70q9vTP/pSLeDzqzN0S+T8z+z4FlxvCiAoVetXwSyNQ85VbNcgGeNhf5Ce0WA5I
- NvjY005NNjHsgePsqqEsCXTlC8679NyK7Lpm9OL9f0alHZ2rdfkDOsPVRza4gGYiQ0jr2WfuN
- BFYdaO/LTrA7Xz+Jmm216RbOGJ8agxxHeG2yhC6ooV7/Kl4kd4o3T24eTXWZbymH5sybh7scF
- iy6MNaxUqhODuM5r8WiB0ihvM3PkHFh8nvPuW5SzguLnOQGLsYOpuFny6IBcsm2pE9AReENoC
- FAzj0hB5rQU+F9aefIjJhciXK9KS20oPYiQ2+JpeZk/V11MzJ6iS2Ejcxe/+nk3uYwChs/zyE
- 2PHgQ0CQu+chneXzYnrVdJco+pHctIIRUTQhjCTwj5cemxCvVmaODwsrd2okcEHFrqEVOo8E4
- Fz3xp3CodekbpkAJdxbDsoAeXQDFNQiMxbR3RWjTdtIsKzOjh2cLX2rfbTTYz+LufHUOmv5Tj
- w8YiSrbLakfldCTw5dRvEVcnXMVFavNEamNxwx+YfUzGoXQBpfW91R6Pkpv2WZ1OSzQEqV4bN
- eXvdKIw/wogHUtji4SvLEXI73kHq1m51JHniH2N1LrtgLOcghfiZ8sGQ9oQdQPVNE9TceR3K1
- PJ9sf93U7kJZ6hnyBLbCYKoJ0kSTkXRxRrXaBMM9ufJAqsDkaiU/jAmJ52/rV1DwflDOfPZ5w
- Sm23tY916rOBce/jTkbFVMqRPONQyCjVkSdKuRQMdHifwMRcsnllowFygKnb0b1skH/jzB4Ji
- zC2LXX2FI6SsnmSrh6TWwnybW93/YMS8oMt4FZGKpQ1SXXg+niBHS/N+v9VunT7r5OOQHpT8K
- dvE61Dg/kM0VtfwYRbDceADxRdYoxCE0RZDLm4sASmTn4cPw2VRNrR/loxdhm8ZfamBFHGqOq
- xoCnU2Q0BtPOl2A236pFa/xdYOBmO70i87yBcthg7B3YBKesHv0CQcNAGTWLAw52V3sVksT5H
- /SE23GITXn1mADd5A2ObLPy09Qy+vx7iX+V5FYu9PBxnWxIUGjDtwfIcjwDMd0K6VAQok543F
- Clh65rm8b5VXmjm3MKVZnlUeiW1F9oKb+Qim75l1aIv1IO8xlz18KLF2OLeMkyU+7W5CxiaCp
- Xk2dB0qcA9UQlczqoyoRwDWCmI7ANc2/Gzlwgjk6gbPqG2ZSjt0ug0P33ommdGzm4agjqC2Aa
- vHffc64i78sI7Js7L92XWs+SJ6kN08WbClrSHROcRXUPVA==
+X-Provags-ID: V03:K1:9UjHnu0Av9c9NB9pzzMuMT259k7yqk0cdwLJ5svNLJNoXH42DWu
+ NSCmeOlSinjnJbo+7svhPhqaR15HmNsXPaaDvUJrkPAQeOO2RMgGxcnLK66e3tKHqkMk1HE
+ yV6fnCI+UGx1VgNIrT36kmjbmlVw12vi65Rd0l3eeTojJAd0MrS1BA4z7k8L3B7KB6k6VC3
+ cgqHIo8m7BKRGGNu4MYaw==
+UI-OutboundReport: notjunk:1;M01:P0:rycu7qlaJUw=;wYJwhO+FjBgIuAJWqhkQ33/iZUv
+ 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
+ TQcayL4FbdHYcQp
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -240,95 +245,217 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/8/26 16:53, Julien Stephan wrote:
-> Trying to follow doc/build/documentation.rst, I encountered several
-> issues:
+On 12/14/26 01:18, Dmitrii Merkurev wrote:
+> Add doc/develop/uefi/gbl.rst with a short overview and the kernel-doc
+> output for the Android Generic Bootloader (GBL) headers under
+> include/efi_gbl/, linked from the UEFI and Android doc indexes, and
+> register it under ANDROID GBL in MAINTAINERS.
 >=20
-> - htmldocs fails because autodoc cannot import the pytest modules.
->    The doc says to install doc/sphinx/requirements.txt, but CI also
->    installs test/py/requirements.txt. Fix it by adding
->    test/py/requirements.txt.
->=20
-> - pdfdocs fails on deeply nested lists and SVG images.
->=20
-> - the texi2pdf workaround fails on the SVG logo.
->=20
-> - recent Perl versions warn about an operator precedence issue in
->    kernel-doc.
->=20
-> This series fixes all these issues, and silences the fancyhdr warnings.
->=20
-> While at it, also refactor the documentation page to avoid duplication.
->=20
-> Tested with Sphinx 8.1.3 and TeX Live 2026, using the following command:
->=20
->   $ make cleandocs && make htmldocs KDOC_WERROR=3D1 && make infodocs && =
-make pdfdocs && make texinfodocs
->=20
-> Signed-off-by: Julien Stephan <jstephan@baylibre.com>
+> Link: https://android.googlesource.com/platform/bootable/libbootloader/+=
+/refs/heads/gbl-mainline/gbl/docs/
+> Signed-off-by: Dmitrii Merkurev <dimorinny@google.com>
 
-Hello Julien,
+Thank you for updating the documentation.
 
-Thank you for improving documentation building.
-
-Unfortunately with your patches applied building the documentation=20
-failed in the Gitlab CI:
-https://git.u-boot-project.org/u-boot/custodians/u-boot-efi/-/jobs/174876
-
-2026-12-13T16:54:07.409996Z 01O resolving references...
-2026-12-13T16:54:09.349053Z 01O processing u-boot.texi: failed
-2026-12-13T16:54:09.351704Z 01E
-2026-12-13T16:54:09.351707Z 01E Extension error:
-2026-12-13T16:54:09.351708Z 01E convert exited with error:
-2026-12-13T16:54:09.351709Z 01E [stderr]
-2026-12-13T16:54:09.351710Z 01E b"convert-im6.q16: unrecognized color=20
-`context-stroke' @=20
-warning/color.c/GetColorCompliance/1057.\nconvert-im6.q16:=20
-non-conforming drawing primitive definition `stroke' @=20
-error/draw.c/RenderMVGContent/4456.\n"
-2026-12-13T16:54:09.351712Z 01E [stdout]
-2026-12-13T16:54:09.351713Z 01E b''
-2026-12-13T16:54:14.473522Z 01E make[1]: *** [doc/Makefile:73:=20
-texinfodocs] Error 2
-2026-12-13T16:54:14.473966Z 01E make: *** [Makefile:2783: infodocs] Error =
-2
-
-Best regards
-
-Heinrich
-
+Acked-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
 
 > ---
-> Julien Stephan (7):
->        scripts: kernel-doc: fix precedence of negated pattern match
->        doc: build: install test/py requirements to build the documentati=
-on
->        doc: pdfdocs: instruct LaTeX to cope with deeper nesting
->        doc: pdfdocs: adjust \headheight for fancyhdr
->        doc: convert SVG images for LaTeX and texinfo
->        doc: build: use pdfdocs to build the PDF documentation
->        doc: build: factor out the Python environment setup
+> Changes in v2:
+> - Drop the lib/uuid.c GUID name entries and test/lib/uuid.c unit test so
+>    GUID names are added later behind each protocol's Kconfig switch.
+> - Drop patch 1/2 (already applied to next as commit d0935e582480).
+> - Add the upstream gbl/docs/ specification directory link and note
+>    production protocol requirements (Boot Control and AVB).
 >=20
->   doc/build/documentation.rst | 74 ++++++++++++++++++++++---------------=
-=2D-------
->   doc/conf.py                 | 10 ++++++
->   scripts/kernel-doc          |  2 +-
->   3 files changed, 47 insertions(+), 39 deletions(-)
-> ---
-> base-commit: e82ab63cb18f9abefde245ac9757e112749dcabf
-> change-id: 20261208-fix-doc-building-1f5df6a7afca
+> v1: https://patchwork.ozlabs.org/project/uboot/patch/20261124211914.3088=
+229-3-dimorinny@google.com/
 >=20
-> Best regards,
-> --
-> Julien Stephan <jstephan@baylibre.com>
+>   MAINTAINERS                |   1 +
+>   doc/android/index.rst      |   3 ++
+>   doc/develop/uefi/gbl.rst   | 100 +++++++++++++++++++++++++++++++++++++
+>   doc/develop/uefi/index.rst |   1 +
+>   4 files changed, 105 insertions(+)
+>   create mode 100644 doc/develop/uefi/gbl.rst
 >=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 9fe9534d1f1..411a8c371c2 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -125,6 +125,7 @@ F:	test/py/tests/test_android/test_avb.py
+>   ANDROID GBL
+>   M:	Dmitrii Merkurev <dimorinny@google.com>
+>   S:	Maintained
+> +F:	doc/develop/uefi/gbl.rst
+>   F:	include/efi_gbl/
+>  =20
+>   ARC
+> diff --git a/doc/android/index.rst b/doc/android/index.rst
+> index 225d6f125a9..ac04f6944a6 100644
+> --- a/doc/android/index.rst
+> +++ b/doc/android/index.rst
+> @@ -12,3 +12,6 @@ Android-specific doc
+>      boot-image
+>      fastboot-protocol
+>      fastboot
+> +
+> +See also :doc:`../develop/uefi/gbl` for the UEFI protocols used by the =
+Android
+> +Generic Bootloader (GBL).
+> diff --git a/doc/develop/uefi/gbl.rst b/doc/develop/uefi/gbl.rst
+> new file mode 100644
+> index 00000000000..40d77304df4
+> --- /dev/null
+> +++ b/doc/develop/uefi/gbl.rst
+> @@ -0,0 +1,100 @@
+> +.. SPDX-License-Identifier: GPL-2.0+
+> +
+> +Android Generic Bootloader (GBL) Protocols
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> +
+> +Overview
+> +--------
+> +
+> +The `Android Generic Bootloader (GBL)
+> +<https://source.android.com/docs/core/architecture/bootloader/generic-b=
+ootloader>`_
+> +is an open-source UEFI application (``gbl.efi``) from the Android Open =
+Source
+> +Project (AOSP) that standardizes Android and Fuchsia boot, Android Veri=
+fied
+> +Boot (AVB), A/B slot selection, and Fastboot across architectures.
+> +
+> +``gbl.efi`` runs on top of UEFI platform firmware (such as U-Boot's UEF=
+I
+> +subsystem) and relies on standard UEFI Boot/Runtime Services alongside =
+a set of
+> +stabilized GBL-defined UEFI protocols for board- and SoC-specific opera=
+tions.
+> +For development builds of GBL, all custom GBL protocols are optional so
+> +firmware can implement them incrementally. Production builds require th=
+e Boot
+> +Control and AVB protocols.
+> +
+> +The canonical upstream protocol specifications are maintained in AOSP u=
+nder
+> +`gbl/docs/
+> +<https://android.googlesource.com/platform/bootable/libbootloader/+/ref=
+s/heads/gbl-mainline/gbl/docs/>`_
+> +(starting from `efi_integration.md
+> +<https://android.googlesource.com/platform/bootable/libbootloader/+/ref=
+s/heads/gbl-mainline/gbl/docs/efi_integration.md>`_).
+> +
+> +Protocol Summary
+> +----------------
+> +
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+> +Header                            Revision  Purpose
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+> +``efi_gbl/avb.h``                 1.0       Android Verified Boot board
+> +                                            callbacks, lock state, roll=
+back
+> +                                            indices, and persistent val=
+ues.
+> +``efi_gbl/avf.h``                 1.0       Vendor DICE handover and
+> +                                            Secretkeeper key for Androi=
+d
+> +                                            Virtualization Framework (A=
+VF).
+> +``efi_gbl/boot_control.h``        1.0       A/B slot queries and active=
+-slot
+> +                                            updates, one-shot boot mode=
+, and OS
+> +                                            load handoff.
+> +``efi_gbl/boot_memory.h``         1.0       Platform boot and preloaded
+> +                                            partition buffers.
+> +``efi_gbl/debug.h``               1.0       Fatal error notification pr=
+ior to
+> +                                            system reset.
+> +``efi_gbl/fastboot.h``            1.0       Vendor Fastboot variables, =
+staged
+> +                                            payloads, and OEM commands.
+> +``efi_gbl/fastboot_transport.h``  1.0       Custom Fastboot transport c=
+hannel
+> +                                            (e.g. USB or serial).
+> +``efi_gbl/os_configuration.h``    1.1       Android bootconfig and kern=
+el
+> +                                            command line fixups, device=
+-tree
+> +                                            and overlay selection, and =
+FIT
+> +                                            configuration selection.
+> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D
+> +
+> +Common Definitions
+> +------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/common.h
+> +
+> +Android Verified Boot Protocol
+> +------------------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/avb.h
+> +
+> +Android Virtualization Framework Protocol
+> +-----------------------------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/avf.h
+> +
+> +Boot Control Protocol
+> +---------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/boot_control.h
+> +
+> +Boot Memory Protocol
+> +--------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/boot_memory.h
+> +
+> +Debug Protocol
+> +--------------
+> +
+> +.. kernel-doc:: include/efi_gbl/debug.h
+> +
+> +Fastboot Protocol
+> +-----------------
+> +
+> +.. kernel-doc:: include/efi_gbl/fastboot.h
+> +
+> +Fastboot Transport Protocol
+> +---------------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/fastboot_transport.h
+> +
+> +OS Configuration Protocol
+> +-------------------------
+> +
+> +.. kernel-doc:: include/efi_gbl/os_configuration.h
+> diff --git a/doc/develop/uefi/index.rst b/doc/develop/uefi/index.rst
+> index e26b1fbe05c..ddee5d40877 100644
+> --- a/doc/develop/uefi/index.rst
+> +++ b/doc/develop/uefi/index.rst
+> @@ -14,3 +14,4 @@ can be run an UEFI payload.
+>      u-boot_on_efi.rst
+>      iscsi.rst
+>      fwu_updates.rst
+> +   gbl.rst
+>=20
+> base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
 
