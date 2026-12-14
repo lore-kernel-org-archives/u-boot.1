@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E02C606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 06:24:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C49D606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 06:24:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zlIrFU94;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=a5+W9Zml
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YdBBwkTA;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=B8lqg0iQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 82F5040BE8;
-	Mon, 14 Dec 2026 06:24:45 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 450E640C32;
+	Mon, 14 Dec 2026 06:24:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1yTejIopMcP7; Mon, 14 Dec 2026 06:24:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7114240B8F
+ id iZD-Hyi-WbAP; Mon, 14 Dec 2026 06:24:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 84F7340BA2
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797229483;
-	b=f52tRvYVaMWHFWAmbzyjEwP4y334CRJn+QsKzzE/V8/6hlB1vmL4d8VlutOrNqssn4Pa
-	 4QXEvbD1KLRbDduorx02rctM02n7zcENXejK+65akMoipkZV0UDU1i66RMlLhpc2GgGlQ
-	 MzVHCA0LcVmdhuwfjKvlHGA68VmrJZO2HljHdmVsEa3hb8F4tY9K2ta6N7e5WQcMw2Xjp
-	 pUklBkWzEi0tS39s2Kl1CtTee7y2bPTLS6fW5mnpbCKdYt1zx08ivedKsteHxNopYFfrK
-	 gyXecut9/lj5lh2+a7hpKXRIZbcmo0GgKY0iSvYbHVOoA9Uk0iQ7wF71FqqO0FBi8zQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797229488;
+	b=E+T8SfnLMdJs2pVZU9A4RRi8C4nXbRNbZSKNMPow3gxIguFfuQLKNNMAqt9vFsAcYn98
+	 TQ/FZq4yahnN2gdNKAFUic/bsgwgxHJ32H+EkSYRsfwSAbSaUEd9YY+OMe1EFBi8tnvP/
+	 kU81CUOsAa7KO+odDCYgb8c6s5AI7gdSdPf6eG1lMskPtfSzwl1f08Y15oy/D9BKAjLax
+	 8acbmkUcTdzlbIZb9OMY238jjmlQILHbwa6QzJO+33Lyf+dByednGr0NK73kTWsrxduix
+	 btDQU4e3mA1Pqb3ISeXLzUqsU2pIO4ZTedLcY8s7cJu2ZYsbxVHeYbNTG3TACjz2Hyg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797229483;
+	c=relaxed/relaxed; t=1797229488;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=rO4Fh73tGKVfa2mR5QG+FhKeheJAt9xj7KE/4sAccyw=;
-	b=In9DA3VkdvXfUvJsQgu2mTNcAWCMteRW0km6+uUzv2O1Z4RFvCPKew9tJnbqTCiE66EX
-	 7oARqYwW7OCftdH3S9iLpEvV7f7eGGP8zhXcZHqkAqN/p75uTVusdF1ZqvLs59eHk7X0d
-	 6vud+2JPJWgttIpzFKzZvkOGI5Shdo2wrMEwGhEfOqTkxa7k/XW8BtseCZKh8K9CPLpdM
-	 rCImaQRwujYofwXpgfEE+lTGcVhOJ0xKYfmLEb4Od3YQHMVB00Bo7/J/MiWVhda+Gkkl6
-	 thef57wz7rzcjLhY0dmdE65VxbiJgUPmPqd6e76jo9H31oRMbIR/McZqgGqhnacA71A==
+	bh=3evc4cbVNn/ugVTCeuj8dnXzvM43+vVLfWFqr5U9CkE=;
+	b=iLl1qqAWRXI9AQ1HNRaPLExKQNMsS4vQRHWm+5JA4CSb86qgivSmZH7zoEmuz2owffts
+	 fw0blD43iyw7yw0Rfiuilf/rK9dM7xMK/EWJdlNIiXOJFsBR+T/DGI2UIeke/lJazkvvR
+	 OPz6pwIUap165ddx3aNVitWkTNdZwEQ8Bu92GNGFuzd36K+RIr8eDdlz/skyIOsUtiIyY
+	 AQbPIVVg8GeZIXjgH/3Wx1APZ+VzntGojI6RI+RGMKyeX4ukBoS0f+kj2kUtRtq3dakla
+	 o87MGD3kw1OallEELJQQ1qdaFYdgfvh2TMIpZsjEmksnGr7u6JumZHw6cbGmdES7YFw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=B8lqg0iQ;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797229483;
-	bh=rO4Fh73tGKVfa2mR5QG+FhKeheJAt9xj7KE/4sAccyw=;
+	d=lists.u-boot-project.org; s=default; t=1797229488;
+	bh=3evc4cbVNn/ugVTCeuj8dnXzvM43+vVLfWFqr5U9CkE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=zlIrFU94CnVavO53NP6BTTCcKz0y6jTvCUDEQ1oY+hVUEolUJ9uS3j8yVGvtMfLVr
-	 rlhNGVQ7GACPaWcyy2GdtYRRD4pf4QdW6N1j5w4ohSUPfjiOFbwa7aJLjyf3HqTfI4
-	 uhD344Lq8dh7EO0rcx5/p68rX/owEun5LqEYOv18ib+zT8aSFpMtVhQSLqeTtRW1Y7
-	 N6J+8T34v72Kv5+7PZOehzs7n0rsHuZ2zo2LhLMNxYo0Hf7EebSwBJDBdrVhEqZAMC
-	 UtHpWXwrr6f4fjD8vuTY3lP/Ofe7uAfeY28vWBSm+UK9RH4RmkfnK/Sz/8TYnwlFcy
-	 NbOMpNWSoMLhA==
+	b=YdBBwkTAbT4EV/qmBTUh8TJTr0UmTp1lreZyQAMDl4/7dLvA9wEQY6KOALrMPjOKm
+	 BZoN5/KpE09zhJoB9rs8bRppUzGmFSIwOgK/SWsxnxjAwWL5o6E+0w4IZh9813HkhU
+	 ureA8EaNPN8svpOlYHjDrK4shkap/1YAhisQOrtPb4EHMXsleage1uJKyhSPXiMjZA
+	 rLXfiS3u+b54qNRwcxhEqVnk5KLuhgYnBZopHUd8hlb+dw7rucuei1iHrUpK+fKkyE
+	 n1y9dmrkEQ/cBTEeuBryXxPAEq80OSHlD4cimM2Fh+sgQI6QijZh8MbnCOrpVOt0lD
+	 4Mq3SBf2aFIYA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7114240B8F;
-	Mon, 14 Dec 2026 06:24:43 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5D6E5372
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 84F7340BA2;
+	Mon, 14 Dec 2026 06:24:47 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id B4D98105
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 4E7FA60718
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id A6B6B40B8F
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FrAsFnLRRPcJ for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 06:24:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 378EA606EF
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1331"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QA_XU8eLRxoK for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 06:24:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C531D40AAB
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::132b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1331; helo=mail-dy1-x1331.google.com;
+ client-ip=2607:f8b0:4864:20::132b; helo=mail-dy1-x132b.google.com;
  envelope-from=william@wkennington.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=wkennington.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=wkennington.com header.i=@wkennington.com
- header.a=rsa-sha256 header.s=google header.b=a5+W9Zml
-Received: from mail-dy1-x1331.google.com (mail-dy1-x1331.google.com
- [IPv6:2607:f8b0:4864:20::1331])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 378EA606EF
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:39 +0000 (UTC)
-Received: by mail-dy1-x1331.google.com with SMTP id
- 5a478bee46e88-3282db206d3so6945741eec.0
- for <u-boot@lists.u-boot-project.org>; Sun, 13 Dec 2026 22:24:39 -0800 (PST)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com
+ header.a=rsa-sha256 header.s=google header.b=B8lqg0iQ
+Received: from mail-dy1-x132b.google.com (mail-dy1-x132b.google.com
+ [IPv6:2607:f8b0:4864:20::132b])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C531D40AAB
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:24:41 +0000 (UTC)
+Received: by mail-dy1-x132b.google.com with SMTP id
+ 5a478bee46e88-38431138772so4243982eec.1
+ for <u-boot@lists.u-boot-project.org>; Sun, 13 Dec 2026 22:24:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=wkennington.com; s=google; t=1797229479; x=1797834279;
+ d=wkennington.com; s=google; t=1797229480; x=1797834280;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=rO4Fh73tGKVfa2mR5QG+FhKeheJAt9xj7KE/4sAccyw=;
- b=a5+W9ZmldW0UgzwwUwsFP6XJnor/hTvEVOcluOpYKMIdFNrgThNrTqYr55U+ozRmWF
- YD/2RugdzUtR23YhrloLGS5rwJTiNEnlVrtSIWx4DxcKaEnLafN9pRLBDF2mIdfwj8My
- jmj5B4UZC3lQWEVMOiVIKAVFLndp52cH5i7Rwezv57ImVoA85Iszbzi1Gs9nQm9bRrKw
- Q7md4VHhZW4XEXsITNtK6QfqdY+2gkIF9Ui5dIyefDMPXp79iYQUzlHwxYrbUyj7Fn2q
- MqRPySBvPCjblp1zbAFuRqyT+SibTKY8luZAuJi9FlyGLjIc4HQexkJqH3eCJKm1sC1N
- uNlQ==
+ bh=3evc4cbVNn/ugVTCeuj8dnXzvM43+vVLfWFqr5U9CkE=;
+ b=B8lqg0iQK2nF6gAfvMWgzB40wUmzIjpr/eGz8dz81WrDpbjTKTfdUbN4YeMmC+oQ3W
+ /KcIuXPYBz3wuyznM/+af/Z+SR+1MyXM1aWuWSjwM/QXKgaS2QQCstuGoNk6all+fEIY
+ wGj74ifXv6LEg2PpjGey3Xn8QP9ICvJB5AXIJE42H+y7XpTntpEetlenoZKTvv2NkCNO
+ utEj4zUhMNNaS+YCS+5OG+BIFnBdiVeSUK08K+JnwlscCZv9SCbrpMaPa6YA5ktLsFZX
+ Gi+1wZE7zJ+d2QG4E+JEu/liG+AOKHCU9ZHw0MDZv0I1akVMcBMQKYfY43cFun05hVuB
+ +8cQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797229479; x=1797834279;
+ d=1e100.net; s=20260707; t=1797229480; x=1797834280;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=rO4Fh73tGKVfa2mR5QG+FhKeheJAt9xj7KE/4sAccyw=;
- b=Ws9ChdCJ/kLvsq8XUI8ng2J5kMW5LfoVgvU8p+r0OeuPLeyqoKkxOsvr0N6QokbHtQ
- 6Y6uBSbudh+3VzsdxGUSrdYflecYWynsQka/jpU3dI7dMm7einsWWWq8qgzXjmLXSrq2
- VMOg09+mzMMWB5ymeTh//hjY70Y/N1DoSGld8nU4z43l7+5XWBRnH+KquJ+IwUwkZkT+
- 7Wdj04getLTyEz0nXHlHdsykH68pE2GBdLA8WLH6oUKBpiY+Kgh9Ac082pzH6yEWCfqv
- AKIIt44u/ESWTqeHFnffDe4Qr/RST/0UsNxgZBenubdX6oSBzGc5qIXGTvZJOLjB5Ly5
- et9w==
-X-Gm-Message-State: AB4q+uFbAON9ZELTVwWienWdHqXGng8WjRbnZJ247zWNQEo102zIeSdb
- Q9tfRHxp6O6/dkDaCuFYH3IOljNAmEmy71XLg+D6964sjylm6JZviQbQPEuXVHP659U=
-X-Gm-Gg: AZFdTZezpthMn4ACIw3+zJKbsK6oYWqoqHkDuBDOJOoru+YpHs7gpIIEopJDj2fWxCe
- 15QV2pD3Xsvp59HuPhpgtNZr7ykCRCPzYDHoxn69GuAoEVmQpM4VBgUW2eo7yCUD50Sj4jpNJQR
- ei4fm80RyxWFByQhQGqObUEJPkH28hx76KO9D2MnAec8C4LpVjKzxHiTRpN9t3NhRg4Xke13uJM
- JbdBlxiaNUVXLJLo/uGrgXYgXHgr8+1Zj+AGZ9sPMQx2oBjCzRwe+AqTwG6/M7KwK2hdvxNk5TD
- aRHWnPbIUlbyUHMSZGmOjygHwdestDuaaNtDfl8I3VT1EcvMUUBfaD1EGcPuMYyjuqGE/DqyMrS
- ZhLLmTdviJZuSqfX2nx/7ATHma6hqdXfBG7lAJ8wo36kJ3/IJwx3Wi7tQC57S7gBiPNw6EgtngM
- hZT5LFlhAWRzXYGSWtNi4vxYAbajuxHQIqnPB2Jl4WEApbCuIypT8vrn9CuM7dHHr11E57Vgftv
- VTsZcuUCjb6d+UUh6NREvoetmeJnxJ3Xz39je8+UEbskeq/FVios7h8X6dRCD50n67JxyVM2r5w
- V5ToYmUvke56V+lzaH7oHqJw3raiMTP+piuMHJECEI3K1wUsCnVMZE/Lp+BzoKgW9WmhbDsptQ0
- 9TX0r1Llz83XmCga6NUrUW3eOUwzjlxQ=
-X-Received: by 2002:a05:7300:be14:b0:386:8bd2:da2c with SMTP id
- 5a478bee46e88-389fc7ffa3cmr6092131eec.2.1797229478601; 
- Sun, 13 Dec 2026 22:24:38 -0800 (PST)
+ bh=3evc4cbVNn/ugVTCeuj8dnXzvM43+vVLfWFqr5U9CkE=;
+ b=c9CbZjS6/zKu2XPtlfiutTiAphS25/RpeA4MAZQ3wwnEpvr3wXjs+Q5oq7uWkqupMv
+ xku/qtJCXlIzLqZcr26kSW61xwv6KcGJ3op3q8oau3imIkbcspWGgx7X81ql964l8MnQ
+ ZNMKrmOuOT0kzEo7tYl6BFbZnuXSjzEFMgPXX/Cfc7Yb1/bI72GoVI0+mckyVj6Rrhhy
+ EkU7ITWW7r0vHCUzMxRsmrPZbDD/9rPMGJFSylN+IRr95I1JKv7rrBWxleRWe6SHfndS
+ 4FYTqqEALtKaGVoDUB8Emx5fqDnira6YDupA7BuDiDzaFlMsu//6XYNWK3dkKsxb7Be8
+ m4SA==
+X-Gm-Message-State: AB4q+uGQ0Y/l/QtlIbkAV/WqQOzKFFqJfhNqoa3e68nB3Gf+uKP4aM2c
+ 48OuYE/SOZi0I0oxFdZtvDGvTBwytFoVRRSVSP2nDuCz0qF8Ua6fbqxN10amF3ukl9Y=
+X-Gm-Gg: AZFdTZcvQKMbdrjXySroZQki1Fdob8EfS4+63oxWDcPcAtBNzolABzEI1J7bsbdHmlT
+ czbPxvJR2D4Y3BnCPJdLInE1VWbDOuM+7JNg/DgEtg2Ei7wHQ+ss7m8JosamUHg9Lg4EBKyL8PF
+ CqN6OWJhhh7XZgFnJ13SyMSqBc3dzHcwxdXi+60MKLFJ6tdaEFJqV/JeMzkwwB/52AlMCQWK99a
+ BsMZGp93whv6oqLYK7/4LKARJAOMlLXun9EQJjbK3ZjtYrMgDL+D8eR5TcFhb/IeFqHQ7hHdrqn
+ kQl71Ucw5pKiOnXvR+Ki0AN91Rk9fMl/yAoKIoVqmZ0ua+s4tkISuiEsRGoytO48iWNANVVRbr+
+ JoZweLu3nr1PuWLfdBjbDpIMP76tJzAxnjebleLlyh8Ztmye3zCN+V0c+N49misAC/nxLTTlKSe
+ zsXProZW7f0F6/P4JJdlDeIzOnr8kMFDoIQrpSbinQwaeDtjkLb6AVQFqMLuQqZa9ylxYZyZkMC
+ LTQS6DCIckwKnvINp6iWwYVtuzEek6eu+qxLLNyXKo+MSx3lcn79Bj3x8oAIPY36i5B1S9H03R7
+ ml9TwgbIlEABF2rdb0Ovx/ieJtenNohPqPEcX96gwm83mUpFOvZnUYUK8Cii2mNrajw98KYilWR
+ e8Sm4ce93TQ==
+X-Received: by 2002:a05:7300:3b08:b0:386:de41:be4e with SMTP id
+ 5a478bee46e88-389f63fdf08mr8295560eec.27.1797229480361; 
+ Sun, 13 Dec 2026 22:24:40 -0800 (PST)
 Received: from wak.svl.corp.google.com ([2a00:79e0:2ed2:c:59a7:2a59:715a:3b52])
  by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-389f7714a03sm26680154eec.25.2026.12.13.22.24.37
+ 5a478bee46e88-389f7714a03sm26680154eec.25.2026.12.13.22.24.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 22:24:38 -0800 (PST)
+ Sun, 13 Dec 2026 22:24:40 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-Date: Sun, 13 Dec 2026 22:24:36 -0800
-Subject: [PATCH next 1/4] net: lwip: wget: track failure errno in wget_ctx
+Date: Sun, 13 Dec 2026 22:24:38 -0800
+Subject: [PATCH next 3/4] net: lwip: let a client bound the waits made for it
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261213-lwip-wget-timeouts-v1-1-d2703271de50@wkennington.com>
+Message-Id: <20261213-lwip-wget-timeouts-v1-3-d2703271de50@wkennington.com>
 References: <20261213-lwip-wget-timeouts-v1-0-d2703271de50@wkennington.com>
 In-Reply-To: <20261213-lwip-wget-timeouts-v1-0-d2703271de50@wkennington.com>
 To: u-boot@lists.u-boot-project.org
@@ -161,262 +163,196 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Record transfer errors directly in struct wget_ctx instead of reading
-global errno after the poll loop, since global errno is not saved across
-uthread yields.
+The helpers a client calls before it starts its own exchange each wait
+on a timer of their own: up to 15 s for a name server, 10 s for a DNS
+answer, and 15 s each for the link-local address and for an IPv6
+address or route. A client that has to finish by a set time cannot cut
+these short, so the time it is given can be overrun by tens of seconds.
 
-Return standard negative errno values internally instead of -1: use
--ENOSPC for buffer_size and LMB overlap checks (matching stream_sink),
--EIO for streaming bytes past Content-Length so they cannot match -EPERM,
-and -EIO for env_set_hex() failures (matching lwIP tftp and nfs).
-Propagate negative return values from copy_block() and wget_info->sink(),
-preserve negative net_lwip_poll() errors, and return -EINTR on Ctrl-C.
+Add an optional time limit to struct net_lwip_ctx. When a client sets
+it, net_lwip_ip6_start(), net_lwip_ip6_prepare(), net_lwip_dns_init()
+and net_lwip_dns_lookup() stop waiting and return -ETIMEDOUT once it
+runs out. A zero-initialized context has no limit, so existing clients
+behave as before.
 
-In httpc_result_cb(), capture altcp_tls_mbedtls's synchronous errno=EPERM
-on HTTPS ERR_CLSD (and gate the cert-failure log on HTTPS), map
-HTTPC_RESULT_ERR_TIMEOUT to -ETIMEDOUT and HTTPC_RESULT_ERR_MEM to
--ENOMEM, and default remaining failures to -EIO. Map httpc_get_file_host()
-errors explicitly instead of collapsing all of them to -ENODEV (lwIP's own
-err_to_errno() is not built with NO_SYS=1).
-
-Add a sandbox test for the two buffer-size failures. Without this change
-they return a leftover errno (-ESRCH in the test) instead of -ENOSPC.
+Add a sandbox test with a name server that never answers.
 
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- net/lwip/wget.c     | 69 ++++++++++++++++++++++++++++++++++++++++++++---------
- test/dm/lwip_ipv6.c | 30 +++++++++++++++++++++++
- 2 files changed, 88 insertions(+), 11 deletions(-)
+ include/net-lwip.h  | 18 ++++++++++++++++++
+ net/lwip/dns.c      |  4 +++-
+ net/lwip/net-lwip.c |  9 +++++++--
+ test/dm/lwip_ipv6.c | 39 +++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 67 insertions(+), 3 deletions(-)
 
-diff --git a/net/lwip/wget.c b/net/lwip/wget.c
-index e6c2707c4c1..573ce005ebd 100644
---- a/net/lwip/wget.c
-+++ b/net/lwip/wget.c
-@@ -42,8 +42,10 @@ struct wget_ctx {
- 	u64 content_len;
- 	ulong hash_count;
- 	ulong blocks;
-+	int err;
- 	enum done_state done;
- 	bool aborted;
-+	bool is_https;
- #if CONFIG_IS_ENABLED(WGET_STREAM)
- 	/* why headers_done refused the body, for the message */
- 	u32 bad_status;
-@@ -187,7 +189,7 @@ static int copy_block(struct wget_ctx *ctx, void *src, u16_t len)
- 				printf("\nwget error: ");
- 				printf("trying to overwrite reserved memory\n");
- 			}
--			return -1;
-+			return -ENOSPC;
- 		}
- 	}
+diff --git a/include/net-lwip.h b/include/net-lwip.h
+index 5d183e4b556..80a04be4b17 100644
+--- a/include/net-lwip.h
++++ b/include/net-lwip.h
+@@ -29,16 +29,26 @@ enum net_lwip_addr_mode {
+  * @dev: Ethernet device used by the runtime
+  * @netif: Shared lwIP network interface
+  * @addr_mode: Address mode requested by this client
++ * @limit_start: get_timer() value that @limit_ms counts from
++ * @limit_ms: Optional time limit in milliseconds for the waits made on behalf
++ *	of this client, 0 for none
+  *
+  * Clients must zero-initialize this structure before passing it to
+  * net_lwip_start(). Multiple active clients share @dev and @netif. A client
+  * must remove its callbacks and protocol control blocks before calling
+  * net_lwip_stop().
++ *
++ * A client that has to finish by a set time can fill in @limit_start and
++ * @limit_ms. The helpers that wait for an address, a route, a name server or
++ * a DNS answer then return -ETIMEDOUT once the limit runs out, instead of
++ * waiting for their own timeout.
+  */
+ struct net_lwip_ctx {
+ 	struct udevice *dev;
+ 	struct netif *netif;
+ 	enum net_lwip_addr_mode addr_mode;
++	ulong limit_start;
++	ulong limit_ms;
+ };
  
-@@ -218,7 +220,7 @@ static int store_block(struct wget_ctx *ctx, void *src, u16_t len)
- 		if (!wget_info->silent)
- 			log_err("\nwget: the file does not fit in %llu bytes\n",
- 				wget_info->buffer_size);
--		return -1;
-+		return -ENOSPC;
- 	}
- 
- 	/* data past the Content-Length is no part of the file */
-@@ -226,7 +228,7 @@ static int store_block(struct wget_ctx *ctx, void *src, u16_t len)
- 	    ctx->size + len > ctx->content_len) {
- 		if (!wget_info->silent)
- 			log_err("\nwget: the server sent more than its Content-Length\n");
--		return -1;
-+		return -EIO;
- 	}
- 
- 	if (wget_has_sink())
-@@ -234,7 +236,7 @@ static int store_block(struct wget_ctx *ctx, void *src, u16_t len)
- 	else
- 		ret = copy_block(ctx, src, len);
- 	if (ret < 0)
--		return -1;
-+		return ret;
- 
- 	ctx->daddr += len;
- 	ctx->size += len;
-@@ -277,7 +279,10 @@ static err_t httpc_recv_cb(void *arg, struct altcp_pcb *pcb, struct pbuf *pbuf,
- 		ctx->start_time = get_timer(0);
- 
- 	for (buf = pbuf; buf; buf = buf->next) {
--		if (store_block(ctx, buf->payload, buf->len) < 0) {
-+		int sret = store_block(ctx, buf->payload, buf->len);
+ /* HTTPS authentication mode */
+@@ -82,6 +92,14 @@ void net_lwip_stop(struct net_lwip_ctx *ctx);
+ int net_lwip_restart(struct net_lwip_ctx *ctx);
+ int net_lwip_refresh(struct net_lwip_ctx *ctx);
+ int net_lwip_poll(void);
 +
-+		if (sret < 0) {
-+			ctx->err = sret;
- 			altcp_abort(pcb);
- 			ret = ERR_ABRT;
- 			goto out;
-@@ -321,11 +326,27 @@ static void httpc_result_cb(void *arg, httpc_result_t httpc_result,
++/**
++ * net_lwip_expired() - Check the optional time limit of a client
++ * @ctx: Client attachment
++ *
++ * Return: true if @ctx has a time limit and it has run out
++ */
++bool net_lwip_expired(const struct net_lwip_ctx *ctx);
+ bool net_lwip_parse_ip(const char *text, ip_addr_t *addr);
+ int net_lwip_resolve(struct net_lwip_ctx *ctx, const char *name,
+ 		     ip_addr_t *addr, u8 type);
+diff --git a/net/lwip/dns.c b/net/lwip/dns.c
+index df542e312ea..8915d14955d 100644
+--- a/net/lwip/dns.c
++++ b/net/lwip/dns.c
+@@ -139,6 +139,8 @@ int net_lwip_dns_init(struct net_lwip_ctx *net)
+ 		}
+ 		if (ctrlc())
+ 			return -EINTR;
++		if (net_lwip_expired(net))
++			return -ETIMEDOUT;
+ 		ret = net_lwip_poll();
+ 		if (ret < 0)
+ 			return ret;
+@@ -173,7 +175,7 @@ int net_lwip_dns_lookup(struct net_lwip_ctx *net, const char *name,
  
- 	if (httpc_result != HTTPC_RESULT_OK) {
- 		log_err("\nHTTP client error %d\n", httpc_result);
-+		if (!ctx->err) {
-+			if (IS_ENABLED(CONFIG_WGET_HTTPS) && ctx->is_https &&
-+			    httpc_result == HTTPC_RESULT_ERR_CLOSED &&
-+			    err == ERR_CLSD && errno == EPERM) {
-+				ctx->err = -EPERM;
-+				errno = 0;
-+			} else if (httpc_result == HTTPC_RESULT_ERR_TIMEOUT) {
-+				ctx->err = -ETIMEDOUT;
-+			} else if (httpc_result == HTTPC_RESULT_ERR_MEM) {
-+				ctx->err = -ENOMEM;
-+			} else {
-+				ctx->err = -EIO;
-+			}
-+		}
- 		ctx->done = FAILURE;
- 		return;
- 	}
- 	if (srv_res != 200) {
- 		log_err("\nHTTP server error %d\n", srv_res);
-+		if (!ctx->err)
-+			ctx->err = -EIO;
- 		ctx->done = FAILURE;
- 		return;
- 	}
-@@ -358,6 +379,7 @@ static void httpc_result_cb(void *arg, httpc_result_t httpc_result,
- 	    (env_set_hex("filesize", rx_content_len) ||
- 	     env_set_hex("fileaddr", ctx->saved_daddr))) {
- 		log_err("Could not set filesize or fileaddr\n");
-+		ctx->err = -EIO;
- 		ctx->done = FAILURE;
- 		return;
- 	}
-@@ -431,6 +453,7 @@ static err_t httpc_headers_done_cb(httpc_state_t *connection, void *arg, struct
- 		if (!wget_info->silent)
- 			log_err("wget: %llu bytes do not fit in %llu bytes\n",
- 				content_len, wget_info->buffer_size);
-+		ctx->err = -ENOSPC;
- 		return ERR_BUF;
- 	}
+ 	start = get_timer(0);
+ 	ret = -ETIMEDOUT;
+-	while (get_timer(start) < DNS_TIMEOUT_MS) {
++	while (get_timer(start) < DNS_TIMEOUT_MS && !net_lwip_expired(net)) {
+ 		ret = net_lwip_poll();
+ 		if (ret < 0 || result.done)
+ 			break;
+diff --git a/net/lwip/net-lwip.c b/net/lwip/net-lwip.c
+index 3ca2e0ee0ef..3338f6e616a 100644
+--- a/net/lwip/net-lwip.c
++++ b/net/lwip/net-lwip.c
+@@ -787,7 +787,7 @@ int net_lwip_ip6_start(struct net_lwip_ctx *ctx)
+ 			return -EADDRINUSE;
+ 		if (ctrlc())
+ 			return -EINTR;
+-		if (get_timer(start) >= 15000)
++		if (get_timer(start) >= 15000 || net_lwip_expired(ctx))
+ 			return -ETIMEDOUT;
+ 		ret = net_lwip_poll();
+ 		if (ret < 0)
+@@ -861,7 +861,7 @@ int net_lwip_ip6_prepare(struct net_lwip_ctx *ctx, ip_addr_t *dest)
+ 		ret = net_lwip_poll();
+ 		if (ret < 0)
+ 			return ret;
+-	} while (get_timer(start) < 15000);
++	} while (get_timer(start) < 15000 && !net_lwip_expired(ctx));
  
-@@ -439,6 +462,23 @@ static err_t httpc_headers_done_cb(httpc_state_t *connection, void *arg, struct
- 	return ERR_OK;
+ 	puts("Timed out waiting for an IPv6 address or route\n");
+ 	return -ETIMEDOUT;
+@@ -1258,6 +1258,11 @@ release:
+ 	return len;
  }
  
-+static int httpc_err_to_errno(err_t err)
++bool net_lwip_expired(const struct net_lwip_ctx *ctx)
 +{
-+	switch (err) {
-+	case ERR_MEM:
-+		return -ENOMEM;
-+	case ERR_ARG:
-+	case ERR_VAL:
-+		return -EINVAL;
-+	case ERR_RTE:
-+		return -EHOSTUNREACH;
-+	case ERR_USE:
-+		return -EADDRINUSE;
-+	default:
-+		return -ENODEV;
-+	}
++	return ctx->limit_ms && get_timer(ctx->limit_start) >= ctx->limit_ms;
 +}
 +
- static int wget_handle_request(struct wget_ctx *ctx, bool is_https,
- 			       struct net_lwip_ctx *net)
- {
-@@ -516,24 +556,29 @@ static int wget_handle_request(struct wget_ctx *ctx, bool is_https,
- 	}
- #endif
- 
-+	ctx->is_https = is_https;
- 	conn.result_fn = httpc_result_cb;
- 	conn.headers_done_fn = httpc_headers_done_cb;
- 	err = httpc_get_file_host(&server, host, ctx->port, ctx->path, &conn,
- 				  httpc_recv_cb, ctx, &state);
- 	if (err) {
--		ret = -ENODEV;
-+		ret = httpc_err_to_errno(err);
- 		goto out;
- 	}
- 
--	errno = 0;
--
- 	while (!ctx->done) {
--		if (net_lwip_poll() < 0 && !ctx->done) {
-+		int poll_ret;
-+
-+		errno = 0;
-+		poll_ret = net_lwip_poll();
-+		if (poll_ret < 0 && !ctx->done) {
-+			ctx->err = poll_ret;
- 			ctx->aborted = true;
- 			httpc_abort(state);
- 			break;
- 		}
- 		if (!ctx->done && ctrlc()) {
-+			ctx->err = -EINTR;
- 			ctx->aborted = true;
- 			httpc_abort(state);
- 			break;
-@@ -543,9 +588,10 @@ static int wget_handle_request(struct wget_ctx *ctx, bool is_https,
- 	if (ctx->done == SUCCESS) {
- 		ret = 0;
- 	} else {
--		if (errno == EPERM && !wget_info->silent)
-+		if (IS_ENABLED(CONFIG_WGET_HTTPS) && is_https &&
-+		    ctx->err == -EPERM && !wget_info->silent)
- 			printf("Certificate verification failed\n");
--		ret = -errno ?: -EIO;
-+		ret = ctx->err ?: -EIO;
- 	}
- 
- out:
-@@ -566,6 +612,7 @@ int wget_do_request(ulong dst_addr, char *uri)
- 	ctx.daddr = dst_addr;
- 	ctx.saved_daddr = dst_addr;
- 	ctx.done = NOT_DONE;
-+	ctx.err = 0;
- 	ctx.size = 0;
- 	ctx.prevsize = 0;
- 	ctx.start_time = 0;
+ /**
+  * net_lwip_poll - Service the shared lwIP runtime
+  *
 diff --git a/test/dm/lwip_ipv6.c b/test/dm/lwip_ipv6.c
-index 7a48b33dac9..e5d198d58e1 100644
+index 3981ff2a086..b008de027cb 100644
 --- a/test/dm/lwip_ipv6.c
 +++ b/test/dm/lwip_ipv6.c
-@@ -3284,3 +3284,33 @@ static int dm_test_lwip_ip6_lifetimes(struct unit_test_state *uts)
+@@ -60,6 +60,7 @@ struct ip6_test {
+ 	unsigned int dns_queries;
+ 	unsigned int dns4_queries;
+ 	bool drop_dns;
++	bool dns_silent;
+ 	ip6_addr_t last_dns;
+ 	unsigned int dhcp_solicits;
+ 	unsigned int dhcp_requests;
+@@ -392,6 +393,11 @@ static int ip6_test_dns_reply(struct udevice *dev, struct ip6_hdr *ip)
+ 		timer_test_add_offset(11000);
+ 		return 0;
+ 	}
++	/* Unlike drop_dns, leave the clock alone so the caller has to give up. */
++	if (test->dns_silent) {
++		test->dns_queries++;
++		return 0;
++	}
+ 	ip6_addr_copy_from_packed(test->last_dns, ip->dest);
+ 	len = ip6_test_dns_answer(test, query, IP6H_PLEN(ip) - UDP_HLEN,
+ 				  reply, sizeof(reply));
+@@ -3360,3 +3366,36 @@ static int dm_test_lwip_ip6_wget_timeout(struct unit_test_state *uts)
  }
- DM_TEST(dm_test_lwip_ip6_lifetimes, UTF_SCAN_FDT);
+ DM_TEST(dm_test_lwip_ip6_wget_timeout, UTF_SCAN_FDT);
  #endif
 +
-+#if CONFIG_IS_ENABLED(WGET)
-+static int ip6_test_wget_errno(struct unit_test_state *uts,
-+			       struct ip6_test *test)
++static int ip6_test_limit(struct unit_test_state *uts, struct ip6_test *test)
 +{
-+	struct wget_http_info info = {
-+		.method = WGET_HTTP_METHOD_GET,
-+		.buffer_size = 4,
-+	};
-+	char url[] = "http://[fe80::2]:8080/ipv6.bin";
++	ip_addr_t addr;
++	ulong start;
 +
-+	test->http_host = "Host: [fe80::2]:8080\r\n";
++	if (!CONFIG_IS_ENABLED(DNS))
++		return -EAGAIN;
 +
-+	/* A body that outgrows the buffer is refused while it is stored. */
-+	ut_asserteq(-ENOSPC, wget_request(0x2100000, url, &info));
-+	ut_asserteq(1, test->http_requests);
++	ut_assertok(env_set("ipaddr", NULL));
++	ut_assertok(env_set("dnsip6", "fe80::2"));
++	test->dns_silent = true;
++	ut_assertok(net_lwip_start(&test->net, NET_LWIP_ADDR_ENV_STRICT));
++	ut_assertok(net_lwip_ip6_start(&test->net));
 +
-+	/* With the size check, its Content-Length is refused up front. */
-+	info.check_buffer_size = true;
-+	ut_asserteq(-ENOSPC, wget_request(0x2100000, url, &info));
-+	ut_asserteq(2, test->http_requests);
++	/* A client's time limit ends a lookup that would wait 10 s for an answer. */
++	start = get_timer(0);
++	test->net.limit_start = start;
++	test->net.limit_ms = 500;
++	ut_asserteq(-ETIMEDOUT, net_lwip_resolve(&test->net, "slow.test", &addr,
++						 IPADDR_TYPE_ANY));
++	ut_assert(test->dns_queries);
++	ut_assert(net_lwip_expired(&test->net));
++	ut_assert(get_timer(start) < 5000);
++	net_lwip_stop(&test->net);
 +	return 0;
 +}
 +
-+static int dm_test_lwip_ip6_wget_errno(struct unit_test_state *uts)
++static int dm_test_lwip_ip6_limit(struct unit_test_state *uts)
 +{
-+	return ip6_test_run(uts, ip6_test_wget_errno);
++	return ip6_test_run(uts, ip6_test_limit);
 +}
-+DM_TEST(dm_test_lwip_ip6_wget_errno, UTF_SCAN_FDT);
-+#endif
++DM_TEST(dm_test_lwip_ip6_limit, UTF_SCAN_FDT);
 
 -- 
 2.56.1.987.g2ec0ab4260-goog
