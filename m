@@ -1,122 +1,169 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C03606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 20:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98645606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 21:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VlQhy8Nu;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=RAApWLOR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JX8Z1Dzn;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=HZYBr4EF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DCCC760A54;
-	Mon, 14 Dec 2026 20:17:54 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 53D2680D07;
+	Mon, 14 Dec 2026 21:25:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8J1ZWrnEmW2L; Mon, 14 Dec 2026 20:17:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5FD9460656
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797279472;
-	b=s+7d3CNTZ87jWOv4ZpjDyyEJKsBkP8BDCu+KDE5Wuy+0CETCwyqQrwrUj0bW0wEpnn6W
-	 3zlnEOsVz362mg2dlZPKKL8/dV/5qQU6+rMNXtavrLd34jqB+YYwm4gpxzR1lqAc76mLY
-	 SdE8rAJxZn9Jx1ryst/3Hc5CRu6I1DqOTeklh5unqQzmOG8Zou2pOK3+eeiVFH4MgSLm2
-	 RyihbvCBKJXk2uPtDQzC5dZIYP9/79fFIdPE8gM2++z8/7aZynHWOOEEiRgsK0021+cK8
-	 9MgA3xSgvqnZ+IbmGm0AnMyQamUBQJJifhGu58HkhIVOccat3iwro44ZLqvHmPmpzPg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1iv9SmwCq02j; Mon, 14 Dec 2026 21:25:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 92E1980D0F
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797283558;
+	b=PmtE/tm9GmFr8vsqIe5fKK5MzbTihuV+Jt6/eSSdgI7ncVJwP0XUPrPN8JQ/yKPqQoDF
+	 GH3CxmmJjANSAIGFONUW+KpBFbqK0O37AcEpMQqU7VGndZptWnisAXhOEvpFdL9XJ/2E6
+	 L+XwJSFG+eAVj8Ht74s8fqdJPS5NnBNaJSqcKH6VA0Rv5iUlNHae9MFM2EkNStqTCTq35
+	 X6IIKc7duxm8iUy4Qe4AnHpKrDKLKdWdrNQ9546aG3yf2zq3ffDN0EUFwRFW2Hdw8CD+D
+	 vCFsPcqRWSTKo6MQBqukOCN+1T6QWJkgi+xuzyBz97LIpVFEyYsTDEOhK4ADMHZeWJw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797279472;
+	c=relaxed/relaxed; t=1797283558;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=6YMX+GnIl04O0CcAv/LD/zq4rT2msB93Ut3HIjeFmrc=;
-	b=hC9oVzcJWeSQ3p/+A3GOlIyDAHdY9p3bmox5p+rNvoc1qVEZeqt8UF7jFgZi+yx7QdUr
-	 okygGuhoB+RzhthplIht1EorZXCPErLm6yxIcLEDFSpQNhxRMswJL2GtJIFt9Aa7M+v1f
-	 sSKIP5RhE74VIFP9cvPjRRbOoUhVBB9lPxOtNNgevpDxgoLSC8g+gbBmSAM6lRK5TfZa6
-	 jeOhrnh5SsCcpK1+A1+IMlO2NZybaO5UyNlCouO/4nDlWY/5BFDY/ZZzMvLLHT/TJZTqh
-	 lGBDuskpANOSdx/2AathJ0xQgNjKAJxVMpDWJO151ZehqcYBudag3dLgIvlUuLfRnIw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=9L4ui0whmdR0HShcddRHSDDD0Was72OYlSBJ9Vu2vrA=;
+	b=f3TpdN6Ndhk/k/mdDDvE2/hvzCUpcoojrf0EMQ+7fNlWa5zBFXfdNB0zJ+XOeZPVZ1WZ
+	 KF8se/VcECpFBNzg/DRw0FtZu6zfyqYHEkBGIpqf12ormWVGS1UU1OFdkL5WtwnTQPtGE
+	 KOb4WL3mnDVa/sRgd4zuDMPAIF1XTcXEASnTKOIowmkuMgvYDo1aIbwzBFlkkEgFiNjkd
+	 Ij+ifUa+SP3khGK6pDjVblwashxnlqie5YmCLiiacaFnqKVs5pNx+JZUtBtkU6anq0Qnk
+	 GnRI2CEqzZ98WbgDbrkPzwuiwKyuksepTu0vRNfMejP5qCzKm93BtKyrWcQfNbIdRWw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797279472;
-	bh=6YMX+GnIl04O0CcAv/LD/zq4rT2msB93Ut3HIjeFmrc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797283558;
+	bh=9L4ui0whmdR0HShcddRHSDDD0Was72OYlSBJ9Vu2vrA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=VlQhy8NuTxRIUjL/GoqmOeqOQLMY0p/X7kMlAMZnu3iSYIyunMeHYJPLsbLh8qoEr
-	 wKkVl6esP7aqcBzR9qvMvmE5kE8mBR3PhSOu2Xkh1ljPsSNAgKCBH+OM6w7N2+J6ed
-	 ZZQP+vsoxKq8z00nMBqeCkZSbBQtiTTCTM1NbdH3NhSdvRO9bE4QzkExW7lP/VR3Tr
-	 pPVW2dMxq1BGTDV3wH6mGnbnHAZeoZvhUWNYRezr4X0l/+O2FUXuCjBV9t+rW3mJ5J
-	 TGoiKNpI/UI9OvdqK2MYSe5y0AOYZV8rJkWIaX8I1vurCgvUrHsrbcoLoRRw42XbIv
-	 Ohu2Mtlu9jhEg==
+	b=JX8Z1DznCulWdHkYFI0uT7OpWtjmxgf2a/OYKdpH/iESgBK5OJrIfLnTJGLKhgZau
+	 Ogv8TwC++3yrk8/1bbqVLgyuFDKp2IWVuNDZ7m5la6tWQdza+4yihh6WF5UM6qJXgi
+	 2T9Sh/8VGh+95FNnqLAlbaZ2B7/etIRws0LbSkyMHW+dFYpATH4uXFmOKC1Z2sL6wv
+	 31R6uq+5PkwduhhlSj5BqhBPPUutSkxUhoQNZofj9swfGf5CMK96u1BIMJyw7CWG13
+	 +cdQsusLjKjNJCuqQMolUk3xcvTk24HEJS5zc98QSVSZnTClfUDQvic/rySHa6pg3/
+	 gGBhJpp7T610w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5FD9460656;
-	Mon, 14 Dec 2026 20:17:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 92E1980D0F;
+	Mon, 14 Dec 2026 21:25:58 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 71FC5111
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 20:17:51 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 7A9B84AB
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:25:57 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6B66D4061E
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 20:17:51 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6C4C14061F
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:25:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EkYjZcxWmIRP for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 20:17:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 348A9405F4
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=165.173.180.15
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.180.15;
- helo=sender6-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=ziyao.cc
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
- header.s=zmail header.b=RAApWLOR
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com
- [165.173.180.15])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 348A9405F4
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 20:17:49 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=RAApWLORF+4dOqzhY1BwVZHrG1wuHVqLPButt6MPuzN3jjRvE2oyufgYXIzFXa5ntK7JPF/Zy5oEtjscAP14o3Soxhf+idzNrbyiaxiievTnTdKY7UGjmwjXTHzT15u15RXkfU+vCixpGmmpa2whkXY8lPti/5UAu0b5RpfZoNY=;
- c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
- bh=6YMX+GnIl04O0CcAv/LD/zq4rT2msB93Ut3HIjeFmrc=;
- h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797279447040226.4752512924871;
- Mon, 14 Dec 2026 12:17:27 -0800 (PST)
-Date: Mon, 14 Dec 2026 20:17:05 +0000
-From: Yao Zi <me@ziyao.cc>
-To: Zixian Zeng <sycamoremoon376@gmail.com>, Yao Zi <me@ziyao.cc>,
- u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>
-Cc: Tom Rini <trini@konsulko.com>, Jerome Forissier <jerome.forissier@arm.com>,
- Huan Zhou <pericycle.cc@gmail.com>, Guodong Xu <guodong.xu@riscstar.com>,
- Quentin Schulz <quentin.schulz@cherry.de>,
- Julien Stephan <jstephan@baylibre.com>, Johan Jonker <jbx6244@gmail.com>,
- David Lechner <dlechner@baylibre.com>,
- Raymond Mao <raymond.mao@riscstar.com>,
- Eric Chung <eric.chung@riscstar.com>, Yixun Lan <dlan@kernel.org>,
- James Hilliard <james.hilliard1@gmail.com>,
- Guodong Xu <guodong@riscstar.com>, E Shattow <e@freeshell.de>,
- Dave Klotz <DaveWK225@protonmail.com>
-Subject: Re: [PATCH v4 1/2] net: spacemit: k1: add Ethernet MAC driver
-Message-ID: <ayBOwZNBOIJhDL0p@pie>
-References: <20261129-b4-k1-emac-v4-0-3df1a62ad0bb@gmail.com>
- <20261129-b4-k1-emac-v4-1-3df1a62ad0bb@gmail.com>
- <ax694sJD5OCoikWd@pie>
- <5867cd6c-8e8c-4dd2-bb7e-18b3da0b0e1f@gmail.com>
+ id n6IMMco8osJL for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 21:25:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 66F884061B
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::22a"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::22a; helo=mail-oi1-x22a.google.com;
+ envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
+ header.a=rsa-sha256 header.s=google header.b=HZYBr4EF
+Received: from mail-oi1-x22a.google.com (mail-oi1-x22a.google.com
+ [IPv6:2607:f8b0:4864:20::22a])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 66F884061B
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 21:25:55 +0000 (UTC)
+Received: by mail-oi1-x22a.google.com with SMTP id
+ 5614622812f47-4b190cdc9feso44206b6e.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 13:25:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797283554; x=1797888354;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=9L4ui0whmdR0HShcddRHSDDD0Was72OYlSBJ9Vu2vrA=;
+ b=HZYBr4EFKRcQWZYEoy/htyIMb1N6NIFZCYIdUuCSzL8YKqyLzm7t8/WTay/w6TOMNl
+ d1Mube0Dxd0yhCSAuJZ2ffPyz9nvDBdx3nzPCvPiAWw/Kz4eHErAPc/yUw/zg2UwAdRo
+ 4Sta/o6FSYTAIozDtTzFCaCvBRt04oPt3jTfzENQ5Dgf1OuWneN3EUQX8poPrE0MU25b
+ 5pRocRZ5O79Y4iAPVq9GPZk/gl64t61mi6DMCbzAY1V9ENtJ3qpZLO5dlNtD6WF1lugG
+ xBggD1cZRCspke/zbHzkKthr5n5T9fSgu+Z1/ulQNEUecv6Ucwpxrd0Jds1PC3LiUf3c
+ 8nlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797283554; x=1797888354;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=9L4ui0whmdR0HShcddRHSDDD0Was72OYlSBJ9Vu2vrA=;
+ b=H2oHQfxdeI8rB5RGLuCajIgOLuW8+WL/r46p/6u5FWQ+BGFtWrHtdKQQ8rC8DpSNaD
+ 3Nb9mFbuh7+wZhKogIm7We8dgNx+MFjEeT+A/TKzYM7kT/27a4ra9/43TjHC8HVFKVns
+ Ag18KAV9682LlLde4/hraqNPyNWffhEXeUWU1RWs9veHVs+cS8M0ht9hkJNJKswqvYYA
+ YSXzDhj3pZwwSlQtuI4rNDCWXB1Bk1sKWW8Zv7ziviMl9klyCXqykDwWNWW2HbHTSUug
+ fU87QqjfS8C07g5pJ43VBeEiKE/WF5nVjIKewYJnfD7HBDdRedbQCFBF5elcGKvZ0uDX
+ wPYw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFnuEes2bVhZHrLFbFNqNYsTdIbJIHtyadkHK1jvxQAygH6hEn3DapoLETccfgYSrK7fXFYtxE=@lists.u-boot-project.org
+X-Gm-Message-State: APuU4Z/pk31fkhJWZBmVy/fz6mFTncR2vCv9JgBKvjpNb1ojdfB3dkJD
+ BuaZJDIuJQ+UXJS/6xrXCI81xCnNm9NA64J1R9BUUYNUPHwgei/fdEBWe9OyNV4GHKSEyLpsIKa
+ S8kJF
+X-Gm-Gg: AZFdTZeoDhUtimJWtgjHdpx4jnuUgleP42JFnFTxlp4r23u3K6bHjdPpjr0pOTVqP5O
+ /Z5dIgH3m9z031J1KzaeC+x0MGbqiSrKGv3PSEpkVIHKuf76n17b9m8SrAd4jpJRUIQojwgjQ/I
+ uKNcuNmMaq7Lj1bUbSU6ByEp3gfYjtEISGbpx0PSmjnNQLdJquTFvcha+hv0h1jQXbyP8+pMK8E
+ 0omkC82l7EuCtQW9lsdkGu5eTv4ywBXi1dC3LckTplEUvEihElgY6Eu5RrNzzDZqyM+XrjaZUyB
+ M30Qbt5SxljIenqJEWyVnr08cGF08H9B+m75t12lx1aC9FQVIEVCmyQR0tpeN67mZcdn+09RR+g
+ 1t8YU/n3rb16u6ymEYOYUhaVugBAVhVhSo1nKakEmCQJlWygLMQ97t6dHWboAkaKgUeeuQ+xgH4
+ qDKyVreFaMxTHuVXXQR2YquNsPL46dZXC3XgH445EAj123GTahiERS1m0KX0MuGBomsI2ltcA0N
+ hkfFesCsqMA2uP6NI/WX8YmtOFWX6qaKtDU8pOIc9qPHWN0bLSQm7uvH+vUQ/Z5Vi4FEBj92Srg
+ uYj60IU0c1sVWPsd/OZjYabsC3Y4uaH6Iu/lLOwygJxeFVR0BUlKyJaLyA8/G5KyxIKaTfdcqmC
+ LX+N3uprhHJL5mJxat1u3HzDyKPcCXlL7yJd7IUGX6XEtwQ==
+X-Received: by 2002:a05:6808:1992:b0:4f5:aa1c:d934 with SMTP id
+ 5614622812f47-5804071ce30mr111322b6e.38.1797283554559; 
+ Mon, 14 Dec 2026 13:25:54 -0800 (PST)
+Received: from ?IPV6:2600:8803:e7e4:500:300e:26ab:7b88:ccd9?
+ ([2600:8803:e7e4:500:300e:26ab:7b88:ccd9])
+ by smtp.gmail.com with ESMTPSA id
+ 5614622812f47-57fe713766dsm6901489b6e.10.2026.12.14.13.25.51
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 14 Dec 2026 13:25:53 -0800 (PST)
+Message-ID: <0af03fa1-6f31-48a6-a523-c6da7f30fbfa@baylibre.com>
+Date: Mon, 14 Dec 2026 15:25:50 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5867cd6c-8e8c-4dd2-bb7e-18b3da0b0e1f@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.263.65
-X-ZohoMailClient: External
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] drivers: power: pmic: add driver for MediaTek
+ PMICs over SPMI
+To: Arnaud Ferraris <arnaud.ferraris@collabora.com>,
+ GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>,
+ u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>,
+ Mateusz Kulikowski <mateusz.kulikowski@gmail.com>,
+ Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Igor Belwon <igor.belwon@mentallysanemainliners.org>,
+ Julien Stephan <jstephan@baylibre.com>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Michael Srba <Michael.Srba@seznam.cz>, Johan Jonker <jbx6244@gmail.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>,
+ Guodong Xu <guodong@riscstar.com>, Raymond Mao <raymond.mao@riscstar.com>,
+ Joy Zou <joy.zou@nxp.com>
+References: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
+ <20261210-mt8196-spmi-v2-2-430268fa8342@collabora.com>
+Content-Language: en-US
+From: David Lechner <dlechner@baylibre.com>
+In-Reply-To: <20261210-mt8196-spmi-v2-2-430268fa8342@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,200 +173,164 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 14, 2026 at 01:47:54PM +0800, Zixian Zeng wrote:
-> On 2026/12/13 23:46, Yao Zi wrote:
-> > On Sun, Nov 29, 2026 at 02:14:02PM +0800, Zixian Zeng wrote:
-> > > Add Ethernet MAC driver support for the SpacemiT K1 SoC. The driver
-> > > supports RGMII and RMII interfaces, synchronous transmission, and exposes
-> > > the integrated MDIO controller through the MDIO uclass.
-> > > 
-> > > The register definitions, descriptor layout, MDIO protocol, RGMII delay
-> > > line handling and hardware initialisation sequences are derived from the
-> > > mainline Linux commit bfec6d7f2001 (net: spacemit: Add K1 Ethernet MAC).
-> > > 
-> > > Link: https://lore.kernel.org/all/20250914-net-k1-emac-v12-0-65b31b398f44@iscas.ac.cn/
-> > > Tested-by: Dave Klotz <DaveWK225@protonmail.com>
-> > > Tested-by: Yixun Lan <dlan@kernel.org> # MusePi Pro
-> > > Signed-off-by: Zixian Zeng <sycamoremoon376@gmail.com>
-> > > ---
-> > >   drivers/net/Kconfig            |   1 +
-> > >   drivers/net/Makefile           |   1 +
-> > >   drivers/net/spacemit/Kconfig   |  14 +
-> > >   drivers/net/spacemit/Makefile  |   3 +
-> > >   drivers/net/spacemit/k1_emac.c | 920 +++++++++++++++++++++++++++++++++++++++++
-> > >   5 files changed, 939 insertions(+)
-
-[...]
-
-> > > +static int k1_emac_send(struct udevice *dev, void *packet, int length)
-> > > +{
-> > > +	struct k1_emac_priv *priv = dev_get_priv(dev);
-> > > +	unsigned int index = priv->tx_index;
-> > > +	struct k1_emac_desc *desc = &priv->tx_desc[index];
-> > > +	u8 *buffer = k1_tx_buf_at(priv, index);
-> > > +	unsigned int retry;
-> > > +
-> > > +	if (length <= 0 || length > K1_DMA_BUF_SIZE)
-> > > +		return -EMSGSIZE;
-> > > +
-> > > +	k1_desc_invalidate(desc);
-> > > +	if (desc->status & K1_TX_DESC_OWN)
-> > > +		return -EBUSY;
-> > > +
-> > > +	memcpy(buffer, packet, length);
-> > > +	flush_dcache_range((ulong)buffer,
-> > > +			   ALIGN((ulong)buffer + length, ARCH_DMA_MINALIGN));
-> > > +
-> > > +	/* Clear stale state before handing the descriptor to DMA. */
-> > > +	writel(K1_DMA_STATUS_TX_DESC_UNAVAILABLE, priv->base + K1_DMA_STATUS);
-> > > +	/* Complete the W1C write before asking the DMA engine to resume. */
-> > > +	readl(priv->base + K1_DMA_STATUS);
-> > 
-> > Why? It seems totally correct if it completes after we prepare the
-> > descriptor, and it's already ordered before the write to TX_POLL_DEMAND.
-> > 
+On 12/10/26 9:35 AM, Arnaud Ferraris wrote:
+> This driver acts mostly as an interface between PMIC/regulator devices
+> connected to MediaTek SoCs over SPMI, providing read/write functions to
+> those devices.
 > 
-> True. I agree to drop the readl(), since the following writel() called __iowmb().
+> It has been successfully tested with the MT6373 and MT6363 PMICs but
+> should work just as well with other PMICs as long as the corresponding
+> compatible string is added to the driver.
 > 
-> > > +	desc->buffer_addr1 = priv->tx_buf_dma[index];
-> > > +	desc->buffer_addr2 = 0;
-> > > +	desc->control = FIELD_PREP(K1_TX_DESC_BUFFER_SIZE, length) |
-> > > +			K1_TX_DESC_FIRST | K1_TX_DESC_LAST;
-> > > +	if (index == K1_TX_DESC_COUNT - 1)
-> > > +		desc->control |= K1_TX_DESC_END_RING;
-> > > +	desc->status = K1_TX_DESC_OWN;
-> > > +	k1_desc_flush(desc);
-> > > +	writel(1, priv->base + K1_DMA_TX_POLL_DEMAND);
-> > > +
-> > > +	for (retry = 0; retry < K1_TX_TIMEOUT_MS * USEC_PER_MSEC / 10; retry++) {
-> > > +		k1_desc_invalidate(desc);
-> > > +		/*
-> > > +		 * OWN is cleared before transmission finishes. Descriptor
-> > > +		 * unavailable is raised after DMA completes the packet and moves
-> > > +		 * to the next CPU-owned descriptor.
-> > > +		 */
-> > 
-> > It sounds that it's redundant to poll against desc->status, right?
-> > 
+> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+> ---
+>  drivers/power/pmic/Kconfig    |  7 ++++
+>  drivers/power/pmic/Makefile   |  1 +
+>  drivers/power/pmic/mtk-spmi.c | 91 +++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 99 insertions(+)
 > 
-> You're right. OWN it is logically implied by TX_DESC_UNAVAILABLE.
-> But it has another usage, when the descriptor is still engine-owned,
-> the polling loop does not issue an MMIO read because of short-circuit.
-> But it introduced the k1_desc_invalidate(desc) operation, hard to say
-> if this better for performance. Happy to drop it.
+> diff --git a/drivers/power/pmic/Kconfig b/drivers/power/pmic/Kconfig
+> index 95687d0bdfd..65df851fbc8 100644
+> --- a/drivers/power/pmic/Kconfig
+> +++ b/drivers/power/pmic/Kconfig
+> @@ -464,6 +464,13 @@ config DM_PMIC_MTK_PWRAP
+>  	  on different MediaTek SoCs. The PMIC wrapper is a proprietary
+>  	  hardware to connect the PMIC.
+>  
+> +config DM_PMIC_MTK_SPMI
+> +	bool "Enable driver for MediaTek PMIC Support over SPMI"
+> +	depends on SPMI
+> +	help
+> +	  Say yes here to add support for controlling MediaTek PMICs using the
+> +	  SPMI bus.
+> +
+>  endif
+>  
+>  config PMIC_TPS65217
+> diff --git a/drivers/power/pmic/Makefile b/drivers/power/pmic/Makefile
+> index da9b810de90..a6a16b90bc6 100644
+> --- a/drivers/power/pmic/Makefile
+> +++ b/drivers/power/pmic/Makefile
+> @@ -42,6 +42,7 @@ obj-$(CONFIG_PMIC_RAA215300) += raa215300.o
+>  obj-$(CONFIG_POWER_TPS65218) += pmic_tps65218.o
+>  obj-$(CONFIG_$(PHASE_)DM_PMIC_CPCAP) += cpcap.o
+>  obj-$(CONFIG_DM_PMIC_MTK_PWRAP) += mtk-pwrap.o
+> +obj-$(CONFIG_DM_PMIC_MTK_SPMI) += mtk-spmi.o
+>  
+>  ifeq ($(CONFIG_$(PHASE_)POWER_LEGACY),y)
+>  obj-$(CONFIG_POWER_LTC3676) += pmic_ltc3676.o
+> diff --git a/drivers/power/pmic/mtk-spmi.c b/drivers/power/pmic/mtk-spmi.c
+> new file mode 100644
+> index 00000000000..757efe25dc9
+> --- /dev/null
+> +++ b/drivers/power/pmic/mtk-spmi.c
+> @@ -0,0 +1,91 @@
+> +// SPDX-License-Identifier: GPL-2.0-or-later
+> +/*
+> + * MediaTek generic PMIC driver
+> + *
+> + * (C) Copyright 2015 Mateusz Kulikowski <mateusz.kulikowski@gmail.com>
+> + * (C) Copyright 2026 Collabora Ltd
+> + * Author: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+> + */
+> +#include <dm.h>
+> +#include <power/pmic.h>
+> +#include <spmi/spmi.h>
+> +
+> +#define PMIC_PID	0
+> +#define REG_MASK	0xFFFF
+> +
+> +struct pmic_mtk_spmi {
+> +	u32 usid; /* Slave ID on SPMI bus */
+> +};
+> +
+> +static int pmic_mtk_spmi_reg_count(struct udevice *dev)
+> +{
+> +	return 0x1FFF;
+> +}
+> +
+> +static int pmic_mtk_spmi_write(struct udevice *dev, uint reg, const u8 *buff, int len)
+> +{
+> +	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
+> +
+> +	if (len != 1)
+> +		return -EINVAL;
+> +
+> +	return spmi_reg_write(dev->parent, priv->usid, PMIC_PID, reg & REG_MASK, *buff);
+> +}
+> +
+> +static int pmic_mtk_spmi_read(struct udevice *dev, uint reg, u8 *buff, int len)
+> +{
+> +	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
+> +	int val;
+> +
+> +	if (len != 1)
+> +		return -EINVAL;
+> +
+> +	val = spmi_reg_read(dev->parent, priv->usid, PMIC_PID, reg & REG_MASK);
+> +	if (val < 0)
+> +		return val;
+> +
+> +	*buff = val;
+> +
+> +	return 0;
+> +}
+> +
 
-I don't think the difference between an MMIO and and a normal memory
-read matters here. It's the MAC doing the sending work, and it takes at
-least 400ns to send 0.5KiB data over GbE network, which is already a lot
-of cycles.
+static const
+> +static struct dm_pmic_ops pmic_mtk_spmi_ops = {
+> +	.reg_count = pmic_mtk_spmi_reg_count,
+> +	.read = pmic_mtk_spmi_read,
+> +	.write = pmic_mtk_spmi_write,
+> +};
+> +
+> +static const struct udevice_id pmic_mtk_spmi_ids[] = {
+> +	{ .compatible = "mediatek,mt6363" },
+> +	{ .compatible = "mediatek,mt6373" },
+> +	{ }
+> +};
+> +
+> +static int pmic_mtk_spmi_probe(struct udevice *dev)
+> +{
+> +	struct pmic_mtk_spmi *priv = dev_get_priv(dev);
+> +	int ret;
+> +
+> +	/*
+> +	 * dev_read_addr() can't be used here because the reg property actually
+> +	 * contains two discrete values, not a single 64-bit address.
+> +	 * The address is the first value.
+> +	 */
+> +	ret = ofnode_read_u32_index(dev_ofnode(dev), "reg", 0, &priv->usid);
+> +	if (ret < 0)
+> +		return -EINVAL;
 
-> > > +		if (!(desc->status & K1_TX_DESC_OWN) &&
-> > > +		    (readl(priv->base + K1_DMA_STATUS) &
-> > > +		     K1_DMA_STATUS_TX_DESC_UNAVAILABLE)) {
-> > > +			priv->tx_index = (index + 1) % K1_TX_DESC_COUNT;
-> > > +			return 0;
-> > > +		}
-> > > +		udelay(10);
-> > > +	}
-> > > +
-> > > +	dev_err(dev, "transmit timed out (DMA status %#x)\n",
-> > > +		readl(priv->base + K1_DMA_STATUS));
-> > > +	return -ETIMEDOUT;
-> > > +}
-> > 
-> > [...]
-> > 
-> > > +static int k1_emac_mdio_read(struct udevice *mdio_dev, int addr, int devad,
-> > > +			     int reg)
-> > > +{
-> > > +	struct k1_emac_priv *priv = dev_get_priv(mdio_dev->parent);
-> > > +	u32 command;
-> > > +	int ret;
-> > > +
-> > > +	if (devad != MDIO_DEVAD_NONE)
-> > > +		return -EOPNOTSUPP;
-> > > +
-> > > +	command = FIELD_PREP(K1_MAC_MDIO_PHY_ADDR, addr) |
-> > > +		  FIELD_PREP(K1_MAC_MDIO_REG_ADDR, reg) |
-> > > +		  K1_MAC_MDIO_READ | K1_MAC_MDIO_START;
-> > > +	writel(0, priv->base + K1_MAC_MDIO_DATA);
-> > 
-> > Won't this register be cleared by the MAC later after completion of the
-> > read? Is it really necessary to clear it explicitly?
-> > 
-> 
-> It is a carry-over from the Linux driver with no documented reason.
-> The MAC latches MDIO_DATA when the transaction completes and we only read it
-> after START has cleared, so the pre-clear is not needed for correctness.
-> Passed mii command test, I'll drop it.
+Why not return ret?
 
-Please confirm it with the vendor if possible, thanks.
+> +
+> +	debug("usid: %d\n", priv->usid);
 
-> > > +	writel(command, priv->base + K1_MAC_MDIO_CONTROL);
-> > > +
-> > > +	ret = k1_emac_mdio_wait(priv);
-> > > +	if (ret)
-> > > +		return ret;
-> > > +
-> > > +	return readl(priv->base + K1_MAC_MDIO_DATA) & 0xffff;
-> > > +}
-> > > +
-> > > +static int k1_emac_mdio_write(struct udevice *mdio_dev, int addr, int devad,
-> > > +			      int reg, u16 value)
-> > > +{
-> > > +	struct k1_emac_priv *priv = dev_get_priv(mdio_dev->parent);
-> > > +	u32 command;
-> > > +
-> > > +	if (devad != MDIO_DEVAD_NONE)
-> > > +		return -EOPNOTSUPP;
-> > > +
-> > > +	writel(value, priv->base + K1_MAC_MDIO_DATA);
-> > > +	command = FIELD_PREP(K1_MAC_MDIO_PHY_ADDR, addr) |
-> > > +		  FIELD_PREP(K1_MAC_MDIO_REG_ADDR, reg) |
-> > > +		  K1_MAC_MDIO_START;
-> > > +	writel(command, priv->base + K1_MAC_MDIO_CONTROL);
-> > > +
-> > > +	return k1_emac_mdio_wait(priv);
-> > > +}
-> > 
-> > For MDIO stuff, I noticed there's a "MAC MDIO Clock Division Control
-> > Register" in the TRM, but it isn't configured in this driver. Why?
-> > 
-> 
-> Uhh, It's carry-over from the Linux driver too: k1_emac.h defines
-> MAC_MDIO_CLK_DIV but never writes it, so both rely on the reset default.
-> Should I program it explicitly?
+How about dev_dbg()?
 
-If the reset default doesn't always generate a conforming MDIO clock,
-yes.
-
-> > > +static const struct mdio_ops k1_emac_mdio_ops = {
-> > > +	.read = k1_emac_mdio_read,
-> > > +	.write = k1_emac_mdio_write,
-> > > +};
-> > > +
-> > > +U_BOOT_DRIVER(k1_emac_mdio) = {
-> > > +	.name = "spacemit_k1_emac_mdio",
-> > > +	.id = UCLASS_MDIO,
-> > > +	.ops = &k1_emac_mdio_ops,
-> > > +};
-> > 
-> > [...]
-> > 
-> 
-> Best regards,
-> Zixian
+> +
+> +	return 0;
+> +}
+> +
+> +U_BOOT_DRIVER(pmic_mtk_spmi) = {
+> +	.name = "pmic-mtk-spmi",
+> +	.id = UCLASS_PMIC,
+> +	.of_match = pmic_mtk_spmi_ids,
+> +	.bind = dm_scan_fdt_dev,
+> +	.probe = pmic_mtk_spmi_probe,
+> +	.ops = &pmic_mtk_spmi_ops,
+> +	.priv_auto = sizeof(struct pmic_mtk_spmi),
+> +};
 > 
 
--- 
-Thanks,
-Yao Zi
-
-Meow-mrrp-mrow, I'm a cat.
