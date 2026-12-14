@@ -1,124 +1,187 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED43D606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 16:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7666B606A681
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 16:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=n3nBWQYW;
-	dkim=pass (2048-bit key, unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=Oa9Btxch
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=yMm7doQv;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXTjqdbc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 430F880CA6;
-	Mon, 14 Dec 2026 16:32:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 52C4160608;
+	Mon, 14 Dec 2026 16:34:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PsmG0SBaQDJr; Mon, 14 Dec 2026 16:32:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8075080C8F
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797265922;
-	b=GB2VnoGGW51dblYY5cVmQzwoLtdZSSRCiRVdvS0kl6XAvz+I9cSpqJkq5tw/QkG/JW6b
-	 xcTXeg5/dJAn8NG5J/cTa7oS4vp8YWeXDUfW/Rmup1X7KvxQC6TL/CHXEvvzhtvNd3w8x
-	 vHcQ/LMF5cGmyK3benvY7zZoXrQ8OhHr6jOYVMplB9Fn+Q8TeVzzH4P/EX9KACQ5Fsw9L
-	 3Rp7zQJNut/vjGP/Qaprrsmko1evOQ9LDxf4+PuB/HQAy5aNuyE7DaIHYCHlFNk/jJnBy
-	 toueRZq8uNG64tb2Noyc+3TJl2Mwol4jApvTvLUFkVgLVpSZSQWjs1ITT4L88y8ssFA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iWLNu6RalGZq; Mon, 14 Dec 2026 16:34:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 99E3A60666
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797266045;
+	b=rQ5FUyFHbjBXDgVrzcp9yeIGH6pgHlW4IsiOYmKsTwTHfsNwRrabItFK3nl2O1tGUXQ7
+	 BsOfDd59MMQt5GzO0xeKMwY79UgDeORm70NbLKkJs+CUl79hSYKezJBQ00joJEkzU7AM5
+	 y/NbMtE4b0WmFuA9/xlidW3VIW+/mvDI8VR1q0XfjfcLuWW7wy1SS7UJjAFZGSwUfkhca
+	 p6dM9gDn7zWpTKho/IHOnI2RZKYFVbgnn9uYTVNM0/RGs+2R2KGy7YECSng1bm3o/It3v
+	 5EeTWcV7RIhGmqzs917Z4lGQZBgyHi3PZb6kCe4mBOGPpmxRO9IDlT9KSgNVG2T+7kw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797265922;
+	c=relaxed/relaxed; t=1797266045;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Infomaniak-Routing:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=iSvZZUoTMlRmCo4p7c7swXvmtmFOEGwjlEWqhO7HKLU=;
-	b=HuAglxHKgUCcNFUVJXFg85pp6XKkA/XIGX3hSkKZl7tuLRQNnMcnFnA8jvIZ9U4L+0hc
-	 xsqHoZ9+vDE3ucTt2ar4Edni17Rk5wgZ/7q12KTuzRctBqDmhsw+d5L+3FHIp5D5GUqYS
-	 0U65x2S0ekFkTkMQbZfAFgONgePS/pOX06Tui5Pw3D4Utb2ETSrt2Fj1MlgSnvxddCC09
-	 tFSy0k7d5ASlMb7quXMLrz5ux+lyGrmjCW/dwV+OXQsrY60s3/EyrKNEaCpxw6YLcdDbs
-	 Qx1vV6IEk7fUl9kMz8wB7nLc09jWa4qiru4n/4Z3TlBKsiPsgy9r2M1mnI2/VoferOQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=0leil.net;
-	dkim=pass header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=Oa9Btxch;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=wKjo6kcUHKf4vx4wiEj2N5dTjjPtqfNh17BttTskB78=;
+	b=fHzhdmP7U0ZuQhIR6dQWpnPhHhc0UU5x8Wi5MQx/1Gur2rMMcBItkuTGmGnebnOp4zM+
+	 DppfdETz5uZQv1zpasU30VDMO8tFBqXawpm5VrqgcfD+Od5dylIjALbegBc9VllNv5E/j
+	 /3wSibfmr15G0Bb1bhPQRkFCve/MdFHFXRjfGQGv6AjZ5gvZuqvM9zjWXRmO08a39nl24
+	 4mUeb3U/fYLAf+HC8EYFeicHUhygcCs33n16suC2LGinw6q2fuuSbQFsT974zXgV5qsiK
+	 8+zZtZWLyWEx3Drn/lO+HWUQSfZAW39vLhp3oSSGA2hT6n7EAoyV9pF8gTXLR8fDJOQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=foss.st.com;
+	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=gXTjqdbc;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797265922;
-	bh=iSvZZUoTMlRmCo4p7c7swXvmtmFOEGwjlEWqhO7HKLU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797266045;
+	bh=wKjo6kcUHKf4vx4wiEj2N5dTjjPtqfNh17BttTskB78=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=n3nBWQYW6slIhYeof4HYSBJXW7MRqtARFmK/8FQYAe15ztBwZYQJIJ/jD9laJkjj4
-	 unK1IEtyTQeijKUQU2+4VEVG2UEXURgh40Mv1AaTtWACnzwvzF/0AbUeuSWRglVcD6
-	 Jgzsgo3RhJ5E9GqrNSynAn5hQMQrXDzKvkGMPiZc7gDdy2dxL6OTYQPnpPUAjUmNJr
-	 patBySbGgaWRQao8i7H7RkYRRCLPulUpuUuqD6LlR/icX5XAZUYEakBUVMRERP2eHa
-	 24dhTu2+ArzQ3g6xUuy/NsUNfMddGxC6RIOmrV8L/l4UENYu8Nlz8uXePrCqiH59oz
-	 SjROUjhYonT4g==
+	b=yMm7doQvV0mIXmlAOe5RPBlXYZkb53nq0QJfpHZJYr9JCkUGo4gLrgn8YGZVm/NaE
+	 JRFliV48dSE0qpRfSrKzH69TLAoW7Ep68gn21NdCnBy6yn9QVSlPZwAa6o1wWXMYyM
+	 v5es19fOiWxSgeb9q5dYHzoLwFDTZPue/0pJfj/tkOeYYgvzZm9t5OUwEGWcCCmdHg
+	 u8dfZcZJxETN1255gAiDXhHfmZbv4rDws43aotLvhp+yTBrC9ooMx/0YPduMXT/m/8
+	 d91ozQ9kCIgidTTiEQJwp5/7jnud1NNesUx/aqFL1h72jCZozMh7Kz0Sh21Ll7Eokw
+	 rAxHAy2bSkVmg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8075080C8F;
-	Mon, 14 Dec 2026 16:32:02 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 6607B111
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:32:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 99E3A60666;
+	Mon, 14 Dec 2026 16:34:05 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1A0EE111
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:34:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 57BF780C7E
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:32:01 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 038EE60666
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:34:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L3Udr4t8pyxj for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 16:32:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7513C80C3F
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2001:1600:19:7ff8::42ae"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9Fb71FxRQDLD for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 16:34:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BF5DC60608
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c201::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:1600:19:7ff8::42ae; helo=smtp-42ae.mail.infomaniak.ch;
- envelope-from=u-boot@0leil.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=0leil.net
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256
- header.s=20231125 header.b=Oa9Btxch
-Received: from smtp-42ae.mail.infomaniak.ch (smtp-42ae.mail.infomaniak.ch
- [IPv6:2001:1600:19:7ff8::42ae])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7513C80C3F
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:31:58 +0000 (UTC)
-Received: from smtp-4-0000.mail.infomaniak.ch (unknown
- [IPv6:2001:1600:7:10::a6b])
- by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jp5L40CHBzHVh;
- Mon, 14 Dec 2026 17:31:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1797265915;
- bh=iSvZZUoTMlRmCo4p7c7swXvmtmFOEGwjlEWqhO7HKLU=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
- b=Oa9BtxchFxlvJluVfoppUMBNluejgmzRx9qWuoRlH42fns6Nl8DLqW0Ez7myw9+/0
- buAdICdYCGGO6E2yFM9sHvfJIF1l0C2xFp5ByGlv6ZCQVeczvmDM5MovYbyRHIiYWN
- dXoLM1yPZS15H6QcoyZPSETBfGGK73K3hBp8YkvGWaGvjm2RcnLDS5peulX644c2W6
- bfhjuvfg0FIEP0VcrA80d6r+iyH3DxbRzTtzSdewbyEypo9euWtGb7fg+A+uAz7Nhv
- oJTgVdQH8mDAXiUKx6JF2q0dai9+hBzmgDUzmIKzmQWa987P6rfgMPBBPy14VWtvOs
- o0b+06GHWnDTg==
-Received: from unknown by smtp-4-0000.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jp5L240BhzJ5h; Mon, 14 Dec 2026 17:31:54 +0100 (CET)
-Message-ID: <b7db21ef-76af-4a57-aac6-77be79492cba@0leil.net>
-Date: Mon, 14 Dec 2026 17:31:54 +0100
+ client-ip=2a01:111:f403:c201::1;
+ helo=am0pr83cu005.outbound.protection.outlook.com;
+ envelope-from=patrick.delaunay@foss.st.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
+ header.s=selector2 header.b=gXTjqdbc
+Received: from AM0PR83CU005.outbound.protection.outlook.com
+ (mail-westeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::1])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id BF5DC60608
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 16:34:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wKjo6kcUHKf4vx4wiEj2N5dTjjPtqfNh17BttTskB78=;
+ b=gXTjqdbcl48JOM7kLHUOninV2Wyz3kxQU5GBQKsEesmeQhtiR1D/wYihsR+Bi3b3kbz9JM0Yf98gmfLpUkkkgSZms6K7oVfeanfCktS6eBdBSD5nruOOjd3iLSib5c5OY0Xgn8r1jxOsda02/p06matBbjZJBTjy47VThQuBS7NA06mFyRiFZLGtOSbnYByTIVWJ+d61FFpDeKGOpqHySQOMi/Qb2E1tNGpc656RJEoQIp3oyIXtsMkH3ErnoNKi3powzfIycgR7tNrEpvLhS15VKtGrY7KhCKlWbkzqM5+2y4blI1pGDVRkqiXiS/lTES3mxoXNMAOIHgDf3kjJGQ==
+Received: from CPH0EPF000005EC.DNKP307.PROD.OUTLOOK.COM (2603:10a6:388::636)
+ by AMCPR10MB992170.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:785::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.7; Mon, 14 Dec
+ 2026 16:33:58 +0000
+Received: from CPH1EPF0000052E.eurprd05.prod.outlook.com (2603:10a6:388::189)
+ by CPH0EPF000005EC.outlook.office365.com (2603:10a6:388::636) with
+ Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11
+ via Frontend Transport; Mon, 14 Dec 2026 16:33:58 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60)
+ smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ CPH1EPF0000052E.mail.protection.outlook.com (10.167.241.169) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Mon, 14 Dec 2026 16:33:58 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 17:35:31 +0100
+Received: from [10.48.87.100] (10.48.87.100) by STKDAG1NODE2.st.com
+ (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 14 Dec
+ 2026 17:33:57 +0100
+Message-ID: <e42b7d9b-fa20-4c7e-8cc9-9b4e886c9f9f@foss.st.com>
+Date: Mon, 14 Dec 2026 17:33:55 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mtd: rawnand: rockchip_nfc: set mtd->dev instead of
- writing through NULL
-To: =?UTF-8?B?WWFsw6fEsW4gQ2Fu?= <ylcncn@gmail.com>,
- u-boot@lists.u-boot-project.org
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Michael Trimarchi <michael@amarulasolutions.com>,
- Kever Yang <kever.yang@rock-chips.com>, Tom Rini <trini@konsulko.com>
-References: <20261030073705.164572-1-ylcncn@gmail.com>
+Subject: Re: [PATCH 3/8] rng: stm32: add STM32MP25 support
+To: Patrice Chotard <patrice.chotard@foss.st.com>, Heinrich Schuchardt
+ <xypron.glpk@gmx.de>, <uboot-stm32@st-md-mailman.stormreply.com>,
+ <u-boot@lists.u-boot-project.org>
+CC: Sughosh Ganu <sughosh.ganu@arm.com>, Tom Rini <trini@konsulko.com>,
+ =?UTF-8?B?TWF4aW1lIE3DqXLDqQ==?= <maxime.mere@foss.st.com>, Gatien Chevallier
+ <gatien.chevallier@foss.st.com>, Nicolas Le Bayon
+ <nicolas.le.bayon@foss.st.com>
+References: <20261127-upstream_stm32_rng-v1-0-b8b4a9fdc8a8@foss.st.com>
+ <20261127-upstream_stm32_rng-v1-3-b8b4a9fdc8a8@foss.st.com>
 Content-Language: en-US
-From: Quentin Schulz <u-boot@0leil.net>
-In-Reply-To: <20261030073705.164572-1-ylcncn@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
+In-Reply-To: <20261127-upstream_stm32_rng-v1-3-b8b4a9fdc8a8@foss.st.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-Infomaniak-Routing: alpha
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
+ (10.75.128.133)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CPH1EPF0000052E:EE_|AMCPR10MB992170:EE_
+X-MS-Office365-Filtering-Correlation-Id: 203adb1a-0b7c-4441-19ca-08df5a000d75
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|82310400026|36860700016|23010399003|1800799024|376014|56012099006|11063799006|4143699003|22082099003|18002099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: FmztWiGOeyFLHtatYY3ckQHK7iFmaQA1WygP37qXbjlBHznzIMBamRwjQTkNdMA7T2CNkx1Wf2EsaPoSIAC8kY4No2cBMoBy57rD3lfWcoj6zOfn6X4tMse7G4bd0x4wZYdRevVL0W4AUHS+DfN2JkM++cbzimlMAg2IglIrkLTwwXyhOtP+9w3NBVtrMlRc7DVTIwM21v41GakER4Bvs0be1xc9VWBlQB5APDeQTMZPXqm8D4fv+41ANQT8jwMQbpYuCy7bBkkCEjoITihC2duz83AFPw33a9nie/WAXUX++Z5vG0xOd83tumBM1f533ltXMWvN8/97k+7DreRUVUpF/PUXMhmR8C8UgBftijspRHGoHT0Akeo52jGuGdseiqW1dQATRumXZ+4cF+XgSc6cgikJ90eOPMlmUk8iKh9LcIedqMTRFC93hwigIyNsSiMVIk4U8cQkNdDcme2qkUcZeXXqBsns8/q2OQawsq/fF7OLuryRkcRhWi08CO3RsN7/Uh1whO9r6sEdGET1WbH8rZoscsml1lIA5Pn602BHXNlF94FHYzzgfS996II8WSOzaxdaMfB5NuCHqldX8VNApmvIHxVkeQtdwKHnBpxbKBpPlIPOl6BWS0IQzCnbZxceHOG+hGBUr4Z3Jmr+j1ZU9qMgTUzSbQrgzv5483AK7zW83c3ReG4WnqodVDJfJzP4ZkhSmKt2c+XOjBo2GQ==
+X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
+ IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(82310400026)(36860700016)(23010399003)(1800799024)(376014)(56012099006)(11063799006)(4143699003)(22082099003)(18002099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: SqyaWj9+Wtl1kT7qOOzJ7F/p992cI8REK45l1qW13Mt1UCcCGjrAJbMHzZdRCdOk9i97ZFAm5rboJBdUwgT5r3yz7WTqjZmYJcD1l9+GDMzb6UsmNeHS6VIwxqMl5RKLG7UIbJFn9gb0UamdzuZs1H+PXbNs8MJUBoZhPG3MSK9mK7ryPnZe4FjxYzFcZ7PIQ9jBAk2F08eWrGIeJ/hCYIjKO7vROnqmj1q0i93miD1TurtLlq01NbpHf18ASRyfpje5DxUH6kTqj6Tbai959kNB/cdsKeba8QT00wHv3T0BMAiJCYVKstkL3xLGELn3mw8kQxItQ+2yYrebxfaK1jZNnv9tg+pQuc2wW1EpBDO1aNgZhr95uzbtC6uGJyDWfh5F06tugcR34SxQ6Sodo3WbGB/YsYgz6TCrjqSIG1eETV5JP9dNmaC8jMfSF1SZ
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:33:58.1223 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 203adb1a-0b7c-4441-19ca-08df5a000d75
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
+ Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: CPH1EPF0000052E.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMCPR10MB992170
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -131,86 +194,31 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Yalçın,
+Hi,
 
-@Dario and @Michael, I see two other MTD raw NAND drivers are doing 
-this, drivers/mtd/nand/raw/atmel/nand-controller.c and 
-drivers/mtd/nand/raw/brcmnand/brcmnand.c. Maybe those need to be fixed 
-as well?
-
-On 10/30/26 8:37 AM, Yalçın Can wrote:
-> rk_nfc_nand_chip_init() does `mtd->dev->parent = dev`, taken from Linux,
-> where the device is embedded in struct mtd_info. In U-Boot mtd->dev is a
-> pointer and still NULL at this point, so this writes dev to address 0x18.
+On 11/27/26 14:04, Patrice Chotard wrote:
+> From: Gatien Chevallier <gatien.chevallier@foss.st.com>
 > 
-> Harmless while address 0 is RAM; on the RK3066 started from the boot ROM it
-> is the ROM, and the write ends in an asynchronous external abort.
+> Implement the support for STM32MP25x platforms. On this platform, a
+> security clock is shared between some hardware blocks. For the RNG,
+> it is the RNG kernel clock. Therefore, the gate is no more shared
+> between the RNG bus and kernel clocks as on STM32MP1x platforms and
+> the bus clock has to be managed on its own.
 > 
-> Set mtd->dev to the controller device instead, as other raw NAND drivers
-> do.
-> 
-> Tested on an MK808B (RK3066) from the NAND ID blocks (H27UCG8T2BTR).
-> 
-> Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
-
-I'd replace all the above with the commit message adapted from 
-5d542302230f ("mtd: nand: cadence: Fix device assignment to avoid warm 
-reset issue"):
-
-"""
-mtd: nand: raw: rockchip_nfc: fix NULL pointer dereference
-
-     The driver currently does:
-         mtd->dev->parent = cadence->dev;
-
-This works in Linux because `struct mtd_info` embeds a `struct device`,
-so `mtd->dev` is always valid and its `.parent` can be set.
-
-In U-Boot, however, `mtd->dev` is only a pointer to a `struct udevice`.
-Dereferencing it before assignment is invalid, which breaks the device
-hierarchy and results in asynchronous external abort on devices where
-address 0 is not in DRAM/SRAM.
-
-Fix by assigning the device pointer directly:
-     mtd->dev = dev;
-
-This matches U-Boot’s device model, preserves a valid hierarchy.
-
-Fixes: b12dc5d6fa76 ("mtd: nand: NFC drivers for RK3308, RK2928 and others")
-"""
-
-Does that work for you?
-
-> Signed-off-by: Yalçın Can <ylcncn@gmail.com>
+> Signed-off-by: Gatien Chevallier <gatien.chevallier@foss.st.com>
+> Signed-off-by: Maxime Méré <maxime.mere@foss.st.com>
 > ---
->   drivers/mtd/nand/raw/rockchip_nfc.c | 7 ++++++-
->   1 file changed, 6 insertions(+), 1 deletion(-)
+>  drivers/rng/stm32_rng.c | 55 +++++++++++++++++++++++++++++++++++++++++--------
+>  1 file changed, 46 insertions(+), 9 deletions(-)
 > 
-> diff --git a/drivers/mtd/nand/raw/rockchip_nfc.c b/drivers/mtd/nand/raw/rockchip_nfc.c
-> index d23a651f..c134045d 100644
-> --- a/drivers/mtd/nand/raw/rockchip_nfc.c
-> +++ b/drivers/mtd/nand/raw/rockchip_nfc.c
-> @@ -948,7 +948,12 @@ static int rk_nfc_nand_chip_init(ofnode node, struct rk_nfc *nfc, int devnum)
->   
->   	mtd = nand_to_mtd(chip);
->   	mtd->owner = THIS_MODULE;
-> -	mtd->dev->parent = dev;
-> +	/*
-> +	 * mtd->dev is still NULL here: `mtd->dev->parent = dev` (from Linux, where dev is embedded)
-> +	 * wrote to address 0x18. Harmless only while 0 is RAM; on RK3066 started from the boot ROM
-> +	 * (soc_remap = 0) it is the ROM, and the write ends in an asynchronous external abort.
-> +	 */
 
-issue: unnecessary comment
+Reviewed-by: Patrick Delaunay <patrick.delaunay@foss.st.com>
 
-This isn't useful to the reader, this kind of information is best left 
-in the commit log. Will remove when applying if you're fine with it.
+Thanks
+Patrick
 
-Reviewed-by: Quentin Schulz <quentin.schulz@cherry.de>
-
-Thanks!
-Quentin
