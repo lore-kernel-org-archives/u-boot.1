@@ -2,150 +2,120 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1021606A330
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 06:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8521A606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 07:43:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XWiZ4qYI;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7nxxD4r
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LpBPtgW6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 38E7C6074F;
-	Mon, 14 Dec 2026 06:31:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id EA9166062A;
+	Mon, 14 Dec 2026 07:43:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id d-RU57nP1Nwu; Mon, 14 Dec 2026 06:31:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 39F0960710
+ id Q5troIcFpNJT; Mon, 14 Dec 2026 07:43:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2F30C60602
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797229916;
-	b=ooAK3wLCfQgSDjO2ektupbpgZ/KYeVgwjKN1f9Wj/cJwnCC5Y0aaP7oyHrdKBC2qXwUf
-	 eR9psjPwFZoBsH1faLTsDolUE2L5pvlrNb2XP91T+68LLVAUiuyhlZr/SmtoRf9I/io0B
-	 L3l6TkmluYHvtCOcTdDc4ZWKuqqKdHidmq9DIuL4qqLdj6StkJDMhnN/HDj18u3j1qe3v
-	 SRndSFXTu3+8qWpdvLTclKIn58nJig1E8hD78Yaee/FmRMg1Volx+BuuVNEbvPa5lOQd9
-	 eZzwWdiF1KC7k3VYDGJ3O0jXC2JNdkAQJgg0wWTnzK/IOjVzbRXbzN5pebjMzRjomnA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797234212;
+	b=tNHqdWLQ58MqJqkGrCzwmjXDtSDpIOq3G5l0R43m7hOd7SCydsAWEmPloCqZqT+iHI7u
+	 PxTpz2HyaW5gTrM5p1wE/61E5QUHZkkyjdSB5k+O72Z5pQUxL4182k1mHDE4Va4o9h8iw
+	 7psDgJ4R2OZx3NlmrJGIUN1cQ/5Y0R2TQ0LLX8rbZtri6oQOr/Qsuu4r5xyUQBSxf11ww
+	 TCEEDGC0NJjKqlBdbYDrOf8IFsSfaY0jCDz79cXTX/jbE5eSnGf10VUnUxybICiUoRmQG
+	 AL4ZXupRwPJt2kaQNXYLUzWzYbf4AY8c1aCoPrD6iLUAx6pDJ3Xpd25TSJtHL4Pusyw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797229916;
+	c=relaxed/relaxed; t=1797234212;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:X-Google-Original-From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type:X-Originating-IP:X-ClientProxiedBy:X-DKIM-Results:
+	 X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=f7w2dASWQ782YM78PB2b6Ma+2bHNh1wSDxSuN0Oe2vU=;
-	b=ri7BahZx5TEJk7FLqZny05ibFaOHl/wcRdy/7auUO6R4av5Fd1Li4ekbdNwOVHlFaveD
-	 CodjD5CTslVDlZ9UL77cdDISCtERDjmQ462HtDvkTKZMWmiPzqKkrCcPez3SoqaGH29Hp
-	 s93SBIHlD1fBK/hLP0HvpiewSS4S7OrN286mBomFGHgFEMMgnWu+eP9KK1eH4tQxV3eLo
-	 7xcV89QIDnSqx1mmhfjM9N672s+ujWm3yVmiJoL5xSvpj8JQuRigWKfQCWcmdemRc8zCi
-	 XhQJAdRJE9DdxcpAjXj122TY6Drf4216n64rCOBbsiUGtjSKJUtmX9o+YHAe1T1xunA==
+	bh=1MEeD/JDXbO12oALYY8JTna1W6FAoD2TnFzMtJe6rQQ=;
+	b=sHcXrM0BpNE4MZZh1Y4AbYomErzikPLVQYdP9KKHRwfk1NvJabehMd3WWqqI9xpH3hpJ
+	 2mVlOOeHWwCRwf7pB96w83Gv5XBI0kQ6v4WvsW4mFRNQ6Z7w7O1ONx48cWA+4k7ixZReH
+	 PINFgMeO1OtZDl6ugcieqFm/w+dmG79T5z+WZ/LREm65LpBhPlIqhkcCMQBvzaDQ60Px2
+	 4h4l25hPrJbHQCHqXua54ogYnuX7lhH/pPEuLJ6N/fw1K4la5w6HcrdB+Fgt15Aw4MYe4
+	 h4zZAPXshSWwmN7+mj4elNeVDQllp4mTH+2mAa1SFFGgfqWqZhskBA9BnYhcB0aA+lQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a7nxxD4r;
+	dmarc=pass header.from=andestech.com;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797229916;
-	bh=f7w2dASWQ782YM78PB2b6Ma+2bHNh1wSDxSuN0Oe2vU=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=XWiZ4qYImGkW15h2sLfX9sld+hb+oDUgBjtfo5z1WLAx0/3r+JY+VXL7SWuazS1lw
-	 xSDBi14wIDd8dVjSLuUGAm/l2xEAT2PTGpAMZQTC25U+kUAmxPdtKJrKoEzqHjmzYh
-	 RwADx28g1s6rqMX/gR7GWRNsix3+Cop3DPtryP5Qhy1Tze+hA5JSDUGDdP/AYJke1u
-	 0q2CGVZ8FZM5/idFyiPaBXMlBDiQ+r4V7/v/si02s4A8SBkkY9BfqZmaC70J1w9q5L
-	 MfLvWU4udL90hAaHXdkJuYkvAg60aZzTj5htPnpQjZkdo2oddJWUStHzPKc9gwYAw+
-	 BOfmw0DtlezDw==
+	d=lists.u-boot-project.org; s=default; t=1797234212;
+	bh=1MEeD/JDXbO12oALYY8JTna1W6FAoD2TnFzMtJe6rQQ=;
+	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=LpBPtgW6HpBM4SoliPpW9JO61OKrobyGIheXD/CWDcuArqCrzXUESwz2RSvxyyIB4
+	 7UxpmhMo4luM4FYGnRJV3JmBXFc5Pk7Ys7evItfRxGKmd8/7FfYXsATPnKz0FLBXkN
+	 dUzPuWe0j7IABhjbpY0akLxZNLEK1pQqmJwovAWpXZbJyi06MzP3fW7LtN2dfeaBWB
+	 S7m9a7Jhr4/7tQNmd8ULVOb46BrYpqnjWmdhsp8FL65G2+e+OV51VuwVLUquM6KyyO
+	 GelFf4gC/3tXRBjWjU3/IiFOdn166G8IF6zN2tpV4sBMLeU+X83lys65ulzJ10Z1NY
+	 H8lAZtoA8vjVw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 39F0960710;
-	Mon, 14 Dec 2026 06:31:56 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id EEDEB111
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:07:30 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2F30C60602;
+	Mon, 14 Dec 2026 07:43:32 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id DC1FF372
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 07:43:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D4A9A6070E
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:07:30 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id C22E760602
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 07:43:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Nc07D8s61fjr for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 06:07:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 39EC560606
+ id YpmEUzUKtkzt for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 07:43:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 65089605EF
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::52d"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::52d; helo=mail-pg1-x52d.google.com;
- envelope-from=chou.cosmo@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=a7nxxD4r
-Received: from mail-pg1-x52d.google.com (mail-pg1-x52d.google.com
- [IPv6:2607:f8b0:4864:20::52d])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 39EC560606
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 06:07:29 +0000 (UTC)
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-ce1bc747a59so743133a12.3
- for <u-boot@lists.u-boot-project.org>; Sun, 13 Dec 2026 22:07:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797228449; x=1797833249;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=f7w2dASWQ782YM78PB2b6Ma+2bHNh1wSDxSuN0Oe2vU=;
- b=a7nxxD4r6H4X0y7dcvqD6Ey4++uPOZp91vyhBLYqS/tfffcZPYAF1ENg8T4Hgz5J3H
- 5AF9UV//3cj4L0MDSYe4jIIe4GSnC1ICkv9PuK/tds1BgNRsTgOjAbuEw+anfjIjU7h6
- q389wI5/PV8To7LPZRxSbX0Ag+J7brX7hISiGhTAfnppUyREJ/jdpK0FNnTIlBZe7gyj
- 3Kv14ChjdSjnHNszm4bDHwwadz49ijK4pU87foj+oRyHqUClE1AjJWY+YYJRmCOomW5W
- 4KxN6fLLcff2OXoLmD/8PKr7oOsagVFfS3cqleYadbiyboPhKacK8N3tWFltaAffGxEL
- 35ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797228449; x=1797833249;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=f7w2dASWQ782YM78PB2b6Ma+2bHNh1wSDxSuN0Oe2vU=;
- b=czD/zvD9oZVmPNsCReuIwVpYAtJmLq0nTU7F+KA+PVjz2hH7/D94JOl9fSxsStkrO/
- C993dgC2fSfCVe1oxSvvACHHfTzH3k86c26ed4Nx17hVt+71Z/kR6gk9j1Q/z0+reLFc
- wlceJZI754C/fR0FtMmv5UnlEK5a4z82hU2HyPQNerD3Z6yvp/mHinG4amaqkLqLKr7u
- RlOUh/BXahAKeFBjzCJgLVHiqgQVXfH9NjuPPMca7LU2uu/wV52iO1yOdh5DM3/uTDeN
- A00SMWzHXdcf7REdHKRUBitMRE61ZtPxyZVAdikEg2/Mjslm8KA3uoVPw4OFBGnvgiDS
- A9fQ==
-X-Gm-Message-State: APuU4Z/CMp9GFMpgfDUUig9Ag/fY3T7VbP0jP4gj3L7E3MULP54t09+J
- S6/OFczIIXvJLuJ753zK6njX7CrMyymfST7pJVN8XH3MI6uQCJpNClkQDmTf9w==
-X-Gm-Gg: AZFdTZfKrkR6Q6utjfqJPDbsdiHjyNt+fYkcriyJPldR6oqd1C3R4vFy/UcB6u5spXx
- pytN+3dDvBuZUncOAjrakR5tUuKxSu+ZzR3Wtjul8tp7cxpuyh9mcaJ+YzMoxCC7YNDW76dhvAx
- tWXf/dbH60S/hn8DIbF5UDrq3TUibWC0n8TXFeTALFJh4pC9p7UsXMrzx6iCv4I6ixga6TDSpMu
- 0ajjMToSZWLjlXRcpwmRuolK3REK8JKy5pT1Vjpv190UrRlCl//PR/57g9W6yq+FqKe2HfBacGh
- 1UGQbHTUW2lVAO4llkjrRTNLG/q4RXUq1k0A5mb8nvRkFpcQO6X8t7uiwsJ5qoCUO4+8YEok6Qz
- A35By4wSOBX1ItQe3SKAMwr+E9nvEznmfMoexUn12PsU5gxnc406LdCYvUP5MeDGgsw0NIJGm2O
- IsRRsZAfUTXvEHdHX6xJOrAcIMhiKFMP6ss2IgagqBav4FmACqGzm7CqnZpp7K6ngZy+7MD2apG
- UiIaT2rtBtS9eoQdWeMRpiigc5xEiF3Udm7NL1zYYrJYLgOnwrMu/yFV9mfh1+pFQIxItYy+aAC
- 2APD6ew/VtYFyPoSfRthZ8Lzo+/TU52fc7sYP78wGj1NiVdpO2wcyKmEFW3wMy9kIwwiBR44njR
- QrpMu
-X-Received: by 2002:a05:6a20:c884:b0:3fa:7d10:d1d0 with SMTP id
- adf61e73a8af0-42341f1ac3fmr4417699637.15.1797228448867; 
- Sun, 13 Dec 2026 22:07:28 -0800 (PST)
-Received: from cosmo-ubuntu-2404.. (61-220-246-151.hinet-ip.hinet.net.
- [61.220.246.151]) by smtp.gmail.com with ESMTPSA id
- 41be03b00d2f7-ce1bbc0064csm2484472a12.28.2026.12.13.22.07.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 13 Dec 2026 22:07:28 -0800 (PST)
-From: Cosmo Chou <chou.cosmo@gmail.com>
-X-Google-Original-From: Cosmo Chou <cosmo.chou@quantatw.com>
-To: u-boot@lists.u-boot-project.org, ryan_chen@aspeedtech.com,
- chiawei_wang@aspeedtech.com
-Cc: BMC-SW@aspeedtech.com, joel@jms.id.au, trini@konsulko.com,
- ilias.apalodimas@linaro.org, tim609@andestech.com, leo.liang@sifive.com,
- me@ziyao.cc, cosmo.chou@quantatw.com, Cosmo Chou <chou.cosmo@gmail.com>
-Subject: [PATCH] ram: aspeed: ast2700: fix the DRAM size with ECC enabled
-Date: Mon, 14 Dec 2026 14:06:59 +0800
-Message-ID: <20261214060659.630228-1-cosmo.chou@quantatw.com>
-X-Mailer: git-send-email 2.43.0
+ arc=none smtp.remote-ip=220.128.198.184
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=220.128.198.184;
+ helo=atcsqr.andestech.com; envelope-from=randolph@andestech.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=andestech.com
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 65089605EF
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 07:43:27 +0000 (UTC)
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+ by Atcsqr.andestech.com with ESMTPS id 6BE7h1cJ013490
+ (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+ Mon, 14 Dec 2026 15:43:01 +0800 (+08)
+ (envelope-from randolph@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Mon, 14 Dec
+ 2026 15:43:01 +0800
+Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
+ (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Mon, 14 Dec
+ 2026 15:43:01 +0800
+From: Randolph Lin <randolph@andestech.com>
+To: Jerome Forissier <jerome.forissier@arm.com>, Tom Rini <trini@konsulko.com>
+CC: Victor Cheng-Yen Yang <cyyang772@andestech.com>,
+ <u-boot@lists.u-boot-project.org>, James Hilliard
+ <james.hilliard1@gmail.com>, Sean Edmond <seanedmond@linux.microsoft.com>,
+ Randolph Lin <randolph.sklin@gmail.com>, Randolph Lin
+ <randolph@andestech.com>
+Subject: [PATCH v2 2/3] net: tftp: answer a repeated write request in tftpsrv
+Date: Mon, 14 Dec 2026 15:42:52 +0800
+Message-ID: <20261214074253.4115628-3-randolph@andestech.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261214074253.4115628-1-randolph@andestech.com>
+References: <20261203092328.1392773-1-randolph@andestech.com>
+ <20261214074253.4115628-1-randolph@andestech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Mon, 14 Dec 2026 06:31:53 +0000
+Content-Type: text/plain
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL: Atcsqr.andestech.com 6BE7h1cJ013490
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -155,86 +125,71 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cosmo Chou <chou.cosmo@gmail.com>
+From: Victor Cheng-Yen Yang <cyyang772@andestech.com>
 
-When the boot MCU enables ECC, the check bytes are stored above the
-protected range programmed in ecc_addr_range, but the driver still
-reports the DRAM size minus the VGA memory, so U-Boot and Linux use
-the check byte area as normal memory.
+A client that did not get the answer to its write request sends the
+request again, to port 69. But tftpsrv takes a new port when the first
+request arrives and then drops every packet that is not sent to that
+port. So when the first answer was lost, the repeated request got no
+answer and the transfer failed.
 
-Report the protected range instead, which already excludes the VGA
-memory, and skip the size detection. Align it down to 1 MiB, as it is
-only 16-byte aligned.
+While no data has arrived yet, accept a write request that the same
+client, from the same address and port, sends to port 69 again, and
+answer it from the port of the first answer, which the client can
+already be using. Every other packet to port 69 is still dropped: a
+request from another client, so that it cannot take over the transfer,
+and any other packet type, which the client must send to the new port.
 
-Signed-off-by: Cosmo Chou <chou.cosmo@gmail.com>
+The opcode is read ahead of the length check. For a packet too short
+to hold one, the read stays inside the receive buffer, and the length
+check drops the packet right after.
+
+Fixes: e59e35620af0 ("TFTP: net/tftp.c: add server mode receive")
+Signed-off-by: Victor Cheng-Yen Yang <cyyang772@andestech.com>
+Signed-off-by: Randolph Lin <randolph@andestech.com>
 ---
- arch/arm/include/asm/arch-aspeed/sdram.h    | 3 +++
- arch/riscv/include/asm/arch-ast2700/sdram.h | 3 +++
- drivers/ram/aspeed/sdram_ast2700.c          | 8 ++++++++
- 3 files changed, 14 insertions(+)
+Changes in v2:
+- Accept only a write request on port 69 (Jerome)
 
-diff --git a/arch/arm/include/asm/arch-aspeed/sdram.h b/arch/arm/include/asm/arch-aspeed/sdram.h
-index daf48dd6ed1..a8776a32036 100644
---- a/arch/arm/include/asm/arch-aspeed/sdram.h
-+++ b/arch/arm/include/asm/arch-aspeed/sdram.h
-@@ -84,6 +84,9 @@ struct sdrammc_regs {
- #define DRAMC_IRQSTA_MR_DONE			BIT(1)
- #define DRAMC_IRQSTA_PHY_INIT_DONE		BIT(0)
+ net/tftp.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/net/tftp.c b/net/tftp.c
+index db06d140215..3ae8dcc446d 100644
+--- a/net/tftp.c
++++ b/net/tftp.c
+@@ -453,9 +453,11 @@ static void tftp_handler(uchar *pkt, unsigned dest, struct in_addr sip,
+ 	int i;
+ 	u16 timeout_val_rcvd;
  
-+/* offset 0x10 */
-+#define DRAMC_MCFG_ECC_EN			BIT(6)
-+
- /* offset 0x14 */
- #define DRAMC_MCTL_WB_SOFT_RESET		BIT(24)
- #define DRAMC_MCTL_PHY_CLK_DIS			BIT(18)
-diff --git a/arch/riscv/include/asm/arch-ast2700/sdram.h b/arch/riscv/include/asm/arch-ast2700/sdram.h
-index daf48dd6ed1..a8776a32036 100644
---- a/arch/riscv/include/asm/arch-ast2700/sdram.h
-+++ b/arch/riscv/include/asm/arch-ast2700/sdram.h
-@@ -84,6 +84,9 @@ struct sdrammc_regs {
- #define DRAMC_IRQSTA_MR_DONE			BIT(1)
- #define DRAMC_IRQSTA_PHY_INIT_DONE		BIT(0)
- 
-+/* offset 0x10 */
-+#define DRAMC_MCFG_ECC_EN			BIT(6)
-+
- /* offset 0x14 */
- #define DRAMC_MCTL_WB_SOFT_RESET		BIT(24)
- #define DRAMC_MCTL_PHY_CLK_DIS			BIT(18)
-diff --git a/drivers/ram/aspeed/sdram_ast2700.c b/drivers/ram/aspeed/sdram_ast2700.c
-index 8605a92abb2..a145b767483 100644
---- a/drivers/ram/aspeed/sdram_ast2700.c
-+++ b/drivers/ram/aspeed/sdram_ast2700.c
-@@ -11,6 +11,7 @@
- #include <linux/bitfield.h>
- #include <linux/delay.h>
- #include <linux/err.h>
-+#include <linux/kernel.h>
- #include <linux/sizes.h>
- #include <ram.h>
- 
-@@ -162,6 +163,13 @@ static int sdrammc_calc_size(struct sdrammc *sdrammc)
- 		{ 0x80000000UL,	{472, 880} }, /* 2GB */
- 	};
- 
-+	/* only the ECC protected range is usable */
-+	if (readl(&regs->mcfg) & DRAMC_MCFG_ECC_EN) {
-+		sdrammc->info.base = CFG_SYS_SDRAM_BASE;
-+		sdrammc->info.size = ALIGN_DOWN((size_t)readl(&regs->ecc_addr_range) << 4, SZ_1M);
-+		return 0;
-+	}
-+
- 	/* Configure ram size to max to enable whole area */
- 	val = readl(&regs->mcfg);
- 	val &= ~(0x7 << 2);
+-	if (dest != tftp_our_port) {
+-			return;
+-	}
++	if (dest != tftp_our_port &&
++	    !(tftp_state == STATE_RECV_WRQ && dest == WELL_KNOWN_PORT &&
++	      ntohs(*(__be16 *)pkt) == TFTP_WRQ &&
++	      sip.s_addr == tftp_remote_ip.s_addr && src == tftp_remote_port))
++		return;
+ 	if (tftp_state != STATE_SEND_RRQ && src != tftp_remote_port &&
+ 	    tftp_state != STATE_RECV_WRQ && tftp_state != STATE_SEND_WRQ)
+ 		return;
+@@ -511,7 +513,8 @@ static void tftp_handler(uchar *pkt, unsigned dest, struct in_addr sip,
+ 		debug("Got WRQ\n");
+ 		tftp_remote_ip = sip;
+ 		tftp_remote_port = src;
+-		tftp_our_port = 1024 + (get_timer(0) % 3072);
++		if (tftp_our_port == WELL_KNOWN_PORT)
++			tftp_our_port = 1024 + (get_timer(0) % 3072);
+ 		new_transfer();
+ 		time_start = get_timer(0);
+ 		tftp_send(); /* Send ACK(0) */
 -- 
-2.43.0
+2.34.1
 
