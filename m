@@ -1,241 +1,188 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EC26606A31D
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 01:23:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58813606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 03:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hEeEHeMd;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=Dwsg3njE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Jzm9Z5EL;
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=j+w9v7lI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 12B5F80E43;
-	Mon, 14 Dec 2026 01:23:36 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 294FD406E4;
+	Mon, 14 Dec 2026 03:34:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id M70g58DY-_xJ; Mon, 14 Dec 2026 01:23:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DE48980DF9
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797211415;
-	b=hwpbu9MgHKfjYAu5za9Fdba+gSKWg2MziUXnLB6qRYJk+1lTPN4ziGoik/NlPxmKnwuZ
-	 eyPi6f99CwMVvI6lUF2MBJQBVvc/AwI91VJci93xNxwDHdwwD881tsLus5CcpreqLx8kc
-	 wT2sf7E/0kMXKEOYqG+QjBCYD1xHcUV344IKSfgtXCDAC5mOWtSioGUgDmpBcALgYiBEE
-	 NEE/f1I0nXDuNYRgxtXosLw/HhHXfykaLhY9i7wW3qhhXKtWx1GwBsLiza4wo2t1xgu95
-	 D4EvCpicEzULpkakHjYz8Vr7ZU/pGA2Nqg5BLPMuJJp58PYV4aw2MiBsVMolph6OZmg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id lahdE5g4EZZS; Mon, 14 Dec 2026 03:34:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4E2F6406F0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797219268;
+	b=sJLXtmmB36rSJTcvXynVWoac0pKgxrVZ3adRvac/5O0/UXD3aB5mDZab7aE6M91ZlRmO
+	 jJa5IfF6tgBpMMeYIvKKPXUueQDgjR38Ra7v4Fhp1rO7jR+GmAPUsROzs6RDxrk3Rn5FI
+	 JQ2OH40b1ui/j/aXpMkRm6MjHDuJ2K5msiLJHZuEbiNSMjoShgpNFL/LpMMKLxbMSw4cd
+	 6B9E7XqHaEIgHlwLN3RicXo8UwjA3CS8R1IyPoeR1t8U5CUw+ajx0TzJbK5rCdVL/ap6d
+	 Thj3BZVgxpqbIaFdaWT1UknThxZtR1hs2IMYVsPJvoax/Cowkw1SUn+4Moj6aZJjYsQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797211415;
+	c=relaxed/relaxed; t=1797219268;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:DKIM-Signature:X-UI-Sender-Class:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:UI-OutboundReport:X-BeenThere:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
-	b=lOW3VQEhz2LAg8on57RiXOhJrdgclpVvEvc3leOffvzJouQRXVLQpdrX7oXCV+Eapotn
-	 +3IlMHuVVK1K4hrLeAmnL5yb3Mr43TqaQT5KTWkfmTMX791OFYlz9LOGYJ6o/I4v7scTs
-	 T/3UWPbpWFqTo+TgZPphcJWu0fDpdZv0xsibqo312Ilqv2b8oKAiL8Vqj0BaC3N4jaDf4
-	 axgfF+MCBNLzCPgAgBtxrbHr9tEh52AbDElzfmEn1PUVMIgfzY1/RhWAGDMpqNrYMs/BI
-	 qRXFkG8JXaky+BgD9hxCbZff/gE0eX+INUtmdPpS/3U7KzgEjuhuQGoj4y+DDZ4GGwQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=6D1dx+nOjpWXnSeccAU//xnmI3UXdbGFm0kw5TAvnoE=;
+	b=agrOZuOsGebVdC47fSvQ4Tk+iFYZyCM9J6Q6KVRX3alvJyOZbsV9HqrW69MVZBn4UMxs
+	 UrHk+8de7NrijHtKCg/x2NkiKiyoi9OzvYxz/Oar1UaAGTS1hr1Ua4nXlrCGp6XQtAmEZ
+	 bOQRUqaLjjsvhSCnI6QuDd6e7UeNzUp/VAfO/g0np/exd7SqVgozzAuWqL2A1WHsGZS+q
+	 ManxpWd+3lFsKr10mT8x+Ut3G2t7wYXVTbFo0Gk0ck5keEwNOv8NexbXJW+RjMfrd1AhK
+	 8PQw1AmCSKI6JauRN/PNGhFZQwx+O1I1YYLB72Qa66SdraV9iV9T4ZSvbfAU8PlO9SQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=fail header.from=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=j+w9v7lI;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797211415;
-	bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=hEeEHeMdVjI846bPmzhQsZleNsHr5exDimG3dFxP3dTuxORu+A21BGEV7+gt1i4rl
-	 VkRfyASw5mmj807+3eGPQs50iRNDFBrzkDGFYnK8eLOY3U6zW2aR60mXMvA97ZyYjm
-	 1bijBhOdiqCa5FO7Zv80hd6jHf6TOX9b30IcSrSzRaJ6yQ+phMqEM0YbZi0bfHE6pU
-	 uv1YIG0eve4xhaeRtqCt8wOiSl7Da6rVR8OeIQFtPMBUPvC/y9aBZ4cfHt14sDPtue
-	 9pfx0PyXjG+7gt7SqqKMtvhzPyLhk9j6NYnmDiis27v1vRkigk17cX+5ln8k3+gLe8
-	 Xt8L19QJV7YAQ==
+	d=lists.u-boot-project.org; s=default; t=1797219268;
+	bh=6D1dx+nOjpWXnSeccAU//xnmI3UXdbGFm0kw5TAvnoE=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=Jzm9Z5ELb7pvPd4ZmPuCsyCm8cJ4Vv1vmihInRfy6Uwq9S8tqiHuQRCFwtl3fmC76
+	 x4KRdUON46a+DjQ0VMvxO7TZExQs+OFDgSv75U9ezYf36NY5Umaf6+HGjoGdeMJ+Qy
+	 SAMdzSpd7K7p5cuGf3Z/yfqcDxgY8lW3qhgkxDGKANWCtGx9SRBJyhlDOUY4FsODYP
+	 0OYXUGz8h0FR0QuqHIs/FCUEvXz95yyeSL1zCQAZF2ZucR8sK1CuwC8KIIOYjpf2VW
+	 a95twhnu2q0l5THqYMQAgYxt5auJrv+xaudXMosZ+YhItkXqjQSF7CclTZEcqzpjzx
+	 hYx5QQ81KS/Zw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DE48980DF9;
-	Mon, 14 Dec 2026 01:23:34 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id EE6ED25E
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4E2F6406F0;
+	Mon, 14 Dec 2026 03:34:28 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5552E372
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:34:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id EBBD060683
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 5178C406F0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:34:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id xMlSSa2d56hJ for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 01:23:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2F6EB60606
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=212.227.15.18
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.15.18;
- helo=mout.gmx.net; envelope-from=xypron.glpk@gmx.de; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmx.de header.i=xypron.glpk@gmx.de
- header.a=rsa-sha256 header.s=s31663417 header.b=Dwsg3njE
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.18])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2F6EB60606
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 01:23:30 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1797211408; mf=PHh5cHJvbi5nbHBrQGdteC5kZT4=;
- rt=PHUtYm9vdEBsaXN0cy51LWJvb3QtcHJvamVjdC5vcmc+; d=gmx.de;
- s=s31663417:rsa-sha256:aGldeGIguSqu38cdnc7RnDx2VQLD
- Jxk6ZBoSK07IroS/7Hv5abAua0r65R7LXMt7AM1WxLHPiJ6EntSrD6QE9GoJQz9oLFSMYRBaQaA
- Gsi9IwiysE2qxh9c2Qjnwos97w6nuXFvk4Hz3/JORvZgzRq1qVs43lfJN4QFEN278Cqn/Hasoxz
- lB+QEuAAGoYXybpSvKAPb6nnTcYxIuoxbG5IQ3wdDSHoIATaZG3jeeEnP1FEkz3jOhz7R1UjfXI
- eQMArv1PRstWvNbroSS37CDW/heHBDtlsv9YZ75CQ3F7yU4p2z87di2IqdaI50zM49zT6i+C8ed
- LeDGdANNPFdVRw==;
-Message-Instance: m=1; h=sha256: wvppulSJbVt92s93ajyWtI4ghVBiljgQce9RLOz5+nY=:
- OegM50viu3ivA6/CfwhJK5UcHAR+ggCYsYPYwykhWDI=, sha512:
- aHD/tIn1/hAc8tAfXltioHTzui6yqY4n5R377/A+Zi86Z571AL+Np+OKHmnBmDgxoLbbwSCTaUkVYXj+gpv7gQ==:
- lqbboXd28g2uQZiNN8dUFD+y2iVqw62bmFp6wDAzbKaf4iOWFMKZSy6oYohLOKgDk/Jm9jwD50Xn5MfzTRrghg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
- s=s31663417; t=1797211408; x=1797816208; i=xypron.glpk@gmx.de;
- bh=PJCPDPFSgjsZsgGx/Hnc1dn8wuaMYUu7MzyY1dt5mrE=;
- h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
- References:From:In-Reply-To:Content-Type:
- Content-Transfer-Encoding:cc:content-transfer-encoding:
- content-type:date:from:message-id:mime-version:reply-to:subject:
- to;
- b=Dwsg3njEowWBHDK7sGw4EPl9CU3jbmRMU710ZittWUR6hfKd7tEbHhtviciPAgoz
- nsm78rLZdInwSXprRlWYYRCpAGU4LcB+/V/p8ekbBIOOMsqB7CVQSJkmkZdPQwxef
- dZz3w6RRu96BCKmp9t9YbEADpchbpFR/irYIks0WOGLIx9vobhy4ciSLC5k6MAaSs
- prpqr474iEvAW/a7AnO6o8x9N/Cby+tlwtEfIUZZPRn6cZavugnjoR74IVz/CTSWS
- KA/ztIMdfnQ46NOUgX9MSODqazS4QhcqHyApa6ge7lr8shY0YwJZaRk0p+Y2uBaIm
- 8ziWLwocaPlRxqSe/A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1M9nxn-1xX9UL10Cr-00FRvq; Mon, 14
- Dec 2026 02:23:28 +0100
-Message-ID: <f447ade2-0a5f-44a6-9b5a-7dcb5d2d84ec@gmx.de>
-Date: Mon, 14 Dec 2026 02:23:26 +0100
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZgSxOYAhdEFM for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 03:34:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org ED561406E4
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::1"
+Received-SPF: Permerror (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c200::1;
+ helo=db3pr0202cu003.outbound.protection.outlook.com;
+ envelope-from=ye.li@oss.nxp.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com
+ header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=j+w9v7lI
+Received: from DB3PR0202CU003.outbound.protection.outlook.com
+ (mail-northeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id ED561406E4
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 03:34:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=6D1dx+nOjpWXnSeccAU//xnmI3UXdbGFm0kw5TAvnoE=;
+ b=j+w9v7lI3MHPNCapuxsq3R6e/h9Dyw/t7R7kbNDzbOkhzDANrzqrDFTxksRO2VW09THqM9r8JaPu5qu2Kf9P1Q9R+VDlyjhtwIFy8YmaQ/cl/wMD4IyRZM3ZPa4GKhrJoh3O43w7WloW4hL5Nbv7C0Yu5ZmjaI3RQYhrgT2k42pm0fMxJqbwdRqnxgI1HTWBBtgRAXmJLXlphjOXkM+7BJOrvJ/stM8ItnByl4cEKNIYRXb5fmTqINL67Nu5Z6RFMwR1ulcezr6mEBcqvHaEpvgB5HkXrSnTOmNXtkjH7qEELxYK8Qi4idCrMsU1iRLp58yeGYlZfCS8Skjm2mz+nw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM0PR04MB5121.eurprd04.prod.outlook.com (2603:10a6:208:c1::16)
+ by GV4PR04MB532485.eurprd04.prod.outlook.com with HTTP via P2P;
+ Mon, 14 Dec 2026 03:34:19 +0000
+Received: from AM0PR04MB5121.eurprd04.prod.outlook.com
+ ([fe80::da59:a278:1b1a:4592]) by AM0PR04MB5121.eurprd04.prod.outlook.com
+ ([fe80::da59:a278:1b1a:4592%5]) with mapi id 15.21.0709.005; Mon, 14 Dec 2026
+ 03:34:18 +0000
+From: ye.li@oss.nxp.com
+To: festevam@gmail.com,
+	u-boot@lists.u-boot-project.org,
+	peng.fan@nxp.com
+Cc: uboot-imx@nxp.com, alice.guo@nxp.com, ye.li@nxp.com, carlos.song@nxp.com
+Subject: [PATCH v2 1/4] spi: fsl_lpspi: Add NXP LPSPI controller support
+Date: Mon, 14 Dec 2026 11:39:31 +0800
+Message-Id: <20261214033934.1632243-1-ye.li@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2PR02CA0127.apcprd02.prod.outlook.com
+ (2603:1096:4:188::7) To AM0PR04MB5121.eurprd04.prod.outlook.com
+ (2603:10a6:208:c1::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH next v2] doc: uefi: Add Android GBL protocol documentation
-To: Dmitrii Merkurev <dimorinny@google.com>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Tom Rini <trini@konsulko.com>, Mattijs Korpershoek
- <mkorpershoek@kernel.org>, Ji Luo <ji.luo@nxp.com>,
- Ram Muthiah <rammuthiah@google.com>, Dmitrii Merkurev <didika914@gmail.com>,
- u-boot@lists.u-boot-project.org
-References: <20261214001826.3159927-1-dimorinny@google.com>
-Content-Language: en-US
-From: Heinrich Schuchardt <xypron.glpk@gmx.de>
-In-Reply-To: <20261214001826.3159927-1-dimorinny@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:9UjHnu0Av9c9NB9pzzMuMT259k7yqk0cdwLJ5svNLJNoXH42DWu
- NSCmeOlSinjnJbo+7svhPhqaR15HmNsXPaaDvUJrkPAQeOO2RMgGxcnLK66e3tKHqkMk1HE
- yV6fnCI+UGx1VgNIrT36kmjbmlVw12vi65Rd0l3eeTojJAd0MrS1BA4z7k8L3B7KB6k6VC3
- cgqHIo8m7BKRGGNu4MYaw==
-UI-OutboundReport: notjunk:1;M01:P0:rycu7qlaJUw=;wYJwhO+FjBgIuAJWqhkQ33/iZUv
- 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
- TQcayL4FbdHYcQp
+X-MS-TrafficTypeDiagnostic: AM0PR04MB5121:EE_|GV4PR04MB532485:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 83cec333-2613-4854-bf7a-ed8ab321d752
+request-id: f3992733-e721-4a5a-2250-08df599322a4
+X-MS-Office365-Filtering-Correlation-Id: f3992733-e721-4a5a-2250-08df599322a4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|19092799006|1800799024|23010399003|366016|11063799006|56012099006|261009223027099003|18002099003|261028144727099003|261022105027099003|261102123227099003|261026121527099003|261026140227099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: iRaDxG8Dt/XHBBfhZlHDrcz7slof8sfYzF9avDrJn5RabGNEqMSnYHIL3NLkcNVrveUc2a2WnRTacxYDFO/TmQ+iuMActUnVzh9zUJEuSJtWQpxyYJ9V4nv96+dY7/3hLuwCydEFYp83qjojw5byI6t9mdTFknETRgtiz22B4yJM1eXU5QrnU0P12ryYPrvc7o1q3KyN4TyoqXjslq9tLbpfFnQAlGSOS4pY3gOejnADK5qWXSfcghLTegSVHLTexLPcSlkQuRlmbY1RdCUQt0UtvBKOMOC6VhA4PdsDygb1YXG1R6k2s1/1taZZYZC6B3YUVqK3kS3UM4tSQ7Sd7Z0oqosU0IKI89FNZNKAHd4b/lqAy+8dlt+z/CMtSKH8Ga3IKlhXfZBwgwgm0kUTYjoRdnYFcnyT2H/TC2q+afdDDHfYMXUtcXfEi0sKpqBYktsI4btmmPbvgigSBJdffCC2MuE9dVZoD6LT576Mv/QxYcrU7rZ6kiyxQUF4ahqvJFs/V0ofyoBy0pSNNL15tdc1oZ+7SNH2ymdS/0SVFKtt2EUA2eC2atG4nkrJaBnF4fKjfnOcvMQ9DXLp9p1NJhiBMpR8jjZZ3/Q0dRP3moCut/zXMR4AdANxrdRTDnskolkBe8PqMFv1hquizw22ubJBsP276U30j5tTEWhspwY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(19092799006)(1800799024)(23010399003)(366016)(11063799006)(56012099006)(261009223027099003)(18002099003)(261028144727099003)(261022105027099003)(261102123227099003)(261026121527099003)(261026140227099003)(261021123027099003)(261021121427099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pWMXV2BwTcdwjFEAkUmsdObsIhzoCgLJsdKd3JqLrn26BJ0oFkT/3USpwsRx?=
+ =?us-ascii?Q?zgxygXxJwfQmmT9FDG2/OQbJTDxpBLj6c72cFdWhAP0rAg5p9R8ia5qtGNxx?=
+ =?us-ascii?Q?m3GFoB1hzKbjxSpWtgxb5FCV4NqXZN78A7NmEMoVB6O3jjiOhl94RKHyuxAs?=
+ =?us-ascii?Q?tBxQExb8eBRS/rlPUajYYOQZ4987M/YGRpvA1uhxO3v3Zj0ltMt+xELxenMx?=
+ =?us-ascii?Q?WuygzV/lS1OSQqpiy8lPvoT8LeS8X4Va0NLP0D/9rGm2fqOq7xSB6nm28G7g?=
+ =?us-ascii?Q?H1YpwyXhOLg9KAgRrioAZiMvgybRmrn1MrHXjTUQiOl79PCh08ex9jC5Lm8P?=
+ =?us-ascii?Q?xTgEludvcjdRi6/HYyemudh+2jfsXV3yYRpyYUAoDnO3CiB/zvJXyZXSsNpr?=
+ =?us-ascii?Q?CR/qG+iGjGRPVzXsZYGSTd4n1Amv7jvCktJCUWYwuNZ67lqks7Y6Wq3FsrzK?=
+ =?us-ascii?Q?9tpvTZx7LxVsxu1W361A23uLd7XOXA6DU3zQh31R/qluRxnAlGXnGkeWiK/q?=
+ =?us-ascii?Q?eVcw43q+uC7ziOghUfVZ4m9yz4hPyzvTW7ZQPbSgOau7rsQD4LtlQVvxenm1?=
+ =?us-ascii?Q?zAV39Tq4UO63SN47IUK6sbceDZ707mz4OliZbkE1Z3XydWD0d/c0Y3ZwI3go?=
+ =?us-ascii?Q?nANO+t+t/zVfouCu51hqgcx/21sSDnZjL+geseLcyHfKzV+/MJJ+rXdwpVM+?=
+ =?us-ascii?Q?7Jcie15bdODKWf/csd2DAxWTtOQoyTYA/kDgSWWvowFk09S9WS0exeY1RyDm?=
+ =?us-ascii?Q?DjPvME68cYfTAfzZoYp8JiQtr0TS91y5gmPWOSJS0JUhCsfu3fxQABBx9b16?=
+ =?us-ascii?Q?Dxns/VQ7T80D8e3YG0QNI7SqoERxIspl0wFWp11xOlNtOOpFZbaZSN4N8Nfw?=
+ =?us-ascii?Q?e3oUbcd9E5yL6b1C2FpIPAq/iKA7nypB0IVVsgkUKcVDy1+uFwm/WJHYC7DP?=
+ =?us-ascii?Q?BBLPZTvHpgNCXMGO+Cj3uc6zKxxKjJ+dFgL4bmKh1WRU2ObD3iziQfqoTBRV?=
+ =?us-ascii?Q?lpFxTl/I3vhfTVqOpdTgxkgf9lrHfrMi6sFMLg94rkhCe7yLibHLkW8DifUp?=
+ =?us-ascii?Q?0CuH7S4NRg4DxIgNmXcrYJ0bKETik2pfZEpe660/AJS5KZuxn5exSjpMtyyL?=
+ =?us-ascii?Q?SaUEG0NY0swy8VuYsTOnbNWiwn2vaicY+Na4yJTKClkPlB9SMXgtJYmiaOLR?=
+ =?us-ascii?Q?fRa6t37XJVig0FOBzmzWhSbHN7vefSImVg+T98sOjAuDAO81NVxNQydyGH7N?=
+ =?us-ascii?Q?SX3Y3Pr5DhaLTdB/B16u11Eu4BxMTiqqmvtiB7A3y7QMWvubbcADl7SzGNku?=
+ =?us-ascii?Q?Q375ORfBKbodz913ZCqeQ3vHmZv29QRy7pI5WY+KkShu3XUotnU0raiCGTo3?=
+ =?us-ascii?Q?47FIiVwDNBzU+VgtjgRvNnqOAkA+Aq+hUsZ2QmaaHA5847nPlUq//MUoZZmz?=
+ =?us-ascii?Q?opphE3BjarjyoX3DPr1cnLu87D4/Ze2pA08mxDIbY0TRK4m9F3lX7Mq8mfOn?=
+ =?us-ascii?Q?4b/hFYEvlikUTbVVwd+vprtWdA1mAZHE9kEwlBzf7fmirZ7LYHi7UApWmese?=
+ =?us-ascii?Q?TnamRabORPyH3rXV8eQDO8djrPTPOVXOd5zuP+ZWd6y9eDXg+jf0WkfmeXQP?=
+ =?us-ascii?Q?8IBzOSYzKja51NklEjbrIBgcyoE7HslmHiiKvAUPkAtwLE6xYdRxVr4FDeCb?=
+ =?us-ascii?Q?HiqBeK+SGfWTc0iZqsP57/Kd611VnYRCbVim1srEq/UYL+cSp0ftGygovjWk?=
+ =?us-ascii?Q?8TCcP7re4cIaT6zcpKzKAHKWnj0Gctc=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: f3992733-e721-4a5a-2250-08df599322a4
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB5121.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 03:34:18.8958 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: TFgI9tdPlXOfZ36iLIN0jmvtR5uI+E/7V1Depgzwhe+Fi7BLhDYCJL13MraSu5M0Pce0cEg/zooRYwlhtK5RsnKfZLl+qc9GrnRgomqXXs4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV4PR04MB532485
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -245,217 +192,647 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 01:18, Dmitrii Merkurev wrote:
-> Add doc/develop/uefi/gbl.rst with a short overview and the kernel-doc
-> output for the Android Generic Bootloader (GBL) headers under
-> include/efi_gbl/, linked from the UEFI and Android doc indexes, and
-> register it under ANDROID GBL in MAINTAINERS.
->=20
-> Link: https://android.googlesource.com/platform/bootable/libbootloader/+=
-/refs/heads/gbl-mainline/gbl/docs/
-> Signed-off-by: Dmitrii Merkurev <dimorinny@google.com>
+From: Clark Wang <xiaoning.wang@nxp.com>
 
-Thank you for updating the documentation.
+Add driver-model support for NXP LPSPI controllers.
 
-Acked-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Use GPIO chip selects and per/ipg clocks. Support polling transfers
+with 8-, 16- and 32-bit words. Native chip selects and DMA are not
+supported.
 
-> ---
-> Changes in v2:
-> - Drop the lib/uuid.c GUID name entries and test/lib/uuid.c unit test so
->    GUID names are added later behind each protocol's Kconfig switch.
-> - Drop patch 1/2 (already applied to next as commit d0935e582480).
-> - Add the upstream gbl/docs/ specification directory link and note
->    production protocol requirements (Boot Control and AVB).
->=20
-> v1: https://patchwork.ozlabs.org/project/uboot/patch/20261124211914.3088=
-229-3-dimorinny@google.com/
->=20
->   MAINTAINERS                |   1 +
->   doc/android/index.rst      |   3 ++
->   doc/develop/uefi/gbl.rst   | 100 +++++++++++++++++++++++++++++++++++++
->   doc/develop/uefi/index.rst |   1 +
->   4 files changed, 105 insertions(+)
->   create mode 100644 doc/develop/uefi/gbl.rst
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 9fe9534d1f1..411a8c371c2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -125,6 +125,7 @@ F:	test/py/tests/test_android/test_avb.py
->   ANDROID GBL
->   M:	Dmitrii Merkurev <dimorinny@google.com>
->   S:	Maintained
-> +F:	doc/develop/uefi/gbl.rst
->   F:	include/efi_gbl/
->  =20
->   ARC
-> diff --git a/doc/android/index.rst b/doc/android/index.rst
-> index 225d6f125a9..ac04f6944a6 100644
-> --- a/doc/android/index.rst
-> +++ b/doc/android/index.rst
-> @@ -12,3 +12,6 @@ Android-specific doc
->      boot-image
->      fastboot-protocol
->      fastboot
-> +
-> +See also :doc:`../develop/uefi/gbl` for the UEFI protocols used by the =
-Android
-> +Generic Bootloader (GBL).
-> diff --git a/doc/develop/uefi/gbl.rst b/doc/develop/uefi/gbl.rst
-> new file mode 100644
-> index 00000000000..40d77304df4
-> --- /dev/null
-> +++ b/doc/develop/uefi/gbl.rst
-> @@ -0,0 +1,100 @@
-> +.. SPDX-License-Identifier: GPL-2.0+
-> +
-> +Android Generic Bootloader (GBL) Protocols
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-> +
-> +Overview
-> +--------
-> +
-> +The `Android Generic Bootloader (GBL)
-> +<https://source.android.com/docs/core/architecture/bootloader/generic-b=
-ootloader>`_
-> +is an open-source UEFI application (``gbl.efi``) from the Android Open =
-Source
-> +Project (AOSP) that standardizes Android and Fuchsia boot, Android Veri=
-fied
-> +Boot (AVB), A/B slot selection, and Fastboot across architectures.
-> +
-> +``gbl.efi`` runs on top of UEFI platform firmware (such as U-Boot's UEF=
-I
-> +subsystem) and relies on standard UEFI Boot/Runtime Services alongside =
-a set of
-> +stabilized GBL-defined UEFI protocols for board- and SoC-specific opera=
-tions.
-> +For development builds of GBL, all custom GBL protocols are optional so
-> +firmware can implement them incrementally. Production builds require th=
-e Boot
-> +Control and AVB protocols.
-> +
-> +The canonical upstream protocol specifications are maintained in AOSP u=
-nder
-> +`gbl/docs/
-> +<https://android.googlesource.com/platform/bootable/libbootloader/+/ref=
-s/heads/gbl-mainline/gbl/docs/>`_
-> +(starting from `efi_integration.md
-> +<https://android.googlesource.com/platform/bootable/libbootloader/+/ref=
-s/heads/gbl-mainline/gbl/docs/efi_integration.md>`_).
-> +
-> +Protocol Summary
-> +----------------
-> +
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D
-> +Header                            Revision  Purpose
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D
-> +``efi_gbl/avb.h``                 1.0       Android Verified Boot board
-> +                                            callbacks, lock state, roll=
-back
-> +                                            indices, and persistent val=
-ues.
-> +``efi_gbl/avf.h``                 1.0       Vendor DICE handover and
-> +                                            Secretkeeper key for Androi=
-d
-> +                                            Virtualization Framework (A=
-VF).
-> +``efi_gbl/boot_control.h``        1.0       A/B slot queries and active=
--slot
-> +                                            updates, one-shot boot mode=
-, and OS
-> +                                            load handoff.
-> +``efi_gbl/boot_memory.h``         1.0       Platform boot and preloaded
-> +                                            partition buffers.
-> +``efi_gbl/debug.h``               1.0       Fatal error notification pr=
-ior to
-> +                                            system reset.
-> +``efi_gbl/fastboot.h``            1.0       Vendor Fastboot variables, =
-staged
-> +                                            payloads, and OEM commands.
-> +``efi_gbl/fastboot_transport.h``  1.0       Custom Fastboot transport c=
-hannel
-> +                                            (e.g. USB or serial).
-> +``efi_gbl/os_configuration.h``    1.1       Android bootconfig and kern=
-el
-> +                                            command line fixups, device=
--tree
-> +                                            and overlay selection, and =
-FIT
-> +                                            configuration selection.
-> +=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=3D=3D  =3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D
-> +
-> +Common Definitions
-> +------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/common.h
-> +
-> +Android Verified Boot Protocol
-> +------------------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/avb.h
-> +
-> +Android Virtualization Framework Protocol
-> +-----------------------------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/avf.h
-> +
-> +Boot Control Protocol
-> +---------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/boot_control.h
-> +
-> +Boot Memory Protocol
-> +--------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/boot_memory.h
-> +
-> +Debug Protocol
-> +--------------
-> +
-> +.. kernel-doc:: include/efi_gbl/debug.h
-> +
-> +Fastboot Protocol
-> +-----------------
-> +
-> +.. kernel-doc:: include/efi_gbl/fastboot.h
-> +
-> +Fastboot Transport Protocol
-> +---------------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/fastboot_transport.h
-> +
-> +OS Configuration Protocol
-> +-------------------------
-> +
-> +.. kernel-doc:: include/efi_gbl/os_configuration.h
-> diff --git a/doc/develop/uefi/index.rst b/doc/develop/uefi/index.rst
-> index e26b1fbe05c..ddee5d40877 100644
-> --- a/doc/develop/uefi/index.rst
-> +++ b/doc/develop/uefi/index.rst
-> @@ -14,3 +14,4 @@ can be run an UEFI payload.
->      u-boot_on_efi.rst
->      iscsi.rst
->      fwu_updates.rst
-> +   gbl.rst
->=20
-> base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
+Signed-off-by: Clark Wang <xiaoning.wang@nxp.com>
+Signed-off-by: Ye Li <ye.li@nxp.com>
+---
+Changes in v2:
+ - None
+
+ drivers/spi/Kconfig     |   9 +
+ drivers/spi/Makefile    |   1 +
+ drivers/spi/fsl_lpspi.c | 510 ++++++++++++++++++++++++++++++++++++++++
+ drivers/spi/fsl_lpspi.h |  58 +++++
+ 4 files changed, 578 insertions(+)
+ create mode 100644 drivers/spi/fsl_lpspi.c
+ create mode 100644 drivers/spi/fsl_lpspi.h
+
+diff --git a/drivers/spi/Kconfig b/drivers/spi/Kconfig
+index 007ad5e7733..7bd0e7e3541 100644
+--- a/drivers/spi/Kconfig
++++ b/drivers/spi/Kconfig
+@@ -244,6 +244,15 @@ config FSL_DSPI
+ 	  this Freescale DSPI IP core. LS102xA and Colibri VF50/VF61 platforms
+ 	  use this driver.
+ 
++config FSL_LPSPI
++	bool "NXP LPSPI controller driver"
++	depends on CLK && DM_GPIO
++	help
++	  Enable the Low Power SPI controller found on NXP i.MX7ULP and
++	  i.MX8 SoCs. The driver supports polling transfers with 8-, 16-
++	  and 32-bit words. GPIO chip selects and the per and ipg clocks
++	  are required. Native chip selects and DMA are not supported.
++
+ config FSL_QSPI
+ 	bool "Freescale QSPI driver"
+ 	select SPI_MEM
+diff --git a/drivers/spi/Makefile b/drivers/spi/Makefile
+index 13d9c5dce80..d31567db205 100644
+--- a/drivers/spi/Makefile
++++ b/drivers/spi/Makefile
+@@ -39,6 +39,7 @@ obj-$(CONFIG_$(PHASE_)DESIGNWARE_SPI) += designware_spi.o
+ obj-$(CONFIG_EXYNOS_SPI) += exynos_spi.o
+ obj-$(CONFIG_FSL_DSPI) += fsl_dspi.o
+ obj-$(CONFIG_FSL_ESPI) += fsl_espi.o
++obj-$(CONFIG_FSL_LPSPI) += fsl_lpspi.o
+ obj-$(CONFIG_SYNQUACER_SPI) += spi-synquacer.o
+ obj-$(CONFIG_GXP_SPI) += gxp_spi.o
+ obj-$(CONFIG_ICH_SPI) +=  ich.o
+diff --git a/drivers/spi/fsl_lpspi.c b/drivers/spi/fsl_lpspi.c
+new file mode 100644
+index 00000000000..7dff64cafad
+--- /dev/null
++++ b/drivers/spi/fsl_lpspi.c
+@@ -0,0 +1,510 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * NXP LPSPI controller driver
++ *
++ * Copyright 2020, 2026 NXP
++ * Author: Clark Wang <xiaoning.wang@nxp.com>
++ */
++
++#include <clk.h>
++#include <dm.h>
++#include <spi.h>
++#include <asm/gpio.h>
++#include <asm/io.h>
++#include <asm/unaligned.h>
++#include <dm/device_compat.h>
++#include <linux/bitfield.h>
++#include <linux/err.h>
++#include <linux/iopoll.h>
++#include <linux/math64.h>
++#include "fsl_lpspi.h"
++
++check_member(fsl_lpspi_regs, cr, 0x10);
++check_member(fsl_lpspi_regs, ccr, 0x40);
++check_member(fsl_lpspi_regs, fcr, 0x58);
++check_member(fsl_lpspi_regs, tcr, 0x60);
++check_member(fsl_lpspi_regs, rdr, 0x74);
++
++#define LPSPI_MAX_CS		4
++#define LPSPI_TIMEOUT_US	1000000
++
++struct fsl_lpspi_priv {
++	struct fsl_lpspi_regs __iomem *regs;
++	struct clk *per_clk;
++	struct clk *ipg_clk;
++	struct gpio_desc cs_gpios[LPSPI_MAX_CS];
++	unsigned int num_cs;
++	unsigned int fifolen;
++	unsigned int prescale;
++	unsigned int wordlen;
++	unsigned int mode;
++	unsigned long timeout_us;
++	int active_cs;
++	bool needs_reset;
++	u32 ccr;
++};
++
++static void fsl_lpspi_reset(struct fsl_lpspi_priv *priv)
++{
++	writel(LPSPI_CR_RTF | LPSPI_CR_RRF, &priv->regs->cr);
++	writel(LPSPI_SR_CLEAR, &priv->regs->sr);
++}
++
++static int fsl_lpspi_set_speed(struct udevice *bus, unsigned int speed)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(bus);
++	unsigned long rate;
++	unsigned int prescale;
++	u64 divisor, div, timeout;
++	u32 ccr;
++
++	if (!speed)
++		return -EINVAL;
++
++	rate = clk_get_rate(priv->per_clk);
++	if (IS_ERR_VALUE(rate))
++		return (long)rate;
++	if (!rate)
++		return -EINVAL;
++
++	/* SCK = input clock / (2^prescale * (SCKDIV + 2)). */
++	for (prescale = 0; prescale < 8; prescale++) {
++		divisor = (u64)speed << prescale;
++		div = div64_u64(rate, divisor);
++		if (div * divisor < rate)
++			div++;
++		div = max(div, 2ULL);
++		if (div <= 257)
++			break;
++	}
++	if (prescale == 8)
++		return -EINVAL;
++
++	div -= 2;
++	ccr = FIELD_PREP(LPSPI_CCR_SCKDIV, div) |
++	      FIELD_PREP(LPSPI_CCR_DBT, div) |
++	      FIELD_PREP(LPSPI_CCR_PCSSCK, div / 2);
++	if (priv->active_cs >= 0 &&
++	    (priv->prescale != prescale || priv->ccr != ccr))
++		return -EBUSY;
++
++	priv->prescale = prescale;
++	priv->ccr = ccr;
++	/* Allow twice the wire time of a 32-bit word, even at low clocks. */
++	timeout = div64_u64(64000000ULL * ((div + 2) << prescale), rate) + 1000;
++	priv->timeout_us = max_t(u64, LPSPI_TIMEOUT_US, timeout);
++
++	return 0;
++}
++
++static int fsl_lpspi_set_mode(struct udevice *bus, unsigned int mode)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(bus);
++
++	if (mode & ~(SPI_CPOL | SPI_CPHA | SPI_CS_HIGH | SPI_NO_RX | SPI_NO_TX))
++		return -EINVAL;
++
++	if (priv->active_cs >= 0 && priv->mode != mode)
++		return -EBUSY;
++
++	priv->mode = mode;
++
++	return 0;
++}
++
++static int fsl_lpspi_set_wordlen(struct udevice *dev, unsigned int wordlen)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(dev->parent);
++	struct spi_slave *slave = dev_get_parent_priv(dev);
++
++	if (wordlen != 8 && wordlen != 16 && wordlen != 32)
++		return -EINVAL;
++
++	if (priv->active_cs >= 0 && priv->wordlen != wordlen)
++		return -EBUSY;
++
++	priv->wordlen = wordlen;
++	slave->wordlen = wordlen;
++
++	return 0;
++}
++
++static void fsl_lpspi_config(struct fsl_lpspi_priv *priv, unsigned int cs)
++{
++	u32 tcr;
++
++	fsl_lpspi_reset(priv);
++	/* Allow the controller to stall while the FIFOs are serviced. */
++	writel(LPSPI_CFGR1_MASTER, &priv->regs->cfgr1);
++	writel(priv->ccr, &priv->regs->ccr);
++	writel(0, &priv->regs->fcr);
++
++	tcr = FIELD_PREP(LPSPI_TCR_FRAMESZ, priv->wordlen - 1) |
++	      FIELD_PREP(LPSPI_TCR_PRESCALE, priv->prescale) |
++	      FIELD_PREP(LPSPI_TCR_PCS, cs);
++	if (priv->mode & SPI_CPHA)
++		tcr |= LPSPI_TCR_CPHA;
++	if (priv->mode & SPI_CPOL)
++		tcr |= LPSPI_TCR_CPOL;
++	writel(tcr, &priv->regs->tcr);
++}
++
++static int fsl_lpspi_claim_bus(struct udevice *dev)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(dev->parent);
++	struct dm_spi_slave_plat *plat = dev_get_parent_plat(dev);
++	struct spi_slave *slave = dev_get_parent_priv(dev);
++	unsigned long flags = GPIOD_IS_OUT;
++	unsigned int cs = plat->cs[0];
++	int ret;
++
++	if (cs >= LPSPI_MAX_CS || !dm_gpio_is_valid(&priv->cs_gpios[cs]))
++		return -EINVAL;
++
++	if (priv->active_cs >= 0 || priv->needs_reset)
++		return -EBUSY;
++
++	ret = fsl_lpspi_set_wordlen(dev, slave->wordlen ?: SPI_DEFAULT_WORDLEN);
++	if (ret)
++		return ret;
++
++	if (!(priv->mode & SPI_CS_HIGH))
++		flags |= GPIOD_ACTIVE_LOW;
++	ret = dm_gpio_clrset_flags(&priv->cs_gpios[cs],
++				   GPIOD_MASK_DIR | GPIOD_ACTIVE_LOW, flags);
++	if (ret)
++		return ret;
++
++	/* The SPI uclass has already supplied the requested speed and mode. */
++	fsl_lpspi_config(priv, cs);
++
++	return 0;
++}
++
++static int fsl_lpspi_release_bus(struct udevice *dev)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(dev->parent);
++	struct dm_spi_slave_plat *plat = dev_get_parent_plat(dev);
++	unsigned int cs = plat->cs[0];
++	int ret;
++
++	if (cs >= LPSPI_MAX_CS || !dm_gpio_is_valid(&priv->cs_gpios[cs]))
++		return -EINVAL;
++	if (priv->active_cs >= 0 && priv->active_cs != (int)cs)
++		return -EBUSY;
++
++	ret = dm_gpio_set_value(&priv->cs_gpios[cs], 0);
++	if (ret) {
++		priv->active_cs = cs;
++		priv->needs_reset = true;
++		return ret;
++	}
++	priv->active_cs = -1;
++	priv->needs_reset = false;
++	fsl_lpspi_reset(priv);
++
++	return 0;
++}
++
++static void fsl_lpspi_write_word(struct fsl_lpspi_priv *priv, const void *buf)
++{
++	u32 val = 0;
++
++	if (buf) {
++		switch (priv->wordlen) {
++		case 8:
++			val = *(const u8 *)buf;
++			break;
++		case 16:
++			val = get_unaligned((const u16 *)buf);
++			break;
++		case 32:
++			val = get_unaligned((const u32 *)buf);
++			break;
++		}
++	}
++	writel(val, &priv->regs->tdr);
++}
++
++static void fsl_lpspi_read_word(struct fsl_lpspi_priv *priv, void *buf)
++{
++	u32 val = readl(&priv->regs->rdr);
++
++	if (!buf)
++		return;
++
++	switch (priv->wordlen) {
++	case 8:
++		*(u8 *)buf = val;
++		break;
++	case 16:
++		put_unaligned((u16)val, (u16 *)buf);
++		break;
++	case 32:
++		put_unaligned(val, (u32 *)buf);
++		break;
++	}
++}
++
++int fsl_lpspi_xfer_block(struct fsl_lpspi_priv *priv, unsigned int words,
++			 const u8 **tx, u8 **rx);
++
++/* Transfer at most one FIFO of data, draining RX even for TX-only transfers. */
++int fsl_lpspi_xfer_block(struct fsl_lpspi_priv *priv, unsigned int words,
++			 const u8 **tx, u8 **rx)
++{
++	unsigned int bytes = priv->wordlen / 8;
++	unsigned int i;
++	u32 status;
++	int ret;
++
++	for (i = 0; i < words; i++) {
++		fsl_lpspi_write_word(priv, *tx);
++		if (*tx)
++			*tx += bytes;
++	}
++
++	writel(readl(&priv->regs->tcr), &priv->regs->tcr);
++
++	for (i = 0; i < words; i++) {
++		ret = readl_poll_timeout(&priv->regs->fsr, status,
++					 status & LPSPI_FSR_RXCOUNT,
++					 priv->timeout_us);
++		if (ret)
++			return ret;
++
++		fsl_lpspi_read_word(priv, *rx);
++		if (*rx)
++			*rx += bytes;
++	}
++
++	status = readl(&priv->regs->sr);
++	if (status & (LPSPI_SR_TEF | LPSPI_SR_REF))
++		return -EIO;
++
++	return 0;
++}
++
++static int fsl_lpspi_xfer(struct udevice *dev, unsigned int bitlen,
++			  const void *dout, void *din, unsigned long flags)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(dev->parent);
++	struct dm_spi_slave_plat *plat = dev_get_parent_plat(dev);
++	unsigned int cs = plat->cs[0];
++	unsigned int words, count;
++	const u8 *tx = dout;
++	u8 *rx = din;
++	u32 status;
++	int ret = 0;
++	int cs_ret;
++
++	if (cs >= LPSPI_MAX_CS || !dm_gpio_is_valid(&priv->cs_gpios[cs]))
++		return -EINVAL;
++	if (priv->active_cs >= 0 && priv->active_cs != (int)cs)
++		return -EBUSY;
++	/* Retry deselection before allowing transfers after a cleanup failure. */
++	if (priv->needs_reset) {
++		ret = -EIO;
++		goto out;
++	}
++	if (!priv->wordlen || bitlen % priv->wordlen) {
++		ret = -EINVAL;
++		goto out;
++	}
++
++	/* Do not disable or reconfigure the controller while CS is active. */
++	if (priv->active_cs < 0 && (bitlen || (flags & SPI_XFER_BEGIN))) {
++		fsl_lpspi_config(priv, cs);
++		writel(LPSPI_CR_MEN, &priv->regs->cr);
++	}
++
++	if (flags & SPI_XFER_BEGIN) {
++		priv->active_cs = cs;
++		ret = dm_gpio_set_value(&priv->cs_gpios[cs], 1);
++		if (ret)
++			goto out;
++	}
++	/* A zero-length transfer only changes chip-select state. */
++	if (!bitlen)
++		goto out;
++
++	words = bitlen / priv->wordlen;
++	while (words) {
++		count = min(words, priv->fifolen);
++		ret = fsl_lpspi_xfer_block(priv, count, &tx, &rx);
++		if (ret)
++			break;
++		words -= count;
++	}
++
++	/* Wait for the final trailing clock edge before deselecting the slave. */
++	if (!ret)
++		ret = readl_poll_timeout(&priv->regs->sr, status,
++					 !(status & LPSPI_SR_MBF), priv->timeout_us);
++	if (!ret && (status & (LPSPI_SR_TEF | LPSPI_SR_REF)))
++		ret = -EIO;
++
++out:
++	/* GPIO CS and the enabled controller survive continuation calls. */
++	if ((flags & SPI_XFER_END) || ret) {
++		cs_ret = dm_gpio_set_value(&priv->cs_gpios[cs], 0);
++		if (cs_ret) {
++			priv->active_cs = cs;
++			priv->needs_reset = true;
++		} else {
++			priv->active_cs = -1;
++			priv->needs_reset = false;
++			fsl_lpspi_reset(priv);
++		}
++		if (!ret)
++			ret = cs_ret;
++	}
++	if (ret)
++		dev_err(dev, "Transfer failed: %d\n", ret);
++
++	return ret;
++}
++
++static int fsl_lpspi_init_cs(struct udevice *bus)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(bus);
++	unsigned long flags;
++	unsigned int i;
++	ofnode node;
++	u32 cs;
++	int ret;
++
++	/* Do not drive CS until the slave's polarity has been determined. */
++	ret = gpio_request_list_by_name(bus, "cs-gpios", priv->cs_gpios,
++					ARRAY_SIZE(priv->cs_gpios), GPIOD_IS_IN);
++	if (ret < 0)
++		return ret;
++	if (!ret)
++		return -EINVAL;
++	priv->num_cs = ret;
++
++	for (i = 0; i < priv->num_cs; i++) {
++		if (!dm_gpio_is_valid(&priv->cs_gpios[i]))
++			continue;
++
++		flags = GPIOD_IS_OUT | GPIOD_ACTIVE_LOW;
++		dev_for_each_subnode(node, bus) {
++			if (!ofnode_read_u32(node, "reg", &cs) && cs == i &&
++			    ofnode_read_bool(node, "spi-cs-high"))
++				flags &= ~GPIOD_ACTIVE_LOW;
++		}
++		ret = dm_gpio_clrset_flags(&priv->cs_gpios[i],
++					   GPIOD_MASK_DIR | GPIOD_ACTIVE_LOW, flags);
++		if (ret) {
++			gpio_free_list(bus, priv->cs_gpios, priv->num_cs);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int fsl_lpspi_probe(struct udevice *bus)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(bus);
++	unsigned int tx_depth, rx_depth;
++	u32 param;
++	int ret;
++
++	priv->active_cs = -1;
++	priv->regs = dev_read_addr_ptr(bus);
++	if (!priv->regs)
++		return -EINVAL;
++
++	priv->per_clk = devm_clk_get(bus, "per");
++	if (IS_ERR(priv->per_clk))
++		return PTR_ERR(priv->per_clk);
++	priv->ipg_clk = devm_clk_get(bus, "ipg");
++	if (IS_ERR(priv->ipg_clk))
++		return PTR_ERR(priv->ipg_clk);
++
++	ret = clk_enable(priv->per_clk);
++	if (ret)
++		return ret;
++	ret = clk_enable(priv->ipg_clk);
++	if (ret)
++		goto disable_per_clk;
++
++	writel(LPSPI_CR_RST, &priv->regs->cr);
++	writel(0, &priv->regs->cr);
++	writel(0, &priv->regs->ier);
++	writel(0, &priv->regs->der);
++	fsl_lpspi_reset(priv);
++
++	param = readl(&priv->regs->param);
++	tx_depth = FIELD_GET(LPSPI_PARAM_TXFIFO, param);
++	rx_depth = FIELD_GET(LPSPI_PARAM_RXFIFO, param);
++	/* FIFO counts are eight bits wide. */
++	if (tx_depth > 7 || rx_depth > 7) {
++		ret = -EINVAL;
++		goto disable_ipg_clk;
++	}
++	priv->fifolen = 1U << min(tx_depth, rx_depth);
++	priv->wordlen = SPI_DEFAULT_WORDLEN;
++
++	ret = fsl_lpspi_init_cs(bus);
++	if (ret)
++		goto disable_ipg_clk;
++
++	return 0;
++
++disable_ipg_clk:
++	clk_disable(priv->ipg_clk);
++disable_per_clk:
++	clk_disable(priv->per_clk);
++
++	return ret;
++}
++
++static int fsl_lpspi_remove(struct udevice *bus)
++{
++	struct fsl_lpspi_priv *priv = dev_get_priv(bus);
++	unsigned int i;
++	int ret = 0;
++	int err;
++
++	for (i = 0; i < priv->num_cs; i++) {
++		err = dm_gpio_set_value(&priv->cs_gpios[i], 0);
++		if (!ret)
++			ret = err;
++	}
++	if (ret) {
++		priv->needs_reset = true;
++		return ret;
++	}
++	fsl_lpspi_reset(priv);
++	gpio_free_list(bus, priv->cs_gpios, priv->num_cs);
++	clk_disable(priv->ipg_clk);
++	clk_disable(priv->per_clk);
++
++	return ret;
++}
++
++static const struct dm_spi_ops fsl_lpspi_ops = {
++	.claim_bus = fsl_lpspi_claim_bus,
++	.release_bus = fsl_lpspi_release_bus,
++	.xfer = fsl_lpspi_xfer,
++	.set_speed = fsl_lpspi_set_speed,
++	.set_mode = fsl_lpspi_set_mode,
++	.set_wordlen = fsl_lpspi_set_wordlen,
++};
++
++static const struct udevice_id fsl_lpspi_ids[] = {
++	{ .compatible = "fsl,imx7ulp-spi" },
++	{ }
++};
++
++U_BOOT_DRIVER(fsl_lpspi) = {
++	.name = "fsl_lpspi",
++	.id = UCLASS_SPI,
++	.of_match = fsl_lpspi_ids,
++	.ops = &fsl_lpspi_ops,
++	.priv_auto = sizeof(struct fsl_lpspi_priv),
++	.probe = fsl_lpspi_probe,
++	.remove = fsl_lpspi_remove,
++};
+diff --git a/drivers/spi/fsl_lpspi.h b/drivers/spi/fsl_lpspi.h
+new file mode 100644
+index 00000000000..7f0e1b30626
+--- /dev/null
++++ b/drivers/spi/fsl_lpspi.h
+@@ -0,0 +1,58 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * NXP LPSPI register definitions
++ *
++ * Copyright 2020 NXP
++ */
++
++#ifndef _FSL_LPSPI_H_
++#define _FSL_LPSPI_H_
++
++#include <linux/bitops.h>
++#include <linux/types.h>
++
++struct fsl_lpspi_regs {
++	u32 verid;
++	u32 param;
++	u32 reserved0[2];
++	u32 cr;
++	u32 sr;
++	u32 ier;
++	u32 der;
++	u32 cfgr0;
++	u32 cfgr1;
++	u32 reserved1[6];
++	u32 ccr;
++	u32 reserved2[5];
++	u32 fcr;
++	u32 fsr;
++	u32 tcr;
++	u32 tdr;
++	u32 reserved3[2];
++	u32 rsr;
++	u32 rdr;
++};
++
++#define LPSPI_PARAM_TXFIFO	GENMASK(7, 0)
++#define LPSPI_PARAM_RXFIFO	GENMASK(15, 8)
++#define LPSPI_CR_MEN		BIT(0)
++#define LPSPI_CR_RST		BIT(1)
++#define LPSPI_CR_RTF		BIT(8)
++#define LPSPI_CR_RRF		BIT(9)
++#define LPSPI_SR_TEF		BIT(11)
++#define LPSPI_SR_REF		BIT(12)
++#define LPSPI_SR_MBF		BIT(24)
++#define LPSPI_SR_CLEAR		GENMASK(13, 8)
++#define LPSPI_CFGR1_MASTER	BIT(0)
++#define LPSPI_CCR_SCKDIV		GENMASK(7, 0)
++#define LPSPI_CCR_DBT		GENMASK(15, 8)
++#define LPSPI_CCR_PCSSCK		GENMASK(23, 16)
++#define LPSPI_FSR_TXCOUNT	GENMASK(7, 0)
++#define LPSPI_FSR_RXCOUNT	GENMASK(23, 16)
++#define LPSPI_TCR_FRAMESZ	GENMASK(11, 0)
++#define LPSPI_TCR_PCS		GENMASK(25, 24)
++#define LPSPI_TCR_PRESCALE	GENMASK(29, 27)
++#define LPSPI_TCR_CPHA		BIT(30)
++#define LPSPI_TCR_CPOL		BIT(31)
++
++#endif /* _FSL_LPSPI_H_ */
+-- 
+2.50.1
 
