@@ -2,211 +2,148 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D76C606A327
-	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 12:19:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A2B606A31D
+	for <u-boot@archiver.kernel.org>; Mon, 14 Dec 2026 12:21:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nsY0T+WO;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D1Wtq8pK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=h9/6iJ08
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fTm6qg0K;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bIMDqUDO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4FFD4405AC;
-	Mon, 14 Dec 2026 12:19:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 62EB7406CE;
+	Mon, 14 Dec 2026 12:21:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nSbLMIWLsd0A; Mon, 14 Dec 2026 12:19:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 97EBB405B6
+ id zKmusmuchuX4; Mon, 14 Dec 2026 12:21:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 63A44405BB
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797250793;
-	b=S5YqWzi332B5ruHdI+XBP5OHauifAV3/LhNUqV8iK6bOSh44bNJt5KFvWUEZHnuwiYsF
-	 US2MhdIgEOSH4oUWWOQLBOaso+g0bpWlf5xG70EZweFFt2uoacIHefKeiTWEUPj3L5eCw
-	 SA+lWVd4O6vOdrplC+g8X2t5/B+OQBHHeecASFhZ/uHkhmmg/eaOYQYyLpZcq/Cn8e/0o
-	 P30Kv4RClkqYc7aI+rKGo7j/CowhPiocrT3k+jhpUSp3BBMT9VWwHRVa4f/ppiIWhIRDt
-	 36GMiIDk3o/TL4VWuT2yryD3BVaFBCRf0XkvMitUIbhPKvN92KARIzqh55x7FzX703g==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797250870;
+	b=GJXzWGODXbEWMolV5BWLOTavCpdfGKiK9tu/TDnmm1hrHletknRsKScLnhtvzfsLqQP4
+	 KW7nOxbv+s/YrXKeLV73uRodCJZpP/3XENrVOo3FISUhS3BNNihR1jmwTE+pJNu7h0c2i
+	 JE+zKDvqEnxzTIAoOmefiAxR/itaLQZAzstPhj9vVRVirCRIARxvJ47hI1W85q0w/a1I3
+	 V2iBuTL8FtyV5yxzE0AaY1kHSr64zDbQAh928deg9k0X4SOwhbY8Kd14sIPjHuGuo8nPZ
+	 dC18AqfuRjKzKxABUDgs7R2cM+5pQoQgBr0Jt74lKS88/dVwT6iFL158N2nhCOYVBew==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797250793;
+	c=relaxed/relaxed; t=1797250870;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=4XHoH6L/MxZ8Nl4q03BQVcUVlhLmfdZrBIj/OYS6cmc=;
-	b=qhdkmYkXfgrg0tP5o3WHsS52TY7ARv1Zxdc4+q6lxzOR8iWrBGyzbWtoaYMla/8zpq3+
-	 IVtPNqm35EVjOs/T8nKTcILqofTkdtMvCeMFCeJL2CuHBvyyuP5areWG56lVD2fLzclLn
-	 TLXNhZkKwIlTzVlw/FhDRo1z7Tidmr4PdyxKZ95fZ534HZZh2rUFn6x8ld0swe3bDUjUr
-	 7KWUZ4hNjzpM6MeDEWtYgy7F0XJQQDc8hn1qHcdiLvB2DKsrNYP3uw1kwxS+cjKd9XJTP
-	 40JdL/hNjIPgBfldt+iJTgZh9ZhYlrZO0uqx45L6eeQeEKwDAuwdAu4AxBYJbaGZPdA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=uo6g7Q16VEMR4uwek0eBiraP7H3y1vw9yh6tKyPcAUM=;
+	b=eH1ruXHWNmiW9GGlLmQ2sgKPvbKx4DRmn1dj0LCti5QD1a+Xdmwp/Xb+55AIkrHJlx/A
+	 va9Osd9V2vQv1aoKk+UffAE4AbI1f+r4dXIfvm+ZzJdbU+cEWzIeuAyjb1iymLaonRjDd
+	 ej94GlLXjG26Gbo0zNDYAmT4RWpOlfy9p1tljHikNR1jA7vWWWd1oDdU8XcAmRYiheVtM
+	 gB+d1IF4ibS1wVrGqmg6UdlUVz2LKLqcdVbvxOB2qBs5Fzk4SfBN7BTOmcLuF3iPiyM2D
+	 RoePCOIm4pPi7EbU+epRtefd9s4aEMlYv7EDs1sBe/DavNBA3+6Qc96IuZZWIIMin6w==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=D1Wtq8pK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="h9/6iJ08";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797250793;
-	bh=4XHoH6L/MxZ8Nl4q03BQVcUVlhLmfdZrBIj/OYS6cmc=;
+	d=lists.u-boot-project.org; s=default; t=1797250870;
+	bh=uo6g7Q16VEMR4uwek0eBiraP7H3y1vw9yh6tKyPcAUM=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=nsY0T+WOp6lOYgmEM+idqpZtPVMhROKxtDaB2xvYABqI5OkwflUXd80KVUCM+HsGL
-	 n0vQ2GJyVjbEJKlvcymAmshZYf38NrMOLKMHMPf2Pi73A5rC+jasRvhf93sY4XqKRB
-	 SZWYFC5dCbrHaZf+jzy6jJAkiqWqDjSsUDNQ8+rtzLiGUaS4x5Y9FXoFra506d6LnE
-	 tSoEtZqUskkiQM7EbKpvoAqJe5w/9N3AyA2kmDZ+YSQ8L0y4gs9EoMnvMfN/yIwqny
-	 g3EXLHI4DBkiSiFgdtpgP2E87LyR3U9tLo6X0NmgU9bEnz6SQ2/JNkofI4U1E2ud+r
-	 qhAL0NDmeNpYg==
+	b=fTm6qg0KD51PDPwVfh0eirtA/+Kfash5IikpLkr/VJzBOaoDxcR4ddhRL6lUkDs/u
+	 LrMMfD5Cg2fk7BOjTEBu9icz3LA52nY84OL0NWinGXad1DaSaouykR2XSO7Pv6/JXC
+	 D17vyfC0ZaR51qTRlFDWNVb/av8NUdFYhBuM8WYUujcraBRxv8jXKBKVw4qFDHGMbt
+	 m4ml2zIAS8Xdg2qla2YesYDM5EoutCB5px7x1yyPRrQuxqCbubqTSZF6IEOHJNq0dg
+	 LSiYaCM1baeskTjm6YCoYUU114BrieIKaF6jKWquTPSU9b01hmp3tKVynaTVQFZKJK
+	 /4SVRIGdfcYeQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 97EBB405B6;
-	Mon, 14 Dec 2026 12:19:53 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 21D94778
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:19:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 63A44405BB;
+	Mon, 14 Dec 2026 12:21:10 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9EA2C4AB
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:21:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 06989405B6
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:19:52 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8FA3940130
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:21:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Lr58QPqcPSRP for <u-boot@lists.u-boot-project.org>;
- Mon, 14 Dec 2026 12:19:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C271B405AC
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=igor.opaniuk@oss.qualcomm.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.qualcomm.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
- header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=D1Wtq8pK; dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=h9/6iJ08
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp4.osuosl.org (Postfix) with ESMTPS id C271B405AC
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:19:48 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BEBHdAK3345440
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:19:48 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- 4XHoH6L/MxZ8Nl4q03BQVcUVlhLmfdZrBIj/OYS6cmc=; b=D1Wtq8pKxHFM6oac
- IXnq5v2Qt6c9R/f4yIdf1p+7bQv0Bn7w2IrMxplikL0ddp/ox/cuFHG/llMqB653
- ozXBPGpB5Y7KxqZQ0K09nAaG5UA4wVtnRsnbiCvmosnVBZccLP2SXP6B2fuI8JQw
- X/Cj15MLKOKk9vvOCuKsWkfk6ARmifKLd3OvO0/nTDo+AHeYWSHMMb6XVDiJwfZy
- 60DKhsHS4uFbJSnLDCpvHxxclv6XEUyEYbH+rtrjZ0cOeVs9M6vxwuSJ16WH1+wu
- 9yySv5K0Q22KRE6nqc8q4TqtvSTRze7KshgUuYJ1/M0Vl4nHY6oN+JgnExBKCeOx
- M0T6aA==
-Received: from mail-yx1-f71.google.com (mail-yx1-f71.google.com
- [74.125.224.71])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf1kr8xy-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:19:47 +0000 (GMT)
-Received: by mail-yx1-f71.google.com with SMTP id
- 956f58d0204a3-67a781c1069so5585972d50.1
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 04:19:47 -0800 (PST)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id m2v6UMX33QWm for <u-boot@lists.u-boot-project.org>;
+ Mon, 14 Dec 2026 12:21:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 451FA400E2
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::1130"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::1130; helo=mail-yw1-x1130.google.com;
+ envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=bIMDqUDO
+Received: from mail-yw1-x1130.google.com (mail-yw1-x1130.google.com
+ [IPv6:2607:f8b0:4864:20::1130])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 451FA400E2
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 12:21:07 +0000 (UTC)
+Received: by mail-yw1-x1130.google.com with SMTP id
+ 00721157ae682-8b3402105b9so22029067b3.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 04:21:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797250787; x=1797855587;
+ d=linaro.org; s=google; t=1797250867; x=1797855667;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=4XHoH6L/MxZ8Nl4q03BQVcUVlhLmfdZrBIj/OYS6cmc=;
- b=h9/6iJ08pARGi8M1utqpJI2jnSWpxsGTu4R0D5I2HcTmx+4CW5Xvv1f/Jer45kvnad
- oHPAiqNEdLFv3f9lqSaCrXU4Ukl0+P0aOSvo7OxUSxRHRK4Gai8qkqm9myONroIoMy9T
- FAYZDLmKkNIH96IlG/ap4DNYqyxpRiQrSA0dpjGYKxtifWNvheIV0JC/xYwQobr+QRh4
- y0Xf/Yc7E2LMAz3e1aJOQqoPWwTvAB6YiWzizODjFUN5WylWsUZwsTS576X9RwgJrxbH
- jxs5+j+1ZROmkxoW9SgjQZQuhrULAaN+duowz/9oqN0pvoOWB/M9h2tyU5g5vd0nEPjD
- 3HVQ==
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=uo6g7Q16VEMR4uwek0eBiraP7H3y1vw9yh6tKyPcAUM=;
+ b=bIMDqUDOeOh4DOY0uLQxnbnbALEtuSsA43z9SwxyjAjXyH6iJb4RR+goDJYlVszkeT
+ 1D38unAr+Gyu7h7KliNg2xTpCvU+Yn/QIQamuKH/1mriIxHxO64oJESwbou1quZas5im
+ 8rGg19ZMIbN8KfRQ+w/tqgc376lI1Z4wuxDkonjZA7cGZ8+RmGBmVq10e84Drc1TpwS6
+ 9GiT2MC1nCVaDuihdtoKmYHfj8YAgfPAvvnVqsjN2uaMz2fP8NeghAm01/QjzmqiHvZK
+ VfOJNUz5ItL70/I8n4AumQ2bBQ4EfxfwaQOrmwHSsBnzue9OsT2rjAjyf/CiaJ+A2riZ
+ sVaw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797250787; x=1797855587;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=4XHoH6L/MxZ8Nl4q03BQVcUVlhLmfdZrBIj/OYS6cmc=;
- b=scLik9CC5l5RFtQe/2tW8wd1wNtZMifOxx+qL1vWGbs7V4oDWvOjSxxyj8xKJdQnlI
- gyhT4cgt80tAtTM8JlPaX0l4kVBA0jzFL1OxVNmcW9x+EFI8QyB4xHV22Q3OblS1TXgr
- rRVfs2Fgb6YV5njB7GFcMT8hsPug2p5EPQ7ZviH+STaM9m89jPIGud4nOno0tEwQk4EP
- W3RPbl//IyB2fKqjXyyjiF1lBWvk/VEmAIpgZ9dC3zGkFpH0T4HIjQlhUAEYyU0ScAvS
- urbDC5EHw/VMYz2jQJ6+280BU3fvALlYuwJoIinLIRQQ+c0GVrULbKFd+EEj3Yd3uq7p
- b9xA==
+ d=1e100.net; s=20260707; t=1797250867; x=1797855667;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=uo6g7Q16VEMR4uwek0eBiraP7H3y1vw9yh6tKyPcAUM=;
+ b=FCcspi/UaqM1sh+eK+SyzuBlwEUdKfuVGPIvzKvyGqW4kJvXzRipxpuUBf61d2rXgu
+ EQDxvjaduvHKHm3btn0H01zXJJLEKl/ki2sVg3P4O1F+MjwVxL6P2Rh7HFFDSfc5R8gw
+ kMJ72WSVT0RFsgBuwtzdl55pUm4OYkEJ9Vc68XJfd3XYHY2OFC50Su0YaSnCUqI7uoJk
+ sgQpImr5Lxo/7yXRZ35iW6qRj8HRqs9AjDbBra0R5Re/man7/lXLa11m1Q+/wVyAPTC9
+ ypF0ymutY5yWY7Q2edeK0lsqlpwCBV4CNUp3t2Po0jBmq16FYZqm7LLTfQAyjeg4Past
+ cyZw==
 X-Forwarded-Encrypted: i=1;
- AL+hErG6efAm7w6ZNsDT/uyOaaWf+bTQUX0chbVsBmmktHecoUiQLkYTf0iin4S2OKzdY9EW4Ij13+0=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHbxbfHm/F2pv+Q+nFJOHWDlvfXihogoxf4vP7LkabeOkzAiUhG
- zyvUagIMzoMKnCIfPochkSEbi6XroA6JipQjagoZjbb52uDmf4VUQ72OeqyO5SHrbvP3zaTOPBg
- gsVKIvJG1HUyFB1D7Ss3plA7YS3QGzeR6zbQ5/NnSRoij73TC/NG9tl1A7P1ftBrDMOnm/iOnJh
- d9EVnDgBpuIg2xfl0a/BRft0HIBM8BF43kL9cpQyHIULqVzQ==
-X-Gm-Gg: AZFdTZfIrSu0PRlIQ6adtb4sBDG7H9USbWaYvlSyWqFRFiU6dMYbWXbyVUGYpj3+zBR
- cCZzpnCp23f/rYlyzBCB3vhntbPovMVTVqioCMPxKYAB3b8BGsDXs53o4DfF2juaixWGqM8plLQ
- UnBJJoDzbpi/F1RrMcJ98pbaYRR5pqzMoQTK/rlWTxDUl5ZNqvUBj60Og=
-X-Received: by 2002:a05:690e:1c09:b0:67c:2396:325b with SMTP id
- 956f58d0204a3-68067df8523mr3176013d50.59.1797250787103; 
- Mon, 14 Dec 2026 04:19:47 -0800 (PST)
-X-Received: by 2002:a05:690e:1c09:b0:67c:2396:325b with SMTP id
- 956f58d0204a3-68067df8523mr3175998d50.59.1797250786378; Mon, 14 Dec 2026
- 04:19:46 -0800 (PST)
+ AL+hErHNcPEZRY7Gm7g35GX+cCGehC7vnP50Pz9MXbIjZB5c7afJcvUThYPWYufArvWe94gB49KE4mM=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uH1Fp21T5x8WgEIg7yBBcaSYCN+GYU7grN8/E/nqBdOP+TFBLdj
+ AiJW/IbhAnbQXbpLdjugv/HOc77JurNOwvoftVVPjqlDbeNRngPVF3AUHNJZsy/Q9j2DesAC3bo
+ NTXIU/QE+Di9JH+Ai0LXHy9StJLRGNKcPaxU9OiCK8Q==
+X-Gm-Gg: AZFdTZcTaSFr+ar2R4UpbgXnIEqOgJ3nY/6dat74uT3vACgHLwDqaHtZ05VZm0XW5Dq
+ mfafB49SlPzGablufCLJOWWIZLBoLr+wyRnEgk8hJfhWLsCeNl6pu+tdGgpPsV91y62SP6CLV36
+ dpCp2wfdZ6yj8RXd9my5IAodnasqeKJxz3Q0j9KhtYmE/x2PD2Fy4ADOvPuhChGLT/hJytVJPgX
+ qT7i0ydQVvULvLNPmFVn9BIQ9EV5qjGSxN2EV7WCqe82xHu4QDB8C+szCJsR1k7/l0bU0kmJlvn
+ XdzjRQbEQzzJsdBLWjg4NrA+kxmCXnKg0h5XV88Z8e1TmC9c0BgMQ71K4NuNVvrqIHLr46GVRo+
+ wA16Y6VVBIey2rkmBeGfPRgHQNq+u4lJ0vM7+pYWsWr7fj1eCqtcC4LDGXhQsqLKYFduePY30Wn
+ 2Qs4T4vExeUQlRyIVT28myRV3ZNtHkJlEjBAZMntzE0dv6dXxaZIXFxQ6JbSGBi7GfvE3NMJ05M
+ ldCdYtlARRZ5Vcf0JX8uI2VnC18Qx5rlpWBwW6N3H7D+Pa3SaEDwnV3baaos5t1hV1KPwHQtR8S
+ S2Ra0gfjuDaacgU8q7IPhA5410whKy04LKYP25YEvD9RRkYPi0EQzNDjPqk1IaIWsO6HbpjDXZq
+ 7cqTN9o4Hd9AlkW3+eNnaDCH7V4alzY9gO4WToo3irbRhRtGQE0pr4eJcvTfPnwTH0JRlt5QJMC
+ W0jbnTGRo5eFfHYT+D4xvwJzzFiY0SBC8O+nzxDP/K5y/FwA0fnwZ/7rxJWnH/HoodoARA
+X-Received: by 2002:a05:690c:34c9:b0:8b3:4a7a:599d with SMTP id
+ 00721157ae682-8b77763225bmr21411577b3.86.1797250866593; Mon, 14 Dec 2026
+ 04:21:06 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261115-qcom-geni-mixed-minicore-v1-0-bce20aa8f4cf@oss.qualcomm.com>
-In-Reply-To: <20261115-qcom-geni-mixed-minicore-v1-0-bce20aa8f4cf@oss.qualcomm.com>
-From: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 13:19:35 +0100
-X-Gm-Features: Aa3M54pVQj-OlQY67nTZ12jUNbTxKgHK_gV2amBV3TNJd5zl1tLhoM9aNdXRwok
-Message-ID: <CAPzfCAa114z3pcZ-=PA4oLdkszWi51_RPNVH2ys9NdHV1dV5iA@mail.gmail.com>
-Subject: Re: [PATCH 0/2] qcom: geni: load the firmware on mixed minicore QUP
- wrappers
-To: Sumit Garg <sumit.garg@kernel.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Simon Glass <sjg@chromium.org>, u-boot-qcom@groups.io,
- u-boot@lists.u-boot-project.org,
- Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Tom Rini <trini@konsulko.com>, 
- Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>,
- Heiko Schocher <hs@nabladev.com>,
- Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+References: <20261213164400.181930-1-heinrich.schuchardt@canonical.com>
+ <CAC_iWj+ASu_BQO6eedjufm0W=BhOkAAEm856JRUQ7y7xu3XbMA@mail.gmail.com>
+In-Reply-To: <CAC_iWj+ASu_BQO6eedjufm0W=BhOkAAEm856JRUQ7y7xu3XbMA@mail.gmail.com>
+From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Date: Mon, 14 Dec 2026 14:20:30 +0200
+X-Gm-Features: Aa3M54rVx2-OUR50GIBIykV8PPxPp4oskAv4RrAdQBCccgEFfYcGYGNGrzjxbZ0
+Message-ID: <CAC_iWjKyheMtm5poYTQX6CQgi595YgYe5uwccJOX0atu8yXPag@mail.gmail.com>
+Subject: Re: [PATCH 1/1] efi_loader: avoid out-of-bounds write in efi_load_pe()
+To: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+Cc: Tom Rini <trini@konsulko.com>,
+ "Niklas C . Ekebergh" <niklasekebergh@ufl.edu>, 
+ u-boot@lists.u-boot-project.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfXysjigRPU6d9z
- ZpwK6Kp4nLnv4UihulNWDYB/UBpleubux8FkiK9cPdfClFUNPYev5N4B0h2AlvI/og9fQL4wrG/
- K+/8lxA/LlkD5WUvkNz+gM21HC0wkQrn2wZd6Ytt77yw5V8fsQHFxcGvJAI3Bz2BxAzrbmKoSTX
- CjNIkmLqfwwSNp7sKM8el9IFFEcINMoUfqXekq3PmLERl0dcOBMHBwjPbXBEZyiFnf7pLySE+B0
- CrwDb7RML/GPQpuwefByii1fM9jzpPwO3LGB6Iwpo94DiBmG8eAflh5u0njKRhwHMzYuVPWUt4A
- +1Q/xGwBGM5AM8a6NBWgjcES5ubnuNWh2+5SB8vBuF0oOaFvcPzkFCKCNFeZ+XpLLkcO2SzA/NN
- a7O/P94g3tOCNwatc+vnUyp+GipGxbuCQqQHrS3Szufi3ucedVRyDWB+1nZRxd0AJnOW9eabxrg
- qDNG1ggUqizjnO5FdKA==
-X-Authority-Analysis: v=2.4 cv=VpS2kO2n c=1 sm=1 tr=0 ts=6b1fdee3 cx=c_pps
- a=ngMg22mHWrP7m7pwYf9JkA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=KKAkSRfTAAAA:8
- a=cm27Pg_UAAAA:8 a=1VxDqnHFAAAA:8 a=k-42gJp3AAAA:8 a=p-LfKV-GAAAA:8
- a=Tll6xP2JO11ZbsGs_y0A:9 a=QEXdDO2ut3YA:10 a=yHXA93iunegOHmWoMUFd:22
- a=cvBusfyB2V15izCimMoJ:22 a=aZ5uHUMKh6B-zo3GvD48:22 a=uCSXFHLys93vLW5PjgO_:22
- a=97BuGM4RKn6GwmfqMd6i:22
-X-Proofpoint-GUID: DGQ9qupY7HQQr7A5gMX_AkYJZ3NFUhQ-
-X-Proofpoint-ORIG-GUID: DGQ9qupY7HQQr7A5gMX_AkYJZ3NFUhQ-
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA0OCBTYWx0ZWRfX9MF33zsabFeS
- u/z9PTZgOCwNGIGN4lL0D3kxbMIWNhIADuAOhVYVot1x2pdNBqa9h0QAz2vNdwT31e1bQ7qotrd
- E6uQPIM7p4kxjwHZsugwmEjQ8DsBEMY=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-14_03,2026-12-12_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 impostorscore=0 malwarescore=0 bulkscore=0
- phishscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140048
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -216,79 +153,104 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sumit, Casey,
+On Mon, 14 Dec 2026 at 14:12, Ilias Apalodimas
+<ilias.apalodimas@linaro.org> wrote:
+>
+> Hi Heinrich,
+>
+>
+> On Sun, 13 Dec 2026 at 18:44, Heinrich Schuchardt
+> <heinrich.schuchardt@canonical.com> wrote:
+> >
+> > In multiple places we don't check for overflows when calculating addresses
+> > and pointers.
+> >
+> > Use __builtin_add_overflow() instead of simple additions.
+> >
+> > Reported-by: Ekebergh, Niklas C. <niklasekebergh@ufl.edu>
+> > Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+> > ---
+>
+> We got this on the list which I am reviewing now [0].
+> It fixes both problems. The VirtualAddress is identical and the
+> PointerToRawData is resolved differently.
+>
+> Any preference on which version I should pick up ?
 
-On Sun, Nov 15, 2026 at 11:49=E2=80=AFAM Igor Opaniuk
-<igor.opaniuk@oss.qualcomm.com> wrote:
->
-> On QCM2290 (Arduino UNO Q) the first QUP wrapper mixes serial engines
-> with program RAM (SE0, SE1) and minicore engines (SE2-SE5). Since the
-> minicore support went in, such a wrapper is treated as all-minicore,
-> nothing is loaded from the firmware partition and every boot prints
->
->   i2c_geni i2c@4a80000: Invalid proto 255
->   i2c_geni i2c@4a84000: Invalid proto 255
->   serial_msm_geni serial@4a88000: Invalid proto 255
->   serial_msm_geni serial@4a8c000: Invalid proto 255
->
-> followed by "clk_disable se failed -38" from the I2C error path.
->
-> Patch 1 uses the built-in minicore settings only when every engine of
-> the wrapper is a minicore and the table is built in, and otherwise
-> loads all engines from the firmware image, skipping the program RAM
-> copy for the minicore ones. Patch 2 stops the I2C driver reporting
-> -ENOSYS from clk_disable() as an error.
->
-> Tested on the Arduino UNO Q (QRB2210) with qupv3fw.elf in qupfw_a.
-> Not tested: an all-minicore wrapper (IPQ5210) and a board without the
-> firmware partition.
->
-Gentle ping on this one
+Ok looking at it again, the previous mail on the list, with
+pe_range_ok() covers one case which this patch doesn't.
+We also need to check if src > efi_size on your patch.
 
-Patch 1 has Sumit's Reviewed-by and patch 2 has Heiko's. Sumit asked
-Varadarajan to confirm patch 1 on IPQ, I haven't seen an answer on the
-list.
-
-Varadarajan, could you give it a try on an IPQ board? If that is not
-possible soon, can the series go in as is?
-
-Thanks,
-Igor
-> ---
-> To: Sumit Garg <sumit.garg@kernel.org>
-> To: Casey Connolly <casey.connolly@linaro.org>
-> To: Simon Glass <sjg@chromium.org>
-> To: u-boot-qcom@groups.io
-> To: u-boot@lists.u-boot-project.org
-> Cc: Neil Armstrong <neil.armstrong@linaro.org>
-> Cc: Tom Rini <trini@konsulko.com>
-> Cc: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-> Cc: Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>
-> Cc: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
-> Cc: Heiko Schocher <hs@nabladev.com>
-> Cc: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+Cheers
+/Ilias
 >
-> ---
-> Igor Opaniuk (2):
->       misc: qcom_geni: use the minicore settings only on all-minicore wra=
-ppers
->       i2c: geni: do not report a missing clock disable operation
 >
->  drivers/i2c/geni_i2c.c   |  7 +++----
->  drivers/misc/qcom_geni.c | 28 ++++++++++++++++++++++------
->  2 files changed, 25 insertions(+), 10 deletions(-)
-> ---
-> base-commit: 36d2b7b46c77b44021f0a6f36684a123e5560492
-> change-id: 20261115-qcom-geni-mixed-minicore-d99b809a4751
+> [0] https://lore.kernel.org/u-boot/CAC_iWjKEEdvmg8-Hj+9O4+N6HhpuwDMZbivuNKPUx6NyX7wEeg@mail.gmail.com/
+> Cheers
+> /Ilias
 >
-> Best regards,
-> --
-> Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
->
+> The first check you added is already in that patch.
+> >  lib/efi_loader/efi_image_loader.c | 28 +++++++++++++++++++++-------
+> >  1 file changed, 21 insertions(+), 7 deletions(-)
+> >
+> > diff --git a/lib/efi_loader/efi_image_loader.c b/lib/efi_loader/efi_image_loader.c
+> > index a03866c2907..38dbd0c8eed 100644
+> > --- a/lib/efi_loader/efi_image_loader.c
+> > +++ b/lib/efi_loader/efi_image_loader.c
+> > @@ -949,9 +949,15 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
+> >         /* Calculate upper virtual address boundary */
+> >         for (i = num_sections - 1; i >= 0; i--) {
+> >                 IMAGE_SECTION_HEADER *sec = &sections[i];
+> > +               unsigned long size;
+> >
+> > -               virt_size = max_t(unsigned long, virt_size,
+> > -                                 sec->VirtualAddress + section_size(sec));
+> > +               if (__builtin_add_overflow((unsigned long)sec->VirtualAddress,
+> > +                                          (unsigned long)section_size(sec),
+> > +                                          &size)) {
+> > +                       ret = EFI_LOAD_ERROR;
+> > +                       goto err;
+> > +               }
+> > +               virt_size = max_t(unsigned long, virt_size, size);
+> >         }
+> >
+> >         /* Read 32/64bit specific header bits */
+> > @@ -1019,15 +1025,23 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
+> >         for (i = num_sections - 1; i >= 0; i--) {
+> >                 IMAGE_SECTION_HEADER *sec = &sections[i];
+> >                 u32 copy_size = section_size(sec);
+> > +               uintptr_t dest, src;
+> > +
+> > +               if (__builtin_add_overflow((uintptr_t)efi_reloc,
+> > +                                          (uintptr_t)sec->VirtualAddress,
+> > +                                          &dest) ||
+> > +                   __builtin_add_overflow((uintptr_t)efi,
+> > +                                          (uintptr_t)sec->PointerToRawData,
+> > +                                          &src)) {
+> > +                       ret = EFI_LOAD_ERROR;
+> > +                       goto err;
+> > +               }
+> >
+> >                 if (copy_size > sec->SizeOfRawData) {
+> >                         copy_size = sec->SizeOfRawData;
+> > -                       memset(efi_reloc + sec->VirtualAddress, 0,
+> > -                              sec->Misc.VirtualSize);
+> > +                       memset((void *)dest, 0, sec->Misc.VirtualSize);
+> >                 }
+> > -               memcpy(efi_reloc + sec->VirtualAddress,
+> > -                      efi + sec->PointerToRawData,
+> > -                      copy_size);
+> > +               memcpy((void *)dest, (void *)src, copy_size);
+> >         }
+> >
+> >         /* Run through relocations */
+> > --
+> > 2.55.0
+> >
