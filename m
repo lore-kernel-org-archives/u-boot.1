@@ -2,78 +2,79 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F040606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2E8E606A32D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:19:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UDE/sLS/;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=a408AAEv;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TrSCi3yS
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JtHSdTXr;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ph4BmJ3w;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PFj0mkYz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CE44580F46;
-	Tue, 15 Dec 2026 13:19:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 30B8080F41;
+	Tue, 15 Dec 2026 13:19:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id r0xVYr0ULAPP; Tue, 15 Dec 2026 13:19:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C0C9880F41
+ id jPZEjWBeOvn8; Tue, 15 Dec 2026 13:19:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A423280F4D
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340753;
-	b=KFiokSp9mpAdETMSCQvHckAWEB5hz0zwPBP8TCNYOLaEBAm8W9RpnBo4IvJM/DDJ5Tog
-	 mKZzVmOzg6+E65fnWZzvfNg7I6WwUF/wXU8oKmAIcyKbH2OMbvicLrUlSk61CXsVHHHt1
-	 +OO6D5RGD0E7A9ERcfsENEaluPONnZQPtmdZwBHYwBZvfxQu2xp3whXf+2evTdVe/OH9x
-	 SsQz/VNMsbuGUliKhCfICsXhG43LmyMA/Ijz76SLNLAZbZ4KhVA4LBp+pOoop3o4rXIBp
-	 /twXrMLNiB09OuNnvxR0jEjU8j3BkwdJAjgGnG6q4W0gn9ZB6GYGXj4fN1ByGozRk0w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340755;
+	b=h7KykQWjVCtk4FZU1LcH/0vY6u4hxamMzVATeikGtC0TXfkPSyCQO6xL1+va9VIQr54q
+	 y3KNlb5RQgCidgne0pehDZ7kmLz8ZACrfN07/eN2Ovpiv2azD41Ux/yi+Zl0RdnhsHg05
+	 Pf5yVcOzKMa98Lut/vTI01g5E8/ANrjfVYpp4oOjlRJMFYlXZHX7N6K//qOP9TLWJRJMZ
+	 tOTszZ9CZJVsevAYyo85fQd8d2OI1UHoufIZF8wttJ+DlK+7UtgMZsWCgVNEhuSnqxSDc
+	 9PhOJ3+GdQuSoAI0ETiBYLixHCYP1UsTROGfP6lHAtuEzX5fiYnXQAG0IV5FTNBOB+A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797340753;
+	c=relaxed/relaxed; t=1797340755;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:Received:Received:DKIM-Signature:
 	 X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=AUxkqpGl6G+lODMh/PEBw6vGyeLHVRlZ9lX0nGw3Tzw=;
-	b=euvHEu/gAfQey8fAqpO51xtBjyDmm/dyHzJ4VXjL9+zpzc3m/jbvsEU/wt61fCmodXj5
-	 bY+TsGakgSo1kc2/x/oHwdOStyI4THUiWbjkkKU67kTbk5pxmmgrgT6LvuIv3JFODJZfm
-	 PKLtGUjGlNvD3xSSw6qSunls6plOeHAvBjqbgDNR2zQQLB3xIV7bWUTQhvZry+KVfaoQ5
-	 12g+Fox2qC9TD5nhI6mJOo9f6XiT+rQi1YvmqmgRLtWGLnw/rax+jadZIGCqa6ayF5R9O
-	 vB1qYOuVhPcrhGCycoqMND22sXM4Bk7F5O/2SPQKv8EfwE+2/JltUnNLOssYwAp41nw==
+	bh=5CUrUKKbwhubYRbUI1oS0qGkCaf95dZeKzaW+MvWI20=;
+	b=iFZsJe/4hn4e9y9vfLbMvYNLFzsUyGMfL4JT4Dxf1m279AcofnN9UDF/09qf3VFQdLwz
+	 np7z5IVAqAyWKc+K/UWSx4zkTPtr/MKxP5oZ83zuES0Aq7Xk5tW318NsFp9uey1O+OX2Z
+	 NRO9RGNIG9/rtfo0yossWZv4uows6QJTmrRXDMWSKyqtXTBH43iO1OpoDLE3SzYobymUH
+	 udEojpNe2+EKjBjgMWdFEJED21u9YOT/5T/j40nnEY9njO0U3O0NqNKn753B+2kh9t4RF
+	 FMCCAn5qx+YcE7+Lr9qxrNPYPrb5pkTiAtbZ7bQjScfy2xNfNRe3uWsgGEbOtm8bcEg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797340753;
-	bh=AUxkqpGl6G+lODMh/PEBw6vGyeLHVRlZ9lX0nGw3Tzw=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=UDE/sLS/hml90TWyOq40KKrzod1LPmEXP6EBT+xnZYhgtTV/OlJk4S/TuBukrpAv2
-	 46ClkpmP2u+AEO8hlZQ8xssBHidypo2qAmUl02gaZJ23ch3nYxWxzUkCQt/tTCTO9j
-	 57NkF1R6EWYtd7Kp+MlBbqGS8h2Eoyalz5BQgYWRhzJqzzeBAEK4kEdKkCnWcpZR01
-	 X/IcXNP9a7/NOswfn34TS4SLXtrZK/xriGvfsSOFKVCgKxDUhkAmQBzc1KNvgQt7Id
-	 Kog4En/9AncuijQPv8/2rRSwCN/XdIYg165ZfsLiAYz6lmeadiQi/4es06n4kHLUkf
-	 DJFy7uNFXsyDw==
+	d=lists.u-boot-project.org; s=default; t=1797340755;
+	bh=5CUrUKKbwhubYRbUI1oS0qGkCaf95dZeKzaW+MvWI20=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=JtHSdTXr11/5Y+84pUOcc8v4YpUHwdfrXRSL21eSDUHCGHetWXhjyjG+38htnti1A
+	 Ky6hR9Weo/OddOPGtwve+dXiqqRB0NG8fdjb3TXNHA7wdrRTn+0EFZ6/N7OMzUZPQf
+	 C+Klaijsd07uaLqLAxmaXS8zDFKZmEXBLd+2h/ysmQaAw/HDJjjBhKz+W5j6snUS6D
+	 nbWdVp/iJC4ns2YYtzSD6Md1Ah7A21w5LY/9GkkyGyuNuS1Z+R24lTtzYk07jct3S/
+	 iMYmDfQs2sDm/q6vlc9IqQYn2H/AwFG3axb5QQSTBAN01zpTMEgHX43Qh7mIwcTHL/
+	 pHp3M6iGYHhUg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C0C9880F41;
-	Tue, 15 Dec 2026 13:19:13 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id C39FE13C
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:35 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A423280F4D;
+	Tue, 15 Dec 2026 13:19:15 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 12BE4D7
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 94E434062A
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id ED0504062A
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EIQUQN56xDBn for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 06:22:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8ABC0405C4
+ id Kiqw-RkJml-p for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 06:22:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BAADB405C4
 Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=205.220.168.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
@@ -82,98 +83,95 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.168.131;
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
 Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
- header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
- header.b=a408AAEv; dkim=pass (2048-bit key,
- unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=TrSCi3yS
+ dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=ph4BmJ3w; 
+ dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=PFj0mkYz
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com
  [205.220.168.131])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8ABC0405C4
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:32 +0000 (UTC)
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id BAADB405C4
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:41 +0000 (UTC)
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3GT8g1867633
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:31 GMT
+ 6BF3GKhI4125905
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- cc:content-transfer-encoding:content-type:date:from:message-id
- :mime-version:subject:to; s=qcppdkim1; bh=AUxkqpGl6G+lODMh/PEBw6
- vGyeLHVRlZ9lX0nGw3Tzw=; b=a408AAEvbi89zWGUrn8l0HJHT9W+T+wuMkduZZ
- OCr6jAA29X2I1e6wDuA9B24V6kraiWrGSEs5bOSdJ/OoQi+CMdTcBy4hSAhBDiGI
- LqZ+BG71aQFdghIlqBuB/JzGD/5LmX34CuozUbwc6A1AXIvF9Hmx9MBRBuqE4Vxv
- YLQlAmbw25uSzLph3z4bOnsRiGphadViGA8ACzT7x6FPaCJGFil2dpRg8An7a2ca
- IlQ+OjDDX4ADm2GpU9qs46x9IW+xOYJ/si9EOMcldrpZpFSsekc0pIJGzy7q+FbY
- CPNtZU8xaDGAKwhR5GP+AwNg8E4wkjRV1lGYcU6PCJmQ4ipQ==
-Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com
- [209.85.210.197])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegcm7k2-1
+ cc:content-transfer-encoding:content-type:date:from:in-reply-to
+ :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+ 5CUrUKKbwhubYRbUI1oS0qGkCaf95dZeKzaW+MvWI20=; b=ph4BmJ3weuf56J/R
+ VheyiYcmKm2vxhsiW6ujoz8Mq0Zm5ttcCK8Fvn3lFeSwiwH4v0vNPQsZF3uuxI7m
+ KWWPdaH5WxYtbyeCqENxKKYReaGEQIlMrklCIp8xHcomqEPI3ujLupNRkicuzz+C
+ AJQy9UYWNfcbkkARNJKGy9B5tlJPyYp/iJJjXjR9FwJttrqyYLQ8RcaXW2C69gIU
+ /Z1yqufMlTh3LWKn+9vNaw7bZZetfr7V1WDPuNG+kBVXJlka25ghXqX/4aEPFO0w
+ 82GV060R4Mcf/4tULlML3vw5fG5JfJ0LVySthybv8Zi7+YFKgoS/qWlBjz3KUlW5
+ QVpOZA==
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com
+ [209.85.215.197])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuf145a-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:31 +0000 (GMT)
-Received: by mail-pf1-f197.google.com with SMTP id
- d2e1a72fcca58-8b60129a46eso437715b3a.1
- for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 22:22:31 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:22:40 +0000 (GMT)
+Received: by mail-pg1-f197.google.com with SMTP id
+ 41be03b00d2f7-cc7361c62b9so288991a12.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 14 Dec 2026 22:22:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797315751; x=1797920551;
+ d=oss.qualcomm.com; s=google; t=1797315760; x=1797920560;
  darn=lists.u-boot-project.org; 
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=AUxkqpGl6G+lODMh/PEBw6vGyeLHVRlZ9lX0nGw3Tzw=;
- b=TrSCi3ySAV0EEKAgKezddkkVhG8GPKmmIRceIhJ974iiJSErG+qKz3Ldwrm6cB+2TE
- Qs8Yb0GUEEA4cJn/5IhwmcxtGhDTvhKnWhHpg1j8C3Qnh1nTBIcE5ih2CQ7VW0CB3v2t
- eM+IPJZEb+AZM8Sn7+GxcbvyBooTUkfzaZ6uYP8ihIMNSBaCXXnvpfunliv6sTPcRWMj
- 6V/Apxy1APncSxGJX77zDtGaOCwgzDa4kfLyWh+89yEEiEkFnvup5DI+k7bZTQiZ6Sts
- /tCKiOQG4DeO2PUmQYF7pVRWDwZpWOIbX4AR5XvPde8bRFammYdpOKoUg3L3KRCOZox9
- Sxtw==
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5CUrUKKbwhubYRbUI1oS0qGkCaf95dZeKzaW+MvWI20=;
+ b=PFj0mkYzKmzg1Nf0gRBcTl4pgwduPGMmStnFAVGCD3RN1NWIIIv1uus9L7M3tXk1eJ
+ lQY++FOyrxislRXwrNa9L0AaB319p6L0U54UDtnl1SkGJJGL48RaMWJByjdzBAshgGBI
+ 6D/UHFMMM3uW+ugiPUV1lB8kafTZDqHZ20BdXJa4WhQPOPPOyhSeWv05+9egIDgfiVG7
+ J1Asu5kCYG6Qkx5OG8BsebtKgyq4IqGNjb351HXVLUEHxy0g6ODpxZj557kfRwidlQAE
+ YNUYkOppNzF/Sgi3ndqjLi5Ktfn/cdbEsY2Bg/owLPnAClvRzhxW2w6CCeE1BcL9B9Ql
+ nvBg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797315751; x=1797920551;
- h=cc:to:content-transfer-encoding:content-type:mime-version
- :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
- :subject:date:message-id:reply-to:content-type;
- bh=AUxkqpGl6G+lODMh/PEBw6vGyeLHVRlZ9lX0nGw3Tzw=;
- b=DodgUsmlb4l0VW4UIiosmzwnFvq8CY6sCxj7uYj5j04rTBtG6rKKfbIt67QF0B8gBi
- O5Ye/dvikDQMSD9FUUTKzJ9tVrUNGMj8yzpF7Lj9LphyTUvGl79fKihBzb9hkKYIOKbZ
- P1Aa28iS3nevEduIT9ESh4DRYeFH6IrwRcdSGR2EwLyjGWh6AJqgfh1cCqRe/Fov07Ht
- WaNJGvQgVhXcHDrwVHwLhElLm4ndpewZ6dCdliR8kuqr7/qIRa4PGj8zeYuIiIn7YFhm
- UszKIcvV2SG2bYggbjrEMVCabKdqq+pqdZR+xwxwRQcNxt3lcMLxveWkWe49Qet3QRCu
- w1sA==
-X-Gm-Message-State: AB4q+uFZOXMwEYld9kBnFzH2H6aPRJNuoSiHBCzvt27LdvrCyBnuL+j8
- 3VrcEPjhPyicH9bknwXe+B3UhcrLQKLoE+1jQHRPmv5HoInp7S+KmUMpUiYwiCxSBpFWAs4LehB
- 61vAcCBwNCsuESYoUwz1eWDxavvSa6g6q5lAi3Nx0CT/D5stfiXWLQfGmGBGJAKgMjrkZfBc=
-X-Gm-Gg: AZFdTZfmumWZpxwfR7e7inA7kAb3x8kXHBKEHTIU2hsZb2fxw3Ij5/G8bdfDpL7KJmV
- JYINdKcQKfYYwrWh0JPJR9Tmp3J5orMuAhLX7bqjji01PWTpVp3t/02yuwMwL0rufWmlS+07Xoz
- qbNS++j0En/IF7qjvzO3/oRvqIQvt2YFzLw6z6+puBmGlca5JS2Tf4+wQ879iMzpJ+NxJC0y4X4
- vQ7Z3dSKM9nvm9ul9CrfjYShd6klgjfDZJ0HlJ24rioQQrLvFa4Ms/6TZ7rWWQV21+yx+XwgEGO
- LqWStrsZaSVovFSZqiC9e/IFulDAZkHTBXB/il9AHc+sBRbkTAERGPDuoSRuSXayfmaDM2+fOTW
- 61ZNWK7bMv3GgulhQG3A7BLb5ueAFjAxW9MkdQJj7BDC7GZOtp1asAJ8RjrDEqrTU7iZMoX+XwR
- NKG4Yh4Lc1evvNfaxzrN5K2bpHV1oDgeLtEnhmyKaAWKl/WtSK1VugoVzWrUpIpFJQI9UFLujU6
- USL
-X-Received: by 2002:a05:6a00:10d3:b0:8e3:ea71:84d0 with SMTP id
- d2e1a72fcca58-8e9e4d98f9amr6640937b3a.0.1797315750690; 
- Mon, 14 Dec 2026 22:22:30 -0800 (PST)
-X-Received: by 2002:a05:6a00:10d3:b0:8e3:ea71:84d0 with SMTP id
- d2e1a72fcca58-8e9e4d98f9amr6640885b3a.0.1797315749984; 
- Mon, 14 Dec 2026 22:22:29 -0800 (PST)
+ d=1e100.net; s=20260707; t=1797315760; x=1797920560;
+ h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+ :content-type:mime-version:subject:date:from:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=5CUrUKKbwhubYRbUI1oS0qGkCaf95dZeKzaW+MvWI20=;
+ b=lTFSjayJHBpPZ2+G901iSbhOfepi7sNI2GwSVBk7K2OvyNgFlc3QCD+HCZ/hzdNVG4
+ uvXbeIvqN7JXDhbtXUQvIyvAQyftjE+jU4W2BPaO1STBDggOZ/0jd0K8Kxknyk+s9ZHM
+ irbfc8f6Ppxx0q9XoDsING5OzicMaY9gpIOYA6Td6i5rNWDK4oujForoFdIpe+9EskID
+ +pYDyd0+akj/m9QxDpus97AvTgsk1wq/VY8db5Qj+RCL95RwkSjnqsJyNR5zGOfEzQ25
+ SBK8uZmKST/1qLG4ZvW8cXyrFZdsaAnaTB8hbrgMYHT3IYNdw9Wz2KNX8dZmKDsg4JUm
+ LJog==
+X-Gm-Message-State: AB4q+uF/4m89Hk3pdXaSj3q340s0Hj4k13NOKltZPMwY4npRexadrlL+
+ mQmmZYCYhakB3py6aP8jxQOGwkQ0ruYr0qq9uA94eHgvtGUZLphp689dRlLHe1pUec/XQtSoNmo
+ jUJvvQmZ/Tth5SZsurtgaWy0YlKMzRu5918pHGNe7KMrVhO5qeEK3/IOUUzciUAgMpPQywT8=
+X-Gm-Gg: AZFdTZdOXiRTJRyqjSlj310KnUshZf7m911K5O4Q59M8c/Xxrr+RkGa4YNIH9ZRF6N3
+ uojMxCxjxjFpJiJwvzL+ZeRmVUfp6pRxk+iEab0Tg9kVrdZNXGPgpr1XgfmUV8XuGmqPjS3v+aT
+ Ud1jkO3CEoIJpzckZymYZgG3yFOb5iQh2+ZDoCrmdMJWsGUb9993UiGUADjRgAWXe81kjO/3vzu
+ 2bsyzVIULjMk4nOHyYk5NRdfCIKUJDFLVVvpLhQ8OyDF+aw2MzC5WL5Eo72Qr3qtps701L4jXgZ
+ VDbIsiH+w5UDhJMR9YVFufOmtqPk9ftjrezlnYzLbsMwFM42hFS7dhGJILRozHezUCEXDRdIQZK
+ N8OznyywdIx0K/mhXfioMc23PUkH7CT1nLLmOt7cBAwadOFfGhjgiI7VbigubIRFlyxYTQK7NuS
+ 7DLIqsoB3MoGQuLapp5e0nFsd1ZNPL/k4sYNunmv7ZX+J8p9ofnVlHgIjmeb/f54l1zoYjfwaDZ
+ 3yz
+X-Received: by 2002:a05:6a00:998:b0:8e0:467b:9b2a with SMTP id
+ d2e1a72fcca58-8e9eaabb52dmr6559156b3a.25.1797315759766; 
+ Mon, 14 Dec 2026 22:22:39 -0800 (PST)
+X-Received: by 2002:a05:6a00:998:b0:8e0:467b:9b2a with SMTP id
+ d2e1a72fcca58-8e9eaabb52dmr6559126b3a.25.1797315759233; 
+ Mon, 14 Dec 2026 22:22:39 -0800 (PST)
 Received: from hu-bselvana-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8ef799f8337sm844034b3a.21.2026.12.14.22.22.20
+ d2e1a72fcca58-8ef799f8337sm844034b3a.21.2026.12.14.22.22.30
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 14 Dec 2026 22:22:29 -0800 (PST)
+ Mon, 14 Dec 2026 22:22:38 -0800 (PST)
 From: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Subject: [PATCH v6 0/6] spl: ufs: add UFS boot support for Qualcomm
- Snapdragon in SPL
-Date: Tue, 15 Dec 2026 11:52:09 +0530
-Message-Id: <20261215-spl_ufs-v6-0-4059f4af7bfc@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 11:52:10 +0530
+Subject: [PATCH v6 1/6] spl: ufs: rename SPL_UFS_SUPPORT to SPL_UFS
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAJLcIGsC/22OQQ6DIBAAv2I4FwMIiD31H03TIGIlUbFsJW2Mf
- y96qJdeNpnNzmQXBDY4C+icLSjY6MD5MYE8Zch0enxY7JrEiBEmiaQCw9Tf5xawMMxwWxes1Bq
- l6ynY1r330vWWuHPw8uGzhyPftnuDElr9GpFjgiXlBWtIzYQyFw+QP2fdGz8MeRpoS0Vx6IwcL
- 0SR9IKUVKlGqqoSf/R1Xb/BPZhs5AAAAA==
-X-Change-ID: 20260615-spl_ufs-5c2c4eb327aa
+Message-Id: <20261215-spl_ufs-v6-1-4059f4af7bfc@oss.qualcomm.com>
+References: <20261215-spl_ufs-v6-0-4059f4af7bfc@oss.qualcomm.com>
+In-Reply-To: <20261215-spl_ufs-v6-0-4059f4af7bfc@oss.qualcomm.com>
 To: u-boot@lists.u-boot-project.org, Simon Glass <sjg@chromium.org>,
  Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io
 Cc: Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -197,42 +195,41 @@ Cc: Tom Rini <trini@konsulko.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Bastien Curutchet <bastien.curutchet@bootlin.com>,
  Denis Mukhin <dmukhin@ford.com>,
  Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>,
- Sumit Garg <sumit.garg@oss.qualcomm.com>
+ Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797315740; l=4903;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797315740; l=7662;
  i=balaji.selvanathan@oss.qualcomm.com; s=20260213; h=from:subject:message-id; 
- bh=6/+oVvLis9qJzVmwsMcCv2Gk6H69WBqJ/jP3h4+I+Ec=;
- b=+PGQI+1zx2plSmZSYVL0aKf4NDitEpMGA8ub2GO7p3KZbJVOiTOmYG3jBfNWWf4osXB+yCt4R
- O0LFwdGVa4jBodOLT2q3KBWIYwCp8aelOeykBZnayjzrTS3luoCq97M
+ bh=qJzl8bduBFR5gBrSalWWQ6xZXc79KcR0SILDHQTkdq0=;
+ b=CeUAW+8y8BLXxI/eOB19d1BlT97assxbqARUGLGw9VGoCEthmLAb81LUMjVM9ISTPcCZczmow
+ mVrT8dXrAj+CQaREj79pHJdSltEzNx80s+QZStlZn9wLaM2riUdumB3
 X-Developer-Key: i=balaji.selvanathan@oss.qualcomm.com; a=ed25519;
  pk=CDpYiUU3SH7KGEtsBvY2tBGPiWfMxqWJF0p2LftOfnc=
-X-Proofpoint-GUID: eVdFGDd-F-O27tkevmEWyNzPPFOUYseX
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfX+RXICVkoDNQp
- /vESX5O7AhcvmiSr0NXzZvmlpC2PT/KCCKg5FacDYTOUaQ8zpOcbhIZhafJLV8qZZxAuXswbPYf
- A6tubQglE5M0eU3QuBmfw+Kfy/BrQJOv8fqpIEdQm9KY6WGMbOMcJb0mAcqsCTpdI2NFMR7YchM
- 5R6lpZEpGVvernNCnjslgNn8uYjjdao3KoiR/YIzG/S4or/y/JlZCqXMDG+DudYG7vH1r9SBxkq
- Xjj2S+XVZHcZCj+c0e0T3lbsGB3X32O14W/fWvYmR+5UvtZrglvnTKpZyt0N8nGkUCbyl4lqUTP
- S26lygAYzrUdz/X809nsrkFuucikVBWlKU/MpdBP3cil7eK0pg3+DfMP/R4LY1SUn7StYZ2oEY4
- kg3jaaFgUpdcg1xvz/ru3J/BbvoKuxgAsQTLgRaW6dV7o2/Xs6B2yqxMUhZ23KDe4zecql9F9Vo
- JNRitMYz7SLbtlNiuXw==
-X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20dca7 cx=c_pps
- a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Authority-Analysis: v=2.4 cv=cuoOAF4i c=1 sm=1 tr=0 ts=6b20dcb0 cx=c_pps
+ a=rz3CxIlbcmazkYymdCej/Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=O2NOzhmUN6bVpr1tfpIA:9 a=QEXdDO2ut3YA:10
- a=2VI0MkxyNR6bbpdq8BZq:22
-X-Proofpoint-ORIG-GUID: eVdFGDd-F-O27tkevmEWyNzPPFOUYseX
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfXyKqzsnJ7EiKt
- KoJXwlx1l/pji+WW1zvj8/dsp6a59j1eSl0H3UPN/rnR2RO18qLc3mxuBxOEmwqgaYZQOfOloS8
- qReVYHPXg56WEg3dcwh5oe+tQkjgCuo=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
+ a=sozttTNsAAAA:8 a=IpJZQVW2AAAA:8 a=EUspDBNiAAAA:8 a=71MCIaTRmTOi7WA1sJEA:9
+ a=QEXdDO2ut3YA:10 a=bFCP_H2QrGi7Okbo017w:22 a=IawgGOuG5U0WyFbmm1f5:22
+X-Proofpoint-GUID: Y_Zdu7JS3EtzFItk3_BIUEFNqMUedJ-z
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfXxv/eAiktxqpK
+ g4jK03lSucbuIYngIG5NuBqXRct8/MFbK7ZrdOhmS+EIYG9g9DIQtARitRf3KzzZWu+7dzH2iWJ
+ DiW7rb2AI2AVSva7GcxUAamgy+5KSk4uPLdDIFgebbxSPwrVO9QptHVrLs7KjAJ6AW9KmVhbVj5
+ sgy47Dl05sVAWKUIpYXsDJKTGEY3kBR2ed0CzMqbkyFmzqYtKychxG5Zjxl/RFOjbA982fzjhvY
+ KX9JefwXBtkgo0u53TR936G6ifTivhNbC6MJsQqumqEkPmCMHOy47MGRJu3+L7JtnLHhP5j2xVi
+ 6GoSO3IKkERCRr0fjzNgz33cU64iVrwO0ME3yGPM//8YMh09HuU8kaQK+Xjxq7fdrs2MSRn/yl8
+ xT9Ixt4rBSknbRkMqE8vx9ZjEkrVvGBkHLUrtUReMQrCa8BNgqCD5XC2bT08+NSQFou6JDpd4mq
+ xd/ja2zVpwznT6gnjAA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfX+GwiKCCwdhvf
+ JZZTGTCdCMCgMtBhE1AsgtkK9ndyIpZ+//hI8fqRZMkae1qH2RsQKt55e6wEfW/ENlmpNNbso9U
+ nFBpDY8sY8eoh/AAreXtG/HK9xKMUcw=
+X-Proofpoint-ORIG-GUID: Y_Zdu7JS3EtzFItk3_BIUEFNqMUedJ-z
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
- priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ clxscore=1015 phishscore=0 adultscore=0 bulkscore=0 malwarescore=0
+ lowpriorityscore=0 spamscore=0 priorityscore=1501 impostorscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150025
 X-Mailman-Approved-At: Tue, 15 Dec 2026 13:19:13 +0000
@@ -247,111 +244,226 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Lemans EVK, XBL hands over to U-Boot SPL, which loads the
-TFA-OPTEE-U-Boot FIT image from a UFS partition. SPL_UFS_SUPPORT
-currently only works on the RK3576 boards, which load U-Boot from a
-fixed sector.
+Rename the Kconfig symbol SPL_UFS_SUPPORT to SPL_UFS to match the
+other SPL storage options (SPL_SATA, SPL_MMC). The shorter name works
+with the $(PHASE_) prefix macro, so the Makefiles can use
+CONFIG_$(PHASE_)UFS for both SPL and U-Boot proper.
 
-This series renames SPL_UFS_SUPPORT to SPL_UFS, so the Makefiles can
-use CONFIG_$(PHASE_)UFS, and updates the RK3576 defconfigs and
-rk3576-u-boot.dtsi to match. It then builds the UFS/SCSI core in SPL
-whenever SPL_UFS is set, adds the Qualcomm UFS host controller and QMP
-PHY drivers for SPL, and lets the SPL UFS loader find U-Boot by
-partition name or number.
+Build scsi/ and ufs/ with CONFIG_$(PHASE_)UFS in drivers/Makefile and
+drop the unconditional "obj-y += ufs/". Switch the ufs-uclass.o and
+charset.o rules to the $(PHASE_) form.
 
-This series does not depend on my other series. It is build tested on
-rock-4d-rk3576 and nanopi-m5-rk3576, the two existing SPL_UFS users.
+Update the rk3576-u-boot.dtsi guard and the nanopi-m5-rk3576 and
+rock-4d-rk3576 defconfigs to match the renaming.
 
+Tested-by: David Lechner <dlechner@baylibre.com>
 Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 ---
-Changes in v6:
-- Split the UFS partition option into separate partition number and
-  partition name choices, with no fallback from name to number, and
-  rename SPL_UFS_RAW_U_BOOT_PARTITION_NUM to
-  SPL_UFS_RAW_U_BOOT_PARTITION, to follow the MMC raw mode layout
-- Drop the dead #ifdef around the partition name check
-- Select SPL_PARTITION_GET_INFO from the new partition name option
-- Drop Neil's Reviewed-by on patch 4 and David's Tested-by on patches
-  4 and 6, as the Kconfig layout and loader code changed
-- Link to v5: https://lore.kernel.org/r/20261205-spl_ufs-v5-0-307188d68995@oss.qualcomm.com
-
 Changes in v5:
-- Rebase on latest main
-- Squash the three SPL_UFS_SUPPORT rename patches into one and rename
-  the symbol in rk3576-u-boot.dtsi
-- Select SPL_PARTITION_GET_INFO from
-  SYS_MMCSD_RAW_MODE_U_BOOT_USE_PARTITION_DYNAMIC
-- Drop the "spl: add UFS boot mode defines to spl.h" patch and the
-  spl_ufs_boot_mode() hook; SPL UFS always loads in raw mode
-- Fix the UFS partition number fallback, which was skipped unless
-  SPL_UFS_RAW_U_BOOT_PARTITION_NUM was 1
-- Link to v4: https://lore.kernel.org/r/20261019-spl_ufs-v4-0-61432d0b258c@oss.qualcomm.com
+- Squash the lib/Makefile and defconfig rename patches into this one
+  so every step builds and the RK3576 defconfigs keep SPL UFS enabled
+- Rename CONFIG_SPL_UFS_SUPPORT in arch/arm/dts/rk3576-u-boot.dtsi
+- Drop Tom Rini's Reviewed-by from the lib/Makefile patch, since this
+  patch now covers the whole rename
 
 Changes in v4:
-- Drop the five non-UFS patches (GENI, pinctrl, serial,
-  PMIC/SPMI) to be sent separately
-- Rewrite the cover letter
-- Build scsi/ and ufs/ with CONFIG_$(PHASE_)UFS and drop the
-  unconditional "obj-y += ufs/"
-- Add a SPL_PARTITION_GET_INFO symbol, selected by its users, instead
-  of extending the defined() chain in part.h
-- Move the Makefile/Kconfig patches ahead of the loader changes
-- Link to v3: https://lore.kernel.org/u-boot/20260615-spl_ufs-v3-0-360bceb29596@oss.qualcomm.com/
+- Use CONFIG_$(PHASE_)UFS for both scsi/ and ufs/ in drivers/Makefile
+  and drop the unconditional "obj-y += ufs/"
+- Switch drivers/ufs/Makefile's ufs-uclass.o rule to the $(PHASE_)
+  prefix macro
 
 Changes in v3:
-- Simplified partition selection logic in ufs_load_image_raw_partition
-- Removed spl: ufs: add SPL_UFS_FS Kconfig and filesystem boot stub
-- Link to v2: https://lore.kernel.org/u-boot/20260606-spl_ufs-v2-0-72fed24ef01b@oss.qualcomm.com/
+- Updated commit description to clarify on why SPL_UFS does not
+  need to depend on CONFIG_UFS
 
 Changes in v2:
-- Renamed SPL_UFS_SUPPORT to SPL_UFS for naming consistency.
-- Added SPL_UFS_RAW_U_BOOT_USE_SECTOR config to clearly choose between
-  sector or partition
-- Refactored the codes in common/spl/spl_ufs.c to use helper functions
-  to make the codes readable and clear
-- Add the filesystem support in SPL UFS as a seperate patch
-- Correct SPL_UFS_SUPPORT config name in lib/Makefile
-- Added SPL_QCOM_GENI Kconfig and $(PHASE_) support for GENI
-- Added SPL_PINCTRL_QCOM_* symbols and $(PHASE_) Makefile
-- Added SPL_MSM_SERIAL and SPL_MSM_GENI_SERIAL Kconfig
-- Updated Qualcomm PMIC and SPMI Makefiles to use $(PHASE_)
-- Link to v1: https://lore.kernel.org/u-boot/20260409-spl_ufs_only-v1-0-f7e0e243d805@oss.qualcomm.com/
-
+- newly added in v2
 ---
-Balaji Selvanathan (6):
-      spl: ufs: rename SPL_UFS_SUPPORT to SPL_UFS
-      ufs: qcom: add SPL_UFS_QCOM Kconfig and SPL build support
-      phy: qcom: add SPL_PHY_QCOM_QMP_UFS for SPL UFS boot
-      spl: ufs: add Kconfig choice for U-Boot location method
-      part: introduce SPL_PARTITION_GET_INFO and select it from consumers
-      spl: ufs: add partition-based U-Boot loading support
+ arch/arm/dts/rk3576-u-boot.dtsi    | 2 +-
+ common/spl/Kconfig                 | 7 +++----
+ common/spl/Makefile                | 2 +-
+ configs/nanopi-m5-rk3576_defconfig | 2 +-
+ configs/rock-4d-rk3576_defconfig   | 2 +-
+ drivers/Makefile                   | 3 +--
+ drivers/scsi/Makefile              | 2 +-
+ drivers/ufs/Kconfig                | 4 ++--
+ drivers/ufs/Makefile               | 2 +-
+ lib/Makefile                       | 2 +-
+ 10 files changed, 13 insertions(+), 15 deletions(-)
 
- arch/arm/dts/rk3576-u-boot.dtsi    |   2 +-
- common/spl/Kconfig                 |  62 ++++++++++++++++++++---
- common/spl/Makefile                |   2 +-
- common/spl/spl_ufs.c               | 100 ++++++++++++++++++++++++++++++-------
- configs/nanopi-m5-rk3576_defconfig |   2 +-
- configs/rock-4d-rk3576_defconfig   |   2 +-
- disk/Kconfig                       |   8 +++
- drivers/Makefile                   |   3 +-
- drivers/phy/qcom/Kconfig           |   7 +++
- drivers/phy/qcom/Makefile          |   2 +-
- drivers/scsi/Makefile              |   2 +-
- drivers/ufs/Kconfig                |  12 ++++-
- drivers/ufs/Makefile               |   4 +-
- include/part.h                     |   4 +-
- lib/Makefile                       |   2 +-
- 15 files changed, 174 insertions(+), 40 deletions(-)
----
-base-commit: 3257d2b37be49c8570b31c0f56adfef15671f76b
-change-id: 20260615-spl_ufs-5c2c4eb327aa
+diff --git a/arch/arm/dts/rk3576-u-boot.dtsi b/arch/arm/dts/rk3576-u-boot.dtsi
+index 8db9495c6d4..a075f1e2cd2 100644
+--- a/arch/arm/dts/rk3576-u-boot.dtsi
++++ b/arch/arm/dts/rk3576-u-boot.dtsi
+@@ -81,7 +81,7 @@
+ 	bootph-some-ram;
+ };
+ 
+-#ifdef CONFIG_SPL_UFS_SUPPORT
++#ifdef CONFIG_SPL_UFS
+ &gpio4 {
+ 	/* This is specifically for GPIO4_D0, which is the only 1.2V capable
+ 	 * pin on RK3576 available for use as the UFS device reset, thus
+diff --git a/common/spl/Kconfig b/common/spl/Kconfig
+index 4930ecb0861..c837f831212 100644
+--- a/common/spl/Kconfig
++++ b/common/spl/Kconfig
+@@ -1639,9 +1639,8 @@ config SPL_THERMAL
+ 	  automatic power-off when the temperature gets too high or low. Other
+ 	  devices may be discrete but connected on a suitable bus.
+ 
+-config SPL_UFS_SUPPORT
++config SPL_UFS
+ 	bool "Support loading from UFS"
+-	depends on UFS
+ 	select SPL_LOAD_BLOCK
+ 	help
+ 	  Enable support for UFS in SPL. This allows
+@@ -1650,7 +1649,7 @@ config SPL_UFS_SUPPORT
+ 
+ config SPL_UFS_RAW_U_BOOT_DEVNUM
+ 	int "SCSI device number of the UFS device to load U-Boot from"
+-	depends on SPL_UFS_SUPPORT
++	depends on SPL_UFS
+ 	default 0
+ 	help
+ 	  UFS devices are usually configured with multiple LUNs, which present
+@@ -1663,7 +1662,7 @@ config SPL_UFS_RAW_U_BOOT_DEVNUM
+ 
+ config SPL_UFS_RAW_U_BOOT_SECTOR
+ 	hex "Address on the UFS to load U-Boot from"
+-	depends on SPL_UFS_SUPPORT
++	depends on SPL_UFS
+ 	default 0x800 if ARCH_ROCKCHIP
+ 	help
+ 	  Address on the block device to load U-Boot from.
+diff --git a/common/spl/Makefile b/common/spl/Makefile
+index 9c94e8f143e..9714ada59f4 100644
+--- a/common/spl/Makefile
++++ b/common/spl/Makefile
+@@ -38,7 +38,7 @@ obj-$(CONFIG_$(PHASE_)DFU) += spl_dfu.o
+ obj-$(CONFIG_$(PHASE_)SPI_LOAD) += spl_spi.o
+ obj-$(CONFIG_$(PHASE_)RAM_SUPPORT) += spl_ram.o
+ obj-$(CONFIG_$(PHASE_)USB_SDP_SUPPORT) += spl_sdp.o
+-obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += spl_ufs.o
++obj-$(CONFIG_$(PHASE_)UFS) += spl_ufs.o
+ endif
+ 
+ obj-$(CONFIG_$(PHASE_)UPL) += spl_upl.o
+diff --git a/configs/nanopi-m5-rk3576_defconfig b/configs/nanopi-m5-rk3576_defconfig
+index 88b6d0f9e86..edb71b87a7b 100644
+--- a/configs/nanopi-m5-rk3576_defconfig
++++ b/configs/nanopi-m5-rk3576_defconfig
+@@ -23,7 +23,7 @@ CONFIG_SPL_MAX_SIZE=0x40000
+ CONFIG_SPL_DM_RESET=y
+ CONFIG_SPL_SPI_LOAD=y
+ CONFIG_SYS_SPI_U_BOOT_OFFS=0x60000
+-CONFIG_SPL_UFS_SUPPORT=y
++CONFIG_SPL_UFS=y
+ CONFIG_CMD_MEMINFO=y
+ CONFIG_CMD_MEMINFO_MAP=y
+ CONFIG_CMD_ADC=y
+diff --git a/configs/rock-4d-rk3576_defconfig b/configs/rock-4d-rk3576_defconfig
+index 93faf09962c..96527c3faa0 100644
+--- a/configs/rock-4d-rk3576_defconfig
++++ b/configs/rock-4d-rk3576_defconfig
+@@ -23,7 +23,7 @@ CONFIG_SPL_MAX_SIZE=0x40000
+ CONFIG_SPL_DM_RESET=y
+ CONFIG_SPL_SPI_LOAD=y
+ CONFIG_SYS_SPI_U_BOOT_OFFS=0x60000
+-CONFIG_SPL_UFS_SUPPORT=y
++CONFIG_SPL_UFS=y
+ CONFIG_CMD_MEMINFO=y
+ CONFIG_CMD_MEMINFO_MAP=y
+ CONFIG_CMD_ADC=y
+diff --git a/drivers/Makefile b/drivers/Makefile
+index ff6853b06a2..5fc72932652 100644
+--- a/drivers/Makefile
++++ b/drivers/Makefile
+@@ -39,6 +39,7 @@ obj-$(CONFIG_$(PHASE_)SERIAL) += serial/
+ obj-$(CONFIG_$(PHASE_)SPI) += spi/
+ obj-$(CONFIG_$(PHASE_)SPMI) += spmi/
+ obj-$(CONFIG_$(PHASE_)TIMER) += timer/
++obj-$(CONFIG_$(PHASE_)UFS) += scsi/ ufs/
+ obj-$(CONFIG_$(PHASE_)VIRTIO) += virtio/
+ obj-$(CONFIG_$(PHASE_)DM_MAILBOX) += mailbox/
+ obj-$(CONFIG_$(PHASE_)REMOTEPROC) += remoteproc/
+@@ -77,7 +78,6 @@ obj-$(CONFIG_SPL_USB_HOST) += usb/host/
+ obj-$(CONFIG_SPL_SATA) += ata/ scsi/
+ obj-$(CONFIG_SPL_LEGACY_BLOCK) += block/
+ obj-$(CONFIG_SPL_THERMAL) += thermal/
+-obj-$(CONFIG_SPL_UFS_SUPPORT) += scsi/ ufs/
+ 
+ endif
+ endif
+@@ -125,7 +125,6 @@ obj-y += thermal/
+ obj-$(CONFIG_TEE) += tee/
+ obj-$(CONFIG_ARM_FFA_TRANSPORT) += firmware/arm-ffa/
+ obj-y += axi/
+-obj-y += ufs/
+ obj-$(CONFIG_W1) += w1/
+ obj-$(CONFIG_W1_EEPROM) += w1-eeprom/
+ 
+diff --git a/drivers/scsi/Makefile b/drivers/scsi/Makefile
+index c9af60d5d03..6d1f57bf101 100644
+--- a/drivers/scsi/Makefile
++++ b/drivers/scsi/Makefile
+@@ -16,7 +16,7 @@ ifdef CONFIG_XPL_BUILD
+ ifdef CONFIG_SPL_SATA
+ obj-$(CONFIG_SCSI) += scsi.o scsi-uclass.o
+ endif
+-ifdef CONFIG_SPL_UFS_SUPPORT
++ifdef CONFIG_SPL_UFS
+ obj-$(CONFIG_SCSI) += scsi.o scsi-uclass.o
+ endif
+ endif
+diff --git a/drivers/ufs/Kconfig b/drivers/ufs/Kconfig
+index f174ca0841d..2616d3804f0 100644
+--- a/drivers/ufs/Kconfig
++++ b/drivers/ufs/Kconfig
+@@ -78,8 +78,8 @@ config UFS_ROCKCHIP
+ 	depends on UFS
+ 	depends on DM_GPIO
+ 	depends on RESET_ROCKCHIP
+-	depends on SPL_DM_GPIO || !SPL_UFS_SUPPORT
+-	depends on SPL_RESET_ROCKCHIP || !SPL_UFS_SUPPORT
++	depends on SPL_DM_GPIO || !SPL_UFS
++	depends on SPL_RESET_ROCKCHIP || !SPL_UFS
+ 	help
+ 	  This selects the Rockchip specific additions to UFSHCD platform driver.
+ 
+diff --git a/drivers/ufs/Makefile b/drivers/ufs/Makefile
+index d60440ca119..c2744e32b96 100644
+--- a/drivers/ufs/Makefile
++++ b/drivers/ufs/Makefile
+@@ -3,7 +3,7 @@
+ # Copyright (C) 2019 Texas Instruments Incorporated - https://www.ti.com
+ #
+ 
+-obj-$(CONFIG_UFS) += ufs-uclass.o
++obj-$(CONFIG_$(PHASE_)UFS) += ufs-uclass.o
+ obj-$(CONFIG_UFS_AMD_VERSAL2) += ufs-amd-versal2.o ufshcd-dwc.o
+ obj-$(CONFIG_UFS_CADENCE) += cdns-platform.o
+ obj-$(CONFIG_UFS_MEDIATEK) += ufs-mediatek.o
+diff --git a/lib/Makefile b/lib/Makefile
+index 925cb619807..6d1825028bd 100644
+--- a/lib/Makefile
++++ b/lib/Makefile
+@@ -151,7 +151,7 @@ else
+ obj-$(CONFIG_$(PHASE_)SPRINTF) += vsprintf.o
+ endif
+ obj-$(CONFIG_$(PHASE_)STRTO) += strto.o
+-obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += charset.o
++obj-$(CONFIG_$(PHASE_)UFS) += charset.o
+ else
+ # Main U-Boot always uses the full printf support
+ obj-y += vsprintf.o strto.o
 
-Best regards,
 -- 
-Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+2.34.1
 
