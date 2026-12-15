@@ -1,181 +1,179 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50F00606A32C
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 15:53:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6BBB606A33E
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 15:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Gjg9oqRv;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=bWLa9+M8
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=gzc2HbGl;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EHSSbrbk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 2973C60BAA;
-	Tue, 15 Dec 2026 15:53:56 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cEn_6LdD_mnL; Tue, 15 Dec 2026 15:53:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 62CF860BBD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350035;
-	b=qCKxoKY4sS7JdOxH6w5quAaEbCQqjj4O9qljj31fyQhvyVvInmBeyBrPARKpTq70M/8p
-	 taF9HmzpYPf0JXFy5gMDbU0+fRKlo54DmSkn4V8pVZ+KoxKPGloyNFuy7CR+oN90SOZYz
-	 q6u03e5HMC8CC5/TLcbRq012Oqf0bruLIwgN6EjMIjsgH79eH+STxAcJt5QFh8r/shYhk
-	 ZxPHY1yjSSsEOb6GEZACRdb2Aqye4NDT8LgWeg3h0Si3CnBboWK7Vn224bP2SeO9EN7YY
-	 HJNyEuOqvtDJkgMzjBnD9Riukte+Q6GLxcsfr6J8VqskK0YodtP78NtlojtL76+OTIA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797350035;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
-	 Received-SPF:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:CC:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=GQfGLebt7LYr45cPa+TspmgDrGBQI2cSqGySMe6OkvA=;
-	b=sP2IWl0KglioVY6imdDEkIMGxxm1ResmiDS9QOtGE9Ko87utiu3sDKBpJUYJ3+lQTxsm
-	 3rCWD4NWWvwzeYdiQE5yF158Py9A3lBY0bYYJE1UjBBLNJj0Gs7HXnIRMLJof9ph2Rnbj
-	 6ALy/W//dPoCBqh1Etmv6EiiewAJ1pF3lRkCwe8z6e/l3hGlXrFYhfJv+KsxLgz64YGBl
-	 q+nfZbD7QxVzBYKm+sR4xHyUx50GiEkiBgSJOpUqF7GkuvZDpwBs2XACgIkV/VXzxRPRr
-	 QYPE10eJnc05PLVy5sWS9g5hrjhGu1ROYqQmUSb24Hj421KicVMAF7RX/KxmJqDm0PQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797350035;
-	bh=GQfGLebt7LYr45cPa+TspmgDrGBQI2cSqGySMe6OkvA=;
-	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Gjg9oqRv8J7X+mQ4zHzsfLAOJsE9SuUaHLldK2VF8lgjbGZh3RDttEoWOeb8lm8Na
-	 EEYqcMfly4+5Hv8gWxrPqaYllmbxGcnxvbzi188XsUuv66qJAjzMrHux0qKnU7/QD1
-	 vth37+TK+Z2psVH2RCfqRQbErp3qYtqyqws+e8j1FqtYc2Tok7jET8VLQyxhq12yhk
-	 32bjN+Wykl2LBYtpDS1hDeayJ4MaIbj7NpG8OBnXhFMiCQveY8kn0fSEy9tYpfNhvS
-	 e5DZU3IoixxVRParox4h0FoD/tPVQ2LOphzEzS6OCx337FkJ/X4W2fzzIn59mxC/8n
-	 I1JaQSiR9hHpA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 62CF860BBD;
-	Tue, 15 Dec 2026 15:53:55 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 0540C364
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:53:54 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id DFB7781062
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:53:53 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 59E96810F8;
+	Tue, 15 Dec 2026 15:59:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id A0lNN-jeqC3C for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 15:53:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B128281046
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c200::1"
+ id zTeIy2uZUiea; Tue, 15 Dec 2026 15:59:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E8331810F5
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350381;
+	b=k1HChLeeyyucRy+FhXY3pVRwkd/MkTaoyfgARSk7+1Pm9Jwvg/iDtLrsg2j8waFfntFF
+	 MSxu8B36SZjWrfVkmy7t/+a4V+sPl0tvBHUNxRSuUwt3qy/E6GpweVKy/l4Y+0hj7uOq1
+	 2AQiwlf6lUW5kYqPIaC0YqgEy51jvIO9aIahGKJToICSLYrpmV/w0WhcErEtr0I8ThQVq
+	 3Oq1hxjJ2uNzdN7kiIKzC18pW5IaWZjPg7yan4e2TLDRvMW7qdb22yPSGY9xcdXJn/4sX
+	 PMA9hHbbVa64VJqAQoA9EZ/RhzaC77+J4MujKgl3ZjgHIbvuTn7bq1wYPi9YWzPMUxg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797350381;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
+	 References:Date:Message-Id:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=qI331l5dSj4HM4dnRgDU55xnJWaukpi7XYu/kkoTYNI=;
+	b=BI9g5OVOvjW/ZLXQIBYktY27ih5l3BTd2jw7Ye2WeT9qt0EPJCFj3MyktrC37OMHDwcI
+	 nW+XEonDT6bgwT7ekB1CPR+AFrKSzrGkZ3ra9xY7slRLyNZKZps96iigOD63sMLPU52r2
+	 vWGSS5kLkOzAj0//UM0lxioE/W7s0l3LGH2VN1BPzgWhrS+Ph3u5LnWAurnwo3bpSZZUd
+	 9fA1gUorfRQTfyGwgA1E2X6Obe2Fvlff7H1wW48n+DM3t3hcdzuSKV5uuYrIk1wWUCmUw
+	 yvTcWcu7KGDYVl0gECkEFHhM6jwTQQQTaX2GpqrElh86OUnsNjuj8k4GSzODHe6zNrA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1797350381;
+	bh=qI331l5dSj4HM4dnRgDU55xnJWaukpi7XYu/kkoTYNI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=gzc2HbGly+14CR8RGNComLo+jK7f/j8kGSCertiaRBDNE16LFqkbhqKjHrEEsflTN
+	 EO7xiM8MHqnurHwncNsZ5A9t/ls7Vx8oaAdgc44wmFNVizZqLBTFavhvZVffBZui6D
+	 Ko6Hiz7SFb/p7yvzgV0SluABVHV0xfi+2n8JCdciFGFDAi1K4G4Vx27Vs/EjtFoXUV
+	 zTqDzqeCd+AFWI+1Y2rCnz0cK9uVY+YQEurpgaooFJBO+uTWJwtdnkO7OJChWb1bZ4
+	 Boc8CkTjPDpKtWh/n0dayixY9eOt+/MUN4JxQZD/GQcTnJOvq/PT3d7bNJzgghU+a6
+	 2i3RY3kmUu4sw==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id E8331810F5;
+	Tue, 15 Dec 2026 15:59:40 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7B104372
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:59:39 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 609F440A77
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:59:39 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dNvzGNC9AD6p for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 15:59:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 921BA40576
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::335"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c200::1;
- helo=db3pr0202cu003.outbound.protection.outlook.com;
- envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
- header.s=selector2 header.b=bWLa9+M8
-Received: from DB3PR0202CU003.outbound.protection.outlook.com
- (mail-northeuropeazlp170100001.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c200::1])
- by smtp1.osuosl.org (Postfix) with ESMTPS id B128281046
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:53:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=GQfGLebt7LYr45cPa+TspmgDrGBQI2cSqGySMe6OkvA=;
- b=bWLa9+M8crqQqdQXErUlgqXwqtkFyVXc5WsjGoUvbOldWXo0trVKh0gtk0xR8rqIjXwusemZr1ZPwuaU9xS4CnbSDeI2293O6YAuSm3f6izPF6P47doI0g0uMnLsRW4DOluqbg/oMFCQ4KWbNpWSwrwNo7Ltie+m0+dh2snJFSn0q5U5ac1CDYLilJmBpUlcSf7lqF3zXhPjtjXYWRSgqQQ3ypADg4N1xAgilezI3xs8hnmgTyEzTqJGwuV8wc2Qpos9MusVtVEfaTQV69hDp0xPqbzLg15hLYBSMF7qfORVgJKsTqvhyyrU3EBClDHRRBea4v3rTY6zzo4PLlBe0g==
-Received: from AS4P195CA0021.EURP195.PROD.OUTLOOK.COM (2603:10a6:20b:5d6::9)
- by DB9PR10MB5235.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:33c::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Tue, 15 Dec
- 2026 15:53:45 +0000
-Received: from AMS0EPF00000568.eurprd02.prod.outlook.com
- (2603:10a6:20b:5d6:cafe::2f) by AS4P195CA0021.outlook.office365.com
- (2603:10a6:20b:5d6::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 15:53:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60)
- smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS0EPF00000568.mail.protection.outlook.com (10.167.242.118) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Tue, 15 Dec 2026 15:53:45 +0000
-Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 16:55:18 +0100
-Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
- (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 16:53:44 +0100
-Message-ID: <7db39b7a-9211-4119-a748-18e59b9f3991@foss.st.com>
-Date: Tue, 15 Dec 2026 16:53:41 +0100
+ client-ip=2607:f8b0:4864:20::335; helo=mail-ot1-x335.google.com;
+ envelope-from=dlechner@baylibre.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
+ header.a=rsa-sha256 header.s=google header.b=EHSSbrbk
+Received: from mail-ot1-x335.google.com (mail-ot1-x335.google.com
+ [IPv6:2607:f8b0:4864:20::335])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 921BA40576
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 15:59:37 +0000 (UTC)
+Received: by mail-ot1-x335.google.com with SMTP id
+ 46e09a7af769-86588998470so601527a34.3
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 07:59:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=baylibre.com; s=google; t=1797350377; x=1797955177;
+ darn=lists.u-boot-project.org; 
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=qI331l5dSj4HM4dnRgDU55xnJWaukpi7XYu/kkoTYNI=;
+ b=EHSSbrbkkF/8+dPc+F4Ew815AXTvRiaJ3/y88kZqvv0DM3PZbfgdzPj26MFj79Qwr1
+ 2OvM8dHE0r93WGN/MxWZkk5RDsQeUTnjmwSWhGdg0okzxPTFLS5aU7u7QX2eS1tSu32q
+ GtUdjLChmlJnyO0kf7Li+/2A4NZEbs1TGIYqaLndpKV4PqevKoue0BBKHu/Ml4eiyUlG
+ 2j6Ugg5TkEdLT2eEEBnbNB3lvOD2CADqkpTVKFne+G8zSAipxJrjYjf8qPI8O4SltdRY
+ lGplgHssatKkRG2dnW0SdwhQ3TyjMMOe42rg6caHhZstJ7qjL47Byyj8siglpUeMPUPY
+ JR3w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797350377; x=1797955177;
+ h=message-id:date:references:in-reply-to:cc:to:from:subject
+ :content-transfer-encoding:content-type:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=qI331l5dSj4HM4dnRgDU55xnJWaukpi7XYu/kkoTYNI=;
+ b=KPUunFV7xHjOlJ0mcwI4H0zk6oNs7ihFq7/JT+Lr1QCxD4Z1MeE6ORRY/hKz1oM8m1
+ jXQxyhszylSsYwgfHJnJHIqScGXcvA+KcPfZpU8jdcjUNpiwC/QM2q47bfMo++uyNwys
+ ly8vEPo5PtQUAvqh/nW+UmnM159jOCngq3Uu1vOEkZMDQ03tEbpdo08owxnAOUAE1zd2
+ K4aMGh1HcL/GiszIPWVz22ZGmNT8MqdYVt7CG0pqQI9YIfleGqdrmFePEbJDhVWkwV7A
+ Tq9Nex4XYm26z/EXdKezCVzeG/2n+d8KmO9Wewux3QT/UXniQeXT1EcBAT0KaxLLiWjt
+ O1uA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHXxlFLLKaTAF7V6CgtcMxTr0PAHdlBtnbA9uloCoNpM4L5sFCRyNdVt15dPIkSi/Ovnic3sWc=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uF43FLsYt8XrNrhtgoZ4dkqvoEE07qi3rmg+N1h80yLJtdgCCuU
+ ROyZh1YyEdNwBiX2AJqIY6qLP9Exaf4SwtCt8T5ieEwEWa9fRZDUA9gytz7JW4avrII=
+X-Gm-Gg: AZFdTZcdCujz363NEqrgSzntGwDnvo5P0SNLWOpbpO7PO4gF2psjtYYjGj6+oqYRSCp
+ 6Y1gQxOEIVNXQtYb8Syrvic/I+aNui8xM7Dm+k/AbtYB7dXeR+zXmUmJBbNpqJLvmpAkOnS7p+8
+ b8PkcT4vloLa6/W603BzYixPKJ7NkZGXgpM0jCYwTnblqjHbAex6WLX1ab6PDGWtNGy1Oyxj/rN
+ U8XxTlKRAfIh8d04rhhXqDUG33xmZHOvmIRls2jaHfqMSES4gylj40ElL4jH6HnfdSEUovpEV5R
+ pGpvRA2V2VHiemCS5+cznmt8FGm3WDMLgQokZmsKHEWOQqHgwhZAold0dag1HX0cicGjXapLDkT
+ x0d73F+wDPWPDsBSv/YX0xJknE77le6sKTCmEdVol+fzooogi5f4nju/ALiHIbfEn/hBHYbqR7x
+ Acd3ugZCi3y9eWmp4Vac4zChjvKEzGeg3Lgyu8yUK+Plg6uj1D3bjIh89OX+CtU8eXWPNfesje5
+ 9AZBTtY61fqZ7UttiPwcsJvgKuUxaJHE1IC37zmiOCESVlljnoMZdak9jZA6Xi1Jpevm2O7IAXb
+ IeJ0yfS+QCb/N7iRKfsbFOxoswPDVSUMNa42ZZrtPacJMFth+QpP3j8=
+X-Received: by 2002:a05:6830:4c05:b0:845:8d86:9f7a with SMTP id
+ 46e09a7af769-865798d9a89mr2525346a34.10.1797350377093; 
+ Tue, 15 Dec 2026 07:59:37 -0800 (PST)
+Received: from [127.0.1.1] ([2600:8803:e7e4:500:aace:f8aa:bd9a:c085])
+ by smtp.gmail.com with ESMTPSA id
+ 46e09a7af769-865961dd837sm2193217a34.19.2026.12.15.07.59.35
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 07:59:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] stm32-ipcc: driver update and fixes
-To: <uboot-stm32@st-md-mailman.stormreply.com>,
- <u-boot@lists.u-boot-project.org>
-CC: Patrick Delaunay <patrick.delaunay@foss.st.com>, Tom Rini
- <trini@konsulko.com>, Michel JAOUEN <michel.jaouen@st.com>
-References: <20261127-upstream_stm32-ipcc-c-v1-0-b5e3503ec0cb@foss.st.com>
-Content-Language: en-US
-From: Patrice CHOTARD <patrice.chotard@foss.st.com>
-In-Reply-To: <20261127-upstream_stm32-ipcc-c-v1-0-b5e3503ec0cb@foss.st.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
- (10.75.128.132)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS0EPF00000568:EE_|DB9PR10MB5235:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6dc200b6-971c-4a36-d1c5-08df5ac3999f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|36860700016|82310400026|376014|1800799024|23010399003|11063799006|56012099006|18002099003|22082099003|261009223027099003|261026140227099003|261021121427099003|261102123227099003|261022105027099003|261021123027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Lus3unI54Jz0f6z16LXJDHa9u3Th5zGArjGYQ+F8E8C/1/850Eo6NSkrrvJ0Caf9Ft6fx9JbpzP7n3pGEfpzcZRJ8hJpvc7Mp9W8fkHpCKmhkijQgOdNzHXjDcHhujtc9U7z9ySna2VlL5b3epotHHLftTmziNoH/LQzR8iH/UFy58lJTMYKFjeMrDC9QHwz5WZmvFY4fpN1nN4TahS1Z2D/m2+gAypGNgSIc9/Ka0QRiPzuXdPRbyrWIabsnNJTXQUP4xHw5xK5MxRrYgzEh6qHducqhuCLdw011dQgMLaMCo+amePmEoK1ElNLQx+Sp1yn3gLxR6+SMstMPS/WpH9Wv81STzzwNVyIBCrJoxvYwr1aSNe2/iIpqXVM9p2EKo7x91avEDUB7deHur1cE7NN7chPa8g1ckQ3Mk5egfv3HGSi0W3RorV3MmwL45aG0ayxnbaVZ/Z+VjdHDsheX89+NF6jl7jr6J7fiOPMoj3hL9BQwpsoeI2xmDSAuUiE6lYbPIri4TOdPSP3azJ4i3wgkcKIlaVBbo2e/sgdDfxziDe6Cdi599QsUGEGYw+KpBpJmUzpGZ2yXmbXrHIUgZoY27maWajnZ9Sd7QKiz7pMk/znDLph+8ZBuIz1LsgCHI9lm/HzExVzNn53D7cSO9KqMPTcVQSo5TXWCJW9onp3BHTVRyvmy0UGtfmNAnZSKbeAsyLnNVxy/sZez01Xmw==
-X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
- IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
- SFS:(13230040)(36860700016)(82310400026)(376014)(1800799024)(23010399003)(11063799006)(56012099006)(18002099003)(22082099003)(261009223027099003)(261026140227099003)(261021121427099003)(261102123227099003)(261022105027099003)(261021123027099003)(261028144727099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: h2b6sh7uAuj/dg9ltbNlvfyB2SdjikMAnLm2t1XMjOpsrfulmrz9FR3rz2SvHFoCi6vV8k7A5p9CI184LPy9mjJLR4HW3zoI8gPuiQcVMDXHhLYdMCSAaIAuwhE/f+a56uzlb24GQ+0v6N7r/z2yRNDQv5AM4rwydwvVeFibqt2adUng5xj8Vx4T/3YbokBvTvPIKItdo3r82/bPhzZtp5Pu0obQUeTlvfucIBuvfaIP+W354Q6PDWy/+gCR/wV15UOtveAjRD+q7SOL5JWa+1SxOKkycwtxw1Bz0ZlVVY8U6jELzAZ1YLvjEtf+hPcs2LEVeD1ipyGTmylCtF1xib+9pSsSxTePIEkNOcW0OhRAafE9LsZdvmLoKAiIozuvUV0gjvyWfmJBbiM/JKcu2SpncEjLbwZlmMXxNXDP4HVlrVcEUibpRkIB1NyYY9qe
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:53:45.1491 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6dc200b6-971c-4a36-d1c5-08df5ac3999f
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
- Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS0EPF00000568.eurprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5235
+Subject: Re: [PATCH v3 3/5] binman: test: dummy-rsa-engine: make a stub if
+ engines aren't supported
+From: David Lechner <dlechner@baylibre.com>
+To: Quentin Schulz <foss+uboot@0leil.net>
+Cc: Philippe Reynes <philippe.reynes@softathome.com>, 
+ u-boot@lists.u-boot-project.org, Eddie Kovsky <ekovsky@redhat.com>, 
+ Sebastian Andrzej Siewior <sebastian@breakpoint.cc>, 
+ Enric Balletbo i Serra <eballetb@redhat.com>, 
+ Mark Kettenis <mark.kettenis@xs4all.nl>, Tom Rini <trini@konsulko.com>, 
+ Aristo Chen <aristo.chen@canonical.com>, 
+ Alper Nebi Yasak <alpernebiyasak@gmail.com>, 
+ Marek Vasut <marex@nabladev.com>, 
+ =?utf-8?q?J=C3=A9r=C3=A9mie_Dautheribes_=28Schneider_Electric=29?=
+ <jeremie.dautheribes@bootlin.com>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, 
+ Heinrich Schuchardt <xypron.glpk@gmx.de>, 
+ David Lechner <dlechner@baylibre.com>
+In-Reply-To: <20261210-openssl-no-engine-v3-3-8c7778864ed3@cherry.de>
+References: <20261210-openssl-no-engine-v3-0-8c7778864ed3@cherry.de>
+ <20261210-openssl-no-engine-v3-3-8c7778864ed3@cherry.de>
+Date: Tue, 15 Dec 2026 09:59:15 -0600
+Message-Id: <179735035580.353028.786431553929952216.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=367; i=dlechner@baylibre.com; 
+ h=from:subject:message-id;
+ bh=Jm51LRNDQeDIZDn0618awDEVOhoXAyhnwDipg+uJfFQ=; 
+ b=owEBhAF7/pANAwAKAcLMIAH/AY/AAcsmYgBrIWPY5b5bhD845kpAsaoKS7vXXLUi3ifTjYM97
+ qYei21qI/+JAUoEAAEKADQWIQTsGNmeYg6D1pzYaJjCzCAB/wGPwAUCayFj2BYcZGxlY2huZXJA
+ YmF5bGlicmUuY29tAAoJEMLMIAH/AY/ACaIH/1VxJOKy+3L+2LnpimoibG2ygO0XlAYtjx8KRye
+ LeoKaQmFBZx4q9vdM9eVNtdd3vSmRYKQzHHSZSrqx7OCxgn++XD+zaZ0cKv9igTl8rc9v4fKMP3
+ DEWlL8NzpFOBm/tczIyhl5tghbHB7HbTTPK01ErfW6raxcITJG3nOTr/PGoxgsGDp7tJ9WrSIN9
+ Et0zf1AV6QgGRG9uNpAVEIW2xtPb4Xbhd4ASCvHShji08XhWM1GZR+umD2SQze9UVninwgagmub
+ EtniTXGFGwN5Elw8KqE7vCRTc3MNzw8oh5YZRN9WUsW9bzSe5TQZ9TD6y3t1tzdr5kXI8P1r6cD
+ TmLE=
+X-Developer-Key: i=dlechner@baylibre.com; a=openpgp;
+ fpr=8A73D82A6A1F509907F373881F8AF88C82F77C03
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -185,44 +183,19 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, 10 Dec 2026 22:54:21 +0100, Quentin Schulz <foss+uboot@0leil.net> wrote:
+> Engine support has been removed in OpenSSL 4.x, so this won't compile
+> anymore. Just guard the whole engine code and make it a stub for OpenSSL
+> versions without engine support.
 
+Reviewed-by: David Lechner <dlechner@baylibre.com>
 
-On 11/27/26 17:57, Patrice Chotard wrote:
-> - fix "st,proc-id" property typo and index.
->  - make clock optional.
->  - add of_xlate callback.
-> 
-> Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
-> ---
-> Michel JAOUEN (2):
->       mailbox: stm32-ipcc: support ipcc probe without clock
->       mailbox: stm32-ipcc: fix binding issue
-> 
-> Patrick Delaunay (1):
->       mailbox: stm32-ipcc: add stm32_ipcc_of_xlate
-> 
->  drivers/mailbox/stm32-ipcc.c | 44 +++++++++++++++++++++++++++++++++++++-------
->  1 file changed, 37 insertions(+), 7 deletions(-)
-> ---
-> base-commit: ee1b3477e3af6af1ae9b8f98bc84d2cc6f32a3a6
-> change-id: 20261127-upstream_stm32-ipcc-c-1dc577d2a688
-> 
-> Best regards,
-> --  
-> Patrice Chotard <patrice.chotard@foss.st.com>
-
-For the whole series
-
-
-Applied to u-boot-stm32/next
-
-Thanks
-Patrice
+-- 
+David Lechner <dlechner@baylibre.com>
