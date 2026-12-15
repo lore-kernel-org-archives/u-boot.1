@@ -1,122 +1,125 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADE6B606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDA49606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uleqiYAf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpxpR+RN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=i6ez7zZO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFuh/aPz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 88FE260BA9;
-	Tue, 15 Dec 2026 13:19:42 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id A720A80F41;
+	Tue, 15 Dec 2026 13:19:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 70vAIckzCWcp; Tue, 15 Dec 2026 13:19:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C8B2C60897
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340782;
-	b=U5kcvvyIoWIZnp+L3vkC5O2UQF+1WOZb2vZ+h7LctKbq87W8QjLlZxMBR1e2OlJxnbfB
-	 OD27qBX17yo97e4ZUKqIAXOVXX90NwaTp30DmZRNrgr3dmIUZ3q8GwI/ky62QV0cGs481
-	 lKEzOvwsqra9PnwzVtNIr+WwvZCVZWBRG5TF9KOcKpeJMpOtLbzQJBJdgQh/bXA8sIMHW
-	 VzbfrHbUjDQWe+bPAALczhncLkaFZoYaQvzCEn20rMtAojXxGS6Pn0luQL534w8l9z1Pw
-	 XJ+TsDJZGO0yfFqTXrH1F+ZDAlAuKmAjUkS4UfyjXWbMfXik6QOuErMezHUlfed2U7g==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id k17J5Iqv8D19; Tue, 15 Dec 2026 13:19:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6C5198108C
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340783;
+	b=ZtBs/qGDxaiCnvzRUcsM+xpAVQP5uu47JIHBix6ecny3zrOG2ILda0QDrgOGtmPdPuW2
+	 XJiMdb0v9D+rYBggqbGu76JHBIhJR536pXGoeZUBu9+oZQWM63BY77hTnLHOa6nW4XZcs
+	 gY3l42Fg4QkmfxZ8U9lf+GZ7TzFkHtxVjSzF4dIxEC4wJr6omP7a+cLgweshU7CJ/ljEc
+	 P+8Gj/IB8pPLRnvCKMW24SV2ONluX+e895pjanZIKXI0RNhaa+h0izQBI4C9wzb2+pra6
+	 XFL+re2zaJ+ge13idYRIa+s4TECIl7yyGM8CAz+XA3t+nHIy415CXuIjArYPy6h/y0w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797340782;
+	c=relaxed/relaxed; t=1797340783;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
-	b=Mm/B014FxQZLPW3aY3670QI8yvzOQKfqbPzJ2gm7KbA+a30ccb44JRVfp69xQGwyr8tK
-	 rexfopFBuhPltaVTi0cM9A7uYAsWCb7sREuSe971r3Ebi+1wTdfrMJzPoA1lXiZKlFP9/
-	 Lw4QiByaNen5SGa33dCjNcJbPSx+jBK6lvQGZ8Wzr6q+23xWC8agOuksiBgk6yRTxneSo
-	 Wx9X4cIz65Ol7zx9MKnXFRfSIhJWkaqmhV+icBlCdPL7Fv6df0Sbv2mBN8lA4dACJlsXq
-	 UP/cvEIVUuSdlb/BWwH9oOFqFBiGoSFGHQxmBA1R5zQML+Uq192RAuFm+YE9IH71BBA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dpxpR+RN;
+	 Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=DDdN5MBnizqEx26gUwS6Nklu6JnRg2hLW3gImHgyCLA=;
+	b=lCIUgz0eXbL4AFtqFvxZ33itqhLbUDzR42AOBww/8cMqHzzvov4vbk4ckUw2ZTLlP7w/
+	 ihpat0X5FfFrwk9zdZXJUgDeFBCjTcaafPP3+3Q28dBT+lzC2ztnDLWqLeOYiFUYVp8Ye
+	 pSUIf/C/IxVOLZbvzv7iWUFFQd0RkdSgmG8r7ogTN6DHks9JNEgz80+uRiKnQKA0phXCe
+	 waJhrM46V/zX+V/lXxU+PUhNdj8xTLYNs+2PuHFE5Mdo6+FR+G0xUTOap/zTtfRKMiP8y
+	 Fxu1y7VGK7inCWbBFOubL/X4zREAiCvhSlnjh9isIboAfF4a3MwId6J/T5acKze7iDw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797340781;
-	bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=uleqiYAfdWYMdyB0xzUSbwP6JO5AFv4AzqKQAWCUQYH3h/pqd7YrdCjMAtBxV0c3W
-	 7rE0UqwKw3Nnob57SlBiv3rY7tgRIW9sJKOl16B6v67CHfzwJzQXLQgTQSmB4LOe0w
-	 63CKiacUj4s5fxzsak8BSykRwq+Zo73VCKMGaFiHxOqalrtca2izwOOhG9nS1G+3ev
-	 mPm38Jd/UpEEETZio6fWaM6FCKyxEVcBavMxVUzXSYyneXUnOC2xw9v6P/V9SI3KMh
-	 pX4qkvUVQYA53aYI81QHzsXT6BSCSKXwhtxRrGNPcVOS0CEC0CTce0m2vbiHUd0gmA
-	 oYxw1Nctejxlw==
+	d=lists.u-boot-project.org; s=default; t=1797340783;
+	bh=DDdN5MBnizqEx26gUwS6Nklu6JnRg2hLW3gImHgyCLA=;
+	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:From;
+	b=i6ez7zZO/fRtNAx0c5LQRK8Ox7mRwUq7GpL7pyYOXKSlyH6QRECwznB2cXnn+3OJc
+	 9uRQlnKgQvBo1J/seupZc/klFBZCtPWjpp1cUu9gbJjUT35V0hgbecCBO8e/JcT3Pj
+	 XPzBTAv/ZeY5r8CfOjPBIVKmO0A5RN85ZJRpHgPuI3oJMQ7r8thxlyxghWPznriFBH
+	 2eqJhBhzt7rPSIGqze9v89DDOPTYI1Cwh0P14dawZf1g317NgnjvknXw25T969X2ok
+	 VpWZlDY3opvPregl3+Jc576Li5zBb1D9FoZGPCCnTKJylKHuGE/zUi+fWBAnFZNo16
+	 h1RvLEBBtHkew==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C8B2C60897;
-	Tue, 15 Dec 2026 13:19:41 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9521D4AB
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6C5198108C;
+	Tue, 15 Dec 2026 13:19:43 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id AE798F3
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 86E0260868
+ by smtp2.osuosl.org (Postfix) with ESMTP id 915E040594
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ZRdNhPtZwyyt for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9F0DB608AE
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id p-tKyGxv5Glf for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 13:17:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9E057403DE
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=dpxpR+RN
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 9F0DB608AE
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:03 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=IFuh/aPz
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 9E057403DE
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id AF51B62434;
- Tue, 15 Dec 2026 13:17:02 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E495660176;
+ Tue, 15 Dec 2026 13:17:01 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id AF7A91F01569;
- Tue, 15 Dec 2026 13:17:01 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id F33111F00936;
+ Tue, 15 Dec 2026 13:17:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797340622;
- bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=dpxpR+RNPnSWfNFyvUEiXBLPpLXJS6Ee48o6A/w/Sbbn6RI37OrPfL3krWOn8g6Ck
- U5I1sSpWi3OXdwgPtCKTru5FjR9RFceN+E4XCf9eq1rQZW97S3uc1fP/I2dIKkJTZm
- vTaMoAlZJFPXyYXPRQuTshtLAsbdReEfsFPRcAKMivS3Oq7Qdnd+xKXlkzo3RNMPKw
- 4SnwBb1TDNTiU79PyK9T7Xx8ptz/i0ZBT5gLLJW6CoFSXd5BuFy6+WUCtj8R8nuIsm
- 767IiQzc7vTFjk64NeCp2Rqg0q37dO8RgAEUx+P1JaZp30yNjLfw9KXU95iGAoK0rh
- hrPCEPOtED1SQ==
+ s=k20260515; t=1797340621;
+ bh=DDdN5MBnizqEx26gUwS6Nklu6JnRg2hLW3gImHgyCLA=;
+ h=From:Subject:Date:To:Cc:Reply-To;
+ b=IFuh/aPz1NfABcpi/8yhcodnmWkMU8kpCKTLY/qEtMHEsT6Rs94Sra5MZdbzqBmie
+ XpBiksF920PBH8wQidFCFThjOu2x3K6c1Dua+mxcg+u7FPDfuQKL5NKL4T9bujkspT
+ SrsOdqH01qrH8LWgXEoJtwifYSYAjaopYm2Pg9DCwUVu/EydtHIMQysNaW05cMFJEF
+ oas1G47mPDxjvxNVJhKocHfLwhvulvUg9PLuQ/MWnbA5TIVkc8CBZ5wgRfnA1flJaq
+ FOD0/zZ3UwhUO4fv4HobeNqweDQmJAUr5jg02+jR+kffSBpT4/jWmv8xVLzMAiKXI/
+ N8HA2l3/Y6+Tw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 3B91A54174;
- Tue, 15 Dec 2026 13:17:01 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 5420F54164;
+ Tue, 15 Dec 2026 13:17:00 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:16:27 +0100
-Subject: [PATCH v2 04/18] test: expo: Test menu wrap-around
+Subject: [PATCH v2 00/18] expo: Add menu section headers, wrap-around and
+ colour control
+Date: Tue, 15 Dec 2026 14:16:23 +0100
+Message-Id: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-expo-colours-v2-4-1e92e78a87d6@protonmail.com>
-References: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
-In-Reply-To: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNSw6CQBAFr2J6bZuZCUJ05T0Mi/k00gZoMgMEQ
+ 7i7gGuXldSrt0CiyJTgflog0sSJpdvAnE/ga9u9CDlsDEaZXCtdoMuQ5l7QSyNjTEje2XCtggv
+ WwrbqI1U8H8Vn+eM0ujf5Yc/sRs1pkPg5Lie9e//rk0aFWXGzXuVU5Jl59FEG6VrLzcVLC+W6r
+ l9+IpD7xQAAAA==
+X-Change-ID: 20261017-b4-expo-colours-ecbad5fdbdaa
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, Simon Glass <sjg@chromium.org>, 
  Anatolij Gustschin <ag.dev.uboot@gmail.com>, 
@@ -125,17 +128,16 @@ Cc: Tom Rini <trini@konsulko.com>, Simon Glass <sjg@chromium.org>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340619; l=3491;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340619; l=3356;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=UFnmjQ5XFNwskcIkaODo7XYqg8xWzmq57cU94ng/7/E=;
- b=bKF5PDexJJr4LvG136aI5dLGfJ/s6aN9ytmeq1wKpkbJbaRfyzMOa3HybSF2Mzd07IOgWvaqo
- cSYvlRaGzZgBXwQ2CDu/2ZR8VZknJYTB8G/l56Jw5SINXfT+MycFmC+
+ bh=w5MnrSlFkkia+NEoCLW7aCwEZYi2J8SNXLC39pTNMhE=;
+ b=TYc9UgJXtg5zmu2Bn8G9b568lUFEop05N8Kh0JGWnmI2jfljChTwbYRDv+0L6cPkBg227rKPv
+ ivTQTFqL1ZlCuNO2L81PZnLR8s2gs0fGk31LC2RVH9/GuksYOGvRbXG
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
  with auth_id=594
 X-Original-From: Petr Hodina <petr.hodina@protonmail.com>
-Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Tue, 15 Dec 2026 13:19:13 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -155,100 +157,77 @@ X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Petr Hodina <petr.hodina@protonmail.com>
+This series extends expo with a few things a menu-driven UI needs:
+- section headers in menus
+- optional wrap-around when moving past the first or last item
+- control over colours
 
-Add expo_menu_wrap() to check that the highlight stops at the ends by
-default and that with wrapping enabled skips the section headers.
+Colours can be set for the background, the highlight, boxes and text objects
+including RGB values via a new video_rgb_to_colour() helper.
 
-Check it's also skipping the section header and that scene_menu_set_wrap()
-returns -ENOENT for an object which is not a menu.
+Each change is opt-in and leaves existing behaviour unchanged, and each
+comes with a unit test in test/boot/expo.c. Drawing and layout also follow
+the rotation of the display, and the new calls are described in
+doc/develop/expo.rst.
+
+These are prerequisites for the phone boot menu which I sent earlier and am
+currently refactoring to use expo. So it's split out here to ease review:
+
+https://lore.kernel.org/all/NlOWu7YfEood1y_dXWzpWRLsMbAPbeVaGxRJ2tfzoYVnA_cNMxZgfBlUX3nZMgiuOPjZanYAWFkYQjn14S487oMfoRpmTcAaiNKg7jcWf08=@protonmail.com/
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- test/boot/expo.c | 71 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
+Changes in v2:
+- Put the menu patches first, then the colour patches
+- Add video_rgb_to_colour() taking 0xRRGGBB, so no separate helper is needed
+- Use vidconsole_push_colour() for text and highlight colours
+- Use a single colour type and value for text, instead of two flags
+- Add menu_step() in the headers patch, reject a key ID on a header
+- Test the framebuffer contents and add tests for the text colour
+- Only touch the video device's background when expo has one set
+- Describe the colour calls in expo.rst
+- Add a patch so that boxes and highlight bars follow the display
+  rotation as on a landscape panel used as a portrait screen
+- Test that the layout uses the rotated display size
+- Check memory use in the background colour test
+- Link to v1: https://patch.msgid.link/20261017-b4-expo-colours-v1-0-479ac06e7642@protonmail.com
 
-diff --git a/test/boot/expo.c b/test/boot/expo.c
-index 4768cb96ecd..db79081a84e 100644
---- a/test/boot/expo.c
-+++ b/test/boot/expo.c
-@@ -955,3 +955,74 @@ static int expo_menu_header(struct unit_test_state *uts)
- 	return 0;
- }
- BOOTSTD_TEST(expo_menu_header, UTF_DM | UTF_SCAN_FDT);
-+
-+/* Test wrapping around the ends of a menu with up/down keys */
-+static int expo_menu_wrap(struct unit_test_state *uts)
-+{
-+	struct scene_obj_menu *menu;
-+	struct expo_action act;
-+	struct scene *scn;
-+	struct expo *exp;
-+	ulong start_mem;
-+
-+	start_mem = ut_check_free();
-+
-+	ut_assertok(expo_new(EXPO_NAME, NULL, &exp));
-+	ut_assert(scene_new(exp, SCENE_NAME1, SCENE1, &scn) > 0);
-+	ut_assert(scene_menu(scn, "main", OBJ_MENU, &menu) > 0);
-+
-+	/* header, item, header, item */
-+	ut_assert(scene_txt_str(scn, "h1", ITEM1_LABEL, STR_ITEM1_LABEL, "A",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr1", ITEM1, 0, ITEM1_LABEL,
-+				 0, 0, SCENEMIF_HEADER, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "l2", ITEM2_LABEL, STR_ITEM2_LABEL, "B",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "item2", ITEM2, 0, ITEM2_LABEL,
-+				 0, 0, 0, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "h3", ITEM3_LABEL, STR_ITEM3_LABEL, "C",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr3", ITEM3, 0, ITEM3_LABEL,
-+				 0, 0, SCENEMIF_HEADER, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "l4", ITEM4_LABEL, STR_ITEM4_LABEL, "D",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "item4", ITEM4, 0, ITEM4_LABEL,
-+				 0, 0, 0, NULL) > 0);
-+
-+	ut_assertok(scene_arrange(scn));
-+	ut_assertok(expo_set_scene_id(exp, SCENE1));
-+
-+	/* only menus can wrap */
-+	ut_asserteq(-ENOENT, scene_menu_set_wrap(scn, ITEM2, true));
-+
-+	/* by default the highlight stops at the first item */
-+	ut_assertok(expo_send_key(exp, BKEY_UP));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+
-+	/* with wrapping, up goes to the last item, skipping the headers */
-+	ut_assertok(scene_menu_set_wrap(scn, OBJ_MENU, true));
-+	ut_assertok(expo_send_key(exp, BKEY_UP));
-+	ut_assertok(expo_action_get(exp, &act));
-+	ut_asserteq(EXPOACT_POINT_ITEM, act.type);
-+	ut_asserteq(ITEM4, act.select.id);
-+	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM4));
-+
-+	/* and down from the last goes back to the first */
-+	ut_assertok(expo_send_key(exp, BKEY_DOWN));
-+	ut_assertok(expo_action_get(exp, &act));
-+	ut_asserteq(ITEM2, act.select.id);
-+
-+	/* make the last item a header: now only one item is selectable */
-+	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM2));
-+	scene_menuitem_find(menu, ITEM4)->flags |= SCENEMIF_HEADER;
-+	ut_assertok(expo_send_key(exp, BKEY_DOWN));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+	ut_assertok(expo_send_key(exp, BKEY_UP));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+
-+	expo_destroy(exp);
-+	ut_assertok(ut_check_delta(start_mem));
-+
-+	return 0;
-+}
-+BOOTSTD_TEST(expo_menu_wrap, UTF_DM | UTF_SCAN_FDT);
+---
+Petr Hodina (18):
+      expo: Add section headers to menus
+      test: expo: Add a test for menu section headers
+      expo: Allow menus to wrap around
+      test: expo: Test menu wrap-around
+      video: Add video_rgb_to_colour()
+      expo: Allow a text object to have its own colour
+      test: expo: Test a text object with its own colour
+      expo: Allow a text object to have an RGB colour
+      test: expo: Test a text object with an RGB colour
+      expo: Allow a box to have its own colour
+      test: expo: Test a box with its own colour
+      expo: Allow the highlight colours to be set
+      test: expo: Test setting the highlight colours
+      expo: Allow the background colour to be set
+      test: expo: Test setting the background colour
+      expo: Take the display rotation into account when drawing
+      test: expo: Test the layout with a rotated display
+      doc: expo: Describe the colour calls
 
--- 
-2.56.1
+ boot/expo.c                  |  49 +++-
+ boot/scene.c                 | 129 ++++++++++-
+ boot/scene_menu.c            |  75 ++++++-
+ doc/develop/expo.rst         |  28 +++
+ drivers/video/video-uclass.c |  32 +--
+ include/expo.h               | 114 ++++++++++
+ include/video.h              |  10 +
+ test/boot/expo.c             | 518 +++++++++++++++++++++++++++++++++++++++++++
+ 8 files changed, 915 insertions(+), 40 deletions(-)
+---
+base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
+change-id: 20261017-b4-expo-colours-ecbad5fdbdaa
+
+Best regards,
+--  
+Petr Hodina <petr.hodina@protonmail.com>
 
 
