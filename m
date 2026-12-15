@@ -2,150 +2,174 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69761606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:18:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A42BA606A321
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HnWrFN6U;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=LyRxtu4Z
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fs1wPkZV;
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=NQmrgGy1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4583660AF6;
-	Tue, 15 Dec 2026 17:18:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3831060858;
+	Tue, 15 Dec 2026 17:27:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kG-Dc5MvuJRf; Tue, 15 Dec 2026 17:18:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 82565608BB
+ id 86lW9BJ07OvF; Tue, 15 Dec 2026 17:27:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 248BB608D1
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797355080;
-	b=emYKTo7SotTSYwIEl05UvTj2uuASxeTXj/GADa7HD2EsafQxZD9WvmyHPJgLzyu+Pz0Y
-	 rnyw/IomcPcowz/vUf6El85LWDYa5I+8NpCxV/cqZ0MhxdEcUc+zRigYG1cjadyXPqw3V
-	 uEQW0ZfsUSYCuBNSuwFyrbRAClgiQFZ9t8LLLKdxzcEfxuTTXqszQdkxGYt8qzP5bF0fH
-	 lhEiPsGyppWgP9skikd1pzMoC46aw//287ks3uEbpxYsT+j7/129iZ5F+0CfHIbYheXsn
-	 FvKUFllj7Si3+p7homaBfU2Hf31M+YU6/bIo0tVgRqgkANSHncGx4whfY+bpZAWsOVQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797355663;
+	b=GX4fNShrk7LuVGiPCeEpdtLKXJjh28a0qdL49U2sFQYND4JxHiZnbyBqBMPpINH/mwkC
+	 BdDTIsLbfVAVZhRuhbfK33n13rymnsCrdNVd9tj1o09Hd9kW0jGAJ+MCyxD3pjKTH80LB
+	 ZFkKtqnawD+6Ld28RZi1xJ2o4bLDWLPBCH/UNqKGK7VS4zNOCXGzKRdKDuJJtyGWJrui5
+	 VbNllG0PjsM0P801P5Gh6wRbGaAEhUkjPUeUnyttZiMhpWy053MI6DxGE6PfnMKogYjsx
+	 cDr+83kG7Dm+pXBT+GdxQy9IOm2R3ZzsxIMZBT7QCyAfyfPxGQ+ZRzI5XBVDoL21cOA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797355080;
+	c=relaxed/relaxed; t=1797355663;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
-	b=JH6QPCvCByA/0avSw0aA/M9W48WkKHwX9ZehYcrj7xTxeQSpINYHRDOcFV7Kupz8ecJe
-	 ikriQFSaTEVEM1y06F8Ai1NsdDFcdW/Pbgn/tFeOUfapbn0Cdz1YJZFXAtFKoJVxTjqLi
-	 TM+Db4sQ2zx+uNPYLz1HEh4RVIceHYheyPPEaH7bYvSjgTFvQi3u4Tcy+R1YOS1Ke4oYx
-	 uVEgOBs9xMaG+ZEZ2FMsFs47t4gJDKrh7FUhP1dCoBjN3kGxrclkJ4/8U6qDZnQuCVkYF
-	 r9dxar+EMnxhprG7ZHbG5teBxpHMcyKcSm5+y1Cn/7mofqb/onK/CJ4V6nZA0KbUQ9A==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=eA1LoCUxrFEhBm4iyvGaW/0L5lWAHNALfCy7D1r3FDA=;
+	b=ChKcZ/PMQ8vof9ldGkLCmUoKFuThY/ICLumVaTFq+I00Nz25rn24yZ+MSAR5bFobRM11
+	 q0X0oUf2SitVYYlt2NQ0WcgCe7rIiXH77eEQAB0j0fcjjLqEi0LUlU8/NC+Ro2ClIthuU
+	 ALnKYFNAErtLLtjqVDsc4pi7M0rXXMWISvtGenug0cv7xZdSwF5M7YlfXbonfqSnARTTq
+	 GTueu8/KDnYHKrldmBPwc6LLBgtShhpU6V6NwIKLbcUdYpMw5NUuEn7u3ZIPcrZrGcSz0
+	 oRF4i5ySxubILvRON3vysnEDlND+DtRHIBFuZLCAFvCQYyhM85w4vmg6Ng29H7Ya/PQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797355080;
-	bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797355663;
+	bh=eA1LoCUxrFEhBm4iyvGaW/0L5lWAHNALfCy7D1r3FDA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=HnWrFN6UPlgsErrkql1y4fiIb0tAULcMwXM2aUt0JJzxHU/psSsADAG4bzLn4J4Tr
-	 ws2HJxJcWcDnu85OoBe8SBgzGiZi/6PjZMC4r1xVzt4duubzdcBlPOKWhtS6kqF1ni
-	 /j+b9R6PcD2IdoO8V2IotsHPaKYAtBmq/VhJSMpXKm0DyeSE3WYEMsrOPRjNn38glH
-	 eEWtOvq8vLXkv2Vu+2zpIdwT/G93KlVEdLH8iCcP1xPb4tlbv5olWe8Ta3BrID8iKB
-	 pxSXWX7oitmJu3Cg5+G/hn6KN/qCN5ly7IT+gePnRuDEGHGup4Yinz/L6pac8vXN1y
-	 RxIbv3wqR9+bw==
+	b=fs1wPkZVMUWeRN+pCsKJfuukVKL0gqjUNfkZpSM4BIZ98HtHLvNd3J61Ng4Znb/9m
+	 F0V8qDmVBXRNasMPdI56OdblFjSxYCGGkZmHstj0jmPdXtQMGwcDsF+y/aqyQIV492
+	 NwbwsC9gQpM/foD1JNW2mdc+rDNCpeqGuYns2W/sj5AWLzJ0+1prSXdyoORTDtbw2P
+	 kRUCxQZ0dDPq3LTZ6Xfwf3X9F1N7xIZHtl9hN2Ywq51ECua/ofDrC5/qv6v84RM6sT
+	 ZY9ZxcSQHNe8XBXVrfNwWezKsKXmbDkJbONyF5IdNv06ypliCneSMg1x7aUZAPj/BG
+	 fE+9jsbPdVyjg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 82565608BB;
-	Tue, 15 Dec 2026 17:18:00 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id AD1A5F3
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 248BB608D1;
+	Tue, 15 Dec 2026 17:27:43 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B801A364
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:27:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 9ED2640580
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A85DE811DC
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:27:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kkpjout-S2TD for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DA9794057D
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::c2d"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::c2d; helo=mail-oo1-xc2d.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=LyRxtu4Z
-Received: from mail-oo1-xc2d.google.com (mail-oo1-xc2d.google.com
- [IPv6:2607:f8b0:4864:20::c2d])
- by smtp4.osuosl.org (Postfix) with ESMTPS id DA9794057D
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:58 +0000 (UTC)
-Received: by mail-oo1-xc2d.google.com with SMTP id
- 006d021491bc7-71ad099391dso675426eaf.3
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:17:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797355077; x=1797959877;
- darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
- b=LyRxtu4ZFloVK0TbZcHsa71jmlg6KTn0hkHPtI8hXDyMutCJN/kc2Cu/344pJrxBGZ
- 0+KzsUxyYjFrJLdBG3rOP+jzVLirQ3Zo7qVziGkMt/Kvh1VdUI73bHCnJCMru2WG4Q3w
- JtbgM5iA1rwKOhav2ZCci/dTP5S/9qTmzk14k=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797355077; x=1797959877;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
- b=aCkFdX5xANRB0U88pmPsGDJnvUU+hCMCtptfyq47ZCWpoTc1RZRaEY6u80TyOL7B/B
- J9ot5tO+5nbhK+MpZpH+9/u+DsoIv1TDy+ZRQqo0mYoWFyEuUx5GQBMY5Vx7Y+r9xuDH
- F3hlOP9/ITzbFfSY6aBxV8iZedJirGGQon7wivisW7WUyR1iYvAl9E0quoDsPM0lxeub
- 3tSgfwTNsTPXgqohgRkXkda3fhCvbYdq9vUQ7T1l3gETN6lKUnhR3TH+Qe3Gi/HCzS0+
- EcjMoJh2Y9b0ICuiIHzQEtd9MN54Z3h/c+Ps8Mdvm37E6aU56VhEVbd9V4mLJIhA7kbu
- OE1w==
-X-Gm-Message-State: AB4q+uEObwZvsWLj3nHDNgNozzR1dBEi6coi8tuQsfp5sHWZ3LGh2sbB
- UrSfUBXX9gGmCacmvOknNoQ3ZMm05oUBQlOFK4v3f/wOXVrdg1wUMwOMJtVSkHUXzYU=
-X-Gm-Gg: AZFdTZfHTGa/qeGBqVn7NNg8B01BHKMdiLEwIDiJNnxXGutCHCwNQKWI70EHG2PcwuR
- j5KpAcaoomaV0LYaAsL29KlvPAQNFKyZJO/UQ/QkoQUsDSZwQVxXCh2wZDQaCMvf1gwK4oR56mn
- NZs6/zl97ylJNELWbcFMsxOJiL/ZGcTClHFXdfYC8Lp0YEQYd7KgcOdrrbfXlW3ThPWyqre9jdN
- cnFYDUyABKhaxy7eEuJL45CuS+I25LHIUv+ZK9l6T4BcKajzjKiD8iYOeo3E5FaFdXuZ4jKbPP/
- 86d6gV6+H0nK/39puqVvvsMuhV7KJ9rAlzgtV6/bJbVp2xFlVpA6JmO+UUq9FmIApt9NOq63ji/
- H0huuKoL/LqBFDoQkSNO+s3/J9ZDNkfCVylvX/VW++8Yp0+iD9aEaR94yeXABMF/lZ96vT8b3Sl
- TKAPekO3ZHaxt9hKEl9sgZ1MiICGuTloxLgToOYCFjnhcBD1wqTx1CtUkDljoGATWS9eBKLp0S4
- xEURpt39b1a7goBTkLXKm3j2aea2IJp76JRgwUTSAeT+QAiGGzPIMb0v9W7+JntjPcTEVcFeyFF
- GFcDf1H+5appdKIKRTlD9R+EzxX8WXEDkLyQCaLYTJau395LFrJhABrBBXuosy9hgssbis6Fvk6
- 9P4We9oy785kauJgbUYLYy/h3hqr5gEdvLP9bPPqm4hT18xxDapdKsGl6pvrZ20ibJ24mgG5Hj1
- HLtznFfxF8aSGMu2ZQbFas3gWuhuZXLy93YpAcqna4mH0jtxMLh8kH
-X-Received: by 2002:a4a:e0c5:0:b0:71a:ef4a:8693 with SMTP id
- 006d021491bc7-71dfa0ea744mr1795304eaf.21.1797355077412; 
- Tue, 15 Dec 2026 09:17:57 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-71dfa3ea9a8sm2260228eaf.14.2026.12.15.09.17.56
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 09:17:56 -0800 (PST)
-Date: Tue, 15 Dec 2026 11:17:54 -0600
-From: Tom Rini <trini@konsulko.com>
-To: Quentin Schulz <foss+uboot@0leil.net>
-Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
- Jiaxun Yang <jiaxun.yang@flygoat.com>,
- Quentin Schulz <quentin.schulz@cherry.de>
-Subject: Re: [PATCH 0/4] CI: skip fewer tests
-Message-ID: <20261215171754.GP3263933@bill-the-cat>
-References: <20261204-ci-skip-fewer-tests-v1-0-73888fc35b8d@cherry.de>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n8Hu2IXgRh6G for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 17:27:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E3F7C811D1
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a01:4f8:201:9162::2"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:4f8:201:9162::2;
+ helo=bali.collaboradmins.com; envelope-from=arnaud.ferraris@collabora.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=collabora.com header.i=@collabora.com
+ header.a=rsa-sha256 header.s=mail header.b=NQmrgGy1
+Received: from bali.collaboradmins.com (bali.collaboradmins.com
+ [IPv6:2a01:4f8:201:9162::2])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E3F7C811D1
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:27:39 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+ s=mail; t=1797355656;
+ bh=sIX4ED8jimPcHyaJ4Osj3Cvr/N4vcfbr6FrgXTjZGBc=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=NQmrgGy1gv6Go0ymxb1mO24y708ipS9uv/t+Y4D1grjGxzNOrdS9friaMB/R2DYGv
+ XP/VAFtqMU//X0NJMlJ1jQtUZwpVhS220NaqG5e+XP+5QLoN5nrl6Jmg2fwt4bCTLg
+ X5qHO5g6dA1IthALoXGeXPNJWi15UyExlEShPKxcfYzfO0/nm4NS6T8ff/LyTgbjIW
+ /I/v0LQESIhtt5gqD58nVEc5VSrYlnHtrj3HIuf5ojUj1Xm0RY2l8d8jCkWQbFiX7+
+ tMM+ZWfwtIDiWLJmnAP9qfDcAy8pxLeRASNi+0qVklQN9d6ZNMQ/5XfAE5FGWO8D2v
+ rHgPh7vAXSE8Q==
+Received: from [100.64.1.83] (unknown [100.64.1.83])
+ (using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+ key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+ (No client certificate requested) (Authenticated sender: aferraris)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id C142B17E034F;
+ Tue, 15 Dec 2026 18:27:35 +0100 (CET)
+Message-ID: <2a06b211-1952-4567-ba7e-7e652a3c64bc@collabora.com>
+Date: Tue, 15 Dec 2026 18:27:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="w7qyc3J/SMJsEyvW"
-Content-Disposition: inline
-In-Reply-To: <20261204-ci-skip-fewer-tests-v1-0-73888fc35b8d@cherry.de>
-X-Clacks-Overhead: GNU Terry Pratchett
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] drivers: spmi: add driver for MediaTek's SPMI PMIF
+To: David Lechner <dlechner@baylibre.com>,
+ GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>,
+ u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>,
+ Mateusz Kulikowski <mateusz.kulikowski@gmail.com>,
+ Ryder Lee <ryder.lee@mediatek.com>, Weijie Gao <weijie.gao@mediatek.com>,
+ Chunfeng Yun <chunfeng.yun@mediatek.com>,
+ Igor Belwon <igor.belwon@mentallysanemainliners.org>,
+ Julien Stephan <jstephan@baylibre.com>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Michael Srba <Michael.Srba@seznam.cz>, Johan Jonker <jbx6244@gmail.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>,
+ Guodong Xu <guodong@riscstar.com>, Raymond Mao <raymond.mao@riscstar.com>,
+ Joy Zou <joy.zou@nxp.com>
+References: <20261210-mt8196-spmi-v2-0-430268fa8342@collabora.com>
+ <20261210-mt8196-spmi-v2-1-430268fa8342@collabora.com>
+ <bbc96d0f-9877-488e-ab91-f8191e3a1681@baylibre.com>
+Content-Language: en-US, fr
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Autocrypt: addr=arnaud.ferraris@collabora.com; keydata=
+ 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
+ L9jD4jU=
+In-Reply-To: <bbc96d0f-9877-488e-ab91-f8191e3a1681@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -155,68 +179,429 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
---w7qyc3J/SMJsEyvW
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Fri, Dec 04, 2026 at 08:12:26PM +0100, Quentin Schulz wrote:
+Le 14/12/2026 à 22:28, David Lechner a écrit :
+> On 12/10/26 9:35 AM, Arnaud Ferraris wrote:
+>> This driver (ported from the Linux kernel) implements 1-byte wide read
+>> and write operations for the SPMI-PMIF bus found on MediaTek SoCs. It
+>> currently supports MT8195 and MT8196.
+> 
+> It looks like there are some differences between this and the Linux driver.
+> If these differences are intentional, we should say why here.
+> 
+> For example, Linux has 84c72fc05f73 ("spmi: mtk-pmif: Add workaround for
+> FSM lockup/error in read operation") [1]. Do we need that in U-Boot?
 
-> Our CI skips a lot of tests, this adds some back that are easy.
->=20
-> It's mostly due to missing packages in the container image. Of course,
-> the changes made in this series only apply once we have a new container
-> image published to DockerHub and we update .gitlab-ci.yml to make use of
-> it.
+This patch was merged after I created my driver so I missed it, I'll 
+include this in v3. With it this driver should be functionally identical 
+to the Linux one, unless you spotted any other difference I didn't notice?
 
-Thanks for doing the work here. Some of these are a little surprising as
-I thought the squashfs tests were run already and more reliable. In a
-few other cases:
+> 
+> [1]: https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=84c72fc05f73
+> 
+>>
+>> Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+>> ---
+>>   drivers/spmi/Kconfig         |   7 +
+>>   drivers/spmi/Makefile        |   1 +
+>>   drivers/spmi/spmi-mtk-pmif.c | 309 +++++++++++++++++++++++++++++++++++++++++++
+>>   3 files changed, 317 insertions(+)
+>>
+>> diff --git a/drivers/spmi/Kconfig b/drivers/spmi/Kconfig
+>> index f8972371150..cab82e83c24 100644
+>> --- a/drivers/spmi/Kconfig
+>> +++ b/drivers/spmi/Kconfig
+>> @@ -27,6 +27,13 @@ config SPL_SPMI_MSM
+>>   	  Support SPMI bus implementation found on Qualcomm Snapdragon SoCs
+>>   	  in SPL.
+>>   
+>> +config SPMI_MTK_PMIF
+>> +	bool "Support MediaTek SPMI-PMIF bus"
+>> +	depends on SPMI
+>> +	help
+>> +	  Support SPMI bus implementation found on MediaTek SoCs. This
+>> +	  driver currently support the MT8195 and MT8196 SoCs.
+> 
+> supports
+> 
+> making it a bullet list makes it easy to add more targets in the future if
+> that is a possibility.
+> 
+>> +
+>>   config SPMI_SANDBOX
+>>   	bool "Support for Sandbox SPMI bus"
+>>   	depends on SPMI
+>> diff --git a/drivers/spmi/Makefile b/drivers/spmi/Makefile
+>> index 8cb93c820e0..016a8e6b734 100644
+>> --- a/drivers/spmi/Makefile
+>> +++ b/drivers/spmi/Makefile
+>> @@ -4,4 +4,5 @@
+>>   
+>>   obj-$(CONFIG_$(PHASE_)SPMI)  += spmi-uclass.o
+>>   obj-$(CONFIG_$(PHASE_)SPMI_MSM) += spmi-msm.o
+>> +obj-$(CONFIG_SPMI_MTK_PMIF) += spmi-mtk-pmif.o
+>>   obj-$(CONFIG_SPMI_SANDBOX) += spmi-sandbox.o
+>> diff --git a/drivers/spmi/spmi-mtk-pmif.c b/drivers/spmi/spmi-mtk-pmif.c
+>> new file mode 100644
+>> index 00000000000..603efd8ee86
+>> --- /dev/null
+>> +++ b/drivers/spmi/spmi-mtk-pmif.c
+>> @@ -0,0 +1,309 @@
+>> +// SPDX-License-Identifier: GPL-2.0-only
+>> +/*
+>> + * Copyright (c) 2021 MediaTek Inc.
+>> + * Copyright (c) 2025-2026 Collabora Ltd
+>> + * Authors: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+>> + *          Arnaud Ferraris <arnaud.ferraris@collabora.com>
+>> + */
+>> +
+>> +#include <asm/io.h>
+>> +#include <clk.h>
+>> +#include <dm.h>
+>> +#include <dm/device_compat.h>
+>> +#include <dm/device-internal.h>
+>> +#include <linux/iopoll.h>
+>> +#include <spmi/spmi.h>
+> 
+> missing <linux/bitops.h> for BIT() and <linux/errno.h> for EINVAL.
+> 
+>> +
+>> +#define SWINF_IDLE		0x00
+>> +#define SWINF_WFVLDCLR		0x06
+>> +#define GET_SWINF(x)		(((x) >> 1) & 0x7)
+>> +
+>> +#define PMIF_CMD_EXT_REG_LONG	3
+>> +
+>> +#define PMIF_DELAY_US		2
+>> +#define PMIF_TIMEOUT_US		(10 * 1000)
+>> +
+>> +#define PMIF_CHAN_OFFSET	0x5
+>> +
+>> +struct ch_reg {
+>> +	u32 ch_sta;
+>> +	u32 wdata;
+>> +	u32 rdata;
+>> +	u32 ch_send;
+>> +	u32 ch_rdy;
+>> +};
+>> +
+>> +struct pmif_data {
+>> +	const u32 *regs;
+>> +	u32 soc_chan;
+> 
+>> +	u8 spmi_ver;
+>> +	u32 num_spmi_buses;
+> 
+> I don't see where these 2 fields are used. Can we drop them?
+> 
+>> +};
+>> +
+>> +struct pmif_bus {
+>> +	void __iomem *base;
+>> +	struct ch_reg chan;
+>> +	const struct pmif_data *data;
+>> +	struct clk_bulk clks;
+>> +};
+>> +
+>> +enum pmif_regs {
+>> +	PMIF_SWINF_0_STA,
+>> +	PMIF_SWINF_0_WDATA_31_0,
+>> +	PMIF_SWINF_0_RDATA_31_0,
+>> +	PMIF_SWINF_0_ACC,
+>> +	PMIF_SWINF_0_VLD_CLR,
+>> +	PMIF_SWINF_1_STA,
+>> +	PMIF_SWINF_1_WDATA_31_0,
+>> +	PMIF_SWINF_1_RDATA_31_0,
+>> +	PMIF_SWINF_1_ACC,
+>> +	PMIF_SWINF_1_VLD_CLR,
+>> +	PMIF_SWINF_2_STA,
+>> +	PMIF_SWINF_2_WDATA_31_0,
+>> +	PMIF_SWINF_2_RDATA_31_0,
+>> +	PMIF_SWINF_2_ACC,
+>> +	PMIF_SWINF_2_VLD_CLR,
+>> +	PMIF_SWINF_3_STA,
+>> +	PMIF_SWINF_3_WDATA_31_0,
+>> +	PMIF_SWINF_3_RDATA_31_0,
+>> +	PMIF_SWINF_3_ACC,
+>> +	PMIF_SWINF_3_VLD_CLR,};
+> 
+> missing newline for closing brace
+> 
+>> +
+>> +static const u32 mt8195_regs[] = {
+>> +	[PMIF_SWINF_0_ACC] = 0x0800,
+>> +	[PMIF_SWINF_0_WDATA_31_0] = 0x0804,
+>> +	[PMIF_SWINF_0_RDATA_31_0] = 0x0814,
+>> +	[PMIF_SWINF_0_VLD_CLR] = 0x0824,
+>> +	[PMIF_SWINF_0_STA] = 0x0828,
+>> +	[PMIF_SWINF_1_ACC] = 0x0840,
+>> +	[PMIF_SWINF_1_WDATA_31_0] = 0x0844,
+>> +	[PMIF_SWINF_1_RDATA_31_0] = 0x0854,
+>> +	[PMIF_SWINF_1_VLD_CLR] = 0x0864,
+>> +	[PMIF_SWINF_1_STA] = 0x0868,
+>> +	[PMIF_SWINF_2_ACC] = 0x0880,
+>> +	[PMIF_SWINF_2_WDATA_31_0] = 0x0884,
+>> +	[PMIF_SWINF_2_RDATA_31_0] = 0x0894,
+>> +	[PMIF_SWINF_2_VLD_CLR] = 0x08A4,
+>> +	[PMIF_SWINF_2_STA] = 0x08A8,
+>> +	[PMIF_SWINF_3_ACC] = 0x08C0,
+>> +	[PMIF_SWINF_3_WDATA_31_0] = 0x08C4,
+>> +	[PMIF_SWINF_3_RDATA_31_0] = 0x08D4,
+>> +	[PMIF_SWINF_3_VLD_CLR] = 0x08E4,
+>> +	[PMIF_SWINF_3_STA] = 0x08E8,
+>> +};
+>> +
+>> +static u32 pmif_readl(struct pmif_bus *pbus, enum pmif_regs reg)
+>> +{
+>> +	return readl(pbus->base + pbus->data->regs[reg]);
+>> +}
+>> +
+>> +static void pmif_writel(struct pmif_bus *pbus, u32 val, enum pmif_regs reg)
+>> +{
+>> +	writel(val, pbus->base + pbus->data->regs[reg]);
+>> +}
+>> +
+>> +static bool pmif_is_fsm_vldclr(struct pmif_bus *pbus)
+>> +{
+>> +	u32 reg_rdata = pmif_readl(pbus, pbus->chan.ch_sta);
+>> +
+>> +	return GET_SWINF(reg_rdata) == SWINF_WFVLDCLR;
+>> +}
+>> +
+>> +static int mtk_spmi_bus_read(struct udevice *dev, int sid, int pid, int reg)
+>> +{
+>> +	struct pmif_bus *pbus = dev_get_priv(dev);
+>> +	struct ch_reg *inf_reg;
+>> +	int ret, data;
+>> +	u32 cmd;
+>> +
+>> +	/* Check for argument validation. */
+>> +	if (sid & ~0xf) {
+>> +		dev_err(dev, "exceed the max slv id\n");
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	/* Wait for Software Interface FSM state to be IDLE. */
+>> +	inf_reg = &pbus->chan;
+>> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
+>> +				       data, GET_SWINF(data) == SWINF_IDLE,
+>> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
+>> +	if (ret < 0) {
+>> +		/* set channel ready if the data has transferred */
+>> +		if (pmif_is_fsm_vldclr(pbus))
+>> +			pmif_writel(pbus, 1, inf_reg->ch_rdy);
+>> +		dev_err(dev, "failed to wait for SWINF_IDLE\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	/* Send the command. */
+>> +	cmd = (PMIF_CMD_EXT_REG_LONG << 30) | (sid << 24) | reg;
+>> +	pmif_writel(pbus, cmd, inf_reg->ch_send);
+>> +
+>> +	/*
+>> +	 * Wait for Software Interface FSM state to be WFVLDCLR,
+>> +	 * read the data and clear the valid flag.
+>> +	 */
+>> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
+>> +				       data, GET_SWINF(data) == SWINF_WFVLDCLR,
+>> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
+>> +	if (ret < 0) {
+>> +		dev_err(dev, "failed to wait for SWINF_WFVLDCLR\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	data = (int)(pmif_readl(pbus, inf_reg->rdata) & 0xff);
+>> +	pmif_writel(pbus, 1, inf_reg->ch_rdy);
+>> +
+>> +	return data;
+>> +}
+>> +
+>> +static int mtk_spmi_bus_write(struct udevice *dev, int sid, int pid, int reg, u8 val)
+>> +{
+>> +	struct pmif_bus *pbus = dev_get_priv(dev);
+>> +	struct ch_reg *inf_reg;
+>> +	int ret;
+>> +	u32 data, cmd;
+>> +
+>> +	/* Check for argument validation. */
+>> +	if (unlikely(sid & ~0xf)) {
+>> +		dev_err(dev, "exceed the max slv id\n");
+>> +		return -EINVAL;
+>> +	}
+> 
+> Should we check reg as well?
+> 
+>> +
+>> +	/* Wait for Software Interface FSM state to be IDLE. */
+>> +	inf_reg = &pbus->chan;
+>> +	ret = readl_poll_sleep_timeout(pbus->base + pbus->data->regs[inf_reg->ch_sta],
+>> +				       data, GET_SWINF(data) == SWINF_IDLE,
+>> +				       PMIF_DELAY_US, PMIF_TIMEOUT_US);
+>> +	if (ret < 0) {
+>> +		/* set channel ready if the data has transferred */
+>> +		if (pmif_is_fsm_vldclr(pbus))
+>> +			pmif_writel(pbus, 1, inf_reg->ch_rdy);
+>> +		dev_err(dev, "failed to wait for SWINF_IDLE\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	pmif_writel(pbus, (u32)val, inf_reg->wdata);
+>> +
+>> +	/* Send the command. */
+>> +	cmd = (PMIF_CMD_EXT_REG_LONG << 30) | BIT(29) | (sid << 24) | reg;
+>> +	pmif_writel(pbus, cmd, inf_reg->ch_send);
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static const struct pmif_data mt8195_pmif_data = {
+>> +	.regs = mt8195_regs,
+>> +	.soc_chan = 2,
+>> +};
+>> +
+>> +static const struct pmif_data mt8196_pmif_data = {
+>> +	.regs = mt8195_regs,
+>> +	.soc_chan = 2,
+>> +	.spmi_ver = 2,
+>> +	.num_spmi_buses = 2,
+>> +};
+>> +
+>> +static int mtk_spmi_bus_probe(struct udevice *dev)
+>> +{
+>> +	struct pmif_data *drv_data = (struct pmif_data *)dev_get_driver_data(dev);
+>> +	struct pmif_bus *pbus = dev_get_priv(dev);
+>> +	u32 chan_offset;
+>> +	int ret;
+>> +
+>> +	pbus->data = drv_data;
+>> +	chan_offset = PMIF_CHAN_OFFSET * pbus->data->soc_chan;
+>> +	pbus->chan.ch_sta = PMIF_SWINF_0_STA + chan_offset;
+>> +	pbus->chan.wdata = PMIF_SWINF_0_WDATA_31_0 + chan_offset;
+>> +	pbus->chan.rdata = PMIF_SWINF_0_RDATA_31_0 + chan_offset;
+>> +	pbus->chan.ch_send = PMIF_SWINF_0_ACC + chan_offset;
+>> +	pbus->chan.ch_rdy = PMIF_SWINF_0_VLD_CLR + chan_offset;
+>> +
+>> +	pbus->base = devfdt_remap_addr_name(dev, "pmif");
+> 
+> I think usually we use dev_remap_addr_name() for this rather than assuming
+> flat tree.
+> 
+>> +	if (!pbus->base) {
+>> +		dev_err(dev, "Failed to map PMIF address\n");
+>> +		return -EINVAL;
+>> +	}
+>> +
+>> +	ret = clk_get_bulk(dev, &pbus->clks);
+>> +	if (ret < 0) {
+>> +		dev_err(dev, "Failed to get clocks\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	ret = clk_enable_bulk(&pbus->clks);
+>> +	if (ret) {
+>> +		dev_err(dev, "Failed to enable clocks\n");
+>> +		return ret;
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static const struct udevice_id mtk_spmi_bus_match_table[] = {
+>> +	{
+>> +		.compatible = "mediatek,mt8195-spmi",
+>> +		.data = (unsigned long)&mt8195_pmif_data,
+>> +	}, {
+>> +		/* sentinel */
+>> +	},
+>> +};
+>> +
+> 
+> static const
+>> +struct dm_spmi_ops mtk_spmi_bus_ops = {
+>> +	.read = mtk_spmi_bus_read,
+>> +	.write = mtk_spmi_bus_write,
+>> +};
+>> +
+>> +U_BOOT_DRIVER(mtk_spmi_bus) = {
+>> +	.name = "mtk-spmi-bus",
+>> +	.id = UCLASS_SPMI,
+>> +	.ops = &mtk_spmi_bus_ops,
+>> +	.probe = mtk_spmi_bus_probe,
+>> +	.of_match = mtk_spmi_bus_match_table,
+>> +	.priv_auto = sizeof(struct pmif_bus),
+>> +};
+>> +
+>> +/*
+>> + * Note: This driver doesn't implement nor make use of any feature of the SPMI
+>> + * arbiter. Instead it only processes the arbiter node in order to bind the
+>> + * child busses to the relevant driver.
+>> + */
+>> +static int mtk_spmi_arb_bind(struct udevice *dev)
+>> +{
+>> +	struct pmif_data *drv_data = (struct pmif_data *)dev_get_driver_data(dev);
+>> +	struct driver *drv = DM_DRIVER_GET(mtk_spmi_bus);
+>> +	ofnode child, node = dev_ofnode(dev);
+>> +	int ret;
+>> +
+>> +	ofnode_for_each_subnode(child, node) {
+>> +		if (!ofnode_name_eq(child, "spmi"))
+>> +			continue;
+> 
+> Should we also have this check?
+> 
+> 		if (!ofnode_is_enabled(child))
+> 			continue;
+> 
+>> +
+>> +		/* Bind the subnode to the mtk-spmi-bus driver */
+>> +		ret = device_bind_with_driver_data(dev, drv, ofnode_get_name(child),
+>> +						   (ulong)drv_data, child, NULL);
+>> +		if (ret) {
+>> +			dev_err(dev, "Error binding '%s' to driver '%s': %d\n",
+>> +				ofnode_get_name(child), drv->name, ret);
+>> +			return ret;
+>> +		}
+>> +	}
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static const struct udevice_id mtk_spmi_arb_match_table[] = {
+>> +	{
+>> +		.compatible = "mediatek,mt8196-spmi",
+>> +		.data = (unsigned long)&mt8196_pmif_data,
+>> +	}, {
+>> +		/* sentinel */
+>> +	},
+>> +};
+>> +
+>> +U_BOOT_DRIVER(mtk_spmi_arb) = {
+>> +	.name = "mtk-spmi-arb",
+>> +	.id = UCLASS_SPMI,
+> 
+> This is the arbiter, it doesn't provide SPMI function. Perhaps UCLASS_NOP
+> is better here?
 
-[snip]
-=20
-> =3D=3D missing defconfig with CMD_LOG enabled
-> test/py/tests/test_log.py::test_log_format SKIPPED
->=20
-> Then some others likely due to no board having a proper config set (this
-> is something related to the test environment for boards, haven't looked
-> into it yet, this likely involves u-boot-test-hooks or something):
->=20
-> =3D=3D missing env__bootstage_cmd_file
-> test/py/tests/test_bootstage.py::test_bootstage_stash_and_unstash SKIPPED
+Good point, I didn't know about UCLASS_NOP, thanks!
 
-These are ones that we test in the Sage lab, as I can enable them for Pi
-(and in the case of bootstage stuff, configure appropriate memory
-locations).
+Will send the v3 addressing your feedback tomorrow.
 
-> =3D=3D suspecting missing env__efi_helloworld_net_http_test_skip
-> test/py/tests/test_efi_loader.py::test_efi_helloworld_net_http SKIPPED
+Regards,
+Arnaud
 
-I thought we did test this in CI on some platforms, but I guess it's
-only Azure we do the hoops for a python-based http server. Mailing list
-archive may explain why it's not in Gitlab? But it's also done in Sage,
-where we also do some other network tests (and a kernel boot test).
+> 
+>> +	.bind = mtk_spmi_arb_bind,
+>> +	.of_match = mtk_spmi_arb_match_table,
+>> +};
+>>
+> 
 
---=20
-Tom
-
---w7qyc3J/SMJsEyvW
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayF2PwAKCRAr4qD1Cr/k
-CpkVAQCcqRxU1ZFCW+iuNbP5fmHnFp4eFesTlm5Ab9jv6i+ygQEAmfdv6RBPkMTn
-4Kr/kUR+KQ4wK9AhiK5JzZn5D7BpmwA=
-=bAgX
------END PGP SIGNATURE-----
-
---w7qyc3J/SMJsEyvW--
