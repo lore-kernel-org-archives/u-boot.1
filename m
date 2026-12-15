@@ -2,152 +2,119 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 466C2606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E46AF606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:38:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZZcV5kL9;
-	dkim=pass (2048-bit key) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=bi+9xmr3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=G90JXgUy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcQLl7xE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0D0F7404C8;
-	Tue, 15 Dec 2026 16:38:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C06BC40AAD;
+	Tue, 15 Dec 2026 16:38:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vSiulWPJXj8B; Tue, 15 Dec 2026 16:38:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2C0FD403F8
+ id TWiAPD6TpDor; Tue, 15 Dec 2026 16:38:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C7BE34059B
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352714;
-	b=sexINHGrKIFO0fIlIK8EZPyEo8WMoj+dcT6Nawg19dBm+z/WGlDMGwqfG2BJtLqHVaAf
-	 3ImDqzHvSYpYuQRmNK5Xk5kCP1tI43Vr4A6foYRfb33T+3JRx9PH7D2j3enmCny09rAIv
-	 TcaxKqIBfmfn1YgBDRUGhKfMuoLl/VqUCpd70ziYfbagh0RFQ7bN+5ZpkmlKykvappo6Q
-	 NaSWFmLEfqYXzAvO0Yr9XhMDl3NXFzk0T7cKLZ/GqH3s3hl3aXqSTGI9Y6QwppSjvZswC
-	 QDOoAnRAHgEXSaTREvNQaBzzNWP2HpM0eMDmzfnMz2uj7g/YIQG+qrPCcazYMI/magQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352733;
+	b=FwyNMMs3WEzmm7C7UgnVlb/v+F2NK9KC6ocjeVy+GAZ3pjfN81jLfDhBBDV6DOHJ2FOw
+	 CEGPEe7sSGUncWFqgGp9cgTExf2ZtDMUA7AEqEo6LIGTbWzUtVAcK/r30OvOdqCkOxaoy
+	 OQm+ASKhuG/+PMYbM00a50vUiBXiESMKs7m/mK8avxmy5Ci+uIR4wb+wr2PvmoQ7X5h44
+	 n/Be7X+I8p3B2vrXy0DsYAAz+sdguM8coa8soN5bqTVdWQoVUFE8fwb07m3NlTwHL7QFC
+	 +BBY9tBSFZ5+1BNYMJR9ofv5Pqge0O2GqPUT3Yg3Zh89xDOvopqra098LCVJ3BnDjgQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797352714;
+	c=relaxed/relaxed; t=1797352733;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=at1UbpRT8jrGtPNbBwZ7z/gzPgbMnyzcgupKkynmnTw=;
-	b=nNWbEkzD4dMWsHvyrAB3aWSdc1vNqGPljXmuExGQ8vUWx32eShAHwLORffRrzYKPelG2
-	 zd5+FZ4HI+EwNFDQWs6YrG+mwvDmixP1XFYedbKhk8A6G/7oSAQcyeV2f52nFu5TpjqJa
-	 dRpovz+cZuhTHcguFUpD7/sU7RRDhwBm1zR8VCYVuJ1MOFWpfs3xXXuXaKVl9Ni6tWYBG
-	 zYVQd/uQNYFuHgdcj6jA8nrBFczkjPLvo3GJe3kuXhIobt+KqYaw8s2uIGYGVzRpeIRMe
-	 2hMRw0D64AvTgCDt1YHTVxAauBOZv6Q/kttcCJ2NP9t3oj0LOXsvGBXIqPwa5hA5ddQ==
+	 Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=L+RfUSDL4m/Xy7KpBdalCDVId54JIZ+kYvAZ0FPOoM4=;
+	b=GAjYWemMBc8+f+zSePmHOrG84bt4hraVEyWGgfVaKU+BdrHto+slFDePVZvBKREbtEh6
+	 ZXxc0gdVM++1e6MmNUc2VxYhBxil4VTWotGXQ3oqDdx3dDYZdFhx6+7lmbQ7/2Yso/qHD
+	 mwlnr9XEDKP5PdldE4eEpvs+e5ozRmTTHet7KCOiRk8xWRYlmWchrljfTZDM/073U2KZy
+	 0p89EeQyyds9nWTBaEBMjF8IzVUmQvQskVb4Kh7YbP+WbGilwK7+BXorgSe+Wdft3mv4q
+	 8dnNwy4q2wgCXhMmF6Fmy+cTtLtF024MPIZeEH/jfjdtOSMRq9iLb9IBrT8SXjugOfw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcQLl7xE;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797352714;
-	bh=at1UbpRT8jrGtPNbBwZ7z/gzPgbMnyzcgupKkynmnTw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797352733;
+	bh=L+RfUSDL4m/Xy7KpBdalCDVId54JIZ+kYvAZ0FPOoM4=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZZcV5kL9lHgqI5nElZ+Rd78CuKg6fMR7py9GeAbyY26peEWsfbsorOMAD5VGaZAvY
-	 4EZzoQXH5bLVjtgRX3dMnTeltjc9eNw9fnFH7XzAVMPuzpWjk+aiQ83vHRCGm+Y+P9
-	 ICpXqOyuaKSnNcPyOOxowgYOIlP/44B5j3xADsFi5Ajz37jtB0cCiw48c98cl9waWB
-	 aoKvgpRHKemIMFNNzEthBcrVj3nk6NCqpBsXOYHQn2qXgQuTT1WOrhnqmByssZXomh
-	 cdzl6vR2AYsiHkv5plaEdyJJCJ3J8Uel0ayEkwVmM34UAIb1SXtQFjpfXkzQdt3Ao9
-	 MbMJO4hjgM0jQ==
+	b=G90JXgUyyBuhsxta2L26lmKshHHUt+uCR8b/xO46P5JnbiEhhCNlYAbT2lIzNmAwD
+	 zKABs+2PzF5mlIZACzRrG7wcLC4Bh9Kg313/+Kq2uUK6F51j2rXypkpFX66480jkQy
+	 axosoLlL4VYCAM+vW60Pu6TrIflu2RBKCBFFKELDVuL6p/MzwkveQVJdwq5/MXA2wc
+	 UuPcrlUqfqpA2+VAHNv0R2Mpg14rWiCE3OT3niPea2FPm4Yn93TXem6lA96vPwXCsr
+	 Cqhu1pkpBJnENomjAaUEgDrZ/LEYzBOC7y8OZPFxqBTIgZiItUeb5RbQUEXf3Z4nfb
+	 N4jDF64GtKG2Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2C0FD403F8;
-	Tue, 15 Dec 2026 16:38:34 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id DEA0C364
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:31 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C7BE34059B;
+	Tue, 15 Dec 2026 16:38:53 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id DA0DF372
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C3CDD40635
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:31 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 15C944059B
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id l2ITNZXwfkEW for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 16:38:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4F39D40626
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::b131"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::b131; helo=mail-yx1-xb131.google.com;
- envelope-from=asrinivasan@tenstorrent.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=oss.tenstorrent.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=tenstorrent.com header.i=@tenstorrent.com
- header.a=rsa-sha256 header.s=google header.b=bi+9xmr3
-Received: from mail-yx1-xb131.google.com (mail-yx1-xb131.google.com
- [IPv6:2607:f8b0:4864:20::b131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4F39D40626
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:29 +0000 (UTC)
-Received: by mail-yx1-xb131.google.com with SMTP id
- 956f58d0204a3-68081eb31cfso1045528d50.0
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 08:38:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797352709; x=1797957509;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=at1UbpRT8jrGtPNbBwZ7z/gzPgbMnyzcgupKkynmnTw=;
- b=bi+9xmr3tI4n3ulLPacbd99Dsa6YO0bZAPOxrqlCcOH3cbMHiIo+8Yq+Cyvru2e9NO
- oknJ6jf1ulTMi9XS6nkxdUXPSPas5JBUi925iVELRiH0McHW/NAoU6PUAKsb4dY26V3w
- cu0DjGKHOcQogRrXe8i+YruuLrguvO78CpNHtFqeAOa05rfQ4NN91XTCQ8rq5xFs7mPw
- XHH28/L0RKE77xYvQaaeRi0uzkyd4lyVkPBjVpxSkDN4ghQvm3+cDOEm9UIoQ/ICt995
- yqPsdR6VKjAHBkgQjZqXtzE8f1pyv70PynN9NVvRyndHUHe+697avv4XRyTlp8nKPSk1
- PW6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797352709; x=1797957509;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=at1UbpRT8jrGtPNbBwZ7z/gzPgbMnyzcgupKkynmnTw=;
- b=Vv2XzgraZaSbZeqaA4A8/f/xg+2xPc7pRQW1kkPu6pMy/Kje1ZhPvFgLSGl8Bea83n
- ne5P4XlN14CS7OqCD1a9MJKs8O9zzjfdFnncsCs4XauJyHcdEyaEf8m7qcWKRWo3ST6b
- s7C00lhKzM1GQKzS8SmggLiybgbzN0D5IRAxhU1vwFPfJR7iYElLm3qu4c0CjCNe9rXr
- Qh2tSUgJ6LsBWALG6ct0lcr6HCa+6e5+Ecra/yozxqfOUK6lbgi3+48VzC8jBTc7s1QE
- DYMpI98XflJbjkN15MkBHmKiqW3QUSA63g5ww2kezzLe2dcD1seLEeZ7WAVa2Y+WXhf7
- AASw==
-X-Forwarded-Encrypted: i=1;
- AL+hErH+1fpe1IkJh1INdyNOLwTh3WiXqQGvxeToxUaANAqMuRQ5sV0X3eNiadOVSB2rewkLSS53NvI=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEgjnVWJVb51srPJS6Hxl2FcW2lQp8so1VvJedFTGcZbCI9A7eH
- GF1P1Bv5qBw0cOsZomdDF7Ge1tnGZjd06HJ3J5pQjNJlQ2QZx0tFNBcUkvMhiPtLxtZbfGRcjIh
- j1z3xMEFH/6QQt5WeMk8vNA40qzt5fDiD/9GbqhKyZg==
-X-Gm-Gg: AZFdTZfXbgd8V0aTyJhYQr1QhfKW2TloVDlwszaWAm6AFp0gqKwkilVKSWZ8r4oaW10
- /3IAN/OBvhrifwf0n8+m9wNCIcddq04yZwB7voCCjOr8Wa88ubsbMZj6HTIE86O2AzciDWkDriN
- wn1a7Rblp85LRsj4ED2q+ldYrqPj+cKf4Gm9g4A7IPZiNyFOY6xDJe/hStbYUkmBH03knT04wNf
- k4W91IUbTa99VxFxb1ZzSgNiLbb7vn4IpTYa3Fyj58TyQF3CFiGDsJDwOYcJYqDYUCansFR/RrA
- wp6RctEnEgB9TJMVxF5koqakMDFv/ERSFGTEHEg4oLh8K1qZATlltUWkrmMVtlqaD5gKGHgboE6
- WHWCTUc6dCAdCyXoD0Am8x5T3mJ+iafWYRQC45FUPD6joxIL+2ECo/+Z8liSmq/4NonM=
-X-Received: by 2002:a05:690e:4803:b0:67e:d163:c840 with SMTP id
- 956f58d0204a3-68067e7e5bamr1818119d50.84.1797352708710; Tue, 15 Dec 2026
- 08:38:28 -0800 (PST)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id W50FwDl2h1Yj for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 16:38:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3BB6D40471
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=mkorpershoek@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=LcQLl7xE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3BB6D40471
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:38:49 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by tor.source.kernel.org (Postfix) with ESMTP id 3D09F6206A;
+ Tue, 15 Dec 2026 16:38:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7531E1F00936;
+ Tue, 15 Dec 2026 16:38:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797352727;
+ bh=L+RfUSDL4m/Xy7KpBdalCDVId54JIZ+kYvAZ0FPOoM4=;
+ h=From:To:Cc:Subject:In-Reply-To:References:Date;
+ b=LcQLl7xE4QsLCA87I0F9t3E4tfvdVhUcf6b2RKTy7wEJqX7sFGisslkzvwooOECPt
+ TqemRLM0nQltdFthyE6ZsyLNlIyEUMFkcdvvGVaH3skTJWdZQPZNid8E+UnTRXWwc9
+ sYqFWZIw56FM14IOVQALkUN7tbwwV2rAcNp2TRqJNThQc59a6M2fjO0zxBmNfwLpWX
+ 3W3MqWGfXGMKlSXghrbSklV5WDEyIIVyrwKePnojKNCWbYeQaa8ExAVHjlcSq4hkTp
+ O66fiJ36uxDWw7hWlHYG5KrlegGU9f0HfkrwHDAGdPASGb/1Og6AbEMx/BvyBB7+Le
+ 0z7vvj1uT2jgA==
+From: Mattijs Korpershoek <mkorpershoek@kernel.org>
+To: Vandhiadevan Karunamoorthy <vandhiadevan.karunamoorthy@oss.qualcomm.com>,
+ u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Quentin Schulz
+ <quentin.schulz@cherry.de>, Ilias Apalodimas
+ <ilias.apalodimas@linaro.org>, Dmitrii Merkurev <dimorinny@google.com>,
+ Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, Adrian Freihofer
+ <adrian.freihofer@siemens.com>, Heiko Schocher <hs@nabladev.com>, Neil
+ Armstrong <neil.armstrong@linaro.org>, Sam Day <me@samcday.com>,
+ Vandhiadevan Karunamoorthy <vandhiadevan.karunamoorthy@oss.qualcomm.com>
+Subject: Re: [PATCH v3] fastboot: block: support interface-prefixed
+ device/partition selection
+In-Reply-To: <20260924-series2-fastboot-block-target-v3-1-fee713341e76@oss.qualcomm.com>
+References: <20260924-series2-fastboot-block-target-v3-1-fee713341e76@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 17:38:45 +0100
+Message-ID: <xhkdbsdzymrca.fsf@mkorpers-koolstof.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261202-spi_fixes-v3-0-0b87af2005b5@oss.tenstorrent.com>
-In-Reply-To: <20261202-spi_fixes-v3-0-0b87af2005b5@oss.tenstorrent.com>
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Tue, 15 Dec 2026 10:38:17 -0600
-X-Gm-Features: Aa3M54oQRAObUbnHqK8MmSvxbdL-c0g5n7d-Z3E1JlLhDlW1T3QylZIEoX1v4y8
-Message-ID: <CAEev2e-MqvBK4s7FLfr2WeiJ325Vq-=G1qhUQ5KR69MGQXNVOw@mail.gmail.com>
-Subject: Re: [PATCH v3 0/2] SPI/NOR Flash Fixes
-To: Tom Rini <trini@konsulko.com>
-Cc: Vignesh R <vigneshr@ti.com>, Ssunk <ssunkkan@gmail.com>,
- Jeffrey Yu <jeyu@issi.com>, 
- Shiji Yang <yangshiji66@outlook.com>, Boon Khai Ng <boon.khai.ng@altera.com>, 
- Flaviu Nistor <flaviu.nistor@gmail.com>, Vincent Jardin <vjardin@free.fr>, 
- Quentin Schulz <quentin.schulz@cherry.de>,
- Siddharth Vadapalli <s-vadapalli@ti.com>, 
- Anshul Dalal <anshuld@ti.com>, Patrice Chotard <patrice.chotard@foss.st.com>, 
- Johan Jonker <jbx6244@gmail.com>,
- Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- u-boot@lists.u-boot-project.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -157,48 +124,51 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tom,
+Hi Vandhiadevan,
 
-On Wed, Dec 2, 2026 at 6:28=E2=80=AFPM Anirudh Srinivasan
-<asrinivasan@oss.tenstorrent.com> wrote:
+Thank you for the patch.
+
+On Thu, Sep 24, 2026 at 10:37, Vandhiadevan Karunamoorthy <vandhiadevan.karunamoorthy@oss.qualcomm.com> wrote:
+
+> Allow selecting the block interface, in addition to the device
+> number, directly in the flash/erase partition argument:
 >
-> Adds a new Micron NOR Flash Device ID and a fix to the Designware SPI
-> driver to not try dual/quad/octal modes.
+>   [<interface>:][<device>:]<partition>
 >
-> Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> This extends the existing device-prefix syntax ("<device>:<partition>")
+> with an optional leading interface segment, e.g. "mtd:0:boot" or
+> "scsi:4:boot". Any segment left unspecified falls back to
+> CONFIG_FASTBOOT_FLASH_BLOCK_INTERFACE_NAME/
+> CONFIG_FASTBOOT_FLASH_BLOCK_DEVICE_ID, or to the runtime override set
+> via fastboot_block_set_target().
+>
+> Some GPT layouts use literal partition names that themselves contain
+> a colon (e.g. "0:SBL"), which is ambiguous with the device-prefix
+> syntax. Resolve this by checking both interpretations against the
+> resolved device: a fastboot_partition_alias_<name> environment
+> variable, if set, wins outright; otherwise, if both interpretations
+> resolve to different existing partitions, fail with "ambiguous
+> partition name" rather than silently choosing one.
+>
+> Signed-off-by: Vandhiadevan Karunamoorthy <vandhiadevan.karunamoorthy@oss.qualcomm.com>
 > ---
-> Changes in v3:
-> - Rebase on top of u-boot/next, move flash part info to separate micro-st=
-.c file
-> - Link to v2: https://patch.msgid.link/20261021-spi_fixes-v2-0-78af1e8c8c=
-3e@oss.tenstorrent.com
+> This series lets a fastboot client select the block interface, in
+> addition to the device number, directly in the flash/erase partition
+> argument:
 >
-> Changes in v2:
-> - Change datasheet link to use Link: <url>
-> - Update DESIGNWARE_SPI kconfig entry to pick SPI_MEM
-> - Link to v1: https://patch.msgid.link/20260803-spi_fixes-v1-0-33f36e7641=
-04@oss.tenstorrent.com
->
-> ---
-> Anirudh Srinivasan (2):
->       mtd: spi-nor: Add variant of mt25qu256a chip
->       spi: dw: Add supports_op function to reject unsupported transfer mo=
-des
->
->  drivers/mtd/spi/micron-st.c  |  2 ++
->  drivers/spi/Kconfig          |  1 +
->  drivers/spi/designware_spi.c | 14 ++++++++++++++
->  3 files changed, 17 insertions(+)
+>   [<interface>:][<device>:]<partition>
 
-Could you pick this series up? I've rebased it on top of u-boot/next
-as you'd requested.
+David has a simlar series that got posted later, which includes SPL
+support here:
 
-Regards
-Anirudh Srinivasan
+https://lore.kernel.org/all/20261207-fastboot-multiple-flash-backends-v1-0-611b03ff70e5@baylibre.com/
+
+Can you try out David's series if it solves your use case? I believe it
+does, so I'll mark this patch as "Handled Elsewhere" on patchwork.
