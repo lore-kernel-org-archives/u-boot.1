@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7AF7606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:16:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B6D606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=b2EdIV5G;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkiyjiK5
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=1Kt++lKr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPmjsbVg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8BE894057D;
-	Tue, 15 Dec 2026 17:16:28 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B295040CF8;
+	Tue, 15 Dec 2026 17:16:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ahSPSvi6cQ7I; Tue, 15 Dec 2026 17:16:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C964240580
+ id PVosYl26VA3t; Tue, 15 Dec 2026 17:16:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9A2B240CC7
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797354988;
-	b=l/TCTRxTGPXkrrwzrkYOlSqGQoh60iIfejG+KkKp9JleuNYa1e/HezqtpnMlW5fXKUo9
-	 /npr7I14bu4ZB4UhlXect6EN2tFe9emUEHjhPQ+G2xE8LpFBQHOl2piJFOXnx73qnhxfE
-	 VdN/wP+rDWImTH0kY68Irxv+fIYmISJtTu8p1QfxcKLePZ/xfU4gZGV1TC58devrSrpOt
-	 poVgHbEIIXKk7xS9+VD7z+rk788+vGhhABKaab4fTSit3nkI7u9qpiL6xIgozIeJ8Dla4
-	 6u92jTLF3HsR+SGav6pJ5YbP6qw+lTVo7arDQxNKgg8yoEROFlMyymuL7qmV24RLQVw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797354991;
+	b=ee8+Z2B7XvRo84FhVdAytkD6BiOiVf9v02SsWVgKwSPzZxkWaqoJdi5YEFuJe4JKZ+9v
+	 vePlKXa0KDHBFH/uRqCQB1UMFJeVXut4XrSqTUSNF0uCT3GAAQedcXhh3tqNrj/1cV9Il
+	 vLSzR6rUTu/aaF9zMdn5oNVgJOEQf9FmXHTTSO7f2p7SFNjMfyhl7fFOL4mpwoSGAdydv
+	 qVRZMJjSL9h4kV6OUwzXITHPnOcoJC27p9TPlCHUMwNnwib9TJZYs6CPyYafecFMBBoQo
+	 Xu6WwNhvP1Fi+U3O6bulLmWlnEC1eNXBsOu4++DdSeqS8TWvbIVqlDgoyBCMZKUNnzQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797354988;
+	c=relaxed/relaxed; t=1797354991;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,82 +31,79 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=aY34dgvxO8uYWUMePhrjyEJiUq7C7Ugquej9aQGPMgY=;
-	b=blhXO6i9w3b8eki3WCrlyr8q4FENKahZuNQRSJuaPF2+OnW42xH/thuWqKpojFDilpW3
-	 smsOXqZyRUe234cAE4Xeuw4eOr57E9RN6hYGNN8vDaZJy9QhOvEHdP1guXAJcQkqB31As
-	 uk/MZbdpZfqancLuqzVR7xnZGqxKaB7z93xc5OOzSrXKco55J3exBPo/z0MewFPBdz3kr
-	 ZUWpyPpwBh2U1BDoMa/EQkEPu6euIntsHSSEGhKj4md8pgmTFHgNE/rJiZS5LSWBzefTY
-	 7W9k17RMNR+aoQTTqkhuCzgGzWfHaxuhrRYcnr7G+7/iMQ6mLogbxK+b7NWDP0sPQCQ==
+	bh=6P65uuqKaLnGEo9yOFbK81/SwEBnEgFhos6xxwfNLQA=;
+	b=QG7bUj8ijiCh6jETgzJDNRthf1KYnFxUHIwYnWZ+lFjMb6LcVUgDTLbRmi41sul4aq8P
+	 FHLQAw4Fvy3Tw5ZPjpF1qtaFYRXJWRkJ5+JxrloG2NDXWcDPj3aZVmCfJ0oxb8VOAqSSA
+	 YFMohBotddPOEw1RuE3yykneVfbuxibWPdPLh6vmN3sBOfGA4WRKFmUR2XWK9gG3bGomj
+	 SgUhqQo8fklf5dyugixBMANR9TQtWCdFgN+JeY7IYF8ITA/cuqurc/odnDYqNnnkbI9vg
+	 qAJgrb8C/0PtTqRY6U3UuT5S3ltQbfIz4BWgL0fcsCGGqWKpKQnopx+N4lzjcXRqsug==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AkiyjiK5;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797354987;
-	bh=aY34dgvxO8uYWUMePhrjyEJiUq7C7Ugquej9aQGPMgY=;
+	d=lists.u-boot-project.org; s=default; t=1797354991;
+	bh=6P65uuqKaLnGEo9yOFbK81/SwEBnEgFhos6xxwfNLQA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=b2EdIV5GobrirSE4h9bTVJrMA3lQ8w4C6h8uwQ4yRssXirKXCHpORrJrHlpoMUVYu
-	 Dh/ICPxsSBeT4UN3ShHS4xQ52G5mPpnpWn9nRkdrhK4AtlMETWfIyYLXfYFOgiN7L4
-	 4m0al1ybX9pxQOmfQ3YYoEsTFidnC4yA5FzToxuzR3a9jWrrJqvddLCTD9KnvjNEJ3
-	 lPP/AlB0AXBM4cHH+1VLGspFItQm65BNzzg9qnu/hz7K7MLwMb+98PoLGjgPjglOMi
-	 y3flzSrd4ppGdyFt35H/BPVFII/qCvepLVZc+ywblHL+j4+CwtgQGGP5Ib9FWRd1RZ
-	 UWSszyQ+uaZsw==
+	b=1Kt++lKrCS9yklyGaJAyPUVF/LSfXERfbX1FB6RmHdN94sUdO9VnTT73U6pwBOs/u
+	 EBQizlrHGZeGfEzbMb8oQLCVdatN8RIfC+WZyLIg3CTLB85mmmBb2nR+9Eq8oEp7N5
+	 GTneSCi6OtAMpbfbvywK9TH/gLbdL/rPB6AGfz9DscZSRqkAFkhCwuKNiq8D2xC07q
+	 Y3rV1gKi5TpGaNAX1R1cRUz9wa5D6U1KtVQ/5x0ofWiKJvEhW4yUHdj7enVKPhq76C
+	 v1rIjt9ol40/wn9924/XOdw1S00A3njnwHiXk4RsxIdVtHCJaWUTLTp6ziGOEaOaku
+	 MICy+zpjL9hrw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C964240580;
-	Tue, 15 Dec 2026 17:16:27 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id B1C2F364
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9A2B240CC7;
+	Tue, 15 Dec 2026 17:16:31 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0E6514AB
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 970D540580
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:25 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0BDF840128
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2QfF5ZCcLpnU for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 17:16:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B8B5C4057D
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=conor@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id taQlZZO1jut0 for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 17:16:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 11DDE400BE
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=conor@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=AkiyjiK5
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B8B5C4057D
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:24 +0000 (UTC)
+ header.s=k20260515 header.b=dPmjsbVg
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 11DDE400BE
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 1E1D7448EE;
- Tue, 15 Dec 2026 17:16:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590551F00936;
- Tue, 15 Dec 2026 17:16:22 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3FD1B44710;
+ Tue, 15 Dec 2026 17:16:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7AD241F01564;
+ Tue, 15 Dec 2026 17:16:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797354984;
- bh=aY34dgvxO8uYWUMePhrjyEJiUq7C7Ugquej9aQGPMgY=;
+ s=k20260515; t=1797354988;
+ bh=6P65uuqKaLnGEo9yOFbK81/SwEBnEgFhos6xxwfNLQA=;
  h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=AkiyjiK5HF8lilSlsL1E0Az11kra83dXZfII9mu1W3atXggNDVA3Sk9RZEQlfCgYv
- B1eumi/kHP4Rvx+ejb5AwrNvKD/0tkfEWCMOWsILRizM7A6ONFFsVz4QycwQytqzqO
- XQ67csE3xs5HXEcnrdi8qtjSNRKmtisO8z+3+fGCb1TYfTZm8cd3G8o0zqcF+Mw/6V
- WiHhjChqffUZLuShoOW1p59N57QL5GOVh+QqFLoKM/s7IiwemE+dKmS8+nD1n4TpOt
- 5EokpwVOGzbZSYFy/t5YFQSvnGcu/qW21vYz8JRn0IM+rbbQzF2OAHfH/xbdoU1crz
- 4aPJ+xtjM5lVw==
+ b=dPmjsbVgo60FYtPRt0PI+eYm9KwImfW7+91Mf7MJHPmLdYdpst9X7pTN73f9V6tuK
+ I9+60dhGUyOUQmJq5o9cZVUmnBToOA2WbyLAi11BsvpZeq8ClszVqcm6ekKITQ3Xho
+ TOGToc4ZS/x7McpqarCRMfUXORq6PvjkfVMuwNSAgzpKeG4MzM+5KmDQVp437PuccL
+ GExtpOBhxOdzgzjS3c5WCEmFdRkLbyzYa3lvSHfdLHxfYJ+yDbE3cCvSzsRKiMjlRv
+ MIgeJSUbH1x9mmcWBMlfFdmuNtsmyf+JC6BDRgOFDEv95tl6MpqFdJ843+RYaURKtl
+ Nrg/TMk9sZkGw==
 From: Conor Dooley <conor@kernel.org>
 To: u-boot@lists.u-boot-project.org
 Cc: conor@kernel.org, Conor Dooley <conor.dooley@microchip.com>,
  Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>,
  Yao Zi <me@ziyao.cc>, Tom Rini <trini@konsulko.com>,
  Jamie Gibbons <jamie.gibbons@microchip.com>
-Subject: [PATCH v1 1/5] pinctrl: generic: support non-string pins properties
-Date: Tue, 15 Dec 2026 17:16:01 +0000
-Message-ID: <20261215171608.2884526-2-conor@kernel.org>
+Subject: [PATCH v1 3/5] pinctrl: add polarfire soc iomux0 pinmux driver
+Date: Tue, 15 Dec 2026 17:16:03 +0000
+Message-ID: <20261215171608.2884526-4-conor@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215171608.2884526-1-conor@kernel.org>
 References: <20261215171608.2884526-1-conor@kernel.org>
@@ -132,64 +129,288 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Conor Dooley <conor.dooley@microchip.com>
 
-The pins property is permitted to either be a uint32-array or a
-string-array, but U-Boot's generic pinctrl code only supports the
-latter. Add PST_PIN_ID to pinmux_subnode_type and the corresponding
-code to permit using pinctrl_generic_set_state() in drivers that support
-hardware using the uint32-array form of the property.
+On Polarfire SoC, iomux0 is responsible for routing functions to either
+Multiprocessor Subsystem (MSS) IOs or to the FPGA fabric, where they
+can either interface with custom RTL or be routed to the FPGA fabric's
+IOs. Add a driver for it.
 
 Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
 ---
- drivers/pinctrl/pinctrl-generic.c | 21 +++++++++++++++++++--
- 1 file changed, 19 insertions(+), 2 deletions(-)
+ drivers/pinctrl/microchip/Kconfig             |   9 +
+ drivers/pinctrl/microchip/Makefile            |   1 +
+ .../pinctrl/microchip/pinctrl-mpfs-iomux0.c   | 236 ++++++++++++++++++
+ 3 files changed, 246 insertions(+)
+ create mode 100644 drivers/pinctrl/microchip/pinctrl-mpfs-iomux0.c
 
-diff --git a/drivers/pinctrl/pinctrl-generic.c b/drivers/pinctrl/pinctrl-generic.c
-index 81a9327eb35..e6aea18b753 100644
---- a/drivers/pinctrl/pinctrl-generic.c
-+++ b/drivers/pinctrl/pinctrl-generic.c
-@@ -231,6 +231,7 @@ enum pinmux_subnode_type {
- 	PST_PIN,
- 	PST_GROUP,
- 	PST_PINMUX,
-+	PST_PIN_ID,
- };
+diff --git a/drivers/pinctrl/microchip/Kconfig b/drivers/pinctrl/microchip/Kconfig
+index 2887f243ebc..989f24a861d 100644
+--- a/drivers/pinctrl/microchip/Kconfig
++++ b/drivers/pinctrl/microchip/Kconfig
+@@ -14,4 +14,13 @@ config PINCTRL_PIC64GX
+ 	help
+ 	  This selects the pinctrl driver for gpio2 on pic64gx.
  
- static const char *alloc_name_with_prefix(const char *name, const char *prefix)
-@@ -349,9 +350,16 @@ static enum pinmux_subnode_type pinctrl_generic_get_subnode_type(struct udevice
- 	if (!propname)
- 		return -ENOMEM;
- 	*count = dev_read_string_count(config, propname);
--	free_name_with_prefix(propname, prefix);
--	if (*count >= 0)
-+	if (*count >= 0) {
-+		free_name_with_prefix(propname, prefix);
- 		return PST_PIN;
-+	}
-+	*count = dev_read_size(config, propname);
-+	free_name_with_prefix(propname, prefix);
-+	if (*count >= 0 && !(*count % sizeof(u32))) {
-+		*count /= sizeof(u32);
-+		return PST_PIN_ID;
-+	}
++config PINCTRL_MPFS
++	bool "Polarfire SoC pinctrl drivers"
++	depends on PINCTRL_FULL
++	depends on PINCTRL_GENERIC
++	select REGMAP_MMIO
++	select PINCTRL_MICROCHIP
++	help
++	  This selects the pinctrl drivers for Microchip Polarfire SoC.
++
+ endif
+diff --git a/drivers/pinctrl/microchip/Makefile b/drivers/pinctrl/microchip/Makefile
+index ae39bb4e65f..3ae1b335934 100644
+--- a/drivers/pinctrl/microchip/Makefile
++++ b/drivers/pinctrl/microchip/Makefile
+@@ -1,3 +1,4 @@
+ # SPDX-License-Identifier: GPL-2.0-only
  
- 	propname = alloc_name_with_prefix("groups", prefix);
- 	if (!propname)
-@@ -422,6 +430,15 @@ static int pinctrl_generic_set_state_subnode(struct udevice *dev,
- 				return ret;
- 			selector = pinctrl_pin_name_to_selector(dev, name);
- 			break;
-+		case PST_PIN_ID:
-+			propname = alloc_name_with_prefix("pins", prefix);
-+			if (!propname)
-+				return -ENOMEM;
-+			ret = dev_read_u32_index(config, propname, i, &selector);
-+			free_name_with_prefix(propname, prefix);
-+			if (ret)
-+				return ret;
-+			break;
- 		case PST_GROUP:
- 			propname = alloc_name_with_prefix("groups", prefix);
- 			if (!propname)
+ obj-$(CONFIG_PINCTRL_PIC64GX)	+= pinctrl-pic64gx-gpio2.o
++obj-$(CONFIG_PINCTRL_MPFS)	+= pinctrl-mpfs-iomux0.o
+diff --git a/drivers/pinctrl/microchip/pinctrl-mpfs-iomux0.c b/drivers/pinctrl/microchip/pinctrl-mpfs-iomux0.c
+new file mode 100644
+index 00000000000..5b029c02cac
+--- /dev/null
++++ b/drivers/pinctrl/microchip/pinctrl-mpfs-iomux0.c
+@@ -0,0 +1,236 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <dm.h>
++#include <dm/device.h>
++#include <dm/device_compat.h>
++#include <dm/pinctrl.h>
++#include <syscon.h>
++
++#include <linux/bitfield.h>
++#include <linux/err.h>
++#include <linux/regmap.h>
++
++#define MPFS_IOMUX0_REG 0x200
++
++struct mpfs_iomux0_pinctrl {
++	struct regmap *regmap;
++};
++
++struct mpfs_iomux0_pin_group {
++	const char *name;
++	const unsigned int *pins;
++	u32 mask;
++	u32 setting;
++};
++
++struct mpfs_iomux0_function {
++	const char *name;
++	const char * const *groups;
++};
++
++/* Linux's pin data structure */
++struct pinctrl_pin_desc {
++	unsigned int number;
++	const char *name;
++};
++
++/* Linux's convenience macro to define a single named or anonymous pin descriptor */
++#define PINCTRL_PIN(a, b) { .number = a, .name = b }
++
++static const struct pinctrl_pin_desc mpfs_iomux0_pins[] = {
++	PINCTRL_PIN(0, "spi0"),
++	PINCTRL_PIN(1, "spi1"),
++	PINCTRL_PIN(2, "i2c0"),
++	PINCTRL_PIN(3, "i2c1"),
++	PINCTRL_PIN(4, "can0"),
++	PINCTRL_PIN(5, "can1"),
++	PINCTRL_PIN(6, "qspi"),
++	PINCTRL_PIN(7, "uart0"),
++	PINCTRL_PIN(8, "uart1"),
++	PINCTRL_PIN(9, "uart2"),
++	PINCTRL_PIN(10, "uart3"),
++	PINCTRL_PIN(11, "uart4"),
++	PINCTRL_PIN(12, "mdio0"),
++	PINCTRL_PIN(13, "mdio1"),
++};
++
++static const unsigned int mpfs_iomux0_spi0_pins[] = { 0 };
++static const unsigned int mpfs_iomux0_spi1_pins[] = { 1 };
++static const unsigned int mpfs_iomux0_i2c0_pins[] = { 2 };
++static const unsigned int mpfs_iomux0_i2c1_pins[] = { 3 };
++static const unsigned int mpfs_iomux0_can0_pins[] = { 4 };
++static const unsigned int mpfs_iomux0_can1_pins[] = { 5 };
++static const unsigned int mpfs_iomux0_qspi_pins[] = { 6 };
++static const unsigned int mpfs_iomux0_uart0_pins[] = { 7 };
++static const unsigned int mpfs_iomux0_uart1_pins[] = { 8 };
++static const unsigned int mpfs_iomux0_uart2_pins[] = { 9 };
++static const unsigned int mpfs_iomux0_uart3_pins[] = { 10 };
++static const unsigned int mpfs_iomux0_uart4_pins[] = { 11 };
++static const unsigned int mpfs_iomux0_mdio0_pins[] = { 12 };
++static const unsigned int mpfs_iomux0_mdio1_pins[] = { 13 };
++
++#define MPFS_IOMUX0_GROUP(_name, _mask) { \
++	.name = #_name "_mssio",	\
++	.pins = mpfs_iomux0_##_name##_pins,	\
++	.mask = _mask,	\
++	.setting = 0x0,	\
++}, { \
++	.name = #_name "_fabric",	\
++	.pins = mpfs_iomux0_##_name##_pins,	\
++	.mask = _mask,	\
++	.setting = _mask,	\
++}
++
++static const struct mpfs_iomux0_pin_group mpfs_iomux0_pin_groups[] = {
++	MPFS_IOMUX0_GROUP(spi0, BIT(0)),
++	MPFS_IOMUX0_GROUP(spi1, BIT(1)),
++	MPFS_IOMUX0_GROUP(i2c0, BIT(2)),
++	MPFS_IOMUX0_GROUP(i2c1, BIT(3)),
++	MPFS_IOMUX0_GROUP(can0, BIT(4)),
++	MPFS_IOMUX0_GROUP(can1, BIT(5)),
++	MPFS_IOMUX0_GROUP(qspi, BIT(6)),
++	MPFS_IOMUX0_GROUP(uart0, BIT(7)),
++	MPFS_IOMUX0_GROUP(uart1, BIT(8)),
++	MPFS_IOMUX0_GROUP(uart2, BIT(9)),
++	MPFS_IOMUX0_GROUP(uart3, BIT(10)),
++	MPFS_IOMUX0_GROUP(uart4, BIT(11)),
++	MPFS_IOMUX0_GROUP(mdio0, BIT(12)),
++	MPFS_IOMUX0_GROUP(mdio1, BIT(13)),
++};
++
++static const char * const mpfs_iomux0_spi0_groups[] = { "spi0_mssio", "spi0_fabric" };
++static const char * const mpfs_iomux0_spi1_groups[] = { "spi1_mssio", "spi1_fabric" };
++static const char * const mpfs_iomux0_i2c0_groups[] = { "i2c0_mssio", "i2c0_fabric" };
++static const char * const mpfs_iomux0_i2c1_groups[] = { "i2c1_mssio", "i2c1_fabric" };
++static const char * const mpfs_iomux0_can0_groups[] = { "can0_mssio", "can0_fabric" };
++static const char * const mpfs_iomux0_can1_groups[] = { "can1_mssio", "can1_fabric" };
++static const char * const mpfs_iomux0_qspi_groups[] = { "qspi_mssio", "qspi_fabric" };
++static const char * const mpfs_iomux0_uart0_groups[] = { "uart0_mssio", "uart0_fabric" };
++static const char * const mpfs_iomux0_uart1_groups[] = { "uart1_mssio", "uart1_fabric" };
++static const char * const mpfs_iomux0_uart2_groups[] = { "uart2_mssio", "uart2_fabric" };
++static const char * const mpfs_iomux0_uart3_groups[] = { "uart3_mssio", "uart3_fabric" };
++static const char * const mpfs_iomux0_uart4_groups[] = { "uart4_mssio", "uart4_fabric" };
++static const char * const mpfs_iomux0_mdio0_groups[] = { "mdio0_mssio", "mdio0_fabric" };
++static const char * const mpfs_iomux0_mdio1_groups[] = { "mdio1_mssio", "mdio1_fabric" };
++
++#define MPFS_IOMUX0_FUNCTION(_name) { \
++	.name = #_name,	\
++	.groups = mpfs_iomux0_##_name##_groups,	\
++}
++
++static const struct mpfs_iomux0_function mpfs_iomux0_functions[] = {
++	MPFS_IOMUX0_FUNCTION(spi0),
++	MPFS_IOMUX0_FUNCTION(spi1),
++	MPFS_IOMUX0_FUNCTION(i2c0),
++	MPFS_IOMUX0_FUNCTION(i2c1),
++	MPFS_IOMUX0_FUNCTION(can0),
++	MPFS_IOMUX0_FUNCTION(can1),
++	MPFS_IOMUX0_FUNCTION(qspi),
++	MPFS_IOMUX0_FUNCTION(uart0),
++	MPFS_IOMUX0_FUNCTION(uart1),
++	MPFS_IOMUX0_FUNCTION(uart2),
++	MPFS_IOMUX0_FUNCTION(uart3),
++	MPFS_IOMUX0_FUNCTION(uart4),
++	MPFS_IOMUX0_FUNCTION(mdio0),
++	MPFS_IOMUX0_FUNCTION(mdio1),
++};
++
++static int mpfs_iomux0_pins_count(struct udevice *dev)
++{
++	return ARRAY_SIZE(mpfs_iomux0_pins);
++}
++
++static const char *mpfs_iomux0_pin_name(struct udevice *dev, unsigned int selector)
++{
++	return mpfs_iomux0_pins[selector].name;
++}
++
++static int mpfs_iomux0_groups_count(struct udevice *dev)
++{
++	return ARRAY_SIZE(mpfs_iomux0_pin_groups);
++}
++
++static const char *mpfs_iomux0_group_name(struct udevice *dev, unsigned int selector)
++{
++	return mpfs_iomux0_pin_groups[selector].name;
++}
++
++static int mpfs_iomux0_pinmux_group_set_mux(struct udevice *dev, unsigned int gsel,
++					    unsigned int fsel)
++{
++	struct mpfs_iomux0_pinctrl *pctrl = dev_get_priv(dev);
++	const struct mpfs_iomux0_pin_group *group;
++	const struct mpfs_iomux0_function *function;
++
++	group = &mpfs_iomux0_pin_groups[gsel];
++	function = &mpfs_iomux0_functions[fsel];
++
++	dev_dbg(dev, "Setting func %s for group %s with mask 0x%x setting 0x%x\n",
++		function->name, group->name, group->mask, group->setting);
++	regmap_assign_bits(pctrl->regmap, MPFS_IOMUX0_REG, group->mask, group->setting);
++
++	return 0;
++}
++
++static int mpfs_iomux0_pinmux_get_funcs_count(struct udevice *udev)
++{
++	return ARRAY_SIZE(mpfs_iomux0_functions);
++}
++
++static const char *mpfs_iomux0_pinmux_get_func_name(struct udevice *udev, unsigned int selector)
++{
++	return mpfs_iomux0_functions[selector].name;
++}
++
++static int mpfs_iomux0_get_pin_muxing(struct udevice *dev, unsigned int pin,
++				      char *buf, int size)
++{
++	struct mpfs_iomux0_pinctrl *pctrl = dev_get_priv(dev);
++	u32 val;
++
++	regmap_read(pctrl->regmap, MPFS_IOMUX0_REG, &val);
++	val = (val & BIT(pin)) >> pin;
++
++	snprintf(buf, size, "pin: %u val: 0x%x\n", pin, val);
++
++	return 0;
++}
++
++static const struct pinctrl_ops mpfs_iomux0_pinctrl_ops = {
++	.get_pins_count = mpfs_iomux0_pins_count,
++	.get_pin_name = mpfs_iomux0_pin_name,
++	.get_groups_count = mpfs_iomux0_groups_count,
++	.get_group_name = mpfs_iomux0_group_name,
++	.get_functions_count = mpfs_iomux0_pinmux_get_funcs_count,
++	.get_function_name = mpfs_iomux0_pinmux_get_func_name,
++	.pinmux_group_set = mpfs_iomux0_pinmux_group_set_mux,
++	.set_state = pinctrl_generic_set_state,
++	.get_pin_muxing = mpfs_iomux0_get_pin_muxing,
++};
++
++static int mpfs_iomux0_probe(struct udevice *dev)
++{
++	struct mpfs_iomux0_pinctrl *pctrl = dev_get_priv(dev);
++
++	pctrl->regmap = syscon_node_to_regmap(dev_ofnode(dev->parent));
++	if (IS_ERR(pctrl->regmap)) {
++		dev_err(dev, "Failed to find syscon regmap\n");
++		return PTR_ERR(pctrl->regmap);
++	}
++
++	return 0;
++}
++
++static const struct udevice_id mpfs_iomux0_of_match[] = {
++	{ .compatible = "microchip,mpfs-pinctrl-iomux0" },
++	{ }
++};
++
++U_BOOT_DRIVER(mpfs_iomux0) = {
++	.name = "mpfs_iomux0",
++	.id = UCLASS_PINCTRL,
++	.of_match = mpfs_iomux0_of_match,
++	.ops = &mpfs_iomux0_pinctrl_ops,
++	.probe = mpfs_iomux0_probe,
++	.priv_auto = sizeof(struct mpfs_iomux0_pinctrl),
++};
 -- 
 2.53.0
 
