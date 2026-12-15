@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83EF3606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 577C3606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:26:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=E0UX0PFZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q3Pcjl8s
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rIGjAP57;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E/UPaHN9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4AAB540CEC;
-	Tue, 15 Dec 2026 16:05:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2318860C1E;
+	Tue, 15 Dec 2026 16:26:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jQW6hd5KfTYu; Tue, 15 Dec 2026 16:05:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 50FBF40B92
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797350716;
-	b=qmRHA+U2uUzAswym8j2qcLaLsr2t43d70jwOwwIUINbdP6QyjnMRs1IfX47Ev1onk+LW
-	 KcwnxFFrtQ/bB1Zjsc07oOlRpMX/Ga9eykju/IOmawkrPj9Pel+USkFWDCDVwravdwKyj
-	 Btvn5AFHcRmOST0I8NZRYHuEzdzffdUH9meL2x2UnKQtfbeC3D48irC1XhXO4cjXwKOd6
-	 scloIFwTTL1brqlIuT8kaVRJfwzwXS5FKWiizaP183zkSPsjNOEWtJrLDSsO/4x12IM9b
-	 k58PIDty2qWdh2FJ0vOkRZ1xUZId/MJgzeznv4E7hrC/3REIIju7DVM32DLuoFehL2w==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Ii5I4SsFKmmc; Tue, 15 Dec 2026 16:26:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2C0AD60C14
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797351991;
+	b=MRmAxjaOofF53N8B2Lr9nw2nOv801W1xszCB82uw8EVP54kRLFxrSTPY6FLCqpkq8wSA
+	 jlCvfxP5qifc6GEqp72v9X8MhwK7cg1Izec76oMa9l6neCcOgz5FlK/pYu6oL7/HEW80W
+	 Adg3dAP8RY7Cv13vYXaD6/CL/W4uK5pFT7z+Zm1MbNvDQbeGZPDz6wGiGEP2pS/Qq8Fri
+	 Onj9sIPG8kxOQmFRWwfNKLddKzH5XLo5qx0t7lyYJi+TW1DyDqk+qTXvYCIxVIDPWKwAc
+	 zLTaBjj4dcqyJn7O3Mqv7rJP8K0Tn7ymz3e2tnC2Z11qY8pb9J7Eq5pDn5o8wZpHwbA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797350716;
+	c=relaxed/relaxed; t=1797351991;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,85 +31,92 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-ID:MIME-Version:Content-Type:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=tAGTtiWy3rOkSO3HwHBPMJvD7jgEVibXuopxW2m2pcc=;
-	b=pO3zon/+KQu5whjdckTzJheQKuaASGHrD3ijtOf4S6JK3KZnb1XF4uLxE5ayoH8u/eI/
-	 EmgnTL195kdKX5bgz/aNDmWJsIoS72nc+QTyVaL8iwc/AXSXLJ026b3dBY9xGJ6IoOMMb
-	 oopwrqyHCRmcgM/VhRlqgEv1ub6xAviwpM0AFsR1Kls7Eh2hweL2xLGY6NMuwHkEsnVaz
-	 pAn1ANfMNVb0BX5GZGql3qrI0KKQoRYFRC6ttDpv7kVk84fqGtmVO75lPc1+j7BBZgHpq
-	 d5Z+2w+T6X+sD7fU59Fnk/ahSQFJZLKTknOUyEbPmINZ8k3zke7WZ87EuS1IiT9TjGQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=hnTIbQPlZZsOG6umeFXkaCv4d74P/+rMVV8MAY3Z05U=;
+	b=gWmUE7010CW3M/JBAuVm9F1tPvT9QDlJ1QOt0jjzTLRoo0g/ecymL0Auf6gBp6r97eD4
+	 iCbmqKQZSmxtRXh2RBDwf8LiSPXAYceXSfIbN976F/Hd8HOLVPHSThDc7SQwrjRC7u6PB
+	 3UVQrzbEz1McszyAHuHgxIdNu3Vh+2lLA2mW9cu4r+aLj+TONXK1ac2kxBIY+7PPEXUL4
+	 5USFneApElSKxT+yMdiHf8faACFqlyxOikc8BPzU26uPZQMVykD3YY0vtJuRfnXQmFXqX
+	 XsBZTsfWftzfcgSkI/PoGh8Cv2+8qhVDOxvFF9WFKTETLT257BMZZRbXtrCPSrS+5aQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797350716;
-	bh=tAGTtiWy3rOkSO3HwHBPMJvD7jgEVibXuopxW2m2pcc=;
+	d=lists.u-boot-project.org; s=default; t=1797351991;
+	bh=hnTIbQPlZZsOG6umeFXkaCv4d74P/+rMVV8MAY3Z05U=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=E0UX0PFZHVF5k9Kuf9eXxbT4bVfXdDNv6seJQA8C46R+AEMHIj55yvHfcgfiklDym
-	 hdVQ2ENiMaoaKJZUGJRSMd8dZmixyrqqjPYoyAUHcW/Rslr14By0xcEkoowquGWuQS
-	 njuVIspi0xEiVVwxeLc/+Oc5Inkr/m2KtaQFn4kIcezVRWJaB4V+87TfTr2J5BZ47x
-	 8yORi7inPsMgcYVYH6T9SS9nvgfwQuv5fnWWo0UIECL+yqHgqFNxeETVo8xRxycw/K
-	 JYL9qFfYr1qAluHHmk1Rf2G/DobeAvKigV2KgvWuLxxnQ8xHYFtunXlHwDwTBcTWT/
-	 AlDhdVaPnYSIg==
+	b=rIGjAP57zLs6BMpxcIlg8epHqoLUPSI25gcS95+jzqp5Sb/i9+HXLkO5F/6X/hvrm
+	 12JKt2LtR8emscF2QhRS9n+zVqriLOLIbb74+893UBmO+9Iy1duGidj3QLVN6Q6xWI
+	 T+x8+mfmrCuEu1N2rbDaGexe9WVlk61Dr+XxpGOOmip8IoBpfE7jOEnj4AxguSO/Fe
+	 iZ2Sg+8FYkFUpObOWKmaJJ5SggEA8R9gqXhTSAMJugiN5DJT88bEYl7FVSTcJi5L1Q
+	 l5tF/j+8po0w3m1xZushuhyiYpExOYriI8Mih9qjeHbf706t7mpiz1ZuDor/K+LZWk
+	 0j2qMJaqW0+JA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 50FBF40B92;
-	Tue, 15 Dec 2026 16:05:16 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id F1CEC372
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:05:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2C0AD60C14;
+	Tue, 15 Dec 2026 16:26:31 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 97641364
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:26:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id D7837810F5
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:05:13 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7D4ED40D99
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:26:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3VA_r2ZRhNtz for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 16:05:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 54623810A8
-Authentication-Results: smtp1.osuosl.org; arc=none
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KUkK8QKgcHQx for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 16:26:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 943B740D91
+Authentication-Results: smtp4.osuosl.org; arc=none
  smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=mkorpershoek@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=Q3Pcjl8s
+ header.s=k20260515 header.b=E/UPaHN9
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 54623810A8
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:05:11 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 943B740D91
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:26:28 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 40C41442C4;
- Tue, 15 Dec 2026 16:05:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A438A1F00936;
- Tue, 15 Dec 2026 16:05:10 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 5ABDA4193F;
+ Tue, 15 Dec 2026 16:26:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C59951F01564;
+ Tue, 15 Dec 2026 16:26:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797350711;
- bh=tAGTtiWy3rOkSO3HwHBPMJvD7jgEVibXuopxW2m2pcc=;
+ s=k20260515; t=1797351987;
+ bh=hnTIbQPlZZsOG6umeFXkaCv4d74P/+rMVV8MAY3Z05U=;
  h=From:To:Cc:Subject:In-Reply-To:References:Date;
- b=Q3Pcjl8sIuzsvylRiIHl0uKZQs8MHzR2HV2kTJYjfKmZO6yhTcKO43PgMjzfDAfxr
- sGNsU/EMKABzC/PRHYPANwgm+L65qeeJviIq6Omj6FI56ahl/hcgFHJ62vk0CPW7u2
- OFqJbD5qbZRNiuz2TjYQHcxxKFU/PtQVQTaVVfPXEgGLDObRR0lvhgaHFnJ09GCyq3
- qyWbl5OhZAjvTARYdkBvKYNv28WkZKNNeUyV7Ok18o9pblOJWkRlQAC6Xvpy5xdpax
- +eQQi14ooO3/f6yjuu315h7nrUDtzL7GuxdaQmDmD3bPopmc+uqVDxaLBfr64nrgZf
- cLZadxzAJfwmw==
+ b=E/UPaHN9NUSTbJE7gJk4YJkG4HWPSefzKP32hQhMsHFU0gfavsY1k+RKaPSU/diIX
+ +eY22vRMgNhM0AsfMH5OJIVXRzvoBKIdYLowUAT7GiqgSlNWVkXLln8R2ixWF6lHas
+ ReBuq5DCQMCh8qO5RSMMoDhUiH9kMeJqkbY39z7C7vhA+1GxmrgnvKnP/m2VesNyhD
+ b27YfH+n8urC8dVF3Yg3ikEVEZaA2D4lGjb9dACK8o3a+cnPxodqNIzf+omOzDm1Ow
+ 3nrs5h1aBhrTei3YaXR7T1AWNAsP0+RWE4UEI41c2Jl3YDS8ZCXbvbtSKvInIGYXZl
+ ixcIQRL92q/qQ==
 From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Peng Fan <peng.fan@nxp.com>, u-boot@lists.u-boot-project.org, Boerge
- Struempfel <bstruempfel@data-modul.com>
-Cc: Lukasz Majewski <lukma@nabladev.com>, Marek Vasut
- <marek.vasut+usb@mailbox.org>, Tom Rini <trini@konsulko.com>, Ye Li
- <ye.li@nxp.com>, Boerge Struempfel <boerge.struempfel@gmail.com>, Xu Yang
- <xu.yang_2@nxp.com>, Jason He <jason.he_1@nxp.com>
-Subject: Re: [PATCH v2 0/3] usb: ci_udc: fix a crash on a mass storage reset
-In-Reply-To: <xhkdb4iceoo90.fsf@mkorpers-koolstof.csb>
-References: <20261211-bst-main-ci-udc-dequeue-flush-v2-0-c75ce51f8abc@data-modul.com>
- <179724239994.502074.1981533397872154223.b4-ty@b4>
- <xhkdb4iceoo90.fsf@mkorpers-koolstof.csb>
-Date: Tue, 15 Dec 2026 17:05:08 +0100
-Message-ID: <xhkdb1p7io7gr.fsf@mkorpers-koolstof.csb>
+To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, Guillaume La
+ Roque <glaroque@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>,
+ u-boot@lists.u-boot-project.org, Tanmay Kathpalia
+ <tanmay.kathpalia@altera.com>
+Cc: Tom Rini <trini@konsulko.com>, Carlo Caione <ccaione@baylibre.com>,
+ Dmitrii Merkurev <dimorinny@google.com>, Peng Fan <peng.fan@nxp.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Julien Masson
+ <jmasson@baylibre.com>, Quentin Schulz <quentin.schulz@cherry.de>, Igor
+ Opaniuk <igor.opaniuk@oss.qualcomm.com>, Simon Glass <sjg@chromium.org>,
+ Sam Day <me@samcday.com>, Balaji Selvanathan
+ <balaji.selvanathan@oss.qualcomm.com>, Francois Berder
+ <fberder@outlook.fr>, Vitor Sato Eschholz <vsatoes@baylibre.com>, David
+ Lechner <dlechner@baylibre.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>
+Subject: Re: [PATCH v5 1/7] fastboot: block: Fix NULL check on blk_get_dev()
+ result
+In-Reply-To: <20261215-fb_gpt-v5-1-7af8fddc07e4@oss.qualcomm.com>
+References: <20261215-fb_gpt-v5-0-7af8fddc07e4@oss.qualcomm.com>
+ <20261215-fb_gpt-v5-1-7af8fddc07e4@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 17:26:25 +0100
+Message-ID: <xhkdby09qmrwu.fsf@mkorpers-koolstof.csb>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain
@@ -122,81 +129,59 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-12.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 15, 2026 at 11:02, Mattijs Korpershoek <mkorpershoek@kernel.org> wrote:
+Hi Balaji,
 
-> Hi Boerge,
->
-> On Mon, Dec 14, 2026 at 10:59, Mattijs Korpershoek <mkorpershoek@kernel.org> wrote:
->
->> Hi,
->>
->> On Fri, 11 Dec 2026 23:45:48 +0100, Boerge Struempfel wrote:
->>> usb: ci_udc: fix a crash on a mass storage reset
->>>
->>> A Bulk-Only Mass Storage Reset during a ums transfer crashes U-Boot on
->>> ChipIdea controllers: f_mass_storage dequeues a request the controller
->>> still works on, and its late completion hits an empty queue. Patch 1
->>> stops the crash, patches 2 and 3 take a dequeued request away from the
->>> controller.
->>>
->>> [...]
->>
->> Thanks, Applied to https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu (u-boot-dfu)
->>
->> [1/3] usb: ci_udc: ignore a completion on an empty queue
->>       https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/b4527dd41bc45d3dbe76995a9cd07d9bb03316ce
->> [2/3] usb: ci_udc: factor the endpoint flush out of ep_disable()
->>       https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/f71c034050fa935804e65dd5d38d4c569459b214
->> [3/3] usb: ci_udc: take a dequeued request away from the controller
->>       https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/commit/79163c61d095f087301577c48ac7d25c608db3db
->
-> This series seems to cause issues when building SPL for imx6dl_mamoj:
->
-> 2026-12-14T12:51:34Z  arm:  +   imx6dl_mamoj
->      spl/u-boot-spl.bin exceeds file size limit:
->        limit:  0xefa0 bytes
->        actual: 0xf011 bytes
->        excess: 0x71 bytes
->      make[1]: *** [Makefile:2439: spl/u-boot-spl.bin] Error 1
->      make[1]: *** Deleting file 'spl/u-boot-spl.bin'
->      make: *** [Makefile:179: __sub-make] Error 2
->
-> Full CI logs:
-> https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/jobs/175455
->
-> To reproduce locally, you can use buildman:
->
-> $ podman run --privileged -it -v "$PWD":/src -w /src docker.io/trini/u-boot-gitlab-ci-runner:noble-20251013-23Jan2026 bash
-> uboot@0e9e5f4a1594:/src$ ./tools/buildman/buildman -o /tmp -eWk imx6dl_mamoj
-> Building current source for 1 boards (1 thread, 14 jobs per thread)
->        arm:  +   imx6dl_mamoj
-> +spl/u-boot-spl.bin exceeds file size limit:
-> +  limit:  0xefa0 bytes
-> +  actual: 0xf001 bytes
-> +  excess: 0x61 bytes
-> +make[1]: *** [Makefile:2439: spl/u-boot-spl.bin] Error 1
-> +make[1]: *** Deleting file 'spl/u-boot-spl.bin'
-> +make: *** [Makefile:179: __sub-make] Error 2
->     0    0    1 /1              imx6dl_mamoj
-> Completed: 1 total built, 1 newly), duration 0:00:28, rate 0.04
->
-> Could you have a look at this please? Maybe the printf()'s I recommended
-> do increase the code size too much?
->
-> In that case, can you respin converting the driver to log_*() if that
-> fixes the issue?
+Thank you for the patch.
 
-Hmm Boerge seems to be out of office (I got an automated reply from
-him), if I don't hear back tomorrow I'll have to drop the patches to
-unblock the build. Sorry
+On Tue, Dec 15, 2026 at 15:17, Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com> wrote:
 
+> fastboot_block_get_part_info() stores the result of blk_get_dev() in
+> *dev_desc but then tests dev_desc, which is the caller's pointer and
+> never NULL. If the configured device does not exist, the error is
+> missed and part_get_info_by_name() is called with a NULL descriptor.
 >
-> Thanks
-> Mattijs
+> Test *dev_desc instead.
+>
+> Fixes: 4bf92b541af6 ("fastboot: blk: introduce fastboot block flashing support")
+> Reviewed-by: Guillaume La Roque <glaroque@baylibre.com>
+> Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+
+I already reviewed v3, but the trailer was not applied:
+https://lore.kernel.org/all/179689627552.91736.807913961341694651.b4-review@b4/
+
+Adding it back to make sure it gets tracked:
+
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+
+
+> ---
+> Changes in v3:
+> - New patch, split out of the device selection patch
+> ---
+>  drivers/fastboot/fb_block.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/fastboot/fb_block.c b/drivers/fastboot/fb_block.c
+> index 68593244ab9..16b94b8a0b2 100644
+> --- a/drivers/fastboot/fb_block.c
+> +++ b/drivers/fastboot/fb_block.c
+> @@ -147,7 +147,7 @@ int fastboot_block_get_part_info(const char *part_name,
+>  	}
+>  
+>  	*dev_desc = blk_get_dev(interface, device);
+> -	if (!dev_desc) {
+> +	if (!*dev_desc) {
+>  		fastboot_fail("no such device", response);
+>  		return -ENODEV;
+>  	}
+>
+> -- 
+> 2.34.1
