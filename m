@@ -2,29 +2,29 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C58B606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 09:48:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0FE5606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 09:48:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OZ9BVyB/;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=YXDDGL5j;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eLT5EaUa
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eF9lQGaD;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=B9XuwttB;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=biJ49foD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D780960AB1;
-	Tue, 15 Dec 2026 09:48:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BCE8760B26;
+	Tue, 15 Dec 2026 09:48:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fnNctBVHekHe; Tue, 15 Dec 2026 09:48:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 09B2D60AB8
+ id TR0I8xqR-trO; Tue, 15 Dec 2026 09:48:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 18C3C60B67
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797328117;
-	b=bwor+asnjn9wd6UDCi0v7bZFprKmdhj+7NbsXHxnogKDmJunHc/mRsrlAKrvYRvtB3uc
-	 c2FukQXp3W68ABkKb64anM9l1+2M697DcZoMo4MB5ScfPf41xS2dR45ICJ5DP3mx/djsn
-	 qRKWaA7vSJ0ehzHaJWsdB5Uk8FyoNzR94sYL32LPQJS85Bsem2dpA+dysqxgBrmqAhj33
-	 U2y7CmPW8eEPLPEMYBIQeOnarzSiYT96/sZSdgMoAJteWYQP2bXDGuQOl9nlsHJUvj4HY
-	 kdCgCZBVu+TzryUK7WbkIGw+B0GAC1rcn2ZmnU1iXLEkhwzMaKQexKVd10mA1IVz7tg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797328122;
+	b=pV3Asb/2egWaTeOujzxjuTVmPYibfppluv4WGqBXgNUQKJED9d+8oMrgEkUCdrJjuc6Q
+	 F1ISvrhW8GaVleYM/BFeakWxfOVccRWjB5OwxQCnNE+ilz5ejceEixiJTLlrIuun+FwQw
+	 FWYQXm+0WMD3HgS8pknCU1D85qGDlLSCNjtIaVKxhg6b0fFhet/4yhLNIUeVUGi1mgEXl
+	 lKDCzkEHzrwl+HDckwkEHMsX7wxmiP8+Ytgqas1L89VRtWNgiEkpSvE6ySgCtnDJXX2e3
+	 1R50RW1N8Ou72zwIMS5Em2hhuTzdwDv9/PVvhfnTCIUVjiskyhnSET2J2uZ+0i3S4xA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797328117;
+	c=relaxed/relaxed; t=1797328122;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,145 +33,144 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Gm-Gg:X-Received:X-Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Ru7A18k9/99NZ/3Fwb7An9tjmTL5G2D0R8j8si6oc2I=;
-	b=jH29QCkQfJsVuDiMhx3hb/0l1/pYnYV6HJS9alwb/i+tUoEPzZOeP7vY70yr3q8ZfhtZ
-	 QlTl7pVx75IMCs5xTrdmH9ZjiUifU7glLICv+ln3yjYrapDGpMIl6FNytx1h7W6FiWsn5
-	 Ckpa+j6RXS4q9VlVGbb+gzTgcduzuTZ+kYRtlZoeSUFMw7dMSaAfFtnfOCtD95pchj0Wf
-	 PUO4gONgS7wD4gFE5tF+sgbQ8Gtx8S0vgNHP+DTuP+xX6XpwpNciq/k7s1j0NangGg41B
-	 7mOZgN7AS7vsl5IxIMkmdd2VnUdC6JzvqHTKO2+Ca83W4CgztMMh41EbznGQTzqgsgw==
+	bh=XXnFpdfvWkQvcKwo5YSTs+5/FtmTcwKQmM2h/yUIptc=;
+	b=Gf6iQe2Eu2KMv5NIQF3xd09LGbco1OM8vHnfGMkNghd2wg/1iElk3QJs99qZFSA5/XUb
+	 KvdEBfHXmaXugFkBXyhJY/Xc5AkVJjYsMUE0UKs1gGxGhq/JhN3xM6T3pvvQyuRs0X1dc
+	 u8XiM40bbcY6U6xRL1SDA1IVVyYdsP5TkF3QSj13BVgzyzmY96i5aNDDME6qtzdlNLSGv
+	 269g6vuCRWZWj7JgBO9vbzP+bTEkQ9/ABSgFICDhDGJdznGWbSVYxDwJmmjEeLrO1cgnB
+	 wSkg4BVqQv7pNwbi6wkAYGnYbWmOa9nuUNlITFwmQoUrZdJZzvFoRjbX969S/twYrBw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797328117;
-	bh=Ru7A18k9/99NZ/3Fwb7An9tjmTL5G2D0R8j8si6oc2I=;
+	d=lists.u-boot-project.org; s=default; t=1797328122;
+	bh=XXnFpdfvWkQvcKwo5YSTs+5/FtmTcwKQmM2h/yUIptc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OZ9BVyB/ZuRrQudEWJJnIbwc3bOqUWBFEqcA1dCElZLP1A8QXcbhq4NCrw4y/Q3TP
-	 HvAjDvcZvJ9DXwiEOR9kRr3LB2oehhf3Dp8YS6p1OvyAmAOSCKPPvAZ3KZ+ilqh0+Q
-	 YuuVKYkyPEn1xlZd1tVIbd+Wcc0JikjImgSI4eiJ6fZ2yQuUBqiO1pYT9c8Ys5LWcW
-	 8EJgBAkhDYj4NWbmtku4V1MgxrrMXNOj3QNI3zVnJ4Y1tTqBYDnp2z4oy54qYUuFSR
-	 qM98p3ORQMKUqrNo9Q1d5tLtQe9bH5aaoZMYvx8Q3IW3gfycIdaXVCbLM6Lpx0zMC/
-	 rqzoUXesmV1Ew==
+	b=eF9lQGaDlMNsi8KST9zzeWr6a/r4Rzu3JxmUF0o8f60tNjtnPceDSru34+2UgQfg0
+	 uepYLzWtQ8Okk8WfT+lDzIGW6logugHUh8+5j+P8aj3e2C5T5DoGDdfOul+uoL66uB
+	 vD0tMacEQDWOPFbVt2XoR+LDLMHckxm/AYEG8GO7WbdggYiQMzf32nQVKsKNuyZR5S
+	 bj5yXuGCsBeavwxenXQCfgR+0uAXjCp78k8lESGnyw4MlsmP6M7JKrB5BKjIgvLiKh
+	 5h7070xqurBOctbRJbHw1Qw9DIWtJneubPPLRYjdAzL4Mf3xqdKOclSqrH4aSX+STC
+	 LX+nM/JKdVssw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 09B2D60AB8;
-	Tue, 15 Dec 2026 09:48:37 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B60BCD3
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:35 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 18C3C60B67;
+	Tue, 15 Dec 2026 09:48:42 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2F24F1BF
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9B82A4005F
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 2C909404EB
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id IPQJu0ozsbb0 for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 09:48:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4C4C240042
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Z4wkGTvFteWd for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 09:48:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5617D4050C
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=205.220.180.131
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
  helo=mx0b-0031df01.pphosted.com;
  envelope-from=balaji.selvanathan@oss.qualcomm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=oss.qualcomm.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=YXDDGL5j; 
+ header.a=rsa-sha256 header.s=qcppdkim1 header.b=B9XuwttB; 
  dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=eLT5EaUa
+ header.a=rsa-sha256 header.s=google header.b=biJ49foD
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
  [205.220.180.131])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4C4C240042
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:34 +0000 (UTC)
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 5617D4050C
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:40 +0000 (UTC)
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
  by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF6nDZT1748462
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:33 GMT
+ 6BF9LrdT726373
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:39 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
- Ru7A18k9/99NZ/3Fwb7An9tjmTL5G2D0R8j8si6oc2I=; b=YXDDGL5j5q2RVTo3
- UQ+WMdGBX7doHHZszLVMxp140Cv3egUt6VnVdRQUXm2JuTr0nFV6N8Sq2KgPMRJF
- UyN45zk5frc4Fr4G+8EI5vP7q+CsLPZszhOuknu2dUif0r9DVMjjlGFmR7PuY7Cy
- Sm3VHb7PdLYx8ZXgqM7Y8JAoUEzhfVARvVVGPnJkn2zRQsX6g9zix17qJzjFgPUR
- QygaOIFDedrNS+NrGDTCbaL9/WZx78N3K70XHuy5XdWylIhkQW/7H6OJq/xjwIDw
- FgxyAg2nOEEUxpHaCXdueaVuM7XO0GY+6jhcDmzotd5XIrHDBwe0MHSOycCWIytw
- 5NB8OQ==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com
- [209.85.216.70])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma0t4h-1
+ XXnFpdfvWkQvcKwo5YSTs+5/FtmTcwKQmM2h/yUIptc=; b=B9XuwttBJP2FX/Dw
+ +o3NFMeUM8/vdbMYXFhYiGtfSGf7s3ObG9gh6O8EcaoAU0dyqawYxnTV/qqv2cBo
+ H4bzma87OrQ18ewq6ZaexZyTj7ji/14ZTqelWZ1reHK/noovjjOo8a8ekTkoanJe
+ 0Hom95qMZP6tn3un+YGJUv3pcTG4oGwvJjV7PIrkZx4Px4DFkdlAnhw0YxH4N+4+
+ JDCHWBX+9LYG8CdY7hPY3sqygL3c2R7Nq4sHsfMrTfaffcuS46LPu1XSXHGIPsb/
+ b2U1WS9OpkZE7B8beR/OzNDUctuOUMOAAB2tUOpJEKaSfCT/Q3ChPd124tRFYnlI
+ kRBgFg==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com
+ [209.85.216.72])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuht0s6-1
  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:33 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id
- 98e67ed59e1d1-3b60de2726bso725432a91.3
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 01:48:32 -0800 (PST)
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:48:38 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id
+ 98e67ed59e1d1-3b7f8421792so433139a91.2
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 01:48:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797328112; x=1797932912;
+ d=oss.qualcomm.com; s=google; t=1797328118; x=1797932918;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ru7A18k9/99NZ/3Fwb7An9tjmTL5G2D0R8j8si6oc2I=;
- b=eLT5EaUalPpWYSFXit59zgkSZLTg8LkAo7dihtl9gD/zPsEj+7FCFIW8Pl4xhVXtb9
- W9i4s/wL4VRGvjylV0Xmbrn8Bjf8+ziOEPqry4hG+l5G2XY0BmxRxFomkxp2/yoWvUrX
- oPKuMHx0ENvMhvbw9DG+ecXPk0fBfFKciHSBiIsN0VzeEwjF5/5Gc8JoH0RoK16WOZ6b
- jtv3+tG7IkoNd9eYVsxfN0eI2J6xx+3+IGX//ypH7cSXm43kNQMboSHBXy3qtPyAyBaR
- pL27irnOBj+E3Tc01IUI/f38hs4QOX+d8B6FKN5zEWTJBScVyMVU9ixk35vjGAj+LAyt
- LZcQ==
+ bh=XXnFpdfvWkQvcKwo5YSTs+5/FtmTcwKQmM2h/yUIptc=;
+ b=biJ49foDWXv3/BQg8XRmuJoMybeEjIkq2493OOVsNKnq6c5XiG+lP38p8EkZfRHzXZ
+ 66ELNIga1A3bO8y6+FRd6AiCBRa0voMxeSvZ5jnPPosQaPEvTqOfqwfswVgFDeyCCzPi
+ +bQE+idE7vKTEAp7+Y4ktKadToiM7tYhCCm7JrbKojmqOpZdjmSh8/IxStHJJoi3PjWe
+ 33Wydz2mDm+DhhCAAxtVb4HcQxZ0/+v03iG8eBtQc97ax0X3k+bJ6fPnOV6jDpcSykEe
+ hGKP8TdiMsiyJIdK6koxypiCOfvI4fNFl5diHNJ5GUOon7U6I75Mc1gJg40CS/Vcu1li
+ nxuQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797328112; x=1797932912;
+ d=1e100.net; s=20260707; t=1797328118; x=1797932918;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Ru7A18k9/99NZ/3Fwb7An9tjmTL5G2D0R8j8si6oc2I=;
- b=e6+fgtDzffthCUigMtYYwyis88lOhRfB8VOoMkNMVy27NxQ9UdGtBp5pKOqNeGER3i
- A2SHpIzLFLe2Nw4Z26QYIlusjVj7GDWfkQQUpuajt5a7zqDWczM/gtm5BWyXjjUObt1K
- meAURCYfcfSCU+EaVvdtcKKJb1SOezLdsoaglRxlgeP9ldBYnmJPgRtTKadFO9TsUnbD
- 08hnUQCakputkIg/mi68mtuFvznqXCNOEpg8R2okGH67qcBPEt2OKp/2sQ5o1xiqsJFT
- 6F8pyUOMPhcD4n+DkKf85JukZSOQDiAXv25iZojJOUd9SZ7StHo7VURfMg+2CNVl4ZQD
- OwvA==
+ bh=XXnFpdfvWkQvcKwo5YSTs+5/FtmTcwKQmM2h/yUIptc=;
+ b=vzBi6sYxdRqgWtmZ07oEcN14XXUb0XQQ4MvrdUrkfMNtqR3zOgmtTvL3D9bYF4JvDT
+ XURn0tl0aGRPkY1mLRRbzu+HvV/MaZPr3sNbXTtmIYpALheyZnmJhl6uV2UZn7U8ZcQA
+ nputi/L8QW4pMH9Um5UsD/lCKEAG9A/gtJjlVhNk1qTNoMM7bZJWtNrnnZFcYhcMZNK4
+ UbnW1K1P6zDMboLPPZY/n4IqE2GOJGnYpnCPUNUtwWddJwLCBFp+jiFm48zwO2nbFXsJ
+ gSqbbIqQgo37/gMhPLL8PU/vRkJNR+rkSyHf4i7LfL368rPQOYDQZaiPXoOyyMlZ7DQ9
+ 2r2w==
 X-Forwarded-Encrypted: i=1;
- AL+hErHHpeisUFHOj770/YFxzVbPT/GJv6jpSnQBDNroUHO/pdCGAuy71HCmdpev+prX93V17OEZ37c=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHK1UcVJ+59bD7t+q8lNUw8TF1LJB0LbziQdy4yLCzUjpio7+j0
- qn92OiyPwWD9vf/ZeCROlgfEnpY93gvP1KlBSg1JWJXDG63RNRBfoBSgsV7/hoyQX3ft2Pi5DpJ
- M+5EWLykqo4QywGwPrM1yZyHqZq3jhAe0B9dLC0xxhMHTIZWF2aF2To3WsLAfM+yvgCI5two=
-X-Gm-Gg: AZFdTZdNwe0sa49UHAFlLSZqWzrdUsB77OORPEfDu3fRHkxgvk/XevsuqrnGvGm9RhF
- YQAOJJaxhCVAhHm4PLqp0hvjdk/kp1kPA1cj2HT2Qijq2099BlpaZbXhE78jJ/jExrY1BbehqCz
- AhdCYbI3kYfP6Bd18ubn31nwIxuRFc/cI1xr6ozmGjiZfa5SvuyCz7SNaebtXuuNrRBoDTqcLGG
- EJf0NiNg2bzLxdmUvB4HIStBcFWz0/2a+recYLTJmh0prw6mD6+2d2WkpJbSVMXvQ1tGLCycadh
- JyqN80X9DrzB6w+pyvUCfsLpkAFHnAZsxlGy6eEPEzct9d2Mh0G3iQFXU+4Y2loUnUUKCqSOnJ7
- X+JOalAQMUsYoICQKY3GZt1Hl0L3w3aWRXFYJ/5Iy03jPWFuG/RikomHwWF7/2YR/Ws8zeYXRed
- 7WgUJ+rON0GmZEa/Jdz5H+lDslr/SgPmSwYGbPtleeYo/314GX2AI1iTmghpMeYVFJbCiI47TVd
- gnSng==
-X-Received: by 2002:a17:90b:4a12:b0:3a8:c0cd:57fb with SMTP id
- 98e67ed59e1d1-3b8ea019835mr7596806a91.42.1797328111946; 
- Tue, 15 Dec 2026 01:48:31 -0800 (PST)
-X-Received: by 2002:a17:90b:4a12:b0:3a8:c0cd:57fb with SMTP id
- 98e67ed59e1d1-3b8ea019835mr7596782a91.42.1797328111398; 
- Tue, 15 Dec 2026 01:48:31 -0800 (PST)
+ AL+hErFlFlgEDOb3Ww/iuVYTtOrR5Kx1qxFDgLof3qocCPDHV7sHzeA+upSDfQ68d3J/O8UQDVYEj1I=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHTPtSP4D6GHlJRLSDUENYhZWhNYbffukQRSb/q8UOFhjjk9a7j
+ c4Mp3lAvIwDohhOTtQ4JBYHMuVfh7ZBa7s8hBUXD0rBU4byqkAahUw+xcXhYbo10r9Tibkr2Nlf
+ 4Hqi1r4qqORCjKmFPd5gX9sg0k913RRFkY9ovsqkCjki1KGMpot6qpRejn3dzR5+mKdPpqF0=
+X-Gm-Gg: AZFdTZdvmIEwXbFs9yS0cC3Y2Hk2ZUgTIJo+P0+JiOWPA5wFT8QpH7zDSg+ARn82iAV
+ YiyKtFjsDv6jUFRxlL6SulP7WdQJqjzJmfTaNCkt8uTwgwNZUpv29fNc7dKBPwo3YMvH+qL01I9
+ 2eH2HXmMk3w07dLY3NOqlffENPM/fBDsMqAdzV+buNziOkzuXtJ3JMRjGV2oGFE+0mJXnqe3pE3
+ anPEMfanHYQvjpXHFHCzhS7C2m6HU84Y87J/PfXRP16TaCuIyaG/c8Y567nzIPFtsFsrCjoYSYh
+ EohGmeNe4bttL8M5AW9nPo4z8kEaJX9zbXwe6BDxNhxcJ2HEXQm7X5A03DxkDKQtatY2xX3HhAs
+ GeQMqR8x3UOYnpPk4GLxlfLFXDCPKRwqeUVnLflKs9WmL03rk7hUp25+Vy4HJoIr34rXghjD8Cr
+ e2n60EgKdKXScoSp6mEKP+Ybr/FMjpJ1TuOgKYHtImvyTgDvcDBtP+fTKSn13sDoaKRNc0SZHlR
+ AbEXg==
+X-Received: by 2002:a17:90b:3c0b:b0:3b0:a3eb:759d with SMTP id
+ 98e67ed59e1d1-3b8ea00f5c0mr6393261a91.10.1797328117834; 
+ Tue, 15 Dec 2026 01:48:37 -0800 (PST)
+X-Received: by 2002:a17:90b:3c0b:b0:3b0:a3eb:759d with SMTP id
+ 98e67ed59e1d1-3b8ea00f5c0mr6393238a91.10.1797328117309; 
+ Tue, 15 Dec 2026 01:48:37 -0800 (PST)
 Received: from hu-bselvana-blr.qualcomm.com
  (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b934ba5881sm3045967a91.10.2026.12.15.01.48.25
+ 98e67ed59e1d1-3b934ba5881sm3045967a91.10.2026.12.15.01.48.31
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 15 Dec 2026 01:48:31 -0800 (PST)
+ Tue, 15 Dec 2026 01:48:37 -0800 (PST)
 From: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 15:17:49 +0530
-Subject: [PATCH v5 6/7] test: fastboot: Add test for block partition table
- targets
+Date: Tue, 15 Dec 2026 15:17:50 +0530
+Subject: [PATCH v5 7/7] doc: fastboot: Document block device selection syntax
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-fb_gpt-v5-6-7af8fddc07e4@oss.qualcomm.com>
+Message-Id: <20261215-fb_gpt-v5-7-7af8fddc07e4@oss.qualcomm.com>
 References: <20261215-fb_gpt-v5-0-7af8fddc07e4@oss.qualcomm.com>
 In-Reply-To: <20261215-fb_gpt-v5-0-7af8fddc07e4@oss.qualcomm.com>
 To: Guillaume La Roque <glaroque@baylibre.com>,
@@ -191,40 +190,41 @@ Cc: Tom Rini <trini@konsulko.com>, Carlo Caione <ccaione@baylibre.com>,
  Vitor Sato Eschholz <vsatoes@baylibre.com>,
  David Lechner <dlechner@baylibre.com>, Pengpeng Hou <pengpeng@iscas.ac.cn>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797328070; l=4525;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797328070; l=4264;
  i=balaji.selvanathan@oss.qualcomm.com; s=20260213; h=from:subject:message-id; 
- bh=nNUlQAFQuXCWLaLjJ5HSDAAfrvTl8d1x1UtqrezNbu8=;
- b=v1OhbER4m5hZW8QKzmr8E/o+is6In/eou1n2VzYmThhaxTBWaZr8fWSOj/wXTOwU0p/2dbpTj
- YpPeRfu+jT1A8Ng/oXMUD9ZXbPX+Sa0npMspqJRbHijvQOaZiju2vUR
+ bh=jxY1Nh90vF3TuuBsNE3anLWdUT3mmZO/SnjMB0fjCvs=;
+ b=a6KIPt89/ZH0OIVADVF5mntTxNNkJhlPIrWUlUsUDzLGUucAY1KBUOHHmY+Yubs+DCiMT4Gro
+ qdGyHL6y8coAD/Id7D+fmfW8YwSq+W14cdQSkAjSd/FSzRmSBIFzQmN
 X-Developer-Key: i=balaji.selvanathan@oss.qualcomm.com; a=ed25519;
  pk=CDpYiUU3SH7KGEtsBvY2tBGPiWfMxqWJF0p2LftOfnc=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfXzQxWxZiQd3LA
- VPQU1YNGr5A3t5CSIckCSWo8R+tkm81t4IcOYweT5VJKTHrgo6ZtR7G5gxtI3jCMRGVo+rHzv4Q
- wMGGO5LiKbZCpXkfI8AL0hXvSnTD0+w=
-X-Proofpoint-GUID: RJrn2Cci_aXILD73XWDklumrN0jbtZ78
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b210cf1 cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfX7bOcQJp50KMj
+ NwGMmGKqwVuN2gcKIVuWYZ+A8RyxPM+HOUx6h1Tmrh7XJP1olFmJteVxsvk/8ZZfWynTugiDELe
+ idwjNeg2WwFL3Ce/PQNee0Q6AySAzu1lhvYa7Qe2iPUwWLQnVat1jSLAUlv6ANIc8ATpNQ/SIV6
+ Y9uz/e1s1a0P4JH0I2iy7hjvrY6blI6NCe/YqjOEcS93+0/epDn6kjmCqGr3g3zivhUcvwj7wuH
+ nQ24Xje4QXA6KVXKIDFlLAyT66WA3onrNEJQgtbsC2RGySDTZXzYdrTzZmtCkGiyzb/vDVyehfb
+ 3cY5PZtm9kMM0Yl/BfnqvR3ynR1CdSEtfWm97YGecxe2qKirFyF7UGVuwZoR5AMNnlz/V9T+IQF
+ qbBVbMi76rFwGlWWQoesak/SqHffZfglWLsZLAQaPTKbXO1U5jtN/hCWenSFm595ka29VRoh/5b
+ 96LGplj40Zx7kgFkCCA==
+X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b210cf7 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
  a=4jTMW6JteTqhnkpk/0HAEgArVtw=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8 a=bgMh1S9iD9p_vpI9qNAA:9
- a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfX8qlXGCFrDYOx
- dMuVMn17DYNZ1lpHLl+0cybxRXrOFCKovCRCwsGvUJlvuqrSOa24MixQgaFYoMgmBZuxZDjv+eh
- r8dum9hx4wTLJarODHhrfTeYhCGnR9qlGEAAdmDT4BshAItdZIfKO2X029ePjmtWE5ctPorIPSA
- y1TdkYkcgXvBZQiUvAR6bSJTa0uw8ZCYUpUOHnIgcTDDKaxfuUk4D4NIXarZ7YTaerp8T2o+cxD
- 7cJ/5xYQjxY1YWvJDZE5BL87Af0qfyDlOQZI4A6wEHUKebmByLHboqz6BWWsws4aWjsovi13aSr
- VafURAH0TDVmPuCmWVByo1IV9UGkxUb8bDGTK4+aHwRNYYJjNAjgEil8r+joEL1jU3uRvSTdcj3
- jhpYlIjRlJL+loDgRarx1u02LhhivJA/oxxkhSeDOp5MOKkcN+zrQz38+T7X+RlwcT5k47WsW6C
- 87A1K6ymyMTccAwNBCA==
-X-Proofpoint-ORIG-GUID: RJrn2Cci_aXILD73XWDklumrN0jbtZ78
+ a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8 a=Wbz6-y2k-5iVeM-TiKsA:9
+ a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-ORIG-GUID: Q2ijcQJZusrh23BBdWjDoTRdS81XjLdd
+X-Proofpoint-GUID: Q2ijcQJZusrh23BBdWjDoTRdS81XjLdd
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzOCBTYWx0ZWRfX3QzR0qn1XqdV
+ 2W1BSuHQTAR4Bt8tpe0IxdWHjrENb6ALZAJExq93YnRJO0Z/iRa3/azRGDIpiEVNJXD3Z+92Wlo
+ apzqhPYWgZnOH3lM+zIV9nRqYZjA0Vk=
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150038
+ suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
+ bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
+ impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150038
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -241,129 +241,107 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a test for fastboot_block_get_table_dev(), covering the default
-device, an explicit "<dev>#" prefix, names that are not a partition
-table target, an empty or invalid device prefix and a missing
-interface name.
-
-Sandbox uses the MMC backend, so the block backend cannot be tested
-through fastboot_block_flash_write() there. The test calls the lookup
-function directly with the "mmc" interface. Lookup of ordinary
-partitions with "<dev>#<partname>" goes through
-part_get_info_by_dev_and_name_or_num(), which is already covered by
-dm_test_fastboot_mmc_part().
-
-Also check which names fastboot_is_dev_spec() lets through to that
-parser.
+Document how the block backend selects a device: a partition name is
+looked up on CONFIG_FASTBOOT_FLASH_BLOCK_DEVICE_ID first, then parsed
+as "<dev>#<partname>" or "<dev>:<partnum>". Add examples for flash and
+erase, and note that "<dev>#gpt" and "<dev>#mbr" select the device for
+partition table updates.
 
 Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 ---
 Changes in v5:
-- Test fastboot_is_dev_spec()
+- Say that a name starting with a letter needs '#' or ':' to be parsed
+  as a device
+
+Changes in v4:
+- Say that the hardware partition and partition numbers are
+  hexadecimal too
+- Document that partition 0 selects the whole device and that a name
+  without a prefix uses hardware partition 0
+- Replace "The interface is always mmc" with the interface each
+  backend uses
 
 Changes in v3:
-- New patch
----
- test/dm/fastboot.c | 82 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 82 insertions(+)
+- Document "<dev>#<partname>" and "<dev>:<partnum>" instead of
+  "<dev>:<partname>"
+- Use sentence case for the new headings
+- Cut the duplicated GPT/MBR text down to one "1#gpt" example
+- Mention erase and the partition-size variable, which use the same
+  lookup
+- Drop Mattijs's Reviewed-by since the documented syntax changed
 
-diff --git a/test/dm/fastboot.c b/test/dm/fastboot.c
-index 5b51b6bf9dd..3696c4ef378 100644
---- a/test/dm/fastboot.c
-+++ b/test/dm/fastboot.c
-@@ -6,6 +6,8 @@
- #include <dm.h>
- #include <env.h>
- #include <fastboot.h>
-+#include <fastboot-internal.h>
-+#include <fb_block.h>
- #include <fb_mmc.h>
- #include <mmc.h>
- #include <part.h>
-@@ -93,3 +95,83 @@ static int dm_test_fastboot_mmc_part(struct unit_test_state *uts)
- 	return 0;
- }
- DM_TEST(dm_test_fastboot_mmc_part, UTF_SCAN_PDATA | UTF_SCAN_FDT);
+Changes in v2:
+- No changes
+---
+ doc/android/fastboot.rst | 41 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 40 insertions(+), 1 deletion(-)
+
+diff --git a/doc/android/fastboot.rst b/doc/android/fastboot.rst
+index 8e15f287f9b..23436fcaab7 100644
+--- a/doc/android/fastboot.rst
++++ b/doc/android/fastboot.rst
+@@ -195,6 +195,39 @@ The Fastboot implementation in U-Boot allows to write images into disk
+ partitions. Target partitions are referred on the host computer by
+ their names.
+ 
++Device selection for block devices
++^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 +
-+static int dm_test_fastboot_block_table_dev(struct unit_test_state *uts)
-+{
-+	char response[FASTBOOT_RESPONSE_LEN] = {0};
-+	struct blk_desc *desc;
++When using ``FASTBOOT_FLASH_BLOCK``, a partition is first looked up by name on
++the device set by ``CONFIG_FASTBOOT_FLASH_BLOCK_DEVICE_ID``. If it is not found
++there, the name is parsed in the same way as by other U-Boot disk commands::
 +
-+	/* No device prefix selects the default device */
-+	ut_asserteq(1, fastboot_block_get_table_dev("mmc", 0, "gpt", "gpt",
-+						    &desc, response));
-+	ut_asserteq(0, desc->devnum);
-+	ut_asserteq(1, fastboot_block_get_table_dev("mmc", 2, "gpt", "gpt",
-+						    &desc, response));
-+	ut_asserteq(2, desc->devnum);
++    <dev>#<partition name>      # partition selected by name
++    <dev>:<partition number>    # partition selected by number
 +
-+	/* An explicit device overrides the default */
-+	ut_asserteq(1, fastboot_block_get_table_dev("mmc", 0, "2#gpt", "gpt",
-+						    &desc, response));
-+	ut_asserteq(2, desc->devnum);
-+	ut_asserteq(1, fastboot_block_get_table_dev("mmc", 2, "0#mbr", "mbr",
-+						    &desc, response));
-+	ut_asserteq(0, desc->devnum);
++``<dev>`` is the device number on the interface set by
++``CONFIG_FASTBOOT_FLASH_BLOCK_INTERFACE_NAME``. It can be followed by
++``.<hwpart>`` to select a hardware partition, e.g. an eMMC boot partition. A
++name without a device prefix always uses hardware partition 0 of the default
++device. As in other disk commands, the device, hardware partition and partition
++numbers are parsed as hexadecimal, so ``10`` is 16. Partition number ``0``
++selects the whole device, or the whole hardware partition. A name that starts
++with a letter is only parsed this way if it contains ``#`` or ``:``, e.g.
++``a:1`` for partition 1 on device 10.
 +
-+	/* Names which are not the table target are left to the caller */
-+	ut_asserteq(0, fastboot_block_get_table_dev("mmc", 0, "boot", "gpt",
-+						    &desc, response));
-+	ut_asserteq(0, fastboot_block_get_table_dev("mmc", 0, "0#boot", "gpt",
-+						    &desc, response));
-+	ut_asserteq(0, fastboot_block_get_table_dev("mmc", 0, "gpt2", "gpt",
-+						    &desc, response));
-+	ut_asserteq(0, fastboot_block_get_table_dev("mmc", 0, "0#gpt2", "gpt",
-+						    &desc, response));
-+	ut_asserteq(0, fastboot_block_get_table_dev("mmc", 0, "mbr", "gpt",
-+						    &desc, response));
++Examples::
 +
-+	/* Bad or missing device prefix */
-+	ut_asserteq(-EINVAL, fastboot_block_get_table_dev("mmc", 0, "#gpt",
-+							  "gpt", &desc,
-+							  response));
-+	ut_asserteq_str("FAILinvalid device", response);
-+	ut_asserteq(-ENODEV, fastboot_block_get_table_dev("mmc", 0, "foo#gpt",
-+							  "gpt", &desc,
-+							  response));
-+	ut_asserteq_str("FAILno such device", response);
-+	ut_asserteq(-ENODEV, fastboot_block_get_table_dev("mmc", 0, "ff#gpt",
-+							  "gpt", &desc,
-+							  response));
-+	ut_asserteq(-ENODEV, fastboot_block_get_table_dev("mmc", 0xff, "gpt",
-+							  "gpt", &desc,
-+							  response));
++    fastboot flash boot boot.img          # partition "boot" on the default device
++    fastboot flash 1#boot boot.img        # partition "boot" on device 1
++    fastboot erase 1:3                    # partition 3 on device 1
++    fastboot erase 1.1:0                  # all of hardware partition 1 on device 1
 +
-+	/* Missing interface name */
-+	ut_asserteq(-EINVAL, fastboot_block_get_table_dev("", 0, "gpt", "gpt",
-+							  &desc, response));
-+	ut_asserteq_str("FAILblock interface isn't provided", response);
-+	ut_asserteq(0, fastboot_block_get_table_dev("", 0, "boot", "gpt",
-+						    &desc, response));
++The same syntax applies to ``flash``, ``erase`` and the ``partition-size``
++variable.
 +
-+	return 0;
-+}
-+DM_TEST(dm_test_fastboot_block_table_dev, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++Partition name formats
++^^^^^^^^^^^^^^^^^^^^^^
 +
-+static int dm_test_fastboot_is_dev_spec(struct unit_test_state *uts)
-+{
-+	/* Plain partition names */
-+	ut_assert(!fastboot_is_dev_spec("boot"));
-+	ut_assert(!fastboot_is_dev_spec("foo_a"));
-+	ut_assert(!fastboot_is_dev_spec("a"));
-+	ut_assert(!fastboot_is_dev_spec(""));
+ For GPT/EFI the respective partition name is used.
+ 
+ For MBR the partitions are referred by generic names according to the
+@@ -219,7 +252,8 @@ from ``1`` and describes the partition number on the particular device.
+ 
+ Alternatively, partition types may be specified using :ref:`U-Boot's partition
+ syntax <partitions>`. This allows specifying partitions like ``0.1``,
+-``0#boot``, or ``:3``. The interface is always ``mmc``.
++``0#boot``, or ``:3``. The interface is ``mmc`` for the MMC backend. The
++block backend uses ``CONFIG_FASTBOOT_FLASH_BLOCK_INTERFACE_NAME``.
+ 
+ Writing Partition Table
+ -----------------------
+@@ -234,6 +268,11 @@ configuration options:
+    CONFIG_FASTBOOT_GPT_NAME
+    CONFIG_FASTBOOT_MBR_NAME
+ 
++When using ``FASTBOOT_FLASH_BLOCK``, the table can be written to a device other
++than the default by prefixing it with ``<dev>#``, e.g.
++``fastboot flash 1#gpt gpt.img``. ``<dev>`` is the same as in
++`Device selection for block devices`_.
 +
-+	/* Device specs */
-+	ut_assert(fastboot_is_dev_spec("1#boot"));
-+	ut_assert(fastboot_is_dev_spec("1:3"));
-+	ut_assert(fastboot_is_dev_spec("1.1:0"));
-+	ut_assert(fastboot_is_dev_spec("1"));
-+	ut_assert(fastboot_is_dev_spec("a:1"));
-+	ut_assert(fastboot_is_dev_spec("a#boot"));
-+
-+	return 0;
-+}
-+DM_TEST(dm_test_fastboot_is_dev_spec, 0);
+ In Action
+ ---------
+ 
 
 -- 
 2.34.1
