@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 840B0606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1269606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:37:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Qve6HRmx;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IAxhMqyR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=n8GA5VLZ;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=t9PcPy8P
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 54D4C60C2C;
-	Tue, 15 Dec 2026 16:37:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 43E3C40DE0;
+	Tue, 15 Dec 2026 16:37:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FA3V236rAs9s; Tue, 15 Dec 2026 16:37:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9AFC660D5C
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352652;
-	b=Mp8HSl1E7BJ/WDGfV+D8+lRAz0Id2Cp+f7Yv6T4doyTU7lB3ty4CWdt4Vn2zJzg3h/Ie
-	 4lqNWzm5REtmBu0GFI6AqfnX2mK6qV0SR3t59b7kdYHHwcEoFepFWD9uj+dZhpd247pa0
-	 XLZcqSP2OFWDa11x0/5/usFSF7EHYLcSmfQDS35Sxt1wttl+rhlXbMJqGOTZAPBiWd+7d
-	 Iu8IpMxE5d/REuqVKt172Fs39SjoXfp5R7Y0ghKvYTZNlTYD/CDnVjRu2u8AMVSYUIRuz
-	 hPDDKNN+17lyG2qEKUqDL5U9Pa8ZoKLWK4NvJWHXX5lp/Nkd4+iLLAU0tuqCx85DGZQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xe1i6eCRCOj4; Tue, 15 Dec 2026 16:37:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1C66D40DDF
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352654;
+	b=EUw1+ZuSp9ZdU7/6/Exsvm3W/UBcvZzBqAk8qGwW7SbM9RHVX7hm+uq7WvoD4QHJQend
+	 NtmFa8V9AqIgvi3U+CdZkbOwi/5bVni6/iplQZYLsEGsev5FqOu6Wj79mJC47aA3YQLO1
+	 YyJE42telkv4WSh1ybSPxA72R4XZR/NRkirQL0TX7NwX+INOaylna8pX0UE2n3CjGjRtL
+	 chj0VYfLzkdyqJ/ssoNB9Jv9C4M4k3PRIUz0yNtkoFBfitQe5hfQZ4GNdWTSzeL0C2h9T
+	 bL+XqhrA7v3p+9qEQkpHqjCyxOHIaEdyz9nSpU5+JaTUguAUiOTP/TssOsq4pzDk5SQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797352652;
+	c=relaxed/relaxed; t=1797352654;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,72 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=RKlcpCAbni30OAyDfbF+5bqaqAi79/hM8tLY7nohmy0=;
-	b=UuUd1GCpWjcgdsal8bItPsAjG5X9pa7XBBW8kB8vHRjrxiN238wF2lPeKufIxKIEtnVh
-	 wLTxM3OlBV2mpgl0k2RgGjNDmemAv1PRj8ZwXukxuVD4jkbJMeXip2g3C4bYXrPCjvsHp
-	 +8et8VRZjwxjCV8b3ccq2n9pLeP73tH4fZMz6u0sEbEv4z6FugJFFfx96EH++ANzI5Gl9
-	 JrAyjBiHy5a94sWoJTFG/tX79jZLmYzM+QfZk9sbfZ3T7lXulvYrVrRh+/ffCs32SVZyR
-	 WXbnC2iJc5tlQrXW8QKk7cDVs1IGXsMGcxTT6YcsxiRFYs7FRxIbm2yS0y33Xmm6nnw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=tvp9hh4GXKBpB419O8qI3e5/uGuEYid5fq+Xbd8YQ0E=;
+	b=DfNUW94ZushZkIpAXkfhY7wkFstBmRIcGqGpzatSHH1qxR42vXH9KiAh0tomvSGolpe0
+	 Y4Wn8zjsCqNpGWoPJgRe4bbFpvLNDE6Xq7mkguAaCnNovc0HfyhfhvR/IwMQ7NaWRECgY
+	 x9qlCkVFTqglweiH5KG60BrG//hFHGFxpG/hOXlPT4pTgB5DKH4DVJKfoc9OWOjIvcDJ7
+	 pBNQgTJtR3ouNB0HZQnKwdVJIxHljl3Eoe6G0biHtUd4jrETpWqcsiBqzrmeloTOXIEYF
+	 DHNInjrA7B+eqAorMoybj72BPHMBi+FpwUIBFaA3h6injWpwSd5S38VRllEcoISCD1g==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797352652;
-	bh=RKlcpCAbni30OAyDfbF+5bqaqAi79/hM8tLY7nohmy0=;
+	d=lists.u-boot-project.org; s=default; t=1797352654;
+	bh=tvp9hh4GXKBpB419O8qI3e5/uGuEYid5fq+Xbd8YQ0E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Qve6HRmxa+A0z5p3LW3iJIy0TpaZfcvSoCp20LCZYCXBM9HA5OfAOuEduWsDy9k++
-	 3uLuGkYAfiuI1M1TfxA26F6sYS8it6PcSyZMmT6+oRK4haE201O8Rso9LTJ8Q9OOgd
-	 Y3BQ5J81PEikh9Ne/FOMR5Mqvstv45xurkNA3ljMGpA0NDpywSckH5VER/xiUhddow
-	 75umlXN+/dLCPz8P/F6N6C8j9plIj1kJb7s1KBhN/cPKhWpGzeFlSDhY7Tr50la2nK
-	 xI2hvNzZ6Qlx2ghd+n4Hl1RyOOCpHEJhbcfxHQOXVps1N0wNCr1M2fNtZhvEE3Fs6W
-	 y48lVYl910eog==
+	b=n8GA5VLZwhd2Q6z1TnBE/qN+0QYkISNStteHjY9oNjKNxjhxBr2vaDcTJO8GvbWla
+	 yE1JJ/7cM5t2qjuyfRXZhnEEJUGbMaQzgzPTGYQVIyRmh22sn7e7r1xpJamS2WZC1S
+	 7x1R8r8cfqL2pyem+Ds+/VJfIQEHx7swZ7VkvBul4Aea3+tF2qXpOhLpdQiD2hsyVa
+	 YcWMBn3Lu/IzzgqUdtcRw/r8uCpxsb2KRx7mQBf9fs7QiU2AJtxMYdzq16YUZE73xf
+	 2EEr5pv/gb47fYQhS787KRXfwx8AGSl6HIuEO8eAF6FdrZbdbR3OsBE132IGvDNuAC
+	 TculdKUGBJ0Cg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9AFC660D5C;
-	Tue, 15 Dec 2026 16:37:32 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 602E213C
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:31 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1C66D40DDF;
+	Tue, 15 Dec 2026 16:37:34 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 77EC0D7
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 4ABA640DC9
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:31 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 698964063C
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n3-LHi9SuNx8 for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 16:37:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5E08D40DBE
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=185.171.202.116
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=maxime.chevallier@bootlin.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vycJT3PMeovv for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 16:37:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 10D4E40635
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=185.246.85.4
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.85.4;
+ helo=smtpout-03.galae.net; envelope-from=maxime.chevallier@bootlin.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256
- header.s=dkim header.b=IAxhMqyR
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 5E08D40DBE
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:29 +0000 (UTC)
+ header.s=dkim header.b=t9PcPy8P
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 10D4E40635
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:31 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id 9D4B2C07282;
- Tue, 15 Dec 2026 16:37:44 +0000 (UTC)
+ by smtpout-03.galae.net (Postfix) with ESMTPS id 6EDCD4E419CE;
+ Tue, 15 Dec 2026 16:37:30 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id DB0BB60080;
- Tue, 15 Dec 2026 16:37:27 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 3CE1A60080;
+ Tue, 15 Dec 2026 16:37:30 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 9EB49103C1D33; Tue, 15 Dec 2026 17:37:23 +0100 (CET)
+ with ESMTPSA id 4B083103C1D36; Tue, 15 Dec 2026 17:37:26 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797352646; h=from:subject:date:message-id:to:cc:mime-version:
+ t=1797352649; h=from:subject:date:message-id:to:cc:mime-version:
  content-transfer-encoding:in-reply-to:references;
- bh=RKlcpCAbni30OAyDfbF+5bqaqAi79/hM8tLY7nohmy0=;
- b=IAxhMqyR5FkenUyNZStKOwX1Yjrx9CGS89iVv/fNET82jwUDX8of2pQmhKu2e2WwOTroNo
- U41gcvmfe0nNIqpyysYg1Q9A3saYE5oL8ohT+C82WdhF4X8PlH3+vF7XM35wptbkYCRNH2
- MLVI/IOyTd6VFGGWkwBilrW62uhOp5yFy1VqrCylrq72sFFM4y9X+TjUwXInaDhuTDd5hJ
- Mqk+N/9awYYzqPse+aOEVACzk/vqSv7l94F5Xt8YnRarER6u2tR0ybRfdp8kq7QtNrXkNR
- 13IsveGotz2A+CCFKSg4fNfa1eMIRlmWIChA0/8EDbG8x2egNswk1iIhWBPdMA==
+ bh=tvp9hh4GXKBpB419O8qI3e5/uGuEYid5fq+Xbd8YQ0E=;
+ b=t9PcPy8P30fjpg52fcn4RnQy4FDLtzMg5SctNtuYlG2P3iABh7vG9Yp/QILCGD/lT2Cveu
+ nMIg0QzWG+WDgXJvpPu3E9L403pzW3VNec0WiHOHqFB7Dcp8W/M+CsSR7GpFQjgwXKGelB
+ T16SIDPWFAB9dLd9bFdE+AEtKSEBRaoq8/yJ9Umrjzfbj20oy0IqzEW0y22JFCJBYemuXC
+ sgAvnhQrn4402I+ASYy0pFn2hhJcXyKbZ2gAzOCVOeC/DQPrr+p0W6FNSGSh9CpcpRRzrJ
+ qR8teCYzjiuEUKhAQER3cgZ2ydstegfAKYeshuBCIOUpxG3a4sE12oNg4iXapw==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: Tom Rini <trini@konsulko.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>,
@@ -112,10 +111,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
  Miquel Raynal <miquel.raynal@bootlin.com>,
  Paul Cercueil <paul.cercueil@bootlin.com>, thomas.richard@bootlin.com,
  gregory.clement@bootlin.com
-Subject: [PATCH v2 2/5] arm: octeontx2: Allow using the sysreset reset_cpu()
- implementation
-Date: Tue, 15 Dec 2026 17:37:10 +0100
-Message-ID: <20261215163713.517731-3-maxime.chevallier@bootlin.com>
+Subject: [PATCH v2 3/5] arm: octeontx2: map the CN10K shared firmware region
+Date: Tue, 15 Dec 2026 17:37:11 +0100
+Message-ID: <20261215163713.517731-4-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215163713.517731-1-maxime.chevallier@bootlin.com>
 References: <20261215163713.517731-1-maxime.chevallier@bootlin.com>
@@ -135,14 +133,15 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CN10K resets through a PSCI call, for which the SYSRESET_PSCI provides
-an implementation. Allow selecting CONFIG_SYSRESET_PSCI by guarding the
-existing empty reset_cpu() implementation only for when SYSRESET isn't
-enabled.
+On CN10K, there's a 48M region below u-boot that contains shared memory
+with TF-A, as well as some EFI variables. Let's map it.
+
+It's safe to bump the OTX2_MEM_MAP_MAX for other octeonTX2 as it just adds
+an empty entry, considered as a guard so not mapped.
 
 Co-developed-by: Naveen Mamindlapalli <naveenm@marvell.com>
 Signed-off-by: Naveen Mamindlapalli <naveenm@marvell.com>
@@ -150,22 +149,46 @@ Co-developed-by: Subbaraya Sundeep <sbhatta@marvell.com>
 Signed-off-by: Subbaraya Sundeep <sbhatta@marvell.com>
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- arch/arm/mach-octeontx2/cpu.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm/mach-octeontx2/cpu.c | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm/mach-octeontx2/cpu.c b/arch/arm/mach-octeontx2/cpu.c
-index 0a44af71a40..5f7163a81c4 100644
+index 5f7163a81c4..c1ccb292206 100644
 --- a/arch/arm/mach-octeontx2/cpu.c
 +++ b/arch/arm/mach-octeontx2/cpu.c
-@@ -67,6 +67,8 @@ u64 get_page_table_size(void)
- 	return 0x80000;
+@@ -9,13 +9,16 @@
+ #include <asm/global_data.h>
+ #include <asm/io.h>
+ #include <asm/arch/board.h>
++#include <asm/arch/soc.h>
+ 
+ DECLARE_GLOBAL_DATA_PTR;
+ 
+ #define OTX2_MEM_MAP_USED 4
+ 
++#define CN10K_SHFW_SIZE	0x3000000UL
++
+ /* +1 is end of list which needs to be empty */
+-#define OTX2_MEM_MAP_MAX (OTX2_MEM_MAP_USED + CONFIG_NR_DRAM_BANKS + 1)
++#define OTX2_MEM_MAP_MAX (OTX2_MEM_MAP_USED + CONFIG_NR_DRAM_BANKS + 2)
+ 
+ static struct mm_region otx2_mem_map[OTX2_MEM_MAP_MAX] = {
+ 	{
+@@ -60,6 +63,14 @@ void mem_map_fill(void)
+ 					    PTE_BLOCK_NON_SHARE;
+ 		banks = banks + 1;
+ 	}
++
++	if (cnxx_soc()) {
++		otx2_mem_map[banks].virt = dram_start - CN10K_SHFW_SIZE;
++		otx2_mem_map[banks].phys = dram_start - CN10K_SHFW_SIZE;
++		otx2_mem_map[banks].size = CN10K_SHFW_SIZE;
++		otx2_mem_map[banks].attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
++					    PTE_BLOCK_INNER_SHARE;
++	}
  }
  
-+#if !CONFIG_IS_ENABLED(SYSRESET)
- void reset_cpu(void)
- {
- }
-+#endif
+ u64 get_page_table_size(void)
 -- 
 2.56.1
 
