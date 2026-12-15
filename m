@@ -2,139 +2,139 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33FB606A334
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 00:45:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB679606A687
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 00:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hAltfIZN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyEpm5Rz
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=f4pDpRiP;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM+TapMF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 92B7560ABF;
-	Tue, 15 Dec 2026 00:45:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A5DE960ABA;
+	Tue, 15 Dec 2026 00:45:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NWyvgHxBBsEk; Tue, 15 Dec 2026 00:45:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A2D7060ACF
+ id jxwHYmK6B6Y0; Tue, 15 Dec 2026 00:45:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DF43F60A94
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797295533;
-	b=KuheUSWGR6CJEe+T+XL6iWJoJuWcjKT6st+kUgMXuk40mn0/Ij/14mOQ654s5JdQQTPg
-	 dl5D4XkIfE+d5fR6BTwJq9bY+a9X8PO65q9a8+eI+RQYoPBpqf7yi1W94HyTOSZUuOfj4
-	 tSkP1zEgvd1XBVHh7HhNGdEFgVoBkslcybPaVGowP/tfCwifGuUqKf/Z3sd7JvSjGOg27
-	 X3CSDTt4FmbkyR+g8tYRNBLCHSI9A4p5/FihLf9mscfAyrmun1zRIGDFCdNXlnd/N+uyH
-	 fsJGbWpOczDtpDL6sQeH6XmIaCY44QINYLJXyaA8sI2mdhJPPO9/V0DlkIj6/M7pxXg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797295529;
+	b=AULxrUBZX0p5dwSAC0X36w8LdHQEtMth7xA0w9v3lCMQkWtGcfK1VKVWbKM7c6IwOwhk
+	 HXq5v/SbJxhW9X4VgJ550QTeLtqjUKiMzJ3HP99+4Aoknl5aS3O0mSFY+HMRNlmZbHPfN
+	 mico9JeOUgkfEDz/8jbLy8d7tXGHH0mx94RnE8MydMEB+cjasg2R//lCYcl28fh7ovVKQ
+	 f7oPKE0dTvohcLPSMj+4ig4P86wyH4Q1USgthqtXVetpy3rBABndIvjUTQEGudY2XE7k7
+	 g9QvqPd7iVkdafAXG9TyrPuj/rLTnpW0o0Mi4Q2XTKnBnvSZojSMSlbEWh4gsio5Uag==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797295533;
+	c=relaxed/relaxed; t=1797295529;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=CJFL5BKM5jMNN98nfNxM7YsWf6LLoTxHJYdrlAnIL8k=;
-	b=jDwVASlf/4J67U4ZbAwUNfnyZfwaaRFtS64z0Dd2MLu12WYvokMRMktmElc8evauj6A/
-	 a6tHk//seal4+/kGN/hydYQWpIxq/J+HnVldVXnerBKxukFEzVvzCMuwLoSnDoU73+nc0
-	 OxwvGO5/4BBH50H16Udzhj4Z49sxl9+uquWzxfEqJx1ZlLSZI3JP2L7Tkr7+RUlA8AIhe
-	 tDtkdLkaQ8mOOwENjZzSuAPN00qcWWUMSlXDVWnF8zvn1lhRdimeMQLvG2k0szdp+mWm/
-	 JDumZ8EQdUDjL0hKJQ8evAnxAvLV+dd14FgRbLjRBO4dDvvf04tdjJFFv80t2xdyR0g==
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=Ugmut8ZP/To7m8yTfSdhs8SkvZo/nuZnBsSiZSKI0R0=;
+	b=SekGXhLlkjaJQ5zF5/XLQoC6dS6tDabr4a/d39PM8O7wjypJOCsbA7An7NhbLhNp6Uay
+	 m0E11oGN7iDlQ8XU7N3nDm+th8u3JNW0GelM5B7RCos24A6TmpFwHoU0dLZOiItC2CBNc
+	 iFq8n4mmMuUUas3emRG1kKPShflGwUd1D4d0ol8HWIWUk66ZtfJz3VHDdc3x/50XWIkSp
+	 PjbZbgt5FgOV/or4D1QYXrltrLXxD8KAODI4NBrptqfaGBhHTonbOgm4RaA4qSoHPe9cr
+	 JGUQu+qLU8/WzNchWe5oe1Zdsa34Xr75TJHNTdf76HipE3D1TljtEfVRXJ7QZLoX9ig==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DM+TapMF;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797295533;
-	bh=CJFL5BKM5jMNN98nfNxM7YsWf6LLoTxHJYdrlAnIL8k=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=hAltfIZNR5EdMQjUGg51CBSEznXJFeUTNt+/gzIrjxMdx7xa7SG8HW0E/w7YLjyN0
-	 zvyuOiATFjBKyXgBLICeHX6UYGt4/NT9kOMm96dqjh9gn70ceiS6hWiwC67acCshRe
-	 voTzqYZnoRIahyDIgplZY9ofO3RjhQOtdrgbNwdJQCNHUG6Cu69GZZr2r8pGPDp8UH
-	 RtKCIms+/Mh4J35EohlCk7K7OeshOE4cImoZHdervYeKbyXlEx8VlwK1tT1HwzDoev
-	 1UfVXbJYogHLyrVUvxp78t4/hCqNx/9Q5PUPTvD/bf/J2Gg2zEGGgMeKeqw97F+m6J
-	 P1N6ntU+sUGrw==
+	d=lists.u-boot-project.org; s=default; t=1797295529;
+	bh=Ugmut8ZP/To7m8yTfSdhs8SkvZo/nuZnBsSiZSKI0R0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=f4pDpRiPoUg2Woo5LEjVPRiqpqwVBjNzBu1zbUUNRh4G/ErP8Azz5FvMCEWgSAnGn
+	 jFUaOSj1B5caLfSuMsjcwn54Oz7/Zpml8s2yvRLH4wUnYtUMq84L6Hz+nQNceYx49R
+	 ao8iRntm57N0zuGfr0MVL6kHoVl9FreW70xcEUjKJn/72TkjT3SuR+3ypwZl0JpxjU
+	 MeK9qWulyP7Vsh3os7vws+Zu7Z/7oqxQoYvsBp3JGfx3G8L+ninrbY7UXRjRsjPuS7
+	 E59ioaIJKWR6paUXfpulwXrLiWOiu8Q2Ny8v1KKNl3b0FYktG55rfumdQJjdLiEeYU
+	 /LB3NMe8bzKxA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A2D7060ACF;
-	Tue, 15 Dec 2026 00:45:33 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 166BFD7
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 00:43:16 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DF43F60A94;
+	Tue, 15 Dec 2026 00:45:28 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id B36A24AB
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 00:43:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id F066740563
+ by smtp3.osuosl.org (Postfix) with ESMTP id A763360656
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 00:43:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NBwljfxDvs7Q for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 00:43:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 05FFA4056F
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KVh4oz3uUNxr for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 00:43:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 92642607A0
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=nyEpm5Rz
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 05FFA4056F
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=DM+TapMF
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 92642607A0
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 00:43:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 63644600F3;
+ by sea.source.kernel.org (Postfix) with ESMTP id BF99A44256;
  Tue, 15 Dec 2026 00:43:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 8F7C91F01564;
- Tue, 15 Dec 2026 00:43:12 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 23F4F1F00936;
+ Tue, 15 Dec 2026 00:43:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797295393;
- bh=CJFL5BKM5jMNN98nfNxM7YsWf6LLoTxHJYdrlAnIL8k=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=nyEpm5RzXS3Nwvnehd4BWos4HDjj1IMOthjs8w4okLyf4vnYEmSII0T+uv6FGk6re
- n4LjCaaBg8Xe6DqCoRVAsmXPnyPOluFhzf2B9f30Kpj67zr4HJgJBOXf9cuGd8WYuD
- 6m2arQoHqS28fCvxsFqWPJ1VNqxGFLlqHt/z7u3GJ8/mkYk8K9BJqMEbvyhmu3zW8Q
- YzlRH/Pezau932Yyk0blUQGVWPRkv2X8fLRK8oNB4Pe6YAMFBo8NkWWATEQymCtlGx
- zMiEgiJ6zBsCXt8HeUvvH4tUx8OK6SAcdEi9y8yUY5quUhzkF5/EDk54l7twF7jSHA
- MM+4KUNm0lxVg==
+ bh=Ugmut8ZP/To7m8yTfSdhs8SkvZo/nuZnBsSiZSKI0R0=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=DM+TapMFrzpnyp4G4vGLyTwPQnd5QNmGLgza1VGMgV2Z+NzMQtlh8rnTFQFpY1I+7
+ o4J4prmK6GE9LiV6QBo7Q7l9Mbbkm+Crkhe6Iv2E3e5dW8ZnLRPgsofFsehHLFL6z5
+ MTFby+OVsE0o1/Oo5RYN4XhNcglml9O3HIS27C5fCPrYLz21xA0Dbw4T3DkMWAunVw
+ 8VeacSFzcJUiZGvFm32/IGCJmv2olOmlcsh3AmTRpEbYtTSpDtysI4D12Bj57tGJBD
+ OhMe0TPiz/LhNeyaRRORm62U44Nb72BHN+kPkjYxB4eAm5RCDyPX8LI3lFRj40qW8h
+ U+7XuUtkXwZDg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E584153E51;
- Tue, 15 Dec 2026 00:43:11 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id A7B2953E4D;
+ Tue, 15 Dec 2026 00:43:12 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Subject: [PATCH v4 0/4] cmd: button: add live monitor subcommand
-Date: Tue, 15 Dec 2026 01:43:08 +0100
-Message-Id: <20261215-b4-button-live-monitor-v4-0-c525e7dfac94@protonmail.com>
+Date: Tue, 15 Dec 2026 01:43:09 +0100
+Subject: [PATCH v4 1/4] cmd: button: factor out state printing from 'button
+ list'
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XOywrCMBAF0F+RrB3Jy0Rd+R/iIq/qiG0kqUGR/
- rupIgja5YU7586D5JAwZLKZPUgKBTPGrgY5nxF3NN0hAPqaCadcMUo5WAn22vexgzOWAG3ssI8
- JVtpy7VdKOqtIPb6k0ODtBe/275yv9hRcP2pj44i5Ht5fy4WNvc+ImBopDBgow9dCBs0a67eXF
- GurNXheuNiScanwL4vRSYsDBUplI7WRRlv21xLf1vRfolpiqYSVXjjnmx9rGIYnz+hcXGsBAAA
- =
-X-Change-ID: 20261002-b4-button-live-monitor-87b27d864cb6
+Message-Id: <20261215-b4-button-live-monitor-v4-1-c525e7dfac94@protonmail.com>
+References: <20261215-b4-button-live-monitor-v4-0-c525e7dfac94@protonmail.com>
+In-Reply-To: <20261215-b4-button-live-monitor-v4-0-c525e7dfac94@protonmail.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, David Heidelberg <david@ixit.cz>, 
  Simon Glass <sjg@chromium.org>, Petr Hodina <petr.hodina@protonmail.com>, 
  Marek Vasut <marek.vasut+renesas@mailbox.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797295391; l=2458;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797295391; l=1489;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=5gfaFLEg3umq5/XC0IfpcyRhoosbdbGBdgfAR0ilS6k=;
- b=haEEAh6mojXM8PGUHk80PoUFdYED0PTH47sAqrJOcvJr+1ft2ccr4u2cEGW0jNEAVQzXv3fRC
- jhhL+Kf38xqBZ8BX6CWPesd6Fe6jzEVioPPVtN4+DcLSezGZvDyPSLX
+ bh=G2ZZtPyooP1/1b/1N9BEkKeW5+oi+l6gO1GEt0prL+A=;
+ b=Th0p8F4XpcMv1JUbt1S+QUE3fC7bFdz/TrqPGSbTGGCtmnM2eRy3mM93ooNuWOaktzeCYcYtX
+ knEA1NmvvahAyfca2lBBsTaRx7qI2zsTglfTGSfGZc/9o79UAXMZYDV
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
  with auth_id=594
 X-Original-From: Petr Hodina <petr.hodina@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Tue, 15 Dec 2026 00:45:17 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -149,65 +149,76 @@ Reply-To: petr.hodina@protonmail.com
 X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-'button list' prints the state of the buttons once and exits, which makes it
-awkward to check a button mapping on a phone. Add 'button monitor
-[timeout_ms]', which redraws the state of all buttons every 100ms until
-the timeout expires (default 5000ms, 0 for none) or Ctrl-C is pressed.
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-Patch 1 moves the state printing into a helper shared with 'button list',
-patch 2 adds the subcommand, patch 3 documents it and patch 4 tests it.
+Move the per-button state printing out of list_buttons() into
+show_button_status(). This prints on/off, <inactive> or Error N
+without a trailing newline. 'button list' output is unchanged.
 
+This is a preparation for a new subcommand.
+
+Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
-Changes in v4:
-- Mention in the docs that the console needs ANSI support, the timeout is
-  decimal and what happens on Ctrl-C
-- Test the state shown for a button, on and off, not only the labels
-- Test that Ctrl-C ends a monitor with no timeout and that an invalid
-  timeout is rejected
-- Link to v3: https://patch.msgid.link/20261013-b4-button-live-monitor-v3-0-3563b4d3ccdf@protonmail.com
+ cmd/button.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- Split the show_button_status() refactor out of the monitor patch
-- Reword commit messages: mention Ctrl-C and the zero timeout
-- Link to v2: https://patch.msgid.link/20261010-b4-button-live-monitor-v2-0-004f47a4a7b1@protonmail.com
+diff --git a/cmd/button.c b/cmd/button.c
+index 3e6db3f5b8e..da1bf1f6e3b 100644
+--- a/cmd/button.c
++++ b/cmd/button.c
+@@ -28,10 +28,27 @@ static int show_button_state(struct udevice *dev)
+ 	return ret;
+ }
+ 
++static void show_button_status(struct udevice *dev)
++{
++	int ret;
++
++	if (!device_active(dev)) {
++		puts("<inactive>");
++		return;
++	}
++
++	ret = button_get_state(dev);
++	if (ret >= BUTTON_COUNT)
++		ret = -EINVAL;
++	if (ret >= 0)
++		puts(state_label[ret]);
++	else
++		printf("Error %d", ret);
++}
++
+ static int list_buttons(void)
+ {
+ 	struct udevice *dev;
+-	int ret;
+ 
+ 	for (uclass_find_first_device(UCLASS_BUTTON, &dev);
+ 	     dev;
+@@ -41,13 +58,8 @@ static int list_buttons(void)
+ 		if (!plat->label)
+ 			continue;
+ 		printf("%-15s ", plat->label);
+-		if (device_active(dev)) {
+-			ret = show_button_state(dev);
+-			if (ret < 0)
+-				printf("Error %d\n", ret);
+-		} else {
+-			printf("<inactive>\n");
+-		}
++		show_button_status(dev);
++		puts("\n");
+ 	}
+ 
+ 	return 0;
 
-Changes in v2:
-- Add Ctrl-C handling. Timeout of 0 now runs until Ctrl-C
-- Use ANSI_* macros from ansi.h and plain \n instead of raw escapes
-- Share state printing with "button list" (on/off/<inactive>/Error N)
-  and probe all buttons once before the loop
-- Match "monitor" with strcmp() and reject an invalid timeout
-- Add documentation and sandbox tests
-- Link to v1: https://patch.msgid.link/20261003-b4-button-live-monitor-v1-1-6a2934e71fbd@protonmail.com
-
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>
-Cc: Petr Hodina <petr.hodina@protonmail.com>
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>
-
----
-Petr Hodina (4):
-      cmd: button: factor out state printing from 'button list'
-      cmd: button: add live monitor subcommand
-      doc: button: document monitor subcommand
-      test: button: add test for monitor subcommand
-
- cmd/button.c                 | 104 +++++++++++++++++++++++++++++++++++++++----
- doc/usage/cmd/button.rst     |  20 +++++++++
- test/py/tests/test_button.py |  47 +++++++++++++++++++
- 3 files changed, 162 insertions(+), 9 deletions(-)
----
-base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
-change-id: 20261002-b4-button-live-monitor-87b27d864cb6
-
-Best regards,
---  
-Petr Hodina <petr.hodina@protonmail.com>
+-- 
+2.56.1
 
 
