@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65CAE606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:20:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0183606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 13:20:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TirrlAbo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRZRc6Si
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bP3SU/e0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eras2ZaO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 42FDF80FAA;
-	Tue, 15 Dec 2026 13:20:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6FE7681488;
+	Tue, 15 Dec 2026 13:20:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id o4DsGp_A-Yei; Tue, 15 Dec 2026 13:20:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7E2C3811F0
+ id O0w4JvVMKdRM; Tue, 15 Dec 2026 13:20:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 12C74812AE
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340811;
-	b=TSHYzlG0sXtUK+nMWYPSDxqCERGRhjzzYNITv0hPsMNqw/RAKljCzukLrA2j5axjVQuy
-	 n7rlsIriRqUnMngZLWQgMaMl3Ji+igB2Gti5SDURHGfhTKZ1y2GNg1MCV8dI25ZXjLYoT
-	 jxq+MHdotfHT2SRb0vUFn8AMSFq2wLfeYvFgVehxotCGD+6HaAgku7vuFFDiFFrF0DIMF
-	 pD/UcoGp3U/b1bt8PFI+R6QLx3MjTe5BnS7mUn02oGNLA3R3ymZbFnm1CzZ8+S+g+uxJC
-	 E2GOI7x3KFwpUbLg/AAb9A0cIIB7U1l5j0u1MJaNaakzEqifOCWwUZ4ald8EJGquzgQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797340813;
+	b=ASYaX8vnyD3uL/hHq/HCYf1YUhzmOPNf7iNtwAk84+mZZjfLAOpbngeR/AtR1rds2SDc
+	 u8M0kNitPlqdtySCgoAul2oEVbZhjln+8bQtJF4xHG+l9zzOoYsiDoUulwSE77gAGIFgm
+	 2iwL1NZZDK8kB/25CHKMchUsMAVNuw20w8ZH7nk08iVAd5kfq9Gu5BCRPIzJXV5ernBf4
+	 FRDoa0D/CPhrJhVvbFOw2gz7ir7d1rfBodArOv03TSEx50q3EALUER+OgVxjt46lIPhMw
+	 W99g1XcgZImF+A5rrcnQX2hMF1EHHNFl+r2TLOV4zVSs8ZTmvDbW2yPRqMyZ0WK1SpQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797340811;
+	c=relaxed/relaxed; t=1797340813;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,87 +33,88 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=Pd7pkPUCMIc3ruhDViFLGaDPa+gmyax3TqABlCfuO0o=;
-	b=Eee1J3ED9Tk8u3D6LoNf4i7QcRTYsbfScrnOs6l3+0Jc6GAawBwn25l5YP7H3IuDVGwl
-	 QT7Ml2X41PdjQw4tc1Rln3RCmun49Ghz3pEImRnddn8ejM91exswsy5qv956rCy9bajhI
-	 p3cYUepBZkw+Vmh3OEwwMroWibxxrt2iTPhzCHjFeRNGyJKd4UekAhbsX0sZMXy9CWQAb
-	 4QYanggtr7MTj23htLuiUAaBOST46VMIPMbycWvGJK2LpAAfMW60yfxfuWQlWrzQdwPxA
-	 h6VwE7sWvjHgCfi2R+gR2QUURXmLhMHkVOptn90H71qM8+I6F4jU+tBSpDYfPOlWmzQ==
+	bh=746CH5OJAZCCFuzDyfQ7tmgaWbY3cKTyVFGDdW5S2N0=;
+	b=QPjfa85TPKlDBbfomCGZkZNRHUlB+o3blkxHh2oZJ2Q7lP6jAMrBFwG/kKh23KRHz+vR
+	 uUbywnK/aCKBliSuGsA3K8bbG/dMgkF9KNT4MJjl5/SENQeP9JdMrgKPy6I5h9jLRuoTI
+	 7qgMFpIQnaZuFt4q5ThK6LkRRuwvqoBN5OQS4hNMQZAaQXHEHBvmeMa0XJpCWBvd4GflE
+	 m2CgTGk3jbHRo3si30NlZfjzpx8ixmidGjaeGQQdfBAdkHPgXgk+jCuU/a6w8qsfBM/lH
+	 WWOV/a0gknvjD2EtWwzZFcWEV4BG7u6VxoYHldnk61DUaJ3mmdaywlBouzLaxWFYnIg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eras2ZaO;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797340811;
-	bh=Pd7pkPUCMIc3ruhDViFLGaDPa+gmyax3TqABlCfuO0o=;
+	d=lists.u-boot-project.org; s=default; t=1797340813;
+	bh=746CH5OJAZCCFuzDyfQ7tmgaWbY3cKTyVFGDdW5S2N0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=TirrlAboh1GAREvFKFMsjPRbcBHzqe+hT8SAoEJtspB36eZ0EAymro3fn8ADrLYri
-	 rrcH2N2ZyrA/qeIBiGgR/iCdmvviM5Ld6tfYZqePCaalRlHpUA7yNqOsqpmPlwBpix
-	 w7OROwxSLR4QspsNsObuW4mJXk7NMAuoPKc/Rg0tLULGbu24rJAK9iv8uzsi54Fo3J
-	 0/l/9zAuYcMgqEppJTIQGFMIgaQ6c4xPCgN0GS8S4qwAbLU6X1QlgutMThFXttRq9d
-	 GB+6jE8jJtCX5FZPGEKFTHc/HbrE9mhmjWvykc6twZpli8nHUc6p+3XkIYQaBu3QPD
-	 bsvvb/gaqvp0A==
+	b=bP3SU/e0+m9EU93tZGNIKBfmeyT22chFB6moBqwoPFn19z+vRbcVfkAAdlJiR923K
+	 BAypfzR4Zv/lmAkEX+FHJLugeC79VMkI7NQj1DQ/Xr0aVN7Q+YUvb5P02KuF+GxF5o
+	 c8XK8EspyxIhErUtHe+GKxx6tkiNRwlQ0t1cZhWcH8sjw9A7cO7F0f58FeW3uKHnqO
+	 0dXqG1GtkgshLMr342bGxJxZ8E/D5QehoQsQw+RVo7JJmne8NI8MJOmiEbGbBQvnzS
+	 HcnbQXem+2wK3BL/OJY2/wF0r0ktEdL69SqYeONGP3bglNalkbyRPiONkdDzUge2f3
+	 qFj1QLhNS0T2Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7E2C3811F0;
-	Tue, 15 Dec 2026 13:20:11 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 29DF8105
+	by smtp1.osuosl.org (Postfix) with ESMTP id 12C74812AE;
+	Tue, 15 Dec 2026 13:20:13 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 56829105
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0CC9E40ADE
+ by smtp1.osuosl.org (Postfix) with ESMTP id 544BF80ADE
  for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EqsPKdMt-G4A for <u-boot@lists.u-boot-project.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wkYHc4V-biuY for <u-boot@lists.u-boot-project.org>;
  Tue, 15 Dec 2026 13:17:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 18D6D40AD0
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9AA4880BE6
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=IRZRc6Si
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 18D6D40AD0
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=eras2ZaO
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 9AA4880BE6
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 13:17:07 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 6E0E362436;
- Tue, 15 Dec 2026 13:17:03 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 68D246243A;
+ Tue, 15 Dec 2026 13:17:06 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 35DAD1F0156B;
+ by smtp.kernel.org (Postfix) with ESMTPS id E9B3B1F01568;
  Tue, 15 Dec 2026 13:17:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797340623;
- bh=Pd7pkPUCMIc3ruhDViFLGaDPa+gmyax3TqABlCfuO0o=;
+ s=k20260515; t=1797340626;
+ bh=746CH5OJAZCCFuzDyfQ7tmgaWbY3cKTyVFGDdW5S2N0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=IRZRc6SiduCMQyeutF4PLLUBdZlMS3xDmFJdeAPdry8LFUy4xnKAMD/tJ24+cfGfA
- 3MA0IRyezHsLdV/8h3w8Qf6vnlrYhlA/75V8RuR1KWdjSrKg3AxH5xNPkv/+nP+oBy
- mGyOlWDJ+lKvAgW4PaO5SPzZaUJPuHKQxhfgDyFEMCu0O+P4qPXdU5FmD0kaip0MIc
- YlTKXvdTXYBqY2tdeJZe2tYi7eAgwfHZx+jhsxKQHPYIHp4onFvRSSex1m/qB0Bi8t
- 4oex2u0oNPr5iBoHdVJzzDokC445uypzHmqp69/o6ITmdzAKbiasJMEEiDcSj03elq
- vV/F2kExGPjUw==
+ b=eras2ZaOSvCAZMsFEcgVZIQsjkrN7oxkkGB7gDd+gWZEB9EOcJoD3f7S6z4mfoSOx
+ IgIUYJlIwKoie9MsJURlOKIglAlv3Hdfmea/L1LLepB1HxFqrmwULfzCAIwrbMYFhr
+ lkiwFognxZkYV9pX8f16iRlke4Oe5p4SbTTjZwt2I5WWOyXYWnQ+pz2IZmrjnrUTTs
+ GcTs0k2Bm0DoW3jLYS4XDtBJXYtWiW6hNS109pJJTH8szpG/tQg5b+tLnYWR7PU4fg
+ v6Vffm8688ZX29qVTqAodV3bYwN4OtSeJEcI3XQyeHYC4J5xeifrUCFF7/H2qQ+k6J
+ +d5bMN9Eodtlw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id A27FB5417C;
- Tue, 15 Dec 2026 13:17:01 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 731435418A;
+ Tue, 15 Dec 2026 13:17:02 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:16:29 +0100
-Subject: [PATCH v2 06/18] expo: Allow a text object to have its own colour
+Date: Tue, 15 Dec 2026 14:16:33 +0100
+Subject: [PATCH v2 10/18] expo: Allow a box to have its own colour
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-b4-expo-colours-v2-6-1e92e78a87d6@protonmail.com>
+Message-Id: <20261215-b4-expo-colours-v2-10-1e92e78a87d6@protonmail.com>
 References: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
 In-Reply-To: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -124,11 +125,11 @@ Cc: Tom Rini <trini@konsulko.com>, Simon Glass <sjg@chromium.org>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340619; l=4118;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340619; l=2658;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=qHPw+d3tVskX11CM+5gBwBSHSdN/KiuAWWu25DIN6Ok=;
- b=ey6BxnA/IUUwmsogywUNhwBVu+3L22rfyG8IQL0sbCnE+ftDnrkpii7H1MMVKyekdKfR2ptax
- DDzhn6OGFjiBNif5lzRayb8409/bKDqWu/ESermWfh2KQG4+ZlUanlU
+ bh=h9u1ECiP2Kwzw4IgAPTKZ3K+R8noIIaBdXOrVLdyl5w=;
+ b=Y5QJf8A9yLdFUeaCLUdEpVuPkmk+CpENby/LRYDsNbLfFhM8/kT7tCX/p2/9gOvCqiyadxoXG
+ ED6/uSUmSXXCLPTQZxpKMur4XeZZ3Jf2pQBFwUv9U0VRLhO0IULp2x2
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -156,137 +157,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Add scene_txt_set_colour() to draw a text object in a chosen foreground
-colour, on the normal background.
-
-The colour is applied with vidconsole_push_colour(), keeping the
-background as it was. While the object is highlighted it keeps the
-reverse-video bar.
+Add scene_box_set_rgb() to draw a box in a chosen colour instead of the
+console foreground.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- boot/scene.c   | 21 ++++++++++++++++++++-
- include/expo.h | 28 ++++++++++++++++++++++++++++
- 2 files changed, 48 insertions(+), 1 deletion(-)
+ boot/scene.c   | 18 +++++++++++++++++-
+ include/expo.h | 17 +++++++++++++++++
+ 2 files changed, 34 insertions(+), 1 deletion(-)
 
 diff --git a/boot/scene.c b/boot/scene.c
-index fa8f540bfb0..9babd765b9f 100644
+index 5f7c3eae77e..18ecd02bfea 100644
 --- a/boot/scene.c
 +++ b/boot/scene.c
-@@ -245,6 +245,19 @@ int scene_txt_set_font(struct scene *scn, uint id, const char *font_name,
- 	return 0;
+@@ -231,6 +231,19 @@ int scene_box(struct scene *scn, const char *name, uint id, uint width,
+ 	return box->obj.id;
  }
  
-+int scene_txt_set_colour(struct scene *scn, uint id, enum colour_idx colour)
++int scene_box_set_rgb(struct scene *scn, uint id, u32 rgb)
 +{
-+	struct scene_obj_txt *txt;
++	struct scene_obj_box *box;
 +
-+	txt = scene_obj_find(scn, id, SCENEOBJT_TEXT);
-+	if (!txt)
++	box = scene_obj_find(scn, id, SCENEOBJT_BOX);
++	if (!box)
 +		return log_msg_ret("find", -ENOENT);
-+	txt->gen.colour_type = SCENECOL_INDEX;
-+	txt->gen.colour = colour;
++	box->has_rgb = true;
++	box->rgb = rgb;
 +
 +	return 0;
 +}
 +
- int scene_obj_set_pos(struct scene *scn, uint id, int x, int y)
+ int scene_txt_set_font(struct scene *scn, uint id, const char *font_name,
+ 		       uint font_size)
  {
- 	struct scene_obj *obj;
-@@ -526,6 +539,7 @@ static int scene_txt_render(struct expo *exp, struct udevice *dev,
- 	enum colour_idx fore, back;
- 	struct scene_obj_dims dims;
- 	struct scene_obj_bbox bbox;
-+	bool tinted = false;
- 	const char *str;
- 	int ret;
+@@ -713,9 +726,12 @@ static int scene_obj_render(struct scene_obj *obj, bool text_mode)
+ 		break;
+ 	case SCENEOBJT_BOX: {
+ 		struct scene_obj_box *box = (struct scene_obj_box *)obj;
++		u32 colour = vid_priv->colour_fg;
  
-@@ -561,6 +575,11 @@ static int scene_txt_render(struct expo *exp, struct udevice *dev,
- 		video_fill_part(dev, x - inset, y,
- 				obj->bbox.x1, obj->bbox.y1,
- 				vid_priv->colour_bg);
-+	} else if (gen->colour_type != SCENECOL_NONE) {
-+		tinted = true;
-+		vidconsole_push_colour(cons, gen->colour, back, &old);
-+		/* only the foreground is changed */
-+		vid_priv->colour_bg = old.colour_bg;
++		if (box->has_rgb)
++			colour = video_rgb_to_colour(vid_priv, box->rgb);
+ 		video_draw_box(dev, obj->bbox.x0, obj->bbox.y0, obj->bbox.x1,
+-			       obj->bbox.y1, box->width, vid_priv->colour_fg);
++			       obj->bbox.y1, box->width, colour);
+ 		break;
  	}
- 
- 	mline = alist_get(&gen->lines, 0, typeof(*mline));
-@@ -592,7 +611,7 @@ static int scene_txt_render(struct expo *exp, struct udevice *dev,
- 		vidconsole_set_cursor_pos(cons, x, y);
- 		vidconsole_put_stringn(cons, str + mline->start, mline->len);
- 	}
--	if (obj->flags & SCENEOF_POINT)
-+	if ((obj->flags & SCENEOF_POINT) || tinted)
- 		vidconsole_pop_colour(cons, &old);
- 
- 	return 0;
+ 	case SCENEOBJT_TEXTEDIT: {
 diff --git a/include/expo.h b/include/expo.h
-index 46eb6b8e833..4d5d8b2a4cc 100644
+index da156c54ce9..fc1a1c97849 100644
 --- a/include/expo.h
 +++ b/include/expo.h
-@@ -12,6 +12,7 @@
- #include <dm/ofnode_decl.h>
- #include <linux/bitops.h>
- #include <linux/list.h>
-+#include <video.h>
- 
- struct udevice;
- 
-@@ -346,12 +347,25 @@ struct scene_obj_img {
- 	char *data;
- };
- 
-+/**
-+ * enum scene_colour_t - how an object's colour is specified
-+ *
-+ * @SCENECOL_NONE: Use the default colour
-+ * @SCENECOL_INDEX: Use a console colour, enum colour_idx
-+ */
-+enum scene_colour_t {
-+	SCENECOL_NONE,
-+	SCENECOL_INDEX,
-+};
-+
- /**
-  * struct scene_txt_generic - Generic information common to text objects
+@@ -490,10 +490,14 @@ struct scene_obj_textline {
   *
-  * @str_id: ID of the text string to display
-  * @font_name: Name of font (allocated by caller)
-  * @font_size: Nominal size of font in pixels
-+ * @colour_type: How @colour is to be interpreted, SCENECOL_NONE for default
-+ * @colour: Foreground colour to use, depending on @colour_type
-  * @lines: alist of struct vidconsole_mline with a separate record for each
-  *	line of text
+  * @obj: Basic object information
+  * @width: Line-width in pixels
++ * @has_rgb: true to draw in @rgb instead of the default foreground colour
++ * @rgb: Colour to draw in as 0xRRGGBB used if @has_rgb
   */
-@@ -359,6 +373,8 @@ struct scene_txt_generic {
- 	uint str_id;
- 	const char *font_name;
- 	uint font_size;
-+	enum scene_colour_t colour_type;
-+	uint colour;
- 	struct alist lines;
+ struct scene_obj_box {
+ 	struct scene_obj obj;
+ 	uint width;
++	bool has_rgb;
++	u32 rgb;
  };
  
-@@ -805,6 +821,18 @@ int scene_txt_set_font(struct scene *scn, uint id, const char *font_name,
- int scene_txted_set_font(struct scene *scn, uint id, const char *font_name,
- 			 uint font_size);
+ /**
+@@ -788,6 +792,19 @@ int scene_textline(struct scene *scn, const char *name, uint id, uint max_chars,
+ int scene_box(struct scene *scn, const char *name, uint id, uint width,
+ 	      struct scene_obj_box **boxp);
  
 +/**
-+ * scene_txt_set_colour() - Set the foreground colour of a text object
++ * scene_box_set_rgb() - Set the colour of a box
 + *
-+ * The colour is ignored while the object is highlighted.
++ * A box with a bounding box no taller than its line-width is a solid line, so
++ * this can be used to draw a horizontal rule.
 + *
 + * @scn: Scene to update
-+ * @id: ID of text object to update
-+ * @colour: Foreground colour to use
-+ * Return: 0 if OK, -ENOENT if @id is not a text object
++ * @id: ID of box object to update
++ * @rgb: Colour to draw the box in as 0xRRGGBB
++ * Return: 0 if OK, -ENOENT if @id is not a box
 + */
-+int scene_txt_set_colour(struct scene *scn, uint id, enum colour_idx colour);
++int scene_box_set_rgb(struct scene *scn, uint id, u32 rgb);
 +
  /**
-  * scene_obj_set_pos() - Set the postion of an object
+  *  scene_texted() - create a text editor
   *
 
 -- 
