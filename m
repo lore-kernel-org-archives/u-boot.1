@@ -1,122 +1,184 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BFA606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 06:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 057FF606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 07:39:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=twkd+n5q;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=urYu+hJQ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=SmVrRapq;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=onbrBEnk
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7F9BC606F6;
-	Tue, 15 Dec 2026 06:58:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CC54040547;
+	Tue, 15 Dec 2026 07:39:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bSJEk7ncPHYV; Tue, 15 Dec 2026 06:58:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E4E1360649
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797317914;
-	b=on7QFwRnYmIDQjz+bKY03wx1/NQWNkEsUDhLhao95MoBy9V+lq3YxVBtV+JBEnfQpn/M
-	 UdRTSd1SJOBhQ3oiEib0bi0olPuIzX3E4LLcN4lTRGH1bA+XAxLipvSZgatTNAej0Uxhn
-	 aY2N6XHfHORBd+xdqUz8dXPeUFNltPQp1vwU9/soefXalr9mmj5Yrr/RKDH0WuvsL7yoo
-	 djRYPAnyN9Q3Acc6EQ6rzqM4KbIzXUSTmRGX7kahuXrBh9VVbX5cx/bqJJQE291X7+zjn
-	 Od660YehFwT8Rca9kuXTiGJeUUXxBt0K9MiERtRr1b8vxnV027e/K7MesoppYUIQ/kg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HlHf9c4GNlln; Tue, 15 Dec 2026 07:38:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1B5AE4054A
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797320339;
+	b=EhOOmmDJs4a99r51xNWEDp8jUZ1kuqPQkyCFivpGrmfFSUV0uhXb9C7Z5kTh6r1B4xq2
+	 WAIeLBGVxz+9Fb4QKy+911tYJ5VOMIEMkwYxOHWas7EREnV+7sd059rjlnJfDhKcxYBSQ
+	 KRImWWph7PH1TScKl2Mub9dF05IRe1eaOozs4wNwNV7OkPwHn8HuTjqaZhb/WUxSPK26+
+	 AQraVOJJAwEf/BphufpNDRBxHOBE3XlUs5mVNUm8xjzN8FhUc9XBEbXXB6aH53idJivRR
+	 2I1N9sCyEkYSxo37c/h+fMoAupTBshnDJl4ODnjT/AFwjojaXkoBKI3R345G2LaDeBw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797317914;
+	c=relaxed/relaxed; t=1797320339;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:CC:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=sI4A214/a7Wr2p9RhF29e3965LdfC0cWXI2aiHokAS0=;
-	b=HusXAUN9t6WxxDHfB6huCGRVCJ0774uKoSyp3LM8fhLQc/Cct5yq57zMIpswkdTE5OmK
-	 nqwKuQL68JsuDTazMoIq+xCsKrCo5/+7ydrM3j4DbM/Mp2tlHDuWP7hMYekixvSRvk7Xk
-	 BaGi76c+0GjFcWMnKdI7C4TwxipflBTaCMZz7ic4zH1B5eLVFjZ8eY4vqo9bhuRw22HQl
-	 dj0AgSepU4VXEtlbke6G2JtG3RZA8hTZ/QttrBdmMtdsBzQ7VpWVTfGCQsPJN/OBAzicA
-	 0riCs5fTyFfv/brzXWRlNKcRKBqfvD9rinru39UzH2McJqVhTZdo5HCz3gVaGm6hI7A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=laUWHbiauR+sDoSO0HsOVJfBWdCXPPGqFptM6yDF0VQ=;
+	b=rg50BNI/AJdpIUwPhAyZEoXkfNXtpjd+kd1SawSnfc1PMH4V+xcikpcZV/bx9yzIWEXn
+	 TsbWynxlttNtKfD6DU601XHQXn73ynvbZOB1a3arHq1aChSCCghuT0BCEg46d4KbGGtUB
+	 bqQVFFnce5gkhM0TdBNAA6oco36gB2bCBYUgZIMFmv/VA4oKxSwfudonwPoP69XqJ0khi
+	 D2n/e3rqFUixR/3mf8DP7wwpTcyR++CoJJZeGARVoTdn0CQ2txwYcvR3XIBLxSrYCO+KG
+	 eijb1J1RS+Os2y7xZkseRwRObUlJlrUai/Irwcudu7aujQKUTs0Cm8Jsn4mThp/5jIg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797317914;
-	bh=sI4A214/a7Wr2p9RhF29e3965LdfC0cWXI2aiHokAS0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797320339;
+	bh=laUWHbiauR+sDoSO0HsOVJfBWdCXPPGqFptM6yDF0VQ=;
+	h=Date:Subject:To:CC:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=twkd+n5qMvEeXzkXI2WLOxDyWf5fn8KrC7XNHrqVXJD1OFB0XfpQywm0AQHyabJA4
-	 m4PXaAtQ24/I0ZspITXJViA+WktHJt2ic7ejafDrQta0ET0/B3cNbwscn2/BIrrrGo
-	 +rTVk7wnlGMyPWXTPfvCTKhri9uw5ST2MRcrDc75Qi2oljSkiUz5obby5VitMCJXZN
-	 A/bdMAz9VTiKM4uTSPkDW5AeJJ1Vmial4YpjaIaZAeIe0QUyVeM/eYpi4/cHASVYX3
-	 h7i61auSDvuQ+QIxMRt6/7oUHQeGGjq9Y0YdxGbFB7Y2e/JbqkUnX95ExvkdWTEod4
-	 4ywqhjBvIK12A==
+	b=SmVrRapqH9s/csaHrwoOnZWwyBXpkbleEHTbDv6QIfLmKuoTCN4IQwTTSrQmEjrYG
+	 nt6EL/yF+RIIQqdle+/flwaMq467KwsD+R+CFy3EP66kE1GVZAQw25H8CvwkhDFfyr
+	 HJ32aj2AoqAiAjzeFphDh9n8rrCK/HJjvLk9yELTeKLo+2aeKHCGofADlblMBkdXr+
+	 qh3CumPnAakkPNqOpwnn8G4NeL7e9slzjmeQxyj2cVPAK0AkCBmQlxjYohqIHs/etr
+	 hqG4EPqhzpmUToiOd1jb9F+nMkV5aFuODUURWj7QGyWrNIlRlfnrbtEtS6mk4Pw1vW
+	 rx7dJlpHgL/NA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E4E1360649;
-	Tue, 15 Dec 2026 06:58:33 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 04AF61E3
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:58:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1B5AE4054A;
+	Tue, 15 Dec 2026 07:38:59 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 33E87D7
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 07:38:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EA905400AC
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:58:32 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 2572E80D13
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 07:38:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9n801hGxTbOq for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 06:58:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 8D3094005F
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=217.140.110.172
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=217.140.110.172;
- helo=foss.arm.com; envelope-from=sughosh.ganu@arm.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256
- header.s=foss header.b=urYu+hJQ
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8D3094005F
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 06:58:29 +0000 (UTC)
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
- by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D6EFA1477;
- Mon, 14 Dec 2026 22:58:25 -0800 (PST)
-Received: from localhost (a079122.arm.com [10.164.21.53])
- by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id CB3BE3F86F;
- Mon, 14 Dec 2026 22:58:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
- t=1797317908; bh=n4VzO4ooOGpEDBQzktJ1rlbQL5v/p9p6nMkU9b5MVlE=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=urYu+hJQx5EZLGaC7RyCWpYSSq9fHljcWpmvNk9e+XncBa4dY7L04KctDaVGSW6qI
- 8TLVzVXHEnf2q4z7F9aNjHndNL+6Ik1865+N/j9qCL7NrzWZh4jfnqidpHQlM/rIhH
- jjWiLA1sg37iArJ0FSvTubC2fsooKDSETf56uGQQ=
-Date: Tue, 15 Dec 2026 12:28:16 +0530
-From: Sughosh Ganu <sughosh.ganu@arm.com>
-To: Harsimran Singh Tungal <harsimransingh.tungal@arm.com>
-Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>,
- Simon Glass <sjg@chromium.org>, Sughosh Ganu <sughosh.ganu@linaro.org>,
- Abdellatif El Khlifi <abdellatif.elkhlifi@arm.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Jens Wiklander <jens.wiklander@linaro.org>,
- Michal Simek <michal.simek@amd.com>,
- Marek Vasut <marek.vasut+renesas@mailbox.org>,
- Casey Connolly <casey.connolly@linaro.org>,
- Adriano Cordova <adrianox@gmail.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Davidson kumaresan <davidson.kumaresan@arm.com>,
- Adam Johnston <Adam.Johnston@arm.com>,
- Srinivas Kalaga <Srinivas.Kalaga2@arm.com>,
- Alex Chapman <alex.chapman@arm.com>, David Hu <david.hu2@arm.com>
-Subject: Re: [PATCH v6 00/24] Introduce Firmware Update Support for Arm PSA
-Message-ID: <ayDk-nSSVNoRdM7P@a079122.arm.com>
-References: <20260917171810.4122899-1-harsimransingh.tungal@arm.com>
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id uXF0qqKpBAKu for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 07:38:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EBACC80CCC
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c201::6"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c201::6;
+ helo=am0pr02cu008.outbound.protection.outlook.com;
+ envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
+ header.s=selector2 header.b=onbrBEnk
+Received: from AM0PR02CU008.outbound.protection.outlook.com
+ (mail-westeuropeazlp170130006.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::6])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id EBACC80CCC
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 07:38:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=laUWHbiauR+sDoSO0HsOVJfBWdCXPPGqFptM6yDF0VQ=;
+ b=onbrBEnkRHjrs1b8DsN/4jMw90RwyYg5QUoR1N/zZiHVHEHhjwZ2tUiYe1EcFF+Pxe2ZjYZemd8APSE0NtUxW+iV8iPIcNSBbsBUZFngFH7Z/pS4HDRn4ycatPZ3hLpXusM+vwf2/YRPlEUdcgmcecG6TvigEN9cY1RVpsCtbNzjaNNbHy7QuCAKPGmMILrFmmkmh565IC6EOvnty/vyv/2roxXXMJnPqffRFcfK9Q1RDvEhPoveSGWW3T4N4j/fT9IR9N9Mp8xYw1OqyZ+nggh3Q6400FAg+lkOqIQDbevbUybAesd12vO9iWYlnhVTxeURQ2QeJxwjUPJM7s9cdw==
+Received: from DU2PR04CA0210.eurprd04.prod.outlook.com (2603:10a6:10:28d::35)
+ by AM0PR10MB3297.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:208:182::15)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Tue, 15 Dec
+ 2026 07:38:45 +0000
+Received: from DU2PEPF00028CFC.eurprd03.prod.outlook.com
+ (2603:10a6:10:28d:cafe::48) by DU2PR04CA0210.outlook.office365.com
+ (2603:10a6:10:28d::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.9 via Frontend Transport; Tue, 15
+ Dec 2026 07:38:45 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60)
+ smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ DU2PEPF00028CFC.mail.protection.outlook.com (10.167.242.180) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Tue, 15 Dec 2026 07:38:45 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 08:40:09 +0100
+Received: from [10.48.87.93] (10.48.87.93) by STKDAG1NODE1.st.com
+ (10.75.128.132) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
+ 2026 08:38:20 +0100
+Message-ID: <463f161f-674f-464d-9f81-09ae504eec6b@foss.st.com>
+Date: Tue, 15 Dec 2026 08:38:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260917171810.4122899-1-harsimransingh.tungal@arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/2] pinctrl: Increase length of pin name buffer
+To: Vincent Jardin <vjardin@free.fr>, <u-boot@lists.u-boot-project.org>
+CC: "NXP i . MX U-Boot Team" <uboot-imx@nxp.com>, Peng Fan <peng.fan@nxp.com>, 
+ Vladimir Oltean <vladimir.oltean@nxp.com>, Stefano Babic
+ <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>, Fabio Estevam
+ <festevam@gmail.com>, David Lechner <dlechner@baylibre.com>, "Mikhail
+ Kshevetskiy" <mikhail.kshevetskiy@iopsys.eu>
+References: <20261214231819.4099429-1-vjardin@free.fr>
+ <20261214231819.4099429-2-vjardin@free.fr>
+Content-Language: en-US
+From: Patrice CHOTARD <patrice.chotard@foss.st.com>
+In-Reply-To: <20261214231819.4099429-2-vjardin@free.fr>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFC:EE_|AM0PR10MB3297:EE_
+X-MS-Office365-Filtering-Correlation-Id: 31bf1857-4a9a-404f-c1f8-08df5a7e7347
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|36860700016|82310400026|23010399003|7416014|376014|22082099003|18002099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|261009223027099003|6133799003|56012099006|11063799006|4143699003|3023799007|15866825006|41080700001;
+X-Microsoft-Antispam-Message-Info: fUh0eQygIj+enRQflS+7gpVAUFg5uMvX0hTl/v7C5nFfOGvon6SXzjIw7/JSLp1sxGstc/6ZIZCiMl2w1d1EXW0eTq14+kOApbJUvh2ivsNsTLaWRG00dtwvo7Go+ScF/3w3VucqyvJQ6KifPJnSVwRja/CvMW1yJZ/wVFYwQImNZvR5HibsXaffVF46l3ABBg6EzEs3DbJZeZ0YqrZ/i9RqbZvuDBhy69e8U+M5R9x2tQkLsR1UG6vNogpVAFC/XrAN5xTUUVJ0R29oxmuHPZGjT8+7dpm8XgA50O7mtxp880yBHPJJTdQgGhy5Fk12HcZq4tZ843xzrTOaE7mXrybNkkVzbE1TcHnSdqiDnmwWZcBRf3hu6um+5BU2f674XT1H1qj3TmB7Ee1j50e9r8RIUpCjbWROyaH1SOz1gNS81PC4K1cSzt5E9v0kbndRc9PgBGHPfsA5LABlma2jL/xDgNwhrRn6s+4CB5UGOimgnoxgkf+C5A1zfo27mWt4pFuwJci2ax0pgcjViH22sklzON9lVKWm7a3qzh/Qup601nST3YcIcKv9VOZD0IaILbXuPojtDz2hWjLvzgQWw3jbTBbliMcZsAdkSRLSWVGLTCjJR3WwxUZAvq1xMCyU04g/0K81x8cexXVSnEpPquC9hDp02boAWCNLecDwuz+B3ZDKatZjLax6RLvvjXkECI9g0pe1MbewQT05Dv/FABUg/Mxd6ubQxOeC+G/0cS4XmjxBF2mN8Qr/13F+qXzn
+X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
+ IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(1800799024)(36860700016)(82310400026)(23010399003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007)(15866825006)(41080700001);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: sVKBYMnQ1aRiL7GLyDfiE6uzmVmpayKwEhUk4fmU/mE8AWCnU9R0ZViegmykAYVKw31H6+P6oIhuKTAEDDGAqHxgOTFOM7VF+u6vOcgNDU6F1G3mdxUALs6aVYbH7RdSw28K1Sag1deqoYOpcwUty/J3E3UW0g0qtzRsm0zX4lRadlwk+tuLRvzLlCltqUaGq7vD9nRhzU3M6NxYOesvuVLDg4hZoz824PrEja8IJXohS62ZtzMGhbcXLT0GE1FXnzPiAX4QO59ECg1bcNbys4KSmAiMn4LusC3+wT7+OQHD14wo2fwgDZlE3CNXQSxkqCCg31OO4COeNd3T2RqGpRkOCRb4dowdHtfmcfxrklv3tozx86DwrMsUdomnUukG4cud10uMt0GeXw5f9dq5TqwSfAqdwGTGO4RutmMWZP5zJEM772L/mKmK3Vg5J7oQ
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:38:45.5206 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 31bf1857-4a9a-404f-c1f8-08df5a7e7347
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
+ Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028CFC.eurprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3297
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -126,308 +188,213 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Sep 17, 2026 at 06:17:46PM +0100, Harsimran Singh Tungal wrote:
-> This patch series adds Firmware Update (FWU) support for Arm PSA
-> Certified platforms [1], enabling U-Boot to serve as
-> the FWU Client, with the Secure World acting as the Update Agent that
-> manages the firmware store and its metadata.
-> 
-> This implementation adheres to the Platform Security Firmware Update
-> specification [3] for the A-profile Arm Architecture and leverages the
-> Trusted Services framework [4] to interact with the Secure World update
-> agent. By delegating update management to the Secure World, U-Boot
-> handles only the client-side coordination, invoking a well-defined set
-> of ABIs over the FF-A interface [5] to deliver update capsules.
-> 
-> Key features include:
-> 
-> - Generic, platform-agnostic design.
-> - FF-A-based ABI: All interactions between U-Boot and the update agent
->     occur over the FF-A interface, ensuring compatibility across
->     PSA-compliant systems.
-> - Multi-payload capsules: Support for capsules containing multiple
->     payloads, start/end markers, signed firmware images.
-> - ESRT support: Capsule payloads may be signed for authenticity, and
->     U-Boot can populate the EFI System Resource Table (ESRT) for
->      OS-level firmware management.
-> - On-disk and standard capsule handling.
 
-Highlighting the changes suggested, based on my reading of the
-patches. This was discussed offline with Abdel and Harsimran.
 
-* The patches seem to be adding unrelated changes which are not
-  specified by the commit message. Suggested adding the ABI
-  functionality in separate, prior commits.
-* The config FWU_NUM_IMAGES_PER_BANK can be dropped, as the FWU update
-  agent provides information on the updatable images as part of the
-  FWU directory read.
-* Fetch the capsule data through a helper defined in efi_capsule.c
-  instead of accessing the variable directly.
-* The FWU update client functionality should be kept separate from the
-  normal world FWU update, which is enabled through
-  CONFIG_FWU_MULTI_BANK_UPDATE. This simplifies most of the post
-  update processing like acceptance/rejection of updated images.
-* The patch "fwu_arm_psa: Add ExitBootServices() notification handler"
-  adds logic for image acceptance at ExitBootServices. However, this
-  is platform policy, and this logic should be kept separate from the
-  FWU update client module, which should be generic. The platform
-  policy based logic can be moved to the board file.
-
--sughosh
-
+On 12/15/26 00:18, Vincent Jardin wrote:
+> pinmux status copies each pin name into a buffer of PINNAME_SIZE bytes
+> which is too short for some platforms.
 > 
-> For implementation details, please refer to the documentation [6].
-> Testing logs for standard and on-disk capsule update flows on
-> Corstone-1000 FVP are included below.
+> On the LX2160A, xspi1-data74 and xspi1-data30 both become xspi1-dat:
 > 
-> Changes in v6:
+>   => pinmux status xspi1-data74
+>   xspi1-data74 not found
 > 
-> * As suggested by Sughosh:
->   - Addressed review feedback by separating Arm PSA FWU from the existing
->     normal-world FWU multi-bank implementation.
->   - Moved PSA FWU code and Kconfig/Makefile integration from lib/fwu_updates to
->     lib/efi_loader.
->   - Dropped v5 changes to lib/fwu_updates/{Kconfig,Makefile,fwu.c}. PSA FWU no
->     longer extends the generic FWU update path.
->   - Made CONFIG_FWU_ARM_PSA mutually exclusive with CONFIG_FWU_MULTI_BANK_UPDATE.
->   - Reworked PSA FWU trial-state and image-acceptance handling to use the cached
->     PSA FWU directory from Secure world instead of generic FWU metadata.
->   - Reworked Corstone-1000 active-index handling to read and validate FWU
->     metadata directly for kernel setup.
-> * Rebased on master.
+>   => pinmux status xspi1-dat
+>   xspi1-dat : flexspi
+>   xspi1-dat : flexspi
 > 
-> Regards,
-> Harsimran Singh Tungal
+> Suggested-by: Vladimir Oltean <vladimir.oltean@nxp.com>
+> Signed-off-by: Vincent Jardin <vjardin@free.fr>
+> Link: https://lore.kernel.org/all/ax--CuE2f32nxmut@lxl00025.wbi.nxp.com/
+> ---
 > 
-> [1]: PSA: https://www.psacertified.org
-> [2]: Corstone-1000: https://developer.arm.com/Processors/Corstone-1000
-> [3]: DEN0118 v1.0 A specification: https://developer.arm.com/documentation/den0118/latest 
-> [4]: Trusted Services documentation: https://trusted-services.readthedocs.io/en/stable
-> [5]: FF-A interface: doc/arch/arm64.ffa.rst
-> [6]: Documentation of the FWU for Arm PSA support: doc/develop/uefi/fwu_arm_psa.rst
-> [7]: Arm PSA FWU logs when used for on-disk capsule update in Corstone-1000
+> Changes in v2:
+> - New patch: the pad-mux names are cut for pinmux status (Vladimir)
 > 
-> Testing:
-> The implementation has been tested on Corstone-1000 FVP with both
-> standard capsule update and on-disk capsule update flows.
+>  doc/usage/cmd/pinmux.rst     | 58 ++++++++++++++++++------------------
+>  include/dm/pinctrl.h         |  2 +-
+>  test/cmd/pinmux.c            |  4 +--
+>  test/py/tests/test_pinmux.py | 40 ++++++++++++-------------
+>  4 files changed, 52 insertions(+), 52 deletions(-)
 > 
-> Tested on Corstone-1000 FVP:
->   - Standard capsule update: passed
->   - On-disk capsule update: passed
->   - ESRT entries verified from Linux after update
-> 
-> Testing logs for standard capsule update:
-> 
-> A trimmed standard capsule update log is included below.
-> 
-> ```
-> CapsuleApp: capsule block/size              0xDCF56040/0x867B5A
-> FWU: Updating 4 payload(s)
-> resetting ...
-> NOTICE:  BL2: v2.14.2(debug):lts-v2.14.2-dirty
-> ...
-> U-Boot 2026.07 (Sep 08 2026 - 15:59:00 +0000) corstone1000 aarch64 
-> ...
-> FWU: System booting in Trial State
-> ...
-> Poky (Yocto Project Reference Distro) 5.2 corstone1000-fvp /dev/ttyAMA0
-> ...
-> root@corstone1000-fvp:~# reboot
-> ...
-> U-Boot 2026.07 (Sep 08 2026 - 15:59:00 +0000) corstone1000 aarch64 
-> ...
-> FWU: System booting in Regular State
-> ...
-> Poky (Yocto Project Reference Distro) 5.2 corstone1000-fvp /dev/ttyAMA0
-> 
-> corstone1000-fvp login:
-> 
-> root@corstone1000-fvp:~# cat /sys/firmware/efi/esrt/entries/entry*/*
-> 0x0
-> f1d883f9-dfeb-5363-98d8-686ee3b69f4f
-> 1
-> 6
-> 0
-> 6
-> 0
-> 0x0
-> 7fad470e-5ec5-5c03-a2c1-4756b495de61
-> 1
-> 6
-> 0
-> 6
-> 0
-> 0x0
-> f1933675-5a8c-5b6d-9ef4-846739e89bc8
-> 1
-> 6
-> 0
-> 6
-> 0
-> 0x0
-> f771aff9-c7e9-5f99-9eda-2369dd694f61
-> 1
-> 6
-> 0
-> 6
-> 0
-> 
-> root@corstone1000-fvp:~# 
-> ```
+> diff --git a/doc/usage/cmd/pinmux.rst b/doc/usage/cmd/pinmux.rst
+> index c066db1770c..40a5d272453 100644
+> --- a/doc/usage/cmd/pinmux.rst
+> +++ b/doc/usage/cmd/pinmux.rst
+> @@ -48,43 +48,43 @@ Example
+>      dev: pinctrl
+>      =>
+>      => pinmux status
+> -    P0        : UART TX.
+> -    P1        : UART RX.
+> -    P2        : I2S SCK.
+> -    P3        : I2S SD.
+> -    P4        : I2S WS.
+> -    P5        : GPIO0 bias-pull-up input-disable.
+> -    P6        : GPIO1 drive-open-drain.
+> -    P7        : GPIO2 bias-pull-down input-enable.
+> -    P8        : GPIO3 bias-disable.
+> +    P0                  : UART TX.
+> +    P1                  : UART RX.
+> +    P2                  : I2S SCK.
+> +    P3                  : I2S SD.
+> +    P4                  : I2S WS.
+> +    P5                  : GPIO0 bias-pull-up input-disable.
+> +    P6                  : GPIO1 drive-open-drain.
+> +    P7                  : GPIO2 bias-pull-down input-enable.
+> +    P8                  : GPIO3 bias-disable.
+>      =>
+>      => pinmux status P0
+> -    P0        : UART TX.
+> +    P0                  : UART TX.
+>      =>
+>      => pinmux status -a
+>      --------------------------
+>      pinctrl-gpio:
+> -    a0        : gpio input .
+> -    a1        : gpio input .
+> -    a2        : gpio input .
+> -    a3        : gpio input .
+> -    a4        : gpio input .
+> -    a5        : gpio output .
+> -    a6        : gpio output .
+> -    a7        : gpio input .
+> -    a8        : gpio input .
+> -    a9        : gpio input .
+> +    a0                  : gpio input .
+> +    a1                  : gpio input .
+> +    a2                  : gpio input .
+> +    a3                  : gpio input .
+> +    a4                  : gpio input .
+> +    a5                  : gpio output .
+> +    a6                  : gpio output .
+> +    a7                  : gpio input .
+> +    a8                  : gpio input .
+> +    a9                  : gpio input .
+>      --------------------------
+>      pinctrl:
+> -    P0        : UART TX.
+> -    P1        : UART RX.
+> -    P2        : I2S SCK.
+> -    P3        : I2S SD.
+> -    P4        : I2S WS.
+> -    P5        : GPIO0 bias-pull-up input-disable.
+> -    P6        : GPIO1 drive-open-drain.
+> -    P7        : GPIO2 bias-pull-down input-enable.
+> -    P8        : GPIO3 bias-disable.
+> +    P0                  : UART TX.
+> +    P1                  : UART RX.
+> +    P2                  : I2S SCK.
+> +    P3                  : I2S SD.
+> +    P4                  : I2S WS.
+> +    P5                  : GPIO0 bias-pull-up input-disable.
+> +    P6                  : GPIO1 drive-open-drain.
+> +    P7                  : GPIO2 bias-pull-down input-enable.
+> +    P8                  : GPIO3 bias-disable.
 >  
-> Testing logs for On-Disk capsule update:
-> 
-> A trimmed on-disk capsule update log is included below for one payload
-> 
-> ```
-> CapsuleApp: capsule block/size              0xDCF61040/0x867B5A
-> Found EFI system partition on Boot0001: OnDiskFWU
-> FS2:;HD0b:;BLK4: 
-> Succeed to write corstone1000-fvp-v6.uefi.capsule
-> resetting ...
-> NOTICE:  BL2: v2.14.2(debug):lts-v2.14.2-dirty
-> ...
-> U-Boot 2026.07 (Sep 08 2026 - 15:59:00 +0000) corstone1000 aarch64 
-> ...
-> FWU: System booting in Regular State
-> FWU: ABI version 1.0 detected
-> FWU: Updating 1 payload(s)
-> Applying capsule corstone1000-fvp-v6.uefi.capsule succeeded.
-> Reboot after firmware update.
-> NOTICE:  BL2: v2.14.2(debug):lts-v2.14.2-dirty
-> ...
-> U-Boot 2026.07 (Sep 08 2026 - 15:59:00 +0000) corstone1000 aarch64 
-> ...
-> FWU: System booting in Trial State
-> ...
-> Poky (Yocto Project Reference Distro) 5.2 corstone1000-fvp /dev/ttyAMA0
-> ...
-> root@corstone1000-fvp:~# reboot
-> ...
-> U-Boot 2026.07 (Sep 08 2026 - 15:59:00 +0000) corstone1000 aarch64 
-> ...
-> FWU: System booting in Regular State
-> ...
-> Poky (Yocto Project Reference Distro) 5.2 corstone1000-fvp /dev/ttyAMA0
-> 
-> corstone1000-fvp login:
-> 
-> root@corstone1000-fvp:~# cat /sys/firmware/efi/esrt/entries/entry*/*
-> 0x0
-> f1d883f9-dfeb-5363-98d8-686ee3b69f4f
-> 0
-> 6
-> 0
-> 6
-> 0
-> 0x0
-> 7fad470e-5ec5-5c03-a2c1-4756b495de61
-> 0
-> 0
-> 0
-> 0
-> 0
-> 0x0
-> f1933675-5a8c-5b6d-9ef4-846739e89bc8
-> 0
-> 0
-> 0
-> 0
-> 0
-> 0x0
-> f771aff9-c7e9-5f99-9eda-2369dd694f61
-> 0
-> 0
-> 0
-> 0
-> 0
-> root@corstone1000-fvp:~# 
-> ```
-> Link to v5: https://lore.kernel.org/all/20250926141351.1755829-1-abdellatif.elkhlifi@arm.com/
-> 
-> Cc: Tom Rini <trini@konsulko.com>
-> Cc: Simon Glass <sjg@chromium.org>
-> Cc: Sughosh Ganu <sughosh.ganu@linaro.org>
-> Cc: Abdellatif El Khlifi <abdellatif.elkhlifi@arm.com>
-> Cc: Heinrich Schuchardt <xypron.glpk@gmx.de>
-> Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-> Cc: Jens Wiklander <jens.wiklander@linaro.org>
-> Cc: Michal Simek <michal.simek@amd.com>
-> Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>
-> Cc: Casey Connolly <casey.connolly@linaro.org>
-> Cc: Adriano Cordova <adrianox@gmail.com>
-> Cc: Mattijs Korpershoek <mkorpershoek@kernel.org>
-> Cc: Davidson kumaresan <davidson.kumaresan@arm.com>
-> Cc: Adam Johnston <Adam.Johnston@arm.com>
-> Cc: Srinivas Kalaga <Srinivas.Kalaga2@arm.com>
-> Cc: Alex Chapman <alex.chapman@arm.com>
-> Cc: David Hu <david.hu2@arm.com>
-> 
-> Abdellatif El Khlifi (23):
->   arm_ffa: Add FFA_MEM_SHARE support
->   arm_ffa: Add FFA_MEM_RECLAIM support
->   arm_ffa: sandbox: Replace the emulator error log with debug log
->   arm_ffa: sandbox: Improve the readability of clearing the X registers
->   arm_ffa: sandbox: Add FFA_MEM_SHARE emulation
->   arm_ffa: sandbox: Add FFA_MEM_SHARE tests
->   arm_ffa: sandbox: Add FFA_MEM_RECLAIM emulation
->   arm_ffa: sandbox: Add FFA_MEM_RECLAIM tests
->   fwu_arm_psa: Initialize the update agent
->   fwu_arm_psa: Read the FWU directory through get_image_info()
->   fwu_arm_psa: Add staging ABIs
->   efi_loader: fwu_arm_psa: Add set_image() support
->   efi_loader: fwu_arm_psa: Allow keeping the FMP payload header
->   efi_loader: fwu_arm_psa: Skip accepting payload after set_image()
->   efi_loader: fwu_arm_psa: Disable trial state handling
->   fwu_arm_psa: Add FWU acceptance mechanism
->   fwu_arm_psa: Add ESRT support
->   fwu_arm_psa: Add ExitBootServices() notification handler
->   fwu_arm_psa: corstone1000: Enable FWU support
->   fwu_arm_psa: corstone1000: Read active index for kernel setup
->   fwu_arm_psa: corstone1000: Notify SE Proxy SP on ExitBootServices()
->   fwu_arm_psa: corstone1000: Set Boot0001 for on-disk FWU
->   fwu_arm_psa: Document FWU support for Arm PSA
-> 
-> Emekcan Aras (1):
->   efi_loader: capsule: Add runtime capsule flags checks
-> 
->  MAINTAINERS                                   |    9 +
->  .../include/asm/sandbox_arm_ffa_priv.h        |   21 +-
->  board/armltd/corstone1000/corstone1000.c      |  406 ++++-
->  board/armltd/corstone1000/corstone1000.env    |    8 +
->  configs/corstone1000_defconfig                |   15 +-
->  doc/arch/arm64.ffa.rst                        |    4 +
->  doc/develop/uefi/fwu_arm_psa.rst              |  154 ++
->  doc/develop/uefi/index.rst                    |    1 +
->  drivers/firmware/arm-ffa/arm-ffa-uclass.c     |  285 ++-
->  drivers/firmware/arm-ffa/arm-ffa.c            |    4 +-
->  drivers/firmware/arm-ffa/ffa-emul-uclass.c    |  108 +-
->  drivers/firmware/arm-ffa/sandbox_ffa.c        |    4 +-
->  include/arm_ffa.h                             |  128 +-
->  include/arm_ffa_priv.h                        |  153 +-
->  include/efi_api.h                             |    3 +
->  include/efi_loader.h                          |    3 +
->  include/fwu_arm_psa.h                         |  422 +++++
->  lib/efi_loader/Kconfig                        |   53 +
->  lib/efi_loader/Makefile                       |    1 +
->  lib/efi_loader/efi_capsule.c                  |   45 +-
->  lib/efi_loader/efi_firmware.c                 |   32 +-
->  lib/efi_loader/fwu_arm_psa.c                  | 1616 +++++++++++++++++
->  test/dm/ffa.c                                 |   73 +-
->  23 files changed, 3458 insertions(+), 90 deletions(-)
->  create mode 100644 doc/develop/uefi/fwu_arm_psa.rst
->  create mode 100644 include/fwu_arm_psa.h
->  create mode 100644 lib/efi_loader/fwu_arm_psa.c
-> 
-> -- 
-> 2.43.0
-> 
+>  Configuration
+>  -------------
+> diff --git a/include/dm/pinctrl.h b/include/dm/pinctrl.h
+> index 36db47802c7..86f3d487413 100644
+> --- a/include/dm/pinctrl.h
+> +++ b/include/dm/pinctrl.h
+> @@ -8,7 +8,7 @@
+>  
+>  #include <linux/errno.h>
+>  
+> -#define PINNAME_SIZE	10
+> +#define PINNAME_SIZE	20
+>  #define PINMUX_SIZE	90
+>  
+>  /**
+> diff --git a/test/cmd/pinmux.c b/test/cmd/pinmux.c
+> index 65974d03f88..d5f647e9710 100644
+> --- a/test/cmd/pinmux.c
+> +++ b/test/cmd/pinmux.c
+> @@ -19,11 +19,11 @@ static int dm_test_cmd_pinmux_status_pinname(struct unit_test_state *uts)
+>  
+>  	/* Test that 'pinmux status <pinname>' displays the selected pin. */
+>  	run_command("pinmux status a5", 0);
+> -	ut_assert_nextlinen("a5        : gpio output .");
+> +	ut_assert_nextlinen("a5                  : gpio output .");
+>  	ut_assert_console_end();
+>  
+>  	run_command("pinmux status P7", 0);
+> -	ut_assert_nextlinen("P7        : GPIO2 bias-pull-down input-enable.");
+> +	ut_assert_nextlinen("P7                  : GPIO2 bias-pull-down input-enable.");
+>  	ut_assert_console_end();
+>  
+>  	run_command("pinmux status P9", 0);
+> diff --git a/test/py/tests/test_pinmux.py b/test/py/tests/test_pinmux.py
+> index ee79e843341..1c8f890d30a 100644
+> --- a/test/py/tests/test_pinmux.py
+> +++ b/test/py/tests/test_pinmux.py
+> @@ -24,19 +24,19 @@ def test_pinmux_status_all(ubman):
+>      output = ubman.run_command('pinmux status -a')
+>  
+>      assert ('pinctrl-gpio:' in output)
+> -    assert ('a5        : gpio output .' in output)
+> -    assert ('a6        : gpio output .' in output)
+> +    assert ('a5                  : gpio output .' in output)
+> +    assert ('a6                  : gpio output .' in output)
+>  
+>      assert ('pinctrl:' in output)
+> -    assert ('P0        : UART TX.' in output)
+> -    assert ('P1        : UART RX.' in output)
+> -    assert ('P2        : I2S SCK.' in output)
+> -    assert ('P3        : I2S SD.' in output)
+> -    assert ('P4        : I2S WS.' in output)
+> -    assert ('P5        : GPIO0 bias-pull-up input-disable.' in output)
+> -    assert ('P6        : GPIO1 drive-open-drain.' in output)
+> -    assert ('P7        : GPIO2 bias-pull-down input-enable.' in output)
+> -    assert ('P8        : GPIO3 bias-disable.' in output)
+> +    assert ('P0                  : UART TX.' in output)
+> +    assert ('P1                  : UART RX.' in output)
+> +    assert ('P2                  : I2S SCK.' in output)
+> +    assert ('P3                  : I2S SD.' in output)
+> +    assert ('P4                  : I2S WS.' in output)
+> +    assert ('P5                  : GPIO0 bias-pull-up input-disable.' in output)
+> +    assert ('P6                  : GPIO1 drive-open-drain.' in output)
+> +    assert ('P7                  : GPIO2 bias-pull-down input-enable.' in output)
+> +    assert ('P8                  : GPIO3 bias-disable.' in output)
+>  
+>  @pytest.mark.buildconfigspec('cmd_pinmux')
+>  @pytest.mark.boardspec('sandbox')
+> @@ -74,12 +74,12 @@ def test_pinmux_status(ubman):
+>      assert (not 'pinctrl-gpio:' in output)
+>      assert (not 'pinctrl:' in output)
+>  
+> -    assert ('P0        : UART TX.' in output)
+> -    assert ('P1        : UART RX.' in output)
+> -    assert ('P2        : I2S SCK.' in output)
+> -    assert ('P3        : I2S SD.' in output)
+> -    assert ('P4        : I2S WS.' in output)
+> -    assert ('P5        : GPIO0 bias-pull-up input-disable.' in output)
+> -    assert ('P6        : GPIO1 drive-open-drain.' in output)
+> -    assert ('P7        : GPIO2 bias-pull-down input-enable.' in output)
+> -    assert ('P8        : GPIO3 bias-disable.' in output)
+> +    assert ('P0                  : UART TX.' in output)
+> +    assert ('P1                  : UART RX.' in output)
+> +    assert ('P2                  : I2S SCK.' in output)
+> +    assert ('P3                  : I2S SD.' in output)
+> +    assert ('P4                  : I2S WS.' in output)
+> +    assert ('P5                  : GPIO0 bias-pull-up input-disable.' in output)
+> +    assert ('P6                  : GPIO1 drive-open-drain.' in output)
+> +    assert ('P7                  : GPIO2 bias-pull-down input-enable.' in output)
+> +    assert ('P8                  : GPIO3 bias-disable.' in output)
 
--sughosh
+
+Hi Vincent
+
+Reviewed-by: Patrice Chotard <patrice.chotard@foss.st.com>
+
+Thanks
+Patrice
