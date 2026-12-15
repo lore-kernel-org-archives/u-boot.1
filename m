@@ -1,116 +1,151 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85967606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:16:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69761606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 17:18:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=C2vxuCHh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHCuqwk4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HnWrFN6U;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=LyRxtu4Z
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 628EC40DA6;
-	Tue, 15 Dec 2026 17:16:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4583660AF6;
+	Tue, 15 Dec 2026 17:18:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0As6jssv2C6d; Tue, 15 Dec 2026 17:16:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BE18C40D9B
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797354998;
-	b=H0rHvbHkAzsmsZv1CJqBwBtJvLaksPK+H7ov52jlIyAEJ8AScQVoo5qfQoMOZZCI/sUF
-	 l8ffh/R0c6ZMKO0UHUxQY0T8Ck+2KrrNWMUaFsjEumvgfFw62BZUtlT9ZbpX77/uTOstY
-	 Oojs9+Sc8supIfRdm+aYhCNBp7YotCT0hWHf/tEt+Q+xYvDAr3UpkC2h+2HCTWfeaIkG9
-	 KKQsPtxdFZ0f11vI46qsiY0taj6qsZ3IC1Al82Is9bsgVjGFggAscTzmPMIpvSm6+rf5g
-	 DKklB4uye8nCvFxQWm5xnA6NLP5Ozu5ZGXlPUzP0F7To/8S/N/LydifYuyAUE3P+KZg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kG-Dc5MvuJRf; Tue, 15 Dec 2026 17:18:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 82565608BB
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797355080;
+	b=emYKTo7SotTSYwIEl05UvTj2uuASxeTXj/GADa7HD2EsafQxZD9WvmyHPJgLzyu+Pz0Y
+	 rnyw/IomcPcowz/vUf6El85LWDYa5I+8NpCxV/cqZ0MhxdEcUc+zRigYG1cjadyXPqw3V
+	 uEQW0ZfsUSYCuBNSuwFyrbRAClgiQFZ9t8LLLKdxzcEfxuTTXqszQdkxGYt8qzP5bF0fH
+	 lhEiPsGyppWgP9skikd1pzMoC46aw//287ks3uEbpxYsT+j7/129iZ5F+0CfHIbYheXsn
+	 FvKUFllj7Si3+p7homaBfU2Hf31M+YU6/bIo0tVgRqgkANSHncGx4whfY+bpZAWsOVQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797354998;
+	c=relaxed/relaxed; t=1797355080;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=sqUqoc75y0QTB8rN2K0R17/SxaAQV3Z1YoeDaTq4IRQ=;
-	b=RVJ/GgJM06DRhtNfZBN3bt2FVaFTHyBJpkUT1f2gRE8VFY27dojptb15NcdE9p+Lsv9i
-	 vA3NJnEMUrov3FbqtB+aNJ9dpX4oitJ125EAOIGeOrakANwsT4GiwV+xerNMA3K7LO+R9
-	 hx0WLGRkuj/japPtuirF3OdhSiFNQqAyWCiUKSQAjshKE3RwQd2bIA4WMR3V8xAS08GqH
-	 M3mzelUp5Yw5k8sX04/IL13mIbk+gLRYM+pHovDvA3mTcnYVmhI2z76SdFvCe9g4b+uUC
-	 VdaV/cPXubwgYgNYGwdtYF9jbhOAnJ7iqVXyEd24pUnz8W7lIXzg5wuIqQbO28NJQTA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
+	b=JH6QPCvCByA/0avSw0aA/M9W48WkKHwX9ZehYcrj7xTxeQSpINYHRDOcFV7Kupz8ecJe
+	 ikriQFSaTEVEM1y06F8Ai1NsdDFcdW/Pbgn/tFeOUfapbn0Cdz1YJZFXAtFKoJVxTjqLi
+	 TM+Db4sQ2zx+uNPYLz1HEh4RVIceHYheyPPEaH7bYvSjgTFvQi3u4Tcy+R1YOS1Ke4oYx
+	 uVEgOBs9xMaG+ZEZ2FMsFs47t4gJDKrh7FUhP1dCoBjN3kGxrclkJ4/8U6qDZnQuCVkYF
+	 r9dxar+EMnxhprG7ZHbG5teBxpHMcyKcSm5+y1Cn/7mofqb/onK/CJ4V6nZA0KbUQ9A==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797354998;
-	bh=sqUqoc75y0QTB8rN2K0R17/SxaAQV3Z1YoeDaTq4IRQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797355080;
+	bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=C2vxuCHhsLsz8uTHsUY4i4Gr7+eVLYoZH8fbsAoAqY1pIaf96uzrzhXdhPh2iBF1j
-	 s2sLdLDkwtswLNVDo6woBQR3Et1+YXxI3RabXckG/nvcEu9YTqO+Vk87VTkvZlW+Tj
-	 GfyS9+U885l31u9WWWaFWkY2cbqxiA4un78qaeiWfKV0KlimQdi00p9Q0rkjC2MlVO
-	 pWBbuw/lp2MgnF5aakKDZBb+tMUdwk1cDCJfrpm+3gAx/6rWsiJYb34NWge6PS38Z9
-	 RQDF3xOVwlOaVZLsIdmHtSR5Mkk0ENqyLsxq0YMDkAIxHtld8CFd1UqoN275gHfYrq
-	 O7hwJ11Ze9OWw==
+	b=HnWrFN6UPlgsErrkql1y4fiIb0tAULcMwXM2aUt0JJzxHU/psSsADAG4bzLn4J4Tr
+	 ws2HJxJcWcDnu85OoBe8SBgzGiZi/6PjZMC4r1xVzt4duubzdcBlPOKWhtS6kqF1ni
+	 /j+b9R6PcD2IdoO8V2IotsHPaKYAtBmq/VhJSMpXKm0DyeSE3WYEMsrOPRjNn38glH
+	 eEWtOvq8vLXkv2Vu+2zpIdwT/G93KlVEdLH8iCcP1xPb4tlbv5olWe8Ta3BrID8iKB
+	 pxSXWX7oitmJu3Cg5+G/hn6KN/qCN5ly7IT+gePnRuDEGHGup4Yinz/L6pac8vXN1y
+	 RxIbv3wqR9+bw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BE18C40D9B;
-	Tue, 15 Dec 2026 17:16:37 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 91A1C4AB
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:33 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 82565608BB;
+	Tue, 15 Dec 2026 17:18:00 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id AD1A5F3
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 77D18400BE
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:33 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9ED2640580
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XvjTC9b8UgPT for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 17:16:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org E8CE0400E4
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id kkpjout-S2TD for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 17:17:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DA9794057D
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::c2d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=conor@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=lHCuqwk4
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E8CE0400E4
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:16:32 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 61B92418EE;
- Tue, 15 Dec 2026 17:16:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C8811F00936;
- Tue, 15 Dec 2026 17:16:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797354992;
- bh=sqUqoc75y0QTB8rN2K0R17/SxaAQV3Z1YoeDaTq4IRQ=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References;
- b=lHCuqwk4pGbnyvR83idWrumgYBhsQc3aku60CIt6hm3/GuRGpax+1YcRaGuXkJw4I
- z0lKhXOtlkNTHgbrqkaYpGEf3RApdZIHn2qJbXG5ty8VNSTWRkEiZv1G2VhG8HhUHy
- ckBB3LJQDHNf5T9B2JVIOAQ3VITFegr4YmGCPcsthFOzpTosUMPiyghjBj7uRl28R0
- M0kaxcFtKUqgDdobLzD9AJe5VQ4fababZXxH8JCA504f2kcATQkbldwh2O2n8SRT5T
- yHyfVckzMGJ+1BQE7e9sQZa2UvdzhQG8SQvvH1OBZOsLpLe94wDPX9ijZSYM2HZzd9
- IyZ25N1XfnFhQ==
-From: Conor Dooley <conor@kernel.org>
-To: u-boot@lists.u-boot-project.org
-Cc: conor@kernel.org, Conor Dooley <conor.dooley@microchip.com>,
- Tim Ouyang <tim609@andestech.com>, Leo Liang <leo.liang@sifive.com>,
- Yao Zi <me@ziyao.cc>, Tom Rini <trini@konsulko.com>,
- Jamie Gibbons <jamie.gibbons@microchip.com>
-Subject: [PATCH v1 5/5] riscv: mpfs: imply pinctrl drivers and subsystem
-Date: Tue, 15 Dec 2026 17:16:05 +0000
-Message-ID: <20261215171608.2884526-6-conor@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215171608.2884526-1-conor@kernel.org>
-References: <20261215171608.2884526-1-conor@kernel.org>
+ client-ip=2607:f8b0:4864:20::c2d; helo=mail-oo1-xc2d.google.com;
+ envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=LyRxtu4Z
+Received: from mail-oo1-xc2d.google.com (mail-oo1-xc2d.google.com
+ [IPv6:2607:f8b0:4864:20::c2d])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id DA9794057D
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 17:17:58 +0000 (UTC)
+Received: by mail-oo1-xc2d.google.com with SMTP id
+ 006d021491bc7-71ad099391dso675426eaf.3
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 09:17:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=konsulko.com; s=google; t=1797355077; x=1797959877;
+ darn=lists.u-boot-project.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
+ b=LyRxtu4ZFloVK0TbZcHsa71jmlg6KTn0hkHPtI8hXDyMutCJN/kc2Cu/344pJrxBGZ
+ 0+KzsUxyYjFrJLdBG3rOP+jzVLirQ3Zo7qVziGkMt/Kvh1VdUI73bHCnJCMru2WG4Q3w
+ JtbgM5iA1rwKOhav2ZCci/dTP5S/9qTmzk14k=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797355077; x=1797959877;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=mK/VgZA0S78ajGRL6SiBfb4HmDYrJHMZtvAczJThWqI=;
+ b=aCkFdX5xANRB0U88pmPsGDJnvUU+hCMCtptfyq47ZCWpoTc1RZRaEY6u80TyOL7B/B
+ J9ot5tO+5nbhK+MpZpH+9/u+DsoIv1TDy+ZRQqo0mYoWFyEuUx5GQBMY5Vx7Y+r9xuDH
+ F3hlOP9/ITzbFfSY6aBxV8iZedJirGGQon7wivisW7WUyR1iYvAl9E0quoDsPM0lxeub
+ 3tSgfwTNsTPXgqohgRkXkda3fhCvbYdq9vUQ7T1l3gETN6lKUnhR3TH+Qe3Gi/HCzS0+
+ EcjMoJh2Y9b0ICuiIHzQEtd9MN54Z3h/c+Ps8Mdvm37E6aU56VhEVbd9V4mLJIhA7kbu
+ OE1w==
+X-Gm-Message-State: AB4q+uEObwZvsWLj3nHDNgNozzR1dBEi6coi8tuQsfp5sHWZ3LGh2sbB
+ UrSfUBXX9gGmCacmvOknNoQ3ZMm05oUBQlOFK4v3f/wOXVrdg1wUMwOMJtVSkHUXzYU=
+X-Gm-Gg: AZFdTZfHTGa/qeGBqVn7NNg8B01BHKMdiLEwIDiJNnxXGutCHCwNQKWI70EHG2PcwuR
+ j5KpAcaoomaV0LYaAsL29KlvPAQNFKyZJO/UQ/QkoQUsDSZwQVxXCh2wZDQaCMvf1gwK4oR56mn
+ NZs6/zl97ylJNELWbcFMsxOJiL/ZGcTClHFXdfYC8Lp0YEQYd7KgcOdrrbfXlW3ThPWyqre9jdN
+ cnFYDUyABKhaxy7eEuJL45CuS+I25LHIUv+ZK9l6T4BcKajzjKiD8iYOeo3E5FaFdXuZ4jKbPP/
+ 86d6gV6+H0nK/39puqVvvsMuhV7KJ9rAlzgtV6/bJbVp2xFlVpA6JmO+UUq9FmIApt9NOq63ji/
+ H0huuKoL/LqBFDoQkSNO+s3/J9ZDNkfCVylvX/VW++8Yp0+iD9aEaR94yeXABMF/lZ96vT8b3Sl
+ TKAPekO3ZHaxt9hKEl9sgZ1MiICGuTloxLgToOYCFjnhcBD1wqTx1CtUkDljoGATWS9eBKLp0S4
+ xEURpt39b1a7goBTkLXKm3j2aea2IJp76JRgwUTSAeT+QAiGGzPIMb0v9W7+JntjPcTEVcFeyFF
+ GFcDf1H+5appdKIKRTlD9R+EzxX8WXEDkLyQCaLYTJau395LFrJhABrBBXuosy9hgssbis6Fvk6
+ 9P4We9oy785kauJgbUYLYy/h3hqr5gEdvLP9bPPqm4hT18xxDapdKsGl6pvrZ20ibJ24mgG5Hj1
+ HLtznFfxF8aSGMu2ZQbFas3gWuhuZXLy93YpAcqna4mH0jtxMLh8kH
+X-Received: by 2002:a4a:e0c5:0:b0:71a:ef4a:8693 with SMTP id
+ 006d021491bc7-71dfa0ea744mr1795304eaf.21.1797355077412; 
+ Tue, 15 Dec 2026 09:17:57 -0800 (PST)
+Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 006d021491bc7-71dfa3ea9a8sm2260228eaf.14.2026.12.15.09.17.56
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 15 Dec 2026 09:17:56 -0800 (PST)
+Date: Tue, 15 Dec 2026 11:17:54 -0600
+From: Tom Rini <trini@konsulko.com>
+To: Quentin Schulz <foss+uboot@0leil.net>
+Cc: u-boot@lists.u-boot-project.org, Yao Zi <me@ziyao.cc>,
+ Jiaxun Yang <jiaxun.yang@flygoat.com>,
+ Quentin Schulz <quentin.schulz@cherry.de>
+Subject: Re: [PATCH 0/4] CI: skip fewer tests
+Message-ID: <20261215171754.GP3263933@bill-the-cat>
+References: <20261204-ci-skip-fewer-tests-v1-0-73888fc35b8d@cherry.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="w7qyc3J/SMJsEyvW"
+Content-Disposition: inline
+In-Reply-To: <20261204-ci-skip-fewer-tests-v1-0-73888fc35b8d@cherry.de>
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -120,41 +155,68 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Conor Dooley <conor.dooley@microchip.com>
 
-Imply the pinctrl drivers for mpfs, and the derived pic64gx device, in
-the cpu Kconfig option for the device. pic64gx is not an FPGA, so
-pinctrl is mandatory to access some functions and going forward pinctrl
-is going to be mandatory on beaglev-fire board for access to sd-card
-due to some FPGA reference design changes.
+--w7qyc3J/SMJsEyvW
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Conor Dooley <conor.dooley@microchip.com>
----
- arch/riscv/cpu/mpfs/Kconfig | 6 ++++++
- 1 file changed, 6 insertions(+)
+On Fri, Dec 04, 2026 at 08:12:26PM +0100, Quentin Schulz wrote:
 
-diff --git a/arch/riscv/cpu/mpfs/Kconfig b/arch/riscv/cpu/mpfs/Kconfig
-index 2f1855019f3..dd453bc38f1 100644
---- a/arch/riscv/cpu/mpfs/Kconfig
-+++ b/arch/riscv/cpu/mpfs/Kconfig
-@@ -35,3 +35,9 @@ config MICROCHIP_MPFS
- 	imply MPFS_SYSCONTROLLER
- 	imply DM_RNG
- 	imply RNG_MPFS
-+	imply PINCTRL
-+	imply PINCTRL_FULL
-+	imply PINCTRL_GENERIC
-+	imply PINCONF
-+	imply PINCTRL_MPFS
-+	imply PINCTRL_PIC64GX
--- 
-2.53.0
+> Our CI skips a lot of tests, this adds some back that are easy.
+>=20
+> It's mostly due to missing packages in the container image. Of course,
+> the changes made in this series only apply once we have a new container
+> image published to DockerHub and we update .gitlab-ci.yml to make use of
+> it.
 
+Thanks for doing the work here. Some of these are a little surprising as
+I thought the squashfs tests were run already and more reliable. In a
+few other cases:
+
+[snip]
+=20
+> =3D=3D missing defconfig with CMD_LOG enabled
+> test/py/tests/test_log.py::test_log_format SKIPPED
+>=20
+> Then some others likely due to no board having a proper config set (this
+> is something related to the test environment for boards, haven't looked
+> into it yet, this likely involves u-boot-test-hooks or something):
+>=20
+> =3D=3D missing env__bootstage_cmd_file
+> test/py/tests/test_bootstage.py::test_bootstage_stash_and_unstash SKIPPED
+
+These are ones that we test in the Sage lab, as I can enable them for Pi
+(and in the case of bootstage stuff, configure appropriate memory
+locations).
+
+> =3D=3D suspecting missing env__efi_helloworld_net_http_test_skip
+> test/py/tests/test_efi_loader.py::test_efi_helloworld_net_http SKIPPED
+
+I thought we did test this in CI on some platforms, but I guess it's
+only Azure we do the hoops for a python-based http server. Mailing list
+archive may explain why it's not in Gitlab? But it's also done in Sage,
+where we also do some other network tests (and a kernel boot test).
+
+--=20
+Tom
+
+--w7qyc3J/SMJsEyvW
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayF2PwAKCRAr4qD1Cr/k
+CpkVAQCcqRxU1ZFCW+iuNbP5fmHnFp4eFesTlm5Ab9jv6i+ygQEAmfdv6RBPkMTn
+4Kr/kUR+KQ4wK9AhiK5JzZn5D7BpmwA=
+=bAgX
+-----END PGP SIGNATURE-----
+
+--w7qyc3J/SMJsEyvW--
