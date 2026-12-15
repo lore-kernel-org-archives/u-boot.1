@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E94FF606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 05:45:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F031F606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 05:45:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jvHYuqtt;
-	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=k4bCEq8G
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wk7k/y23;
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=adSkkbS4
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C41AC4062A;
-	Tue, 15 Dec 2026 05:45:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C468460A86;
+	Tue, 15 Dec 2026 05:45:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G7pzuepHc5Uk; Tue, 15 Dec 2026 05:45:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CF1D64066F
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797313542;
-	b=mSH/qoV0BhkAit5ZrMoUBI+1IHib/keFLWigbGwu1qeQhJfehsWje2sfSpDgsOk2xsHt
-	 /Yhz4vNzAEiwYWj5IUxAUqwqA3S78P4CUmzdygBVdNN07sgVtkHcOFavv1sdbJf7DXooV
-	 YArex7lwDHyn5y5BhSVu8ZK3hiqNefyZO5N8o5UqhNGvN2He65JRzB+2rq8CxDoLT0VEf
-	 6P0J9pSMN7hNTuS/U5odW8QX7slKZzXwXKSX+0WKv8c4Lk7RbNabPSCJtQHbq2Rjs2WIJ
-	 7oW8X4Yw/F6hcnfuwMwxU+sszY/gfQaxf3yycGu87dVCTQE1eAG2ry5AJuphstJPZiA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cRAQLtlBEgCX; Tue, 15 Dec 2026 05:45:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3E6C560A78
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797313545;
+	b=jsc+xU3mcRl4R9G5kl31+ZwwauztaP2x/ChUt2jDegGSLIyEqVkz+jOBBmEQB8O3LIJo
+	 Lh+i/r8wPIHddOzByUFOMip9KFmHubTjMZuKNTPKLUcIh4tsOHKOwDOHdVXmif6ikviTW
+	 i/QC/QIysVU7nQbnooexXa6HKltXlA/5VE6rqwYtd/YpJdW8f6YzcTACc0plnlXMRjtcM
+	 9nVKqQgZqSDWg1D4kV0sIV4vrmIjevuMTmuc+S6fbcefsztCJV1W9bS+ZltzHrMqk4yCo
+	 Im+NdVuQg686V1olTBVoL0WvEHlj16Vg5qAjRFHqxb2EuJpxvP6jvhavfjIj17XU8aA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797313542;
+	c=relaxed/relaxed; t=1797313545;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -35,91 +35,91 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Proofpoint-Virus-Version:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=wTg94CyvLrI40RtzXVuhzhilSXIfJYV8LK7MYnr1Nfc=;
-	b=hVC7TrCol48WqDhPRalgSIv/YZm0d8AqijuUfZ+SojG6kHjsRu3SpR7V0kHo8T9sZ1mJ
-	 ZHTuQYahvJW6tFOdaMdE9RAAESVngDXESNAhwy7+7bGpDPdrfDktEpdTpM/XOzQ9KTA7N
-	 O+6sMLn8yb3e+2d/1jMZDOvq35l/xRnZNO3j8JrTG0MVnE7sIJqLr2hC1GiXu8hzL+Rf/
-	 uAXPC4+sy+TfQe9EhzjnLM4TJg9TP+rk6XIQb0ewkRwkziVx+krIEq6KPZtmWmMGejx8z
-	 u0oEPWai/r24HiRSDQBFdx3nwhFH+UbrWZHi3MPWtVl1pyur/SeGew5QA6rDRi7raWQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=WZEvPoXw/yWLmW4OXckJf0ib31aEurY0EUGVI2xsMn0=;
+	b=YYiHw40INFfGt0Wlc6F/mAz8Qqi5KTKly/GYXA/7JncEY4zyyN86ll0oRXqQGUEelaJF
+	 gQYNW8hQPinVUXF9DyyIDxPCo4Fw7iCSXUhJIoM3MBYkyhDv7aXCxPPEUAJEAXNDfMOJf
+	 +UQpmOucA5UKnTYvDvxaf+nE4S6tzaL3tynDwS5RVssmZrjOBu89cC9l4CVCFfx7zqPGE
+	 z7SBDLE0lKtIv8I7eL0eVMyf5Rrp+a6ufoF2GF2KZJDkr9eNNBGQzU6NzpnRXyPr78c92
+	 wgiCe1YQpH1MmQ3UHOxH6+XY9J+ER7GY3pqYOzPBsuYOcomqAL/ZzLXFdWDgFydCeyw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797313541;
-	bh=wTg94CyvLrI40RtzXVuhzhilSXIfJYV8LK7MYnr1Nfc=;
+	d=lists.u-boot-project.org; s=default; t=1797313545;
+	bh=WZEvPoXw/yWLmW4OXckJf0ib31aEurY0EUGVI2xsMn0=;
 	h=From:Date:Subject:References:In-Reply-To:To:CC:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jvHYuqtt2zkTLqTn4N5BVyWaua16TCr69Nyh9DkxvCbzBIbLNJwxhrZ6WEBThn8t4
-	 LmYg12aUHIxVXuv86qamQK6pm2PdIUV1QLEGxegy0MULdABWV8RIBSFjLPMPFzuhUp
-	 NPTbfnZT1W1ooYB8rDQTGVmaTb3RV7FnDk7UkXudmNtZLHRcndditcjT1hizoRoejJ
-	 E//ud6N1+nw5/ZQOx4td2gXYZNpfCMuzvgw0F1i52QuLspMdWG1EAnes/L5iDQ8hD6
-	 dtY3YDEez865ALMdDYKZtMbLIpz92iEOAnwCsbteTK7vkWNigoHnI718i9xzpT99bq
-	 F7A4pl9Af4+MA==
+	b=wk7k/y23ZIoBzPuAf+FuM06aqFLHb011nIr6eXySF2mZ8yZAkDnAI8B3FJEkrx8QW
+	 MXucLQsTfIWyT12pVH/LXI/gfNaemWEF4r6WThgcQnNhQz+er1fLZ0A2V0n2PKPM6h
+	 C+hBCvtnUTNFOB80HxSMEPX1b8afupVn9iE7rJPKpwTyOqx1OOOHiJq42aNFhUY9Yo
+	 VETJgfLwd4fPQu/9ED97KqkU+FR6jRKWTEeD0C96/+PENHvdWN9vsPWp66hFtTCC0Q
+	 1E8hKHv+oRKaFn1wcKgM/bFPtEMggn1OHMdqXCGL1Nbg5cdYi6bhTFluHJr6mc7i7W
+	 X0WbI7p04JQ9w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CF1D64066F;
-	Tue, 15 Dec 2026 05:45:41 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9C5D625C
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3E6C560A78;
+	Tue, 15 Dec 2026 05:45:45 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 74BCC1A6
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 82F386079F
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:37 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 66621400AC
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cf2kE01EJVYT for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 05:45:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A1B1F606D0
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8Urc7JiBDfMQ for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 05:45:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F28CA4005F
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=67.231.148.174
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=67.231.148.174;
  helo=mx0a-0016f401.pphosted.com;
  envelope-from=prvs=3809abfed6=akashn@marvell.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=marvell.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com
- header.a=rsa-sha256 header.s=pfpt0220 header.b=k4bCEq8G
+ header.a=rsa-sha256 header.s=pfpt0220 header.b=adSkkbS4
 Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com
  [67.231.148.174])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A1B1F606D0
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:34 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F28CA4005F
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 05:45:41 +0000 (UTC)
 Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
  by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BF3Ik413140343; Mon, 14 Dec 2026 21:45:21 -0800
+ 6BF3InxL3140477; Mon, 14 Dec 2026 21:45:34 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
  cc:content-transfer-encoding:content-type:date:from:in-reply-to
- :message-id:mime-version:references:subject:to; s=pfpt0220; bh=w
- Tg94CyvLrI40RtzXVuhzhilSXIfJYV8LK7MYnr1Nfc=; b=k4bCEq8Ge2snp359I
- RyqP0ZYr48QxyA//MSvlKsdlvWTiJZ142wzY+MmvNztT0FAp61w64sOWzmHIlGus
- Okv4E+LmKO+fiH/MSqZod+NnxMsAg/58bKx/Rx+KX4jyQ1BkNIe2IoBbtAfLzAvC
- ZlT0JAKJZDQHmVawz3Wqs6LOrg15ThasHD+XsPEAe4NdHTtw5zbxDg/7MOZdm0sE
- q68CaOTlwcE7cxewBfR8+fJlgTA8XYZHrXDhBRtpIqOldDHMaWbPFrF7Ho4c1N/T
- 2DK+h4CJOAulFBqkEtH3XSecRN3MaMT/XKengD/JxjIe3jM2XeDKND7UWlnbdSzy
- f5ycQ==
+ :message-id:mime-version:references:subject:to; s=pfpt0220; bh=W
+ ZEvPoXw/yWLmW4OXckJf0ib31aEurY0EUGVI2xsMn0=; b=adSkkbS4EgsWK252t
+ SqnMg5Ofrrp6virMjWKtt761fTmaK0Xx+ec725HsmNbeo+zLsXF0Qwk/MkVA5T6c
+ n6I6KHTE3jivtOZKDr/kfauKh9tZCNr9O7ierR+SNBdy9yJhLa7HZcWObr2EwS7z
+ /v6tama6q/1wO9LZT95HnjgbP91npOMM+ORHvtiB0/ygs+LP2JwvjDAtcl7qn4Il
+ 8gtjQoyZT01UBuYQBmPfOlymFUx0qE5Bk7Fxbc50qylrMEwVDaLzLAtnkI/3eWu0
+ 6yVrfpHkLfLjoo3sBio2v2oQqVFH2DdO32CFWWKX0ddpRphtLrxkQzOmbQT1mGfw
+ e/bcw==
 Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
- by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jjs9cskbc-2
+ by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jjs9cskbs-1
  (version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
- Mon, 14 Dec 2026 21:45:21 -0800 (PST)
+ Mon, 14 Dec 2026 21:45:33 -0800 (PST)
 Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
  DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.17; Mon, 14 Dec 2026 21:45:20 -0800
+ 15.2.2562.17; Mon, 14 Dec 2026 21:45:32 -0800
 Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
  (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
- Transport; Mon, 14 Dec 2026 21:45:20 -0800
+ Transport; Mon, 14 Dec 2026 21:45:32 -0800
 Received: from [127.0.1.1] (unknown [10.29.36.146])
- by maili.marvell.com (Postfix) with ESMTP id E39433F709A;
- Mon, 14 Dec 2026 21:45:15 -0800 (PST)
+ by maili.marvell.com (Postfix) with ESMTP id DFA953F709A;
+ Mon, 14 Dec 2026 21:45:28 -0800 (PST)
 From: Akash Nair <akashn@marvell.com>
-Date: Tue, 15 Dec 2026 05:45:09 +0000
-Subject: [PATCH v2 1/4] net: pcs: Add PCS uclass and generic interface
+Date: Tue, 15 Dec 2026 05:45:12 +0000
+Subject: [PATCH v2 4/4] net: dwc_eth_xgmac: Add Marvell MP201 glue
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-pcs_mac_glue-v2-1-45e91f62aafc@marvell.com>
+Message-ID: <20261215-pcs_mac_glue-v2-4-45e91f62aafc@marvell.com>
 References: <20261215-pcs_mac_glue-v2-0-45e91f62aafc@marvell.com>
 In-Reply-To: <20261215-pcs_mac_glue-v2-0-45e91f62aafc@marvell.com>
 To: <u-boot@lists.u-boot-project.org>
@@ -131,25 +131,25 @@ CC: Tom Rini <trini@konsulko.com>, Jerome Forissier <jerome.forissier@arm.com>,
  <alice.guo@oss.nxp.com>, Simon Glass <sjg@chromium.org>, Maxime Chevallier
  <maxime.chevallier@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Authority-Analysis: v=2.4 cv=SroFe/O0 c=1 sm=1 tr=0 ts=6b20d3f1 cx=c_pps
+X-Authority-Analysis: v=2.4 cv=SroFe/O0 c=1 sm=1 tr=0 ts=6b20d3fe cx=c_pps
  a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
  a=l0iWHRpgs5sLHlkKQ1IR:22 a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8
- a=oVNLYebGmMRBCZN9qNMA:9 a=WrJsiby0Ah_psc6T:21 a=QEXdDO2ut3YA:10
+ a=abs2YolvKZ53UfjDF-sA:9 a=AEMbQdDaibY3xYKN:21 a=QEXdDO2ut3YA:10
  a=OBjm3rFKGHvpk9ecZwUJ:22
-X-Proofpoint-GUID: wnvcyO6FueZyM9xNUHl-3j1aCag6GtT4
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX//zVhJ0rwBJJ
- V71dTvOaE74GPJp0Q1PICETgaK40SfBBY6x92W8z1xtiycX37586DT98vkjpgSIphaJNFog48ML
- xQjQjsdGTgrr6vg37UMoj9QZRpHYLI0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX2Z8az5bnoF+H
- pK/yD4LrT0SUsG6jzAoa0PxUV3Hi83kKKw23GaVZv6Axl2QeCt6P9CVlanYzPASsXh/Sqr5alIC
- YnXS5e7MbLafQR/RGrYGMd4xUahHinE1CZgyerPvPA3/ejxIYNG9/ELM87tY5MBDxXXSRz18RpU
- qhKCaZV6TUiB4IQPr3UpXqnF8pxBJ2syAzqmtqcyKpSXbfCVLhKdvSbFVzL78ICbGFaVzHAHN7o
- 27wvUFvUuYoiwdvxZuVYSrxS1iD1eSFUArbGbykqkhSvuIp0Mzd6LRaUCsx5SAAR1ssiovCJcng
- xUD6gdxM0HrdSc/wmVRc2kfE+qM7iXCU0mUjH5Wdy4sSBS5PWkcFk7lUV6iPKgwbIDaLGdFUQZn
- XioHM8eM63kCCFNDc9karyRhOSjteCyvGhLtKBTSYLILUDJIaXz0sn+uaOZJcr7Kjj/63N1k7v6
- cZTzq8zqCX502OU3ksQ==
-X-Proofpoint-ORIG-GUID: wnvcyO6FueZyM9xNUHl-3j1aCag6GtT4
+X-Proofpoint-GUID: wNWYDk-AoDkp-PO76qduNDJ3zDbaKVBO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX6YAMcimt+yyH
+ uUG3t25717Xmy0cu2ciJrmn8IPGUC6zHoA/7Snuc89jE8vE2MEwrecvNuxvzgXmuC3jJ3sj9cze
+ GWS/nNmCDeujACaO2R3JdNbzdjrotAc=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyMiBTYWx0ZWRfX6EGow0VPW5R0
+ BsEpN65brDFN/pzERTAi9CEx4ot2x0AbHZ0YvNCXeHTPN6kQjTq2+TvuHlSWN1k1lCQccPyRY/r
+ jmAXpdXjiSMWopf2v5ZLm0cepIv/0MLyiyJ8ZjSEG1v9oPMMffirJs0YuPcOImt9IR7lgqDB0QH
+ pZ8qVuJXR0G8vvmPGFPXFo6kMoSCpZOGnZ5RF8NmH9kwvyMp9UB2FBWI2wHZmMNy2mS3bI2+UAY
+ BBSVY3rSCnIQrj7qKVm4Kng+IJJkScYZFSHBHMGRZLuF2vBbFdYG4prKhv+I9gMc/o5nc9aRlSy
+ AObyXlRRbqa/jNWOWZN7mtH4jIyfdL0gdl16OeO/VRtIoWoKD1/ZmONjabZZrP4UvP7orFSDWW0
+ ID8RYMPRlAVQdkyaAcz4x0t5zFu/dSaWXw2MsCQOxl7eMTo+9AeVvoeckxds7u57UztCegmS6P7
+ ANRwfi3pOlh4P6KRE8A==
+X-Proofpoint-ORIG-GUID: wNWYDk-AoDkp-PO76qduNDJ3zDbaKVBO
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
@@ -164,884 +164,819 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add UCLASS_PCS and include/pcs.h, a generic interface for Ethernet PCS
-(Physical Coding Sublayer) devices. A PCS driver provides a struct
-pcs_ops, and a MAC driver calls it through the pcs_set_config(),
-pcs_get_state() and pcs_disable() wrappers:
+Add glue for the Synopsys DWC XGMAC as integrated in the Ethernet
+subsystem of the Marvell MP201. It is enabled with
+CONFIG_DWC_ETH_XGMAC_MP201.
 
-- set_config selects the interface mode and the negotiation mode
-  (none, in-band or out-of-band)
-- get_state reports link, auto-negotiation status and speed
-- disable stops auto-negotiation and powers the PCS down
+The XGMAC is connected on-chip to a Synopsys XPCS and to a SerDes lane.
+The glue brings the link up through the PCS uclass for 1000BASE-KX,
+10GBASE-R and 10GBASE-KR. There is no MDIO, so the link is always
+described by a DT fixed-link node, also on boards where a PHY sits
+behind the SerDes.
 
-The MAC driver finds the PCS by phandle. The uclass is enabled with
-CONFIG_PCS.
-
-Add a sandbox PCS driver and dm tests that exercise the uclass
-interface. The sandbox driver does not emulate any hardware. The test
-devices are in test.dts, and CONFIG_PCS and CONFIG_PCS_SANDBOX are
-enabled in sandbox_defconfig.
-
-Add documentation of the uclass and of its API.
+The SerDes is controlled by the secure firmware, so the glue asks it,
+through SiP SMC calls in mp201-smc.c, to change the rate of a lane and
+to report its status.
 
 Signed-off-by: Akash Nair <akashn@marvell.com>
 ---
 Changes in v2:
-- Mention the documentation and the sandbox changes in the message
+- Capitalise the subject
+- Name CONFIG_DWC_ETH_XGMAC_MP201 and the supported modes, and fix the
+  description of the SMC calls
 ---
- arch/sandbox/dts/test.dts          |   8 ++
- configs/sandbox_defconfig          |   2 +
- doc/api/index.rst                  |   1 +
- doc/api/pcs.rst                    |  11 ++
- doc/develop/driver-model/index.rst |   1 +
- doc/develop/driver-model/pcs.rst   | 225 +++++++++++++++++++++++++++++++++++++
- drivers/net/Kconfig                |   1 +
- drivers/net/Makefile               |   1 +
- drivers/net/pcs/Kconfig            |  21 ++++
- drivers/net/pcs/Makefile           |   7 ++
- drivers/net/pcs/pcs-sandbox.c      |  91 +++++++++++++++
- drivers/net/pcs/pcs-uclass.c       |  53 +++++++++
- include/dm/uclass-id.h             |   1 +
- include/pcs.h                      | 137 ++++++++++++++++++++++
- test/dm/Makefile                   |   1 +
- test/dm/pcs.c                      | 133 ++++++++++++++++++++++
- 16 files changed, 694 insertions(+)
+ drivers/net/Kconfig               |  17 ++
+ drivers/net/Makefile              |   2 +
+ drivers/net/dwc_eth_xgmac_mp201.c | 576 ++++++++++++++++++++++++++++++++++++++
+ drivers/net/dwc_eth_xgmac_mp201.h |  39 +++
+ drivers/net/mp201-smc.c           | 106 +++++++
+ 5 files changed, 740 insertions(+)
 
-diff --git a/arch/sandbox/dts/test.dts b/arch/sandbox/dts/test.dts
-index 4e4bc871be0..48e5efab537 100644
---- a/arch/sandbox/dts/test.dts
-+++ b/arch/sandbox/dts/test.dts
-@@ -474,6 +474,14 @@
- 		compatible = "sandbox,multimatch-test";
- 	};
- 
-+	pcs-ops {
-+		compatible = "sandbox,pcs";
-+	};
-+
-+	pcs-noops {
-+		compatible = "sandbox,pcs-noops";
-+	};
-+
- 	phy_provider0: gen_phy@0 {
- 		compatible = "sandbox,phy";
- 		#phy-cells = <1>;
-diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
-index 626daa3f624..0485719827c 100644
---- a/configs/sandbox_defconfig
-+++ b/configs/sandbox_defconfig
-@@ -294,6 +294,8 @@ CONFIG_UBI_BLOCK=y
- CONFIG_NVMXIP_QSPI=y
- CONFIG_MULTIPLEXER=y
- CONFIG_MUX_MMIO=y
-+CONFIG_PCS=y
-+CONFIG_PCS_SANDBOX=y
- CONFIG_NVME_PCI=y
- CONFIG_PCI_REGION_MULTI_ENTRY=y
- CONFIG_PCI_FTPCI100=y
-diff --git a/doc/api/index.rst b/doc/api/index.rst
-index 9a70597c35d..04876e784fb 100644
---- a/doc/api/index.rst
-+++ b/doc/api/index.rst
-@@ -22,6 +22,7 @@ U-Boot API documentation
-    logging
-    nvmem
-    part
-+   pcs
-    pinctrl
-    rng
-    sandbox
-diff --git a/doc/api/pcs.rst b/doc/api/pcs.rst
-new file mode 100644
-index 00000000000..656024077f0
---- /dev/null
-+++ b/doc/api/pcs.rst
-@@ -0,0 +1,11 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2026 Marvell International Ltd.
-+
-+PCS
-+===
-+
-+.. kernel-doc:: include/pcs.h
-+   :doc: Overview
-+
-+.. kernel-doc:: include/pcs.h
-+   :internal:
-diff --git a/doc/develop/driver-model/index.rst b/doc/develop/driver-model/index.rst
-index 8e12bbd9366..be267ede9e7 100644
---- a/doc/develop/driver-model/index.rst
-+++ b/doc/develop/driver-model/index.rst
-@@ -23,6 +23,7 @@ subsystems
-    nvmxip
-    of-plat
-    pci-info
-+   pcs
-    pmic-framework
-    remoteproc-framework
-    serial-howto
-diff --git a/doc/develop/driver-model/pcs.rst b/doc/develop/driver-model/pcs.rst
-new file mode 100644
-index 00000000000..cc7428c42dd
---- /dev/null
-+++ b/doc/develop/driver-model/pcs.rst
-@@ -0,0 +1,225 @@
-+.. SPDX-License-Identifier: GPL-2.0+
-+.. Copyright (C) 2026 Marvell International Ltd.
-+
-+Ethernet PCS Driver Guide
-+=========================
-+
-+This guide describes the PCS uclass (``UCLASS_PCS``). It explains how a MAC
-+driver uses a PCS and how to write a PCS driver. The reference for every
-+function and structure is in :doc:`/api/pcs`. The Synopsys DesignWare XPCS
-+driver is the first driver of the uclass.
-+
-+Overview
-+--------
-+
-+A PCS (Physical Coding Sublayer) sits between an Ethernet MAC and the SerDes
-+(PMA) that drives the link. For some interface modes the PCS also negotiates
-+with the link partner, for example with Clause 37 or Clause 73
-+auto-negotiation. Without a common interface every MAC driver has to program
-+its PCS itself. The PCS uclass gives the MAC driver one interface to every
-+PCS driver::
-+
-+    +--------------------+
-+    | MAC driver         |
-+    +---------+----------+
-+              | pcs_set_config(), pcs_get_state(), pcs_disable()
-+    +---------v----------+
-+    | PCS uclass         |  include/pcs.h, drivers/net/pcs/pcs-uclass.c
-+    +---------+----------+
-+              | struct pcs_ops
-+    +---------v----------+
-+    | PCS driver         |  for example the Synopsys DW XPCS
-+    +---------+----------+
-+              |
-+    +---------v----------+       +--------------+
-+    | PMA / SerDes       |<----->| link partner |
-+    +--------------------+       +--------------+
-+
-+Enabling
-+--------
-+
-+``CONFIG_PCS`` builds the uclass and depends on ``CONFIG_DM``. Every PCS
-+driver has its own symbol that depends on ``CONFIG_PCS``, for example
-+``CONFIG_PCS_XPCS``. A MAC driver that uses the uclass must make sure
-+``CONFIG_PCS`` is enabled, with ``select PCS`` or ``depends on PCS`` in its
-+Kconfig entry.
-+
-+The interface
-+-------------
-+
-+A PCS driver provides a ``struct pcs_ops`` with three operations. The MAC
-+driver calls them through the wrappers declared in ``include/pcs.h``. A
-+wrapper returns ``-ENOSYS`` if the driver does not provide the operation.
-+
-+``pcs_set_config()``
-+    Select the interface mode and the negotiation mode, described by
-+    ``struct pcs_config``. The PCS starts auto-negotiation if the mode uses
-+    it. It can be called again later, including after ``pcs_disable()``. If
-+    the driver rejects the request as invalid or unsupported, the PCS is left
-+    as it was. If the driver fails after it started to program the PCS, the
-+    PCS is left unconfigured.
-+
-+``pcs_get_state()``
-+    Read the link status, the auto-negotiation status and the speed into a
-+    ``struct pcs_state``. The uclass clears the structure before it calls the
-+    driver.
-+
-+``pcs_disable()``
-+    Stop auto-negotiation and power the PCS down. Calling it again has no
-+    effect.
-+
-+Interface mode and negotiation mode
-+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-+
-+``struct pcs_config`` has two members. ``iface`` is the interface mode to run,
-+as a ``phy_interface_t``. It selects the PCS mode, and the speed follows from
-+it. ``neg_mode`` says how the PCS negotiates with its link partner:
-+
-+``PCS_NEG_NONE``
-+    No negotiation. The mode and the speed are fixed.
-+
-+``PCS_NEG_INBAND``
-+    The PCS negotiates with the link partner itself, over the link.
-+
-+``PCS_NEG_OUTBAND``
-+    Negotiation is done somewhere else, for example by an external PHY, and
-+    the PCS does not take part in it.
-+
-+A driver supports only some combinations of the two. The convention used by
-+the XPCS driver is to reject a negotiation mode that the PCS cannot use with
-+the requested interface mode with ``-EOPNOTSUPP``, and an interface mode that
-+it does not support, or a NULL config, with ``-EINVAL``.
-+
-+Reading the state
-+~~~~~~~~~~~~~~~~~
-+
-+``struct pcs_state`` has three members:
-+
-+``link``
-+    The link is up.
-+
-+``an_complete``
-+    Auto-negotiation has completed. It is always false if the mode has no
-+    auto-negotiation, and it does not mean that the link is up.
-+
-+``speed_mbps``
-+    The speed of the configured mode, or 0. It is set as soon as the PCS is
-+    configured, not when the link comes up, so a non-zero value does not mean
-+    that the link is up.
-+
-+A PCS that is not configured, or is powered down, reports all three as 0. A
-+negative return value from ``pcs_get_state()`` is an error, for example a
-+failed auto-negotiation. In that case ``link`` and ``an_complete`` are not
-+valid.
-+
-+``pcs_get_state()`` does not block. It reads the status once and returns, and
-+it does not use the event, cyclic or ``schedule()`` interfaces. The caller
-+decides how often to call it, normally from the link wait loop of the MAC
-+driver. The only waits in a PCS driver are the bounded ones in probe and
-+``pcs_set_config()``.
-+
-+Using a PCS from a MAC driver
-+-----------------------------
-+
-+Preconditions
-+~~~~~~~~~~~~~
-+
-+The PCS uclass does not initialise the SerDes (PMA), and a PCS driver does not
-+have to enable the clocks of the PCS. The SerDes and the clocks must be ready
-+before ``pcs_set_config()`` is called. This is the responsibility of the
-+platform, not of the PCS driver, and the driver does not check it.
-+
-+* The SerDes is initialised before U-Boot configures the PCS. How this is done
-+  depends on the platform. On a platform where an earlier boot stage such as
-+  TF-A initialises the SerDes, it is already running when U-Boot starts, and
-+  nothing needs to be done in U-Boot.
-+* The clocks of the PCS must be running when the PCS driver probes. The XPCS
-+  driver does not enable them.
-+
-+Bring-up sequence
-+~~~~~~~~~~~~~~~~~
-+
-+The MAC driver finds the PCS by phandle, configures it, polls its state from
-+the link wait loop and disables it when the link is not needed any more:
-+
-+.. code-block:: c
-+
-+	struct pcs_config cfg = {
-+		.iface = PHY_INTERFACE_MODE_10GKR,
-+		.neg_mode = PCS_NEG_INBAND,
-+	};
-+	struct pcs_state state;
-+	struct udevice *pcs;
-+	int ret;
-+
-+	ret = uclass_get_device_by_phandle(UCLASS_PCS, dev, "pcs-handle", &pcs);
-+	if (ret)
-+		return ret;
-+
-+	ret = pcs_set_config(pcs, &cfg);
-+	if (ret)
-+		return ret;
-+
-+	/* Call this from the link wait loop, until a timeout of your choice */
-+	ret = pcs_get_state(pcs, &state);
-+	if (ret)
-+		return ret;		/* for example, negotiation failed */
-+	if (state.link)
-+		printf("link up, %d Mbps\n", state.speed_mbps);
-+
-+	/* When the link is not needed any more */
-+	pcs_disable(pcs);
-+
-+In this example ``pcs-handle`` is the property of the MAC node that holds the
-+phandle of the PCS node:
-+
-+.. code-block:: none
-+
-+	mac@1000 {
-+		...
-+		pcs-handle = <&pcs0>;
-+	};
-+
-+Writing a PCS driver
-+--------------------
-+
-+A PCS driver is a driver model driver of ``UCLASS_PCS`` that provides a
-+``struct pcs_ops``:
-+
-+.. code-block:: c
-+
-+	static const struct pcs_ops foo_pcs_ops = {
-+		.set_config	= foo_pcs_set_config,
-+		.get_state	= foo_pcs_get_state,
-+		.disable	= foo_pcs_disable,
-+	};
-+
-+	static const struct udevice_id foo_pcs_ids[] = {
-+		{ .compatible = "vendor,foo-pcs" },
-+		{ }
-+	};
-+
-+	U_BOOT_DRIVER(foo_pcs) = {
-+		.name		= "foo_pcs",
-+		.id		= UCLASS_PCS,
-+		.of_match	= foo_pcs_ids,
-+		.of_to_plat	= foo_pcs_of_to_plat,
-+		.probe		= foo_pcs_probe,
-+		.ops		= &foo_pcs_ops,
-+		.priv_auto	= sizeof(struct foo_pcs),
-+	};
-+
-+The XPCS driver in ``drivers/net/pcs/pcs-xpcs.c`` follows these rules, and a
-+new driver should do the same:
-+
-+* ``probe()`` maps the registers and checks that the device is present. It
-+  does not choose an interface mode. The MAC driver does that through
-+  ``pcs_set_config()``.
-+* ``pcs_set_config()`` checks the whole request before it touches the
-+  hardware, so a bad request does not leave the PCS half configured.
-+* ``pcs_get_state()`` does not block and does not sleep.
-+* ``pcs_disable()`` can be called more than once.
-+* Every wait is bounded by a timeout.
-+
-+Any of the three operations can be left out. The uclass then returns
-+``-ENOSYS`` for it.
 diff --git a/drivers/net/Kconfig b/drivers/net/Kconfig
-index 58a0828a18c..82420d6d3cc 100644
+index 82420d6d3cc..48ac3dea720 100644
 --- a/drivers/net/Kconfig
 +++ b/drivers/net/Kconfig
-@@ -1150,6 +1150,7 @@ config MDIO_MUX_MESON_GXL
- 	  This driver is used for the MDIO mux found on the Amlogic GXL & compatible
- 	  SoCs.
+@@ -208,6 +208,23 @@ config DWC_ETH_XGMAC_SOCFPGA
+ 	  The Synopsys Designware Ethernet XGMAC IP block with specific
+ 	  configuration used in Intel SoC FPGA chip.
  
-+source "drivers/net/pcs/Kconfig"
- source "drivers/net/phy/Kconfig"
- source "drivers/net/pfe_eth/Kconfig"
- source "drivers/net/fsl-mc/Kconfig"
++config DWC_ETH_XGMAC_MP201
++	bool "Synopsys DWC Ethernet XGMAC device support for Marvell MP201"
++	depends on ARM64
++	select DWC_ETH_XGMAC
++	select PHY_FIXED
++	select PCS
++	select PCS_XPCS
++	select ARM_SMCCC
++	help
++	  The Synopsys Designware Ethernet XGMAC IP block as integrated in the
++	  Ethernet subsystem of the Marvell MP201. The XGMAC is connected
++	  on-chip to a Synopsys XPCS and to a COMPHY SerDes lane. The glue
++	  brings the link up through the PCS uclass. There is no MDIO, so the
++	  link is always described by a DT fixed-link node (hence PHY_FIXED),
++	  also on boards where a PHY sits behind the SerDes. The SerDes is
++	  controlled by the secure firmware through SMC calls.
++
+ config DRIVER_DM9000
+ 	bool "Davicom DM9000 controller driver"
+ 	help
 diff --git a/drivers/net/Makefile b/drivers/net/Makefile
-index b4076206e34..7bc529375ef 100644
+index 7bc529375ef..c0d06cbb941 100644
 --- a/drivers/net/Makefile
 +++ b/drivers/net/Makefile
-@@ -99,6 +99,7 @@ obj-$(CONFIG_OCTEONTX2_CGX_INTF) += octeontx2/cgx_intf.o
- obj-$(CONFIG_OCTEONTX_SMI) += octeontx/smi.o
- obj-$(CONFIG_PCH_GBE) += pch_gbe.o
- obj-$(CONFIG_PCNET) += pcnet.o
-+obj-$(CONFIG_PCS) += pcs/
- obj-$(CONFIG_PIC32_ETH) += pic32_mdio.o pic32_eth.o
- obj-$(CONFIG_RENESAS_ETHER_SWITCH) += rswitch.o
- obj-$(CONFIG_RENESAS_RAVB) += ravb.o
-diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+@@ -30,6 +30,8 @@ obj-$(CONFIG_DWC_ETH_QOS_STM32) += dwc_eth_qos_stm32.o
+ obj-$(CONFIG_DWC_ETH_QOS_SUNXI) += dwc_eth_qos_sunxi.o
+ obj-$(CONFIG_DWC_ETH_XGMAC) += dwc_eth_xgmac.o
+ obj-$(CONFIG_DWC_ETH_XGMAC_SOCFPGA) += dwc_eth_xgmac_socfpga.o
++obj-$(CONFIG_DWC_ETH_XGMAC_MP201) += dwc_eth_xgmac_mp201.o
++obj-$(CONFIG_DWC_ETH_XGMAC_MP201) += mp201-smc.o
+ obj-$(CONFIG_E1000) += e1000.o
+ obj-$(CONFIG_E1000_SPI) += e1000_spi.o
+ obj-$(CONFIG_EEPRO100) += eepro100.o
+diff --git a/drivers/net/dwc_eth_xgmac_mp201.c b/drivers/net/dwc_eth_xgmac_mp201.c
 new file mode 100644
-index 00000000000..5c8aad4d445
+index 00000000000..718328e17e9
 --- /dev/null
-+++ b/drivers/net/pcs/Kconfig
-@@ -0,0 +1,21 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Copyright (C) 2026 Marvell International Ltd.
-+#
-+
-+config PCS
-+	bool "Ethernet PCS support"
-+	depends on DM
-+	help
-+	  Enable the PCS uclass, a generic interface to configure an Ethernet
-+	  PCS and read back its link and auto-negotiation state. MAC drivers
-+	  use it through <pcs.h>.
-+
-+	  Enable this if a MAC driver on the board needs a PCS driver.
-+
-+config PCS_SANDBOX
-+	bool "Sandbox PCS driver"
-+	depends on SANDBOX && PCS
-+	help
-+	  Enable a dummy PCS driver for sandbox. It is used only by the
-+	  unit tests of the PCS uclass.
-diff --git a/drivers/net/pcs/Makefile b/drivers/net/pcs/Makefile
-new file mode 100644
-index 00000000000..dcc2bd7430c
---- /dev/null
-+++ b/drivers/net/pcs/Makefile
-@@ -0,0 +1,7 @@
-+# SPDX-License-Identifier: GPL-2.0
-+#
-+# Copyright (C) 2026 Marvell International Ltd.
-+#
-+
-+obj-$(CONFIG_PCS) += pcs-uclass.o
-+obj-$(CONFIG_PCS_SANDBOX) += pcs-sandbox.o
-diff --git a/drivers/net/pcs/pcs-sandbox.c b/drivers/net/pcs/pcs-sandbox.c
-new file mode 100644
-index 00000000000..58134c0f82f
---- /dev/null
-+++ b/drivers/net/pcs/pcs-sandbox.c
-@@ -0,0 +1,91 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/net/dwc_eth_xgmac_mp201.c
+@@ -0,0 +1,576 @@
++// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 Marvell International Ltd.
 + *
-+ * Sandbox PCS driver, used to test the PCS uclass. It does not emulate any
-+ * hardware. It records the last configuration and reports it back.
++ * Marvell MP201 XGMAC platform glue
++ *
++ * This glue initializes the MP201 XGMAC platform and
++ * brings up the XPCS through the PCS driver:
++ *
++ *  1. It prepares the MAC and the PCS through the subsystem register file
++ *     (clock mode and "PHY ready").
++ *  2. It configures the XPCS for the interface mode, through the PCS uclass.
++ *  3. It waits for the PCS link, and checks it against the register file.
++ *  4. It gives the XGMAC a fixed-link PHY with the speed of the mode, so the
++ *     generic XGMAC driver does not need to manage an MDIO PHY.
++ *
++ * Steps 2 and 3 run when the interface is started, the others at probe.
 + */
 +
++#include <clk.h>
 +#include <dm.h>
-+#include <errno.h>
++#include <log.h>
++#include <net.h>
 +#include <pcs.h>
++#include <phy.h>
++#include <reset.h>
++#include <time.h>
++#include <asm/io.h>
++#include <dm/device_compat.h>
++#include <dm/uclass.h>
++#include <linux/delay.h>
++#include <linux/sizes.h>
++#include "dwc_eth_xgmac.h"
++#include "dwc_eth_xgmac_mp201.h"
++
++#define MP201_ETH_PORT_STRIDE		0x20000
++#define MP201_ETH_RF_OFFSET		0x80000
++
++#define MP201_RF_PORT_STRIDE		0x1000
++
++/* MAC_RF_XGMAC_CFG0 */
++#define MP201_RF_XGMAC_CFG0(n)		(0x0000 + MP201_RF_PORT_STRIDE * (n))
++#define XGMAC_CFG0_MAC_PCS_RESET	BIT(0)	/* 1: hold in reset */
++#define XGMAC_CFG0_BASE_R_CLK_EN	BIT(1)	/* BASE-R clock: 10G and 5G */
++#define XGMAC_CFG0_BASE_2P5G_KX_CLK_EN	BIT(2)	/* 2.5GBASE-KX clock */
++#define XGMAC_CFG0_CLK_MASK		(XGMAC_CFG0_BASE_R_CLK_EN | \
++					 XGMAC_CFG0_BASE_2P5G_KX_CLK_EN)
++
++/* PCS_RF_XSTS0 */
++#define MP201_RF_PCS_XSTS0(n)		(0x4000 + MP201_RF_PORT_STRIDE * (n))
++#define XSTS0_RESET_N			BIT(0)	/* 1: XPCS out of reset */
++#define XSTS0_LINK_STATUS		BIT(1)	/* XPCS link is up */
++#define XSTS0_KR			BIT(2)	/* KR mode is active */
++#define XSTS0_2P5G_MODE			BIT(3)	/* 2.5G GMII */
++#define XSTS0_SGMII_MODE		BIT(4)	/* SGMII or 1000BASE-X */
++#define XSTS0_XGM_2P5G			BIT(5)	/* 2.5G XGMII */
++#define XSTS0_TX_EN			BIT(10)	/* Tx data path enabled */
++#define XSTS0_RX_EN			BIT(11)	/* Rx data path enabled */
++#define XSTS0_SGMII_LINK		BIT(13)	/* Clause 37 link */
++
++/* PCS_RF_XCFG0 */
++#define MP201_RF_PCS_XCFG0(n)		(0x4008 + MP201_RF_PORT_STRIDE * (n))
++#define XCFG0_LOS			BIT(0)	/* loss of signal */
++#define XCFG0_ENERGY_DET		BIT(2)	/* energy detect */
++#define XCFG0_PHY_RDY			BIT(3)	/* PHY ready, gates the data path */
++
++#define MP201_LINK_TMO_MS		1000
++#define MP201_AN_TMO_MS			500
 +
 +/**
-+ * struct sandbox_pcs_priv - state of the sandbox PCS
-+ * @configured: pcs_set_config() succeeded and pcs_disable() was not called
-+ * @cfg: configuration of the last successful pcs_set_config()
++ * struct mp201_mode - what the glue needs to know about an interface mode
++ * @iface: interface mode
++ * @neg_mode: negotiation to request from the PCS for @iface
++ * @speed_mbps: speed of the mode
++ * @clk_sel: XGMAC_CFG0 clock select bits of the mode
++ * @xsts0_mode: XSTS0 bits of which at least one is set for the mode, 0 for
++ *	no check
 + */
-+struct sandbox_pcs_priv {
-+	bool configured;
-+	struct pcs_config cfg;
++struct mp201_mode {
++	phy_interface_t iface;
++	enum pcs_neg_mode neg_mode;
++	int speed_mbps;
++	u32 clk_sel;
++	u32 xsts0_mode;
 +};
 +
-+static int sandbox_pcs_set_config(struct udevice *dev,
-+				  const struct pcs_config *cfg)
-+{
-+	struct sandbox_pcs_priv *priv = dev_get_priv(dev);
-+
-+	/* The one request that is rejected, to test error pass-through */
-+	if (cfg->iface == PHY_INTERFACE_MODE_NA)
-+		return -EINVAL;
-+
-+	priv->cfg = *cfg;
-+	priv->configured = true;
-+
-+	return 0;
-+}
-+
-+static int sandbox_pcs_get_state(struct udevice *dev, struct pcs_state *state)
-+{
-+	struct sandbox_pcs_priv *priv = dev_get_priv(dev);
-+
-+	if (!priv->configured)
-+		return 0;	/* all fields stay 0 */
-+
-+	state->link = true;
-+	state->an_complete = priv->cfg.neg_mode == PCS_NEG_INBAND;
-+	state->speed_mbps = priv->cfg.iface == PHY_INTERFACE_MODE_10GBASER ?
-+			    10000 : 1000;
-+
-+	return 0;
-+}
-+
-+static int sandbox_pcs_disable(struct udevice *dev)
-+{
-+	struct sandbox_pcs_priv *priv = dev_get_priv(dev);
-+
-+	priv->configured = false;
-+
-+	return 0;
-+}
-+
-+static const struct pcs_ops sandbox_pcs_ops = {
-+	.set_config	= sandbox_pcs_set_config,
-+	.get_state	= sandbox_pcs_get_state,
-+	.disable	= sandbox_pcs_disable,
-+};
-+
-+static const struct udevice_id sandbox_pcs_ids[] = {
-+	{ .compatible = "sandbox,pcs" },
-+	{ }
-+};
-+
-+U_BOOT_DRIVER(sandbox_pcs) = {
-+	.name		= "sandbox_pcs",
-+	.id		= UCLASS_PCS,
-+	.of_match	= sandbox_pcs_ids,
-+	.ops		= &sandbox_pcs_ops,
-+	.priv_auto	= sizeof(struct sandbox_pcs_priv),
-+};
-+
-+/* A PCS without any ops, to test that the uclass returns -ENOSYS */
-+static const struct udevice_id sandbox_pcs_noops_ids[] = {
-+	{ .compatible = "sandbox,pcs-noops" },
-+	{ }
-+};
-+
-+U_BOOT_DRIVER(sandbox_pcs_noops) = {
-+	.name		= "sandbox_pcs_noops",
-+	.id		= UCLASS_PCS,
-+	.of_match	= sandbox_pcs_noops_ids,
-+};
-diff --git a/drivers/net/pcs/pcs-uclass.c b/drivers/net/pcs/pcs-uclass.c
-new file mode 100644
-index 00000000000..04c06eae1db
---- /dev/null
-+++ b/drivers/net/pcs/pcs-uclass.c
-@@ -0,0 +1,53 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Marvell International Ltd.
-+ *
-+ * Ethernet PCS (Physical Coding Sublayer) uclass
-+ */
-+
-+#define LOG_CATEGORY UCLASS_PCS
-+
-+#include <dm.h>
-+#include <errno.h>
-+#include <pcs.h>
-+
-+#define pcs_get_ops(dev)	((struct pcs_ops *)(dev)->driver->ops)
-+
-+int pcs_set_config(struct udevice *dev, const struct pcs_config *cfg)
-+{
-+	const struct pcs_ops *ops = pcs_get_ops(dev);
-+
-+	if (!ops || !ops->set_config)
-+		return -ENOSYS;
-+
-+	return ops->set_config(dev, cfg);
-+}
-+
-+int pcs_get_state(struct udevice *dev, struct pcs_state *state)
-+{
-+	const struct pcs_ops *ops = pcs_get_ops(dev);
-+
-+	state->link = false;
-+	state->an_complete = false;
-+	state->speed_mbps = 0;
-+
-+	if (!ops || !ops->get_state)
-+		return -ENOSYS;
-+
-+	return ops->get_state(dev, state);
-+}
-+
-+int pcs_disable(struct udevice *dev)
-+{
-+	const struct pcs_ops *ops = pcs_get_ops(dev);
-+
-+	if (!ops || !ops->disable)
-+		return -ENOSYS;
-+
-+	return ops->disable(dev);
-+}
-+
-+UCLASS_DRIVER(pcs) = {
-+	.id	= UCLASS_PCS,
-+	.name	= "pcs",
-+};
-diff --git a/include/dm/uclass-id.h b/include/dm/uclass-id.h
-index f6f1c378c2e..9ba2e748ef6 100644
---- a/include/dm/uclass-id.h
-+++ b/include/dm/uclass-id.h
-@@ -114,6 +114,7 @@ enum uclass_id {
- 	UCLASS_PCI,		/* PCI bus */
- 	UCLASS_PCI_EP,		/* PCI endpoint device */
- 	UCLASS_PCI_GENERIC,	/* Generic PCI bus device */
-+	UCLASS_PCS,		/* Ethernet PCS */
- 	UCLASS_PHY,		/* Physical Layer (PHY) device */
- 	UCLASS_PINCONFIG,	/* Pin configuration node device */
- 	UCLASS_PINCTRL,		/* Pinctrl (pin muxing/configuration) device */
-diff --git a/include/pcs.h b/include/pcs.h
-new file mode 100644
-index 00000000000..8c16435f435
---- /dev/null
-+++ b/include/pcs.h
-@@ -0,0 +1,137 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * Copyright (C) 2026 Marvell International Ltd.
-+ *
-+ * Generic interface of an Ethernet PCS (Physical Coding Sublayer) device
-+ */
-+
-+#ifndef __PCS_H
-+#define __PCS_H
-+
-+#include <phy_interface.h>
-+#include <linux/types.h>
-+
-+/**
-+ * DOC: Overview
-+ *
-+ * An Ethernet PCS (Physical Coding Sublayer) sits between a MAC and the
-+ * SerDes (PMA) that drives the link. For some interface modes it also
-+ * negotiates with the link partner. The PCS uclass gives a MAC driver one
-+ * interface to every PCS driver, so the MAC driver does not depend on the
-+ * PCS IP that is used.
-+ *
-+ * A PCS driver is a ``UCLASS_PCS`` device and provides a &struct pcs_ops.
-+ * The MAC driver finds the PCS by phandle, then uses pcs_set_config() to
-+ * select the interface mode and negotiation mode, pcs_get_state() to read
-+ * back the link, auto-negotiation and speed, and pcs_disable() to power the
-+ * PCS down.
-+ *
-+ * To enable the uclass, enable ``CONFIG_PCS``. A PCS driver has its own
-+ * Kconfig symbol, for example ``CONFIG_PCS_XPCS``.
-+ *
-+ * The PCS uclass does not initialise the SerDes or the clocks of the PCS.
-+ * They must be ready before pcs_set_config() is called.
-+ *
-+ * See doc/develop/driver-model/pcs.rst for how to use a PCS from a MAC
-+ * driver and how to write a PCS driver.
-+ */
-+
-+struct udevice;
-+
-+/**
-+ * enum pcs_neg_mode - how a PCS negotiates with its link partner
-+ * @PCS_NEG_NONE: no negotiation, the mode and speed are fixed
-+ * @PCS_NEG_INBAND: the PCS negotiates with the link partner itself, over
-+ *	the link.
-+ * @PCS_NEG_OUTBAND: negotiation is done somewhere else, for example by an
-+ *	external PHY, and the PCS does not take part in it
-+ */
-+enum pcs_neg_mode {
-+	PCS_NEG_NONE = 0,
-+	PCS_NEG_INBAND,
-+	PCS_NEG_OUTBAND,
-+};
-+
-+/**
-+ * struct pcs_config - requested configuration of a PCS
-+ * @iface: interface mode to run. This selects the PCS mode, and the speed
-+ *	follows from it.
-+ * @neg_mode: negotiation to use with @iface. It must be one the PCS
-+ *	supports for that interface, otherwise the config is rejected.
-+ */
-+struct pcs_config {
-+	phy_interface_t		iface;
-+	enum pcs_neg_mode	neg_mode;
-+};
-+
-+/**
-+ * struct pcs_state - state reported by a PCS
-+ * @link: the link is up
-+ * @an_complete: auto-negotiation has completed. Always false when the mode
-+ *	has no auto-negotiation. It does not mean the link is up, so check
-+ *	@link as well.
-+ * @speed_mbps: speed of the configured mode, 0 if the PCS is not configured
-+ *	or is powered down. It is set as soon as the PCS is configured, not
-+ *	when the link comes up, so a non-zero value does not mean the link
-+ *	is up.
-+ *
-+ * If the PCS is powered down or not configured all fields stay 0.
-+ * If pcs_get_state() returns an error, @link and @an_complete
-+ * are not valid and should not be used.
-+ */
-+struct pcs_state {
-+	bool	link;
-+	bool	an_complete;
-+	int	speed_mbps;
-+};
-+
-+/**
-+ * struct pcs_ops - operations provided by a PCS driver
-+ *
-+ * @set_config: Configure the PCS for the requested interface mode and
-+ *	negotiation mode, and start auto-negotiation if the mode uses it.
-+ *	Returns 0 on success or a negative error. A request that the driver
-+ *	rejects as invalid or unsupported leaves the PCS as it was. If the
-+ *	driver fails after it started to program the PCS, the PCS is left
-+ *	unconfigured. It can be called again later, including after @disable.
-+ * @get_state: Read the link status, auto-negotiation status and speed.
-+ *	A negative return value means auto-negotiation failed.
-+ * @disable: Stop auto-negotiation and power the PCS down. Calling it again
-+ *	has no effect.
-+ */
-+struct pcs_ops {
-+	int (*set_config)(struct udevice *dev, const struct pcs_config *cfg);
-+	int (*get_state)(struct udevice *dev, struct pcs_state *state);
-+	int (*disable)(struct udevice *dev);
-+};
-+
-+/**
-+ * pcs_set_config() - configure a PCS via its driver's set_config op
-+ * @dev: PCS device
-+ * @cfg: requested interface mode and negotiation mode
-+ *
-+ * Return: 0 on success, -ENOSYS if the driver has no set_config op,
-+ * or a negative error from the driver.
-+ */
-+int pcs_set_config(struct udevice *dev, const struct pcs_config *cfg);
-+
-+/**
-+ * pcs_get_state() - read the link and auto-negotiation state of a PCS
-+ * @dev: PCS device
-+ * @state: filled in by the driver, zeroed first
-+ *
-+ * Return: 0 on success, -ENOSYS if the driver has no get_state op, or a
-+ * negative error from the driver. @state is not valid on error.
-+ */
-+int pcs_get_state(struct udevice *dev, struct pcs_state *state);
-+
-+/**
-+ * pcs_disable() - stop auto-negotiation and power a PCS down
-+ * @dev: PCS device
-+ *
-+ * Return: 0 on success (also if already disabled), -ENOSYS if the driver has
-+ * no disable op, or a negative error from the driver.
-+ */
-+int pcs_disable(struct udevice *dev);
-+
-+#endif /* __PCS_H */
-diff --git a/test/dm/Makefile b/test/dm/Makefile
-index 253051eae96..fc25daf8eaf 100644
---- a/test/dm/Makefile
-+++ b/test/dm/Makefile
-@@ -128,6 +128,7 @@ obj-$(CONFIG_PCI) += pci.o
- obj-$(CONFIG_P2SB) += p2sb.o
- obj-$(CONFIG_PCI_ENDPOINT) += pci_ep.o
- obj-$(CONFIG_PCH) += pch.o
-+obj-$(CONFIG_PCS) += pcs.o
- obj-$(CONFIG_PHY) += phy.o
- obj-$(CONFIG_PHY_COMMON_PROPS) += phy_common_props.o
- ifneq ($(CONFIG_PINMUX),)
-diff --git a/test/dm/pcs.c b/test/dm/pcs.c
-new file mode 100644
-index 00000000000..df217d9f67c
---- /dev/null
-+++ b/test/dm/pcs.c
-@@ -0,0 +1,133 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright (C) 2026 Marvell International Ltd.
-+ *
-+ * Tests for the PCS uclass
-+ */
-+
-+#include <dm.h>
-+#include <errno.h>
-+#include <pcs.h>
-+#include <string.h>
-+#include <dm/test.h>
-+#include <test/ut.h>
-+
-+/* pcs_get_state() zeroes the state before the driver fills it in */
-+static int dm_test_pcs_unconfigured(struct unit_test_state *uts)
-+{
-+	struct pcs_state state;
-+	struct udevice *dev;
-+
-+	ut_assertok(uclass_get_device_by_name(UCLASS_PCS, "pcs-ops", &dev));
-+
-+	memset(&state, 0xff, sizeof(state));
-+	ut_assertok(pcs_get_state(dev, &state));
-+	ut_assert(!state.link);
-+	ut_assert(!state.an_complete);
-+	ut_asserteq(0, state.speed_mbps);
-+
-+	return 0;
-+}
-+
-+DM_TEST(dm_test_pcs_unconfigured, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* The config reaches the driver, and the driver state is passed back */
-+static int dm_test_pcs_config(struct unit_test_state *uts)
-+{
-+	struct pcs_config cfg = {
++static const struct mp201_mode mp201_modes[] = {
++	{
 +		.iface = PHY_INTERFACE_MODE_1000BASEKX,
 +		.neg_mode = PCS_NEG_INBAND,
-+	};
-+	struct pcs_state state;
-+	struct udevice *dev;
-+
-+	ut_assertok(uclass_get_device_by_name(UCLASS_PCS, "pcs-ops", &dev));
-+
-+	ut_assertok(pcs_set_config(dev, &cfg));
-+	ut_assertok(pcs_get_state(dev, &state));
-+	ut_assert(state.link);
-+	ut_assert(state.an_complete);
-+	ut_asserteq(1000, state.speed_mbps);
-+
-+	cfg.iface = PHY_INTERFACE_MODE_10GBASER;
-+	cfg.neg_mode = PCS_NEG_NONE;
-+	ut_assertok(pcs_set_config(dev, &cfg));
-+	ut_assertok(pcs_get_state(dev, &state));
-+	ut_assert(state.link);
-+	ut_assert(!state.an_complete);
-+	ut_asserteq(10000, state.speed_mbps);
-+
-+	return 0;
-+}
-+
-+DM_TEST(dm_test_pcs_config, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* An error from the driver is returned unchanged */
-+static int dm_test_pcs_error(struct unit_test_state *uts)
-+{
-+	struct pcs_config cfg = {
-+		.iface = PHY_INTERFACE_MODE_NA,
-+		.neg_mode = PCS_NEG_NONE,
-+	};
-+	struct udevice *dev;
-+
-+	ut_assertok(uclass_get_device_by_name(UCLASS_PCS, "pcs-ops", &dev));
-+
-+	ut_asserteq(-EINVAL, pcs_set_config(dev, &cfg));
-+
-+	return 0;
-+}
-+
-+DM_TEST(dm_test_pcs_error, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* pcs_disable() reaches the driver */
-+static int dm_test_pcs_disable(struct unit_test_state *uts)
-+{
-+	struct pcs_config cfg = {
++		.speed_mbps = 1000,
++		.clk_sel = 0,
++		.xsts0_mode = XSTS0_SGMII_MODE,
++	}, {
 +		.iface = PHY_INTERFACE_MODE_10GBASER,
 +		.neg_mode = PCS_NEG_NONE,
-+	};
-+	struct pcs_state state;
++		.speed_mbps = 10000,
++		.clk_sel = XGMAC_CFG0_BASE_R_CLK_EN,
++		.xsts0_mode = XSTS0_KR,
++	}, {
++		.iface = PHY_INTERFACE_MODE_10GKR,
++		.neg_mode = PCS_NEG_INBAND,
++		.speed_mbps = 10000,
++		.clk_sel = XGMAC_CFG0_BASE_R_CLK_EN,
++		.xsts0_mode = XSTS0_KR,
++	},
++};
++
++/**
++ * struct mp201_port - state of one Ethernet port
++ * @dev: XGMAC device
++ * @pcs: XPCS device of the port
++ * @rf: base of the MISC register file, shared by the four ports
++ * @idx: port number
++ * @lane: COMPHY lane of the port
++ * @mode: interface mode of the port
++ * @probed: the port is up and claimed by a device
++ * @configured: the PCS is configured for @mode and not powered down
++ */
++struct mp201_port {
 +	struct udevice *dev;
++	struct udevice *pcs;
++	void __iomem *rf;
++	int idx;
++	int lane;
++	const struct mp201_mode *mode;
++	bool probed;
++	bool configured;
++};
 +
-+	ut_assertok(uclass_get_device_by_name(UCLASS_PCS, "pcs-ops", &dev));
-+	ut_assertok(pcs_set_config(dev, &cfg));
-+	ut_assertok(pcs_get_state(dev, &state));
-+	ut_assert(state.link);
++static struct mp201_port mp201_ports[MP201_ETH_MAX_PORTS];
 +
-+	ut_assertok(pcs_disable(dev));
-+	ut_assertok(pcs_get_state(dev, &state));
-+	ut_assert(!state.link);
-+	ut_asserteq(0, state.speed_mbps);
-+
-+	return 0;
-+}
-+
-+DM_TEST(dm_test_pcs_disable, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* A driver without ops gets -ENOSYS, and the state is still zeroed */
-+static int dm_test_pcs_noops(struct unit_test_state *uts)
++static const struct mp201_mode *mp201_find_mode(phy_interface_t iface)
 +{
-+	struct pcs_config cfg = {
-+		.iface = PHY_INTERFACE_MODE_10GBASER,
-+		.neg_mode = PCS_NEG_NONE,
-+	};
-+	struct pcs_state state;
-+	struct udevice *dev;
++	int i;
 +
-+	ut_assertok(uclass_get_device_by_name(UCLASS_PCS, "pcs-noops", &dev));
++	for (i = 0; i < ARRAY_SIZE(mp201_modes); i++) {
++		if (mp201_modes[i].iface == iface)
++			return &mp201_modes[i];
++	}
 +
-+	ut_asserteq(-ENOSYS, pcs_set_config(dev, &cfg));
++	return NULL;
++}
 +
-+	memset(&state, 0xff, sizeof(state));
-+	ut_asserteq(-ENOSYS, pcs_get_state(dev, &state));
-+	ut_assert(!state.link);
-+	ut_assert(!state.an_complete);
-+	ut_asserteq(0, state.speed_mbps);
++static struct mp201_port *mp201_find_port(struct udevice *dev)
++{
++	int i;
 +
-+	ut_asserteq(-ENOSYS, pcs_disable(dev));
++	for (i = 0; i < MP201_ETH_MAX_PORTS; i++) {
++		if (mp201_ports[i].dev == dev)
++			return &mp201_ports[i];
++	}
++
++	return NULL;
++}
++
++/* Find another port that is up and uses the same lane or, if set, PCS */
++static struct mp201_port *mp201_find_clash(int idx, int lane,
++					   struct udevice *pcs)
++{
++	int i;
++
++	for (i = 0; i < MP201_ETH_MAX_PORTS; i++) {
++		struct mp201_port *other = &mp201_ports[i];
++
++		if (i == idx || !other->probed)
++			continue;
++
++		if (other->lane == lane || (pcs && other->pcs == pcs))
++			return other;
++	}
++
++	return NULL;
++}
++
++/**
++ * mp201_get_port_idx() - find the port number of an XGMAC
++ * @dev: XGMAC device
++ * @rf_addr: address of the MISC register file
++ *
++ * The register file is at a fixed offset of the start of the subsystem and the
++ * XGMAC of port n is at a fixed offset of n ports from it, so the number
++ * follows from the two addresses.
++ *
++ * Return: the port number, or -EINVAL if @dev is not one of the ports
++ */
++static int mp201_get_port_idx(struct udevice *dev, fdt_addr_t rf_addr)
++{
++	fdt_addr_t mac = dev_read_addr(dev);
++	fdt_addr_t base = rf_addr - MP201_ETH_RF_OFFSET;
++	fdt_addr_t off;
++
++	if (mac == FDT_ADDR_T_NONE || mac < base)
++		return -EINVAL;
++
++	off = mac - base;
++	if (off % MP201_ETH_PORT_STRIDE ||
++	    off / MP201_ETH_PORT_STRIDE >= MP201_ETH_MAX_PORTS)
++		return -EINVAL;
++
++	return off / MP201_ETH_PORT_STRIDE;
++}
++
++/**
++ * mp201_rf_prepare() - get the MAC and the PCS ready for the mode
++ * @port: port to prepare
++ *
++ * The clock mode of the port is selected by the register file. It must change
++ * only while the MAC and the PCS are in reset, so if it is not the one of the
++ * mode the reset is asserted around the change.
++ *
++ * This must be done before the PCS is probed. The reset puts the registers of
++ * the XPCS back to their reset value, and the XPCS driver would not know it.
++ *
++ * Return: 0 on success, -ENODEV if the firmware has not released the reset
++ */
++static int mp201_rf_prepare(struct mp201_port *port)
++{
++	void __iomem *cfg0_reg = port->rf + MP201_RF_XGMAC_CFG0(port->idx);
++	u32 cfg0 = readl(cfg0_reg);
++	u32 want;
++
++	if (cfg0 & XGMAC_CFG0_MAC_PCS_RESET) {
++		dev_err(port->dev, "MAC and PCS are still in reset\n");
++		return -ENODEV;
++	}
++
++	want = (cfg0 & ~XGMAC_CFG0_CLK_MASK) | port->mode->clk_sel;
++	if (want != cfg0) {
++		dev_dbg(port->dev, "clock mode 0x%x -> 0x%x\n",
++			(u32)(cfg0 & XGMAC_CFG0_CLK_MASK), port->mode->clk_sel);
++
++		writel(cfg0 | XGMAC_CFG0_MAC_PCS_RESET, cfg0_reg);
++		udelay(1);
++		writel(want | XGMAC_CFG0_MAC_PCS_RESET, cfg0_reg);
++		udelay(1);
++		writel(want, cfg0_reg);
++	}
++
++	/* Release PHY_RDY and the energy detect, and clear loss of signal */
++	writel(XCFG0_PHY_RDY | XCFG0_ENERGY_DET,
++	       port->rf + MP201_RF_PCS_XCFG0(port->idx));
 +
 +	return 0;
 +}
 +
-+DM_TEST(dm_test_pcs_noops, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++/**
++ * mp201_rf_check_link() - check the PCS link against the register file
++ * @port: port to check
++ *
++ * Return: 0 if the register file agrees with the PCS, -EIO if it does not
++ */
++static int mp201_rf_check_link(struct mp201_port *port)
++{
++	const struct mp201_mode *mode = port->mode;
++	u32 sts = readl(port->rf + MP201_RF_PCS_XSTS0(port->idx));
++
++	if (!(sts & XSTS0_RESET_N)) {
++		dev_err(port->dev, "XPCS is in reset (xsts0 0x%08x)\n", sts);
++		return -EIO;
++	}
++
++	if (!(sts & XSTS0_LINK_STATUS)) {
++		dev_err(port->dev, "XPCS link is down (xsts0 0x%08x)\n", sts);
++		return -EIO;
++	}
++
++	if (!(sts & XSTS0_TX_EN) || !(sts & XSTS0_RX_EN)) {
++		dev_err(port->dev, "XPCS data path is not enabled (xsts0 0x%08x)\n",
++			sts);
++		return -EIO;
++	}
++
++	if (mode->xsts0_mode && !(sts & mode->xsts0_mode)) {
++		dev_err(port->dev, "XPCS is not in the mode of %s (xsts0 0x%08x, expected one of 0x%x)\n",
++			phy_string_for_interface(mode->iface), sts,
++			mode->xsts0_mode);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++/**
++ * mp201_wait_link() - wait for the PCS link
++ * @port: port to wait for
++ *
++ * The mode that negotiates with the link partner must also complete the
++ * negotiation. A failed negotiation is reported by the PCS as an error.
++ *
++ * Return: 0 when the link is up, -ETIMEDOUT on timeout, or another error
++ */
++static int mp201_wait_link(struct mp201_port *port)
++{
++	bool inband = port->mode->neg_mode == PCS_NEG_INBAND;
++	ulong tmo = MP201_LINK_TMO_MS + (inband ? MP201_AN_TMO_MS : 0);
++	ulong start = get_timer(0);
++	int speed = port->mode->speed_mbps;
++	struct pcs_state state;
++	int ret;
++
++	do {
++		ret = pcs_get_state(port->pcs, &state);
++		if (ret) {
++			dev_err(port->dev, "PCS state failed: %d\n", ret);
++			return ret;
++		}
++
++		if (state.link && (!inband || state.an_complete)) {
++			if (state.speed_mbps != speed) {
++				dev_err(port->dev, "PCS speed %d != %d\n",
++					state.speed_mbps, speed);
++				return -EIO;
++			}
++
++			return 0;
++		}
++
++		udelay(100);
++	} while (get_timer(start) < tmo);
++
++	return -ETIMEDOUT;
++}
++
++/**
++ * mp201_link_up() - configure the PCS if needed and wait for the link
++ * @port: port to bring up
++ *
++ * The PCS is powered down if the link does not come up.
++ *
++ * Return: 0 when the link is up, or a negative error
++ */
++static int mp201_link_up(struct mp201_port *port)
++{
++	const struct mp201_comphy_ops *comphy = mp201_comphy_get_ops();
++	const struct mp201_mode *mode = port->mode;
++	struct pcs_config cfg = {
++		.iface = mode->iface,
++		.neg_mode = mode->neg_mode,
++	};
++	int ret;
++
++	if (!port->configured) {
++		ret = pcs_set_config(port->pcs, &cfg);
++		if (ret) {
++			dev_err(port->dev, "PCS config for %s failed: %d\n",
++				phy_string_for_interface(mode->iface), ret);
++			return ret;
++		}
++
++		port->configured = true;
++	}
++
++	ret = mp201_wait_link(port);
++	if (ret) {
++		dev_err(port->dev, "PCS link is not up for %s: %d (SerDes lane %d status %d)\n",
++			phy_string_for_interface(mode->iface), ret, port->lane,
++			comphy->get_status(port->lane));
++		goto err_pcs_disable;
++	}
++
++	ret = mp201_rf_check_link(port);
++	if (ret)
++		goto err_pcs_disable;
++
++	return 0;
++
++err_pcs_disable:
++	pcs_disable(port->pcs);
++	port->configured = false;
++
++	return ret;
++}
++
++static int mp201_get_pcs(struct udevice *dev, struct udevice **pcs)
++{
++	struct ofnode_phandle_args args;
++	int ret;
++
++	ret = dev_read_phandle_with_args(dev, "pcs-handle", NULL, 0, 0, &args);
++	if (ret) {
++		dev_err(dev, "pcs-handle not found: %d\n", ret);
++		return ret;
++	}
++
++	ret = uclass_get_device_by_ofnode(UCLASS_PCS, args.node, pcs);
++	if (ret)
++		dev_err(dev, "Failed to probe the PCS: %d\n", ret);
++
++	return ret;
++}
++
++static int xgmac_probe_resources_mp201(struct udevice *dev)
++{
++	const struct mp201_comphy_ops *comphy = mp201_comphy_get_ops();
++	struct xgmac_priv *xgmac = dev_get_priv(dev);
++	struct ofnode_phandle_args args;
++	const struct mp201_mode *mode;
++	struct mp201_port *port, *other;
++	struct fixed_link *fl;
++	phy_interface_t iface;
++	fdt_addr_t rf_addr;
++	int idx, lane, ret;
++
++	debug("%s(dev=%p):\n", __func__, dev);
++
++	iface = xgmac->config->interface(dev);
++	mode = mp201_find_mode(iface);
++	if (!mode) {
++		dev_err(dev, "Interface mode %s is not supported\n",
++			phy_string_for_interface(iface));
++		return -EINVAL;
++	}
++
++	ret = dev_read_phandle_with_args(dev, "marvell,eth-ss-rf", NULL, 0, 0,
++					 &args);
++	if (ret) {
++		dev_err(dev, "marvell,eth-ss-rf not found: %d\n", ret);
++		return ret;
++	}
++
++	rf_addr = ofnode_get_addr(args.node);
++	if (rf_addr == FDT_ADDR_T_NONE) {
++		dev_err(dev, "Cannot get the address of the register file\n");
++		return -EINVAL;
++	}
++
++	idx = mp201_get_port_idx(dev, rf_addr);
++	if (idx < 0) {
++		dev_err(dev, "Cannot find the port from the MAC address\n");
++		return idx;
++	}
++
++	lane = dev_read_u32_default(dev, "marvell,comphy-lane", -1);
++	if (lane < 0 || lane >= MP201_ETH_MAX_SD_LANES) {
++		dev_err(dev, "marvell,comphy-lane %d is out of range\n", lane);
++		return -EINVAL;
++	}
++
++	port = &mp201_ports[idx];
++	if (port->probed && port->dev != dev) {
++		dev_err(dev, "Port %d is already in use\n", idx);
++		return -EBUSY;
++	}
++
++	other = mp201_find_clash(idx, lane, NULL);
++	if (other) {
++		dev_err(dev, "SerDes lane %d is already used by port %d\n",
++			lane, other->idx);
++		return -EBUSY;
++	}
++
++	port->dev = dev;
++	port->rf = (void __iomem *)rf_addr;
++	port->idx = idx;
++	port->lane = lane;
++	port->mode = mode;
++	port->configured = false;
++
++	if (dev_read_bool(dev, "marvell,comphy-rerate")) {
++		ret = comphy->rerate(lane, mode->speed_mbps);
++		if (ret) {
++			dev_err(dev, "SerDes rerate to %d Mbps failed: %d\n",
++				mode->speed_mbps, ret);
++			return ret;
++		}
++	}
++
++	ret = mp201_rf_prepare(port);
++	if (ret)
++		return ret;
++
++	ret = mp201_get_pcs(dev, &port->pcs);
++	if (ret)
++		return ret;
++
++	other = mp201_find_clash(idx, lane, port->pcs);
++	if (other) {
++		dev_err(dev, "The PCS is already used by port %d\n",
++			other->idx);
++		return -EBUSY;
++	}
++
++	/* Give the XGMAC a fixed link with the speed of the mode */
++	xgmac->phy = fixed_phy_create(dev_ofnode(dev));
++	if (!xgmac->phy) {
++		dev_err(dev, "fixed_phy_create() failed\n");
++		return -ENOMEM;
++	}
++
++	ret = phy_config(xgmac->phy);
++	if (ret) {
++		dev_err(dev, "Fixed-link phy_config() failed: %d\n", ret);
++		xgmac->phy = NULL;
++		return ret;
++	}
++
++	fl = xgmac->phy->priv;
++	if (fl) {
++		fl->link_speed = mode->speed_mbps;
++		fl->duplex = 1;
++	}
++
++	port->probed = true;
++
++	return 0;
++}
++
++static int xgmac_remove_resources_mp201(struct udevice *dev)
++{
++	struct xgmac_priv *xgmac = dev_get_priv(dev);
++	struct mp201_port *port = mp201_find_port(dev);
++
++	if (port) {
++		/* The PCS may be removed first */
++		if (port->pcs && device_active(port->pcs))
++			pcs_disable(port->pcs);
++
++		port->configured = false;
++		port->probed = false;
++	}
++
++	xgmac->phy = NULL;
++
++	return 0;
++}
++
++static int xgmac_start_resets_mp201(struct udevice *dev)
++{
++	struct xgmac_priv *xgmac = dev_get_priv(dev);
++	struct mp201_port *port = mp201_find_port(dev);
++	int ret;
++
++	if (!port)
++		return -ENODEV;
++
++	ret = mp201_link_up(port);
++	if (ret)
++		return ret;
++
++	setbits_le32(&xgmac->dma_regs->mode, XGMAC_DMA_MODE_SWR);
++
++	return 0;
++}
++
++static int xgmac_get_enetaddr_mp201(struct udevice *dev)
++{
++	/* There is no MAC address in the hardware, it comes from the env */
++	return 0;
++}
++
++static struct xgmac_ops xgmac_mp201_ops = {
++	.xgmac_inval_desc = xgmac_inval_desc_generic,
++	.xgmac_flush_desc = xgmac_flush_desc_generic,
++	.xgmac_inval_buffer = xgmac_inval_buffer_generic,
++	.xgmac_flush_buffer = xgmac_flush_buffer_generic,
++	.xgmac_probe_resources = xgmac_probe_resources_mp201,
++	.xgmac_remove_resources = xgmac_remove_resources_mp201,
++	.xgmac_stop_resets = xgmac_null_ops,
++	.xgmac_start_resets = xgmac_start_resets_mp201,
++	.xgmac_stop_clks = xgmac_null_ops,
++	.xgmac_start_clks = xgmac_null_ops,
++	.xgmac_calibrate_pads = xgmac_null_ops,
++	.xgmac_disable_calibration = xgmac_null_ops,
++	.xgmac_get_enetaddr = xgmac_get_enetaddr_mp201,
++};
++
++struct xgmac_config __maybe_unused xgmac_mp201_config = {
++	.reg_access_always_ok = false,
++	.swr_wait = 50,
++	.config_mac = XGMAC_MAC_RXQ_CTRL0_RXQ0EN_ENABLED_DCB,
++	.config_mac_mdio = 0,
++	.axi_bus_width = XGMAC_AXI_WIDTH_64,
++	.interface = dev_read_phy_mode,
++	.ops = &xgmac_mp201_ops,
++};
+diff --git a/drivers/net/dwc_eth_xgmac_mp201.h b/drivers/net/dwc_eth_xgmac_mp201.h
+new file mode 100644
+index 00000000000..364f93eb58c
+--- /dev/null
++++ b/drivers/net/dwc_eth_xgmac_mp201.h
+@@ -0,0 +1,39 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * Copyright (C) 2026 Marvell International Ltd.
++ *
++ * Marvell MP201 Ethernet subsystem: XGMAC platform glue, interfaces to the
++ * other layers
++ */
++
++#ifndef __DWC_ETH_XGMAC_MP201_H
++#define __DWC_ETH_XGMAC_MP201_H
++
++/** Number of Ethernet ports (XGMAC + XPCS pairs) in the subsystem */
++#define MP201_ETH_MAX_PORTS	4
++
++/** Number of COMPHY SerDes lanes that can be given in "marvell,comphy-lane" */
++#define MP201_ETH_MAX_SD_LANES	8
++
++/**
++ * struct mp201_comphy_ops - control of the COMPHY SerDes of a lane
++ *
++ * @rerate: change the line rate of a lane. @speed_mbps is the speed of the
++ *	interface mode (1000, 2500, 5000 or 10000). Returns 0 on success or a
++ *	negative error.
++ * @get_status: read the status of a lane. Returns a negative error, or the
++ *	status value that the firmware reports for the lane.
++ */
++struct mp201_comphy_ops {
++	int (*rerate)(int lane, int speed_mbps);
++	int (*get_status)(int lane);
++};
++
++/**
++ * mp201_comphy_get_ops() - get the COMPHY operations
++ *
++ * Return: the operations of the SMC based COMPHY control
++ */
++const struct mp201_comphy_ops *mp201_comphy_get_ops(void);
++
++#endif /* __DWC_ETH_XGMAC_MP201_H */
+diff --git a/drivers/net/mp201-smc.c b/drivers/net/mp201-smc.c
+new file mode 100644
+index 00000000000..73742c5b063
+--- /dev/null
++++ b/drivers/net/mp201-smc.c
+@@ -0,0 +1,106 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 Marvell International Ltd.
++ *
++ * Marvell MP201 COMPHY SerDes control through SiP SMC calls
++ *
++ * U-Boot never touches the SerDes registers. The secure firmware (TF-A, EL3)
++ * owns the COMPHY and U-Boot asks it, through the SiP service, to change the
++ * line rate of a lane or to report the status of a lane.
++ *
++ * ABI: x0 = MP201_SIP_CUSTOM_CMD, x1 = sub-command, x2 = physical address of
++ * the parameter struct in non-secure memory. It mirrors the TF-A service.
++ */
++
++#include <linux/arm-smccc.h>
++#include <linux/errno.h>
++#include <linux/types.h>
++#include "dwc_eth_xgmac_mp201.h"
++
++#define MP201_SIP_CUSTOM_CMD			0xC2000D32U
++
++#define MP201_SUBCMD_SPEED_CHANGE_REQUEST	0x1
++#define MP201_SUBCMD_COMPHY_GET_STATUS		0x3
++
++/*
++ * Speed codes of the firmware ABI. They are shared with TF-A and are kept in
++ * its persistent configuration, so the values must never change.
++ */
++#define MP201_SPEED_1G		0U	/* 1.25 Gbps, SGMII, 1000BASE-KX */
++#define MP201_SPEED_2P5G	1U	/* 3.125 Gbps, HS-SGMII, 2.5GBASE-KX */
++#define MP201_SPEED_10G		2U	/* 10.3125 Gbps, 10GBASE-R/KR, USXGMII */
++#define MP201_SPEED_5G		3U	/* 5.15625 Gbps, 5GBASE-R */
++
++/**
++ * struct mp201_speed_parms - parameters of MP201_SUBCMD_SPEED_CHANGE_REQUEST
++ * @lane: COMPHY SerDes lane
++ * @speed: one of MP201_SPEED_*
++ * @mode: interface mode, reserved, set to 0
++ * @reserved: set to 0
++ */
++struct mp201_speed_parms {
++	u32 lane;
++	u32 speed;
++	u32 mode;
++	u32 reserved;
++};
++
++static int mbps_to_abi_speed(int speed_mbps, u32 *abi_speed)
++{
++	switch (speed_mbps) {
++	case 1000:
++		*abi_speed = MP201_SPEED_1G;
++		return 0;
++	case 2500:
++		*abi_speed = MP201_SPEED_2P5G;
++		return 0;
++	case 5000:
++		*abi_speed = MP201_SPEED_5G;
++		return 0;
++	case 10000:
++		*abi_speed = MP201_SPEED_10G;
++		return 0;
++	default:
++		return -EINVAL;
++	}
++}
++
++static int mp201_comphy_smc_rerate(int lane, int speed_mbps)
++{
++	struct mp201_speed_parms parms = { };
++	struct arm_smccc_res res;
++	u32 abi_speed;
++	int ret;
++
++	ret = mbps_to_abi_speed(speed_mbps, &abi_speed);
++	if (ret)
++		return ret;
++
++	parms.lane = lane;
++	parms.speed = abi_speed;
++
++	arm_smccc_smc(MP201_SIP_CUSTOM_CMD, MP201_SUBCMD_SPEED_CHANGE_REQUEST,
++		      (unsigned long)&parms, 0, 0, 0, 0, 0, &res);
++
++	return (int)res.a0;
++}
++
++static int mp201_comphy_smc_get_status(int lane)
++{
++	struct arm_smccc_res res;
++
++	arm_smccc_smc(MP201_SIP_CUSTOM_CMD, MP201_SUBCMD_COMPHY_GET_STATUS,
++		      lane, 0, 0, 0, 0, 0, &res);
++
++	return (int)res.a0;
++}
++
++static const struct mp201_comphy_ops mp201_comphy_smc_ops = {
++	.rerate = mp201_comphy_smc_rerate,
++	.get_status = mp201_comphy_smc_get_status,
++};
++
++const struct mp201_comphy_ops *mp201_comphy_get_ops(void)
++{
++	return &mp201_comphy_smc_ops;
++}
 
 -- 
 2.43.0
