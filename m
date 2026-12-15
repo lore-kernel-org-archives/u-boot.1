@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69279606A31D
-	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9066D606A31D
+	for <u-boot@archiver.kernel.org>; Tue, 15 Dec 2026 16:37:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=PeQDAh59;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=SL7luvvj
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RE+GfUnT;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=D4Z7Qn81
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 420D140DFA;
-	Tue, 15 Dec 2026 16:37:38 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3DCBC60D7F;
+	Tue, 15 Dec 2026 16:37:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uQtaWW4Hj7iU; Tue, 15 Dec 2026 16:37:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7A72940DDF
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352657;
-	b=V+FERzDLz5o/qJXfYvua26luK5OyLe43HE5hr/uoeI9vtY/rERsKwS4rDSUZViYsrZIE
-	 Seh2HmbSHDKlrerRz6qTRO/3aBsPjL+4ovCoAYHkH7++5OwnXuGfAYeqvv5HfufwFn7d4
-	 SXvcUkhcP6/yGF9Zc+fFiDQD/Y7YqJbC4shxa6+ioc+xSQD2/BRVoqXf6Ylbbrn1T3s1M
-	 w7TKE585Tbw7E7CKb8R9kPSFd5W+iC7ll1JtYP6ZNwkrsiS8y2FysadQ8NqntIG1fX3u2
-	 Tq+G7d2a8DfZN9pZNoTiQyPBS7vFIeZaNLFfg9N8dTlEZCPjCZPyeOEU4Sm8OCli6Ww==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id VKeVr61TxpHl; Tue, 15 Dec 2026 16:37:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 63A9E60D5C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797352661;
+	b=eCchmfC+vt6U/s2hN7Cj/4uQtP1ZnfcpBai2MMqFlpZYZkerZlpUelsKll70UCsWVoVQ
+	 m2vMeRuyBop+q8+/Qzc6G2GGUkyAL3gAenILHeTRMMGdFegqzLHCL9rs52bbj/STHH//z
+	 3A/dPwE6AfOewdDB/G87Py6y+WZ7/++zJjyeuMxOSWc+Ch+Z8o60cPbatJk9w5niVwmJk
+	 pGNrhO/UmyG5tOiupTqP7c+kodQz1MjMH1VCG+RKud2RUrNFW4daVtr+X/odTtSngvygF
+	 0EsAUzM2sPMYeOEXgiOiFhectV4xmTZmp691vhpERjYkvdjO93G5wW3DQ/c0tnNLTXQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797352657;
+	c=relaxed/relaxed; t=1797352661;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,72 +32,71 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ROhE3csyIibNGK4WcjAXReJthNQZvFNZB8jTDsQzhd0=;
-	b=MynsE/PpTeaI4n7l7Diy/VVLzXZMAs2S0DvoC63w2k0HwPxpGy+tO8jlA1bkpt3waOq8
-	 usWtgLCfxibFbbfxBtlG8MWQKH84dklDNGKi8JNuzOpihhwgp8wCY0qzNg0r3hlxyDFmn
-	 nwYvWY7cx7H9KgVYzE5/4/COt7EUEz0ZSl34CHw6tCkNYZrg4yroosSbdtLSc8r3LVVj7
-	 tmuYq/5AMAWOq9NAa+gNK5D7naCZ27QeDFVhB3ugmc+9orTWuMRICcd8WjSUe7h10H7QJ
-	 E+bciZVtvJWz9rySq9XoLdxUli601lIWBkVrLuBJTD18KInzTrKAn1oUEAvA4vspdhw==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=YP6zZ8zsKwUW2AWZ3lmvk4CXeM4sR72XNQyUGYfRWYk=;
+	b=dlab0jl4kdeSgRs+89opiN7G7MlM9JJv1W5fF7jNGbqUZl6NV9KKgupEJO6Xksjj0uyH
+	 rmKWuzpjcg8n3x+nKnSUxYF1rPlkp1M8jUaq3SQg4xW4CA6fj2B/JxdY8I8cJ45qyUtpn
+	 5LftuIUVsyHks5e8PNPZbIe+11VKqdgxyZx/ULYlJU3yzS/3shNDcgrw6FB7T13mPU5p3
+	 yU4UaioNH3cGFa2dJqDQq7JOsDbFSORUvCLRwydpCK4rQMF/nPZpucc1qatVm38ATnNlT
+	 6qI/KpAt0qOs6Ompt9p7nPRV23j9Ml5iCHxjHOphGe31N0ThbCjiHMVm/49qYd86tgg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797352657;
-	bh=ROhE3csyIibNGK4WcjAXReJthNQZvFNZB8jTDsQzhd0=;
+	d=lists.u-boot-project.org; s=default; t=1797352661;
+	bh=YP6zZ8zsKwUW2AWZ3lmvk4CXeM4sR72XNQyUGYfRWYk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=PeQDAh59o9lXphMHx67ssTbgA958f4XT8AlBJB5dQHnOlrP4Sct54BQU4PxxhwFhq
-	 GGcDFtoV1l24/X7MU6sEgUTSj4seSgH/QDYwhHTXnqI+BozypOlNop0L2lffyIyWiP
-	 OcU8BBaUAqExPxtf8SiQfzLrGYGnTzwVkrZhtP/ge6iWF/kCTQmipIBDBOe2kcHmAe
-	 SsikGboQ+cdVxCSvTAv+iV5hZuttnBdRYPA6kj0k36pa3+WPvFY1V4eC2sEvoAg5Ib
-	 QdH9cXOJjGTPgmPjmlB6MstH+pzbTxM1z1/7EDzSojET2SIQMSrWVgMlXa8FESnXKN
-	 rFlmtJ20m7DOQ==
+	b=RE+GfUnTkNvGODsu7xHaBRJ+J7nc+g2Oxlikx4W8hu2ygkWbvNE4/dLPJq+zcbF3N
+	 xN7mbYcQ+jGAWbpImnr88ZydIL5quy+1IxMbHMAYP19h/wuJtrfDBkG+B9if/xwHQc
+	 751k6iEKYMgzCfaEidxl4uB5ovqOF/YSG3enrU2/93vKBdWhQex8kNtlC9fu1CUgEl
+	 wLy0zsGcSJVTqhOVNjNxDaM/VdSCG1OTsWW5rIYHWDwIK/cjAtOcd3FwUeZiJ5uLG8
+	 zJajDccTlU6rofWx0O3VXtsM5mNBbrOeqcecyIMMXhaEfQBAK7/ZziX20z5awmAdrO
+	 Ej/h6YPEK6OPA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7A72940DDF;
-	Tue, 15 Dec 2026 16:37:37 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id F1D2D372
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:35 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 63A9E60D5C;
+	Tue, 15 Dec 2026 16:37:41 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6739D13C
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C7C9D60D5F
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 571ED40E0B
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ro3tc2sV2Tfj for <u-boot@lists.u-boot-project.org>;
- Tue, 15 Dec 2026 16:37:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 089C460D5C
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=185.171.202.116
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.171.202.116;
- helo=smtpout-04.galae.net; envelope-from=maxime.chevallier@bootlin.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id py3mvmSUdv1k for <u-boot@lists.u-boot-project.org>;
+ Tue, 15 Dec 2026 16:37:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7DE4A40DDF
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
+ helo=smtpout-02.galae.net; envelope-from=maxime.chevallier@bootlin.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
- header.a=rsa-sha256 header.s=dkim header.b=SL7luvvj
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 089C460D5C
- for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:34 +0000 (UTC)
+ header.a=rsa-sha256 header.s=dkim header.b=D4Z7Qn81
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7DE4A40DDF
+ for <u-boot@lists.u-boot-project.org>; Tue, 15 Dec 2026 16:37:37 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-04.galae.net (Postfix) with ESMTPS id A0137C07282;
- Tue, 15 Dec 2026 16:37:49 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 016ED1A19FD;
+ Tue, 15 Dec 2026 16:37:36 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id DEF3A60080;
- Tue, 15 Dec 2026 16:37:32 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id C981B60080;
+ Tue, 15 Dec 2026 16:37:35 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id B953E103C1D34; Tue, 15 Dec 2026 17:37:29 +0100 (CET)
+ with ESMTPSA id 5F855103C1D38; Tue, 15 Dec 2026 17:37:32 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797352651; h=from:subject:date:message-id:to:cc:mime-version:
+ t=1797352654; h=from:subject:date:message-id:to:cc:mime-version:
  content-transfer-encoding:in-reply-to:references;
- bh=ROhE3csyIibNGK4WcjAXReJthNQZvFNZB8jTDsQzhd0=;
- b=SL7luvvjevri8tCrrm6AnlztsetNI5QttRVqS+LWzcVjnVEZgXQOfrhBXIbHqmlks70tSC
- bVI5ALCLePgfHRraYS5BwsBKiX3NKcKDn4fgVU5ABNT1+1KVaISX5rdOER3bFk2c5BgkQh
- zhnJXzpG7Esbr99ksW29k89tKak6YzdK9Eda3eH6ZJmvAXTn5uixBGyDmwEmiYw4JVRoHP
- EXeRicFtw13lVWxFtExmq5zUhf1eiYiWGWVU6td3Y2h4LMJcgFEoyYiurPj9O43UlD8+nk
- bkTbsuPsa3ZRI+i74Rm+aHt2yvw3A9il2OaMMrDaT0JLGoqtAKEsAoQrA896bA==
+ bh=YP6zZ8zsKwUW2AWZ3lmvk4CXeM4sR72XNQyUGYfRWYk=;
+ b=D4Z7Qn81PYOHsjgO/9zRRf05Gw8CAly/ushoiEkPqTyeMbGFFXQvYDY5NSwV8R37q+N1TB
+ /f45skWGOJK+qbeibf5NYMer+66cR40oKfB6EcL6GO0A6wOf/bnxCNwfmr+Qp3FhY6CaV+
+ hOvBVGyQcAVTErYfffxgpE4Z4hGESEcHfDVWru8kejyFqREN++SMBxnrVtHEC+uMZaDDum
+ Wt+bp/RFjFLJmz5+8mksIAOHBnkRKobCxKbQqn1gVk+bk9rLWWTq8AMu6ydbqZlL7seQ1u
+ O9kkK9dYkXLUYpx500l+zdgybPmcs42vc9Env6ZYo5Gq0ef+PTLfOUMFx1nnPw==
 From: Maxime Chevallier <maxime.chevallier@bootlin.com>
 To: Tom Rini <trini@konsulko.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>,
@@ -112,9 +111,9 @@ Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
  Miquel Raynal <miquel.raynal@bootlin.com>,
  Paul Cercueil <paul.cercueil@bootlin.com>, thomas.richard@bootlin.com,
  gregory.clement@bootlin.com
-Subject: [PATCH v2 4/5] arm: octeontx2: map the CN10K DRAM as inner shareable
-Date: Tue, 15 Dec 2026 17:37:12 +0100
-Message-ID: <20261215163713.517731-5-maxime.chevallier@bootlin.com>
+Subject: [PATCH v2 5/5] board: octeontx2: support CN10K
+Date: Tue, 15 Dec 2026 17:37:13 +0100
+Message-ID: <20261215163713.517731-6-maxime.chevallier@bootlin.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215163713.517731-1-maxime.chevallier@bootlin.com>
 References: <20261215163713.517731-1-maxime.chevallier@bootlin.com>
@@ -138,9 +137,14 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-OcteonTX2 maps its DRAM as non-shareable. On CN10K, devices that do DMA
-do not work with that mapping. It doesn't affect OcteonTX2 likely due to
-the custom CPU core implementation, so let's only do that for CNxx SoCs.
+Add support for the Marvell CN10K family. The board file re-uses most of
+the logic from Octeon TX2, with the difference that the DRAM size SMC on
+CN10K does not count the initial 16 MiB secure region below U-Boot.
+
+Let's add it on CN10K.
+
+Introduce a defconfig for the CN10K as well,the UART is initialized by TF-A,
+and uses PSCI reset.
 
 Co-developed-by: Naveen Mamindlapalli <naveenm@marvell.com>
 Signed-off-by: Naveen Mamindlapalli <naveenm@marvell.com>
@@ -148,32 +152,136 @@ Co-developed-by: Subbaraya Sundeep <sbhatta@marvell.com>
 Signed-off-by: Subbaraya Sundeep <sbhatta@marvell.com>
 Signed-off-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 ---
- arch/arm/mach-octeontx2/cpu.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+V2: Squash defconfig + board in the same patch
 
-diff --git a/arch/arm/mach-octeontx2/cpu.c b/arch/arm/mach-octeontx2/cpu.c
-index c1ccb292206..654cdab9341 100644
---- a/arch/arm/mach-octeontx2/cpu.c
-+++ b/arch/arm/mach-octeontx2/cpu.c
-@@ -54,13 +54,17 @@ void mem_map_fill(void)
- {
- 	int banks = OTX2_MEM_MAP_USED;
- 	u32 dram_start = CONFIG_TEXT_BASE;
-+	u64 share = PTE_BLOCK_NON_SHARE;
+ arch/arm/include/asm/arch-octeontx2/soc.h |  1 +
+ board/Marvell/octeontx2/Kconfig           |  2 +-
+ board/Marvell/octeontx2/MAINTAINERS       |  7 ++++++
+ board/Marvell/octeontx2/board.c           |  4 ++++
+ board/Marvell/octeontx2/soc-utils.c       | 13 ++++++----
+ configs/octeontx2_cn10k_defconfig         | 29 +++++++++++++++++++++++
+ 6 files changed, 51 insertions(+), 5 deletions(-)
+ create mode 100644 configs/octeontx2_cn10k_defconfig
+
+diff --git a/arch/arm/include/asm/arch-octeontx2/soc.h b/arch/arm/include/asm/arch-octeontx2/soc.h
+index a406cd24012..e7fe08c82ec 100644
+--- a/arch/arm/include/asm/arch-octeontx2/soc.h
++++ b/arch/arm/include/asm/arch-octeontx2/soc.h
+@@ -33,6 +33,7 @@ enum platform_t {
+ struct cnxx_soc {
+ 	const char *compatible;
+ 	u8 partnum;
++	u64 secure_size;
+ };
+ 
+ int read_platform(void);
+diff --git a/board/Marvell/octeontx2/Kconfig b/board/Marvell/octeontx2/Kconfig
+index 8664b3e3e50..085e7646a33 100644
+--- a/board/Marvell/octeontx2/Kconfig
++++ b/board/Marvell/octeontx2/Kconfig
+@@ -1,4 +1,4 @@
+-if TARGET_OCTEONTX2_95XX || TARGET_OCTEONTX2_96XX
++if TARGET_OCTEONTX2_95XX || TARGET_OCTEONTX2_96XX || TARGET_OCTEONTX2_CN10K
+ 
+ config SYS_VENDOR
+ 	default	"Marvell"
+diff --git a/board/Marvell/octeontx2/MAINTAINERS b/board/Marvell/octeontx2/MAINTAINERS
+index 0941a5269b2..6b713c69be7 100644
+--- a/board/Marvell/octeontx2/MAINTAINERS
++++ b/board/Marvell/octeontx2/MAINTAINERS
+@@ -5,3 +5,10 @@ F:	board/Marvell/octeontx2/
+ F:	include/configs/octeontx2_common.h
+ F:	configs/octeontx2_96xx_defconfig
+ F:	configs/octeontx2_95xx_defconfig
 +
-+	if (cnxx_soc())
-+		share = PTE_BLOCK_INNER_SHARE;
++CN10K BOARD
++M:	Maxime Chevallier <maxime.chevallier@bootlin.com>
++M:	Naveen Mamindlapalli <naveenm@marvell.com>
++M:	Subbaraya Sundeep <sbhatta@marvell.com>
++S:	Maintained
++F:	configs/octeontx2_cn10k_defconfig
+diff --git a/board/Marvell/octeontx2/board.c b/board/Marvell/octeontx2/board.c
+index 1bea5a60513..23154671cb3 100644
+--- a/board/Marvell/octeontx2/board.c
++++ b/board/Marvell/octeontx2/board.c
+@@ -100,7 +100,11 @@ int timer_init(void)
  
- 	for (int i = 0; i < CONFIG_NR_DRAM_BANKS; i++) {
- 		otx2_mem_map[banks].virt = dram_start;
- 		otx2_mem_map[banks].phys = dram_start;
- 		otx2_mem_map[banks].size = gd->ram_size;
- 		otx2_mem_map[banks].attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
--					    PTE_BLOCK_NON_SHARE;
-+					    share;
- 		banks = banks + 1;
- 	}
+ int dram_init(void)
+ {
++	const struct cnxx_soc *soc = cnxx_soc();
++
+ 	gd->ram_size = smc_dram_size(0);
++	if (soc)
++		gd->ram_size += soc->secure_size;
+ 	gd->ram_size -= CFG_SYS_SDRAM_BASE;
  
+ 	mem_map_fill();
+diff --git a/board/Marvell/octeontx2/soc-utils.c b/board/Marvell/octeontx2/soc-utils.c
+index 38d695333c2..cf98b5bd3bb 100644
+--- a/board/Marvell/octeontx2/soc-utils.c
++++ b/board/Marvell/octeontx2/soc-utils.c
+@@ -10,6 +10,7 @@
+ #include <errno.h>
+ #include <asm/io.h>
+ #include <linux/compiler.h>
++#include <linux/sizes.h>
+ #include <asm/arch/soc.h>
+ #include <asm/arch/board.h>
+ #include <dm/util.h>
+@@ -37,10 +38,14 @@ static inline u64 read_midr(void)
+ }
+ 
+ static const struct cnxx_soc cnxx_socs[] = {
+-	{ .compatible = "marvell,cn10ka", .partnum = CN10KA },
+-	{ .compatible = "marvell,cnf10ka", .partnum = CNF10KA },
+-	{ .compatible = "marvell,cnf10kb", .partnum = CNF10KB },
+-	{ .compatible = "marvell,cn10kb", .partnum = CN10KB },
++	{ .compatible = "marvell,cn10ka", .partnum = CN10KA,
++	  .secure_size = SZ_16M },
++	{ .compatible = "marvell,cnf10ka", .partnum = CNF10KA,
++	  .secure_size = SZ_16M },
++	{ .compatible = "marvell,cnf10kb", .partnum = CNF10KB,
++	  .secure_size = SZ_16M },
++	{ .compatible = "marvell,cn10kb", .partnum = CN10KB,
++	  .secure_size = SZ_16M },
+ };
+ 
+ const struct cnxx_soc *cnxx_soc(void)
+diff --git a/configs/octeontx2_cn10k_defconfig b/configs/octeontx2_cn10k_defconfig
+new file mode 100644
+index 00000000000..c5114cbe37b
+--- /dev/null
++++ b/configs/octeontx2_cn10k_defconfig
+@@ -0,0 +1,29 @@
++CONFIG_ARM=y
++# CONFIG_ARM64_SUPPORT_AARCH32 is not set
++CONFIG_ARCH_OCTEONTX2=y
++CONFIG_TEXT_BASE=0x04000000
++CONFIG_SYS_MALLOC_LEN=0x4000000
++CONFIG_SYS_MALLOC_F_LEN=0x4000
++CONFIG_NR_DRAM_BANKS=1
++CONFIG_HAS_CUSTOM_SYS_INIT_SP_ADDR=y
++CONFIG_CUSTOM_SYS_INIT_SP_ADDR=0x4fffff0
++CONFIG_TARGET_OCTEONTX2_CN10K=y
++CONFIG_SYS_LOAD_ADDR=0x5000000
++CONFIG_DEBUG_UART_BASE=0x87e028000000
++CONFIG_DEBUG_UART_CLOCK=24000000
++CONFIG_DEBUG_UART=y
++# CONFIG_SYS_MALLOC_CLEAR_ON_INIT is not set
++CONFIG_BOOTDELAY=5
++CONFIG_OF_BOARD_SETUP=y
++# CONFIG_DISPLAY_CPUINFO is not set
++# CONFIG_BOARD_INIT is not set
++CONFIG_HUSH_PARSER=y
++CONFIG_CMD_DM=y
++CONFIG_VERSION_VARIABLE=y
++# CONFIG_NET is not set
++CONFIG_DM_SERIAL=y
++CONFIG_DEBUG_UART_SKIP_INIT=y
++CONFIG_PL01X_SERIAL=y
++CONFIG_SYSRESET=y
++CONFIG_SYSRESET_PSCI=y
++CONFIG_ERRNO_STR=y
 -- 
 2.56.1
 
