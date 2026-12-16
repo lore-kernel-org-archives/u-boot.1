@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30A39606A31D
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC53B606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=AHJpaFyG;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=fE4bke4Z
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WnS0HGA8;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iXCtnTRL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0240C410AF;
-	Wed, 16 Dec 2026 11:33:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 94BA38222D;
+	Wed, 16 Dec 2026 11:33:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0lyy1faik65v; Wed, 16 Dec 2026 11:33:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 496C74103D
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420793;
-	b=kC/0qZ9QcD6FE4N+d0WygnIEb5hF+yfrcPeNlvWo8WivNPAJpVBjnhx7Don6ioyy3M/J
-	 pQb6sxCDTG2n0EIjK+Bet3/ZT0zbs6d5scd3vysCUDo5kWaHzRZkvga36N9ufRODDc42k
-	 U1wp5eTGhY99Lc2Bwo6hyXUyZxlvX6uK2QA0a2b0WDkins+i3w1R1prMWztx2sE7oDHkz
-	 0DLMq8iqiCHp1Xp8bnDjeCABpBps8+4W0ckjHRSFd5qBUpGfpMQ1j2FU0S/TBQMZDsqlL
-	 pmbmOwHti4CDahQ9udCha1EzBAy2opoXyG+FtsMVu4OhoneYCgVKTT0p+Q6U+Po2mcA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FpBxroX6Lm0S; Wed, 16 Dec 2026 11:33:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5628782216
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420784;
+	b=npkWa7b/HuiaCm3iEC3bWfmUkIMKpXvG9H6CIBMh3Tbphvrezh6faXTvtbjSZeWg/OUs
+	 4Z+Eyzv61eAQqwWhaJ+3mmlWzicQAgg4TSnSfuQmwSulBc1gyadHatUem1OkxIWdTxbmI
+	 XZG63CI1TLqPBNf+JEuZE1zyXRLaA9saA3UewONqQ95WSQXUF8rvyQjJHCqjCM1flYWaX
+	 Lppuayf5iD2C7noG7POQYbQ2UpynO5s/fuGQwtBwAYfgiAK2arsgSX5A6r8uTwtjAtRXi
+	 TT504eiuGuww9ehIYjiCutra2lDs0gRSjE5wb42NxF0uL6ktnNeyQOTdv1uru28+Irw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420793;
+	c=relaxed/relaxed; t=1797420784;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=9Yhe84Vlg/9d4n5x5x0RQqTZ8TeiWxB8ioVv3/MYi+4=;
-	b=MvaEz/ySPuRMslCNH6Umq7Yv0PFwiXTeJYTzrLQqh2YPPehvAdgWXMSCdlbp0ciQHpub
-	 vHqiC2J3crwUpIGuUjRTIGpsJgsxd4NtbYuvSdctkYXmIeKCi3kFy1LhOKgRkMyVAI8X6
-	 4Bg/5bMh7zUSAcPtLineN4Lrlw6kIK6guh0mmTp7Jku56IhGvq8u3E4iy79/VKCQvlWiw
-	 o2E73UVJyTdoMWYiB7ca/DEpR6LK6u469746GkYWwS4RgQRnZRZmx1CyjUhZZVvxohWFA
-	 wcqVJd+RgVk79IKUf4TWqoiosjNip5aIqKVg7LcZaHY5RZd8HhNWYNV0ieGXHnYgkLA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=cjkSY9ckpShkZnLNCnJjpYPklai5ywPag4x7OSWM6tY=;
+	b=S5l7S8DEdkeT94uc2wM0/bY8rHy/8l/Y0cKWPxFnWiG4Lgj3B9SDIlzxEnhvB9Lm2Stk
+	 3E9VBgdT9LFlJxqI6PKhPS9RXKspkV/wQ+MWVbW/hzekv5q/U2u9FvMmlAvGgcNmFq2BP
+	 cbdwKRBqAwB2wraSTloSIyduqEhN/TB94cMcNnKM4cjnVMezE2nYdt0ZMBNMLqoePgN2U
+	 zaIzETwtJEFQL7Ahf3DEQMdxz5eiPmKK4xE/6B8W+3EMfu8bRmKW/1yYoHgl1hyZwhNal
+	 2eeJ9dIiyZ1R0MHTJ8gbXoO/XNW0DnLCu8JYIVKECws+8y5CwMVOQVhOcaJTPw3W8Rw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420793;
-	bh=9Yhe84Vlg/9d4n5x5x0RQqTZ8TeiWxB8ioVv3/MYi+4=;
+	d=lists.u-boot-project.org; s=default; t=1797420784;
+	bh=cjkSY9ckpShkZnLNCnJjpYPklai5ywPag4x7OSWM6tY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=AHJpaFyGmRI9U1acAG5rGze7wwbe8MfmroxgSmAaRnQePiIIsPSh1tX5pYmpW4CVf
-	 rZ1SQCl4sE9xrZati82VCC02ts17cxw7iaNq8tA/xtTOTUrq208+3/a+zQctZDO6J8
-	 CqGzOBGGlgV6EC0W/RbAjBQMT1jbsEWzR3fCLbPiCqWHIpqysF4gciW8s2sepuWK3D
-	 WGNaHQiLjWfS+E6HNUOPjPZtFN/rmVlyIYXvureSPKeoEAz9XHhaZesnxLGL754AYO
-	 76Cr+k7y6MC86BZxTws80L82o5DBCOFFKzxLQ/KvH2icA9QCzXELq9Jmb7AL0uhIZx
-	 kD/8XFFnFcwOg==
+	b=WnS0HGA88rx27aUg3UUbwQjy5z09M9vOm6ysg4u0hKVwUY9GNSBU+C9BBwgJ5zdkT
+	 SbKITs4WRdIJsybaJz4UrrT+aLZ35Oms53WSqo4U/eWky9plQUtWLf28U8LuLiPvIZ
+	 vrBxubFvfyA0b3rtRmBicb3bAsNNyscyohJ3O4GO9p6dmV2E4KIoBZL2Icba9ZFg90
+	 EEXgTOdk5kkb/SpZWDnKJzoZku/c7FgwEtt8i1DsXQpdz9R4lf5u2OdLDH8K8zwf6a
+	 NDlRRZv3Pio/iXsB8eQjvwBbSWYlKH0LcaykmH5tIUbCQ+M/wsf/HjR6GkdUt1k6Bv
+	 9bANFIx1Iz/jA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 496C74103D;
-	Wed, 16 Dec 2026 11:33:13 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id D72581A6
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:59 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5628782216;
+	Wed, 16 Dec 2026 11:33:04 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id F3D55762
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C8F308207C
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:59 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id F138740EF4
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6KHiYjn8UuAx for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:56:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F2C8F81FB6
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::632"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id DIuI1998XIjs for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:56:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3620840EE9
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::632; helo=mail-ej1-x632.google.com;
+ client-ip=2a00:1450:4864:20::62e; helo=mail-ej1-x62e.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=fE4bke4Z
-Received: from mail-ej1-x632.google.com (mail-ej1-x632.google.com
- [IPv6:2a00:1450:4864:20::632])
- by smtp1.osuosl.org (Postfix) with ESMTPS id F2C8F81FB6
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:57 +0000 (UTC)
-Received: by mail-ej1-x632.google.com with SMTP id
- a640c23a62f3a-c558d76a3fcso28719966b.2
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:56:57 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=iXCtnTRL
+Received: from mail-ej1-x62e.google.com (mail-ej1-x62e.google.com
+ [IPv6:2a00:1450:4864:20::62e])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3620840EE9
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:56:52 +0000 (UTC)
+Received: by mail-ej1-x62e.google.com with SMTP id
+ a640c23a62f3a-c526b7c6d42so26031366b.3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:56:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797415016; x=1798019816;
+ d=linaro.org; s=google; t=1797415011; x=1798019811;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=9Yhe84Vlg/9d4n5x5x0RQqTZ8TeiWxB8ioVv3/MYi+4=;
- b=fE4bke4ZIlDwStoQkkeVIvSIxhjCTBdDuTFMDvVFySaoiqUQzdVrFasEWRKbhCI7/d
- LqtqulFEvdImoIjgjkVsHfH5oSbfE+MpfwLGyjU2KilwJRGN6J3QOA9tEFK5oerutGSK
- k2Q2+TuKwU5w/kLilTw9IGOiUBCi4Ml0mc7fI/eP6mSW2vrxVgl62LkDLAo5KfrTJPJM
- ZcMLo1ABxeIJni9jsE1pBgEBfkjF27jueuUSUkhsWwdlfeLqyxxpXFMaxvF9A0nxIaTB
- aXps0+JURgRbYd07Of0m3K8m5L1+LiW+RUa1i8iw9a8BZZmblAAWjM6Gmv9lxCSqHKJ4
- H76Q==
+ bh=cjkSY9ckpShkZnLNCnJjpYPklai5ywPag4x7OSWM6tY=;
+ b=iXCtnTRLX06jsPImJY+F/NAFdpqVgSmnzujMqTR8IDdjIw4ECpAOZou4cYbt3AW8eV
+ JRlz4HLM7mIWDEpj1vtDxJYBxDyfu/Add++dvRpf6hRkSSpeiTcEnLpjjWod9gMYAZAV
+ RO9e+Ci8mUeSF6fC677PIzClzSv+6278fYll1zZjonumGwEm3kTM3SWg8d1iacI2kkaZ
+ VQhEvewDwuCJE/n8xYpYDO9rk0wPLoGzZcYMn5MHl67HRb++vUnEOMXgt+bJ1T09MDCW
+ eHPVDC9K9eDjK45v5S9tFuXiIHGHRFKv5tShp5iD/C1r3qcuRUdSnkq8Rph3S1BI26uo
+ NXPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415016; x=1798019816;
+ d=1e100.net; s=20260707; t=1797415011; x=1798019811;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9Yhe84Vlg/9d4n5x5x0RQqTZ8TeiWxB8ioVv3/MYi+4=;
- b=B/cth2huWGvoxiVV4zBaW+qvtXC7jmnxGC2mNhdw/6+WkwaoFnGN4ewkDZrUko23O2
- sIX9W4uw2Rb2th7JygFPP5tTk5B6jfpHJZLqOZit8hBuWTTDpyfk9GkvJgShxf1VBPp1
- 7zctP+WYhN8p6vb5JcOEJq2mtEQyyrLD1TNs7if1ZASkKCHjGwk+X6HgZB0aKXXAmjlF
- J/zgwENjRcZFc0AC7zLbVmXx879c51uPmx6+I/x9f9o+wB4gJgVysxJf1EKsRdkhsnn2
- eLhU4Nekj6b+z/TylaTbaXCtsEiitJAuzIik5p5r4RWjHTkPPuwIz8omEWlNFWtmUWmR
- VfHw==
-X-Gm-Message-State: AB4q+uF5UguUtYUukHE0RkXcKXOrYM0R4qhvzLpRDP2eeap1wMJn5WJu
- B4dNWS0EAO3R1MwdUIg4yqgv344GM4CA9Rlk5NFfEkC0XigMUFYrfD+AYKAfs1cuLaoqgHqxUvQ
- Xcn4K
-X-Gm-Gg: AZFdTZcrmWpr6YPW6oe4z/fi48QYUS8qNEUim/eYqA8UaYFZmlhqIdxzgAjn98tI4lv
- 5sD/aYoEspWnrdQB5hrvqwr4L5UcCWT+MmAwTgjqp83HxRQIR2mglstzRpxkzJspucYBCGxGQLn
- nSe/4w/EF0Q5x3/tfJOSeL0Amp+YNA1KD0fjFEl4+Yqh7EANLptaQMs76kPqcjjH6UXcOXfa6nv
- Sz7sSAcjaIm/NvHSRAwIlXB5CLJL1X/6fjIs1mS6L1SueEjB/SLbfSgbuH3tAvqFu/V+1uP9XoH
- c2n8QPA7zjJVhIG5VOPuyRk9XOrcAKW/3tB+qHYq2YFyGb9wc55iCNqEGH6hW1ule3Fo2SrOFyq
- 7nbESH2U99yeaI039VvpoMvz6ThxJ/g8UP0AY7pBFCza3HN7QDwR38teOMZ8JYm/z7EsIpvCJXN
- P1nzyYVhJhvGVyuRjsiozUIHRIbKoynwz1aU6qTC1IdYOd+nBaFDkCAIZc2SCpdImuy9JpNEKng
- R38rkJr/wvx3TbDAVSb5zig1FWEpx8fL+lknzwVV0L13efzE3CkoqbDHE4xXGDZ3JFeA1kOTKMe
- vBnZuADRVmZBkgMwNiO3QUW/KSzdI7c/X1kExe6DOUHjlGYNHxQ74gYzAr7JdJMZykusIbD2zJr
- vezQ11yGc7WPhRAuGnknbtYavALaDeGg3
-X-Received: by 2002:a17:906:3e1a:b0:c55:9192:ebc9 with SMTP id
- a640c23a62f3a-c566e638db7mr178879866b.3.1797415015506; 
- Wed, 16 Dec 2026 01:56:55 -0800 (PST)
+ bh=cjkSY9ckpShkZnLNCnJjpYPklai5ywPag4x7OSWM6tY=;
+ b=gzjbG2xZQaKLJ7cdA/e+e88TvvKLCMgtRJNKImys1xA1VKX0LcZlgx1smt7KNDR6fk
+ HRL65igLQXNsYOMdT5rgls1y02KCfg0mVeAiiIF5sUqMuT82v9KWlN0cWL6cw7ua1VC0
+ UXIg3hWnfyJRyrpC6waDR1638pnIB/McwZd/HeS+Tc+QqaryVvH4sXJIOB4ptVLtYn14
+ 24JQ1k4BeMt9vs2prbFLxLUxwYce2nOrP673cdKo5JurqWBem4e0N27llyN7aR3dfn7n
+ Bgto94iUdq9QOkGB3/12ye7BbIg1HFKKZGUFMj5fKQreXezBxGt3AUZPSe5IqjIKupCn
+ +9og==
+X-Gm-Message-State: AB4q+uFTil8U0LjqpxCat2VewBomiY+LpE7bpFxcBe+8WgFETmZKEQwQ
+ +qhryomGzQNzhBa3RJ4bc30zjzlxn9fN36Q0Vi1+gn4yP0LbnJ5JFRbpFdgAeGTlOyeTLDFOJ2A
+ g8sr/
+X-Gm-Gg: AZFdTZfW+j4kuCkalnnZvmTWhAuqmduFys6Qsaxc5eKLqI7FmUlEV5frYxrUXT4zOpB
+ s4w1Lm6SLKJBafLubXgQGmqkFBXW1VvZt2FOLLHaAOaPV/CXsa15dtTPsvNurnppXcYTKd3yzia
+ cacNC3Ws4dfQevP4XyK3EgNTLYceMV5Vaq0/Fwymi6d8ICnbHCoDrGmFJC8Kg1xCXW+FQqWNxkR
+ 6emT0hi7pJzCVY3+stktqADOjWi+202UbPhZYUO5qThdf/n2xLFaLFB66EbrInuLaN+eMUa8GaS
+ aYi33IBb1FussK+KgD9oVhWkzHJW/I/85AhKJGHU3Qrt+IxRNz1LJ8NzQif3z4G0Sndbg5bo09x
+ opEaiKNsEnH0hrfhN1yvsSnddZr+lPAwJQDUUEq7p/y8pMVyR1CXES6zP7IgsNTZZzWGdAh9jEl
+ qIAMPgxta3kZrSwM44Vtur9VReTfPYQTCxjRpvInCr5GTklBXFYFwCoAUnbek6LJ+UbpMBylXcl
+ UXGlVbp2c1p4IUH2oucSMksmlPSrFZSxE+DkEk4gkMRCV7o6tkHICRUnHiD8U3GBhCTgW/yMMe9
+ +3L4Blbi3jo6OTRiTfZayCXXcNm1I/h0who1hdGLdPcFPjqqTiYRBCvJvSQ9yk4mLYB3LkIYZ/7
+ cjGn1majsRWlPWqa0lJA+3z0rz3CI3Qo=
+X-Received: by 2002:a17:906:511:b0:c55:738e:ef08 with SMTP id
+ a640c23a62f3a-c566e1fb844mr186527966b.0.1797415010711; 
+ Wed, 16 Dec 2026 01:56:50 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c567bbf9dbbsm29852266b.3.2026.12.16.01.56.54
+ a640c23a62f3a-c567bbf9dbbsm29852266b.3.2026.12.16.01.56.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 01:56:55 -0800 (PST)
+ Wed, 16 Dec 2026 01:56:50 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -141,9 +141,9 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
  Jens Wiklander <jens.wiklander@linaro.org>,
  Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH v13 59/63] usb: dwc3: import from kernel v6.14
-Date: Wed, 16 Dec 2026 10:50:11 +0100
-Message-ID: <20261216095016.1971946-60-anders.roxell@linaro.org>
+Subject: [PATCH v13 54/63] usb: dwc3: import from kernel v6.9
+Date: Wed, 16 Dec 2026 10:50:06 +0100
+Message-ID: <20261216095016.1971946-55-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095016.1971946-1-anders.roxell@linaro.org>
 References: <20261216095016.1971946-1-anders.roxell@linaro.org>
@@ -169,7 +169,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jens Wiklander <jens.wiklander@linaro.org>
 
-Sync Linux kernel dwc3 changes from v6.13 to v6.14.
+Sync Linux kernel dwc3 changes from v6.8 to v6.9.
 
 The following files are preserved across the import:
 Makefile Kconfig dwc3-meson-g12a.c dwc3-meson-gxl.c dwc3-omap.c
@@ -184,774 +184,565 @@ dwc3-rtk.c dwc3-st.c dwc3-xilinx.c host.c trace.c trace.h ulpi.c
 Note that this is a raw import and doesn't build.
 A fixup commit at the end of the series fixes that.
 
-List of commits: git log --oneline v6.13..v6.14
+List of commits: git log --oneline v6.8..v6.9
 Commits imported:
-cc5bfc4e16fc usb: dwc3: Set SUSPENDENABLE soon after phy init
-69c58deec196 usb: dwc3: gadget: Prevent irq storm when TH re-executes
-d3a8c28426fc usb: dwc3: Fix timeout issue during controller enter/exit from halt state
-1ed3af5a2aae usb: dwc3: Document nostream_work
-66e0ea341a2a usb: dwc3: core: Defer the probe until USB power supply ready
-dcfe437492e2 usb: dwc3: gadget: Reinitiate stream for all host NoStream behavior
-a266462b937b usb: dwc3-am62: Fix an OF node leak in phy_syscon_pll_refclk()
-e3a9bd247cdd usb: dwc3: Skip resume if pm_runtime_set_active() fails
-1ff24d40b3c3 usb: dwc3: gadget: Fix incorrect UDC state after manual deconfiguration
-31d500c2d0d4 usb: dwc3: dwc3-am62: Re-initialize controller if lost power in PM suspend
-04d5b4c23f3b usb: dwc3: core: Disable USB2 retry for DWC_usb31 1.80a and prior
-686d4a2c26b4 usb: dwc3: remove unused sg struct member
+6d735722063a usb: dwc3: core: Prevent phy suspend during init
+f2e0eee47038 usb: dwc3: ep0: Don't reset resource alloc flag
+f9aa41130ac6 usb: dwc3: Properly set system wakeup
+1e43c86d84fb usb: dwc3: core: Add DWC31 version 2.00a controller
+f0b9c578408e usb: dwc3-am62: add workaround for Errata i2409
+d78ff37567c9 usb: dwc3-am62: Fix PHY core voltage selection
+4ead695e6b3c usb: dwc3-am62: Disable wakeup at remove
+6661befe4100 usb: dwc3-am62: fix module unload/reload behavior
+a6ba1e453174 usb: dwc3: apply snps,host-vbus-glitches workaround unconditionally
+50c72a46eb41 usb: dwc3: gadget: Remove redundant assignment to pointer trb
+b311048c174d usb: dwc3: gadget: Rewrite endpoint allocation flow
+2d2a3349521d usb: dwc3: Add workaround for host mode VBUS glitch when boot
 
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 ---
- drivers/usb/dwc3/core.c      | 140 ++++++++++++++++++++-----------
- drivers/usb/dwc3/core.h      |   8 +-
- drivers/usb/dwc3/dwc3-am62.c |  83 +++++++++++++------
- drivers/usb/dwc3/gadget.c    | 155 ++++++++++++++++++++++-------------
- 4 files changed, 254 insertions(+), 132 deletions(-)
+ drivers/usb/dwc3/core.c      |  92 ++++++++++++++-----------------
+ drivers/usb/dwc3/core.h      |   5 ++
+ drivers/usb/dwc3/dwc3-am62.c |  42 ++++++++++----
+ drivers/usb/dwc3/ep0.c       |   4 +-
+ drivers/usb/dwc3/gadget.c    | 103 +++++++++++++++++------------------
+ drivers/usb/dwc3/gadget.h    |   1 +
+ 6 files changed, 130 insertions(+), 117 deletions(-)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index f219c82e9619..66a08b527165 100644
+index 3e55838c0001..100041320e8d 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
-@@ -131,11 +131,24 @@ void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
- 	}
- }
- 
--void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode)
-+void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy)
- {
-+	unsigned int hw_mode;
- 	u32 reg;
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_GCTL);
-+
-+	 /*
-+	  * For DRD controllers, GUSB3PIPECTL.SUSPENDENABLE and
-+	  * GUSB2PHYCFG.SUSPHY should be cleared during mode switching,
-+	  * and they can be set after core initialization.
-+	  */
-+	hw_mode = DWC3_GHWPARAMS0_MODE(dwc->hwparams.hwparams0);
-+	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD && !ignore_susphy) {
-+		if (DWC3_GCTL_PRTCAP(reg) != mode)
-+			dwc3_enable_susphy(dwc, false);
-+	}
-+
- 	reg &= ~(DWC3_GCTL_PRTCAPDIR(DWC3_GCTL_PRTCAP_OTG));
- 	reg |= DWC3_GCTL_PRTCAPDIR(mode);
- 	dwc3_writel(dwc->regs, DWC3_GCTL, reg);
-@@ -216,7 +229,7 @@ static void __dwc3_set_mode(struct work_struct *work)
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
- 
--	dwc3_set_prtcap(dwc, desired_dr_role);
-+	dwc3_set_prtcap(dwc, desired_dr_role, false);
- 
- 	spin_unlock_irqrestore(&dwc->lock, flags);
- 
-@@ -658,16 +671,7 @@ static int dwc3_ss_phy_setup(struct dwc3 *dwc, int index)
- 	 */
- 	reg &= ~DWC3_GUSB3PIPECTL_UX_EXIT_PX;
- 
--	/*
--	 * Above DWC_usb3.0 1.94a, it is recommended to set
--	 * DWC3_GUSB3PIPECTL_SUSPHY to '0' during coreConsultant configuration.
--	 * So default value will be '0' when the core is reset. Application
--	 * needs to set it to '1' after the core initialization is completed.
--	 *
--	 * Similarly for DRD controllers, GUSB3PIPECTL.SUSPENDENABLE must be
--	 * cleared after power-on reset, and it can be set after core
--	 * initialization.
--	 */
-+	/* Ensure the GUSB3PIPECTL.SUSPENDENABLE is cleared prior to phy init. */
- 	reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
- 
- 	if (dwc->u2ss_inp3_quirk)
-@@ -747,15 +751,7 @@ static int dwc3_hs_phy_setup(struct dwc3 *dwc, int index)
- 		break;
- 	}
- 
--	/*
--	 * Above DWC_usb3.0 1.94a, it is recommended to set
--	 * DWC3_GUSB2PHYCFG_SUSPHY to '0' during coreConsultant configuration.
--	 * So default value will be '0' when the core is reset. Application
--	 * needs to set it to '1' after the core initialization is completed.
--	 *
--	 * Similarly for DRD controllers, GUSB2PHYCFG.SUSPHY must be cleared
--	 * after power-on reset, and it can be set after core initialization.
--	 */
-+	/* Ensure the GUSB2PHYCFG.SUSPHY is cleared prior to phy init. */
- 	reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
- 
- 	if (dwc->dis_enblslpm_quirk)
-@@ -830,6 +826,25 @@ static int dwc3_phy_init(struct dwc3 *dwc)
- 			goto err_exit_usb3_phy;
- 	}
- 
-+	/*
-+	 * Above DWC_usb3.0 1.94a, it is recommended to set
-+	 * DWC3_GUSB3PIPECTL_SUSPHY and DWC3_GUSB2PHYCFG_SUSPHY to '0' during
-+	 * coreConsultant configuration. So default value will be '0' when the
-+	 * core is reset. Application needs to set it to '1' after the core
-+	 * initialization is completed.
-+	 *
-+	 * Certain phy requires to be in P0 power state during initialization.
-+	 * Make sure GUSB3PIPECTL.SUSPENDENABLE and GUSB2PHYCFG.SUSPHY are clear
-+	 * prior to phy init to maintain in the P0 state.
-+	 *
-+	 * After phy initialization, some phy operations can only be executed
-+	 * while in lower P states. Ensure GUSB3PIPECTL.SUSPENDENABLE and
-+	 * GUSB2PHYCFG.SUSPHY are set soon after initialization to avoid
-+	 * blocking phy ops.
-+	 */
-+	if (!DWC3_VER_IS_WITHIN(DWC3, ANY, 194A))
-+		dwc3_enable_susphy(dwc, true);
-+
- 	return 0;
- 
- err_exit_usb3_phy:
-@@ -1479,6 +1494,26 @@ static int dwc3_core_init(struct dwc3 *dwc)
- 		}
- 	}
- 
-+	/*
-+	 * STAR 9001346572: This issue affects DWC_usb31 versions 1.80a and
-+	 * prior. When an active endpoint not currently cached in the host
-+	 * controller is chosen to be cached to the same index as an endpoint
-+	 * receiving NAKs, the endpoint receiving NAKs enters continuous
-+	 * retry mode. This prevents it from being evicted from the host
-+	 * controller cache, blocking the new endpoint from being cached and
-+	 * serviced.
-+	 *
-+	 * To resolve this, for controller versions 1.70a and 1.80a, set the
-+	 * GUCTL3 bit[16] (USB2.0 Internal Retry Disable) to 1. This bit
-+	 * disables the USB2.0 internal retry feature. The GUCTL3[16] register
-+	 * function is available only from version 1.70a.
-+	 */
-+	if (DWC3_VER_IS_WITHIN(DWC31, 170A, 180A)) {
-+		reg = dwc3_readl(dwc->regs, DWC3_GUCTL3);
-+		reg |= DWC3_GUCTL3_USB20_RETRY_DISABLE;
-+		dwc3_writel(dwc->regs, DWC3_GUCTL3, reg);
-+	}
-+
- 	return 0;
- 
- err_power_off_phy:
-@@ -1568,7 +1603,7 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 
- 	switch (dwc->dr_mode) {
- 	case USB_DR_MODE_PERIPHERAL:
--		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE);
-+		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, false);
- 
- 		if (dwc->usb2_phy)
- 			otg_set_vbus(dwc->usb2_phy->otg, false);
-@@ -1580,7 +1615,7 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 			return dev_err_probe(dev, ret, "failed to initialize gadget\n");
- 		break;
- 	case USB_DR_MODE_HOST:
--		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST);
-+		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, false);
- 
- 		if (dwc->usb2_phy)
- 			otg_set_vbus(dwc->usb2_phy->otg, true);
-@@ -1625,7 +1660,7 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
- 	}
- 
- 	/* de-assert DRVVBUS for HOST and OTG mode */
--	dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE);
-+	dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, true);
- }
- 
- static void dwc3_get_software_properties(struct dwc3 *dwc)
-@@ -1664,8 +1699,6 @@ static void dwc3_get_properties(struct dwc3 *dwc)
- 	u8			tx_thr_num_pkt_prd = 0;
- 	u8			tx_max_burst_prd = 0;
- 	u8			tx_fifo_resize_max_num;
--	const char		*usb_psy_name;
--	int			ret;
- 
- 	/* default to highest possible threshold */
- 	lpm_nyet_threshold = 0xf;
-@@ -1700,13 +1733,6 @@ static void dwc3_get_properties(struct dwc3 *dwc)
- 
- 	dwc->sys_wakeup = device_may_wakeup(dwc->sysdev);
- 
--	ret = device_property_read_string(dev, "usb-psy-name", &usb_psy_name);
--	if (ret >= 0) {
--		dwc->usb_psy = power_supply_get_by_name(usb_psy_name);
--		if (!dwc->usb_psy)
--			dev_err(dev, "couldn't get usb power supply\n");
--	}
--
- 	dwc->has_lpm_erratum = device_property_read_bool(dev,
- 				"snps,has-lpm-erratum");
- 	device_property_read_u8(dev, "snps,lpm-nyet-threshold",
-@@ -1824,8 +1850,6 @@ static void dwc3_get_properties(struct dwc3 *dwc)
- 	dwc->tx_thr_num_pkt_prd = tx_thr_num_pkt_prd;
- 	dwc->tx_max_burst_prd = tx_max_burst_prd;
- 
--	dwc->imod_interval = 0;
--
- 	dwc->tx_fifo_resize_max_num = tx_fifo_resize_max_num;
- }
- 
-@@ -1843,21 +1867,19 @@ static void dwc3_check_params(struct dwc3 *dwc)
- 	unsigned int hwparam_gen =
- 		DWC3_GHWPARAMS3_SSPHY_IFC(dwc->hwparams.hwparams3);
- 
--	/* Check for proper value of imod_interval */
--	if (dwc->imod_interval && !dwc3_has_imod(dwc)) {
--		dev_warn(dwc->dev, "Interrupt moderation not supported\n");
--		dwc->imod_interval = 0;
--	}
--
- 	/*
-+	 * Enable IMOD for all supporting controllers.
-+	 *
-+	 * Particularly, DWC_usb3 v3.00a must enable this feature for
-+	 * the following reason:
-+	 *
- 	 * Workaround for STAR 9000961433 which affects only version
- 	 * 3.00a of the DWC_usb3 core. This prevents the controller
- 	 * interrupt from being masked while handling events. IMOD
- 	 * allows us to work around this issue. Enable it for the
- 	 * affected version.
- 	 */
--	if (!dwc->imod_interval &&
--	    DWC3_VER_IS(DWC3, 300A))
-+	if (dwc3_has_imod((dwc)))
- 		dwc->imod_interval = 1;
- 
- 	/* Check the maximum_speed parameter */
-@@ -2109,6 +2131,23 @@ static int dwc3_get_num_ports(struct dwc3 *dwc)
+@@ -104,6 +104,27 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
  	return 0;
  }
  
-+static struct power_supply *dwc3_get_usb_power_supply(struct dwc3 *dwc)
++void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
 +{
-+	struct power_supply *usb_psy;
-+	const char *usb_psy_name;
-+	int ret;
++	u32 reg;
 +
-+	ret = device_property_read_string(dwc->dev, "usb-psy-name", &usb_psy_name);
-+	if (ret < 0)
-+		return NULL;
++	reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
++	if (enable && !dwc->dis_u3_susphy_quirk)
++		reg |= DWC3_GUSB3PIPECTL_SUSPHY;
++	else
++		reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
 +
-+	usb_psy = power_supply_get_by_name(usb_psy_name);
-+	if (!usb_psy)
-+		return ERR_PTR(-EPROBE_DEFER);
++	dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
 +
-+	return usb_psy;
++	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
++	if (enable && !dwc->dis_u2_susphy_quirk)
++		reg |= DWC3_GUSB2PHYCFG_SUSPHY;
++	else
++		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
++
++	dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
 +}
 +
- static int dwc3_probe(struct platform_device *pdev)
+ void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode)
  {
- 	struct device		*dev = &pdev->dev;
-@@ -2165,6 +2204,10 @@ static int dwc3_probe(struct platform_device *pdev)
+ 	u32 reg;
+@@ -585,11 +606,8 @@ static int dwc3_core_ulpi_init(struct dwc3 *dwc)
+  */
+ static int dwc3_phy_setup(struct dwc3 *dwc)
+ {
+-	unsigned int hw_mode;
+ 	u32 reg;
  
- 	dwc3_get_software_properties(dwc);
+-	hw_mode = DWC3_GHWPARAMS0_MODE(dwc->hwparams.hwparams0);
+-
+ 	reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
  
-+	dwc->usb_psy = dwc3_get_usb_power_supply(dwc);
-+	if (IS_ERR(dwc->usb_psy))
-+		return dev_err_probe(dev, PTR_ERR(dwc->usb_psy), "couldn't get usb power supply\n");
-+
- 	dwc->reset = devm_reset_control_array_get_optional_shared(dev);
- 	if (IS_ERR(dwc->reset)) {
- 		ret = PTR_ERR(dwc->reset);
-@@ -2425,7 +2468,7 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
- 		if (ret)
- 			return ret;
+ 	/*
+@@ -599,21 +617,16 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
+ 	reg &= ~DWC3_GUSB3PIPECTL_UX_EXIT_PX;
  
--		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE);
-+		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_DEVICE, true);
- 		dwc3_gadget_resume(dwc);
- 		break;
- 	case DWC3_GCTL_PRTCAP_HOST:
-@@ -2433,7 +2476,7 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
- 			ret = dwc3_core_init_for_resume(dwc);
- 			if (ret)
- 				return ret;
--			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST);
-+			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
- 			break;
- 		}
- 		/* Restore GUSB2PHYCFG bits that were modified in suspend */
-@@ -2462,7 +2505,7 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
- 		if (ret)
- 			return ret;
+ 	/*
+-	 * Above 1.94a, it is recommended to set DWC3_GUSB3PIPECTL_SUSPHY
+-	 * to '0' during coreConsultant configuration. So default value
+-	 * will be '0' when the core is reset. Application needs to set it
+-	 * to '1' after the core initialization is completed.
+-	 */
+-	if (!DWC3_VER_IS_WITHIN(DWC3, ANY, 194A))
+-		reg |= DWC3_GUSB3PIPECTL_SUSPHY;
+-
+-	/*
+-	 * For DRD controllers, GUSB3PIPECTL.SUSPENDENABLE must be cleared after
+-	 * power-on reset, and it can be set after core initialization, which is
+-	 * after device soft-reset during initialization.
++	 * Above DWC_usb3.0 1.94a, it is recommended to set
++	 * DWC3_GUSB3PIPECTL_SUSPHY to '0' during coreConsultant configuration.
++	 * So default value will be '0' when the core is reset. Application
++	 * needs to set it to '1' after the core initialization is completed.
++	 *
++	 * Similarly for DRD controllers, GUSB3PIPECTL.SUSPENDENABLE must be
++	 * cleared after power-on reset, and it can be set after core
++	 * initialization.
+ 	 */
+-	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD)
+-		reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
++	reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
  
--		dwc3_set_prtcap(dwc, dwc->current_dr_role);
-+		dwc3_set_prtcap(dwc, dwc->current_dr_role, true);
+ 	if (dwc->u2ss_inp3_quirk)
+ 		reg |= DWC3_GUSB3PIPECTL_U2SSINP3OK;
+@@ -639,9 +652,6 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
+ 	if (dwc->tx_de_emphasis_quirk)
+ 		reg |= DWC3_GUSB3PIPECTL_TX_DEEPH(dwc->tx_de_emphasis);
  
- 		dwc3_otg_init(dwc);
- 		if (dwc->current_otg_role == DWC3_OTG_ROLE_HOST) {
-@@ -2589,12 +2632,15 @@ static int dwc3_resume(struct device *dev)
- 	pinctrl_pm_select_default_state(dev);
+-	if (dwc->dis_u3_susphy_quirk)
+-		reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
+-
+ 	if (dwc->dis_del_phy_power_chg_quirk)
+ 		reg &= ~DWC3_GUSB3PIPECTL_DEPOCHANGE;
  
- 	pm_runtime_disable(dev);
--	pm_runtime_set_active(dev);
-+	ret = pm_runtime_set_active(dev);
-+	if (ret)
-+		goto out;
+@@ -689,24 +699,15 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
+ 	}
  
- 	ret = dwc3_resume_common(dwc, PMSG_RESUME);
+ 	/*
+-	 * Above 1.94a, it is recommended to set DWC3_GUSB2PHYCFG_SUSPHY to
+-	 * '0' during coreConsultant configuration. So default value will
+-	 * be '0' when the core is reset. Application needs to set it to
+-	 * '1' after the core initialization is completed.
+-	 */
+-	if (!DWC3_VER_IS_WITHIN(DWC3, ANY, 194A))
+-		reg |= DWC3_GUSB2PHYCFG_SUSPHY;
+-
+-	/*
+-	 * For DRD controllers, GUSB2PHYCFG.SUSPHY must be cleared after
+-	 * power-on reset, and it can be set after core initialization, which is
+-	 * after device soft-reset during initialization.
++	 * Above DWC_usb3.0 1.94a, it is recommended to set
++	 * DWC3_GUSB2PHYCFG_SUSPHY to '0' during coreConsultant configuration.
++	 * So default value will be '0' when the core is reset. Application
++	 * needs to set it to '1' after the core initialization is completed.
++	 *
++	 * Similarly for DRD controllers, GUSB2PHYCFG.SUSPHY must be cleared
++	 * after power-on reset, and it can be set after core initialization.
+ 	 */
+-	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD)
+-		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
+-
+-	if (dwc->dis_u2_susphy_quirk)
+-		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
++	reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
+ 
+ 	if (dwc->dis_enblslpm_quirk)
+ 		reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
+@@ -1227,21 +1228,6 @@ static int dwc3_core_init(struct dwc3 *dwc)
  	if (ret)
- 		pm_runtime_set_suspended(dev);
+ 		goto err_exit_phy;
  
-+out:
- 	pm_runtime_enable(dev);
+-	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD &&
+-	    !DWC3_VER_IS_WITHIN(DWC3, ANY, 194A)) {
+-		if (!dwc->dis_u3_susphy_quirk) {
+-			reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
+-			reg |= DWC3_GUSB3PIPECTL_SUSPHY;
+-			dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
+-		}
+-
+-		if (!dwc->dis_u2_susphy_quirk) {
+-			reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
+-			reg |= DWC3_GUSB2PHYCFG_SUSPHY;
+-			dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
+-		}
+-	}
+-
+ 	dwc3_core_setup_global_control(dwc);
+ 	dwc3_core_num_eps(dwc);
  
- 	return ret;
+@@ -1519,6 +1505,8 @@ static void dwc3_get_properties(struct dwc3 *dwc)
+ 	else
+ 		dwc->sysdev = dwc->dev;
+ 
++	dwc->sys_wakeup = device_may_wakeup(dwc->sysdev);
++
+ 	ret = device_property_read_string(dev, "usb-psy-name", &usb_psy_name);
+ 	if (ret >= 0) {
+ 		dwc->usb_psy = power_supply_get_by_name(usb_psy_name);
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index f11570c8ffd0..aaa39e663f60 100644
+index e120611a5174..180dd8d29287 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -425,6 +425,7 @@
- 
- /* Global User Control Register 3 */
- #define DWC3_GUCTL3_SPLITDISABLE		BIT(14)
-+#define DWC3_GUCTL3_USB20_RETRY_DISABLE		BIT(16)
- 
- /* Device Configuration Register */
- #define DWC3_DCFG_NUMLANES(n)	(((n) & 0x3) << 30) /* DWC_usb32 only */
-@@ -716,6 +717,7 @@ struct dwc3_event_buffer {
- /**
-  * struct dwc3_ep - device side endpoint representation
-  * @endpoint: usb endpoint
-+ * @nostream_work: work for handling bulk NoStream
-  * @cancelled_list: list of cancelled requests for this endpoint
-  * @pending_list: list of pending requests for this endpoint
-  * @started_list: list of started requests on this endpoint
-@@ -742,6 +744,7 @@ struct dwc3_event_buffer {
-  */
- struct dwc3_ep {
- 	struct usb_ep		endpoint;
-+	struct delayed_work	nostream_work;
- 	struct list_head	cancelled_list;
- 	struct list_head	pending_list;
- 	struct list_head	started_list;
-@@ -764,7 +767,7 @@ struct dwc3_ep {
- #define DWC3_EP_WAIT_TRANSFER_COMPLETE	BIT(7)
- #define DWC3_EP_IGNORE_NEXT_NOSTREAM	BIT(8)
- #define DWC3_EP_FORCE_RESTART_STREAM	BIT(9)
--#define DWC3_EP_FIRST_STREAM_PRIMED	BIT(10)
-+#define DWC3_EP_STREAM_PRIMED		BIT(10)
+@@ -755,6 +755,7 @@ struct dwc3_ep {
  #define DWC3_EP_PENDING_CLEAR_STALL	BIT(11)
  #define DWC3_EP_TXFIFO_RESIZED		BIT(12)
  #define DWC3_EP_DELAY_STOP             BIT(13)
-@@ -957,7 +960,6 @@ struct dwc3_request {
- 	struct usb_request	request;
- 	struct list_head	list;
- 	struct dwc3_ep		*dep;
--	struct scatterlist	*sg;
- 	struct scatterlist	*start_sg;
++#define DWC3_EP_RESOURCE_ALLOCATED	BIT(14)
  
- 	unsigned int		num_pending_sgs;
-@@ -1556,7 +1558,7 @@ struct dwc3_gadget_ep_cmd_params {
- #define DWC3_HAS_OTG			BIT(3)
+ 	/* This last one is specific to EP0 */
+ #define DWC3_EP0_DIR_IN			BIT(31)
+@@ -1132,6 +1133,7 @@ struct dwc3_scratchpad_array {
+  *	3	- Reserved
+  * @dis_metastability_quirk: set to disable metastability quirk.
+  * @dis_split_quirk: set to disable split boundary.
++ * @sys_wakeup: set if the device may do system wakeup.
+  * @wakeup_configured: set if the device is configured for remote wakeup.
+  * @suspended: set to track suspend event due to U3/L2.
+  * @imod_interval: set the interrupt moderation interval in 250ns
+@@ -1257,6 +1259,7 @@ struct dwc3 {
+ #define DWC31_REVISION_170A	0x3137302a
+ #define DWC31_REVISION_180A	0x3138302a
+ #define DWC31_REVISION_190A	0x3139302a
++#define DWC31_REVISION_200A	0x3230302a
  
- /* prototypes */
--void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode);
-+void dwc3_set_prtcap(struct dwc3 *dwc, u32 mode, bool ignore_susphy);
- void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
- u32 dwc3_core_fifo_space(struct dwc3_ep *dep, u8 type);
+ #define DWC32_REVISION_ANY	0x0
+ #define DWC32_REVISION_100A	0x3130302a
+@@ -1355,6 +1358,7 @@ struct dwc3 {
  
+ 	unsigned		dis_split_quirk:1;
+ 	unsigned		async_callbacks:1;
++	unsigned		sys_wakeup:1;
+ 	unsigned		wakeup_configured:1;
+ 	unsigned		suspended:1;
+ 
+@@ -1576,6 +1580,7 @@ int dwc3_event_buffers_setup(struct dwc3 *dwc);
+ void dwc3_event_buffers_cleanup(struct dwc3 *dwc);
+ 
+ int dwc3_core_soft_reset(struct dwc3 *dwc);
++void dwc3_enable_susphy(struct dwc3 *dwc, bool enable);
+ 
+ #if IS_ENABLED(CONFIG_USB_DWC3_HOST) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
+ int dwc3_host_init(struct dwc3 *dwc);
 diff --git a/drivers/usb/dwc3/dwc3-am62.c b/drivers/usb/dwc3/dwc3-am62.c
-index 7d43da5f2897..c158364bc03e 100644
+index 90a587bc29b7..fad151e78fd6 100644
 --- a/drivers/usb/dwc3/dwc3-am62.c
 +++ b/drivers/usb/dwc3/dwc3-am62.c
-@@ -108,6 +108,9 @@
+@@ -97,9 +97,15 @@
+ #define USBSS_VBUS_STAT_SESSVALID	BIT(2)
+ #define USBSS_VBUS_STAT_VBUSVALID	BIT(0)
  
+-/* Mask for PHY PLL REFCLK */
++/* USB_PHY_CTRL register bits in CTRL_MMR */
++#define PHY_CORE_VOLTAGE_MASK	BIT(31)
+ #define PHY_PLL_REFCLK_MASK	GENMASK(3, 0)
+ 
++/* USB PHY2 register offsets */
++#define	USB_PHY_PLL_REG12		0x130
++#define	USB_PHY_PLL_LDO_REF_EN		BIT(5)
++#define	USB_PHY_PLL_LDO_REF_EN_EN	BIT(4)
++
  #define DWC3_AM62_AUTOSUSPEND_DELAY	100
  
-+#define USBSS_DEBUG_CFG_OFF		0x0
-+#define USBSS_DEBUG_CFG_DISABLED	0x7
-+
  struct dwc3_am62 {
- 	struct device *dev;
- 	void __iomem *usbss;
-@@ -117,6 +120,7 @@ struct dwc3_am62 {
- 	unsigned int offset;
- 	unsigned int vbus_divider;
- 	u32 wakeup_stat;
-+	void __iomem *phy_regs;
- };
+@@ -162,6 +168,13 @@ static int phy_syscon_pll_refclk(struct dwc3_am62 *am62)
  
- static const int dwc3_ti_rate_table[] = {	/* in KHZ */
-@@ -166,6 +170,7 @@ static int phy_syscon_pll_refclk(struct dwc3_am62 *am62)
- 	if (ret)
- 		return ret;
- 
-+	of_node_put(args.np);
  	am62->offset = args.args[0];
  
- 	/* Core voltage. PHY_CORE_VOLTAGE bit Recommended to be 0 always */
-@@ -184,15 +189,47 @@ static int phy_syscon_pll_refclk(struct dwc3_am62 *am62)
- 	return 0;
- }
- 
-+static int dwc3_ti_init(struct dwc3_am62 *am62)
-+{
-+	int ret;
-+	u32 reg;
-+
-+	/* Read the syscon property and set the rate code */
-+	ret = phy_syscon_pll_refclk(am62);
-+	if (ret)
++	/* Core voltage. PHY_CORE_VOLTAGE bit Recommended to be 0 always */
++	ret = regmap_update_bits(am62->syscon, am62->offset, PHY_CORE_VOLTAGE_MASK, 0);
++	if (ret) {
++		dev_err(dev, "failed to set phy core voltage\n");
 +		return ret;
-+
-+	/* Workaround Errata i2409 */
-+	if (am62->phy_regs) {
-+		reg = readl(am62->phy_regs + USB_PHY_PLL_REG12);
-+		reg |= USB_PHY_PLL_LDO_REF_EN | USB_PHY_PLL_LDO_REF_EN_EN;
-+		writel(reg, am62->phy_regs + USB_PHY_PLL_REG12);
 +	}
 +
-+	/* VBUS divider select */
-+	reg = dwc3_ti_readl(am62, USBSS_PHY_CONFIG);
-+	if (am62->vbus_divider)
-+		reg |= 1 << USBSS_PHY_VBUS_SEL_SHIFT;
-+
-+	dwc3_ti_writel(am62, USBSS_PHY_CONFIG, reg);
-+
-+	clk_prepare_enable(am62->usb2_refclk);
-+
-+	/* Set mode valid bit to indicate role is valid */
-+	reg = dwc3_ti_readl(am62, USBSS_MODE_CONTROL);
-+	reg |= USBSS_MODE_VALID;
-+	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
-+
-+	return 0;
-+}
-+
- static int dwc3_ti_probe(struct platform_device *pdev)
- {
+ 	ret = regmap_update_bits(am62->syscon, am62->offset, PHY_PLL_REFCLK_MASK, am62->rate_code);
+ 	if (ret) {
+ 		dev_err(dev, "failed to set phy pll reference clock rate\n");
+@@ -176,8 +189,9 @@ static int dwc3_ti_probe(struct platform_device *pdev)
  	struct device *dev = &pdev->dev;
  	struct device_node *node = pdev->dev.of_node;
  	struct dwc3_am62 *am62;
+-	int i, ret;
  	unsigned long rate;
--	void __iomem *phy;
- 	int i, ret;
--	u32 reg;
- 
- 	am62 = devm_kzalloc(dev, sizeof(*am62), GFP_KERNEL);
- 	if (!am62)
-@@ -228,29 +265,17 @@ static int dwc3_ti_probe(struct platform_device *pdev)
- 
- 	am62->rate_code = i;
- 
--	/* Read the syscon property and set the rate code */
--	ret = phy_syscon_pll_refclk(am62);
--	if (ret)
--		return ret;
--
--	/* Workaround Errata i2409 */
--	phy = devm_platform_ioremap_resource(pdev, 1);
--	if (IS_ERR(phy)) {
-+	am62->phy_regs = devm_platform_ioremap_resource(pdev, 1);
-+	if (IS_ERR(am62->phy_regs)) {
- 		dev_err(dev, "can't map PHY IOMEM resource. Won't apply i2409 fix.\n");
--		phy = NULL;
--	} else {
--		reg = readl(phy + USB_PHY_PLL_REG12);
--		reg |= USB_PHY_PLL_LDO_REF_EN | USB_PHY_PLL_LDO_REF_EN_EN;
--		writel(reg, phy + USB_PHY_PLL_REG12);
-+		am62->phy_regs = NULL;
- 	}
- 
--	/* VBUS divider select */
- 	am62->vbus_divider = device_property_read_bool(dev, "ti,vbus-divider");
--	reg = dwc3_ti_readl(am62, USBSS_PHY_CONFIG);
--	if (am62->vbus_divider)
--		reg |= 1 << USBSS_PHY_VBUS_SEL_SHIFT;
- 
--	dwc3_ti_writel(am62, USBSS_PHY_CONFIG, reg);
-+	ret = dwc3_ti_init(am62);
-+	if (ret)
-+		return ret;
- 
- 	pm_runtime_set_active(dev);
- 	pm_runtime_enable(dev);
-@@ -258,7 +283,6 @@ static int dwc3_ti_probe(struct platform_device *pdev)
- 	 * Don't ignore its dependencies with its children
- 	 */
- 	pm_suspend_ignore_children(dev, false);
--	clk_prepare_enable(am62->usb2_refclk);
- 	pm_runtime_get_noresume(dev);
- 
- 	ret = of_platform_populate(node, NULL, NULL, dev);
-@@ -267,11 +291,6 @@ static int dwc3_ti_probe(struct platform_device *pdev)
- 		goto err_pm_disable;
- 	}
- 
--	/* Set mode valid bit to indicate role is valid */
--	reg = dwc3_ti_readl(am62, USBSS_MODE_CONTROL);
--	reg |= USBSS_MODE_VALID;
--	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
--
- 	/* Device has capability to wakeup system from sleep */
- 	device_set_wakeup_capable(dev, true);
- 	ret = device_wakeup_enable(dev);
-@@ -339,6 +358,9 @@ static int dwc3_ti_suspend_common(struct device *dev)
- 		dwc3_ti_writel(am62, USBSS_WAKEUP_STAT, USBSS_WAKEUP_STAT_CLR);
- 	}
- 
-+	/* just to track if module resets on suspend */
-+	dwc3_ti_writel(am62, USBSS_DEBUG_CFG, USBSS_DEBUG_CFG_DISABLED);
-+
- 	clk_disable_unprepare(am62->usb2_refclk);
- 
- 	return 0;
-@@ -349,7 +371,14 @@ static int dwc3_ti_resume_common(struct device *dev)
- 	struct dwc3_am62 *am62 = dev_get_drvdata(dev);
++	void __iomem *phy;
++	int i, ret;
  	u32 reg;
  
--	clk_prepare_enable(am62->usb2_refclk);
-+	reg = dwc3_ti_readl(am62, USBSS_DEBUG_CFG);
-+	if (reg != USBSS_DEBUG_CFG_DISABLED) {
-+		/* lost power/context */
-+		dwc3_ti_init(am62);
-+	} else {
-+		dwc3_ti_writel(am62, USBSS_DEBUG_CFG, USBSS_DEBUG_CFG_OFF);
-+		clk_prepare_enable(am62->usb2_refclk);
-+	}
+ 	am62 = devm_kzalloc(dev, sizeof(*am62), GFP_KERNEL);
+@@ -219,6 +233,17 @@ static int dwc3_ti_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
  
- 	if (device_may_wakeup(dev)) {
- 		/* Clear wakeup config enable bits */
++	/* Workaround Errata i2409 */
++	phy = devm_platform_ioremap_resource(pdev, 1);
++	if (IS_ERR(phy)) {
++		dev_err(dev, "can't map PHY IOMEM resource. Won't apply i2409 fix.\n");
++		phy = NULL;
++	} else {
++		reg = readl(phy + USB_PHY_PLL_REG12);
++		reg |= USB_PHY_PLL_LDO_REF_EN | USB_PHY_PLL_LDO_REF_EN_EN;
++		writel(reg, phy + USB_PHY_PLL_REG12);
++	}
++
+ 	/* VBUS divider select */
+ 	am62->vbus_divider = device_property_read_bool(dev, "ti,vbus-divider");
+ 	reg = dwc3_ti_readl(am62, USBSS_PHY_CONFIG);
+@@ -267,21 +292,15 @@ err_pm_disable:
+ 	return ret;
+ }
+ 
+-static int dwc3_ti_remove_core(struct device *dev, void *c)
+-{
+-	struct platform_device *pdev = to_platform_device(dev);
+-
+-	platform_device_unregister(pdev);
+-	return 0;
+-}
+-
+ static void dwc3_ti_remove(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+ 	struct dwc3_am62 *am62 = platform_get_drvdata(pdev);
+ 	u32 reg;
+ 
+-	device_for_each_child(dev, NULL, dwc3_ti_remove_core);
++	pm_runtime_get_sync(dev);
++	device_init_wakeup(dev, false);
++	of_platform_depopulate(dev);
+ 
+ 	/* Clear mode valid bit */
+ 	reg = dwc3_ti_readl(am62, USBSS_MODE_CONTROL);
+@@ -289,7 +308,6 @@ static void dwc3_ti_remove(struct platform_device *pdev)
+ 	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
+ 
+ 	pm_runtime_put_sync(dev);
+-	clk_disable_unprepare(am62->usb2_refclk);
+ 	pm_runtime_disable(dev);
+ 	pm_runtime_set_suspended(dev);
+ }
+diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
+index 6ae8a36f21cf..d96ffbe52039 100644
+--- a/drivers/usb/dwc3/ep0.c
++++ b/drivers/usb/dwc3/ep0.c
+@@ -226,7 +226,8 @@ void dwc3_ep0_stall_and_restart(struct dwc3 *dwc)
+ 
+ 	/* reinitialize physical ep1 */
+ 	dep = dwc->eps[1];
+-	dep->flags = DWC3_EP_ENABLED;
++	dep->flags &= DWC3_EP_RESOURCE_ALLOCATED;
++	dep->flags |= DWC3_EP_ENABLED;
+ 
+ 	/* stall is always issued on EP0 */
+ 	dep = dwc->eps[0];
+@@ -646,6 +647,7 @@ static int dwc3_ep0_set_config(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
+ 		return -EINVAL;
+ 
+ 	case USB_STATE_ADDRESS:
++		dwc3_gadget_start_config(dwc, 2);
+ 		dwc3_gadget_clear_tx_fifos(dwc);
+ 
+ 		ret = dwc3_ep0_delegate_req(dwc, ctrl);
 diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 31a654c6f15b..89a4dc8ebf94 100644
+index 28f49400f3e8..f94f68f1e7d2 100644
 --- a/drivers/usb/dwc3/gadget.c
 +++ b/drivers/usb/dwc3/gadget.c
-@@ -996,8 +996,7 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
- 
- 			/*
- 			 * All stream eps will reinitiate stream on NoStream
--			 * rejection until we can determine that the host can
--			 * prime after the first transfer.
-+			 * rejection.
- 			 *
- 			 * However, if the controller is capable of
- 			 * TXF_FLUSH_BYPASS, then IN direction endpoints will
-@@ -2630,10 +2629,38 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
+@@ -519,77 +519,56 @@ static void dwc3_free_trb_pool(struct dwc3_ep *dep)
+ static int dwc3_gadget_set_xfer_resource(struct dwc3_ep *dep)
  {
- 	u32			reg;
- 	u32			timeout = 2000;
-+	u32			saved_config = 0;
+ 	struct dwc3_gadget_ep_cmd_params params;
++	int ret;
++
++	if (dep->flags & DWC3_EP_RESOURCE_ALLOCATED)
++		return 0;
  
- 	if (pm_runtime_suspended(dwc->dev))
- 		return 0;
+ 	memset(&params, 0x00, sizeof(params));
  
-+	/*
-+	 * When operating in USB 2.0 speeds (HS/FS), ensure that
-+	 * GUSB2PHYCFG.ENBLSLPM and GUSB2PHYCFG.SUSPHY are cleared before starting
-+	 * or stopping the controller. This resolves timeout issues that occur
-+	 * during frequent role switches between host and device modes.
-+	 *
-+	 * Save and clear these settings, then restore them after completing the
-+	 * controller start or stop sequence.
-+	 *
-+	 * This solution was discovered through experimentation as it is not
-+	 * mentioned in the dwc3 programming guide. It has been tested on an
-+	 * Exynos platforms.
-+	 */
-+	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
-+	if (reg & DWC3_GUSB2PHYCFG_SUSPHY) {
-+		saved_config |= DWC3_GUSB2PHYCFG_SUSPHY;
-+		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
+ 	params.param0 = DWC3_DEPXFERCFG_NUM_XFER_RES(1);
+ 
+-	return dwc3_send_gadget_ep_cmd(dep, DWC3_DEPCMD_SETTRANSFRESOURCE,
++	ret = dwc3_send_gadget_ep_cmd(dep, DWC3_DEPCMD_SETTRANSFRESOURCE,
+ 			&params);
++	if (ret)
++		return ret;
++
++	dep->flags |= DWC3_EP_RESOURCE_ALLOCATED;
++	return 0;
+ }
+ 
+ /**
+- * dwc3_gadget_start_config - configure ep resources
+- * @dep: endpoint that is being enabled
+- *
+- * Issue a %DWC3_DEPCMD_DEPSTARTCFG command to @dep. After the command's
+- * completion, it will set Transfer Resource for all available endpoints.
+- *
+- * The assignment of transfer resources cannot perfectly follow the data book
+- * due to the fact that the controller driver does not have all knowledge of the
+- * configuration in advance. It is given this information piecemeal by the
+- * composite gadget framework after every SET_CONFIGURATION and
+- * SET_INTERFACE. Trying to follow the databook programming model in this
+- * scenario can cause errors. For two reasons:
+- *
+- * 1) The databook says to do %DWC3_DEPCMD_DEPSTARTCFG for every
+- * %USB_REQ_SET_CONFIGURATION and %USB_REQ_SET_INTERFACE (8.1.5). This is
+- * incorrect in the scenario of multiple interfaces.
+- *
+- * 2) The databook does not mention doing more %DWC3_DEPCMD_DEPXFERCFG for new
+- * endpoint on alt setting (8.1.6).
+- *
+- * The following simplified method is used instead:
++ * dwc3_gadget_start_config - reset endpoint resources
++ * @dwc: pointer to the DWC3 context
++ * @resource_index: DEPSTARTCFG.XferRscIdx value (must be 0 or 2)
+  *
+- * All hardware endpoints can be assigned a transfer resource and this setting
+- * will stay persistent until either a core reset or hibernation. So whenever we
+- * do a %DWC3_DEPCMD_DEPSTARTCFG(0) we can go ahead and do
+- * %DWC3_DEPCMD_DEPXFERCFG for every hardware endpoint as well. We are
+- * guaranteed that there are as many transfer resources as endpoints.
++ * Set resource_index=0 to reset all endpoints' resources allocation. Do this as
++ * part of the power-on/soft-reset initialization.
+  *
+- * This function is called for each endpoint when it is being enabled but is
+- * triggered only when called for EP0-out, which always happens first, and which
+- * should only happen in one of the above conditions.
++ * Set resource_index=2 to reset only non-control endpoints' resources. Do this
++ * on receiving the SET_CONFIGURATION request or hibernation resume.
+  */
+-static int dwc3_gadget_start_config(struct dwc3_ep *dep)
++int dwc3_gadget_start_config(struct dwc3 *dwc, unsigned int resource_index)
+ {
+ 	struct dwc3_gadget_ep_cmd_params params;
+-	struct dwc3		*dwc;
+ 	u32			cmd;
+ 	int			i;
+ 	int			ret;
+ 
+-	if (dep->number)
+-		return 0;
++	if (resource_index != 0 && resource_index != 2)
++		return -EINVAL;
+ 
+ 	memset(&params, 0x00, sizeof(params));
+ 	cmd = DWC3_DEPCMD_DEPSTARTCFG;
+-	dwc = dep->dwc;
++	cmd |= DWC3_DEPCMD_PARAM(resource_index);
+ 
+-	ret = dwc3_send_gadget_ep_cmd(dep, cmd, &params);
++	ret = dwc3_send_gadget_ep_cmd(dwc->eps[0], cmd, &params);
+ 	if (ret)
+ 		return ret;
+ 
+-	for (i = 0; i < DWC3_ENDPOINTS_NUM; i++) {
+-		struct dwc3_ep *dep = dwc->eps[i];
+-
+-		if (!dep)
+-			continue;
+-
+-		ret = dwc3_gadget_set_xfer_resource(dep);
+-		if (ret)
+-			return ret;
+-	}
++	/* Reset resource allocation flags */
++	for (i = resource_index; i < dwc->num_eps && dwc->eps[i]; i++)
++		dwc->eps[i]->flags &= ~DWC3_EP_RESOURCE_ALLOCATED;
+ 
+ 	return 0;
+ }
+@@ -884,16 +863,18 @@ static int __dwc3_gadget_ep_enable(struct dwc3_ep *dep, unsigned int action)
+ 		ret = dwc3_gadget_resize_tx_fifos(dep);
+ 		if (ret)
+ 			return ret;
+-
+-		ret = dwc3_gadget_start_config(dep);
+-		if (ret)
+-			return ret;
+ 	}
+ 
+ 	ret = dwc3_gadget_set_ep_config(dep, action);
+ 	if (ret)
+ 		return ret;
+ 
++	if (!(dep->flags & DWC3_EP_RESOURCE_ALLOCATED)) {
++		ret = dwc3_gadget_set_xfer_resource(dep);
++		if (ret)
++			return ret;
 +	}
 +
-+	if (reg & DWC3_GUSB2PHYCFG_ENBLSLPM) {
-+		saved_config |= DWC3_GUSB2PHYCFG_ENBLSLPM;
-+		reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
+ 	if (!(dep->flags & DWC3_EP_ENABLED)) {
+ 		struct dwc3_trb	*trb_st_hw;
+ 		struct dwc3_trb	*trb_link;
+@@ -1047,7 +1028,7 @@ static int __dwc3_gadget_ep_disable(struct dwc3_ep *dep)
+ 
+ 	dep->stream_capable = false;
+ 	dep->type = 0;
+-	mask = DWC3_EP_TXFIFO_RESIZED;
++	mask = DWC3_EP_TXFIFO_RESIZED | DWC3_EP_RESOURCE_ALLOCATED;
+ 	/*
+ 	 * dwc3_remove_requests() can exit early if DWC3 EP delayed stop is
+ 	 * set.  Do not clear DEP flags, so that the end transfer command will
+@@ -2913,6 +2894,12 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
+ 	/* Start with SuperSpeed Default */
+ 	dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(512);
+ 
++	ret = dwc3_gadget_start_config(dwc, 0);
++	if (ret) {
++		dev_err(dwc->dev, "failed to config endpoints\n");
++		return ret;
 +	}
 +
-+	if (saved_config)
-+		dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
-+
- 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 	if (is_on) {
- 		if (DWC3_VER_IS_WITHIN(DWC3, ANY, 187A)) {
-@@ -2661,6 +2688,12 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on)
- 		reg &= DWC3_DSTS_DEVCTRLHLT;
- 	} while (--timeout && !(!is_on ^ !reg));
+ 	dep = dwc->eps[0];
+ 	dep->flags = 0;
+ 	ret = __dwc3_gadget_ep_enable(dep, DWC3_DEPCFG_ACTION_INIT);
+@@ -2937,6 +2924,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
+ 	dwc3_ep0_out_start(dwc);
  
-+	if (saved_config) {
-+		reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
-+		reg |= saved_config;
-+		dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
-+	}
-+
- 	if (!timeout)
- 		return -ETIMEDOUT;
+ 	dwc3_gadget_enable_irq(dwc);
++	dwc3_enable_susphy(dwc, true);
  
-@@ -2740,6 +2773,8 @@ static int dwc3_gadget_soft_disconnect(struct dwc3 *dwc)
- 	__dwc3_gadget_stop(dwc);
+ 	return 0;
+ 
+@@ -2968,6 +2956,9 @@ static int dwc3_gadget_start(struct usb_gadget *g,
+ 	dwc->gadget_driver	= driver;
  	spin_unlock_irqrestore(&dwc->lock, flags);
  
-+	usb_gadget_set_state(dwc->gadget, USB_STATE_NOTATTACHED);
++	if (dwc->sys_wakeup)
++		device_wakeup_enable(dwc->sysdev);
 +
- 	return ret;
+ 	return 0;
  }
  
-@@ -3298,6 +3333,50 @@ static int dwc3_gadget_init_out_endpoint(struct dwc3_ep *dep)
- 	return dwc3_alloc_trb_pool(dep);
- }
+@@ -2983,6 +2974,9 @@ static int dwc3_gadget_stop(struct usb_gadget *g)
+ 	struct dwc3		*dwc = gadget_to_dwc(g);
+ 	unsigned long		flags;
  
-+#define nostream_work_to_dep(w) (container_of(to_delayed_work(w), struct dwc3_ep, nostream_work))
-+static void dwc3_nostream_work(struct work_struct *work)
-+{
-+	struct dwc3_ep	*dep = nostream_work_to_dep(work);
-+	struct dwc3	*dwc = dep->dwc;
-+	unsigned long   flags;
++	if (dwc->sys_wakeup)
++		device_wakeup_disable(dwc->sysdev);
 +
-+	spin_lock_irqsave(&dwc->lock, flags);
-+	if (dep->flags & DWC3_EP_STREAM_PRIMED)
-+		goto out;
-+
-+	if ((dep->flags & DWC3_EP_IGNORE_NEXT_NOSTREAM) ||
-+	    (!DWC3_MST_CAPABLE(&dwc->hwparams) &&
-+	     !(dep->flags & DWC3_EP_WAIT_TRANSFER_COMPLETE)))
-+		goto out;
-+	/*
-+	 * If the host rejects a stream due to no active stream, by the
-+	 * USB and xHCI spec, the endpoint will be put back to idle
-+	 * state. When the host is ready (buffer added/updated), it will
-+	 * prime the endpoint to inform the usb device controller. This
-+	 * triggers the device controller to issue ERDY to restart the
-+	 * stream. However, some hosts don't follow this and keep the
-+	 * endpoint in the idle state. No prime will come despite host
-+	 * streams are updated, and the device controller will not be
-+	 * triggered to generate ERDY to move the next stream data. To
-+	 * workaround this and maintain compatibility with various
-+	 * hosts, force to reinitiate the stream until the host is ready
-+	 * instead of waiting for the host to prime the endpoint.
-+	 */
-+	if (DWC3_VER_IS_WITHIN(DWC32, 100A, ANY)) {
-+		unsigned int cmd = DWC3_DGCMD_SET_ENDPOINT_PRIME;
-+
-+		dwc3_send_gadget_generic_command(dwc, cmd, dep->number);
-+	} else {
-+		dep->flags |= DWC3_EP_DELAY_START;
-+		dwc3_stop_active_transfer(dep, true, true);
-+		spin_unlock_irqrestore(&dwc->lock, flags);
-+		return;
-+	}
-+out:
-+	dep->flags &= ~DWC3_EP_IGNORE_NEXT_NOSTREAM;
-+	spin_unlock_irqrestore(&dwc->lock, flags);
-+}
-+
- static int dwc3_gadget_init_endpoint(struct dwc3 *dwc, u8 epnum)
+ 	spin_lock_irqsave(&dwc->lock, flags);
+ 	dwc->gadget_driver	= NULL;
+ 	dwc->max_cfg_eps = 0;
+@@ -3428,7 +3422,7 @@ static int dwc3_gadget_ep_reclaim_trb_sg(struct dwc3_ep *dep,
+ 		struct dwc3_request *req, const struct dwc3_event_depevt *event,
+ 		int status)
  {
- 	struct dwc3_ep			*dep;
-@@ -3343,6 +3422,7 @@ static int dwc3_gadget_init_endpoint(struct dwc3 *dwc, u8 epnum)
- 	INIT_LIST_HEAD(&dep->pending_list);
- 	INIT_LIST_HEAD(&dep->started_list);
- 	INIT_LIST_HEAD(&dep->cancelled_list);
-+	INIT_DELAYED_WORK(&dep->nostream_work, dwc3_nostream_work);
+-	struct dwc3_trb *trb = &dep->trb_pool[dep->trb_dequeue];
++	struct dwc3_trb *trb;
+ 	struct scatterlist *sg = req->sg;
+ 	struct scatterlist *s;
+ 	unsigned int num_queued = req->num_queued_sgs;
+@@ -4664,6 +4658,10 @@ int dwc3_gadget_init(struct dwc3 *dwc)
+ 	else
+ 		dwc3_gadget_set_speed(dwc->gadget, dwc->maximum_speed);
  
- 	dwc3_debugfs_create_endpoint_dir(dep);
- 
-@@ -3742,66 +3822,27 @@ static void dwc3_gadget_endpoint_command_complete(struct dwc3_ep *dep,
- static void dwc3_gadget_endpoint_stream_event(struct dwc3_ep *dep,
- 		const struct dwc3_event_depevt *event)
- {
--	struct dwc3 *dwc = dep->dwc;
--
- 	if (event->status == DEPEVT_STREAMEVT_FOUND) {
--		dep->flags |= DWC3_EP_FIRST_STREAM_PRIMED;
--		goto out;
-+		cancel_delayed_work(&dep->nostream_work);
-+		dep->flags |= DWC3_EP_STREAM_PRIMED;
-+		dep->flags &= ~DWC3_EP_IGNORE_NEXT_NOSTREAM;
-+		return;
- 	}
- 
- 	/* Note: NoStream rejection event param value is 0 and not 0xFFFF */
- 	switch (event->parameters) {
- 	case DEPEVT_STREAM_PRIME:
--		/*
--		 * If the host can properly transition the endpoint state from
--		 * idle to prime after a NoStream rejection, there's no need to
--		 * force restarting the endpoint to reinitiate the stream. To
--		 * simplify the check, assume the host follows the USB spec if
--		 * it primed the endpoint more than once.
--		 */
--		if (dep->flags & DWC3_EP_FORCE_RESTART_STREAM) {
--			if (dep->flags & DWC3_EP_FIRST_STREAM_PRIMED)
--				dep->flags &= ~DWC3_EP_FORCE_RESTART_STREAM;
--			else
--				dep->flags |= DWC3_EP_FIRST_STREAM_PRIMED;
--		}
--
-+		cancel_delayed_work(&dep->nostream_work);
-+		dep->flags |= DWC3_EP_STREAM_PRIMED;
-+		dep->flags &= ~DWC3_EP_IGNORE_NEXT_NOSTREAM;
- 		break;
- 	case DEPEVT_STREAM_NOSTREAM:
--		if ((dep->flags & DWC3_EP_IGNORE_NEXT_NOSTREAM) ||
--		    !(dep->flags & DWC3_EP_FORCE_RESTART_STREAM) ||
--		    (!DWC3_MST_CAPABLE(&dwc->hwparams) &&
--		     !(dep->flags & DWC3_EP_WAIT_TRANSFER_COMPLETE)))
--			break;
--
--		/*
--		 * If the host rejects a stream due to no active stream, by the
--		 * USB and xHCI spec, the endpoint will be put back to idle
--		 * state. When the host is ready (buffer added/updated), it will
--		 * prime the endpoint to inform the usb device controller. This
--		 * triggers the device controller to issue ERDY to restart the
--		 * stream. However, some hosts don't follow this and keep the
--		 * endpoint in the idle state. No prime will come despite host
--		 * streams are updated, and the device controller will not be
--		 * triggered to generate ERDY to move the next stream data. To
--		 * workaround this and maintain compatibility with various
--		 * hosts, force to reinitiate the stream until the host is ready
--		 * instead of waiting for the host to prime the endpoint.
--		 */
--		if (DWC3_VER_IS_WITHIN(DWC32, 100A, ANY)) {
--			unsigned int cmd = DWC3_DGCMD_SET_ENDPOINT_PRIME;
--
--			dwc3_send_gadget_generic_command(dwc, cmd, dep->number);
--		} else {
--			dep->flags |= DWC3_EP_DELAY_START;
--			dwc3_stop_active_transfer(dep, true, true);
--			return;
--		}
-+		dep->flags &= ~DWC3_EP_STREAM_PRIMED;
-+		if (dep->flags & DWC3_EP_FORCE_RESTART_STREAM)
-+			queue_delayed_work(system_wq, &dep->nostream_work,
-+					   msecs_to_jiffies(100));
- 		break;
- 	}
--
--out:
--	dep->flags &= ~DWC3_EP_IGNORE_NEXT_NOSTREAM;
- }
- 
- static void dwc3_endpoint_interrupt(struct dwc3 *dwc,
-@@ -4460,14 +4501,18 @@ static irqreturn_t dwc3_process_event_buf(struct dwc3_event_buffer *evt)
- 	dwc3_writel(dwc->regs, DWC3_GEVNTSIZ(0),
- 		    DWC3_GEVNTSIZ_SIZE(evt->length));
- 
-+	evt->flags &= ~DWC3_EVENT_PENDING;
-+	/*
-+	 * Add an explicit write memory barrier to make sure that the update of
-+	 * clearing DWC3_EVENT_PENDING is observed in dwc3_check_event_buf()
-+	 */
-+	wmb();
++	/* No system wakeup if no gadget driver bound */
++	if (dwc->sys_wakeup)
++		device_wakeup_disable(dwc->sysdev);
 +
- 	if (dwc->imod_interval) {
- 		dwc3_writel(dwc->regs, DWC3_GEVNTCOUNT(0), DWC3_GEVNTCOUNT_EHB);
- 		dwc3_writel(dwc->regs, DWC3_DEV_IMOD(0), dwc->imod_interval);
- 	}
+ 	return 0;
  
--	/* Keep the clearing of DWC3_EVENT_PENDING at the end */
--	evt->flags &= ~DWC3_EVENT_PENDING;
--
- 	return ret;
- }
+ err5:
+@@ -4693,6 +4691,7 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
+ 	if (!dwc->gadget)
+ 		return;
  
++	dwc3_enable_susphy(dwc, false);
+ 	usb_del_gadget(dwc->gadget);
+ 	dwc3_gadget_free_endpoints(dwc);
+ 	usb_put_gadget(dwc->gadget);
+diff --git a/drivers/usb/dwc3/gadget.h b/drivers/usb/dwc3/gadget.h
+index 55a56cf67d73..d73e735e4081 100644
+--- a/drivers/usb/dwc3/gadget.h
++++ b/drivers/usb/dwc3/gadget.h
+@@ -119,6 +119,7 @@ int dwc3_gadget_ep0_queue(struct usb_ep *ep, struct usb_request *request,
+ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol);
+ void dwc3_ep0_send_delayed_status(struct dwc3 *dwc);
+ void dwc3_stop_active_transfer(struct dwc3_ep *dep, bool force, bool interrupt);
++int dwc3_gadget_start_config(struct dwc3 *dwc, unsigned int resource_index);
+ 
+ /**
+  * dwc3_gadget_ep_get_transfer_index - Gets transfer index from HW
 -- 
 2.53.0
 
