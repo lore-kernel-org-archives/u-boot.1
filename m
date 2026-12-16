@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79619606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8ECB0606A31F
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZnzMnWTr;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fpArxfuP
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZSVNGU3B;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c52kcowQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4EF56820B1;
-	Wed, 16 Dec 2026 08:35:43 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 67C4E820CD;
+	Wed, 16 Dec 2026 08:35:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ezQ0Vdbh60rH; Wed, 16 Dec 2026 08:35:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 79FB7820B5
+ id tUzHJx-ypchV; Wed, 16 Dec 2026 08:35:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5EDF9820D6
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797410142;
-	b=R7WUM7Fb36M/9FXqPc6hS0v0rCKXgj6SnsfL/UyhTZN20ZEm4v00dNxdpMALUs6UsAba
-	 np/puX9bzt97wpKwjYPcT9vuCigaG+hUkfZ0xPX6eCh0rNKZGObVV0+8A6WjGj6twXjEJ
-	 hSfsjxRcakKXbAuOOg7Yhk0+noazi2azqXmVEK4lDX2MpwPCI6nWI8g5FKbUE5MW4Cna7
-	 nF9ECbYtRXxbTjQw3gK28gFsFRE+gR+Ymx0BJWQ4JkgvTHHw1H+/IM8uJovWkn21XJYp+
-	 LJ+fe124hVtN78oWq/cj8mb0oYEN4Sab672N7paBf/nI4SZwGZx/pFAV+AlMuO6t4aw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797410144;
+	b=AUcGnTuNFAawIMUpIxPMatCOpTfByjnwjy1yuzYZXgCg1TPWpYCXIabEQFVVT5zRZ40p
+	 bordTsq261nQxfrMYZKz3+JVc+KfDrgG8AoUL8Yy6LsQfuzkMxzPL5fayZXKAnO6dOUt2
+	 kXUy4QGwX7BMzsx8gUmYEViIRmEgYxI2GdnfS6aARPCSx99ZoJ3BUhK72swsRNp8Vkzv3
+	 Kt12/8FjZB9YWnJka57EasYdv4AjkAT2gqvRI109FLY1y3u7Aq3GVQV9Nlx2KGUfsOdnp
+	 hsD6VL1+YQVFELU4Q7pfjs2aoiEGctNvQZmQcypwdVa3zhyGyqilmns/yEqT+CiNUAw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410142;
+	c=relaxed/relaxed; t=1797410144;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,106 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=GOBPxK45EcoUCRU781XAJrcZL/Ch+hLXzBn402KudBw=;
-	b=iTQBk7ENm703A8NxNtA1ASvDsrGET7j/WY4WN917EWpgLjv0c4PW7JyKiuqoe+sbUCEi
-	 9gpOgIRAv6EpdXPiHxrDiI++o5m9nIz278YFO4nyIXIrelk/Ph2Xo2DSH5nr2FkHYF/X1
-	 JwrwBrvFRTbEa7wqra8bBvVzzH51x0t4HBXAOYpS18OxluUIB44w4AtLfP88VnI5smg69
-	 YO4sqpB9D50PK693pwjtiFbpWrTd9O/Q0GJMhwCT/uRzhoscTUeiZFEwZKg217zvJsOf/
-	 AdKrhZIn+xck+CrpnVi/HhC9iXz8CWJwqCKz0cpcVkK1IY7SRyhyD/2p6/5rrpDXvPw==
+	bh=L00WSZI6+yxL0UmaGCpDmSXVP559JB3ienBJfIhFBUo=;
+	b=diHjOHQ1WT7+5CaQezoNSVyxoKBpzaO8C19Jz5FucnbPXq+xWGT/wkAzmRwG+dA0gFj7
+	 tNa5kMV8cSLc7fl4pUUX++RYxYvyIqQOtx7zpWI9RIaeaz8aXGE7OxGbDRhBpdJlx0yzp
+	 ydmtMQK2cbTJ2SH4xpJq40QIZiJFPPG1k+cH1dxxQcZBLnifz5av9+iuXCl3reUOfJOz6
+	 oM11wZRvs8uj/voE7T7ofJU6hFE7ZRK5og8ANt2KZhFTjuZUbrEm38RY95caPnow7/w/0
+	 EvlNKVDaVn6O29Mmzy/dUslHy99LqNL7zTZOZwLoCVkbXuNWxX8YpsrXb3qAUjraA5w==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797410142;
-	bh=GOBPxK45EcoUCRU781XAJrcZL/Ch+hLXzBn402KudBw=;
+	d=lists.u-boot-project.org; s=default; t=1797410144;
+	bh=L00WSZI6+yxL0UmaGCpDmSXVP559JB3ienBJfIhFBUo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZnzMnWTrTWg4CAkir2S06EbpQ8W9cvHZtR9sKdKaX7Qtdyn2mXTrM6Dku+lwj/MgQ
-	 4F7CL0TB0s8kZwzPbQewbdFe06xXu6jT4wD9EoDKvPIx33g2i3/s7Yz8JEdkovLnca
-	 +CRpt6WyCeOPM4TjIQd9l1dZHwrFYIMwsDty5pCa42BuLs1aqJPPkEnH9e0dxpN9xH
-	 hzI2W5RLvzEmHjZLtCAkPkDTMd62p0y1+j9WwTiBtFkwtRxgSi//YnFzQiNNdoYmTd
-	 YfadToOnsCiJqxPrab1vqYcqnwMW4caZI5dPFXEt7LPPCbia3jX9pAu0VIdC3VPsyw
-	 CjoMpL97ynt+g==
+	b=ZSVNGU3BVFoYh7kS5qnfzY4nSmfilNWmS1o5B+V1zMt2P5OU6x+fdKpeS7tLSM5z7
+	 md6IlrSWOoQbWkFvPPLh6g9IuFKjeHyP4tzSIZBvyZGekbS44KMsUVRlHXlTn20PLC
+	 pdYXR42AnTdwt9T9rLS1AHhK7gguqAipj969gJSjxLeft9lsCBHWXscYpqjmsnlJRb
+	 WX1sV4ivFP0cAi3DQhYhmRfaksLV71rn5MoGU9KasS0mYe+DWqTInwy1eS4wQWzYs1
+	 /5XEyVsbah13YnbcxkZ5vXda/6EuOEJ4AACas/IJ39BK+Wefg+YcuhPb/ytvWXntd/
+	 IisA2YP5rl54g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 79FB7820B5;
-	Wed, 16 Dec 2026 08:35:42 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id BE78D105
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:39 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5EDF9820D6;
+	Wed, 16 Dec 2026 08:35:44 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9B534105
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B052A406B9
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:39 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8C09940F09
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tx8CzzTRKbKe for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 08:35:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B48C14009B
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::431"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iWDuXpgRxErw for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 08:35:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 95BE340EF1
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::432"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::431; helo=mail-wr1-x431.google.com;
+ client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
  envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=fpArxfuP
-Received: from mail-wr1-x431.google.com (mail-wr1-x431.google.com
- [IPv6:2a00:1450:4864:20::431])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B48C14009B
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:38 +0000 (UTC)
-Received: by mail-wr1-x431.google.com with SMTP id
- ffacd0b85a97d-4a34ffd3e39so1023508f8f.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 00:35:38 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=c52kcowQ
+Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
+ [IPv6:2a00:1450:4864:20::432])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 95BE340EF1
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:40 +0000 (UTC)
+Received: by mail-wr1-x432.google.com with SMTP id
+ ffacd0b85a97d-4ac109a8a12so1202322f8f.3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 00:35:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797410136; x=1798014936;
+ d=gmail.com; s=20260707; t=1797410138; x=1798014938;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=GOBPxK45EcoUCRU781XAJrcZL/Ch+hLXzBn402KudBw=;
- b=fpArxfuPba0mdgw1YmEm8cHOqRQVD13gIc7R5GL4z7WoCH2yvvVWN9IW6H7WCLAKRc
- bI0emcfoNHlpRreOoe78ZIfBHwYkJwEnBcD682GoTeTlLhyeqCU5TM0rmjEUg3lsXA+m
- t1Fw2FrPhJ7iF4IV+FnY4sS1/FyeuaN5hTxV9aO+GPZqG8yGl7dg4WhmtBmq6k0dxfyP
- /IHRUpv9J/6Dn1NpKINOy1Cpq1LGWaEM2U7TonQFcjaAn0qYxYxusaS4Z1TT3mmaP+e7
- EJPNnx/kOPzCwqMcx9sAeA5z0qZBk161CitC+XWsIn4COfgp5Z/3byFi+6/ieKZri2z7
- 1w4w==
+ bh=L00WSZI6+yxL0UmaGCpDmSXVP559JB3ienBJfIhFBUo=;
+ b=c52kcowQNsnqNQu3yAALG4sLlFORh4ENSSL5zHKuM7cQJ2Q2OhfOOjBl83VNwQF/f0
+ K2yQ28xGbKBK8w8R8D+bV1Ni7lr2NS0un3OMN6nKT48L/OrUO68fkbU5dzn80Cadvhj+
+ LPDYRVrnQzwFroArzke0waT5Hc3Y+qiAFyzrjenJqH/USwDn8y7/Rpsxzp0Gvo6b3ieh
+ I8oGU3ZCByvS1nsKG5F39toja+dCbXzrdTpActVLSxKaLcFhlG2fY7R/dNigYgx+qMH6
+ t4sdGn2uVvq6CzjQFQe70BN17CwGaE/GBne63TMajq++aNj6nL7WteSbFErCQ+DMPoX0
+ oM9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797410136; x=1798014936;
+ d=1e100.net; s=20260707; t=1797410138; x=1798014938;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=GOBPxK45EcoUCRU781XAJrcZL/Ch+hLXzBn402KudBw=;
- b=MJRR9NvH3NlLz1CqdoXVbHsAVaZHcPen6iv6GlyNyuSupe3/qM8byKoe8AkJjCc5Mi
- L07OHCO9segVE1KPiqrSklrNePclIZDvrjJyWvF0GxTnjDwrScyHXsn3kGpQmbZjimv8
- lGhHLJMc4Hcz9fIwC6Jw/Dp8ljHISuh3r9iARhQVxuvHmievVTDMrwABcM4eCc8s5hYy
- CbhAXnNZnjZkWOTrUM3XDXo779VBnLydGtUG6SVB/8C5JbzvijKaltqCx7h79DgLrrhX
- rUvn7yOZA2swfOmRaFKVO+QxrfrgbUGEtD4WKLSxgQvceDW35ysCWnPd6aNfv7adCqeW
- 0PoA==
-X-Gm-Message-State: AB4q+uGbc4NjOWRVwLIMaA2DOZiWd8SmhIAlW9n5lhLTnRUp+ffZcL9H
- WwoPHCkQz1A65cGAJAmLTCMaUXxCX8R2JgIB7G7/+jk1mzBBwOcIDkSiqtIaC99oInM=
-X-Gm-Gg: AZFdTZdXQrpnogkUNuSriSsEjwRxmdMl/LoBYKXEoYfbUPBgj0KnSj+TpY4rkYGCxKA
- e4WZZ0hfug3vVw0DIAui79nWgxG9Of2lU8jkR71OLcSOrW0FrHbETZp0n6quPtNuSKd+VRQACi8
- rhZJE0C81YUC1y5KC3JVWZ+QGND6FuqNuVHVbLfpY/44PQfQQGFHtdgKbfovSoTZ1a24RpJIIXf
- MuwxelXTpIzukuWp/sejEEcFtOP88qsOCZpGjTRC84TcVdUxxIk4Kw9GXRf7sjqK+QhjBEL4RYM
- O6bqdrEK5ofrwkLHziVD6+lRgGbWzpoVq/YTMxx4Irx721alXW0ZAD2aT1tBrJjm6F41SuMcXOp
- qB9jYrCmDBjOouxS6eYL1gx9cGBMFOIUitE5R8bfAlYgitg6ZErURzfu/2arF+M2474J1QHMqhX
- nwvsDunMNkCp3/i4IEBYZP+JELgIcRbuCitId+N4C+6q3CDMUTUpdmI62DZemeVAumXVwmCsDiJ
- jtoptPBigWta8uDdvVzQ4oBPIpCW0vYZDZyZByMqo1Wv2e+eWMBWy8r9W+kFWlP/k8aH0J/H2t/
- v8zgWlvf4rekeawR3bgqraJREOKfAUqgp0LWfY7iBdJ5LmTNrwS6WwUmGBaCywP5HN+AkvJifFh
- RP/0Q5MjWEFfoIv9D3d1sCqHQCHEReojbKK9hjmumR1zMouScvhEenQeaDA/aWeaEsPFRBfs=
-X-Received: by 2002:a05:6000:1ac6:b0:4ba:a47a:f21d with SMTP id
- ffacd0b85a97d-4ea7ad5ed2bmr2415361f8f.1.1797410136450; 
- Wed, 16 Dec 2026 00:35:36 -0800 (PST)
+ bh=L00WSZI6+yxL0UmaGCpDmSXVP559JB3ienBJfIhFBUo=;
+ b=QevBAC23dN8xOS7n3PEfT8hWekhzSLyFhmBUa22RBGImkkmdKYo8Ye9PaxErDBfosd
+ qg1Ngt+5b3aW7pjdg0LLbvJca3bzDFyUuVxH4U9o7NbPQpwgxpUj54IylcWw1Sa+yD9W
+ 1XzPnvS1NK6ia/KfpwZDSbslL29A91mCUSyS2VPpimRrgupjsN+Va7jJvItyGeJzfbrj
+ Ngys/hehifACoeoXuZ0qAWw1r7dAhtltPr7TiqWRrjEgo9GU6PAJ9G7kvwDprQNKMS83
+ iGr4R1NjxZsBodR+3PEY8JfMLzn3Ofiapy4ni9fx6t2UJ9Fa91nAjmlbZpVD0Z9I0NyX
+ SljA==
+X-Gm-Message-State: AB4q+uEH0h5jKbSKNvstXiJncLnFF3w6KOHrjtY3X8fEZEGeO0J0FNjU
+ FZ+AZyi7US67ZX28f7CXZjIs3CzYncyANnbnEsSeMnP+e+SnLluS37IBa5oA9w2u4AU=
+X-Gm-Gg: AZFdTZfJZULFlsoZkLlHyukbbgmER4npMmq0TQ49qUIUcwGtgjmiJDmkvd3RBaAk78l
+ 7kUSkTX2MkO/B09dDF2AyPkhyxJnYA2eHKH1ObGc7JC9wR86anVs/Ax1Oe6lXMIzT/1g10hKkIq
+ sk8t3fKxaTk0Y9p999uYmceGXdFB1hQue5Pwzho0SNIU4Yr6/dl3j1oUSZugG2XX+SdDoWCovJ0
+ sKmzm3ArDTdVuvufs8AyoHVKQgW4Z9c1cS9MLYa5D+OxP6vKCt2lPl70ck+KaVCmHFYOVyxuyni
+ /XTdDv8Wwb3o65EPyrBtk68891PPbW5cMyj812yZL867Mem9PGC/yDNGMT8LmJF9mp3kz06fHuq
+ fgIxRbLHMeT5AFQt6D0qhisZo0wdVUjhpDml7+SMsO+hZIYy2V5rw2niI7cx/1UXSkHn3RlTwvP
+ QpnCiX8bPN7XfEOUvccm/CpBtJBSeaUSvGIWE4s+iXjHIdgdbEr/rmluFatiuPlGiXG+d7Y5GTu
+ EHA7BVDtiLiw0cpiR2Eot7jUr7XdIKcNBdgdYxt8NIacdMi9HqI3MoBZ1xy/JynROmtwDQn95vZ
+ /Hhye3QZtaQJ2zgKyJHk4yK1rEDxAjTEJ8nJk9lU9Num0t0oxdsfj5DrKBBpQRVP4/6QocwJbIj
+ owurMBivWfGO2uqbePhU2YOx0+5FaDABUSGGW8OiuJpESMUfjSYYyzqMF/xJDzjNgGP4hWzoQiI
+ 4+EuywBos1yGcKu9Mw
+X-Received: by 2002:a05:6000:2dc3:b0:4e5:b38:b72e with SMTP id
+ ffacd0b85a97d-4ea5cea910cmr3969964f8f.52.1797410138453; 
+ Wed, 16 Dec 2026 00:35:38 -0800 (PST)
 Received: from localhost.localdomain ([156.202.134.12])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5be5ce08sm4058103f8f.21.2026.12.16.00.35.34
+ ffacd0b85a97d-4ea5be5ce08sm4058103f8f.21.2026.12.16.00.35.36
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 00:35:36 -0800 (PST)
+ Wed, 16 Dec 2026 00:35:38 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>
 Cc: Tom Rini <trini@konsulko.com>,
@@ -146,10 +147,10 @@ Cc: Tom Rini <trini@konsulko.com>,
  Heiko Schocher <hs@nabladev.com>,
  Holger Brunck <holger.brunck@hitachienergy.com>,
  Simon Glass <sjg@chromium.org>, Bradley Morgan <brads@mainlining.org>
-Subject: [PATCH v4 11/13] board: CZ.NIC: turris_1x: Make NVMe and SCSI boot
- targets conditional
-Date: Wed, 16 Dec 2026 10:35:06 +0200
-Message-ID: <20261216083508.51959-12-pepe.schlehofer@gmail.com>
+Subject: [PATCH v4 12/13] configs: turris_1x_nor: Enable CMD_UBI,
+ drop NVMe and SCSI
+Date: Wed, 16 Dec 2026 10:35:07 +0200
+Message-ID: <20261216083508.51959-13-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216083508.51959-1-pepe.schlehofer@gmail.com>
 References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
@@ -175,18 +176,17 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A Turris 1.x configuration without CONFIG_NVME or CONFIG_SCSI does not
-build. The NVMe and SCSI distroboot targets are listed unconditionally,
-and config_distro_bootcmd.h turns a target whose support is disabled
-into a build error such as:
+Enable CMD_UBI so that the NOR build can boot a kernel from a UBI volume
+on the NAND. CMD_UBIFS, which defaults to y with it, stays off. A kernel
+inside a UBIFS volume would need it.
 
-  error: expected '}' before
-  'BOOT_TARGET_DEVICES_references_NVME_without_CONFIG_NVME'
+Even with LTO, the ubi command does not fit into the 768 KiB NOR image
+next to NVMe and SCSI, so drop those from the NOR build. The SD card
+build keeps both boot targets.
 
-List the NVMe target only when CONFIG_NVME is enabled and the SCSI
-target only when CONFIG_SCSI is enabled, so that the NOR build can drop
-NVMe and SCSI to make room for the ubi command. Both defconfigs enable
-NVMe and SCSI, so nothing changes yet.
+Tested on CZ.NIC Turris 1.1: with the MAX6370 watchdog stopped first,
+the NOR build read the OpenWrt kernel from its UBI volume on the NAND
+and booted OpenWrt.
 
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
 Reviewed-by: Marek Mojík <marek.mojik@nic.cz>
@@ -195,57 +195,54 @@ Cc: Marek Mojík <marek.mojik@nic.cz>
 ---
 (no changes since v1)
 
-u-boot.bin of turris_1x_nor and turris_1x_sdcard has the same size and
-md5 before and after this patch (Debian GCC 14.2).
----
- include/configs/turris_1x.h | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+The default environment does not call ubi. The boot above used:
 
-diff --git a/include/configs/turris_1x.h b/include/configs/turris_1x.h
-index c05614950c7..3a2818d1904 100644
---- a/include/configs/turris_1x.h
-+++ b/include/configs/turris_1x.h
-@@ -71,6 +71,18 @@
-  *         define CONFIG_SPL_MAX_SIZE = CONFIG_SYS_L2_SIZE
-  */
- 
-+#ifdef CONFIG_NVME
-+#define BOOT_TARGET_NVME(func) func(NVME, nvme, 0)
-+#else
-+#define BOOT_TARGET_NVME(func)
-+#endif
-+
-+#ifdef CONFIG_SCSI
-+#define BOOT_TARGET_SCSI(func) func(SCSI, scsi, 0)
-+#else
-+#define BOOT_TARGET_SCSI(func)
-+#endif
-+
- #ifdef CONFIG_SDCARD
- #define CFG_SYS_MMC_U_BOOT_SIZE	CONFIG_BOARD_SIZE_LIMIT
- #define CFG_SYS_MMC_U_BOOT_DST	CONFIG_TEXT_BASE
-@@ -266,8 +278,8 @@
- #ifdef CONFIG_SDCARD
- #define BOOT_TARGET_DEVICES(func) \
- 	func(MMC, mmc, 0) \
--	func(NVME, nvme, 0) \
--	func(SCSI, scsi, 0) \
-+	BOOT_TARGET_NVME(func) \
-+	BOOT_TARGET_SCSI(func) \
- 	func(USB, usb, 0) \
- 	func(USB, usb, 1) \
- 	func(USB, usb, 2) \
-@@ -279,8 +291,8 @@
- #else
- #define BOOT_TARGET_DEVICES(func) \
- 	func(MMC, mmc, 0) \
--	func(NVME, nvme, 0) \
--	func(SCSI, scsi, 0) \
-+	BOOT_TARGET_NVME(func) \
-+	BOOT_TARGET_SCSI(func) \
- 	func(USB, usb, 0) \
- 	func(USB, usb, 1) \
- 	func(USB, usb, 2) \
+  setenv bootargs ubi.mtd=nand_ubi,2048 rootwait console=ttyS0,115200
+  wdt dev watchdog@2; wdt stop
+  ubi part rootfs 2048; ubi read $kernel_addr_r kernel
+  bootm $kernel_addr_r
+---
+ configs/turris_1x_nor_defconfig | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/configs/turris_1x_nor_defconfig b/configs/turris_1x_nor_defconfig
+index 35df37fbc70..c5aaf55a75c 100644
+--- a/configs/turris_1x_nor_defconfig
++++ b/configs/turris_1x_nor_defconfig
+@@ -55,6 +55,8 @@ CONFIG_CMD_EXT4=y
+ CONFIG_CMD_FAT=y
+ CONFIG_CMD_FS_GENERIC=y
+ CONFIG_CMD_FS_UUID=y
++CONFIG_CMD_UBI=y
++# CONFIG_CMD_UBIFS is not set
+ CONFIG_OF_CONTROL=y
+ CONFIG_OF_INITIAL_DTB_READONLY=y
+ CONFIG_ENV_OVERWRITE=y
+@@ -63,9 +65,6 @@ CONFIG_ENV_RELOC_GD_ENV_ADDR=y
+ CONFIG_USE_ETHPRIME=y
+ CONFIG_ETHPRIME="eth2"
+ # CONFIG_DM_DEVICE_REMOVE is not set
+-CONFIG_AHCI=y
+-CONFIG_SCSI_AHCI=y
+-CONFIG_AHCI_PCI=y
+ CONFIG_LBA48=y
+ CONFIG_SYS_64BIT_LBA=y
+ CONFIG_DDR_CLK_FREQ=66666666
+@@ -101,14 +100,11 @@ CONFIG_SYS_MAX_FLASH_SECT=128
+ CONFIG_MTD_RAW_NAND=y
+ CONFIG_NAND_FSL_ELBC=y
+ CONFIG_NAND_FSL_ELBC_DT=y
+-CONFIG_MTD_UBI=y
+ CONFIG_DM_MDIO=y
+ CONFIG_MII=y
+ CONFIG_TSEC_ENET=y
+ CONFIG_PHY_FIXED=y
+-CONFIG_NVME_PCI=y
+ CONFIG_PCIE_FSL=y
+-CONFIG_SCSI=y
+ CONFIG_SPECIFY_CONSOLE_INDEX=y
+ CONFIG_DM_SERIAL=y
+ CONFIG_SYS_NS16550=y
 -- 
 2.54.0 (Apple Git-157)
 
