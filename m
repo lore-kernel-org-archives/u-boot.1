@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85C59606A31D
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D7A606A321
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hmPEr/qK;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=O4EPJSDH
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=m0HHA2+p;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=mpB3+aFy
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 614CD60EB3;
-	Wed, 16 Dec 2026 11:33:57 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 432164110D;
+	Wed, 16 Dec 2026 11:33:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AFrgdpixCaTO; Wed, 16 Dec 2026 11:33:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8C7AD60ECB
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420825;
-	b=E2ru5yh7YtaeipiPoNLgHwtdrKFYGkGsNAA4xtuQc+8MaT1A4ijFKno8LcGLjDC8vbPi
-	 rEL+e7dvxFRygNmogMTp1H2lYQsyiipkWqEL8Oe3RJ/gxiwEHAxnJPGHIrkfOEzrted3a
-	 OhsU9OOtz8Et/+KMzsuoXX0w/P0+0IDkd9z7EVscJyEJCiSB6Fl7u42QaU3Gv0BadJspk
-	 iRBMYiB5tYRoErpVmLirU5z0RxtgWnGk2ijcBeEUq9zOTZRARTOQ/TEmhyWVn18zI81cc
-	 +ZfA/0V+FpDo1EmBA927CvLndONHJRkTMbFrYMk7vR84zPfuGBmYYI2XCEL8eG2qf2Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hbl-T5IRe3jB; Wed, 16 Dec 2026 11:33:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5F8A741103
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420837;
+	b=Q+upOLcg4d9khg/YmzktIJ58Yb8mkgYnoot9ezmbdboANqNm0wocrLVNqnAAgdFokS8b
+	 pooBfkrwVONbkyCOjZRnlOdVbHY3a4873i3/b17DI/JvnRiLTB9zqNa7oIFX0H6XEURhz
+	 OxjTjcC+uQerRdUR5JcZIbQD05++Fj+oElf+8F45GJSAsJb0rz0eLi8SHkgcX0la6eGuV
+	 RF06pl5g4fCOHm3Wusb0rhHUnm6XPp3oWfMMogjUgivTNQ+XHlhFG+tbPpRUjnQbi42Te
+	 XCB6b05JtaOlzkIMlsCssD1wD/e2k+vzlB4HZVlb5M8VCEjsw9cZ5VfDI+WX/ArnKaw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420825;
+	c=relaxed/relaxed; t=1797420837;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=zThY7NI8KmF3WXeV7fevNI8BU3GJnH4iMgUWz7lQAJw=;
-	b=SoZKhpQCnrVfo+bcV2lEGk9McH3zL57TP3qPwkQqusmaFu2g4dmTMqrCPuO4ExfeyVzs
-	 THliJvqnO9sFEdhrDCYDTyQKyCVTDp0GUz8wo3h9S6EetII1kDN4HfWSWM3+3sLe9IURQ
-	 UJJFzB/ZSoSUkmBi3LvdgfMHzdsBRY4mgsbuVEHW6NKWUF/jy/tbJS1hgLR8Pb03gHb02
-	 Ivr3+2MOuip6ZhGcMYxMJiccy9nsRUcPeODEtOPCoduYOkQBBrXQY74f1mltd1KgBGdFh
-	 VJpN+sHPjRDLRTwMw6YQsgBkPotIWuJ4gr5sSlGsDL6mIUTQ+6AtxsylRAZfYCjwnuQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=NE/lIKgu3sp3YG0/sADeEU3kLhDS4WYiOsU6g7IFV64=;
+	b=a9e/1IlxrsZDjVqZ2N5TW1M3rD6ni69r084UwCobSU2yAmUZdhTElavF7QxjCOxHeozP
+	 KQBoEjoJ0lvTeHDvS42c//VFGp+XekS1HvDia1Bycd8KBfLD4r1dfCHtOsVFIIdLb0X+T
+	 2kF6MQn8Fi/Xaalw3FXNW6UIqK5R2R7MrjLiNpeZ2gvfIm/HmUtMrYB3ZB0F0IdkYDE7w
+	 40ufjoGeWaNHxksG6kgA+8s88o7Beee6EZWptXMXITfXk/ZWlflYyU/bWG1GTXyGE8Kvy
+	 GUR65hYd+bBVMKh2u5m3XXIi8xosNp2f9uFRR2hZNfrgrLJaiCxoB7/iD5BGmtb5cSA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420825;
-	bh=zThY7NI8KmF3WXeV7fevNI8BU3GJnH4iMgUWz7lQAJw=;
+	d=lists.u-boot-project.org; s=default; t=1797420837;
+	bh=NE/lIKgu3sp3YG0/sADeEU3kLhDS4WYiOsU6g7IFV64=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=hmPEr/qKkElnFM4hSEVmSxEVz/pHVGd5r3ov3b5YwRaDEbnrDaY2LF0A2PhwpNvEZ
-	 1kwMpT/RMlbEPyYGYOKSWR/X54MnCydjBOY91FZD1HMwf8M6oxo4Fq9pGbKrAQmBWe
-	 b7TxPEA8O07WyXIVrXYU/EiKLE7RlENVp2HR7LrRWtL3GoW1jBk7spfzi9uhNj4Pr+
-	 PSmT2gsxBveFidrPeifxdjBpn3kKSaAD/RkX2hEdIfkLVL/sQm5ktqxNIbBz2kSUlc
-	 kXvt+MyCsKs007aKy+bS4eaNiUVIwAIrRuCuT89DdSv0VF/Zew84meQ9L1D0JhIyoL
-	 1tvcHByKSG+rQ==
+	b=m0HHA2+pzrx31+s37BX5wgaChl0uzvDJvwghL4bkwj3MeSLZ5mdaJlCxZYNYxD8AG
+	 V5E/vTXHTw0PeuAaLNzqzLRUpwtQNZujWv4vMYiZ9ee+9tckP46LcjevANPOp0koAc
+	 ImO5pXZLMRLasR0SZNU1If8mRnGWZLEYAgeYYrV2JzxoWOjIh8fvqJU0o/7XHLTuZN
+	 vAEi81HAx6jqybXRwy/nDDO3/CNVxXcRoXyyHeuwFBfuwwRKw9jSlJykoZ9L0+k7/u
+	 Rh+AKh9ysYcNJPZkpxZrrwoMRUR2L0q1423X9eIYc1ESLkzhamTeLwZS8ab1CkRXzb
+	 68GRvARixFcGA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8C7AD60ECB;
-	Wed, 16 Dec 2026 11:33:45 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 48FA04AB
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5F8A741103;
+	Wed, 16 Dec 2026 11:33:57 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D62FF1E3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 39DD0406B8
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:00 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id BC44582095
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ymoc5M_3tL_V for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 10:00:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4EB30406E8
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::634"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wAjSc7LQVRId for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 10:01:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AF7CF820E9
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::635"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com;
+ client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=O4EPJSDH
-Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com
- [IPv6:2a00:1450:4864:20::634])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4EB30406E8
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:59 +0000 (UTC)
-Received: by mail-ej1-x634.google.com with SMTP id
- a640c23a62f3a-c5664cc0120so18531966b.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:00:59 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=mpB3+aFy
+Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
+ [IPv6:2a00:1450:4864:20::635])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AF7CF820E9
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:09 +0000 (UTC)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c526b7c6d42so26086466b.3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797415258; x=1798020058;
+ d=linaro.org; s=google; t=1797415267; x=1798020067;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=zThY7NI8KmF3WXeV7fevNI8BU3GJnH4iMgUWz7lQAJw=;
- b=O4EPJSDHGlfz/+dEtIigYBjeQPHngyx2Uwi+NOyqnKTuytjcbWeTu/NbEBkbXbEbqx
- U8sa7f+bhBnavgKac12VdkXUmyiW9EJlioOA+52ZkWFVrNl2Hx0HLYMFqQ3/oymSaUak
- I9MPfC4hgU3lOH5pi2fPn03y6HfHyguxivlPDH7+IaALhr61rzCSdSU/KZZUDQNOm912
- BP4PhGVd2UhWcASz/1zRDl6DobP5fX6+FkCSVAq3qXlTn1T6UyJ80r/LnnmGJo1hRc/a
- 0kkUet8jrU/ODYjIRv42lrBX4YF0yTwyaxilsw1DAopqGs6c0mUwx8eAPgLQNk5o6unw
- AdPg==
+ bh=NE/lIKgu3sp3YG0/sADeEU3kLhDS4WYiOsU6g7IFV64=;
+ b=mpB3+aFy+7GIKEZKCgtxpuvGV9MGsPOkl4kgL9Vj72SAmFW653w1Ak8r8VPXB3PqPV
+ BS8BJkicgqii20rwFHRPIvmdb6CGcXn3nrogWVmR7X7dqgfIe52+HtbPcjpkvCp8vXcO
+ abNCnOW+ujWXZC0ZJyazyptHbWBUPkJV7a20OGpqGbR2m+HudPYPJiDhg+9zp0qikhFQ
+ A0whi/YsyTRSnqxUZx6TiykP1cC6rUqbs4Kg6IqNdunC8ogHH0XMvX174Zdyv9av0Pkh
+ 789XayzawubYHdyrbViJTq0jOnNbYxInSraaWjhpFu1qWNuVtFjwM+0w/XQ7k+Z86F4h
+ qHAg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415258; x=1798020058;
+ d=1e100.net; s=20260707; t=1797415267; x=1798020067;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=zThY7NI8KmF3WXeV7fevNI8BU3GJnH4iMgUWz7lQAJw=;
- b=Ns4acscOQgBImOtpgDARMyoPxOLuAndTTUNTqUhFYmqXAHa4rVcLffU4qC82bHO5m8
- aEGWBrPYSABxOU5Y40wgs/5CkajNQC83Ovs1xuPBq2tHJgE0WGDuT7FSuecrlkRIug9y
- 1vgJMHuMCukEibtWma1fBabZUBLsHCqZpSz0Dv627ckPwn+ha9uM++Bbo0eBt8fszMBG
- fTZTeE+ktPbHw2ejB9jcbn5uIOj5jh6/oRZzPggSSuplO83eTs+8MnualpTtJdyXk4kH
- JmH9FscBFVp4xKsc+9baH6/RLK7IBfimhHCX5IJ3jKeUeJHaagsOcrF+Q5PrS++qeHp2
- ZWNQ==
-X-Gm-Message-State: AB4q+uHHncqQez6iGFWY/tlgCxl4x6Fp+I50cyeCPUgkCprnQ+JpXXKi
- Uldq5Xl8sDXmm7aUMKpD9WHVr8XoI00npNlpzdoRk42cYor4sCbal/YdRxAkt0Fhp1DsGL9/IkZ
- +43I2
-X-Gm-Gg: AZFdTZfXKBEHRsoYITwXHodhgF6HCg9W4tpG7ogoGyd+y/tN1XXDid7YgBImC/AEoN8
- 9fBYluRW2iwnhuhcwVIHbnYTJq1w5c+WOLxfFPwZlHIqaRm+219Fs2XYvPl4+SO7oDPPL79jmBc
- LtwY5X3OOgCnS1YfK9UB/crlveLXRr/cgNYvmFzKrC9NRA+y47i5OtDddCkqFPwrygRSKuvoT0f
- dMQwQ+Og9cqcNZNFKLu7x6PvCVSZYi9ndrSaFF7RhnD2ftayWyucnpTbJFabj3OkxVzm2ezvMoQ
- 5wzlRgO98E66Pm4Nd7F3maDBnnkjimO9cW+XUe2pJvUthQjA5j/gcEXS0+zrYPC7/Cj7qvalJUk
- 1AE4cTJyX6Sj1VhGXPi32MYekmOTClujeBVuEm7tatMNkg+dUHykIL86YjhEI2KTEN4EiV3wj5X
- wzsRx2ifhrRwyW+g5+WNQVHaDZ6yg8iyl4+mO3kGKjMZ6HfJVgQg4oGxJLOAKNOn6Cso02NxuVp
- O5w1M/6D2AaehaQsucjeIkPRmTUbKMJPY+dKrrsO5BkHXusHMlsNtPO+1Wb/Xmeg3di7ix8i+DJ
- 8usp0d6LtZt/DqYeTvO1hvC8fiDwb4YulZH4Fypz15gSlUTFLRuSZCyUGYdsjYlnugwY2nc+1y0
- vfeqhBcO1bDhNzY+auTtLxuYmSZE9GuA=
-X-Received: by 2002:a17:906:25d5:b0:c55:7408:53db with SMTP id
- a640c23a62f3a-c566e20717fmr188089666b.0.1797415257347; 
- Wed, 16 Dec 2026 02:00:57 -0800 (PST)
+ bh=NE/lIKgu3sp3YG0/sADeEU3kLhDS4WYiOsU6g7IFV64=;
+ b=l/ObI2uyqlHpIB9GcSTgjFzFiii/3ziksZuZtpWF+nKxCRFa1mOIkdS6YcdPHW0la4
+ 4hqKMHzSa+d8TyyUh97cSpKRtUQ2zYQsAwqCaN0aHLnm2YkPnj6t8wnTG/g27oBhzVtl
+ XniP+fmcx10i8jVC9vawkqeBSvF89YQ5XCgFtPVws1j6AL3uDRx193mtwqBsl2s4LQp4
+ Xxv3+f3v/XxKdpfsqjX5Adt8XWzKJDVdby4ozFrA8Q3WmpozKB1BcpSR0AQ7W+uR2Wpp
+ q7WCJ8KdsdIaVOW5c41FcboiYI90uRK2QQXlYkPa3ORyRNd6BFafHaLGjP+BUMEuzKZc
+ asJA==
+X-Gm-Message-State: AB4q+uFT52g9mF0W4shIEIP2djFJPjZ7rx+Rhje23D4Q1fdPh8W/FOzl
+ 6Wn5AT5B3BmzmtF+PGglz/v+tW1m5TduHNBoBtTJxIqyHF1H2uuyDbgLsgh8+Jw3yncbdDOD4qE
+ n9/fZ
+X-Gm-Gg: AZFdTZePnmL8y2lwp7c/pIodxlGPMkQTdzMCRCAq6rVTdlMFOiOyCqZbuqJw9GPpo2X
+ MR+fDRgyhh6BLoaBKGFyr5r/qbNaL6txoyneKHrDfWA3nFXZ9lqh7ehzfGvAtFySM8KDigtsW0H
+ VU7mdwUUUWDSuqYN6mOB9oiKbi+sEsbt/0TVfACgNoH5wxdwhU9jxmbO+BhIomlKiijszpQhIIH
+ X3oB3tVo31P+wV9L6icTDoGjT63RkbnBdY5og8+RwiF59jP0Qv2U2BoOO42yeHe+UcpPmjoyOTu
+ PEjqZnDD3HZzRGz7qLDbCT1rR5pgbQFkHuJ5DAYJrx/CZGlqOo5/JAXpQJRSVFgUKyowlHFSnly
+ hWT+zCLVIHSkd231imtxzqjCUQTZ1jtKKZDlGGP7X0/yVvZqwsCq57b+QZi5WrOC6C5331LJzhM
+ oKl7rMgL60xS8OAOkd87zumXqx06Gr/LiYKZLzXN4vFY9NV4CZIWeKEvnwAUuOeWXcq4RLR7/mc
+ +hIensx608C0Nf3+VSx8QcqBb6s2nHXFY8ZQ5zrVLIKGtCW06uRc2NevpKehCssLpa2rHgeWjxV
+ rMuaeWi2FYiuBaNsFXr/iruAzG8PdggfXb0u3CYQhtrZ7WxYrUMHlp2APbpHeJhi0xe8Iod6t1I
+ rNOejRGMJCGB4G5VucovFIOJv+ZjkSvA+HhPQMvtcTePHUh0a1WwO
+X-Received: by 2002:a17:907:7848:b0:c51:4fd:1aef with SMTP id
+ a640c23a62f3a-c566e5cf8b2mr198537566b.2.1797415266961; 
+ Wed, 16 Dec 2026 02:01:06 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670f17920sm62937166b.84.2026.12.16.02.00.55
+ a640c23a62f3a-c5670f17920sm62937166b.84.2026.12.16.02.01.05
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 02:00:56 -0800 (PST)
+ Wed, 16 Dec 2026 02:01:06 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -139,12 +139,10 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  jerome.forissier@arm.com, dlechner@baylibre.com, anshuld@ti.com,
  sjg@chromium.org, Thinh.Nguyen@synopsys.com, mkorpershoek@kernel.org,
  love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
- Anders Roxell <anders.roxell@linaro.org>,
- Jerome Forissier <jerome.forissier@linaro.org>,
- Jens Wiklander <jens.wiklander@linaro.org>
-Subject: [PATCH v13 12/33] usb: dwc3: adapt io.h, the Makefile and the TI glue
-Date: Wed, 16 Dec 2026 10:59:38 +0100
-Message-ID: <20261216095959.2079218-13-anders.roxell@linaro.org>
+ Anders Roxell <anders.roxell@linaro.org>
+Subject: [PATCH v13 19/33] usb: gadget: ci_udc: set endpoint capabilities
+Date: Wed, 16 Dec 2026 10:59:45 +0100
+Message-ID: <20261216095959.2079218-20-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095959.2079218-1-anders.roxell@linaro.org>
 References: <20261216095959.2079218-1-anders.roxell@linaro.org>
@@ -168,143 +166,88 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drop the trace calls from io.h and bring back dwc3_flush_cache() and
-dwc3_invalidate_cache() from the old io.h. The gadget code uses them.
+The resynced epautoconf.c matches endpoints on the caps field, not on the
+name. ci_udc never fills caps in, so usb_ep_autoconfig() finds no endpoint
+after the resync.
 
-Drop the linux-compat.h include from dwc3-omap.c and ti_usb_phy.c. The
-restore commit removed that file.
+ci_udc keeps its endpoints in a static table, so set caps and
+maxpacket_limit there instead of calling usb_ep_set_maxpacket_limit().
 
-The Makefile stays the U-Boot one, since the kernel one lists files we
-do not import, like dwc3-qcom.c, host.c and drd.c. Build gadget.o and
-ep0.o as part of dwc3.o, like the kernel does, and sort the glue
-drivers.
+The names say what each endpoint is: ep1in-bulk, ep2out-bulk and
+ep3in-int are fixed type and direction. Entry 4 is the template for
+ep4 and up, those are free, so let them take any type and direction.
 
-Co-developed-by: Jerome Forissier <jerome.forissier@linaro.org>
-Signed-off-by: Jerome Forissier <jerome.forissier@linaro.org>
-Co-developed-by: Jens Wiklander <jens.wiklander@linaro.org>
-Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
+Tested on an i.MX93 board with ums.
+
+Suggested-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+Link: https://lore.kernel.org/u-boot/87v7az6l03.fsf@kernel.org/
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 ---
- drivers/usb/dwc3/Makefile     | 11 +++++------
- drivers/usb/dwc3/dwc3-omap.c  |  2 --
- drivers/usb/dwc3/io.h         | 36 ++++++++++++++++++-----------------
- drivers/usb/dwc3/ti_usb_phy.c |  2 --
- 4 files changed, 24 insertions(+), 27 deletions(-)
+ drivers/usb/gadget/ci_udc.c | 29 +++++++++++++++++++++++++++++
+ 1 file changed, 29 insertions(+)
 
-diff --git a/drivers/usb/dwc3/Makefile b/drivers/usb/dwc3/Makefile
-index a619cd374fb4..e0b63791c321 100644
---- a/drivers/usb/dwc3/Makefile
-+++ b/drivers/usb/dwc3/Makefile
-@@ -3,16 +3,15 @@
- obj-$(CONFIG_USB_DWC3)			+= dwc3.o
+diff --git a/drivers/usb/gadget/ci_udc.c b/drivers/usb/gadget/ci_udc.c
+index 9291cf9e61ef..26c683448f4a 100644
+--- a/drivers/usb/gadget/ci_udc.c
++++ b/drivers/usb/gadget/ci_udc.c
+@@ -121,28 +121,57 @@ __weak void ci_init_after_reset(struct ehci_ctrl *ctrl)
+ static const struct usb_ep ci_ep_init[5] = {
+ 	[0] = {	/* EP 0 */
+ 		.maxpacket	= 64,
++		.maxpacket_limit = 64,
+ 		.name		= "ep0",
+ 		.ops		= &ci_ep_ops,
++		.caps		= {
++			.type_control	= 1,
++			.dir_in		= 1,
++			.dir_out	= 1,
++		},
+ 	},
+ 	[1] = {
+ 		.maxpacket	= 512,
++		.maxpacket_limit = 512,
+ 		.name		= "ep1in-bulk",
+ 		.ops		= &ci_ep_ops,
++		.caps		= {
++			.type_bulk	= 1,
++			.dir_in		= 1,
++		},
+ 	},
+ 	[2] = {
+ 		.maxpacket	= 512,
++		.maxpacket_limit = 512,
+ 		.name		= "ep2out-bulk",
+ 		.ops		= &ci_ep_ops,
++		.caps		= {
++			.type_bulk	= 1,
++			.dir_out	= 1,
++		},
+ 	},
+ 	[3] = {
+ 		.maxpacket	= 512,
++		.maxpacket_limit = 512,
+ 		.name		= "ep3in-int",
+ 		.ops		= &ci_ep_ops,
++		.caps		= {
++			.type_int	= 1,
++			.dir_in		= 1,
++		},
+ 	},
+ 	[4] = {
+ 		.maxpacket	= 512,
++		.maxpacket_limit = 512,
+ 		.name		= "ep-",
+ 		.ops		= &ci_ep_ops,
++		.caps		= {
++			.type_iso	= 1,
++			.type_bulk	= 1,
++			.type_int	= 1,
++			.dir_in		= 1,
++			.dir_out	= 1,
++		},
+ 	},
+ };
  
- dwc3-y					:= core.o
--
--obj-$(CONFIG_USB_DWC3_GADGET)		+= gadget.o ep0.o
-+dwc3-$(CONFIG_USB_DWC3_GADGET)		+= gadget.o ep0.o
- 
- obj-$(CONFIG_$(PHASE_)USB_DWC3_AM62)	+= dwc3-am62.o
--obj-$(CONFIG_USB_DWC3_OMAP)		+= dwc3-omap.o
-+obj-$(CONFIG_$(PHASE_)USB_DWC3_GENERIC)	+= dwc3-generic.o
-+obj-$(CONFIG_USB_DWC3_LAYERSCAPE)	+= dwc3-layerscape.o
- obj-$(CONFIG_USB_DWC3_MESON_G12A)	+= dwc3-meson-g12a.o
- obj-$(CONFIG_USB_DWC3_MESON_GXL)	+= dwc3-meson-gxl.o
--obj-$(CONFIG_$(PHASE_)USB_DWC3_GENERIC)		+= dwc3-generic.o
-+obj-$(CONFIG_USB_DWC3_OMAP)		+= dwc3-omap.o
-+obj-$(CONFIG_USB_DWC3_STI)		+= dwc3-generic-sti.o
- obj-$(CONFIG_USB_DWC3_UNIPHIER)		+= dwc3-uniphier.o
--obj-$(CONFIG_USB_DWC3_LAYERSCAPE)	+= dwc3-layerscape.o
- obj-$(CONFIG_USB_DWC3_PHY_OMAP)		+= ti_usb_phy.o
- obj-$(CONFIG_USB_DWC3_PHY_SAMSUNG)	+= samsung_usb_phy.o
--obj-$(CONFIG_USB_DWC3_STI)		+= dwc3-generic-sti.o
-diff --git a/drivers/usb/dwc3/dwc3-omap.c b/drivers/usb/dwc3/dwc3-omap.c
-index 4b219c35eb35..9de8ecff3adc 100644
---- a/drivers/usb/dwc3/dwc3-omap.c
-+++ b/drivers/usb/dwc3/dwc3-omap.c
-@@ -25,8 +25,6 @@
- #include <linux/usb/otg.h>
- #include <linux/compat.h>
- 
--#include "linux-compat.h"
--
- /*
-  * All these registers belong to OMAP's Wrapper around the
-  * DesignWare USB3 Core.
-diff --git a/drivers/usb/dwc3/io.h b/drivers/usb/dwc3/io.h
-index 1e96ea339d48..23bf1f1b43a5 100644
---- a/drivers/usb/dwc3/io.h
-+++ b/drivers/usb/dwc3/io.h
-@@ -11,10 +11,10 @@
- #ifndef __DRIVERS_USB_DWC3_IO_H
- #define __DRIVERS_USB_DWC3_IO_H
- 
--#include <linux/io.h>
--#include "trace.h"
--#include "debug.h"
--#include "core.h"
-+#include <asm/io.h>
-+#include <cpu_func.h>
-+
-+#define CACHELINE_SIZE CONFIG_SYS_CACHELINE_SIZE
- 
- static inline u32 dwc3_readl(void __iomem *base, u32 offset)
- {
-@@ -27,13 +27,6 @@ static inline u32 dwc3_readl(void __iomem *base, u32 offset)
- 	 */
- 	value = readl(base + offset - DWC3_GLOBALS_REGS_START);
- 
--	/*
--	 * When tracing we want to make it easy to find the correct address on
--	 * documentation, so we revert it back to the proper addresses, the
--	 * same way they are described on SNPS documentation
--	 */
--	trace_dwc3_readl(base - DWC3_GLOBALS_REGS_START, offset, value);
--
- 	return value;
- }
- 
-@@ -45,13 +38,22 @@ static inline void dwc3_writel(void __iomem *base, u32 offset, u32 value)
- 	 * However, the offsets are given starting from xHCI address space.
- 	 */
- 	writel(value, base + offset - DWC3_GLOBALS_REGS_START);
-+}
- 
--	/*
--	 * When tracing we want to make it easy to find the correct address on
--	 * documentation, so we revert it back to the proper addresses, the
--	 * same way they are described on SNPS documentation
--	 */
--	trace_dwc3_writel(base - DWC3_GLOBALS_REGS_START, offset, value);
-+static inline void dwc3_flush_cache(uintptr_t addr, int length)
-+{
-+	uintptr_t start_addr = (uintptr_t)addr & ~(CACHELINE_SIZE - 1);
-+	uintptr_t end_addr = ALIGN((uintptr_t)addr + length, CACHELINE_SIZE);
-+
-+	flush_dcache_range((unsigned long)start_addr, (unsigned long)end_addr);
-+}
-+
-+static inline void dwc3_invalidate_cache(uintptr_t addr, int length)
-+{
-+	uintptr_t start_addr = (uintptr_t)addr & ~(CACHELINE_SIZE - 1);
-+	uintptr_t end_addr = ALIGN((uintptr_t)addr + length, CACHELINE_SIZE);
-+
-+	invalidate_dcache_range((unsigned long)start_addr, (unsigned long)end_addr);
- }
- 
- #endif /* __DRIVERS_USB_DWC3_IO_H */
-diff --git a/drivers/usb/dwc3/ti_usb_phy.c b/drivers/usb/dwc3/ti_usb_phy.c
-index f0ecdea958ae..f1ddc0086945 100644
---- a/drivers/usb/dwc3/ti_usb_phy.c
-+++ b/drivers/usb/dwc3/ti_usb_phy.c
-@@ -27,8 +27,6 @@
- #include <asm/arch/sys_proto.h>
- #include <dm.h>
- 
--#include "linux-compat.h"
--
- #define PLL_STATUS		0x00000004
- #define PLL_GO			0x00000008
- #define PLL_CONFIGURATION1	0x0000000C
 -- 
 2.53.0
 
