@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16858606A320
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:34:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 207C7606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:34:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mWKnKah+;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ot/2YnJ7
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=HUKJY0A8;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rzSU6avw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E62BF60FB7;
-	Wed, 16 Dec 2026 11:34:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E896D822E0;
+	Wed, 16 Dec 2026 11:34:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id goYNbkOErDHd; Wed, 16 Dec 2026 11:34:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1F47E60FA2
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420841;
-	b=Nn6VmgppPNgK9BPqUXZi8dF2yBWK0gwH2Ti7O976Qnm17I8ss04HzJgzotj1FRrVZZxU
-	 I6nEEiFucWmQ3wffQQLln/v9rvU34E5i6g+MXPNRdbZRalS8ZoLhoYUqns4CtoYc+v8uX
-	 FbukFC1ui2THUlXMAXHFN+F8xwsl5SxNE4IQr6Fx6hEw8lOkQUJXzh9ETTpw1Tf7qnXMH
-	 tnZ4hu6gxUhp4SDkwDDIqUIE+2KOYivQQfbIGZSBwN77RNTOiXyaPUGFe1WV4+Qxr1bIk
-	 PAdzzNbRvZCZhEbQnyNM5GchoOGqWi4G/51GKq6P8xd/b6cb4oIIExveOjfRklpPXlw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rVjKlHKI0UcS; Wed, 16 Dec 2026 11:34:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8ED0F822AF
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420833;
+	b=io5yt8G5zG3cle2Ros5BKdACjQBPVRpHs9jU1NaOTg6DoItATvDGIzm/kb6TzrCI5BOx
+	 GAtQb1HJ7yrWWZgMGsSjYdt/meimuIghNa2UuZk9FsuPktku0XaHX3uI1BCldaDCs1mv+
+	 q9QRZre8wzrlYPwRPn1xRKiV+mi1C3z3P5JASOXhZ1QMpPdIOiWF1TFZCu9fJJ79EZ7/U
+	 fmZ94Q+2bcKxgm5jbsBl9rk9VnT9N4ov74QocWGekmeWHOm9Z4pWCTGLlvf8X1oIwq8Ah
+	 5hK6EutGvroI/yqaQRnhiy2aIWJxqIZKRUz0Iv1xasSh6g2UDaB55ywUZ72w4Xi6ZHw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420841;
+	c=relaxed/relaxed; t=1797420833;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,107 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=JQ5JXGpsgc9JiAHhsZ+YhMT8PtVuHGdBVHAssy2e19I=;
-	b=cQD4Rq9jLvzOfC37c8UdA70wA6w4jcJFzquU37ES1LCdyVENkaOBjFQJx/TnJDJnMD/t
-	 A+blnrZiWFVxmCMJ9+kGC8wRBpcr/rCcUMMVJ0T+OJZTk3WyLzSaSUzY90mnRvq9qPD77
-	 lS37E2yxFYDLpEvCtnciXKUM1T4FIoeFjWNXGRdCzsJJjqY2rM2BMq5zQvLpNH46pYWEw
-	 OgKVsgaXwcjSPyXRmkMwvn1TTqCtkr0WqyBcDgFXQv1RS483bLHCoXi2m5wSQabxMKJE8
-	 H6f3T8zn8XYtfxPSRxtilJ6L5P65SxFvUbtzhlut55DG0GnoiKgPsmM11ccs4E0J4oQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="Ot/2YnJ7";
+	bh=OmtbFglGxLuoS/KV3BeL7tNdBPB+WwSh76NuHbsZqkA=;
+	b=JNiu+irkV3Y1V6gJn4EOk5g7O88O63B/QiCsbsHK8l3TDw7jzZP0/mmVgDXRo7n7K2pN
+	 xRd/VQhlk0k3CXfvBDkSAzF0OBQgt1kdukbrn/gfItFUVe2wVMMNJgYhzUfzZXec6gJob
+	 r/ZrIcxSnWz5S3aDjfuxWg7WL0eluI8bTgFeavW4eW0T1AGx44/ce2djOQ++tMRqK/mG1
+	 nD60BuNayp3Xj+1zJ3HGsWFGrn11V64mmBeqw7yDGivsRgYVcfNd5GBJTNlT6MDQGl4Q7
+	 57cOPTxbxLqZNhO7HJjPfx1xlrEcmrQ2QicAzz79q8hBa0I6FnRxTlu3BZ+yv1KYggg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420841;
-	bh=JQ5JXGpsgc9JiAHhsZ+YhMT8PtVuHGdBVHAssy2e19I=;
+	d=lists.u-boot-project.org; s=default; t=1797420833;
+	bh=OmtbFglGxLuoS/KV3BeL7tNdBPB+WwSh76NuHbsZqkA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=mWKnKah+DKD9E2R2ZxvhhXzsMym+14xP5BSKRc8Pos5mgnCtXnk7PWXlndxoZ9quF
-	 ImjWOZTUd3GbAkav1cwRliBaGckRAoBXpb+7HoL65ZjDtoaZe4oTph5DkorIduv23e
-	 KSv/U6a4h+0Mq8tiCzTEOuq46vzIm2tf6zB5CTg8Q0r4IYZ1jrIJqhJlgt8LXcWmTv
-	 eQ1LOeWsdM9KatxZu2pHrbQiUeWDTnhQl1EtFreZPhNYfy2NB4r2Dd/J71cFv6+8aq
-	 XCFcyOoBgOEuahSNXw8ZJQsc6TmjsJ/9D+Ij35vsDK4+aj0qsv1tMJDtBay5eqYjHi
-	 EbS24vA04CTeg==
+	b=HUKJY0A8CxOq25LdEOk4z+XDmr4Sr7XRJACX93fXXbpPTQ/7zM8D7JmSt82oxN4m/
+	 uD888Q0humcpvCEqMEhdaMfiwc83UiBostIm0w49GQqh/UcrPklnVIMZvHfdXAFCGP
+	 4+QBSdkCWpLTlzpi9YScx13uCVcW25XSVnirKrwOCKxu47hpiPYWiZgrf/FdurIZbD
+	 og+ut4g7Al5NeDzZnwqRr6zDOmWIyzaC8vXogJBEZwTetLmLdpbE9xh3QAK4f1QPi8
+	 QqLDPx2vR99sERAo/rO2pgxLGwH0IswIxm1OYT+j22QtO25akoAd1MkFdeUYhV469Y
+	 QDt/+qhtJEzoA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1F47E60FA2;
-	Wed, 16 Dec 2026 11:34:01 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0E7A01E3
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8ED0F822AF;
+	Wed, 16 Dec 2026 11:33:53 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 86730111
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 009D960AEA
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:47 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 77F7860E3E
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id l9Tt8QaJ0wN9 for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 10:01:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8FE9C60E3E
+ id F8GQ8iDz0EBA for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 10:01:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DE3FA60AFB
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::631"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::62b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::631; helo=mail-ej1-x631.google.com;
+ client-ip=2a00:1450:4864:20::62b; helo=mail-ej1-x62b.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=Ot/2YnJ7
-Received: from mail-ej1-x631.google.com (mail-ej1-x631.google.com
- [IPv6:2a00:1450:4864:20::631])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8FE9C60E3E
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:45 +0000 (UTC)
-Received: by mail-ej1-x631.google.com with SMTP id
- a640c23a62f3a-c55f18343afso21780666b.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:01:45 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=rzSU6avw
+Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
+ [IPv6:2a00:1450:4864:20::62b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id DE3FA60AFB
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:01:06 +0000 (UTC)
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-c558b4e6057so27628066b.1
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:01:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797415303; x=1798020103;
+ d=linaro.org; s=google; t=1797415265; x=1798020065;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=JQ5JXGpsgc9JiAHhsZ+YhMT8PtVuHGdBVHAssy2e19I=;
- b=Ot/2YnJ7cuSwvp5sGodvCvFRyMEnfxsSN1tKK/qa5M1GHTVVYjsr7zC2g/VExRtBGR
- 78h2uMXh4Q1/yxFpFLjUFLY0IuUsLqDiLXEtL/k2vgB+BAd8OSJars1NdZYgm9F+sw4h
- +xeveNVF0bGiaN/cANi9UGGm57qhwd2knl8judDfbDitpoT4cLsT7lWgMbVycvuB7Pgd
- j8+FLrhsZIT0EUjufmE99Scn/rLRQCYvIYrV98D2rGLcCOQEBwbqi4ElEpLJJNE+HevM
- gyH4wBqAGS5y2RXyiCXkCyN88N/vQqC3avxUMCn9Z7uZRINxhp2T5Dlw/UeXQso81WWx
- Am4A==
+ bh=OmtbFglGxLuoS/KV3BeL7tNdBPB+WwSh76NuHbsZqkA=;
+ b=rzSU6avwc4CuviP7LH3awU2obBE1pBCTifeZWgd18tOuN5qrTyyoJ2q8i2eiWmrWSO
+ fb4NaWko+P0vqGmvUvulhyDOfKxk97zERbEsAi8Vge+xP551ULFpt/0bbjnPkcW91EyO
+ iiaMNvEVZ7uhb4z3KxYwes6fDXVzX32wAZCmGRXnndJ/yyjt7qmmN5wgOl1+faczZ4zF
+ V11j/MEzDM1+tCXtY5ZfWLU9a73+4hGhkPiNQfpqXHUQ1hEd/FJq3IrTcw6dbYxVUFPm
+ S+cExbFr4/wXA24YmT7B8Te7szEAek0erpo8Gu5ymdzIUn53A/ZkHbO4bZJhbkLL0ovW
+ UfvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415303; x=1798020103;
+ d=1e100.net; s=20260707; t=1797415265; x=1798020065;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=JQ5JXGpsgc9JiAHhsZ+YhMT8PtVuHGdBVHAssy2e19I=;
- b=k6RgqfFrIV6qezvE3eCROFGv9Vw3+0ki8BzI+rYKcgw/u3f0Kb2Pmi5HBCjr1bJYY9
- D6GsqfTpBFKBKkbVzLT1ENtj2ik4kQvhQh+FcVAD1lXHq9nN/SjIv0mB09Hj2sOQzvqz
- S8FyG8vV7/sqiHDWKD5oH522sLVcg5tO9PCBrT4DWBvRaiinOTQ4jsp9R/gV3/pLdbBK
- nfF2QO4NHP7wR3SxHAfAj9EkCuw3ylI6k1mTzqdPaKX1Hrr7ICRXX1eLNGdh79VF2Pqz
- jhuZbO3pyas3nC+zWnXB7vC/7ZIDE5RNhoZZkSiGvLScvQQh4l1kl/ii3va7Pfx+gxj2
- iUWA==
-X-Gm-Message-State: AB4q+uF/QO0GFo+TtcrGqaCHKRm+X8yDnYV94fLszom2JK82NyMhhkv6
- A+o7Wf3cV3jNjeLqrgt96GuW4s90liZb/gmGDdduLS5kvLLZSNAVjwbM/Wqw0XVtsweN+kVuV4W
- 2xk3t
-X-Gm-Gg: AZFdTZdLbs8xdHdpH19vEOcqbc2FuQIGyeiKxgnyZ9sjfIMOa+CoUKyXcBI2fHoNSlM
- vj/qFjCKPsM8eodXVIAT1TqLTWN6Zw65g4ZZjN18R5rnZ1Rp98c4BKUeI/KQoWxHxAZbxXsEWOO
- bvK4lFLG3Q+yISlxzMveRjqLXj57kzXuP7YF5boCDND//LRg6AXop1SQGhZn6WhYEiMkMBoQ4uW
- TIEojJmOxdat6ERXfzqwKUVJKWaIZTsexVvfi4RrN5px/a7hre8Htad6EyYmBZwhangvhIw94mR
- v3u8NSJ9rbS1IJX6NouA5i6OmBSyb71TbM/1piV56o+z0iRmt8KlGw7nQGG3c5SdoOLDNTmY4Td
- XMRt7hnu1nGxFl0IRuaH28k3SNvjibzC3OUuYZ3XoTEPGHx1HLfUVo4K7Yhei67iVjEYtL1W4IE
- JdtiNEfu3NNZ/PUXQOkOLUsJytQEXvrQ5aLVoaTq8I0Ix9te4M1tSzeX1Og3NDdTYL+rpAEOMtr
- BtHyQ3CbuirnW1/Kr103RGkyCauQMHOIh3i1UbmWX1j/IPnLl6mUJGucq6aBWLHqasBA0Rp3jsG
- eAZzpt/Z30JCO985WABwM+l5YD0dMk//m96uciOYKfQ6V12Lk11FOLrU+TnjSBcmj1f0c/q1eHq
- /gxGHk9U312790GZMpwPpdIAC5dXzfG4=
-X-Received: by 2002:a17:906:52d4:b0:c40:5ee3:8694 with SMTP id
- a640c23a62f3a-c566e75a968mr199098366b.4.1797415303215; 
- Wed, 16 Dec 2026 02:01:43 -0800 (PST)
+ bh=OmtbFglGxLuoS/KV3BeL7tNdBPB+WwSh76NuHbsZqkA=;
+ b=qe49h1gOGeJKdlh4s47pfo+TqplhDKKrk0ZBhu5ZlThrOaLod5tuoOALwBUyHekBCc
+ SXscsNfWUZcDQNxvduRj091q+vYE3HuWKBN+luxQpewqmYaGNAsWaeMCBzqPYu45++Lx
+ IAfiQCBTv6WXxV8H7qn+QmycnQrx6GTo7mbL+bIY74q7Hfjx5ukc857ClpNBtYTn+SaP
+ EG3QGBKtgPKc953fAVpRTZYlZqWOBvWI1wE12K1IZxS02CHtSvzh5Wzc+I2zLmgRwkjn
+ vrB2I/mXRGGnSImm+kvF1TXNjIUzPyg7VjVaLY3AdQNQgW7XCQYEJkENjdJeV224pDoK
+ VkhQ==
+X-Gm-Message-State: AB4q+uGLZioUtJhL/vGIruUg3hGJe/LsYJ1r9YW9AQstdq5WoX9n00VJ
+ CYCoWGtMvcuzoFa0Mw2lElDBzglr0B0zN77QJ1A+N9qp+XaVPJaSQWqYQDNeRv0dyHLN/qErAEk
+ Z2HwZ
+X-Gm-Gg: AZFdTZcr8EhAwIYrXxmJ4k2XwkFyUU8S7qwadHviQnySvb0ZWBuDg5rAX5Qhxe7ud98
+ jhACRuURhpT/Uehz4k+0XtDnkIGA7NuZOVGXdEV5Frb/JC6YTZRA66217s7N6d7OR3uqSb35Qqx
+ LWJk7GVfTbw5ZANG1fTfQwhl8MIOou/Ki/Pdv56IR5Tf4vgYVjaUqjKcmcNXYkTfcucKaIcYCnH
+ pOzTht9iWAFt8b6qO0/jRW3Lwtr/DJxC0UP+kug/sdfbcjtbKIPyS+WrKBWtB+wVZNuv+6Cvtw4
+ I/FS+YH1KF1z1mm3PUkJtUCeMi02gtDxJ40e9jBMrKatLsZocKKiPUIBfWTmLoNHeg2YrT14u4g
+ ITeWPI80aGs4IRDKB4VjookGWNM5ZpvL0p10ylMg/7vv4w5y2fSA27Ft/JkTeDNTfdGEKrF6eFX
+ BL5mbBET2iQjC/oBNqGSpkHTOoWx631OatE4VA0DCy76enGdSiO6wQaEK83leeg2r65zBRbfTnO
+ 5sshPytPkK7S1xZF7BI43x1XfUnCSp6Nq7r88aNO4mAes4uTcOnOIqF440ztA+LeiamAdiJvZT2
+ Fiv/kXKzWI0ffRqZLoUp499HxM32xYJk5qdfQaywaXWBqnaUGrLzjqd3t9dGY8fd0zt4ahcXR4p
+ YBpf5Bv/6WoQ4NsSIVV5ePgM6ioB0PCJw
+X-Received: by 2002:a17:906:511:b0:c55:738e:ef08 with SMTP id
+ a640c23a62f3a-c566e1fb844mr187455866b.0.1797415264283; 
+ Wed, 16 Dec 2026 02:01:04 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670eb1b43sm63479466b.41.2026.12.16.02.01.41
+ a640c23a62f3a-c5670f17920sm62937166b.84.2026.12.16.02.01.03
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 02:01:42 -0800 (PST)
+ Wed, 16 Dec 2026 02:01:03 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -144,10 +142,9 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  Anders Roxell <anders.roxell@linaro.org>,
  Jerome Forissier <jerome.forissier@linaro.org>,
  Jens Wiklander <jens.wiklander@linaro.org>
-Subject: [PATCH v13 21/33] usb: gadget: fix up the function drivers after the
- resync
-Date: Wed, 16 Dec 2026 10:59:47 +0100
-Message-ID: <20261216095959.2079218-22-anders.roxell@linaro.org>
+Subject: [PATCH v13 17/33] usb: dwc3: make the am62 glue build in U-Boot
+Date: Wed, 16 Dec 2026 10:59:43 +0100
+Message-ID: <20261216095959.2079218-18-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095959.2079218-1-anders.roxell@linaro.org>
 References: <20261216095959.2079218-1-anders.roxell@linaro.org>
@@ -166,13 +163,21 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adapt the gadget function drivers (acm, fastboot, mass_storage, rockusb,
-sdp, thor, ether and composite) to the new gadget API.
+Adapt the TI AM62 DWC3 glue to U-Boot after the resync.
+
+The restore commit deleted dwc3-am62.c, since it was not part of the
+v3.19-rc1 import, and the resync brought back the kernel version. That
+one has no dwc3_glue_ops, so add ti_am62_ops as static const the way
+U-Boot had it before.
+
+dev_remap_addr_index() returns NULL on failure, not an error pointer.
+Check for NULL, like commit 83abf9120071 ("usb: dwc3-am62: check
+dev_remap_addr_index() for NULL") did before the resync.
 
 Co-developed-by: Jerome Forissier <jerome.forissier@linaro.org>
 Signed-off-by: Jerome Forissier <jerome.forissier@linaro.org>
@@ -180,335 +185,488 @@ Co-developed-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 ---
- drivers/usb/gadget/composite.c      |  2 +-
- drivers/usb/gadget/ether.c          | 21 ++++++++++++++-------
- drivers/usb/gadget/f_acm.c          | 20 +++++++++++---------
- drivers/usb/gadget/f_fastboot.c     | 10 +++++-----
- drivers/usb/gadget/f_mass_storage.c |  5 ++++-
- drivers/usb/gadget/f_rockusb.c      | 11 ++++++-----
- drivers/usb/gadget/f_sdp.c          | 12 ++++++++----
- drivers/usb/gadget/f_thor.c         | 19 +++++++++----------
- 8 files changed, 58 insertions(+), 42 deletions(-)
+ drivers/usb/dwc3/dwc3-am62.c | 424 ++++++-----------------------------
+ 1 file changed, 67 insertions(+), 357 deletions(-)
 
-diff --git a/drivers/usb/gadget/composite.c b/drivers/usb/gadget/composite.c
-index 04b85419931e..060788419553 100644
---- a/drivers/usb/gadget/composite.c
-+++ b/drivers/usb/gadget/composite.c
-@@ -833,7 +833,7 @@ static int bos_desc(struct usb_composite_dev *cdev)
+diff --git a/drivers/usb/dwc3/dwc3-am62.c b/drivers/usb/dwc3/dwc3-am62.c
+index 9db8f3ca493d..57a34d69fbeb 100644
+--- a/drivers/usb/dwc3/dwc3-am62.c
++++ b/drivers/usb/dwc3/dwc3-am62.c
+@@ -1,129 +1,23 @@
+ // SPDX-License-Identifier: GPL-2.0
+ /*
+- * dwc3-am62.c - TI specific Glue layer for AM62 DWC3 USB Controller
+- *
+- * Copyright (C) 2022 Texas Instruments Incorporated - https://www.ti.com
++ * TI AM62 specific glue layer for DWC3
+  */
  
- 		/* Get Controller configuration */
- 		if (cdev->gadget->ops->get_config_params) {
--			cdev->gadget->ops->get_config_params(
-+			cdev->gadget->ops->get_config_params(cdev->gadget,
- 				&dcd_config_params);
- 		} else {
- 			dcd_config_params.bU1devExitLat =
-diff --git a/drivers/usb/gadget/ether.c b/drivers/usb/gadget/ether.c
-index 7973927e8a7f..13a20441419d 100644
---- a/drivers/usb/gadget/ether.c
-+++ b/drivers/usb/gadget/ether.c
-@@ -925,8 +925,9 @@ set_ether_config(struct eth_dev *dev, gfp_t gfp_flags)
- 		dev->status = ep_desc(gadget, &hs_status_desc,
- 						&fs_status_desc);
- 		dev->status_ep->driver_data = dev;
-+		dev->status_ep->desc = dev->status;
+-#include <linux/init.h>
+-#include <linux/kernel.h>
+-#include <linux/module.h>
+-#include <linux/platform_device.h>
+-#include <linux/mfd/syscon.h>
+-#include <linux/of.h>
+-#include <linux/of_platform.h>
+-#include <linux/pm_runtime.h>
+-#include <linux/clk.h>
+-#include <linux/regmap.h>
+-#include <linux/pinctrl/consumer.h>
++#include <dm.h>
++#include <dm/device_compat.h>
++#include <regmap.h>
++#include <syscon.h>
++#include <asm/io.h>
  
--		result = usb_ep_enable(dev->status_ep, dev->status);
-+		result = usb_ep_enable(dev->status_ep);
- 		if (result != 0) {
- 			debug("enable %s --> %d\n",
- 				dev->status_ep->name, result);
-@@ -951,14 +952,16 @@ set_ether_config(struct eth_dev *dev, gfp_t gfp_flags)
- 	 * from REMOTE_NDIS_HALT_MSG, reset from REMOTE_NDIS_RESET_MSG.
- 	 */
- 	if (!cdc_active(dev)) {
--		result = usb_ep_enable(dev->in_ep, dev->in);
-+		dev->in_ep->desc = dev->in;
-+		result = usb_ep_enable(dev->in_ep);
- 		if (result != 0) {
- 			debug("enable %s --> %d\n",
- 				dev->in_ep->name, result);
- 			goto done;
- 		}
+-#include "core.h"
++#include "dwc3-generic.h"
  
--		result = usb_ep_enable(dev->out_ep, dev->out);
-+		dev->out_ep->desc = dev->out;
-+		result = usb_ep_enable(dev->out_ep);
- 		if (result != 0) {
- 			debug("enable %s --> %d\n",
- 				dev->out_ep->name, result);
-@@ -1156,7 +1159,8 @@ static void issue_start_status(struct eth_dev *dev)
- 	 * FIXME iff req->context != null just dequeue it
- 	 */
- 	usb_ep_disable(dev->status_ep);
--	usb_ep_enable(dev->status_ep, dev->status);
-+	dev->status_ep->desc = dev->status;
-+	usb_ep_enable(dev->status_ep);
- 
- 	/*
- 	 * 3.8.1 says to issue first NETWORK_CONNECTION, then
-@@ -1314,7 +1318,8 @@ eth_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
- 				break;
- 			if (dev->status) {
- 				usb_ep_disable(dev->status_ep);
--				usb_ep_enable(dev->status_ep, dev->status);
-+				dev->status_ep->desc = dev->status;
-+				usb_ep_enable(dev->status_ep);
- 			}
- 
- 			value = 0;
-@@ -1333,8 +1338,10 @@ eth_setup(struct usb_gadget *gadget, const struct usb_ctrlrequest *ctrl)
- 			if (wValue == 1) {
- 				if (!cdc_active(dev))
- 					break;
--				usb_ep_enable(dev->in_ep, dev->in);
--				usb_ep_enable(dev->out_ep, dev->out);
-+				dev->in_ep->desc = dev->in;
-+				usb_ep_enable(dev->in_ep);
-+				dev->out_ep->desc = dev->out;
-+				usb_ep_enable(dev->out_ep);
- 				dev->cdc_filter = DEFAULT_FILTER;
- 				if (dev->status)
- 					issue_start_status(dev);
-diff --git a/drivers/usb/gadget/f_acm.c b/drivers/usb/gadget/f_acm.c
-index 2ea54dfbe695..7dfac3d7ae01 100644
---- a/drivers/usb/gadget/f_acm.c
-+++ b/drivers/usb/gadget/f_acm.c
-@@ -328,20 +328,20 @@ static struct usb_request *acm_start_ep(struct usb_ep *ep, void *complete_cb,
- 
- static int acm_start_data(struct f_acm *f_acm, struct usb_gadget *gadget)
- {
--	const struct usb_endpoint_descriptor *d;
- 	int ret;
- 
- 	/* EP IN */
--	d = ep_desc(gadget, &acm_hs_in_desc, &acm_fs_in_desc);
--	ret = usb_ep_enable(f_acm->ep_in, d);
-+	f_acm->ep_in->desc = ep_desc(gadget, &acm_hs_in_desc, &acm_fs_in_desc);
-+	ret = usb_ep_enable(f_acm->ep_in);
- 	if (ret)
- 		return ret;
- 
- 	f_acm->req_in = acm_start_ep(f_acm->ep_in, acm_tx_complete, f_acm);
- 
- 	/* EP OUT */
--	d = ep_desc(gadget, &acm_hs_out_desc, &acm_fs_out_desc);
--	ret = usb_ep_enable(f_acm->ep_out, d);
-+	f_acm->ep_out->desc = ep_desc(gadget, &acm_hs_out_desc,
-+				      &acm_fs_out_desc);
-+	ret = usb_ep_enable(f_acm->ep_out);
- 	if (ret)
- 		return ret;
- 
-@@ -357,12 +357,11 @@ static int acm_start_data(struct f_acm *f_acm, struct usb_gadget *gadget)
- 
- static int acm_start_ctrl(struct f_acm *f_acm, struct usb_gadget *gadget)
- {
--	const struct usb_endpoint_descriptor *d;
+-/* USB WRAPPER register offsets */
+-#define USBSS_PID			0x0
+-#define USBSS_OVERCURRENT_CTRL		0x4
+-#define USBSS_PHY_CONFIG		0x8
+-#define USBSS_PHY_TEST			0xc
+-#define USBSS_CORE_STAT			0x14
+-#define USBSS_HOST_VBUS_CTRL		0x18
+ #define USBSS_MODE_CONTROL		0x1c
+-#define USBSS_WAKEUP_CONFIG		0x30
+-#define USBSS_WAKEUP_STAT		0x34
+-#define USBSS_OVERRIDE_CONFIG		0x38
+-#define USBSS_IRQ_MISC_STATUS_RAW	0x430
+-#define USBSS_IRQ_MISC_STATUS		0x434
+-#define USBSS_IRQ_MISC_ENABLE_SET	0x438
+-#define USBSS_IRQ_MISC_ENABLE_CLR	0x43c
+-#define USBSS_IRQ_MISC_EOI		0x440
+-#define USBSS_INTR_TEST			0x490
+-#define USBSS_VBUS_FILTER		0x614
+-#define USBSS_VBUS_STAT			0x618
+-#define USBSS_DEBUG_CFG			0x708
+-#define USBSS_DEBUG_DATA		0x70c
+-#define USBSS_HOST_HUB_CTRL		0x714
 -
- 	usb_ep_disable(f_acm->ep_notify);
+-/* PHY CONFIG register bits */
++#define USBSS_PHY_CONFIG		0x8
+ #define USBSS_PHY_VBUS_SEL_MASK		GENMASK(2, 1)
+ #define USBSS_PHY_VBUS_SEL_SHIFT	1
+-#define USBSS_PHY_LANE_REVERSE		BIT(0)
+-
+-/* CORE STAT register bits */
+-#define USBSS_CORE_OPERATIONAL_MODE_MASK	GENMASK(13, 12)
+-#define USBSS_CORE_OPERATIONAL_MODE_SHIFT	12
+-
+-/* MODE CONTROL register bits */
+ #define USBSS_MODE_VALID	BIT(0)
+-
+-/* WAKEUP CONFIG register bits */
+-#define USBSS_WAKEUP_CFG_OVERCURRENT_EN	BIT(3)
+-#define USBSS_WAKEUP_CFG_LINESTATE_EN	BIT(2)
+-#define USBSS_WAKEUP_CFG_SESSVALID_EN	BIT(1)
+-#define USBSS_WAKEUP_CFG_VBUSVALID_EN	BIT(0)
+-
+-#define USBSS_WAKEUP_CFG_ALL	(USBSS_WAKEUP_CFG_VBUSVALID_EN | \
+-				 USBSS_WAKEUP_CFG_SESSVALID_EN | \
+-				 USBSS_WAKEUP_CFG_LINESTATE_EN | \
+-				 USBSS_WAKEUP_CFG_OVERCURRENT_EN)
+-
+-#define USBSS_WAKEUP_CFG_NONE	0
+-
+-/* WAKEUP STAT register bits */
+-#define USBSS_WAKEUP_STAT_OVERCURRENT	BIT(4)
+-#define USBSS_WAKEUP_STAT_LINESTATE	BIT(3)
+-#define USBSS_WAKEUP_STAT_SESSVALID	BIT(2)
+-#define USBSS_WAKEUP_STAT_VBUSVALID	BIT(1)
+-#define USBSS_WAKEUP_STAT_CLR		BIT(0)
+-
+-/* IRQ_MISC_STATUS_RAW register bits */
+-#define USBSS_IRQ_MISC_RAW_VBUSVALID	BIT(22)
+-#define USBSS_IRQ_MISC_RAW_SESSVALID	BIT(20)
+-
+-/* IRQ_MISC_STATUS register bits */
+-#define USBSS_IRQ_MISC_VBUSVALID	BIT(22)
+-#define USBSS_IRQ_MISC_SESSVALID	BIT(20)
+-
+-/* IRQ_MISC_ENABLE_SET register bits */
+-#define USBSS_IRQ_MISC_ENABLE_SET_VBUSVALID	BIT(22)
+-#define USBSS_IRQ_MISC_ENABLE_SET_SESSVALID	BIT(20)
+-
+-/* IRQ_MISC_ENABLE_CLR register bits */
+-#define USBSS_IRQ_MISC_ENABLE_CLR_VBUSVALID	BIT(22)
+-#define USBSS_IRQ_MISC_ENABLE_CLR_SESSVALID	BIT(20)
+-
+-/* IRQ_MISC_EOI register bits */
+-#define USBSS_IRQ_MISC_EOI_VECTOR	BIT(0)
+-
+-/* VBUS_STAT register bits */
+-#define USBSS_VBUS_STAT_SESSVALID	BIT(2)
+-#define USBSS_VBUS_STAT_VBUSVALID	BIT(0)
+-
+-/* USB_PHY_CTRL register bits in CTRL_MMR */
+-#define PHY_CORE_VOLTAGE_MASK	BIT(31)
+ #define PHY_PLL_REFCLK_MASK	GENMASK(3, 0)
+-
+-/* USB PHY2 register offsets */
+-#define	USB_PHY_PLL_REG12		0x130
+-#define	USB_PHY_PLL_LDO_REF_EN		BIT(5)
+-#define	USB_PHY_PLL_LDO_REF_EN_EN	BIT(4)
+-
+-#define DWC3_AM62_AUTOSUSPEND_DELAY	100
+-
+-#define USBSS_DEBUG_CFG_OFF		0x0
+-#define USBSS_DEBUG_CFG_DISABLED	0x7
+-
+-struct dwc3_am62 {
+-	struct device *dev;
+-	void __iomem *usbss;
+-	struct clk *usb2_refclk;
+-	int rate_code;
+-	struct regmap *syscon;
+-	unsigned int offset;
+-	unsigned int vbus_divider;
+-	u32 wakeup_stat;
+-	void __iomem *phy_regs;
+-};
+-
+-static const int dwc3_ti_rate_table[] = {	/* in KHZ */
++static const int dwc3_ti_am62_rate_table[] = {	/* in KHZ */
+ 	9600,
+ 	10000,
+ 	12000,
+@@ -139,277 +33,93 @@ static const int dwc3_ti_rate_table[] = {	/* in KHZ */
+ 	52000,
+ };
  
--	d = ep_desc(gadget, &acm_hs_notify_desc, &acm_fs_notify_desc);
--	usb_ep_enable(f_acm->ep_notify, d);
-+	f_acm->ep_notify->desc = ep_desc(gadget, &acm_hs_notify_desc,
-+					 &acm_fs_notify_desc);
-+	usb_ep_enable(f_acm->ep_notify);
+-static inline u32 dwc3_ti_readl(struct dwc3_am62 *am62, u32 offset)
+-{
+-	return readl((am62->usbss) + offset);
+-}
+-
+-static inline void dwc3_ti_writel(struct dwc3_am62 *am62, u32 offset, u32 value)
++static void dwc3_ti_am62_glue_configure(struct udevice *dev, int index,
++					enum usb_dr_mode mode)
+ {
+-	writel(value, (am62->usbss) + offset);
+-}
+-
+-static int phy_syscon_pll_refclk(struct dwc3_am62 *am62)
+-{
+-	struct device *dev = am62->dev;
+-	struct device_node *node = dev->of_node;
+-	struct regmap *syscon;
+-	int ret;
+-
+-	syscon = syscon_regmap_lookup_by_phandle_args(node, "ti,syscon-phy-pll-refclk",
+-						      1, &am62->offset);
+-	if (IS_ERR(syscon)) {
+-		dev_err(dev, "unable to get ti,syscon-phy-pll-refclk regmap\n");
+-		return PTR_ERR(syscon);
+-	}
+-
+-	am62->syscon = syscon;
+-
+-	/* Core voltage. PHY_CORE_VOLTAGE bit Recommended to be 0 always */
+-	ret = regmap_update_bits(am62->syscon, am62->offset, PHY_CORE_VOLTAGE_MASK, 0);
+-	if (ret) {
+-		dev_err(dev, "failed to set phy core voltage\n");
+-		return ret;
+-	}
+-
+-	ret = regmap_update_bits(am62->syscon, am62->offset, PHY_PLL_REFCLK_MASK, am62->rate_code);
+-	if (ret) {
+-		dev_err(dev, "failed to set phy pll reference clock rate\n");
+-		return ret;
+-	}
+-
+-	return 0;
+-}
+-
+-static int dwc3_ti_init(struct dwc3_am62 *am62)
+-{
+-	int ret;
+-	u32 reg;
+-
+-	/* Read the syscon property and set the rate code */
+-	ret = phy_syscon_pll_refclk(am62);
+-	if (ret)
+-		return ret;
+-
+-	/* Workaround Errata i2409 */
+-	if (am62->phy_regs) {
+-		reg = readl(am62->phy_regs + USB_PHY_PLL_REG12);
+-		reg |= USB_PHY_PLL_LDO_REF_EN | USB_PHY_PLL_LDO_REF_EN_EN;
+-		writel(reg, am62->phy_regs + USB_PHY_PLL_REG12);
+-	}
+-
+-	/* VBUS divider select */
+-	reg = dwc3_ti_readl(am62, USBSS_PHY_CONFIG);
+-	if (am62->vbus_divider)
+-		reg |= 1 << USBSS_PHY_VBUS_SEL_SHIFT;
+-
+-	dwc3_ti_writel(am62, USBSS_PHY_CONFIG, reg);
+-
+-	clk_prepare_enable(am62->usb2_refclk);
+-
+-	/* Set mode valid bit to indicate role is valid */
+-	reg = dwc3_ti_readl(am62, USBSS_MODE_CONTROL);
+-	reg |= USBSS_MODE_VALID;
+-	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
+-
+-	return 0;
+-}
+-
+-static int dwc3_ti_probe(struct platform_device *pdev)
+-{
+-	struct device *dev = &pdev->dev;
+-	struct device_node *node = pdev->dev.of_node;
+-	struct dwc3_am62 *am62;
++	struct clk usb2_refclk;
++	int rate_code, i, ret;
+ 	unsigned long rate;
+-	int i, ret;
+-
+-	am62 = devm_kzalloc(dev, sizeof(*am62), GFP_KERNEL);
+-	if (!am62)
+-		return -ENOMEM;
+-
+-	am62->dev = dev;
+-	platform_set_drvdata(pdev, am62);
++	u32 reg;
++	void *usbss;
++	bool vbus_divider;
++	struct regmap *syscon;
++	struct ofnode_phandle_args args;
  
- 	acm_start_ep(f_acm->ep_notify, acm_notify_complete, f_acm);
- 
-@@ -457,6 +456,9 @@ static void acm_disable(struct usb_function *f)
- 	usb_ep_disable(f_acm->ep_out);
- 	usb_ep_disable(f_acm->ep_in);
- 	usb_ep_disable(f_acm->ep_notify);
-+	f_acm->ep_out->desc = NULL;
-+	f_acm->ep_in->desc = NULL;
-+	f_acm->ep_notify->desc = NULL;
- 
- 	if (f_acm->req_out) {
- 		free(f_acm->req_out->buf);
-diff --git a/drivers/usb/gadget/f_fastboot.c b/drivers/usb/gadget/f_fastboot.c
-index cdd88035eedc..6d2455483c23 100644
---- a/drivers/usb/gadget/f_fastboot.c
-+++ b/drivers/usb/gadget/f_fastboot.c
-@@ -319,13 +319,13 @@ static int fastboot_set_alt(struct usb_function *f,
- 	struct usb_composite_dev *cdev = f->config->cdev;
- 	struct usb_gadget *gadget = cdev->gadget;
- 	struct f_fastboot *f_fb = func_to_fastboot(f);
--	const struct usb_endpoint_descriptor *d;
- 
- 	debug("%s: func: %s intf: %d alt: %d\n",
- 	      __func__, f->name, interface, alt);
- 
--	d = fb_ep_desc(gadget, &fs_ep_out, &hs_ep_out, &ss_ep_out);
--	ret = usb_ep_enable(f_fb->out_ep, d);
-+	f_fb->out_ep->desc = fb_ep_desc(gadget, &fs_ep_out, &hs_ep_out,
-+					&ss_ep_out);
-+	ret = usb_ep_enable(f_fb->out_ep);
- 	if (ret) {
- 		puts("failed to enable out ep\n");
- 		return ret;
-@@ -339,8 +339,8 @@ static int fastboot_set_alt(struct usb_function *f,
+-	am62->usbss = devm_platform_ioremap_resource(pdev, 0);
+-	if (IS_ERR(am62->usbss)) {
++	usbss = dev_remap_addr_index(dev, 0);
++	if (!usbss) {
+ 		dev_err(dev, "can't map IOMEM resource\n");
+-		return PTR_ERR(am62->usbss);
++		return;
  	}
- 	f_fb->out_req->complete = rx_handler_command;
  
--	d = fb_ep_desc(gadget, &fs_ep_in, &hs_ep_in, &ss_ep_in);
--	ret = usb_ep_enable(f_fb->in_ep, d);
-+	f_fb->in_ep->desc = fb_ep_desc(gadget, &fs_ep_in, &hs_ep_in, &ss_ep_in);
-+	ret = usb_ep_enable(f_fb->in_ep);
- 	if (ret) {
- 		puts("failed to enable in ep\n");
- 		goto err;
-diff --git a/drivers/usb/gadget/f_mass_storage.c b/drivers/usb/gadget/f_mass_storage.c
-index 8516a656717d..89ebc8f7e1ad 100644
---- a/drivers/usb/gadget/f_mass_storage.c
-+++ b/drivers/usb/gadget/f_mass_storage.c
-@@ -2154,7 +2154,8 @@ static int enable_endpoint(struct fsg_common *common, struct usb_ep *ep,
- 	int	rc;
- 
- 	ep->driver_data = common;
--	rc = usb_ep_enable(ep, d);
-+	ep->desc = d;
-+	rc = usb_ep_enable(ep);
- 	if (rc)
- 		ERROR(common, "can't enable %s, result %d\n", ep->name, rc);
- 	return rc;
-@@ -2201,10 +2202,12 @@ reset:
- 		/* Disable the endpoints */
- 		if (fsg->bulk_in_enabled) {
- 			usb_ep_disable(fsg->bulk_in);
-+			fsg->bulk_in->desc = NULL;
- 			fsg->bulk_in_enabled = 0;
- 		}
- 		if (fsg->bulk_out_enabled) {
- 			usb_ep_disable(fsg->bulk_out);
-+			fsg->bulk_out->desc = NULL;
- 			fsg->bulk_out_enabled = 0;
- 		}
- 
-diff --git a/drivers/usb/gadget/f_rockusb.c b/drivers/usb/gadget/f_rockusb.c
-index 77a89b47d990..60074109a4a7 100644
---- a/drivers/usb/gadget/f_rockusb.c
-+++ b/drivers/usb/gadget/f_rockusb.c
-@@ -203,6 +203,8 @@ static void rockusb_disable(struct usb_function *f)
- 
- 	usb_ep_disable(f_rkusb->out_ep);
- 	usb_ep_disable(f_rkusb->in_ep);
-+	f_rkusb->out_ep->desc = NULL;
-+	f_rkusb->in_ep->desc = NULL;
- 
- 	if (f_rkusb->out_req) {
- 		free(f_rkusb->out_req->buf);
-@@ -247,13 +249,12 @@ static int rockusb_set_alt(struct usb_function *f, unsigned int interface,
- 	struct usb_composite_dev *cdev = f->config->cdev;
- 	struct usb_gadget *gadget = cdev->gadget;
- 	struct f_rockusb *f_rkusb = func_to_rockusb(f);
--	const struct usb_endpoint_descriptor *d;
- 
- 	debug("%s: func: %s intf: %d alt: %d\n",
- 	      __func__, f->name, interface, alt);
- 
--	d = rkusb_ep_desc(gadget, &fs_ep_out, &hs_ep_out);
--	ret = usb_ep_enable(f_rkusb->out_ep, d);
-+	f_rkusb->out_ep->desc = rkusb_ep_desc(gadget, &fs_ep_out, &hs_ep_out);
-+	ret = usb_ep_enable(f_rkusb->out_ep);
- 	if (ret) {
- 		printf("failed to enable out ep\n");
- 		return ret;
-@@ -267,8 +268,8 @@ static int rockusb_set_alt(struct usb_function *f, unsigned int interface,
+-	am62->usb2_refclk = devm_clk_get(dev, "ref");
+-	if (IS_ERR(am62->usb2_refclk)) {
++	ret = clk_get_by_name(dev, "ref", &usb2_refclk);
++	if (ret) {
+ 		dev_err(dev, "can't get usb2_refclk\n");
+-		return PTR_ERR(am62->usb2_refclk);
++		return;
  	}
- 	f_rkusb->out_req->complete = rx_handler_command;
  
--	d = rkusb_ep_desc(gadget, &fs_ep_in, &hs_ep_in);
--	ret = usb_ep_enable(f_rkusb->in_ep, d);
-+	f_rkusb->in_ep->desc = rkusb_ep_desc(gadget, &fs_ep_in, &hs_ep_in);
-+	ret = usb_ep_enable(f_rkusb->in_ep);
- 	if (ret) {
- 		printf("failed to enable in ep\n");
- 		goto err;
-diff --git a/drivers/usb/gadget/f_sdp.c b/drivers/usb/gadget/f_sdp.c
-index cd2c282247ac..ed9d16f63673 100644
---- a/drivers/usb/gadget/f_sdp.c
-+++ b/drivers/usb/gadget/f_sdp.c
-@@ -625,12 +625,14 @@ static int sdp_set_alt(struct usb_function *f, unsigned intf, unsigned alt)
- 	debug("%s: intf: %d alt: %d\n", __func__, intf, alt);
- 
- 	if (gadget_is_dualspeed(gadget) && gadget->speed == USB_SPEED_HIGH) {
--		result = usb_ep_enable(sdp->in_ep, &in_hs_desc);
--		result |= usb_ep_enable(sdp->out_ep, &out_hs_desc);
-+		sdp->in_ep->desc = &in_hs_desc;
-+		sdp->out_ep->desc = &out_hs_desc;
- 	} else {
--		result = usb_ep_enable(sdp->in_ep, &in_desc);
--		result |= usb_ep_enable(sdp->out_ep, &out_desc);
-+		sdp->in_ep->desc = &in_desc;
-+		sdp->out_ep->desc = &out_desc;
+ 	/* Calculate the rate code */
+-	rate = clk_get_rate(am62->usb2_refclk);
+-	rate /= 1000;	// To KHz
+-	for (i = 0; i < ARRAY_SIZE(dwc3_ti_rate_table); i++) {
+-		if (dwc3_ti_rate_table[i] == rate)
++	rate = clk_get_rate(&usb2_refclk);
++	rate /= 1000;	/* To KHz */
++	for (i = 0; i < ARRAY_SIZE(dwc3_ti_am62_rate_table); i++) {
++		if (dwc3_ti_am62_rate_table[i] == rate)
+ 			break;
  	}
-+	result = usb_ep_enable(sdp->in_ep);
-+	result |= usb_ep_enable(sdp->out_ep);
- 	if (result)
- 		return result;
  
-@@ -662,6 +664,8 @@ static void sdp_disable(struct usb_function *f)
+-	if (i == ARRAY_SIZE(dwc3_ti_rate_table)) {
++	if (i == ARRAY_SIZE(dwc3_ti_am62_rate_table)) {
+ 		dev_err(dev, "unsupported usb2_refclk rate: %lu KHz\n", rate);
+-		return -EINVAL;
++		return;
+ 	}
  
- 	usb_ep_disable(sdp->in_ep);
- 	usb_ep_disable(sdp->out_ep);
-+	sdp->in_ep->desc = NULL;
-+	sdp->out_ep->desc = NULL;
+-	am62->rate_code = i;
++	rate_code = i;
  
- 	if (sdp->in_req) {
- 		free(sdp->in_req->buf);
-diff --git a/drivers/usb/gadget/f_thor.c b/drivers/usb/gadget/f_thor.c
-index 540b9f882378..210537d51e92 100644
---- a/drivers/usb/gadget/f_thor.c
-+++ b/drivers/usb/gadget/f_thor.c
-@@ -909,16 +909,15 @@ static int thor_eps_setup(struct usb_function *f)
- 	struct usb_composite_dev *cdev = f->config->cdev;
- 	struct usb_gadget *gadget = cdev->gadget;
- 	struct thor_dev *dev = thor_func->dev;
--	struct usb_endpoint_descriptor *d;
- 	struct usb_request *req;
- 	struct usb_ep *ep;
- 	int result;
+-	am62->phy_regs = devm_platform_ioremap_resource(pdev, 1);
+-	if (IS_ERR(am62->phy_regs)) {
+-		dev_err(dev, "can't map PHY IOMEM resource. Won't apply i2409 fix.\n");
+-		am62->phy_regs = NULL;
++	/* Read the syscon property */
++	syscon = syscon_regmap_lookup_by_phandle(dev, "ti,syscon-phy-pll-refclk");
++	if (IS_ERR(syscon)) {
++		dev_err(dev, "unable to get ti,syscon-phy-pll-refclk regmap\n");
++		return;
+ 	}
  
- 	ep = dev->in_ep;
--	d = ep_desc(gadget, &hs_in_desc, &fs_in_desc);
--	debug("(d)bEndpointAddress: 0x%x\n", d->bEndpointAddress);
-+	ep->desc = ep_desc(gadget, &hs_in_desc, &fs_in_desc);
-+	debug("(d)bEndpointAddress: 0x%x\n", ep->desc->bEndpointAddress);
+-	am62->vbus_divider = device_property_read_bool(dev, "ti,vbus-divider");
+-
+-	ret = dwc3_ti_init(am62);
++	ret = ofnode_parse_phandle_with_args(dev_ofnode(dev), "ti,syscon-phy-pll-refclk", NULL, 1,
++					     0, &args);
+ 	if (ret)
+-		return ret;
++		return;
  
--	result = usb_ep_enable(ep, d);
-+	result = usb_ep_enable(ep);
- 	if (result)
- 		goto err;
+-	pm_runtime_set_active(dev);
+-	pm_runtime_enable(dev);
+-	/*
+-	 * Don't ignore its dependencies with its children
+-	 */
+-	pm_suspend_ignore_children(dev, false);
+-	pm_runtime_get_noresume(dev);
+-
+-	ret = of_platform_populate(node, NULL, NULL, dev);
++	/* Program PHY PLL refclk by reading syscon property */
++	ret = regmap_update_bits(syscon, args.args[0], PHY_PLL_REFCLK_MASK, rate_code);
+ 	if (ret) {
+-		dev_err(dev, "failed to create dwc3 core: %d\n", ret);
+-		goto err_pm_disable;
+-	}
+-
+-	/* Device has capability to wakeup system from sleep */
+-	device_set_wakeup_capable(dev, true);
+-	ret = device_wakeup_enable(dev);
+-	if (ret)
+-		dev_err(dev, "couldn't enable device as a wakeup source: %d\n", ret);
+-
+-	/* Setting up autosuspend */
+-	pm_runtime_set_autosuspend_delay(dev, DWC3_AM62_AUTOSUSPEND_DELAY);
+-	pm_runtime_use_autosuspend(dev);
+-	pm_runtime_mark_last_busy(dev);
+-	pm_runtime_put_autosuspend(dev);
+-	return 0;
+-
+-err_pm_disable:
+-	clk_disable_unprepare(am62->usb2_refclk);
+-	pm_runtime_disable(dev);
+-	pm_runtime_set_suspended(dev);
+-	return ret;
+-}
+-
+-static void dwc3_ti_remove(struct platform_device *pdev)
+-{
+-	struct device *dev = &pdev->dev;
+-	struct dwc3_am62 *am62 = platform_get_drvdata(pdev);
+-	u32 reg;
+-
+-	pm_runtime_get_sync(dev);
+-	device_init_wakeup(dev, false);
+-	of_platform_depopulate(dev);
+-
+-	/* Clear mode valid bit */
+-	reg = dwc3_ti_readl(am62, USBSS_MODE_CONTROL);
+-	reg &= ~USBSS_MODE_VALID;
+-	dwc3_ti_writel(am62, USBSS_MODE_CONTROL, reg);
+-
+-	pm_runtime_put_sync(dev);
+-	pm_runtime_disable(dev);
+-	pm_runtime_dont_use_autosuspend(dev);
+-	pm_runtime_set_suspended(dev);
+-}
+-
+-#ifdef CONFIG_PM
+-static int dwc3_ti_suspend_common(struct device *dev)
+-{
+-	struct dwc3_am62 *am62 = dev_get_drvdata(dev);
+-	u32 reg, current_prtcap_dir;
+-
+-	if (device_may_wakeup(dev)) {
+-		reg = dwc3_ti_readl(am62, USBSS_CORE_STAT);
+-		current_prtcap_dir = (reg & USBSS_CORE_OPERATIONAL_MODE_MASK)
+-				     >> USBSS_CORE_OPERATIONAL_MODE_SHIFT;
+-		/* Set wakeup config enable bits */
+-		reg = dwc3_ti_readl(am62, USBSS_WAKEUP_CONFIG);
+-		if (current_prtcap_dir == DWC3_GCTL_PRTCAP_HOST) {
+-			reg = USBSS_WAKEUP_CFG_LINESTATE_EN | USBSS_WAKEUP_CFG_OVERCURRENT_EN;
+-		} else {
+-			reg = USBSS_WAKEUP_CFG_VBUSVALID_EN | USBSS_WAKEUP_CFG_SESSVALID_EN;
+-			/*
+-			 * Enable LINESTATE wake up only if connected to bus
+-			 * and in U2/L3 state else it causes spurious wake-up.
+-			 */
+-		}
+-		dwc3_ti_writel(am62, USBSS_WAKEUP_CONFIG, reg);
+-		/* clear wakeup status so we know what caused the wake up */
+-		dwc3_ti_writel(am62, USBSS_WAKEUP_STAT, USBSS_WAKEUP_STAT_CLR);
+-	}
+-
+-	/* just to track if module resets on suspend */
+-	dwc3_ti_writel(am62, USBSS_DEBUG_CFG, USBSS_DEBUG_CFG_DISABLED);
+-
+-	clk_disable_unprepare(am62->usb2_refclk);
+-
+-	return 0;
+-}
+-
+-static int dwc3_ti_resume_common(struct device *dev)
+-{
+-	struct dwc3_am62 *am62 = dev_get_drvdata(dev);
+-	u32 reg;
+-
+-	reg = dwc3_ti_readl(am62, USBSS_DEBUG_CFG);
+-	if (reg != USBSS_DEBUG_CFG_DISABLED) {
+-		/* lost power/context */
+-		dwc3_ti_init(am62);
+-	} else {
+-		dwc3_ti_writel(am62, USBSS_DEBUG_CFG, USBSS_DEBUG_CFG_OFF);
+-		clk_prepare_enable(am62->usb2_refclk);
++		dev_err(dev, "failed to set phy pll reference clock rate\n");
++		return;
+ 	}
  
-@@ -933,10 +932,10 @@ static int thor_eps_setup(struct usb_function *f)
- 	req->complete = thor_rx_tx_complete;
- 	dev->in_req = req;
- 	ep = dev->out_ep;
--	d = ep_desc(gadget, &hs_out_desc, &fs_out_desc);
--	debug("(d)bEndpointAddress: 0x%x\n", d->bEndpointAddress);
-+	ep->desc = ep_desc(gadget, &hs_out_desc, &fs_out_desc);
-+	debug("(d)bEndpointAddress: 0x%x\n", ep->desc->bEndpointAddress);
+-	if (device_may_wakeup(dev)) {
+-		/* Clear wakeup config enable bits */
+-		dwc3_ti_writel(am62, USBSS_WAKEUP_CONFIG, USBSS_WAKEUP_CFG_NONE);
+-	}
++	/* VBUS divider select */
++	reg = readl(usbss + USBSS_PHY_CONFIG);
++	vbus_divider = dev_read_bool(dev, "ti,vbus-divider");
++	if (vbus_divider)
++		reg |= 1 << USBSS_PHY_VBUS_SEL_SHIFT;
  
--	result = usb_ep_enable(ep, d);
-+	result = usb_ep_enable(ep);
- 	if (result)
- 		goto err_free_in_req;
+-	reg = dwc3_ti_readl(am62, USBSS_WAKEUP_STAT);
+-	am62->wakeup_stat = reg;
++	writel(reg, usbss + USBSS_PHY_CONFIG);
  
-@@ -951,10 +950,10 @@ static int thor_eps_setup(struct usb_function *f)
- 	dev->out_req = req;
- 	/* ACM control EP */
- 	ep = dev->int_ep;
--	d = ep_desc(gadget, &hs_int_desc, &fs_int_desc);
--	debug("(d)bEndpointAddress: 0x%x\n", d->bEndpointAddress);
-+	ep->desc = ep_desc(gadget, &hs_int_desc, &fs_int_desc);
-+	debug("(d)bEndpointAddress: 0x%x\n", ep->desc->bEndpointAddress);
+-	return 0;
++	/* Set mode valid */
++	reg = readl(usbss + USBSS_MODE_CONTROL);
++	reg |= USBSS_MODE_VALID;
++	writel(reg, usbss + USBSS_MODE_CONTROL);
+ }
  
--	result = usb_ep_enable(ep, d);
-+	result = usb_ep_enable(ep);
- 	if (result)
- 		goto err;
+-static UNIVERSAL_DEV_PM_OPS(dwc3_ti_pm_ops, dwc3_ti_suspend_common,
+-			    dwc3_ti_resume_common, NULL);
+-
+-#define DEV_PM_OPS	(&dwc3_ti_pm_ops)
+-#else
+-#define DEV_PM_OPS	NULL
+-#endif /* CONFIG_PM */
+-
+-static const struct of_device_id dwc3_ti_of_match[] = {
+-	{ .compatible = "ti,am62-usb"},
+-	{},
++static const struct dwc3_glue_ops ti_am62_ops = {
++	.glue_configure = dwc3_ti_am62_glue_configure,
+ };
+-MODULE_DEVICE_TABLE(of, dwc3_ti_of_match);
  
+-static struct platform_driver dwc3_ti_driver = {
+-	.probe		= dwc3_ti_probe,
+-	.remove		= dwc3_ti_remove,
+-	.driver		= {
+-		.name	= "dwc3-am62",
+-		.pm	= DEV_PM_OPS,
+-		.of_match_table = dwc3_ti_of_match,
+-	},
++static const struct udevice_id dwc3_am62_match[] = {
++	{ .compatible = "ti,am62-usb", .data = (ulong)&ti_am62_ops },
++	{ /* sentinel */ }
+ };
+ 
+-module_platform_driver(dwc3_ti_driver);
+-
+-MODULE_ALIAS("platform:dwc3-am62");
+-MODULE_AUTHOR("Aswath Govindraju <a-govindraju@ti.com>");
+-MODULE_LICENSE("GPL");
+-MODULE_DESCRIPTION("DesignWare USB3 TI Glue Layer");
++U_BOOT_DRIVER(dwc3_am62_wrapper) = {
++	.name	= "dwc3-am62",
++	.id	= UCLASS_SIMPLE_BUS,
++	.of_match = dwc3_am62_match,
++	.bind = dwc3_glue_bind,
++	.probe = dwc3_glue_probe,
++	.remove = dwc3_glue_remove,
++	.plat_auto	= sizeof(struct dwc3_glue_data),
++};
 -- 
 2.53.0
 
