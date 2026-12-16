@@ -2,32 +2,32 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE834606A69B
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 21:42:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7C47606A689
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 21:42:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zEHs8Lxk
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jlx0DWyP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1CF0860B59;
-	Wed, 16 Dec 2026 21:42:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9762860B6E;
+	Wed, 16 Dec 2026 21:42:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id twgdZSC9TGjx; Wed, 16 Dec 2026 21:42:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E61A360B42
+ id vbAXFI86FUSg; Wed, 16 Dec 2026 21:42:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DD30160B42
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797457365;
-	b=fCiJW3KpSkN0o5MbKNsrfLh6ooWJB2zPsebUwSSWPSKCZLzPjfwM5ihIbXEKyquT4J24
-	 ydU0gmr/4MkPaLjKHQVDS+yuTJttKcH9S4H+LlO+O1yaqF3kXebl8ayUA/kxUnhkwMlwe
-	 56SH3Zukcw98tKespPtMisv6W52JJNWf4eg8kbT4VFVQemPveNWDKTVg3z71GvHG/xQAM
-	 OU9DYsxiDGq4UkXCGOxMJD6TKTTtfpIg++QIfJe9KT8apdUQJ/3lMrAMqpAPLXSVI0tL+
-	 +qfnJ7pNptZ7ro2gcOyKs93BJsnAB2yBCQ9JG/GXSnagMiRm3rURdLgEodw+mFR24DQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797457378;
+	b=AKyj62P4kM8kz9Cp/zbfLcVjQeN9dXqlL/2ZWw94eBEP3VLIj4bh2coQ07GChmTZtw18
+	 ljrrtCNd2DIMLO/Hi1E4PKDCQQ5xy5r0UARRCJA5wH0Wk+72OA8LhjZQR6ZWgZhaj3Sne
+	 4raZU5jII6zKvYJknBWjpsUUJv70p9if9Y3QK0Z5d9u0mIccg98/N/sVMqsTrqQkuHIpz
+	 q4yw1X+HMLPFI4VFfxI1BiXH/wr7fy0CSBZ2OC91P0CnuBvfRu26jUS1vkuEx6NAgHtwv
+	 4UaHie2GMpzWQdbJfLhn3+E8ANamsbweirCi9O5UegDhlvT20ge7LvRjRyob04JuxJw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797457365;
+	c=relaxed/relaxed; t=1797457378;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 X-MC-Unique:X-Mimecast-MFC-AGG-ID:Received:Received:From:Subject:Date:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-ClientProxiedBy:
+	 X-MC-Unique:X-Mimecast-MFC-AGG-ID:Received:Received:From:Date:Subject:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:
 	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
 	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
 	 X-LD-Processed:X-MS-Exchange-AtpMessageProperties:
@@ -48,75 +48,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=bwIe0VGTsEbiN/1FA1J2cI+pef2jB0xBfUjm/dxBkZQ=;
-	b=SPleNVXkQKjyU/lU9AK+Xb+Fi2uYsRlNzsH8426nUwUhn9f8LlWB/lXlzBtONUnMp4OR
-	 MVZoSWp3616Xt1lVmoqK88dwkfdKIPf5Fk6Jynt+rPXXqDhZS9I7jAS6dsKiZbcW7mgHi
-	 DIcnfMA8Gj3ovt2URqA+FdvIr16avpR2H4QOEgCn/+8xUTOaPWG3ROfEZn/zPo86tXMv0
-	 udjEfHGwd4/kIcM2ZdUkB1f0fR+UYPr2zQDkTdrH8So0mDv+ibbzOkArlUhcjW7rhCsi3
-	 cAqX/g+4xUaOr+T9DIEey4mkAhs5ESxagcyUbpwczQHt6nU7Uc11kUgNtriG9wcR/sA==
+	bh=hvO9lciJ6f1IS7LGZH8X1UaqElR4xjgdKxBRgQCZW6E=;
+	b=JPMWDsjuJP/WJcHf3wrn2m5x/+xzFBqPqouZHuZnFrRUKdAwzkV8aoEUqIekvKhs2DAi
+	 u2C8p7nv+q3Ij0MYnM4LlBJpHmnpKyhbQ8Ab7JHQRKXSoGuSCKFmDgQi/7xNuYD8xvrnZ
+	 J6LTOs7oxPVmr4/CcurmNv7ar5S0GNWhTCiA2MIMa7inn7Chc+qbKw1mzMm8/Tb2vtbZi
+	 yEPU38g7KrUp1rw68q4SHE9pcqIH02I3QNf/knbEU+o5lQ529GnhqGXIeNQZ/4avQYNZ9
+	 EQao5+mU/AbYD1D/Cr9GAECh8Q/XBp6N0A+OobzWw/r1oFKXgKroWkzg7seTgYJEv/Q==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=none header.from=data-modul.com;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797457365;
-	bh=bwIe0VGTsEbiN/1FA1J2cI+pef2jB0xBfUjm/dxBkZQ=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=zEHs8LxkUicar652g7u0b12HysBgAxXWQb1Y0lK5yH2yJxJSPSzfKBKQ4He1N1AFd
-	 1wvNsK1d+W2zrtvgVy1fnuq/sdmhFpUoirwlQg6QI6UoWJJYX7VEiRVXAj7USVUuJG
-	 aETOV/6OFwV7kE92DWHEgdfZ7IDpHX0bjIFhqLDoGyFxVOl2/8naHPN6o7RWIpka1G
-	 0eBxORoTRpX4k+CkpSjfaa3NXFI1zANPzO+vG7Sc5jUz6zVg7pspGqylKWDuXbtGwv
-	 HR8n02RX5bWYEbylQI5gG+JDholhQSbFgS+i0pkOn1hipF8SBE9UFjmU0//nF/+0VL
-	 G4NSdOEmWj3SA==
+	d=lists.u-boot-project.org; s=default; t=1797457378;
+	bh=hvO9lciJ6f1IS7LGZH8X1UaqElR4xjgdKxBRgQCZW6E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=jlx0DWyPQRKLppGIGyrj3ss+yayxFLREMvoTHZbowsFJOgE1zSu09FDCbc58iU2y5
+	 yWCGj5JiuLbrPf+QVuh75VoZAW7eTxdFE+b2riinED7V+a99pfCXp+W6DqBmALUJVm
+	 hKwjzINv8zx0teEdzncKoq3/yOE8sI2Yc1GlkhKAsA3Sst/lFleb6EnU2/TxXtjGcJ
+	 OMKRTIt/qBHWbCEHurZEIOcy/4vv05ATY17VrrrYYUlvlbPFA0/i0GuqGfxrcyjUso
+	 YRiDLdEVDKS8XZbtCyC+g0QocDhzUZP5qWqFnf3nyytEMq5bd5yLIliLZtJi6ptmjO
+	 fR8Bt/An453eQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E61A360B42;
-	Wed, 16 Dec 2026 21:42:44 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 34335F3
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DD30160B42;
+	Wed, 16 Dec 2026 21:42:57 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id BFABCF3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1AFD760B4A
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:43 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id A3E39406C5
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id euWJNKb3BqjG for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 21:42:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 55A9660884
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dSjk37jSkXZw for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 21:42:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CC76C4042B
+Authentication-Results: smtp2.osuosl.org;
  arc=none smtp.remote-ip=194.104.109.119
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=194.104.109.119;
  helo=de-smtp-delivery-119.mimecast.com;
  envelope-from=bstruempfel@data-modul.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=none (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=none (p=none dis=none)
  header.from=data-modul.com
 Received: from de-smtp-delivery-119.mimecast.com
  (de-smtp-delivery-119.mimecast.com [194.104.109.119])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 55A9660884
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:38 +0000 (UTC)
-Received: from AM0PR83CU005.outbound.protection.outlook.com
- (mail-westeuropeazon11020088.outbound.protection.outlook.com
- [52.101.69.88]) by relay.mimecast.com with ESMTP with STARTTLS
+ by smtp2.osuosl.org (Postfix) with ESMTPS id CC76C4042B
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 21:42:51 +0000 (UTC)
+Received: from AM0PR02CU008.outbound.protection.outlook.com
+ (mail-westeuropeazon11023134.outbound.protection.outlook.com
+ [52.101.72.134]) by relay.mimecast.com with ESMTP with STARTTLS
  (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- de-mta-17-fy-quIyINhWPf1e7pmtoAw-2; Wed, 16 Dec 2026 21:42:34 +0000
-X-MC-Unique: fy-quIyINhWPf1e7pmtoAw-2
-X-Mimecast-MFC-AGG-ID: fy-quIyINhWPf1e7pmtoAw_1797457354
+ de-mta-67-lQPZAgyMPdOjD5bs0uRPCA-2; Wed, 16 Dec 2026 21:42:48 +0000
+X-MC-Unique: lQPZAgyMPdOjD5bs0uRPCA-2
+X-Mimecast-MFC-AGG-ID: lQPZAgyMPdOjD5bs0uRPCA_1797457368
 Received: from AMBPR01MB12905.eurprd01.prod.exchangelabs.com
- (2603:10a6:20b:723::24) by PA6PR01MB11975.eurprd01.prod.exchangelabs.com with
- HTTP via P2P; Wed, 16 Dec 2026 21:42:31 +0000
+ (2603:10a6:20b:723::24) by PR3PR01MB6796.eurprd01.prod.exchangelabs.com with
+ HTTP via P2P; Wed, 16 Dec 2026 21:42:46 +0000
 Received: from AMBPR01MB12905.eurprd01.prod.exchangelabs.com
  ([fe80::561d:c9c2:9299:e2fe]) by
  AMBPR01MB12905.eurprd01.prod.exchangelabs.com ([fe80::561d:c9c2:9299:e2fe%5])
- with mapi id 15.21.0688.009; Wed, 16 Dec 2026 21:42:31 +0000
+ with mapi id 15.21.0688.009; Wed, 16 Dec 2026 21:42:45 +0000
 From: Boerge Struempfel <bstruempfel@data-modul.com>
-Subject: [PATCH 0/4] Select SPL_CRYPTO only where SPL code needs it
-Date: Wed, 16 Dec 2026 22:41:45 +0100
-Message-Id: <20261216-bst-main-spl-crypto-for-sha-hw-accel-v1-0-7e05b30f6bc4@data-modul.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yXNTQ7CIBBA4auQWXcSILYmXMW4oOMgmAqEof6k6
- d2Nunyb720g3BILOLVB40eSVDI4ZQYFFH2+MqYLOAVW28lYM+EsHe8+ZZS6ILV37QVDaSjRY3y
- iJ+IFD6THMWg6Wm9hUFAbh/T6bU7nf8s635j614Z9/wBu2KsgiAAAAA==
-X-Change-ID: 20261216-bst-main-spl-crypto-for-sha-hw-accel-4c055f0c72a2
+Date: Wed, 16 Dec 2026 22:41:46 +0100
+Subject: [PATCH 1/4] imx: imx8m: select SPL_CRYPTO for the SPL CAAM probe
+Message-Id: <20261216-bst-main-spl-crypto-for-sha-hw-accel-v1-1-7e05b30f6bc4@data-modul.com>
+References: <20261216-bst-main-spl-crypto-for-sha-hw-accel-v1-0-7e05b30f6bc4@data-modul.com>
+In-Reply-To: <20261216-bst-main-spl-crypto-for-sha-hw-accel-v1-0-7e05b30f6bc4@data-modul.com>
 To: Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
  Stefano Babic <sbabic@nabladev.com>, Fabio Estevam <festevam@gmail.com>, 
@@ -126,82 +124,82 @@ Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  =?utf-8?q?B=C3=B6rge_Str=C3=BCmpfel?= <boerge.struempfel@gmail.com>, 
  Boerge Struempfel <bstruempfel@data-modul.com>
 X-Mailer: b4 0.16.0
-X-ClientProxiedBy: ZR1PEPF000077B0.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:918::425) To AMBPR01MB12905.eurprd01.prod.exchangelabs.com
+X-ClientProxiedBy: ZR1PEPF000077A2.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:918::43c) To AMBPR01MB12905.eurprd01.prod.exchangelabs.com
  (2603:10a6:20b:723::24)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AMBPR01MB12905:EE_|PA6PR01MB11975:EE_
+X-MS-TrafficTypeDiagnostic: AMBPR01MB12905:EE_|PR3PR01MB6796:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 402aeccb-472e-48a1-9285-8f70204fce48
-request-id: bc419c49-f83c-4df5-8e27-08df5bbd7ce9
-X-MS-Office365-Filtering-Correlation-Id: bc419c49-f83c-4df5-8e27-08df5bbd7ce9
+client-request-id: e8df62fb-340c-4808-825d-1b46fe9fb7ec
+request-id: 9ff592cb-d301-4cce-2c4a-08df5bbd859a
+X-MS-Office365-Filtering-Correlation-Id: 9ff592cb-d301-4cce-2c4a-08df5bbd859a
 X-LD-Processed: d72fb47f-f4be-4915-91c7-ebd53299157b,ExtAddr
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|376014|10070799003|1800799024|7416014|55112099003|10067099003|261026140227099003|56012099006|261028144727099003|261026121527099003|261102123227099003|18002099003|261022105027099003|261009220027099003|261009223327099003|261022115727099003|261021121427099003|261009223027099003|261009221727099003|261009221227099003|261021123027099003|261022075727099003
-X-Microsoft-Antispam-Message-Info: 81bkbNOU/o8P+n801qFu4rl+a2odPRJilCKRVCUTy3AW4nAiu7HZKIJbe2cDCQk6eVBKN/pTdTfZIyc/03TIZLlpPinbte2Uc8yB3KYZwCs6Uk/6ITE5tJTbw/Jw95DLsKNVMHDVThbrjTlPfX1u3RtQuPSUrkn9HiM4j3UGlZ5IERFyYdqxlBfbujlNHRQAQvvY2UmHuKzkNZyuE5jn5TWBm+ysf/Q95uJl7QP4Jkwe4UcqkC8KYYU7fZ8ikOklcrZlFTnrT91A+8MkGsq1IhY/+3l4c8t3H3h9+aHM/p1Hs9A2z56864kD1lvAP3YI52T/S3HLMEgQ1NNrBZjnbQ/qFzYkvX1S9awyuM9vTIDa8IY6o/KCxLlO1Pis2w+/S9EXNYUQRS1GYP71KoawiXOy+bHTiA5+sShlN6EdYU1Eok98bv6hbQdm1RHGuH/FsRtsXc65qGYnAV+iVPjzw7y0he7l28t2v1BDWUgRiwN0rw92Tivel3WfUO+vhzShuuhP/dPfQey4AkGsojesq4oz/+/FlDAdCo/vy156Udkbgr1uingo5rc2YBcPBt53rozo0Z7v9u+fUIjzY6Q2HHKnElmPWcgKRjK11+7wL50JufUtYYl+cwBuj8cbZhp1
+ ARA:13230040|23010399003|10070799003|366016|376014|1800799024|7416014|56012099006|261009223027099003|55112099003|18002099003|22082099003|261021121427099003|261102123227099003|261022075727099003|10067099003
+X-Microsoft-Antispam-Message-Info: wCRRc7HA49pZtZ4nnvB2mGHWV7gDPtk5dR9M4QE4FGKaXjH9UHSUlEt0lqDimCbRNz4Lg5I3YcCH0fyrUhiwqb8VfsLUrXH9uEv/yDEb35F067Py8Gy+kOs1Aig/dySoM8YdqLD1m/skjtpxt1UHoz15Thimx99h9iS4BBlQ6C0lm9FFaJpY7EhlLMZpqSSI5rlzM9zxJspAOdbHKPsot7CF8F+QAZA7ekfRvXb2OxWPR6cdBPzpkkbPXlsqb2Pd/vfr19+K3evfq0WnUD1xYw8ID8zhwBCFcDYIUYFOgLQxXe+z7tMBxouJKXiwXggm843aJfH5cNseKCBFBPjBmCjmR786bDrneBZdYlAXYF72CoTmYKQJWzMvLYxys0+ejEPMSYh7GcEzavx9xoqxrwuQHymHnw3BLAeN+ksvGgxesgbpkriCxMNXoqaI52MP+C7FOG+3Y5NGEPZqxKSGEqyif8oWVtIi6EcmYhN2QNkLjj9M6aplhavgg3w4pfAP8HfwZEQ80NtLQ17X0AL7iPeyVshXCX8VUj51fdyEBLOgGOTAyRFUNt3pUNQYp66KceGIwUbYcuyg7jXC6S3zxyJKi0uk4NeobIiHiLorvYFohVJBbaJSvWIdn+e+se5GxEugdZSmIMNGOyakGkRa60msNUXYhk7RWKxmVUEe5k0=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(376014)(10070799003)(1800799024)(7416014)(55112099003)(10067099003)(261026140227099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(18002099003)(261022105027099003)(261009220027099003)(261009223327099003)(261022115727099003)(261021121427099003)(261009223027099003)(261009221727099003)(261009221227099003)(261021123027099003)(261022075727099003);
+ SFS:(13230040)(23010399003)(10070799003)(366016)(376014)(1800799024)(7416014)(56012099006)(261009223027099003)(55112099003)(18002099003)(22082099003)(261021121427099003)(261102123227099003)(261022075727099003)(10067099003);
  DIR:OUT; SFP:1102
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?S3pTdTJTaWlYVGZHOW83cnR5MDhWa0FWanVpeDBPbkluT1VpekNGVzh6Yk1I?=
- =?utf-8?B?OFQzdFgzNjE4OXBjeVJSYlN3c0YwaGFjcEhrZTdYZ3BFWkhWYkJoOFNIcGxu?=
- =?utf-8?B?RjZ6bGNCaGRrWnRrSzNrREt5aHVzOFh1eVVzbG5CclJlVUlZVnNRMjBMRFlC?=
- =?utf-8?B?TkEwbDNvRVQxbTNrYjVURWFDT1ZsTTdLb3l0THp1eXBFSFhZYzJRTEdGSkRu?=
- =?utf-8?B?VmNkOEtNbTlzWkVXZWZ1WTNMbHI1NHFlM3VWT3VQNFFUWWhJYmxhaWNhU2h2?=
- =?utf-8?B?ODcxWFk1N2d5d3pqZDl2NldVQ3JRUnk4bWpnZ1dDM1djTGRRWTJXSFVVTlF0?=
- =?utf-8?B?Q1FqQkozUlRqSkNXb3NHbWRLdzB2WjJSYThKUlUxRHdkV0s2MkpYc1BndjYr?=
- =?utf-8?B?WE8zd3hmNEpoSm9jdHQza1RFTnVKU2E0MHY1N3VqTHpmYnROYnZ5K1ltUVJG?=
- =?utf-8?B?bkY3WGthSEpUZEFWcFFMNDJMY2lkcWRyNG1EU2hnaUY0Y2d5bHJRTVN0Q3JV?=
- =?utf-8?B?SWtaM2U1WGN3K3dMc1U2Vk51Yk9lN3hXL0ZZZXNrNUtwbHk4ZE96VER1RGhZ?=
- =?utf-8?B?aG1scUtoN1grR2J2V09VSHZQUWUwQUpnaHlobmtNQnhRWCtyeDdUWktMUFNz?=
- =?utf-8?B?YkloVUdMb1hnZjBuQWNReVdwUXJkWWhJem1vUmNXTldLbzhaWlZGczJjelhL?=
- =?utf-8?B?TzZ5d21aWVNsaTBrZnVPMkUwRDladVYvZm96MElCNG1pMDVvYmJsU2NzaW8v?=
- =?utf-8?B?SE50L3UvRlNXb3gzTWEyMERLajVaK2dxZDF4Q0JTdnZRKzMyM293aEx5RDk0?=
- =?utf-8?B?WFNmUURqcUVpS3o4TWJTc2N4ckdoSzFGeHFHYkxpSmdwR0lwYk9EcFkxWkRp?=
- =?utf-8?B?WHFJYXByNE9wWStrY05Gajd6a1piSEx1dEFsbHVmSHdyaER4dXFhMTkwdUtO?=
- =?utf-8?B?aVZHOG9WTXB3MHdHRzB1Qy9nSUlSWmdPUWM4Vk1xRlNtM3ZvVTRJaDEzLzVD?=
- =?utf-8?B?SlRqTTlTV3pSVmR3KzRpQXpQLzVCV2l3Ui80VytoK2NmRWVKZW8rN1VKancy?=
- =?utf-8?B?VWxxYXJNdnlQdld3amI1aVVqUU53VlhxZWNPeUhkZmVZcXE1eWJuQkxQSVBX?=
- =?utf-8?B?RGwrelZ4dTR4K3RwanozTFNSNGdXMGNnNVA0eTI3QUZFcElnZUU3Ry9ndG4y?=
- =?utf-8?B?Y3d5NUphM29NRm8velc5dzkzYlhkcGlFL3RzdndpaUc5Uy9PY2M1ZHpnK1hy?=
- =?utf-8?B?bFZHdVlsWitPZTBKdnhLQlpjei9CbExCOHlzN1BsenIyMnlrWEhBUGd2UHg0?=
- =?utf-8?B?TVJLTm56WGl1RXl2djlRRjVhQ01UVWtrWTRqaDNVbE5SNmdDem1aeFZnenFz?=
- =?utf-8?B?ZVFpbWc4ajBiaWxJcFF1eHNHa0dlM0hiT1NsclJoUDlqSjk3cGRnZmlIaFgz?=
- =?utf-8?B?UitpaDhFM01HeXRwUGphZEdpU1JKTVBGVHJFYzgvc3VHWE9scXljYnV5Rm9L?=
- =?utf-8?B?V1kxY0FWdXQ3cUFuM2NKRVhKRnVHeWw3UjZhWTN0anNLMC9VR2ZENFNxOXFK?=
- =?utf-8?B?eVA1TWhMc1ZEOVJ2MDRQMHU5NitKSjNobE9mVTVXUjB2ZENDZUVWWW11bGtQ?=
- =?utf-8?B?Z3FaUEZUVHFEQjZ5OHcwSkM5TnBmc2s1SEV5bCttVnJSMEk0SnJoeit4WmxY?=
- =?utf-8?B?NVdmZy95QzZrd2MyZ0JDL1M2d1JEcVFOQ0FoaFRMWlpidFYzZkFFUGdrQVFU?=
- =?utf-8?B?U3N6cytMbVBxWGttTFRiOTdGMUplTzVoVTZKMTRLTFFPaVQva3ExYTZJZVEr?=
- =?utf-8?B?ZGpGSmV4bFowRVlIbGV4Z3NoektNSGpKUWpiLzM2N1VrVVZpQmZobUJoRmlD?=
- =?utf-8?B?SEozb0IvU2p1VVRUWWpPNFMvSHBTdmxyWThzd2Y0NnNWSjZzY01rTk5RV3FW?=
- =?utf-8?B?WjZsenRVT2huZVlhWVJ5MEdCZERIcUYzdnkyV1ZtQ21NZjlDSkVuV3oyUkpi?=
- =?utf-8?B?S2dWVW0zanN2M1l3WnlnL3U0VEpIZjlPMVF4emFRWHVJV3pXWk94SFZLd0Vm?=
- =?utf-8?B?d3lza2JtY05mSmpIN095Y25MNldGVG5jY290c2ZtZUlPeE8zQzRZZzFvS1Z0?=
- =?utf-8?B?MTF5UWFKMkJBck5HL3pDLzU0VzVwMU1vK3RJcmMxSm55TEFGb2QyN0ZjOS9y?=
- =?utf-8?B?cmJCSkNQbjd2cGlud2JWNVZ3Q0MvQ0ZvbGFNZWJMSEVCTzZNb0Z4alFqYWpO?=
- =?utf-8?B?MDg5TzRQV3Fmd1lpbW1kcDFGNEhKdlppanNLZ2szUVh3T2hMbml2MVA2MHpK?=
- =?utf-8?B?YlBCR1RXaXVnV0JNQjNDa1phdVo5clZ1RTRNSm9xKzNteU1abEZMc2lrakJ4?=
- =?utf-8?Q?/LYs225eQ/xCHrZYiodJiABoUuLrqaWxLq+xEljntVbMX?=
-X-MS-Exchange-AntiSpam-MessageData-1: 6ay5IHlADvvXbCflQFWBVvCZlLqRWKdmcWc=
-X-Exchange-RoutingPolicyChecked: n5EvVkNbMbhe89QK+eTbhdMwSz/x4YvPlV77FOfOsclGhEprEloWAyFfJpCOIbGI3990pXOxSBUKEhTheYGO5X8ZocK4FhJWSClezKxtcSohld8J7P6AVTUxQThd/HSsnYGDd/1gaeTC6180pVBzvWg0IS6eTVtawgP9jHWft0rA1drHSYtptH78XFz2vg426GC1nGozdY2RXAHN4VA64NZm8ma2AcAbo0738yiLc3iXH5ur4mW1QSiW+KbMDHvJwxssAUdEpIJs9jkbYpmLIGCHTKbM5IOZOVJzf+VoiNJWIM2iTJm51SFPOmqBuPuhJEnzh0PogdHOOsrKx7P0ug==
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WlZkNXlEbTVpNTlwM0JmUmJRQk9XTTZrdThZZi9CbW56dUw1L1ArbWlUZWpw?=
+ =?utf-8?B?OEFFZmNjWENZaEhXTzB5eVZWL3pEZ3VYOTJUTmc3VGdTd1FhaTBvNlZ2U2tt?=
+ =?utf-8?B?OUl5SXhPY0JJSHdCd3RUcHgzWlpIbWNNN0VkWkhqVXhMbENwMTd5NnRaYXZP?=
+ =?utf-8?B?bERJM3lha09LQUd5MjNEK3c2aDVnQ2JtY3l6Q3FOQlNocDk1TjdSa1lYSjVV?=
+ =?utf-8?B?RmxPWEcxUnpKeHpSODFlNnc5NGJWQjBWUDlxWmo4MmdKNG9uUnRWVEQzWVpT?=
+ =?utf-8?B?R0ZYcldpN21xT245MXcxMVJBdWVFbjY3Qmt5S2dCWUpMSmhwRmd1N291NTI2?=
+ =?utf-8?B?b0wwTkhLYU1TeS9ucXNXcDFSR2xoak1yUTJNQ2V2Y1hmM284WlRPemhXSzBi?=
+ =?utf-8?B?T2ZMY2piZHNMSEcrNllCUktNUVZMOGlMU2FoRGYrbUVEbzMxaityanA0bHNl?=
+ =?utf-8?B?OVN2OWZrcFJjK1VxdUxobnBUV0MydE9YRU1GQWYwMTIrbDZ5UDlDUFZSQVNK?=
+ =?utf-8?B?NHQwdnk0TmhoYXVudzE3WENxRUNiN2VYaW51VmdkTU12WmJiV2JSOEgvdkRy?=
+ =?utf-8?B?VzZPQmx3cDBoVFYrMWl2MEZpTERoWDNZTkhFVjFpaFV0UFY5SklKd3JialNX?=
+ =?utf-8?B?VFRsLy9LRTBNY2VlSXV3bGxnOWR4U0F0SDJhU1dvTHdQVWt6bWFtSjhuNi82?=
+ =?utf-8?B?blFIcUUyYmJYQTVmSGFJcDkxOThrZ1VPTUpwTVF2ZkdIenFKUWI1dWw5bHF1?=
+ =?utf-8?B?aVNSZGtkNGFlQVQrVlVHU2hxbjJaM0d3RkI1Wkh4Sm5lQnMvNkd5QS9ibnZn?=
+ =?utf-8?B?VmRNTERYdHZUZ0VHRkZlbXNWNjMzaXlFVHlBSHNacmtIQ1N1R3c2SXBLSE1E?=
+ =?utf-8?B?cGQ4dlhlclpIWGpEdUY4bkhUek5ndlArdkV6Q0FpZ3BjT3p3TFBjWEhzUHpP?=
+ =?utf-8?B?dG1nZW50MFE3Y2RHV2dKemJ1NGE1MXgxRmtQKy9XWW9wdW9PRVFaTEJlT0Rw?=
+ =?utf-8?B?bis5cWpocnI2VjNqeEpIeGZ6WU44czlEQVRWczVsQzdYWnRhVXR5bE9CcUtT?=
+ =?utf-8?B?cllVZ1Vua1BZN0pubWdtSDFlc0xUTTl1SktvOFAya1BKd0pTMGtiL3lTZFVy?=
+ =?utf-8?B?QlJNVlVudEFMZFRKUkM0SkRQMnpwUGJxQkpDelpRU2VxUE9NcG5VWnIrM2Mx?=
+ =?utf-8?B?UldDZ204ODZKRkNuWmNPRG1TQW1LREF4Snl3YmdEc0FsR1p2VXgybHo0U3Nm?=
+ =?utf-8?B?WU9oNTNWcHE5VHlKdXJZaElLOTNMdkZ1cktLcFNZWW1oUFZZa2hoTVYrLytn?=
+ =?utf-8?B?SHZNMzBlazJIRXZZN1d2b0NFaGtkdGJrbVFkOWRobkNRd3AxMDMrS1dmdmVh?=
+ =?utf-8?B?bysrTGdRY3NIWEVoc3lRY1dXYmpvNFA3WEg0TncxMDgxYkE4TUN2VEFQbTVy?=
+ =?utf-8?B?b0pOUXVNSktySW51bWZPSXZUODJyM1czRDZnSEJIWVpwRGZqMVZtd1FmdTg1?=
+ =?utf-8?B?dHZ0R1BOanVXbjhuRUI5NHMwSlVuOGV4dnNIdFZLQkJlNTNnSnpvTDlIZkVZ?=
+ =?utf-8?B?WDNjalVkUzhpczFTL0xncXlTYktaUUJBSFVSN2tTd05hUzZjZ2MraC9rVTlU?=
+ =?utf-8?B?MWM0YVgzQ3lQTklTcTMwUHRUZFpXWWJ0MFhyT0lpN095M3VjRmVqZ1dHRStB?=
+ =?utf-8?B?YjZFU0U0ZUNSZ2tLNzYxajVxSFl4dmNoeXlnQTQxMmZIVjBDRTZBT2dhNEto?=
+ =?utf-8?B?em1WaGFWMFMzMEFoc1dqUGliazEycjZCOWc2a0hnRDI3ZXJ0RzdZVTlLc2Uz?=
+ =?utf-8?B?MlNqeXY1aitVVnNiZU83WnFrVkdsVEdkYy9ueU9PRTA1TktrejVIV3ExUHV3?=
+ =?utf-8?B?RmhXWnBqTUl6Nm5aOUdqSUlUYklwQU4ybXorbzh4aW9JQ2hnSUFSZnE1Y3Bs?=
+ =?utf-8?B?VnZIaCtONzdoUzFXZGpxalpqV00wc0UrTXRsZWxhUTV5bXh5S0JXQlNMemNO?=
+ =?utf-8?B?Y0VNQzZWOXZBWUU2SkY5K3p1Q2lQejNLVlNiTmpoSUVQcGNsZEJGcHdyOUxT?=
+ =?utf-8?B?dWVvVE9MMnZZM0tTT0E5U0xDTVdaWXpjQnNtQUsxRUFEei9Ed29IWUFpaCtx?=
+ =?utf-8?B?R0VSekxrMXIwK2ZobHhBcDNnZW95eE96a3BjVkVqZWN1VnVHVkt6dy9saWIr?=
+ =?utf-8?B?dHJ0MnpRaHRCVU80aFV0MFJIN2Q2ZmtVU2U0WjcxU0xXc1FQeVB1a04zMUVn?=
+ =?utf-8?B?YnpiZVowU1lMUkRSbnJ2UDZBM29zVk9VWGR1dGhrTEtlTm5LZ0U3b3FidVdi?=
+ =?utf-8?B?U2k4dWVmZHVrYnErRTJocklHSi9tTEJHRUlBOVNqTWJKakx4VzQvazViWUp6?=
+ =?utf-8?Q?vxC10xW6PvWt/DIiaxnVwboYy3Ncxzx1T5p1WCzjByU1t?=
+X-MS-Exchange-AntiSpam-MessageData-1: N4v496Yg0XPJDQ9ljztc67JGhPA3ZtqCdy0=
+X-Exchange-RoutingPolicyChecked: o/zD3kY0k7K51FMigezEs+vOz+g36RGOJX2j0CC94ALb7eR/UcTK2bOwSzI6zuG10nMyiXepvI6jSemK6MxEPPtWrVPdeZPIjEJz4C0K1xUoOIG5LNdyW47DJNxN+ZUHPXFT3U9MEX+7xnLcPLBzCTXYCrj5aq6SLgxgnBDnShdxTJlOzHnQLhXBs6lcDyc54xdiB1geqJfbp1K+Ncg04EZm1zqG09q3d/uEe13U/T5VE9ry9tTbzHSXDQBwIopvne53FtVvAIu+2EOKjr6/g9cBhSMkRie2XC14PKL4wkpwexi/nmFxV+uJ7STiynJoJmVeYfVgqz/GKV+jA0UflA==
 X-OriginatorOrg: data-modul.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: bc419c49-f83c-4df5-8e27-08df5bbd7ce9
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9ff592cb-d301-4cce-2c4a-08df5bbd859a
 X-MS-Exchange-CrossTenant-AuthSource: AMBPR01MB12905.eurprd01.prod.exchangelabs.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 21:42:31.3406 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 21:42:45.8874 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: d72fb47f-f4be-4915-91c7-ebd53299157b
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: d0Sc+HZ3XJTDvAEgZyIGfIyc1h0SApP2JpgdXlhW7Gwt+pEdq4zMErxmOIFKLSs12WTcTunWoikQDNr5jgrSH/GdYNH6PLZ2Gm7v20KifLs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR01MB11975
+X-MS-Exchange-CrossTenant-UserPrincipalName: kMNosvWrrgGWIW0sAFTPMAw1xGnA/eIwmoPkuMnTS/pV/4LXEXqek4Sx9pmjlswiO0dFnIVkZ9AJFSgoO8EKm2V13abC4BggNeq91aQZ8DI=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR01MB6796
 X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: QXhu0lcuPM1Xr98OPwB5X_t1o3MbZNO_sgRCzJ9YFbc_1797457354
+X-Mimecast-MFC-PROC-ID: g74YKaCsadXLipX85IPaErMGloVmgcrxZHHxCUMNTgM_1797457368
 X-Mimecast-Originator: data-modul.com
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: quoted-printable
@@ -217,72 +215,40 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since commit 92055e138f28 ("image: Drop if/elseif hash selection in
-calculate_hash()"), FSL_CAAM implies SPL_CRYPTO on every ARM board with
-an SPL. SPL hashing with hardware SHA needs that, but it also puts the
-crypto drivers into the SPL of boards that never use them. On
-imx6dl_mamoj, whose SPL is within 200 bytes of its size limit, this
-costs 4992 bytes.
+Several i.MX8M boards probe the CAAM job ring in SPL. Some of them
+enable FSL_CAAM only in their defconfig, so no target select of
+SPL_CRYPTO covers them. Select SPL_CRYPTO on the SoC when FSL_CAAM is
+enabled, instead of relying on the imply in FSL_CAAM, which a later
+patch removes.
 
-My first patch disabled SPL_CRYPTO in the imx6dl_mamoj defconfig [1].
-Tom asked in that thread for a broader fix, so this series moves the
-dependency to the code that actually uses drivers/crypto in SPL. Besides
-SPL hashing, I found three such users: several i.MX8M boards probe the
-CAAM job ring in SPL, CHAIN_OF_TRUST uses the RSA driver there, and
-SPL_FSL_CAAM_RNG builds the CAAM RNG driver into the SPL, though no
-board enables it yet. The first three patches let them select SPL_CRYPTO
-themselves, so they keep it when the last patch removes the dependency
-from FSL_CAAM and adds it to the hardware SHA options instead. With this
-series, [1] is no longer needed.
-
-All of these are selects rather than implies, because none of the users
-works without SPL_CRYPTO. With an imply, a board could turn it off and
-would find out from a link error at best.
-
-The resulting .config changes for only 12 boards, all by losing
-SPL_CRYPTO: imx6dl_mamoj, seven ls1021a, two ls2080a NAND and two mx6ul
-EVK configs. Of these, only imx6dl_mamoj builds a different binary: its
-SPL shrinks by 4992 bytes, U-Boot proper stays the same. The other 11
-have no SPL driver model, so the linker already discarded the crypto
-code there. I resolved every defconfig at each patch and built the
-affected boards and the i.MX8M boards whose SPL probes the CAAM with GCC
-14.2, before and after the series.
-
-The downside: without the imply, every SPL user of drivers/crypto has to
-select SPL_CRYPTO itself. A missed user in code fails to link, so it
-cannot go unnoticed, but a driver that is only bound through the device
-tree would silently be left out, and build tests cannot catch that.
-SPL_FSL_CAAM_RNG shows how easily this happens: with SPL_CRYPTO off, a
-board that enables it still builds, but its SPL has no RNG driver. The
-third patch closes that one. If you prefer to keep the imply, the
-one-line defconfig change in [1] solves the immediate problem.
-
-[1] https://lore.kernel.org/r/20261216-bst-main-mamoj-spl-crypto-v1-1-0f1c8=
-823dc76@data-modul.com
+No functional change, the resulting .config is identical for all i.MX8M
+boards.
 
 Signed-off-by: Boerge Struempfel <bstruempfel@data-modul.com>
 ---
-Boerge Struempfel (4):
-      imx: imx8m: select SPL_CRYPTO for the SPL CAAM probe
-      nxp: select SPL_CRYPTO for CHAIN_OF_TRUST in SPL
-      crypto: fsl: select SPL_CRYPTO for the CAAM RNG in SPL
-      hash: select SPL_CRYPTO only where SPL hashing needs it
-
- arch/Kconfig.nxp                | 1 +
  arch/arm/mach-imx/imx8m/Kconfig | 2 ++
- drivers/crypto/fsl/Kconfig      | 3 +--
- lib/Kconfig                     | 4 ++++
- 4 files changed, 8 insertions(+), 2 deletions(-)
----
-base-commit: 05ef32987d314efbc811b99c6bf53815cf192727
-change-id: 20261216-bst-main-spl-crypto-for-sha-hw-accel-4c055f0c72a2
+ 1 file changed, 2 insertions(+)
 
-Best regards,
--- =20
-Boerge Struempfel <bstruempfel@data-modul.com>
+diff --git a/arch/arm/mach-imx/imx8m/Kconfig b/arch/arm/mach-imx/imx8m/Kcon=
+fig
+index c852c1c742e..c84e78f19de 100644
+--- a/arch/arm/mach-imx/imx8m/Kconfig
++++ b/arch/arm/mach-imx/imx8m/Kconfig
+@@ -8,6 +8,8 @@ config IMX8M
+ =09select LTO
+ =09select ROM_UNIFIED_SECTIONS
+ =09select ARMV8_CRYPTO
++=09# SPL code may probe the CAAM job ring
++=09select SPL_CRYPTO if SPL && FSL_CAAM
+ =09imply CPU
+ =09imply CPU_IMX
+ =09imply DM_THERMAL
+
+--=20
+2.56.1
 
 
