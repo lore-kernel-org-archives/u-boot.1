@@ -2,123 +2,200 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE4B606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 09:29:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C7D6606A320
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 09:46:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NolfT0V8;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=aJjTLt36
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iP3L5Rmc;
+	dkim=pass (1024-bit key, unprotected) header.d=prevas.dk header.i=@prevas.dk header.a=rsa-sha256 header.s=selector1 header.b=bBXZbDdP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 44DDB40DA1;
-	Wed, 16 Dec 2026 09:29:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CD44440EEC;
+	Wed, 16 Dec 2026 09:45:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ScsZGDyvrD2B; Wed, 16 Dec 2026 09:29:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 18F4B40DBD
+ id rEtZHNulMVub; Wed, 16 Dec 2026 09:45:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 15F5C40EE6
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797413358;
-	b=hN5rmacAqt7jKgQc+pJoO4Hk0u+Lq/C/weSW6IuilRPRUwG7V+i83y6g8uP3ot4WCoj4
-	 7aj+sgw9diLyFMYF3o35dazn+bCVeWg+qZ4gt8FkMH8WOPs1fDM3kAhfULG7QwFtwMioa
-	 aeSZokT8CiJkmLPjiis/rPyzQAYgAhkJujhZOvE0SIRaBPC2mj9cbhmzywAZ2cOO/MjjA
-	 hF13UDG6H9MY0TKTtXuiiwP2EZ0HoMIdWI8sLLFsb79KAZdZ4ygWcU3nJoh0EHBwLqfI4
-	 G1RV/xq0DSviyHNnvDBW6xckVhSrL72EOqLE+BbMVIl6ef4giSbgyLIs+l8HM1tNMzA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797414359;
+	b=PtICbVcEKwZeM1pu4liVVM8DEgvT09rY8rwz4y+B1m7i24dR2FQBzkF/37ObPTIZNrm8
+	 BgRD71LBb08ypqxcxdrov3OyOCdecUPRkSJV3Z90zrs0+cpvfPAqG9NGmacXknu+e8yoV
+	 umykGvX26kOBBtByybC9NAgMSAlnWGgX/6GrhJvtrwSP6OUzzDwP0FxVe7qNT4TMhnCrx
+	 wP3CdARB+YdhIsPrxCJW0lT98oQLZ9QWTHwAYl79vr34+QwM5WXxBBFmwp3ZrTOvyJFhX
+	 xpDQwkvxRyGEXB4Xnm+m2RV8aOCuv8R8Ce1txoxR/l6nCsFn9h682a75wpQCalcnbZA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797413358;
+	c=relaxed/relaxed; t=1797414359;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:Cc:References:From:Subject:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=67Ss4L8q3WFfaUyvhfs9Yzm9tDw4IGuRicWUYf6iuW0=;
-	b=L72LEjC3vjOB6tsvcPsfQRumoRW3knWlfV4CrTVvvkUNx3qoKG0d/UOLHUf2YWCZmmJC
-	 RiVPQe0jmaCuPhg97iK4QDiJfCm0/guoj29lWls7w92k9RgjWJmgQ1/yOu542mfvNm1O4
-	 4Xz5x9KLxywxcdohBobPJVrSSxknfoqETXLUl7aIeBtZcg8AskL1jMi1v2itPdJ6EmVWO
-	 nFPBq8f4JeYwPxHtOp9+JQGIcWeTs9WKMGlf6JXDGVC/MJJpovMcGFFv6DQ3e1KBEna+P
-	 sZEYef3qNZRSW+EwqbWh8CjY7fdR11scA4TqaVzgzqZhcyOyIKlZKDrenHCZmE+WkEQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:In-Reply-To:
+	 Organization:References:Date:Message-ID:User-Agent:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=sQfef37FHjediBuADJMQXX33idubS2eg2gyG5TLNhRA=;
+	b=cTETy2k/Uk5tE51VV1mHoISkDskC8cF/VzUIIXWXGUDgRIJ5Oyyy7QIaAn10meqDhKm3
+	 vIBOT0pHPdusnJwgDJPIUQ3YtalzMMoJhQOGfKVh3vL9qTki9pHvwTYCvYYBI4oNOeGXG
+	 3dIqCmfb/6NUcH7wa519FggjJ63m8ifxtznbu4lpgDgVMlgp4JkICU63/XlJupM6ht7W/
+	 9MUNvrIEZ/7P4OtOdntx7V3+vGpLhwRb1c0b8fOXqO0tjz3+LvWpwvWKtkS7lcdKyObkY
+	 j1Qv1bs1+UyQ/CunRB2WVQausrIvNpGT34/KYQCmqVLlt6TekCw1JVaOS/lSAaDOWtA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=prevas.dk;
+	dkim=pass header.d=prevas.dk header.i=@prevas.dk header.a=rsa-sha256 header.s=selector1 header.b=bBXZbDdP;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797413358;
-	bh=67Ss4L8q3WFfaUyvhfs9Yzm9tDw4IGuRicWUYf6iuW0=;
-	h=Date:To:Cc:References:From:Subject:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797414359;
+	bh=sQfef37FHjediBuADJMQXX33idubS2eg2gyG5TLNhRA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=NolfT0V8jkrDdwCc1xfGYUxherYbUmHM1QlU8N7tlwcuH1XsOeQ5znAVl2uqOvjkp
-	 cJT5/hBBtV2P6ShA8RS8Tv8dR72kJ/m9QwGmrBT4vvepluWWY8KZ/sfivlyoEx0zAq
-	 rTRUeZUVoUq/D0Z0udNkzRGPXDMxYq8S5IUa2tEf0YOZ5G8W18LpqqFI5sWBzfpA59
-	 3904Iz1Rf9w0J3drE3aCXcddlYwKQk37K1xy7yFS8sVEeUa7+ggYkz2Rkwhxy+CcbQ
-	 SA+LnlCT5eNOiguSFQWLzLkhNC+3US+Pd1Kf+X6KFenamfS10ePJJOrF0/qcm84a8r
-	 aU3mkVrweO4Lg==
+	b=iP3L5Rmcf5kdTGvnrX1rah17OQX5uUWMasYii1gp1gu4GhSusUwK+C8ZadMAErz9B
+	 HMZ2/9ZlU/Zz9f7qw2E4GNVTdOjiO2nHzYNH1hrYkUo5CH7hb1ES8MInJf9GyF2BoX
+	 VcWmAgT34Pq/sUDRHl900XlAtZDrY0EJ0lex0FQBMqlJLh/9mXdNBD5aMdhkcmS3nj
+	 O1wZ83+pJUob+zoKGkcBPyltMtWFJocYJTV56YlbNQI+q0n4Hir7Ur/Vb7VR+NZDuk
+	 050+mdtThxSkGZgy7z+jeFtRU7V+7s0E2DP9aqOWYL3TH82SD43segiR+P5BA2Asyw
+	 Y9p2bSxYUcrtA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 18F4B40DBD;
-	Wed, 16 Dec 2026 09:29:18 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 69CD4372
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 15F5C40EE6;
+	Wed, 16 Dec 2026 09:45:59 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A6F12111
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:45:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 5B3368201E
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:16 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8D25F40EE6
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:45:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YZIGI0mM3LxY for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:29:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E98FA82024
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=178.251.229.89
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=178.251.229.89;
- helo=mx.nabladev.com; envelope-from=hs@nabladev.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=nabladev.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com
- header.a=rsa-sha256 header.s=dkim header.b=aJjTLt36
-Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E98FA82024
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:14 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 76721102DAF; Wed, 16 Dec 2026 10:29:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
- s=dkim; t=1797413348;
- h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:content-language:in-reply-to:references;
- bh=67Ss4L8q3WFfaUyvhfs9Yzm9tDw4IGuRicWUYf6iuW0=;
- b=aJjTLt36SDevHVLEXyv3VWZkT6MN1vaIckmh/sE92LZoIuu+ofLWNt1jdD40v06kZBrzQS
- nkpT9Jt7zZMFIvtr01QkpHtJ734s0aOWFZQJhQ+1M1cGsHaZPdm13+g6oARVPd3bX+kE7c
- kGNBiNxUJVo2FORZF5YoS7QkTKrfN1B3s6bHlvmcpmnaGf3rWgrCEoKbJ8NVlbWi2ORuh4
- gIQRufoowLujU3UidxTrI/Yakj3jsvXbOjtEdQOAiWkKyKXcGUNuhxpBy6pLKM+pNCUfuz
- nop/a0B66d3zcH3BAzunpv8OaEnU9i3M35wgW4Xe6xeLv0ez+hTGysxDwSke1g==
-Message-ID: <4b562e9c-d296-7eac-fc38-1cdc8f401d97@nabladev.com>
-Date: Wed, 16 Dec 2026 10:29:05 +0100
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eR6fBN2WZfqV for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:45:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7240C40ED0
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c202::7"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c202::7;
+ helo=gvxpr05cu001.outbound.protection.outlook.com;
+ envelope-from=rasmus.villemoes@prevas.dk; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=prevas.dk
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=prevas.dk header.i=@prevas.dk header.a=rsa-sha256
+ header.s=selector1 header.b=bBXZbDdP
+Received: from GVXPR05CU001.outbound.protection.outlook.com
+ (mail-swedencentralazlp170130007.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c202::7])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7240C40ED0
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:45:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=prevas.dk; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sQfef37FHjediBuADJMQXX33idubS2eg2gyG5TLNhRA=;
+ b=bBXZbDdPEmhCy99msVQyTq1ZxNH51O22kE5T/MUsjTSFFzUgFTqK4cQnIHeytd1nF+hCJvnsPyvbW6ZgH1Y8NIQ8uU4y1SCGn9Ahv0CimNEQUBJRnZBWKbbnHPglzTAaW4AxPj/riOVhNm2XwvvmZZqeVZJD0Hqyo8sZeya2pFo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=prevas.dk;
+Received: from AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:681::18)
+ by AM0PR10MB3234.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P;
+ Wed, 16 Dec 2026 09:45:46 +0000
+Received: from AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ebc6:4e0d:5d6b:95d8]) by AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::ebc6:4e0d:5d6b:95d8%5]) with mapi id 15.21.0731.005; Wed, 16 Dec 2026
+ 09:45:46 +0000
+From: Rasmus Villemoes <ravi@prevas.dk>
+To: Adn Elkawass <elkawassadn@gmail.com>
+Cc: Marcel Ziswiler <marcel@ziswiler.com>,  u-boot@lists.u-boot-project.org,
+ Tom Rini <trini@konsulko.com>,  Simon Glass <sjg@chromium.org>
+Subject: Re: [REGRESSION] Re: [PATCH v2 5/9] lib/string.c: implement
+ strdup() and strndup() in terms of memdup_nul()
+In-Reply-To: <CAMdMtqTYmAfziKmYKGbO76RsMYAPfAAobnHPeL0hC--pHngQQg@mail.gmail.com>
+Organization: Prevas
+References: <20260421075439.16696-1-ravi@prevas.dk>
+ <20260421075439.16696-6-ravi@prevas.dk>
+ <AcudIuPdPJ5-kqSj6e-s_SQbe9Z8Q5HcjiZsubil4biPj9gti7a9LBnOeY9773esCblkiUJI8hX-N9MbZi_fjg==@protonmail.internalid>
+ <eb6c3466ddd897979fc08742e721d911fafef190.camel@ziswiler.com>
+ <dkoQtduO2VZZSg_twn6aEON3-1NIERFMb5inRq_5NFYBZoJupMdXDBX_2xw5aceIk258QYzLZqn1b6Fyfrr5KQ==@protonmail.internalid>
+ <87wlrm2fcg.fsf@rasmusvillemoes.dk>
+ <87h5iq2b5a.fsf@rasmusvillemoes.dk>
+ <3LJVTgui0zyiZVaS8LXbBjfYdBiNyhkZtbw-OL2UG6IhaHZ7X136oWy2d1pyHVMeW3rwROI2mlWh_mRc6SIPUQ==@protonmail.internalid>
+ <5eae035c16410c2ab0808e3897fb56ea47b23aee.camel@ziswiler.com>
+ <87ld7y13b3.fsf@rasmusvillemoes.dk>
+ <57906fc107a048d07bd1ecc9362ad47b3590fc33.camel@ziswiler.com>
+ <CAMdMtqTYmAfziKmYKGbO76RsMYAPfAAobnHPeL0hC--pHngQQg@mail.gmail.com>
+Date: Wed, 16 Dec 2026 10:45:45 +0100
+Message-ID: <8733rxd0dy.fsf@prevas.dk>
+User-Agent: Gnus/5.13 (Gnus v5.13)
+Content-Type: text/plain
+X-ClientProxiedBy: GVYP280CA0045.SWEP280.PROD.OUTLOOK.COM
+ (2603:10a6:150:f9::14) To AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:681::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
- Thunderbird/91.2.0
-Content-Language: en-US
-To: Josef Schlehofer <pepe.schlehofer@gmail.com>,
- u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Tom Rini <trini@konsulko.com>, =?UTF-8?Q?Marek_Beh=c3=ban?=
- <kabel@kernel.org>, =?UTF-8?Q?Marek_Moj=c3=adk?= <marek.mojik@nic.cz>,
- Peng Fan <peng.fan@nxp.com>, Priyanka Jain <priyanka.jain@nxp.com>,
- Qiang Zhao <qiang.zhao@nxp.com>, Shengzhou Liu <Shengzhou.Liu@nxp.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Mario Six <mario.six@gdsys.cc>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Michael Trimarchi <michael@amarulasolutions.com>,
- Holger Brunck <holger.brunck@hitachienergy.com>,
- Simon Glass <sjg@chromium.org>
-References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
- <20261216083508.51959-1-pepe.schlehofer@gmail.com>
-From: Heiko Schocher <hs@nabladev.com>
-Subject: Re: [PATCH v4 00/13] powerpc: Enable LTO on mpc85xx
-In-Reply-To: <20261216083508.51959-1-pepe.schlehofer@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
+X-MS-TrafficTypeDiagnostic: AS5PR10MB8243:EE_|AM0PR10MB3234:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 6cf28e79-fef4-422e-a859-2ba8f9f6cf40
+request-id: 8a1ae1bc-1c29-425b-cc51-08df5b595c00
+X-MS-Office365-Filtering-Correlation-Id: 8a1ae1bc-1c29-425b-cc51-08df5b595c00
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|23010399003|366016|376014|1800799024|11063799006|5023799004|56012099006|4143699003|261009223027099003|8076099006|17096099006|6133799003|18096099006|3023799007|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: eXyDO1r0Yk21385gJxJVgUZxw3V/X4XGBW32seuuPyea4fyDwbAW2o5fL30E/a7r0wu3hBnpGaMCJ453v3/hW1ehroyUiLOTTkK4tIxNuyFk4v4DoD+gDuwCXbluqkcaQuetdky4OA6BLq2fyG2+AwYHNBYUqyikK2SMFrYBP/UodWTTpqcR/5U3AAuBienXoZDiRboTxWbYq7nh+SkvqR0v+0JWifYRhRqxrfXjqDhM5naEl4lPJGNCBALPCcU2ctCT7ka8zP9dwTJPHDRt3ze++i/t1Qald9RKXM4BKFsWaHa8AJupGwyqumPga58deeIO5HSeI6AbGo57ot//FmZimwAC6fwUeW2Dt7LX7F+FEqBtbTrN52Te8thMHYxYD649ZANodhdwJ2RIHXa0q46zDEyzIXQQIIBEVmasCQeuLRAk7nvclOQv7y3NolkkxjD0mPWi/1crOsu0i/GAH6v3JFE5QMou2nbeFIwQlBwqGq+Fgt34PCJJkg0DeGVeu4czM7p6BRLvINyR1+NeZwcH1jClm8SemJSSKFKa1lq6ywfQVIdtpLHdCD6wzTTFr6EKZufqblsUSnusB/6Werag6f+F6QY3mnBh7GcizkyS6BXWjBVGVNij0xT6waReMC18jaCClalghBoW2IEWxTQcvVzpsIKgqX50/n/bCHY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(5023799004)(56012099006)(4143699003)(261009223027099003)(8076099006)(17096099006)(6133799003)(18096099006)(3023799007)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?b96n9RYMyY5Hi8apOW99atQLGanCFqZPUtZ/z10S8NU9iFtU7a24tv9FVmao?=
+ =?us-ascii?Q?j8hflIBB9jPYQrJI98QVXGjAHm5vazwtygyMItIWQ1LvgxSZq6d7yH9+Z/cc?=
+ =?us-ascii?Q?UGU4kHjCDbLnmDa0wWRm9zYaHivqLZvJwhmOFZEyvTf0x8QSHy4Uts8VlafN?=
+ =?us-ascii?Q?6V+bDCh00aDfTDVBOGZdUji2LsdKkHhj4qhqotyLv3zG/o1UGo3nt1RImF+y?=
+ =?us-ascii?Q?684UFmiMbNypLb2KExIrGNw2bdbXIxnthgfAoz4E+w7oLr5BYZij1RZ53WFp?=
+ =?us-ascii?Q?1O/vKWKm8hwJXcNJ57ghPcBCqvnPTH7QYltD31nfPNObOAIRoKkQXk0IUz+O?=
+ =?us-ascii?Q?NPgD9Gffhk7hHIrUWcLeI3HhUmqVYUY4iHjQM2OKS0qbmPjpnrS1TInY10Wu?=
+ =?us-ascii?Q?NZnOka5MoJ8nCrU7AsKVHlM6ubTA/F6yhiyRYHDO8yRweEZnYjCo38yvT7gE?=
+ =?us-ascii?Q?U95MPvmdAJksB0gC83rx1tPKosVb7rI4KU7MCSEdEW00MOl+q17q0obT4pHU?=
+ =?us-ascii?Q?UfaDOjMfCD8GmWQ8CHoUCn3u7vhve2JLXfrXOYqrBIiBfTk30jNFtLOIucNJ?=
+ =?us-ascii?Q?mVqAwlv3ZIbfK58VJ5lnrJG8+KsGWiavDRAgQSLs/yRtPBKtqI8jUfqzpH2R?=
+ =?us-ascii?Q?jldtpeozC8oPAx9eMJvnUkxxpwtEpYdm1rTTj5IMEC79sxfPH011LOyA5wCL?=
+ =?us-ascii?Q?IU5HDEmxbLCmcAm9r3HVC1VFhebsESohRInfWnB1TdyuQ70jkwhqQQYMcOXl?=
+ =?us-ascii?Q?wEGKztKkxlAEAQifkcR4BV3yJTKoVeL/SI4KOScnvlQ9EU522ugwL5sIRWqO?=
+ =?us-ascii?Q?1kj4fHj6zI92TkPT5Y5xC6gkrMdTZK7hTALhyc/ZtHwVGAisjAvS0L5ASJSD?=
+ =?us-ascii?Q?o5glZW/0qNlm52bgSBG3Q6ExNaNoMfDPWvKMIeS6I8hgP877BmdrnUKwSk4D?=
+ =?us-ascii?Q?ht0EP/WUWfYPCR5Fo4HeSxYRWffDC6+wjlVp5k8+AYwsni86g9K8MZvNfOIv?=
+ =?us-ascii?Q?1uiVd+6ac6AWltWMTX/4khJAabZZUBj+umblPXPO+o2YmPCH94J4XWUKwuF6?=
+ =?us-ascii?Q?QHF9yUIxA2drYq7SSdChkqx9HqdawWLjiE2FIexQ2ufM+dYlTFgSUOI6u4H3?=
+ =?us-ascii?Q?MUu5es8SdqaawBF3oQifCEsw+j6FV8VkU6dZon9NSJ+DeZKhUZvGI0MatfE1?=
+ =?us-ascii?Q?98hDENwHHZhASOXS2I2F27W4+c8LxAKd1yN2tAI3K4smw5hpXg1UQGl6iIWp?=
+ =?us-ascii?Q?Hj/EQM1WkwIKUpud60tfOHy6s53vX9xmx72b3bBSTBA4AyFl2J41W6sRTqae?=
+ =?us-ascii?Q?7r9vgW9KVrUFPSLki/HOM+dgc8oMR0y5Qe9JqEjbYQbQxzbdCxTCrP+NUw0Z?=
+ =?us-ascii?Q?CVcLVXSqBbG/PrfCaLgPljP4pzUUZMz0k+ZL+11lGlLKTP98R5nZ1Zasm4E/?=
+ =?us-ascii?Q?NW8UmSXcJ+6tM/UedNHN6lV56LDy8Qh5oHAgKk4BG0+zmJgcBbw2eKGXejrx?=
+ =?us-ascii?Q?pjr994dRWIBc1NTdB5mD1PsIC4yvPPRaXRiigPdKEizRXr1pHIXavXKGOuGX?=
+ =?us-ascii?Q?nJYf/zorK3rp6nKg18S5GUPH7KGq/Qd1ef4iwlTVc9E1X3n/0dT1DOw8/cjG?=
+ =?us-ascii?Q?UJhTGBRMdzuY74g4pe/gbwHotblvZH8aSwxGdorMBcS7Ch8JTAyNk3qmegXq?=
+ =?us-ascii?Q?lZVAHM3tnASnBkGkm5x4IX9vw6i5h50PmUBNcLoZYxLRD15sllHkyIp8TgLN?=
+ =?us-ascii?Q?TthNcuBDidnQbcqPcFPxQyqlqQ+Z97g=3D?=
+X-OriginatorOrg: prevas.dk
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8a1ae1bc-1c29-425b-cc51-08df5b595c00
+X-MS-Exchange-CrossTenant-AuthSource: AS5PR10MB8243.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 09:45:46.5721 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d350cf71-778d-4780-88f5-071a4cb1ed61
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nURnwUA5n3OJSz5MnQbZWj0ZjR9JS3QvqGE0RJisD+OwBYer1r5EB/9CKXAnWAtek/aAQ7HfJa7EXaXSK6HydxFwrr4DGxTgf6kRT2MJ6aY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM0PR10MB3234
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -128,186 +205,53 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,SPF_HELO_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Josef,
+On Sat, Dec 12 2026, Adn Elkawass <elkawassadn@gmail.com> wrote:
 
-On 16.12.26 09:34, Josef Schlehofer wrote:
-> This series allows LTO on mpc85xx and enables it for the CZ.NIC
-> Turris 1.x. The Turris NOR image is limited to 768 KiB. LTO, together
-> with dropping NVMe and SCSI from the NOR build, makes room for the ubi
-> command and the BCH ECC code required by the NAND.
-> 
-> v4 is based on next, which has the series "Avoid 64-bit divisions that
-> need __udivdi3() or __umoddi3()" [1] and "Makefile: Set LTO_ENABLE
-> before including config.mk" [2], needed by patch 6.
-> 
-> The series consists of:
-> 
-> 1-2. PowerPC global data:
-> - Drop an unused SPL copy of gd.
-> - Make the global data pointer LTO-safe.
-> 
-> 3-4. PowerPC private libgcc:
-> - Add GCC's out-of-line register save and restore routines from Linux.
-> - Select the private libgcc for mpc85xx LTO builds, as the LTO link
->    puts it inside --whole-archive, where a toolchain libgcc does not
->    link.
-> 
-> 5-8. mpc85xx LTO support:
-> - Discard the LTO keep-syms section and its fixups.
-> - Drop -ffunction-sections and -fdata-sections with LTO, as 32-bit ARM
->    does.
-> - Allow CONFIG_LTO=y on mpc85xx.
-> - Pass the make jobserver to xPL links, as GCC 12's lto-wrapper
->    requires.
-> 
-> 9-13. Turris 1.x:
-> - Enable LTO.
-> - Select the BCH ECC code required by the NAND.
-> - Make the NVMe and SCSI boot targets conditional.
-> - Add the ubi command to the NOR build.
-> - Put the OTP MAC addresses and serial number into the kernel device
->    tree also after the environment has been reset.
-> 
-> Patch 10 fixes NAND probing, which hits BUG() without the BCH ECC code.
-> Without LTO, that code would grow the turris_1x_sdcard u-boot.bin to
-> 1055339 bytes, more than the 1 MiB that its SPL loads from the card.
-> The build does not catch this. Patch 9 therefore enables LTO first, so
-> that no step of the series gives an SD card image that is too large.
-> 
-> With Debian's GCC 14.2, turris_1x_nor's u-boot-nodtb.bin shrinks from
-> 752448 to 751208 bytes while gaining LTO, BCH ECC and the ubi command
-> and dropping NVMe and SCSI. The turris_1x_sdcard u-boot.bin shrinks
-> from 1045827 to 992451 bytes.
-> 
-> All 68 PowerPC defconfigs build, and all 56 mpc85xx defconfigs link
-> with CONFIG_LTO=y. There are fewer than in v3 because next has removed
-> boards. No .discard* section or zero fixup entry remains. test.py on
-> qemu-ppce500 gives the same results as on next, with and without LTO.
-> With the kernel.org GCC 14.2 used by CI, both Turris LTO builds fit.
-> With Debian's GCC 12.2 and make 4.3 in a Debian bookworm container,
-> the Turris SD card SPL links at -j8 only with patch 8.
-> 
-> v2 was boot-tested on a Turris 1.1 from NOR and SD card. Its NOR build
-> also booted OpenWrt from a kernel in a UBI volume on NAND, and Linux
-> received the OTP MAC addresses and serial number even after
-> "env default -a". With the SD card build, ethaddr and serial# values
-> set in the environment were preserved. On an earlier next with the
-> 64-bit division series applied, U-Boot from the SD card build of this
-> series started on the same board and loaded files from btrfs. Against
-> v3, the code of v4 only drops the 64-bit division patch and the
-> T104xRDB hunk of patch 2.
-> 
-> Changes in v4:
-> - Rebase onto next. Drop "powerpc: lib: Add 64-bit division to the
->    private libgcc", as the callers avoid these divisions now [1].
-> - Patch 2: drop the T104xRDB hunk, as next no longer has that board.
-> - Patch 4: no longer mention the 64-bit divisions.
-> - Patches 9 and 10: the SD card build without LTO fits into 1 MiB on
->    next now, so say that the BCH code is what would not fit.
-> - Measure the sizes again.
-> 
-> Changes in v3:
-> - Based on next, which has the generic LTO fixes v2 depended on.
-> - "powerpc: lib: Add 64-bit division to the private libgcc": name
->    lib/div64.c as the source more clearly and explain why the high word
->    is only divided first when the divisor fits into 32 bits, as Bradley
->    Morgan asked.
-> - "powerpc: Drop -ffunction-sections and -fdata-sections with LTO":
->    compare with 32-bit ARM, as ARM64 keeps both flags with LTO.
-> - Collect Bradley's Reviewed-by tags.
-> - Measure the sizes again on next.
-> 
-> Changes in v2:
-> - Based on main.
-> - Replace "Makefile: Link a toolchain libgcc outside --whole-archive
->    with LTO" with three patches that make the private libgcc work for
->    mpc85xx LTO builds.
-> - Add "powerpc: Drop -ffunction-sections and -fdata-sections with LTO".
-> - Send "Makefile: Skip undefined symbols in keep-syms-lto.c" and
->    "Makefile: Pass -static to the LTO link" separately.
-> - Explain in "configs: turris_1x: Enable LTO" that the SD card image
->    already exceeds 1 MiB without BCH ECC.
-> - Shorten the commit messages of "powerpc: mpc85xx: Discard LTO
->    keep-syms sections" and "xpl: Pass the make jobserver to the xPL
->    link".
-> - Keep Marek Mojík's Reviewed-by from v1. His Tested-by is not carried
->    over because the images have changed.
-> 
-> [1] https://lore.kernel.org/u-boot/20261125124259.95636-1-pepe.schlehofer@gmail.com/
-> [2] commit 5f3bcac3f7f9 ("Makefile: Set LTO_ENABLE before including config.mk")
-> v3: https://lore.kernel.org/u-boot/20261119133310.22732-1-pepe.schlehofer@gmail.com/
-> v2: https://lore.kernel.org/u-boot/20261018083516.49229-1-pepe.schlehofer@gmail.com/
-> v1: https://lore.kernel.org/u-boot/20260928110434.70686-1-pepe.schlehofer@gmail.com/
-> 
-> Josef Schlehofer (13):
->    board: nxp: p1_p2_rdb_pc, p1010rdb: Drop unused SPL gd copy
->    powerpc: Make the global data pointer LTO safe
->    powerpc: lib: Add GPR save and restore routines to the private libgcc
->    powerpc: mpc85xx: Use the private libgcc with LTO
->    powerpc: mpc85xx: Discard LTO keep-syms sections
->    powerpc: Drop -ffunction-sections and -fdata-sections with LTO
->    powerpc: mpc85xx: Allow LTO
->    xpl: Pass the make jobserver to the xPL link
->    configs: turris_1x: Enable LTO
->    mtd: rawnand: fsl_elbc: Select NAND_ECC_BCH
->    board: CZ.NIC: turris_1x: Make NVMe and SCSI boot targets conditional
->    configs: turris_1x_nor: Enable CMD_UBI, drop NVMe and SCSI
->    board: CZ.NIC: turris_1x: Fix up MACs and serial number from OTP
-> 
->   arch/powerpc/Kconfig                      |   2 +
->   arch/powerpc/config.mk                    |   8 +-
->   arch/powerpc/cpu/mpc83xx/cpu_init.c       |   3 +-
->   arch/powerpc/cpu/mpc83xx/spl_minimal.c    |   3 +-
->   arch/powerpc/cpu/mpc85xx/cpu_init_early.c |   3 +-
->   arch/powerpc/cpu/mpc85xx/u-boot-spl.lds   |  11 +-
->   arch/powerpc/cpu/mpc85xx/u-boot.lds       |  11 +-
->   arch/powerpc/include/asm/global_data.h    |  30 +++
->   arch/powerpc/lib/Makefile                 |   4 +-
->   arch/powerpc/lib/crtsavres.S              | 213 ++++++++++++++++++++++
->   arch/powerpc/lib/gd.c                     |  14 ++
->   board/CZ.NIC/turris_1x/turris_1x.c        |  20 ++
->   board/nxp/p1010rdb/spl.c                  |   9 +-
->   board/nxp/p1010rdb/spl_minimal.c          |   2 +-
->   board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c     |   3 +
->   board/nxp/p1_p2_rdb_pc/spl.c              |   9 +-
->   board/nxp/p1_p2_rdb_pc/spl_minimal.c      |   2 +-
->   board/nxp/t102xrdb/spl.c                  |   4 +-
->   board/nxp/t208xqds/spl.c                  |   4 +-
->   board/nxp/t208xrdb/spl.c                  |   4 +-
->   board/nxp/t4rdb/spl.c                     |   4 +-
->   common/board_r.c                          |   2 +-
->   common/init/board_init.c                  |   9 +-
->   common/spl/spl.c                          |   4 +-
->   configs/kmcoge5ne_defconfig               |   1 -
->   configs/turris_1x_nor_defconfig           |  10 +-
->   configs/turris_1x_sdcard_defconfig        |   2 +-
->   doc/build/gcc.rst                         |   6 +-
->   drivers/mtd/nand/raw/Kconfig              |   2 +
->   include/configs/turris_1x.h               |  20 +-
->   scripts/Makefile.xpl                      |   2 +-
->   31 files changed, 361 insertions(+), 60 deletions(-)
->   create mode 100644 arch/powerpc/lib/crtsavres.S
->   create mode 100644 arch/powerpc/lib/gd.c
-> 
-> 
-> base-commit: 6851b31c76c8ba6ff148f59bf53ce1642ef95987
-> 
+> Hi Marcel, Rasmus,
+>
+> I managed to get access to my BeagleV-Ahead again, so I spent some time investigating the issue.
+>
+> I was able to reproduce a similar failure using GCC 15.2.0 (Ubuntu 15.2.0-16ubuntu1) and GNU Binutils 2.46, where SPL hangs after printing "Trying to boot from RAM". Reverting ee8be5d4a103 restored boot on my side as well.
+> While bisecting my AON series, the first failing commit was 6a662e30f218 ("riscv: cpu: th1520: Deassert module reset for AON subsystem"). However, replacing the actual register write with a NOP in the failing binary did not restore boot.
+> After several binary-level tests, I noticed that the issue seems to be sensitive to the SPL binary layout and even small instruction changes.
+>
+> disabling instruction cache prefetching by removing CSR_MHINT_ICACHE_PREF from the MHINT configuration in
+>  arch/riscv/cpu/th1520/spl.c also restores boot without reverting the string changes.
+> To make sure this wasn't due to a change in the binary layout, I modified the original failing binary directly, changing the value written to MHINT from 0x66e30c to 0x66e20c (clearing bit 8). I verified using cmp that the two binaries differ by only one bit.
+>
+> i got
+> Original binary: hangs in SPL.
+> Instruction prefetching disabled: boots reproducibly.
+> Instruction cache disabled throughout SPL: boots.
+> Data cache disabled throughout SPL: hangs.
+> Branch prediction and return-address stack disabled: hangs.
+>
+>
+> I rebuilt and tested the complete AON series with only CSR_MHINT_ICACHE_PREF removed, and it booted successfully without reverting the string changes.
+> I am still not sure about the cause, but I thought these findings might be useful.
+>
+> Marcel, could you try disabling CSR_MHINT_ICACHE_PREF on your Lichee Pi 4A and see if you get the same results?
+>
 
-Thanks for that series... may I ask if you have any numbers
-how the binary size changes because of this series?
+Hi Adn, Marcel
 
-bye,
-Heiko
--- 
-Nabla Software Engineering
-HRB 40522 Augsburg
-Phone: +49 821 45592596
-E-Mail: office@nabladev.com
-Geschäftsführer : Stefano Babic
+Thanks for the detailed investigation.
+
+Since the problem seems to disappear with a change in toolchain, or
+turning of instruction prefetch, and no-one else has reported a problem
+with these widely used str[n]dup functions, I think it's safe to
+conclude that ee8be5d4a103 is not a fault. That just happened to expose
+some change in code layout (or introduced a tail call which perhaps
+never existed before) which triggers a cpu quirk.
+
+I probably can't help any further, but do keep me cc'ed.
+
+Thanks,
+Rasmus
