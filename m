@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90950606A324
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:31:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F738606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UXjv3P62;
-	dkim=pass (1024-bit key) header.d=ADALogics2.onmicrosoft.com header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-ADALogics2-onmicrosoft-com header.b=V+z6Em7F
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=AtcOqs9g;
+	dkim=pass (1024-bit key) header.d=ADALogics2.onmicrosoft.com header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-ADALogics2-onmicrosoft-com header.b=qn5gEKCw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 68A4860EA4;
-	Wed, 16 Dec 2026 11:31:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 31FA381FB2;
+	Wed, 16 Dec 2026 11:31:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L44KsMl4QaPS; Wed, 16 Dec 2026 11:31:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 459E460E8A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420696;
-	b=JepwNvi54hn/p0Dg9vlM1NLsPVrwAjGbVynB/xTY0ItYi603R8nF3PsQvNQf2yNOO0iU
-	 PBMBjTxz4+D5UkUd0cg3/PPOkzhAMnFuUg13zeSbDOESsarE0gW1GIF1lxM8ZeFObQXV7
-	 /Iaq5PZbijxuBqPiyMvJq54vEFlGrQCif3sM+RVnbuMQCyrzfc2qv5mh80eZmX+7IFJhT
-	 /9XgA9I4BaRKwZfhHqnB4PAjfY/VNg71GHUFcMgsjj4C3uA4FjmVMZOcrm+qKCiglkxAX
-	 RlkmE5VbejI0AasTSIOBhSKouWye9R1ZUGb8MSSL+yQdfRzO/8CXfUSZ1XWDta1orWw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZBQo042I7qbg; Wed, 16 Dec 2026 11:31:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6360881E60
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420699;
+	b=CesWDbSJEIiLqEw8j0A7VvuMy71jeivHEgvdx2R3PZZMXC51AR0tQIavLlNCp0N3jRt3
+	 E9wk8p6H1lj6qbTnPrSaq1+ZlN+cAuhM70jG6uB+YP0drafVad2g5/kqBG6Y2bEvxPCOD
+	 OkMHSVqiP+S//ZIsMY1tMZPP/oRqc2mGV8zV63hJrwCWzZcLUE8Av28IAhV6tUz9wccdT
+	 L/NDqeV4M+FcByx3fW8pwulN0zIooOJwzHkKRryhRB99NhjKzBwNVe+G/9iZEPbkCjBdj
+	 QwiLm2OidCOrz+68RsLYUMLA64aJ+yQ1K1Ih1CxyxMLKFFl7zlqHmEWhN2wgjef9Nyw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420696;
+	c=relaxed/relaxed; t=1797420699;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -48,84 +48,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=IhDZsiZ2noHELW6SJ05IEhNdAXamozycP7XSdT83qLI=;
-	b=pTzx+z1PyrTuAwXvzImcpOyEdMyhYcKkSUt9WwncAEjfvZFN+DsaIbFjK0a+H2bitNW5
-	 72HFqDD2cgCxxNhcUkYNHrnCLDHHWQPNnenzU3HHLf6xSqy5Fdy8QHkLw4KK3fyfsdfx2
-	 E4glE571CU9PkH/zZv2Oj03IRXPJnOPbeTBELrBypVsCYTdq/P7tp9oP5/96hOcuLxFGK
-	 mcifTfIdPlZvry1CjO8GJ+xtfRZwE53TSKVMGMlZli1dbZVksra/W8O1whB1xsj6SJwmS
-	 aYgwYfb7VMYwLc149WXnyqJXK5+lNtmUy87GZTLttkupa8Dtb7iOJi+n43Wq5HKkj7w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=QRqQRYKzzcbLlYJiE88lCZnY2628/SMTmIPYjCmJLlQ=;
+	b=qHGFzzZLhQiDw4g0WZF5poW8lx+J6vFBarnDM4i9tOb/sANSUXmaUqvPLUjOfib7D3my
+	 pDRIsc1CCCU+pNDqIAbxMdubWMk6069MbH0fdRk8yAytaSWTSlH8j/CcmDtxkXvymganF
+	 gPxgqTn1pRSp4yqZ9pAeTunPI1LgRAiPcMvYZX+rws4oqMJVc+SMHMzpHbtTNq3P2JbOE
+	 DSGlsSR13wQzRJvUXwXuv9IYRyrC5jVtL4Dbi6kp5fmm87Uwn+Ec0F58hi61tibJ6zMZz
+	 D+CijqWIy9slnlZw6LCexxuacog++myXS/scJ7JELpm7JQ/CvZsG7caBLM4DKSiPfUg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420696;
-	bh=IhDZsiZ2noHELW6SJ05IEhNdAXamozycP7XSdT83qLI=;
+	d=lists.u-boot-project.org; s=default; t=1797420699;
+	bh=QRqQRYKzzcbLlYJiE88lCZnY2628/SMTmIPYjCmJLlQ=;
 	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=UXjv3P62hVCDxevYQplHIoZewFBNwKa4x3zgA7fHdlpHFZ0pFojsj7JdiBdiw6LtC
-	 7Wht7jITubwjn9tasWyZXk/zb+Dr25jCWrSho+bwB+MtWFNo44bOPtQ5GGDAW+Fw9Q
-	 b35pDyd7lsOg4xTkP/QDXceH1LJrDSec8iK57nFA81Mr/YLC+V39DuQFxzpEdTxekH
-	 J3qs/qEHqN0gixvAEBWiZLM7WK8e+qrS3xY9aC8uxZy8+MxneVjxYiKKVuWBqYmYYl
-	 a/Dwrf5viIyurGtpxVQelxPIQ7v9cz+9qpOeAS6rdBlNQIzJApT6Yk1PxN+zkSbYud
-	 lLaBzdtYKvowg==
+	b=AtcOqs9gMkt8hkjIbZQ9iF8ookrsS3yyu+Gl0AHq9cEK7g8mLvmWbX6iUV1PvVAVw
+	 8rraJ1RIkI4fSh4FHwI4nZHj9ZyHOob6br0W8/wNK+e+eXZsYKFYdpMsrxmN9DrMsv
+	 ZdJW0YhNSODmXfgayTAiTcRjTmjfpc/aLEt/TBBuCdYlhHE8rahQtFxXrWpdQBklU4
+	 b/iwQjiByYlrXVeN2n+BmU5EKoPPs0Key0M6H6eYzLgIAGpLY64VJHLsvBfSWXzux+
+	 a6NlvuOQNyxrqEvnV69ln276pTueV5kJufo8ktWCh559rFhVNyy/ps3B9ZwcwVmNVi
+	 NqzHrbPyLv7iQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 459E460E8A;
-	Wed, 16 Dec 2026 11:31:36 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 88D2F1A6
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:21:48 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6360881E60;
+	Wed, 16 Dec 2026 11:31:39 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EFBB84AB
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 704D08137D
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:21:48 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id D4ED340DE2
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id R1zsAbwqU94z for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:21:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 42AE5813F5
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c206::4"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wHG80PL65lxv for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:29:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A183040DBD
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c206::3"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c206::4;
- helo=cwxp265cu010.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c206::3;
+ helo=cwxp265cu009.outbound.protection.outlook.com;
  envelope-from=stephan@adalogics.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=none (p=none dis=none) header.from=Adalogics.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=ADALogics2.onmicrosoft.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (1024-bit key) header.d=ADALogics2.onmicrosoft.com
  header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256
- header.s=selector2-ADALogics2-onmicrosoft-com header.b=V+z6Em7F
-Received: from CWXP265CU010.outbound.protection.outlook.com
- (mail-ukwestazlp170120004.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c206::4])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 42AE5813F5
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:21:45 +0000 (UTC)
+ header.s=selector2-ADALogics2-onmicrosoft-com header.b=qn5gEKCw
+Received: from CWXP265CU009.outbound.protection.outlook.com
+ (mail-ukwestazlp170110003.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c206::3])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id A183040DBD
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:29:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ADALogics2.onmicrosoft.com; s=selector2-ADALogics2-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IhDZsiZ2noHELW6SJ05IEhNdAXamozycP7XSdT83qLI=;
- b=V+z6Em7FY8YX+yJ3m3fW6XHdzgYbKVGL5nzblg9vbt9OKWdZChmzax5VpcldyOd6fIaaixg7Sj63WV9O251dKVUfjQweH/12PCM/1ca0Le3SxOAGSNYsh6Aa4+cvQ5xCpRaNu10d4nMadAamptIu7gHQu/6gCeSoAG8Hl3dbTx8=
+ bh=QRqQRYKzzcbLlYJiE88lCZnY2628/SMTmIPYjCmJLlQ=;
+ b=qn5gEKCwNx7s0Z0zFG8JeqbsS6Dgu+3pvTiOkDkiw3rR4L7mYlIXxECurGkb7pxg6J/GNy05itsnGFFjwt7/dKYi3qYM4HVITYOLlriskNTEL794he+gEZnzo9w9PriNzflvybNJ5tBuHCTuPx6okBb+9XYH3cvsVxCY0Zrnr2k=
 Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:da::18)
- by LOBP123MB9024.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:4be::6) with
+ by CWLP123MB3379.GBRP123.PROD.OUTLOOK.COM (2603:10a6:400:6c::12) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
- 2026 09:21:41 +0000
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Wed, 16 Dec
+ 2026 09:29:14 +0000
 Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
  ([fe80::4fc6:6155:6a5b:ab31]) by LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
  ([fe80::4fc6:6155:6a5b:ab31%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 09:21:41 +0000
+ 09:29:13 +0000
 From: Stephan Lipp <Stephan@Adalogics.com>
 To: "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
 CC: David Korczynski <David@Adalogics.com>, Adam Korczynski
  <Adam@Adalogics.com>, Security-cvd <security-cvd@anthropic.com>,
- "trini@konsulko.com" <trini@konsulko.com>
-Subject: u-boot: LZO decoder double-wraps its own bounds check, heap overflow
- (ANT-2026-ZGV4ZHCM)
-Thread-Topic: u-boot: LZO decoder double-wraps its own bounds check, heap
- overflow (ANT-2026-ZGV4ZHCM)
-Thread-Index: AQHdjT62OU741NxkhEO/1RF0LQQ8ZQ==
-Date: Wed, 16 Dec 2026 09:21:41 +0000
-Message-ID: <LNXP123MB2075A131B3A236FD71D0844CB95E2@LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM>
+ "bmeng.cn@gmail.com" <bmeng.cn@gmail.com>, "marek.vasut+usb@mailbox.org"
+ <marek.vasut+usb@mailbox.org>, "trini@konsulko.com" <trini@konsulko.com>
+Subject: U-Boot: xHCI endpoint-index underflow for non-control endpoint 0
+ corrupts `out_ctx` (ANT-2026-ZQH2FRHD)
+Thread-Topic: U-Boot: xHCI endpoint-index underflow for non-control endpoint 0
+ corrupts `out_ctx` (ANT-2026-ZQH2FRHD)
+Thread-Index: AQHdjT+cW4O0ZuB8UE2Z8prAK4ZkwA==
+Date: Wed, 16 Dec 2026 09:29:13 +0000
+Message-ID: <LNXP123MB207553494136FE8DDF982078B95E2@LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM>
 Accept-Language: de-DE, en-US
 Content-Language: de-DE
 X-MS-Has-Attach: yes
@@ -134,66 +135,66 @@ msip_labels:
 authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=Adalogics.com;
 x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: LNXP123MB2075:EE_|LOBP123MB9024:EE_
-x-ms-office365-filtering-correlation-id: 3029a4c2-f320-435a-5a3b-08df5b55fea9
+x-ms-traffictypediagnostic: LNXP123MB2075:EE_|CWLP123MB3379:EE_
+x-ms-office365-filtering-correlation-id: 854211d4-5f3e-45e0-6e89-08df5b570c78
 x-ms-exchange-senderadcheck: 1
 x-ms-exchange-antispam-relay: 0
 x-microsoft-antispam: BCL:0;
- ARA:13230040|1800799024|10070799003|23010399003|366016|6049299003|376014|18002099003|38070700021|10067099003|260925021911599003|260925021311599003|260925022911599003|261022105027099003|261022075727099003|261022113327099003|261022115727099003|261021135927099003|261021133027099003|261021130227099003|261021123027099003|261021121427099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|261028144727099003|261102123227099003|261009223327099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|6133799003|56012099006|5023799004|4053099003|8096899003|3023799007;
-x-microsoft-antispam-message-info: bT+oL1br0MiF4qJdgP4rwPq1RfUht2X4NZnak2re8LnstdztzgASBPZcPKyDj68t70R01cuSTKft1XYT7zKso4h1G3pdxC1cx89HmZh8kG6BxObr1m1nPFbW+xrlEKY2BeSjSDu5FQKcWx8F6A0ONThJF1yJ0mW89foxG96TImALagC7Z9lbrmYlgV6Xxg3ADXCKFBBgvquF5vFD/HPOk4mswLiE7aanguXCcNtb+FtErr+sFFG4InWt7Fo1abdha27CS1CYMBwIkwNTMerAbxqyIDoTgxzAn/fxfBJPP6rWrs/Lo/eCtq9utfHctTP9MUxgVUQZ6BC1ZEEwfjdKhX0BRwNFRbgGak08ey9yRESiBYjTqJ7BE7YkGkjwhy2Q0C3xsCm/N65GDyMiuP2yaagraSd1w/I851toEO1BMK3z0x5pJdGmCb0Cfpm6JgsmFA7Csj5UUiT0PQ5BrpOEph5eDTV5VZF0VvaVPfRL3WOnP0T6rfIU1P3WnK0fhb5rkZbRVqY6cWfaJULFjXSXHdcES2GzGNflU+5Zm2KrGwD/lRCJssVEQL+yA8DjllYzErwjCHAB8RxQjHqx3s/bShGUSRf7nJr1rBdhP70T8OoeFGrSllG1LL+caJaNCgnv
+ ARA:13230040|23010399003|1800799024|366016|10070799003|6049299003|376014|38070700021|18002099003|10067099003|261022105027099003|260925022911599003|260925021311599003|260925021911599003|261022075727099003|261021123027099003|261021121427099003|261026140227099003|261102123227099003|261028144727099003|261026121527099003|261009220027099003|261009221727099003|261009221227099003|261009223027099003|6133799003|56012099006|261009223327099003|4053099003|13003099007|8096899003|3023799007;
+x-microsoft-antispam-message-info: 99fhJCVz7rFyntWUSIvp0/loN2rKhnldobRxQSv2x1Frp3pCOxZXrmgdW3QvDi4gX3bnryu6K78PnVAIXZbE0qI8RDqGkHbDbgcwgDzdJ66N3jPf+yhGDUMVgfS1t7Vrd1EiVh6+s72tZt5QtgZOIVugdpKGSI8P83fpVAa94RNUpkbTzf7iM+c2gUekz5bLRH2+Fa5om3Qvdo8lure2vUcucU8PNk0jLrFc7LzBEmkT4iXT6o6OZ6EKT2QppE006/Io13N/gbuhK9uEfXC2ZCvjlNMylZgt2AFI8fM5df801UputFKYjyCoRTcdquCd+yl/+qd+df1lfOpVOXnL/wX8mnf0whPFxfiKNkCSOAYc9UYSiDcQzjZMpEU4TcIKzBEW8enRvDc1NtYq22JIP6//dImw1vy7cHdQiOs2NFYh6a8EDeGqexR6f2FFrhuh6yt1G1W8LrjFBfmQF9gv5bS5saJo8RUrl5GXSC56epSNz0l7msnp7Kv0JAgJKvtOZDEtKTmFSSmRyl76zu3t8rF/+mNGc9bPCh26PYH4AiusYEBOk/mpUhfH/ZoCtffdAc4NXhhMLrKtIysZH+9qDiQj3HPZOY8O5dLr3H2cUF6hidTWVXC6VB5zNYGOjmge
 x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
- SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(6049299003)(376014)(18002099003)(38070700021)(10067099003)(260925021911599003)(260925021311599003)(260925022911599003)(261022105027099003)(261022075727099003)(261022113327099003)(261022115727099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021123027099003)(261021121427099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(261028144727099003)(261102123227099003)(261009223327099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(6133799003)(56012099006)(5023799004)(4053099003)(8096899003)(3023799007);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(10070799003)(6049299003)(376014)(38070700021)(18002099003)(10067099003)(261022105027099003)(260925022911599003)(260925021311599003)(260925021911599003)(261022075727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261102123227099003)(261028144727099003)(261026121527099003)(261009220027099003)(261009221727099003)(261009221227099003)(261009223027099003)(6133799003)(56012099006)(261009223327099003)(4053099003)(13003099007)(8096899003)(3023799007);
  DIR:OUT; SFP:1102; 
 x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?8LSiGKoIcWBFHJgiiKxx6XZeXTjbKD1jbL5pd9V102I/rHTH6D0/IqnK?=
- =?Windows-1252?Q?mfe+gsrjErZoBL2z2FuwEgo1dQB6iXh4UZTHNOQKSjovmvIvZ30xn8AH?=
- =?Windows-1252?Q?YVf1SZqBLtX+So0CigXR+dM6oJC/tIaioELESfWnHcAVZ51qocLxTn/Y?=
- =?Windows-1252?Q?z8D9/aN3fVIHHD/RJkQ7cxCahhpejyYCCP4CCJOBuclzKhBKm+hhVW5Z?=
- =?Windows-1252?Q?iaPkM0HBF/tygyEncIEKZ+8qkEy3tjByRSnrwRezifCqHuUGgJoFPDdT?=
- =?Windows-1252?Q?ecUVrsl14scxKnKUsyA8YqK2q0rte7bFAFoHkNLX2yjU2VoyLQ7QQ1F/?=
- =?Windows-1252?Q?IDPkFbjxBuddPFTsm41PBD5jrs69mncVX8xvDrw0BzUTn2j7yFrPQDLE?=
- =?Windows-1252?Q?ntv165+NdePpJF/6knrfVG1/5e3p7iAzNObQAvLgE+/hxbw6ofjsbB4G?=
- =?Windows-1252?Q?0aqfq3KTaS1qk6c0Be0crzVtrf0MhW6VgdRMbqApzHZt3+2fIgdZ8esJ?=
- =?Windows-1252?Q?4zhORElSItGcq22bAKu9q1z9wxomfH35etxDy94xlTAFYsqKhfyC9nKI?=
- =?Windows-1252?Q?ldPkKP+Lt3yjMmCQpkpfPdule6mprpIlLvYYfAmVMokVRMuER96bwqi/?=
- =?Windows-1252?Q?3bz0s4xFwVxypm28IQrtxu/JRlVo9PuSqJuy1026s7WzPrRE6K4qAqYY?=
- =?Windows-1252?Q?NCnoLJqF0RdVqUzEGzWhinso/t6d4QZTp0D+/N/nhHMmumMEwhaKhLen?=
- =?Windows-1252?Q?gY0Ej85b8awMgQA2iMmTEQ7N/gSEt9LfEdzdZzDvmi7LrwSWRIquL2ZE?=
- =?Windows-1252?Q?AC6V3RgVuOcUW9cZLwrw+EmKe8VYg7OTLZOEuyvJQzjrhx7vCYouTRRS?=
- =?Windows-1252?Q?lsWzUw8fsacb75VjJPVDGm5mC53y2rzkYTzrr0pxPBdg9fDOPc69oIhi?=
- =?Windows-1252?Q?8OdjkttxiHGyQS0snV9avsYUDRCFUR4U7k8719sU6BM3gB0vvUQZLELK?=
- =?Windows-1252?Q?8uNkpM+36vw40c9c0p/PYZM16YwxrWf6YCG/+2sbwC84LPcYOqY3hKuG?=
- =?Windows-1252?Q?kH/73uZQBqrOuXLgnGLWkiZL8uCB/S6IGusWcoEYMofFxGshsfiX7GSB?=
- =?Windows-1252?Q?0UfWdK35Evr/BhkQyZNC8aXfdHg0/Nt2aJ2FKrDl1KTSB8cCmPtrg30q?=
- =?Windows-1252?Q?368vGHBYnvGKFqb6JMKn3+prmHHaCRDWGADkb+Zx4YMMdypOEsUEUzbl?=
- =?Windows-1252?Q?k7AoA5iaY48vaEDNE1j+6v2a1a3LqeOV/EPnzRsFuFUNRuNNJ1BTX9KR?=
- =?Windows-1252?Q?UUU/d63rIrXSpfHoaTlPIhf7MHli78BqKAuf62ENmtR7735rJRikjEMv?=
- =?Windows-1252?Q?Gibu85Q6+NHh/sOr5oM0xSN0i9/pMMkii7+KTDPM4kCAFI4BuIo+Qu+e?=
- =?Windows-1252?Q?okY8kBObJNuerNOqu7J8CkDTAYFBFqakok3v05OfDFzaE68vEcJ0tkSp?=
- =?Windows-1252?Q?4+aVvY87QRyOP0bpiHqPaJVDG214QxNbQoVecRCxUSgMwaUe4jkcmEOS?=
- =?Windows-1252?Q?jTzs8HRmIUBSFLV2Ub74gFbJGWAwhCZGzy5XgbhP+qrlWJlKQOn3x4oH?=
- =?Windows-1252?Q?lLjwEa/t93dUOeCIaOe221papS6Qs9RWF+5p2fRX/o7BQhqcmvwdtOLN?=
- =?Windows-1252?Q?9ewlkj0P/tGs3xlNUaI690ExF3ZTHbIQpxp/p4rD5uHBfPmRD8Zv5+5A?=
- =?Windows-1252?Q?DD5GJx4q40XvtLcI5KjPg2otzyDQkbQHHRKTD++OgvhtFEH2lItMKKQ4?=
- =?Windows-1252?Q?uU9h/Ygq3i1hxApRLDPf/l/EYuIhYqwR7o/kQd8WLjqg4WLg/QJVa7ph?=
- =?Windows-1252?Q?LlVCKQ8pdmG7ZyUD7GaHSdq4oCgYIQU5a/DqvDKxQADh2oBalSwJVRHg?=
- =?Windows-1252?Q?KbETF025?=
-x-ms-exchange-antispam-messagedata-1: /RwK8gu4KcW7jA==
+x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?DaLVLYg4C26VNgmRystfWf+ek6yQZXFL2pGC75aHcVgvBZ0Rqh2+X/DY?=
+ =?Windows-1252?Q?DSmpzEn2aXQFr49oZrNiabIwO9owQF0A0y8XPf8+A17ZA4tges5+4q+l?=
+ =?Windows-1252?Q?bkmvr2qvnWhyQDII0Ewdtge1h75VO6VJl5Wgxlim/BnJnkwFjIcLnC8D?=
+ =?Windows-1252?Q?lEKBU0GatbxJ3d303JdIKATLU8p4f0Ue1JEFhIe70rPPLcC0bDtnGYD5?=
+ =?Windows-1252?Q?0cRda+UddvyrRSoF6epXZSdZ3vfBKLj1kUtt+p7U/1cUiA7EnWQRPXgT?=
+ =?Windows-1252?Q?5WP6t+Ny6RDtL1t6S6eThFOf6Bzu9zF06BFbjWi9tyUFh65HyI8R9cAs?=
+ =?Windows-1252?Q?1jmBSq11E5n1LTs9SIgJuEz9k8VxvRTsAxBbJybuHFy1JTjqRMUUlAKj?=
+ =?Windows-1252?Q?ODUPL/5I2n2zh52fmJZUZlesoux22TXorG4qTG8qQR0N56FT30HHSM8I?=
+ =?Windows-1252?Q?V3ya3wcGZUsETOl1OWGhqIVcLNVn9xGyLZFrLHDrx4Qk/6dVyw/08Rlg?=
+ =?Windows-1252?Q?0GwOBfr38aStyV86GgZmu9gbe/6Ng+We68gamPW4Y9WZocCouYSnH+VP?=
+ =?Windows-1252?Q?/Sj9C82MsD8cdgl376j6y1A80t6p7BZUxhdXDKJ3m3qksZflg+mV+Vle?=
+ =?Windows-1252?Q?BMvaZ0bgfxV09/m7r898tEqN+X+AK2QmX2qWikcAjcD2EVmQDZulC/l+?=
+ =?Windows-1252?Q?yn/kYW2SSZSN3YcV5netfwkWPsioFn1UiIMaU4JkJl68JecMaChAnb4Q?=
+ =?Windows-1252?Q?+WQfeeY3AWWPBnvUT9poQOjTYufsXixbBA2zOmBf/9xLAvctr2OD/3Zz?=
+ =?Windows-1252?Q?4Qdc39GTZAA/5k6aVUGqY99Y7mfRL8NTXrd6OT40RvF10xflLIKhv2KZ?=
+ =?Windows-1252?Q?GxoKVq0P+O8SSPt12jFxKyknSAuq+nZk8AFBzsEb66brjNBMNjz4rLF2?=
+ =?Windows-1252?Q?OasI8rpPP+XQrFrXbxVYgosMkjz5btdK9xOmcM+mHWyXtrEm72I8c1m3?=
+ =?Windows-1252?Q?fQdZgCm4x3IcDaV0Cwh1iXeiCNWddyZ0i8Wc+nXzThDRK1QduyXwh9cL?=
+ =?Windows-1252?Q?QCRmW0O9vem6zPhXfZJgv1losB5kirI+pK5zZdwbRvVm3eVDeoiH3tzT?=
+ =?Windows-1252?Q?velopodUEnjCvLEIB5OKAMUpJmH2sQ/ADxbz5nX4BBFg21YH9yI4+Knv?=
+ =?Windows-1252?Q?AfGAfKWrTF/yNyuqeD34ouujQn91PoGe7TaraReYUPj75LdvwEzs+MBf?=
+ =?Windows-1252?Q?LltI7d+/Mj6rZP+1t022pS1BdC42SKTOJs2Qjl1KOVWCTQisjL9xaTUe?=
+ =?Windows-1252?Q?dJ/m7FyXOHw6h9PzA57Ftwo4Hs3+RYJEThfFOSRS3HNro2ih3Whb0d86?=
+ =?Windows-1252?Q?YtwL1JRO94knzwS+M36j90CJvmd0R1y003THnxMeX88D7RpIbgsNl6LX?=
+ =?Windows-1252?Q?LY9aNw46ZcwufLvl8kn7MXI1dx9u+dXlWF9hTRcXcWgCVtaK3nowZ1Pp?=
+ =?Windows-1252?Q?19ZM1FMhk17Uygai6Vcm96kOiDk2gngHKfb9i1Uj3g4dy+y19PXCKJA0?=
+ =?Windows-1252?Q?JDnl/m5c9LCfECFQZld9oT8uOZ/vEuCDqzo1u2NjBUN8CA346x6+ts/I?=
+ =?Windows-1252?Q?+V4fO8d0exOVUCvBMIr4Ik3f04jseQacq35LSGOgC2niCNwaRI3/NIv6?=
+ =?Windows-1252?Q?rsxShR0XSHihDfrrH+SVugxn32/o7qd8iJ+gyr5bHGraork2gOxbnMbt?=
+ =?Windows-1252?Q?f5fKswM+UEqnf9larASG+kjlSxZiXTwKrrLnno5d6MHsJJ5Nbe4xQmhR?=
+ =?Windows-1252?Q?M59UzT3qzeWj0WBTZDhJGvaqO4rpsB4ewcftf9IcibqPrQ3FUJlwcfUL?=
+ =?Windows-1252?Q?Bn8DuJrIqiPgmF5cWfotxw6gQgjx118ThWxrDlEehduvixvQIQk+SPQM?=
+ =?Windows-1252?Q?WJiBkl8q?=
+x-ms-exchange-antispam-messagedata-1: 2f0AKvO5knoBnQ==
 Content-Type: multipart/mixed;
- boundary="_004_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_"
+ boundary="_004_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-OriginatorOrg: Adalogics.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: 3029a4c2-f320-435a-5a3b-08df5b55fea9
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 09:21:41.2250 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 854211d4-5f3e-45e0-6e89-08df5b570c78
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 09:29:13.9202 (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 4a262c48-49eb-487e-893b-c5902e6682ae
 X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: F/2J30emN9nxzYnd3dkrDnrq8pIbnpXxXs0awdSd142yML58NKt7jxEsC364ZiobTr8FjXwhD+B3uG181AIIZw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LOBP123MB9024
+X-MS-Exchange-CrossTenant-userprincipalname: QJqey222FyLTUp39SVXm/Z20BEb44VTCKfjS8j/j+NWBD8wvfMXfy/hZo77waZHopmY/KZRKLLPkQzRKfSrTlQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CWLP123MB3379
 X-Mailman-Approved-At: Wed, 16 Dec 2026 11:31:20 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -204,166 +205,179 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-3.5 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	LOCALPART_IN_SUBJECT,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,ZIPFILE autolearn=no autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,SPF_PASS,ZIPFILE
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_004_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_
+--_004_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_
 Content-Type: multipart/alternative;
-	boundary="_000_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_"
+	boundary="_000_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_"
 
---_000_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_
+--_000_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_
 Content-Type: text/plain; charset="Windows-1252"
 Content-Transfer-Encoding: quoted-printable
 
 Hello,
 
-I want to report a heap buffer overflow in `lib/lzo/lzo1x_decompress.c`: an=
- attacker-supplied LZO stream makes the literal-run length accumulator `t` =
-wrap on 32-bit targets, and the bounds check that is supposed to catch this=
- wraps a second time and passes.
+I want to report an out-of-bounds write in the xHCI host driver: `xhci_get_=
+ep_index()` underflows to `-1` for a non-control endpoint numbered 0, and t=
+he resulting negative index is used to write into `virt_dev->eps[]`, landin=
+g exactly on `virt_dev->out_ctx`.
 
-A self-contained reproducer is attached (`ANT-2026-ZGV4ZHCM-e2e.zip`); it b=
-uilds the real, unmodified `lzo1x_decompress.c` from your repository (pinne=
-d at commit `496cb67596cf83a0c75a9ccf138c6fb4069c730f`) and demonstrates th=
-e issue in one command.
+The affected code is `drivers/usb/host/xhci.c`'s endpoint-context setup, re=
+ached during ordinary device enumeration (`usb start`). A self-contained re=
+producer is attached (`ANT-2026-ZQH2FRHD-e2e.zip`); it builds the real upst=
+ream `xhci.c` from your repository (pinned at commit `496cb675`) and demons=
+trates the corruption in one command.
 
 This issue was found by Anthropic using Claude to study the security of ope=
 n-source software; I am from Ada Logics and have validated it myself.
 
 ## Summary
 
-`t` is a `size_t`. The guard meant to stop the literal copy loop overrunnin=
-g the output buffer is `if (HAVE_OP(t + 3, op_end, op)) goto output_overrun=
-;`, immediately followed by a copy loop that runs on `t` itself. The `+ 3` =
-is evaluated inside the macro argument, so it wraps independently of `t`: a=
- zero-run that drives `t` to `0xFFFFFFFE` makes `t + 3` wrap a *second* tim=
-e to `1`. `HAVE_OP(1)` trivially passes, and the copy loop then runs with `=
-t =3D 0xFFFFFFFE`, writing far past the buffer. The CVE-2014-4607 `MAX_255_=
-COUNT` iteration cap, which would stop the accumulator before this point, w=
-as never backported to this fork. The same shape recurs at the `t>=3D32` an=
-d `t>=3D16` match-length sites.
+[`xhci_get_ep_index()`](https://github.com/u-boot/u-boot/blob/496cb67596cf8=
+3a0c75a9ccf138c6fb4069c730f/drivers/usb/host/xhci.c#L236-L246) computes `(e=
+pnum * 2) - (dir_in ? 0 : 1)` for non-control endpoints. A bulk/OUT endpoin=
+t with `bEndpointAddress =3D 0x00` (`epnum =3D 0`, OUT) yields `(0 * 2) - 1=
+ =3D -1`. [`common/usb.c`'s descriptor parser](https://github.com/u-boot/u-=
+boot/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/common/usb.c#L449-L486) =
+validates descriptor length and endpoint count but never rejects endpoint n=
+umber 0 on a non-control endpoint, so a malicious device's configuration de=
+scriptor reaches `xhci_init_ep_contexts_if()` unfiltered. There, `ep_index =
+=3D -1` is used to index both a stack array and `virt_dev->eps[]`; by `stru=
+ct xhci_virt_device` layout, `eps[-1]` aliases `out_ctx`, so the ring-point=
+er store at the attacker-chosen index overwrites a live device-context poin=
+ter with an unrelated heap allocation address.
+
+A USB enumeration path accepting an unvalidated endpoint-descriptor field a=
+s an array index without a lower-bound check is the same trust boundary Lin=
+ux's `usb_hcd_pci_probe()`-era code and most xHCI stacks defend against; it=
+ is a standard adversarial-device boundary, not a corner case.
 
 ## Location
 
-- Literal zero-run + guard + copy loop: [`lib/lzo/lzo1x_decompress.c` L173-=
-L206](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138c6fb=
-4069c730f/lib/lzo/lzo1x_decompress.c#L173-L206) (guard at L181, overflowing=
- `COPY4` at L192).
-- `t>=3D32` match zero-run: [L245-L251](https://github.com/u-boot/u-boot/bl=
-ob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L245=
--L251), sharing guard [L294](https://github.com/u-boot/u-boot/blob/496cb675=
-96cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L294).
-- `t>=3D16` match zero-run: [L264-L270](https://github.com/u-boot/u-boot/bl=
-ob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L264=
--L270), same guard.
+- `xhci_get_ep_index()` =97 underflows to `-1`: [`drivers/usb/host/xhci.c` =
+L236-L246](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf13=
+8c6fb4069c730f/drivers/usb/host/xhci.c#L236-L246).
+- `xhci_init_ep_contexts_if()` =97 indexes `ep_ctx[ep_index]` and `virt_dev=
+->eps[ep_index].ring` with the unchecked index: [`drivers/usb/host/xhci.c` =
+L530-L534](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf13=
+8c6fb4069c730f/drivers/usb/host/xhci.c#L530-L534).
+- `usb_parse_config()` =97 accepts the endpoint descriptor with no endpoint=
+-number-0 rejection: [`common/usb.c` L449-L486](https://github.com/u-boot/u=
+-boot/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/common/usb.c#L449-L486)=
+.
+- `struct xhci_virt_device` / `struct xhci_virt_ep` =97 the layout that mak=
+es `eps[-1]` alias `out_ctx`: [`include/usb/xhci.h` L1059-L1090](https://gi=
+thub.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/includ=
+e/usb/xhci.h#L1059-L1090).
+- Downstream consumers of the corrupted `out_ctx` (`xhci_configure_endpoint=
+s()` and its cache-flush code) are not exercised by this reproducer; I have=
+ not re-tested that leg.
 
 ## Root Cause
 
 ```c
-while (*ip =3D=3D 0) {        /* attacker-controlled zero-run, no iteration=
- cap */
-        t +=3D 255;          /* 32-bit size_t accumulator on 32-bit targets=
- */
-        ip++;
-}
-t +=3D 15 + *ip++;
-
-if (HAVE_OP(t + 3, op_end, op))   /* "+3" wraps a SECOND time once t has wr=
-apped */
-        goto output_overrun;
-do {
-        COPY4(op, ip);     /* runs on the huge wrapped t, not the checked v=
-alue */
-        op +=3D 4; ip +=3D 4; t -=3D 4;
-} while (t >=3D 4);
+struct xhci_virt_ep {
+    struct xhci_ring *ring;   /* 8 bytes */
+    unsigned int ep_state;    /* 4 bytes, padded to 16 */
+};
+struct xhci_virt_device {
+    struct usb_device *udev;
+    struct xhci_container_ctx *out_ctx;  /* offset 8 */
+    struct xhci_container_ctx *in_ctx;   /* offset 16 */
+    struct xhci_virt_ep eps[31];         /* eps[0] at offset 24 */
+};
+/* eps[-1] =3D offset 24 - 16 =3D offset 8 =3D out_ctx.
+ * ring is eps[]'s first member, so eps[-1].ring IS out_ctx. */
 ```
 
-Nothing bounds the number of accumulation iterations, only remaining input.=
- Once `t` reaches `0xFFFFFFFE`, the extra `+3` inside the guard's argument =
-overflows a second time down to `1`, so the check validates the wrong numbe=
-r and the copy loop then runs on the real, huge `t`.
+`xhci_get_ep_index()` has no lower-bound check on its result, and neither `=
+usb_parse_config()` nor the xHCI path validates `ep_index` before using it =
+to index `ep_ctx[]` (stack) and `virt_dev->eps[]` (heap). `xhci_get_ep_ctx(=
+)` does not fault on the bad index either (`(unsigned int)-1` happens to wr=
+ap into a valid `in_ctx` offset), so execution reaches the `eps[-1].ring` s=
+tore and overwrites `out_ctx` with a freshly allocated `xhci_ring*`.
 
 ## Impact
 
-The primitive is a large, attacker-length, attacker-content heap write past=
- the output buffer, which on bare-metal U-Boot (no MMU, ASLR or stack canar=
-ies) corrupts adjacent allocator metadata or code. I have not driven this t=
-o end-to-end code execution or a secure-boot bypass myself; it is the natur=
-al consequence of an uncontrolled heap overwrite on this kind of target, bu=
-t remains undemonstrated by me. I leave the final severity to you.
+Attacker-controlled overwrite of `virt_dev->out_ctx`, a live device-context=
+ pointer later dereferenced by `xhci_configure_endpoints()` and cache-flush=
+ code as an `xhci_container_ctx`. I have not re-tested that downstream dere=
+ference, but given the confirmed pointer-size overwrite with an attacker-in=
+fluenced value, type confusion / further memory corruption there is the exp=
+ected consequence, not a speculative one.
+
+Precondition: a device with `CONFIG_USB_XHCI_HCD=3Dy` enumerating a malicio=
+us USB device over a physical USB port; no other attacker capability is req=
+uired. I leave the final severity to you.
 
 ## Reachability / Scope
 
-The LZO stream is attacker-supplied, pre-authentication input: legacy `uIma=
-ge` with `IH_COMP_LZO` is CRC-checked only, and LZO-compressed extents in B=
-TRFS/SquashFS/UBIFS are read before any signature check. I did not drive th=
-e full boot path (uImage parsing, filesystem extent extraction) end to end;=
- my reproducer calls `lzo1x_decompress_safe()` directly, the function all o=
-f those callers funnel into.
+Default enumeration path (`usb start`), no non-default option needed on the=
+ target side; the only precondition is physical access to an xHCI-backed US=
+B port and `CONFIG_USB_XHCI_HCD=3Dy`, which 339 of the in-tree `configs/*_d=
+efconfig` files enable.
 
-This needs a 32-bit `size_t`; 64-bit builds cannot reach the wrap, and U-Bo=
-ot targets are overwhelmingly 32-bit. Reproduced at `496cb67596cf83a0c75a9c=
-cf138c6fb4069c730f`; current `main` has moved to `b7a17dff7bd4f8d0eb11c44f9=
-7a404660fd8efb3`, but `lzo1x_decompress.c` and `lzodefs.h` are byte-identic=
-al between the two and `MAX_255_COUNT` is still absent, so this is live on =
-current `main`.
+Reproduced at `496cb675` (current `main`); `origin/HEAD` has since advanced=
+ to `b7a17dff`, but `drivers/usb/host/xhci.c`, `include/usb/xhci.h` and `co=
+mmon/usb.c` are byte-identical between the two commits, so this reproductio=
+n applies unchanged to current `main`.
+
+Suggested hardening: reject a non-control endpoint descriptor with endpoint=
+ number 0 during descriptor parsing in `common/usb.c`, and/or have `xhci_ge=
+t_ep_index()` signal an error (rather than an unsigned wraparound) that cal=
+lers check before using the index.
 
 ## Validated Evidence
 
-32-bit (`-m32`) AddressSanitizer build of the real, unmodified upstream `lz=
-o1x_decompress.c`, calling `lzo1x_decompress_safe()` directly:
+Reproducer build at the pinned commit (ASan, clang-20, `-O1`), real unmodif=
+ied `xhci.c`, real static `xhci_init_ep_contexts_if()`:
 
 ```console
-=3D=3D=3D TEST 1: benign control stream (must succeed, no ASan) =3D=3D=3D
-return =3D 0 (LZO_E_OK), out_len =3D 12
-output =3D "Hello, LZO! "
-CONTROL: OK (decompressor is wired up correctly)
+=3D=3D=3D=3D ATTACK   ep0 OUT (bEndpointAddress=3D0x00) =3D=3D=3D=3D
+xhci_get_ep_index()     =3D -1 (signed)  /  4294967295 (unsigned)
+&virt_dev->out_ctx      =3D 0x70931e1e0088
+&virt_dev->eps[-1].ring   =3D 0x70931e1e0088
+  --> eps[-1].ring ALIASES out_ctx (same address)
+out_ctx BEFORE call     =3D 0x6f631e1e0040  (sentinel)
+out_ctx AFTER  call     =3D 0x6f731e1e0050
+  --> CORRUPTED: out_ctx overwritten by eps[-1].ring
 
-=3D=3D=3D TEST 2: literal zero-run wrap to 0xFFFFFFFE (CVE-2014-4607) =3D=
-=3D=3D
-sizeof(size_t)                   =3D 4 bytes (32-bit)
-N (zero bytes)                   =3D 16843008
-terminator                       =3D 0xEF (239)
-full-width accumulated length    =3D 4294967294 (0xfffffffe)
-wrapped t      (size_t)          =3D 0xfffffffe
-wrapped t + 3  (macro argument)  =3D 0x1  <-- HAVE_OP(this) passes
-output buffer capacity           =3D 256 bytes
-=3D=3D11=3D=3DERROR: AddressSanitizer: heap-buffer-overflow on address 0xf4=
-503e80 at pc 0x63eb7977 bp 0xff8c3398 sp 0xff8c3388
-WRITE of size 4 at 0xf4503e80 thread T0
-    #0 0x63eb7976 in memcpy /usr/include/bits/string_fortified.h:29
-    #1 0x63eb7976 in lzo1x_decompress_safe /src/u-boot/lib/lzo/lzo1x_decomp=
-ress.c:192
-0xf4503e80 is located 0 bytes after 256-byte region [0xf4503d80,0xf4503e80)
-SUMMARY: AddressSanitizer: heap-buffer-overflow /usr/include/bits/string_fo=
-rtified.h:29 in memcpy
+=3D=3D=3D=3D CONTROL  ep1 IN (bEndpointAddress=3D0x81) =3D=3D=3D=3D
+xhci_get_ep_index()     =3D 2 (signed)  /  2 (unsigned)
+out_ctx BEFORE call     =3D 0x79645ebe0040  (sentinel)
+out_ctx AFTER  call     =3D 0x79645ebe0040
+  --> out_ctx intact (no corruption)
 ```
 
-The benign control stream decodes to `"Hello, LZO!"` cleanly with no ASan r=
-eport, ruling out a harness artifact: the decompressor is correctly wired u=
-p and only the crafted zero-run triggers the overflow.
+No ASan report is produced, by design: the `eps[-1].ring` write is an in-st=
+ruct overlap onto `out_ctx` inside the same heap allocation, not a redzone =
+crossing, so ASan cannot flag it. The corruption is proven instead by addre=
+ss identity (`&eps[-1].ring =3D=3D &out_ctx`) and the before/after `out_ctx=
+` value, with a benign control endpoint (ep1 IN, `ep_index =3D 2`) left int=
+act in the same run to isolate the cause.
 
-## Reproducer (attached: `ANT-2026-ZGV4ZHCM-e2e.zip`)
+## Reproducer (attached: `ANT-2026-ZQH2FRHD-e2e.zip`)
 
 ```console
-unzip ANT-2026-ZGV4ZHCM-e2e.zip && cd ANT-2026-ZGV4ZHCM
-docker build -t ant-2026-zgv4zhcm reproducer/
-docker run --rm ant-2026-zgv4zhcm
+unzip ANT-2026-ZQH2FRHD-e2e.zip && cd ANT-2026-ZQH2FRHD
+docker build -t ant-2026-zqh2frhd reproducer/
+docker run --rm ant-2026-zqh2frhd
 ```
 
-The container clones u-boot, checks out the pinned commit, and compiles the=
- real, unmodified `lib/lzo/lzo1x_decompress.c` as a 32-bit ELF with GCC's A=
-ddressSanitizer (`gcc-13 -m32 -fsanitize=3Daddress`; clang's i386 ASan runt=
-ime is unavailable on `ubuntu:24.04` =97 the wrap is a property of the `-m3=
-2` ABI, not the compiler). `reproducer/harness.c` builds both input streams=
- and calls `lzo1x_decompress_safe()` directly; `reproducer/shim/` only supp=
-lies standard kernel-style type/endian headers so the upstream file compile=
-s standalone, and contains no decompressor logic itself.
+U-Boot ships no xHCI sandbox/emulation backend, so a plugged-device repro t=
+hrough the sandbox USB host is not possible. The reproducer instead `#inclu=
+de`s the real, unmodified `drivers/usb/host/xhci.c` translation unit and ca=
+lls its real static `xhci_init_ep_contexts_if()` directly with an attacker-=
+shaped endpoint descriptor; neither `xhci_get_ep_index()` nor the indexing =
+site is transcribed. Off-path symbols in other translation units (DM glue, =
+ring/command-queue helpers not on this call path) are stubbed only so the h=
+arness links; none of them influence the computed index or the observed ove=
+rwrite.
 
 ## Credit, Disclosure and OSS Scanner
 
@@ -391,7 +405,7 @@ ADA Logics Ltd is registered in England. No: 11624074.
 Registered office: 266 Banbury Road, Post Box 292,
 OX2 7DL, Oxford, Oxfordshire , United Kingdom
 
---_000_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_
+--_000_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_
 Content-Type: text/html; charset="Windows-1252"
 Content-Transfer-Encoding: quoted-printable
 
@@ -415,10 +429,10 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-I want to report a heap buffer overflow in `lib/lzo/lzo1x_decompress.c`: an=
- attacker-supplied LZO stream makes the literal-run length accumulator `t` =
-wrap on 32-bit targets, and the bounds check that is supposed to catch this=
- wraps a second time and passes.</div>
+I want to report an out-of-bounds write in the xHCI host driver: `xhci_get_=
+ep_index()` underflows to `-1` for a non-control endpoint numbered 0, and t=
+he resulting negative index is used to write into `virt_dev-&gt;eps[]`, lan=
+ding exactly on `virt_dev-&gt;out_ctx`.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -427,10 +441,12 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-A self-contained reproducer is attached (`ANT-2026-ZGV4ZHCM-e2e.zip`); it b=
-uilds the real, unmodified `lzo1x_decompress.c` from your repository (pinne=
-d at commit `496cb67596cf83a0c75a9ccf138c6fb4069c730f`) and demonstrates th=
-e issue in one command.</div>
+The affected code is `drivers/usb/host/xhci.c`'s endpoint-context setup, re=
+ached during ordinary device enumeration (`usb start`). A self-contained re=
+producer is attached (`ANT-2026-ZQH2FRHD-e2e.zip`); it builds the real upst=
+ream `xhci.c` from your repository
+ (pinned at commit `496cb675`) and demonstrates the corruption in one comma=
+nd.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -458,17 +474,34 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-`t` is a `size_t`. The guard meant to stop the literal copy loop overrunnin=
-g the output buffer is `if (HAVE_OP(t + 3, op_end, op)) goto output_overrun=
-;`, immediately followed by a copy loop that runs on `t` itself. The `+ 3` =
-is evaluated inside the macro argument,
- so it wraps independently of `t`: a zero-run that drives `t` to `0xFFFFFFF=
-E` makes `t + 3` wrap a *second* time to `1`. `HAVE_OP(1)` trivially passes=
-, and the copy loop then runs with `t =3D 0xFFFFFFFE`, writing far past the=
- buffer. The CVE-2014-4607 `MAX_255_COUNT`
- iteration cap, which would stop the accumulator before this point, was nev=
-er backported to this fork. The same shape recurs at the `t&gt;=3D32` and `=
-t&gt;=3D16` match-length sites.</div>
+[`xhci_get_ep_index()`](https://github.com/u-boot/u-boot/blob/496cb67596cf8=
+3a0c75a9ccf138c6fb4069c730f/drivers/usb/host/xhci.c#L236-L246) computes `(e=
+pnum * 2) - (dir_in ? 0 : 1)` for non-control endpoints. A bulk/OUT endpoin=
+t with `bEndpointAddress =3D 0x00`
+ (`epnum =3D 0`, OUT) yields `(0 * 2) - 1 =3D -1`. [`common/usb.c`'s descri=
+ptor parser](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf=
+138c6fb4069c730f/common/usb.c#L449-L486) validates descriptor length and en=
+dpoint count but never rejects endpoint
+ number 0 on a non-control endpoint, so a malicious device's configuration =
+descriptor reaches `xhci_init_ep_contexts_if()` unfiltered. There, `ep_inde=
+x =3D -1` is used to index both a stack array and `virt_dev-&gt;eps[]`; by =
+`struct xhci_virt_device` layout, `eps[-1]`
+ aliases `out_ctx`, so the ring-pointer store at the attacker-chosen index =
+overwrites a live device-context pointer with an unrelated heap allocation =
+address.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+A USB enumeration path accepting an unvalidated endpoint-descriptor field a=
+s an array index without a lower-bound check is the same trust boundary Lin=
+ux's `usb_hcd_pci_probe()`-era code and most xHCI stacks defend against; it=
+ is a standard adversarial-device
+ boundary, not a corner case.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -486,23 +519,36 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-- Literal zero-run + guard + copy loop: [`lib/lzo/lzo1x_decompress.c` L173-=
-L206](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138c6fb=
-4069c730f/lib/lzo/lzo1x_decompress.c#L173-L206) (guard at L181, overflowing=
- `COPY4` at L192).</div>
+- `xhci_get_ep_index()` =97 underflows to `-1`: [`drivers/usb/host/xhci.c` =
+L236-L246](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf13=
+8c6fb4069c730f/drivers/usb/host/xhci.c#L236-L246).</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-- `t&gt;=3D32` match zero-run: [L245-L251](https://github.com/u-boot/u-boot=
-/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L=
-245-L251), sharing guard [L294](https://github.com/u-boot/u-boot/blob/496cb=
-67596cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L294).</div>
+- `xhci_init_ep_contexts_if()` =97 indexes `ep_ctx[ep_index]` and `virt_dev=
+-&gt;eps[ep_index].ring` with the unchecked index: [`drivers/usb/host/xhci.=
+c` L530-L534](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9cc=
+f138c6fb4069c730f/drivers/usb/host/xhci.c#L530-L534).</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-- `t&gt;=3D16` match zero-run: [L264-L270](https://github.com/u-boot/u-boot=
-/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/lib/lzo/lzo1x_decompress.c#L=
-264-L270), same guard.</div>
+- `usb_parse_config()` =97 accepts the endpoint descriptor with no endpoint=
+-number-0 rejection: [`common/usb.c` L449-L486](https://github.com/u-boot/u=
+-boot/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/common/usb.c#L449-L486)=
+.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+- `struct xhci_virt_device` / `struct xhci_virt_ep` =97 the layout that mak=
+es `eps[-1]` alias `out_ctx`: [`include/usb/xhci.h` L1059-L1090](https://gi=
+thub.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138c6fb4069c730f/includ=
+e/usb/xhci.h#L1059-L1090).</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+- Downstream consumers of the corrupted `out_ctx` (`xhci_configure_endpoint=
+s()` and its cache-flush code) are not exercised by this reproducer; I have=
+ not re-tested that leg.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -524,56 +570,55 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-while (*ip =3D=3D 0) { &nbsp; &nbsp; &nbsp; &nbsp;/* attacker-controlled ze=
-ro-run, no iteration cap */</div>
+struct xhci_virt_ep {</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; &nbsp; &nbsp; t +=3D 255; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;/=
-* 32-bit size_t accumulator on 32-bit targets */</div>
+&nbsp; &nbsp; struct xhci_ring *ring; &nbsp; /* 8 bytes */</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; &nbsp; &nbsp; ip++;</div>
+&nbsp; &nbsp; unsigned int ep_state; &nbsp; &nbsp;/* 4 bytes, padded to 16 =
+*/</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-}</div>
+};</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-t +=3D 15 + *ip++;</div>
+struct xhci_virt_device {</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-<br>
-</div>
+&nbsp; &nbsp; struct usb_device *udev;</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-if (HAVE_OP(t + 3, op_end, op)) &nbsp; /* &quot;+3&quot; wraps a SECOND tim=
-e once t has wrapped */</div>
+&nbsp; &nbsp; struct xhci_container_ctx *out_ctx; &nbsp;/* offset 8 */</div=
+>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; &nbsp; &nbsp; goto output_overrun;</div>
+&nbsp; &nbsp; struct xhci_container_ctx *in_ctx; &nbsp; /* offset 16 */</di=
+v>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-do {</div>
+&nbsp; &nbsp; struct xhci_virt_ep eps[31]; &nbsp; &nbsp; &nbsp; &nbsp; /* e=
+ps[0] at offset 24 */</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; &nbsp; &nbsp; COPY4(op, ip); &nbsp; &nbsp; /* runs on the hug=
-e wrapped t, not the checked value */</div>
+};</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; &nbsp; &nbsp; op +=3D 4; ip +=3D 4; t -=3D 4;</div>
+/* eps[-1] =3D offset 24 - 16 =3D offset 8 =3D out_ctx.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-} while (t &gt;=3D 4);</div>
+&nbsp;* ring is eps[]'s first member, so eps[-1].ring IS out_ctx. */</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -586,11 +631,13 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-Nothing bounds the number of accumulation iterations, only remaining input.=
- Once `t` reaches `0xFFFFFFFE`, the extra `+3` inside the guard's argument =
-overflows a second time down to `1`, so the check validates the wrong numbe=
-r and the copy loop then runs on
- the real, huge `t`.</div>
+`xhci_get_ep_index()` has no lower-bound check on its result, and neither `=
+usb_parse_config()` nor the xHCI path validates `ep_index` before using it =
+to index `ep_ctx[]` (stack) and `virt_dev-&gt;eps[]` (heap). `xhci_get_ep_c=
+tx()` does not fault on the bad index
+ either (`(unsigned int)-1` happens to wrap into a valid `in_ctx` offset), =
+so execution reaches the `eps[-1].ring` store and overwrites `out_ctx` with=
+ a freshly allocated `xhci_ring*`.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -608,13 +655,24 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-The primitive is a large, attacker-length, attacker-content heap write past=
- the output buffer, which on bare-metal U-Boot (no MMU, ASLR or stack canar=
-ies) corrupts adjacent allocator metadata or code. I have not driven this t=
-o end-to-end code execution or a
- secure-boot bypass myself; it is the natural consequence of an uncontrolle=
-d heap overwrite on this kind of target, but remains undemonstrated by me. =
-I leave the final severity to you.</div>
+Attacker-controlled overwrite of `virt_dev-&gt;out_ctx`, a live device-cont=
+ext pointer later dereferenced by `xhci_configure_endpoints()` and cache-fl=
+ush code as an `xhci_container_ctx`. I have not re-tested that downstream d=
+ereference, but given the confirmed
+ pointer-size overwrite with an attacker-influenced value, type confusion /=
+ further memory corruption there is the expected consequence, not a specula=
+tive one.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Precondition: a device with `CONFIG_USB_XHCI_HCD=3Dy` enumerating a malicio=
+us USB device over a physical USB port; no other attacker capability is req=
+uired. I leave the final severity to you.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -632,13 +690,10 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-The LZO stream is attacker-supplied, pre-authentication input: legacy `uIma=
-ge` with `IH_COMP_LZO` is CRC-checked only, and LZO-compressed extents in B=
-TRFS/SquashFS/UBIFS are read before any signature check. I did not drive th=
-e full boot path (uImage parsing,
- filesystem extent extraction) end to end; my reproducer calls `lzo1x_decom=
-press_safe()` directly, the function all of those callers funnel into.</div=
->
+Default enumeration path (`usb start`), no non-default option needed on the=
+ target side; the only precondition is physical access to an xHCI-backed US=
+B port and `CONFIG_USB_XHCI_HCD=3Dy`, which 339 of the in-tree `configs/*_d=
+efconfig` files enable.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -647,12 +702,22 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-This needs a 32-bit `size_t`; 64-bit builds cannot reach the wrap, and U-Bo=
-ot targets are overwhelmingly 32-bit. Reproduced at `496cb67596cf83a0c75a9c=
-cf138c6fb4069c730f`; current `main` has moved to `b7a17dff7bd4f8d0eb11c44f9=
-7a404660fd8efb3`, but `lzo1x_decompress.c`
- and `lzodefs.h` are byte-identical between the two and `MAX_255_COUNT` is =
-still absent, so this is live on current `main`.</div>
+Reproduced at `496cb675` (current `main`); `origin/HEAD` has since advanced=
+ to `b7a17dff`, but `drivers/usb/host/xhci.c`, `include/usb/xhci.h` and `co=
+mmon/usb.c` are byte-identical between the two commits, so this reproductio=
+n applies unchanged to current `main`.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Suggested hardening: reject a non-control endpoint descriptor with endpoint=
+ number 0 during descriptor parsing in `common/usb.c`, and/or have `xhci_ge=
+t_ep_index()` signal an error (rather than an unsigned wraparound) that cal=
+lers check before using the index.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -670,8 +735,8 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-32-bit (`-m32`) AddressSanitizer build of the real, unmodified upstream `lz=
-o1x_decompress.c`, calling `lzo1x_decompress_safe()` directly:</div>
+Reproducer build at the pinned commit (ASan, clang-20, `-O1`), real unmodif=
+ied `xhci.c`, real static `xhci_init_ep_contexts_if()`:</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -684,20 +749,37 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-=3D=3D=3D TEST 1: benign control stream (must succeed, no ASan) =3D=3D=3D</=
+=3D=3D=3D=3D ATTACK &nbsp; ep0 OUT (bEndpointAddress=3D0x00) =3D=3D=3D=3D</=
 div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-return =3D 0 (LZO_E_OK), out_len =3D 12</div>
+xhci_get_ep_index() &nbsp; &nbsp; =3D -1 (signed) &nbsp;/ &nbsp;4294967295 =
+(unsigned)</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-output =3D &quot;Hello, LZO! &quot;</div>
+&amp;virt_dev-&gt;out_ctx &nbsp; &nbsp; &nbsp;=3D 0x70931e1e0088</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-CONTROL: OK (decompressor is wired up correctly)</div>
+&amp;virt_dev-&gt;eps[-1].ring &nbsp; =3D 0x70931e1e0088</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; --&gt; eps[-1].ring ALIASES out_ctx (same address)</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+out_ctx BEFORE call &nbsp; &nbsp; =3D 0x6f631e1e0040 &nbsp;(sentinel)</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+out_ctx AFTER &nbsp;call &nbsp; &nbsp; =3D 0x6f731e1e0050</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; --&gt; CORRUPTED: out_ctx overwritten by eps[-1].ring</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -706,72 +788,25 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-=3D=3D=3D TEST 2: literal zero-run wrap to 0xFFFFFFFE (CVE-2014-4607) =3D=
-=3D=3D</div>
+=3D=3D=3D=3D CONTROL &nbsp;ep1 IN (bEndpointAddress=3D0x81) =3D=3D=3D=3D</d=
+iv>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-sizeof(size_t) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbs=
-p; =3D 4 bytes (32-bit)</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-N (zero bytes) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbs=
-p; =3D 16843008</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-terminator &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
-nbsp; &nbsp; =3D 0xEF (239)</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-full-width accumulated length &nbsp; &nbsp;=3D 4294967294 (0xfffffffe)</div=
->
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-wrapped t &nbsp; &nbsp; &nbsp;(size_t) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
-=3D 0xfffffffe</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-wrapped t + 3 &nbsp;(macro argument) &nbsp;=3D 0x1 &nbsp;&lt;-- HAVE_OP(thi=
-s) passes</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-output buffer capacity &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; =3D 256 bytes</di=
-v>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-=3D=3D11=3D=3DERROR: AddressSanitizer: heap-buffer-overflow on address 0xf4=
-503e80 at pc 0x63eb7977 bp 0xff8c3398 sp 0xff8c3388</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-WRITE of size 4 at 0xf4503e80 thread T0</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; #0 0x63eb7976 in memcpy /usr/include/bits/string_fortified.h:=
-29</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-&nbsp; &nbsp; #1 0x63eb7976 in lzo1x_decompress_safe /src/u-boot/lib/lzo/lz=
-o1x_decompress.c:192</div>
-<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
-nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
-olor: rgb(0, 0, 0);">
-0xf4503e80 is located 0 bytes after 256-byte region [0xf4503d80,0xf4503e80)=
+xhci_get_ep_index() &nbsp; &nbsp; =3D 2 (signed) &nbsp;/ &nbsp;2 (unsigned)=
 </div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-SUMMARY: AddressSanitizer: heap-buffer-overflow /usr/include/bits/string_fo=
-rtified.h:29 in memcpy</div>
+out_ctx BEFORE call &nbsp; &nbsp; =3D 0x79645ebe0040 &nbsp;(sentinel)</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+out_ctx AFTER &nbsp;call &nbsp; &nbsp; =3D 0x79645ebe0040</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; --&gt; out_ctx intact (no corruption)</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -784,9 +819,13 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-The benign control stream decodes to `&quot;Hello, LZO!&quot;` cleanly with=
- no ASan report, ruling out a harness artifact: the decompressor is correct=
-ly wired up and only the crafted zero-run triggers the overflow.</div>
+No ASan report is produced, by design: the `eps[-1].ring` write is an in-st=
+ruct overlap onto `out_ctx` inside the same heap allocation, not a redzone =
+crossing, so ASan cannot flag it. The corruption is proven instead by addre=
+ss identity (`&amp;eps[-1].ring =3D=3D &amp;out_ctx`)
+ and the before/after `out_ctx` value, with a benign control endpoint (ep1 =
+IN, `ep_index =3D 2`) left intact in the same run to isolate the cause.</di=
+v>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -795,7 +834,7 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-## Reproducer (attached: `ANT-2026-ZGV4ZHCM-e2e.zip`)</div>
+## Reproducer (attached: `ANT-2026-ZQH2FRHD-e2e.zip`)</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -808,15 +847,15 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-unzip ANT-2026-ZGV4ZHCM-e2e.zip &amp;&amp; cd ANT-2026-ZGV4ZHCM</div>
+unzip ANT-2026-ZQH2FRHD-e2e.zip &amp;&amp; cd ANT-2026-ZQH2FRHD</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-docker build -t ant-2026-zgv4zhcm reproducer/</div>
+docker build -t ant-2026-zqh2frhd reproducer/</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-docker run --rm ant-2026-zgv4zhcm</div>
+docker run --rm ant-2026-zqh2frhd</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -829,15 +868,16 @@ olor: rgb(0, 0, 0);">
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
-The container clones u-boot, checks out the pinned commit, and compiles the=
- real, unmodified `lib/lzo/lzo1x_decompress.c` as a 32-bit ELF with GCC's A=
-ddressSanitizer (`gcc-13 -m32 -fsanitize=3Daddress`; clang's i386 ASan runt=
-ime is unavailable on `ubuntu:24.04`
- =97 the wrap is a property of the `-m32` ABI, not the compiler). `reproduc=
-er/harness.c` builds both input streams and calls `lzo1x_decompress_safe()`=
- directly; `reproducer/shim/` only supplies standard kernel-style type/endi=
-an headers so the upstream file compiles
- standalone, and contains no decompressor logic itself.</div>
+U-Boot ships no xHCI sandbox/emulation backend, so a plugged-device repro t=
+hrough the sandbox USB host is not possible. The reproducer instead `#inclu=
+de`s the real, unmodified `drivers/usb/host/xhci.c` translation unit and ca=
+lls its real static `xhci_init_ep_contexts_if()`
+ directly with an attacker-shaped endpoint descriptor; neither `xhci_get_ep=
+_index()` nor the indexing site is transcribed. Off-path symbols in other t=
+ranslation units (DM glue, ring/command-queue helpers not on this call path=
+) are stubbed only so the harness
+ links; none of them influence the computed index or the observed overwrite=
+.</div>
 <div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
 nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
 olor: rgb(0, 0, 0);">
@@ -924,159 +964,154 @@ OX2 7DL, Oxford, Oxfordshire , United Kingdom</span>
 </body>
 </html>
 
---_000_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_--
+--_000_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_--
 
---_004_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_
-Content-Type: application/x-zip-compressed; name="ANT-2026-ZGV4ZHCM-e2e.zip"
-Content-Description: ANT-2026-ZGV4ZHCM-e2e.zip
-Content-Disposition: attachment; filename="ANT-2026-ZGV4ZHCM-e2e.zip";
-	size=8186; creation-date="Wed, 16 Dec 2026 09:21:34 GMT";
-	modification-date="Wed, 16 Dec 2026 09:21:37 GMT"
+--_004_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_
+Content-Type: application/x-zip-compressed; name="ANT-2026-ZQH2FRHD-e2e.zip"
+Content-Description: ANT-2026-ZQH2FRHD-e2e.zip
+Content-Disposition: attachment; filename="ANT-2026-ZQH2FRHD-e2e.zip";
+	size=7908; creation-date="Wed, 16 Dec 2026 09:29:10 GMT";
+	modification-date="Wed, 16 Dec 2026 09:29:13 GMT"
 Content-Transfer-Encoding: base64
 
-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
-ZHOv8fzAnB7wTzbrl7d50LlTc2L1d4Xlkem91ETOBukrrtgvUEsDBBQAAAAIAAAAIQCObSFDcAEA
-AH8CAAAxAAAAQU5ULTIwMjYtWkdWNFpIQ00vcmVwcm9kdWNlci9zaGltL2FzbS91bmFsaWduZWQu
-aHWST0sjQRDFz86nKBCWmZBk9mxWQVRWwWQPureFptNdmSnsqR76n2YXv7vdQ9DI4rGrXr33o7ra
-GayJaZAGIktDHaNeSKXQe/A9DWfgg2QtnQaWgRIukDVJ/lCDsVK3PliHFcwgkYQBBzXu5zCa6CH0
-CFtsDUKPZkTnl3BlnUMV5tAhoyMFo6OBirtfFf0etIXNr8fiF2xU/WRikLvQF7g4RCNzILSwtZG1
-X6ge1VMm6bJZLqCDgD4ss0FbndIuV3YgHm7v1uLyYS1+by7v735ubq7FbXWaW8T4VZdYmagRfhji
-+NKG/Yh+2V8cNXxwxN3nmvRDu90HtC6jlNZ7TIdBvK+uHoNr4E91IgS+BGRPloWo/4EQJcju8mM2
-iRoQaXXYa10nSxpmzTeR5lAryz7AoTSJ5+Dpb56uRWqa1TT52nwgjPEYIUmTP+rAkdf+RXiCcyja
-5j+KQ+RnjoyWjjAmjld47imfQf29wJQz2lVvUEsDBBQAAAAIAAAAIQDvZCOt3AAAAFcBAAAwAAAA
-QU5ULTIwMjYtWkdWNFpIQ00vcmVwcm9kdWNlci9zaGltL2xpbnV4L2tlcm5lbC5obY5Ba4NAEIXv
-/ooHXmIO2h9QCjkIkRpTDIUmpYi4s3XouiuOlrS/vitNkwZymjfv8b6ZZIkNW+5qgw8aLJm4hbTc
-QbsBY0uQsbaqNs4S8sMWihrX9QOJ+LytfUMkDrDE0+A+WZFgW+R7rMpyta922SGFr6OfjBGwPdEG
-hfGrJ4lRuGuice/czLwkCFlbRRrVbp1tqjwrnl+qx7Qs0rxaB6FP2L90O2TbmEkR7g3b6Zj83mof
-/gUyKk+YvfOdy8tn+sVaHCMshL/J6VkmOGm/vN69RVEQklWsg7/5A1BLAwQUAAAACAAAACEAnHHW
-DYEAAAClAAAAMAAAAEFOVC0yMDI2LVpHVjRaSENNL3JlcHJvZHVjZXIvc2hpbS9saW51eC9zdHJp
-bmcuaHXNsQrCMBRG4T1P8UMX7ZDsIq42oB2sgluoyU1zIU0kjYhvb0cXpzN8w1EthsDzDj6X91gc
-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
-CPHA/ciopgYdNUGoAiEjDVYt1dXJE0kp8mY7QP07IsR6sz/BCwfiLVrcYtrWK6aLIiW9w3uA+JY8
-vI9RTcVbmKQgwn/w0PjAtzDUsvp8mOBFTeY03RfGIzHAhc5ws1U9DIvpGi3qHB4gs7A9Dh6/my/w
-pvfemP11vpyatmMchwi5GGYPry0coirDM3ff+A9QSwECFAMUAAAACAAAACEA0CyZUjcGAAD2DAAA
-JwAAAAAAAAAAAAAApAEAAAAAQU5ULTIwMjYtWkdWNFpIQ00vcmVwcm9kdWNlci9Eb2NrZXJmaWxl
-UEsBAhQDFAAAAAgAAAAhALygXQBPCQAAvxYAACYAAAAAAAAAAAAAAKQBfAYAAEFOVC0yMDI2LVpH
-VjRaSENNL3JlcHJvZHVjZXIvaGFybmVzcy5jUEsBAhQDFAAAAAgAAAAhAG+UkCuWAQAA8AMAADEA
-AAAAAAAAAAAAAKQBDxAAAEFOVC0yMDI2LVpHVjRaSENNL3JlcHJvZHVjZXIvc2hpbS9hc20vYnl0
-ZW9yZGVyLmhQSwECFAMUAAAACAAAACEAjm0hQ3ABAAB/AgAAMQAAAAAAAAAAAAAApAH0EQAAQU5U
-LTIwMjYtWkdWNFpIQ00vcmVwcm9kdWNlci9zaGltL2FzbS91bmFsaWduZWQuaFBLAQIUAxQAAAAI
-AAAAIQDvZCOt3AAAAFcBAAAwAAAAAAAAAAAAAACkAbMTAABBTlQtMjAyNi1aR1Y0WkhDTS9yZXBy
-b2R1Y2VyL3NoaW0vbGludXgva2VybmVsLmhQSwECFAMUAAAACAAAACEAnHHWDYEAAAClAAAAMAAA
-AAAAAAAAAAAApAHdFAAAQU5ULTIwMjYtWkdWNFpIQ00vcmVwcm9kdWNlci9zaGltL2xpbnV4L3N0
-cmluZy5oUEsBAhQDFAAAAAgAAAAhAKc8tCf0AAAAyQEAAC8AAAAAAAAAAAAAAKQBrBUAAEFOVC0y
-MDI2LVpHVjRaSENNL3JlcHJvZHVjZXIvc2hpbS9saW51eC90eXBlcy5oUEsBAhQDFAAAAAgAAAAh
-APfSk8LdBQAAbg8AACcAAAAAAAAAAAAAAKQB7RYAAEFOVC0yMDI2LVpHVjRaSENNL3JlcHJvZHVj
-ZXJfb3V0cHV0LnR4dFBLBQYAAAAACAAIANUCAAAPHQAAAAA=
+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
+F/fBEGVRnQNqysMVZzT+uiIs6OBrkC7aLj8b1Q2jnWZzpzIYDdr5wK7uo7K9zEdG1tQlGw2ND9go
+7zy3kVHYaDr7v4s6pybqfNg7rtntUe8D3qkDz73TObVOHekN/2mEgdkvA69shGPg0gi1GLhyfQU6
+F0cbt6FpC3u5enJQmwrvX1Fr77VHIF8BxdgtXFpHoEeWGmkVlVndiYgOQPjgIE84q6mt2T+mjkWq
+3x9QSwECFAMUAAAACAAAACEA4JuUOBIHAACJDgAAJwAAAAAAAAAAAAAApAEAAAAAQU5ULTIwMjYt
+WlFIMkZSSEQvcmVwcm9kdWNlci9Eb2NrZXJmaWxlUEsBAhQDFAAAAAgAAAAhAJ0WVcBYCwAAcR0A
+ACYAAAAAAAAAAAAAAKQBVwcAAEFOVC0yMDI2LVpRSDJGUkhEL3JlcHJvZHVjZXIvaGFybmVzcy5j
+UEsBAhQDFAAAAAgAAAAhAF5wnCBgAgAAiAUAACMAAAAAAAAAAAAAAO0B8xIAAEFOVC0yMDI2LVpR
+SDJGUkhEL3JlcHJvZHVjZXIvcnVuLnNoUEsBAhQDFAAAAAgAAAAhAPPODsstBAAAcQsAACQAAAAA
+AAAAAAAAAKQBlBUAAEFOVC0yMDI2LVpRSDJGUkhEL3JlcHJvZHVjZXIvc3R1YnMuY1BLAQIUAxQA
+AAAIAAAAIQCA1OkU5QIAAOgHAAAnAAAAAAAAAAAAAACkAQMaAABBTlQtMjAyNi1aUUgyRlJIRC9y
+ZXByb2R1Y2VyX291dHB1dC50eHRQSwUGAAAAAAUABQChAQAALR0AAAAA
 
---_004_LNXP123MB2075A131B3A236FD71D0844CB95E2LNXP123MB2075GBRP_--
+--_004_LNXP123MB207553494136FE8DDF982078B95E2LNXP123MB2075GBRP_--
