@@ -1,134 +1,137 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B64B606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 758BE606A327
 	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=pGJcTYfW;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rTIfdnxO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=odgwUjzb;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Q7xl29Kr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 00DE160E7A;
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3351540F36;
 	Wed, 16 Dec 2026 11:31:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qNCBVD9QxJvl; Wed, 16 Dec 2026 11:31:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8619360874
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420681;
-	b=fhCfi5cqGuSx/SDcornmF/tUolxM5ez+gWmMXSQV2FmXA7yPQsWrbLq9bDVBj3injtPC
-	 s4KXfKncd9Qu/b2gQUlAjgtNPiCljy5q9xF06qXXOtjbYpxOGE7ipPZTUAw4POVEvLx4l
-	 kf20rWnYBIsWwe5Jw5y3V0p923E2kZqnu/2eQN+e26awRukkgn43kfDlHUGAHQcUnrcJU
-	 zC/M6OZPHUtElCbswU7Nss2dZDEEBTLGc7kEOOlS0CmwvrWhpaevHSEAPNfbNXEAjTLza
-	 OnejH2qbY70ntyHIYA5Bj7aQLwL6/0naorwkQDbsbnNCY8KqoeUm+3URL5MvrHPAnzg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mXa13qqR0CXx; Wed, 16 Dec 2026 11:31:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 183C240EF6
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420683;
+	b=YjwrZ5258UGAOWjfWzzcd+B6n+A9SE/ioh4aFULqjhyvK2sP7AXtQD0/O/MYLp9cQj0Y
+	 qsLJrZVHP+NX7hXyz9qNsNB0twTU8wG+twl4h0EDv/+igVJ0jPV/ZfnoPmQkPwVTZnpWo
+	 oTEa6NemcxF4944gz3u4qHRxLxCGKB3f48eerC0vTqOxpDGrMmRzyv5UdjVAw5q5SWaFG
+	 aVRaVDljH8RLCCV74NKKlHZC7rfHb13P5lQfwUgd1aLuxVarsP67uROrh+fha0XzYdJq4
+	 K9l4etu3SpIZ3wYhWQujCD/WDOONnM9gRdSRarXvwh/iLUeySiPDVLR7q5hk800Xqnw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420681;
+	c=relaxed/relaxed; t=1797420683;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
 	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=eoRxclNicrYRVZvGQXORvkmD66IfAkJTX6krYeaOhns=;
-	b=mz9jrvC7pCVWfUlL1KUt17+OidOzBrc9gjFT/OP/Y5BhCg05ih2p6EhCkGN6M42T5uAW
-	 d4DkKcxwFr9YXe4GSDhVhT4LagtKIC+nqurUr8llPR2sqxPizkvP4u86EAIQtxqeFbIVk
-	 GlaBar0ZNl/ylhlTA4uyZkHdRFuItMIG0t32yzrzVyrHLUZazEhYXivaQrwqo1H6fl4CO
-	 XKD5zFkB/SRqZyy4LnRFaytzFSLpeSYmUpMjgWN1mEYqX1opkW9bMZneGFD10VlcJkWcw
-	 dmES2DG3uK+WIf1pufgkKUHGcOKdLhw7I3bcDLXVi1QIs5S2qSvU59CQo/Rfwde/OeA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=EPnDN5mqPRCP4fFRs5P7OsCYt7+b0rC3dsviOcNl7JQ=;
+	b=i+d8zRtHFZBpCUcnO9YgQtsUmdwIm7KTw7AoFsmL/JYncWdO4H2l52Xq+TmmC0gvUsXs
+	 bZUZmYnRAhrxsoeqnqvoLP/wrTB+3m4NEuuDndS1PQen7zjJTrM6f2aGAfXEBXPDz+D60
+	 Jqm7dmsIUhDgZVuvTen7G2F2e7GlIaUJCWqnzcSgZrYqv4wBA/VRQO063jk3nILV2HcC5
+	 imcFjjnOEY7Vj4+jEM9Lkhbc5KZZUIaJ36A5Q8RatqxOiiLfzvOQV8SXOESQCEugxeF2H
+	 pdI0bGiaRnbnYZ1Ggej3v1z6UcR4teU2VpPKKBe/aLZWhwDNg/pmfGWySpBH2hfJVxA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420681;
-	bh=eoRxclNicrYRVZvGQXORvkmD66IfAkJTX6krYeaOhns=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=pGJcTYfWQO4m8D2eu2ycQ9ZrhsoJiiKmxdkHtZtdXn7WkvAaNqQkd5Ubw3ktGlNac
-	 zC0YQufY5OcLF7vBItEmJTsNagFFRUyPlVyzUP7lAEBbt8uE8Ou1FQcUImkxbvJcZZ
-	 cXu3MmxvQtXiUsgrpcetLOASxEGEoMexKMa6uIdzPQTxiptmbJWKQdxH1C1gJ7E+Bp
-	 Kii9XF7bJbIfmdSspAjoaCCV72bn1/hhI+JRd92MeVcGDzkSn1gz+uGR7YE3zVvgdP
-	 9hZDH3MSXxT7qqWrcrXeZHWf4juWQ2Wzrt1dd+e3vt87CkrvHCavZOed+BSkaH7ySG
-	 X+1dj28Ed2oOQ==
+	d=lists.u-boot-project.org; s=default; t=1797420683;
+	bh=EPnDN5mqPRCP4fFRs5P7OsCYt7+b0rC3dsviOcNl7JQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=odgwUjzbq9gElpDtJ7IBiBut1gy/ZUkZ+YC5DBzAwYGCX0dXI6hWW2tgtqIL249qw
+	 cWbu9gBtMfPnTU5PMXHlXxA5FAwY3jR6JbYZmjLY8YOIVosUcA05K3vXwy4de22aHw
+	 s5eGwNxe4syLUx/T5e9JY1kKnDCk5iVEhNhtePQ9tWoZLaPoCL90KMJmT1U30NFdj5
+	 q23H9SYtb4xh0pI+fAV4h9hnqUVYQfcFwquCoReIAqbUVy0FYqsJYN0cOWGvzrjndi
+	 IS+TQcwAdo96Ku6Ra+caFIMTeJbDQDoHpndy+JcYy/Qfwt3LeT/7hQug/90sXDRAmn
+	 hBLBXKmEzpOQw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8619360874;
-	Wed, 16 Dec 2026 11:31:21 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id AF17D372
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 183C240EF6;
+	Wed, 16 Dec 2026 11:31:23 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A82281A6
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id A076340C1C
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:00 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 99E4D82125
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id O1Uhnbl3MLwv for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:50:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2AA7D40BDB
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::530"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 57qt9CHdWzlE for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:51:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6848582124
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::533"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com;
+ client-ip=2a00:1450:4864:20::533; helo=mail-ed1-x533.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=rTIfdnxO
-Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com
- [IPv6:2a00:1450:4864:20::530])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2AA7D40BDB
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:50:58 +0000 (UTC)
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-6c2fa8127d3so163529a12.2
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:50:58 -0800 (PST)
+ header.s=google header.b=Q7xl29Kr
+Received: from mail-ed1-x533.google.com (mail-ed1-x533.google.com
+ [IPv6:2a00:1450:4864:20::533])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 6848582124
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:50:59 +0000 (UTC)
+Received: by mail-ed1-x533.google.com with SMTP id
+ 4fb4d7f45d1cf-6b86bbbe954so206071a12.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:50:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797414657; x=1798019457;
+ d=linaro.org; s=google; t=1797414658; x=1798019458;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=eoRxclNicrYRVZvGQXORvkmD66IfAkJTX6krYeaOhns=;
- b=rTIfdnxONmaurFtMWE7K4AJC7KBasa6IVUUzZOoFiCs8jN/zU7GigrD+CXUyJ7T5Kj
- rpRqla/rks6ohsNPjarb6te8jF2CSns3QDWWF6/7STqHhqkVJaxtg/YMoqt5dANkZ5Ac
- 0s9O0k7+l537CA6RujJkcn4oxAuG+m7pAobQzBFAmoX4Hf1Jmu2ZNznG/zGsSkRt02FO
- TVc4gyTE8Ger0yrmQAHhNLTw3NxUe3fUMh0qAtRnw7D5uZe+RaP0IfKIvlMuDdFmlYAM
- b/VMAts70ru4PmAr59xiuJy0zadiITtDQEYpClVf0G1fcqsS7/T+c/JICc4aYyUB9wKQ
- c6ug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797414657; x=1798019457;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=eoRxclNicrYRVZvGQXORvkmD66IfAkJTX6krYeaOhns=;
- b=Q2mVwHCcXSG7FdA5jNw3TKep8lc+a7P35nRpK+aEPLGecv+T79RE59EXNUgkQ4ySyW
- Dj1nMHsIULU5Rp6mLVQR4WkPVaBUHzj1ScK+XIp2Qv7ijtUX7JxQ5BXTO2BV+S4ZQhjM
- kvlOv9v/a5QXoWwnaXmj5nEm3XmJ7rOgoNgbOVL+LzeIC/3rS8NqBdyWBn88lQ1FT57f
- F7EXEThyuf8fkXSdBdtUqwWP3zvqjYIxzlEM+r84NHkV3abNCd8gfhu7x64l+bYNmCbF
- qp+BPbAEJWX0QbedfwX6DDUabKNmAhOc8RLNJ6fRks3iHvknxp4ReVPeM2CfQKdwHjhW
- 1v4A==
-X-Gm-Message-State: AB4q+uGBvEVNgifBF2zsm/jifNWsZzDQ/Iai+1Wd/UscVyTVpdiZLubJ
- Y6l0Mi33KnD39Rnj6JYzQ8Z8E/mO+0x+jTiVEU63lVlnea/DeFHVtSTGPBOul4b/ZGkV2lR0nZX
- vpTU0
-X-Gm-Gg: AZFdTZeo/JXEIh3NTBRDelGpJbd8SQeV/7exY/fwQs3po5PouAZXBdgK8ttvGfi8j8K
- NVnPiTvrjSAPAeFEMgXSfhPm49EEOiqpOkivzY9ZTtt6x3LxZltcMy53VRJzPnXFhn7EoGtDSkL
- VdDGwJv3LbHPOTtv/NeZk2aNnRsKOLHEIvjBoG4fQ58Sx3jQxITGaKIZ/rUdH07zcGSYlU5usw3
- OMsWW8MRgROirQn4WSi9ZhSXF2IkHY+Tv8cosdgzqqlumn+n4Yf791CwZJymyvgOgFKhkyfTK7q
- /12PQymaCspJnXjhfQa8gUDEYorlD29wjqIzAbRUtCEVT+cqC0uwdw7fvuGHjMOJXNt1YeXrxpg
- SUsxGC0KlUcUleDuqIiAvESqaab9HQGgUWUaCGGF0IDCQFA3VMKB3pi7v2SHRlq3Xw3ENl8OsiO
- T3icz1OC1542vHzx3+gdTs8akeQTHjSalFPcBREt7M4tZZablf3USQGNKuLQQ4X2nI1n69ON16A
- 1z9GvsD9KMzO3ZsBtvwUgZ2yw87SB/F71TqAOZIUMGETA7nHvVHHwSiWXkmeV8fTobIKIPKR/qZ
- ZRWHtSLfGbXDstE5Zl31dzzuXi6r3y8GqTMoC/Jcqd+HW92e8jfBu6zZUX8+BQOyXmZoUF9se1X
- dsVde1VqDk9oKhgjdri4Ac2MKPuO9Otc=
-X-Received: by 2002:a05:6402:325c:b0:6b4:602d:f1f2 with SMTP id
- 4fb4d7f45d1cf-6c931ea39c6mr1445840a12.3.1797414656643; 
- Wed, 16 Dec 2026 01:50:56 -0800 (PST)
+ bh=EPnDN5mqPRCP4fFRs5P7OsCYt7+b0rC3dsviOcNl7JQ=;
+ b=Q7xl29KrWfu9ogqcu/b6d3l4LK1w7xSfswzMnQv1avuFhEOGbBtRXxOywTozC90fSQ
+ 8ox+tmFTlSD4iYe6RtllVz9io4wDPxAGdYXNbmbgUYZQzP+3N0HzoFbw/G8Ffboy2gjW
+ 1fE7vufLdv3MyagsnSKzNE539Cigj4DL925ZLZ8eg67zvAc4/eTkbCZXN3ckEP4D7NxK
+ M+FWEMJ/8hA89KGFtxhLyjQmrtc3fQ+2r+MTTc7IgD6AkMkmoJkBICqlF4xuPZA3+Do0
+ VH/1vffE99bo9MndhYai1fUBpwn4U1d3P3I6ltm51ulXUuARhiOomPvX0m98hydp/fWm
+ 6lFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797414658; x=1798019458;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=EPnDN5mqPRCP4fFRs5P7OsCYt7+b0rC3dsviOcNl7JQ=;
+ b=RlK3D7xcbSEoSoVbwQMffvMoOXXmj5yGxlCdxumKQAegVFMzYsJynaIasrQGwgZmoc
+ 9GTExIr6rYH48676JMABoVffO+bEPeQeJ8crDt+1GAxLFLgZ+d85UiiYWH9lM0xw+bT6
+ Xo3iXQRlRzVKR9voS6yUi3nxyWsYr5xMus88o1av66AdNXEPRhaVsW2+ZqWi6QFlIDcR
+ zEprHlb8JxAXr6I7ir3FZhsuKHvq+Y9uV2DI2i9SpB3hD7bcvoIaYNTG/AaThBp9wQnm
+ i18PXNyeTOWw2uh2FAouIDrAaQrxsTl6GwENZquXbUZ8xMOaw0EFlZVOnhzyBQXrGWnT
+ tjzg==
+X-Gm-Message-State: AB4q+uGjR6q1+cm+AxG3BaEWeV3Op4M/PYwHQA+RvgMdp1XTPIDVN8b+
+ NVGB1Gv/j8x5X5HB2rKAAForQVSya48kmhJoOnKB2//ZUrpVNp9Et70ZwFPKU5SOTuUuHL95gA4
+ 82KVV
+X-Gm-Gg: AZFdTZcus3Nu5B270or6YB+CFFC4sBBP9SU6/35xo3o7o9krsVvrrdFawOQxb06+imQ
+ BioVtlh6KlXI7wZWi8mifzYgtJEz+rGDs7fsq/qxdXCg6b+VKHVVnZv7ikcA+KAnGtCj1zVGrcI
+ UsIA2CT2xIu7aXDWGkfG9pDaf/yCjr9cn90EITfz4BR8YRf1wqk9hBoCFaljScWGAmhBHoMjf9m
+ QeyCX8L0zPWIFdBZcaQeFdmAnAhiYc8+/t2Ha+x2P+nvx1weV2buNCNgu2uqN10LkTmPdJvYRa6
+ t/85vHv+ca25z2ejTy5elbMrkbkpyDAgPCAevhVi34VyQB7aOF7mxUFPSKXJ6F81VhYj7dWBxKF
+ R5D+kDK7DYwMxjaDoTUPDaIw+3VU46aiD7kLhlqgxdgndwNQgNq9fwmqTYXXwlKPnNKJLrWxZKi
+ UhkjUOMES5pW35xP3lZg03z8Xitbhsw9Iss8Zy2E+oViyvbbtf9m/APeRtoc20D/0cExbByHW2A
+ YbQ9YrY2qrTyRNIm2kNmXvobqhygZqQ6AORKw+yZ3K6XCA69on7hNHWcBsNsMFHn/r/hck0B8aF
+ WkKmx70m4X5Zf3cuZVs3ENLbLENIUFDyK5Qq4+klnPBMpJZM2d7oHGjghOUAJaN2nzVvbnQ6XsV
+ lNMoggvcQwRpujYHQz3IeYw3p35bWS1w=
+X-Received: by 2002:a05:6402:20d4:20b0:6bb:a807:c913 with SMTP id
+ 4fb4d7f45d1cf-6c92be98ab3mr1690269a12.0.1797414658058; 
+ Wed, 16 Dec 2026 01:50:58 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805c1d950sm1645429a12.21.2026.12.16.01.50.55
+ 4fb4d7f45d1cf-6c805c1d950sm1645429a12.21.2026.12.16.01.50.56
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 01:50:56 -0800 (PST)
+ Wed, 16 Dec 2026 01:50:57 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -136,11 +139,16 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  jerome.forissier@arm.com, dlechner@baylibre.com, anshuld@ti.com,
  sjg@chromium.org, Thinh.Nguyen@synopsys.com, mkorpershoek@kernel.org,
  love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
+ Jerome Forissier <jerome.forissier@linaro.org>,
+ Jens Wiklander <jens.wiklander@linaro.org>,
  Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH v13 00/63] usb: dwc3: part 1, reset and import from Linux v6.16
-Date: Wed, 16 Dec 2026 10:49:12 +0100
-Message-ID: <20261216095016.1971946-1-anders.roxell@linaro.org>
+Subject: [PATCH v13 01/63] usb: host: re-import xhci-ext-caps.h from kernel
+ v6.16
+Date: Wed, 16 Dec 2026 10:49:13 +0100
+Message-ID: <20261216095016.1971946-2-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216095016.1971946-1-anders.roxell@linaro.org>
+References: <20261216095016.1971946-1-anders.roxell@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -156,152 +164,189 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Jerome Forissier <jerome.forissier@linaro.org>
 
-This is part one of two. It resets the DWC3 driver and imports it up to
-Linux v6.16. Part two [2] follows right after this one and makes the
-tree build and work again.
+Import drivers/usb/host/xhci-ext-caps.h from Linux v6.16. The file
+is needed by the updated DWC3 code.
 
-Part one on its own breaks the build for every board that enables DWC3,
-and USB gadget stops working. That is expected. The two parts have to go
-in together.
-
-Part two lists the boards that were tested on hardware, with both parts
-applied.
-
-The driver was forked from the kernel v3.19-rc1 eleven years ago, in
-commit 85d5e7075f33 ("usb: dwc3: add dwc3 folder from linux kernel to
-u-boot"). After that almost no kernel changes came back to U-Boot.
-
-Part one is three steps:
-
-1. Re-import xhci-ext-caps.h from v6.16. Marek asked for this one to come
-   first, since the dwc3 imports build on it.
-
-2. Restore drivers/usb/dwc3 to the v3.19-rc1 import. U-Boot only files
-   like dwc3-generic.c and samsung_usb_phy.c stay.
-
-3. Import the dwc3 directory once per major kernel version, from v3.19
-   up to v6.16. The last two patches re-import epautoconf.c and
-   udc-core.c the same way.
-
-Each import commit is a raw snapshot of that kernel, on purpose. That
-way you can see what came from which kernel version, and compare each
-import with the kernel release.
-
-The branch has both parts [1].
-
-[1] https://github.com/roxell/u-boot/tree/usb_dwc3_sync_v13
-[2] part two, subject: [PATCH v13 00/33] usb: dwc3: part 2, make the
-    resynced code work
-[3] v10 part one, subject: [PATCH v10 00/63] usb: dwc3: part 1, reset
-    and import from Linux v6.16
-
-v10 -> v13:
-- Rebased on next (673981ba9307). I skip v11 and v12 for this part, so
-  both parts have the same version.
-- Patch 15 "usb: dwc3: import from kernel v4.11" does not touch gadget.h
-  anymore. Next already has 58ac309aa8c6 "usb: dwc3: gadget: make Set
-  Endpoint Configuration macros safe", which makes the same change.
-  Because of that the v10 patches do not apply on next with plain git
-  am.
-
-Older changes are listed in v10 [3].
-
-Cheers,
-Anders
-
-Jens Wiklander (60):
-  usb: dwc3: restore to original v3.19-rc1 kernel import
-  usb: dwc3: import from kernel v3.19
-  usb: dwc3: import from kernel v4.0
-  usb: dwc3: import from kernel v4.1
-  usb: dwc3: import from kernel v4.2
-  usb: dwc3: import from kernel v4.3
-  usb: dwc3: import from kernel v4.4
-  usb: dwc3: import from kernel v4.5
-  usb: dwc3: import from kernel v4.6
-  usb: dwc3: import from kernel v4.7
-  usb: dwc3: import from kernel v4.8
-  usb: dwc3: import from kernel v4.9
-  usb: dwc3: import from kernel v4.10
-  usb: dwc3: import from kernel v4.11
-  usb: dwc3: import from kernel v4.12
-  usb: dwc3: import from kernel v4.13
-  usb: dwc3: import from kernel v4.14
-  usb: dwc3: import from kernel v4.15
-  usb: dwc3: import from kernel v4.16
-  usb: dwc3: import from kernel v4.17
-  usb: dwc3: import from kernel v4.18
-  usb: dwc3: import from kernel v4.19
-  usb: dwc3: import from kernel v4.20
-  usb: dwc3: import from kernel v5.0
-  usb: dwc3: import from kernel v5.1
-  usb: dwc3: import from kernel v5.2
-  usb: dwc3: import from kernel v5.3
-  usb: dwc3: import from kernel v5.4
-  usb: dwc3: import from kernel v5.5
-  usb: dwc3: import from kernel v5.6
-  usb: dwc3: import from kernel v5.7
-  usb: dwc3: import from kernel v5.8
-  usb: dwc3: import from kernel v5.9
-  usb: dwc3: import from kernel v5.10
-  usb: dwc3: import from kernel v5.11
-  usb: dwc3: import from kernel v5.12
-  usb: dwc3: import from kernel v5.13
-  usb: dwc3: import from kernel v5.14
-  usb: dwc3: import from kernel v5.15
-  usb: dwc3: import from kernel v5.16
-  usb: dwc3: import from kernel v5.17
-  usb: dwc3: import from kernel v5.18
-  usb: dwc3: import from kernel v5.19
-  usb: dwc3: import from kernel v6.0
-  usb: dwc3: import from kernel v6.1
-  usb: dwc3: import from kernel v6.2
-  usb: dwc3: import from kernel v6.3
-  usb: dwc3: import from kernel v6.4
-  usb: dwc3: import from kernel v6.5
-  usb: dwc3: import from kernel v6.6
-  usb: dwc3: import from kernel v6.7
-  usb: dwc3: import from kernel v6.8
-  usb: dwc3: import from kernel v6.9
-  usb: dwc3: import from kernel v6.10
-  usb: dwc3: import from kernel v6.11
-  usb: dwc3: import from kernel v6.12
-  usb: dwc3: import from kernel v6.13
-  usb: dwc3: import from kernel v6.14
-  usb: dwc3: import from kernel v6.15
-  usb: dwc3: import from kernel v6.16
-
-Jerome Forissier (3):
-  usb: host: re-import xhci-ext-caps.h from kernel v6.16
-  usb: gadget: re-import epautoconf.c from kernel v6.16
-  usb: udc: re-import udc-core.c from kernel v6.16
-
- drivers/usb/dwc3/core.c           | 2961 +++++++++++++-----
- drivers/usb/dwc3/core.h           | 1087 +++++--
- drivers/usb/dwc3/debug.h          |  432 +++
- drivers/usb/dwc3/dwc3-am62.c      |  424 ++-
- drivers/usb/dwc3/ep0.c            |  763 +++--
- drivers/usb/dwc3/gadget.c         | 4776 +++++++++++++++++++++--------
- drivers/usb/dwc3/gadget.h         |  100 +-
- drivers/usb/dwc3/glue.h           |   36 +
- drivers/usb/dwc3/io.h             |   51 +-
- drivers/usb/dwc3/linux-compat.h   |   16 -
- drivers/usb/gadget/epautoconf.c   |  292 +-
- drivers/usb/gadget/udc/udc-core.c | 1890 ++++++++++--
- drivers/usb/host/xhci-ext-caps.h  |  158 +
- 13 files changed, 9857 insertions(+), 3129 deletions(-)
- create mode 100644 drivers/usb/dwc3/debug.h
- create mode 100644 drivers/usb/dwc3/glue.h
- delete mode 100644 drivers/usb/dwc3/linux-compat.h
+Signed-off-by: Jerome Forissier <jerome.forissier@linaro.org>
+Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
+Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
+Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
+---
+ drivers/usb/host/xhci-ext-caps.h | 158 +++++++++++++++++++++++++++++++
+ 1 file changed, 158 insertions(+)
  create mode 100644 drivers/usb/host/xhci-ext-caps.h
 
+diff --git a/drivers/usb/host/xhci-ext-caps.h b/drivers/usb/host/xhci-ext-caps.h
+new file mode 100644
+index 000000000000..c93bcf4f4f7d
+--- /dev/null
++++ b/drivers/usb/host/xhci-ext-caps.h
+@@ -0,0 +1,158 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Imported from Linux v6.16 */
++/*
++ * xHCI host controller driver
++ *
++ * Copyright (C) 2008 Intel Corp.
++ *
++ * Author: Sarah Sharp
++ * Some code borrowed from the Linux EHCI driver.
++ */
++
++/* HC should halt within 16 ms, but use 32 ms as some hosts take longer */
++#define XHCI_MAX_HALT_USEC	(32 * 1000)
++/* HC not running - set to 1 when run/stop bit is cleared. */
++#define XHCI_STS_HALT		(1<<0)
++
++/* HCCPARAMS offset from PCI base address */
++#define XHCI_HCC_PARAMS_OFFSET	0x10
++/* HCCPARAMS contains the first extended capability pointer */
++#define XHCI_HCC_EXT_CAPS(p)	(((p)>>16)&0xffff)
++
++/* Command and Status registers offset from the Operational Registers address */
++#define XHCI_CMD_OFFSET		0x00
++#define XHCI_STS_OFFSET		0x04
++
++#define XHCI_MAX_EXT_CAPS		50
++
++/* Capability Register */
++/* bits 7:0 - how long is the Capabilities register */
++#define XHCI_HC_LENGTH(p)	(((p)>>00)&0x00ff)
++
++/* Extended capability register fields */
++#define XHCI_EXT_CAPS_ID(p)	(((p)>>0)&0xff)
++#define XHCI_EXT_CAPS_NEXT(p)	(((p)>>8)&0xff)
++#define	XHCI_EXT_CAPS_VAL(p)	((p)>>16)
++/* Extended capability IDs - ID 0 reserved */
++#define XHCI_EXT_CAPS_LEGACY	1
++#define XHCI_EXT_CAPS_PROTOCOL	2
++#define XHCI_EXT_CAPS_PM	3
++#define XHCI_EXT_CAPS_VIRT	4
++#define XHCI_EXT_CAPS_ROUTE	5
++/* IDs 6-9 reserved */
++#define XHCI_EXT_CAPS_DEBUG	10
++/* Vendor caps */
++#define XHCI_EXT_CAPS_VENDOR_INTEL	192
++#define XHCI_EXT_CAPS_INTEL_SPR_SHADOW	206
++/* USB Legacy Support Capability - section 7.1.1 */
++#define XHCI_HC_BIOS_OWNED	(1 << 16)
++#define XHCI_HC_OS_OWNED	(1 << 24)
++
++/* USB Legacy Support Capability - section 7.1.1 */
++/* Add this offset, plus the value of xECP in HCCPARAMS to the base address */
++#define XHCI_LEGACY_SUPPORT_OFFSET	(0x00)
++
++/* USB Legacy Support Control and Status Register  - section 7.1.2 */
++/* Add this offset, plus the value of xECP in HCCPARAMS to the base address */
++#define XHCI_LEGACY_CONTROL_OFFSET	(0x04)
++/* bits 1:3, 5:12, and 17:19 need to be preserved; bits 21:28 should be zero */
++#define	XHCI_LEGACY_DISABLE_SMI		((0x7 << 1) + (0xff << 5) + (0x7 << 17))
++#define XHCI_LEGACY_SMI_EVENTS		(0x7 << 29)
++
++/* USB 2.0 xHCI 0.96 L1C capability - section 7.2.2.1.3.2 */
++#define XHCI_L1C               (1 << 16)
++
++/* USB 2.0 xHCI 1.0 hardware LMP capability - section 7.2.2.1.3.2 */
++#define XHCI_HLC               (1 << 19)
++#define XHCI_BLC               (1 << 20)
++
++/* Intel SPR shadow capability */
++#define XHCI_INTEL_SPR_ESS_PORT_OFFSET  0x8ac4	/* SuperSpeed port control */
++#define XHCI_INTEL_SPR_TUNEN	BIT(4)		/* Tunnel mode enabled */
++
++/* command register values to disable interrupts and halt the HC */
++/* start/stop HC execution - do not write unless HC is halted*/
++#define XHCI_CMD_RUN		(1 << 0)
++/* Event Interrupt Enable - get irq when EINT bit is set in USBSTS register */
++#define XHCI_CMD_EIE		(1 << 2)
++/* Host System Error Interrupt Enable - get irq when HSEIE bit set in USBSTS */
++#define XHCI_CMD_HSEIE		(1 << 3)
++/* Enable Wrap Event - '1' means xHC generates an event when MFINDEX wraps. */
++#define XHCI_CMD_EWE		(1 << 10)
++
++#define XHCI_IRQS		(XHCI_CMD_EIE | XHCI_CMD_HSEIE | XHCI_CMD_EWE)
++
++/* true: Controller Not Ready to accept doorbell or op reg writes after reset */
++#define XHCI_STS_CNR		(1 << 11)
++
++/**
++ * struct xhci_protocol_caps
++ * @revision:		major revision, minor revision, capability ID,
++ *			and next capability pointer.
++ * @name_string:	Four ASCII characters to say which spec this xHC
++ *			follows, typically "USB ".
++ * @port_info:		Port offset, count, and protocol-defined information.
++ */
++struct xhci_protocol_caps {
++	u32	revision;
++	u32	name_string;
++	u32	port_info;
++};
++
++#define	XHCI_EXT_PORT_MAJOR(x)	(((x) >> 24) & 0xff)
++#define	XHCI_EXT_PORT_MINOR(x)	(((x) >> 16) & 0xff)
++#define	XHCI_EXT_PORT_PSIC(x)	(((x) >> 28) & 0x0f)
++#define	XHCI_EXT_PORT_OFF(x)	((x) & 0xff)
++#define	XHCI_EXT_PORT_COUNT(x)	(((x) >> 8) & 0xff)
++
++#define	XHCI_EXT_PORT_PSIV(x)	(((x) >> 0) & 0x0f)
++#define	XHCI_EXT_PORT_PSIE(x)	(((x) >> 4) & 0x03)
++#define	XHCI_EXT_PORT_PLT(x)	(((x) >> 6) & 0x03)
++#define	XHCI_EXT_PORT_PFD(x)	(((x) >> 8) & 0x01)
++#define	XHCI_EXT_PORT_LP(x)	(((x) >> 14) & 0x03)
++#define	XHCI_EXT_PORT_PSIM(x)	(((x) >> 16) & 0xffff)
++
++#include <linux/io.h>
++
++/**
++ * Find the offset of the extended capabilities with capability ID id.
++ *
++ * @base	PCI MMIO registers base address.
++ * @start	address at which to start looking, (0 or HCC_PARAMS to start at
++ *		beginning of list)
++ * @id		Extended capability ID to search for, or 0 for the next
++ *		capability
++ *
++ * Returns the offset of the next matching extended capability structure.
++ * Some capabilities can occur several times, e.g., the XHCI_EXT_CAPS_PROTOCOL,
++ * and this provides a way to find them all.
++ */
++
++static inline int xhci_find_next_ext_cap(void __iomem *base, u32 start, int id)
++{
++	u32 val;
++	u32 next;
++	u32 offset;
++
++	offset = start;
++	if (!start || start == XHCI_HCC_PARAMS_OFFSET) {
++		val = readl(base + XHCI_HCC_PARAMS_OFFSET);
++		if (val == ~0)
++			return 0;
++		offset = XHCI_HCC_EXT_CAPS(val) << 2;
++		if (!offset)
++			return 0;
++	}
++	do {
++		val = readl(base + offset);
++		if (val == ~0)
++			return 0;
++		if (offset != start && (id == 0 || XHCI_EXT_CAPS_ID(val) == id))
++			return offset;
++
++		next = XHCI_EXT_CAPS_NEXT(val);
++		offset += next << 2;
++	} while (next);
++
++	return 0;
++}
 -- 
 2.53.0
 
