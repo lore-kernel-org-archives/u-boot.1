@@ -2,123 +2,128 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1F5606A32F
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 21:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD4C4606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 21:11:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QGN74r6z;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GYmfP38k
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ggu8fV5X;
+	dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002 header.b=JSpAaNYL;
+	dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256 header.s=strato-dkim-0003 header.b=1UT4jjQf
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8A401810DD;
-	Wed, 16 Dec 2026 21:11:47 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E3BA181094;
+	Wed, 16 Dec 2026 21:11:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vM5vZB3Oxg-v; Wed, 16 Dec 2026 21:11:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E23CB8107D
+ id HMuvyQm_zRN3; Wed, 16 Dec 2026 21:11:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ACD33811F3
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797455507;
-	b=nnVLxEcp/bmypTAFjMfEUyZSa6mRHVzSu/+mhe3TUVUezCXEj4T3XmF1qGLN8AhRnNbV
-	 c/f3d98g4SIX0RlNCv+u988FnIuouPtbwXXNCJOQUj0fzm4wP7ZN+GWqzUZTAREiFiMFs
-	 QHYLt/KTsLpItN17TGsnVNpQjHa90Sfk3gDIKOf4d6avjTqVfDIubxZ6eV1Hin2iXcPHH
-	 i9z0wAUsI0OiBSRbAAuFVS0esqIWUHhF7Xql1M4IcozsXFPfoHVtlMhDtSIM6HfiXX8HJ
-	 apz9F/syVaUheN3hEoAa4G4ZPgt7KkwCmxrrJMYJXzErkhQkkvNQPx84Q+SfwV0gJ5w==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797455508;
+	b=qbzbzWyFwfUnAr3YMcAxSK6U+EjgWU0uy1qKH2XDaplwdoI//cNvpe/7d3dVyGCeRiKc
+	 7VQGJGazgnJwgZ/jlIHGnWukS4GvGqa4lCusE8+A9CgkNrHknwyg7aXHvNLNPSqFWfrPQ
+	 W4qNQsOB7Ql1HFqISzSv9XBfTSBFrCo/G6eBX5abRmBqQ8MJFTa8lveoK9SKAeC/ypZp5
+	 DIAM+Rjmq7MQUF3aeOKAO1Q/OFT7ZZRA8hveJRRm9o2kqmyncoNygVY4fQxrIM6kRe5Lz
+	 c8r2FvaljRryOWVkLPDEu0VKBZ4l5QG+9sXLP/+fRA9XuTPUIRvD2AEFtj/ivTM1GLw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797455507;
+	c=relaxed/relaxed; t=1797455508;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:Received:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Virus-Scanned:X-Virus-Status:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=JBrUIVpjFnEbLuLFDf6vKIWdmrlTJId333BtJ+5lhog=;
-	b=lUZn5VULU6VAo8eZLbg2PYWV2FsM1Gy5qAqYG6vvZDJrme6P87obKYOTmY+PxKuGS/Mm
-	 7wn68H5drYfNtLM5OQx054cfmmvJYAU3DGCDYaluUN3aqKmIkdPx+n16IKWfL6xVilAeO
-	 yOJiJDxeAw7v+2I4cJg6OAyDOErUZSn6VbhjbtD6U7674w9Roy2KOXKAk93oO6cJeykZa
-	 OeGOi1d/46jqZdiNEdOIuOPAuZ+t1qDltqdI29mGK6bYTIPCecNFX0wuT/JQmBRk3Dpk7
-	 43XTE2Fmp/JmasFpa7LSCPWx/L0u4Sc0ZyN0fzWK6cWg0M24M/sDEsIELPlnPd7s6IQ==
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 X-RZG-CLASS-ID:DKIM-Signature:DKIM-Signature:X-RZG-AUTH:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=nMVhNFsiXVC4HD9W1szjjt9yNPpA5GUx8R0hLPNqZNQ=;
+	b=TYsmR4Aq7VY+vzTuEhEOBXpKmqrWo1vDIj9BmkoJpWVxzUPvi4l9WyvGsjR7JbB5ZrRR
+	 HzN0AtIz3DaNx4nlD/kWW3SetdLCDwOh9bD0cr7Ee+nBxUOdbBW75YUchrBBHGMJU6efA
+	 tV8h6Zp/SXFtDnqHKFK6VLSWthLGZ2k0RJWizmG0s/u8mmmgXxKfFr+jfJIxh+Dn5TQ0P
+	 d5lYZgQAxXlv8S8bgpSfZeiFlfAzUMXOrPk1KmMh2dHuob68P4UghfTwadkbO3pJ6JAN5
+	 LgYGCQJXYxnTe9uImUxUohUiDG+WshCne1yS/IYOHOUg5lttJExD4QTp66tl7CbFx/A==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797455507;
-	bh=JBrUIVpjFnEbLuLFDf6vKIWdmrlTJId333BtJ+5lhog=;
+	d=lists.u-boot-project.org; s=default; t=1797455508;
+	bh=nMVhNFsiXVC4HD9W1szjjt9yNPpA5GUx8R0hLPNqZNQ=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=QGN74r6zddoEga/aoUpJiZywJ0sTum7ibMgYShs9/3FC2M2BCdMSgU8jxZWB13c8i
-	 TUIoxWlVKK5b7WG9CU6sn7RLkEEklLKe5tfomv4DtWF+CCiUeQF2yH6dgHzmIgyree
-	 GqyIiEifLLZxyp6ob2gpnqAAIrO5W+lNpCvMUx7B5BN+/YzylL5rvUbhDGvMBRRihI
-	 krln2GxFBa+ym1IDYBJ3CR4TQIO9l2OIKdNZvOkMHTC+IgQWvGjR23Y/SALxbdshUq
-	 7u1LbuOeuMZmAJVek5vkYUqk2Tld6M+CpKF850bkCkSm4ME4+KyMuDlapp1m4wvFKL
-	 5a0gkXZ85qi0g==
+	b=ggu8fV5X/HD1KIP/I2HbOCPHjVSWeySlD8P8Qr64wGynKaSvDrCYzsD449JsLuT8E
+	 E2HXcFR+8ZL8wt3aYAvxTAuRzFXM8cIu7pyxd9XOkXYotBJBlDhP9ZnbZ2CMCfol+f
+	 wGU1dLXRza7l7FCABcdO8nia1ujLXU7QRGUof2gnA3ZvkmArpxP/q+hmT46gZvM63p
+	 lYtIRAk5rqFrXPZHS3NGlEpdVks1Ihxp6LpWsEqLYJCvefhOPAxpv4G67ZwzuzuzhH
+	 mL6Hb63BOx8Heb/gDodf6XLS0VOPb3giKVg1jfVE50pmOCB9/eFU5LGorOlexBuyn0
+	 DK3sJk3eWzDlQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E23CB8107D;
-	Wed, 16 Dec 2026 21:11:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 429D21BF
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:30:17 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ACD33811F3;
+	Wed, 16 Dec 2026 21:11:48 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 19A73F3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:43:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 2F4CB402E4
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:30:17 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id BC45260B29
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:43:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id trIKUpEbimiC for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 19:30:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 420DB400D7
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
-X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
- helo=phobos.denx.de; envelope-from=rw@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; spf=fail smtp.mailfrom=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=GYmfP38k
-Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 420DB400D7
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:30:15 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id 63E1E84119; Wed, 16 Dec 2026 20:30:13 +0100 (CET)
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 644B18056B
- for <u-boot@lists.denx.de>; Wed, 16 Dec 2026 20:30:06 +0100 (CET)
-Authentication-Results: phobos.denx.de; dmarc=fail (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: phobos.denx.de; spf=pass smtp.mailfrom=rw@kernel.org
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7C66442E81;
- Wed, 16 Dec 2026 19:30:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A3DF1F00936;
- Wed, 16 Dec 2026 19:30:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797449404;
- bh=JBrUIVpjFnEbLuLFDf6vKIWdmrlTJId333BtJ+5lhog=;
- h=From:To:Cc:Subject:Date;
- b=GYmfP38kV5O9s0KDaUhKdgha36KtOYkEPQ3WB6l9Cvgk+ZC9YGk42ZtaHpWOhvAK8
- Jt38RK7Sgw0SBHDvOqbHyKe9mByJc5NDPaXS65IpchDnNRSuBxoBElYZDxiwiksP6F
- /8pv0fUrCG/awjmYzkhvpI5Woy9Qudu8TRYj+rcrDsLCCS7bg8/tfCju1CFsluaYeq
- oqYGF/LJPGXcG6xBqO9dLBeKI4rPQsnpChqXZjzXCK18yzmKRAlWXt8itTjIR1pfFG
- 5nE6V6mpJ21XbJIc7ps5PLL27SRtiA7hVwyzdRlDRaGELxMep5lvu5zGRyWnSKmbHx
- uFyMy64E/fKNQ==
-From: "Richard Weinberger (sigma star gmbh)" <rw@kernel.org>
-To: u-boot@lists.denx.de
-Cc: paul.henrys_ext@softathome.com, trini@konsulko.com,
- alpernebiyasak@gmail.com, sjg@chromium.org, upstream-uboot@sigma-star.at,
- Richard Weinberger <richard@nod.at>
-Subject: [PATCH] binman: Allow RSA 3076 keys for pre-load signing
-Date: Wed, 16 Dec 2026 20:29:55 +0100
-Message-ID: <20261216192955.239456-1-rw@kernel.org>
-X-Mailer: git-send-email 2.55.0
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qKTThQ-YrZNG for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 19:43:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AD2DA60AC1
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=81.169.146.164
+X-Greylist: delayed 341 seconds by postgrey-1.37 at util1.osuosl.org;
+ Wed, 16 Dec 2026 19:43:56 UTC
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=hartkopp.net
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=hartkopp.net
+ header.i=@hartkopp.net header.a=rsa-sha256 header.s=strato-dkim-0002
+ header.b=JSpAaNYL; 
+ dkim=pass header.d=hartkopp.net header.i=@hartkopp.net header.a=ed25519-sha256
+ header.s=strato-dkim-0003 header.b=1UT4jjQf
+Received-SPF: Softfail (mailfrom) identity=mailfrom; client-ip=81.169.146.164;
+ helo=mo4-p01-ob.smtp.rzone.de; envelope-from=socketcan@hartkopp.net;
+ receiver=<UNKNOWN> 
+Received: from mo4-p01-ob.smtp.rzone.de (mo4-p01-ob.smtp.rzone.de
+ [81.169.146.164])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id AD2DA60AC1
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 19:43:55 +0000 (UTC)
+X-RZG-CLASS-ID: mo01
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1797449868;
+ s=strato-dkim-0002; d=hartkopp.net;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=nMVhNFsiXVC4HD9W1szjjt9yNPpA5GUx8R0hLPNqZNQ=;
+ b=JSpAaNYLuUmw6U8jkgwNU6pNnMP8XfP3sHaZd6ZtTvLUZxyAKlRUrWIncBKrXtQsWk
+ XcAaU8UVbPPau9LTUuK+g58cpPdRMMX6wqg/dbSOXlBNwSk7vKNQqiBdAJ1UT9zysATA
+ MEwnyaJvv2NJ/6wJwCLsQB2axDNQFMkI2HsxqyNWXiuZVeQa3nUCUbmibUfVcx9vI92j
+ ndO6/pe/clbH4fckd1S709Ajq3CnwAhsx5V2zSEIj3nqQ6qiSEZIQP0xphYi02TcLPoo
+ wSyYASZkQP+200eqDcwaiHkQQ+ytOF4NZCLKx6cdDs0xa4sqep9K6eXu7FZMGBVXglTk
+ 7qDQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1797449868;
+ s=strato-dkim-0003; d=hartkopp.net;
+ h=Message-ID:Date:Subject:Cc:To:From:Cc:Date:From:Subject:Sender;
+ bh=nMVhNFsiXVC4HD9W1szjjt9yNPpA5GUx8R0hLPNqZNQ=;
+ b=1UT4jjQfoU4t8toBL8/6TpFCF0GloFtqO0X/OoEU/mgtAmBav08mVBPPzIyoObHbx3
+ AqIgq8PbRpirnhJtARBA==
+X-RZG-AUTH: ":P2MHfkW8eP4Mre39l357AZT/I7AY/7nT2yrDxb8mjH4JKvMdQv2tTUsMrZpkO3Mw3lZ/t54cFxeEQ7s8bDup0Q=="
+Received: from vivo.lan by smtp.strato.de (RZmta 55.6.3 AUTH)
+ with ESMTPSA id Kfdf2a2BGJblh5W
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256 bits))
+ (Client did not present a certificate);
+ Wed, 16 Dec 2026 20:37:47 +0100 (CET)
+From: Oliver Hartkopp <socketcan@hartkopp.net>
+To: u-boot@lists.u-boot-project.org
+Cc: ag.dev.uboot@gmail.com, marek.vasut+socfpga@mailbox.org,
+ simon.k.r.goldschmidt@gmail.com, tien.fong.chee@altera.com,
+ trini@konsulko.com, mkomaiha@umich.edu, jan.kiszka@siemens.com,
+ Oliver Hartkopp <socketcan@hartkopp.net>
+Subject: [PATCH] configs: socfpga: Fix de1_soc boot
+Date: Wed, 16 Dec 2026 20:37:21 +0100
+Message-ID: <20261216193721.6729-1-socketcan@hartkopp.net>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
+Content-Type: text/plain; charset="us-ascii"
 X-Mailman-Approved-At: Wed, 16 Dec 2026 21:11:45 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -129,36 +134,61 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_SOFTFAIL,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Weinberger <richard@nod.at>
+With commit 82a682fa13 ("arm: socfpga: fix dead guard on
+board_spl_mmc_get_uboot_raw_sector()") the SPL adds the offset of
+U-Boot proper inside u-boot-with-spl.sfp (4 * SPL_PAD_TO = 512 sectors)
+to the raw sector again, as introduced by commit 1cf1b504f412 ("arch:
+arm: mach-socfpga: Adjust a raw sectors for MMC loading of U-Boot from
+SPL").
 
-There is no reason to now allow it.
-So, let's add it to the allow list.
+The de1_soc still uses the default SYS_MMCSD_RAW_MODE_U_BOOT_USE_SECTOR
+with SYS_MMCSD_RAW_MODE_U_BOOT_SECTOR=0x200, so the SPL now reads U-Boot
+proper from sector 0x400. With the 0xa2 partition starting at sector
+2048 U-Boot proper is located at sector 2560 (0xa00) and the SPL fails
+to load it.
 
-Signed-off-by: Richard Weinberger <richard@nod.at>
+Switch to loading via partition type, like commit 217eb9b119 ("configs:
+socfpga: Fix de0_nano_soc boot") did for the de0_nano_soc. This is in
+line with what the boot ROM does.
+
+Signed-off-by: Oliver Hartkopp <socketcan@hartkopp.net>
 ---
- tools/binman/etype/pre_load.py | 1 +
+This patch depends on commit 82a682fa13 ("arm: socfpga: fix dead guard
+on board_spl_mmc_get_uboot_raw_sector()") which is in next only.
+
+Please consider both patches for v2027.01: since commit 62f7a9460209
+("Replace TARGET namespace and cleanup properly") in v2026.07-rc1 the
+guard of board_spl_mmc_get_uboot_raw_sector() has been dead. In v2026.07,
+v2026.10 and v2027.01-rc4 no socfpga gen5 board can load U-Boot proper
+via the partition type - including the de0_nano_soc, which was switched
+to this mode by commit 217eb9b119 in v2026.04. Without 82a682fa13 this
+patch alone does not help.
+
+Tested on a Terasic DE1-SoC (SD card, 0xa2 partition at sector 2048).
+
+ configs/socfpga_de1_soc_defconfig | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/tools/binman/etype/pre_load.py b/tools/binman/etype/pre_load.py
-index 0d953cb258e..656e5519c02 100644
---- a/tools/binman/etype/pre_load.py
-+++ b/tools/binman/etype/pre_load.py
-@@ -24,6 +24,7 @@ PRE_LOAD_MAGIC = b'UBSH'
- RSAS = {
-     'rsa1024': 1024 / 8,
-     'rsa2048': 2048 / 8,
-+    'rsa3072': 3072 / 8,
-     'rsa4096': 4096 / 8
- }
- 
+diff --git a/configs/socfpga_de1_soc_defconfig b/configs/socfpga_de1_soc_defconfig
+index f462ed4a97..e8907a4fb6 100644
+--- a/configs/socfpga_de1_soc_defconfig
++++ b/configs/socfpga_de1_soc_defconfig
+@@ -29,6 +29,7 @@ CONFIG_CLOCKS=y
+ CONFIG_SPL_PAD_TO=0x10000
+ CONFIG_SPL_NO_BSS_LIMIT=y
+ # CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
++CONFIG_SYS_MMCSD_RAW_MODE_U_BOOT_USE_PARTITION_TYPE=y
+ CONFIG_SPL_YMODEM_SUPPORT=y
+ CONFIG_SYS_MAXARGS=32
+ CONFIG_CMD_ASKENV=y
 -- 
-2.55.0
+2.43.0
 
