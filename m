@@ -1,159 +1,202 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6535606A320
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5A3606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:31:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vTGDeuwc;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aStw3NGA
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KZtBL7xk;
+	dkim=pass (1024-bit key, unprotected) header.d=ADALogics2.onmicrosoft.com header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-ADALogics2-onmicrosoft-com header.b=X0fmaX0W
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 91B3240F3A;
-	Wed, 16 Dec 2026 11:31:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6FFE080E21;
+	Wed, 16 Dec 2026 11:31:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id gOltYgtRwRtC; Wed, 16 Dec 2026 11:31:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 304E940F51
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420688;
-	b=aoa8ME7rDzPV2vfbviD5QPUX2V6izXn0i4kM/0bJXzOx1Vh3+r07UP5Zm7Z6sI8re0+n
-	 pEj84f48rGN4zhcaNm+RL5PrLU99D+HkdrmPswe12VlUVuR3PeK9tlGEc+epnGzbygQ9N
-	 du2kjsiXR/VUhCl3Vzfdk4Sj6vaIFwwr1uSyW1Bvq66Oaofre8toQzYn9olLCIAmI2a23
-	 5mNkOPH6ZK6YY3Je/3CJM85nogh8D2LMrT5I9IlbEZgUS7czsTt+7bktTau2CHkhv3Ccu
-	 9AyDevhiIYZQh53w6/EyMW0gK1mgVVNnkSfq6b70u99za4vOll6AkVyfaiiMMkCR3Dw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id mnjLd3J19pzP; Wed, 16 Dec 2026 11:31:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C93AB80CEE
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420695;
+	b=V5QAAeRhr/U3p/6GU1H5yDISS0aFGjsaL8OUILq7OM/e9nbm/msDWOopXuxIWm7RrQ26
+	 A/d9PBEr8I1vKVIUKqDAZdlmzwfESokHOoNDRiVCKDQIWTkTi97qBC85+MQ82Ph0ZOK/7
+	 GHvBTQmnue0+xUQ1kZAM2EOmHE8z5XxEJ/TEQOh5Lr6lJn1MNfWY6+0MwZ9yu5GsY2PnC
+	 S3RvFFVv+1PE/NbSa+cX7T0lC9VikShmWlxPOJ+4m0ANZ/DS62HscROe9DD6/dzYgZNqd
+	 w0R6YnslNfSl9QbQ80jEsoSNnEwLfl73QvS+pxZbda6Qh4ZvkZVJjKt4fLhlQ30v5Pg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420688;
+	c=relaxed/relaxed; t=1797420695;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
+	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
+	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
+	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
+	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
+	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
+	 x-ms-exchange-antispam-messagedata-chunkcount:
+	 x-ms-exchange-antispam-messagedata-0:
+	 x-ms-exchange-antispam-messagedata-1:Content-Type:MIME-Version:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-AuthSource:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-originalarrivaltime:
+	 X-MS-Exchange-CrossTenant-fromentityheader:
+	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
+	 X-MS-Exchange-CrossTenant-userprincipalname:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=feujjtqTpvOq2eC06zfzPPeeSuhRm3mjWz+MTuW2F0U=;
-	b=TSHZ71ZFH2LYf9OxuXHSuxbPz/g3aye9u9FvoA20BslyNEpeOv29JJ+W1EM8VVABFtQE
-	 yMbFnTt0V7Dd20dIPXoutNIzzduQ6oelRYLHgBREhatN+pB4UPRMgoxYom86sJ3xYtbqy
-	 gl4JeHzByKkCjceeRUs26spvYLnXo3Zs7m/VyUH551YeR0e3L50ImDJD1HGxFRn11CAIl
-	 XfhfazS0P3gBD4OEXi4Kqaq/550J+sHDvFPE/r2oDdd/v+p+8APZrxlGyETxjoaEN0HpL
-	 jRcENsNaywuLM8G3IU3yyCviG/UrDD/Gl+LF9i6ZiuT/7BJcf5pC4sosnckSXUQQEZQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aStw3NGA;
+	bh=J9e27DOV2qY0Fh1bb0JyvFHn25cK4nQVYDkYzXab0C8=;
+	b=o7ErZpr04Y2U6QMYuADUANwSdpYGdqojHGoLoQdfkmBNiIXJCG6nFvx4erQMJev2k4kl
+	 TOSVVtzHUDskLCYkC2oLOzr/qCg1YSOtDoVC9HpuxJPGcRgxcqtp8XNLMu/U9nKhSrM7O
+	 JO6lxwlQXTKfqWsHUpTaSjjVPTisvMKiFQ+nSBAaYPCyvTj893CF8hXqI5D9MqBOMZhJw
+	 pYycfoApZSJ76oD+HsMvJhKhGWwsF5vIKaJ1OGLucEK/NvLx2sJtYxVrBxhX4mAyT5QMt
+	 /TosLGSe7tMVfFC6YKuK4qHpA6HinlTP2eRfG4B4+XqL3QCWl+/HjBdYipOEIYWDI1w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420688;
-	bh=feujjtqTpvOq2eC06zfzPPeeSuhRm3mjWz+MTuW2F0U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=vTGDeuwcN1Dfo9oHUMoXtC8e4oi2nHkHmiPe5jXEY7zTpaLejoFxpv1o2gLrdsyYR
-	 +OwYNS/WBzCwnDOv+tQ6OXCOMGZvk3ceq3LVd3g0A3tUSrERt9klfNh8AVYkbA66F5
-	 k4rVaTNa5bvLrPL29W7j374HEUYKC4Zb3jFLq87MvuSpRVLMUCiK/QVXXdJWAHIxGF
-	 2KEgPqfXlJGa32+2TiNCCcYV+uvlBIl3ES5eqGiZSJldg2jeCulW+CNJOHFX5nezCb
-	 7gmdtb4WpuVou3hK/fN2WfOlxWB/lZevE2Shtl2dVHUtN1RH9B6SzKLYTFCnaOSuIi
-	 q34bEPofr7liw==
+	d=lists.u-boot-project.org; s=default; t=1797420694;
+	bh=J9e27DOV2qY0Fh1bb0JyvFHn25cK4nQVYDkYzXab0C8=;
+	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=KZtBL7xkfJWssqVDq1L1+kNA4cLT5Yq9uCw490ovRQtSnpW6YwuEZFnVerJB8HzpR
+	 wMmSyGBMJgmGsVvsTiOtetHpUqiE0dTcAfjL4Z8+6LDzdRpGpzaoQUXmegrR8HZfIR
+	 vmfC31xAFlfW3WqHC1WaJiXRb6xv0/UT8ZpDTAOCwIngFm+DsTBj/wvVI0WXMMkI4r
+	 6t55lwl5O6Mw0Mz+lM0Urg/CwLjXEwaeJx3p45VhjrpRrevazgftPoVLiP/CCJqkSW
+	 bj1oAn/qNRnOjUXlQ97fW1P6MGMr85QFO1yFJbf4hIr4fRZoQ51jZGeAgg8De3jiDE
+	 p/kksZF7rqzew==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 304E940F51;
-	Wed, 16 Dec 2026 11:31:28 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 7AB451A6
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:06 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C93AB80CEE;
+	Wed, 16 Dec 2026 11:31:34 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id F1ED31A6
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:19:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 607D940F6B
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:06 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E154440DB1
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:19:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id aohdP58JsogH for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:51:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B073940F7F
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::52c"
+ id gog3SmugROo2 for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:19:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B72A540DFA
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c206::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::52c; helo=mail-ed1-x52c.google.com;
- envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
+ client-ip=2a01:111:f403:c206::1;
+ helo=cwxp265cu008.outbound.protection.outlook.com;
+ envelope-from=stephan@adalogics.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=aStw3NGA
-Received: from mail-ed1-x52c.google.com (mail-ed1-x52c.google.com
- [IPv6:2a00:1450:4864:20::52c])
- by smtp4.osuosl.org (Postfix) with ESMTPS id B073940F7F
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:51:02 +0000 (UTC)
-Received: by mail-ed1-x52c.google.com with SMTP id
- 4fb4d7f45d1cf-6ba863fc3e7so182004a12.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:51:02 -0800 (PST)
+ dmarc=none (p=none dis=none) header.from=Adalogics.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (1024-bit key) header.d=ADALogics2.onmicrosoft.com
+ header.i=@ADALogics2.onmicrosoft.com header.a=rsa-sha256
+ header.s=selector2-ADALogics2-onmicrosoft-com header.b=X0fmaX0W
+Received: from CWXP265CU008.outbound.protection.outlook.com
+ (mail-ukwestazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c206::1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B72A540DFA
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:19:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797414660; x=1798019460;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=feujjtqTpvOq2eC06zfzPPeeSuhRm3mjWz+MTuW2F0U=;
- b=aStw3NGAw6ze4R6WbM0ipB5EqnBjSJPkTRgiDfn53NvWYKSa1ng7EsErvWdyrV0VvX
- oxCYzkhIlTHjiQsCcqfS4V4CfoRV0iFEerzqjjmBZG9clXYXpusWaVIprwC80PCg5TI9
- AbfhbIXC88eaoQadTockjQOvX7VGfjvxC2+PxEU/zIWW9MqCj7sy7N4nZ1XV76zVZjEe
- oh+ulIVDsm0ztqXyuHUOIWY5klaKD6tiRL7MQ2CIGjkmphM6ec3ape8fj4UlMHnOilnJ
- T6a2iAYsV3kaAxCM5uyTMPi9ljbqC+fe6T1wwyv85C6WEc0GkYlzZ2M68HthHg/NGo0a
- iCOQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797414660; x=1798019460;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=feujjtqTpvOq2eC06zfzPPeeSuhRm3mjWz+MTuW2F0U=;
- b=oL9rMcmtKD6XNyfQSViVhxAeMF5/V/7ce9/gHTgSc7rRPJEBX1yOdklRGeI7Gx5DF6
- jynOOgC+HEY8kePEgzBRKKBk1lCRvfBgkc9oN3ErJMCUCfWL37r3mrFP1U1BhHx4wNi9
- i60UBlFnzx19H4Dl7f5Kh97T0IU+aunvhloYDezg9FGYfz6J2exOmrNM5PBBriMGzrbI
- +XBABDOTG9XF/JZ7J6XqT+F6nrXVqK8h3e5CHcI+IFnzQWsvMzKMiqwVdsPkor/2XKlH
- kEPpyBaMYdco72wFFGxfgQ5pJsM7yCNITSLfHuxOl6F6C1ANtQBNHm7ZxbSKEkCK1qkO
- 0Olw==
-X-Gm-Message-State: AB4q+uFuuSKiVfrqinmKwLSA05Mr29bGEjPfSzgoI/PJYT5avZA3LHgR
- RzCCkbkiuRd2La2AsV0tDS/KdIpkQMeTT/Tpr3o9wKKPdzQ12J0ipCXunIBB+EzRlrnjWez7w2k
- aJ2pt
-X-Gm-Gg: AZFdTZeGAktnc+XW+h4PCoJEUGjcrAqFrve0sq7HdHoinJDCTtMN1iT4Bp+9fow6qsq
- EjvFoBpYlyCB74SYpMFquJz4VaO1eqsZZmxWbZfpT50lfj8OW2ca8uCShMzMcDZzekHM9A8bT2A
- 5YFPg6269qSlo6A66XgBb9JNIO7C1VfpEQCDZ3XL9RSpCnQd8hKphiT/I9m+cjTmD1USd8zJbqJ
- +QlHN6+FsnjEuU4mOjNF4oVMqh5e70faeAZRWr+XrmKM7+KYtcNg/9HcXOFkiQOPzM3jfozd7Ng
- vvL0RwBAZxtMapOMIWwTgRHzzZzb/DXx+HEnFnPKoQoGmUZKOSmhc9NtJa/higmotf9UWen9+mu
- WKyCRbtW/ZZKqckz/2hn2Ze+qARLMVuf8jSxGOelAK57W/THqT7K3tIdYeRsfIl4RUBNmtSbAJN
- GIQYGwINwdQbL8FWjrPTg8Pext2mzO1QxifduaczLHCcKWE+D5XZZdGb700Zmua6rvnFkNtFirQ
- fZZlOqU39kxLafnvlVS+0x3kA9zlUnXXDqeQ3aFb7tcFbQdF5fwCk2i9Nk2uv6M5tPPMUkUXweb
- nF4FlvwyEivZVNgMhjpBvvmithUWGJ9aahoaXw3U+csLPIcw08h7JES6hJsfot+0bbSsFDmiuxd
- 4Z1OfRgunY0OyucGa/oT/BW/0dPqJ6Z8=
-X-Received: by 2002:a05:6402:5112:b0:6c1:a366:8fdd with SMTP id
- 4fb4d7f45d1cf-6c92f01f991mr2090136a12.1.1797414659666; 
- Wed, 16 Dec 2026 01:50:59 -0800 (PST)
-Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
- [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805c1d950sm1645429a12.21.2026.12.16.01.50.58
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 01:50:59 -0800 (PST)
-From: Anders Roxell <anders.roxell@linaro.org>
-To: u-boot@lists.u-boot-project.org
-Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
- michal.simek@amd.com, lukma@nabladev.com, alchark@flipper.net,
- jerome.forissier@arm.com, dlechner@baylibre.com, anshuld@ti.com,
- sjg@chromium.org, Thinh.Nguyen@synopsys.com, mkorpershoek@kernel.org,
- love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
- Jens Wiklander <jens.wiklander@linaro.org>,
- Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH v13 02/63] usb: dwc3: restore to original v3.19-rc1 kernel
- import
-Date: Wed, 16 Dec 2026 10:49:14 +0100
-Message-ID: <20261216095016.1971946-3-anders.roxell@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216095016.1971946-1-anders.roxell@linaro.org>
-References: <20261216095016.1971946-1-anders.roxell@linaro.org>
+ d=ADALogics2.onmicrosoft.com; s=selector2-ADALogics2-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=J9e27DOV2qY0Fh1bb0JyvFHn25cK4nQVYDkYzXab0C8=;
+ b=X0fmaX0WvPXwodpt2gisp4Pl+wS7lyg7VM/7fsyBtZOH8zlZ8hY/jy0J9hVT7fLZbMyD+H3t5fDUcpR4MG3j7CYN7qvkZShfO8Z1U7Vl7JseT8mMG20E5yfWhEh5dwClNwWujaeqIticKsbg/WuKKtw0yuojh9N6Oh3ay+OMsYM=
+Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:da::18)
+ by CW1P123MB7904.GBRP123.PROD.OUTLOOK.COM (2603:10a6:400:249::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 09:19:07 +0000
+Received: from LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::4fc6:6155:6a5b:ab31]) by LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
+ ([fe80::4fc6:6155:6a5b:ab31%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 09:19:07 +0000
+From: Stephan Lipp <Stephan@Adalogics.com>
+To: "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
+CC: David Korczynski <David@Adalogics.com>, Adam Korczynski
+ <Adam@Adalogics.com>, Security-cvd <security-cvd@anthropic.com>,
+ "lukma@nabladev.com" <lukma@nabladev.com>, "mkorpershoek@kernel.org"
+ <mkorpershoek@kernel.org>, "marek.vasut+usb@mailbox.org"
+ <marek.vasut+usb@mailbox.org>, "trini@konsulko.com" <trini@konsulko.com>
+Subject: U-Boot: RNDIS gadget trusts host DataLength, unbounded memmove into
+ .bss (ANT-2026-KBF66K68)
+Thread-Topic: U-Boot: RNDIS gadget trusts host DataLength, unbounded memmove
+ into .bss (ANT-2026-KBF66K68)
+Thread-Index: AQHdjT5MvrtTksRyIEub6WIQO65yKw==
+Date: Wed, 16 Dec 2026 09:19:06 +0000
+Message-ID: <LNXP123MB207580762F27B38A4623DCB5B95E2@LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM>
+Accept-Language: de-DE, en-US
+Content-Language: de-DE
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=Adalogics.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: LNXP123MB2075:EE_|CW1P123MB7904:EE_
+x-ms-office365-filtering-correlation-id: d9096779-6199-47e6-531d-08df5b55a2c2
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;
+ ARA:13230040|10070799003|6049299003|376014|1800799024|23010399003|366016|261009221227099003|5023799004|8096899003|56012099006|261009223327099003|261009223027099003|261009220027099003|6133799003|4053099003|261009221727099003|38070700021|18002099003|261102123227099003|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261026140227099003|10067099003;
+x-microsoft-antispam-message-info: +hGs19kaLOIwz5FztZZBv+ejTTsa6qDSMMM1uVL6/etE7IeDiDyYMe5ESJPl3VPmJj4RQl6RIO4J953LZLhNWdbNlOycmOR0t1FMzc0VK9JbyDDr5AAgPCBhb5qkgESV6cUK6TynvvRThCbBimqeAQzCjf+UogAkdFMNBHJfzSmpIwsDbZ+OS9ZSc0YM4CjfUFc7k08X+OEPf8oCvMJ675cgYFdJ+1b8+DS/5e4ikerbnIzzG2JtVngDqozfrT/aR4EJ4XxoC2dwwhcE+XCgIH/movytlwt2bFVZVnOvYT/2JZAIzbPARZnnUIgSmVMk+9Gbx8StgVwD5wnAneVihaRB2tiwt/+bQfPu50qYm5R6LY9wzaC7TkRBxwwS+RZiUpvhGMtb6vgS9fBCc4oR+iMPzLJXe39WN2C5hF7ZAlXf5HkQNu0s3i+/i2+nvjRP8nCW3ROgaem96kWYpsqFU7N3g7iCo41WSqifwZpEGU2cf0LeGqM5SsGoPOtPcu/c6norhynTPEpBWvMwf81WO/GTs0JI+2fxuygC0JGByNJCfBKsKtiwnCe/RgkDqtN9OlAcROPiSwSZP3XYQQwzsAHzhDig52yygYBcaF2xY7QjYFx9sGrayj1vdCcEo6gm
+x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM; PTR:; CAT:NONE;
+ SFS:(13230040)(10070799003)(6049299003)(376014)(1800799024)(23010399003)(366016)(261009221227099003)(5023799004)(8096899003)(56012099006)(261009223327099003)(261009223027099003)(261009220027099003)(6133799003)(4053099003)(261009221727099003)(38070700021)(18002099003)(261102123227099003)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261026140227099003)(10067099003);
+ DIR:OUT; SFP:1102; 
+x-ms-exchange-antispam-messagedata-chunkcount: 2
+x-ms-exchange-antispam-messagedata-0: =?Windows-1252?Q?2cDQclv/uv8oFeYjRWj1hSnpcm1VzCUZEVGk7Dszu9qMPbYxFf+RUMyv?=
+ =?Windows-1252?Q?deZV/9A2aez5RtgC58ZcbJfFw2pYyab/0fF+cxbZgE449YYTrsQlMljx?=
+ =?Windows-1252?Q?NnO8XroI69R/uZzs6TgFvfqua8B6hWzjSmnoRTygVeabHyHW9TCystYI?=
+ =?Windows-1252?Q?20SaDA8hP7SzAraiVagzzymo1LSHfKwPVqr2rEVJG1s+Rj+R+DsmWERW?=
+ =?Windows-1252?Q?9nmR0kTUf+4tJVWwHxgK47bSO9oR+4g/Q+E0I/SdjBDwn9ywmiY6bxca?=
+ =?Windows-1252?Q?8IWO5yYpJ43F3jqAlqrWRKDIpKJrMqY3a7ijT/rNhhSlMu3KOLsTgWL+?=
+ =?Windows-1252?Q?kknDqN233MZR8X+dkAw6CbjQpeGLStiAYuagYR18qn3ahKg+Omrn9Fm0?=
+ =?Windows-1252?Q?oHlRAnvVQRmqIlxWD27hgg/PleIhk1XiJ4JVudVys8ZgiHnybT70/wb2?=
+ =?Windows-1252?Q?uAaBlK2RVarYbJZ7wbJlA1EbDESWYQP4sbeTfeXJCAqFi/6QrsEWYFFd?=
+ =?Windows-1252?Q?ECckFQj3jSb4lFuxN1Lx0eh/Fhl+odcHxrxJrjh8mqvDyTnu0sKqen4H?=
+ =?Windows-1252?Q?VxKF0c/8yDSNC1L9OfrpGahimA0b9Wp9x9ogYuetUEOLOnQnkm9cbNuZ?=
+ =?Windows-1252?Q?iVvWeYyk4Z+a8QbP80Jh8BGErb50gp36eLEPqK1DfK76jwiDBk/HMGwB?=
+ =?Windows-1252?Q?iCW5UPG/TAEaA106+nEm6566ZlMq6tkGWf3ODxtUmAT3tNTrKghoweba?=
+ =?Windows-1252?Q?pXGAwG+qCXrRXmssdtzEqrJune5jTRrT+txl1e6tKLdxXphjo78ppZdX?=
+ =?Windows-1252?Q?a06z/DREL5A3FZKfp7Wv+7xw8YE4NFqr2/QqcWeWyNgJFSXmyH65iP0x?=
+ =?Windows-1252?Q?VIC9iNE+zqtRxkBktkI9DDXUA/GL/fePCly2or0ZCucUA3p6tkGNmHIS?=
+ =?Windows-1252?Q?/7wco64BwiaEW+jUHAo8CHB/0dfNfRPU+W3FOrD5bKAyCECQ14/OtLFX?=
+ =?Windows-1252?Q?jNjhIT5ifrhqIelziMmkXpur2NxpTCIr8SK5HgUyaddqKnRQ9VRv9B4L?=
+ =?Windows-1252?Q?FDBflg03wNVqhpJbK46U0OJLYJlHubBH2jBf07bLGzLxjyhS2keVo1OB?=
+ =?Windows-1252?Q?UsMsdcz4fnMQ9kYTs0Io4uKakkQFrmCNJCwqPTUGazD6nBsnBBB8HzT/?=
+ =?Windows-1252?Q?35gqBe/bbj+9DVcGZirG12cMSRCn7so5MMgTq2sNJV9tXzs+uqvIqdXN?=
+ =?Windows-1252?Q?Ndm0eBkn9gv5FzzSdwXE+VuqJJPVnRdWmO2EZD+pKiNYk8oI10jjkPtL?=
+ =?Windows-1252?Q?b1yplFv7ILOpE+lQxtat6pn0h/8tf8V8YjiM6CYOfd8KtLuZNiOzzrSY?=
+ =?Windows-1252?Q?EuV//JvkkelX0UCmumMamZklNf3S6ATOSFmbKwLuG1DMJrsgc5QAaM6g?=
+ =?Windows-1252?Q?exSmhPSUv65VEKwvDdtEsV/Ecsljuaor+fDo6RV/cX7ct3G32UH402EP?=
+ =?Windows-1252?Q?OItzEY0BrQoDJ2SAZuqc32RqcV5OdqF7bazITySetHLMmNrH5q4AJNb8?=
+ =?Windows-1252?Q?NBNe+dfMUXVxirs8jC4siol1TN/IWFimjNQtdb0DfC8yMhFwA2TqeT5a?=
+ =?Windows-1252?Q?uax69jyEcODj+s/wuxSjVt+/fGoomjVQwiqDaxkrmheV1hSX2KlYJNGj?=
+ =?Windows-1252?Q?P6mDYN5f+1Ca/durzg4+lpqr9ABWnas02ob324TeWwHUpOwWAfJHdMAY?=
+ =?Windows-1252?Q?KOJ2ncrAuK9CTg1Zg9tzzOSpyitM7HiKgSHsLu4aQSipTOyv8u4mTppt?=
+ =?Windows-1252?Q?41xNlmjkowpl5XCE+dBp5PQUQihaDfegNroFtkVX6vW7gNdBPJw6rWix?=
+ =?Windows-1252?Q?GOoE13m7FpCfRE+E53/kPDYFIlpnZHeYfJZGUdhc1h/+rvGYQoBzGlyc?=
+ =?Windows-1252?Q?ak/tMBjJ?=
+x-ms-exchange-antispam-messagedata-1: qLncscZHdYW38g==
+Content-Type: multipart/mixed;
+ boundary="_004_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Wed, 16 Dec 2026 11:31:19 +0000
+X-OriginatorOrg: Adalogics.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: LNXP123MB2075.GBRP123.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9096779-6199-47e6-531d-08df5b55a2c2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 09:19:06.9791 (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 4a262c48-49eb-487e-893b-c5902e6682ae
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 10C286DeW9Jtlqg2Yr2Win5SZzGEZQADOxLbrG7pYErptPpMVpF0wS41HFKBiT1/byULJwKxYWNp735KR2fH3w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P123MB7904
+X-Mailman-Approved-At: Wed, 16 Dec 2026 11:31:20 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -163,4106 +206,789 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,ZIPFILE
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jens Wiklander <jens.wiklander@linaro.org>
+--_004_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_
+Content-Type: multipart/alternative;
+	boundary="_000_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_"
 
-Restore the dwc3 source files to the state of the original import in
-commit 85d5e7075f33 ("usb: dwc3: add dwc3 folder from linux kernel to
-u-boot").
+--_000_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
 
-[Anders: rebased on origin/main. dwc3-am62.c conflicted here, because
-this commit deletes it but upstream had changed it. Kept the delete, the
-file comes back in a later commit. Kept samsung_usb_phy.c. It is U-Boot
-code and was never part of the kernel import, like dwc3-generic.c.]
+Hello,
 
-Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
-Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
-Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
----
- drivers/usb/dwc3/core.c          | 1090 +++++++++++++-----------------
- drivers/usb/dwc3/core.h          |  231 ++-----
- drivers/usb/dwc3/debug.c         |   32 +
- drivers/usb/dwc3/debug.h         |  228 +++++++
- drivers/usb/dwc3/dwc3-am62.c     |  125 ----
- drivers/usb/dwc3/ep0.c           |  217 +++---
- drivers/usb/dwc3/gadget.c        |  502 +++++++-------
- drivers/usb/dwc3/gadget.h        |   30 +-
- drivers/usb/dwc3/io.h            |   54 +-
- drivers/usb/dwc3/linux-compat.h  |   16 -
- drivers/usb/dwc3/platform_data.h |   47 ++
- 11 files changed, 1250 insertions(+), 1322 deletions(-)
- create mode 100644 drivers/usb/dwc3/debug.c
- create mode 100644 drivers/usb/dwc3/debug.h
- delete mode 100644 drivers/usb/dwc3/dwc3-am62.c
- delete mode 100644 drivers/usb/dwc3/linux-compat.h
- create mode 100644 drivers/usb/dwc3/platform_data.h
+I want to report a buffer overflow in the USB RNDIS gadget: `rndis_rm_hdr()=
+` takes `DataOffset`/`DataLength` straight from the host's RNDIS header and=
+ does `memmove(buf, buf + offs, len)` with `len` unbounded, into a fixed 15=
+36-byte `.bss` slot.
 
-diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index be198041f08c..25ddc39efad8 100644
---- a/drivers/usb/dwc3/core.c
-+++ b/drivers/usb/dwc3/core.c
-@@ -1,48 +1,55 @@
--// SPDX-License-Identifier: GPL-2.0
- /**
-  * core.c - DesignWare USB3 DRD Controller Core file
-  *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/core.c) and ported
-- * to uboot.
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-- * commit cd72f890d2 : usb: dwc3: core: enable phy suspend quirk on non-FPGA
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
-  */
- 
--#include <clk.h>
--#include <cpu_func.h>
--#include <malloc.h>
--#include <dwc3-uboot.h>
--#include <dm/device_compat.h>
--#include <dm/devres.h>
--#include <linux/bug.h>
-+#include <linux/version.h>
-+#include <linux/module.h>
-+#include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/interrupt.h>
-+#include <linux/ioport.h>
-+#include <linux/io.h>
-+#include <linux/list.h>
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
--#include <linux/err.h>
--#include <linux/iopoll.h>
--#include <linux/ioport.h>
--#include <dm.h>
--#include <generic-phy.h>
-+#include <linux/of.h>
-+#include <linux/acpi.h>
-+
- #include <linux/usb/ch9.h>
- #include <linux/usb/gadget.h>
--#include <linux/bitfield.h>
--#include <linux/math64.h>
--#include <linux/time.h>
-+#include <linux/usb/of.h>
-+#include <linux/usb/otg.h>
- 
-+#include "platform_data.h"
- #include "core.h"
- #include "gadget.h"
- #include "io.h"
- 
--#include "linux-compat.h"
-+#include "debug.h"
- 
--static LIST_HEAD(dwc3_list);
- /* -------------------------------------------------------------------------- */
- 
--static void dwc3_set_mode(struct dwc3 *dwc, u32 mode)
-+void dwc3_set_mode(struct dwc3 *dwc, u32 mode)
- {
- 	u32 reg;
- 
-@@ -59,144 +66,54 @@ static void dwc3_set_mode(struct dwc3 *dwc, u32 mode)
- static int dwc3_core_soft_reset(struct dwc3 *dwc)
- {
- 	u32		reg;
--	int		retries = 1000;
-+	int		ret;
- 
--	/*
--	 * We're resetting only the device side because, if we're in host mode,
--	 * XHCI driver will reset the host block. If dwc3 was configured for
--	 * host-only mode, then we can return early.
--	 */
--	if (dwc->dr_mode == USB_DR_MODE_HOST)
--		return 0;
--
--	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
--	reg |= DWC3_DCTL_CSFTRST;
--	reg &= ~DWC3_DCTL_RUN_STOP;
--	dwc3_gadget_dctl_write_safe(dwc, reg);
--
--	/*
--	 * For DWC_usb31 controller 1.90a and later, the DCTL.CSFRST bit
--	 * is cleared only after all the clocks are synchronized. This can
--	 * take a little more than 50ms. Set the polling rate at 20ms
--	 * for 10 times instead.
--	 */
--	if (DWC3_VER_IS_WITHIN(DWC31, 190A, ANY) || DWC3_IP_IS(DWC32))
--		retries = 10;
--
--	do {
--		reg = dwc3_readl(dwc->regs, DWC3_DCTL);
--		if (!(reg & DWC3_DCTL_CSFTRST))
--			goto done;
-+	/* Before Resetting PHY, put Core in Reset */
-+	reg = dwc3_readl(dwc->regs, DWC3_GCTL);
-+	reg |= DWC3_GCTL_CORESOFTRESET;
-+	dwc3_writel(dwc->regs, DWC3_GCTL, reg);
- 
--		if (DWC3_VER_IS_WITHIN(DWC31, 190A, ANY) || DWC3_IP_IS(DWC32))
--			mdelay(20);
--		else
--			udelay(1);
--	} while (--retries);
-+	/* Assert USB3 PHY reset */
-+	reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
-+	reg |= DWC3_GUSB3PIPECTL_PHYSOFTRST;
-+	dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
- 
--	dev_warn(dwc->dev, "DWC3 controller soft reset failed.\n");
--	return -ETIMEDOUT;
-+	/* Assert USB2 PHY reset */
-+	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
-+	reg |= DWC3_GUSB2PHYCFG_PHYSOFTRST;
-+	dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
- 
--done:
--	/*
--	 * For DWC_usb31 controller 1.80a and prior, once DCTL.CSFRST bit
--	 * is cleared, we must wait at least 50ms before accessing the PHY
--	 * domain (synchronization delay).
--	 */
--	if (DWC3_VER_IS_WITHIN(DWC31, ANY, 180A))
--		mdelay(50);
-+	usb_phy_init(dwc->usb2_phy);
-+	usb_phy_init(dwc->usb3_phy);
-+	ret = phy_init(dwc->usb2_generic_phy);
-+	if (ret < 0)
-+		return ret;
- 
-+	ret = phy_init(dwc->usb3_generic_phy);
-+	if (ret < 0) {
-+		phy_exit(dwc->usb2_generic_phy);
-+		return ret;
-+	}
- 	mdelay(100);
- 
--	return 0;
--}
--
--/*
-- * dwc3_frame_length_adjustment - Adjusts frame length if required
-- * @dwc3: Pointer to our controller context structure
-- * @fladj: Value of GFLADJ_30MHZ to adjust frame length
-- */
--static void dwc3_frame_length_adjustment(struct dwc3 *dwc, u32 fladj)
--{
--	u32 reg;
--
--	if (dwc->revision < DWC3_REVISION_250A)
--		return;
--
--	if (fladj == 0)
--		return;
--
--	reg = dwc3_readl(dwc->regs, DWC3_GFLADJ);
--	reg &= ~DWC3_GFLADJ_30MHZ_MASK;
--	reg |= DWC3_GFLADJ_30MHZ_SDBND_SEL | fladj;
--	dwc3_writel(dwc->regs, DWC3_GFLADJ, reg);
--}
--
--/**
-- * dwc3_ref_clk_period - Reference clock period configuration
-- *		Default reference clock period depends on hardware
-- *		configuration. For systems with reference clock that differs
-- *		from the default, this will set clock period in DWC3_GUCTL
-- *		register.
-- * @dwc: Pointer to our controller context structure
-- * @ref_clk_per: reference clock period in ns
-- */
--static void dwc3_ref_clk_period(struct dwc3 *dwc)
--{
--	unsigned long period;
--	unsigned long fladj;
--	unsigned long decr;
--	unsigned long rate;
--	u32 reg;
--
--	if (dwc->ref_clk) {
--		rate = clk_get_rate(dwc->ref_clk);
--		if (!rate)
--			return;
--		period = NSEC_PER_SEC / rate;
--	} else {
--		return;
--	}
-+	/* Clear USB3 PHY reset */
-+	reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
-+	reg &= ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
-+	dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
- 
--	reg = dwc3_readl(dwc->regs, DWC3_GUCTL);
--	reg &= ~DWC3_GUCTL_REFCLKPER_MASK;
--	reg |=  FIELD_PREP(DWC3_GUCTL_REFCLKPER_MASK, period);
--	dwc3_writel(dwc->regs, DWC3_GUCTL, reg);
-+	/* Clear USB2 PHY reset */
-+	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
-+	reg &= ~DWC3_GUSB2PHYCFG_PHYSOFTRST;
-+	dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
- 
--	if (dwc->revision <= DWC3_REVISION_250A)
--		return;
-+	mdelay(100);
- 
--	/*
--	 * The calculation below is
--	 *
--	 * 125000 * (NSEC_PER_SEC / (rate * period) - 1)
--	 *
--	 * but rearranged for fixed-point arithmetic. The division must be
--	 * 64-bit because 125000 * NSEC_PER_SEC doesn't fit in 32 bits (and
--	 * neither does rate * period).
--	 *
--	 * Note that rate * period ~= NSEC_PER_SECOND, minus the number of
--	 * nanoseconds of error caused by the truncation which happened during
--	 * the division when calculating rate or period (whichever one was
--	 * derived from the other). We first calculate the relative error, then
--	 * scale it to units of 8 ppm.
--	 */
--	fladj = div64_u64(125000ULL * NSEC_PER_SEC, (u64)rate * period);
--	fladj -= 125000;
-+	/* After PHYs are stable we can take Core out of reset state */
-+	reg = dwc3_readl(dwc->regs, DWC3_GCTL);
-+	reg &= ~DWC3_GCTL_CORESOFTRESET;
-+	dwc3_writel(dwc->regs, DWC3_GCTL, reg);
- 
--	/*
--	 * The documented 240MHz constant is scaled by 2 to get PLS1 as well.
--	 */
--	decr = 480000000 / rate;
--
--	reg = dwc3_readl(dwc->regs, DWC3_GFLADJ);
--	reg &= ~DWC3_GFLADJ_REFCLK_FLADJ_MASK
--	    &  ~DWC3_GFLADJ_240MHZDECR
--	    &  ~DWC3_GFLADJ_240MHZDECR_PLS1;
--	reg |= FIELD_PREP(DWC3_GFLADJ_REFCLK_FLADJ_MASK, fladj)
--	    |  FIELD_PREP(DWC3_GFLADJ_240MHZDECR, decr >> 1)
--	    |  FIELD_PREP(DWC3_GFLADJ_240MHZDECR_PLS1, decr & 1);
--	dwc3_writel(dwc->regs, DWC3_GFLADJ, reg);
-+	return 0;
- }
- 
- /**
-@@ -207,7 +124,7 @@ static void dwc3_ref_clk_period(struct dwc3 *dwc)
- static void dwc3_free_one_event_buffer(struct dwc3 *dwc,
- 		struct dwc3_event_buffer *evt)
- {
--	dma_free_coherent(evt->buf);
-+	dma_free_coherent(dwc->dev, evt->length, evt->buf, evt->dma);
- }
- 
- /**
-@@ -223,20 +140,17 @@ static struct dwc3_event_buffer *dwc3_alloc_one_event_buffer(struct dwc3 *dwc,
- {
- 	struct dwc3_event_buffer	*evt;
- 
--	evt = devm_kzalloc((struct udevice *)dwc->dev, sizeof(*evt),
--			   GFP_KERNEL);
-+	evt = devm_kzalloc(dwc->dev, sizeof(*evt), GFP_KERNEL);
- 	if (!evt)
- 		return ERR_PTR(-ENOMEM);
- 
- 	evt->dwc	= dwc;
- 	evt->length	= length;
--	evt->buf	= dma_alloc_coherent(length,
--					     (unsigned long *)&evt->dma);
-+	evt->buf	= dma_alloc_coherent(dwc->dev, length,
-+			&evt->dma, GFP_KERNEL);
- 	if (!evt->buf)
- 		return ERR_PTR(-ENOMEM);
- 
--	dwc3_flush_cache((uintptr_t)evt->buf, evt->length);
--
- 	return evt;
- }
- 
-@@ -254,8 +168,6 @@ static void dwc3_free_event_buffers(struct dwc3 *dwc)
- 		if (evt)
- 			dwc3_free_one_event_buffer(dwc, evt);
- 	}
--
--	free(dwc->ev_buffs);
- }
- 
- /**
-@@ -274,8 +186,8 @@ static int dwc3_alloc_event_buffers(struct dwc3 *dwc, unsigned length)
- 	num = DWC3_NUM_INT(dwc->hwparams.hwparams1);
- 	dwc->num_event_buffers = num;
- 
--	dwc->ev_buffs = memalign(CONFIG_SYS_CACHELINE_SIZE,
--				 sizeof(*dwc->ev_buffs) * num);
-+	dwc->ev_buffs = devm_kzalloc(dwc->dev, sizeof(*dwc->ev_buffs) * num,
-+			GFP_KERNEL);
- 	if (!dwc->ev_buffs)
- 		return -ENOMEM;
- 
-@@ -370,9 +282,13 @@ static int dwc3_setup_scratch_buffers(struct dwc3 *dwc)
- 	if (!dwc->nr_scratch)
- 		return 0;
- 
--	scratch_addr = dma_map_single(dwc->scratchbuf,
--				      dwc->nr_scratch * DWC3_SCRATCHBUF_SIZE,
--				      DMA_BIDIRECTIONAL);
-+	 /* should never fall here */
-+	if (!WARN_ON(dwc->scratchbuf))
-+		return 0;
-+
-+	scratch_addr = dma_map_single(dwc->dev, dwc->scratchbuf,
-+			dwc->nr_scratch * DWC3_SCRATCHBUF_SIZE,
-+			DMA_BIDIRECTIONAL);
- 	if (dma_mapping_error(dwc->dev, scratch_addr)) {
- 		dev_err(dwc->dev, "failed to map scratch buffer\n");
- 		ret = -EFAULT;
-@@ -398,8 +314,8 @@ static int dwc3_setup_scratch_buffers(struct dwc3 *dwc)
- 	return 0;
- 
- err1:
--	dma_unmap_single(scratch_addr, dwc->nr_scratch * DWC3_SCRATCHBUF_SIZE,
--			 DMA_BIDIRECTIONAL);
-+	dma_unmap_single(dwc->dev, dwc->scratch_addr, dwc->nr_scratch *
-+			DWC3_SCRATCHBUF_SIZE, DMA_BIDIRECTIONAL);
- 
- err0:
- 	return ret;
-@@ -413,8 +329,12 @@ static void dwc3_free_scratch_buffers(struct dwc3 *dwc)
- 	if (!dwc->nr_scratch)
- 		return;
- 
--	dma_unmap_single(dwc->scratch_addr, dwc->nr_scratch *
--			 DWC3_SCRATCHBUF_SIZE, DMA_BIDIRECTIONAL);
-+	 /* should never fall here */
-+	if (!WARN_ON(dwc->scratchbuf))
-+		return;
-+
-+	dma_unmap_single(dwc->dev, dwc->scratch_addr, dwc->nr_scratch *
-+			DWC3_SCRATCHBUF_SIZE, DMA_BIDIRECTIONAL);
- 	kfree(dwc->scratchbuf);
- }
- 
-@@ -444,34 +364,6 @@ static void dwc3_cache_hwparams(struct dwc3 *dwc)
- 	parms->hwparams8 = dwc3_readl(dwc->regs, DWC3_GHWPARAMS8);
- }
- 
--static void dwc3_hsphy_mode_setup(struct dwc3 *dwc)
--{
--	enum usb_phy_interface hsphy_mode = dwc->hsphy_mode;
--	u32 reg;
--
--	/* Set dwc3 usb2 phy config */
--	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
--
--	switch (hsphy_mode) {
--	case USBPHY_INTERFACE_MODE_UTMI:
--		reg &= ~(DWC3_GUSB2PHYCFG_PHYIF_MASK |
--			DWC3_GUSB2PHYCFG_USBTRDTIM_MASK);
--		reg |= DWC3_GUSB2PHYCFG_PHYIF(UTMI_PHYIF_8_BIT) |
--			DWC3_GUSB2PHYCFG_USBTRDTIM(USBTRDTIM_UTMI_8_BIT);
--		break;
--	case USBPHY_INTERFACE_MODE_UTMIW:
--		reg &= ~(DWC3_GUSB2PHYCFG_PHYIF_MASK |
--			DWC3_GUSB2PHYCFG_USBTRDTIM_MASK);
--		reg |= DWC3_GUSB2PHYCFG_PHYIF(UTMI_PHYIF_16_BIT) |
--			DWC3_GUSB2PHYCFG_USBTRDTIM(USBTRDTIM_UTMI_16_BIT);
--		break;
--	default:
--		break;
--	}
--
--	dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
--}
--
- /**
-  * dwc3_phy_setup - Configure USB PHY Interface of DWC3 Core
-  * @dwc: Pointer to our controller context structure
-@@ -515,13 +407,8 @@ static void dwc3_phy_setup(struct dwc3 *dwc)
- 	if (dwc->dis_u3_susphy_quirk)
- 		reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
- 
--	if (dwc->dis_del_phy_power_chg_quirk)
--		reg &= ~DWC3_GUSB3PIPECTL_DEPOCHANGE;
--
- 	dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
- 
--	dwc3_hsphy_mode_setup(dwc);
--
- 	mdelay(100);
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
-@@ -538,84 +425,11 @@ static void dwc3_phy_setup(struct dwc3 *dwc)
- 	if (dwc->dis_u2_susphy_quirk)
- 		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
- 
--	if (dwc->dis_enblslpm_quirk)
--		reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
--
--	if (dwc->dis_u2_freeclk_exists_quirk)
--		reg &= ~DWC3_GUSB2PHYCFG_U2_FREECLK_EXISTS;
--
- 	dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
- 
- 	mdelay(100);
- }
- 
--/* set global incr burst type configuration registers */
--static void dwc3_set_incr_burst_type(struct dwc3 *dwc)
--{
--	struct udevice *dev = dwc->dev;
--	u32 cfg;
--
--	if (!dwc->incrx_size)
--		return;
--
--	cfg = dwc3_readl(dwc->regs, DWC3_GSBUSCFG0);
--
--	/* Enable Undefined Length INCR Burst and Enable INCRx Burst */
--	cfg &= ~DWC3_GSBUSCFG0_INCRBRST_MASK;
--	if (dwc->incrx_mode)
--		cfg |= DWC3_GSBUSCFG0_INCRBRSTENA;
--	switch (dwc->incrx_size) {
--	case 256:
--		cfg |= DWC3_GSBUSCFG0_INCR256BRSTENA;
--		break;
--	case 128:
--		cfg |= DWC3_GSBUSCFG0_INCR128BRSTENA;
--		break;
--	case 64:
--		cfg |= DWC3_GSBUSCFG0_INCR64BRSTENA;
--		break;
--	case 32:
--		cfg |= DWC3_GSBUSCFG0_INCR32BRSTENA;
--		break;
--	case 16:
--		cfg |= DWC3_GSBUSCFG0_INCR16BRSTENA;
--		break;
--	case 8:
--		cfg |= DWC3_GSBUSCFG0_INCR8BRSTENA;
--		break;
--	case 4:
--		cfg |= DWC3_GSBUSCFG0_INCR4BRSTENA;
--		break;
--	case 1:
--		break;
--	default:
--		dev_err(dev, "Invalid property\n");
--		break;
--	}
--
--	dwc3_writel(dwc->regs, DWC3_GSBUSCFG0, cfg);
--}
--
--static bool dwc3_core_is_valid(struct dwc3 *dwc)
--{
--	u32 reg;
--
--	reg = dwc3_readl(dwc->regs, DWC3_GSNPSID);
--	dwc->ip = DWC3_GSNPS_ID(reg);
--
--	/* This should read as U3 followed by revision number */
--	if (DWC3_IP_IS(DWC3)) {
--		dwc->revision = reg;
--	} else if (DWC3_IP_IS(DWC31) || DWC3_IP_IS(DWC32)) {
--		dwc->revision = dwc3_readl(dwc->regs, DWC3_VER_NUMBER);
--		dwc->version_type = dwc3_readl(dwc->regs, DWC3_VER_TYPE);
--	} else {
--		return false;
--	}
--
--	return true;
--}
--
- /**
-  * dwc3_core_init - Low-level initialization of DWC3 Core
-  * @dwc: Pointer to our controller context structure
-@@ -624,15 +438,25 @@ static bool dwc3_core_is_valid(struct dwc3 *dwc)
-  */
- static int dwc3_core_init(struct dwc3 *dwc)
- {
-+	unsigned long		timeout;
- 	u32			hwparams4 = dwc->hwparams.hwparams4;
- 	u32			reg;
- 	int			ret;
- 
--	if (!dwc3_core_is_valid(dwc)) {
-+	reg = dwc3_readl(dwc->regs, DWC3_GSNPSID);
-+	/* This should read as U3 followed by revision number */
-+	if ((reg & DWC3_GSNPSID_MASK) != 0x55330000) {
- 		dev_err(dwc->dev, "this is not a DesignWare USB3 DRD Core\n");
- 		ret = -ENODEV;
- 		goto err0;
- 	}
-+	dwc->revision = reg;
-+
-+	/*
-+	 * Write Linux Version Code to our GUID register so it's easy to figure
-+	 * out which kernel version a bug was found.
-+	 */
-+	dwc3_writel(dwc->regs, DWC3_GUID, LINUX_VERSION_CODE);
- 
- 	/* Handle USB2.0-only core configuration */
- 	if (DWC3_GHWPARAMS3_SSPHY_IFC(dwc->hwparams.hwparams3) ==
-@@ -642,17 +466,21 @@ static int dwc3_core_init(struct dwc3 *dwc)
- 	}
- 
- 	/* issue device SoftReset too */
-+	timeout = jiffies + msecs_to_jiffies(500);
- 	dwc3_writel(dwc->regs, DWC3_DCTL, DWC3_DCTL_CSFTRST);
--	ret = read_poll_timeout(dwc3_readl, reg,
--				!(reg & DWC3_DCTL_CSFTRST),
--				1, 5000, dwc->regs, DWC3_DCTL);
--	if (ret) {
--		dev_err(dwc->dev, "Reset Timed Out\n");
--		ret = -ETIMEDOUT;
--		goto err0;
--	}
-+	do {
-+		reg = dwc3_readl(dwc->regs, DWC3_DCTL);
-+		if (!(reg & DWC3_DCTL_CSFTRST))
-+			break;
- 
--	dwc3_phy_setup(dwc);
-+		if (time_after(jiffies, timeout)) {
-+			dev_err(dwc->dev, "Reset Timed Out\n");
-+			ret = -ETIMEDOUT;
-+			goto err0;
-+		}
-+
-+		cpu_relax();
-+	} while (true);
- 
- 	ret = dwc3_core_soft_reset(dwc);
- 	if (ret)
-@@ -703,9 +531,8 @@ static int dwc3_core_init(struct dwc3 *dwc)
- 		dwc->is_fpga = true;
- 	}
- 
--	if(dwc->disable_scramble_quirk && !dwc->is_fpga)
--		WARN(true,
--		     "disable_scramble cannot be used on non-FPGA builds\n");
-+	WARN_ONCE(dwc->disable_scramble_quirk && !dwc->is_fpga,
-+			"disable_scramble cannot be used on non-FPGA builds\n");
- 
- 	if (dwc->disable_scramble_quirk && dwc->is_fpga)
- 		reg |= DWC3_GCTL_DISSCRAMBLE;
-@@ -728,27 +555,27 @@ static int dwc3_core_init(struct dwc3 *dwc)
- 
- 	dwc3_writel(dwc->regs, DWC3_GCTL, reg);
- 
-+	dwc3_phy_setup(dwc);
-+
- 	ret = dwc3_alloc_scratch_buffers(dwc);
- 	if (ret)
--		goto err0;
-+		goto err1;
- 
- 	ret = dwc3_setup_scratch_buffers(dwc);
- 	if (ret)
--		goto err1;
--
--	/* Adjust Frame Length */
--	dwc3_frame_length_adjustment(dwc, dwc->fladj);
--
--	/* Adjust Reference Clock Period */
--	dwc3_ref_clk_period(dwc);
--
--	dwc3_set_incr_burst_type(dwc);
-+		goto err2;
- 
- 	return 0;
- 
--err1:
-+err2:
- 	dwc3_free_scratch_buffers(dwc);
- 
-+err1:
-+	usb_phy_shutdown(dwc->usb2_phy);
-+	usb_phy_shutdown(dwc->usb3_phy);
-+	phy_exit(dwc->usb2_generic_phy);
-+	phy_exit(dwc->usb3_generic_phy);
-+
- err0:
- 	return ret;
- }
-@@ -756,10 +583,82 @@ err0:
- static void dwc3_core_exit(struct dwc3 *dwc)
- {
- 	dwc3_free_scratch_buffers(dwc);
-+	usb_phy_shutdown(dwc->usb2_phy);
-+	usb_phy_shutdown(dwc->usb3_phy);
-+	phy_exit(dwc->usb2_generic_phy);
-+	phy_exit(dwc->usb3_generic_phy);
-+}
-+
-+static int dwc3_core_get_phy(struct dwc3 *dwc)
-+{
-+	struct device		*dev = dwc->dev;
-+	struct device_node	*node = dev->of_node;
-+	int ret;
-+
-+	if (node) {
-+		dwc->usb2_phy = devm_usb_get_phy_by_phandle(dev, "usb-phy", 0);
-+		dwc->usb3_phy = devm_usb_get_phy_by_phandle(dev, "usb-phy", 1);
-+	} else {
-+		dwc->usb2_phy = devm_usb_get_phy(dev, USB_PHY_TYPE_USB2);
-+		dwc->usb3_phy = devm_usb_get_phy(dev, USB_PHY_TYPE_USB3);
-+	}
-+
-+	if (IS_ERR(dwc->usb2_phy)) {
-+		ret = PTR_ERR(dwc->usb2_phy);
-+		if (ret == -ENXIO || ret == -ENODEV) {
-+			dwc->usb2_phy = NULL;
-+		} else if (ret == -EPROBE_DEFER) {
-+			return ret;
-+		} else {
-+			dev_err(dev, "no usb2 phy configured\n");
-+			return ret;
-+		}
-+	}
-+
-+	if (IS_ERR(dwc->usb3_phy)) {
-+		ret = PTR_ERR(dwc->usb3_phy);
-+		if (ret == -ENXIO || ret == -ENODEV) {
-+			dwc->usb3_phy = NULL;
-+		} else if (ret == -EPROBE_DEFER) {
-+			return ret;
-+		} else {
-+			dev_err(dev, "no usb3 phy configured\n");
-+			return ret;
-+		}
-+	}
-+
-+	dwc->usb2_generic_phy = devm_phy_get(dev, "usb2-phy");
-+	if (IS_ERR(dwc->usb2_generic_phy)) {
-+		ret = PTR_ERR(dwc->usb2_generic_phy);
-+		if (ret == -ENOSYS || ret == -ENODEV) {
-+			dwc->usb2_generic_phy = NULL;
-+		} else if (ret == -EPROBE_DEFER) {
-+			return ret;
-+		} else {
-+			dev_err(dev, "no usb2 phy configured\n");
-+			return ret;
-+		}
-+	}
-+
-+	dwc->usb3_generic_phy = devm_phy_get(dev, "usb3-phy");
-+	if (IS_ERR(dwc->usb3_generic_phy)) {
-+		ret = PTR_ERR(dwc->usb3_generic_phy);
-+		if (ret == -ENOSYS || ret == -ENODEV) {
-+			dwc->usb3_generic_phy = NULL;
-+		} else if (ret == -EPROBE_DEFER) {
-+			return ret;
-+		} else {
-+			dev_err(dev, "no usb3 phy configured\n");
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
- }
- 
- static int dwc3_core_init_mode(struct dwc3 *dwc)
- {
-+	struct device *dev = dwc->dev;
- 	int ret;
- 
- 	switch (dwc->dr_mode) {
-@@ -767,7 +666,7 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
- 		ret = dwc3_gadget_init(dwc);
- 		if (ret) {
--			dev_err(dwc->dev, "failed to initialize gadget\n");
-+			dev_err(dev, "failed to initialize gadget\n");
- 			return ret;
- 		}
- 		break;
-@@ -775,7 +674,7 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_HOST);
- 		ret = dwc3_host_init(dwc);
- 		if (ret) {
--			dev_err(dwc->dev, "failed to initialize host\n");
-+			dev_err(dev, "failed to initialize host\n");
- 			return ret;
- 		}
- 		break;
-@@ -783,39 +682,24 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_OTG);
- 		ret = dwc3_host_init(dwc);
- 		if (ret) {
--			dev_err(dwc->dev, "failed to initialize host\n");
-+			dev_err(dev, "failed to initialize host\n");
- 			return ret;
- 		}
- 
- 		ret = dwc3_gadget_init(dwc);
- 		if (ret) {
--			dev_err(dwc->dev, "failed to initialize gadget\n");
-+			dev_err(dev, "failed to initialize gadget\n");
- 			return ret;
- 		}
- 		break;
- 	default:
--		dev_err(dwc->dev,
--			"Unsupported mode of operation %d\n", dwc->dr_mode);
-+		dev_err(dev, "Unsupported mode of operation %d\n", dwc->dr_mode);
- 		return -EINVAL;
- 	}
- 
- 	return 0;
- }
- 
--static void dwc3_gadget_run(struct dwc3 *dwc)
--{
--	dwc3_writel(dwc->regs, DWC3_DCTL, DWC3_DCTL_RUN_STOP);
--	mdelay(100);
--}
--
--static void dwc3_core_stop(struct dwc3 *dwc)
--{
--	u32 reg;
--
--	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
--	dwc3_writel(dwc->regs, DWC3_DCTL, reg & ~(DWC3_DCTL_RUN_STOP));
--}
--
- static void dwc3_core_exit_mode(struct dwc3 *dwc)
- {
- 	switch (dwc->dr_mode) {
-@@ -833,50 +717,74 @@ static void dwc3_core_exit_mode(struct dwc3 *dwc)
- 		/* do nothing */
- 		break;
- 	}
--
--	/*
--	 * switch back to peripheral mode
--	 * This enables the phy to enter idle and then, if enabled, suspend.
--	 */
--	dwc3_set_mode(dwc, DWC3_GCTL_PRTCAP_DEVICE);
--	dwc3_gadget_run(dwc);
- }
- 
- #define DWC3_ALIGN_MASK		(16 - 1)
- 
--/**
-- * dwc3_uboot_init - dwc3 core uboot initialization code
-- * @dwc3_dev: struct dwc3_device containing initialization data
-- *
-- * Entry point for dwc3 driver (equivalent to dwc3_probe in linux
-- * kernel driver). Pointer to dwc3_device should be passed containing
-- * base address and other initialization data. Returns '0' on success and
-- * a negative value on failure.
-- *
-- * Generally called from board_usb_init() implemented in board file.
-- */
--int dwc3_uboot_init(struct dwc3_device *dwc3_dev)
-+static int dwc3_probe(struct platform_device *pdev)
- {
-+	struct device		*dev = &pdev->dev;
-+	struct dwc3_platform_data *pdata = dev_get_platdata(dev);
-+	struct device_node	*node = dev->of_node;
-+	struct resource		*res;
- 	struct dwc3		*dwc;
--	struct device		*dev = NULL;
- 	u8			lpm_nyet_threshold;
- 	u8			tx_de_emphasis;
- 	u8			hird_threshold;
- 
- 	int			ret;
- 
-+	void __iomem		*regs;
- 	void			*mem;
- 
--	mem = devm_kzalloc((struct udevice *)dev,
--			   sizeof(*dwc) + DWC3_ALIGN_MASK, GFP_KERNEL);
-+	mem = devm_kzalloc(dev, sizeof(*dwc) + DWC3_ALIGN_MASK, GFP_KERNEL);
- 	if (!mem)
- 		return -ENOMEM;
- 
- 	dwc = PTR_ALIGN(mem, DWC3_ALIGN_MASK + 1);
- 	dwc->mem = mem;
-+	dwc->dev = dev;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_IRQ, 0);
-+	if (!res) {
-+		dev_err(dev, "missing IRQ\n");
-+		return -ENODEV;
-+	}
-+	dwc->xhci_resources[1].start = res->start;
-+	dwc->xhci_resources[1].end = res->end;
-+	dwc->xhci_resources[1].flags = res->flags;
-+	dwc->xhci_resources[1].name = res->name;
-+
-+	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-+	if (!res) {
-+		dev_err(dev, "missing memory resource\n");
-+		return -ENODEV;
-+	}
-+
-+	dwc->xhci_resources[0].start = res->start;
-+	dwc->xhci_resources[0].end = dwc->xhci_resources[0].start +
-+					DWC3_XHCI_REGS_END;
-+	dwc->xhci_resources[0].flags = res->flags;
-+	dwc->xhci_resources[0].name = res->name;
- 
--	dwc->regs = (void *)(uintptr_t)(dwc3_dev->base +
--					DWC3_GLOBALS_REGS_START);
-+	res->start += DWC3_GLOBALS_REGS_START;
-+
-+	/*
-+	 * Request memory region but exclude xHCI regs,
-+	 * since it will be requested by the xhci-plat driver.
-+	 */
-+	regs = devm_ioremap_resource(dev, res);
-+	if (IS_ERR(regs))
-+		return PTR_ERR(regs);
-+
-+	dwc->regs	= regs;
-+	dwc->regs_size	= resource_size(res);
-+	/*
-+	 * restore res->start back to its original value so that,
-+	 * in case the probe is deferred, we don't end up getting error in
-+	 * request the memory region the next time probe is called.
-+	 */
-+	res->start -= DWC3_GLOBALS_REGS_START;
- 
- 	/* default to highest possible threshold */
- 	lpm_nyet_threshold = 0xff;
-@@ -890,35 +798,73 @@ int dwc3_uboot_init(struct dwc3_device *dwc3_dev)
- 	 */
- 	hird_threshold = 12;
- 
--	dwc->maximum_speed = dwc3_dev->maximum_speed;
--	dwc->has_lpm_erratum = dwc3_dev->has_lpm_erratum;
--	if (dwc3_dev->lpm_nyet_threshold)
--		lpm_nyet_threshold = dwc3_dev->lpm_nyet_threshold;
--	dwc->is_utmi_l1_suspend = dwc3_dev->is_utmi_l1_suspend;
--	if (dwc3_dev->hird_threshold)
--		hird_threshold = dwc3_dev->hird_threshold;
--
--	dwc->needs_fifo_resize = dwc3_dev->tx_fifo_resize;
--	dwc->dr_mode = dwc3_dev->dr_mode;
--
--	dwc->disable_scramble_quirk = dwc3_dev->disable_scramble_quirk;
--	dwc->u2exit_lfps_quirk = dwc3_dev->u2exit_lfps_quirk;
--	dwc->u2ss_inp3_quirk = dwc3_dev->u2ss_inp3_quirk;
--	dwc->req_p1p2p3_quirk = dwc3_dev->req_p1p2p3_quirk;
--	dwc->del_p1p2p3_quirk = dwc3_dev->del_p1p2p3_quirk;
--	dwc->del_phy_power_chg_quirk = dwc3_dev->del_phy_power_chg_quirk;
--	dwc->lfps_filter_quirk = dwc3_dev->lfps_filter_quirk;
--	dwc->rx_detect_poll_quirk = dwc3_dev->rx_detect_poll_quirk;
--	dwc->dis_u3_susphy_quirk = dwc3_dev->dis_u3_susphy_quirk;
--	dwc->dis_u2_susphy_quirk = dwc3_dev->dis_u2_susphy_quirk;
--	dwc->dis_del_phy_power_chg_quirk = dwc3_dev->dis_del_phy_power_chg_quirk;
--	dwc->dis_tx_ipgap_linecheck_quirk = dwc3_dev->dis_tx_ipgap_linecheck_quirk;
--	dwc->dis_enblslpm_quirk = dwc3_dev->dis_enblslpm_quirk;
--	dwc->dis_u2_freeclk_exists_quirk = dwc3_dev->dis_u2_freeclk_exists_quirk;
--
--	dwc->tx_de_emphasis_quirk = dwc3_dev->tx_de_emphasis_quirk;
--	if (dwc3_dev->tx_de_emphasis)
--		tx_de_emphasis = dwc3_dev->tx_de_emphasis;
-+	if (node) {
-+		dwc->maximum_speed = of_usb_get_maximum_speed(node);
-+		dwc->has_lpm_erratum = of_property_read_bool(node,
-+				"snps,has-lpm-erratum");
-+		of_property_read_u8(node, "snps,lpm-nyet-threshold",
-+				&lpm_nyet_threshold);
-+		dwc->is_utmi_l1_suspend = of_property_read_bool(node,
-+				"snps,is-utmi-l1-suspend");
-+		of_property_read_u8(node, "snps,hird-threshold",
-+				&hird_threshold);
-+
-+		dwc->needs_fifo_resize = of_property_read_bool(node,
-+				"tx-fifo-resize");
-+		dwc->dr_mode = of_usb_get_dr_mode(node);
-+
-+		dwc->disable_scramble_quirk = of_property_read_bool(node,
-+				"snps,disable_scramble_quirk");
-+		dwc->u2exit_lfps_quirk = of_property_read_bool(node,
-+				"snps,u2exit_lfps_quirk");
-+		dwc->u2ss_inp3_quirk = of_property_read_bool(node,
-+				"snps,u2ss_inp3_quirk");
-+		dwc->req_p1p2p3_quirk = of_property_read_bool(node,
-+				"snps,req_p1p2p3_quirk");
-+		dwc->del_p1p2p3_quirk = of_property_read_bool(node,
-+				"snps,del_p1p2p3_quirk");
-+		dwc->del_phy_power_chg_quirk = of_property_read_bool(node,
-+				"snps,del_phy_power_chg_quirk");
-+		dwc->lfps_filter_quirk = of_property_read_bool(node,
-+				"snps,lfps_filter_quirk");
-+		dwc->rx_detect_poll_quirk = of_property_read_bool(node,
-+				"snps,rx_detect_poll_quirk");
-+		dwc->dis_u3_susphy_quirk = of_property_read_bool(node,
-+				"snps,dis_u3_susphy_quirk");
-+		dwc->dis_u2_susphy_quirk = of_property_read_bool(node,
-+				"snps,dis_u2_susphy_quirk");
-+
-+		dwc->tx_de_emphasis_quirk = of_property_read_bool(node,
-+				"snps,tx_de_emphasis_quirk");
-+		of_property_read_u8(node, "snps,tx_de_emphasis",
-+				&tx_de_emphasis);
-+	} else if (pdata) {
-+		dwc->maximum_speed = pdata->maximum_speed;
-+		dwc->has_lpm_erratum = pdata->has_lpm_erratum;
-+		if (pdata->lpm_nyet_threshold)
-+			lpm_nyet_threshold = pdata->lpm_nyet_threshold;
-+		dwc->is_utmi_l1_suspend = pdata->is_utmi_l1_suspend;
-+		if (pdata->hird_threshold)
-+			hird_threshold = pdata->hird_threshold;
-+
-+		dwc->needs_fifo_resize = pdata->tx_fifo_resize;
-+		dwc->dr_mode = pdata->dr_mode;
-+
-+		dwc->disable_scramble_quirk = pdata->disable_scramble_quirk;
-+		dwc->u2exit_lfps_quirk = pdata->u2exit_lfps_quirk;
-+		dwc->u2ss_inp3_quirk = pdata->u2ss_inp3_quirk;
-+		dwc->req_p1p2p3_quirk = pdata->req_p1p2p3_quirk;
-+		dwc->del_p1p2p3_quirk = pdata->del_p1p2p3_quirk;
-+		dwc->del_phy_power_chg_quirk = pdata->del_phy_power_chg_quirk;
-+		dwc->lfps_filter_quirk = pdata->lfps_filter_quirk;
-+		dwc->rx_detect_poll_quirk = pdata->rx_detect_poll_quirk;
-+		dwc->dis_u3_susphy_quirk = pdata->dis_u3_susphy_quirk;
-+		dwc->dis_u2_susphy_quirk = pdata->dis_u2_susphy_quirk;
-+
-+		dwc->tx_de_emphasis_quirk = pdata->tx_de_emphasis_quirk;
-+		if (pdata->tx_de_emphasis)
-+			tx_de_emphasis = pdata->tx_de_emphasis;
-+	}
- 
- 	/* default to superspeed if no maximum_speed passed */
- 	if (dwc->maximum_speed == USB_SPEED_UNKNOWN)
-@@ -930,21 +876,35 @@ int dwc3_uboot_init(struct dwc3_device *dwc3_dev)
- 	dwc->hird_threshold = hird_threshold
- 		| (dwc->is_utmi_l1_suspend << 4);
- 
--	dwc->hsphy_mode = dwc3_dev->hsphy_mode;
-+	ret = dwc3_core_get_phy(dwc);
-+	if (ret)
-+		return ret;
- 
--	dwc->index = dwc3_dev->index;
-+	spin_lock_init(&dwc->lock);
-+	platform_set_drvdata(pdev, dwc);
-+
-+	if (!dev->dma_mask) {
-+		dev->dma_mask = dev->parent->dma_mask;
-+		dev->dma_parms = dev->parent->dma_parms;
-+		dma_set_coherent_mask(dev, dev->parent->coherent_dma_mask);
-+	}
-+
-+	pm_runtime_enable(dev);
-+	pm_runtime_get_sync(dev);
-+	pm_runtime_forbid(dev);
- 
- 	dwc3_cache_hwparams(dwc);
- 
- 	ret = dwc3_alloc_event_buffers(dwc, DWC3_EVENT_BUFFERS_SIZE);
- 	if (ret) {
- 		dev_err(dwc->dev, "failed to allocate event buffers\n");
--		return -ENOMEM;
-+		ret = -ENOMEM;
-+		goto err0;
- 	}
- 
--	if (!IS_ENABLED(CONFIG_USB_DWC3_GADGET))
-+	if (IS_ENABLED(CONFIG_USB_DWC3_HOST))
- 		dwc->dr_mode = USB_DR_MODE_HOST;
--	else if (!IS_ENABLED(CONFIG_USB_HOST))
-+	else if (IS_ENABLED(CONFIG_USB_DWC3_GADGET))
- 		dwc->dr_mode = USB_DR_MODE_PERIPHERAL;
- 
- 	if (dwc->dr_mode == USB_DR_MODE_UNKNOWN)
-@@ -952,28 +912,55 @@ int dwc3_uboot_init(struct dwc3_device *dwc3_dev)
- 
- 	ret = dwc3_core_init(dwc);
- 	if (ret) {
--		dev_err(dwc->dev, "failed to initialize core\n");
-+		dev_err(dev, "failed to initialize core\n");
- 		goto err0;
- 	}
- 
-+	usb_phy_set_suspend(dwc->usb2_phy, 0);
-+	usb_phy_set_suspend(dwc->usb3_phy, 0);
-+	ret = phy_power_on(dwc->usb2_generic_phy);
-+	if (ret < 0)
-+		goto err1;
-+
-+	ret = phy_power_on(dwc->usb3_generic_phy);
-+	if (ret < 0)
-+		goto err_usb2phy_power;
-+
- 	ret = dwc3_event_buffers_setup(dwc);
- 	if (ret) {
- 		dev_err(dwc->dev, "failed to setup event buffers\n");
--		goto err1;
-+		goto err_usb3phy_power;
- 	}
- 
- 	ret = dwc3_core_init_mode(dwc);
- 	if (ret)
- 		goto err2;
- 
--	list_add_tail(&dwc->list, &dwc3_list);
-+	ret = dwc3_debugfs_init(dwc);
-+	if (ret) {
-+		dev_err(dev, "failed to initialize debugfs\n");
-+		goto err3;
-+	}
-+
-+	pm_runtime_allow(dev);
- 
- 	return 0;
- 
-+err3:
-+	dwc3_core_exit_mode(dwc);
-+
- err2:
- 	dwc3_event_buffers_cleanup(dwc);
- 
-+err_usb3phy_power:
-+	phy_power_off(dwc->usb3_generic_phy);
-+
-+err_usb2phy_power:
-+	phy_power_off(dwc->usb2_generic_phy);
-+
- err1:
-+	usb_phy_set_suspend(dwc->usb2_phy, 1);
-+	usb_phy_set_suspend(dwc->usb3_phy, 1);
- 	dwc3_core_exit(dwc);
- 
- err0:
-@@ -982,276 +969,151 @@ err0:
- 	return ret;
- }
- 
--/**
-- * dwc3_uboot_exit - dwc3 core uboot cleanup code
-- * @index: index of this controller
-- *
-- * Performs cleanup of memory allocated in dwc3_uboot_init and other misc
-- * cleanups (equivalent to dwc3_remove in linux). index of _this_ controller
-- * should be passed and should match with the index passed in
-- * dwc3_device during init.
-- *
-- * Generally called from board file.
-- */
--void dwc3_uboot_exit(int index)
-+static int dwc3_remove(struct platform_device *pdev)
- {
--	struct dwc3 *dwc;
--
--	list_for_each_entry(dwc, &dwc3_list, list) {
--		if (dwc->index != index)
--			continue;
-+	struct dwc3	*dwc = platform_get_drvdata(pdev);
- 
--		dwc3_core_exit_mode(dwc);
--		dwc3_event_buffers_cleanup(dwc);
--		dwc3_free_event_buffers(dwc);
--		dwc3_core_exit(dwc);
--		list_del(&dwc->list);
--		kfree(dwc->mem);
--		break;
--	}
--}
--
--MODULE_ALIAS("platform:dwc3");
--MODULE_AUTHOR("Felipe Balbi <balbi@ti.com>");
--MODULE_LICENSE("GPL v2");
--MODULE_DESCRIPTION("DesignWare USB3 DRD Controller Driver");
--
--#if !CONFIG_IS_ENABLED(DM_USB_GADGET)
--__weak int dwc3_uboot_interrupt_status(struct udevice *dev)
--{
--	return 1;
--}
--
--/**
-- * dm_usb_gadget_handle_interrupts - handle dwc3 core interrupt
-- * @dev: device of this controller
-- *
-- * Invokes dwc3 gadget interrupts.
-- *
-- * Generally called from board file.
-- */
--int dm_usb_gadget_handle_interrupts(struct udevice *dev)
--{
--	struct dwc3 *dwc = NULL;
-+	dwc3_debugfs_exit(dwc);
-+	dwc3_core_exit_mode(dwc);
-+	dwc3_event_buffers_cleanup(dwc);
-+	dwc3_free_event_buffers(dwc);
- 
--	if (!dwc3_uboot_interrupt_status(dev))
--		return 0;
-+	usb_phy_set_suspend(dwc->usb2_phy, 1);
-+	usb_phy_set_suspend(dwc->usb3_phy, 1);
-+	phy_power_off(dwc->usb2_generic_phy);
-+	phy_power_off(dwc->usb3_generic_phy);
- 
--	list_for_each_entry(dwc, &dwc3_list, list) {
--		if (dwc->dev != dev)
--			continue;
-+	dwc3_core_exit(dwc);
- 
--		dwc3_gadget_uboot_handle_interrupt(dwc);
--		break;
--	}
-+	pm_runtime_put_sync(&pdev->dev);
-+	pm_runtime_disable(&pdev->dev);
- 
- 	return 0;
- }
--#endif
- 
--#if CONFIG_IS_ENABLED(PHY) && CONFIG_IS_ENABLED(DM_USB)
--int dwc3_setup_phy(struct udevice *dev, struct phy_bulk *phys)
-+#ifdef CONFIG_PM_SLEEP
-+static int dwc3_suspend(struct device *dev)
- {
--	int ret;
--
--	ret = generic_phy_get_bulk(dev, phys);
--	if (ret)
--		return ret;
-+	struct dwc3	*dwc = dev_get_drvdata(dev);
-+	unsigned long	flags;
- 
--	ret = generic_phy_init_bulk(phys);
--	if (ret)
--		return ret;
-+	spin_lock_irqsave(&dwc->lock, flags);
- 
--	ret = generic_phy_power_on_bulk(phys);
--	if (ret)
--		generic_phy_exit_bulk(phys);
-+	switch (dwc->dr_mode) {
-+	case USB_DR_MODE_PERIPHERAL:
-+	case USB_DR_MODE_OTG:
-+		dwc3_gadget_suspend(dwc);
-+		/* FALLTHROUGH */
-+	case USB_DR_MODE_HOST:
-+	default:
-+		dwc3_event_buffers_cleanup(dwc);
-+		break;
-+	}
- 
--	return ret;
--}
-+	dwc->gctl = dwc3_readl(dwc->regs, DWC3_GCTL);
-+	spin_unlock_irqrestore(&dwc->lock, flags);
- 
--int dwc3_shutdown_phy(struct udevice *dev, struct phy_bulk *phys)
--{
--	int ret;
-+	usb_phy_shutdown(dwc->usb3_phy);
-+	usb_phy_shutdown(dwc->usb2_phy);
-+	phy_exit(dwc->usb2_generic_phy);
-+	phy_exit(dwc->usb3_generic_phy);
- 
--	ret = generic_phy_power_off_bulk(phys);
--	ret |= generic_phy_exit_bulk(phys);
--	return ret;
-+	return 0;
- }
--#endif
- 
--#if CONFIG_IS_ENABLED(DM_USB)
--void dwc3_of_parse(struct dwc3 *dwc)
-+static int dwc3_resume(struct device *dev)
- {
--	const u8 *tmp;
--	struct udevice *dev = dwc->dev;
--	u8 lpm_nyet_threshold;
--	u8 tx_de_emphasis;
--	u8 hird_threshold;
--	u32 val;
--	int i;
-+	struct dwc3	*dwc = dev_get_drvdata(dev);
-+	unsigned long	flags;
-+	int		ret;
- 
--	/* default to highest possible threshold */
--	lpm_nyet_threshold = 0xff;
--
--	/* default to -3.5dB de-emphasis */
--	tx_de_emphasis = 1;
--
--	/*
--	 * default to assert utmi_sleep_n and use maximum allowed HIRD
--	 * threshold value of 0b1100
--	 */
--	hird_threshold = 12;
--
--	dwc->hsphy_mode = usb_get_phy_mode(dev_ofnode(dev));
--
--	dwc->has_lpm_erratum = dev_read_bool(dev,
--				"snps,has-lpm-erratum");
--	tmp = dev_read_u8_array_ptr(dev, "snps,lpm-nyet-threshold", 1);
--	if (tmp)
--		lpm_nyet_threshold = *tmp;
--
--	dwc->is_utmi_l1_suspend = dev_read_bool(dev,
--				"snps,is-utmi-l1-suspend");
--	tmp = dev_read_u8_array_ptr(dev, "snps,hird-threshold", 1);
--	if (tmp)
--		hird_threshold = *tmp;
--
--	dwc->disable_scramble_quirk = dev_read_bool(dev,
--				"snps,disable_scramble_quirk");
--	dwc->u2exit_lfps_quirk = dev_read_bool(dev,
--				"snps,u2exit_lfps_quirk");
--	dwc->u2ss_inp3_quirk = dev_read_bool(dev,
--				"snps,u2ss_inp3_quirk");
--	dwc->req_p1p2p3_quirk = dev_read_bool(dev,
--				"snps,req_p1p2p3_quirk");
--	dwc->del_p1p2p3_quirk = dev_read_bool(dev,
--				"snps,del_p1p2p3_quirk");
--	dwc->del_phy_power_chg_quirk = dev_read_bool(dev,
--				"snps,del_phy_power_chg_quirk");
--	dwc->lfps_filter_quirk = dev_read_bool(dev,
--				"snps,lfps_filter_quirk");
--	dwc->rx_detect_poll_quirk = dev_read_bool(dev,
--				"snps,rx_detect_poll_quirk");
--	dwc->dis_u3_susphy_quirk = dev_read_bool(dev,
--				"snps,dis_u3_susphy_quirk");
--	dwc->dis_u2_susphy_quirk = dev_read_bool(dev,
--				"snps,dis_u2_susphy_quirk");
--	dwc->dis_del_phy_power_chg_quirk = dev_read_bool(dev,
--				"snps,dis-del-phy-power-chg-quirk");
--	dwc->dis_tx_ipgap_linecheck_quirk = dev_read_bool(dev,
--				"snps,dis-tx-ipgap-linecheck-quirk");
--	dwc->dis_enblslpm_quirk = dev_read_bool(dev,
--				"snps,dis_enblslpm_quirk");
--	dwc->dis_u2_freeclk_exists_quirk = dev_read_bool(dev,
--				"snps,dis-u2-freeclk-exists-quirk");
--	dwc->tx_de_emphasis_quirk = dev_read_bool(dev,
--				"snps,tx_de_emphasis_quirk");
--	tmp = dev_read_u8_array_ptr(dev, "snps,tx_de_emphasis", 1);
--	if (tmp)
--		tx_de_emphasis = *tmp;
--
--	dwc->lpm_nyet_threshold = lpm_nyet_threshold;
--	dwc->tx_de_emphasis = tx_de_emphasis;
--
--	dwc->hird_threshold = hird_threshold
--		| (dwc->is_utmi_l1_suspend << 4);
--
--	dev_read_u32(dev, "snps,quirk-frame-length-adjustment", &dwc->fladj);
--
--	/*
--	 * Handle property "snps,incr-burst-type-adjustment".
--	 * Get the number of value from this property:
--	 * result <= 0, means this property is not supported.
--	 * result = 1, means INCRx burst mode supported.
--	 * result > 1, means undefined length burst mode supported.
--	 */
--	dwc->incrx_mode = INCRX_BURST_MODE;
--	dwc->incrx_size = 0;
--	for (i = 0; i < 8; i++) {
--		if (dev_read_u32_index(dev, "snps,incr-burst-type-adjustment",
--				       i, &val))
--			break;
--
--		dwc->incrx_mode = INCRX_UNDEF_LENGTH_BURST_MODE;
--		dwc->incrx_size = max(dwc->incrx_size, val);
--	}
--}
--
--int dwc3_init(struct dwc3 *dwc)
--{
--	int ret;
--	u32 reg;
-+	usb_phy_init(dwc->usb3_phy);
-+	usb_phy_init(dwc->usb2_phy);
-+	ret = phy_init(dwc->usb2_generic_phy);
-+	if (ret < 0)
-+		return ret;
- 
--	dwc3_cache_hwparams(dwc);
-+	ret = phy_init(dwc->usb3_generic_phy);
-+	if (ret < 0)
-+		goto err_usb2phy_init;
- 
--	ret = dwc3_alloc_event_buffers(dwc, DWC3_EVENT_BUFFERS_SIZE);
--	if (ret) {
--		dev_err(dwc->dev, "failed to allocate event buffers\n");
--		return -ENOMEM;
--	}
-+	spin_lock_irqsave(&dwc->lock, flags);
- 
--	ret = dwc3_core_init(dwc);
--	if (ret) {
--		dev_err(dwc->dev, "failed to initialize core\n");
--		goto core_fail;
--	}
-+	dwc3_event_buffers_setup(dwc);
-+	dwc3_writel(dwc->regs, DWC3_GCTL, dwc->gctl);
- 
--	ret = dwc3_event_buffers_setup(dwc);
--	if (ret) {
--		dev_err(dwc->dev, "failed to setup event buffers\n");
--		goto event_fail;
-+	switch (dwc->dr_mode) {
-+	case USB_DR_MODE_PERIPHERAL:
-+	case USB_DR_MODE_OTG:
-+		dwc3_gadget_resume(dwc);
-+		/* FALLTHROUGH */
-+	case USB_DR_MODE_HOST:
-+	default:
-+		/* do nothing */
-+		break;
- 	}
- 
--	if (dwc->revision >= DWC3_REVISION_250A) {
--		reg = dwc3_readl(dwc->regs, DWC3_GUCTL1);
-+	spin_unlock_irqrestore(&dwc->lock, flags);
- 
--		/*
--		 * Enable hardware control of sending remote wakeup
--		 * in HS when the device is in the L1 state.
--		 */
--		if (dwc->revision >= DWC3_REVISION_290A)
--			reg |= DWC3_GUCTL1_DEV_L1_EXIT_BY_HW;
-+	pm_runtime_disable(dev);
-+	pm_runtime_set_active(dev);
-+	pm_runtime_enable(dev);
- 
--		if (dwc->dis_tx_ipgap_linecheck_quirk)
--			reg |= DWC3_GUCTL1_TX_IPGAP_LINECHECK_DIS;
-+	return 0;
- 
--		dwc3_writel(dwc->regs, DWC3_GUCTL1, reg);
--	}
-+err_usb2phy_init:
-+	phy_exit(dwc->usb2_generic_phy);
- 
--	if (dwc->dr_mode == USB_DR_MODE_HOST ||
--	    dwc->dr_mode == USB_DR_MODE_OTG) {
--		reg = dwc3_readl(dwc->regs, DWC3_GUCTL);
-+	return ret;
-+}
- 
--		reg |= DWC3_GUCTL_HSTINAUTORETRY;
-+static const struct dev_pm_ops dwc3_dev_pm_ops = {
-+	SET_SYSTEM_SLEEP_PM_OPS(dwc3_suspend, dwc3_resume)
-+};
- 
--		dwc3_writel(dwc->regs, DWC3_GUCTL, reg);
--	}
-+#define DWC3_PM_OPS	&(dwc3_dev_pm_ops)
-+#else
-+#define DWC3_PM_OPS	NULL
-+#endif
- 
--	ret = dwc3_core_init_mode(dwc);
--	if (ret)
--		goto mode_fail;
-+#ifdef CONFIG_OF
-+static const struct of_device_id of_dwc3_match[] = {
-+	{
-+		.compatible = "snps,dwc3"
-+	},
-+	{
-+		.compatible = "synopsys,dwc3"
-+	},
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(of, of_dwc3_match);
-+#endif
- 
--	return 0;
-+#ifdef CONFIG_ACPI
- 
--mode_fail:
--	dwc3_event_buffers_cleanup(dwc);
-+#define ACPI_ID_INTEL_BSW	"808622B7"
- 
--event_fail:
--	dwc3_core_exit(dwc);
-+static const struct acpi_device_id dwc3_acpi_match[] = {
-+	{ ACPI_ID_INTEL_BSW, 0 },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(acpi, dwc3_acpi_match);
-+#endif
- 
--core_fail:
--	dwc3_free_event_buffers(dwc);
-+static struct platform_driver dwc3_driver = {
-+	.probe		= dwc3_probe,
-+	.remove		= dwc3_remove,
-+	.driver		= {
-+		.name	= "dwc3",
-+		.of_match_table	= of_match_ptr(of_dwc3_match),
-+		.acpi_match_table = ACPI_PTR(dwc3_acpi_match),
-+		.pm	= DWC3_PM_OPS,
-+	},
-+};
- 
--	return ret;
--}
-+module_platform_driver(dwc3_driver);
- 
--void dwc3_remove(struct dwc3 *dwc)
--{
--	dwc3_core_exit_mode(dwc);
--	dwc3_event_buffers_cleanup(dwc);
--	dwc3_free_event_buffers(dwc);
--	dwc3_core_stop(dwc);
--	dwc3_core_exit(dwc);
--	kfree(dwc->mem);
--}
--#endif
-+MODULE_ALIAS("platform:dwc3");
-+MODULE_AUTHOR("Felipe Balbi <balbi@ti.com>");
-+MODULE_LICENSE("GPL v2");
-+MODULE_DESCRIPTION("DesignWare USB3 DRD Controller Driver");
-diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index cdbfdce76bb7..4bb9aa696ede 100644
---- a/drivers/usb/dwc3/core.h
-+++ b/drivers/usb/dwc3/core.h
-@@ -1,28 +1,37 @@
--/* SPDX-License-Identifier: GPL-2.0 */
- /**
-  * core.h - DesignWare USB3 DRD Core Header
-  *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/core.h) and ported
-- * to uboot.
-- *
-- * commit 460d098cb6 : usb: dwc3: make HIRD threshold configurable
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-  */
- 
- #ifndef __DRIVERS_USB_DWC3_CORE_H
- #define __DRIVERS_USB_DWC3_CORE_H
- 
--#include <linux/bitops.h>
-+#include <linux/device.h>
-+#include <linux/spinlock.h>
- #include <linux/ioport.h>
-+#include <linux/list.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/mm.h>
-+#include <linux/debugfs.h>
- 
- #include <linux/usb/ch9.h>
-+#include <linux/usb/gadget.h>
- #include <linux/usb/otg.h>
--#include <linux/usb/phy.h>
-+
-+#include <linux/phy/phy.h>
- 
- #define DWC3_MSG_MAX	500
- 
-@@ -56,7 +65,6 @@
- #define DWC3_GEVNTCOUNT_MASK	0xfffc
- #define DWC3_GSNPSID_MASK	0xffff0000
- #define DWC3_GSNPSREV_MASK	0xffff
--#define DWC3_GSNPS_ID(p)	(((p) & DWC3_GSNPSID_MASK) >> 16)
- 
- /* DWC3 registers memory space boundries */
- #define DWC3_XHCI_REGS_START		0x0
-@@ -76,7 +84,6 @@
- #define DWC3_GCTL		0xc110
- #define DWC3_GEVTEN		0xc114
- #define DWC3_GSTS		0xc118
--#define DWC3_GUCTL1		0xc11c
- #define DWC3_GSNPSID		0xc120
- #define DWC3_GGPIO		0xc124
- #define DWC3_GUID		0xc128
-@@ -100,9 +107,6 @@
- #define DWC3_GPRTBIMAP_FS0	0xc188
- #define DWC3_GPRTBIMAP_FS1	0xc18c
- 
--#define DWC3_VER_NUMBER		0xc1a0
--#define DWC3_VER_TYPE		0xc1a4
--
- #define DWC3_GUSB2PHYCFG(n)	(0xc200 + (n * 0x04))
- #define DWC3_GUSB2I2CCTL(n)	(0xc240 + (n * 0x04))
- 
-@@ -119,7 +123,6 @@
- #define DWC3_GEVNTCOUNT(n)	(0xc40c + (n * 0x10))
- 
- #define DWC3_GHWPARAMS8		0xc600
--#define DWC3_GFLADJ		0xc630
- 
- /* Device Registers */
- #define DWC3_DCFG		0xc700
-@@ -143,17 +146,6 @@
- 
- /* Bit fields */
- 
--/* Global SoC Bus Configuration INCRx Register 0 */
--#define DWC3_GSBUSCFG0_INCR256BRSTENA	(1 << 7) /* INCR256 burst */
--#define DWC3_GSBUSCFG0_INCR128BRSTENA	(1 << 6) /* INCR128 burst */
--#define DWC3_GSBUSCFG0_INCR64BRSTENA	(1 << 5) /* INCR64 burst */
--#define DWC3_GSBUSCFG0_INCR32BRSTENA	(1 << 4) /* INCR32 burst */
--#define DWC3_GSBUSCFG0_INCR16BRSTENA	(1 << 3) /* INCR16 burst */
--#define DWC3_GSBUSCFG0_INCR8BRSTENA	(1 << 2) /* INCR8 burst */
--#define DWC3_GSBUSCFG0_INCR4BRSTENA	(1 << 1) /* INCR4 burst */
--#define DWC3_GSBUSCFG0_INCRBRSTENA	(1 << 0) /* undefined length enable */
--#define DWC3_GSBUSCFG0_INCRBRST_MASK	0xff
--
- /* Global Configuration Register */
- #define DWC3_GCTL_PWRDNSCALE(n)	((n) << 19)
- #define DWC3_GCTL_U2RSTECN	(1 << 16)
-@@ -178,26 +170,9 @@
- #define DWC3_GCTL_GBLHIBERNATIONEN	(1 << 1)
- #define DWC3_GCTL_DSBLCLKGTNG		(1 << 0)
- 
--/* Global User Control Register */
--#define DWC3_GUCTL_HSTINAUTORETRY	BIT(14)
--
--/* Global User Control 1 Register */
--#define DWC3_GUCTL1_TX_IPGAP_LINECHECK_DIS	BIT(28)
--#define DWC3_GUCTL1_DEV_L1_EXIT_BY_HW	BIT(24)
--
- /* Global USB2 PHY Configuration Register */
- #define DWC3_GUSB2PHYCFG_PHYSOFTRST	(1 << 31)
--#define DWC3_GUSB2PHYCFG_U2_FREECLK_EXISTS	(1 << 30)
- #define DWC3_GUSB2PHYCFG_SUSPHY		(1 << 6)
--#define DWC3_GUSB2PHYCFG_ENBLSLPM	(1 << 8)
--#define DWC3_GUSB2PHYCFG_PHYIF(n)	((n) << 3)
--#define DWC3_GUSB2PHYCFG_PHYIF_MASK	DWC3_GUSB2PHYCFG_PHYIF(1)
--#define DWC3_GUSB2PHYCFG_USBTRDTIM(n)	((n) << 10)
--#define DWC3_GUSB2PHYCFG_USBTRDTIM_MASK	DWC3_GUSB2PHYCFG_USBTRDTIM(0xf)
--#define USBTRDTIM_UTMI_8_BIT		9
--#define USBTRDTIM_UTMI_16_BIT		5
--#define UTMI_PHYIF_16_BIT		1
--#define UTMI_PHYIF_8_BIT		0
- 
- /* Global USB3 PIPE Control Register */
- #define DWC3_GUSB3PIPECTL_PHYSOFTRST	(1 << 31)
-@@ -249,17 +224,6 @@
- /* Global HWPARAMS6 Register */
- #define DWC3_GHWPARAMS6_EN_FPGA			(1 << 7)
- 
--/* Global Frame Length Adjustment Register */
--#define DWC3_GFLADJ_30MHZ_SDBND_SEL		(1 << 7)
--#define DWC3_GFLADJ_30MHZ_MASK			0x3f
--#define DWC3_GFLADJ_REFCLK_FLADJ_MASK		GENMASK(21, 8)
--#define DWC3_GFLADJ_240MHZDECR			GENMASK(30, 24)
--#define DWC3_GFLADJ_240MHZDECR_PLS1		BIT(31)
--
--/* Global User Control Register*/
--#define DWC3_GUCTL_REFCLKPER_MASK		0xffc00000
--#define DWC3_GUCTL_REFCLKPER_SEL		22
--
- /* Device Configuration Register */
- #define DWC3_DCFG_DEVADDR(addr)	((addr) << 3)
- #define DWC3_DCFG_DEVADDR_MASK	DWC3_DCFG_DEVADDR(0x7f)
-@@ -409,8 +373,6 @@
- #define DWC3_DEPCMD_SETTRANSFRESOURCE	(0x02 << 0)
- #define DWC3_DEPCMD_SETEPCONFIG		(0x01 << 0)
- 
--#define DWC3_DEPCMD_CMD(x)		((x) & 0xf)
--
- /* The EP number goes 0..31 so ep0 is always out and ep1 is always in */
- #define DWC3_DALEPENA_EP(n)		(1 << n)
- 
-@@ -440,7 +402,7 @@ struct dwc3_event_buffer {
- 	unsigned int		count;
- 	unsigned int		flags;
- 
--#define DWC3_EVENT_PENDING	(1UL << 0)
-+#define DWC3_EVENT_PENDING	BIT(0)
- 
- 	dma_addr_t		dma;
- 
-@@ -674,7 +636,6 @@ struct dwc3_scratchpad_array {
-  * @ep0_trb: dma address of ep0_trb
-  * @ep0_usb_req: dummy req used while handling STD USB requests
-  * @ep0_bounce_addr: dma address of ep0_bounce
-- * @setup_buf_addr: dma address of setup_buf
-  * @scratch_addr: dma address of scratchbuf
-  * @lock: for synchronizing
-  * @dev: pointer to our struct device
-@@ -682,21 +643,18 @@ struct dwc3_scratchpad_array {
-  * @event_buffer_list: a list of event buffers
-  * @gadget: device side representation of the peripheral controller
-  * @gadget_driver: pointer to the gadget driver
-- * @ref_clk: reference clock
-  * @regs: base address for our registers
-  * @regs_size: address space size
-- * @ref_clk_per: reference clock period configuration
-  * @nr_scratch: number of scratch buffers
-  * @num_event_buffers: calculated number of event buffers
-  * @u1u2: only used on revisions <1.83a for workaround
-  * @maximum_speed: maximum speed requested (mainly for testing purposes)
-- * @ip: controller's ID
-  * @revision: revision register contents
-- * @version_type: VERSIONTYPE register contents, a sub release of a revision
-  * @dr_mode: requested mode of operation
-- * @hsphy_mode: UTMI phy mode, one of following:
-- *		- USBPHY_INTERFACE_MODE_UTMI
-- *		- USBPHY_INTERFACE_MODE_UTMIW
-+ * @usb2_phy: pointer to USB2 PHY
-+ * @usb3_phy: pointer to USB3 PHY
-+ * @usb2_generic_phy: pointer to USB2 PHY
-+ * @usb3_generic_phy: pointer to USB3 PHY
-  * @dcfg: saved contents of DCFG register
-  * @gctl: saved contents of GCTL register
-  * @isoch_delay: wValue from Set Isochronous Delay request;
-@@ -725,8 +683,8 @@ struct dwc3_scratchpad_array {
-  * @has_lpm_erratum: true when core was configured with LPM Erratum. Note that
-  *			there's now way for software to detect this in runtime.
-  * @is_utmi_l1_suspend: the core asserts output signal
-- *	0	- utmi_sleep_n
-- *	1	- utmi_l1_suspend_n
-+ * 	0	- utmi_sleep_n
-+ * 	1	- utmi_l1_suspend_n
-  * @is_selfpowered: true when we are selfpowered
-  * @is_fpga: true when we are using the FPGA board
-  * @needs_fifo_resize: not all users might want fifo resizing, flag it
-@@ -747,12 +705,10 @@ struct dwc3_scratchpad_array {
-  * @dis_u2_susphy_quirk: set if we disable usb2 suspend phy
-  * @tx_de_emphasis_quirk: set if we enable Tx de-emphasis quirk
-  * @tx_de_emphasis: Tx de-emphasis value
-- *	0	- -6dB de-emphasis
-- *	1	- -3.5dB de-emphasis
-- *	2	- No de-emphasis
-- *	3	- Reserved
-- * @index: index of _this_ controller
-- * @list: to maintain the list of dwc3 controllers
-+ * 	0	- -6dB de-emphasis
-+ * 	1	- -3.5dB de-emphasis
-+ * 	2	- No de-emphasis
-+ * 	3	- Reserved
-  */
- struct dwc3 {
- 	struct usb_ctrlrequest	*ctrl_req;
-@@ -764,17 +720,12 @@ struct dwc3 {
- 	dma_addr_t		ep0_trb_addr;
- 	dma_addr_t		ep0_bounce_addr;
- 	dma_addr_t		scratch_addr;
--	dma_addr_t		setup_buf_addr;
- 	struct dwc3_request	ep0_usb_req;
- 
- 	/* device lock */
- 	spinlock_t		lock;
- 
--#if defined(__UBOOT__) && CONFIG_IS_ENABLED(DM_USB)
--	struct udevice		*dev;
--#else
- 	struct device		*dev;
--#endif
- 
- 	struct platform_device	*xhci;
- 	struct resource		xhci_resources[DWC3_XHCI_RESOURCES_NUM];
-@@ -785,13 +736,16 @@ struct dwc3 {
- 	struct usb_gadget	gadget;
- 	struct usb_gadget_driver *gadget_driver;
- 
--	struct clk		*ref_clk;
-+	struct usb_phy		*usb2_phy;
-+	struct usb_phy		*usb3_phy;
-+
-+	struct phy		*usb2_generic_phy;
-+	struct phy		*usb3_generic_phy;
- 
- 	void __iomem		*regs;
- 	size_t			regs_size;
- 
- 	enum usb_dr_mode	dr_mode;
--	enum usb_phy_interface	hsphy_mode;
- 
- 	/* used for suspend/resume */
- 	u32			dcfg;
-@@ -801,13 +755,6 @@ struct dwc3 {
- 	u32			num_event_buffers;
- 	u32			u1u2;
- 	u32			maximum_speed;
--
--	u32			ip;
--
--#define DWC3_IP			0x5533
--#define DWC31_IP		0x3331
--#define DWC32_IP		0x3332
--
- 	u32			revision;
- 
- #define DWC3_REVISION_173A	0x5533173a
-@@ -829,33 +776,6 @@ struct dwc3 {
- #define DWC3_REVISION_260A	0x5533260a
- #define DWC3_REVISION_270A	0x5533270a
- #define DWC3_REVISION_280A	0x5533280a
--#define DWC3_REVISION_290A	0x5533290a
--#define DWC3_REVISION_300A	0x5533300a
--#define DWC3_REVISION_310A	0x5533310a
--#define DWC3_REVISION_320A	0x5533320a
--#define DWC3_REVISION_330A	0x5533330a
--
--#define DWC31_REVISION_ANY	0x0
--#define DWC31_REVISION_110A	0x3131302a
--#define DWC31_REVISION_120A	0x3132302a
--#define DWC31_REVISION_160A	0x3136302a
--#define DWC31_REVISION_170A	0x3137302a
--#define DWC31_REVISION_180A	0x3138302a
--#define DWC31_REVISION_190A	0x3139302a
--#define DWC31_REVISION_200A	0x3230302a
--
--#define DWC32_REVISION_ANY	0x0
--#define DWC32_REVISION_100A	0x3130302a
--
--	u32			version_type;
--
--#define DWC31_VERSIONTYPE_ANY		0x0
--#define DWC31_VERSIONTYPE_EA01		0x65613031
--#define DWC31_VERSIONTYPE_EA02		0x65613032
--#define DWC31_VERSIONTYPE_EA03		0x65613033
--#define DWC31_VERSIONTYPE_EA04		0x65613034
--#define DWC31_VERSIONTYPE_EA05		0x65613035
--#define DWC31_VERSIONTYPE_EA06		0x65613036
- 
- 	enum dwc3_ep0_next	ep0_next_event;
- 	enum dwc3_ep0_state	ep0state;
-@@ -882,10 +802,6 @@ struct dwc3 {
- 	u8			test_mode_nr;
- 	u8			lpm_nyet_threshold;
- 	u8			hird_threshold;
--	u32			fladj;
--	u32			ref_clk_per;
--	u8			incrx_mode;
--	u32			incrx_size;
- 
- 	unsigned		delayed_status:1;
- 	unsigned		ep0_bounced:1;
-@@ -912,20 +828,11 @@ struct dwc3 {
- 	unsigned		rx_detect_poll_quirk:1;
- 	unsigned		dis_u3_susphy_quirk:1;
- 	unsigned		dis_u2_susphy_quirk:1;
--	unsigned		dis_del_phy_power_chg_quirk:1;
--	unsigned		dis_tx_ipgap_linecheck_quirk:1;
--	unsigned		dis_enblslpm_quirk:1;
--	unsigned		dis_u2_freeclk_exists_quirk:1;
- 
- 	unsigned		tx_de_emphasis_quirk:1;
- 	unsigned		tx_de_emphasis:2;
--	int			index;
--	struct list_head        list;
- };
- 
--#define INCRX_BURST_MODE 0
--#define INCRX_UNDEF_LENGTH_BURST_MODE 1
--
- /* -------------------------------------------------------------------------- */
- 
- /* -------------------------------------------------------------------------- */
-@@ -943,30 +850,6 @@ struct dwc3_event_type {
- #define DWC3_DEPEVT_STREAMEVT		0x06
- #define DWC3_DEPEVT_EPCMDCMPLT		0x07
- 
--/**
-- * dwc3_ep_event_string - returns event name
-- * @event: then event code
-- */
--static inline const char *dwc3_ep_event_string(u8 event)
--{
--	switch (event) {
--	case DWC3_DEPEVT_XFERCOMPLETE:
--		return "Transfer Complete";
--	case DWC3_DEPEVT_XFERINPROGRESS:
--		return "Transfer In-Progress";
--	case DWC3_DEPEVT_XFERNOTREADY:
--		return "Transfer Not Ready";
--	case DWC3_DEPEVT_RXTXFIFOEVT:
--		return "FIFO";
--	case DWC3_DEPEVT_STREAMEVT:
--		return "Stream";
--	case DWC3_DEPEVT_EPCMDCMPLT:
--		return "Endpoint Command Complete";
--	}
--
--	return "UNKNOWN";
--}
--
- /**
-  * struct dwc3_event_depvt - Device Endpoint Events
-  * @one_bit: indicates this is an endpoint event (not used)
-@@ -1096,38 +979,20 @@ struct dwc3_gadget_ep_cmd_params {
- #define DWC3_HAS_OTG			BIT(3)
- 
- /* prototypes */
-+void dwc3_set_mode(struct dwc3 *dwc, u32 mode);
- int dwc3_gadget_resize_tx_fifos(struct dwc3 *dwc);
--void dwc3_of_parse(struct dwc3 *dwc);
--int dwc3_init(struct dwc3 *dwc);
--void dwc3_remove(struct dwc3 *dwc);
--
--#define DWC3_IP_IS(_ip)							\
--	(dwc->ip == _ip##_IP)
--
--#define DWC3_VER_IS(_ip, _ver)						\
--	(DWC3_IP_IS(_ip) && dwc->revision == _ip##_REVISION_##_ver)
--
--#define DWC3_VER_IS_PRIOR(_ip, _ver)					\
--	(DWC3_IP_IS(_ip) && dwc->revision < _ip##_REVISION_##_ver)
--
--#define DWC3_VER_IS_WITHIN(_ip, _from, _to)				\
--	(DWC3_IP_IS(_ip) &&						\
--	 dwc->revision >= _ip##_REVISION_##_from &&			\
--	 (!(_ip##_REVISION_##_to) ||					\
--	  dwc->revision <= _ip##_REVISION_##_to))
--
--#define DWC3_VER_TYPE_IS_WITHIN(_ip, _ver, _from, _to)			\
--	(DWC3_VER_IS(_ip, _ver) &&					\
--	 dwc->version_type >= _ip##_VERSIONTYPE_##_from &&		\
--	 (!(_ip##_VERSIONTYPE_##_to) ||					\
--	  dwc->version_type <= _ip##_VERSIONTYPE_##_to))
- 
-+#if IS_ENABLED(CONFIG_USB_DWC3_HOST) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
-+int dwc3_host_init(struct dwc3 *dwc);
-+void dwc3_host_exit(struct dwc3 *dwc);
-+#else
- static inline int dwc3_host_init(struct dwc3 *dwc)
- { return 0; }
- static inline void dwc3_host_exit(struct dwc3 *dwc)
- { }
-+#endif
- 
--#ifdef CONFIG_USB_DWC3_GADGET
-+#if IS_ENABLED(CONFIG_USB_DWC3_GADGET) || IS_ENABLED(CONFIG_USB_DWC3_DUAL_ROLE)
- int dwc3_gadget_init(struct dwc3 *dwc);
- void dwc3_gadget_exit(struct dwc3 *dwc);
- int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode);
-@@ -1157,4 +1022,20 @@ static inline int dwc3_send_gadget_generic_command(struct dwc3 *dwc,
- { return 0; }
- #endif
- 
-+/* power management interface */
-+#if !IS_ENABLED(CONFIG_USB_DWC3_HOST)
-+int dwc3_gadget_suspend(struct dwc3 *dwc);
-+int dwc3_gadget_resume(struct dwc3 *dwc);
-+#else
-+static inline int dwc3_gadget_suspend(struct dwc3 *dwc)
-+{
-+	return 0;
-+}
-+
-+static inline int dwc3_gadget_resume(struct dwc3 *dwc)
-+{
-+	return 0;
-+}
-+#endif /* !IS_ENABLED(CONFIG_USB_DWC3_HOST) */
-+
- #endif /* __DRIVERS_USB_DWC3_CORE_H */
-diff --git a/drivers/usb/dwc3/debug.c b/drivers/usb/dwc3/debug.c
-new file mode 100644
-index 000000000000..0be6885bc370
---- /dev/null
-+++ b/drivers/usb/dwc3/debug.c
-@@ -0,0 +1,32 @@
-+/**
-+ * debug.c - DesignWare USB3 DRD Controller Debug/Trace Support
-+ *
-+ * Copyright (C) 2014 Texas Instruments Incorporated - http://www.ti.com
-+ *
-+ * Author: Felipe Balbi <balbi@ti.com>
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ */
-+
-+#include "debug.h"
-+
-+void dwc3_trace(void (*trace)(struct va_format *), const char *fmt, ...)
-+{
-+	struct va_format vaf;
-+	va_list args;
-+
-+	va_start(args, fmt);
-+	vaf.fmt = fmt;
-+	vaf.va = &args;
-+
-+	trace(&vaf);
-+
-+	va_end(args);
-+}
-diff --git a/drivers/usb/dwc3/debug.h b/drivers/usb/dwc3/debug.h
-new file mode 100644
-index 000000000000..07fbc2d94fd4
---- /dev/null
-+++ b/drivers/usb/dwc3/debug.h
-@@ -0,0 +1,228 @@
-+/**
-+ * debug.h - DesignWare USB3 DRD Controller Debug Header
-+ *
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ *
-+ * Authors: Felipe Balbi <balbi@ti.com>,
-+ *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ */
-+
-+#ifndef __DWC3_DEBUG_H
-+#define __DWC3_DEBUG_H
-+
-+#include "core.h"
-+
-+/**
-+ * dwc3_gadget_ep_cmd_string - returns endpoint command string
-+ * @cmd: command code
-+ */
-+static inline const char *
-+dwc3_gadget_ep_cmd_string(u8 cmd)
-+{
-+	switch (cmd) {
-+	case DWC3_DEPCMD_DEPSTARTCFG:
-+		return "Start New Configuration";
-+	case DWC3_DEPCMD_ENDTRANSFER:
-+		return "End Transfer";
-+	case DWC3_DEPCMD_UPDATETRANSFER:
-+		return "Update Transfer";
-+	case DWC3_DEPCMD_STARTTRANSFER:
-+		return "Start Transfer";
-+	case DWC3_DEPCMD_CLEARSTALL:
-+		return "Clear Stall";
-+	case DWC3_DEPCMD_SETSTALL:
-+		return "Set Stall";
-+	case DWC3_DEPCMD_GETEPSTATE:
-+		return "Get Endpoint State";
-+	case DWC3_DEPCMD_SETTRANSFRESOURCE:
-+		return "Set Endpoint Transfer Resource";
-+	case DWC3_DEPCMD_SETEPCONFIG:
-+		return "Set Endpoint Configuration";
-+	default:
-+		return "UNKNOWN command";
-+	}
-+}
-+
-+/**
-+ * dwc3_gadget_generic_cmd_string - returns generic command string
-+ * @cmd: command code
-+ */
-+static inline const char *
-+dwc3_gadget_generic_cmd_string(u8 cmd)
-+{
-+	switch (cmd) {
-+	case DWC3_DGCMD_SET_LMP:
-+		return "Set LMP";
-+	case DWC3_DGCMD_SET_PERIODIC_PAR:
-+		return "Set Periodic Parameters";
-+	case DWC3_DGCMD_XMIT_FUNCTION:
-+		return "Transmit Function Wake Device Notification";
-+	case DWC3_DGCMD_SET_SCRATCHPAD_ADDR_LO:
-+		return "Set Scratchpad Buffer Array Address Lo";
-+	case DWC3_DGCMD_SET_SCRATCHPAD_ADDR_HI:
-+		return "Set Scratchpad Buffer Array Address Hi";
-+	case DWC3_DGCMD_SELECTED_FIFO_FLUSH:
-+		return "Selected FIFO Flush";
-+	case DWC3_DGCMD_ALL_FIFO_FLUSH:
-+		return "All FIFO Flush";
-+	case DWC3_DGCMD_SET_ENDPOINT_NRDY:
-+		return "Set Endpoint NRDY";
-+	case DWC3_DGCMD_RUN_SOC_BUS_LOOPBACK:
-+		return "Run SoC Bus Loopback Test";
-+	default:
-+		return "UNKNOWN";
-+	}
-+}
-+
-+/**
-+ * dwc3_gadget_link_string - returns link name
-+ * @link_state: link state code
-+ */
-+static inline const char *
-+dwc3_gadget_link_string(enum dwc3_link_state link_state)
-+{
-+	switch (link_state) {
-+	case DWC3_LINK_STATE_U0:
-+		return "U0";
-+	case DWC3_LINK_STATE_U1:
-+		return "U1";
-+	case DWC3_LINK_STATE_U2:
-+		return "U2";
-+	case DWC3_LINK_STATE_U3:
-+		return "U3";
-+	case DWC3_LINK_STATE_SS_DIS:
-+		return "SS.Disabled";
-+	case DWC3_LINK_STATE_RX_DET:
-+		return "RX.Detect";
-+	case DWC3_LINK_STATE_SS_INACT:
-+		return "SS.Inactive";
-+	case DWC3_LINK_STATE_POLL:
-+		return "Polling";
-+	case DWC3_LINK_STATE_RECOV:
-+		return "Recovery";
-+	case DWC3_LINK_STATE_HRESET:
-+		return "Hot Reset";
-+	case DWC3_LINK_STATE_CMPLY:
-+		return "Compliance";
-+	case DWC3_LINK_STATE_LPBK:
-+		return "Loopback";
-+	case DWC3_LINK_STATE_RESET:
-+		return "Reset";
-+	case DWC3_LINK_STATE_RESUME:
-+		return "Resume";
-+	default:
-+		return "UNKNOWN link state\n";
-+	}
-+}
-+
-+/**
-+ * dwc3_gadget_event_string - returns event name
-+ * @event: the event code
-+ */
-+static inline const char *dwc3_gadget_event_string(u8 event)
-+{
-+	switch (event) {
-+	case DWC3_DEVICE_EVENT_DISCONNECT:
-+		return "Disconnect";
-+	case DWC3_DEVICE_EVENT_RESET:
-+		return "Reset";
-+	case DWC3_DEVICE_EVENT_CONNECT_DONE:
-+		return "Connection Done";
-+	case DWC3_DEVICE_EVENT_LINK_STATUS_CHANGE:
-+		return "Link Status Change";
-+	case DWC3_DEVICE_EVENT_WAKEUP:
-+		return "WakeUp";
-+	case DWC3_DEVICE_EVENT_EOPF:
-+		return "End-Of-Frame";
-+	case DWC3_DEVICE_EVENT_SOF:
-+		return "Start-Of-Frame";
-+	case DWC3_DEVICE_EVENT_ERRATIC_ERROR:
-+		return "Erratic Error";
-+	case DWC3_DEVICE_EVENT_CMD_CMPL:
-+		return "Command Complete";
-+	case DWC3_DEVICE_EVENT_OVERFLOW:
-+		return "Overflow";
-+	}
-+
-+	return "UNKNOWN";
-+}
-+
-+/**
-+ * dwc3_ep_event_string - returns event name
-+ * @event: then event code
-+ */
-+static inline const char *dwc3_ep_event_string(u8 event)
-+{
-+	switch (event) {
-+	case DWC3_DEPEVT_XFERCOMPLETE:
-+		return "Transfer Complete";
-+	case DWC3_DEPEVT_XFERINPROGRESS:
-+		return "Transfer In-Progress";
-+	case DWC3_DEPEVT_XFERNOTREADY:
-+		return "Transfer Not Ready";
-+	case DWC3_DEPEVT_RXTXFIFOEVT:
-+		return "FIFO";
-+	case DWC3_DEPEVT_STREAMEVT:
-+		return "Stream";
-+	case DWC3_DEPEVT_EPCMDCMPLT:
-+		return "Endpoint Command Complete";
-+	}
-+
-+	return "UNKNOWN";
-+}
-+
-+/**
-+ * dwc3_gadget_event_type_string - return event name
-+ * @event: the event code
-+ */
-+static inline const char *dwc3_gadget_event_type_string(u8 event)
-+{
-+	switch (event) {
-+	case DWC3_DEVICE_EVENT_DISCONNECT:
-+		return "Disconnect";
-+	case DWC3_DEVICE_EVENT_RESET:
-+		return "Reset";
-+	case DWC3_DEVICE_EVENT_CONNECT_DONE:
-+		return "Connect Done";
-+	case DWC3_DEVICE_EVENT_LINK_STATUS_CHANGE:
-+		return "Link Status Change";
-+	case DWC3_DEVICE_EVENT_WAKEUP:
-+		return "Wake-Up";
-+	case DWC3_DEVICE_EVENT_HIBER_REQ:
-+		return "Hibernation";
-+	case DWC3_DEVICE_EVENT_EOPF:
-+		return "End of Periodic Frame";
-+	case DWC3_DEVICE_EVENT_SOF:
-+		return "Start of Frame";
-+	case DWC3_DEVICE_EVENT_ERRATIC_ERROR:
-+		return "Erratic Error";
-+	case DWC3_DEVICE_EVENT_CMD_CMPL:
-+		return "Command Complete";
-+	case DWC3_DEVICE_EVENT_OVERFLOW:
-+		return "Overflow";
-+	default:
-+		return "UNKNOWN";
-+	}
-+}
-+
-+void dwc3_trace(void (*trace)(struct va_format *), const char *fmt, ...);
-+
-+#ifdef CONFIG_DEBUG_FS
-+extern int dwc3_debugfs_init(struct dwc3 *);
-+extern void dwc3_debugfs_exit(struct dwc3 *);
-+#else
-+static inline int dwc3_debugfs_init(struct dwc3 *d)
-+{  return 0;  }
-+static inline void dwc3_debugfs_exit(struct dwc3 *d)
-+{  }
-+#endif
-+#endif /* __DWC3_DEBUG_H */
-diff --git a/drivers/usb/dwc3/dwc3-am62.c b/drivers/usb/dwc3/dwc3-am62.c
-deleted file mode 100644
-index 57a34d69fbeb..000000000000
---- a/drivers/usb/dwc3/dwc3-am62.c
-+++ /dev/null
-@@ -1,125 +0,0 @@
--// SPDX-License-Identifier: GPL-2.0
--/*
-- * TI AM62 specific glue layer for DWC3
-- */
--
--#include <dm.h>
--#include <dm/device_compat.h>
--#include <regmap.h>
--#include <syscon.h>
--#include <asm/io.h>
--
--#include "dwc3-generic.h"
--
--#define USBSS_MODE_CONTROL		0x1c
--#define USBSS_PHY_CONFIG		0x8
--#define USBSS_PHY_VBUS_SEL_MASK		GENMASK(2, 1)
--#define USBSS_PHY_VBUS_SEL_SHIFT	1
--#define USBSS_MODE_VALID	BIT(0)
--#define PHY_PLL_REFCLK_MASK	GENMASK(3, 0)
--static const int dwc3_ti_am62_rate_table[] = {	/* in KHZ */
--	9600,
--	10000,
--	12000,
--	19200,
--	20000,
--	24000,
--	25000,
--	26000,
--	38400,
--	40000,
--	58000,
--	50000,
--	52000,
--};
--
--static void dwc3_ti_am62_glue_configure(struct udevice *dev, int index,
--					enum usb_dr_mode mode)
--{
--	struct clk usb2_refclk;
--	int rate_code, i, ret;
--	unsigned long rate;
--	u32 reg;
--	void *usbss;
--	bool vbus_divider;
--	struct regmap *syscon;
--	struct ofnode_phandle_args args;
--
--	usbss = dev_remap_addr_index(dev, 0);
--	if (!usbss) {
--		dev_err(dev, "can't map IOMEM resource\n");
--		return;
--	}
--
--	ret = clk_get_by_name(dev, "ref", &usb2_refclk);
--	if (ret) {
--		dev_err(dev, "can't get usb2_refclk\n");
--		return;
--	}
--
--	/* Calculate the rate code */
--	rate = clk_get_rate(&usb2_refclk);
--	rate /= 1000;	/* To KHz */
--	for (i = 0; i < ARRAY_SIZE(dwc3_ti_am62_rate_table); i++) {
--		if (dwc3_ti_am62_rate_table[i] == rate)
--			break;
--	}
--
--	if (i == ARRAY_SIZE(dwc3_ti_am62_rate_table)) {
--		dev_err(dev, "unsupported usb2_refclk rate: %lu KHz\n", rate);
--		return;
--	}
--
--	rate_code = i;
--
--	/* Read the syscon property */
--	syscon = syscon_regmap_lookup_by_phandle(dev, "ti,syscon-phy-pll-refclk");
--	if (IS_ERR(syscon)) {
--		dev_err(dev, "unable to get ti,syscon-phy-pll-refclk regmap\n");
--		return;
--	}
--
--	ret = ofnode_parse_phandle_with_args(dev_ofnode(dev), "ti,syscon-phy-pll-refclk", NULL, 1,
--					     0, &args);
--	if (ret)
--		return;
--
--	/* Program PHY PLL refclk by reading syscon property */
--	ret = regmap_update_bits(syscon, args.args[0], PHY_PLL_REFCLK_MASK, rate_code);
--	if (ret) {
--		dev_err(dev, "failed to set phy pll reference clock rate\n");
--		return;
--	}
--
--	/* VBUS divider select */
--	reg = readl(usbss + USBSS_PHY_CONFIG);
--	vbus_divider = dev_read_bool(dev, "ti,vbus-divider");
--	if (vbus_divider)
--		reg |= 1 << USBSS_PHY_VBUS_SEL_SHIFT;
--
--	writel(reg, usbss + USBSS_PHY_CONFIG);
--
--	/* Set mode valid */
--	reg = readl(usbss + USBSS_MODE_CONTROL);
--	reg |= USBSS_MODE_VALID;
--	writel(reg, usbss + USBSS_MODE_CONTROL);
--}
--
--static const struct dwc3_glue_ops ti_am62_ops = {
--	.glue_configure = dwc3_ti_am62_glue_configure,
--};
--
--static const struct udevice_id dwc3_am62_match[] = {
--	{ .compatible = "ti,am62-usb", .data = (ulong)&ti_am62_ops },
--	{ /* sentinel */ }
--};
--
--U_BOOT_DRIVER(dwc3_am62_wrapper) = {
--	.name	= "dwc3-am62",
--	.id	= UCLASS_SIMPLE_BUS,
--	.of_match = dwc3_am62_match,
--	.bind = dwc3_glue_bind,
--	.probe = dwc3_glue_probe,
--	.remove = dwc3_glue_remove,
--	.plat_auto	= sizeof(struct dwc3_glue_data),
--};
-diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
-index 680756532f0d..1bc77a3b4997 100644
---- a/drivers/usb/dwc3/ep0.c
-+++ b/drivers/usb/dwc3/ep0.c
-@@ -1,34 +1,40 @@
--// SPDX-License-Identifier: GPL-2.0
- /**
-  * ep0.c - DesignWare USB3 DRD Controller Endpoint 0 Handling
-  *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/ep0.c) and ported
-- * to uboot.
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-- * commit c00552ebaf : Merge 3.18-rc7 into usb-next
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-  */
--#include <cpu_func.h>
--#include <dm.h>
--#include <dm/device_compat.h>
--#include <linux/bug.h>
-+
- #include <linux/kernel.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
- #include <linux/list.h>
-+#include <linux/dma-mapping.h>
- 
- #include <linux/usb/ch9.h>
- #include <linux/usb/gadget.h>
- #include <linux/usb/composite.h>
- 
- #include "core.h"
-+#include "debug.h"
- #include "gadget.h"
- #include "io.h"
- 
--#include "linux-compat.h"
--
- static void __dwc3_ep0_do_control_status(struct dwc3 *dwc, struct dwc3_ep *dep);
- static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 		struct dwc3_ep *dep, struct dwc3_request *req);
-@@ -50,7 +56,7 @@ static const char *dwc3_ep0_state_string(enum dwc3_ep0_state state)
- }
- 
- static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
--				u32 len, u32 type, unsigned chain)
-+		u32 len, u32 type)
- {
- 	struct dwc3_gadget_ep_cmd_params params;
- 	struct dwc3_trb			*trb;
-@@ -60,14 +66,11 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
- 
- 	dep = dwc->eps[epnum];
- 	if (dep->flags & DWC3_EP_BUSY) {
--		dev_vdbg(dwc->dev, "%s still busy\n", dep->name);
-+		dwc3_trace(trace_dwc3_ep0, "%s still busy", dep->name);
- 		return 0;
- 	}
- 
--	trb = &dwc->ep0_trb[dep->free_slot];
--
--	if (chain)
--		dep->free_slot++;
-+	trb = dwc->ep0_trb;
- 
- 	trb->bpl = lower_32_bits(buf_dma);
- 	trb->bph = upper_32_bits(buf_dma);
-@@ -75,28 +78,21 @@ static int dwc3_ep0_start_trans(struct dwc3 *dwc, u8 epnum, dma_addr_t buf_dma,
- 	trb->ctrl = type;
- 
- 	trb->ctrl |= (DWC3_TRB_CTRL_HWO
-+			| DWC3_TRB_CTRL_LST
-+			| DWC3_TRB_CTRL_IOC
- 			| DWC3_TRB_CTRL_ISP_IMI);
- 
--	if (chain)
--		trb->ctrl |= DWC3_TRB_CTRL_CHN;
--	else
--		trb->ctrl |= (DWC3_TRB_CTRL_IOC
--				| DWC3_TRB_CTRL_LST);
--
--	dwc3_flush_cache((uintptr_t)buf_dma, len);
--	dwc3_flush_cache((uintptr_t)trb, sizeof(*trb));
--
--	if (chain)
--		return 0;
--
- 	memset(&params, 0, sizeof(params));
- 	params.param0 = upper_32_bits(dwc->ep0_trb_addr);
- 	params.param1 = lower_32_bits(dwc->ep0_trb_addr);
- 
-+	trace_dwc3_prepare_trb(dep, trb);
-+
- 	ret = dwc3_send_gadget_ep_cmd(dwc, dep->number,
- 			DWC3_DEPCMD_STARTTRANSFER, &params);
- 	if (ret < 0) {
--		dev_dbg(dwc->dev, "%s STARTTRANSFER failed", dep->name);
-+		dwc3_trace(trace_dwc3_ep0, "%s STARTTRANSFER failed",
-+				dep->name);
- 		return ret;
- 	}
- 
-@@ -161,7 +157,8 @@ static int __dwc3_gadget_ep0_queue(struct dwc3_ep *dep,
- 		if (dwc->ep0state == EP0_STATUS_PHASE)
- 			__dwc3_ep0_do_control_status(dwc, dwc->eps[direction]);
- 		else
--			dev_dbg(dwc->dev, "too early for delayed status");
-+			dwc3_trace(trace_dwc3_ep0,
-+					"too early for delayed status");
- 
- 		return 0;
- 	}
-@@ -225,7 +222,8 @@ int dwc3_gadget_ep0_queue(struct usb_ep *ep, struct usb_request *request,
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
- 	if (!dep->endpoint.desc) {
--		dev_dbg(dwc->dev, "trying to queue request %p to disabled %s",
-+		dwc3_trace(trace_dwc3_ep0,
-+				"trying to queue request %p to disabled %s",
- 				request, dep->name);
- 		ret = -ESHUTDOWN;
- 		goto out;
-@@ -237,9 +235,10 @@ int dwc3_gadget_ep0_queue(struct usb_ep *ep, struct usb_request *request,
- 		goto out;
- 	}
- 
--	dev_vdbg(dwc->dev, "queueing request %p to %s length %d state '%s\n'",
--		 request, dep->name, request->length,
--		 dwc3_ep0_state_string(dwc->ep0state));
-+	dwc3_trace(trace_dwc3_ep0,
-+			"queueing request %p to %s length %d state '%s'",
-+			request, dep->name, request->length,
-+			dwc3_ep0_state_string(dwc->ep0state));
- 
- 	ret = __dwc3_gadget_ep0_queue(dep, req);
- 
-@@ -286,6 +285,8 @@ int __dwc3_gadget_ep0_set_halt(struct usb_ep *ep, int value)
- 
- int dwc3_gadget_ep0_set_halt(struct usb_ep *ep, int value)
- {
-+	struct dwc3_ep			*dep = to_dwc3_ep(ep);
-+	struct dwc3			*dwc = dep->dwc;
- 	unsigned long			flags;
- 	int				ret;
- 
-@@ -301,7 +302,7 @@ void dwc3_ep0_out_start(struct dwc3 *dwc)
- 	int				ret;
- 
- 	ret = dwc3_ep0_start_trans(dwc, 0, dwc->ctrl_req_addr, 8,
--				   DWC3_TRBCTL_CONTROL_SETUP, 0);
-+			DWC3_TRBCTL_CONTROL_SETUP);
- 	WARN_ON(ret < 0);
- }
- 
-@@ -380,7 +381,7 @@ static int dwc3_ep0_handle_status(struct dwc3 *dwc,
- 	dep = dwc->eps[0];
- 	dwc->ep0_usb_req.dep = dep;
- 	dwc->ep0_usb_req.request.length = sizeof(*response_pkt);
--	dwc->ep0_usb_req.request.buf = (void *)(uintptr_t)dwc->setup_buf_addr;
-+	dwc->ep0_usb_req.request.buf = dwc->setup_buf;
- 	dwc->ep0_usb_req.request.complete = dwc3_ep0_status_cmpl;
- 
- 	return __dwc3_gadget_ep0_queue(dep, &dwc->ep0_usb_req);
-@@ -504,12 +505,13 @@ static int dwc3_ep0_set_address(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
- 
- 	addr = le16_to_cpu(ctrl->wValue);
- 	if (addr > 127) {
--		dev_dbg(dwc->dev, "invalid device address %d", addr);
-+		dwc3_trace(trace_dwc3_ep0, "invalid device address %d", addr);
- 		return -EINVAL;
- 	}
- 
- 	if (state == USB_STATE_CONFIGURED) {
--		dev_dbg(dwc->dev, "trying to set address when configured");
-+		dwc3_trace(trace_dwc3_ep0,
-+				"trying to set address when configured");
- 		return -EINVAL;
- 	}
- 
-@@ -574,7 +576,7 @@ static int dwc3_ep0_set_config(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
- 			dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 
- 			dwc->resize_fifos = true;
--			dev_dbg(dwc->dev, "resize FIFOs flag SET");
-+			dwc3_trace(trace_dwc3_ep0, "resize FIFOs flag SET");
- 		}
- 		break;
- 
-@@ -639,10 +641,12 @@ static int dwc3_ep0_set_sel(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
- 	struct dwc3_ep	*dep;
- 	enum usb_device_state state = dwc->gadget.state;
- 	u16		wLength;
-+	u16		wValue;
- 
- 	if (state == USB_STATE_DEFAULT)
- 		return -EINVAL;
- 
-+	wValue = le16_to_cpu(ctrl->wValue);
- 	wLength = le16_to_cpu(ctrl->wLength);
- 
- 	if (wLength != 6) {
-@@ -662,7 +666,7 @@ static int dwc3_ep0_set_sel(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
- 	dep = dwc->eps[0];
- 	dwc->ep0_usb_req.dep = dep;
- 	dwc->ep0_usb_req.request.length = dep->endpoint.maxpacket;
--	dwc->ep0_usb_req.request.buf = (void *)(uintptr_t)dwc->setup_buf_addr;
-+	dwc->ep0_usb_req.request.buf = dwc->setup_buf;
- 	dwc->ep0_usb_req.request.complete = dwc3_ep0_set_sel_cmpl;
- 
- 	return __dwc3_gadget_ep0_queue(dep, &dwc->ep0_usb_req);
-@@ -696,35 +700,35 @@ static int dwc3_ep0_std_request(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
- 
- 	switch (ctrl->bRequest) {
- 	case USB_REQ_GET_STATUS:
--		dev_vdbg(dwc->dev, "USB_REQ_GET_STATUS\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_GET_STATUS");
- 		ret = dwc3_ep0_handle_status(dwc, ctrl);
- 		break;
- 	case USB_REQ_CLEAR_FEATURE:
--		dev_vdbg(dwc->dev, "USB_REQ_CLEAR_FEATURE\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_CLEAR_FEATURE");
- 		ret = dwc3_ep0_handle_feature(dwc, ctrl, 0);
- 		break;
- 	case USB_REQ_SET_FEATURE:
--		dev_vdbg(dwc->dev, "USB_REQ_SET_FEATURE\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_SET_FEATURE");
- 		ret = dwc3_ep0_handle_feature(dwc, ctrl, 1);
- 		break;
- 	case USB_REQ_SET_ADDRESS:
--		dev_vdbg(dwc->dev, "USB_REQ_SET_ADDRESS\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_SET_ADDRESS");
- 		ret = dwc3_ep0_set_address(dwc, ctrl);
- 		break;
- 	case USB_REQ_SET_CONFIGURATION:
--		dev_vdbg(dwc->dev, "USB_REQ_SET_CONFIGURATION\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_SET_CONFIGURATION");
- 		ret = dwc3_ep0_set_config(dwc, ctrl);
- 		break;
- 	case USB_REQ_SET_SEL:
--		dev_vdbg(dwc->dev, "USB_REQ_SET_SEL\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_SET_SEL");
- 		ret = dwc3_ep0_set_sel(dwc, ctrl);
- 		break;
- 	case USB_REQ_SET_ISOCH_DELAY:
--		dev_vdbg(dwc->dev, "USB_REQ_SET_ISOCH_DELAY\n");
-+		dwc3_trace(trace_dwc3_ep0, "USB_REQ_SET_ISOCH_DELAY");
- 		ret = dwc3_ep0_set_isoch_delay(dwc, ctrl);
- 		break;
- 	default:
--		dev_vdbg(dwc->dev, "Forwarding to gadget driver\n");
-+		dwc3_trace(trace_dwc3_ep0, "Forwarding to gadget driver");
- 		ret = dwc3_ep0_delegate_req(dwc, ctrl);
- 		break;
- 	}
-@@ -742,7 +746,7 @@ static void dwc3_ep0_inspect_setup(struct dwc3 *dwc,
- 	if (!dwc->gadget_driver)
- 		goto out;
- 
--	dwc3_invalidate_cache((uintptr_t)ctrl, sizeof(*ctrl));
-+	trace_dwc3_ctrl_req(ctrl);
- 
- 	len = le16_to_cpu(ctrl->wLength);
- 	if (!len) {
-@@ -775,10 +779,7 @@ static void dwc3_ep0_complete_data(struct dwc3 *dwc,
- 	struct usb_request	*ur;
- 	struct dwc3_trb		*trb;
- 	struct dwc3_ep		*ep0;
--	unsigned		transfer_size = 0;
--	unsigned		maxp;
--	void			*buf;
--	u32			transferred = 0;
-+	u32			transferred;
- 	u32			status;
- 	u32			length;
- 	u8			epnum;
-@@ -790,50 +791,34 @@ static void dwc3_ep0_complete_data(struct dwc3 *dwc,
- 
- 	trb = dwc->ep0_trb;
- 
-+	trace_dwc3_complete_trb(ep0, trb);
-+
- 	r = next_request(&ep0->request_list);
- 	if (!r)
- 		return;
- 
--	dwc3_flush_cache((uintptr_t)trb, sizeof(*trb));
--
- 	status = DWC3_TRB_SIZE_TRBSTS(trb->size);
- 	if (status == DWC3_TRBSTS_SETUP_PENDING) {
--		dev_dbg(dwc->dev, "Setup Pending received");
--		dwc3_gadget_giveback(ep0, r, -ECONNRESET);
-+		dwc3_trace(trace_dwc3_ep0, "Setup Pending received");
-+
-+		if (r)
-+			dwc3_gadget_giveback(ep0, r, -ECONNRESET);
-+
- 		return;
- 	}
- 
- 	ur = &r->request;
--	buf = ur->buf;
- 
- 	length = trb->size & DWC3_TRB_SIZE_MASK;
- 
--	maxp = ep0->endpoint.maxpacket;
--
- 	if (dwc->ep0_bounced) {
--		/*
--		 * Handle the first TRB before handling the bounce buffer if
--		 * the request length is greater than the bounce buffer size.
--		 */
--		if (ur->length > DWC3_EP0_BOUNCE_SIZE) {
--			transfer_size = (ur->length / maxp) * maxp;
--			transferred = transfer_size - length;
--			buf = (u8 *)buf + transferred;
--			ur->actual += transferred;
-+		unsigned transfer_size = ur->length;
-+		unsigned maxp = ep0->endpoint.maxpacket;
- 
--			trb++;
--			dwc3_flush_cache((uintptr_t)trb, sizeof(*trb));
--			length = trb->size & DWC3_TRB_SIZE_MASK;
--
--			ep0->free_slot = 0;
--		}
--
--		transfer_size = roundup((ur->length - transfer_size),
--					maxp);
--		transferred = min_t(u32, ur->length - transferred,
--				    transfer_size - length);
--		dwc3_flush_cache((uintptr_t)dwc->ep0_bounce, DWC3_EP0_BOUNCE_SIZE);
--		memcpy(buf, dwc->ep0_bounce, transferred);
-+		transfer_size += (maxp - (transfer_size % maxp));
-+		transferred = min_t(u32, ur->length,
-+				transfer_size - length);
-+		memcpy(ur->buf, dwc->ep0_bounce, transferred);
- 	} else {
- 		transferred = ur->length - length;
- 	}
-@@ -855,7 +840,7 @@ static void dwc3_ep0_complete_data(struct dwc3 *dwc,
- 
- 			ret = dwc3_ep0_start_trans(dwc, epnum,
- 					dwc->ctrl_req_addr, 0,
--					DWC3_TRBCTL_CONTROL_DATA, 0);
-+					DWC3_TRBCTL_CONTROL_DATA);
- 			WARN_ON(ret < 0);
- 		}
- 	}
-@@ -872,6 +857,8 @@ static void dwc3_ep0_complete_status(struct dwc3 *dwc,
- 	dep = dwc->eps[0];
- 	trb = dwc->ep0_trb;
- 
-+	trace_dwc3_complete_trb(dep, trb);
-+
- 	if (!list_empty(&dep->request_list)) {
- 		r = next_request(&dep->request_list);
- 
-@@ -883,7 +870,7 @@ static void dwc3_ep0_complete_status(struct dwc3 *dwc,
- 
- 		ret = dwc3_gadget_set_test_mode(dwc, dwc->test_mode_nr);
- 		if (ret < 0) {
--			dev_dbg(dwc->dev, "Invalid Test #%d",
-+			dwc3_trace(trace_dwc3_ep0, "Invalid Test #%d",
- 					dwc->test_mode_nr);
- 			dwc3_ep0_stall_and_restart(dwc);
- 			return;
-@@ -892,7 +879,7 @@ static void dwc3_ep0_complete_status(struct dwc3 *dwc,
- 
- 	status = DWC3_TRB_SIZE_TRBSTS(trb->size);
- 	if (status == DWC3_TRBSTS_SETUP_PENDING)
--		dev_dbg(dwc->dev, "Setup Pending received");
-+		dwc3_trace(trace_dwc3_ep0, "Setup Pending received");
- 
- 	dwc->ep0state = EP0_SETUP_PHASE;
- 	dwc3_ep0_out_start(dwc);
-@@ -909,17 +896,17 @@ static void dwc3_ep0_xfer_complete(struct dwc3 *dwc,
- 
- 	switch (dwc->ep0state) {
- 	case EP0_SETUP_PHASE:
--		dev_vdbg(dwc->dev, "Setup Phase\n");
-+		dwc3_trace(trace_dwc3_ep0, "Setup Phase");
- 		dwc3_ep0_inspect_setup(dwc, event);
- 		break;
- 
- 	case EP0_DATA_PHASE:
--		dev_vdbg(dwc->dev, "Data Phase\n");
-+		dwc3_trace(trace_dwc3_ep0, "Data Phase");
- 		dwc3_ep0_complete_data(dwc, event);
- 		break;
- 
- 	case EP0_STATUS_PHASE:
--		dev_vdbg(dwc->dev, "Status Phase\n");
-+		dwc3_trace(trace_dwc3_ep0, "Status Phase");
- 		dwc3_ep0_complete_status(dwc, event);
- 		break;
- 	default:
-@@ -936,11 +923,11 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 
- 	if (req->request.length == 0) {
- 		ret = dwc3_ep0_start_trans(dwc, dep->number,
--					   dwc->ctrl_req_addr, 0,
--					   DWC3_TRBCTL_CONTROL_DATA, 0);
--	} else if (!IS_ALIGNED(req->request.length, dep->endpoint.maxpacket) &&
--			(dep->number == 0)) {
--		u32	transfer_size = 0;
-+				dwc->ctrl_req_addr, 0,
-+				DWC3_TRBCTL_CONTROL_DATA);
-+	} else if (!IS_ALIGNED(req->request.length, dep->endpoint.maxpacket)
-+			&& (dep->number == 0)) {
-+		u32	transfer_size;
- 		u32	maxpacket;
- 
- 		ret = usb_gadget_map_request(&dwc->gadget, &req->request,
-@@ -950,18 +937,10 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 			return;
- 		}
- 
--		maxpacket = dep->endpoint.maxpacket;
--		if (req->request.length > DWC3_EP0_BOUNCE_SIZE) {
--			transfer_size = (req->request.length / maxpacket) *
--						maxpacket;
--			ret = dwc3_ep0_start_trans(dwc, dep->number,
--						   req->request.dma,
--						   transfer_size,
--						   DWC3_TRBCTL_CONTROL_DATA, 1);
--		}
-+		WARN_ON(req->request.length > DWC3_EP0_BOUNCE_SIZE);
- 
--		transfer_size = roundup((req->request.length - transfer_size),
--					maxpacket);
-+		maxpacket = dep->endpoint.maxpacket;
-+		transfer_size = roundup(req->request.length, maxpacket);
- 
- 		dwc->ep0_bounced = true;
- 
-@@ -971,8 +950,8 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 		 * TRBs to handle the transfer.
- 		 */
- 		ret = dwc3_ep0_start_trans(dwc, dep->number,
--					   dwc->ep0_bounce_addr, transfer_size,
--					   DWC3_TRBCTL_CONTROL_DATA, 0);
-+				dwc->ep0_bounce_addr, transfer_size,
-+				DWC3_TRBCTL_CONTROL_DATA);
- 	} else {
- 		ret = usb_gadget_map_request(&dwc->gadget, &req->request,
- 				dep->number);
-@@ -982,8 +961,7 @@ static void __dwc3_ep0_do_control_data(struct dwc3 *dwc,
- 		}
- 
- 		ret = dwc3_ep0_start_trans(dwc, dep->number, req->request.dma,
--					   req->request.length,
--					   DWC3_TRBCTL_CONTROL_DATA, 0);
-+				req->request.length, DWC3_TRBCTL_CONTROL_DATA);
- 	}
- 
- 	WARN_ON(ret < 0);
-@@ -998,13 +976,13 @@ static int dwc3_ep0_start_control_status(struct dwc3_ep *dep)
- 		: DWC3_TRBCTL_CONTROL_STATUS2;
- 
- 	return dwc3_ep0_start_trans(dwc, dep->number,
--			dwc->ctrl_req_addr, 0, type, 0);
-+			dwc->ctrl_req_addr, 0, type);
- }
- 
- static void __dwc3_ep0_do_control_status(struct dwc3 *dwc, struct dwc3_ep *dep)
- {
- 	if (dwc->resize_fifos) {
--		dev_dbg(dwc->dev, "Resizing FIFOs");
-+		dwc3_trace(trace_dwc3_ep0, "Resizing FIFOs");
- 		dwc3_gadget_resize_tx_fifos(dwc);
- 		dwc->resize_fifos = 0;
- 	}
-@@ -1045,7 +1023,7 @@ static void dwc3_ep0_xfernotready(struct dwc3 *dwc,
- 
- 	switch (event->status) {
- 	case DEPEVT_STATUS_CONTROL_DATA:
--		dev_vdbg(dwc->dev, "Control Data\n");
-+		dwc3_trace(trace_dwc3_ep0, "Control Data");
- 
- 		/*
- 		 * We already have a DATA transfer in the controller's cache,
-@@ -1059,7 +1037,8 @@ static void dwc3_ep0_xfernotready(struct dwc3 *dwc,
- 		if (dwc->ep0_expect_in != event->endpoint_number) {
- 			struct dwc3_ep	*dep = dwc->eps[dwc->ep0_expect_in];
- 
--			dev_vdbg(dwc->dev, "Wrong direction for Data phase\n");
-+			dwc3_trace(trace_dwc3_ep0,
-+					"Wrong direction for Data phase");
- 			dwc3_ep0_end_control_data(dwc, dep);
- 			dwc3_ep0_stall_and_restart(dwc);
- 			return;
-@@ -1071,13 +1050,13 @@ static void dwc3_ep0_xfernotready(struct dwc3 *dwc,
- 		if (dwc->ep0_next_event != DWC3_EP0_NRDY_STATUS)
- 			return;
- 
--		dev_vdbg(dwc->dev, "Control Status\n");
-+		dwc3_trace(trace_dwc3_ep0, "Control Status");
- 
- 		dwc->ep0state = EP0_STATUS_PHASE;
- 
- 		if (dwc->delayed_status) {
- 			WARN_ON_ONCE(event->endpoint_number != 1);
--			dev_vdbg(dwc->dev, "Delayed Status\n");
-+			dwc3_trace(trace_dwc3_ep0, "Delayed Status");
- 			return;
- 		}
- 
-@@ -1090,10 +1069,10 @@ void dwc3_ep0_interrupt(struct dwc3 *dwc,
- {
- 	u8			epnum = event->endpoint_number;
- 
--	dev_dbg(dwc->dev, "%s while ep%d%s in state '%s'\n",
--		dwc3_ep_event_string(event->endpoint_event),
--		epnum >> 1, (epnum & 1) ? "in" : "out",
--		dwc3_ep0_state_string(dwc->ep0state));
-+	dwc3_trace(trace_dwc3_ep0, "%s while ep%d%s in state '%s'",
-+			dwc3_ep_event_string(event->endpoint_event),
-+			epnum >> 1, (epnum & 1) ? "in" : "out",
-+			dwc3_ep0_state_string(dwc->ep0state));
- 
- 	switch (event->endpoint_event) {
- 	case DWC3_DEPEVT_XFERCOMPLETE:
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 24ae0c232f63..f03b136ecfce 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -1,39 +1,40 @@
--// SPDX-License-Identifier: GPL-2.0
- /**
-  * gadget.c - DesignWare USB3 DRD Controller Gadget Framework Link
-  *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/gadget.c) and ported
-- * to uboot.
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-- * commit 8e74475b0e : usb: dwc3: gadget: use udc-core's reset notifier
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-  */
- 
--#include <cpu_func.h>
--#include <log.h>
--#include <malloc.h>
--#include <dm.h>
--#include <dm/device_compat.h>
--#include <dm/devres.h>
--#include <linux/bug.h>
-+#include <linux/kernel.h>
- #include <linux/delay.h>
--#include <linux/dma-mapping.h>
-+#include <linux/slab.h>
-+#include <linux/spinlock.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
- #include <linux/list.h>
--#include <linux/printk.h>
-+#include <linux/dma-mapping.h>
- 
- #include <linux/usb/ch9.h>
- #include <linux/usb/gadget.h>
- 
-+#include "debug.h"
- #include "core.h"
- #include "gadget.h"
- #include "io.h"
- 
--#include "linux-compat.h"
--
- /**
-  * dwc3_gadget_set_test_mode - Enables USB2 Test Modes
-  * @dwc: pointer to our context structure
-@@ -62,7 +63,7 @@ int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode)
- 		return -EINVAL;
- 	}
- 
--	dwc3_gadget_dctl_write_safe(dwc, reg);
-+	dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 
- 	return 0;
- }
-@@ -167,6 +168,7 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state state)
- int dwc3_gadget_resize_tx_fifos(struct dwc3 *dwc)
- {
- 	int		last_fifo_depth = 0;
-+	int		ram1_depth;
- 	int		fifo_size;
- 	int		mdwidth;
- 	int		num;
-@@ -174,6 +176,7 @@ int dwc3_gadget_resize_tx_fifos(struct dwc3 *dwc)
- 	if (!dwc->needs_fifo_resize)
- 		return 0;
- 
-+	ram1_depth = DWC3_RAM1_DEPTH(dwc->hwparams.hwparams7);
- 	mdwidth = DWC3_MDWIDTH(dwc->hwparams.hwparams0);
- 
- 	/* MDWIDTH is represented in bits, we need it in bytes */
-@@ -231,38 +234,40 @@ void dwc3_gadget_giveback(struct dwc3_ep *dep, struct dwc3_request *req,
- 		int status)
- {
- 	struct dwc3			*dwc = dep->dwc;
-+	int				i;
- 
- 	if (req->queued) {
--		dep->busy_slot++;
--		/*
--		 * Skip LINK TRB. We can't use req->trb and check for
--		 * DWC3_TRBCTL_LINK_TRB because it points the TRB we
--		 * just completed (not the LINK TRB).
--		 */
--		if (((dep->busy_slot & DWC3_TRB_MASK) ==
--			DWC3_TRB_NUM- 1) &&
--			usb_endpoint_xfer_isoc(dep->endpoint.desc))
-+		i = 0;
-+		do {
- 			dep->busy_slot++;
-+			/*
-+			 * Skip LINK TRB. We can't use req->trb and check for
-+			 * DWC3_TRBCTL_LINK_TRB because it points the TRB we
-+			 * just completed (not the LINK TRB).
-+			 */
-+			if (((dep->busy_slot & DWC3_TRB_MASK) ==
-+				DWC3_TRB_NUM- 1) &&
-+				usb_endpoint_xfer_isoc(dep->endpoint.desc))
-+				dep->busy_slot++;
-+		} while(++i < req->request.num_mapped_sgs);
- 		req->queued = false;
- 	}
--
- 	list_del(&req->list);
- 	req->trb = NULL;
--	if (req->request.dma && req->request.length)
--		dwc3_flush_cache((uintptr_t)req->request.dma, req->request.length);
- 
- 	if (req->request.status == -EINPROGRESS)
- 		req->request.status = status;
- 
- 	if (dwc->ep0_bounced && dep->number == 0)
- 		dwc->ep0_bounced = false;
--	else if (req->request.dma)
-+	else
- 		usb_gadget_unmap_request(&dwc->gadget, &req->request,
- 				req->direction);
- 
- 	dev_dbg(dwc->dev, "request %p from %s completed %d/%d ===> %d\n",
- 			req, dep->name, req->request.actual,
- 			req->request.length, status);
-+	trace_dwc3_gadget_giveback(req);
- 
- 	spin_unlock(&dwc->lock);
- 	usb_gadget_giveback_request(&dep->endpoint, &req->request);
-@@ -274,6 +279,8 @@ int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned cmd, u32 param)
- 	u32		timeout = 500;
- 	u32		reg;
- 
-+	trace_dwc3_gadget_generic_cmd(cmd, param);
-+
- 	dwc3_writel(dwc->regs, DWC3_DGCMDPAR, param);
- 	dwc3_writel(dwc->regs, DWC3_DGCMD, cmd | DWC3_DGCMD_CMDACT);
- 
-@@ -299,38 +306,11 @@ int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned cmd, u32 param)
- int dwc3_send_gadget_ep_cmd(struct dwc3 *dwc, unsigned ep,
- 		unsigned cmd, struct dwc3_gadget_ep_cmd_params *params)
- {
-+	struct dwc3_ep		*dep = dwc->eps[ep];
- 	u32			timeout = 500;
--	u32			saved_config = 0;
- 	u32			reg;
- 
--	int			ret = -EINVAL;
--
--	/*
--	 * When operating in USB 2.0 speeds (HS/FS), if GUSB2PHYCFG.ENBLSLPM or
--	 * GUSB2PHYCFG.SUSPHY is set, it must be cleared before issuing an
--	 * endpoint command.
--	 *
--	 * Save and clear both GUSB2PHYCFG.ENBLSLPM and GUSB2PHYCFG.SUSPHY
--	 * settings. Restore them after the command is completed.
--	 *
--	 * DWC_usb3 3.30a and DWC_usb31 1.90a programming guide section 3.2.2
--	 */
--	if (dwc->gadget.speed <= USB_SPEED_HIGH ||
--	    DWC3_DEPCMD_CMD(cmd) == DWC3_DEPCMD_ENDTRANSFER) {
--		reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
--		if (unlikely(reg & DWC3_GUSB2PHYCFG_SUSPHY)) {
--			saved_config |= DWC3_GUSB2PHYCFG_SUSPHY;
--			reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
--		}
--
--		if (reg & DWC3_GUSB2PHYCFG_ENBLSLPM) {
--			saved_config |= DWC3_GUSB2PHYCFG_ENBLSLPM;
--			reg &= ~DWC3_GUSB2PHYCFG_ENBLSLPM;
--		}
--
--		if (saved_config)
--			dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
--	}
-+	trace_dwc3_gadget_ep_cmd(dep, cmd, params);
- 
- 	dwc3_writel(dwc->regs, DWC3_DEPCMDPAR0(ep), params->param0);
- 	dwc3_writel(dwc->regs, DWC3_DEPCMDPAR1(ep), params->param1);
-@@ -342,8 +322,7 @@ int dwc3_send_gadget_ep_cmd(struct dwc3 *dwc, unsigned ep,
- 		if (!(reg & DWC3_DEPCMD_CMDACT)) {
- 			dev_vdbg(dwc->dev, "Command Complete --> %d\n",
- 					DWC3_DEPCMD_STATUS(reg));
--			ret = 0;
--			break;
-+			return 0;
- 		}
- 
- 		/*
-@@ -351,21 +330,11 @@ int dwc3_send_gadget_ep_cmd(struct dwc3 *dwc, unsigned ep,
- 		 * interrupt context.
- 		 */
- 		timeout--;
--		if (!timeout) {
--			ret = -ETIMEDOUT;
--			break;
--		}
-+		if (!timeout)
-+			return -ETIMEDOUT;
- 
- 		udelay(1);
- 	} while (1);
--
--	if (saved_config) {
--		reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
--		reg |= saved_config;
--		dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
--	}
--
--	return ret;
- }
- 
- static dma_addr_t dwc3_trb_dma_offset(struct dwc3_ep *dep,
-@@ -378,15 +347,17 @@ static dma_addr_t dwc3_trb_dma_offset(struct dwc3_ep *dep,
- 
- static int dwc3_alloc_trb_pool(struct dwc3_ep *dep)
- {
-+	struct dwc3		*dwc = dep->dwc;
-+
- 	if (dep->trb_pool)
- 		return 0;
- 
- 	if (dep->number == 0 || dep->number == 1)
- 		return 0;
- 
--	dep->trb_pool = dma_alloc_coherent(sizeof(struct dwc3_trb) *
--					   DWC3_TRB_NUM,
--					   (unsigned long *)&dep->trb_pool_dma);
-+	dep->trb_pool = dma_alloc_coherent(dwc->dev,
-+			sizeof(struct dwc3_trb) * DWC3_TRB_NUM,
-+			&dep->trb_pool_dma, GFP_KERNEL);
- 	if (!dep->trb_pool) {
- 		dev_err(dep->dwc->dev, "failed to allocate trb pool for %s\n",
- 				dep->name);
-@@ -398,7 +369,10 @@ static int dwc3_alloc_trb_pool(struct dwc3_ep *dep)
- 
- static void dwc3_free_trb_pool(struct dwc3_ep *dep)
- {
--	dma_free_coherent(dep->trb_pool);
-+	struct dwc3		*dwc = dep->dwc;
-+
-+	dma_free_coherent(dwc->dev, sizeof(struct dwc3_trb) * DWC3_TRB_NUM,
-+			dep->trb_pool, dep->trb_pool_dma);
- 
- 	dep->trb_pool = NULL;
- 	dep->trb_pool_dma = 0;
-@@ -640,6 +614,7 @@ static int dwc3_gadget_ep_enable(struct usb_ep *ep,
- 		const struct usb_endpoint_descriptor *desc)
- {
- 	struct dwc3_ep			*dep;
-+	struct dwc3			*dwc;
- 	unsigned long			flags;
- 	int				ret;
- 
-@@ -654,9 +629,10 @@ static int dwc3_gadget_ep_enable(struct usb_ep *ep,
- 	}
- 
- 	dep = to_dwc3_ep(ep);
-+	dwc = dep->dwc;
- 
- 	if (dep->flags & DWC3_EP_ENABLED) {
--		WARN(true, "%s is already enabled\n",
-+		dev_WARN_ONCE(dwc->dev, true, "%s is already enabled\n",
- 				dep->name);
- 		return 0;
- 	}
-@@ -675,7 +651,7 @@ static int dwc3_gadget_ep_enable(struct usb_ep *ep,
- 		strlcat(dep->name, "-int", sizeof(dep->name));
- 		break;
- 	default:
--		dev_err(dep->dwc->dev, "invalid endpoint transfer type\n");
-+		dev_err(dwc->dev, "invalid endpoint transfer type\n");
- 	}
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
-@@ -688,6 +664,7 @@ static int dwc3_gadget_ep_enable(struct usb_ep *ep,
- static int dwc3_gadget_ep_disable(struct usb_ep *ep)
- {
- 	struct dwc3_ep			*dep;
-+	struct dwc3			*dwc;
- 	unsigned long			flags;
- 	int				ret;
- 
-@@ -697,9 +674,10 @@ static int dwc3_gadget_ep_disable(struct usb_ep *ep)
- 	}
- 
- 	dep = to_dwc3_ep(ep);
-+	dwc = dep->dwc;
- 
- 	if (!(dep->flags & DWC3_EP_ENABLED)) {
--		WARN(true, "%s is already disabled\n",
-+		dev_WARN_ONCE(dwc->dev, true, "%s is already disabled\n",
- 				dep->name);
- 		return 0;
- 	}
-@@ -728,6 +706,8 @@ static struct usb_request *dwc3_gadget_ep_alloc_request(struct usb_ep *ep,
- 	req->epnum	= dep->number;
- 	req->dep	= dep;
- 
-+	trace_dwc3_alloc_request(req);
-+
- 	return &req->request;
- }
- 
-@@ -736,6 +716,7 @@ static void dwc3_gadget_ep_free_request(struct usb_ep *ep,
- {
- 	struct dwc3_request		*req = to_dwc3_request(request);
- 
-+	trace_dwc3_free_request(req);
- 	kfree(req);
- }
- 
-@@ -748,11 +729,14 @@ static void dwc3_prepare_one_trb(struct dwc3_ep *dep,
- 		struct dwc3_request *req, dma_addr_t dma,
- 		unsigned length, unsigned last, unsigned chain, unsigned node)
- {
-+	struct dwc3		*dwc = dep->dwc;
- 	struct dwc3_trb		*trb;
- 
--	dev_vdbg(dep->dwc->dev, "%s: req %p dma %08llx length %d%s%s\n",
--		 dep->name, req, (unsigned long long)dma,
--		 length, last ? " last" : "", chain ? " chain" : "");
-+	dev_vdbg(dwc->dev, "%s: req %p dma %08llx length %d%s%s\n",
-+			dep->name, req, (unsigned long long) dma,
-+			length, last ? " last" : "",
-+			chain ? " chain" : "");
-+
- 
- 	trb = &dep->trb_pool[dep->free_slot & DWC3_TRB_MASK];
- 
-@@ -815,8 +799,7 @@ static void dwc3_prepare_one_trb(struct dwc3_ep *dep,
- 
- 	trb->ctrl |= DWC3_TRB_CTRL_HWO;
- 
--	dwc3_flush_cache((uintptr_t)dma, length);
--	dwc3_flush_cache((uintptr_t)trb, sizeof(*trb));
-+	trace_dwc3_prepare_trb(dep, trb);
- }
- 
- /*
-@@ -833,6 +816,7 @@ static void dwc3_prepare_trbs(struct dwc3_ep *dep, bool starting)
- 	struct dwc3_request	*req, *n;
- 	u32			trbs_left;
- 	u32			max;
-+	unsigned int		last_one = 0;
- 
- 	BUILD_BUG_ON_NOT_POWER_OF_2(DWC3_TRB_NUM);
- 
-@@ -882,14 +866,59 @@ static void dwc3_prepare_trbs(struct dwc3_ep *dep, bool starting)
- 	list_for_each_entry_safe(req, n, &dep->request_list, list) {
- 		unsigned	length;
- 		dma_addr_t	dma;
-+		last_one = false;
- 
--		dma = req->request.dma;
--		length = req->request.length;
-+		if (req->request.num_mapped_sgs > 0) {
-+			struct usb_request *request = &req->request;
-+			struct scatterlist *sg = request->sg;
-+			struct scatterlist *s;
-+			int		i;
- 
--		dwc3_prepare_one_trb(dep, req, dma, length,
--				     true, false, 0);
-+			for_each_sg(sg, s, request->num_mapped_sgs, i) {
-+				unsigned chain = true;
- 
--		break;
-+				length = sg_dma_len(s);
-+				dma = sg_dma_address(s);
-+
-+				if (i == (request->num_mapped_sgs - 1) ||
-+						sg_is_last(s)) {
-+					if (list_is_last(&req->list,
-+							&dep->request_list))
-+						last_one = true;
-+					chain = false;
-+				}
-+
-+				trbs_left--;
-+				if (!trbs_left)
-+					last_one = true;
-+
-+				if (last_one)
-+					chain = false;
-+
-+				dwc3_prepare_one_trb(dep, req, dma, length,
-+						last_one, chain, i);
-+
-+				if (last_one)
-+					break;
-+			}
-+		} else {
-+			dma = req->request.dma;
-+			length = req->request.length;
-+			trbs_left--;
-+
-+			if (!trbs_left)
-+				last_one = 1;
-+
-+			/* Is this the last request? */
-+			if (list_is_last(&req->list, &dep->request_list))
-+				last_one = 1;
-+
-+			dwc3_prepare_one_trb(dep, req, dma, length,
-+					last_one, false, 0);
-+
-+			if (last_one)
-+				break;
-+		}
- 	}
- }
- 
-@@ -1007,14 +1036,6 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
- 	req->direction		= dep->direction;
- 	req->epnum		= dep->number;
- 
--	/*
--	 * DWC3 hangs on OUT requests smaller than maxpacket size,
--	 * so HACK the request length
--	 */
--	if (dep->direction == 0 &&
--	    req->request.length < dep->endpoint.maxpacket)
--		req->request.length = dep->endpoint.maxpacket;
--
- 	/*
- 	 * We only add to our list of requests now and
- 	 * start consuming the list once we get XferNotReady
-@@ -1094,6 +1115,8 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
- 
- 		ret = __dwc3_gadget_kick_transfer(dep, 0, true);
- 		if (ret && ret != -EBUSY) {
-+			struct dwc3	*dwc = dep->dwc;
-+
- 			dev_dbg(dwc->dev, "%s: failed to kick transfers\n",
- 					dep->name);
- 		}
-@@ -1107,6 +1130,7 @@ static int dwc3_gadget_ep_queue(struct usb_ep *ep, struct usb_request *request,
- {
- 	struct dwc3_request		*req = to_dwc3_request(request);
- 	struct dwc3_ep			*dep = to_dwc3_ep(ep);
-+	struct dwc3			*dwc = dep->dwc;
- 
- 	unsigned long			flags;
- 
-@@ -1114,22 +1138,21 @@ static int dwc3_gadget_ep_queue(struct usb_ep *ep, struct usb_request *request,
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
- 	if (!dep->endpoint.desc) {
--		dev_dbg(dep->dwc->dev,
--			"trying to queue request %p to disabled %s\n", request,
--			ep->name);
-+		dev_dbg(dwc->dev, "trying to queue request %p to disabled %s\n",
-+				request, ep->name);
- 		ret = -ESHUTDOWN;
- 		goto out;
- 	}
- 
--	if (req->dep != dep) {
--		WARN(true, "request %p belongs to '%s'\n", request,
--		     req->dep->name);
-+	if (WARN(req->dep != dep, "request %p belongs to '%s'\n",
-+				request, req->dep->name)) {
- 		ret = -EINVAL;
- 		goto out;
- 	}
- 
--	dev_vdbg(dep->dwc->dev, "queing request %p to %s length %d\n",
--		 request, ep->name, request->length);
-+	dev_vdbg(dwc->dev, "queing request %p to %s length %d\n",
-+			request, ep->name, request->length);
-+	trace_dwc3_ep_queue(req);
- 
- 	ret = __dwc3_gadget_ep_queue(dep, req);
- 
-@@ -1151,6 +1174,8 @@ static int dwc3_gadget_ep_dequeue(struct usb_ep *ep,
- 	unsigned long			flags;
- 	int				ret = 0;
- 
-+	trace_dwc3_ep_dequeue(req);
-+
- 	spin_lock_irqsave(&dwc->lock, flags);
- 
- 	list_for_each_entry(r, &dep->request_list, list) {
-@@ -1229,6 +1254,7 @@ int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol)
- static int dwc3_gadget_ep_set_halt(struct usb_ep *ep, int value)
- {
- 	struct dwc3_ep			*dep = to_dwc3_ep(ep);
-+	struct dwc3			*dwc = dep->dwc;
- 
- 	unsigned long			flags;
- 
-@@ -1244,6 +1270,7 @@ static int dwc3_gadget_ep_set_halt(struct usb_ep *ep, int value)
- static int dwc3_gadget_ep_set_wedge(struct usb_ep *ep)
- {
- 	struct dwc3_ep			*dep = to_dwc3_ep(ep);
-+	struct dwc3			*dwc = dep->dwc;
- 	unsigned long			flags;
- 	int				ret;
- 
-@@ -1359,9 +1386,9 @@ static int dwc3_gadget_wakeup(struct usb_gadget *g)
- 	}
- 
- 	/* poll until Link State changes to ON */
--	timeout = 1000;
-+	timeout = jiffies + msecs_to_jiffies(100);
- 
--	while (timeout--) {
-+	while (!time_after(jiffies, timeout)) {
- 		reg = dwc3_readl(dwc->regs, DWC3_DSTS);
- 
- 		/* in HS, means ON */
-@@ -1396,7 +1423,7 @@ static int dwc3_gadget_set_selfpowered(struct usb_gadget *g,
- static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
- {
- 	u32			reg;
--	u32			timeout = 2000;
-+	u32			timeout = 500;
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 	if (is_on) {
-@@ -1422,10 +1449,9 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
- 		dwc->pullups_connected = false;
- 	}
- 
--	dwc3_gadget_dctl_write_safe(dwc, reg);
-+	dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 
- 	do {
--		udelay(2000);
- 		reg = dwc3_readl(dwc->regs, DWC3_DSTS);
- 		if (is_on) {
- 			if (!(reg & DWC3_DSTS_DEVCTRLHLT))
-@@ -1437,6 +1463,7 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
- 		timeout--;
- 		if (!timeout)
- 			return -ETIMEDOUT;
-+		udelay(1);
- 	} while (1);
- 
- 	dev_vdbg(dwc->dev, "gadget %s data soft-%s\n",
-@@ -1486,6 +1513,9 @@ static void dwc3_gadget_disable_irq(struct dwc3 *dwc)
- 	dwc3_writel(dwc->regs, DWC3_DEVTEN, 0x00);
- }
- 
-+static irqreturn_t dwc3_interrupt(int irq, void *_dwc);
-+static irqreturn_t dwc3_thread_interrupt(int irq, void *_dwc);
-+
- static int dwc3_gadget_start(struct usb_gadget *g,
- 		struct usb_gadget_driver *driver)
- {
-@@ -1493,14 +1523,24 @@ static int dwc3_gadget_start(struct usb_gadget *g,
- 	struct dwc3_ep		*dep;
- 	unsigned long		flags;
- 	int			ret = 0;
-+	int			irq;
- 	u32			reg;
- 
-+	irq = platform_get_irq(to_platform_device(dwc->dev), 0);
-+	ret = request_threaded_irq(irq, dwc3_interrupt, dwc3_thread_interrupt,
-+			IRQF_SHARED, "dwc3", dwc);
-+	if (ret) {
-+		dev_err(dwc->dev, "failed to request irq #%d --> %d\n",
-+				irq, ret);
-+		goto err0;
-+	}
-+
- 	spin_lock_irqsave(&dwc->lock, flags);
- 
- 	if (dwc->gadget_driver) {
- 		dev_err(dwc->dev, "%s is already bound to %s\n",
- 				dwc->gadget.name,
--				dwc->gadget_driver->function);
-+				dwc->gadget_driver->driver.name);
- 		ret = -EBUSY;
- 		goto err1;
- 	}
-@@ -1584,6 +1624,9 @@ err2:
- err1:
- 	spin_unlock_irqrestore(&dwc->lock, flags);
- 
-+	free_irq(irq, dwc);
-+
-+err0:
- 	return ret;
- }
- 
-@@ -1591,6 +1634,7 @@ static int dwc3_gadget_stop(struct usb_gadget *g)
- {
- 	struct dwc3		*dwc = gadget_to_dwc(g);
- 	unsigned long		flags;
-+	int			irq;
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
- 
-@@ -1602,56 +1646,10 @@ static int dwc3_gadget_stop(struct usb_gadget *g)
- 
- 	spin_unlock_irqrestore(&dwc->lock, flags);
- 
--	return 0;
--}
-+	irq = platform_get_irq(to_platform_device(dwc->dev), 0);
-+	free_irq(irq, dwc);
- 
--static struct usb_ep *dwc3_find_ep(struct usb_gadget *gadget, const char *name)
--{
--	struct usb_ep *ep;
--
--	list_for_each_entry(ep, &gadget->ep_list, ep_list)
--		if (!strcmp(ep->name, name))
--			return ep;
--
--	return NULL;
--}
--
--static struct
--usb_ep *dwc3_gadget_match_ep(struct usb_gadget *gadget,
--			     struct usb_endpoint_descriptor *desc,
--			     struct usb_ss_ep_comp_descriptor *comp_desc)
--{
--	/*
--	 * First try standard, common configuration: ep1in-bulk,
--	 * ep2out-bulk, ep3in-int to match other udc drivers to avoid
--	 * confusion in already deployed software (endpoint numbers
--	 * hardcoded in userspace software/drivers)
--	 */
--	if (usb_endpoint_is_bulk_in(desc))
--		return dwc3_find_ep(gadget, "ep1in");
--	if (usb_endpoint_is_bulk_out(desc))
--		return dwc3_find_ep(gadget, "ep2out");
--	if (usb_endpoint_is_int_in(desc)) {
--		/*
--		 * Special workaround for NXP UUU tool in SPL.
--		 *
--		 * The tool expects the interrupt-in endpoint to be ep1in,
--		 * otherwise it crashes. This is a result of the previous
--		 * hard-coded EP setup in drivers/usb/gadget/epautoconf.c
--		 * which did special-case EP allocation for SPL builds,
--		 * and which was since converted to this callback, but
--		 * without the special-case EP allocation in SPL part.
--		 *
--		 * This reinstates the SPL part in an isolated manner,
--		 * only for NXP iMX SoCs, only for SPL builds, and only
--		 * for the ep1in interrupt-in endpoint.
--		 */
--		if (IS_ENABLED(CONFIG_MACH_IMX) && IS_ENABLED(CONFIG_XPL_BUILD))
--			return dwc3_find_ep(gadget, "ep1in");
--		return dwc3_find_ep(gadget, "ep3in");
--	}
--
--	return NULL;
-+	return 0;
- }
- 
- static const struct usb_gadget_ops dwc3_gadget_ops = {
-@@ -1661,7 +1659,6 @@ static const struct usb_gadget_ops dwc3_gadget_ops = {
- 	.pullup			= dwc3_gadget_pullup,
- 	.udc_start		= dwc3_gadget_start,
- 	.udc_stop		= dwc3_gadget_stop,
--	.match_ep		= dwc3_gadget_match_ep,
- };
- 
- /* -------------------------------------------------------------------------- */
-@@ -1700,7 +1697,7 @@ static int dwc3_gadget_init_hw_endpoints(struct dwc3 *dwc,
- 		} else {
- 			int		ret;
- 
--			usb_ep_set_maxpacket_limit(&dep->endpoint, 512);
-+			usb_ep_set_maxpacket_limit(&dep->endpoint, 1024);
- 			dep->endpoint.max_streams = 15;
- 			dep->endpoint.ops = &dwc3_gadget_ep_ops;
- 			list_add_tail(&dep->endpoint.ep_list,
-@@ -1776,6 +1773,8 @@ static int __dwc3_cleanup_done_trbs(struct dwc3 *dwc, struct dwc3_ep *dep,
- 	unsigned int		s_pkt = 0;
- 	unsigned int		trb_status;
- 
-+	trace_dwc3_complete_trb(dep, trb);
-+
- 	if ((trb->ctrl & DWC3_TRB_CTRL_HWO) && status != -ESHUTDOWN)
- 		/*
- 		 * We continue despite the error. There is not much we
-@@ -1850,23 +1849,35 @@ static int dwc3_cleanup_done_reqs(struct dwc3 *dwc, struct dwc3_ep *dep,
- 	struct dwc3_request	*req;
- 	struct dwc3_trb		*trb;
- 	unsigned int		slot;
-+	unsigned int		i;
-+	int			ret;
- 
--	req = next_request(&dep->req_queued);
--	if (!req) {
--		WARN_ON_ONCE(1);
--		return 1;
--	}
-+	do {
-+		req = next_request(&dep->req_queued);
-+		if (!req) {
-+			WARN_ON_ONCE(1);
-+			return 1;
-+		}
-+		i = 0;
-+		do {
-+			slot = req->start_slot + i;
-+			if ((slot == DWC3_TRB_NUM - 1) &&
-+				usb_endpoint_xfer_isoc(dep->endpoint.desc))
-+				slot++;
-+			slot %= DWC3_TRB_NUM;
-+			trb = &dep->trb_pool[slot];
-+
-+			ret = __dwc3_cleanup_done_trbs(dwc, dep, req, trb,
-+					event, status);
-+			if (ret)
-+				break;
-+		}while (++i < req->request.num_mapped_sgs);
- 
--	slot = req->start_slot;
--	if ((slot == DWC3_TRB_NUM - 1) &&
--	    usb_endpoint_xfer_isoc(dep->endpoint.desc))
--		slot++;
--	slot %= DWC3_TRB_NUM;
--	trb = &dep->trb_pool[slot];
-+		dwc3_gadget_giveback(dep, req, status);
- 
--	dwc3_flush_cache((uintptr_t)trb, sizeof(*trb));
--	__dwc3_cleanup_done_trbs(dwc, dep, req, trb, event, status);
--	dwc3_gadget_giveback(dep, req, status);
-+		if (ret)
-+			break;
-+	} while (1);
- 
- 	if (usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
- 			list_empty(&dep->req_queued)) {
-@@ -2137,8 +2148,10 @@ static void dwc3_gadget_disconnect_interrupt(struct dwc3 *dwc)
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 	reg &= ~DWC3_DCTL_INITU1ENA;
-+	dwc3_writel(dwc->regs, DWC3_DCTL, reg);
-+
- 	reg &= ~DWC3_DCTL_INITU2ENA;
--	dwc3_gadget_dctl_write_safe(dwc, reg);
-+	dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 
- 	dwc3_disconnect_gadget(dwc);
- 	dwc->start_config_issued = false;
-@@ -2187,7 +2200,7 @@ static void dwc3_gadget_reset_interrupt(struct dwc3 *dwc)
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 	reg &= ~DWC3_DCTL_TSTCTRL_MASK;
--	dwc3_gadget_dctl_write_safe(dwc, reg);
-+	dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 	dwc->test_mode = false;
- 
- 	dwc3_stop_active_transfers(dwc);
-@@ -2297,17 +2310,18 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
- 		 * BESL value in the LPM token is less than or equal to LPM
- 		 * NYET threshold.
- 		 */
--		if (dwc->revision < DWC3_REVISION_240A	&& dwc->has_lpm_erratum)
--			WARN(true, "LPM Erratum not available on dwc3 revisisions < 2.40a\n");
-+		WARN_ONCE(dwc->revision < DWC3_REVISION_240A
-+				&& dwc->has_lpm_erratum,
-+				"LPM Erratum not available on dwc3 revisisions < 2.40a\n");
- 
- 		if (dwc->has_lpm_erratum && dwc->revision >= DWC3_REVISION_240A)
- 			reg |= DWC3_DCTL_LPM_ERRATA(dwc->lpm_nyet_threshold);
- 
--		dwc3_gadget_dctl_write_safe(dwc, reg);
-+		dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 	} else {
- 		reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 		reg &= ~DWC3_DCTL_HIRD_THRES_MASK;
--		dwc3_gadget_dctl_write_safe(dwc, reg);
-+		dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 	}
- 
- 	dep = dwc->eps[0];
-@@ -2415,7 +2429,7 @@ static void dwc3_gadget_linksts_change_interrupt(struct dwc3 *dwc,
- 
- 				reg &= ~u1u2;
- 
--				dwc3_gadget_dctl_write_safe(dwc, reg);
-+				dwc3_writel(dwc->regs, DWC3_DCTL, reg);
- 				break;
- 			default:
- 				/* do nothing */
-@@ -2447,7 +2461,7 @@ static void dwc3_gadget_linksts_change_interrupt(struct dwc3 *dwc,
- static void dwc3_gadget_hibernation_interrupt(struct dwc3 *dwc,
- 		unsigned int evtinfo)
- {
--	unsigned int is_ss = evtinfo & (1UL << 4);
-+	unsigned int is_ss = evtinfo & BIT(4);
- 
- 	/**
- 	 * WORKAROUND: DWC3 revison 2.20a with hibernation support
-@@ -2485,10 +2499,10 @@ static void dwc3_gadget_interrupt(struct dwc3 *dwc,
- 		dwc3_gadget_wakeup_interrupt(dwc);
- 		break;
- 	case DWC3_DEVICE_EVENT_HIBER_REQ:
--		if (!dwc->has_hibernation) {
--			WARN(1 ,"unexpected hibernation event\n");
-+		if (dev_WARN_ONCE(dwc->dev, !dwc->has_hibernation,
-+					"unexpected hibernation event\n"))
- 			break;
--		}
-+
- 		dwc3_gadget_hibernation_interrupt(dwc, event->event_info);
- 		break;
- 	case DWC3_DEVICE_EVENT_LINK_STATUS_CHANGE:
-@@ -2517,6 +2531,8 @@ static void dwc3_gadget_interrupt(struct dwc3 *dwc,
- static void dwc3_process_event_entry(struct dwc3 *dwc,
- 		const union dwc3_event *event)
- {
-+	trace_dwc3_event(event->raw);
-+
- 	/* Endpoint IRQ, handle it and return early */
- 	if (event->type.is_devspec == 0) {
- 		/* depevt */
-@@ -2549,8 +2565,6 @@ static irqreturn_t dwc3_process_event_buf(struct dwc3 *dwc, u32 buf)
- 	while (left > 0) {
- 		union dwc3_event event;
- 
--		dwc3_invalidate_cache((uintptr_t)evt->buf, evt->length);
--
- 		event.raw = *(u32 *) (evt->buf + evt->lpos);
- 
- 		dwc3_process_event_entry(dwc, &event);
-@@ -2654,31 +2668,31 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- {
- 	int					ret;
- 
--	dwc->ctrl_req = dma_alloc_coherent(sizeof(*dwc->ctrl_req),
--					(unsigned long *)&dwc->ctrl_req_addr);
-+	dwc->ctrl_req = dma_alloc_coherent(dwc->dev, sizeof(*dwc->ctrl_req),
-+			&dwc->ctrl_req_addr, GFP_KERNEL);
- 	if (!dwc->ctrl_req) {
- 		dev_err(dwc->dev, "failed to allocate ctrl request\n");
- 		ret = -ENOMEM;
- 		goto err0;
- 	}
- 
--	dwc->ep0_trb = dma_alloc_coherent(sizeof(*dwc->ep0_trb) * 2,
--					  (unsigned long *)&dwc->ep0_trb_addr);
-+	dwc->ep0_trb = dma_alloc_coherent(dwc->dev, sizeof(*dwc->ep0_trb),
-+			&dwc->ep0_trb_addr, GFP_KERNEL);
- 	if (!dwc->ep0_trb) {
- 		dev_err(dwc->dev, "failed to allocate ep0 trb\n");
- 		ret = -ENOMEM;
- 		goto err1;
- 	}
- 
--	dwc->setup_buf = dma_alloc_coherent(DWC3_EP0_BOUNCE_SIZE,
--					(unsigned long *)&dwc->setup_buf_addr);
-+	dwc->setup_buf = kzalloc(DWC3_EP0_BOUNCE_SIZE, GFP_KERNEL);
- 	if (!dwc->setup_buf) {
- 		ret = -ENOMEM;
- 		goto err2;
- 	}
- 
--	dwc->ep0_bounce = dma_alloc_coherent(DWC3_EP0_BOUNCE_SIZE,
--					(unsigned long *)&dwc->ep0_bounce_addr);
-+	dwc->ep0_bounce = dma_alloc_coherent(dwc->dev,
-+			DWC3_EP0_BOUNCE_SIZE, &dwc->ep0_bounce_addr,
-+			GFP_KERNEL);
- 	if (!dwc->ep0_bounce) {
- 		dev_err(dwc->dev, "failed to allocate ep0 bounce buffer\n");
- 		ret = -ENOMEM;
-@@ -2688,6 +2702,7 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 	dwc->gadget.ops			= &dwc3_gadget_ops;
- 	dwc->gadget.max_speed		= USB_SPEED_SUPER;
- 	dwc->gadget.speed		= USB_SPEED_UNKNOWN;
-+	dwc->gadget.sg_supported	= true;
- 	dwc->gadget.name		= "dwc3-gadget";
- 
- 	/*
-@@ -2705,7 +2720,7 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 	if (ret)
- 		goto err4;
- 
--	ret = usb_add_gadget_udc((struct device *)dwc->dev, &dwc->gadget);
-+	ret = usb_add_gadget_udc(dwc->dev, &dwc->gadget);
- 	if (ret) {
- 		dev_err(dwc->dev, "failed to register udc\n");
- 		goto err4;
-@@ -2715,16 +2730,19 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 
- err4:
- 	dwc3_gadget_free_endpoints(dwc);
--	dma_free_coherent(dwc->ep0_bounce);
-+	dma_free_coherent(dwc->dev, DWC3_EP0_BOUNCE_SIZE,
-+			dwc->ep0_bounce, dwc->ep0_bounce_addr);
- 
- err3:
--	dma_free_coherent(dwc->setup_buf);
-+	kfree(dwc->setup_buf);
- 
- err2:
--	dma_free_coherent(dwc->ep0_trb);
-+	dma_free_coherent(dwc->dev, sizeof(*dwc->ep0_trb),
-+			dwc->ep0_trb, dwc->ep0_trb_addr);
- 
- err1:
--	dma_free_coherent(dwc->ctrl_req);
-+	dma_free_coherent(dwc->dev, sizeof(*dwc->ctrl_req),
-+			dwc->ctrl_req, dwc->ctrl_req_addr);
- 
- err0:
- 	return ret;
-@@ -2738,37 +2756,69 @@ void dwc3_gadget_exit(struct dwc3 *dwc)
- 
- 	dwc3_gadget_free_endpoints(dwc);
- 
--	dma_free_coherent(dwc->ep0_bounce);
-+	dma_free_coherent(dwc->dev, DWC3_EP0_BOUNCE_SIZE,
-+			dwc->ep0_bounce, dwc->ep0_bounce_addr);
- 
--	dma_free_coherent(dwc->setup_buf);
-+	kfree(dwc->setup_buf);
- 
--	dma_free_coherent(dwc->ep0_trb);
-+	dma_free_coherent(dwc->dev, sizeof(*dwc->ep0_trb),
-+			dwc->ep0_trb, dwc->ep0_trb_addr);
- 
--	dma_free_coherent(dwc->ctrl_req);
-+	dma_free_coherent(dwc->dev, sizeof(*dwc->ctrl_req),
-+			dwc->ctrl_req, dwc->ctrl_req_addr);
- }
- 
--/**
-- * dwc3_gadget_uboot_handle_interrupt - handle dwc3 gadget interrupt
-- * @dwc: struct dwce *
-- *
-- * Handles ep0 and gadget interrupt
-- *
-- * Should be called from dwc3 core.
-- */
--void dwc3_gadget_uboot_handle_interrupt(struct dwc3 *dwc)
-+int dwc3_gadget_suspend(struct dwc3 *dwc)
- {
--	int ret = dwc3_interrupt(0, dwc);
-+	if (dwc->pullups_connected) {
-+		dwc3_gadget_disable_irq(dwc);
-+		dwc3_gadget_run_stop(dwc, true, true);
-+	}
- 
--	if (ret == IRQ_WAKE_THREAD) {
--		int i;
--		struct dwc3_event_buffer *evt;
-+	__dwc3_gadget_ep_disable(dwc->eps[0]);
-+	__dwc3_gadget_ep_disable(dwc->eps[1]);
- 
--		dwc3_thread_interrupt(0, dwc);
-+	dwc->dcfg = dwc3_readl(dwc->regs, DWC3_DCFG);
- 
--		/* Clean + Invalidate the buffers after touching them */
--		for (i = 0; i < dwc->num_event_buffers; i++) {
--			evt = dwc->ev_buffs[i];
--			dwc3_flush_cache((uintptr_t)evt->buf, evt->length);
--		}
-+	return 0;
-+}
-+
-+int dwc3_gadget_resume(struct dwc3 *dwc)
-+{
-+	struct dwc3_ep		*dep;
-+	int			ret;
-+
-+	/* Start with SuperSpeed Default */
-+	dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(512);
-+
-+	dep = dwc->eps[0];
-+	ret = __dwc3_gadget_ep_enable(dep, &dwc3_gadget_ep0_desc, NULL, false,
-+			false);
-+	if (ret)
-+		goto err0;
-+
-+	dep = dwc->eps[1];
-+	ret = __dwc3_gadget_ep_enable(dep, &dwc3_gadget_ep0_desc, NULL, false,
-+			false);
-+	if (ret)
-+		goto err1;
-+
-+	/* begin to receive SETUP packets */
-+	dwc->ep0state = EP0_SETUP_PHASE;
-+	dwc3_ep0_out_start(dwc);
-+
-+	dwc3_writel(dwc->regs, DWC3_DCFG, dwc->dcfg);
-+
-+	if (dwc->pullups_connected) {
-+		dwc3_gadget_enable_irq(dwc);
-+		dwc3_gadget_run_stop(dwc, true, false);
- 	}
-+
-+	return 0;
-+
-+err1:
-+	__dwc3_gadget_ep_disable(dwc->eps[0]);
-+
-+err0:
-+	return ret;
- }
-diff --git a/drivers/usb/dwc3/gadget.h b/drivers/usb/dwc3/gadget.h
-index 2e864adf53de..ccd9694f8e36 100644
---- a/drivers/usb/dwc3/gadget.h
-+++ b/drivers/usb/dwc3/gadget.h
-@@ -1,18 +1,19 @@
--/* SPDX-License-Identifier: GPL-2.0 */
- /**
-  * gadget.h - DesignWare USB3 DRD Gadget Header
-  *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/gadget.h) and ported
-- * to uboot.
-- *
-- * commit 7a60855972 : usb: dwc3: gadget: fix set_halt() bug with pending
--		       transfers
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-  */
- 
- #ifndef __DRIVERS_USB_DWC3_GADGET_H
-@@ -86,7 +87,6 @@ int dwc3_gadget_ep0_set_halt(struct usb_ep *ep, int value);
- int dwc3_gadget_ep0_queue(struct usb_ep *ep, struct usb_request *request,
- 		gfp_t gfp_flags);
- int __dwc3_gadget_ep_set_halt(struct dwc3_ep *dep, int value, int protocol);
--void dwc3_gadget_uboot_handle_interrupt(struct dwc3 *dwc);
- 
- /**
-  * dwc3_gadget_ep_get_transfer_index - Gets transfer index from HW
-@@ -104,18 +104,4 @@ static inline u32 dwc3_gadget_ep_get_transfer_index(struct dwc3 *dwc, u8 number)
- 	return DWC3_DEPCMD_GET_RSC_IDX(res_id);
- }
- 
--/**
-- * dwc3_gadget_dctl_write_safe - write to DCTL safe from link state change
-- * @dwc: pointer to our context structure
-- * @value: value to write to DCTL
-- *
-- * Use this function when doing read-modify-write to DCTL. It will not
-- * send link state change request.
-- */
--static inline void dwc3_gadget_dctl_write_safe(struct dwc3 *dwc, u32 value)
--{
--	value &= ~DWC3_DCTL_ULSTCHNGREQ_MASK;
--	dwc3_writel(dwc->regs, DWC3_DCTL, value);
--}
--
- #endif /* __DRIVERS_USB_DWC3_GADGET_H */
-diff --git a/drivers/usb/dwc3/io.h b/drivers/usb/dwc3/io.h
-index c1ab02881424..6a79c8e66bbc 100644
---- a/drivers/usb/dwc3/io.h
-+++ b/drivers/usb/dwc3/io.h
-@@ -1,29 +1,32 @@
--/* SPDX-License-Identifier: GPL-2.0 */
- /**
-  * io.h - DesignWare USB3 DRD IO Header
-  *
-- * Copyright (C) 2014 Texas Instruments Incorporated - https://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-  *
-- * Taken from Linux Kernel v3.19-rc1 (drivers/usb/dwc3/io.h) and ported
-- * to uboot.
-- *
-- * commit 2c4cbe6e5a : usb: dwc3: add tracepoints to aid debugging
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-  *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-  */
- 
- #ifndef __DRIVERS_USB_DWC3_IO_H
- #define __DRIVERS_USB_DWC3_IO_H
- 
--#include <cpu_func.h>
--#include <asm/io.h>
-+#include <linux/io.h>
-+#include "trace.h"
-+#include "debug.h"
-+#include "core.h"
- 
--#define	CACHELINE_SIZE		CONFIG_SYS_CACHELINE_SIZE
- static inline u32 dwc3_readl(void __iomem *base, u32 offset)
- {
--	unsigned long offs = offset - DWC3_GLOBALS_REGS_START;
-+	u32 offs = offset - DWC3_GLOBALS_REGS_START;
- 	u32 value;
- 
- 	/*
-@@ -33,12 +36,20 @@ static inline u32 dwc3_readl(void __iomem *base, u32 offset)
- 	 */
- 	value = readl(base + offs);
- 
-+	/*
-+	 * When tracing we want to make it easy to find the correct address on
-+	 * documentation, so we revert it back to the proper addresses, the
-+	 * same way they are described on SNPS documentation
-+	 */
-+	dwc3_trace(trace_dwc3_readl, "addr %p value %08x",
-+			base - DWC3_GLOBALS_REGS_START + offset, value);
-+
- 	return value;
- }
- 
- static inline void dwc3_writel(void __iomem *base, u32 offset, u32 value)
- {
--	unsigned long offs = offset - DWC3_GLOBALS_REGS_START;
-+	u32 offs = offset - DWC3_GLOBALS_REGS_START;
- 
- 	/*
- 	 * We requested the mem region starting from the Globals address
-@@ -46,21 +57,14 @@ static inline void dwc3_writel(void __iomem *base, u32 offset, u32 value)
- 	 * However, the offsets are given starting from xHCI address space.
- 	 */
- 	writel(value, base + offs);
--}
--
--static inline void dwc3_flush_cache(uintptr_t addr, int length)
--{
--	uintptr_t start_addr = (uintptr_t)addr & ~(CACHELINE_SIZE - 1);
--	uintptr_t end_addr = ALIGN((uintptr_t)addr + length, CACHELINE_SIZE);
- 
--	flush_dcache_range((unsigned long)start_addr, (unsigned long)end_addr);
-+	/*
-+	 * When tracing we want to make it easy to find the correct address on
-+	 * documentation, so we revert it back to the proper addresses, the
-+	 * same way they are described on SNPS documentation
-+	 */
-+	dwc3_trace(trace_dwc3_writel, "addr %p value %08x",
-+			base - DWC3_GLOBALS_REGS_START + offset, value);
- }
- 
--static inline void dwc3_invalidate_cache(uintptr_t addr, int length)
--{
--	uintptr_t start_addr = (uintptr_t)addr & ~(CACHELINE_SIZE - 1);
--	uintptr_t end_addr = ALIGN((uintptr_t)addr + length, CACHELINE_SIZE);
--
--	invalidate_dcache_range((unsigned long)start_addr, (unsigned long)end_addr);
--}
- #endif /* __DRIVERS_USB_DWC3_IO_H */
-diff --git a/drivers/usb/dwc3/linux-compat.h b/drivers/usb/dwc3/linux-compat.h
-deleted file mode 100644
-index 563f8727cdde..000000000000
---- a/drivers/usb/dwc3/linux-compat.h
-+++ /dev/null
-@@ -1,16 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0 */
--/**
-- * linux-compat.h - DesignWare USB3 Linux Compatibiltiy Adapter  Header
-- *
-- * Copyright (C) 2015 Texas Instruments Incorporated - https://www.ti.com
-- *
-- * Authors: Kishon Vijay Abraham I <kishon@ti.com>
-- *
-- */
--
--#ifndef __DWC3_LINUX_COMPAT__
--#define __DWC3_LINUX_COMPAT__
--
--#define dev_WARN(dev, format, arg...)	debug(format, ##arg)
--
--#endif
-diff --git a/drivers/usb/dwc3/platform_data.h b/drivers/usb/dwc3/platform_data.h
-new file mode 100644
-index 000000000000..a3a3b6d5668c
---- /dev/null
-+++ b/drivers/usb/dwc3/platform_data.h
-@@ -0,0 +1,47 @@
-+/**
-+ * platform_data.h - USB DWC3 Platform Data Support
-+ *
-+ * Copyright (C) 2013 Texas Instruments Incorporated - http://www.ti.com
-+ * Author: Felipe Balbi <balbi@ti.com>
-+ *
-+ * This program is free software: you can redistribute it and/or modify
-+ * it under the terms of the GNU General Public License version 2  of
-+ * the License as published by the Free Software Foundation.
-+ *
-+ * This program is distributed in the hope that it will be useful,
-+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
-+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-+ * GNU General Public License for more details.
-+ *
-+ * You should have received a copy of the GNU General Public License
-+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.
-+ */
-+
-+#include <linux/usb/ch9.h>
-+#include <linux/usb/otg.h>
-+
-+struct dwc3_platform_data {
-+	enum usb_device_speed maximum_speed;
-+	enum usb_dr_mode dr_mode;
-+	bool tx_fifo_resize;
-+
-+	unsigned is_utmi_l1_suspend:1;
-+	u8 hird_threshold;
-+
-+	u8 lpm_nyet_threshold;
-+
-+	unsigned disable_scramble_quirk:1;
-+	unsigned has_lpm_erratum:1;
-+	unsigned u2exit_lfps_quirk:1;
-+	unsigned u2ss_inp3_quirk:1;
-+	unsigned req_p1p2p3_quirk:1;
-+	unsigned del_p1p2p3_quirk:1;
-+	unsigned del_phy_power_chg_quirk:1;
-+	unsigned lfps_filter_quirk:1;
-+	unsigned rx_detect_poll_quirk:1;
-+	unsigned dis_u3_susphy_quirk:1;
-+	unsigned dis_u2_susphy_quirk:1;
-+
-+	unsigned tx_de_emphasis_quirk:1;
-+	unsigned tx_de_emphasis:2;
-+};
--- 
-2.53.0
+A self-contained reproducer is attached (`ANT-2026-KBF66K68-e2e.zip`), buil=
+t at pinned commit `496cb67596cf83a0c75a9ccf138c6fb4069c730f` (current `mai=
+n` HEAD).
 
+This issue was found by Anthropic using Claude to study the security of ope=
+n-source software; I am from Ada Logics and have validated it myself.
+
+## Summary
+
+`buf` is `req->buf =3D net_rx_packets[0]`, a 1536-byte `PKTSIZE_ALIGN` slot=
+ in the static `.bss` array `net_pkt_buf[]`. `DataLength=3D0x8000` drives a=
+ ~32 KB `memmove` over it: both write (dest) and read (src) ranges leave th=
+e object, overflowing adjacent `net_pkt_buf[]` slots and `.bss` globals, in=
+cluding function pointers like `udp_packet_handler`/`arp_packet_handler` us=
+ed by later dispatch.
+
+`offs` is an `int` derived from a host `u32` `DataOffset`; `offs >=3D lengt=
+h` is a signed compare, so a large `DataOffset` makes `offs` negative and b=
+ypasses it, adding control over placement to control over length.
+
+## Location
+
+- `rndis_rm_hdr` =97 unchecked `len`/`offs` feed the `memmove`: [`drivers/u=
+sb/gadget/rndis.c` L1256-L1281](https://github.com/u-boot/u-boot/blob/496cb=
+67596cf83a0c75a9ccf138c6fb4069c730f/drivers/usb/gadget/rndis.c#L1256-L1281)=
+.
+- `rx_complete` =97 supplies `req->buf =3D net_rx_packets[0]` and calls `rn=
+dis_rm_hdr` before its own size check: [`drivers/usb/gadget/ether.c` L1505-=
+L1533](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138c6f=
+b4069c730f/drivers/usb/gadget/ether.c#L1505-L1533).
+
+## Root Cause
+
+```c
+/* drivers/usb/gadget/rndis.c */
+offs =3D get_unaligned_le32(tmp++) + 8;
+if (offs >=3D length)               /* signed compare: huge DataOffset -> n=
+egative offs bypasses this */
+    return -EOVERFLOW;
+
+len =3D get_unaligned_le32(tmp++);  /* host DataLength, used as-is below */
+if (len + sizeof(struct rndis_packet_msg_type) !=3D length)
+    debug(...);                   /* mismatch only logged, never rejected *=
+/
+
+memmove(buf, buf + offs, len);    /* len unbounded against buf's real size =
+*/
+```
+
+```c
+/* drivers/usb/gadget/ether.c, rx_complete() */
+int length =3D rndis_rm_hdr(req->buf, req->actual);   /* memmove already ra=
+n */
+if (req->actual < ETH_HLEN || PKTSIZE_ALIGN < req->actual) {  /* checked to=
+o late */
+```
+
+Neither check bounds the copy: the `debug()` branch never rejects, and `rx_=
+complete()`'s size check runs only after `rndis_rm_hdr()` has already execu=
+ted, against `req->actual` =97 independent of the host's `DataLength`.
+
+## Impact
+
+A malicious host controls both the size and (via signed `offs`) the placeme=
+nt of a `memmove` into `.bss`, corrupting adjacent `net_pkt_buf[]` slots an=
+d dispatched function pointers. On a bootloader with no ASLR or stack canar=
+ies, that could give the host code execution; I have not built or run an ex=
+ploit chain, so this is reasoned from the code, not demonstrated. `DataOffs=
+et=3D0` gives a less-controlled overwrite than negative `offs`; I have not =
+characterised that difference further. I leave the final severity to you.
+
+## Reachability / Scope
+
+Requires attacker-controlled USB host access to a device running the RNDIS =
+gadget, built with `CONFIG_USB_ETH_RNDIS`. No in-tree defconfig enables it =
+(a Kconfig choice against CDC, no default); 37 enable `CONFIG_USB_ETHER` in=
+stead =97 so today this affects out-of-tree/vendor configs, not any board U=
+-Boot ships, a mitigating factor worth confirming yourselves. Reproduced ag=
+ainst upstream `main` at the pinned commit above; I have not tested any rel=
+eased tag.
+
+## Validated Evidence
+
+Unit harness linking the real, unmodified `rndis.o` (built by U-Boot's own =
+kbuild from `sandbox_defconfig` with `CONFIG_USB_ETH_RNDIS=3Dy` and ASan) a=
+gainst a 1536-byte global sized like `net_rx_packets[0]`:
+
+```console
+[CONTROL] well-formed: DataOffset=3D36 (offs=3D44), DataLength=3D20, len=3D=
+64
+[CONTROL] rndis_rm_hdr returned 44 -- no overflow, as expected
+
+[ATTACK] forged DataLength=3D0x8000 (32768), DataOffset=3D36 (offs=3D44), l=
+en=3D64
+=3D=3D10=3D=3DERROR: AddressSanitizer: global-buffer-overflow on address 0x=
+647ecc028260
+READ of size 32768 at 0x647ecc028260 thread T0
+    #1 0x647ecbabb9f8 in rndis_rm_hdr /src/repo/drivers/usb/gadget/rndis.c:=
+1280:2
+0x647ecc028260 is located 0 bytes after global variable 'rx_slot' ... of si=
+ze 1536
+SUMMARY: AddressSanitizer: global-buffer-overflow .../rndis.c:1280:2 in rnd=
+is_rm_hdr
+=3D=3D10=3D=3DABORTING
+```
+
+ASan validates the `memmove` source first, hence the READ heading, but both=
+ operands are out of bounds: write (dest =3D `buf`) overflows by 31232 byte=
+s, read (src =3D `buf+44`) by 31276 bytes =97 the host-controlled-size out-=
+of-bounds *write* is the primitive that matters. The control run returns cl=
+eanly, isolating the overflow to the forged `DataLength`.
+
+This is a unit test of the real `rndis_rm_hdr()`; sandbox has no USB device=
+-controller emulation, so the full host-to-gadget path is argued from the c=
+ode above, not reproduced end-to-end.
+
+## Reproducer (attached: `ANT-2026-KBF66K68-e2e.zip`)
+
+```console
+unzip ANT-2026-KBF66K68-e2e.zip && cd ANT-2026-KBF66K68
+docker build -t ant-2026-kbf66k68 reproducer/
+docker run --rm ant-2026-kbf66k68
+```
+
+The container clones `u-boot/u-boot`, checks out the pinned commit, configu=
+res `sandbox_defconfig` with `CONFIG_USB_ETH_RNDIS=3Dy`, compiles the real =
+`rndis.o` with ASan, and links it against the harness above via `--gc-secti=
+ons` (only `rndis_rm_hdr` is kept, nothing stubbed). Everything runs inside=
+ the container.
+
+## Credit, Disclosure and OSS Scanner
+
+Found by Anthropic using Claude to study the security of open-source softwa=
+re, validated manually by Ada Logics.
+
+This disclosure follows Anthropic's coordinated vulnerability disclosure po=
+licy (https://www.anthropic.com/coordinated-vulnerability-disclosure, 90-da=
+y).
+
+OSS Scanner is a service by Anthropic to scan open-source repositories for =
+security vulnerabilities. Projects that join will receive thorough, periodi=
+c security scans by our strongest models at no cost. Maintainers receive bu=
+g reports including reproducers and proposed patches, triaged according to =
+a threat model they specify.
+
+Enrolling is self-serve, all a maintainer needs to do is open a PR at githu=
+b.com/anthropics/oss-scanner.
+
+red.anthropic.com/oss-scanner
+
+Kind regards,
+Stephan
+ADA Logics Ltd is registered in England. No: 11624074.
+Registered office: 266 Banbury Road, Post Box 292,
+OX2 7DL, Oxford, Oxfordshire , United Kingdom
+
+--_000_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_
+Content-Type: text/html; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Hello,</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+I want to report a buffer overflow in the USB RNDIS gadget: `rndis_rm_hdr()=
+` takes `DataOffset`/`DataLength` straight from the host's RNDIS header and=
+ does `memmove(buf, buf + offs, len)` with `len` unbounded, into a fixed 15=
+36-byte `.bss` slot.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+A self-contained reproducer is attached (`ANT-2026-KBF66K68-e2e.zip`), buil=
+t at pinned commit `496cb67596cf83a0c75a9ccf138c6fb4069c730f` (current `mai=
+n` HEAD).</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+This issue was found by Anthropic using Claude to study the security of ope=
+n-source software; I am from Ada Logics and have validated it myself.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Summary</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+`buf` is `req-&gt;buf =3D net_rx_packets[0]`, a 1536-byte `PKTSIZE_ALIGN` s=
+lot in the static `.bss` array `net_pkt_buf[]`. `DataLength=3D0x8000` drive=
+s a ~32 KB `memmove` over it: both write (dest) and read (src) ranges leave=
+ the object, overflowing adjacent `net_pkt_buf[]`
+ slots and `.bss` globals, including function pointers like `udp_packet_han=
+dler`/`arp_packet_handler` used by later dispatch.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+`offs` is an `int` derived from a host `u32` `DataOffset`; `offs &gt;=3D le=
+ngth` is a signed compare, so a large `DataOffset` makes `offs` negative an=
+d bypasses it, adding control over placement to control over length.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Location</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+- `rndis_rm_hdr` =97 unchecked `len`/`offs` feed the `memmove`: [`drivers/u=
+sb/gadget/rndis.c` L1256-L1281](https://github.com/u-boot/u-boot/blob/496cb=
+67596cf83a0c75a9ccf138c6fb4069c730f/drivers/usb/gadget/rndis.c#L1256-L1281)=
+.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+- `rx_complete` =97 supplies `req-&gt;buf =3D net_rx_packets[0]` and calls =
+`rndis_rm_hdr` before its own size check: [`drivers/usb/gadget/ether.c` L15=
+05-L1533](https://github.com/u-boot/u-boot/blob/496cb67596cf83a0c75a9ccf138=
+c6fb4069c730f/drivers/usb/gadget/ether.c#L1505-L1533).</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Root Cause</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```c</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+/* drivers/usb/gadget/rndis.c */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+offs =3D get_unaligned_le32(tmp++) + 8;</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+if (offs &gt;=3D length) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; /=
+* signed compare: huge DataOffset -&gt; negative offs bypasses this */</div=
+>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; &nbsp; return -EOVERFLOW;</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+len =3D get_unaligned_le32(tmp++); &nbsp;/* host DataLength, used as-is bel=
+ow */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+if (len + sizeof(struct rndis_packet_msg_type) !=3D length)</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; &nbsp; debug(...); &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; =
+&nbsp; &nbsp; /* mismatch only logged, never rejected */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+memmove(buf, buf + offs, len); &nbsp; &nbsp;/* len unbounded against buf's =
+real size */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```c</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+/* drivers/usb/gadget/ether.c, rx_complete() */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+int length =3D rndis_rm_hdr(req-&gt;buf, req-&gt;actual); &nbsp; /* memmove=
+ already ran */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+if (req-&gt;actual &lt; ETH_HLEN || PKTSIZE_ALIGN &lt; req-&gt;actual) { &n=
+bsp;/* checked too late */</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Neither check bounds the copy: the `debug()` branch never rejects, and `rx_=
+complete()`'s size check runs only after `rndis_rm_hdr()` has already execu=
+ted, against `req-&gt;actual` =97 independent of the host's `DataLength`.</=
+div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Impact</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+A malicious host controls both the size and (via signed `offs`) the placeme=
+nt of a `memmove` into `.bss`, corrupting adjacent `net_pkt_buf[]` slots an=
+d dispatched function pointers. On a bootloader with no ASLR or stack canar=
+ies, that could give the host code
+ execution; I have not built or run an exploit chain, so this is reasoned f=
+rom the code, not demonstrated. `DataOffset=3D0` gives a less-controlled ov=
+erwrite than negative `offs`; I have not characterised that difference furt=
+her. I leave the final severity to
+ you.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Reachability / Scope</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Requires attacker-controlled USB host access to a device running the RNDIS =
+gadget, built with `CONFIG_USB_ETH_RNDIS`. No in-tree defconfig enables it =
+(a Kconfig choice against CDC, no default); 37 enable `CONFIG_USB_ETHER` in=
+stead =97 so today this affects out-of-tree/vendor
+ configs, not any board U-Boot ships, a mitigating factor worth confirming =
+yourselves. Reproduced against upstream `main` at the pinned commit above; =
+I have not tested any released tag.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Validated Evidence</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Unit harness linking the real, unmodified `rndis.o` (built by U-Boot's own =
+kbuild from `sandbox_defconfig` with `CONFIG_USB_ETH_RNDIS=3Dy` and ASan) a=
+gainst a 1536-byte global sized like `net_rx_packets[0]`:</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```console</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+[CONTROL] well-formed: DataOffset=3D36 (offs=3D44), DataLength=3D20, len=3D=
+64</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+[CONTROL] rndis_rm_hdr returned 44 -- no overflow, as expected</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+[ATTACK] forged DataLength=3D0x8000 (32768), DataOffset=3D36 (offs=3D44), l=
+en=3D64</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+=3D=3D10=3D=3DERROR: AddressSanitizer: global-buffer-overflow on address 0x=
+647ecc028260</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+READ of size 32768 at 0x647ecc028260 thread T0</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+&nbsp; &nbsp; #1 0x647ecbabb9f8 in rndis_rm_hdr /src/repo/drivers/usb/gadge=
+t/rndis.c:1280:2</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+0x647ecc028260 is located 0 bytes after global variable 'rx_slot' ... of si=
+ze 1536</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+SUMMARY: AddressSanitizer: global-buffer-overflow .../rndis.c:1280:2 in rnd=
+is_rm_hdr</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+=3D=3D10=3D=3DABORTING</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+ASan validates the `memmove` source first, hence the READ heading, but both=
+ operands are out of bounds: write (dest =3D `buf`) overflows by 31232 byte=
+s, read (src =3D `buf+44`) by 31276 bytes =97 the host-controlled-size out-=
+of-bounds *write* is the primitive that
+ matters. The control run returns cleanly, isolating the overflow to the fo=
+rged `DataLength`.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+This is a unit test of the real `rndis_rm_hdr()`; sandbox has no USB device=
+-controller emulation, so the full host-to-gadget path is argued from the c=
+ode above, not reproduced end-to-end.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Reproducer (attached: `ANT-2026-KBF66K68-e2e.zip`)</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```console</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+unzip ANT-2026-KBF66K68-e2e.zip &amp;&amp; cd ANT-2026-KBF66K68</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+docker build -t ant-2026-kbf66k68 reproducer/</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+docker run --rm ant-2026-kbf66k68</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+```</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+The container clones `u-boot/u-boot`, checks out the pinned commit, configu=
+res `sandbox_defconfig` with `CONFIG_USB_ETH_RNDIS=3Dy`, compiles the real =
+`rndis.o` with ASan, and links it against the harness above via `--gc-secti=
+ons` (only `rndis_rm_hdr` is kept,
+ nothing stubbed). Everything runs inside the container.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+## Credit, Disclosure and OSS Scanner</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Found by Anthropic using Claude to study the security of open-source softwa=
+re, validated manually by Ada Logics.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+This disclosure follows Anthropic's coordinated vulnerability disclosure po=
+licy (https://www.anthropic.com/coordinated-vulnerability-disclosure, 90-da=
+y).</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+OSS Scanner is a service by Anthropic to scan open-source repositories for =
+security vulnerabilities. Projects that join will receive thorough, periodi=
+c security scans by our strongest models at no cost. Maintainers receive bu=
+g reports including reproducers
+ and proposed patches, triaged according to a threat model they specify.</d=
+iv>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Enrolling is self-serve, all a maintainer needs to do is open a PR at githu=
+b.com/anthropics/oss-scanner.</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+red.anthropic.com/oss-scanner</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Kind regards,</div>
+<div class=3D"elementToProof" style=3D"font-family: Aptos, Aptos_EmbeddedFo=
+nt, Aptos_MSFontService, Calibri, Helvetica, sans-serif; font-size: 11pt; c=
+olor: rgb(0, 0, 0);">
+Stephan</div>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN"><span style=
+=3D"FONT-SIZE: 10pt; FONT-FAMILY: Arial; WIDTH: 483px; PADDING-BOTTOM: 20px=
+; PADDING-TOP: 20px; font-size: 10px; color: gray" valign=3D"top" colspan=
+=3D"2">ADA Logics Ltd is registered in England.
+ No: 11624074.<br>
+Registered office: 266 Banbury Road, Post Box 292, <br>
+OX2 7DL, Oxford, Oxfordshire , United Kingdom</span>
+</body>
+</html>
+
+--_000_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_--
+
+--_004_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_
+Content-Type: application/x-zip-compressed; name="ANT-2026-KBF66K68-e2e.zip"
+Content-Description: ANT-2026-KBF66K68-e2e.zip
+Content-Disposition: attachment; filename="ANT-2026-KBF66K68-e2e.zip";
+	size=5053; creation-date="Wed, 16 Dec 2026 09:19:01 GMT";
+	modification-date="Wed, 16 Dec 2026 09:19:06 GMT"
+Content-Transfer-Encoding: base64
+
+UEsDBBQAAAAIAAAAIQDJmEqHQQUAAOcKAAAnAAAAQU5ULTIwMjYtS0JGNjZLNjgvcmVwcm9kdWNl
+ci9Eb2NrZXJmaWxlnVZtU9s4EP6eX7GTY1p6RXEIlLb03JuQGMgUEiYJfblez5Vl2dFgSz5JBtLS
+/34r552Wzk3zIbZXu+t9efZZHw8H51BGpbTlYWu/0dyvBf230A2Oeu1+eDwc9MdBv+tLJYW0XFNm
+xTWv/QYXQkoew3WZSZRGGQem8lxY8KEsjNWc5lCSSCnrzS6QUyHhNGh3YbvVbB2Q3RZpvnjSQF9d
+ntAysxBpKtkEhIHPTvnzK1BapEJ6OTX4bndAIdHqC5eQC62VBipjyEtjQeIbIg6l4XGj1h6ewBj/
+gnHYGZyf98b+/ssDFh08f4aX5MUebbLnz+hLxpLdvRfsIIn2mwcv2fO9ZlKZds7a/ZPwbTAc9QZ9
+v9Ws1YaXfaCFJSm3mF5MLYdHj5YSIY2lWQZkCoRIRebPRHNXEy5jA3/XYP5jlDCurUgEQzcGUuFK
+c8UhZQwiYZSEJOO3ELE1o2JqJ0ruLa4k5tfLe8NtWVilMrMUFVOeJTORuRHpmiM0FIwT7A8nGFwh
+MqxrWYq4cpmJyJisuk3wZM3uxuWZyrJIITMRZpZxajgYldgbqjkptCpcVtw4tzkmMbPFKlWm5N8B
+eDYvvCy7zhtmAhNrC3PoeVjDRiVTOl0eohWb5CqGp7ebVkunG9Ktrxsd+7ZS+7UOZVSm5Dun7m0/
+kIpopq/td4dVIZex6ByITsC7ptpDK5c5Xo013u81HIIOZRM+G6RMSY4hg7AG1I2EjE653gE7QdxT
+GAUX7WF7HGCJOLtSpQUctljIFOuwAfpv6NUoZwYipyl2y9KpcRjjzBJnNIVtQqJSZDGhOr03Mn+Y
+CX2N8+mw70A6C2vRN5RMyqiB5fM2x9wzmnmaF6r2bjB80+0N1yRLV4vI70fs6uQUNL8mBdWIMEcY
+VXmUTERaaswCZz5St/AUhv1ubwQpjV2LHRPMEV2lPAzaZxBrZCttvNJE3kzP0zIWpqHQ5Q2mUKnm
+PFd6SgxNuJ2iE2kdz+EY0tQ0YDxB3qlaALHCge0PxjhGBYIGEObO/kJ1drDS6JLHwrpOOOmEasmN
+AckxBMyI6FIa7GmjItj2COm1c3zWPhn5dZICSRCWCgmUJJrmOFCq4lsgg108w5zR8Rfu0zjWzilJ
+klIiFytJXDfx6mRITHT5XK/KXVFLp+M/AOrTwWiMp4575nUNY56wqtjw2kMAe7LEwVmiuOEZpkWB
+qJ0rEYL1rHB7OToKg/Fp2Ol2UMrlujAYficKZ+1bzd3938rz2Xjww2D+f3Iqi3+eV4oABRJA/Z/O
+oH/cOwm3l5HfbQR8N/owCofvK8HR5fFxMHxSh8bc8y9E9mYBgq2va5j4Vr9XmIeRvHppxdk/gbxb
+26ozw7KDtLGH0BlcfFiH65xmMiGvEKtAU+q4stJAxshg7sutbUJStkJfjBvAgMP6dK7EYIFR4LeM
+F3YmD3UeTmIN286nktkUHK/gA7pczIzmCddcMm6euMnC7Q6lxKWDGzOGS3LkiMZM88htOMlRZmwZ
+RTh5jVqV0NwPhuAVinnLx2okHujJZv2BvMt2NjNcNWTT6c96QxSgGAlfMZp5GOHCbNU1mT+kcrdC
+JXy0408b9duq11ZEMrgYYw4jP+YWow1xOV8Zv3lII6VtqGTI3ceSv3s4q5kjkt2V8ejD+dHgrPdX
+MAwv2uNTfxYNbqhq47WaVUzV/dJc12qd8y58rFdnZlLfqROGf5xNFDz2fR+K2ffh4qPQ9x8vuJ10
+VhvhHtE7lcqF+wCoutRqIsxccR2K7gA3ZAxkd13vx7V7NTsP3uMi2/qz/qn2H1BLAwQUAAAACAAA
+ACEAb87EM7wHAABmEwAAJgAAAEFOVC0yMDI2LUtCRjY2SzY4L3JlcHJvZHVjZXIvaGFybmVzcy5j
+zVj9b+M2Ev09f8Vci24lR7Ycx3WDbB0g2eS6QbLJInFu724buLRE2Wok0aCofPTQ/71vKMmWnA8c
+cHfACdhkRZFDzsx7b4bxO1vUoZssNrQQOpN5To7QwUKap6WkDy5FStPhxaQ76A9G3bOjv45GZ6O9
+HhbxumMd38uczELS1cnhuUdFlqowjmIZUrHMjZYipZAn6dwv8pk/F+FcGl9nYZz3gn37e6rT6SLU
+jssWHTX7TQaGZkWcGIq0Sq31ZZxlsHnTPVLKEOxKj3Ip6VgFd1JHcSJdeojNggQFWkRGhmzs6uL4
+9Hr6+fDD2clk+un6Z1pIEUrtkXwUgUmeSJRnv7k+gk2R5UulDSXiSWpEIwv5q8pltYwtwrOEh5Vd
+FxVZYGKVUZyRfpwGKl0m0kjHJecFpyWWaDi988PgR7eO4ARmQpmbOBPW0qyIIuz+K8zliTK/UpzD
+p50fdkfd2ZORNE/UTCS8YW+W5whC/DvigrOysdwojbeTvx9+mJz/g5L4TlImzRTGlgKBMvnX/i05
+n88m16f/PJkenp/+fEFja93DLrwhLOdxKNm90iKOFVgjyzszxem+3vLmGPDxrxd49hxuj04NH/Xi
+ckL5QhfZHccoFTjA4bXIEDcta5e/wGNlZ2oZc8RSmRlqQ+E9xdZeEmd38GiFAwAqKVOV2HixvQLg
+7bFVlSGlgcqAuwIQ4vnCGHZcdzFstEoSGCuzaT8ju4YeVJGEQFMW1iesDJRHKiM3TfP51HLipdSW
+eF64HMwdeqTpNJG7A7wNh3S0zyaJPoFbYi4nsOHVL+cym5uFR8fCiMsoyqUp/1+PX14eNT6Vdqqx
+espFkVYjJ2UkAYrPUn+2pz7NIlXbbQ1Wq0uLfws+AkAJjnUlc6nvpQ1E41CciUAVmWmmovHZsgJY
+VBtZJGZEYWRe7qMwGzFpLNymPSInj+dM7jgzlhb+1rdxFiQFUPhTbsJY9RYHrSEdZ/PNsRCreWzr
+21BGccZ69OlycjLdVID+Y798dor1VDvp4/HV9PzkglYPcrd+/I6lmoqct8Dh2tNXZts0Wz3MtqZZ
+0AjoTFOV9Rb7dhME6gXawvIWpl8xA1bamj+lM5V4LZ68ik/FNuSjkZoVa4Ny9yoOqQOCe/ZbYgHi
+vuc9LRieaZRHkYDiRkXCVH923v03ZKtX1hxmYTfKBfgLr8ciDDXXH1HPDoTWMcoLNO13hdJkESbo
+QcdG+nA/pKUAf2Nj8WXjypvlDFctWctZGtcGu+XBuwrhiRL1QN2uRXIuUklBIrC3ithUoLQultZX
+sxCGI7JWnxkqUKLKOgKh4zUvpQtBVLWKivA3EbDItXWU9TZn7cZ4PF/MVMHIthGqTpyXfKhUGJuV
+TAlQqqmqEF9bMLu1CaMvHCL4ncTGJLILaYshwgUkyUG4w5l6JCP0vGT2496oOxrS+QlUfL2ZxQPI
+a5XMaW/dWaLSw8HdwdTQvbv1ry3G8pLdHtM9vQPLoug9BnZ4wLmngwPac+vxavJg/W1n5DYW7a4/
+DIbrVX9Yz87F07rGv1bgoStL8cRJKtNQheqZe9xkhBb9K2+YycB+w78QcjVVlYi2R5NaRV98mEbV
+MXhmHaZUpjDlVGfyqO/VylINuW4Vojr41Ti84skvC9sba4Ze7dUbk/a8pqOvT9wZeE3fq4lIjJap
+iDPGb5UDoA29JGqT36o8fl1t/LrYuNxlPFGfs8PGuON0OHgxcNBHJ0A/NeNI795tKPa2ncJL3I1I
+YvH2trvKT02ZZ8sZcd8ffm9BxjuzK1YR66RZuZQG7LJxAU9N5HwzHj9vjTdLYNFsrcfjX7Jv6uBW
+RqpD7dN3YUsrHVh/Jiteu6q4v2Qw2ALgS2Fwq3OzlPPToaOTCy5KHy4vJleX56zVDzJJugh9WtPK
+ppnKrXv1OmpW7zFxJese1IUdb1zQbdczrkGNKKAdhlDn0kplfjCuoNO2WXYkWDfosxcLFnzjenRz
+dVQVo9LwNk8Y02hYLwefUii6Y0sXfmwPAfhB392HjC+5fGB+WRbYxUZ/2yhPVh1qg5MFRPHTzfXE
+9qjoNpZlD4tqgVQutaqvPKs6MpP8E0UcH+r+qLb2Ugfa7N8y1bjm1DhBSZNJVJ/Ib+Gl+x88z9H3
+tYLAbRMA+40sj5FVh/M2Hg7dZnc6HkCMkJnxaPjc7H/nkGt99juVhHX8EdLrdxpi1fH5+lINlVDp
++Hw4v1PJBr9WJrXFbYujKyUeDV8NTnMB2yg0F8PvQgZFplZI8LjdkI9L3GBlWHKTZz/n3+FkAune
+J0AxQzkC3SMtUqgnQ9is7yYJA1igMzBtkvQf99DDvkHLNSvBmZp+FrQNCtK8EDp8jYjlHuTsDn4c
+oXrDU3vBCuWsmDtuN1HzOWKAHimN81SYgMEsEQh0SAV6u/BNgpbGXVYedCVn8RGz9ckG0mdv0QK/
+QVHLx7TITdXnwcpmb6eyWu5RkOzl83/PpTKrt1zB5i2aj9ux9F7n1/8toUoPXiZVFCVFvsDNKETq
+/k2i2aahpsp+mVEAXaMjbkh0hR17+akajUsGITrxYMF3xqhcGaKbY7XmvzOUbb2oL/YzboRrYcWV
+JSmAhk0grFL3KtG/nE4+Xt5MVn/O4E4HGxVZ7cNfGmyvAoDFaGDQVPwJUEsDBBQAAAAIAAAAIQC/
+ng+b3gQAAPcMAAAnAAAAQU5ULTIwMjYtS0JGNjZLNjgvcmVwcm9kdWNlcl9vdXRwdXQudHh0rVfb
+bts4EH3XVwywD7GRyKIupiQDWsBt026QNCkcF9jdIDAoirS1lUWDlFunD/32HcqX2Gl3kdQVlNjh
+DGfO3A6ZLMtgUda1KICr+bxsIMsyJ0opz2ncxw+ZhIzwuM9SzqUfJpzKPCI05XFIpON8zJd1swRe
+sXoKn4U2paohID2/l0Dn9DQgQZ8kJCIpCcL0NIklCYIYbRPf9b+J1cL/tlUJfBL2g54fpl3HQVTD
+67GLMupevnpL6SVNQNdFaSZ6PpkVutOFZY1oZ0zXwhhE7ejVxFSqGYDfD6mbPzQCppXKWQUdNFeL
+ZoIaC8Y/icbckfsz+HA5vr34+3wyvLp4d41O3SMe5+71zfV4dHN1D19EVblS6bkoBvCGNexGSiOa
+LKTQUfg1i6LuWSu4EvW0mWUBOYNK1BmNfhWE/UyBFs1S2wJHEbgu1AoUFkpW6ssZMANYBMEbURwb
+/3A8Hr6+vAeMfIrO9uIjq4QQAp0wiGmyCf2HOfkVSciOfdCCT7LsfDS6GQ1gWBQa++uWYbOVX4Ue
+bHrKzZdSCu1uUwnY9mytC2RFo1hwToIkoARYAwu+XcxZLBkmI1/gSiwlj6mQftEnYA5WcCSc0fnw
+DSgJBh1Dmzxr64n1ZqYFK2BMHMDnN7LvKJUSyhrmYj5HnJAvy6pwq+rz3GuUqozXTq1nGjYVgZuX
+tfE0TnM5F49f1stIDYuywnB141Vl7jHDaq/X88w2LRNLHqr+bmFS1o3QXCwapc0EgeDfGi2W3PTK
+mg/SZBCugfuPwPM8lYkFftDGntHc02KhvEKXlmm8pcm9KSumovFazR4f+EFCBsHaYrBvMclZmwqG
+v7yF4t6GOHBPmg58f70ltCWgecSFTyKfpwCdNt5VQic0cquyXq7cab20i7xnVI+eklXAULMLnVc2
+vRc48yENwyBnjBYp/ghGJE8YMmYkbWgkKFgQR74oumun0b7TIGlxTibWwwRLo5tJC/pZQHD3EUD6
+u4SlhQyDqAXSQkDvS6O9SnFWedgR2+xZpxw1953mRR6nIe9bv2lQxAF+2n6llBVSJjTnaUpShk6d
+J61cGrAekIsABwT52wCT2D5bGv/MdMnySsDJhupPoBCytNSGSE+elDXyT6Dz6CHmlHR302SPCOf2
+4/v3w9FfLxjyF/Tg0/51bmesQBObuLRa1gUOr53K6fRhyx0DrMQeZomWANniJe+BBUu8x1o4GoN/
+NAb/ZzBkv+/31zMx3Mn0XqbQvocYbFVhK3rme2ghJEdbeC6G/8xk9H95eJ6Fn6nFXvPjKT8V2Psd
+VQswe+s4VzgCom4M4EG3WFQlcoG9TrYj07WjsRlUSwIDeHxaiB+Qp0pWVbtZWmsRPFjwJEBmR55F
+hqNAYkD1PwRbIBTZoN/iK2LZGpQMpW+1QFaZWR0tpghiJy1QetvgLfJHm6W/k87L4jvLwU6qy+ns
+yWYZ7qRr1lvf27aW+zvp0oiNhuFq0e6WCUrfrVnyiVMrTR+lpb00K11YkttIqU2eKo2yRJo/WPs7
+IcgYpa9V3eAZhB63TLhFxW1RtGYP+N+D+lQeVAWYlV7ggc9A5f/gJfMAW57bvci50N4Ralbtb5YC
+pVc2w1hSPBQOw+K2RqM2hz8Q83xzhxu+uhmNL67fOed/XowzP4ycYa60vev+C1BLAQIUAxQAAAAI
+AAAAIQDJmEqHQQUAAOcKAAAnAAAAAAAAAAAAAACkAQAAAABBTlQtMjAyNi1LQkY2Nks2OC9yZXBy
+b2R1Y2VyL0RvY2tlcmZpbGVQSwECFAMUAAAACAAAACEAb87EM7wHAABmEwAAJgAAAAAAAAAAAAAA
+pAGGBQAAQU5ULTIwMjYtS0JGNjZLNjgvcmVwcm9kdWNlci9oYXJuZXNzLmNQSwECFAMUAAAACAAA
+ACEAv54Pm94EAAD3DAAAJwAAAAAAAAAAAAAApAGGDQAAQU5ULTIwMjYtS0JGNjZLNjgvcmVwcm9k
+dWNlcl9vdXRwdXQudHh0UEsFBgAAAAADAAMA/gAAAKkSAAAAAA==
+
+--_004_LNXP123MB207580762F27B38A4623DCB5B95E2LNXP123MB2075GBRP_--
