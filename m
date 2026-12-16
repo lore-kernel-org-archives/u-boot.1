@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D581606A326
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 13:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896D2606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 13:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=mFhmQRJ4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G+918WlN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jhCCWGWz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SAphF9kD
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 02D3360687;
-	Wed, 16 Dec 2026 13:04:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 622F660E79;
+	Wed, 16 Dec 2026 13:08:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FFhX2IYqAJQ3; Wed, 16 Dec 2026 13:04:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4C50060AA6
+ id buBV3y7Md__G; Wed, 16 Dec 2026 13:08:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3143460A8E
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797426275;
-	b=PZMCxmt2zwo/PgMRiEo9j55PCGT7TtPlTrss4z4vG4kua0VAMjg2mGwSRmqIkXbL7Uz6
-	 KkHztqa8F4EXvNpOFkY6zOHsUv5+hQjS5hAbxY/WQ5JrxXTntizE24MWLiwNLb+FkPKoG
-	 wWyXDGa6QVIR8CPXtUKN/fiKx0WAi/69cmLhiOrEGUyfIxP7ECkuznRHGSd4vOIs/QhnH
-	 Pas14e0TcrQoZUFr1Rj8JOhR5Yze92uAxu5CLmuTp8/gtTsvHrOownQ7i3BxR4gIQU+TM
-	 NOXc9T4rsIeyTkSzP65T4yyO8ib9TD+p5wT8JjsrEQWDO4ozZNJgtNDe9/fVLJFM1NQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797426485;
+	b=mBsQ5NziMA1P4hW/LRgn+7Dux7pG2g8+sHhxk5fRX5G5Qo/1xrIzEcVJvn735mhV+xQL
+	 7ZXp2OKTm8GBQ5LW6o0lXSRyklTGcVT59ly1E+UQGA6I0hKzcL9hGD4/abZey6tPoDmil
+	 s0c9bfybM/OA/rvicBwQdCz6nDladN8zj4Fh7KLtm5duNA3TkznIEBJPLP9QAYvPVwZqQ
+	 Sc8XPufFmFhuct7p0gm88B/wcpBsZ89pu5GlNlUT6fKo0p7WdKgMXo9XmF11UyDpmYvJx
+	 5ghlj9u1GgJhv/Yrov1jkJiSek6ecBz0pxxCcS1G4x5pd3ZgVjZBM/NZKJ3WqHGjtrg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797426275;
+	c=relaxed/relaxed; t=1797426485;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,76 +32,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=tMqisESEpo7XIzJdOGEosJau49I8hRb8O1+a3CchpEQ=;
-	b=r6cB1seXl4ra6HGrQ/Q34KfRT3+mcr551KUTzSuDPoYPcAxkk81ogdKbPqjLi9NaeQpD
-	 1tmZp/HT+n+qhRaR4T2hNsiTEFnW7luxW8bYl541w1sUyEJpGWJ7TfmtF5mPW8E45MvZr
-	 SPGYCQcRVex6zUzlF0P5SS6pUx5T+l4uCobcx2ufitXT5OVFA96f/CLKVA4ueOJSGgVQG
-	 qc3LP+8WLQIB4hDgCApMeIQG0qEt3l3Vn8gPHEIJInqF7SISqBljTaI8n4/fcQb6eSXMo
-	 RJw+5NjGd5kcWyaMj8htSfDFlYMJjeigJpnf2jfrMfedeBexlcs/ZtF2OKeieG5QEOQ==
+	bh=3hXXOY1LivnHB+Wj3VQ9xTPakhVLz538z9QOk0so3Fo=;
+	b=Q+9JPQ/lcCwAvXeU5SnO3QW/QEqLsq7GvIVb/JYD49ptYk0VRpaqQiCw8bX41PVuPimK
+	 +u054fOq/1I/GvjxRHMD0ykI2lvdw9CUGo9a4ltt+094Q0IBm/rORFh/ZUFd9o24XNpFx
+	 IGiqWujqQGfxbQsEqK6ood/hmmyXBKX399mO1zRk20/jYCvtOR0mF7llk1/oN92m0d7vr
+	 9aHsMZHGwtxUcWTPM/JUjNC13iAdnXh5SDqZ4Q50TcvSjps+LQhcfxclgm9lkLK1Jb7k7
+	 sK9mLIdr6z8gS5i3P7iOBMGXWkmbCqVc0dE94g/GP71Q174HnR0Q6TlGh/nG4sVTiwQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797426275;
-	bh=tMqisESEpo7XIzJdOGEosJau49I8hRb8O1+a3CchpEQ=;
+	d=lists.u-boot-project.org; s=default; t=1797426485;
+	bh=3hXXOY1LivnHB+Wj3VQ9xTPakhVLz538z9QOk0so3Fo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=mFhmQRJ4a6R2QxH2veGxdjk4hTzjb+H5XlNJJys+G1pJMTq97Obz4S0DQos8+EFw2
-	 R91IDxeGc/xSQlwlOeEpCXATZZ5aaisu8FepEPMXV3/Zh3EPqIDCtvm6UstNFlNXoE
-	 Kzy/jmpNV2zK+vmi1DpfQphAb8cZny9yR4J+7NH4ui/b0ds4Z3QLoOTDIFVmwhzhvQ
-	 scgwYvN5vBlHq2fp4DEfBkm8miCNy50OBcf7ieGDciayKr2w+DtSS8BHxKqNqhiczA
-	 hyuyfDGnox08jDj8DdxVV6XcwsYHVK9JC71eOfAF+jG9N9UY+VQu7jjRbxukssRn0l
-	 L8mD21iaICBJg==
+	b=jhCCWGWzDiq/t3dQbN/vkvoh0ns+y5Ov1/4055/vE2OYGpuD2CPHq09T8iQ11eb+i
+	 f5qsNXrsTTFGz066ErSbAaTxIQ1WkToWQGwP82epC1ykQnrbGuF2z2TpZurHGKp1Tu
+	 XJK1PGVeE8bLs21MMH3LlQNgjnJJcL7pyDxM4O7Zld+fuiI4WdmmJLL10GflRli+d0
+	 hzX3wefoggnWu0yWXkuiJLqIyKk4KxfdGEOB8vhuj72cgqA7e4AAMk1LJ2IDTDuzI7
+	 G+x2Z8OL2IyBYJjfwd7o8zhnvPN2dZ2H7E50j0kZehzmKJDyIYLmch5pRZUcXqmoyB
+	 yqXxYnEC7C/pQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4C50060AA6;
-	Wed, 16 Dec 2026 13:04:35 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 9CB421BF
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:04:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3143460A8E;
+	Wed, 16 Dec 2026 13:08:05 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 03C8B1BF
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:08:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 7FAF7821B6
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:04:34 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DDD6D40FFF
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:08:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VRHIt7KYXrfq for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 13:04:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2474F821B4
-Authentication-Results: smtp1.osuosl.org;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JtSUV0KW75Yo for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 13:08:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C40C140FDD
+Authentication-Results: smtp4.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=G+918WlN
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=SAphF9kD
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2474F821B4
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:04:32 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C40C140FDD
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 13:08:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 47BFD4499B;
- Wed, 16 Dec 2026 13:04:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A07841F00936;
- Wed, 16 Dec 2026 13:04:24 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1C2DD447E8;
+ Wed, 16 Dec 2026 13:08:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BD141F00936;
+ Wed, 16 Dec 2026 13:07:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797426272;
- bh=tMqisESEpo7XIzJdOGEosJau49I8hRb8O1+a3CchpEQ=;
+ s=k20260515; t=1797426482;
+ bh=3hXXOY1LivnHB+Wj3VQ9xTPakhVLz538z9QOk0so3Fo=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=G+918WlNtXy/N85/NZucvicjzzSxd12r5NFBtfMUqvhHUZbv1HKx0bJ1jksYYoq5x
- 8LMaclLZObpUG8o/pQziFehPe6waerBykkMYDRiWD3/vFjBEgKDjePMufm0Nn4BRJ9
- RQqehQVeaNPEhp1lp/5MURyQujsesfc+RtwvQ4Q1wA/Y2wiHPvFLXZ9auVCr8JwDeB
- SLeDVPefT2BIehKk/3dHTdNJEPg97+AvQEChBkanJvzt/Mgvo71FmTfBDgztlhr6Ds
- 6y7BxCpdi7Hr1ThcbXzHKTEv26ttWix/8Xy6pdGLAXxcl+CvuJKS4BZu0OG9Jwi3Fn
- St3mgSO44Dccg==
+ b=SAphF9kD3QCsvA2zRUmK3eLVpNUdRr3MF1g2eA9rLGwNhpGKu9b6ynzfpAcdb0Uas
+ fB2Z40iuRuVpWHsSDK+ZMpnEpi+sjZ7iMr8Aofkttco8+2NwADyPk9ijkE6uf+u7G/
+ u1gkSuKNMImbtvYz3pBJvV+DO6mzxc+oSl8GnlOq4WXutz4sZd+IO7+O49knDFnJB6
+ Q2XqNWKPc09cpf7sB+9nB9UvsuotK3uU8LHla0u0RKUm53FmVxPoHwC9Eg1pvVrmZL
+ LGrRIkFbvnLdNQgPm4xeA2z4K0+x2SVl2DKoYTNPhy9puaaunamnd0ckJCSKnsxuSJ
+ hu38kWyUfzx8w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v3 3/5] phy: qcom: add SA8775P DWMAC SGMII SerDes
- driver
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 4/5] net: dwc_eth_qos: qcom: add SA8775P support
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Manikanta Mylavarapu <manikanta.mylavarapu@oss.qualcomm.com>
 Cc: trini@konsulko.com, lukma@nabladev.com, jerome.forissier@arm.com, 
@@ -112,19 +111,19 @@ Cc: trini@konsulko.com, lukma@nabladev.com, jerome.forissier@arm.com,
  macpaul.lin@mediatek.com, jstephan@baylibre.com, jbx6244@gmail.com, 
  dlan@kernel.org, anshuld@ti.com, u-boot@lists.u-boot-project.org, 
  u-boot-qcom@groups.io, kelam@qti.qualcomm.com, gpotnuru@qti.qualcomm.com
-In-Reply-To: <20261124090210.2560500-4-mmanikan@qti.qualcomm.com>
+In-Reply-To: <20261124090210.2560500-5-mmanikan@qti.qualcomm.com>
 References: <20261124090210.2560500-1-mmanikan@qti.qualcomm.com>
- <20261124090210.2560500-4-mmanikan@qti.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:34:21 +0530
-Message-Id: <179742626162.2855751.10126028478545617380.b4-reply@b4>
+ <20261124090210.2560500-5-mmanikan@qti.qualcomm.com>
+Date: Wed, 16 Dec 2026 18:37:51 +0530
+Message-Id: <179742647151.2855751.5117088506223081232.b4-reply@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=26836;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=12743;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=OEdNsU8N4f0BteGWfDNWGIknn2wrm7C2pRlbwvKRDTA=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVesIvmz5n+LnH7L9mkeDyPeH5T45VLT3Ta1vdpqn+Q
- vTGjOeaHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRO3cYGT7Vau34/NaIecv2
- i7NWMUosniA788PjjLWaImK1PB9DHWYy/K86kN+45qRMm5J2SkfN9rf3bj2wmXXJd0NynOWa97F
- /djECAA==
+ bh=fAz1UrcwtAxjTdnzLBlvjBQkVfoMfUJzvY6Hjukl5ok=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVejUTttkEzGl6wakj9PMw37PAQ9fXrzt8OzEx99O+O
+ VwidyO3d5SyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBEerczMqzKZWhlr1+hvPlE
+ 3eP+V6WLeLdsu+JuWP1mu0Bo8LJz31IZGTrWajy/uiqguUr+TtI+mZT2i89z0mc6ffz+8nbc09i
+ zfcwA
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -147,596 +146,379 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 On 2026-11-24 14:32 +0530, Manikanta Mylavarapu wrote:
 > From: Manikanta Mylavarapu <manikanta.mylavarapu@oss.qualcomm.com>
 > 
-> SA8775P integrates a QMP SerDes between the DWMAC controller and the
-> external Ethernet PHY.
+> SA8775P uses the Qualcomm EQOS wrapper with an external SGMII SerDes and
+> relocates the MTL and DMA channel register blocks to offsets 0x8000 and
+> 0x8100 respectively.
 > 
-> Add a generic PHY driver with calibration sequences for SGMII,
-> 1000BASE-X and 2500BASE-X. Manage the vdda-0p9 supply and sgmi_ref clock
-> in the PHY power lifecycle, poll the SerDes ready indications and allow
-> the active interface mode to be changed through generic_phy_set_mode().
+> Add SA8775P platform data and resource handling. Bring up the SerDes with
+> the Qualcomm clocks, use the wrapper loopback during initialization and
+> configure the MAC, wrapper divider, PCS in-band negotiation and SerDes
+> mode for 10, 100, 1000 and 2500 Mbps links.
+> 
+> Enable PCS in-band negotiation for SGMII and keep it disabled for
+> 2500BASE-X operation.
 > 
 > Signed-off-by: Manikanta Mylavarapu <manikanta.mylavarapu@oss.qualcomm.com>
 > ---
 > Changes in v3:
 > - No code changes.
 > 
->  configs/qcom_qcs9100_defconfig            |   1 +
->  drivers/phy/qcom/Kconfig                  |   8 +
->  drivers/phy/qcom/Makefile                 |   1 +
->  drivers/phy/qcom/phy-qcom-qmp-pcs-sgmii.h |  21 +
->  drivers/phy/qcom/phy-qcom-sgmii-eth.c     | 486 ++++++++++++++++++++++
->  5 files changed, 517 insertions(+)
->  create mode 100644 drivers/phy/qcom/phy-qcom-qmp-pcs-sgmii.h
->  create mode 100644 drivers/phy/qcom/phy-qcom-sgmii-eth.c
+>  drivers/net/dwc_eth_qos.c      |   4 +
+>  drivers/net/dwc_eth_qos.h      |   6 +
+>  drivers/net/dwc_eth_qos_qcom.c | 276 +++++++++++++++++++++++++++++++++
+>  3 files changed, 286 insertions(+)
 > 
-> diff --git a/configs/qcom_qcs9100_defconfig b/configs/qcom_qcs9100_defconfig
-> index 342f128726d..a47a7829c98 100644
-> --- a/configs/qcom_qcs9100_defconfig
-> +++ b/configs/qcom_qcs9100_defconfig
-> @@ -16,4 +16,5 @@ CONFIG_ENV_SCSI_PART_UUID="71cb9cd0-acf1-b6cb-ad91-be9572fe11a9"
->  # CONFIG_ENV_IS_DEFAULT is not set
->  # CONFIG_ENV_IS_NOWHERE is not set
+> diff --git a/drivers/net/dwc_eth_qos.c b/drivers/net/dwc_eth_qos.c
+> index 09c6c2e30e5..4781a853229 100644
+> --- a/drivers/net/dwc_eth_qos.c
+> +++ b/drivers/net/dwc_eth_qos.c
+> @@ -1659,6 +1659,10 @@ static const struct udevice_id eqos_ids[] = {
+>  		.compatible = "qcom,qcs404-ethqos",
+>  		.data = (ulong)&eqos_qcom_config
+>  	},
+> +	{
+> +		.compatible = "qcom,sa8775p-ethqos",
+> +		.data = (ulong)&eqos_sa8775p_config
+> +	},
+>  #endif
+>  #if IS_ENABLED(CONFIG_DWC_ETH_QOS_STARFIVE)
+>  	{
+> diff --git a/drivers/net/dwc_eth_qos.h b/drivers/net/dwc_eth_qos.h
+> index b2e35c72423..7f353a8e174 100644
+> --- a/drivers/net/dwc_eth_qos.h
+> +++ b/drivers/net/dwc_eth_qos.h
+> @@ -5,6 +5,7 @@
 >  
-> +CONFIG_PHY_QCOM_SGMII_ETH=y
-
-Rather enable it in qcom_defconfig as the same PHY driver is used on
-Monaco too.
-
->  CONFIG_WATCHDOG_AUTOSTART=y
-> diff --git a/drivers/phy/qcom/Kconfig b/drivers/phy/qcom/Kconfig
-> index 1fdadaccb12..05897b26ddf 100644
-> --- a/drivers/phy/qcom/Kconfig
-> +++ b/drivers/phy/qcom/Kconfig
-> @@ -70,3 +70,11 @@ config PHY_QCOM_USB_SS
->  	help
->  	  Enable this to support the Super-Speed USB transceiver on various
->  	  Qualcomm chipsets.
-> +
-> +config PHY_QCOM_SGMII_ETH
-> +	bool "Qualcomm DWMAC SGMII SerDes/PHY driver"
-> +	depends on PHY && ARCH_SNAPDRAGON
-> +	help
-> +	  Enable this to support the internal SerDes/SGMII PHY used by the
-> +	  Synopsys DWMAC/DWC_ETH_QOS Ethernet controller on Qualcomm
-> +	  SA8775P (Lemans).
-
-Not just Lemans but Monaco supports it too.
-
-> diff --git a/drivers/phy/qcom/Makefile b/drivers/phy/qcom/Makefile
-> index 714013dc572..664f113fd9b 100644
-> --- a/drivers/phy/qcom/Makefile
-> +++ b/drivers/phy/qcom/Makefile
-> @@ -8,3 +8,4 @@ obj-$(CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2) += phy-qcom-snps-femto-v2.o
->  obj-$(CONFIG_PHY_QCOM_SNPS_EUSB2) += phy-qcom-snps-eusb2.o
->  obj-$(CONFIG_PHY_QCOM_USB_HS_28NM) += phy-qcom-usb-hs-28nm.o
->  obj-$(CONFIG_PHY_QCOM_USB_SS) += phy-qcom-usb-ss.o
-> +obj-$(CONFIG_PHY_QCOM_SGMII_ETH) += phy-qcom-sgmii-eth.o
-
-Maintain the alphabetical order.
-
-> diff --git a/drivers/phy/qcom/phy-qcom-qmp-pcs-sgmii.h b/drivers/phy/qcom/phy-qcom-qmp-pcs-sgmii.h
-> new file mode 100644
-> index 00000000000..d033ec0d768
-> --- /dev/null
-> +++ b/drivers/phy/qcom/phy-qcom-qmp-pcs-sgmii.h
-> @@ -0,0 +1,21 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Copyright (c) 2023, Linaro Limited
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#ifndef QCOM_PHY_QMP_PCS_SGMII_H_
-> +#define QCOM_PHY_QMP_PCS_SGMII_H_
-> +
-> +#define QPHY_PCS_PHY_START				0x000
-> +#define QPHY_PCS_POWER_DOWN_CONTROL			0x004
-> +#define QPHY_PCS_SW_RESET				0x008
-> +#define QPHY_PCS_LINE_RESET_TIME			0x00c
-> +#define QPHY_PCS_TX_LARGE_AMP_DRV_LVL			0x020
-> +#define QPHY_PCS_TX_SMALL_AMP_DRV_LVL			0x028
-> +#define QPHY_PCS_PCS_READY_STATUS			0x094
-> +#define QPHY_PCS_TX_MID_TERM_CTRL1			0x0d8
-> +#define QPHY_PCS_TX_MID_TERM_CTRL2			0x0dc
-> +#define QPHY_PCS_SGMII_MISC_CTRL8			0x118
-> +
-> +#endif
-> diff --git a/drivers/phy/qcom/phy-qcom-sgmii-eth.c b/drivers/phy/qcom/phy-qcom-sgmii-eth.c
-> new file mode 100644
-> index 00000000000..92b0e8ce818
-> --- /dev/null
-> +++ b/drivers/phy/qcom/phy-qcom-sgmii-eth.c
-> @@ -0,0 +1,486 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Qualcomm SA8775P DWMAC SGMII SerDes PHY driver
-> + *
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +#include <dm.h>
-> +#include <dm/device_compat.h>
+>  #include <asm/gpio.h>
+>  #include <clk.h>
 > +#include <generic-phy.h>
-> +#include <phy.h>
-> +#include <linux/bitops.h>
-> +#include <linux/delay.h>
-> +#include <clk.h>
-> +#include <power/regulator.h>
-> +#include <asm/io.h>
-> +
-> +#include "phy-qcom-qmp-pcs-sgmii.h"
-> +#include "phy-qcom-qmp-qserdes-com-v5.h"
-> +#include "phy-qcom-qmp-qserdes-txrx-v5.h"
-> +
-> +/* QSERDES sub-block offsets from the SerDes MMIO base. */
-> +#define QSERDES_COM_BASE		0x000	/* PLL / COM block */
-> +#define QSERDES_TX_BASE			0x400	/* TX lane */
-> +#define QSERDES_RX_BASE			0x600	/* RX lane */
-> +#define QSERDES_PCS_BASE		0xc00	/* PCS block */
-> +
-> +#define QSERDES_COM_C_READY			BIT(0)
-> +#define QSERDES_PCS_READY			BIT(0)
-> +#define QSERDES_PCS_SGMIIPHY_READY		BIT(7)
-> +#define QSERDES_COM_C_PLL_LOCKED		BIT(1)
-> +
-> +#define PLL_POLL_RETRIES			500
-> +#define PLL_POLL_SLEEP_US			1500
-> +
-> +struct qcom_sgmii_eth_priv {
-> +	void __iomem	*base;
-> +	struct udevice	*vdda_0p9;
-> +	struct clk	 clk;
-> +	phy_interface_t	 interface;
-> +	bool		 powered;
-> +};
-> +
-> +static inline void serdes_writel(struct qcom_sgmii_eth_priv *priv,
-> +				 u32 val, u32 offset)
-> +{
-> +	writel(val, priv->base + offset);
-> +}
-> +
-> +static inline u32 serdes_readl(struct qcom_sgmii_eth_priv *priv, u32 offset)
-> +{
-> +	return readl(priv->base + offset);
-> +}
-> +
-> +/* Program the 1.25-Gbps SGMII/1000BASE-X table. */
-> +static void qcom_sgmii_eth_init_1g(struct qcom_sgmii_eth_priv *priv)
-> +{
-> +	/* PCS: assert SW_RESET, enable POWER_DOWN_CONTROL */
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_POWER_DOWN_CONTROL);
-> +
-> +	/* COM (PLL) registers — mode0 = 1G */
-> +	serdes_writel(priv, 0x0F, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_IVCO);
-> +	serdes_writel(priv, 0x06, QSERDES_COM_BASE + QSERDES_V5_COM_CP_CTRL_MODE0);
-> +	serdes_writel(priv, 0x16, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_RCTRL_MODE0);
-> +	serdes_writel(priv, 0x36, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_CCTRL_MODE0);
-> +	serdes_writel(priv, 0x1A, QSERDES_COM_BASE + QSERDES_V5_COM_SYSCLK_EN_SEL);
-> +	serdes_writel(priv, 0x0A, QSERDES_COM_BASE + QSERDES_V5_COM_LOCK_CMP1_MODE0);
-> +	serdes_writel(priv, 0x1A, QSERDES_COM_BASE + QSERDES_V5_COM_LOCK_CMP2_MODE0);
-> +	serdes_writel(priv, 0x82, QSERDES_COM_BASE + QSERDES_V5_COM_DEC_START_MODE0);
-> +	serdes_writel(priv, 0x55, QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START1_MODE0);
-> +	serdes_writel(priv, 0x55, QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START2_MODE0);
-> +	serdes_writel(priv, 0x03, QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START3_MODE0);
-> +	serdes_writel(priv, 0x24, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE1_MODE0);
-> +	serdes_writel(priv, 0x02, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE2_MODE0);
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE_INITVAL2);
-> +	serdes_writel(priv, 0x04, QSERDES_COM_BASE + QSERDES_V5_COM_HSCLK_SEL);
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_HSCLK_HS_SWITCH_SEL);
-> +	serdes_writel(priv, 0x0A, QSERDES_COM_BASE + QSERDES_V5_COM_CORECLK_DIV_MODE0);
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_CORE_CLK_EN);
-> +	serdes_writel(priv, 0xB9, QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_CMP_CODE1_MODE0);
-> +	serdes_writel(priv, 0x1E, QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_CMP_CODE2_MODE0);
-> +	serdes_writel(priv, 0x11, QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_HSCLK_SEL);
-> +
-> +	/* TX lane registers */
-> +	serdes_writel(priv, 0x05, QSERDES_TX_BASE + QSERDES_V5_TX_TX_BAND);
-> +	serdes_writel(priv, 0x0A, QSERDES_TX_BASE + QSERDES_V5_TX_SLEW_CNTL);
-> +	serdes_writel(priv, 0x09, QSERDES_TX_BASE + QSERDES_V5_TX_RES_CODE_LANE_OFFSET_TX);
-> +	serdes_writel(priv, 0x09, QSERDES_TX_BASE + QSERDES_V5_TX_RES_CODE_LANE_OFFSET_RX);
-> +	serdes_writel(priv, 0x05, QSERDES_TX_BASE + QSERDES_V5_TX_LANE_MODE_1);
-> +	serdes_writel(priv, 0x00, QSERDES_TX_BASE + QSERDES_V5_TX_LANE_MODE_3);
-> +	serdes_writel(priv, 0x12, QSERDES_TX_BASE + QSERDES_V5_TX_RCV_DETECT_LVL_2);
-> +	serdes_writel(priv, 0x0C, QSERDES_TX_BASE + QSERDES_V5_TX_TRAN_DRVR_EMP_EN);
-> +
-> +	/* RX lane registers */
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FO_GAIN);
-> +	serdes_writel(priv, 0x06, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_SO_GAIN);
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_FO_GAIN);
-> +	serdes_writel(priv, 0x7F, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_SO_SATURATION_AND_ENABLE);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_COUNT_LOW);
-> +	serdes_writel(priv, 0x01, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_COUNT_HIGH);
-> +	serdes_writel(priv, 0x81, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_PI_CONTROLS);
-> +	serdes_writel(priv, 0x80, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_PI_CTRL2);
-> +	serdes_writel(priv, 0x04, QSERDES_RX_BASE + QSERDES_V5_RX_RX_TERM_BW);
-> +	serdes_writel(priv, 0x08, QSERDES_RX_BASE + QSERDES_V5_RX_VGA_CAL_CNTRL2);
-> +	serdes_writel(priv, 0x0F, QSERDES_RX_BASE + QSERDES_V5_RX_GM_CAL);
-> +	serdes_writel(priv, 0x04, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL1);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL2);
-> +	serdes_writel(priv, 0x4A, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL3);
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL4);
-> +	serdes_writel(priv, 0x80, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_TSETTLE_LOW);
-> +	serdes_writel(priv, 0x01, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_TSETTLE_HIGH);
-> +	serdes_writel(priv, 0x20, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_MEASURE_TIME);
-> +	serdes_writel(priv, 0x17, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQ_OFFSET_ADAPTOR_CNTRL1);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_RX_OFFSET_ADAPTOR_CNTRL2);
-> +	serdes_writel(priv, 0x0F, QSERDES_RX_BASE + QSERDES_V5_RX_SIGDET_CNTRL);
-> +	serdes_writel(priv, 0x1E, QSERDES_RX_BASE + QSERDES_V5_RX_SIGDET_DEGLITCH_CNTRL);
-> +	serdes_writel(priv, 0x05, QSERDES_RX_BASE + QSERDES_V5_RX_RX_BAND);
-> +	serdes_writel(priv, 0xE0, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_LOW);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH2);
-> +	serdes_writel(priv, 0x09, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH3);
-> +	serdes_writel(priv, 0xB1, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH4);
-> +	serdes_writel(priv, 0xE0, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_LOW);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH2);
-> +	serdes_writel(priv, 0x09, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH3);
-> +	serdes_writel(priv, 0xB1, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH4);
-> +	serdes_writel(priv, 0xE0, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_LOW);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH2);
-> +	serdes_writel(priv, 0x3B, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH3);
-> +	serdes_writel(priv, 0xB7, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH4);
-> +	serdes_writel(priv, 0x0C, QSERDES_RX_BASE + QSERDES_V5_RX_DCC_CTRL1);
-> +
-> +	/* PCS final registers — release SW_RESET, start PHY */
-> +	serdes_writel(priv, 0x0C, QSERDES_PCS_BASE + QPHY_PCS_LINE_RESET_TIME);
-> +	serdes_writel(priv, 0x1F, QSERDES_PCS_BASE + QPHY_PCS_TX_LARGE_AMP_DRV_LVL);
-> +	serdes_writel(priv, 0x03, QSERDES_PCS_BASE + QPHY_PCS_TX_SMALL_AMP_DRV_LVL);
-> +	serdes_writel(priv, 0x83, QSERDES_PCS_BASE + QPHY_PCS_TX_MID_TERM_CTRL1);
-> +	serdes_writel(priv, 0x08, QSERDES_PCS_BASE + QPHY_PCS_TX_MID_TERM_CTRL2);
-> +	serdes_writel(priv, 0x0C, QSERDES_PCS_BASE + QPHY_PCS_SGMII_MISC_CTRL8);  /* 1G: 0x0C */
-> +	serdes_writel(priv, 0x00, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_PHY_START);
-> +}
-> +
-> +/* Program the 3.125-Gbps 2500BASE-X table. */
-> +static void qcom_sgmii_eth_init_2p5g(struct qcom_sgmii_eth_priv *priv)
-> +{
-> +	/* PCS: assert SW_RESET, enable POWER_DOWN_CONTROL */
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_POWER_DOWN_CONTROL);
-> +
-> +	/* COM (PLL) registers — mode0 = 2.5G */
-> +	serdes_writel(priv, 0x0F, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_IVCO);
-> +	serdes_writel(priv, 0x06, QSERDES_COM_BASE + QSERDES_V5_COM_CP_CTRL_MODE0);
-> +	serdes_writel(priv, 0x16, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_RCTRL_MODE0);
-> +	serdes_writel(priv, 0x36, QSERDES_COM_BASE + QSERDES_V5_COM_PLL_CCTRL_MODE0);
-> +	serdes_writel(priv, 0x1A, QSERDES_COM_BASE + QSERDES_V5_COM_SYSCLK_EN_SEL);
-> +	serdes_writel(priv, 0x1A, QSERDES_COM_BASE + QSERDES_V5_COM_LOCK_CMP1_MODE0); /* differs */
-> +	serdes_writel(priv, 0x41, QSERDES_COM_BASE + QSERDES_V5_COM_LOCK_CMP2_MODE0); /* differs */
-> +	serdes_writel(priv, 0x7A, QSERDES_COM_BASE + QSERDES_V5_COM_DEC_START_MODE0); /* differs */
-> +	serdes_writel(priv, 0x00,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START1_MODE0); /* differs */
-> +	serdes_writel(priv, 0x20,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START2_MODE0); /* differs */
-> +	serdes_writel(priv, 0x01,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_DIV_FRAC_START3_MODE0); /* differs */
-> +	serdes_writel(priv, 0xA1, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE1_MODE0); /* differs */
-> +	serdes_writel(priv, 0x02, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE2_MODE0);
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_VCO_TUNE_INITVAL2);
-> +	serdes_writel(priv, 0x03, QSERDES_COM_BASE + QSERDES_V5_COM_HSCLK_SEL);       /* differs */
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_HSCLK_HS_SWITCH_SEL);
-> +	serdes_writel(priv, 0x05,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_CORECLK_DIV_MODE0); /* differs */
-> +	serdes_writel(priv, 0x00, QSERDES_COM_BASE + QSERDES_V5_COM_CORE_CLK_EN);
-> +	serdes_writel(priv, 0xCD,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_CMP_CODE1_MODE0); /* differs */
-> +	serdes_writel(priv, 0x1C,
-> +		      QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_CMP_CODE2_MODE0); /* differs */
-> +	serdes_writel(priv, 0x11, QSERDES_COM_BASE + QSERDES_V5_COM_BIN_VCOCAL_HSCLK_SEL);
-> +
-> +	/* TX lane registers */
-> +	serdes_writel(priv, 0x04, QSERDES_TX_BASE + QSERDES_V5_TX_TX_BAND);           /* differs */
-> +	serdes_writel(priv, 0x0A, QSERDES_TX_BASE + QSERDES_V5_TX_SLEW_CNTL);
-> +	serdes_writel(priv, 0x09, QSERDES_TX_BASE + QSERDES_V5_TX_RES_CODE_LANE_OFFSET_TX);
-> +	serdes_writel(priv, 0x02,
-> +		      QSERDES_TX_BASE + QSERDES_V5_TX_RES_CODE_LANE_OFFSET_RX); /* differs */
-> +	serdes_writel(priv, 0x05, QSERDES_TX_BASE + QSERDES_V5_TX_LANE_MODE_1);
-> +	serdes_writel(priv, 0x00, QSERDES_TX_BASE + QSERDES_V5_TX_LANE_MODE_3);
-> +	serdes_writel(priv, 0x12, QSERDES_TX_BASE + QSERDES_V5_TX_RCV_DETECT_LVL_2);
-> +	serdes_writel(priv, 0x0C, QSERDES_TX_BASE + QSERDES_V5_TX_TRAN_DRVR_EMP_EN);
-> +
-> +	/* RX lane registers */
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FO_GAIN);
-> +	serdes_writel(priv, 0x06, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_SO_GAIN);
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_FO_GAIN);
-> +	serdes_writel(priv, 0x7F, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_SO_SATURATION_AND_ENABLE);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_COUNT_LOW);
-> +	serdes_writel(priv, 0x01, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_FASTLOCK_COUNT_HIGH);
-> +	serdes_writel(priv, 0x81, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_PI_CONTROLS);
-> +	serdes_writel(priv, 0x80, QSERDES_RX_BASE + QSERDES_V5_RX_UCDR_PI_CTRL2);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_RX_TERM_BW);        /* differs */
-> +	serdes_writel(priv, 0x08, QSERDES_RX_BASE + QSERDES_V5_RX_VGA_CAL_CNTRL2);
-> +	serdes_writel(priv, 0x0F, QSERDES_RX_BASE + QSERDES_V5_RX_GM_CAL);
-> +	serdes_writel(priv, 0x04, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL1);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL2);
-> +	serdes_writel(priv, 0x4A, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL3);
-> +	serdes_writel(priv, 0x0A, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQU_ADAPTOR_CNTRL4);
-> +	serdes_writel(priv, 0x80, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_TSETTLE_LOW);
-> +	serdes_writel(priv, 0x01, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_TSETTLE_HIGH);
-> +	serdes_writel(priv, 0x20, QSERDES_RX_BASE + QSERDES_V5_RX_RX_IDAC_MEASURE_TIME);
-> +	serdes_writel(priv, 0x17, QSERDES_RX_BASE + QSERDES_V5_RX_RX_EQ_OFFSET_ADAPTOR_CNTRL1);
-> +	serdes_writel(priv, 0x00, QSERDES_RX_BASE + QSERDES_V5_RX_RX_OFFSET_ADAPTOR_CNTRL2);
-> +	serdes_writel(priv, 0x0F, QSERDES_RX_BASE + QSERDES_V5_RX_SIGDET_CNTRL);
-> +	serdes_writel(priv, 0x1E, QSERDES_RX_BASE + QSERDES_V5_RX_SIGDET_DEGLITCH_CNTRL);
-> +	serdes_writel(priv, 0x18, QSERDES_RX_BASE + QSERDES_V5_RX_RX_BAND);           /* differs */
-> +	serdes_writel(priv, 0x18, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_LOW);    /* differs */
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH2);
-> +	serdes_writel(priv, 0x0C, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH3);  /* differs */
-> +	serdes_writel(priv, 0xB8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_00_HIGH4);  /* differs */
-> +	serdes_writel(priv, 0xE0, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_LOW);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH2);
-> +	serdes_writel(priv, 0x09, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH3);
-> +	serdes_writel(priv, 0xB1, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_01_HIGH4);
-> +	serdes_writel(priv, 0xE0, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_LOW);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH);
-> +	serdes_writel(priv, 0xC8, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH2);
-> +	serdes_writel(priv, 0x3B, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH3);
-> +	serdes_writel(priv, 0xB7, QSERDES_RX_BASE + QSERDES_V5_RX_RX_MODE_10_HIGH4);
-> +	serdes_writel(priv, 0x0C, QSERDES_RX_BASE + QSERDES_V5_RX_DCC_CTRL1);
-> +
-> +	/* PCS final registers — release SW_RESET, start PHY */
-> +	serdes_writel(priv, 0x0C, QSERDES_PCS_BASE + QPHY_PCS_LINE_RESET_TIME);
-> +	serdes_writel(priv, 0x1F, QSERDES_PCS_BASE + QPHY_PCS_TX_LARGE_AMP_DRV_LVL);
-> +	serdes_writel(priv, 0x03, QSERDES_PCS_BASE + QPHY_PCS_TX_SMALL_AMP_DRV_LVL);
-> +	serdes_writel(priv, 0x83, QSERDES_PCS_BASE + QPHY_PCS_TX_MID_TERM_CTRL1);
-> +	serdes_writel(priv, 0x08, QSERDES_PCS_BASE + QPHY_PCS_TX_MID_TERM_CTRL2);
-> +	serdes_writel(priv, 0x8C, QSERDES_PCS_BASE + QPHY_PCS_SGMII_MISC_CTRL8);  /* 2.5G: 0x8C */
-> +	serdes_writel(priv, 0x00, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_PHY_START);
-> +}
-> +
-> +static int qcom_sgmii_eth_pll_poll(struct udevice *dev,
-> +				   struct qcom_sgmii_eth_priv *priv,
-> +				   u32 offset, u32 bit,
-> +				   const char *name)
-> +{
-> +	int i;
-> +
-> +	for (i = 0; i < PLL_POLL_RETRIES; i++) {
-> +		if (serdes_readl(priv, offset) & bit)
-> +			return 0;
-> +		udelay(PLL_POLL_SLEEP_US);
-> +	}
-> +	dev_err(dev, "SerDes PLL poll timed out waiting for %s\n", name);
-> +	return -ETIMEDOUT;
+>  #include <linux/bitops.h>
+>  #include <phy_interface.h>
+>  #include <reset.h>
+> @@ -289,6 +290,10 @@ struct eqos_priv {
+>  	struct clk clk_tx;
+>  	struct clk clk_ck;
+>  	struct clk clk_slave_bus;
+> +	struct phy serdes_phy;
+> +	phy_interface_t serdes_interface;
+> +	bool serdes_inited;
+> +	bool serdes_powered;
+>  	struct mii_dev *mii;
+>  	struct phy_device *phy;
+>  	ofnode phy_of_node;
+> @@ -319,6 +324,7 @@ void *eqos_get_driver_data(struct udevice *dev);
+>  extern struct eqos_config eqos_imx_config;
+>  extern struct eqos_config eqos_rockchip_config;
+>  extern struct eqos_config eqos_qcom_config;
+> +extern struct eqos_config eqos_sa8775p_config;
 
-Simplify it rather with readl_poll_sleep_timeout().
+Keep the eqos_qcom_ prefix here for consistency.
 
 -Sumit
 
+>  extern struct eqos_config eqos_stm32mp13_config;
+>  extern struct eqos_config eqos_stm32mp15_config;
+>  extern struct eqos_config eqos_stm32mp25_config;
+> diff --git a/drivers/net/dwc_eth_qos_qcom.c b/drivers/net/dwc_eth_qos_qcom.c
+> index de0ae090c5d..ab4b088e459 100644
+> --- a/drivers/net/dwc_eth_qos_qcom.c
+> +++ b/drivers/net/dwc_eth_qos_qcom.c
+> @@ -11,9 +11,11 @@
+>  #include <clk.h>
+>  #include <dm.h>
+>  #include <dm/device_compat.h>
+> +#include <generic-phy.h>
+>  #include <phy.h>
+>  #include <reset.h>
+>  #include <syscon.h>
+> +#include <linux/bitfield.h>
+>  #include <linux/bitops.h>
+>  #include <linux/delay.h>
+>  
+> @@ -70,6 +72,23 @@
+>  #define RGMII_CONFIG2_DATA_DIVIDE_CLK_SEL	BIT(6)
+>  #define RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN	BIT(5)
+>  
+> +/* RGMII_IO_MACRO_CONFIG field used by SGMII (same register as above) */
+> +#define RGMII_CONFIG_SGMII_CLK_DVDR		GENMASK(18, 10)
+> +#define SGMII_10M_RX_CLK_DVDR			0x31
+> +
+> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL1, offset 0xf4 in the "rgmii" wrapper region */
+> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL1		0xf4
+> +#define SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN	BIT(3)
+> +
+> +/* MAC_CTRL_REG bits -- same register as mac_regs->configuration */
+> +#define ETHQOS_MAC_CTRL_SPEED_MODE		EQOS_MAC_CONFIGURATION_FES
+> +#define ETHQOS_MAC_CTRL_PORT_SEL		EQOS_MAC_CONFIGURATION_PS
+> +
+> +/* DWMAC4 integrated PCS auto-negotiation control register */
+> +#define ETHQOS_MAC_PCS_AN_CTRL			0xe0
+> +#define ETHQOS_MAC_PCS_AN_RESTART		BIT(9)
+> +#define ETHQOS_MAC_PCS_AN_ENABLE		BIT(12)
+> +
+>  struct dwmac_rgmii_regs {
+>  	u32 io_macro_config;		/* 0x00 */
+>  	u32 sdcc_hc_dll_config;		/* 0x04 */
+> @@ -614,3 +633,260 @@ struct eqos_config __maybe_unused eqos_qcom_config = {
+>  	.interface = dev_read_phy_mode,
+>  	.ops = &eqos_qcom_ops
+>  };
+> +
+> +static void eqos_sgmii_set_loopback(struct dwmac_rgmii_regs *regs, bool enable)
+> +{
+> +	clrsetbits_le32((void *)regs + EMAC_WRAPPER_SGMII_PHY_CNTRL1,
+> +			SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN,
+> +			enable ? SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN : 0);
 > +}
 > +
-> +static int qcom_sgmii_eth_pll_wait(struct udevice *dev,
-> +				   struct qcom_sgmii_eth_priv *priv)
+> +static void eqos_sgmii_set_inband_an(struct eqos_priv *eqos, bool enable)
 > +{
-> +	int ret;
+> +	void __iomem *an_ctrl = (void __iomem *)eqos->mac_regs +
+> +			       ETHQOS_MAC_PCS_AN_CTRL;
 > +
-> +	/* Poll 1: COM C_READY — PLL output clock is ready */
-> +	ret = qcom_sgmii_eth_pll_poll(dev, priv,
-> +				      QSERDES_COM_BASE + QSERDES_V5_COM_C_READY_STATUS,
-> +				      QSERDES_COM_C_READY,
-> +				      "COM_C_READY");
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Poll 2: PCS_READY — PCS block has completed reset */
-> +	ret = qcom_sgmii_eth_pll_poll(dev, priv,
-> +				      QSERDES_PCS_BASE + QPHY_PCS_PCS_READY_STATUS,
-> +				      QSERDES_PCS_READY,
-> +				      "PCS_READY");
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Poll 3: SGMIIPHY_READY — SGMII PHY is operational */
-> +	ret = qcom_sgmii_eth_pll_poll(dev, priv,
-> +				      QSERDES_PCS_BASE + QPHY_PCS_PCS_READY_STATUS,
-> +				      QSERDES_PCS_SGMIIPHY_READY,
-> +				      "SGMIIPHY_READY");
-> +	if (ret)
-> +		return ret;
-> +
-> +	/* Poll 4: PLL locked — VCO has locked to target frequency */
-> +	ret = qcom_sgmii_eth_pll_poll(dev, priv,
-> +				      QSERDES_COM_BASE + QSERDES_V5_COM_CMN_STATUS,
-> +				      QSERDES_COM_C_PLL_LOCKED,
-> +				      "PLL_LOCKED");
-> +	return ret;
+> +	if (enable)
+> +		setbits_le32(an_ctrl, ETHQOS_MAC_PCS_AN_ENABLE |
+> +			     ETHQOS_MAC_PCS_AN_RESTART);
+> +	else
+> +		clrbits_le32(an_ctrl, ETHQOS_MAC_PCS_AN_ENABLE |
+> +			     ETHQOS_MAC_PCS_AN_RESTART);
 > +}
 > +
-> +static int qcom_sgmii_eth_probe(struct udevice *dev)
+> +static int eqos_start_clks_sa8775p(struct udevice *dev)
 > +{
-> +	struct qcom_sgmii_eth_priv *priv = dev_get_priv(dev);
-> +	fdt_addr_t base;
+> +	struct eqos_priv *eqos = dev_get_priv(dev);
 > +	int ret;
 > +
-> +	/* Map SerDes register base from DT "reg" property */
-> +	base = dev_read_addr(dev);
-> +	if (base == FDT_ADDR_T_NONE) {
-> +		dev_err(dev, "Missing 'reg' property for SerDes node\n");
+> +	ret = eqos_start_clks_qcom(dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	eqos_sgmii_set_loopback(eqos->eqos_qcom_rgmii_regs, true);
+> +	ethqos_set_func_clk_en(eqos->eqos_qcom_rgmii_regs);
+> +
+> +	ret = generic_phy_init(&eqos->serdes_phy);
+> +	if (ret) {
+> +		pr_err("generic_phy_init(serdes) failed: %d\n", ret);
+> +		eqos_stop_clks_qcom(dev);
+> +		return ret;
+> +	}
+> +	eqos->serdes_inited = true;
+> +
+> +	ret = generic_phy_set_mode(&eqos->serdes_phy, PHY_MODE_ETHERNET,
+> +				   PHY_INTERFACE_MODE_SGMII);
+> +	if (ret) {
+> +		pr_err("generic_phy_set_mode(serdes) failed: %d\n", ret);
+> +		generic_phy_exit(&eqos->serdes_phy);
+> +		eqos->serdes_inited = false;
+> +		eqos_stop_clks_qcom(dev);
+> +		return ret;
+> +	}
+> +	eqos->serdes_interface = PHY_INTERFACE_MODE_SGMII;
+> +
+> +	ret = generic_phy_power_on(&eqos->serdes_phy);
+> +	if (ret) {
+> +		pr_err("generic_phy_power_on(serdes) failed: %d\n", ret);
+> +		generic_phy_exit(&eqos->serdes_phy);
+> +		eqos->serdes_inited = false;
+> +		eqos_stop_clks_qcom(dev);
+> +		return ret;
+> +	}
+> +	eqos->serdes_powered = true;
+> +
+> +	return 0;
+> +}
+> +
+> +static int eqos_stop_clks_sa8775p(struct udevice *dev)
+> +{
+> +	struct eqos_priv *eqos = dev_get_priv(dev);
+> +
+> +	if (eqos->serdes_powered) {
+> +		generic_phy_power_off(&eqos->serdes_phy);
+> +		eqos->serdes_powered = false;
+> +	}
+> +	if (eqos->serdes_inited) {
+> +		generic_phy_exit(&eqos->serdes_phy);
+> +		eqos->serdes_inited = false;
+> +	}
+> +
+> +	return eqos_stop_clks_qcom(dev);
+> +}
+> +
+> +static int eqos_probe_resources_sa8775p(struct udevice *dev)
+> +{
+> +	struct eqos_priv *eqos = dev_get_priv(dev);
+> +	phy_interface_t interface;
+> +	int ret;
+> +
+> +	debug("%s(dev=%p):\n", __func__, dev);
+> +
+> +	ret = eqos_get_base_addr_dt(dev);
+> +	if (ret) {
+> +		pr_err("eqos_get_base_addr_dt failed: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	interface = eqos->config->interface(dev);
+> +	if (interface == PHY_INTERFACE_MODE_NA) {
+> +		pr_err("Invalid PHY interface\n");
 > +		return -EINVAL;
 > +	}
-> +	priv->base = (void __iomem *)(uintptr_t)base;
 > +
-> +	ret = clk_get_by_name(dev, "sgmi_ref", &priv->clk);
+> +	eqos->max_speed = dev_read_u32_default(dev, "max-speed", 0);
+> +	eqos->tx_fifo_sz = dev_read_u32_default(dev, "tx-fifo-depth", 0);
+> +	eqos->rx_fifo_sz = dev_read_u32_default(dev, "rx-fifo-depth", 0);
+> +
+> +	eqos->eqos_qcom_rgmii_regs = (void *)dev_read_addr_name(dev, "rgmii");
+> +	if ((fdt_addr_t)eqos->eqos_qcom_rgmii_regs == FDT_ADDR_T_NONE) {
+> +		pr_err("Invalid RGMII/wrapper address\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	ret = generic_phy_get_by_name(dev, "serdes", &eqos->serdes_phy);
 > +	if (ret) {
-> +		dev_err(dev, "clk_get_by_name(sgmi_ref) failed: %d\n", ret);
+> +		pr_err("generic_phy_get_by_name(serdes) failed: %d\n", ret);
 > +		return ret;
 > +	}
 > +
-> +	ret = device_get_supply_regulator(dev, "vdda-0p9-supply", &priv->vdda_0p9);
-> +	if (ret) {
-> +		dev_err(dev, "device_get_supply_regulator(vdda-0p9) failed: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	priv->interface = PHY_INTERFACE_MODE_SGMII;
-> +	priv->powered = false;
-> +
+> +	debug("%s: OK\n", __func__);
 > +	return 0;
 > +}
 > +
-> +static int qcom_sgmii_eth_calibrate(struct udevice *dev,
-> +				    struct qcom_sgmii_eth_priv *priv,
-> +				    phy_interface_t interface)
+> +static int eqos_remove_resources_sa8775p(struct udevice *dev)
 > +{
-> +	switch (interface) {
-> +	case PHY_INTERFACE_MODE_SGMII:
-> +	case PHY_INTERFACE_MODE_1000BASEX:
-> +		qcom_sgmii_eth_init_1g(priv);
+> +	struct eqos_priv *eqos = dev_get_priv(dev);
+> +
+> +	debug("%s(dev=%p):\n", __func__, dev);
+> +
+> +	if (eqos->serdes_powered) {
+> +		generic_phy_power_off(&eqos->serdes_phy);
+> +		eqos->serdes_powered = false;
+> +	}
+> +	if (eqos->serdes_inited) {
+> +		generic_phy_exit(&eqos->serdes_phy);
+> +		eqos->serdes_inited = false;
+> +	}
+> +
+> +	debug("%s: OK\n", __func__);
+> +	return 0;
+> +}
+> +
+> +static int eqos_set_sgmii_speed_qcom(struct udevice *dev)
+> +{
+> +	struct eqos_priv *eqos = dev_get_priv(dev);
+> +	struct dwmac_rgmii_regs *rgmii_regs = eqos->eqos_qcom_rgmii_regs;
+> +	phy_interface_t interface = eqos->phy->interface;
+> +	int ret;
+> +
+> +	debug("%s(dev=%p): interface=%d speed=%d\n", __func__, dev,
+> +	      interface, eqos->phy->speed);
+> +
+> +	if (interface != PHY_INTERFACE_MODE_SGMII &&
+> +	    interface != PHY_INTERFACE_MODE_2500BASEX) {
+> +		pr_err("unsupported interface %d for speed %d\n",
+> +		       interface, eqos->phy->speed);
+> +		return -EINVAL;
+> +	}
+> +
+> +	eqos_sgmii_set_loopback(rgmii_regs, false);
+> +	eqos_sgmii_set_inband_an(eqos, false);
+> +
+> +	if (eqos->serdes_interface != interface) {
+> +		ret = generic_phy_set_mode(&eqos->serdes_phy, PHY_MODE_ETHERNET,
+> +					   interface);
+> +		if (ret) {
+> +			pr_err("generic_phy_set_mode(serdes) failed: %d\n", ret);
+> +			return ret;
+> +		}
+> +		eqos->serdes_interface = interface;
+> +	}
+> +
+> +	switch (eqos->phy->speed) {
+> +	case SPEED_2500:
+> +		if (interface != PHY_INTERFACE_MODE_2500BASEX)
+> +			return -EINVAL;
+> +		clrbits_le32(&eqos->mac_regs->configuration,
+> +			     ETHQOS_MAC_CTRL_PORT_SEL |
+> +			     ETHQOS_MAC_CTRL_SPEED_MODE);
+> +		setbits_le32(&rgmii_regs->io_macro_config2,
+> +			     RGMII_CONFIG2_RGMII_CLK_SEL_CFG);
+> +		clrbits_le32(&rgmii_regs->io_macro_config,
+> +			     RGMII_CONFIG_SGMII_CLK_DVDR);
 > +		break;
-> +	case PHY_INTERFACE_MODE_2500BASEX:
-> +		qcom_sgmii_eth_init_2p5g(priv);
+> +	case SPEED_1000:
+> +		if (interface != PHY_INTERFACE_MODE_SGMII)
+> +			return -EINVAL;
+> +		clrbits_le32(&eqos->mac_regs->configuration,
+> +			     ETHQOS_MAC_CTRL_PORT_SEL |
+> +			     ETHQOS_MAC_CTRL_SPEED_MODE);
+> +		setbits_le32(&rgmii_regs->io_macro_config2,
+> +			     RGMII_CONFIG2_RGMII_CLK_SEL_CFG);
+> +		clrbits_le32(&rgmii_regs->io_macro_config,
+> +			     RGMII_CONFIG_SGMII_CLK_DVDR);
+> +		break;
+> +	case SPEED_100:
+> +		if (interface != PHY_INTERFACE_MODE_SGMII)
+> +			return -EINVAL;
+> +		setbits_le32(&eqos->mac_regs->configuration,
+> +			     ETHQOS_MAC_CTRL_PORT_SEL | ETHQOS_MAC_CTRL_SPEED_MODE);
+> +		clrbits_le32(&rgmii_regs->io_macro_config2,
+> +			     RGMII_CONFIG2_RGMII_CLK_SEL_CFG);
+> +		clrbits_le32(&rgmii_regs->io_macro_config,
+> +			     RGMII_CONFIG_SGMII_CLK_DVDR);
+> +		break;
+> +	case SPEED_10:
+> +		if (interface != PHY_INTERFACE_MODE_SGMII)
+> +			return -EINVAL;
+> +		clrsetbits_le32(&eqos->mac_regs->configuration,
+> +				ETHQOS_MAC_CTRL_PORT_SEL |
+> +				ETHQOS_MAC_CTRL_SPEED_MODE,
+> +				ETHQOS_MAC_CTRL_PORT_SEL);
+> +		clrbits_le32(&rgmii_regs->io_macro_config2,
+> +			     RGMII_CONFIG2_RGMII_CLK_SEL_CFG);
+> +		clrsetbits_le32(&rgmii_regs->io_macro_config,
+> +				RGMII_CONFIG_SGMII_CLK_DVDR,
+> +				FIELD_PREP(RGMII_CONFIG_SGMII_CLK_DVDR,
+> +					   SGMII_10M_RX_CLK_DVDR));
 > +		break;
 > +	default:
-> +		dev_err(dev, "unsupported Ethernet interface: %d\n", interface);
-> +		return -EOPNOTSUPP;
+> +		pr_err("invalid speed %d\n", eqos->phy->speed);
+> +		return -EINVAL;
 > +	}
 > +
-> +	return qcom_sgmii_eth_pll_wait(dev, priv);
-> +}
-> +
-> +/* Enable local supplies and calibrate after generic phy-supply is enabled. */
-> +static int qcom_sgmii_eth_power_on(struct phy *phy)
-> +{
-> +	struct udevice *dev = phy->dev;
-> +	struct qcom_sgmii_eth_priv *priv = dev_get_priv(dev);
-> +	int cleanup_ret;
-> +	int ret;
-> +
-> +	ret = regulator_set_enable(priv->vdda_0p9, true);
-> +	if (ret) {
-> +		dev_err(dev, "regulator_set_enable(vdda-0p9) failed: %d\n", ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = clk_enable(&priv->clk);
-> +	if (ret) {
-> +		dev_err(dev, "clk_enable(sgmi_ref) failed: %d\n", ret);
-> +		cleanup_ret = regulator_set_enable(priv->vdda_0p9, false);
-> +		if (cleanup_ret)
-> +			dev_err(dev, "failed to disable vdda-0p9: %d\n",
-> +				cleanup_ret);
-> +		return ret;
-> +	}
-> +
-> +	ret = qcom_sgmii_eth_calibrate(dev, priv, priv->interface);
-> +	if (ret) {
-> +		cleanup_ret = clk_disable(&priv->clk);
-> +		if (cleanup_ret)
-> +			dev_err(dev, "failed to disable sgmi_ref: %d\n",
-> +				cleanup_ret);
-> +
-> +		cleanup_ret = regulator_set_enable(priv->vdda_0p9, false);
-> +		if (cleanup_ret)
-> +			dev_err(dev, "failed to disable vdda-0p9: %d\n",
-> +				cleanup_ret);
-> +		return ret;
-> +	}
-> +
-> +	priv->powered = true;
+> +	eqos_sgmii_set_inband_an(eqos,
+> +				 interface == PHY_INTERFACE_MODE_SGMII);
 > +
 > +	return 0;
 > +}
 > +
-> +/*
-> + * SGMII and 1000BASE-X use the 1.25-Gbps SerDes table. 2500BASE-X uses
-> + * the 3.125-Gbps table. If the PHY is already powered, changing mode also
-> + * recalibrates the hardware and verifies PLL lock before caching the mode.
-> + */
-> +static int qcom_sgmii_eth_set_mode(struct phy *phy, enum phy_mode mode,
-> +				   int submode)
-> +{
-> +	struct udevice *dev = phy->dev;
-> +	struct qcom_sgmii_eth_priv *priv = dev_get_priv(dev);
-> +	phy_interface_t interface = submode;
-> +	int ret;
-> +
-> +	if (mode != PHY_MODE_ETHERNET)
-> +		return -EOPNOTSUPP;
-> +
-> +	switch (interface) {
-> +	case PHY_INTERFACE_MODE_SGMII:
-> +	case PHY_INTERFACE_MODE_1000BASEX:
-> +	case PHY_INTERFACE_MODE_2500BASEX:
-> +		break;
-> +	default:
-> +		return -EOPNOTSUPP;
-> +	}
-> +
-> +	if (interface == priv->interface)
-> +		return 0;
-> +
-> +	if (!priv->powered) {
-> +		priv->interface = interface;
-> +		return 0;
-> +	}
-> +
-> +	ret = qcom_sgmii_eth_calibrate(dev, priv, interface);
-> +	if (ret)
-> +		return ret;
-> +
-> +	priv->interface = interface;
-> +
-> +	return 0;
-> +}
-> +
-> +static int qcom_sgmii_eth_power_off(struct phy *phy)
-> +{
-> +	struct udevice *dev = phy->dev;
-> +	struct qcom_sgmii_eth_priv *priv = dev_get_priv(dev);
-> +	int first_err = 0;
-> +	int ret;
-> +
-> +	serdes_writel(priv, 0x08, QSERDES_PCS_BASE + QPHY_PCS_TX_MID_TERM_CTRL2);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	udelay(100);
-> +	serdes_writel(priv, 0x00, QSERDES_PCS_BASE + QPHY_PCS_SW_RESET);
-> +	serdes_writel(priv, 0x01, QSERDES_PCS_BASE + QPHY_PCS_PHY_START);
-> +
-> +	ret = clk_disable(&priv->clk);
-> +	if (ret) {
-> +		dev_err(dev, "failed to disable sgmi_ref: %d\n", ret);
-> +		first_err = ret;
-> +	}
-> +
-> +	ret = regulator_set_enable(priv->vdda_0p9, false);
-> +	if (ret) {
-> +		dev_err(dev, "failed to disable vdda-0p9: %d\n", ret);
-> +		if (!first_err)
-> +			first_err = ret;
-> +	}
-> +
-> +	if (!first_err)
-> +		priv->powered = false;
-> +
-> +	return first_err;
-> +}
-> +
-> +static const struct phy_ops qcom_sgmii_eth_ops = {
-> +	.power_on	= qcom_sgmii_eth_power_on,
-> +	.power_off	= qcom_sgmii_eth_power_off,
-> +	.set_mode	= qcom_sgmii_eth_set_mode,
+> +static struct eqos_ops eqos_sa8775p_ops = {
+> +	.eqos_inval_desc = eqos_inval_desc_generic,
+> +	.eqos_flush_desc = eqos_flush_desc_generic,
+> +	.eqos_inval_buffer = eqos_inval_buffer_generic,
+> +	.eqos_flush_buffer = eqos_flush_buffer_generic,
+> +	.eqos_probe_resources = eqos_probe_resources_sa8775p,
+> +	.eqos_remove_resources = eqos_remove_resources_sa8775p,
+> +	.eqos_stop_resets = eqos_null_ops,
+> +	.eqos_start_resets = eqos_null_ops,
+> +	.eqos_stop_clks = eqos_stop_clks_sa8775p,
+> +	.eqos_start_clks = eqos_start_clks_sa8775p,
+> +	.eqos_calibrate_pads = eqos_null_ops,
+> +	.eqos_disable_calibration = eqos_null_ops,
+> +	.eqos_set_tx_clk_speed = eqos_set_sgmii_speed_qcom,
+> +	.eqos_get_enetaddr = eqos_null_ops,
 > +};
 > +
-> +static const struct udevice_id qcom_sgmii_eth_ids[] = {
-> +	{ .compatible = "qcom,sa8775p-dwmac-sgmii-phy" },
-> +	{ }
-> +};
-> +
-> +U_BOOT_DRIVER(qcom_sgmii_eth) = {
-> +	.name		= "qcom_sgmii_eth",
-> +	.id		= UCLASS_PHY,
-> +	.of_match	= qcom_sgmii_eth_ids,
-> +	.probe		= qcom_sgmii_eth_probe,
-> +	.ops		= &qcom_sgmii_eth_ops,
-> +	.priv_auto	= sizeof(struct qcom_sgmii_eth_priv),
+> +struct eqos_config __maybe_unused eqos_sa8775p_config = {
+> +	.reg_access_always_ok = false,
+> +	.mdio_wait = 10,
+> +	.swr_wait = 50,
+> +	.config_mac = EQOS_MAC_RXQ_CTRL0_RXQ0EN_ENABLED_DCB,
+> +	.config_mac_mdio = EQOS_MAC_MDIO_ADDRESS_CR_250_300,
+> +	.axi_bus_width = EQOS_AXI_WIDTH_64,
+> +	.dma_ch_regs_base = 0x8100,
+> +	.mtl_regs_base = 0x8000,
+> +	.interface = dev_read_phy_mode,
+> +	.ops = &eqos_sa8775p_ops
 > +};
 > -- 
 > 2.34.1
