@@ -2,104 +2,103 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D932606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 09:11:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79490606A31F
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 09:15:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WBIzQ7Ci;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=BiMEus0v
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=FFVGM/cs;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=TfoWWryv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E7FF440EC5;
-	Wed, 16 Dec 2026 09:11:14 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2103040EC4;
+	Wed, 16 Dec 2026 09:15:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mrCDDwNUa4fP; Wed, 16 Dec 2026 09:11:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2824140EC7
+ id MJsoz4eZOMsv; Wed, 16 Dec 2026 09:15:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6496C40DED
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797412274;
-	b=RO+eAB06XA+2AGNOj+75WjTfGkCapR7ZaZOYrLy3iuahTF+jrqUyBd8HC2j2dVNmaJDC
-	 hzzijS72eWNUF+We5vLs7XGTps/+w12OGpdjGu1ZYuJ+FJrQ7vfWY7h6rUNfGjfcn8jrU
-	 nLFvbjtmUhSoie2FDAbCzre1eNuCe/aavyv65AgcmZw9XIL2XFZiZ8+h33fAlr3RcpBQe
-	 Np2LYpmQSXVYeRKWm/eFWnqXGgnCGNlMFZxVOw8g0Lm8GJFlzy8zOGnF65KZ891kvlKOP
-	 3Z0PTbvdXyH1+SAa3FEmkBu9fyjNb6RcZXZNrxnSI1IYzib571/LqLRgaGSEJTb+cCg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797412503;
+	b=ix6xdwIlsuf8p8QBINNoBy8FaUaXuH+pExc5bYOekzIJhxEdlgWjsteoVHsrQxgRxKkv
+	 wxkKA5g6ojWHmfH20VCWQumCYH+GKB3rHj1KzeBmdKqcWg6Zf8JHkwvlBEGHFgncNP14L
+	 diK1zUf3OTORJ05+lxGib9AK4leejFM6C1phs2A5qAJosZRyRJaHL1pHdoVbmydXTnmj9
+	 3clbx25tohKo/RmUFSt2keBiwnw5SA6azPhAfSblv+hKuTQw906db7HvebA7lNGBSNvCm
+	 FnK+LFfgt0h6GcUzf1ebQKur54rKmiGnj6tcmL8HXdcdbalFzSmJce+9llDJ4qw1AXw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797412274;
+	c=relaxed/relaxed; t=1797412503;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Content-Language:To:Cc:References:From:Subject:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=v60BsFN5Q0GX3HAS/ZQz4Tk6Rni0MIBLd3mSq0JhCRw=;
-	b=AzhA2Mgj/iEwMJT8sZ4czaZQHYoaOyXbZlrd6tlSzfK2J6UYvrxpcIPSKktNmiCuo1lD
-	 RsCoBMjGv/QtcsNHsk/Yphwm0SRqj4ItUO2Q+Vmqc1WDk5eaM4/06MGAAkFsW5rR4ri3I
-	 RaYybER1Ps1DJ9ojl8A0H7YcfmpZmaV3G11wKKp7QRtCDygZmjrq075K0mHT8AKdHyMFu
-	 lJ/x9kGtsu6LhcioZwCWFhP7H/CGqZGlTI3REctUUDx4AW062+hfWs38yOriDPFCLYCkt
-	 rp4gyZIaakn9TXWsO4srIMGhrKWGYT3NJs0amYznmA9jrnnl+x/A/BqgkwMCM4w6Pxw==
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 Content-Language:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=zypDBFWqoqZfs7pLSCHmEB4A+jj7I4QlxL4I0o8iBw4=;
+	b=cCTr0/D4BJRyfzi2dApAPRPWcx2rlqu1R624/wxR4EEqXoI8rm+WLQ9fEXbEsdkfuw9r
+	 RNXjpEAnl0AGc4DsHiDR9FvzAWRri7BD1WPo4iysySoHqNziLWTUepjNuUA2QnmWt2JNi
+	 B/J64cE5tHUrgiS6RMVeMNB+R4HJ6nK7pYPA4ra2hnb9VzU6y3/V0t2GStLnjOIPtmyUh
+	 cSlZLdARWMWd0k2lZBXLDBp811ZVSM68I1VYCcgQPdfkZoRJKETLDGycBDYLwLKkQlNzp
+	 59T0dey4YnM3b2aHSoTDbk5yv791KOy89xpcFOpgfxJQVBmNjJWInQCxBaqwm9v9wnw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797412274;
-	bh=v60BsFN5Q0GX3HAS/ZQz4Tk6Rni0MIBLd3mSq0JhCRw=;
-	h=Date:To:Cc:References:From:Subject:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797412503;
+	bh=zypDBFWqoqZfs7pLSCHmEB4A+jj7I4QlxL4I0o8iBw4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=WBIzQ7Cim56bnGJ1oRrhRZrycw9X3RCwjingaMH8SPFdbU6k9RCSMABVYY8lLwfOP
-	 JruRbgDiRFILe4+JOA7TexxaVJ92FmmunRO8PaBD72nxHasshyRQuq/S//gZ+zWq4Z
-	 JBc8WaRiHFxb8dKqpkKz7SGKgPuK/3XpVQj5ShisFz07YbyC6lkSN8/jxHZ+4E52nd
-	 0LBsMkpshEjI6Cu37Zx8OyGjyKmY+u6uRLlOvhRHT2D6Z4grJ4F5T4usW+ng+6oase
-	 enE4DEJYuU7jyWkFjnkVsPVrhXH1aj24gH2ynAnhiOSr+MZ7DeWuLGLU3bE/n1UR7T
-	 pkrMEAjPOaYpw==
+	b=FFVGM/csNbg/H4x/hshzkc8BKUGuUmxdg/tup7qy949bgaGNjVoSRf6Y90PVVSa2E
+	 6ZGwKiC6n38L/xZrEHXbP1qsm+VV/9VkLClQM4VcTxdzpndq4tTtIh2s3jCDM0y25a
+	 VwCk86WtViJ1W1T7Y++HFlfbtj8ekQB+l8fpz00v5/kiCf+C35Urw8VmVbMLzqjZ0O
+	 q9wMMku/LSBejxhT/+Oz9wS/X8y4ntu7jYymoU3Mb3SBzrExjxzOA5iJNXgW6pmEFu
+	 TpNoIvsrFdEqOFCxLtBcpm5JuMthq0uGpzv5eECf7nA06LL+tnnkMljMnJqmC+zaSO
+	 1/XYFng/XAmbA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2824140EC7;
-	Wed, 16 Dec 2026 09:11:14 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id B34DEF3
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:11:12 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6496C40DED;
+	Wed, 16 Dec 2026 09:15:03 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A6DB3372
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:15:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 6A62660B18
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:11:12 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A467680F5D
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:15:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uCax2lmEP5fn for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:11:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 550B5605CA
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2a00:f820:417:0:178:251:229:89"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:f820:417:0:178:251:229:89; helo=mx.nabladev.com;
- envelope-from=hs@nabladev.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id h0SmNCecpujx for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:15:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DAE688129F
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=178.251.229.89
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=178.251.229.89;
+ helo=mx.nabladev.com; envelope-from=hs@nabladev.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=reject dis=none)
  header.from=nabladev.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256
- header.s=dkim header.b=BiMEus0v
-Received: from mx.nabladev.com (mx.nabladev.com
- [IPv6:2a00:f820:417:0:178:251:229:89])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 550B5605CA
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:11:10 +0000 (UTC)
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com
+ header.a=rsa-sha256 header.s=dkim header.b=TfoWWryv
+Received: from mx.nabladev.com (mx.nabladev.com [178.251.229.89])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id DAE688129F
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:15:00 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 18BBA1037B9; Wed, 16 Dec 2026 10:11:01 +0100 (CET)
+ with ESMTPSA id 6DD9C103972; Wed, 16 Dec 2026 10:14:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
- s=dkim; t=1797412264;
+ s=dkim; t=1797412495;
  h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:content-language:in-reply-to:references;
- bh=v60BsFN5Q0GX3HAS/ZQz4Tk6Rni0MIBLd3mSq0JhCRw=;
- b=BiMEus0vuHVWmY//65e91m2uPyZ8yqp+go/exNvWZKleeJCJJDzlnFBOFEyiURQ0Xv6rzP
- /5yynhy4/L+Tgl2rPQ4zSj/qfKwFGW9pKIhKwO6vRjmKRSN5KYZ2tGfI5CmEXMtfYx6ONs
- Z+Df+IVGx0uyJnltoIqj7yToNPYSaZQwrOyFD62a9FKO36/OPIe98p/2vTRI+FLUIlBgVW
- 5kg6P4nFEktO4VJfemuCWWA/Aa9nXvYRR+jMUWDICdG2NoxM81ZuNsJSNHJl7Ve1xv9avO
- isaWsWbzotGtDJlWMIwL9vGwSF4wjxHBWGPtq5Hri8aUc4+si27RTblOCDyfmA==
-Message-ID: <70934f09-8cd4-9c8c-a92c-470b5abf68c7@nabladev.com>
-Date: Wed, 16 Dec 2026 10:11:00 +0100
+ bh=zypDBFWqoqZfs7pLSCHmEB4A+jj7I4QlxL4I0o8iBw4=;
+ b=TfoWWryv5iUdFehqwkfLK5faRkM8y9wYM2zdBEzko4wN42MEUCgQlEk6rHzF4TdRjlecwu
+ maEmM1pQ+rMFRQsqzYwSAelr0Cf1TO5QK6adSCeOfCSG9XW3L4gQj9YQhSKpiaKhakwwu3
+ +qhXMrKBm0S1R4ZFFHRCtLNko7UsK1bn/YXlr0/WmfxQml3+/r84/KQfTFsND7k+JYR+pj
+ MzdykZJ0P5nNkiEZ9CQUV+MAcOob3hbJnGhMA3btW7nHRcuuMaBKu9JpuHMfrpVXvK/FPY
+ XaZtoyx+AQB2YYYNilGZIPsCQbZwCnUm7YeL5Yev0JFeTausu2w3wBRXs+V96w==
+Message-ID: <f9230030-c7d1-3020-230e-fc67b4ba9841@nabladev.com>
+Date: Wed, 16 Dec 2026 10:14:50 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
  Thunderbird/91.2.0
+Subject: Re: [PATCH v4 04/13] powerpc: mpc85xx: Use the private libgcc with LTO
 Content-Language: en-US
 To: Josef Schlehofer <pepe.schlehofer@gmail.com>,
  u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>
@@ -112,14 +111,12 @@ Cc: Tom Rini <trini@konsulko.com>, =?UTF-8?Q?Marek_Beh=c3=ban?=
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
  Michael Trimarchi <michael@amarulasolutions.com>,
  Holger Brunck <holger.brunck@hitachienergy.com>,
- Simon Glass <sjg@chromium.org>
+ Simon Glass <sjg@chromium.org>, Bradley Morgan <brads@mainlining.org>
 References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
  <20261216083508.51959-1-pepe.schlehofer@gmail.com>
- <20261216083508.51959-4-pepe.schlehofer@gmail.com>
+ <20261216083508.51959-5-pepe.schlehofer@gmail.com>
 From: Heiko Schocher <hs@nabladev.com>
-Subject: Re: [PATCH v4 03/13] powerpc: lib: Add GPR save and restore routines
- to the private libgcc
-In-Reply-To: <20261216083508.51959-4-pepe.schlehofer@gmail.com>
+In-Reply-To: <20261216083508.51959-5-pepe.schlehofer@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-Last-TLS-Session-Version: TLSv1.3
@@ -143,44 +140,41 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 Hello Josef,
 
 On 16.12.26 09:34, Josef Schlehofer wrote:
-> When GCC optimizes for size, it branches to libgcc's _restgpr_N_x
-> routines to restore non-volatile registers. U-Boot's private libgcc
-> lacks these routines, so builds with CONFIG_USE_PRIVATE_LIBGCC=y fail
-> to link with Debian's GCC 14.2, for example qemu-ppce500:
+> The LTO link rules put $(PLATFORM_LIBS) inside --whole-archive. This
+> works with U-Boot's private libgcc, but pulls every member of a
+> toolchain libgcc into the link. With Debian's GCC 14.2, turris_1x_nor
+> fails to link with CONFIG_LTO=y: ld rejects the hard-float members in
+> this soft-float build, while other members reference __morestack_fail,
+> __tls_get_addr or __SDATA_START__.
 > 
->    undefined reference to `_restgpr_31_x'
-> 
-> Copy the 32-bit integer register save and restore routines from
-> Linux's arch/powerpc/lib/crtsavres.S (v7.3-rc5), following the private
-> libgcc's existing approach for shift routines. Put each group of
-> routines in its own section so --gc-sections can discard unused
-> groups. Linux's CONFIG_CC_OPTIMIZE_FOR_SIZE condition is then not
-> needed.
+> Select USE_PRIVATE_LIBGCC for mpc85xx LTO builds. An earlier patch
+> adds the register save and restore routines it was missing. This has
+> no effect until a later patch allows LTO on mpc85xx.
 > 
 > Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-> Cc: Bradley Morgan <bradley.morgan@linux.dev>
+> Reviewed-by: Bradley Morgan <brads@mainlining.org>
 > Cc: Tom Rini <trini@konsulko.com>
-> Cc: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 > Cc: Marek Behún <kabel@kernel.org>
+> Cc: Priyanka Jain <priyanka.jain@nxp.com>
 > ---
-> (no changes since v2)
+> Changes in v4:
+> - no longer mention 64-bit divisions, which the callers in next avoid
+>    now instead of the private libgcc providing them
 > 
 > Changes in v2:
-> - new patch
+> - new patch, instead of "Makefile: Link a toolchain libgcc outside
+>    --whole-archive with LTO"
 > 
-> The routines assemble to the same code as crtsavgpr.o, crtresgpr.o and
-> crtresxgpr.o in Debian's libgcc 14.2.
+> With the whole series, all 56 mpc85xx defconfigs link with
+> CONFIG_LTO=y.
 > ---
->   arch/powerpc/lib/Makefile    |   3 +-
->   arch/powerpc/lib/crtsavres.S | 213 +++++++++++++++++++++++++++++++++++
->   2 files changed, 215 insertions(+), 1 deletion(-)
->   create mode 100644 arch/powerpc/lib/crtsavres.S
+>   arch/powerpc/Kconfig | 1 +
+>   1 file changed, 1 insertion(+)
 
 Reviewed-by: Heiko Schocher <hs@nabladev.com>
 
 bye,
 Heiko
-
 -- 
 Nabla Software Engineering
 HRB 40522 Augsburg
