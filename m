@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 942CB606A31D
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B54F7606A320
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:33:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=j4zsFivK;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lz6LQ87l
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zNq6ztp0;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ABhKAVUn
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 706FC82261;
-	Wed, 16 Dec 2026 11:33:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3C2B260F28;
+	Wed, 16 Dec 2026 11:33:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hM-gh055YW7X; Wed, 16 Dec 2026 11:33:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6DE6782266
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420812;
-	b=nAxaL9tdaW+vhv4oHusDqnC5ALz5bEar1YIJV96OioeWemnZR7bI3qD7rCEIBbujDo0J
-	 ep/vnY5w8NpE2xg6q3bp/shcbq4JHdIwlVKoDrjwwDE4nOsLc5t9qTGihG/9uDcbv3YGp
-	 oAxLpEc7rgoZ+k0tGyVBQlcDM4qWv+1pY5nIDfhgssfCTYQvhkUFHo5cQ+XA7kI/csdtl
-	 cMwTvJOeWUAxC78wdum81quuELotbezqblvlRbUWNDSulReyxCZFOyMFH8GU8FnEPw8A0
-	 vkOSCmPz2zEF3sNaGQUBpRP70X2jfmaId6MJ1/UXMqbzErXZ7XI83oZcv0IQtbGkLEg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nUBGZRKsPPAJ; Wed, 16 Dec 2026 11:33:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 27B4B60F88
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420814;
+	b=PTkY/gy6083SfS3+piVb8AaiY8R9aiOZGVJdPW/b0BfklUA4abPlW34TKcadedMi2His
+	 viCGTQ8wmZGw4XZ4dNjwRQsRjXwNRgC9awW6Q7R/533Y363VW19QyO+Dk2ueWqIn4Bvkf
+	 sUpPu/XJp8tlf2CGl0UYRhTs8bqbZ83CPhKLNhfcAPGGeXw6WJqFpeuadnE5HVDBVH7ka
+	 q3EennrvIDXE9e+wwx29DOiF+KFDs7XHg+DgtHlEE9bPnSiYt8P5knGp3V9e6keUe1ncK
+	 UZ49wE8uZ+jxzVlObofMjzuMm3B8qFvgmQG9TiMQ1dBLwFnhiqCrwbgFvMnz9shBImA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420812;
+	c=relaxed/relaxed; t=1797420814;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=K4H3sFLDtt42FpABG0XFyikFzBVXr6GOrnxI1tbYYuQ=;
-	b=OTup1hjsMQNvflOkltS9S+jfYa3/KFoOSjNuA0hyV/fc8c21n0TlvWr3H9qbvqo+WmeD
-	 jvwpdNJIgM8yMUjl9kSswZC6YXo6E9jrrQYE164+zX4NXhTOY01jytitxYsVuSrIA5clf
-	 G2PBruXlJUafmUNpD6zOq2T7IaUhxm8IxgtB9OkcnIA/mVW1+W9bjDJu5PCs2w7x9dMzb
-	 Cjnx3vgQ1WE9L3B4RAsxtLWDcwp5y7zageoMTkXfG1IQ6gizSy1j5J9XEG3UCgg3eWybH
-	 5XKW02KdRI3L9tlorzBHxWp4Yv2ELaT+SWxfWZbFynVTTD53I5kwbTVOQH6xeDkZ9DA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=Bwwk2xRlrCm3QbTvW5irvD6lyQDSs2OObBmb78kIloA=;
+	b=bg+7bbAST8Tfrcq/bazmGTxmewCCC3nd+4StCzOIFOTbKwLkbPXbvCWMDj0uxAgNT9cT
+	 HTVmx758Ok+9qiDFFGNwkH23sKGGNwf2ABioNPPv68UFsbzHhwsAl0xx/2+wj6hUvfHmH
+	 qAR1ceI9C9KpVBD+pWUUyxcpzB3hvniGq9OfQ88Kc5EHwVsvEzNTWZg1n2k6JAFHecknS
+	 vrgrWRycODKMdq/GcY4H9SKiOoTrFprqaP6Em0muymLLztjklVkQ2cJtNgaBd1sdeO5YK
+	 +Wonn/8m02DMjtjwSGINy3ZPOJCbZjUiyKfHG/POGFcTmIo+/DKzYjPC97bUeIpkkZg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420812;
-	bh=K4H3sFLDtt42FpABG0XFyikFzBVXr6GOrnxI1tbYYuQ=;
+	d=lists.u-boot-project.org; s=default; t=1797420814;
+	bh=Bwwk2xRlrCm3QbTvW5irvD6lyQDSs2OObBmb78kIloA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=j4zsFivKQfGNcVgJqtWXldYglwTAojpMXPTTzF8HJqeTMM4Htk1yNIk0zU0GX+o/d
-	 lNXgHsXixVaVjki42AdJgkBJEqVC4SkiNHyeEuw7nshFo3XewPyuA4J4H1Bcezpmgc
-	 uxa6vElm4dMsfkFe9yJ/jZsgB25XncJX/iWIRqUJW4NRoDvWsQ8oJhd+j1vNX7p2b5
-	 69/5WXOtUc+xbAO44BxcAt9CwbTR1tRgnFyMLrBVo4DQyV0UMkxt0lDsTcSK0hCed0
-	 QcpDsDUMRVc5RsaZtmzJ5X2El1ntU1sSPtVlPLS6PsJUkD5af9SaWbaZqG9MW2PptN
-	 O3hLEPhIlN48Q==
+	b=zNq6ztp0kQjYOrpHJZYwKfI+7DzOhT8lbm8K5W/HU9ftkFZGHOVDHvvGfNXUdv5PP
+	 PifTXYCTvFt2cNq4zx84rdQ1qShO2WfDnlLqyL2fH/IFMzCuUtqXg6fNk8m0tFC+Wd
+	 cRZKci5zm2THmpbbbr8o6GzjxoN8PtyFbL9HwKY4xnqr9uMMbBT0KiUu5KKAjPA2Z5
+	 KxMMcVeSdUwPspM4IaN3Z6naZQK7n17PDSd4nvNY6nkygfc1ly+yqXpOrY8z8HZJmw
+	 CsChs6evy4tBxiewtFcRbjbTzKslyNJArcdUtPZZtLHQo0nfDyjVTNnTtw/6kw7lKW
+	 fKAtD8LMpzrGg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6DE6782266;
-	Wed, 16 Dec 2026 11:33:32 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 96AA31BF
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 27B4B60F88;
+	Wed, 16 Dec 2026 11:33:34 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C528D1BF
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8865040AB2
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:17 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C261B82102
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YSIpqz63DOLp for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 10:00:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A0062406B8
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::634"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Ssz_TfbOIyot for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 10:00:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D1DDC820DB
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::52f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com;
+ client-ip=2a00:1450:4864:20::52f; helo=mail-ed1-x52f.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=lz6LQ87l
-Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com
- [IPv6:2a00:1450:4864:20::634])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A0062406B8
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:15 +0000 (UTC)
-Received: by mail-ej1-x634.google.com with SMTP id
- a640c23a62f3a-c557cdd2c54so25096866b.2
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:00:15 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=ABhKAVUn
+Received: from mail-ed1-x52f.google.com (mail-ed1-x52f.google.com
+ [IPv6:2a00:1450:4864:20::52f])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D1DDC820DB
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 10:00:17 +0000 (UTC)
+Received: by mail-ed1-x52f.google.com with SMTP id
+ 4fb4d7f45d1cf-6c2fa8127d3so164481a12.2
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 02:00:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797415214; x=1798020014;
+ d=linaro.org; s=google; t=1797415216; x=1798020016;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=K4H3sFLDtt42FpABG0XFyikFzBVXr6GOrnxI1tbYYuQ=;
- b=lz6LQ87l/PsJvALPdyFy3hUtAZxkqOA6c3Ni7y8m06OjdOpq8i3ZM+5DmM1rfOSgdv
- BY4CwLClo/66KQEZMtULonrW2dys8+MWKi/06p4rfknZLFOUtcrGPueIL50Mq4kQBS5o
- eeN8/00ozGJ0mYPPhuHHYA0ZAa4w1iOZRY8vVFNNSVH1MBOuAuxMlRO+rg1xcCcRD5mj
- JBLGmYK3mC5TeDxlKjbQKIUNcrER94gtuqubWCYrV1LbRSuaJABy54cNhQtDrEL5r/PR
- bTb8NQdOjIGZ8o3bAkt9ezVEvCOJlMRPpjHq809yZ4ld0YQOCqdOqL7kuLKQi12i8LIv
- 2+yQ==
+ bh=Bwwk2xRlrCm3QbTvW5irvD6lyQDSs2OObBmb78kIloA=;
+ b=ABhKAVUnksrGwACb7jPtIZfLKZupVF/JuII/4ttMcoK+RYWC5yNEVDNZXmd0pew/J8
+ +G+ufudLxcA1PuST9FxXWIL1qlSPz3Lvgz0iwx2/MNxCJGnCpRvbVrnLRQEYin4DN0hO
+ GA+P4RCdp/mjFFxydCUneiyfzlEkaGnSROC2tteyhJTteLs7Gfn0G3eYMCFHV2WnWR1K
+ Mr+WWFu08cSzLAFJ7zNUhxiqD8tIV3PeSOk5GQEqIDUGYr+B/GcPc4URgtdNsUs3vMEe
+ /JtqMKjFCh8NGUFItPj3apU+GaVB23GWb8nSHMWscgDzzOZ1jlP1DLnGPflmAGNKWRcY
+ GbNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797415214; x=1798020014;
+ d=1e100.net; s=20260707; t=1797415216; x=1798020016;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=K4H3sFLDtt42FpABG0XFyikFzBVXr6GOrnxI1tbYYuQ=;
- b=Cyc9A7tE7FhtCXhBydZXeQLrBT8NhemJX4jy45X7T5/Dxl8ACTF4Qw3YOBEJdTmSqM
- EOibQDFOl1E6+SZOIk8o9v9kGINLtViv9Lqra8JGOz6NSWY/yHVltAOSRX682gz4bo/E
- SslV28yn/5x4f4Sdcbkug7zukAv1w+MK4j2RkwgyzYp0F52f25/lZ+z44eLd2RDEozPz
- GaoeSsmGWvFPcYYcy4YgBPAkM9CF+m7bcNvpKZB1Fg0xb/BRgPl190+Bd5i3R9L932Ce
- UsTYTVTfe7kxOPSzdB2fXQSxuAaOxQYSQEdp+sUcmLRRAB9W5Dm4ILiVii3EKdw9e80D
- sRUQ==
-X-Gm-Message-State: AB4q+uHgYqPUX5Zp4PbeSL3DFAP0szHMN96xus8CEnmXaxjpW31E8nBr
- 2LHK+Vo96+qghoX7q9MJLiYAN15h+VnmX2P7rC45EFtBbnhGjJd8GfHYooCPQRZXgGMeNZVdmF3
- /TEq+
-X-Gm-Gg: AZFdTZeoUGVwviNgmxFdvQErLDZ6WOPPrPaxIvzjOu3ZdR7imFfI3V/cpNN9XAXJ0FP
- HQYm+120W/rjVqVFjSjTZRl+/G1ymYhqiNx8iwaDYpGObBZFL8tcSbDI9oRjj/vJYfvL8YZ24iQ
- ySEE9uGvgRsTsPmmypbWxB5XWkodD58JkT4F9WMX56RBdAxP39fJR0ydvQUMeCsd6JIXiRW1TV6
- ycdSXkmAL94SRo5P/fYpf62qblFa91bJjXY6NE2PM66qKjJrSWmkFHi7N5ThhheGB4xsX+2elc+
- +sKsTPCie7pUZ9Lv2+m9ZNm+OoIFbGUB/n2F0QT+tZPqn3TxRmKRTeSfpahjeJvi5IVB1yUVrch
- tZIKVBWF4rQz1MU6ZQ7WQpGLtWwCA64qXWYjUKA1HANUT1GWQN7VgA4gqlcn/I6jBQ/yqy33LNH
- 1X7ka59ZO77VGvuNV0tToB9biXcWGjtVcxi6slfowintAx2LUWAZ5xOuD7IbdrfAb9ouinBOEV4
- 7fTM3cF1aKG68QOYVFLgiJY9w5n7ObMNHAOX05pY5NsIP2EahK/gqBmiXpmXRDKd1n2sEkVjY7j
- A3LsH5R681wKOIOSMNAYDt/B9Y/Tj/M7tUBNxWewH1yDRo+zHhS6MIQhAbDQSyGJWnhPJOC8E+Q
- XRFaWp4aFVMb6GOGdGm0ahHI+UKTU0aTfbwSka7xccdTcilUciJ8m2A==
-X-Received: by 2002:a17:906:ccc6:b0:c51:f757:12ee with SMTP id
- a640c23a62f3a-c566e6090d1mr184957866b.3.1797415213816; 
- Wed, 16 Dec 2026 02:00:13 -0800 (PST)
+ bh=Bwwk2xRlrCm3QbTvW5irvD6lyQDSs2OObBmb78kIloA=;
+ b=uaAsrlX6yOg4rzJhXv6i9U/DtdvxbCTxig3HPBJcojM0BBv7Eb7Q6Jha7XBIqvQm8e
+ ELXkv4WRJ4r9gAjAb9Pad6teynm9d7i1r3uUTNigUZQ4wPlTbtp85UBK+Sus4JwM/s/T
+ O8bxl8IoNUB9XncnatUJ6AhaEUUGSuadI1wNLikrHloE2M3Lfhkxp4OvyaVWuBO2w2v/
+ uqaaL5EMk31gpkMGhXDHdFtKQPPlPazBQDsJvMoU2AxnFd8ViaFSIJzlfleNwpnHGDF1
+ y1p1Xjji92soe4sDaYWVpmf+J5GzmUcT2KITKM/Ldt/iZvcgCxwq20MzijfXGtwVSlmy
+ Guhw==
+X-Gm-Message-State: AB4q+uGENeTclIiydv9nJm3NjmZ10NWeN7orE6hlZUsPgux6gPpO//ii
+ I2fTZuIySUcr6KmhBJ/J1Fdy91NpUMhSQ2byyV13+gZv3Fv9BL2BSdpuY3lCn75Kt9MiFGMgQW/
+ /QQKj
+X-Gm-Gg: AZFdTZff84VR2CI9HgrsLCnRdzXA67fLSyL4g7IGO0YTHMBhxM2lq6p1s1ZD4AMj94m
+ cPRr3vSQiG/j7VTN5YpWaFTlIjS3t1tAKzs2ORkMkywIgyASuTzfOp/e1IctMzjj3EBecSanAJf
+ xabB+kiF3tDQ8bVSC8vfsu+5/1nh6v+0YAdfUI6X/KWf1hVRIaSvUWPfh5WqNd25+3YLOsRDyKF
+ wl2DC8T36i9UDO4XoUW7UrAZbnXkleONSciBDSgP8J1hN4Jxqkq5/II7ksIBEqqHXkspLYHprDP
+ JqYal4L9RV0fuYNbZsZCEuGelVBiIlIo0MCkJzxEy8uQcaCtxtmZSFRRx5qeig0HubfT0yjgMGu
+ JzWNKXqtmnilfuVkZEYw1Fmakd+xeUpXhimu+5UrsYoi+rfCEiI24xlDSkpU9MVEFtEFigov5ws
+ i4yHvUZE1zfIkrQMDwsP0ksVttORDrWUsdcYTRYw6ZCxxTdfK+yFm8EozaD62XeL0UKiXFebv03
+ PPs3ywpMnnmy1K8+f6Z/J1wtwRT59jZ/gSh9EroYKSJM6YNiyUsnfy1slPxx7Ig6CrFLM5tV3M2
+ EkIVIyo/wjri+KF74ecNoyRXwMZj2IeEcsBuDLpibcX/uD5Ri3Aazvq2oYKogWa6HElL0fypQ6E
+ 3Lg/cf6F0y7KqNoYBIWg4rub/fZ2MU2LTk3aY7ukj2pO49Ly4Wp4y
+X-Received: by 2002:a17:906:af7a:b0:c51:3b84:6fb8 with SMTP id
+ a640c23a62f3a-c566e753d25mr183630766b.4.1797415215350; 
+ Wed, 16 Dec 2026 02:00:15 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- a640c23a62f3a-c5670e90714sm63123166b.13.2026.12.16.02.00.12
+ a640c23a62f3a-c5670e90714sm63123166b.13.2026.12.16.02.00.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 02:00:13 -0800 (PST)
+ Wed, 16 Dec 2026 02:00:14 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -142,10 +142,9 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  Anders Roxell <anders.roxell@linaro.org>,
  Jerome Forissier <jerome.forissier@linaro.org>,
  Jens Wiklander <jens.wiklander@linaro.org>
-Subject: [PATCH v13 05/33] usb: phy: add the usb_phy helpers needed by the
- resynced DWC3 code
-Date: Wed, 16 Dec 2026 10:59:31 +0100
-Message-ID: <20261216095959.2079218-6-anders.roxell@linaro.org>
+Subject: [PATCH v13 06/33] usb: gadget: adapt the gadget API after the resync
+Date: Wed, 16 Dec 2026 10:59:32 +0100
+Message-ID: <20261216095959.2079218-7-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095959.2079218-1-anders.roxell@linaro.org>
 References: <20261216095959.2079218-1-anders.roxell@linaro.org>
@@ -169,103 +168,731 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The resynced DWC3 core includes linux/usb/phy.h and uses struct usb_phy,
-usb_phy_init(), usb_phy_shutdown(), usb_phy_set_power() and
-usb_phy_set_suspend(). U-Boot has none of them.
+Make the gadget API match the resynced DWC3 driver. This is not only a
+trim. It drops the parts U-Boot does not use and adds the new members
+the driver needs, for example in struct usb_request. It also fixes up
+ch9.h.
 
-Add a cut down version of include/linux/usb/phy.h from Linux v6.16. Only
-the parts the DWC3 core needs are here.
-
-usb_phy_set_suspend() is a stub that returns 0. U-Boot never suspends
-the controller, so there is nothing to do.
-
-Linux calls usb_phy_set_charger_current() from usb_phy_set_power().
-U-Boot has no charger framework, so the call is left as a comment. It
-marks where the call goes if someone adds one later.
+struct usb_request and struct usb_ep come from Linux v6.16, like the
+driver. Two things are left out. usb_request drops the scatter-gather
+members, U-Boot has no scatterlist. usb_ep drops mult, nothing reads it.
 
 Co-developed-by: Jerome Forissier <jerome.forissier@linaro.org>
 Signed-off-by: Jerome Forissier <jerome.forissier@linaro.org>
 Co-developed-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
-Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 ---
- include/linux/usb/phy.h | 57 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+ include/linux/usb/ch9.h    |  25 +-
+ include/linux/usb/gadget.h | 526 +++++++------------------------------
+ 2 files changed, 110 insertions(+), 441 deletions(-)
 
-diff --git a/include/linux/usb/phy.h b/include/linux/usb/phy.h
-index 14b2c7eb2e63..5c83f17dfc4a 100644
---- a/include/linux/usb/phy.h
-+++ b/include/linux/usb/phy.h
-@@ -21,6 +21,13 @@ enum usb_phy_interface {
- 	USBPHY_INTERFACE_MODE_HSIC,
+diff --git a/include/linux/usb/ch9.h b/include/linux/usb/ch9.h
+index c8c553b930ac..fc853b376a32 100644
+--- a/include/linux/usb/ch9.h
++++ b/include/linux/usb/ch9.h
+@@ -1,3 +1,4 @@
++/* SPDX-License-Identifier: GPL-2.0 */
+ /*
+  * This file holds USB constants and structures that are needed for
+  * USB device APIs.  These are used by the USB device model, which is
+@@ -5,7 +6,7 @@
+  * Wireless USB 1.0 (spread around).  Linux has several APIs in C that
+  * need these:
+  *
+- * - the master/host side Linux-USB kernel driver API;
++ * - the host side Linux-USB kernel driver API;
+  * - the "usbfs" user space API; and
+  * - the Linux "gadget" slave/device/peripheral side driver API.
+  *
+@@ -131,11 +132,11 @@
+  * Test Mode Selectors
+  * See USB 2.0 spec Table 9-7
+  */
+-#define	TEST_J		1
+-#define	TEST_K		2
+-#define	TEST_SE0_NAK	3
+-#define	TEST_PACKET	4
+-#define	TEST_FORCE_EN	5
++#define	USB_TEST_J		1
++#define	USB_TEST_K		2
++#define	USB_TEST_SE0_NAK	3
++#define	USB_TEST_PACKET		4
++#define	USB_TEST_FORCE_ENABLE	5
+ 
+ /*
+  * New Feature Selectors as added by USB 3.0
+@@ -873,9 +874,6 @@ struct usb_ss_cap_descriptor {		/* Link Power Management */
+ 	__le16 bU2DevExitLat;
+ } __attribute__((packed));
+ 
+-#define USB_DEFAULT_U1_DEV_EXIT_LAT     0x01	/* Less then 1 microsec */
+-#define USB_DEFAULT_U2_DEV_EXIT_LAT     0x01F4	/* Less then 500 microsec */
+-
+ #define USB_DT_USB_SS_CAP_SIZE	10
+ 
+ /*
+@@ -1055,4 +1053,13 @@ struct usb_string {
+ 	const char *s;
  };
  
-+/* associate a type with PHY */
-+enum usb_phy_type {
-+	USB_PHY_TYPE_UNDEFINED,
-+	USB_PHY_TYPE_USB2,
-+	USB_PHY_TYPE_USB3,
++/* USB 3.2 SuperSpeed Plus phy signaling rate generation and lane count */
++
++enum usb_ssp_rate {
++	USB_SSP_GEN_UNKNOWN = 0,
++	USB_SSP_GEN_2x1,
++	USB_SSP_GEN_1x2,
++	USB_SSP_GEN_2x2,
 +};
 +
- #if CONFIG_IS_ENABLED(DM_USB)
- /**
-  * usb_get_phy_mode - Get phy mode for given device_node
-@@ -37,4 +44,54 @@ static inline enum usb_phy_interface usb_get_phy_mode(ofnode node)
- }
- #endif
+ #endif /* __LINUX_USB_CH9_H */
+diff --git a/include/linux/usb/gadget.h b/include/linux/usb/gadget.h
+index fe79bf64a0e1..7137f0faf3c6 100644
+--- a/include/linux/usb/gadget.h
++++ b/include/linux/usb/gadget.h
+@@ -88,6 +88,7 @@ struct usb_request {
+ 	dma_addr_t		dma;
  
-+struct usb_phy {
-+	struct device		*dev;
+ 	unsigned		stream_id:16;
++	unsigned		is_last:1;
+ 	unsigned		no_interrupt:1;
+ 	unsigned		zero:1;
+ 	unsigned		short_not_ok:1;
+@@ -97,6 +98,7 @@ struct usb_request {
+ 	void			*context;
+ 	struct list_head	list;
+ 
++	unsigned		frame_number;		/* ISO ONLY */
+ 	int			status;
+ 	unsigned		actual;
+ };
+@@ -153,6 +155,8 @@ struct usb_ep_caps {
+  * @ops: Function pointers used to access hardware-specific operations.
+  * @ep_list:the gadget's ep_list holds all of its endpoints
+  * @caps:The structure describing types and directions supported by endoint.
++ * @enabled: The current endpoint enabled/disabled state.
++ * @claimed: True if this endpoint is claimed by a function.
+  * @maxpacket:The maximum packet size used on this endpoint.  The initial
+  *	value can sometimes be reduced (hardware allowing), according to
+  *      the endpoint descriptor used to configure the endpoint.
+@@ -162,6 +166,8 @@ struct usb_ep_caps {
+  * @max_streams: The maximum number of streams supported
+  *	by this EP (0 - 16, actual number is 2^n)
+  * @maxburst: the maximum number of bursts supported by this EP (for usb3)
++ * @address: used to identify the endpoint when finding descriptor that
++ *      matches connection speed
+  * @driver_data:for use by the gadget driver.  all other fields are
+  *	read-only to gadget drivers.
+  * @desc: endpoint descriptor.  This pointer is set before the endpoint is
+@@ -179,301 +185,73 @@ struct usb_ep {
+ 	const struct usb_ep_ops	*ops;
+ 	struct list_head	ep_list;
+ 	struct usb_ep_caps	caps;
++	bool			claimed;
+ 	bool			enabled;
+-	unsigned		maxpacket:16;
+-	unsigned		maxpacket_limit:16;
+-	unsigned		max_streams:16;
+ 	unsigned		maxburst:5;
++	u8			address;
++	u16			maxpacket;
++	u16			maxpacket_limit;
++	u16			max_streams;
+ 	const struct usb_endpoint_descriptor	*desc;
+ 	const struct usb_ss_ep_comp_descriptor	*comp_desc;
+ };
+ 
+ /*-------------------------------------------------------------------------*/
+ 
+-/**
+- * usb_ep_set_maxpacket_limit - set maximum packet size limit for endpoint
+- * @ep:the endpoint being configured
+- * @maxpacket_limit:value of maximum packet size limit
+- *
+- * This function shoud be used only in UDC drivers to initialize endpoint
+- * (usually in probe function).
+- */
++#if IS_ENABLED(CONFIG_USB_GADGET)
++void usb_ep_set_maxpacket_limit(struct usb_ep *ep, unsigned maxpacket_limit);
++int usb_ep_enable(struct usb_ep *ep);
++int usb_ep_disable(struct usb_ep *ep);
++struct usb_request *usb_ep_alloc_request(struct usb_ep *ep, gfp_t gfp_flags);
++void usb_ep_free_request(struct usb_ep *ep, struct usb_request *req);
++int usb_ep_queue(struct usb_ep *ep, struct usb_request *req, gfp_t gfp_flags);
++int usb_ep_dequeue(struct usb_ep *ep, struct usb_request *req);
++int usb_ep_set_halt(struct usb_ep *ep);
++int usb_ep_clear_halt(struct usb_ep *ep);
++int usb_ep_set_wedge(struct usb_ep *ep);
++int usb_ep_fifo_status(struct usb_ep *ep);
++void usb_ep_fifo_flush(struct usb_ep *ep);
++#else
+ static inline void usb_ep_set_maxpacket_limit(struct usb_ep *ep,
+-					      unsigned maxpacket_limit)
+-{
+-	ep->maxpacket_limit = maxpacket_limit;
+-	ep->maxpacket = maxpacket_limit;
+-}
+-
+-/**
+- * usb_ep_enable - configure endpoint, making it usable
+- * @ep:the endpoint being configured.  may not be the endpoint named "ep0".
+- *	drivers discover endpoints through the ep_list of a usb_gadget.
+- * @desc:descriptor for desired behavior.  caller guarantees this pointer
+- *	remains valid until the endpoint is disabled; the data byte order
+- *	is little-endian (usb-standard).
+- *
+- * when configurations are set, or when interface settings change, the driver
+- * will enable or disable the relevant endpoints.  while it is enabled, an
+- * endpoint may be used for i/o until the driver receives a disconnect() from
+- * the host or until the endpoint is disabled.
+- *
+- * the ep0 implementation (which calls this routine) must ensure that the
+- * hardware capabilities of each endpoint match the descriptor provided
+- * for it.  for example, an endpoint named "ep2in-bulk" would be usable
+- * for interrupt transfers as well as bulk, but it likely couldn't be used
+- * for iso transfers or for endpoint 14.  some endpoints are fully
+- * configurable, with more generic names like "ep-a".  (remember that for
+- * USB, "in" means "towards the USB master".)
+- *
+- * returns zero, or a negative error code.
+- */
+-static inline int usb_ep_enable(struct usb_ep *ep,
+-				const struct usb_endpoint_descriptor *desc)
+-{
+-	int ret;
+-
+-	if (ep->enabled)
+-		return 0;
+-
+-	ret = ep->ops->enable(ep, desc);
+-	if (ret)
+-		return ret;
+-
+-	ep->enabled = true;
+-
+-	return 0;
+-}
+-
+-/**
+- * usb_ep_disable - endpoint is no longer usable
+- * @ep:the endpoint being unconfigured.  may not be the endpoint named "ep0".
+- *
+- * no other task may be using this endpoint when this is called.
+- * any pending and uncompleted requests will complete with status
+- * indicating disconnect (-ESHUTDOWN) before this call returns.
+- * gadget drivers must call usb_ep_enable() again before queueing
+- * requests to the endpoint.
+- *
+- * returns zero, or a negative error code.
+- */
++		unsigned maxpacket_limit)
++{ }
++static inline int usb_ep_enable(struct usb_ep *ep)
++{ return 0; }
+ static inline int usb_ep_disable(struct usb_ep *ep)
+-{
+-	int ret;
+-
+-	if (!ep->enabled)
+-		return 0;
+-
+-	ret = ep->ops->disable(ep);
+-	if (ret)
+-		return ret;
+-
+-	ep->enabled = false;
+-
+-	return 0;
+-}
+-
+-/**
+- * usb_ep_alloc_request - allocate a request object to use with this endpoint
+- * @ep:the endpoint to be used with with the request
+- * @gfp_flags:GFP_* flags to use
+- *
+- * Request objects must be allocated with this call, since they normally
+- * need controller-specific setup and may even need endpoint-specific
+- * resources such as allocation of DMA descriptors.
+- * Requests may be submitted with usb_ep_queue(), and receive a single
+- * completion callback.  Free requests with usb_ep_free_request(), when
+- * they are no longer needed.
+- *
+- * Returns the request, or null if one could not be allocated.
+- */
++{ return 0; }
+ static inline struct usb_request *usb_ep_alloc_request(struct usb_ep *ep,
+-						       gfp_t gfp_flags)
+-{
+-	return ep->ops->alloc_request(ep, gfp_flags);
+-}
+-
+-/**
+- * usb_ep_free_request - frees a request object
+- * @ep:the endpoint associated with the request
+- * @req:the request being freed
+- *
+- * Reverses the effect of usb_ep_alloc_request().
+- * Caller guarantees the request is not queued, and that it will
+- * no longer be requeued (or otherwise used).
+- */
++		gfp_t gfp_flags)
++{ return NULL; }
+ static inline void usb_ep_free_request(struct usb_ep *ep,
+-				       struct usb_request *req)
+-{
+-	ep->ops->free_request(ep, req);
+-}
+-
+-/**
+- * usb_ep_queue - queues (submits) an I/O request to an endpoint.
+- * @ep:the endpoint associated with the request
+- * @req:the request being submitted
+- * @gfp_flags: GFP_* flags to use in case the lower level driver couldn't
+- *	pre-allocate all necessary memory with the request.
+- *
+- * This tells the device controller to perform the specified request through
+- * that endpoint (reading or writing a buffer).  When the request completes,
+- * including being canceled by usb_ep_dequeue(), the request's completion
+- * routine is called to return the request to the driver.  Any endpoint
+- * (except control endpoints like ep0) may have more than one transfer
+- * request queued; they complete in FIFO order.  Once a gadget driver
+- * submits a request, that request may not be examined or modified until it
+- * is given back to that driver through the completion callback.
+- *
+- * Each request is turned into one or more packets.  The controller driver
+- * never merges adjacent requests into the same packet.  OUT transfers
+- * will sometimes use data that's already buffered in the hardware.
+- * Drivers can rely on the fact that the first byte of the request's buffer
+- * always corresponds to the first byte of some USB packet, for both
+- * IN and OUT transfers.
+- *
+- * Bulk endpoints can queue any amount of data; the transfer is packetized
+- * automatically.  The last packet will be short if the request doesn't fill it
+- * out completely.  Zero length packets (ZLPs) should be avoided in portable
+- * protocols since not all usb hardware can successfully handle zero length
+- * packets.  (ZLPs may be explicitly written, and may be implicitly written if
+- * the request 'zero' flag is set.)  Bulk endpoints may also be used
+- * for interrupt transfers; but the reverse is not true, and some endpoints
+- * won't support every interrupt transfer.  (Such as 768 byte packets.)
+- *
+- * Interrupt-only endpoints are less functional than bulk endpoints, for
+- * example by not supporting queueing or not handling buffers that are
+- * larger than the endpoint's maxpacket size.  They may also treat data
+- * toggle differently.
+- *
+- * Control endpoints ... after getting a setup() callback, the driver queues
+- * one response (even if it would be zero length).  That enables the
+- * status ack, after transfering data as specified in the response.  Setup
+- * functions may return negative error codes to generate protocol stalls.
+- * (Note that some USB device controllers disallow protocol stall responses
+- * in some cases.)  When control responses are deferred (the response is
+- * written after the setup callback returns), then usb_ep_set_halt() may be
+- * used on ep0 to trigger protocol stalls.
+- *
+- * For periodic endpoints, like interrupt or isochronous ones, the usb host
+- * arranges to poll once per interval, and the gadget driver usually will
+- * have queued some data to transfer at that time.
+- *
+- * Returns zero, or a negative error code.  Endpoints that are not enabled
+- * report errors; errors will also be
+- * reported when the usb peripheral is disconnected.
+- */
+-static inline int usb_ep_queue(struct usb_ep *ep,
+-			       struct usb_request *req, gfp_t gfp_flags)
+-{
+-	return ep->ops->queue(ep, req, gfp_flags);
+-}
+-
+-/**
+- * usb_ep_dequeue - dequeues (cancels, unlinks) an I/O request from an endpoint
+- * @ep:the endpoint associated with the request
+- * @req:the request being canceled
+- *
+- * if the request is still active on the endpoint, it is dequeued and its
+- * completion routine is called (with status -ECONNRESET); else a negative
+- * error code is returned.
+- *
+- * note that some hardware can't clear out write fifos (to unlink the request
+- * at the head of the queue) except as part of disconnecting from usb.  such
+- * restrictions prevent drivers from supporting configuration changes,
+- * even to configuration zero (a "chapter 9" requirement).
+- */
++		struct usb_request *req)
++{ }
++static inline int usb_ep_queue(struct usb_ep *ep, struct usb_request *req,
++		gfp_t gfp_flags)
++{ return 0; }
+ static inline int usb_ep_dequeue(struct usb_ep *ep, struct usb_request *req)
+-{
+-	return ep->ops->dequeue(ep, req);
+-}
+-
+-/**
+- * usb_ep_set_halt - sets the endpoint halt feature.
+- * @ep: the non-isochronous endpoint being stalled
+- *
+- * Use this to stall an endpoint, perhaps as an error report.
+- * Except for control endpoints,
+- * the endpoint stays halted (will not stream any data) until the host
+- * clears this feature; drivers may need to empty the endpoint's request
+- * queue first, to make sure no inappropriate transfers happen.
+- *
+- * Note that while an endpoint CLEAR_FEATURE will be invisible to the
+- * gadget driver, a SET_INTERFACE will not be.  To reset endpoints for the
+- * current altsetting, see usb_ep_clear_halt().  When switching altsettings,
+- * it's simplest to use usb_ep_enable() or usb_ep_disable() for the endpoints.
+- *
+- * Returns zero, or a negative error code.  On success, this call sets
+- * underlying hardware state that blocks data transfers.
+- * Attempts to halt IN endpoints will fail (returning -EAGAIN) if any
+- * transfer requests are still queued, or if the controller hardware
+- * (usually a FIFO) still holds bytes that the host hasn't collected.
+- */
++{ return 0; }
+ static inline int usb_ep_set_halt(struct usb_ep *ep)
+-{
+-	return ep->ops->set_halt(ep, 1);
+-}
+-
+-/**
+- * usb_ep_clear_halt - clears endpoint halt, and resets toggle
+- * @ep:the bulk or interrupt endpoint being reset
+- *
+- * Use this when responding to the standard usb "set interface" request,
+- * for endpoints that aren't reconfigured, after clearing any other state
+- * in the endpoint's i/o queue.
+- *
+- * Returns zero, or a negative error code.  On success, this call clears
+- * the underlying hardware state reflecting endpoint halt and data toggle.
+- * Note that some hardware can't support this request (like pxa2xx_udc),
+- * and accordingly can't correctly implement interface altsettings.
+- */
++{ return 0; }
+ static inline int usb_ep_clear_halt(struct usb_ep *ep)
+-{
+-	return ep->ops->set_halt(ep, 0);
+-}
+-
+-/**
+- * usb_ep_fifo_status - returns number of bytes in fifo, or error
+- * @ep: the endpoint whose fifo status is being checked.
+- *
+- * FIFO endpoints may have "unclaimed data" in them in certain cases,
+- * such as after aborted transfers.  Hosts may not have collected all
+- * the IN data written by the gadget driver (and reported by a request
+- * completion).  The gadget driver may not have collected all the data
+- * written OUT to it by the host.  Drivers that need precise handling for
+- * fault reporting or recovery may need to use this call.
+- *
+- * This returns the number of such bytes in the fifo, or a negative
+- * errno if the endpoint doesn't use a FIFO or doesn't support such
+- * precise handling.
+- */
++{ return 0; }
++static inline int usb_ep_set_wedge(struct usb_ep *ep)
++{ return 0; }
+ static inline int usb_ep_fifo_status(struct usb_ep *ep)
+-{
+-	if (ep->ops->fifo_status)
+-		return ep->ops->fifo_status(ep);
+-	else
+-		return -EOPNOTSUPP;
+-}
+-
+-/**
+- * usb_ep_fifo_flush - flushes contents of a fifo
+- * @ep: the endpoint whose fifo is being flushed.
+- *
+- * This call may be used to flush the "unclaimed data" that may exist in
+- * an endpoint fifo after abnormal transaction terminations.  The call
+- * must never be used except when endpoint is not being used for any
+- * protocol translation.
+- */
++{ return 0; }
+ static inline void usb_ep_fifo_flush(struct usb_ep *ep)
+-{
+-	if (ep->ops->fifo_flush)
+-		ep->ops->fifo_flush(ep);
+-}
++{ }
++#endif /* USB_GADGET */
+ 
+ /*-------------------------------------------------------------------------*/
+ 
+ struct usb_dcd_config_params {
+ 	__u8  bU1devExitLat;	/* U1 Device exit Latency */
++#define USB_DEFAULT_U1_DEV_EXIT_LAT     0x01    /* Less then 1 microsec */
+ 	__le16 bU2DevExitLat;	/* U2 Device exit Latency */
++#define USB_DEFAULT_U2_DEV_EXIT_LAT     0x1F4   /* Less then 500 microsec */
++	__u8 besl_baseline;	/* Recommended baseline BESL (0-15) */
++	__u8 besl_deep;         /* Recommended deep BESL (0-15) */
++#define USB_DEFAULT_BESL_UNSPECIFIED    0xFF    /* No recommended value */
+ };
+ 
+ struct usb_gadget;
+@@ -491,7 +269,8 @@ struct usb_gadget_ops {
+ 	int	(*pullup) (struct usb_gadget *, int is_on);
+ 	int	(*ioctl)(struct usb_gadget *,
+ 				unsigned code, unsigned long param);
+-	void	(*get_config_params)(struct usb_dcd_config_params *);
++	void	(*get_config_params)(struct usb_gadget *,
++				     struct usb_dcd_config_params *);
+ 	int	(*udc_start)(struct usb_gadget *,
+ 			     struct usb_gadget_driver *);
+ 	int	(*udc_stop)(struct usb_gadget *);
+@@ -503,6 +282,10 @@ struct usb_gadget_ops {
+ 			struct usb_endpoint_descriptor *);
+ 	void	(*udc_set_speed)(struct usb_gadget *gadget,
+ 				 enum usb_device_speed);
++	void    (*udc_set_ssp_rate)(struct usb_gadget *gadget,
++			enum usb_ssp_rate rate);
++	void    (*udc_async_callbacks)(struct usb_gadget *gadget, bool enable);
++	int	(*check_config)(struct usb_gadget *gadget);
+ };
+ 
+ /**
+@@ -552,13 +335,23 @@ struct usb_gadget_ops {
+  * device is acting as a B-Peripheral (so is_a_peripheral is false).
+  */
+ struct usb_gadget {
++	struct usb_udc			*udc;
+ 	/* readonly to gadget driver */
+ 	const struct usb_gadget_ops	*ops;
+ 	struct usb_ep			*ep0;
+ 	struct list_head		ep_list;	/* of usb_ep */
+ 	enum usb_device_speed		speed;
+ 	enum usb_device_speed		max_speed;
 +
-+	/* initialize/shutdown the phy */
-+	int     (*init)(struct usb_phy *phy);
-+	void    (*shutdown)(struct usb_phy *phy);
++	/* USB SuperSpeed Plus only */
++	enum usb_ssp_rate		ssp_rate;
++	enum usb_ssp_rate               max_ssp_rate;
 +
-+	/* enable/disable VBUS */
-+	int     (*set_vbus)(struct usb_phy *phy, int on);
+ 	enum usb_device_state		state;
++	unsigned			isoch_delay;
 +
-+	/* effective for B devices, ignored for A-peripheral */
-+	int     (*set_power)(struct usb_phy *phy,
-+			     unsigned int mA);
-+};
-+
-+static inline int
-+usb_phy_init(struct usb_phy *phy)
++	unsigned			out_epnum;
++	unsigned			in_epnum;
+ 	unsigned			is_dualspeed:1;
+ 	unsigned			is_otg:1;
+ 	unsigned			is_a_peripheral:1;
+@@ -568,6 +361,10 @@ struct usb_gadget {
+ 	const char			*name;
+ 	struct device			dev;
+ 	unsigned			quirk_ep_out_aligned_size:1;
++	unsigned			is_selfpowered:1;
++	unsigned			deactivated:1;
++	unsigned			wakeup_armed:1;
++	unsigned			connected:1;
+ };
+ 
+ static inline void set_gadget_data(struct usb_gadget *gadget, void *data)
+@@ -585,6 +382,15 @@ static inline struct usb_gadget *dev_to_usb_gadget(struct device *dev)
+ 	return container_of(dev, struct usb_gadget, dev);
+ }
+ 
++static inline void usb_put_gadget(struct usb_gadget *gadget)
 +{
-+	if (phy && phy->init)
-+		return phy->init(phy);
-+
-+	return 0;
 +}
 +
-+static inline void
-+usb_phy_shutdown(struct usb_phy *phy)
-+{
-+	if (phy && phy->shutdown)
-+		phy->shutdown(phy);
-+}
++void usb_initialize_gadget(struct device *parent,
++			   struct usb_gadget *gadget,
++			   void (*release)(struct device *dev));
++int usb_add_gadget(struct usb_gadget *gadget);
 +
-+static inline int
-+usb_phy_set_power(struct usb_phy *phy, unsigned int mA)
-+{
-+	if (!phy)
-+		return 0;
+ /* iterates the non-control endpoints; 'tmp' is a struct usb_ep pointer */
+ #define gadget_for_each_ep(tmp, gadget) \
+ 	list_for_each_entry(tmp, &(gadget)->ep_list, ep_list)
+@@ -630,168 +436,18 @@ static inline int gadget_is_superspeed(struct usb_gadget *g)
+ 	return g->max_speed >= USB_SPEED_SUPER;
+ }
+ 
+-/**
+- * usb_gadget_frame_number - returns the current frame number
+- * @gadget: controller that reports the frame number
+- *
+- * Returns the usb frame number, normally eleven bits from a SOF packet,
+- * or negative errno if this device doesn't support this capability.
+- */
+-static inline int usb_gadget_frame_number(struct usb_gadget *gadget)
+-{
+-	return gadget->ops->get_frame(gadget);
+-}
+-
+-/**
+- * usb_gadget_wakeup - tries to wake up the host connected to this gadget
+- * @gadget: controller used to wake up the host
+- *
+- * Returns zero on success, else negative error code if the hardware
+- * doesn't support such attempts, or its support has not been enabled
+- * by the usb host.  Drivers must return device descriptors that report
+- * their ability to support this, or hosts won't enable it.
+- *
+- * This may also try to use SRP to wake the host and start enumeration,
+- * even if OTG isn't otherwise in use.  OTG devices may also start
+- * remote wakeup even when hosts don't explicitly enable it.
+- */
+-static inline int usb_gadget_wakeup(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->wakeup)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->wakeup(gadget);
+-}
+-
+-/**
+- * usb_gadget_set_selfpowered - sets the device selfpowered feature.
+- * @gadget:the device being declared as self-powered
+- *
+- * this affects the device status reported by the hardware driver
+- * to reflect that it now has a local power supply.
+- *
+- * returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_set_selfpowered(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->set_selfpowered)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->set_selfpowered(gadget, 1);
+-}
+-
+-/**
+- * usb_gadget_clear_selfpowered - clear the device selfpowered feature.
+- * @gadget:the device being declared as bus-powered
+- *
+- * this affects the device status reported by the hardware driver.
+- * some hardware may not support bus-powered operation, in which
+- * case this feature's value can never change.
+- *
+- * returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_clear_selfpowered(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->set_selfpowered)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->set_selfpowered(gadget, 0);
+-}
+-
+-/**
+- * usb_gadget_vbus_connect - Notify controller that VBUS is powered
+- * @gadget:The device which now has VBUS power.
+- *
+- * This call is used by a driver for an external transceiver (or GPIO)
+- * that detects a VBUS power session starting.  Common responses include
+- * resuming the controller, activating the D+ (or D-) pullup to let the
+- * host detect that a USB device is attached, and starting to draw power
+- * (8mA or possibly more, especially after SET_CONFIGURATION).
+- *
+- * Returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_vbus_connect(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->vbus_session)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->vbus_session(gadget, 1);
+-}
+-
+-/**
+- * usb_gadget_vbus_draw - constrain controller's VBUS power usage
+- * @gadget:The device whose VBUS usage is being described
+- * @mA:How much current to draw, in milliAmperes.  This should be twice
+- *	the value listed in the configuration descriptor bMaxPower field.
+- *
+- * This call is used by gadget drivers during SET_CONFIGURATION calls,
+- * reporting how much power the device may consume.  For example, this
+- * could affect how quickly batteries are recharged.
+- *
+- * Returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_vbus_draw(struct usb_gadget *gadget, unsigned mA)
+-{
+-	if (!gadget->ops->vbus_draw)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->vbus_draw(gadget, mA);
+-}
+-
+-/**
+- * usb_gadget_vbus_disconnect - notify controller about VBUS session end
+- * @gadget:the device whose VBUS supply is being described
+- *
+- * This call is used by a driver for an external transceiver (or GPIO)
+- * that detects a VBUS power session ending.  Common responses include
+- * reversing everything done in usb_gadget_vbus_connect().
+- *
+- * Returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_vbus_disconnect(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->vbus_session)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->vbus_session(gadget, 0);
+-}
+-
+-/**
+- * usb_gadget_connect - software-controlled connect to USB host
+- * @gadget:the peripheral being connected
+- *
+- * Enables the D+ (or potentially D-) pullup.  The host will start
+- * enumerating this gadget when the pullup is active and a VBUS session
+- * is active (the link is powered).  This pullup is always enabled unless
+- * usb_gadget_disconnect() has been used to disable it.
+- *
+- * Returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_connect(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->pullup)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->pullup(gadget, 1);
+-}
+-
+-/**
+- * usb_gadget_disconnect - software-controlled disconnect from USB host
+- * @gadget:the peripheral being disconnected
+- *
+- * Disables the D+ (or potentially D-) pullup, which the host may see
+- * as a disconnect (when a VBUS session is active).  Not all systems
+- * support software pullup controls.
+- *
+- * This routine may be used during the gadget driver bind() call to prevent
+- * the peripheral from ever being visible to the USB host, unless later
+- * usb_gadget_connect() is called.  For example, user mode components may
+- * need to be activated before the system can talk to hosts.
+- *
+- * Returns zero on success, else negative errno.
+- */
+-static inline int usb_gadget_disconnect(struct usb_gadget *gadget)
+-{
+-	if (!gadget->ops->pullup)
+-		return -EOPNOTSUPP;
+-	return gadget->ops->pullup(gadget, 0);
+-}
++int usb_gadget_frame_number(struct usb_gadget *gadget);
++int usb_gadget_wakeup(struct usb_gadget *gadget);
++int usb_gadget_set_selfpowered(struct usb_gadget *gadget);
++int usb_gadget_clear_selfpowered(struct usb_gadget *gadget);
++int usb_gadget_vbus_draw(struct usb_gadget *gadget, unsigned mA);
++int usb_gadget_vbus_disconnect(struct usb_gadget *gadget);
++int usb_gadget_connect(struct usb_gadget *gadget);
++int usb_gadget_disconnect(struct usb_gadget *gadget);
+ 
+ /*-------------------------------------------------------------------------*/
+ 
 +
-+	/* TODO usb_phy_set_charger_current(phy, mA); */
+ /**
+  * struct usb_gadget_driver - driver for usb 'slave' devices
+  * @function: String describing the gadget's function
+@@ -980,6 +636,12 @@ extern void usb_gadget_giveback_request(struct usb_ep *ep,
+ 
+ /*-------------------------------------------------------------------------*/
+ 
++/* utility to check if endpoint caps match descriptor needs */
 +
-+	if (phy->set_power)
-+		return phy->set_power(phy, mA);
++extern int usb_gadget_ep_match_desc(struct usb_gadget *gadget,
++		struct usb_ep *ep, struct usb_endpoint_descriptor *desc,
++		struct usb_ss_ep_comp_descriptor *ep_comp);
 +
-+	return 0;
-+}
-+
-+static inline int
-+usb_phy_set_suspend(struct usb_phy *phy, int suspend)
-+{
-+	return 0;
-+}
- #endif /* __LINUX_USB_PHY_H */
+ /* utility wrapping a simple endpoint selection policy */
+ 
+ extern struct usb_ep *usb_ep_autoconfig(struct usb_gadget *,
 -- 
 2.53.0
 
