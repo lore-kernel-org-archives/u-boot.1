@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC98606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBEB606A31F
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 08:35:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eIwdMvva;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tstL2tYS
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iKKe4dg6;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EwtFUuFY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5C08D8208E;
-	Wed, 16 Dec 2026 08:35:24 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 782E98209F;
+	Wed, 16 Dec 2026 08:35:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LR29WuYJamIA; Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 40D9082064
+ id tEOuI5MPSY7a; Wed, 16 Dec 2026 08:35:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E2FA082092
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797410123;
-	b=Be4dkrP3CGBiKY527dwR5OK3+E1Yuv2aKu1gcFTg7agS0+OQe5ya1CGfrJCqDUYoxHU8
-	 dX/srqfxSdZuI/qONfuuQZ9SurYDwtyxUG6DrE72qHd3b8gcZrTRx7U3caFssqulWqNku
-	 kZfN4wVU2vP+p5gQx6yzS7Hqs7E7Ew1nS/RvPj4pj9Br1Kxo8QXDXdUbziF36hLC3na5k
-	 0dRpeMpxozE5AnAViVjxkJk78BoELY35IA+C0le2VAHuO5sk+H4BxshdTAAXPtqZyLM8d
-	 BcBlPCOLYPgvBTRsmro6idbCplTZvtjWEu51y9NdKQlgcgxmP/FoXWEjOGjvJwaYxEA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797410125;
+	b=SZ2zERM13UoGrGoS9wE13N0aOV8ZZn/XQj4GOzfOyJhgu7M4Pn8mvq38dkzeFMHCgad3
+	 9bt/HSKlyGgpQjdkt7dzywJlU4O0t/xM3p5uaymIMIHXDUeGZl4DTonRBsQqsBO9dn4/8
+	 B3nwEFWuD+mV6yT93E0CyJR2oY3AjPvG7NM1gqJkib9G3ZsBaj/shroWkgNjEB+8CoZzw
+	 wIFPDTerjaPMaXLJaaTJNhi21XcvJTEOVrb8JepHVON2/eWR/HaH8KKgleiZdV8b8j6XR
+	 rTJOcjzuTg4VuoTTbRbMc2YGg1P0pb65Ouup9kI+VEEj6x6LAJJtlJp2Va7d1pqiwvw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410123;
+	c=relaxed/relaxed; t=1797410125;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,105 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=cPn5kmnD374I5C84G8tS9ZtcjDsFjBXgUzno3+6E5lM=;
-	b=jLCJDlp6/qLXF0S7MbTev0MiWMQa5D3UOZLxYeiaGZHnmjj2AjQ1IRVLoguNVGpsSkg6
-	 nAEsBP5ATKRbayJT1feRCxpEXUxnPYxzc3ls/gVdYKWX+RT5k1mlQKX2w491dPTGfBE0Z
-	 0TWwwJYTLzmpM5iC4BGlrxWeg600lt2ulIs+MXc1MUKTZk08Ip0H9zuFGC/6O+2eQiLYa
-	 1BRVGQANfjandzbXahyqx0Oz03cE8DNr0A5tOH4S0cnmROaYydiWgyUXf0o1SzbI0w972
-	 iNFgc8C0/JRyohPWn4atp1ereYpdzzE+h/jWoj7CXnpbpBDSgRk5SRW4DWNPDE8RmWA==
+	bh=sgnlR/hnizHAycTmziYDg1wc3jlBoTP2tfJxM8qUsMQ=;
+	b=CSzKh9KwHIuTniMyv0RksTq1+Ppeu6ad8x1v+pJIlbZgmZmjxynx7AvDQKlDhoWsHIB/
+	 G8J7Xy7WU6elyn/QfUvUcbjH3YQ8v+zU3Qwjxgvn7UsB1wRjMZqA3VHg70i+P7OpoanWM
+	 PIhG9+avogHMuXIAQbiJWIvlC+PSZOuYJFw0ZG3/sDdG4pKIFA/kkyVx4olxX8nGQn9f9
+	 etxqAIzWorfS6ToW1c56ccFF4vcRAm9Am//UHPRqwpSnYU/gtdP3Sz3Fq4wPoTSGIvLY9
+	 ds15voeayz0aFQymrSsJ5iwXcMlDOFFiWTKsvvSKitV64yr0mHwyzoN2WaoaLH7Gppw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797410123;
-	bh=cPn5kmnD374I5C84G8tS9ZtcjDsFjBXgUzno3+6E5lM=;
+	d=lists.u-boot-project.org; s=default; t=1797410125;
+	bh=sgnlR/hnizHAycTmziYDg1wc3jlBoTP2tfJxM8qUsMQ=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=eIwdMvvajWyraOdjQFR0cgtvkenDfzbVdiTWBmHVO+TLy7uQbz1jqMqdZaZZqEM2g
-	 XMihON3Ia/S8ekp1lpgCx10ldD1LlTFLSW+GyecvC95xh7PKhgcYEbEXZQBqerI8pL
-	 pF29IxH5dfFfaj46OnycCdmQ14eaBL/czldye98VmYrcT7Utt3X2USOcsWffxgEC/m
-	 gIK6OOPV2HxYwkmT7DwlyAu4f6fpm7UW70zYe/tFbwUGa7U4OzL4cw4fCX1Fw99CfF
-	 O0jTYnlHNw1B8D8Xu2thGqAFLbcKC+pptCsYI7iKb3fFd2GgzRIup/IWLnKcpGNdsI
-	 QjZsl5Mv19OJA==
+	b=iKKe4dg6756s480ZBCI11SSF4BsGkGDVfe1PlYRp0xbXWbenOwNCq1csmQISTAtKf
+	 0oldmsGFezUR1kQOq+O22dd1NFQxN2XK8Wk/VEPXu+x/aDCecSrnodyVF9WEo+PJLE
+	 88QA3a4jnhX0jg8L85HxPCXzfBVCsPoEO0U+zHhd765IuRg3cZbTHOe9W0YZEhfYGj
+	 kcFAPbp+pQUDaGN/E942W5Hs90T50KV9bHNCHiRBtHCTtVPxU+7yZfdh+DeSQlXD43
+	 Af7tFL34Dy/OHKn0RGLgDQrcAN+gzhGx9J4/HDjzVjB0rA/5H/c7g1WqOx+82GuHuu
+	 xPRiVGIST/Rxg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 40D9082064;
-	Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E2FA082092;
+	Wed, 16 Dec 2026 08:35:24 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 07891105
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:20 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 90A61364
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 04D6240EC5
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:20 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 74A8640F0A
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id asjKnjf0LdD8 for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 08:35:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD3B240E94
+ id nMdQLwPB0nZD for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 08:35:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B530C40EC5
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
+ client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
  envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=tstL2tYS
-Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
- [IPv6:2a00:1450:4864:20::42f])
- by smtp4.osuosl.org (Postfix) with ESMTPS id AD3B240E94
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:18 +0000 (UTC)
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-490c3ae81d3so1018731f8f.2
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 00:35:18 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=EwtFUuFY
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [IPv6:2a00:1450:4864:20::32f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B530C40EC5
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 08:35:21 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bd86ee2b3cso9925965e9.1
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 00:35:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797410116; x=1798014916;
+ d=gmail.com; s=20260707; t=1797410119; x=1798014919;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=cPn5kmnD374I5C84G8tS9ZtcjDsFjBXgUzno3+6E5lM=;
- b=tstL2tYSfVcnMlMhfN+JKBzzTbpFIUAN2n8M1n2VyG9zWEQYRSuz8bGcV9oCn2Gtcb
- Wqsf2ftiwnhzusuzRB2tBArwAgDWHCxubhI/Ilu/bXOm7d/pjMsAKE+S88+MqE8jidug
- ZWGeSxk6obAPvYzTImRsQkxmnBH3Y8qjKsFMcD5PK+Mq56RcmRBIt4Ob/oT6nT02eGt7
- WhF2ERkOPTwh8m8fhtnMI3see0ZBSVZ4G8RJiQ7hVSPbooq+eqpZpr8s+aWcLFojf7SM
- ZAYpRbVopwN0hHlbzchjyq609TB2c/DPU4osX08sjAzfxG18t+8QTW88K+7alCwpy+kw
- oNmA==
+ bh=sgnlR/hnizHAycTmziYDg1wc3jlBoTP2tfJxM8qUsMQ=;
+ b=EwtFUuFYDVCNBVShu7+CXQeqslIuL6S1TMe3o2i/jSaj1RUQjw379ibiZsDc6bGb7M
+ VBoB0vB9nHUC9XijlqGtf5b+fgDpS/MnnwBYvFyrkmMhfHAODhc49/9qw61wVjSbwvqm
+ Zp6wIRtvKvvJYcVfOp8nfYJYIJCcPRPS0kqSaO7OZb/31iRhQytMOkMYj6r+fRqd1PW3
+ TqPinUi3GtG4j3+8JYX7Od56VwXO5PAU3VagnAFpHxzzVfbgMUurlDzSCooIvplGQeJo
+ m0GXdjk9SJszxAqrJom72oqTigYxGJLWcnv18MUJP0ECuCDi8sXGz2KOe/Rh/ItxvrTd
+ 8nAA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797410116; x=1798014916;
+ d=1e100.net; s=20260707; t=1797410119; x=1798014919;
  h=content-transfer-encoding:content-type:mime-version:references
  :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=cPn5kmnD374I5C84G8tS9ZtcjDsFjBXgUzno3+6E5lM=;
- b=vVxy/sAQ2Mb6dkvHogtVTZFwpABtUXG5RuoPw0KGKglS3gsov2CPli2ATB1Vn8VdCI
- ha52sND7IzQpWNsRdTAaDVwmIruWmEPrTpbhHrwsaQGTBA7P+buhzKG+KODfGY1l2c/0
- GU2wZlLI+PfvYhxFakTthJP31Q5GRXm9NlxZvSCeRHp9D4+V8btwxMKTs1A4Idqfl0/+
- +6ZJsH0T46G6kzzVBnS66tqzLSKuSUz0lHujJ332yGxD9TA7ASmYkUi2ORymg45vKjEX
- B8Unh7Ewr8qtdGPNT0ZQqbfj40wqwqUW73Asywyx/0P42t8CW7ZncuTTijEzHCtP/ZCR
- l7Qg==
-X-Gm-Message-State: AB4q+uEqXPP5CpPijcn1duYzIHH8gAmPDBS69isSkR3qNCrVYb00YGVJ
- 3NwDvLvblkhccSPxV9upk/Em/2929wBWUa/SW7HcnMO5Ew8B/eoTcLdoaJpuDnbX7sM=
-X-Gm-Gg: AZFdTZfSX5aag76p3Or3q9AFO4f2YnOsUzwX/ss3NEKT2vZSS1c5mo8yZjiCQU6/3/U
- BLfxbyiZpy1VFiu6p38oRyxWXzHatyD2oKbBhMdo0yjCvvSSt93tBAZSBjHBYkvQ3o9oINcXbp4
- EEr5UuYta5y8m0qwPpztyKMa+b/S1L/ncy1a+RA4knRVqgU1+kIDsjZ4ZgvgD11xiUOihzr4ks/
- qsc/HbOedQJQfnPQLb1jWSyfQBHeaLGs4M3gKDyXBHtyKBawNceOlR/+30QAaXmZ3Y2F5fo56HC
- t2kyDBJjqKDjcUVMVQBCq0eDG3563UvOjxcI1MFElVsafpRIAwV9jFwiZ3bQZv/n7eGnKXYa1Yl
- D5/fKft6K/oYlrF7nBuoBVMI2STDGGIndQ2zfbgeoc5jeKb6KS7p2eVUzvEBPrWmUzic49DJHQ5
- +jI5482NMgwiFYHVIs9kXYhJu7+13hDIo7JJSb7HAvTNXRlf5e5aPS15eivUgn/PmQUaBjnDkC0
- vLtJWyCdMc/ePLEvSPaYndjyc3iMUGMLj2L8VrKbufnawEtOQXQkozdA1jC9BfU0fTTPeX4N463
- Az3IH1UBmhayZcqzfHsS/yA0V6+zcTgrV8gto/XRSJQSl9pdKrKOQFOIu4F3OtXXBBMGZUqz/hH
- t9rFgg+gUoFln3ShqJfVD+bbAaaWIr/W/KVmZnDDn0VbryZYqbf+uLnZB+BFUp4HgvPLmeW0=
-X-Received: by 2002:a5d:5c8a:0:b0:488:7496:15b5 with SMTP id
- ffacd0b85a97d-4ea5cad2b87mr3241183f8f.47.1797410116158; 
- Wed, 16 Dec 2026 00:35:16 -0800 (PST)
+ bh=sgnlR/hnizHAycTmziYDg1wc3jlBoTP2tfJxM8qUsMQ=;
+ b=WrjtqswaA5OiziWQpm2xRovHCYr3eO3KGxlTIJ/v1F0JuKrh0y8JgkbVhXx+M6p2P/
+ zmLp/FC2FEa7hevSYj63+pevffnLzsk6NyaIChNt8Dxcq7+oljW1+RBwufAB53rHHpnk
+ nU0XmjnTiZ1C9s4OL+JWQzpS5m0ttNxcnAnPvQeJ2y9uecyp2wQ6BfKWnyAEfJgGnLpQ
+ tSL/pmUphMEslFvWCtEKNiZ2gsjznqFr4yYzWyrtNfs8yXF4ijGPVBHxC4cvk0Ych4lj
+ KQxM6Hw6bRIshBG7devzUk5LjCGppvQMdJ8x14rWzAVY/NEh9K6tXs95e5aG7JUNKuIN
+ gM6Q==
+X-Gm-Message-State: AB4q+uEXERutLFM+vh+AFEFvzZKWiCzriuQ0RzC66wh5AKc9NOhHoRZK
+ yj8QvYMVkCuAtYF7IWe1XLc3aNXTeti4i5YwVSvT6uzqWyByAqTUstYrjmAuuRqkiEM=
+X-Gm-Gg: AZFdTZeT61XxjzyoNHiUMAJMSpprdeuwv39xghcfxK0qqEOUyXywZV+u3RpTLu4jjiX
+ BPsk8id21J6cshXJXZE+Nb3rs5HhFTaxAPGtrLFbhfOOOOUneiqHY/v0iDTMZ3LNFoEn+tSCwC+
+ 4JcIQZAY42rtD4eSMldTbkcZqimUNDutQMygQGC8KQblqKoaF1ucHu3etwnNHciRiWSHQBGvJBX
+ j3/0uxUGwxhFxEbBqgTi/e4yH+RazhKLhm/fR3Ao+z9ahkeJeY9M5S+180oMM1P1hdabezjt3Hj
+ ETOD1v47VIekM9fNOMJC2Y8h/slPnnO0vq0J7Yw2YCWCrq7jFpnpdewouRzts7YznlyxAW7KbkX
+ WMJ9nJ1Nn3W9TIib3r/PDB8+dyAaBe6+7bNPGdn6/r/iUt7hwRRXmSsnjakz6k8mFj5kTpmMJGy
+ NIzjUxylrjFbHDRF9MN/7T+jpJ+X/cdyoqCulLGePIPZ1gUO7DEbq/BcB/PRHU4lw76JSduglZe
+ GLWX2cSGKq14Zk4/CXv2Kkt05VhW1Mhmeb5KNekQbvt8tm4Pf9qHsDcnci1aJTLvcfKbpH7eJ9z
+ gom0bal9uY6ulYcbJhAC/RP73Q89IAEtz/LRd9ox4WhhRfxrGhFsiX/w56K2jSZcbCebZ8J1X9L
+ IF6w3OjIUOVgwoGpSqhURAqeLGnxzgiFpekYa68I48606ffJGpp+7V5+PnT097425BV68+g4=
+X-Received: by 2002:a05:600c:8b55:b0:4a3:12fb:1ef1 with SMTP id
+ 5b1f17b1804b1-4bd92e40602mr35219275e9.29.1797410119258; 
+ Wed, 16 Dec 2026 00:35:19 -0800 (PST)
 Received: from localhost.localdomain ([156.202.134.12])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ea5be5ce08sm4058103f8f.21.2026.12.16.00.35.14
+ ffacd0b85a97d-4ea5be5ce08sm4058103f8f.21.2026.12.16.00.35.16
  (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Wed, 16 Dec 2026 00:35:15 -0800 (PST)
+ Wed, 16 Dec 2026 00:35:18 -0800 (PST)
 From: Josef Schlehofer <pepe.schlehofer@gmail.com>
 To: u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>
 Cc: Tom Rini <trini@konsulko.com>,
@@ -146,9 +146,10 @@ Cc: Tom Rini <trini@konsulko.com>,
  Heiko Schocher <hs@nabladev.com>,
  Holger Brunck <holger.brunck@hitachienergy.com>,
  Simon Glass <sjg@chromium.org>
-Subject: [PATCH v4 02/13] powerpc: Make the global data pointer LTO safe
-Date: Wed, 16 Dec 2026 10:34:57 +0200
-Message-ID: <20261216083508.51959-3-pepe.schlehofer@gmail.com>
+Subject: [PATCH v4 03/13] powerpc: lib: Add GPR save and restore routines to
+ the private libgcc
+Date: Wed, 16 Dec 2026 10:34:58 +0200
+Message-ID: <20261216083508.51959-4-pepe.schlehofer@gmail.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261216083508.51959-1-pepe.schlehofer@gmail.com>
 References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
@@ -166,363 +167,280 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The register variable form of gd cannot be used with LTO (GCC bug
-68384). The LTO link fails with "multiple definition of `r2'". In LTO
-builds define gd through inline assembly accessors that read and write
-r2, following ARM and RISC-V. Other builds keep the register variable,
-and set_gd() assigns it.
+When GCC optimizes for size, it branches to libgcc's _restgpr_N_x
+routines to restore non-volatile registers. U-Boot's private libgcc
+lacks these routines, so builds with CONFIG_USE_PRIVATE_LIBGCC=y fail
+to link with Debian's GCC 14.2, for example qemu-ppce500:
 
-Every assignment to gd has to go through set_gd() for that to work, so
-convert all PowerPC ones, including those in common code, and give
-PowerPC its own arch_setup_gd() in the new arch/powerpc/lib/gd.c
-instead of the weak one, which assigns gd. Rename the gd parameter of
-the SPL board_init_r() functions, which the gd macro would otherwise
-replace.
+  undefined reference to `_restgpr_31_x'
+
+Copy the 32-bit integer register save and restore routines from
+Linux's arch/powerpc/lib/crtsavres.S (v7.3-rc5), following the private
+libgcc's existing approach for shift routines. Put each group of
+routines in its own section so --gc-sections can discard unused
+groups. Linux's CONFIG_CC_OPTIMIZE_FOR_SIZE condition is then not
+needed.
 
 Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
-Reviewed-by: Marek Mojík <marek.mojik@nic.cz>
 Cc: Bradley Morgan <bradley.morgan@linux.dev>
-Cc: Marek Behún <kabel@kernel.org>
+Cc: Tom Rini <trini@konsulko.com>
 Cc: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-Cc: Mario Six <mario.six@gdsys.cc>
-Cc: Priyanka Jain <priyanka.jain@nxp.com>
-Cc: Qiang Zhao <qiang.zhao@nxp.com>
-Cc: Peng Fan <peng.fan@nxp.com>
-Cc: Shengzhou Liu <Shengzhou.Liu@nxp.com>
-Cc: Marek Mojík <marek.mojik@nic.cz>
+Cc: Marek Behún <kabel@kernel.org>
 ---
-Changes in v4:
-- drop the T104xRDB hunk, as next no longer has that board
+(no changes since v2)
 
-The mpc83xx and common/spl/spl.c hunks change no build: mpc83xx cannot
-enable LTO and no PowerPC board builds common/spl/spl.c. They are
-converted so that no PowerPC code assigns gd directly.
+Changes in v2:
+- new patch
 
-Unlike on ARM and RISC-V, set_gd() assigns the register variable in
-builds without LTO. GCC requires inline assembly that accesses a
-global register variable to declare that access through constraints.
-
-In the T-series SPLs, the board_init_r() bodies now use the global gd
-instead of the parameter. relocate_code() passes the CONFIG_SPL_GD_ADDR
-that board_init_f() has already set as gd and leaves r2 alone, so the
-pointer is the same.
-
-checkpatch asks for IS_ENABLED() on the #if lines in common/board_r.c,
-common/init/board_init.c and common/spl/spl.c. They choose how gd is
-set per architecture: set_gd() exists only on ARM, RISC-V and PowerPC,
-so IS_ENABLED() cannot replace them. The new arch/powerpc/lib/gd.c is
-covered by the POWERPC entry in MAINTAINERS.
+The routines assemble to the same code as crtsavgpr.o, crtresgpr.o and
+crtresxgpr.o in Debian's libgcc 14.2.
 ---
- arch/powerpc/cpu/mpc83xx/cpu_init.c       |  3 +--
- arch/powerpc/cpu/mpc83xx/spl_minimal.c    |  3 +--
- arch/powerpc/cpu/mpc85xx/cpu_init_early.c |  3 +--
- arch/powerpc/include/asm/global_data.h    | 30 +++++++++++++++++++++++
- arch/powerpc/lib/Makefile                 |  1 +
- arch/powerpc/lib/gd.c                     | 14 +++++++++++
- board/nxp/p1010rdb/spl_minimal.c          |  2 +-
- board/nxp/p1_p2_rdb_pc/spl_minimal.c      |  2 +-
- board/nxp/t102xrdb/spl.c                  |  4 +--
- board/nxp/t208xqds/spl.c                  |  4 +--
- board/nxp/t208xrdb/spl.c                  |  4 +--
- board/nxp/t4rdb/spl.c                     |  4 +--
- common/board_r.c                          |  2 +-
- common/init/board_init.c                  |  9 ++++---
- common/spl/spl.c                          |  4 ++-
- 15 files changed, 67 insertions(+), 22 deletions(-)
- create mode 100644 arch/powerpc/lib/gd.c
+ arch/powerpc/lib/Makefile    |   3 +-
+ arch/powerpc/lib/crtsavres.S | 213 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 215 insertions(+), 1 deletion(-)
+ create mode 100644 arch/powerpc/lib/crtsavres.S
 
-diff --git a/arch/powerpc/cpu/mpc83xx/cpu_init.c b/arch/powerpc/cpu/mpc83xx/cpu_init.c
-index 340f9a0da56..5618b79a78b 100644
---- a/arch/powerpc/cpu/mpc83xx/cpu_init.c
-+++ b/arch/powerpc/cpu/mpc83xx/cpu_init.c
-@@ -139,8 +139,7 @@ void cpu_init_f (volatile immap_t * im)
- #endif
- 		0;
- 
--	/* Pointer is writable since we allocated a register for it */
--	gd = (gd_t *)SYS_INIT_SP_ADDR;
-+	set_gd((gd_t *)SYS_INIT_SP_ADDR);
- 
- 	/* global data region was cleared in start.S */
- 
-diff --git a/arch/powerpc/cpu/mpc83xx/spl_minimal.c b/arch/powerpc/cpu/mpc83xx/spl_minimal.c
-index 7036e3fae0c..1d48428573d 100644
---- a/arch/powerpc/cpu/mpc83xx/spl_minimal.c
-+++ b/arch/powerpc/cpu/mpc83xx/spl_minimal.c
-@@ -25,8 +25,7 @@ DECLARE_GLOBAL_DATA_PTR;
-  */
- void cpu_init_f (volatile immap_t * im)
- {
--	/* Pointer is writable since we allocated a register for it */
--	gd = (gd_t *)SYS_INIT_SP_ADDR;
-+	set_gd((gd_t *)SYS_INIT_SP_ADDR);
- 
- 	/* global data region was cleared in start.S */
- 
-diff --git a/arch/powerpc/cpu/mpc85xx/cpu_init_early.c b/arch/powerpc/cpu/mpc85xx/cpu_init_early.c
-index 75bfc07fe97..fb3d662c9d3 100644
---- a/arch/powerpc/cpu/mpc85xx/cpu_init_early.c
-+++ b/arch/powerpc/cpu/mpc85xx/cpu_init_early.c
-@@ -95,8 +95,7 @@ void cpu_init_early_f(void *fdt)
- 	int i;
- #endif
- 
--	/* Pointer is writable since we allocated a register for it */
--	gd = (gd_t *)SYS_INIT_SP_ADDR;
-+	set_gd((gd_t *)SYS_INIT_SP_ADDR);
- 
- 	/* gd area was zeroed during startup */
- 
-diff --git a/arch/powerpc/include/asm/global_data.h b/arch/powerpc/include/asm/global_data.h
-index 89ab3a8abbe..e0ac11d37cc 100644
---- a/arch/powerpc/include/asm/global_data.h
-+++ b/arch/powerpc/include/asm/global_data.h
-@@ -92,8 +92,38 @@ struct arch_global_data {
- 
- #include <asm-generic/global_data.h>
- 
-+#ifdef LTO_ENABLE
-+
-+#define DECLARE_GLOBAL_DATA_PTR
-+#define gd	get_gd()
-+
-+static inline gd_t *get_gd(void)
-+{
-+	gd_t *gd_ptr;
-+
-+	__asm__ volatile("mr %0, 2\n" : "=r" (gd_ptr));
-+
-+	return gd_ptr;
-+}
-+
-+static inline void set_gd(gd_t *gd_ptr)
-+{
-+	__asm__ volatile("mr 2, %0\n" : : "r" (gd_ptr));
-+}
-+
-+#else
-+
- #define DECLARE_GLOBAL_DATA_PTR     register gd_t *gd asm ("r2")
- 
-+/*
-+ * GCC does not see an asm statement write r2 and assumes that the
-+ * register variable is unchanged, so it may move gd accesses across the
-+ * write. Assign the variable itself.
-+ */
-+#define set_gd(gd_ptr)	(gd = (gd_ptr))
-+
-+#endif
-+
- #include <asm/u-boot.h>
- 
- #endif /* __ASM_GBL_DATA_H */
 diff --git a/arch/powerpc/lib/Makefile b/arch/powerpc/lib/Makefile
-index c0caa703caa..a3048975ae7 100644
+index a3048975ae7..90f0e1e5fa9 100644
 --- a/arch/powerpc/lib/Makefile
 +++ b/arch/powerpc/lib/Makefile
-@@ -18,6 +18,7 @@ endif
- endif
+@@ -5,7 +5,8 @@
  
- obj-y	+= bdinfo.o
-+obj-y	+= gd.o
+ ## Build a couple of necessary functions into a private libgcc
+ ## if the user asked for it
+-lib-$(CONFIG_USE_PRIVATE_LIBGCC) += _ashldi3.o _ashrdi3.o _lshrdi3.o
++lib-$(CONFIG_USE_PRIVATE_LIBGCC) += _ashldi3.o _ashrdi3.o _lshrdi3.o \
++				    crtsavres.o
  
- ifdef MINIMAL
- obj-y += cache.o time.o
-diff --git a/arch/powerpc/lib/gd.c b/arch/powerpc/lib/gd.c
+ MINIMAL=
+ 
+diff --git a/arch/powerpc/lib/crtsavres.S b/arch/powerpc/lib/crtsavres.S
 new file mode 100644
-index 00000000000..d36f784fbf7
+index 00000000000..8c35eedecb6
 --- /dev/null
-+++ b/arch/powerpc/lib/gd.c
-@@ -0,0 +1,14 @@
-+// SPDX-License-Identifier: GPL-2.0+
++++ b/arch/powerpc/lib/crtsavres.S
+@@ -0,0 +1,213 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
-+ * Copyright (C) 2026 Josef Schlehofer <pepe.schlehofer@gmail.com>
++ * Out-of-line integer register save and restore routines, which GCC calls
++ * from function prologues and epilogues when it optimizes for size.
++ *
++ * This code was copied from crtsavres.S in arch/powerpc/lib of the Linux
++ * kernel sources (v7.3-rc5, last changed by commit 699d53f04829
++ * ("powerpc/vdso32: Fix use of crtsavres for PPC64")): the 32-bit integer
++ * register routines, without the CONFIG_CC_OPTIMIZE_FOR_SIZE condition.
++ * Each group of routines is in a section of its own, so that --gc-sections
++ * drops the groups that nothing calls. The source file copyrights are as
++ * follows:
++ *
++ *   Copyright (C) 1995, 1996, 1998, 2000, 2001 Free Software Foundation, Inc.
++ *   Copyright 2008 Freescale Semiconductor, Inc.
++ *   Written By Michael Meissner
++ *
++ * Based on gcc/config/rs6000/crtsavres.asm from gcc
 + */
 +
-+#include <init.h>
-+#include <asm/global_data.h>
++#include <asm/processor.h>
 +
-+DECLARE_GLOBAL_DATA_PTR;
++/* Routines for saving integer registers, called by the compiler.  */
++/* Called with r11 pointing to the stack header word of the caller of the */
++/* function, just beyond the end of the integer save area.  */
 +
-+void arch_setup_gd(gd_t *new_gd)
-+{
-+	set_gd(new_gd);
-+}
-diff --git a/board/nxp/p1010rdb/spl_minimal.c b/board/nxp/p1010rdb/spl_minimal.c
-index 8cd79c6fb5f..33930fef8d9 100644
---- a/board/nxp/p1010rdb/spl_minimal.c
-+++ b/board/nxp/p1010rdb/spl_minimal.c
-@@ -45,7 +45,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, 0, CONFIG_SPL_RELOC_TEXT_BASE);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	puts("\nSecond program loader running in sram...");
- 	nand_boot();
-diff --git a/board/nxp/p1_p2_rdb_pc/spl_minimal.c b/board/nxp/p1_p2_rdb_pc/spl_minimal.c
-index 511bcf5506b..960b2c41457 100644
---- a/board/nxp/p1_p2_rdb_pc/spl_minimal.c
-+++ b/board/nxp/p1_p2_rdb_pc/spl_minimal.c
-@@ -43,7 +43,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, 0, CONFIG_SPL_RELOC_TEXT_BASE);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	puts("\nSecond program loader running in sram...");
- 	nand_boot();
-diff --git a/board/nxp/t102xrdb/spl.c b/board/nxp/t102xrdb/spl.c
-index de6cdda194e..f527f62a5dd 100644
---- a/board/nxp/t102xrdb/spl.c
-+++ b/board/nxp/t102xrdb/spl.c
-@@ -58,7 +58,7 @@ void board_init_f(ulong bootflag)
- 	memcpy((void *)CONFIG_SPL_GD_ADDR, (void *)gd, sizeof(gd_t));
- 
- 	/* Update GD pointer */
--	gd = (gd_t *)(CONFIG_SPL_GD_ADDR);
-+	set_gd((gd_t *)(CONFIG_SPL_GD_ADDR));
- 
- 	console_init_f();
- 
-@@ -87,7 +87,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, (gd_t *)CONFIG_SPL_GD_ADDR, 0x0);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	struct bd_info *bd;
- 
-diff --git a/board/nxp/t208xqds/spl.c b/board/nxp/t208xqds/spl.c
-index 44ad4e68d9f..f8c641a9c64 100644
---- a/board/nxp/t208xqds/spl.c
-+++ b/board/nxp/t208xqds/spl.c
-@@ -73,7 +73,7 @@ void board_init_f(ulong bootflag)
- 	memcpy((void *)CONFIG_SPL_GD_ADDR, (void *)gd, sizeof(gd_t));
- 
- 	/* Update GD pointer */
--	gd = (gd_t *)(CONFIG_SPL_GD_ADDR);
-+	set_gd((gd_t *)(CONFIG_SPL_GD_ADDR));
- 
- 	console_init_f();
- 
-@@ -96,7 +96,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, (gd_t *)CONFIG_SPL_GD_ADDR, 0x0);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	struct bd_info *bd;
- 
-diff --git a/board/nxp/t208xrdb/spl.c b/board/nxp/t208xrdb/spl.c
-index df3b9c6fe40..4b1ab3618c3 100644
---- a/board/nxp/t208xrdb/spl.c
-+++ b/board/nxp/t208xrdb/spl.c
-@@ -33,7 +33,7 @@ void board_init_f(ulong bootflag)
- 	memcpy((void *)CONFIG_SPL_GD_ADDR, (void *)gd, sizeof(gd_t));
- 
- 	/* Update GD pointer */
--	gd = (gd_t *)(CONFIG_SPL_GD_ADDR);
-+	set_gd((gd_t *)(CONFIG_SPL_GD_ADDR));
- 
- 	console_init_f();
- 
-@@ -56,7 +56,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, (gd_t *)CONFIG_SPL_GD_ADDR, 0x0);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	struct bd_info *bd;
- 
-diff --git a/board/nxp/t4rdb/spl.c b/board/nxp/t4rdb/spl.c
-index 9d2472dec25..441015bf5a4 100644
---- a/board/nxp/t4rdb/spl.c
-+++ b/board/nxp/t4rdb/spl.c
-@@ -39,7 +39,7 @@ void board_init_f(ulong bootflag)
- 	memcpy((void *)CONFIG_SPL_GD_ADDR, (void *)gd, sizeof(gd_t));
- 
- 	/* Update GD pointer */
--	gd = (gd_t *)(CONFIG_SPL_GD_ADDR);
-+	set_gd((gd_t *)(CONFIG_SPL_GD_ADDR));
- 
- 	/* compiler optimization barrier needed for GCC >= 3.4 */
- 	__asm__ __volatile__("" : : : "memory");
-@@ -59,7 +59,7 @@ void board_init_f(ulong bootflag)
- 	relocate_code(CONFIG_SPL_RELOC_STACK, (gd_t *)CONFIG_SPL_GD_ADDR, 0x0);
- }
- 
--void board_init_r(gd_t *gd, ulong dest_addr)
-+void board_init_r(gd_t *dummy, ulong dest_addr)
- {
- 	struct bd_info *bd;
- 
-diff --git a/common/board_r.c b/common/board_r.c
-index d1b9663aa5b..8dc00ed2cef 100644
---- a/common/board_r.c
-+++ b/common/board_r.c
-@@ -796,7 +796,7 @@ void board_init_r(gd_t *new_gd, ulong dest_addr)
- 	if (CONFIG_IS_ENABLED(X86_64) && !IS_ENABLED(CONFIG_EFI_APP))
- 		arch_setup_gd(new_gd);
- 
--#if defined(CONFIG_RISCV)
-+#if defined(CONFIG_RISCV) || defined(CONFIG_PPC)
- 	set_gd(new_gd);
- #elif !defined(CONFIG_X86) && !defined(CONFIG_ARM) && !defined(CONFIG_ARM64)
- 	gd = new_gd;
-diff --git a/common/init/board_init.c b/common/init/board_init.c
-index 2a6f39f51ad..2faea5432c0 100644
---- a/common/init/board_init.c
-+++ b/common/init/board_init.c
-@@ -14,15 +14,16 @@
- DECLARE_GLOBAL_DATA_PTR;
- 
- /*
-- * Unfortunately x86, ARM and RISC-V can't compile this code as gd is defined
-- * as macro and cannot be assigned.
-+ * x86, RISC-V and PowerPC provide their own arch_setup_gd(), and ARM does
-+ * not call it.
-  */
--#if !defined(CONFIG_X86) && !defined(CONFIG_ARM) && !defined(CONFIG_RISCV)
-+#if !defined(CONFIG_X86) && !defined(CONFIG_ARM) && !defined(CONFIG_RISCV) && \
-+	!defined(CONFIG_PPC)
- __weak void arch_setup_gd(struct global_data *gd_ptr)
- {
- 	gd = gd_ptr;
- }
--#endif /* !CONFIG_X86 && !CONFIG_ARM */
-+#endif /* !CONFIG_X86 && !CONFIG_ARM && !CONFIG_RISCV && !CONFIG_PPC */
- 
- /**
-  * This function is called from board_init_f_init_reserve to set up
-diff --git a/common/spl/spl.c b/common/spl/spl.c
-index 2c35c282e38..13d402145e0 100644
---- a/common/spl/spl.c
-+++ b/common/spl/spl.c
-@@ -1072,7 +1072,9 @@ ulong spl_relocate_stack_gd(void)
- #if CONFIG_IS_ENABLED(LOG)
- 	log_fixup_for_gd_move(new_gd);
- #endif
--#if !defined(CONFIG_ARM) && !defined(CONFIG_RISCV)
-+#if defined(CONFIG_PPC)
-+	set_gd(new_gd);
-+#elif !defined(CONFIG_ARM) && !defined(CONFIG_RISCV)
- 	gd = new_gd;
- #endif
- 	return ptr;
++	.section ".text._savegpr_14","ax",@progbits
++	.align	2
++
++_GLOBAL(_savegpr_14)
++_GLOBAL(_save32gpr_14)
++	stw	14,-72(11)	/* save gp registers */
++_GLOBAL(_savegpr_15)
++_GLOBAL(_save32gpr_15)
++	stw	15,-68(11)
++_GLOBAL(_savegpr_16)
++_GLOBAL(_save32gpr_16)
++	stw	16,-64(11)
++_GLOBAL(_savegpr_17)
++_GLOBAL(_save32gpr_17)
++	stw	17,-60(11)
++_GLOBAL(_savegpr_18)
++_GLOBAL(_save32gpr_18)
++	stw	18,-56(11)
++_GLOBAL(_savegpr_19)
++_GLOBAL(_save32gpr_19)
++	stw	19,-52(11)
++_GLOBAL(_savegpr_20)
++_GLOBAL(_save32gpr_20)
++	stw	20,-48(11)
++_GLOBAL(_savegpr_21)
++_GLOBAL(_save32gpr_21)
++	stw	21,-44(11)
++_GLOBAL(_savegpr_22)
++_GLOBAL(_save32gpr_22)
++	stw	22,-40(11)
++_GLOBAL(_savegpr_23)
++_GLOBAL(_save32gpr_23)
++	stw	23,-36(11)
++_GLOBAL(_savegpr_24)
++_GLOBAL(_save32gpr_24)
++	stw	24,-32(11)
++_GLOBAL(_savegpr_25)
++_GLOBAL(_save32gpr_25)
++	stw	25,-28(11)
++_GLOBAL(_savegpr_26)
++_GLOBAL(_save32gpr_26)
++	stw	26,-24(11)
++_GLOBAL(_savegpr_27)
++_GLOBAL(_save32gpr_27)
++	stw	27,-20(11)
++_GLOBAL(_savegpr_28)
++_GLOBAL(_save32gpr_28)
++	stw	28,-16(11)
++_GLOBAL(_savegpr_29)
++_GLOBAL(_save32gpr_29)
++	stw	29,-12(11)
++_GLOBAL(_savegpr_30)
++_GLOBAL(_save32gpr_30)
++	stw	30,-8(11)
++_GLOBAL(_savegpr_31)
++_GLOBAL(_save32gpr_31)
++	stw	31,-4(11)
++	blr
++
++/* Routines for restoring integer registers, called by the compiler.  */
++/* Called with r11 pointing to the stack header word of the caller of the */
++/* function, just beyond the end of the integer restore area.  */
++
++	.section ".text._restgpr_14","ax",@progbits
++	.align	2
++
++_GLOBAL(_restgpr_14)
++_GLOBAL(_rest32gpr_14)
++	lwz	14,-72(11)	/* restore gp registers */
++_GLOBAL(_restgpr_15)
++_GLOBAL(_rest32gpr_15)
++	lwz	15,-68(11)
++_GLOBAL(_restgpr_16)
++_GLOBAL(_rest32gpr_16)
++	lwz	16,-64(11)
++_GLOBAL(_restgpr_17)
++_GLOBAL(_rest32gpr_17)
++	lwz	17,-60(11)
++_GLOBAL(_restgpr_18)
++_GLOBAL(_rest32gpr_18)
++	lwz	18,-56(11)
++_GLOBAL(_restgpr_19)
++_GLOBAL(_rest32gpr_19)
++	lwz	19,-52(11)
++_GLOBAL(_restgpr_20)
++_GLOBAL(_rest32gpr_20)
++	lwz	20,-48(11)
++_GLOBAL(_restgpr_21)
++_GLOBAL(_rest32gpr_21)
++	lwz	21,-44(11)
++_GLOBAL(_restgpr_22)
++_GLOBAL(_rest32gpr_22)
++	lwz	22,-40(11)
++_GLOBAL(_restgpr_23)
++_GLOBAL(_rest32gpr_23)
++	lwz	23,-36(11)
++_GLOBAL(_restgpr_24)
++_GLOBAL(_rest32gpr_24)
++	lwz	24,-32(11)
++_GLOBAL(_restgpr_25)
++_GLOBAL(_rest32gpr_25)
++	lwz	25,-28(11)
++_GLOBAL(_restgpr_26)
++_GLOBAL(_rest32gpr_26)
++	lwz	26,-24(11)
++_GLOBAL(_restgpr_27)
++_GLOBAL(_rest32gpr_27)
++	lwz	27,-20(11)
++_GLOBAL(_restgpr_28)
++_GLOBAL(_rest32gpr_28)
++	lwz	28,-16(11)
++_GLOBAL(_restgpr_29)
++_GLOBAL(_rest32gpr_29)
++	lwz	29,-12(11)
++_GLOBAL(_restgpr_30)
++_GLOBAL(_rest32gpr_30)
++	lwz	30,-8(11)
++_GLOBAL(_restgpr_31)
++_GLOBAL(_rest32gpr_31)
++	lwz	31,-4(11)
++	blr
++
++/* Routines for restoring integer registers, called by the compiler.  */
++/* Called with r11 pointing to the stack header word of the caller of the */
++/* function, just beyond the end of the integer restore area.  */
++
++	.section ".text._restgpr_14_x","ax",@progbits
++	.align	2
++
++_GLOBAL(_restgpr_14_x)
++_GLOBAL(_rest32gpr_14_x)
++	lwz	14,-72(11)	/* restore gp registers */
++_GLOBAL(_restgpr_15_x)
++_GLOBAL(_rest32gpr_15_x)
++	lwz	15,-68(11)
++_GLOBAL(_restgpr_16_x)
++_GLOBAL(_rest32gpr_16_x)
++	lwz	16,-64(11)
++_GLOBAL(_restgpr_17_x)
++_GLOBAL(_rest32gpr_17_x)
++	lwz	17,-60(11)
++_GLOBAL(_restgpr_18_x)
++_GLOBAL(_rest32gpr_18_x)
++	lwz	18,-56(11)
++_GLOBAL(_restgpr_19_x)
++_GLOBAL(_rest32gpr_19_x)
++	lwz	19,-52(11)
++_GLOBAL(_restgpr_20_x)
++_GLOBAL(_rest32gpr_20_x)
++	lwz	20,-48(11)
++_GLOBAL(_restgpr_21_x)
++_GLOBAL(_rest32gpr_21_x)
++	lwz	21,-44(11)
++_GLOBAL(_restgpr_22_x)
++_GLOBAL(_rest32gpr_22_x)
++	lwz	22,-40(11)
++_GLOBAL(_restgpr_23_x)
++_GLOBAL(_rest32gpr_23_x)
++	lwz	23,-36(11)
++_GLOBAL(_restgpr_24_x)
++_GLOBAL(_rest32gpr_24_x)
++	lwz	24,-32(11)
++_GLOBAL(_restgpr_25_x)
++_GLOBAL(_rest32gpr_25_x)
++	lwz	25,-28(11)
++_GLOBAL(_restgpr_26_x)
++_GLOBAL(_rest32gpr_26_x)
++	lwz	26,-24(11)
++_GLOBAL(_restgpr_27_x)
++_GLOBAL(_rest32gpr_27_x)
++	lwz	27,-20(11)
++_GLOBAL(_restgpr_28_x)
++_GLOBAL(_rest32gpr_28_x)
++	lwz	28,-16(11)
++_GLOBAL(_restgpr_29_x)
++_GLOBAL(_rest32gpr_29_x)
++	lwz	29,-12(11)
++_GLOBAL(_restgpr_30_x)
++_GLOBAL(_rest32gpr_30_x)
++	lwz	30,-8(11)
++_GLOBAL(_restgpr_31_x)
++_GLOBAL(_rest32gpr_31_x)
++	lwz	0,4(11)
++	lwz	31,-4(11)
++	mtlr	0
++	mr	1,11
++	blr
 -- 
 2.54.0 (Apple Git-157)
 
