@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F62606A339
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F135E606A320
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hIjf/PAA;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Dyt247K5
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WRTiPhoQ;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RGYu9DeX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C0E9160E88;
-	Wed, 16 Dec 2026 11:32:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8A7E040F9E;
+	Wed, 16 Dec 2026 11:32:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XsIDFpZThAuF; Wed, 16 Dec 2026 11:32:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1F44560F10
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420752;
-	b=UGQyYEL+Ks/nVoI9a52eTBZnZy6A6aZBrCCq+MESGDQzLHPU1uuUda82XhvC0NRxuiwe
-	 7OhYvWBQKBnkRzEa7ct4o/uOiJqq/ClKA5H4DMzC8SA8wUcf2hrv5jNI9h8KKL7Pv8XJJ
-	 EBNLbTESqHNFel0m56N32z9snhZDaBsm0Ry+tFrIPTSCBog/hIul+/ovX0jovH785bVnC
-	 pT7/BNeWDMBKO0af70rQX2V0sHB5LwcV7PKMNcXweCKFsRQWl0nbBKJQz6XQCLcu2X56G
-	 GvnB29ORgpOrJtXmEyvGPX4t1o+qzO7MDXgFaVzOAu82Bez8fD8Wg+VU3XrtBCCgZXw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cRs1qQl7flt1; Wed, 16 Dec 2026 11:32:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3BC4840FEC
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420754;
+	b=d7hAQBbPwMtGid08F2OBb5vK0CWjU4vbh1NLbONfW0nrbjOX2QqZxpkT3vEi80PaL238
+	 4FONBZhhm42FaTNxDsSj2I63keK5Pqa9+/NEnghpYovq/lPdevDC/583A68k2uCPW2MjP
+	 jMXMTT5/x4FybDqUi/qFbtu0KiIPs4hLlV4rqe3arg8CHS2ZSfrb6EP40QGqjU4KnSyvh
+	 OwmEGaLYTC4CMLMTgc9m1Mcn8Zlh5cEfJ99ynD/t/Tajm0PqEjcHtXwcFBceS8hXFnJdp
+	 QRmeLVwA37XM1fdzQqsuZmw1d1gFkWUHyJUuY9eX6VdbT8EDGhyxXeQEV0A0ljFMxVw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420752;
+	c=relaxed/relaxed; t=1797420754;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,107 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=shhlgGSsSUyoipq46+FPDbjGmMHn1IbbaAoQs63VGOw=;
-	b=P2c3apnMFg74MEmPrNmsKe8a3pni6ugLBAnwxMTGVgG2Ciy/kauPZ2aZKdlBMdSkR50V
-	 rq8/BkPVjYPZY/uiRdD4iPIGdlEQ3CdHfaSSpsODlHXYJIbAwwnDtErISgBB8nsXToAY5
-	 Ri946MAAWRxYrj8acU+5p/Dm+4Sai+kc3LEDPf3YTp4RHDkDhNjHLDlvvQ/VdpugYG6gv
-	 bgL0El8L9Xt/im7gH6Ss3PUiv1yJtNB9bzw3DjKrc/dvRiopgZqJ2X2mJStUiOKsgTjJi
-	 2N9e1r8zLJEmWzVo5SFRdZLqkb+NH4N5JGkOxigz2BFWfhEU/uhjAdF1NoQqn3iZG8A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=AGvjrOKtqBLnGGb10xg9yAGwXxGwzg5MgTlcsQKTa+A=;
+	b=qQ5wjfMnJJCCO9QE1zmfMy4bcSLbjTYzhV05Rgv5WffjAwgN3L+T3eyB+JOnL+xIlsBY
+	 /aqUsYgymKh3kKNJoGaXrzzhAnlC/+puBw24HJ7v/QjQjl2Admttxs/lCKDNG8Fi7GYqV
+	 SOSiNGY/YRBtASXRIJSyojdygh7ug42iuEzYeUVRVPhZ4IXazc8KFGQyz3eAn3/1JBsWJ
+	 vd7zcq1PnjaoU5Mpg05ihzRx7SW630dbjHiBFURILNFffjJPwAsu06OVi0xYOMQsbN2P7
+	 VFoTOIcIP8tyr58fC4GN9Zm+vIAaj9nFufQZFhffMjV9VklH2YP4qfxxokhKLeTyleA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=RGYu9DeX;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420752;
-	bh=shhlgGSsSUyoipq46+FPDbjGmMHn1IbbaAoQs63VGOw=;
+	d=lists.u-boot-project.org; s=default; t=1797420754;
+	bh=AGvjrOKtqBLnGGb10xg9yAGwXxGwzg5MgTlcsQKTa+A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=hIjf/PAAmpV/uR+EEManr7aD1T9IktjY+Qoy4Eky+oqtkjJPBnu5MpjzCeatmXRsH
-	 d7RSmhvQ6LWZ/3PUAi0N8HTaj8oplKTU9vMetcDHlr6xJtfULOd8J9Kt5vC8Gb1ezf
-	 cZzBSdhYEWMk2MQ7pfVGtIXq/ogNm8konJOnTZHIdfX6p6OMV4yCSkuX+mEMnFhk89
-	 lRe9pGvdvcb0W8LcowBhrJ5LJkDkoUsrv3Y0QJJj7rTvpId5V7dcfup4kYIbyCzHD7
-	 K+DN8mdFtjR0SETKT7powDDOwww0EjAIJDeuQ3+kRZ+/L4RXEzcx8Ts17Gcd6wFsvE
-	 FC9872ESKqklw==
+	b=WRTiPhoQDk6bhrXGCEA/NZoTKHNPe1oa0xf5FeQOfWKjAwseY4XG5g/q6wNhYetw+
+	 rDSX/RwSQFa169f8unm5w4Uuj+exhfzqDAuhKQhYFn1ykbqWDpnTsbETy3U7UbOzhW
+	 E++XRVZQRFCPFmFSBFqiGQkcuv/+ETYjVGJaZE1IDVs9y1El8WPHwrVfd3fVxRPaQs
+	 sOOHG84qSOncXDp5ez5DhkV6bCZdXq/+uCeiZ7xUJq5ljcQymLD5D2X6WyZi9iqWnL
+	 OxUdiwwEDGZJRBgztMnerUHdnKFXHLGFpgWPK/H48oWvadZaQD2ITFcOgmsIAJVV2R
+	 QD0F0Jil3q+qQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1F44560F10;
-	Wed, 16 Dec 2026 11:32:32 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id F25B7762
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:45 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3BC4840FEC;
+	Wed, 16 Dec 2026 11:32:34 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id E93634AB
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id D569F40D2C
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:45 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id DB9D740EDA
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id S3Lf4ONtfyVT for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:54:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8BD2B40EE9
+ id DuFHSuJWvQsP for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:54:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD6CC40EE9
 Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::532"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::534"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::532; helo=mail-ed1-x532.google.com;
+ client-ip=2a00:1450:4864:20::534; helo=mail-ed1-x534.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=Dyt247K5
-Received: from mail-ed1-x532.google.com (mail-ed1-x532.google.com
- [IPv6:2a00:1450:4864:20::532])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8BD2B40EE9
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:42 +0000 (UTC)
-Received: by mail-ed1-x532.google.com with SMTP id
- 4fb4d7f45d1cf-6b86bbbe954so206474a12.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:54:42 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=RGYu9DeX
+Received: from mail-ed1-x534.google.com (mail-ed1-x534.google.com
+ [IPv6:2a00:1450:4864:20::534])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id AD6CC40EE9
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:45 +0000 (UTC)
+Received: by mail-ed1-x534.google.com with SMTP id
+ 4fb4d7f45d1cf-6b86bbbe954so206481a12.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:54:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797414881; x=1798019681;
+ d=linaro.org; s=google; t=1797414884; x=1798019684;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=shhlgGSsSUyoipq46+FPDbjGmMHn1IbbaAoQs63VGOw=;
- b=Dyt247K5J0lX5idCvMmjdY+UK6iSxxQ2uheqCvbt5RIsRlc5mdvy5qGmnxaHJUV4fa
- ggrBIg7eh0UTulDFr3+fLkA8gKQERylYLegfyhOafr+GnKLgJyQ/FLas5hSYs3f0Grm0
- j2qvDEF0OUWqQGFQAq6ykb8rMb6giRa1vUGOBRkcSm6KSfHmYRj0cU2d537KE+b5X1p4
- YJFbNjtFcLhNGNp5YBcrvxicgDPk+Ei1nWi1rVkveBoR+57VXoUZ7vZNNC11r/B5ti8E
- Lko4QTRcqZiIT0ReJG5fXrDBXGGqapdljFMiKmEYCTw9LQN2XgBaScctk0HQgZM1ZrFg
- Z5xg==
+ bh=AGvjrOKtqBLnGGb10xg9yAGwXxGwzg5MgTlcsQKTa+A=;
+ b=RGYu9DeXtpHNPG/5l1D7NICJx+Bm79vM6AoHzfua8H/6V7wNLoCi0xD2m0unPtZzJT
+ UalUKVh1Xuw9VpWvAFyT2MA5yhFL3+zi/9cVl8XgrDC10CnrqZeXjzUCcTS4WhUO9fXn
+ itMtlIqF66LffYHV1My0qhe2f/dKQn514R43UoYF0haNWKauO/Ho63/CwqJJFen+XNPQ
+ mlN6u1bDB5Yc5ZyH03yfJKRjERMMK61t54AopJuU8CXBkFwuwz12bpaso5VyCmJn7hME
+ Pc8KLxlA/+stDL0MbUPuNvP6Sr/ij1Wk3CsIFYVUFFu8fQ7ZLfA5aBYUKq0nTzcxgOpI
+ 4sJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797414881; x=1798019681;
+ d=1e100.net; s=20260707; t=1797414884; x=1798019684;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=shhlgGSsSUyoipq46+FPDbjGmMHn1IbbaAoQs63VGOw=;
- b=VY5uO7j34jaJ5kJlACNNAEJgQv4OTA4ml6o0/YakEMDMAanWIN1eOrT1kkOGyqtc9H
- qBx5FR27exnk4z2uJZyvHLpRXlGIGvx6WSYSfJwEvwkPJ1gWCl1gOptHf/0QPnEHOd7R
- ZsHJFCA9SEiuK27eS8+9NOKtMvyIJQQOWmLG9m9V1Merz0712AY8xkriwvqndbpYFRMp
- 8mZY5CLb8wiDAXiwnUIKqKC9s3Q8L4H6fS8nP+ygAD74AHODIH3b61/RGnPy5aifbojM
- zEI/xgcEvvcH/fgrEnBpJnqNbQfRcodBIwNvTPznn4Duf3XwqMTG5kF9SaLU15g94GE6
- Oe5Q==
-X-Gm-Message-State: AB4q+uGiFvP2U9zWX6ULpjGRk+tWCZ3Lg76M2JRU8E2+Lhil0DOTjvVM
- nfXNwxK6If2eaUyp55gyumm3NN5pDktMkGO4E5wKcNG7x7xFETaTEl5xtcM83o8xK4ZeH03RsLZ
- 6lxje
-X-Gm-Gg: AZFdTZe9P6psqGZ69HASD934b0+hh3GaoROTgCLLNIHa5bJwLNGJ0zCvazHvcqgL0Qx
- mHxszSaYd8U7zpEqXcoN8esQ5t59GIBDmddbxXgmcShFHm5YllVSCo9Wdb3TePsYZZwWbTmeBLG
- DoKvxbs1uShEi4LV0tlFE+gCPiWpHH1p7j3xN4J+6jX9r/JDRzDEthD1/pA0sba7D6GcjqRyoWR
- Bco0VNrcxS+sDQfR3f6AoZPY5aXZB/O/+ajZVj6Rq/kiDUmKXPLdl325ONCPyxPsmlAXD+BBvcH
- fp56UaKZVNN7vlPto7eB4+EFPASIYb6KiKePvpKeOLE+dMyEUz3BeSeDZsSet3DcoDnUwL6zDc1
- xDA+Yj3AQBScPzaE0Ajo1X4x5N/61ottY4AvoD4gFaS0JTju02Ln1EulJjuCykGeulgsqmWwigO
- xXvHh7E9lBmgZ7e/lYMaM6LJBc+rC78xezwamdeRo/H9bzZ73506zJTMUijc3tiYfD9YKg1i0mt
- K1L5yGvIr5HqtneTNJ01sbJ1oCpycBCaImC5D3iPxbzkPiNtOy/DEFD2y91nA105U5Y25iWKfqr
- JXPW5o9qnPvJq3cI3+DOW4ytOU552XkD+vJXTx1s5ZmZObnLyNLvMNAEyXnyJZLbmw2+Y4FT1A9
- bMCpQrwVV5jVESycYaVpq4F7J1mV79vgIxAwMZxC9VGRlA2Fb5cTU
+ bh=AGvjrOKtqBLnGGb10xg9yAGwXxGwzg5MgTlcsQKTa+A=;
+ b=dCxDqed2jlMrSspY+PwPpbMIyQwxFv9nvVfVct/HWcKSgll0LYH0BbSIg5Kzas01xE
+ fCEPErIFMIGMhJfvTxgOsRzAnXcYqKlG0t29N/R7yvO93MFE1xUAzyd/vT/9o9KG2iok
+ 15zG+R236Xw6GzKFLG5V3P4QeV9GAqo2f1BOETDnGwWYm4EACKUmOXFvTjY0kyeeUoUI
+ aNAOgDLyu3JuTJ7UzeeB7yGLcfZcr5qAGJFSLbzAfELnU5AQZUl9j53hJvY0/d7ECBWU
+ UF9pMtdew9TqTYksxT2yxW/e1OBwA6ao+Y0XPpNa7Rv+kqTaDS02Mzy1cKOgmpeCneR5
+ dhVQ==
+X-Gm-Message-State: AB4q+uFV6LOVZv2vNrNuZq0W5MDcnIfr4ygEd85ojZGYPoW4lGQ5iCQ9
+ arVfWW1WFVy6Jm8sdQ4gyY9WTHALQzgnWlwSavnBDgDN2UXCu4mWyLQuQ/F3Mj+3HI4qCY5miD+
+ ukJOE
+X-Gm-Gg: AZFdTZdPXAbmeq4U5M/hYi/7aj3nnX3li+WtVLeRVXg0btSNXjVb8gkZjshApGdIvEq
+ o1r17yyt9JjPBh2TEu40TRtYu1sv8zGyOJK0buX8uKAaEa5D4KLZWyZfErsQmH0mqnuKEJVL4yS
+ 2IYZDxLyIZR3CRp28kF8ehHB+bB0rDcq4Oc8gsDirD8iZG7a7MAE3F2drO4Ds/xtuUV7XQgpVgY
+ Tqbu8q7TZdZgdgGXptX29Jbteco9muzled1uXEfGSTA65aqDoIsu2uRh7YK6r7grvOe6QBwFw9g
+ ZzaLhoOmccgZdIWzyC5iVbAFvXrRr9IjY3O7y/+9XH75sMjatIsaaQEWeONwdM9SDvCGlZWoQ84
+ UrU1LvulylMQum2gTLLoEaTMtPCxk1VCnihk4UjGIhujjrxkqNmL2S9Iy8c0+iZ7FMwWPv8NO5e
+ EkKP1Np0qWn4L+ib/Q6rCBt0lQYhrdxtJYslr718HTOsNPdhsweiYDeHypFdD8e47TggSs3yrOp
+ Lt1h/GB0a/UmvZtzaX8YRIqgGhQ4qIfXSYLQbRAiH9P4LKpUmg1GO8+fVOrkf8Hr59yKAV0ckN+
+ FXyKq8zdU9LUtcak7qZzSiuDTcTyrFXsZUELLZZ9CFTn236O2bfJDfCcRkopOkTM8M+V524rg1n
+ T+fs6WrPYglGfq8PAfzVd+spAnmxjkdU=
 X-Received: by 2002:a05:6402:21c2:b0:6bc:4888:8be1 with SMTP id
- 4fb4d7f45d1cf-6c92f30ac55mr1819186a12.1.1797414881092; 
- Wed, 16 Dec 2026 01:54:41 -0800 (PST)
+ 4fb4d7f45d1cf-6c92f30ac55mr1819265a12.1.1797414883769; 
+ Wed, 16 Dec 2026 01:54:43 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805650e7asm1596726a12.7.2026.12.16.01.54.39
+ 4fb4d7f45d1cf-6c805650e7asm1596726a12.7.2026.12.16.01.54.42
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 01:54:40 -0800 (PST)
+ Wed, 16 Dec 2026 01:54:43 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -141,9 +143,9 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
  Jens Wiklander <jens.wiklander@linaro.org>,
  Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH v13 37/63] usb: dwc3: import from kernel v5.12
-Date: Wed, 16 Dec 2026 10:49:49 +0100
-Message-ID: <20261216095016.1971946-38-anders.roxell@linaro.org>
+Subject: [PATCH v13 39/63] usb: dwc3: import from kernel v5.14
+Date: Wed, 16 Dec 2026 10:49:51 +0100
+Message-ID: <20261216095016.1971946-40-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095016.1971946-1-anders.roxell@linaro.org>
 References: <20261216095016.1971946-1-anders.roxell@linaro.org>
@@ -162,14 +164,14 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Jens Wiklander <jens.wiklander@linaro.org>
 
-Sync Linux kernel dwc3 changes from v5.11 to v5.12.
+Sync Linux kernel dwc3 changes from v5.13 to v5.14.
 
 The following files are preserved across the import:
 Makefile Kconfig dwc3-meson-g12a.c dwc3-meson-gxl.c dwc3-omap.c
@@ -184,692 +186,260 @@ dwc3-rtk.c dwc3-st.c dwc3-xilinx.c host.c trace.c trace.h ulpi.c
 Note that this is a raw import and doesn't build.
 A fixup commit at the end of the series fixes that.
 
-List of commits: git log --oneline v5.11..v5.12
+List of commits: git log --oneline v5.13..v5.14
 Commits imported:
-5aef629704ad usb: dwc3: gadget: Clear DEP flags after stop transfers in ep disable
-93f1d43c5767 usb: dwc3: gadget: Use max speed if unspecified
-cdb651b6021e usb: dwc3: gadget: Set gadget_max_speed when set ssp_rate
-f09ddcfcb8c5 usb: dwc3: gadget: Prevent EP queuing while stopping transfers
-4b049f55ed95 usb: dwc3: gadget: Fix dep->interval for fullspeed interrupt
-a1679af85b2a usb: dwc3: gadget: Fix setting of DEPCFG.bInterval_m1
-8cf9045b9138 usb: dwc3: gadget: Remove check for bounded driver
-450b9e9fabd8 usb: dwc3: gadget: Set speed only up to the max supported
-f551037c0770 usb: dwc3: gadget: Track connected SSP rate and lane count
-072cab8a0fe2 usb: dwc3: gadget: Implement setting of SSP rate
-678481467d2e usb: dwc3: core: Check maximum_speed SSP genXxY
-5dc71f1eb870 USB: dwc3: document gadget_max_speed
-132ee0da6e9f usb: dwc3: gadget: Disable Vendor Test LMP Received event
-0c0a20f6da04 usb: dwc3: Simplify with dev_err_probe()
-babbdfc9d229 usb: dwc3: core: Replace devm_reset_control_array_get()
-7c9a2598463a usb: dwc3: gadget: Preserve UDC max speed setting
-77adb8bdf422 usb: dwc3: gadget: Allow runtime suspend if UDC unbinded
-82c46b8ed9dc usb: dwc3: gadget: Introduce a DWC3 VBUS draw callback
+4a1e25c0a029 usb: dwc3: gadget: Stop EP0 transfers during pullup disable
+51f1954ad853 usb: dwc3: gadget: Fix dwc3_calc_trbs_left()
+664cc971fb25 Revert "usb: dwc3: gadget: Use list_replace_init() before traversing lists"
+cb10f68ad815 usb: dwc3: gadget: Avoid runtime resume if disabling pullup
+d25d85061bd8 usb: dwc3: gadget: Use list_replace_init() before traversing lists
+40edb52298df usb: dwc3: avoid NULL access of usb_gadget_driver
+84524d1232ec usb: dwc3: Fix debugfs creation flow
+8562d5bfc0fc USB: dwc3: remove debugfs root dentry storage
+45d39448b4d0 usb: dwc3: support 64 bit DMA in platform driver
+2a042767814b usb: dwc3: core: fix kernel panic when do reboot
+5ff90af9da8f usb: dwc3: debugfs: Add and remove endpoint dirs dynamically
 
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 ---
- drivers/usb/dwc3/core.c   |  83 +++++++-----
- drivers/usb/dwc3/core.h   |  11 ++
- drivers/usb/dwc3/gadget.c | 263 ++++++++++++++++++++++++++------------
- 3 files changed, 243 insertions(+), 114 deletions(-)
+ drivers/usb/dwc3/core.c   |  7 ++++-
+ drivers/usb/dwc3/core.h   |  3 +-
+ drivers/usb/dwc3/ep0.c    | 10 ++++---
+ drivers/usb/dwc3/gadget.c | 59 +++++++++++++++++++++++++++------------
+ 4 files changed, 54 insertions(+), 25 deletions(-)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 3101f0dcf6ae..f2448d0a9d39 100644
+index 4ac397e43e19..ba74ad7f6995 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
-@@ -1126,11 +1126,8 @@ static int dwc3_core_get_phy(struct dwc3 *dwc)
- 		ret = PTR_ERR(dwc->usb2_phy);
- 		if (ret == -ENXIO || ret == -ENODEV) {
- 			dwc->usb2_phy = NULL;
--		} else if (ret == -EPROBE_DEFER) {
--			return ret;
- 		} else {
--			dev_err(dev, "no usb2 phy configured\n");
--			return ret;
-+			return dev_err_probe(dev, ret, "no usb2 phy configured\n");
- 		}
- 	}
- 
-@@ -1138,11 +1135,8 @@ static int dwc3_core_get_phy(struct dwc3 *dwc)
- 		ret = PTR_ERR(dwc->usb3_phy);
- 		if (ret == -ENXIO || ret == -ENODEV) {
- 			dwc->usb3_phy = NULL;
--		} else if (ret == -EPROBE_DEFER) {
--			return ret;
- 		} else {
--			dev_err(dev, "no usb3 phy configured\n");
--			return ret;
-+			return dev_err_probe(dev, ret, "no usb3 phy configured\n");
- 		}
- 	}
- 
-@@ -1151,11 +1145,8 @@ static int dwc3_core_get_phy(struct dwc3 *dwc)
- 		ret = PTR_ERR(dwc->usb2_generic_phy);
- 		if (ret == -ENOSYS || ret == -ENODEV) {
- 			dwc->usb2_generic_phy = NULL;
--		} else if (ret == -EPROBE_DEFER) {
--			return ret;
- 		} else {
--			dev_err(dev, "no usb2 phy configured\n");
--			return ret;
-+			return dev_err_probe(dev, ret, "no usb2 phy configured\n");
- 		}
- 	}
- 
-@@ -1164,11 +1155,8 @@ static int dwc3_core_get_phy(struct dwc3 *dwc)
- 		ret = PTR_ERR(dwc->usb3_generic_phy);
- 		if (ret == -ENOSYS || ret == -ENODEV) {
- 			dwc->usb3_generic_phy = NULL;
--		} else if (ret == -EPROBE_DEFER) {
--			return ret;
- 		} else {
--			dev_err(dev, "no usb3 phy configured\n");
--			return ret;
-+			return dev_err_probe(dev, ret, "no usb3 phy configured\n");
- 		}
- 	}
- 
-@@ -1190,11 +1178,8 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		phy_set_mode(dwc->usb3_generic_phy, PHY_MODE_USB_DEVICE);
- 
- 		ret = dwc3_gadget_init(dwc);
--		if (ret) {
--			if (ret != -EPROBE_DEFER)
--				dev_err(dev, "failed to initialize gadget\n");
--			return ret;
--		}
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to initialize gadget\n");
- 		break;
- 	case USB_DR_MODE_HOST:
- 		dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST);
-@@ -1205,20 +1190,14 @@ static int dwc3_core_init_mode(struct dwc3 *dwc)
- 		phy_set_mode(dwc->usb3_generic_phy, PHY_MODE_USB_HOST);
- 
- 		ret = dwc3_host_init(dwc);
--		if (ret) {
--			if (ret != -EPROBE_DEFER)
--				dev_err(dev, "failed to initialize host\n");
--			return ret;
--		}
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to initialize host\n");
- 		break;
- 	case USB_DR_MODE_OTG:
- 		INIT_WORK(&dwc->drd_work, __dwc3_set_mode);
- 		ret = dwc3_drd_init(dwc);
--		if (ret) {
--			if (ret != -EPROBE_DEFER)
--				dev_err(dev, "failed to initialize dual-role\n");
--			return ret;
--		}
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to initialize dual-role\n");
- 		break;
- 	default:
- 		dev_err(dev, "Unsupported mode of operation %d\n", dwc->dr_mode);
-@@ -1273,6 +1252,7 @@ static void dwc3_get_properties(struct dwc3 *dwc)
- 	hird_threshold = 12;
- 
- 	dwc->maximum_speed = usb_get_maximum_speed(dev);
-+	dwc->max_ssp_rate = usb_get_maximum_ssp_rate(dev);
- 	dwc->dr_mode = usb_get_dr_mode(dev);
- 	dwc->hsphy_mode = of_usb_get_phy_mode(dev->of_node);
- 
-@@ -1444,6 +1424,42 @@ static void dwc3_check_params(struct dwc3 *dwc)
- 		}
- 		break;
- 	}
-+
-+	/*
-+	 * Currently the controller does not have visibility into the HW
-+	 * parameter to determine the maximum number of lanes the HW supports.
-+	 * If the number of lanes is not specified in the device property, then
-+	 * set the default to support dual-lane for DWC_usb32 and single-lane
-+	 * for DWC_usb31 for super-speed-plus.
-+	 */
-+	if (dwc->maximum_speed == USB_SPEED_SUPER_PLUS) {
-+		switch (dwc->max_ssp_rate) {
-+		case USB_SSP_GEN_2x1:
-+			if (hwparam_gen == DWC3_GHWPARAMS3_SSPHY_IFC_GEN1)
-+				dev_warn(dev, "UDC only supports Gen 1\n");
-+			break;
-+		case USB_SSP_GEN_1x2:
-+		case USB_SSP_GEN_2x2:
-+			if (DWC3_IP_IS(DWC31))
-+				dev_warn(dev, "UDC only supports single lane\n");
-+			break;
-+		case USB_SSP_GEN_UNKNOWN:
-+		default:
-+			switch (hwparam_gen) {
-+			case DWC3_GHWPARAMS3_SSPHY_IFC_GEN2:
-+				if (DWC3_IP_IS(DWC32))
-+					dwc->max_ssp_rate = USB_SSP_GEN_2x2;
-+				else
-+					dwc->max_ssp_rate = USB_SSP_GEN_2x1;
-+				break;
-+			case DWC3_GHWPARAMS3_SSPHY_IFC_GEN1:
-+				if (DWC3_IP_IS(DWC32))
-+					dwc->max_ssp_rate = USB_SSP_GEN_1x2;
-+				break;
-+			}
-+			break;
-+		}
-+	}
- }
- 
- static int dwc3_probe(struct platform_device *pdev)
-@@ -1490,7 +1506,7 @@ static int dwc3_probe(struct platform_device *pdev)
+@@ -1545,6 +1545,10 @@ static int dwc3_probe(struct platform_device *pdev)
  
  	dwc3_get_properties(dwc);
  
--	dwc->reset = devm_reset_control_array_get(dev, true, true);
-+	dwc->reset = devm_reset_control_array_get_optional_shared(dev);
++	ret = dma_set_mask_and_coherent(dwc->sysdev, DMA_BIT_MASK(64));
++	if (ret)
++		return ret;
++
+ 	dwc->reset = devm_reset_control_array_get_optional_shared(dev);
  	if (IS_ERR(dwc->reset))
  		return PTR_ERR(dwc->reset);
- 
-@@ -1555,8 +1571,7 @@ static int dwc3_probe(struct platform_device *pdev)
- 
- 	ret = dwc3_core_init(dwc);
- 	if (ret) {
--		if (ret != -EPROBE_DEFER)
--			dev_err(dev, "failed to initialize core: %d\n", ret);
-+		dev_err_probe(dev, ret, "failed to initialize core\n");
- 		goto err4;
+@@ -1616,17 +1620,18 @@ static int dwc3_probe(struct platform_device *pdev)
  	}
  
+ 	dwc3_check_params(dwc);
++	dwc3_debugfs_init(dwc);
+ 
+ 	ret = dwc3_core_init_mode(dwc);
+ 	if (ret)
+ 		goto err5;
+ 
+-	dwc3_debugfs_init(dwc);
+ 	pm_runtime_put(dev);
+ 
+ 	return 0;
+ 
+ err5:
++	dwc3_debugfs_exit(dwc);
+ 	dwc3_event_buffers_cleanup(dwc);
+ 
+ 	usb_phy_shutdown(dwc->usb2_phy);
 diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 1b241f937d8f..052b20d52651 100644
+index c5d5760cdf53..5991766239ba 100644
 --- a/drivers/usb/dwc3/core.h
 +++ b/drivers/usb/dwc3/core.h
-@@ -386,6 +386,8 @@
- #define DWC3_GUCTL3_SPLITDISABLE		BIT(14)
+@@ -1013,7 +1013,6 @@ struct dwc3_scratchpad_array {
+  * @link_state: link state
+  * @speed: device speed (super, high, full, low)
+  * @hwparams: copy of hwparams registers
+- * @root: debugfs root folder pointer
+  * @regset: debugfs pointer to regdump file
+  * @dbg_lsp_select: current debug lsp mux register selection
+  * @test_mode: true when we're entering a USB test mode
+@@ -1222,7 +1221,6 @@ struct dwc3 {
+ 	u8			num_eps;
  
- /* Device Configuration Register */
-+#define DWC3_DCFG_NUMLANES(n)	(((n) & 0x3) << 30) /* DWC_usb32 only */
-+
- #define DWC3_DCFG_DEVADDR(addr)	((addr) << 3)
- #define DWC3_DCFG_DEVADDR_MASK	DWC3_DCFG_DEVADDR(0x7f)
+ 	struct dwc3_hwparams	hwparams;
+-	struct dentry		*root;
+ 	struct debugfs_regset32	*regset;
  
-@@ -459,6 +461,8 @@
- #define DWC3_DEVTEN_USBRSTEN		BIT(1)
- #define DWC3_DEVTEN_DISCONNEVTEN	BIT(0)
+ 	u32			dbg_lsp_select;
+@@ -1281,6 +1279,7 @@ struct dwc3 {
+ 	unsigned		dis_metastability_quirk:1;
  
-+#define DWC3_DSTS_CONNLANES(n)		(((n) >> 30) & 0x3) /* DWC_usb32 only */
-+
- /* Device Status Register */
- #define DWC3_DSTS_DCNRD			BIT(29)
+ 	unsigned		dis_split_quirk:1;
++	unsigned		async_callbacks:1;
  
-@@ -964,6 +968,10 @@ struct dwc3_scratchpad_array {
-  * @nr_scratch: number of scratch buffers
-  * @u1u2: only used on revisions <1.83a for workaround
-  * @maximum_speed: maximum speed requested (mainly for testing purposes)
-+ * @max_ssp_rate: SuperSpeed Plus maximum signaling rate and lane count
-+ * @gadget_max_speed: maximum gadget speed requested
-+ * @gadget_ssp_rate: Gadget driver's maximum supported SuperSpeed Plus signaling
-+ *			rate and lane count.
-  * @ip: controller's ID
-  * @revision: controller's version of an IP
-  * @version_type: VERSIONTYPE register contents, a sub release of a revision
-@@ -1126,6 +1134,9 @@ struct dwc3 {
- 	u32			nr_scratch;
- 	u32			u1u2;
- 	u32			maximum_speed;
-+	u32			gadget_max_speed;
-+	enum usb_ssp_rate	max_ssp_rate;
-+	enum usb_ssp_rate	gadget_ssp_rate;
+ 	u16			imod_interval;
+ };
+diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
+index 3cd294264372..2f9e45eed228 100644
+--- a/drivers/usb/dwc3/ep0.c
++++ b/drivers/usb/dwc3/ep0.c
+@@ -597,11 +597,13 @@ static int dwc3_ep0_set_address(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
  
- 	u32			ip;
- 
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index ee44321fee38..c7ef218e7a8c 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -605,8 +605,23 @@ static int dwc3_gadget_set_ep_config(struct dwc3_ep *dep, unsigned int action)
- 		params.param0 |= DWC3_DEPCFG_FIFO_NUMBER(dep->number >> 1);
- 
- 	if (desc->bInterval) {
--		params.param1 |= DWC3_DEPCFG_BINTERVAL_M1(desc->bInterval - 1);
--		dep->interval = 1 << (desc->bInterval - 1);
-+		u8 bInterval_m1;
-+
-+		/*
-+		 * Valid range for DEPCFG.bInterval_m1 is from 0 to 13, and it
-+		 * must be set to 0 when the controller operates in full-speed.
-+		 */
-+		bInterval_m1 = min_t(u8, desc->bInterval - 1, 13);
-+		if (dwc->gadget->speed == USB_SPEED_FULL)
-+			bInterval_m1 = 0;
-+
-+		if (usb_endpoint_type(desc) == USB_ENDPOINT_XFER_INT &&
-+		    dwc->gadget->speed == USB_SPEED_FULL)
-+			dep->interval = desc->bInterval;
-+		else
-+			dep->interval = 1 << (desc->bInterval - 1);
-+
-+		params.param1 |= DWC3_DEPCFG_BINTERVAL_M1(bInterval_m1);
- 	}
- 
- 	return dwc3_send_gadget_ep_cmd(dep, DWC3_DEPCMD_SETEPCONFIG, &params);
-@@ -768,8 +783,6 @@ static int __dwc3_gadget_ep_disable(struct dwc3_ep *dep)
- 
- 	trace_dwc3_gadget_ep_disable(dep);
- 
--	dwc3_remove_requests(dwc, dep);
--
- 	/* make sure HW endpoint isn't stalled */
- 	if (dep->flags & DWC3_EP_STALL)
- 		__dwc3_gadget_ep_set_halt(dep, 0, false);
-@@ -778,16 +791,18 @@ static int __dwc3_gadget_ep_disable(struct dwc3_ep *dep)
- 	reg &= ~DWC3_DALEPENA_EP(dep->number);
- 	dwc3_writel(dwc->regs, DWC3_DALEPENA, reg);
- 
--	dep->stream_capable = false;
--	dep->type = 0;
--	dep->flags = 0;
--
- 	/* Clear out the ep descriptors for non-ep0 */
- 	if (dep->number > 1) {
- 		dep->endpoint.comp_desc = NULL;
- 		dep->endpoint.desc = NULL;
- 	}
- 
-+	dwc3_remove_requests(dwc, dep);
-+
-+	dep->stream_capable = false;
-+	dep->type = 0;
-+	dep->flags = 0;
-+
- 	return 0;
- }
- 
-@@ -1602,7 +1617,7 @@ static int __dwc3_gadget_ep_queue(struct dwc3_ep *dep, struct dwc3_request *req)
+ static int dwc3_ep0_delegate_req(struct dwc3 *dwc, struct usb_ctrlrequest *ctrl)
  {
- 	struct dwc3		*dwc = dep->dwc;
+-	int ret;
++	int ret = -EINVAL;
  
--	if (!dep->endpoint.desc || !dwc->pullups_connected) {
-+	if (!dep->endpoint.desc || !dwc->pullups_connected || !dwc->connected) {
- 		dev_err(dwc->dev, "%s: can't queue to disabled endpoint\n",
- 				dep->name);
- 		return -ESHUTDOWN;
-@@ -2038,6 +2053,102 @@ static void dwc3_stop_active_transfers(struct dwc3 *dwc)
- 	}
- }
- 
-+static void __dwc3_gadget_set_ssp_rate(struct dwc3 *dwc)
-+{
-+	enum usb_ssp_rate	ssp_rate = dwc->gadget_ssp_rate;
-+	u32			reg;
-+
-+	if (ssp_rate == USB_SSP_GEN_UNKNOWN)
-+		ssp_rate = dwc->max_ssp_rate;
-+
-+	reg = dwc3_readl(dwc->regs, DWC3_DCFG);
-+	reg &= ~DWC3_DCFG_SPEED_MASK;
-+	reg &= ~DWC3_DCFG_NUMLANES(~0);
-+
-+	if (ssp_rate == USB_SSP_GEN_1x2)
-+		reg |= DWC3_DCFG_SUPERSPEED;
-+	else if (dwc->max_ssp_rate != USB_SSP_GEN_1x2)
-+		reg |= DWC3_DCFG_SUPERSPEED_PLUS;
-+
-+	if (ssp_rate != USB_SSP_GEN_2x1 &&
-+	    dwc->max_ssp_rate != USB_SSP_GEN_2x1)
-+		reg |= DWC3_DCFG_NUMLANES(1);
-+
-+	dwc3_writel(dwc->regs, DWC3_DCFG, reg);
-+}
-+
-+static void __dwc3_gadget_set_speed(struct dwc3 *dwc)
-+{
-+	enum usb_device_speed	speed;
-+	u32			reg;
-+
-+	speed = dwc->gadget_max_speed;
-+	if (speed == USB_SPEED_UNKNOWN || speed > dwc->maximum_speed)
-+		speed = dwc->maximum_speed;
-+
-+	if (speed == USB_SPEED_SUPER_PLUS &&
-+	    DWC3_IP_IS(DWC32)) {
-+		__dwc3_gadget_set_ssp_rate(dwc);
-+		return;
+-	spin_unlock(&dwc->lock);
+-	ret = dwc->gadget_driver->setup(dwc->gadget, ctrl);
+-	spin_lock(&dwc->lock);
++	if (dwc->async_callbacks) {
++		spin_unlock(&dwc->lock);
++		ret = dwc->gadget_driver->setup(dwc->gadget, ctrl);
++		spin_lock(&dwc->lock);
 +	}
-+
-+	reg = dwc3_readl(dwc->regs, DWC3_DCFG);
-+	reg &= ~(DWC3_DCFG_SPEED_MASK);
-+
-+	/*
-+	 * WORKAROUND: DWC3 revision < 2.20a have an issue
-+	 * which would cause metastability state on Run/Stop
-+	 * bit if we try to force the IP to USB2-only mode.
-+	 *
-+	 * Because of that, we cannot configure the IP to any
-+	 * speed other than the SuperSpeed
-+	 *
-+	 * Refers to:
-+	 *
-+	 * STAR#9000525659: Clock Domain Crossing on DCTL in
-+	 * USB 2.0 Mode
-+	 */
-+	if (DWC3_VER_IS_PRIOR(DWC3, 220A) &&
-+	    !dwc->dis_metastability_quirk) {
-+		reg |= DWC3_DCFG_SUPERSPEED;
-+	} else {
-+		switch (speed) {
-+		case USB_SPEED_LOW:
-+			reg |= DWC3_DCFG_LOWSPEED;
-+			break;
-+		case USB_SPEED_FULL:
-+			reg |= DWC3_DCFG_FULLSPEED;
-+			break;
-+		case USB_SPEED_HIGH:
-+			reg |= DWC3_DCFG_HIGHSPEED;
-+			break;
-+		case USB_SPEED_SUPER:
-+			reg |= DWC3_DCFG_SUPERSPEED;
-+			break;
-+		case USB_SPEED_SUPER_PLUS:
-+			if (DWC3_IP_IS(DWC3))
-+				reg |= DWC3_DCFG_SUPERSPEED;
-+			else
-+				reg |= DWC3_DCFG_SUPERSPEED_PLUS;
-+			break;
-+		default:
-+			dev_err(dwc->dev, "invalid speed (%d)\n", speed);
-+
-+			if (DWC3_IP_IS(DWC3))
-+				reg |= DWC3_DCFG_SUPERSPEED;
-+			else
-+				reg |= DWC3_DCFG_SUPERSPEED_PLUS;
-+		}
-+	}
-+
-+	if (DWC3_IP_IS(DWC32) &&
-+	    speed > USB_SPEED_UNKNOWN &&
-+	    speed < USB_SPEED_SUPER_PLUS)
-+		reg &= ~DWC3_DCFG_NUMLANES(~0);
-+
-+	dwc3_writel(dwc->regs, DWC3_DCFG, reg);
-+}
-+
- static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
- {
- 	u32			reg;
-@@ -2060,6 +2171,7 @@ static int dwc3_gadget_run_stop(struct dwc3 *dwc, int is_on, int suspend)
- 		if (dwc->has_hibernation)
- 			reg |= DWC3_DCTL_KEEP_CONNECT;
- 
-+		__dwc3_gadget_set_speed(dwc);
- 		dwc->pullups_connected = true;
- 	} else {
- 		reg &= ~DWC3_DCTL_RUN_STOP;
-@@ -2110,6 +2222,17 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
- 		}
- 	}
- 
-+	/*
-+	 * Check the return value for successful resume, or error.  For a
-+	 * successful resume, the DWC3 runtime PM resume routine will handle
-+	 * the run stop sequence, so avoid duplicate operations here.
-+	 */
-+	ret = pm_runtime_get_sync(dwc->dev);
-+	if (!ret || ret < 0) {
-+		pm_runtime_put(dwc->dev);
-+		return 0;
-+	}
-+
- 	/*
- 	 * Synchronize any pending event handling before executing the controller
- 	 * halt routine.
-@@ -2124,6 +2247,7 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
- 	if (!is_on) {
- 		u32 count;
- 
-+		dwc->connected = false;
- 		/*
- 		 * In the Synopsis DesignWare Cores USB3 Databook Rev. 3.30a
- 		 * Section 4.1.8 Table 4-7, it states that for a device-initiated
-@@ -2154,6 +2278,7 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
- 
- 	ret = dwc3_gadget_run_stop(dwc, is_on, false);
- 	spin_unlock_irqrestore(&dwc->lock, flags);
-+	pm_runtime_put(dwc->dev);
- 
  	return ret;
  }
-@@ -2163,8 +2288,7 @@ static void dwc3_gadget_enable_irq(struct dwc3 *dwc)
- 	u32			reg;
  
- 	/* Enable all but Start and End of Frame IRQs */
--	reg = (DWC3_DEVTEN_VNDRDEVTSTRCVEDEN |
--			DWC3_DEVTEN_EVNTOVERFLOWEN |
-+	reg = (DWC3_DEVTEN_EVNTOVERFLOWEN |
- 			DWC3_DEVTEN_CMDCMPLTEN |
- 			DWC3_DEVTEN_ERRTICERREN |
- 			DWC3_DEVTEN_WKUPEVTEN |
-@@ -2302,7 +2426,7 @@ static int dwc3_gadget_start(struct usb_gadget *g,
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index f14c2aa83759..ccb68fe6202e 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -940,19 +940,19 @@ static struct dwc3_trb *dwc3_ep_prev_trb(struct dwc3_ep *dep, u8 index)
+ 
+ static u32 dwc3_calc_trbs_left(struct dwc3_ep *dep)
  {
- 	struct dwc3		*dwc = gadget_to_dwc(g);
- 	unsigned long		flags;
--	int			ret = 0;
-+	int			ret;
- 	int			irq;
+-	struct dwc3_trb		*tmp;
+ 	u8			trbs_left;
  
- 	irq = dwc->irq_gadget;
-@@ -2311,29 +2435,14 @@ static int dwc3_gadget_start(struct usb_gadget *g,
- 	if (ret) {
- 		dev_err(dwc->dev, "failed to request irq #%d --> %d\n",
- 				irq, ret);
--		goto err0;
-+		return ret;
+ 	/*
+-	 * If enqueue & dequeue are equal than it is either full or empty.
+-	 *
+-	 * One way to know for sure is if the TRB right before us has HWO bit
+-	 * set or not. If it has, then we're definitely full and can't fit any
+-	 * more transfers in our ring.
++	 * If the enqueue & dequeue are equal then the TRB ring is either full
++	 * or empty. It's considered full when there are DWC3_TRB_NUM-1 of TRBs
++	 * pending to be processed by the driver.
+ 	 */
+ 	if (dep->trb_enqueue == dep->trb_dequeue) {
+-		tmp = dwc3_ep_prev_trb(dep, dep->trb_enqueue);
+-		if (tmp->ctrl & DWC3_TRB_CTRL_HWO)
++		/*
++		 * If there is any request remained in the started_list at
++		 * this point, that means there is no TRB available.
++		 */
++		if (!list_empty(&dep->started_list))
+ 			return 0;
+ 
+ 		return DWC3_TRB_NUM - 1;
+@@ -2243,10 +2243,19 @@ static int dwc3_gadget_pullup(struct usb_gadget *g, int is_on)
+ 
+ 		ret = wait_for_completion_timeout(&dwc->ep0_in_setup,
+ 				msecs_to_jiffies(DWC3_PULL_UP_TIMEOUT));
+-		if (ret == 0) {
+-			dev_err(dwc->dev, "timed out waiting for SETUP phase\n");
+-			return -ETIMEDOUT;
+-		}
++		if (ret == 0)
++			dev_warn(dwc->dev, "timed out waiting for SETUP phase\n");
++	}
++
++	/*
++	 * Avoid issuing a runtime resume if the device is already in the
++	 * suspended state during gadget disconnect.  DWC3 gadget was already
++	 * halted/stopped during runtime suspend.
++	 */
++	if (!is_on) {
++		pm_runtime_barrier(dwc->dev);
++		if (pm_runtime_suspended(dwc->dev))
++			return 0;
  	}
  
- 	spin_lock_irqsave(&dwc->lock, flags);
--	if (dwc->gadget_driver) {
--		dev_err(dwc->dev, "%s is already bound to %s\n",
--				dwc->gadget->name,
--				dwc->gadget_driver->driver.name);
--		ret = -EBUSY;
--		goto err1;
--	}
--
- 	dwc->gadget_driver	= driver;
- 	spin_unlock_irqrestore(&dwc->lock, flags);
+ 	/*
+@@ -2447,6 +2456,7 @@ static int __dwc3_gadget_start(struct dwc3 *dwc)
+ 	/* begin to receive SETUP packets */
+ 	dwc->ep0state = EP0_SETUP_PHASE;
+ 	dwc->link_state = DWC3_LINK_STATE_SS_DIS;
++	dwc->delayed_status = false;
+ 	dwc3_ep0_out_start(dwc);
  
- 	return 0;
--
--err1:
--	spin_unlock_irqrestore(&dwc->lock, flags);
--	free_irq(irq, dwc);
--
--err0:
--	return ret;
+ 	dwc3_gadget_enable_irq(dwc);
+@@ -2585,6 +2595,16 @@ static int dwc3_gadget_vbus_draw(struct usb_gadget *g, unsigned int mA)
+ 	return ret;
  }
  
- static void __dwc3_gadget_stop(struct dwc3 *dwc)
-@@ -2401,62 +2510,34 @@ static void dwc3_gadget_set_speed(struct usb_gadget *g,
- {
- 	struct dwc3		*dwc = gadget_to_dwc(g);
- 	unsigned long		flags;
--	u32			reg;
- 
- 	spin_lock_irqsave(&dwc->lock, flags);
--	reg = dwc3_readl(dwc->regs, DWC3_DCFG);
--	reg &= ~(DWC3_DCFG_SPEED_MASK);
--
--	/*
--	 * WORKAROUND: DWC3 revision < 2.20a have an issue
--	 * which would cause metastability state on Run/Stop
--	 * bit if we try to force the IP to USB2-only mode.
--	 *
--	 * Because of that, we cannot configure the IP to any
--	 * speed other than the SuperSpeed
--	 *
--	 * Refers to:
--	 *
--	 * STAR#9000525659: Clock Domain Crossing on DCTL in
--	 * USB 2.0 Mode
--	 */
--	if (DWC3_VER_IS_PRIOR(DWC3, 220A) &&
--	    !dwc->dis_metastability_quirk) {
--		reg |= DWC3_DCFG_SUPERSPEED;
--	} else {
--		switch (speed) {
--		case USB_SPEED_LOW:
--			reg |= DWC3_DCFG_LOWSPEED;
--			break;
--		case USB_SPEED_FULL:
--			reg |= DWC3_DCFG_FULLSPEED;
--			break;
--		case USB_SPEED_HIGH:
--			reg |= DWC3_DCFG_HIGHSPEED;
--			break;
--		case USB_SPEED_SUPER:
--			reg |= DWC3_DCFG_SUPERSPEED;
--			break;
--		case USB_SPEED_SUPER_PLUS:
--			if (DWC3_IP_IS(DWC3))
--				reg |= DWC3_DCFG_SUPERSPEED;
--			else
--				reg |= DWC3_DCFG_SUPERSPEED_PLUS;
--			break;
--		default:
--			dev_err(dwc->dev, "invalid speed (%d)\n", speed);
-+	dwc->gadget_max_speed = speed;
-+	spin_unlock_irqrestore(&dwc->lock, flags);
-+}
- 
--			if (DWC3_IP_IS(DWC3))
--				reg |= DWC3_DCFG_SUPERSPEED;
--			else
--				reg |= DWC3_DCFG_SUPERSPEED_PLUS;
--		}
--	}
--	dwc3_writel(dwc->regs, DWC3_DCFG, reg);
-+static void dwc3_gadget_set_ssp_rate(struct usb_gadget *g,
-+				     enum usb_ssp_rate rate)
++static void dwc3_gadget_async_callbacks(struct usb_gadget *g, bool enable)
 +{
 +	struct dwc3		*dwc = gadget_to_dwc(g);
 +	unsigned long		flags;
- 
++
 +	spin_lock_irqsave(&dwc->lock, flags);
-+	dwc->gadget_max_speed = USB_SPEED_SUPER_PLUS;
-+	dwc->gadget_ssp_rate = rate;
- 	spin_unlock_irqrestore(&dwc->lock, flags);
- }
- 
-+static int dwc3_gadget_vbus_draw(struct usb_gadget *g, unsigned int mA)
-+{
-+	struct dwc3		*dwc = gadget_to_dwc(g);
-+
-+	if (dwc->usb2_phy)
-+		return usb_phy_set_power(dwc->usb2_phy, mA);
-+
-+	return 0;
++	dwc->async_callbacks = enable;
++	spin_unlock_irqrestore(&dwc->lock, flags);
 +}
 +
  static const struct usb_gadget_ops dwc3_gadget_ops = {
  	.get_frame		= dwc3_gadget_get_frame,
  	.wakeup			= dwc3_gadget_wakeup,
-@@ -2465,7 +2546,9 @@ static const struct usb_gadget_ops dwc3_gadget_ops = {
- 	.udc_start		= dwc3_gadget_start,
- 	.udc_stop		= dwc3_gadget_stop,
- 	.udc_set_speed		= dwc3_gadget_set_speed,
-+	.udc_set_ssp_rate	= dwc3_gadget_set_ssp_rate,
+@@ -2596,6 +2616,7 @@ static const struct usb_gadget_ops dwc3_gadget_ops = {
+ 	.udc_set_ssp_rate	= dwc3_gadget_set_ssp_rate,
  	.get_config_params	= dwc3_gadget_config_params,
-+	.vbus_draw		= dwc3_gadget_vbus_draw,
+ 	.vbus_draw		= dwc3_gadget_vbus_draw,
++	.udc_async_callbacks	= dwc3_gadget_async_callbacks,
  };
  
  /* -------------------------------------------------------------------------- */
-@@ -3239,8 +3322,6 @@ static void dwc3_gadget_reset_interrupt(struct dwc3 *dwc)
- {
- 	u32			reg;
+@@ -2798,7 +2819,9 @@ static void dwc3_gadget_free_endpoints(struct dwc3 *dwc)
+ 			list_del(&dep->endpoint.ep_list);
+ 		}
  
--	dwc->connected = true;
--
- 	/*
- 	 * WORKAROUND: DWC3 revisions <1.88a have an issue which
- 	 * would cause a missing Disconnect Event if there's a
-@@ -3280,6 +3361,7 @@ static void dwc3_gadget_reset_interrupt(struct dwc3 *dwc)
- 	 * transfers."
- 	 */
- 	dwc3_stop_active_transfers(dwc);
-+	dwc->connected = true;
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_DCTL);
- 	reg &= ~DWC3_DCTL_TSTCTRL_MASK;
-@@ -3298,12 +3380,18 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
- 	struct dwc3_ep		*dep;
- 	int			ret;
- 	u32			reg;
-+	u8			lanes = 1;
- 	u8			speed;
- 
- 	reg = dwc3_readl(dwc->regs, DWC3_DSTS);
- 	speed = reg & DWC3_DSTS_CONNECTSPD;
- 	dwc->speed = speed;
- 
-+	if (DWC3_IP_IS(DWC32))
-+		lanes = DWC3_DSTS_CONNLANES(reg) + 1;
-+
-+	dwc->gadget->ssp_rate = USB_SSP_GEN_UNKNOWN;
-+
- 	/*
- 	 * RAMClkSel is reset to 0 after USB reset, so it must be reprogrammed
- 	 * each time on Connect Done.
-@@ -3318,6 +3406,11 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
- 		dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(512);
- 		dwc->gadget->ep0->maxpacket = 512;
- 		dwc->gadget->speed = USB_SPEED_SUPER_PLUS;
-+
-+		if (lanes > 1)
-+			dwc->gadget->ssp_rate = USB_SSP_GEN_2x2;
-+		else
-+			dwc->gadget->ssp_rate = USB_SSP_GEN_2x1;
- 		break;
- 	case DWC3_DSTS_SUPERSPEED:
- 		/*
-@@ -3339,6 +3432,11 @@ static void dwc3_gadget_conndone_interrupt(struct dwc3 *dwc)
- 		dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(512);
- 		dwc->gadget->ep0->maxpacket = 512;
- 		dwc->gadget->speed = USB_SPEED_SUPER;
-+
-+		if (lanes > 1) {
-+			dwc->gadget->speed = USB_SPEED_SUPER_PLUS;
-+			dwc->gadget->ssp_rate = USB_SSP_GEN_1x2;
-+		}
- 		break;
- 	case DWC3_DSTS_HIGHSPEED:
- 		dwc3_gadget_ep0_desc.wMaxPacketSize = cpu_to_le16(64);
-@@ -3833,6 +3931,7 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 	dev->platform_data		= dwc;
- 	dwc->gadget->ops		= &dwc3_gadget_ops;
- 	dwc->gadget->speed		= USB_SPEED_UNKNOWN;
-+	dwc->gadget->ssp_rate		= USB_SSP_GEN_UNKNOWN;
- 	dwc->gadget->sg_supported	= true;
- 	dwc->gadget->name		= "dwc3-gadget";
- 	dwc->gadget->lpm_capable	= true;
-@@ -3859,6 +3958,7 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 				dwc->revision);
- 
- 	dwc->gadget->max_speed		= dwc->maximum_speed;
-+	dwc->gadget->max_ssp_rate	= dwc->max_ssp_rate;
- 
- 	/*
- 	 * REVISIT: Here we should clear all pending IRQs to be
-@@ -3875,7 +3975,10 @@ int dwc3_gadget_init(struct dwc3 *dwc)
- 		goto err5;
+-		debugfs_remove_recursive(debugfs_lookup(dep->name, dwc->root));
++		debugfs_remove_recursive(debugfs_lookup(dep->name,
++				debugfs_lookup(dev_name(dep->dwc->dev),
++					       usb_debug_root)));
+ 		kfree(dep);
  	}
+ }
+@@ -3229,7 +3252,7 @@ static void dwc3_endpoint_interrupt(struct dwc3 *dwc,
  
--	dwc3_gadget_set_speed(dwc->gadget, dwc->maximum_speed);
-+	if (DWC3_IP_IS(DWC32) && dwc->maximum_speed == USB_SPEED_SUPER_PLUS)
-+		dwc3_gadget_set_ssp_rate(dwc->gadget, dwc->max_ssp_rate);
-+	else
-+		dwc3_gadget_set_speed(dwc->gadget, dwc->maximum_speed);
+ static void dwc3_disconnect_gadget(struct dwc3 *dwc)
+ {
+-	if (dwc->gadget_driver && dwc->gadget_driver->disconnect) {
++	if (dwc->async_callbacks && dwc->gadget_driver->disconnect) {
+ 		spin_unlock(&dwc->lock);
+ 		dwc->gadget_driver->disconnect(dwc->gadget);
+ 		spin_lock(&dwc->lock);
+@@ -3238,7 +3261,7 @@ static void dwc3_disconnect_gadget(struct dwc3 *dwc)
  
- 	return 0;
+ static void dwc3_suspend_gadget(struct dwc3 *dwc)
+ {
+-	if (dwc->gadget_driver && dwc->gadget_driver->suspend) {
++	if (dwc->async_callbacks && dwc->gadget_driver->suspend) {
+ 		spin_unlock(&dwc->lock);
+ 		dwc->gadget_driver->suspend(dwc->gadget);
+ 		spin_lock(&dwc->lock);
+@@ -3247,7 +3270,7 @@ static void dwc3_suspend_gadget(struct dwc3 *dwc)
  
+ static void dwc3_resume_gadget(struct dwc3 *dwc)
+ {
+-	if (dwc->gadget_driver && dwc->gadget_driver->resume) {
++	if (dwc->async_callbacks && dwc->gadget_driver->resume) {
+ 		spin_unlock(&dwc->lock);
+ 		dwc->gadget_driver->resume(dwc->gadget);
+ 		spin_lock(&dwc->lock);
+@@ -3259,7 +3282,7 @@ static void dwc3_reset_gadget(struct dwc3 *dwc)
+ 	if (!dwc->gadget_driver)
+ 		return;
+ 
+-	if (dwc->gadget->speed != USB_SPEED_UNKNOWN) {
++	if (dwc->async_callbacks && dwc->gadget->speed != USB_SPEED_UNKNOWN) {
+ 		spin_unlock(&dwc->lock);
+ 		usb_gadget_udc_reset(dwc->gadget, dwc->gadget_driver);
+ 		spin_lock(&dwc->lock);
+@@ -3583,7 +3606,7 @@ static void dwc3_gadget_wakeup_interrupt(struct dwc3 *dwc)
+ 	 * implemented.
+ 	 */
+ 
+-	if (dwc->gadget_driver && dwc->gadget_driver->resume) {
++	if (dwc->async_callbacks && dwc->gadget_driver->resume) {
+ 		spin_unlock(&dwc->lock);
+ 		dwc->gadget_driver->resume(dwc->gadget);
+ 		spin_lock(&dwc->lock);
 -- 
 2.53.0
 
