@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BAE1606A336
-	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2622606A31D
+	for <u-boot@archiver.kernel.org>; Wed, 16 Dec 2026 11:32:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ezuV4wB4;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tkXKkSKo
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NJZrNevs;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MPtXjPnP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0491F60F0B;
-	Wed, 16 Dec 2026 11:32:32 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 65E1D82135;
+	Wed, 16 Dec 2026 11:32:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rYDNdM4GO1yu; Wed, 16 Dec 2026 11:32:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AD17760EBF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420745;
-	b=p9qfdXrhkEk076ugyOaETJHzm2jmW+AbiXN+csK75XznTa51d52hwDTRdaMXBEhCI4GQ
-	 F4pndkBbuQLz1ykQ90eMOvTgQr1NX6UPiIRfE8d8VKR480+shduHf4AAKuVVQnt475ww6
-	 6Mcodnj3qHb/dHWbYCVisGoXOj21mJ3hV4vSkYLbnPgHs/xGo0A3sszzOdoxfDT/qUbNc
-	 e7jmhGVybAfbf8pd6XjFroEDfvHSXs5HCatEPeHY5Wv/iuVqc8pqNHM7EwsDY6c9hhOId
-	 hnEIRfE9DEPrcX8HxhifuusPjtYfVIKlnvBcF/qO7SAhEB3Vk21rpBns+qh25Tysq5g==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5VaMxZuNfena; Wed, 16 Dec 2026 11:32:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2518182157
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797420740;
+	b=FklkJdVPD/P3xwdLA4As2cyLJEcYEw0V/4Ss8z7YJrqpaAC6MWh2OK6AtWMtF+ReSC4V
+	 IlH74FN1cK9HGMByIqxKdut924iSzJ9UJ+dyFG+2H52yU9b3xSbVJlBkX77XGNmzcuKDm
+	 xv0AK/7QQy9ZAhBQB6Jhr5WeQCgnbfrmXNkZ8ijvgwpxQW+/9M3u3UjvBNwk3kUgm2Ek4
+	 6FchTDCXLTERisw8cFbk9Gd+LSuI3BfrYWhUAmw9+TjqNEUQtOvM/OndL5WBwIlZucBVl
+	 yUmCHdw0hg9om9/hLDtPd3/Ga5RkNONJFQSmb1Znkd9nRThyQYEBZcHB8Att0etouFg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797420745;
+	c=relaxed/relaxed; t=1797420740;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,105 +33,107 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=ETKhTye6Ys68kpThf6YPzOkW8RrPsNqqHa77K+Kn6tQ=;
-	b=UMX61C2j6lg9Z/Kx6kOz8uIYuCbmqV2Uvq/814ZGZ3qhG6LP5aqcPgo6KA0S2UMVEiKS
-	 KTZmuKKKsQilTowf5+eJEkuClG+RnE4wWaxZIRDqXJrtmb4qZ0aen2Pd28wZejvuND++V
-	 M7cAIlXicFDIZo7rKSR0tVliFc2Fsh/LjrTBNKks6ej3RXFjdm6OBVNVCYhXu8OBWH7Do
-	 OgjQd8mD18n/OVyP6x60iaLPDkF8KTpoZI1hPy8rIwbBAn2mCtlk3cxAvyi5pIxkNviyM
-	 P5Rt886Vzktb2wjs4zx3EyZkgFYgDRX0ynxhDC7Ih36a+KshByCZDapG1/yWXByOakg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=7v2eYIl3JLTa/G6t0MgsUSqfAoDRndrznilmwjCJOJo=;
+	b=K3K8BE9De4qLBJi96AE7t3acDvo2xUjiKN7AbXe7xwST/jDPMLglCGJb3PqofV3HdvYt
+	 ql2kABLzwMjvGLUdY2C0E54vcxboWteYqrXdf+476dkrJGr66apJRM1fvg8PTErLCOnx6
+	 5CpHK+20PwJ82FaS+Wz46X7dlqXGAmQabN3MHwpfmAcKcOys9ID4OhATurqD+QX8thhO1
+	 ChHrHhtsBD9V1Nwe0wmhxx9F47+ZAwuypJmjoQ9aR3BlZeX3pnF233Fd/rEsVbNbW3Qg7
+	 OpcUeuYSGkklXVLjKkRiLEBEGLFsQYJUdvb9VMTtqFYb7Edpj2WGO/LVjUoNjt14KvA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MPtXjPnP;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797420745;
-	bh=ETKhTye6Ys68kpThf6YPzOkW8RrPsNqqHa77K+Kn6tQ=;
+	d=lists.u-boot-project.org; s=default; t=1797420740;
+	bh=7v2eYIl3JLTa/G6t0MgsUSqfAoDRndrznilmwjCJOJo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ezuV4wB4l/aqhRKYUL0nIPpZtkdJ3i4WgjdJGnCOVwg59aiqWPTprY+wRUa1HuxjL
-	 SKaJsliRGcdnPq9HQaOjkgsG+9j6HVEWbwJCzoytScrI6UObI0qLLigg7LxcySCMsq
-	 YLT+41VmMFlhZSzmwRBUqiBW+RJWeopXTip6JyahBlKJTgWQYeuy8+sYWvtkSFFbrB
-	 MzmQHK5htca699lm+PT5wBiS16P9sgWyWoC8AfwTP9fH3vUtRUA5QQlY4x4hBueVaG
-	 yNQ8gRmBZYFHzReHx0LkqmNQSpsIxcwZ44OiPYxLS5UDOVEstEAo0ERotcJ3B/q7jD
-	 v+PX6dovwkFcw==
+	b=NJZrNevsgVw+UIfuWuGfiQh7qKyghhfRRQrx526DQhr3qVscLwGgdCLaDZHtK5Xto
+	 7s5W6GMeXPExH0ZBjHu2+hSYQnrH+zZCQN0WmU5BfNBW3QuIkB3jVIfNjYGN9yq2Iz
+	 c3EqQRTlvN8K31rlUzC7wmMf8v+buY3ne+rG4otvjRIq3MA94aEk4a6VBHMo5PqUE3
+	 ITAYM/67lbNWerTKS81pxYCPBXTpSiW4/z0e00AojRrGphrKx2/H18ICtMrrU5uGRe
+	 PGDPPByB216YLo90wsGb8tZeFdDsxs255Ui6KuoHxemhcWH3DqrmtiDE93x5TCJVSN
+	 gYk0sFkQO99gw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AD17760EBF;
-	Wed, 16 Dec 2026 11:32:25 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 016AC762
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:41 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 2518182157;
+	Wed, 16 Dec 2026 11:32:20 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id EDA121A6
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id DB72540EDA
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:40 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id D3255820F8
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Pc2BNQc_lxXF for <u-boot@lists.u-boot-project.org>;
- Wed, 16 Dec 2026 09:54:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E7BEA40D2C
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::532"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id n5jnLb6JcN5J for <u-boot@lists.u-boot-project.org>;
+ Wed, 16 Dec 2026 09:54:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BD320820F0
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::52a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::532; helo=mail-ed1-x532.google.com;
+ client-ip=2a00:1450:4864:20::52a; helo=mail-ed1-x52a.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=tkXKkSKo
-Received: from mail-ed1-x532.google.com (mail-ed1-x532.google.com
- [IPv6:2a00:1450:4864:20::532])
- by smtp4.osuosl.org (Postfix) with ESMTPS id E7BEA40D2C
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:38 +0000 (UTC)
-Received: by mail-ed1-x532.google.com with SMTP id
- 4fb4d7f45d1cf-6b8791443e0so237245a12.0
- for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:54:38 -0800 (PST)
+ header.s=google header.b=MPtXjPnP
+Received: from mail-ed1-x52a.google.com (mail-ed1-x52a.google.com
+ [IPv6:2a00:1450:4864:20::52a])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id BD320820F0
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 09:54:32 +0000 (UTC)
+Received: by mail-ed1-x52a.google.com with SMTP id
+ 4fb4d7f45d1cf-6c3c3003d22so251522a12.3
+ for <u-boot@lists.u-boot-project.org>; Wed, 16 Dec 2026 01:54:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797414877; x=1798019677;
+ d=linaro.org; s=google; t=1797414871; x=1798019671;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ETKhTye6Ys68kpThf6YPzOkW8RrPsNqqHa77K+Kn6tQ=;
- b=tkXKkSKo2Q7Eh6/yhhnB6CtZFetOJm0/imviw1VwVzCTzowBuQJ2bVco1sLxMg8mJ9
- AgSsFDFAkd9tVeePok3svr797StSjB0OrcVKR3ajrToIbHwojwqGFo+41uauA0i0vXlN
- ybdq94slCBs1OXiNr/SrItD1efGJk+7dQ+ZiGzMfIpH4Z4sNtrfwEfMb4P+Z84W1P3aB
- YGtpQSicjJw4nGiMqNqU5Bv6AqqWn+Dwa/rnnh53KwMFuPTr7H2ZtTTT1VlHWufkDWB/
- 0s5GarFNnT7iGO2VLGkI1f5/LQcbG6O0FXSmILHfz3Q5tKYHIV3wEWBmiZ5z0szszymO
- WtKA==
+ bh=7v2eYIl3JLTa/G6t0MgsUSqfAoDRndrznilmwjCJOJo=;
+ b=MPtXjPnPs9W5JPlkyf3Al3UP/OrPH4FF8eM9vH/XDuFetEyJppPXMpWYzy0ttTXXaP
+ d7JzHWIVxFbbeRSw2DCTW7+6E0MZcNlT7EW9TIjg7ut1gdAyt0Juh/xLioiD+eNd0p3t
+ 6s8hHvDJlBJj4AwGemG0MXcbJocDOw4aInjEzT5B1dHWB1/uBtc7+qD3AhmBQQxHBg5Y
+ kQOgP4NEmpBN+1CnCtTHpm/xTsugYzxmdB2EdC+1zt5kFloAvQ7yEMSp9fHLqkflnDaM
+ 0ZrTgAiP7g8m0pHnGhxJgZhn4SQEMiK6/XVzA2rTQeybBfKfvzvgTWdHxY7TASURM9+2
+ Vg/g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797414877; x=1798019677;
+ d=1e100.net; s=20260707; t=1797414871; x=1798019671;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ETKhTye6Ys68kpThf6YPzOkW8RrPsNqqHa77K+Kn6tQ=;
- b=n32K+V9PKwDIFK966VYpXuJ2dG5QvwNalCFA/zD9mpiSMOjlsoegO3gadrEltxdjJJ
- unePrEoWhZTs2cVSprBETjOmGYu8W7kK7DSEbt7Z0aHP5KYpdA+r0F6ckVF9mK3aH2M2
- YyThmdxM+dG2x2XAjl4kqjtc2IOXnfzMfpoqGlRG7JsAYBxsXj5HO67f2UXg//ObbIpz
- 0ZM69jqf0iBxz1ZmrE0juzzOQa/W6sJU9XhpZUJwHswudTQU13DhXfu/5CAQWUKqa0e5
- 6e5tF0L8rIN6LH3fY0GD2bvZ1YnuVjoMB+D7Pc7mUTlv+jFfstSGhM+x8n+GVjF4Mrq3
- 7NBA==
-X-Gm-Message-State: AB4q+uGJlm1eLN37OhptQ4bCD/yfwN15kj2wDediPBk28x26gAjcZFwQ
- naTuYWl8XXvZNSwKxPOprJVCjFsN2O0I3gLTv0XHfrMqpIHMwA2PuWq89l1uiccnGIqp5N8Hqys
- CmSNN
-X-Gm-Gg: AZFdTZe8aWRqGCqToUFMqkZE07eUzLaptHZI6LH6sXJIdjP84X4o+zsF335Y3VYUcc/
- oXzV9+lCvwHmYj2ZeOnbrD2FtKmPvhI3lUfiPlk1M1uXROy0xk0fzqiQsB8PwBt1Cd+bUFvtURW
- HjSrv6fqTtqO/59KcmhZm/gtRXGk6UsKB2bp9Puy4GF7+qsbPJjjS/QBDB7lAWGdDuwed2s6+lF
- 6xXdI5G3IMhrRcMeDzfoMZO1y8B7y2IwAgPEaH8homJ3Q/yjtZoIBj6Le/VyKIzhN16+nIEB+aD
- cb9ZUdO/Qg6QIufxTOSdN6cthomZ1kHuNa4Lkai+mtueLtTeE5L5wo8oglF3omt/ot4SRYE6A1O
- /LidU4swpxa0ADw0c7BGc86XJ8vFYw1FV/VblQcY+TQnt+Z23OlKA4lB7PakxhYTiSfo+grvD82
- /pi0+1qyVWibmXBDVzkB5g4/fwX6lrAeqosAjcs1vS4MKsAmKAKRH2kPLrMJ9GMpgbp3wI7gUxP
- EG5tGL/leggBOz/gH7jniee6qwQzjSD58Dkl0S4jF0s+Y2tAaMKEb4563VStqno+tzhqcezH5iq
- jnx+CLrAAqbq836Woacb2RcJ0fxJzjEhTkcwbmO8R5dNyx2bgK/SLzx+Pds/4nf9k/xplPUtGL2
- PVmWN1+nhJS/06LGTT7bmb9aaowB/MT8=
-X-Received: by 2002:a05:6402:c507:10b0:6bc:ab23:7000 with SMTP id
- 4fb4d7f45d1cf-6c92ef24f09mr1482051a12.1.1797414876704; 
- Wed, 16 Dec 2026 01:54:36 -0800 (PST)
+ bh=7v2eYIl3JLTa/G6t0MgsUSqfAoDRndrznilmwjCJOJo=;
+ b=0CljDX6TJSIsNEj9vSh7mitpioAzomi8/FWC5cqGyofgjqbIAMIJJ5BznmeH343sQ2
+ 16pQ6HsPPnZbzXbN4DugNRfcGeK6rbNuwx5vEFlU1NdW2+nu+F22zUoAWdDy46x+I6Xs
+ TEYfRqHlKsxGgAVhbKIAJwDcoW/b9tb7x3XRofsmzZrAfZCuba6sT3wEuPbFplckuGPH
+ uAU+oonV66dPzA3XAgmNVDsNsHjIHeHwyGBnGNHPBBOaT2kheracYOs4+I6Rcgs931Rm
+ 5qjfHw6bSQH81PkAOd5Chp+N56EK4LRx1k6emvoyGsciaD4eJuq0kNITS4Di/H3ZlmDR
+ Omlw==
+X-Gm-Message-State: AB4q+uHVqgbqieVX/eSlxjHjyetuiaWzBGJu4uus23XXyfQaekWrQ7Zj
+ M464mLjeWi7keiMlf6GTp70QkPMnHMgRApNMhl89j8Eh5U9IPkogpDbg3obWwecApva2at9qamU
+ bOJNz
+X-Gm-Gg: AZFdTZcaWxp5lHY84V4KaYoDxag9iJiyn12z4IHys1vx00RbSDOXx1nupwYjp32ejQ4
+ RBAoN4CzuZ7iloxUDxlDWWKlp7p7DuaihbIaov8XEBq0EvXH72MYQ+Pn7GXEP5iIOpD4NhKxAyo
+ 5qwLzyu2UZIJh1QLZkA/eOLjXOmzMZTKcWNx6gTPYlcFymKXo7i0VmjV/kxi7kbyuaYXkpOfTs5
+ IoyvIgLfYFYqcyGfs+q+hKv3hkRN+NvAsSqrfFoPz4aPQipxRs+Pyjgb3ZdAkEYZ7pFDepK4NQu
+ k7kUuOwtI3Gazw5PSwvVKyMCq/Cpoa5ryCV4Pdhv/BSCGImA4fS3+VB/BZh3vhW2hYAY+WsQSGy
+ vqfwV5PdQza6ahTHHs4fZA66e58cOv/XtElXdmEvHSTnYnHgTm6J9jTpahCTCDhUyqoZpNSy36J
+ omNPmIfabuCKCEPNBFouHda9PDrSQcbKCEyHQ+hpdsk8OESS8UHT0H5pFQ0lGU6i2IlPa2S02AI
+ SVORWdLUEq6v26BwkoAVnEOFNyI+loogyGKQqZ2D2mrqH30+6B0fo+H9iTy63fkQDsiepCElYDN
+ +BiEe4g7tYFwAra29bafCZIr+LMb8E8+PMOG9gLeBR1cdaqRqLvzdRZ7Y5z/GPXqKnL1HT1MADO
+ lIcCbEhUYMUyEvhxGzeMFxlnR5hRFC0o=
+X-Received: by 2002:a05:6402:cd4e:b0:6bd:d5f2:74d6 with SMTP id
+ 4fb4d7f45d1cf-6c932b4952emr1512142a12.2.1797414870928; 
+ Wed, 16 Dec 2026 01:54:30 -0800 (PST)
 Received: from monster.taild06a60.ts.net (c-85-229-7-191.bbcust.telenor.se.
  [85.229.7.191]) by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c805650e7asm1596726a12.7.2026.12.16.01.54.35
+ 4fb4d7f45d1cf-6c805650e7asm1596726a12.7.2026.12.16.01.54.29
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 16 Dec 2026 01:54:36 -0800 (PST)
+ Wed, 16 Dec 2026 01:54:30 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
@@ -141,9 +143,9 @@ Cc: marek.vasut@mailbox.org, trini@konsulko.com, ilias.apalodimas@linaro.org,
  love.kumar@amd.com, quentin.schulz@cherry.de, s-vadapalli@ti.com,
  Jens Wiklander <jens.wiklander@linaro.org>,
  Anders Roxell <anders.roxell@linaro.org>
-Subject: [PATCH v13 34/63] usb: dwc3: import from kernel v5.9
-Date: Wed, 16 Dec 2026 10:49:46 +0100
-Message-ID: <20261216095016.1971946-35-anders.roxell@linaro.org>
+Subject: [PATCH v13 30/63] usb: dwc3: import from kernel v5.5
+Date: Wed, 16 Dec 2026 10:49:42 +0100
+Message-ID: <20261216095016.1971946-31-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216095016.1971946-1-anders.roxell@linaro.org>
 References: <20261216095016.1971946-1-anders.roxell@linaro.org>
@@ -169,7 +171,7 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jens Wiklander <jens.wiklander@linaro.org>
 
-Sync Linux kernel dwc3 changes from v5.8 to v5.9.
+Sync Linux kernel dwc3 changes from v5.4 to v5.5.
 
 The following files are preserved across the import:
 Makefile Kconfig dwc3-meson-g12a.c dwc3-meson-gxl.c dwc3-omap.c
@@ -184,467 +186,193 @@ dwc3-rtk.c dwc3-st.c dwc3-xilinx.c host.c trace.c trace.h ulpi.c
 Note that this is a raw import and doesn't build.
 A fixup commit at the end of the series fixes that.
 
-List of commits: git log --oneline v5.8..v5.9
+List of commits: git log --oneline v5.4..v5.5
 Commits imported:
-df561f6688fe treewide: Use fallthrough pseudo-keyword
-bc9a2e226ea9 usb: dwc3: gadget: Handle ZLP for sg requests
-d2ee3ff79e6a usb: dwc3: gadget: Fix handling ZLP
-5d187c0454ef usb: dwc3: gadget: Don't setup more than requested
-f5e46aa4a124 usb: dwc3: gadget: when the started list is empty stop the active xfer
-c5a7092f4015 usb: dwc3: gadget: make starting isoc transfers more robust
-ca14378560db usb: dwc3: gadget: add frame number mask
-10623b879da3 usb: dwc3: Replace HTTP links with HTTPS ones
-62fb45d317c5 USB: ch9: add "USB_" prefix in front of TEST defines
+ea0d762775e2 usb: dwc3: gadget: Fix request complete check
+2d7b78f59e02 usb: dwc3: ep0: Clear started flag on completion
+d3abda5a98a1 usb: dwc3: gadget: Clear started flag for non-IOC
+8c7d4b7b3d43 usb: dwc3: gadget: Fix logical condition
+038761ce68c2 usb: dwc3: debug: Remove newline printout
+9ba3aca8fe82 usb: dwc3: Disable phy suspend after power-on reset
 
 Signed-off-by: Jens Wiklander <jens.wiklander@linaro.org>
+Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 Reviewed-by: Mattijs Korpershoek <mkorpershoek@kernel.org>
 ---
- drivers/usb/dwc3/core.c   |   7 +-
- drivers/usb/dwc3/core.h   |   2 +-
- drivers/usb/dwc3/debug.h  |   2 +-
- drivers/usb/dwc3/ep0.c    |  12 +--
- drivers/usb/dwc3/gadget.c | 149 +++++++++++++++++++++++++++++++-------
- drivers/usb/dwc3/gadget.h |   4 +-
- drivers/usb/dwc3/io.h     |   2 +-
- 7 files changed, 137 insertions(+), 41 deletions(-)
+ drivers/usb/dwc3/core.c   | 37 +++++++++++++++++++++++++++++++++++++
+ drivers/usb/dwc3/debug.h  |  4 ++--
+ drivers/usb/dwc3/ep0.c    |  8 ++++++++
+ drivers/usb/dwc3/gadget.c | 12 +++++++++++-
+ 4 files changed, 58 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
-index 25c686a752b0..2eb34c8b4065 100644
+index 97d6ae3c4df2..f561c6c9e8a9 100644
 --- a/drivers/usb/dwc3/core.c
 +++ b/drivers/usb/dwc3/core.c
-@@ -2,7 +2,7 @@
- /**
-  * core.c - DesignWare USB3 DRD Controller Core file
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-@@ -646,9 +646,8 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
- 			if (!(reg & DWC3_GUSB2PHYCFG_ULPI_UTMI))
- 				break;
- 		}
--		/* FALLTHROUGH */
-+		fallthrough;
- 	case DWC3_GHWPARAMS3_HSPHY_IFC_ULPI:
--		/* FALLTHROUGH */
- 	default:
- 		break;
- 	}
-@@ -1411,7 +1410,7 @@ static void dwc3_check_params(struct dwc3 *dwc)
- 	default:
- 		dev_err(dev, "invalid maximum_speed parameter %d\n",
- 			dwc->maximum_speed);
--		/* fall through */
-+		fallthrough;
- 	case USB_SPEED_UNKNOWN:
- 		/* default to superspeed */
- 		dwc->maximum_speed = USB_SPEED_SUPER;
-diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
-index 013f42a2b5dc..2f04b3e42bf1 100644
---- a/drivers/usb/dwc3/core.h
-+++ b/drivers/usb/dwc3/core.h
-@@ -2,7 +2,7 @@
- /*
-  * core.h - DesignWare USB3 DRD Core Header
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-diff --git a/drivers/usb/dwc3/debug.h b/drivers/usb/dwc3/debug.h
-index d8f600e0e88f..3d16dac4e5cc 100644
---- a/drivers/usb/dwc3/debug.h
-+++ b/drivers/usb/dwc3/debug.h
-@@ -2,7 +2,7 @@
- /**
-  * debug.h - DesignWare USB3 DRD Controller Debug Header
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
-index 6dee4dabc0a4..59f2e8c31bd1 100644
---- a/drivers/usb/dwc3/ep0.c
-+++ b/drivers/usb/dwc3/ep0.c
-@@ -2,7 +2,7 @@
- /*
-  * ep0.c - DesignWare USB3 DRD Controller Endpoint 0 Handling
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-@@ -425,11 +425,11 @@ static int dwc3_ep0_handle_test(struct dwc3 *dwc, enum usb_device_state state,
- 		return -EINVAL;
- 
- 	switch (wIndex >> 8) {
--	case TEST_J:
--	case TEST_K:
--	case TEST_SE0_NAK:
--	case TEST_PACKET:
--	case TEST_FORCE_EN:
-+	case USB_TEST_J:
-+	case USB_TEST_K:
-+	case USB_TEST_SE0_NAK:
-+	case USB_TEST_PACKET:
-+	case USB_TEST_FORCE_ENABLE:
- 		dwc->test_mode_nr = wIndex >> 8;
- 		dwc->test_mode = true;
- 		break;
-diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
-index 80c3ef134e41..c2a0f64f8d1e 100644
---- a/drivers/usb/dwc3/gadget.c
-+++ b/drivers/usb/dwc3/gadget.c
-@@ -2,7 +2,7 @@
- /*
-  * gadget.c - DesignWare USB3 DRD Controller Gadget Framework Link
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-@@ -46,11 +46,11 @@ int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode)
- 	reg &= ~DWC3_DCTL_TSTCTRL_MASK;
- 
- 	switch (mode) {
--	case TEST_J:
--	case TEST_K:
--	case TEST_SE0_NAK:
--	case TEST_PACKET:
--	case TEST_FORCE_EN:
-+	case USB_TEST_J:
-+	case USB_TEST_K:
-+	case USB_TEST_SE0_NAK:
-+	case USB_TEST_PACKET:
-+	case USB_TEST_FORCE_ENABLE:
- 		reg |= mode << 1;
- 		break;
- 	default:
-@@ -1054,27 +1054,25 @@ static void __dwc3_prepare_one_trb(struct dwc3_ep *dep, struct dwc3_trb *trb,
-  * dwc3_prepare_one_trb - setup one TRB from one request
-  * @dep: endpoint for which this request is prepared
-  * @req: dwc3_request pointer
-+ * @trb_length: buffer size of the TRB
-  * @chain: should this TRB be chained to the next?
-  * @node: only for isochronous endpoints. First TRB needs different type.
+@@ -566,8 +566,11 @@ static int dwc3_core_ulpi_init(struct dwc3 *dwc)
   */
- static void dwc3_prepare_one_trb(struct dwc3_ep *dep,
--		struct dwc3_request *req, unsigned chain, unsigned node)
-+		struct dwc3_request *req, unsigned int trb_length,
-+		unsigned chain, unsigned node)
+ static int dwc3_phy_setup(struct dwc3 *dwc)
  {
- 	struct dwc3_trb		*trb;
--	unsigned int		length;
- 	dma_addr_t		dma;
- 	unsigned		stream_id = req->request.stream_id;
- 	unsigned		short_not_ok = req->request.short_not_ok;
- 	unsigned		no_interrupt = req->request.no_interrupt;
- 	unsigned		is_last = req->request.is_last;
++	unsigned int hw_mode;
+ 	u32 reg;
  
--	if (req->request.num_sgs > 0) {
--		length = sg_dma_len(req->start_sg);
-+	if (req->request.num_sgs > 0)
- 		dma = sg_dma_address(req->start_sg);
--	} else {
--		length = req->request.length;
-+	else
- 		dma = req->request.dma;
--	}
++	hw_mode = DWC3_GHWPARAMS0_MODE(dwc->hwparams.hwparams0);
++
+ 	reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
  
- 	trb = &dep->trb_pool[dep->trb_enqueue];
- 
-@@ -1086,7 +1084,7 @@ static void dwc3_prepare_one_trb(struct dwc3_ep *dep,
- 
- 	req->num_trbs++;
- 
--	__dwc3_prepare_one_trb(dep, trb, dma, length, chain, node,
-+	__dwc3_prepare_one_trb(dep, trb, dma, trb_length, chain, node,
- 			stream_id, short_not_ok, no_interrupt, is_last);
- }
- 
-@@ -1096,16 +1094,27 @@ static void dwc3_prepare_one_trb_sg(struct dwc3_ep *dep,
- 	struct scatterlist *sg = req->start_sg;
- 	struct scatterlist *s;
- 	int		i;
--
-+	unsigned int length = req->request.length;
- 	unsigned int remaining = req->request.num_mapped_sgs
- 		- req->num_queued_sgs;
+ 	/*
+@@ -585,6 +588,14 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
+ 	if (dwc->revision > DWC3_REVISION_194A)
+ 		reg |= DWC3_GUSB3PIPECTL_SUSPHY;
  
 +	/*
-+	 * If we resume preparing the request, then get the remaining length of
-+	 * the request and resume where we left off.
++	 * For DRD controllers, GUSB3PIPECTL.SUSPENDENABLE must be cleared after
++	 * power-on reset, and it can be set after core initialization, which is
++	 * after device soft-reset during initialization.
 +	 */
-+	for_each_sg(req->request.sg, s, req->num_queued_sgs, i)
-+		length -= sg_dma_len(s);
++	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD)
++		reg &= ~DWC3_GUSB3PIPECTL_SUSPHY;
 +
- 	for_each_sg(sg, s, remaining, i) {
--		unsigned int length = req->request.length;
- 		unsigned int maxp = usb_endpoint_maxp(dep->endpoint.desc);
- 		unsigned int rem = length % maxp;
-+		unsigned int trb_length;
- 		unsigned chain = true;
+ 	if (dwc->u2ss_inp3_quirk)
+ 		reg |= DWC3_GUSB3PIPECTL_U2SSINP3OK;
  
-+		trb_length = min_t(unsigned int, length, sg_dma_len(s));
+@@ -668,6 +679,14 @@ static int dwc3_phy_setup(struct dwc3 *dwc)
+ 	if (dwc->revision > DWC3_REVISION_194A)
+ 		reg |= DWC3_GUSB2PHYCFG_SUSPHY;
+ 
++	/*
++	 * For DRD controllers, GUSB2PHYCFG.SUSPHY must be cleared after
++	 * power-on reset, and it can be set after core initialization, which is
++	 * after device soft-reset during initialization.
++	 */
++	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD)
++		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
 +
-+		length -= trb_length;
+ 	if (dwc->dis_u2_susphy_quirk)
+ 		reg &= ~DWC3_GUSB2PHYCFG_SUSPHY;
+ 
+@@ -902,9 +921,12 @@ static void dwc3_set_incr_burst_type(struct dwc3 *dwc)
+  */
+ static int dwc3_core_init(struct dwc3 *dwc)
+ {
++	unsigned int		hw_mode;
+ 	u32			reg;
+ 	int			ret;
+ 
++	hw_mode = DWC3_GHWPARAMS0_MODE(dwc->hwparams.hwparams0);
 +
- 		/*
- 		 * IOMMU driver is coalescing the list of sgs which shares a
- 		 * page boundary into one and giving it to USB driver. With
-@@ -1113,7 +1122,7 @@ static void dwc3_prepare_one_trb_sg(struct dwc3_ep *dep,
- 		 * sgs passed. So mark the chain bit to false if it isthe last
- 		 * mapped sg.
- 		 */
--		if (i == remaining - 1)
-+		if ((i == remaining - 1) || !length)
- 			chain = false;
+ 	/*
+ 	 * Write Linux Version Code to our GUID register so it's easy to figure
+ 	 * out which kernel version a bug was found.
+@@ -940,6 +962,21 @@ static int dwc3_core_init(struct dwc3 *dwc)
+ 	if (ret)
+ 		goto err0a;
  
- 		if (rem && usb_endpoint_dir_out(dep->endpoint.desc) && !chain) {
-@@ -1123,7 +1132,7 @@ static void dwc3_prepare_one_trb_sg(struct dwc3_ep *dep,
- 			req->needs_extra_trb = true;
- 
- 			/* prepare normal TRB */
--			dwc3_prepare_one_trb(dep, req, true, i);
-+			dwc3_prepare_one_trb(dep, req, trb_length, true, i);
- 
- 			/* Now prepare one extra TRB to align transfer size */
- 			trb = &dep->trb_pool[dep->trb_enqueue];
-@@ -1134,8 +1143,39 @@ static void dwc3_prepare_one_trb_sg(struct dwc3_ep *dep,
- 					req->request.short_not_ok,
- 					req->request.no_interrupt,
- 					req->request.is_last);
-+		} else if (req->request.zero && req->request.length &&
-+			   !usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
-+			   !rem && !chain) {
-+			struct dwc3	*dwc = dep->dwc;
-+			struct dwc3_trb	*trb;
-+
-+			req->needs_extra_trb = true;
-+
-+			/* Prepare normal TRB */
-+			dwc3_prepare_one_trb(dep, req, trb_length, true, i);
-+
-+			/* Prepare one extra TRB to handle ZLP */
-+			trb = &dep->trb_pool[dep->trb_enqueue];
-+			req->num_trbs++;
-+			__dwc3_prepare_one_trb(dep, trb, dwc->bounce_addr, 0,
-+					       !req->direction, 1,
-+					       req->request.stream_id,
-+					       req->request.short_not_ok,
-+					       req->request.no_interrupt,
-+					       req->request.is_last);
-+
-+			/* Prepare one more TRB to handle MPS alignment */
-+			if (!req->direction) {
-+				trb = &dep->trb_pool[dep->trb_enqueue];
-+				req->num_trbs++;
-+				__dwc3_prepare_one_trb(dep, trb, dwc->bounce_addr, maxp,
-+						       false, 1, req->request.stream_id,
-+						       req->request.short_not_ok,
-+						       req->request.no_interrupt,
-+						       req->request.is_last);
-+			}
- 		} else {
--			dwc3_prepare_one_trb(dep, req, chain, i);
-+			dwc3_prepare_one_trb(dep, req, trb_length, chain, i);
- 		}
- 
- 		/*
-@@ -1150,6 +1190,16 @@ static void dwc3_prepare_one_trb_sg(struct dwc3_ep *dep,
- 
- 		req->num_queued_sgs++;
- 
-+		/*
-+		 * The number of pending SG entries may not correspond to the
-+		 * number of mapped SG entries. If all the data are queued, then
-+		 * don't include unused SG entries.
-+		 */
-+		if (length == 0) {
-+			req->num_pending_sgs -= req->request.num_mapped_sgs - req->num_queued_sgs;
-+			break;
++	if (hw_mode == DWC3_GHWPARAMS0_MODE_DRD &&
++	    dwc->revision > DWC3_REVISION_194A) {
++		if (!dwc->dis_u3_susphy_quirk) {
++			reg = dwc3_readl(dwc->regs, DWC3_GUSB3PIPECTL(0));
++			reg |= DWC3_GUSB3PIPECTL_SUSPHY;
++			dwc3_writel(dwc->regs, DWC3_GUSB3PIPECTL(0), reg);
 +		}
 +
- 		if (!dwc3_calc_trbs_left(dep))
- 			break;
- 	}
-@@ -1169,7 +1219,7 @@ static void dwc3_prepare_one_trb_linear(struct dwc3_ep *dep,
- 		req->needs_extra_trb = true;
- 
- 		/* prepare normal TRB */
--		dwc3_prepare_one_trb(dep, req, true, 0);
-+		dwc3_prepare_one_trb(dep, req, length, true, 0);
- 
- 		/* Now prepare one extra TRB to align transfer size */
- 		trb = &dep->trb_pool[dep->trb_enqueue];
-@@ -1180,6 +1230,7 @@ static void dwc3_prepare_one_trb_linear(struct dwc3_ep *dep,
- 				req->request.no_interrupt,
- 				req->request.is_last);
- 	} else if (req->request.zero && req->request.length &&
-+		   !usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
- 		   (IS_ALIGNED(req->request.length, maxp))) {
- 		struct dwc3	*dwc = dep->dwc;
- 		struct dwc3_trb	*trb;
-@@ -1187,18 +1238,29 @@ static void dwc3_prepare_one_trb_linear(struct dwc3_ep *dep,
- 		req->needs_extra_trb = true;
- 
- 		/* prepare normal TRB */
--		dwc3_prepare_one_trb(dep, req, true, 0);
-+		dwc3_prepare_one_trb(dep, req, length, true, 0);
- 
--		/* Now prepare one extra TRB to handle ZLP */
-+		/* Prepare one extra TRB to handle ZLP */
- 		trb = &dep->trb_pool[dep->trb_enqueue];
- 		req->num_trbs++;
- 		__dwc3_prepare_one_trb(dep, trb, dwc->bounce_addr, 0,
--				false, 1, req->request.stream_id,
-+				!req->direction, 1, req->request.stream_id,
- 				req->request.short_not_ok,
- 				req->request.no_interrupt,
- 				req->request.is_last);
-+
-+		/* Prepare one more TRB to handle MPS alignment for OUT */
-+		if (!req->direction) {
-+			trb = &dep->trb_pool[dep->trb_enqueue];
-+			req->num_trbs++;
-+			__dwc3_prepare_one_trb(dep, trb, dwc->bounce_addr, maxp,
-+					       false, 1, req->request.stream_id,
-+					       req->request.short_not_ok,
-+					       req->request.no_interrupt,
-+					       req->request.is_last);
++		if (!dwc->dis_u2_susphy_quirk) {
++			reg = dwc3_readl(dwc->regs, DWC3_GUSB2PHYCFG(0));
++			reg |= DWC3_GUSB2PHYCFG_SUSPHY;
++			dwc3_writel(dwc->regs, DWC3_GUSB2PHYCFG(0), reg);
 +		}
- 	} else {
--		dwc3_prepare_one_trb(dep, req, false, 0);
-+		dwc3_prepare_one_trb(dep, req, length, false, 0);
++	}
++
+ 	dwc3_core_setup_global_control(dwc);
+ 	dwc3_core_num_eps(dwc);
+ 
+diff --git a/drivers/usb/dwc3/debug.h b/drivers/usb/dwc3/debug.h
+index 9baabed87d61..e56beb9d1e36 100644
+--- a/drivers/usb/dwc3/debug.h
++++ b/drivers/usb/dwc3/debug.h
+@@ -112,7 +112,7 @@ dwc3_gadget_link_string(enum dwc3_link_state link_state)
+ 	case DWC3_LINK_STATE_RESUME:
+ 		return "Resume";
+ 	default:
+-		return "UNKNOWN link state\n";
++		return "UNKNOWN link state";
  	}
  }
  
-@@ -1403,7 +1465,7 @@ static int dwc3_gadget_start_isoc_quirk(struct dwc3_ep *dep)
- 		 * Check if we can start isoc transfer on the next interval or
- 		 * 4 uframes in the future with BIT[15:14] as dep->combo_num
- 		 */
--		test_frame_number = dep->frame_number & 0x3fff;
-+		test_frame_number = dep->frame_number & DWC3_FRNUMBER_MASK;
- 		test_frame_number |= dep->combo_num << 14;
- 		test_frame_number += max_t(u32, 4, dep->interval);
+@@ -141,7 +141,7 @@ dwc3_gadget_hs_link_string(enum dwc3_link_state link_state)
+ 	case DWC3_LINK_STATE_RESUME:
+ 		return "Resume";
+ 	default:
+-		return "UNKNOWN link state\n";
++		return "UNKNOWN link state";
+ 	}
+ }
  
-@@ -1450,7 +1512,7 @@ static int dwc3_gadget_start_isoc_quirk(struct dwc3_ep *dep)
- 	else if (test0 && test1)
- 		dep->combo_num = 0;
- 
--	dep->frame_number &= 0x3fff;
-+	dep->frame_number &= DWC3_FRNUMBER_MASK;
- 	dep->frame_number |= dep->combo_num << 14;
- 	dep->frame_number += max_t(u32, 4, dep->interval);
- 
-@@ -1463,6 +1525,7 @@ static int dwc3_gadget_start_isoc_quirk(struct dwc3_ep *dep)
- 
- static int __dwc3_gadget_start_isoc(struct dwc3_ep *dep)
+diff --git a/drivers/usb/dwc3/ep0.c b/drivers/usb/dwc3/ep0.c
+index 3996b9c4ff8d..fd1b100d2927 100644
+--- a/drivers/usb/dwc3/ep0.c
++++ b/drivers/usb/dwc3/ep0.c
+@@ -1117,6 +1117,9 @@ static void dwc3_ep0_xfernotready(struct dwc3 *dwc,
+ void dwc3_ep0_interrupt(struct dwc3 *dwc,
+ 		const struct dwc3_event_depevt *event)
  {
-+	const struct usb_endpoint_descriptor *desc = dep->endpoint.desc;
- 	struct dwc3 *dwc = dep->dwc;
- 	int ret;
- 	int i;
-@@ -1480,6 +1543,27 @@ static int __dwc3_gadget_start_isoc(struct dwc3_ep *dep)
- 			return dwc3_gadget_start_isoc_quirk(dep);
++	struct dwc3_ep	*dep = dwc->eps[event->endpoint_number];
++	u8		cmd;
++
+ 	switch (event->endpoint_event) {
+ 	case DWC3_DEPEVT_XFERCOMPLETE:
+ 		dwc3_ep0_xfer_complete(dwc, event);
+@@ -1129,7 +1132,12 @@ void dwc3_ep0_interrupt(struct dwc3 *dwc,
+ 	case DWC3_DEPEVT_XFERINPROGRESS:
+ 	case DWC3_DEPEVT_RXTXFIFOEVT:
+ 	case DWC3_DEPEVT_STREAMEVT:
++		break;
+ 	case DWC3_DEPEVT_EPCMDCMPLT:
++		cmd = DEPEVT_PARAMETER_CMD(event->parameters);
++
++		if (cmd == DWC3_DEPCMD_ENDTRANSFER)
++			dep->flags &= ~DWC3_EP_TRANSFER_STARTED;
+ 		break;
  	}
+ }
+diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+index a9aba716bf80..154f3f3e8cff 100644
+--- a/drivers/usb/dwc3/gadget.c
++++ b/drivers/usb/dwc3/gadget.c
+@@ -2467,6 +2467,13 @@ static int dwc3_gadget_ep_reclaim_trb_linear(struct dwc3_ep *dep,
  
-+	if (desc->bInterval <= 14 &&
-+	    dwc->gadget.speed >= USB_SPEED_HIGH) {
-+		u32 frame = __dwc3_gadget_get_frame(dwc);
-+		bool rollover = frame <
-+				(dep->frame_number & DWC3_FRNUMBER_MASK);
+ static bool dwc3_gadget_ep_request_completed(struct dwc3_request *req)
+ {
++	/*
++	 * For OUT direction, host may send less than the setup
++	 * length. Return true for all OUT requests.
++	 */
++	if (!req->direction)
++		return true;
 +
-+		/*
-+		 * frame_number is set from XferNotReady and may be already
-+		 * out of date. DSTS only provides the lower 14 bit of the
-+		 * current frame number. So add the upper two bits of
-+		 * frame_number and handle a possible rollover.
-+		 * This will provide the correct frame_number unless more than
-+		 * rollover has happened since XferNotReady.
-+		 */
-+
-+		dep->frame_number = (dep->frame_number & ~DWC3_FRNUMBER_MASK) |
-+				     frame;
-+		if (rollover)
-+			dep->frame_number += BIT(14);
-+	}
-+
- 	for (i = 0; i < DWC3_ISOC_MAX_RETRIES; i++) {
- 		dep->frame_number = DWC3_ALIGN_FRAME(dep, i + 1);
+ 	return req->request.actual == req->request.length;
+ }
  
-@@ -2649,8 +2733,17 @@ static int dwc3_gadget_ep_cleanup_completed_request(struct dwc3_ep *dep,
- 				status);
+@@ -2491,7 +2498,7 @@ static int dwc3_gadget_ep_cleanup_completed_request(struct dwc3_ep *dep,
  
- 	if (req->needs_extra_trb) {
-+		unsigned int maxp = usb_endpoint_maxp(dep->endpoint.desc);
-+
- 		ret = dwc3_gadget_ep_reclaim_trb_linear(dep, req, event,
- 				status);
-+
-+		/* Reclaim MPS padding TRB for ZLP */
-+		if (!req->direction && req->request.zero && req->request.length &&
-+		    !usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
-+		    (IS_ALIGNED(req->request.length, maxp)))
-+			ret = dwc3_gadget_ep_reclaim_trb_linear(dep, req, event, status);
-+
- 		req->needs_extra_trb = false;
- 	}
+ 	req->request.actual = req->request.length - req->remaining;
  
-@@ -2716,7 +2809,9 @@ static bool dwc3_gadget_endpoint_trbs_complete(struct dwc3_ep *dep,
- 	if (dep->flags & DWC3_EP_END_TRANSFER_PENDING)
+-	if (!dwc3_gadget_ep_request_completed(req) &&
++	if (!dwc3_gadget_ep_request_completed(req) ||
+ 			req->num_pending_sgs) {
+ 		__dwc3_gadget_kick_transfer(dep);
  		goto out;
+@@ -2719,6 +2726,9 @@ static void dwc3_stop_active_transfer(struct dwc3_ep *dep, bool force,
+ 	WARN_ON_ONCE(ret);
+ 	dep->resource_index = 0;
  
--	if (status == -EXDEV && list_empty(&dep->started_list))
-+	if (usb_endpoint_xfer_isoc(dep->endpoint.desc) &&
-+		list_empty(&dep->started_list) &&
-+		(list_empty(&dep->pending_list) || status == -EXDEV))
- 		dwc3_stop_active_transfer(dep, true, true);
- 	else if (dwc3_gadget_ep_should_continue(dep))
- 		if (__dwc3_gadget_kick_transfer(dep) == 0)
-diff --git a/drivers/usb/dwc3/gadget.h b/drivers/usb/dwc3/gadget.h
-index 24dca3872022..bd85eb7fa9ef 100644
---- a/drivers/usb/dwc3/gadget.h
-+++ b/drivers/usb/dwc3/gadget.h
-@@ -2,7 +2,7 @@
- /*
-  * gadget.h - DesignWare USB3 DRD Gadget Header
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-@@ -54,6 +54,8 @@ struct dwc3;
- /* U2 Device exit Latency */
- #define DWC3_DEFAULT_U2_DEV_EXIT_LAT	0x1FF	/* Less then 511 microsec */
- 
-+/* Frame/Microframe Number Mask */
-+#define DWC3_FRNUMBER_MASK		0x3fff
- /* -------------------------------------------------------------------------- */
- 
- #define to_dwc3_request(r)	(container_of(r, struct dwc3_request, request))
-diff --git a/drivers/usb/dwc3/io.h b/drivers/usb/dwc3/io.h
-index 9bbe5d4bf076..76b73b116862 100644
---- a/drivers/usb/dwc3/io.h
-+++ b/drivers/usb/dwc3/io.h
-@@ -2,7 +2,7 @@
- /**
-  * io.h - DesignWare USB3 DRD IO Header
-  *
-- * Copyright (C) 2010-2011 Texas Instruments Incorporated - http://www.ti.com
-+ * Copyright (C) 2010-2011 Texas Instruments Incorporated - https://www.ti.com
-  *
-  * Authors: Felipe Balbi <balbi@ti.com>,
-  *	    Sebastian Andrzej Siewior <bigeasy@linutronix.de>
++	if (!interrupt)
++		dep->flags &= ~DWC3_EP_TRANSFER_STARTED;
++
+ 	if (dwc3_is_usb31(dwc) || dwc->revision < DWC3_REVISION_310A)
+ 		udelay(100);
+ }
 -- 
 2.53.0
 
