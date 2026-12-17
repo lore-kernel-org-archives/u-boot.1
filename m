@@ -2,147 +2,156 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1441F606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:35:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B3C4606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=FKZNphn+;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=c/R2Xwvz
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qnv6j5+p;
+	dkim=pass (2048-bit key, unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=CdOmuBUc
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D70CE4125F;
-	Thu, 17 Dec 2026 13:35:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DB9404125C;
+	Thu, 17 Dec 2026 13:35:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z_kPi2qxr1Am; Thu, 17 Dec 2026 13:34:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 32946411B0
+ id DOpKZlVJ4e1v; Thu, 17 Dec 2026 13:35:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2EC5341256
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514474;
-	b=Mkf1+CCDLVQqqFGZ+CLOXWAwp1X89MJ+iAmbMh3C5+P8YArnzk0J8Frnmlx59b9C0zjn
-	 MVAE9VYoGVVJ1J23svvzDWYuJWvY0cFPUoihr2U2E/38BPUtny3euQHqwXhbsIhvb0vA5
-	 9m8Cu91ZoFZqwm4pfFrgOBC8GqgovGzqRCUXkJjWDFNqptq4HQ9eNbuSPcxIHJN9/QeeL
-	 6soNdHEJDf236a3idazjSw64X6hIYaZKxaH/E6lcYew93VuGuMw1eMHaMrLLeq4Htmp62
-	 AZOXZRRSr3xGvHdKof42qCgh7Qp60LKlHOFlu1g2VZ3CkVl96KHtzZS4rjuMfUZl0Qw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514477;
+	b=S08i5RDNQIFIGn2gEoF2AZ9Rnp6TpW9bvzUbLb2olpvbliSfYETOSKrEuDbuoCgAfG1A
+	 /IFwtcP8LyKhAa49MXRovi/mZexNNXKp8PaA0/XzmufreYmCzfUM4OCkm0VpfHefCAmRq
+	 ARS0QNZ+h3dIRAktx/pwlotf/PUkqkSmfScZHqyG4/Crx4rhhOExeknh5IdINVdH19WQ/
+	 TVADBRo5j99+3iWSGNADU/KuJOnJHO/jzAfHUDL1NLp/ds0rmpHRPbh8+cHTCH/JCOFeY
+	 XaX5hKhh2vDqabQ9iPCWD8TmFFRrE7Iv8G2VdHstOl5CkJRo4hDgczogkeyLMGzgS3Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514474;
+	c=relaxed/relaxed; t=1797514477;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=MfeFkQZ5Z0rz5bMzzrhkdqFazlDRsLFScEFsU2OmsYc=;
-	b=Atmmm1cLEM3lsNZi0Sn5/n2+fqqsWAJied1lbOaRivy5CQSHIFXtF9pv/M1FY/0/8MAD
-	 BiJDuFkZvjwTrVAD7uwT8AGZqg0aLdI5PF0WLWsI/xdyZTtMQJAUrcPEQBqeVfdRqwe3u
-	 5qwa8cR6cnfJz7/3NWD2aPbQCJGWPNokx/3CBlwPmuEDPqGXZwiszEuDk6YbRupjFFVXR
-	 RJaPz/sJl2LlXmmoM2Y+eQO81hAQ0RYHNe1sA7qZ82N06uOhATGnE8SjFbsutBrvYe6gf
-	 c/5HwtT6GWoWw7iOBbT9lL5w7u9qYKUFQ7JQ+N2pLkBcC2TDg3qAOV4akiA6MbOfGoA==
+	bh=KDygQI2f35fEAWWPWmX0FLZckQIewlnexNhviyXqSFY=;
+	b=CW09McpBM+mpIaBGth7Kx9plvQK5YGX8U1J9ZiK2EcPnnHZaP5wj/Bs7mqkZwQ2dQhtu
+	 PpZqYK7RI+6H856YNW8RdCiqgAQkkz/ckK/PK0QlOANi1mEcD/dcItvIaIo3pNMcjTZ/d
+	 jhbBwYskX2itIo50uxouVA1TGP/rdY9br4VwA8XOYANCVjHv3Ic/u5LorQamzT0VFdxsd
+	 Dy6gg0EErOjQmH/sWwgxkMeekcc7L0OFCvgjmVmHClvhZwP1/U4J3vhlWvj3bSfWAQjUl
+	 HWz22Dksezm2FiJ2r5YvGbYIQLhNV/4FKPeX04GTAaqwpLJs+TGsWnIrMYClodoXqHw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514474;
-	bh=MfeFkQZ5Z0rz5bMzzrhkdqFazlDRsLFScEFsU2OmsYc=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=FKZNphn+zFekGFm9wvnOCkcVFgUHX4jtPKr1Masd0v+kIlJ4Ab3QCB3VfUYWWJqc9
-	 lrEBKkr+hLGkzPpnFrj+gKTydqzn/6YPVC2PGIouMWq9p3JjoZqs8JF7//2a24FHkd
-	 xgEsx+WifppDvcHro1dJzLPoQidwrHqM7PgiD9GWOYyTMADse0wnvhsmb5KEBBxyXl
-	 iGZPtOyiHADF0/+GGsCK1JvPaXTQ8NHUXKpe4M3n4AcryrH+kefJlsneIU1G4onuJH
-	 tuVGzO89y1zBXBXxtCjXV5+l57cfF3kIUCpW/osWkYTqx9QyaFKMtRbIxFAoao9B7U
-	 BC4rDnOqhXfPg==
+	d=lists.u-boot-project.org; s=default; t=1797514477;
+	bh=KDygQI2f35fEAWWPWmX0FLZckQIewlnexNhviyXqSFY=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=qnv6j5+pRnrEMcoqI3SeKWSp1Ue2NlFcARQPItWhQmlkQAt4T0Sr0xpUKfrZ/qm0M
+	 TmtsauCkDTxbLEwNDtm/lMRlTcU+DNgLT8WURUKU4fHXx8uQyuYmQFy1gumkYscDP8
+	 Q3tJ4qjPaS/6g2qHnve3F/lTjgK3HyTJgiONujRh6bKMdzrrLh01NR9kXIr0dnT8s0
+	 UW2XQXDW4eIi/3RwT6eKGcm7B2/9x3shjTR4Y68UTdQy/klQ4EeHecqwZf/7uon1RU
+	 B6gKMIbLB+dSqeLxKDHwZpspSwKJp31UQb+uUDVaKugbTqgf1cD0EXGBMQQbwnUZe4
+	 8FhjNJfMmCbvA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 32946411B0;
-	Thu, 17 Dec 2026 13:34:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2EC5341256;
+	Thu, 17 Dec 2026 13:34:37 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id A9CCBE5C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:07:48 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 03C5BD3
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:34:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8FCDA60650
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:07:48 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 01C6D60F33
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:34:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5aPfhT_9fBKj for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 03:07:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 570F7605F4
+ id uWAEj6BOmQ3H for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 13:34:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C86C160F2D
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::62d"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
+ envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=54.254.200.128
-X-Greylist: delayed 389 seconds by postgrey-1.37 at util1.osuosl.org;
- Thu, 17 Dec 2026 03:07:46 UTC
-Authentication-Results: smtp3.osuosl.org; dmarc=none (p=none dis=none)
- header.from=linux.spacemit.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com
- header.a=rsa-sha256 header.s=mxsw2412 header.b=c/R2Xwvz
-Received-SPF: Pass (sender SPF authorized) identity=helo;
- client-ip=54.254.200.128; helo=smtpbgsg2.qq.com;
- envelope-from=goumin@linux.spacemit.com; receiver=<UNKNOWN> 
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 570F7605F4
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:07:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
- s=mxsw2412; t=1797476842;
- bh=MfeFkQZ5Z0rz5bMzzrhkdqFazlDRsLFScEFsU2OmsYc=;
- h=From:To:Subject:Date:Message-ID:MIME-Version;
- b=c/R2XwvzAxFZzE5A8rDkF4IIzGRHmUX0TI7d079wVpuvrQ/ry2ZECMu6bBkZ981gc
- 5msiw6shEPtF05bc3zufOnvYpvTs/yZ4Gpbq4EtBxTYj1xRTwyIaUk1dCklFxFV2bo
- dJ/RNL7ZX71gk25HqGWPQA00SN2IqbMT53Z/Rb2c=
-X-QQ-mid: esmtpsz11t1797476360t292c4aa4
-X-QQ-Originating-IP: cWM5BjbXpF85ROaxnIQ8fjn/sUZPc+biM/I306Jl3q0=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
- by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 17 Dec 2026 10:59:17 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 12233702445988840371
-EX-QQ-RecipientCnt: 19
-From: Gou Min <goumin@linux.spacemit.com>
-To: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
- Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Lukasz Majewski <lukma@nabladev.com>, Tim Ouyang <tim609@andestech.com>,
- Leo Liang <leo.liang@sifive.com>
-Cc: Yao Zi <me@ziyao.cc>, Eric Chung <eric.chung@riscstar.com>,
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, E Shattow <e@freeshell.de>,
- Dave Klotz <DaveWK225@protonmail.com>, Inochi Amaoto <inochiama@gmail.com>,
- Jennifer Berringer <jberring@redhat.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Junhui Liu <junhui.liu@pigmoral.tech>, Gou Min <goumin@linux.spacemit.com>
-Subject: [PATCH 0/8] Add SpacemiT K3 PCIe and Combo PHY support
-Date: Thu, 17 Dec 2026 10:59:17 +0800
-Message-ID: <275CB84675F30260+20261217025917.2239607-1-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
+ dmarc=pass (p=reject dis=none) header.from=sartura.hr
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256
+ header.s=sartura header.b=CdOmuBUc
+Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
+ [IPv6:2a00:1450:4864:20::62d])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C86C160F2D
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:34:18 +0000 (UTC)
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c553eed3da8so111648966b.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 05:34:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sartura.hr; s=sartura; t=1797514456; x=1798119256;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=KDygQI2f35fEAWWPWmX0FLZckQIewlnexNhviyXqSFY=;
+ b=CdOmuBUcnaJ8eb7mrRXNehOpRuCgHhsqkAfIJjmSuH88LZSXXu6aWLbOSMn6dbzFIa
+ 1Bi/CXDDPuV9vCZgW8lxo7iijimInSYihxg+I4fgflEy70/LH9x65u5exPZKNkYgLNqT
+ jNCI/WbUKnpwjsC3xTVAHJ6I414TYf9TQq0W7Mrv9mjvYcbcKhuo0W+lEEpW1V3bOCiz
+ 1orxv7wvu4trmQ6wyHIkSa4c39CbmkJZtxB/mGhJF1By7Mga+NmtYC/JvHZcFIqwTO7y
+ Wrbv1kVDIlfd6dDPG8XfIKGr2gx5A+GLqwdArb517uDHrDLNxBuPAAjBVNbnhE5DX+La
+ NGfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797514456; x=1798119256;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=KDygQI2f35fEAWWPWmX0FLZckQIewlnexNhviyXqSFY=;
+ b=2LcHKMtVWXvt0mLOj7shqcVpNXPNmOSvJhsB/4Q52wVs+1YnJAehQq/vQnbzyAEz84
+ Cd3UyG47d+6+4LtBz+hUbKjj0djtbh17tS3FxuFLu5Jv6NDraLxJNnwBFJwrwxAq+PlV
+ xY+sWUJdTkuTAQ+3VXTar5kccOv/rigmUSrdIOMS8FpwfKmeGYHplnFTWTL1m4/itJ+b
+ LHHpUqhqBXyzzrrcMlY5I4YkgJMnvL8LlWSVJob07RxpxaWzvzesHi9gyIpCnJlR0orQ
+ l3rqjUhuvEMmW9vS91MwTtyYTWdDMDT2sXAw1hZ6F9qfe+umBtYPkIxqTku1cjUGuj/s
+ sFAw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFUg0gG77/ZukPvS4BIgW7KpMa6ViqPAZFVmxLlWTIIOn9DURK+zZjzcAHXssscuTffOmgvJi4=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uELYLba5L406oEMJDFpA1nGxCBLYVt3bvnvjsaPTEsbE+SBimiK
+ kW66Ell3ixXz6d/1dnDyAdJIogYj7ZOx1RH4LMzn2cqEOdSbdxTL5BBPLuBanyRWa88s7KS8kjx
+ FyrnaOwhBo15s99BFi18u5UG9By00YSXQHEdQfx5gog==
+X-Gm-Gg: AZFdTZctMaYHjA3ziIUzmm0gWoZDWM/AaVFmJYkC0y9KWDs5ZPvtjPyrLjg72FGctt2
+ V/AnVvVSjyoYKGm6SJ8BsHaRS59zqi8lC8KKJfG6e1/5YV5MmUnrkP3B/4UsVIRj/o+gatJXL4E
+ kp1WFnjFTl0aVHsiF3+xXKw0Ftv7h5zUpEg+DU7ldWpmGEhDxjyymULr9QjQdpf854xkJZGHUQA
+ vS7/GllbytVWATDmFkCmHIZn9KyQgR21WUXxzn2E5ipErp0vhBbFtDoK6xvn4vIjTJNMlu30zNE
+ hGU0y0H5pKZAqncAZj+g9Gfga/ZrtreMLdx3THxcL0+YhY5Df6IKuMFa7kNYOJdgB/bOsUmPpby
+ rsWidyH9In4vCKFdy9oz2+7apWSbtZRC0O6ySMs6jqwxcPTOOG3QaWTHqGIyws+O7KkiFzQH8jI
+ ncgKOm413boMA83eRheVfiRVwCmaTG2TsP7DCiGMqHkBfBhYsLme2L87p0kiwsyMFKgVVdpZWP/
+ vw=
+X-Received: by 2002:a17:907:f509:b0:c55:a2bc:f868 with SMTP id
+ a640c23a62f3a-c56a37a8b34mr144509866b.48.1797514455405; Thu, 17 Dec 2026
+ 05:34:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: MzOrCbSXFQdfl/NbEwgx8R3dJuNYclyX3x6OcQC6+JDChNCG0lVkVHpF
- nCIJvjRs7NA8m2Q2GfpjQC+Vd8sOG3yKxVEYOjBXMpZLzsqiQI8j3msfCH2GU2IlgJhagGz
- mScNeJQfn7Dm/1aLZhJafaDwMN4HCihtEBFqpMh7AZI8U0ziwZSk5s7QB8aCRaOgESAP8Aj
- WD99EfjHE/WptrfBNbi1o8t90COh0uMvfgdy+JUfyWrQ/9RTXZWeSV8MkzDSFpG/3AYr1XK
- 4Ui647QMoQDb4d22GDHdjfKQjfFh3WVEtTWyHbOuqdoWCZFW8zkXzk07jdAAymKUpY9PMh3
- ZtSc6JtmsiSOkmHuHfNSHHKCSi+CyV5aqtmXrffREyc2J4DmNKqKPu+lpkYRJi4QvjvsBp1
- CdTEqKB0TsplXvQVzaHiU8uBvC1Rlv67PMf158kmQAmTWeuhuw/utQBndMHAJ5BDS/6OJjO
- NPUd2jB8Lx/PY7NvgwpXz5+ioXtNUsCyMRKxMrO2D/wprbMWdydOt3Cevygjm0oyX1K2rGP
- 7syAjfn3fEKRKuZyHO2TQETJAWeotX1/MtQOXVT2aNsqyl8j3wPXrO9vEUnAuyCem1Rauc3
- HvT29LybZZG2vDbKOQqzl6TTIaNd2nV+30oJZRpQ5CsqjTTRjtGX2rUF+yVTMvVkzzUKYD7
- VZHixFBM9ST8LcbrybZDk51GfgLDAFZbyujsv1B6+qsEPn/uWnxABjHJWqkd9Yas1v5kCVy
- yaPhUDcdrmoxYkGt8VVydHPvRl3xsDnO9kXgMPa25u8C8/oGYGzKCwGwzHLnQv5EmZ/xPvE
- PvusdJgsWYurfNOwr3HCZLabJGWusafLwoF7RSkMfZJVd9C6FBVW68sQa4sKmbsNd1aFS+t
- A+54PbM2e5C6J38ijzE7FjphwIlRSXLI7W4I4jJapntqF7kE08UsNlDLU4N3WaIZkiR8gfZ
- gK6U6ryHzdFKk3LpYe4nQtXTkhlCZ4mR0+l8XqC+6etkx9k8JfwpijPgpJVAykdcQZ49IBm
- 9PzOCEQQ2TY1WRYQuOjF6Szmh/TPxv3mC5ZmJjuB9hzENiFk4q6LYd0nMNifqnYzei+fr7M
- XwBACuuXviUg8ghkVrYd4VPoDxAq+pwSp1PBNfscpCsj60OaWAH6niYUesESGOkZT+thBsZ
- 6w8g4g8cHg2nvLY=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
-X-Mailman-Approved-At: Thu, 17 Dec 2026 13:33:11 +0000
+References: <20261211133730.975206-1-robert.marko@sartura.hr>
+ <20261211133730.975206-8-robert.marko@sartura.hr>
+ <2d1fac84-e07c-4656-8e3d-0a4542ceca3c@kernel.org>
+ <CA+HBbNHH5tz3BNqc=oP6EkqHjzaTDM9+x3e1tV0OyBHL2f6yKw@mail.gmail.com>
+ <CA+HBbNGxuU4_mvxJ1ipk9NqsOPyu_53x_v2XDC2SNNL_SU8onQ@mail.gmail.com>
+ <b8fd850f-337e-4eff-a2d8-ed60bfef139c@kernel.org>
+In-Reply-To: <b8fd850f-337e-4eff-a2d8-ed60bfef139c@kernel.org>
+From: Robert Marko <robert.marko@sartura.hr>
+Date: Thu, 17 Dec 2026 14:34:03 +0100
+X-Gm-Features: Aa3M54qfNamoTvmaIB3XuoIyh4E5kkAgLmIcegzBXP1BledAGRwLldfTYbuJyV0
+Message-ID: <CA+HBbNFEideQP6E6ru8-22fPzCMR3TWR4C1tTomeBV5+B5e-QA@mail.gmail.com>
+Subject: Re: [PATCH v2 07/15] mmc: atmel-sdhci: include arch specific clk.h
+ only for AT91
+To: Eugen Hristev <ehristev@kernel.org>
+Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>, trini@konsulko.com,
+ lukma@nabladev.com, 
+ hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com, 
+ tanmay.kathpalia@altera.com, jerome.forissier@arm.com, 
+ marek.vasut+usb@mailbox.org, u-boot@lists.u-boot-project.org, 
+ luka.perkov@sartura.hr
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -152,101 +161,123 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds DesignWare PCIe Root Complex and PCIe/USB3 Combo PHY
-support for the SpacemiT K3 SoC, enabling PCIe and NVMe boot on the
-SpacemiT K3 Pico-ITX and CoM260-IFX boards.
+On Thu, Dec 17, 2026 at 10:33=E2=80=AFAM Eugen Hristev <ehristev@kernel.org=
+> wrote:
+>
+> On 12/15/26 13:12, Robert Marko wrote:
+> > On Tue, Dec 15, 2026 at 11:43=E2=80=AFAM Robert Marko <robert.marko@sar=
+tura.hr> wrote:
+> >>
+> >> On Mon, Dec 14, 2026 at 1:04=E2=80=AFPM Eugen Hristev <ehristev@kernel=
+.org> wrote:
+> >>>
+> >>> On 12/11/26 15:36, Robert Marko wrote:
+> >>>> Microchip LAN969x will not include any arch specific clk.h, so in or=
+der to
+> >>>> support it only include <asm/arch/clk.h> when AT91 is selected.
+> >>>>
+> >>>> Signed-off-by: Robert Marko <robert.marko@sartura.hr>
+> >>>> ---
+> >>>>
+> >>>> Changes in v2:
+> >>>> - Patch unchanged.
+> >>>>
+> >>>>  drivers/mmc/atmel_sdhci.c | 2 ++
+> >>>>  1 file changed, 2 insertions(+)
+> >>>>
+> >>>> diff --git a/drivers/mmc/atmel_sdhci.c b/drivers/mmc/atmel_sdhci.c
+> >>>> index f3a030ffde5..2b6d64d1425 100644
+> >>>> --- a/drivers/mmc/atmel_sdhci.c
+> >>>> +++ b/drivers/mmc/atmel_sdhci.c
+> >>>> @@ -8,7 +8,9 @@
+> >>>>  #include <dm.h>
+> >>>>  #include <malloc.h>
+> >>>>  #include <sdhci.h>
+> >>>> +#if IS_ENABLED(CONFIG_ARCH_AT91)
+> >>>
+> >>> This is weird.
+> >>> It is not recommended to include conditionally. The header should
+> >>> include conditional stuff inside , if AT91 or otherwise.
+> >>> if it's a dedicated at91 header it should maybe be under some a gener=
+ic
+> >>> header, or it is a generic header , in which case it must not be
+> >>> included conditionally.
+> >>
+> >> It is an AT91-dedicated header that is currently shipped under the
+> >> mach-at91 itself.
+> >> If you look at it, it's not meant to be shipped as a generic header as
+> >> it exports parts of
+> >> mach clock symbols, or helpers that are used for non DM support for AT=
+91.
+> >>
+> >> So, I am open for ideas that would allow compiling on non AT91 machs.
+> >
+> > I guess we could ship an empty clk.h in mach-microchipsw but that
+> > seems like a bit of a waste.
+>
+> That is one way yes.
 
-Overview
-========
-- Patch 1 registers the missing K3 PCIe port A-E DBI gate clocks in
-  clk-k3.c (matching upstream Linux ccu-k3.c).
-- Patch 2 adds the SpacemiT K3 Combo PHY driver ("spacemit,k3-combo-phy"),
-  ported from upstream Linux phy-k3-combo.c and phy-k3-common.c (PCIe
-  lane groups; USB3 lanes return -EOPNOTSUPP until a U-Boot consumer
-  needs them).
-- Patches 3-5 refactor pcie_dw_spacemit into clean, reviewable steps
-  while preserving existing K1 runtime behavior:
-  - Patch 3 removes unused stubs/macros and modernizes DT helpers.
-  - Patch 4 introduces per-SoC data callbacks (init/deinit/is_link_up),
-    explicit Root Port child lookup (device_type = "pci"), multi-PHY
-    support, and DM_FLAG_OS_PREPARE teardown (k1_pcie_data leaves
-    deinit NULL).
-  - Patch 5 adds opt-in DT num-lanes/max-link-speed handling, ASPM L1
-    suppression, prefetchable memory iATU region 2, and link-down config
-    guards for non-fatal empty-slot probing.
-- Patch 6 adds SpacemiT K3 PCIe host controller support ("spacemit,k3-pcie")
-  with full teardown in k3_pcie_deinit() for clean OS handoff.
-- Patch 7 adds temporary K3 PCIe DT nodes (spacemit-k3-pcie-u-boot.dtsi)
-  and board enablement for Pico-ITX and CoM260-IFX until the upstream
-  Linux K3 PCIe DT series lands in dts/upstream/.
-- Patch 8 enables PCI, PCIe, Combo PHY, and NVMe in spacemit_k3_defconfig.
+I went that route for now to not block the LAN969x support, so v3
+currently just adds an empty header.
 
-Testing
-=======
-Rebased on u-boot-spacemit for-next (6851b31c76c). All 8 patches pass
-scripts/checkpatch.pl --strict with 0 errors/warnings/checks and
-scripts/check_maintainers_files.sh. Built cleanly with GCC 15.2.0 and
-mainline OpenSBI v1.9 for spacemit_k3_defconfig (Pico-ITX and
-CoM260-IFX) and spacemit_k1_defconfig (with and without DM_REGULATOR).
+Regards,
+Robert
 
-Hardware tested via RAM boot (mainline OpenSBI v1.9 + U-Boot):
-- SpacemiT K3 Pico-ITX (16 GiB):
-  * PCIE-0 (Gen3-x4): NVMe SSD (0x1e4b:0x1202, 476.9 GB) - GPT parsed,
-    dual pre-poisoned DMA reads verified identical, 19.2 MB kernel read
-    from EXT4 in 12 ms.
-  * PCIE-2 (Gen3-x2): RTL8127 (0x10ec:0x8127) enumerated.
-  * PCIE-4 (Gen1-x1): RTL8852BE (0x10ec:0xb852) enumerated.
-  * OS handoff (DM_FLAG_OS_PREPARE): booting Linux 6.18.3 via booti
-    after U-Boot NVMe reads cleanly re-locked all Combo PHY PLLs,
-    re-enumerated all 3 controllers, and initialized nvme0n1.
-- SpacemiT K3 CoM260-IFX (32 GiB):
-  * Empty PCIE-0 / PCIE-2 slots reported Link down once and skipped
-    downstream buses cleanly without timeouts or hangs.
-  * PCIE-4 (Gen1-x1): RTL8852BE (0x10ec:0xb852) enumerated.
-- SpacemiT K1 MUSE Pi (8 GiB, spacemit_k1_defconfig regression test):
-  * PCIE-0 (Gen1-x2): NVMe SSD (0x1e49:0x0041, 953.8 GB) enumerated,
-    Root Port vpcie3v3-supply resolved and enabled, GPT parsed, dual
-    8 KiB and dual 16 MiB DMA reads verified byte-for-byte identical.
-  * PCIE-2 (empty slot): Link down handled cleanly as before.
+>
+> Another way would be to get rid of the clk.h from this driver. clk.h
+> inside mach apparently is a hardware/platform specific implementation
+> that needs to be removed anyway. The SDHCI driver should not need any
+> platform specific, all mach specific should be derived from DT and
+> specific clocks should adhere to clk framework (and/or including CCF -
+> common clock framework).
+>
+> I added Claudiu, maybe he has another opinion on this.
+>
+> Eugen
+>
+> >
+> > Regards,
+> > Robert
+> >
+> >>
+> >> Regards,
+> >> Robert
+> >>
+> >>>
+> >>>>  #include <asm/arch/clk.h>
+> >>>> +#endif
+> >>>>  #include <asm/global_data.h>
+> >>>>
+> >>>>  #define ATMEL_SDHC_MIN_FREQ  400000
+> >>>
+> >>
+> >>
+> >> --
+> >> Robert Marko
+> >> Staff Embedded Linux Engineer
+> >> Sartura d.d.
+> >> Lendavska ulica 16a
+> >> 10000 Zagreb, Croatia
+> >> Email: robert.marko@sartura.hr
+> >> Web: www.sartura.hr
+> >
+> >
+> >
+>
 
 
-Gou Min (8):
-  clk: spacemit: k3: Add PCIe DBI clocks
-  phy: spacemit: Add SpacemiT K3 Combo PHY driver
-  pci: pcie_dw_spacemit: Clean up dead code and modernize DT helpers
-  pci: pcie_dw_spacemit: Introduce per-SoC data and multi-PHY support
-  pci: pcie_dw_spacemit: Support DT lane/speed, prefetch iATU and
-    link-down guards
-  pci: pcie_dw_spacemit: Add SpacemiT K3 PCIe host controller support
-  riscv: dts: spacemit: k3: Add PCIe controller and board nodes
-  configs: spacemit: k3: Enable PCIe and NVMe support
-
- MAINTAINERS                                 |   3 +-
- arch/riscv/dts/k3-com260-ifx-u-boot.dtsi    |  54 ++
- arch/riscv/dts/k3-pico-itx-u-boot.dtsi      |  40 ++
- arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi | 270 ++++++++
- board/spacemit/k3/MAINTAINERS               |   1 +
- configs/spacemit_k3_defconfig               |   5 +
- drivers/clk/spacemit/clk-k3.c               |  15 +
- drivers/pci/Kconfig                         |   7 +-
- drivers/pci/pcie_dw_spacemit.c              | 714 ++++++++++++++------
- drivers/pci/pcie_dw_spacemit.h              |  54 +-
- drivers/phy/spacemit/Kconfig                |   7 +
- drivers/phy/spacemit/Makefile               |   1 +
- drivers/phy/spacemit/phy-k3-combo.c         | 397 +++++++++++
- 13 files changed, 1345 insertions(+), 223 deletions(-)
- create mode 100644 arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi
- create mode 100644 drivers/phy/spacemit/phy-k3-combo.c
-
-
-base-commit: 6851b31c76c8ba6ff148f59bf53ce1642ef95987
--- 
-2.34.1
-
+--=20
+Robert Marko
+Staff Embedded Linux Engineer
+Sartura d.d.
+Lendavska ulica 16a
+10000 Zagreb, Croatia
+Email: robert.marko@sartura.hr
+Web: www.sartura.hr
