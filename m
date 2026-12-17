@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86477606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14132606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=N3/sSxVd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sk6sXfzb
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eBPyEgyD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iBEF7ZpQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 518C34113F;
-	Thu, 17 Dec 2026 13:34:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E029441215;
+	Thu, 17 Dec 2026 13:34:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MmeNSmRXpKG9; Thu, 17 Dec 2026 13:34:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 131164118C
+ id 5CZFZ__tJ_YA; Thu, 17 Dec 2026 13:34:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0DB67410C5
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514425;
-	b=iY9/6V/oOpyT/UOiT5O4exg5ebzfYd5egpYFt3nhANSxXUz0VSBqgJdzZ+09BNU1JlKu
-	 plA/ZNm18xuQu64ytmo3NnnooP6I0JZGzQOufXlsXAxALTHzVoEGZSRnVRbashXJ5CwOQ
-	 oL4hqIKSH9Sd6v0VsAuON/0DWvxaY/TjYtY++2ck/E60DXUwVmASAcHXFWVuB3Nxpv7Eg
-	 4TMRm9StpJ2kQiFABFgm7E3E33VECVVlGGOyAWwyuWerGuxsA4w2I/5dDh9RbMHgTCfLh
-	 mTykRjg6djZP7HSoJWB5Upr9wFau5000EfL6TVPcfJuKugc46IY2b6PoWKcvB4vWxzQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514429;
+	b=o0jSQhgmdKXbvI9LJVgykUYcwCZK76l08LOU9CPmO720KiihDuQWAGgOFuGBsUvrDqqM
+	 VLlbMvVUqu102HykFB8ZoR2edI4vLGZ0kjf+8Dg/+QbIb8OfFYderBCPOhjBgpqyYHZ/q
+	 U3DWjqnebF5JBHzZJYDf5pJlXzHL/6ptP640zS891d8ZXnIXuKLkmoiVUIYRC9iNuB9Is
+	 ugyqNxZiSzojdE/yetTK2iGP/l3tCae9+9CbTUD2mjRmv5PhDhTHj9XfdYraiaMG8NLbm
+	 cLvVGAcD7VIMFpo1W7PjIckycUQWiAn8pd5WxGavvjQCvF0E3VITnX4g6NdBGH6RKDw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514425;
+	c=relaxed/relaxed; t=1797514429;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=1u+JDuML1SB9aHQQYlM4JWfTtE91BqeqHuf2EhOGyI8=;
-	b=WdHwClZLWWSRdoX0PcNdJNdz6WUD9YTf6x1irK2T3SVrM2XAeNIzIvG9Y5TwHoyJYZj0
-	 BKhxVc8DHSaB2PuX3wWMmDv9/u4mEYDFPj9iArfyXImptOGVxBCqk+94iVlEQm4vTixzS
-	 0qTdwliAtoOeSkSZK0Lt6wG0PwozCa2hrDl/NDG4tfCCwYK7ugqiOpz3nz7IjXt3ema+o
-	 0yhHGpqMCHr+PtlNR0FVKqL6ffb3ZALmYtolAfDzXLbPfmkLwAS/EQlNJTb+FDcJKXxi1
-	 vaPs7dzlkdRiXrgAMppLfHgK91B85YPPklf6R2kNa9p45Tc0YIUHIcvP2YDbmDz5Lcw==
+	bh=0cIwUfdafY5A2vBeCv+c+P1DKrooPVC6y+iOFkMJLBw=;
+	b=F+THi+18HO8i/rIxk/HRfU/fK/oSM/36hmIconyB1lEdqAvqmCSdMB1GNEb+Teg/ZECM
+	 YMiA1G5KBqJ69vq3BBn50YVankRHzurQaQcxb4Rr/MQdS29e5BYMSZlGfAIA2EDSFnC96
+	 7qMAsWriMJxoLHbDEr/OQjepti8ssEDaQ15iFpL4TXZ6jr01SO24i9zjbFx+FyNcZORPK
+	 RNn9Ze3iKvXScaY4cbuSGiu7b7rFkhkXXi46ZNwTfTwfiw5aukSEVCBa8gX/gSCc4uPPb
+	 6GHQOykZ7Ts8TtUjHxx53/jxlvUYoA+/cnUQOEFade3d5bq9/p0kV5JnO/uoCYLSJjQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sk6sXfzb;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514425;
-	bh=1u+JDuML1SB9aHQQYlM4JWfTtE91BqeqHuf2EhOGyI8=;
+	d=lists.u-boot-project.org; s=default; t=1797514429;
+	bh=0cIwUfdafY5A2vBeCv+c+P1DKrooPVC6y+iOFkMJLBw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=N3/sSxVdg+VwtWKo9CSlwliyl/QeazlLrb8YgrzH6ZOg9EYtE7DQE8uXyeett3Fkk
-	 I8AdDdKgDTf8DTzIzVTonjPQOwMzPD7VKv4d6MDI6ukMJDa3zRnJRMUt5nNctm3BnZ
-	 DM6huswxVLga840sa5s6pbySNkft75rzgPvc5hWlCvVmSXkZ2ug+PYjFG605BqX1nZ
-	 X/EXANdHJ91IW+LjoZI8PSQK9ZHri9+XMiDW+mw+nEPeRnNKJI9z46NnWBi6qz/HzN
-	 zOkS+/LLB6e7/rycwsjZ2awzql1lrP/RKAcBHHGoXMckiCAkDKP/DC8dv3URgWYU4O
-	 XBYk/F2WitfZQ==
+	b=eBPyEgyD2T/rOrpEM7uLiGQhV3C/kWJ3Ij8X4ApNV+nrH+6kPAUnOrxFB7P50M3gw
+	 VqrlKKwkiIj/iFM/wFiCrRFYwxtGybZywvj/K82pqiSqfy3MMO1glFQVxnegNEGlRe
+	 4Z1vzDrHqGEwuRTDJN6aCPCRVHmLCNm5dsXXiZl/fwFfmeWE3moorP8gUAV9mQjMwd
+	 uoJ/21wE5UvFermnpViSvV4yMHj2x8U5c7bKCnP8tKG+Ss+SEE9UMCA9k/6J7iJhwK
+	 dOncBBKrrrBtckNt2QyV7mDdTVNlhQlQP8rJLNbOmaqB+UtVxNRuzIgYAlS44pC1NU
+	 joJVqHd92j6LA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 131164118C;
-	Thu, 17 Dec 2026 13:33:45 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id B030A1A6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0DB67410C5;
+	Thu, 17 Dec 2026 13:33:49 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 054321836
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:19:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A1DED40BF7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:20 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id DF0778217E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:19:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id n0SF9RTLXTrz for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 11:03:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0B96940B5B
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org;
- envelope-from=devnull+me.fromdisposition.org@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 2UOA_BpxoNBk for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 12:19:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3291182176
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=devnull+ghoker51.protonmail.com@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Sk6sXfzb
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 0B96940B5B
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:17 +0000 (UTC)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=iBEF7ZpQ
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3291182176
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:19:53 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 8911F40C2E;
- Thu, 17 Dec 2026 11:03:16 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 217814494B;
+ Thu, 17 Dec 2026 12:19:53 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C8AD61F01564;
- Thu, 17 Dec 2026 11:03:15 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2D3A41F01569;
+ Thu, 17 Dec 2026 12:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797505396;
- bh=1u+JDuML1SB9aHQQYlM4JWfTtE91BqeqHuf2EhOGyI8=;
+ s=k20260515; t=1797509993;
+ bh=0cIwUfdafY5A2vBeCv+c+P1DKrooPVC6y+iOFkMJLBw=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Sk6sXfzbh/kpiJuD5ADptRPf91EYNmnG8SYNIqrvzAznWbQvgnsBobbFrLkh/62Tv
- p0AEG0meSGbrsEXvoJORiAtovVSzHxLBhzrVSO1dUYv21dsKP9/pFnfZduTyhVQrNK
- HWg060zVIJZH6S2FjPUbS8xZrK309FZBrOEqlwwlc5xw390348hje6GLAHmA2o+EBM
- fUSROqF1gvj/a9zh5sgEJf4cSZ/2/fpLz63gHZkCjU/9jYJgzeY7HwGuk3DtFNzl2A
- 4Xs7WQmsETIsBoY46Tr+inu+8ddFbOZoG7bnpWXh8UYXNjUsADE0CNFxiyJVs1Cfot
- gI+coY70Tn2ag==
+ b=iBEF7ZpQFnFUbOtDWBsddawJTXXy4j1u6tubTAZHFldRR5wCqTcsnbFXJ7F5v/n3k
+ LMts7JcyqBQLACwP0x/+75EiYfF6xENg/TMNJW+EL4KESydcwAb3Vmm78iIMhLkwTQ
+ TQbT+ADHr88tU1WRFFgEic6E0eaKOQ8KdP8xYe+HEZK74okDIWSVIdlPIqgaptXOZh
+ 9U5OAnbXpZdLT7idPPAyxXfFD8FCJJR+CEx2E2dR4dDGN9MfWJKKkgzzgqu9QfPBC1
+ j84rz3oy9l5MW9amJqnG0hS2FQCS2UFTRnEaLT9of4xQo0XIDduoPLjWjILFfvyIOa
+ oVsbOgOonZLVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 5782054BD9;
- Thu, 17 Dec 2026 11:03:15 +0000 (UTC)
-From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
-Date: Thu, 17 Dec 2026 11:03:09 +0000
-Subject: [PATCH v2 2/8] pinctrl: qcom: Add SM8350 pinctrl driver
+ by lkml.kernel.org (Postfix) with ESMTP id AD6B154C36;
+ Thu, 17 Dec 2026 12:19:51 +0000 (UTC)
+From: Simon Meng via B4 Relay <devnull+ghoker51.protonmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 20:19:41 +0800
+Subject: [PATCH 2/2] mtd: rawnand: meson: wait for NAND reset to complete
+ before READID
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-sm8350-support-v2-2-a373a674ff46@fromdisposition.org>
-References: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
-In-Reply-To: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
-To: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
- u-boot-qcom@groups.io
-Cc: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>, 
- Casey Connolly <casey.connolly@linaro.org>, 
+Message-Id: <20261217-b4-meson-nand-reset-v1-2-7b14549199e5@protonmail.com>
+References: <20261217-b4-meson-nand-reset-v1-0-7b14549199e5@protonmail.com>
+In-Reply-To: <20261217-b4-meson-nand-reset-v1-0-7b14549199e5@protonmail.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+ Michael Trimarchi <michael@amarulasolutions.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
- Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, 
- Biswapriyo Nath <nathbappai@gmail.com>, 
- Vitalii Skorkin <nikroks@mainlining.org>, 
- Erikas Bitovtas <xerikasxx@gmail.com>, Johan Jonker <jbx6244@gmail.com>, 
- Petr Hodina <petr.hodina@protonmail.com>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>, 
- Federico Amedeo Izzo <federico@izzo.pro>, 
- Michael Srba <Michael.Srba@seznam.cz>, 
- Quentin Schulz <quentin.schulz@cherry.de>, David Heidelberg <david@ixit.cz>, 
- Linus Walleij <linusw@kernel.org>, Demeter Barna <me@fromdisposition.org>, 
- Sumit Garg <sumit.garg@oss.qualcomm.com>
+ Arseniy Krasnov <avkrasnov@salutedevices.com>, u-boot-amlogic@groups.io, 
+ Simon Meng <ghoker51@protonmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797505403; l=4790;
- i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
- bh=8kSm+MERC484wLmCM1EGn196HBef/IZXi2ssH78DUXg=;
- b=v2BiXLDcNfmFbn5o1sdRg2iOy1L7NtoujjpBXopijLBMWmRrL+7KN7SJiKiBJpC56+Mj8utsg
- 5A63JS9sjsgBgUkJ2HnSBu6G3gE/otuf1RFYWihvSvzMPcUBPJrYskb
-X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
- pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
-X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
- auth_id=1163
-X-Original-From: Demeter Barna <me@fromdisposition.org>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1689;
+ i=ghoker51@protonmail.com; s=lx06-pgp; h=from:subject:message-id;
+ bh=7XcKs70kSgbOvAVRUJ+ty9WYzuEIJ4ZJU0N2mnmV6XY=;
+ b=owEBiQJ2/ZANAwAIAbb8b0UVDum0AcsmYgBrI9NiDk+ryQtxS6BTZM4rzpfPj9TTU/A4+j/cp
+ MWUs/MTsMmJAk8EAAEIADkWIQQqIafb7oLS167ZbQ62/G9FFQ7ptAUCayPTYhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQtvxvRRUO6bTPkg//WF6hchvYUuxbf1dxcnA5ZeeClroe4Id
+ usgcgRBy++GKVDMc0aCu9jih2rItTC5u0qv+a32LEqFeUplAW3fak8lKn9wULwVmZHqT4Vj5bbz
+ 65G+cxGA1zMFD0AbWIcnxlaVSuW3ddcfORZk8/3oPH79TZIQd8qbyyhy4tcCwq7J4UjbF35e08V
+ im4wqQlFAChOs7Uvo2dbr5WVdESVX95r0jLjgIrW6mdZdLsr9ysuTf/Y3KI1XdCJEf9XETtRndc
+ 0+j6oFCuIbqFV52frIZ2KsX9+E0X7LXs4hSK8jeZLfZBfUa9cNlitpzjRGE3lA14iPIvollfRpa
+ y2mKn2b8pEtKy+y5ydj6HAoAse27s9FCYX2xCvSqaz4HHlUO89cMqU6RPHSdu/le9/xdjFXCJsz
+ s5seRK2ro323Ok1he+wZunmDB5wjog19gD9Clb8UclnG6ljVPbJ+i/QsWLC+VXKZboFlod6FKOy
+ lgyV2xnf8xbu40UXC/bmUC/r9NLeOWXvX1vehM9VzS2q3VHEwDY8QuX27qOSzoqmy4yAgsqMBT+
+ L9UgVCtCgp66ZHu23ldmz+eNS/O1C2XRhEBytq2FqZ9rRyHSertcLnHh31/1OwJn30zulmxiqjD
+ A/VyCZL56FCVTFkQ0f3THIM8hLOQwIq6vtJvb9qZr5N0cvQwEjxs=
+X-Developer-Key: i=ghoker51@protonmail.com; a=openpgp;
+ fpr=2A21A7DBEE82D2D7AED96D0EB6FC6F45150EE9B4
+X-Endpoint-Received: by B4 Relay for ghoker51@protonmail.com/lx06-pgp with
+ auth_id=1910
+X-Original-From: Simon Meng <ghoker51@protonmail.com>
 Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 13:32:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -155,170 +154,62 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: me@fromdisposition.org
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: ghoker51@protonmail.com
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Demeter Barna <me@fromdisposition.org>
+From: Simon Meng <ghoker51@protonmail.com>
 
-Add support for the SM8350 TLMM: 203 GPIOs, the UFS reset and SDC2
-special pins, and the debug UART function.
+nand_reset_op() issues RESET without address cycles. This skips the
+wait in meson_nfc_nand_cmd_function(), allowing nand_scan_ident() to
+send READID while the chip is still busy resetting. Identification can
+then fail with -ENODEV.
 
-The data are those of Linux's pinctrl-sm8350 driver (tag v7.4-rc1).
+On a Xiaomi LX06 with a Toshiba TC58BVG0S3, back-to-back RESET and
+READID returned 00 ff instead of 98 f1 in all 1000 iterations. A
+downstream fix that waited for ready after RESET had no failures in
+1000 iterations during the same boot.
 
-Signed-off-by: Demeter Barna <me@fromdisposition.org>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Allow tWB and drain the command pipeline before polling NAND status.
+Leave status mode once the chip is ready, as for READ0 and PARAM.
+
+Fixes: c2e8c4d09a7a ("mtd: rawnand: Meson NAND controller support")
+Signed-off-by: Simon Meng <ghoker51@protonmail.com>
 ---
- drivers/pinctrl/qcom/Kconfig          |   8 +++
- drivers/pinctrl/qcom/Makefile         |   1 +
- drivers/pinctrl/qcom/pinctrl-sm8350.c | 101 ++++++++++++++++++++++++++++++++++
- 3 files changed, 110 insertions(+)
+ drivers/mtd/nand/raw/meson_nand.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/pinctrl/qcom/Kconfig b/drivers/pinctrl/qcom/Kconfig
-index fa0385f1..00ce340b 100644
---- a/drivers/pinctrl/qcom/Kconfig
-+++ b/drivers/pinctrl/qcom/Kconfig
-@@ -187,6 +187,14 @@ config PINCTRL_QCOM_SM8250
- 	  Say Y here to enable support for pinctrl on the Snapdragon SM8250 SoC,
- 	  as well as the associated GPIO driver.
+diff --git a/drivers/mtd/nand/raw/meson_nand.c b/drivers/mtd/nand/raw/meson_nand.c
+index 3017b994..34295c72 100644
+--- a/drivers/mtd/nand/raw/meson_nand.c
++++ b/drivers/mtd/nand/raw/meson_nand.c
+@@ -851,6 +851,19 @@ static void meson_nfc_nand_cmd_function(struct mtd_info *mtd, unsigned int comma
+ 			nand_wait_ready(mtd);
+ 			nand_exit_status_op(chip);
+ 		}
++	} else if (command == NAND_CMD_RESET) {
++		struct meson_nfc *nfc = nand_get_controller_data(chip);
++
++		/* Allow tWB after RESET before polling the status register. */
++		meson_nfc_cmd_idle(nfc, NAND_TWB_TIME_CYCLE);
++		meson_nfc_drain_cmd(nfc);
++		if (meson_nfc_wait_cmd_finish(nfc, CMD_DRAIN_TIMEOUT_US)) {
++			dev_err(nfc->dev, "Timed out sending NAND RESET\n");
++			return;
++		}
++
++		nand_wait_ready(mtd);
++		nand_exit_status_op(chip);
+ 	}
+ }
  
-+config PINCTRL_QCOM_SM8350
-+	bool "Qualcomm SM8350 Pinctrl"
-+	default y if PINCTRL_QCOM_GENERIC
-+	select PINCTRL_QCOM
-+	help
-+	  Say Y here to enable support for pinctrl on the Snapdragon SM8350 SoC,
-+	  as well as the associated GPIO driver.
-+
- config PINCTRL_QCOM_SM8550
- 	bool "Qualcomm SM8550 Pinctrl"
- 	default y if PINCTRL_QCOM_GENERIC
-diff --git a/drivers/pinctrl/qcom/Makefile b/drivers/pinctrl/qcom/Makefile
-index 97d59f5e..8e49e808 100644
---- a/drivers/pinctrl/qcom/Makefile
-+++ b/drivers/pinctrl/qcom/Makefile
-@@ -25,6 +25,7 @@ obj-$(CONFIG_PINCTRL_QCOM_SM6350) += pinctrl-sm6350.o
- obj-$(CONFIG_PINCTRL_QCOM_SM7150) += pinctrl-sm7150.o
- obj-$(CONFIG_PINCTRL_QCOM_SM8150) += pinctrl-sm8150.o
- obj-$(CONFIG_PINCTRL_QCOM_SM8250) += pinctrl-sm8250.o
-+obj-$(CONFIG_PINCTRL_QCOM_SM8350) += pinctrl-sm8350.o
- obj-$(CONFIG_PINCTRL_QCOM_SM8550) += pinctrl-sm8550.o
- obj-$(CONFIG_PINCTRL_QCOM_SM8650) += pinctrl-sm8650.o
- obj-$(CONFIG_PINCTRL_QCOM_X1E80100) += pinctrl-x1e80100.o
-diff --git a/drivers/pinctrl/qcom/pinctrl-sm8350.c b/drivers/pinctrl/qcom/pinctrl-sm8350.c
-new file mode 100644
-index 00000000..0365887d
---- /dev/null
-+++ b/drivers/pinctrl/qcom/pinctrl-sm8350.c
-@@ -0,0 +1,101 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Qualcomm sm8350 pinctrl
-+ *
-+ * (C) Copyright 2024 Linaro Ltd.
-+ * (C) Copyright 2026 Demeter Barna <me@fromdisposition.org>
-+ *
-+ * Based on Linux Kernel driver
-+ */
-+
-+#include <dm.h>
-+
-+#include "pinctrl-qcom.h"
-+
-+#define MAX_PIN_NAME_LEN 32
-+static char pin_name[MAX_PIN_NAME_LEN] __section(".data");
-+
-+static const struct pinctrl_function msm_pinctrl_functions[] = {
-+	{"gpio", 0},
-+	{"qup3", 1},
-+};
-+
-+#define SDC_QDSD_PINGROUP(pg_name, ctl, pull, drv)	\
-+	{					        \
-+		.name = pg_name,			\
-+		.ctl_reg = ctl,				\
-+		.io_reg = 0,				\
-+		.pull_bit = pull,			\
-+		.drv_bit = drv,				\
-+		.oe_bit = -1,				\
-+		.in_bit = -1,				\
-+		.out_bit = -1,				\
-+	}
-+
-+#define UFS_RESET(pg_name, ctl, io)			\
-+	{					        \
-+		.name = pg_name,			\
-+		.ctl_reg = ctl,				\
-+		.io_reg = io,				\
-+		.pull_bit = 3,				\
-+		.drv_bit = 0,				\
-+		.oe_bit = -1,				\
-+		.in_bit = -1,				\
-+		.out_bit = 0,				\
-+	}
-+
-+static const struct msm_special_pin_data msm_special_pins_data[] = {
-+	[0] = UFS_RESET("ufs_reset", 0xd8000, 0xd8004),
-+	[1] = SDC_QDSD_PINGROUP("sdc2_clk", 0xcf000, 14, 6),
-+	[2] = SDC_QDSD_PINGROUP("sdc2_cmd", 0xcf000, 11, 3),
-+	[3] = SDC_QDSD_PINGROUP("sdc2_data", 0xcf000, 9, 0),
-+};
-+
-+static const char *sm8350_get_function_name(struct udevice *dev,
-+					    unsigned int selector)
-+{
-+	return msm_pinctrl_functions[selector].name;
-+}
-+
-+static const char *sm8350_get_pin_name(struct udevice *dev,
-+				       unsigned int selector)
-+{
-+	if (selector >= 203 && selector <= 206)
-+		snprintf(pin_name, MAX_PIN_NAME_LEN,
-+			 msm_special_pins_data[selector - 203].name);
-+	else
-+		snprintf(pin_name, MAX_PIN_NAME_LEN, "gpio%u", selector);
-+
-+	return pin_name;
-+}
-+
-+static int sm8350_get_function_mux(__maybe_unused unsigned int pin,
-+				   unsigned int selector)
-+{
-+	return msm_pinctrl_functions[selector].val;
-+}
-+
-+static struct msm_pinctrl_data sm8350_data = {
-+	.pin_data = {
-+		.pin_count = 207,
-+		.special_pins_start = 203,
-+		.special_pins_data = msm_special_pins_data,
-+	},
-+	.functions_count = ARRAY_SIZE(msm_pinctrl_functions),
-+	.get_function_name = sm8350_get_function_name,
-+	.get_function_mux = sm8350_get_function_mux,
-+	.get_pin_name = sm8350_get_pin_name,
-+};
-+
-+static const struct udevice_id msm_pinctrl_ids[] = {
-+	{ .compatible = "qcom,sm8350-tlmm", .data = (ulong)&sm8350_data },
-+	{ /* Sentinel */ }
-+};
-+
-+U_BOOT_DRIVER(pinctrl_sm8350) = {
-+	.name		= "pinctrl_sm8350",
-+	.id		= UCLASS_NOP,
-+	.of_match	= msm_pinctrl_ids,
-+	.ops		= &msm_pinctrl_ops,
-+	.bind		= msm_pinctrl_bind,
-+};
 
 -- 
-2.53.0
+2.56.1
 
 
