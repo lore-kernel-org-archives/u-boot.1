@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A8C5606A323
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:15:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB3E606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:15:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=K0j7Dxfr;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZvViEXC4
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LFoLbMdq;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8jjb/SU
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 54373410B4;
-	Thu, 17 Dec 2026 13:15:49 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 38DC741097;
+	Thu, 17 Dec 2026 13:15:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id F4upVZzLgyyt; Thu, 17 Dec 2026 13:15:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org F37474107A
+ id FOmLE9pgf6ll; Thu, 17 Dec 2026 13:15:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5CF77410AA
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797513348;
-	b=d/JfdrYnqn3fyS9dzScFXhTrI2CUrtX6HklVFKbIr+0ReRxiDWT99oTa6XRx44juCTBo
-	 hkTNo8qZ1Ojk/gi+9ycGhmFTFzWctKrnSTSIa526RojlZzT/q7nJJ3x7CtUyhmRS1mP8G
-	 isVeYvMEhVkXabpbcOS/mGCLjLdllShAKzAYUe8InZX/Ji4P454++ySMG80VpxL3/hLDt
-	 USx0lqe2Aw/3o13zsATTOYIfUGxMTsSTHFMxQ3XV+DuoC8Gd/NqbnJ2T3D0A2LZAEwKqi
-	 EHoEWuMCf8gjWweeZfcDZPpY7b8qklNLOPbvWX0UO8v8mupEUl1k8y8Lvt92RyOFELg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797513350;
+	b=FIyVSdVD7NTECH/s9/K3FQkEcw3VPWeZXxn2mt47xi2lseOVzN/FX3kE3DpleDtG9rlF
+	 jExuO7M8eLi/8sLiR9gLxUC/ybI5+oKeh9Ws3u4yiZsOGNaz65FqUxZwirL06Y/SaqQn/
+	 fhqNlvdDhf2/jzmTuMKE56/K+zkw5nkfibobAm/UDOak7nogJ16ODb5WErFWweQMRWiZQ
+	 5q83eS00LmWH9GvSBaFJPo0fbINj5mFN7D+OqOo+KBTRK3CV7Fd8vXPRaAFqqlron7zpm
+	 3kYyejPuO3g33/hGqsUXFMreaoAQnnxLrETgnzOJYAUQOniIsnRZ4GAJ6+7Tk7IOjzA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797513348;
+	c=relaxed/relaxed; t=1797513350;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,44 +33,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Last-TLS-Session-Version:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=ga/skTrx3kZ5ariC3Umbn4YdtqTxFqeNVufXPOzDwOQ=;
-	b=Gv6Xp6XR2weQA/Qcy8cNSl+fpNgNQIkmb2nSLp70T1K5K5julv0BwfZineCeNa0HuiEN
-	 rSnPfKYLOsJTZjZKfne5DIh/c2XhOV50t18t0zmJdH/fla4fceVvjZxw1tJct7p6Fj6Tj
-	 ssVQjPmc/8jJ5akZRVwlVgGxCj6mirL4+cOoP2xvnyr0fwIRKj6GzGfjXyMcAxXLHPSme
-	 QRMdq/XwwWq8P0hqFx0CtbV4FWbcw3WjXjzxW3gCtLGRKqPcR0mDCXI8mmFNDvHAdBv4q
-	 p3aefp1u2l93LgCLC2SY2MATZWkMjHe+iZLzdKNZY1I8G7tw0pIU25tf/DaASjabAfw==
+	bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
+	b=L0P6G03O4K6V5Mwz69k7n/VvL3ppII9NgmYjNsDK3sUGi+/2K1CRk4t34X58KIPbTEgZ
+	 sQr5tRZly8IkAsn9Z1nh0vfm8W4OekOIX5yNQ0IpLzYlTmNglSiFLIkDmT/bIvm1GzsdC
+	 mxqbY3rHQgV71jqu6bz7pxnpitMrdH769hiLlwKEf9nmiGoHdUO8/LBlS1I1eR70K4c4b
+	 djajtNYVX2Vmj/3s+6iGNRKAi6W3J9y6bxEwfdYqr6rfB+Wk8eEl3MJOyPdS+9qJBfbJc
+	 Vo0rbX/GX1bEnr2LAqx63u3+X37KWmd6RxR2Z0j1OtvdIenL+nLSardFPcqsE3rfWOQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ZvViEXC4;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="L8jjb/SU";
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797513348;
-	bh=ga/skTrx3kZ5ariC3Umbn4YdtqTxFqeNVufXPOzDwOQ=;
+	d=lists.u-boot-project.org; s=default; t=1797513350;
+	bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=K0j7DxfrGG9SAeVNmjNMSRHqqdlW/ZyEqUigU1rJSIhblyjNjnVLf6lOhAj0IQd3Q
-	 XaPiCIWh7dGbnYnlcGIVcV0k/sQaa8Bz9fQUNf8bjj9oDt0kLoyAkO6vhSbYJRajRW
-	 EY7IMb7IN5C8bj0FSkUiTvH2ZU2866Nc0n3kCi9FOzrB9+aUhdWt/ybzTjX/ILBwpM
-	 uiDODaYVwjd2U+QTxy/Gr15JsCZ6Kbjo6vTqp/RC0fmrIQLyjHSsIoLtKFMU/Egbdq
-	 QM/JZlhoIjzD/J6Qq2yI4zBY47VCh7IMDl14g1O/hFahvbtGW6jNvPyjvHN8WimRlt
-	 rC5HDc34btS/Q==
+	b=LFoLbMdqb4M12riZ8Ox2jcTNYUqX+RVcZp32+nScEONW0Rv7APOivg5cEJmbCFais
+	 tsu7c/vWOkxkWe30z6KH99DcOd9tvZcw2hyc7VoofctGcaOyMBMS93mjjn5eKoj0Cf
+	 Bf+FM+j3tK+++12QV8XXT/HPHCO7PtXBFDFf4M8fysS/1xlduw3wtDoJ8L3UoKU5Xs
+	 0PaGIjSuTz4afp+gZRJ9tA+Ti+x3wEO9kqeCzIbdHaAAmA/vMlKgptZ2G3vjaBGAwJ
+	 3d6xbwAtFcLloazz2Gbshw//7ZtX9oRe8FGmLUVrw20n6dcdkwnzI7KxkDwyzYZCWo
+	 weUl7tgPgSOYg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F37474107A;
-	Thu, 17 Dec 2026 13:15:47 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5CF77410AA;
+	Thu, 17 Dec 2026 13:15:50 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id A13CD1836
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:41 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 9BFD0111
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 87C0541052
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:41 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 7EEC64107E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XN6lOr2yjW9E for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 13:15:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CC0CA41056
+ id 4JxiVq_OKJ14 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 13:15:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 249C94107A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
  helo=smtpout-02.galae.net; envelope-from=thomas.bonnefille@bootlin.com;
@@ -79,36 +79,35 @@ Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
- header.a=rsa-sha256 header.s=dkim header.b=ZvViEXC4
+ header.a=rsa-sha256 header.s=dkim header.b=L8jjb/SU
 Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id CC0CA41056
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:39 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 249C94107A
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:40 +0000 (UTC)
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 3FDAC1A1AEC;
- Thu, 17 Dec 2026 13:15:38 +0000 (UTC)
+ by smtpout-02.galae.net (Postfix) with ESMTPS id 556191A1AF7;
+ Thu, 17 Dec 2026 13:15:39 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 15F22604ED;
- Thu, 17 Dec 2026 13:15:38 +0000 (UTC)
+ by smtpout-01.galae.net (Postfix) with ESMTPS id 2C42E604ED;
+ Thu, 17 Dec 2026 13:15:39 +0000 (UTC)
 Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 60EAA103C104C; Thu, 17 Dec 2026 14:15:36 +0100 (CET)
+ with ESMTPSA id 91364103C1D26; Thu, 17 Dec 2026 14:15:37 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797513337; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ t=1797513338; h=from:subject:date:message-id:to:cc:mime-version:content-type:
  content-transfer-encoding:in-reply-to:references;
- bh=ga/skTrx3kZ5ariC3Umbn4YdtqTxFqeNVufXPOzDwOQ=;
- b=ZvViEXC4YIV1LBBF0W2LEQxuDi0RjvtbA42YmENB3UKNqY2iWoaEUq0AY68PunUjQ8LgjL
- c0Sy87bF4ysnMkD2mbOpsaQ5Mzbr8GEbKWCZEZqaC2Y+BAn4Cg7pdv5cu2Nu414bNin2PU
- V6LLJp1qwc/SJpOYiOXTZFTXRbWHxB5pCKWprrHHYArKHsjerlVf7bg6+57eIj+/s7s03J
- /3nInt851npF40nY2qbKAD7Q+93rzvrZxUbAun6kG0JqZbrkvBJmUwmW0yTqErm7VBc93m
- OtWT4L1vQXS5rnYSulwhhLgf1Iy+ctJZINGfLsc2mOgw4fb9WjWx5C1wHbCrGg==
+ bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
+ b=L8jjb/SUDSuPvaSn2TDBktOT9m2bw4uoM3CNgrlHlFthUhGxbdssqlYRiRPemd6w+XGWiz
+ zxKkg52zfPkJVretej3bPA6tEpLV7yN7oxOD7plkTOt3tuzlSoiWbBgaIrQOstixnT6ZJ/
+ pXADtHSe534Q7rnbVNtIqV0UOUNyFUM67w1xpQHO0qYcXY/8H2pc9daufTw4WC8MBkpfBh
+ I7ymykwvujqUge6ZZOt5DfvNpVXcEA1k86Z1Z5np3hxloyDB+bSElxcXH8F66LNV2lVpbu
+ B3fHqeQqvPdgcWcrOlkuR+vb+FE3QTYEG7qXenMCCYQ6ERHC9A1/HQlRPNzfOA==
 From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
-Date: Thu, 17 Dec 2026 14:15:15 +0100
-Subject: [PATCH v2 3/4] binman: etype: xilinx-bootgen: add Zynq-7000
- support
+Date: Thu, 17 Dec 2026 14:15:16 +0100
+Subject: [PATCH v2 4/4] binman: test: add code coverage for Xilinx Zynq
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-zynq7000-signature-v2-3-1a6a1e1db0fc@bootlin.com>
+Message-Id: <20261217-zynq7000-signature-v2-4-1a6a1e1db0fc@bootlin.com>
 References: <20261217-zynq7000-signature-v2-0-1a6a1e1db0fc@bootlin.com>
 In-Reply-To: <20261217-zynq7000-signature-v2-0-1a6a1e1db0fc@bootlin.com>
 To: u-boot@lists.u-boot-project.org
@@ -122,13 +121,13 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
  Thomas Bonnefille <thomas.bonnefille@bootlin.com>, 
  Marek Vasut <marex@nabladev.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8325;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8433;
  i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
- bh=9/NkcKANLkpP2EZis9GQI/dV0r/WTSPgspELX6iT5KI=;
- b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWQrP8hV5n/+Xff/7zzuyKZZt0pOnY433mPWcZQrceYni
- /DVTmxbOkpZGMS4GGTFFFku+KeWCCw+YZySHjYRZg4rE8gQBi5OAZhI4EaGf3qHExdluqzboZrg
- fZnz5bJd/zjzls45fuPzxj0SB9ff0ilkZPj86xHnBsHn4oYRDqpqb/a/yat7vvlXo3XBRZO3Ok6
- ms9kB
+ bh=4bCCce2kbO1Hs2dvHt2K8PFmf7zh0rkVOB2rVS+60UY=;
+ b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWQrP8izO3s5euOkoi1lv++zedgIHLi/55piePftsPMZ8
+ ZfmiHkc6ChlYRDjYpAVU2S54J9aIrD4hHFKethEmDmsTCBDGLg4BWAi/PsYGT7st2jYP23u/gPl
+ h+fNf/XgkEtmXckG29PpSl8S77EZNtxkZJjsr+74zO/xVum1TdMPXVOo8gj/E7z6s/ZGSYndS0W
+ CwvgA
 X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
  fpr=D04F657410A3C83364675691DCB1F04923B3C43A
 X-Last-TLS-Session-Version: TLSv1.3
@@ -148,179 +147,229 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add an 'arch' property selecting the SoC architecture, defaulting to
-'zynqmp' to preserve the existing behaviour.
-
-For 'zynq' the ZynqMP-only options (auth-params, fsbl-config, keysrc-enc
-and pmufw-filename) are rejected, and the PMU firmware is not required,
-matching what bootgen accepts for the Zynq architecture.
-Add the 32-bit ARM objcopy flags used to wrap the SPL into an ELF for bootgen.
+Add tests to cover all new zynq specific code paths.
 
 Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
 ---
- tools/binman/etype/xilinx_bootgen.py | 78 ++++++++++++++++++++++++++++++------
- 1 file changed, 65 insertions(+), 13 deletions(-)
+ tools/binman/ftest.py                              | 50 ++++++++++++++++++++++
+ tools/binman/test/security/key_zynq.key            | 27 ++++++++++++
+ .../test/security/xilinx_bootgen_sign_bad_arch.dts | 22 ++++++++++
+ .../test/security/xilinx_bootgen_sign_no_pmufw.dts | 20 +++++++++
+ .../test/security/xilinx_bootgen_sign_zynq.dts     | 21 +++++++++
+ .../security/xilinx_bootgen_sign_zynq_invalid.dts  | 23 ++++++++++
+ 6 files changed, 163 insertions(+)
 
-diff --git a/tools/binman/etype/xilinx_bootgen.py b/tools/binman/etype/xilinx_bootgen.py
-index 3fe1eeea5d6..37cc3617278 100644
---- a/tools/binman/etype/xilinx_bootgen.py
-+++ b/tools/binman/etype/xilinx_bootgen.py
-@@ -19,19 +19,23 @@ from u_boot_pylib import command
+diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
+index 567ffa96b2b..632a7fa0037 100644
+--- a/tools/binman/ftest.py
++++ b/tools/binman/ftest.py
+@@ -7516,6 +7516,24 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         self.assertTrue(attributes['core'] == "a53-0")
+         self.assertTrue(attributes['encryption'] == "no")
  
- # pylint: disable=C0103
- class Entry_xilinx_bootgen(Entry_section):
--    """Signed SPL boot image for Xilinx ZynqMP devices
-+    """Signed SPL boot image for Xilinx Zynq and ZynqMP devices
- 
-     Properties / Entry arguments:
--        - auth-params: (Optional) Authentication parameters passed to bootgen
--        - fsbl-config: (Optional) FSBL parameters passed to bootgen
--        - keysrc-enc: (Optional) Key source when using decryption engine
--        - pmufw-filename: Filename of PMU firmware. Default: pmu-firmware.elf
-+        - arch: (Optional) Xilinx SoC architecture. Valid values are 'zynqmp'
-+            (default) and 'zynq'.
-+        - auth-params: (Optional, ZynqMP only) Authentication parameters passed
-+            to bootgen
-+        - fsbl-config: (Optional, ZynqMP only) FSBL parameters passed to bootgen
-+        - keysrc-enc: (Optional, ZynqMP only) Key source when using decryption
-+            engine
-+        - pmufw-filename: (ZynqMP only, required) Filename of PMU firmware
-         - psk-key-name-hint: Name of primary secret key to use for signing the
-                              secondardy public key. Format: .pem file
-         - ssk-key-name-hint: Name of secondardy secret key to use for signing
-                              the boot image. Format: .pem file
- 
--    The etype is used to create a boot image for Xilinx ZynqMP
-+    The etype is used to create a boot image for Xilinx Zynq and ZynqMP
-     devices.
- 
-     Information for signed images:
-@@ -86,11 +90,33 @@ class Entry_xilinx_bootgen(Entry_section):
-             ...
-         };
- 
-+    For Zynq-7000, select the architecture explicitly and omit the pmufw
-+    firmware and the ZynqMP-only options (auth-params, fsbl-config, keysrc-enc
-+    and pmufw-filename). These are rejected when arch is 'zynq':
++    def testXilinxBootgenSigningZynq(self):
++        """Test xilinx-bootgen etype with the Zynq-7000 architecture"""
++        bootgen = bintool.Bintool.create('bootgen')
++        self._CheckBintool(bootgen)
++        data = tools.read_file(self.TestFile("security/key_zynq.key"))
++        self._MakeInputFile("psk.pem", data)
++        self._MakeInputFile("ssk.pem", data)
++        self._SetupSplElf()
++        self._DoReadFileRealDtb('security/xilinx_bootgen_sign_zynq.dts')
++        image_fname = tools.get_output_filename('image.bin')
 +
-+    Example node::
++        # Read authentication certificates and check if some certificates
++        # are shown
++        bootgen_out = bootgen.run_cmd("-arch", "zynq",
++                                      "-read", image_fname, "ac")
 +
-+        spl {
-+            filename = "boot.signed.bin";
++        self.assertTrue("AUTHENTICATION CERTIFICATE" in bootgen_out)
 +
-+            xilinx-bootgen {
-+                arch = "zynq";
-+                psk-key-name-hint = "psk0";
-+                ssk-key-name-hint = "ssk0";
+     def testXilinxBootgenSigningEncryption(self):
+         """Test xilinx-bootgen etype"""
+         bootgen = bintool.Bintool.create('bootgen')
+@@ -7564,6 +7582,38 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
+         self.assertRegex(err,
+                          "Image 'image'.*missing bintools.*: bootgen")
+ 
++    def testXilinxBootgenMissingZynq(self):
++        """Test xilinx-bootgen etype with the Zynq-7000 architecture"""
++        data = tools.read_file(self.TestFile("security/key_zynq.key"))
++        self._MakeInputFile("psk.pem", data)
++        self._MakeInputFile("ssk.pem", data)
++        self._SetupSplElf()
++        with terminal.capture() as (_, stderr):
++            self._DoTestFile('security/xilinx_bootgen_sign_zynq.dts',
++                             force_missing_bintools='bootgen')
++        err = stderr.getvalue()
++        self.assertRegex(err,
++                         "Image 'image'.*missing bintools.*: bootgen")
 +
-+                u-boot-spl-nodtb {
-+                };
-+                u-boot-spl-dtb {
-+                };
-+            };
-+        };
++    def testXilinxBootgenZynqOnlyProps(self):
++        """Test that ZynqMP-only properties are rejected for the zynq arch"""
++        with self.assertRaises(ValueError) as e:
++            self._DoReadFile('security/xilinx_bootgen_sign_zynq_invalid.dts')
++        self.assertIn("are only valid for arch 'zynqmp'", str(e.exception))
 +
-     [1] https://docs.xilinx.com/r/en-US/ug1283-bootgen-user-guide/Using-Authentication
- 
-     """
-     def __init__(self, section, etype, node):
-         super().__init__(section, etype, node)
-+        self._arch = None
-         self._auth_params = None
-         self._entries = OrderedDict()
-         self._filename = None
-@@ -101,13 +127,11 @@ class Entry_xilinx_bootgen(Entry_section):
-         self._ssk_key_name_hint = None
-         self.align_default = None
-         self.bootgen = None
--        self.required_props = ['pmufw-filename',
--                               'psk-key-name-hint',
--                               'ssk-key-name-hint']
- 
-     def ReadNode(self):
-         """Read properties from the xilinx-bootgen node"""
-         super().ReadNode()
-+        self._arch = fdt_util.GetString(self._node, 'arch', 'zynqmp')
-         self._auth_params = fdt_util.GetStringList(self._node,
-                                                    'auth-params')
-         self._filename = fdt_util.GetString(self._node, 'filename')
-@@ -120,6 +144,29 @@ class Entry_xilinx_bootgen(Entry_section):
-                                                      'psk-key-name-hint')
-         self._ssk_key_name_hint = fdt_util.GetString(self._node,
-                                                    'ssk-key-name-hint')
++    def testXilinxBootgenBadArch(self):
++        """Test that an unknown arch is rejected"""
++        with self.assertRaises(ValueError) as e:
++            self._DoReadFile('security/xilinx_bootgen_sign_bad_arch.dts')
++        self.assertIn("Unknown arch 'versal'", str(e.exception))
 +
-+        if self._arch not in ('zynq', 'zynqmp'):
-+            self.Raise(f"Unknown arch '{self._arch}', expected 'zynq' or 'zynqmp'")
-+        if self._arch == 'zynq':
-+            invalid = [prop for prop in ('auth-params', 'fsbl-config',
-+                                         'keysrc-enc', 'pmufw-filename')
-+                       if prop in self._node.props]
-+            if invalid:
-+                self.Raise(
-+                    f"Properties {', '.join(invalid)} are only valid for "
-+                    f"arch 'zynqmp', not '{self._arch}'")
-+            self.required_props = ['psk-key-name-hint',
-+                                   'ssk-key-name-hint']
-+        else:
-+            self.required_props = ['pmufw-filename',
-+                                   'psk-key-name-hint',
-+                                   'ssk-key-name-hint']
++    def testXilinxBootgenMissingPmufw(self):
++        """Test that a ZynqMP image without pmufw-filename is rejected"""
++        with self.assertRaises(ValueError) as e:
++            self._DoReadFile('security/xilinx_bootgen_sign_no_pmufw.dts')
++        self.assertIn("missing properties", str(e.exception))
++        self.assertIn("pmufw-filename", str(e.exception))
 +
-+        # The base class checks required_props in its ReadNode(), which runs
-+        # before the arch-specific list above is known. Check them again now
-+        # that they have been set.
-+        self.ensure_props()
+     def _GetCapsuleHeaders(self, data):
+         """Get the capsule header contents
+ 
+diff --git a/tools/binman/test/security/key_zynq.key b/tools/binman/test/security/key_zynq.key
+new file mode 100644
+index 00000000000..3ea74fbab2f
+--- /dev/null
++++ b/tools/binman/test/security/key_zynq.key
+@@ -0,0 +1,27 @@
++-----BEGIN RSA PRIVATE KEY-----
++MIIEowIBAAKCAQEA1TXx5mH5jK/V41vbAsVd5TkkB0vpR4oM6H6jZZhS3Rkt8WtL
++p6nLeSqo0Fk1cpX9Mlxl3XKpcItiroUQSq/T4Cf2V6yKwOiA6n1rFRo2Hjsrcq9g
++/9ELyqvg0+JKrZhWsN1kQzO6bDDVNue7Dt3I1rIFDaTrsnJInJuR8VqD+LbataXZ
++qpXufZDa7cdL2GyodZUUjqFPQYseX1OWF1TA20igFsJ3KNDElOVf3K1EAsQFgL2e
++ar+IZJKLWuKnMgdSiV7to5FtPAar++daVRunT623Ybl6X82z6KNjrY3YGFhNcx6j
++tX/r49kdNBxT2qjRXToyZyBRHjAqMYjo5922hQIDAQABAoIBAAJHeqT+EqlzaSpI
++sEVg13S1Jar7AZZYMTgTCva1igiGkellerT5qXZauCe9Ugryt8IUxOY8xzOg6dLp
++MQFkzLrqtjYnIqBaPdDpjZxR54ecYSQNici9mKTotP6wvpiQ8pHxr7J2zRlgZTRH
++hiCCrMtOwcGpHNmPYcj6zIeKNivkdWQ6cGzgNm+fViXmugKBM2xbsGoBhsnxCZZ7
++Z7vjPhKLfayRth2TaK04BEwIyNu6PZ8Dkm3S+F40nMV+AC5HTw8n6z2pA5JxznMo
++K0qf27jEbdkhhjUP+Wo/C/OFAl2eZ4TzWUU9JpqqCeVicEsY1tP2mMM3PDKGc+Ja
++Kzn64YkCgYEA/QOxVtd8xiwcAzfnlSFE6wLDksG6cZ5PS7P+GdWB9La26kSOgLLf
++Z3YcpR0py5RWkpktG1flVFP39wfa44sfyrnAButQ1EzCRhjEYBa8xzVejfdYYmkq
++mFODrjSiSPKwcGidMMckE/nbJ1YorWwiCUvLC6ki+4tXKf9BGNhjapcCgYEA17oD
++UYIstgcKGT8TjE7k6xeTcxShGuBieFpS072Ie9+7M17JcYp+UZWyS009gH+Fwr/s
++J0Ey/dscb7PRSaIEqUI3UxO52Waz+MXZj209C6MWnwXBloYcgaTccdvJuccZaWDP
++vL5bpJESFuvjC4ovPXqfrcDe5cK3BM2UqMHM10MCgYAEH4dITwKtiBJ8yvBvMbeZ
++zNW7EoUjTN0l8qz1ZtFTV5brgmqAFmolmXsmBa+kraorgWuGwovuL+AemnYqtx2x
++hA1pD3SlwQp5cfXhSv2QkYIU9i7ui6AyE0pWEG2Ems/dRRcqsFQaLzwvC+xlxxlW
++5XFNo1f6mW62NH6vFPepyQKBgDP4D8yW+4Zuc7RZSbBHYUZxS4gxtA3xeEdeGw3/
++Xt3YrBRYBVdg8cVdtrIFTYejMOoVqiJaxpn5KwSN4SFH8q+D0CgnXGJPJ5QKtbqj
++qk0fYNe2X0iPzlY9DQ4w0Iv8ttZ4CBOEGDew6xayhOPGylKZM9Z73DaljcmObP2q
++klpZAoGBAMrb9WM4n7Brd+nRDAkLtaoCYz/bhHy9HEIR0EmAd+k+AEbhEdFE3vbL
++thvww6FrUoxN3GCfLgYtYeGO1kk+r0jFe6GEHaFchwPvHUSw2y4PiW33TWaIuhL5
++zW+Dr7wDdEAyQFxHWZ0QWatmVMiLfFJRb1ETcMaO4SthkonA16jD
++-----END RSA PRIVATE KEY-----
+diff --git a/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts b/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts
+new file mode 100644
+index 00000000000..44d3ed4c05f
+--- /dev/null
++++ b/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: GPL-2.0+
 +
-         self.ReadEntries()
- 
-     @classmethod
-@@ -133,6 +180,8 @@ class Entry_xilinx_bootgen(Entry_section):
-         """
-         platform_elfflags = {"aarch64":
-                         ["-B", "aarch64", "-O", "elf64-littleaarch64"],
-+                        "arm":
-+                        ["-B", "arm", "-O", "elf32-littlearm"],
-                         # amd64 support makes no sense for the target
-                         # platform, but we include it here to enable
-                         # testing on hosts
-@@ -179,7 +228,7 @@ class Entry_xilinx_bootgen(Entry_section):
-                 command.run(ld, *args)
- 
-     def BuildSectionData(self, required):
--        """Pack node content, and create bootable, signed ZynqMP boot image
-+        """Pack node content, and create bootable, signed Zynq and ZynqMP boot image
- 
-         The method collects the content of this node (usually SPL + dtb) and
-         converts them to an ELF file. The ELF file is passed to the
-@@ -187,14 +236,17 @@ class Entry_xilinx_bootgen(Entry_section):
-         Platform Management Unit (PMU) firmware into a bootable image
-         for ZynqMP devices. The image is signed within this step.
- 
--        The result is a bootable, signed SPL image for Xilinx ZynqMP devices.
-+        For Zynq-7000 (arch = "zynq") the SPL ELF file is passed to bootgen
-+        as the bootloader (FSBL) partition. No PMU firmware is used.
++/dts-v1/;
 +
-+        The result is a bootable, signed SPL image for Xilinx Zynq(MP) devices.
-         """
-         data = super().BuildSectionData(required)
-         bootbin_fname = self._filename if self._filename else \
-                             tools.get_output_filename(
-                             f'boot.{self.GetUniqueName()}.bin')
- 
--        pmufw_elf_fname = tools.get_input_filename(self._pmufw_filename)
-+        pmufw_elf_fname = tools.get_input_filename(self._pmufw_filename) if self._arch == 'zynqmp' else None
-         psk_fname = tools.get_input_filename(self._psk_key_name_hint + ".pem")
-         ssk_fname = tools.get_input_filename(self._ssk_key_name_hint + ".pem")
-         fsbl_config = ";".join(self._fsbl_config) if self._fsbl_config else None
-@@ -207,7 +259,7 @@ class Entry_xilinx_bootgen(Entry_section):
-         self._ToElf(bytearray(data), spl_elf_fname)
- 
-         # Call Bootgen in order to sign the SPL
--        if self.bootgen.sign('zynqmp', spl_elf_fname, pmufw_elf_fname,
-+        if self.bootgen.sign(self._arch, spl_elf_fname, pmufw_elf_fname,
-                         psk_fname, ssk_fname, fsbl_config,
-                         auth_params, self._keysrc_enc, bootbin_fname) is None:
-             # Bintool is missing; just use empty data as the output
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		xilinx-bootgen {
++			arch = "versal";
++			pmufw-filename = "pmu-firmware.elf";
++			psk-key-name-hint = "psk";
++			ssk-key-name-hint = "ssk";
++
++			u-boot-spl-nodtb {
++			};
++			u-boot-spl-dtb {
++			};
++		};
++	};
++};
+diff --git a/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts b/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts
+new file mode 100644
+index 00000000000..fb077b716a5
+--- /dev/null
++++ b/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts
+@@ -0,0 +1,20 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		xilinx-bootgen {
++			psk-key-name-hint = "psk";
++			ssk-key-name-hint = "ssk";
++
++			u-boot-spl-nodtb {
++			};
++			u-boot-spl-dtb {
++			};
++		};
++	};
++};
+diff --git a/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts b/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts
+new file mode 100644
+index 00000000000..28184f490ce
+--- /dev/null
++++ b/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts
+@@ -0,0 +1,21 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		xilinx-bootgen {
++			arch = "zynq";
++			psk-key-name-hint = "psk";
++			ssk-key-name-hint = "ssk";
++
++			u-boot-spl-nodtb {
++			};
++			u-boot-spl-dtb {
++			};
++		};
++	};
++};
+diff --git a/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts b/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts
+new file mode 100644
+index 00000000000..f5a12c594b1
+--- /dev/null
++++ b/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts
+@@ -0,0 +1,23 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++/dts-v1/;
++
++/ {
++	#address-cells = <1>;
++	#size-cells = <1>;
++
++	binman {
++		xilinx-bootgen {
++			arch = "zynq";
++			auth-params = "ppk_select=0", "spk_id=0x00000000";
++			pmufw-filename = "pmu-firmware.elf";
++			psk-key-name-hint = "psk";
++			ssk-key-name-hint = "ssk";
++
++			u-boot-spl-nodtb {
++			};
++			u-boot-spl-dtb {
++			};
++		};
++	};
++};
 
 -- 
 2.56.1
