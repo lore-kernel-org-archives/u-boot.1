@@ -2,31 +2,31 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F245F606A323
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A53FB606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rhxkSBXV;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=TeiuNqIi
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=CbjrCNOn;
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YnxWuuBT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CF607411D8;
-	Thu, 17 Dec 2026 13:34:53 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 657CB411C3;
+	Thu, 17 Dec 2026 13:34:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qfAF3eQV4vVP; Thu, 17 Dec 2026 13:34:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A5C5741177
+ id W38eMMH26wSX; Thu, 17 Dec 2026 13:34:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7705B4125C
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514469;
-	b=pEQDlC/sA5upktTdHVioyxiZOQPU9ECHvfLfOFoRUfPNj1xQ9Qfwk1htAD3RqIQXaSIg
-	 0EG3BoAJNwNbZZj1PRJG+R31B81pu2NTHgDhTeD/xqDtR2n7JN6TtC+uDrZzsb433SxmB
-	 kwktBjfq09qASlbkiOAuuw60b8JUEe/8LOmmQjSjA2VA2mccXigx7AcKUBfVbzO0B4pQg
-	 gJewHZPYcaC36Ci+yxWxAMjkQ82o7M7IGeIQvcWQgQz4jowSoaKezcTgDPtsOAm4GY1RA
-	 1HGtZ1V9QcgfsTqWpn2ZGTWGzx3isIjVukM+sgVbBU3jlLq9oBqqWshO4jVNp9ImVJw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514472;
+	b=qosAdI3IdlcAAFXoIP/ESx3yZk32WFUKfBvlAImfBbgcgP75Sqx+GPEljgdjgAJ9EWUM
+	 nxVeIYegLLmXWXt6ZKF06L8RBMgC0EjSKOgcs2dA9VjYbuZhAEjYLN4hzCoszjLU6DCwI
+	 WVgS81Z2HX3xQ/SRqu1adkWkFrwE7WgmezV3XqL4NpBXNqE1s8LRQ51wpZGoGOTLxfoY2
+	 SQRPeukGiSXQOh8FWahTBKDyJ1ySpzs0cct1CnKdppZuoQR4/IAivB/1YG7M0osKXFD/v
+	 Qb38TtRzYjHVHSOCmyi7104JGkHplfjK6ehFfnJrim9kNkRRZaYx/5izY6e2DQeyvyQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514469;
+	c=relaxed/relaxed; t=1797514472;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
 	 DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
@@ -34,69 +34,74 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-QQ-XMRINFO:X-QQ-RECHKSPAM:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=wqoBQDQgTmf5bKZL5diNuahczJh1zqnoZJNtaAgemmM=;
-	b=JyhS4GYXS91MjI7NRIdZSlqBePCxbZX10Pkg9SOiuSWv14KBFxtdZcCC4H+QrHx4RGvW
-	 xtQEWt+R3R9KQZs46rBKlft9e+A4Ghd+xHNZYtos0pkvD/hQfAxQaf2ToDRouoDTCGsH7
-	 0nlxV1hGznhcbv01TCb64rQDN+t1TLBrfJ2GPVF3Fhhp/Y74i7yyVscgkKTS757FXn8h/
-	 Aho9BpthBd2iNy5WGeY3qYZNzrpWv7lTfiN3kRWnRVUJVb5vGmN3FfRnVABkDt5VL4Nqc
-	 3shaXTlm+7t4dXxUWAw7lQOhSR5OuC+Qeili3X5tAQFYxiB+wV8G5wNBbSNj0RMVxhw==
+	bh=EHsuVwBGxtPvq0Ti8EUWGpR0mU9CMPDXooKQPSF3vMo=;
+	b=lsq4Z/SR16Rq9QEXa087rUvdLR8amM/lecNrxo09WIqnsfcfLZT12wLHqP7bDAzlepXv
+	 Df3eXWmj0/I386Fgy5YYpOlnogvJ0ZfMIwvNI4TQZxi0bCSChAj3ADnL1jJgG4vuPMVwf
+	 GBEt+WdbESBJNdNpBkofz8hVjYTh7Rcagfrn7Lt5DoCHO7hWjaP0HXVL+sfPyckgaZhQa
+	 gnkTphjL7NcsuLKoXI1C2PPDWJjSlcc+y/NTJFRyQZha7JUgYJMwzGLB94c2Xv/tmgQOS
+	 t7OMNAuawpS1029jWdWF0zYFdBTP3dZxNfGSCWtj7ulmMyH3eyo53R2cYXPt0Ki8yBg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=none header.from=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=YnxWuuBT;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514469;
-	bh=wqoBQDQgTmf5bKZL5diNuahczJh1zqnoZJNtaAgemmM=;
+	d=lists.u-boot-project.org; s=default; t=1797514472;
+	bh=EHsuVwBGxtPvq0Ti8EUWGpR0mU9CMPDXooKQPSF3vMo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rhxkSBXVGRgRvLGa3f0+jpTqzExdIYT5renlieJQwJ6hEs2qtMV5bqyEFyTxpekkV
-	 kf67kSkTcMEvOyT6vs+zas0Yn/2iRd26T3iZ79arq3a4skLKxsY5RB5Mm6ZYFQKlRY
-	 +AWyfQmAXQhlZkAWT2HAimoH7FbtKUY0PaSEbOL/45hl6mdgBZl6kB4u7PO3dbZKqP
-	 mcW8Wo4h9vjMuGrDbNqocmtwZiUvPBfbecGLrDpPkpOPkKZG5hWujBWSLrL5DMTKgZ
-	 jOKA0RVRUREJAEHWjyjuFF8VOuJxplWLN02kZJmYIpL6y8jUblbHacUTDi0vS+kLPt
-	 +FkHLhjMbi+yQ==
+	b=CbjrCNOnXs8ctkkTpnZTvmXZunnzuGnJZGejrO5/y6nhrqrNHpUXtGthiOo9chcTP
+	 w+yUaWuj13lczoOLj0MO0a0/Zunz0rul4nZnt8PyAjovkvKf0mi+Cc7QV/X7zt7AZg
+	 wMoiLhCty4Ce0uXF9C1YdW+scI5JgHER1sEOJjCsRqMB0aPSAX2RrPqG2OgHuieLSq
+	 PJ+bCZwR74OoT/wTtiLg4IJgN173Pqes5Nrp0Am8sEmAM4x3j7s5qPPji7X2sogzbz
+	 qETxY8/smzUiZ9Ubg2N6fNlvt1N5x/urkVMt7y9uAPwvx4GAoVXxn3jr4PscVVhhly
+	 ZyQ7rdCVI3P5g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A5C5741177;
-	Thu, 17 Dec 2026 13:34:29 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 28B27E5C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 7705B4125C;
+	Thu, 17 Dec 2026 13:34:32 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 403A875E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 0EECC406C5
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:00 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 324F440CE7
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PsjKhC_MxmG8 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 03:01:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9127940111
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=43.155.80.173
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=43.155.80.173;
- helo=bg5.exmail.qq.com; envelope-from=goumin@linux.spacemit.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=none (p=none dis=none)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3Ed6Aik9GLEz for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 03:02:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0F07540C3D
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=54.204.34.129
+X-Greylist: delayed 76 seconds by postgrey-1.37 at util1.osuosl.org;
+ Thu, 17 Dec 2026 03:02:11 UTC
+Authentication-Results: smtp4.osuosl.org; dmarc=none (p=none dis=none)
  header.from=linux.spacemit.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com
- header.a=rsa-sha256 header.s=mxsw2412 header.b=TeiuNqIi
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.155.80.173])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9127940111
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:01:56 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (1024-bit key) header.d=linux.spacemit.com
+ header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412
+ header.b=YnxWuuBT
+Received-SPF: Pass (sender SPF authorized) identity=helo;
+ client-ip=54.204.34.129; helo=smtpbguseast1.qq.com;
+ envelope-from=goumin@linux.spacemit.com; receiver=<UNKNOWN> 
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 0F07540C3D
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
- s=mxsw2412; t=1797476406;
- bh=wqoBQDQgTmf5bKZL5diNuahczJh1zqnoZJNtaAgemmM=;
+ s=mxsw2412; t=1797476391;
+ bh=EHsuVwBGxtPvq0Ti8EUWGpR0mU9CMPDXooKQPSF3vMo=;
  h=From:To:Subject:Date:Message-ID:MIME-Version;
- b=TeiuNqIiE3xk03NXVKsEg6cw9eRMCSX8FLarIEk9zbHSsGuM9lcatA+WxC3OUkvkQ
- QNCVBBYR6pAbuW8UZwdxJavveJUsSrR5oH/LJkP9YPQmk6cc5HJXwawzvSrbRE1Spd
- LFxJki0ZfxoGBH1veY4TK4WTUD+n6Wc7XGH11mAg=
-X-QQ-mid: esmtpsz19t1797476399t5206cbf2
-X-QQ-Originating-IP: ik2GQuPIjCqoIUaGL1UfUzVWINk6e6Ns3aBhWFNf6Hw=
+ b=YnxWuuBTAmvCKNSrHeJkpI0IXprN52A/RkxFwCWay8eQsA3DAG7EcQd5m4iW1Vol0
+ VFPB2bgPTMxwWUfzW3Eod7j2IW4ahj13aJw6AMcucFDgh64tRQHX5/47Cr2S/GGbwE
+ elesw/FHdX2/BaHcTHQWlgBYJSQIbA/TTGgfrPGg=
+X-QQ-mid: esmtpsz19t1797476384t5f09b480
+X-QQ-Originating-IP: /hn0gIME5JL3Og6xm+W0v5PeZFM2kkK5GIFDeyt9FfU=
 Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
  by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 17 Dec 2026 10:59:57 +0800 (CST)
+ id ; Thu, 17 Dec 2026 10:59:41 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 10047258639232573247
+X-BIZMAIL-ID: 14072362268075542226
 EX-QQ-RecipientCnt: 19
 From: Gou Min <goumin@linux.spacemit.com>
 To: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
@@ -111,10 +116,9 @@ Cc: Yao Zi <me@ziyao.cc>, Eric Chung <eric.chung@riscstar.com>,
  Troy Mitchell <troy.mitchell@linux.spacemit.com>,
  Chunyan Zhang <zhang.lyra@gmail.com>,
  Junhui Liu <junhui.liu@pigmoral.tech>, Gou Min <goumin@linux.spacemit.com>
-Subject: [PATCH 7/8] riscv: dts: spacemit: k3: Add PCIe controller and board
- nodes
-Date: Thu, 17 Dec 2026 10:59:36 +0800
-Message-ID: <E999D9D2A36A7986+20261217025937.2239726-7-goumin@linux.spacemit.com>
+Subject: [PATCH 2/8] phy: spacemit: Add SpacemiT K3 Combo PHY driver
+Date: Thu, 17 Dec 2026 10:59:31 +0800
+Message-ID: <2E76E5DAF7D52220+20261217025937.2239726-2-goumin@linux.spacemit.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <275CB84675F30260+20261217025917.2239607-1-goumin@linux.spacemit.com>
 References: <275CB84675F30260+20261217025917.2239607-1-goumin@linux.spacemit.com>
@@ -123,25 +127,25 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-QQ-SENDSIZE: 520
 Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: OKgraWJYmkAvFlbpdQE1hPSwyz2IdpDhOPmcITkBId2pjhIT0J11KhFl
- xZndPeVo+pFCeaCa4BjTqpHNWyI/rmv1fRn3pPS4rXGkCs/kpT25G0BNBWr6Ivj5/fSXP9w
- HqHH34uR0R3vh6RtvDrecFEaqA9kIjPnuQP/BCCY2O0G7xfbIpzYbekIwINIm9YNooaVnkB
- n/cAJ1GrGShY7sPlfDRvoJXDpLm6AkErVfc8AK9vFa838YuzI4jt6eqdTek3O1CWthIDJjn
- I6rZwigSW7UOox87omSn0lL8btN0nVVWvKOCFqMHviHaQnYk7nSl9B5nNLSUZc/qi33n+KQ
- NoOMMaWyStorFd59aFxhhn0UBz6BVuIQJ2A8T1ptWL3/S+Q+63a/swLsnm0KNmDX5JWxIyH
- jKu9enl7U90KJv0LOOw0LOtrjPnzjrgtDOZd0glPLakSHgtE0riH397XDMqsD9Hd9RraQLy
- evgOrSEeEe9vvBX+iCsV1lJ9CTv8TJ7vbXLsM6qvLAe+gpH8xbDweohPntvYs0opwsBjWIr
- h0kqiKSlAZbxe8VY00VqP46KwRXjyGcipO3Kl8+MAgbTzkLwRcXBKyMt5pFw+nONGylj4/b
- jlIKh5efzzFja2SKU6VJdOK4bHPDREKs3NlpkBUhI3TgVYYWHilbfiezUQokysUsU6SZExu
- am18K0iie2plo3Ng5NG3wZN6YhfcVrtd9ha9pZYPKPVCiQywrR3hq6kdPNXiYKEdOFxP4FF
- pxl3ogOiKhyvK3uxbh2Sh+UQPwDaSxJO89Zmctglf8Cpz2oNlyPzamfqX1jkrZKWyw/0yS4
- w4rlVT9GCd0KKLfeRKkZWvCrNh16+1IDs3AU4dz1pVO6p8qtQ0X1oExTMhtqwQulwLKdBkM
- x0YbaVP7DW3XEFl3JQ0WZzEqu6DeruwARqqp0TH8BT118Vno8NlMh1nbLNkSA72MAGvw8ky
- OSBQsaHF0hMbg92PJGE5tSRQghaMWrEMKAKjD7C/0rXocETVbQsyXF09MeVoOVCEbpMptEI
- hctd6dnmqQa0rrLRBUx23wbMJZ6crBo15lbksg5uQvyX4QNoFzeauTlrvmd5hEJzZAUOcSn
- rc4HjpA/pDDEStHHNHlbqU9O5h3vD+ItHzwfJ4vaG0Hd8ZDNhvof9haZZNOuyE5Gnd3kM44
- 5f6LxWXjNx7aZmF7VnbL3rl0gQ==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-XMAILINFO: NpwLs+EI9KdrfArJz87w3pKyNzdZuiPJ5liH7xS0MhN7rJhowYxLn41q
+ z9B2yjlZ0RpMjitkyGzZ2KHyuHFfD7rOx7liLpNaai3R11boiuap+4IRbn0W4mNQ0dQTwVG
+ FZ80F2d1ch1fDAwTQxywccZg1C/Cx8JMF3FdjsSHAZ5XD6VuhApFzCfH5mHs8r3HF5Umxd9
+ ojO51lUq8GLqsVXEaxxkOXVeQqFcdTQNR5T4bQSunWh2E/ZiPDBqv7aUYpjH+YFudFj67vg
+ /wXvKeMuvJKy1LptSDFnbSdenzMuuAwXPoAXIQZGqaF2xynOQDtFfdmF6zQgYv3oGrw7B0q
+ 2ZEytabb4VzRk6lx58UG3/NV2bhGnDHHwV1kl8v09J5/VjKdK6p6W+gLZEO91SaW578Cxk2
+ IPp2twv4mlHpxDSsgj7hDxptS+gCwvZAlQwM0v5C21HCQoG5HzzbzspF2A163xuqw3kr4tH
+ kFZS6om/MjPcTf6WPTGm/XtC0T5P3sdsWe5vKPkUxJWDVY43aHJDCo97cVSLczQGXqae6Rf
+ aI7dxcWux/X3YLf+Z0LlR3U6qsJdvKi3oPdob36UaAnZl2CcycLXal8gl/mZ9WCXPmBl1ae
+ is3EVHkxBREjmp3i1Drni9pZv+zkgFbiaV0fFUNCa4KD5cdq9qVm3yWLi6QxPwmxG5SBIQ6
+ opCTjkdCglHphjinuDIReHLcuF0ExbufzcExbgzOhFn4RrYrHEWD4iWW2PG7hpHOiuMWGlF
+ UJWvCwIjwFkcSunxZGpHpvY7PBnI+6KG0ASKK9xhlkTV6BHb03iCekJMsl+bwZuFa+MMvre
+ O848/2tdvewtF3NmNX+vNiurb7C8f5cgulRhNPtITqRGKH101Og6bULtVB/JPt1gqcL714g
+ W78LxQCoC2RS5XjDtAHh/+2btlHINRBalEbdZM4YiJVjyF3ZMPcgPCm5tqlD1CbuNOYshn6
+ AEvqZRlLdeS9q/2YzTxwOFa9QclzivIHOoe8YiOPs9nq6Nf5qib+wuMe1ApoYSp/jcSvv5Q
+ Erki7LTJeij0kh5gOAJ4FPDLtzr60PlnDYvBDpPw4Ab0neLYEN+2Z7gU+HDA6cw2JfDGz6/
+ DV88tOPJNL4gcrs7kbDeUU9TGGF4na2JVVMZ7V8ZsviTKZiVxN+s/YvmspPBY/aqnkbZVja
+ jwziJ8CL2i8ZNGqQhRjXyOS+SDWcH54yNUCX
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
 X-QQ-RECHKSPAM: 0
 X-Mailman-Approved-At: Thu, 17 Dec 2026 13:33:11 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -156,443 +160,471 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_NONE,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adopt the SpacemiT K3 PCIe Root Complex nodes, pinctrl groups, and board
-enablement for Pico-ITX and CoM260-IFX from the upstream Linux PCIe
-series [1][2] until they land in dts/upstream/.
+Add a generic PHY driver for the SpacemiT K3 PCIe/USB3 Combo PHY
+("spacemit,k3-combo-phy"), ported from upstream Linux
+drivers/phy/spacemit/phy-k3-combo.c and phy-k3-common.c [1].
 
-Place the shared SoC PCIe nodes in spacemit-k3-pcie-u-boot.dtsi and
-include it from k3-pico-itx-u-boot.dtsi and k3-com260-ifx-u-boot.dtsi.
-This avoids duplicating the SoC nodes across board files while working
-around CONFIG_DEVICE_TREE_INCLUDES (spacemit-k3-u-boot.dtsi) being
-appended after board *-u-boot.dtsi files. These temporary additions can
-be removed cleanly once synced into dts/upstream/.
+The driver configures the APMU lane multiplexing matrix, performs shared
+termination calibration via the APB SPARE syscon, validates consumer
+phandle arguments against the configured lane matrix, and initializes
+PCIe lane groups through PLL lock. USB3 lane initialization is left out
+for now and returns -EOPNOTSUPP until a U-Boot K3 USB3 consumer uses the
+combo PHY.
 
-Tested on both SpacemiT K3 Pico-ITX and CoM260-IFX.
-
-Link: https://lore.kernel.org/spacemit/20261125041523.242588-1-inochiama@gmail.com/ [1]
-Link: https://lore.kernel.org/spacemit/20261209192408.2214327-1-jberring@redhat.com/ [2]
+Link: https://git.kernel.org/torvalds/c/7a099760ea63 [1]
 Signed-off-by: Gou Min <goumin@linux.spacemit.com>
 ---
- MAINTAINERS                                 |   1 +
- arch/riscv/dts/k3-com260-ifx-u-boot.dtsi    |  54 ++++
- arch/riscv/dts/k3-pico-itx-u-boot.dtsi      |  40 +++
- arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi | 270 ++++++++++++++++++++
- board/spacemit/k3/MAINTAINERS               |   1 +
- 5 files changed, 366 insertions(+)
- create mode 100644 arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi
+ MAINTAINERS                         |   2 +-
+ drivers/phy/spacemit/Kconfig        |   7 +
+ drivers/phy/spacemit/Makefile       |   1 +
+ drivers/phy/spacemit/phy-k3-combo.c | 397 ++++++++++++++++++++++++++++
+ 4 files changed, 406 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/phy/spacemit/phy-k3-combo.c
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 37ac1647042..eb2f76885da 100644
+index 1c9f399528d..37ac1647042 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1557,6 +1557,7 @@ M:	Yixun Lan <dlan@kernel.org>
+@@ -1557,7 +1557,7 @@ M:	Yixun Lan <dlan@kernel.org>
  S:	Maintained
  T:	git https://git.u-boot-project.org/u-boot/custodians/u-boot-spacemit.git
  F:	arch/riscv/dts/k1-*-u-boot.dtsi
-+F:	arch/riscv/dts/k3-*-u-boot.dtsi
- F:	drivers/phy/spacemit/
+-F:	drivers/phy/spacemit/phy-k1-usb2.c
++F:	drivers/phy/spacemit/
  N:	spacemit
  K:	spacemit
-diff --git a/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi b/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi
-index cce42122a01..75817f0357e 100644
---- a/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi
-+++ b/arch/riscv/dts/k3-com260-ifx-u-boot.dtsi
-@@ -7,3 +7,57 @@
-  * riscv: dts: spacemit: k3: use com260 8gb memory configuration
-  */
- / { memory@100000000 { reg = <0x1 0x00000000 0x2 0x00000000>; }; };
+ 
+diff --git a/drivers/phy/spacemit/Kconfig b/drivers/phy/spacemit/Kconfig
+index 16e9ece073e..6f03bb4050e 100644
+--- a/drivers/phy/spacemit/Kconfig
++++ b/drivers/phy/spacemit/Kconfig
+@@ -19,3 +19,10 @@ config PHY_SPACEMIT_K1_USB2
+ 	  configures the PLL for the 24 MHz reference clock, releases the
+ 	  internal resets and enables the PHY clocks before the controller
+ 	  is started.
 +
-+#include "spacemit-k3-pcie-u-boot.dtsi"
-+
-+/ {
-+	reg_sys_3v3: regulator-sys-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "SYS_VDD3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&combophy {
-+	spacemit,apmu = <&syscon_apmu 0x14>;
-+	status = "okay";
-+};
-+
-+&pcie0_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie0_1_cfg>;
-+	num-lanes = <4>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_sys_3v3>;
-+		phys = <&combophy 0 PHY_TYPE_PCIE>,
-+		       <&combophy 1 PHY_TYPE_PCIE>;
-+	};
-+};
-+
-+&pcie3_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie3_0_cfg>;
-+	num-lanes = <1>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_sys_3v3>;
-+		phys = <&combophy 4 PHY_TYPE_PCIE>;
-+	};
-+};
-+
-+&pcie4_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie4_1_cfg>;
-+	num-lanes = <1>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_sys_3v3>;
-+		phys = <&combophy 5 PHY_TYPE_PCIE>;
-+	};
-+};
-diff --git a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi b/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
-index 8995d5e137e..6cf75f2e7ca 100644
---- a/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
-+++ b/arch/riscv/dts/k3-pico-itx-u-boot.dtsi
-@@ -7,3 +7,43 @@
-  * riscv: dts: spacemit: k3: use pico-itx 8gb memory configuration
-  */
- / { memory@100000000 { reg = <0x1 0x00000000 0x2 0x00000000>; }; };
-+
-+#include "spacemit-k3-pcie-u-boot.dtsi"
-+
-+&pcie0_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie0_0_cfg>;
-+	num-lanes = <4>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_aux_vcc3v3>;
-+		phys = <&combophy 0 PHY_TYPE_PCIE>,
-+		       <&combophy 1 PHY_TYPE_PCIE>;
-+	};
-+};
-+
-+&pcie2_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie2_0_cfg>;
-+	num-lanes = <2>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_aux_vcc3v3>;
-+		phys = <&combophy 2 PHY_TYPE_PCIE>,
-+		       <&combophy 3 PHY_TYPE_PCIE>;
-+	};
-+};
-+
-+&pcie4_rc {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pcie4_0_cfg>;
-+	num-lanes = <1>;
-+	status = "okay";
-+
-+	pcie@0 {
-+		vpcie3v3-supply = <&reg_aux_vcc3v3>;
-+		phys = <&combophy 5 PHY_TYPE_PCIE>;
-+	};
-+};
-diff --git a/arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi b/arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi
++config PHY_SPACEMIT_K3_COMBO
++	bool "SpacemiT K3 PCIe/USB3 Combo PHY driver"
++	depends on PHY
++	help
++	  Enable support for the PCIe/USB3 Combo PHY integrated in the
++	  SpacemiT K3 SoC.
+diff --git a/drivers/phy/spacemit/Makefile b/drivers/phy/spacemit/Makefile
+index cad47d11bfa..84dd05f1db7 100644
+--- a/drivers/phy/spacemit/Makefile
++++ b/drivers/phy/spacemit/Makefile
+@@ -1,2 +1,3 @@
+ obj-$(CONFIG_PHY_SPACEMIT_K1_PCIE) += phy-k1-pcie.o
+ obj-$(CONFIG_PHY_SPACEMIT_K1_USB2) += phy-k1-usb2.o
++obj-$(CONFIG_PHY_SPACEMIT_K3_COMBO) += phy-k3-combo.o
+diff --git a/drivers/phy/spacemit/phy-k3-combo.c b/drivers/phy/spacemit/phy-k3-combo.c
 new file mode 100644
-index 00000000000..a170b8fe76c
+index 00000000000..1eef13254a1
 --- /dev/null
-+++ b/arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi
-@@ -0,0 +1,270 @@
-+// SPDX-License-Identifier: GPL-2.0+ OR MIT
++++ b/drivers/phy/spacemit/phy-k3-combo.c
+@@ -0,0 +1,397 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Temporary SpacemiT K3 PCIe RC nodes and pinctrl groups matching upstream
-+ * Linux K3 PCIe patches; drop once synced into dts/upstream/.
++ * SpacemiT K3 PCIe/USB3 Combo PHY driver
++ *
++ * Ported from the Linux SpacemiT K3 Combo PHY driver:
++ * Copyright (c) 2025-2026 SpacemiT Technology Co. Ltd
 + */
 +
-+&{/soc} {
-+	pcie0_rc: pcie@80000000 {
-+		compatible = "spacemit,k3-pcie";
-+		reg = <0x0 0x80000000 0x0 0x00001000>,
-+		      <0x0 0x80300000 0x0 0x00003f20>,
-+		      <0x11 0x00000000 0x0 0x00010000>,
-+		      <0x0 0x82900000 0x0 0x00001000>,
-+		      <0x0 0x80100000 0x0 0x00001000>;
-+		reg-names = "dbi", "atu", "config", "link", "dbi2";
-+		device_type = "pci";
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		clocks = <&syscon_apmu CLK_APMU_PCIE_PORTA_DBI>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTA_MSTE>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTA_SLV>;
-+		clock-names = "dbi", "mstr", "slv";
-+		msi-parent = <&simsic>;
-+		ranges = <0x01000000 0x00 0x00010000 0x11 0x00010000 0x0 0x00100000>,
-+			 <0x02000000 0x0 0x00110000 0x11 0x00110000 0x0 0x7fef0000>,
-+			 <0x43000000 0x18 0x00000000 0x18 0x00000000 0x1 0x00000000>;
-+		resets = <&syscon_apmu RESET_APMU_PCIE_A_DBI>,
-+			 <&syscon_apmu RESET_APMU_PCIE_A_MASTER>,
-+			 <&syscon_apmu RESET_APMU_PCIE_A_SLAVE>;
-+		reset-names = "dbi", "mstr", "slv";
-+		max-link-speed = <3>;
-+		linux,pci-domain = <0>;
-+		spacemit,apmu = <&syscon_apmu 0x1f0>;
-+		status = "disabled";
++#include <asm/io.h>
++#include <dm.h>
++#include <dm/device_compat.h>
++#include <dm/ofnode.h>
++#include <errno.h>
++#include <generic-phy.h>
++#include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/iopoll.h>
 +
-+		pcie0_port: pcie@0 {
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			reg = <0x0 0x0 0x0 0x0 0x0>;
-+			bus-range = <0x01 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			ranges;
-+		};
-+	};
++#include <dt-bindings/phy/phy.h>
 +
-+	pcie1_rc: pcie@80400000 {
-+		compatible = "spacemit,k3-pcie";
-+		reg = <0x0 0x80400000 0x0 0x00001000>,
-+		      <0x0 0x80700000 0x0 0x00003f20>,
-+		      <0x11 0x80000000 0x0 0x00010000>,
-+		      <0x0 0x82c00000 0x0 0x00001000>,
-+		      <0x0 0x80500000 0x0 0x00001000>;
-+		reg-names = "dbi", "atu", "config", "link", "dbi2";
-+		device_type = "pci";
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		clocks = <&syscon_apmu CLK_APMU_PCIE_PORTB_DBI>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTB_MSTE>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTB_SLV>;
-+		clock-names = "dbi", "mstr", "slv";
-+		msi-parent = <&simsic>;
-+		ranges = <0x01000000 0x0 0x00010000 0x11 0x80010000 0x0 0x00100000>,
-+			 <0x02000000 0x0 0x80110000 0x11 0x80110000 0x0 0x7fef0000>,
-+			 <0x43000000 0x16 0x00000000 0x16 0x00000000 0x1 0x00000000>;
-+		resets = <&syscon_apmu RESET_APMU_PCIE_B_DBI>,
-+			 <&syscon_apmu RESET_APMU_PCIE_B_MASTER>,
-+			 <&syscon_apmu RESET_APMU_PCIE_B_SLAVE>;
-+		reset-names = "dbi", "mstr", "slv";
-+		max-link-speed = <3>;
-+		linux,pci-domain = <1>;
-+		spacemit,apmu = <&syscon_apmu 0x1d0>;
-+		status = "disabled";
++/* APMU lane matrix configuration */
++#define PMUA_PCIE_SUBSYS_MGMT		0x1d8
++#define PU_MATRIX_CONF_MASK		GENMASK(4, 0)
 +
-+		pcie1_port: pcie@0 {
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			reg = <0x0 0x0 0x0 0x0 0x0>;
-+			bus-range = <0x01 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			ranges;
-+		};
-+	};
++/* APB_SPARE calibration registers */
++#define APB_SPARE_PU_CAL		0x178
++#define PU_CAL				BIT(17)
 +
-+	pcie2_rc: pcie@80800000 {
-+		compatible = "spacemit,k3-pcie";
-+		reg = <0x0 0x80800000 0x0 0x00001000>,
-+		      <0x0 0x80b00000 0x0 0x00003f20>,
-+		      <0x12 0x00000000 0x0 0x00010000>,
-+		      <0x0 0x82d00000 0x0 0x00001000>,
-+		      <0x0 0x80900000 0x0 0x00001000>;
-+		reg-names = "dbi", "atu", "config", "link", "dbi2";
-+		device_type = "pci";
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		clocks = <&syscon_apmu CLK_APMU_PCIE_PORTC_DBI>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTC_MSTE>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTC_SLV>;
-+		clock-names = "dbi", "mstr", "slv";
-+		msi-parent = <&simsic>;
-+		ranges = <0x01000000 0x00 0x00000000 0x12 0x00010000 0x0 0x00100000>,
-+			 <0x02000000 0x0 0x00110000 0x12 0x00110000 0x0 0x7fef0000>,
-+			 <0x43000000 0x15 0x00000000 0x15 0x00000000 0x1 0x00000000>;
-+		resets = <&syscon_apmu RESET_APMU_PCIE_C_DBI>,
-+			 <&syscon_apmu RESET_APMU_PCIE_C_MASTER>,
-+			 <&syscon_apmu RESET_APMU_PCIE_C_SLAVE>;
-+		reset-names = "dbi", "mstr", "slv";
-+		linux,pci-domain = <2>;
-+		max-link-speed = <3>;
-+		spacemit,apmu = <&syscon_apmu 0x1c8>;
-+		status = "disabled";
++#define APB_SPARE_RCAL_HSIO		0x17c
++#define APB_SPARE_PU_CAL_DONE		BIT(8)
++#define RCAL_OVRD_PTRIM			GENMASK(23, 20)
++#define RCAL_OVRD_NTRIM			GENMASK(27, 24)
++#define RCAL_OVRD_PTRIM_EN		BIT(28)
++#define RCAL_OVRD_NTRIM_EN		BIT(29)
++#define RCAL_OVRD_STABLE_VAL		BIT(30)
++#define RCAL_OVRD_STABLE_EN		BIT(31)
 +
-+		pcie2_port: pcie@0 {
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			reg = <0x0 0x0 0x0 0x0 0x0>;
-+			bus-range = <0x01 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			ranges;
-+		};
-+	};
++#define RCAL_OVRD_TRIM_EN		(RCAL_OVRD_NTRIM_EN | RCAL_OVRD_PTRIM_EN)
++#define RCAL_OVRD_TRIM_MASK		(RCAL_OVRD_NTRIM | RCAL_OVRD_PTRIM)
++#define RCAL_OVRD_NTRIM_FALLBACK	0x6
++#define RCAL_OVRD_PTRIM_FALLBACK	0xa
 +
-+	pcie3_rc: pcie@80c00000 {
-+		compatible = "spacemit,k3-pcie";
-+		reg = <0x0 0x80c00000 0x0 0x00001000>,
-+		      <0x0 0x80f00000 0x0 0x00003f20>,
-+		      <0x12 0x80000000 0x0 0x00010000>,
-+		      <0x0 0x82a00000 0x0 0x00001000>,
-+		      <0x0 0x80d00000 0x0 0x00001000>;
-+		reg-names = "dbi", "atu", "config", "link", "dbi2";
-+		device_type = "pci";
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		clocks = <&syscon_apmu CLK_APMU_PCIE_PORTD_DBI>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTD_MSTE>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTD_SLV>;
-+		clock-names = "dbi", "mstr", "slv";
-+		msi-parent = <&simsic>;
-+		ranges = <0x01000000 0x0 0x00010000 0x12 0x80010000 0x0 0x100000>,
-+			 <0x02000000 0x0 0x80110000 0x12 0x80110000 0x0 0x3fef0000>,
-+			 <0x43000000 0x14 0x00000000 0x14 0x00000000 0x1 0x00000000>;
-+		resets = <&syscon_apmu RESET_APMU_PCIE_D_DBI>,
-+			 <&syscon_apmu RESET_APMU_PCIE_D_MASTER>,
-+			 <&syscon_apmu RESET_APMU_PCIE_D_SLAVE>;
-+		reset-names = "dbi", "mstr", "slv";
-+		linux,pci-domain = <3>;
-+		max-link-speed = <3>;
-+		spacemit,apmu = <&syscon_apmu 0x1e0>;
-+		status = "disabled";
++/* Per-lane PHY registers */
++#define PHY_RESET_CFG			0x0004
++#define PHY_RESET_EN_SD_AFTER_LOCK	BIT(6)
 +
-+		pcie3_port: pcie@0 {
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			reg = <0x0 0x0 0x0 0x0 0x0>;
-+			bus-range = <0x01 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			ranges;
-+		};
-+	};
++#define PCIE_PU_ADDR_CLK_CFG		0x0008
++#define PHY_CLK_PLL_READY		BIT(0)
++#define CFG_SW_PHY_INIT_DONE		BIT(11)
 +
-+	pcie4_rc: pcie@81000000 {
-+		compatible = "spacemit,k3-pcie";
-+		reg = <0x0 0x81000000 0x0 0x00001000>,
-+		      <0x0 0x81300000 0x0 0x00003f20>,
-+		      <0x12 0xc0000000 0x0 0x00010000>,
-+		      <0x0 0x82b00000 0x0 0x00001000>,
-+		      <0x0 0x81100000 0x0 0x00001000>;
-+		reg-names = "dbi", "atu", "config", "link", "dbi2";
-+		device_type = "pci";
-+		#address-cells = <3>;
-+		#size-cells = <2>;
-+		clocks = <&syscon_apmu CLK_APMU_PCIE_PORTE_DBI>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTE_MSTE>,
-+			 <&syscon_apmu CLK_APMU_PCIE_PORTE_SLV>;
-+		clock-names = "dbi", "mstr", "slv";
-+		msi-parent = <&simsic>;
-+		ranges = <0x01000000 0x0 0x00000000 0x12 0xc0010000 0x0 0x100000>,
-+			 <0x02000000 0x0 0xc0110000 0x12 0xc0110000 0x0 0x3fef0000>,
-+			 <0x43000000 0x13 0x00000000 0x13 0x00000000 0x1 0x00000000>;
-+		resets = <&syscon_apmu RESET_APMU_PCIE_E_DBI>,
-+			 <&syscon_apmu RESET_APMU_PCIE_E_MASTER>,
-+			 <&syscon_apmu RESET_APMU_PCIE_E_SLAVE>;
-+		reset-names = "dbi", "mstr", "slv";
-+		linux,pci-domain = <4>;
-+		max-link-speed = <3>;
-+		spacemit,apmu = <&syscon_apmu 0x1e8>;
-+		status = "disabled";
++#define PHY_MODE_CFG			0x000c
++#define PHY_MODE_DYNAMIC_LOCK		BIT(2)
 +
-+		pcie4_port: pcie@0 {
-+			device_type = "pci";
-+			compatible = "pciclass,0604";
-+			reg = <0x0 0x0 0x0 0x0 0x0>;
-+			bus-range = <0x01 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			ranges;
-+		};
-+	};
++#define PHY_PU_SEL			0x0040
++#define PHY_PU_TX_SEND_DUMMY_DATA	BIT(13)
++
++#define PCIE_RX_REG1			0x0050
++#define PCIE_RX_REFCLK_MODE		GENMASK(1, 0)
++#define PCIE_RX_REFCLK_MODE_DRIVER	1
++#define PCIE_RX_SEL_TRI_CODE		BIT(2)
++#define PCIE_RX_LEGACY			GENMASK(15, 8)
++#define PCIE_RX_LEGACY_DEFAULT		0x65
++
++#define PHY_PLL_REG1			0x0058
++#define PHY_PLL_FREF_MASK		GENMASK(15, 12)
++#define PHY_PLL_FREF_24M_PCIE		0x2
++#define PHY_PLL_SSC_DEP_SEL		GENMASK(27, 24)
++
++#define PHY_PLL_REG2			0x005c
++#define PHY_PLL_REFCLK_EN		BIT(20)
++#define PHY_PLL_SEL_REF100		BIT(21)
++
++/* PCIe RX analog tuning parameters */
++#define PHY_RX_REG_A			0x0060
++#define PHY_RX_REG0_MASK		GENMASK(7, 0)
++#define PHY_RX_REG1_MASK		GENMASK(15, 8)
++#define PHY_RX_REG2_MASK		GENMASK(23, 16)
++#define PHY_RX_REG3_MASK		GENMASK(31, 24)
++#define PHY_RX_PCIE_REG0_VAL		0x10
++#define PHY_RX_PCIE_REG1_VAL		0x78
++#define PHY_RX_PCIE_REG2_VAL		0x98
++#define PHY_RX_PCIE_REG3_VAL		0xdf
++
++#define PHY_RX_REG_B			0x0064
++#define PHY_RX_REG4_MASK		GENMASK(7, 0)
++#define PHY_RX_REG5_MASK		GENMASK(15, 8)
++#define PHY_RX_REG6_MASK		GENMASK(23, 16)
++#define PHY_RX_REGB_MASK		GENMASK(23, 0)
++#define PHY_RX_PCIE_REG4_VAL		0xb4
++#define PHY_RX_PCIE_REG5_VAL		0x88
++#define PHY_RX_PCIE_REG6_VAL		0x28
++
++#define PCIE_POLL_DELAY_US		500
++#define PCIE_PLL_TIMEOUT_US		500000
++#define PU_CAL_TIMEOUT_US		2000000
++
++#define COMBPHY_MAX_SUBPHYS		6
++#define COMBPHY_MAX_LANES		2
++
++struct k3_phy_lane_group_data {
++	u32 lanes;
++	u8 config;
++	u8 mask;
++	u32 offsets[COMBPHY_MAX_LANES];
 +};
 +
-+&pinctrl {
-+	pcie0_0_cfg: pcie0-0-cfg {
-+		pcie0-0-pins {
-+			pinmux = <K3_PADCONF(79, 5)>,	/* pcie0 perst */
-+				 <K3_PADCONF(81, 5)>;	/* pcie0 clkreq */
-+
-+			bias-pull-up = <1>;
-+			drive-strength = <33>;
-+			power-source = <1800>;
-+		};
-+	};
-+
-+	pcie0_1_cfg: pcie0-1-cfg {
-+		pcie0-1-pins {
-+			pinmux = <K3_PADCONF(79, 5)>,	/* pcie0 perst */
-+				 <K3_PADCONF(81, 5)>;	/* pcie0 clkreq */
-+
-+			bias-pull-up = <1>;
-+			drive-strength = <38>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	pcie2_0_cfg: pcie2-0-cfg {
-+		pcie2-0-pins {
-+			pinmux = <K3_PADCONF(25, 4)>,	/* pcie2 perst */
-+				 <K3_PADCONF(27, 4)>;	/* pcie2 clkreq */
-+
-+			drive-strength = <38>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	pcie3_0_cfg: pcie3-0-cfg {
-+		pcie3-0-pins {
-+			pinmux = <K3_PADCONF(3, 4)>,	/* pcie3 perst */
-+				 <K3_PADCONF(5, 4)>;	/* pcie3 clkreq */
-+
-+			bias-pull-up = <1>;
-+			drive-strength = <38>;
-+			power-source = <3300>;
-+		};
-+	};
-+
-+	pcie4_0_cfg: pcie4-0-cfg {
-+		pcie4-0-pins {
-+			pinmux = <K3_PADCONF(76, 5)>,	/* pcie4 perst */
-+				 <K3_PADCONF(77, 5)>,	/* pcie4 wake */
-+				 <K3_PADCONF(78, 5)>;	/* pcie4 clkreq */
-+
-+			bias-pull-up = <1>;
-+			drive-strength = <33>;
-+			power-source = <1800>;
-+		};
-+	};
-+
-+	pcie4_1_cfg: pcie4-1-cfg {
-+		pcie4-1-pins {
-+			pinmux = <K3_PADCONF(76, 5)>,	/* pcie4 perst */
-+				 <K3_PADCONF(78, 5)>;	/* pcie4 clkreq */
-+
-+			bias-pull-up = <1>;
-+			drive-strength = <38>;
-+			power-source = <3300>;
-+		};
-+	};
++struct k3_lane_group {
++	const struct k3_phy_lane_group_data *data;
++	bool is_pcie;
 +};
-diff --git a/board/spacemit/k3/MAINTAINERS b/board/spacemit/k3/MAINTAINERS
-index c37ca985b46..894bbce9104 100644
---- a/board/spacemit/k3/MAINTAINERS
-+++ b/board/spacemit/k3/MAINTAINERS
-@@ -7,3 +7,4 @@ F:	configs/spacemit_k3_defconfig
- F:	include/configs/spacemit-k3.h
- F:	arch/riscv/dts/spacemit-k3-binman.dtsi
- F:	arch/riscv/dts/spacemit-k3-u-boot.dtsi
-+F:	arch/riscv/dts/spacemit-k3-pcie-u-boot.dtsi
++
++struct k3_combo_phy {
++	void __iomem *base;
++	void __iomem *apmu_base;
++	void __iomem *apb_spare;
++	struct k3_lane_group groups[COMBPHY_MAX_SUBPHYS];
++};
++
++/*
++ * Sub-PHYs 0, 1, and 5 are dedicated PCIe lanes (not USB3-muxable), so
++ * mask = 0x00 and config = 0xff ensure the USB3 match check is always false.
++ */
++static const struct k3_phy_lane_group_data k3_combphy_lane_datas[COMBPHY_MAX_SUBPHYS] = {
++	[0] = {
++		.lanes = 2,
++		.config = 0xff,
++		.mask = 0x00,
++		.offsets = { 0x0, 0x400 },
++	},
++	[1] = {
++		.lanes = 2,
++		.config = 0xff,
++		.mask = 0x00,
++		.offsets = { 0x100000, 0x100400 },
++	},
++	[2] = {
++		.lanes = 1,
++		.config = 0x14,
++		.mask = 0x14,
++		.offsets = { 0x200000 },
++	},
++	[3] = {
++		.lanes = 1,
++		.config = 0x12,
++		.mask = 0x12,
++		.offsets = { 0x300000 },
++	},
++	[4] = {
++		.lanes = 1,
++		.config = 0x11,
++		.mask = 0x11,
++		.offsets = { 0x400000 },
++	},
++	[5] = {
++		.lanes = 1,
++		.config = 0xff,
++		.mask = 0x00,
++		.offsets = { 0x500000 },
++	},
++};
++
++static void k3_phy_calibrate(struct udevice *dev, struct k3_combo_phy *priv)
++{
++	u32 val;
++	int ret;
++
++	val = readl(priv->apb_spare + APB_SPARE_RCAL_HSIO);
++	if (val & APB_SPARE_PU_CAL_DONE)
++		return;
++
++	setbits_le32(priv->apb_spare + APB_SPARE_PU_CAL, PU_CAL);
++
++	ret = readl_poll_sleep_timeout(priv->apb_spare + APB_SPARE_RCAL_HSIO,
++				       val, val & APB_SPARE_PU_CAL_DONE,
++				       PCIE_POLL_DELAY_US, PU_CAL_TIMEOUT_US);
++	if (ret) {
++		dev_warn(dev,
++			 "PHY calibration timed out, using fallback trim values\n");
++		clrsetbits_le32(priv->apb_spare + APB_SPARE_RCAL_HSIO,
++				RCAL_OVRD_TRIM_EN | RCAL_OVRD_STABLE_VAL |
++				RCAL_OVRD_TRIM_MASK | RCAL_OVRD_STABLE_EN,
++				RCAL_OVRD_TRIM_EN | RCAL_OVRD_STABLE_VAL |
++				FIELD_PREP(RCAL_OVRD_NTRIM,
++					   RCAL_OVRD_NTRIM_FALLBACK) |
++				FIELD_PREP(RCAL_OVRD_PTRIM,
++					   RCAL_OVRD_PTRIM_FALLBACK) |
++				RCAL_OVRD_STABLE_EN);
++	}
++}
++
++static int k3_pcie_phy_init(struct k3_combo_phy *priv, struct phy *phy)
++{
++	const struct k3_phy_lane_group_data *data = priv->groups[phy->id].data;
++	void __iomem *phy_base = priv->base + data->offsets[0];
++	u32 val;
++	int ret;
++	u32 i;
++
++	clrsetbits_le32(phy_base + PHY_PLL_REG1, PHY_PLL_FREF_MASK,
++			FIELD_PREP(PHY_PLL_FREF_MASK, PHY_PLL_FREF_24M_PCIE));
++
++	clrbits_le32(phy_base + PHY_PLL_REG2, PHY_PLL_SEL_REF100);
++
++	for (i = 0; i < data->lanes; i++) {
++		void __iomem *lane_base = priv->base + data->offsets[i];
++
++		clrbits_le32(lane_base + PCIE_RX_REG1, PCIE_RX_REFCLK_MODE);
++	}
++
++	setbits_le32(phy_base + PHY_PLL_REG2, PHY_PLL_REFCLK_EN);
++
++	/* Select internal refclk driver mode on lane 0 after enabling refclk */
++	val = FIELD_PREP(PCIE_RX_REFCLK_MODE, PCIE_RX_REFCLK_MODE_DRIVER) |
++	      PCIE_RX_SEL_TRI_CODE |
++	      FIELD_PREP(PCIE_RX_LEGACY, PCIE_RX_LEGACY_DEFAULT);
++	writel(val, phy_base + PCIE_RX_REG1);
++
++	/* Disable SSC on lane 0 */
++	clrbits_le32(phy_base + PHY_PLL_REG1, PHY_PLL_SSC_DEP_SEL);
++
++	for (i = 0; i < data->lanes; i++) {
++		void __iomem *lane_base = priv->base + data->offsets[i];
++
++		/* Send dummy data while idle to avoid unaligned TX output */
++		setbits_le32(lane_base + PHY_PU_SEL,
++			     PHY_PU_TX_SEND_DUMMY_DATA);
++
++		/* Disable sampling data after CDR lock */
++		clrbits_le32(lane_base + PHY_RESET_CFG,
++			     PHY_RESET_EN_SD_AFTER_LOCK);
++
++		/* Enable dynamic lock */
++		setbits_le32(lane_base + PHY_MODE_CFG, PHY_MODE_DYNAMIC_LOCK);
++
++		val = FIELD_PREP(PHY_RX_REG0_MASK, PHY_RX_PCIE_REG0_VAL) |
++		      FIELD_PREP(PHY_RX_REG1_MASK, PHY_RX_PCIE_REG1_VAL) |
++		      FIELD_PREP(PHY_RX_REG2_MASK, PHY_RX_PCIE_REG2_VAL) |
++		      FIELD_PREP(PHY_RX_REG3_MASK, PHY_RX_PCIE_REG3_VAL);
++		writel(val, lane_base + PHY_RX_REG_A);
++
++		clrsetbits_le32(lane_base + PHY_RX_REG_B, PHY_RX_REGB_MASK,
++				FIELD_PREP(PHY_RX_REG4_MASK,
++					   PHY_RX_PCIE_REG4_VAL) |
++				FIELD_PREP(PHY_RX_REG5_MASK,
++					   PHY_RX_PCIE_REG5_VAL) |
++				FIELD_PREP(PHY_RX_REG6_MASK,
++					   PHY_RX_PCIE_REG6_VAL));
++
++		setbits_le32(lane_base + PCIE_PU_ADDR_CLK_CFG,
++			     CFG_SW_PHY_INIT_DONE);
++	}
++
++	ret = readl_poll_sleep_timeout(phy_base + PCIE_PU_ADDR_CLK_CFG, val,
++				       val & PHY_CLK_PLL_READY,
++				       PCIE_POLL_DELAY_US, PCIE_PLL_TIMEOUT_US);
++	if (ret) {
++		dev_err(phy->dev, "PHY %lu PLL lock timeout\n", phy->id);
++		return ret;
++	}
++
++	return 0;
++}
++
++static int k3_combo_phy_init(struct phy *phy)
++{
++	struct k3_combo_phy *priv = dev_get_priv(phy->dev);
++
++	if (phy->id >= COMBPHY_MAX_SUBPHYS)
++		return -EINVAL;
++
++	if (!priv->groups[phy->id].is_pcie)
++		return -EOPNOTSUPP;
++
++	return k3_pcie_phy_init(priv, phy);
++}
++
++static int k3_combo_phy_of_xlate(struct phy *phy,
++				 struct ofnode_phandle_args *args)
++{
++	struct k3_combo_phy *priv = dev_get_priv(phy->dev);
++	u32 phy_id, phy_type;
++	bool is_pcie;
++
++	if (args->args_count != 2) {
++		dev_err(phy->dev, "Invalid number of PHY arguments: %d\n",
++			args->args_count);
++		return -EINVAL;
++	}
++
++	phy_id = args->args[0];
++	phy_type = args->args[1];
++
++	if (phy_id >= COMBPHY_MAX_SUBPHYS) {
++		dev_err(phy->dev, "Invalid PHY id: %u\n", phy_id);
++		return -EINVAL;
++	}
++
++	is_pcie = priv->groups[phy_id].is_pcie;
++	if ((is_pcie && phy_type != PHY_TYPE_PCIE) ||
++	    (!is_pcie && phy_type != PHY_TYPE_USB3)) {
++		dev_err(phy->dev, "PHY %u mode mismatch (requested %u, configured %s)\n",
++			phy_id, phy_type, is_pcie ? "pcie" : "usb3");
++		return -EINVAL;
++	}
++
++	if (phy_type != PHY_TYPE_PCIE) {
++		dev_err(phy->dev, "PHY %u USB3 mode is not supported\n",
++			phy_id);
++		return -EOPNOTSUPP;
++	}
++
++	phy->id = phy_id;
++
++	return 0;
++}
++
++static const struct phy_ops k3_combo_phy_ops = {
++	.of_xlate	= k3_combo_phy_of_xlate,
++	.init		= k3_combo_phy_init,
++};
++
++static int k3_combo_phy_probe(struct udevice *dev)
++{
++	struct k3_combo_phy *priv = dev_get_priv(dev);
++	struct ofnode_phandle_args args;
++	fdt_addr_t addr;
++	u32 config;
++	int ret;
++	u32 i;
++
++	priv->base = dev_read_addr_ptr(dev);
++	if (!priv->base)
++		return -EINVAL;
++
++	ret = dev_read_phandle_with_args(dev, "spacemit,apb-spare", NULL, 0, 0,
++					 &args);
++	if (ret) {
++		dev_err(dev, "Failed to find spacemit,apb-spare: %d\n", ret);
++		return ret;
++	}
++
++	addr = ofnode_get_addr(args.node);
++	if (addr == FDT_ADDR_T_NONE)
++		return -EINVAL;
++	priv->apb_spare = (void __iomem *)addr;
++
++	ret = dev_read_phandle_with_args(dev, "spacemit,apmu", NULL, 1, 0,
++					 &args);
++	if (ret) {
++		dev_err(dev, "Failed to find spacemit,apmu: %d\n", ret);
++		return ret;
++	}
++
++	if (args.args_count != 1)
++		return -EINVAL;
++
++	addr = ofnode_get_addr(args.node);
++	if (addr == FDT_ADDR_T_NONE)
++		return -EINVAL;
++	priv->apmu_base = (void __iomem *)addr;
++	config = args.args[0];
++
++	if (config & ~PU_MATRIX_CONF_MASK) {
++		dev_err(dev, "Invalid APMU lane config: 0x%x\n", config);
++		return -EINVAL;
++	}
++
++	clrsetbits_le32(priv->apmu_base + PMUA_PCIE_SUBSYS_MGMT,
++			PU_MATRIX_CONF_MASK, config);
++
++	k3_phy_calibrate(dev, priv);
++
++	for (i = 0; i < COMBPHY_MAX_SUBPHYS; i++) {
++		const struct k3_phy_lane_group_data *data =
++			&k3_combphy_lane_datas[i];
++		bool is_usb = (config & data->mask) == data->config;
++
++		priv->groups[i].data = data;
++		priv->groups[i].is_pcie = !is_usb;
++	}
++
++	return 0;
++}
++
++static const struct udevice_id k3_combo_phy_ids[] = {
++	{ .compatible = "spacemit,k3-combo-phy" },
++	{ }
++};
++
++U_BOOT_DRIVER(k3_combo_phy) = {
++	.name		= "k3_combo_phy",
++	.id		= UCLASS_PHY,
++	.of_match	= k3_combo_phy_ids,
++	.ops		= &k3_combo_phy_ops,
++	.probe		= k3_combo_phy_probe,
++	.priv_auto	= sizeof(struct k3_combo_phy),
++};
 -- 
 2.34.1
 
