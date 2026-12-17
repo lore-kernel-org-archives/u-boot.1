@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A3CA606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:13:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51193606A329
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:15:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=q+RT+Oxw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZEITIDN5
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EzQ8h6KO;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJGME5qf
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D3E0E81FB6;
-	Thu, 17 Dec 2026 07:13:05 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E7D4060B55;
+	Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nAhqof-lETdn; Thu, 17 Dec 2026 07:13:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2ACFD81FA9
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797491585;
-	b=l0kk9Y3EvNx4WUF7z5JuNANGzdUKss+2FCUA7/xxlmx8j0z7aJyL/cP/TRe9p9KIrSBz
-	 KO6BrLXJTcaXVgivMPOFyuNGF0zZ7cslZPpybCHhVMb2CRSB3fdCeMfmcIv3yuibGjJhz
-	 tUTHEB/jDJp+YF1jAdy42f9+X263cH5Z7dxOBmT2W3ZC1Wl+bVbzbNSh0nvLI0QZZJcCF
-	 /6ydVZnamSFJXgH6ewYFKiwtv4bSxEnY9Ec7JXuWJMGGL+rVBG6fmrJLCUry65JUvgLVz
-	 opqurWD2tfQRylSmFyJSIGQm7+PU+SUsVPCCilnzv2cBLKVhef0bD2KArVp4vopercw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id jwput4nL01sX; Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 33F4C60B3C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797491705;
+	b=TJ1uw3nX9sppzt3tIsVm4i+C6zLvKMkQ7olUWgqJ2UO5yyJ1+NhD8Ozewm93TJ/Z6Hkk
+	 gC0T+f6GxnwnwuMg2gEnbuWkC/m6rK0gLf8sZ2plK6MXNhcVbhOuZ2OxmbPceZVIunKnt
+	 jpA+wYEoPyueErd7ssJf/oLNvZE8C4mZNeG0msLMWd97rkZ/H48hNTktdqLbkcobDdwpG
+	 A9zziV/a7LAcPRmZDDVFz3dUbWTtKwE+QWHMIjHMgi0l8r2+rHat/i0Zfgbmxb5nZ8WQx
+	 V8/MvC5mBJAJyKAsT/n1WEPuR0i0t7CixCu3q6jdxdYEs7sjCg7J3RQTbi5uUMELC/A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797491585;
+	c=relaxed/relaxed; t=1797491705;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,91 +32,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=TnU8ipCyaoKiZatZHneyTQkjNzQzh+dlzK1VP+cbThM=;
-	b=E3aFqu5CS6ei9Bw5ZXYjqDY9JfjG4lJ9X/XeYk+xSWTFivbUkrXIhdu7imrnsDltly6s
-	 iVB9TMN3k2q1nE69Z4eBeTL9BSTKONZb5T88hihxhiN1QtNMRhPn65mtewOc7SZGhFhGT
-	 ZGuDWHrYQVnoPc4NeY/piHl1S3hjM823aVAHCqLntpvqrVP7gHUiLfRiSPLSD7tF979m0
-	 KGLbe+ZdSLCu82iQz/D3YHsC5nniFdaV/r1VFCCw8aQNQMNxZeL70777+tvV7A1PTX4hU
-	 mZZp//E36Y+07Wqe7Zmhvlig4psF9GN4hXly4bVs2bui1q8QTvKRMNPGK+rQ5T1nbjw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
+	b=Efya4DyQFrC4k5/yU1f14l/+86tl60Fe0xNgck3azUo89nV4dyuWc62PSDQbg8OgMkav
+	 Ya6EbGraTEeC78HapYfOoqRNvTWDYyufnfCJ8lUMDIuTN6jYJICbN76O+r3xJ5jlWl08U
+	 Yxpz5LTxkTR81hO1ainp3W62YM6rKgP/IXcNg0ZgH6XBXhYFUvo271hhMiGkOPm7pjm1e
+	 pn3c9D6FzHczHH4B35jzwLHqL5sbJkDgn8ZMP7Sqq0gAX/wvigkJHyOBPY8ymg/8ZWoDj
+	 /IkCAK0h8kGIw49UL14SF+T++eugGx1Rd+bEHbwyLGv6pbSeM7fI2j7pGgXt6mhuIUw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJGME5qf;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797491585;
-	bh=TnU8ipCyaoKiZatZHneyTQkjNzQzh+dlzK1VP+cbThM=;
+	d=lists.u-boot-project.org; s=default; t=1797491705;
+	bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=q+RT+OxwluG9rFQCG1DQ/IQdZgNm7AJvMDmMCn4dEhjqlDwGsqxnrUNh1Y8ZDXT+H
-	 rnsRx5HVjfUzbKrkARe8MlbbwWmx9CynH/cUl8/IiSRf+XlH3AjHx0WZOVWJMEudGo
-	 IhAE1nbL7ivjBtZ3Q4V9FQkFpP77f84j2MBRsZSyfK4uHGa2QL6arFR5yFFv6mfGBy
-	 aBLskFpiEv7A6wpt7SqykGR7kbzYcvRMztkIp1DAyXk2FQO1EmhnB4AtvFD65h7wUY
-	 BATdsZFEpPSrNhU99Ud+3qCaid9DDUjy3BSarvFivBQTVfB/wrTnw09YQdK6RupfAJ
-	 motVLL5iofRog==
+	b=EzQ8h6KODh8Uwhtvqljt5bbBLT2g2cbF2e1kOddcE69Dj5FZbFa+MauSL5XRMNmTm
+	 PBg6Z9JM05yxgyhOGpBE8rLlUzAbLBqfTlS1pLgAePRqJbzEDkvyf5qtnSeJIlcy50
+	 p7Es3CBHkCWyyN54GfUNR0QTFk0WdYZFfSxGUbU3jrKYs3srKwOGIRFh1bls5w5Je1
+	 VEghWW0a1HuRnz3qChpqeJ4u/D4ge44FZxh8OK17CHqadlR/P8xjEGI5Am3MVCtiYF
+	 l1ahuDvr63cY6o4taW9lULxCuGwKZyrz0+qMB8BUoHBXf4JCnTLo4t8qza/e6szDG4
+	 PvbyBZRnZ7QDQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2ACFD81FA9;
-	Thu, 17 Dec 2026 07:13:05 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id C2871105
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:13:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 33F4C60B3C;
+	Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 58FE575E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id B40BC40201
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:13:03 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 4B23160B2D
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DgTQyVfCGggE for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:13:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0AEE2400BA
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 887KLqkUypdA for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:15:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2141C60B51
+Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ZEITIDN5
+ header.s=k20260515 header.b=HJGME5qf
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0AEE2400BA
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:13:01 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 2141C60B51
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:02 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id B2D0843C57;
- Thu, 17 Dec 2026 07:13:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CC271F00936;
- Thu, 17 Dec 2026 07:12:59 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 4B7A243D66;
+ Thu, 17 Dec 2026 07:15:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDC41F00936;
+ Thu, 17 Dec 2026 07:15:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797491581;
- bh=TnU8ipCyaoKiZatZHneyTQkjNzQzh+dlzK1VP+cbThM=;
+ s=k20260515; t=1797491702;
+ bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=ZEITIDN526O6+mAq2xp407NOl1xV4DvslDYF1NgfABz5dFbJjpU1Vp9PXSSQ7kfuj
- eAMi2bgRBwkWtlJ4XCXIkurav5PoczW6dfl+CmOa2sQcliIWouPW4mDEMH+jjb/VQg
- rDVixHxl/vTD8U+5yPye4UuUH3QBFwEM8lrC2RNVvTz3t/V6pUtl1gs5qr3YfJ46lY
- M+bgP2CvETOfWzhQrh2GNRTXaaRl3mchjAl5x/PXJbdlgX1o/fX4KlmDyhBGzB3iBS
- L82+WFqVitlGPShrhippKA32r6QvnoXEPNxQJLh/5kqZOqJuCoE0hWOYySMGbZX5ys
- An6if0xSKZ51A==
+ b=HJGME5qfhv1PWEX5ad334pgdfPkC+AwtcGZhFHBcu5oOurET6MHQtY+9gQ521xS20
+ KivrsAQaqzkFOTrCbr2oRMnK6w6pyf56doqHH9GUoRzZ5Vyx/0Zbj7MsoG8N5MMQ8P
+ 9jOSVh4943afVvp17DLf0+AKnn26TLZvyA1Nh9SZ79frMr8fj4zmNGO0Z/lyKjWH/N
+ xYlOADIGn8NVfAxJbcGQhLgvjCesQmD3zUZ3faDcEHuLB7gTHUmGJ68mvX6oyYtvtx
+ hrf102XQEVLVTUSABoz0bLXrEwzS+qTjeGRtF/Wa81h+fKObWOSagaFJ+HrrKzO5A5
+ 9VbaK6OZ/zTFw==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] arm: dts: monaco-evk: Add qcom-hwinfo node
+Subject: Re: [PATCH] dts: monaco-evk-u-boot: add reboot-mode support via
+ PON/SDAM
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
  Ilias Apalodimas <ilias.apalodimas@linaro.org>
-In-Reply-To: <20261021-monaco-hwinfo-v1-1-d28858f6913b@oss.qualcomm.com>
-References: <20261021-monaco-hwinfo-v1-1-d28858f6913b@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:42:56 +0530
-Message-Id: <179749157615.26825.13128773984058877084.b4-review@b4>
+In-Reply-To: <20261021-monaco-reboot-mode-v1-1-41cd3c8f15d5@oss.qualcomm.com>
+References: <20261021-monaco-reboot-mode-v1-1-41cd3c8f15d5@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 12:44:56 +0530
+Message-Id: <179749169673.26825.10532326158050361389.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1088;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1394;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=kzZ3Pb1YrYI7Nd6XzesFjRpAtnWYXuEhTAsbVCxpllc=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVu6t/3rr8PObVPIupB+bxz5wv/n3Pt33nr+x9WeRwo
- jNFvqmzoaOUhUGMi0FWTJEl9eu3aduE/tWGWp3ggZnDygQyhIGLUwAm8jae4Q+v+9ouTtYqiYn2
- p3x/OGwtl1G+4GkoMMn68e0pkSfY84sYfrOLe/B++XNkwuS9YiELHxzf8ODYVjPLfPY64V2Nrxs
- TYtgA
+ bh=WTdL2iEmnEeYqmI5P2NX0IoBd7MvlpZcW1ULjm5Schc=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVu7+kuppHnA17HvHcSzDpd2rxgkdLdDUyAqb+05gr/
+ sPmx//FHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRXa6MDB0H7BRu7nwVoOD8
+ efXEOoPKufuUQnaXe8h2WrmsiqgWms/IsF31ZesD5g2LkydY3kgP5NZZznxox7vUU1LvX/m+2/v
+ aiR0A
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -136,33 +139,43 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Add a qcom-hwinfo node in monaco-evk-u-boot.dtsi so the FIT
-> multi-DTB selection code can read the boot cookie from IMEM and the
-> HW version from TCSR on monaco-evk.
+> monaco-evk is in dts/upstream, but monaco-pmics.dtsi that it includes
+> has no PON node and no SDAM reboot-reason storage. Add them to the
+> U-Boot specific dtsi, along with an nvmem-reboot-mode node that maps the
+> reboot reason to the bootloader and recovery modes, so U-Boot can
+> read it and stop in fastboot instead of booting the kernel.
 > 
 > Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 >
 > diff --git a/arch/arm/dts/monaco-evk-u-boot.dtsi b/arch/arm/dts/monaco-evk-u-boot.dtsi
 > new file mode 100644
-> index 00000000000..ac44b00677c
+> index 00000000000..5520d111864
 > --- /dev/null
 > +++ b/arch/arm/dts/monaco-evk-u-boot.dtsi
-> @@ -0,0 +1,16 @@
+> @@ -0,0 +1,36 @@
 > +// SPDX-License-Identifier: BSD-3-Clause
 > +/*
 > + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
 > + */
 > +
 > +/ {
-> +	qcom_hwinfo: qcom-hwinfo {
-> +		compatible = "qcom,hwinfo";
+> +	reboot-mode {
+> +		compatible = "nvmem-reboot-mode";
+> +		nvmem-cells = <&reboot_reason>;
+> +		nvmem-cell-names = "reboot-mode";
+> +
+> +		mode-bootloader = <0x02>;
+> +		mode-recovery   = <0x01>;
+> +	};
+> +};
+> +
+> +&pmm8620au_0 {
 
-This depends on the FIT multi-DTB selection series which is still under review, so
-please send it along with that series.
+Agree with Tyler and Tom here. Please get these nodes into monaco-pmics.dtsi upstream
+first.
 
-Also, qcom,hwinfo isn't a documented binding. Rather than adding a U-Boot specific node
-for every board, can't the code just look up the IMEM and TCSR nodes from the upstream DT
-by their compatibles?
+Also, this patch and the other two monaco-evk-u-boot.dtsi patches you sent separately
+all create the same file, so they won't apply together. Please send them as a single series.
 
 -Sumit
 
