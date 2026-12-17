@@ -1,107 +1,154 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18F9606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 14:55:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E103606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 15:08:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xFsrcf0b;
-	dkim=pass (1024-bit key) header.d=netbsd.org header.i=@netbsd.org header.a=rsa-sha256 header.s=20240131 header.b=fz5xyL/7
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=yJ1gLpdK;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=GVW0FXfr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id CCA4A822DD;
-	Thu, 17 Dec 2026 14:55:30 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E50DC410EE;
+	Thu, 17 Dec 2026 15:08:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 06TgCRh948AZ; Thu, 17 Dec 2026 14:55:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 998A5822D0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797519321;
-	b=fXFyt2K2eFxn8G7UVO24UqrU2mvEbITzRbklbIdstI6uCIl0aD8/xchie6EDKOsIPEKg
-	 XHgyfOqoNvZ1r9r0UJ7RiGsyn2RYwbRDXzf6RLIvq5E9uQyoUYcnbPBxupK09d/qIx31P
-	 GuPZwz63ISsAadJkIXPbxWxxBFM7YDTjftP7Op06OoPEy3OQNHN1g469SA/kezoq5eJTA
-	 Aa401729oRikeRYuNPpGj56lmwtfklf9YWuYmlwVY2zgVySPrwOzd8W8CgMeltl1l9z3+
-	 f3SxPDBq4yKXwaln2rxuiAbtlZRj9CB2bsjhwaPm7WIaR7POFUZTFbLemVR2E236xTQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tBdi2MEnhXIv; Thu, 17 Dec 2026 15:08:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D3770410F2
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797520129;
+	b=VsprmBParFziRrQ65mrQQYV6E/RBuz1pVzrgKymRhyfW/cJLpqkr4KYGwIaGE7Tp423v
+	 E266U3l+VipdwLtJhfW5RAX65SozCsxQHia7a39/hz5C+iJjfiBVSyGoDEFj/fs8PppCL
+	 atg8gWv7zpQcmeUIhZGPVh0JF7xGoEdauKfvv82MXk4hPmzI4V7ytMezeHLS2s4KttB45
+	 o7mHVwPBIpHxt5n8deIeASCbWW0NKBhPJKf+Jux9dUATojdsWYCi7SZmjC8kXQH6Rshol
+	 AgwgLL2Wtmw5cote46uRuSL3djd1q3UJTu7foKYcr8ac0Q7lhqOUZvx5N1oJR+uH80g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797519321;
+	c=relaxed/relaxed; t=1797520129;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:From:
-	 DKIM-Signature:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=EQjhaWHL71h2MMhrRyTWt8nxjsbCVtbbJbu0SnAHvJI=;
-	b=NUMDY7gHTbqmJw9yWMZDn21MGadwo67c7k2cPaUsXTuCIbM2I4wElzbZMbdbKZR3AU0C
-	 Q5DKpL+ZJrlt7Ee6QLOJjFECoDBZVbSOMqdDbGoUeSaarB2uVRIz5ywwDT+1WC8Y4VB6n
-	 gJpDPEibK2dXYivc9KlS3dJdoCPdz2ktiKGIEStXVTSWsHrDw1XRNK1Fz5xbC//pQ8GZG
-	 r/NGpneuU9v9DmXjKLKCa6C6ONeu/yIqiY38C3dGDM3WAxJn83zcgEINdoNgoTe6CQhEw
-	 Q9YZ0tEVFZ0QIzpP3Eji8Z1hYP241N54wXMG8wfGNiUZjoM5WrWb38AJrFwSxEWcCgQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Clacks-Overhead:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=1qMndYyeHVh/nKYBXkteKIc2i4fvZw4cBXODygzwocY=;
+	b=YnRMJWvJq+NIzrshbrOBpURKw8hP/JXkIe+qjcGYF3jb3yqj1/kTsEKYP9sRBqz3wNmi
+	 WBE0QSa/XImVtmGsKsZmxRb8ejtuHYxAMGkigjRAAOPqrVh6rlf1NtD72SyAorUKdE654
+	 25Zz+PzK1+xokrfS623XvbIG+Mm44OpM67qWJewfmQeYMs66ZRmsatR3A9hc9eV6f5O3O
+	 hIa+2U5TfZan74AM/6tS/WVql3CcFFI/TnpvCjK8h2et/gji9r/kWutOn5toxtYePwxiV
+	 DllZuO8vmtl6nr9xBonlQOEN3vfeFq5ATSUlMHd7JEDay3PUusdTMVrkrWJYgDvdnIQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797519321;
-	bh=EQjhaWHL71h2MMhrRyTWt8nxjsbCVtbbJbu0SnAHvJI=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797520129;
+	bh=1qMndYyeHVh/nKYBXkteKIc2i4fvZw4cBXODygzwocY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xFsrcf0bX9duUPaIeV6Tb3dlZ3kgY4OWKjyqhRFCeb6VNmO79lFsRCNo6TELEzHqj
-	 oRcm5P0EDstIXBHbAF8ItCBlQbBCQy8D8nEDrzHZZwPS4+S+2RCUXwPrvdH6E3iqR6
-	 ZMR0QjEnmegR+6q5Q+z7TTNrZEiSmtA7JyPm4l5KDEwtNIdPKoHKkS50dlgE2CSjdH
-	 nNv2JUYX1+IAqAt9kBk9KBTKFU0N7NHznCa4BxZHpFYuU95a60r950GQKb1DpigwvS
-	 LrHD8tEDklvi6uoOPzgDu1fd7kUv7Ff9mPRbbkdjtZF/rmUEI4yYkx0mxiJwh/TANL
-	 bqHBnrmX7qpAA==
+	b=yJ1gLpdKgutUpTwAUDULQZVYRw9ZHXL42Kkk3uY4Hcn9i2OH+H5gtIWdZXU05uMhm
+	 QUv8loPQHZpYSAaPZWN0GXRuv0fV3GRI3SAfn357ApQjLvfeZPNPjasxbVyrdE3/bk
+	 NuIPXzg1ahy5nZGUlsvAYij9OyK3G5Dqn7tOJMJvmAQUZjGLV34ocPjqjZ/oNDOm4B
+	 xGFzTIuIIxkSBoMwCS4gS2DdQVl/g6w87WDMIN6KP0+DNuxAy2n4Ez3z8syVOkor+G
+	 4IU7+M4X3Ob1Pva+SJYc1MEcuDHmwF3Yf5/KuqQqeOngHu+8s4iOvl3nEIY38Bb/TR
+	 WN6wx90ISSgGQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 998A5822D0;
-	Thu, 17 Dec 2026 14:55:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 97499111
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:39:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D3770410F2;
+	Thu, 17 Dec 2026 15:08:48 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 89B4975E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 15:08:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 7E29460F2C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:39:46 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6FEC040CAD
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 15:08:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NL_G5e3d3QAr for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 14:39:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AA2BB60F2D
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2001:470:a085:999::25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2001:470:a085:999::25; helo=mail.netbsd.org;
- envelope-from=berte@netbsd.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=netbsd.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (1024-bit key) header.d=netbsd.org header.i=@netbsd.org
- header.a=rsa-sha256 header.s=20240131 header.b=fz5xyL/7
-Received: from mail.netbsd.org (mail.NetBSD.org [IPv6:2001:470:a085:999::25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id AA2BB60F2D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:39:44 +0000 (UTC)
-From: Behzat Erte <berte@netbsd.org>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=netbsd.org;
- s=20240131; t=1797518384;
- bh=EQjhaWHL71h2MMhrRyTWt8nxjsbCVtbbJbu0SnAHvJI=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc;
- b=fz5xyL/7/KMjlhXxu+UG6N3Tea4MH0iGeI2MwRbYXl+zWuGyQtuuP+ZYMb9Ag81pk
- OqxjmEWT8HHuZKxI6h73lJWXNEwPx+3qVRcH+qqS2G0LEUTJb+0vVx21efm4VuRACS
- mxVmHSKhLEm7/vpUK+bM99kmmyc2RX3joHQ8r2E8=
-Date: Thu, 17 Dec 2026 15:05:48 +0100
-Subject: [PATCH v2 6/6] test: Check FFS allocation and writes past EOF
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9k9aH0AZpnNl for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 15:08:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 5614240149
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:31::6"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2607:f8b0:4864:31::6;
+ helo=mail-oo2-x06.google.com; envelope-from=trini@konsulko.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=GVW0FXfr
+Received: from mail-oo2-x06.google.com (mail-oo2-x06.google.com
+ [IPv6:2607:f8b0:4864:31::6])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 5614240149
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 15:08:44 +0000 (UTC)
+Received: by mail-oo2-x06.google.com with SMTP id
+ 46e09a7af769-862990b7bbbso309464a34.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:08:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=konsulko.com; s=google; t=1797520123; x=1798124923;
+ darn=lists.u-boot-project.org; 
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=1qMndYyeHVh/nKYBXkteKIc2i4fvZw4cBXODygzwocY=;
+ b=GVW0FXfredKdkZLwfDeCnDZIdBKjA6Os4Ntli0DJOxrPajeBIOX1QVGtFlSO9CYKTS
+ obCdQFgcGgELKOqQkLyJ69nozOm7v8fCfvmTy/7UElOIjYDUI1/6OaPY9K1XMN0x9cEl
+ R9c/irfV1+6wlBZVxOeMASZvVI1mz7lAJ4As0=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797520123; x=1798124923;
+ h=in-reply-to:content-disposition:content-type:mime-version
+ :references:message-id:subject:cc:to:from:date:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=1qMndYyeHVh/nKYBXkteKIc2i4fvZw4cBXODygzwocY=;
+ b=E/ZMO82fnTwhrf1wJvzZSp5hL0+RTHDYVlw3ThiF5kimiJ1gKDSSPwXdLUGAhUqKh+
+ QRvR7xzCUIRnImWttUB0mwz0cPiqNPsaS8Q5/W5Oushz/YzYFzfPhLnCLgja35DSoRaG
+ jPGaZO1LEDTzn657APy87FQAdecPdsmZV3kiozyYwlryaB30JGP5MhauqcQZWgXnrBuK
+ GDNWi0RQK49BTGm8LbE9uZb761vJI6kfDgZm2IrGecHhMNAS31yyGAc3ooRhTuALTZle
+ LnGyMPMCZa3mT9V7QlCUyPU5nm6yn7VsHzd94tw0Rfvx0467Tbp0yPfq0whhXg1W26TL
+ OwhA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGq3204Gl0vrBav8xUgJqU+YwBjjwBWeuCJttsptbc2yaN02bTU9xg7W2ln4xnyWDykv6NFELs=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEoYbkQmIDbgTxf2ajlS31xUOH0cqzRKwhjNVBXpK6kffWL3IJM
+ +cnxpf6dpdW4Chzam21qUfFlUm1qsxv53faOvjh0PnRHDSRBXI/BJWnVUSRyKOzizNg=
+X-Gm-Gg: AZFdTZfLeaF1z0y2UqlSS/TBcHCfndT5iAH2pbTxoQiE1r1a70KK5kTTz8S5b0+UY7S
+ PxbrS2RV4oqka4tNrJIsqKehMTOPkfxedum6MmBmbEGHV/65alkh26NKUzSSzZvgW5M1gRSKIj+
+ Ocynb3qCM9Ktvfg9vMQgKVM30ruZEfRGhmheu+LO8U4n2zdYjK1ehUGK0fOykUDAlH8bXbI/ewy
+ uCAp5zcPkk1aGbNrZ42WV/wvzKTwHEhK77erN7SKtLzckgtuQ0MZZ5+u3XvdoyqV3aU+C7WRVx+
+ 0rHNKNdINq67NdlN/dHfyGQcPFNuAy6jHv/hUi5ZUmplq8R9eD+4/FLslo4ViCwTffokJBp4HlZ
+ 8WzDaVo1q19S0GPBz5xPx6+f6d17HKuWjOu8YsCo8RpEDYtUwu9HSzChVGeYeEnF+c4gBFI+uEb
+ OhnKTNnX3Xs0xSfqUIHsQl/QMtV1cjmtnci/llKCaB986ViKuQR1SZwWWBR3LAiy42eGejTofc0
+ UnVuJuQT0OzVuESef1Z4OXjiwslFAhN41zN3D9FYj9q2zhdNrs/EUy2MbzhBB8puWFGT0F6CWk5
+ 2nLWV4/gisr1OJLMzIrZVbJHVMUYwjhX/oA0eobBr/NdeE3l0kl0Mu6aHbtS47aohxBx+aThx+2
+ GBvNd0fI9FYloPChG/jbdxYge1c9N55HIrlBPNpdLEg2cMxdrDJiuisnrUZwATF12DkxKEoyytV
+ B0oWwiWI7c3yZeq4tkWbueBQIcIJ2g1Xslw2LK5P0LzFzMzGJxyQ9QyP41E011sJCn4v39nrx6P
+ A==
+X-Received: by 2002:a05:6870:1435:b0:43b:b245:30ac with SMTP id
+ 586e51a60fabf-50c8c1aac72mr1610610fac.16.1797520123246; 
+ Thu, 17 Dec 2026 07:08:43 -0800 (PST)
+Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 586e51a60fabf-5083886ea2bsm6443175fac.16.2026.12.17.07.08.42
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 07:08:42 -0800 (PST)
+Date: Thu, 17 Dec 2026 09:08:40 -0600
+From: Tom Rini <trini@konsulko.com>
+To: Shiji Yang <yangshiji66@outlook.com>
+Cc: suraj.hanumantkakade@amd.com, u-boot@lists.u-boot-project.org
+Subject: Re: [PATCH] Makefile: tune LZMA compression parameters for smaller
+ binary
+Message-ID: <20261217150840.GD3263933@bill-the-cat>
+References: <20261216152504.GV3263933@bill-the-cat>
+ <OSCPR01MB1501918655B99FCDDCCBE129DBC5D2@OSCPR01MB15019.jpnprd01.prod.outlook.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-bsd-ffs-v2-6-f215daf35391@netbsd.org>
-References: <20261217-bsd-ffs-v2-0-f215daf35391@netbsd.org>
-In-Reply-To: <20261217-bsd-ffs-v2-0-f215daf35391@netbsd.org>
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>
-X-Mailer: b4 0.16.0
-X-Mailman-Approved-At: Thu, 17 Dec 2026 14:55:08 +0000
+Content-Type: multipart/signed; micalg=pgp-sha512;
+ protocol="application/pgp-signature"; boundary="ET+N46k+ZQICys5B"
+Content-Disposition: inline
+In-Reply-To: <OSCPR01MB1501918655B99FCDDCCBE129DBC5D2@OSCPR01MB15019.jpnprd01.prod.outlook.com>
+X-Clacks-Overhead: GNU Terry Pratchett
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -111,635 +158,161 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Readback alone can miss accounting errors. Check the allocation
-maps after growing files and directories and verify that pending
-SUJ cleanup prevents writes. Enable write tests in sandbox.
 
-Signed-off-by: Behzat Erte <berte@netbsd.org>
----
-Changes in v2:
-- Move the write tests to test_fs/ and use the shared image helper.
----
- configs/sandbox_defconfig         |   1 +
- test/py/tests/test_fs/test_ffs.py | 574 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 574 insertions(+), 1 deletion(-)
+--ET+N46k+ZQICys5B
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
-index 1b88c89d4b5..c963d514ba5 100644
---- a/configs/sandbox_defconfig
-+++ b/configs/sandbox_defconfig
-@@ -401,6 +401,7 @@ CONFIG_WDT_FTWDT010=y
- CONFIG_FS_CBFS=y
- CONFIG_FS_EXFAT=y
- CONFIG_FS_CRAMFS=y
-+CONFIG_FS_FFS_WRITE=y
- CONFIG_ADDR_MAP=y
- CONFIG_PANIC_HANG=y
- CONFIG_PMBUS=y
-diff --git a/test/py/tests/test_fs/test_ffs.py b/test/py/tests/test_fs/test_ffs.py
-index 04e01a48115..cece6172936 100644
---- a/test/py/tests/test_fs/test_ffs.py
-+++ b/test/py/tests/test_fs/test_ffs.py
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0+
- # Copyright 2026 Behzat Erte <berte@netbsd.org>
- 
--"""Read NetBSD FFS images via U-Boot's generic and FFS-specific commands."""
-+"""Exercise BSD FFS images via U-Boot's generic and FFS-specific commands."""
- 
- import hashlib
- import shutil
-@@ -19,6 +19,233 @@ pytestmark = [
- ]
- 
- 
-+def check_ffs(path, offset=0):
-+    """Return a list of inconsistencies of the FFS volume at offset in path."""
-+    with open(path, 'rb') as stream:
-+        stream.seek(offset)
-+        disk = stream.read()
-+    for location in (65536, 8192, 0, 262144):
-+        for order in '<>':
-+            magic = struct.unpack_from(order + 'I', disk, location + 1372)[0]
-+            if magic in (0x19540119, 0x19012038) or \
-+                    magic == 0x011954 and location != 65536:
-+                break
-+        else:
-+            continue
-+        break
-+    else:
-+        return ['no superblock']
-+    v2 = magic != 0x011954
-+
-+    def u16(at):
-+        return struct.unpack_from(order + 'H', disk, at)[0]
-+
-+    def u32(at):
-+        return struct.unpack_from(order + 'I', disk, at)[0]
-+
-+    def i32(at):
-+        return struct.unpack_from(order + 'i', disk, at)[0]
-+
-+    def u64(at):
-+        return struct.unpack_from(order + 'Q', disk, at)[0]
-+
-+    sb = location
-+    sblkno, cblkno = u32(sb + 8), u32(sb + 12)
-+    iblkno, dblkno = u32(sb + 16), u32(sb + 20)
-+    ncg, bsize, fsize, frag = u32(sb + 44), u32(sb + 48), u32(sb + 52), u32(sb + 56)
-+    cssize, ipg, fpg = u32(sb + 156), u32(sb + 184), u32(sb + 188)
-+    contig = i32(sb + 1316)
-+    maxsymlink = i32(sb + 1320)
-+    csaddr = u64(sb + 1096)
-+    isize, psize = (256, 8) if v2 else (128, 4)
-+    nindir = bsize // psize
-+    errors = []
-+    if disk[sb + 209] != 1:
-+        errors.append('superblock not clean')
-+    used = bytearray(ncg * fpg)
-+
-+    def mark(start, count, owner):
-+        for f in range(start, start + count):
-+            if f >= len(used):
-+                errors.append(f'{owner}: fragment {f} out of range')
-+                return
-+            if used[f]:
-+                errors.append(f'{owner}: fragment {f} allocated twice')
-+            used[f] = 1
-+
-+    for c in range(ncg):
-+        # Space before the backup superblock holds data in all but cg 0.
-+        low = sblkno if c else 0
-+        mark(c * fpg + low, dblkno - low, f'cg {c} metadata')
-+    mark(csaddr, -(-cssize // fsize), 'summary')
-+
-+    def ptr(raw, i):
-+        return struct.unpack_from(order + ('Q' if v2 else 'I'), raw, i * psize)[0]
-+
-+    inode_used = [0] * ncg
-+    for c in range(ncg):
-+        for n in range(ipg):
-+            number = c * ipg + n
-+            at = (c * fpg + iblkno + (n // (bsize // isize)) * frag) * fsize + \
-+                (n % (bsize // isize)) * isize
-+            raw = disk[at:at + isize]
-+            mode = struct.unpack_from(order + 'H', raw, 0)[0]
-+            if not mode:
-+                continue
-+            inode_used[c] += 1
-+            size = struct.unpack_from(order + 'Q', raw, 16 if v2 else 8)[0]
-+            blocks = struct.unpack_from(order + ('Q' if v2 else 'I'), raw, 24 if v2 else 104)[0]
-+            pointers = raw[112:112 + 15 * 8] if v2 else raw[40:40 + 15 * 4]
-+            if (mode & 0o170000) == 0o120000 and size < maxsymlink and not blocks:
-+                continue
-+            owner = f'inode {number}'
-+            count = 0
-+            last = (size - 1) // bsize if size else -1
-+            for lbn in range(min(12, last + 1)):
-+                p = ptr(pointers, lbn)
-+                if not p:
-+                    continue
-+                n = frag if lbn < last else -(-(size - lbn * bsize) // fsize)
-+                if p % frag + n > frag:
-+                    errors.append(f'{owner}: block {lbn} crosses a block')
-+                mark(p, n, owner)
-+                count += n
-+            for p in range(12, 15):
-+                count += _walk(ptr(pointers, p), p - 12, owner, mark, ptr,
-+                                  disk, fsize, bsize, frag, nindir, errors)
-+            for lbn in range(last + 1, 12):
-+                if ptr(pointers, lbn):
-+                    errors.append(f'{owner}: block {lbn} past end of file')
-+            if blocks != count * (fsize // 512):
-+                errors.append(f'{owner}: di_blocks {blocks} != {count * (fsize // 512)}')
-+
-+    totals = [0, 0, 0]
-+    for c in range(ncg):
-+        cg = (c * fpg + cblkno) * fsize
-+        if u32(cg + 4) != 0x090255 or u32(cg + 12) != c:
-+            errors.append(f'cg {c}: bad header')
-+            continue
-+        ndblk = u32(cg + 20)
-+        freeoff, iusedoff = u32(cg + 96), u32(cg + 92)
-+        nbfree = nffree = 0
-+        frsum = [0] * 8
-+        free_blocks = []
-+        for base in range(0, ndblk, frag):
-+            bits = [not used[c * fpg + base + i] if base + i < ndblk else False
-+                    for i in range(frag)]
-+            for i, bit in enumerate(bits):
-+                if base + i < ndblk and bool(disk[cg + freeoff + (base + i) // 8] &
-+                                             (1 << ((base + i) % 8))) != bit:
-+                    errors.append(f'cg {c}: free map bit {base + i} is {not bit}, '
-+                                  f'expected {bit}')
-+            if all(bits):
-+                nbfree += 1
-+                free_blocks.append(True)
-+                continue
-+            if base + frag <= ndblk:
-+                free_blocks.append(False)
-+            run = 0
-+            for bit in bits + [False]:
-+                if bit:
-+                    run += 1
-+                    continue
-+                if run:
-+                    frsum[run] += 1
-+                    nffree += run
-+                run = 0
-+        for i in range(1, 8):
-+            if i < frag and i32(cg + 52 + i * 4) != frsum[i]:
-+                errors.append(f'cg {c}: frsum[{i}] {i32(cg + 52 + i * 4)} != {frsum[i]}')
-+        ninodes = ipg - sum(bin(b).count('1') for b in disk[cg + iusedoff:cg + iusedoff + ipg // 8])
-+        cs = (u32(cg + 28), u32(cg + 32), u32(cg + 36))
-+        if cs != (nbfree, ninodes, nffree):
-+            errors.append(f'cg {c}: csum (nbfree, nifree, nffree) {cs} != '
-+                          f'{(nbfree, ninodes, nffree)}')
-+        if disk[csaddr * fsize + c * 16 + 4:csaddr * fsize + c * 16 + 16] != \
-+                disk[cg + 28:cg + 40]:
-+            errors.append(f'cg {c}: summary area differs from cylinder group')
-+        for n in range(ipg if not v2 else u32(cg + 120)):
-+            bit = bool(disk[cg + iusedoff + n // 8] & (1 << (n % 8)))
-+            at = (c * fpg + iblkno + (n // (bsize // isize)) * frag) * fsize + \
-+                (n % (bsize // isize)) * isize
-+            mode = u16(at)
-+            if bit != bool(mode) and c * ipg + n > 2:
-+                errors.append(f'cg {c}: inode map bit {n} is {bit}')
-+        if contig > 0:
-+            sumoff, mapoff = u32(cg + 104), u32(cg + 108)
-+            nclusters = u32(cg + 112)
-+            sums = [0] * (contig + 1)
-+            run = 0
-+            for b in range(nclusters):
-+                bit = bool(disk[cg + mapoff + b // 8] & (1 << (b % 8)))
-+                if bit != free_blocks[b]:
-+                    errors.append(f'cg {c}: cluster bit {b} is {bit}')
-+                if free_blocks[b]:
-+                    run += 1
-+                    continue
-+                if run:
-+                    sums[min(run, contig)] += 1
-+                run = 0
-+            if run:
-+                sums[min(run, contig)] += 1
-+            for i in range(1, contig + 1):
-+                if i32(cg + sumoff + i * 4) != sums[i]:
-+                    errors.append(f'cg {c}: cluster sum[{i}] {i32(cg + sumoff + i * 4)} '
-+                                  f'!= {sums[i]}')
-+        totals[0] += nbfree
-+        totals[1] += ninodes
-+        totals[2] += nffree
-+    stored = (u64(sb + 1016), u64(sb + 1024), u64(sb + 1032))
-+    if stored != tuple(totals):
-+        errors.append(f'superblock totals {stored} != {tuple(totals)}')
-+    if not v2 and (u32(sb + 196), u32(sb + 200), u32(sb + 204)) != tuple(totals):
-+        errors.append('UFS1 old summary totals differ')
-+    return errors
-+
-+
-+def _walk(p, level, owner, mark, ptr, disk, fsize, bsize, frag, nindir, errors):
-+    """Mark an indirect tree; return the number of fragments it holds."""
-+    if not p:
-+        return 0
-+    if p % frag:
-+        errors.append(f'{owner}: unaligned indirect block {p}')
-+    mark(p, frag, owner)
-+    count = frag
-+    raw = disk[p * fsize:p * fsize + bsize]
-+    for i in range(nindir):
-+        child = ptr(raw, i)
-+        if not child:
-+            continue
-+        if level:
-+            count += _walk(child, level - 1, owner, mark, ptr, disk, fsize,
-+                          bsize, frag, nindir, errors)
-+        else:
-+            mark(child, frag, owner)
-+            count += frag
-+    return count
-+
-+
-+def _error_keys(image):
-+    """check_ffs() results without the values, to compare two states."""
-+    return {error.split(' != ')[0].rsplit(' ', 1)[0] if ' != ' in error else error
-+            for error in check_ffs(image)}
-+
-+
-+_BASELINE = {}
-+
-+
-+def make_ffs(tmp_path, source, version, endian='little', free_files=16):
-+    image = mk_ffs(tmp_path, source, version, endian, free_files)
-+    # Some makefs ports write fields in the wrong byte order; writes must not
-+    # add to what was inconsistent before.
-+    _BASELINE[image] = _error_keys(image)
-+    return image
-+
-+
-+def assert_consistent(image):
-+    assert _error_keys(image) <= _BASELINE[image], check_ffs(image)
-+
-+
- @pytest.mark.parametrize('version', [1, 2])
- @pytest.mark.parametrize('endian', ['little', 'big'])
- def test_ffs_read(ubman, tmp_path, version, endian):
-@@ -77,3 +304,348 @@ def test_ffs_read(ubman, tmp_path, version, endian):
-     ])
-     assert 'INVALID' in outputs[1]
-     assert 'UNEXPECTED' not in outputs[1]
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('version', [1, 2])
-+@pytest.mark.parametrize('endian', ['little', 'big'])
-+def test_ffs_overwrite(ubman, tmp_path, version, endian):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    data = hashlib.shake_256(b'FFS overwrite test').digest(64 * 1024 + 17)
-+    (source / 'data').write_bytes(data)
-+    image = make_ffs(tmp_path, source, version, endian)
-+
-+    addr = '1000000'
-+    offset = 12 * 4096 - 13
-+    count = 1025
-+    output = ubman.run_command_list([
-+        f'host bind 0 {image}',
-+        f'mw.b {addr} 5a {count:x}',
-+        f'ffswrite host 0:0 {addr} /data {count:x} {offset:x}',
-+        f'if ffswrite host 0:0 {addr} /data 1 7fffffffffffff00; then echo BAD; '
-+        'else echo RANGE_REJECTED; fi',
-+        f'if ffswrite host 0:0 {addr} /no-directory/missing 1; then echo BAD; '
-+        'else echo MISSING_REJECTED; fi',
-+        f'ffsload host 0:0 {addr} /data',
-+        f'hash sha256 {addr} {len(data):x}',
-+    ])
-+    expected = data[:offset] + b'Z' * count + data[offset + count:]
-+    assert f'{count} bytes written' in output[2]
-+    assert 'RANGE_REJECTED' in output[3]
-+    assert 'MISSING_REJECTED' in output[4]
-+    assert hashlib.sha256(expected).hexdigest() in output[6]
-+
-+    gap = 600
-+    output = ubman.run_command_list([
-+        f'mw.b {addr} 61 12',
-+        f'ffswrite host 0:0 {addr} /data 12 {len(data) + gap:x}',
-+        f'ffsload host 0:0 {addr} /data',
-+        f'hash sha256 {addr} {len(data) + gap + 0x12:x}',
-+    ])
-+    assert '18 bytes written' in output[1]
-+    extended = expected + bytes(gap) + b'a' * 0x12
-+    assert hashlib.sha256(extended).hexdigest() in output[3]
-+    assert_consistent(image)
-+
-+    with image.open('r+b') as out:
-+        for location in (65536, 8192) if version == 2 else (8192,):
-+            out.seek(location + 1372)
-+            magic = int.from_bytes(out.read(4), endian)
-+            if magic == (0x19540119 if version == 2 else 0x011954):
-+                out.seek(location + 209)
-+                out.write(bytes(1))
-+                break
-+        else:
-+            pytest.fail('Unable to find the test image superblock')
-+    output = ubman.run_command_list([
-+        f'host bind 0 {image}',
-+        f'if ffswrite host 0:0 {addr} /data 1; then echo BAD; '
-+        'else echo DIRTY_REJECTED; fi',
-+        f'ffsload host 0:0 {addr} /data',
-+        f'hash sha256 {addr} {len(extended):x}',
-+    ])
-+    assert 'DIRTY_REJECTED' in output[1]
-+    assert hashlib.sha256(extended).hexdigest() in output[3]
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('endian', ['little', 'big'])
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_allocate(ubman, tmp_path, endian, version):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    (source / 'full').write_bytes(bytes(4096))
-+    image = make_ffs(tmp_path, source, version, endian)
-+
-+    addr = '1000000'
-+    outputs = ubman.run_command_list([
-+        f'host bind 0 {image}',
-+        f'mw.b {addr} 5a e201',
-+        f'ffswrite host 0:0 {addr} /full 1000 1000',
-+        f'ffswrite host 0:0 {addr} /created e201',
-+        f'ffsload host 0:0 {addr} /full',
-+        f'hash sha256 {addr} 2000',
-+        f'ffsload host 0:0 {addr} /created',
-+        f'hash sha256 {addr} e201',
-+        f'ffswrite host 0:0 {addr} /empty 0',
-+        'ffssize host 0:0 /empty',
-+        'printenv filesize',
-+    ])
-+    assert '4096 bytes written' in outputs[2]
-+    assert '57857 bytes written' in outputs[3]
-+    assert hashlib.sha256(bytes(4096) + b'Z' * 4096).hexdigest() in outputs[5]
-+    assert hashlib.sha256(b'Z' * 57857).hexdigest() in outputs[7]
-+    assert '0 bytes written' in outputs[8]
-+    assert 'filesize=0' in outputs[10]
-+    assert_consistent(image)
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_allocate_double_indirect(ubman, tmp_path, version):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    block_size = 4096
-+    fanout = block_size // (4 if version == 1 else 8)
-+    size = (12 + fanout) * block_size
-+    (source / 'tail').write_bytes(bytes(size))
-+    image = make_ffs(tmp_path, source, version)
-+
-+    addr = '1000000'
-+    outputs = ubman.run_command_list([
-+        f'host bind 0 {image}',
-+        f'mw.b {addr} 5a 1201',
-+        f'ffswrite host 0:0 {addr} /tail 1201 {size:x}',
-+        f'ffsload host 0:0 {addr} /tail 1201 {size:x}',
-+        f'hash sha256 {addr} 1201',
-+    ])
-+    assert '4609 bytes written' in outputs[2]
-+    assert hashlib.sha256(b'Z' * 4609).hexdigest() in outputs[4]
-+    assert_consistent(image)
-+
-+
-+def _run(ubman, commands):
-+    outputs = ubman.run_command_list(commands)
-+    for command, output in zip(commands, outputs):
-+        assert 'Unable to write' not in output, (command, output)
-+        assert 'Error' not in output, (command, output)
-+    return outputs
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('endian', ['little', 'big'])
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_grow_tail(ubman, tmp_path, endian, version):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    small = hashlib.shake_256(b'small').digest(1000)
-+    five = hashlib.shake_256(b'five').digest(5000)
-+    (source / 'a-small').write_bytes(small)
-+    (source / 'b-neighbour').write_bytes(bytes(1000))
-+    (source / 'c-five').write_bytes(five)
-+    image = make_ffs(tmp_path, source, version, endian)
-+
-+    addr = '1000000'
-+    hole = 20000
-+    _run(ubman, [
-+        f'host bind 0 {image}',
-+        f'mw.b {addr} 61 1000',
-+        f'ffswrite host 0:0 {addr} /a-small 1 {len(small):x}',
-+        f'ffswrite host 0:0 {addr} /a-small 258 {len(small) + 1:x}',
-+        # The final 904-byte fragment run becomes a whole block.
-+        f'ffswrite host 0:0 {addr} /c-five f00 {len(five):x}',
-+        # Blocks 1 to 3 stay holes; block 0 must become whole.
-+        f'mw.b {addr} 62 100',
-+        f'ffswrite host 0:0 {addr} /a-small 100 {hole:x}',
-+        f'mw.b {addr} 63 10',
-+        f'ffswrite host 0:0 {addr} /a-small 10 {2 * 4096 + 7:x}',
-+    ])
-+    grown = small + b'a' * (1 + 0x258)
-+    expected = bytearray(grown + bytes(hole - len(grown)) + b'b' * 0x100)
-+    expected[2 * 4096 + 7:2 * 4096 + 7 + 0x10] = b'c' * 0x10
-+    five_grown = five + b'a' * 0xf00
-+    outputs = _run(ubman, [
-+        'ffssize host 0:0 /a-small',
-+        'printenv filesize',
-+        f'ffsload host 0:0 {addr} /a-small',
-+        f'hash sha256 {addr} {len(expected):x}',
-+        f'ffsload host 0:0 {addr} /c-five',
-+        f'hash sha256 {addr} {len(five_grown):x}',
-+        f'ffsload host 0:0 {addr} /b-neighbour',
-+        f'hash sha256 {addr} {1000:x}',
-+    ])
-+    assert f'filesize={len(expected):x}' in outputs[1]
-+    assert hashlib.sha256(expected).hexdigest() in outputs[3]
-+    assert hashlib.sha256(five_grown).hexdigest() in outputs[5]
-+    assert hashlib.sha256(bytes(1000)).hexdigest() in outputs[7]
-+    assert_consistent(image)
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_grow_directory(ubman, tmp_path, version):
-+    source = tmp_path / 'source'
-+    (source / 'sub').mkdir(parents=True)
-+    image = make_ffs(tmp_path, source, version, free_files=300)
-+
-+    names = [f'/file-{n:03}' for n in range(220)]
-+    names += [f'/sub/entry-{n:02}' for n in range(30)]
-+    addr = '1000000'
-+    commands = [f'host bind 0 {image}', f'mw.b {addr} 5a 1']
-+    for start in range(0, len(names), 25):
-+        group = ' '.join(names[start:start + 25])
-+        commands.append(f'for f in {group}; do '
-+                        f'ffswrite host 0:0 {addr} $f 1 || echo FAILED $f; done')
-+    commands += ['ffsls host 0:0 /', 'ffsls host 0:0 /sub',
-+                 f'ffsload host 0:0 {addr} /file-219', 'ffssize host 0:0 /sub/entry-29',
-+                 'printenv filesize']
-+    outputs = _run(ubman, commands)
-+    assert not any('FAILED' in output for output in outputs)
-+    assert '220 file(s)' in outputs[-5] or 'file-219' in outputs[-5]
-+    for name in names:
-+        listing = outputs[-5] if name.count('/') == 1 else outputs[-4]
-+        assert name.rsplit('/', 1)[1] in listing
-+    assert '1 bytes read' in outputs[-3]
-+    assert 'filesize=1' in outputs[-1]
-+    assert_consistent(image)
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_triple_indirect(ubman, tmp_path, version):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    (source / 'sparse').write_bytes(b'head')
-+    image = make_ffs(tmp_path, source, version)
-+
-+    fanout = 4096 // (4 if version == 1 else 8)
-+    start = (12 + fanout + fanout * fanout) * 4096 + 4000
-+    data = hashlib.shake_256(b'triple').digest(4096 + 200)
-+    data_file = tmp_path / 'data'
-+    data_file.write_bytes(data)
-+    addr = '1000000'
-+    outputs = _run(ubman, [
-+        f'host bind 0 {image}',
-+        f'host load hostfs - {addr} {data_file}',
-+        f'ffswrite host 0:0 {addr} /sparse {len(data):x} {start:x}',
-+        'ffssize host 0:0 /sparse',
-+        'printenv filesize',
-+        f'ffsload host 0:0 {addr} /sparse {len(data):x} {start:x}',
-+        f'hash sha256 {addr} {len(data):x}',
-+        f'ffsload host 0:0 {addr} /sparse 2000 {start - 0x1000:x}',
-+        f'hash sha256 {addr} 2000',
-+        f'ffsload host 0:0 {addr} /sparse 4 0',
-+        f'hash sha256 {addr} 4',
-+    ])
-+    assert f'{len(data)} bytes written' in outputs[2]
-+    assert f'filesize={start + len(data):x}' in outputs[4]
-+    assert hashlib.sha256(data).hexdigest() in outputs[6]
-+    expected = bytes(0x1000) + data[:0x1000]
-+    assert hashlib.sha256(expected).hexdigest() in outputs[8]
-+    assert hashlib.sha256(b'head').hexdigest() in outputs[10]
-+    assert_consistent(image)
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+def test_ffs_journaled_flags(ubman, tmp_path):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    (source / 'file').write_bytes(b'x' * 100)
-+    image = make_ffs(tmp_path, source, 2)
-+    raw = image.read_bytes()
-+    sb = next(at for at in (65536, 8192)
-+              if raw[at + 1372:at + 1376] == (0x19540119).to_bytes(4, 'little'))
-+    with image.open('r+b') as out:
-+        # FS_DOSOFTDEP | FS_SUJ | FS_METACKHASH without check-hashes
-+        out.seek(sb + 1312)
-+        out.write((0x20a).to_bytes(4, 'little'))
-+        out.seek(sb + 1208)
-+        out.write((1000).to_bytes(8, 'little'))
-+    clean = image.read_bytes()
-+
-+    addr = '1000000'
-+    _run(ubman, [
-+        f'host bind 0 {image}',
-+        f'mw.b {addr} 5a 2000',
-+        f'ffswrite host 0:0 {addr} /file 2000 64',
-+        f'ffswrite host 0:0 {addr} /new 2000',
-+    ])
-+    raw = image.read_bytes()
-+    assert int.from_bytes(raw[sb + 1312:sb + 1316], 'little') == 0x20a
-+    assert raw[sb + 209] == 1
-+    mtime = int.from_bytes(raw[sb + 1208:sb + 1216], 'little')
-+    assert mtime > 1000
-+    assert_consistent(image)
-+
-+    for field, size in ((1216, 4), (864, 8)):
-+        damaged = bytearray(clean)
-+        damaged[sb + field:sb + field + size] = (1).to_bytes(size, 'little')
-+        image.write_bytes(damaged)
-+        outputs = ubman.run_command_list([
-+            f'host bind 0 {image}',
-+            f'if ffswrite host 0:0 {addr} /file 1 64; then echo BAD; '
-+            'else echo PENDING_REJECTED; fi',
-+        ])
-+        assert 'PENDING_REJECTED' in outputs[1]
-+        assert image.read_bytes() == damaged
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+@pytest.mark.buildconfigspec('cmd_memory')
-+@pytest.mark.parametrize('version', [1, 2])
-+def test_ffs_unallocated_tail(ubman, tmp_path, version):
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    (source / 'hole').touch()
-+    image = make_ffs(tmp_path, source, version)
-+    raw = bytearray(image.read_bytes())
-+    magic = 0x11954 if version == 1 else 0x19540119
-+    sb = next(at for at in (8192, 65536)
-+              if struct.unpack_from('<I', raw, at + 1372)[0] == magic)
-+    first = struct.unpack_from('<I', raw, sb + 16)[0] * 512
-+    stride, size_off = (128, 8) if version == 1 else (256, 16)
-+    ipg = struct.unpack_from('<I', raw, sb + 184)[0]
-+    inode, = [at for at in range(first, first + ipg * stride, stride)
-+              if struct.unpack_from('<H', raw, at)[0] & 0xf000 == 0x8000]
-+    struct.pack_into('<Q', raw, inode + size_off, 1000)
-+    for offset in (0, 1000, 4096):
-+        image.write_bytes(raw)
-+        expected = bytearray(max(1000, offset + 1))
-+        expected[offset] = 0x5a
-+        outputs = _run(ubman, [
-+            f'host bind 0 {image}',
-+            'mw.b 1000000 5a 1',
-+            f'ffswrite host 0:0 1000000 /hole 1 {offset:x}',
-+            'ffsload host 0:0 1000000 /hole',
-+            f'hash sha256 1000000 {len(expected):x}',
-+        ])
-+        assert hashlib.sha256(expected).hexdigest() in outputs[-1]
-+        assert_consistent(image)
-+
-+
-+@pytest.mark.buildconfigspec('fs_ffs_write')
-+def test_ffs_reject_before_create(ubman, tmp_path):
-+    """Invalid zero-length writes and ambiguous quota2 must leave no changes."""
-+    source = tmp_path / 'source'
-+    source.mkdir()
-+    image = make_ffs(tmp_path, source, 2)
-+    raw = bytearray(image.read_bytes())
-+    sb = next(at for at in (8192, 65536)
-+              if struct.unpack_from('<I', raw, at + 1372)[0] == 0x19540119)
-+    for flags, args in ((0, '0 1'), (0x200, '1 0')):
-+        struct.pack_into('<I', raw, sb + 1312, flags)
-+        image.write_bytes(raw)
-+        outputs = ubman.run_command_list([
-+            f'host bind 0 {image}',
-+            f'if ffswrite host 0:0 1000000 /new {args}; then echo BAD; '
-+            'else echo REJECTED; fi',
-+        ])
-+        assert 'REJECTED' in outputs[-1]
-+        assert image.read_bytes() == raw
+On Thu, Dec 17, 2026 at 08:02:37PM +0800, Shiji Yang wrote:
+> On Wed, 16 Dec 2026 09:25:04 -0600, Tom Rini wrote:
+>=20
+> >On Wed, Dec 16, 2026 at 10:01:00PM +0800, Shiji Yang wrote:
+> >
+> >> When xz-utils exists, use xz --format=3Dlzma with lc=3D1,lp=3D2,pb=3D2=
+=2E This
+> >> reduces the image size by ~3 KiB for gardena-smart-gateway-mt7688
+> >> (274128 --> 271138 bytes). Legacy LZMA utils lack support for these
+> >> options, keep the original lzma as fallback.
+> >>=20
+> >> Signed-off-by: Shiji Yang <yangshiji66@outlook.com>
+> >> ---
+> >>  Makefile | 4 ++++
+> >>  1 file changed, 4 insertions(+)
+> >>=20
+> >> diff --git a/Makefile b/Makefile
+> >> index b7e0cf5dc12..2ba1a6cc719 100644
+> >> --- a/Makefile
+> >> +++ b/Makefile
+> >> @@ -1359,7 +1359,11 @@ quiet_cmd_pad_cat =3D CAT     $@
+> >>  cmd_pad_cat =3D $(cmd_objcopy) && $(append) || { rm -f $@; false; }
+> >> =20
+> >>  quiet_cmd_lzma =3D LZMA    $@
+> >> +ifeq ($(shell xz --version >/dev/null 2>&1 && echo yes || echo no),ye=
+s)
+> >> +cmd_lzma =3D xz --format=3Dlzma -c -z -9 --lzma1=3Dlc=3D1,lp=3D2,pb=
+=3D2 $< > $@
+> >> +else
+> >>  cmd_lzma =3D lzma -c -z -k -9 $< > $@
+> >> +endif
+> >> =20
+> >>  cfg: u-boot.cfg
+> >> =20
+> >
+> >This is interesting, and I can see similar results too. How did you come
+> >up with the lc/lp/pb parameters?
+> >
+> >--=20
+> >Tom
+>=20
+> I noticed OpenWrt uses these parameters to compress the Linux kernel:
+> https://github.com/openwrt/openwrt/blob/fd8b60429dd515cbcf580a1b89774ba5b=
+c5a3d8d/include/image-commands.mk#L600
+> Then I did some tests and realized this combination of parameters
+> is optimal for the program binaries.
+>=20
+> Test results:
+>=20
+> parameters     size
+> lc=3D1,lp=3D2,pb=3D2 0002564c
+> lc=3D0,lp=3D2,pb=3D2 0002565b
+> lc=3D2,lp=3D2,pb=3D2 0002568b
+> lc=3D0,lp=3D2,pb=3D3 000257fc
+> lc=3D1,lp=3D2,pb=3D3 00025812
+> lc=3D2,lp=3D2,pb=3D3 0002589b
+> lc=3D0,lp=3D3,pb=3D2 00025a3e
+> lc=3D0,lp=3D2,pb=3D4 00025a93
+> lc=3D1,lp=3D3,pb=3D2 00025aac
+> lc=3D1,lp=3D2,pb=3D4 00025aae
+> lc=3D2,lp=3D2,pb=3D4 00025af6
+> lc=3D3,lp=3D1,pb=3D2 00025bbb
+> lc=3D0,lp=3D2,pb=3D1 00025bc1
+> lc=3D0,lp=3D3,pb=3D3 00025bdb
+> lc=3D1,lp=3D2,pb=3D1 00025be1
+> lc=3D2,lp=3D2,pb=3D1 00025c25
+> lc=3D2,lp=3D1,pb=3D2 00025c37
+> lc=3D0,lp=3D1,pb=3D2 00025c6b
+> lc=3D1,lp=3D1,pb=3D2 00025c6f
+> lc=3D1,lp=3D3,pb=3D3 00025ccd
+> lc=3D3,lp=3D1,pb=3D3 00025dd4
+> lc=3D2,lp=3D1,pb=3D3 00025ddc
+> lc=3D0,lp=3D4,pb=3D2 00025e0e
+> lc=3D3,lp=3D0,pb=3D2 00025e38
+> lc=3D1,lp=3D1,pb=3D3 00025e4b
+> lc=3D0,lp=3D1,pb=3D3 00025e88
+> lc=3D0,lp=3D3,pb=3D4 00025e8d
+> lc=3D2,lp=3D0,pb=3D2 00025eba
+> lc=3D4,lp=3D0,pb=3D2 00025ed6
+> lc=3D0,lp=3D0,pb=3D2 00025f4b
+> lc=3D1,lp=3D3,pb=3D4 00025f4f
+> lc=3D1,lp=3D0,pb=3D2 00025f51
+> lc=3D0,lp=3D3,pb=3D1 00025f62
+> lc=3D0,lp=3D4,pb=3D3 00025ffd
+> lc=3D3,lp=3D1,pb=3D4 00026008
+> lc=3D3,lp=3D0,pb=3D3 0002602d
+> lc=3D2,lp=3D0,pb=3D3 0002604f
+> lc=3D2,lp=3D1,pb=3D4 00026054
+> lc=3D1,lp=3D3,pb=3D1 0002606d
+> lc=3D1,lp=3D1,pb=3D4 000260a9
+> lc=3D4,lp=3D0,pb=3D3 000260b6
+> lc=3D0,lp=3D1,pb=3D4 000260c3
+> lc=3D0,lp=3D0,pb=3D3 00026124
+> lc=3D3,lp=3D1,pb=3D1 0002612d
+> lc=3D1,lp=3D0,pb=3D3 0002612f
+> lc=3D2,lp=3D1,pb=3D1 00026169
+> lc=3D1,lp=3D1,pb=3D1 000261a9
+> lc=3D0,lp=3D1,pb=3D1 000261b2
+> lc=3D0,lp=3D4,pb=3D4 00026298
+> lc=3D3,lp=3D0,pb=3D4 000262b7
+> lc=3D2,lp=3D0,pb=3D4 000262f5
+> lc=3D4,lp=3D0,pb=3D4 0002634f
+> lc=3D0,lp=3D4,pb=3D1 00026359
+> lc=3D3,lp=3D0,pb=3D1 00026362
+> lc=3D0,lp=3D0,pb=3D4 0002637d
+> lc=3D1,lp=3D0,pb=3D4 0002639c
+> lc=3D2,lp=3D0,pb=3D1 000263a5
+> lc=3D4,lp=3D0,pb=3D1 000263e7
+> lc=3D1,lp=3D0,pb=3D1 00026400
+> lc=3D0,lp=3D0,pb=3D1 00026409
+> lc=3D1,lp=3D2,pb=3D0 00026507
+> lc=3D2,lp=3D2,pb=3D0 00026541
+> lc=3D0,lp=3D2,pb=3D0 00026544
+> lc=3D0,lp=3D3,pb=3D0 00026942
+> lc=3D1,lp=3D3,pb=3D0 000269f7
+> lc=3D3,lp=3D1,pb=3D0 00026adc
+> lc=3D0,lp=3D1,pb=3D0 00026b0c
+> lc=3D2,lp=3D1,pb=3D0 00026b46
+> lc=3D1,lp=3D1,pb=3D0 00026b71
+> lc=3D0,lp=3D4,pb=3D0 00026d42
+> lc=3D3,lp=3D0,pb=3D0 00026d76
+> lc=3D2,lp=3D0,pb=3D0 00026db7
+> lc=3D4,lp=3D0,pb=3D0 00026de5
+> lc=3D1,lp=3D0,pb=3D0 00026e87
+> lc=3D0,lp=3D0,pb=3D0 00026ec5
 
--- 
-2.56.1
+Thanks. Can you please do a v2 where you mention we're borrowing this
+idea from openwrt?
 
+--=20
+Tom
+
+--ET+N46k+ZQICys5B
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayP69QAKCRAr4qD1Cr/k
+CnojAQCvklGE8BMfiXheS2XJE7S3NeOrSoupy0+GEwOg1dVmCQEA9FyuCXLUf5cH
+2u53QT99Kf08wC+WUYVaGqxe8R0cfg8=
+=3tb1
+-----END PGP SIGNATURE-----
+
+--ET+N46k+ZQICys5B--
