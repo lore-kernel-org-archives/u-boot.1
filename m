@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9836D606A6A6
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 17:41:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6ED606A336
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 17:41:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YZQgnpAk;
-	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=OsXx6jwq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tyWg5pYK;
+	dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net header.a=rsa-sha256 header.s=20231125 header.b=Tk6j0Blo
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 740BC822C7;
-	Thu, 17 Dec 2026 17:41:12 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9329C4113B;
+	Thu, 17 Dec 2026 17:41:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1uBEr6yt6m1R; Thu, 17 Dec 2026 17:41:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3AD4B8226A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797529265;
-	b=pXDc7SYJDGYyVOcn/Nfpd/lK+VoIklYP3Q0OHK43GooPDNaZ4EbOdLyd/J9tJYY2PGSV
-	 eCgNCH4cxoQ8w09b+z5bnYHU4cUeOoJ70EXMItuxSrYqHj7swnYYtvrdx5MT/jJwmbKDQ
-	 M6+5vzkwE8VwR1YG7/KLpdQDvV9X39+Uk6a69sTXkELq51jaxuf0rTJkgUvL0iSDhCv35
-	 jIejHADFiq9UsfbyinsaBZbv9cQ81j4icQyq7UPbxQwseu6iJ26fxaRhQRZv8ooIcIgTB
-	 ANcSr/Usupnm7ZDVR9pSc64hZTa7jRyck5hTzMvN+An0cdNtjGW3xKRb8qTzy/Rjmrg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UFN7s5pgJAQ9; Thu, 17 Dec 2026 17:41:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A7C4841105
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797529270;
+	b=X3UZG9MN296XNqUvFOtJbIFW73uuTE/AFWiArTBPT9xR8SH30Z5qZnyQcnpCell/6jY3
+	 6ABO/DNwQ+Xcm06esMCbMi6tDWuc+ppQFXOiw2AYl1ytVC3K1u2HmqpY0jjc5GwfsnZEL
+	 +odKyf5zQC3lmL8EGxh/UrvfkARWZybyO3Wt4f52M2iK1lW0EQrNxZxQW4S1u974H7+60
+	 5ZZQoIw5DRdgQsPvErWSGgNK46Vb4RtLoo6rfFZIOkrasB5hIvEU6VBUGYlCtrl8tGC8M
+	 8k9/a0cnkasHHA60UKLsSZwf+lC65QOqXKLPL354u3dd1/rFQP2FOQq/JKKlQX+9S7Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797529265;
+	c=relaxed/relaxed; t=1797529270;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,80 +32,80 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Infomaniak-Routing:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=FY9rgonYCkLRbKY13b2mnvxuOpQOJW6unrL0GLROqTo=;
-	b=XpzmS87ZRF30pT8g1uWwrJKKS5lBIzYG661fHLmN7hg6dhSGE7mxizwd9IU2mMlT5ywP
-	 rYhMBB8B9ym2u11IApg2kiEieam5GN3Y2SlWFpWOE6aZdNnaaCF43JdSpbMP5MAB3vh76
-	 h73NO7vTlSMSTtbpng+2Wn5cSjfH+xFQ9vUlr5VoDMWZ47QVDifP28vq2aB8TB5qxDyzT
-	 B9qDT9loVdwPn+vRyxut4A3E60LA3l8PrnQ33zmPuX5+PDUchnfL3RDlgNR+ZJtuuGbbd
-	 8K7STlKjsGjI8Ys6GYtNtCBgSlZynSwgNb14RmbYl2IPTkdnR7p5uacq+pDPmZV3pHQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=YAhPy/CqBZOv1/pVy2mtyXhrYK6LSnUmSNM9nz8DPS8=;
+	b=noc5sfRsMcYRX/3AM5WFbTR8aEucvwmCaOOayg6IDiTLEPVV+cx9q/RndUesBuVhhpMU
+	 JeKZkP6lSAhxshhn+OGaD4egpCu46JkSrnib+T6nOYUKtRCUFoq+0Myf/99EYto3Epp+F
+	 LR5PzkwM/OO8xLr2QlNeCaG8wwYiw9WbJC/J7d150GmE8YNygzJHnTWDgWE/bxadBLM+U
+	 1DliY/gGM4hYjQefXJcBMhiyoBgDRJmbRI/Zsa7ccAYyuTf/jMpjF9E7fa/gce/wS/1z/
+	 BVjIHQ1f+SThloFztrFGENDNc59SJ/+fYifrrjJ39gooXG3ndX9SO+KRV6ETqDBefYg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797529265;
-	bh=FY9rgonYCkLRbKY13b2mnvxuOpQOJW6unrL0GLROqTo=;
+	d=lists.u-boot-project.org; s=default; t=1797529270;
+	bh=YAhPy/CqBZOv1/pVy2mtyXhrYK6LSnUmSNM9nz8DPS8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=YZQgnpAk7dOPvLq8nN0+/0mfzk2H/wti6OfczAhqMcnE4gTF2AjIPVSMOeukRg9oZ
-	 Q/IfCv4ByDqlMWBygqxOmgczsWU4GGja4kK72cXZV8MVeaPj6enUAPpzRmE0jlzsBL
-	 R8fnGEhLgWCENfbePH9YdG+7Udg8dAsMR7FqqXiQG0USpXO6bfq5VwLm0p/N9QkxVJ
-	 Nnril+eFOeEtTEVF15J2zZyI4D/fG9TWrfcUIuJLUu2llnBa0fMGmgrqdjS2TE3Abh
-	 mGd27Wq+utZ6RDAHGqKUG2hdMXtsEXG9khdKItjVInEbG2yt1xquO2qsPiwQCmWxA6
-	 LqkQMGGP75Emg==
+	b=tyWg5pYK+MIhLT23AAahB3FDeQ1tTnEPmN7RtoVWFx0GyQWwjt4aoElQzekm1ytdl
+	 fabpIa8xD3V+3ahW6QmU9xjUMFmrTH/9zCoRdTKcZF8U3Kvg1/vhGbqb16CoVanQTo
+	 qn2rtOJIMmCqe+g2iH9BTGUe0nslVHgPbbdpPZP4SOa5K9G4LOLQ5YMkeu3gZHeeDw
+	 8kpYxDpQO39xiCGsB/Alh+Ew7zS/9G+QeXQoXyOAmc5/k/ES2RMIMDue2Q1bjCP8KN
+	 uhNRflVL9UDD5uWD/ccbx4Ichmw0rOURSni1bmGT9oimGHuZSPuqjU7BmJvx7/vtU6
+	 WkZZkSv2C3TrQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 3AD4B8226A;
-	Thu, 17 Dec 2026 17:41:05 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 41684D3
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:40:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A7C4841105;
+	Thu, 17 Dec 2026 17:41:10 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A9350E5C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:41:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 278684015E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:40:58 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 8E6F340160
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:41:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KFWLcpYfM5HX for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 17:40:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org E6CA640160
+ id UH7ATTmxF-eE for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 17:41:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 89AEA4015E
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=83.166.143.175
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=83.166.143.175;
- helo=smtp-8faf.mail.infomaniak.ch; envelope-from=foss+uboot@0leil.net;
- receiver=<UNKNOWN> 
+ arc=none smtp.remote-ip="2001:1600:19:5550::8fac"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:1600:19:5550::8fac; helo=smtp-8fac.mail.infomaniak.ch;
+ envelope-from=foss+uboot@0leil.net; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=0leil.net
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=0leil.net header.i=@0leil.net
- header.a=rsa-sha256 header.s=20231125 header.b=OsXx6jwq
-Received: from smtp-8faf.mail.infomaniak.ch (smtp-8faf.mail.infomaniak.ch
- [83.166.143.175])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E6CA640160
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:40:56 +0000 (UTC)
+ header.a=rsa-sha256 header.s=20231125 header.b=Tk6j0Blo
+Received: from smtp-8fac.mail.infomaniak.ch (smtp-8fac.mail.infomaniak.ch
+ [IPv6:2001:1600:19:5550::8fac])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 89AEA4015E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 17:41:00 +0000 (UTC)
 Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch
  [10.4.36.107])
- by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqykF6f8xz1wD6;
- Thu, 17 Dec 2026 18:40:53 +0100 (CET)
+ by smtp-3-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jqykL09t6z1Bpx;
+ Thu, 17 Dec 2026 18:40:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=0leil.net;
- s=20231125; t=1797529253;
- bh=FY9rgonYCkLRbKY13b2mnvxuOpQOJW6unrL0GLROqTo=;
+ s=20231125; t=1797529257;
+ bh=YAhPy/CqBZOv1/pVy2mtyXhrYK6LSnUmSNM9nz8DPS8=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=OsXx6jwqNTO7RdXL1lvvREqIy0i+I0sM0ibpRYGvwK7BKISs2Y/l3kymR8l+AN+rz
- /xaEuiagPya9y6t7YlMNDGhN5J7KJF7qqBFBnSHjf33O+DPICnHvfs0xJQaPpwgYEF
- WXpZfuZiOOUYwRbxPjNnn/FtLjbIer12Wn+5SQJJ3XPhWlV//TaC3+6E071ZNGKxUZ
- 8ijKbQ/vue5GMKqwiK5/83UmwjjA6V7PiXqiXgWafYzytWzrZDi4eWutf2i1VmqHiP
- aixcADzOGO4feRYdvL0ZrPqQolHWuusIV/9kJLs8uBiXNpUwgBuntyrhnPy9SBBOfe
- Ndx5bcl2gry3Q==
+ b=Tk6j0Blo1ruwXrB56aioyhLvss5E8cisoM8bB0wdWIe7u36TME9Lt14zzCkpVcB+F
+ MhcUjE9fMPJvvhT+8VEHmU6gsFg48n1IlBXZWxSr5in0vyG2X4mF7WEdeqcDvuB2+u
+ 4h7SLnif0PUTyyIbLg4w0y3HHb4BiDzz9AvdX0YKPizBwozQYrRb9nGroK1kf9ik7M
+ MjrJRdOTyhm4kVO1sv9btsM0GTRWL6n/0DKBtKm+1DnhFxskPcXr5/p522lAwqxyad
+ v/iSXaXZOmxb4OQDtadX8rQiOvX3X6ChNqq5Ny2198XgkJ/uPUGaRiYG6054QP6dCu
+ PkIfMS052rbOQ==
 Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA
- id 4jqykD4vq5zdgJ; Thu, 17 Dec 2026 18:40:52 +0100 (CET)
+ id 4jqykJ4PLgzcbR; Thu, 17 Dec 2026 18:40:56 +0100 (CET)
 From: Quentin Schulz <foss+uboot@0leil.net>
-Date: Thu, 17 Dec 2026 18:40:29 +0100
-Subject: [PATCH next RFC 4/7] binman: test: factor out SoftHSM setup
+Date: Thu, 17 Dec 2026 18:40:32 +0100
+Subject: [PATCH next RFC 7/7] Add pkcs11-provider package to build dependencies
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-openssl-providers-v1-4-c507643fc201@cherry.de>
+Message-Id: <20261217-openssl-providers-v1-7-c507643fc201@cherry.de>
 References: <20261217-openssl-providers-v1-0-c507643fc201@cherry.de>
 In-Reply-To: <20261217-openssl-providers-v1-0-c507643fc201@cherry.de>
 To: u-boot@lists.u-boot-project.org
@@ -130,189 +130,51 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Quentin Schulz <quentin.schulz@cherry.de>
+From: Eddie Kovsky <ekovsky@redhat.com>
 
-The two OpenSSL PKCS11 engine tests as well as the signed EFI capsule
-test have the SoftHSM setup mostly duplicated and in the next commits
-we'll add even more PKCS11 tests, so let's put the code into a function
-to improve reuse.
+This package is needed to use PKCS11 provider with OpenSSL >= 3.0 and is
+necessary for testing signing FITs in binman test suite.
 
+Signed-off-by: Eddie Kovsky <ekovsky@redhat.com>
+[reword commit log to mention it only applies to PKCS11 provider and
+ that it's needed in binman test suite]
 Signed-off-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- tools/binman/ftest.py | 101 +++++++++++++++++++++++---------------------------
- 1 file changed, 46 insertions(+), 55 deletions(-)
+ doc/build/gcc.rst       | 4 ++--
+ tools/docker/Dockerfile | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
-index 4b1aa69c497e..cc6388707106 100644
---- a/tools/binman/ftest.py
-+++ b/tools/binman/ftest.py
-@@ -626,6 +626,40 @@ class TestFunctional(unittest.TestCase):
-         """
-         return self._DoReadFileDtb(fname, use_real_dtb)[0]
+diff --git a/doc/build/gcc.rst b/doc/build/gcc.rst
+index 16afe292899b..7917d3a43e5b 100644
+--- a/doc/build/gcc.rst
++++ b/doc/build/gcc.rst
+@@ -28,8 +28,8 @@ Depending on the build targets further packages maybe needed
  
-+    def _SetupSoftHSM(self, prefix, pin, private_key, pkey_label):
-+        """Set up SoftHSM
-+
-+        Args:
-+              prefix: unique identifier across binman test suite, (typically
-+                      name of the function caller),
-+              pin: pin to restrict access to token and private key,
-+              private_key: path to private key,
-+              pkey_label: label of the PKCS11 object to create,
-+
-+        Returns:
-+            path to softhsm2.conf file to use for further interaction with PKC11
-+        """
-+        softhsm2_util = bintool.Bintool.create('softhsm2_util')
-+        self._CheckBintool(softhsm2_util)
-+
-+        data = tools.read_file(self.TestFile('fit/softhsm2.conf'))
-+        softhsm2_conf = self._MakeInputFile(f'{prefix}softhsm2.conf', data)
-+        softhsm2_tokens_dir = self._MakeInputDir(f'{prefix}softhsm2.tokens')
-+
-+        with open(softhsm2_conf, 'a') as f:
-+            f.write(f'directories.tokendir = {softhsm2_tokens_dir}')
-+
-+        with unittest.mock.patch.dict('os.environ',
-+                                      {'SOFTHSM2_CONF': softhsm2_conf}):
-+            softhsm2_util.run_cmd('--init-token', '--free', '--label',
-+                                  'U-Boot token', '--pin', pin,
-+                                  '--so-pin', '222222')
-+            softhsm2_util.run_cmd('--import', private_key, '--token',
-+                                  'U-Boot token', '--label', pkey_label,
-+                                  '--id', '999999', '--pin', pin)
-+
-+        return softhsm2_conf
-+
-     @classmethod
-     def _MakeInputFile(cls, fname, contents):
-         """Create a new test input file, creating directories as needed
-@@ -7713,20 +7747,13 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         data = tools.read_file(self.TestFile("security/key.pem"))
-         cert_file = self._MakeInputFile("key.crt", data)
- 
--        softhsm2_util = bintool.Bintool.create('softhsm2_util')
--        self._CheckBintool(softhsm2_util)
--
-         pkcs11_tool = bintool.Bintool.create('pkcs11-tool')
-         self._CheckBintool(pkcs11_tool)
- 
--        prefix = "testPkcs11SignedCapsuleGen."
--        # Configure SoftHSMv2
--        data = tools.read_file(self.TestFile('fit/softhsm2.conf'))
--        softhsm2_conf = self._MakeInputFile(f'{prefix}softhsm2.conf', data)
--        softhsm2_tokens_dir = self._MakeInputDir(f'{prefix}softhsm2.tokens')
--
--        with open(softhsm2_conf, 'a') as f:
--            f.write(f'directories.tokendir = {softhsm2_tokens_dir}\n')
-+        softhsm2_conf = self._SetupSoftHSM('testPkcs11SignedCapsuleGen.',
-+                                           pin='1111',
-+                                           private_key=private_key,
-+                                           pkey_label='test_key')
- 
-         # Find the path to softhsm2 library
-         p11_kit = bintool.Bintool.create('p11-kit')
-@@ -7742,16 +7769,10 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         with unittest.mock.patch.dict('os.environ',
-                                       {'SOFTHSM2_CONF': softhsm2_conf,
-                                        'PKCS11_MODULE_PATH': softhsm2_lib}):
--                softhsm2_util.run_cmd('--init-token', '--free', '--label',
--                                      'U-Boot token', '--pin', '1111',
--                                      '--so-pin', '222222')
-                 pkcs11_tool.run_cmd('--module', softhsm2_lib,
-                                     '--write-object', cert_file, '--pin', '1111',
-                                     '--type', 'cert', '--id', '999999', '--label',
-                                     'test_cert', '--login')
--                softhsm2_util.run_cmd('--import', private_key, '--token',
--                                      'U-Boot token', '--label', 'test_key',
--                                      '--id', '999999', '--pin', '1111')
-                 data = self._DoReadFile('capsule/signed_pkcs11.dts')
- 
-         self._CheckCapsule(data, signed_capsule=True)
-@@ -8656,8 +8677,6 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-            PKCS11 OpenSSL Engine"""
-         if not elf.ELF_TOOLS:
-             self.skipTest('Python elftools not available')
--        softhsm2_util = bintool.Bintool.create('softhsm2_util')
--        self._CheckBintool(softhsm2_util)
- 
-         # Technically, if we get an mkimage from the distro built with engine
-         # supported, instead of building it ourselves, and there's a pkcs11
-@@ -8676,26 +8695,13 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-             self.skipTest('PKCS11 engine setup not functional, '
-                           'did you install libengine-pkcs11-openssl?')
- 
--        prefix = "testFitSignPKCS11Simple."
--        # Configure SoftHSMv2
--        data = tools.read_file(self.TestFile('fit/softhsm2.conf'))
--        softhsm2_conf = self._MakeInputFile(f'{prefix}softhsm2.conf', data)
--        softhsm2_tokens_dir = self._MakeInputDir(f'{prefix}softhsm2.tokens')
--
--        with open(softhsm2_conf, 'a') as f:
--            f.write(f'directories.tokendir = {softhsm2_tokens_dir}\n')
--
-         # Generate pubkey DTB with random RSA4096 key
-         _, _, private_key, pubkey_dtb = self._PrepareSignEnv()
- 
--        with unittest.mock.patch.dict('os.environ',
--                                      {'SOFTHSM2_CONF': softhsm2_conf}):
--            softhsm2_util.run_cmd('--init-token', '--free', '--label',
--                                  'U-Boot token', '--pin', '1111',
--                                  '--so-pin', '222222')
--            softhsm2_util.run_cmd('--import', private_key, '--token',
--                                  'U-Boot token', '--label', 'test_key',
--                                  '--id', '999999', '--pin', '1111')
-+        softhsm2_conf = self._SetupSoftHSM('testFitSignPKCS11Simple.',
-+                                           pin='1111',
-+                                           private_key=private_key,
-+                                           pkey_label='test_key')
- 
-         # Make sure the private key can only be accessed through the engine
-         os.remove(private_key)
-@@ -8770,8 +8776,6 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-            PKCS11 OpenSSL Engine with a specified object="""
-         if not elf.ELF_TOOLS:
-             self.skipTest('Python elftools not available')
--        softhsm2_util = bintool.Bintool.create('softhsm2_util')
--        self._CheckBintool(softhsm2_util)
- 
-         # Technically, if we get an mkimage from the distro built with engine
-         # supported, instead of building it ourselves, and there's a pkcs11
-@@ -8790,26 +8794,13 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-             self.skipTest('PKCS11 engine setup not functional, '
-                           'did you install libengine-pkcs11-openssl?')
- 
--        prefix = "testFitSignPKCS11Object."
--        # Configure SoftHSMv2
--        data = tools.read_file(self.TestFile('fit/softhsm2.conf'))
--        softhsm2_conf = self._MakeInputFile(f'{prefix}softhsm2.conf', data)
--        softhsm2_tokens_dir = self._MakeInputDir(f'{prefix}softhsm2.tokens')
--
--        with open(softhsm2_conf, 'a') as f:
--            f.write(f'directories.tokendir = {softhsm2_tokens_dir}')
--
-         # Generate pubkey DTB with random RSA4096 key
-         _, _, private_key, pubkey_dtb = self._PrepareSignEnv()
- 
--        with unittest.mock.patch.dict('os.environ',
--                                      {'SOFTHSM2_CONF': softhsm2_conf}):
--            softhsm2_util.run_cmd('--init-token', '--free', '--label',
--                                  'U-Boot prod token', '--pin', '1234',
--                                  '--so-pin', '222222')
--            softhsm2_util.run_cmd('--import', private_key, '--token',
--                                  'U-Boot prod token', '--label', 'prod',
--                                  '--id', '999999', '--pin', '1234')
-+        softhsm2_conf = self._SetupSoftHSM('testFitSignPKCS11Object.',
-+                                           pin='1234',
-+                                           private_key=private_key,
-+                                           pkey_label='prod')
- 
-         # Make sure the private key can only be accessed through the engine
-         os.remove(private_key)
+     sudo apt-get install bc bison build-essential coccinelle \
+       device-tree-compiler dfu-util efitools flex gdisk graphviz imagemagick \
+-      libgnutls28-dev libguestfs-tools libncurses-dev \
+-      libpython3-dev libsdl2-dev libssl-dev lz4 lzma lzma-alone openssl \
++      libgnutls28-dev libguestfs-tools libncurses-dev libpython3-dev \
++      libsdl2-dev libssl-dev lz4 lzma lzma-alone openssl pkcs11-provider \
+       pkg-config python3 python3-asteval python3-coverage python3-filelock \
+       python3-pkg-resources python3-pycryptodome python3-pyelftools \
+       python3-pytest python3-pytest-xdist python3-sphinxcontrib.apidoc \
+diff --git a/tools/docker/Dockerfile b/tools/docker/Dockerfile
+index e666714f0490..22a328fb2852 100644
+--- a/tools/docker/Dockerfile
++++ b/tools/docker/Dockerfile
+@@ -122,6 +122,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
+ 	openssl \
+ 	picocom \
+ 	parted \
++	pkcs11-provider \
+ 	pkg-config \
+ 	python-is-python3 \
+ 	python3 \
 
 -- 
 2.56.1
