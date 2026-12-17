@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EB4D606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BCE7606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=pB80GYUX;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGaQWtmI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kZjkhPXp;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=W9/foHyx
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7BC6C60BB9;
-	Thu, 17 Dec 2026 22:26:14 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 100D660FB6;
+	Thu, 17 Dec 2026 22:26:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UCk0RCShJySz; Thu, 17 Dec 2026 22:26:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AC3FC60FD3
+ id 5CU8kxtpz3dJ; Thu, 17 Dec 2026 22:26:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4501660FA4
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546372;
-	b=Uypu1YiYLY7cJwjCVUzo/HipaQW1fVdsgw12j8QEhMoRLvCtf7do2O8lwYtMFfnm7XMy
-	 IN3RqDU1QpluiJpEId8G9kas8egznVcmRw9XpFZ/RFqjMz+E5MbTDJ8sIUlKpc8420rkd
-	 G+hAh5p/vTZGSXj18QjJM4YMnTeHYFXM1ZkozsOrDV3DraNT85J697ros862p3gOjcDUf
-	 J7WolAk09U2hgKNXJ/zFssOwU6UIXzmuiAM8Ot+8Y3hQ8SKPpy+0NGpNJLGuYPWjbvek9
-	 oAYSuf1QPHY3+YM5yiJtcMmmbGDRjMFea4i8ylrMjyaA6VcexnUHxepD7kvAZwOaJ7A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546376;
+	b=qgMwDI2hztMREYKN+Z40M09XRENVUuxQvIwJI7jbxrWlLVQNAi+S4Jqnkzv7/NKMRrWF
+	 zXIsJsNJoGn9m4lu0lm/C12eym+cuhGo4k4Nf+q9o0rdJplticf4l9r43mOi2yjMEtXYz
+	 ITq+7Xqtg8jTSYZNa/8VQxP9Sh00QfM+L8beBbW+22WwvZeeFXPhgOMKE7/mUYgkerXHB
+	 own3isc32i6Emjebwr2SP51xMG1XlSRQwcdW7nIa2E/VmOtQ1r/1M8S9kLh2Ama5qGkhg
+	 H2S5TTSUMWpcs8QROCOG4BfxsukTIXra9bgB1HkTK7PmZev0+lc2p7WYLGpYNTTYlYw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797546372;
+	c=relaxed/relaxed; t=1797546376;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,112 +32,111 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=4i+Au+k2UHjBw/hNOo6LckFllbBFr7z9bv1uapeieOk=;
-	b=fz81dEQf5NbV2tJaIsqbjWdtqtFfx8Mbeo4xjKG32Zqj8CCC5QUhYviZFqL9YNAsrFyB
-	 VzArGWI5C9Sv36o/T0mazlKv7RXitRhjQPMbm5blELVjUJSkOy/PELuiapFvaRouWFFmW
-	 Rt4v+jD+6NQ5j1TI1ysEC5h2jkzY3WemTDx6GWHMqSjgLaTIugngq8IPuI2mkIYWZFF/M
-	 swxnUF2A771+Kmzu5FOZMCGRpD6gkPdva6UFt3tr633dZys6LRkuY5mIYs/73z+3z2b1N
-	 4pyCKupJwtJ6ElLILmwSLjj0WNenhi39B6Qna/KTT2Lvf5TLSp59ordYT/AYZwZD2lA==
+	bh=G4GnXA5vV7KfzpkO2GD5YwnsRRUHgYWHYNccWCrOCkM=;
+	b=H28RoKX5vDOIjh3C2K2vmuYpbLdBmNq7ds5WO6aHP/gfBnHxhSCR7LHOYhNZfAdDUBvf
+	 BFa5JI2wmam4AIwd7W/oRNBAKm0RPqhUIwVVhlPl44wPnvIUuVY0RLFpmqOY8dv305LR9
+	 Xv+NgOCV/beECaC90cOHDnI1HfjRyWJpNN2xWa1zlUPMVhQ/3pXt7SREuH6yzHUnRIVuG
+	 srZG1PRgydJt1f/tG+9P6IvjHUe16VFHKXaSC+Ft86auq5CSyLb1zo6gzq44DDcp9SaGq
+	 daoavIh+TgfsbGcJ96SRXdkze2vFau+dhSwQXxFsZPYhoLHnagQNzzIhRQlORIZbaDQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vGaQWtmI;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797546372;
-	bh=4i+Au+k2UHjBw/hNOo6LckFllbBFr7z9bv1uapeieOk=;
+	d=lists.u-boot-project.org; s=default; t=1797546376;
+	bh=G4GnXA5vV7KfzpkO2GD5YwnsRRUHgYWHYNccWCrOCkM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pB80GYUXpgLClSL7cunVtssAC03EloLZUrJ0fFBRk+KIZSIR+FSdIEWIxiX1FXR+Z
-	 SX7heQ8/EL89N3WeGlJKfWTdfiE1g9wURBqZbM9Wp8ppX0VEiTEP/DW6ZPF5eEyMI4
-	 NzpNpY3Ow32uVA56B2aynR1y6weyXAWH+J0fbdbBUyZo9C3X/IbxU2N8r4O/sdzv/I
-	 D+FikR0a9vTmcOFrG6joOi5jCaulje8qqm2fuSjzPtVRDN/d6/sjbTFMMfbF2NeWlk
-	 a252sduQtLXmC0hB/gyow+hSx5RZpSt6zeUVjRi8/gF5CLio9P/nmm65iJMHEK3M8n
-	 T/hpSKJKqIBKg==
+	b=kZjkhPXpXn7h4NXP4ggZJcpsihybzDM87jJtOLm63XR5Dra6PYqHNW4XLXKA9P8zJ
+	 YJoFoFtvznqMYwd8LdSaj3LNlugphqGQQw1Dx3/kvahJcUggSVhFNtdddokhbRZ+pQ
+	 rPoMan1UCCMVTwHg5/u8OIMKzkItO0k8B5pQLRoYMT9jaEZST9a2gzSmW5kQhH/lx/
+	 qBWhLIi9vKc45imsxCz/viveGaHqIfdx8MPr5s4n0j7uRWSK4XR2QNM0F3M+j6ryeb
+	 PlQnhk/7xslVJ2fuZf15QJEn/0K4CTn/sWADOXN9cYYs33D+oGbhv6u7kx/TezOfZS
+	 Xjq9FpN2OcFMg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AC3FC60FD3;
-	Thu, 17 Dec 2026 22:26:12 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 7AD2A2B1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4501660FA4;
+	Thu, 17 Dec 2026 22:26:16 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C1942F3
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 6576260FA2
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:11 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B37D4402CB
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id JEb-FmBrofT0 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 22:26:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 223FD60FC6
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::72d"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YplNlg9wNSEg for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 22:26:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 17C3040286
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::732"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::72d; helo=mail-qk1-x72d.google.com;
+ client-ip=2607:f8b0:4864:20::732; helo=mail-qk1-x732.google.com;
  envelope-from=raymondmaoca@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=vGaQWtmI
-Received: from mail-qk1-x72d.google.com (mail-qk1-x72d.google.com
- [IPv6:2607:f8b0:4864:20::72d])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 223FD60FC6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:08 +0000 (UTC)
-Received: by mail-qk1-x72d.google.com with SMTP id
- af79cd13be357-93f3c616c84so109868885a.1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:08 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=W9/foHyx
+Received: from mail-qk1-x732.google.com (mail-qk1-x732.google.com
+ [IPv6:2607:f8b0:4864:20::732])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 17C3040286
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:11 +0000 (UTC)
+Received: by mail-qk1-x732.google.com with SMTP id
+ af79cd13be357-94f7bb4890dso99892985a.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797546368; x=1798151168;
+ d=gmail.com; s=20260707; t=1797546370; x=1798151170;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=4i+Au+k2UHjBw/hNOo6LckFllbBFr7z9bv1uapeieOk=;
- b=vGaQWtmI24XlkcOKaaviI1kNO101JxvrKTmraVHsxjBsgBxC/GxKpXCuGhXorT7R8/
- DZtalynbYfzxN8YO0sCsRVl0WJMsvJw+NxRvNhMEFTrxd6WizxM/+bhJmKPSZLtpit1B
- 68Nr4wHkAl6u6VJIlasarfluAISedDbmTlzfS+CxihYF9OV879yyoIck5tl9f6J17jLm
- 1HASpDpFQ3JExXtFF2hPgz+aGo2qo7xFccyxuJacPNJRRWPh6qkCsZEFhfgYJjfNp2hw
- CgrLRGWgEOGyrvzmEoGgGjWeXaL0ZJUK1C2wTog3FUjKa8r4S4qjL+Bd6Ti5ZxN5J6Kf
- PTgA==
+ bh=G4GnXA5vV7KfzpkO2GD5YwnsRRUHgYWHYNccWCrOCkM=;
+ b=W9/foHyxAdxrqKcZ1k1j5sflt/l9okitQMV3YyCGX35BxhnGwcXayG2AbRJ3zwelyn
+ m/vilgqAyc56qZgMmd2RP5VDfyNRH37gJ3Z/A9YcPtk2JBYxUav0vsLpjSxHKMzvpo+r
+ YX+Mc3zvr/eziNTAbp/xpCMdjfsPZ6LFaFlLNSLxSdjDf3A56MsOnjKzUeLjFUACqtcz
+ AXpwJG/ealoR7p9lycRmG+vwp8GQ6PM+VsU3tIwqIqMKzaVh8CxFg2WY3I66J39wBVuV
+ +xFfsCQM3QV+RpKPpQjP1/d8ZizPmqMRKgL8Pe4E8XTbCTYqQbLFAxBazsTLqBp0d7QX
+ dwSQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797546368; x=1798151168;
+ d=1e100.net; s=20260707; t=1797546370; x=1798151170;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=4i+Au+k2UHjBw/hNOo6LckFllbBFr7z9bv1uapeieOk=;
- b=HsFoerDNA/8MBdNykDrn8HHvCrMGCSaHVA7b63Vaw6WoqBXoLPLzfdSwBBfboUr2kv
- t53G6im44P8y6sw9lbYCz9/LYwirZXeYy19s46exEFiWtuJEDrhMgsC+501U8DjBmvC4
- tn013xnctsA72ER/3Q/Je4VPaRnZle518yNc9i9IMeM24FfIK5jnjSQ/FcOI1csgxjvO
- hkCe1DINZN30dW58oJ/3xqveExBaJVHBVuwATroC4xu96ttZVd60lSAgvLR1x08hJJNI
- jPvhqRor2BONvJwepFau6Rq8txRbbpE0c4aSov8de3uH6L3rYZ0OjwDT8STjJsD+Yvtg
- sSWw==
-X-Gm-Message-State: AB4q+uFnmhBWmIRaoz8Gb3PP+HiFSL+2/rGNUs1Wrigf91tyxVq0lIA8
- evBFjUyQTjwR2bncEKm3CbFkOPSq5dyhLZJjkJeV93ML1+zXoZymNHAstgrvyQ==
-X-Gm-Gg: AZFdTZdh1vi7UGt9cCP0MmpBve0noDNwj2kuwHt7xMNpsDZT9V1Wy3K+cd16GxJ66fN
- tjRB1e4UjU8BDtDKGX3VVb2S3m8iCqC7dFeSGSwoi16o/mBdmDLco5C0MZ4YD8BrZ9KIG2vswvJ
- NTPZqe1qGG48JoOQYdQOSQL481ViTlJkZJF9MHI0vEv9GrY82eC5T65scQOyL1hx9yVag2Cn0D2
- H5dhqohLLktjRitl34HJvv7ZJgCBUQrzYtiUIjXUTRzbwl0B7yUvIrpm0r8Dh+oYGseGIr1cc4S
- gt4Y9nnI0Fp8mcT1nmQ3Kx3AJ0RNqsgebnJnCSk2HFRExB9Dl42mNBfo2z+r4mRn3/ECyNm2JQy
- QZwreWimIg0yFJNvAnBbZNeQxwR7fQTX5PTq2wq7XlZLPRRj1Uu8AKdLMd/s7CrDrIzigXofvta
- SUXbWWUmM3F4pbFpXy12PIy0U3/mhOFJmia7JOYJcQKkYbYywEUGsG/ygKQJXK/bT5iLoSDcWuF
- GvzJBlB4zxYV7jRHkcH8YivB252kZWhQpMDK7JL/rvabT3AwChCkw1bz0Hgwzt2gvIdRRlSiWgx
- NQkqP83j+CquRlYCMVIP/s1s7aDeFoCcCAHo/pFjgAbHZavWwhTgEelrcTVv+Jgv2LIB4g==
-X-Received: by 2002:a05:620a:4444:b0:94c:993a:82d9 with SMTP id
- af79cd13be357-9504a9873b0mr64407985a.5.1797546367754; 
- Thu, 17 Dec 2026 14:26:07 -0800 (PST)
+ bh=G4GnXA5vV7KfzpkO2GD5YwnsRRUHgYWHYNccWCrOCkM=;
+ b=DzH5jTuTF25di7l39FgRx67ote720G0s3ELKB5DINZJN3Rim521C7/nOKHhTgYNdv7
+ /cZ/ADGtRNg1BhqslK/hRMiR84mdxwOFTx4MZ6rdUdNePauEdx1Rw5ZFIokoDJJ52Zd1
+ SUWZVztvzHIVCBQHz+n86V78GBsZJRepqwamSTOm+rES9wNtNkBBd/Y4g4ql7+EvyuQ0
+ VailrBP64qxCdsFwhQPOynH+JfZgtKilPvXwkzGxvleSF1vqJ387W8qoDdgVFtieugop
+ TrmwnzDnE6P+ZE8Ep2dokec2HuL5LjI37gBCzRcN513NzJjV8a8/Wya4VonceEeNQnQg
+ 3/OA==
+X-Gm-Message-State: AB4q+uGLwNy8bLFGpn/Ra5Z5n3SjMnNYXDaQQqvcrKBN+XFexzeRKTld
+ 7MxqcGsN42AUHP4e2Sx8JVCGUI8wDV2/e2YqtCH5MY3dozh7U+TDnuOTxBOQcw==
+X-Gm-Gg: AZFdTZcVAhnDq3uecjmUUxJx5yDZE8Vhyjv97EqX2K+adpm4D3LoD8l+jMveO/8L7NP
+ WkZST9KiY+detVnrJ30WoZWepRLiRJb8q6IDmP0ruEMQClQsleSPzUlYJeXzMXoWZrYM5naPV3p
+ FvoMk6iP8IqzNW2/Xi1D0zV7yxGUt6D+1ZeDOMHq3H7yK84ROA2zn8sov2y5AqsGsibPB2vwYdg
+ zVql/ScsXpFVfd6JLAxR01ezfWgdRRaedFeGwJUaeeiDjZWVCYh8S05ylHXz+ckkUfHUNgrtsd9
+ j7bojDfV7/zTh4EqmO7pvxr61NGks8fGgWY4EX3kuidzrMML0TVBF4nI4h42XJtZu02RzwjSulj
+ axbHFB0kgPxp5sGhcKofRlLinRAB4jJIDgbsOiD3xO18vP2gO4zyIHU8ikKxZ0389YLTALRaoYe
+ NW9/gdxlqv58U8+9EGHwb4JdqNULg/iQkEg1ZNJ8Ody3IN9KNTBre/i7ZvCfZIngTkgGrHSt6Uq
+ rRAmmrdGJmVft9B0kcp9h/Y0Pll1bAOWYOtmvaY+X3G96Le+wxKnoILxab0e/TrSXLqY/N5fzG8
+ vWe5KqUNImQLFNsrk+As3n3lNJtC061MXME5ACcNvgfC7HgXODIi6o8VZO3m6/pG29P+1w==
+X-Received: by 2002:a05:620a:561b:b0:94a:ce14:df79 with SMTP id
+ af79cd13be357-94f0f328183mr524163285a.5.1797546370521; 
+ Thu, 17 Dec 2026 14:26:10 -0800 (PST)
 Received: from ubuntu.localdomain ([65.95.109.35])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.07
+ af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 14:26:07 -0800 (PST)
+ Thu, 17 Dec 2026 14:26:10 -0800 (PST)
 From: Raymond Mao <raymondmaoca@gmail.com>
 To: u-boot@lists.u-boot-project.org
-Cc: Raymond Mao <raymondmaoca@gmail.com>, Tom Rini <trini@konsulko.com>,
- Philippe Reynes <philippe.reynes@softathome.com>
-Subject: [PATCH 06/25] mbedtls: Build the PSA core and selected crypto drivers
-Date: Thu, 17 Dec 2026 17:24:03 -0500
-Message-Id: <20261217222424.834621-7-raymondmaoca@gmail.com>
+Cc: Raymond Mao <raymondmaoca@gmail.com>,
+	Tom Rini <trini@konsulko.com>
+Subject: [PATCH 07/25] mbedtls/external: Avoid libgcc byte swaps on RISC-V
+ without Zbb
+Date: Thu, 17 Dec 2026 17:24:04 -0500
+Message-Id: <20261217222424.834621-8-raymondmaoca@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217222424.834621-1-raymondmaoca@gmail.com>
 References: <20261217222424.834621-1-raymondmaoca@gmail.com>
@@ -156,141 +155,36 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the MbedTLS 3.6 object list with the sources from the
-MbedTLS 4.1.2 subtree and its pinned TF-PSA-Crypto dependency.
-Build the generated driver wrappers and the external RNG hook.
-
-Select the built-in digest implementations only for phases without
-alternate hashing. Keep certificate and TLS objects conditional on
-the corresponding consumers.
+GCC can lower the byte-swap builtins to libgcc calls on RISC-V
+without Zbb. These helpers are unavailable when linking U-Boot.
+Use the existing portable implementation on such targets and retain
+the builtins when Zbb is available.
 
 Signed-off-by: Raymond Mao <raymondmaoca@gmail.com>
 ---
- lib/mbedtls/Makefile | 106 ++++++++++++++++---------------------------
- 1 file changed, 39 insertions(+), 67 deletions(-)
+ lib/mbedtls/external/mbedtls/tf-psa-crypto/core/alignment.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/lib/mbedtls/Makefile b/lib/mbedtls/Makefile
-index b96db812afc..3c581d27ac3 100644
---- a/lib/mbedtls/Makefile
-+++ b/lib/mbedtls/Makefile
-@@ -23,73 +23,45 @@ obj-$(CONFIG_$(PHASE_)PKCS7_MESSAGE_PARSER_MBEDTLS) += pkcs7_parser.o
- obj-$(CONFIG_$(PHASE_)MSCODE_PARSER_MBEDTLS) += mscode_parser.o
- obj-$(CONFIG_$(PHASE_)RSA_PUBLIC_KEY_PARSER_MBEDTLS) += rsa_helper.o
+diff --git a/lib/mbedtls/external/mbedtls/tf-psa-crypto/core/alignment.h b/lib/mbedtls/external/mbedtls/tf-psa-crypto/core/alignment.h
+index 8bb30527f3e..2eb757fb200 100644
+--- a/lib/mbedtls/external/mbedtls/tf-psa-crypto/core/alignment.h
++++ b/lib/mbedtls/external/mbedtls/tf-psa-crypto/core/alignment.h
+@@ -292,8 +292,9 @@ static inline void mbedtls_put_unaligned_uint64(void *p, uint64_t x)
  
--# MbedTLS crypto library
--obj-$(CONFIG_$(XPL_)MBEDTLS_LIB) += mbedtls_lib_crypto.o
--mbedtls_lib_crypto-y := \
--	$(MBEDTLS_LIB_DIR)/platform_util.o \
--	$(MBEDTLS_LIB_DIR)/constant_time.o \
--	$(MBEDTLS_LIB_DIR)/md.o
-+psa := external/mbedtls/tf-psa-crypto
-+builtin := $(psa)/drivers/builtin/src
- 
--mbedtls_lib_crypto-$(CONFIG_$(PHASE_)MD5_MBEDTLS) += $(MBEDTLS_LIB_DIR)/md5.o
--mbedtls_lib_crypto-$(CONFIG_$(PHASE_)SHA1_MBEDTLS) += $(MBEDTLS_LIB_DIR)/sha1.o
--mbedtls_lib_crypto-$(CONFIG_$(PHASE_)SHA256_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/sha256.o
--mbedtls_lib_crypto-$(CONFIG_$(PHASE_)SHA512_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/sha512.o
--mbedtls_lib_crypto-$(CONFIG_$(PHASE_)HKDF_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/hkdf.o
-+ccflags-y += -I$(srctree)/$(src)/$(MBEDTLS_LIB_DIR)
-+ccflags-y += $(addprefix -I$(srctree)/$(src)/$(psa)/,core dispatch utilities extras platform drivers/builtin/src)
- 
--# MbedTLS X509 library
--obj-$(CONFIG_$(XPL_)MBEDTLS_LIB_X509) += mbedtls_lib_x509.o
--mbedtls_lib_x509-y := $(MBEDTLS_LIB_DIR)/x509.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)ECC_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/ecp.o \
--	$(MBEDTLS_LIB_DIR)/ecp_curves.o \
--	$(MBEDTLS_LIB_DIR)/ecp_curves_new.o \
--	$(MBEDTLS_LIB_DIR)/pk_ecc.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)ECDSA_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/ecdsa.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)BIGNUM_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/bignum.o \
--	$(MBEDTLS_LIB_DIR)/bignum_core.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)ASN1_DECODER_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/asn1parse.o \
--	$(MBEDTLS_LIB_DIR)/asn1write.o \
--	$(MBEDTLS_LIB_DIR)/oid.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)RSA_PUBLIC_KEY_PARSER_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/rsa.o \
--	$(MBEDTLS_LIB_DIR)/rsa_alt_helpers.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)ASYMMETRIC_PUBLIC_KEY_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/pk.o \
--	$(MBEDTLS_LIB_DIR)/pk_wrap.o \
--	$(MBEDTLS_LIB_DIR)/pkparse.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)X509_CERTIFICATE_PARSER_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/x509_crl.o \
--	$(MBEDTLS_LIB_DIR)/x509_crt.o
--mbedtls_lib_x509-$(CONFIG_$(PHASE_)PKCS7_MESSAGE_PARSER_MBEDTLS) += \
--	$(MBEDTLS_LIB_DIR)/pkcs7.o
-+obj-y += rng.o
-+obj-y += $(addprefix $(psa)/core/,psa_crypto.o psa_crypto_client.o \
-+	psa_crypto_slot_management.o psa_crypto_driver_wrappers_no_static.o \
-+	psa_crypto_random.o psa_util.o tf_psa_crypto_config.o)
-+obj-y += $(psa)/platform/platform_util.o $(psa)/utilities/constant_time.o
-+obj-y += $(builtin)/psa_crypto_hash.o
-+ifndef CONFIG_$(PHASE_)MBEDTLS_LIB_HASHING_ALT
-+obj-$(CONFIG_$(PHASE_)MD5) += $(builtin)/md5.o
-+obj-$(CONFIG_$(PHASE_)SHA1) += $(builtin)/sha1.o
-+obj-$(CONFIG_$(PHASE_)SHA256) += $(builtin)/sha256.o
-+obj-$(CONFIG_$(PHASE_)SHA512) += $(builtin)/sha512.o
-+endif
-+obj-$(CONFIG_$(PHASE_)SHA256) += $(builtin)/psa_crypto_mac.o
- 
--#mbedTLS TLS support
--obj-$(CONFIG_$(XPL_)MBEDTLS_LIB_TLS) += mbedtls_lib_tls.o
--mbedtls_lib_tls-y := \
--	$(MBEDTLS_LIB_DIR)/mps_reader.o \
--	$(MBEDTLS_LIB_DIR)/mps_trace.o \
--	$(MBEDTLS_LIB_DIR)/net_sockets.o \
--	$(MBEDTLS_LIB_DIR)/ssl_cache.o \
--	$(MBEDTLS_LIB_DIR)/ssl_ciphersuites.o \
--	$(MBEDTLS_LIB_DIR)/ssl_client.o \
--	$(MBEDTLS_LIB_DIR)/ssl_cookie.o \
--	$(MBEDTLS_LIB_DIR)/ssl_debug_helpers_generated.o \
--	$(MBEDTLS_LIB_DIR)/ssl_msg.o \
--	$(MBEDTLS_LIB_DIR)/ssl_ticket.o \
--	$(MBEDTLS_LIB_DIR)/ssl_tls.o \
--	$(MBEDTLS_LIB_DIR)/ssl_tls12_client.o \
--	$(MBEDTLS_LIB_DIR)/hmac_drbg.o \
--	$(MBEDTLS_LIB_DIR)/ctr_drbg.o \
--	$(MBEDTLS_LIB_DIR)/entropy.o \
--	$(MBEDTLS_LIB_DIR)/entropy_poll.o \
--	$(MBEDTLS_LIB_DIR)/aes.o \
--	$(MBEDTLS_LIB_DIR)/cipher.o \
--	$(MBEDTLS_LIB_DIR)/cipher_wrap.o \
--	$(MBEDTLS_LIB_DIR)/ecdh.o \
--	$(MBEDTLS_LIB_DIR)/gcm.o \
-+obj-$(CONFIG_$(PHASE_)ASN1_DECODER_MBEDTLS) += \
-+	$(addprefix $(psa)/utilities/,asn1parse.o asn1write.o oid.o) \
-+	$(psa)/extras/md.o $(builtin)/psa_util_internal.o
-+obj-$(CONFIG_$(PHASE_)ASYMMETRIC_PUBLIC_KEY_MBEDTLS) += \
-+	$(addprefix $(psa)/extras/,pk.o pk_wrap.o pkparse.o pkwrite.o)
-+obj-$(CONFIG_$(PHASE_)RSA_PUBLIC_KEY_PARSER_MBEDTLS) += \
-+	$(addprefix $(builtin)/,rsa.o rsa_alt_helpers.o psa_crypto_rsa.o) \
-+	$(psa)/extras/pk_rsa.o
-+ifneq ($(filter y,$(CONFIG_$(PHASE_)RSA_PUBLIC_KEY_PARSER_MBEDTLS) $(CONFIG_$(PHASE_)ECC_MBEDTLS)),)
-+obj-y += $(addprefix $(builtin)/,bignum.o bignum_core.o bignum_mod.o bignum_mod_raw.o)
-+endif
-+obj-$(CONFIG_$(PHASE_)ECC_MBEDTLS) += $(psa)/extras/pk_ecc.o \
-+	$(addprefix $(builtin)/,ecp.o ecp_curves.o ecp_curves_new.o psa_crypto_ecp.o)
-+obj-$(CONFIG_$(PHASE_)ECDSA_MBEDTLS) += $(builtin)/ecdsa.o
-+obj-$(CONFIG_$(PHASE_)X509_CERTIFICATE_PARSER_MBEDTLS) += \
-+	$(addprefix $(MBEDTLS_LIB_DIR)/,mbedtls_config.o x509.o x509_oid.o x509_crl.o x509_crt.o)
-+obj-$(CONFIG_$(PHASE_)PKCS7_MESSAGE_PARSER_MBEDTLS) += $(MBEDTLS_LIB_DIR)/pkcs7.o
-+obj-$(CONFIG_$(PHASE_)MBEDTLS_LIB_TLS) += \
-+	$(addprefix $(MBEDTLS_LIB_DIR)/,ssl_ciphersuites.o ssl_client.o \
-+	ssl_msg.o ssl_tls.o ssl_tls12_client.o ssl_debug_helpers_generated.o) \
-+	$(addprefix $(builtin)/,aes.o gcm.o block_cipher.o cipher.o cipher_wrap.o \
-+	psa_crypto_cipher.o psa_crypto_aead.o)
+ /*
+  * Detect GCC built-in byteswap routines
++ * Without Zbb, RISC-V GCC can emit a libgcc call unavailable in U-Boot.
+  */
+-#if defined(MBEDTLS_COMPILER_IS_GCC)
++#if defined(MBEDTLS_COMPILER_IS_GCC) && (!defined(__riscv) || defined(__riscv_zbb))
+ #if MBEDTLS_GCC_VERSION >= 40800
+ #define MBEDTLS_BSWAP16 __builtin_bswap16
+ #endif
 -- 
 2.25.1
 
