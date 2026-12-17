@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC88606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31344606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EwwCTPY8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U+RTwBmE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jcc9O+xp;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eI3YMD7b
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8ED4D6102C;
-	Thu, 17 Dec 2026 22:26:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 06AA18225A;
+	Thu, 17 Dec 2026 22:26:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zkErJCFyZcP3; Thu, 17 Dec 2026 22:26:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A9B0E60F8B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546411;
-	b=aMCEFy6xhnaaMntke0hfgtxceluoCy+TGw+X+V2K4PIsJ4+WbyGsQ8UBJtbQ04/2FBI9
-	 82fpdYCqYm/8KX0cuUZ1f+Ncfl12gfvwVEiABMPKWW0FuKrOP4f2jZKx1Xl0BGj/C4PTP
-	 VEiuHF0CkeT5H1tn73gBElSiVfxjxlbjvnnq7aSori3q1KQxkyu1nqZ2L4ymJgi5hmPSr
-	 B1+rhROmhrG8dbxdqn3RR5wLy3spcRCsHaiWnBRRtz85rQVKQlOZCtpnVOlQCwb8hUPW0
-	 IfBNgtoUCIDR/EwBVVr54NO8eAbNSjwUz+VpJE2PXa+FBaAscgP+2t4SW4V3aMXsTVA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9cWy2LkMbgdh; Thu, 17 Dec 2026 22:26:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5F5F782272
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546414;
+	b=BScg9NjhG6munZu3/NcgKVCQQM9IxYNaCkMGKWvw4BkVFNIJvZsusP8fum3VznPr6Ios
+	 A0JnaeAHJEyCA+/TcJxDxfF9TRnN21lNVpWCLkGd5PJJBXk/IBfHcqnKtu7XTcIeWx1WI
+	 akpmwZ124W/EeKr1XfIb/mS3XyF8OGrCqGHPP4QtoDTfX0WhYDgAL98EtBkzyV5pNjVW+
+	 N7hxKwRkyrn/ed2v0DMnaW1BYouO8yEbBuza+rmfQRe2u6jySZEgYOL5wzPJuCVnp0Daq
+	 /p6txsuvMozGdfPdVs3jZ4RvUnPmiBcN0T7Ysq9Tn7/WwYe+05iyxSdGzEeCLXlAsJw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797546411;
+	c=relaxed/relaxed; t=1797546414;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,111 +32,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=noDue4aflkJPt7OcOkYy0Vz2/HuYfjCHUCKpryHIWfA=;
-	b=YKUoc7o/q8FVg22kq+vtyplwqvFW9dfnMdy4Ee0vxNkZRBvb7IVq9UqlXVaViXUgpAjs
-	 SgnVcbKswI27tEA3p80nS9nrzU7D8iIYQQjjcb6gYSoDNn05PeBCZSvftAy5IooeOQ8iv
-	 sK/Kyuwi1c8rku/O8BAkIVMfqXxfNth2Z3jbDt/QucZnyvO1cQ5gQFnruICmIf3/MDwnx
-	 kxwtOadVPmyLOzGQ9eYSo0WGK6ydH9biq1z/T+JpH1iio2FmgscqJqvi63wls/h2lyZuC
-	 ek3UJJrJaeoMTp4oENd1Q+eA+QsaTLgzFcleie7NBjXiPOaeHACueSoQNqrXVfFuMpg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=Z5T6CV7Afz2ByFzZtaN1k1TxgkIVtBtBm5r2WuEdleY=;
+	b=gBl1QGDmT83ZqBuBICB54sXJ8/yLztRoHDwIKNAX2a8Nq7OAiVnxcEXk1Rs9Jb9Tf58h
+	 qVU3xeafAmIX2SdLoyT/mkt8+aIGm4TadmVMZREP2Rau2hu5ggfynrpiU86eER3wicQuS
+	 kqTPQhpcEzuI6Ze/NpIxBQHFw1UU5A5IBlujuLi7VbhM0bd4IgPQx0zG+85pRxVzwI6zG
+	 pZyYNpw2H8KaUwzh8rXUsosWrX+qGOhAvIfLNWfA9JsUFReCXLsMkp3UQWsKigId1f7ks
+	 qZnLVMQOswrwM8pYjFiqWtPa/st9k2ws6xamduf51nfLBxaVwWNbwmCe9LcHutzxYqA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eI3YMD7b;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797546411;
-	bh=noDue4aflkJPt7OcOkYy0Vz2/HuYfjCHUCKpryHIWfA=;
+	d=lists.u-boot-project.org; s=default; t=1797546414;
+	bh=Z5T6CV7Afz2ByFzZtaN1k1TxgkIVtBtBm5r2WuEdleY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EwwCTPY8e2gPJV6NsBj2SgnL0/6sBwZoPEKmFHjZ9Bimu8aETC0ivVxN7PwZ5fIqi
-	 1mHqCt5SiOKx8SSrFdbqvIG0Ggzg3gNglh+cmYyqXyUY8SCDc5tLqw7M5PXJv6T4TX
-	 AfNCbIbPk+c7FLe0GOCJMccT15L3v2hQK2zeHCcf3S2tdlAbr8AJm9ypBn82kcwCwp
-	 b8c6FlsptM8MzJETGdzRPBH0V6Ym+EBU3nNK7lPBC1sxBrcZQWzFQh8jORGP9pEqan
-	 Iplyk7io262lobH4Qgv82Go1YFZIsScc1J1bsHH1XDL7SBzYC9E4KHLXL1EhkgkT4D
-	 XE3f70TklcKBA==
+	b=jcc9O+xpbaau+q6bbsdix77QX1iHqd5r+PpFXa6K7fZJWHL/O/U3gL4g38PJIrtOb
+	 o3RtxvSfJDT+BTD/NBKcAGmh81ulV8MhxOzMowqktvM89zSWyy7MRdfrOgzwYC+rOx
+	 uzio7m/3IOVGnwvmP+gEHupDtskZRKXnrcEnSR9c1R255AniN3j2XrZeL1LOboFl6j
+	 k/wNN+tICndH1fGeY1pg1vwqXG4gZ+v1DtAaNmpK2KkWdwc87ybm+vbbQFMYuDMQPt
+	 tsyXr2DYoEFF6VN0ITTinkFZGEUZsvBU/Jkbae/NBpdEDHSIdV7tTq14d5QrvPa7dR
+	 1oL7B7G1dpC8g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A9B0E60F8B;
-	Thu, 17 Dec 2026 22:26:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5F5F782272;
+	Thu, 17 Dec 2026 22:26:54 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id ECC351BF
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:49 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id B661CF3
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E700D8225A
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:49 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9C48C8228C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wrrZfAhPUVLK for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 22:26:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 197EF822C0
+ id qaruwgNNlB_g for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 22:26:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E919A8225A
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::733"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::72f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::733; helo=mail-qk1-x733.google.com;
+ client-ip=2607:f8b0:4864:20::72f; helo=mail-qk1-x72f.google.com;
  envelope-from=raymondmaoca@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=U+RTwBmE
-Received: from mail-qk1-x733.google.com (mail-qk1-x733.google.com
- [IPv6:2607:f8b0:4864:20::733])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 197EF822C0
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:48 +0000 (UTC)
-Received: by mail-qk1-x733.google.com with SMTP id
- af79cd13be357-94c9138f7edso143003285a.1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:48 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=eI3YMD7b
+Received: from mail-qk1-x72f.google.com (mail-qk1-x72f.google.com
+ [IPv6:2607:f8b0:4864:20::72f])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id E919A8225A
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:51 +0000 (UTC)
+Received: by mail-qk1-x72f.google.com with SMTP id
+ af79cd13be357-94a7abed56aso127704285a.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797546408; x=1798151208;
+ d=gmail.com; s=20260707; t=1797546410; x=1798151210;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=noDue4aflkJPt7OcOkYy0Vz2/HuYfjCHUCKpryHIWfA=;
- b=U+RTwBmEJrjEYmTmq08asIg+CQ+8fKAaRL50zQwBquxMHcuMBKafXWoK2Y8s0WrN+Q
- TTv5jVzOGdkVN8Up+IlGY139tqDL4U/8fxV481cMoPaklXRMCI/ceEZqWF/ID9y8ownK
- v24T2GvVQYk5nZPUzjSSh0UxLCZKjP5ioI+d0TpJgJc/X/2r3VbOUkVAxJrjsEYlVzRH
- ysx2QHSi7gCA+FwzXqlJS9shaIAyOeNZGMwX2h1WTb/XLHKiKLZznjeW0nW4DenJisio
- cIDD4h/sFpri4simGqWQfknlYeTW2q59JbMO9QHVBh6Fw4DMrFoqS3EEPOBJ6IP+3F0a
- 5/+w==
+ bh=Z5T6CV7Afz2ByFzZtaN1k1TxgkIVtBtBm5r2WuEdleY=;
+ b=eI3YMD7b0u5G5pz+ugLwaumfr/wKNYttIundcGudooauqChzwWsOVS3HnSWC2DW5Nx
+ yJy/Vd1xKOa2Bt+1VVhU8ihuPhUTYih9I1Z+xfR7MWJtb/BIjl7XZZKd57cT0Sp/Nb/w
+ gU2/aSY2clT9LJqHBTy/x381HL6ZAMeG6v8zFWTKmh7xhuMUPGkFeJATR5xyfyLPBYng
+ ZY5gcdN0SQedTa/nNpRaA3xDLMDZOVOLID0AzJ8Lhmt+3w6gCGEDdWvCtOq9id9IzaFy
+ 6KdJENYCRrusQMPTpUFCP1tBXTj2/M+NCKw+qc8AJkQJ3cy5Ihu2JKHajA0mbp7paZcs
+ 7q1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797546408; x=1798151208;
+ d=1e100.net; s=20260707; t=1797546410; x=1798151210;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=noDue4aflkJPt7OcOkYy0Vz2/HuYfjCHUCKpryHIWfA=;
- b=rNDDIrSZcgr6OwYScKctfydFJwB6GTb+WuZXm2fLyHQBeRjuui7xUGd2EzDX9daRBi
- idiBkxaIEq5C8+ER9ryi+hG0hrcqobrDB0/T66DrEXgguf/WertT2rXaMW4iZ59/+PHZ
- REvLaGWxDn4yS+PHkLOI3hJ+AcHpEHqCGCG68FazMuNFz4RWkvftDjBbHHyJrLa9ZpL+
- iYloDxpIIOaz3sOFSlQyeNlYZKaTqCBlPKcjZ/0DHhjv7GZMRDUx4bU0xVsXvRcBM0S/
- eVb4KFLT/FiNDxvKy7ek5+QE3zzLJC6727/9Z5tugmb2xWxOhMu+0lfpG2wm93nevUbj
- e93Q==
-X-Gm-Message-State: AB4q+uF5H6GqBXWU8NbCxBCCDaupLsMjqDN7+ygx9+9j2ck6KHmxjj9l
- O8eKTtzlCfiPLt/aTOYZy7vBi4Rt/+eZQiEvyI/pl1T8aHXfQxoBVmQcQIUrCg==
-X-Gm-Gg: AZFdTZf+PAXfwxu/pkMhQntS+YWbEkXDdtsMOSqLfdx8Vjtu8rWeeXG7bUdHKAeZxn9
- j0byx4G2ePPttsRD2qjvqzIhcUsp1FIeVCqpMxraOLjeZu/nsEUvXU/wYoudlfXE6K8NTWrMP9e
- pEpu6usRice+YZCNSJc0/ueMerEqlsTo01IQo5c5Z0s9M0OLMYzvSoTQqt+pBRIU4vjKqiY5Q6z
- 8ZjgWio58HIbMjP06HM5JVjbGvc8IRkOyYBBli/1M1Preh0EapUEASb8eoJzh+j66f148yLGg6R
- elaqu+7Yt5iKwsAr+9w8JK+kcHUFTl+PFN0oNWx/uorHZk37dSAxOqYzMJk15ztY5dFU3dKnKqh
- kkeLSjM7XR/82+cJSawyBwa6B64BedLTAhVg6ukGS+X55Gu0hwQIKhEx+8++fs3lKvopnRD/8ho
- 4xbTXanOgEz/CNi+K/BE57p0+ebvl5gSKOlKjCyuVY210dmfdFslkbtsAoe+020719hn7ReSmMZ
- Q8hqj1swpGHvTm1jxmCtmwncTrQMEWCob7HddvOOKBsaxGoKtL2++czZXp3pBxUToHYLUthalgS
- 26XTxjOyGHJiuZTSouYrZduDXilB0W5NbF4i1TnJo3SaOc9vGl/EDNz6S4HI93XIur4Whw==
-X-Received: by 2002:a05:620a:40ce:b0:939:5cd5:e243 with SMTP id
- af79cd13be357-94f0e979150mr652840985a.6.1797546407616; 
- Thu, 17 Dec 2026 14:26:47 -0800 (PST)
+ bh=Z5T6CV7Afz2ByFzZtaN1k1TxgkIVtBtBm5r2WuEdleY=;
+ b=jIHuW9VGNkhYr/sMrpXgrfR3MEi+z5IJqljImuUCg2JMilZbD9a6pspoEFJJt27KrS
+ 0Vdf6bFI+9HZnVy+P45eo0ZCIxDsOIipp6OOr5g9KC54igF07xi1EcpF+74EEslnrkYS
+ w9rkoN4tUkge1bvwGYP/Q0GtQiF8Igu8YFXIkSD2kxguhfoX6GuLBYO8gtZOKzQTJz9M
+ pcJI8e3VKyd7E6Ta/QvHPR5oBrb84YCzkg+xGcazT10r8iyFEEMxkGsDBO/h8X3apTVF
+ E7518D2NXiGsQ/j3kXA9Fuo1ej3SzDiS/+Wn+tdUW/gAapPPIFlboLRSn8iXOn6Df1tQ
+ aymA==
+X-Gm-Message-State: AB4q+uGZpINJfVZ7woXIi0l8mEFxa1VupypHWjj5d0pkJZdedFE+71Xr
+ RN1Egl13MeliR998svzYCP8oUQPHWkGHc998F4a5Hxow6dcP4/VLflyqVtCNoQ==
+X-Gm-Gg: AZFdTZfsJAWZPBS4+VH3BotKXutNRAcfkl3c8/qh0nHsnpFMTtJhecU+gh3iovm2F7o
+ v+kpGdHoYLfyw0x4y/v3rIFE8/YIEO0uPpScyrygDxKnn4pp8I2XXVKJmc21i01gw54yAHxBwFT
+ nw9fc66NOMwkuU+lORv7D0EIslKWRTRjtEvRD2BEXNY9sFrMAwfGmlAPGLyUIi2ULOfwQqNlvfK
+ 4dYFC/jEnzTGKHFu//Ww0FJUUErPcUJU4C58Q6PE9Ag8ZjgnXRYLS9yNKad+AORo4kvyiEPYWip
+ t0cOrpEY68S0lti4Ne8GGZ9SCJ8KijrwTVcplv/j4QsXi4WY859SLesjSpeTQPes/tDXTqQwTY0
+ xCYiPac0bqqwzNvm82TWNU7oO8gsgfrNfkge45oE/8HDnLQclMEyctwXE35mR9L6jUq8i7zoNW6
+ AgORXfojCsNuNTljq69Fe9nQOXsFveRp8vac7Pwk05sbXhYNI8fLNUqG0IeAd/D8Czv7Jk/tltN
+ 4MTZPl91GCVchHRXG7yla4gNFitTZ8FtBCfO+BEjuxXEHEhk2B98+UFA9HMoYIkLq3pGj6ZsJZE
+ gOnAWTVN0dlT8Kde8bABtj1imV5EGpjjx/syzElTwWbe0W3GWw+E9yv2NGlMgOGHPuAFlw==
+X-Received: by 2002:a05:620a:6305:10b0:949:bd26:9334 with SMTP id
+ af79cd13be357-94f129af65bmr465293685a.37.1797546410643; 
+ Thu, 17 Dec 2026 14:26:50 -0800 (PST)
 Received: from ubuntu.localdomain ([65.95.109.35])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.46
+ af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.49
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 14:26:47 -0800 (PST)
+ Thu, 17 Dec 2026 14:26:50 -0800 (PST)
 From: Raymond Mao <raymondmaoca@gmail.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Raymond Mao <raymondmaoca@gmail.com>,
 	Tom Rini <trini@konsulko.com>
-Subject: [PATCH 17/25] mbedtls/external: Expose the certificate fields used by
- EFI
-Date: Thu, 17 Dec 2026 17:24:14 -0500
-Message-Id: <20261217222424.834621-18-raymondmaoca@gmail.com>
+Subject: [PATCH 18/25] mbedtls: Check the PSA key type before public key
+ verification
+Date: Thu, 17 Dec 2026 17:24:15 -0500
+Message-Id: <20261217222424.834621-19-raymondmaoca@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217222424.834621-1-raymondmaoca@gmail.com>
 References: <20261217222424.834621-1-raymondmaoca@gmail.com>
@@ -160,116 +162,50 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-U-Boot inspects certificate signatures, issuer and serial data,
-signer lists and the embedded certificate chain. Expose those
-members in the local declarations without enabling private access
-throughout U-Boot.
-
-Move the declaration of the signing time parser to the public X.509
-header so the PKCS#7 adapter can drop its internal header include.
+Initialize PSA before parsing the DER key. Check for an RSA public
+key using the PSA key type returned by MbedTLS 4 and retain the PK
+verification API. Drop the dependency on the old internal header.
 
 Signed-off-by: Raymond Mao <raymondmaoca@gmail.com>
 ---
- .../external/mbedtls/include/mbedtls/pkcs7.h  | 20 +++++++++----------
- .../external/mbedtls/include/mbedtls/x509.h   |  3 +++
- .../mbedtls/include/mbedtls/x509_crt.h        |  6 +++---
- .../external/mbedtls/library/x509_internal.h  |  2 --
- 4 files changed, 16 insertions(+), 15 deletions(-)
+ include/crypto/public_key.h | 1 -
+ lib/mbedtls/public_key.c    | 4 +++-
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h b/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-index 975d556c601..ba05cb7931c 100644
---- a/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-+++ b/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-@@ -119,14 +119,14 @@ mbedtls_pkcs7_authattrs;
-  */
- typedef struct mbedtls_pkcs7_signer_info {
-     int MBEDTLS_PRIVATE(version);
--    mbedtls_x509_buf MBEDTLS_PRIVATE(serial);
-+    mbedtls_x509_buf serial;
-     mbedtls_x509_name MBEDTLS_PRIVATE(issuer);
--    mbedtls_x509_buf MBEDTLS_PRIVATE(issuer_raw);
--    mbedtls_x509_buf MBEDTLS_PRIVATE(alg_identifier);
-+    mbedtls_x509_buf issuer_raw;
-+    mbedtls_x509_buf alg_identifier;
-     mbedtls_x509_buf MBEDTLS_PRIVATE(sig_alg_identifier);
--    mbedtls_x509_buf MBEDTLS_PRIVATE(sig);
-+    mbedtls_x509_buf sig;
-     mbedtls_pkcs7_authattrs authattrs;
--    struct mbedtls_pkcs7_signer_info *MBEDTLS_PRIVATE(next);
-+    struct mbedtls_pkcs7_signer_info *next;
- }
- mbedtls_pkcs7_signer_info;
+diff --git a/include/crypto/public_key.h b/include/crypto/public_key.h
+index 25cfb68adce..f343ec062e3 100644
+--- a/include/crypto/public_key.h
++++ b/include/crypto/public_key.h
+@@ -13,7 +13,6 @@
+ #ifdef __UBOOT__
+ #include <linux/types.h>
+ #if CONFIG_IS_ENABLED(MBEDTLS_LIB_X509)
+-#include <library/common.h>
+ #include <mbedtls/pk.h>
+ #include <mbedtls/x509_crt.h>
+ #include <mbedtls/md.h>
+diff --git a/lib/mbedtls/public_key.c b/lib/mbedtls/public_key.c
+index 5f73b99d4f2..4c215355e2d 100644
+--- a/lib/mbedtls/public_key.c
++++ b/lib/mbedtls/public_key.c
+@@ -55,6 +55,8 @@ int public_key_verify_signature(const struct public_key *pkey,
+ 	else	/* Unknown or unsupported hash algorithm */
+ 		return -EINVAL;
+ 	/* Initialize the mbedtls_pk_context with RSA key type */
++	if (psa_crypto_init())
++		return -EIO;
+ 	mbedtls_pk_init(&pk_ctx);
  
-@@ -136,12 +136,12 @@ mbedtls_pkcs7_signer_info;
- typedef struct mbedtls_pkcs7_signed_data {
-     int MBEDTLS_PRIVATE(version);
-     mbedtls_pkcs7_buf MBEDTLS_PRIVATE(digest_alg_identifiers);
--    int MBEDTLS_PRIVATE(no_of_certs);
--    mbedtls_x509_crt MBEDTLS_PRIVATE(certs);
-+    int no_of_certs;
-+    mbedtls_x509_crt certs;
-     int MBEDTLS_PRIVATE(no_of_crls);
-     mbedtls_x509_crl MBEDTLS_PRIVATE(crl);
--    int MBEDTLS_PRIVATE(no_of_signers);
--    mbedtls_pkcs7_signer_info MBEDTLS_PRIVATE(signers);
-+    int no_of_signers;
-+    mbedtls_pkcs7_signer_info signers;
- }
- mbedtls_pkcs7_signed_data;
+ 	/* Parse the DER-encoded public key */
+@@ -66,7 +68,7 @@ int public_key_verify_signature(const struct public_key *pkey,
+ 	}
  
-@@ -159,7 +159,7 @@ mbedtls_pkcs7_conten_data;
-  */
- typedef struct mbedtls_pkcs7 {
-     mbedtls_pkcs7_buf MBEDTLS_PRIVATE(raw);
--    mbedtls_pkcs7_signed_data MBEDTLS_PRIVATE(signed_data);
-+    mbedtls_pkcs7_signed_data signed_data;
-     mbedtls_pkcs7_conten_data content_data;
- }
- mbedtls_pkcs7;
-diff --git a/lib/mbedtls/external/mbedtls/include/mbedtls/x509.h b/lib/mbedtls/external/mbedtls/include/mbedtls/x509.h
-index b408d5e0dda..d6183cceba9 100644
---- a/lib/mbedtls/external/mbedtls/include/mbedtls/x509.h
-+++ b/lib/mbedtls/external/mbedtls/include/mbedtls/x509.h
-@@ -515,6 +515,9 @@ size_t mbedtls_x509_crt_parse_cn_inet_pton(const char *cn, void *dst);
-  * \return         0 if successful, or MBEDTLS_ERR_X509_UNKNOWN_OID
-  */
- int mbedtls_x509_oid_get_md_alg(const mbedtls_asn1_buf *oid, mbedtls_md_type_t *md_alg);
-+/* Parse a signing time in PKCS #9 authenticated attributes. */
-+int mbedtls_x509_get_time(unsigned char **p, const unsigned char *end,
-+                          mbedtls_x509_time *t);
- 
- /**
-  * \brief              Translate a signature algorithm OID and parameters into PK sigalg
-diff --git a/lib/mbedtls/external/mbedtls/include/mbedtls/x509_crt.h b/lib/mbedtls/external/mbedtls/include/mbedtls/x509_crt.h
-index 037c322a75f..1a444a6de36 100644
---- a/lib/mbedtls/external/mbedtls/include/mbedtls/x509_crt.h
-+++ b/lib/mbedtls/external/mbedtls/include/mbedtls/x509_crt.h
-@@ -78,9 +78,9 @@ typedef struct mbedtls_x509_crt {
- 
-     unsigned char MBEDTLS_PRIVATE(ns_cert_type); /**< Optional Netscape certificate type extension value: See the values in x509.h */
- 
--    mbedtls_x509_buf MBEDTLS_PRIVATE(sig);               /**< Signature: hash of the tbs part signed with the private key. */
--    mbedtls_md_type_t MBEDTLS_PRIVATE(sig_md);           /**< Internal representation of the MD algorithm of the signature algorithm, e.g. MBEDTLS_MD_SHA256 */
--    mbedtls_pk_sigalg_t MBEDTLS_PRIVATE(sig_pk);           /**< Internal representation of the Public Key algorithm of the signature algorithm, e.g. MBEDTLS_PK_RSA */
-+    mbedtls_x509_buf sig;               /**< Signature: hash of the tbs part signed with the private key. */
-+    mbedtls_md_type_t sig_md;           /**< Internal representation of the MD algorithm of the signature algorithm, e.g. MBEDTLS_MD_SHA256 */
-+    mbedtls_pk_sigalg_t sig_pk;           /**< Internal representation of the Public Key algorithm of the signature algorithm, e.g. MBEDTLS_PK_RSA */
- 
-     /* Unused field reserved for future use */
-     union {
-diff --git a/lib/mbedtls/external/mbedtls/library/x509_internal.h b/lib/mbedtls/external/mbedtls/library/x509_internal.h
-index 7b65331736c..52632df2432 100644
---- a/lib/mbedtls/external/mbedtls/library/x509_internal.h
-+++ b/lib/mbedtls/external/mbedtls/library/x509_internal.h
-@@ -32,8 +32,6 @@ int mbedtls_x509_get_rsassa_pss_params(const mbedtls_x509_buf *params,
-                                        int *salt_len);
- #endif
- int mbedtls_x509_get_sig(unsigned char **p, const unsigned char *end, mbedtls_x509_buf *sig);
--int mbedtls_x509_get_time(unsigned char **p, const unsigned char *end,
--                          mbedtls_x509_time *t);
- int mbedtls_x509_get_serial(unsigned char **p, const unsigned char *end,
-                             mbedtls_x509_buf *serial);
- int mbedtls_x509_get_ext(unsigned char **p, const unsigned char *end,
+ 	/* Ensure that it is a RSA key */
+-	if (mbedtls_pk_get_type(&pk_ctx) != MBEDTLS_PK_RSA) {
++	if (mbedtls_pk_get_key_type(&pk_ctx) != PSA_KEY_TYPE_RSA_PUBLIC_KEY) {
+ 		pr_err("Only RSA keys are supported\n");
+ 		ret = -EKEYREJECTED;
+ 		goto err_key;
 -- 
 2.25.1
 
