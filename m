@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43554606A68C
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:45:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC69D606A33C
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:47:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DoP3KQb/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSzmI6Z1
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jBEV92Eg;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mush0kyE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0E4E6606C6;
-	Thu, 17 Dec 2026 07:45:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 9F7BF60B36;
+	Thu, 17 Dec 2026 07:47:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vUVytnkdN7W8; Thu, 17 Dec 2026 07:45:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4580960B49
+ id 2tAYYaA1Zjyk; Thu, 17 Dec 2026 07:47:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B8E6160B3C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797493557;
-	b=Ri8fRhajEYJL6YGv2J6iI/40qgHqDHTnTEdizJ8xMt2WRTt7AICHZizGidoiQRAFoV42
-	 LiYxjNNxTZS1FQYUj3qKfFyiS39BfIq2O1JqRRTC+rVVJcEac1Kj1DVHYrJHDInRVKAls
-	 Ii3xrPWU0ZqRtSGfYz0LNtkYsFBkOuEMK2T80NdfiO0gJ4qvd3wHaHEb5b+VnercGY+MT
-	 why8vRu3NP9XyFVQ1Z9dxdT/BMap7rHcuPWz7Gb9xWWp4QqTZLANFXcbnX8ha5gGUiqiH
-	 DyElIjdO3fDejqRc2hKruCd9xCmZlxxytxc1MbtBF/6rvrAofT5ZnKQupkpf3gO82cQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797493657;
+	b=qgArTpQP9zK380dwURPiZ01jqJSDuvDoCIud1YDcUYCcN41J3FGG1IjrMNAVOWMLH2Uj
+	 GLRgyQ5LGbKrInh7WpbfKeVfIYAkOnj0on0A1hQBXM8Isq6hG0B4q3IEim2zoy/c8YZiB
+	 xmcx8w+avjcU/l7Dt5eNDX4xMTJwy5vrGKU2iYwvRg3hyjHPRdgDrGZuHAr9N0v1ujsBv
+	 72UWxzCToRC0TFZGMYPNVZ/cBX/68jQ5EmdaVEkCNF/8dWeiR6oBRbPAyuMFZ69yBKvtn
+	 Gp/lGBL4kEPyplIZ0SsiBIVHAkOganJxTJU1nQQ3bpyqD41xOjk9cjmGIUbbreYLAcQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797493557;
+	c=relaxed/relaxed; t=1797493657;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,97 +32,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=4awWJfx2Kwlwu7Mo/DQrQbF/qmiiomfdaa6LB91giwo=;
-	b=sValtgTOq4F9K/Rx4tirLxFqT9IHr+tEqzx64+xMP5iZiZygSKExRT+eFYE2M6d10ozF
-	 GZmbWccQVQLavM+88qoYD1jeJEcaOo0zTYJbluZ+3IFhNywQvL30NozQ8Ur1sTKjnDLSo
-	 Hva596fZciusMI+dQcC+5RYZZKArxo8xro2ATKkon+ej5lwNmq7f7mFjwlAD3reTAYFiZ
-	 t22WqSNYHZvgKoSAyoOva4mNRP+2m4LOgwMBkGlPJHwsoyEeQT89yq1Xc/mEVhfjgkaF8
-	 lFBrB1/cHN6T97SpnpVOMEn9OueYcDm36RHIn+XvC7+N6vGjxVOghqhDnLgy4dKwujA==
+	bh=RkNWQ5Fcdu3QKszMOw612mJgvbE+xkdJZBQA+JW+rmA=;
+	b=h8U/iWUOs6eyMr/GXrHpiZZXQnOSVfBeVLh6FCVyYSPZ+UN16wUXEsj+SljIaguVYv2y
+	 TmYBYKqm8MF95FlYHWnSu7Om3DzuII46cFzU5vbp9KJXX+i7pnrozSMxXWLsOuYa6mKRj
+	 wn9FkmuBFjfqj8AWObN1yDVxmH7+J3FMzi9tWe0NQpOOPgH40WDYULmyVyv7oCH/R1GWs
+	 aiSrp5gR5a0ScAM6ylc6UJZR+JHkSaWuVxuhot+5X/YiV5bE/lZutG3dgz6qjgfrKurG9
+	 mCoLSRIqQAqGsFwl00EmKqV1/Yv73+RhyR1jtKDMrQvTKMCgs/IgXS94QLgojDAjlNA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSzmI6Z1;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797493557;
-	bh=4awWJfx2Kwlwu7Mo/DQrQbF/qmiiomfdaa6LB91giwo=;
+	d=lists.u-boot-project.org; s=default; t=1797493657;
+	bh=RkNWQ5Fcdu3QKszMOw612mJgvbE+xkdJZBQA+JW+rmA=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=DoP3KQb/NqhV5osi5j3mxaN0SFUr2rF8R0itA8r9fsH3cktAt0zbKPus4B8T5mhi7
-	 R0XuohSI37MCsemI/vib+lBGthmCEM7JngyCyIKPTo8cEUZXGte3as2rLRCxc6xCN7
-	 +g/CGqcdF1Kya49UIJ3cA7UbkqnL1k8gmBFSR9wCuFTyjUinbzEIzDcevjHl/o5skH
-	 ZXc08rr7avusvNn6ri9MIE1gbg5igEvG+tiD4RsLE+xbLPW0SjLUqcp1ob+IHi6alk
-	 gPraF2wuYXwnG76ySi47N8y4lh1Qt1xpmi3KkLeeSnGS1HI7WRCLi5bvaFWrqg/FyI
-	 CiYIr2z6PcY8w==
+	b=jBEV92EgcuH0hHDoijXys81o+Xpd3Wrw42+4Sl60QKJRlQEbKwHucMvC8nwjos5gd
+	 5JB9QnmpLwJ+5xg8MIW8h7rfAlMRH8l5vEMoWdJQLT5zz8oDEUq6tXrrIl0ZS1ecPv
+	 WbaJ+1ecQgXnBnDLPYqRdRtv3dVFH10VwpbYfZKy//WD6Vr9HhI3Su2oR/mDBkTaEv
+	 to/DOLPnAHCTc+c44LGHom/mOlPYX5R9bKS7BHd8qb0X+wqPJ7D0Wg2rG9wQpXI7ue
+	 OTO0be8Es16DNWXamMFej7g0vwm2uU0aoKvoajBHTmfn6rd45ls2PJxOABUTH6tKFn
+	 kdVUaLEceR5LQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4580960B49;
-	Thu, 17 Dec 2026 07:45:57 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 08BB7E5C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:45:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B8E6160B3C;
+	Thu, 17 Dec 2026 07:47:37 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D526525C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:47:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id DED8260B51
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:45:55 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id BAFB581066
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:47:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BgfVkhMDJa0D for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:45:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3834D60B36
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aual8fM3YU6Q for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:47:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D059080F74
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sumit.garg@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=eSzmI6Z1
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3834D60B36
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:45:54 +0000 (UTC)
+ header.s=k20260515 header.b=mush0kyE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D059080F74
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:47:35 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2AB1344087;
- Thu, 17 Dec 2026 07:45:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2588D1F00936;
- Thu, 17 Dec 2026 07:45:50 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 5283260CD0;
+ Thu, 17 Dec 2026 07:47:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 222911F00936;
+ Thu, 17 Dec 2026 07:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797493554;
- bh=4awWJfx2Kwlwu7Mo/DQrQbF/qmiiomfdaa6LB91giwo=;
+ s=k20260515; t=1797493653;
+ bh=RkNWQ5Fcdu3QKszMOw612mJgvbE+xkdJZBQA+JW+rmA=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=eSzmI6Z1siH23cqEBD6xNwt4xADMwC33CMKGaaJAeNBPVI5Gh0ZwF8e8/dr4+Hm1p
- nvrPYRPN1XM2ybZ7CU38b48KWhutmwuK70ApnsscLwJuV6yVxI7cSCHeCXfcB5xNDu
- Q6Fk/oWD858Xw/0ca0COCot9OYxJYvrampOEtJ3rqkd+0XoXMaVEekqrA1R8r3tB47
- ohI+BIznOJrGu/ApJgXv0/W/KhSqp/vTn+qzM/KJoEWUm///QEHN8AoWbwdGnS86Pn
- BqDQsM2WrG8kvaBZU1M96IqoNRJejc64vyOlC6QLbE/XkGna7XahIwFlv3BsW0ehGw
- c9sRAEgboxDGQ==
+ b=mush0kyEGouhnp/OJl3rDTYnsDf3tV+sYzoMwrAeDnz6sOz383zg45Ps8gu1ga2W3
+ MfYjKjS6uiyrtYz7S6epeFWPBoaCID1v/oha/08YtBrlDOk7KlLJ8+GdQbug1HfVKD
+ i+ZIYWLeopXZJTrNNy5+CYpn3F2xd+U5QShYVHgmvR8s3JEsg0W0ReLHvTWZaJ0nvW
+ +Y8FV/SwPV0mb3MeUzHdj1cWrcjwObR7/mTvsk4DaZ6iCj5lh7yAQ7KJt89WawBJnf
+ JPyp2tP+y7fIKEGy1ify/n5zLzkEi20fR+C0rhb0ocgwaVEk+lhr/Ffm9DPz7P3eoW
+ jLOIYa2+WljUg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] mach-snapdragon: of_fixup: enable APSS watchdog at EL2
+Subject: Re: [PATCH v2] misc: qcom_geni: load the QUP firmware when a SE is
+ probed early
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Cc: Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io, 
- u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Casey Connolly <casey.connolly@linaro.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Michael Srba <Michael.Srba@seznam.cz>
-In-Reply-To: <20261130-qcom-enable-apss-wdt-el2-v1-1-1f9a94ae321e@oss.qualcomm.com>
-References: <20261130-qcom-enable-apss-wdt-el2-v1-1-1f9a94ae321e@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:15:47 +0530
-Message-Id: <179749354765.26825.8257544397290736720.b4-review@b4>
+Cc: Sumit Garg <sumit.garg@kernel.org>, 
+ Casey Connolly <casey.connolly@linaro.org>, u-boot-qcom@groups.io, 
+ u-boot@lists.u-boot-project.org, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Tom Rini <trini@konsulko.com>, 
+ Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>, 
+ Simon Glass <sjg@chromium.org>
+In-Reply-To: <20261202-qcom-geni-lazy-fw-v2-1-76e6359fbb76@oss.qualcomm.com>
+References: <20261202-qcom-geni-lazy-fw-v2-1-76e6359fbb76@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 13:17:26 +0530
+Message-Id: <179749364677.26825.18046273956107363119.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1602;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5496;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=QkR0uVArFQ1WgPXOMOW4254pysmSLonC0gr8sFV9slQ=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVJ+tpv/v7UGLnugTvnImFq6y2TJm77J1mymYR89Lcr
- s49u2KsOkpZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAiAu0M/6MUZcQuey0zXCWx
- lOOV7N1u56cKRyw5Pxhuk2j4fUrX1IuR4RTjFpfldvNELbgqO44fMtwSaB5ndtE6aO4G8fyDSca
- RbAA=
+ bh=kTFrS8WbzfRvwVWII5XaB/o/FXOoK9N4D2npHyAiz0U=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVJ09UecLFyJ4qLtXE+GpRcq/ngRi34PfxX1697J7O9
+ +Sv1tHcjlIWBjEuBlkxRZbUr9+mbRP6VxtqdYIHZg4rE8gQBi5OAZiIwTmGfwrBW4t2/P6Q9iN/
+ zpFvTXvNv8RN4NT/l5V8cUfozoA9QT2MDHOiwhOL9NM/PGC8W/Eo1P+u8ORXd4v2vrB9oqj97uP
+ Bj/wA
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -137,47 +135,168 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> On Qualcomm SoCs where Gunyah Hypervisor owns the APSS watchdog, such as
-> SC7280/QCM6490, the node is marked status = "reserved", so U-Boot
-> never binds qcom_wdt and "wdt list" is empty.
+> qcom_geni_fw_initialise() reads the QUP firmware from storage at
+> EVT_LAST_STAGE_INIT and sets it as the private data of each GENI
+> wrapper. A SE probed before that, (for example initr_net does an
+> I2C probe to read MAC address from EEPROM via I2C), finds no firmware
+> and qcom_geni_load_firmware() dereferences the NULL pointer.
 > 
-> With QCOM_EL2_GUNYAH_EXIT_SUPPORT, U-Boot exits Gunyah early and runs
-> at EL2 (from EL1), and the watchdog is free to use. In that case set
-> any reserved "qcom,kpss-wdt" node to "okay" in the live tree. SoCs
-> whose watchdog is not reserved are left untouched.
+> Move the partition read into qcom_geni_get_fw(). It reads the
+> partition on the first call and returns the same buffer on later
+> calls. Call it from qcom_geni_load_firmware() when the wrapper has no
+> firmware yet, so a SE probed early loads the firmware itself.
 > 
 > Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 >
-> diff --git a/arch/arm/mach-snapdragon/of_fixup.c b/arch/arm/mach-snapdragon/of_fixup.c
-> index 586a5f4d553..5bc3b8ed4b6 100644
-> --- a/arch/arm/mach-snapdragon/of_fixup.c
-> +++ b/arch/arm/mach-snapdragon/of_fixup.c
-> @@ -18,6 +18,7 @@
+> diff --git a/drivers/misc/qcom_geni.c b/drivers/misc/qcom_geni.c
+> index f3133f85885..896bbef5eba 100644
+> --- a/drivers/misc/qcom_geni.c
+> +++ b/drivers/misc/qcom_geni.c
+> @@ -39,6 +39,7 @@ struct geni_se_plat {
+>  };
 >  
->  #define pr_fmt(fmt) "of_fixup: " fmt
+>  static int qcom_geni_fw_initialise(void);
+> +static int qcom_geni_get_fw(struct geni_se_plat *plat, void **fwp);
 >  
-> +#include <asm/system.h>
->  #include <dt-bindings/input/linux-event-codes.h>
->  #include <dm/of_access.h>
->  #include <dm/of.h>
-> @@ -260,6 +261,38 @@ static void add_optee_node(struct device_node *root)
->  	}
->  }
+>  /**
+>   * geni_enable_interrupts() Enable interrupts.
+> @@ -419,6 +420,14 @@ int qcom_geni_load_firmware(phys_addr_t qup_base,
+>  
+>  	/* The firmware blob is the private data of the GENI wrapper (parent) */
+>  	fw = dev_get_priv(dev->parent);
+> +	if (!fw) {
+> +		ret = qcom_geni_get_fw(dev_get_plat(dev->parent), &fw);
+> +		if (ret) {
+> +			dev_err(dev, "QUP firmware not available\n");
+> +			return ret;
+> +		}
+> +		dev_set_priv(dev->parent, fw);
+> +	}
+>  
+>  	if (IS_ELF(*(Elf32_Ehdr *)fw)) {
+>  		ret = read_elf(&rsc, fw, &hdr);
+> @@ -478,24 +487,59 @@ static int geni_se_of_to_plat(struct udevice *dev)
+>  
+>  #define QUPFW_PART_TYPE_GUID "21d1219f-2ed1-4ab4-930a-41a16ae75f7f"
 >  
 > +/*
-> + * The APSS watchdog is marked "reserved" on SoCs where Gunyah hypervisor owns it.
-> + * Once Gunyah has been exited it is free for U-Boot to use.
+> + * Return true if @dev sits behind a GENI SE that has no firmware yet.
+> + * Probing it probes that SE, which may be the very SE that is waiting for this firmware.
 > + */
-> +static void fixup_wdt_node(struct device_node *root)
+> +static bool is_behind_unloaded_geni_se(struct udevice *dev)
+> +{
+> +	struct udevice *se;
+> +	fdt_addr_t base;
+> +	u32 proto;
+> +
+> +	for (se = dev->parent; se && se->parent; se = se->parent) {
+> +		if (se->parent->driver != DM_DRIVER_GET(geni_se_qup))
+> +			continue;
+> +
+> +		base = dev_read_addr(se);
+> +		if (base == FDT_ADDR_T_NONE)
+> +			return true;
+> +
+> +		proto = readl(base + GENI_FW_REVISION_RO);
+> +		proto &= FW_REV_PROTOCOL_MSK;
+> +		proto >>= FW_REV_PROTOCOL_SHFT;
+> +
+> +		return proto == GENI_SE_INVALID_PROTO;
+> +	}
+> +
+> +	return false;
+> +}
+> +
+>  static int find_qupfw_part(struct udevice **blk_dev, struct disk_partition *part_info)
+>  {
+>  	struct blk_desc *desc;
+> +	struct udevice *dev;
+> +	struct uclass *uc;
+>  	int ret, partnum;
+>  
+> -	uclass_foreach_dev_probe(UCLASS_BLK, *blk_dev) {
+> -		if (device_get_uclass_id(*blk_dev) != UCLASS_BLK)
+> +	uclass_id_foreach_dev(UCLASS_BLK, dev, uc) {
+> +		if (is_behind_unloaded_geni_se(dev))
+>  			continue;
+>  
+> -		desc = dev_get_uclass_plat(*blk_dev);
+> +		if (device_probe(dev))
+> +			continue;
+> +
+> +		desc = dev_get_uclass_plat(dev);
+>  		if (!desc || desc->part_type == PART_TYPE_UNKNOWN)
+>  			continue;
+>  		for (partnum = 1;; partnum++) {
+>  			ret = part_get_info(desc, partnum, part_info);
+>  			if (ret)
+>  				break;
+> -			if (!strcmp(part_info->type_guid, QUPFW_PART_TYPE_GUID))
+> +			if (!strcmp(part_info->type_guid, QUPFW_PART_TYPE_GUID)) {
+> +				*blk_dev = dev;
+>  				return 0;
+> +			}
+>  		}
+>  	}
+>  
+> @@ -545,45 +589,32 @@ static int probe_children_load_firmware(struct udevice *dev)
+>  
+>  #define MAX_FW_BUF_SIZE (128 * 1024)
+>  
+> +static void *qup_fw_buf;
+> +
+>  /*
+> - * Load firmware for QCOM GENI peripherals from the dedicated partition on storage and bind/probe
+> - * all the peripheral devices that need firmware to be loaded.
+> + * Get the firmware for the GENI SEs. It is read from the dedicated partition on storage on the
+> + * first call and the same buffer is returned to all GENI SE wrappers after that.
+>   */
+> -static int qcom_geni_fw_initialise(void)
+> +static int qcom_geni_get_fw(struct geni_se_plat *plat, void **fwp)
+>  {
+> -	debug("Loading firmware for QCOM GENI SE\n");
+> -	struct udevice *geni_wrapper, *blk_dev;
+> +	struct udevice *blk_dev;
+>  	struct disk_partition part_info;
+> -	int ret;
+>  	void *fw_buf;
+> -	size_t fw_size = MAX_FW_BUF_SIZE;
+> -	struct geni_se_plat *plat;
+> +	size_t fw_size;
+> +	int ret;
+>  
+> -	/* Find the first GENI SE wrapper that needs fw loading */
+> -	for (uclass_first_device(UCLASS_MISC, &geni_wrapper);
+> -	     geni_wrapper;
+> -	     uclass_next_device(&geni_wrapper)) {
+> -		if (device_get_uclass_id(geni_wrapper) == UCLASS_MISC &&
+> -		    !strcmp(geni_wrapper->driver->name, "geni-se-qup")) {
+> -			plat = dev_get_plat(geni_wrapper);
+> -			if (plat->need_firmware_load)
+> -				break;
+> -		}
+> -	}
+> -	if (!geni_wrapper) {
+> -		pr_err("GENI SE wrapper not found\n");
+> -		return 0;
+> -	}
+> +	if (qup_fw_buf)
+> +		goto done;
+>  
+>  	if (plat->is_mini_core) {
+> -		fw_buf = qup_mini_cores;
+> -		goto mini_core;
+> +		qup_fw_buf = qup_mini_cores;
 
-I agree with Stephan here. Applying the existing -el2.dtbo at build time when
-QCOM_EL2_GUNYAH_EXIT_SUPPORT is enabled is rather the proper fix, as it covers the
-watchdog as well as the other EL2 specific DT changes, for both U-Boot and Linux.
+This caches the mini-core firmware in the same global buffer used for every wrapper.
+So on SoCs with mixed mini-core and regular QUP wrappers, whichever wrapper loads first
+decides which firmware all the others get, no? The mini-core case shouldn't rather be
+cached at all.
 
 -Sumit
 
