@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31346606B7A8
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:55:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C97606A33F
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:55:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Op9ncGJL
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=PD7tZXtM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DC56360F99;
-	Thu, 17 Dec 2026 18:55:44 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A13D660FA6;
+	Thu, 17 Dec 2026 18:55:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tooDa_OCBakq; Thu, 17 Dec 2026 18:55:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8986760FA0
+ id d7L7gPCtZs5c; Thu, 17 Dec 2026 18:55:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3D42D60FCC
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533743;
-	b=bxUZpBklib3Hv/gDeRWzJj3B5LPSzFNzuA2Gfh3bnmm/35aRI9HYFKcvtMqsYRK8huQd
-	 SH/VZAQr4qhQxDRiccabuRRHfrOqavUHECCB8+zGtZCZpXHElc/zr+Fry92lhFzh4lij9
-	 cOGDdi2/bFuiL8a/K4DPegFZdNHGHZ2zZ1Lz0B5Ym8TqP0PYbFnLT8ubaF4DZIEa/Eh8D
-	 bkQE4pvPnOsf2wcaoIR0FwtLbU1PjfBCAO888YZCYvaSpXO3JxGNYWsm1PzgOA9+k4TWn
-	 lB5M6wAWCBbg+XYWsTngQ8HsewHnWtr2/jXWowjf/3zdyFVJwRvl0SEf16bd1XHbzRw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533746;
+	b=ZfOM+5AYzi0DiZmcoGv8jNZSA7rIf/ByKKhH3bEG8ReystpJv1nqcefhPKbXfvpMjy6A
+	 hKdwxJ/5KEzonrshrp1GpNrDOJ/Uy7TPWIAaFbkSnPIaCJIY1IXWG5iU+6aKPlJTDhhFm
+	 hXy4G7V1xtwCuOuzXmYNSCNokrNwWms/XGkicL9sDH5BpFbd1f9g9gXvWDYFVpfXyX/hT
+	 Tl6CxEiYwR5msuEF6sI0wLSH4BRWaMzUguadxwdPPYLr/wgF1lRoL44t6vWlQAIWpfY/A
+	 FnIaEuWexQAQ4FuMDz0D3WhbKjvhGwieyA+OkFctF4zQes5usfC0+yyWjtq7NXJrDaw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533743;
+	c=relaxed/relaxed; t=1797533746;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Em6jJDw/yhrAihhr2kYtEB9hb7zc3NNEGmr4uLMc69Q=;
-	b=AQ85RCBZ96bHyMMl2nuPUFTx1pfm6Z+ipK3gqgxThn9vsSA0VMPVwERA50mY675rOl99
-	 w0k+8NDDtRCJyCpKX3nSfT7ZcoJKVdOX2DHWB0KdllJp8qGwTdNXFfWahhHOeG+hEAihI
-	 O+cmG6By6X3Ypi13Lwkl4g0uaFh7IaNhEtScAWaMmNTrsmiMFI8K+eQnQSSseMFQaNyiR
-	 mB7PHspUcbyzDt7FDT8uWB93g9V05y3klpvVIrXQX7QfOXyZTxYaZayQLahutJSOHNrzm
-	 6aNyHLN0/KeI1teUaCWoxsBPBbLNpPUu9y6xP1vYcxPwIeAs3vXCvDB61wW/xav+tWQ==
+	bh=9mA5AMLM19STekcZdA/Sec4lFevuh/B7k2ZSqtHRl6s=;
+	b=XVNTBbWyf0BdaLQEBP6ylQOiKP3QxjCkPhnuEmDanuH5oK8INSce8f4xaAWeu6Kw87Vc
+	 IJT9vRbl+HYuAi53WFnjuAuUtyImCv9UWU0wqshWMQC17VLIFFKGeoINfHTQoO8Yikp/h
+	 LusnTTmWbpyaTGdt0oN2f7qkmC6d7FnslRbZwcMNE1NPYegntt7YJTCRYFNvEIs4r6Nr9
+	 1kLM/pCVsC8FBmZctU311obpSAUj6Uzizz7d9jTSGeQFWmEM+UQNGgUMt8CD7k6RmPV80
+	 RRiMcCP1QvhJhZpEc42sgPQBfRtjn5YKgoI//JJM1XZJ1AwYcNfBPHwsaae6S/veJ+w==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797533743;
-	bh=Em6jJDw/yhrAihhr2kYtEB9hb7zc3NNEGmr4uLMc69Q=;
+	d=lists.u-boot-project.org; s=default; t=1797533746;
+	bh=9mA5AMLM19STekcZdA/Sec4lFevuh/B7k2ZSqtHRl6s=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Op9ncGJLRim2oJVyN44jmfF6aKOv0eRiKUem0QBBBD1vm7/0lQgcD0akBusFWHdpZ
-	 GutvDgUTLLX4z9pHqRIVrTnsCd42G7l1xD/GnEEYo+29j9Z7LiuRTIbbcb1GkRERn0
-	 bV6VPspyakjOFkuNry1RlQ5t4uyrZewxHmUDfyHiUo60sMibmHIaK6owN2nK9ynVI0
-	 ilfaAvf85UxssS2mN2vCi1Zgk4Mf2xSllp9yK/UHGXPRJUJHi7fC4KarNDoP/rwwuB
-	 KqmKaDivGOTgbc9fErD3p5KnfDkldEUUd4t0ZbXmNN0RjTXnnfZn9ccdr4hliIrKmO
-	 VRm4bMQVP5Z6A==
+	b=PD7tZXtMv1gYH+7Zu9DR9AgtKzQmxXJek0am0mvsKVmdJSUzY2ChmuHMm8jghvRav
+	 /zFEzu5B2CPEJ79a0NSjIHdF05DpZn+FDDyOAaqnSxgQBbkSzXuivLwAK/FEj1P1Yv
+	 vdOs2GCehBBR1XgH3lQ/fu0upMqUkj8Z6i9mHliQv3EM48Mw/QzXqdsLpfCiOz/uba
+	 JWZmfxHfbDczCp34N+Y2MUupPFk/1LSc06Sy/3421v27d6D0udhxWIEJ9Hc1BthQOs
+	 3Dj+U6UoVmHFImW4IT2xKsZ6fjpDZ0bYq2yWt10YwphApjpMUXcieUMQ5QeAob7XZ9
+	 B8qDOx/uHTFZw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8986760FA0;
-	Thu, 17 Dec 2026 18:55:43 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 68DF1C6
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3D42D60FCC;
+	Thu, 17 Dec 2026 18:55:46 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B0C01C6
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 65EBF82231
+ by smtp1.osuosl.org (Postfix) with ESMTP id A313F82231
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pq0R09gsBaZj for <u-boot@lists.u-boot-project.org>;
+ id Cjn5ZERp1XhJ for <u-boot@lists.u-boot-project.org>;
  Thu, 17 Dec 2026 18:55:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E5FCD82234
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 905B782237
 Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4440:2::705"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,26 +90,27 @@ Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn
  (mail-bjschn02on20705.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4440:2::705])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E5FCD82234
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:38 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 905B782237
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:39 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0485.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::22) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Thu, 17 Dec
- 2026 18:55:30 +0000
+ 2026 18:55:31 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:55:30 +0000
+ with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:55:31 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
  n-francis@ti.com, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 2/3] ufs: Add logical unit write protection
-Date: Fri, 18 Dec 2026 02:55:12 +0800
-Message-ID: <20261217185513.974253-3-joshua.yeong@starfivetech.com>
+Subject: [PATCH 3/3] cmd: ufs: Add the logical unit,
+ RPMB and write protect subcommands
+Date: Fri, 18 Dec 2026 02:55:13 +0800
+Message-ID: <20261217185513.974253-4-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217185513.974253-1-joshua.yeong@starfivetech.com>
 References: <20261217185513.974253-1-joshua.yeong@starfivetech.com>
@@ -122,56 +123,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0485:EE_
-X-MS-Office365-Filtering-Correlation-Id: b5606dc4-2901-40be-8eac-08df5c6f525e
+X-MS-Office365-Filtering-Correlation-Id: 7fe31d56-3afc-4772-1f39-08df5c6f5313
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|52116014|376014|22082099003|18002099003|38350700014|10067099003|261026140227099003|56012099006|261028144727099003|261026130827099003|261026121527099003|261026135527099003|261102123227099003|261022115727099003|261021130227099003|261022075727099003|261021135927099003|261022105027099003|261022113327099003|261021121427099003|261021133027099003|6133799003|261009223027099003|261021123027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: 4HQavK/G/LF0P7DisbA4HoPS0cVnlqT5K/r/0ldH13r3rX6055FJhZpgKCwJJIteVKDUw6D7/lFL9AHu2+DvO0YASYbCoT75pvTuluySHp8LnnvwqGvbqtA6J5ak9orGps2Hc55J7P3lgjiAlgkAZDti7P9WdeA0wEdXp1rKE0jBN0aNR39HSDOEi8D8B17Mn46gHhDTRGv/ST6ATHxAT4G5QCoPZthGsWtCqkymfzyA8wgIai2PgIaPO1icBTjPWJ6knafZt41tDCtI2Y9ShIK7D2ZhZ66mbdB+RbB7lZ7kBMo2T76+4bqffeTkrEJczoGv1eiVbpB181uqGxzrmY1PZ4wlUbEs9mPQLDBtwKsy8xDW2OTRFaXv2IPB6jEMu7iOMqDja316U513FzeM0ZXNPV8gbuIfDVgj+ArqZxFbO4NF+RFjZZlhxlZ0tSzOFnxDCXGXi6jxmxstxSBI0pzmAC0XXZI14VdS1I+vVo7lSbqJOAkTYFtRD8DYivoAOVmRR9jollSLmrafP3XME1f7PEpDoE4/Dn2N42Gpa2RKGKUYn/ZkT4DVuIxqdca0
+ ARA:13230040|23010399003|1800799024|366016|52116014|376014|22082099003|18002099003|38350700014|10067099003|261026140227099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|6133799003|261009223027099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info: 5hdtiItPXL7D1BCaed/RskeK8mhbdEk+0f7dh6Ikmj1RJY9n0K7VQ5IGpnFM/TqqjLLViixRl/QI88zSz6KRQVFXoHB02daukHrvvt8rtn8hJwHYiznGGSt1b8ayGRuiKNt0R5yEF7sGddQgvCw2xXW+AEkzwLLP6F35sP6RX04Su0d/egixgRfJemvwzYTsSWeZIli9V9LYOTDL55FlkQRa4HtYvbY+KM3Ufj0x91t7cZ6szidOsEe5vnBe4AVvWZjzf4hpRLdK/qzHgvanIzh5DTAufPDJTCk9t25Md04Ng+duEMKi4kAmBXZQKbJOaU18r5WGDbK/IB/71D4BRLbeTRALShI7DysveTeslDuSPlrf9x2QuzHRT2y8AWfLJe5zrRjaRQV69nCZV3mm+4iLYtx50NjI+8AXosP3THJcqe7NEToyLsZbkGDSHMXgWoIbFg94dEfH3ylOcafRVlTu6uFIkFDeBrWBhD2CTDgfikrwJ2b7R4RIk+NtetaMpkhNMr/4Xrgw7x8Gxqn5lzKqxWdugf2IS4CVmpUC66I5rhDIlsaMLw++1CeGTkF+
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(261026140227099003)(56012099006)(261028144727099003)(261026130827099003)(261026121527099003)(261026135527099003)(261102123227099003)(261022115727099003)(261021130227099003)(261022075727099003)(261021135927099003)(261022105027099003)(261022113327099003)(261021121427099003)(261021133027099003)(6133799003)(261009223027099003)(261021123027099003)(3023799007);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(261026140227099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(6133799003)(261009223027099003)(261021123027099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?h7i4frHsr3mmpruJcQe5g7nB+IWrXPe/Rx6nU9dqdHDnUMHkpa/HYO6uCpF0?=
- =?us-ascii?Q?x7C+KgUIsR7CErSELYASH5mlIFXs+SQrtmdbPXo2tIlEs4RaqUMSWOSprsgx?=
- =?us-ascii?Q?0TAQ9iSDURKi1D+kOIHg6C81No0JjW6INBy3SV8oKRo9X663CJf7WhsdvNA+?=
- =?us-ascii?Q?St6H0h4RPohjUTFfLP6Kr3oVU+G5SGiD8XPXEcdrRrNe2wh9Df4FJ0woBq2s?=
- =?us-ascii?Q?HiCvZusC1N/ZM87ggEqi2TwivYXyknZX/nFO5sJtBn34o3NBJYlp9wM9ri3j?=
- =?us-ascii?Q?/KQ6qdg/G3gyyhH4SvBLbKEErzpjjVqyQYZsQI6F+ysEVI47hq/V/8KzAizB?=
- =?us-ascii?Q?z4JTp95bzAn3N/vbvPonbhw9e/G8H1KTfk3ChonSP9MekXt1rmM140yyBVRC?=
- =?us-ascii?Q?VsEq5D/dKRsM6nyvzGs0jafCfLcPkBOrOJKXJbED+kOEGHZ9aeYc4dt5sLnA?=
- =?us-ascii?Q?mC1CDTYwXB6w1JrLiBzEWHgs8Ty74++vKrZIDGCX7VCdqxoZvTorua/KG33V?=
- =?us-ascii?Q?b3GnARUpLN77s68o27V+uNLu0j41dei1gPyihAjVF/8rZAsGRev6cc/1L3At?=
- =?us-ascii?Q?mvHcJT5uBt6URQW5s6uEk0dT49kDExE6g54Pf7p5ChuhIasl0PF53i60RKyU?=
- =?us-ascii?Q?xS+F5AcnpvPG6W3Gf0gOfiRWCJ+QsjhdvIiOU/2nrokpfm/q4/lGojdJmpiX?=
- =?us-ascii?Q?kcGCMhy/brVwQcQMrbsgW9j1KP3PZGAKswJ03BEdhWKZ5TvfEjH/Q+7jG45P?=
- =?us-ascii?Q?vUXZ1G4ZSKY+ohf11N2K3nN8hOb4+9ylTNiyTzh9a6/Q06T36+wEM7njOz6P?=
- =?us-ascii?Q?ZYmPLhOP1wNiHLTzhC3ainLTxGD0kpXLWMOMrz8ao6iCm/isqiuR9rHVCuZL?=
- =?us-ascii?Q?a7UCdhBOFl57SmhAxCSF2IryI/lsB1Eyfkdm1E54P8lb0D99asYMDxKVVwha?=
- =?us-ascii?Q?m4ZaL033Nzgvy4tje9v677I5+FitxaMp1eNQzfALzjCthxKUyFLi1D4Y8X29?=
- =?us-ascii?Q?L4jODhgUKTue4jktcZqiU8FtVP7iO6OYFx9GAK1OPULcRAwUFz5XwEkbvsax?=
- =?us-ascii?Q?trMsFBlfdAAk8xw0P2EJjn1TwKoh/aW/ZZrCzmXC0/cWiiu74MdJ8mJQB3kK?=
- =?us-ascii?Q?lirCwWpPnVSeL1o8aU3Wt43RTp+HmLZwvrs/rVKxWePOyYFWVnspXjv2MTOq?=
- =?us-ascii?Q?WORjhbzdEIWVcfhqIECGxDl1eAGQqaAqzK0zmL1FtsgSO7rjnOOvlbDtCVgv?=
- =?us-ascii?Q?Rvtj1KrKX7lbr3V/hDxJZKlerosCeDzTIftT9KhWfijG7iWiYHJZLIbgBVCf?=
- =?us-ascii?Q?jgfuEiufimErDiccXX2ZqZ2G8OK28pC49FDXtDPFlEngVxIbdz5hfe475cxM?=
- =?us-ascii?Q?q2i3MVwzVLuqWFPchVZf8XXVUtgWVlIht9bAq7hHJV7lUInQN6CM1es4NSMe?=
- =?us-ascii?Q?yz5CDQmIfYjye1iokWLvV7N869CAtc42okux46H+3ijYjbE6i3mzc4ONXPp0?=
- =?us-ascii?Q?MemXCzGr/MpRtpdC5zdtvCIk+HI+3TbtOWe693D9PhdScWxU3B1oaSCZfkJ0?=
- =?us-ascii?Q?B//p3MQiplSOztJitMw983o7lFbw7q9L1iVzWMWFLs20iU1nRB8xgODKoVRr?=
- =?us-ascii?Q?j+VZQFMv+dTkRT7AcJhEEeqi8FBgY4HeFFofgasGoiWHjeq5l0SOtDQwXKVy?=
- =?us-ascii?Q?JkpLsRgV0SuO8B/sIWsW9FTDcWtZ/NOCZvYhC88y5hA2KlHsjeLhASOp3ZBP?=
- =?us-ascii?Q?RRrTisIqvnzK49Ri4TxD/M54WLvXZtw=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?o9NScn5/lRdHc9O4JRSRlziNCFFVsznybbhEjk0PvsKGUO1Nq578IhhT2Kzw?=
+ =?us-ascii?Q?h+2X1Yf2o4BsFZEvQP6dgRFX+fAIKrohpgf9NnvoKgqLRil72UlA7Mn+Vi6d?=
+ =?us-ascii?Q?BvFvk6Ai6hK4aamcsY0btGocuN+Bo7FBdEofLFnw1qyp6wcjRn7h6oUPBTU9?=
+ =?us-ascii?Q?EwG0JKD+7MiCAoB7c+bLO9N0VvH6D3juelTCwVcbuTU/YsiqU2L1OMDBJlOp?=
+ =?us-ascii?Q?C3F6Dh23bLo2K4PJyfZFAc2ZoJpjorn9VqrggWM7eKU6IqW88hpZ/FTzrJPu?=
+ =?us-ascii?Q?unM5tG+uAd99NyAd082waSMp8qGoLKNXT2VLNxJMmjQZ8t74lUlqWDghvFYi?=
+ =?us-ascii?Q?ustLSXnGWDC152W1zFQx98SYHnQsMb2ExrbAcDIIJF588nt0SaH+HrM6qcS1?=
+ =?us-ascii?Q?fYT2Z4OaSi1haWMBhvQCji9QOjqwmE8o5U78cqUGNWxFOFs7VGzXRaH4Mb7v?=
+ =?us-ascii?Q?N3fERZrfNHe70HLezmztvjdLWGGL4K2v7zqx/KWn+SzOZtnax3/xXyGs99Sz?=
+ =?us-ascii?Q?1R/u1Nwlib/xhRoBcXBwkqVCe2fqxc2iEwEzu7pNkP+pKFKdtme4QDKP+sS/?=
+ =?us-ascii?Q?2VA6mjwJ5JqKXS7/9Y6C77Iunq8Sc3evYmNZ2BNsdgyooM+yP2YGYQeQ96vB?=
+ =?us-ascii?Q?9dxERoQd6LT5M7jh9+bjIqxgWqZFxgYt5yKGDUvOs5Lh9eoFXM/EdxZ6uUPJ?=
+ =?us-ascii?Q?Cuxcbj9NGks8wh1LKVc4zS6mmVOYgbq9l43z9C0L1Sh0iHrqIBNYmdNy8vrx?=
+ =?us-ascii?Q?rP7WS3lrXQVoR+Y8erHWWfjxWhYRBzw2yU1M2sV9h8qAqhodlZntYsojtAxW?=
+ =?us-ascii?Q?d6ZdOolwYUlSiCqM4GVQLPt2j0UX0cucg8qhIKZ3ANsMxRHGmrgw3StDlvpP?=
+ =?us-ascii?Q?XscshBPy/9Y4PqB1M6YqwCKacTTMLc/7e77WP3BpMPSQJuawbzP8xsT7MRLf?=
+ =?us-ascii?Q?y7fZDvgqHy9Ln0+/absivUDgy/ltK45qAKYYZh6QHX3MgAKMGEfxECPaPTgC?=
+ =?us-ascii?Q?PyzvLpM+YM4gIVvJHBVIHcM31bUaryk7gJo4weaTLWR77uW3EwPgpoMGdzXR?=
+ =?us-ascii?Q?iJaov+biItBOcX53sm2S3C/CgGv0pySMnneMfWZkVha3/kyWZLo54nxAfQ/p?=
+ =?us-ascii?Q?/sjEGe+jdSHAmr+6R/TKLtWgLosytk7MlqE+EA3PbWM0k3KQXONzC2xBRiws?=
+ =?us-ascii?Q?1XcPmXIdWClsWNlIhQfnXtOEyLIQpklE6Cyu3YRStJIUOUBYSBNi9NxcqxP2?=
+ =?us-ascii?Q?ZTue+dTAaf9NE/viKengJJyb5WtUnV2HyO3CMRlALr15WdqqTsnrT/069cMy?=
+ =?us-ascii?Q?LXa6t854N6uDjvlfZxhxOrdJxQkJFhu159cf4BXlUqFHC6AMF9cJ6CK8+is4?=
+ =?us-ascii?Q?hIO7CzUfF5Z4hCjTrqVt3LAbKLZ1TbiH7yRSP/cPXBp5NZ+Uev4ArcdcRLsO?=
+ =?us-ascii?Q?Qf1YZOsaxDhDY9EHjDQwMWHreCdkj0nhIa+DI5TRnpXAttVL9IEygzvLHb4n?=
+ =?us-ascii?Q?4H0UIeHkfHijRmNJ1PwXb5H26h8o/C95w4sd0uNIzDMXL0YYiz6DH5DG/B0a?=
+ =?us-ascii?Q?3FFd18R9WYJ8AkiB2MKJf2/cXsmB5pGaVZ62VohdyHzAcGxLS0445swJbQPw?=
+ =?us-ascii?Q?cQcAojj8qW2maHALMJU7RZfAwBPGaH4HQ7X/VkVMPzpAXpj4QzgqgmG6c2pW?=
+ =?us-ascii?Q?quESiKc7Z5BgwiqfZDC5ET5NiVjkxk67jgAljOSKxSFfJYcTwU/5+s2Rg5VM?=
+ =?us-ascii?Q?CXGzrAyFdIv5XuR/5OqEwhRwp+ypcG8=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b5606dc4-2901-40be-8eac-08df5c6f525e
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7fe31d56-3afc-4772-1f39-08df5c6f5313
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:55:30.4510 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:55:31.6541 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ke59WqgWeNsXle2HiPTYQVe9akNc+xRw8rzUt9LJ686n/hX0HKmDLyE0R7LMno0PBlABMI6tUoSxyYbQ8/GGZVj6kALgB4TTvg62432A1ME=
+X-MS-Exchange-CrossTenant-UserPrincipalName: +qjbU9PXMrw8TD/h+ohkVtoCPuwEaFIH11nLLZT503iHVx/N5FYN6JGIoZhMkJf7Kp2SIuIcz0M9fpNLtBHhFyb4713/2n34I/EZa8AQ4sE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0485
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -185,313 +186,344 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A UFS logical unit is write protected either through bLUWriteProtect
-in its unit descriptor (power-on or permanent), or through the secure
-write protect configuration block, which is written over RPMB and
-authenticated with the RPMB key.
+Expose the UFS logical unit, RPMB and write protection support from the
+command line:
 
-Add ufs_write_protect(), which sets or clears the secure write
-protection of a logical unit with one of three types: NV (kept across
-a power cycle), P (cleared by a power cycle) or NV-AWP (set again by a
-power cycle). It reads the write counter of RPMB region 0, then writes
-the unit's configuration block signed with the key.
+  ufs list                   show the logical units and RPMB regions
+  ufs create / remove        configure a logical unit
+  ufs rpmb create / remove   configure RPMB region 1-3
+  ufs rpmb read / write      authenticated RPMB access
+  ufs rpmb key               program a region's authentication key
+  ufs wp                     set or clear a unit's write protection
 
-Probe now also reads fPowerOnWPEn, and fails if it cannot.
-ufs_list_lus() shows each unit's protection: power-on protection when
-bLUWriteProtect is 1 and fPowerOnWPEn is set, permanent protection
-when it is 2, and otherwise the secure write protection read back
-over RPMB.
+They let a board provision its UFS layout from U-Boot, and check it
+afterwards, without a host-side tool. The help text gives the
+arguments, and warns that create and remove reset the data in every
+logical unit.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- drivers/ufs/ufs-uclass.c | 160 ++++++++++++++++++++++++++++++++++++++-
- drivers/ufs/ufs.h        |  24 ++++++
- include/ufs.h            |  16 ++++
- 3 files changed, 199 insertions(+), 1 deletion(-)
+ cmd/ufs.c | 292 +++++++++++++++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 279 insertions(+), 13 deletions(-)
 
-diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 0a5ac9f4f13..d686219b317 100644
---- a/drivers/ufs/ufs-uclass.c
-+++ b/drivers/ufs/ufs-uclass.c
-@@ -1889,6 +1889,77 @@ static void ufs_rpmb_hmac(u8 *key, u8 *buff, int len, u8 *output)
- 	sha256_finish(&ctx, output);
- }
- 
-+static int ufs_rpmb_read_lun_write_protect(struct udevice *scsi_dev, u32 lun,
-+					   struct ufs_rpmb_frame *rpmb_frame)
+diff --git a/cmd/ufs.c b/cmd/ufs.c
+index 790dab50f18..6cc66e48904 100644
+--- a/cmd/ufs.c
++++ b/cmd/ufs.c
+@@ -9,30 +9,296 @@
+ #include <ufs.h>
+ #include <vsprintf.h>
+ #include <linux/string.h>
++#include <dm.h>
++#include <console.h>
++
++#include <ufs.h>
++
++static int confirm_key_prog(void)
 +{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
++	puts("Warning: Programming authentication key can be done only once !\n"
++	     "         Use this command only if you are sure of what you are doing,\n"
++	     "Really perform the key programming? <y/N> ");
++	if (confirm_yesno())
++		return 1;
 +
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->data[0] = lun;
-+	rpmb_frame->address = cpu_to_be16(0);
-+	rpmb_frame->block_count = cpu_to_be16(1);
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_SEC_WP_BLK_CFG_READ);
-+	rpmb_frame->write_counter = 0;
-+	memset(rpmb_frame->mac_key, 0, 32);
-+
-+	ufs_rpmb_prepare_security_out(pccb, 0, rpmb_frame, 1);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, 0, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
++	puts("Authentication key programming aborted\n");
++	return 0;
 +}
 +
-+static int ufs_rpmb_config_lun_write_protect(struct udevice *scsi_dev, u32 lun,
-+					     bool wpf, u8 wpt, u8 *key_addr,
-+					     struct ufs_rpmb_frame *rpmb_frame)
++static int do_ufs_get_device(struct udevice **dev, u8 index)
 +{
-+	int ret = 0;
-+	u8 ret_hmac[32];
-+	struct scsi_cmd *pccb;
++	if (uclass_get_device(UCLASS_UFS, index, dev)) {
++		printf("UFS device %d not found\n", index);
++		return CMD_RET_FAILURE;
++	}
 +
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->data[0] = lun;
-+	rpmb_frame->data[1] = 16;
-+	rpmb_frame->data[16] = (wpf & 0x1) | ((wpt & 0x3) << 1);
-+	rpmb_frame->address = cpu_to_be16(0);
-+	rpmb_frame->block_count = cpu_to_be16(1);
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_SEC_WP_BLK_CFG_WRITE);
-+
-+	ufs_rpmb_hmac(key_addr, rpmb_frame->data, UFS_RPMB_HMAC_DATA_LEN, ret_hmac);
-+	memcpy(rpmb_frame->mac_key, ret_hmac, 32);
-+
-+	ufs_rpmb_prepare_security_out(pccb, 0, rpmb_frame, 1);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	memset(rpmb_frame, 0, 512);
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_RESULT_READ);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, 0, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
++	return CMD_RET_SUCCESS;
 +}
 +
- static int ufs_rpmb_blk_read(struct udevice *scsi_dev, u8 region,
- 			     struct ufs_rpmb_frame *rpmb_frame,
- 			     u16 lba, u16 blkcnt)
-@@ -2481,6 +2552,18 @@ static int ufshcd_complete_dev_init(struct ufs_hba *hba)
- 			"%s fDeviceInit was not cleared by the device\n",
- 			__func__);
- 
-+	bool response = 1;
-+
-+	err = ufshcd_query_flag(hba, UPIU_QUERY_OPCODE_READ_FLAG,
-+				QUERY_FLAG_IDN_PWR_ON_WPE, &response);
-+	if (err) {
-+		dev_err(hba->dev,
-+			"%s reading fPowerOnWPEn flag failed with error %d\n",
-+			__func__, err);
-+		goto out;
-+	}
-+	hba->power_on_wp_en = response;
-+
- out:
- 	return err;
- }
-@@ -2502,13 +2585,25 @@ void ufs_list_lus(struct udevice *ufs_dev)
- 	u8 idx;
- 	size_t buff_len;
- 	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+	struct ufs_rpmb_frame *frame_buffer;
-+	struct udevice *scsi_dev;
- 	u64 unused_size_mb;
- 
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return;
-+
-+	frame_buffer = kmalloc(sizeof(*frame_buffer), GFP_KERNEL);
-+	if (!frame_buffer)
-+		return;
-+
- 	buff_len = max_t(size_t, hba->desc_size.unit_desc,
- 			 QUERY_DESC_MAX_SIZE + 1);
- 	desc_buf = kmalloc(buff_len, GFP_KERNEL);
--	if (!desc_buf)
-+	if (!desc_buf) {
-+		kfree(frame_buffer);
- 		return;
-+	}
- 
- 	unused_size_mb = hba->total_raw_dev_cap / (1024 * 1024);
- 
-@@ -2539,6 +2634,36 @@ void ufs_list_lus(struct udevice *ufs_dev)
- 							? "A" : "B");
- 			}
- 
-+			if ((desc_buf[UNIT_DESC_LU_WRITE_PROTECT] == 1 &&
-+			     hba->power_on_wp_en) ||
-+			    desc_buf[UNIT_DESC_LU_WRITE_PROTECT] == 2) {
-+				if (attr_len > 0)
-+					attr_len += snprintf(attr_buf + attr_len,
-+							sizeof(attr_buf) - attr_len, ", ");
-+				attr_len += snprintf(attr_buf + attr_len, sizeof(attr_buf)
-+							- attr_len, "Write Protect[%s]",
-+							(desc_buf[UNIT_DESC_LU_WRITE_PROTECT] == 1)
-+							? "Power ON" : "Permanent");
-+			} else if (desc_buf[UNIT_DESC_LU_WRITE_PROTECT] == 0) {
-+				/* Secure Write Protect */
-+				memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+				if (!ufs_rpmb_read_lun_write_protect(scsi_dev, idx,
-+								     frame_buffer) &&
-+				    (frame_buffer->data[16] & 0x1)) {
-+					u8 wpt = (frame_buffer->data[16] >> 1) & 0x3;
-+
-+					if (attr_len > 0)
-+						attr_len += snprintf(attr_buf + attr_len,
-+								     sizeof(attr_buf) - attr_len,
-+								     ", ");
-+					attr_len += snprintf(attr_buf + attr_len,
-+							     sizeof(attr_buf) - attr_len,
-+							     "Secure Write Protect[%s]",
-+							     (wpt == 2) ? "NV-AWP-type" :
-+							     (wpt == 1) ? "P-type" : "NV-type");
-+				}
-+			}
-+
- 			if (attr_len > 0)
- 				printf("%s", attr_buf);
- 
-@@ -2579,6 +2704,7 @@ void ufs_list_lus(struct udevice *ufs_dev)
- 	       (unsigned long long)unused_size_mb);
- 
- 	kfree(desc_buf);
-+	kfree(frame_buffer);
- }
- 
- /*
-@@ -2999,6 +3125,38 @@ out:
- 	return ret;
- }
- 
-+int ufs_write_protect(struct udevice *ufs_dev, u32 lun, bool write_en, u8 type, u8 *key_addr)
++static int do_ufs_rpmb(int argc, char *const argv[])
 +{
-+	struct ufs_rpmb_frame *frame_buffer;
-+	struct udevice *scsi_dev;
++	struct udevice *ufs_dev;
++	void *key_addr = NULL;
++	u32 blk, cnt, region;
++	void *addr;
 +	int ret;
 +
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return -ENODEV;
++	if (argc < 3)
++		return CMD_RET_USAGE;
 +
-+	frame_buffer = kmalloc(sizeof(*frame_buffer), GFP_KERNEL);
-+	if (!frame_buffer)
-+		return -ENOMEM;
++	if (!strcmp(argv[2], "create")) {
++		if (argc != 5)
++			return CMD_RET_USAGE;
 +
-+	memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+	ret = ufs_rpmb_read_counter(scsi_dev, 0, frame_buffer, &frame_buffer->write_counter);
-+	if (ret) {
-+		dev_err(ufs_dev, "Read RPMB counter failed %d\n", ret);
-+		goto out;
++		region = dectoul(argv[3], NULL);
++		u32 size = dectoul(argv[4], NULL);
++
++		if (region < 1 || region > 3) {
++			printf("Region should be between 1 and 3\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (!size) {
++			printf("Size cannot be 0!\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (ufs_create_rpmb_lu(ufs_dev, region, size)) {
++			printf("RPMB LUN create failure\n");
++			return CMD_RET_FAILURE;
++		}
++
++		return CMD_RET_SUCCESS;
 +	}
 +
-+	ret = ufs_rpmb_config_lun_write_protect(scsi_dev, lun, write_en, type, key_addr,
-+						frame_buffer);
-+	if (ret)
-+		dev_err(ufs_dev, "Config LUN %d Write Protect failed %d\n", lun, ret);
-+	else
-+		printf("Config LUN %d Write Protect successfully\n", lun);
-+out:
-+	kfree(frame_buffer);
-+	return ret;
++	if (!strcmp(argv[2], "remove")) {
++		if (argc != 4)
++			return CMD_RET_USAGE;
++
++		region = dectoul(argv[3], NULL);
++		if (region < 1 || region > 3) {
++			printf("Region should be between 1 and 3\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (ufs_remove_rpmb_lu(ufs_dev, region)) {
++			printf("RPMB LUN remove failure\n");
++			return CMD_RET_FAILURE;
++		}
++
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[2], "read") || !strcmp(argv[2], "write")) {
++		bool write = !strcmp(argv[2], "write");
++
++		/* the key is optional for a read, required for a write */
++		if (argc != 8 && (write || argc != 7))
++			return CMD_RET_USAGE;
++
++		region = dectoul(argv[3], NULL);
++		addr = (void *)hextoul(argv[4], NULL);
++		blk = dectoul(argv[5], NULL);
++		cnt = dectoul(argv[6], NULL);
++		if (argc == 8)
++			key_addr = (void *)hextoul(argv[7], NULL);
++
++		if (region > 3) {
++			printf("Region should be between 0 and 3\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (!cnt) {
++			printf("Count cannot be 0!\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (write) {
++			if (ufs_rpmb_write(ufs_dev, region, addr, blk, cnt,
++					   key_addr))
++				return CMD_RET_FAILURE;
++		} else {
++			if (ufs_rpmb_read(ufs_dev, region, addr, blk, cnt,
++					  key_addr))
++				return CMD_RET_FAILURE;
++		}
++
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[2], "key")) {
++		if (argc != 5)
++			return CMD_RET_USAGE;
++
++		region = dectoul(argv[3], NULL);
++		key_addr = (void *)hextoul(argv[4], NULL);
++
++		if (region > 3) {
++			printf("Region should be between 0 and 3\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (!confirm_key_prog())
++			return CMD_RET_FAILURE;
++		ret = ufs_write_rpmb_key(ufs_dev, region, key_addr);
++		if (ret == -EEXIST) {
++			printf("RPMB region %u already has a key\n", region);
++			return CMD_RET_FAILURE;
++		}
++		if (ret) {
++			printf("RPMB region %u key programming failed\n", region);
++			return CMD_RET_FAILURE;
++		}
++
++		printf("RPMB Region %u key programmed successfully!\n", region);
++		return CMD_RET_SUCCESS;
++	}
++
++	return CMD_RET_USAGE;
 +}
-+
- static int ufs_start(struct ufs_hba *hba)
+ 
+ static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
  {
- 	struct ufs_dev_desc card = {0};
-diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index 0a2cac8e64f..03df60f5e1a 100644
---- a/drivers/ufs/ufs.h
-+++ b/drivers/ufs/ufs.h
-@@ -453,6 +453,27 @@ enum ufs_geometry_desc_offsets {
- 	UFS_GEOMETRY_OPTIMAL_LOGICAL_BLOCK_SIZE		= 0x44
- };
- 
-+/* Unit descriptor parameters offsets in bytes */
-+enum unit_desc_param {
-+	UNIT_DESC_LENGTH			= 0x00,
-+	UNIT_DESC_DESCRIPTOR_IDN		= 0x01,
-+	UNIT_DESC_UNIT_INDEX			= 0x02,
-+	UNIT_DESC_LU_ENABLE			= 0x03,
-+	UNIT_DESC_BOOT_LUN_ID			= 0x04,
-+	UNIT_DESC_LU_WRITE_PROTECT		= 0x05,
-+	UNIT_DESC_LU_QUEUE_DEPTH		= 0x06,
-+	UNIT_DESC_PSA_SENSITIVE			= 0x07,
-+	UNIT_DESC_MEMORY_TYPE			= 0x08,
-+	UNIT_DESC_DATA_RELIABILITY		= 0x09,
-+	UNIT_DESC_LOGICAL_BLOCK_SIZE		= 0x0A,
-+	UNIT_DESC_LOGICAL_BLOCK_COUNT		= 0x0B,
-+	UNIT_DESC_ERASE_BLOCK_SIZE		= 0x13,
-+	UNIT_DESC_PROVISIONING_TYPE		= 0x17,
-+	UNIT_DESC_PHY_MEM_RESOURCE_COUNT	= 0x18,
-+	UNIT_DESC_CONTEXT_CAPABILITIES		= 0x20,
-+	UNIT_DESC_LARGE_UNIT_GRAN_M1		= 0x22,
-+};
+ 	int dev, ret;
++	struct udevice *ufs_dev;
 +
- /* RPMB unit descriptor parameters offsets in bytes */
- enum rpmb_unit_desc_param {
- 	RPMB_DESC_LENGTH			= 0x00,
-@@ -811,6 +832,9 @@ struct ufs_hba {
- 	u8 rpmb_region_1_size;
- 	u8 rpmb_region_2_size;
- 	u8 rpmb_region_3_size;
++	if (argc < 2)
++		return CMD_RET_USAGE;
 +
-+	/* Write Protection */
-+	u8 power_on_wp_en;
- };
- 
- /* RPMB Operation Result Response */
-diff --git a/include/ufs.h b/include/ufs.h
-index 4baefa6d35f..055dda1aebf 100644
---- a/include/ufs.h
-+++ b/include/ufs.h
-@@ -135,4 +135,20 @@ int ufs_rpmb_write(struct udevice *ufs_dev, u8 region, void *addr, u32 lba,
-  */
- int ufs_write_rpmb_key(struct udevice *ufs_dev, u8 region, u8 *key_addr);
- 
-+/**
-+ * ufs_write_protect() - Enable/Disable Write Protect on Logical Unit (LU) on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @lun:     Logical Unit Number to set write protect
-+ * @write_en:  true to enable write protect, false to disable
-+ * @type:    Write protect type (0: NV-Type, 1: P-Type, 2: NV-AWP-Type)
-+ * @key_addr: Pointer to the RPMB authentication key
-+ *
-+ * This function enable or disable write protection to LUN on the specified
-+ * UFS device with the given argument.
-+ *
-+ * Return: 0 on success, -ve on error
-+ */
-+int ufs_write_protect(struct udevice *ufs_dev, u32 lun, bool write_en, u8 type, u8 *key_addr);
++	if (!strcmp(argv[1], "init")) {
++		if (argc == 3) {
++			dev = dectoul(argv[2], NULL);
++			ret = ufs_probe_dev(dev);
++			if (ret)
++				return CMD_RET_FAILURE;
++		} else {
++			ufs_probe();
++		}
 +
- #endif
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[1], "list")) {
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		ufs_list_lus(ufs_dev);
++
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[1], "create")) {
++		if (argc != 5)
++			return CMD_RET_USAGE;
++
++		u32 lun = dectoul(argv[2], NULL);
++		u32 size = dectoul(argv[3], NULL);
++		u32 attr = dectoul(argv[4], NULL);
+ 
+-	if (argc >= 2) {
+-		if (!strcmp(argv[1], "init")) {
+-			if (argc == 3) {
+-				dev = dectoul(argv[2], NULL);
+-				ret = ufs_probe_dev(dev);
+-				if (ret)
+-					return CMD_RET_FAILURE;
+-			} else {
+-				ufs_probe();
+-			}
++		if (lun > 0xff) {
++			printf("LUN %u out of range\n", lun);
++			return CMD_RET_FAILURE;
++		}
++
++		if (!size) {
++			printf("Size cannot be 0!\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (ufs_create_lu(ufs_dev, lun, size, attr)) {
++			printf("LUN create failure\n");
++			return CMD_RET_FAILURE;
++		}
+ 
+-			return CMD_RET_SUCCESS;
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[1], "remove")) {
++		if (argc != 3)
++			return CMD_RET_USAGE;
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		dev = dectoul(argv[2], NULL);
++		if (ufs_remove_lu(ufs_dev, dev)) {
++			printf("LUN remove failure\n");
++			return CMD_RET_FAILURE;
+ 		}
++
++		return CMD_RET_SUCCESS;
++	}
++
++	if (!strcmp(argv[1], "rpmb"))
++		return do_ufs_rpmb(argc, argv);
++
++	if (!strcmp(argv[1], "wp")) {
++		/*
++		 * No default type: type 0 is the persistent NV-Type, which a
++		 * missing argument must not select
++		 */
++		if (argc != 6)
++			return CMD_RET_USAGE;
++
++		u32 lun = dectoul(argv[2], NULL);
++		u32 en = dectoul(argv[3], NULL);
++		void *key_addr = (void *)hextoul(argv[4], NULL);
++		u32 type = dectoul(argv[5], NULL);
++
++		if (type > 2) {
++			printf("Type should be 0, 1 or 2\n");
++			return CMD_RET_FAILURE;
++		}
++
++		if (do_ufs_get_device(&ufs_dev, 0))
++			return CMD_RET_FAILURE;
++
++		if (ufs_write_protect(ufs_dev, lun, !!en, type, key_addr))
++			return CMD_RET_FAILURE;
++
++		return CMD_RET_SUCCESS;
+ 	}
+ 
+ 	return CMD_RET_USAGE;
+ }
+ 
+-U_BOOT_CMD(ufs, 3, 1, do_ufs,
++U_BOOT_CMD(ufs, 8, 1, do_ufs,
+ 	   "UFS sub-system",
+-	   "init [dev] - init UFS subsystem\n"
++	   "init [dev]  - init UFS subsystem\n"
++	   "ufs list  - list existing Logical Units\n"
++	   "ufs create <lun> <blksize> <attr>  - create a logical unit\n"
++	   "   1 blksize equal 4MB\n"
++	   "   Attribute[0:1] - 0: Not bootable, 1:Boot LU A, 2: Boot LU B\n"
++	   "ufs remove <lun>  - remove a logical unit\n\n"
++
++	   "ufs rpmb key <region> <address of auth-key> - program the RPMB authentication key\n"
++	   "ufs rpmb create <region> <blksize>  - create a RPMB region [1-3]\n"
++	   "   1 blksize equal 128KB\n"
++	   "ufs rpmb remove <region>  - remove a RPMB region [1-3]\n"
++	   "ufs rpmb read <region> <addr> <blk#> <cnt> [address of auth-key] - read from UFS RPMB to memory\n"
++	   "ufs rpmb write <region> <addr> <blk#> <cnt> <address of auth-key>  - write memory to UFS RPMB\n"
++	   "   addresses are hex, <blk#> and <cnt> decimal 256-byte blocks\n\n"
++
++	   "ufs wp <lun> <en> <address of auth-key> <type> - enable or disable write protect\n"
++	   " Type: 0: NV-Type - Write Protect persist through power cycle and hardware reset\n"
++	   "       1: P-Type - Write Protect clear to 0 after power cycle and hardware reset\n"
++	   "       2: NV-AWP-Type - Write Protect set to 1 after power cycle and hardware reset\n\n"
++
++	   "ATTENTION: create and remove will reset data in all LUNs\n"
+ );
 -- 
 2.43.0
 
