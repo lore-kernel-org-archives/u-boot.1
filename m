@@ -2,177 +2,207 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EAC606A332
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:55:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB66B606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:58:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fqukLKgW
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vRYTsWip;
+	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=I3CcijCh
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C8F0260F86;
-	Thu, 17 Dec 2026 18:55:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7386760F07;
+	Thu, 17 Dec 2026 18:58:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 30hbVzmStt5c; Thu, 17 Dec 2026 18:55:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 843C760F29
+ id yhFR0ztakR5a; Thu, 17 Dec 2026 18:58:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8C547606FF
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533749;
-	b=GjBoVb3e6l4OL1UxALdOTEtq7qQ45G4Gdm+TipCvFuKhCK4MwaTCU3WVUQdBiFojJWwE
-	 G5wBPC9Nz/57/FVLxX3oMYPCXoW9EKaxrn+WaL4F7RQqkn73hql17gHiFCHCtX13z3v2M
-	 irkh9w923iPwDfa72Iu3n6WWNEa5yb5E7i2Vq+Gs+JzBHc69N6FLXQ7wWVVFeKYPoRzOH
-	 wZnZdPKXKVDQ/8jDxPiw6nIBsXAX8McT/zzP/a033lXzCS3mNxBkiEbP75Wy52ZIALsLJ
-	 aKIg/+bhRyG7nXzpQyoD2/zv09oRZZbVT9Y4MxTv99sxIl8jCkK1nS7w0zlouaDQbCQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533890;
+	b=W3Nn3ni4BbtAvw4xIl64nHgrICRG4uxrj4nBV0h4edSoJDLN0QS+YdEW2iy0G+wStZr3
+	 7KEoucXzHI5h23TKJST/WBTthbtFT9kCQQWf1HZh+8mLy34ToVCBZbBWIwE6nml9hsdxX
+	 JPrAGG1NFSiV6Ib1AQofUlfHkrFGBe76rbXppLszYgtg8ykSypCr/1cHKV00zXMp7uyVu
+	 QhrSusN3JZ96Z8zR/qQXrbpR2eFyX5rbs20r2Uz1r/3K3d5RZumFPo1P70gQ4PF1pK8qu
+	 iT+HJcyuCB6SVM7mFPiNgl1uwWHcMAPsMUFn/N0NSI4InY/1tqZsghbgsZPp0R//CQg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533749;
+	c=relaxed/relaxed; t=1797533890;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:X-Change-ID:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:X-Microsoft-Original-Message-ID:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=+7A8Y8GDb1uFanSfzMKnM0lU5d2dIIqubWjM8zMdCvM=;
-	b=I/DRo6Bj13/FmbKAxV9UujU+fiDPUuxdSZXaysr1MYFFFpL3RXJf5I4Uh/8Cbo1kTqyo
-	 CX0P8rZHb/b3OYPwd8SJSfNC65JA2zlCHag+ZdyqSpDNLio1EJK+4p4lm1q2H4xt74pT2
-	 JKwW+B6TDczuuNMpClJdqhS0gCvtLRc0Qyo01k8F2ftPycgMC2n4fK9c9CRI1vz4eOmRq
-	 +9eCk5uOoxoSe4D1t9YE364PeXVBNkdvdTuumv/+2xpIOGrXB9gQPJGsrj4GkkQplqqDH
-	 CmhRWizeWzAJupnt1emP0jGJo3XyAOr3sizp1ctonQMAUkpwdPXYXofVl6GQg+TSTrg==
+	bh=mEPfk6X7hrNFABxJkWZ/nZU2ueAovrT6rcz2klyCTPw=;
+	b=djQS79CjB8t7r6kWoLKrHOCS9fwpykdXF6MsFdySBM+l2MG7Givd6MsLu909hR2bcdNE
+	 e4G3I0MQ1ECFsD6jMDnXJrdYqjF+DrkHv32Ox1ZLzn4hr0FBplInywI05sROgM+pJtczO
+	 FVGTq2FoL0+ihSQs3qycuRc85YZZ6ZsiHrd70AIjI0L3BZ5AxpclmxY4ac8O7s93vFD+7
+	 KipGdNM7t8GzsY7RzZbtqoJ6ISHMOwKd66YxDLv7EkAwwaVEuCsgcIvuB/7MenIqV83Wb
+	 aUAY5gwNyWeq76hKDXNSRRV/R+Qr39su0qJFhG7i2UVIM7rJj2JwPfDWk0qY/TupgIA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797533749;
-	bh=+7A8Y8GDb1uFanSfzMKnM0lU5d2dIIqubWjM8zMdCvM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=fqukLKgW7644sr2f/0I9zQI68DhpomwVRxEu3+7FsVbtXMZhpVBsA0Go82yCU852F
-	 KQtYxOTe89CJICo7LPU8wr3fef5m5kqXA/LrlyYJ6C+XpdeLqgGskIrepM/6JdnHBq
-	 3mmFSLFJRVQSf0fgQ83ni80IGmij45cgPisC5IEJXQD5zVwpl7gN+NHaN7+cYzxoa0
-	 uTaHnKtGh6Kn7t/yVAUTD5yX+thOaLf+/DMP7zM7W//13HEv+WwbcMiKHdtqokIiYy
-	 zutARhbyoI0Q8g3O5FdMvsRV/57L8O5Oz4X/oF2qOUjZG4ftE5KG/7BLOtON6X566X
-	 qOrNMTk6g212g==
+	d=lists.u-boot-project.org; s=default; t=1797533890;
+	bh=mEPfk6X7hrNFABxJkWZ/nZU2ueAovrT6rcz2klyCTPw=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=vRYTsWip+9rV4AIe9LrwstNAxGHUwtzzlQ4nH4mdwc/3R9oIaIyvFTPwhbIHWS0NL
+	 rmgG7bvnj7zrFoO4D6cWconGzRQhmzlnlPSB1KcNyux77CaxsjgQ8F7qxTmFDnBXE9
+	 svMUzrPVSD6OTVj/BfMtHvO7jV9/8NE59c5VSC0fR3oXCFLMashWuB8Yal4hJ2H0WE
+	 nt4qlYsjbx2kG/Akw8N3PID4peiwq51OizH/0Qj3UW2sLc/sC5IDzDbirCqYtQaj8Q
+	 IogO3Z7vgqvyaIKOLaEQrHcJVrmqBV1/eMVwt9JylIHAi+Ja3wDYdeRS2Z78Ls3fY/
+	 FUK78rXbv4BWQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 843C760F29;
-	Thu, 17 Dec 2026 18:55:48 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id DE004C6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8C547606FF;
+	Thu, 17 Dec 2026 18:58:10 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B072F1BF
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:58:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id CFC2182231
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:40 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 968B28223C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:58:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id og_TX5ydTgna for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 18:55:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E349982233
+ id krNxSYvaFt7t for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 18:58:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9AA378223A
 Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2406:e500:4440:2::705"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2406:e500:4440:2::705;
- helo=chn02-bjs-obe.outbound.protection.partner.outlook.cn;
- envelope-from=joshua.yeong@starfivetech.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=starfivetech.com
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn
- (mail-bjschn02on20705.outbound.protection.partner.outlook.cn
- [IPv6:2406:e500:4440:2::705])
- by smtp1.osuosl.org (Postfix) with ESMTPS id E349982233
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:55:37 +0000 (UTC)
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:15::18) by BJXPR01MB0485.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:15::22) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Thu, 17 Dec
- 2026 18:55:29 +0000
-Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
- ([fe80::88f8:86eb:a080:3eca]) by
- BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:55:29 +0000
-From: Joshua Yeong <joshua.yeong@starfivetech.com>
+ smtp.remote-ip="2a01:111:f403:d101::"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:111:f403:d101::;
+ helo=bn8pr05cu002.outbound.protection.outlook.com;
+ envelope-from=andres.cera@hotmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=hotmail.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256
+ header.s=selector1 header.b=I3CcijCh
+Received: from BN8PR05CU002.outbound.protection.outlook.com
+ (mail-eastus2azolkn190110000.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:d101::])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 9AA378223A
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:58:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mEPfk6X7hrNFABxJkWZ/nZU2ueAovrT6rcz2klyCTPw=;
+ b=I3CcijChuRY48V+GP28DGiQ0yUfw2rYuwKpY9BPRXb2yodi2fmDusBMcM0S2Jwn9YYfiYfK4HGLN1hI4NCnEpA0uCPHoMrBgbIMYdiON4SZR1sTTLdxekB5XAaF2QvjJM8rtVJh1UzaCvxze4CKoS4swNtYZMJB3BZMJqgXROusZEiPXIa4mGHVaTeNEmYpIGKyPmnQRGxghvjcRr8AfrqsI8Bf62JUJdSZ40CefvXlz71moY0Bl9NW+qXMkt6VAuQupcioqOBMnBDYDL9Xhbix0gVQYrd/mr7memONLeuuTPc2Rt3rHc7I16lA0GTWUHDGw9ACxum3RHvAlO0RVAg==
+Received: from BL0PR07MB4132.namprd07.prod.outlook.com (2603:10b6:207:4e::18)
+ by SA1PR07MB11896.namprd07.prod.outlook.com (2603:10b6:806:4bf::8)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 18:58:04 +0000
+Received: from BL0PR07MB4132.namprd07.prod.outlook.com
+ ([fe80::5e1d:b6c6:8df0:42aa]) by BL0PR07MB4132.namprd07.prod.outlook.com
+ ([fe80::5e1d:b6c6:8df0:42aa%6]) with mapi id 15.21.0731.005; Thu, 17 Dec 2026
+ 18:58:02 +0000
+From: Andres Cera <Andres.cera@hotmail.com>
 To: u-boot@lists.u-boot-project.org
-Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
- n-francis@ti.com, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 1/3] ufs: Add RPMB access
-Date: Fri, 18 Dec 2026 02:55:11 +0800
-Message-ID: <20261217185513.974253-2-joshua.yeong@starfivetech.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261217185513.974253-1-joshua.yeong@starfivetech.com>
-References: <20261217185513.974253-1-joshua.yeong@starfivetech.com>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Marek Vasut <marek.vasut+usb@mailbox.org>, Tom Rini <trini@konsulko.com>,
+ Peng Fan <peng.fan@nxp.com>, Eugen Hristev <ehristev@kernel.org>,
+ Jonas Karlman <jonas@kwiboo.se>, Quentin Schulz <u-boot@0leil.net>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Subject: [PATCH v2 0/5] usb: tcpm: Fix USB PD negotiation issues and restore
+ early PD on ROCK 5B+
+Date: Thu, 17 Dec 2026 13:57:53 -0500
+Message-ID: <BL0PR07MB4132D83AE2D5E20D921034B3FB5D2@BL0PR07MB4132.namprd07.prod.outlook.com>
+X-Mailer: git-send-email 2.56.1
+X-Change-ID: 20261216-fix-tcpm-pd-loss-main-66b1e8c5171f
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: NT0PR01CA0026.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:c::21) To BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:15::18)
+X-ClientProxiedBy: LV3P220CA0076.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:408:2c5::20) To BL0PR07MB4132.namprd07.prod.outlook.com
+ (2603:10b6:207:4e::18)
+X-Microsoft-Original-Message-ID: <20261217185758.4192041-1-Andres.cera@hotmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-MS-Exchange-MessageSentRepresentingType: 1
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0485:EE_
-X-MS-Office365-Filtering-Correlation-Id: 62a4f489-55d8-4a1b-7ba4-08df5c6f519b
-X-MS-Exchange-SenderADCheck: 1
+X-MS-TrafficTypeDiagnostic: BL0PR07MB4132:EE_|SA1PR07MB11896:EE_
+X-MS-Office365-Filtering-Correlation-Id: d9d5e323-f952-4146-f43f-08df5c6faca1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|52116014|376014|22082099003|18002099003|38350700014|10067099003|261026140227099003|56012099006|261028144727099003|261026130827099003|261026121527099003|261026135527099003|261102123227099003|261022115727099003|261021130227099003|261022075727099003|261021135927099003|261022105027099003|261022113327099003|261021121427099003|261021133027099003|6133799003|261009223027099003|261021123027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: uGSDiEXx545e3FE5b+NfEaMEexOpM6cb21lzO0oELOd9Hj6gIGEd+9++Q3Jo6jlY8KH2Uzu2wZJeb/Bfk5Abu4DAbFmpk7aFqUjF/1PKCAsyWtbfPt87+eIVPvvMk+lCfwdAjZDehkmroKJ3uzywgc3MCHX9suNbn5J3sIh4E1Srl+cVaVxhATo7wQm60bp4H8Y97QchAoB0ssWLwZ6Kudoa1zWuAd2KX5XL5GINEPFtndhuRRre2eQZTr/dA+s4KLmU41+bxSGvnrQ8hOHcoQ5o5IINChLhQ2MLyCkZt4g9yf5+Bi4YrgAbDB7rInktzxEHlKQblBuaB5Od2GoWt78Jfi8+0y4F+n+khqn/ZUnSM/n1jV3Mg3G/BtduKLcikwiw9sqvG8SDM40L55bZZaQCbdw5R+BNmWW4Ijdmc3n2D490c11/iQoXG7mYy76gpXhAbsYytR+sF/oIBGcfN9GqGeeiV3jSoEURlsrt+updT6Ue9p4PnSamlzKwt+qNqFkYa/wohYwG8OWznSj/jwMPWKOGBIKjit60T10JGKG3Dd/YQiXhSIRn8Lq87PHJ
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
- CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(261026140227099003)(56012099006)(261028144727099003)(261026130827099003)(261026121527099003)(261026135527099003)(261102123227099003)(261022115727099003)(261021130227099003)(261022075727099003)(261021135927099003)(261022105027099003)(261022113327099003)(261021121427099003)(261021133027099003)(6133799003)(261009223027099003)(261021123027099003)(3023799007);
- DIR:OUT; SFP:1102; 
+ ARA:14566002|41001999006|24021099003|25010399006|12121999013|6090799003|25031999004|260925184616899003|5062599005|4140399003|19110799012|15080799012|23021999003|5072599009|8060799015|12091999003|52005399003|40105399003|56899033|440099028|3412199025;
+X-Microsoft-Antispam-Message-Info: =?utf-8?B?WVVvTlhvN3pWR0xBcUhYbGhxOW9mNkdnNkFhZkhXYVlsL1h2VGQvQ1MrdnZP?=
+ =?utf-8?B?dTdKT01lYlZWQUxndkZtbjZBc3U2ZmRlU1FuSW9aQUxPQjNPUGVReUFkQ080?=
+ =?utf-8?B?QkxYYkhBMXFYUnJrWE0xYmNOQkRqdlhiSXgvbU5QUFJWNk5ZK2RWeHdIT2RQ?=
+ =?utf-8?B?TzF5d044VVc1RzlVcEFNb2FKM0hDQ0tiR3l1MTBUVnhhV3hVRERSeUZOUjl5?=
+ =?utf-8?B?V2lsZ0REY0E1UG81NWhGTS9XZDROU0VkNytWWWlEdHZScUJsaEJPYTBBVTZQ?=
+ =?utf-8?B?RnZ4VkgxazFRWTlmaTFKc3BTdC84ZGRhYWdlK0p6Rmt5bzdNRmxnOVRPUGox?=
+ =?utf-8?B?UzlkL1ljQTZORmgzK0xFOVR4dlhmaHFsZjVnYzZiRENMcTQ1TCtMM2tucFRw?=
+ =?utf-8?B?elFKTFhaZVMzMzltR1IvbUo2M1Nody8xaUNNdkxOMWNURGNMSUFPOGpCNnly?=
+ =?utf-8?B?WFg4YVQ0NlowemwzMENCNUdkWlZaZ1g3a2o1RVRqd0d0SDJsTWZKS2tYZUoy?=
+ =?utf-8?B?a2tFZmJWNitKeFBUTEhXSytTRUJQTDl1SGVOWlZSTU84NzdYZ1hYUFlOK2k1?=
+ =?utf-8?B?QkdSRlpxL3NUV0hpL2l1WlZ1VU83TFdabk9OWWFoalJTNk03TDk2OHEvUVgx?=
+ =?utf-8?B?aDgxcmp0Rk5hTjFZckd5QWU1cVE1RTZOK01YdjA2RERBTUdsbXpQbmVOQW5w?=
+ =?utf-8?B?ZjZCdUhlTkNpdTkxQUVvUERPc3FwaXNINUpKUnVhZy9keU1KU3VyeDJGSGc1?=
+ =?utf-8?B?cjNBUXd4d2R5UGI5bGw3UFl4eWJqR3p3QlBmWFRScGh2TDdQZC9USm1SRXhT?=
+ =?utf-8?B?RFlvdmhLRE1FRUNHbGMvOUV5QVVZTWc4bVN3TmhTS3lHdHhlY3puLzJybzdV?=
+ =?utf-8?B?WEZNekhNTnBhRmNDQ2ovcXVYazBuT2FBTDlOWnlZVWN3YzNCQzVQb3V5Mmk0?=
+ =?utf-8?B?ZVppV25mWms2MG01aDMwelJSdTg1QlFyV2ZIT1ZNcGM5MEs2MXlpZzYwSEl4?=
+ =?utf-8?B?MzVHdlVhenlrMllRRklJY2pOZi9JcFBrVHQ3UDRjUlVnUTRULzNQclRNUVg3?=
+ =?utf-8?B?M0xBWFVKbTloU3JNekRrbVlVdlJ1VXE1bjJIeVpZOWFTRDZnL3krdEd5ZlBi?=
+ =?utf-8?B?OGZoRmtSbkZoY09ZRS9rK3hIb0RiMzh0Q2tlY1Vabzc4Z1hzdUNuWVNYUkVT?=
+ =?utf-8?B?VUJsdkhmL2RlT25QMllGcCtPclVZV1JYNFkvVlRaMDQ1a0IyemRyN3cxN3g3?=
+ =?utf-8?B?dDVBSWtuQnQ2M3hvQlE3NVRxeTdJVFBxbzlCckFFQ3JLbWtyKzRTVDNid3dU?=
+ =?utf-8?B?MkJRamJBTnVteWpyYjdKRTdXUTBjODRKUjJiOWpiTnRkZHFmTEsvVkx2MW11?=
+ =?utf-8?B?MEFyRUwrZ0tUWktsb3o5czJoR1NtbTdEUFllSFVHZVdsNkQ0b2I2RzZWTWNN?=
+ =?utf-8?B?cFB2bkljOWpNZUxtc3EzN0hxRHpCakZpZjlIaURRK0E5bStneGlHc1Nxc2ZU?=
+ =?utf-8?Q?pR0Ej9YIyWyVgK1Diarv8yHawbR?=
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?JuL/OZBUl5eT8JjMpaWUFnWJ6laAZOTB/y0oI1dO/qQSKN1KxNVbk3X76moJ?=
- =?us-ascii?Q?V0O6tCfp3ELMWhGMJ2Gbhm36PHD9ZqDm5sXM1udYdPW47Hd9MUJeb2pl8T0q?=
- =?us-ascii?Q?zfDYjUvWlkR+xKyx30Msq1IT3XnCSW23/RpZFHV1+JRX6IFtn602UpuiWq3O?=
- =?us-ascii?Q?Ly/go2HBAbzIy+MNQ/EQKm1uAHQzQaDt6t83ZGxeYEuFzk8S6DOyxH0B7MxL?=
- =?us-ascii?Q?hIquNzcHixBvfHc3BIm5GHixNKVMDcMe+j1fvGLaai7NS637DGglt4IHqpkU?=
- =?us-ascii?Q?a+w4000DjUFpSRPztkshaTiiZVHbpjHQ2K/vnG/s2tZBJcvao7HnJftWiUEB?=
- =?us-ascii?Q?nr/ZA+cKOT4aBqbIZNlArV91l8TurqthcmnVXcjxVRIFQ3Qt+6BxmN8bvOTW?=
- =?us-ascii?Q?5Djy1DkwgQyASi+yytvrpa0Gp/VaPM4Ufsj7z5/obrE1WuO9TWiwNGowents?=
- =?us-ascii?Q?yca78bLQydekbN1LbShHDsFgZtRcvGLn0obw84r9F+1v7HaCcXjQH9X5S2hk?=
- =?us-ascii?Q?cgLBr2rycae/j+NoTiqwMI/nUtdurBfLUnkoO4iBFGvAwenaWvSs/sBd3uI/?=
- =?us-ascii?Q?MXfZyGO6IU4ZR6zAsXDSrnf5tn5cgPySXInbWp3g9v+qQRsijSVSC4WpMY4o?=
- =?us-ascii?Q?QNpeXq5kaq9TBt9nCwKjGe3geRzoYqIPD3KGeauSUSrZ1tART073kAl2Ox3D?=
- =?us-ascii?Q?QrpIDxnbeBD/0tgcnAC57Ma2NnhYh68to1gn29dHcc0UiQh9gYP5rp8uglN2?=
- =?us-ascii?Q?GXHNWXu/lO4D8JVGTDqozRvyNRE+DsYzHUFFcvGVVKy1+lGDFz8N9aVUa9mC?=
- =?us-ascii?Q?O+LI7v1HUTy2cA/V5bYuGt8q6Zyxs8htm8oXWVrdBcGVTio3Gk6p/AE9R3gJ?=
- =?us-ascii?Q?4WE7J7krRrrMFmEU/ieECLoePaCSAXnKjuioDF3lLat1rATespMAj0iS+JOg?=
- =?us-ascii?Q?zPT6mG6C1GUa5iwl3YP4vTvif8Zlmet0PrI4qEmwAM5nLJYfkbRd/XtuzpC7?=
- =?us-ascii?Q?ZLSDujdOhyagMXnRJ6nElnQDTAGE55jGqaLytj43VSkjHoZog5b5XPw8KkXJ?=
- =?us-ascii?Q?OsPyaFvTt1RvZ1wfPkicHbw14tmnprn+NUy9EeXMGVIVb9QKpE5ZG1lyUCXp?=
- =?us-ascii?Q?PYp23Hair1kLug+CJI+KBGGnQbOryYy19cD5rSpcTvQEIsmas4DrkCNK++90?=
- =?us-ascii?Q?/avCvHkRgUh3SLVy9ZYYwkfn67PzTv5Eyz6tnk7izLjIAIUY5WK/U+OP9+JI?=
- =?us-ascii?Q?MKZvFfoHwK/bR8+yrukbG2Ef3TwC/48MuZaCM91hwkWvj3cfuNGws+20pBmQ?=
- =?us-ascii?Q?PlooyVwgU7l0UI56DxcTIJp1P6Ms++u5KJerME6dYk2j7WQzWO634gqqPXIF?=
- =?us-ascii?Q?nD/5xdGSUEgIApNxyVkJIWlsr6kFQ7yzOuAvW/Iif/7ZZkExzzPsnzbm5UWw?=
- =?us-ascii?Q?wba9SQgf+hLfF0Gjggx+vgjzAYe6CbEZlVZnjWYCXXQeuADk9Piy7meOlio3?=
- =?us-ascii?Q?yBpx5o3Lqv+KKYTSP9omo+96FNbqRjuybbk7gc4qA8dJARepnQaBCNm8BTIB?=
- =?us-ascii?Q?t1Zd4HumOQHgtxWQorGILMsI8k4r5Tcl0Q5VxJEaZ48aWkUgaLFGir/LiOwR?=
- =?us-ascii?Q?HnYghc2MZm/lPeOYTZoQjO+nq2Yl+Go2jLNMItIIskoruud8T/fgXEpwlYGS?=
- =?us-ascii?Q?sgyJoM8kSPIQmi8CI75guVyszLQZLgXCClPdB4BiO5kXmiei6vWdKeaNy0IY?=
- =?us-ascii?Q?GC4AW4cxY2g630X5YPLAySJmVlV5ytQ=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 62a4f489-55d8-4a1b-7ba4-08df5c6f519b
-X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?aEpoL1ZIMDM4RldXd2RyRXRFRlgwdzJ5aTd2Q2MraEJDdjRsU0NYQWJHUllK?=
+ =?utf-8?B?K1NvQjNoSC9rTkdYeEZxMUNzQUFrUURjaEY3YmNBWlc5amRmU2FIbnhRYk90?=
+ =?utf-8?B?S1pSMjRjVGZKVEtXRjlsSk9za1lIWUlmNnFPWjU4dVg5UWlZWllGdXUvL0RL?=
+ =?utf-8?B?eHNsOEZUUTY5QmwvSFZvb0l0cldrYkNtWjlHanJCVGNHS2ZDUmRzL09wRE1w?=
+ =?utf-8?B?TkRqOG1sWjg3L3B4KytTUjFIVzY2QWxLSDUyekpZNTF6MFc1SVVCM214QjlJ?=
+ =?utf-8?B?cWZseXkyTXZnV0E0RkZNcGxOZ3dTbWdQUldtMVFjeWEzSmc1TlR6UFFENjd1?=
+ =?utf-8?B?SlFFWW5jbWdIbE4rS3NrM1RDdUR2MnUxbktFUThvWk9NdTBlaXZqNEpXTm5z?=
+ =?utf-8?B?b0M2eHV6U1gvb1JZVGs2ZDdMYjUyNnI4TFpUQmNBMnVhRXlJVDAvQ1FPWjVT?=
+ =?utf-8?B?OEdnczhIam8rTXJxK2ZXd1pLMlNEMkQ5M29NbVB1TitiOGFmODlHdlBqb1Uy?=
+ =?utf-8?B?SzZHZU1OYkR5YktqMTVaR1dZTGlodHVTRmE0dWk5T2FoVkNrUVVnSUdubXNn?=
+ =?utf-8?B?RVNsc3pyaFVRNk8rS3kvajJvcUNqMW8rMW5IZ2tRLzh1eFRYYkpLT1FyRTha?=
+ =?utf-8?B?cWV1YnBLelJOQkFmSE1EdURUdTdRQWJPMFlPdy9pSkZxS1dnVWNnT05TYzEy?=
+ =?utf-8?B?M2daZkRsK0NzWE5pbFg1WGpRTFV0d2dzZ21hWWtobC9rVWk2Rmo5V2c0REV0?=
+ =?utf-8?B?YUVjczdkWURqeDU5RFgxMEw2dUJYcmNJVE9LVmRYcEpIazdpUDN2U3ZJTm95?=
+ =?utf-8?B?UkNIWkVHZ1V1NHJBSkkzc0pJN0tGVHJickNjWXR3SzUybTRRMk0yTm0wdzZr?=
+ =?utf-8?B?SDhYdFZ2SDBCc2lLSEV3bkxWeVRHVFNRUHBWOS9vdVJjRkdiN2EzbzVoRmla?=
+ =?utf-8?B?amp1Vm5pRDdPZmRKTEI2T0FXZTJJM2M3eDd3SnN1b3lHSUFtK1Rxc2FhRGp1?=
+ =?utf-8?B?U3QwVkpPRC9KdUlZU0RSSDNpaTArVmNzUkVTbTJsckd3WmViSTJwblhYOEJy?=
+ =?utf-8?B?M3V2SGo1TDB6dSsrUEpxNnp1bExSYS83Y2ZaOGlqVTZIRUgxYkZnSHFIRHpY?=
+ =?utf-8?B?YzF3TWtIZW0yek9ZU1RYa2toMm5oYUtYVUJWQjNHOWpCamVlY1BCSXpXS2dC?=
+ =?utf-8?B?Q2d4T2V2L0JHQ1ZPcGZUZlgya2RkTDdFeW8vemtYcldwZVRlL2ZOaVgwTlNR?=
+ =?utf-8?B?YktkMDhJOXFsWVhkN0VaMXp3YVNZMDNSRXIxUURsL1MrNmNsNXBhM3RXRWtF?=
+ =?utf-8?B?alVITmlkc3ZXdXdrMjhlRDBrc284b3AxdXFsTGVNK1BYR1pRaUV5eHUxYmRN?=
+ =?utf-8?B?cHNra1hqL2hTTGROOS9KSXVhdzl6WU0ycTF5Y3ZyZjcyVEEzR05NdXFuazdF?=
+ =?utf-8?B?YVBTS01SeUhIblJUT3FJRVFzQTV3UE5kNTIzKzBqSDVPQklzUnFXYnRDV0FO?=
+ =?utf-8?B?UGk3Wk4rZ0hJT3lqcXQ5Mi8rMWRNdSsrZ1hRNmZuREdmOUFkSzlWQThOcldr?=
+ =?utf-8?B?Wm1lc0ZKWGFCalc2R1pWYW5rT3NwMjZYRlBCcVMzMHZzMDYwVUFlL3NLTHBa?=
+ =?utf-8?B?RU5RSEh3STg3b2Z3SUNONVBVRmZ2Ymlzc1VMTmoxT0t3VEZ0Y1NDaGxlVTE0?=
+ =?utf-8?B?aEpQd3NLUjBxT1dmLzN2ZjV3S2lvazhZeW1KM2U5NTc5ckdjS1g4T0Irczgx?=
+ =?utf-8?B?YlVDWGdKVUhZSVFXTm1UNi8rMkMwbE5CZ2V0cFVzcmVhd3Q4WkVubldaVUZ4?=
+ =?utf-8?B?K3lLY0FxczRzYXJja0dodHlVbzVNUFZzZHViQjZnMWZwa21tck9LbTE1Ujhx?=
+ =?utf-8?Q?0Shgrnd+YKgsN?=
+X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-13ed7.templateTenant
+X-MS-Exchange-CrossTenant-Network-Message-Id: d9d5e323-f952-4146-f43f-08df5c6faca1
+X-MS-Exchange-CrossTenant-AuthSource: BL0PR07MB4132.namprd07.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:55:29.2961 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:58:02.4704 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Sjshb8q15te3Ukn3AV4rYZKbqZbTxgXK63yTkpuTfx15zEPIsuEf24jR7rc0894F7mPXZERSTCsL/nDGQPAaLWJgJdRvdkb6vAXPyfCW6/Q=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0485
+X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
+X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR07MB11896
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -182,926 +212,139 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A UFS device's replay protected memory block is reached through the
-RPMB well-known logical unit with SECURITY PROTOCOL IN and OUT, in
-frames authenticated with HMAC-SHA256. Add that access for the four
-RPMB regions:
+This series fixes four USB Power Delivery (PD) issues in U-Boot's
+shared drivers and restores early PD negotiation on the ROCK 5B+.
 
-- ufs_rpmb_read() and ufs_rpmb_write() move 256-byte blocks. A write
-  signs each frame with the key; a read checks the MAC only when it is
-  given the key.
-- ufs_write_rpmb_key() programs a region's authentication key, and
-  fails with -EEXIST if the region already has one.
-- ufs_create_rpmb_lu() and ufs_remove_rpmb_lu() enable or disable
-  region 1-3 in configuration descriptor 0 and set its size, in
-  128 KiB units.
+Patches 1, 2 and 4 fix the FUSB302 driver. Patch 3 fixes the common
+Type-C Port Manager (TCPM) state machine. These issues can affect
+other boards using the same code paths. I tested the series on a
+ROCK 5B+ powered solely through its front USB-C port, where a PD
+Hard Reset can interrupt power to the board.
 
-Probe now also reads the RPMB unit descriptor, for the enabled regions
-and their sizes, and sends TEST UNIT READY to the RPMB unit until it
-succeeds, for up to a second, so that the first RPMB request after
-power-on does not fail on a unit attention. Either failing fails the
-probe. ufs_list_lus() lists the regions too.
+When VBUS stays on across reset, the sink can send Soft_Reset and
+receive Accept and Source_Capabilities close together. Patches 1 and
+2 keep the acknowledged offer in the FIFO and drain it even if the
+interrupt bits coalesce. Patch 3 keeps a queued reply from starting
+a nested transmit while the first one is still pending.
 
-Add the two opcodes to scsi.h.
+Patch 4 came out of investigating an intermittent restart that I
+still saw with patches 1-3 applied. The sink abandoned a Request
+and sent a Hard Reset. On the bench I reproduced that sequence when
+the FUSB302 reported an open CC pin during PD traffic. Recheck the
+level once the line is quiet instead of acting on that sample.
 
-Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
+Only patch 5 is board-specific. The ROCK 5B+ inherits a dual power
+role with a sink preference. TCPM only requests automatic probing
+for a port configured as a sink, so that preference alone does not
+start PD negotiation at boot.
+
+Patch 5 sets the power role to sink in the ROCK 5B+ U-Boot device
+tree so the board can negotiate power before handoff to Linux. It
+keeps the dual USB data role and leaves the OS device tree unchanged.
+Please take the driver fixes first: enabling the sink path alone
+exposed the message loss on every warm reset in the comparison below.
+
+This series supersedes v1. Please apply it in place of v1, not on
+top of it.
+
+Changes in v2:
+  - Patches 1-3 unchanged.
+  - Add the CC recheck and the ROCK 5B+ U-Boot override.
+  - Add control runs, the CC reproduction and untraced handoff tests.
+
+v1 Message-ID:
+<BL0PR07MB4132C1A0A1BF2CB89289D386FB5D2@BL0PR07MB4132.namprd07.prod.outlook.com>
+
+Testing
+-------
+
+One ROCK 5B+, one charger and cable, front power only. The charger
+stayed on across resets. An extra restart means another DDR banner
+before the U-Boot prompt. The first comparisons used serial tracing.
+
+Armbian v2026.04, already configured as a sink:
+
+As reported in v1, two of eight early front-powered boots restarted
+before handoff. Those boots did not record the CC level, so I cannot
+attribute them to the same cause. In a separate traced control, 15
+charger power cycles and 15 hand plug-ins all reached the prompt.
+
+Warm resets from the U-Boot prompt:
+
+  Configuration                              Extra restarts
+  No fixes                                      30/30
+  Peng Fan's 78d5f8cb only                       15/15
+  78d5f8cb plus patches 1-2                       1/15
+  78d5f8cb plus patches 1-3                       0/60
+
+All 60 runs with patches 1-3 negotiated 9 V. In a separate set of
+10 system-initiated warm reboots with the same fixes, one restarted
+before handoff. The trace showed SNK_UNATTACHED 645 us after Request
+completion, then HARD_RESET_SEND. It did not record STATUS0.
+
+Upstream v2027.01-rc4:
+
+  Configuration                              Extra restarts
+  Stock dual power role, no PD events              0/15
+  Sink override only                              15/15
+  Sink override plus patches 1-3                    0/15
+
+The stock run did not exercise early PD negotiation. With patches
+1-3 and the override, all 15 runs negotiated 9 V.
+
+With the sink override and patches 1-3, I then buffered CC samples
+until the end of negotiation. All 30 resets with PD 3.0 replies and
+all 30 with PD 2.0 replies reached 9 V. In each group two resets
+went back to SNK_ATTACH_WAIT after Soft_Reset. Ignoring busy samples
+avoided that extra attachment check in 30 PD 2.0 runs.
+
+To reproduce the CC issue, I delayed the first poll after Request
+by 243 us and stopped at HARD_RESET_SEND before transmitting it.
+The FUSB302 readings were real, not injected. These are separate
+diagnostic runs, not an estimate of the failure rate.
+
+  Sink with patches 1-3         22/23 at 9 V, one reset decision
+  Ignore busy samples only      23/23 at 9 V
+  Recheck as in patch 4         23/23 at 9 V
+
+The control also entered SNK_UNATTACHED 645 us after Request
+completion. With the same eight STATUS0 readings, including 0xd0
+during the Request, patch 4 kept the connection and reached 9 V.
+
+The host model passed all four focused cases with patch 4: a
+transient open, a quiet disconnect, and a disconnect during activity
+with and without a second interrupt. Physical removal was not tested.
+
+Finally, I tested all five patches on v2027.01-rc4 with no PD trace,
+added delay or reset inhibition. At the U-Boot prompt, all 10 resets
+reported 9 V and 2.23 A. In a separate 10 warm reboots initiated from
+Linux, U-Boot handed off to Linux on the first attempt in all 10.
+
+Signed-off-by: Andres Cera <Andres.cera@hotmail.com>
 ---
- drivers/ufs/ufs-uclass.c | 628 +++++++++++++++++++++++++++++++++++++++
- drivers/ufs/ufs.h        |  63 ++++
- include/scsi.h           |   2 +
- include/ufs.h            |  78 +++++
- 4 files changed, 771 insertions(+)
+Andres Cera (5):
+      usb: tcpm: fusb302: Preserve queued data on RX re-enable
+      usb: tcpm: fusb302: Service RX by FIFO status
+      usb: tcpm: Do not run the state machine from within itself
+      usb: tcpm: fusb302: Recheck the CC level after PD activity
+      arm: dts: rockchip: Restore early PD negotiation on ROCK 5B+
 
-diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index f446ddcff5a..0a5ac9f4f13 100644
---- a/drivers/ufs/ufs-uclass.c
-+++ b/drivers/ufs/ufs-uclass.c
-@@ -11,6 +11,7 @@
- #include <bouncebuf.h>
- #include <charset.h>
- #include <clk.h>
-+#include <cyclic.h>
- #include <dm.h>
- #include <log.h>
- #include <dm/device_compat.h>
-@@ -28,6 +29,7 @@
- #include <linux/bitops.h>
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
-+#include <u-boot/sha256.h>
- 
- #include "ufs.h"
- 
-@@ -65,6 +67,15 @@
- 
- #define UFS_BOOT_LUN_ID_MASK 0x3
- 
-+#define SHA256_BLOCK_SIZE	64
-+#define UFS_RPMB_SZ_MAC		32
-+#define UFS_RPMB_BLK_SIZE	256
-+#define UFS_RPMB_LUN_ID		0xC4
-+#define UFS_RPMB_HMAC_DATA_LEN  284
-+#define UFS_JEDEC_SEC_PROTOCOL_ID 0xEC
-+#define UFS_RPMB_MAX_BLK_CNT	128
-+#define UFS_RPMB_MIN_BLK_SZ_KB  128
-+
- static inline bool ufshcd_is_hba_active(struct ufs_hba *hba);
- static inline void ufshcd_hba_stop(struct ufs_hba *hba);
- static int ufshcd_hba_enable(struct ufs_hba *hba);
-@@ -1772,6 +1783,252 @@ static int ufshcd_read_unit_desc(struct ufs_hba *hba, u8 *buf, u32 size, u8 lun)
- 	return ufshcd_read_desc(hba, QUERY_DESC_IDN_UNIT, lun, buf, size);
- }
- 
-+static void ufs_rpmb_prepare_security_out(struct scsi_cmd *pccb, u8 region,
-+					  struct ufs_rpmb_frame *frame, u32 blk)
-+{
-+	memset(pccb, 0, sizeof(*pccb));
-+	pccb->cmd[0] = SCSI_SECURITY_PROTOCOL_OUT;
-+	pccb->cmd[1] = UFS_JEDEC_SEC_PROTOCOL_ID;
-+	pccb->cmd[2] = region;
-+	pccb->cmd[3] = 1;
-+	put_unaligned_be32(blk * 512, &pccb->cmd[6]);
-+	pccb->cmdlen = 12;
-+	pccb->lun = UFS_RPMB_LUN_ID;
-+	pccb->pdata = (uint8_t *)frame;
-+	pccb->datalen = sizeof(struct ufs_rpmb_frame);
-+	pccb->dma_dir = DMA_TO_DEVICE;
-+}
-+
-+static void ufs_rpmb_prepare_security_in(struct scsi_cmd *pccb, u8 region,
-+					 struct ufs_rpmb_frame *frame)
-+{
-+	memset(pccb, 0, sizeof(*pccb));
-+	pccb->cmd[0] = SCSI_SECURITY_PROTOCOL_IN;
-+	pccb->cmd[1] = UFS_JEDEC_SEC_PROTOCOL_ID;
-+	pccb->cmd[2] = region;
-+	pccb->cmd[3] = 1;
-+	pccb->cmd[8] = 2;
-+	pccb->cmdlen = 12;
-+	pccb->lun = UFS_RPMB_LUN_ID;
-+	pccb->pdata = (uint8_t *)frame;
-+	pccb->datalen = sizeof(struct ufs_rpmb_frame);
-+	pccb->dma_dir = DMA_FROM_DEVICE;
-+}
-+
-+static int ufs_rpmb_read_counter(struct udevice *scsi_dev, u8 region,
-+				 struct ufs_rpmb_frame *rpmb_frame, u32 *counter)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_GET_WRITE_COUNTER);
-+	ufs_rpmb_prepare_security_out(pccb, region, rpmb_frame, 0);
-+	pccb->cmd[8] = 2;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, region, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	*counter = rpmb_frame->write_counter;
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
-+}
-+
-+static void ufs_rpmb_hmac(u8 *key, u8 *buff, int len, u8 *output)
-+{
-+	sha256_context ctx;
-+	int i;
-+	u8 k_ipad[SHA256_BLOCK_SIZE];
-+	u8 k_opad[SHA256_BLOCK_SIZE];
-+
-+	sha256_starts(&ctx);
-+
-+	/*
-+	 * According to RFC 4634, the HMAC transform looks like:
-+	 * SHA(K XOR opad, SHA(K XOR ipad, text))
-+	 *
-+	 * where K is an n byte key.
-+	 * ipad is the byte 0x36 repeated blocksize times
-+	 * opad is the byte 0x5c repeated blocksize times
-+	 * and text is the data being protected.
-+	 */
-+
-+	for (i = 0; i < UFS_RPMB_SZ_MAC; i++) {
-+		k_ipad[i] = key[i] ^ 0x36;
-+		k_opad[i] = key[i] ^ 0x5c;
-+	}
-+	/* remaining pad bytes are '\0' XOR'd with ipad and opad values */
-+	for ( ; i < SHA256_BLOCK_SIZE; i++) {
-+		k_ipad[i] = 0x36;
-+		k_opad[i] = 0x5c;
-+	}
-+	sha256_update(&ctx, k_ipad, SHA256_BLOCK_SIZE);
-+	sha256_update(&ctx, buff, len);
-+	sha256_finish(&ctx, output);
-+
-+	/* Init context for second pass */
-+	sha256_starts(&ctx);
-+
-+	/* start with outer pad */
-+	sha256_update(&ctx, k_opad, SHA256_BLOCK_SIZE);
-+
-+	/* then results of 1st hash */
-+	sha256_update(&ctx, output, UFS_RPMB_SZ_MAC);
-+
-+	/* finish up 2nd pass */
-+	sha256_finish(&ctx, output);
-+}
-+
-+static int ufs_rpmb_blk_read(struct udevice *scsi_dev, u8 region,
-+			     struct ufs_rpmb_frame *rpmb_frame,
-+			     u16 lba, u16 blkcnt)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->address = cpu_to_be16(lba);
-+	rpmb_frame->block_count = cpu_to_be16(blkcnt);
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_READ_DATA);
-+	rpmb_frame->write_counter = 0;
-+	memset(rpmb_frame->mac_key, 0, 32);
-+
-+	ufs_rpmb_prepare_security_out(pccb, region, rpmb_frame, blkcnt);
-+	pccb->datalen = 512 * blkcnt;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, region, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
-+}
-+
-+static int ufs_rpmb_blk_write(struct udevice *scsi_dev, u8 region,
-+			      struct ufs_rpmb_frame *rpmb_frame,
-+			      u16 lba, u16 blkcnt, u8 *key_addr)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->address = cpu_to_be16(lba);
-+	rpmb_frame->block_count = cpu_to_be16(blkcnt);
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_WRITE_DATA);
-+
-+	/* HMAC-SHA256 */
-+	ufs_rpmb_hmac(key_addr, rpmb_frame->data, UFS_RPMB_HMAC_DATA_LEN, rpmb_frame->mac_key);
-+
-+	ufs_rpmb_prepare_security_out(pccb, region, rpmb_frame, blkcnt);
-+	pccb->datalen = 512 * blkcnt;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	memset((uint8_t *)rpmb_frame, 0, sizeof(*rpmb_frame));
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_RESULT_READ);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, region, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
-+}
-+
-+static int ufs_rpmb_verify_size(struct udevice *ufs_dev, u8 region, u32 lba, u32 blkcnt)
-+{
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+	u32 max_blk;
-+	u32 region_size[4] = {
-+		hba->rpmb_region_0_size,
-+		hba->rpmb_region_1_size,
-+		hba->rpmb_region_2_size,
-+		hba->rpmb_region_3_size
-+	};
-+
-+	if (region >= ARRAY_SIZE(region_size))
-+		return -EINVAL;
-+
-+	max_blk = region_size[region] * 512;
-+	if (!blkcnt || lba >= max_blk || (max_blk - lba) < blkcnt) {
-+		dev_err(hba->dev, "Requested read/write area overbound\n");
-+		return -EPERM;
-+	}
-+
-+	return 0;
-+}
-+
-+static int ufs_rpmb_key_validation(struct udevice *scsi_dev, u8 region,
-+				   struct ufs_rpmb_frame *rpmb_frame)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_RESULT_READ);
-+	ufs_rpmb_prepare_security_out(pccb, region, rpmb_frame, 0);
-+	pccb->cmd[8] = 2;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+	ufs_rpmb_prepare_security_in(pccb, region, rpmb_frame);
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+out:
-+	kfree(pccb);
-+	return (ret) ? ret : be16_to_cpu(rpmb_frame->result);
-+}
-+
-+static int ufs_rpmb_key_program_request(struct udevice *scsi_dev, u8 region,
-+					struct ufs_rpmb_frame *rpmb_frame,
-+					u8 *key_addr)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb)
-+		return -ENOMEM;
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+	memset(rpmb_frame, 0, 512);
-+	memcpy(rpmb_frame->mac_key, key_addr, 32);
-+
-+	rpmb_frame->request_response = cpu_to_be16(RPMB_REQ_TYPE_PROGRAM_KEY);
-+	ufs_rpmb_prepare_security_out(pccb, region, rpmb_frame, 0);
-+	pccb->cmd[8] = 2;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+
-+	kfree(pccb);
-+	return ret;
-+}
-+
- /**
-  * ufshcd_read_string_desc - read string descriptor
-  *
-@@ -2011,6 +2268,35 @@ out:
- 	return err;
- }
- 
-+static int ufs_get_rpmb_unit_desc(struct ufs_hba *hba)
-+{
-+	int err;
-+	size_t buff_len;
-+	u8 *desc_buf;
-+
-+	buff_len = max_t(size_t, hba->desc_size.unit_desc,
-+			 QUERY_DESC_MAX_SIZE + 1);
-+	desc_buf = kmalloc(buff_len, GFP_KERNEL);
-+	if (!desc_buf)
-+		return -ENOMEM;
-+
-+	err = ufshcd_read_unit_desc(hba, desc_buf, hba->desc_size.unit_desc, UFS_RPMB_LUN_ID);
-+	if (err) {
-+		dev_err(hba->dev, "%s: Failed reading RPMB unit Desc. err = %d\n",
-+			__func__, err);
-+		goto out;
-+	}
-+
-+	hba->rpmb_region_en = desc_buf[RPMB_DESC_REGION_ENABLE] | 1;
-+	hba->rpmb_region_0_size = desc_buf[RPMB_DESC_REGION0_SIZE];
-+	hba->rpmb_region_1_size = desc_buf[RPMB_DESC_REGION1_SIZE];
-+	hba->rpmb_region_2_size = desc_buf[RPMB_DESC_REGION2_SIZE];
-+	hba->rpmb_region_3_size = desc_buf[RPMB_DESC_REGION3_SIZE];
-+out:
-+	kfree(desc_buf);
-+	return err;
-+}
-+
- /**
-  * ufshcd_get_max_pwr_mode - reads the max power mode negotiated with device
-  */
-@@ -2261,6 +2547,33 @@ void ufs_list_lus(struct udevice *ufs_dev)
- 		}
- 	}
- 
-+	/* RPMB LU */
-+	ufshcd_read_unit_desc(hba, desc_buf, hba->desc_size.unit_desc, UFS_RPMB_LUN_ID);
-+	if (desc_buf[RPMB_DESC_LU_ENABLE]) {
-+		u8 region_en = desc_buf[RPMB_DESC_REGION_ENABLE];
-+
-+		unsigned int size_kb = desc_buf[RPMB_DESC_REGION0_SIZE] * UFS_RPMB_MIN_BLK_SZ_KB;
-+		unsigned int size_mb_x100 = (size_kb * 100) / 1024;
-+
-+		printf("RPMB | %6u.%02u | Region 0\n",
-+		       size_mb_x100 / 100,
-+		       size_mb_x100 % 100);
-+
-+		for (idx = 1; idx < 4; idx++) {
-+			if (region_en & (1 << idx)) {
-+				size_kb = desc_buf[RPMB_DESC_REGION0_SIZE + idx] *
-+					  UFS_RPMB_MIN_BLK_SZ_KB;
-+				size_mb_x100 = (size_kb * 100) / 1024;
-+
-+				printf("RPMB | %6u.%02u | %s\n",
-+				       size_mb_x100 / 100,
-+				       size_mb_x100 % 100,
-+				       (idx == 1) ? "Region 1" :
-+				       (idx == 2) ? "Region 2" : "Region 3");
-+			}
-+		}
-+	}
-+
- 	printf("-----------------------------\n");
- 	printf("UFS unused size (exclude RPMB): %lld MB\n",
- 	       (unsigned long long)unused_size_mb);
-@@ -2388,6 +2701,304 @@ out:
- 	return ret;
- }
- 
-+int ufs_create_rpmb_lu(struct udevice *ufs_dev, u8 region, u32 size)
-+{
-+	int ret;
-+	size_t buff_len;
-+	u8 *desc_buf;
-+	int remain_size;
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+
-+	buff_len = max_t(size_t, hba->desc_size.conf_desc, QUERY_DESC_MAX_SIZE + 1);
-+	desc_buf = kmalloc(buff_len, GFP_KERNEL);
-+	if (!desc_buf)
-+		return -ENOMEM;
-+
-+	ret = ufshcd_read_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc, 0);
-+	if (ret)
-+		goto out;
-+
-+	if (region > 3) {
-+		dev_err(hba->dev, "Maximum value for RPMB region is 3\n");
-+		ret = -EPERM;
-+		goto out;
-+	}
-+
-+	/* RPMB Max size 16MB, 1 blk size 128kb. Max blk count 128 blks */
-+	remain_size = UFS_RPMB_MAX_BLK_CNT -
-+		      (desc_buf[CONF_DESC_RPMB_REGION1_SIZE] +
-+		       desc_buf[CONF_DESC_RPMB_REGION2_SIZE] +
-+		       desc_buf[CONF_DESC_RPMB_REGION3_SIZE]);
-+
-+	if (size > remain_size) {
-+		dev_err(hba->dev, "Requested size more than available size.\n");
-+		dev_err(hba->dev, "Total RPMB LU only 16MB\n");
-+		ret = -EPERM;
-+		goto out;
-+	}
-+
-+	desc_buf[CONF_DESC_CONF_DESC_CONTINUE] = 0;
-+	desc_buf[CONF_DESC_DESCR_ACCESS_EN] = 1;
-+	desc_buf[CONF_DESC_RPMB_REGION_EN] |= 1 << region;
-+	desc_buf[CONF_DESC_RPMB_REGION_EN + region] = size;
-+
-+	ret = ufshcd_write_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc);
-+	if (ret)
-+		goto out;
-+
-+	printf("RPMB region %d created successfully (%u MB)\n",
-+	       region, (size * UFS_RPMB_MIN_BLK_SZ_KB) / 1024);
-+
-+	ufs_get_rpmb_unit_desc(hba);
-+
-+out:
-+	kfree(desc_buf);
-+	return ret;
-+}
-+
-+int ufs_remove_rpmb_lu(struct udevice *ufs_dev, u8 region)
-+{
-+	int ret;
-+	size_t buff_len;
-+	u8 *desc_buf;
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+
-+	buff_len = max_t(size_t, hba->desc_size.conf_desc, QUERY_DESC_MAX_SIZE + 1);
-+	desc_buf = kmalloc(buff_len, GFP_KERNEL);
-+	if (!desc_buf)
-+		return -ENOMEM;
-+
-+	ret = ufshcd_read_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc, 0);
-+	if (ret)
-+		goto out;
-+
-+	if (region > 3) {
-+		dev_err(hba->dev, "Maximum value for RPMB region is 3\n");
-+		ret = -EPERM;
-+		goto out;
-+	}
-+
-+	desc_buf[CONF_DESC_CONF_DESC_CONTINUE] = 0;
-+	desc_buf[CONF_DESC_DESCR_ACCESS_EN] = 1;
-+	desc_buf[CONF_DESC_RPMB_REGION_EN] &= ~(1 << region);
-+	desc_buf[CONF_DESC_RPMB_REGION_EN + region] = 0;
-+
-+	ret = ufshcd_write_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc);
-+	if (ret)
-+		goto out;
-+
-+	ufs_get_rpmb_unit_desc(hba);
-+	printf("RPMB region %d removed successfully\n", region);
-+out:
-+	kfree(desc_buf);
-+	return ret;
-+}
-+
-+int ufs_rpmb_read(struct udevice *ufs_dev, u8 region, void *addr, u32 lba,
-+		  u32 blkcnt, u8 *key_addr)
-+{
-+	int ret = 0;
-+	struct udevice *scsi_dev;
-+	struct ufs_rpmb_frame *frame_buffer;
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return -ENODEV;
-+
-+	if (!(hba->rpmb_region_en & BIT(region))) {
-+		dev_err(hba->dev, "RPMB region %d is not enabled\n", region);
-+		return -EPERM;
-+	}
-+
-+	if (ufs_rpmb_verify_size(ufs_dev, region, lba, blkcnt))
-+		return -EPERM;
-+
-+	frame_buffer = kmalloc(sizeof(*frame_buffer), GFP_KERNEL);
-+	if (!frame_buffer)
-+		return -ENOMEM;
-+	memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+
-+	/* Check RPMB Key */
-+	ret = ufs_rpmb_read_counter(scsi_dev, region, frame_buffer, &frame_buffer->write_counter);
-+	if (ret == RPMB_AUTH_KEY_NOT_PROG) {
-+		dev_err(hba->dev, "Please perform RPMB key programming first\n");
-+		ret = -EPERM;
-+		goto out;
-+	}
-+
-+	do {
-+		schedule();
-+
-+		memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+		ret = ufs_rpmb_blk_read(scsi_dev, region, frame_buffer, lba, 1);
-+		if (ret) {
-+			dev_err(hba->dev, "RPMB read of block #%d failed %d\n",
-+				lba, ret);
-+			ret = -EINVAL;
-+			break;
-+		}
-+
-+		/* Check the HMAC if key is provided */
-+		if (key_addr) {
-+			u8 ret_hmac[UFS_RPMB_SZ_MAC];
-+
-+			ufs_rpmb_hmac(key_addr, frame_buffer->data,
-+				      UFS_RPMB_HMAC_DATA_LEN, ret_hmac);
-+			if (memcmp(ret_hmac, frame_buffer->mac_key, UFS_RPMB_SZ_MAC)) {
-+				dev_err(hba->dev, "MAC error on block #%d\n", lba);
-+				ret = -EBADMSG;
-+				break;
-+			}
-+		}
-+
-+		memcpy(addr, frame_buffer->data, UFS_RPMB_BLK_SIZE);
-+		addr += UFS_RPMB_BLK_SIZE;
-+		lba++;
-+		blkcnt--;
-+	} while (blkcnt != 0);
-+
-+out:
-+	kfree(frame_buffer);
-+	return ret;
-+}
-+
-+int ufs_rpmb_write(struct udevice *ufs_dev, u8 region, void *addr, u32 lba,
-+		   u32 blkcnt, u8 *key_addr)
-+{
-+	int ret = 0;
-+	struct udevice *scsi_dev;
-+	struct ufs_rpmb_frame *frame_buffer;
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return -ENODEV;
-+
-+	if (!(hba->rpmb_region_en & BIT(region))) {
-+		dev_err(hba->dev, "RPMB region %d is not enabled\n", region);
-+		return -EPERM;
-+	}
-+
-+	if (ufs_rpmb_verify_size(ufs_dev, region, lba, blkcnt))
-+		return -EPERM;
-+
-+	frame_buffer = kmalloc(sizeof(*frame_buffer), GFP_KERNEL);
-+	if (!frame_buffer)
-+		return -ENOMEM;
-+	memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+
-+	/* Check RPMB Key */
-+	ret = ufs_rpmb_read_counter(scsi_dev, region, frame_buffer, &frame_buffer->write_counter);
-+	if (ret == RPMB_AUTH_KEY_NOT_PROG) {
-+		dev_err(hba->dev, "Please perform RPMB key programming first\n");
-+		ret = -EPERM;
-+		goto out;
-+	}
-+
-+	do {
-+		schedule();
-+
-+		memcpy(frame_buffer->data, addr, UFS_RPMB_BLK_SIZE);
-+		ret = ufs_rpmb_blk_write(scsi_dev, region, frame_buffer, lba, 1, key_addr);
-+		if (ret) {
-+			dev_err(hba->dev, "RPMB write of block #%d failed %d\n",
-+				lba, ret);
-+			ret = -EINVAL;
-+			break;
-+		}
-+
-+		memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+		ufs_rpmb_read_counter(scsi_dev, region, frame_buffer, &frame_buffer->write_counter);
-+
-+		addr += UFS_RPMB_BLK_SIZE;
-+		lba++;
-+		blkcnt--;
-+	} while (blkcnt != 0);
-+
-+out:
-+	kfree(frame_buffer);
-+	return ret;
-+}
-+
-+int ufs_write_rpmb_key(struct udevice *ufs_dev, u8 region, u8 *key_addr)
-+{
-+	int ret = 0;
-+	struct udevice *scsi_dev;
-+	struct ufs_rpmb_frame *frame_buffer;
-+
-+	if (region > 3) {
-+		dev_err(ufs_dev, "Maximum value for RPMB region is 3\n");
-+		return -EPERM;
-+	}
-+
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return -ENODEV;
-+
-+	frame_buffer = kmalloc(sizeof(*frame_buffer), GFP_KERNEL);
-+	if (!frame_buffer)
-+		return -ENOMEM;
-+
-+	memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+	ret = ufs_rpmb_key_validation(scsi_dev, region, frame_buffer);
-+	if (ret != RPMB_OP_OKAY && ret != RPMB_SEC_WP_ACCESS_FAILURE) {
-+		if (ret == RPMB_AUTH_KEY_NOT_PROG) {
-+			memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+			ret = ufs_rpmb_key_program_request(scsi_dev, region,
-+							   frame_buffer, key_addr);
-+			if (ret) {
-+				dev_err(ufs_dev, "UFS RPMB key programming request failed\n");
-+				goto out;
-+			}
-+			memset((uint8_t *)frame_buffer, 0, sizeof(*frame_buffer));
-+			ret = ufs_rpmb_key_validation(scsi_dev, region, frame_buffer);
-+			if (ret != RPMB_OP_OKAY)
-+				dev_err(ufs_dev, "UFS RPMB key programming validation failed(0x%x)\n",
-+					ret);
-+		} else {
-+			dev_err(ufs_dev, "UFS RPMB key programming validation failed(0x%x)\n",
-+				ret);
-+		}
-+	} else {
-+		/* The region already has a key */
-+		ret = -EEXIST;
-+	}
-+
-+out:
-+	kfree(frame_buffer);
-+	return ret;
-+}
-+
-+static int ufs_rpmb_unit_ready(struct udevice *ufs_dev)
-+{
-+	int ret = 0;
-+	struct scsi_cmd *pccb;
-+	struct udevice *scsi_dev;
-+
-+	device_find_first_child(ufs_dev, &scsi_dev);
-+	if (!scsi_dev)
-+		return -ENODEV;
-+
-+	pccb = kmalloc(sizeof(*pccb), GFP_KERNEL);
-+	if (!pccb) {
-+		ret = -ENOMEM;
-+		goto out;
-+	}
-+	memset((uint8_t *)pccb, 0, sizeof(*pccb));
-+
-+	pccb->cmd[0] = SCSI_TST_U_RDY;
-+	pccb->cmdlen = 6;
-+	pccb->lun = UFS_RPMB_LUN_ID;
-+	ret = ufs_scsi_exec(scsi_dev, pccb);
-+	if (ret)
-+		goto out;
-+
-+out:
-+	kfree(pccb);
-+	return ret;
-+}
-+
- static int ufs_start(struct ufs_hba *hba)
- {
- 	struct ufs_dev_desc card = {0};
-@@ -2426,6 +3037,14 @@ static int ufs_start(struct ufs_hba *hba)
- 		return ret;
- 	}
- 
-+	ret = ufs_get_rpmb_unit_desc(hba);
-+	if (ret) {
-+		dev_err(hba->dev, "%s: Failed getting RPMB unit descriptor. err = %d\n",
-+			__func__, ret);
-+
-+		return ret;
-+	}
-+
- 	if (ufshcd_get_max_pwr_mode(hba)) {
- 		dev_err(hba->dev,
- 			"%s: Failed getting max supported power mode\n",
-@@ -2451,6 +3070,7 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
- 	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
- 	struct scsi_plat *scsi_plat;
- 	struct udevice *scsi_dev;
-+	unsigned long start;
- 	void __iomem *mmio_base;
- 	int err;
- 
-@@ -2541,6 +3161,14 @@ int ufshcd_probe(struct udevice *ufs_dev, struct ufs_hba_ops *hba_ops)
- 	if (err)
- 		return err;
- 
-+	start = get_timer(0);
-+	while (ufs_rpmb_unit_ready(ufs_dev)) {
-+		if (get_timer(start) > UFS_UIC_CMD_TIMEOUT) {
-+			dev_err(hba->dev, "RPMB LU not ready timeout\n");
-+			return -ETIMEDOUT;
-+		}
-+	}
-+
- 	return 0;
- }
- 
-diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index 062e9bf892e..0a2cac8e64f 100644
---- a/drivers/ufs/ufs.h
-+++ b/drivers/ufs/ufs.h
-@@ -396,6 +396,25 @@ enum device_desc_param {
- 	DEVICE_DESC_PARAM_PRDCT_REV		= 0x2A,
- };
- 
-+/* Configuration descriptor parameters offsets in bytes */
-+enum device_conf_param {
-+	CONF_DESC_LENGTH		= 0x00,
-+	CONF_DESC_DESCRIPTOR_IDN	= 0x01,
-+	CONF_DESC_CONF_DESC_CONTINUE	= 0x02,
-+	CONF_DESC_BOOT_ENABLE		= 0x03,
-+	CONF_DESC_DESCR_ACCESS_EN	= 0x04,
-+	CONF_DESC_INIT_POWER_MODE	= 0x05,
-+	CONF_DESC_HIGH_PRIORITY_LUN	= 0x06,
-+	CONF_DESC_SECURE_REMOVAL_TYPE	= 0x07,
-+	CONF_DESC_INIT_ACTIVE_ICC_LVL	= 0x08,
-+	CONF_DESC_PERIODIC_RTC_UPDATE	= 0x09,
-+	CONF_DESC_RESERVED		= 0x0B,
-+	CONF_DESC_RPMB_REGION_EN	= 0x0C,
-+	CONF_DESC_RPMB_REGION1_SIZE	= 0x0D,
-+	CONF_DESC_RPMB_REGION2_SIZE	= 0x0E,
-+	CONF_DESC_RPMB_REGION3_SIZE	= 0x0F
-+};
-+
- /* Geometry descriptor parameters offsets in bytes */
- enum ufs_geometry_desc_offsets {
- 	UFS_GEOMETRY_LENGTH				= 0x00,
-@@ -785,6 +804,50 @@ struct ufs_hba {
- 	struct ufs_pwr_mode_info max_pwr_info;
- 
- 	struct ufs_dev_cmd dev_cmd;
-+
-+	/* RPMB */
-+	u8 rpmb_region_en;
-+	u8 rpmb_region_0_size;
-+	u8 rpmb_region_1_size;
-+	u8 rpmb_region_2_size;
-+	u8 rpmb_region_3_size;
-+};
-+
-+/* RPMB Operation Result Response */
-+enum ufs_rpmb_operaton_result {
-+	RPMB_OP_OKAY,
-+	RPMB_GENERAL_FAILURE,
-+	RPMB_AUTH_FAILURE,
-+	RPMB_COUNTER_FAILURE,
-+	RPMB_ADDRESS_FAILURE,
-+	RPMB_WRITE_FAILURE,
-+	RPMB_READ_FAILURE,
-+	RPMB_AUTH_KEY_NOT_PROG,
-+	RPMB_SEC_WP_ACCESS_FAILURE,
-+	RPMB_INVALID_SEC_WP_BLK_CFG_PARAM,
-+	RPMB_SEC_WP_NOT_SUPPORTED
-+};
-+
-+enum ufs_rpmb_request_msg_types {
-+	RPMB_REQ_TYPE_PROGRAM_KEY = 0x01,
-+	RPMB_REQ_TYPE_GET_WRITE_COUNTER,
-+	RPMB_REQ_TYPE_WRITE_DATA,
-+	RPMB_REQ_TYPE_READ_DATA,
-+	RPMB_REQ_TYPE_RESULT_READ,
-+	RPMB_REQ_TYPE_SEC_WP_BLK_CFG_WRITE,
-+	RPMB_REQ_TYPE_SEC_WP_BLK_CFG_READ
-+};
-+
-+struct ufs_rpmb_frame {
-+	u8 stuff[196];
-+	u8 mac_key[32];
-+	u8 data[256];
-+	u8 nonce[16];
-+	u32 write_counter;
-+	u16 address;
-+	u16 block_count;
-+	u16 result;
-+	u16 request_response;
- };
- 
- static inline int ufshcd_ops_init(struct ufs_hba *hba)
-diff --git a/include/scsi.h b/include/scsi.h
-index 2520a8b8fe6..cc79b6dd4c4 100644
---- a/include/scsi.h
-+++ b/include/scsi.h
-@@ -183,6 +183,8 @@ struct scsi_cmd {
- #define SCSI_WRITE_LONG	0x3F		/* Write Long (O) */
- #define SCSI_WRITE_SAME	0x41		/* Write Same (O) */
- #define SCSI_UNMAP	0x42		/* Write 10-Byte (MANDATORY) */
-+#define SCSI_SECURITY_PROTOCOL_IN	0xA2	/* Security Protocol In (O) */
-+#define SCSI_SECURITY_PROTOCOL_OUT	0xB5	/* Security Protocol Out (O) */
- 
- /**
-  * enum scsi_cmd_phase - current phase of the SCSI protocol
-diff --git a/include/ufs.h b/include/ufs.h
-index 8b4c01b5f87..4baefa6d35f 100644
---- a/include/ufs.h
-+++ b/include/ufs.h
-@@ -57,4 +57,82 @@ int ufs_create_lu(struct udevice *ufs_dev, u8 lun, u32 size, u32 attr);
-  */
- int ufs_remove_lu(struct udevice *ufs_dev, int lun);
- 
-+/**
-+ * ufs_create_rpmb_lu() - Create a new RPMB Logical Unit (LU) on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @region:     Logical Unit Number RPMB region (1-3)
-+ * @size:    Size of the LU in blocks (4MB per block)
-+ *
-+ * This function creates a new LU on the specified UFS device with the given
-+ * size and attributes.
-+ *
-+ * Return: 0 on success, -ve on error
-+ */
-+int ufs_create_rpmb_lu(struct udevice *ufs_dev, u8 region, u32 size);
-+
-+/**
-+ * ufs_remove_rpmb_lu() - Remove RPMB Logical Unit (LU) on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @region:     Logical Unit Number RPMB region (1-3)
-+ *
-+ * This function remove exisitng RPMB LU on the specified UFS device with the given
-+ * region.
-+ *
-+ * Return: 0 on success, -ve on error
-+ */
-+int ufs_remove_rpmb_lu(struct udevice *ufs_dev, u8 region);
-+
-+/**
-+ * ufs_rpmb_read() - Read RPMB Logical Unit (LU) on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @region:     Logical Unit Number RPMB region (0-3)
-+ * @addr:    Address to store read data
-+ * @lba:     Logical Block Address to start reading from
-+ * @blkcnt:  Number of blocks to read
-+ * @key_addr: Pointer to the RPMB authentication key
-+ *
-+ * This function read RPMB LU on the specified UFS device with the given
-+ * region, lba, and block count.
-+ *
-+ * Return: 0 on success, -ve on error
-+ */
-+int ufs_rpmb_read(struct udevice *ufs_dev, u8 region, void *addr, u32 lba,
-+		  u32 blkcnt, u8 *key_addr);
-+
-+/**
-+ * ufs_rpmb_write() - Write RPMB Logical Unit (LU) on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @region:     Logical Unit Number RPMB region (0-3)
-+ * @addr:    Address to store write data
-+ * @lba:     Logical Block Address to start reading from
-+ * @blkcnt:  Number of blocks to write
-+ * @key_addr: Pointer to the RPMB authentication key
-+ *
-+ * This function write RPMB LU on the specified UFS device with the given
-+ * region, lba, and block count.
-+ *
-+ * Return: 0 on success, -ve on error
-+ */
-+int ufs_rpmb_write(struct udevice *ufs_dev, u8 region, void *addr, u32 lba,
-+		   u32 blkcnt, u8 *key_addr);
-+
-+/**
-+ * ufs_write_rpmb_key() - Provision RPMB Logical Unit (LU) region key on a UFS device
-+ *
-+ * @ufs_dev: Pointer to the UFS device
-+ * @region:     Logical Unit Number RPMB region (0-3)
-+ * @key_addr: Pointer to the RPMB authentication key
-+ *
-+ * This function perform RPMB LU key programming on the specified UFS device with the given
-+ * key address.
-+ *
-+ * Return: 0 on success, -EEXIST if the region already has a key, -ve on
-+ * other errors
-+ */
-+int ufs_write_rpmb_key(struct udevice *ufs_dev, u8 region, u8 *key_addr);
-+
- #endif
+ arch/arm/dts/rk3588-rock-5b-plus-u-boot.dtsi |  7 ++++
+ drivers/usb/tcpm/fusb302.c                   | 58 ++++++++++++++++++----------
+ drivers/usb/tcpm/tcpm.c                      |  7 ++--
+ 3 files changed, 48 insertions(+), 24 deletions(-)
+
+base-commit: 05ef32987d314efbc811b99c6bf53815cf192727
+change-id: 20261216-fix-tcpm-pd-loss-main-66b1e8c5171f
+
 -- 
-2.43.0
+2.56.1
 
