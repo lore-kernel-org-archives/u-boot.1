@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51193606A329
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:15:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07ADB606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:17:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EzQ8h6KO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJGME5qf
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Yc1+JrOr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPrWWzg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E7D4060B55;
-	Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B9E8781E75;
+	Thu, 17 Dec 2026 07:17:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jwput4nL01sX; Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 33F4C60B3C
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797491705;
-	b=TJ1uw3nX9sppzt3tIsVm4i+C6zLvKMkQ7olUWgqJ2UO5yyJ1+NhD8Ozewm93TJ/Z6Hkk
-	 gC0T+f6GxnwnwuMg2gEnbuWkC/m6rK0gLf8sZ2plK6MXNhcVbhOuZ2OxmbPceZVIunKnt
-	 jpA+wYEoPyueErd7ssJf/oLNvZE8C4mZNeG0msLMWd97rkZ/H48hNTktdqLbkcobDdwpG
-	 A9zziV/a7LAcPRmZDDVFz3dUbWTtKwE+QWHMIjHMgi0l8r2+rHat/i0Zfgbmxb5nZ8WQx
-	 V8/MvC5mBJAJyKAsT/n1WEPuR0i0t7CixCu3q6jdxdYEs7sjCg7J3RQTbi5uUMELC/A==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TvqetcF4E17v; Thu, 17 Dec 2026 07:17:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 10734812F5
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797491845;
+	b=gHafGT6TOx8g2IkPJ5JcWRiKCMpB6OdOb0jArnLOvkFATxDueE6BrOx1Ct/W3Qb8HyZ/
+	 5KZ8xEyh2WaH8Q9LfJOmAWC6H7aCaxXRPVrf6gxBPUot+upwGcetOA8MClNtwJ1yb0KnY
+	 BBIBruBIN00Sj5P97d+jGVSArKR4FFhI+ijnAMwy8TS7fCK6wpTgC+hzn9x5K4ivOBorq
+	 TCFNJrUCKjM4/HkABt66UPu+1qoqTnusjTUeqMjEVt20Sx2hden2QWgCrh9VukxtvhS6X
+	 +SUKYwR2GAbKpgyeLygRuS1bJhq6VoE7KRZ5O9hvG/lI83dEVTzzOsTj3JE+U+qHK+w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797491705;
+	c=relaxed/relaxed; t=1797491845;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,94 +32,94 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
-	b=Efya4DyQFrC4k5/yU1f14l/+86tl60Fe0xNgck3azUo89nV4dyuWc62PSDQbg8OgMkav
-	 Ya6EbGraTEeC78HapYfOoqRNvTWDYyufnfCJ8lUMDIuTN6jYJICbN76O+r3xJ5jlWl08U
-	 Yxpz5LTxkTR81hO1ainp3W62YM6rKgP/IXcNg0ZgH6XBXhYFUvo271hhMiGkOPm7pjm1e
-	 pn3c9D6FzHczHH4B35jzwLHqL5sbJkDgn8ZMP7Sqq0gAX/wvigkJHyOBPY8ymg/8ZWoDj
-	 /IkCAK0h8kGIw49UL14SF+T++eugGx1Rd+bEHbwyLGv6pbSeM7fI2j7pGgXt6mhuIUw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=UqNkTKNo9Yrt8zxg5hdCzLapufAdDO0t3cxmHYP2RRo=;
+	b=W3DQD8NljGU7lUZQNUoouxV3tXl26AS2E+0RzNXkb9oNzg8qiEh+269xd6E6GtYb+W6i
+	 BdvT4Bl2qf9LO6/eKz1jqz3CqtmLVTr5z3Kws3ifZxaf3q6GZlVsXb2BHspuVJkMN4TCk
+	 O4eIDabMQx7I4xhl/2vlMsBkkGiZFj7YYfBDiGJFQmrsaOmx4y3ywG7qGzsdqnWtsvPtp
+	 oHuGxDyZVpUBF8iRCBcLU2vWMgR3SrDJMZfjX1v8FkIsE9w28TZveDKfnal3uihljXiSZ
+	 2flEDpLAIjbwtm/oQgg8L+B/H5eidyEH4pYQbOu1WuZiBtkgC2ofHeP/0i9BczWakeg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HJGME5qf;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=InPrWWzg;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797491705;
-	bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
+	d=lists.u-boot-project.org; s=default; t=1797491845;
+	bh=UqNkTKNo9Yrt8zxg5hdCzLapufAdDO0t3cxmHYP2RRo=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EzQ8h6KODh8Uwhtvqljt5bbBLT2g2cbF2e1kOddcE69Dj5FZbFa+MauSL5XRMNmTm
-	 PBg6Z9JM05yxgyhOGpBE8rLlUzAbLBqfTlS1pLgAePRqJbzEDkvyf5qtnSeJIlcy50
-	 p7Es3CBHkCWyyN54GfUNR0QTFk0WdYZFfSxGUbU3jrKYs3srKwOGIRFh1bls5w5Je1
-	 VEghWW0a1HuRnz3qChpqeJ4u/D4ge44FZxh8OK17CHqadlR/P8xjEGI5Am3MVCtiYF
-	 l1ahuDvr63cY6o4taW9lULxCuGwKZyrz0+qMB8BUoHBXf4JCnTLo4t8qza/e6szDG4
-	 PvbyBZRnZ7QDQ==
+	b=Yc1+JrOr+RzwUcvliVz+H1RnddckRiOIEvDuI4tV76oqF2nJnS3WDQGQ1N4jLY8tw
+	 qfnZWbgQYJuclTRlwdEgKzOyVf0rsicPv81NiEpWMeLF6sNoiS3stiuGlRh0rZKpz+
+	 i+W2Hke7aeXbzBSp+RrO7u8EJvF7JLDC9dBNqSoz5z8k5Q5ece5hF6HZ3vhScI2aVx
+	 aNu+99NmXImhxBWk80m/idsGs4/RQGN7g9l4yBZs+kIN+6+4VQu9VJ+e0KEhCf/cH2
+	 KjwzSsqjPP30K1eUa2/c4uC4E+Yu/OupemCl9Da8bpwU4rhx5U277Y511kIB62c9fv
+	 2uGdpbQcLctQQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 33F4C60B3C;
-	Thu, 17 Dec 2026 07:15:05 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 58FE575E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:04 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 10734812F5;
+	Thu, 17 Dec 2026 07:17:25 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id CB1FFE5C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:17:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 4B23160B2D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:04 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id BC1DE812F5
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:17:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 887KLqkUypdA for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:15:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2141C60B51
-Authentication-Results: smtp3.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6jPxO9ZDsTXm for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:17:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0FCBE812E7
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=HJGME5qf
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=InPrWWzg
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2141C60B51
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:15:02 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 0FCBE812E7
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:17:22 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4B7A243D66;
- Thu, 17 Dec 2026 07:15:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCDC41F00936;
- Thu, 17 Dec 2026 07:15:00 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 31B5C41804;
+ Thu, 17 Dec 2026 07:17:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5600F1F00936;
+ Thu, 17 Dec 2026 07:17:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797491702;
- bh=AB4/IsgN2fJc6OjXGKoqEc/gl5CKV/gH25DoVyA3Oz8=;
+ s=k20260515; t=1797491842;
+ bh=UqNkTKNo9Yrt8zxg5hdCzLapufAdDO0t3cxmHYP2RRo=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=HJGME5qfhv1PWEX5ad334pgdfPkC+AwtcGZhFHBcu5oOurET6MHQtY+9gQ521xS20
- KivrsAQaqzkFOTrCbr2oRMnK6w6pyf56doqHH9GUoRzZ5Vyx/0Zbj7MsoG8N5MMQ8P
- 9jOSVh4943afVvp17DLf0+AKnn26TLZvyA1Nh9SZ79frMr8fj4zmNGO0Z/lyKjWH/N
- xYlOADIGn8NVfAxJbcGQhLgvjCesQmD3zUZ3faDcEHuLB7gTHUmGJ68mvX6oyYtvtx
- hrf102XQEVLVTUSABoz0bLXrEwzS+qTjeGRtF/Wa81h+fKObWOSagaFJ+HrrKzO5A5
- 9VbaK6OZ/zTFw==
+ b=InPrWWzg4f35kDqkMYMo3F6IusvgKORF2IVAZ/uD2g4JE7wS1mQ7pU3cqOfym3QrW
+ GqwKNvmdB+8Z0HizyFYAY98ZRhL++Rrzl1sGWSpM3/+nAA5H7xPTPnNJVPuqvy048v
+ XiEzHQkhbKkYwtlnEO/4J/mBGCtTVtGsL2YzMpoBMbu33yN4qLukPj63CSgWe+BOom
+ 0MsqXWsIQTCIgPuHpzwRxjO2C65VHSvT5bqeYKE3DJ6OwRKr3JcitVAw/dPk/auTex
+ NDcbXHjyVsyEXK+lzKlbWTuT3PshB8x3M3t8xObnvy4uhTL2+4pBdt/jfgCykmrJnx
+ 9d6jsxNSx0ugg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] dts: monaco-evk-u-boot: add reboot-mode support via
- PON/SDAM
+Subject: Re: [PATCH] clk: qcom: ipq5424: Configure SPI0 clock
 From: Sumit Garg <sumit.garg@kernel.org>
-To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
-Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-In-Reply-To: <20261021-monaco-reboot-mode-v1-1-41cd3c8f15d5@oss.qualcomm.com>
-References: <20261021-monaco-reboot-mode-v1-1-41cd3c8f15d5@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 12:44:56 +0530
-Message-Id: <179749169673.26825.10532326158050361389.b4-review@b4>
+To: Gurumoorthy Santhakumar <gurumoorthy.santhakumar@oss.qualcomm.com>
+Cc: u-boot@lists.u-boot-project.org, u-boot-qcom@groups.io, 
+ trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com, 
+ casey.connolly@linaro.org, neil.armstrong@linaro.org, sumit.garg@kernel.org
+In-Reply-To: <20261023064813.1059535-1-gurumoorthy.santhakumar@oss.qualcomm.com>
+References: <20261023064813.1059535-1-gurumoorthy.santhakumar@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 12:47:15 +0530
+Message-Id: <179749183547.26825.13074977781497098717.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1394;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2070;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=WTdL2iEmnEeYqmI5P2NX0IoBd7MvlpZcW1ULjm5Schc=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVu7+kuppHnA17HvHcSzDpd2rxgkdLdDUyAqb+05gr/
- sPmx//FHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRXa6MDB0H7BRu7nwVoOD8
- efXEOoPKufuUQnaXe8h2WrmsiqgWms/IsF31ZesD5g2LkydY3kgP5NZZznxox7vUU1LvX/m+2/v
- aiR0A
+ bh=dto3vVCGF8p0wt/Mr418yzJPX2S3+PMMvzuPgz2vGRY=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVe+qs3x7Y/CG//t2Mw1IvOXWiT03ZtmfbCpu9BtJnG
+ HP3hUn97ShlYRDjYpAVU2RJ/fpt2jahf7WhVid4YOawMoEMYeDiFICJyBxlZLgdqRchMPn93Rv2
+ vp0bdJ79UOzgnBh1Jv9f9Lp59Vz1dlYMf6UeZN8p92N/aMfy1Y6xy/KFhvCa4NNTVDqDplatUZ9
+ dzAAA
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -139,43 +139,62 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> monaco-evk is in dts/upstream, but monaco-pmics.dtsi that it includes
-> has no PON node and no SDAM reboot-reason storage. Add them to the
-> U-Boot specific dtsi, along with an nvmem-reboot-mode node that maps the
-> reboot reason to the bootloader and recovery modes, so U-Boot can
-> read it and stop in fastboot instead of booting the kernel.
+> The SPI0 serial engine needs its clock configured before it can be
+> used. Add the SPI0 clock gate and set the clock source to 50 MHz for
+> the RDP466 board.
 > 
-> Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+> Signed-off-by: Gurumoorthy Santhakumar <gurumoorthy.santhakumar@oss.qualcomm.com>
 >
-> diff --git a/arch/arm/dts/monaco-evk-u-boot.dtsi b/arch/arm/dts/monaco-evk-u-boot.dtsi
-> new file mode 100644
-> index 00000000000..5520d111864
-> --- /dev/null
-> +++ b/arch/arm/dts/monaco-evk-u-boot.dtsi
-> @@ -0,0 +1,36 @@
-> +// SPDX-License-Identifier: BSD-3-Clause
-> +/*
-> + * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-> + */
-> +
-> +/ {
-> +	reboot-mode {
-> +		compatible = "nvmem-reboot-mode";
-> +		nvmem-cells = <&reboot_reason>;
-> +		nvmem-cell-names = "reboot-mode";
-> +
-> +		mode-bootloader = <0x02>;
-> +		mode-recovery   = <0x01>;
+> diff --git a/arch/arm/dts/ipq5424-rdp466-u-boot.dtsi b/arch/arm/dts/ipq5424-rdp466-u-boot.dtsi
+> index 56677cd6f6d..4da734e2c91 100644
+> --- a/arch/arm/dts/ipq5424-rdp466-u-boot.dtsi
+> +++ b/arch/arm/dts/ipq5424-rdp466-u-boot.dtsi
+> @@ -17,6 +17,11 @@
+>  	};
+>  };
+>  
+> +	&spi0 {
+> +		assigned-clocks = <&gcc GCC_QUPV3_SPI0_CLK>;
+> +		assigned-clock-rates = <50000000>;
+
+Shouldn't the GENI SPI driver rather set the SE clock rate based on the requested SPI
+frequency instead of fixing it here in DT? That way nothing would be needed in -u-boot.dtsi.
+
 > +	};
+> +
+>  	&sdhc {
+>  		sdhci-caps-mask = <0x0 0x04000000>;
+>  		sdhci-caps = <0x0 0x04000000>;	/* SDHCI_CAN_VDD_180 */
+> diff --git a/drivers/clk/qcom/clock-ipq5424.c b/drivers/clk/qcom/clock-ipq5424.c
+> index 40823a30ead..927ec7a38ad 100644
+> --- a/drivers/clk/qcom/clock-ipq5424.c
+> +++ b/drivers/clk/qcom/clock-ipq5424.c
+> @@ -20,15 +20,28 @@
+>  
+>  #define GCC_IM_SLEEP_CBCR	0x1834020u
+>  
+> +#define GCC_QUPV3_SPI0_CMD_RCGR	0x04004
+> +
+> +static const struct freq_tbl ftbl_gcc_qupv3_spi0_clk_src[] = {
+> +	F(50000000, CFG_CLK_SRC_GPLL0, 16, 0, 0),
+> +	{}
 > +};
 > +
-> +&pmm8620au_0 {
+>  static ulong ipq5424_set_rate(struct clk *clk, ulong rate)
+>  {
+>  	struct msm_clk_priv *priv = dev_get_priv(clk->dev);
+> +	const struct freq_tbl *freq;
+>  
+>  	switch (clk->id) {
+>  	case GCC_QUPV3_UART1_CLK:
+>  		clk_rcg_set_rate_mnd(priv->base, priv->data->clks[clk->id].reg,
+>  				     0, 144, 15625, CFG_CLK_SRC_GPLL0, 16);
+>  		return rate;
+> +	case GCC_QUPV3_SPI0_CLK:
+> +		freq = qcom_find_freq(ftbl_gcc_qupv3_spi0_clk_src, rate);
+> +		clk_rcg_set_rate_mnd(priv->base, GCC_QUPV3_SPI0_CMD_RCGR,
 
-Agree with Tyler and Tom here. Please get these nodes into monaco-pmics.dtsi upstream
-first.
-
-Also, this patch and the other two monaco-evk-u-boot.dtsi patches you sent separately
-all create the same file, so they won't apply together. Please send them as a single series.
+Linux uses an MND width of 8 for gcc_qupv3_spi0_clk_src, why 16 here?
 
 -Sumit
 
