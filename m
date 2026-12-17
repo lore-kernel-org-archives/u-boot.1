@@ -1,158 +1,183 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE7BF606A323
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:29:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08673606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:45:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RpuHG+pt;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FzdSh7bw
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nV3JCmP7;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=RU2AM8ys
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 89ED160F35;
-	Thu, 17 Dec 2026 12:29:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2FA6941056;
+	Thu, 17 Dec 2026 12:45:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ewEs8YX2fVp0; Thu, 17 Dec 2026 12:28:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AE59460F2F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797510538;
-	b=HOU9BwCGgBnXKiPgHDpPkRjvEQY2GFlj0cyXJQX3PkE9SSOPcv5i8Ub+bEMdpqLZy16M
-	 UfBa6WXMv7m7gM0BXg4+IErdrATBPpQGq8o0PdLhMEuHDIMx3+bhfTr+LdlY1pONQc2h0
-	 34jiKbhgNtetz9Y2m7bWqeQNPbaUnxharUwzpVfJlr9k3noqkcW273x2z9Gdfsy7GQAGp
-	 Pc14EZjXEuK0oDTrQE+nUPUnGYC2vkMYOBGjjP8is1KGnhpnHpSuFX1EkHzW3+G9CqEcI
-	 WWr5gqHK+9C0RBlWHiXUcWEAxQZxJ/gh52vxMIvT1H3ECmYJU/bwaz/Wds9vpMGdenA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RnQdPNtXisV3; Thu, 17 Dec 2026 12:45:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 132C04104B
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797511527;
+	b=GI9a+aNd7EI6CYYs29mLePYVeSBohojo22A244ZtZ+WYPoPQzIbn9wPKtn6own5xmI7q
+	 bS3WkuUJ0y6AyBLj6kRmhpyzFj1rom38+oPP22UvLttmtxFYd+QdbdvKJ7Qnhwr7AHvCt
+	 tr5Ed9UMtCKgpx9PRgsDLE8GpHqnwRb39pQnq1a9TQ/ZMwjuWkxJAt2nlMDU06YRSvdgb
+	 J8wGGLBUK/qIMlHfFmrCYyfJi7ASGtjHUAKWEzSePDlnWhhmGV1MUHq9Vw68UVyYqbGrV
+	 GVyJdIZQy5m8BmUKESsEMm4bAIrYrPf5aoTkJJFSwZ88Blz1LgwuwSzoIKVppKd/BvA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510538;
+	c=relaxed/relaxed; t=1797511527;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=c6RIEaxI0tqXSzQ3qmG0UtkTmgKJR9wmqTkX7ok7lSI=;
-	b=byY1RVTnSXQYfD50VZ0xhPU/dcwZ/01vRYhsRG15V2zJyyY0UBnH1MWrPMTm64LX2sZ1
-	 sDmGnBQOQDu5ILHvcDqZt3yvzQgrHC9RX9eYdh33SvAmZ90gHxl6KvLhNUqwSM76HdOaP
-	 D1i/eUUUHj3eG/VspjOsZ+iqHAh7NNyzh03R91i4GlKl2fuxEGW/U6jt1cQ2lufwMQAzk
-	 YbIO6PoUuPZZ+91QNhYPm8I77Y4kRkP0JqHOxC58eqEa9y0ZzVdlK7waZTFJNPdus2vYQ
-	 4IbDE3DQRRmFrAxInU/SNWr4YVQo3iKZuFxDS73aPmZbjzVANiEeMLLumHya2YFN7eA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:
+	 References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=W4Ar2Z8XSIT6tNTfe1UYbbEL/eERQKZ9Pn61wUiF9II=;
+	b=TT8Ma9vK7rva7V8O6xdXpR024fRjEkZ6cJ6JhSNFx1R5T1Ks7vcvOtcunnT5RMPxX5nb
+	 RMRuGMS3+tFhT3qCIQC0qyUPX+zmihDpT1R+vcK5WCngfM1hkm8043uqpsOFVaAG12Roq
+	 Oag5NaKzAYlS1vv8/IedfOw1rzRNri6jBUDdSYHJoQshNDXO2ok4uoMEfz8GiUiRjfJj1
+	 ssJ/hZU8phBIM0BCs5GN7/C52d6/9uXlX6fMcrvtYhrFUrgdli+AMD6Y4xMje9e6dZdsn
+	 +rXozDL+eN/noy3fPYSUJlci4xE4P7R6aqKylUzSZVRDFFLloS/LWUAnOmkD8TtdEqQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797510538;
-	bh=c6RIEaxI0tqXSzQ3qmG0UtkTmgKJR9wmqTkX7ok7lSI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797511527;
+	bh=W4Ar2Z8XSIT6tNTfe1UYbbEL/eERQKZ9Pn61wUiF9II=;
+	h=From:Date:Subject:References:In-Reply-To:To:CC:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=RpuHG+ptXQ0w2J0rHxUMuVphUgihi9wmKsmeH4UN8sM2cJfNlplstOlnC6kqypv2K
-	 7VwTN0p2QLVTVW1JlpjRqFkogpBzh/bnnJKy79RfPvlIrCwjvF7Z+LhlFz1g+T+e0g
-	 7kbTCoxZ7AKlE/VhwIFJpNl6IfwbuW22MRApFum9KFltqFvIj7iTWfm3i7v9w9Q9hG
-	 lg8UlIBvPrnhMX0neq1uMXobwV2VGUqqyJCWym+Cj+YKC6nZEclmq42xR11x0cNWf3
-	 xzGbTuk+HTKDw49BBm/mpqk5Mfrtxt++6aNjRqXz9/M3weUGaD7aRaJiaimceFf7HW
-	 fsg+QOrtxH0OQ==
+	b=nV3JCmP7EEWSNfSEe3yhv3487nAzad86Zg+w2DcnVbI2jpq9C6mdJR66I4S7lKNd+
+	 NUHulrezZ32CSS00Rp81jxJfN12Ytjdl6V1TXX3g2xWx1vtQP55cj58jVIEGgFJvQQ
+	 mCE7FXL5M9ELN/AKVDYmi+U8ZRqoH3Wau0jazOQEzw3t9zVabPBdjIk18x/4rvvngD
+	 GTpluorH9Fqv9dqlQ7/scPPGzI8vcxKGgxSWTizGt+mIx8ah5cH/nrTLhFYByByMq3
+	 Od/zhl6qniM0aURfDBJqWmywR4bTDp0ofEzsMGdRhxD0paC6MfCWyzLUxWUr/o+gdz
+	 5mimbhG3PN3SQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AE59460F2F;
-	Thu, 17 Dec 2026 12:28:58 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 585B275E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:56 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 132C04104B;
+	Thu, 17 Dec 2026 12:45:27 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id E8BA41BF
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:45:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 561CF8217D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:56 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id E465660F29
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:45:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3eJtB-j4pDyJ for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 12:28:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 545578221C
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::436"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id P_viItPi6lC8 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 12:45:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3B6D66068F
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c201::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
- envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=FzdSh7bw
-Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
- [IPv6:2a00:1450:4864:20::436])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 545578221C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:54 +0000 (UTC)
-Received: by mail-wr1-x436.google.com with SMTP id
- ffacd0b85a97d-4a9be758734so398606f8f.1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 04:28:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797510533; x=1798115333;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=c6RIEaxI0tqXSzQ3qmG0UtkTmgKJR9wmqTkX7ok7lSI=;
- b=FzdSh7bwbGPmSWhfM/4n+Qe/Bx6ubWKPxG+Cq1Y47btW8eBydWvAOEYo0fBQHWrL8G
- kTwBtL0V+kl55YRmRaF1L6sL0A/rgcCkqg7TJaTot9Tby2h6UujauYBt9crZfZyOk0xa
- ByPR0Z39rZMQuqHeYginsxLoBAxtd3PWO59YN38OLbsvDK6ckTHVyfh3hsH7YXheYsA6
- Qa/000YF+/yYIZHZTNwJptLIh0X5qHz6cYU0REYBLW6mHLI06dDiqPuLWVakP/GGDAVk
- CGInsFj5ASaFR9Q7Ttfv+x9Ha2Ch2y5Z1d3oOZdDjW7ineBk+DftfZUn8hPjp40JB11B
- 2vdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797510533; x=1798115333;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=c6RIEaxI0tqXSzQ3qmG0UtkTmgKJR9wmqTkX7ok7lSI=;
- b=ANheBc0ksDVlHmxTeqJtfFNOzen2GufURqeVxtOCwVGlek4X2FIAghX43uYLuAnOM0
- Mvc2J+3TMhDySapHZoL+5w9lZweMxlhqhIYYaZ/zd7Qwc4qfp0673qG7loraB+hi1BsJ
- M5XPM4UCvGnNDtbZj/dNwE/hPmJtreVCAslAaPas0hSjhfyKjHSjWxgWHqTEJcdm2goQ
- dia/9JT1MhRVywcngM5iqJCaBht2xsvC6ea5ZE8sS/7potJ9x/uzMEiqWqCNWnB4N2c+
- zYFBboYU2fNXp7IWPxKfhCHY/GFwLEJD5xRQm+5vY6Q8WHBRQZ+FMq6YHX2bJx2I2o0I
- KsfA==
-X-Forwarded-Encrypted: i=1;
- AL+hErHhN9Wgn47TSw6DoZCPChgtbWA7LrsugmbT7sv7PfJGhpD7nUf95RJUHmPHNfm/zTe7dK8v6bo=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uGjAKv8VF0V/Kcfcr/foZVdLpPhmGg3yPsPpJJs0uF+9+Cg1VNU
- WdNZx7JI25AV4q89lHB2XuWdaGr2Z2Ixzw6rW+xwpFWaidCDL5MMCmU6P36fwfoHNxs=
-X-Gm-Gg: AZFdTZc9u5uc3tAEYL52nhcDfCDVpigRaHKwnTgnhgK+cAcxPt0ZR1jZGCYmS5DkOvx
- 9IXZkEjGyklRJ0aM9SZylsoJE/qjdeE2KTJaccxLk0ZVOahiW0pUGbQIeg9j7h/IZTPPkR7ZdwZ
- s3ouCSoZNMa+fMkdSufACV3bbrjavxX6OGIzah8mEDfpZo8Bz8ebT8VMivYyf6YF8XqDNxhAzud
- TXvyEhDftQkEc+Wyf7hnvrm37FNbkEKRqWbKCFZPGvI45Q2qweO0dQIXw+UkqiWG8VJ9HtlAjXq
- B4z0IXXsIyDU/qRngEO7AtDkwiQ+9vM6LI7xjlrj97iJj87aGW9BfO+hpFK4ItLoDd8LtnN41lB
- 4sQQ0yJDKYlbxn0t0H5/840I3gnyM0kC4rRzdVxjSQtp2UBinkI7k1pKUt7wvEgT+8K73ghTaBO
- S8WQiP7DaTTW3wsUdGlWxrDEtTopGnU6S5yPbkQaD4mfEr4KvV60VJXnbEveM8miVOcofY1BZeP
- MCFpzMZdyZ8ZGE5QqwuJEwMHkuLwkbuggV2pY5g3055lmUS8k0pUI7T7m478+GTvp0v6Z8eohBI
- 6gWjaZh9qyYINkIIhlZ+ghs+LQ602/fY+En+SdnSJA95jRwjk3rlh8vtZayI9wQ1teM8f5AfIuB
- iU6U33sWJMUjKCsCbRoGLfWT+4le8H4OfqyuW5oxubSmh5ID2rJbkK5qEL9HvOln/cI+kTLZTnr
- Gdb8f8idz9uxY73N3uk3gzRyPqcVU9g7bpSemxuSfHBPnVeBHVf+P/JgVnjq0RLP/zJCnwCjbZg
- YIshNuFlnep83RnkGlH4F5NhgtooGHruW5KmbQaLLsIguwTRByvLgEOasr03ZJsm2Uho9SSHmLZ
- HmgzCwbSDsUGdqHN6sTSqhXjXSqiKeu5cnqbtvyELfPs1CwNwFgdvir3Qp1HXyN5EY+C/zaPlwO
- FGLxdE98ajC5XpovADIaVflYjEvAVIJQ/XjSKD1nqd01CKxm/Sxr71N52OGi+ttOYSanSGM080B
- ilE4Na7TR/TbogkAMvhi5qeMloU6GL88w=
-X-Received: by 2002:a05:6000:2882:b0:4eb:1759:1cd4 with SMTP id
- ffacd0b85a97d-4ec1de58203mr3375626f8f.23.1797510533241; 
- Thu, 17 Dec 2026 04:28:53 -0800 (PST)
-Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ecb42d4653sm1181456f8f.50.2026.12.17.04.28.52
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:28:52 -0800 (PST)
-From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-To: trini@konsulko.com,
-	heinrich.schuchardt@canonical.com
-Cc: Ana Bobillo <anabobillo3@gmail.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- u-boot@lists.u-boot-project.org
-Subject: [PATCH v4 15/15] test: py: test invalid certificate lengths in signed
- images
-Date: Thu, 17 Dec 2026 14:27:10 +0200
-Message-ID: <20261217122750.2860410-16-ilias.apalodimas@linaro.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
-References: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
+ client-ip=2a01:111:f403:c201::1;
+ helo=am0pr83cu005.outbound.protection.outlook.com;
+ envelope-from=patrice.chotard@foss.st.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=foss.st.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256
+ header.s=selector2 header.b=RU2AM8ys
+Received: from AM0PR83CU005.outbound.protection.outlook.com
+ (mail-westeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::1])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3B6D66068F
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:45:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=W4Ar2Z8XSIT6tNTfe1UYbbEL/eERQKZ9Pn61wUiF9II=;
+ b=RU2AM8ysR4rMbUZj3wPEaCeScrsvWt1sjixMaK7GCQjQx5YKSWQRIb35hfRSBRFKmXyup6p1tWWbDkhoqsoeA/1dhnTZfx158QCzA0U6LkSssUNKLm/w0cYM6QNpp6k787PXmFs8CObBJgT2Xha4of0/ICIFypKO82tL+IuRcms6iKGKAeGh5BzK2rYmibkCEBrUC+FmvnqgPbOgHpaCe5cL9yeRZNugViCTGfMHzsQ7t/gJM8wdIJ+OlqHJJV3OHmY+JNySh/iPV55QYO3E+yeUwB5s5J354dwGfcERJpX1eA8iUVnvIjfiML6yQJK8nj0X+qEcV9XwOKxkk2JWBQ==
+Received: from PAZP264CA0110.FRAP264.PROD.OUTLOOK.COM (2603:10a6:102:1ef::14)
+ by AS2PR10MB7660.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:62c::20)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Thu, 17 Dec
+ 2026 12:45:18 +0000
+Received: from AM7PEPF00000054.EURPRD83.prod.outlook.com
+ (2603:10a6:102:1ef:cafe::55) by PAZP264CA0110.outlook.office365.com
+ (2603:10a6:102:1ef::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Thu,
+ 17 Dec 2026 12:45:18 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
+ is 164.130.1.60)
+ smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ header.d=none;dmarc=fail action=none header.from=foss.st.com;
+Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
+ designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.60; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.60) by
+ AM7PEPF00000054.mail.protection.outlook.com (10.167.242.40) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Thu, 17 Dec 2026 12:45:18 +0000
+Received: from STKDAG1NODE1.st.com (10.75.128.132) by smtpO365.st.com
+ (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 13:46:53 +0100
+Received: from localhost (10.48.87.93) by STKDAG1NODE1.st.com (10.75.128.132)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 17 Dec
+ 2026 13:45:17 +0100
+From: Patrice Chotard <patrice.chotard@foss.st.com>
+Date: Thu, 17 Dec 2026 13:45:14 +0100
+Subject: [PATCH 2/2] doc: Update stm32mp1 board documentation for FWU partition
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261217-ostub-1906-v1-2-5604f12c9584@foss.st.com>
+References: <20261217-ostub-1906-v1-0-5604f12c9584@foss.st.com>
+In-Reply-To: <20261217-ostub-1906-v1-0-5604f12c9584@foss.st.com>
+To: <uboot-stm32@st-md-mailman.stormreply.com>,
+ <u-boot@lists.u-boot-project.org>
+CC: Patrick Delaunay <patrick.delaunay@foss.st.com>, Tom Rini
+ <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>, "Kamil
+ Lulko" <kamil.lulko@gmail.com>, Dillon Min <dillon.minfei@gmail.com>, "Marek
+ Vasut" <marek.vasut+renesas@mailbox.org>, Patrice Chotard
+ <patrice.chotard@foss.st.com>
+X-Mailer: b4 0.16.0
+X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE1.st.com
+ (10.75.128.132)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: AM7PEPF00000054:EE_|AS2PR10MB7660:EE_
+X-MS-Office365-Filtering-Correlation-Id: 38f68d44-a80c-4629-7b03-08df5c3b9b23
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|36860700016|82310400026|23010399003|1800799024|56012099006|11063799006|261009223027099003|18002099003|22082099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: KJbR3rLoouO5MRcTelvP25ewa1nY72OAPmVd+pDFDNE4aWRmwifI7bbFuHP6WNvgh4onDuc7KBAYDJjCqa7UrG5Y4PRUEIPYtVwNmJVCxYme60N8Nc5xOaOourWn/8Ri385h1+2GJLnM20w9ptTbPouFStdPdo/HQaNahpbSni4OQip317ZLE7l9rktn1yXRpYLrEACVSQHCBkXzZfppM7LbXR6KIWZXSUiLrZDJ+WN0Q7HzWilaJLHa+G7xdlN1VyoZ9n/LsSZIu5P3jUa/w2sdbudW9MzmkvdptsoNSyZ9FBroMvjypnGQNOImvcItSpi4BkSVF+fBEjl1OfhjW1csUoMQx7z1RZcOpSYQgzbMVGBnl7FeYBGR4uvYVBhkFLe3MFT7euxjCBLqrvInF4RiqMH3+lIAMln1g/jl5HHJjnDVIr7WQTw1cJYcvmL9PO6teAU7WZoenb7rHHVojf0DdO7IxMCZ4HsXSWgamFJDZGM+n0WTvpT+jq250i5Xe9pt00HlOIZGV2UNvfLJ3AXrAS06OEoF7f9Ix3BlzZcAvSgMlGN6NIpThlmH89zPdqb9eB2TnZnWsdUeHa266OmfxDwBt7y2a3CHixkN8n/LCLMXsfgdgaekNaeArsTYRh+20Bl4GLfCEffkmdMFOc6cubQ+P5Knf9hudc7wA8cPdyJDBobVZ5wzjzu0ktCT
+X-Forefront-Antispam-Report: CIP:164.130.1.60; CTRY:IT; LANG:en; SCL:1; SRV:;
+ IPV:CAL; SFV:NSPM; H:smtpO365.st.com; PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(376014)(36860700016)(82310400026)(23010399003)(1800799024)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(10067099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: r5Um5a8QVgruQ3QHBjiOb61beiZXNn+e24SnBNUTD+DwoLaJNdPJc7dyFi5PGItc0kpNzPhdeswXT5a0eSfd4masMy5a26Yz75P/aRxDnmJzfb2eLiTUTZGTLcjs12FiDtNJQFUMHr+3nXnzNd8nKDwDwZKyMmsH53GvgTMfumHPDldjIJyIXdsqBtVjDMsgLYiaONuEGIk9ZXLaGn7/PCD1lEbsapQbkF4gzzRdErbzJSaMBnthnO+WzH+J+GZF6eCrzruvkEy0zgRDypZdy7ApPuvx1cMCtcTdKz+urNFWzPArPRgG4GPK5//oSFLyZNIbPqItYqgthb4tZHv15pgUKUMzx45m099VEb1lJ0TiDCv6SDF1kRM/y/VLor6wBlfcX0FDzNKYnbMZnnycw2mxFOoW8e+I6+NgD2Ah9d1BeqFsT6MduQTMFfS9QKEm
+X-OriginatorOrg: foss.st.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 12:45:18.4709 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38f68d44-a80c-4629-7b03-08df5c3b9b23
+X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f; Ip=[164.130.1.60];
+ Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: AM7PEPF00000054.EURPRD83.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR10MB7660
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -164,123 +189,56 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ana Bobillo <anabobillo3@gmail.com>
+Update GPT partition when TF-A is compiled with FWU update support
+(ie PSA_FWU_SUPPORT flag).
 
-Add a Secure Boot test with two signed images whose first certificate has
-an invalid length: zero, which made efi_image_authenticate() loop
-forever, and one larger than the certificate table. Both images must be
-rejected.
-
-Signed-off-by: Ana Bobillo <anabobillo3@gmail.com>
-Acked-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
 ---
- test/py/tests/test_efi_secboot/conftest.py    | 31 ++++++++++++++++
- test/py/tests/test_efi_secboot/test_signed.py | 36 +++++++++++++++++++
- 2 files changed, 67 insertions(+)
+ doc/board/st/stm32mp1.rst | 25 ++++++++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-diff --git a/test/py/tests/test_efi_secboot/conftest.py b/test/py/tests/test_efi_secboot/conftest.py
-index 0755497d46d3..9858dd36f17e 100644
---- a/test/py/tests/test_efi_secboot/conftest.py
-+++ b/test/py/tests/test_efi_secboot/conftest.py
-@@ -4,11 +4,36 @@
+diff --git a/doc/board/st/stm32mp1.rst b/doc/board/st/stm32mp1.rst
+index 203843a274b..07a9dab4dc8 100644
+--- a/doc/board/st/stm32mp1.rst
++++ b/doc/board/st/stm32mp1.rst
+@@ -482,7 +482,30 @@ For TF-A_ with FIP support:
+   | 4     | <any>  | <any>   | Rootfs                 |
+   +-------+--------+---------+------------------------+
  
- """Fixture for UEFI secure boot test."""
+-or:
++For TF-A_ with FIP and FWU support (TF-A compiled with
++PSA_FWU_SUPPORT flag):
++
++  +-------+------------+---------+------------------------+
++  | *Num* |   *Name*   | *Size*  | *Content*              |
++  +=======+============+=========+========================+
++  | 1     |   fsbl1    | 256 KiB | TF-A_ BL2 (tf-a.stm32) |
++  +-------+------------+---------+------------------------+
++  | 2     |   fsbl2    | 256 KiB | TF-A_ BL2 (tf-a.stm32) |
++  +-------+------------+---------+------------------------+
++  | 3     | metadata1  | 256 KiB |                        |
++  +-------+------------+---------+------------------------+
++  | 4     | metadata1  | 256 KiB |                        |
++  +-------+------------+---------+------------------------+
++  | 5     |   fip-a    |   4 MiB | fip.bin                |
++  +-------+------------+---------+------------------------+
++  | 6     |   fip-b    |   4 MiB | fip.bin                |
++  +-------+------------+---------+------------------------+
++  | 7     | u-boot-env |  512 KiB|                        |
++  +-------+------------+---------+------------------------+
++  | 8     |   <any>    |  <any>  | Rootfs                 |
++  +-------+------------+---------+------------------------+
++
++For TF-A_ without FIP support:
  
-+import struct
- from subprocess import call, check_call, CalledProcessError
- from tests import fs_helper
- import pytest
- from defs import *
- 
-+
-+def set_cert_length(src, dst, length):
-+    """Copy a signed image, setting the length of its first certificate.
-+
-+    Args:
-+        src: Path of the signed image.
-+        dst: Path of the image to write.
-+        length: dwLength to set, or None for one past the certificate table.
-+    """
-+    with open(src, 'rb') as inf:
-+        data = bytearray(inf.read())
-+    pe_off = struct.unpack_from('<I', data, 0x3c)[0]
-+    opt_off = pe_off + 24
-+    magic = struct.unpack_from('<H', data, opt_off)[0]
-+    # The data directories follow the PE32+ or the PE32 optional header
-+    dirs_off = opt_off + (112 if magic == 0x20b else 96)
-+    # The certificate table is data directory 4
-+    cert_off, cert_size = struct.unpack_from('<II', data, dirs_off + 4 * 8)
-+    if length is None:
-+        length = cert_size + 8
-+    struct.pack_into('<I', data, cert_off, length)
-+    with open(dst, 'wb') as outf:
-+        outf.write(data)
-+
- @pytest.fixture(scope='function')
- def efi_boot_env(request, ubman):
-     """Set up a file system to be used in UEFI secure boot test.
-@@ -118,6 +143,12 @@ def efi_boot_env(request, ubman):
-         # Create a corrupted signed image
-         check_call('cd %s; sh %s/test/py/tests/test_efi_secboot/forge_image.sh helloworld.efi.signed helloworld_forged.efi.signed'
-                    % (mnt_point, ubman.config.source_dir), shell=True)
-+        # Create signed images with an invalid certificate length
-+        set_cert_length('%s/helloworld.efi.signed' % mnt_point,
-+                        '%s/helloworld_certlen0.efi.signed' % mnt_point, 0)
-+        set_cert_length('%s/helloworld.efi.signed' % mnt_point,
-+                        '%s/helloworld_certlen_long.efi.signed' % mnt_point,
-+                        None)
-         # Digest image
-         check_call('cd %s; %shash-to-efi-sig-list helloworld.efi db_hello.hash; %ssign-efi-sig-list -t "2020-04-07" -c KEK.crt -k KEK.key db db_hello.hash db_hello.auth'
-                    % (mnt_point, EFITOOLS_PATH, EFITOOLS_PATH),
-diff --git a/test/py/tests/test_efi_secboot/test_signed.py b/test/py/tests/test_efi_secboot/test_signed.py
-index 9e6d3fdf8d86..d14f9b795d57 100644
---- a/test/py/tests/test_efi_secboot/test_signed.py
-+++ b/test/py/tests/test_efi_secboot/test_signed.py
-@@ -378,3 +378,39 @@ class TestEfiSignedImage(object):
-                 'printenv -e -n PK'])
-             assert 'Failed to set EFI variable' not in ''.join(output)
-             assert '\"PK\" not defined' in ''.join(output)
-+
-+    def test_efi_signed_image_auth9(self, ubman, efi_boot_env):
-+        """
-+        Test Case 9 - Secure boot is in force,
-+                      the length of the certificate in the signed image
-+                      is invalid.
-+                      Must be rejected.
-+        """
-+        ubman.restart_uboot()
-+        disk_img = efi_boot_env
-+        with ubman.log.section('Test Case 9a'):
-+            # Test Case 9a, certificate length of zero
-+            output = ubman.run_command_list([
-+                'host bind 0 %s' % disk_img,
-+                'fatload host 0:1 4000000 db.auth',
-+                'setenv -e -nv -bs -rt -at -i 4000000:$filesize db',
-+                'fatload host 0:1 4000000 KEK.auth',
-+                'setenv -e -nv -bs -rt -at -i 4000000:$filesize KEK',
-+                'fatload host 0:1 4000000 PK.auth',
-+                'setenv -e -nv -bs -rt -at -i 4000000:$filesize PK'])
-+            assert 'Failed to set EFI variable' not in ''.join(output)
-+            output = ubman.run_command_list([
-+                'efidebug boot add -b 1 HELLO1 host 0:1 /helloworld_certlen0.efi.signed -s ""',
-+                'efidebug boot order 1',
-+                'efidebug test bootmgr'])
-+            assert '\'HELLO1\' failed' in ''.join(output)
-+            assert 'efi_bootmgr_load() returned: 26' in ''.join(output)
-+
-+        with ubman.log.section('Test Case 9b'):
-+            # Test Case 9b, certificate longer than the certificate table
-+            output = ubman.run_command_list([
-+                'efidebug boot add -b 2 HELLO2 host 0:1 /helloworld_certlen_long.efi.signed -s ""',
-+                'efidebug boot order 2',
-+                'efidebug test bootmgr'])
-+            assert '\'HELLO2\' failed' in ''.join(output)
-+            assert 'efi_bootmgr_load() returned: 26' in ''.join(output)
+   +-------+--------+---------+------------------------+------------------------+
+   | *Num* | *Name* | *Size*  | *Trusted boot content* | *Basic boot content*   |
+
 -- 
-2.53.0
+2.43.0
 
