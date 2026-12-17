@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14967606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF434606A32D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 08:00:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Nh8jHTeX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kZbKdOOv
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WW9NRT7M;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ebEbpFjs
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E0E4860671;
-	Thu, 17 Dec 2026 07:59:21 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 894358207D;
+	Thu, 17 Dec 2026 08:00:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Sl-AYTCt_802; Thu, 17 Dec 2026 07:59:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 50FB660A97
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494361;
-	b=B+dMVB+0XWw5WCs9xWUu0pAg5rBjm27hEnPejsDbZZSR/d3hxdbEpKAllVfXhKbPAJNM
-	 kVgEZHRs73B2i4qW4xf7SD5tOdja9sowt5dbABJnwdwisLZ++8q7nXK9fvBxsCgah/MYK
-	 WArHQEUrD6Wo+SmtS8vSBBk7H4Sm+cvbuPE0/ftL/ML7Ls+hBfVCt7HFXRt4fO9v/nn+d
-	 bnhxUlpw6FUcKQwihXEoLYDde0Hl9tfNSLwtflFFh7yBaITr0soD4FdpIAZZEG0mH7XDj
-	 8JSi7nZsiysiHyHLprxiG+2sBz0ufaZGjTaIGU6ziVMQLbat7LOimrpI97PRV+oyhOQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id FKyhC50Z4QTF; Thu, 17 Dec 2026 08:00:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DF3B4820A9
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494451;
+	b=O59h10a4vJVf2b40GkKrGToRXqZMplwoUEo7K+lrsI0y0c6Q1a0ImqQmrRYeMwQ/qN2X
+	 3Nqb/TRkmIHRV3CPc+P8qsPwZrwuglTd0fdViEh/ijqkJkjliJsNKLgWvBy4Z9DK9ZVOS
+	 Ir9DckvGFaSruGQv7X9pylEc//epKCcUwqgZWQi3Kxii+hWSru7F77CusNMpwSXSVpzg/
+	 0g1JQwQWRAP3m9usfasAQJ4WHtxjJJXYvmjaYENMAZskboOAdTeituxX4H9C5EeVjSxnG
+	 skPmqX+hdUg5GUuQEnxehO/ODnj1ai2NOzgMRmNEjQ31Ux5gt5uOdKZPrcp1xkRhWIQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797494361;
+	c=relaxed/relaxed; t=1797494451;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,102 +32,100 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=C/RNlbNM7k5KHdDLoVvRQu5Sygf/rZT4vQiriWcxZTw=;
-	b=cNkdrePle6fERsUIp1peEUB5szwLhlFVO2NZ9y0lvdDqyHe1UWckHylT+EQBClUioz61
-	 6xHRHRryxFnE1WMDO4zLNP0hbHcdM3EW9TRmgvn3ypsgBX5j9kaugj812esqPMzML5jTt
-	 /45zv/UEaxpbGE39LL2kPTI5I7JY7DHH7gA196lk9BB1ng8BT8RtlQd/CnLbWgBMMKjbY
-	 uUHexM3HUmfzdKi397sWUzrqBg1VtTCJBklDwqC1f9bYDqoeQ//iUbgn2rmkY/qnPmce+
-	 d/A8sWn/uXtJIpcQpGUaso6jQTcEPNu2LTfdCwQlrjMIKLa7TGHRXjS9DkyViusZchA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=SgxiGAbIiW7Ld/yS2pmdFBD/GnXCmVb+oNnR0wDJOhI=;
+	b=NF8/pDd+zAzcwzjYgcCltOvgZ1G5ms3OqseHuzgR8+DQ4il22f76QPfHYdW9HY0kv0h5
+	 SHiJ1fXlRjcxbA4B8PZmDdH2tDov9Zdqr7y+cyqYOlOBmatFRr7lcysigDx641pIVMQ++
+	 7DnoD7LPVsSazPd4+zY70kxqZhxOB0xMNW+CLcq3UNNPeS/F+QTBK9FIOt+mZrd+XWT5w
+	 Wd/g7lfNwW1gPrCPJhDt7MxQ/+Lh4K4wvsQDHdopfFa9VclarvUNoKUKzrYbhcvy5U6Uf
+	 uEE/S+FzqsMMZiDBaDabl/TnmcWKQxh7csXAt20OGdnzgLK13otJu7nqC4ktHM2ZLZA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797494361;
-	bh=C/RNlbNM7k5KHdDLoVvRQu5Sygf/rZT4vQiriWcxZTw=;
+	d=lists.u-boot-project.org; s=default; t=1797494451;
+	bh=SgxiGAbIiW7Ld/yS2pmdFBD/GnXCmVb+oNnR0wDJOhI=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Nh8jHTeXRzov/vbT1mcSJuDQk0PBip4x85kuV4WC1TOpVn+nMwdlCgnOdauej+YaO
-	 8puuF3s+RPcU7npV6jhXPEhKKj4iU7GJ/Fga5TkNy55IkmDvwjbL0i2STC2utxWJuK
-	 yPq3WoSCqfJphzNBCJF076+v7iXgRbjNmJB1q51tgeR5BgM77rtOY4KoxD8iSM6B0f
-	 E9+Cr2TyYHoq/F7NX+ecsrETmaxz2sCaQwmnuN7UyHH3otbtKryXpHOCOGoh/92E0a
-	 hb6f8ItXoAeKCxdYKuULhbPEDSUrks/Yzr5lv0PrdoBkRUPvtfPMIrAcGXKhO0ezv7
-	 Dwc9IgxgZI58g==
+	b=WW9NRT7MeZQMUTfNek6wB/yE+bz5vStiNeIo5eMhIPRrTJQ9RIu10rLxW6ZlwBjN1
+	 jJL0qX6Jy1NHJo0zfOacKKQvgSmv8i8TlIWklkZwhbdJbCHlJTS1xooVLJZOgb2I2I
+	 YEYeGAnQHcIOg8a1e1gG7oUDmFt/7dPZi0vgDPo4e0SZY0ngh5982AqoKWf9zmEmD1
+	 O3OJRCaKpMRrR8KnIFjTWm7tQEjuGkpvGfMvZdjLCnJYA94blfmYJrXLj0AL77LepF
+	 z1pO+1w/58oMSoxbf/0HBQ0At1IaQ51lUJhakXdCAcnXVSYIKEnv9rvwl5enwnlwks
+	 26Px8bqz35kLQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 50FB660A97;
-	Thu, 17 Dec 2026 07:59:21 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 18B0F1A6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id DF3B4820A9;
+	Thu, 17 Dec 2026 08:00:50 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7CD2875E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:00:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C2F9E8207D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:18 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6EAC540E04
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:00:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yA-amGeByq-4 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:59:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0A7A2820CD
-Authentication-Results: smtp1.osuosl.org; arc=none
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id f48nzGHN-RM2 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 08:00:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C80A340DFA
+Authentication-Results: smtp4.osuosl.org; arc=none
  smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=sumit.garg@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=kZbKdOOv
+ header.a=rsa-sha256 header.s=k20260515 header.b=ebEbpFjs
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 0A7A2820CD
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:17 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C80A340DFA
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:00:48 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 51E9F4115E;
- Thu, 17 Dec 2026 07:59:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4EB8C1F00936;
- Thu, 17 Dec 2026 07:59:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 3651040869;
+ Thu, 17 Dec 2026 08:00:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A6701F00936;
+ Thu, 17 Dec 2026 08:00:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797494357;
- bh=C/RNlbNM7k5KHdDLoVvRQu5Sygf/rZT4vQiriWcxZTw=;
+ s=k20260515; t=1797494448;
+ bh=SgxiGAbIiW7Ld/yS2pmdFBD/GnXCmVb+oNnR0wDJOhI=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=kZbKdOOvpk2CLi0UmmjtXtA+cXLb6kX9mYQRgwPpxoTOxSEvQkhEdzyZ6mYn8SKPq
- UgMKXxgqu5KS1GXQABy0iRrRrtQHhajfLrpWUnZ9cT+MtTDq4dZRzBA/AQK82JAFPB
- tSCdv++5quZgilBgBoXK2qg6K85qa/1nJAAYEfDdBg2nYeAAjtlBrnW1i2hXlAdxks
- b0kKFMo17cdLXeV2onPKD3WCC5TE6cDdHC56R/rZs/K7wZ5JZl8L1EXcg3GFGSuM/A
- PfdyKsSnIKEJL0ddtbxaDAyl1ieEkVK7OXCG9ZZ2mHFiwSwAToSHmpZd9X+MPEswuz
- 3R6kMJrXqfo0Q==
+ b=ebEbpFjs7coTdA/bJhJ1Fd2uSi9ypIqzjmDTekrOcWKPrtxow2nvYf32zw5AttypS
+ hIleEnIq6etEd/+iVRA3jQinBMwtwB7xmLWdJvdzXrmYrHJLNHkOWrjbw+mpsoSr6J
+ Bh0EbVDcwu4YNbL++ZolK3IoeMUN/fHr2bT0kXOVfNHhc7Woc7AA4gVT2gv2cThzoz
+ HE9vSBNhMK5ZsjCHOlwl72b+OKrL3GAjypcJNrrlHGum/eJdVZZZQaicJIx4Wp5E1J
+ Nbkc0Cp7YcHt4Tdl2L8dOAw7mXJwL9RztJfkQzRYzaIP/Z/wEbHgws2Cg0N9yqlxZ6
+ SP0Zb2W4ag+7A==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/2] configs: qcom_defconfig: enable RPM regulator driver
+Subject: Re: [PATCH v3 1/3] board: qualcomm: tfa-optee: enable the OP-TEE
+ library
 From: Sumit Garg <sumit.garg@kernel.org>
-To: Biswapriyo Nath <nathbappai@gmail.com>
-Cc: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
- u-boot-qcom@groups.io, Tom Rini <trini@konsulko.com>, 
- Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>, 
+To: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Cc: Sumit Garg <sumit.garg@kernel.org>, u-boot-qcom@groups.io, 
+ u-boot@lists.u-boot-project.org, 
+ Aswin Murugan <aswin.murugan@oss.qualcomm.com>, 
+ Pavan Kondeti <pavan.kondeti@oss.qualcomm.com>, 
  Casey Connolly <casey.connolly@linaro.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Vincent Jardin <vjardin@free.fr>, Johan Jonker <jbx6244@gmail.com>, 
- Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Tom Rini <trini@konsulko.com>, 
  Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, 
- Michael Srba <Michael.Srba@seznam.cz>, 
- Quentin Schulz <quentin.schulz@cherry.de>, 
- ~postmarketos/upstreaming@lists.sr.ht
-In-Reply-To: <20261127-qcom-rpm-regulator-v1-2-c150ea719275@gmail.com>
-References: <20261127-qcom-rpm-regulator-v1-0-c150ea719275@gmail.com>
- <20261127-qcom-rpm-regulator-v1-2-c150ea719275@gmail.com>
-Date: Thu, 17 Dec 2026 13:29:01 +0530
-Message-Id: <179749434133.26825.6856859363114588791.b4-review@b4>
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>
+In-Reply-To: <20261203-monaco-ventuno-q-v3-1-a244055e5e5d@oss.qualcomm.com>
+References: <20261203-monaco-ventuno-q-v3-0-a244055e5e5d@oss.qualcomm.com>
+ <20261203-monaco-ventuno-q-v3-1-a244055e5e5d@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 13:30:40 +0530
+Message-Id: <179749444053.26825.10275894782896758622.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=232;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=895;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=VoNJPkm5n4xLDizb9pQxd0MFiDpA9tO73MOzoS3X/Vw=;
- b=kA0DAAoW1BqjeU3rPJwByyZiAGsjlkqiP6HIxGKLDImYov2QCSW5AhrkJOlV0B1PDhLzJIUhB
- 4h1BAAWCgAdFiEEZfX2lrYS/n1VOsgM1BqjeU3rPJwFAmsjlkoACgkQ1BqjeU3rPJwVQAD/cUxZ
- N4YFgoGyHyZ3Kaa6L8q0ij6Tt3urOAMRb75xbG4BAIRQTYvzLcvP76fgcb02/RRbVxbEs6ze3fK
- mX4O08/IE
+ bh=MtgmaNAW9xhIZOYF43FxSYaNU7FBvZQFJxgLEooTuEg=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVp63+Yxw56/turseTF/xZKOlSkFlvfcHq+Q2uq/q8V
+ nn6zqcCO0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAiF3cxMqzU9dsl3p1/KOvc
+ 6wvnNQLVe/64J3ztC1Yz//znhum9D58ZGT5+Wfr5j6SPUA539OFykfKt++q8Ni3rjJmZn3RjuVx
+ mLAMA
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -142,14 +140,25 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Enable RPM regulators by-default for Qualcomm SoCs.
+> OPTEE_LIB defaults to y when OPTEE is set, but that default never
+> applies here: qcom_defconfig leaves OPTEE off, so its .config records
+> "# CONFIG_OPTEE_LIB is not set", and merging tfa-optee.config on top
+> turns OPTEE on while the explicit "not set" survives. Without
+> OPTEE_LIB, optee_copy_fdt_nodes is a stub, the /firmware/optee node
+> never reaches the OS device tree and Linux does not bind its OP-TEE
+> driver.
 > 
-> Signed-off-by: Biswapriyo Nath <nathbappai@gmail.com>
+> Enable OPTEE_LIB in the fragment, next to OPTEE. An imply or default
+> in Kconfig would be overridden the same way.
+> 
+> Fixes: 8459d9c3b415 ("board/qualcomm: Introduce TF-A and OP-TEE config fragment")
+> Reviewed-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
+> Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
 
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
