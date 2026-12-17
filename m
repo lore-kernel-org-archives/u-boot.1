@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8BB606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:31:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989E4606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:31:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=S7HKC9YU;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lGVJvxiO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZVpVTW/V;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=STzNo0Yq
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DD406410B1;
-	Thu, 17 Dec 2026 13:31:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5F26A41121;
+	Thu, 17 Dec 2026 13:31:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wAVU-a4sJwAG; Thu, 17 Dec 2026 13:31:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BD9FD41115
+ id mE7ap_zDfGXv; Thu, 17 Dec 2026 13:31:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D5EBD41102
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514298;
-	b=FQzFwnzEpokeTbo0nMVYU1YJwZPYJ/vl35CZTVZsiXUrdM/0fQQ63FZhWxczKHnanHlU
-	 ZGZEX2zl9adZ/S9r1ShL4Cvx53I56wdz1BKVqB6fyxIBbawVhxg3p8eEpQy2MPAJtt3RV
-	 5lai2CeAAkh61BXl+IHLhMypXB9UTPkJD3eCLo2HawLnLqID3oOX8J6K1x6ErrsP9LWYr
-	 2eSeX5jtN+i4qpOrS6HslZjpWV7JyFm2VmZw3goHi0SBA/GCBZtnjIlZ1sa3BjedU5SA0
-	 f06ELnR12WueIlOWZtr2hEEI5K5xYwmvoL/dYf68KGx1kC2Gm51rOA7Y0JJttZHzRRA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514300;
+	b=c7Xd4MrL9T6xKfw51NmK7RsKQDgWHPy8IbMgZmzuCPybW2AlUUe+AoSPDn1v0zOx9gcP
+	 XbLLRuEc1TObGrTB7rdMksML6UvwjfrU8WKmx4dLvLwPrR/JS7VHsQ4dZ2zK9A32j8yB6
+	 XsFKMp+eKnbBO08C0lFnxjnpOsTDJf1zkJgUugFY4WGWwOwpLFaYb/uEpM74mLZNlJE3x
+	 j05fwOL8SkSo4NZl8UCP8vCU7QqwtlBt1210gA4Hx/yTi8t+9bute61i5XBSqlBIlfRUB
+	 T44Rqe5lY+80nZLhYjbHrX1qJ7dXcfGP1njWPg272E7qC4Yih3Dl0DMTf16DLl4XyBQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514298;
+	c=relaxed/relaxed; t=1797514300;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=ZP8TPdX64/PrN150mXL48vm8rqzzvJh8E9A7DgzUzaM=;
-	b=L5H3ciJquMzLNjoUThlWDamXw5YBjzpzYXqjKeUSRgV3n60aC7vHd+HMpWa30RqY2UYv
-	 BVwl7cDPJAi0hx/fjKnaRSo/2iXquvwOXXCmrgIjDALG3wpHCPGtKvkG/YWvx2nLUDGaZ
-	 Toj1thFrUh360/3Z+LANI9ppVguFgHOfV15le3vu1UcyTUewsX3iCA/70hQY94c7fmVBR
-	 Iwz5bCb8tKqe9uYDxDDHFGNJuKhdQeOWzbyUW2PfPeaXXXZ/3oCJbGQ3OY1spx8fr6/OT
-	 hNUSg2y2GAYwBH7aACjDyMnFi2DClHT4hkqD8ERI+mEvlD3fvqzpaS3hFsy+bqqR2YA==
+	bh=9QxA/waR9KrN18HuDuVxeWFTaRqMqVST/rXF5O+T6Vs=;
+	b=UEFu3UdO4H8qlb9TndBLox5KKh7fmwlsnTmbRhytJg5K+9GmcjeHgpCJ4BGYZc3SHku7
+	 +IhUbw9jf+eurCVhIITw1bLywCkYp5CJxFIADUEH1qovJNEduoMhzBgDhWhynUJlKwXB0
+	 inAfMyAfhxak4ondxekLiaYKSMlT82fulAGgIkVWwmN5MZhLLqpOmbJ5TqjmO77yJm59/
+	 KIqIeo0CvjeCQiAe2flZlq/C+k+17DgcRBBnX3cng1WDVDdOHFLMjBWiFHK5QBu8TRCa1
+	 rpciGhJ6aZbkBALz27ITXPllAa6c5ikvkQtfCIWncCiCmT8ohwyV943jCsdfWw7+aNQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514297;
-	bh=ZP8TPdX64/PrN150mXL48vm8rqzzvJh8E9A7DgzUzaM=;
+	d=lists.u-boot-project.org; s=default; t=1797514300;
+	bh=9QxA/waR9KrN18HuDuVxeWFTaRqMqVST/rXF5O+T6Vs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=S7HKC9YUsH6HeBINxe2D5XE7pxpOA6vmE/NfpybzYsyjk36An01kPw9p/Mfu7R5uH
-	 hDGmfi4QF9mYs5oO19yvX8o4lFoQ9WPuZ0F2bzAo7ae4/2ARbdJBzyDeKjXouypzWW
-	 rO1QLyvKRlNt2vG4fq+m/ho0Ppg5gPmrHwEFT0Zc2piXfq8NZBvC2jksmQF00u1P7O
-	 m5MpBDJCtIYswTAzFfx3yDK8LjSb15UjZvRPe80JrPy8h2ZTGB9gMLvcB3xpm0c5OQ
-	 CNBbI+Lg8vMPcEKryG+vbIbF6M4sUQdIqewySewVw0s+KkGY6DG3+pI1SyaNbTn+Mz
-	 gBdIdlPIVC5wA==
+	b=ZVpVTW/VS+4/S75TXklUWIdMQQ/LmPI9TX5CHZVQmOGJBcyBZOqnUtwfwbPJY+kZq
+	 LraDAQjSUe3QOueMDi6BwckfWwhM9YZcgnzajQt1tcukNj9Mmaci5dW8vV5JXsa+l1
+	 t9/1NZGuU2dx6Ca//HZZFDboQ7btZnJbTnLy44OQVRE4UFt7gF29dtnrXPOAGdqary
+	 hFpKzvIqAz50NzcMBMQ3lK/ZadMZ/svvRpCD9QHSU3k/ch4h3raoEwv+sKo7ib2Nvz
+	 tbvA+WXG8emvVAePilsiZWAdjv8NxNkZ0FbbUHxGglrYmckPHS6DTGMd4jshY/8UyD
+	 SW+i5a1vRRh+A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BD9FD41115;
-	Thu, 17 Dec 2026 13:31:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D5EBD41102;
+	Thu, 17 Dec 2026 13:31:39 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1757E1836
+ by lists1.osuosl.org (Postfix) with ESMTP id E26CFE5C
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 08A9D4071F
+ by smtp2.osuosl.org (Postfix) with ESMTP id D4A08406F4
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4uEVrsMozDfW for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 10:37:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org E2F8D406F4
+ id r93Q83-7_0dT for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 10:37:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org F1FF640712
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::530"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::632"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com;
+ client-ip=2a00:1450:4864:20::632; helo=mail-ej1-x632.google.com;
  envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=lGVJvxiO
-Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com
- [IPv6:2a00:1450:4864:20::530])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E2F8D406F4
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:23 +0000 (UTC)
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-6c413d32a29so101687a12.1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 02:37:23 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=STzNo0Yq
+Received: from mail-ej1-x632.google.com (mail-ej1-x632.google.com
+ [IPv6:2a00:1450:4864:20::632])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id F1FF640712
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:24 +0000 (UTC)
+Received: by mail-ej1-x632.google.com with SMTP id
+ a640c23a62f3a-c504707acfeso5339366b.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 02:37:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=linaro.org; s=google; t=1797503842; x=1798108642;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ZP8TPdX64/PrN150mXL48vm8rqzzvJh8E9A7DgzUzaM=;
- b=lGVJvxiO25B5ZhEA1AloFacfRV+YMgE7TiVhD10I4nv0IiESXSn4mhXqEsGtytAbLF
- Q1nss+mAKNz1o3K7xnu3KIOH0drTw0DWhMbrr9LlYUB1lPIu5T6/f8phs2WJhO6cjwyR
- 5IZLekhUbWa/E+eZSGuO0TsHOH0quc0j3dPSHE19ytYplDMg3ugpJ55cqj3AUZWz4zbH
- qsTY3KI6zDH+Szg7vA0Uo7Nq/ehct0v7meGL7ZCBl6oDfSuNt3zoqnRJmDuKemxql4Yp
- 4nCnGXPa54vamkkwG7irAw6MmGdrqShLPGP91Bb6C7BfgPs5MPUNGs5BL0l4lNaJ1a7G
- tr6Q==
+ bh=9QxA/waR9KrN18HuDuVxeWFTaRqMqVST/rXF5O+T6Vs=;
+ b=STzNo0Yqz6Y/F/EzGLCvVcurcsKf2oqaJL7Jykark0M//btWGh8FFEnBrsksAS20M0
+ RQ8dogCXwscAPsCUgqayc5eaUgP+bSrUZdyQR0sCll74dEJTD8fzhse1tTrOff/pVQQd
+ 4dr4vy7U5SOIoe4kk4EOaeIIAg6oWRyIPQhF7eWWs1rr7mngWJhdyjgj8nzjcK1SnJBT
+ HbNnTFoRIkn/a6HCbnONoVzKPqfQWsTIveAyDVxdqctvEanCKT+/3y3B9nakwUfj/G4S
+ 8RrmBzSeIjTAB9BCoreVUHGCfrjiCKy77sPToBfx/asWWmQoYdOE374J1kmxnchXkk+M
+ dmXQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797503842; x=1798108642;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ZP8TPdX64/PrN150mXL48vm8rqzzvJh8E9A7DgzUzaM=;
- b=2uRfnhsd8hzsAMRcjmdFUZlIWgj+AhqQwe/qf2CkVKgSNNKTROKnQMkTvQCr/ZYNOj
- Zdfeil00wBs41TZbHWahwcVnvuG0hnudWF4D97uHHucEF7Qv1HeQzk6KIF30v1PbbkVQ
- oy+SOmhgJZbxQtKel7RyX8nRZnaNXfRWqwrilayEVt/CjarBwrBuNGHZHghF5esImJde
- yvGs/41aPzvdSyEEFDTjhAaukmelo8siw+iFaXc3jN5G4l5Di4cWKzmGTpPqwvtLo6OY
- n9ACUWIhgJNIZ4ou45jZLTYKcUfZ0/YrIcd2Mz3OAeQr2Psswo7DC+7mZKiAaPxyTdX8
- +eFg==
-X-Gm-Message-State: AB4q+uFsAa/Sckf5VrPoloktYLS6B4zc3f8zYa/10Yfj3BFKTlFQd/yq
- VhOibK0Y5qXZJx/i2fTWXXytesOzRaPHxLuhRI5Jco7bC+YkoL1uiQYni7qKd4B8WTOaGFW9SVH
- gaHEU
-X-Gm-Gg: AZFdTZeVFFKRgj62sa1hHFhW3V/zJb1pKkH1KbfEYlwKiyqYVoEVcnOtnfcC5nkwTgc
- YzEwEa5pBT5+GGfDBw7UMXxuiMFr5pSTekIUhdyASRR4GSQxwg2nvPQVtqGj5mvgB3RICUmagRD
- fQz2Vgd9dyvgnlf/mXMRThUXKWuK0Kk9w7s/JYqQY7todqZr9Bukszb7HwVcf2gfROo3QwtPeYf
- WJee/xtwWZTNYDuaB84OxM8rWJYgr2/h5a4HBuib1aIROqYB4OxQFt1o1KBSTGlZjYiVNTFGcR0
- hLcvqljnsDGap7081pFJgPc1sHFy7VsUrvQ0HfTBM729N5UseRrdVwz0utnmtiVIkhbf89EHqbz
- xe9f6NfggmdGzwA5Mfb3E8XlKiVIuFZ1RMeuEeV6H0qOCdPnSp5UmYZn4YzeZYTFJ3tkBAcdW6V
- gpGtHblCmJEX3tcO/U3x9OqtnAd2oc9CzGW/S4zjUXirrimdNycTxatM1qgNQDDfpuqWj7RGsca
- KE225iV6fwQDUVu5kxsAOPSS+vi+40YqUKtIVr75AB6N6pa+jAferRBbrFiZbt19MkDhR4CWecp
- 6HTkI6BZoTjir0zqA5tUiyWlTHHgdOc0u2HCHQlcxf9Efd3jawXKwv/uZm1a7/LDetI+dLrefUB
- V6+7ZW6F32Q==
-X-Received: by 2002:a05:6402:a25a:10b0:6b5:4b1f:d8ab with SMTP id
- 4fb4d7f45d1cf-6cb349b4686mr932652a12.3.1797503841717; 
- Thu, 17 Dec 2026 02:37:21 -0800 (PST)
+ bh=9QxA/waR9KrN18HuDuVxeWFTaRqMqVST/rXF5O+T6Vs=;
+ b=H2Q8cI+dgjUKxVGq+jdHhkgmISU2yDPzkAHDkQsZ1p2BQwoPPeXFeImffzE3DQMiQ6
+ apBX3OVrGUnTagPOA74sqblXwTelRGojrxpZxYLyS9FLKgdS6kzIMT8Y8F+hYuVcCoSv
+ jedONPwT6vP0dcmj0VXv71g//35RpH/8dssyHaediQ4Vex2HdItk8u5lKCSnc7EXuItk
+ wQCpvETo40AVsaO/n3bIhoSlap/5BMQD8f1ZTIRCO9rGRVqnyZ8di13P6Inh1r/VjpUD
+ T1hxmvLa4sSj8XytwVMfKRGcJJNPQbAhyAmDu2vhbC2bVsu5YgxARZbdIlSqrtp/6RYb
+ 4XzA==
+X-Gm-Message-State: AB4q+uHe5BcRydLUr3ZQYcB/IHCeZYL49XceYgy4I5ImkKsmNocsvuN2
+ YdniNRdeEx8RCtfms9UU8MmzEW19Dw/dqlb2SbS8MvdVaOosNR4qgmvOGs0geiygEsf0kmTmCQQ
+ zg+1O
+X-Gm-Gg: AZFdTZd5Xo+tEQwBqgH8jNoq/nBysUDlJ9Tw2N5W6b8+NmdfB8W5oPg8TugUw2DO9rY
+ TdGdHFBQPtFNmnhJazM7Go4hSCxlS1Z3z/ICko5wQkftLWiD4J6lx3/ib31+d9KpucFs0wLX2x8
+ 3rSRzv6W50zyz0xRhG9uIw7pbw7FHb2RkdcZkkpoUuT7XRDgIPWLgaY0MyOWP6AGmgWWDpawMsL
+ 8G+BPWbP43KFWPRa5MOsn5us8pWwNkh18NdkuC3l1QnD+KySlgM15RUbgbCVqTTQ/pXZiIIhkfK
+ xJSGHbpk9ejZpx2ckaVwzlktzx0Y6dU57hlMUgOQuOyIZrZxZaQzch6D75ILK10YY9Zvhag7qWo
+ FEwHb0bb6FfPI/A+2wriciwDlWaxeZfbIpaoOT+w5+iuuH4trijmQpg2q2MYDyUfmMpH0GrwoZQ
+ p3Yi6LvDZFN6AkkAiuUQkqjJyPB0oCiNVca+33rYlRvHf3jIuZZoqo3GlfQAPI4qZ9ylnUxddSQ
+ HhJ5amP0bt8E4UoYVMIFV01SqO520iw2Db6xeKNRThaFuRHD22uM5DKA1xUy8J5/13NNdc1wVDt
+ hSKG4RXTShGM8Y6TJ3dyzbPx7epRfJb9K1rS3cjaxOmznclX61wOlPdwkPh99RLmH1TdWWFZ/K6
+ S8VWgFrEN1Q==
+X-Received: by 2002:a17:907:b9d8:b0:c52:3341:b4f1 with SMTP id
+ a640c23a62f3a-c56a32a6463mr106665066b.1.1797503842485; 
+ Thu, 17 Dec 2026 02:37:22 -0800 (PST)
 Received: from localhost (c-85-229-7-191.bbcust.telenor.se. [85.229.7.191])
  by smtp.gmail.com with ESMTPSA id
- 4fb4d7f45d1cf-6c8fe53b4e6sm2007211a12.22.2026.12.17.02.37.21
+ a640c23a62f3a-c5670f16683sm158665066b.87.2026.12.17.02.37.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 02:37:21 -0800 (PST)
+ Thu, 17 Dec 2026 02:37:22 -0800 (PST)
 From: Anders Roxell <anders.roxell@linaro.org>
 To: u-boot@lists.u-boot-project.org
 Cc: raymondmaoca@gmail.com, ilias.apalodimas@linaro.org,
  jerome.forissier@arm.com, Anders Roxell <anders.roxell@linaro.org>
-Subject: [RFC PATCH 13/16] pkcs7: add accessors for the content and the
- authenticated attributes
-Date: Thu, 17 Dec 2026 11:36:50 +0100
-Message-ID: <20261217103653.2814395-14-anders.roxell@linaro.org>
+Subject: [RFC PATCH 14/16] lib: mbedtls: use the PKCS#7 accessors
+Date: Thu, 17 Dec 2026 11:36:51 +0100
+Message-ID: <20261217103653.2814395-15-anders.roxell@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217103653.2814395-1-anders.roxell@linaro.org>
 References: <20261217103653.2814395-1-anders.roxell@linaro.org>
@@ -163,224 +162,97 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-content_data in struct mbedtls_pkcs7 and authattrs in struct
-mbedtls_pkcs7_signer_info are public fields. In #11019 Gilles wrote
-that private fields are not API, and asked which accessors people need.
-So add accessors.
-
-Make both fields private, and add mbedtls_pkcs7_get_content_type(),
+The Mbed TLS subtree made content_data and authattrs private, and added
+accessors to read them. Use mbedtls_pkcs7_get_content_type(),
 mbedtls_pkcs7_get_content() and mbedtls_pkcs7_signer_info_get_authattrs().
-
-The new test only covers a message without content and attributes,
-because the framework has no test data with Authenticode content yet.
 
 Signed-off-by: Anders Roxell <anders.roxell@linaro.org>
 ---
- .../external/mbedtls/include/mbedtls/pkcs7.h  | 57 ++++++++++++++++---
- lib/mbedtls/external/mbedtls/library/pkcs7.c  | 24 ++++++++
- .../tests/suites/test_suite_pkcs7.data        |  8 +++
- .../tests/suites/test_suite_pkcs7.function    | 38 +++++++++++++
- 4 files changed, 119 insertions(+), 8 deletions(-)
+ lib/mbedtls/pkcs7_parser.c | 30 ++++++++++++++++--------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h b/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-index 1a49ad6109dd..7eb995fe1377 100644
---- a/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-+++ b/lib/mbedtls/external/mbedtls/include/mbedtls/pkcs7.h
-@@ -121,8 +121,8 @@ mbedtls_pkcs7_content_type;
-  * Secure Boot
-  */
- typedef struct mbedtls_pkcs7_authattrs {
--    size_t data_len;
--    void *data;
-+    size_t MBEDTLS_PRIVATE(data_len);
-+    unsigned char *MBEDTLS_PRIVATE(data);
- }
- mbedtls_pkcs7_authattrs;
+diff --git a/lib/mbedtls/pkcs7_parser.c b/lib/mbedtls/pkcs7_parser.c
+index b199a8f25e27..0d68afc6ffe5 100644
+--- a/lib/mbedtls/pkcs7_parser.c
++++ b/lib/mbedtls/pkcs7_parser.c
+@@ -219,12 +219,15 @@ static int x509_populate_content_data(struct pkcs7_message *msg,
+ 				      mbedtls_pkcs7 *pkcs7_ctx)
+ {
+ 	struct pkcs7_mbedtls_ctx *mctx;
++	const unsigned char *content;
++	size_t content_len, header_len;
  
-@@ -137,7 +137,7 @@ typedef struct mbedtls_pkcs7_signer_info {
-     mbedtls_x509_buf MBEDTLS_PRIVATE(alg_identifier);
-     mbedtls_x509_buf MBEDTLS_PRIVATE(sig_alg_identifier);
-     mbedtls_x509_buf MBEDTLS_PRIVATE(sig);
--    mbedtls_pkcs7_authattrs authattrs;
-+    mbedtls_pkcs7_authattrs MBEDTLS_PRIVATE(authattrs);
-     struct mbedtls_pkcs7_signer_info *MBEDTLS_PRIVATE(next);
- }
- mbedtls_pkcs7_signer_info;
-@@ -159,10 +159,10 @@ mbedtls_pkcs7_signed_data;
+-	if (!pkcs7_ctx->content_data.data ||
+-	    !pkcs7_ctx->content_data.data_len)
++	content = mbedtls_pkcs7_get_content(pkcs7_ctx, &content_len,
++					    &header_len);
++	if (!content || !content_len)
+ 		return 0;
  
- /* Content Data for MicroSoft Authentication Code using in U-Boot Secure Boot */
- typedef struct mbedtls_pkcs7_content_data {
--    mbedtls_pkcs7_content_type data_type;  /* Type of Data */
--    size_t data_len;    /* Length of Data */
--    size_t data_hdrlen; /* Length of Data ASN.1 header */
--    void *data;     /* Content Data */
-+    mbedtls_pkcs7_content_type MBEDTLS_PRIVATE(data_type);  /* Type of Data */
-+    size_t MBEDTLS_PRIVATE(data_len);    /* Length of Data */
-+    size_t MBEDTLS_PRIVATE(data_hdrlen); /* Length of Data ASN.1 header */
-+    unsigned char *MBEDTLS_PRIVATE(data);     /* Content Data */
- }
- mbedtls_pkcs7_content_data;
+-	switch (pkcs7_ctx->content_data.data_type) {
++	switch (mbedtls_pkcs7_get_content_type(pkcs7_ctx)) {
+ 	case MBEDTLS_PKCS7_CONTENT_DATA:
+ 		msg->data_type = OID_data;
+ 		break;
+@@ -239,17 +242,15 @@ static int x509_populate_content_data(struct pkcs7_message *msg,
+ 	if (!mctx)
+ 		return -ENOMEM;
  
-@@ -172,7 +172,7 @@ mbedtls_pkcs7_content_data;
- typedef struct mbedtls_pkcs7 {
-     mbedtls_pkcs7_buf MBEDTLS_PRIVATE(raw);
-     mbedtls_pkcs7_signed_data MBEDTLS_PRIVATE(signed_data);
--    mbedtls_pkcs7_content_data content_data;
-+    mbedtls_pkcs7_content_data MBEDTLS_PRIVATE(content_data);
- }
- mbedtls_pkcs7;
+-	mctx->content_data = kmemdup(pkcs7_ctx->content_data.data,
+-				     pkcs7_ctx->content_data.data_len,
+-				     GFP_KERNEL);
++	mctx->content_data = kmemdup(content, content_len, GFP_KERNEL);
+ 	if (!mctx->content_data) {
+ 		pkcs7_free_mbedtls_ctx(mctx);
+ 		return -ENOMEM;
+ 	}
  
-@@ -202,6 +202,47 @@ void mbedtls_pkcs7_init(mbedtls_pkcs7 *pkcs7);
- int mbedtls_pkcs7_parse_der(mbedtls_pkcs7 *pkcs7, const unsigned char *buf,
-                             const size_t buflen);
+ 	msg->data = mctx->content_data;
+-	msg->data_len = pkcs7_ctx->content_data.data_len;
+-	msg->data_hdrlen = pkcs7_ctx->content_data.data_hdrlen;
++	msg->data_len = content_len;
++	msg->data_hdrlen = header_len;
  
-+/**
-+ * \brief          Get the content type of a parsed PKCS #7 signed data
-+ *                 message.
-+ *
-+ * \param pkcs7    The PKCS #7 structure, parsed with
-+ *                 mbedtls_pkcs7_parse_der().
-+ *
-+ * \return         The content type, or #MBEDTLS_PKCS7_CONTENT_NONE if no
-+ *                 message was parsed.
-+ */
-+mbedtls_pkcs7_content_type mbedtls_pkcs7_get_content_type(const mbedtls_pkcs7 *pkcs7);
-+
-+/**
-+ * \brief          Get the content of a parsed PKCS #7 signed data message.
-+ *
-+ * \param pkcs7    The PKCS #7 structure, parsed with
-+ *                 mbedtls_pkcs7_parse_der().
-+ * \param len      On return, the length of the content.
-+ * \param header_len On return, the length of the [0] tag and length in
-+ *                 front of the content. This can be \c NULL.
-+ *
-+ * \return         A pointer into the buffer that was parsed, or \c NULL if
-+ *                 the message has no content. The pointer is valid as long
-+ *                 as that buffer is.
-+ */
-+const unsigned char *mbedtls_pkcs7_get_content(const mbedtls_pkcs7 *pkcs7,
-+                                               size_t *len, size_t *header_len);
-+
-+/**
-+ * \brief          Get the authenticated attributes of a signer.
-+ *
-+ * \param signer   The signer info.
-+ * \param len      On return, the length of the attributes, including the
-+ *                 [0] tag and length.
-+ *
-+ * \return         A pointer into the buffer that was parsed, or \c NULL if
-+ *                 the signer has no authenticated attributes.
-+ */
-+const unsigned char *mbedtls_pkcs7_signer_info_get_authattrs(
-+    const mbedtls_pkcs7_signer_info *signer, size_t *len);
-+
- /**
-  * \brief          Verification of PKCS #7 signature against a caller-supplied
-  *                 certificate.
-diff --git a/lib/mbedtls/external/mbedtls/library/pkcs7.c b/lib/mbedtls/external/mbedtls/library/pkcs7.c
-index 96b09b396a41..5192db22a12a 100644
---- a/lib/mbedtls/external/mbedtls/library/pkcs7.c
-+++ b/lib/mbedtls/external/mbedtls/library/pkcs7.c
-@@ -828,6 +828,30 @@ int mbedtls_pkcs7_signed_hash_verify(mbedtls_pkcs7 *pkcs7,
-     return mbedtls_pkcs7_data_or_hash_verify(pkcs7, cert, hash, hashlen, 1);
- }
+ 	msg->mbedtls_ctx = mctx;
+ 	return 0;
+@@ -263,6 +264,8 @@ static int x509_populate_sinfo(struct pkcs7_message *msg,
+ 	struct public_key_signature *s;
+ 	mbedtls_md_type_t md_alg;
+ 	struct pkcs7_sinfo_mbedtls_ctx *mctx;
++	const unsigned char *authattrs;
++	size_t authattrs_len;
+ 	int ret;
  
-+mbedtls_pkcs7_content_type mbedtls_pkcs7_get_content_type(const mbedtls_pkcs7 *pkcs7)
-+{
-+    return pkcs7->content_data.data_type;
-+}
-+
-+const unsigned char *mbedtls_pkcs7_get_content(const mbedtls_pkcs7 *pkcs7,
-+                                               size_t *len, size_t *header_len)
-+{
-+    *len = pkcs7->content_data.data_len;
-+    if (header_len != NULL) {
-+        *header_len = pkcs7->content_data.data_hdrlen;
-+    }
-+
-+    return pkcs7->content_data.data;
-+}
-+
-+const unsigned char *mbedtls_pkcs7_signer_info_get_authattrs(
-+    const mbedtls_pkcs7_signer_info *signer, size_t *len)
-+{
-+    *len = signer->authattrs.data_len;
-+
-+    return signer->authattrs.data;
-+}
-+
- /*
-  * Unallocate all pkcs7 data
-  */
-diff --git a/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.data b/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.data
-index 5eecbf40261e..f425a0611d9f 100644
---- a/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.data
-+++ b/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.data
-@@ -10,6 +10,14 @@ PKCS7 Signed Data Parse Pass Without CERT #3
- depends_on:PSA_WANT_ALG_SHA_256
- pkcs7_parse:"../framework/data_files/pkcs7_data_without_cert_signed.der":MBEDTLS_PKCS7_SIGNED_DATA
+ 	signed_info = kzalloc(sizeof(*signed_info), GFP_KERNEL);
+@@ -364,14 +367,14 @@ static int x509_populate_sinfo(struct pkcs7_message *msg,
+ 	signed_info->sig = s;
  
-+PKCS7 Get Content Without Content And Authenticated Attributes
-+depends_on:PSA_WANT_ALG_SHA_256:PSA_WANT_KEY_TYPE_RSA_PUBLIC_KEY
-+pkcs7_get_content:"../framework/data_files/pkcs7_data_cert_signed_sha256.der":MBEDTLS_PKCS7_CONTENT_DATA:0:0
-+
-+PKCS7 Get Content With Multiple Signers Without Content
-+depends_on:PSA_WANT_ALG_SHA_256:PSA_WANT_KEY_TYPE_RSA_PUBLIC_KEY
-+pkcs7_get_content:"../framework/data_files/pkcs7_data_multiple_signed.der":MBEDTLS_PKCS7_CONTENT_DATA:0:0
-+
- PKCS7 Signed Data Parse with zero signers
- depends_on:PSA_WANT_ALG_SHA_256
- pkcs7_parse:"../framework/data_files/pkcs7_data_no_signers.der":MBEDTLS_PKCS7_SIGNED_DATA
-diff --git a/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.function b/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.function
-index 270f70738c3d..125453ce8c24 100644
---- a/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.function
-+++ b/lib/mbedtls/external/mbedtls/tests/suites/test_suite_pkcs7.function
-@@ -73,6 +73,44 @@ exit:
- }
- /* END_CASE */
+ 	/* Save the Authenticate Attributes data if exists */
+-	if (!mb_sinfo->authattrs.data || !mb_sinfo->authattrs.data_len) {
++	authattrs = mbedtls_pkcs7_signer_info_get_authattrs(mb_sinfo,
++							    &authattrs_len);
++	if (!authattrs || !authattrs_len) {
+ 		kfree(mctx);
+ 		goto no_authattrs;
+ 	}
  
-+/* BEGIN_CASE depends_on:MBEDTLS_FS_IO */
-+void pkcs7_get_content(char *pkcs7_file, int type_expect,
-+                       int content_len_expect, int authattrs_len_expect)
-+{
-+    unsigned char *pkcs7_buf = NULL;
-+    size_t buflen;
-+    const unsigned char *content;
-+    const unsigned char *authattrs;
-+    size_t content_len = 1;
-+    size_t authattrs_len = 1;
-+    mbedtls_pkcs7 pkcs7;
-+
-+    mbedtls_pkcs7_init(&pkcs7);
-+    USE_PSA_INIT();
-+
-+    TEST_EQUAL(mbedtls_pk_load_file(pkcs7_file, &pkcs7_buf, &buflen), 0);
-+    TEST_EQUAL(mbedtls_pkcs7_parse_der(&pkcs7, pkcs7_buf, buflen),
-+               MBEDTLS_PKCS7_SIGNED_DATA);
-+
-+    TEST_EQUAL(mbedtls_pkcs7_get_content_type(&pkcs7), type_expect);
-+
-+    content = mbedtls_pkcs7_get_content(&pkcs7, &content_len, NULL);
-+    TEST_EQUAL(content_len, content_len_expect);
-+    TEST_EQUAL(content == NULL, content_len_expect == 0);
-+
-+    authattrs = mbedtls_pkcs7_signer_info_get_authattrs(
-+        &pkcs7.MBEDTLS_PRIVATE(signed_data).MBEDTLS_PRIVATE(signers),
-+        &authattrs_len);
-+    TEST_EQUAL(authattrs_len, authattrs_len_expect);
-+    TEST_EQUAL(authattrs == NULL, authattrs_len_expect == 0);
-+
-+exit:
-+    mbedtls_pkcs7_free(&pkcs7);
-+    mbedtls_free(pkcs7_buf);
-+    USE_PSA_DONE();
-+}
-+/* END_CASE */
-+
- /* BEGIN_CASE depends_on:MBEDTLS_FS_IO */
- void pkcs7_parse_reuse(char *first_pkcs7_file, char *second_pkcs7_file,
-                        int res_expect)
+-	mctx->authattrs_data = kmemdup(mb_sinfo->authattrs.data,
+-				       mb_sinfo->authattrs.data_len,
+-				       GFP_KERNEL);
++	mctx->authattrs_data = kmemdup(authattrs, authattrs_len, GFP_KERNEL);
+ 	if (!mctx->authattrs_data) {
+ 		ret = -ENOMEM;
+ 		goto out_err_sinfo;
+@@ -379,8 +382,7 @@ static int x509_populate_sinfo(struct pkcs7_message *msg,
+ 	signed_info->mbedtls_ctx = mctx;
+ 
+ 	/* If authattrs exists, decode it and parse msgdigest from it */
+-	ret = authattrs_parse(msg, mctx->authattrs_data,
+-			      mb_sinfo->authattrs.data_len,
++	ret = authattrs_parse(msg, mctx->authattrs_data, authattrs_len,
+ 			      signed_info);
+ 	if (ret)
+ 		goto out_err_sinfo;
 -- 
 2.53.0
 
