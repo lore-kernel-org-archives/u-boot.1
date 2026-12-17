@@ -1,128 +1,128 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0724606A337
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:33:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0180A606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:35:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bsRkeXlb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9LmMg6Y
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fvfBRf6g;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=ALwPUVlA
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9EBDF813F5;
-	Thu, 17 Dec 2026 07:33:28 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CD42760AE3;
+	Thu, 17 Dec 2026 07:35:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jp5Fj3CJIeeB; Thu, 17 Dec 2026 07:33:28 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E55DE8129D
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797492808;
-	b=V4UWf3JSIA4/upcal3nck4z/EyWqyaU1p8TXD6bF2ieLZhwahE3dSVC27cVzRSuEkFh9
-	 U06EZbyrQPamgFKNbD+3MI3zoSUhFudWbbjB2s8h2DKqKTQjm4zndYAwl3DXknDOnNWhE
-	 WAdP9HI0edjSczofltfZrIy0Ofu/UdZUGKBEWylXnwuCspvbBzjN9f0d0Q2sa0qLrFE4b
-	 u7XGx3QfW3KgbvHLNaXEnY+V+qQL8aCLqkOSCmpQ1G3+Ipo6xPpvJkz1pQiZjmRUanreS
-	 sNRWGSvE27SKcJPYcb18snnOfGCHXdr8hum2d18xkJ7JWaJMSxCCpbr06vpdEfqIdsQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Hv0xj4qrsUOv; Thu, 17 Dec 2026 07:35:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 0824B60B2D
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797492925;
+	b=dTO1AHXp4ZTWFmxVwtmChPdSiZwjXjYPbVao2p4cNTRQKUx4mYEU3h897VwbmHCBCEQm
+	 SDmRJ+dM3CcfwIr8kzxJ5d4JdgAysIoUicx/ekt9zWnX3fiWrHnEKMgn2CUOST+Iyxb5K
+	 CTs2QmQ12UvkiKd+Xgy7RDPtME7qwcSgpzwomyeOIlyAtPombtX7arLmMjA/u60lFVXMB
+	 +XKl8N57O7sJ/5r77V7CwBWIrSAcLdgzm4JH+PnpJRb/jL3uEgWztYXk/zBN20oAXo2MI
+	 93YOj424EhtjTqUvE4phF5H3pdjo/LS5TOzwq5mdPsdwoh/iDBhahGXV4ab7E29TIbA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797492808;
+	c=relaxed/relaxed; t=1797492925;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Content-Language:To:Cc:References:From:Subject:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=mdbcw79Uu+2yYBuLR/v0L/6kFQsuqSoEtF+GCzULtEs=;
-	b=qcxiOSABxm1X0Bc+jFXCM1HI7L5llPx7dbidSdgUYDP8JjsYHfToPLoamb0Fgdtl0SqF
-	 7w3ZrxD8U+Tg0JUFrZDrZBuVhyjHzEC3DpG9atpurpJ6oQzsTie2nECIZ3yK7wHB1q4oK
-	 WxLoECayzLvEvuSXZm4G2eSugzf4tdkZNMfGpKYjkznG2/OGYvV0Jhdq0wRh02D+mmfP5
-	 1jIrE6R5qOty17tFBSX5ACJiE++M4eINkkpzX6gqV21V3IrUVcoLm3venAVLOPVvPVDFy
-	 Pa9/2TeGsb9P333o4oOa9FyHAgEh4bwHAmFnupOKCGvsN14Det05rpny/nufK+dxr4g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=SQgGUvzLsaMxJsxr9iQzRAQ5LNqSFprDBXIWxsPuv+Q=;
+	b=E0ucWNqtYeWr1NfQ/OPTSzOyOP4u0EluPG3c5A6IViQXr2KrlgUrAGxW5bZXvNnmveE2
+	 4C6eX2iKa33pfoUarDW0+Tk2bqFRhZSRVWdb5gcDm6iCFDrylk7EGK6o8qyIulaPattU8
+	 EhWD08ne6CXCHOuf09tj+GULmSdihBDSh7cDmivhOY2ntw1EOTc4C6WAKD5hnk65nogbA
+	 mlhWovnsvRKGRYTbusgqbmH/Yg3k/90OrUbE6tvop9EXXbHnlTkLkzrajFUB00VifRNYN
+	 gNIXHz9bdxwsKj+XUIUT9vrsf00SLqSwHcvRKscRKA05B802DKfSx38xZGc4FIGT3lQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797492808;
-	bh=mdbcw79Uu+2yYBuLR/v0L/6kFQsuqSoEtF+GCzULtEs=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797492925;
+	bh=SQgGUvzLsaMxJsxr9iQzRAQ5LNqSFprDBXIWxsPuv+Q=;
+	h=Date:To:Cc:References:From:Subject:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=bsRkeXlbLbmPeMAp858yE4vLIhPmvImjb+cqjPsQZJ2t971IKFENalKNHK5ApSGS3
-	 VhJXhah9gqFq9gnOJCECJaRZRQsHJrdtM4F/hpXceb42rZgfzweHRlddyPZqshyZir
-	 PyxXfzt2rM+yCZqYF1D3ebN1Q3YBwlSPd1gCZvc06lhoG2K3xpM89/XRpYGPC0oS6P
-	 i38+7EGpk/3B56DRap8t7FiOnfF5oLCEL/pDoXWH03sP3YgW40PX9tPv7pVS4Z5oqI
-	 z76Ri4CHKC/dvWQhaAtR4P9ndj6zgOFA+JrvMSqLFiGxuOrOHKzHPvUAV1W4odrG7B
-	 c/upTG5ZESt6g==
+	b=fvfBRf6gOEVJSAOeJJlUhdFfav1QtgeV/9Jk854O+w3Zx4NQNJ8/n3pL4pjjEc7gT
+	 UoDpn4gapgRlu7APHAEjf1iyI3+LWHdNsCAwKXpBVptsI2NxEqPAp4mXqgv82hjOon
+	 F2tdohdvDQ590122fuyaz3qbDMhn3jvp+dk1tuzs0R04sVmEx9kRwfE3J7mKhlpSO6
+	 Of8LGk9cObYsjBPeprDAsPlSz4F7DMmo2KJqYEZx6E5gmgwglORuVi5NZNF0BfqQkx
+	 3qXi9AuBifZbVRaf6S9n8gL5ZgRQSowZmkXfdmrimuS+7SkeXK9aVLNyMHk0KtSf4s
+	 JQgUgkll1jC1Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E55DE8129D;
-	Thu, 17 Dec 2026 07:33:27 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4270F25C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:33:26 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0824B60B2D;
+	Thu, 17 Dec 2026 07:35:25 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id D4AD425C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:35:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 2901240201
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:33:26 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id B9BD640201
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:35:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ahpZQl4WO-nZ for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:33:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4E148400BA
+ id s1Y7hj7ek9zO for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:35:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 75019400BA
 Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+ smtp.remote-ip="2a00:f820:417:0:178:251:229:89"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sumit.garg@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=G9LmMg6Y
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 4E148400BA
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:33:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 9C8A243F20;
- Thu, 17 Dec 2026 07:33:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0AFD1F00936;
- Thu, 17 Dec 2026 07:33:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797492804;
- bh=mdbcw79Uu+2yYBuLR/v0L/6kFQsuqSoEtF+GCzULtEs=;
- h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=G9LmMg6YSN+vtWgCtD4WYXKc3PzEDo8C0/9wcXd9KlhmUSYgT8axajwHUwXYxxG0Z
- UgJF4NWBvP+HweLY21ja0rICUaLSj5cifSy3iDNLmznje4XALeQSm4Mwks0Eu4G6v4
- ik/p8lPa7w989Vebp0utqqrr2UER1fbZZo0ao3Js5Xvvvp2H+ANoHbA8h6AFtvsIzQ
- QilR6wjKD+2rUNd2cUjTWvw0rwO2I/6iJ8CMln63g66kigieRL55zVJQGdlLtxvJO1
- GB65qCcVtbryrFvWQ0VYxr7MbBHNqD30cG4IropFT1QwBtW2pn3VZ5CwyfMq/HnvmK
- Pa7OwPYNiEZUw==
+ client-ip=2a00:f820:417:0:178:251:229:89; helo=mx.nabladev.com;
+ envelope-from=hs@nabladev.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=nabladev.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256
+ header.s=dkim header.b=ALwPUVlA
+Received: from mx.nabladev.com (mx.nabladev.com
+ [IPv6:2a00:f820:417:0:178:251:229:89])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 75019400BA
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:35:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
+ with ESMTPSA id 24219103C90; Thu, 17 Dec 2026 08:35:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+ s=dkim; t=1797492915;
+ h=from:subject:date:message-id:to:cc:mime-version:content-type:
+ content-transfer-encoding:content-language:in-reply-to:references;
+ bh=SQgGUvzLsaMxJsxr9iQzRAQ5LNqSFprDBXIWxsPuv+Q=;
+ b=ALwPUVlAz8dHgAaAKcYg8EbAvMmsKQZae34ejV3EMqGkvlWVppaSKKYh212bNKQiLiq84L
+ m62gwbjQIOOR+Uuqn5fSdfLkOavBsiHnPPRdtFINw3RNRIP7LOQR3Iua9qVgSqmRi3ac9D
+ ZWZKQV5ocXHUDyVlJ6rfK+Fr/KwyjVgaKV5qxKwPbHsYq5xBAR7iu7bczUbWiSNw0YX/TL
+ 8pLJDhSkYU8fnNYFMwcE1rflX2RybRnv9xZlCToonEq2ij2whJO0ZUejihDpo27KYczVMq
+ sGZw0WWluwm3SZy8RDT1Jksq+nQofSdvMjhs4K6z8LDuzMUBgYP0IuKzcKNslA==
+Message-ID: <07dd84d7-dc08-6c93-c3ad-7e864ed5a2bb@nabladev.com>
+Date: Thu, 17 Dec 2026 08:35:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v1] pci: pcie_dw_qcom: fix BDF-to-SID table never
- getting programmed
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Sumit Singh Dhami <sumit.dhami@oss.qualcomm.com>
-Cc: neil.armstrong@linaro.org, casey.connolly@linaro.org, 
- sumit.garg@kernel.org, trini@konsulko.com, senthilkumar.l@oss.qualcomm.com, 
- marek.vasut+renesas@mailbox.org, u-boot-qcom@groups.io, 
- u-boot@lists.u-boot-project.org
-In-Reply-To: <20261104162419.1243471-1-sumit.dhami@oss.qualcomm.com>
-References: <20261104162419.1243471-1-sumit.dhami@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:03:17 +0530
-Message-Id: <179749279792.26825.9619939984895434594.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1412;
- i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=TX3RjlQbVIx2wGUTkxkfY2lxi/YlZUU4xeAgo5wCFxY=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVJzh8j0vsnfny2n2rmvNpFdK2XLfmbxd5e5rjmnUTr
- zyLssmqjlIWBjEuBlkxRZbUr9+mbRP6VxtqdYIHZg4rE8gQBi5OAbjIX4Z/quwfl/i+8/tavPxs
- aeaGo33nTNKnJ9a8vv5qUtY/4/RtBxkZVi7eZ/Eutrqcda7m5MrdHVvP1yzemdh06fib7d/1LN9
- 7cAAA
-X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.2.0
+Content-Language: en-US
+To: Josef Schlehofer <pepe.schlehofer@gmail.com>,
+ u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Tom Rini <trini@konsulko.com>, =?UTF-8?Q?Marek_Beh=c3=ban?=
+ <kabel@kernel.org>, =?UTF-8?Q?Marek_Moj=c3=adk?= <marek.mojik@nic.cz>,
+ Peng Fan <peng.fan@nxp.com>, Priyanka Jain <priyanka.jain@nxp.com>,
+ Qiang Zhao <qiang.zhao@nxp.com>, Shengzhou Liu <Shengzhou.Liu@nxp.com>,
+ "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+ Mario Six <mario.six@gdsys.cc>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Michael Trimarchi <michael@amarulasolutions.com>,
+ Holger Brunck <holger.brunck@hitachienergy.com>,
+ Simon Glass <sjg@chromium.org>
+References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
+ <20261216083508.51959-1-pepe.schlehofer@gmail.com>
+ <20261216083508.51959-14-pepe.schlehofer@gmail.com>
+From: Heiko Schocher <hs@nabladev.com>
+Subject: Re: [PATCH v4 13/13] board: CZ.NIC: turris_1x: Fix up MACs and serial
+ number from OTP
+In-Reply-To: <20261216083508.51959-14-pepe.schlehofer@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,46 +132,125 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,NICE_REPLY_A,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> qcom_pcie_probe() does not set priv->ops, so the of_match table's
-> per-SoC config_sid() callback is not invoked by qcom_pcie_init_port().
-> As a result, the RC's BDF-to-SID table remains unprogrammed and every
-> endpoint's DMA is tagged with SID 0 instead of the SID from its own
-> iommu-map entry, causing intermittent DMA failures on SMMU configs
-> that fault unmatched streams (USFCFG=1).
+Hello Josef,
+
+On 16.12.26 09:35, Josef Schlehofer wrote:
+> When the environment is reset with "env default -a" before booting,
+> the kernel device tree gets no /serial-number and keeps its all-zero
+> MAC addresses, so Linux reports "Using random MAC address".
+> misc_init_r() reads both values from the ATSHA204A into the environment
+> at startup, and the device tree fixups take them from there, so the
+> reset loses them.
 > 
-> Set priv->ops from the of_match .data via dev_get_driver_data(), as
-> the qcom_pcie_ids[] table already intends.
+> Read the OTP again in ft_board_setup() and repeat these fixups, through
+> a new weak hook in the shared P1/P2 RDB code next to
+> p1_p2_rdb_pc_fix_fdt_model(). As in misc_init_r(), a valid MAC address
+> or a 16-character serial# already in the environment is kept. An
+> EVT_FT_FIXUP spy would not be called: without OFNODE_MULTI_TREE, which
+> Turris 1.x does not enable, image_setup_libfdt() sends that event only
+> for the control device tree.
 > 
-> Signed-off-by: Senthilkumar <senthilkumar.l@oss.qualcomm.com>
-> Signed-off-by: Sumit Singh Dhami <sumit.dhami@oss.qualcomm.com>
->
-> diff --git a/drivers/pci/pcie_dw_qcom.c b/drivers/pci/pcie_dw_qcom.c
-> index ce6b4d97d1d..dd69d8b99da 100644
-> --- a/drivers/pci/pcie_dw_qcom.c
-> +++ b/drivers/pci/pcie_dw_qcom.c
-> @@ -489,6 +489,9 @@ static int qcom_pcie_probe(struct udevice *dev)
->  	priv->dw.first_busno = dev_seq(dev);
->  	priv->dw.dev = dev;
->  
-> +	/* Wire up the per-SoC ops so qcom_pcie_init_port() can call config_sid() */
-> +	priv->ops = (struct qcom_pcie_ops *)dev_get_driver_data(dev);
+> Tested on CZ.NIC Turris 1.1 with the NOR and the SD card build after
+> "env default -a".
+> 
+> Fixes: f41582035cf7 ("powerpc: Add support for CZ.NIC Turris 1.x routers")
+> Signed-off-by: Josef Schlehofer <pepe.schlehofer@gmail.com>
+> Reviewed-by: Marek Mojík <marek.mojik@nic.cz>
+> Cc: Marek Mojík <marek.mojik@nic.cz>
+> Cc: Marek Behún <kabel@kernel.org>
+> Cc: Priyanka Jain <priyanka.jain@nxp.com>
+> ---
+> (no changes since v1)
+> ---
+>   board/CZ.NIC/turris_1x/turris_1x.c    | 20 ++++++++++++++++++++
+>   board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c |  3 +++
 
-The ops tables are const, so rather make priv->ops a const pointer instead of casting the
-const away here.
+why adding this in nxp board too? Do you have one?
 
-Also this needs a Fixes tag:
+For me this sounds wrong to have dependencies between boards
+from different vendors... Is board/CZ.NIC compiled when the
+nxp board is builded? My feeling is, you should try to
+move the common parts (if possible) to arch/powerpc/cpu/mpc85xx/
+so it could be used on other mpc85xx boards too..
 
-Fixes: 5b7ec7fb443 ("pci: Add support for Qualcomm PCIe controller")
+Priyanka should comment this...
 
--Sumit
+beside of this, I only have a nitpick...
+
+>   2 files changed, 23 insertions(+)
+> 
+> diff --git a/board/CZ.NIC/turris_1x/turris_1x.c b/board/CZ.NIC/turris_1x/turris_1x.c
+> index 32535ed6ee0..8173e021f11 100644
+> --- a/board/CZ.NIC/turris_1x/turris_1x.c
+> +++ b/board/CZ.NIC/turris_1x/turris_1x.c
+> @@ -315,6 +315,26 @@ int misc_init_r(void)
+>   	return 0;
+>   }
+>   
+> +/*
+> + * The generic fixups copy the MAC addresses and the serial number from the
+> + * environment into the kernel device tree. misc_init_r() puts them there, but
+> + * if the environment is reset before booting, e.g. by "env default -a", they
+> + * are gone. Read them from the OTP again and repeat these fixups. Valid MAC
+> + * addresses and a 16-character serial# set in the environment are kept.
+> + */
+> +void p1_p2_rdb_pc_fix_fdt_env(void *blob)
+> +{
+> +	int ret;
+> +
+> +	ret = turris_atsha_otp_init_mac_addresses(0);
+> +	if (ret)
+> +		printf("Cannot read MAC addresses from OTP: %d\n", ret);
+
+.... please add a new line here, or move the printf
+to turris_atsha_otp_init_mac_addresses(), thanks!
+
+bye,
+Heiko
+
+> +	turris_atsha_otp_init_serial_number();
+> +
+> +	fdt_fixup_ethernet(blob);
+> +	fdt_root(blob);
+> +}
+> +
+>   /* This comes from ../../nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c */
+>   extern int checkboard_p1_p2(void);
+>   
+> diff --git a/board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c b/board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c
+> index 57c355068db..647135e8ec3 100644
+> --- a/board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c
+> +++ b/board/nxp/p1_p2_rdb_pc/p1_p2_rdb_pc.c
+> @@ -371,6 +371,8 @@ int board_early_init_r(void)
+>   
+>   __weak void p1_p2_rdb_pc_fix_fdt_model(void *blob) {}
+>   
+> +__weak void p1_p2_rdb_pc_fix_fdt_env(void *blob) {}
+> +
+>   #if defined(CONFIG_OF_BOARD_SETUP) || defined(CONFIG_OF_BOARD_FIXUP)
+>   static void fix_max6370_watchdog(void *blob)
+>   {
+> @@ -416,6 +418,7 @@ int ft_board_setup(void *blob, struct bd_info *bd)
+>   
+>   	p1_p2_rdb_pc_fix_fdt_model(blob);
+>   	fix_max6370_watchdog(blob);
+> +	p1_p2_rdb_pc_fix_fdt_env(blob);
+>   
+>   #if defined(CONFIG_HAS_FSL_DR_USB)
+>   	fsl_fdt_fixup_dr_usb(blob, bd);
+> 
 
 -- 
-Sumit Garg <sumit.garg@oss.qualcomm.com>
+Nabla Software Engineering
+HRB 40522 Augsburg
+Phone: +49 821 45592596
+E-Mail: office@nabladev.com
+Geschäftsführer : Stefano Babic
