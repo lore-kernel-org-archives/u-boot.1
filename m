@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA98606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 08:29:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901E7606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 08:29:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Eef0JWnU;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XPfiLqSU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vXbFBhRz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dm3aDKp/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 054E560B8F;
-	Thu, 17 Dec 2026 08:29:07 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6841E40CAA;
+	Thu, 17 Dec 2026 08:29:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NH4MKcMII8K1; Thu, 17 Dec 2026 08:29:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3D77A60B02
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797496146;
-	b=RLJKUrEIbiNP1KwLIUvySaAMLAxxu4wl9fFEjdjVHkl8vOuF4l7owZ9u9ctwNBRSZVzA
-	 extuNUatVLlzzmWJLodY2wnqDLErwXdTWj8lOt7YH4H0bJL7sspyxikZyYl2OTHqzqQDy
-	 TvTS0BLrKiCVZHztmNbEQ3GXSN2PYV4llm0EYO/Yf+T4nX2+CZY7Y78Q+WOXF/2W93hXR
-	 cVASfhpAIvL1zRXBgkjcz72DqLbw6Br/AcYrYdzPVKUSVoEge0nAtDwabUqM+ATcXNXPi
-	 i0Sw53TOhrRkeccwsije7krtcLXzq7tbyH0ki2BV4d2frulN2zFQIlQ5Gz6Y3jMXCdw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id URHp_x_rZlU9; Thu, 17 Dec 2026 08:29:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD89A40CD0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797496151;
+	b=OHyg5K4HPMQfZRmQTVsWGkNi0PUlhi2GsRTWo3NL1KA8YRL/hFoKH+CbDd56sVpP7vWk
+	 4RXU6eLLJFH/ztFiMWGq+qrLA2PuBCnJ2jblqdD0prr1mVkgrOT9/qGdVLAMDCcbuH/S6
+	 2pToKhpxh1bekZzZ/dzZONizgPpKPbYVXTdy+40V8cYPiNf/y7AJzDhzQI5901wsH7Gz2
+	 nMJmE2lidYxsmRu0B02sjxPFtEBbuEEtp9MfHp940TkcBP7slAJUvVfonKF3jzPrkDBVc
+	 PdmAoPrl/pz4eXU5V8xcOym0K3bIDh1txZrcXjLOx8bebAZ5oSlltLyTI7tSMcRRZjA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797496146;
+	c=relaxed/relaxed; t=1797496151;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,77 +32,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=rc9FqIyny500/+Rx2Rt0OESoejnbaIVyEX6IDjVB4Is=;
-	b=Q9WUHG+cR32nNSg0msq1geWg8ZY5WibK4pM0r7NGmSbzO17eC1gq5dCnNOo1NVvBQZ9c
-	 rMCanLEUMdN1R2RStLURjVIX4q5QSXbitwhHVRfXxU/L1VTG2h6x0zMB4IHP7FJLEmDI1
-	 XW7hcw5BzbBf0d8axTG6mkJur79nj6IO/NQ6CPOA4eSiEmKSgtmlDFT7p9V3sRuskZdIg
-	 ME4n8NRANevuUFWaZpe/j61JaMkIv8Mqrm0/b6A37zQB2QDFjpWUXhAuc9tC2ghbBIVB9
-	 NcMq3JZS0Meheb9CGlQ4AQTnQ6X1YzC/Meve9ePccUs3c7q7f9ppbolVKyborSTWoXw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=9+DOSJv4KX3nP8IzPNCxwC6T/XQhTcLfgxXqQklSnIM=;
+	b=ISK7feCawr2I702eC/I5ylaqCfW/gb1ZRwId2X7RIx+S33IVnfrXgyuvbWGivf/bDXKs
+	 sPaRhfZIH/bZMrdHuUUTT4Ip7x7MlWvGzgxS8h7yG5myCMrv0K0uelfWf7nRZTOsN1S1b
+	 dHiG4rLkCuX5ItSNp+XYqeHG+BCpqmJDemU2MRtvYi86cYNWkAkQRhEMR33r/PF75PS0B
+	 CclFHxhTTbxCCGRXt6xCMsAiobIO78KC5X1GR76amOtaP+VnLHjzvrqnq5+z3+uSRM57M
+	 BnMyusa6ZZqG2lwwhaBnFPy725t/0+EKD4KDq68epvJtz8tGbZiXNrShx0KGV2mQ2nQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797496146;
-	bh=rc9FqIyny500/+Rx2Rt0OESoejnbaIVyEX6IDjVB4Is=;
+	d=lists.u-boot-project.org; s=default; t=1797496151;
+	bh=9+DOSJv4KX3nP8IzPNCxwC6T/XQhTcLfgxXqQklSnIM=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Eef0JWnUNqGEtqMcluLnkBIsEC81TBv3QEAWsdda5wz+VBX81Ubgw8HM+FfKmF0Qn
-	 cIca9PbPKKF9XXG+UjJV7I3I8UmNdSeAW4a4kYO5dZhp76D2Sym8uCtqwQA2QntuQh
-	 77CmRC87iYrcUNDiOPJ8nCNaHmwmUCFeRYX3QnuBDfR5SsmZMVsZ4V3vfnS89NGGpE
-	 ZS5B3zGLLDXMlEhzDoWgpKP0Td26hUDIHMUWx2/n/cKlFemgvlYR6FDs/j+aK3oe02
-	 Dt3ZaFK03VO+05f8SQQNm/dojg6AotTYfuFBHBi2hHTrD4M4B30Y1l8GfPHxklEcY9
-	 5y1jOuzl9fj6Q==
+	b=vXbFBhRzRcxoZ+5T1w2wXVoD8STDIsXhX+1h+swl+RCsPaIT8T1o0SbGpCaaHhclW
+	 dDd0jvUITV3fsW7axjqcSWVGVJpIc1SQUvxcOzWqmU0lQYiN5YFPTyQnqxW88l0lBc
+	 krWYCZLg76t5a1pFaqZOVcx/PUAhWxvWJhLEC5vCJ9LH8FRbMcHcsSrmXq35CEx+ZD
+	 Tlm5aPNuXGgd/hDtHz3DymqHpza9Upk+m05QYuvahIajM2YbFlOzRssRvDpn7o9IdT
+	 kDQTiqcGnK+S/sdSzHXLtEOHXOmUXaVvdBcl/FzUFtP4OKEuuPK9R9zOHY6QsMFYeH
+	 4n9JlgDMTNTMw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3D77A60B02;
-	Thu, 17 Dec 2026 08:29:06 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 78E2A1A6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:03 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id AD89A40CD0;
+	Thu, 17 Dec 2026 08:29:11 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id BB9B9111
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 6A98E4042B
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:03 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id ACFF540231
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 2Q2lsbaA9rRS for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 08:29:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 932D1400BA
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=sumit.garg@kernel.org; receiver=<UNKNOWN> 
+ id 82wqMl9X7T78 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 08:29:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 16276400BA
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=sumit.garg@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=XPfiLqSU
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 932D1400BA
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:02 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=dm3aDKp/
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 16276400BA
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:29:09 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id EBDEB40E87;
- Thu, 17 Dec 2026 08:29:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7A61F00936;
- Thu, 17 Dec 2026 08:28:56 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id AFE3B620B6;
+ Thu, 17 Dec 2026 08:29:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 89DA81F00936;
+ Thu, 17 Dec 2026 08:29:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797496141;
- bh=rc9FqIyny500/+Rx2Rt0OESoejnbaIVyEX6IDjVB4Is=;
+ s=k20260515; t=1797496148;
+ bh=9+DOSJv4KX3nP8IzPNCxwC6T/XQhTcLfgxXqQklSnIM=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=XPfiLqSUPgQCUisL8w+2OxTCOrfn/9ZqALtwFeHl28mWwdWV1+7FZdrIL2GcM5XIO
- +z2p8X7EoagHyIW83yoLPEakp97/18wy4F49cddxgLmRe2OL09Sj6ns+AB7vWMOld8
- npOluBXcVLDBEeGTL1Jqt7F2aTsV35O4mpyIkyANqKH5j93DMFwh/IY8Q0Ti8Fc8bH
- Jir6xsAJCzsJlEtSkGSf29CEBkriX69e2CVAZlqA8W5LBrRskdr09VOUriKcFYpA9x
- Z+w9DqrpsFbkPhN/LPeN6AYfoYNMhsVSMEKJYBq6ym2yzZKflmn//hbxuzEp2qkFZt
- sMxZTh0TucGTw==
+ b=dm3aDKp/UwijrxWtfl2NJjU08pCUvNfuaB7VI6d92SodD5mEX8ByFOK95ve1pSIH+
+ CwkE8AyNmtZPwzzrAFefq01pcu/4xd/3B/fFMq+WEviF5JtF9uUlIhVUBgRZm9ITEu
+ 2l43V/EpviTavvgRQupSy4PLxH8aH2mhl69a5Zn1fbgDXrVXwzW+wMi7Fml/mq/Jrh
+ EhSvGqUV1lxuBQRDvWZgM54ug7U3B2EEC4TK8tbjQFZMTR9+ueVe/YDOOjJh4JIsnP
+ uTrr+Tm6pDCVZ1v34UFO+SLn26r9aTAMPceXiS2buTeNYG5b9SXOxPPem+54kn/Bla
+ MFIekIFpWE+QA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v12 2/7] arm: snapdragon: Disable MMU early before
- U-Boot reset vector
+Subject: Re: [PATCH v12 3/7] arm: snapdragon: Add CONFIG_QCOM_SNAGBOOT_MODE
+ option
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
 Cc: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>, 
@@ -120,19 +118,19 @@ Cc: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
  Simon Glass <sjg@chromium.org>, 
  Hongyang Zhao <hongyang.zhao@thundersoft.com>, 
  Linus Walleij <linusw@kernel.org>
-In-Reply-To: <20261202-snagboot-v12-2-ecff58506766@oss.qualcomm.com>
+In-Reply-To: <20261202-snagboot-v12-3-ecff58506766@oss.qualcomm.com>
 References: <20261202-snagboot-v12-0-ecff58506766@oss.qualcomm.com>
- <20261202-snagboot-v12-2-ecff58506766@oss.qualcomm.com>
+ <20261202-snagboot-v12-3-ecff58506766@oss.qualcomm.com>
 Date: Thu, 17 Dec 2026 13:58:44 +0530
-Message-Id: <179749612461.26825.2141174677830455702.b4-review@b4>
+Message-Id: <179749612461.26825.10443351143333199962.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2239;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=551;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=+hWXwWYgv9Acx8XF7bwjREHTCl/ZQiVSc3etT4sx3Pg=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKV59qH/GHar3lTX9po99TW14qNuk9u+0c8s3/3NNq+T
- HjSk/lSHaUsDGJcDLJiiiypX79N2yb0rzbU6gQPzBxWJpAhDFycAjCRy+qMDPeNJmQuP/YyQ0il
- 91lvwI/N/tXbGJTK/54+zpvNNKupR4DhD++3CSlPtixLEU24o6jwRer+fIN/kvNmH5z7d3dIfnH
- OUW4A
+ bh=w5uOxsq8h81ejWZUsRa4WS6lW/+GzEOY1CYF3g3lDZM=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKV5zoofDhssd0qP7nwlN+m20HfnPh2vF98LsV8jvhuk
+ YU//m3r6ChlYRDjYpAVU2RJ/fpt2jahf7WhVid4YOawMoEMYeDiFICJSAgw/E/89ublZoYjVpYC
+ uSt/px7QlftykUlc8qf+xC8n77HuUTzCyHCr6EzfocCaZZurp/KZi+2Y/9XhysLbSbaMMvVJj2p
+ 5nnICAA==
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -144,66 +142,25 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> When U-Boot is loaded by XBL in Snagboot mode, XBL leaves the MMU
-> enabled with its own page tables. This causes stale TLB entries and
-> incorrect memory mappings when U-Boot initializes its own MMU.
+> Add CONFIG_QCOM_SNAGBOOT_MODE to enable snagboot mode on Qualcomm
+> platforms. This config automatically selects the required dependencies
+> for Snagboot mode.
 > 
-> Disable the MMU and invalidate TLBs before branching to the
-> reset vector. This ensures a clean MMU state for U-Boot initialization
-> in Snagboot mode.
+> Add QCOM_BOOT0_SNAGBOOT_MODE as a hidden boot0.h config, selected
+> automatically by QCOM_SNAGBOOT_MODE. This boot0.h config is for
+> disabling MMU at the start of U-Boot execution.
 > 
 > Signed-off-by: Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>
->
-> diff --git a/arch/arm/mach-snapdragon/include/mach/boot0.h b/arch/arm/mach-snapdragon/include/mach/boot0.h
-> index c34627cf62c..0e199b973a9 100644
-> --- a/arch/arm/mach-snapdragon/include/mach/boot0.h
-> +++ b/arch/arm/mach-snapdragon/include/mach/boot0.h
-> @@ -10,6 +10,8 @@
->  #include "msm8916_boot0.h"
->  #elif defined(CONFIG_QCOM_EL2_GUNYAH_EXIT_SUPPORT)
->  #include "gunyah_exit_boot0.h"
-> +#elif defined(CONFIG_QCOM_BOOT0_SNAGBOOT_MODE)
-> +#include "snagboot_boot0.h"
->  #else
->  	b	reset
->  #endif
-> diff --git a/arch/arm/mach-snapdragon/include/mach/snagboot_boot0.h b/arch/arm/mach-snapdragon/include/mach/snagboot_boot0.h
-> new file mode 100644
-> index 00000000000..899a37092f8
-> --- /dev/null
-> +++ b/arch/arm/mach-snapdragon/include/mach/snagboot_boot0.h
-> @@ -0,0 +1,27 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/*
-> + * Early MMU Disable for Snagboot Mode
-> + *
-> + * Disable MMU at the earliest possible point for EL3 entry.
-> + * Snagboot mode always enters U-Boot at EL3.
-> + *
-> + * After disabling MMU, invalidate TLB to clear any stale entries that might
-> + * cause issues when MMU is re-enabled later.
-> + */
-> +
-> +	mrs	x0, CurrentEL
-> +	cmp	x0, #(3 << 2)	/* Verify EL3 entry */
-> +	b.ne	reset		/* Unexpected: not at EL3 */
-> +
-> +	/* Disable MMU at EL3 */
-> +	mrs	x0, sctlr_el3
-> +	bic	x0, x0, #1	/* Clear M bit (MMU enable) */
-> +	bic	x0, x0, #(1 << 2)   /* Clear C bit (Dcache enable) */
 
-Shouldn't the D-cache rather be cleaned before turning it off here? Otherwise any dirty
-lines left by XBL (like the U-Boot image it just loaded) may be lost. Or does XBL
-guarantee clean caches before jumping to U-Boot? If so, please mention that in a comment.
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
 -Sumit
 
