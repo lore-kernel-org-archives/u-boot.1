@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B8E606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:54:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C7B1606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:57:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cRBAQ2Np;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=no9GK0Qg
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=g/0I3SjF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE3j+zIM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 902CE60E93;
-	Thu, 17 Dec 2026 07:54:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D00A960B36;
+	Thu, 17 Dec 2026 07:57:07 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VM36VAL2DZVE; Thu, 17 Dec 2026 07:54:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E618860B49
+ id Ii0i3TPkt2SI; Thu, 17 Dec 2026 07:57:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3159960B3C
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494059;
-	b=YWixTZkZqQCBct6laS8lMviHaPt3sXW9KIgtNigwJ5+hd3ul+WlrbW4BigtMKWP2MHK9
-	 OP/9KxTkDMI6GnKU1WUcIkebWJPLQz9DtQrknDPKNQS5xmGgqfEPmedKIfF5B/RvCoMea
-	 mEA+SYSQuL++UMCY3Vj/blEU0d08eRH/OuJledBjoOOzOomiMJwlvR8189C+Gz8FS37b7
-	 VePTtdSYjb4L39is/i1xn4X1WgGQrbK5ri0XQ4WwIIavDVYqFn7mspzJeKp3ZwLD8Rjkp
-	 Jb/gpui5e9OrVyvUNVGZGxz9Ga3EVRoCo4GeSIyC7/8Jj76BmgTKXAImsga9oC454OA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494227;
+	b=COiKmJRZ2xwWnZesRuBs/jg/lJ533k/Wz/gD48LmyGA9/ls+ALKsCMz+YNI4K8jSTW2N
+	 IvggVOsJPbnNxC2PEyD2lQS1JvV6ZnPpZlyPLp7/hOrBUws5fsT/gZc44yIqAusAUGLlX
+	 Rf6KKbEnsRGiJhsVQosfL64Xl8VUS24Wn/YB4ATHOJmypm+4WYpRpsaSnW/6+XkIlYT+Y
+	 YV6PB4bKL2v6q1gbwMylRtYFKQOeSG/0e8siuBXbq1vY+qc31iEUvsuqR2cPwX1LQV8aC
+	 PHHrnhZckX4lQBkqKKoBpvRIrTru3dC60gzqLHZhrFPzB8m0+etNwMmpX3C2KROl6ZQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797494059;
+	c=relaxed/relaxed; t=1797494227;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,96 +32,96 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=jmd4bC6+if92rAU6rh3Tu0TTVrw312sjFbOThaDBVmw=;
-	b=D+FLCeBgYXQxOpPauEPYuoKpHm2FfThZOnDSKQmQFO2zUkas1wLr5jhuB75tlBGbA0YE
-	 Rj79aSw8cBHNLa6Mq/6Dum3BtLFvT/GGwtvViDBkdMDGIn8UXoW84p/OltRW3y26Ot/Kr
-	 r4qvrP63ilEli3lMgMtu2AqvYZJ53aFXjD7OyTDJrPLB4erJcquTgS15wiCUBceoYpuqG
-	 YjtEMcKVG8KfvjcXLvHVX+ATazMk16gPUQnQpO5swHOodEjwy9xA7Vpz7K9KV336pOln2
-	 6mAs60zG/S23urmg7+1DlkQokizeWIIoD7JulMeYFT4Y9wWNGOikZN5U65IqkQhK7Qw==
+	bh=urLYbdObRoXKCImTYYs9tOThgim0tcMnV5YMn9yEZPA=;
+	b=VsE4Gp7rpvC5GYcHX9DuBmt3ajDNDeSTmXYQq5XtOGlovS0J0Xmw/iT2t44cWij+uZlf
+	 lCc6A3ILNm7OB8dM0jcA19agz96FcP6OlY0Pg9QZOKTXXmtH/fVeF8wRR8FSstzQrr2bv
+	 451Thzz2ew25NAOX2kxj+m4hRdOd04d5LpdZsqfQbkjpH7iJlcywUYrLeSxrTjTjI0nhX
+	 Eeehe43HBIH2VDtXrMJbhXVhQ0DIrKYRLmLDATwh7XDYoWkS3YPhDvHlJPCnTnQXMu8/4
+	 yWDjpJsiAT/j9VNUZyzMN1lcwZxbaj07WueSD316cjGa+nuKqnN9NWA7oFKbgFerrVg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mE3j+zIM;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797494059;
-	bh=jmd4bC6+if92rAU6rh3Tu0TTVrw312sjFbOThaDBVmw=;
+	d=lists.u-boot-project.org; s=default; t=1797494227;
+	bh=urLYbdObRoXKCImTYYs9tOThgim0tcMnV5YMn9yEZPA=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=cRBAQ2NpTm1pgdfOn2NQSBYXA0D9hD1QfLmAjBwlpTEbheNBgcT1Lk91HpeyK1FkM
-	 JH6AjLusKdsuewAGBQ4TxrEIWicstBvXxKmOs1eCsP/G6aRYIZZtJ8cg5lL+i40Nz2
-	 iE/ozBmyVU+WTNv8z4Gp/yL3dxEgq81dxuRHBlleuPDKXJg0tc7M8yPRWChvIP+iTm
-	 PFlRnACjSGp8T2ZMivrJyclmm1jReVIdCdsJo9TLyrQ/CcmNaGWT8LxMHboyP546pj
-	 pgboHco0n2p1qVC4892zA8aCtWzrH3hhvi4WVzK7XyBJCmxbKY7747OAFCZkJ6wAgo
-	 rVGRoBo6REDCw==
+	b=g/0I3SjFCknmuuohksbUVerBImMADU8R5jF4hfBwJy8AECwWLCMqhru9wvVz51Q45
+	 OpoLrgt59/N1H8eBjHjta3aEk5BYh9j9mI1D+/6u4uIcoNc084e7JxvGn7/5Oyhry/
+	 MyLGulnlcsRm04+tBvOuzKgoxsZeuLPWcSv72WoUTDgE7U9DYbe8VsnamxYD9jIomn
+	 Tf6BK0YTybLBuJ2YW/LHhSgaWV2/rmH6CgODJPi5lUCX5TQmR8wiZ0cGkCSqFAFtKr
+	 qeMaQUus0kChLNlJ5EDtQiUQjVRFXiSHsUPRmQfZF0oEHxepfX3mBTMByJRiw64t3L
+	 91d8ygsZ0CLkw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E618860B49;
-	Thu, 17 Dec 2026 07:54:18 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 895C81A6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:54:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3159960B3C;
+	Thu, 17 Dec 2026 07:57:07 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 89A2C75E
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:06 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6F90E82057
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:54:17 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 8702A60B3C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sBBxznR5mDZ2 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:54:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C6D3082025
-Authentication-Results: smtp1.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sumit.garg@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MP0OJx_rs3FB for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:57:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E573260B36
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=no9GK0Qg
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C6D3082025
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:54:15 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=mE3j+zIM
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E573260B36
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:04 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 3316460E5E;
- Thu, 17 Dec 2026 07:54:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4E3771F00936;
- Thu, 17 Dec 2026 07:54:12 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 1666140320;
+ Thu, 17 Dec 2026 07:57:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C73E21F00936;
+ Thu, 17 Dec 2026 07:57:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797494054;
- bh=jmd4bC6+if92rAU6rh3Tu0TTVrw312sjFbOThaDBVmw=;
+ s=k20260515; t=1797494224;
+ bh=urLYbdObRoXKCImTYYs9tOThgim0tcMnV5YMn9yEZPA=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=no9GK0QghF3/9z++TFb2jADvut8GXxEHkdxJgZBCXv3YN7yBoDysJp6wL9y16HqHO
- nI12bkILLa+KjxaeO/q/Wn9ZrFcMQ3lf6DnWNzmWzF2NYTZjqZR2PgJ0hxRIza+TE/
- HQQc+I359Wce/53SRGUcyGANnV56bEtK8Jg4QA97jffduPi8fy7KZXSGd0cteLmlDe
- oKA/CsYhX+FxmPuE7x5WZicmmINrEbPpmmA0ZH97G0O8TXVzB8aA32fSstEo3M5Upv
- lf3si6rZLDwLYnbM53Jh8LLv0V0CZec+tLtsIxkZTL2KkkO/eS0WAmVFZTtelIELHK
- 0iS0FrXxmSVLw==
+ b=mE3j+zIMJxXtO/MJLReC8J2v0adbkkbuCj5/cFZh6nWZGXDBIbbQafHFmBKXQVi3u
+ x1X13zwqFOUxLMsn4mgrRFoulgw9tXWONL5I37vPnhwmypu9y2RJR5gZBKdUds7FBS
+ 9mffvtfZFmj21P+9I1V7ZyO+H2JZUH46xvegDAcWl5eCf663RZ1Z7sWnLF6jmiOnFu
+ qZbVBrk4J5tsvVT98YCGVzMmtqeQoDy2uEdWBu7hAVIlMfq0JAuYIkRMHyj3Urb/kG
+ gg4nVAxqrlIUUerUyBeZ7PaoEnooZRMOEkXlUl7dI/DKbTVFm9U0ciZUfn5t8solLF
+ KQFbeJT0mZ1LQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 2/2] configs: qcom-snagboot: enable poweroff via
- sysreset uclass
+Subject: Re: [PATCH v3 1/2] configs: add generic efi_secureboot.config fragment
 From: Sumit Garg <sumit.garg@kernel.org>
-To: Sumit Singh Dhami <sumit.dhami@oss.qualcomm.com>
-Cc: casey.connolly@linaro.org, neil.armstrong@linaro.org, 
- sumit.garg@kernel.org, trini@konsulko.com, 
- balaji.selvanathan@oss.qualcomm.com, u-boot-qcom@groups.io, 
- u-boot@lists.u-boot-project.org
-In-Reply-To: <20260926072736.3351143-3-sumit.dhami@oss.qualcomm.com>
-References: <20260926072736.3351143-1-sumit.dhami@oss.qualcomm.com>
- <20260926072736.3351143-3-sumit.dhami@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:24:04 +0530
-Message-Id: <179749404444.26825.14336365143462677273.b4-review@b4>
+To: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+Cc: trini@konsulko.com, casey.connolly@linaro.org, 
+ neil.armstrong@linaro.org, sumit.garg@kernel.org, 
+ hongyang.zhao@thundersoft.com, sjg@chromium.org, visitorckw@gmail.com, 
+ u-boot@lists.u-boot-project.org, u-boot-qcom@groups.io
+In-Reply-To: <20261116062941.2829602-2-aswin.murugan@oss.qualcomm.com>
+References: <20261116062941.2829602-1-aswin.murugan@oss.qualcomm.com>
+ <20261116062941.2829602-2-aswin.murugan@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 13:26:52 +0530
+Message-Id: <179749421208.26825.14016215591412230431.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=581;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=957;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=lHRQ/HHj/XgczXw5/xF7/mCs6FGom9zA3QQlM6BuqsI=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVpyoIS9+S/7beZP+XN0F/fksdm/vdf8t94fs7nydkl
- aiJBduodJSyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBEZu9mZHhQKs/y8nrX20OW
- OY/emXtvSOnmLN6nJrPGJvOb/TvH2nWMDHevbPxxn3Wa/8MzfbbfrtTwLurZ7dl+fMfNqjsqhq0
- lG3gB
+ bh=CY+1urDq+x7HTr1kzD4nzbT4uuSikEPaXA8UqpYA4Us=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVp56eUnwsK+ppm3Hglu8vpm4K/8PCaLur1kK+13B55
+ ITY/1IfO0pZGMS4GGTFFFlSv36btk3oX22o1QkemDmsTCBDGLg4BWAiX3cz/M/ZcPLnofjolCXi
+ rDO53SdZb/j+el/sDhdT/QgBm7LCSykM/4umFdX+6ZXgdPi2IsGCN7RLY9mvpM0yr/baPj92WDs
+ ymxsA
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -133,26 +133,37 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> CONFIG_CMD_POWEROFF's do_poweroff() is normally provided by
-> drivers/firmware/psci.c, which is unavailable in Snagboot mode since
-> CONFIG_PSCI_RESET is disabled.
+> Add a generic configs/efi_secureboot.config fragment containing the
+> Kconfig options required to enable UEFI Secure Boot support
 > 
-> Enable CONFIG_SYSRESET_CMD_POWEROFF so that sysreset-uclass.c's
-> do_poweroff() is used instead, routing through the qcom-pshold driver
-> configuring the reset type to SHUTDOWN in PON_PBS_PS_HOLD_SW_CTL
-> register.
-> 
-> Signed-off-by: Sumit Singh Dhami <sumit.dhami@oss.qualcomm.com>
+> Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+>
+> diff --git a/configs/efi_secureboot.config b/configs/efi_secureboot.config
+> new file mode 100644
+> index 00000000000..088dbb9d02e
+> --- /dev/null
+> +++ b/configs/efi_secureboot.config
+> @@ -0,0 +1,8 @@
+> +# Enables EFI Secure Boot support.
+> +# This fragment is generic and can be applied on top of any board defconfig
+> +# that supports the EFI subsystem
+> +CONFIG_EFI_VARIABLES_PRESEED=y
+> +CONFIG_EFI_SECURE_BOOT=y
+> +CONFIG_FIT_SIGNATURE=y
+> +CONFIG_SHA512=y
+> +CONFIG_SHA384=y
 
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+Why are SHA384 and SHA512 needed here? The guide in the next patch uses RSA-2048 with
+SHA-256 which is already selected by EFI_SECURE_BOOT. Also, the file is missing a newline
+at the end.
 
 -Sumit
 
