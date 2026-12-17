@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF6A606A323
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:25:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1949F606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:25:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NPPOktss;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tgRrsE07
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lrkQfWf4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9qy/zKT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DB24382259;
-	Thu, 17 Dec 2026 22:25:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E537460B8C;
+	Thu, 17 Dec 2026 22:25:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3lAzDCQueMJa; Thu, 17 Dec 2026 22:25:55 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9F53582250
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546355;
-	b=WCMwYA06p4jZYgRDUWkKq5nGvLftfjTX/5fhnMnSb0g+ORe+FHBkNh5ODOpY6cjkGa5o
-	 7RJgy1sbOIK8Z3bfdxMjNRMVokUdAZdNRHWcl2p0B1+zA4Ovqco//UvfetXVphjv5O8E8
-	 nfJSo9wyuqZ4f8LCX1UzkzDJKkOGck76tanPfkx3sSmBgSdFQQ7TEzWyidkHqdalfMC5n
-	 +N2h8w/74aY5PKo/1UHWlyP8rJE0GVh/ysMeUwCrCMsT8pXfKmr8MyDDU0STzjilLrgn7
-	 nXkLahaA60PeBuSEEHRBitzE13kVu53EXYx4jwjnx70IXiuI+GYszXHS/ZjGIaR94hw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id rRD7-hqLHJ59; Thu, 17 Dec 2026 22:25:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 186D660F92
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546358;
+	b=UcmxHvl9Fy+ZKF6QmMw4Py+GbUfjffytbct3bDyne1DdB1Jc4YkFApmIGGo4SWoqn2Mx
+	 We5A4u+2A6AS3CfXaA/9Gzpad7Xj0zCnK/uZz/68XK404/m9Y8BAeRDa/cnLAIyrVaMjI
+	 Jl79VfE21SnqMypgNyI2y6NPGarS+crXrK97L68JcWxUb2XFztvKon399tlnBOkGdUJuk
+	 JoqKuW9Q7mVHbuHtx9cU6bH8VNOP9DwkPSsnmAQpzS9M/pjxg7BF/W857mAEVGwYU3XNK
+	 w1B/hqLYd9nAK+8MqOsdLJQykYMSALWIwNeVAJJSOeX/d/9sr3roM6nmpWwCnne+sBQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797546355;
+	c=relaxed/relaxed; t=1797546358;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,110 +32,112 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=jh6kzO3ds+rIE1b1rwycE/v+Nvd3iPe/YPp2oi60pvU=;
-	b=MAF/Bu8Tt6n5Lefvbu5ho6kze74S26VwjEJpGdqdVa0ubpPoiMayqhJMy1dFnCjpkOWV
-	 g3tck8YRK3XQ2mrFIzQ+yd6RAp35Vy+M9wFoOGSibgekMegNSp+oSri1r+LlqZpgW8uhS
-	 3gXIEgWbKlT+y2xmc8dRwajx8vo5kzADJWoLLWoQ86klf4PpfOAFjbwFPRWBLMZ2xYoOv
-	 ykaROJb1Jjl9t6f5gw64IBqpD6jJnemkPP4tyk031H1eVj/Rj42tezubKSsI1gFwcNt05
-	 ELrn0r3RAi6i0sN1mIDO/hiTxJvRRXF2L0goubD6kSNuaR28q/eDUmn5jj/a0GSYbuw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=nO6nNGveYe0z5pXHHbUjP3xHz90McGqur30xmY6RhJw=;
+	b=tWTWukxPowZx+MxJE3eCWEG/IkCrgh+uobWiBdLI37BVFxxcRaWf6acxmOuTJi11K3hF
+	 Cq/PYeSXLIZ1iEpECxsgBJAl0CHwySmSSgfEhXQBqWKgIcaSV/1JhXWlmlBFG5fpGjjTh
+	 6OInL7uCd3zawk1KP5GyOr6lRfhlXHGmpLCdUdka4NuapMEbuhaFoGLZUzvLjAbujNgHs
+	 o/V+jtO6EZQ9eJewuwwMq4ZShRRQtAGwudKb6K0ykS8SaTCInD5wMkFEUav9GL3g1srmb
+	 5mcIPXQx6sx+1uBzRpndrx+fOG1rQPJLopzxvPtIcbdwIf6lwo2JpGm6Cq5/3eSFxHg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797546355;
-	bh=jh6kzO3ds+rIE1b1rwycE/v+Nvd3iPe/YPp2oi60pvU=;
+	d=lists.u-boot-project.org; s=default; t=1797546358;
+	bh=nO6nNGveYe0z5pXHHbUjP3xHz90McGqur30xmY6RhJw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=NPPOktssmsoqjpdxEbdgYLD94AyIHFPYoBGI3fJHtKti0A5XyRG5srbn3A8FU3h8w
-	 6TalA2jAN5E3n/o4mggny4dX6DyukRahYa1tOX717r6XKOUxQm7H4o9SbqzdX1AQzu
-	 9qE+rDhGk/JajAAKjzeqgkQHe3IkZNde0MOGDBBUHaYKslpiZc8nNOakohBOFimwA0
-	 ukYiBUUqX6avZIZpKasc3Z2HdSBRrCvyBQhNrqsEAOK9C+J1fczbFh0UzAgu1B+YaW
-	 EU1wekQSNllYnioQgHrvOqfO+xJ9CW63y5x24yKKQ3vJTSphGeOqeLkmSRBbxIXgiB
-	 13GNzCaL4b9NQ==
+	b=lrkQfWf4t0IAr3MbALzbKvES7eRyvctStHV7hlEltO3lmpBzU5nUSyLtfYI45/4k1
+	 xnfMfWgW0yvV8f1WS1iBuBaSd8tcjjBUPjkccOwarOxp7CaU4lVpSH0pl+NIeHwEaD
+	 BUC5aAKno5vXpq58ERmjBZIcnXFwqyES4C2d9jI7kbtPhdaZDay2WXS0cLVHEbVT/O
+	 fVkxdD3FUqUIQx1v/joarNUJgiO5mcUvEieOtz1RftnTxLxUFgybxlLZxcv+Ub6AyT
+	 zsOStrAgUWFYc+2De372/qyriYWyyI0yCAVXgx21VPqNm5FsrrfxxdMeQHMQpBlIl2
+	 OrZNbrVRnW5og==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9F53582250;
-	Thu, 17 Dec 2026 22:25:55 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0D4C31BF
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:54 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 186D660F92;
+	Thu, 17 Dec 2026 22:25:58 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A11802B1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id F2E1A402AE
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:53 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 83E1582259
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bSplK_n3yzP2 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 22:25:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org CA7F340286
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id aNjGYT5i9Aq2 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 22:25:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C51BE82252
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip="2607:f8b0:4864:20::72f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2607:f8b0:4864:20::72f; helo=mail-qk1-x72f.google.com;
  envelope-from=raymondmaoca@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=tgRrsE07
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=X9qy/zKT
 Received: from mail-qk1-x72f.google.com (mail-qk1-x72f.google.com
  [IPv6:2607:f8b0:4864:20::72f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id CA7F340286
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:52 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C51BE82252
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:25:55 +0000 (UTC)
 Received: by mail-qk1-x72f.google.com with SMTP id
- af79cd13be357-94c71ef500aso95431785a.2
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:25:52 -0800 (PST)
+ af79cd13be357-94c71ef500aso95434085a.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:25:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797546351; x=1798151151;
+ d=gmail.com; s=20260707; t=1797546354; x=1798151154;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jh6kzO3ds+rIE1b1rwycE/v+Nvd3iPe/YPp2oi60pvU=;
- b=tgRrsE07YiWbHNOICcFLo2V559XpwaVizP4weQyiqqLbuiupmq7aFTo4E4DKQpEaZ5
- J7xRjT2Ygs5DBhSDydDLJvBEix2a1nWV+sVwnxJ3vlxpgRhXEG5f/UTehxlHhq6+D0v7
- I+UxnAVJCIeVZmQnMmcRq9bg/pUDIbDzE23cS+D5ntIamqfIA0hQ1oFOhFzUA9SxU8CM
- Mg45A72910OpNKErDqvTw9Yvo8czpsuZEC6osQQ2JQ4ZMUx38qiAUd64Y3gvAhEcRZ1K
- dYEYFOeRCf0ERNrfjuh29ass1MnlcUb9FzwrV5j343Ytx+UiohEixkP1iWMec5TQibr+
- Umgw==
+ bh=nO6nNGveYe0z5pXHHbUjP3xHz90McGqur30xmY6RhJw=;
+ b=X9qy/zKT2zGHSzOBi+oZvosGzHVm2gtAWI0dLz8YoSy1dN0DU9y6CdNRZ/qHhhOA9J
+ bSFfSP6BtBgDlCku6tKYBEx2vaL8ESRft0WvJLE4diDqwjJjgKt5wfaUoQfXBWwO9v21
+ nI1GNMau4j018Vpb250WsnKaBOgx7ya/5KJea+4dpsT7IqTQfW5HXvl8CQlzBXT2n/XL
+ d9xGmw5S+/YeDf6sS5Z+/LSGnAIujFn1MfQdkKMzHnPIjCDcG0Z5U6gAePfiDrlrRbb3
+ ZxN4hGiReVYK/hRnOMHSOMXaBrzRSGBt0oenLI5GpbgLS0K/vWHAZ39SBJ9YgauFQT6k
+ CBAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797546351; x=1798151151;
+ d=1e100.net; s=20260707; t=1797546354; x=1798151154;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jh6kzO3ds+rIE1b1rwycE/v+Nvd3iPe/YPp2oi60pvU=;
- b=TGvcjRtmEtALEtVtwTX6n67kw8nTmMP48YLuKnNe0d6naStQJj4CLyDKEK4616Tx6T
- gZDj5DHCzaTQIswJ0MWusif4PICDBt4jEKI1JHNX833lwOI3XbUL3MAbCgfG+deRyd4X
- OwLl05lLWnh8Jce8n5ra6GEeSTJ9DiY/OVpvZiGN2KujmClVvWikV7N144WKaBqcazxn
- Di/mDX2oLq1ts3/QaCT81iqLGfGQtAs4XbqUHV2ii0b16TFO8F1F8CpgRalnxboKr2s0
- RaD3Hye1GVqDvF86M6LY6eGexH895G4vkl4CGd3DW/CZeDwzFqDtHp9d9fnKWu/Hbb/h
- S8WA==
-X-Gm-Message-State: AB4q+uHj2iWhWJKtCMQmThLTY8/krEoffxvdxvUVaFw5oqd7EFLK7Q1E
- P4Ci6FgUN3rVrLHHwLeG/d6k8V6DUD9UCmqAkqqqxixAO1Ylq8zC4XtdgBnHiQ==
-X-Gm-Gg: AZFdTZcu3d/9FdRjW0ogLYy1i4u5xSAsQDntgjokvXKbl11RFrwiXW6kAmvSDy0uT0Z
- SSRo4tD5T0JwFsRQ2Vou70ao/WRCRcicQlRb8QMoJVKk/k2EQYniR9/3tZAphTRj6OJNohw2mXX
- 1QLBgslA8Y0DtfoCnSK8PsxxhWgsQROhtxQo5gegHuRHjH+ZU8RMzUbvtrBmIQOJuWKzglJTNA0
- f1zTt5CIVBhALVxdcZMAP58CUr7l+3T4yVD+A/m87TUN69J+wlOIgXzQ8qWkJlECIpjxb5C91Dl
- BtFfJIo1Xmx1Gr7Jl4Tw4KEvVgZNWIE1YFNNsziwGOJQ6Iyj1FrIDCrrD8FWexB/ZhpiDJGx7+/
- tK6M8RNxaF1fCnt5+SccPhC3a+XwICAPrdo6hL7Xfcj+6hDq0b93h0nwq5RivTpWt91TS9nai5u
- k+7c0Hc1KYyH/YWariDueLYpeFCFmvVrPV/psHSIQ45j5bVxBaqNxjilVbrqIlrTlgaJyhf9AKG
- GoLbmHxYXKm8nFvjFnH0A/kwylHvOrB7hEcbMCvAUTenFLFfDGhkeM4PD63nV63X9LWYu7N8C74
- diSxVJ7zZ5DSZxmvFTEWbOQSv8jFWV8BQU0F7RuqNguHH3j74IQnJ7puWM4L445oVjkRUxo=
-X-Received: by 2002:a05:620a:f02:b0:93b:eb9a:ca47 with SMTP id
- af79cd13be357-94f11810f22mr625482585a.31.1797546351049; 
- Thu, 17 Dec 2026 14:25:51 -0800 (PST)
+ bh=nO6nNGveYe0z5pXHHbUjP3xHz90McGqur30xmY6RhJw=;
+ b=KILuRvtWL0sYnDzo/eQ/XZd2D+AwCs+imE21RnU7h2LCMqfzxAFUM4UhjX5mA1xBUr
+ c01ahHG3M7XlJ07sdZSyXP7dE6NlBO1cKy8S6MfYpNqtj64kqKXtuYJMm/jW8r5c5k67
+ a5IDFkJiLX/cz2c68tM4abvtAs5UWvKbS449Z6jaLkXLrsNXzYgSZog2nAXgCopst+Ud
+ FYs/d72B0pND7r73iMDfHTPoOYy8Xkm7RLNmbihIsjd5a9TZ5zBg7yNkrvs19xBlyGNj
+ Z2x5rMjIImTObmm3AvcyjV+RwKAIOBUT6R6ZuepaxDLa3KOiibumQu1/UWsBp9gAbY+/
+ 0juQ==
+X-Gm-Message-State: AB4q+uGMi+P7Nlchy5CxVadKyXwBIa6JWT96U9lMJFKiZJ1wrpWeq4WI
+ L4wjfcJX8xCVcqn99QLxpS0rWaNIUIGt+ITNcYQRXcKN5vSrIeZi7Od5y8Eftw==
+X-Gm-Gg: AZFdTZeno4AJWtEElobouBMsbfV9k5t63M+URSWjr/SmShcLbthv7tOJ5Qu7lfXkTKg
+ gt9rTUYhbqP0VeAm/VSe9uw72Elw3KVJ73t4kN2guh6+31EoAsdL7osU0ieiVq/qn7Inx5p/FdE
+ AA3ra8k04egX/MKvDgRXu5w5ePJZbpZ/9lS+jwQ1WFvuZ5cVEPM3Y6WMWbM7aiDAJBVvx6ex+8t
+ PMHEEf542myXzv/HSmXmdUz8UaXqs60zCzC4fEb2SiU2j01DXsNCTtOVfsCkJj6nkHT+HKHuC3U
+ 4sY83vQLfFmAybOUb6Gx3I36Yxsxdzzcp56XXpmp8Stk5L4m8Nu/DTlhbXoo894hR/9ailCRb0m
+ OwTJun/XqCjqWyM1HPPzPBUW7P4CjM2SiV7kQZBG5nTYssQTMhcfoWr8fASX6feUUqUJ4g6hSrC
+ m6+p48Cg1/JZmTqusaS5fdxvuOYF7aYGHfz/xejNABs6Sr/oIRf5ewtOmM9rxNqOq179GLh9UMY
+ snhkaDC2SzWXp18CE0l+uMuB1LDagwkZ1iJyIv5ZCXquaHKuNk2IvdIZh0cV3QYsTX/OBsi9CIO
+ 6Kp6Nvu9HPkLvjTnYCeWke7bTCVN5ekBcK4JETkolMGIu1AS+ZZ+myp0ACOovS+UiGAlR7kjA9m
+ lYDf3/ikvNqRJExQ=
+X-Received: by 2002:a05:620a:a813:b0:947:920d:3408 with SMTP id
+ af79cd13be357-94f11d05093mr522025885a.46.1797546354334; 
+ Thu, 17 Dec 2026 14:25:54 -0800 (PST)
 Received: from ubuntu.localdomain ([65.95.109.35])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.25.50
+ af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.25.53
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 14:25:50 -0800 (PST)
+ Thu, 17 Dec 2026 14:25:54 -0800 (PST)
 From: Raymond Mao <raymondmaoca@gmail.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Raymond Mao <raymondmaoca@gmail.com>, Tom Rini <trini@konsulko.com>,
- Philippe Reynes <philippe.reynes@softathome.com>
-Subject: [PATCH 02/25] mbedtls: Split the TLS and TF-PSA-Crypto configurations
-Date: Thu, 17 Dec 2026 17:23:59 -0500
-Message-Id: <20261217222424.834621-3-raymondmaoca@gmail.com>
+ Michael Srba <Michael.Srba@seznam.cz>,
+ Josef Schlehofer <pepe.schlehofer@gmail.com>
+Subject: [PATCH 03/25] kbuild: Select MbedTLS include paths per boot phase
+Date: Thu, 17 Dec 2026 17:24:00 -0500
+Message-Id: <20261217222424.834621-4-raymondmaoca@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217222424.834621-1-raymondmaoca@gmail.com>
 References: <20261217222424.834621-1-raymondmaoca@gmail.com>
@@ -151,347 +153,106 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MbedTLS 4.1.2 delegates cryptographic operations to TF-PSA-Crypto
-1.1.2. Select PSA algorithms and key types from the existing per-phase
-options. Keep the protocol and certificate options in the MbedTLS
-configuration and avoid enabling the upstream defaults.
+The main image and xPL may use different crypto backends. Re-evaluate
+the include flags after determining the phase so that an xPL build can
+use MbedTLS even when the main image uses native hashing.
 
-Use ephemeral ECDH for certificate-based TLS 1.2 connections. Static
-RSA and ECDH key exchange are no longer available. Keep the RSA key
-pair option needed for the X.509 signature OID table.
-
-The following patches update the build and callers. Apply the entire
-series before building configurations that use MbedTLS.
-
-Prerequisite
-------------
-
-Before applying this patch:
-
-1. Update the MbedTLS subtree
-
-Run the following command from the U-Boot source root.
-
-    $ GIT_CONFIG_PARAMETERS="'merge.renormalize=true'" \
-          tools/update-subtree.sh pull mbedtls mbedtls-4.1.2
-
-Enable merge.renormalize to avoid conflicts caused by the CRLF
-to LF conversion during the initial MbedTLS v3.6.0 import.
-
-2. Import TF-PSA-Crypto and pre-generated files
-
-Starting with MbedTLS v4.0, the cryptographic implementation
-has been moved to TF-PSA-Crypto, which is maintained as a
-separate Git submodule.
-
-The official release tarball contains TF-PSA-Crypto and the
-pre-generated files missing from the Git tag.
-
-Download mbedtls-4.1.2.tar.bz2 to /tmp:
-    $ wget -O /tmp/mbedtls-4.1.2.tar.bz2 \
-          https://github.com/Mbed-TLS/mbedtls/releases/download/mbedtls-4.1.2/mbedtls-4.1.2.tar.bz2
-
-Remove the Git submodule entries and extract TF-PSA-Crypto and the
-required pre-generated files. Exclude the upstream test framework and
-unnecessary generated test and example files.
-
-    $ cd lib/mbedtls/external/mbedtls
-    $ git rm --cached framework tf-psa-crypto
-
-    $ tar -xjf /tmp/mbedtls-4.1.2.tar.bz2 --strip-components=1 \
-          --exclude=mbedtls-4.1.2/tf-psa-crypto/framework \
-          --exclude='*.generated.data' \
-          --exclude=test_suite_config.psa_boolean.data \
-          --exclude=test_suite_psa_crypto_storage_format.current.data \
-          --exclude=test_suite_psa_crypto_storage_format.v0.data \
-          --exclude=tests/include/test/test_keys.h \
-          --exclude=psa_constant_names_generated.c \
-          mbedtls-4.1.2/tf-psa-crypto \
-          mbedtls-4.1.2/library/mbedtls_config_check_before.h \
-          mbedtls-4.1.2/library/mbedtls_config_check_user.h \
-          mbedtls-4.1.2/library/mbedtls_config_check_final.h \
-          mbedtls-4.1.2/library/ssl_debug_helpers_generated.c
-
-3. Complete the subtree update
-
-    $ git add -f tf-psa-crypto library/mbedtls_config_check_*.h \
-          library/ssl_debug_helpers_generated.c
-    $ git commit --amend -s --no-edit
-    $ cd ../../../..
-
-Continue applying the remaining patches in this series.
+Pass both configuration headers to the compiler. Search the U-Boot
+hash overrides before the built-in TF-PSA-Crypto headers only when
+the current phase selects alternate hashing.
 
 Signed-off-by: Raymond Mao <raymondmaoca@gmail.com>
 ---
- lib/mbedtls/crypto_def_config.h  |  75 +++++++++++++++
- lib/mbedtls/mbedtls_def_config.h | 153 +------------------------------
- 2 files changed, 78 insertions(+), 150 deletions(-)
- create mode 100644 lib/mbedtls/crypto_def_config.h
+ Makefile             | 14 ++------------
+ scripts/Kbuild.uboot | 12 ++++++++++++
+ scripts/Makefile.xpl |  4 +++-
+ 3 files changed, 17 insertions(+), 13 deletions(-)
 
-diff --git a/lib/mbedtls/crypto_def_config.h b/lib/mbedtls/crypto_def_config.h
-new file mode 100644
-index 00000000000..9f6bd1fe135
---- /dev/null
-+++ b/lib/mbedtls/crypto_def_config.h
-@@ -0,0 +1,75 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+#ifndef UBOOT_PSA_CONFIG_H
-+#define UBOOT_PSA_CONFIG_H
+diff --git a/Makefile b/Makefile
+index b7e0cf5dc12..859133bad8f 100644
+--- a/Makefile
++++ b/Makefile
+@@ -513,12 +513,7 @@ USERINCLUDE    := \
+ UBOOTINCLUDE    := \
+ 	-Iinclude \
+ 	$(if $(building_out_of_srctree), -I$(srctree)/include) \
+-	$(if $(CONFIG_$(XPL_)MBEDTLS_LIB), \
+-		"-DMBEDTLS_CONFIG_FILE=\"mbedtls_def_config.h\"" \
+-		-I$(srctree)/lib/mbedtls \
+-		-I$(srctree)/lib/mbedtls/port \
+-		-I$(srctree)/lib/mbedtls/external/mbedtls \
+-		-I$(srctree)/lib/mbedtls/external/mbedtls/include) \
++	$(mbedtls-includes) \
+ 	$(if $(CONFIG_$(PHASE_)SYS_THUMB_BUILD), \
+ 		$(if $(CONFIG_HAS_THUMB2), \
+ 			$(if $(CONFIG_CPU_V7M_V8M), \
+@@ -1047,12 +1042,7 @@ KBUILD_HOSTCFLAGS += $(if $(CONFIG_TOOLS_DEBUG),-g)
+ UBOOTINCLUDE    := \
+ 	-Iinclude \
+ 	$(if $(building_out_of_srctree), -I$(srctree)/include) \
+-	$(if $(CONFIG_$(XPL_)MBEDTLS_LIB), \
+-		"-DMBEDTLS_CONFIG_FILE=\"mbedtls_def_config.h\"" \
+-		-I$(srctree)/lib/mbedtls \
+-		-I$(srctree)/lib/mbedtls/port \
+-		-I$(srctree)/lib/mbedtls/external/mbedtls \
+-		-I$(srctree)/lib/mbedtls/external/mbedtls/include) \
++	$(mbedtls-includes) \
+ 	$(if $(CONFIG_$(PHASE_)SYS_THUMB_BUILD), \
+ 		$(if $(CONFIG_HAS_THUMB2), \
+ 			$(if $(CONFIG_CPU_V7M_V8M), \
+diff --git a/scripts/Kbuild.uboot b/scripts/Kbuild.uboot
+index 398062970ab..c66c18e389c 100644
+--- a/scripts/Kbuild.uboot
++++ b/scripts/Kbuild.uboot
+@@ -4,6 +4,18 @@
+ 
+ include $(srctree)/scripts/Kbuild.include
+ 
++# Evaluate the crypto configuration separately for each boot phase.
++mbedtls-includes = $(if $(CONFIG_$(PHASE_)MBEDTLS_LIB), \
++	"-DMBEDTLS_CONFIG_FILE=\"mbedtls_def_config.h\"" \
++	"-DTF_PSA_CRYPTO_CONFIG_FILE=\"crypto_def_config.h\"" \
++	-I$(srctree)/lib/mbedtls/external/mbedtls/tf-psa-crypto/include \
++	$(if $(CONFIG_$(PHASE_)MBEDTLS_LIB_HASHING_ALT),-I$(srctree)/lib/mbedtls/port/alt) \
++	-I$(srctree)/lib/mbedtls/external/mbedtls/tf-psa-crypto/drivers/builtin/include \
++	-I$(srctree)/lib/mbedtls \
++	-I$(srctree)/lib/mbedtls/port \
++	-I$(srctree)/lib/mbedtls/external/mbedtls \
++	-I$(srctree)/lib/mbedtls/external/mbedtls/include)
 +
-+#define MBEDTLS_PSA_CRYPTO_C
-+#define MBEDTLS_PSA_CRYPTO_EXTERNAL_RNG
+ # Prefix -I with $(srctree) if it is not an absolute path.
+ # skip if -I has no parameter
+ addtree = $(if $(patsubst -I%,%,$(1)), \
+diff --git a/scripts/Makefile.xpl b/scripts/Makefile.xpl
+index 77746ec07cd..8b1d8ffe847 100644
+--- a/scripts/Makefile.xpl
++++ b/scripts/Makefile.xpl
+@@ -31,7 +31,7 @@ include scripts/Makefile.compiler
+ #    - for VPL builds it also contains CONFIG_VPL_BUILD=y
+ -include $(obj)/include/autoconf.mk
+ 
+-UBOOTINCLUDE := -I$(obj)/include $(UBOOTINCLUDE)
++UBOOTINCLUDE := -I$(obj)/include $(filter-out $(mbedtls-includes),$(UBOOTINCLUDE))
+ 
+ KBUILD_CPPFLAGS += -DCONFIG_XPL_BUILD
+ ifeq ($(CONFIG_SPL_BUILD),y)
+@@ -74,6 +74,8 @@ endif
+ endif
+ endif
+ 
++UBOOTINCLUDE += $(mbedtls-includes)
 +
-+#if CONFIG_IS_ENABLED(MD5)
-+#define PSA_WANT_ALG_MD5 1
-+#endif
-+#if CONFIG_IS_ENABLED(SHA1)
-+#define PSA_WANT_ALG_SHA_1 1
-+#endif
-+#if CONFIG_IS_ENABLED(SHA256)
-+#define PSA_WANT_ALG_SHA_256 1
-+#define PSA_WANT_ALG_HMAC 1
-+#define PSA_WANT_KEY_TYPE_HMAC 1
-+#endif
-+#if CONFIG_IS_ENABLED(SHA384)
-+#define PSA_WANT_ALG_SHA_384 1
-+#endif
-+#if CONFIG_IS_ENABLED(SHA512)
-+#define PSA_WANT_ALG_SHA_512 1
-+#endif
-+#if CONFIG_IS_ENABLED(SHA256_SMALLER)
-+#define MBEDTLS_SHA256_SMALLER
-+#endif
-+#if CONFIG_IS_ENABLED(SHA512_SMALLER)
-+#define MBEDTLS_SHA512_SMALLER
-+#endif
-+#if CONFIG_IS_ENABLED(HKDF_MBEDTLS)
-+#define PSA_WANT_ALG_HKDF 1
-+#define PSA_WANT_KEY_TYPE_DERIVE 1
-+#endif
-+#if CONFIG_IS_ENABLED(ASN1_DECODER_MBEDTLS)
-+#define MBEDTLS_ASN1_PARSE_C
-+#define MBEDTLS_ASN1_WRITE_C
-+#define MBEDTLS_MD_C
-+#endif
-+#if CONFIG_IS_ENABLED(ASYMMETRIC_PUBLIC_KEY_MBEDTLS)
-+#define MBEDTLS_PK_C
-+#define MBEDTLS_PK_PARSE_C
-+#define MBEDTLS_PK_WRITE_C
-+#endif
-+#if CONFIG_IS_ENABLED(RSA_PUBLIC_KEY_PARSER_MBEDTLS)
-+#define PSA_WANT_KEY_TYPE_RSA_PUBLIC_KEY 1
-+/* MbedTLS gates the X.509 RSA signature OID table on this option. */
-+#define PSA_WANT_KEY_TYPE_RSA_KEY_PAIR_BASIC 1
-+#define PSA_WANT_ALG_RSA_PKCS1V15_SIGN 1
-+#endif
-+#if CONFIG_IS_ENABLED(ECC_MBEDTLS)
-+#define PSA_WANT_KEY_TYPE_ECC_PUBLIC_KEY 1
-+#define PSA_WANT_ECC_SECP_R1_256 1
-+#define PSA_WANT_ECC_SECP_R1_384 1
-+#define PSA_WANT_ECC_SECP_R1_521 1
-+#define PSA_WANT_ECC_SECP_K1_256 1
-+#define PSA_WANT_ECC_BRAINPOOL_P_R1_256 1
-+#define PSA_WANT_ECC_BRAINPOOL_P_R1_384 1
-+#define PSA_WANT_ECC_BRAINPOOL_P_R1_512 1
-+#endif
-+#if CONFIG_IS_ENABLED(ECDSA_MBEDTLS)
-+#define PSA_WANT_ALG_ECDSA 1
-+#endif
-+#if CONFIG_IS_ENABLED(MBEDTLS_LIB_TLS)
-+#define PSA_WANT_ALG_TLS12_PRF 1
-+#define PSA_WANT_ALG_TLS12_PSK_TO_MS 1
-+#define PSA_WANT_ALG_GCM 1
-+#define PSA_WANT_KEY_TYPE_AES 1
-+#define PSA_WANT_ALG_ECDH 1
-+#define PSA_WANT_KEY_TYPE_ECC_KEY_PAIR_BASIC 1
-+#define PSA_WANT_KEY_TYPE_ECC_KEY_PAIR_GENERATE 1
-+#define PSA_WANT_KEY_TYPE_RAW_DATA 1
-+#define PSA_WANT_KEY_TYPE_DERIVE 1
-+#endif
-+#endif
-diff --git a/lib/mbedtls/mbedtls_def_config.h b/lib/mbedtls/mbedtls_def_config.h
-index d55f31acfda..9ae53e823f2 100644
---- a/lib/mbedtls/mbedtls_def_config.h
-+++ b/lib/mbedtls/mbedtls_def_config.h
-@@ -1,167 +1,20 @@
- /* SPDX-License-Identifier: GPL-2.0+ */
--/*
-- * MbedTLS config file
-- *
-- * Derived from the MbedTLS internal config file,
-- * for more information about each build option,
-- * please refer to:
-- * external/mbedtls/include/mbedtls/mbedtls_config.h
-- *
-- * Copyright (c) 2024 Linaro Limited
-- * Author: Raymond Mao <raymond.mao@linaro.org>
-- */
--
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB)
--
--#if CONFIG_IS_ENABLED(MD5)
--#define MBEDTLS_MD_C
--#define MBEDTLS_MD5_C
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB_HASHING_ALT)
--#define MBEDTLS_MD5_ALT
--#endif
--#endif
--
--#if CONFIG_IS_ENABLED(SHA1)
--#define MBEDTLS_MD_C
--#define MBEDTLS_SHA1_C
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB_HASHING_ALT)
--#define MBEDTLS_SHA1_ALT
--#endif
--#endif
--
--#if CONFIG_IS_ENABLED(SHA256)
--#define MBEDTLS_MD_C
--#define MBEDTLS_SHA256_C
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB_HASHING_ALT)
--#define MBEDTLS_SHA256_ALT
--#endif
--#if CONFIG_IS_ENABLED(SHA256_SMALLER)
--#define MBEDTLS_SHA256_SMALLER
--#endif
--#endif
--
--#if CONFIG_IS_ENABLED(SHA384)
--#define MBEDTLS_MD_C
--#define MBEDTLS_SHA384_C
--#endif
--
--#if CONFIG_IS_ENABLED(SHA512)
--#define MBEDTLS_MD_C
--#define MBEDTLS_SHA512_C
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB_HASHING_ALT)
--#define MBEDTLS_SHA512_ALT
--#endif
--#if CONFIG_IS_ENABLED(SHA512_SMALLER)
--#define MBEDTLS_SHA512_SMALLER
--#endif
--#endif
--
--#if CONFIG_IS_ENABLED(HKDF_MBEDTLS)
--#define MBEDTLS_HKDF_C
--#endif
--
--#if CONFIG_IS_ENABLED(MBEDTLS_LIB_X509)
--
--#if CONFIG_IS_ENABLED(BIGNUM_MBEDTLS)
--#define MBEDTLS_BIGNUM_C
--#endif
--
--#if CONFIG_IS_ENABLED(ECC_MBEDTLS)
--#define MBEDTLS_ECP_C
--#define MBEDTLS_ECP_DP_SECP192R1_ENABLED
--#define MBEDTLS_ECP_DP_SECP224R1_ENABLED
--#define MBEDTLS_ECP_DP_SECP256R1_ENABLED
--#define MBEDTLS_ECP_DP_SECP384R1_ENABLED
--#define MBEDTLS_ECP_DP_SECP521R1_ENABLED
--#define MBEDTLS_ECP_DP_SECP192K1_ENABLED
--#define MBEDTLS_ECP_DP_SECP224K1_ENABLED
--#define MBEDTLS_ECP_DP_SECP256K1_ENABLED
--#define MBEDTLS_ECP_DP_BP256R1_ENABLED
--#define MBEDTLS_ECP_DP_BP384R1_ENABLED
--#define MBEDTLS_ECP_DP_BP512R1_ENABLED
--#endif
--
--#if CONFIG_IS_ENABLED(X509_CERTIFICATE_PARSER)
-+#if CONFIG_IS_ENABLED(X509_CERTIFICATE_PARSER_MBEDTLS)
- #define MBEDTLS_X509_USE_C
- #define MBEDTLS_X509_CRT_PARSE_C
- #define MBEDTLS_X509_CRL_PARSE_C
- #endif
--
--#if CONFIG_IS_ENABLED(ASYMMETRIC_PUBLIC_KEY_SUBTYPE)
--#define MBEDTLS_PK_C
--#define MBEDTLS_PK_PARSE_C
--#endif
--
--#if CONFIG_IS_ENABLED(RSA_PUBLIC_KEY_PARSER)
--#define MBEDTLS_RSA_C
--#define MBEDTLS_PKCS1_V15
--#endif
--
--#if CONFIG_IS_ENABLED(PKCS7_MESSAGE_PARSER)
-+#if CONFIG_IS_ENABLED(PKCS7_MESSAGE_PARSER_MBEDTLS)
- #define MBEDTLS_PKCS7_C
- #endif
--
--#if CONFIG_IS_ENABLED(ASN1_DECODER)
--#define MBEDTLS_OID_C
--#define MBEDTLS_ASN1_PARSE_C
--#define MBEDTLS_ASN1_WRITE_C
--#endif
--
--#if CONFIG_IS_ENABLED(ECDSA_MBEDTLS)
--#define MBEDTLS_ECDSA_C
--#endif
--
--#endif /* #if CONFIG_IS_ENABLED(MBEDTLS_LIB_X509) */
--
- #if CONFIG_IS_ENABLED(MBEDTLS_LIB_TLS)
--#include "rtc.h"
--
--/* Generic options */
--#define MBEDTLS_ENTROPY_HARDWARE_ALT
--#define MBEDTLS_PLATFORM_C
- #define MBEDTLS_SSL_CLI_C
- #define MBEDTLS_SSL_TLS_C
--#define MBEDTLS_CIPHER_C
--#define MBEDTLS_MD_C
--#define MBEDTLS_CTR_DRBG_C
--#define MBEDTLS_AES_C
--#define MBEDTLS_ENTROPY_C
--#define MBEDTLS_NO_PLATFORM_ENTROPY
- #define MBEDTLS_SSL_PROTO_TLS1_2
--#if CONFIG_IS_ENABLED(X509_CERTIFICATE_PARSER)
- #define MBEDTLS_SSL_SERVER_NAME_INDICATION
--#endif
- #define MBEDTLS_KEY_EXCHANGE_PSK_ENABLED
--
--/* RSA */
--#if CONFIG_IS_ENABLED(X509_CERTIFICATE_PARSER) && \
--	CONFIG_IS_ENABLED(RSA_PUBLIC_KEY_PARSER)
--#define MBEDTLS_KEY_EXCHANGE_RSA_ENABLED
- #define MBEDTLS_KEY_EXCHANGE_ECDHE_RSA_ENABLED
--#define MBEDTLS_KEY_EXCHANGE_ECDH_RSA_ENABLED
--#endif
--#define MBEDTLS_GCM_C
--
--/* ECDSA */
--#if CONFIG_IS_ENABLED(ASN1_DECODER)
- #if CONFIG_IS_ENABLED(ECDSA_MBEDTLS)
--#define MBEDTLS_ECDSA_C
--#endif /* #if CONFIG_IS_ENABLED(ECDSA_MBEDTLS) */
--#define MBEDTLS_ECP_C
--#define MBEDTLS_ECDH_C
--#endif
--#define MBEDTLS_ECDSA_DETERMINISTIC
--#define MBEDTLS_HMAC_DRBG_C
--
--#define MBEDTLS_CAN_ECDH
--#if CONFIG_IS_ENABLED(ECDSA_MBEDTLS)
--#define MBEDTLS_PK_CAN_ECDSA_SIGN
--#if CONFIG_IS_ENABLED(X509_CERTIFICATE_PARSER)
--#define MBEDTLS_KEY_EXCHANGE_ECDH_ECDSA_ENABLED
- #define MBEDTLS_KEY_EXCHANGE_ECDHE_ECDSA_ENABLED
- #endif
--#endif /* #if CONFIG_IS_ENABLED(ECDSA_MBEDTLS) */
--
--#endif /* #if CONFIG_IS_ENABLED(MBEDTLS_LIB_TLS) */
--
--#endif /* #if CONFIG_IS_ENABLED(MBEDTLS_LIB) */
-+#endif
+ ifeq ($(obj)$(CONFIG_SUPPORT_SPL),spl)
+ $(error You cannot build SPL without enabling CONFIG_SUPPORT_SPL)
+ endif
 -- 
 2.25.1
 
