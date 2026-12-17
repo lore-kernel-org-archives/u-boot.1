@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DFC606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:57:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B5D6606A331
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 07:59:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KNuxKxSG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PY+NI7Wd
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NcQwoDGo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGAAjHa7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9664E60E91;
-	Thu, 17 Dec 2026 07:57:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C75B4820B1;
+	Thu, 17 Dec 2026 07:59:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MwwF_HyoiDzF; Thu, 17 Dec 2026 07:57:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DF48B60E93
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494232;
-	b=abWRQJ+AQarPPm9ARiJX/BnuHOqdZqX5k3lrfkTZ724nbAIPUi4lNUdsB5OrQ2+gz1Xw
-	 JG1rU7wVqW7uQKpq00kjAfVu8G5ctxUr5rEw6uKL3irWsY0s5Twc8LZ1zuz81nGR3sE4T
-	 mpUDB9OqCYC/6pcCvxQ0QTsYMn1O5URhdDiVayXlWTcwFw0+FsMj2VitmqkL3ETDg12kg
-	 zMhxvG/M3pzyT+qMJ9rtN1Xt3uQTTEyuda9HBLToYAQoZ+wP+I4oQyOcofplkxVcgixMd
-	 GW/v4Jrf5G4tEIPLt3yOZwXpgErYPnuwida4xTat6zy1d88m6ZIA+Wc71CugT6satKQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZJ0Nqb2ZZ4MV; Thu, 17 Dec 2026 07:59:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ACF6C82057
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797494355;
+	b=Jp55xrtsxcdfUQvc57naJUVwdLddVFYg78yZ66LNCaXhCq2+0/XQ8wtxdh7UAjX/SK+3
+	 rynR0qhKxs53KWCHYDwFOd9HpJcIxNyi6t2VKZryQJf5btgj0ioqZlC06edKeoWi4BU3w
+	 OWR6AYHjIvu0jGYGImAOl2WSZEyBG4Ej6EKP3XfsmNAB6Mguc+D20sZ53d1Y+S6Ohi1p7
+	 qdMqoH07K+L8tP99Tn4sSgvku63QhKS6zPq1Gv2QS9yHo9NJocewC0XmuWcLQn3vRHPwd
+	 t0nvdMdnEbmtDwmmM4Tok/Ihb1AccU5uNgiGZLs8HMtU3uum2Z4GVo/gWPPPafdzxNg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797494232;
+	c=relaxed/relaxed; t=1797494355;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,93 +32,103 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=+hmWDZsLbGDof160jtbc9EpxUIl3y6fFZCOjtCRCOWE=;
-	b=qO53QpHkTqBTYmL1h8L5qN+zBgIK5kjkwPKTo/9wDgTxg8HU1TNP6hXmoGR3qbYVGW8V
-	 ePvVrZL0kd7Oz2hHYndDEugtG2OwegWwoGOZDTE/IyBUylvf6+mefk/KOPZE75CjuDizJ
-	 5GY5faR9koSZlb1idxxiEAazE91RWzCuJTtmhPMX1U3BhwB3ACMKKemdGAOCTVKvCl+pd
-	 fN+eWYbOcShgrR9Wtd7NK1G8nIED3Lz/X+Df46DuM48tseosUxYAOe8OrcgwUuLRBc409
-	 Sd2QQ3I/4+6n/pL6N3kI+F0hovV1b4ZTUDTcBKfXxKX08A2sO3AU1TWiB90+o3aInUA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=nfsr/mVT/vrDYKDxEQWqzb/JMA70DfljVPvKaan4vEU=;
+	b=PXNmuaOdkvVXPucBEHmd0agkd/D0MteNilXM53H2GuVB85kHDfSBDil50gsSm5p8/fT+
+	 NanwvLljEPvXRD1MiM/wgDsy1GPzLreqhhIFf+GvO5ff8/JQSTJVudizlVIWekMW0I/7D
+	 2otU+kI7YHQWcuYsfTA7eJPltAIcl52DhsGmWSxta6VseelAdizBjhy3/NBirMmxBe2JZ
+	 v4M3gNEOZdeTdZr3miELkYv7+/PtSGs9vChzT/FWhDWC328vOZ3U0FQs15HMUAuY91dbT
+	 ONKtV0biKBr/dPdLTZ8UtOeCzZkqkDv4FN1t3vnuVwWx7awPqptnDRh7UWDvTNVJTCA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VGAAjHa7;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797494232;
-	bh=+hmWDZsLbGDof160jtbc9EpxUIl3y6fFZCOjtCRCOWE=;
+	d=lists.u-boot-project.org; s=default; t=1797494355;
+	bh=nfsr/mVT/vrDYKDxEQWqzb/JMA70DfljVPvKaan4vEU=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KNuxKxSGQBfmoL/IXDvI5rVkV2rIF/S/we0UFloXaHYdlXWfrpvbjDl4PUMvaAZAZ
-	 nIScUNPHP58fD5Yr+coiO7yvQJY1iNuCXVW+GDPD63I9HcQpn+T52dQHhL2AG35qAL
-	 bfWrBrAU7NcPvkiv1N7Qy0ySBO6vGv4pU/qnVbXh1i3rwrVCeJYi/BfTrVo0LHXyAp
-	 1wWgiHDarKnsV4+tVckKKYcBZi2ONMeZVCaNNlrlo0OTbKZTODH+A29spzZIY80J5o
-	 MvuGiVJi+OKnAsr4FKtfD1RefZfy4nNwzK6nHIuHm2Tq3MmPNUbuB+ZKu22R+SEddY
-	 cepCsxpRIKDqg==
+	b=NcQwoDGoniyu4QVMsgiTDCwQH//DWbStNRXk2G9WLExVfEy9v/XM8eUyiwB6FEZRA
+	 37uyxiwXDBzlnmXl1tES8e1GNRjFJDrqadKNCAdsPXn470gt3L/TV8Voer1eKzx26E
+	 wbh3XxG5wJGvsOevolcFTDo0kSEH7qhLv6JYtUI5cO7xiOeY68d0KU8FVT1LLO6Cbf
+	 NVJ2i0Jdai4O56qFMSzzq7MK4qpF6I82xj1pMX/ninlXICDHRk1WWCuRp+YaGnj88R
+	 lybufhUypov80NXYODYSCI7C7lL4flAUhAJV7n9Bcs6ENEdgvvMQ+6OS4Ym/XcjPQ/
+	 wjuSDnh746Lqw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id DF48B60E93;
-	Thu, 17 Dec 2026 07:57:11 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 334E9E5C
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id ACF6C82057;
+	Thu, 17 Dec 2026 07:59:15 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 86D3F25C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 198DF40E04
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:10 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 8095482057
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 94i_oD7f935m for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 07:57:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6542B40DFA
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PM7V_7o7U6iq for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 07:59:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6B5BE80FA3
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
  helo=tor.source.kernel.org; envelope-from=sumit.garg@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=PY+NI7Wd
+ header.a=rsa-sha256 header.s=k20260515 header.b=VGAAjHa7
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 6542B40DFA
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:57:08 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 6B5BE80FA3
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 07:59:12 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 12E2060CE2;
- Thu, 17 Dec 2026 07:57:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BD5F1F00936;
- Thu, 17 Dec 2026 07:57:04 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id E62F061196;
+ Thu, 17 Dec 2026 07:59:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4B961F00936;
+ Thu, 17 Dec 2026 07:59:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797494227;
- bh=+hmWDZsLbGDof160jtbc9EpxUIl3y6fFZCOjtCRCOWE=;
+ s=k20260515; t=1797494351;
+ bh=nfsr/mVT/vrDYKDxEQWqzb/JMA70DfljVPvKaan4vEU=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=PY+NI7WdZDqoMfywSrEzFZLLjv9VCBPpIsEAaTkw0Je3gKaDkanihHorr657390IV
- I+jmOYtx6YKYr97wjFL0jElsI+vOVDnQWJ2OfNr2Art/PqT9xVW6t3RZHOFAdDwGSf
- p62xbRogk+d8SFkJXh6gRGsWArD1QzSxuTYlxXFbnOzasZ8r6q3o544zNSeNN+QauE
- rDmZmYNnFl/Vh0PGWdNhZ48O5LnG8bBWJtIjwmoOE+Ubf2K5p1Lm6F4PiE5dEtUKt3
- M7os0Fkf/NnuRg9o22pzblY++yi2G+cOpECBmgwNUl+78zGyKTs3urrb4jSpeCo4jV
- /64rBNM7u+qDA==
+ b=VGAAjHa7dQKLFdrmqz2qtdSt6LdzO5SKyzYuJ7P4IlWXf9vh9pNvlQoXymTrUSq1c
+ Du5CNZCHk3r9X5HSpzetYOEVU2MBfctrbWpPGNjSHDp7qmhvjDcngtyGXuJm/eKZzV
+ mCW7eEDLmxiqBXip3e7Q6QoNEhOZoi56oKfJDJBOQ05dWKeskVCOTwGrI93mv/oizV
+ 0P3DIYbqnMtOhxdi0DZGINtzNLFCPXpzDU4wblAtzUwjPD8i2ws4w+z11KsU0tBRLQ
+ qunpzQ114AXfxjc0KYDqZa+5m9ssUtJWoqu16GYExhdeT5ZYW8xqy+E7Hx4N7j0IHc
+ kqBzTSWDIHBbQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/2] doc: usage: add EFI Secure Boot guide
+Subject: Re: [PATCH 1/2] power: regulator: add Qualcomm RPM regulator
+ driver
 From: Sumit Garg <sumit.garg@kernel.org>
-To: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
-Cc: trini@konsulko.com, casey.connolly@linaro.org, 
- neil.armstrong@linaro.org, sumit.garg@kernel.org, 
- hongyang.zhao@thundersoft.com, sjg@chromium.org, visitorckw@gmail.com, 
- u-boot@lists.u-boot-project.org, u-boot-qcom@groups.io
-In-Reply-To: <20261116062941.2829602-3-aswin.murugan@oss.qualcomm.com>
-References: <20261116062941.2829602-1-aswin.murugan@oss.qualcomm.com>
- <20261116062941.2829602-3-aswin.murugan@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 13:26:52 +0530
-Message-Id: <179749421208.26825.15956341144260320473.b4-review@b4>
+To: Biswapriyo Nath <nathbappai@gmail.com>
+Cc: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
+ u-boot-qcom@groups.io, Tom Rini <trini@konsulko.com>, 
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Vincent Jardin <vjardin@free.fr>, Johan Jonker <jbx6244@gmail.com>, 
+ Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>, 
+ Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, 
+ Michael Srba <Michael.Srba@seznam.cz>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, 
+ ~postmarketos/upstreaming@lists.sr.ht
+In-Reply-To: <20261127-qcom-rpm-regulator-v1-1-c150ea719275@gmail.com>
+References: <20261127-qcom-rpm-regulator-v1-0-c150ea719275@gmail.com>
+ <20261127-qcom-rpm-regulator-v1-1-c150ea719275@gmail.com>
+Date: Thu, 17 Dec 2026 13:29:01 +0530
+Message-Id: <179749434133.26825.15804930457645688221.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1388;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9735;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=KgaKFbEzso+36rchvV9evLgua+/RQEXcoEjzULJjE18=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVp57pVztw7Ofx409lGkO+PViqwGO+jWOX1Hn7W0v6l
- WddeHlyQUcpC4MYF4OsmCJL6tdv07YJ/asNtTrBAzOHlQlkCAMXpwBMpISJ4Z8hb1nslSCeA7OF
- dfcZ/7+WH+21+fLLC3s7wuyqJi5orV/H8D9iDVvba5uD9ed/fZ3vPFOa3VVY6vtfA+2il81rIrX
- ifvAAAA==
+ bh=n/nHXTLaZvPA2KHvtkxsD5xhXpsmNcylY4fZaEbFp94=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVp3k+XVtiwju7NJ6tYHWDieej4Pj+mLjMFXu1n3xQ0
+ Hpt+vtPRykLgxgXg6yYIkvq12/Ttgn9qw21OsEDM4eVCWQIAxenAExk6gWG/ylMnMsEGu+HRVyV
+ eLXyf3L6MQFhsVebTyVfdbeIq2Yzc2BkWDn5t7qCu1Iov1TjDQPrqfrFCgYV2X/ybumv6El+7xb
+ BBAA=
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -133,49 +143,323 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Add doc/usage/efi_secureboot.rst describing how to enable and use
-> UEFI Secure Boot in U-Boot.
+> Add a regulator driver for Qualcomm SoCs using GLINK RPM transport.
+> This helps to enable regulators which are disabled from reboot.
 > 
-> Link the new document from doc/usage/index.rst, and add a "See also"
-> pointer from doc/board/qualcomm/index.rst so Qualcomm-board readers
-> can still discover it easily.
-> 
-> Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+> Signed-off-by: Biswapriyo Nath <nathbappai@gmail.com>
 >
-> diff --git a/doc/board/qualcomm/index.rst b/doc/board/qualcomm/index.rst
-> index 56b8d894c2a..092084f4c69 100644
-> --- a/doc/board/qualcomm/index.rst
-> +++ b/doc/board/qualcomm/index.rst
-> @@ -17,3 +17,9 @@ Qualcomm
->     rdp
->     signing
->     spl
+> diff --git a/drivers/power/regulator/Kconfig b/drivers/power/regulator/Kconfig
+> index dbd24415cb5..79c4653da9b 100644
+> --- a/drivers/power/regulator/Kconfig
+> +++ b/drivers/power/regulator/Kconfig
+> @@ -274,6 +274,15 @@ config DM_REGULATOR_QCOM_RPMH
+>  	  implements get/set api for a limited set of regulators used
+>  	  by u-boot.
+>  
+> +config DM_REGULATOR_QCOM_SMD_RPM
+> +	bool "Enable driver model for Qualcomm SMD based RPM regulator"
+> +	depends on DM_REGULATOR && QCOM_SMD_RPM
+> +	help
+> +	  Enable support for the regulators exposed by the Resource Power
+> +	  Manager found in Qualcomm 8974 based devices. The driver
+> +	  implements get/set api for a limited set of regulators used
+> +	  by u-boot.
 > +
-> +See also
-> +--------
-> +
-> +For enabling and using UEFI Secure Boot, see the :doc:`../../usage/efi_secureboot`
-> +guide.
-> diff --git a/doc/usage/efi_secureboot.rst b/doc/usage/efi_secureboot.rst
+>  config DM_REGULATOR_QCOM_USB_VBUS
+>  	bool "Enable driver model for Qualcomm USB vbus regulator"
+>  	depends on DM_REGULATOR && DM_PMIC
+> diff --git a/drivers/power/regulator/Makefile b/drivers/power/regulator/Makefile
+> index bfe3349e3e5..e8709f23fc1 100644
+> --- a/drivers/power/regulator/Makefile
+> +++ b/drivers/power/regulator/Makefile
+> @@ -26,6 +26,7 @@ obj-$(CONFIG_$(PHASE_)DM_REGULATOR_COMMON) += regulator_common.o
+>  obj-$(CONFIG_$(PHASE_)DM_REGULATOR_FIXED) += fixed.o
+>  obj-$(CONFIG_$(PHASE_)DM_REGULATOR_GPIO) += gpio-regulator.o
+>  obj-$(CONFIG_DM_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
+> +obj-$(CONFIG_DM_REGULATOR_QCOM_SMD_RPM) += qcom_smd-regulator.o
+>  obj-$(CONFIG_DM_REGULATOR_QCOM_USB_VBUS) += qcom_usb_vbus_regulator.o
+>  obj-$(CONFIG_$(PHASE_)REGULATOR_RK8XX) += rk8xx.o
+>  obj-$(CONFIG_DM_REGULATOR_S2MPS11) += s2mps11_regulator.o
+> diff --git a/drivers/power/regulator/qcom_smd-regulator.c b/drivers/power/regulator/qcom_smd-regulator.c
 > new file mode 100644
-> index 00000000000..f7e96f2527c
+> index 00000000000..8047b9b3dd0
 > --- /dev/null
-> +++ b/doc/usage/efi_secureboot.rst
-> @@ -0,0 +1,174 @@
-> +.. SPDX-License-Identifier: GPL-2.0-only
+> +++ b/drivers/power/regulator/qcom_smd-regulator.c
+> @@ -0,0 +1,439 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2015, Sony Mobile Communications AB.
+> + * Copyright (c) 2012-2013, The Linux Foundation. All rights reserved.
+> + */
 > +
-> +EFI Secure Boot
+> +#include <dm.h>
+> +#include <dm/device_compat.h>
+> +#include <dm/device-internal.h>
+> +#include <dm/lists.h>
+> +#include <power/regulator.h>
+> +#include <soc/qcom/smd-rpm.h>
+> +
+> +/**
+> + * struct linear_range - table of selector - value pairs
+> + *
+> + * Define a lookup-table for range of values. Intended to help when looking
+> + * for a register value matching certaing physical measure (like voltage).
+> + * Usable when increment of one in register always results a constant increment
+> + * of the physical measure (like voltage).
+> + *
+> + * @min:  Lowest value in range
+> + * @min_sel: Lowest selector for range
+> + * @max_sel: Highest selector for range
+> + * @step: Value step size
+> + */
+> +struct linear_range {
+> +	unsigned int min;
+> +	unsigned int min_sel;
+> +	unsigned int max_sel;
+> +	unsigned int step;
+> +};
+> +
+> +#define LINEAR_RANGE(_min, _min_sel, _max_sel, _step)		\
+> +	{							\
+> +		.min = _min,					\
+> +		.min_sel = _min_sel,				\
+> +		.max_sel = _max_sel,				\
+> +		.step = _step,					\
+> +	}
+> +
+> +/* Initialize struct linear_range for regulators */
+> +#define REGULATOR_LINEAR_RANGE(_min_uV, _min_sel, _max_sel, _step_uV)	\
+> +	LINEAR_RANGE(_min_uV, _min_sel, _max_sel, _step_uV)
+> +
+> +struct rpm_regulator_desc {
+> +	const struct linear_range linear_ranges;
+> +	int n_linear_ranges;
+> +	unsigned int n_voltages;
+> +	const struct dm_regulator_ops *ops;
+> +};
+> +
+> +struct qcom_rpm_reg {
+> +	struct udevice *dev;
+> +	u32 type;
+> +	u32 id;
+> +
+> +	const struct rpm_regulator_desc *desc;
+> +
+> +	int is_enabled;
+> +	int uV;
+> +	u32 load;
+> +
+> +	unsigned int enabled_updated:1;
+> +	unsigned int uv_updated:1;
+> +	unsigned int load_updated:1;
+> +};
+> +
+> +struct rpm_regulator_req {
+> +	__le32 key;
+> +	__le32 nbytes;
+> +	__le32 value;
+> +};
+> +
+> +#define RPM_KEY_SWEN	0x6e657773 /* "swen" */
+> +#define RPM_KEY_UV	0x00007675 /* "uv" */
+> +#define RPM_KEY_MA	0x0000616d /* "ma" */
+> +
+> +static struct udevice *rpm_smd_dev;
+> +
+> +static int rpm_reg_write_active(struct qcom_rpm_reg *vreg)
+> +{
+> +	struct rpm_regulator_req req[3];
+> +	int reqlen = 0;
+> +	int ret;
+> +
+> +	if (vreg->enabled_updated) {
+> +		req[reqlen].key = cpu_to_le32(RPM_KEY_SWEN);
+> +		req[reqlen].nbytes = cpu_to_le32(sizeof(u32));
+> +		req[reqlen].value = cpu_to_le32(vreg->is_enabled);
+> +		reqlen++;
+> +	}
+> +
+> +	if (vreg->uv_updated && vreg->is_enabled > 0) {
+> +		req[reqlen].key = cpu_to_le32(RPM_KEY_UV);
+> +		req[reqlen].nbytes = cpu_to_le32(sizeof(u32));
+> +		req[reqlen].value = cpu_to_le32(vreg->uV);
+> +		reqlen++;
+> +	}
+> +
+> +	if (vreg->load_updated && vreg->is_enabled > 0) {
+> +		req[reqlen].key = cpu_to_le32(RPM_KEY_MA);
+> +		req[reqlen].nbytes = cpu_to_le32(sizeof(u32));
+> +		req[reqlen].value = cpu_to_le32(vreg->load / 1000);
+> +		reqlen++;
+> +	}
+> +
+> +	if (!reqlen)
+> +		return 0;
+> +
+> +	ret = qcom_rpm_smd_write(rpm_smd_dev, QCOM_SMD_RPM_ACTIVE_STATE,
+> +				 vreg->type, vreg->id,
+> +				 req, sizeof(req[0]) * reqlen);
+> +	if (!ret) {
+> +		vreg->enabled_updated = 0;
+> +		vreg->uv_updated = 0;
+> +		vreg->load_updated = 0;
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +static int rpm_reg_get_voltage(struct udevice *rdev)
+> +{
+> +	struct qcom_rpm_reg *vreg = dev_get_priv(rdev);
+> +
+> +	return vreg->uV;
+> +}
+> +
+> +static int rpm_reg_set_voltage(struct udevice *rdev, int uV)
+> +{
+> +	struct qcom_rpm_reg *vreg = dev_get_priv(rdev);
+> +	const struct linear_range *uv_range;
+> +	int ret;
+> +	int old_uV = vreg->uV;
+> +
+> +	dev_dbg(vreg->dev, "%s: set_value %d (before %d)\n", rdev->name, uV, old_uV);
+> +
+> +	uv_range = &vreg->desc->linear_ranges;
+> +	int min_uV = uv_range->min;
+> +	int max_uV = uv_range->min + uv_range->max_sel * uv_range->step;
+> +
+> +	if (uV < min_uV || uV > max_uV) {
+> +		dev_err(vreg->dev, "voltage %d is out-of-range [%d:%d]\n", uV, min_uV, max_uV);
+> +		return -EINVAL;
+> +	}
+> +
+> +	vreg->uV = uV;
+> +	vreg->uv_updated = 1;
+> +
+> +	if (vreg->is_enabled == -EINVAL) {
+> +		/*
+> +		 * Cache the voltage and send it later when the regulator is
+> +		 * enabled or disabled.
+> +		 */
+> +		return 0;
+> +	}
+> +
+> +	ret = rpm_reg_write_active(vreg);
+> +	if (ret)
+> +		vreg->uV = old_uV;
+> +
+> +	return ret;
+> +}
+> +
+> +static int rpm_reg_is_enabled(struct udevice *rdev)
+> +{
+> +	struct qcom_rpm_reg *vreg = dev_get_priv(rdev);
+> +
+> +	return vreg->is_enabled;
+> +}
+> +
+> +static int rpm_reg_enable(struct udevice *rdev, bool enable)
+> +{
+> +	struct qcom_rpm_reg *vreg = dev_get_priv(rdev);
+> +	int ret;
+> +
+> +	dev_dbg(vreg->dev, "%s: set_enable %d (before %d)\n", rdev->name, enable, vreg->is_enabled);
+> +
+> +	if (vreg->is_enabled <= 0 && !enable)
+> +		return 0;
+> +	if (vreg->is_enabled > 0 && enable)
+> +		return 0;
+> +
+> +	if (vreg->is_enabled < 0) {
+> +		ret = rpm_reg_set_voltage(rdev, vreg->uV);
+> +		if (ret < 0)
+> +			return ret;
+> +	}
+> +
+> +	vreg->is_enabled = enable;
+> +	vreg->enabled_updated = 1;
+> +
+> +	ret = rpm_reg_write_active(vreg);
+> +	if (ret)
+> +		vreg->is_enabled = !enable;
+> +
+> +	return ret;
+> +}
+> +
+> +static const struct dm_regulator_ops rpm_smps_ldo_ops = {
+> +	.get_value = rpm_reg_get_voltage,
+> +	.set_value = rpm_reg_set_voltage,
+> +	.get_enable = rpm_reg_is_enabled,
+> +	.set_enable = rpm_reg_enable,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm8998_hfsmps = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(320000, 0, 215, 8000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 216,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm660_ht_lvpldo = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(1504000, 0, 62, 8000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 63,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm660_nldo660 = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(320000, 0, 123, 8000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 124,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm660_pldo660 = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(1504000, 0, 255, 8000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 256,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm6125_ftsmps = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(300000, 0, 268, 4000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 269,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm2250_lvftsmps = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(320000, 0, 269, 4000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 270,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +static const struct rpm_regulator_desc pm2250_ftsmps = {
+> +	.linear_ranges = REGULATOR_LINEAR_RANGE(640000, 0, 269, 8000),
+> +	.n_linear_ranges = 1,
+> +	.n_voltages = 270,
+> +	.ops = &rpm_smps_ldo_ops,
+> +};
+> +
+> +struct rpm_regulator_data {
+> +	const char *name;
+> +	u32 type;
+> +	u32 id;
+> +	const struct rpm_regulator_desc *desc;
+> +	const char *supply;
+> +};
+> +
+> +static const struct rpm_regulator_data rpm_pm2250_regulators[] = {
 
-doc/develop/uefi/uefi.rst already documents configuring UEFI secure boot including the
-key generation steps. Rather than adding a separate guide, can you extend that with the
-variable preseeding method?
-
-Also, the EFI maintainers aren't Cc'd on this series, please use scripts/get_maintainer.pl.
+Please rebase this on v3 of the RPM GLINK series and update the prerequisite info
+accordingly. Also mention in the commit message which Linux commit/tag the driver and
+these tables are taken from.
 
 -Sumit
 
