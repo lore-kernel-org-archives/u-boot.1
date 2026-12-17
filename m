@@ -1,159 +1,146 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BF91606A32F
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:54:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32669606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:58:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GlRW2wNY;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=DTjoykiD
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BQUvvBDM;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gV0A3zoz
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0B91082267;
-	Thu, 17 Dec 2026 22:54:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C877360F6E;
+	Thu, 17 Dec 2026 22:58:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V3wWtrIhacYv; Thu, 17 Dec 2026 22:54:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5BFCE82243
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797548084;
-	b=auNrGbSPJhzx6oeo42VDxAkgORJf/27+fW6lDJEIBYd+455RCdkogu7pLmyUQGkYP/jm
-	 UDm9aCxELXT9u2ulHiOnnbLBdA+hZyGnLuGW3mCeftXqDLwL7a9cnVA3St1ONm4ogdbQ5
-	 uv6w9vS516+vFyfQNk2ZOpaXPNC7HqjyX9CrBpGLmTocoVnBDmyjTLm2p8CHkn/72tm0P
-	 laJFYn9z6e8gYZN8VRIm9imAp8AZ+B46YoUrfSLKaCHp3uCiWMeCoaCBm+04SkX+f+510
-	 g+uGEqTfiTfGyKhlIwLXddmSEtGEGmcI3mZPQr+kVv95R/mf8kGgAFFi/CpAmGBSKLw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id KtYBY6_ifmFi; Thu, 17 Dec 2026 22:58:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A443160BB9
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797548312;
+	b=fqpNAylblLDz1BCUzBjeShwSFvb0Etey5izXPpV3Az0gNrR3ZxRtIsby096l/nqL9d1u
+	 P1zc7RTb2rSje4qHVE8Bw6hHHEHIR6IsUYtCDc76WTVcgub8Bsib978feapLJ9DQvDUYY
+	 0I1bGN/jk78uqzWTRroNCHB2Q2xMK1qbhFnV4gp8OA83TIsEdseOxGHMyrYGxQ6P2UlEb
+	 TPEF4z52U50PpNzBacBJYU1fx/N8OGSTIJ9feMNnslSpcURPAxQFF3vdEKRAM5zX4Bg/b
+	 OEeGBfJxyLlWext8V62EGwkU6P1lgs35qutbVRbvxxUZgYZtixLOTWQgsd3ZAx4mQRQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797548084;
+	c=relaxed/relaxed; t=1797548312;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=CvJHhtelOdkXFTwUWxZwG6jtfOjEsMuz9Bjh15UhU4k=;
-	b=JZX+4MtH3LHyhSnuODxT8eflPKRUW+mynrVaofYsJorae53XtTXRo859jGVk12PBh95l
-	 cnYjzwl/w96eYhxwO1fc+SnFX1sz+eJeXvCej8jg2ucU3NHo3wC176/1PJ78Ll4wdzRnp
-	 VIVTGXwpNbcioElA6/YcGWOJivU4JDUn7d0vNedB5lIzL32kkWcIa2/LtVGTICE2ytysp
-	 Xbb5H7X4pCIZS4G7V32xyYFHeD7Y7JEtDyqgW1A0AQvY+5p3TuWy67ldAclDAa2trUU1j
-	 sQr1QSsTsjWXxvuqes/FB7rULExWVbMtN3E5i7F11ujuo2Zv6AkNoc2iLS38u7v4Suw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=konsulko.com;
-	dkim=pass header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=DTjoykiD;
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=jTMgEWxuLtK5Ha7wTlHgdRaP3Qtm2sQhCUoI1GhtenM=;
+	b=aoSMrKZy2DaDZwHEtTm4LJgt2cwZ8rqbkmw47uWbTWzKU9ypDSovzAjrx0D1ze+FmwQH
+	 XQRYMcO+rwsPFGYKjrryvmRWMKTMs+JUwNLU5BQKVowC8UDskjZHAT/RXfsEbs6948XuU
+	 WPMgbuo3ll0SuK0taxp32gOJJqr8BCUkI7KKH6zFSVJqTzK/P1IHOvo/BaHdTT1AgF8Rf
+	 UIJueYEK79BIYOiqRW9Ydd5EpzopB9u5UM3MZ7wq09cnXxirBBhgaBfSTMGUAWX0CZALd
+	 SQi65W4WJCVmCw2s1kvW59wqprAx9Jpcrj35Q4v6iH0Xp5ZP3JOmm8FVXDmWPNQVw6w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797548084;
-	bh=CvJHhtelOdkXFTwUWxZwG6jtfOjEsMuz9Bjh15UhU4k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797548312;
+	bh=jTMgEWxuLtK5Ha7wTlHgdRaP3Qtm2sQhCUoI1GhtenM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GlRW2wNYvsSSt7qLnMxy2YVhFQVuEXIGULSV3zFOg4g4suqOMCJX6qi2eGnPKfvme
-	 q2RlsL4KEDidXcdwVPP1+fI9l8CWaVn1j7JkRQyFVoV312Q2EwaJUv4iPxoBb2d0Od
-	 UHvI8ZSNfYVaoUY/adUVV3obfgOEu8BnIaNbw01fOAptBX5mlXISU3pJ2n5ziN7Hkx
-	 sKMXIVCFB9LF0kIJh+9FJkvIdLFK8WchIcnsTfhl4LMPYdAZ6yYmvPUvG3aMvOosti
-	 5pndb5NG71iT1j3h1S/Y2JziK2APnkwAm8cjqVfQSji6z6o+y9MwNcYDNdXxtbPtJk
-	 knBo7Lx96sC2g==
+	b=BQUvvBDMv6i/WkC8IGwerE+iQg6SQ3C2Zn70wtUiigNAwA6MM86qMyxV/qyHvrGwB
+	 y48xq14aW+wHf+f/poqLn1BMb/+2knOj8QahuOjfub1pkSwX3zfp3R3a15r5iF8mXB
+	 wP9k4eky+eOMY/4htYtxVb2Dy0iX1a8TiH9GGPuOAabWH4qAXJdRldjS9NzutUAbyC
+	 EqGumq5qml1avzyYi3oCc1gHgG1oTJ/JBAsa7Kf21Ov6SZ1HEUGZ070XXt0YXCoIRx
+	 Y0QqbYXo6J7yNnQPIyhOW0dnFuCkZ31ZParQhV3lIiaD/bEqRD0CGjhYafQG1bvSl7
+	 DYXZ89wFLplZg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5BFCE82243;
-	Thu, 17 Dec 2026 22:54:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 1FBC22A8
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:54:43 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A443160BB9;
+	Thu, 17 Dec 2026 22:58:32 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 851912B1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:58:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 0585F82243
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:54:43 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7702C82134
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:58:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id f5XNxdMGxg4A for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 22:54:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EB1888212F
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32a"
+ id r2-DNsrgAZB6 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 22:58:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6C2E282130
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::e29"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32a; helo=mail-ot1-x32a.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
+ client-ip=2607:f8b0:4864:20::e29; helo=mail-vs1-xe29.google.com;
+ envelope-from=raymondmaoca@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=DTjoykiD
-Received: from mail-ot1-x32a.google.com (mail-ot1-x32a.google.com
- [IPv6:2607:f8b0:4864:20::32a])
- by smtp1.osuosl.org (Postfix) with ESMTPS id EB1888212F
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:54:40 +0000 (UTC)
-Received: by mail-ot1-x32a.google.com with SMTP id
- 46e09a7af769-8643e92736eso781426a34.1
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:54:40 -0800 (PST)
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=gV0A3zoz
+Received: from mail-vs1-xe29.google.com (mail-vs1-xe29.google.com
+ [IPv6:2607:f8b0:4864:20::e29])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 6C2E282130
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:58:29 +0000 (UTC)
+Received: by mail-vs1-xe29.google.com with SMTP id
+ ada2fe7eead31-7db7f87b82aso365708137.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:58:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797548080; x=1798152880;
+ d=gmail.com; s=20260707; t=1797548308; x=1798153108;
  darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=CvJHhtelOdkXFTwUWxZwG6jtfOjEsMuz9Bjh15UhU4k=;
- b=DTjoykiDDsSg7dS7xaKjXxRerBikayPZSxjK5M4ryShTKQrg7DdbdqDh8ic0DmP5g6
- QCmJckyEeWJktThaPZFGlvR7dZMcTYeRxYorhTMSG0AyEt8PchpMwBvfsmZ843LLtY+9
- Yu66dmhano5QkLs1/zc2VTzW55Ict3eFmUT6A=
+ bh=jTMgEWxuLtK5Ha7wTlHgdRaP3Qtm2sQhCUoI1GhtenM=;
+ b=gV0A3zozD0OnVN2cnFDAyDPmJCSAAM7i/TjYY7s/GrVDYI9Ckcv/uagqIKgDbxzfoo
+ v1ae7r+vs9VrA1LEgFurBte4naUdNtoVZTPn5+ifuFXY3MLy8Ja9aXEGTvnKXZA+bZtu
+ xI/4Y3YGDubOXykEFaV0VtpmhvLhFWRqkPFPhsatoTlW2PHStPiTRyD0+srLQs9xveOK
+ 5CKgYkEXgoVugExFxkzegQzgD3ROpNUZH3GeWjJZ0UVzBUczBwqY5JJlu393W2alCOF/
+ V0aW20NGUUW0LGOhJviiG/DCzRojX1Fp3j33TF8FpvCSadQRk6KEYRRqPdqazX+lb+gE
+ YYUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797548080; x=1798152880;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797548308; x=1798153108;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=CvJHhtelOdkXFTwUWxZwG6jtfOjEsMuz9Bjh15UhU4k=;
- b=KoHomk8/yYiJMaw/bhaNvgzKOMw/12IJD3oeyx4FY0Wk7kvYNbP2KtdagEiNJFm/G/
- PQcCXI0koBdxOsvjnpXVLaSzNu8PPjY54rvLCWkM5FeUsz+TAiesqQd1KOdPkX/xH1Cv
- RnmoktbHwHvLQ7DRQKbrSCvzCeE+wGPuyTcR3DEN26DYJnG8etL6MrdDgkjhv0D48twh
- 5wo0/1V0/yol2rrFrzOYWalNHe+sRIQZQ98dPTqj3ERRzgw5z3Qkxjkn2kn3+sykebkF
- dV5ZiHc0PVZOiQ5d19yDk9G4krt+CeQwuxZ2xVu/LQbtOw0Db3jcb4RJm78uiSqxKY9B
- MkJw==
-X-Gm-Message-State: AB4q+uFCWcWnh/hm+NeV5bDpv1OOohxsdoM8x9iGM56Oxo69bJtaxkwe
- FYFZ98zWwKkguc8Fse7K/jcLUbQm0MZSUoUgeB2rnSI3otemn2ZqltxSZYcce8oAn90=
-X-Gm-Gg: AZFdTZc303pe9AM9L8Kfe+zCj927yml0LNKpIuPUIfm1swCuOrcaoF8UUY3lWI669Fj
- 8XSHkopXI7Pm/lp6JopHrwJDs3EfFW2y2IKcu5lM5C7q8Ern5OE6wNiePSnP4H2BYYnyFM7uj8F
- swEy9WrPRmimfcBQOui7qpQ0fs7Mvat3poZpExhU9uqzSuSrlU2jwTJZ9hDNdRji4VIsirkcYWP
- nuAU4taIEK3ugB8+QRQ5ibCx1BDXjglcLBx5M3sXKuurGq82V3fKqpOC3nZcUbTUHqXau3MH47M
- gUUCR7pwyZuJBwAtQvXdDgdOXg/Iu1wKcj4taWNb/zidR8t1fW5SEEmrITE4fW/KU93qAsiWtQ7
- jR1/J4pFMTz9/QCiqbbECbZIIJhUQYxi94kbUazhJazp9pGXuLq7qlk0cCPVBSGwwn3M17ejkfP
- k3hOH3QpWpX/20EvD4swqjzOAZg+PwL2lJkt22xfBrphd2j9JMIBSG/LIaYGr7Mglfr3W/0VbrR
- iK7qaXhKmahvg2wTf0oTB5sWcYPPfXjECaASY2B51By8sXor3Ad60eSFiwvCQeBTMUbQfp11UWH
- 08zx378ZBIcs31rJBnd60lJ0nekjoUy9BeRtJioSlRiavKapWxwKubB8r9dHY3lMh0cvkM/gx81
- DGLh8/Z/S/H9S2r8VBhJJv9epuDMtKLIYKfd+VG9OsCqE+0+T4ZtZupFzYAfpt2yk5mCXuhpphm
- I9Lwltpi40t3HPakhlzGCkknjBF1+9yLTa13DnE5i8W/yGyiwjC7x3Tq09DjGkFNZGwIt0/eDwZ
- g==
-X-Received: by 2002:a05:6830:440c:b0:864:4c2b:1439 with SMTP id
- 46e09a7af769-86630503ad4mr2753878a34.27.1797548079919; 
- Thu, 17 Dec 2026 14:54:39 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-865920d84f2sm9796592a34.2.2026.12.17.14.54.38
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 14:54:39 -0800 (PST)
-Date: Thu, 17 Dec 2026 16:54:37 -0600
-From: Tom Rini <trini@konsulko.com>
-To: phodina <petr.hodina@protonmail.com>
-Cc: u-boot@lists.u-boot-project.org,
- Anatolij Gustschin <ag.dev.uboot@gmail.com>,
- Alexander Martinz <amartinz@shiftphones.com>,
- Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>,
- Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>
-Subject: Re: [PATCH v2 00/18] expo: Add menu section headers, wrap-around and
- colour control
-Message-ID: <20261217225437.GJ3263933@bill-the-cat>
-References: <20261215-b4-expo-colours-v2-0-1e92e78a87d6@protonmail.com>
- <20261216163804.GX3263933@bill-the-cat>
- <UXFXl6ddjBeUoWMjVFJcJJjU5PxVmxV9X9vS-dL0jxMPVEd6KAyrHHjVMhRp8oJzO87-t_btDERqAenMcY2guzCHS3PLuOPIq-lAJSani6w=@protonmail.com>
+ bh=jTMgEWxuLtK5Ha7wTlHgdRaP3Qtm2sQhCUoI1GhtenM=;
+ b=iOiOcPE/3CJvsIDqSzSx3SCfK1IZRC8nyWQsx1S0f9A7I/VQOAWlnWek/QAiVfW3sc
+ V4JitRjpijZYIC5VWEfVPgkhbtfGWtPH0Bc7uHAZFdHZo3j34Ne1WAZaXsMsTB692+DQ
+ OPxC/Oyuf765QsBqsucSjzgS+u8W9f8zjRTLC0d0J36p0Ec5myzpL3yRAWcryewQJw/D
+ kxq7/5FqWdqmFABpQONuo7DvHoBBXZlBhW2sgnxCb7pdYTa10/vtfBH1n/HwL+r62t5/
+ AIFys+BLZkLU91XQtErSqNEN68fOPLK9eDbW/kxgYyC3iyplHGc9wkYp3nYay5VnEtPB
+ UA5g==
+X-Gm-Message-State: AB4q+uFUJ4/js65T0i00CtekgBZRltSs5Jm8uIpA7VBCl32D0h2VwdfD
+ 0BYcB4ha6ofRQjHT2VzLX+zqMYpY3iCPIa4WjWW10TPJdVWfZVAMx3aMTKklbF7tkpXGpjd1/yL
+ f6Zm0FG9KwAhSZ2hvsGKnUYlx94Z3DpA=
+X-Gm-Gg: AZFdTZd+Io7NeWnN7AiWNtNK6TQL1jMQT19YGp7Ym0jKkFeIDhDL5ewpcVkics8Of8x
+ eMm/SWm5Nor3+4VT5NH6lvXrrbY/is7xXt6rX1kBPA9RS+1X7/V7v6pgaLSg+gxZ+M94MAb2xuG
+ 1VUlCv2rVuFZB5/5zR0rwOHDWZCFOoWY7NQax9mkZm5GFPo4vU9F6TuUOjLwyaHiMx3hFn1AJGV
+ f6kTP1loH+Ffjuu1pGMVSShZ22HInq4GnTKOFMUFwfnQgn0nqhDvhtpn09OoDySWIE5UV1fwGdb
+ hnglV36FHlW0KshxHVbLGDqHZQ534Fv7ONItEOqqS7p+oruNguO+tGdCiM+GVqKheRVe902sSOo
+ W00Dd0qUnmGypsvZ294jL1cgI68I1Bh3bnO1rFJCaI5u+/mBjJBi0aBhKbgnE2gHaOL8vJtSml/
+ KLOw==
+X-Received: by 2002:a05:6102:b08:b0:7db:867a:ef6d with SMTP id
+ ada2fe7eead31-7dd6c1bc147mr1765858137.15.1797548307865; Thu, 17 Dec 2026
+ 14:58:27 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="kzJQyf0rpftZTQEO"
-Content-Disposition: inline
-In-Reply-To: <UXFXl6ddjBeUoWMjVFJcJJjU5PxVmxV9X9vS-dL0jxMPVEd6KAyrHHjVMhRp8oJzO87-t_btDERqAenMcY2guzCHS3PLuOPIq-lAJSani6w=@protonmail.com>
-X-Clacks-Overhead: GNU Terry Pratchett
+References: <20261217103653.2814395-1-anders.roxell@linaro.org>
+ <CAMDkj5zFYSWdZv7Ry2awYkQ1oOOEUJfm9VenM4NcYo58aJUnKA@mail.gmail.com>
+ <ayQ98iVf2GinvtDx@monster>
+In-Reply-To: <ayQ98iVf2GinvtDx@monster>
+From: Raymond Mao <raymondmaoca@gmail.com>
+Date: Thu, 17 Dec 2026 17:58:16 -0500
+X-Gm-Features: Aa3M54o3qXoUWPG-vyhfFwBzcpHMOHiHw6P7FCUyflSJscbzV_IX0CGKB5OeKmE
+Message-ID: <CAMDkj5wZb1xaAuvFy3=oO53eJMkSdJzXHwDtDm1JsLh2z6Ck7A@mail.gmail.com>
+Subject: Re: [RFC PATCH 00/16] lib/mbedtls: update to Mbed TLS 4.3.0
+To: Anders Roxell <anders.roxell@linaro.org>
+Cc: u-boot@lists.u-boot-project.org, ilias.apalodimas@linaro.org, 
+ jerome.forissier@arm.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -163,54 +150,131 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Anders,
 
---kzJQyf0rpftZTQEO
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Thu, Dec 17, 2026 at 2:54=E2=80=AFPM Anders Roxell <anders.roxell@linaro=
+.org> wrote:
+>
+> On 2026-12-17 09:48, Raymond Mao wrote:
+> > Hi Anders,
+>
+> Hi Raymond,
+>
+> >
+> > On Thu, Dec 17, 2026 at 5:37=E2=80=AFAM Anders Roxell <anders.roxell@li=
+naro.org> wrote:
+> > >
+> > > Hi,
+> > >
+> > > This series updates lib/mbedtls from Mbed TLS 3.6.0 to 4.3.0. In 4.x
+> > > the crypto code moved to TF-PSA-Crypto, and PSA is the only crypto
+> > > API. TLS 1.3 comes later.
+> > >
+> >
+> > Thanks for this RFC. In fact I've also been working on migrating
+> > U-Boot to Mbed TLS 4.x. My series is based on Mbed TLS 4.1.2
+> > (LTS) and TF-PSA-Crypto 1.1.2, and I'm planning to post it early
+> > next week. I think my series addresses most of the questions you
+> > raised below.
+> >
+> > I would prefer to stick with an LTS release, as we did with
+> > Mbed TLS 3.6, to benefit from long-term maintenance and security
+> > updates. Is there any particular reason for choosing 4.3.0 over
+> > the 4.1 LTS branch?
+>
+> No, I just took the newest release. I compared them today, and 4.1.2
+> has the same security fixes as 4.3.0. The Mbed TLS code is almost the
+> same, so I will move the series to 4.1.2.
+>
+> >
+> > Regarding the subtree and generated files, I believe we should
+> > keep the existing subtree approach. In my series, I use the
+> > official release tarball to bring in TF-PSA-Crypto and the
+> > pre-generated files at update time. This avoids introducing
+> > additional build dependencies and the need to maintain a separate
+> > mbedtls-framework subtree.
+> >
+> > Another difference is that my series migrates the hash and ECDSA
+> > shims to the public PSA Crypto APIs and retains support for
+> > MBEDTLS_LIB_HASHING_ALT.
+> >
+> > Given the significant overlap between the efforts from you and me,
+> > would you be open to working together on a combined series once
+> > I post mine next week?
+>
+> Yes, happy to work together. Since the RFC is already out, could you
+> share your patches? Then we can pick the ones that fit on top of the
+> RFC, like the hash and ECDSA shims that use the public PSA API and
+> MBEDTLS_LIB_HASHING_ALT.
+>
 
-On Thu, Dec 17, 2026 at 10:16:23PM +0000, phodina wrote:
->=20
->=20
->=20
->=20
-> On Wednesday, December 16th, 2026 at 5:38 PM, Tom Rini <trini@konsulko.co=
-m> wrote:
->=20
-> =20
-> > Thanks for the series. Would you be interested in being the listed
-> > maintainer for the expo code, now that Simon Glass is no longer part of
-> > the project?
-> >=20
-> > --=20
-> > Tom
-> >=20
->=20
-> Hi Tom,
->=20
-> yes, I'd be interested in being listed as maintainer for the expo code.
+I finished the testing earlier than expected and have just posted my series=
+ [1].
 
-Thanks! Please send a patch for it.
+My series covers the full migration from MbedTLS v3.6.0 to
+v4.1.2, including the build system, TF-PSA-Crypto integration,
+crypto shims, EFI Secure Boot and lwIP TLS support.
 
---=20
-Tom
+It has passed the full U-Boot CI pipeline [2]. I've also verified
+that EFI Secure Boot works on QEMU arm64 without an RNG device.
+The size increase on qemu_arm64 is 0.55%, with a slight reduction
+on sandbox.
 
---kzJQyf0rpftZTQEO
-Content-Type: application/pgp-signature; name="signature.asc"
+Since we have now agreed on v4.1.2, would you be open to using
+my series as a common base and building your additional changes
+on top of it? This would save you the effort of porting your RFC
+from v4.3.0 to v4.1.2 and avoid duplicating the migration work.
 
------BEGIN PGP SIGNATURE-----
+In particular, I think your PKCS#7 improvements would be valuable
+additions.
 
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayRoKQAKCRAr4qD1Cr/k
-CoF6AQD0qo2FfdPRoO7brHMj2CryEQmWguKoXl1QEjWIMpmNxAD/RZOYT71AKRFY
-1Wk/xp5I4wnomCB5Stq9p7mmP9LAFAE=
-=3cfW
------END PGP SIGNATURE-----
+Please have a look at my series and let me know what you think.
 
---kzJQyf0rpftZTQEO--
+Regards,
+Raymond
+
+[1] https://lore.kernel.org/u-boot/20261217222424.834621-1-raymondmaoca@gma=
+il.com/
+[2] https://git.u-boot-project.org/u-boot/custodians/raymo200915/u-boot-mbe=
+dtls/-/pipelines/2521
+
+
+> [ ... ]
+>
+> > >
+> > > The patches
+> > >
+> > >   1-2    riscv bswap helpers, drop the secp192r1/secp224r1 vectors
+> > >   3-4    update-subtree.sh and .gitattributes
+> > >   5-14   the PKCS#7 changes for EFI, one commit each
+> > >   15-16  the Python packages and the port
+> > >
+> > > The branch also has two series that go first: 5 fixes that do not
+> > > need 4.3, and 4 PKCS#7 fixes for next.
+> > >
+> > > Patches 5-11 and 13 change Mbed TLS, so they should go to Mbed TLS
+> > > too. 5-7 are Raymond's Mbed TLS PR #9001, which has been open since
+> > > 2024:
+> > >
+> > >   https://github.com/Mbed-TLS/mbedtls/pull/9001
+> > >
+> > > 8-11 and 13 are mine. I rebased all of them on the Mbed TLS
+> > > development branch and added tests, so I can send them to Mbed TLS on
+> > > top of #9001. Raymond, is that OK with you?
+> > >
+> >
+> > #9001 is still pending upstream. Please feel free to submit your
+> > patches on top of it.
+>
+> Thanks, I will.
+>
+> Cheers,
+> Anders
