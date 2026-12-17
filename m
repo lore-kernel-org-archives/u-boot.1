@@ -1,150 +1,145 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D19606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29AFB606A31D
 	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bszgOrvj;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=QOLwoybb
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JK08eKaW;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqEnRnSC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 65BF082333;
-	Thu, 17 Dec 2026 13:34:32 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id T52D0j6P39uT; Thu, 17 Dec 2026 13:34:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DECD182331
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514471;
-	b=k2GKw/r2FC2R636SOBk4JgPfJiZTYuKQKyp43y2ia2PMP+91xMAMrrUjNR2pt5dsA2yi
-	 0UtJF9AYFAEPDox/5/X+z5WlkmEKxdg2Nrvz36cImD66nERhxsPbf/CRZjOO6J+tWGYq1
-	 sySmqZ7P75u3h4XNM9UsE1WQTPl0xfz4BR8C0wxBKZolPTWPOVdNlXiE4NsFyM1oJ2Y0U
-	 FEoyflokpTD+sqgmCMaKxn1DQslOzxOzUFfqiHMBSXgwLZ+9bMp3MdZ8c9TuAYNf7q1Rz
-	 ACuBlka80e+URAHPVp+BqtStTCNhNqO2dKDtHouoO6onTVlZOIOqthoIEr5b2ZPDchg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514471;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=SZiKBsAm52KdORjK+2thE1SdezsUsTqeXkqfxWESb9I=;
-	b=Jw+79SOZQWVIaHzp5sUlWpwS1/zmVKEfFCRv1rA6tIxWCoU+8EWcibTK8LwF0iU8nhgm
-	 tzLmNOyZXoUF+MRKIsEMdTmZkonfyid+ypwxdAo5WjnXDNwJ0eaLF0pKO0kjGbhUElS6i
-	 kbnGnM+ukIl6NZ3E9EG1QbEJkBUB1NFmpdBeTUV68eQfkH0eeOLfFJM2M3jIg3UCtPwoF
-	 RIt998JciLZiKukiJen8U3f494HLzBkbo1R6b7oQtGnHrz+SM/tynv08SRZEl6vpXNzqZ
-	 rOtJYopD1T+MNmNEdx06tftSH38Mpc3dooYGYawL7PgxpzYkuNXwHVbQ2pPphGY1/tg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514471;
-	bh=SZiKBsAm52KdORjK+2thE1SdezsUsTqeXkqfxWESb9I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=bszgOrvj6T7tdbwaPW1PvhcLR4eZ2Hi98mx/pFAtnwxZ5zZhHIPO+3vEdkfDXioPz
-	 0pIYmmgU1ejPcYOQY9skqjebBxEv5Zi6SgfUzIqiYxAgMkf2HmNcUc0+5WtlCwdcZm
-	 8LMSLfqWahp0o96PQH/y4E+N8NbvYVYQHvQZ9BtCMkgLFDyxTsxNYTdHQBUjHZ7sPa
-	 zE6MRNoKmNv2vvBAnouOurBmlG2XH3ts4Qc84c2lMoe2NQNdWFHhHFnyoSzFHoReFt
-	 EkMbDgf4iY31HJi1VR+AbQxnyBq00IjMKWHiKMd6AEpikxLO7CBnoA5/nFJxQH6cEr
-	 FYvGxzAhMcByw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DECD182331;
-	Thu, 17 Dec 2026 13:34:30 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id AAEAB111
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:01 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 9CCCA40F56
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:02:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EB55241259;
+	Thu, 17 Dec 2026 13:34:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id b7kVIvOzDNX5 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 03:02:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 87F2240C3D
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=43.155.80.173
-Received-SPF: None (mailfrom) identity=mailfrom; client-ip=43.155.80.173;
- helo=bg5.exmail.qq.com; envelope-from=goumin@linux.spacemit.com;
+ id DQ8KI3zSHqGs; Thu, 17 Dec 2026 13:34:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C3917411F0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514453;
+	b=bOlstrIxvagiAbZUQnEI25LyFa4WI5kU/pWNStaCG3DKWUTdm+JNZzB/g+ZclDfpt7UA
+	 KRgYl0kywB7944nx/hWCyDh3JcFkmdACOHPzaWOoUyt2l1ekd2sO4KKnY1H8/vWWUYr7k
+	 hd4hpTTCQZIknb0B+c0VpTBkCCAWicYtEujmxwgtgQJ0kSQYEcOFD/TELMaBgHhXHLatV
+	 nZGeFMwc/M+aNTQYH3iLC0Qn3JZTlUZCdsg+XgiXlZQK/iw438JWxbjWH0redoNI1yo55
+	 IdBELz7og8meG0fpzJcv/Z/FFAHhS26pcWXLndQQob+AwykRstw0cMHoMJEqZlU5Zdg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797514453;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=scpEShmCZnMjqkwf0f11N557dh16Hk8L0Jlhq6AL22E=;
+	b=Lw2Vv1wQUn98GXRn/OijMcJTJxr2fUcN98fW/Ys7YXS0Id1AuS2JYMgkQm5ZR2UQNIBA
+	 HFnFoCd2EwLp85yCHi5s591bstVyNpg7uY5rPP6YWXF5OTfPmnzwqRorwNEoK8WV/jgNl
+	 oyGFDXp6baaJM+QI8AT0y1zwpn3l96z4tmqYlrb2/FHgHkOehYy2YRJNxlrGjxkSBt/uN
+	 k2vQUMM76ORDGz/W/zXpWVSDuhvW96dkRH5Z3no/X7utqT9ApAqx/5rDs8MUV4m+ecF2C
+	 RC1BGrEiM3bixjQQ/WjORJmBvZvZvaxBRYKkysztgM1Rx5CmPhMd4cc2BZYBMw6GJZA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lqEnRnSC;
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1797514453;
+	bh=scpEShmCZnMjqkwf0f11N557dh16Hk8L0Jlhq6AL22E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=JK08eKaWRArOa1BdgTWvpja+W+tWLcElMFvUb6VnkgDrurZMucfrIgQDK4aibWXvg
+	 HysE+iKgsxwr20omCL6lZwsTwNZ2ffcDCLZZFalJrQYaZPuJV+ekLNxS7KgNw+dEAn
+	 xFWnJyn6cKs+/X5av6FWVArwLfRO3VRaVJL0J2Q78cr09j2aLF/GsehTgenzQJVDR5
+	 ibhb1j4WfLr5NBTPl+xZLA/UcxfDCaoLwUy4vSwur7f3XF1OhxVyatU9cBgotofdEW
+	 EoshH4eojqaXZrIQh6gHC5PZGuJP5EkLFovUdvM/IUFWM+xRi3rRygEYpRMtT2Ka6W
+	 AvkUPaW2T6uDA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id C3917411F0;
+	Thu, 17 Dec 2026 13:34:12 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id EECC9D3
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:52 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id D70DF41052
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:52 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3YA8Y-ZedTvt for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7BCED4104B
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=devnull+gollusciolorenzo.gmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=none (p=none dis=none)
- header.from=linux.spacemit.com
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
 Authentication-Results: smtp4.osuosl.org;
- dkim=pass (1024-bit key) header.d=linux.spacemit.com
- header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412
- header.b=QOLwoybb
-Received: from bg5.exmail.qq.com (bg5.exmail.qq.com [43.155.80.173])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 87F2240C3D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 03:01:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
- s=mxsw2412; t=1797476394;
- bh=SZiKBsAm52KdORjK+2thE1SdezsUsTqeXkqfxWESb9I=;
- h=From:To:Subject:Date:Message-ID:MIME-Version;
- b=QOLwoybbrBe3QS0xF7tzUEHARV2ATpDgjiu7iUPAZZNDp44K7gwP7Tgek4EX4eBJF
- +FLok+QlNmsTC+yg8+iGoiDrZRZ5392yAUynBmBs4ixdnT/ez2SfkOUHzb8rgT+vhx
- gKcjRoyrXVOzIu8x+6JgIme6gXKg6uOUDkTHtDTQ=
-X-QQ-mid: esmtpsz19t1797476387t16e7439d
-X-QQ-Originating-IP: Lo/RcmGN2BrUa92JhEKoHWZn0lne4WiEuvG3NZkATeA=
-Received: from work.tailfc8e48.ts.net ( [120.237.158.181])
- by bizesmtp.qq.com (ESMTP) with 
- id ; Thu, 17 Dec 2026 10:59:45 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 1916295697639595654
-EX-QQ-RecipientCnt: 19
-From: Gou Min <goumin@linux.spacemit.com>
-To: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
- Tom Rini <trini@konsulko.com>, Yixun Lan <dlan@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Lukasz Majewski <lukma@nabladev.com>, Tim Ouyang <tim609@andestech.com>,
- Leo Liang <leo.liang@sifive.com>
-Cc: Yao Zi <me@ziyao.cc>, Eric Chung <eric.chung@riscstar.com>,
- Hung-Chun Tseng <alan.tseng.cs@gmail.com>, E Shattow <e@freeshell.de>,
- Dave Klotz <DaveWK225@protonmail.com>, Inochi Amaoto <inochiama@gmail.com>,
- Jennifer Berringer <jberring@redhat.com>,
- Troy Mitchell <troy.mitchell@linux.spacemit.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Junhui Liu <junhui.liu@pigmoral.tech>, Gou Min <goumin@linux.spacemit.com>
-Subject: [PATCH 3/8] pci: pcie_dw_spacemit: Clean up dead code and modernize
- DT helpers
-Date: Thu, 17 Dec 2026 10:59:32 +0800
-Message-ID: <55FD4A6E6661911A+20261217025937.2239726-3-goumin@linux.spacemit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <275CB84675F30260+20261217025917.2239607-1-goumin@linux.spacemit.com>
-References: <275CB84675F30260+20261217025917.2239607-1-goumin@linux.spacemit.com>
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=lqEnRnSC
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 7BCED4104B
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 487EF40434;
+ Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 8B51E1F01564;
+ Thu, 17 Dec 2026 13:02:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1797512570;
+ bh=scpEShmCZnMjqkwf0f11N557dh16Hk8L0Jlhq6AL22E=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=lqEnRnSCEGYGiOoqDznSUBx7maGyZrRb6sQuSQvMjnWp0qAw/Kz1pGP/39b6AFGHR
+ powvhVb969Pqvstt/ha9vrAGgiYelLUrnoS4CfybRMzgAVhec7pBbkkJbLBlXlCB33
+ 4oZu91ZdanVRpbu+Hea4DXWzWMb2vzRy/akxTPeJBEywm5xxj0cvwpblifypqQNbEF
+ cw6VP+H+zg6FHUwh62BHs29WRkWunG3DJCPj9Nm9B2o7twW44mhX1nXCjeV9wF8a/K
+ kNX9SFlVtzbXrGbVRT+oFQJ5kxhij/iE9wNQHttzjl6/OxVIGo25ogGJoQ1FgpCaet
+ ifnWiN/n38e5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 1BACD54C8E;
+ Thu, 17 Dec 2026 13:02:47 +0000 (UTC)
+From: Lorenzo Golluscio via B4 Relay
+ <devnull+gollusciolorenzo.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 14:02:42 +0100
+Subject: [PATCH v2 7/8] interconnect: qcom: add SM8750 RPMh interconnect driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: M2rJoAAR5VBfGg1YPFfAHzZ57y11S1k6d5cEbNdQG8eV03Om5pipT3VC
- F9oEm1e2Os9OyGkxakpmbXa3fIi6XAigdPI8YSV/bD09KSzxy8mu3RqWCDmASXN2DZVhdk0
- wegeeqLNKi+3DccO0eHtCZIywYCTrbL6kmJ2M2zIRlXqIYLTZ/oIRVz+rAj7TNmhrg+HDZP
- faYItUlWZ5jD0ChE+e9heybJlD8j2/A7rOT3qiBWS/XkZ/1QjZsDv7DyTQhJ/Q9Z616zpGA
- jUKAtlfJOvCaB03WbA2LoHzMm2qrEwm7lg5yHS/zJqJkze4COffnkUhIINKvXf/GB3J9NnX
- r151iVQoYEFC+gCEA0/dSkizLnnkmbOVe+QwVEW7hm/WGDwE9YVKp0IQ/r2sORgvmV/7K9I
- GqL4od/PRDU3uV/oxUtcoFFjF7m3z42U2uiG26LWj2gPHveTu5sFcGq8vHgUy/naSqSrQIA
- oy7z844W1aayyrfSAQy6jX1qfdnRYfCsYR+y83W2cSbcipwD7sP10Bl9WAiSsmfy96p34Nc
- nGyYcCkrKbl5BA1bnQh3PuDStvmAAkwLuQDBXhY3c+jO9j1Jutqt8IB/zIhwv+AqUeAqb8y
- cq3L3/Of18Y4SDoFpO0rEiP4Qd/wIHeBCzSTByj0ClwvBPoB6Q8igOUOdcDVz9lakQSVvE3
- 3IrDggScmk+UIxHkkMCYs0FLlR2rp1iUehAhLd77/i1iiBMSSYjxdtJn/hWfd9iMFKglasU
- 2f+1vM+/Vi/7pERL5q+gmHtDj85P6GTwaWUL+uJPo4g7HQPdwB/4y+lvIa422Mx4y/xl7FF
- uWKRw0d63HcXm4aePvBpALBYohcs7VDfHz288IvfDOCtWYcLC3IdJFYt2Ue/57Curp69zGd
- Znlnbf2nlKJqAedSgf9cdLF82YiuJFEPOogUTgUcmX4djMSgUgrgZbmFK9V5/ieNETvXxGa
- mAaJpkXWhfdDlI+yb4Vt0y7OvzNAWvkUHkPwi58PSGkyOzPFSbXzjHl0mayN60npXmcWFuh
- Q34FkW3RoMVsRWUQiZytOOo5KM+r59T+QINlxErz3eNusfS2KLkUDp3rIVqdENePonfHAVi
- ooWnsbuKBXMJAZNLAjp87PuWxEg1qj9T340EuE0bJXUOO9ynjINqhaMPE0ga80iJKvKB2Zv
- Oad2
-X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
-X-QQ-RECHKSPAM: 0
-X-Mailman-Approved-At: Thu, 17 Dec 2026 13:33:11 +0000
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261217-qcom-sm8750-support-v2-7-c3270d36bfa4@gmail.com>
+References: <20261217-qcom-sm8750-support-v2-0-c3270d36bfa4@gmail.com>
+In-Reply-To: <20261217-qcom-sm8750-support-v2-0-c3270d36bfa4@gmail.com>
+To: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
+ u-boot-qcom@groups.io
+Cc: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>, 
+ Casey Connolly <casey.connolly@linaro.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Marek Vasut <marek.vasut+usb@mailbox.org>, 
+ Sumit Garg <sumit.garg@oss.qualcomm.com>, Linus Walleij <linusw@kernel.org>, 
+ Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797512562; l=45992;
+ i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
+ bh=Hgv6Jjc/CliBypikPe1qAHETKy91F7LTkFIytvg/gyw=;
+ b=onxL0UmjWS4DHFX/gbroeqhAgnYUImld7ObObgPPBsgj4JomDdu+K9+PHaxVrQaCJQneLViUf
+ uQde2jIlF/CAb89levikfOtQNOpI1XF9CpTDAF3p6pdFEjobW4cp3dU
+X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
+ pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
+X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
+ with auth_id=1767
+X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Content-Transfer-Encoding: 7bit
+X-Mailman-Approved-At: Thu, 17 Dec 2026 13:32:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -154,573 +149,1720 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_NONE,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+Reply-To: gollusciolorenzo@gmail.com
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Clean up unused code and modernize DT/driver-model helpers without
-changing runtime behavior on K1:
+From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
 
-- Drop unused DECLARE_GLOBAL_DATA_PTR, port_id, endpoint mode stubs,
-  unused helper spacemit_pcie_phy_ahb_readl(), and macros already
-  provided by pcie_dw_common.h.
-- Use dev_read_addr_name_ptr(), dev_read_addr_size_name_ptr(),
-  dev_read_u32_default(), and check ofnode_get_addr() against
-  FDT_ADDR_T_NONE.
-- Guard optional DM_GPIO calls with CONFIG_IS_ENABLED(DM_GPIO) and
-  replace bare debug/info printf() calls with DM dev_*() logging.
+Port the Qualcomm SM8750 RPMh interconnect driver (14 NoCs, 120 nodes)
+from mainline Linux drivers/interconnect/qcom/sm8750.c for UFS and USB
+bandwidth voting.
 
-Signed-off-by: Gou Min <goumin@linux.spacemit.com>
+Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 ---
- drivers/pci/pcie_dw_spacemit.c | 267 ++++++++++++---------------------
- drivers/pci/pcie_dw_spacemit.h |  38 +----
- 2 files changed, 104 insertions(+), 201 deletions(-)
+Changes in v2:
+- No code changes. Add Neil Armstrong's Reviewed-by.
+---
+ drivers/interconnect/qcom/Kconfig  |    7 +
+ drivers/interconnect/qcom/Makefile |    1 +
+ drivers/interconnect/qcom/sm8750.c | 1517 ++++++++++++++++++++++++++++++++++++
+ drivers/interconnect/qcom/sm8750.h |  132 ++++
+ 4 files changed, 1657 insertions(+)
 
-diff --git a/drivers/pci/pcie_dw_spacemit.c b/drivers/pci/pcie_dw_spacemit.c
-index 09c56d8a4c4..f8aefdc7094 100644
---- a/drivers/pci/pcie_dw_spacemit.c
-+++ b/drivers/pci/pcie_dw_spacemit.c
-@@ -1,12 +1,11 @@
- // SPDX-License-Identifier: GPL-2.0+
- /*
-- * Spacemit K1 PCIe host controller driver
-+ * SpacemiT DesignWare PCIe host controller driver
-  *
-  * Copyright (c) 2023, Spacemit Corporation.
-  * Copyright (c) 2026, RISCstar Ltd.
-- *
-  */
--#include <asm/global_data.h>
+diff --git a/drivers/interconnect/qcom/Kconfig b/drivers/interconnect/qcom/Kconfig
+index 4123a1d2..6178cd63 100644
+--- a/drivers/interconnect/qcom/Kconfig
++++ b/drivers/interconnect/qcom/Kconfig
+@@ -22,3 +22,10 @@ config INTERCONNECT_QCOM_SM8650
+ 	depends on INTERCONNECT_QCOM_RPMH
+ 	help
+ 	  Enable support for the interconnect driver for the SM8650 SoC.
 +
- #include <asm/io.h>
- #include <asm-generic/gpio.h>
- #include <clk.h>
-@@ -17,29 +16,22 @@
- #include <generic-phy.h>
- #include <linux/bitops.h>
- #include <linux/delay.h>
--#include <linux/err.h>
--#include <log.h>
- #include <pci.h>
--#include <power-domain.h>
- #include <reset.h>
- 
- #include "pcie_dw_common.h"
- #include "pcie_dw_spacemit.h"
- 
--DECLARE_GLOBAL_DATA_PTR;
--
- struct pcie_dw_spacemit {
- 	/* Must be first member of the struct */
- 	struct pcie_dw dw;
- 	void __iomem		*apmu_base;
- 	u32			apmu_offset;
- 	void __iomem		*phy_ahb;	/* DT "link" */
--	int			port_id;
- 
--	/* reset, clock resources */
- 	struct clk_bulk		clks;
- 	struct reset_ctl_bulk	rsts;
--	struct gpio_desc		pwr_on_gpio;
-+	struct gpio_desc	pwr_on_gpio;
- 	int			power_on_status;
- };
- 
-@@ -54,41 +46,29 @@ static inline void spacemit_pcie_writel(struct pcie_dw_spacemit *pcie,
- 	writel(value, pcie->apmu_base + pcie->apmu_offset + offset);
- }
- 
--static inline u32 spacemit_pcie_phy_ahb_readl(struct pcie_dw_spacemit *pcie, u32 offset)
--{
--	return readl(pcie->phy_ahb + offset);
--}
--
- static void pcie_dw_configure(struct pcie_dw_spacemit *pci, u32 cap_speed)
- {
--	u32 val;
--
- 	dw_pcie_dbi_write_enable(&pci->dw, true);
- 
--	val = readl(pci->dw.dbi_base + PCIE_LINK_CAPABILITY);
--	val &= ~TARGET_LINK_SPEED_MASK;
--	val |= cap_speed;
--	writel(val, pci->dw.dbi_base + PCIE_LINK_CAPABILITY);
--
--	val = readl(pci->dw.dbi_base + PCIE_LINK_CTL_2);
--	val &= ~TARGET_LINK_SPEED_MASK;
--	val |= cap_speed;
--	writel(val, pci->dw.dbi_base + PCIE_LINK_CTL_2);
-+	clrsetbits_le32(pci->dw.dbi_base + PCIE_LINK_CAPABILITY,
-+			TARGET_LINK_SPEED_MASK, cap_speed);
-+	clrsetbits_le32(pci->dw.dbi_base + PCIE_LINK_CTL_2,
-+			TARGET_LINK_SPEED_MASK, cap_speed);
- 
- 	dw_pcie_dbi_write_enable(&pci->dw, false);
- }
- 
--static int is_link_up(struct pcie_dw_spacemit *pci)
-+static bool is_link_up(struct pcie_dw_spacemit *pci)
- {
- 	u32 val;
- 
- 	val = readl(pci->dw.dbi_base + PCIE_PORT_DEBUG0);
- 	val &= PORT_LOGIC_LTSSM_STATE_MASK;
- 
--	return (val == PORT_LOGIC_LTSSM_STATE_L0);
-+	return val == PORT_LOGIC_LTSSM_STATE_L0;
- }
- 
--static int wait_link_up(struct pcie_dw_spacemit *pci)
-+static bool wait_link_up(struct pcie_dw_spacemit *pci)
- {
- 	unsigned long timeout;
- 
-@@ -96,23 +76,23 @@ static int wait_link_up(struct pcie_dw_spacemit *pci)
- 	while (!is_link_up(pci)) {
- 		if (get_timer(0) > timeout) {
- 			dev_dbg(pci->dw.dev, "LTSSM link training timeout\n");
--			return 0;
-+			return false;
- 		}
- 	}
- 
--	return 1;
-+	return true;
- }
- 
--static int pcie_dw_spacemit_pcie_link_up(struct pcie_dw_spacemit *pci, u32 cap_speed)
-+static bool pcie_dw_spacemit_pcie_link_up(struct pcie_dw_spacemit *pci,
-+					  u32 cap_speed)
- {
- 	u32 reg;
- 
- 	if (is_link_up(pci)) {
--		printf("PCI Link already up before configuration!\n");
--		return 1;
-+		dev_info(pci->dw.dev, "PCIe link already up\n");
-+		return true;
- 	}
- 
--	/* DW pre link configurations */
- 	pcie_dw_configure(pci, cap_speed);
- 
- 	/* Initiate link training */
-@@ -121,94 +101,61 @@ static int pcie_dw_spacemit_pcie_link_up(struct pcie_dw_spacemit *pci, u32 cap_s
- 	reg &= ~APP_HOLD_PHY_RST;
- 	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
- 
--	/* Check that link was established */
- 	if (!wait_link_up(pci))
--		return 0;
-+		return false;
- 
- 	/*
--	 * Link can be established in Gen 1, still need to wait
--	 * until MAC negotiation is completed
-+	 * Link can be established in Gen 1; wait briefly for MAC negotiation
-+	 * to settle.
- 	 */
- 	udelay(100);
- 
--	return 1;
-+	return true;
- }
- 
--static int pcie_set_mode(struct pcie_dw_spacemit *pci,
--			 enum dw_pcie_device_mode mode)
-+static void spacemit_pcie_set_rc_mode(struct pcie_dw_spacemit *pci)
- {
- 	u32 reg;
- 
--	switch (mode) {
--	case DW_PCIE_RC_TYPE:
--		reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
--		reg |= DEVICE_TYPE_RC | PCIE_AUX_PWR_DET;
--		spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
--
--		reg = spacemit_pcie_readl(pci, PCIE_CTRL_LOGIC);
--		reg |= PCIE_IGNORE_PERSTN;
--		spacemit_pcie_writel(pci, PCIE_CTRL_LOGIC, reg);
--		break;
--	case DW_PCIE_EP_TYPE:
--		reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
--		reg &= ~DEVICE_TYPE_RC;
--		spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
--		break;
--	default:
--		dev_err(pci->dw.dev, "INVALID device type %d\n", mode);
--		return -EINVAL;
--	}
-+	reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
-+	reg |= DEVICE_TYPE_RC | PCIE_AUX_PWR_DET;
-+	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
- 
--	return 0;
-+	reg = spacemit_pcie_readl(pci, PCIE_CTRL_LOGIC);
-+	reg |= PCIE_IGNORE_PERSTN;
-+	spacemit_pcie_writel(pci, PCIE_CTRL_LOGIC, reg);
- }
- 
--static int spacemit_pcie_host_init(struct pcie_dw_spacemit *pci)
-+static void spacemit_pcie_host_init(struct pcie_dw_spacemit *pci)
- {
- 	u32 reg;
- 
--	mdelay(100);
--	/* set Perst# gpio high state*/
-+	/* Deassert fundamental reset (drive PERST# high) */
-+	mdelay(PCIE_T_PVPERL_MS);
- 	reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
- 	reg &= ~PCIE_RC_PERST;
- 	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
--
--	return 0;
- }
- 
--static int pcie_dw_init_id(struct pcie_dw_spacemit *pci)
-+static void spacemit_pcie_init_id(struct pcie_dw_spacemit *pci)
- {
- 	dw_pcie_dbi_write_enable(&pci->dw, true);
- 	writew(SPACEMIT_PCIE_VENDOR_ID, pci->dw.dbi_base + PCI_VENDOR_ID);
--	writew(SPACEMIT_PCIE_DEVICE_ID, pci->dw.dbi_base + PCI_DEVICE_ID);
-+	writew(SPACEMIT_PCIE_DEVICE_ID_K1, pci->dw.dbi_base + PCI_DEVICE_ID);
- 	dw_pcie_dbi_write_enable(&pci->dw, false);
--
--	return 0;
- }
- 
--static int k1x_power_on(struct pcie_dw_spacemit *pci, int on)
-+static void k1_pcie_power_gpio(struct pcie_dw_spacemit *pci, bool on)
- {
--	struct pcie_dw *dwp = &pci->dw;
--	int gpio_val = 0;
--
--	if (on) {
--		if (pci->power_on_status)
--			gpio_val = 1;
--		else
--			gpio_val = 0;
--	} else {
--		if (pci->power_on_status)
--			gpio_val = 0;
--		else
--			gpio_val = 1;
--	}
-+	int gpio_val;
- 
--	if (dm_gpio_is_valid(&pci->pwr_on_gpio)) {
--		dev_info(dwp->dev, "PCIe interface power %s, set gpio %d to %d\n",
--			 on ? "on" : "off", pci->pwr_on_gpio.offset, gpio_val);
--		dm_gpio_set_value(&pci->pwr_on_gpio, gpio_val);
--	}
-+	if (!CONFIG_IS_ENABLED(DM_GPIO) || !dm_gpio_is_valid(&pci->pwr_on_gpio))
-+		return;
- 
--	return 0;
-+	gpio_val = on ? !!pci->power_on_status : !pci->power_on_status;
-+	dev_dbg(pci->dw.dev, "PCIe interface power %s (gpio %d = %d)\n",
-+		on ? "on" : "off", pci->pwr_on_gpio.offset, gpio_val);
-+	dm_gpio_set_value(&pci->pwr_on_gpio, gpio_val);
- }
- 
- static int pcie_dw_spacemit_probe(struct udevice *dev)
-@@ -216,12 +163,11 @@ static int pcie_dw_spacemit_probe(struct udevice *dev)
- 	struct pcie_dw_spacemit *pci = dev_get_priv(dev);
- 	struct udevice *ctlr = pci_get_controller(dev);
- 	struct pci_controller *hose = dev_get_uclass_priv(ctlr);
--	struct phy phy0 = {0};
-+	struct phy phy0;
- 	ofnode port;
- 	int ret;
- 	u32 reg;
- 
--	/* enable pcie clk and deassert resets */
- 	clk_enable_bulk(&pci->clks);
- 	reset_deassert_bulk(&pci->rsts);
- 
-@@ -229,7 +175,7 @@ static int pcie_dw_spacemit_probe(struct udevice *dev)
- 	reg &= ~LTSSM_EN;
- 	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
- 
--	/* set Perst# (fundamental reset) gpio low state*/
-+	/* Assert fundamental reset (drive PERST# low) */
- 	reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
- 	reg |= PCIE_RC_PERST;
- 	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
-@@ -242,41 +188,38 @@ static int pcie_dw_spacemit_probe(struct udevice *dev)
- 	}
- 
- 	ret = generic_phy_get_by_index_nodev(port, 0, &phy0);
--	if (!ret) {
--		reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
--		reg |= DEVICE_TYPE_RC | APP_HOLD_PHY_RST | PCIE_PHY_LANE_CTRL_MASK;
--		reg &= ~GLOBAL_PHY_RST;
--		spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
--		reg &= ~(u32)APP_HOLD_PHY_RST;
--		spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
--
--		ret = generic_phy_init(&phy0);
--		if (ret) {
--			dev_err(dev, "failed to init PHY: %d\n", ret);
--			return ret;
--		}
-+	if (ret) {
-+		dev_err(dev, "failed to get PCIe PHY: %d\n", ret);
-+		return ret;
-+	}
- 
--		ret = generic_phy_power_on(&phy0);
--		if (ret) {
--			dev_err(dev, "failed to power on PHY: %d\n", ret);
--			return ret;
--		}
--	} else {
--		dev_err(dev, "failed to get pcie-phy: %d\n", ret);
-+	reg = spacemit_pcie_readl(pci, PCIECTRL_K1X_CONF_DEVICE_CMD);
-+	reg |= DEVICE_TYPE_RC | APP_HOLD_PHY_RST | PCIE_PHY_LANE_CTRL_MASK;
-+	reg &= ~GLOBAL_PHY_RST;
-+	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
-+	reg &= ~(u32)APP_HOLD_PHY_RST;
-+	spacemit_pcie_writel(pci, PCIECTRL_K1X_CONF_DEVICE_CMD, reg);
++config INTERCONNECT_QCOM_SM8750
++	bool "Enable interconnect support for SM8750 SoC"
++	depends on INTERCONNECT_QCOM_RPMH
++	help
++	  Enable support for the Qualcomm RPMh interconnect driver on the
++	  Snapdragon SM8750 SoC for UFS and USB bandwidth voting.
+diff --git a/drivers/interconnect/qcom/Makefile b/drivers/interconnect/qcom/Makefile
+index ac6b8cee..ac191d99 100644
+--- a/drivers/interconnect/qcom/Makefile
++++ b/drivers/interconnect/qcom/Makefile
+@@ -7,3 +7,4 @@ obj-$(CONFIG_$(PHASE_)INTERCONNECT_QCOM_RPMH) += icc-rpmh.o bcm-voter.o
+ obj-$(CONFIG_$(PHASE_)INTERCONNECT_QCOM_QCS8300) += qcs8300.o
+ obj-$(CONFIG_$(PHASE_)INTERCONNECT_QCOM_SC7280) += sc7280.o
+ obj-$(CONFIG_$(PHASE_)INTERCONNECT_QCOM_SM8650) += sm8650.o
++obj-$(CONFIG_$(PHASE_)INTERCONNECT_QCOM_SM8750) += sm8750.o
+diff --git a/drivers/interconnect/qcom/sm8750.c b/drivers/interconnect/qcom/sm8750.c
+new file mode 100644
+index 00000000..06bdb319
+--- /dev/null
++++ b/drivers/interconnect/qcom/sm8750.c
+@@ -0,0 +1,1517 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2024, Qualcomm Innovation Center, Inc. All rights reserved.
++ *
++ */
 +
-+	ret = generic_phy_init(&phy0);
-+	if (ret) {
-+		dev_err(dev, "failed to init PHY: %d\n", ret);
-+		return ret;
-+	}
++#include <dm.h>
++#include <interconnect-uclass.h>
++#include <dt-bindings/interconnect/qcom,sm8750-rpmh.h>
 +
-+	ret = generic_phy_power_on(&phy0);
-+	if (ret) {
-+		dev_err(dev, "failed to power on PHY: %d\n", ret);
- 		return ret;
- 	}
- 
- 	pci->dw.first_busno = dev_seq(dev);
- 	pci->dw.dev = dev;
- 
--	pcie_set_mode(pci, DW_PCIE_RC_TYPE);
--
--	/* power on the interface */
--	k1x_power_on(pci, 1);
--
-+	spacemit_pcie_set_rc_mode(pci);
-+	k1_pcie_power_gpio(pci, true);
- 	spacemit_pcie_host_init(pci);
- 	pcie_dw_setup_host(&pci->dw);
--	pcie_dw_init_id(pci);
-+	spacemit_pcie_init_id(pci);
- 
- 	if (!pcie_dw_spacemit_pcie_link_up(pci, LINK_SPEED_GEN_1)) {
- 		printf("PCIE-%d: Link down\n", dev_seq(dev));
-@@ -288,84 +231,70 @@ static int pcie_dw_spacemit_probe(struct udevice *dev)
- 	       pcie_dw_get_link_width(&pci->dw),
- 	       hose->first_busno);
- 
--	ret = pcie_dw_prog_outbound_atu_unroll(&pci->dw, PCIE_ATU_REGION_INDEX0,
--					       PCIE_ATU_TYPE_MEM,
--					       pci->dw.mem.phys_start,
--					       pci->dw.mem.bus_start,
--					       pci->dw.mem.size);
-+	pcie_dw_prog_outbound_atu_unroll(&pci->dw, PCIE_ATU_REGION_INDEX0,
-+					 PCIE_ATU_TYPE_MEM,
-+					 pci->dw.mem.phys_start,
-+					 pci->dw.mem.bus_start,
-+					 pci->dw.mem.size);
- 
- 	return 0;
- }
- 
- static int pcie_dw_spacemit_of_to_plat(struct udevice *dev)
- {
--	int ret = 0;
- 	struct pcie_dw_spacemit *pcie = dev_get_priv(dev);
- 	struct ofnode_phandle_args args;
--	fdt_addr_t dbi_addr;
-+	fdt_addr_t addr;
-+	int ret;
- 
--	/* Get the controller base address */
--	pcie->dw.dbi_base = (void *)dev_read_addr_name(dev, "dbi");
--	if ((fdt_addr_t)pcie->dw.dbi_base == FDT_ADDR_T_NONE)
-+	pcie->dw.dbi_base = dev_read_addr_name_ptr(dev, "dbi");
-+	if (!pcie->dw.dbi_base)
- 		return -EINVAL;
- 
--	dbi_addr = (fdt_addr_t)pcie->dw.dbi_base;
--
--	/* Get the config space base address and size */
--	pcie->dw.cfg_base = (void *)dev_read_addr_size_name(dev, "config",
--							 &pcie->dw.cfg_size);
--	if ((fdt_addr_t)pcie->dw.cfg_base == FDT_ADDR_T_NONE)
-+	pcie->dw.cfg_base = dev_read_addr_size_name_ptr(dev, "config",
-+							&pcie->dw.cfg_size);
-+	if (!pcie->dw.cfg_base)
- 		return -EINVAL;
- 
--	/* Get the iATU base address and size */
--	pcie->dw.atu_base = (void *)dev_read_addr_name(dev, "atu");
--	if ((fdt_addr_t)pcie->dw.atu_base == FDT_ADDR_T_NONE)
-+	pcie->dw.atu_base = dev_read_addr_name_ptr(dev, "atu");
-+	if (!pcie->dw.atu_base)
- 		return -EINVAL;
- 
--	/* Get the PHY AHB base address (called "link" in Linux DTS) */
--	pcie->phy_ahb = (void *)dev_read_addr_name(dev, "link");
--	if ((fdt_addr_t)pcie->phy_ahb == FDT_ADDR_T_NONE) {
--		pcie->phy_ahb = (void *)dev_read_addr_name(dev, "phy_ahb");
--		if ((fdt_addr_t)pcie->phy_ahb == FDT_ADDR_T_NONE)
-+	/* PHY AHB block is named "link" in upstream DT ("phy_ahb" in legacy DT) */
-+	pcie->phy_ahb = dev_read_addr_name_ptr(dev, "link");
-+	if (!pcie->phy_ahb) {
-+		pcie->phy_ahb = dev_read_addr_name_ptr(dev, "phy_ahb");
-+		if (!pcie->phy_ahb)
- 			return -EINVAL;
- 	}
- 
--	/* Get APMU regmap from spacemit,apmu property */
- 	ret = dev_read_phandle_with_args(dev, "spacemit,apmu", NULL, 1, 0,
- 					 &args);
- 	if (ret)
- 		return ret;
- 
--	pcie->apmu_base = (void __iomem *)ofnode_get_addr(args.node);
--	if (!pcie->apmu_base)
-+	addr = ofnode_get_addr(args.node);
-+	if (addr == FDT_ADDR_T_NONE)
- 		return -EINVAL;
-+	pcie->apmu_base = (void __iomem *)addr;
- 	pcie->apmu_offset = args.args[0];
- 
--	/* Derive port ID from DBI base address */
--	pcie->port_id = (dbi_addr - SPACEMIT_PCIE_DBI_BASE) / SPACEMIT_PCIE_DBI_STRIDE;
--
- 	ret = clk_get_bulk(dev, &pcie->clks);
- 	if (ret) {
--		dev_warn(dev, "failed to get clocks: %d\n", ret);
-+		dev_err(dev, "failed to get clocks: %d\n", ret);
- 		return ret;
- 	}
- 
- 	ret = reset_get_bulk(dev, &pcie->rsts);
- 	if (ret) {
--		dev_warn(dev, "failed to get resets: %d\n", ret);
-+		dev_err(dev, "failed to get resets: %d\n", ret);
- 		return ret;
- 	}
- 
--	gpio_request_by_name(dev, "k1x,pwr_on", 0, &pcie->pwr_on_gpio,
--			     GPIOD_IS_OUT);
--	if (!dm_gpio_is_valid(&pcie->pwr_on_gpio))
--		dev_info(dev, "has no power on gpio.\n");
--
--	ret = dev_read_u32(dev, "power-on-status", &pcie->power_on_status);
--	if (ret) {
--		dev_info(dev, "has no power-on-status flag, use default.\n");
--		pcie->power_on_status = 1;
--	}
-+	if (CONFIG_IS_ENABLED(DM_GPIO))
-+		gpio_request_by_name(dev, "k1x,pwr_on", 0, &pcie->pwr_on_gpio,
-+				     GPIOD_IS_OUT);
-+	pcie->power_on_status = dev_read_u32_default(dev, "power-on-status", 1);
- 
- 	return 0;
- }
-@@ -381,11 +310,11 @@ static const struct udevice_id pcie_dw_spacemit_ids[] = {
- };
- 
- U_BOOT_DRIVER(pcie_dw_spacemit) = {
--	.name			= "pcie_dw_spacemit",
--	.id			= UCLASS_PCI,
--	.of_match		= pcie_dw_spacemit_ids,
--	.ops			= &pcie_dw_spacemit_ops,
-+	.name		= "pcie_dw_spacemit",
-+	.id		= UCLASS_PCI,
-+	.of_match	= pcie_dw_spacemit_ids,
-+	.ops		= &pcie_dw_spacemit_ops,
- 	.of_to_plat	= pcie_dw_spacemit_of_to_plat,
--	.probe			= pcie_dw_spacemit_probe,
-+	.probe		= pcie_dw_spacemit_probe,
- 	.priv_auto	= sizeof(struct pcie_dw_spacemit),
- };
-diff --git a/drivers/pci/pcie_dw_spacemit.h b/drivers/pci/pcie_dw_spacemit.h
-index 2c17f113b75..7bee6df986b 100644
---- a/drivers/pci/pcie_dw_spacemit.h
-+++ b/drivers/pci/pcie_dw_spacemit.h
-@@ -1,6 +1,6 @@
- /* SPDX-License-Identifier: GPL-2.0+ */
- /*
-- * Spacemit K1 DesignWare PCIe host controller driver
-+ * SpacemiT DesignWare PCIe host controller driver
-  *
-  * Copyright (c) 2023, Spacemit Corporation.
-  * Copyright (c) 2026, RISCstar Ltd.
-@@ -11,35 +11,19 @@
- 
- #include <linux/bitops.h>
- 
--/* PCIe DW common registers */
--#define PCIE_LINK_CAPABILITY		0x7c
--#define PCIE_LINK_CTL_2			0xa0
--#define TARGET_LINK_SPEED_MASK		0xf
--#define LINK_SPEED_GEN_1		0x1
--#define LINK_SPEED_GEN_2		0x2
--#define LINK_SPEED_GEN_3		0x3
--
--#define PCIE_MISC_CONTROL_1_OFF	0x8bc
--#define PCIE_DBI_RO_WR_EN		BIT(0)
--
- #define PLR_OFFSET			0x700
- #define PCIE_PORT_DEBUG0		(PLR_OFFSET + 0x28)
- #define PORT_LOGIC_LTSSM_STATE_MASK	0x1f
- #define PORT_LOGIC_LTSSM_STATE_L0	0x11
- 
- #define PCIE_LINK_UP_TIMEOUT_MS		1000
-+#define PCIE_T_PVPERL_MS		100
- 
- /* Vendor and device IDs */
--#define PCIE_VENDORID_MASK		GENMASK(15, 0)
--#define PCIE_DEVICEID_SHIFT		16
--#define SPACEMIT_PCIE_VENDOR_ID		0x201F
--#define SPACEMIT_PCIE_DEVICE_ID		0x0001
--
--/* Application register offsets */
--#define PCIE_CMD_STATUS			0x04
--#define LTSSM_EN_VAL			BIT(0)
-+#define SPACEMIT_PCIE_VENDOR_ID		0x201f
-+#define SPACEMIT_PCIE_DEVICE_ID_K1	0x0001
- 
--/* K1X_CONF_DEVICE_CMD register */
-+/* APMU PCIe clock/reset/control register (APMU + 0x00) */
- #define PCIECTRL_K1X_CONF_DEVICE_CMD	0x0000
- #define LTSSM_EN			BIT(6)
- #define PCIE_PERST_IN			BIT(7)
-@@ -52,7 +36,7 @@
- #define APP_HOLD_PHY_RST		BIT(30)
- #define DEVICE_TYPE_RC			BIT(31)
- 
--/* PCIE_CTRL_LOGIC register */
-+/* APMU PCIe control logic register (APMU + 0x04) */
- #define PCIE_CTRL_LOGIC			0x0004
- #define PCIE_SOFT_RESET			BIT(0)
- #define PCIE_IGNORE_PERSTN		BIT(2)
-@@ -65,14 +49,4 @@
- /* PHY lane control mask (bits 0-5 in DEVICE_CMD) */
- #define PCIE_PHY_LANE_CTRL_MASK		0x3f
- 
--/* PCIe DBI address calculation */
--#define SPACEMIT_PCIE_DBI_BASE		0xca000000
--#define SPACEMIT_PCIE_DBI_STRIDE	0x400000
--
--enum dw_pcie_device_mode {
--	DW_PCIE_UNKNOWN_TYPE,
--	DW_PCIE_EP_TYPE,
--	DW_PCIE_RC_TYPE,
--};
--
- #endif /* _PCIE_DW_SPACEMIT_H_ */
++#include "icc-rpmh.h"
++#include "sm8750.h"
++
++static struct qcom_icc_node qhm_qspi = {
++	.name = "qhm_qspi",
++	.id = SM8750_NODE_QHM_QSPI,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node qhm_qup1 = {
++	.name = "qhm_qup1",
++	.id = SM8750_NODE_QHM_QUP1,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node qxm_qup02 = {
++	.name = "qxm_qup02",
++	.id = SM8750_NODE_QXM_QUP02,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_sdc4 = {
++	.name = "xm_sdc4",
++	.id = SM8750_NODE_XM_SDC4,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_ufs_mem = {
++	.name = "xm_ufs_mem",
++	.id = SM8750_NODE_XM_UFS_MEM,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_usb3_0 = {
++	.name = "xm_usb3_0",
++	.id = SM8750_NODE_XM_USB3_0,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A1NOC_SNOC },
++};
++
++static struct qcom_icc_node qhm_qdss_bam = {
++	.name = "qhm_qdss_bam",
++	.id = SM8750_NODE_QHM_QDSS_BAM,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qhm_qup2 = {
++	.name = "qhm_qup2",
++	.id = SM8750_NODE_QHM_QUP2,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qxm_crypto = {
++	.name = "qxm_crypto",
++	.id = SM8750_NODE_QXM_CRYPTO,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qxm_ipa = {
++	.name = "qxm_ipa",
++	.id = SM8750_NODE_QXM_IPA,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qxm_soccp = {
++	.name = "qxm_soccp",
++	.id = SM8750_NODE_QXM_SOCCP,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qxm_sp = {
++	.name = "qxm_sp",
++	.id = SM8750_NODE_QXM_SP,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_qdss_etr_0 = {
++	.name = "xm_qdss_etr_0",
++	.id = SM8750_NODE_XM_QDSS_ETR_0,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_qdss_etr_1 = {
++	.name = "xm_qdss_etr_1",
++	.id = SM8750_NODE_XM_QDSS_ETR_1,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node xm_sdc2 = {
++	.name = "xm_sdc2",
++	.id = SM8750_NODE_XM_SDC2,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_A2NOC_SNOC },
++};
++
++static struct qcom_icc_node qup0_core_master = {
++	.name = "qup0_core_master",
++	.id = SM8750_NODE_QUP0_CORE_MASTER,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QUP0_CORE_SLAVE },
++};
++
++static struct qcom_icc_node qup1_core_master = {
++	.name = "qup1_core_master",
++	.id = SM8750_NODE_QUP1_CORE_MASTER,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QUP1_CORE_SLAVE },
++};
++
++static struct qcom_icc_node qup2_core_master = {
++	.name = "qup2_core_master",
++	.id = SM8750_NODE_QUP2_CORE_MASTER,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QUP2_CORE_SLAVE },
++};
++
++static struct qcom_icc_node qsm_cfg = {
++	.name = "qsm_cfg",
++	.id = SM8750_NODE_QSM_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 33,
++	.links = { SM8750_NODE_QHS_AHB2PHY0, SM8750_NODE_QHS_AHB2PHY1,
++		   SM8750_NODE_QHS_CAMERA_CFG, SM8750_NODE_QHS_CLK_CTL,
++		   SM8750_NODE_QHS_CRYPTO0_CFG, SM8750_NODE_QHS_DISPLAY_CFG,
++		   SM8750_NODE_QHS_EVA_CFG, SM8750_NODE_QHS_GPUSS_CFG,
++		   SM8750_NODE_QHS_I2C, SM8750_NODE_QHS_I3C_IBI0_CFG,
++		   SM8750_NODE_QHS_I3C_IBI1_CFG, SM8750_NODE_QHS_IMEM_CFG,
++		   SM8750_NODE_QHS_MSS_CFG, SM8750_NODE_QHS_PCIE_CFG,
++		   SM8750_NODE_QHS_PRNG, SM8750_NODE_QHS_QDSS_CFG,
++		   SM8750_NODE_QHS_QSPI, SM8750_NODE_QHS_QUP02,
++		   SM8750_NODE_QHS_QUP1, SM8750_NODE_QHS_QUP2,
++		   SM8750_NODE_QHS_SDC2, SM8750_NODE_QHS_SDC4,
++		   SM8750_NODE_QHS_SPSS_CFG, SM8750_NODE_QHS_TCSR,
++		   SM8750_NODE_QHS_TLMM, SM8750_NODE_QHS_UFS_MEM_CFG,
++		   SM8750_NODE_QHS_USB3_0, SM8750_NODE_QHS_VENUS_CFG,
++		   SM8750_NODE_QHS_VSENSE_CTRL_CFG, SM8750_NODE_QSS_MNOC_CFG,
++		   SM8750_NODE_QSS_PCIE_ANOC_CFG, SM8750_NODE_XS_QDSS_STM,
++		   SM8750_NODE_XS_SYS_TCU_CFG },
++};
++
++static struct qcom_icc_node qnm_gemnoc_cnoc = {
++	.name = "qnm_gemnoc_cnoc",
++	.id = SM8750_NODE_QNM_GEMNOC_CNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 12,
++	.links = { SM8750_NODE_QHS_AOSS, SM8750_NODE_QHS_IPA,
++		   SM8750_NODE_QHS_IPC_ROUTER, SM8750_NODE_QHS_SOCCP,
++		   SM8750_NODE_QHS_TME_CFG, SM8750_NODE_QNS_APSS,
++		   SM8750_NODE_QSS_CFG, SM8750_NODE_QSS_DDRSS_CFG,
++		   SM8750_NODE_QXS_BOOT_IMEM, SM8750_NODE_QXS_IMEM,
++		   SM8750_NODE_QXS_MODEM_BOOT_IMEM,
++		   SM8750_NODE_SRVC_CNOC_MAIN },
++};
++
++static struct qcom_icc_node qnm_gemnoc_pcie = {
++	.name = "qnm_gemnoc_pcie",
++	.id = SM8750_NODE_QNM_GEMNOC_PCIE,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_XS_PCIE },
++};
++
++static struct qcom_icc_node alm_gpu_tcu = {
++	.name = "alm_gpu_tcu",
++	.id = SM8750_NODE_ALM_GPU_TCU,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node alm_sys_tcu = {
++	.name = "alm_sys_tcu",
++	.id = SM8750_NODE_ALM_SYS_TCU,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node chm_apps = {
++	.name = "chm_apps",
++	.id = SM8750_NODE_CHM_APPS,
++	.channels = 4,
++	.buswidth = 32,
++	.num_links = 4,
++	.links = { SM8750_NODE_CHS_UBWC_P, SM8750_NODE_QNS_GEM_NOC_CNOC,
++		   SM8750_NODE_QNS_LLCC, SM8750_NODE_QNS_PCIE },
++};
++
++static struct qcom_icc_node qnm_gpu = {
++	.name = "qnm_gpu",
++	.id = SM8750_NODE_QNM_GPU,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node qnm_lpass_gemnoc = {
++	.name = "qnm_lpass_gemnoc",
++	.id = SM8750_NODE_QNM_LPASS_GEMNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 3,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC,
++		   SM8750_NODE_QNS_PCIE },
++};
++
++static struct qcom_icc_node qnm_mdsp = {
++	.name = "qnm_mdsp",
++	.id = SM8750_NODE_QNM_MDSP,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 3,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC,
++		   SM8750_NODE_QNS_PCIE },
++};
++
++static struct qcom_icc_node qnm_mnoc_hf = {
++	.name = "qnm_mnoc_hf",
++	.id = SM8750_NODE_QNM_MNOC_HF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node qnm_mnoc_sf = {
++	.name = "qnm_mnoc_sf",
++	.id = SM8750_NODE_QNM_MNOC_SF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node qnm_nsp_gemnoc = {
++	.name = "qnm_nsp_gemnoc",
++	.id = SM8750_NODE_QNM_NSP_GEMNOC,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 3,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC,
++		   SM8750_NODE_QNS_PCIE },
++};
++
++static struct qcom_icc_node qnm_pcie = {
++	.name = "qnm_pcie",
++	.id = SM8750_NODE_QNM_PCIE,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 2,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node qnm_snoc_sf = {
++	.name = "qnm_snoc_sf",
++	.id = SM8750_NODE_QNM_SNOC_SF,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 3,
++	.links = { SM8750_NODE_QNS_GEM_NOC_CNOC, SM8750_NODE_QNS_LLCC,
++		   SM8750_NODE_QNS_PCIE },
++};
++
++static struct qcom_icc_node qnm_ubwc_p = {
++	.name = "qnm_ubwc_p",
++	.id = SM8750_NODE_QNM_UBWC_P,
++	.channels = 1,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node xm_gic = {
++	.name = "xm_gic",
++	.id = SM8750_NODE_XM_GIC,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_LLCC },
++};
++
++static struct qcom_icc_node qnm_lpiaon_noc = {
++	.name = "qnm_lpiaon_noc",
++	.id = SM8750_NODE_QNM_LPIAON_NOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_LPASS_AG_NOC_GEMNOC },
++};
++
++static struct qcom_icc_node qnm_lpass_lpinoc = {
++	.name = "qnm_lpass_lpinoc",
++	.id = SM8750_NODE_QNM_LPASS_LPINOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_LPASS_AGGNOC },
++};
++
++static struct qcom_icc_node qnm_lpinoc_dsp_qns4m = {
++	.name = "qnm_lpinoc_dsp_qns4m",
++	.id = SM8750_NODE_QNM_LPINOC_DSP_QNS4M,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_LPI_AON_NOC },
++};
++
++static struct qcom_icc_node llcc_mc = {
++	.name = "llcc_mc",
++	.id = SM8750_NODE_LLCC_MC,
++	.channels = 4,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_EBI },
++};
++
++static struct qcom_icc_node qnm_camnoc_hf = {
++	.name = "qnm_camnoc_hf",
++	.id = SM8750_NODE_QNM_CAMNOC_HF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_HF },
++};
++
++static struct qcom_icc_node qnm_camnoc_nrt_icp_sf = {
++	.name = "qnm_camnoc_nrt_icp_sf",
++	.id = SM8750_NODE_QNM_CAMNOC_NRT_ICP_SF,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_camnoc_rt_cdm_sf = {
++	.name = "qnm_camnoc_rt_cdm_sf",
++	.id = SM8750_NODE_QNM_CAMNOC_RT_CDM_SF,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_camnoc_sf = {
++	.name = "qnm_camnoc_sf",
++	.id = SM8750_NODE_QNM_CAMNOC_SF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_mdp = {
++	.name = "qnm_mdp",
++	.id = SM8750_NODE_QNM_MDP,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_HF },
++};
++
++static struct qcom_icc_node qnm_vapss_hcp = {
++	.name = "qnm_vapss_hcp",
++	.id = SM8750_NODE_QNM_VAPSS_HCP,
++	.channels = 1,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_video_cv_cpu = {
++	.name = "qnm_video_cv_cpu",
++	.id = SM8750_NODE_QNM_VIDEO_CV_CPU,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_video_eva = {
++	.name = "qnm_video_eva",
++	.id = SM8750_NODE_QNM_VIDEO_EVA,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_video_mvp = {
++	.name = "qnm_video_mvp",
++	.id = SM8750_NODE_QNM_VIDEO_MVP,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qnm_video_v_cpu = {
++	.name = "qnm_video_v_cpu",
++	.id = SM8750_NODE_QNM_VIDEO_V_CPU,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_MEM_NOC_SF },
++};
++
++static struct qcom_icc_node qsm_mnoc_cfg = {
++	.name = "qsm_mnoc_cfg",
++	.id = SM8750_NODE_QSM_MNOC_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_SRVC_MNOC },
++};
++
++static struct qcom_icc_node qnm_nsp = {
++	.name = "qnm_nsp",
++	.id = SM8750_NODE_QNM_NSP,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_NSP_GEMNOC },
++};
++
++static struct qcom_icc_node qsm_pcie_anoc_cfg = {
++	.name = "qsm_pcie_anoc_cfg",
++	.id = SM8750_NODE_QSM_PCIE_ANOC_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_SRVC_PCIE_AGGRE_NOC },
++};
++
++static struct qcom_icc_node xm_pcie3 = {
++	.name = "xm_pcie3",
++	.id = SM8750_NODE_XM_PCIE3,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_PCIE_MEM_NOC },
++};
++
++static struct qcom_icc_node qnm_aggre1_noc = {
++	.name = "qnm_aggre1_noc",
++	.id = SM8750_NODE_QNM_AGGRE1_NOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_GEMNOC_SF },
++};
++
++static struct qcom_icc_node qnm_aggre2_noc = {
++	.name = "qnm_aggre2_noc",
++	.id = SM8750_NODE_QNM_AGGRE2_NOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNS_GEMNOC_SF },
++};
++
++static struct qcom_icc_node qns_a1noc_snoc = {
++	.name = "qns_a1noc_snoc",
++	.id = SM8750_NODE_QNS_A1NOC_SNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_AGGRE1_NOC },
++};
++
++static struct qcom_icc_node qns_a2noc_snoc = {
++	.name = "qns_a2noc_snoc",
++	.id = SM8750_NODE_QNS_A2NOC_SNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_AGGRE2_NOC },
++};
++
++static struct qcom_icc_node qup0_core_slave = {
++	.name = "qup0_core_slave",
++	.id = SM8750_NODE_QUP0_CORE_SLAVE,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qup1_core_slave = {
++	.name = "qup1_core_slave",
++	.id = SM8750_NODE_QUP1_CORE_SLAVE,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qup2_core_slave = {
++	.name = "qup2_core_slave",
++	.id = SM8750_NODE_QUP2_CORE_SLAVE,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_ahb2phy0 = {
++	.name = "qhs_ahb2phy0",
++	.id = SM8750_NODE_QHS_AHB2PHY0,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_ahb2phy1 = {
++	.name = "qhs_ahb2phy1",
++	.id = SM8750_NODE_QHS_AHB2PHY1,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_camera_cfg = {
++	.name = "qhs_camera_cfg",
++	.id = SM8750_NODE_QHS_CAMERA_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_clk_ctl = {
++	.name = "qhs_clk_ctl",
++	.id = SM8750_NODE_QHS_CLK_CTL,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_crypto0_cfg = {
++	.name = "qhs_crypto0_cfg",
++	.id = SM8750_NODE_QHS_CRYPTO0_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_display_cfg = {
++	.name = "qhs_display_cfg",
++	.id = SM8750_NODE_QHS_DISPLAY_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_eva_cfg = {
++	.name = "qhs_eva_cfg",
++	.id = SM8750_NODE_QHS_EVA_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_gpuss_cfg = {
++	.name = "qhs_gpuss_cfg",
++	.id = SM8750_NODE_QHS_GPUSS_CFG,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node qhs_i2c = {
++	.name = "qhs_i2c",
++	.id = SM8750_NODE_QHS_I2C,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_i3c_ibi0_cfg = {
++	.name = "qhs_i3c_ibi0_cfg",
++	.id = SM8750_NODE_QHS_I3C_IBI0_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_i3c_ibi1_cfg = {
++	.name = "qhs_i3c_ibi1_cfg",
++	.id = SM8750_NODE_QHS_I3C_IBI1_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_imem_cfg = {
++	.name = "qhs_imem_cfg",
++	.id = SM8750_NODE_QHS_IMEM_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_mss_cfg = {
++	.name = "qhs_mss_cfg",
++	.id = SM8750_NODE_QHS_MSS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_pcie_cfg = {
++	.name = "qhs_pcie_cfg",
++	.id = SM8750_NODE_QHS_PCIE_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_prng = {
++	.name = "qhs_prng",
++	.id = SM8750_NODE_QHS_PRNG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_qdss_cfg = {
++	.name = "qhs_qdss_cfg",
++	.id = SM8750_NODE_QHS_QDSS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_qspi = {
++	.name = "qhs_qspi",
++	.id = SM8750_NODE_QHS_QSPI,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_qup02 = {
++	.name = "qhs_qup02",
++	.id = SM8750_NODE_QHS_QUP02,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_qup1 = {
++	.name = "qhs_qup1",
++	.id = SM8750_NODE_QHS_QUP1,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_qup2 = {
++	.name = "qhs_qup2",
++	.id = SM8750_NODE_QHS_QUP2,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_sdc2 = {
++	.name = "qhs_sdc2",
++	.id = SM8750_NODE_QHS_SDC2,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_sdc4 = {
++	.name = "qhs_sdc4",
++	.id = SM8750_NODE_QHS_SDC4,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_spss_cfg = {
++	.name = "qhs_spss_cfg",
++	.id = SM8750_NODE_QHS_SPSS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_tcsr = {
++	.name = "qhs_tcsr",
++	.id = SM8750_NODE_QHS_TCSR,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_tlmm = {
++	.name = "qhs_tlmm",
++	.id = SM8750_NODE_QHS_TLMM,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_ufs_mem_cfg = {
++	.name = "qhs_ufs_mem_cfg",
++	.id = SM8750_NODE_QHS_UFS_MEM_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_usb3_0 = {
++	.name = "qhs_usb3_0",
++	.id = SM8750_NODE_QHS_USB3_0,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_venus_cfg = {
++	.name = "qhs_venus_cfg",
++	.id = SM8750_NODE_QHS_VENUS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_vsense_ctrl_cfg = {
++	.name = "qhs_vsense_ctrl_cfg",
++	.id = SM8750_NODE_QHS_VSENSE_CTRL_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qss_mnoc_cfg = {
++	.name = "qss_mnoc_cfg",
++	.id = SM8750_NODE_QSS_MNOC_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QSM_MNOC_CFG },
++};
++
++static struct qcom_icc_node qss_pcie_anoc_cfg = {
++	.name = "qss_pcie_anoc_cfg",
++	.id = SM8750_NODE_QSS_PCIE_ANOC_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QSM_PCIE_ANOC_CFG },
++};
++
++static struct qcom_icc_node xs_qdss_stm = {
++	.name = "xs_qdss_stm",
++	.id = SM8750_NODE_XS_QDSS_STM,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node xs_sys_tcu_cfg = {
++	.name = "xs_sys_tcu_cfg",
++	.id = SM8750_NODE_XS_SYS_TCU_CFG,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node qhs_aoss = {
++	.name = "qhs_aoss",
++	.id = SM8750_NODE_QHS_AOSS,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_ipa = {
++	.name = "qhs_ipa",
++	.id = SM8750_NODE_QHS_IPA,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_ipc_router = {
++	.name = "qhs_ipc_router",
++	.id = SM8750_NODE_QHS_IPC_ROUTER,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_soccp = {
++	.name = "qhs_soccp",
++	.id = SM8750_NODE_QHS_SOCCP,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qhs_tme_cfg = {
++	.name = "qhs_tme_cfg",
++	.id = SM8750_NODE_QHS_TME_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qns_apss = {
++	.name = "qns_apss",
++	.id = SM8750_NODE_QNS_APSS,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node qss_cfg = {
++	.name = "qss_cfg",
++	.id = SM8750_NODE_QSS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++	.num_links = 1,
++	.links = { SM8750_NODE_QSM_CFG },
++};
++
++static struct qcom_icc_node qss_ddrss_cfg = {
++	.name = "qss_ddrss_cfg",
++	.id = SM8750_NODE_QSS_DDRSS_CFG,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qxs_boot_imem = {
++	.name = "qxs_boot_imem",
++	.id = SM8750_NODE_QXS_BOOT_IMEM,
++	.channels = 1,
++	.buswidth = 16,
++};
++
++static struct qcom_icc_node qxs_imem = {
++	.name = "qxs_imem",
++	.id = SM8750_NODE_QXS_IMEM,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node qxs_modem_boot_imem = {
++	.name = "qxs_modem_boot_imem",
++	.id = SM8750_NODE_QXS_MODEM_BOOT_IMEM,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node srvc_cnoc_main = {
++	.name = "srvc_cnoc_main",
++	.id = SM8750_NODE_SRVC_CNOC_MAIN,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node xs_pcie = {
++	.name = "xs_pcie",
++	.id = SM8750_NODE_XS_PCIE,
++	.channels = 1,
++	.buswidth = 8,
++};
++
++static struct qcom_icc_node chs_ubwc_p = {
++	.name = "chs_ubwc_p",
++	.id = SM8750_NODE_CHS_UBWC_P,
++	.channels = 1,
++	.buswidth = 32,
++};
++
++static struct qcom_icc_node qns_gem_noc_cnoc = {
++	.name = "qns_gem_noc_cnoc",
++	.id = SM8750_NODE_QNS_GEM_NOC_CNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_GEMNOC_CNOC },
++};
++
++static struct qcom_icc_node qns_llcc = {
++	.name = "qns_llcc",
++	.id = SM8750_NODE_QNS_LLCC,
++	.channels = 4,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_LLCC_MC },
++};
++
++static struct qcom_icc_node qns_pcie = {
++	.name = "qns_pcie",
++	.id = SM8750_NODE_QNS_PCIE,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_GEMNOC_PCIE },
++};
++
++static struct qcom_icc_node qns_lpass_ag_noc_gemnoc = {
++	.name = "qns_lpass_ag_noc_gemnoc",
++	.id = SM8750_NODE_QNS_LPASS_AG_NOC_GEMNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_LPASS_GEMNOC },
++};
++
++static struct qcom_icc_node qns_lpass_aggnoc = {
++	.name = "qns_lpass_aggnoc",
++	.id = SM8750_NODE_QNS_LPASS_AGGNOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_LPIAON_NOC },
++};
++
++static struct qcom_icc_node qns_lpi_aon_noc = {
++	.name = "qns_lpi_aon_noc",
++	.id = SM8750_NODE_QNS_LPI_AON_NOC,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_LPASS_LPINOC },
++};
++
++static struct qcom_icc_node ebi = {
++	.name = "ebi",
++	.id = SM8750_NODE_EBI,
++	.channels = 4,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qns_mem_noc_hf = {
++	.name = "qns_mem_noc_hf",
++	.id = SM8750_NODE_QNS_MEM_NOC_HF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_MNOC_HF },
++};
++
++static struct qcom_icc_node qns_mem_noc_sf = {
++	.name = "qns_mem_noc_sf",
++	.id = SM8750_NODE_QNS_MEM_NOC_SF,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_MNOC_SF },
++};
++
++static struct qcom_icc_node srvc_mnoc = {
++	.name = "srvc_mnoc",
++	.id = SM8750_NODE_SRVC_MNOC,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qns_nsp_gemnoc = {
++	.name = "qns_nsp_gemnoc",
++	.id = SM8750_NODE_QNS_NSP_GEMNOC,
++	.channels = 2,
++	.buswidth = 32,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_NSP_GEMNOC },
++};
++
++static struct qcom_icc_node qns_pcie_mem_noc = {
++	.name = "qns_pcie_mem_noc",
++	.id = SM8750_NODE_QNS_PCIE_MEM_NOC,
++	.channels = 1,
++	.buswidth = 8,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_PCIE },
++};
++
++static struct qcom_icc_node srvc_pcie_aggre_noc = {
++	.name = "srvc_pcie_aggre_noc",
++	.id = SM8750_NODE_SRVC_PCIE_AGGRE_NOC,
++	.channels = 1,
++	.buswidth = 4,
++};
++
++static struct qcom_icc_node qns_gemnoc_sf = {
++	.name = "qns_gemnoc_sf",
++	.id = SM8750_NODE_QNS_GEMNOC_SF,
++	.channels = 1,
++	.buswidth = 16,
++	.num_links = 1,
++	.links = { SM8750_NODE_QNM_SNOC_SF },
++};
++
++static struct qcom_icc_bcm bcm_acv = {
++	.name = "ACV",
++	.enable_mask = BIT(0),
++	.num_nodes = 1,
++	.nodes = { &ebi },
++};
++
++static struct qcom_icc_bcm bcm_ce0 = {
++	.name = "CE0",
++	.num_nodes = 1,
++	.nodes = { &qxm_crypto },
++};
++
++static struct qcom_icc_bcm bcm_cn0 = {
++	.name = "CN0",
++	.enable_mask = BIT(0),
++	.keepalive = true,
++	.num_nodes = 44,
++	.nodes = { &qsm_cfg, &qhs_ahb2phy0,
++		   &qhs_ahb2phy1, &qhs_camera_cfg,
++		   &qhs_clk_ctl, &qhs_crypto0_cfg,
++		   &qhs_eva_cfg, &qhs_gpuss_cfg,
++		   &qhs_i3c_ibi0_cfg, &qhs_i3c_ibi1_cfg,
++		   &qhs_imem_cfg, &qhs_mss_cfg,
++		   &qhs_pcie_cfg, &qhs_prng,
++		   &qhs_qdss_cfg, &qhs_qspi,
++		   &qhs_sdc2, &qhs_sdc4,
++		   &qhs_spss_cfg, &qhs_tcsr,
++		   &qhs_tlmm, &qhs_ufs_mem_cfg,
++		   &qhs_usb3_0, &qhs_venus_cfg,
++		   &qhs_vsense_ctrl_cfg, &qss_mnoc_cfg,
++		   &qss_pcie_anoc_cfg, &xs_qdss_stm,
++		   &xs_sys_tcu_cfg, &qnm_gemnoc_cnoc,
++		   &qnm_gemnoc_pcie, &qhs_aoss,
++		   &qhs_ipa, &qhs_ipc_router,
++		   &qhs_soccp, &qhs_tme_cfg,
++		   &qns_apss, &qss_cfg,
++		   &qss_ddrss_cfg, &qxs_boot_imem,
++		   &qxs_imem, &qxs_modem_boot_imem,
++		   &srvc_cnoc_main, &xs_pcie },
++};
++
++static struct qcom_icc_bcm bcm_cn1 = {
++	.name = "CN1",
++	.num_nodes = 5,
++	.nodes = { &qhs_display_cfg, &qhs_i2c,
++		   &qhs_qup02, &qhs_qup1,
++		   &qhs_qup2 },
++};
++
++static struct qcom_icc_bcm bcm_co0 = {
++	.name = "CO0",
++	.enable_mask = BIT(0),
++	.num_nodes = 2,
++	.nodes = { &qnm_nsp, &qns_nsp_gemnoc },
++};
++
++static struct qcom_icc_bcm bcm_lp0 = {
++	.name = "LP0",
++	.num_nodes = 2,
++	.nodes = { &qnm_lpass_lpinoc, &qns_lpass_aggnoc },
++};
++
++static struct qcom_icc_bcm bcm_mc0 = {
++	.name = "MC0",
++	.keepalive = true,
++	.num_nodes = 1,
++	.nodes = { &ebi },
++};
++
++static struct qcom_icc_bcm bcm_mm0 = {
++	.name = "MM0",
++	.num_nodes = 1,
++	.nodes = { &qns_mem_noc_hf },
++};
++
++static struct qcom_icc_bcm bcm_mm1 = {
++	.name = "MM1",
++	.enable_mask = BIT(0),
++	.num_nodes = 9,
++	.nodes = { &qnm_camnoc_hf, &qnm_camnoc_nrt_icp_sf,
++		   &qnm_camnoc_rt_cdm_sf, &qnm_camnoc_sf,
++		   &qnm_vapss_hcp, &qnm_video_cv_cpu,
++		   &qnm_video_mvp, &qnm_video_v_cpu,
++		   &qns_mem_noc_sf },
++};
++
++static struct qcom_icc_bcm bcm_qup0 = {
++	.name = "QUP0",
++	.keepalive = true,
++	.vote_scale = 1,
++	.num_nodes = 1,
++	.nodes = { &qup0_core_slave },
++};
++
++static struct qcom_icc_bcm bcm_qup1 = {
++	.name = "QUP1",
++	.keepalive = true,
++	.vote_scale = 1,
++	.num_nodes = 1,
++	.nodes = { &qup1_core_slave },
++};
++
++static struct qcom_icc_bcm bcm_qup2 = {
++	.name = "QUP2",
++	.keepalive = true,
++	.vote_scale = 1,
++	.num_nodes = 1,
++	.nodes = { &qup2_core_slave },
++};
++
++static struct qcom_icc_bcm bcm_sh0 = {
++	.name = "SH0",
++	.keepalive = true,
++	.num_nodes = 1,
++	.nodes = { &qns_llcc },
++};
++
++static struct qcom_icc_bcm bcm_sh1 = {
++	.name = "SH1",
++	.enable_mask = BIT(0),
++	.num_nodes = 14,
++	.nodes = { &alm_gpu_tcu, &alm_sys_tcu,
++		   &chm_apps, &qnm_gpu,
++		   &qnm_mdsp, &qnm_mnoc_hf,
++		   &qnm_mnoc_sf, &qnm_nsp_gemnoc,
++		   &qnm_pcie, &qnm_snoc_sf,
++		   &xm_gic, &chs_ubwc_p,
++		   &qns_gem_noc_cnoc, &qns_pcie },
++};
++
++static struct qcom_icc_bcm bcm_sn0 = {
++	.name = "SN0",
++	.keepalive = true,
++	.num_nodes = 1,
++	.nodes = { &qns_gemnoc_sf },
++};
++
++static struct qcom_icc_bcm bcm_sn2 = {
++	.name = "SN2",
++	.num_nodes = 1,
++	.nodes = { &qnm_aggre1_noc },
++};
++
++static struct qcom_icc_bcm bcm_sn3 = {
++	.name = "SN3",
++	.num_nodes = 1,
++	.nodes = { &qnm_aggre2_noc },
++};
++
++static struct qcom_icc_bcm bcm_sn4 = {
++	.name = "SN4",
++	.num_nodes = 1,
++	.nodes = { &qns_pcie_mem_noc },
++};
++
++static struct qcom_icc_bcm bcm_ubw0 = {
++	.name = "UBW0",
++	.num_nodes = 1,
++	.nodes = { &qnm_ubwc_p },
++};
++
++static struct qcom_icc_node * const aggre1_noc_nodes[] = {
++	[MASTER_QSPI_0] = &qhm_qspi,
++	[MASTER_QUP_1] = &qhm_qup1,
++	[MASTER_QUP_3] = &qxm_qup02,
++	[MASTER_SDCC_4] = &xm_sdc4,
++	[MASTER_UFS_MEM] = &xm_ufs_mem,
++	[MASTER_USB3_0] = &xm_usb3_0,
++	[SLAVE_A1NOC_SNOC] = &qns_a1noc_snoc,
++};
++
++static const struct qcom_icc_desc sm8750_aggre1_noc = {
++	.nodes = aggre1_noc_nodes,
++	.num_nodes = ARRAY_SIZE(aggre1_noc_nodes),
++};
++
++static struct qcom_icc_bcm * const aggre2_noc_bcms[] = {
++	&bcm_ce0,
++};
++
++static struct qcom_icc_node * const aggre2_noc_nodes[] = {
++	[MASTER_QDSS_BAM] = &qhm_qdss_bam,
++	[MASTER_QUP_2] = &qhm_qup2,
++	[MASTER_CRYPTO] = &qxm_crypto,
++	[MASTER_IPA] = &qxm_ipa,
++	[MASTER_SOCCP_AGGR_NOC] = &qxm_soccp,
++	[MASTER_SP] = &qxm_sp,
++	[MASTER_QDSS_ETR] = &xm_qdss_etr_0,
++	[MASTER_QDSS_ETR_1] = &xm_qdss_etr_1,
++	[MASTER_SDCC_2] = &xm_sdc2,
++	[SLAVE_A2NOC_SNOC] = &qns_a2noc_snoc,
++};
++
++static const struct qcom_icc_desc sm8750_aggre2_noc = {
++	.nodes = aggre2_noc_nodes,
++	.num_nodes = ARRAY_SIZE(aggre2_noc_nodes),
++	.bcms = aggre2_noc_bcms,
++	.num_bcms = ARRAY_SIZE(aggre2_noc_bcms),
++};
++
++static struct qcom_icc_bcm * const clk_virt_bcms[] = {
++	&bcm_qup0,
++	&bcm_qup1,
++	&bcm_qup2,
++};
++
++static struct qcom_icc_node * const clk_virt_nodes[] = {
++	[MASTER_QUP_CORE_0] = &qup0_core_master,
++	[MASTER_QUP_CORE_1] = &qup1_core_master,
++	[MASTER_QUP_CORE_2] = &qup2_core_master,
++	[SLAVE_QUP_CORE_0] = &qup0_core_slave,
++	[SLAVE_QUP_CORE_1] = &qup1_core_slave,
++	[SLAVE_QUP_CORE_2] = &qup2_core_slave,
++};
++
++static const struct qcom_icc_desc sm8750_clk_virt = {
++	.nodes = clk_virt_nodes,
++	.num_nodes = ARRAY_SIZE(clk_virt_nodes),
++	.bcms = clk_virt_bcms,
++	.num_bcms = ARRAY_SIZE(clk_virt_bcms),
++};
++
++static struct qcom_icc_bcm * const config_noc_bcms[] = {
++	&bcm_cn0,
++	&bcm_cn1,
++};
++
++static struct qcom_icc_node * const config_noc_nodes[] = {
++	[MASTER_CNOC_CFG] = &qsm_cfg,
++	[SLAVE_AHB2PHY_SOUTH] = &qhs_ahb2phy0,
++	[SLAVE_AHB2PHY_NORTH] = &qhs_ahb2phy1,
++	[SLAVE_CAMERA_CFG] = &qhs_camera_cfg,
++	[SLAVE_CLK_CTL] = &qhs_clk_ctl,
++	[SLAVE_CRYPTO_0_CFG] = &qhs_crypto0_cfg,
++	[SLAVE_DISPLAY_CFG] = &qhs_display_cfg,
++	[SLAVE_EVA_CFG] = &qhs_eva_cfg,
++	[SLAVE_GFX3D_CFG] = &qhs_gpuss_cfg,
++	[SLAVE_I2C] = &qhs_i2c,
++	[SLAVE_I3C_IBI0_CFG] = &qhs_i3c_ibi0_cfg,
++	[SLAVE_I3C_IBI1_CFG] = &qhs_i3c_ibi1_cfg,
++	[SLAVE_IMEM_CFG] = &qhs_imem_cfg,
++	[SLAVE_CNOC_MSS] = &qhs_mss_cfg,
++	[SLAVE_PCIE_CFG] = &qhs_pcie_cfg,
++	[SLAVE_PRNG] = &qhs_prng,
++	[SLAVE_QDSS_CFG] = &qhs_qdss_cfg,
++	[SLAVE_QSPI_0] = &qhs_qspi,
++	[SLAVE_QUP_3] = &qhs_qup02,
++	[SLAVE_QUP_1] = &qhs_qup1,
++	[SLAVE_QUP_2] = &qhs_qup2,
++	[SLAVE_SDCC_2] = &qhs_sdc2,
++	[SLAVE_SDCC_4] = &qhs_sdc4,
++	[SLAVE_SPSS_CFG] = &qhs_spss_cfg,
++	[SLAVE_TCSR] = &qhs_tcsr,
++	[SLAVE_TLMM] = &qhs_tlmm,
++	[SLAVE_UFS_MEM_CFG] = &qhs_ufs_mem_cfg,
++	[SLAVE_USB3_0] = &qhs_usb3_0,
++	[SLAVE_VENUS_CFG] = &qhs_venus_cfg,
++	[SLAVE_VSENSE_CTRL_CFG] = &qhs_vsense_ctrl_cfg,
++	[SLAVE_CNOC_MNOC_CFG] = &qss_mnoc_cfg,
++	[SLAVE_PCIE_ANOC_CFG] = &qss_pcie_anoc_cfg,
++	[SLAVE_QDSS_STM] = &xs_qdss_stm,
++	[SLAVE_TCU] = &xs_sys_tcu_cfg,
++};
++
++static const struct qcom_icc_desc sm8750_config_noc = {
++	.nodes = config_noc_nodes,
++	.num_nodes = ARRAY_SIZE(config_noc_nodes),
++	.bcms = config_noc_bcms,
++	.num_bcms = ARRAY_SIZE(config_noc_bcms),
++};
++
++static struct qcom_icc_bcm * const cnoc_main_bcms[] = {
++	&bcm_cn0,
++};
++
++static struct qcom_icc_node * const cnoc_main_nodes[] = {
++	[MASTER_GEM_NOC_CNOC] = &qnm_gemnoc_cnoc,
++	[MASTER_GEM_NOC_PCIE_SNOC] = &qnm_gemnoc_pcie,
++	[SLAVE_AOSS] = &qhs_aoss,
++	[SLAVE_IPA_CFG] = &qhs_ipa,
++	[SLAVE_IPC_ROUTER_CFG] = &qhs_ipc_router,
++	[SLAVE_SOCCP] = &qhs_soccp,
++	[SLAVE_TME_CFG] = &qhs_tme_cfg,
++	[SLAVE_APPSS] = &qns_apss,
++	[SLAVE_CNOC_CFG] = &qss_cfg,
++	[SLAVE_DDRSS_CFG] = &qss_ddrss_cfg,
++	[SLAVE_BOOT_IMEM] = &qxs_boot_imem,
++	[SLAVE_IMEM] = &qxs_imem,
++	[SLAVE_BOOT_IMEM_2] = &qxs_modem_boot_imem,
++	[SLAVE_SERVICE_CNOC] = &srvc_cnoc_main,
++	[SLAVE_PCIE_0] = &xs_pcie,
++};
++
++static const struct qcom_icc_desc sm8750_cnoc_main = {
++	.nodes = cnoc_main_nodes,
++	.num_nodes = ARRAY_SIZE(cnoc_main_nodes),
++	.bcms = cnoc_main_bcms,
++	.num_bcms = ARRAY_SIZE(cnoc_main_bcms),
++};
++
++static struct qcom_icc_bcm * const gem_noc_bcms[] = {
++	&bcm_sh0,
++	&bcm_sh1,
++	&bcm_ubw0,
++};
++
++static struct qcom_icc_node * const gem_noc_nodes[] = {
++	[MASTER_GPU_TCU] = &alm_gpu_tcu,
++	[MASTER_SYS_TCU] = &alm_sys_tcu,
++	[MASTER_APPSS_PROC] = &chm_apps,
++	[MASTER_GFX3D] = &qnm_gpu,
++	[MASTER_LPASS_GEM_NOC] = &qnm_lpass_gemnoc,
++	[MASTER_MSS_PROC] = &qnm_mdsp,
++	[MASTER_MNOC_HF_MEM_NOC] = &qnm_mnoc_hf,
++	[MASTER_MNOC_SF_MEM_NOC] = &qnm_mnoc_sf,
++	[MASTER_COMPUTE_NOC] = &qnm_nsp_gemnoc,
++	[MASTER_ANOC_PCIE_GEM_NOC] = &qnm_pcie,
++	[MASTER_SNOC_SF_MEM_NOC] = &qnm_snoc_sf,
++	[MASTER_UBWC_P] = &qnm_ubwc_p,
++	[MASTER_GIC] = &xm_gic,
++	[SLAVE_UBWC_P] = &chs_ubwc_p,
++	[SLAVE_GEM_NOC_CNOC] = &qns_gem_noc_cnoc,
++	[SLAVE_LLCC] = &qns_llcc,
++	[SLAVE_MEM_NOC_PCIE_SNOC] = &qns_pcie,
++};
++
++static const struct qcom_icc_desc sm8750_gem_noc = {
++	.nodes = gem_noc_nodes,
++	.num_nodes = ARRAY_SIZE(gem_noc_nodes),
++	.bcms = gem_noc_bcms,
++	.num_bcms = ARRAY_SIZE(gem_noc_bcms),
++};
++
++static struct qcom_icc_node * const lpass_ag_noc_nodes[] = {
++	[MASTER_LPIAON_NOC] = &qnm_lpiaon_noc,
++	[SLAVE_LPASS_GEM_NOC] = &qns_lpass_ag_noc_gemnoc,
++};
++
++static const struct qcom_icc_desc sm8750_lpass_ag_noc = {
++	.nodes = lpass_ag_noc_nodes,
++	.num_nodes = ARRAY_SIZE(lpass_ag_noc_nodes),
++};
++
++static struct qcom_icc_bcm * const lpass_lpiaon_noc_bcms[] = {
++	&bcm_lp0,
++};
++
++static struct qcom_icc_node * const lpass_lpiaon_noc_nodes[] = {
++	[MASTER_LPASS_LPINOC] = &qnm_lpass_lpinoc,
++	[SLAVE_LPIAON_NOC_LPASS_AG_NOC] = &qns_lpass_aggnoc,
++};
++
++static const struct qcom_icc_desc sm8750_lpass_lpiaon_noc = {
++	.nodes = lpass_lpiaon_noc_nodes,
++	.num_nodes = ARRAY_SIZE(lpass_lpiaon_noc_nodes),
++	.bcms = lpass_lpiaon_noc_bcms,
++	.num_bcms = ARRAY_SIZE(lpass_lpiaon_noc_bcms),
++};
++
++static struct qcom_icc_node * const lpass_lpicx_noc_nodes[] = {
++	[MASTER_LPASS_PROC] = &qnm_lpinoc_dsp_qns4m,
++	[SLAVE_LPICX_NOC_LPIAON_NOC] = &qns_lpi_aon_noc,
++};
++
++static const struct qcom_icc_desc sm8750_lpass_lpicx_noc = {
++	.nodes = lpass_lpicx_noc_nodes,
++	.num_nodes = ARRAY_SIZE(lpass_lpicx_noc_nodes),
++};
++
++static struct qcom_icc_bcm * const mc_virt_bcms[] = {
++	&bcm_acv,
++	&bcm_mc0,
++};
++
++static struct qcom_icc_node * const mc_virt_nodes[] = {
++	[MASTER_LLCC] = &llcc_mc,
++	[SLAVE_EBI1] = &ebi,
++};
++
++static const struct qcom_icc_desc sm8750_mc_virt = {
++	.nodes = mc_virt_nodes,
++	.num_nodes = ARRAY_SIZE(mc_virt_nodes),
++	.bcms = mc_virt_bcms,
++	.num_bcms = ARRAY_SIZE(mc_virt_bcms),
++};
++
++static struct qcom_icc_bcm * const mmss_noc_bcms[] = {
++	&bcm_mm0,
++	&bcm_mm1,
++};
++
++static struct qcom_icc_node * const mmss_noc_nodes[] = {
++	[MASTER_CAMNOC_HF] = &qnm_camnoc_hf,
++	[MASTER_CAMNOC_NRT_ICP_SF] = &qnm_camnoc_nrt_icp_sf,
++	[MASTER_CAMNOC_RT_CDM_SF] = &qnm_camnoc_rt_cdm_sf,
++	[MASTER_CAMNOC_SF] = &qnm_camnoc_sf,
++	[MASTER_MDP] = &qnm_mdp,
++	[MASTER_CDSP_HCP] = &qnm_vapss_hcp,
++	[MASTER_VIDEO_CV_PROC] = &qnm_video_cv_cpu,
++	[MASTER_VIDEO_EVA] = &qnm_video_eva,
++	[MASTER_VIDEO_MVP] = &qnm_video_mvp,
++	[MASTER_VIDEO_V_PROC] = &qnm_video_v_cpu,
++	[MASTER_CNOC_MNOC_CFG] = &qsm_mnoc_cfg,
++	[SLAVE_MNOC_HF_MEM_NOC] = &qns_mem_noc_hf,
++	[SLAVE_MNOC_SF_MEM_NOC] = &qns_mem_noc_sf,
++	[SLAVE_SERVICE_MNOC] = &srvc_mnoc,
++};
++
++static const struct qcom_icc_desc sm8750_mmss_noc = {
++	.nodes = mmss_noc_nodes,
++	.num_nodes = ARRAY_SIZE(mmss_noc_nodes),
++	.bcms = mmss_noc_bcms,
++	.num_bcms = ARRAY_SIZE(mmss_noc_bcms),
++};
++
++static struct qcom_icc_bcm * const nsp_noc_bcms[] = {
++	&bcm_co0,
++};
++
++static struct qcom_icc_node * const nsp_noc_nodes[] = {
++	[MASTER_CDSP_PROC] = &qnm_nsp,
++	[SLAVE_CDSP_MEM_NOC] = &qns_nsp_gemnoc,
++};
++
++static const struct qcom_icc_desc sm8750_nsp_noc = {
++	.nodes = nsp_noc_nodes,
++	.num_nodes = ARRAY_SIZE(nsp_noc_nodes),
++	.bcms = nsp_noc_bcms,
++	.num_bcms = ARRAY_SIZE(nsp_noc_bcms),
++};
++
++static struct qcom_icc_bcm * const pcie_anoc_bcms[] = {
++	&bcm_sn4,
++};
++
++static struct qcom_icc_node * const pcie_anoc_nodes[] = {
++	[MASTER_PCIE_ANOC_CFG] = &qsm_pcie_anoc_cfg,
++	[MASTER_PCIE_0] = &xm_pcie3,
++	[SLAVE_ANOC_PCIE_GEM_NOC] = &qns_pcie_mem_noc,
++	[SLAVE_SERVICE_PCIE_ANOC] = &srvc_pcie_aggre_noc,
++};
++
++static const struct qcom_icc_desc sm8750_pcie_anoc = {
++	.nodes = pcie_anoc_nodes,
++	.num_nodes = ARRAY_SIZE(pcie_anoc_nodes),
++	.bcms = pcie_anoc_bcms,
++	.num_bcms = ARRAY_SIZE(pcie_anoc_bcms),
++};
++
++static struct qcom_icc_bcm * const system_noc_bcms[] = {
++	&bcm_sn0,
++	&bcm_sn2,
++	&bcm_sn3,
++};
++
++static struct qcom_icc_node * const system_noc_nodes[] = {
++	[MASTER_A1NOC_SNOC] = &qnm_aggre1_noc,
++	[MASTER_A2NOC_SNOC] = &qnm_aggre2_noc,
++	[SLAVE_SNOC_GEM_NOC_SF] = &qns_gemnoc_sf,
++};
++
++static const struct qcom_icc_desc sm8750_system_noc = {
++	.nodes = system_noc_nodes,
++	.num_nodes = ARRAY_SIZE(system_noc_nodes),
++	.bcms = system_noc_bcms,
++	.num_bcms = ARRAY_SIZE(system_noc_bcms),
++};
++
++static const struct udevice_id qnoc_of_match[] = {
++	{ .compatible = "qcom,sm8750-aggre1-noc", .data = (ulong)&sm8750_aggre1_noc },
++	{ .compatible = "qcom,sm8750-aggre2-noc", .data = (ulong)&sm8750_aggre2_noc },
++	{ .compatible = "qcom,sm8750-clk-virt", .data = (ulong)&sm8750_clk_virt },
++	{ .compatible = "qcom,sm8750-config-noc", .data = (ulong)&sm8750_config_noc },
++	{ .compatible = "qcom,sm8750-cnoc-main", .data = (ulong)&sm8750_cnoc_main },
++	{ .compatible = "qcom,sm8750-gem-noc", .data = (ulong)&sm8750_gem_noc },
++	{ .compatible = "qcom,sm8750-lpass-ag-noc", .data = (ulong)&sm8750_lpass_ag_noc },
++	{ .compatible = "qcom,sm8750-lpass-lpiaon-noc", .data = (ulong)&sm8750_lpass_lpiaon_noc },
++	{ .compatible = "qcom,sm8750-lpass-lpicx-noc", .data = (ulong)&sm8750_lpass_lpicx_noc },
++	{ .compatible = "qcom,sm8750-mc-virt", .data = (ulong)&sm8750_mc_virt },
++	{ .compatible = "qcom,sm8750-mmss-noc", .data = (ulong)&sm8750_mmss_noc },
++	{ .compatible = "qcom,sm8750-nsp-noc", .data = (ulong)&sm8750_nsp_noc },
++	{ .compatible = "qcom,sm8750-pcie-anoc", .data = (ulong)&sm8750_pcie_anoc },
++	{ .compatible = "qcom,sm8750-system-noc", .data = (ulong)&sm8750_system_noc },
++	{ }
++};
++
++U_BOOT_DRIVER(qnoc_sm8750) = {
++	.name = "qnoc-sm8750",
++	.id = UCLASS_INTERCONNECT,
++	.of_match = qnoc_of_match,
++	.probe = qcom_icc_rpmh_probe,
++	.bind = qcom_icc_rpmh_bind,
++	.unbind = qcom_icc_rpmh_unbind,
++	.ops = &qcom_icc_rpmh_ops,
++	.plat_auto = sizeof(struct qcom_icc_provider),
++};
+diff --git a/drivers/interconnect/qcom/sm8750.h b/drivers/interconnect/qcom/sm8750.h
+new file mode 100644
+index 00000000..b8ff60ab
+--- /dev/null
++++ b/drivers/interconnect/qcom/sm8750.h
+@@ -0,0 +1,132 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Copyright (c) 2024, Qualcomm Innovation Center, Inc. All rights reserved.
++ */
++
++#ifndef __DRIVERS_INTERCONNECT_QCOM_SM8750_H
++#define __DRIVERS_INTERCONNECT_QCOM_SM8750_H
++
++enum {
++	SM8750_NODE_QHM_QSPI = 1,
++	SM8750_NODE_QHM_QUP1 = 2,
++	SM8750_NODE_QXM_QUP02 = 3,
++	SM8750_NODE_XM_SDC4 = 4,
++	SM8750_NODE_XM_UFS_MEM = 5,
++	SM8750_NODE_XM_USB3_0 = 6,
++	SM8750_NODE_QHM_QDSS_BAM = 7,
++	SM8750_NODE_QHM_QUP2 = 8,
++	SM8750_NODE_QXM_CRYPTO = 9,
++	SM8750_NODE_QXM_IPA = 10,
++	SM8750_NODE_QXM_SOCCP = 11,
++	SM8750_NODE_QXM_SP = 12,
++	SM8750_NODE_XM_QDSS_ETR_0 = 13,
++	SM8750_NODE_XM_QDSS_ETR_1 = 14,
++	SM8750_NODE_XM_SDC2 = 15,
++	SM8750_NODE_QUP0_CORE_MASTER = 16,
++	SM8750_NODE_QUP1_CORE_MASTER = 17,
++	SM8750_NODE_QUP2_CORE_MASTER = 18,
++	SM8750_NODE_QSM_CFG = 19,
++	SM8750_NODE_QNM_GEMNOC_CNOC = 20,
++	SM8750_NODE_QNM_GEMNOC_PCIE = 21,
++	SM8750_NODE_ALM_GPU_TCU = 22,
++	SM8750_NODE_ALM_SYS_TCU = 23,
++	SM8750_NODE_CHM_APPS = 24,
++	SM8750_NODE_QNM_GPU = 25,
++	SM8750_NODE_QNM_LPASS_GEMNOC = 26,
++	SM8750_NODE_QNM_MDSP = 27,
++	SM8750_NODE_QNM_MNOC_HF = 28,
++	SM8750_NODE_QNM_MNOC_SF = 29,
++	SM8750_NODE_QNM_NSP_GEMNOC = 30,
++	SM8750_NODE_QNM_PCIE = 31,
++	SM8750_NODE_QNM_SNOC_SF = 32,
++	SM8750_NODE_QNM_UBWC_P = 33,
++	SM8750_NODE_XM_GIC = 34,
++	SM8750_NODE_QNM_LPIAON_NOC = 35,
++	SM8750_NODE_QNM_LPASS_LPINOC = 36,
++	SM8750_NODE_QNM_LPINOC_DSP_QNS4M = 37,
++	SM8750_NODE_LLCC_MC = 38,
++	SM8750_NODE_QNM_CAMNOC_HF = 39,
++	SM8750_NODE_QNM_CAMNOC_NRT_ICP_SF = 40,
++	SM8750_NODE_QNM_CAMNOC_RT_CDM_SF = 41,
++	SM8750_NODE_QNM_CAMNOC_SF = 42,
++	SM8750_NODE_QNM_MDP = 43,
++	SM8750_NODE_QNM_VAPSS_HCP = 44,
++	SM8750_NODE_QNM_VIDEO_CV_CPU = 45,
++	SM8750_NODE_QNM_VIDEO_EVA = 46,
++	SM8750_NODE_QNM_VIDEO_MVP = 47,
++	SM8750_NODE_QNM_VIDEO_V_CPU = 48,
++	SM8750_NODE_QSM_MNOC_CFG = 49,
++	SM8750_NODE_QNM_NSP = 50,
++	SM8750_NODE_QSM_PCIE_ANOC_CFG = 51,
++	SM8750_NODE_XM_PCIE3 = 52,
++	SM8750_NODE_QNM_AGGRE1_NOC = 53,
++	SM8750_NODE_QNM_AGGRE2_NOC = 54,
++	SM8750_NODE_QNS_A1NOC_SNOC = 55,
++	SM8750_NODE_QNS_A2NOC_SNOC = 56,
++	SM8750_NODE_QUP0_CORE_SLAVE = 57,
++	SM8750_NODE_QUP1_CORE_SLAVE = 58,
++	SM8750_NODE_QUP2_CORE_SLAVE = 59,
++	SM8750_NODE_QHS_AHB2PHY0 = 60,
++	SM8750_NODE_QHS_AHB2PHY1 = 61,
++	SM8750_NODE_QHS_CAMERA_CFG = 62,
++	SM8750_NODE_QHS_CLK_CTL = 63,
++	SM8750_NODE_QHS_CRYPTO0_CFG = 64,
++	SM8750_NODE_QHS_DISPLAY_CFG = 65,
++	SM8750_NODE_QHS_EVA_CFG = 66,
++	SM8750_NODE_QHS_GPUSS_CFG = 67,
++	SM8750_NODE_QHS_I2C = 68,
++	SM8750_NODE_QHS_I3C_IBI0_CFG = 69,
++	SM8750_NODE_QHS_I3C_IBI1_CFG = 70,
++	SM8750_NODE_QHS_IMEM_CFG = 71,
++	SM8750_NODE_QHS_MSS_CFG = 72,
++	SM8750_NODE_QHS_PCIE_CFG = 73,
++	SM8750_NODE_QHS_PRNG = 74,
++	SM8750_NODE_QHS_QDSS_CFG = 75,
++	SM8750_NODE_QHS_QSPI = 76,
++	SM8750_NODE_QHS_QUP02 = 77,
++	SM8750_NODE_QHS_QUP1 = 78,
++	SM8750_NODE_QHS_QUP2 = 79,
++	SM8750_NODE_QHS_SDC2 = 80,
++	SM8750_NODE_QHS_SDC4 = 81,
++	SM8750_NODE_QHS_SPSS_CFG = 82,
++	SM8750_NODE_QHS_TCSR = 83,
++	SM8750_NODE_QHS_TLMM = 84,
++	SM8750_NODE_QHS_UFS_MEM_CFG = 85,
++	SM8750_NODE_QHS_USB3_0 = 86,
++	SM8750_NODE_QHS_VENUS_CFG = 87,
++	SM8750_NODE_QHS_VSENSE_CTRL_CFG = 88,
++	SM8750_NODE_QSS_MNOC_CFG = 89,
++	SM8750_NODE_QSS_PCIE_ANOC_CFG = 90,
++	SM8750_NODE_XS_QDSS_STM = 91,
++	SM8750_NODE_XS_SYS_TCU_CFG = 92,
++	SM8750_NODE_QHS_AOSS = 93,
++	SM8750_NODE_QHS_IPA = 94,
++	SM8750_NODE_QHS_IPC_ROUTER = 95,
++	SM8750_NODE_QHS_SOCCP = 96,
++	SM8750_NODE_QHS_TME_CFG = 97,
++	SM8750_NODE_QNS_APSS = 98,
++	SM8750_NODE_QSS_CFG = 99,
++	SM8750_NODE_QSS_DDRSS_CFG = 100,
++	SM8750_NODE_QXS_BOOT_IMEM = 101,
++	SM8750_NODE_QXS_IMEM = 102,
++	SM8750_NODE_QXS_MODEM_BOOT_IMEM = 103,
++	SM8750_NODE_SRVC_CNOC_MAIN = 104,
++	SM8750_NODE_XS_PCIE = 105,
++	SM8750_NODE_CHS_UBWC_P = 106,
++	SM8750_NODE_QNS_GEM_NOC_CNOC = 107,
++	SM8750_NODE_QNS_LLCC = 108,
++	SM8750_NODE_QNS_PCIE = 109,
++	SM8750_NODE_QNS_LPASS_AG_NOC_GEMNOC = 110,
++	SM8750_NODE_QNS_LPASS_AGGNOC = 111,
++	SM8750_NODE_QNS_LPI_AON_NOC = 112,
++	SM8750_NODE_EBI = 113,
++	SM8750_NODE_QNS_MEM_NOC_HF = 114,
++	SM8750_NODE_QNS_MEM_NOC_SF = 115,
++	SM8750_NODE_SRVC_MNOC = 116,
++	SM8750_NODE_QNS_NSP_GEMNOC = 117,
++	SM8750_NODE_QNS_PCIE_MEM_NOC = 118,
++	SM8750_NODE_SRVC_PCIE_AGGRE_NOC = 119,
++	SM8750_NODE_QNS_GEMNOC_SF = 120,
++};
++
++#endif /* __DRIVERS_INTERCONNECT_QCOM_SM8750_H */
+
 -- 
-2.34.1
+2.56.1
+
 
