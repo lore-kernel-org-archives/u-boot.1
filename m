@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E366606A33E
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 08:55:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5FD6606A338
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 08:55:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZSMCENaE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgQDfuKR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Klvw8I1W;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+wVIBWm
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5A3AC60884;
-	Thu, 17 Dec 2026 08:55:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C396940EF4;
+	Thu, 17 Dec 2026 08:55:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EfKuwWqA7Sn6; Thu, 17 Dec 2026 08:55:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A7D4060B72
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797497726;
-	b=DQIkG+kWZI4wcQ1/7HhYVq57so+AeAdwBXAMrCXXZWFzikfcI2g0lFivt/HJEva3N7er
-	 CT6GSeG+IdFNzdd7Z8oInCaJgKK0DjSddb4Gq2zYurX8vh7oE/CJA0KcXwHMhLbXg5oH1
-	 oskXsCCJP6C+ruw42vQuKHHr5uCMrBW+CbVpUJGgCSFKFtKDuDEvg+1NmmvgoU/7H1Qea
-	 uBqaysE30MC6pKKKR1flE7LAdRXR8UZLfvbFpSR40kbl6S+ckAmFwojUKvjdlt1xGT+gS
-	 YdiyINh9pR0UqFpGleWu6aPrVybCxREf+GqQA3EviUStgUjfqijbojPmCKmcrKOJiQQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id qZc1ucHIbXbg; Thu, 17 Dec 2026 08:55:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2EEB740FA9
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797497733;
+	b=gXCT/h3hYM2RgTJudB6wlGrgnENZdIpIhs8INr5H3duoOz2tayo40ulYl+N90KyPZG9u
+	 uUjdtIDCM2nmBp6Ny4VfL/vAGcnVEtzUXrxxZRv5GyOO0M5LftXGpI4ggv9huIo/GD7wl
+	 Y/bwldr/auEowR8yR7Ua2OY5RLkvAiflEQ5Iwv9MH5WeCqUDYRvu9iZr10YhIl08FRkKQ
+	 0sFHSxVIW22cPieFcvTl+NEFBDwWBXGsiMMcsQtzFttJmrUmVrm8SGAkO6TejmS8vmy8H
+	 tbw8xoyFGYCXSXmezSd1JukvLva//iQvazDpNARplxu7Dm/nt/r0Tw2NeLQwNHNlloA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797497726;
+	c=relaxed/relaxed; t=1797497733;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,77 +32,77 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=dzsIRrxcpZOEPcGWyaRQznQhJNImAajHFg8ynuzjhus=;
-	b=TjOhVW1uCgmvaQdMzpV4U4C5hd9RgVz15iBuVEWH8GYVifyCfnEatxswx9BSnGdwbOPP
-	 GEmb9EkswdjLHSAs6hpwN+eE5NcJQYXV64bzrVxQbtgnVivUrc2VQL/XUhNzo09oW1Kpf
-	 0wX0FIVf4qaXBzxmhSneymhFzAVpH+P5e8heKfHPmzS0Vu5RnsIV+qcU8VOFw38jqv4sB
-	 +7z7HPFwROBPGgIopEoQhwYNPjaKKuRxWFGOzKfqhU1X7RyKtUkPDv3jk1UEhaEZ0R+CG
-	 OcER2t354bo6Wb1zLLsCcXWcXWp+isi8rZlNFZh5/StVV5JJb66Y39gg3KOZJ3qCbFw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=YfKZHANactE7djnX/OFoTDgjewCXOt1yPUZiuUYJdM0=;
+	b=PCnOAWeZGQzpt4CCZGBv1z8hvriWS8zmSUufA3ipl3BZ1MUQp+qEkPiacG5HOPSEBMGQ
+	 GbiN9mX3DMszYPOG1yKVNa+/V79hrODjlO0+duLCv0iyAQ1DFknYjjfnGbzfZR+6p5Bfc
+	 mZstqPisQg6GBqUbNgfA0XX4/1EWff5pRF8S55OMnW/2F0zit1F1TZN+0JnUm2S2b6UII
+	 TG30W3mnfR6gfcv6sw1dSazAYIbeaV6KB7LLShjuzRwCUAzRv7cBKGj3Z/FuwH+WG1017
+	 rgcvy11J0x86RVhMI+t0mXIKzAkI7vgIl/XdzSYNhl0YkIjBJorIBtzmVBq+gObzV1Q==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+wVIBWm;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797497726;
-	bh=dzsIRrxcpZOEPcGWyaRQznQhJNImAajHFg8ynuzjhus=;
+	d=lists.u-boot-project.org; s=default; t=1797497733;
+	bh=YfKZHANactE7djnX/OFoTDgjewCXOt1yPUZiuUYJdM0=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZSMCENaEnFEJc4KUHO/ZKCPvz1t+HeX/hWfretmkbWMA+evjhRqx/QIvKKqKJsK1r
-	 WxUOy40PBZP8J0kxFncM/msZpoXicZ5wGgSgKl5Z3stPIDostsl8TKBoWIqpNqQ+O2
-	 ud9m31t39Ng0/R0imzYS9eEE6k/nBkNLgFAvpcWCe2F1Y5d61c9WAQpP29xu4YFD5k
-	 h28PiR01oPYAEfJOT1gqgI6yvnf/sG7f9vgBBAmlIbxtWP42V1nBy8eLKnYexhAH5w
-	 QTi9Oxo0uGZI0t1oIa2P/4iIOysSZsvWDUg4Riyo19LFc6S/XYjtPq3E0NZQUDMBau
-	 rOhKJbr/KWiJA==
+	b=Klvw8I1W3ClTcpJTKbagqVe4+8QKiVOJqSH2jxpBpAQvQjqMZFRBEIl+87wLxZBNW
+	 6DChDsS/4LFHI7o7WvMA0LJdguuqXP1GAGlXsAyp5XpUA2SDhVD0kXKrc/TR2FIYF+
+	 Z7CKARd45WMF4pgVUQ6yGGKRKdwtuNPVzDMhPczoWQKgVmX76fQeEy0xSkJUHm9t6p
+	 JnyjBiIxQkW1Y/AmmJ18NnbUSRr4jKoSS+Rfm9+6bgPAa1LBWOJh0L41d9EjmayTkl
+	 EL2yHyvKjP8BB2LDayC57n6D23isv9KKnKym/QesZUjnpBtGg5efR4jmhxcLm7jom5
+	 20TY5nvwReatg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A7D4060B72;
-	Thu, 17 Dec 2026 08:55:26 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 159AF1A6
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2EEB740FA9;
+	Thu, 17 Dec 2026 08:55:33 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7C5771A6
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EF8DE406E7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:24 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6E40A40FA9
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7bY3Us6yFYqS for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 08:55:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1BFFA4067E
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=sumit.garg@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0TkTK1U6RVY3 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 08:55:32 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BE5F140EF4
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org; envelope-from=sumit.garg@kernel.org;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=lgQDfuKR
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1BFFA4067E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:23 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=B+wVIBWm
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id BE5F140EF4
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 08:55:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1065F61562;
+ by sea.source.kernel.org (Postfix) with ESMTP id 1D74145B32;
+ Thu, 17 Dec 2026 08:55:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 659D51F00936;
  Thu, 17 Dec 2026 08:55:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 262DF1F01564;
- Thu, 17 Dec 2026 08:55:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797497722;
- bh=dzsIRrxcpZOEPcGWyaRQznQhJNImAajHFg8ynuzjhus=;
+ s=k20260515; t=1797497731;
+ bh=YfKZHANactE7djnX/OFoTDgjewCXOt1yPUZiuUYJdM0=;
  h=Subject:From:To:Cc:In-Reply-To:References:Date;
- b=lgQDfuKRw7XTuvheJvUR6CReJ0FPXNDpdOFsEX/1LYLp6Ca6craez71FfaijtmdsC
- +Dq6O5IVYulkwi0kuasWt7JF/ebZzrmcYHM/SmLZzEEvPikuN45XQfpv40SSywZYKE
- 3CxsKDBe5pB6WJDO+e3oc+isl58eiok9wPsK/6gMrbXAmi6eeauFDcyrCS2owGlVZg
- 2FeCfmTjGF/+wLDEyY3DkpfiuoP4iJdfHrbiREldXH1Cl+kl1cPf0uXINRUhe1moQF
- h2TbRHViOzaF+fcbs5qYg7EYs8Zmk+Xy9clTlrrFBFTIimbqRHSyRkIlR59MzsSOxB
- gGqra2IqMx9eQ==
+ b=B+wVIBWmpz3UOGa/fS5WYfA2/OclhgP73Xx5SYCeovaii92ULUgqWE1r5b4tD6Z2n
+ jEmYs2XtQPeSWFpV+0FYGRxf9aav6ENYxhdCUitHkdokeff8bSJzunXkEWxA8uzrDk
+ SUFEkAZTcoGi+/cuZ2Rau0G5EPD12jQe7MwR9heuZ9c4vCGHvN+nloc7B2jqnRs9Vi
+ kuYiy4FbFB3FKVOncoKLXPc6kaw+K4RxeYy2O7QXw8rKROOXIxafJa0e8imGs2ORLJ
+ nAi/985pyYOPm0w4hi44LM70FdS4dcMFM0OBXfHS08NW8FTELYK0B2mhFUZWugOSrX
+ cM6ZiIugTQR6A==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 09/14] mach-snapdragon: use the EDL USB IDs for
- Firehose
+Subject: Re: [PATCH 10/14] configs: qcom: enable the firehose command
 From: Sumit Garg <sumit.garg@kernel.org>
 To: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
 Cc: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>, 
@@ -125,19 +125,19 @@ Cc: u-boot@lists.u-boot-project.org, Sumit Garg <sumit.garg@kernel.org>,
  Daniel Golle <daniel@makrotopia.org>, 
  Rasmus Villemoes <rv@rasmusvillemoes.dk>, 
  Dario Binacchi <dario.binacchi@amarulasolutions.com>
-In-Reply-To: <20261106-firehose-v1-v1-9-e7591c12fc65@oss.qualcomm.com>
+In-Reply-To: <20261106-firehose-v1-v1-10-e7591c12fc65@oss.qualcomm.com>
 References: <20261106-firehose-v1-v1-0-e7591c12fc65@oss.qualcomm.com>
- <20261106-firehose-v1-v1-9-e7591c12fc65@oss.qualcomm.com>
+ <20261106-firehose-v1-v1-10-e7591c12fc65@oss.qualcomm.com>
 Date: Thu, 17 Dec 2026 14:25:11 +0530
-Message-Id: <179749771127.26825.1102454389786932162.b4-review@b4>
+Message-Id: <179749771127.26825.1361968161511264437.b4-review@b4>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1435;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=247;
  i=sumit.garg@oss.qualcomm.com; h=from:subject:message-id;
- bh=jzFvQcMr1PiJVQoukulYvlS8kvN+Y6xzwnRMYwW2fKg=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVFxfVpkexG37cvqjkxjuvm9omj9c/3NgxYc9v13VX+
- B9OvKu7vKOUhUGMi0FWTJEl9eu3aduE/tWGWp3ggZnDygQyhIGLUwAm8nAqw38nrryOe80X7I6v
- 1HdeqhTtyjxrlsCFOHGniUmsUyZ+K3vE8D/k2vpnB4r/LWtqn6HMsewT5zT+jZLN2e+2yJfenRX
- Jas8JAA==
+ bh=hJx+IRP+OVFtRMZc3kTEwN6mk+XwlbLOKZ7Hrs2LWqk=;
+ b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVFxfNP7fKdp7N69tJK8+G1brO2Xh1TVroYjurbK5jx
+ zzWiOc5d5SyMIhxMciKKbKkfv02bZvQv9pQqxM8MHNYmUCGMHBxCsBE9vsy/E+zezLhlXzHm2l7
+ RJsnrnNfbSmopajyaivzPZeJpx9PZ9di+CvK3225rsVd/dNH+/LN3w/JT6+pSlryYmejjv0Wxic
+ m8xkB
 X-Developer-Key: i=sumit.garg@oss.qualcomm.com; a=openpgp;
  fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -149,49 +149,19 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> qdl only probes Qualcomm device VID:PID. Enumerate the Firehose gadget as
-> 05c6:9008, the EDL ID, and keep the configured IDs for the others.
+> Build the Firehose function and command for Qualcomm boards.
 > 
 > Signed-off-by: Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>
->
-> diff --git a/arch/arm/mach-snapdragon/board.c b/arch/arm/mach-snapdragon/board.c
-> index 2569f875a8a..99c8ae112da 100644
-> --- a/arch/arm/mach-snapdragon/board.c
-> +++ b/arch/arm/mach-snapdragon/board.c
-> @@ -11,9 +11,11 @@
->  #define pr_fmt(fmt) "QCOM: " fmt
->  
->  #include <asm/psci.h>
-> +#include <asm/unaligned.h>
->  #include <dm/ofnode.h>
->  #include <env.h>
->  #include <fdt_support.h>
-> +#include <g_dnl.h>
->  #include <init.h>
->  #include <linux/arm-smccc.h>
->  #include <linux/errno.h>
-> @@ -224,6 +226,27 @@ void qcom_set_serialno(void)
->  		env_set("serial#", serial);
->  }
->  
-> +#if IS_ENABLED(CONFIG_USB_FUNCTION_FIREHOSE)
-> +/* Firehose host tools look for the Emergency Download (EDL) device IDs */
-> +#define QCOM_EDL_VENDOR_NUM	0x05c6
-> +#define QCOM_EDL_PRODUCT_NUM	0x9008
-> +
-> +int g_dnl_bind_fixup(struct usb_device_descriptor *dev, const char *name)
 
-Since the host tools only probe the EDL IDs anyway, shouldn't the Firehose function
-rather set these itself? That would avoid overriding the weak g_dnl_bind_fixup() for
-every Snapdragon board here and would work for other platforms using Firehose too.
+Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 
 -Sumit
 
