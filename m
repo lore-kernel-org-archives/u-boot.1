@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7533B606A32F
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 765E4606A32D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 22:26:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=pFNFp3KI;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fZNqLPGG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bWnET2WX;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AEfnD+qT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4305061018;
-	Thu, 17 Dec 2026 22:26:29 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 544246100B;
+	Thu, 17 Dec 2026 22:26:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KAGNdPVNWG37; Thu, 17 Dec 2026 22:26:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6E28960FA4
+ id YmhaZpdjSqEJ; Thu, 17 Dec 2026 22:26:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3CEC26100F
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546386;
-	b=i7YLdaYBmqwStmNGyGC/c4TxlWHZtQtlR8q0FmvQCRdj7S2J045BBdcCYLn3jSLn/F/V
-	 OwBGzA8VJtKNgvx9xx1LFZfXVO6yRulV1gBiOYNkEMVsxc5oXuBGtWOUKbXXAVA/vjsYF
-	 QSfuPDSsJVrpjBYAoo/ALShJHXUaDWUbaWNG7yR/1A6EWBpYrYaVHG7ctqUuy7ll6MZMK
-	 jy7CLyjRfX3rrZCK73t6qsHRISt5DqY5sYXzHiZfCM6VVfj/KpoP3GQMDb+CMZiVLk7EY
-	 K8+Xl+HGW9lOrFXOamdeLEP2Cl6oAI2RQTyqtj0vxoVSGNput/pWiR4KFbtxtHvMtxw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797546390;
+	b=AyqoV0RuaE/VsQTZddxc+2Do6Nz1XiqGBlZ8HtteUL5qgL4bKwhUuUrL0gYBS+sz0FW2
+	 sGv1F9bSOKXoQYuZz0o1tqIGQEiWvcuZWjol8AKLqH/QvKLe/SjJ9hiIwrN7z3Y7mKRuw
+	 QkXlyFxUMuDEsXFLVHGqY6VV/KK+KytsT6bqiMDKMpuhTSG/Xf4JhEC4/4rUU2vKbx8sR
+	 Quk6gGbbpVomXCYK+YpL50R/a8Q8DFjjL7CysqPUacvshovJld70THPNGBZ9MqqulG+Yl
+	 ZU6AEsiFDfspNv8W8/IHnqJVzoKnApgE34AojwOIVZQGZg56Nns6aLhLBci3WVJFp4A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797546386;
+	c=relaxed/relaxed; t=1797546390;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,110 +32,110 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=z72D1XOv7AWBgQE19FF0nL4pMOv5A9VwafPbXbR1moU=;
-	b=j7TMEavhovDtNIxrCVKL/O8cRdcLC+VbJ2oHQjPAKcrSUuerNNEmOsz2Fs1NDsUU2nil
-	 ksrLjE+PvVyavsEFUaauPYlBaENbIm9gM7Ga11okYIVrEBUAY1dGER3jtjzbNxYQGqKgZ
-	 W+eLGaygMZiRHep5MVo/sdRZovodfC3oq4/T1WhPABtnsOv/AdHyRzdwF2u+/QyE/ssjf
-	 QSPcTKbNwplhGi33uP5A63gq5w8dFPZutRX/1ZV7Vra634SbAIHCVMfAtO/rl60SJGeYt
-	 f1PUVt/mX8UUbsl/WI/5l04o6N7Bwk7Wu6ru32b1Swbg8tIreedsWZ7Rif5E+U3DvhQ==
+	bh=iXPoa7Pnk90GqudEu6WfHU7BLLDsXE2WdyoGaIRQrOE=;
+	b=TzZSPMJXeC4MIabC1QR3EsQKyRnbq8gXa389Ox7RqQ5snsi2RUAFZVotpbp3m6UATfrT
+	 qexEdzMczw0HMqWOKb4g29SR6cirIlAZH9rUktJJCJHLA7bu9dWzG0Tq8zoXfWWJBJHmR
+	 HqkegqGk8KFM+6meKixFcW27uiET2PB3TLrvl/RAGAajkP5A1vn4xXpwwfTe5lqG37BsR
+	 A2FGZwxZMV1gIrz3f9M608B1Igs2Q26UfJ14p4EXNXDBWWRPEtUmxDJKjfNWmc3o8GuZp
+	 akzZ5jvxTzzkoo0nNDfohA7rS6/Rf4yC2g3i3gbql5LdxLOi8Bfmd1p72Ozsz1dU4Pw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797546386;
-	bh=z72D1XOv7AWBgQE19FF0nL4pMOv5A9VwafPbXbR1moU=;
+	d=lists.u-boot-project.org; s=default; t=1797546390;
+	bh=iXPoa7Pnk90GqudEu6WfHU7BLLDsXE2WdyoGaIRQrOE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pFNFp3KIj8Wt1hwmwARzmezOKiYbIktVTKn7Ei2ASATcu3oxXxtQC9fsVDv2VjQNo
-	 KF46kyU7Jl+Wo9uHRx2G4quXwpfvrl6au9vhVYhKCqTh6+47TnYDs3s8rzEgHfMTXY
-	 acp29KFMTQ+3K5Kg9FZYGD6AC3riqnoHPhxt6Af5YLz3e35HtDjSkWNY2jzpHik53F
-	 SpgAzDZllo4FKTsNlPZ97g8kF1WQ47yKR/RRsrYd10uJg8uvGlQ/YFZRjRWVmdWre0
-	 5Y9WEr30q7SGTYa7F6Uft/BRy/ZEh+/9rGJEJjSs0KBehlPGRj98j9oD76wxoJj8mK
-	 5Teqm8YaGaxhA==
+	b=bWnET2WXeE9dWT6Ijl5JqcuAueew9XBR8GuTLigfZrQzvU4VXNue9yGBhsqa5aFoR
+	 3YS0vcAjwL9yvbeXXXvkOuxC4lwB1mM7iRBQn6YT12P/aH+F+qFiVnKegBTLg3V3PP
+	 /OXcPp9BzhyoDsX+O+x6BcQDXEZBE3mJrkVE1/xDudmXkr+HBY624fTTtmmFnEM4G6
+	 JUKNQ2X3amg0ABrZ7Df9OAJcZk89rDw3JBpLJYtvPNPam83hp/wBRg83ESvQxkS5yy
+	 jEPUoQF4jpzCWOefYk0SWx49XlG0DvDV2ll8O/w2xR0bc41SA6BAyj5pEpzo0T3ztp
+	 qBHorZoYEopQQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6E28960FA4;
-	Thu, 17 Dec 2026 22:26:26 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id BD76943D
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:24 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3CEC26100F;
+	Thu, 17 Dec 2026 22:26:30 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 1892643D
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:29 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AF90E822C0
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:24 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 151D7402AE
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BSJy3IHhwL8Q for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 22:26:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C855882272
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::734"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 06r2rTDLEVTn for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 22:26:28 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2CCD940286
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::72a"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::734; helo=mail-qk1-x734.google.com;
+ client-ip=2607:f8b0:4864:20::72a; helo=mail-qk1-x72a.google.com;
  envelope-from=raymondmaoca@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=fZNqLPGG
-Received: from mail-qk1-x734.google.com (mail-qk1-x734.google.com
- [IPv6:2607:f8b0:4864:20::734])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C855882272
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:23 +0000 (UTC)
-Received: by mail-qk1-x734.google.com with SMTP id
- af79cd13be357-93f20c3aaa5so107675585a.2
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:23 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=AEfnD+qT
+Received: from mail-qk1-x72a.google.com (mail-qk1-x72a.google.com
+ [IPv6:2607:f8b0:4864:20::72a])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 2CCD940286
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 22:26:27 +0000 (UTC)
+Received: by mail-qk1-x72a.google.com with SMTP id
+ af79cd13be357-94a7abed56aso127671985a.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 14:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797546382; x=1798151182;
+ d=gmail.com; s=20260707; t=1797546387; x=1798151187;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=z72D1XOv7AWBgQE19FF0nL4pMOv5A9VwafPbXbR1moU=;
- b=fZNqLPGGUcIiD99LEz8FlLsLPD0yBX+h3PYITe4VdeO7uIqDG74fZng4cA8ZScF/JQ
- PmIZnIp9s2Y0c/FS35qEISbaeYOsE55O4KgxCpJvq+dMiyouxT+hpvYgpqEwGiWjPnH1
- s3SdGm34asKdop5An1BvjRCPPE0vcvAmPIBZzpC4WTtl0Cu+egRgJb4FTo68tyrhksR2
- trCCyws0sQE+lAprqbNlrb1TU7nwU0p+SS1++Yh0m3DDdkXQj9gpJCAlW1bvjwK1QP/f
- HcDIolB8aLJ5BmM4VwDuw4kdp63ox+q9ZABUaV3KLrocxNI2tmspiat3zhXHm/MVycOL
- GDPQ==
+ bh=iXPoa7Pnk90GqudEu6WfHU7BLLDsXE2WdyoGaIRQrOE=;
+ b=AEfnD+qTCMVJaGMv5bzd7LUdN+G07whz8xD/suHqIBG+n7F9vpUWxonwmsMTViZoQO
+ RHjtCiAhd2TiDwuj8TNm12/8bYKxFHWF3NZQ+SgDMoL40UryaxETk72lsHE5wob4d2wk
+ 91E9vBMaVP0uRe7rdCZ8KyCD1884XWdMN7dCujIjCx9rdUEC72yYUCtdFoYxuCpxeu0a
+ 2gQ6BfWIqNf759/LtNJMkh7LsFfMxDS9mjkT4jA/o+J0Yv2kwNPvqlzoAfKOYlFO9nL9
+ 2EI59udmGB1vxKvrCfmVo7zisKIfgZGjTdycwxWCF/N3K5P6vP8WIuSiQMraH6pB0bG+
+ XXpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797546382; x=1798151182;
+ d=1e100.net; s=20260707; t=1797546387; x=1798151187;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=z72D1XOv7AWBgQE19FF0nL4pMOv5A9VwafPbXbR1moU=;
- b=RIdY4B5OblDy/Odfie0kLl9+bNupUHv/8lNjX4jnxgvjIDSTRMpp15OgjmQirkTntc
- bBwxyEBxL3etjAa3BawDEskbcfK7adCsQ+chd91YPe1RiVvgDqRCVpzqHuwB9DjnJsFu
- YCAAw3bV4KtKs6OFgpPiM+maLwZSEytwd0tyDtIlszEIYgxk8xA8trn7wa07jL8ckvQA
- uIX0+pkPLwKrNnSjOz32j6K1e+zx63hSspu9heGqEQ5sEVIOS2z3Mz1F7Lw13uGAO3nN
- ch5gaThvW8ygffwIoEiyd2I1eB0Tt8wmPFJ5RKaeR9Ir2HRoenCJeBjKNySoja9GXo4+
- ZDOA==
-X-Gm-Message-State: AB4q+uFSjEPmSDP2VS5q5GqRVHc8GPj10hJH9DYKc/iNfz5PAhbkaRv0
- wsoGNwSC/hd99//PEYWLOZpRxWuray3nJ0blSWJ7fDlFszq+lLTN/JNAB4SHHw==
-X-Gm-Gg: AZFdTZeUr4XQknd0oxeEv57QFiu4bXug9UWLp0hUA2U2wTf5aj0AqYgNOc1HXd2QmRS
- SEbY7FQ8kMzJtTHtPC+2YY8gtz/g/TbSGF8Sk83xFAdN2MgQRBtI26MSvIxBe1deu6sMSk8iGYd
- Fy+FyCj2HNsWZydL6sGtgUkQUz4QijonKfVdrdo2tETKB6P909JfJg3bs49P4T079LmRD+FjQqB
- 2O3FLxIScWM+T/iugRKGJGOI1RuBBi2B/m9Ia2hpFZAjS6EHYkuGWFALQ9MazA9i0FDafWgbSII
- 1TstX6QQLIZrzf1P02psVzYr1qhiPRerP1EXewk+LppESD8yL6eoJJRD4kor1SV6Mceg72hVpYJ
- rbNtaw6pvVDSVwck4eEl1RMiDc7jKNRqsKd8M4Y+Iz9MvZ+QU705ushb/leTiFHppwaDdIra/F0
- 6aaNoDMx7PtNJZSNTF6xOs0ksh1d1RjMK/tVjBseUIhW3O+A+0S19lB993k85YiuOD+zYRY8wcJ
- nQ2G5gctC/TPgK8BFPJozt7rwTvf3OVZuIm9SwQpBLG22I4jEtyx++nQbFnrMazeo9g7ernnTxF
- +ubzuTPY2KkPOsvUVfBE3tehcXMnPNfm7GCNwJ2HKeaUWjuF90pazThXMsbyMXRiJcLKAQ==
-X-Received: by 2002:a05:620a:241b:20b0:949:686f:6267 with SMTP id
- af79cd13be357-94f1394365cmr453532785a.76.1797546382452; 
- Thu, 17 Dec 2026 14:26:22 -0800 (PST)
+ bh=iXPoa7Pnk90GqudEu6WfHU7BLLDsXE2WdyoGaIRQrOE=;
+ b=Nt1s80qpUswK9Z/TXxJrGiSXpeI4vjHyUozsMCRa8m6wpl7FHo+e67QRoT1xrBGKVG
+ BKLjqCghlO7cmbJLgaF67E5Zgf+HvgZMrXYvuqfMeWPi3gjWBwgwJmM7FyywcB1vEhMm
+ vLim2N5r1nr//HiG97AY2LWJ/vxm1cnGzGBpEyQk5kR0RMY7g15z3D+E5ErOERJVBBEG
+ emaWM7qyi8coyNRRhGZ47cRIDQbCmkHdFYXgKsnaXxJAwZSkEPY3C9qqD09QQjdYrXBr
+ X2k3OHLyRvblC/tfk8KhoTBCVRCNnWJN6KhfRTch14coeh8cMLnkcIG2zDXani6+TDLY
+ 3j+w==
+X-Gm-Message-State: AB4q+uGX5HXPXyBXL28PbJaeMDy84KwzcqXGufN1mghAWXzx9cQh1wc9
+ K+GScFvkstDPb3dOfI1okHy9H2pQsNST9CVNHwRaYMwZOV/WUwBDWkV8SSw7hQ==
+X-Gm-Gg: AZFdTZcht8zHM/XXKUZ6DVWj4hTKx4eww9xFzhaKKQmxkJBDYZOFleyf0yC9Ahdj2UW
+ 1/jFnb2dQTrHI/VrQCAR34U/b/tEy3N1Xw9cE4JLH/BNONFoSgA0rOcpXPxoDwB/13ZDl2n0Fhy
+ mHpF0VEjHGdSBLAY5pS8AgHJen1jz2srd4eXVqmp5YBNQ7HqINQg6EkFAg90L6DyQz3evGRgt1Q
+ Umamq4Cb1G5M4lWmiAc8Qcqul2MIpCCsm7hQ09QgwdHsKcdIJ0c/gWcB4RWHsSHuQBf3anBghVr
+ sw93rr3pXsh/JthbRwOtjcQ5zV1t7FGObsBvTig94Dcb4LWeAprICCtozHw1ly0U2gtxAY7et5E
+ wOhxS5ES5XSHInii4gndz4+QUFpVHkDu956jB36+yyGcx1ZNJosgTiytdFjspwkk1B22sWs3uNq
+ MiGpMmb9WJkUsXTzJ/QPE/T4+sfmMFH4KugeuHFf+ElIwpvVxhxRwCcKmUL19vNEq3jcbyrUPPC
+ E9PSuk5SQZ3UD6tyQEdgANK9ScIUc49omZemwMgw7mj2jMgn8qx2C34UlRTapEoUt9l9wNhAtRs
+ UlsOqrGxevbUo4GKD1sPxgidostrl17sZ3sFjZwCLJZnRC4jjJ4LAmEYoBFIDcF6wJSXzg==
+X-Received: by 2002:a05:620a:540e:20b0:94c:8eb6:d52d with SMTP id
+ af79cd13be357-94f11ff6e9emr503387485a.14.1797546386617; 
+ Thu, 17 Dec 2026 14:26:26 -0800 (PST)
 Received: from ubuntu.localdomain ([65.95.109.35])
  by smtp.gmail.com with ESMTPSA id
- af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.21
+ af79cd13be357-94d82361c3csm464831585a.39.2026.12.17.14.26.25
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 14:26:22 -0800 (PST)
+ Thu, 17 Dec 2026 14:26:26 -0800 (PST)
 From: Raymond Mao <raymondmaoca@gmail.com>
 To: u-boot@lists.u-boot-project.org
-Cc: Raymond Mao <raymondmaoca@gmail.com>,
-	Tom Rini <trini@konsulko.com>
-Subject: [PATCH 10/25] mbedtls: Use PSA MAC and key derivation for SHA-256
-Date: Thu, 17 Dec 2026 17:24:07 -0500
-Message-Id: <20261217222424.834621-11-raymondmaoca@gmail.com>
+Cc: Raymond Mao <raymondmaoca@gmail.com>, Tom Rini <trini@konsulko.com>,
+ Philippe Reynes <philippe.reynes@softathome.com>
+Subject: [PATCH 11/25] ecdsa: Verify raw ECDSA signatures with PSA Crypto
+Date: Thu, 17 Dec 2026 17:24:08 -0500
+Message-Id: <20261217222424.834621-12-raymondmaoca@gmail.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261217222424.834621-1-raymondmaoca@gmail.com>
 References: <20261217222424.834621-1-raymondmaoca@gmail.com>
@@ -159,110 +159,244 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Import a transient HMAC key with sign-message usage and destroy it
-after computing the MAC. Preserve the empty-key case using an
-equivalent zero-padded key.
+Replace direct access to the ECP group and MPI fields with a
+transient PSA public key. Encode the coordinates as an uncompressed
+SEC1 point and pass the raw r and s values to psa_verify_hash().
 
-Feed salt, secret and info to a PSA HKDF operation in order. Check
-signed lengths before conversion and abort the operation on exit.
+Match the curve name and size, including the OpenSSL prime256v1
+alias. Restrict the key to verification with the selected digest
+and release it after use.
 
 Signed-off-by: Raymond Mao <raymondmaoca@gmail.com>
 ---
- lib/mbedtls/sha256.c | 64 +++++++++++++++++++++++++++++++-------------
- 1 file changed, 45 insertions(+), 19 deletions(-)
+ lib/mbedtls/ecdsa.c | 203 +++++++++++++++-----------------------------
+ 1 file changed, 70 insertions(+), 133 deletions(-)
 
-diff --git a/lib/mbedtls/sha256.c b/lib/mbedtls/sha256.c
-index 9826e52977a..76e50ff0da3 100644
---- a/lib/mbedtls/sha256.c
-+++ b/lib/mbedtls/sha256.c
-@@ -11,12 +11,6 @@
- #include <u-boot/sha256.h>
- #include "hash.h"
+diff --git a/lib/mbedtls/ecdsa.c b/lib/mbedtls/ecdsa.c
+index ca4e572e638..faf440ac607 100644
+--- a/lib/mbedtls/ecdsa.c
++++ b/lib/mbedtls/ecdsa.c
+@@ -3,150 +3,87 @@
+  * Copyright (C) 2026 Philippe Reynes <philippe.reynes@softathome.com>
+  */
  
--#include <mbedtls/md.h>
+-#include <log.h>
++#include <linux/kernel.h>
+ #include <linux/errno.h>
+ #include <linux/string.h>
+ #include <linux/types.h>
+ 
+ #include <crypto/internal/ecdsa.h>
 -
--#if CONFIG_IS_ENABLED(HKDF_MBEDTLS)
--#include <mbedtls/hkdf.h>
--#endif
+-#include "mbedtls_options.h" /* required to access private fields */
+-#include <mbedtls/ecdsa.h>
+-#include <mbedtls/ecp.h>
 -
- const u8 sha256_der_prefix[SHA256_DER_LEN] = {
- 	0x30, 0x31, 0x30, 0x0d, 0x06, 0x09, 0x60, 0x86,
- 	0x48, 0x01, 0x65, 0x03, 0x04, 0x02, 0x01, 0x05,
-@@ -43,13 +37,32 @@ int sha256_hmac(const unsigned char *key, int keylen,
- 		const unsigned char *input, unsigned int ilen,
- 		unsigned char *output)
- {
--	const mbedtls_md_info_t *md;
-+	psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
-+	psa_algorithm_t alg = PSA_ALG_HMAC(PSA_ALG_SHA_256);
-+	mbedtls_svc_key_id_t id;
-+	psa_status_t ret, cleanup;
-+	size_t len;
-+	u8 zero = 0;
+-static mbedtls_ecp_group_id ecdsa_search_group_id(const char *curve_name)
+-{
+-	mbedtls_ecp_group_id grp_id = MBEDTLS_ECP_DP_NONE;
+-	const mbedtls_ecp_curve_info *info;
+-
+-	if (!curve_name)
+-		return MBEDTLS_ECP_DP_NONE;
+-
+-	/*
+-	 * This curve name is read in the FIT metadata.
+-	 * When this FIT metadata are filled by mkimage (or binman),
+-	 * the curve name is the alias/name provided by OpenSSL.
+-	 * And for secp256r1, OpenSSL uses the alias prime256v1.
+-	 * So here, we have to manage this OpenSSL alias.
+-	 */
+-	if (!strcmp(curve_name, "prime256v1"))
+-		return MBEDTLS_ECP_DP_SECP256R1;
+-
+-	info = mbedtls_ecp_curve_list();
+-	while (info && info->name) {
+-		if (!strcmp(curve_name, info->name)) {
+-			grp_id = info->grp_id;
+-			break;
+-		}
+-		info++;
+-	}
+-
+-	return grp_id;
+-}
++#include <psa/crypto.h>
 +
-+	if (keylen < 0)
-+		return -EINVAL;
-+	ret = psa_crypto_init();
-+	if (ret)
-+		return ret;
++static const struct {
++	const char *name;
++	unsigned int bits;
++	psa_ecc_family_t family;
++} curves[] = {
++	{ "prime256v1", 256, PSA_ECC_FAMILY_SECP_R1 },
++	{ "secp256r1", 256, PSA_ECC_FAMILY_SECP_R1 },
++	{ "secp384r1", 384, PSA_ECC_FAMILY_SECP_R1 },
++	{ "secp521r1", 521, PSA_ECC_FAMILY_SECP_R1 },
++	{ "secp256k1", 256, PSA_ECC_FAMILY_SECP_K1 },
++	{ "brainpoolP256r1", 256, PSA_ECC_FAMILY_BRAINPOOL_P_R1 },
++	{ "brainpoolP384r1", 384, PSA_ECC_FAMILY_BRAINPOOL_P_R1 },
++	{ "brainpoolP512r1", 512, PSA_ECC_FAMILY_BRAINPOOL_P_R1 },
++};
  
--	md = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
--	if (!md)
--		return MBEDTLS_ERR_MD_FEATURE_UNAVAILABLE;
-+	/* An empty HMAC key and a single zero byte pad to the same block. */
-+	psa_set_key_type(&attr, PSA_KEY_TYPE_HMAC);
-+	psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_SIGN_MESSAGE);
-+	psa_set_key_algorithm(&attr, alg);
-+	ret = psa_import_key(&attr, keylen ? key : &zero, keylen ?: 1, &id);
-+	if (ret)
-+		return ret;
-+	ret = psa_mac_compute(id, alg, input, ilen, output, SHA256_SUM_LEN, &len);
-+	cleanup = psa_destroy_key(id);
-+	if (!ret && len != SHA256_SUM_LEN)
-+		return -EIO;
- 
--	return mbedtls_md_hmac(md, key, keylen, input, ilen, output);
-+	return ret ?: cleanup;
- }
- 
- #if CONFIG_IS_ENABLED(HKDF_MBEDTLS)
-@@ -58,15 +71,28 @@ int sha256_hkdf(const unsigned char *salt, int saltlen,
- 		const unsigned char *info, int infolen,
- 		unsigned char *output, int outputlen)
+ int ecdsa_hash_verify(const struct ecdsa_public_key *pubkey,
+ 		      const void *hash, size_t hash_len,
+ 		      const void *signature, size_t sig_len)
  {
--	const mbedtls_md_info_t *md;
-+	psa_key_derivation_operation_t op = PSA_KEY_DERIVATION_OPERATION_INIT;
-+	psa_status_t ret, cleanup;
- 
--	md = mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
--	if (!md)
--		return MBEDTLS_ERR_MD_FEATURE_UNAVAILABLE;
-+	if (saltlen < 0 || ikmlen < 0 || infolen < 0 || outputlen < 0)
+-	mbedtls_ecp_group_id grp_id;
+-	mbedtls_ecp_group grp;
+-	mbedtls_ecp_point Q;
+-	mbedtls_mpi r, s;
+-	int key_len;
+-	int err;
+-
+-	key_len = DIV_ROUND_UP(pubkey->size_bits, 8);
+-
+-	/* check the signature len */
+-	if (sig_len != 2 * key_len) {
+-		log_debug("sig len should be twice the key len (sig len = %zu, key len = %d)\n",
+-			  sig_len, key_len);
+-		err = -EINVAL;
+-		goto out;
+-	}
+-
+-	/* search the group */
+-	grp_id = ecdsa_search_group_id(pubkey->curve_name);
+-	if (grp_id == MBEDTLS_ECP_DP_NONE) {
+-		log_debug("curve name %s not found\n", pubkey->curve_name);
+-		err = -EINVAL;
+-		goto out;
+-	}
+-
+-	/* init and load the group */
+-	mbedtls_ecp_group_init(&grp);
+-	err = mbedtls_ecp_group_load(&grp, grp_id);
+-	if (err) {
+-		err = -EINVAL;
+-		goto free_grp;
+-	}
+-
+-	/* prepare the pubkey */
+-	mbedtls_ecp_point_init(&Q);
+-	err = mbedtls_mpi_read_binary(&Q.X, pubkey->x, key_len);
+-	if (err) {
+-		log_debug("could not read value x of the public key (err = %d)\n",
+-			  err);
+-		err = -EINVAL;
+-		goto free_q;
+-	}
+-	err = mbedtls_mpi_read_binary(&Q.Y, pubkey->y, key_len);
+-	if (err) {
+-		log_debug("could not read value y of the public key (err = %d)\n",
+-			  err);
+-		err = -EINVAL;
+-		goto free_q;
+-	}
+-	err = mbedtls_mpi_lset(&Q.Z, 1);
+-	if (err) {
+-		log_debug("could not set value z of the public key (err = %d)\n",
+-			  err);
+-		err = -EINVAL;
+-		goto free_q;
+-	}
+-
+-	/* check if the pubkey is valid */
+-	err = mbedtls_ecp_check_pubkey(&grp, &Q);
+-	if (err) {
+-		log_debug("public key is invalid (err = %d)\n", err);
+-		err = -EKEYREJECTED;
+-		goto free_q;
++	psa_key_attributes_t attr = PSA_KEY_ATTRIBUTES_INIT;
++	size_t len = DIV_ROUND_UP(pubkey->size_bits, 8);
++	u8 point[1 + 2 * DIV_ROUND_UP(521, 8)];
++	mbedtls_svc_key_id_t id;
++	psa_algorithm_t alg;
++	psa_status_t ret;
++	unsigned int i;
++
++	if (!pubkey->curve_name || sig_len != 2 * len)
 +		return -EINVAL;
-+	ret = psa_crypto_init();
-+	if (ret)
-+		return ret;
-+	ret = psa_key_derivation_setup(&op, PSA_ALG_HKDF(PSA_ALG_SHA_256));
-+	if (!ret)
-+		ret = psa_key_derivation_input_bytes(&op, PSA_KEY_DERIVATION_INPUT_SALT,
-+						     salt, saltlen);
-+	if (!ret)
-+		ret = psa_key_derivation_input_bytes(&op, PSA_KEY_DERIVATION_INPUT_SECRET,
-+						     ikm, ikmlen);
-+	if (!ret)
-+		ret = psa_key_derivation_input_bytes(&op, PSA_KEY_DERIVATION_INPUT_INFO,
-+						     info, infolen);
-+	if (!ret)
-+		ret = psa_key_derivation_output_bytes(&op, output, outputlen);
-+	cleanup = psa_key_derivation_abort(&op);
++
++	for (i = 0; i < ARRAY_SIZE(curves); i++) {
++		if (curves[i].bits == pubkey->size_bits &&
++		    !strcmp(curves[i].name, pubkey->curve_name))
++			break;
+ 	}
+-
+-	/* compute r */
+-	mbedtls_mpi_init(&r);
+-	err = mbedtls_mpi_read_binary(&r, signature, key_len);
+-	if (err) {
+-		log_debug("could not read value r of the signature (err = %d)\n",
+-			  err);
+-		err = -EINVAL;
+-		goto free_r;
++	if (i == ARRAY_SIZE(curves))
++		return -EINVAL;
++
++	switch (hash_len) {
++	case 20:
++		alg = PSA_ALG_ECDSA(PSA_ALG_SHA_1);
++		break;
++	case 32:
++		alg = PSA_ALG_ECDSA(PSA_ALG_SHA_256);
++		break;
++	case 48:
++		alg = PSA_ALG_ECDSA(PSA_ALG_SHA_384);
++		break;
++	case 64:
++		alg = PSA_ALG_ECDSA(PSA_ALG_SHA_512);
++		break;
++	default:
++		return -EINVAL;
+ 	}
  
--	return mbedtls_hkdf(md, salt, saltlen,
--			    ikm, ikmlen,
--			    info, infolen,
--			    output, outputlen);
-+	return ret ?: cleanup;
+-	/* compute s */
+-	mbedtls_mpi_init(&s);
+-	err = mbedtls_mpi_read_binary(&s, signature + key_len, key_len);
+-	if (err) {
+-		log_debug("could not read value s of the signature (err = %d)\n",
+-			  err);
+-		err = -EINVAL;
+-		goto free_s;
+-	}
+-
+-	/* check the signature */
+-	err = mbedtls_ecdsa_verify(&grp, hash, hash_len, &Q, &r, &s);
+-	if (err)
+-		err = -EINVAL;
+-
+- free_s:
+-	mbedtls_mpi_free(&s);
+- free_r:
+-	mbedtls_mpi_free(&r);
+- free_q:
+-	mbedtls_ecp_point_free(&Q);
+- free_grp:
+-	mbedtls_ecp_group_free(&grp);
+- out:
+-
+-	return err;
++	if (psa_crypto_init())
++		return -EIO;
++
++	/* PSA accepts an uncompressed SEC1 point and the FIT raw r || s. */
++	point[0] = 4;
++	memcpy(point + 1, pubkey->x, len);
++	memcpy(point + 1 + len, pubkey->y, len);
++	psa_set_key_type(&attr, PSA_KEY_TYPE_ECC_PUBLIC_KEY(curves[i].family));
++	psa_set_key_bits(&attr, pubkey->size_bits);
++	psa_set_key_usage_flags(&attr, PSA_KEY_USAGE_VERIFY_HASH);
++	psa_set_key_algorithm(&attr, alg);
++	ret = psa_import_key(&attr, point, 1 + 2 * len, &id);
++	if (ret)
++		return -EKEYREJECTED;
++
++	ret = psa_verify_hash(id, alg, hash, hash_len, signature, sig_len);
++	if (psa_destroy_key(id))
++		return -EIO;
++
++	return ret ? -EINVAL : 0;
  }
- #endif
 -- 
 2.25.1
 
