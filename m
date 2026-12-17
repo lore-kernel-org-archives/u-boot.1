@@ -1,136 +1,146 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB3E606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:15:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C0E7606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:31:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LFoLbMdq;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=L8jjb/SU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ftE3Y+z6;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=QWrT/PoH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 38DC741097;
-	Thu, 17 Dec 2026 13:15:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D1954821E2;
+	Thu, 17 Dec 2026 13:31:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FOmLE9pgf6ll; Thu, 17 Dec 2026 13:15:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5CF77410AA
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797513350;
-	b=FIyVSdVD7NTECH/s9/K3FQkEcw3VPWeZXxn2mt47xi2lseOVzN/FX3kE3DpleDtG9rlF
-	 jExuO7M8eLi/8sLiR9gLxUC/ybI5+oKeh9Ws3u4yiZsOGNaz65FqUxZwirL06Y/SaqQn/
-	 fhqNlvdDhf2/jzmTuMKE56/K+zkw5nkfibobAm/UDOak7nogJ16ODb5WErFWweQMRWiZQ
-	 5q83eS00LmWH9GvSBaFJPo0fbINj5mFN7D+OqOo+KBTRK3CV7Fd8vXPRaAFqqlron7zpm
-	 3kYyejPuO3g33/hGqsUXFMreaoAQnnxLrETgnzOJYAUQOniIsnRZ4GAJ6+7Tk7IOjzA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id trkT-CPipgJz; Thu, 17 Dec 2026 13:31:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C2B48821CF
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514271;
+	b=gZsQhQ0ZbCyQty7IyuUXCDCM+zE89qld1J+lHxYq7KgXGem6R0bS/at4vC0USQQsFqlR
+	 xCVY4Q/ynDOEMwo5jW1kAVzMAlomK89ognhUNtfYqvgW30Q+/E/Qwk/wMFcMsGOGspcy+
+	 qIqkcLpLzG5hO8+KWqdvRx4ay8Zl8sBpkj0BIK3fB8cuY4B4Jb6AIS027GBU7bPWoLtWg
+	 TInuWzmwWtku7qUF7X/Wi2OwIebUbvDuCH0rGFaBSW+UGTbJOOtGfS2bsfAfhtYTUcQlP
+	 f2DtRFJawfbmngojIp8tahAdLET5IuHYbmCXxbMMxcMV/7QMz494JlFFYOyghZtXGxw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797513350;
+	c=relaxed/relaxed; t=1797514271;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Last-TLS-Session-Version:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
-	b=L0P6G03O4K6V5Mwz69k7n/VvL3ppII9NgmYjNsDK3sUGi+/2K1CRk4t34X58KIPbTEgZ
-	 sQr5tRZly8IkAsn9Z1nh0vfm8W4OekOIX5yNQ0IpLzYlTmNglSiFLIkDmT/bIvm1GzsdC
-	 mxqbY3rHQgV71jqu6bz7pxnpitMrdH769hiLlwKEf9nmiGoHdUO8/LBlS1I1eR70K4c4b
-	 djajtNYVX2Vmj/3s+6iGNRKAi6W3J9y6bxEwfdYqr6rfB+Wk8eEl3MJOyPdS+9qJBfbJc
-	 Vo0rbX/GX1bEnr2LAqx63u3+X37KWmd6RxR2Z0j1OtvdIenL+nLSardFPcqsE3rfWOQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="L8jjb/SU";
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=7TJSJSkW1Hm8Ia9DvbFVNpIE3dFCPJ7v4NIaSmTf/uA=;
+	b=d6Jgd5wA5UdPX2RHd2sdl6bfdfLLGGU+24yxMGXO+czv7Ul6itsyRjjrMKuY5zjzKQKa
+	 HQTjvNuQDQaCDPKsaAqCXr7dv3EYu+VCvZWKJY4t06zIErJotbumoU9wipHl4l4KoZxOo
+	 66sYBLZwmvfM6nH/PzaI5cbNMHhfz7BH0XS6KSsJ0NfkCR/Es7ZdVTYGqgmfFjCwr9uuy
+	 WM6qFkMVCdfXBGTdGLrfTT8nWEJEtX8H0ZRYeirytBIF2M/5Y6jgm5M7DpKc8uz9qGLDx
+	 q09Le7YhCxhBKlW5cslVJaat6YZB79X2ejuPR5IfR0XddZg22izkmsEzTxbMW+UfHCA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797513350;
-	bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=LFoLbMdqb4M12riZ8Ox2jcTNYUqX+RVcZp32+nScEONW0Rv7APOivg5cEJmbCFais
-	 tsu7c/vWOkxkWe30z6KH99DcOd9tvZcw2hyc7VoofctGcaOyMBMS93mjjn5eKoj0Cf
-	 Bf+FM+j3tK+++12QV8XXT/HPHCO7PtXBFDFf4M8fysS/1xlduw3wtDoJ8L3UoKU5Xs
-	 0PaGIjSuTz4afp+gZRJ9tA+Ti+x3wEO9kqeCzIbdHaAAmA/vMlKgptZ2G3vjaBGAwJ
-	 3d6xbwAtFcLloazz2Gbshw//7ZtX9oRe8FGmLUVrw20n6dcdkwnzI7KxkDwyzYZCWo
-	 weUl7tgPgSOYg==
+	d=lists.u-boot-project.org; s=default; t=1797514271;
+	bh=7TJSJSkW1Hm8Ia9DvbFVNpIE3dFCPJ7v4NIaSmTf/uA=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=ftE3Y+z6Mv5B28COUaIbLQc7DgQsQyLdRyrBJFyUh9ft6U33UBaFcychL1n/PdsUA
+	 B/MtqflopTe2F0iG9Y+da6USy1QB4lt/xPuaTMDi4TIw7ielUZHPTccfvwtcdETFRE
+	 r0zgk1EKM1VJmtLDXcCLxwhgfDSSXKVrRvxAf52meadYldAE9kwAn3O8xn7Nj5nEQO
+	 vCicavxeS9kIQ8/ZVyThPmopN6Uqz5Kk2+iaROv3go/hFwkaFFcuSGOl6MG30KaMwq
+	 aPJW5XSaN503xdb6lbmzeZOzWPKaLnW7Qx3OAqYJxqwb6k+e/0TCdoBDgQKCVY9nhe
+	 sOkbNOhc/dqIg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5CF77410AA;
-	Thu, 17 Dec 2026 13:15:50 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 9BFD0111
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:45 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C2B48821CF;
+	Thu, 17 Dec 2026 13:31:11 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 73CD5D7
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7EEC64107E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:45 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 55A9A60EFA
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4JxiVq_OKJ14 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 13:15:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 249C94107A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=185.246.84.56
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.246.84.56;
- helo=smtpout-02.galae.net; envelope-from=thomas.bonnefille@bootlin.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com
- header.a=rsa-sha256 header.s=dkim header.b=L8jjb/SU
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 249C94107A
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:15:40 +0000 (UTC)
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
- by smtpout-02.galae.net (Postfix) with ESMTPS id 556191A1AF7;
- Thu, 17 Dec 2026 13:15:39 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
- by smtpout-01.galae.net (Postfix) with ESMTPS id 2C42E604ED;
- Thu, 17 Dec 2026 13:15:39 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon)
- with ESMTPSA id 91364103C1D26; Thu, 17 Dec 2026 14:15:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
- t=1797513338; h=from:subject:date:message-id:to:cc:mime-version:content-type:
- content-transfer-encoding:in-reply-to:references;
- bh=ZvvO4ZsRaYwzaXkfJrZDd/FMx5BBjiZxqg2cbnX7Ym0=;
- b=L8jjb/SUDSuPvaSn2TDBktOT9m2bw4uoM3CNgrlHlFthUhGxbdssqlYRiRPemd6w+XGWiz
- zxKkg52zfPkJVretej3bPA6tEpLV7yN7oxOD7plkTOt3tuzlSoiWbBgaIrQOstixnT6ZJ/
- pXADtHSe534Q7rnbVNtIqV0UOUNyFUM67w1xpQHO0qYcXY/8H2pc9daufTw4WC8MBkpfBh
- I7ymykwvujqUge6ZZOt5DfvNpVXcEA1k86Z1Z5np3hxloyDB+bSElxcXH8F66LNV2lVpbu
- B3fHqeQqvPdgcWcrOlkuR+vb+FE3QTYEG7qXenMCCYQ6ERHC9A1/HQlRPNzfOA==
-From: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
-Date: Thu, 17 Dec 2026 14:15:16 +0100
-Subject: [PATCH v2 4/4] binman: test: add code coverage for Xilinx Zynq
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6PwLYkiYHJQY for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 10:37:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E7ECE60ED7
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::635"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
+ envelope-from=anders.roxell@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=QWrT/PoH
+Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
+ [IPv6:2a00:1450:4864:20::635])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id E7ECE60ED7
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:37:12 +0000 (UTC)
+Received: by mail-ej1-x635.google.com with SMTP id
+ a640c23a62f3a-c558d76a3fcso11299166b.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 02:37:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1797503831; x=1798108631;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=7TJSJSkW1Hm8Ia9DvbFVNpIE3dFCPJ7v4NIaSmTf/uA=;
+ b=QWrT/PoHIetqNVvBYBgXIp8pYRFV3AsNFDgNxw/7kOr7Gq0VQZCcbnWZXaN3IL0+lq
+ 4w68aw1NFpHeViqJUmqd0gU73+v93HSAl6CV3zXR2rMaYtFMVZUszRN/UcaPTPU5oDHV
+ kJz1nSOO2yvs8heHk4k//OLzxYlQbFcjAXk7EaZDgHw4HxIzkEmjQZkA5F0woVdfhAMT
+ TTMxweVJnvFxpKc1LjZUBHVyZzNbwt1gps4Na88OtwnsgXCmYmhiRvsRuU70hwB3pnmj
+ NssSxzghkpeo5DP+itRsl4ZedpGP/9WOv/QYOB8rWrWxe27Hfsd8zShTS1PY8OMloPZd
+ ahvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797503831; x=1798108631;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=7TJSJSkW1Hm8Ia9DvbFVNpIE3dFCPJ7v4NIaSmTf/uA=;
+ b=sRTiE79IAAIk+h+2oTkT1zN2yl7X+FYRFP8PGC51Wd2EfEm1a/QKx25zjjOfcT/v5M
+ c7NMgUqdOSaT8gUs4YJW2Ua0vdesKMwveU1XjNYtSi2Wv1Vp93xjqmNDZ+ys3G+bHFjr
+ +ZT0EQMkHvlqpNmFfdaihwxna1p0pOUUXdTlid+E1BFQot24/yWns0IlJA0sj97pExTM
+ VaAveTIMIAM7Its1kp5t2ve/vSNikfbPHsTGF6+K8XK9q+2OnuxiB5OVC3IgT/GEJInR
+ HHaY5hGNRV2oas3DFj8tanEkFIBMoCjnlRS4RDTm9QCV6BNAKs6KC8nRlrV+I3BD4abr
+ defg==
+X-Gm-Message-State: AB4q+uEz/3uvlOwz/EMn9U9SM50qHcFuHqyZo72nOMt7LXhVbvQ4Yml+
+ L7u4OI2kfTaLg7vDugAh5bkvluLmN2fwbLBjkeu6KByX0adO6oLSIhBsc3uPNGHGGKDhnL9lQ/l
+ iyXqQ
+X-Gm-Gg: AZFdTZfiAVS2hmJklVh8zug5Tw1cnTr9iWviWDtzgN7dFjtNJ2ApVvTNFdH4XbOiVhc
+ T5LwIxW6dkxnPD2FURd+G+vH7n6Bw3WW/VNT2UvSHFKue8t6AY+rtytNjLUGq/mRsBjgjPoDope
+ bmJwlUxGCvCxW4k0/UT7bWQFxZovOq1urkiuNedz++Vef9gvuBZWNx1z8hsPQvKUSFlEeN+fM+u
+ 2YTKdeNmzKWSQozh0dfbgsXIn9hhP0tW/FP9xpvpMDPQo8sz0JBZVxb2owXRtYCRb3PhhECo198
+ GHFUbJjtVo8wQzgNmIQiRjY3q8CLIPz/e1avugIxP5awWF/B/VdPV+TI+j8FVA/rKzaF7AQf2Ue
+ zAaMSzD7kUcpe3dWrsHgQvLYRoO2GvFtA88kmP2qQEnEqiXUasTcc5wflvJCAYBOBlbqKvSKjNV
+ 0bYNxLsYzHWyXX71u9Y2qipmLKi3m7vi6TH7u6HR3DOtpf44bPUv775kEFUrysxHZfxIsNVnsLs
+ 5AqKxVTDgM4KIJrr5hlP7IwcIKq/KGlI8FX/HQf2byPyckB/wxxTT9F0Y2uwjrDV48OINi9/D8X
+ M/friiEF+sEbglhfLkFQ25mlqeRSHVUERMhThHRPeEkGi9xlCqIiYr+f+rRZQ7yANdLuXAiCLU8
+ AdTQhecmeAg==
+X-Received: by 2002:a17:907:b9d8:b0:c55:9192:ebc9 with SMTP id
+ a640c23a62f3a-c56a36d9b69mr105524666b.3.1797503830534; 
+ Thu, 17 Dec 2026 02:37:10 -0800 (PST)
+Received: from localhost (c-85-229-7-191.bbcust.telenor.se. [85.229.7.191])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c5670f122e1sm158782266b.83.2026.12.17.02.37.10
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Thu, 17 Dec 2026 02:37:10 -0800 (PST)
+From: Anders Roxell <anders.roxell@linaro.org>
+To: u-boot@lists.u-boot-project.org
+Cc: raymondmaoca@gmail.com, ilias.apalodimas@linaro.org,
+ jerome.forissier@arm.com, Anders Roxell <anders.roxell@linaro.org>
+Subject: [RFC PATCH 00/16] lib/mbedtls: update to Mbed TLS 4.3.0
+Date: Thu, 17 Dec 2026 11:36:37 +0100
+Message-ID: <20261217103653.2814395-1-anders.roxell@linaro.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-zynq7000-signature-v2-4-1a6a1e1db0fc@bootlin.com>
-References: <20261217-zynq7000-signature-v2-0-1a6a1e1db0fc@bootlin.com>
-In-Reply-To: <20261217-zynq7000-signature-v2-0-1a6a1e1db0fc@bootlin.com>
-To: u-boot@lists.u-boot-project.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
- =?utf-8?q?Miqu=C3=A8l_Raynal?= <miquel.raynal@bootlin.com>, 
- =?utf-8?q?K=C3=B6ry_Maicent?= <kory.maincent@bootlin.com>, 
- =?utf-8?q?J=C3=A9r=C3=A9mie_Dautheribes?= <jeremie.dautheribes@bootlin.com>, 
- Alper Nebi Yasak <alpernebiyasak@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, Tom Rini <trini@konsulko.com>, 
- Quentin Schulz <quentin.schulz@cherry.de>, 
- Thomas Bonnefille <thomas.bonnefille@bootlin.com>, 
- Marek Vasut <marex@nabladev.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8433;
- i=thomas.bonnefille@bootlin.com; h=from:subject:message-id;
- bh=4bCCce2kbO1Hs2dvHt2K8PFmf7zh0rkVOB2rVS+60UY=;
- b=owGbwMvMwCV2Z+MHT+XNR6wYT6slMWQrP8izO3s5euOkoi1lv++zedgIHLi/55piePftsPMZ8
- ZfmiHkc6ChlYRDjYpAVU2S54J9aIrD4hHFKethEmDmsTCBDGLg4BWAi/PsYGT7st2jYP23u/gPl
- h+fNf/XgkEtmXckG29PpSl8S77EZNtxkZJjsr+74zO/xVum1TdMPXVOo8gj/E7z6s/ZGSYndS0W
- CwvgA
-X-Developer-Key: i=thomas.bonnefille@bootlin.com; a=openpgp;
- fpr=D04F657410A3C83364675691DCB1F04923B3C43A
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Thu, 17 Dec 2026 13:31:11 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -140,237 +150,124 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add tests to cover all new zynq specific code paths.
+Hi,
 
-Signed-off-by: Thomas Bonnefille <thomas.bonnefille@bootlin.com>
----
- tools/binman/ftest.py                              | 50 ++++++++++++++++++++++
- tools/binman/test/security/key_zynq.key            | 27 ++++++++++++
- .../test/security/xilinx_bootgen_sign_bad_arch.dts | 22 ++++++++++
- .../test/security/xilinx_bootgen_sign_no_pmufw.dts | 20 +++++++++
- .../test/security/xilinx_bootgen_sign_zynq.dts     | 21 +++++++++
- .../security/xilinx_bootgen_sign_zynq_invalid.dts  | 23 ++++++++++
- 6 files changed, 163 insertions(+)
+This series updates lib/mbedtls from Mbed TLS 3.6.0 to 4.3.0. In 4.x
+the crypto code moved to TF-PSA-Crypto, and PSA is the only crypto
+API. TLS 1.3 comes later.
 
-diff --git a/tools/binman/ftest.py b/tools/binman/ftest.py
-index 567ffa96b2b..632a7fa0037 100644
---- a/tools/binman/ftest.py
-+++ b/tools/binman/ftest.py
-@@ -7516,6 +7516,24 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         self.assertTrue(attributes['core'] == "a53-0")
-         self.assertTrue(attributes['encryption'] == "no")
- 
-+    def testXilinxBootgenSigningZynq(self):
-+        """Test xilinx-bootgen etype with the Zynq-7000 architecture"""
-+        bootgen = bintool.Bintool.create('bootgen')
-+        self._CheckBintool(bootgen)
-+        data = tools.read_file(self.TestFile("security/key_zynq.key"))
-+        self._MakeInputFile("psk.pem", data)
-+        self._MakeInputFile("ssk.pem", data)
-+        self._SetupSplElf()
-+        self._DoReadFileRealDtb('security/xilinx_bootgen_sign_zynq.dts')
-+        image_fname = tools.get_output_filename('image.bin')
-+
-+        # Read authentication certificates and check if some certificates
-+        # are shown
-+        bootgen_out = bootgen.run_cmd("-arch", "zynq",
-+                                      "-read", image_fname, "ac")
-+
-+        self.assertTrue("AUTHENTICATION CERTIFICATE" in bootgen_out)
-+
-     def testXilinxBootgenSigningEncryption(self):
-         """Test xilinx-bootgen etype"""
-         bootgen = bintool.Bintool.create('bootgen')
-@@ -7564,6 +7582,38 @@ fdt         fdtmap                Extract the devicetree blob from the fdtmap
-         self.assertRegex(err,
-                          "Image 'image'.*missing bintools.*: bootgen")
- 
-+    def testXilinxBootgenMissingZynq(self):
-+        """Test xilinx-bootgen etype with the Zynq-7000 architecture"""
-+        data = tools.read_file(self.TestFile("security/key_zynq.key"))
-+        self._MakeInputFile("psk.pem", data)
-+        self._MakeInputFile("ssk.pem", data)
-+        self._SetupSplElf()
-+        with terminal.capture() as (_, stderr):
-+            self._DoTestFile('security/xilinx_bootgen_sign_zynq.dts',
-+                             force_missing_bintools='bootgen')
-+        err = stderr.getvalue()
-+        self.assertRegex(err,
-+                         "Image 'image'.*missing bintools.*: bootgen")
-+
-+    def testXilinxBootgenZynqOnlyProps(self):
-+        """Test that ZynqMP-only properties are rejected for the zynq arch"""
-+        with self.assertRaises(ValueError) as e:
-+            self._DoReadFile('security/xilinx_bootgen_sign_zynq_invalid.dts')
-+        self.assertIn("are only valid for arch 'zynqmp'", str(e.exception))
-+
-+    def testXilinxBootgenBadArch(self):
-+        """Test that an unknown arch is rejected"""
-+        with self.assertRaises(ValueError) as e:
-+            self._DoReadFile('security/xilinx_bootgen_sign_bad_arch.dts')
-+        self.assertIn("Unknown arch 'versal'", str(e.exception))
-+
-+    def testXilinxBootgenMissingPmufw(self):
-+        """Test that a ZynqMP image without pmufw-filename is rejected"""
-+        with self.assertRaises(ValueError) as e:
-+            self._DoReadFile('security/xilinx_bootgen_sign_no_pmufw.dts')
-+        self.assertIn("missing properties", str(e.exception))
-+        self.assertIn("pmufw-filename", str(e.exception))
-+
-     def _GetCapsuleHeaders(self, data):
-         """Get the capsule header contents
- 
-diff --git a/tools/binman/test/security/key_zynq.key b/tools/binman/test/security/key_zynq.key
-new file mode 100644
-index 00000000000..3ea74fbab2f
---- /dev/null
-+++ b/tools/binman/test/security/key_zynq.key
-@@ -0,0 +1,27 @@
-+-----BEGIN RSA PRIVATE KEY-----
-+MIIEowIBAAKCAQEA1TXx5mH5jK/V41vbAsVd5TkkB0vpR4oM6H6jZZhS3Rkt8WtL
-+p6nLeSqo0Fk1cpX9Mlxl3XKpcItiroUQSq/T4Cf2V6yKwOiA6n1rFRo2Hjsrcq9g
-+/9ELyqvg0+JKrZhWsN1kQzO6bDDVNue7Dt3I1rIFDaTrsnJInJuR8VqD+LbataXZ
-+qpXufZDa7cdL2GyodZUUjqFPQYseX1OWF1TA20igFsJ3KNDElOVf3K1EAsQFgL2e
-+ar+IZJKLWuKnMgdSiV7to5FtPAar++daVRunT623Ybl6X82z6KNjrY3YGFhNcx6j
-+tX/r49kdNBxT2qjRXToyZyBRHjAqMYjo5922hQIDAQABAoIBAAJHeqT+EqlzaSpI
-+sEVg13S1Jar7AZZYMTgTCva1igiGkellerT5qXZauCe9Ugryt8IUxOY8xzOg6dLp
-+MQFkzLrqtjYnIqBaPdDpjZxR54ecYSQNici9mKTotP6wvpiQ8pHxr7J2zRlgZTRH
-+hiCCrMtOwcGpHNmPYcj6zIeKNivkdWQ6cGzgNm+fViXmugKBM2xbsGoBhsnxCZZ7
-+Z7vjPhKLfayRth2TaK04BEwIyNu6PZ8Dkm3S+F40nMV+AC5HTw8n6z2pA5JxznMo
-+K0qf27jEbdkhhjUP+Wo/C/OFAl2eZ4TzWUU9JpqqCeVicEsY1tP2mMM3PDKGc+Ja
-+Kzn64YkCgYEA/QOxVtd8xiwcAzfnlSFE6wLDksG6cZ5PS7P+GdWB9La26kSOgLLf
-+Z3YcpR0py5RWkpktG1flVFP39wfa44sfyrnAButQ1EzCRhjEYBa8xzVejfdYYmkq
-+mFODrjSiSPKwcGidMMckE/nbJ1YorWwiCUvLC6ki+4tXKf9BGNhjapcCgYEA17oD
-+UYIstgcKGT8TjE7k6xeTcxShGuBieFpS072Ie9+7M17JcYp+UZWyS009gH+Fwr/s
-+J0Ey/dscb7PRSaIEqUI3UxO52Waz+MXZj209C6MWnwXBloYcgaTccdvJuccZaWDP
-+vL5bpJESFuvjC4ovPXqfrcDe5cK3BM2UqMHM10MCgYAEH4dITwKtiBJ8yvBvMbeZ
-+zNW7EoUjTN0l8qz1ZtFTV5brgmqAFmolmXsmBa+kraorgWuGwovuL+AemnYqtx2x
-+hA1pD3SlwQp5cfXhSv2QkYIU9i7ui6AyE0pWEG2Ems/dRRcqsFQaLzwvC+xlxxlW
-+5XFNo1f6mW62NH6vFPepyQKBgDP4D8yW+4Zuc7RZSbBHYUZxS4gxtA3xeEdeGw3/
-+Xt3YrBRYBVdg8cVdtrIFTYejMOoVqiJaxpn5KwSN4SFH8q+D0CgnXGJPJ5QKtbqj
-+qk0fYNe2X0iPzlY9DQ4w0Iv8ttZ4CBOEGDew6xayhOPGylKZM9Z73DaljcmObP2q
-+klpZAoGBAMrb9WM4n7Brd+nRDAkLtaoCYz/bhHy9HEIR0EmAd+k+AEbhEdFE3vbL
-+thvww6FrUoxN3GCfLgYtYeGO1kk+r0jFe6GEHaFchwPvHUSw2y4PiW33TWaIuhL5
-+zW+Dr7wDdEAyQFxHWZ0QWatmVMiLfFJRb1ETcMaO4SthkonA16jD
-+-----END RSA PRIVATE KEY-----
-diff --git a/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts b/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts
-new file mode 100644
-index 00000000000..44d3ed4c05f
---- /dev/null
-+++ b/tools/binman/test/security/xilinx_bootgen_sign_bad_arch.dts
-@@ -0,0 +1,22 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+/dts-v1/;
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	binman {
-+		xilinx-bootgen {
-+			arch = "versal";
-+			pmufw-filename = "pmu-firmware.elf";
-+			psk-key-name-hint = "psk";
-+			ssk-key-name-hint = "ssk";
-+
-+			u-boot-spl-nodtb {
-+			};
-+			u-boot-spl-dtb {
-+			};
-+		};
-+	};
-+};
-diff --git a/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts b/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts
-new file mode 100644
-index 00000000000..fb077b716a5
---- /dev/null
-+++ b/tools/binman/test/security/xilinx_bootgen_sign_no_pmufw.dts
-@@ -0,0 +1,20 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+/dts-v1/;
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	binman {
-+		xilinx-bootgen {
-+			psk-key-name-hint = "psk";
-+			ssk-key-name-hint = "ssk";
-+
-+			u-boot-spl-nodtb {
-+			};
-+			u-boot-spl-dtb {
-+			};
-+		};
-+	};
-+};
-diff --git a/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts b/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts
-new file mode 100644
-index 00000000000..28184f490ce
---- /dev/null
-+++ b/tools/binman/test/security/xilinx_bootgen_sign_zynq.dts
-@@ -0,0 +1,21 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+/dts-v1/;
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	binman {
-+		xilinx-bootgen {
-+			arch = "zynq";
-+			psk-key-name-hint = "psk";
-+			ssk-key-name-hint = "ssk";
-+
-+			u-boot-spl-nodtb {
-+			};
-+			u-boot-spl-dtb {
-+			};
-+		};
-+	};
-+};
-diff --git a/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts b/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts
-new file mode 100644
-index 00000000000..f5a12c594b1
---- /dev/null
-+++ b/tools/binman/test/security/xilinx_bootgen_sign_zynq_invalid.dts
-@@ -0,0 +1,23 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+/dts-v1/;
-+
-+/ {
-+	#address-cells = <1>;
-+	#size-cells = <1>;
-+
-+	binman {
-+		xilinx-bootgen {
-+			arch = "zynq";
-+			auth-params = "ppk_select=0", "spk_id=0x00000000";
-+			pmufw-filename = "pmu-firmware.elf";
-+			psk-key-name-hint = "psk";
-+			ssk-key-name-hint = "ssk";
-+
-+			u-boot-spl-nodtb {
-+			};
-+			u-boot-spl-dtb {
-+			};
-+		};
-+	};
-+};
+It is an RFC, because first we need to agree on how Mbed TLS comes
+into the tree. The whole branch, with the subtree commits that are too
+big for the list:
 
--- 
-2.56.1
+  https://github.com/roxell/u-boot/tree/mbedtls-4.3-rfc
 
+Subtrees
+
+lib/mbedtls/external has three subtrees: mbedtls v4.3.0,
+tf-psa-crypto v1.3.0 and mbedtls-framework ced31491c5ec. Why subtrees
+and not a copy?
+
+- 3.6.0, dts/upstream and lib/lwip are subtrees already.
+- The next update is one pull with tools/update-subtree.sh.
+- The U-Boot changes stay commits of their own, and a pull keeps them.
+  With a copy, someone has to apply them again by hand.
+- The scripts for the generated files are in the tree.
+
+The cost is size. U-Boot does not build most of the code. If you want
+a copy of only the files U-Boot needs, that version is here:
+
+  https://github.com/roxell/u-boot/tree/mbedtls-4.3-copy
+
+The build makes the generated PSA and SSL files, so it needs python3
+with jinja2 and jsonschema (patch 15).
+
+The patches
+
+  1-2    riscv bswap helpers, drop the secp192r1/secp224r1 vectors
+  3-4    update-subtree.sh and .gitattributes
+  5-14   the PKCS#7 changes for EFI, one commit each
+  15-16  the Python packages and the port
+
+The branch also has two series that go first: 5 fixes that do not
+need 4.3, and 4 PKCS#7 fixes for next.
+
+Patches 5-11 and 13 change Mbed TLS, so they should go to Mbed TLS
+too. 5-7 are Raymond's Mbed TLS PR #9001, which has been open since
+2024:
+
+  https://github.com/Mbed-TLS/mbedtls/pull/9001
+
+8-11 and 13 are mine. I rebased all of them on the Mbed TLS
+development branch and added tests, so I can send them to Mbed TLS on
+top of #9001. Raymond, is that OK with you?
+
+Known problems
+
+- EFI secure boot needs an RNG now, because psa_crypto_init() fails
+  without one. I have not tested this yet.
+- 4.x has no secp192r1, secp224r1, secp192k1 and secp224k1, so a FIT
+  signed with one of them does not verify any more.
+- U-Boot does not need PSA_WANT_KEY_TYPE_RSA_KEY_PAIR_BASIC, but I
+  have to turn it on. Without it x509_oid.c does not know the RSA
+  signature OIDs, and a normal CA cert fails to parse. I will ask Mbed
+  TLS about it.
+
+Tests
+
+This series builds sandbox and qemu_arm64_lwip with no warnings, and
+the test/py tests for EFI and networking pass in sandbox. With the
+TLS 1.3 patch on top, wget over TLS 1.3 and EFI secure boot pass on
+QEMU arm64, armv7, riscv64 and x86_64, and on a Raspberry Pi 4. A
+Microsoft signed shim loads in sandbox with secure boot on.
+
+Not done yet: a world build, a size compare and a full CI run.
+
+Questions
+
+1. Subtrees or a copy of the files?
+
+2. Make the generated files in the build, or when we update the
+   subtrees and commit them? With the second way, only the person
+   who updates needs jinja2.
+
+3. The commits between the subtree pull and the port do not build
+   MBEDTLS_LIB. Is that OK?
+
+4. Is it OK to carry the Mbed TLS patches until Mbed TLS takes them?
+
+5. psa_crypto_init() is called in six places now, for example in
+   wget and pkcs7. Should we call it once at init?
+
+6. The port changes altcp_tls_mbedtls.c to use PSA and not CTR_DRBG.
+   Can we keep that in U-Boot, or should it go to lwIP first? (Jerome)
+
+Cheers,
+Anders
+
+Anders Roxell (13):
+  riscv: add __bswapsi2 and __bswapdi2 to the private libgcc
+  test: lib: ecdsa: drop the secp192r1 and secp224r1 vectors
+  tools: update-subtree.sh: add tf-psa-crypto and mbedtls-framework
+  gitattributes: keep the Mbed TLS subtrees as they are upstream
+  pkcs7: skip the unauthenticated attributes
+  pkcs7: fix the value of MBEDTLS_OID_MICROSOFT_SPOPUSINFO
+  pkcs7: fix the typo in mbedtls_pkcs7_conten_data
+  pkcs7: use a public enum for the content type
+  lib: mbedtls: map the PKCS#7 content type to enum OID
+  pkcs7: add accessors for the content and the authenticated attributes
+  lib: mbedtls: use the PKCS#7 accessors
+  lib: mbedtls: add the Python packages that the build needs
+  lib/mbedtls: port to Mbed TLS 4.3.0
+
+Raymond Mao (3):
+  pkcs7: support MicroSoft Authentication Code
+  pkcs7: support PKCS9 Authenticate Attributes
+  pkcs7: support decoding multiple signer's cert
