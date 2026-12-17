@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EB38606A323
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B036606A323
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:28:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=L96MA0yr;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s+VOpxRh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=by2UcmVo;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ETSaKQy9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5DF1260F45;
-	Thu, 17 Dec 2026 12:28:42 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EBCD7821DB;
+	Thu, 17 Dec 2026 12:28:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PAzjAAKGMGJv; Thu, 17 Dec 2026 12:28:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7E6B860F3B
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797510521;
-	b=gRyXLl/TQUYztWSQZOFUBZu8pxGTR4+fbl5XjW1cB9NkbnQmdn4gpag2v76/RHMrEBO8
-	 BBb0C4RUt1hqMn40ITF+chf2gsL50xr4K1rSJ+AxV2P44gI+JEylcTPJDqNK+UtdUYarB
-	 urLInHJhpU3nd7X2c5Q1pDED+K8D/KpV5oLxE66orYDRYSjRrar2n/2zYdH2unKd9wQAc
-	 BcPP3gVEODuSD54MZImk5ahQlkWevzkxdEIBOVo2JspBA9OCUgNlfl7419muiShmpNDjc
-	 SX2eVqVQR24pwjIJ1VCrBXaNs7hvbXJCrxnaNci/sf0f/Jsfm1VwVxeXRQEQgBWEr/w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dGLyXbYKNBuT; Thu, 17 Dec 2026 12:28:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3E1E5821D3
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797510524;
+	b=Bg+9LUKYOUaaA/we/W/MdJHUC+y3YTGbSbsk47HYhMJgEkVeNkalwBDSNtqrnlJNaM0w
+	 PelqJT8VxsXgT0UCdr3rAVhX5IGxhY6MqcKWNAzHqUE/5rMhsfoREyK5uZ2yD4taIrEt7
+	 O1FKDvcG9NfGPen+fCqUVmTcoADnGkEdrIzKq9QImQjK6SVcTorJTx+4t708cEGtfAYGE
+	 2DyXLo+stxiAFxUoOxzeur93wFeIlKZimpwwOeVA/MfkBiXZ0Kzoczy3YCHDLL8bchufs
+	 DmsyinXi0QfoDZQqSer6pkialUFsJd55zLxSx69I7GBshr7ynGhWdMl1CliNCOLsupg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510521;
+	c=relaxed/relaxed; t=1797510524;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,120 +33,121 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=pV/wEnkTx+Wjo1eMkcwsTsyhz7rlvkLtHytpYiKbOO8=;
-	b=iuumMNnKrtK0iazgj0FISJsgBh5wjohS4y7ohrW09FAruhWQn8MEJQYHSvvIh5O2FTi8
-	 iiFCDQU6ymSEMRESF2PsoZJGWq6JXQ4QVDRF8E4jWTP2ElYfH23p6FhB5Vh7XDNTYwhz9
-	 iGdLGNfELhmfYAw8nTHhw2RnsTTh3QDwuuh/Kay/wdC/Y+HWy2f61kkX0DwWG+Mn/2wHC
-	 wQ/mT71/Mc3pagPvSFKgGI4FbfGwqJ0nFseVFbd6ik51famby9LsJh6LCauTSgdvI//qu
-	 zephQuA/X2bTraaPgFA9j1ahS57OFFRlU05A4U7oDJjP3PLCsy4lnKwFwdQbaDBZC8w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=mA+5t45Ac/IscGhGUZqDGK875qkS+OufaEoQTS7P5h4=;
+	b=r6cdFU5LSuxDkzkZ41taLdof6ao4fEYT1HW0yYYYMyTChlqz0E8mA1oNWtJeX1CaoP98
+	 8DbRWQxooQN399KHIfqtnbvksAcpf5UDdmFxS8CUJ5js8lXnL045bPdwtTRPkySkGg9Dy
+	 C9uzwkQwDc5xwCHp8qce2y0YSj6uYaf+hxvP1RjUHF8ww9NetbVBDAMD1xdjxMlKc4mpG
+	 RRgv5/GX62y3PjgI0b4RsxCtLDYwtLzw1vhtvBBpUp/YBXhVBi2Sl8FdycsPI/rE62lng
+	 U0o2t54OnzS0BmHzhwiSQBEApsysCYO9XdlgdC/1qeL93RwNrWZKgGLXTbeM/X5kmWQ==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ETSaKQy9;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797510521;
-	bh=pV/wEnkTx+Wjo1eMkcwsTsyhz7rlvkLtHytpYiKbOO8=;
+	d=lists.u-boot-project.org; s=default; t=1797510524;
+	bh=mA+5t45Ac/IscGhGUZqDGK875qkS+OufaEoQTS7P5h4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=L96MA0yr5nZBATU4IXhNMr0MVUU3yVKa/0mGEz1A3Ri+DerGRWkdXx6BG5Xga2yjR
-	 sVUesomigiFvpWVrxdzr9aGCl59FiAomWFbjySO1zFpDDIjZWPZk/BbI0eU7iE1xOZ
-	 YpODJBkb0GzeO1NbBAc9P346abrT2h6yiQFZ2vlPcXtZvV5U1XW2HitN1MOdiKb2PD
-	 yKokyD/wwUxhO5NWqT9SRZMsSpzqADRCPNRxMI2olLX2ulZMVHvELdepjEVK3Fome6
-	 YTWJGCgnrxZas/DMH8R58SHEMKR26cKnVtZ7taLKwTJo11jMegLvDAeseL0xWHWBDe
-	 6AhWBbCt5qLbw==
+	b=by2UcmVowrV4KeXVEpgpuKoNdxH7iSfL2ee2XCqGyZDQQ9sqMADPM0/yHrA36EDzc
+	 8UEViRcny/j90f4b5/IamuuziCbc1KhfsCGUyJu98orcy0H6+dk00CQpYS96N10Ir6
+	 UsTq1/UhO09v2AyMAS7dhNkUB/ffGu7Ji+Qy89tXXo0VDYr98LOEWKg//7v0ef9Zqe
+	 lIlaXdcjDiZK4nac2ONQVDoshXHeDJhj/jIY9CyOekxAQRMi+xCFPIRTcX2lR0zCxv
+	 nJ7hrgss9apy9opNk4hvbmUBkuLRqkuVHK3HZHuk6tnnnf2RYIdWlFy7M1cvBkqZ8E
+	 EqxyqHwMDBiPg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7E6B860F3B;
-	Thu, 17 Dec 2026 12:28:41 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 83F94D7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:40 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3E1E5821D3;
+	Thu, 17 Dec 2026 12:28:44 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A5405E5C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 68CA3821BA
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:40 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 970E5821F5
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SpGEi38Os2a5 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 12:28:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 9B4FE821C3
+ id FF-omKIqyTfc for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 12:28:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B5107821D5
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::435"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::332"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::435; helo=mail-wr1-x435.google.com;
+ client-ip=2a00:1450:4864:20::332; helo=mail-wm1-x332.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=s+VOpxRh
-Received: from mail-wr1-x435.google.com (mail-wr1-x435.google.com
- [IPv6:2a00:1450:4864:20::435])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 9B4FE821C3
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:37 +0000 (UTC)
-Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-4eb1151b3easo507162f8f.3
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 04:28:37 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=ETSaKQy9
+Received: from mail-wm1-x332.google.com (mail-wm1-x332.google.com
+ [IPv6:2a00:1450:4864:20::332])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id B5107821D5
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:41 +0000 (UTC)
+Received: by mail-wm1-x332.google.com with SMTP id
+ 5b1f17b1804b1-4bba60271d7so6755495e9.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 04:28:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797510516; x=1798115316;
+ d=linaro.org; s=google; t=1797510519; x=1798115319;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=pV/wEnkTx+Wjo1eMkcwsTsyhz7rlvkLtHytpYiKbOO8=;
- b=s+VOpxRhSIXJm+FADV6CXrfUvd0+0WkJ/H4MKFtd8XiD2dWwf6xnRpQWhZJHiN+YY1
- AyxUmDilQwa4PlIJG0eAukMOKQkFUEsCBz/CUHXFyKbIoFNyDPIrFJ/ShW9Sv3QSJVnV
- WyolIhp4UnywsKNY/wv2hxoRTi2OIMr35lxkYipz2N4cYePCfmy5nygY8QLysz6PAYkA
- 5vZTbNZELqv4LSxUQuQaWtMTpIKxkcP1APjQn0ROMhZWzY7fVRsyQ4hdN5g/rN/OPKMD
- 7yIix4A4MqzfjNVI/PAsUnr50NV8QzOw2B97PLoI4ls2Wx85VNhjkTVpNvewnMo2LiRV
- bHIg==
+ bh=mA+5t45Ac/IscGhGUZqDGK875qkS+OufaEoQTS7P5h4=;
+ b=ETSaKQy9+UyPWgfYEX5vi2EdwGNUpMdQFZpJPYPCDUNg6pDStvV21VBy2Wqae+VYw3
+ x46Av02/3Zf0LdFJ6+EcvK5q6Fo5rP8JEJH7BYBoxsEzzwnHyuXWsXYl9S2A4wPMN7xG
+ twUnZQ7dBEgtm4FXle/VSXk3egIgjWnv31DEJZXI8m4YVXjU37IJkX3gTe+W7T4dnWgg
+ vcA5eLipt5kN3awEfWttID46oj/Ys0FYThF8MfCrRwL3iYNZmP36JOcwGdwS/M88gnKk
+ MKe2isS0NI5M2k1wA7OEMDDQaT2Npo5aZoD4V+nZDGbIaAPWORgefRZpYTx1pZo29lQP
+ JfdA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797510516; x=1798115316;
+ d=1e100.net; s=20260707; t=1797510519; x=1798115319;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=pV/wEnkTx+Wjo1eMkcwsTsyhz7rlvkLtHytpYiKbOO8=;
- b=gwZOjS0MIhJqPKYpSKqk4Mq0gNyDXQOB5H4t+GoXgIZ3l44sgDgQWTo/9n/c024rNb
- NIuS31fDjCY9vGW9/2xrDW9f4npiTanxTUkCBxpwcSyAyNvX57FPC6xJFqUuVp6UNthY
- CBfy4vyLm4yGAOkfyXVUV4apRzwOv5GM/bL9yRkRwe62EkeHsaIkhxKxoYUcyZJ76yX/
- YIILtAvvW3L0ScmHZGrQyh0TK9PSfzUy+zF/R5KVHPZgzoUUJ4Ywm2dY8U0v46FyKDxJ
- s9tOQ0pSVb+PxaKABDrW6fItCtP3zL0p0LWzHDDJmYNCBbMw3W13H4D0lDaceYk5Gutu
- lhJg==
+ bh=mA+5t45Ac/IscGhGUZqDGK875qkS+OufaEoQTS7P5h4=;
+ b=jtpoWr78to+IcqXCMcpjsZUB/l1si8a86lv0RKrCnF5yDZmteYrv8T7vCbhRs6arIS
+ 6eLJT81BNCGfMY9auQJ4eLUlldwP/NzpaXGjlDdC8DqWWLtq+tztmBJjXnZAGWpV+gw/
+ Nr58QD0rmIWgY2gwaJPLzt30HzX1HvEoekfMYBg6AUeZvUe6V5zQV1M4roSUV4z4gAOw
+ wqL3z33MtK+aRT2DgrY+PlEj4oT5B2Z43iXPaMuxI9XliMaIz3FRmPYhsW5C1QWHO9As
+ rlLjwPVd2lz6eXvqhxGDyxG8ZdDW0kdDNa1XoySkex92SyG9pb9fKVXB9FBTMxw3S1sy
+ AoEA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEwIQ2o6KICdWqRUkCNM8Rz9UvVtStT58u2QhisSJif2FbSilPdJNnKBcbOk7u8IRB68Ays7+o=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFx2eV+rXSL+6feb3ULrRQyJNRbs6D8BYQCatE9oG71LDbT121t
- J/huyo/IrPpiJ3dpC5RV5czMUtFvzCpq3Dv1P0tcvYFF/pJeQ+N4cnIX3XXSqhIt47EnJ3JuFUK
- auuv6hr0=
-X-Gm-Gg: AZFdTZct7l9N/1cxb/6EARxBV2YkX6SD1Vy2wuWzCOk9USNA/KmvTZi7DB9IO7q4Num
- JeWgzaotT00LX5SJaxZPlYeoS9qjFKyd0++CkGujfAWLvljvbGK+kJf6B5Hs09Z4MdA0IrI5vna
- hXHVzLN17xsQpzjiXRb52TasZ4Y+5/en6Ll6mhVfA0BzAyzcJ/cwSDoymYSWSF/i+Ubp/a+HGZJ
- kVjKPQlYTHQM+f/c+I+jNFnLqOD4SL2rx60q8LX5xyO0DRHcTF4spU2/gVq5AZ2xDcITE80I/61
- ouOWVZhK+PQj+9hbrLQxduderi3x8Av4lOabxuxpFUjepzaWTKHe0yaVzezwFEqgKQdYC+GYVL7
- f/7QtpnRcHqYU57/88qvpRCrsTJWG7vOfON7hjCMN08OQkDeiDEPg35AX6YKGBSZ6TYlz7Fx6xu
- Px8RPGBjnQZo3Wc3EA8vsoR/qAVExy5g93iY8EeRYX/xCH7yImT0GW+M4lJVYMrPV1hWPrPzorc
- 1A4mPtTZWcq/BrVC3QrObmYTz/sospQ4Dp3dyy61bZgEqfOGImc9h87DYCjLBZQnyBuXmRXMDit
- hPH4pCzsgS5n6yzlxk7Y85+i4T8pJLP0AQSz6n/HuqHdyH/1EUC0ajx9G7ZF/TSjcJ/6ZKoLwd5
- eGE2x+rlDJDJ9ZFmu9UYqE3JinC/8TJb/058lmwky7NiUfb6BLsPR/JHpozhwmqYHapIiwSN4ay
- pMs8F/O/4xH7ZelpnfGor4xIRlaAgHGuvkvqZ0GGigz5cUzA9iJDowBKBTFxxekvfNFdXJUtavZ
- yZSRGwvbugxjMnoztfaUw1o7iuMV4MPws/tfqQ6mZMfxArOBo9QeAATZdJy7z46iX2lPwl9DOSX
- L9B2ApUcqnNes2q9OlOGv2KcCFbhXA6JWtPrwXZIU1o5GAO1pomMfBbK2l67GdrLBJYECF0WeRw
- ozeaMRdKayKnDen057lJgYM+COsKcGzQ6pzKz94MuYygNRmn7mMS0gno/JVD9xOzazdRKMMZhOc
- LKDJNqNWiQYQ==
-X-Received: by 2002:adf:e19e:0:b0:4a6:9f2f:414b with SMTP id
- ffacd0b85a97d-4ec1eae7695mr3577822f8f.32.1797510516103; 
- Thu, 17 Dec 2026 04:28:36 -0800 (PST)
+ AL+hErFrEQW9qOs/6K/uFq6Bb6u5ugaJhLYDbTkW6j6DmjZ0sSiiecGPJxE9n9s3iuzaygliSfUiyNU=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFgBs+bUIjuhPKAFh6l/PzHrPmIy70JNxNSBh5RIvlccPRbH2yn
+ fu4kTbsqw12YWSlA4d5dvLBY1R2QTNYFAUmmPELvouyZ7ahiuiy2i/SfqdMrH5jjvdk=
+X-Gm-Gg: AZFdTZcM8D6oWQmXzKoAKnomYYI/GfBGov2YN4nakYh5JrtRb5MnAz7FP3ebWqW8K/Z
+ 6I1DFkubP9nUrd4qpyt7K/V9i5jnujXzbbAoFkPlyf3FmOo6ohm2m1BGsSEWO94fgqqaCHpQgfq
+ r3BudwvvRbyCuseNVWDORRUvLMM/MB4/rjN/PSveC2hXPaMmMoDlD1Y3zmBBk+vDzH8zX08EekR
+ WnIVsu8blhVcw/p43pdaPVpPvzdH1Bf/BnwLBLobgzC6yD7QaZtEVPsXffUdqll4wseUDKh3GKC
+ Xfh+tDpuKF3dcONRiv4Tq/e+s1zCAQCdyJhCPmxZ6UgyW4AkxhVLim57/aePM0+oFvM/NQcrYMN
+ 3jmLtFc7bZL6Km6uRBqPbchNsNU2qLXFK0btLfMp+7toWCTU2iccXpI1rGVQfXb0wFq3xfwhe2/
+ sTo9RKIp8AMovOUWdbCx7XxnX1+wY9txSgS3dME5/K5E0+e3QWr/OOPIyNysK0H+ofwlKMyZUgt
+ 81uimDoF+1u9taVlMWcBa84uwNJagWyaL6jSYJlBLe8fa6AWu5MumMHuIcS1fJfrd3X9I4CTIpR
+ BtUiGa4AC1lF7e5cbJCYT79CMMnGmVcBHdOU+zVeuKsd9h7tMbFQAPHIuKz4h90J9oB41VNzVpb
+ 6GcKlA6uMC21AEBBTTlkNZ967ywHjCE6+jFpdMDbogKwTdS17W9OUDIIuNYBsCWjSjRdITo14yR
+ dJvTDJTN6azcVHV7G84F2eIjC/AFJCn1vQeMV3z1gz8QP67VYSNYCtmjMvVyUgcm1KufcVQAekI
+ HsDOHFv68jNs1dL0s6vaz3g5TT52cQ9YL/Zf/XKZ6T1ZQ5pr5bz+J6ePJT9B0XI4rVW76CxsWSw
+ 74uyUAj3UqkpTLVh92VxrVMvA8XvUwhZZwEM1BESKHTKr6QrCaY9llkDKLwbX7FGcmRqOt6k5b8
+ RxObTF6AI8qellWSny4Q//184/yxkugnWfANScA349wqb0SMSR4CtiPcvUgbLxUUO/Z57iTCLg5
+ 4wpijdOF0feg==
+X-Received: by 2002:a05:600c:5394:b0:4a1:f377:5c68 with SMTP id
+ 5b1f17b1804b1-4bd9e0eec62mr33284025e9.34.1797510519404; 
+ Thu, 17 Dec 2026 04:28:39 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ecb42d4653sm1181456f8f.50.2026.12.17.04.28.35
+ ffacd0b85a97d-4ecb42d4653sm1181456f8f.50.2026.12.17.04.28.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:28:35 -0800 (PST)
+ Thu, 17 Dec 2026 04:28:39 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Ana Bobillo <anabobillo3@gmail.com>, u-boot@lists.u-boot-project.org
-Subject: [PATCH v4 10/15] efi_loader: copy only the PE headers to the loaded
- image
-Date: Thu, 17 Dec 2026 14:27:05 +0200
-Message-ID: <20261217122750.2860410-11-ilias.apalodimas@linaro.org>
+Cc: Ana Bobillo <anabobillo3@gmail.com>,
+	u-boot@lists.u-boot-project.org
+Subject: [PATCH v4 11/15] efi_loader: check the relocation table against the
+ image size
+Date: Thu, 17 Dec 2026 14:27:06 +0200
+Message-ID: <20261217122750.2860410-12-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
 References: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
@@ -164,115 +165,76 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-efi_load_pe() copies the headers of the image, from the DOS header to
-the end of the section table, to the start of the loaded image. It
-computes their size as
+From: Ana Bobillo <anabobillo3@gmail.com>
 
-  sizeof(IMAGE_DOS_HEADER) + sizeof(IMAGE_NT_HEADERS32) +
-  SizeOfOptionalHeader + NumberOfSections * sizeof(IMAGE_SECTION_HEADER)
+efi_loader_relocate() checks each relocation block and entry against the
+end of the relocation table and each target against the image size, but
+the table itself is taken from the base relocation data directory as it
+is: its address and size are not checked against the image, so the
+blocks are read from wherever they point, up to 4 GiB past the image.
+The directory is also read when NumberOfRvaAndSizes says the image has
+none, in which case its bytes belong to the section table.
 
-IMAGE_NT_HEADERS32 already holds a 32bit optional header, so the optional
-header is counted twice, and the DOS stub between the DOS header and the
-NT headers at e_lfanew is not counted. For an image without a DOS stub
-the copy runs 224 bytes past the section table, and past the end of a
-small image.
+Use the base relocation directory only if the image has one, and reject
+a relocation table that does not lie within the image, as EDK2's
+PeCoffLoaderRelocateImage() does.
 
-The loaded image is allocated to the highest end of a section.
-An image with empty section headers and a smalllittle section data makes
-the copy write past the allocation.
+This runs before the image is rejected when Secure Boot fails to verify
+it.
 
-Copy the headers up to the end of the section table, which is already
-checked to lie within the image. Refuse a section that takes up memory
-but starts below the end of the headers, as it would overwrite them, and
-an image whose sections end before the headers, so that the loaded image
-always holds them. EDK2's PeCoffLoaderGetImageInfo() likewise refuses a
-section with raw data that starts below SizeOfHeaders.
-
-Fixes: 8458bf648fd7 ("efi_loader: set image_base and image_size to correct values")
-Co-developed-by: Ana Bobillo <anabobillo3@gmail.com>
+Fixes: cb149c66342c ("efi_loader: Add PE image loader")
 Signed-off-by: Ana Bobillo <anabobillo3@gmail.com>
-Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- lib/efi_loader/efi_image_loader.c | 30 ++++++++++++++++++++++++------
- 1 file changed, 24 insertions(+), 6 deletions(-)
+ lib/efi_loader/efi_image_loader.c | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
 
 diff --git a/lib/efi_loader/efi_image_loader.c b/lib/efi_loader/efi_image_loader.c
-index 4d64d247c247..414b90ac74aa 100644
+index 414b90ac74aa..eb6cc3d4e3e5 100644
 --- a/lib/efi_loader/efi_image_loader.c
 +++ b/lib/efi_loader/efi_image_loader.c
-@@ -1004,7 +1004,6 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
- 			 struct efi_loaded_image *loaded_image_info)
+@@ -118,9 +118,17 @@ static efi_status_t efi_loader_relocate(const IMAGE_BASE_RELOCATION *rel,
+ 					unsigned long virt_size)
  {
- 	IMAGE_NT_HEADERS32 *nt;
--	IMAGE_DOS_HEADER *dos;
- 	IMAGE_SECTION_HEADER *sections;
- 	int num_sections;
- 	void *efi_reloc;
-@@ -1014,6 +1013,7 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
- 	int rel_idx = IMAGE_DIRECTORY_ENTRY_BASERELOC;
- 	uint64_t image_base;
- 	unsigned long virt_size = 0;
-+	size_t hdr_size;
- 	int supported = 0;
- 	efi_status_t ret;
+ 	unsigned long delta = (unsigned long)efi_reloc - pref_address;
++	unsigned long rel_off = (const char *)rel - (const char *)efi_reloc;
+ 	const IMAGE_BASE_RELOCATION *end;
+ 	int i;
  
-@@ -1053,6 +1053,13 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
- 		EFI_PRINT("Image not authenticated\n");
- 	}
- 
-+	/*
-+	 * The PE headers, up to the end of the section table, are copied to
-+	 * the start of the loaded image. The check above keeps the section
-+	 * table within the image.
-+	 */
-+	hdr_size = (void *)(sections + num_sections) - efi;
-+
- 	/* Calculate upper virtual address boundary */
- 	for (i = num_sections - 1; i >= 0; i--) {
- 		IMAGE_SECTION_HEADER *sec = &sections[i];
-@@ -1077,9 +1084,24 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
- 			return EFI_LOAD_ERROR;
- 		}
- 
-+		/*
-+		 * A section that takes up memory must not overlap the headers,
-+		 * which are loaded first.
-+		 */
-+		if (section_size(sec) && sec->VirtualAddress < hdr_size) {
-+			EFI_PRINT("Section %d overlaps the PE headers\n", i);
-+			return EFI_LOAD_ERROR;
-+		}
-+
- 		virt_size = max_t(unsigned long, virt_size, end);
- 	}
- 
-+	/* The loaded image must hold the headers */
-+	if (virt_size < hdr_size) {
-+		EFI_PRINT("No section after the PE headers\n");
++	/* The relocation table must lie within the image */
++	if (rel_size &&
++	    (rel_off > virt_size || rel_size > virt_size - rel_off)) {
++		log_debug("Relocation table exceeds image size\n");
 +		return EFI_LOAD_ERROR;
 +	}
 +
- 	/* Read 32/64bit specific header bits */
- 	if (nt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR64_MAGIC) {
- 		IMAGE_NT_HEADERS64 *nt64 = (void *)nt;
-@@ -1137,11 +1159,7 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
- #endif
+ 	if (delta == 0)
+ 		return EFI_SUCCESS;
  
- 	/* Copy PE headers */
--	memcpy(efi_reloc, efi,
--	       sizeof(*dos)
--		 + sizeof(*nt)
--		 + nt->FileHeader.SizeOfOptionalHeader
--		 + num_sections * sizeof(IMAGE_SECTION_HEADER));
-+	memcpy(efi_reloc, efi, hdr_size);
- 
- 	/* Load sections into RAM */
- 	for (i = num_sections - 1; i >= 0; i--) {
+@@ -1118,7 +1126,8 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
+ 			goto err;
+ 		}
+ 		handle->entry = efi_reloc + opt->AddressOfEntryPoint;
+-		rel_size = opt->DataDirectory[rel_idx].Size;
++		rel_size = opt->NumberOfRvaAndSizes > rel_idx ?
++			   opt->DataDirectory[rel_idx].Size : 0;
+ 		rel = efi_reloc + opt->DataDirectory[rel_idx].VirtualAddress;
+ 	} else if (nt->OptionalHeader.Magic == IMAGE_NT_OPTIONAL_HDR32_MAGIC) {
+ 		IMAGE_OPTIONAL_HEADER32 *opt = &nt->OptionalHeader;
+@@ -1134,7 +1143,8 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
+ 			goto err;
+ 		}
+ 		handle->entry = efi_reloc + opt->AddressOfEntryPoint;
+-		rel_size = opt->DataDirectory[rel_idx].Size;
++		rel_size = opt->NumberOfRvaAndSizes > rel_idx ?
++			   opt->DataDirectory[rel_idx].Size : 0;
+ 		rel = efi_reloc + opt->DataDirectory[rel_idx].VirtualAddress;
+ 	} else {
+ 		EFI_PRINT("Invalid optional header magic %x\n",
 -- 
 2.53.0
 
