@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2653C606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:28:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14902606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 12:28:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iWNJax1O;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=rz5g9nDW
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xnWrtilW;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NGHPunYt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 26E3081EE2;
-	Thu, 17 Dec 2026 12:28:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A4D8060F24;
+	Thu, 17 Dec 2026 12:28:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hkWWP5e_bbfs; Thu, 17 Dec 2026 12:28:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4AC6B818E6
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797510490;
-	b=cTfJGN+2aSgzzYk0zMzc49X6OPl3hM04Gg/cQQE6m+j5FsFJYpw7csT8S878XE5Eqyyi
-	 qkZHR9tQO3ADcr2vc/iKbOqLIrxVYv/eVZ5MFzKNHBjVZFrl+awPQJDJx8Lvw3Qijy5NU
-	 Cw3Ifx79QefM375FJZ0T4zexEGGG/Mh1iuR3TRWT4Jtkc857Ph3BT7zQkAVi1WOmeuGfS
-	 NDfwsCCsx8/TIweOcO2DgRxUQoD40Jv/qxziI9K2/R5aWIlKGaGBa66gy8SpQw0/oyJE7
-	 BCC6DLI8bF3f0WEv22vF46YTUQxte9S4hZK1N16vs+0YyGM3HinHavB3HPjK6MYAljQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Efgs2mlRTgyb; Thu, 17 Dec 2026 12:28:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BDD8460F07
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797510495;
+	b=YMUmbks8bUZwPcZEfeHPoWepJBuW1U6tOVcDgdkCzTKAec/j+xeLxx1d2ToowB1SmrwP
+	 xEqRHqkBkdlg6gSvORZAyccU0zgyS/zoJ64gdz7fawLviRhNErLqiiFS/tJc1bzY0xCBi
+	 9drOp0ydDfQdAsQe3mNW4gfbEgGbEg5KYy+B9BGrrNRRUba23lyyjBDrOplVSDGC7Ay9t
+	 mlimxEfIHs0AS9LHg53aimdw7ggfpp1BD956IwA1tePgF4GDYFpnw4ArRQfYsf1vRCw3r
+	 VQn5qdQ9usvImLRJe/6Ax0JeqoaedpVNs182ZtvDf82p+CpHwqIGphfvj2w0CD2PC4Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797510490;
+	c=relaxed/relaxed; t=1797510495;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,120 +33,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=136FXZKaiPgXCa33J9qsnEMQo7I9YcRb8IOza9gZQvA=;
-	b=K5R6baOjEM5wjfamd6gj63WbzH9IaqCd1NuC9+w2/gTEkFvSYqVuJAt1jhvB83g04f5O
-	 Tqv6dM52ixPdH1Rl2qfbWYvVHRVayIY+BSGF4E3aRAxK3w9CHaSe+utkW5wjxXzXaAsRj
-	 r7/HL6PdwqgPtPkbO4ClYCC5+HBRg2OPbeJGIh1juC2NgDUgYY0l5g1Ym+5nBSJulET7j
-	 pkwd45dZe1/ek4KNNNd02hOnmCBeQ7z5Cf6l4d3R5zZT2NEvm8l5KCiYAfteOtlL7Rcc6
-	 vqmUqJi5kk2RIcfa9TGA2/nLqcm12F8nDnKzbbeAAdvA86a5dy3FHhkPsBVtsuPA8bQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=3hf3S1A3qDmQqaFX/lTsZ6jUIw0wrQp6Pd+baeXNi1w=;
+	b=A6Ne5JhJpJa6DhfI1wBa1HeFVcyfEHjqacN2R1Md78fVluQSTnvjziVcpikUGMlBFJBF
+	 N9CvD7OfZYbE6sN9DSb8i8LISFcHN4Tpa1tYHoPcNAXKKLFvGB1BE8JuGU0+7KHIftYpl
+	 YAEewdr3ZNjtRcqf+iluPE9K0QF4Lo1FutXpkn1z/U9j+O/Ga5XUO+GDbhPp0C8rD1G/g
+	 OmVCnl6tcujYKFJdo9pK1kix9ValFKwc1+/HMOLLHqohIeFaZo/uM4OsJk9QzT+EIbwyx
+	 E5eROUHA/qfO/RhJFYLlyyAsNpdXDE5qW6BMVk8DVmmrE3k3eK3khVcvNXxvK38HNaQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797510490;
-	bh=136FXZKaiPgXCa33J9qsnEMQo7I9YcRb8IOza9gZQvA=;
+	d=lists.u-boot-project.org; s=default; t=1797510495;
+	bh=3hf3S1A3qDmQqaFX/lTsZ6jUIw0wrQp6Pd+baeXNi1w=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=iWNJax1OHbAGlShJmpyTN+zp+ZmkJL4YPbe9ViEV6Rfk/M2vcXQG6MAyhq0EXj8tW
-	 UjS9/K1p50Y2sklwhpgflZZSTHndY49D8LgdVUGGKDA9ntIXw4f0qTMRpEGCMDiEhk
-	 nQVF9JsUF3kqF4pse34rhO6nye8fvMgUmL6ddUdWcK3FLwVDmdVHwGyGik7zjcsMEg
-	 nLeeX0bvxwh9uPEpG9fkLEaZRzjhyDiL438pGn+b5G0UVTXBvw8Id+PdiKbzSWebWz
-	 A4VzYth2V2KX2GcqK7BllrMWkCgMu3vT9ATIiz/zMNKsozh60s77CyrnJYnBsSPqE6
-	 uNeCZaUCNF/Pw==
+	b=xnWrtilWVR4veZSIvwqfune6dnJBRHGWu2+nMZGBF5dssweJ3y/73zcBeCoHPzPRK
+	 H2w/dUSNh6w8sD/dAXHYQ/CIx0cPNTYYVHWoa4zt1PMkQaO9EFvYoPa7yzBYjwXorw
+	 wjuUAE4kh6DKVGZ6062CiQ151jfxrwcSZqAsA68D5tmEPoVtCmlpVHw92R/fCejvP2
+	 87FadXB/w58fuApHQUDY01nGevSiH1csRSd+RqLwUG2PF3qBkS0jgEHIevX74MhZRm
+	 N8N9MDbcVSZMZS6KfGcyngAo0qHVfYoKC4ig4MC84x1drnXE3rYB9cFS9AU0nXo8Jj
+	 qXTKxF7Alk12Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4AC6B818E6;
-	Thu, 17 Dec 2026 12:28:10 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 1B6A51BF
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:09 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BDD8460F07;
+	Thu, 17 Dec 2026 12:28:15 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id A538DE5C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0D40560B02
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:09 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 975A140C66
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qVBUqFGnbMbS for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 12:28:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 01BD06068F
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hC_DMg05tBDc for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 12:28:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7D7E24070D
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::430"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::430; helo=mail-wr1-x430.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=rz5g9nDW
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 01BD06068F
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:07 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-491846221ffso493620f8f.3
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 04:28:07 -0800 (PST)
+ header.s=google header.b=NGHPunYt
+Received: from mail-wr1-x430.google.com (mail-wr1-x430.google.com
+ [IPv6:2a00:1450:4864:20::430])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 7D7E24070D
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 12:28:10 +0000 (UTC)
+Received: by mail-wr1-x430.google.com with SMTP id
+ ffacd0b85a97d-4ebe34a780dso412903f8f.0
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 04:28:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797510486; x=1798115286;
+ d=linaro.org; s=google; t=1797510489; x=1798115289;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=136FXZKaiPgXCa33J9qsnEMQo7I9YcRb8IOza9gZQvA=;
- b=rz5g9nDWoMGGFdcVPS5aKHdJQ5aZwILWpr9XNTU8UWR7NDWq9JExSqsk83k8b+4DpU
- LO9/6lXOrdo1uWezuJRFA9cjzKYiLB5hqSGA3b5Wq1bheBn+FqmgX68zZ240CRFIjJMh
- +BQITP3kROujVlyCXNVWkLQYxydq5YnI3aXvoO82M/G8uIpLaU+qv+MBCl/hD0NWux4r
- k7QI9Qh7qj+pF5MWqMIieZ1lM1Bg+Lk70adrnbyelfJ1GI0uXayOQuazMQRalGGvEumz
- ziE3hfd+0rO/FNQBffDCva+ZwMizHh1OsoXM6pZ7XKbD0xNTG9YaCCRpIA1KAo6hglxr
- yNKw==
+ bh=3hf3S1A3qDmQqaFX/lTsZ6jUIw0wrQp6Pd+baeXNi1w=;
+ b=NGHPunYttndXGXWojMAOgv6JyLlPQsDDEUoz+gUpz9JA1yxSeVc3yWFEIOWzYkljmT
+ vu5rskXXGqIeTr57qojVNN7+rMwwIasjWb8Va6WJExKYMOLA3rUmfA+H9JsQ/2gRdomN
+ NN/OSMII0DC1U/ZHa7Nkfa3dtalG47229Dch8QCTJ2azUOYJ+oGF+yGQcnMAw9JwCAKI
+ Mkmzzo1j0FLUndLSXNZ0GaTXB6gHvPzTtIf9LMM2nLvYjr2B61n9W8RTZGW7FAZ9VEyc
+ w3cHjXoXZ6GHpr6bbQqt9NDKiEAleBUMejDTPeZldMFwFbhpWb5t7O3NQ3TvtmrufZIc
+ 753w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797510486; x=1798115286;
+ d=1e100.net; s=20260707; t=1797510489; x=1798115289;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=136FXZKaiPgXCa33J9qsnEMQo7I9YcRb8IOza9gZQvA=;
- b=mvAPDCfhY5rs+sEo6KQSNDtyJPhkIjDxJ2ptrZO56sWnVmnq41gDtRJH8Y4RKpHQVA
- zIUd8oV+36u/Y1qZSIYbicCf3WGY/i9U87iqtuQLnrIRe/Z7ab06pjfoP7Kz4tOh/D+1
- d40DiP79viPX2ovI004lRCu3v1t5Zknk6HbPoYxE9bNFGikafVHCPRpabxPQ0OVIpvqD
- q8vBMQMNmEoTNxhSQAi2bkhWTsnXxSMlqtPBXnJQ1ykzOWq49JAS5xSKbdBhRsbb584E
- 0mI1p9ZdHvQIQUpuqoHaLZ2H6mRomC+UQH3zFjGdUpATYfYb2REbKuyGnqaCDDaZC/3k
- YuQA==
+ bh=3hf3S1A3qDmQqaFX/lTsZ6jUIw0wrQp6Pd+baeXNi1w=;
+ b=u/sK5sGXI8vAd9rr1axOqRLs3sTXMzOxgb/Ksu+3W41Hrf7qHMmFvBgLOCtqIHv45z
+ MZH5HjIaRrv6DlEgKjH/FDPMfGOXZJaIIjAe4GqBrFf9KteBAvmu/l9+8oO5WOfg9KK4
+ 9zcSXZmkA85gaU53J8YrpwvtlmTcweM4tbi8QNVFlStECbInh0TOqwj/fKqC/VnE4f0L
+ zjAFXUjgQ+2gnZ5tgTb5A5LFLxdOCqGt9vkYl2gBYpG3XzW26Ux+SRQA7K0q+bBxnxMr
+ TZTEbgppOMo5szz//zhAOq5beKac1+BIYdEhJYe6kkekGQd7vqSk3oIA1yxEv+cN212S
+ v4rw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHpgibDfsB3ANDAZMIZJPvRZu2QYV059FwOV6+gwEJN5uk1id76A6s2hx3X6IUFvple0SEkJV4=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEm0tjQeHE+5MSPwQ/LnXblj6YS9PC+DqLgjJZgHGIxOZx3k0Ut
- xCU7dJfKn2Mt5VqLvSwrPBe0M3D82nUxTnPbJFx5+Sv15YAhORIYkhzs+N9rXQypuCs=
-X-Gm-Gg: AZFdTZc4rtwl3IVJ3o0I0fAo14sQ19CtnLJrmY2fwHuu66a6WyGXU/udLN3UvEjYT4C
- 3AiteIabNQkDpYvE+InsFyRe5rnKjOFwaIp4C8jn/Dug6zlYW0QGFsWDm1X8AfY4Sz2crydATDM
- MDi83DaQA/Hbedqo5fV3D+kBWSVTy5s/DujtIAAgTOZN4dYMoBuet9swG2jHEgpmcWZ9o7gJrjF
- yKX5lieRnc86lTCDJw+OFMAIqJiIvU2ypyvM3u6J6BjcWlv/lL/FQ6uLGtee2LF4/rod4MLT62A
- bMB7q1EXSb993yzoF68V+9m1Y0BXKY83PL8B2KPMPcFzYGE+ZlyhtkbgtAaSt6uFb9I4hHtL6KV
- 4c5wVQ5MjMX6g2LJrJTnlszU4PWZcQ5JgbpztU1ZGFBAmt+sw5A7uMrAfEKAzmjIrXxubW57O8B
- TmPL8RFMyzANHEr5nKh+aYuqqPtLkbWXCrqJzkFva4OsJbw4vlwWXeaI0+zGyZJZCBKHgA6S139
- QRmnYE9AYOK/EpeIOk9hTDQ4W0c/Y9KzCO42SUs7cj11+n1CKOmcPzVoJMhOjRCq6poIMHwSE/5
- BbWMjKmyzqSEfoiDsDbbS7mYkadPwUG2cHOKYMPmKdmytXmBxv3Z1IQivp/IsLK2K6ls47dA4bv
- HcLdkRfnsVnGfrKDIg2r/OR1kkZhD0uUQFbm+GH8CFbthwbxIAiJApkbTUZlM0ciq/oIPdog3oT
- Dk/Dj6/0FkLONAh5BA3PMe9qwW6sdRNhQvaPs5MX4MKPLzsqk+lt5Cf0+FbtL/vRtz6ZMwKB4cv
- HGwxqdwRB0mOdwo3jHKyZUS54+bgTFis5uF6SCbeFvJVzhQZ+WpY44RCsNA3AEMIcoimg/+wD3c
- l+NDgPylhU6YZLjyETiyOwC23ZDKkldspKa9IbS1hXpYFWJ7H36qu77n3kyPUEtldxmYoc6JZC4
- 3w74jKljSOe+W1TYpO8jjkoBrl5CS8W+idhQPiOCqGH0XtdOpUG89ouDQqgRXl17Gofw2lz2iOl
- agiLNlaXbgnw==
-X-Received: by 2002:a5d:5d88:0:b0:4d0:6857:b988 with SMTP id
- ffacd0b85a97d-4ec1edcbdebmr2894403f8f.52.1797510485680; 
- Thu, 17 Dec 2026 04:28:05 -0800 (PST)
+ AL+hErHkV2OUFmBnTEyy/UvK/Qv0M/zy56vSKnNMdg9FN60hGKXAGODBwScE+K0U1sEjt9ByiPMDCeQ=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHl8UQgeAl3CRDSfhw5xQrjQ/nJTNH2SCvehwz9Da2GG8Yfkq/N
+ IemwP3JAwRX1sGC97d3H18iFOyCJ/amknSS2xJ62tEv5Jb5sGn5agUeMs62DGlSIF34=
+X-Gm-Gg: AZFdTZfo+7OZKg4UND64U5Kl54tok6CmJ2axa2nowR/vCTu/aW2rdAqB8Grer7b8NtU
+ fOsowVWKEB/akx67a4ek3wSwGH61KgdBxp3+mJT6L8UmymAxwUUqGifGp05ECSpwoBWLDMxNYE1
+ bxmzTRzWwX+soWXj5bxY8Mog/NSr4b9esDFeE5YcXfV4ByV3NnREivJX4jYUeOCpWOvqgS5g8Uq
+ RqX+cxp4lsjYYvcp5Cxx6dTUVnRDX8wpHX9hAM5VsNRzyMRYBWZKpu6skhOP8fIpX664XwkjfKs
+ M6g+e87ri2nYTClg0XBQX6CcGxMJEKLAXsKLuWv9R92MSg4DVfyTo+WMHf06HjoHd1DQsjZtlK+
+ ljEs1IAc7MJJyvzRFOZ2q6EiZajubNs6yh+JNWiMXj0YVPaJN7jX+EFzlYThqmuzpOku13gkXyl
+ 9A1cg0LO1LmTXuhB5ILKPZlAsRYksL4Whxfz9C0CfrBOHerA9gWkdUtJyzprPic1RPL9RwJQLJl
+ Po3qjHyfDWnTwGh0/+HyfIReS3jhiE1FVXdMFlXd+QLiMEc4Ff1kq8mLDFI2i4IoUCv0oEcmGBP
+ pm0iHIM0ZCarKStQPVmj700JTaSW9RZvri19lJavqxaQME/6NniGHSU6BvKCOu12FpoMesJIav4
+ HBZLGTNQADoHJIgwzjrjKc/joq4QxgtpSuFvAzWf96LdTzWv3j/d/HKFjGj1Qp3K9wKzPWLVoFQ
+ hLerINaoO0O/vhsw1TKilevU26bfvh7Ur0wdVBOePJAc2ctfr1WZ9Q7KnvgJ2OfRSa5gzvfNwSS
+ PzJEcgppYi+dAHTlqGLy3y5VTKNlO9oQX/4Sk+zmismEYpiSF+TqGieESLmEp3mIaTQMGTHn44N
+ ol0jUh/kLiwHvdRbZpMUxY27bxrQSvfk9v+cUaMd1CNKsAlNc3FB0+Ww4FhXnXEbk+rl9lxET0s
+ gJ63PRnJQI1Q/4EfRatbcZn9MmOG5zq00vPpeytEBQSbvIo9Doy2w8/w0Meg0o6ieWLCtYBkQP+
+ M1xCdKFf2b/w==
+X-Received: by 2002:a05:6000:2882:b0:4eb:1759:1cd4 with SMTP id
+ ffacd0b85a97d-4ec1de58203mr3371220f8f.23.1797510489137; 
+ Thu, 17 Dec 2026 04:28:09 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4ecb42d4653sm1181456f8f.50.2026.12.17.04.28.04
+ ffacd0b85a97d-4ecb42d4653sm1181456f8f.50.2026.12.17.04.28.08
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 17 Dec 2026 04:28:05 -0800 (PST)
+ Thu, 17 Dec 2026 04:28:08 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ana Bobillo <anabobillo3@gmail.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>, u-boot@lists.u-boot-project.org
-Subject: [PATCH v4 01/15] efi_loader: check the NT header size in
- efi_check_pe()
-Date: Thu, 17 Dec 2026 14:26:56 +0200
-Message-ID: <20261217122750.2860410-2-ilias.apalodimas@linaro.org>
+ u-boot@lists.u-boot-project.org
+Subject: [PATCH v4 02/15] efi_loader: do not start an image that cannot be
+ measured
+Date: Thu, 17 Dec 2026 14:26:57 +0200
+Message-ID: <20261217122750.2860410-3-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
 References: <20261217122750.2860410-1-ilias.apalodimas@linaro.org>
@@ -164,57 +164,60 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ana Bobillo <anabobillo3@gmail.com>
 
-efi_check_pe() is meant to check that the image holds a 64bit NT header,
-which is longer than a 32bit one, as its comment says. Since commit
-5dad05a0e61d ("efi_loader: carve out efi_check_pe()") it checks for a
-32bit one only, so the callers read the optional header fields and data
-directories of a PE32+ image past the end of a truncated image. The
-addition of e_lfanew can also wrap around on 32bit systems.
+With TCG2 measured boot, efi_load_pe() measures each image into PCR 4 or
+2. When the measurement finds no TPM, the image is refused. Any other
+error is ignored, so an image whose hash cannot be computed, because
+efi_image_parse() rejects it, or whose PCR could not be extended is
+loaded and can be started without being measured. The range checks about
+to be added to efi_image_parse() make more malformed images take this
+path. Such an image runs with boot services and can start the expected
+boot loader itself, which is measured as usual, so the PCRs end up as
+for a good boot.
 
-Check for the size of the 64bit NT header again, without wrapping, and
-declare the header pointer with that type too.
+Mark an image whose measurement failed as not authenticated, as
+efi_load_pe() does for an image that fails Secure Boot authentication,
+so that LoadImage() returns EFI_SECURITY_VIOLATION and StartImage()
+refuses to start it. A full event log is no error, as in EDK2's
+DxeTpm2MeasureBootLib: the PCR has been extended all the same. A missing
+TPM is now handled by the same check instead of a separate one.
 
-Fixes: 5dad05a0e61d ("efi_loader: carve out efi_check_pe()")
-Signed-off-by: Ana Bobillo <anabobillo3@gmail.com>
+Fixes: 163a0d7e2cbd ("efi_loader: add PE/COFF image measurement")
 Reviewed-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Reviewed-by: Heinrich Schuchardt <xypron.glpk@gmx.de>
+Signed-off-by: Ana Bobillo <anabobillo3@gmail.com>
 ---
- lib/efi_loader/efi_image_loader.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ lib/efi_loader/efi_image_loader.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/lib/efi_loader/efi_image_loader.c b/lib/efi_loader/efi_image_loader.c
-index cb5af68e49f3..b7fb1d383787 100644
+index b7fb1d383787..a32259fca9f6 100644
 --- a/lib/efi_loader/efi_image_loader.c
 +++ b/lib/efi_loader/efi_image_loader.c
-@@ -835,7 +835,7 @@ static bool efi_image_authenticate(void *efi, size_t efi_size)
- efi_status_t efi_check_pe(void *buffer, size_t size, void **nt_header)
- {
- 	IMAGE_DOS_HEADER *dos = buffer;
--	IMAGE_NT_HEADERS32 *nt;
-+	IMAGE_NT_HEADERS64 *nt;
- 
- 	if (size < sizeof(*dos))
- 		return EFI_INVALID_PARAMETER;
-@@ -849,9 +849,10 @@ efi_status_t efi_check_pe(void *buffer, size_t size, void **nt_header)
- 	 * least one section header follows we only need to check for the length
- 	 * of the 64bit header which is longer than the 32bit header.
- 	 */
--	if (size < dos->e_lfanew + sizeof(IMAGE_NT_HEADERS32))
-+	if (dos->e_lfanew > size ||
-+	    size - dos->e_lfanew < sizeof(*nt))
- 		return EFI_INVALID_PARAMETER;
--	nt = (IMAGE_NT_HEADERS32 *)((u8 *)buffer + dos->e_lfanew);
-+	nt = (IMAGE_NT_HEADERS64 *)((u8 *)buffer + dos->e_lfanew);
- 
- 	/* Check for PE-COFF magic */
- 	if (nt->Signature != IMAGE_NT_SIGNATURE)
+@@ -999,12 +999,14 @@ efi_status_t efi_load_pe(struct efi_loaded_image_obj *handle,
+ #if IS_ENABLED(CONFIG_EFI_TCG2_PROTOCOL)
+ 	/* Measure an PE/COFF image */
+ 	ret = tcg2_measure_pe_image(efi, efi_size, handle, loaded_image_info);
+-	if (ret == EFI_SECURITY_VIOLATION) {
++	if (ret != EFI_SUCCESS && ret != EFI_VOLUME_FULL) {
+ 		/*
+-		 * TCG2 Protocol is installed but no TPM device found,
+-		 * this is not expected.
++		 * The TCG2 protocol is installed but no TPM device is found,
++		 * the image cannot be hashed or the PCR cannot be extended.
++		 * Do not start an image that has not been measured. A full
++		 * event log is no error: the PCR has been extended all the same.
+ 		 */
+-		EFI_PRINT("PE image measurement failed, no tpm device found\n");
++		EFI_PRINT("PE image measurement failed\n");
+ 		handle->auth_status = EFI_IMAGE_AUTH_FAILED;
+ 	}
+ #endif
 -- 
 2.53.0
 
