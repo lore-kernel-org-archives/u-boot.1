@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A669606A32F
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:52:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11940606A685
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:52:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Ki79GDpj
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=oJxIWvWQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 319BD60F82;
-	Thu, 17 Dec 2026 18:52:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4273E60F2D;
+	Thu, 17 Dec 2026 18:52:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WIOQGe9150db; Thu, 17 Dec 2026 18:52:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7CC5E60F83
+ id RjpR79g-xwjZ; Thu, 17 Dec 2026 18:52:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CB7C460FA6
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533550;
-	b=tf3yB/p7aaigAhri2sFrAJg7ZnIa5hklqvhexnXlX/A5n8dKgLLVijmMiSucNMU6JPr1
-	 ZpNZDTOEPJB3sN6BGkQE8puoyfPe6nV4Izm/i/L4HUKKsnN4qrAcGb3jVzxajLvglI/p1
-	 pOb0vySsO7xyFY1qW7yfzD9edZ/kUXH+paYIy/2WBKEmkifz6MPWymiRq4ghy75f0A+rl
-	 R/JfREa1PKEEsJarMhSi1rAN04r/ek7Kaibg0mzdooNb15KreEQvl5GGEaSy6n5PeRsLy
-	 MzPga6rkLxYm1CL/xVCGk6N0Mevp2UVN68EBE9xYuR6hkjabjsX7pr9B7vEoPsXekuw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533554;
+	b=ZfQyvqIUjs3j5KzN75gZf/qT37ABhlaxCiduL3nJF/e8p8/MbxUqQWPi0xj6Cork7EVE
+	 5eYW0nLNauMdpPGiGWP54snB9xkirwBpLCCzxz7Gf6CPlHAqx41kYQ3B8Q0BdBogSub1S
+	 vuCjmHaG1a9lhCeRHlmrRh+6eutPpRJDdDtRDl2/6v1aPhXangC4yLcLlpXsfEnxKbngM
+	 yFUlmlqDpPbZhJFz8JAWa3BTS/nCvlJWh6EnJqEQMscSm01miOdr3kT83NgWVYocpjYga
+	 G4qd1yFIGIci4SXJvjBmXK+4KGEdok27YSpHSFQUjPr+UL0v9C8f2XhTblezzULIhrg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533550;
+	c=relaxed/relaxed; t=1797533554;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=JCEogm7LJCRCLJ/hw6hlJ0QAnFS71mTwvBGRlYfUTLA=;
-	b=eg5MSCKfvdqbLM7GPLJbaRZk1CL9L3jwPf4pNpZlQt91J0hxOOYTWTHSNlfV5GR2ysue
-	 vX5ueOPGj9YcUKVVN4l8LNJQ0EoaaxyXe/VgKGXZ1ajWrdfbhBwaY8Hf/IS7YE8+D6RaJ
-	 uJtSlPrUZh/lsG4I6fRFCCj9Q3cVrdZAUss8F1jP0DPr1sv7JTkgjK+CTdeXWVTwR0y7x
-	 m/e0x1yU9MaQj54TT4cHqCXjca00pZeojGPUBPrq5uiV9TXChOy9J5QAhKu8xt3FbTwMa
-	 vGUdFAIJlzQbX4mH/iqREg43Yfi3RncOwUqMACopccces6z/VHacC2mRCvfodgbN+/w==
+	bh=hKCTLRTpZ1aKoAGnOS+6tAFSwIXfxD644k4mvXE9PTk=;
+	b=RmnSVHAIkAZCKVf/r8euNcAAOilszYqs2CdeWXATpAqrsNskMN78g+2Qjt2t0dOPIugJ
+	 j+3Jz0z5prUu/slHbDsPJtAXL38XALdik9uJ0zPp0IYna5bM9/MERj5AQVCOX0ZoBeeLD
+	 RpvhEfkYIiDAbCH5TnZ1ruKYtTZvEtUdDEAy2s4W8ok5eNpyNWHQGd49PJW06Y6BJENfu
+	 ZxhZGIQEL4IapWmZLmb70XjhkxY6pREzUQ5jhKHAPuU+PoWJduLuSRWqf8z5GGkCtBdMQ
+	 TUX9aLqrpV+3EM0yYMItEasyQYVSTQWf1p+hF/0SPU40ytguZRsGhxbi8xHvXYe7rmQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797533550;
-	bh=JCEogm7LJCRCLJ/hw6hlJ0QAnFS71mTwvBGRlYfUTLA=;
+	d=lists.u-boot-project.org; s=default; t=1797533554;
+	bh=hKCTLRTpZ1aKoAGnOS+6tAFSwIXfxD644k4mvXE9PTk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Ki79GDpjFi38gl8goKibXwAUNhT/y4/2DKHvEnYMHW7hguk/8kaSWC8I5RvgP3g9z
-	 y9qJHqaysrZ50LGktbI1qfFXJSXf2XJnsUjCmBymarKf3y8L64CbqJCHaFk6Msmnp/
-	 yJ5TPz7zF2pAd3GbXR7XDcsrJSpUa/qRu0JOFLWgGI5SP/s2E2xzLVO6u1KzhU122Q
-	 DRnMapoDfIPLQrmlH7TY2PaVkK73nnYMOdpSliBZXw1Z0w/pvqqHqfGF1zBmF/uLo4
-	 uT9osSaVtMwLVwN211u3bpxrxW95gUo5NOF8dJ42Y9VXFDnqv4ZjYJVamrNrjMOHLU
-	 tgO9GoqN7afqA==
+	b=oJxIWvWQOEm1qGyNM9U/43/7wdDKHLa3OOCeTCuvmvyT+5cVmcWyfrdGGDMd9cXbA
+	 VZYTOQmWUAySO9yO9yq0S/84O1FJXyrxTrZcdublpnRy1FDWyeeECY0M5KvthkjV11
+	 twiDXvxkRQW/trBud37kS5c1FKJre0UgNYk3ACBADjVQtzHQyv3wv+PrP4dp5ykraB
+	 cN5/QT/8s9C75kNG6xzfaPGXu7Tiu9nbm/oGnghvg+ue4PP0s85R81iVYQkcsLic7a
+	 VAKPqKInGuh+xLrbKe60nONOrl+sQfXZKiv1hiSf09IaWbUlPqmo9B2MEPIDuKFdrs
+	 XsoK6z0bvompA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7CC5E60F83;
-	Thu, 17 Dec 2026 18:52:30 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 2B3B4446
+	by smtp3.osuosl.org (Postfix) with ESMTP id CB7C460FA6;
+	Thu, 17 Dec 2026 18:52:33 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id BE459F3
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:52:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0E81640D57
+ by smtp4.osuosl.org (Postfix) with ESMTP id B018E40D57
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:52:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ntjz1Cs0dUZ3 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 18:52:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A34E840D5E
+ id DijOMlMEYjqF for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 18:52:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E560D40D5F
 Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4420:2::70f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,26 +90,27 @@ Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn
  (mail-sh0chn02on2070f.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4420:2::70f])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A34E840D5E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:52:23 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id E560D40D5F
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:52:25 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0695.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:1b::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Thu, 17 Dec
- 2026 18:52:09 +0000
+ 2026 18:52:10 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:52:09 +0000
+ with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:52:10 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
  n-francis@ti.com, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 2/3] ufs: Bounce buffers the controller cannot DMA to directly
-Date: Fri, 18 Dec 2026 02:51:52 +0800
-Message-ID: <20261217185153.973929-3-joshua.yeong@starfivetech.com>
+Subject: [PATCH 3/3] ufs: Flush the whole descriptor of a WRITE DESCRIPTOR
+ request
+Date: Fri, 18 Dec 2026 02:51:53 +0800
+Message-ID: <20261217185153.973929-4-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217185153.973929-1-joshua.yeong@starfivetech.com>
 References: <20261217185153.973929-1-joshua.yeong@starfivetech.com>
@@ -122,56 +123,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0695:EE_
-X-MS-Office365-Filtering-Correlation-Id: 66a29c9e-3d67-49cb-d15d-08df5c6eda99
+X-MS-Office365-Filtering-Correlation-Id: 759535b7-f798-4037-aaf2-08df5c6edb4a
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: 2vDTCuO2iFai063GGq1O9V5aex0SryKOiIRJQ0wpvWE0c7QvlhmG+eEP7wTn7rFVfkJMVOosWFXAg2M8uuWF39zEhr5fIxhzCS1X5P7BhFJxmjNIasMh0nq0dmngEcp2SlEf7E5HTK6qzAfHKGKIve4fXwWOUWsEp8DMe5iwfM57OWGSC0CWAocpZz7yIBQE4+8BCr1zQ9NM28Cvn4czE7e33uJMmv7Ba/YWLMXXrdXqDPztUGjgnyl+HUKQ4jtDUT+wLJAswTypdhZSUJtQhZYhaCGFjSxsi+4D4jCLJ5Mhy7tz2wXP15w3NaDWiWxjtzQYM8jK+RIydCfBjPbz5XRe+0phrbaBksYIXw/lfo3lcOKk4J1a4K+4cyQpf8eHC0BRcon1a3YUstrqULpZCbmxt6OIvh/VdszGtpq9y6s74Evj6aZorohDjGXXWtFmPAdpH9YJb0NLEscLR/JdBWiwnhCNclssKPmVb6wGXKypbwWncDizzYOIKpwXTOkWZu+NCUQRNOd3pB07YzvzHO3l0w3wQYdvLIafpDQzEf+LNJjaKeH32tNSLe9uhsoV
+ ARA:13230040|366016|23010399003|1800799024|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261102123227099003|261028144727099003|261026121527099003|261026135527099003|261022075727099003|261022113327099003|261021123027099003|261021133027099003|261021121427099003|261021135927099003|261026130827099003|261022105027099003|261022115727099003|261026140227099003|261009223027099003|261021130227099003;
+X-Microsoft-Antispam-Message-Info: mZa903X2erCCufAz5oiiaLApX5ZchJOuC0foW5v0Hjax04X6FHqZnd4LMqbP68sftWajqtrQ6ZS+8I32MomZr7bjoO2ziq9wCn6e7Mcb+TvFAI15L9eckTooFDy5u2WZi1qPed0BnP5J9cqZSH+OF1/0SOdRT/djAWIC4mYxPdbLRceGjSpg7PxrWcA26k+ey0Faa+aaxGviXtlka7Zfl2uBn5MdSaRpfRgS+f/Rilgs8/nqhZYchx139nyA+z4GpTrhmwBuEZ5luM6/qyT+Sq1RYOuVp++IxWsfhMjYCZJWD2ZcoZelabjbzL6oUf9GAhTLiaFV1FlzujBEEug8RsmXmYYIHA1pu6W5O+tkQmiidmM2O6aSzXPNPeY5vIfkUFt2y7/fK/GxZbXSuQhpCCtJylVTmvVuaRKs413/urVb2Mte7J5XaVjg2wx9zRh8pb3KHgeIfG7Fv23OkDFzzx0VD8M8WbnBLXpqkNg/apwhWXHjDk+hGCEP7ZOlUD4LEFEqzXaEwjOTOdM4TY8i7emsTNT8bQKahKYUXC3e1RP0mNiX97QIIQG5VuSpn6pz
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003);
+ SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261026121527099003)(261026135527099003)(261022075727099003)(261022113327099003)(261021123027099003)(261021133027099003)(261021121427099003)(261021135927099003)(261026130827099003)(261022105027099003)(261022115727099003)(261026140227099003)(261009223027099003)(261021130227099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?AgDGf0FDMlbZmNZYCpp5+omFvmtY/kBgPr293ietUHd93H1u3zcxX3/2b5Hb?=
- =?us-ascii?Q?D7m6IcbaBdvafr+P/Pat3LagLC1l4AkG3dZG43ZUF6L+KH4iMGJJ9PSLh85q?=
- =?us-ascii?Q?HpjoeqJ+3bUrRSDZtcq4L0VXkWweMnDsIyjZIvzX6LQJU3orIA0d/aHxHum9?=
- =?us-ascii?Q?4gkpZAPmVLx1VBx74K9c+1b0PJd5ef8KrHZ7aNIQaP2Hbn0c4LPf20yxTYCm?=
- =?us-ascii?Q?SWePahpdXUnk5RUGVGA6h3dKDujQTLnxORYJdL46JSevJuDu17b4+ta8FLys?=
- =?us-ascii?Q?VH88TZEW++OfWkaMhztbuDsb0K+dUgxOoFZijy6P1dXM9wjfoIYlZCCQOFJr?=
- =?us-ascii?Q?FhB2bvNtrQFcSIcJh4GWFcJ1iHt/QS8fYxVTkMJK4kQbLMQODD94OTUmSexN?=
- =?us-ascii?Q?EeNS+qmG+KlgcJ+x+OAn1Ejtt9BPPpW8chnmgHs0FlEk9f6B5aed/YGgdxfX?=
- =?us-ascii?Q?oBafVIoiIiDQnmDyhly33/+/B8zwIbJvS+R/BoZfS3CvI4L1NsSpE7/YSI/E?=
- =?us-ascii?Q?d/Gum3uOa1oWTY3UDU2Zc9QdAaQwaGIAMxiPyC3ZgMvedUxtwPnD9gBuYqof?=
- =?us-ascii?Q?Dc01Ei+PaN2vtQHeD7ijOF+vq+bd3VixaquMjLhUQN4Ugnn22qGw03VfyjD+?=
- =?us-ascii?Q?6v2K/FiauoZljKbk394f06Rx45U8Yos3qYpkE+JWYYy+jo9/HNBKhOXmZqsl?=
- =?us-ascii?Q?wN1QFIRcyYFf3D557okEkHZ8vN/TwSqallNeNh9e/iLCx91d+0L1xc9JYAIT?=
- =?us-ascii?Q?8ntNpb8lC/PqQZo8EAXEFz9AhORI40DpKNXDyZu/EZBkpjPM8M5wF3JNyivc?=
- =?us-ascii?Q?Mv1NNMxYfJVViDl2Z35DBulDiyRu3lMZb4jgPIpXhQCK9mf07FP7/oS8FHkl?=
- =?us-ascii?Q?R47hYZtf+9vsOxJj7z9q8RsyXFS+f5IhxdflQM3WRAT2mDJkQmhIhxtN7OVK?=
- =?us-ascii?Q?YV6PQkBiCK9z9eYPzEcWdkB1q60CzujpVp37eFO9l+WUp4w+EEPJAoEfPjvZ?=
- =?us-ascii?Q?RngEQFc2GdhT23MRLNqyAhpnuiUQzSghgANa3FfNfWdaZvVrpFeOQ3Y0Gc8U?=
- =?us-ascii?Q?tW8Dxf/WirBR5HD9fW0GtybJgfgKM3PnO8Q37vT04p0JukSJVIykXYcsncF+?=
- =?us-ascii?Q?sHditJ7nYrx25LL2fmwYBVAoyi4M/WzYF2fBjzdl3wTHgVw+EMRz6vjJ+M7g?=
- =?us-ascii?Q?taNpaW4RPP/m7mGAlbPDBCgTKFqLNG2d8XdnvBA+xXkMgmIKM64LPgWIB+6h?=
- =?us-ascii?Q?hHC3cLKNlC3RHz4GSg729QkdyakpeV26fgUDnmO+AhcnQwFRxklb9IuQtRy8?=
- =?us-ascii?Q?563ZPE5ZtFk549pdr86NkrHRiWCleSdraBMn8PUeMEjZ/+Wckx/G27bBwKrz?=
- =?us-ascii?Q?8upj2eUNVhSY0Ooi2H4bbAEQvP9OxhE1axmxJ6Zp8nNWSOoPOj5Yf5seNwhp?=
- =?us-ascii?Q?k4GdGtBAn5LoAI0zCfYBeoDAVSCiaRgZz5E00BfjDhEEqtIzhxFV2K9khWrj?=
- =?us-ascii?Q?m1U4vKqUEqXjKv1HzSZo3jwWMKHQtSq5xzYmoVh3Er7C5EIHoLFKdi6e22hd?=
- =?us-ascii?Q?u4JblM1+9QhJcTwzA83dNMgq54qr1vcmSlDVyVgmy7LG9XPKnz0NH6bnE32G?=
- =?us-ascii?Q?wZ9N8EbA+hf5Ma73beplIaR6tLXzz8ODldYz+Enm2I7z8yt6R2o7QJcO1ctB?=
- =?us-ascii?Q?JqNN1ospP0aPZL+tutnmwliPj92zWu3fEmmMbjLM/b3aqlSGOcfF5TW4M65j?=
- =?us-ascii?Q?zUzpvWOcgMJXSu6b4JJKZBOpGYljwDQ=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?WZVJ3swNaVnIjaZzf8XCX/6A3aiP1haU0NbldcVirVul4Asxry4759uNQpIe?=
+ =?us-ascii?Q?pfmsndrvn4bPkwtkeGHEcmraClkQClf3wEYfAThCrSdYNnxGlLdj7Scjr4PP?=
+ =?us-ascii?Q?i2HVACAQFzS+4PkIw6uEc1EqknTS5HQqouofwu32onEoq1EXRqr/z1TDrit4?=
+ =?us-ascii?Q?gNNYylSeh52ng981WEGAqZTTPH5XZNcoyRL+M6WiW+JbPaiORdTlBSDuc0IB?=
+ =?us-ascii?Q?S8RsS089mcBoNPU1HyKKvLOzNvCE4BT/F/c6Ykg3hQwbmu/OvC9mSBdJiaE0?=
+ =?us-ascii?Q?jdaked3StfA1kyj0akkr7CH+dRCgC3Wjcm8Y87CGkTPUd9vJZttUEjmvIPh2?=
+ =?us-ascii?Q?MqAFYDHraVpguQScIO/vBST4UsF9e0bxC0hXqIbAg+RHYGCVHfsj4fWX0yey?=
+ =?us-ascii?Q?8QuMqLceMRbKPVMZ8snEtFfAaXFFbV9paFHnkuXavFf6jUhr4ju/7+97KzQF?=
+ =?us-ascii?Q?I5rqJdk7tICq1ln19+YusGzG9oPl4G7dH7fkhGj+izmhjpCnuxGqsBhw6QRR?=
+ =?us-ascii?Q?6l2HWhQUP5or/tY0uLkK+Ck/lwnMHfADloETUgtvZSq0Gqa/jrPpApdzl7AO?=
+ =?us-ascii?Q?LnUpQ8NQ0PgDj5gfgiPO1lAYTpAdMTzVtCP6BUmZDBfR5m1kuChoiA97clsu?=
+ =?us-ascii?Q?zoEzeHIv845EY3phHmRlurjVFUjQIFf9ER1pqKpc4ayQbGgJTnnozCPxmnAW?=
+ =?us-ascii?Q?iIuM0tH+kwXrxl0OyNXYYvkFgY+Mrr4hLvg/LvAr3qgz+MiPyMuTtojgzUbx?=
+ =?us-ascii?Q?xwT515N+cA4I9kQ8VH+9ouF+jR1tDJ5n7Oirvt1ri8poTwlA2JZDVkApcSNZ?=
+ =?us-ascii?Q?eGVVRnCrALP+AUw9MxWOArRe8aSI7iI78A9UjnP2RX7DBdMVJYTbQZ6zs+d5?=
+ =?us-ascii?Q?tZkHZDzFrPR10snc65iSiCB7BtOuSrNJpwKmz5USNSPeUoPAOZ8lnYiYU72g?=
+ =?us-ascii?Q?gCfuHlG6T8avwBQQaznN1kIAUfFUpz6Dt9NDmfLAPd1yepun2rLxkzttGHyv?=
+ =?us-ascii?Q?K9SCqgQvW+P/0Jg/zZqgTzwRo7ncgL1ZP9eOIJKllYHFStxc97N8L89jkTSp?=
+ =?us-ascii?Q?u4sdzhdv8gT40p9+OShjg/Rd/C0xC/oO7HQrz8FGIJkJ2coDE5y0asRNNwHT?=
+ =?us-ascii?Q?QvcBGxsc+7xMpruUaCmZJPUscm7tBzYfGlGbAQk1MkuJl4xzzYKY35zoVcHB?=
+ =?us-ascii?Q?xS+KnHSNLUJ98iQEU7JhUjH0ov7l4GvM7r4aVLb+f9j2Teww2ZNCfbAAvWHA?=
+ =?us-ascii?Q?Dhd7nCOTaVT/HzFgvL2kWEaWN+dcGPGfXASl0qjD4lik4GuDQVidSgeAQdFQ?=
+ =?us-ascii?Q?gatsc0MYNLVEwIEhAyh48HPzLOK0SbBJMaIwK87mBR0VVDhKVCopsAKxhCi8?=
+ =?us-ascii?Q?06Q0OnW/kWTOwBnWAkkNlFip5va8Wpd2r+BtFuiXjjJDyLKn1C7En4iX4g/b?=
+ =?us-ascii?Q?2f4wsEjV/SuolYnuOOjNgLG9Lqh4OTQxPP5S1dqkndk6hqu/v8cGUxYOWerV?=
+ =?us-ascii?Q?4d1zJQ4rYKdS07M8vpuZbo1NQjw/xDw4VidnJDCYUkOYKMIDJeeKbiuQ6KDb?=
+ =?us-ascii?Q?mi7kV2kl6wWqNMPHKJ4U9iRvNTSoXftwqT+1A6Kq3dtp+nHrUSMyktQYOOig?=
+ =?us-ascii?Q?1tVXdP3/1b0qFUPvkwhLn+D0XUXIgP+bKrNLw6OL84ka1DkbIGaswLA6GyXd?=
+ =?us-ascii?Q?EaFEl7cOQ0P2facA/NhP39yIswI0lVb81beCxmfW2hzreUeHOifgLT//hMza?=
+ =?us-ascii?Q?sHKWZ2bZI85z3i2bhQ7fY/ry6CXBQQI=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 66a29c9e-3d67-49cb-d15d-08df5c6eda99
+X-MS-Exchange-CrossTenant-Network-Message-Id: 759535b7-f798-4037-aaf2-08df5c6edb4a
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:09.5148 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:10.6886 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: en6+33st8hfe/U6rVYNT7U/jT6DKhiPR1wcf3HYwd3/EqpEf0/lFmm6Kc0V4IdZCmgLAvrS0GQNQDJf+bxExyaB/nwXv1cIvZCYjtehaPJ8=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 39Tz7hCUK0wJp93dsaozYJ1SUon+P6a1B5RoPRtVnb84dmrBe1icuYoKSCcJcqyZvjN0kkOQtT9XUd+z4BQYybaCH/w4uE8FdXBoR0qXshE=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0695
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -185,40 +186,34 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The controller ignores bits 1:0 of a PRDT data address, so a transfer
-to or from an unaligned buffer silently uses the address rounded down.
-Cache maintenance also works on whole cache lines, so data sharing a
-line with the buffer can be lost.
-
-ufs_scsi_buffer_aligned() only checked the 32-bit address quirk. Also
-return 0 for a buffer that is not cache-line aligned, so that the block
-layer bounces it. An unaligned transfer larger than the malloc pool now
-fails with -ENOMEM instead of corrupting data.
+ufshcd_prepare_utp_query_req_upiu() copies the descriptor of a WRITE
+DESCRIPTOR request behind the request UPIU, but flushes only 64 bytes,
+which cover just its first 32 bytes. Without coherent DMA, the
+controller then reads the rest of it from stale memory. Flush the
+whole descriptor.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- drivers/ufs/ufs-uclass.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/ufs/ufs-uclass.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 6ef01f8e4aa..fce7a050f47 100644
+index fce7a050f47..4745283b259 100644
 --- a/drivers/ufs/ufs-uclass.c
 +++ b/drivers/ufs/ufs-uclass.c
-@@ -2288,6 +2288,10 @@ static int ufs_scsi_buffer_aligned(struct udevice *scsi_dev, struct bounce_buffe
- 		return 0;
+@@ -854,7 +854,7 @@ static void ufshcd_prepare_utp_query_req_upiu(struct ufs_hba *hba,
+ 	/* Copy the Descriptor */
+ 	if (query->request.upiu_req.opcode == UPIU_QUERY_OPCODE_WRITE_DESC) {
+ 		memcpy(ucd_req_ptr + 1, query->descriptor, len);
+-		ufshcd_cache_flush(ucd_req_ptr, 2 * sizeof(*ucd_req_ptr));
++		ufshcd_cache_flush(ucd_req_ptr, sizeof(*ucd_req_ptr) + len);
+ 	} else {
+ 		ufshcd_cache_flush(ucd_req_ptr, sizeof(*ucd_req_ptr));
  	}
- #endif
-+
-+	if (!IS_ALIGNED((uintptr_t)state->user_buffer, ARCH_DMA_MINALIGN))
-+		return 0;
-+
- 	return 1;
- }
- #endif	/* CONFIG_BOUNCE_BUFFER */
 -- 
 2.43.0
 
