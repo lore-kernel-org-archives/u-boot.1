@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3337B606A32E
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:33:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5AC2606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:33:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Tr5gSFKa;
-	dkim=pass (2048-bit key, unprotected) header.d=iopsys.eu header.i=@iopsys.eu header.a=rsa-sha256 header.s=selector1 header.b=BCRX7CH3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jVMckFWm;
+	dkim=pass (2048-bit key, unprotected) header.d=iopsys.eu header.i=@iopsys.eu header.a=rsa-sha256 header.s=selector1 header.b=uCk02SXC
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 10AD5411A1;
-	Thu, 17 Dec 2026 13:33:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9DD27411AA;
+	Thu, 17 Dec 2026 13:33:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id IQbuFlB8Wlri; Thu, 17 Dec 2026 13:33:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9F3AC41152
+ id Pl8JjFp4HPmA; Thu, 17 Dec 2026 13:33:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8523541177
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514395;
-	b=QceeiJlGDR9WrNqoulWThoGhcztQI7fh77yVCxN1h0xiR/ovwjQ1VLE+NWQhemYaFjDt
-	 y1eZfaxZkLkMrnV5xn5om+fXUmbHpRbLn0oBogTr+M1Atyv6nquqJcivo6HqYSHy/1LHd
-	 wlbZ471g/I8P5GFGd6VlvmiyZTF6/YiBBOPTrScZWa62JcMSZChARYmLTRMuv6fXAYzMT
-	 x+AIAMsNieoyEjHtQpIqTnf2vDOTl6Ll8nUi+1P2d+NA0yG9yDMoHQiPjAC2mILk6podb
-	 sAcJMNjoZZ+zUITeaFADMhjnzYJRcIpQWgyIrWmpOYkSlP3MaTXTsg/iigFzMb0Htlw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514399;
+	b=SMhuW0rq/q+vqCwr0KH3GgH3CBQ1+Co2RtiIvm7Tz3tgn+pU4NcORcst6GfXnt+TtVaq
+	 NL4ZPKdqtLNaJTD2ZFzNmcMQMFaPgONz4GOVWNeeUlxNgLaSXVcmnUyzBFdegwP8/Eiiu
+	 boNWKYfr4q5wHiNd2PaPvUJG872EGzVhQwvmGigX9KGtKAhz0OAIzhOyFaHCgmezk6cdz
+	 924FT70baOjhWGVSoD19wOVV395dUAyzIHZ68tINRR2817JQh4Xji75jW6e1Y17IVN0MX
+	 ouK4D65dZGCIlW9Y4CInrXbhtNlRaXcVu0onDAKBYLE+4VPbPVkDazhsyqpoMzUO5HQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514395;
+	c=relaxed/relaxed; t=1797514399;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -47,71 +47,73 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=S4CtGi7u6VoNkPvQUr9seU/jbbqUGmOuDUbwaiIYb8s=;
-	b=NmuqNivneAyJQ2yCxkMwrxhy6Wm9s51BCrG1ylGZHJ9DEgeOBhOdOEjZtq2mM29yReo/
-	 wRoT0WaaNVUd89DIhjFpwOxPXis464xMou+60jDN/0QnrErXmqryD96ZdPBNYNtO/gads
-	 a1vovBM2IjAovN53ecx+2vDsc2bOCNEkwSroAn6ZOGotxISv4aONoH0kIce0pRAcVfebs
-	 WEIex0BU1ZTdmFFij7XoF3iAqalJXDZUCzJtb6ughIx1rjf01qvQT2XljmiwhXWikSUiS
-	 TSl3UoM9Io0L7nD9bHXSdUWh8Cz8sYhqafBmaqS4T02+nEoS9KXs2NXKn2Gr0uO71Yw==
+	bh=pK5aVgfpG6XXq+/PJ5GFPWmHg/kz91tfUVvI6gTmzSg=;
+	b=e30cRtZzNLjQcaLzFT1/ptsBOq0JcBRo8TIpVboYDPrYg7AamDPgpoDhYeZcgvt8oIg9
+	 kY+cimEsj9aCaY+UAkjvy/mTdxpfmWUxdds3BUgAWNzBSRh2T8CfNQNEn9pLDuMgxlmpg
+	 HQRaH0PEsdGMj6M4sHa4wrG+teSowYNXw+ossWvvqIHvEZvyMT0ts8Z4q5gQLyiDwymdR
+	 yO1GprsbsHAkWAYPZ/XeNzuLdn4i5+uBqY6NH8FqUNSQhigIM/8wUwAkoKwTAKl0NFlFf
+	 G7k0W+eCGwX+EWfrMLgNLutO1W8LsdjD83UKv4KRPS/CitdBg+YzK0AeIo68kZTU4lw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=iopsys.eu;
+	dkim=pass header.d=iopsys.eu header.i=@iopsys.eu header.a=rsa-sha256 header.s=selector1 header.b=uCk02SXC;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514395;
-	bh=S4CtGi7u6VoNkPvQUr9seU/jbbqUGmOuDUbwaiIYb8s=;
+	d=lists.u-boot-project.org; s=default; t=1797514399;
+	bh=pK5aVgfpG6XXq+/PJ5GFPWmHg/kz91tfUVvI6gTmzSg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Tr5gSFKaONWO5plAMYiXkf4WGlCwu9b+vuc6lMCnW9XNLthUGwDrCpohjuQL4kjS0
-	 WnaxfVC6lPVfRJMN/UL6kLp+P6lsKqmruHycHoPWPJxYXmkVR7uz2Pr8lNEZLKga7h
-	 GbolndBc3gfAUWyVt9D7g8JNRWm2YpBExQZ1LnSVC6i0zmt91C+xFDCpmwuRk59RcT
-	 WKoP8rGJKnRJmhi4igwHJta/JeLkmw/35HSDLfmxK6ncTSNIK2yE1MW+DU2FgIQ8PT
-	 z9oJlZMmu/gZzA2pB/wRp3LWb1Zejl7R04g8Q/jmHZ8YHinW5hvEbO664T9qG+Cypq
-	 FrINm2Wj1eSMg==
+	b=jVMckFWmiPyV7tMoWNuohLKdG0Y0y1Jop76mErn0od8olz3kPoJNd0Qg54FW+CZrz
+	 qgQt1SJtqQxo3h/eX1Ek0T5bdwllx8lWyIfM7W60jeWnlEifG3nZTyi2kuolNDYGA5
+	 6vhqLb5G0E09l49bWs2RLHp/xGvPbMQ0Gr6LVoaqLXgDyCSnKYCqKA8cD8X8fph60B
+	 Z9K4aD99Gt8u6+bBQL7hp4xdfGBS1uYhonXHZYsK7oA4toJ1eoq6fudo57GEb86jO5
+	 rmcyLFOQTIjzAQ08oPn5yyw04zve2/JdFdCCr2MSDuubCmz4g03toKmz0UPm3pAFWE
+	 uQbsRKE9CF8jg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9F3AC41152;
-	Thu, 17 Dec 2026 13:33:15 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 5731AD7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8523541177;
+	Thu, 17 Dec 2026 13:33:19 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 49C08105
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 48D35820B7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:19 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 2FF6F40F83
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id k601kao3tw6Y for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 10:16:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CC986820A7
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c207::3"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 7wYzOL1z0_eC for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 10:16:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 59FE740F7A
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c201::1"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c207::3;
- helo=mrwpr03cu001.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c201::1;
+ helo=am0pr83cu005.outbound.protection.outlook.com;
  envelope-from=mikhail.kshevetskiy@genexis.eu; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=iopsys.eu
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=iopsys.eu header.i=@iopsys.eu header.a=rsa-sha256
- header.s=selector1 header.b=BCRX7CH3
-Received: from MRWPR03CU001.outbound.protection.outlook.com
- (mail-francesouthazlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c207::3])
- by smtp1.osuosl.org (Postfix) with ESMTPS id CC986820A7
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:17 +0000 (UTC)
+ header.s=selector1 header.b=uCk02SXC
+Received: from AM0PR83CU005.outbound.protection.outlook.com
+ (mail-westeuropeazlp170100001.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::1])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 59FE740F7A
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 10:16:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=iopsys.eu; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=S4CtGi7u6VoNkPvQUr9seU/jbbqUGmOuDUbwaiIYb8s=;
- b=BCRX7CH3Ek9ApOFS1GVgkxyT2pngX9i8yJKcKaaSrYQVrFTIXl65ZicLcKJoUBGAItTNGvY/JOX3/pq55+/0IfeEHSWuk22Cjfc8qonFI/LpAagLjimK0Kfc9jvgjwA0uevd50sgQP2Ht9WDV3rH59mRTGLHmT9WR0PbQXTtT+jP+GcryzvhIGWVc9CcaCL3ePMlR2UVZJJzgAl4qHoA/PcYOHrvUPqnDkqh/XSCd8Lfw8mW18rdVOsppDcCT4eWgVGHiI3PG52HwUg32HVrLUtvSoJVkYrSmtujiFhDHMugY+FB7eLolNvwQpQhNr6R3CM99D/4kzPfeBs5/GQ3ug==
+ bh=pK5aVgfpG6XXq+/PJ5GFPWmHg/kz91tfUVvI6gTmzSg=;
+ b=uCk02SXCP2K83rRFSV59eHeMzThLpKSPKPPIH/KjoL9qM/coFhSy1ZMvK5ZU6KC6PiUuK1ptCNHpQ8BqpIpdec56rBerquereFd47a2gE+Ls72Eml7J91gKygRSVmjh0DRPUyRd5bTm1iE3ntC0ABgYO5gznCJ0yF954emEbiHJTVfX4/BXfweaTOpwd56ngZI1bowtOYYkSPRi5RkTbI+6WPQ6OgIfFiZMpz1eiVkop81cm3vyxKK8oEnm+o1Sv8puw2IuT+/ZjzrBIucg94lVhrYTegRHt4/Xyte7QFnIWned+x/kwUQQ1AJ/0BXDxZyYUOHe1EBZXKy+Km9ciQg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=iopsys.eu;
 Received: from DU2PR08MB10037.eurprd08.prod.outlook.com (2603:10a6:10:49a::20)
- by VI1PR08MB9960.eurprd08.prod.outlook.com with HTTP via P2P;
- Thu, 17 Dec 2026 10:16:02 +0000
+ by PR3PR08MB5641.eurprd08.prod.outlook.com with HTTP via P2P;
+ Thu, 17 Dec 2026 10:16:08 +0000
 Received: from DU2PR08MB10037.eurprd08.prod.outlook.com
  ([fe80::3c7:6d2e:8afe:e4dc]) by DU2PR08MB10037.eurprd08.prod.outlook.com
  ([fe80::3c7:6d2e:8afe:e4dc%3]) with mapi id 15.21.0709.015; Thu, 17 Dec 2026
- 10:16:02 +0000
+ 10:16:08 +0000
 From: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
 To: Tom Rini <trini@konsulko.com>,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
@@ -139,9 +141,9 @@ To: Tom Rini <trini@konsulko.com>,
  Boon Khai Ng <boon.khai.ng@altera.com>, Cole Munz <Munzzyy1@proton.me>,
  u-boot@lists.u-boot-project.org
 Cc: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
-Subject: [PATCH v7 2/9] spi: spi-mem: Transform the read operation template
-Date: Thu, 17 Dec 2026 13:15:40 +0300
-Message-ID: <20261217101547.4063930-3-mikhail.kshevetskiy@iopsys.eu>
+Subject: [PATCH v7 4/9] spi: spi-mem: Add a no_cs_assertion capability
+Date: Thu, 17 Dec 2026 13:15:42 +0300
+Message-ID: <20261217101547.4063930-5-mikhail.kshevetskiy@iopsys.eu>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261217101547.4063930-1-mikhail.kshevetskiy@iopsys.eu>
 References: <20261217101547.4063930-1-mikhail.kshevetskiy@iopsys.eu>
@@ -152,61 +154,61 @@ X-ClientProxiedBy: AM0P190CA0001.EURP190.PROD.OUTLOOK.COM
  (2603:10a6:10:49a::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DU2PR08MB10037:EE_|VI1PR08MB9960:EE_
+X-MS-TrafficTypeDiagnostic: DU2PR08MB10037:EE_|PR3PR08MB5641:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 2f891500-9257-4597-9a9f-8ef7a9a05f6f
-request-id: 9cfbcb2a-7dd3-4bfc-d407-08df5c26c0d7
-X-MS-Office365-Filtering-Correlation-Id: 9cfbcb2a-7dd3-4bfc-d407-08df5c26c0d7
+client-request-id: b6cb886b-e1ce-47b0-9ba5-e503bf6fcc6f
+request-id: f6ae8304-7eb5-4cde-f0ce-08df5c26c417
+X-MS-Office365-Filtering-Correlation-Id: f6ae8304-7eb5-4cde-f0ce-08df5c26c417
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|7416014|1800799024|366016|376014|52116014|18002099003|22082099003|921020|10067099003|261021123027099003|261102123227099003|261021133027099003|261021121427099003|38350700014|261026135527099003|261102130727099003|261021135927099003|261026130827099003|261022105027099003|261022115727099003|261022113327099003|261022075727099003|261021130227099003|261026140227099003|261028144727099003|261026121527099003|11063799006|56012099006|261009221227099003|261009223027099003|3023799007;
-X-Microsoft-Antispam-Message-Info: +cePcmlfvGF40Pr0ovUcaEgOrk4AKzEsGLeyrHoFuYZwKH3ZjwZWkhTG7vJGJYU12+JZnTiWTsjR1E10dQQ71El0VDDTnVQieGK3iOYvJVI48oGQFDkfp+ewLzYNtoRxDZlHoUaIo2v+V9VL+UknvZsnmrcIDDhUGv90YjiSo8rHQNc7zA1fQbOSdm6oVICysEsNpxLkPbjh7eJ5AMqNih2ebvSzSok62rFWHwW07ET+SRcXGmgr4KANGl7bg3SgItRLP/yPsHatiLIDzLIikifs9ytF3vQoKFZXQk5smjBhPBE1d/lMKeUs3xy/YvxNa8/SbZgU3Kttc04/TSzrb9+/oOxpQo8n0jI+CUcI28Dn8xYt7HrStaSk0UoxWKLQiJ2booMgEnJm1JAfrPmtr0XZF3htgrXPkltKMCccObX8RpJey/AuBNydP/82BAJrZOf552ELA0qYa3ve3GQ2imWiy8owVdnBccIlAzvKglzDn++3XcUtD9MZHQ1tlhwWJOYKi50bMEqfMSmKzaBwthLe3pBSF7d1/XnjoQf1qZzVQaYWZ9xXXY1UzxQpOHLp5mf+QTvABwqIhnM9A++j317WQYV2omIk3Hb/G/MJU9pWgUcMPME0/R0HJk+EOyCxpSwKB/KNbAq7neNgnTe5cPFp/uSm1yqiFuJmfThEsS8ZimoQ4SKuynDByV/6WWmD6ffcMhhg3yRuwVMQN4i7udJLN2FwV/JKtKCwxvooot8=
+ ARA:13230040|366016|7416014|376014|23010399003|1800799024|52116014|5023799004|56012099006|11063799006|261009223027099003|6133799003|921020|18002099003|22082099003|261022075727099003|261028144727099003|261026140227099003|261102123227099003|261021121427099003|38350700014|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: GaGDfpibnuTSqJIAsIRQmOHt/zj2xDf5r+R9P3/6b5JuR0btier2nRxaDES8iZJZXChF1VMpi+c5sZgxwhRqjin9BZq/16+LacCrLlCKpB5NgFhdL1pXFQWJqZiRdWCiNeHpNp4yI/io+w6Gg8KlxWZHsoQtYbbzkVcMljmDv6tSSUTZF/3WyJ9gR/Qp5f3UQUotvEQgsD7Mr6zQJ7T7+SkubC8QNk8z/hzod7B/4tECUhYNnjFkQJSpenVbKaoenjTSUmgt0iLhK8BdHeQRQzewCUi5hUffuuid2w9nt8D+xvT0rDjmQdsIoXkL6H1JAhEViwD7yQKedJVkUO9zqzt6I9NIc6hVpILa/SQlTm8kFWyNx/siXph3Qujp1yq3cdvs1SIPnLlpSvTIPbFqwtSfyvhZ5wq78MS7Vx7VEmeSFn4BtDKZs4iJFlIucN8sGlBxW5gv0tckObQQZVH12KcyzT1Dzo0fnHzKGs63kCHI5K9jIf7S1ffj5cwV+SZsjvRNJMTLxdNsvTI7LfW+oBBQnaT/78/xG3N21S7ay0TRDa//svmMFUwaNeEv2EkNm1OCSDO23er/90UQwsVaUO48IxvlIclIq+0CKy7yWZvDOKnlPJpJdeutn3XvxmQ/mg68X5lEPte6J62gZDrh0NFdtaU6jFWUoIccEvFuDZcO8clKlMntrdJGyILpsjhsr43l0pF3cwbgsUoVOwZIN7yNXHAFEllCOc9TEktjzkKPpMZnxoIgpl2voIsCHl45
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(23010399003)(7416014)(1800799024)(366016)(376014)(52116014)(18002099003)(22082099003)(921020)(10067099003)(261021123027099003)(261102123227099003)(261021133027099003)(261021121427099003)(38350700014)(261026135527099003)(261102130727099003)(261021135927099003)(261026130827099003)(261022105027099003)(261022115727099003)(261022113327099003)(261022075727099003)(261021130227099003)(261026140227099003)(261028144727099003)(261026121527099003)(11063799006)(56012099006)(261009221227099003)(261009223027099003)(3023799007);
+ SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(52116014)(5023799004)(56012099006)(11063799006)(261009223027099003)(6133799003)(921020)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261026140227099003)(261102123227099003)(261021121427099003)(38350700014)(261022105027099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Ozai79qXjRTaNA2LP0LUtrcPbKsOu/il7zBsJpSRS6UcAEySJnod764Wd/az?=
- =?us-ascii?Q?ZCT9qawAkgnCSQqzkTWN6mfNKYgtkI25X/7whXvsMrccZqmlDwnrGGG7ljd6?=
- =?us-ascii?Q?+v3jJxCjuiYChi1TgZbHWnbEAb58Y/1aGTkbaqQPu83MpgX1Ry/lWGpK1F6H?=
- =?us-ascii?Q?d3M2PaNk4Kki6XNkz/BYlF7B8M6CHuwCgXHvDk7SFiwdOlAjlre+04Ezmd1W?=
- =?us-ascii?Q?MXtIdi2Y9mVrSQBWtWD/nfLM66g/fhp2B8FGuJ9wx+IlgPDwCJKIaqASggXR?=
- =?us-ascii?Q?AzWfJbXVxqjhvj49TBjPiWyBTazzvf4FI/YhsLJtJWQ06898vDJ8OfQNc7ML?=
- =?us-ascii?Q?Q+oSZ01c4/iWw+7Mln+EbUw77PjMrxJTsGzClRgJkapm/rTADwWrez4ju+/6?=
- =?us-ascii?Q?+qKVcEvIegIg70sI5242I5doww1+kgK1PRyvoMqrN4epLIoTvSN43Dr8bL2L?=
- =?us-ascii?Q?y/JoPX8hvBLla0h45uBcD0EoWTDt69LyQW4aA6dbmG5ke3O2VavJkNEe0oe/?=
- =?us-ascii?Q?O6qMSUdNjurPb43SYhOirnpWPLpNW852ajssZZdGHCe5esY210btB8+2GPUv?=
- =?us-ascii?Q?Gl1/F9SHbCPEFz4m5PPK14mCZbJ/nwSxScIgWEoyTNm3ljlJZwwVStb21b5l?=
- =?us-ascii?Q?wG7sh86mm6vzOGOm6UmfG2c6k+f1VqsMumObADguepshlNzX/dfkKdZDr20t?=
- =?us-ascii?Q?8EV3tNPYsCR2MR5i44MCSW88ZGyKAHPNuud5ZCeq+Na4Nn52bSyyki5jYMyO?=
- =?us-ascii?Q?gUsYmCuT+ClvTP34BC2p/hrTuq1i/B8yOQC1LNbvUOtI4RD5Im5VjfWooj9+?=
- =?us-ascii?Q?PsKFJUj7KQq+khSk05xRpnJ4MVQLN5M00LNg25CmoPcX2rqnTES2XQGWU0CS?=
- =?us-ascii?Q?qotvdbnLCQ/LYr6qKd9ybSF8z/+GTWqEIgwzc2zDWZvyYRwD9IVkZa3LOmYN?=
- =?us-ascii?Q?oeK8+/RzermuSUzBKgKlD/EQOlcAf7OOtU9mQbkPpWEgaHyfN9UIaAAwwPnU?=
- =?us-ascii?Q?TP8QECRHPIFakGUmoXWE1WmS7okmAdtsQvOLPoBSQ6eSc8DHt6rfngaU6V1X?=
- =?us-ascii?Q?u5qscwbQJzb9AcHR3sf/hfnD+Jqx6S6zI0GOkKtnYu1PPfk642Ro8RgKCReP?=
- =?us-ascii?Q?KefjJTnxfkw6cgaVtL2oY8B6hgggkhrwzgqbAIYuKuvipBieXxF1G+WJrS60?=
- =?us-ascii?Q?lL39u3asmXItMwjwpiXVzqiB89STGUddp8+fPQk9ksH0tt8aiuqXU9+aSnE8?=
- =?us-ascii?Q?/zoS29RHdF4H7GcBP6lhTK4Mqp2FekpzB2n/6g3czEVNBIi6E08moxmMfkiW?=
- =?us-ascii?Q?7M0B/rKng8fQDKD+T1/CxBwTeZQre4C77w6WVueRrPpgUU5zdMLcqznioKk4?=
- =?us-ascii?Q?Sf7+QvO7jOW1q4erBcmjR8vwWbl4H2A33ZeS+oL4yjfd8N0hYCnCNXteHEnx?=
- =?us-ascii?Q?ieg7y0NTdPnoiX/EYZbuiVcJapRT5hBVmOJhfCjmqi7/zZV8GRHlcnCjT/5Z?=
- =?us-ascii?Q?k7UCm56pxgOgqdxE8cIPior16zFJMD0nOjZ2Dbf6FiWXFDNaggWQanRC1YDR?=
- =?us-ascii?Q?OTwYx9xIKLnHY3tLPSGsdZ6H+8ZO8FVozlouAXYn+teHRVGvf7r8I7n9jqPh?=
- =?us-ascii?Q?u0+LedjcCXKYbUDHr5p86Lqzq3ed+xKGckRXd+2oU93SQE154rPcU4U5Cgqg?=
- =?us-ascii?Q?yYPG68odQALTkcvcglNMSM6nIEzw415Mfv2Eb7fac4VKGb9hK7yj4mDvVx1x?=
- =?us-ascii?Q?bSImtSGs+GFwnd88q3s6kUWeWMk2PMM=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?W0K+B/J8qYjjYxVINZlKkpKxdprK+5u16pP9zpIPqrBQl/l4RCF6z7BU4a10?=
+ =?us-ascii?Q?9KW2QWnpdTAhwQLC8apJiuuU3aUQl9FTvF5b1pLgEj6nN0CIkSGIHn2/CMKe?=
+ =?us-ascii?Q?RN4HeetJ6a2bBnvLEgQ6tTa9NscSdhTtArzJ1iXZ/+p9/oTGoFR44pYoCFZ1?=
+ =?us-ascii?Q?cvlkuwtv8wpuhJchnz6DCjFEvlgjlyf7bhsRKioy2o3YoVDGforHwOy6bjgS?=
+ =?us-ascii?Q?4SYVds9nnV0kT4D8uxyLa/5CI0OrHyJ6spdn/k0Nqd1M0k5UMYoMn7WmzcWA?=
+ =?us-ascii?Q?FhSI1wzHHihPAbtL6K9Si/In0v+SJvYLXCN3XX1c1QtkXkJD3fjWBixilxd0?=
+ =?us-ascii?Q?B3YpQTP3iHOorqr714NC1Q29T/nvRtMZswlYp6J9uVB+dGJSVYA4JyxZuKfz?=
+ =?us-ascii?Q?/Dv1INjWYXUC+fPPLtNPHrgNDVK/aOTkrlNf2AyLqJER94in+0rYXpuMGhWt?=
+ =?us-ascii?Q?7tCXF+QJs26iQkAedq2HBiojIWO1Vc59wJJ53CphACx9YLWmAfX4kyqGGZ66?=
+ =?us-ascii?Q?tLumGETFoajZeqzS+N/lIlgSbQqAFd8hfCxqb9RgOoWe6o32Ua5Z1D20Aw0K?=
+ =?us-ascii?Q?1CCho0GrWkEcaZFJyVYvRCjegCw9Q9A5SErbUjr5liJ6PVpy2h/qNZWhwtTF?=
+ =?us-ascii?Q?F3rDS65zTbqexa6tAkH8hcm0bBMSRV9Z4xPUDoRCOyfcD+YK51pisHfKFyhu?=
+ =?us-ascii?Q?S6ZR+Nb0lBTIe8avFJeMuoJAM1CcVUqz86kiiTO6P3QhAnaIVmdO509DjH2y?=
+ =?us-ascii?Q?Oni9qpeq/+igL9M7/aEdX/4E5RcgcBOMYaSM5joTM8OvGd0ELKL36YiRj994?=
+ =?us-ascii?Q?XGQgP4K1CWNdGLKwbI5xYb18HmHmAnSbzW1l1dDYpbpTJ3TVi4QDb4BpXDsJ?=
+ =?us-ascii?Q?ZXEVnSDYzWagoUW7ONlNmG9O+KKLJOqvmsgxA3b3hhEOatFsF2btUY6nsA0V?=
+ =?us-ascii?Q?MLu9Cis+8kh2/HBXZmPfMWc/33gWiEC4M3AlQe+5CKafU7BFTzKkX3opbIwe?=
+ =?us-ascii?Q?krJT2/Hhsir02P3i3Hi8gZoBX1UgwxgIEPq27j03nx8y5tUnoALwpX2YXVxG?=
+ =?us-ascii?Q?XM+HsmuntCkUf1WJPqZ/e7N1qhs4myR5HgNc8/CNij5fBPtqcq55wT/KcRjR?=
+ =?us-ascii?Q?U9X2KDcbYuBN4zPp3NiokDCoLo5+xC/x6VJO43k3z6ZhiwFjjEa31pSEsG0W?=
+ =?us-ascii?Q?1VlCM1K3rmGUo8QMu6NM2huBsOHF9MrQANTv5WhHWRSamFw/5bWTTSRpLCs0?=
+ =?us-ascii?Q?S4x1hS5BuhUAfsolqyiAXdBV6qHCgRWxyp7NueKardNDYuJkJFhw+f45k6Nd?=
+ =?us-ascii?Q?Bafc5jFQy3QHwcQY7nM3dUjeRWjDPGOD7ppiOOtGPu9EV5jzBBcuNIrQbkW0?=
+ =?us-ascii?Q?CIrfyEdweWeWfdVfTSYOOnfgmDlr6rpU6IlprHTtC5+ins98hMBNFBFaX1G8?=
+ =?us-ascii?Q?8/ZeeDhQe8Nf+Qo+phmscdqmCdEqkeiJA+U6n10PdidlCA9ubKakpuajqqk3?=
+ =?us-ascii?Q?RCtrJYbRYjOSR1gyPImNlY0wHMgJwGOpfwWPKNYWs+gMMrIc9MuYaNjLofRu?=
+ =?us-ascii?Q?H1WqWDc/jmLsQlYIoisJLDDokpbE2oGLx+AhYHdudhJhYZQ0YlGLkqTqUelW?=
+ =?us-ascii?Q?Y3+Hkb5eiPjVSyeM/jfkxoJXuEmiBkuAsHxbs7yRMA6PJcOLmD+cbFNbhZV1?=
+ =?us-ascii?Q?hVlQ4I3MniQxQYVoc0fGcNjF4lFT4yP7sM4WA+gRv4CPYcJFO42gNzkHMzkv?=
+ =?us-ascii?Q?DA44q8h8iMwbWVA6AwhZw93R+nLY4Fk=3D?=
 X-OriginatorOrg: iopsys.eu
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9cfbcb2a-7dd3-4bfc-d407-08df5c26c0d7
+X-MS-Exchange-CrossTenant-Network-Message-Id: f6ae8304-7eb5-4cde-f0ce-08df5c26c417
 X-MS-Exchange-CrossTenant-AuthSource: DU2PR08MB10037.eurprd08.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:16:02.5976 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 10:16:07.9716 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 8d891be1-7bce-4216-9a99-bee9de02ba58
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CZs842qzHEH61A9QaGJowkBJ9nDdjbZGBwCatlvNTVyxxtHbY5HWZ/mdpqztCjJubC2EFJ5hBx3ER5mW51r6sFv4q5fAEb4+9hFgqma+s44=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR08MB9960
+X-MS-Exchange-CrossTenant-UserPrincipalName: G0OkpQKOjVFsVsbf/eGkw5dVrrtece0f8LJtIYxVhZAz/56HfehaRzhLJLBr9npiueNNtMhrH0KHIs5MvIFrPVWXD0G6rhXGmhT+mKQLLkk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR08MB5641
 X-Mailman-Approved-At: Thu, 17 Dec 2026 13:32:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -226,310 +228,60 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 
-As of now, we only use a single operation template when creating SPI
-memory direct mappings. With the idea to extend this possibility to 2,
-rename the template to reflect that we are currently setting the
-"primary" operation, and create a pointer in the same structure to point
-to it.
+Some controllers are 'smart', and that's a problem.
 
-From a user point of view, the op_tmpl name remains but becomes a
-pointer, leading to minor changes in both the SPI NAND and SPI NOR
-cores.
+For instance, the Cadence quadspi controller is capable of deasserting
+the CS automatically whenever a too long period of time without any data
+to transfer elapses.
 
-There is no functional change.
+This 'feature' combined with a loaded interconnect with arbitration, a
+"long" transfer may be split into smaller DMA transfers. In this case
+the controller may allow itself to deassert the CS between chunks.
 
-Acked-by: Mark Brown <broonie@kernel.org>
+Deasserting the CS stops any ongoing continuous read. Reasserting it
+later to continue the reading will only result in the host getting
+garbage.
+
+In this case, the host controller driver has no control over the CS
+state, so we cannot reliably enable continuous reads. Flag this
+limitation through a spi-mem controller capability.
+
+The inversion in the flag name (starting with 'no_') is voluntary, in
+order to avoid the need to set this flag in all controller drivers. Only
+the broken controllers shall set this bit, the default being that the
+controller masters its CS fully.
+
+Reviewed-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-[Linux commit: 39d0ea33123ffe0214217b529830ad91574c8757]
+[Linux commit: 38fbe4b3f66e5b8e2f2ab8e7ca3d912e1e935fe2]
 Signed-off-by: Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>
 Reviewed-by: Frieder Schrempf <frieder.schrempf@kontron.de>
 ---
- drivers/mtd/nand/spi/core.c    |  4 ++--
- drivers/mtd/spi/sf_probe.c     | 22 ++++++++++++----------
- drivers/mtd/spi/spi-nor-core.c | 20 ++++++++++++--------
- drivers/spi/airoha_snfi_spi.c  | 10 +++++-----
- drivers/spi/spi-aspeed-smc.c   |  8 ++++----
- drivers/spi/spi-mem.c          | 15 ++++++++-------
- include/spi-mem.h              |  3 ++-
- 7 files changed, 45 insertions(+), 37 deletions(-)
+ include/spi-mem.h | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/drivers/mtd/nand/spi/core.c b/drivers/mtd/nand/spi/core.c
-index fb8ca0a787d..14a8703d34f 100644
---- a/drivers/mtd/nand/spi/core.c
-+++ b/drivers/mtd/nand/spi/core.c
-@@ -1174,14 +1174,14 @@ static int spinand_create_dirmap(struct spinand_device *spinand,
- 	info.offset = plane << fls(nand->memorg.pagesize);
- 
- 	info.length = nanddev_page_size(nand) + nanddev_per_page_oobsize(nand);
--	info.op_tmpl = *spinand->op_templates.update_cache;
-+	info.primary_op_tmpl = *spinand->op_templates.update_cache;
- 	desc = spi_mem_dirmap_create(spinand->slave, &info);
- 	if (IS_ERR(desc))
- 		return PTR_ERR(desc);
- 
- 	spinand->dirmaps[plane].wdesc = desc;
- 
--	info.op_tmpl = *spinand->op_templates.read_cache;
-+	info.primary_op_tmpl = *spinand->op_templates.read_cache;
- 	desc = spinand_create_rdesc(spinand, &info);
- 	if (IS_ERR(desc)) {
- 		spi_mem_dirmap_destroy(spinand->dirmaps[plane].wdesc);
-diff --git a/drivers/mtd/spi/sf_probe.c b/drivers/mtd/spi/sf_probe.c
-index dee03662d45..0d01753b884 100644
---- a/drivers/mtd/spi/sf_probe.c
-+++ b/drivers/mtd/spi/sf_probe.c
-@@ -21,14 +21,15 @@
- static int spi_nor_create_read_dirmap(struct spi_nor *nor)
- {
- 	struct spi_mem_dirmap_info info = {
--		.op_tmpl = SPI_MEM_OP(SPI_MEM_OP_CMD(nor->read_opcode, 0),
--				      SPI_MEM_OP_ADDR(nor->addr_width, 0, 0),
--				      SPI_MEM_OP_DUMMY(nor->read_dummy, 0),
--				      SPI_MEM_OP_DATA_IN(0, NULL, 0)),
-+		.op_tmpl = &info.primary_op_tmpl,
-+		.primary_op_tmpl = SPI_MEM_OP(SPI_MEM_OP_CMD(nor->read_opcode, 0),
-+					      SPI_MEM_OP_ADDR(nor->addr_width, 0, 0),
-+					      SPI_MEM_OP_DUMMY(nor->read_dummy, 0),
-+					      SPI_MEM_OP_DATA_IN(0, NULL, 0)),
- 		.offset = 0,
- 		.length = nor->mtd.size,
- 	};
--	struct spi_mem_op *op = &info.op_tmpl;
-+	struct spi_mem_op *op = info.op_tmpl;
- 
- 	/* get transfer protocols. */
- 	spi_nor_setup_op(nor, op, nor->read_proto);
-@@ -49,14 +50,15 @@ static int spi_nor_create_read_dirmap(struct spi_nor *nor)
- static int spi_nor_create_write_dirmap(struct spi_nor *nor)
- {
- 	struct spi_mem_dirmap_info info = {
--		.op_tmpl = SPI_MEM_OP(SPI_MEM_OP_CMD(nor->program_opcode, 0),
--				      SPI_MEM_OP_ADDR(nor->addr_width, 0, 0),
--				      SPI_MEM_OP_NO_DUMMY,
--				      SPI_MEM_OP_DATA_OUT(0, NULL, 0)),
-+		.op_tmpl = &info.primary_op_tmpl,
-+		.primary_op_tmpl = SPI_MEM_OP(SPI_MEM_OP_CMD(nor->program_opcode, 0),
-+					      SPI_MEM_OP_ADDR(nor->addr_width, 0, 0),
-+					      SPI_MEM_OP_NO_DUMMY,
-+					      SPI_MEM_OP_DATA_OUT(0, NULL, 0)),
- 		.offset = 0,
- 		.length = nor->mtd.size,
- 	};
--	struct spi_mem_op *op = &info.op_tmpl;
-+	struct spi_mem_op *op = info.op_tmpl;
- 
- 	/* get transfer protocols. */
- 	spi_nor_setup_op(nor, op, nor->write_proto);
-diff --git a/drivers/mtd/spi/spi-nor-core.c b/drivers/mtd/spi/spi-nor-core.c
-index 7bc889c9629..d568b19058f 100644
---- a/drivers/mtd/spi/spi-nor-core.c
-+++ b/drivers/mtd/spi/spi-nor-core.c
-@@ -401,15 +401,15 @@ static ssize_t spi_nor_read_data(struct spi_nor *nor, loff_t from, size_t len,
- 		op.data.nbytes = remaining < UINT_MAX ? remaining : UINT_MAX;
- 
- 		if (CONFIG_IS_ENABLED(SPI_DIRMAP) && nor->dirmap.rdesc) {
--			/*
--			 * Record current operation information which may be used
--			 * when the address or data length exceeds address mapping.
--			 */
--			memcpy(&nor->dirmap.rdesc->info.op_tmpl, &op,
--			       sizeof(struct spi_mem_op));
-+			struct spi_mem_op *tmp;
-+
-+			/* temporary use another dirmap template */
-+			tmp = nor->dirmap.rdesc->info.op_tmpl;
-+			nor->dirmap.rdesc->info.op_tmpl = &op;
- 			ret = spi_mem_dirmap_read(nor->dirmap.rdesc,
- 						  op.addr.val, op.data.nbytes,
- 						  op.data.buf.in);
-+			nor->dirmap.rdesc->info.op_tmpl = tmp;
- 			if (ret < 0)
- 				return ret;
- 			op.data.nbytes = ret;
-@@ -447,10 +447,14 @@ static ssize_t spi_nor_write_data(struct spi_nor *nor, loff_t to, size_t len,
- 	spi_nor_setup_op(nor, &op, nor->write_proto);
- 
- 	if (CONFIG_IS_ENABLED(SPI_DIRMAP) && nor->dirmap.wdesc) {
--		memcpy(&nor->dirmap.wdesc->info.op_tmpl, &op,
--		       sizeof(struct spi_mem_op));
-+		struct spi_mem_op *tmp;
-+
-+		/* temporary use another dirmap template */
-+		tmp = nor->dirmap.wdesc->info.op_tmpl;
-+		nor->dirmap.wdesc->info.op_tmpl = &op;
- 		op.data.nbytes = spi_mem_dirmap_write(nor->dirmap.wdesc, op.addr.val,
- 						      op.data.nbytes, op.data.buf.out);
-+		nor->dirmap.wdesc->info.op_tmpl = tmp;
- 	} else {
- 		ret = spi_mem_adjust_op_size(nor->spi, &op);
- 		if (ret)
-diff --git a/drivers/spi/airoha_snfi_spi.c b/drivers/spi/airoha_snfi_spi.c
-index 769ec956793..30feaca25e6 100644
---- a/drivers/spi/airoha_snfi_spi.c
-+++ b/drivers/spi/airoha_snfi_spi.c
-@@ -545,7 +545,7 @@ static int airoha_snand_dirmap_create(struct spi_mem_dirmap_desc *desc)
- 	if (desc->info.length > SPI_NAND_CACHE_SIZE)
- 		return -E2BIG;
- 
--	if (!airoha_snand_supports_op(desc->slave, &desc->info.op_tmpl))
-+	if (!airoha_snand_supports_op(desc->slave, desc->info.op_tmpl))
- 		return -EOPNOTSUPP;
- 
- 	return 0;
-@@ -565,7 +565,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 
- 	if (!priv->dma) {
- 		/* simplified version of spi_mem_no_dirmap_read() */
--		struct spi_mem_op op = desc->info.op_tmpl;
-+		struct spi_mem_op op = *desc->info.op_tmpl;
- 
- 		op.addr.val = desc->info.offset + offs;
- 		op.data.buf.in = buf;
-@@ -584,7 +584,7 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 	 * DUALIO and QUADIO opcodes are not supported by the spi controller,
- 	 * replace them with supported opcodes.
- 	 */
--	opcode = desc->info.op_tmpl.cmd.opcode;
-+	opcode = desc->info.op_tmpl->cmd.opcode;
- 	switch (opcode) {
- 	case SPI_NAND_OP_READ_FROM_CACHE_SINGLE:
- 	case SPI_NAND_OP_READ_FROM_CACHE_SINGLE_FAST:
-@@ -767,7 +767,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 
- 	if (!priv->dma) {
- 		/* simplified version of spi_mem_no_dirmap_write() */
--		struct spi_mem_op op = desc->info.op_tmpl;
-+		struct spi_mem_op op = *desc->info.op_tmpl;
- 
- 		op.addr.val = desc->info.offset + offs;
- 		op.data.buf.out = buf;
-@@ -782,7 +782,7 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 	/* minimum oob size is 64 */
- 	bytes = round_up(offs + len, 64);
- 
--	opcode = desc->info.op_tmpl.cmd.opcode;
-+	opcode = desc->info.op_tmpl->cmd.opcode;
- 	switch (opcode) {
- 	case SPI_NAND_OP_PROGRAM_LOAD_SINGLE:
- 	case SPI_NAND_OP_PROGRAM_LOAD_RAMDOM_SINGLE:
-diff --git a/drivers/spi/spi-aspeed-smc.c b/drivers/spi/spi-aspeed-smc.c
-index fb773c44fec..b6f3bd0685b 100644
---- a/drivers/spi/spi-aspeed-smc.c
-+++ b/drivers/spi/spi-aspeed-smc.c
-@@ -982,13 +982,13 @@ static int aspeed_spi_dirmap_create(struct spi_mem_dirmap_desc *desc)
- 	struct aspeed_spi_priv *priv = dev_get_priv(bus);
- 	struct dm_spi_slave_plat *slave_plat = dev_get_parent_plat(dev);
- 	const struct aspeed_spi_info *info = priv->info;
--	struct spi_mem_op op_tmpl = desc->info.op_tmpl;
-+	struct spi_mem_op op_tmpl = *desc->info.op_tmpl;
- 	u32 i;
- 	u32 cs = slave_plat->cs[0];
- 	u32 cmd_io_conf;
- 	uintptr_t ce_ctrl_reg;
- 
--	if (desc->info.op_tmpl.data.dir == SPI_MEM_DATA_OUT) {
-+	if (desc->info.op_tmpl->data.dir == SPI_MEM_DATA_OUT) {
- 		/*
- 		 * dirmap_write is not supported currently due to a HW
- 		 * limitation for command write mode: The written data
-@@ -1058,12 +1058,12 @@ static ssize_t aspeed_spi_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 	int ret;
- 
- 	dev_dbg(dev, "read op:0x%x, addr:0x%llx, len:0x%zx\n",
--		desc->info.op_tmpl.cmd.opcode, offs, len);
-+		desc->info.op_tmpl->cmd.opcode, offs, len);
- 
- 	if (priv->flashes[cs].ahb_decoded_sz < offs + len ||
- 	    (offs % 4) != 0) {
- 		ret = aspeed_spi_exec_op_user_mode(desc->slave,
--						   &desc->info.op_tmpl);
-+						   desc->info.op_tmpl);
- 		if (ret != 0)
- 			return 0;
- 	} else {
-diff --git a/drivers/spi/spi-mem.c b/drivers/spi/spi-mem.c
-index b911134bfa9..667674c5f01 100644
---- a/drivers/spi/spi-mem.c
-+++ b/drivers/spi/spi-mem.c
-@@ -573,7 +573,7 @@ EXPORT_SYMBOL_GPL(spi_mem_calc_op_duration);
- static ssize_t spi_mem_no_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 				      u64 offs, size_t len, void *buf)
- {
--	struct spi_mem_op op = desc->info.op_tmpl;
-+	struct spi_mem_op op = *desc->info.op_tmpl;
- 	int ret;
- 
- 	op.addr.val = desc->info.offset + offs;
-@@ -593,7 +593,7 @@ static ssize_t spi_mem_no_dirmap_read(struct spi_mem_dirmap_desc *desc,
- static ssize_t spi_mem_no_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 				       u64 offs, size_t len, const void *buf)
- {
--	struct spi_mem_op op = desc->info.op_tmpl;
-+	struct spi_mem_op op = *desc->info.op_tmpl;
- 	int ret;
- 
- 	op.addr.val = desc->info.offset + offs;
-@@ -633,11 +633,11 @@ spi_mem_dirmap_create(struct spi_slave *slave,
- 	int ret = -EOPNOTSUPP;
- 
- 	/* Make sure the number of address cycles is between 1 and 8 bytes. */
--	if (!info->op_tmpl.addr.nbytes || info->op_tmpl.addr.nbytes > 8)
-+	if (!info->primary_op_tmpl.addr.nbytes || info->primary_op_tmpl.addr.nbytes > 8)
- 		return ERR_PTR(-EINVAL);
- 
- 	/* data.dir should either be SPI_MEM_DATA_IN or SPI_MEM_DATA_OUT. */
--	if (info->op_tmpl.data.dir == SPI_MEM_NO_DATA)
-+	if (info->primary_op_tmpl.data.dir == SPI_MEM_NO_DATA)
- 		return ERR_PTR(-EINVAL);
- 
- 	desc = kzalloc(sizeof(*desc), GFP_KERNEL);
-@@ -646,12 +646,13 @@ spi_mem_dirmap_create(struct spi_slave *slave,
- 
- 	desc->slave = slave;
- 	desc->info = *info;
-+	desc->info.op_tmpl = &desc->info.primary_op_tmpl;
- 	if (ops->mem_ops && ops->mem_ops->dirmap_create)
- 		ret = ops->mem_ops->dirmap_create(desc);
- 
- 	if (ret) {
- 		desc->nodirmap = true;
--		if (!spi_mem_supports_op(desc->slave, &desc->info.op_tmpl))
-+		if (!spi_mem_supports_op(desc->slave, &desc->info.primary_op_tmpl))
- 			ret = -EOPNOTSUPP;
- 		else
- 			ret = 0;
-@@ -779,7 +780,7 @@ ssize_t spi_mem_dirmap_read(struct spi_mem_dirmap_desc *desc,
- 	struct dm_spi_ops *ops = spi_get_ops(bus);
- 	ssize_t ret;
- 
--	if (desc->info.op_tmpl.data.dir != SPI_MEM_DATA_IN)
-+	if (desc->info.op_tmpl->data.dir != SPI_MEM_DATA_IN)
- 		return -EINVAL;
- 
- 	if (!len)
-@@ -819,7 +820,7 @@ ssize_t spi_mem_dirmap_write(struct spi_mem_dirmap_desc *desc,
- 	struct dm_spi_ops *ops = spi_get_ops(bus);
- 	ssize_t ret;
- 
--	if (desc->info.op_tmpl.data.dir != SPI_MEM_DATA_OUT)
-+	if (desc->info.op_tmpl->data.dir != SPI_MEM_DATA_OUT)
- 		return -EINVAL;
- 
- 	if (!len)
 diff --git a/include/spi-mem.h b/include/spi-mem.h
-index 8c20feebfca..81166492da2 100644
+index 08d854b1e52..7e85327ca48 100644
 --- a/include/spi-mem.h
 +++ b/include/spi-mem.h
-@@ -211,7 +211,8 @@ struct spi_mem_op {
-  * direction is directly encoded in the ->op_tmpl.data.dir field.
+@@ -342,12 +342,17 @@ struct spi_controller_mem_ops {
+  * @swap16: Supports swapping bytes on a 16 bit boundary when configured in
+  *          Octal DTR
+  * @secondary_op_tmpl: Supports leveraging a secondary memory operation template
++ * @no_cs_assertion: The controller may automatically deassert the CS if there
++ *                   is a pause in the transfer (eg. internal bus contention or
++ *                   DMA arbitration on an interconnect). Features such as NAND
++ *                   continuous reads shall not be leveraged.
   */
- struct spi_mem_dirmap_info {
--	struct spi_mem_op op_tmpl;
-+	struct spi_mem_op *op_tmpl;
-+	struct spi_mem_op primary_op_tmpl;
- 	u64 offset;
- 	u64 length;
+ struct spi_controller_mem_caps {
+ 	bool dtr;
+ 	bool ecc;
+ 	bool swap16;
+ 	bool secondary_op_tmpl;
++	bool no_cs_assertion;
  };
+ 
+ #define spi_mem_controller_is_capable(spi_ops, cap)	\
 -- 
 2.53.0
 
