@@ -1,109 +1,125 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE298606A329
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 09:25:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB49C606A336
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 09:33:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ycPeoUYN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jTqdT8oG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BSTBfdah;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKncFyDj
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A7D4D82140;
-	Thu, 17 Dec 2026 09:25:31 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 188C160EE6;
+	Thu, 17 Dec 2026 09:33:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id naJrezb0qZ9E; Thu, 17 Dec 2026 09:25:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org BC0B082117
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797499530;
-	b=Lq2QwRvgJ0el33Y8yTSpD7/JyzPgJh3+3RcQEDBlzbOrkRE0rqWE5M4Cg/zVFD9pcubH
-	 q/bfMml2P/zChxaUWPIvV/tcEifhni8WFAb/qbvel+oOm/uP9+zjQqMlSXJMw6Y9kuDYG
-	 nT6VH3BPZaF1kH16CBf/wWEkMyKVi8htOct4FT2m8zXdwFj0kuSdl3oi/X6k2FLIiCsv/
-	 Z1kn6C4rQ2iiA0Po0NNttY8QtLHQny+TMR5J0QHrA7HtP/kCosVlnKohehQBPXtsUJcFh
-	 3jNWAIV9Dt1D28AuD4K05kElmTDj69nlLl1zBZ87VgmfeLIST00C7O6N4cMPsugDbqw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oFM-qLV7U26F; Thu, 17 Dec 2026 09:33:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 460F560B56
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797499984;
+	b=AZcEhJuOx8BeJUbiEdrQcjBKSdjr8+vYzAryi7yywYnxqn0Db1b5oYXPGRLQA2tNZ+QG
+	 ssfm6n+UCUl8DMMNsjRUlOgLu3OQa6eFBN+8CC0GHpu7eTwatgwEXGQ8d+SRq5d0yCY9T
+	 CKgweFAcP9EtPGYvaMiP52MwGGf2LkpqVM5spAkVifP1/xuo23kGDQfnk3ZKwA/TteBeQ
+	 s3VWTP6WYjj8+U1SZTqjKV+mJet3i7NL21zNkMc6tp4GrRqkTccY7AolY2s4R8FfnjksL
+	 LDVflwUvo/aHyZkVSxuLh+UkBRlMK7bs08ASaKSER14kNDSHKOGHBCcgigKec4HB/8w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797499530;
+	c=relaxed/relaxed; t=1797499984;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=l4eZJeB8kDSFhWY3J1gYknklgco7dFXwXBjUl6a7pI4=;
-	b=qyMQAKlQKdtiiGa/jOmv5HrC7SarEND2Z+O86etG50tPK+Yi09tqSufolu31F3Px9YVa
-	 Rbt2GWsoxOhDewYkzISK8nrxolQ+wYDLi4455YLEAzOZOigXDYabD4/upgTMSB3eAzcxN
-	 VPnCN6b5+AkzTUBBGZNpy+anR+DFjThbbnop5iA6tHXpFzpDKlUEtUOtEKc7O62Duy6St
-	 8MbHXP++4dx071n+YljWgAJU/AKJOrD7AV3Jh5eSELEVp1KLtkTsSTSU+++MLRLLQMb+y
-	 o4SSNYP/G8g6jHpg+ejXHYiVDderBco9HHcFlCFKpmS+y655J+JXMyA/oCl77mmq4tA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=BNIuRVrm8d5FTmVucloesjVLiX9aFEw7ITLjux0Du64=;
+	b=spCXEXaCaXnTMYjFmdUn4Bv2rVPih84pCzVHDUgyjepxO54PUi2HwKoKG3J8Ttopx0Ns
+	 8FQvfk/1ypTvEPO1lPICVIXvXh7zHOwNJmn9RpUlG754f85Aq4yEuEgVARekwyK7XfIbs
+	 3/gCsqogrqMtMz1BxXW3f2a7Hl6Eqg/+u8tRta7Hvk85EC8+zAydmPQBfP9Z/7Hyl3OVp
+	 rdTo235Vaa54W2g5XY1gQSmmvSSGD6IrRq0uD94vWcIifdtZChN5TPes91+VmsZYK6NYN
+	 S6UI5Iezr2Tyn6WSaheUtDX4jLqx2RhM3Vd2gErLVYGPk6aV7rRN1Dcomf+wQ7RTp3Q==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kKncFyDj;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797499530;
-	bh=l4eZJeB8kDSFhWY3J1gYknklgco7dFXwXBjUl6a7pI4=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=ycPeoUYNzL/xwVgOFiNOeWxUcWvMLKHChhKPk72BMMUTwo7pzcTXdH0DwooWefFhn
-	 xe0e+jqrV+Jr47eJ2+flW+iNOavQl/QFndpOWj/3JR14CP5Abp8OOu4V7EhSI9ndsN
-	 65FcYxNakvHU2e75ypL5GLuDYkyfSTG0TCrwLvVq1ZngCOFkcpNmoavSOCXOQVkczS
-	 xrHuCLDxuzqZuYvaq/Zy/0DkuTZudLhvwxE/mbLyi24ggy3IHRBOijEOfcfJBUiukL
-	 2u3taSdxX5WDi6ufMnfCqyKoP3Cd8rKaOlsmhqIC6GvED3MlfJIy0FkcivKIkNwfBK
-	 A9Hf2B+ihLqyg==
+	d=lists.u-boot-project.org; s=default; t=1797499984;
+	bh=BNIuRVrm8d5FTmVucloesjVLiX9aFEw7ITLjux0Du64=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=BSTBfdah4V3yN9vKh84It6V6lNFJ11aFDGeGNrNiIUASsxob2cr3VozdbFUfBA4jW
+	 vYh00wCDHR7EuYKMGeMzocIA3QQA88Qq/9+RtzRp3mKFoZX9LXLLHpYy8EAAezb2Z6
+	 3t98+aB7t2AlFuP42UgNIxqR7vQaBg09oWQP4E0SBlZ20EvamC+pjTGehEu/N7scxV
+	 WQ5aOiYQfbLuchsaKg7ZSkrFBfgz22tSPiZP5/hz3eIweEsOBMH/7GMT380jFDCu/J
+	 g5skKurHu51VTGHE2K30W1cCSQcJABXHelLzDHizsDxqu0wd0qiShMv6WkC+QzJEKu
+	 8QKOp01zbuLLg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BC0B082117;
-	Thu, 17 Dec 2026 09:25:30 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id DD36F111
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:25:29 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 460F560B56;
+	Thu, 17 Dec 2026 09:33:04 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 79D12105
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:33:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C2880406F4
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:25:29 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 597F860B56
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:33:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Mjjd08_1hxYj for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 09:25:29 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D2A804067E
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=mkorpershoek@kernel.org;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id oQKQ-1PrCwP8 for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 09:33:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 82BF3605D1
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=ehristev@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=jTqdT8oG
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D2A804067E
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:25:28 +0000 (UTC)
+ header.s=k20260515 header.b=kKncFyDj
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 82BF3605D1
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 09:33:01 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 0C9C04028F;
- Thu, 17 Dec 2026 09:25:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6F26D1F00936;
- Thu, 17 Dec 2026 09:25:27 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 045AF605E0;
+ Thu, 17 Dec 2026 09:33:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A35471F00936;
+ Thu, 17 Dec 2026 09:32:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797499527;
- bh=l4eZJeB8kDSFhWY3J1gYknklgco7dFXwXBjUl6a7pI4=;
- h=From:To:Cc:Subject:Date;
- b=jTqdT8oGeBlfK7LYDh1LZEGa5GCmeGiUyRh12CV2hAKCdz96ZuaVurj0+NRs3suG5
- WhqpMjBpZcqcwzshdG7XDAk/2iGKWKxUZ0b/J4KIcXo2wEZJ/rqLSelsKxgGIhCsC5
- ZWYeU7+/qUwpq0opHYp/ZIGWTU9/b0ZV3kTANWtMOXHkawsQl3V0pJGvF5zGCU+2AG
- LrOpPkTd7/qO3f09z2Oo05glDYfJb3CC9ilUIdQQ94YISlgnS0zHvjs9QmpkALKI1b
- MKqFMOfMfwjyvBnlg9xw1naXYHAohzmoGhriItpDO94PTpiaq/BzveWJ1BuaeHqMhV
- NgmSf4MZp9erA==
-From: Mattijs Korpershoek <mkorpershoek@kernel.org>
-To: Tom Rini <trini@konsulko.com>, u-boot@lists.u-boot-project.org
-Cc: Lukasz Majewski <lukma@nabladev.com>, Svyatoslav Ryhel
- <clamor95@gmail.com>, Romain Gantois <romain.gantois@bootlin.com>
-Subject: [GIT PULL] Please pull u-boot-dfu-next-20261216 into next
-Date: Thu, 17 Dec 2026 10:25:25 +0100
-Message-ID: <xhkdbbj6kmf7e.fsf@mkorpers-koolstof.csb>
+ s=k20260515; t=1797499979;
+ bh=BNIuRVrm8d5FTmVucloesjVLiX9aFEw7ITLjux0Du64=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To;
+ b=kKncFyDjRVGvfIXYOKpkxICFLXKDOsmHYiAMO+AaEByLUrZzSd1IROxavsrvWixMm
+ gujRB/ksR2KSKk839olqX+BPLr7Ia68EtXGc8ciDqtIYnLvBbh7rl7oxOdmHtSR1dT
+ tqeIaAss9FGACsB7QTceNW2RGRNmrKiifawWN6ZcRHOAJoUW5LgOoJGHPRC12VlDCp
+ DjGgS2gHWaSFTnVZRFf7djzlqICjKl90CZlsQod2BgiZRcWoGVDP4wcyJQOy1HKSwY
+ Knl+MA9vr5pZg2VFGRC/LIgm3YvV72E6KAsmNtEwo3yNSL/tUMHuTK37yps418Ey3B
+ kABuS5vuzT1oQ==
+Message-ID: <b8fd850f-337e-4eff-a2d8-ed60bfef139c@kernel.org>
+Date: Thu, 17 Dec 2026 11:32:45 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/15] mmc: atmel-sdhci: include arch specific clk.h
+ only for AT91
+To: Robert Marko <robert.marko@sartura.hr>,
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>
+Cc: trini@konsulko.com, lukma@nabladev.com, hs@nabladev.com,
+ peng.fan@nxp.com, jh80.chung@samsung.com, tanmay.kathpalia@altera.com,
+ jerome.forissier@arm.com, marek.vasut+usb@mailbox.org,
+ u-boot@lists.u-boot-project.org, luka.perkov@sartura.hr
+References: <20261211133730.975206-1-robert.marko@sartura.hr>
+ <20261211133730.975206-8-robert.marko@sartura.hr>
+ <2d1fac84-e07c-4656-8e3d-0a4542ceca3c@kernel.org>
+ <CA+HBbNHH5tz3BNqc=oP6EkqHjzaTDM9+x3e1tV0OyBHL2f6yKw@mail.gmail.com>
+ <CA+HBbNGxuU4_mvxJ1ipk9NqsOPyu_53x_v2XDC2SNNL_SU8onQ@mail.gmail.com>
+From: Eugen Hristev <ehristev@kernel.org>
+Content-Language: en-US
+In-Reply-To: <CA+HBbNGxuU4_mvxJ1ipk9NqsOPyu_53x_v2XDC2SNNL_SU8onQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -113,71 +129,99 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-22.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tom,
+On 12/15/26 13:12, Robert Marko wrote:
+> On Tue, Dec 15, 2026 at 11:43 AM Robert Marko <robert.marko@sartura.hr> wrote:
+>>
+>> On Mon, Dec 14, 2026 at 1:04 PM Eugen Hristev <ehristev@kernel.org> wrote:
+>>>
+>>> On 12/11/26 15:36, Robert Marko wrote:
+>>>> Microchip LAN969x will not include any arch specific clk.h, so in order to
+>>>> support it only include <asm/arch/clk.h> when AT91 is selected.
+>>>>
+>>>> Signed-off-by: Robert Marko <robert.marko@sartura.hr>
+>>>> ---
+>>>>
+>>>> Changes in v2:
+>>>> - Patch unchanged.
+>>>>
+>>>>  drivers/mmc/atmel_sdhci.c | 2 ++
+>>>>  1 file changed, 2 insertions(+)
+>>>>
+>>>> diff --git a/drivers/mmc/atmel_sdhci.c b/drivers/mmc/atmel_sdhci.c
+>>>> index f3a030ffde5..2b6d64d1425 100644
+>>>> --- a/drivers/mmc/atmel_sdhci.c
+>>>> +++ b/drivers/mmc/atmel_sdhci.c
+>>>> @@ -8,7 +8,9 @@
+>>>>  #include <dm.h>
+>>>>  #include <malloc.h>
+>>>>  #include <sdhci.h>
+>>>> +#if IS_ENABLED(CONFIG_ARCH_AT91)
+>>>
+>>> This is weird.
+>>> It is not recommended to include conditionally. The header should
+>>> include conditional stuff inside , if AT91 or otherwise.
+>>> if it's a dedicated at91 header it should maybe be under some a generic
+>>> header, or it is a generic header , in which case it must not be
+>>> included conditionally.
+>>
+>> It is an AT91-dedicated header that is currently shipped under the
+>> mach-at91 itself.
+>> If you look at it, it's not meant to be shipped as a generic header as
+>> it exports parts of
+>> mach clock symbols, or helpers that are used for non DM support for AT91.
+>>
+>> So, I am open for ideas that would allow compiling on non AT91 machs.
+> 
+> I guess we could ship an empty clk.h in mach-microchipsw but that
+> seems like a bit of a waste.
 
-Please find the following PR for next:
+That is one way yes.
 
-Fastboot:
-* Add board_fastboot_flash/erase/get_part_info hooks
+Another way would be to get rid of the clk.h from this driver. clk.h
+inside mach apparently is a hardware/platform specific implementation
+that needs to be removed anyway. The SDHCI driver should not need any
+platform specific, all mach specific should be derived from DT and
+specific clocks should adhere to clk framework (and/or including CCF -
+common clock framework).
 
-Usb Gadget:
-* Add Renesas RZ/N1 USBF gadget controller
+I added Claudiu, maybe he has another opinion on this.
 
-CI:
-* https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu/-/pipelines/2497
+Eugen
 
-I'll be out from 18/12/2026 until 03/01/2027 for the holiday break.
-
-Thanks,
-Mattijs
-
-The following changes since commit 1ee9117fd7025b47e53dbed378e7d583bc5710e8:
-
-  Merge patch series "tqma6: add uuu config" (2026-12-10 10:58:20 -0600)
-
-are available in the Git repository at:
-
-  https://git.u-boot-project.org/u-boot/custodians/u-boot-dfu.git tags/u-boot-dfu-next-20261216
-
-for you to fetch changes up to 87dd16d346814af1fb799e9c6e5f1b73d59345db:
-
-  usb: gadget: Add Renesas RZ/N1 USBF controller support (2026-12-11 13:01:26 +0100)
-
-----------------------------------------------------------------
-u-boot-dfu-next-20261216
-
-Fastboot:
-* Add board_fastboot_flash/erase/get_part_info hooks
-
-Usb Gadget:
-* Add Renesas RZ/N1 USBF gadget controller
-
-----------------------------------------------------------------
-Herve Codina (1):
-      usb: gadget: Add Renesas RZ/N1 USBF controller support
-
-Ion Agorria (1):
-      fastboot: Add board_fastboot_flash/erase/get_part_info hooks
-
-Romain Gantois (1):
-      linux/list.h: Add list_is_first()
-
- MAINTAINERS                       |    5 +
- doc/android/fastboot.rst          |   28 +
- drivers/fastboot/fb_command.c     |   74 +
- drivers/fastboot/fb_getvar.c      |   29 +
- drivers/usb/gadget/Kconfig        |   10 +
- drivers/usb/gadget/Makefile       |    1 +
- drivers/usb/gadget/renesas_usbf.c | 3162 +++++++++++++++++++++++++++++++++++++
- include/linux/list.h              |   10 +
- 8 files changed, 3319 insertions(+)
- create mode 100644 drivers/usb/gadget/renesas_usbf.c
+> 
+> Regards,
+> Robert
+> 
+>>
+>> Regards,
+>> Robert
+>>
+>>>
+>>>>  #include <asm/arch/clk.h>
+>>>> +#endif
+>>>>  #include <asm/global_data.h>
+>>>>
+>>>>  #define ATMEL_SDHC_MIN_FREQ  400000
+>>>
+>>
+>>
+>> --
+>> Robert Marko
+>> Staff Embedded Linux Engineer
+>> Sartura d.d.
+>> Lendavska ulica 16a
+>> 10000 Zagreb, Croatia
+>> Email: robert.marko@sartura.hr
+>> Web: www.sartura.hr
+> 
+> 
+> 
 
