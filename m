@@ -2,27 +2,27 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87858606A336
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:53:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B69D606BBB6
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 18:53:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0FjSGkHc
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=K4jouM/c
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 64FEF60F72;
-	Thu, 17 Dec 2026 18:53:09 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6803160F9C;
+	Thu, 17 Dec 2026 18:53:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EOXkVasZc2jX; Thu, 17 Dec 2026 18:53:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8197460F92
+ id SAUaaa2KP78E; Thu, 17 Dec 2026 18:53:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CBDD060F92
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533587;
-	b=s78lbWBGXAzr9YSFk5aZU4Xl/7FUxqYo5U5uTjQKwz6FKnGqZHiii2EuaewGPJ45tVX+
-	 9KRFheJMJM6PlEaVciLQBtvhLK/xTz34669+AMQa54bjZiE743w7oui75ZeYwRjmnluTE
-	 bRiNyae6yXvXyB7tETFANFXTUqTmr6NDUJAYuV9L/Lkn3bv5XnYBo8oP4dHX3trgaTelj
-	 SPVn541PWGtFDEEpExhzHks8w2pspNhPdSHEWlz7iNEt3EZZVlIgVodW12cPupR4/fw6f
-	 evPBzv8kE2+8/d9ETBv0NJJZc2zpsSmvNaASbcLAFzgSqWqujBuT4m5Xsx4SwbG6MLQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797533590;
+	b=kEs1LMn7hs4JIGXqWbB8V93Qka8h180EBjqLwsWQX1tm6sw5naGcors2/X33C9pbHiwA
+	 5sYb7VXk23Nr850qk9NCa1HigB9+uC6nEow1J6Pi5Gmayh2IECM8FY3vf2LeyV7RxV0M/
+	 1r1kOKRm9IifQwnXe6gtqggUn/8h7VTcBENYACwRsJ/amWfL3VioGRNE4OFTcMmizcLFi
+	 gwRT2YAjwhUq0le/iUqJetPyt21NbKmIKpaeOU8TykW81yqxBAP5QrSe27pBol067+6d2
+	 vuJDd8HDGy8Edvmjdi149UdeshBc7HzHH4m19+O//W1LkQVTwbm8rm7fymF9Y1gJDXQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797533587;
+	c=relaxed/relaxed; t=1797533590;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=++fqK9MVGpHs6ixw4t/KSDbqVr/7JEL18yGg8YKunak=;
-	b=gd+wKmyOW3H6gH9tjz3muosmZvSRcoLNiePsaLNUeXWe1JACr95TFxUAxPLJIWxQimIX
-	 cEC6amfOZmFMJhPSxnB0ypvO/M1yhca0XDGe5hNCYbcc0DWPiU7Uog6fzrHexLxyxKO+S
-	 7Z7hWz8Tp7UQIPhxWrI8T2WZ3DrHwIgXI2hagcAAHId793rGiBb/wtXvN7rmWktmVmQee
-	 HnGnoS3qVs6pS41N9lF+f1vG7v9hWrd5QVOpFiQdlNgScTofbFsAP9U6DUJbM3BAqff6g
-	 9/xkbmltHYkGwEj2U/GMEXGsEeeA28yw4ULJleYpsAwDzoBQjnyo9kH87IYdoeWudtg==
+	bh=DPYjAHF1a/iV/vkRJyhQorPFPDPTNp5xe7cJ2t0olLY=;
+	b=J/Ej/opyfYqN94Z2stUNmHDPrG1Z9yHApQi3TJAFY/ipAte80cR8iMb0YHfYp9VcE9GJ
+	 KY3YxRI4qnNPJL///vW5WpU3QpnPZjtNta7wCxmr8teLgvNIu7Fgf7cxf4lKJRQq+TlKW
+	 pRZ0eWa7Qsw5Z8mDWFzSR/WWSqOgNKqNo8Ncm7gfs7xvkLbTPd+JMpAmjEhY3k6iTS51e
+	 XWV1jSYHlyEaXWPGmgMxIrg8PofKh3FwLaedLe+8kJFlD8OIzRXTOZ+Pi/yKwKV6Xj4Ou
+	 uWsMGCJ7ocAoAcKw2upK4Jw4g+sWgRqhrD7THvg8CuyouMKaUqByYth+D+eBniu2JXA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797533587;
-	bh=++fqK9MVGpHs6ixw4t/KSDbqVr/7JEL18yGg8YKunak=;
+	d=lists.u-boot-project.org; s=default; t=1797533590;
+	bh=DPYjAHF1a/iV/vkRJyhQorPFPDPTNp5xe7cJ2t0olLY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=0FjSGkHca2enCFVd6KXx0gn9ueDblR2qh/U69WqPOU6vZoYpSsuCQoLReVv1ahW6e
-	 zqqBwuUXfRO2VdQo4l/NqjYxo5CgAkmoDay9ZtCJZm/DrhaHZzMDXpQfZwERFiRlBF
-	 YkRBnVaR6sAFXGIJh9b1SsudntNcCQn9MsJhXhdNbHbnafJZMgDdsmcNwvKmANnRzt
-	 ff/RRGEKfbbNCABf+QotEeQH/UtsbwunGo8lq9+tYGLf7cS3JpIPAKmC0RLfzpLE4c
-	 VYAwykqSkl+lfc7KqjYOMbpeIjgSmtgqn9ewtA0XbqGy1YpJutSgvilne4stMDiJO0
-	 hsV7oQbVx261g==
+	b=K4jouM/cBFEEdmucmvWXvy19cdhT9lFKBQqAMkNGaEVKTWWYUsHWYmyM/kWHpjIoh
+	 Bq9dkHDYOlhWNk+tbipoty1Wrz0LrdOMX/w/v5YtFgngvEjF18VEoT2EkgiUUYpQqO
+	 o+fxMhuoGSt2YJ/DR7Z8phzt/debp4pkhSweY4jaojUpCDi+7DylyXWROz/7ZhWpJt
+	 Bz6jBl5QAtj9e2VVa7GSyGLORBICHtyVxweACYSgy0vP83stNB8jPZcC/As95W9yr0
+	 pw1R8NAQNR76CvpHMfmbK3b5YcLcnNcuSqBHDvm3FfXUIdGYqe8IRk1lGhsjnctIB5
+	 Pof2Zn2S40SYA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8197460F92;
-	Thu, 17 Dec 2026 18:53:07 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CBDD060F92;
+	Thu, 17 Dec 2026 18:53:09 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 37EC2C6
+ by lists1.osuosl.org (Postfix) with ESMTP id 412A843D
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:53:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 2969240344
+ by smtp2.osuosl.org (Postfix) with ESMTP id 32F7A4008F
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:53:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id K5GwEi22YfeO for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 18:53:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 947394008F
+ id zhpJlGxqFBYk for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 18:53:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 3DD65400B8
 Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4420:2::70f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,27 +90,26 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn
  (mail-sh0chn02on2070f.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4420:2::70f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 947394008F
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:53:02 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 3DD65400B8
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 18:53:03 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0695.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:1b::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Thu, 17 Dec
- 2026 18:52:58 +0000
+ 2026 18:52:59 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:52:58 +0000
+ with mapi id 15.21.0688.018; Thu, 17 Dec 2026 18:52:59 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
  n-francis@ti.com, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 1/2] ufs: Add descriptor writes and read the geometry
- descriptor
-Date: Fri, 18 Dec 2026 02:52:38 +0800
-Message-ID: <20261217185239.974023-2-joshua.yeong@starfivetech.com>
+Subject: [PATCH 2/2] ufs: Add logical unit listing, creation and removal
+Date: Fri, 18 Dec 2026 02:52:39 +0800
+Message-ID: <20261217185239.974023-3-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261217185239.974023-1-joshua.yeong@starfivetech.com>
 References: <20261217185239.974023-1-joshua.yeong@starfivetech.com>
@@ -123,56 +122,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0695:EE_
-X-MS-Office365-Filtering-Correlation-Id: 84fb6b69-5d1f-4823-5b43-08df5c6ef780
+X-MS-Office365-Filtering-Correlation-Id: 9f385b92-74d3-4052-bb9f-08df5c6ef826
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
  ARA:13230040|366016|23010399003|1800799024|52116014|376014|22082099003|18002099003|38350700014|10067099003|56012099006|261102123227099003|261028144727099003|261022075727099003|261021123027099003|261021121427099003|261022105027099003|261026140227099003|261009223027099003|6133799003|3023799007;
-X-Microsoft-Antispam-Message-Info: DKja5WfPj1F+UoOLdEE9DyEKdaHNBBsr1Jxhe8tNQFVvWU5C8PSHQeZrmnSax02iGGhWzq3fANtaQcJ8d+au0wt/cZa3+jXtCSmXPNg5O+4m2V5b/nTTf0eT0tNhiB+hWkY3ucQwh80PZobQjnPMhYKl95sk6nfQNjYxIWYqGE15GoMWbZIN9Ah9sCcgNLJgPL3Y4gNsxihc2XSu4k2lzqr0tc/0VK0wuQVeFzBMQQgzqAewghlbROtsF6kgegPNJ+wP7LMZrNL6eVVh2S2lX0v3a6b1bmf2/FjKWBsiCCKEGkAqe8ty7x3wxG1E0PFA3w0l9QaJBbUVq0zLDivFLgbsNZaNQvsOttCdgOqgOWz42cB+/x9mXMzARGWNqHjKCKmzdms4kpk5pB3Stls+JYZ7Wq0w4zOcsOgNqG5tDIXPNck39FGpcxMr6EK8r3tRcIE28anLxrO2SaSkXxOfR58HpORFJqxcwKOmRHNYEKFJc3tsHVaoGirmlha3y4OOGfUlwmM+zteGhTvaC1776D1aaEoygAe84wSgE+HKvB7X92LG69QS9wfzGLw02LnV
+X-Microsoft-Antispam-Message-Info: 4u1bHlgGAXrVBJwcEf/ZG9lwYxTlDVOaR0Z6vvaCkS9S4OMnQaL+tLobmpx6DDebVJhKldpR5Z46xKG1TCwYW6G9gWL8upNimayDUnl+kq9XKdiG9Ax1Yy+1LkNuhkb4qxZFX9Dc583VuY75XX2T3jy3q9HJe83NVp8+luGArs0Rly1q1GRjEFJmP94V27Ku2diK7tIgRyVtKaWULBXsMb6T42yOUhKQwDLEmB98+3Bfa8LxZ6vz5e9DZW/i5sumoObgYbLlhRvz9sfo65UDYjNrjyvlmOG2S7XjslbHtzWnpv84epl0ZJk2PdKsmNm2x3A+oMqqHew4Io7Mu6SsP2vegYAvkKHB4HqFBQTS/6iLmFckdze4z5RUaR2hC+eKHkvugfJaE/TcVOboVuLlY+LpNnNJaVjh/L1X0XCmHOvdCeN8zZuV+CI0mXNlq9Aaj5cLFgsHqNckzjHKkyLfOS+mYA4RY1/OFZNfLQ/8k08sGmhyg9QxSp1W7qe3v+gH1SXREiNePpHzDLmF1qoryiskLvywyLOG5IX8H2L+0cWCtna8MDb282rBmu7EQ9KM
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
  SFS:(13230040)(366016)(23010399003)(1800799024)(52116014)(376014)(22082099003)(18002099003)(38350700014)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261022075727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261026140227099003)(261009223027099003)(6133799003)(3023799007);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?t8uUi+Lm3mHC/0ZicO3LrZgsRIntjgM6vn0PJCMmnd0rY79n04LaDXxAYwy8?=
- =?us-ascii?Q?b526x1Fnw6Hj8geqjjmwl+9u7CM7glAw7icG7uQ2xAHj3RTPjXGCJjvHRIeU?=
- =?us-ascii?Q?ods+PZGfEr72yAAGY2PwgO4SM+gbhnVedjRnu4wnLAcnWTUXL8E2BZOV5d7J?=
- =?us-ascii?Q?s+h5YztzDsKdDXz3sy3ZCksjFdHuCUnb2YDepS6E+T/rOECUcLRtSUi/vQfw?=
- =?us-ascii?Q?AstkF21iW0EFMeeX24o+rgecMYlOT/GEFJEBQ1CiQgQW50H+4J2tk1Szh96m?=
- =?us-ascii?Q?vHi5JvbINv2cl3gtks3XIqAlOVZfGivcTtgZbsB2WZgzBXXflkc2wB/EKYoz?=
- =?us-ascii?Q?YsMKQyJ73uOKt1MCjVTnJDAPnypSMeEqIvtdxFq8dVE0zY1gRRAIanJHGQ24?=
- =?us-ascii?Q?Hn5HFDKUJoKO1ZFeC4cR913k7c7AH0G2/wbIapYACx5DY2hlHq5KohMSEv2N?=
- =?us-ascii?Q?YDkfZbQ5Z9AkTotz9Wwy6qEzbntk3qdaaqVrv3/t2ioqn4wU77lEUeKY3f94?=
- =?us-ascii?Q?ODGQIv1S4+PtxhQq2sa6taOI64Om4NYR/YlGjXnA8v1QU9EsQ6/9wUoc4EJ2?=
- =?us-ascii?Q?RX0pcvS5a+pyl4X4WnyinYcaYzamMELLU/7VsRPcBwWiJkPiDDOv/rlPazfW?=
- =?us-ascii?Q?6iBgGH+jGCvJtjfRla0ztWmqwCj2SUY0Q8oMLloFT00MCZCEkA4xU+PZZmI5?=
- =?us-ascii?Q?PKNK2Dy67eXi1PwZWTXKs03nCvDtaCR1j030JJYspYuisE0K5ueySwLi+o9y?=
- =?us-ascii?Q?wbhxinxANeItFOB/CBjVfdkXflCYU5MuzXdl+RNhm4QtD+ET0sp4s/RS4CXW?=
- =?us-ascii?Q?W70+2KVxbQBc8/AKdFr9AXmk/1t2hzOlwzTaxhuNIY/q284dxwfY0LPVgvVp?=
- =?us-ascii?Q?aj1A8RV67wIRBO2E4VyEVYppzcLOs0BMSK423fSWrOgi0X37NbRkHWea6Lrd?=
- =?us-ascii?Q?B2SsdR/sbnnhkw/TMsMTBLGhdslqylyVTN9KkHkJm0EYyaqelkcxxiYAZ+/7?=
- =?us-ascii?Q?8e3vGgEdFJsTkPeA/90o9ClQyizt4kAyXqD3RBlPemWZEpj1VdvQoyVLn2lL?=
- =?us-ascii?Q?kUqUWQl3wFD2mJ/zv1CfCsz8zdwMRPQvSX+WtjFxUqRppSYmjBoYs4D/QotI?=
- =?us-ascii?Q?zpZCRIBAJR4JRjr/cAYKsxUJ21kwaNkIyfvHWLBemdqFELqrYMTL6UC4x5AL?=
- =?us-ascii?Q?rL7XXkw2pGP0nid9qoQWzaCqw5vgIOONGeKCbFe9bdbHul7d0b3/3GnUv5c2?=
- =?us-ascii?Q?vijmERe1ynmR3LMxHHUf1iDuGf8D19/TXiJSER73Edu5xaKM+j5GYx2dr1bv?=
- =?us-ascii?Q?BeZJ2Qs44BhM+y3V8Dpnbjhu6QUAsVzN6A8ooTbsw0icHm0HXYsi6mCsckwC?=
- =?us-ascii?Q?t6OFItKZ5rU8D6WU04FzfOyo4OCw1JBMhHK9xvVntKj65Ks6hNeNnsXSw9K5?=
- =?us-ascii?Q?dKs9cSfpOFQBPjd/rpvrZQ4Di76/e02WdBPvobDEn5wTSbkW3Lrw6ylZTqmL?=
- =?us-ascii?Q?go2mAwtpmnPIvA6B+GzjYzpdzMiRSA0hvNMaHW1ZDuvCeVZAler2rS9X4LIj?=
- =?us-ascii?Q?iGEmnSw04hgJyXGhpt3edfnkFoNsQgVdHC3bePYddCXVsZUioOiUU5n+CnJJ?=
- =?us-ascii?Q?/pbjnAFA0A/i5pALQiP2QPjixZbweBFwK+swuHn+UR0f/Dr402H6dg+s556y?=
- =?us-ascii?Q?vsx+pRBSoTUrZD7UERgmjBE96wHVKYvxjw0w1GEUq6TmphblU771KUXwnvr1?=
- =?us-ascii?Q?BULqKqAprtqI7ShAscetNqYK5lxN0W0=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?C7qEaMrrVlyxx0j0Ve2eNugQnyEeLE9KHVY+4VF/5Qj7w3pKa//Ovxbd4yZo?=
+ =?us-ascii?Q?0jJrertZn9zM5GeSTqQEfRw8EvLCDdfpPYiQBdAudhVrkan/xSlWHWc8RK0w?=
+ =?us-ascii?Q?f8U9sLPbkiiGd58eVtXD79pAfTtiUV7gZQMzE+nIxeoFOj/EBor05r2bkrW9?=
+ =?us-ascii?Q?VEjQbOMfQHA/5HcHTHBVuEWSmfMBcPMqFN4tB7OXHbT26ECUdd4NYhRPqcBY?=
+ =?us-ascii?Q?4hL5l5O2nr1MiGrvzr/4YOWUWoHg+dCjT0tQx1qeo0CC8hoFoOANVSLXGxSm?=
+ =?us-ascii?Q?ESLpXEOxkDPf5gpeWYBZmKIaoemEb0ujRFcJSGaLn7HsF9sKWEl/aEvRpBXH?=
+ =?us-ascii?Q?wNlrskgi16tUmatIAhc5Rj+VIq5q0h8KTkN9tKBLG6ZMiUlSNt2/VfMKblT/?=
+ =?us-ascii?Q?azq9GwZYXQ1vbw/0Uo6usmAsYLECABBgckDJtuTM1trXnhaWkILZwZCcuhA/?=
+ =?us-ascii?Q?HuqgSZBzen0I5BRqH236yB3hBTTcP/YOonPl2zhzLRT5rJGYIF6Xb965o80o?=
+ =?us-ascii?Q?9/eI/q340gwd+i+KTNIY3nwkXZ4KPCccTCgGGnPPSMWTicK2/jW2BrsdMJ3z?=
+ =?us-ascii?Q?bjjMaeTxBRhLtq9JJpL7FlMIq/2LuFqpkzlYFWnmvp7D/kO4gI7tDF/clK57?=
+ =?us-ascii?Q?fRcaV8iEjl8pVSYqJOi24mWTma8edad4sZxnekafdF2vkxhLlLHFc86y1eqK?=
+ =?us-ascii?Q?u2LLbZkw3NDwF1A8VMAnsQEFzfxhogTwNrxonw7UHHMBBOPpgJg+6JUD55+h?=
+ =?us-ascii?Q?yIF1KBdoU/ipvc5nvVPENmA+N4xgChSBWf+x4CpRCAFXGcAFlVG4KCKLWlLn?=
+ =?us-ascii?Q?3oxgBzWFJQnDdnIUOP6YujacaHu5TtiVJOW77LUblp2zAYhGNZabR1aaWFco?=
+ =?us-ascii?Q?kEX1nAF+Qbzy0I7I464zMPjtNVvDmzNM+MLtkOw0bTTxqcCzglgeQr+zdfBb?=
+ =?us-ascii?Q?Jqty9afqyS/xQ1HOEfX0ug3I2FEDDhVRf+Ki4MiZX9N7K+g3oq7jCOscN0Wo?=
+ =?us-ascii?Q?vgtM7elJeS7AaC89zg+HB/ti/LEEnr/5nb541Ym4J8VTksTU62PNefCNYhq1?=
+ =?us-ascii?Q?vuHHPclxT4uMzDXtrrVEoemu1PEGYSriegFAly61bfWHh8NNqenwuEQBIC41?=
+ =?us-ascii?Q?y1fmfrYCkia+nfqBG6+d07Y+VokNOpYSUrE8qw3c22utmtAZUlBp68MOQkA9?=
+ =?us-ascii?Q?QUru5LIONUzTVp6ULkmpjEasee1EidavKrMIBv0SFh0CowWe2XKvtVZyPGjj?=
+ =?us-ascii?Q?eavJtf6HVD+0vu5qVT8ytqkOTvE1LdlJ9totSdEgJuEVsSSx834JFLAAMOaN?=
+ =?us-ascii?Q?qfmzw2ZZULNORunuQ5/gNBlkPZSIVYGXXcM3ugt7TMetHAOjUXeAnai7IEFM?=
+ =?us-ascii?Q?mkHLsJtlkzzy+fX1BBA7zl4wbBY8q/Fq5UnoCp0rhk7WbSruTjYCFFqe9DkD?=
+ =?us-ascii?Q?PTcowpkELyCeUpwVQZTARNlKuHIuUPdkQwiCRzGNnai8vjS1soqSvoXNie7w?=
+ =?us-ascii?Q?06M8rA2ta+Ebra0PhsoUj0za5l/i0wyf2ODw3YEQXiRTZYAf1ZYn4MlG0obL?=
+ =?us-ascii?Q?4VP0mGHwS9KrCZFobMEGMjkQvQOZYSGDLeEZ4POYuyVPpQJ5ei8EaPgsrIcq?=
+ =?us-ascii?Q?1p5Kcj9qof39urxcFEqBA22I7H0xZHn0SGiOVg+xfcfoVH4AFn3Akjqn0uAk?=
+ =?us-ascii?Q?TI1CBxLIbdpKWSx71YmCm8sfj7MIBKxNxzMzYikCjyG+lTDEsWRpYk2Y5QA8?=
+ =?us-ascii?Q?nAAHmnPh8a5uywXOBq5q6KY2F7fnAC8=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 84fb6b69-5d1f-4823-5b43-08df5c6ef780
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f385b92-74d3-4052-bb9f-08df5c6ef826
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:58.0052 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 18:52:59.1237 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sUnyLY9A+8dnQQEIKJZvBSEV+P5mCP5HsyRF3Qk4jr0A7Ovgcex/1NntcjG9EPtNKsgXb+MGf7a2T4KsspuNxQ2jfQEPb0AFCSKf9qABTOA=
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7eBvwPp3pBmcELkURUJdW4N0t8rnczciX1ZlhRijmPyjWMKAHWoQpvjApbAqZBfwiNgh6F6G5rd6mMdumYC+ZeXJBeQ7+W29bYC8G3mvj3s=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0695
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -190,196 +189,369 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The UFS core can read descriptors but not write them, and it never
-reads the geometry descriptor. Changing a device's logical unit layout
-needs both: the layout is in the configuration descriptor, which is
-changed with WRITE DESCRIPTOR, and the geometry descriptor says how
-many logical units the device supports and what its raw capacity is.
+A board that provisions its own UFS device needs to see and change its
+logical unit layout, which lives in the configuration descriptor. Add
+three entry points for the ufs command:
 
-Add ufshcd_write_desc_param(), the counterpart of
-ufshcd_read_desc_param(), for use within drivers/ufs. Read the
-geometry descriptor at probe and keep bMaxNumberLU (8 or 32 logical
-units) and qTotalRawDeviceCapacity in struct ufs_hba. A device whose
-geometry descriptor cannot be read now fails to probe.
+- ufs_list_lus() prints each enabled logical unit with its size and
+  whether it is boot LU A or B, and how much of the raw capacity no
+  logical unit uses.
+- ufs_create_lu() enables a logical unit as normal memory, with its
+  size in allocation units and an optional boot LUN ID.
+- ufs_remove_lu() disables one and clears its size, boot LUN ID and
+  write protection.
+
+Both of the last two read configuration descriptor 0, change the
+unit's entry and write the descriptor back. The device applies the new
+layout at once, and it resets the data of every logical unit. Only the
+units that descriptor 0 holds can be changed: LU 0-7 on a UFS 3.x
+device, even one that supports 32. Probe now keeps the offset and
+length of a unit's entry, from the device descriptor. The printed
+sizes assume 4 MiB allocation units.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- drivers/ufs/ufs-uclass.c | 68 ++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/ufs.h        | 44 ++++++++++++++++++++++++++
- 2 files changed, 112 insertions(+)
+ drivers/ufs/ufs-uclass.c | 204 +++++++++++++++++++++++++++++++++++++++
+ drivers/ufs/ufs.h        |  26 +++++
+ include/ufs.h            |  37 +++++++
+ 3 files changed, 267 insertions(+)
 
 diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 4745283b259..5d9359b60a9 100644
+index 5d9359b60a9..f446ddcff5a 100644
 --- a/drivers/ufs/ufs-uclass.c
 +++ b/drivers/ufs/ufs-uclass.c
-@@ -24,6 +24,7 @@
- #include <ufs.h>
- #include <asm/io.h>
- #include <asm/dma-mapping.h>
-+#include <asm/unaligned.h>
- #include <linux/bitops.h>
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
-@@ -1454,6 +1455,31 @@ static int ufshcd_map_desc_id_to_length(struct ufs_hba *hba, enum desc_idn desc_
+@@ -63,6 +63,8 @@
+ /* maximum bytes per request */
+ #define UFS_MAX_BYTES	(128 * 256 * 1024)
+ 
++#define UFS_BOOT_LUN_ID_MASK 0x3
++
+ static inline bool ufshcd_is_hba_active(struct ufs_hba *hba);
+ static inline void ufshcd_hba_stop(struct ufs_hba *hba);
+ static int ufshcd_hba_enable(struct ufs_hba *hba);
+@@ -1733,6 +1735,17 @@ static int ufs_scsi_exec(struct udevice *scsi_dev, struct scsi_cmd *pccb)
  	return 0;
  }
  
-+/**
-+ * ufshcd_write_desc_param - write the specified descriptor parameter
-+ *
-+ */
-+int ufshcd_write_desc_param(struct ufs_hba *hba, enum desc_idn desc_id,
-+			    int desc_index, u8 param_offset,
-+			    u8 *param_write_buf, int param_size)
++static inline int ufshcd_write_desc(struct ufs_hba *hba, enum desc_idn desc_id,
++				    int desc_index, u8 *buf, u32 size)
 +{
-+	int ret;
-+
-+	/* Safety check */
-+	if (desc_id >= QUERY_DESC_IDN_MAX || !param_size || !param_write_buf)
-+		return -EINVAL;
-+
-+	ret = ufshcd_query_descriptor_retry(hba, UPIU_QUERY_OPCODE_WRITE_DESC,
-+					    desc_id, desc_index, param_offset,
-+					    param_write_buf, &param_size);
-+
-+	if (ret)
-+		dev_err(hba->dev, "%s: Failed writing descriptor. desc_id %d, desc_index %d, param_offset %d, param_size %d, ret %d\n",
-+			__func__, desc_id, desc_index, param_offset, param_size, ret);
-+
-+	return ret;
++	return ufshcd_write_desc_param(hba, desc_id, desc_index, 0, buf, size);
 +}
 +
- /**
-  * ufshcd_read_desc_param - read the specified descriptor parameter
-  *
-@@ -1718,6 +1744,11 @@ static int ufshcd_read_device_desc(struct ufs_hba *hba, u8 *buf, u32 size)
++static int ufshcd_write_configuration_desc(struct ufs_hba *hba, u8 *buf, u32 size)
++{
++	return ufshcd_write_desc(hba, QUERY_DESC_IDN_CONFIGURATION, 0, buf, size);
++}
++
+ static inline int ufshcd_read_desc(struct ufs_hba *hba, enum desc_idn desc_id,
+ 				   int desc_index, u8 *buf, u32 size)
+ {
+@@ -1744,11 +1757,21 @@ static int ufshcd_read_device_desc(struct ufs_hba *hba, u8 *buf, u32 size)
  	return ufshcd_read_desc(hba, QUERY_DESC_IDN_DEVICE, 0, buf, size);
  }
  
-+static int ufshcd_read_geometry_desc(struct ufs_hba *hba, u8 *buf, u32 size)
++static int ufshcd_read_configuration_desc(struct ufs_hba *hba, u8 *buf, u32 size, u8 idx)
 +{
-+	return ufshcd_read_desc(hba, QUERY_DESC_IDN_GEOMETRY, 0, buf, size);
++	return ufshcd_read_desc(hba, QUERY_DESC_IDN_CONFIGURATION, idx, buf, size);
++}
++
+ static int ufshcd_read_geometry_desc(struct ufs_hba *hba, u8 *buf, u32 size)
+ {
+ 	return ufshcd_read_desc(hba, QUERY_DESC_IDN_GEOMETRY, 0, buf, size);
+ }
+ 
++static int ufshcd_read_unit_desc(struct ufs_hba *hba, u8 *buf, u32 size, u8 lun)
++{
++	return ufshcd_read_desc(hba, QUERY_DESC_IDN_UNIT, lun, buf, size);
 +}
 +
  /**
   * ufshcd_read_string_desc - read string descriptor
   *
-@@ -1925,6 +1956,35 @@ out:
- 	return err;
+@@ -1848,6 +1871,9 @@ static int ufs_get_device_desc(struct ufs_hba *hba,
+ 	dev_desc->wmanufacturerid = desc_buf[DEVICE_DESC_PARAM_MANF_ID] << 8 |
+ 				     desc_buf[DEVICE_DESC_PARAM_MANF_ID + 1];
+ 
++	hba->unit_desc_cfg_off = desc_buf[DEVICE_DESC_PARAM_UD_OFFSET];
++	hba->unit_desc_cfg_len = desc_buf[DEVICE_DESC_PARAM_UD_LEN];
++
+ 	model_index = desc_buf[DEVICE_DESC_PARAM_PRDCT_NAME];
+ 
+ 	/* Zero-pad entire buffer for string termination. */
+@@ -2184,6 +2210,184 @@ static void ufshcd_def_desc_sizes(struct ufs_hba *hba)
+ 	hba->desc_size.hlth_desc = QUERY_DESC_HEALTH_DEF_SIZE;
  }
  
-+static int ufs_get_geometry_desc(struct ufs_hba *hba)
++void ufs_list_lus(struct udevice *ufs_dev)
 +{
-+	int err;
-+	size_t buff_len;
 +	u8 *desc_buf;
++	u8 idx;
++	size_t buff_len;
++	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
++	u64 unused_size_mb;
 +
-+	buff_len = max_t(size_t, hba->desc_size.geom_desc,
++	buff_len = max_t(size_t, hba->desc_size.unit_desc,
 +			 QUERY_DESC_MAX_SIZE + 1);
 +	desc_buf = kmalloc(buff_len, GFP_KERNEL);
-+	if (!desc_buf) {
-+		err = -ENOMEM;
-+		goto out;
++	if (!desc_buf)
++		return;
++
++	unused_size_mb = hba->total_raw_dev_cap / (1024 * 1024);
++
++	printf("LUN  | Size (MB) | Attributes\n");
++	printf("-----------------------------\n");
++
++	for (idx = 0; idx < hba->max_num_lus; idx++) {
++		ufshcd_read_unit_desc(hba, desc_buf, hba->desc_size.unit_desc, idx);
++
++		if (desc_buf[RPMB_DESC_LU_ENABLE]) {
++			//Block = 2^(logical_block_size) * physical_mem_resource
++			unsigned int size_mb = ((1 << desc_buf[RPMB_DESC_LOGICAL_BLOCK_SIZE])
++				* get_unaligned_be64(&desc_buf[RPMB_DESC_PHY_MEM_RESOURCE]))
++				/ (1024 * 1024);
++
++			printf("%02d   | %8u  | ", idx, size_mb);
++
++			char attr_buf[64] = {0};
++			int attr_len = 0;
++
++			if (desc_buf[RPMB_DESC_BOOT_LUN_ID]) {
++				if (attr_len > 0)
++					attr_len += snprintf(attr_buf + attr_len,
++							sizeof(attr_buf) - attr_len, ", ");
++				attr_len += snprintf(attr_buf + attr_len, sizeof(attr_buf)
++							- attr_len, "Boot LU %s",
++							(desc_buf[RPMB_DESC_BOOT_LUN_ID] == 1)
++							? "A" : "B");
++			}
++
++			if (attr_len > 0)
++				printf("%s", attr_buf);
++
++			printf("\n");
++			unused_size_mb -= size_mb;
++		}
 +	}
 +
-+	err = ufshcd_read_geometry_desc(hba, desc_buf, hba->desc_size.geom_desc);
-+	if (err) {
-+		dev_err(hba->dev, "%s: Failed reading Geometry Desc. err = %d\n",
-+			__func__, err);
-+		goto out;
-+	}
++	printf("-----------------------------\n");
++	printf("UFS unused size (exclude RPMB): %lld MB\n",
++	       (unsigned long long)unused_size_mb);
 +
-+	hba->max_num_lus = desc_buf[UFS_GEOMETRY_MAX_NUMBER_LU] ? 32 : 8;
-+	hba->total_raw_dev_cap =
-+		get_unaligned_be64(&desc_buf[UFS_GEOMETRY_TOTAL_RAW_DEVICE_CAPACITY]) << 9;
-+out:
 +	kfree(desc_buf);
-+	return err;
 +}
 +
- /**
-  * ufshcd_get_max_pwr_mode - reads the max power mode negotiated with device
-  */
-@@ -2154,6 +2214,14 @@ static int ufs_start(struct ufs_hba *hba)
- 
- 	ufshcd_set_dev_ref_clk(hba);
- 
-+	ret = ufs_get_geometry_desc(hba);
-+	if (ret) {
-+		dev_err(hba->dev, "%s: Failed getting geometry descriptor. err = %d\n",
-+			__func__, ret);
++/*
++ * Only configuration descriptor 0 is read and written, so only the logical
++ * units whose entries it holds can be created or removed: LU 0-7 on a UFS
++ * 3.x device, even when it supports 32 logical units (those continue in
++ * configuration descriptors 1-3).
++ */
++static int ufs_check_conf_desc_lun(struct ufs_hba *hba, u32 lun)
++{
++	u32 max_lun;
 +
-+		return ret;
++	if (!hba->unit_desc_cfg_len ||
++	    hba->unit_desc_cfg_off >= hba->desc_size.conf_desc)
++		return -ENODEV;
++
++	max_lun = (hba->desc_size.conf_desc - hba->unit_desc_cfg_off) /
++		  hba->unit_desc_cfg_len;
++	if (max_lun > hba->max_num_lus)
++		max_lun = hba->max_num_lus;
++
++	if (lun >= max_lun) {
++		dev_err(hba->dev, "LUN %u out of range, logical units 0-%u can be configured\n",
++			lun, max_lun - 1);
++		return -EINVAL;
 +	}
 +
- 	if (ufshcd_get_max_pwr_mode(hba)) {
- 		dev_err(hba->dev,
- 			"%s: Failed getting max supported power mode\n",
++	return 0;
++}
++
++int ufs_create_lu(struct udevice *ufs_dev, u8 lun, u32 size, u32 attr)
++{
++	int ret;
++	size_t buff_len;
++	u32 unit_idx_off;
++	u8 *desc_buf;
++	unsigned int size_mb;
++	u8 boot_lun_id;
++	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
++
++	ret = ufs_check_conf_desc_lun(hba, lun);
++	if (ret)
++		return ret;
++
++	buff_len = max_t(size_t, hba->desc_size.conf_desc, QUERY_DESC_MAX_SIZE + 1);
++	desc_buf = kmalloc(buff_len, GFP_KERNEL);
++	if (!desc_buf)
++		return -ENOMEM;
++
++	ret = ufshcd_read_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc, 0);
++	if (ret)
++		goto out;
++
++	unit_idx_off = hba->unit_desc_cfg_off + (hba->unit_desc_cfg_len * lun);
++
++	boot_lun_id = attr & UFS_BOOT_LUN_ID_MASK;
++	if (boot_lun_id)
++		desc_buf[unit_idx_off + 1] = boot_lun_id; //Write LUN Boot ID
++
++	put_unaligned_be32(size, &desc_buf[unit_idx_off + 4]); //LUN size in 4MB units
++	desc_buf[unit_idx_off] = 1; //Enable LUN
++	desc_buf[unit_idx_off + 3] = 0; //Normal Memory Type
++
++	ret = ufshcd_write_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc);
++	if (ret) {
++		dev_err(hba->dev, "Failed to write LU descriptor for LUN %d\n", lun);
++		goto out;
++	}
++
++	size_mb = (size * 4); //Size is in 4MB units
++	printf("LUN %d created successfully (%u MB) %s\n", lun, size_mb,
++	       (boot_lun_id) ? "(Boot LUN)" : "");
++
++out:
++	kfree(desc_buf);
++	return ret;
++}
++
++int ufs_remove_lu(struct udevice *ufs_dev, int lun)
++{
++	int ret;
++	size_t buff_len;
++	u32 unit_idx_off;
++	u8 *desc_buf;
++	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
++
++	if (lun < 0)
++		return -EINVAL;
++
++	ret = ufs_check_conf_desc_lun(hba, lun);
++	if (ret)
++		return ret;
++
++	buff_len = max_t(size_t, hba->desc_size.conf_desc, QUERY_DESC_MAX_SIZE + 1);
++	desc_buf = kmalloc(buff_len, GFP_KERNEL);
++	if (!desc_buf)
++		return -ENOMEM;
++
++	ret = ufshcd_read_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc, 0);
++	if (ret)
++		goto out;
++
++	unit_idx_off = hba->unit_desc_cfg_off + (hba->unit_desc_cfg_len * lun);
++	desc_buf[unit_idx_off]     = 0; //Disable LUN
++	desc_buf[unit_idx_off + 1] = 0; //Remove Boot LUN ID
++	desc_buf[unit_idx_off + 2] = 0; //Write Protect
++	desc_buf[unit_idx_off + 4] = 0; //Clear Allocate size
++	desc_buf[unit_idx_off + 5] = 0; //Clear Allocate size
++	desc_buf[unit_idx_off + 6] = 0; //Clear Allocate size
++	desc_buf[unit_idx_off + 7] = 0; //Clear Allocate size
++
++	ret = ufshcd_write_configuration_desc(hba, desc_buf, hba->desc_size.conf_desc);
++	if (ret) {
++		dev_err(hba->dev, "Failed to write LU descriptor for LUN %d\n", lun);
++		goto out;
++	}
++
++out:
++	kfree(desc_buf);
++	return ret;
++}
++
+ static int ufs_start(struct ufs_hba *hba)
+ {
+ 	struct ufs_dev_desc card = {0};
 diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index 0f6c93fbce7..68b88986663 100644
+index 68b88986663..062e9bf892e 100644
 --- a/drivers/ufs/ufs.h
 +++ b/drivers/ufs/ufs.h
-@@ -396,6 +396,44 @@ enum device_desc_param {
- 	DEVICE_DESC_PARAM_PRDCT_REV		= 0x2A,
+@@ -434,6 +434,30 @@ enum ufs_geometry_desc_offsets {
+ 	UFS_GEOMETRY_OPTIMAL_LOGICAL_BLOCK_SIZE		= 0x44
  };
  
-+/* Geometry descriptor parameters offsets in bytes */
-+enum ufs_geometry_desc_offsets {
-+	UFS_GEOMETRY_LENGTH				= 0x00,
-+	UFS_GEOMETRY_DESCRIPTOR_IDN			= 0x01,
-+	UFS_GEOMETRY_MEDIA_TECHNOLOGY			= 0x02,
-+	UFS_GEOMETRY_SERVED_03				= 0x03,
-+	UFS_GEOMETRY_TOTAL_RAW_DEVICE_CAPACITY		= 0x04,
-+	UFS_GEOMETRY_MAX_NUMBER_LU			= 0x0C,
-+	UFS_GEOMETRY_SEGMENT_SIZE			= 0x0D,
-+	UFS_GEOMETRY_ALLOCATION_UNIT_SIZE		= 0x11,
-+	UFS_GEOMETRY_MIN_ADDR_BLOCK_SIZE		= 0x12,
-+	UFS_GEOMETRY_OPTIMAL_READ_BLOCK_SIZE		= 0x13,
-+	UFS_GEOMETRY_OPTIMAL_WRITE_BLOCK_SIZE		= 0x14,
-+	UFS_GEOMETRY_MAX_IN_BUFFER_SIZE			= 0x15,
-+	UFS_GEOMETRY_MAX_OUT_BUFFER_SIZE		= 0x16,
-+	UFS_GEOMETRY_RPMB_READ_WRITE_SIZE		= 0x17,
-+	UFS_GEOMETRY_DYNAMIC_CAPACITY_RESOURCE_POLICY	= 0x18,
-+	UFS_GEOMETRY_DATA_ORDERING			= 0x19,
-+	UFS_GEOMETRY_MAX_CONTEXT_ID_NUMBER		= 0x1A,
-+	UFS_GEOMETRY_SYS_DATA_TAG_UNIT_SIZE		= 0x1B,
-+	UFS_GEOMETRY_SYS_DATA_TAG_RES_SIZE		= 0x1C,
-+	UFS_GEOMETRY_SUPPORTED_SEC_R_TYPES		= 0x1D,
-+	UFS_GEOMETRY_SUPPORTED_MEMORY_TYPES		= 0x1E,
-+	UFS_GEOMETRY_SYSTEM_CODE_MAX_N_ALLOCU		= 0x20,
-+	UFS_GEOMETRY_SYSTEM_CODE_CAP_ADJ_FAC		= 0x24,
-+	UFS_GEOMETRY_NON_PERSIST_MAX_N_ALLOCU		= 0x26,
-+	UFS_GEOMETRY_NON_PERSIST_CAP_ADJ_FAC		= 0x2A,
-+	UFS_GEOMETRY_ENHANCED1_MAX_N_ALLOCU		= 0x2C,
-+	UFS_GEOMETRY_ENHANCED1_CAP_ADJ_FAC		= 0x30,
-+	UFS_GEOMETRY_ENHANCED2_MAX_N_ALLOCU		= 0x32,
-+	UFS_GEOMETRY_ENHANCED2_CAP_ADJ_FAC		= 0x36,
-+	UFS_GEOMETRY_ENHANCED3_MAX_N_ALLOCU		= 0x38,
-+	UFS_GEOMETRY_ENHANCED3_CAP_ADJ_FAC		= 0x3C,
-+	UFS_GEOMETRY_ENHANCED4_MAX_N_ALLOCU		= 0x3E,
-+	UFS_GEOMETRY_ENHANCED4_CAP_ADJ_FAC		= 0x42,
-+	UFS_GEOMETRY_OPTIMAL_LOGICAL_BLOCK_SIZE		= 0x44
++/* RPMB unit descriptor parameters offsets in bytes */
++enum rpmb_unit_desc_param {
++	RPMB_DESC_LENGTH			= 0x00,
++	RPMB_DESC_DESCRIPTOR_IDN		= 0x01,
++	RPMB_DESC_UNIT_INDEX			= 0x02,
++	RPMB_DESC_LU_ENABLE			= 0x03,
++	RPMB_DESC_BOOT_LUN_ID			= 0x04,
++	RPMB_DESC_LU_WRITE_PROTECT		= 0x05,
++	RPMB_DESC_LU_QUEUE_DEPTH		= 0x06,
++	RPMB_DESC_PSA_SENSITIVE			= 0x07,
++	RPMB_DESC_MEMORY_TYPE			= 0x08,
++	RPMB_DESC_REGION_ENABLE			= 0x09,
++	RPMB_DESC_LOGICAL_BLOCK_SIZE		= 0x0A,
++	RPMB_DESC_LOGICAL_BLOCK_COUNT		= 0x0B,
++	RPMB_DESC_REGION0_SIZE			= 0x13,
++	RPMB_DESC_REGION1_SIZE			= 0x14,
++	RPMB_DESC_REGION2_SIZE			= 0x15,
++	RPMB_DESC_REGION3_SIZE			= 0x16,
++	RPMB_DESC_PROVISIONING_TYPE		= 0x17,
++	RPMB_DESC_PHY_MEM_RESOURCE		= 0x18,
++	RPMB_DESC_CONTEXT_CAPABILITIES		= 0x20,
++	RPMB_DESC_LARGE_UNIT_GRAN_M1		= 0x22
 +};
 +
  struct ufs_hba;
  
  enum {
-@@ -702,6 +740,8 @@ struct ufs_hba {
+@@ -740,6 +764,8 @@ struct ufs_hba {
  	u32			version;
  	u32			intr_mask;
  	enum ufshcd_quirks	quirks;
-+	u32			max_num_lus;
-+	u64			total_raw_dev_cap;
++	u32			unit_desc_cfg_off;
++	u32			unit_desc_cfg_len;
+ 	u32			max_num_lus;
+ 	u64			total_raw_dev_cap;
  
- 	/* Virtual memory reference */
- 	struct utp_transfer_cmd_desc *ucdl;
-@@ -809,4 +849,8 @@ static inline void ufshcd_rmwl(struct ufs_hba *hba, u32 mask, u32 val, u32 reg)
+diff --git a/include/ufs.h b/include/ufs.h
+index f6e27d90e43..8b4c01b5f87 100644
+--- a/include/ufs.h
++++ b/include/ufs.h
+@@ -20,4 +20,41 @@ int ufs_probe(void);
+  */
+ int ufs_probe_dev(int index);
  
- int ufshcd_probe(struct udevice *dev, struct ufs_hba_ops *hba_ops);
- 
-+int ufshcd_write_desc_param(struct ufs_hba *hba, enum desc_idn desc_id,
-+			    int desc_index, u8 param_offset,
-+			    u8 *param_write_buf, int param_size);
++/**
++ * ufs_list_lus() - List all configured Logical Units (LUs) in a UFS device
++ *
++ * @ufs_dev: Pointer to the UFS device
++ *
++ * This function enumerates and prints information about all existing LUs
++ * (Logical Units) on the specified UFS device.
++ */
++void ufs_list_lus(struct udevice *ufs_dev);
++
++/**
++ * ufs_create_lu() - Create a new Logical Unit (LU) on a UFS device
++ *
++ * @ufs_dev: Pointer to the UFS device
++ * @lun:     Logical Unit Number to assign (0-7)
++ * @size:    Size of the LU in blocks (4MB per block)
++ * @attr:    Attributes for the LU (e.g., bootable, read-only flags)
++ *
++ * This function creates a new LU on the specified UFS device with the given
++ * size and attributes.
++ *
++ * Return: 0 on success, -ve on error
++ */
++int ufs_create_lu(struct udevice *ufs_dev, u8 lun, u32 size, u32 attr);
++
++/**
++ * ufs_remove_lu() - Remove a Logical Unit (LU) from a UFS device
++ *
++ * @ufs_dev: Pointer to the UFS device
++ * @lun:     Logical Unit Number to remove
++ *
++ * This function removes a specified LU from the UFS device.
++ *
++ * Return: 0 on success, -ve on error
++ */
++int ufs_remove_lu(struct udevice *ufs_dev, int lun);
 +
  #endif
 -- 
