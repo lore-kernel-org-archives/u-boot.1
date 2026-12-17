@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7CC1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F14AC606A323
 	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BsusItmT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni0jhe0K
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fqK9pM6T;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6Wl31wr
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 9A1BC8229B;
+	by smtp4.osuosl.org (Postfix) with ESMTP id ABD7C411F7;
 	Thu, 17 Dec 2026 13:34:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id H8GnU3W3ukas; Thu, 17 Dec 2026 13:33:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A46898227B
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514439;
-	b=SZ+K5uIojBVMQsyNpwk62qN1oTdwc1o4juU7pDi1BVFlA55UAThrnalptyc0z1goPcKg
-	 i1QR/bKMAJJg2UB9Zkn0tr+i6Otjv8owQ9/qj94Eclx2dTVWyWKk4nzs4yBxovY/guFDR
-	 T18JMAarjge2exGAE/iW2NJIMJNTjNRhKmIIVYiCmGx8vStWbyTk4XQqc/6IEaXFIznfk
-	 WGjSjworZCcUBbCN90sNwRBOl2U26f7BRBa0kuIBABRCz0JSs3jPNfvm90YuqOaS4oRES
-	 HhNUB362bkrNgwf76hh2rd2+MUAzPGfuF4PgVLx9ylw5cW6LfbiO2uBNg/WJU8iPG1w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 91FJFy0dXt5X; Thu, 17 Dec 2026 13:33:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BD004410BD
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514423;
+	b=PQjmMP7dSBiG7tth1xtICNIW8YhHk43OCqMq3akYAf4tOFGNwIFWln/aDGaaF2Mh7E7+
+	 tOeqIaleSdhjGilIh6Xq1qHyO01RFNWztjLqKeQqIfN1ExKzF+nZiFBzu9Jqi2qTpy82B
+	 rrE79HZxIFYqaHLP9nlf3rq7C9vgBKyJEZ9AVDvI0ETOod4fNnTxZnZzUsW06YihA3NNU
+	 FAm3JRgic7kFD2trfMNvZPYacxow4triBlkXe5N/ZiBaBFpCnbymjTzVwyl8EXYJrwDkv
+	 nly8RoYH3TAB5uw+/lozkUIagwZ6mCgkftF+TN3MDMrqHGJGSA0wJ6Art1NgsN6GFQA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514439;
+	c=relaxed/relaxed; t=1797514423;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,111 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=zgl5YcI9anXJBUZwCFmpv24jsyjDxNsY7ulVs5jSHbA=;
-	b=gxkgKBPugihbzXNM3cqWTnjLkb/ffnjvP8ysXXL8+ZAQkYjRK/PAhDLxT9GGqU8f5u0Q
-	 xWabTccdQcqmECu10zdFMWRlR5XiKy1WyShdgL8xI0PNf9vggd+klccqFMh+42wjAjDxS
-	 xuBusRDIbHLlMzJDSnvc76VDrhoI7NNXlEk5LIDqHqsXKmIDMN4VqpcN59/EvBh0xChff
-	 VEKOFM4TKA9tUOxvTSfgo3SuBoDKHdAsDB2op2pP0yhUSy/q5IgnPbVSVC9Z+K7a6ocLR
-	 I5oXUVhPoPfrLcv4+SQoTqKRWzXxW+dp/QYw/m/xhz2/UOfdsX1M52SOcNUBwkAd96A==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=mKIvvDQzu7DtJj9fuzfbr3hX9kEtpZcn5oNzyAywpao=;
+	b=cVDZG3P6pjFhFQGo61t/3m46R8pMDYK/d+iItF/9ZNGAxDYgwyrgpUFWuP9TM58l7uuC
+	 CJoccTr2aS6aPjyg9z0rY5KptCtiPi2AlabdikrpSSGt8SAluCRx+1zXtlDO65ilfahof
+	 XE7+3GoBjDNvPifZlpYULMGUBc69RXq0w67y2zo6MHv2Wg7H9ED1djCsD7Vm5iFZ5pSNd
+	 t4zkxJPm3eY3S0UZ948fGacOrvHlZoOMlLyPZZUu3+yzQwxBzBYiByxmvu36mhy/3ef5l
+	 Er5jqqP6IZyIry0kd9rQo7ZgqnbXcD3q3mcSogBjrOZn077wOVqTTXhjt/tBdC+mqsA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ni0jhe0K;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P6Wl31wr;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514439;
-	bh=zgl5YcI9anXJBUZwCFmpv24jsyjDxNsY7ulVs5jSHbA=;
+	d=lists.u-boot-project.org; s=default; t=1797514423;
+	bh=mKIvvDQzu7DtJj9fuzfbr3hX9kEtpZcn5oNzyAywpao=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=BsusItmTK9552boBihhf18LaG34yfG/dnMqLqWWkDaSEqd2xwzDwedDi5GuE++DNa
-	 ISLfJPVRQ9SsdLvhbFtoTgamQkGl6Z8JOXNkdqLcM7qFyhfA9AY61v8YbLrx5tHQQ8
-	 u3JkXQ0v/bdvqGUOAnkMYyMoqaWkJVfswWPWizfRFkDuhUjAasD2CbVH4QeU9WBSo5
-	 kfcnRmf9m0YDiTWIVNdGU/xLx+rZnvuS5ypOOwLK9fZkIl0Gh/049MRo/kd/I0nmLe
-	 GGFgR2x8DxXTA55TEoAuKgnnQ4QTgi4bFInUmz1qQ2qKQyx+Bw1+t574UTbRS0OrQ1
-	 o82E9zxT4MjXw==
+	b=fqK9pM6T4cF15n6z16y1GDhYnykAetcBAqtn5i81nlOf/2J2EhiuVTNFJwbHCbgwz
+	 0P6PQJQV/ONL82pcYvIy5L5v3DpBgxshJZIxs6+tJbKtzmR8+Qv1e4KoEcV5iAqRiN
+	 gOfXCconYc0pdbf6Mf1ChYRgDTeGWUpNVTceUkRnkw+alHEw9Hwz7DuF3JTIHiqz66
+	 8JTBcegM7RHQis1TnEFvgOpMic1Q9DOXUTyc/pe/+G2811p8q4vAUiIfLiVI/dCvdK
+	 tq+rW0C7EP1L0zO6H6we8Ipb1au8xFJuCRH03Sp+wJm8ZFwCyHbB+CwHaQUR50cFyu
+	 bFy4ryAj9XJPg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A46898227B;
-	Thu, 17 Dec 2026 13:33:59 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 3FCF81BF
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id BD004410BD;
+	Thu, 17 Dec 2026 13:33:43 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 57676E5C
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:20 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 1E6FE81FF3
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:50 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3DA1D40C58
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id zordI8PCkGw9 for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 13:02:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2F6F182048
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=devnull+gollusciolorenzo.gmail.com@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Xd-S3glwvYfA for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 11:03:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CE42D40BF7
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org;
+ envelope-from=devnull+me.fromdisposition.org@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=ni0jhe0K
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 2F6F182048
- for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 13:02:48 +0000 (UTC)
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
+ header.a=rsa-sha256 header.s=k20260515 header.b=P6Wl31wr
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id CE42D40BF7
+ for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 5CFC540D68;
- Thu, 17 Dec 2026 13:02:48 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 2EA6861DE5;
+ Thu, 17 Dec 2026 11:03:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 28BE81F01567;
- Thu, 17 Dec 2026 13:02:47 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 9541E1F00936;
+ Thu, 17 Dec 2026 11:03:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797512568;
- bh=zgl5YcI9anXJBUZwCFmpv24jsyjDxNsY7ulVs5jSHbA=;
+ s=k20260515; t=1797505396;
+ bh=mKIvvDQzu7DtJj9fuzfbr3hX9kEtpZcn5oNzyAywpao=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=ni0jhe0KC9IZVSEe8punO2Rhz59JjCVWgJFh1Gw4LkVMMPrJ6U+QTAPnUhlhQ/hb1
- EWqjOvQZx25iPhNkRk+RNtMFffEEKXbHzn/MKN7NRH/cliKa45JXGiyBxyMZN3zR3U
- +pTtRtwOpHonY+RhHJOIUQLqWrze3q3KHjBOT7QzFYTk1lrKdhR9FEvYZB9viuOYIq
- 1V5aVGAnSNSP01kYEUubOwgvzBAhYw7/nNq4cvkC06czKMl8Xc9ky7ZL9GDI3w76KT
- CQ9EjWYoCX+jiUqu2KDgBU/OpTINnklMaKO80h/Rj53M5ytfI57cKSxDg35lYpEP17
- YqvbzYI6D3zOg==
+ b=P6Wl31wr72yS/ZjIV8jc5ptg++ETHJLH+4+r4ZPfhM/2JXFkN/wEgm+mSOTfxRT+U
+ aL2UQiUKWk9qOUkNdrgsDU5VUCbXHVKDuLYizHgGjRF0qA6ukddb1lcJBEG71FXHB7
+ MUKlmF4swrdodKBwwjZXu7Da2hzgV8wfivqxcBsUx5rXdP9pnHAC1OgHIkpUlbqoDr
+ HNXciF79Dq1vXUpwd7UScXjsQJbG8KM5h+Slgw5oFux9WGwklTnS7qz88eAKrFapuj
+ 8DMxr/eRio6S6padRsknQZdIfIAJ8gTO6+z48Q/kVyodJ7/dxmPrC8ET3Jn1yRsuIr
+ aF344rn3q9xxw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id A707B54C87;
- Thu, 17 Dec 2026 13:02:46 +0000 (UTC)
-From: Lorenzo Golluscio via B4 Relay
- <devnull+gollusciolorenzo.gmail.com@kernel.org>
-Date: Thu, 17 Dec 2026 14:02:40 +0100
-Subject: [PATCH v2 5/8] phy: qcom: add SM8750 M31 eUSB2 HS-PHY driver
+ by lkml.kernel.org (Postfix) with ESMTP id 236EF54BC8;
+ Thu, 17 Dec 2026 11:03:15 +0000 (UTC)
+From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
+Date: Thu, 17 Dec 2026 11:03:08 +0000
+Subject: [PATCH v2 1/8] clk: qcom: Add SM8350 GCC driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-qcom-sm8750-support-v2-5-c3270d36bfa4@gmail.com>
-References: <20261217-qcom-sm8750-support-v2-0-c3270d36bfa4@gmail.com>
-In-Reply-To: <20261217-qcom-sm8750-support-v2-0-c3270d36bfa4@gmail.com>
+Message-Id: <20261217-sm8350-support-v2-1-a373a674ff46@fromdisposition.org>
+References: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
+In-Reply-To: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
 To: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
  u-boot-qcom@groups.io
 Cc: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>, 
  Casey Connolly <casey.connolly@linaro.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
- Marek Vasut <marek.vasut+usb@mailbox.org>, 
- Sumit Garg <sumit.garg@oss.qualcomm.com>, Linus Walleij <linusw@kernel.org>, 
- Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+ Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>, 
+ Biswapriyo Nath <nathbappai@gmail.com>, 
+ Vitalii Skorkin <nikroks@mainlining.org>, 
+ Erikas Bitovtas <xerikasxx@gmail.com>, Johan Jonker <jbx6244@gmail.com>, 
+ Petr Hodina <petr.hodina@protonmail.com>, 
+ Marek Vasut <marek.vasut+renesas@mailbox.org>, 
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>, 
+ Federico Amedeo Izzo <federico@izzo.pro>, 
+ Michael Srba <Michael.Srba@seznam.cz>, 
+ Quentin Schulz <quentin.schulz@cherry.de>, David Heidelberg <david@ixit.cz>, 
+ Linus Walleij <linusw@kernel.org>, Demeter Barna <me@fromdisposition.org>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797512562; l=8215;
- i=gollusciolorenzo@gmail.com; s=default; h=from:subject:message-id;
- bh=B6kz5NgwBhPWtIWlgNp0YhxqI+904c2XigncNZu599s=;
- b=tWT5rEteXvlLeBo7UzsOWhRv+swBhBQj3svv8T0zseir9FoMwfcRZUsVNVGO9cvVzej9MlO1x
- 6XEglP+R0hFBeyaKDA/q3HrtZ5dmJjTen1B410c7h4b4h8JEzuq7Yhi
-X-Developer-Key: i=gollusciolorenzo@gmail.com; a=ed25519;
- pk=vjvEHm9EM/iCs/65F4jmg3XrFaZZvYGvZQRkjy5izFE=
-X-Endpoint-Received: by B4 Relay for gollusciolorenzo@gmail.com/default
- with auth_id=1767
-X-Original-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797505403; l=12496;
+ i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
+ bh=0n1PYR7A++0n7pp0ba+5o57GCYJp6+DFK99rFOWWyPg=;
+ b=0N340ikzFvQZ6IP3j1s93jbVkQxU/8R1BX38TmdeBHXd86aU8WLNxFASdgx4m/eEd4Fj528ac
+ qCpM+A1spHUDAWan0I7W6lSqMsqkRp1xEmGzxsda7z9hJ/6+4d6msVe
+X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
+ pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
+X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
+ auth_id=1163
+X-Original-From: Demeter Barna <me@fromdisposition.org>
 Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Thu, 17 Dec 2026 13:32:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -149,7 +154,7 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: gollusciolorenzo@gmail.com
+Reply-To: me@fromdisposition.org
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -158,289 +163,340 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
+From: Demeter Barna <me@fromdisposition.org>
 
-Port the Qualcomm M31 eUSB2 High-Speed PHY driver from mainline Linux
-drivers/phy/qualcomm/phy-qcom-m31-eusb2.c for DWC3 USB operation on
-Snapdragon SM8750.
+Add a clock driver for the SM8350 SoC, with the clocks, resets and GDSCs
+of the QUP wrappers, UFS, the primary USB controller and SDCC2.
 
-Signed-off-by: Lorenzo Golluscio <gollusciolorenzo@gmail.com>
-Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
+The data are those of Linux's gcc-sm8350 driver (tag v7.4-rc1).
+
+Signed-off-by: Demeter Barna <me@fromdisposition.org>
 ---
-Changes in v2:
-- No code changes. Add Sumit Garg's Reviewed-by.
----
- drivers/phy/qcom/Kconfig              |   7 ++
- drivers/phy/qcom/Makefile             |   1 +
- drivers/phy/qcom/phy-qcom-m31-eusb2.c | 229 ++++++++++++++++++++++++++++++++++
- 3 files changed, 237 insertions(+)
+ drivers/clk/qcom/Kconfig        |   8 ++
+ drivers/clk/qcom/Makefile       |   1 +
+ drivers/clk/qcom/clock-sm8350.c | 281 ++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 290 insertions(+)
 
-diff --git a/drivers/phy/qcom/Kconfig b/drivers/phy/qcom/Kconfig
-index 1fdadacc..93cdc358 100644
---- a/drivers/phy/qcom/Kconfig
-+++ b/drivers/phy/qcom/Kconfig
-@@ -55,6 +55,13 @@ config PHY_QCOM_SNPS_EUSB2
- 	  High-Speed PHY driver. This driver supports the Hi-Speed PHY which
- 	  is usually paired with Synopsys DWC3 USB IPs on MSM SOCs.
+diff --git a/drivers/clk/qcom/Kconfig b/drivers/clk/qcom/Kconfig
+index 0d8f5028..e18d7c1c 100644
+--- a/drivers/clk/qcom/Kconfig
++++ b/drivers/clk/qcom/Kconfig
+@@ -160,6 +160,14 @@ config CLK_QCOM_SM8250
+ 	  on the Snapdragon SM8250 SoC. This driver supports the clocks
+ 	  and resets exposed by the GCC hardware block.
  
-+config PHY_QCOM_M31_EUSB2
-+	bool "Qualcomm M31 eUSB2 High-Speed PHY"
-+	depends on PHY && ARCH_SNAPDRAGON
++config CLK_QCOM_SM8350
++	bool "Qualcomm SM8350 GCC"
++	select CLK_QCOM
 +	help
-+	  Enable this to support the Qualcomm M31 eUSB2 High-Speed PHY driver
-+	  found on Snapdragon SM8750 and newer SoCs.
++	  Say Y here to enable support for the Global Clock Controller
++	  on the Snapdragon SM8350 SoC. This driver supports the clocks
++	  and resets exposed by the GCC hardware block.
 +
- config PHY_QCOM_USB_HS_28NM
- 	bool "Qualcomm 28nm High-Speed PHY"
- 	depends on PHY && ARCH_SNAPDRAGON
-diff --git a/drivers/phy/qcom/Makefile b/drivers/phy/qcom/Makefile
-index 714013dc..3c659133 100644
---- a/drivers/phy/qcom/Makefile
-+++ b/drivers/phy/qcom/Makefile
-@@ -6,5 +6,6 @@ obj-$(CONFIG_PHY_QCOM_QMP_UFS) += phy-qcom-qmp-ufs.o
- obj-$(CONFIG_PHY_QCOM_QUSB2) += phy-qcom-qusb2.o
- obj-$(CONFIG_PHY_QCOM_USB_SNPS_FEMTO_V2) += phy-qcom-snps-femto-v2.o
- obj-$(CONFIG_PHY_QCOM_SNPS_EUSB2) += phy-qcom-snps-eusb2.o
-+obj-$(CONFIG_PHY_QCOM_M31_EUSB2) += phy-qcom-m31-eusb2.o
- obj-$(CONFIG_PHY_QCOM_USB_HS_28NM) += phy-qcom-usb-hs-28nm.o
- obj-$(CONFIG_PHY_QCOM_USB_SS) += phy-qcom-usb-ss.o
-diff --git a/drivers/phy/qcom/phy-qcom-m31-eusb2.c b/drivers/phy/qcom/phy-qcom-m31-eusb2.c
+ config CLK_QCOM_SM8550
+ 	bool "Qualcomm SM8550 GCC"
+ 	select CLK_QCOM
+diff --git a/drivers/clk/qcom/Makefile b/drivers/clk/qcom/Makefile
+index 73cafc3f..53788f13 100644
+--- a/drivers/clk/qcom/Makefile
++++ b/drivers/clk/qcom/Makefile
+@@ -24,6 +24,7 @@ obj-$(CONFIG_CLK_QCOM_SM6350) += clock-sm6350.o
+ obj-$(CONFIG_CLK_QCOM_SM7150) += clock-sm7150.o
+ obj-$(CONFIG_CLK_QCOM_SM8150) += clock-sm8150.o
+ obj-$(CONFIG_CLK_QCOM_SM8250) += clock-sm8250.o
++obj-$(CONFIG_CLK_QCOM_SM8350) += clock-sm8350.o
+ obj-$(CONFIG_CLK_QCOM_SM8550) += clock-sm8550.o
+ obj-$(CONFIG_CLK_QCOM_SM8650) += clock-sm8650.o
+ obj-$(CONFIG_CLK_QCOM_X1E80100) += clock-x1e80100.o
+diff --git a/drivers/clk/qcom/clock-sm8350.c b/drivers/clk/qcom/clock-sm8350.c
 new file mode 100644
-index 00000000..30e1a3fe
+index 00000000..7908dad7
 --- /dev/null
-+++ b/drivers/phy/qcom/phy-qcom-m31-eusb2.c
-@@ -0,0 +1,229 @@
++++ b/drivers/clk/qcom/clock-sm8350.c
+@@ -0,0 +1,281 @@
 +// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * Qualcomm M31 eUSB2 High-Speed PHY driver for U-Boot
++ * Clock drivers for Qualcomm sm8350
 + *
-+ * Based on Linux drivers/phy/qualcomm/phy-qcom-m31-eusb2.c
-+ * Copyright (c) 2024-2025 Qualcomm Innovation Center, Inc.
++ * (C) Copyright 2024 Linaro Ltd.
++ * (C) Copyright 2026 Demeter Barna <me@fromdisposition.org>
++ *
++ * Based on Linux Kernel driver
 + */
 +
-+#include <clk.h>
++#include <clk-uclass.h>
 +#include <dm.h>
-+#include <dm/device_compat.h>
-+#include <generic-phy.h>
-+#include <reset.h>
-+#include <asm/io.h>
-+#include <linux/bitfield.h>
 +#include <linux/bitops.h>
-+#include <linux/delay.h>
++#include <dt-bindings/clock/qcom,gcc-sm8350.h>
 +
-+#define USB_PHY_UTMI_CTRL0		0x3c
-+#define SLEEPM				BIT(0)
++#include "clock-qcom.h"
 +
-+#define USB_PHY_UTMI_CTRL5		0x50
-+#define POR				BIT(1)
++/* bi_tcxo */
++#define TCXO_RATE	19200000
 +
-+#define USB_PHY_HS_PHY_CTRL_COMMON0	0x54
-+#define PHY_ENABLE			BIT(0)
-+#define SIDDQ_SEL			BIT(1)
-+#define SIDDQ				BIT(2)
-+#define FSEL				GENMASK(6, 4)
-+#define FSEL_38_4_MHZ_VAL		0x6
-+
-+#define USB_PHY_HS_PHY_CTRL2		0x64
-+#define USB2_SUSPEND_N			BIT(2)
-+#define USB2_SUSPEND_N_SEL		BIT(3)
-+
-+#define USB_PHY_CFG0			0x94
-+#define UTMI_PHY_CMN_CTRL_OVERRIDE_EN	BIT(1)
-+
-+#define USB_PHY_FSEL_SEL		0xb8
-+#define FSEL_SEL			BIT(0)
-+
-+#define USB_PHY_CFG1			0x154
-+#define PLL_EN				BIT(0)
-+
-+#define USB_PHY_XCFGI_7_0		0x15c
-+#define PLL_LOCK_TIME			GENMASK(1, 0)
-+
-+#define USB_PHY_XCFGI_31_24		0x168
-+#define HSTX_SLEW			GENMASK(2, 0)
-+
-+#define USB_PHY_XCFGI_39_32		0x16c
-+#define HSTX_PE				GENMASK(3, 2)
-+
-+#define USB_PHY_XCFGI_71_64		0x17c
-+#define HSTX_SWING			GENMASK(3, 0)
-+
-+struct m31_phy_tbl_entry {
-+	u32 off;
-+	u32 mask;
-+	u32 val;
-+};
-+
-+#define M31_EUSB_PHY_INIT_CFG(o, b, v)	{ .off = (o), .mask = (b), .val = (v) }
-+
-+static const struct m31_phy_tbl_entry m31_eusb2_setup_tbl[] = {
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_CFG0, UTMI_PHY_CMN_CTRL_OVERRIDE_EN, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_UTMI_CTRL5, POR, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL_COMMON0, PHY_ENABLE, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_CFG1, PLL_EN, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_FSEL_SEL, FSEL_SEL, 1),
-+};
-+
-+static const struct m31_phy_tbl_entry m31_eusb2_override_tbl[] = {
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_XCFGI_39_32, HSTX_PE, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_XCFGI_71_64, HSTX_SWING, 7),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_XCFGI_31_24, HSTX_SLEW, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_XCFGI_7_0, PLL_LOCK_TIME, 0),
-+};
-+
-+static const struct m31_phy_tbl_entry m31_eusb2_reset_tbl[] = {
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL2, USB2_SUSPEND_N_SEL, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL2, USB2_SUSPEND_N, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_UTMI_CTRL0, SLEEPM, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL_COMMON0, SIDDQ_SEL, 1),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL_COMMON0, SIDDQ, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_UTMI_CTRL5, POR, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_HS_PHY_CTRL2, USB2_SUSPEND_N_SEL, 0),
-+	M31_EUSB_PHY_INIT_CFG(USB_PHY_CFG0, UTMI_PHY_CMN_CTRL_OVERRIDE_EN, 0),
-+};
-+
-+struct qcom_m31_eusb2_priv {
-+	void __iomem *base;
-+	struct clk *ref_clk;
-+	struct reset_ctl_bulk resets;
-+};
-+
-+static int m31_eusb2_write_readback(void __iomem *base, u32 offset,
-+				    u32 mask, u32 val)
-+{
-+	u32 tmp;
-+
-+	tmp = readl(base + offset);
-+	tmp &= ~mask;
-+	writel(tmp | val, base + offset);
-+
-+	tmp = readl(base + offset) & mask;
-+	if (tmp != val) {
-+		pr_err("m31-eusb2: write %#x to %#x failed (read %#x)\n",
-+		       val, offset, tmp);
-+		return -EINVAL;
-+	}
-+
-+	return 0;
-+}
-+
-+static int m31_eusb2_write_seq(void __iomem *base,
-+			       const struct m31_phy_tbl_entry *tbl,
-+			       size_t num)
-+{
-+	size_t i;
-+	int ret;
-+
-+	for (i = 0; i < num; i++, tbl++) {
-+		ret = m31_eusb2_write_readback(base, tbl->off, tbl->mask,
-+					       tbl->val << __ffs(tbl->mask));
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int qcom_m31_eusb2_power_on(struct phy *phy)
-+{
-+	struct qcom_m31_eusb2_priv *priv = dev_get_priv(phy->dev);
-+	int ret;
-+
-+	ret = clk_prepare_enable(priv->ref_clk);
-+	if (ret)
-+		return ret;
-+
-+	ret = reset_assert_bulk(&priv->resets);
-+	if (ret)
-+		goto err_clk;
-+	udelay(5);
-+	ret = reset_deassert_bulk(&priv->resets);
-+	if (ret)
-+		goto err_clk;
-+
-+	ret = m31_eusb2_write_seq(priv->base, m31_eusb2_setup_tbl,
-+				  ARRAY_SIZE(m31_eusb2_setup_tbl));
-+	if (ret)
-+		goto err_clk;
-+
-+	ret = m31_eusb2_write_readback(priv->base, USB_PHY_HS_PHY_CTRL_COMMON0,
-+				       FSEL, FIELD_PREP(FSEL, FSEL_38_4_MHZ_VAL));
-+	if (ret)
-+		goto err_clk;
-+
-+	ret = m31_eusb2_write_seq(priv->base, m31_eusb2_override_tbl,
-+				  ARRAY_SIZE(m31_eusb2_override_tbl));
-+	if (ret)
-+		goto err_clk;
-+
-+	ret = m31_eusb2_write_seq(priv->base, m31_eusb2_reset_tbl,
-+				  ARRAY_SIZE(m31_eusb2_reset_tbl));
-+	if (ret)
-+		goto err_clk;
-+
-+	return 0;
-+
-+err_clk:
-+	clk_disable_unprepare(priv->ref_clk);
-+	return ret;
-+}
-+
-+static int qcom_m31_eusb2_power_off(struct phy *phy)
-+{
-+	struct qcom_m31_eusb2_priv *priv = dev_get_priv(phy->dev);
-+
-+	reset_assert_bulk(&priv->resets);
-+	clk_disable_unprepare(priv->ref_clk);
-+
-+	return 0;
-+}
-+
-+static int qcom_m31_eusb2_probe(struct udevice *dev)
-+{
-+	struct qcom_m31_eusb2_priv *priv = dev_get_priv(dev);
-+	int ret;
-+
-+	priv->base = dev_read_addr_ptr(dev);
-+	if (!priv->base)
-+		return -EINVAL;
-+
-+	priv->ref_clk = devm_clk_get(dev, "ref");
-+	if (IS_ERR(priv->ref_clk)) {
-+		ret = PTR_ERR(priv->ref_clk);
-+		dev_err(dev, "failed to get ref clk (%d)\n", ret);
-+		return ret;
-+	}
-+
-+	ret = reset_get_bulk(dev, &priv->resets);
-+	if (ret < 0) {
-+		dev_err(dev, "failed to get resets (%d)\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct phy_ops qcom_m31_eusb2_ops = {
-+	.power_on = qcom_m31_eusb2_power_on,
-+	.power_off = qcom_m31_eusb2_power_off,
-+};
-+
-+static const struct udevice_id qcom_m31_eusb2_ids[] = {
-+	{ .compatible = "qcom,sm8750-m31-eusb2-phy" },
++static const struct freq_tbl ftbl_gcc_qupv3_wrap0_s0_clk_src[] = {
++	F(7372800, CFG_CLK_SRC_GPLL0_EVEN, 1, 384, 15625),
++	F(14745600, CFG_CLK_SRC_GPLL0_EVEN, 1, 768, 15625),
++	F(19200000, CFG_CLK_SRC_CXO, 1, 0, 0),
++	F(29491200, CFG_CLK_SRC_GPLL0_EVEN, 1, 1536, 15625),
++	F(32000000, CFG_CLK_SRC_GPLL0_EVEN, 1, 8, 75),
++	F(48000000, CFG_CLK_SRC_GPLL0_EVEN, 1, 4, 25),
++	F(64000000, CFG_CLK_SRC_GPLL0_EVEN, 1, 16, 75),
++	F(75000000, CFG_CLK_SRC_GPLL0_EVEN, 4, 0, 0),
++	F(80000000, CFG_CLK_SRC_GPLL0_EVEN, 1, 4, 15),
++	F(96000000, CFG_CLK_SRC_GPLL0_EVEN, 1, 8, 25),
++	F(100000000, CFG_CLK_SRC_GPLL0, 6, 0, 0),
 +	{ }
 +};
 +
-+U_BOOT_DRIVER(qcom_m31_eusb2_phy) = {
-+	.name = "qcom-m31-eusb2-hsphy",
-+	.id = UCLASS_PHY,
-+	.of_match = qcom_m31_eusb2_ids,
-+	.ops = &qcom_m31_eusb2_ops,
-+	.probe = qcom_m31_eusb2_probe,
-+	.priv_auto = sizeof(struct qcom_m31_eusb2_priv),
++static const struct freq_tbl ftbl_gcc_usb30_prim_master_clk_src[] = {
++	F(66666667, CFG_CLK_SRC_GPLL0_EVEN, 4.5, 0, 0),
++	F(133333333, CFG_CLK_SRC_GPLL0, 4.5, 0, 0),
++	F(200000000, CFG_CLK_SRC_GPLL0, 3, 0, 0),
++	F(240000000, CFG_CLK_SRC_GPLL0, 2.5, 0, 0),
++	{ }
++};
++
++static const struct freq_tbl ftbl_gcc_ufs_card_ice_core_clk_src[] = {
++	F(75000000, CFG_CLK_SRC_GPLL0_EVEN, 4, 0, 0),
++	F(150000000, CFG_CLK_SRC_GPLL0, 4, 0, 0),
++	F(300000000, CFG_CLK_SRC_GPLL0, 2, 0, 0),
++	{ }
++};
++
++static const struct freq_tbl ftbl_gcc_sdcc2_apps_clk_src[] = {
++	F(400000, CFG_CLK_SRC_CXO, 12, 1, 4),
++	F(25000000, CFG_CLK_SRC_GPLL0_EVEN, 12, 0, 0),
++	F(50000000, CFG_CLK_SRC_GPLL0_EVEN, 6, 0, 0),
++	F(100000000, CFG_CLK_SRC_GPLL0_EVEN, 3, 0, 0),
++	F(202000000, CFG_CLK_SRC_GPLL9, 4, 0, 0),
++	{ }
++};
++
++static struct pll_vote_clk gpll9_vote_clk = {
++	.status = 0x1c000,
++	.status_bit = BIT(31),
++	.ena_vote = 0x52018,
++	.vote_bit = BIT(9),
++};
++
++static ulong sm8350_set_rate(struct clk *clk, ulong rate)
++{
++	struct msm_clk_priv *priv = dev_get_priv(clk->dev);
++	const struct freq_tbl *freq;
++
++	switch (clk->id) {
++	case GCC_QUPV3_WRAP0_S3_CLK: /* debug UART */
++		freq = qcom_find_freq(ftbl_gcc_qupv3_wrap0_s0_clk_src, rate);
++		clk_rcg_set_rate_mnd(priv->base, 0x173a0,
++				     freq->pre_div, freq->m, freq->n, freq->src, 16);
++		return freq->freq;
++	case GCC_USB30_PRIM_MASTER_CLK:
++		freq = qcom_find_freq(ftbl_gcc_usb30_prim_master_clk_src, rate);
++		clk_rcg_set_rate_mnd(priv->base, 0xf020,
++				     freq->pre_div, freq->m, freq->n, freq->src, 8);
++		return freq->freq;
++	case GCC_USB30_PRIM_MOCK_UTMI_CLK:
++		clk_rcg_set_rate(priv->base, 0xf038, 0, CFG_CLK_SRC_CXO);
++		return TCXO_RATE;
++	case GCC_UFS_PHY_UNIPRO_CORE_CLK:
++		freq = qcom_find_freq(ftbl_gcc_ufs_card_ice_core_clk_src, rate);
++		clk_rcg_set_rate_mnd(priv->base, 0x77084,
++				     freq->pre_div, freq->m, freq->n, freq->src, 0);
++		return freq->freq;
++	case GCC_SDCC2_APPS_CLK:
++		/* GPLL9 feeds the highest SDCC2 rate */
++		clk_enable_gpll0(priv->base, &gpll9_vote_clk);
++		freq = qcom_find_freq(ftbl_gcc_sdcc2_apps_clk_src, rate);
++		clk_rcg_set_rate_mnd(priv->base, 0x1400c,
++				     freq->pre_div, freq->m, freq->n, freq->src, 8);
++		return freq->freq;
++	default:
++		return 0;
++	}
++}
++
++static const struct gate_clk sm8350_clks[] = {
++	GATE_CLK_POLLED(GCC_AGGRE_UFS_PHY_AXI_CLK, 0x770cc, BIT(0), 0x770cc),
++	GATE_CLK(GCC_AGGRE_UFS_PHY_AXI_HW_CTL_CLK, 0x770cc, BIT(1)),
++	GATE_CLK_POLLED(GCC_AGGRE_USB3_PRIM_AXI_CLK, 0x0f080, BIT(0), 0x0f080),
++	GATE_CLK_POLLED(GCC_CFG_NOC_USB3_PRIM_AXI_CLK, 0x0f07c, BIT(0), 0x0f07c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_CORE_2X_CLK, 0x52008, BIT(9), 0x23008),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_CORE_CLK, 0x52008, BIT(8), 0x23000),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S0_CLK, 0x52008, BIT(10), 0x1700c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S1_CLK, 0x52008, BIT(11), 0x1713c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S2_CLK, 0x52008, BIT(12), 0x1726c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S3_CLK, 0x52008, BIT(13), 0x1739c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S4_CLK, 0x52008, BIT(14), 0x174cc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S5_CLK, 0x52008, BIT(15), 0x175fc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S6_CLK, 0x52008, BIT(16), 0x1772c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP0_S7_CLK, 0x52008, BIT(17), 0x1785c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_CORE_2X_CLK, 0x52008, BIT(18), 0x23140),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_CORE_CLK, 0x52008, BIT(19), 0x23138),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S0_CLK, 0x52008, BIT(22), 0x1800c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S1_CLK, 0x52008, BIT(23), 0x1813c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S2_CLK, 0x52008, BIT(24), 0x1826c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S3_CLK, 0x52008, BIT(25), 0x1839c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S4_CLK, 0x52008, BIT(26), 0x184cc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP1_S5_CLK, 0x52008, BIT(27), 0x185fc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_CORE_2X_CLK, 0x52010, BIT(3), 0x23278),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_CORE_CLK, 0x52010, BIT(0), 0x23270),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S0_CLK, 0x52010, BIT(4), 0x1e00c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S1_CLK, 0x52010, BIT(5), 0x1e13c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S2_CLK, 0x52010, BIT(6), 0x1e26c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S3_CLK, 0x52010, BIT(7), 0x1e39c),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S4_CLK, 0x52010, BIT(8), 0x1e4cc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP2_S5_CLK, 0x52010, BIT(9), 0x1e5fc),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_0_M_AHB_CLK, 0x52008, BIT(6), 0x17004),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_0_S_AHB_CLK, 0x52008, BIT(7), 0x17008),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_1_M_AHB_CLK, 0x52008, BIT(20), 0x18004),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_1_S_AHB_CLK, 0x52008, BIT(21), 0x18008),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_2_M_AHB_CLK, 0x52010, BIT(2), 0x1e004),
++	GATE_CLK_POLLED(GCC_QUPV3_WRAP_2_S_AHB_CLK, 0x52010, BIT(1), 0x1e008),
++	GATE_CLK_POLLED(GCC_SDCC2_AHB_CLK, 0x14008, BIT(0), 0x14008),
++	GATE_CLK_POLLED(GCC_SDCC2_APPS_CLK, 0x14004, BIT(0), 0x14004),
++	GATE_CLK_POLLED(GCC_UFS_1_CLKREF_EN, 0x8c000, BIT(0), 0x8c000),
++	GATE_CLK_POLLED(GCC_UFS_PHY_AHB_CLK, 0x77018, BIT(0), 0x77018),
++	GATE_CLK_POLLED(GCC_UFS_PHY_AXI_CLK, 0x77010, BIT(0), 0x77010),
++	GATE_CLK(GCC_UFS_PHY_AXI_HW_CTL_CLK, 0x77010, BIT(1)),
++	GATE_CLK_POLLED(GCC_UFS_PHY_ICE_CORE_CLK, 0x77064, BIT(0), 0x77064),
++	GATE_CLK(GCC_UFS_PHY_ICE_CORE_HW_CTL_CLK, 0x77064, BIT(1)),
++	GATE_CLK_POLLED(GCC_UFS_PHY_PHY_AUX_CLK, 0x7709c, BIT(0), 0x7709c),
++	GATE_CLK(GCC_UFS_PHY_PHY_AUX_HW_CTL_CLK, 0x7709c, BIT(1)),
++	GATE_CLK(GCC_UFS_PHY_RX_SYMBOL_0_CLK, 0x77020, BIT(0)),
++	GATE_CLK(GCC_UFS_PHY_RX_SYMBOL_1_CLK, 0x770b8, BIT(0)),
++	GATE_CLK(GCC_UFS_PHY_TX_SYMBOL_0_CLK, 0x7701c, BIT(0)),
++	GATE_CLK_POLLED(GCC_UFS_PHY_UNIPRO_CORE_CLK, 0x7705c, BIT(0), 0x7705c),
++	GATE_CLK(GCC_UFS_PHY_UNIPRO_CORE_HW_CTL_CLK, 0x7705c, BIT(1)),
++	GATE_CLK_POLLED(GCC_USB30_PRIM_MASTER_CLK, 0x0f010, BIT(0), 0x0f010),
++	GATE_CLK_POLLED(GCC_USB30_PRIM_MOCK_UTMI_CLK, 0x0f01c, BIT(0), 0x0f01c),
++	GATE_CLK_POLLED(GCC_USB30_PRIM_SLEEP_CLK, 0x0f018, BIT(0), 0x0f018),
++	GATE_CLK_POLLED(GCC_USB3_PRIM_PHY_AUX_CLK, 0x0f054, BIT(0), 0x0f054),
++	GATE_CLK_POLLED(GCC_USB3_PRIM_PHY_COM_AUX_CLK, 0x0f058, BIT(0), 0x0f058),
++	GATE_CLK(GCC_USB3_PRIM_PHY_PIPE_CLK, 0x0f05c, BIT(0)),
++};
++
++static int sm8350_enable(struct clk *clk)
++{
++	struct msm_clk_priv *priv = dev_get_priv(clk->dev);
++
++	return qcom_gate_clk_en(priv, clk->id);
++}
++
++static const struct qcom_reset_map sm8350_gcc_resets[] = {
++	[GCC_QUSB2PHY_PRIM_BCR] = { 0x12000 },
++	[GCC_SDCC2_BCR] = { 0x14000 },
++	[GCC_UFS_PHY_BCR] = { 0x77000 },
++	[GCC_USB30_PRIM_BCR] = { 0xf000 },
++};
++
++static const struct qcom_power_map sm8350_gdscs[] = {
++	[UFS_PHY_GDSC] = { 0x77004 },
++	[USB30_PRIM_GDSC] = { 0xf004 },
++};
++
++/* GPLL4 and GPLL9 are left out: clk dump names the PLLs by their index here */
++static const phys_addr_t sm8350_gpll_addrs[] = {
++	0x00100000,
++};
++
++static const phys_addr_t sm8350_rcg_addrs[] = {
++	0x00117010,
++	0x00117140,
++	0x00117270,
++	0x001173a0,
++	0x001174d0,
++	0x00117600,
++	0x00117730,
++	0x00117860,
++	0x00118010,
++	0x00118140,
++	0x00118270,
++	0x001183a0,
++	0x001184d0,
++	0x00118600,
++	0x0011e010,
++	0x0011e140,
++	0x0011e270,
++	0x0011e3a0,
++	0x0011e4d0,
++	0x0011e600,
++	0x0011400c,
++	0x00177024,
++	0x0017706c,
++	0x001770a0,
++	0x00177084,
++	0x0010f020,
++	0x0010f038,
++	0x0010f064,
++};
++
++static const char *const sm8350_rcg_names[] = {
++	"GCC_QUPV3_WRAP0_S0_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S1_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S2_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S3_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S4_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S5_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S6_CMD_RCGR",
++	"GCC_QUPV3_WRAP0_S7_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S0_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S1_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S2_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S3_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S4_CMD_RCGR",
++	"GCC_QUPV3_WRAP1_S5_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S0_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S1_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S2_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S3_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S4_CMD_RCGR",
++	"GCC_QUPV3_WRAP2_S5_CMD_RCGR",
++	"GCC_SDCC2_APPS_CMD_RCGR",
++	"GCC_UFS_PHY_AXI_CMD_RCGR",
++	"GCC_UFS_PHY_ICE_CORE_CMD_RCGR",
++	"GCC_UFS_PHY_PHY_AUX_CMD_RCGR",
++	"GCC_UFS_PHY_UNIPRO_CORE_CMD_RCGR",
++	"GCC_USB30_PRIM_MASTER_CMD_RCGR",
++	"GCC_USB30_PRIM_MOCK_UTMI_CMD_RCGR",
++	"GCC_USB3_PRIM_PHY_AUX_CMD_RCGR",
++};
++
++static struct msm_clk_data sm8350_gcc_data = {
++	.resets = sm8350_gcc_resets,
++	.num_resets = ARRAY_SIZE(sm8350_gcc_resets),
++	.clks = sm8350_clks,
++	.num_clks = ARRAY_SIZE(sm8350_clks),
++	.power_domains = sm8350_gdscs,
++	.num_power_domains = ARRAY_SIZE(sm8350_gdscs),
++
++	.dbg_pll_addrs = sm8350_gpll_addrs,
++	.num_plls = ARRAY_SIZE(sm8350_gpll_addrs),
++	.dbg_rcg_addrs = sm8350_rcg_addrs,
++	.num_rcgs = ARRAY_SIZE(sm8350_rcg_addrs),
++	.dbg_rcg_names = sm8350_rcg_names,
++
++	.enable = sm8350_enable,
++	.set_rate = sm8350_set_rate,
++};
++
++static const struct udevice_id gcc_sm8350_of_match[] = {
++	{
++		.compatible = "qcom,gcc-sm8350",
++		.data = (ulong)&sm8350_gcc_data,
++	},
++	{ }
++};
++
++U_BOOT_DRIVER(gcc_sm8350) = {
++	.name		= "gcc_sm8350",
++	.id		= UCLASS_NOP,
++	.of_match	= gcc_sm8350_of_match,
++	.bind		= qcom_cc_bind,
++	.flags		= DM_FLAG_PRE_RELOC | DM_FLAG_DEFAULT_PD_CTRL_OFF,
 +};
 
 -- 
-2.56.1
+2.53.0
 
 
