@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB7DE606A31D
-	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:33:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03BF5606A31D
+	for <u-boot@archiver.kernel.org>; Thu, 17 Dec 2026 13:33:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=IzVY+IMB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiiXZLOI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZNd/X59v;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLD6FGwp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A44DD822DB;
-	Thu, 17 Dec 2026 13:33:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CDDA382250;
+	Thu, 17 Dec 2026 13:33:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id W3q8dBpot30b; Thu, 17 Dec 2026 13:33:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EEDCE8220F
+ id 0Z2dJyj5IQir; Thu, 17 Dec 2026 13:33:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 27A8F82247
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514418;
-	b=IYtGCMaVbjIFTJ3bFh6hWT7ywYpGo0NrAAhXAkTmvaNlsbCKg+hNMu2pl6HwQetxDPwV
-	 IlFrt4F+hXxQ1JgPtAvK4fjQYQYj62WwVzfdddOdlJLXoO3HnXefopRC6rhKNBZP+L4Yq
-	 bByGBmlfNdzuayuiEj1iHjv4GKBnvPBldOPzctNW06hrjQtI2rORLGyTE70LHLdtKTMQ5
-	 PqSAjLvOBEPA14qXk7g58Lwu8ryESwSLNaSeCSoPFTLHaz942k7R40tfx9TCOHBSpU/lr
-	 HRqB01Vhz8AWhgbkVFgxj3EwRbiaISmSPhiRZvhVgPz54a/32hnGZmdifgKZ9HVqgsg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797514422;
+	b=NusszEtS+Vt0UK1xGkYJ5LHXgbSY7+NmKPV+F5hNnuZYKFVI6kef+ERq0qqXW2Qq4QlX
+	 7xBNsnXUAiQGAHa7lWGL/rxCj9Azt8fjLIWUgNjBf/C9kV248UTgqjCIPkZPrXBamVjty
+	 qNy9jM4FZRWM/nVBirb5KKtdydEuzGPbwTUoopEaw4hqPstkjo54EudV3c7VXMmuspInJ
+	 BfB9Z/8iQVJYk/7TO6X3ryeBVT88jxDH4LCO/D+26PfRwthxlEq6w/OT3GrAZYm3q54YZ
+	 n3tGhFxLoQSovhaEmaJd9ZkRBHsWZ1DDlIhlfmJBPexAw4pIoOkQ8pMorrbc+EE2OtQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797514418;
+	c=relaxed/relaxed; t=1797514422;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,88 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=nitSsJwCFj2hDLy35F19v5k1KnsP6VP/Jbh7G3RUeiY=;
-	b=kPrFQ00eT64Rb68sXFYrD25mE4uN5cmGbCQ3eGkZpVTRZqn3ABViuL8YKWTfsl6YMfp3
-	 3p16NB0PlgIRDXozNZd2d6Dg5Hhsa8insgs8Bp7JbVf6uWOmsVRCBFhab9XVBkXHEq+SL
-	 ZtPAl8LOQvBRwFHKUniurOFCkmdx3vxr4af1YmL2qUzJUu3MUYFx7o4kfTWUdKuJuDFY8
-	 EgftkOhcoLzFJWBxwnC0cS1SPAKNCOY3ydRLUpaeuWilPv/nzz5cs9lDF+mi2cZ0Lvz2y
-	 hAlYS1BlWUaBeJqlu6zMxhD1x1S8uFLW+U6RbGGxm2nW8o3poMJrI8InFvMsSstXq6g==
+	bh=JBQNMSjZbiN6yVU+H6gCVprdPFUahJgW5LTnzQmvOUk=;
+	b=HBV9U8Vrmq53FzIKjkZ1wlmvB/J4i75TIKW9SW85cXfXZNP+2KTSq6dpVVfF246GnA/X
+	 HaWkG2x1J+oJpkR781G0E+sfx0AVR8Cf2p+zaFBwANh4qB/Paw0uERy0lBMyU7Ee154um
+	 TQBl07qHlVtZIOsMM9PabEXz7OqGOB9HVC+D5m+3vnm37A+AyJlM0yL1bqVkfwCT3giFk
+	 5W+22X+ynYlg2IgWsBl3G/NiRNzzabWLB5odJuV70vjHY9xSwvPIIEToklcOvCBvDx4lH
+	 IPIJU2H/oeyzGLKMzbfvZuCq6qFZB3FL0pYkrNwen4wkvmG8IRd8JQUPwLz0Fr/bmzw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oLD6FGwp;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797514418;
-	bh=nitSsJwCFj2hDLy35F19v5k1KnsP6VP/Jbh7G3RUeiY=;
+	d=lists.u-boot-project.org; s=default; t=1797514422;
+	bh=JBQNMSjZbiN6yVU+H6gCVprdPFUahJgW5LTnzQmvOUk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=IzVY+IMBI4db7KpKozobMJS75p74eKHdxuGA8NGT6rUZP3y76cpOGbzc5PnOd32RH
-	 ewF5LVSVkTSfMvEBnCD142gAPXREFOfrEYgZ0fGgvT3JW0lKp2dT8B9G8WHmrsAkGp
-	 2wm71Cz7OBKwihBUxzFOg27Dr/cdt87Yz3j7ADzrXRznubqKNqc7IuGvBbhyGsQbWu
-	 yq8NYhR1wbGNKw1vaodk3vj3W51/jPAEVQbwescYDoY2byT6VouHnM4VqbtXLtzgCa
-	 s7u7CZipyDfJ/CZo0hHl5Hbs1C/ql/VIIX1zq9Uvg1ItvWUB4yvwtdGrbSGsY3IaCb
-	 rycWY78aMIf3A==
+	b=ZNd/X59v2vgt3S+ShbxXdnmY4aHvw6juSJybBAy2Kw8DTKht4ngy02bZpSEkNDUU9
+	 VcZMxvGwfRew0VVCS1QfVm4Ahan8xbKpliJ6ODCVkrVOIYf4JufKG9tbQTgnwdGytc
+	 W2X0D37BLBIHDF9MVPk/OW/4XtffaL5uWwsNU0440nDZV5HrgWid1R1SB2CBLJEiLZ
+	 q5qlexHD0hCWAKAAQXv79E+P8HuRvLIy/cag8O0JBuWa4jBTz3GsXkVKCbJtetoOoW
+	 roLrssB2EPI+9bBHm7zKj1E1DB6EyEFY+8Zs+WC9p+jHDQtAORh+AdC/qM4bPpn8Dc
+	 x8ZpfyG2+tW8w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EEDCE8220F;
-	Thu, 17 Dec 2026 13:33:37 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2F48FE5C
+	by smtp1.osuosl.org (Postfix) with ESMTP id 27A8F82247;
+	Thu, 17 Dec 2026 13:33:42 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id AFA5A1837
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 201C040712
+ by smtp1.osuosl.org (Postfix) with ESMTP id A09EA811FC
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Kyv3fkbpkYAv for <u-boot@lists.u-boot-project.org>;
- Thu, 17 Dec 2026 11:03:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6DB4D406F4
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JGQxxZX77ugy for <u-boot@lists.u-boot-project.org>;
+ Thu, 17 Dec 2026 11:03:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D8865811FD
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=devnull+me.fromdisposition.org@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=WiiXZLOI
+ header.a=rsa-sha256 header.s=k20260515 header.b=oLD6FGwp
 Received: from sea.source.kernel.org (sea.source.kernel.org
  [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 6DB4D406F4
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D8865811FD
  for <u-boot@lists.u-boot-project.org>; Thu, 17 Dec 2026 11:03:18 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id A3A4B404C8;
+ by sea.source.kernel.org (Postfix) with ESMTP id BDA8345686;
  Thu, 17 Dec 2026 11:03:17 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 03DCC1F0156A;
+ by smtp.kernel.org (Postfix) with ESMTPS id 22DE01F01565;
  Thu, 17 Dec 2026 11:03:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797505397;
- bh=nitSsJwCFj2hDLy35F19v5k1KnsP6VP/Jbh7G3RUeiY=;
+ bh=JBQNMSjZbiN6yVU+H6gCVprdPFUahJgW5LTnzQmvOUk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=WiiXZLOIm4FCgqFVlNnf3kFU0hwHgiHpvKwIXphx057jv1VWHkC9DwetFX392YKMn
- 5Tap3y0cyrdTwZESgamoPJtHAlDUn1tnllc7RWd4NtjjlhFqpRL9v3RZ/d/1Sr7LCy
- xClPMu9kLcg0JE5FFB1CthIYoQd9vN75pUbd7qPm/54uhtWdXiWQiyzKwcqKAxKU2D
- sO9XhcJt9bN8ORNOuvy5Q/7iqSILs2mmdvZpsQ85EUrGje3Ye3yrDMlcqLp7v9MxUO
- KG7+Mn89LfOkFsmqSMGIThhx9eMTM87RN4Ma2Tr26ebXv+R8eL04COqxZPvQe2Ihuc
- 7NAFiduKbdVig==
+ b=oLD6FGwp6F++8WnYv328bo7M+2OKbbhSnqHYSiH3yK1hLvwwgxUmDeZd0x7TvTxhr
+ O15ZI2nzhRiFnJ6Ecoj1+ERtiiyfZRmks81CbVvU/jCQd0sTPZn+ILd4FjT4uBkbyz
+ xbekn0wmaAzp488dWyjnRLjD+YMFoxKzP7zl4+D486NpaRsgHA+R8ldX6dsbeCW86h
+ E0AMG7IUBWxYVNhR0RrrpojehWIf31I2C7PQ+g+7B8zIkemrfhKM27Q8rbRyR/tLlP
+ QSemiAoAZNZiN2Ja9ro0Yv+edrFPJHfOpHz6Ki7NlTrFEBnpZoQgP9GecIfiBPLhvC
+ 2QRemGNanMQVA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 70B2F54BEC;
+ by lkml.kernel.org (Postfix) with ESMTP id A4E6B54BF0;
  Thu, 17 Dec 2026 11:03:16 +0000 (UTC)
 From: Demeter Barna via B4 Relay <devnull+me.fromdisposition.org@kernel.org>
-Date: Thu, 17 Dec 2026 11:03:14 +0000
-Subject: [PATCH v2 7/8] phy: qcom: Add SM8350 to QMP UFS PHY driver
+Date: Thu, 17 Dec 2026 11:03:15 +0000
+Subject: [PATCH v2 8/8] qcom_defconfig: Enable SM8350 GCC and interconnect
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-sm8350-support-v2-7-a373a674ff46@fromdisposition.org>
+Message-Id: <20261217-sm8350-support-v2-8-a373a674ff46@fromdisposition.org>
 References: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
 In-Reply-To: <20261217-sm8350-support-v2-0-a373a674ff46@fromdisposition.org>
 To: Sumit Garg <sumit.garg@kernel.org>, u-boot@lists.u-boot-project.org, 
@@ -133,11 +135,11 @@ Cc: Tom Rini <trini@konsulko.com>, Lukasz Majewski <lukma@nabladev.com>,
  Linus Walleij <linusw@kernel.org>, Demeter Barna <me@fromdisposition.org>, 
  Sumit Garg <sumit.garg@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797505403; l=1211;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797505403; l=911;
  i=me@fromdisposition.org; s=20261012; h=from:subject:message-id;
- bh=QM8IOu9UCmh77VR+ZdsWXJq1pGeCwfS9HH/P+muLx6c=;
- b=oKTxygrsT2BwsU4c+ZOjXHJMya58LtUR8jeYcnc1xbc9Ry7UT9TY+KRpw1MZNta9JJwdgVwxP
- /nqK6bUk2t7A8dl5fGgRCnrTZMTZdy1If+y3IY5x72y48zfzkyTbm1s
+ bh=Rvma+MXmN9QPTssck8E46a6tGauTQ5Y5T3iKmUxV9wI=;
+ b=wd9yoSBicqqJydypEdjNuvWBhKdGy8/THbyUoe6wuRWRnhonzjW5ROhJvC/lLtyILQ4dZDO5y
+ S6yfsUgofSVBdaJLr0UitZQM6YPNGbf3jS1JmcB8I6kx53L7AizZhN/
 X-Developer-Key: i=me@fromdisposition.org; a=ed25519;
  pk=S0QFlGq1BQEaAtPPdAH8YKEOXMeRuSkTgctXuvtU+1Y=
 X-Endpoint-Received: by B4 Relay for me@fromdisposition.org/20261012 with
@@ -158,34 +160,41 @@ Reply-To: me@fromdisposition.org
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Demeter Barna <me@fromdisposition.org>
 
-The SA8775P configuration is made of the SM8350 init tables and is
-Linux's sm8350_ufsphy_cfg, so reuse it for SM8350, as QCS8300 does.
+Enable the GCC and interconnect drivers for SM8350 in qcom_defconfig.
 
 Signed-off-by: Demeter Barna <me@fromdisposition.org>
 Reviewed-by: Sumit Garg <sumit.garg@oss.qualcomm.com>
 ---
- drivers/phy/qcom/phy-qcom-qmp-ufs.c | 1 +
- 1 file changed, 1 insertion(+)
+ configs/qcom_defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/phy/qcom/phy-qcom-qmp-ufs.c b/drivers/phy/qcom/phy-qcom-qmp-ufs.c
-index 35fa38a5..5a0c406b 100644
---- a/drivers/phy/qcom/phy-qcom-qmp-ufs.c
-+++ b/drivers/phy/qcom/phy-qcom-qmp-ufs.c
-@@ -1747,6 +1747,7 @@ static const struct udevice_id qmp_ufs_ids[] = {
- 	{ .compatible = "qcom,sm7150-qmp-ufs-phy", .data = (ulong)&sm7150_ufsphy_cfg },
- 	{ .compatible = "qcom,sm8150-qmp-ufs-phy", .data = (ulong)&sm8150_ufsphy_cfg },
- 	{ .compatible = "qcom,sm8250-qmp-ufs-phy", .data = (ulong)&sm8250_ufsphy_cfg },
-+	{ .compatible = "qcom,sm8350-qmp-ufs-phy", .data = (ulong)&sa8775p_ufsphy_cfg },
- 	{ .compatible = "qcom,qcs8300-qmp-ufs-phy", .data = (ulong)&sa8775p_ufsphy_cfg },
- 	{ .compatible = "qcom,sm8550-qmp-ufs-phy", .data = (ulong)&sm8550_ufsphy_cfg },
- 	{ .compatible = "qcom,sm8650-qmp-ufs-phy", .data = (ulong)&sm8650_ufsphy_cfg },
+diff --git a/configs/qcom_defconfig b/configs/qcom_defconfig
+index db399d92..c266d864 100644
+--- a/configs/qcom_defconfig
++++ b/configs/qcom_defconfig
+@@ -68,6 +68,7 @@ CONFIG_CLK_QCOM_SM6350=y
+ CONFIG_CLK_QCOM_SM7150=y
+ CONFIG_CLK_QCOM_SM8150=y
+ CONFIG_CLK_QCOM_SM8250=y
++CONFIG_CLK_QCOM_SM8350=y
+ CONFIG_CLK_QCOM_SM8550=y
+ CONFIG_CLK_QCOM_SM8650=y
+ CONFIG_CLK_QCOM_SC7180=y
+@@ -92,6 +93,7 @@ CONFIG_BUTTON_KEYBOARD=y
+ CONFIG_INTERCONNECT=y
+ CONFIG_INTERCONNECT_QCOM_RPMH=y
+ CONFIG_INTERCONNECT_QCOM_SC7280=y
++CONFIG_INTERCONNECT_QCOM_SM8350=y
+ CONFIG_INTERCONNECT_QCOM_SM8650=y
+ CONFIG_IOMMU=y
+ CONFIG_QCOM_HYP_SMMU=y
 
 -- 
 2.53.0
