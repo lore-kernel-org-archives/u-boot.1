@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0F79606A32D
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 21:19:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C27F606A32D
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 21:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QkhsWIIM
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EJWSlRut
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B11CB82532;
-	Fri, 18 Dec 2026 21:19:58 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0F1BE6101D;
+	Fri, 18 Dec 2026 21:19:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id k1NY5pMzSKMY; Fri, 18 Dec 2026 21:19:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 31AB1823EB
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797628794;
-	b=GBLGV45TjWdNfjM5raIboFyblcVbkwRwPdTv3kbW0ed63IW5TDgiG+aWbHNmX1Kns+f/
-	 mef+dC4fmWPNVA2j4T5oYVNqnnaCYX9S2gMoUO6iRLppFxRdfvXvr/koLlgkNsCKfmTen
-	 dahWdDtdxeMoaIkk7x+wux6qGWAFl5qoKU0Z5WeZYA/zlmNU99s12kI3rn5QKpTtIRADr
-	 VE8V9wkmO9yNLf+chzLlZtA5Q8BkFfdXTzYYWeDVfiVwYuu6C5t7y/oQGupRNkLA1ciZ8
-	 W4x22J0FIvUTPRuOumw5pIWWe6EWf8n6vreh4xUt6TOH7J9kWCdHgfKhqev9WzVdVzw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5U6obBDnqKJU; Fri, 18 Dec 2026 21:19:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AB49E61011
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797628792;
+	b=jUhOaG0ZVLo8RjAjmflRkg5AO7d3SeQNpjTe2hj8I9baBFvFMacQhxuBoO5XuDtLorAZ
+	 gU6CNWxXFjfTefUv9PntbXYbe/gUw1D4ZnFV2faCxt2dZy8dRv874ezo88YprdhIjsD6m
+	 F8X8enKuGh7EUhFd1avlnbqt53kFVZbPDwTh9B0vrP87WpWXV3eIhYdLKPRwRIp7PykZr
+	 WKXItHf3AAZkZRcA2eHgU97tUur7s/GZNuOGwslu/4lQvBd+O9Xo7L9y3dSzOcWKdv18U
+	 jMMVJVryGDVtc5YLZXPoGervbssAE9cHmbITgPG/fQ+6VzlkR5CC2uZZtWXsBp6t+hQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797628794;
+	c=relaxed/relaxed; t=1797628792;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,42 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=vjQsFkGgAgNg4rPWmPidaA1ntqPS19UyqT8O5dR9t8U=;
-	b=pEf6/1l1ymtjJNGSFSGD0sKyoHtrJnG3BCyUANugHBdFFx3yCrCL49WE73dOJElPaktS
-	 201HYz0zi/seOF0P3EbKUoLEpKkydDreDfiflkhnpwRsfjcBSTxEowjKQr+l7S1WgCAH5
-	 35QLi4pADOFPplSLhykVb3pzZ+X9lAdIopvtYlmbLWI8KC4OQBR+jStKVJgyE3dxiITml
-	 cDZmqlAD1c74J0HpkM92ypkWCLk4CMIlPO3zTFvPPPnva+G1ZXHNg+9N3C3zWPsr8Yd43
-	 W8fsVK9kJS3Gdyk1oYE1yGEhDc/eok0lQv9VBb7bMRuBCdeUULpEHYTev4VeKYvnbjQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=UyGgYYHzARelq/FV8EW6YN5d7ad3Xh6mU4oG0ZgWo+Y=;
+	b=XleN9liGw2ME1gi/5yYmBv/4ieYUiqF1HnQaH5efibMZfZcvHVTMQiya8hmKiGZ4bah7
+	 qafOm0ZYkpQ3R2I/WVmbQCbZFnEaZCg75PIDlOY7PW7X4K1/2+uGxvn71+qGsLJRtyNtF
+	 L/DolYVw3Z3kB2N/cMXDwbgkQnyTBEfp+oVznQxjmhbSyCCaHcLZ6e27W1cInQAIpcU45
+	 spfzsqnJGNynJjMcjzI8elRRZyYmdYgoV7OXmo9s83gFK8qLyAxaLkfiiqpH2D+dlVbwc
+	 6XBUECWeEj375sK5e8cOduqQSFlvz5TwB1MwrlCGgz5bvEvfZHPsEEWJAZ7mPrYSm5w==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797628794;
-	bh=vjQsFkGgAgNg4rPWmPidaA1ntqPS19UyqT8O5dR9t8U=;
+	d=lists.u-boot-project.org; s=default; t=1797628792;
+	bh=UyGgYYHzARelq/FV8EW6YN5d7ad3Xh6mU4oG0ZgWo+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=QkhsWIIMXiOPImt+T51rKKMpHFIRMsBABE62gwrUrBkBeybOdXoN8u/2F3VBKZwAz
-	 WmIy8t5HOnIWL+du8jXQd+T/woVxSQ5zd5bzZmNJqAITb/SrlEJ1Fn67b93TqXkuw2
-	 gjRYP2MnRfeh1sIBTG4gyRe8F4J6cBWxCM8KV4psnJi7Zen0jl1LjX6VOEL54mq8TQ
-	 bq4KN46dLXSm+Ha3knNrNIXTc9F6B6JDd1uUUWVX1GM48G1peNqfqXjHz6hSYMONMO
-	 7WZRogwERez1bN9ktMKzXGt0torx1rBwFnCuX7I0pc6OG49cBY1M0g2/iZQ8lFiHkq
-	 O906hPdr9GcZg==
+	b=EJWSlRutVLSNazla49kTd9Uut5IJPgwFsqR+RrJxBzoOlPKdwGjgxJMQfaYsTvQHb
+	 6GDDvn34F1oZv5ksweZwhOWy8+E+p0Ra33387Ua7M0W4aXisqYNIsW7LokdgTcUOYj
+	 g2dmwJ/5H1eQ94LOSXVjgF82vEitl6eBDrlC2O//7z/Lr0uoM6IpuqxBNQN3G3Ll+S
+	 p80CxYdLlk0jtWzgt1K81ZRt5s1f2bZlCVoNTv7Cb8OiKbFrfqTmX0WKNwQ3Vnm7Bv
+	 /G5i8uiUlxFf2j7E24ryUpiDzPjtHCRw3HX1p39rnOOpKJCNP8/INOWX1a+SVnrO9+
+	 cgCzRYxvtrQjw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 31AB1823EB;
-	Fri, 18 Dec 2026 21:19:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id DE48D30A
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:50 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id AB49E61011;
+	Fri, 18 Dec 2026 21:19:52 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id E64EBF3
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:49 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C63C040070
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:50 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D775140070
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cOQsU42HMz-b for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 21:19:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org D4BD140286
+ id S87wvYg3uY0R for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 21:19:48 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0546940297
 Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4420:2::721"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,27 +90,27 @@ Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn
  (mail-sh0chn02on20721.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4420:2::721])
- by smtp2.osuosl.org (Postfix) with ESMTPS id D4BD140286
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:46 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 0546940297
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:19:47 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0776.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:19::12) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.17; Fri, 18 Dec
- 2026 21:19:34 +0000
+ 2026 21:19:35 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Fri, 18 Dec 2026 21:19:34 +0000
+ with mapi id 15.21.0688.018; Fri, 18 Dec 2026 21:19:35 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, tim609@andestech.com, leo.liang@sifive.com,
  me@ziyao.cc, minda.chen@starfivetech.com, hal.feng@starfivetech.com,
  Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 1/2] dt-bindings: Add the initial StarFive JHB100 headers
-Date: Sat, 19 Dec 2026 05:19:17 +0800
-Message-ID: <20261218211918.3991130-2-joshua.yeong@starfivetech.com>
+Subject: [PATCH 2/2] riscv: Add the StarFive JHB100 SoC and board skeleton
+Date: Sat, 19 Dec 2026 05:19:18 +0800
+Message-ID: <20261218211918.3991130-3-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218211918.3991130-1-joshua.yeong@starfivetech.com>
 References: <20261218211918.3991130-1-joshua.yeong@starfivetech.com>
@@ -123,56 +123,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0776:EE_
-X-MS-Office365-Filtering-Correlation-Id: 6c560cce-c244-4b4e-c430-08df5d4c9cdc
+X-MS-Office365-Filtering-Correlation-Id: fe253c21-eb08-45d4-e5e9-08df5d4c9dd0
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|52116014|376014|1800799024|23010399003|366016|261021130227099003|261021135927099003|261021133027099003|261021123027099003|261009223027099003|261022113327099003|261022115727099003|261009221227099003|261022105027099003|261022075727099003|261021121427099003|38350700014|22082099003|18002099003|261102123227099003|56012099006|261028144727099003|261026140227099003|261026135527099003|261026130827099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: lodidcHIHigF+AsyGeFlYnKZDTWnrXiqz4rwMRONtHCMC28M/pdQ+d215SIqQWqX9i6QjiRi85SrFjY/u2QsFKmB1jVfBa6Lm715B2KLASSA6djUm+nMU9N4SRKuD9Ur0VgWMMx2+iZxLw+r+X3YmepzlFpleqKPmNiv7cPgEFIg4jG6i+11qyLE5IyLdVd962+yI4h4wg6Tu+hzr8Q3yHa3K1bfQkJ3B295oJmzbKyUapztzF5xQCxfmBjSxzvYU54r+3bpMmtJFd1MoXmhSZ+Pe6QT8fBCPvO3xtieb4YSUz2UuCgcSLPfdExNn2Gw25CVnGTVQu6FBkf6PV4CmH4Gl0evFUZQx9DOXWzYW6SiW+SgY62hGYc4GY5roYbg+52cih8JhhU6MlDmtYIE+tfwbxGsjofhfC3IKxxrQCLlnZp7AkOTNdNtQYJuoF80BacdJuQYN3i6YzniCfAYrbBFjqTLjK2wWasvYt9TumXD/SlTVC90tECmaJlMSadmHiKZ9TRdwq179LG6xWIaS9cxtKF1cn28QIMx55KNeKjFqlhYisvCdk/Itw3Yge49
+ ARA:13230040|52116014|376014|1800799024|23010399003|366016|5023799004|6133799003|261021130227099003|261021135927099003|261021123027099003|261009223027099003|261022113327099003|261022115727099003|3023799007|261022105027099003|261022075727099003|261021121427099003|38350700014|22082099003|18002099003|261102123227099003|56012099006|261028144727099003|261026140227099003|261026130827099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: eOKBnxoZqFTzhuWrmcalKI5tdK7oSakAqUFopcPv4ZZNJ4ndrEsyuyFla8TabU9+mOog4hGDfb7S4uLnAsrD/DmoYeyuVtphWGqfGS2cc3NY/UlsyHrFTw/9QUsbKA/cdeLjv/HNv1qWk+qiliprQGJ00ibcgP0gY0qU/utwgWxsCkoqRH05NjHRPevccjWnzXuX1Saitn6QpHwambHHRRniLPeKHpflTK9E6gsKISJjPCceQK/xO1WAbk5k2NdxhwaZJ7uLDb8ptNaKR6DsXwo3829kkLeV5lnovMq9L0AUBPmABttwp1Od8UHmaedWyE1C7ksBKyWZqQgHC9qqHuej83iGjTo/h39/z2Z5TH15eko9C/8cN2R9JB6LlN4s5CRA44QkxVBoaD67KUU5IavvxuwslV8M8UNXvqeHQoeh4VXDod/qI1L4YO4F51YAkZkSpKUnJoVoVNsMoLhPV86I3rLmEBjBLhRZ2gj61apCh9YmZtlllpZ6cH8UzRvWwoOWEQlKZ7Hv1mcpGQiUrDNiSrx2Q7pIh00fPC7u8dtuiqrHpNORHJ3XIp6Z+MDY
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(52116014)(376014)(1800799024)(23010399003)(366016)(261021130227099003)(261021135927099003)(261021133027099003)(261021123027099003)(261009223027099003)(261022113327099003)(261022115727099003)(261009221227099003)(261022105027099003)(261022075727099003)(261021121427099003)(38350700014)(22082099003)(18002099003)(261102123227099003)(56012099006)(261028144727099003)(261026140227099003)(261026135527099003)(261026130827099003)(261026121527099003)(10067099003);
+ SFS:(13230040)(52116014)(376014)(1800799024)(23010399003)(366016)(5023799004)(6133799003)(261021130227099003)(261021135927099003)(261021123027099003)(261009223027099003)(261022113327099003)(261022115727099003)(3023799007)(261022105027099003)(261022075727099003)(261021121427099003)(38350700014)(22082099003)(18002099003)(261102123227099003)(56012099006)(261028144727099003)(261026140227099003)(261026130827099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?uTdPYRvCqQ6Sf9JAUZDs0Jxv0WGZLq6WJ77LNlPrdT5b/VFK4K1KgvuUDR9S?=
- =?us-ascii?Q?udlXjt5ZEh+B+p2Q28NmLbzqGjX6DbwodbdzZBcJPAm9FEeXLwWa51U1M+co?=
- =?us-ascii?Q?XZRJVBpcsUHh32M5zMbmDM/Ohzl5wkGUVyQ0hnKJRu0iFkKRNmJN1IXqsuvy?=
- =?us-ascii?Q?bzGvUah0oYZ/ITzQ3EfnhrOap2miVTQ6zpB9xy7qoCut5iAch6X0ciQh9/2t?=
- =?us-ascii?Q?8ZuaYgYtOnUPtnrjG911P6jMnP679PNt59n+FuoIJi8O42Agjmq7fquo4ABT?=
- =?us-ascii?Q?DJKC+OVSd5/M4yeFpgIebUpmVZMJOds+l9tLTCO+TSO4gaFNVMAEemM19gwK?=
- =?us-ascii?Q?g6ogfyEGqwOe/INDmaV37qLb68nhtgNPONdp5+wIZP4/p++XQ3W2pXi7ouo1?=
- =?us-ascii?Q?raApHhIbONdSXfbEEgxj8PMI6tH2wwzUICpRK2EmpK/1ADTW4IHwdrhX6148?=
- =?us-ascii?Q?6eJEhtR6tzHPB7aYDJq66W+QJihCIsara1KOBrAbMtwvb1s6a4iTqTqZYfFR?=
- =?us-ascii?Q?I1+KNelXznA1tqAcrAsjxwMz3pzQA9Oa4q7Bv0eyxDoAMnFGwKbcGnXjyXzQ?=
- =?us-ascii?Q?CEbdr9oJ8fFlOfGQ4IvUcBJ8qyS66pZlrH07E3usXusN7tJw95MO4MkugizC?=
- =?us-ascii?Q?6PSqHqVTPgX9c2QOCfc7ilgiPpotlw015AF5QNsYsOwysFXJAe7KBlG0TEqm?=
- =?us-ascii?Q?fNodWzPl2EzMJUEJmtOSlKH1AnzErpIMbB+rVg4R3WjYKheA1ACrf5ERwIE/?=
- =?us-ascii?Q?85A5JQuMu20G2kS8XbUqV0Ax7FQ1jNmSnylCuwwBV027KVUpIjoFpY6W6bEf?=
- =?us-ascii?Q?bOqUwrc7KgGwb6M+NxYw2zYeTNk2UdoTQz5ErIuJ5wEu35cX3enM3dh6Qrs5?=
- =?us-ascii?Q?chPRU0KGGQlLXPH6Fd8JqQgVn8lTEwXIGwkpbG4eSLs6detFjVYgbenZrtql?=
- =?us-ascii?Q?mod4Kr5P6qHPyKZgyTHBA/gAaQcO4+hwE9E9WuOyFOK9ayl9LpPbAWmDa7J4?=
- =?us-ascii?Q?kDJWIT1V3aO2bg/GlgUt/Gpe6hR2WFFPfrM5xoS8lvkXwbD2+Lbp7EHNJ6Sd?=
- =?us-ascii?Q?GedDU59JjgrZBovnguOEtyggdLgA5Gm0D+EFkDwL3WeY7BfNLqIOza20LhF+?=
- =?us-ascii?Q?gftdJcXwff7O6t1qorxovtD1KbBThmEOmHvSSckVM0u5zoMyJp+9vrhYi5/I?=
- =?us-ascii?Q?jekkBLENVzjwTa4t9CtG5zreBUlrvFmnE5/474SO+idTPIrqkdApt5kjlecL?=
- =?us-ascii?Q?r7S2BeCA6lY7IDS0itzEs4rWESMgfohmvl0T+5wVxbEyCTwEh4lZsfoQXqFZ?=
- =?us-ascii?Q?UiTxhEtF9ml3DNgPmmrUiK/np13dNeECU7YCHJSr65cKWqEb0n94N/WRfSLx?=
- =?us-ascii?Q?yxViYMaAZx7LV0JB5LRLsEl7gFnYoYBY/jHGUbw0LaU+BIdTGIw3Yy9B0xXf?=
- =?us-ascii?Q?kFEbitaICAB57deoDkwRnXB3PX8fz4oBc1+8MJuJwBfQIo+oxfkvLBn1rodb?=
- =?us-ascii?Q?B/3UkxvsLyZkGzz3U9Xey1ZA32uLlCAB6tWEx3Sd4mK1fueFZhLfy38IvLh2?=
- =?us-ascii?Q?eCH0CMIGavwjViHGt3kc1GA48glpVrqbMwQlK2zLP9VgPvc4xmgiaWPnZnQx?=
- =?us-ascii?Q?QMg9jkxPcJaHKihi0n1hHGC8uwGpIyyyOB8RqGXHTiufnt8ePFuc0RUmeO4c?=
- =?us-ascii?Q?3ABBWZPvOCBQ8QOlhmyOEg9T+M5z2Xm5j27fHOIwTJ21nf/K2eLTJsPypJqk?=
- =?us-ascii?Q?5/EXx38W7MtG6M2YMLxzQeLUXWcBIrk=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?NHClcaS0q4r36OCKheKP5jOHbVOzWdmiRg2x/8GHsZrBrGYCkDU2D9Dccyxq?=
+ =?us-ascii?Q?/cPII2sL7LmQTKuceQEVpWTNmxI0fsQH0KQrjCwTiTpnh3Lj5ksKiVWeQg4M?=
+ =?us-ascii?Q?vpdt3USpStnHNtUM2dtbdWrq5KWQ7+II1X5I3eDlhoZ1oCdqYZC/l+4MOfsd?=
+ =?us-ascii?Q?ebJBaxZJZwjrWtPXwjXyQ49pAdkgTRiH06isAzMn1U5zjOeld72Wz/irevD/?=
+ =?us-ascii?Q?2WjpS0q5SuIypaC24oojcpcKnib71BmwlnqZyjSEB9SCnnqE9rswMLiWcyJF?=
+ =?us-ascii?Q?A6PvnqEj9c9sH+w/A3cAfOiV7cPHjOtCNnOaDLIZkBY1dzahRCrvlYwHI+9U?=
+ =?us-ascii?Q?4S3Sq2mc+X0XJkOQTIGYSRF2r3d5q8Huw9xjuwqVVlbeNKA3hqSatYD3SB69?=
+ =?us-ascii?Q?hj4m47mzhP1a1PZMH7P+PtIqymgcVKVSbGI7IS2+wSor7IGfDjJUh+OR6Yzq?=
+ =?us-ascii?Q?FSnsHlKcLi3WVL4lC7x40YGofha2WUUwozdP50O/ywk1e916lIVMZiPpvdgv?=
+ =?us-ascii?Q?XUqQvbW0N/v4DQQpc0PRk2+JMGqM4ll3HjIuNc2lhW41BOMeE0doYTieaskD?=
+ =?us-ascii?Q?4iV/Yzm2mz1a3gWvH+VsBrvyafOhEcGq9voa69C5zv14PMsn8+2IfP1r09Kb?=
+ =?us-ascii?Q?V2RQMhCDK82cnS+B0IUZBsbB/dlw4BTbfnz0PYTB8tkl5I+D+yMtjtluM1zd?=
+ =?us-ascii?Q?9v8kp5a3twYeY9TWsJUdPQn0Byhr7ckPBdmxASiEADer69/LOxQkc4hyDLzL?=
+ =?us-ascii?Q?OamHjEaxM6nzENHoUjKRH9+1lt84KFodevS7qRZUMAboDilzPKiwfneKGGNs?=
+ =?us-ascii?Q?pXQCiKMT2m/vzOoelHolxZEBAaSqZsNrOEWOlm/8b0lvYmH3Ye8SJmsxWIUL?=
+ =?us-ascii?Q?BNIZRsz37tli7E9lXHdfIeUCXd24hcAMl0BHnS2MEgxHfg3VN93mc1CeNLTA?=
+ =?us-ascii?Q?XTpsPaEbDPdh05bscO4uuFNE0JYVoLLVdhOjXikwAw2Nz0DS3CcX2PcJ22LR?=
+ =?us-ascii?Q?pjqIceWdp0wDTjzI/e7bAB93VSYjXHdCn53u2dddwWlElvtU8tm7fmIkfXdq?=
+ =?us-ascii?Q?st8p4j1GkqBlb8u/iXteKa1rJdgRne/tYirV5gBmzL77IpDASaj5XgIOR4t2?=
+ =?us-ascii?Q?gl4+fB/Yd8yooU6XRm7E3Vj7cTJdOYGgJwIyCOyFw3GPEGFAQAZtLB5G81DM?=
+ =?us-ascii?Q?9olNhVaU0HEi7dYb5/W+ffpI75m6xKGTXyPKJadGRuZuUsIBbBziBfo9tgqe?=
+ =?us-ascii?Q?RGuaO/TnLZ4kaoPPG4KgSIzIDexi8BepWHP9n6TEJe7CQelehPV4066iArUN?=
+ =?us-ascii?Q?JMHFQgj3MPx79wiRJAlxW7Mi274SUl6GPmqTWuzphxryzrygZrZwATQAYUR/?=
+ =?us-ascii?Q?kjCS6hW18bx00iUn64iVD9UwzpSvylh1xnz+RCEeneznYQbe24fledzX/2A2?=
+ =?us-ascii?Q?YKvQXd+/ROaLBZycAcA6Qh+j/Cyb7li9mEyetD6wZwW/UFJL8cAI07Qmz+TF?=
+ =?us-ascii?Q?0N6YG7r8nA6LCNnA6S8Fojw/qeh8AZTQH1w2gqf6rhAKczBMxBtwn/mTsg/+?=
+ =?us-ascii?Q?C0kfgNbpnQ+A6R3ERhzF4DpfCLw6GglkaMlGIbXfkFeARd0XKZqHwsQ/nYIs?=
+ =?us-ascii?Q?eiWy80Le+LobunZEUy8n8AaDhvDHfRJiM0y8rphrXuZCZpiLnreCbG5ehGO4?=
+ =?us-ascii?Q?fPnJp6p4y+FQuMJD6/GRmCA42Wc3Uhgx1ph5oaU8eOSlr4BWioMfYGXbFc/V?=
+ =?us-ascii?Q?/cGTblmCEoyPi6F31Xs0eSBNnnSb6Jo=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 6c560cce-c244-4b4e-c430-08df5d4c9cdc
+X-MS-Exchange-CrossTenant-Network-Message-Id: fe253c21-eb08-45d4-e5e9-08df5d4c9dd0
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:19:34.4400 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:19:35.8501 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: f7z/IeRPyxMlWHC/RBjG/J0Fs/uHfpOeumMvWx65oBHlnhLB3QVzlTgFdqUiJ6wyhbmglkXj/93IW6qTCGRAmm+sRRtcyOUA7/roe+qIbUs=
+X-MS-Exchange-CrossTenant-UserPrincipalName: RzHH+XIG8Q2QtXdi8NYZt3kWqf66dmPWlRNpQtfDoMDcqnZSHdNxMVzPmKvaYarFyVew+ImN7l3opUGSjipnW0BgEJsaUwrzAszRzmZjoXQ=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0776
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -186,1316 +186,408 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the dt-bindings headers that the StarFive JHB100 BMC SoC device
-trees use: the clock and reset IDs of the clock and reset generator
-(CRG) domains, the power domain IDs, and the GPIO flag and pad voltage
-levels of the I3C pads used as GPIOs.
+Add TARGET_STARFIVE_JHB100 and the start of the support for the
+StarFive JHB100, a quad-core 64-bit RISC-V BMC SoC: the Kconfig
+entries, cleanup_before_linux(), the DRAM setup and the data cache
+operations.
+
+cache.c overrides the Zicbom code in arch/riscv/lib/cache.c. That code
+does nothing until enable_caches() has read the block size, which
+nothing calls in SPL, and it can miss the last line of an unaligned
+range. An invalidate here flushes a line that it covers only in part,
+so that the bytes around an unaligned DMA buffer survive.
+
+Nothing selects the target until the board is added.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- MAINTAINERS                                   |   5 +
- .../dt-bindings/clock/starfive,jhb100-crg.h   | 852 ++++++++++++++++++
- .../gpio/starfive,jhb100-i3c-gpio.h           |  17 +
- .../dt-bindings/power/starfive,jhb100-power.h |  23 +
- .../dt-bindings/reset/starfive,jhb100-crg.h   | 355 ++++++++
- 5 files changed, 1252 insertions(+)
- create mode 100644 include/dt-bindings/clock/starfive,jhb100-crg.h
- create mode 100644 include/dt-bindings/gpio/starfive,jhb100-i3c-gpio.h
- create mode 100644 include/dt-bindings/power/starfive,jhb100-power.h
- create mode 100644 include/dt-bindings/reset/starfive,jhb100-crg.h
+ MAINTAINERS                              |  3 +
+ arch/riscv/Kconfig                       |  9 +++
+ arch/riscv/cpu/jhb100/Kconfig            | 38 ++++++++++++
+ arch/riscv/cpu/jhb100/Makefile           | 12 ++++
+ arch/riscv/cpu/jhb100/cache.c            | 78 ++++++++++++++++++++++++
+ arch/riscv/cpu/jhb100/cpu.c              | 23 +++++++
+ arch/riscv/cpu/jhb100/dram.c             | 38 ++++++++++++
+ arch/riscv/cpu/jhb100/spl.c              | 14 +++++
+ arch/riscv/include/asm/arch-jhb100/spl.h | 12 ++++
+ board/starfive/jhb100/Kconfig            | 52 ++++++++++++++++
+ 10 files changed, 279 insertions(+)
+ create mode 100644 arch/riscv/cpu/jhb100/Kconfig
+ create mode 100644 arch/riscv/cpu/jhb100/Makefile
+ create mode 100644 arch/riscv/cpu/jhb100/cache.c
+ create mode 100644 arch/riscv/cpu/jhb100/cpu.c
+ create mode 100644 arch/riscv/cpu/jhb100/dram.c
+ create mode 100644 arch/riscv/cpu/jhb100/spl.c
+ create mode 100644 arch/riscv/include/asm/arch-jhb100/spl.h
+ create mode 100644 board/starfive/jhb100/Kconfig
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index 55c394536ca..3cc34e57df3 100644
+index 3cc34e57df3..468d19b3b3d 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -1594,6 +1594,11 @@ F:	drivers/clk/clk_k210.c
- F:	drivers/pinctrl/pinctrl-k210.c
- F:	include/k210/
- 
-+RISC-V STARFIVE JHB100
-+M:	Joshua Yeong <joshua.yeong@starfivetech.com>
-+S:	Maintained
-+F:	include/dt-bindings/*/starfive,jhb100-*.h
-+
- RISC-V T-HEAD TH1520
- M:	Yao Zi <me@ziyao.cc>
+@@ -1597,6 +1597,9 @@ F:	include/k210/
+ RISC-V STARFIVE JHB100
+ M:	Joshua Yeong <joshua.yeong@starfivetech.com>
  S:	Maintained
-diff --git a/include/dt-bindings/clock/starfive,jhb100-crg.h b/include/dt-bindings/clock/starfive,jhb100-crg.h
++F:	arch/riscv/cpu/jhb100/
++F:	arch/riscv/include/asm/arch-jhb100/
++F:	board/starfive/jhb100/
+ F:	include/dt-bindings/*/starfive,jhb100-*.h
+ 
+ RISC-V T-HEAD TH1520
+diff --git a/arch/riscv/Kconfig b/arch/riscv/Kconfig
+index c1b2890f1f3..c5d344aa0a7 100644
+--- a/arch/riscv/Kconfig
++++ b/arch/riscv/Kconfig
+@@ -53,6 +53,13 @@ config TARGET_SIPEED_MAIX
+ config TARGET_SPACEMIT_K1
+ 	bool "Support Spacemit K1 SoC"
+ 
++config TARGET_STARFIVE_JHB100
++	bool "Support StarFive JHB100"
++	help
++	  Support for the boards built around the StarFive JHB100, a
++	  quad-core 64-bit RISC-V BMC SoC. This builds SPL and an S-mode
++	  U-Boot proper, which SPL starts through OpenSBI.
++
+ config TARGET_STARFIVE_VISIONFIVE2
+ 	bool "Support StarFive VisionFive2 Board"
+ 	select BOARD_LATE_INIT
+@@ -124,6 +131,7 @@ source "board/sophgo/milkv_duo/Kconfig"
+ source "board/sophgo/milkv_duo_256m/Kconfig"
+ source "board/sophgo/licheerv_nano/Kconfig"
+ source "board/spacemit/k1/Kconfig"
++source "board/starfive/jhb100/Kconfig"
+ source "board/starfive/visionfive2/Kconfig"
+ source "board/thead/th1520_lpi4a/Kconfig"
+ source "board/xilinx/mbv/Kconfig"
+@@ -137,6 +145,7 @@ source "arch/riscv/cpu/ast2700/Kconfig"
+ source "arch/riscv/cpu/mpfs/Kconfig"
+ source "arch/riscv/cpu/generic/Kconfig"
+ source "arch/riscv/cpu/jh7110/Kconfig"
++source "arch/riscv/cpu/jhb100/Kconfig"
+ source "arch/riscv/cpu/k1/Kconfig"
+ source "arch/riscv/cpu/k230/Kconfig"
+ source "arch/riscv/cpu/th1520/Kconfig"
+diff --git a/arch/riscv/cpu/jhb100/Kconfig b/arch/riscv/cpu/jhb100/Kconfig
 new file mode 100644
-index 00000000000..d562eb21e9a
+index 00000000000..5740fd10799
 --- /dev/null
-+++ b/include/dt-bindings/clock/starfive,jhb100-crg.h
-@@ -0,0 +1,852 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
-+/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author: Changhuang Liang <changhuang.liang@starfivetech.com>
-+ *
-+ */
-+
-+#ifndef __DT_BINDINGS_CLOCK_STARFIVE_JHB100_H__
-+#define __DT_BINDINGS_CLOCK_STARFIVE_JHB100_H__
-+
-+/* SYS0PLL clocks */
-+#define JHB100_SYS0PLL_PLL2_OUT				0
-+#define JHB100_SYS0PLL_PLL3_OUT				1
-+#define JHB100_SYS0PLL_PLL4_OUT				2
-+#define JHB100_SYS0PLL_PLL5_OUT				3
-+
-+/* PER0PLL clocks */
-+#define JHB100_PER0PLL_PLL6_OUT				0
-+
-+/* PER1PLL clocks */
-+#define JHB100_PER1PLL_PLL7_OUT				0
-+
-+/* SYS0CRG clocks */
-+#define JHB100_SYS0CLK_BMCPCIERP_600			17
-+#define JHB100_SYS0CLK_BMCPCIERP_100			18
-+
-+#define JHB100_SYS0CLK_PCIE_REF_CML			20
-+#define JHB100_SYS0CLK_BMCPCIERP_NCNOC_DATA_INIT	21
-+#define JHB100_SYS0CLK_BMCPCIERP_NCNOC_CFG_INIT		22
-+#define JHB100_SYS0CLK_BMCPCIERP_NCNOC_TARG		23
-+
-+#define JHB100_SYS0CLK_BMCPCIERP_PCU			26
-+#define JHB100_SYS0CLK_HOSTSS0_100			27
-+#define JHB100_SYS0CLK_HOSTSS0_600			28
-+#define JHB100_SYS0CLK_HOSTSS0_PHY_SCAN_400		29
-+#define JHB100_SYS0CLK_GPIO_ESPI0_66			30
-+
-+#define JHB100_SYS0CLK_BMCUSB_600			34
-+#define JHB100_SYS0CLK_BMCUSB_200			35
-+#define JHB100_SYS0CLK_BMCUSB_SCANCLK			36
-+#define JHB100_SYS0CLK_BMCUSB_480M_SCANCLK		37
-+
-+#define JHB100_SYS0CLK_VCE_600				50
-+#define JHB100_SYS0CLK_VCE_100				51
-+#define JHB100_SYS0CLK_BMCPER2_600			52
-+#define JHB100_SYS0CLK_BMCPER2_100			53
-+#define JHB100_SYS0CLK_BMCPER2_400			54
-+#define JHB100_SYS0CLK_BMCPER2_125			55
-+
-+#define JHB100_SYS0CLK_HOSTSS1_600			58
-+#define JHB100_SYS0CLK_HOSTSS1_PHY_SCAN_400		59
-+#define JHB100_SYS0CLK_HOSTSS1_PHY_SCAN_400_ICG_BUF	60
-+#define JHB100_SYS0CLK_NPU_600				61
-+#define JHB100_SYS0CLK_VOUT_600				62
-+#define JHB100_SYS0CLK_VOUT_AUX				63
-+
-+#define JHB100_SYS0CLK_BMCPER3_600			65
-+#define JHB100_SYS0CLK_HOSTUSB_600			66
-+#define JHB100_SYS0CLK_HOSTUSBCMN_480			67
-+#define JHB100_SYS0CLK_BMCPER1_600			68
-+#define JHB100_SYS0CLK_BMCPER1_800			69
-+#define JHB100_SYS0CLK_BMCPER0_600			70
-+#define JHB100_SYS0CLK_BMCPER0_400			71
-+#define JHB100_SYS0CLK_BMCPER0_800			72
-+#define JHB100_SYS0CLK_GPU0_600				73
-+#define JHB100_SYS0CLK_GPU1_600				74
-+
-+/* SYS1CRG clocks */
-+#define JHB100_SYS1CLK_APB_MAIN_SYS1			0
-+#define JHB100_SYS1CLK_APB_SENSOR_ICG_BUF		1
-+
-+#define JHB100_SYS1CLK_GPIO_ESPI1_66			5
-+
-+#define JHB100_SYS1CLK_HOSTSS1_100			7
-+#define JHB100_SYS1CLK_HOSTSS1_PHY_SCAN_1000_ICG_BUF	8
-+#define JHB100_SYS1CLK_NPU_200				9
-+#define JHB100_SYS1CLK_NPU_CORE_DIV			10
-+#define JHB100_SYS1CLK_DOM_NPU_CORE_CLK			11
-+#define JHB100_SYS1CLK_DOM_NPU_BUS_CLK			12
-+#define JHB100_SYS1CLK_DOM_NPU_INIT_CLK			13
-+#define JHB100_SYS1CLK_DOM_NPU_OSC_CLK			14
-+#define JHB100_SYS1CLK_VOUT_100				15
-+#define JHB100_SYS1CLK_VOUT_PIX0			16
-+#define JHB100_SYS1CLK_VOUT_PIX1			17
-+#define JHB100_SYS1CLK_BMCPER3_100			18
-+#define JHB100_SYS1CLK_BMCPER3_125			19
-+
-+/* SYS2CRG clocks */
-+#define JHB100_SYS2CLK_JTAGM0_200			3
-+#define JHB100_SYS2CLK_JTAGM1_200			4
-+#define JHB100_SYS2CLK_JTAGM0_100			5
-+#define JHB100_SYS2CLK_JTAGM1_100			6
-+#define JHB100_SYS2CLK_JTAGM0_ATPG_TCLOCK		7
-+#define JHB100_SYS2CLK_JTAGM1_ATPG_TCLOCK		8
-+#define JHB100_SYS2CLK_JTAG0_MST_WRAP_HCLK		9
-+#define JHB100_SYS2CLK_JTAG0_MST_WRAP_CLK_JTAG		10
-+#define JHB100_SYS2CLK_JTAG0_MST_WRAP_APB_PCLK		11
-+#define JHB100_SYS2CLK_JTAG0_MST_WRAP_ATPG_TCLOCK	12
-+#define JHB100_SYS2CLK_JTAG1_MST_WRAP_HCLK		13
-+#define JHB100_SYS2CLK_JTAG1_MST_WRAP_CLK_JTAG		14
-+#define JHB100_SYS2CLK_JTAG1_MST_WRAP_APB_PCLK		15
-+#define JHB100_SYS2CLK_JTAG1_MST_WRAP_ATPG_TCLOCK	16
-+#define JHB100_SYS2CLK_HOSTUSB_100			17
-+#define JHB100_SYS2CLK_HOSTUSBCMN_500			18
-+#define JHB100_SYS2CLK_BMCPER1_200			19
-+#define JHB100_SYS2CLK_BMCPER1_250			20
-+#define JHB100_SYS2CLK_BMCPER1_143_DFT			21
-+#define JHB100_SYS2CLK_BMCPER1_143			22
-+#define JHB100_SYS2CLK_BMCPER0_200			23
-+#define JHB100_SYS2CLK_GPU0_100				24
-+#define JHB100_SYS2CLK_GPU0_BUS_CLK			25
-+#define JHB100_SYS2CLK_GPU0_APB_CLK			26
-+#define JHB100_SYS2CLK_GPU0_OSC_CLK			27
-+#define JHB100_SYS2CLK_GPU1_100				28
-+#define JHB100_SYS2CLK_GPU1_BUS_CLK			29
-+#define JHB100_SYS2CLK_GPU1_APB_CLK			30
-+#define JHB100_SYS2CLK_GPU1_OSC_CLK			31
-+#define JHB100_SYS2CLK_MAIN_ICG_EN_JTAG0		32
-+#define JHB100_SYS2CLK_MAIN_ICG_EN_JTAG1		33
-+
-+/* PER0CRG clocks */
-+#define JHB100_PER0CLK_CDR_I3C0				0
-+#define JHB100_PER0CLK_CDR_I3C1				1
-+#define JHB100_PER0CLK_CDR_I3C2				2
-+#define JHB100_PER0CLK_CDR_I3C3				3
-+#define JHB100_PER0CLK_CDR_I3C4				4
-+#define JHB100_PER0CLK_CDR_I3C5				5
-+#define JHB100_PER0CLK_CDR_I3C6				6
-+#define JHB100_PER0CLK_CDR_I3C7				7
-+#define JHB100_PER0CLK_CDR_I3C8				8
-+#define JHB100_PER0CLK_CDR_I3C9				9
-+#define JHB100_PER0CLK_CDR_I3C10			10
-+#define JHB100_PER0CLK_CDR_I3C11			11
-+#define JHB100_PER0CLK_CDR_I3C12			12
-+#define JHB100_PER0CLK_CDR_I3C13			13
-+#define JHB100_PER0CLK_CDR_I3C14			14
-+#define JHB100_PER0CLK_CDR_I3C15			15
-+#define JHB100_PER0CLK_200				16
-+#define JHB100_PER0CLK_600_DIV6				17
-+#define JHB100_PER0CLK_600_DIV6_DIV5			18
-+#define JHB100_PER0CLK_TIMER0_DUALTIMER0		19
-+#define JHB100_PER0CLK_TIMER1_DUALTIMER0		20
-+#define JHB100_PER0CLK_TIMER0_DUALTIMER1		21
-+#define JHB100_PER0CLK_TIMER1_DUALTIMER1		22
-+#define JHB100_PER0CLK_TIMER0_DUALTIMER2		23
-+#define JHB100_PER0CLK_TIMER1_DUALTIMER2		24
-+#define JHB100_PER0CLK_1200_PH0_LVDS0			25
-+#define JHB100_PER0CLK_1200_PH0_LVDS1			26
-+#define JHB100_PER0CLK_1200_CORE0			27
-+#define JHB100_PER0CLK_1200_CORE1			28
-+#define JHB100_PER0CLK_1200_SHIFT90_LVDS0		29
-+#define JHB100_PER0CLK_1200_SHIFT90_LVDS1		30
-+#define JHB100_PER0CLK_1200_DIV5_CORE0			31
-+#define JHB100_PER0CLK_1200_DIV5_CORE1			32
-+#define JHB100_PER0CLK_PH0_LTPI0			33
-+
-+#define JHB100_PER0CLK_PH0_LTPI1			35
-+
-+#define JHB100_PER0CLK_PH90_LTPI0			37
-+
-+#define JHB100_PER0CLK_PH90_LTPI1			39
-+
-+#define JHB100_PER0CLK_240_CORE_LTPI0			41
-+
-+#define JHB100_PER0CLK_240_CORE_LTPI1			43
-+
-+#define JHB100_PER0CLK_AXI_DMA_I2C_INIT			45
-+#define JHB100_PER0CLK_AXI_DMA_I3C_INIT			46
-+#define JHB100_PER0CLK_AXI_DMA_UART_INIT		47
-+#define JHB100_PER0CLK_CORE_DMAC0			48
-+#define JHB100_PER0CLK_CORE_DMAC1			49
-+#define JHB100_PER0CLK_CORE_DMAC2			50
-+
-+#define JHB100_PER0CLK_HDR_TX_I3C0			78
-+#define JHB100_PER0CLK_HDR_TX_I3C1			79
-+#define JHB100_PER0CLK_HDR_TX_I3C2			80
-+#define JHB100_PER0CLK_HDR_TX_I3C3			81
-+#define JHB100_PER0CLK_HDR_TX_I3C4			82
-+#define JHB100_PER0CLK_HDR_TX_I3C5			83
-+#define JHB100_PER0CLK_HDR_TX_I3C6			84
-+#define JHB100_PER0CLK_HDR_TX_I3C7			85
-+#define JHB100_PER0CLK_HDR_TX_I3C8			86
-+#define JHB100_PER0CLK_HDR_TX_I3C9			87
-+#define JHB100_PER0CLK_HDR_TX_I3C10			88
-+#define JHB100_PER0CLK_HDR_TX_I3C11			89
-+#define JHB100_PER0CLK_HDR_TX_I3C12			90
-+#define JHB100_PER0CLK_HDR_TX_I3C13			91
-+#define JHB100_PER0CLK_HDR_TX_I3C14			92
-+#define JHB100_PER0CLK_HDR_TX_I3C15			93
-+#define JHB100_PER0CLK_CORE_I2C0			94
-+#define JHB100_PER0CLK_CORE_I2C1			95
-+#define JHB100_PER0CLK_CORE_I2C2			96
-+#define JHB100_PER0CLK_CORE_I2C3			97
-+#define JHB100_PER0CLK_CORE_I2C4			98
-+#define JHB100_PER0CLK_CORE_I2C5			99
-+#define JHB100_PER0CLK_CORE_I2C6			100
-+#define JHB100_PER0CLK_CORE_I2C7			101
-+#define JHB100_PER0CLK_CORE_I2C8			102
-+#define JHB100_PER0CLK_CORE_I2C9			103
-+#define JHB100_PER0CLK_CORE_I2C10			104
-+#define JHB100_PER0CLK_CORE_I2C11			105
-+#define JHB100_PER0CLK_CORE_I2C12			106
-+#define JHB100_PER0CLK_CORE_I2C13			107
-+#define JHB100_PER0CLK_CORE_I2C14			108
-+#define JHB100_PER0CLK_CORE_I2C15			109
-+
-+#define JHB100_PER0CLK_WDOGCLK_WDT0			126
-+#define JHB100_PER0CLK_WDOGCLK_WDT1			127
-+#define JHB100_PER0CLK_WDOGCLK_WDT2			128
-+#define JHB100_PER0CLK_WDOGCLK_WDT3			129
-+#define JHB100_PER0CLK_WDOGCLK_WDT_EXTERNAL		130
-+#define JHB100_PER0CLK_SCLK_UART4			131
-+#define JHB100_PER0CLK_SCLK_UART5			132
-+#define JHB100_PER0CLK_SCLK_UART6			133
-+#define JHB100_PER0CLK_SCLK_UART7			134
-+#define JHB100_PER0CLK_SCLK_UART8			135
-+#define JHB100_PER0CLK_SCLK_UART9			136
-+#define JHB100_PER0CLK_SCLK_UART10			137
-+#define JHB100_PER0CLK_SCLK_UART11			138
-+#define JHB100_PER0CLK_SCLK_UART12			139
-+#define JHB100_PER0CLK_SCLK_UART13			140
-+#define JHB100_PER0CLK_SCLK_UART14			141
-+
-+#define JHB100_PER0CLK_PCLK_DMA_UART_CFG		148
-+#define JHB100_PER0CLK_PCLK_DMA_I2C_CFG			149
-+#define JHB100_PER0CLK_PCLK_DMA_I3C_CFG			150
-+#define JHB100_PER0CLK_PCLK_DUALTIMER0			151
-+#define JHB100_PER0CLK_PCLK_DUALTIMER1			152
-+#define JHB100_PER0CLK_PCLK_DUALTIMER2			153
-+
-+#define JHB100_PER0CLK_HCLK_TRNG			156
-+#define JHB100_PER0CLK_APB_I2C0				157
-+#define JHB100_PER0CLK_APB_I2C1				158
-+#define JHB100_PER0CLK_APB_I2C2				159
-+#define JHB100_PER0CLK_APB_I2C3				160
-+#define JHB100_PER0CLK_APB_I2C4				161
-+#define JHB100_PER0CLK_APB_I2C5				162
-+#define JHB100_PER0CLK_APB_I2C6				163
-+#define JHB100_PER0CLK_APB_I2C7				164
-+#define JHB100_PER0CLK_APB_I2C8				165
-+#define JHB100_PER0CLK_APB_I2C9				166
-+#define JHB100_PER0CLK_APB_I2C10			167
-+#define JHB100_PER0CLK_APB_I2C11			168
-+#define JHB100_PER0CLK_APB_I2C12			169
-+#define JHB100_PER0CLK_APB_I2C13			170
-+#define JHB100_PER0CLK_APB_I2C14			171
-+#define JHB100_PER0CLK_APB_I2C15			172
-+#define JHB100_PER0CLK_APB_I2CF0			173
-+#define JHB100_PER0CLK_APB_I2CF1			174
-+#define JHB100_PER0CLK_APB_I2CF2			175
-+#define JHB100_PER0CLK_APB_I2CF3			176
-+#define JHB100_PER0CLK_APB_I2CF4			177
-+#define JHB100_PER0CLK_APB_I2CF5			178
-+#define JHB100_PER0CLK_APB_I2CF6			179
-+#define JHB100_PER0CLK_APB_I2CF7			180
-+#define JHB100_PER0CLK_APB_I2CF8			181
-+#define JHB100_PER0CLK_APB_I2CF9			182
-+#define JHB100_PER0CLK_APB_I2CF10			183
-+#define JHB100_PER0CLK_APB_I2CF11			184
-+#define JHB100_PER0CLK_APB_I2CF12			185
-+#define JHB100_PER0CLK_APB_I2CF13			186
-+#define JHB100_PER0CLK_APB_I2CF14			187
-+#define JHB100_PER0CLK_APB_I2CF15			188
-+#define JHB100_PER0CLK_APB_I3C0				189
-+#define JHB100_PER0CLK_APB_I3C1				190
-+#define JHB100_PER0CLK_APB_I3C2				191
-+#define JHB100_PER0CLK_APB_I3C3				192
-+#define JHB100_PER0CLK_APB_I3C4				193
-+#define JHB100_PER0CLK_APB_I3C5				194
-+#define JHB100_PER0CLK_APB_I3C6				195
-+#define JHB100_PER0CLK_APB_I3C7				196
-+#define JHB100_PER0CLK_APB_I3C8				197
-+#define JHB100_PER0CLK_APB_I3C9				198
-+#define JHB100_PER0CLK_APB_I3C10			199
-+#define JHB100_PER0CLK_APB_I3C11			200
-+#define JHB100_PER0CLK_APB_I3C12			201
-+#define JHB100_PER0CLK_APB_I3C13			202
-+#define JHB100_PER0CLK_APB_I3C14			203
-+#define JHB100_PER0CLK_APB_I3C15			204
-+#define JHB100_PER0CLK_APB_UART0			205
-+#define JHB100_PER0CLK_APB_UART1			206
-+#define JHB100_PER0CLK_APB_UART2			207
-+#define JHB100_PER0CLK_APB_UART3			208
-+#define JHB100_PER0CLK_APB_UART4			209
-+#define JHB100_PER0CLK_APB_UART5			210
-+#define JHB100_PER0CLK_APB_UART6			211
-+#define JHB100_PER0CLK_APB_UART7			212
-+#define JHB100_PER0CLK_APB_UART8			213
-+#define JHB100_PER0CLK_APB_UART9			214
-+#define JHB100_PER0CLK_APB_UART10			215
-+#define JHB100_PER0CLK_APB_UART11			216
-+#define JHB100_PER0CLK_APB_UART12			217
-+#define JHB100_PER0CLK_APB_UART13			218
-+#define JHB100_PER0CLK_APB_UART14			219
-+#define JHB100_PER0CLK_DMA_I3C0				220
-+#define JHB100_PER0CLK_DMA_I3C1				221
-+#define JHB100_PER0CLK_DMA_I3C2				222
-+#define JHB100_PER0CLK_DMA_I3C3				223
-+#define JHB100_PER0CLK_DMA_I3C4				224
-+#define JHB100_PER0CLK_DMA_I3C5				225
-+#define JHB100_PER0CLK_DMA_I3C6				226
-+#define JHB100_PER0CLK_DMA_I3C7				227
-+#define JHB100_PER0CLK_DMA_I3C8				228
-+#define JHB100_PER0CLK_DMA_I3C9				229
-+#define JHB100_PER0CLK_DMA_I3C10			230
-+#define JHB100_PER0CLK_DMA_I3C11			231
-+#define JHB100_PER0CLK_DMA_I3C12			232
-+#define JHB100_PER0CLK_DMA_I3C13			233
-+#define JHB100_PER0CLK_DMA_I3C14			234
-+#define JHB100_PER0CLK_DMA_I3C15			235
-+#define JHB100_PER0CLK_CORE_I3C0			236
-+#define JHB100_PER0CLK_CORE_I3C1			237
-+#define JHB100_PER0CLK_CORE_I3C2			238
-+#define JHB100_PER0CLK_CORE_I3C3			239
-+#define JHB100_PER0CLK_CORE_I3C4			240
-+#define JHB100_PER0CLK_CORE_I3C5			241
-+#define JHB100_PER0CLK_CORE_I3C6			242
-+#define JHB100_PER0CLK_CORE_I3C7			243
-+#define JHB100_PER0CLK_CORE_I3C8			244
-+#define JHB100_PER0CLK_CORE_I3C9			245
-+#define JHB100_PER0CLK_CORE_I3C10			246
-+#define JHB100_PER0CLK_CORE_I3C11			247
-+#define JHB100_PER0CLK_CORE_I3C12			248
-+#define JHB100_PER0CLK_CORE_I3C13			249
-+#define JHB100_PER0CLK_CORE_I3C14			250
-+#define JHB100_PER0CLK_CORE_I3C15			251
-+#define JHB100_PER0CLK_DMAC_AXI_PERIPH0_HS_CLK_I2C	252
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C0			253
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C1			254
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C2			255
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C3			256
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C4			257
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C5			258
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C6			259
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C7			260
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C8			261
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C9			262
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C10		263
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C11		264
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C12		265
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C13		266
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C14		267
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I3C15		268
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DUALTIMER0		269
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DUALTIMER1		270
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DUALTIMER2		271
-+#define JHB100_PER0CLK_MAIN_ICG_EN_LTPI0		272
-+#define JHB100_PER0CLK_MAIN_ICG_EN_LTPI1		273
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DMAC_I2C		274
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DMAC_I3C		275
-+#define JHB100_PER0CLK_MAIN_ICG_EN_DMAC_UART		276
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL4			277
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL5			278
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL6			279
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL7			280
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL8			281
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL9			282
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL10		283
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL11		284
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL12		285
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL13		286
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SOL14		287
-+
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C0			304
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C1			305
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C2			306
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C3			307
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C4			308
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C5			309
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C6			310
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C7			311
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C8			312
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C9			313
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C10		314
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C11		315
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C12		316
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C13		317
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C14		318
-+#define JHB100_PER0CLK_MAIN_ICG_EN_I2C15		319
-+#define JHB100_PER0CLK_MAIN_ICG_EN_WDT0			320
-+#define JHB100_PER0CLK_MAIN_ICG_EN_WDT1			321
-+#define JHB100_PER0CLK_MAIN_ICG_EN_WDT2			322
-+#define JHB100_PER0CLK_MAIN_ICG_EN_WDT3			323
-+#define JHB100_PER0CLK_MAIN_ICG_EN_WDT_EXTERNAL		324
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART4		325
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART5		326
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART6		327
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART7		328
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART8		329
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART9		330
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART10		331
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART11		332
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART12		333
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART13		334
-+#define JHB100_PER0CLK_MAIN_ICG_EN_UART14		335
-+#define JHB100_PER0CLK_MAIN_ICG_EN_LDO0			336
-+#define JHB100_PER0CLK_MAIN_ICG_EN_LDO1			337
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SENSORS_PERIPH0	338
-+#define JHB100_PER0CLK_MAIN_ICG_EN_SENSORS_DMAC		339
-+#define JHB100_PER0CLK_MAIN_ICG_EN_TRNG			340
-+
-+/* PER1CRG clocks */
-+#define JHB100_PER1CLK_100				0
-+#define JHB100_PER1CLK_1				1
-+#define JHB100_PER1CLK_200_DIVN0			2
-+#define JHB100_PER1CLK_200_DIVN1			3
-+#define JHB100_PER1CLK_200_DIVN2			4
-+#define JHB100_PER1CLK_200_DIVN3			5
-+#define JHB100_PER1CLK_200_CCLK_DIV			6
-+
-+#define JHB100_PER1CLK_SGPIO0_PCLK			15
-+#define JHB100_PER1CLK_SGPIO0_DCLK			16
-+#define JHB100_PER1CLK_SGPIO1_PCLK			17
-+#define JHB100_PER1CLK_SGPIO1_DCLK			18
-+
-+#define JHB100_PER1CLK_EMMC0_BCLK			22
-+
-+#define JHB100_PER1CLK_EMMC0_CCLK			25
-+
-+#define JHB100_PER1CLK_DMAC1_1CH_CORE			29
-+
-+#define JHB100_PER1CLK_DMAC1_1CH_ACLK			31
-+
-+#define JHB100_PER1CLK_DMAC2_1CH_CORE			33
-+
-+#define JHB100_PER1CLK_DMAC2_1CH_ACLK			35
-+
-+#define JHB100_PER1CLK_DMAC3_1CH_CORE			37
-+
-+#define JHB100_PER1CLK_DMAC3_1CH_ACLK			39
-+
-+#define JHB100_PER1CLK_DMAC0_2CH_CORE			41
-+
-+#define JHB100_PER1CLK_DMAC0_2CH_ACLK			43
-+
-+#define JHB100_PER1CLK_UFS_REF				45
-+#define JHB100_PER1CLK_UFS_300				46
-+#define JHB100_PER1CLK_UFS_150				47
-+#define JHB100_PER1CLK_UFS_400				48
-+#define JHB100_PER1CLK_UFS_75				49
-+#define JHB100_PER1CLK_UFS_37_5				50
-+#define JHB100_PER1CLK_UFS_7_5				51
-+#define JHB100_PER1CLK_UFS_1_875			52
-+#define JHB100_PER1CLK_UFS_7_143			53
-+#define JHB100_PER1CLK_UFS_3_5715			54
-+
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SFC0			63
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SFC1			64
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SFC2			65
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SPI0			66
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SGPIO0		67
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SGPIO1		68
-+#define JHB100_PER1CLK_MAIN_ICG_EN_SENSORS_PERIPH1	69
-+#define JHB100_PER1CLK_MAIN_ICG_EN_EMMC0		70
-+#define JHB100_PER1CLK_MAIN_ICG_EN_DMAC_SFC0		71
-+#define JHB100_PER1CLK_MAIN_ICG_EN_DMAC_SFC1		72
-+#define JHB100_PER1CLK_MAIN_ICG_EN_DMAC_SFC2		73
-+#define JHB100_PER1CLK_MAIN_ICG_EN_DMAC_SPI0		74
-+#define JHB100_PER1CLK_MAIN_ICG_EN_RAS			75
-+#define JHB100_PER1CLK_MAIN_ICG_EN_UFS			76
-+
-+/* PER2CRG clocks */
-+#define JHB100_PER2CLK_300				0
-+#define JHB100_PER2CLK_100				1
-+#define JHB100_PER2CLK_50				2
-+#define JHB100_PER2CLK_GMAC2_RMII_50			3
-+#define JHB100_PER2CLK_CAN0_CORE_DIV			4
-+#define JHB100_PER2CLK_CAN1_CORE_DIV			5
-+#define JHB100_PER2CLK_CAN0_TIMER			6
-+#define JHB100_PER2CLK_CAN1_TIMER			7
-+
-+#define JHB100_PER2CLK_RTC_CORE_DIV			11
-+#define JHB100_PER2CLK_GMAC2_RMII_MUX_DLY		12
-+#define JHB100_PER2CLK_GMAC2_RMII_DIV			13
-+
-+#define JHB100_PER2CLK_GMAC2_RGMII_125_MUX		15
-+#define JHB100_PER2CLK_GMAC2_RGMII_DIV			16
-+#define JHB100_PER2CLK_GMAC2_TX_MUX			17
-+#define JHB100_PER2CLK_GMAC2_TX_180_BUF			18
-+#define JHB100_PER2CLK_GMAC2_RX_MUX_DLY			19
-+#define JHB100_PER2CLK_GMAC2_RX_180_BUF			20
-+#define JHB100_PER2CLK_GMAC2_TXCK_MUX_DLY		21
-+#define JHB100_PER2CLK_GMAC3_TX_125_MUX			22
-+#define JHB100_PER2CLK_GMAC3_RX_125_MUX			23
-+#define JHB100_PER2CLK_GMAC3_TX_DIV			24
-+#define JHB100_PER2CLK_GMAC3_RX_DIV			25
-+#define JHB100_PER2CLK_SENSORS_PERIPH2			26
-+
-+#define JHB100_PER2CLK_FAN_TACH_PCLK			33
-+
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_TX_I		44
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_RX_I		45
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_TX_180_I	46
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_RX_180_I	47
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_PTP_REF_I	48
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_RMII_I	49
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_CSR_I	50
-+#define JHB100_PER2CLK_ETHER0_RMIIANDRGMII_ACLK_I	51
-+#define JHB100_PER2CLK_RMIIANDRGMII_IOMUX_GMAC2_TXCK	52
-+#define JHB100_PER2CLK_ETHER1_SGMII_TX_I		53
-+#define JHB100_PER2CLK_ETHER1_SGMII_RX_I		54
-+#define JHB100_PER2CLK_ETHER1_SGMII_TX_125_I		55
-+#define JHB100_PER2CLK_ETHER1_SGMII_RX_125_I		56
-+#define JHB100_PER2CLK_ETHER1_SGMII_PTP_REF_I		57
-+#define JHB100_PER2CLK_ETHER1_SGMII_CSR_I		58
-+#define JHB100_PER2CLK_ETHER1_SGMII_ACLK_I		59
-+#define JHB100_PER2CLK_ETHER1_SGMII_PHY_PCLK_I		60
-+#define JHB100_PER2CLK_ETHER1_SGMII_REF_25_I		61
-+#define JHB100_PER2CLK_MAIN_ICG_EN_CAN0			62
-+#define JHB100_PER2CLK_MAIN_ICG_EN_CAN1			63
-+
-+#define JHB100_PER2CLK_MAIN_ICG_EN_DMAC_8CH		65
-+#define JHB100_PER2CLK_MAIN_ICG_EN_RTC_SCAN		66
-+#define JHB100_PER2CLK_MAIN_ICG_EN_ADC0			67
-+#define JHB100_PER2CLK_MAIN_ICG_EN_ADC1			68
-+#define JHB100_PER2CLK_MAIN_ICG_EN_GMAC2		69
-+#define JHB100_PER2CLK_MAIN_ICG_EN_GMAC3		70
-+
-+/* PER3CRG clocks */
-+#define JHB100_PER3CLK_300				0
-+#define JHB100_PER3CLK_200				1
-+#define JHB100_PER3CLK_GMAC1_PTP_REF			2
-+#define JHB100_PER3CLK_GMAC1_TX_125_MUX			3
-+#define JHB100_PER3CLK_GMAC1_TX				4
-+#define JHB100_PER3CLK_GMAC1_RX_125_MUX			5
-+#define JHB100_PER3CLK_GMAC1_RX				6
-+#define JHB100_PER3CLK_GMAC0_PTP_REF			7
-+#define JHB100_PER3CLK_GMAC0_RMII_PLL			8
-+#define JHB100_PER3CLK_GMAC0_RMII_MUX			9
-+#define JHB100_PER3CLK_GMAC0_RMII_MUX_DIV2		10
-+
-+#define JHB100_PER3CLK_ETHER0_RMII_CLK_TX_I		17
-+#define JHB100_PER3CLK_ETHER0_RMII_CLK_RX_I		18
-+#define JHB100_PER3CLK_ETHER0_RMII_CLK_PTP_REF_I	19
-+#define JHB100_PER3CLK_ETHER0_RMII_CLK_RMII_I		20
-+#define JHB100_PER3CLK_ETHER0_RMII_CLK_CSR_I		21
-+#define JHB100_PER3CLK_ETHER0_RMII_ACLK_I		22
-+#define JHB100_PER3CLK_GMAC0_RMII_RCLKO			23
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_TX_I		24
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_RX_I		25
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_TX_125_I	26
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_RX_125_I	27
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_PTP_REF_I	28
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_REF_25_I	29
-+#define JHB100_PER3CLK_ETHER0_SGMII_CLK_CSR_I		30
-+#define JHB100_PER3CLK_ETHER0_SGMII_ACLK_I		31
-+#define JHB100_PER3CLK_ETHER0_SGMII_PHY_PCLK_I		32
-+#define JHB100_PER3CLK_MAIN_ICG_EN_SENSORS_PERIPH3	33
-+#define JHB100_PER3CLK_MAIN_ICG_EN_PECI0		34
-+#define JHB100_PER3CLK_MAIN_ICG_EN_PECI1		35
-+#define JHB100_PER3CLK_MAIN_ICG_EN_GMAC0		36
-+#define JHB100_PER3CLK_MAIN_ICG_EN_GMAC1		37
-+
-+/* VOUTCRG clocks */
-+#define JHB100_VOUTCLK_U0_DC8000_ACLK_DIV		0
-+#define JHB100_VOUTCLK_U1_DC8000_ACLK_DIV		1
-+#define JHB100_VOUTCLK_U0_DC8000_CLK_DIV		2
-+#define JHB100_VOUTCLK_U1_DC8000_CLK_DIV		3
-+
-+#define JHB100_VOUTCLK_U0_DC8000_ACLK			12
-+#define JHB100_VOUTCLK_U0_DC8000_CLK			13
-+#define JHB100_VOUTCLK_U0_DC8000_PCLK			14
-+#define JHB100_VOUTCLK_U0_DC8000_PIXELCLK0		15
-+
-+#define JHB100_VOUTCLK_U1_DC8000_ACLK			17
-+#define JHB100_VOUTCLK_U1_DC8000_CLK			18
-+#define JHB100_VOUTCLK_U1_DC8000_PCLK			19
-+#define JHB100_VOUTCLK_U1_DC8000_PIXELCLK0		20
-+
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_SENSORS_VOUT		60
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_U0_DC8000		61
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_U0_DC8000_SENSOR	62
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_U1_DC8000		63
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_U1_DC8000_SENSOR	64
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_DP_PHY_PCLK		65
-+#define JHB100_VOUTCLK_MAIN_ICG_EN_DP_PHY_SCAN		66
-+
-+/* VCECRG clocks */
-+#define JHB100_VCECLK_CORE_CLK_VCE0_DIV			2
-+#define JHB100_VCECLK_CORE_CLK_VCE1_DIV			3
-+
-+#define JHB100_VCECLK_VCE0_TOP_PIXEL_CLK		6
-+
-+#define JHB100_VCECLK_VCE1_TOP_PIXEL_CLK		8
-+#define JHB100_VCECLK_MAIN_ICG_EN_VCE0			9
-+#define JHB100_VCECLK_MAIN_ICG_EN_VCE1			10
-+#define JHB100_VCECLK_MAIN_ICG_EN_VCE_SENSORS		11
-+
-+/* GPU0CRG clocks */
-+#define JHB100_GPU0CLK_GPU0_CLK2X			0
-+
-+#define JHB100_GPU0CLK_MAIN_ICG_EN_GC620L		7
-+#define JHB100_GPU0CLK_MAIN_ICG_EN_GPU0_SENSORS		8
-+
-+/* GPU1CRG clocks */
-+#define JHB100_GPU1CLK_GPU1_CLK2X			0
-+
-+#define JHB100_GPU1CLK_MAIN_ICG_EN_GC620L		7
-+#define JHB100_GPU1CLK_MAIN_ICG_EN_GPU1_SENSORS		8
-+
-+/* CPUCRG clocks */
-+#define JHB100_CPUCLK_MAIN_ICG_EN_CPUSS_SENSORS		16
-+
-+#define JHB100_CPUCLK_MAIN_ICG_EN_CPUSS_HEARTBEAT	19
-+
-+/* USBCRG clocks */
-+#define JHB100_USBCLK_APB_PCLK				0
-+#define JHB100_USBCLK_PHY_24M_REFCLK			1
-+#define JHB100_USBCLK_USB_REF_CLK			2
-+#define JHB100_USBCLK_USB_DRD_USB3_BUS_CLK_EARLY	3
-+#define JHB100_USBCLK_USB_DRD_USB3_REF_CLK		4
-+#define JHB100_USBCLK_USB_HOST_USB3_BUS_CLK_EARLY	5
-+#define JHB100_USBCLK_USB_HOST_USB3_REF_CLK		6
-+
-+#define JHB100_USBCLK_MAIN_ICG_EN_BMCUSB_DRD		8
-+#define JHB100_USBCLK_MAIN_ICG_EN_BMCUSB_HOST		9
-+#define JHB100_USBCLK_MAIN_ICG_EN_BMCUSB_SENSORS	10
-+
-+/* HOST0CRG clocks */
-+#define JHB100_HOST0CLK_AHB_HOSTSS0			0
-+
-+#define JHB100_HOST0CLK_UART0_SCLK0_ICG_BUF		8
-+#define JHB100_HOST0CLK_UART1_SCLK1_ICG_BUF		9
-+#define JHB100_HOST0CLK_AHB_ESPI0_ICG_BUF		10
-+#define JHB100_HOST0CLK_PCIE0_EP_MSTR_ACLK		11
-+#define JHB100_HOST0CLK_PCIE0_EP_SLV_ACLK		12
-+#define JHB100_HOST0CLK_PCIE0_EP_DBI_ACLK		13
-+
-+#define JHB100_HOST0CLK_PCIE0_EP_PHY_APB_CLK		15
-+#define JHB100_HOST0CLK_PCIE0_MCTP_ACLK_M		16
-+#define JHB100_HOST0CLK_PCIE0_MCTP_ACLK_S		17
-+#define JHB100_HOST0CLK_PCIE0_MCTP_PCLK			18
-+#define JHB100_HOST0CLK_ESPI0_SLAVE_PCLK_I		19
-+#define JHB100_HOST0CLK_ESPI0_SLAVE_I_DMA_CLK		20
-+#define JHB100_HOST0CLK_ESPI0_SLAVE_I_ESPI_CLK		21
-+
-+#define JHB100_HOST0CLK_UART0_PCLK			26
-+#define JHB100_HOST0CLK_UART1_PCLK			27
-+
-+#define JHB100_HOST0CLK_EDAF0_HW_I_PCLK			32
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_UART0		33
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_UART1		34
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_ESPI0_EDAF		35
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_PCIE0_EP		36
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_PCIE0_ECSR		37
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_MCTP0_EP		38
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_SENSORS_HOST0	39
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_MMBI_ESPI0		40
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_MMBI_PCIE0		41
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_SUPERIO0		42
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_SOL0		43
-+#define JHB100_HOST0CLK_MAIN_ICG_EN_SOL1		44
-+
-+/* HOST1CRG clocks */
-+#define JHB100_HOST1CLK_AHB_HOSTSS1			0
-+
-+#define JHB100_HOST1CLK_UART2_SCLK2_ICG_BUF		8
-+#define JHB100_HOST1CLK_UART3_SCLK3_ICG_BUF		9
-+#define JHB100_HOST1CLK_AHB_ESPI1_ICG_BUF		10
-+#define JHB100_HOST1CLK_PCIE1_EP_MSTR_ACLK		11
-+#define JHB100_HOST1CLK_PCIE1_EP_SLV_ACLK		12
-+#define JHB100_HOST1CLK_PCIE1_EP_DBI_ACLK		13
-+
-+#define JHB100_HOST1CLK_PCIE1_EP_PHY_APB_CLK		15
-+#define JHB100_HOST1CLK_PCIE1_MCTP_ACLK_M		16
-+#define JHB100_HOST1CLK_PCIE1_MCTP_ACLK_S		17
-+#define JHB100_HOST1CLK_PCIE1_MCTP_PCLK			18
-+#define JHB100_HOST1CLK_ESPI1_SLAVE_PCLK_I		19
-+#define JHB100_HOST1CLK_ESPI1_SLAVE_I_DMA_CLK		20
-+#define JHB100_HOST1CLK_ESPI1_SLAVE_I_ESPI_CLK		21
-+
-+#define JHB100_HOST1CLK_UART2_PCLK			26
-+#define JHB100_HOST1CLK_UART3_PCLK			27
-+
-+#define JHB100_HOST1CLK_EDAF1_HW_I_PCLK			32
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_UART2		33
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_UART3		34
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_ESPI1_EDAF		35
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_PCIE1_EP		36
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_PCIE1_ECSR		37
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_MCTP1_EP		38
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_SENSORS_HOST1	39
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_MMBI_ESPI1		40
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_MMBI_PCIE1		41
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_SUPERIO1		42
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_SOL2		43
-+#define JHB100_HOST1CLK_MAIN_ICG_EN_SOL3		44
-+
-+/* PCIERPCRG clocks */
-+#define JHB100_PCIERPCLK_MCTP_ACLK_M			12
-+#define JHB100_PCIERPCLK_MCTP_ACLK_S			13
-+#define JHB100_PCIERPCLK_MCTP_PCLK			14
-+
-+#define JHB100_PCIERPCLK_MAIN_ICG_EN_PCIERP		16
-+#define JHB100_PCIERPCLK_MAIN_ICG_EN_PCIERP_ECSR	17
-+#define JHB100_PCIERPCLK_MAIN_ICG_EN_MCTP		18
-+#define JHB100_PCIERPCLK_MAIN_ICG_EN_SENSOR_PCIERP	19
-+
-+/* HUSB0CRG clocks */
-+#define JHB100_HUSB0CLK_AXI_CLK				0
-+#define JHB100_HUSB0CLK_UTMI_CLK			1
-+#define JHB100_HUSB0CLK_PIPE_CLK			2
-+#define JHB100_HUSB0CLK_REF_CLK				3
-+#define JHB100_HUSB0CLK_SUSPEND_CLK			4
-+#define JHB100_HUSB0CLK_XHCI_BUSCLK			5
-+#define JHB100_HUSB0CLK_XHCI_REFCLK			6
-+#define JHB100_HUSB0CLK_XHCI_SUSPENDCLK			7
-+#define JHB100_HUSB0CLK_PORT0_UTMI_CLK			8
-+#define JHB100_HUSB0CLK_PORT1_UTMI_CLK			9
-+#define JHB100_HUSB0CLK_PORT2_UTMI_CLK			10
-+#define JHB100_HUSB0CLK_PORT3_UTMI_CLK			11
-+#define JHB100_HUSB0CLK_PORT4_UTMI_CLK			12
-+#define JHB100_HUSB0CLK_PORT5_UTMI_CLK			13
-+#define JHB100_HUSB0CLK_PORT8_UTMI_CLK			14
-+#define JHB100_HUSB0CLK_PORT9_UTMI_CLK			15
-+#define JHB100_HUSB0CLK_PORT0_PIPE3_PCLK		16
-+#define JHB100_HUSB0CLK_PORT1_PIPE3_PCLK		17
-+#define JHB100_HUSB0CLK_PORT2_PIPE3_PCLK		18
-+#define JHB100_HUSB0CLK_PORT3_PIPE3_PCLK		19
-+#define JHB100_HUSB0CLK_PORT4_PIPE3_PCLK		20
-+#define JHB100_HUSB0CLK_PORT5_PIPE3_PCLK		21
-+#define JHB100_HUSB0CLK_MAIN_ICG_EN_XHCI		22
-+
-+/* HUSB1CRG clocks */
-+#define JHB100_HUSB1CLK_AXI_CLK				0
-+#define JHB100_HUSB1CLK_UTMI_CLK			1
-+#define JHB100_HUSB1CLK_PIPE_CLK			2
-+#define JHB100_HUSB1CLK_REF_CLK				3
-+#define JHB100_HUSB1CLK_SUSPEND_CLK			4
-+#define JHB100_HUSB1CLK_XHCI_BUSCLK			5
-+#define JHB100_HUSB1CLK_XHCI_REFCLK			6
-+#define JHB100_HUSB1CLK_XHCI_SUSPENDCLK			7
-+#define JHB100_HUSB1CLK_PORT0_UTMI_CLK			8
-+#define JHB100_HUSB1CLK_PORT1_UTMI_CLK			9
-+#define JHB100_HUSB1CLK_PORT2_UTMI_CLK			10
-+#define JHB100_HUSB1CLK_PORT3_UTMI_CLK			11
-+#define JHB100_HUSB1CLK_PORT4_UTMI_CLK			12
-+#define JHB100_HUSB1CLK_PORT5_UTMI_CLK			13
-+#define JHB100_HUSB1CLK_PORT8_UTMI_CLK			14
-+#define JHB100_HUSB1CLK_PORT9_UTMI_CLK			15
-+#define JHB100_HUSB1CLK_PORT0_PIPE3_PCLK		16
-+#define JHB100_HUSB1CLK_PORT1_PIPE3_PCLK		17
-+#define JHB100_HUSB1CLK_PORT2_PIPE3_PCLK		18
-+#define JHB100_HUSB1CLK_PORT3_PIPE3_PCLK		19
-+#define JHB100_HUSB1CLK_PORT4_PIPE3_PCLK		20
-+#define JHB100_HUSB1CLK_PORT5_PIPE3_PCLK		21
-+#define JHB100_HUSB1CLK_MAIN_ICG_EN_XHCI		22
-+
-+/* HUSBCMNCRG clocks */
-+#define JHB100_HUSBCMNCLK_PIPE_SUSPEND_CLK		6
-+
-+#define JHB100_HUSBCMNCLK_MAIN_ICG_EN_HUSB0		19
-+#define JHB100_HUSBCMNCLK_MAIN_ICG_EN_HUSB1		20
-+#define JHB100_HUSBCMNCLK_MAIN_ICG_EN_HUSBCMN_SENSOR	21
-+
-+/* HUSBD0CRG clocks */
-+#define JHB100_HUSBD0CLK_BUS_CLK			0
-+#define JHB100_HUSBD0CLK_REF_CLK			1
-+#define JHB100_HUSBD0CLK_SUSPEND_CLK			2
-+#define JHB100_HUSBD0CLK_USB2_DEV0_BUSCLK		3
-+#define JHB100_HUSBD0CLK_USB2_DEV1_BUSCLK		4
-+#define JHB100_HUSBD0CLK_USB3_DEV0_BUSCLK		5
-+#define JHB100_HUSBD0CLK_USB3_DEV0_SUSPENDCLK		6
-+#define JHB100_HUSBD0CLK_USB3_DEV1_BUSCLK		7
-+#define JHB100_HUSBD0CLK_USB3_DEV1_SUSPENDCLK		8
-+#define JHB100_HUSBD0CLK_USB3_DEV2_BUSCLK		9
-+#define JHB100_HUSBD0CLK_USB3_DEV2_SUSPENDCLK		10
-+#define JHB100_HUSBD0CLK_USB3_DEV3_BUSCLK		11
-+#define JHB100_HUSBD0CLK_USB3_DEV3_SUSPENDCLK		12
-+#define JHB100_HUSBD0CLK_USB3_DEV4_BUSCLK		13
-+#define JHB100_HUSBD0CLK_USB3_DEV4_SUSPENDCLK		14
-+#define JHB100_HUSBD0CLK_USB3_DEV5_BUSCLK		15
-+#define JHB100_HUSBD0CLK_USB3_DEV5_SUSPENDCLK		16
-+#define JHB100_HUSBD0CLK_USB2_DEV0_WRAP_UTMI_CLK	17
-+#define JHB100_HUSBD0CLK_USB2_DEV1_WRAP_UTMI_CLK	18
-+#define JHB100_HUSBD0CLK_USB3_DEV0_WRAP_UTMI_CLK	19
-+#define JHB100_HUSBD0CLK_USB3_DEV0_WRAP_PIPE_PCLK	20
-+#define JHB100_HUSBD0CLK_USB3_DEV1_WRAP_UTMI_CLK	21
-+#define JHB100_HUSBD0CLK_USB3_DEV1_WRAP_PIPE_PCLK	22
-+#define JHB100_HUSBD0CLK_USB3_DEV2_WRAP_UTMI_CLK	23
-+#define JHB100_HUSBD0CLK_USB3_DEV2_WRAP_PIPE_PCLK	24
-+#define JHB100_HUSBD0CLK_USB3_DEV3_WRAP_UTMI_CLK	25
-+#define JHB100_HUSBD0CLK_USB3_DEV3_WRAP_PIPE_PCLK	26
-+#define JHB100_HUSBD0CLK_USB3_DEV4_WRAP_UTMI_CLK	27
-+#define JHB100_HUSBD0CLK_USB3_DEV4_WRAP_PIPE_PCLK	28
-+#define JHB100_HUSBD0CLK_USB3_DEV5_WRAP_UTMI_CLK	29
-+#define JHB100_HUSBD0CLK_USB3_DEV5_WRAP_PIPE_PCLK	30
-+
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB2_DEV0		32
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB2_DEV1		33
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV0		34
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV1		35
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV2		36
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV3		37
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV4		38
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_USB3_DEV5		39
-+#define JHB100_HUSBD0CLK_MAIN_ICG_EN_HUSBD0_SENSOR	40
-+
-+/* HUSBD1CRG clocks */
-+#define JHB100_HUSBD1CLK_BUS_CLK			0
-+#define JHB100_HUSBD1CLK_REF_CLK			1
-+#define JHB100_HUSBD1CLK_SUSPEND_CLK			2
-+#define JHB100_HUSBD1CLK_USB2_DEV0_BUSCLK		3
-+#define JHB100_HUSBD1CLK_USB2_DEV1_BUSCLK		4
-+#define JHB100_HUSBD1CLK_USB3_DEV0_BUSCLK		5
-+#define JHB100_HUSBD1CLK_USB3_DEV0_SUSPENDCLK		6
-+#define JHB100_HUSBD1CLK_USB3_DEV1_BUSCLK		7
-+#define JHB100_HUSBD1CLK_USB3_DEV1_SUSPENDCLK		8
-+#define JHB100_HUSBD1CLK_USB3_DEV2_BUSCLK		9
-+#define JHB100_HUSBD1CLK_USB3_DEV2_SUSPENDCLK		10
-+#define JHB100_HUSBD1CLK_USB3_DEV3_BUSCLK		11
-+#define JHB100_HUSBD1CLK_USB3_DEV3_SUSPENDCLK		12
-+#define JHB100_HUSBD1CLK_USB3_DEV4_BUSCLK		13
-+#define JHB100_HUSBD1CLK_USB3_DEV4_SUSPENDCLK		14
-+#define JHB100_HUSBD1CLK_USB3_DEV5_BUSCLK		15
-+#define JHB100_HUSBD1CLK_USB3_DEV5_SUSPENDCLK		16
-+#define JHB100_HUSBD1CLK_USB2_DEV0_WRAP_UTMI_CLK	17
-+#define JHB100_HUSBD1CLK_USB2_DEV1_WRAP_UTMI_CLK	18
-+#define JHB100_HUSBD1CLK_USB3_DEV0_WRAP_UTMI_CLK	19
-+#define JHB100_HUSBD1CLK_USB3_DEV0_WRAP_PIPE_PCLK	20
-+#define JHB100_HUSBD1CLK_USB3_DEV1_WRAP_UTMI_CLK	21
-+#define JHB100_HUSBD1CLK_USB3_DEV1_WRAP_PIPE_PCLK	22
-+#define JHB100_HUSBD1CLK_USB3_DEV2_WRAP_UTMI_CLK	23
-+#define JHB100_HUSBD1CLK_USB3_DEV2_WRAP_PIPE_PCLK	24
-+#define JHB100_HUSBD1CLK_USB3_DEV3_WRAP_UTMI_CLK	25
-+#define JHB100_HUSBD1CLK_USB3_DEV3_WRAP_PIPE_PCLK	26
-+#define JHB100_HUSBD1CLK_USB3_DEV4_WRAP_UTMI_CLK	27
-+#define JHB100_HUSBD1CLK_USB3_DEV4_WRAP_PIPE_PCLK	28
-+#define JHB100_HUSBD1CLK_USB3_DEV5_WRAP_UTMI_CLK	29
-+#define JHB100_HUSBD1CLK_USB3_DEV5_WRAP_PIPE_PCLK	30
-+
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB2_DEV0		32
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB2_DEV1		33
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV0		34
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV1		35
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV2		36
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV3		37
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV4		38
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_USB3_DEV5		39
-+#define JHB100_HUSBD1CLK_MAIN_ICG_EN_HUSBD1_SENSOR	40
-+
-+/* NPUCRG clocks */
-+#define JHB100_NPUCLK_CORE_CLK				0
-+#define JHB100_NPUCLK_AHB_CLK				1
-+#define JHB100_NPUCLK_APB_CLK				2
-+#define JHB100_NPUCLK_CORE_DIV2				3
-+#define JHB100_NPUCLK_CLKSH_CORE_DIV2			4
-+
-+#define JHB100_NPUCLK_MAIN_ICG_EN_NPU			9
-+#define JHB100_NPUCLK_MAIN_ICG_EN_NPU_SENSOR		10
-+
-+#endif /* __DT_BINDINGS_CLOCK_STARFIVE_JHB100_H__ */
-diff --git a/include/dt-bindings/gpio/starfive,jhb100-i3c-gpio.h b/include/dt-bindings/gpio/starfive,jhb100-i3c-gpio.h
++++ b/arch/riscv/cpu/jhb100/Kconfig
+@@ -0,0 +1,38 @@
++# SPDX-License-Identifier: GPL-2.0+
++#
++# Copyright (c) 2026 StarFive Technology Co., Ltd.
++# Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++# Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++
++config STARFIVE_JHB100
++	bool
++	select SUPPORT_SPL
++	select RAM
++	select SPL_RAM if SPL
++	select SYS_CACHE_SHIFT_6
++	imply CPU
++	imply CPU_RISCV
++	imply RISCV_TIMER if (RISCV_SMODE || SPL_RISCV_SMODE)
++	imply SPL_RISCV_ACLINT
++	imply CMD_CPU
++	imply SPL_CPU
++	imply SPL_OPENSBI
++	imply SPL_LOAD_FIT
++	imply SMP
++	imply DM_SERIAL
++	imply MII
++	imply MMC
++	imply MMC_BROKEN_CD
++	imply CMD_MMC
++	imply DM_GPIO
++	imply CMD_GPIO
++	imply MISC
++	imply DM_PWM
++	imply DM_I2C
++
++if ENV_IS_IN_SPI_FLASH
++
++config ENV_SECT_SIZE
++	default 0x10000
++
++endif # ENV_IS_IN_SPI_FLASH
+diff --git a/arch/riscv/cpu/jhb100/Makefile b/arch/riscv/cpu/jhb100/Makefile
 new file mode 100644
-index 00000000000..ac45712ac78
+index 00000000000..803370e6521
 --- /dev/null
-+++ b/include/dt-bindings/gpio/starfive,jhb100-i3c-gpio.h
-@@ -0,0 +1,17 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
++++ b/arch/riscv/cpu/jhb100/Makefile
+@@ -0,0 +1,12 @@
++# SPDX-License-Identifier: GPL-2.0+
++#
++# Copyright (c) 2026 StarFive Technology Co., Ltd.
++# Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++# Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++
++obj-y += cache.o
++obj-y += cpu.o
++obj-y += dram.o
++ifdef CONFIG_SPL_BUILD
++obj-y += spl.o
++endif
+diff --git a/arch/riscv/cpu/jhb100/cache.c b/arch/riscv/cpu/jhb100/cache.c
+new file mode 100644
+index 00000000000..bba54137d3f
+--- /dev/null
++++ b/arch/riscv/cpu/jhb100/cache.c
+@@ -0,0 +1,78 @@
++// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
 + * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
-+ *
 + */
 +
-+#ifndef __DT_BINDINGS_GPIO_STARFIVE_JHB100_I3C_H__
-+#define __DT_BINDINGS_GPIO_STARFIVE_JHB100_I3C_H__
++#include <cpu_func.h>
++#include <asm/asm.h>
++#include <asm/insn-def.h>
 +
-+#define I3C_GPIO_LEVEL_BIT	0x1000000
++/* Mainline insn-def.h only carries the generic INSN_I() encoder */
++#define CBO_INVAL(base)						\
++	INSN_I(OPCODE_MISC_MEM, FUNC3(2), __RD(0),		\
++	       RS1(base), SIMM12(0))
 +
-+#define I3C_GPIO_NORMAL		0
-+#define I3C_GPIO_LOW_VOLTAGE	1
++#define CBO_FLUSH(base)						\
++	INSN_I(OPCODE_MISC_MEM, FUNC3(2), __RD(0),		\
++	       RS1(base), SIMM12(2))
 +
-+#endif /* __DT_BINDINGS_GPIO_STARFIVE_JHB100_I3C_H__ */
++/* Run a cache block operation on every cache line of [start, end) */
++#define CBO_RANGE(_op, _start, _end)					\
++asm volatile(								\
++	"mv a0, %0\n\t"							\
++	"j 2f\n\t"							\
++	"3:\n\t"							\
++	CBO_##_op(a0)							\
++	"add a0, a0, %1\n\t"						\
++	"2:\n\t"							\
++	"bltu a0, %2, 3b\n\t"						\
++	: : "r"(_start), "r"(line), "r"(_end)				\
++	: "a0")
 +
-diff --git a/include/dt-bindings/power/starfive,jhb100-power.h b/include/dt-bindings/power/starfive,jhb100-power.h
++static void cbo_flush_range(unsigned long start, unsigned long end)
++{
++	const unsigned long line = CONFIG_SYS_CACHELINE_SIZE;
++
++	start &= ~(line - 1);
++	CBO_RANGE(FLUSH, start, end);
++}
++
++static void cbo_inval_range(unsigned long start, unsigned long end)
++{
++	const unsigned long line = CONFIG_SYS_CACHELINE_SIZE;
++
++	start &= ~(line - 1);
++	CBO_RANGE(INVAL, start, end);
++}
++
++void flush_dcache_range(unsigned long start, unsigned long end)
++{
++	cbo_flush_range(start, end);
++}
++
++void invalidate_dcache_range(unsigned long start, unsigned long end)
++{
++	const unsigned long mask = CONFIG_SYS_CACHELINE_SIZE - 1;
++
++	if (start >= end)
++		return;
++
++	/*
++	 * A line that the range covers only in part also holds bytes outside
++	 * it, which the CPU may have written. Flush such a line instead of
++	 * dropping it, so that the bytes around an unaligned DMA buffer
++	 * survive. Only the lines inside the range are invalidated.
++	 */
++	if (start & mask) {
++		cbo_flush_range(start, start + 1);
++		start = (start | mask) + 1;
++	}
++	if ((end & mask) && end > start) {
++		cbo_flush_range(end, end + 1);
++		end &= ~mask;
++	}
++	if (start < end)
++		cbo_inval_range(start, end);
++}
+diff --git a/arch/riscv/cpu/jhb100/cpu.c b/arch/riscv/cpu/jhb100/cpu.c
 new file mode 100644
-index 00000000000..459ac36d4d4
+index 00000000000..37c2a0a5fd9
 --- /dev/null
-+++ b/include/dt-bindings/power/starfive,jhb100-power.h
++++ b/arch/riscv/cpu/jhb100/cpu.c
 @@ -0,0 +1,23 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
++// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author: Jee Heng Sia <jeeheng.sia@starfivetech.com>
-+ *
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
 +
-+#ifndef __DT_BINDINGS_POWER_STARFIVE_JHB100_H__
-+#define __DT_BINDINGS_POWER_STARFIVE_JHB100_H__
++#include <irq_func.h>
++#include <asm/cache.h>
 +
-+#define PD_GPU0		0
-+#define PD_GPU1		1
-+#define PD_DC0		2
-+#define PD_DC1		3
-+#define PD_HOST0_USB	4
-+#define PD_HOST1_USB	5
-+#define PD_BMCPCIe_RP	6
-+#define PD_HOSTSS_i0	7
-+#define PD_HOSTSS_i1	8
-+#define PD_UFS		9
-+#define PD_NPU		10
++/*
++ * cleanup_before_linux() is called just before we call linux
++ * it prepares the processor for linux
++ *
++ * we disable interrupt and caches.
++ */
++int cleanup_before_linux(void)
++{
++	disable_interrupts();
++	cache_flush();
 +
-+#endif /* __DT_BINDINGS_POWER_STARFIVE_JHB100_H__ */
-diff --git a/include/dt-bindings/reset/starfive,jhb100-crg.h b/include/dt-bindings/reset/starfive,jhb100-crg.h
++	return 0;
++}
+diff --git a/arch/riscv/cpu/jhb100/dram.c b/arch/riscv/cpu/jhb100/dram.c
 new file mode 100644
-index 00000000000..0b285da8309
+index 00000000000..cd90df1d1f3
 --- /dev/null
-+++ b/include/dt-bindings/reset/starfive,jhb100-crg.h
-@@ -0,0 +1,355 @@
-+/* SPDX-License-Identifier: GPL-2.0 OR MIT */
++++ b/arch/riscv/cpu/jhb100/dram.c
+@@ -0,0 +1,38 @@
++// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author: Changhuang Liang <changhuang.liang@starfivetech.com>
-+ *
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
 +
-+#ifndef __DT_BINDINGS_RESET_STARFIVE_JHB100_CRG_H__
-+#define __DT_BINDINGS_RESET_STARFIVE_JHB100_CRG_H__
++#include <fdtdec.h>
++#include <init.h>
++#include <linux/sizes.h>
 +
-+/* SYS0CRG resets */
-+#define JHB100_SYS0RST_RESOURCE_ARB					0
++DECLARE_GLOBAL_DATA_PTR;
 +
-+#define JHB100_SYS0RST_SYS0_IOMUX_PRESETN				3
-+#define JHB100_SYS0RST_SYS0H_IOMUX_PRESETN				4
-+#define JHB100_SYS0RST_RST_ADAPTOR_TIMEOUT_RSTN				5
++int dram_init(void)
++{
++	return fdtdec_setup_mem_size_base();
++}
 +
-+#define JHB100_SYS0RST_BMCPCIERP_RSTN_BUS				14
-+#define JHB100_SYS0RST_BMCPCIERP_RSTN_CRG				15
-+#define JHB100_SYS0RST_HOSTSS0_RSTN_BUS_ESPI				16
-+#define JHB100_SYS0RST_HOSTSS0_RSTN_BUS_PCIE				17
-+#define JHB100_SYS0RST_HOSTSS0_RSTN_CRG					18
-+#define JHB100_SYS0RST_BMCPERIPH2_RSTN_CRG				19
-+#define JHB100_SYS0RST_BMCPERIPH2_RSTN_BUS				20
-+#define JHB100_SYS0RST_VCE_RSTN_CRG					21
-+#define JHB100_SYS0RST_VCE_RSTN_BUS					22
-+#define JHB100_SYS0RST_BMCUSB_RSTN_BUS					23
-+#define JHB100_SYS0RST_BMCUSB_RSTN_CRG					24
++int dram_init_banksize(void)
++{
++	return fdtdec_setup_memory_banksize();
++}
 +
-+/* SYS1CRG resets */
-+#define JHB100_SYS1RST_SYS1_IOMUX_PRESETN				1
++phys_addr_t board_get_usable_ram_top(phys_size_t total_size)
++{
++	/*
++	 * Ensure that we run from first 4GB so that all
++	 * addresses used by U-Boot are 32bit addresses.
++	 *
++	 * This in-turn ensures that 32bit DMA capable
++	 * devices work fine because DMA mapping APIs will
++	 * provide 32bit DMA addresses only.
++	 */
++	if (IS_ENABLED(CONFIG_64BIT) && gd->ram_top > SZ_4G)
++		return SZ_4G;
 +
-+#define JHB100_SYS1RST_MAIN_RSTN_CHIPTOP_SENSOR				5
++	return gd->ram_top;
++}
+diff --git a/arch/riscv/cpu/jhb100/spl.c b/arch/riscv/cpu/jhb100/spl.c
+new file mode 100644
+index 00000000000..9b806b74ee0
+--- /dev/null
++++ b/arch/riscv/cpu/jhb100/spl.c
+@@ -0,0 +1,14 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++ */
 +
-+#define JHB100_SYS1RST_VOUT_RSTN_HOST0					8
-+#define JHB100_SYS1RST_VOUT_RSTN_HOST1					9
-+#define JHB100_SYS1RST_HOSTSS1_RSTN_BUS_ESPI				10
-+#define JHB100_SYS1RST_HOSTSS1_RSTN_BUS_PCIE				11
-+#define JHB100_SYS1RST_HOSTSS1_RSTN_CRG					12
-+#define JHB100_SYS1RST_BMCPERIPH3_RSTN_CRG				13
-+#define JHB100_SYS1RST_BMCPERIPH3_RSTN_BUS				14
++#include <dm.h>
++#include <log.h>
++#include <spl.h>
 +
-+/* SYS2CRG resets */
-+#define JHB100_SYS2RST_JTAG0_MST_WRAP_HRESETN				2
-+#define JHB100_SYS2RST_JTAG0_MST_WRAP_APB_PRESETN			3
-+#define JHB100_SYS2RST_JTAG1_MST_WRAP_HRESETN				4
-+#define JHB100_SYS2RST_JTAG1_MST_WRAP_APB_PRESETN			5
++void spl_soc_init(void)
++{
++}
+diff --git a/arch/riscv/include/asm/arch-jhb100/spl.h b/arch/riscv/include/asm/arch-jhb100/spl.h
+new file mode 100644
+index 00000000000..21f74d8e975
+--- /dev/null
++++ b/arch/riscv/include/asm/arch-jhb100/spl.h
+@@ -0,0 +1,12 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++ */
++#ifndef _SPL_STARFIVE_H
++#define _SPL_STARFIVE_H
 +
-+#define JHB100_SYS2RST_HUSBCMN_HOSTCMN_RSTN_BUS_NCNOC_INIT		8
-+#define JHB100_SYS2RST_HUSBCMN_RSTN_HOSTCMN_CRG				9
-+#define JHB100_SYS2RST_HUSBCMN_HOSTUSB0_RSTN_BUS_NCNOC_BMC_TARG		10
-+#define JHB100_SYS2RST_HUSBCMN_HOSTUSB0_RSTN_BUS_NCNOC_HOST_TARG	11
-+#define JHB100_SYS2RST_HUSBCMN_RSTN_BMC_CRG				12
-+#define JHB100_SYS2RST_HUSBCMN_RSTN_HOSTUSB0_CRG			13
-+#define JHB100_SYS2RST_HUSBCMN_HOSTUSB1_RSTN_BUS_NCNOC_BMC_TARG		14
-+#define JHB100_SYS2RST_HUSBCMN_HOSTUSB1_RSTN_BUS_NCNOC_HOST_TARG	15
-+#define JHB100_SYS2RST_HUSBCMN_RSTN_HOSTUSB1_CRG			16
-+#define JHB100_SYS2RST_BMCPERIPH1_RSTN_CRG				17
-+#define JHB100_SYS2RST_BMCPERIPH1_RSTN_BUS				18
-+#define JHB100_SYS2RST_BMCPERIPH0_RSTN_CRG				19
-+#define JHB100_SYS2RST_BMCPERIPH0_RSTN_BUS				20
-+#define JHB100_SYS2RST_GPU0_RSTN_CRG					21
-+#define JHB100_SYS2RST_GPU0_RSTN_BUS					22
-+#define JHB100_SYS2RST_GPU0_HOST_PCIE_RST_N				23
-+#define JHB100_SYS2RST_GPU1_RSTN_CRG					24
-+#define JHB100_SYS2RST_GPU1_RSTN_BUS					25
-+#define JHB100_SYS2RST_GPU1_HOST_PCIE_RST_N				26
++void spl_soc_init(void);
 +
-+/* PER0CRG resets */
-+#define JHB100_PER0RST_MAIN_RSTN_UART4					1
-+#define JHB100_PER0RST_MAIN_RSTN_UART5					2
-+#define JHB100_PER0RST_MAIN_RSTN_UART6					3
-+#define JHB100_PER0RST_MAIN_RSTN_UART7					4
-+#define JHB100_PER0RST_MAIN_RSTN_UART8					5
-+#define JHB100_PER0RST_MAIN_RSTN_UART9					6
-+#define JHB100_PER0RST_MAIN_RSTN_UART10					7
-+#define JHB100_PER0RST_MAIN_RSTN_UART11					8
-+#define JHB100_PER0RST_MAIN_RSTN_UART12					9
-+#define JHB100_PER0RST_MAIN_RSTN_UART13					10
-+#define JHB100_PER0RST_MAIN_RSTN_UART14					11
-+#define JHB100_PER0RST_MAIN_RSTN_I2C0					12
-+#define JHB100_PER0RST_MAIN_RSTN_I2C1					13
-+#define JHB100_PER0RST_MAIN_RSTN_I2C2					14
-+#define JHB100_PER0RST_MAIN_RSTN_I2C3					15
-+#define JHB100_PER0RST_MAIN_RSTN_I2C4					16
-+#define JHB100_PER0RST_MAIN_RSTN_I2C5					17
-+#define JHB100_PER0RST_MAIN_RSTN_I2C6					18
-+#define JHB100_PER0RST_MAIN_RSTN_I2C7					19
-+#define JHB100_PER0RST_MAIN_RSTN_I2C8					20
-+#define JHB100_PER0RST_MAIN_RSTN_I2C9					21
-+#define JHB100_PER0RST_MAIN_RSTN_I2C10					22
-+#define JHB100_PER0RST_MAIN_RSTN_I2C11					23
-+#define JHB100_PER0RST_MAIN_RSTN_I2C12					24
-+#define JHB100_PER0RST_MAIN_RSTN_I2C13					25
-+#define JHB100_PER0RST_MAIN_RSTN_I2C14					26
-+#define JHB100_PER0RST_MAIN_RSTN_I2C15					27
-+#define JHB100_PER0RST_MAIN_RSTN_I3C0					28
-+#define JHB100_PER0RST_MAIN_RSTN_I3C1					29
-+#define JHB100_PER0RST_MAIN_RSTN_I3C2					30
-+#define JHB100_PER0RST_MAIN_RSTN_I3C3					31
-+#define JHB100_PER0RST_MAIN_RSTN_I3C4					32
-+#define JHB100_PER0RST_MAIN_RSTN_I3C5					33
-+#define JHB100_PER0RST_MAIN_RSTN_I3C6					34
-+#define JHB100_PER0RST_MAIN_RSTN_I3C7					35
-+#define JHB100_PER0RST_MAIN_RSTN_I3C8					36
-+#define JHB100_PER0RST_MAIN_RSTN_I3C9					37
-+#define JHB100_PER0RST_MAIN_RSTN_I3C10					38
-+#define JHB100_PER0RST_MAIN_RSTN_I3C11					39
-+#define JHB100_PER0RST_MAIN_RSTN_I3C12					40
-+#define JHB100_PER0RST_MAIN_RSTN_I3C13					41
-+#define JHB100_PER0RST_MAIN_RSTN_I3C14					42
-+#define JHB100_PER0RST_MAIN_RSTN_I3C15					43
-+#define JHB100_PER0RST_MAIN_RSTN_WDT0					44
-+#define JHB100_PER0RST_MAIN_RSTN_WDT1					45
-+#define JHB100_PER0RST_MAIN_RSTN_WDT2					46
-+#define JHB100_PER0RST_MAIN_RSTN_WDT3					47
-+#define JHB100_PER0RST_MAIN_RSTN_WDT4					48
-+#define JHB100_PER0RST_MAIN_RSTN_DUALTIMER0				49
-+#define JHB100_PER0RST_MAIN_RSTN_DUALTIMER1				50
-+#define JHB100_PER0RST_MAIN_RSTN_DUALTIMER2				51
-+#define JHB100_PER0RST_MAIN_RSTN_TRNG					52
-+#define JHB100_PER0RST_MAIN_RSTN_DMAC0					53
-+#define JHB100_PER0RST_MAIN_RSTN_DMAC1					54
-+#define JHB100_PER0RST_MAIN_RSTN_DMAC2					55
-+#define JHB100_PER0RST_MAIN_RSTN_LTPI0					56
-+#define JHB100_PER0RST_MAIN_RSTN_LTPI1					57
-+#define JHB100_PER0RST_MAIN_RSTN_SOL4					58
-+#define JHB100_PER0RST_MAIN_RSTN_SOL5					59
-+#define JHB100_PER0RST_MAIN_RSTN_SOL6					60
-+#define JHB100_PER0RST_MAIN_RSTN_SOL7					61
-+#define JHB100_PER0RST_MAIN_RSTN_SOL8					62
-+#define JHB100_PER0RST_MAIN_RSTN_SOL9					63
-+#define JHB100_PER0RST_MAIN_RSTN_SOL10					64
-+#define JHB100_PER0RST_MAIN_RSTN_SOL11					65
-+#define JHB100_PER0RST_MAIN_RSTN_SOL12					66
-+#define JHB100_PER0RST_MAIN_RSTN_SOL13					67
-+#define JHB100_PER0RST_MAIN_RSTN_SOL14					68
-+#define JHB100_PER0RST_MAIN_RSTN_LDO0					69
-+#define JHB100_PER0RST_MAIN_RSTN_LDO1					70
-+#define JHB100_PER0RST_MAIN_RSTN_PERIPH0_SENSORS			71
-+#define JHB100_PER0RST_MAIN_RSTN_DMAC0_SENSORS				72
-+#define JHB100_PER0RST_SYSCON_PRESETN					73
-+#define JHB100_PER0RST_GPIO_IOMUX_PRESETN				74
-+#define JHB100_PER0RST_UART_MUX_REG_WRAP				75
++#endif /* _SPL_STARFIVE_H */
+diff --git a/board/starfive/jhb100/Kconfig b/board/starfive/jhb100/Kconfig
+new file mode 100644
+index 00000000000..4891d2b4bb0
+--- /dev/null
++++ b/board/starfive/jhb100/Kconfig
+@@ -0,0 +1,52 @@
++if TARGET_STARFIVE_JHB100
 +
-+/* PER1CRG resets */
-+#define JHB100_PER1RST_IOMUX_PRESETN					0
-+#define JHB100_PER1RST_SYSCON_PRESETN					1
-+#define JHB100_PER1RST_MAIN_RSTN_SFC0					2
-+#define JHB100_PER1RST_MAIN_RSTN_SFC1					3
-+#define JHB100_PER1RST_MAIN_RSTN_SFC2					4
-+#define JHB100_PER1RST_MAIN_RSTN_SPI0					5
-+#define JHB100_PER1RST_MAIN_RSTN_PERIPH1_SENSORS			6
-+#define JHB100_PER1RST_MAIN_RSTN_SGPIO0					7
-+#define JHB100_PER1RST_MAIN_RSTN_SGPIO1					8
-+#define JHB100_PER1RST_MAIN_RSTN_EMMC0					9
++config SYS_CPU
++	default "jhb100"
 +
-+#define JHB100_PER1RST_MAIN_RSTN_UFS					11
-+#define JHB100_PER1RST_MAIN_RSTN_UFS_PHY				12
-+#define JHB100_PER1RST_MAIN_RSTN_DMAC_SFC0				13
-+#define JHB100_PER1RST_MAIN_RSTN_DMAC_SFC1				14
-+#define JHB100_PER1RST_MAIN_RSTN_DMAC_SFC2				15
-+#define JHB100_PER1RST_MAIN_RSTN_DMAC_SPI0				16
-+#define JHB100_PER1RST_MAIN_RSTN_PERIPH1_RAS				17
++config SYS_BOARD
++	default "jhb100"
 +
-+/* PER2CRG resets */
-+#define JHB100_PER2RST_IOMUX_PRESETN					0
-+#define JHB100_PER2RST_POK_IOMUX_PRESETN				1
-+#define JHB100_PER2RST_SYSREG_RSTN					2
-+#define JHB100_PER2RST_MAIN_RSTN_CAN0					3
-+#define JHB100_PER2RST_MAIN_RSTN_CAN1					4
-+#define JHB100_PER2RST_FAN_TACH_PRESETN					5
++config SYS_VENDOR
++	default "starfive"
 +
-+#define JHB100_PER2RST_MAIN_RSTN_GMAC2					7
-+#define JHB100_PER2RST_MAIN_RSTN_GMAC3					8
-+#define JHB100_PER2RST_MAIN_RSTN_DMAC_8CH				9
-+#define JHB100_PER2RST_MAIN_RSTN_RTC					10
-+#define JHB100_PER2RST_ADC0_PRESETN					11
-+#define JHB100_PER2RST_ADC0_IOMUX_PRESETN				12
-+#define JHB100_PER2RST_ADC1_PRESETN					13
-+#define JHB100_PER2RST_ADC1_IOMUX_PRESETN				14
-+#define JHB100_PER2RST_MAIN_RSTN_PERIPH2_SENSORS			15
++config SYS_SOC
++	default "jhb100"
 +
-+/* PER3CRG resets */
-+#define JHB100_PER3RST_SYSREG_RSTN					0
-+#define JHB100_PER3RST_MAIN_RSTN_GMAC0					1
-+#define JHB100_PER3RST_MAIN_RSTN_GMAC1					2
-+#define JHB100_PER3RST_MAIN_RSTN_PECI0					3
-+#define JHB100_PER3RST_MAIN_RSTN_PECI1					4
-+#define JHB100_PER3RST_MAIN_RSTN_PERIPH3_SENSORS			5
-+#define JHB100_PER3RST_IOMUX_PRESETN					6
++config SYS_CONFIG_NAME
++	default "starfive-jhb100"
 +
-+/* VOUTCRG resets */
-+#define JHB100_VOUTRST_MAIN_RSTN_U0_DC8000				0
-+#define JHB100_VOUTRST_MAIN_RSTN_U0_DC8000_SENSOR			1
-+#define JHB100_VOUTRST_MAIN_RSTN_U1_DC8000				2
-+#define JHB100_VOUTRST_MAIN_RSTN_U1_DC8000_SENSOR			3
-+#define JHB100_VOUTRST_MAIN_RSTN_VOUT_SENSORS				4
-+#define JHB100_VOUTRST_MAIN_RSTN_U0_VOUT_DYNSW				5
-+#define JHB100_VOUTRST_MAIN_RSTN_U1_VOUT_DYNSW				6
-+#define JHB100_VOUTRST_MAIN_RSTN_U2_VOUT_DYNSW				7
-+#define JHB100_VOUTRST_MAIN_RSTN_U3_VOUT_DYNSW				8
-+#define JHB100_VOUTRST_MAIN_RSTN_DW_DPTX				9
-+#define JHB100_VOUTRST_MAIN_RSTN_PHY_RESET				10
-+#define JHB100_VOUTRST_MAIN_RSTN_LANE_RESET				11
-+#define JHB100_VOUTRST_MAIN_RSTN_SCAN_SET_RST				12
-+#define JHB100_VOUTRST_MAIN_RSTN_VGA					13
-+#define JHB100_VOUTRST_MAIN_RSTN_VGA_IOMUX				14
-+#define JHB100_VOUTRST_MAIN_RSTN_VGA_SCAN				15
++config TEXT_BASE
++	default 0x40200000 if SPL
++	default 0x40100000 if !RISCV_SMODE
++	default 0x40200000 if RISCV_SMODE
 +
-+/* VCECRG resets */
-+#define JHB100_VCERST_VCE0_TOP_ASYNC_RSTN				0
-+#define JHB100_VCERST_VCE1_TOP_ASYNC_RSTN				1
-+#define JHB100_VCERST_MAIN_RSTN_VCE_SENSORS				2
++config SPL_TEXT_BASE
++	default 0x40000000
 +
-+/* GPU0CRG resets */
-+#define JHB100_GPU0RST_MAIN_RSTN_GC620L					0
-+#define JHB100_GPU0RST_MAIN_RSTN_GPU0_SENSORS				1
++config SPL_OPENSBI_LOAD_ADDR
++	default 0x40100000
 +
-+/* GPU1CRG resets */
-+#define JHB100_GPU1RST_MAIN_RSTN_GC620L					0
-+#define JHB100_GPU1RST_MAIN_RSTN_GPU1_SENSORS				1
++# SPL stack sits right below where SPL loads OpenSBI
++config SPL_STACK
++	default 0x40100000
 +
-+/* CPUCRG resets */
-+#define JHB100_CPURST_MAIN_RSTN_CPUSS_SENSORS				5
-+#define JHB100_CPURST_MAIN_RSTN_HEARTBEAT				6
++config BOARD_SPECIFIC_OPTIONS # dummy
++	def_bool y
++	select STARFIVE_JHB100
++	select BINMAN
++	select SPL_BOARD_INIT if SPL
++	imply CMD_DHCP
++	imply CMD_EXT2
++	imply CMD_EXT4
++	imply CMD_FAT
++	imply CMD_FS_GENERIC
++	imply CMD_GPT
++	imply PARTITION_TYPE_GUID
++	imply CMD_NET
++	imply CMD_PING
++	imply DOS_PARTITION
++	imply EFI_PARTITION
++	imply ISO_PARTITION
++	imply SYSRESET
 +
-+/* USBCRG resets */
-+#define JHB100_USBRST_MAIN_RSTN_HOST					0
-+#define JHB100_USBRST_MAIN_RSTN_DRD					1
-+#define JHB100_USBRST_MAIN_RSTN_SENSORS_BMCUSB				2
-+#define JHB100_USBRST_SYSCON						3
-+#define JHB100_USBRST_DRD_USB3_VCC					4
-+#define JHB100_USBRST_HOST_USB3_VCC					5
-+#define JHB100_USBRST_USB20_0_PHY_WRAP_POR				6
-+#define JHB100_USBRST_USB20_1_PHY_WRAP_POR				7
-+
-+/* HOST0CRG resets */
-+#define JHB100_HOST0RST_MAIN_RSTN_DW_PCIE0_EP				0
-+#define JHB100_HOST0RST_MAIN_RSTN_PCIEEP0_ECSR				1
-+#define JHB100_HOST0RST_MAIN_RSTN_MCTP0_EP				2
-+#define JHB100_HOST0RST_MAIN_RSTN_HOSTSS0_SENSORS			3
-+#define JHB100_HOST0RST_MAIN_RSTN_MMBI_ESPI0				4
-+#define JHB100_HOST0RST_MAIN_RSTN_MMBI_PCIE0				5
-+#define JHB100_HOST0RST_MAIN_RSTN_SUPERIO0_ESPI				6
-+#define JHB100_HOST0RST_MAIN_RSTN_ESPI0_SLAVE_POK			7
-+#define JHB100_HOST0RST_MAIN_RSTN_EDAF0					8
-+#define JHB100_HOST0RST_MAIN_RSTN_UART0					9
-+#define JHB100_HOST0RST_MAIN_RSTN_UART1					10
-+#define JHB100_HOST0RST_MAIN_RSTN_SUPERIO0_POK				11
-+#define JHB100_HOST0RST_MAIN_RSTN_SOL0					12
-+#define JHB100_HOST0RST_MAIN_RSTN_SOL1					13
-+#define JHB100_HOST0RST_MAIN_RSTN_RAS0_HOSTSS				14
-+#define JHB100_HOST0RST_HOSTSS0_SYSREG_RSTN				15
-+#define JHB100_HOST0RST_PCIE0_EP_PERST_N				16
-+#define JHB100_HOST0RST_PCIE0_EP_PHY_APB_RST_N				17
-+#define JHB100_HOST0RST_PCIE0_EP_SW_PHY_RST_N				18
-+#define JHB100_HOST0RST_PCIE0_EP_SW_PHY_PERST_N				19
-+#define JHB100_HOST0RST_PCIE0_EP_SW_CORE_RST_N				20
-+
-+/* HOST1CRG resets */
-+#define JHB100_HOST1RST_MAIN_RSTN_DW_PCIE1_EP				0
-+#define JHB100_HOST1RST_MAIN_RSTN_PCIEEP1_ECSR				1
-+#define JHB100_HOST1RST_MAIN_RSTN_MCTP1_EP				2
-+#define JHB100_HOST1RST_MAIN_RSTN_HOSTSS1_SENSORS			3
-+#define JHB100_HOST1RST_MAIN_RSTN_MMBI_ESPI1				4
-+#define JHB100_HOST1RST_MAIN_RSTN_MMBI_PCIE1				5
-+#define JHB100_HOST1RST_MAIN_RSTN_SUPERIO1_ESPI				6
-+#define JHB100_HOST1RST_MAIN_RSTN_ESPI1_SLAVE_POK			7
-+#define JHB100_HOST1RST_MAIN_RSTN_EDAF1					8
-+#define JHB100_HOST1RST_MAIN_RSTN_UART2					9
-+#define JHB100_HOST1RST_MAIN_RSTN_UART3					10
-+#define JHB100_HOST1RST_MAIN_RSTN_SUPERIO1_POK				11
-+#define JHB100_HOST1RST_MAIN_RSTN_SOL2					12
-+#define JHB100_HOST1RST_MAIN_RSTN_SOL3					13
-+#define JHB100_HOST1RST_MAIN_RSTN_RAS1_HOSTSS				14
-+#define JHB100_HOST1RST_HOSTSS1_SYSREG_RSTN				15
-+#define JHB100_HOST1RST_PCIE1_EP_PERST_N				16
-+#define JHB100_HOST1RST_PCIE1_EP_PHY_APB_RST_N				17
-+#define JHB100_HOST1RST_PCIE1_EP_SW_PHY_RST_N				18
-+#define JHB100_HOST1RST_PCIE1_EP_SW_PHY_PERST_N				19
-+#define JHB100_HOST1RST_PCIE1_EP_SW_CORE_RST_N				20
-+
-+/* PCIERPCRG resets */
-+#define JHB100_PCIERPRST_MAIN_RSTN_DW_PCIE_RP				0
-+#define JHB100_PCIERPRST_MAIN_RSTN_PCIERP_ECSR				1
-+#define JHB100_PCIERPRST_MAIN_RSTN_MCTP_PCIERP				2
-+#define JHB100_PCIERPRST_MAIN_RSTN_SENSOR_PCIERP			3
-+#define JHB100_PCIERPRST_MAIN_RSTN_RAS_PCIERP				4
-+#define JHB100_PCIERPRST_SYSREG_RSTN					5
-+#define JHB100_PCIERPRST_PCIE0_RP_PERST_N				6
-+#define JHB100_PCIERPRST_PCIE0_RP_PHY_APB_RST_N				7
-+#define JHB100_PCIERPRST_PCIE0_RP_SW_PHY_RST_N				8
-+#define JHB100_PCIERPRST_PCIE0_RP_SW_PHY_PERST_N			9
-+#define JHB100_PCIERPRST_PCIE0_RP_SW_CORE_RST_N				10
-+
-+/* HUSB0CRG resets */
-+#define JHB100_HUSB0RST_MAIN_RSTN_XHCI					0
-+#define JHB100_HUSB0RST_XHCI_WRAP_VCC_RESET_N				1
-+
-+/* HUSB1CRG resets */
-+#define JHB100_HUSB1RST_MAIN_RSTN_XHCI					0
-+#define JHB100_HUSB1RST_XHCI_WRAP_VCC_RESET_N				1
-+
-+/* HUSBCMNCRG resets */
-+#define JHB100_HUSBCMNRST_MAIN_RSTN_HOSTUSB0				0
-+#define JHB100_HUSBCMNRST_MAIN_RSTN_HOSTUSB1				1
-+#define JHB100_HUSBCMNRST_MAIN_RSTN_SENSOR_HOSTUSBCMN			2
-+#define JHB100_HUSBCMNRST_SYSCON_RSTN					3
-+#define JHB100_HUSBCMNRST_PHY0_CFG_SYSCON_RSTN				4
-+#define JHB100_HUSBCMNRST_PHY1_CFG_SYSCON_RSTN				5
-+#define JHB100_HUSBCMNRST_PHY0_CR_ADPT_RSTN				6
-+#define JHB100_HUSBCMNRST_PHY1_CR_ADPT_RSTN				7
-+#define JHB100_HUSBCMNRST_U0_USB3_SSPX1_HSPX1_NS_PHY			10
-+#define JHB100_HUSBCMNRST_U0_USB3_SSPX1_HSPX1_NS_SYSCON			11
-+#define JHB100_HUSBCMNRST_U1_USB3_SSPX1_HSPX1_NS_PHY			12
-+#define JHB100_HUSBCMNRST_U1_USB3_SSPX1_HSPX1_NS_SYSCON			13
-+#define JHB100_HUSBCMNRST_PHY_MUX_RSTN_POK				14
-+
-+/* HUSBD0CRG resets */
-+#define JHB100_HUSBD0RST_MAIN_RSTN_VIRT_DEVICES				0
-+#define JHB100_HUSBD0RST_MAIN_RSTN_SENSORS_HUSBD0			1
-+#define JHB100_HUSBD0RST_DEV_SYSCON_RSTN				2
-+#define JHB100_HUSBD0RST_HOST_SYSCON_RSTN				3
-+#define JHB100_HUSBD0RST_USB2_DEV0_WRAP_VCC				4
-+#define JHB100_HUSBD0RST_USB2_DEV1_WRAP_VCC				5
-+#define JHB100_HUSBD0RST_USB3_DEV0_WRAP_VCC				6
-+#define JHB100_HUSBD0RST_USB3_DEV1_WRAP_VCC				7
-+#define JHB100_HUSBD0RST_USB3_DEV2_WRAP_VCC				8
-+#define JHB100_HUSBD0RST_USB3_DEV3_WRAP_VCC				9
-+#define JHB100_HUSBD0RST_USB3_DEV4_WRAP_VCC				10
-+#define JHB100_HUSBD0RST_USB3_DEV5_WRAP_VCC				11
-+
-+/* HUSBD1CRG resets */
-+#define JHB100_HUSBD1RST_MAIN_RSTN_VIRT_DEVICES				0
-+#define JHB100_HUSBD1RST_MAIN_RSTN_SENSORS_HUSBD1			1
-+#define JHB100_HUSBD1RST_DEV_SYSCON_RSTN				2
-+#define JHB100_HUSBD1RST_HOST_SYSCON_RSTN				3
-+#define JHB100_HUSBD1RST_USB2_DEV0_WRAP_VCC				4
-+#define JHB100_HUSBD1RST_USB2_DEV1_WRAP_VCC				5
-+#define JHB100_HUSBD1RST_USB3_DEV0_WRAP_VCC				6
-+#define JHB100_HUSBD1RST_USB3_DEV1_WRAP_VCC				7
-+#define JHB100_HUSBD1RST_USB3_DEV2_WRAP_VCC				8
-+#define JHB100_HUSBD1RST_USB3_DEV3_WRAP_VCC				9
-+#define JHB100_HUSBD1RST_USB3_DEV4_WRAP_VCC				10
-+#define JHB100_HUSBD1RST_USB3_DEV5_WRAP_VCC				11
-+
-+/* NPUCRG resets */
-+#define JHB100_NPURST_MAIN_RSTN_NPU					0
-+#define JHB100_NPURST_MAIN_RSTN_NPU_SENSOR				1
-+
-+/* PCIERP SYSCON resets */
-+#define JHB100_PCIERP_SYSCONRST_PE2RST_OUT				0
-+
-+#endif /* __DT_BINDINGS_RESET_STARFIVE_JHB100_CRG_H__ */
++endif
 -- 
 2.43.0
 
