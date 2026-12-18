@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E190F606A32E
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 13:49:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53B0B606A32E
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 13:49:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KemdlTfm;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eMKyqLxh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WDcppsYL;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ccktNB5d
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id BC0D882309;
-	Fri, 18 Dec 2026 13:49:14 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B41B982325;
+	Fri, 18 Dec 2026 13:49:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NRQSd51P15Fp; Fri, 18 Dec 2026 13:49:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EFF6E822BF
+ id lZJ2I6fQMIvt; Fri, 18 Dec 2026 13:49:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org F074C8231A
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797601754;
-	b=oCZQ2/PbKGOktgmW2tgcL60xjiuivgZt38lA/wFjQgGc98gftkkBKFbM3yC/D0/os6QW
-	 V4bWfxI1SLhmuT97bneOuf5ZsqTLWz9KmLeVkMu514pW8tOzmVQnfemaatvtmPDsMfN7k
-	 BbVqaxxjVoCBJO5Zw5dJm9urRbFntiM2+33T9jOXDW/jQsAx9pwhVh45B1TqAY6Mu7vVy
-	 SPvDsdJ2Pyb4eMvlaoi69DGdWwuk5BYLhNHlUIgpCQFTw9LDuxbSkPFL+7byqBCPwIzbk
-	 OEhLXIl+ZJgSaGn/H1Eg3iDuyRztrVbncUvveu2JrFn42R23hihy5Cy9DYOIyyMHEiQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797601756;
+	b=YG90wYW5lelGuJZqcPyENKTURrV5i7IA3axOyrPxTNm1OhDhcOgfEWd/tRtTbE91iM2p
+	 qQ0kUMtWE3hVoR08T9kwUPPnxy7IUk5elsr2rnhnG3QPQC78yDShD9YD7eBqgm3PEXiC0
+	 VOo9Wsqz21tM/n5KqTxf0O+X4IJKY5qNO3mpk1MOjHBY1hybg/sdDdEZjNsHwkbIi7hjd
+	 nqtSpZbhE9b6kBP9EKgWDst1IWGR8C5yaiJwOSE2EIPECxZZsGVAsT2ShJDsIwmmkkvJU
+	 sSrxsieFWgxgNR/ntmsgs36aalFqxjQfe1rU6qyCuy7Y8NGo5l71J4E5x6pDvmU2stw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601754;
+	c=relaxed/relaxed; t=1797601756;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,83 +32,83 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=cb/gU5AjvpAteU/M6NXXhZ6MmhwMLUDTlK0b8aDds2o=;
-	b=coz8f+bVjJTSDMaRLhtUpVkT1iw4iBxs4jaFsSLUCi0PtNuyTg8LgRIDavphgn8y3Wlf
-	 cboOvV/13R6Klbc/NsB98TBLaed7spcd9WGgtjbDmGpp68SXda4tCu3o5vCM3FOpdVTT/
-	 cQJJvQtCFYaUwS6LTa51pwfEC9RJXWdQLN90sGA1wfUSuSt9WiW5VqXF1rjExnknaILXz
-	 HRBkjMZLu87PeFBsfD7yo/G8uZ0IFxq6Ymrr8svp+9/NsdKYuHydrr5au7euJ/qImyu9q
-	 nE8QCgr34h3hxfiVbE5SnfUp1IRxXGUGCVYfC8qPlxqNLIhIo0BVWyEZNIVEDd7vi2w==
+	bh=fo+bAZ9RyFZV9Xp8xGgl5s8voRkqvcC8x7rXk6uV+oE=;
+	b=ckCijFs2SlH0GDL7tZ8t4XxKNqXv+gY10zhcN1Hu2uMpgqG87ZPlhRk5xCnJWyzNLK/j
+	 J5gSCZXdPuz73LAL+TKa7Hkx4pzcuHAfXiav87mHA0hutxoT8GcgMPWa+AG1Dpwzv/Dmx
+	 CA13Y7I36K+kd6FoDaH9jn1e4Uk7UvgwxtUVM+46jxNe3ip+wp7sgjamxMqT2tPzmzsRc
+	 BLbIPHpy9zCRwiMA4Im1mdx/xS90dJxijNmTMeImyCqZGNA3thbBeG7yj/TINWBf2Nr1D
+	 1NTfuOHu6iAn/Aamhq8V1AN1XmQuImV5ELetLgBnPRN1gCM39n9Gx+yDr/blUzYBYwA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=eMKyqLxh;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ccktNB5d;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797601754;
-	bh=cb/gU5AjvpAteU/M6NXXhZ6MmhwMLUDTlK0b8aDds2o=;
+	d=lists.u-boot-project.org; s=default; t=1797601756;
+	bh=fo+bAZ9RyFZV9Xp8xGgl5s8voRkqvcC8x7rXk6uV+oE=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KemdlTfmbwcBqr89Ox+38bMg7tFcE7Vl2ciVfAG17/T/rO1LJ9BhOS8wYdPyQ/LC9
-	 T4uHaR5G7FLgqMQBf0KJa/a+8490eKWegS9uA8duZR7JzLr9OFZWzXdGzIXXjweDjo
-	 OVOGf2oP+HsorHcv6gI9ZVN04ELUmyY98yzitg0IOkRDoAjVhjsYBeIFz0eT18IXZi
-	 1ebbcZpib/CQ/zQIwAK0QIVsZhIQndVTJDzsK7eg2j60HYHDqdIOQhTyamI5Z2hL+1
-	 lEd2551tJ9BE4mDSSuZNbAwu+oqCN5jqcUBh5JSREKO9++v9OTt86o/nKuZ9qigVN3
-	 9uGr0if8zB97g==
+	b=WDcppsYLOHfNW3mHmz4ASPRK4lHaR2unyZktVW6VwLS1EnbB2q4bv3wNBzLaSIiR8
+	 khVSbww+Ni20tONuGgqunsjfDHfzHNrQkId2lzFP/rel60hyFA3rc1qHaKrixeNXvj
+	 prRnfmZVXFqc+7zP0WdTWpisJNVoMk0fp/ykg4So8ZZexhfbYJuxX7ukdzGLMglypd
+	 1ozEKc0g/UzKmCNAUeYDnhMFoAnZGkMccD6l9C/us1089cnfLsDypye+Pnh8Weuydx
+	 3KhkjB9LHm0a9PPLNZf5pBT7YQ38C/sPJOMoDHmbWSF5vQpaIz8rdYxt0rW+Rn+OXv
+	 plEOdVWdRYJHg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EFF6E822BF;
-	Fri, 18 Dec 2026 13:49:13 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id F074C8231A;
+	Fri, 18 Dec 2026 13:49:15 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 98D75475
+ by lists1.osuosl.org (Postfix) with ESMTP id F300F1A6
  for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:49:10 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 8B060822C0
+ by smtp1.osuosl.org (Postfix) with ESMTP id D5D6B822D7
  for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:49:10 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id GDJK3Kd4myvJ for <u-boot@lists.u-boot-project.org>;
+ id EdfnRDP5PVSh for <u-boot@lists.u-boot-project.org>;
  Fri, 18 Dec 2026 13:49:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org A9C4A82204
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org AC9298222E
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip=148.251.105.195
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.251.105.195;
+ arc=none smtp.remote-ip="2a01:4f8:201:9162::2"
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a01:4f8:201:9162::2;
  helo=bali.collaboradmins.com; envelope-from=arnaud.ferraris@collabora.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=collabora.com
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=collabora.com header.i=@collabora.com
- header.a=rsa-sha256 header.s=mail header.b=eMKyqLxh
+ header.a=rsa-sha256 header.s=mail header.b=ccktNB5d
 Received: from bali.collaboradmins.com (bali.collaboradmins.com
- [148.251.105.195])
- by smtp1.osuosl.org (Postfix) with ESMTPS id A9C4A82204
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:49:08 +0000 (UTC)
+ [IPv6:2a01:4f8:201:9162::2])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AC9298222E
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:49:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
  s=mail; t=1797601746;
- bh=nQtQkhqq8DrdEpepGLF40rt6ATLDyVjprCzPKMRW+UQ=;
+ bh=1kSoscQHxsFB+a69qiuhGPX9vWlvewxDKQ7+IwhmfP0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
- b=eMKyqLxhuZK2IS9YzoGVBWNAPJyyC4KtfvrunBchzTWdnP9EHQ/7Uhe6rAwspqByW
- cSCg3hRDxzXl5Or+S7RwVP1/hgukQ31rFYLkImswxvHb9lCZVdLibuNVTWGwW/o5ej
- kTd31c6oF6TU+vk6G71OcQuIesVSi3ZAQfNT1EgZdLJakgZpAdlospaim9JeB6nSjW
- Dgj7tHu/54RaBmdeEzSb3NrYe4n8CUogm9hg7vc9istFtonBJeEctEwGqGwOrSq0v3
- LTC7HIUJtsUamTAjoYJkXLyzoZixoLxH7nSCd14QOxuOj1u4V2kPnbTudY2CYkgkNp
- kXunoshvr4hQQ==
+ b=ccktNB5dxlJ9zcajFui3ZB3BkJgvOGkmA9bzDEkYXd7wOicIDav9/8Biu+NspbdjH
+ K1Jdk0CPmcXeOc7rl8vYf/T+cw9+//uLNQb4/9EUmN0iMSsv8E5fc9iS3Q5FZf3eVi
+ 5bibdKgPBg7jIdcduGeW5bynUhN/Q2jzyTc+NiXXLRrMtFUwQp2wkaTy2isLE62FEF
+ y03Ol2oGhbHxEkeCY9AaIy2v+tCPK3aIVcLJxv33AZZ1sOGLo7dkmnloMHqj2AM9us
+ JlZM51HnCjxsPEuwQdDawbp/2eVABrOIQinWmId6F52T/RT0ILhYYLxW77HtK9LxUy
+ n8Z64R86GLd7Q==
 Received: from johnny.home (unknown [100.64.1.83])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
  (No client certificate requested) (Authenticated sender: aferraris)
- by bali.collaboradmins.com (Postfix) with ESMTPSA id 9E79117E1285;
- Fri, 18 Dec 2026 14:49:05 +0100 (CET)
+ by bali.collaboradmins.com (Postfix) with ESMTPSA id 5D98817E1591;
+ Fri, 18 Dec 2026 14:49:06 +0100 (CET)
 From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
-Date: Fri, 18 Dec 2026 14:48:52 +0100
-Subject: [PATCH v2 2/4] clk: mediatek: add support for mux with set/clr/upd
- and FENC
+Date: Fri, 18 Dec 2026 14:48:53 +0100
+Subject: [PATCH v2 3/4] clk: mediatek: add support for mux/gates with HW
+ voter and FENC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-mt8196-clk-v2-2-1b17d6d19586@collabora.com>
+Message-Id: <20261218-mt8196-clk-v2-3-1b17d6d19586@collabora.com>
 References: <20261218-mt8196-clk-v2-0-1b17d6d19586@collabora.com>
 In-Reply-To: <20261218-mt8196-clk-v2-0-1b17d6d19586@collabora.com>
 To: GSS_MTK_Uboot_upstream <GSS_MTK_Uboot_upstream@mediatek.com>, 
@@ -123,21 +123,21 @@ Cc: Lukasz Majewski <lukma@nabladev.com>,
  "irving.ch.lin" <irving-ch.lin@mediatek.com>, 
  Arnaud Ferraris <arnaud.ferraris@collabora.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3611;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9897;
  i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
- bh=nQtQkhqq8DrdEpepGLF40rt6ATLDyVjprCzPKMRW+UQ=;
- b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrJTnPukWfIIa3UNZvI2ys33OHeVrF1v3eogGJ2
- 2aNOi3PzWWJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCayU5zwAKCRDT67WWa7mR
- lkh8D/40ZfFqHfNY1S5sKXiWOahGvjSZeQlzIldllyV3Y+kTVl4HEX1Zd49F62UtqtgbGbwSqHQ
- IvxPxMsT5vrKtfH38cne5Y6YLRAIZ+RxMoRUGqAIvDhZn4scWXOgNlZpCVzqRvaSwUHVSeOlMFu
- Mph0POcDysYhw6gYqvRUl2NYkkRRMKvq3gloU0HIRul/QZ2aS24vx8yceIVLtdO6RD/Kdwwq9z+
- gJBemUhDJJp9OF10znaPPAS0HnjBdcevv9nreXc+N31V/DIBdeBqPXJ1rDpQ7zY/5WVIAkDLoSs
- 7esRET45nHCu39Qo9s9uyiDzqt5/3l8KwGd6P9jZODLps2PmClsKrd9KviXejuTUCh/zNxR3Rn5
- +miJrGbpf1WhrcpxzYdJ6xg4h32p9gj7OnoTyfiivZkx7tDgyqeu2s8MebRH1YL+jrPJT1TvHE9
- HQ2x9g+dUMXj/gZfo6gGZhp6nQZDeezKa5wFE0B2Dsm5AeloQe8GQrw7tDvD184QhdbLcQtx8Fg
- daYd5hzrFKyDMYWwhMEjXzOr347LpVmAhdWMnnUcqyis/WrWHGV54TYidxr17YI4Zm6XxR2VY92
- HiZ0feFJIWYR1FceD2m5U4Ua1IxUVAqWMZQcJ/+6nvesJvlt9qGEEMtrxzYR/PXutaCkMzBmTA+
- GSEMGJ0HLGjjhWQ==
+ bh=1kSoscQHxsFB+a69qiuhGPX9vWlvewxDKQ7+IwhmfP0=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrJTnPVPUJzG4vFFRiNOu3Oj6eBR+e2l5/L2PqF
+ rC/alNKRGqJAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCayU5zwAKCRDT67WWa7mR
+ luZ7D/0ddl9H1zr1e1tL0NM3BKTS1TrIyhKqALW47yOG8tYs7km+swweXOpWTjMu98E+P9RIi5v
+ EssLYeKiCPlEawKJl5jCVO3ZFHPyI5fLT3ykBHkknHhbFPY9pxXOyBsPxGzVjsBcGWywQsRm033
+ KJTIyD5htMe4p9uvHz5VpMDpufz3B0sCZpaB0aG8sYC68LQUoeC5phco0FHGBOi9t1kAhmj6mh6
+ HJW3XLcAHc0Bl8NjlyFdI5lGrRBuRc/cTWKQnvB+zdRHDHYvlqejeECVReNS1n/Frjx+V+oCfFN
+ u6K4cRI8Bfi4RZWOiuX2gnqyhYxzdyhWmduz7SoBclt4lxWR01cocrxJEgkWd+KFegb9SAux8ix
+ mBJw/4OhfxjwEy4aTPTbC9DpcSQWdAlPDuZ0cJldN095i4r1NDY/7GYYDEGd2jF/bkUiO0BAyrX
+ gXEGs38Bc5fwonq0ieaRo0onqu2hQY1DvkT86ZqYbvSvOAn1yDwRuCZangzz1eGgqdomWqze+RW
+ Xo54RUfY3H4vo/EqkPAzE5GfQEE+rxZHPW7x37nLD8LeofhLQ5hsC03m2HKB4KKaDCdqsyF/WRi
+ 3QlX49zFSnCymLBjjhgmI6vHM/zCFv5YvyKxk8V7BDK0xRKAeSx0jVAK60HXdUDuOywlEOk4dt1
+ c85ds4OPvh6hESA==
 X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
  fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -156,115 +156,305 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-MT8196 uses set/clr/upd registers for mux enable/disable control, along
-with a FENC bit to check the status. Add support for the FENC status
-logic to the mux enable operation, as well as a new
-MUX_FENC_CLR_SET_UPD_FLAGS() macro for defining such mux entries.
+MT8196 use a HW voter for mux gate enable/disable control, along with a
+FENC status bit to check the status. Voting is performed using
+set/clr/upd registers, with a status bit used to verify the vote state.
+
+Add new flags indicating muxes and gates that rely on voting via
+set/clr/upd regs, as well as the corresponding fields in `mtk_composite`
+and `mtk_gate`. Finally, introduce a MUX_HWV_FENC_CLR_SET_UPD_FLAGS()
+macro for defining such muxes.
 
 Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
 ---
- drivers/clk/mediatek/clk-mtk.c |  9 +++++++++
- drivers/clk/mediatek/clk-mtk.h | 21 +++++++++++++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
+ drivers/clk/mediatek/clk-mtk.c | 65 +++++++++++++++++++++++++++++++++++-------
+ drivers/clk/mediatek/clk-mtk.h | 41 +++++++++++++++++++-------
+ 2 files changed, 86 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/clk/mediatek/clk-mtk.c b/drivers/clk/mediatek/clk-mtk.c
-index 06eeadea460..04186ae0d63 100644
+index 04186ae0d63..f25dd46477f 100644
 --- a/drivers/clk/mediatek/clk-mtk.c
 +++ b/drivers/clk/mediatek/clk-mtk.c
-@@ -14,6 +14,7 @@
- #include <linux/bitops.h>
- #include <linux/delay.h>
+@@ -16,6 +16,7 @@
  #include <linux/err.h>
-+#include <linux/iopoll.h>
+ #include <linux/iopoll.h>
  #include <linux/string.h>
++#include <syscon.h>
  
  #include "clk-mtk.h"
-@@ -36,6 +37,8 @@
- #define SCP_AXICK_DCM_DIS_EN		BIT(0)
+ 
+@@ -38,6 +39,7 @@
  #define SCP_AXICK_26M_SEL_EN		BIT(4)
  
-+#define MTK_WAIT_FENC_DONE_US		30
-+
+ #define MTK_WAIT_FENC_DONE_US		30
++#define MTK_WAIT_HWV_DONE_US		30
+ 
  static bool mtk_clk_tree_type_is_provider(enum mtk_clk_tree_type type)
  {
- 	return type != MTK_CLK_TREE_NONE && type < MTK_CLK_TREE_NUM_TYPES;
-@@ -897,6 +900,12 @@ static int mtk_clk_mux_enable(void __iomem *base,
- 		       base + CLK_SCP_CFG1);
- 	}
- 
-+	if (mux->flags & CLK_MUX_FENC) {
-+		return readl_poll_sleep_timeout(base + mux->fenc_sta_mon_ofs,
-+						val, val & BIT(mux->fenc_shift),
-+						1, MTK_WAIT_FENC_DONE_US);
-+	}
-+
+@@ -194,9 +196,10 @@ static int mtk_clk_of_xlate(struct clk *clk, struct ofnode_phandle_args *args)
  	return 0;
  }
  
+-static int mtk_gate_enable(void __iomem *base, const struct mtk_gate *gate)
++static int mtk_gate_enable(void __iomem *base, struct regmap *hwv,
++			   const struct mtk_gate *gate)
+ {
+-	u32 bit = BIT(gate->shift);
++	u32 val, bit = BIT(gate->shift);
+ 
+ 	switch (gate->flags & CLK_GATE_MASK) {
+ 	case CLK_GATE_SETCLR:
+@@ -211,6 +214,12 @@ static int mtk_gate_enable(void __iomem *base, const struct mtk_gate *gate)
+ 	case CLK_GATE_NO_SETCLR_INV:
+ 		clrsetbits_le32(base + gate->regs->sta_ofs, bit, bit);
+ 		break;
++	case CLK_GATE_HWV:
++		regmap_write(hwv, gate->hwv_regs->set_ofs, bit);
++
++		return regmap_read_poll_timeout(hwv, gate->hwv_regs->sta_ofs,
++						val, val & bit,
++						1, MTK_WAIT_HWV_DONE_US);
+ 
+ 	default:
+ 		return -EINVAL;
+@@ -219,9 +228,10 @@ static int mtk_gate_enable(void __iomem *base, const struct mtk_gate *gate)
+ 	return 0;
+ }
+ 
+-static int mtk_gate_disable(void __iomem *base, const struct mtk_gate *gate)
++static int mtk_gate_disable(void __iomem *base, struct regmap *hwv,
++			    const struct mtk_gate *gate)
+ {
+-	u32 bit = BIT(gate->shift);
++	u32 val, bit = BIT(gate->shift);
+ 
+ 	switch (gate->flags & CLK_GATE_MASK) {
+ 	case CLK_GATE_SETCLR:
+@@ -236,6 +246,12 @@ static int mtk_gate_disable(void __iomem *base, const struct mtk_gate *gate)
+ 	case CLK_GATE_NO_SETCLR_INV:
+ 		clrsetbits_le32(base + gate->regs->sta_ofs, bit, 0);
+ 		break;
++	case CLK_GATE_HWV:
++		regmap_write(hwv, gate->hwv_regs->clr_ofs, bit);
++
++		return regmap_read_poll_timeout(hwv, gate->hwv_regs->sta_ofs,
++						val, val & bit,
++						1, MTK_WAIT_HWV_DONE_US);
+ 
+ 	default:
+ 		return -EINVAL;
+@@ -875,10 +891,11 @@ static ulong mtk_clk_set_rate(struct clk *clk, ulong rate)
+ 	return mtk_clk_rate_request(clk, rate, true);
+ }
+ 
+-static int mtk_clk_mux_enable(void __iomem *base,
++static int mtk_clk_mux_enable(void __iomem *base, struct regmap *hwv,
+ 			      const struct mtk_composite *mux)
+ {
+ 	u32 val;
++	int ret;
+ 
+ 	if (mux->gate_shift < 0)
+ 		return 0;
+@@ -887,6 +904,17 @@ static int mtk_clk_mux_enable(void __iomem *base,
+ 	if (mux->flags & CLK_MUX_SETCLR_UPD) {
+ 		val = BIT(mux->gate_shift);
+ 		writel(val, base + mux->mux_clr_reg);
++	} else if (mux->flags & CLK_MUX_HWV) {
++		if (!hwv)
++			return -ENODEV;
++
++		regmap_write(hwv, mux->hwv_set_ofs, BIT(mux->gate_shift));
++
++		ret = regmap_read_poll_timeout(hwv, mux->hwv_sta_ofs,
++					       val, val & BIT(mux->gate_shift),
++					       1, MTK_WAIT_HWV_DONE_US);
++		if (ret)
++			return ret;
+ 	} else {
+ 		val = readl(base + mux->gate_reg);
+ 		val &= ~BIT(mux->gate_shift);
+@@ -909,10 +937,11 @@ static int mtk_clk_mux_enable(void __iomem *base,
+ 	return 0;
+ }
+ 
+-static int mtk_clk_mux_disable(void __iomem *base,
++static int mtk_clk_mux_disable(void __iomem *base, struct regmap *hwv,
+ 			       const struct mtk_composite *mux)
+ {
+ 	u32 val;
++	int ret;
+ 
+ 	if (mux->gate_shift < 0)
+ 		return 0;
+@@ -921,6 +950,17 @@ static int mtk_clk_mux_disable(void __iomem *base,
+ 	if (mux->flags & CLK_MUX_SETCLR_UPD) {
+ 		val = BIT(mux->gate_shift);
+ 		writel(val, base + mux->mux_set_reg);
++	} else if (mux->flags & CLK_MUX_HWV) {
++		if (!hwv)
++			return -ENODEV;
++
++		regmap_write(hwv, mux->hwv_clr_ofs, BIT(mux->gate_shift));
++
++		ret = regmap_read_poll_timeout(hwv, mux->hwv_sta_ofs,
++					       val, val & BIT(mux->gate_shift),
++					       1, MTK_WAIT_HWV_DONE_US);
++		if (ret)
++			return ret;
+ 	} else {
+ 		val = readl(base + mux->gate_reg);
+ 		val |= BIT(mux->gate_shift);
+@@ -939,11 +979,11 @@ static int mtk_clk_enable(struct clk *clk)
+ 		return mtk_pll_enable(priv->base, &tree->plls[clk->id]);
+ 
+ 	if (mtk_clk_id_is_mux(tree, clk->id))
+-		return mtk_clk_mux_enable(priv->base,
++		return mtk_clk_mux_enable(priv->base, priv->hwv,
+ 					  &tree->muxes[clk->id - tree->muxes_offs]);
+ 
+ 	if (mtk_clk_id_is_gate(tree, clk->id))
+-		return mtk_gate_enable(priv->base,
++		return mtk_gate_enable(priv->base, priv->hwv,
+ 				       &tree->gates[clk->id - tree->gates_offs]);
+ 
+ 	return 0;
+@@ -958,11 +998,11 @@ static int mtk_clk_disable(struct clk *clk)
+ 		return mtk_pll_disable(priv->base, &tree->plls[clk->id]);
+ 
+ 	if (mtk_clk_id_is_mux(tree, clk->id))
+-		return mtk_clk_mux_disable(priv->base,
++		return mtk_clk_mux_disable(priv->base, priv->hwv,
+ 					   &tree->muxes[clk->id - tree->muxes_offs]);
+ 
+ 	if (mtk_clk_id_is_gate(tree, clk->id))
+-		return mtk_gate_disable(priv->base,
++		return mtk_gate_disable(priv->base, priv->hwv,
+ 					&tree->gates[clk->id - tree->gates_offs]);
+ 
+ 	return 0;
+@@ -1070,6 +1110,11 @@ int mtk_clk_probe(struct udevice *dev)
+ 	if (!priv->base)
+ 		return -ENOENT;
+ 
++	/* Get optional Hardware Voter address, present only on a few SoCs */
++	priv->hwv = syscon_regmap_lookup_by_phandle(dev, "mediatek,hardware-voter");
++	if (IS_ERR(priv->hwv))
++		priv->hwv = NULL;
++
+ 	priv->tree = tree;
+ 
+ 	return 0;
 diff --git a/drivers/clk/mediatek/clk-mtk.h b/drivers/clk/mediatek/clk-mtk.h
-index 2053b7a2245..2a4333ca6a8 100644
+index 2a4333ca6a8..f514e5a0511 100644
 --- a/drivers/clk/mediatek/clk-mtk.h
 +++ b/drivers/clk/mediatek/clk-mtk.h
-@@ -19,6 +19,7 @@
+@@ -9,6 +9,7 @@
  
+ #include <linux/bitops.h>
+ #include <linux/kernel.h>
++#include <regmap.h>
+ 
+ #define MHZ				(1000 * 1000)
+ 
+@@ -20,18 +21,20 @@
  #define CLK_MUX_DOMAIN_SCPSYS		BIT(0)
  #define CLK_MUX_SETCLR_UPD		BIT(1)
-+#define CLK_MUX_FENC			BIT(2)
+ #define CLK_MUX_FENC			BIT(2)
++#define CLK_MUX_HWV			BIT(3)
  
  #define CLK_GATE_SETCLR			BIT(0)
  #define CLK_GATE_SETCLR_INV		BIT(1)
-@@ -155,10 +156,12 @@ struct mtk_composite {
+ #define CLK_GATE_NO_SETCLR		BIT(2)
+ #define CLK_GATE_NO_SETCLR_INV		BIT(3)
+-#define CLK_GATE_MASK			GENMASK(3, 0)
++#define CLK_GATE_HWV			BIT(4)
++#define CLK_GATE_MASK			GENMASK(4, 0)
+ 
+-#define CLK_PARENT_APMIXED		BIT(4)
+-#define CLK_PARENT_TOPCKGEN		BIT(5)
+-#define CLK_PARENT_INFRASYS		BIT(6)
+-#define CLK_PARENT_EXT			BIT(7)
+-#define CLK_PARENT_MASK			GENMASK(7, 4)
++#define CLK_PARENT_APMIXED		BIT(5)
++#define CLK_PARENT_TOPCKGEN		BIT(6)
++#define CLK_PARENT_INFRASYS		BIT(7)
++#define CLK_PARENT_EXT			BIT(8)
++#define CLK_PARENT_MASK			GENMASK(8, 5)
+ 
+ #define ETHSYS_HIFSYS_RST_CTRL_OFS	0x34
+ 
+@@ -156,6 +159,9 @@ struct mtk_composite {
  	u32 mux_set_reg;
  	u32 mux_clr_reg;
  	u32 upd_reg;
-+	u32 fenc_sta_mon_ofs;
++	u32 hwv_set_ofs;
++	u32 hwv_clr_ofs;
++	u32 hwv_sta_ofs;
+ 	u32 fenc_sta_mon_ofs;
  	u32 gate_reg;
  	u32 mux_mask;
- 	signed char mux_shift;
- 	signed char upd_shift;
-+	signed char fenc_shift;
- 	signed char gate_shift;
- 	signed char num_parents;
- 	u16 flags;
-@@ -193,24 +196,34 @@ struct mtk_composite {
+@@ -196,27 +202,40 @@ struct mtk_composite {
  #define MUX(_id, _parents, _reg, _shift, _width)			\
  	MUX_FLAGS(_id, _parents, _reg, _shift, _width, 0)
  
--#define MUX_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,\
-+#define MUX_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,\
- 			_mux_clr_ofs, _shift, _width, _gate,		\
--			_upd_ofs, _upd, _flags) {			\
-+			_upd_ofs, _upd, _fenc_sta_mon_ofs, _fenc_shift,	\
-+			_flags) {					\
+-#define MUX_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,\
+-			_mux_clr_ofs, _shift, _width, _gate,		\
+-			_upd_ofs, _upd, _fenc_sta_mon_ofs, _fenc_shift,	\
++#define MUX_HWV_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs,		\
++			_mux_set_ofs, _mux_clr_ofs, _hwv_sta_ofs,	\
++			_hwv_set_ofs, _hwv_clr_ofs, _shift, _width,	\
++			_gate, _upd_ofs, _upd, _fenc_ofs, _fenc_shift,	\
+ 			_flags) {					\
  		.id = _id,						\
  		.mux_reg = _mux_ofs,					\
--		.mux_set_reg = _mux_set_ofs,			\
--		.mux_clr_reg = _mux_clr_ofs,			\
-+		.mux_set_reg = _mux_set_ofs,				\
-+		.mux_clr_reg = _mux_clr_ofs,				\
+ 		.mux_set_reg = _mux_set_ofs,				\
+ 		.mux_clr_reg = _mux_clr_ofs,				\
++		.hwv_sta_ofs = _hwv_sta_ofs,				\
++		.hwv_set_ofs = _hwv_set_ofs,				\
++		.hwv_clr_ofs = _hwv_clr_ofs,				\
  		.upd_reg = _upd_ofs,					\
  		.upd_shift = _upd,					\
  		.mux_shift = _shift,					\
  		.mux_mask = BIT(_width) - 1,				\
  		.gate_reg = _mux_ofs,					\
  		.gate_shift = _gate,					\
-+		.fenc_sta_mon_ofs = _fenc_sta_mon_ofs,			\
-+		.fenc_shift = _fenc_shift,				\
+-		.fenc_sta_mon_ofs = _fenc_sta_mon_ofs,			\
++		.fenc_sta_mon_ofs = _fenc_ofs,				\
+ 		.fenc_shift = _fenc_shift,				\
  		.parent = _parents,					\
  		.num_parents = ARRAY_SIZE(_parents),			\
  		.flags = _flags,					\
  	}
  
-+#define MUX_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,	\
-+			_mux_clr_ofs, _shift, _width, _gate,		\
-+			_upd_ofs, _upd, _flags)				\
-+	MUX_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,\
-+			_mux_clr_ofs, _shift, _width, _gate,		\
-+			_upd_ofs, _upd, 0, 0, _flags)
++#define MUX_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs,		\
++			_mux_set_ofs, _mux_clr_ofs, _shift, _width,	\
++			_gate, _upd_ofs, _upd, _fenc_ofs, _fenc_shift,	\
++			_flags)						\
++	MUX_HWV_FENC_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs,		\
++			_mux_set_ofs, _mux_clr_ofs, 0, 0, 0, _shift,	\
++			_width, _gate, _upd_ofs, _upd,			\
++			_fenc_ofs, _fenc_shift, _flags)
 +
- struct mtk_gate_regs {
- 	u32 sta_ofs;
- 	u32 clr_ofs;
+ #define MUX_CLR_SET_UPD_FLAGS(_id, _parents, _mux_ofs, _mux_set_ofs,	\
+ 			_mux_clr_ofs, _shift, _width, _gate,		\
+ 			_upd_ofs, _upd, _flags)				\
+@@ -243,6 +262,7 @@ struct mtk_gate {
+ 	const int id;
+ 	const int parent;
+ 	const struct mtk_gate_regs *regs;
++	const struct mtk_gate_regs *hwv_regs;
+ 	int shift;
+ 	u32 flags;
+ };
+@@ -319,6 +339,7 @@ struct mtk_clk_tree {
+ 
+ struct mtk_clk_priv {
+ 	void __iomem *base;
++	struct regmap *hwv;
+ 	const struct mtk_clk_tree *tree;
+ };
+ 
 
 -- 
 2.53.0
