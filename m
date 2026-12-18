@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2689C606A32D
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 14:19:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAEFD606A32D
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 14:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Q4owNJAV
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NTDmWPa+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 00C468232C;
-	Fri, 18 Dec 2026 14:19:30 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B4A5782337;
+	Fri, 18 Dec 2026 14:19:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fTlF6eNpTMOe; Fri, 18 Dec 2026 14:19:27 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 25E928231C
+ id ENyVG37lknbl; Fri, 18 Dec 2026 14:19:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 44C8B82329
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603567;
-	b=cBhq0jRKAFM48pHvCxU2idbpztFE9mVxQPYChU8tc0Kv2S8qXI5gXjh1jBftERRTlrlC
-	 qQ0KlvKuIGCBnjjwUnEzA5F/89Vc0ToNRr+dC7PbyNaYVNSgRIrd++7B6ZuRiwov0Yrlo
-	 3BNdEu4A6CRgByKwcnZFYB1W+lm7uzQqQlZdWoMTogYiN+ZeT+VhBm/PByJX4++6FHOHe
-	 Md+MAouHIHexc1DtW3ujC6uiml/1X+SGU5kQJj/DC6GmAmlU00Zcz0HGxEfe+V4QE/dHh
-	 RE+eveUaTM0vAhs9sWKCybn7i1FqlGs52gd37txLuBgh21q6I4LvBoEuZc4EIM5p1ug==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603569;
+	b=gNccW3YLIFyq74UHy6l0dl/cK8/+FI4B9jw2kABCc22UqS3aSH7jMS2MaLTJQJRmb5v8
+	 apMM4/EOQnmZU273Z5m/7kGBFXe+Ml8Q+SjFtYM3tigx87eOLrw+R0vsYPOrPriY1ncO7
+	 SqdxF+Nsks+yJQ/48CmERa+DdpKfqaCZKqE69navdZ0DhU2wwh4W/1p7sV21pEgiy7ivr
+	 EQuQ9kNCI6U4byUFCtsRsZxuAXLPzC9BvNIt6O1DfVjfvLKKzYUcYj1aWQNrZt1jnXmWt
+	 6e0IUV/0Jad2bnd7Yc336STcRLX3VIpr6SGbC63mg6EaLf3OTmk4XEa3BQfALoCZpzw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797603567;
+	c=relaxed/relaxed; t=1797603569;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:From:
@@ -30,53 +30,53 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=DYowtl9BMKklcyYMc10vu88MkJP6YGECqN9EKqJoQ/U=;
-	b=HcBglNkwnmvgSotkt1dkrGnrh9mxgLIeEGPx1KVtSmx8wCDuP8Oatq3QNU2zwfqOnKUz
-	 yUJQc6zkFr8rzauxW1JXjml+cOQkQ6JvkIK2K88ap6+l6wyFto9uQJPepsnXc30r0CWgv
-	 cAI8gX7lasxKwvTLaXa2cZR2V5PhP6xsSnhoYEMtgbHmCSTCRMw+/0inSqRqlf0zQTM7W
-	 y9e+8EpiLn1lucAcqPl9e9oNZlt0kTsUh8p2WLs0Rx+/YZGYfNxjgM5kwa94AEou4eGZj
-	 7W0avBuKRoIqian1QVKuqED9dyfhvEtCFX/DcrkRUsti/rIk6EpKfawZrQ6tzjDl9ug==
+	bh=4bZGFkxsOCILodl3G/4UTm1KMfwLI+dgaXAB15yfoOs=;
+	b=V6FDGDwJ1AYajKjq51GWaqF18LfPbVobKu/BJLFAcrJNM4bwmSwBUYn9c+4WKvjzZLZZ
+	 99E9AG5Hy7vy4ts9y0bgMhemY1Fx3cYXqBp0lK4lOpcORFNmJkqJIxpURR5p24FmLOE4i
+	 tLbXQ6+3xGVP+9589gVJien0buDQO6GjKEmQkKX24obFbaR87svl9SUDbNvf/cE9D1C+y
+	 OfiHbtB/poCavhJzueKn0grD+ueS/igFlqWdbSze5xpnaidvQEKvsi4zgGc0M8hqnFUIi
+	 eVLnAPoBjAGcrgLj65zQ0tUMD4e1FvWY4l4VffUuprrz7ZapPiKwuxORzP/blRZjngw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797603567;
-	bh=DYowtl9BMKklcyYMc10vu88MkJP6YGECqN9EKqJoQ/U=;
+	d=lists.u-boot-project.org; s=default; t=1797603569;
+	bh=4bZGFkxsOCILodl3G/4UTm1KMfwLI+dgaXAB15yfoOs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Q4owNJAVDOh6q7RzCK4BHkuzoQz6YaupfslzDc5MjMGowsKJRMJVXuoAyqkb15PzY
-	 WvZPkhVsERMhZIiTS1nCMwnuBQvbcktPWogQHBEP7qL0Myro3QKWr1j2uVOLXjOvi1
-	 7XzKq1k01JO4FwgzzQlb9ceccVYtE1Y/dOBqc1HUD5Trjk8t6fVLDe2lKGFaRY7itF
-	 9sX9hqFUVtjHkKdh8JNJXy9TaXhzuaAZrXiThLjlOB0Y47i70D7LCDAdZfSTaOeFpb
-	 Klq628pIMoq+LgErfvtYylNI0dyNXmr4SEm5MvWJew8sJ/uoQIPqOY44td1H3Dcpav
-	 eBJPzBQRml/fw==
+	b=NTDmWPa+iHLohVb1jz2/YTzk4b4/0oZV2FxI7WeRLAG8xZvBMKIQvaInYw8ObRWcK
+	 QYDncRzu14oEF65Zb6XsrquacuVhm2W1A6Gvgjvyb+rCF//zH+XeH7/APs2cyWuD15
+	 ZGIbIe6kqsWrYDVwSrsVL+hyQ0mPfv0DHrdNXYFB/FqCSLuh43gZnZGlvDuR6hsBq2
+	 TwgD8Jxbd60AIh9TCbTJrF37K9ABXxXkeFFy+ukNcZSeMn+RO5f0CoAGFWsk/qKqiF
+	 gsk5uGkM/9R38STZnKckkyjAkuSJajWEi2QDmHxt3q6QbQDoFTIqJgnNtfHrqOx9z0
+	 64szVxOGHWS/w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 25E928231C;
-	Fri, 18 Dec 2026 14:19:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 44C8B82329;
+	Fri, 18 Dec 2026 14:19:29 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D3D9B25C
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:11 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 53CE225C
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BA08A60833
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:11 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 3AB4D6071A
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ph_-Ogo9RRNA for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 13:56:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 05E416071A
+ id 5WC-1x67LXav for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 13:56:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 34378606F3
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=46.4.11.11
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=46.4.11.11;
  helo=nbd.name; envelope-from=john@phrozen.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=none (p=none dis=none) header.from=phrozen.org
 Received: from nbd.name (nbd.name [46.4.11.11])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 05E416071A
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:10 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 34378606F3
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:11 +0000 (UTC)
 Received: from [2a04:4540:1403:8cfc:d688:c316:b1ca:69e2] (helo=bertha10..)
  by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (Exim 4.96) (envelope-from <john@phrozen.org>) id 1xeY1L-00ASNf-32;
+ (Exim 4.96) (envelope-from <john@phrozen.org>) id 1xeY1M-00ASNf-2F;
  Fri, 18 Dec 2026 14:29:16 +0100
 From: John Crispin <john@phrozen.org>
 To: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
@@ -115,9 +115,9 @@ Cc: Adam Ford <aford173@gmail.com>, Alexey Charkov <alchark@flipper.net>,
  Tomas Paukrt <tomaspaukrt@email.cz>, u-boot@lists.u-boot-project.org,
  Yao Zi <me@ziyao.cc>, Yixun Lan <dlan@kernel.org>,
  Zhuxu Ran <zhuxu_ran@zohomail.com>
-Subject: [PATCH 14/16] arm: dvf99: add an SPL
-Date: Fri, 18 Dec 2026 14:28:57 +0100
-Message-Id: <20261218132859.1113365-15-john@phrozen.org>
+Subject: [PATCH 15/16] board: grandstream: add the HT813
+Date: Fri, 18 Dec 2026 14:28:58 +0100
+Message-Id: <20261218132859.1113365-16-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218132859.1113365-1-john@phrozen.org>
 References: <20261218132859.1113365-1-john@phrozen.org>
@@ -141,703 +141,398 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mask ROM loads a first stage of up to 16 KiB to the on-chip RAM
-at 0x08000000. It passes a table of ROM functions in r1 and the boot
-selector in r2. Add an SPL for that stage.
+The Grandstream HT813 is an analogue telephone adapter with a DSP
+Group DVF99, 32 MiB of SDR SDRAM, 16 MiB of SPI NOR flash and an
+RTL8304MB switch.
 
-board_init_f() sets up the regulators, the PLLs, the UART and the SDR
-SDRAM. The board supplies the core voltage, the PLL factors and the
-SDRAM values in a structure. The SPL framework then loads U-Boot
-through one of two load methods: the read function of the mask ROM,
-or the XMODEM receiver of the mask ROM. The boot order is flash, then
-XMODEM. If the mask ROM started from the UART, the SPL uses XMODEM
-only.
+Add the device tree, the SPL values of the board (core voltage, PLL
+factors, SDRAM geometry) and the default environment. binman writes
+the two images that the mask ROM and the SPL load: u-boot-spl-dspg.bin
+for flash offset 0 and u-boot-dspg.bin for flash offset 0x20000.
 
-The SPL has no driver model, to stay small: the binary of the first
-board is 4784 bytes.
+The boot command reads a FIT image from flash offset 0x60000. The
+board has 32 MiB of RAM, a U-Boot partition of 256 KiB and no block
+device, so standard boot is off.
 
-The register sequences follow Bootastic, the first stage of the
-vendor (GPL-2.0-or-later, DSPG Technologies GmbH). The source has no
-release tag; its Makefile names the version "master".
+The partitions "factory" and "nvram" hold data of the vendor firmware
+and stay in place.
 
 Signed-off-by: John Crispin <john@phrozen.org>
 ---
- arch/arm/mach-dvf99/Kconfig            |  10 +
- arch/arm/mach-dvf99/Makefile           |   5 +-
- arch/arm/mach-dvf99/boot_params.S      |  14 +
- arch/arm/mach-dvf99/include/mach/spl.h |  41 ++
- arch/arm/mach-dvf99/spl.c              | 539 +++++++++++++++++++++++++
- common/spl/Kconfig                     |   2 +
- 6 files changed, 610 insertions(+), 1 deletion(-)
- create mode 100644 arch/arm/mach-dvf99/boot_params.S
- create mode 100644 arch/arm/mach-dvf99/include/mach/spl.h
- create mode 100644 arch/arm/mach-dvf99/spl.c
+ arch/arm/dts/Makefile                         |  2 +
+ .../dts/dvf99-grandstream-ht813-u-boot.dtsi   | 51 ++++++++++++
+ arch/arm/dts/dvf99-grandstream-ht813.dts      | 80 +++++++++++++++++++
+ arch/arm/mach-dvf99/Kconfig                   | 13 +++
+ board/grandstream/ht813/Kconfig               | 12 +++
+ board/grandstream/ht813/MAINTAINERS           |  8 ++
+ board/grandstream/ht813/Makefile              |  7 ++
+ board/grandstream/ht813/ht813.c               | 11 +++
+ board/grandstream/ht813/ht813.env             |  4 +
+ board/grandstream/ht813/spl.c                 | 16 ++++
+ configs/grandstream_ht813_defconfig           | 49 ++++++++++++
+ include/configs/ht813.h                       | 11 +++
+ 12 files changed, 264 insertions(+)
+ create mode 100644 arch/arm/dts/dvf99-grandstream-ht813-u-boot.dtsi
+ create mode 100644 arch/arm/dts/dvf99-grandstream-ht813.dts
+ create mode 100644 board/grandstream/ht813/Kconfig
+ create mode 100644 board/grandstream/ht813/MAINTAINERS
+ create mode 100644 board/grandstream/ht813/Makefile
+ create mode 100644 board/grandstream/ht813/ht813.c
+ create mode 100644 board/grandstream/ht813/ht813.env
+ create mode 100644 board/grandstream/ht813/spl.c
+ create mode 100644 configs/grandstream_ht813_defconfig
+ create mode 100644 include/configs/ht813.h
 
+diff --git a/arch/arm/dts/Makefile b/arch/arm/dts/Makefile
+index 3279c168e74..4925c39fb32 100644
+--- a/arch/arm/dts/Makefile
++++ b/arch/arm/dts/Makefile
+@@ -1110,6 +1110,8 @@ dtb-$(CONFIG_TARGET_PRESIDIO_ASIC) += ca-presidio-engboard.dtb
+ 
+ dtb-$(CONFIG_TARGET_GXP) += hpe-bmc-dl360gen10.dts
+ 
++dtb-$(CONFIG_ARCH_DVF99) += dvf99-grandstream-ht813.dtb
++
+ dtb-$(CONFIG_TARGET_IMX8MM_CL_IOT_GATE) += imx8mm-cl-iot-gate.dtb \
+ 					imx8mm-cl-iot-gate-ied.dtbo \
+ 					imx8mm-cl-iot-gate-ied-adc0.dtbo \
+diff --git a/arch/arm/dts/dvf99-grandstream-ht813-u-boot.dtsi b/arch/arm/dts/dvf99-grandstream-ht813-u-boot.dtsi
+new file mode 100644
+index 00000000000..0940a8841fb
+--- /dev/null
++++ b/arch/arm/dts/dvf99-grandstream-ht813-u-boot.dtsi
+@@ -0,0 +1,51 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/*
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++#include <linux/stringify.h>
++
++/ {
++	binman {
++		multiple-images;
++
++		spl {
++			filename = "u-boot-spl-dspg.bin";
++
++			mkimage {
++				args = "-T", "dspgimage";
++
++				u-boot-spl {
++				};
++			};
++		};
++
++		u-boot {
++			filename = "u-boot-dspg.bin";
++
++			mkimage {
++				args = "-T", "dspgimage",
++				       "-a", __stringify(CONFIG_TEXT_BASE);
++
++				u-boot {
++				};
++			};
++		};
++	};
++
++	soc {
++		bootph-all;
++	};
++};
++
++&cmu {
++	bootph-all;
++};
++
++&timer {
++	bootph-all;
++};
++
++&uart1 {
++	bootph-all;
++};
+diff --git a/arch/arm/dts/dvf99-grandstream-ht813.dts b/arch/arm/dts/dvf99-grandstream-ht813.dts
+new file mode 100644
+index 00000000000..5b27155c78a
+--- /dev/null
++++ b/arch/arm/dts/dvf99-grandstream-ht813.dts
+@@ -0,0 +1,80 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR MIT)
++/*
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
++
++/dts-v1/;
++
++#include "dvf99.dtsi"
++
++/ {
++	model = "Grandstream HT813";
++	compatible = "grandstream,ht813", "dspg,dvf99";
++
++	aliases {
++		serial0 = &uart1;
++	};
++
++	chosen {
++		stdout-path = "serial0:115200n8";
++	};
++
++	memory@c8000000 {
++		device_type = "memory";
++		reg = <0xc8000000 0x02000000>;
++	};
++};
++
++&uart1 {
++	status = "okay";
++};
++
++&qspi {
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <50000000>;
++
++		partitions {
++			compatible = "fixed-partitions";
++			#address-cells = <1>;
++			#size-cells = <1>;
++
++			partition@0 {
++				label = "spl";
++				reg = <0x000000 0x004000>;
++				read-only;
++			};
++
++			partition@4000 {
++				label = "factory";
++				reg = <0x004000 0x00c000>;
++				read-only;
++			};
++
++			partition@10000 {
++				label = "nvram";
++				reg = <0x010000 0x010000>;
++				read-only;
++			};
++
++			partition@20000 {
++				label = "u-boot";
++				reg = <0x020000 0x040000>;
++				read-only;
++			};
++
++			partition@60000 {
++				label = "firmware";
++				reg = <0x060000 0xf5e000>;
++			};
++
++			partition@fbe000 {
++				label = "u-boot-env";
++				reg = <0xfbe000 0x002000>;
++			};
++		};
++	};
++};
 diff --git a/arch/arm/mach-dvf99/Kconfig b/arch/arm/mach-dvf99/Kconfig
-index c89aa17fadf..20189f01c46 100644
+index 20189f01c46..9f9b63036ed 100644
 --- a/arch/arm/mach-dvf99/Kconfig
 +++ b/arch/arm/mach-dvf99/Kconfig
-@@ -6,4 +6,14 @@ config SYS_SOC
- config CUSTOM_SYS_INIT_SP_ADDR
- 	default 0x08010000
+@@ -1,5 +1,16 @@
+ if ARCH_DVF99
  
-+config DVF99_SPL_LOADER_OFFSET
-+	hex "Offset of the U-Boot image on the boot device"
-+	depends on SPL
-+	default 0x20000
++choice
++	prompt "DVF99 board select"
++
++config TARGET_GRANDSTREAM_HT813
++	bool "Grandstream HT813"
 +	help
-+	  Offset of the DSPG image header of U-Boot on the boot device. The
-+	  SPL reads the header through the mask ROM and loads U-Boot to the
-+	  address that the header names. If the image is not valid, the SPL
-+	  waits for an image on XMODEM.
++	  Analogue telephone adapter with one FXS port, one FXO port,
++	  32 MiB of SDRAM, 16 MiB of SPI NOR flash and an RTL8304MB switch.
++
++endchoice
++
+ config SYS_SOC
+ 	default "dvf99"
+ 
+@@ -16,4 +27,6 @@ config DVF99_SPL_LOADER_OFFSET
+ 	  address that the header names. If the image is not valid, the SPL
+ 	  waits for an image on XMODEM.
+ 
++source "board/grandstream/ht813/Kconfig"
 +
  endif
-diff --git a/arch/arm/mach-dvf99/Makefile b/arch/arm/mach-dvf99/Makefile
-index 6c438d0ad7c..40113f0aac4 100644
---- a/arch/arm/mach-dvf99/Makefile
-+++ b/arch/arm/mach-dvf99/Makefile
-@@ -1,5 +1,8 @@
- # SPDX-License-Identifier: GPL-2.0+
- 
--ifndef CONFIG_XPL_BUILD
+diff --git a/board/grandstream/ht813/Kconfig b/board/grandstream/ht813/Kconfig
+new file mode 100644
+index 00000000000..5935bae86ab
+--- /dev/null
++++ b/board/grandstream/ht813/Kconfig
+@@ -0,0 +1,12 @@
++if TARGET_GRANDSTREAM_HT813
++
++config SYS_BOARD
++	default "ht813"
++
++config SYS_VENDOR
++	default "grandstream"
++
++config SYS_CONFIG_NAME
++	default "ht813"
++
++endif
+diff --git a/board/grandstream/ht813/MAINTAINERS b/board/grandstream/ht813/MAINTAINERS
+new file mode 100644
+index 00000000000..86109c472f7
+--- /dev/null
++++ b/board/grandstream/ht813/MAINTAINERS
+@@ -0,0 +1,8 @@
++GRANDSTREAM HT813
++M:	John Crispin <john@phrozen.org>
++S:	Maintained
++F:	arch/arm/dts/dvf99-grandstream-ht813*
++F:	board/grandstream/ht813/
++F:	configs/grandstream_ht813_defconfig
++F:	doc/board/grandstream/
++F:	include/configs/ht813.h
+diff --git a/board/grandstream/ht813/Makefile b/board/grandstream/ht813/Makefile
+new file mode 100644
+index 00000000000..50644f85c89
+--- /dev/null
++++ b/board/grandstream/ht813/Makefile
+@@ -0,0 +1,7 @@
++# SPDX-License-Identifier: GPL-2.0+
++
 +ifdef CONFIG_XPL_BUILD
-+obj-y += boot_params.o
 +obj-y += spl.o
 +else
- obj-y += cpu.o
- endif
-diff --git a/arch/arm/mach-dvf99/boot_params.S b/arch/arm/mach-dvf99/boot_params.S
++obj-y += ht813.o
++endif
+diff --git a/board/grandstream/ht813/ht813.c b/board/grandstream/ht813/ht813.c
 new file mode 100644
-index 00000000000..151ba74b280
+index 00000000000..fbf4f674069
 --- /dev/null
-+++ b/arch/arm/mach-dvf99/boot_params.S
-@@ -0,0 +1,14 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright (C) 2026 John Crispin <john@phrozen.org>
-+ */
-+
-+#include <linux/linkage.h>
-+
-+ENTRY(save_boot_params)
-+	ldr	r3, =dvf99_rom_params
-+	str	r0, [r3]
-+	str	r1, [r3, #4]
-+	str	r2, [r3, #8]
-+	b	save_boot_params_ret
-+ENDPROC(save_boot_params)
-diff --git a/arch/arm/mach-dvf99/include/mach/spl.h b/arch/arm/mach-dvf99/include/mach/spl.h
-new file mode 100644
-index 00000000000..281b0a8eb41
---- /dev/null
-+++ b/arch/arm/mach-dvf99/include/mach/spl.h
-@@ -0,0 +1,41 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright (C) 2026 John Crispin <john@phrozen.org>
-+ */
-+
-+#ifndef __MACH_DVF99_SPL_H
-+#define __MACH_DVF99_SPL_H
-+
-+#include <linux/types.h>
-+
-+#define DVF99_MPMC_CONFIG_256M_16BIT	0x680
-+#define DVF99_MPMC_RASCAS_CL3		0x303
-+#define DVF99_MPMC_MODE_CL3_BURST2	(0x31 << 12)
-+
-+struct dvf99_pll_config {
-+	u8 prediv;
-+	u8 mult;
-+	u8 postdiv;
-+	u8 band;
-+};
-+
-+struct dvf99_spl_config {
-+	u16 vcore_mv;
-+	struct dvf99_pll_config pll1;
-+	struct dvf99_pll_config pll2;
-+	struct dvf99_pll_config pll3;
-+	u32 sdram_config;
-+	u32 sdram_rascas;
-+	u32 sdram_mode;
-+};
-+
-+extern const struct dvf99_spl_config dvf99_spl_config;
-+
-+/**
-+ * dvf99_spl_ahb_rate() - get the rate of the AHB clock that the SPL sets
-+ *
-+ * Return: rate in Hz
-+ */
-+ulong dvf99_spl_ahb_rate(void);
-+
-+#endif
-diff --git a/arch/arm/mach-dvf99/spl.c b/arch/arm/mach-dvf99/spl.c
-new file mode 100644
-index 00000000000..5fe914aac3a
---- /dev/null
-+++ b/arch/arm/mach-dvf99/spl.c
-@@ -0,0 +1,539 @@
++++ b/board/grandstream/ht813/ht813.c
+@@ -0,0 +1,11 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 John Crispin <john@phrozen.org>
 + */
 +
-+#include <dspg_image.h>
-+#include <hang.h>
-+#include <image.h>
 +#include <init.h>
-+#include <spl.h>
-+#include <stdio.h>
-+#include <asm/io.h>
-+#include <linux/bitfield.h>
-+#include <linux/bitops.h>
-+#include <linux/compiler.h>
-+#include <linux/errno.h>
-+#include <linux/sizes.h>
-+#include <linux/string.h>
-+#include <linux/types.h>
-+#include <mach/hardware.h>
-+#include <mach/spl.h>
 +
-+#define GPIO_BANK_SIZE			0x60
-+#define GPIO_EN_CLR			0x20
-+
-+#define GPIO_BANK_B			1
-+#define GPIO_BANK_C			2
-+#define GPIO_BANK_D			3
-+
-+#define GPIO_B_SDRAM_PINS		BIT(26)
-+#define GPIO_C_SDRAM_PINS		(GENMASK(28, 0) | GENMASK(31, 30))
-+#define GPIO_D_SDRAM_PINS		(GENMASK(5, 0) | BIT(8))
-+#define GPIO_D_UART1_PINS		GENMASK(21, 20)
-+
-+#define SYSCFG_GCR2			0x08
-+#define SYSCFG_GCR2_MEMBOOT_PAD		BIT(0)
-+#define SYSCFG_SPCR1			0x54
-+#define SYSCFG_SPCR1_UART1		BIT(26)
-+#define SYSCFG_DRAMCTL_CFG0		0x130
-+#define SYSCFG_DRAMCTL_SDR_PADS		0x001c031c
-+
-+#define CMU_PLL1			0x00
-+#define CMU_PLL2			0x04
-+#define CMU_PLL3			0x08
-+#define CMU_PLL_POWER_DOWN		BIT(15)
-+#define CMU_PLL_LOCK			BIT(18)
-+#define CMU_PLL_PREDIV			GENMASK(4, 0)
-+#define CMU_PLL_MULT			GENMASK(11, 5)
-+#define CMU_PLL_POSTDIV			GENMASK(13, 12)
-+#define CMU_PLL_BAND			BIT(14)
-+#define CMU_CPUCLKCTL			0x14
-+#define CMU_CPUCLK_AHBDIV		GENMASK(5, 4)
-+#define CMU_CPUCLK_ALTSYSSRC		GENMASK(15, 14)
-+#define CMU_CPUCLK_AUDSRC		GENMASK(17, 16)
-+#define CMU_COMCLKSEL			0x18
-+#define CMU_COMCLK_PREDIV		GENMASK(3, 0)
-+#define CMU_COMCLK_SRC			GENMASK(11, 10)
-+#define CMU_COMCLK_BMPSRC		BIT(14)
-+#define CMU_CLKSWCTL			0x1c
-+#define CMU_CLKSW_PLL2_PADS		BIT(0)
-+#define CMU_CLKSW_SYSCLK_PLL1		BIT(1)
-+#define CMU_CLKSW_AUDCLK_PLL3		BIT(2)
-+#define CMU_CLKSW_GPUDIV_SYSCLK		BIT(15)
-+#define CMU_CLKSW_IFCLK_APUDIV		BIT(16)
-+#define CMU_CLKSW_LCDPIX_PLL2		BIT(17)
-+#define CMU_CLKSW_CIUDIVSRC		BIT(18)
-+#define CMU_CLKSW_TDM1DIVSRC		GENMASK(20, 19)
-+#define CMU_CLKSW_TDM2DIVSRC		GENMASK(22, 21)
-+#define CMU_CLKSW_ETHRDIV_PLL2		BIT(25)
-+#define CMU_CLKSW_QSPIDIVSRC		BIT(26)
-+#define CMU_CLKSW_SDDIVSRC		BIT(27)
-+#define CMU_CLKSW_TDMDIVSRC_AUDCLK	1
-+#define CMU_CLKDIV4			0x2c
-+#define CMU_CLKDIV4_USB11DIVSRC		GENMASK(29, 28)
-+#define CMU_USB11DIVSRC_PLL4		3
-+#define CMU_CLKDIV5			0x30
-+#define CMU_CLKDIV5_APUDIV		GENMASK(31, 24)
-+#define CMU_APUDIV_33			0x20
-+#define CMU_RSTSR			0x48
-+#define CMU_RSTSR_MAINCLK_25M		BIT(2)
-+#define CMU_MAINCLK_HZ			25000000
-+#define CMU_AHB_DIV			3
-+#define CMU_SWRST1			0x50
-+#define CMU_SWRST2			0x54
-+#define CMU_SWCLKEN1			0x58
-+#define CMU_SWCLKEN2			0x5c
-+#define CMU_TEST			0x68
-+#define CMU_TEST_CSS_CLK_EN_BYPASS	BIT(11)
-+#define CMU_TEST_CPU_CLK_EN_BYPASS	BIT(12)
-+
-+#define CMU_BLOCK1_UART1		BIT(6)
-+#define CMU_BLOCK1_PMU_CLK		BIT(20)
-+#define CMU_BLOCK1_APU_CLK		BIT(26)
-+#define CMU_BLOCK1_ETM			BIT(27)
-+#define CMU_BLOCK2_TIMER12		BIT(0)
-+#define CMU_BLOCK2_PMU_RST		BIT(2)
-+#define CMU_BLOCK2_MPMC			BIT(10)
-+
-+#define UART_CTL			0x00
-+#define UART_TX_FIFO_LVL		0x24
-+#define UART_SHIFT_OUT_US		100
-+
-+#define MPMC_CONFIG			0x008
-+#define MPMC_DYN_CONTROL		0x020
-+#define MPMC_DYN_CONTROL_NOP		0x183
-+#define MPMC_DYN_CONTROL_PALL		0x103
-+#define MPMC_DYN_CONTROL_MODE		0x083
-+#define MPMC_DYN_CONTROL_NORMAL		0x003
-+#define MPMC_DYN_REFRESH		0x024
-+#define MPMC_DYN_REFRESH_INIT		4
-+#define MPMC_DYN_REFRESH_RUN		50
-+#define MPMC_DYN_READ_CONFIG		0x028
-+#define MPMC_DYN_READ_CMD_DELAYED	0x11
-+#define MPMC_DYN_TRP			0x030
-+#define MPMC_DYN_TWR			0x044
-+#define MPMC_DYN_CONFIG1		0x120
-+#define MPMC_DYN_RASCAS1		0x124
-+#define MPMC_TIMING_MAX			0xf
-+#define MPMC_DYN_TRP_REGS		3
-+#define MPMC_DYN_TWR_REGS		7
-+#define MPMC_CLOCK_US			100
-+#define MPMC_NOP_US			200
-+#define MPMC_PALL_US			1000
-+#define MPMC_MODE_US			100
-+
-+#define DAIF_BASECTRL			29
-+#define DAIF_BASECTRL_3V3		0x02
-+#define DAIF_AFECFG1			15
-+#define DAIF_AFECFG1_VREF_VCCA_DIV2	GENMASK(6, 4)
-+#define DAIF_RAPU			41
-+#define DAIF_RAPU_NEW_VALUE		BIT(15)
-+#define DAIF_RAPU_REG			GENMASK(14, 8)
-+#define DAIF_RAPU_VALUE			GENMASK(7, 0)
-+#define DAIF_WAPU			64
-+#define DAIF_MIRRORED_END		64
-+#define DAIF_DPUCTL1			91
-+#define DAIF_MODE			117
-+#define DAIF_MODE_PREV_REPLICA		2
-+#define DAIF_PEND			118
-+#define DAIF_PENDB0			119
-+#define DAIF_VCORE_BASE_MV		1070
-+#define DAIF_VCORE_STEP_MV		10
-+#define DAIF_VCORE_STEP_US		5000
-+#define DAIF_RAPU_US			10
-+
-+#define DVF99_BOOTSEL_UART		5
-+#define DVF99_CLKCHG_SYSCLK		0
-+#define DVF99_CLKCHG_PCLK		1
-+#define DVF99_XMODEM_ADDR		(CFG_SYS_SDRAM_BASE + SZ_8M)
-+#define DVF99_XMODEM_MAX_SIZE		SZ_4M
-+#define DVF99_XMODEM_END_US		100000
-+
-+struct dvf99_rom_calls {
-+	int (*bootdev_read)(void *dest, unsigned long offset,
-+			    unsigned long size);
-+	unsigned long (*crc32)(void *buffer, unsigned long size);
-+	void (*clkchg_pre)(int clk, unsigned long freq);
-+	void (*clkchg_post)(int clk, unsigned long freq);
-+	int (*xmodem_rcv)(void *dest, unsigned long max_size);
-+	void (*udelay)(unsigned long usec);
-+};
-+
-+struct dvf99_rom_params {
-+	u32 version;
-+	const struct dvf99_rom_calls *calls;
-+	u32 bootsel;
-+};
-+
-+struct dvf99_rom_params dvf99_rom_params __section(".data");
-+
-+static const struct dvf99_rom_calls *rom_calls(void)
++int board_init(void)
 +{
-+	return dvf99_rom_params.calls;
-+}
-+
-+static void cmu_bits_update(u32 reg, u32 clear, u32 set)
-+{
-+	clrsetbits_le32(DVF99_CMU_BASE + reg, clear, set);
-+}
-+
-+static void uart_flush(void)
-+{
-+	if (!readl(DVF99_UART1_BASE + UART_CTL))
-+		return;
-+
-+	while (readl(DVF99_UART1_BASE + UART_TX_FIFO_LVL))
-+		;
-+
-+	rom_calls()->udelay(UART_SHIFT_OUT_US);
-+}
-+
-+static void uart_pins_init(void)
-+{
-+	cmu_bits_update(CMU_SWRST1, CMU_BLOCK1_UART1, 0);
-+	cmu_bits_update(CMU_SWCLKEN1, 0, CMU_BLOCK1_UART1);
-+
-+	setbits_le32(DVF99_SYSCFG_BASE + SYSCFG_SPCR1, SYSCFG_SPCR1_UART1);
-+	writel(GPIO_D_UART1_PINS, DVF99_GPIO_BASE +
-+	       GPIO_BANK_D * GPIO_BANK_SIZE + GPIO_EN_CLR);
-+}
-+
-+static u16 daif_readw(u32 reg)
-+{
-+	return readw(DVF99_DAIF_BASE + reg * 4);
-+}
-+
-+static void daif_writew(u32 reg, u16 value)
-+{
-+	writew(value, DVF99_DAIF_BASE + reg * 4);
-+}
-+
-+static u8 daif_rapu_read(u32 reg)
-+{
-+	u16 value;
-+
-+	do {
-+		daif_writew(DAIF_RAPU, reg);
-+
-+		do {
-+			value = daif_readw(DAIF_RAPU);
-+		} while (!(value & DAIF_RAPU_NEW_VALUE));
-+	} while (FIELD_GET(DAIF_RAPU_REG, value) != reg);
-+
-+	return FIELD_GET(DAIF_RAPU_VALUE, value);
-+}
-+
-+static void daif_wapu_write(u32 reg, u8 value)
-+{
-+	daif_writew(DAIF_WAPU, reg << 8 | value);
-+
-+	while (daif_readw(DAIF_PEND))
-+		;
-+}
-+
-+static void daif_mirrored_write(u32 reg, u8 value)
-+{
-+	u32 pend_reg = DAIF_PENDB0 + reg / 16;
-+	u16 pend_mask = BIT(reg % 16);
-+
-+	while (daif_readw(pend_reg) & pend_mask)
-+		;
-+
-+	daif_writew(reg, value);
-+
-+	while (daif_readw(pend_reg) & pend_mask)
-+		;
-+}
-+
-+static void daif_init(void)
-+{
-+	u32 reg;
-+
-+	cmu_bits_update(CMU_SWRST2, CMU_BLOCK2_PMU_RST, 0);
-+	cmu_bits_update(CMU_SWCLKEN1, 0,
-+			CMU_BLOCK1_PMU_CLK | CMU_BLOCK1_APU_CLK);
-+
-+	daif_writew(DAIF_MODE, DAIF_MODE_PREV_REPLICA);
-+
-+	for (reg = 0; reg < DAIF_MIRRORED_END; reg++) {
-+		u8 value;
-+
-+		if (reg == DAIF_RAPU)
-+			continue;
-+
-+		value = daif_rapu_read(reg);
-+		rom_calls()->udelay(DAIF_RAPU_US);
-+		daif_writew(reg, value);
-+	}
-+
-+	daif_writew(DAIF_MODE, 0);
-+}
-+
-+static void regulator_init(void)
-+{
-+	u8 target = (dvf99_spl_config.vcore_mv - DAIF_VCORE_BASE_MV) /
-+		    DAIF_VCORE_STEP_MV;
-+	u8 level = daif_rapu_read(DAIF_DPUCTL1);
-+
-+	while (level < target) {
-+		daif_wapu_write(DAIF_DPUCTL1, ++level);
-+		rom_calls()->udelay(DAIF_VCORE_STEP_US);
-+	}
-+
-+	daif_mirrored_write(DAIF_BASECTRL, DAIF_BASECTRL_3V3);
-+	daif_mirrored_write(DAIF_AFECFG1, daif_readw(DAIF_AFECFG1) |
-+			    DAIF_AFECFG1_VREF_VCCA_DIV2);
-+}
-+
-+static ulong pll_rate(const struct dvf99_pll_config *pll)
-+{
-+	return CMU_MAINCLK_HZ / pll->prediv * pll->mult >> pll->postdiv;
-+}
-+
-+static ulong cpu_rate(void)
-+{
-+	return pll_rate(&dvf99_spl_config.pll1);
-+}
-+
-+ulong dvf99_spl_ahb_rate(void)
-+{
-+	return cpu_rate() / CMU_AHB_DIV;
-+}
-+
-+static void pll_start(u32 reg, const struct dvf99_pll_config *pll)
-+{
-+	u32 value = FIELD_PREP(CMU_PLL_PREDIV, pll->prediv - 1) |
-+		    FIELD_PREP(CMU_PLL_MULT, pll->mult - 1) |
-+		    FIELD_PREP(CMU_PLL_POSTDIV, pll->postdiv) |
-+		    FIELD_PREP(CMU_PLL_BAND, pll->band);
-+
-+	writel(value | CMU_PLL_POWER_DOWN, DVF99_CMU_BASE + reg);
-+	rom_calls()->udelay(1);
-+	writel(value, DVF99_CMU_BASE + reg);
-+
-+	while (!(readl(DVF99_CMU_BASE + reg) & CMU_PLL_LOCK))
-+		;
-+}
-+
-+static void pll_init(void)
-+{
-+	cmu_bits_update(CMU_CPUCLKCTL, CMU_CPUCLK_AHBDIV |
-+			CMU_CPUCLK_ALTSYSSRC | CMU_CPUCLK_AUDSRC,
-+			FIELD_PREP(CMU_CPUCLK_AHBDIV, CMU_AHB_DIV - 1));
-+	cmu_bits_update(CMU_CLKSWCTL, CMU_CLKSW_SYSCLK_PLL1, 0);
-+	cmu_bits_update(CMU_COMCLKSEL, CMU_COMCLK_SRC, 0);
-+
-+	pll_start(CMU_PLL1, &dvf99_spl_config.pll1);
-+
-+	cmu_bits_update(CMU_CLKSWCTL, 0, CMU_CLKSW_SYSCLK_PLL1);
-+	cmu_bits_update(CMU_COMCLKSEL, CMU_COMCLK_PREDIV, CMU_COMCLK_BMPSRC);
-+
-+	pll_start(CMU_PLL3, &dvf99_spl_config.pll3);
-+	pll_start(CMU_PLL2, &dvf99_spl_config.pll2);
-+}
-+
-+static void clock_tree_init(void)
-+{
-+	cmu_bits_update(CMU_CLKSWCTL,
-+			CMU_CLKSW_CIUDIVSRC | CMU_CLKSW_TDM1DIVSRC |
-+			CMU_CLKSW_TDM2DIVSRC | CMU_CLKSW_QSPIDIVSRC |
-+			CMU_CLKSW_SDDIVSRC,
-+			CMU_CLKSW_PLL2_PADS | CMU_CLKSW_AUDCLK_PLL3 |
-+			CMU_CLKSW_GPUDIV_SYSCLK | CMU_CLKSW_IFCLK_APUDIV |
-+			CMU_CLKSW_LCDPIX_PLL2 | CMU_CLKSW_ETHRDIV_PLL2 |
-+			FIELD_PREP(CMU_CLKSW_TDM1DIVSRC,
-+				   CMU_CLKSW_TDMDIVSRC_AUDCLK) |
-+			FIELD_PREP(CMU_CLKSW_TDM2DIVSRC,
-+				   CMU_CLKSW_TDMDIVSRC_AUDCLK));
-+	cmu_bits_update(CMU_CLKDIV4, CMU_CLKDIV4_USB11DIVSRC,
-+			FIELD_PREP(CMU_CLKDIV4_USB11DIVSRC,
-+				   CMU_USB11DIVSRC_PLL4));
-+	cmu_bits_update(CMU_CLKDIV5, CMU_CLKDIV5_APUDIV,
-+			FIELD_PREP(CMU_CLKDIV5_APUDIV, CMU_APUDIV_33));
-+	cmu_bits_update(CMU_TEST, 0, CMU_TEST_CSS_CLK_EN_BYPASS |
-+			CMU_TEST_CPU_CLK_EN_BYPASS);
-+	cmu_bits_update(CMU_SWRST1, CMU_BLOCK1_ETM, 0);
-+	cmu_bits_update(CMU_SWCLKEN1, 0, CMU_BLOCK1_ETM);
-+	cmu_bits_update(CMU_SWRST2, CMU_BLOCK2_TIMER12, 0);
-+}
-+
-+static void clock_init(void)
-+{
-+	const struct dvf99_rom_calls *rom = rom_calls();
-+
-+	if (!(readl(DVF99_CMU_BASE + CMU_RSTSR) & CMU_RSTSR_MAINCLK_25M)) {
-+		puts("main clock is not 25 MHz\n");
-+		hang();
-+	}
-+
-+	if (rom->clkchg_pre) {
-+		rom->clkchg_pre(DVF99_CLKCHG_PCLK, dvf99_spl_ahb_rate());
-+		rom->clkchg_pre(DVF99_CLKCHG_SYSCLK, cpu_rate());
-+	}
-+
-+	pll_init();
-+	clock_tree_init();
-+
-+	if (rom->clkchg_post) {
-+		rom->clkchg_post(DVF99_CLKCHG_PCLK, dvf99_spl_ahb_rate());
-+		rom->clkchg_post(DVF99_CLKCHG_SYSCLK, cpu_rate());
-+	}
-+}
-+
-+static void sdram_pins_init(void)
-+{
-+	setbits_le32(DVF99_SYSCFG_BASE + SYSCFG_GCR2, SYSCFG_GCR2_MEMBOOT_PAD);
-+	writel(SYSCFG_DRAMCTL_SDR_PADS,
-+	       DVF99_SYSCFG_BASE + SYSCFG_DRAMCTL_CFG0);
-+
-+	writel(GPIO_B_SDRAM_PINS, DVF99_GPIO_BASE +
-+	       GPIO_BANK_B * GPIO_BANK_SIZE + GPIO_EN_CLR);
-+	writel(GPIO_C_SDRAM_PINS, DVF99_GPIO_BASE +
-+	       GPIO_BANK_C * GPIO_BANK_SIZE + GPIO_EN_CLR);
-+	writel(GPIO_D_SDRAM_PINS, DVF99_GPIO_BASE +
-+	       GPIO_BANK_D * GPIO_BANK_SIZE + GPIO_EN_CLR);
-+}
-+
-+static void sdram_init(void)
-+{
-+	const struct dvf99_rom_calls *rom = rom_calls();
-+	u32 reg;
-+
-+	cmu_bits_update(CMU_SWRST2, CMU_BLOCK2_MPMC, 0);
-+	cmu_bits_update(CMU_SWCLKEN2, 0, CMU_BLOCK2_MPMC);
-+	rom->udelay(MPMC_CLOCK_US);
-+
-+	sdram_pins_init();
-+
-+	writel(0, DVF99_MPMC_BASE + MPMC_CONFIG);
-+	writel(MPMC_DYN_READ_CMD_DELAYED,
-+	       DVF99_MPMC_BASE + MPMC_DYN_READ_CONFIG);
-+
-+	writel(MPMC_DYN_CONTROL_NOP, DVF99_MPMC_BASE + MPMC_DYN_CONTROL);
-+	rom->udelay(MPMC_NOP_US);
-+
-+	writel(MPMC_DYN_CONTROL_PALL, DVF99_MPMC_BASE + MPMC_DYN_CONTROL);
-+	writel(MPMC_DYN_REFRESH_INIT, DVF99_MPMC_BASE + MPMC_DYN_REFRESH);
-+	rom->udelay(MPMC_PALL_US);
-+
-+	writel(MPMC_DYN_REFRESH_RUN, DVF99_MPMC_BASE + MPMC_DYN_REFRESH);
-+	writel(dvf99_spl_config.sdram_rascas,
-+	       DVF99_MPMC_BASE + MPMC_DYN_RASCAS1);
-+	writel(dvf99_spl_config.sdram_config,
-+	       DVF99_MPMC_BASE + MPMC_DYN_CONFIG1);
-+
-+	for (reg = 0; reg < MPMC_DYN_TRP_REGS; reg++)
-+		writel(MPMC_TIMING_MAX,
-+		       DVF99_MPMC_BASE + MPMC_DYN_TRP + reg * sizeof(u32));
-+	for (reg = 0; reg < MPMC_DYN_TWR_REGS; reg++)
-+		writel(MPMC_TIMING_MAX,
-+		       DVF99_MPMC_BASE + MPMC_DYN_TWR + reg * sizeof(u32));
-+
-+	writel(MPMC_DYN_CONTROL_MODE, DVF99_MPMC_BASE + MPMC_DYN_CONTROL);
-+	readl(CFG_SYS_SDRAM_BASE + dvf99_spl_config.sdram_mode);
-+	rom->udelay(MPMC_MODE_US);
-+
-+	writel(MPMC_DYN_CONTROL_NORMAL, DVF99_MPMC_BASE + MPMC_DYN_CONTROL);
-+}
-+
-+static bool image_header_valid(struct dspg_image_header *header)
-+{
-+	u32 crc = rom_calls()->crc32(header, sizeof(*header) -
-+				     sizeof(header->crc32));
-+
-+	return crc == le32_to_cpu(header->crc32) && header->load_size;
-+}
-+
-+static int spl_image_set(struct spl_image_info *spl_image,
-+			 const struct dspg_image_header *header)
-+{
-+	u32 addr = le32_to_cpu(header->load_addr);
-+	u32 size = le32_to_cpu(header->load_size);
-+
-+	if (le32_to_cpu(header->flags) & DSPG_IMAGE_CRC32 &&
-+	    rom_calls()->crc32((void *)addr, size) !=
-+	    le32_to_cpu(header->load_crc32))
-+		return -EBADMSG;
-+
-+	spl_image->name = "U-Boot";
-+	spl_image->os = IH_OS_U_BOOT;
-+	spl_image->load_addr = addr;
-+	spl_image->entry_point = addr;
-+	spl_image->size = size;
-+
 +	return 0;
 +}
+diff --git a/board/grandstream/ht813/ht813.env b/board/grandstream/ht813/ht813.env
+new file mode 100644
+index 00000000000..abbfe2ea8b8
+--- /dev/null
++++ b/board/grandstream/ht813/ht813.env
+@@ -0,0 +1,4 @@
++firmware_offset=0x60000
++boot_flash=sf probe && sf read ${loadaddr} ${firmware_offset} 0x40 &&
++	fdt addr ${loadaddr} && fdt header get fitsize totalsize &&
++	sf read ${loadaddr} ${firmware_offset} ${fitsize} && bootm ${loadaddr}
+diff --git a/board/grandstream/ht813/spl.c b/board/grandstream/ht813/spl.c
+new file mode 100644
+index 00000000000..6ca27496e38
+--- /dev/null
++++ b/board/grandstream/ht813/spl.c
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
 +
-+static int dvf99_flash_load(struct spl_image_info *spl_image,
-+			    struct spl_boot_device *bootdev)
-+{
-+	static struct dspg_image_header header;
-+	const struct dvf99_rom_calls *rom = rom_calls();
-+	u32 offset = CONFIG_DVF99_SPL_LOADER_OFFSET;
++#include <mach/spl.h>
 +
-+	if (rom->bootdev_read(&header, offset, sizeof(header)))
-+		return -EIO;
++const struct dvf99_spl_config dvf99_spl_config = {
++	.vcore_mv = 1200,
++	.pll1 = { .prediv = 1, .mult = 16 },
++	.pll2 = { .prediv = 1, .mult = 20, .postdiv = 1 },
++	.pll3 = { .prediv = 2, .mult = 73, .postdiv = 1, .band = 1 },
++	.sdram_config = DVF99_MPMC_CONFIG_256M_16BIT,
++	.sdram_rascas = DVF99_MPMC_RASCAS_CL3,
++	.sdram_mode = DVF99_MPMC_MODE_CL3_BURST2,
++};
+diff --git a/configs/grandstream_ht813_defconfig b/configs/grandstream_ht813_defconfig
+new file mode 100644
+index 00000000000..63bbccb43fe
+--- /dev/null
++++ b/configs/grandstream_ht813_defconfig
+@@ -0,0 +1,49 @@
++CONFIG_ARM=y
++CONFIG_ARCH_DVF99=y
++CONFIG_TEXT_BASE=0xc8400000
++CONFIG_SYS_MALLOC_LEN=0x200000
++CONFIG_NR_DRAM_BANKS=1
++CONFIG_ENV_SIZE=0x2000
++CONFIG_ENV_OFFSET=0xfbe000
++CONFIG_ENV_SECT_SIZE=0x1000
++CONFIG_DM_GPIO=y
++CONFIG_DEFAULT_DEVICE_TREE="dvf99-grandstream-ht813"
++CONFIG_SYS_LOAD_ADDR=0xc9000000
++CONFIG_SPL=y
++CONFIG_LTO=y
++CONFIG_STACK_SIZE=0x100000
++CONFIG_FIT=y
++CONFIG_BOOTDELAY=3
++CONFIG_USE_BOOTCOMMAND=y
++CONFIG_BOOTCOMMAND="run boot_flash"
++CONFIG_SPL_NO_BSS_LIMIT=y
++# CONFIG_SPL_SEPARATE_BSS is not set
++CONFIG_HUSH_PARSER=y
++CONFIG_SYS_PROMPT="HT813 # "
++# CONFIG_BOOTM_PLAN9 is not set
++# CONFIG_BOOTM_RTEMS is not set
++# CONFIG_BOOTM_VXWORKS is not set
++# CONFIG_CMD_ELF is not set
++# CONFIG_CMD_XIMG is not set
++# CONFIG_CMD_EXPORTENV is not set
++# CONFIG_CMD_IMPORTENV is not set
++# CONFIG_CMD_EDITENV is not set
++CONFIG_CMD_CLK=y
++CONFIG_CMD_GPIO=y
++# CONFIG_CMD_LOADB is not set
++# CONFIG_CMD_LOADS is not set
++CONFIG_CMD_MTD=y
++# CONFIG_CMD_PINMUX is not set
++# CONFIG_CMD_SOURCE is not set
++# CONFIG_CMD_SETEXPR is not set
++CONFIG_ENV_IS_IN_SPI_FLASH=y
++CONFIG_NO_NET=y
++# CONFIG_MMC is not set
++CONFIG_MTD=y
++CONFIG_DM_MTD=y
++CONFIG_DM_SPI_FLASH=y
++CONFIG_SPI_FLASH_EON=y
++CONFIG_SPI_FLASH_MTD=y
++CONFIG_SPI=y
++CONFIG_DM_SPI=y
++CONFIG_DVF99_QSPI=y
+diff --git a/include/configs/ht813.h b/include/configs/ht813.h
+new file mode 100644
+index 00000000000..5ed3464e7a7
+--- /dev/null
++++ b/include/configs/ht813.h
+@@ -0,0 +1,11 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * Copyright (C) 2026 John Crispin <john@phrozen.org>
++ */
 +
-+	if (!image_header_valid(&header))
-+		return -EINVAL;
++#ifndef __CONFIG_HT813_H
++#define __CONFIG_HT813_H
 +
-+	if (rom->bootdev_read((void *)le32_to_cpu(header.load_addr),
-+			      offset + le32_to_cpu(header.load_offset),
-+			      le32_to_cpu(header.load_size)))
-+		return -EIO;
++#define CFG_SYS_SDRAM_BASE	0xc8000000
 +
-+	return spl_image_set(spl_image, &header);
-+}
-+
-+SPL_LOAD_IMAGE_METHOD("ROM boot device", 0, BOOT_DEVICE_BOARD,
-+		      dvf99_flash_load);
-+
-+static int dvf99_xmodem_load(struct spl_image_info *spl_image,
-+			     struct spl_boot_device *bootdev)
-+{
-+	struct dspg_image_header *header = (void *)DVF99_XMODEM_ADDR;
-+	const struct dvf99_rom_calls *rom = rom_calls();
-+
-+	puts("send U-Boot with XMODEM\n");
-+
-+	if (rom->xmodem_rcv(header, DVF99_XMODEM_MAX_SIZE) < 0)
-+		return -EIO;
-+
-+	rom->udelay(DVF99_XMODEM_END_US);
-+
-+	if (!image_header_valid(header))
-+		return -EINVAL;
-+
-+	memcpy((void *)le32_to_cpu(header->load_addr),
-+	       (void *)header + le32_to_cpu(header->load_offset),
-+	       le32_to_cpu(header->load_size));
-+
-+	return spl_image_set(spl_image, header);
-+}
-+
-+SPL_LOAD_IMAGE_METHOD("ROM XMODEM", 0, BOOT_DEVICE_UART, dvf99_xmodem_load);
-+
-+void board_boot_order(u32 *spl_boot_list)
-+{
-+	if (dvf99_rom_params.bootsel != DVF99_BOOTSEL_UART)
-+		*spl_boot_list++ = BOOT_DEVICE_BOARD;
-+
-+	*spl_boot_list = BOOT_DEVICE_UART;
-+}
-+
-+void spl_board_prepare_for_boot(void)
-+{
-+	uart_flush();
-+}
-+
-+void board_init_f(ulong dummy)
-+{
-+	uart_flush();
-+	daif_init();
-+	regulator_init();
-+	clock_init();
-+	uart_pins_init();
-+	preloader_console_init();
-+	sdram_init();
-+}
-diff --git a/common/spl/Kconfig b/common/spl/Kconfig
-index 21648c09e92..5936de29aee 100644
---- a/common/spl/Kconfig
-+++ b/common/spl/Kconfig
-@@ -80,6 +80,7 @@ config SPL_MAX_SIZE
- 	default 0x27000 if IMX8MM && SPL_TEXT_BASE = 0x7E1000
- 	default 0x30000 if ARCH_SC5XX && (SC59X_64 || SC59X)
- 	default 0x20000 if ARCH_SC5XX && (SC58X || SC57X)
-+	default 0x3d94 if ARCH_DVF99
- 	default 0x0
- 	help
- 	  Maximum size of the SPL image (text, data, rodata, and linker lists
-@@ -288,6 +289,7 @@ config SPL_TEXT_BASE
- 	default 0x00060 if ARCH_SUNXI
- 	default 0xfffc0000 if ARCH_ZYNQMP
- 	default 0x20080000 if ARCH_SC5XX
-+	default 0x08000000 if ARCH_DVF99
- 	default 0x0
- 	help
- 	  The address in memory that SPL will be running from.
++#endif
 -- 
 2.34.1
 
