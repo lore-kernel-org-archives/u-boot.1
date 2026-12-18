@@ -1,28 +1,28 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB1A9606A32D
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 21:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FDA9606A32D
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 21:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EdLE9YsH
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=J8zKE48j
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A1CE74115A;
+	by smtp1.osuosl.org (Postfix) with ESMTP id 24096827BA;
 	Fri, 18 Dec 2026 21:31:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CdRmhU344Hy8; Fri, 18 Dec 2026 21:31:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org BA3494116F
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797629470;
-	b=oQjD6g8btxZ4ai4j7HhRNy/RaeIZoYOCRTiW27x6j4LGsmt6cwgPFAy5CP8nqsMU/zBg
-	 NkmzEob3WE1Oqvu+LCFD89d9r9gVxSFLuexw/d0WVVRfystX/zIDTJNZXOaLoPGrIa9k7
-	 sZSKlBenGW7HhK08HctIhnLoProQieNjPj4ePvws9b/GYXqTld9umLC9ZDJJoC3STtbQU
-	 1pKfr9yHnvu+mOEwgHLx6dHDqgbjRYsm53YcPivFfKBITbgrlAJ8yxOtPKtwBlYYgRFgX
-	 06uWnLIUYCnkJmbo4flX55Es1C6AtS4aLmGGI6FjNX7bKA/dPQCBWL8lmNnYm5ROrpg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Mnnc_8ld39og; Fri, 18 Dec 2026 21:31:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0768582792
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797629468;
+	b=k8C06Gsz01cwnzx7Ou+9EPCyunpt/LI79AVg6u2TSJiT0XOe383+dffk4tUWiMS93XAk
+	 cVLFqDQBq/O4Gkb8RRjtjApbt+BHQP6wk3vvch48lqRqJei5gjhR0I3Qponn0SEZxc55q
+	 hYrO4OwlVddCpsq0NSVBbJOuRCk3Aeq5qIyKYaWmJj6d+DSvEL22q9FIKBIVo/700p0Nq
+	 HkAeqTjP8ajxQ7QTZIfG/Ykf7hbv9nWFlMCMAulzG90Z4dDpKsE+cvTU6UpnARrjBKMRz
+	 xny9BxbOKNt1QKu5l9CNzT4d/MxW1MCJg0u0JRKzHz2YBXw8fCqOuFuv024J8wCpVqQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797629470;
+	c=relaxed/relaxed; t=1797629468;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,43 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=WzME1585BmIij9hGlxb1DDY6uEOrQvXrA8OFU1GjHMc=;
-	b=FJyd4YUASZCwASU30LUdpmVAVtiN5QiZDplQyEpymKOo5hd6Fps/ErcWAnSuEqqC2f8Z
-	 x3Eo4xm2WC9S2zU8yqwOaVFUCHXP24U2PU7W1L0kzHeQD9U78r+Mtrfk3e99gc8C2Okbt
-	 cc/QbiMWQmnLDjMWRDb7mF8qw/MPm94AH05mcODmd5VuDFsf/CiISKa0Qu2YtGkU95+sx
-	 QRU4TiffBQW1Tz1KmHTmXbjc91+XZDXmOD7ILyJ8BLr/iXyqXEY6llZbttNvNmabv81JK
-	 GMLihOBBEkItfWsKm9EcKrURMATmgGSIZnuHyUnpIwd+SowVCPdyW/8jT/eBgHfWmEA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=DyWs+oEH2XjNQOY0sJZJm2q/qeSbzcxvmwiKo72jFxg=;
+	b=Xa+F4Mu3LGjcmZWc7imreO4eSsjgGsgbhrOi/SWXygTII7gz1bjlvR7ZX/FKdXsDFtrE
+	 TZuw188xc2drLlq2yO/VPIiMfw7HmF5b5trk2b3Q2NobwS1OaeaXJZVmo/VUb7dzThZq6
+	 xUWk7nvZ1OJU5yKjcKswp1NOLWvmJ4QglJ14w134r4C5oYchzNee9WSSIeTeCgRJ0Y1Lt
+	 3ZOF2ECrc2D4VZzUctl98IRJjNBZGaKozotgRDMDkhbW2TgpAweofMCov60xV9nDDPl1t
+	 YOSTRls+3DCbD/Uy1PrJCldBH9TDXM75C076mwhHqFa2Kp+rIv1IpOoD3gH2TEtoFuw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=starfivetech.com;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797629470;
-	bh=WzME1585BmIij9hGlxb1DDY6uEOrQvXrA8OFU1GjHMc=;
+	d=lists.u-boot-project.org; s=default; t=1797629468;
+	bh=DyWs+oEH2XjNQOY0sJZJm2q/qeSbzcxvmwiKo72jFxg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=EdLE9YsHPzGZ8yU+XhtzRfFVvLiAZbdz9vkQbPIywEunM3hs38d9LAnRgsj5YaruC
-	 +XIAyY+1YgI1I0lkfjUx7YXad97kwIMKt/wWgaCckypsEkXtdl9IvLHKOtml9y3d47
-	 g9eZqp9Yyc0FtT74at9zV35AunXD3zDZpCGCHYZ4ksL5MkSBAXPEuNya/lN7kgsjJk
-	 y2T4a3SsCY5OQpGlQa4syMMBiinI4YqA4orKPA8j0AqBI+gN7GIMlBgbGwBt/NyYri
-	 YbBHMpPFVkJvhrcQbmTwVL8/Oz1rVa1SIj/b/crWm0IJYUu7c9WzgdVacot1/J0FQn
-	 n6XMrGc/zKhQw==
+	b=J8zKE48j3rX7UgBosCVefuJgUAu+wSwEdS887CUgTjGX3h1o1qrD9BY87Y3OHRieq
+	 u8HRPmLsHBiv0VX6IoCGS70wvFgvdOUApCX2UOHrlBJGgiU2MmHmE8jWQFGZk9A9yZ
+	 OnKwSP38u8V1PlWKLv/C/oApRyEbSg2f8KL9QIEtqAgrKqF32XkqZ7hL32fg0gEUmJ
+	 diWdYok3A0bopbbpHAbxVUN0hPbNY5Q3ZjGE2CW/RXV8ymiTm9Sih4FmmrB0k14NFK
+	 bf88ElGMSKf7J3zfDBQZhFzfSSFE//2kndPUN78sp0nRk4elJQ6BnZ6HNtr/36uWaM
+	 RgzUEcnzlJk+A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BA3494116F;
-	Fri, 18 Dec 2026 21:31:10 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 75B3530A
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0768582792;
+	Fri, 18 Dec 2026 21:31:08 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B3B7B9DF
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:03 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 44AD0826E5
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:05 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A42A38274E
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ame8KMkfmgHd for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 21:31:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org ADBEB826C0
+ id MPNNnwmG0O-U for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 21:31:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D77A382542
 Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4420:2::72c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,27 +91,28 @@ Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn
  (mail-sh0chn02on2072c.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4420:2::72c])
- by smtp1.osuosl.org (Postfix) with ESMTPS id ADBEB826C0
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:01 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id D77A382542
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 21:31:00 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0838.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:1b::23) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.19; Fri, 18 Dec
- 2026 21:30:56 +0000
+ 2026 21:30:54 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Fri, 18 Dec 2026 21:30:56 +0000
+ with mapi id 15.21.0688.018; Fri, 18 Dec 2026 21:30:54 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, tim609@andestech.com, leo.liang@sifive.com,
  me@ziyao.cc, minda.chen@starfivetech.com, hal.feng@starfivetech.com,
  Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 3/4] pinctrl: starfive: Add the JHB100 BMC peripheral domains
-Date: Sat, 19 Dec 2026 05:30:33 +0800
-Message-ID: <20261218213034.3992554-4-joshua.yeong@starfivetech.com>
+Subject: [PATCH 2/4] pinctrl: starfive: Add the JHB100 pinctrl core and system
+ domains
+Date: Sat, 19 Dec 2026 05:30:32 +0800
+Message-ID: <20261218213034.3992554-3-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261218213034.3992554-1-joshua.yeong@starfivetech.com>
 References: <20261218213034.3992554-1-joshua.yeong@starfivetech.com>
@@ -123,56 +125,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0838:EE_
-X-MS-Office365-Filtering-Correlation-Id: 275c7796-7225-45ba-b5c2-08df5d4e3358
+X-MS-Office365-Filtering-Correlation-Id: 3ffed057-6cbd-4967-719e-08df5d4e326d
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|1800799024|366016|52116014|376014|18002099003|22082099003|261026121527099003|38350700014|10067099003|56012099006|261021123027099003|261022113327099003|261028144727099003|261026130827099003|261021133027099003|261021130227099003|261026140227099003|261022105027099003|261026135527099003|261021135927099003|261102123227099003|261022115727099003|261021121427099003|261022075727099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info: FGWZKCkULGS2HjSf9+V4dtTJ1o/zViwKAPoyMec9FTUiAOfFGCUyD7Q54+M+de6pX7TrHj2qeGUVw1wsSbzijKznzT24mlVobdUP40ok2GBY7xQx3a9YKkG4+ZgIQWRxRgR8W4HnxtYe7zp9VDHIPDOA2QJGvj11YtzynvCot4m7MdbCphNh2dMeok8GGZL5fWPQ8ANx/HHx5GZfFlXohJJl5YUkH4SPVpc+4oZcmqjulecUH+SU833tEzaqwq4KhAAgbfs7fVgrvbfTZgTG+PsZD88ZBpk+iuJ+JCxaI/UXvlM2B4i/tWRK7yFB9EMxZqSOLhQHoBhHuRVdGt9eZ/Z5OPQGNSreP234LXkk6eC91My7ewQ6Uj0D58Nq91OJhZvAI7zeGLJJmLgImnvPW4+jMrbxmhOAGh+aUsykasfEAzn+SxE7bqA5DKor2BGJlLpvX0vp6B/XH2Un+a9r+UL2CR/u7VkZ0u/x2bpk//ZgQKXsoe+4uvWwCCzI7KDQ1tWjHhXEP26x+sT+dpQ1s2Wj0eA5yCgV5T6lDU1NrCLRuSbH6gGLbROzeGC280uF
+ ARA:13230040|23010399003|1800799024|366016|52116014|376014|18002099003|22082099003|261026121527099003|38350700014|10067099003|56012099006|261021123027099003|261028144727099003|261026140227099003|261022105027099003|261102123227099003|261021121427099003|261022075727099003|261009223027099003|261009221727099003|261009223327099003|261009221227099003|261009220027099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info: ILq5Jko91giWekglzhZjVV03vM7AyAKORp8rgMc/txN3IYblomDx3iQEDrw7MoKDuPf73aizEF/QYkI19NLJWOyjMGHNNp2bA2kipikdCDiU5izIDFx5Os7K+7/YQt7tnfxzSHsaQK3Ud9GQ7l7Xpc0FeAZ2gArMSM2NGL5e1TrJLr2Lga8p07jPTNjaBa5L5GkMCwIeJuFPZBx8rSPc8Vrs4EFGhk3Vcl49VuQWAhCPk2zvGyg0cOS+tphkkZNglPUQ2k3/xad3GRT6tQ+kLtbycdkRfcgLOmIZT/EqFz0ggxvsycPrd2aefNSYGdN89Ab/tiwVRolDW5z91vZ+qvz5Su/SInwduGg/wej2RRKXk3N2qgp9MzAz+XThPyct339TfBFDXy5EjtyBgfvj5i6tU4/gNW+tss4MtgxgKds+Cdr4Xr9cVaUdKmr2mFFh+SNKKfiAe6EK+Tkx3oSiesI343/5McoPS/y8bbL3moafcRjhSVS7AcwSvshtVJi0wUJGWmNngZPeAagvYvctkaV6zts7LygSx0lajeAbRXQM2813qJyNrAKDgNmOAktn
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(23010399003)(1800799024)(366016)(52116014)(376014)(18002099003)(22082099003)(261026121527099003)(38350700014)(10067099003)(56012099006)(261021123027099003)(261022113327099003)(261028144727099003)(261026130827099003)(261021133027099003)(261021130227099003)(261026140227099003)(261022105027099003)(261026135527099003)(261021135927099003)(261102123227099003)(261022115727099003)(261021121427099003)(261022075727099003)(261009223027099003);
+ SFS:(13230040)(23010399003)(1800799024)(366016)(52116014)(376014)(18002099003)(22082099003)(261026121527099003)(38350700014)(10067099003)(56012099006)(261021123027099003)(261028144727099003)(261026140227099003)(261022105027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261009223027099003)(261009221727099003)(261009223327099003)(261009221227099003)(261009220027099003)(6133799003)(3023799007);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5tESB/I2oLedkxfdrFGdRAfwrNtnAe5vmSq0hkiQnyp6IxLPCTLcRO+JnFio?=
- =?us-ascii?Q?SmvZMxs1OE/JZ10borVqHQ3V7Qb/8dIaNt7nfroIYwFEgLhINT5mq/IfZeh3?=
- =?us-ascii?Q?FxgSsbWn7kw+T+wL72TDuII5yk6TteHftgVRMbTYC2yyF4YUp+E3PaTsjZvz?=
- =?us-ascii?Q?V+XpeWc/on/tmi9NfYef7WDbbQRG2FC9qHpLr6qTCjKQa6gzWqIM3M63RJSd?=
- =?us-ascii?Q?QEdaUzLppLAKgusTYr8G1NkwY409M7VdSG/Fg/oP2fSn7F9oDv8tRKcLaURJ?=
- =?us-ascii?Q?iJDrBGViAArMblpOzKL+JW7B/o+ted5nDIQKiUdBbPDak8maT6PVErQBrBRP?=
- =?us-ascii?Q?U+BIRAIKjotYNiWaZu8HZc8YA1/rP8HW0zJggBn3IOJXZPzL67i4sI7JGghn?=
- =?us-ascii?Q?hTUI+y26eI8gCjXONsyHcV+0jjg0JnbwNCoFCl4/FdvuSB8c1wSvIfpuNGNB?=
- =?us-ascii?Q?y9vbn2tOQSUAGDVedcNUoZy9OYle14fAJhrhMtEC2D2cOm3C4KDzBX0HHViN?=
- =?us-ascii?Q?8qGEJ9OWnZtg2A3v9/qrtF3UVjynnL7zyIADvChnz48By5Fe2j+E/2stPMXq?=
- =?us-ascii?Q?NfsISh15Jk1bKQjyBHw6nv6JcaYeSv0Ef9LFZTtCz7SX7YkcczXeXnGwpSmg?=
- =?us-ascii?Q?70nHR58x22sj1U/2OFrhAiNr2Pkjg4+kdPElkuvRfYvtDhRevdl9O30fdJ65?=
- =?us-ascii?Q?EZtJYM7cKLeVSiF1jD71i3/i9079YAE4DH4QQtuMgmif+tsKn8TXlHY3IOAe?=
- =?us-ascii?Q?yOHgB4GYi2QgzYrqL7tiprMnOED9oqpQT1LvQc4IjM0zStwcMSVmy4dCaGif?=
- =?us-ascii?Q?aU4VKsnME1R/jKZvKXBygITfY7tP257xj0NPLTZKWRWC0oiSZZnNE9S+7RGQ?=
- =?us-ascii?Q?CBQmwAdiQ3+e8GjPZ7BS0JKQeR/hg1mldrfh9aaGP9ZtAh043i2Uj9fTJlXP?=
- =?us-ascii?Q?EHqkxx4DS1iHs/ZQrLzOaOvrzHHBJCCgGtkGBIVAnRUqBm62gXT/0lU3s/L7?=
- =?us-ascii?Q?EGozG6IFR84EnjFtadj4ZRVnJgJntw/oXi/Fzi6sW1bZjxXh2fJHYWoiWqvX?=
- =?us-ascii?Q?Zj+WQpmWNjjhotEka5/2TatPeA0MUwCc+NIXy587J0+S7m+z2PtkhK8cHp+/?=
- =?us-ascii?Q?HTgz6YuWgnN+LhuAUTrqQMtga+Ylk7TIWW5SIRA+FMay6yDeEX1kqCuN2nEH?=
- =?us-ascii?Q?CqTZRDQZ7qyB+wZkXEWoL7GGjFhCQymKAILrNGcS6nv1Cpv9OHpm6djLO8OD?=
- =?us-ascii?Q?+UphbVfR6LwYiUAhNBrWzgRpPAXIpxRXjPSAEGoBqRUX0Jz7gdP84o6HfgKe?=
- =?us-ascii?Q?Y0GmqsIcuPsNKB4HqXl7f0pRTb/ZI6lhbdHIwgPIWBi4qOH98Xkeoa53aIRB?=
- =?us-ascii?Q?Mka4/KVWfGF3eDy8gBK2zZpJti+twtYxKjhAIHTpEVpRbXTuWWYMS+qBd8cK?=
- =?us-ascii?Q?ovQ1QMiueAzWueGX/u7B0r+CAhgG1GUDkvQwNgmnVnY75dgV+eu8b7PEKOFS?=
- =?us-ascii?Q?zTSsfXQoP4y9fwLmLACCXLBtWmpyfgV1AEkfzABWwOsTA3wDABxU7tf7DoAu?=
- =?us-ascii?Q?OZtaO7tQzC9jtokiBIR5sxxhjLkBHRGo2YSsXNKTWH7uJBVbJsPqeZJgS/MQ?=
- =?us-ascii?Q?InEtSUeLdQRqfli8/fmtt8ZZD/5kWHmHsy9HNNfgMJGV/vAeD+IJh8ZAmP+H?=
- =?us-ascii?Q?7FL2HkJik8MFa8eb5LJrZPP7Jgmjdfqg8jdQj8Fc6uDR7FNtAV+ulKLAloox?=
- =?us-ascii?Q?ENmsh36jYxcpI+F3totiP1o9cZPtxLY=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?mzH8McMb+/x1D1kZJ24tMNjmWkOH2WUiYJNwR68bmbdRnuQUu0P83TC5Z3Zb?=
+ =?us-ascii?Q?f4E1oSZvo5/mf4TDh+3x75p+Ve8WlixUSsxdz8ctehyvWEnu73TmCS15Khke?=
+ =?us-ascii?Q?H519Udy95EKDWEqc2+7R5qvYxjDEhtcmBDaDrdNknP+eYYD12JaPdsYLFcNr?=
+ =?us-ascii?Q?9xKjZ7mcyNRgbf8E9DaqV5Q7xf8pkvEDVShObatfbD76jxSdcEEkjCtN6Z4Y?=
+ =?us-ascii?Q?cJ+9VwlfLNJgvYER796EwD+FmylOPIZ/E0BDGwYdJtxzOhKL7Yhgtm3a9i/f?=
+ =?us-ascii?Q?f2JkilcS0/7KvcJBN2omrTBL8Pi7ZUcgkNrrO9cy7hQ5dE0mxES+eGiMmTkl?=
+ =?us-ascii?Q?EUOdjbKwc1dM/ZAl/B0bOdsn5iz216PkCu04YJjfqRYga2hcZVJPnFIO0yQS?=
+ =?us-ascii?Q?6u7f6RjuPnRJhGTnCBJ9UvPh1/3qmUAYmMcoJXVT/f4p9akQZhh9qJlNKALl?=
+ =?us-ascii?Q?Hj7+EvdTtwRjWAddXwPEtCDPj4uZar2LbsHPpeO0shnqjbfGD/zfDbQYCIQC?=
+ =?us-ascii?Q?jUyQ7IVtGNhvCkNV+r+6JEu4mRlFmcHRjBHoR4Bf7WYSA3k688tQWtTU7jXq?=
+ =?us-ascii?Q?EMAqSE9WdoISqDEf1CqAEyFNX6mwPiD6YdRx2D8Dl/+bA9jqycENLaHHEBAT?=
+ =?us-ascii?Q?ug21IiNekfDB8iljzyKFrW3jrSL+Zs53CmseU+aV7XwzWbuTPFo49+4wnEaD?=
+ =?us-ascii?Q?kSc3sNH5UwLkgCPXB8RwF5Pm2R9yyjPnb/MyaP0PhEvFR/x48+ppAW5/lAjb?=
+ =?us-ascii?Q?idcrzKGqZM7TcByJ1i3UqC6GTx2E34r2H16B16M2OJwUTYW/2Dvv7pfBHa2U?=
+ =?us-ascii?Q?MSB7Kaw+4fI1AFrv8LOjTAAsXhDheqvi5pL8piWnBNB1U1koGCuOujTLmZEi?=
+ =?us-ascii?Q?cPscgjyUWqwEV2GX+E/jf+30GFA4wJd/Yq37ywjCKaBpCyRtZseelEL1nVw6?=
+ =?us-ascii?Q?T1FzS3g+1rhnBjF6RAUWCHnG5pSc/5hFbOxpzWsxDwaCLR46mf2f+aoaEZlG?=
+ =?us-ascii?Q?r+BgWyDfKc6xLZe9dOyrjFI8oOOBbKn0zEnuc2vba6Bab7dZWpKwU6gyKNcB?=
+ =?us-ascii?Q?N33ffkv6Mh7h0x4nhtdx1L+1UqF3tvwB5O/+DPix/c+l5JcH9KtmzoHGPMgi?=
+ =?us-ascii?Q?HYBy3GCLqCIWXnDlKY405oPejMDmjnLqcL5EP2+DO08ngJmDDTfrgPXIV2JL?=
+ =?us-ascii?Q?yGum863LWZr6gle20Udf9YtbSNnP4OD24+tN0H5+WxjfuEW2mFiAyjYLrtnQ?=
+ =?us-ascii?Q?MRU/F9Xs17KA1mhTYu+IWoupaWH98/t9MMDAnoCmyPBpS+PZqra4VX9NslNb?=
+ =?us-ascii?Q?yUliEE31rLwANlFCbdeOq2gteqJ7vXo4oLhNUiBh2jquG0jQhx4B5tNxF5aO?=
+ =?us-ascii?Q?5LqtUqfATlT7oCzYojmKEJck+qWPP3lDGkxN50o6u6TOLeHSZ7gpyw95ERUb?=
+ =?us-ascii?Q?jnUR0i1FkuYyoyCD2ZL18WkBmn/S6uosJtX0vQDbHefBdDW3giijxiNfOJk0?=
+ =?us-ascii?Q?D/BriCXxkhQ9wwZlFMC4kbWmZt0c6fwnJo5UJadVmrxl+ylOOORtRYRQpoQx?=
+ =?us-ascii?Q?IgPSeRSJgHBscHHi8BRDhX1DATWeSutippziMMCqOeoHVaMdRkUfsfQs6GEC?=
+ =?us-ascii?Q?5/NrlwEYDtvDp2N+ziwTJ3bRKEe691sBn0c93iYj/tgoYH3eyPHxlwoSbEQj?=
+ =?us-ascii?Q?ttRETysnkxlQmGYEmIFK0G7LPpZ0L1xMqX1O8/2heR5hrj0cctEicfm0zStM?=
+ =?us-ascii?Q?voOaPcnoo7nntIkFcggIH3/3//JDdQM=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 275c7796-7225-45ba-b5c2-08df5d4e3358
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3ffed057-6cbd-4967-719e-08df5d4e326d
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:30:56.2156 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:30:54.7811 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jb3wQRo75pDwSf6jW6LMyyWRpXDLqQBc1EGKArZ3guhTFv16UnsyV9M4xlcikpOdXMSLUzMqpq8cDhFud1LbNNbo49YUVSsZCLb7VM1ss50=
+X-MS-Exchange-CrossTenant-UserPrincipalName: RST0nv/6tfnzeJmdF7B6lH4RM71uLJyTgOqCoA4QjfWKfccqACR9s0N+3GuJix9RQjeXA4Wb7V+Fow8xqAdtkCOIsjEp6NW4SYhOSa+22BY=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0838
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -186,57 +188,102 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the pin tables of the JHB100 BMC peripheral domains 0 to 3 and of
-the peripheral-2 power-OK domain. Domains 0 and 1 are also built for
-SPL; the others are only built for U-Boot proper.
+Add the core of the combined pinctrl and GPIO driver for the StarFive
+JHB100 and the pin tables of the four system domains, SYS0, SYS0H,
+SYS1 and SYS2. Pad configuration covers bias, drive strength, slew
+rate, schmitt trigger and input enable, with the separate RGMII, I3C
+and VGA/ADC pad layouts handled individually.
+
+SYS0 and SYS2 are also built for SPL. SYS0H and SYS1 are only built for
+U-Boot proper, to keep SPL within its size limit.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- drivers/pinctrl/starfive/Makefile             |   5 +
- .../pinctrl-starfive-jhb100-bmcperiph0.c      | 177 ++++++++++++++++++
- .../pinctrl-starfive-jhb100-bmcperiph1.c      | 177 ++++++++++++++++++
- .../pinctrl-starfive-jhb100-bmcperiph2-pok.c  | 114 +++++++++++
- .../pinctrl-starfive-jhb100-bmcperiph2.c      | 137 ++++++++++++++
- .../pinctrl-starfive-jhb100-bmcperiph3.c      | 117 ++++++++++++
- 6 files changed, 727 insertions(+)
- create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph0.c
- create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph1.c
- create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2-pok.c
- create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2.c
- create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph3.c
+ MAINTAINERS                                   |   1 +
+ drivers/pinctrl/starfive/Kconfig              |  13 +-
+ drivers/pinctrl/starfive/Makefile             |   7 +
+ .../starfive/pinctrl-starfive-jhb100-sys0.c   | 100 +++
+ .../starfive/pinctrl-starfive-jhb100-sys0h.c  | 108 +++
+ .../starfive/pinctrl-starfive-jhb100-sys1.c   | 104 +++
+ .../starfive/pinctrl-starfive-jhb100-sys2.c   | 184 +++++
+ .../starfive/pinctrl-starfive-jhb100.c        | 650 ++++++++++++++++++
+ .../starfive/pinctrl-starfive-jhb100.h        |  71 ++
+ 9 files changed, 1237 insertions(+), 1 deletion(-)
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0.c
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0h.c
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys1.c
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys2.c
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100.c
+ create mode 100644 drivers/pinctrl/starfive/pinctrl-starfive-jhb100.h
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index ed95c15559a..289a7729cbd 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1602,6 +1602,7 @@ F:	arch/riscv/include/asm/arch-jhb100/
+ F:	board/starfive/jhb100/
+ F:	drivers/clk/starfive/clk-jhb100*
+ F:	drivers/misc/starfive-jhb100-io-domain.c
++F:	drivers/pinctrl/starfive/pinctrl-starfive-jhb100*
+ F:	drivers/reset/reset-jhb100.c
+ F:	include/dt-bindings/*/starfive,jhb100-*.h
+ 
+diff --git a/drivers/pinctrl/starfive/Kconfig b/drivers/pinctrl/starfive/Kconfig
+index 1b859c863e2..2f8bf0fbe3f 100644
+--- a/drivers/pinctrl/starfive/Kconfig
++++ b/drivers/pinctrl/starfive/Kconfig
+@@ -14,7 +14,7 @@ config SPL_PINCTRL_STARFIVE_JH7110
+ 
+ config PINCTRL_STARFIVE
+ 	bool "Pinctrl driver for StarFive SoC"
+-	depends on PINCTRL_FULL && STARFIVE_JH7110
++	depends on PINCTRL_FULL && (STARFIVE_JH7110 || STARFIVE_JHB100)
+ 	help
+ 	  Say yes here to support pin control on the StarFive RISC-V SoC.
+ 	  This also provides an interface to the GPIO pins not used by other
+@@ -26,3 +26,14 @@ config PINCTRL_STARFIVE_JH7110
+ 	depends on  PINCTRL_STARFIVE
+ 	help
+ 	  This selects the pinctrl driver for JH7110 starfive.
++
++config PINCTRL_STARFIVE_JHB100
++	bool "Pinctrl and GPIO driver for StarFive JHB100 SoC"
++	depends on PINCTRL_STARFIVE && DM_GPIO
++	select STARFIVE_JHB100_IODOMAIN
++	select SPL_STARFIVE_JHB100_IODOMAIN if SPL_PINCTRL && SPL_MISC
++	help
++	  Support for the pin controllers of the StarFive JHB100 SoC.
++	  Each pin domain of the SoC is one controller, which selects
++	  the pin function and the pad configuration and provides the
++	  pins as GPIOs.
 diff --git a/drivers/pinctrl/starfive/Makefile b/drivers/pinctrl/starfive/Makefile
-index e143ba8c4e4..cf89384450b 100644
+index d00fd672c56..e143ba8c4e4 100644
 --- a/drivers/pinctrl/starfive/Makefile
 +++ b/drivers/pinctrl/starfive/Makefile
-@@ -4,9 +4,14 @@
+@@ -3,3 +3,10 @@
+ # SoC Drivers
  obj-$(CONFIG_$(PHASE_)PINCTRL_STARFIVE_JH7110)	+= pinctrl-jh7110.o
  obj-$(CONFIG_$(PHASE_)PINCTRL_STARFIVE_JH7110)	+= pinctrl-jh7110-sys.o pinctrl-jh7110-aon.o
- obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100.o
-+obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-bmcperiph0.o
-+obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-bmcperiph1.o
- obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys0.o
- obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys2.o
- ifndef CONFIG_SPL_BUILD
-+obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-bmcperiph2.o
-+obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-bmcperiph2-pok.o
-+obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-bmcperiph3.o
- obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys0h.o
- obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys1.o
- endif
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph0.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph0.c
++obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100.o
++obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys0.o
++obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys2.o
++ifndef CONFIG_SPL_BUILD
++obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys0h.o
++obj-$(CONFIG_PINCTRL_STARFIVE_JHB100)	+= pinctrl-starfive-jhb100-sys1.o
++endif
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0.c
 new file mode 100644
-index 00000000000..4449cc5533a
+index 00000000000..71c7afcf156
 --- /dev/null
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph0.c
-@@ -0,0 +1,177 @@
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0.c
+@@ -0,0 +1,100 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Pinctrl / GPIO driver for StarFive JHB100 SoC bmcperiph0 controller
++ * Pinctrl / GPIO driver for StarFive JHB100 SoC Systop sys0
 + *
 + * Copyright (C) 2026 StarFive Technology Co., Ltd.
 + * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
@@ -249,143 +296,67 @@ index 00000000000..4449cc5533a
 +
 +#include "pinctrl-starfive-jhb100.h"
 +
-+#define JHB100_BMCPERIPH0_NGPIO			60
-+#define JHB100_BMCPERIPH0_PADCFG_BASE		0x14
++#define JHB100_SYSTOP_SYS0_NGPIO		4
++#define JHB100_SYSTOP_SYS0_PADCFG_BASE		0x0c
 +
 +/* registers */
-+#define JHB100_BMCPERIPH0_GPIO_O_SEL		0x104
-+#define JHB100_BMCPERIPH0_GPIO_OEN_SEL		0x10c
-+#define JHB100_BMCPERIPH0_GPIOIN		0x114
-+#define JHB100_BMCPERIPH0_FUNC_SEL		0x11c
++#define JHB100_SYSTOP_SYS0_GPIO_O_SEL		0x038
++#define JHB100_SYSTOP_SYS0_GPIO_OEN_SEL		0x03c
++#define JHB100_SYSTOP_SYS0_GPIOIN		0x040
++#define JHB100_SYSTOP_SYS0_FUNC_SEL		0x044
 +
-+#define JHB100_BMCPERIPH0_GPIOEN0		0x12c
-+#define JHB100_BMCPERIPH0_GPIOEN1		0x130
-+#define JHB100_BMCPERIPH0_GPIOIS0		0x134
-+#define JHB100_BMCPERIPH0_GPIOIS1		0x138
-+#define JHB100_BMCPERIPH0_GPIOIC0		0x13c
-+#define JHB100_BMCPERIPH0_GPIOIC1		0x140
-+#define JHB100_BMCPERIPH0_GPIOIE0		0x144
-+#define JHB100_BMCPERIPH0_GPIOIE1		0x148
-+#define JHB100_BMCPERIPH0_GPIOIHL0		0x14c
-+#define JHB100_BMCPERIPH0_GPIOIHL1		0x150
-+#define JHB100_BMCPERIPH0_GPIOIBE0		0x154
-+#define JHB100_BMCPERIPH0_GPIOIBE1		0x158
-+#define JHB100_BMCPERIPH0_GPIOIEV0		0x15c
-+#define JHB100_BMCPERIPH0_GPIOIEV1		0x160
++#define JHB100_SYSTOP_SYS0_GPIOEN0		0x048
++#define JHB100_SYSTOP_SYS0_GPIOIS0		0x04c
++#define JHB100_SYSTOP_SYS0_GPIOIC0		0x050
++#define JHB100_SYSTOP_SYS0_GPIOIE0		0x054
++#define JHB100_SYSTOP_SYS0_GPIOIHL0		0x058
++#define JHB100_SYSTOP_SYS0_GPIOIBE0		0x05c
++#define JHB100_SYSTOP_SYS0_GPIOIEV0		0x060
 +
-+#define JHB100_BMCPERIPH0_I3CPAD_PIN_START	0
-+#define JHB100_BMCPERIPH0_I3CPAD_PIN_END	59
-+
-+#ifndef CONFIG_SPL_BUILD /* not probed in SPL */
 +static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph0_func_sel[60] = {
-+	[0]	= { 0x11c,	0,	1 },
-+	[1]	= { 0x11c,	2,	1 },
-+	[2]	= { 0x11c,	4,	1 },
-+	[3]	= { 0x11c,	6,	1 },
-+	[4]	= { 0x11c,	8,	1 },
-+	[5]	= { 0x11c,	10,	1 },
-+	[6]	= { 0x11c,	12,	1 },
-+	[7]	= { 0x11c,	14,	1 },
-+	[8]	= { 0x11c,	16,	2 },
-+	[9]	= { 0x11c,	18,	2 },
-+	[10]	= { 0x11c,	20,	2 },
-+	[11]	= { 0x11c,	22,	2 },
-+	[12]	= { 0x11c,	24,	2 },
-+	[13]	= { 0x11c,	26,	2 },
-+	[14]	= { 0x11c,	28,	2 },
-+	[15]	= { 0x11c,	30,	2 },
-+	[16]	= { 0x120,	0,	2 },
-+	[17]	= { 0x120,	2,	2 },
-+	[18]	= { 0x120,	4,	2 },
-+	[19]	= { 0x120,	6,	2 },
-+	[20]	= { 0x120,	8,	2 },
-+	[21]	= { 0x120,	10,	2 },
-+	[22]	= { 0x120,	12,	2 },
-+	[23]	= { 0x120,	14,	2 },
-+	[24]	= { 0x120,	16,	2 },
-+	[25]	= { 0x120,	18,	2 },
-+	[26]	= { 0x120,	20,	2 },
-+	[27]	= { 0x120,	22,	2 },
-+	[28]	= { 0x120,	24,	1 },
-+	[29]	= { 0x120,	26,	1 },
-+	[30]	= { 0x120,	28,	2 },
-+	[31]	= { 0x120,	30,	2 },
-+	[32]	= { 0x124,	0,	2 },
-+	[33]	= { 0x124,	2,	2 },
-+	[34]	= { 0x124,	4,	2 },
-+	[35]	= { 0x124,	6,	2 },
-+	[36]	= { 0x124,	8,	1 },
-+	[37]	= { 0x124,	10,	1 },
-+	[38]	= { 0x124,	12,	1 },
-+	[39]	= { 0x124,	14,	1 },
-+	[40]	= { 0x124,	16,	1 },
-+	[41]	= { 0x124,	18,	1 },
-+	[42]	= { 0x124,	20,	1 },
-+	[43]	= { 0x124,	22,	1 },
-+	[44]	= { 0x124,	24,	1 },
-+	[45]	= { 0x124,	26,	1 },
-+	[46]	= { 0x124,	28,	1 },
-+	[47]	= { 0x124,	30,	1 },
-+	[48]	= { 0x128,	0,	1 },
-+	[49]	= { 0x128,	2,	1 },
-+	[50]	= { 0x128,	4,	1 },
-+	[51]	= { 0x128,	6,	1 },
-+	[52]	= { 0x128,	8,	1 },
-+	[53]	= { 0x128,	10,	1 },
-+	[54]	= { 0x128,	12,	1 },
-+	[55]	= { 0x128,	14,	1 },
-+	[56]	= { 0x128,	16,	1 },
-+	[57]	= { 0x128,	18,	1 },
-+	[58]	= { 0x128,	20,	1 },
-+	[59]	= { 0x128,	22,	1 },
++	jhb100_systop_sys0_func_sel[4] = {
++	[0]	= { 0x44,	0,	1 },
++	[1]	= { 0x44,	2,	1 },
++	[2]	= { 0x44,	4,	1 },
++	[3]	= { 0x44,	6,	1,	1 },
 +};
 +
-+static void jhb100_bmcperiph0_init_hw(struct udevice *dev)
++static void jhb100_systop_sys0_init_hw(struct udevice *dev)
 +{
 +	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
 +
 +	/* mask all GPIO interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH0_GPIOEN0);
-+	writel(0U, priv->base + JHB100_BMCPERIPH0_GPIOEN1);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS0_GPIOEN0);
 +	/* clear all interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH0_GPIOIC0);
-+	writel(0U, priv->base + JHB100_BMCPERIPH0_GPIOIC1);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS0_GPIOIC0);
 +}
 +
-+static int jhb100_bmcperiph0_get_padcfg_base(struct udevice *dev, u32 pin)
++static int jhb100_systop_sys0_get_padcfg_base(struct udevice *dev, u32 pin)
 +{
-+	if (pin < JHB100_BMCPERIPH0_NGPIO)
-+		return JHB100_BMCPERIPH0_PADCFG_BASE;
-+	puts("Not a valid BMCPERIPH0 pin number!\n");
++	if (pin < JHB100_SYSTOP_SYS0_NGPIO)
++		return JHB100_SYSTOP_SYS0_PADCFG_BASE;
++	puts("Not a valid SYSTOP SYS0 pin number!\n");
 +	return -1;
 +}
 +
-+static bool jhb100_bmcperiph0_is_i3cpad(u32 pin)
-+{
-+	return (pin >= JHB100_BMCPERIPH0_I3CPAD_PIN_START &&
-+		pin <= JHB100_BMCPERIPH0_I3CPAD_PIN_END);
-+}
-+
-+static const struct jhb100_pinctrl_soc_info jhb100_bmcperiph0_pinctrl_info = {
-+	.npins				= ARRAY_SIZE(jhb100_bmcperiph0_func_sel),
-+	.ngpios				= JHB100_BMCPERIPH0_NGPIO,
-+	.name				= "BMCPERIPH0_GPIO",
-+	.gpio_o_sel_reg_base		= JHB100_BMCPERIPH0_GPIO_O_SEL,
++static const struct jhb100_pinctrl_soc_info jhb100_systop_sys0_pinctrl_info = {
++	.npins				= ARRAY_SIZE(jhb100_systop_sys0_func_sel),
++	.ngpios				= JHB100_SYSTOP_SYS0_NGPIO,
++	.name				= "SYSTOP_SYS0_GPIO",
++	.gpio_o_sel_reg_base		= JHB100_SYSTOP_SYS0_GPIO_O_SEL,
 +	.gpio_o_sel_mask		= GENMASK(0, 0),
-+	.gpio_oen_sel_reg_base		= JHB100_BMCPERIPH0_GPIO_OEN_SEL,
++	.gpio_oen_sel_reg_base		= JHB100_SYSTOP_SYS0_GPIO_OEN_SEL,
 +	.gpio_oen_sel_mask		= GENMASK(0, 0),
-+	.gpio_func_sel_reg_base		= JHB100_BMCPERIPH0_FUNC_SEL,
++	.gpio_func_sel_reg_base		= JHB100_SYSTOP_SYS0_FUNC_SEL,
 +	.gpio_func_sel_mask		= GENMASK(1, 0),
-+	.gpioin_reg_base		= JHB100_BMCPERIPH0_GPIOIN,
-+	.func_sel			= jhb100_bmcperiph0_func_sel,
-+	.gpio_init_hw			= jhb100_bmcperiph0_init_hw,
-+	.get_padcfg_base		= jhb100_bmcperiph0_get_padcfg_base,
++	.gpioin_reg_base		= JHB100_SYSTOP_SYS0_GPIOIN,
++	.func_sel			= jhb100_systop_sys0_func_sel,
++	.gpio_init_hw			= jhb100_systop_sys0_init_hw,
++	.get_padcfg_base		= jhb100_systop_sys0_get_padcfg_base,
 +	.debouce_width_mask		= GENMASK(31, 15),
-+	.is_i3cpad			= jhb100_bmcperiph0_is_i3cpad,
 +};
 +
-+static int jhb100_bmcperiph0_pinctrl_probe(struct udevice *dev)
++static int jhb100_systop_sys0_pinctrl_probe(struct udevice *dev)
 +{
 +	struct jhb100_pinctrl_soc_info *info =
 +		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
@@ -393,33 +364,32 @@ index 00000000000..4449cc5533a
 +	return starfive_pinctrl_probe(dev, info);
 +}
 +
-+static const struct udevice_id jhb100_bmcperiph0_pinctrl_ids[] = {
++static const struct udevice_id jhb100_systop_sys0_pinctrl_ids[] = {
 +	{
-+		.compatible = "starfive,jhb100-per0-pinctrl",
-+		.data = (ulong)&jhb100_bmcperiph0_pinctrl_info,
++		.compatible = "starfive,jhb100-sys0-pinctrl",
++		.data = (ulong)&jhb100_systop_sys0_pinctrl_info,
 +	},
 +	{ /* sentinel */ }
 +};
 +
-+U_BOOT_DRIVER(jhb100_bmcperiph0_pinctrl) = {
-+	.name		= "starfive-jhb100-sys-pinctrl-bmcperiph0",
++U_BOOT_DRIVER(jhb100_systop_sys0_pinctrl) = {
++	.name		= "starfive-jhb100-sys-pinctrl-systop-sys0",
 +	.id		= UCLASS_PINCTRL,
-+	.of_match	= jhb100_bmcperiph0_pinctrl_ids,
++	.of_match	= jhb100_systop_sys0_pinctrl_ids,
 +	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
 +	.ops		= &starfive_pinctrl_ops,
-+	.probe		= jhb100_bmcperiph0_pinctrl_probe,
++	.probe		= jhb100_systop_sys0_pinctrl_probe,
 +	.bind		= starfive_pinctrl_bind,
 +};
-+#endif /* CONFIG_SPL_BUILD */
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph1.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph1.c
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0h.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0h.c
 new file mode 100644
-index 00000000000..596c61b4dc1
+index 00000000000..de951a7866f
 --- /dev/null
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph1.c
-@@ -0,0 +1,177 @@
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys0h.c
+@@ -0,0 +1,108 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Pinctrl / GPIO driver for StarFive JHB100 SoC bmcperiph1 controller
++ * Pinctrl / GPIO driver for StarFive JHB100 SoC Systop sys0h
 + *
 + * Copyright (C) 2026 StarFive Technology Co., Ltd.
 + * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
@@ -432,144 +402,375 @@ index 00000000000..596c61b4dc1
 +
 +#include "pinctrl-starfive-jhb100.h"
 +
-+#define JHB100_BMCPERIPH1_NGPIO			36
-+#define JHB100_BMCPERIPH1_PADCFG_BASE		0x14
++#define JHB100_SYSTOP_SYS0H_NGPIO		12
++#define JHB100_SYSTOP_SYS0H_PADCFG_BASE		0x04
 +
 +/* registers */
-+#define JHB100_BMCPERIPH1_GPIO_O_SEL		0x0a4
-+#define JHB100_BMCPERIPH1_GPIO_OEN_SEL		0x0ac
-+#define JHB100_BMCPERIPH1_GPIOIN		0x0b4
-+#define JHB100_BMCPERIPH1_FUNC_SEL		0x0bc
++#define JHB100_SYSTOP_SYS0H_GPIO_O_SEL		0x034
++#define JHB100_SYSTOP_SYS0H_GPIO_OEN_SEL	0x038
++#define JHB100_SYSTOP_SYS0H_GPIOIN		0x03c
++#define JHB100_SYSTOP_SYS0H_FUNC_SEL		0x040
 +
-+#define JHB100_BMCPERIPH1_GPIOEN0		0x0c8
-+#define JHB100_BMCPERIPH1_GPIOEN1		0x0cc
-+#define JHB100_BMCPERIPH1_GPIOIS0		0x0d0
-+#define JHB100_BMCPERIPH1_GPIOIS1		0x0d4
-+#define JHB100_BMCPERIPH1_GPIOIC0		0x0d8
-+#define JHB100_BMCPERIPH1_GPIOIC1		0x0dc
-+#define JHB100_BMCPERIPH1_GPIOIE0		0x0e0
-+#define JHB100_BMCPERIPH1_GPIOIE1		0x0e4
-+#define JHB100_BMCPERIPH1_GPIOIHL0		0x0e8
-+#define JHB100_BMCPERIPH1_GPIOIHL1		0x0ec
-+#define JHB100_BMCPERIPH1_GPIOIBE0		0x0f0
-+#define JHB100_BMCPERIPH1_GPIOIBE1		0x0f4
-+#define JHB100_BMCPERIPH1_GPIOIEV0		0x0f8
-+#define JHB100_BMCPERIPH1_GPIOIEV1		0x0fc
++#define JHB100_SYSTOP_SYS0H_GPIOEN0		0x044
++#define JHB100_SYSTOP_SYS0H_GPIOIS0		0x048
++#define JHB100_SYSTOP_SYS0H_GPIOIC0		0x04c
++#define JHB100_SYSTOP_SYS0H_GPIOIE0		0x050
++#define JHB100_SYSTOP_SYS0H_GPIOIHL0		0x054
++#define JHB100_SYSTOP_SYS0H_GPIOIBE0		0x058
++#define JHB100_SYSTOP_SYS0H_GPIOIEV0		0x05c
 +
-+#define JHB100_BMCPERIPH1_I3CPAD_PIN_START	32
-+#define JHB100_BMCPERIPH1_I3CPAD_PIN_END	35
++static const struct jhb100_gpio_func_sel
++	jhb100_systop_sys0h_func_sel[12] = {
++	[0]	= { 0x40,	0,	1 },
++	[1]	= { 0x40,	2,	1 },
++	[2]	= { 0x40,	4,	1 },
++	[3]	= { 0x40,	6,	1 },
++	[4]	= { 0x40,	8,	1 },
++	[5]	= { 0x40,	10,	1 },
++	[6]	= { 0x40,	12,	1 },
++	[7]	= { 0x40,	14,	1,	1 },
++	[8]	= { 0x40,	16,	3 },
++	[9]	= { 0x40,	18,	3 },
++	[10]	= { 0x40,	20,	2 },
++	[11]	= { 0x40,	22,	2 },
++};
 +
++static void jhb100_systop_sys0h_init_hw(struct udevice *dev)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++
++	/* mask all GPIO interrupts */
++	writel(0U, priv->base + JHB100_SYSTOP_SYS0H_GPIOEN0);
++	/* clear all interrupts */
++	writel(0U, priv->base + JHB100_SYSTOP_SYS0H_GPIOIC0);
++}
++
++static int jhb100_systop_sys0h_get_padcfg_base(struct udevice *dev, u32 pin)
++{
++	if (pin < JHB100_SYSTOP_SYS0H_NGPIO)
++		return JHB100_SYSTOP_SYS0H_PADCFG_BASE;
++	puts("Not a valid SYSTOP SYS0H pin number!\n");
++	return -1;
++}
++
++static const struct jhb100_pinctrl_soc_info jhb100_systop_sys0h_pinctrl_info = {
++	.npins				= ARRAY_SIZE(jhb100_systop_sys0h_func_sel),
++	.ngpios				= JHB100_SYSTOP_SYS0H_NGPIO,
++	.name				= "SYSTOP_SYS0H_GPIO",
++	.gpio_o_sel_reg_base		= JHB100_SYSTOP_SYS0H_GPIO_O_SEL,
++	.gpio_o_sel_mask		= GENMASK(0, 0),
++	.gpio_oen_sel_reg_base		= JHB100_SYSTOP_SYS0H_GPIO_OEN_SEL,
++	.gpio_oen_sel_mask		= GENMASK(0, 0),
++	.gpio_func_sel_reg_base		= JHB100_SYSTOP_SYS0H_FUNC_SEL,
++	.gpio_func_sel_mask		= GENMASK(1, 0),
++	.gpioin_reg_base		= JHB100_SYSTOP_SYS0H_GPIOIN,
++	.func_sel			= jhb100_systop_sys0h_func_sel,
++	.gpio_init_hw			= jhb100_systop_sys0h_init_hw,
++	.get_padcfg_base		= jhb100_systop_sys0h_get_padcfg_base,
++	.debouce_width_mask		= GENMASK(31, 15),
++};
++
++static int jhb100_systop_sys0h_pinctrl_probe(struct udevice *dev)
++{
++	struct jhb100_pinctrl_soc_info *info =
++		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
++
++	return starfive_pinctrl_probe(dev, info);
++}
++
++static const struct udevice_id jhb100_systop_sys0h_pinctrl_ids[] = {
++	{
++		.compatible = "starfive,jhb100-sys0h-pinctrl",
++		.data = (ulong)&jhb100_systop_sys0h_pinctrl_info,
++	},
++	{ /* sentinel */ }
++};
++
++U_BOOT_DRIVER(jhb100_systop_sys0h_pinctrl) = {
++	.name		= "starfive-jhb100-sys-pinctrl-systop-sys0h",
++	.id		= UCLASS_PINCTRL,
++	.of_match	= jhb100_systop_sys0h_pinctrl_ids,
++	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
++	.ops		= &starfive_pinctrl_ops,
++	.probe		= jhb100_systop_sys0h_pinctrl_probe,
++	.bind		= starfive_pinctrl_bind,
++};
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys1.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys1.c
+new file mode 100644
+index 00000000000..374d074ec25
+--- /dev/null
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys1.c
+@@ -0,0 +1,104 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Pinctrl / GPIO driver for StarFive JHB100 SoC Systop sys1
++ *
++ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++ */
++
++#include <dm/device_compat.h>
++#include <dm/read.h>
++#include <linux/io.h>
++
++#include "pinctrl-starfive-jhb100.h"
++
++#define JHB100_SYSTOP_SYS1_NGPIO		8
++#define JHB100_SYSTOP_SYS1_PADCFG_BASE		0x04
++
++/* registers */
++#define JHB100_SYSTOP_SYS1_GPIO_O_SEL		0x024
++#define JHB100_SYSTOP_SYS1_GPIO_OEN_SEL		0x028
++#define JHB100_SYSTOP_SYS1_GPIOIN		0x02c
++#define JHB100_SYSTOP_SYS1_FUNC_SEL		0x030
++
++#define JHB100_SYSTOP_SYS1_GPIOEN0		0x034
++#define JHB100_SYSTOP_SYS1_GPIOIS0		0x038
++#define JHB100_SYSTOP_SYS1_GPIOIC0		0x03c
++#define JHB100_SYSTOP_SYS1_GPIOIE0		0x040
++#define JHB100_SYSTOP_SYS1_GPIOIHL0		0x044
++#define JHB100_SYSTOP_SYS1_GPIOIBE0		0x048
++#define JHB100_SYSTOP_SYS1_GPIOIEV0		0x04c
++
++static const struct jhb100_gpio_func_sel
++	jhb100_systop_sys1_func_sel[8] = {
++	[0]	= { 0x30,	0,	3 },
++	[1]	= { 0x30,	2,	3 },
++	[2]	= { 0x30,	4,	3 },
++	[3]	= { 0x30,	6,	3 },
++	[4]	= { 0x30,	8,	3 },
++	[5]	= { 0x30,	10,	3 },
++	[6]	= { 0x30,	12,	3 },
++	[7]	= { 0x30,	14,	3,	1 },
++};
++
++static void jhb100_systop_sys1_init_hw(struct udevice *dev)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++
++	/* mask all GPIO interrupts */
++	writel(0U, priv->base + JHB100_SYSTOP_SYS1_GPIOEN0);
++	/* clear all interrupts */
++	writel(0U, priv->base + JHB100_SYSTOP_SYS1_GPIOIC0);
++}
++
++static int jhb100_systop_sys1_get_padcfg_base(struct udevice *dev, u32 pin)
++{
++	if (pin < JHB100_SYSTOP_SYS1_NGPIO)
++		return JHB100_SYSTOP_SYS1_PADCFG_BASE;
++	puts("Not a valid SYSTOP SYS1 pin number!\n");
++	return -1;
++}
++
++static const struct jhb100_pinctrl_soc_info jhb100_systop_sys1_pinctrl_info = {
++	.npins				= ARRAY_SIZE(jhb100_systop_sys1_func_sel),
++	.ngpios				= JHB100_SYSTOP_SYS1_NGPIO,
++	.name				= "SYSTOP_SYS1_GPIO",
++	.gpio_o_sel_reg_base		= JHB100_SYSTOP_SYS1_GPIO_O_SEL,
++	.gpio_o_sel_mask		= GENMASK(0, 0),
++	.gpio_oen_sel_reg_base		= JHB100_SYSTOP_SYS1_GPIO_OEN_SEL,
++	.gpio_oen_sel_mask		= GENMASK(0, 0),
++	.gpio_func_sel_reg_base		= JHB100_SYSTOP_SYS1_FUNC_SEL,
++	.gpio_func_sel_mask		= GENMASK(1, 0),
++	.gpioin_reg_base		= JHB100_SYSTOP_SYS1_GPIOIN,
++	.func_sel			= jhb100_systop_sys1_func_sel,
++	.gpio_init_hw			= jhb100_systop_sys1_init_hw,
++	.get_padcfg_base		= jhb100_systop_sys1_get_padcfg_base,
++	.debouce_width_mask		= GENMASK(31, 15),
++};
++
++static int jhb100_systop_sys1_pinctrl_probe(struct udevice *dev)
++{
++	struct jhb100_pinctrl_soc_info *info =
++		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
++
++	return starfive_pinctrl_probe(dev, info);
++}
++
++static const struct udevice_id jhb100_systop_sys1_pinctrl_ids[] = {
++	{
++		.compatible = "starfive,jhb100-sys1-pinctrl",
++		.data = (ulong)&jhb100_systop_sys1_pinctrl_info,
++	},
++	{ /* sentinel */ }
++};
++
++U_BOOT_DRIVER(jhb100_systop_sys1_pinctrl) = {
++	.name		= "starfive-jhb100-sys-pinctrl-systop-sys1",
++	.id		= UCLASS_PINCTRL,
++	.of_match	= jhb100_systop_sys1_pinctrl_ids,
++	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
++	.ops		= &starfive_pinctrl_ops,
++	.probe		= jhb100_systop_sys1_pinctrl_probe,
++	.bind		= starfive_pinctrl_bind,
++};
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys2.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys2.c
+new file mode 100644
+index 00000000000..e0a704cae7a
+--- /dev/null
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-sys2.c
+@@ -0,0 +1,184 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Pinctrl / GPIO driver for StarFive JHB100 SoC Systop sys2
++ *
++ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++ */
++
++#include <dm/device_compat.h>
++#include <dm/read.h>
++#include <linux/io.h>
++
++#include "pinctrl-starfive-jhb100.h"
++
++#define JHB100_SYSTOP_SYS2_NGPIO		37
++#define JHB100_SYSTOP_SYS2_PADCFG_BASE		0x10
++
++/* registers */
++#define JHB100_SYSTOP_SYS2_GPIO_O_SEL		0x0bc
++#define JHB100_SYSTOP_SYS2_GPIO_OEN_SEL		0x0c4
++#define JHB100_SYSTOP_SYS2_GPIOIN		0x0cc
++#define JHB100_SYSTOP_SYS2_FUNC_SEL		0x0d4
++
++#define JHB100_SYSTOP_SYS2_GPIOEN0		0x0e0
++#define JHB100_SYSTOP_SYS2_GPIOEN1		0x0e4
++#define JHB100_SYSTOP_SYS2_GPIOIS0		0x0e8
++#define JHB100_SYSTOP_SYS2_GPIOIS1		0x0ec
++#define JHB100_SYSTOP_SYS2_GPIOIC0		0x0f0
++#define JHB100_SYSTOP_SYS2_GPIOIC1		0x0f4
++#define JHB100_SYSTOP_SYS2_GPIOIE0		0x0f8
++#define JHB100_SYSTOP_SYS2_GPIOIE1		0x0fc
++#define JHB100_SYSTOP_SYS2_GPIOIHL0		0x100
++#define JHB100_SYSTOP_SYS2_GPIOIHL1		0x104
++#define JHB100_SYSTOP_SYS2_GPIOIBE0		0x108
++#define JHB100_SYSTOP_SYS2_GPIOIBE1		0x10c
++#define JHB100_SYSTOP_SYS2_GPIOIEV0		0x110
++#define JHB100_SYSTOP_SYS2_GPIOIEV1		0x114
++
++/*
++ * SPL only needs pins 0-31 (UART0-14 TX/RX use pad indices 0-31).
++ * Pins 32-36 are non-UART pads not used in SPL.
++ */
 +#ifdef CONFIG_SPL_BUILD
 +static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph1_func_sel[20] = {
-+	[0]	= { 0x0bc,	0,	2 },
-+	[1]	= { 0x0bc,	2,	2 },
-+	[2]	= { 0x0bc,	4,	1 },
-+	[3]	= { 0x0bc,	6,	1 },
-+	[4]	= { 0x0bc,	8,	1 },
-+	[5]	= { 0x0bc,	10,	1 },
-+	[6]	= { 0x0bc,	12,	1 },
-+	[7]	= { 0x0bc,	14,	1 },
-+	[8]	= { 0x0bc,	16,	1 },
-+	[9]	= { 0x0bc,	18,	1 },
-+	[10]	= { 0x0bc,	20,	1 },
-+	[11]	= { 0x0bc,	22,	1 },
-+	[12]	= { 0x0bc,	24,	1 },
-+	[13]	= { 0x0bc,	26,	1 },
-+	[14]	= { 0x0bc,	28,	1 },
-+	[15]	= { 0x0bc,	30,	1 },
-+	[16]	= { 0x0c0,	0,	1 },
-+	[17]	= { 0x0c0,	2,	1 },
-+	[18]	= { 0x0c0,	4,	1 },
-+	[19]	= { 0x0c0,	6,	1 },
++	jhb100_systop_sys2_func_sel[32] = {
++	[0]	= { 0xd4,	0,	1 },
++	[1]	= { 0xd4,	2,	1 },
++	[2]	= { 0xd4,	4,	1 },
++	[3]	= { 0xd4,	6,	1 },
++	[4]	= { 0xd4,	8,	1 },
++	[5]	= { 0xd4,	10,	1 },
++	[6]	= { 0xd4,	12,	1 },
++	[7]	= { 0xd4,	14,	1 },
++	[8]	= { 0xd4,	16,	1 },
++	[9]	= { 0xd4,	18,	1 },
++	[10]	= { 0xd4,	20,	1 },
++	[11]	= { 0xd4,	22,	1 },
++	[12]	= { 0xd4,	24,	3 },
++	[13]	= { 0xd4,	26,	3 },
++	[14]	= { 0xd4,	28,	3 },
++	[15]	= { 0xd4,	30,	3 },
++	[16]	= { 0xd8,	0,	3 },
++	[17]	= { 0xd8,	2,	3 },
++	[18]	= { 0xd8,	4,	2 },
++	[19]	= { 0xd8,	6,	2 },
++	[20]	= { 0xd8,	8,	3 },
++	[21]	= { 0xd8,	10,	3 },
++	[22]	= { 0xd8,	12,	3 },
++	[23]	= { 0xd8,	14,	3 },
++	[24]	= { 0xd8,	16,	3 },
++	[25]	= { 0xd8,	18,	3 },
++	[26]	= { 0xd8,	20,	3 },
++	[27]	= { 0xd8,	22,	3 },
++	[28]	= { 0xd8,	24,	2 },
++	[29]	= { 0xd8,	26,	2 },
++	[30]	= { 0xd8,	28,	2 },
++	[31]	= { 0xd8,	30,	2 },
 +};
 +#else
 +static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph1_func_sel[36] = {
-+	[0]	= { 0x0bc,	0,	2 },
-+	[1]	= { 0x0bc,	2,	2 },
-+	[2]	= { 0x0bc,	4,	1 },
-+	[3]	= { 0x0bc,	6,	1 },
-+	[4]	= { 0x0bc,	8,	1 },
-+	[5]	= { 0x0bc,	10,	1 },
-+	[6]	= { 0x0bc,	12,	1 },
-+	[7]	= { 0x0bc,	14,	1 },
-+	[8]	= { 0x0bc,	16,	1 },
-+	[9]	= { 0x0bc,	18,	1 },
-+	[10]	= { 0x0bc,	20,	1 },
-+	[11]	= { 0x0bc,	22,	1 },
-+	[12]	= { 0x0bc,	24,	1 },
-+	[13]	= { 0x0bc,	26,	1 },
-+	[14]	= { 0x0bc,	28,	1 },
-+	[15]	= { 0x0bc,	30,	1 },
-+	[16]	= { 0x0c0,	0,	1 },
-+	[17]	= { 0x0c0,	2,	1 },
-+	[18]	= { 0x0c0,	4,	1 },
-+	[19]	= { 0x0c0,	6,	1 },
-+	[20]	= { 0x0c0,	8,	1 },
-+	[21]	= { 0x0c0,	10,	1 },
-+	[22]	= { 0x0c0,	12,	1 },
-+	[23]	= { 0x0c0,	14,	1 },
-+	[24]	= { 0x0c0,	16,	1 },
-+	[25]	= { 0x0c0,	18,	1 },
-+	[26]	= { 0x0c0,	20,	1 },
-+	[27]	= { 0x0c0,	22,	1 },
-+	[28]	= { 0x0c0,	24,	1 },
-+	[29]	= { 0x0c0,	26,	1 },
-+	[30]	= { 0x0c0,	28,	1 },
-+	[31]	= { 0x0c0,	30,	1 },
-+	[32]	= { 0x0c4,	0,	2 },
-+	[33]	= { 0x0c4,	2,	2 },
-+	[34]	= { 0x0c4,	4,	2 },
-+	[35]	= { 0x0c4,	6,	2 },
++	jhb100_systop_sys2_func_sel[37] = {
++	[0]	= { 0xd4,	0,	1 },
++	[1]	= { 0xd4,	2,	1 },
++	[2]	= { 0xd4,	4,	1 },
++	[3]	= { 0xd4,	6,	1 },
++	[4]	= { 0xd4,	8,	1 },
++	[5]	= { 0xd4,	10,	1 },
++	[6]	= { 0xd4,	12,	1 },
++	[7]	= { 0xd4,	14,	1 },
++	[8]	= { 0xd4,	16,	1 },
++	[9]	= { 0xd4,	18,	1 },
++	[10]	= { 0xd4,	20,	1 },
++	[11]	= { 0xd4,	22,	1 },
++	[12]	= { 0xd4,	24,	3 },
++	[13]	= { 0xd4,	26,	3 },
++	[14]	= { 0xd4,	28,	3 },
++	[15]	= { 0xd4,	30,	3 },
++	[16]	= { 0xd8,	0,	3 },
++	[17]	= { 0xd8,	2,	3 },
++	[18]	= { 0xd8,	4,	2 },
++	[19]	= { 0xd8,	6,	2 },
++	[20]	= { 0xd8,	8,	3 },
++	[21]	= { 0xd8,	10,	3 },
++	[22]	= { 0xd8,	12,	3 },
++	[23]	= { 0xd8,	14,	3 },
++	[24]	= { 0xd8,	16,	3 },
++	[25]	= { 0xd8,	18,	3 },
++	[26]	= { 0xd8,	20,	3 },
++	[27]	= { 0xd8,	22,	3 },
++	[28]	= { 0xd8,	24,	2 },
++	[29]	= { 0xd8,	26,	2 },
++	[30]	= { 0xd8,	28,	2 },
++	[31]	= { 0xd8,	30,	2 },
++	[32]	= { 0xdc,	0,	2 },
++	[33]	= { 0xdc,	2,	1 },
++	[34]	= { 0xdc,	4,	1 },
++	[35]	= { 0xdc,	6,	1 },
++	[36]	= { 0xdc,	8,	1 },
 +};
 +#endif /* CONFIG_SPL_BUILD */
 +
-+static void jhb100_bmcperiph1_init_hw(struct udevice *dev)
++static void jhb100_systop_sys2_init_hw(struct udevice *dev)
 +{
 +	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
 +
 +	/* mask all GPIO interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH1_GPIOEN0);
-+	writel(0U, priv->base + JHB100_BMCPERIPH1_GPIOEN1);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS2_GPIOEN0);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS2_GPIOEN1);
 +	/* clear all interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH1_GPIOIC0);
-+	writel(0U, priv->base + JHB100_BMCPERIPH1_GPIOIC1);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS2_GPIOIC0);
++	writel(0U, priv->base + JHB100_SYSTOP_SYS2_GPIOIC1);
 +}
 +
-+static int jhb100_bmcperiph1_get_padcfg_base(struct udevice *dev, u32 pin)
++static int jhb100_systop_sys2_get_padcfg_base(struct udevice *dev, u32 pin)
 +{
-+	if (pin < JHB100_BMCPERIPH1_NGPIO)
-+		return JHB100_BMCPERIPH1_PADCFG_BASE;
-+	puts("Not a valid BMCPERIPH1 pin number!\n");
++	if (pin < JHB100_SYSTOP_SYS2_NGPIO)
++		return JHB100_SYSTOP_SYS2_PADCFG_BASE;
++	puts("Not a valid SYSTOP SYS2 pin number!\n");
 +	return -1;
 +}
 +
-+static bool jhb100_bmcperiph1_is_i3cpad(u32 pin)
-+{
-+	return (pin >= JHB100_BMCPERIPH1_I3CPAD_PIN_START &&
-+		pin <= JHB100_BMCPERIPH1_I3CPAD_PIN_END);
-+}
-+
-+static const struct jhb100_pinctrl_soc_info jhb100_bmcperiph1_pinctrl_info = {
-+	.npins				= ARRAY_SIZE(jhb100_bmcperiph1_func_sel),
-+	.ngpios				= JHB100_BMCPERIPH1_NGPIO,
-+	.name				= "BMCPERIPH1_GPIO",
-+	.gpio_o_sel_reg_base		= JHB100_BMCPERIPH1_GPIO_O_SEL,
++static const struct jhb100_pinctrl_soc_info jhb100_systop_sys2_pinctrl_info = {
++	.npins				= ARRAY_SIZE(jhb100_systop_sys2_func_sel),
++	.ngpios				= JHB100_SYSTOP_SYS2_NGPIO,
++	.name				= "SYSTOP_SYS2_GPIO",
++	.gpio_o_sel_reg_base		= JHB100_SYSTOP_SYS2_GPIO_O_SEL,
 +	.gpio_o_sel_mask		= GENMASK(0, 0),
-+	.gpio_oen_sel_reg_base		= JHB100_BMCPERIPH1_GPIO_OEN_SEL,
++	.gpio_oen_sel_reg_base		= JHB100_SYSTOP_SYS2_GPIO_OEN_SEL,
 +	.gpio_oen_sel_mask		= GENMASK(0, 0),
-+	.gpio_func_sel_reg_base		= JHB100_BMCPERIPH1_FUNC_SEL,
++	.gpio_func_sel_reg_base		= JHB100_SYSTOP_SYS2_FUNC_SEL,
 +	.gpio_func_sel_mask		= GENMASK(1, 0),
-+	.gpioin_reg_base		= JHB100_BMCPERIPH1_GPIOIN,
-+	.func_sel			= jhb100_bmcperiph1_func_sel,
-+	.gpio_init_hw			= jhb100_bmcperiph1_init_hw,
-+	.get_padcfg_base		= jhb100_bmcperiph1_get_padcfg_base,
++	.gpioin_reg_base		= JHB100_SYSTOP_SYS2_GPIOIN,
++	.func_sel			= jhb100_systop_sys2_func_sel,
++	.gpio_init_hw			= jhb100_systop_sys2_init_hw,
++	.get_padcfg_base		= jhb100_systop_sys2_get_padcfg_base,
 +	.debouce_width_mask		= GENMASK(31, 15),
-+	.is_i3cpad			= jhb100_bmcperiph1_is_i3cpad,
 +};
 +
-+static int jhb100_bmcperiph1_pinctrl_probe(struct udevice *dev)
++static int jhb100_systop_sys2_pinctrl_probe(struct udevice *dev)
 +{
 +	struct jhb100_pinctrl_soc_info *info =
 +		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
@@ -577,409 +778,756 @@ index 00000000000..596c61b4dc1
 +	return starfive_pinctrl_probe(dev, info);
 +}
 +
-+static const struct udevice_id jhb100_bmcperiph1_pinctrl_ids[] = {
++static const struct udevice_id jhb100_systop_sys2_pinctrl_ids[] = {
 +	{
-+		.compatible = "starfive,jhb100-per1-pinctrl",
-+		.data = (ulong)&jhb100_bmcperiph1_pinctrl_info,
++		.compatible = "starfive,jhb100-sys2-pinctrl",
++		.data = (ulong)&jhb100_systop_sys2_pinctrl_info,
 +	},
 +	{ /* sentinel */ }
 +};
 +
-+U_BOOT_DRIVER(jhb100_bmcperiph1_pinctrl) = {
-+	.name		= "starfive-jhb100-sys-pinctrl-bmcperiph1",
++U_BOOT_DRIVER(jhb100_systop_sys2_pinctrl) = {
++	.name		= "starfive-jhb100-sys-pinctrl-systop-sys2",
 +	.id		= UCLASS_PINCTRL,
-+	.of_match	= jhb100_bmcperiph1_pinctrl_ids,
++	.of_match	= jhb100_systop_sys2_pinctrl_ids,
 +	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
 +	.ops		= &starfive_pinctrl_ops,
-+	.probe		= jhb100_bmcperiph1_pinctrl_probe,
++	.probe		= jhb100_systop_sys2_pinctrl_probe,
 +	.bind		= starfive_pinctrl_bind,
 +};
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2-pok.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2-pok.c
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.c
 new file mode 100644
-index 00000000000..ac8535418cb
+index 00000000000..a21ec69ae65
 --- /dev/null
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2-pok.c
-@@ -0,0 +1,114 @@
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.c
+@@ -0,0 +1,650 @@
 +// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Pinctrl / GPIO driver for StarFive JHB100 SoC bmcperiph2_pok (powerok) controller
++ * Pinctrl / GPIO driver for StarFive JHB100 SoC
 + *
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ * Copyright (C) 2026 Shanghai StarFive Technology Co., Ltd.
 + * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
 + * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
 +
++#include <clk.h>
++#include <dm.h>
++#include <asm-generic/gpio.h>
 +#include <dm/device_compat.h>
-+#include <dm/read.h>
++#include <dm/device-internal.h>
++#include <dm/lists.h>
++#include <dm/pinctrl.h>
++#include <linux/bitops.h>
 +#include <linux/io.h>
++#include <linux/ioport.h>
 +
 +#include "pinctrl-starfive-jhb100.h"
 +
-+#define JHB100_BMCPERIPH2_POK_NGPIO		18
-+#define JHB100_BMCPERIPH2_POK_PADCFG_BASE	0x04
++/* pad control bits offset */
++#define JHB100_PADCFG_SMT		BIT(6)
++#define JHB100_PADCFG_SLEW		BIT(5)
++#define JHB100_PADCFG_PU		BIT(4)
++#define JHB100_PADCFG_PD		BIT(3)
++#define JHB100_PADCFG_BIAS_MASK		(JHB100_PADCFG_PU | JHB100_PADCFG_PD)
++#define JHB100_PADCFG_IE		BIT(2)
 +
-+/* registers */
-+#define JHB100_BMCPERIPH2_POK_GPIO_O_SEL	0x04c
-+#define JHB100_BMCPERIPH2_POK_GPIO_OEN_SEL	0x050
-+#define JHB100_BMCPERIPH2_POK_GPIOIN		0x054
-+#define JHB100_BMCPERIPH2_POK_FUNC_SEL		0x058
++#define JHB100_RGMII_PADCFG_VSEL	GENMASK(3, 2)
++#define JHB100_RGMII_PADCFG_SLEW	BIT(1)
++#define JHB100_RGMII_PADCFG_IE		BIT(0)
++#define JHB100_RGMII_VSEL_1_8V		0U
++#define JHB100_RGMII_VSEL_2_5V		1U
++#define JHB100_RGMII_VSEL_3_3V		0U
++#define JHB100_I3C_PADCFG_IE		BIT(0)
++#define JHB100_I3C_PADCFG_SMT		BIT(7)
++#define JHB100_I3C_PADCFG_MODE_SEL	GENMASK(2, 1)
++#define JHB100_I3C_PADCFG_MODE_SHIFT	1
++#define JHB100_I3C_MODE_SEL_PUSH_PULL	0
++#define JHB100_I3C_MODE_SEL_OPEN_DRAIN	1
++#define JHB100_I2C_LEGACY_FM_PLUS	2
++#define JHB100_I2C_LEGACY_FM		3
 +
-+#define JHB100_BMCPERIPH2_POK_GPIOEN0		0x060
-+#define JHB100_BMCPERIPH2_POK_GPIOIS0		0x064
-+#define JHB100_BMCPERIPH2_POK_GPIOIC0		0x068
-+#define JHB100_BMCPERIPH2_POK_GPIOIE0		0x06c
-+#define JHB100_BMCPERIPH2_POK_GPIOIHL0		0x070
-+#define JHB100_BMCPERIPH2_POK_GPIOIBE0		0x074
-+#define JHB100_BMCPERIPH2_POK_GPIOIEV0		0x078
++#define JHB100_VGA_ADC_PADCFG_SMT	BIT(7)
++#define JHB100_VGA_ADC_PADCFG_SLEW	BIT(6)
++#define JHB100_VGA_ADC_PADCFG_PU	BIT(5)
++#define JHB100_VGA_ADC_PADCFG_PD	BIT(4)
++#define JHB100_VGA_ADC_PADCFG_IE	BIT(3)
++#define JHB100_VGA_ADC_PADCFG_BIAS_MASK	(JHB100_VGA_ADC_PADCFG_PU | JHB100_VGA_ADC_PADCFG_PD)
++#define JHB100_VGA_ADC_PADCFG_DS_MASK	GENMASK(2, 0)
 +
-+static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph2_pok_func_sel[18] = {
-+	[0]	= { 0x058,	0,	1 },
-+	[1]	= { 0x058,	2,	1 },
-+	[2]	= { 0x058,	4,	2 },
-+	[3]	= { 0x058,	6,	1 },
-+	[4]	= { 0x058,	8,	1 },
-+	[5]	= { 0x058,	10,	2 },
-+	[6]	= { 0x058,	12,	1 },
-+	[7]	= { 0x058,	14,	1 },
-+	[8]	= { 0x058,	16,	1 },
-+	[9]	= { 0x058,	18,	1 },
-+	[10]	= { 0x058,	20,	3,	1 },
-+	[11]	= { 0x058,	22,	3,	1 },
-+	[12]	= { 0x058,	24,	3,	1 },
-+	[13]	= { 0x058,	26,	3,	1 },
-+	[14]	= { 0x058,	28,	3,	1 },
-+	[15]	= { 0x058,	30,	3,	1 },
-+	[16]	= { 0x05c,	0,	3,	1 },
-+	[17]	= { 0x05c,	2,	3,	1 },
-+};
++#define JHB100_PADCFG_VSEL_SHIFT	2
 +
-+static void jhb100_bmcperiph2_pok_init_hw(struct udevice *dev)
++#define JHB100_PADCFG_DS_MASK		GENMASK(1, 0)
++#define JHB100_PADCFG_DS_2MA		0U
++#define JHB100_PADCFG_DS_4MA		1U
++#define JHB100_PADCFG_DS_8MA		2U
++#define JHB100_PADCFG_DS_12MA		3U
++
++#define GPOUT_LOW			0
++#define GPOUT_HIGH			1
++#define GPI_NONE			0xff
++#define GPOEN_ENABLE			0
++#define GPOEN_DISABLE			1
++
++#define GPIO_NUM_PER_WORD		32
++
++#define MAX_DEBOUNCE_WIDTH_STAGES	0x1ffff
++
++#define STARFIVE_PIN_CONFIG_GMAC_VSEL		(PIN_CONFIG_END + 1)
++#define STARFIVE_PIN_CONFIG_DEBOUNCE_WIDTH	(PIN_CONFIG_END + 2)
++#define STARFIVE_PIN_DRIVE_I2C_FAST_MODE_PLUS	(PIN_CONFIG_END + 3)
++
++/*
++ * mux bits:
++ * | 31 - 10  |  9 - 8   |  7 - 0  |
++ * | reserved | function | gpio nr |
++ *
++ * func: function value: 0, 1, 2, and 3
++ * gpio nr: gpio pad number, 0 through ngpios - 1
++ */
++static u32 jhb100_pinmux_function(u32 v)
++{
++	return (v & GENMASK(9, 8)) >> 8;
++}
++
++static unsigned int jhb100_pinmux_pin(u32 v)
++{
++	return v & GENMASK(7, 0);
++}
++
++static void starfive_set_gpioval(struct udevice *dev, unsigned int pin,
++				 unsigned int val)
++{
++	u32 dout, doen;
++	void __iomem *reg_gpio_o;
++	void __iomem *reg_gpio_oen;
++
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++	unsigned int aligned_offset = 4 * (pin / 32);
++	unsigned int shift = pin % 32;
++
++	u32 gpio_o_mask = ((info->gpio_o_sel_mask) << shift);
++	u32 gpio_oen_mask = ((info->gpio_oen_sel_mask) << shift);
++
++	reg_gpio_o = priv->base + info->gpio_o_sel_reg_base + aligned_offset;
++	reg_gpio_oen = priv->base + info->gpio_oen_sel_reg_base + aligned_offset;
++
++	dout = (val == GPOUT_HIGH ? GPOUT_HIGH : GPOUT_LOW) << shift;
++	doen = val == GPI_NONE ? GPOEN_DISABLE : GPOEN_ENABLE;
++	if (info->is_emmc_pad)
++		doen = !doen;
++	doen <<= shift;
++	dout |= readl(reg_gpio_o) & ~gpio_o_mask;
++	writel(dout, reg_gpio_o);
++	doen |= readl(reg_gpio_oen) & ~gpio_oen_mask;
++	writel(doen, reg_gpio_oen);
++}
++
++static int starfive_set_function(struct udevice *dev, u32 pin, u32 func)
 +{
 +	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	const struct jhb100_gpio_func_sel *fs;
++	void __iomem *func_sel_reg;
++	u32 func_sel_mask, func_sel_val;
 +
-+	/* mask all GPIO interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH2_POK_GPIOEN0);
-+	/* clear all interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH2_POK_GPIOIC0);
++	if (pin >= priv->info->npins)
++		return -EINVAL;
++
++	fs = &priv->info->func_sel[pin];
++	if (!fs->offset)
++		return 0;
++
++	if (func > fs->max)
++		return -EINVAL;
++
++	func_sel_reg = priv->base + fs->offset;
++	func_sel_mask = GENMASK(1, 0) << fs->shift;
++	func_sel_val = func << fs->shift;
++
++	func_sel_val |= readl(func_sel_reg) & ~func_sel_mask;
++	writel(func_sel_val, func_sel_reg);
++
++	return 0;
 +}
 +
-+static int jhb100_bmcperiph2_pok_get_padcfg_base(struct udevice *dev, u32 pin)
++/* Make the pin a GPIO and set its direction and output value */
++static int starfive_set_gpio(struct udevice *dev, u32 pin, unsigned int val)
 +{
-+	if (pin < JHB100_BMCPERIPH2_POK_NGPIO)
-+		return JHB100_BMCPERIPH2_POK_PADCFG_BASE;
-+	puts("Not a valid BMCPERIPH2_POK pin number!\n");
-+	return -1;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	int ret;
++
++	if (pin >= priv->info->npins)
++		return -EINVAL;
++
++	ret = starfive_set_function(dev, pin, priv->info->func_sel[pin].gpio);
++	if (ret)
++		return ret;
++
++	starfive_set_gpioval(dev, pin, val);
++
++	return 0;
 +}
 +
-+static const struct jhb100_pinctrl_soc_info jhb100_bmcperiph2_pok_pinctrl_info = {
-+	.npins				= ARRAY_SIZE(jhb100_bmcperiph2_pok_func_sel),
-+	.ngpios				= JHB100_BMCPERIPH2_POK_NGPIO,
-+	.name				= "BMCPERIPH2_POK_GPIO",
-+	.gpio_o_sel_reg_base		= JHB100_BMCPERIPH2_POK_GPIO_O_SEL,
-+	.gpio_o_sel_mask		= GENMASK(0, 0),
-+	.gpio_oen_sel_reg_base		= JHB100_BMCPERIPH2_POK_GPIO_OEN_SEL,
-+	.gpio_oen_sel_mask		= GENMASK(0, 0),
-+	.gpio_func_sel_reg_base		= JHB100_BMCPERIPH2_POK_FUNC_SEL,
-+	.gpio_func_sel_mask		= GENMASK(1, 0),
-+	.gpioin_reg_base		= JHB100_BMCPERIPH2_POK_GPIOIN,
-+	.func_sel			= jhb100_bmcperiph2_pok_func_sel,
-+	.gpio_init_hw			= jhb100_bmcperiph2_pok_init_hw,
-+	.get_padcfg_base		= jhb100_bmcperiph2_pok_get_padcfg_base,
-+	.debouce_width_mask		= GENMASK(31, 15),
++static const struct pinconf_param starfive_pinconf_params[] = {
++	{ "bias-disable",	PIN_CONFIG_BIAS_DISABLE,	0 },
++	{ "bias-pull-up",	PIN_CONFIG_BIAS_PULL_UP,	1 },
++	{ "bias-pull-down",	PIN_CONFIG_BIAS_PULL_DOWN,	1 },
++	{ "drive-strength",	PIN_CONFIG_DRIVE_STRENGTH,	0 },
++	{ "drive-push-pull",	PIN_CONFIG_DRIVE_PUSH_PULL,	0 },
++	{ "drive-open-drain",	PIN_CONFIG_DRIVE_OPEN_DRAIN,	0 },
++	{ "input-schmitt-enable", PIN_CONFIG_INPUT_SCHMITT_ENABLE, 1 },
++	{ "input-schmitt-disable", PIN_CONFIG_INPUT_SCHMITT_ENABLE, 0 },
++	{ "input-enable",	PIN_CONFIG_INPUT_ENABLE,	1 },
++	{ "input-disable",	PIN_CONFIG_INPUT_ENABLE,	0 },
++	{ "slew-rate",		PIN_CONFIG_SLEW_RATE,		0 },
++	{ "starfive,gmac-vsel",	STARFIVE_PIN_CONFIG_GMAC_VSEL,	0 },
++	{ "starfive,debounce-width", STARFIVE_PIN_CONFIG_DEBOUNCE_WIDTH, 0 },
++	{ "starfive,drive-i2c-fast-mode-plus", STARFIVE_PIN_DRIVE_I2C_FAST_MODE_PLUS, 0},
 +};
 +
-+static int jhb100_bmcperiph2_pok_pinctrl_probe(struct udevice *dev)
++static const u8 jhb100_drive_strength_mA[4] = { 2, 4, 8, 12 };
++static const u8 jhb100_vga_adc_drive_strength_mA[8] = { 2, 5, 8, 10, 14, 16, 18, 20 };
++
++static u32 jhb100_padcfg_ds_from_mA(u32 v)
 +{
-+	struct jhb100_pinctrl_soc_info *info =
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(jhb100_drive_strength_mA) - 1; i++) {
++		if (v <= jhb100_drive_strength_mA[i])
++			break;
++	}
++	return i;
++}
++
++static u32 jhb100_vga_adc_padcfg_ds_from_mA(u32 v)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(jhb100_vga_adc_drive_strength_mA) - 1; i++) {
++		if (v <= jhb100_vga_adc_drive_strength_mA[i])
++			break;
++	}
++	return i;
++}
++
++static void starfive_padcfg_rmw(struct udevice *dev,
++				unsigned int pin, u32 mask, u32 value)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++	void __iomem *reg;
++	int padcfg_base;
++
++	if (!info->get_padcfg_base)
++		return;
++
++	padcfg_base = info->get_padcfg_base(dev, pin);
++	if (padcfg_base < 0)
++		return;
++
++	reg = priv->base + padcfg_base + 4 * pin;
++	value &= mask;
++
++	value |= readl(reg) & ~mask;
++	writel(value, reg);
++}
++
++static int starfive_pinconf_set(struct udevice *dev, unsigned int pin,
++				unsigned int param, unsigned int arg)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++	bool vsel = info->is_vselcfg && info->is_vselcfg(pin);
++	u32 mask = 0;
++	u32 value = 0;
++
++	/* An eMMC pad register only holds the debounce width */
++	if (info->is_emmc_pad && param != STARFIVE_PIN_CONFIG_DEBOUNCE_WIDTH)
++		return -EOPNOTSUPP;
++
++	switch (param) {
++	case PIN_CONFIG_BIAS_DISABLE:
++		if (vsel)
++			return -EOPNOTSUPP;
++		mask |= info->is_vga_adc_pad ? JHB100_VGA_ADC_PADCFG_BIAS_MASK :
++					       JHB100_PADCFG_BIAS_MASK;
++		break;
++	case PIN_CONFIG_BIAS_PULL_DOWN:
++		if (arg == 0)
++			return -EINVAL;
++		if (vsel)
++			return -EOPNOTSUPP;
++		if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_BIAS_MASK;
++			value |= JHB100_VGA_ADC_PADCFG_PD;
++		} else {
++			mask |= JHB100_PADCFG_BIAS_MASK;
++			value |= JHB100_PADCFG_PD;
++		}
++		break;
++	case PIN_CONFIG_BIAS_PULL_UP:
++		if (arg == 0)
++			return -EINVAL;
++		if (vsel)
++			return -EOPNOTSUPP;
++		if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_BIAS_MASK;
++			value |= JHB100_VGA_ADC_PADCFG_PU;
++		} else {
++			mask |= JHB100_PADCFG_BIAS_MASK;
++			value |= JHB100_PADCFG_PU;
++		}
++		break;
++	case PIN_CONFIG_DRIVE_STRENGTH:
++		if (vsel) {
++			return -EOPNOTSUPP;
++		} else if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			return -EINVAL;
++		} else if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_DS_MASK;
++			value = (value & ~JHB100_VGA_ADC_PADCFG_DS_MASK) |
++				jhb100_vga_adc_padcfg_ds_from_mA(arg);
++		} else {
++			mask |= JHB100_PADCFG_DS_MASK;
++			value = (value & ~JHB100_PADCFG_DS_MASK) |
++				jhb100_padcfg_ds_from_mA(arg);
++		}
++		break;
++	case PIN_CONFIG_INPUT_ENABLE:
++		if (info->is_vselcfg && info->is_vselcfg(pin)) {
++			mask |= JHB100_RGMII_PADCFG_IE;
++			if (arg)
++				value |= JHB100_RGMII_PADCFG_IE;
++			else
++				value &= ~JHB100_RGMII_PADCFG_IE;
++		} else if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			mask |= JHB100_I3C_PADCFG_IE;
++			if (arg)
++				value |= JHB100_I3C_PADCFG_IE;
++			else
++				value &= ~JHB100_I3C_PADCFG_IE;
++		} else if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_IE;
++			if (arg)
++				value |= JHB100_VGA_ADC_PADCFG_IE;
++			else
++				value &= ~JHB100_VGA_ADC_PADCFG_IE;
++		} else {
++			mask |= JHB100_PADCFG_IE;
++			if (arg)
++				value |= JHB100_PADCFG_IE;
++			else
++				value &= ~JHB100_PADCFG_IE;
++		}
++		break;
++	case PIN_CONFIG_INPUT_SCHMITT_ENABLE:
++		if (vsel) {
++			return -EOPNOTSUPP;
++		} else if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			mask |= JHB100_I3C_PADCFG_SMT;
++			if (arg)
++				value |= JHB100_I3C_PADCFG_SMT;
++			else
++				value &= ~JHB100_I3C_PADCFG_SMT;
++		} else if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_SMT;
++			if (arg)
++				value |= JHB100_VGA_ADC_PADCFG_SMT;
++			else
++				value &= ~JHB100_VGA_ADC_PADCFG_SMT;
++		} else {
++			mask |= JHB100_PADCFG_SMT;
++			if (arg)
++				value |= JHB100_PADCFG_SMT;
++			else
++				value &= ~JHB100_PADCFG_SMT;
++		}
++		break;
++	case PIN_CONFIG_SLEW_RATE:
++		if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			return -EINVAL;
++		} else if (info->is_vselcfg && info->is_vselcfg(pin)) {
++			mask |= JHB100_RGMII_PADCFG_SLEW;
++			if (arg)
++				value |= JHB100_RGMII_PADCFG_SLEW;
++			else
++				value &= ~JHB100_RGMII_PADCFG_SLEW;
++		} else if (info->is_vga_adc_pad) {
++			mask |= JHB100_VGA_ADC_PADCFG_SLEW;
++			if (arg)
++				value |= JHB100_VGA_ADC_PADCFG_SLEW;
++			else
++				value &= ~JHB100_VGA_ADC_PADCFG_SLEW;
++		} else {
++			mask |= JHB100_PADCFG_SLEW;
++			if (arg)
++				value |= JHB100_PADCFG_SLEW;
++			else
++				value &= ~JHB100_PADCFG_SLEW;
++		}
++		break;
++	case STARFIVE_PIN_CONFIG_DEBOUNCE_WIDTH:
++		mask |= info->debouce_width_mask;
++		if (arg > MAX_DEBOUNCE_WIDTH_STAGES)
++			arg = MAX_DEBOUNCE_WIDTH_STAGES;
++		value |= arg << (ffs(info->debouce_width_mask) - 1);
++		break;
++	case STARFIVE_PIN_CONFIG_GMAC_VSEL:
++		if (info->is_vselcfg && info->is_vselcfg(pin)) {
++			mask |= JHB100_RGMII_PADCFG_VSEL;
++			value |= arg ? (1 << JHB100_PADCFG_VSEL_SHIFT) : 0;
++		} else {
++			return -EINVAL;
++		}
++		break;
++	case STARFIVE_PIN_DRIVE_I2C_FAST_MODE_PLUS:
++		if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			mask |= JHB100_I3C_PADCFG_MODE_SEL;
++			value |= JHB100_I2C_LEGACY_FM_PLUS <<
++				 JHB100_I3C_PADCFG_MODE_SHIFT;
++		} else {
++			return -EINVAL;
++		}
++		break;
++	case PIN_CONFIG_DRIVE_PUSH_PULL:
++		if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			mask |= JHB100_I3C_PADCFG_MODE_SEL;
++			value |= JHB100_I3C_MODE_SEL_PUSH_PULL <<
++				 JHB100_I3C_PADCFG_MODE_SHIFT;
++		} else {
++			return -EINVAL;
++		}
++		break;
++	case PIN_CONFIG_DRIVE_OPEN_DRAIN:
++		if (info->is_i3cpad && info->is_i3cpad(pin)) {
++			mask |= JHB100_I3C_PADCFG_MODE_SEL;
++			value |= JHB100_I3C_MODE_SEL_OPEN_DRAIN <<
++				 JHB100_I3C_PADCFG_MODE_SHIFT;
++		} else {
++			return -EINVAL;
++		}
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	starfive_padcfg_rmw(dev, pin, mask, value);
++
++	return 0;
++}
++
++static int starfive_property_set(struct udevice *dev, u32 pinmux_group)
++{
++	u32 pin = jhb100_pinmux_pin(pinmux_group);
++	int ret;
++
++	ret = starfive_set_function(dev, pin, jhb100_pinmux_function(pinmux_group));
++	if (ret)
++		return ret;
++
++	return pin;
++}
++
++const struct pinctrl_ops starfive_pinctrl_ops = {
++	.set_state = pinctrl_generic_set_state,
++	.pinconf_num_params	= ARRAY_SIZE(starfive_pinconf_params),
++	.pinconf_params		= starfive_pinconf_params,
++	.pinconf_set		= starfive_pinconf_set,
++	.pinmux_property_set = starfive_property_set,
++};
++
++static int starfive_gpio_get_direction(struct udevice *dev, unsigned int off)
++{
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++
++	unsigned int aligned_offset = 4 * (off / 32);
++	unsigned int shift = off % 32;
++	u32 gpio_oen_mask = ((info->gpio_oen_sel_mask) << shift);
++	void __iomem *reg_gpio_oen = priv->base + info->gpio_oen_sel_reg_base + aligned_offset;
++	u32 doen = (readl(reg_gpio_oen) & gpio_oen_mask) >> shift;
++
++	if (info->is_emmc_pad)
++		doen = !doen;
++
++	return doen == GPOEN_ENABLE ? GPIOF_OUTPUT : GPIOF_INPUT;
++}
++
++static int starfive_gpio_direction_input(struct udevice *dev, unsigned int off)
++{
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++
++	if (info->is_emmc_pad)
++		return starfive_set_gpio(pdev, off, GPI_NONE);
++
++	if (info->is_vga_adc_pad)
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_VGA_ADC_PADCFG_IE | JHB100_VGA_ADC_PADCFG_SMT,
++				    JHB100_VGA_ADC_PADCFG_IE | JHB100_VGA_ADC_PADCFG_SMT);
++	else if (info->is_vselcfg && info->is_vselcfg(off))
++		starfive_padcfg_rmw(pdev, off, JHB100_RGMII_PADCFG_IE, JHB100_RGMII_PADCFG_IE);
++	else if (info->is_i3cpad && info->is_i3cpad(off))
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_I3C_PADCFG_IE | JHB100_I3C_PADCFG_SMT,
++				    JHB100_I3C_PADCFG_IE | JHB100_I3C_PADCFG_SMT);
++	else
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_PADCFG_IE | JHB100_PADCFG_SMT,
++				    JHB100_PADCFG_IE | JHB100_PADCFG_SMT);
++
++	return starfive_set_gpio(pdev, off, GPI_NONE);
++}
++
++static int starfive_gpio_direction_output(struct udevice *dev,
++					  unsigned int off, int val)
++{
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++	int ret;
++
++	ret = starfive_set_gpio(pdev, off, val ? GPOUT_HIGH : GPOUT_LOW);
++	if (ret)
++		return ret;
++
++	if (info->is_emmc_pad)
++		return 0;
++
++	if (info->is_vga_adc_pad)
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_VGA_ADC_PADCFG_IE | JHB100_VGA_ADC_PADCFG_SMT |
++				    JHB100_VGA_ADC_PADCFG_BIAS_MASK, JHB100_VGA_ADC_PADCFG_IE);
++	else if (info->is_vselcfg && info->is_vselcfg(off))
++		starfive_padcfg_rmw(pdev, off, JHB100_RGMII_PADCFG_IE, JHB100_RGMII_PADCFG_IE);
++	else if (info->is_i3cpad && info->is_i3cpad(off))
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_I3C_PADCFG_IE | JHB100_I3C_PADCFG_SMT,
++				    JHB100_I3C_PADCFG_IE);
++	else
++		starfive_padcfg_rmw(pdev, off,
++				    JHB100_PADCFG_IE | JHB100_PADCFG_SMT |
++				    JHB100_PADCFG_BIAS_MASK, JHB100_PADCFG_IE);
++
++	return 0;
++}
++
++static int starfive_gpio_get_value(struct udevice *dev, unsigned int off)
++{
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++
++	void __iomem *reg = priv->base + info->gpioin_reg_base
++			+ ((off / GPIO_NUM_PER_WORD) << 2);
++
++	return !!(readl(reg) & BIT(off % GPIO_NUM_PER_WORD));
++}
++
++static int starfive_gpio_set_value(struct udevice *dev,
++				   unsigned int off, int val)
++{
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++
++	unsigned int aligned_offset = 4 * (off / 32);
++	unsigned int shift = off % 32;
++	void __iomem *reg_dout = priv->base + info->gpio_o_sel_reg_base + aligned_offset;
++	u32 dout = (val ? GPOUT_HIGH : GPOUT_LOW) << shift;
++	u32 mask = info->gpio_o_sel_mask << shift;
++
++	dout |= readl(reg_dout) & ~mask;
++	writel(dout, reg_dout);
++
++	return 0;
++}
++
++static int starfive_gpio_probe(struct udevice *dev)
++{
++	struct gpio_dev_priv *uc_priv;
++	struct udevice *pdev = dev->parent;
++	struct starfive_pinctrl_priv *priv = dev_get_priv(pdev);
++	struct jhb100_pinctrl_soc_info *info = priv->info;
++
++	uc_priv = dev_get_uclass_priv(dev);
++	uc_priv->bank_name = info->name;
++	uc_priv->gpio_count = info->ngpios;
++
++	if (!info->gpio_init_hw)
++		return -ENXIO;
++
++	info->gpio_init_hw(pdev);
++
++	return 0;
++}
++
++static const struct dm_gpio_ops starfive_gpio_ops = {
++	.get_function = starfive_gpio_get_direction,
++	.direction_input = starfive_gpio_direction_input,
++	.direction_output = starfive_gpio_direction_output,
++	.get_value = starfive_gpio_get_value,
++	.set_value = starfive_gpio_set_value,
++};
++
++U_BOOT_DRIVER(starfive_jhb100_gpio) = {
++	.name = "starfive_jhb100_gpio",
++	.id = UCLASS_GPIO,
++	.probe = starfive_gpio_probe,
++	.ops = &starfive_gpio_ops,
++};
++
++static int starfive_gpiochip_register(struct udevice *parent)
++{
++	struct uclass_driver *drv;
++	struct udevice *dev;
++	int ret;
++	ofnode node;
++
++	drv = lists_uclass_lookup(UCLASS_GPIO);
++	if (!drv)
++		return -ENOENT;
++
++	node = dev_ofnode(parent);
++	ret = device_bind_with_driver_data(parent, DM_DRIVER_REF(starfive_jhb100_gpio),
++					   "starfive_jhb100_gpio", 0, node, &dev);
++
++	return (ret == 0) ? 0 : ret;
++}
++
++int starfive_pinctrl_enable_clk_reset(struct udevice *dev)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	int ret;
++
++	ret = clk_get_bulk(dev, &priv->clks);
++	if (ret)
++		return ret;
++
++	ret = clk_enable_bulk(&priv->clks);
++	if (ret)
++		return ret;
++
++	ret = reset_get_bulk(dev, &priv->resets);
++	if (ret)
++		return ret;
++
++	return reset_deassert_bulk(&priv->resets);
++}
++
++int starfive_pinctrl_probe(struct udevice *dev,
++			   const struct jhb100_pinctrl_soc_info *info)
++{
++	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++	int ret;
++
++	/* Bind pinctrl_info from .data to priv */
++	priv->info =
 +		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
 +
-+	return starfive_pinctrl_probe(dev, info);
++	if (!priv->info)
++		return -EINVAL;
++
++	priv->base = dev_read_addr_ptr(dev);
++	if (!priv->base)
++		return -EINVAL;
++
++	for (unsigned int pin = 0; pin < info->ngpios; pin++) {
++		if (info->is_i3cpad && info->is_i3cpad(pin))
++			starfive_padcfg_rmw(dev, pin, ~0U, JHB100_I3C_MODE_SEL_PUSH_PULL);
++	}
++
++	/* gpiochip register */
++	ret = starfive_gpiochip_register(dev);
++
++	return (ret == 0) ? 0 : ret;
 +}
 +
-+static const struct udevice_id jhb100_bmcperiph2_pok_pinctrl_ids[] = {
-+	{
-+		.compatible = "starfive,jhb100-per2pok-pinctrl",
-+		.data = (ulong)&jhb100_bmcperiph2_pok_pinctrl_info,
-+	},
-+	{ /* sentinel */ }
-+};
-+
-+U_BOOT_DRIVER(jhb100_bmcperiph2_pok_pinctrl) = {
-+	.name		= "starfive-jhb100-sys-pinctrl-bmcperiph2-pok",
-+	.id		= UCLASS_PINCTRL,
-+	.of_match	= jhb100_bmcperiph2_pok_pinctrl_ids,
-+	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
-+	.ops		= &starfive_pinctrl_ops,
-+	.probe		= jhb100_bmcperiph2_pok_pinctrl_probe,
-+	.bind		= starfive_pinctrl_bind,
-+};
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2.c
++int starfive_pinctrl_bind(struct udevice *dev)
++{
++	/* The io-domain driver does not have a device node, so bind it here */
++	return device_bind_driver_to_node(dev, "starfive_io_domain", dev->name,
++		dev_ofnode(dev), NULL);
++}
+diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.h b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.h
 new file mode 100644
-index 00000000000..cf826ab0156
+index 00000000000..8c00477e902
 --- /dev/null
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph2.c
-@@ -0,0 +1,137 @@
-+// SPDX-License-Identifier: GPL-2.0
++++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100.h
+@@ -0,0 +1,71 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ * Pinctrl / GPIO driver for StarFive JHB100 SoC bmcperiph2 controller
++ * Pinctrl / GPIO driver for StarFive SoC
 + *
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
++ * Copyright (C) 2026 Shanghai StarFive Technology Co., Ltd.
 + * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
 + * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
 +
-+#include <dm/device_compat.h>
-+#include <dm/read.h>
-+#include <linux/io.h>
++#include <clk.h>
++#include <reset.h>
 +
-+#include "pinctrl-starfive-jhb100.h"
++extern const struct pinctrl_ops starfive_pinctrl_ops;
 +
-+#define JHB100_BMCPERIPH2_NGPIO			31
-+#define JHB100_BMCPERIPH2_PADCFG_BASE		0x04
-+
-+#define JHB100_BMCPERIPH2_VSELCFG_PIN_START	19
-+#define JHB100_BMCPERIPH2_VSELCFG_PIN_END	30
-+
-+/* registers */
-+#define JHB100_BMCPERIPH2_GPIO_O_SEL		0x080
-+#define JHB100_BMCPERIPH2_GPIO_OEN_SEL		0x084
-+#define JHB100_BMCPERIPH2_GPIOIN		0x088
-+#define JHB100_BMCPERIPH2_FUNC_SEL		0x08c
-+
-+#define JHB100_BMCPERIPH2_GPIOEN0		0x094
-+#define JHB100_BMCPERIPH2_GPIOIS0		0x098
-+#define JHB100_BMCPERIPH2_GPIOIC0		0x09c
-+#define JHB100_BMCPERIPH2_GPIOIE0		0x0a0
-+#define JHB100_BMCPERIPH2_GPIOIHL0		0x0a4
-+#define JHB100_BMCPERIPH2_GPIOIBE0		0x0a8
-+#define JHB100_BMCPERIPH2_GPIOIEV0		0x0ac
-+
-+static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph2_func_sel[31] = {
-+	[0]	= { 0x08c,	0,	3 },
-+	[1]	= { 0x08c,	2,	3 },
-+	[2]	= { 0x08c,	4,	3 },
-+	[3]	= { 0x08c,	6,	3 },
-+	[4]	= { 0x08c,	8,	3 },
-+	[5]	= { 0x08c,	10,	3 },
-+	[6]	= { 0x08c,	12,	3 },
-+	[7]	= { 0x08c,	14,	3 },
-+	[8]	= { 0x08c,	16,	3 },
-+	[9]	= { 0x08c,	18,	3 },
-+	[10]	= { 0x08c,	20,	3 },
-+	[11]	= { 0x08c,	22,	3 },
-+	[12]	= { 0x08c,	24,	3 },
-+	[13]	= { 0x08c,	26,	3 },
-+	[14]	= { 0x08c,	28,	3 },
-+	[15]	= { 0x08c,	30,	3 },
-+	[16]	= { 0x090,	0,	1 },
-+	[17]	= { 0x090,	2,	1 },
-+	[18]	= { 0x090,	4,	1 },
-+	[19]	= { 0x090,	6,	2 },
-+	[20]	= { 0x090,	8,	2 },
-+	[21]	= { 0x090,	10,	2 },
-+	[22]	= { 0x090,	12,	2 },
-+	[23]	= { 0x090,	14,	1 },
-+	[24]	= { 0x090,	16,	1 },
-+	[25]	= { 0x090,	18,	2 },
-+	[26]	= { 0x090,	20,	2 },
-+	[27]	= { 0x090,	22,	2 },
-+	[28]	= { 0x090,	24,	2 },
-+	[29]	= { 0x090,	26,	1 },
-+	[30]	= { 0x090,	28,	1 },
-+};
-+
-+static void jhb100_bmcperiph2_init_hw(struct udevice *dev)
-+{
-+	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
-+
-+	/* mask all GPIO interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH2_GPIOEN0);
-+	/* clear all interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH2_GPIOIC0);
-+}
-+
-+static bool jhb100_bmcperiph2_is_vselcfg(u32 pin)
-+{
-+	return (pin >= JHB100_BMCPERIPH2_VSELCFG_PIN_START &&
-+		pin <= JHB100_BMCPERIPH2_VSELCFG_PIN_END);
-+}
-+
-+static int jhb100_bmcperiph2_get_padcfg_base(struct udevice *dev, u32 pin)
-+{
-+	if (pin < JHB100_BMCPERIPH2_NGPIO)
-+		return JHB100_BMCPERIPH2_PADCFG_BASE;
-+	puts("Not a valid BMCPERIPH2 pin number!\n");
-+	return -1;
-+}
-+
-+static const struct jhb100_pinctrl_soc_info jhb100_bmcperiph2_pinctrl_info = {
-+	.npins				= ARRAY_SIZE(jhb100_bmcperiph2_func_sel),
-+	.ngpios				= JHB100_BMCPERIPH2_NGPIO,
-+	.name				= "BMCPERIPH2_GPIO",
-+	.gpio_o_sel_reg_base		= JHB100_BMCPERIPH2_GPIO_O_SEL,
-+	.gpio_o_sel_mask		= GENMASK(0, 0),
-+	.gpio_oen_sel_reg_base		= JHB100_BMCPERIPH2_GPIO_OEN_SEL,
-+	.gpio_oen_sel_mask		= GENMASK(0, 0),
-+	.gpio_func_sel_reg_base		= JHB100_BMCPERIPH2_FUNC_SEL,
-+	.gpio_func_sel_mask		= GENMASK(1, 0),
-+	.gpioin_reg_base		= JHB100_BMCPERIPH2_GPIOIN,
-+	.func_sel			= jhb100_bmcperiph2_func_sel,
-+	.gpio_init_hw			= jhb100_bmcperiph2_init_hw,
-+	.get_padcfg_base		= jhb100_bmcperiph2_get_padcfg_base,
-+	.is_vselcfg			= jhb100_bmcperiph2_is_vselcfg,
-+	.debouce_width_mask		= GENMASK(31, 15),
-+};
-+
-+static int jhb100_bmcperiph2_pinctrl_probe(struct udevice *dev)
-+{
-+	struct jhb100_pinctrl_soc_info *info =
-+		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
-+
-+	return starfive_pinctrl_probe(dev, info);
-+}
-+
-+static const struct udevice_id jhb100_bmcperiph2_pinctrl_ids[] = {
-+	{
-+		.compatible = "starfive,jhb100-per2-pinctrl",
-+		.data = (ulong)&jhb100_bmcperiph2_pinctrl_info,
-+	},
-+	{ /* sentinel */ }
-+};
-+
-+U_BOOT_DRIVER(jhb100_bmcperiph2_pinctrl) = {
-+	.name		= "starfive-jhb100-sys-pinctrl-bmcperiph2",
-+	.id		= UCLASS_PINCTRL,
-+	.of_match	= jhb100_bmcperiph2_pinctrl_ids,
-+	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
-+	.ops		= &starfive_pinctrl_ops,
-+	.probe		= jhb100_bmcperiph2_pinctrl_probe,
-+	.bind		= starfive_pinctrl_bind,
-+};
-diff --git a/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph3.c b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph3.c
-new file mode 100644
-index 00000000000..f4d773d757f
---- /dev/null
-+++ b/drivers/pinctrl/starfive/pinctrl-starfive-jhb100-bmcperiph3.c
-@@ -0,0 +1,117 @@
-+// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * Pinctrl / GPIO driver for StarFive JHB100 SoC bmcperiph3 controller
++ * struct jhb100_gpio_func_sel - function select field of one pin
 + *
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
-+ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
++ * @offset: register offset
++ * @shift: position of the 2-bit field
++ * @max: highest function the pin has
++ * @gpio: function that makes the pin a GPIO
 + */
-+
-+#include <dm/device_compat.h>
-+#include <dm/read.h>
-+#include <linux/io.h>
-+
-+#include "pinctrl-starfive-jhb100.h"
-+
-+#define JHB100_BMCPERIPH3_NGPIO			11
-+#define JHB100_BMCPERIPH3_PADCFG_BASE		0x04
-+
-+#define JHB100_BMCPERIPH3_VSELCFG_PIN_START	2
-+#define JHB100_BMCPERIPH3_VSELCFG_PIN_END	10
-+
-+/* registers */
-+#define JHB100_BMCPERIPH3_GPIO_O_SEL	0x030
-+#define JHB100_BMCPERIPH3_GPIO_OEN_SEL	0x034
-+#define JHB100_BMCPERIPH3_GPIOIN	0x038
-+#define JHB100_BMCPERIPH3_FUNC_SEL	0x03c
-+
-+#define JHB100_BMCPERIPH3_GPIOEN0	0x040
-+#define JHB100_BMCPERIPH3_GPIOIS0	0x044
-+#define JHB100_BMCPERIPH3_GPIOIC0	0x048
-+#define JHB100_BMCPERIPH3_GPIOIE0	0x04c
-+#define JHB100_BMCPERIPH3_GPIOIHL0	0x050
-+#define JHB100_BMCPERIPH3_GPIOIBE0	0x054
-+#define JHB100_BMCPERIPH3_GPIOIEV0	0x058
-+
-+static const struct jhb100_gpio_func_sel
-+	jhb100_bmcperiph3_func_sel[13] = {
-+	[0]	= { 0x03c,	0,	1 },
-+	[1]	= { 0x03c,	2,	1 },
-+	[2]	= { 0x03c,	4,	1 },
-+	[3]	= { 0x03c,	6,	1 },
-+	[4]	= { 0x03c,	8,	1 },
-+	[5]	= { 0x03c,	10,	1 },
-+	[6]	= { 0x03c,	12,	1 },
-+	[7]	= { 0x03c,	14,	1 },
-+	[8]	= { 0x03c,	16,	1 },
-+	[9]	= { 0x03c,	18,	1 },
-+	[10]	= { 0x03c,	20,	1 },
++struct jhb100_gpio_func_sel {
++	u16 offset;
++	u8 shift;
++	u8 max : 2;
++	u8 gpio : 2;
 +};
 +
-+static void jhb100_bmcperiph3_init_hw(struct udevice *dev)
-+{
-+	struct starfive_pinctrl_priv *priv = dev_get_priv(dev);
++struct jhb100_pinctrl_soc_info {
++	unsigned int npins;
++	unsigned int ngpios;
++	const char *name;
 +
-+	/* mask all GPIO interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH3_GPIOEN0);
-+	/* clear all interrupts */
-+	writel(0U, priv->base + JHB100_BMCPERIPH3_GPIOIC0);
-+}
++	/* gpio gpio_o_sel and gpio_oen_sel register */
++	unsigned int gpio_o_sel_reg_base;
++	unsigned int gpio_o_sel_mask;
++	unsigned int gpio_oen_sel_reg_base;
++	unsigned int gpio_oen_sel_mask;
++	unsigned int gpio_func_sel_reg_base;
++	unsigned int gpio_func_sel_mask;
++	unsigned int gpioin_reg_base;
 +
-+static bool jhb100_bmcperiph3_is_vselcfg(u32 pin)
-+{
-+	return (pin >= JHB100_BMCPERIPH3_VSELCFG_PIN_START &&
-+		pin <= JHB100_BMCPERIPH3_VSELCFG_PIN_END);
-+}
-+
-+static int jhb100_bmcperiph3_get_padcfg_base(struct udevice *dev, u32 pin)
-+{
-+	if (pin < JHB100_BMCPERIPH3_NGPIO)
-+		return JHB100_BMCPERIPH3_PADCFG_BASE;
-+	puts("Not a valid BMCPERIPH3 pin number!\n");
-+	return -1;
-+}
-+
-+static const struct jhb100_pinctrl_soc_info jhb100_bmcperiph3_pinctrl_info = {
-+	.npins				= ARRAY_SIZE(jhb100_bmcperiph3_func_sel),
-+	.ngpios				= JHB100_BMCPERIPH3_NGPIO,
-+	.name				= "BMCPERIPH3_GPIO",
-+	.gpio_o_sel_reg_base		= JHB100_BMCPERIPH3_GPIO_O_SEL,
-+	.gpio_o_sel_mask		= GENMASK(0, 0),
-+	.gpio_oen_sel_reg_base		= JHB100_BMCPERIPH3_GPIO_OEN_SEL,
-+	.gpio_oen_sel_mask		= GENMASK(0, 0),
-+	.gpio_func_sel_reg_base		= JHB100_BMCPERIPH3_FUNC_SEL,
-+	.gpio_func_sel_mask		= GENMASK(1, 0),
-+	.gpioin_reg_base		= JHB100_BMCPERIPH3_GPIOIN,
-+	.func_sel			= jhb100_bmcperiph3_func_sel,
-+	.gpio_init_hw			= jhb100_bmcperiph3_init_hw,
-+	.get_padcfg_base		= jhb100_bmcperiph3_get_padcfg_base,
-+	.is_vselcfg			= jhb100_bmcperiph3_is_vselcfg,
-+	.debouce_width_mask		= GENMASK(31, 15),
++	const struct jhb100_gpio_func_sel *func_sel;
++	void (*gpio_init_hw)(struct udevice *dev);
++	int (*get_padcfg_base)(struct udevice *dev, u32 pin);
++	bool (*is_vselcfg)(u32 pin);
++	bool (*is_i3cpad)(u32 pin);
++	bool is_vga_adc_pad;
++	/* eMMC pads: debounce-only pad register, output enable active high */
++	bool is_emmc_pad;
++	u32 debouce_width_mask;
 +};
 +
-+static int jhb100_bmcperiph3_pinctrl_probe(struct udevice *dev)
-+{
-+	struct jhb100_pinctrl_soc_info *info =
-+		(struct jhb100_pinctrl_soc_info *)dev_get_driver_data(dev);
-+
-+	return starfive_pinctrl_probe(dev, info);
-+}
-+
-+static const struct udevice_id jhb100_bmcperiph3_pinctrl_ids[] = {
-+	{
-+		.compatible = "starfive,jhb100-per3-pinctrl",
-+		.data = (ulong)&jhb100_bmcperiph3_pinctrl_info,
-+	},
-+	{ /* sentinel */ }
++/*
++ * struct starfive_pinctrl_priv - private data for Starfive pinctrl driver
++ *
++ * @padctl_base: base address of the pinctrl device
++ * @info: SoC specific data & function
++ */
++struct starfive_pinctrl_priv {
++	void __iomem *base;
++	struct jhb100_pinctrl_soc_info *info;
++	struct clk_bulk clks;
++	struct reset_ctl_bulk resets;
 +};
 +
-+U_BOOT_DRIVER(jhb100_bmcperiph3_pinctrl) = {
-+	.name		= "starfive-jhb100-sys-pinctrl-bmcperiph3",
-+	.id		= UCLASS_PINCTRL,
-+	.of_match	= jhb100_bmcperiph3_pinctrl_ids,
-+	.priv_auto	= sizeof(struct starfive_pinctrl_priv),
-+	.ops		= &starfive_pinctrl_ops,
-+	.probe		= jhb100_bmcperiph3_pinctrl_probe,
-+	.bind		= starfive_pinctrl_bind,
-+};
++int starfive_pinctrl_probe(struct udevice *dev,
++			   const struct jhb100_pinctrl_soc_info *info);
++int starfive_pinctrl_bind(struct udevice *dev);
++int starfive_pinctrl_enable_clk_reset(struct udevice *dev);
 -- 
 2.43.0
 
