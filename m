@@ -2,119 +2,121 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A07606A33F
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 23:15:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF467606A33C
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 23:32:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lI86Q45V;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEyXSFLh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=LH8Iu91s;
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=cP+ak6MW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 05C5240CD5;
-	Fri, 18 Dec 2026 23:15:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 0CFB441190;
+	Fri, 18 Dec 2026 23:32:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id z0ISIkxb0F27; Fri, 18 Dec 2026 23:15:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 627A84116D
+ id DR9kFJsqViso; Fri, 18 Dec 2026 23:32:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 41FDC410E1
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797635726;
-	b=TjTQdr7c2bunNT6efasdyaqzeilu6shu3dR06q8tPaVkhCwpbrj18l6RwjcjJaBPdojd
-	 CF270RArrqAtQaVczkuhgj9xnplUjX3sYQ9q71AyZbjwjKkfocGwbAQHRyyROzRAqs/VW
-	 K1GCjFkFyvA6NORA+5iUQBeciloXQpYZZeqTpTW+91pJ2nrZDnPTHwuucfjfj0G0rxxF3
-	 5eYxzMzPYE25lYdSL05w1qkKOi0TJP2pB2z3ItHi1CIV/RTvedNubtQaqLfivZ7JMMZ2d
-	 S2Hr8PrjJ2s+vW7+JpLFDw4z3pS1gRLXTv4L02T7Tyj76xw4nUwhhiHmHQfX6jttxPA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797636749;
+	b=kou3U+CoQ0D/BrUKqyUy3h2rkxpmtCfj+qfOp3OCB6QUEdY3vBN96JSNaObRZPndgdBr
+	 o9Q336z2i0Os5jrGI1mPkee4Refqm5ZvjJvXxK+T9eXVekPNP0jKwbah/Va8DlZ8LGaIW
+	 46bgpFfFYLTVHCsMaJKFZWm3TVmThfE2EFB1QT5J5W9NI49fdUJu9UafHXc1nO8Ej7nh8
+	 /jvbZuT9RFCgWmLaDgjkVVvnmkzBKP0uYMXF2byC7C1sYugG+OILVVZo/xAwsuJkHDvyT
+	 fErSMiHK88yhKPotV/xCIiVQKGi5Nm3Ex0czhFpJ75vPfq0oQ6AEPn+keg8Yv7ojF5g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797635726;
+	c=relaxed/relaxed; t=1797636749;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
+	 DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=c5kwf+E3rMPI48QC/duL3kVhjqVLuqcU6jw9XyhEKts=;
-	b=aFFuDbozgi73oUrZImeJh/MxTMwj3MSjIeV8QFsBb/70s3Js9zD2ApWiRRf5J8Bv2rlU
-	 FF81XH7I9XGvYohmO2Xn50w6NII9KARWuz+VqeFPTv6sFJnc8hbEjnCWMUx5yuV3H2CQ6
-	 kW/M3ZBlFw18oNZyeTcuI51LVH5a3aKV7VPw9TsJO0N/D77T6jFBGip1KCCG56TKM8pVX
-	 B81f/gndsQ5lnudFFZjYSsBSkvv+Rv8MhFf/v6vbsl61IVsqbCcrCbARhplf14ctYRIHi
-	 2SB822PEYCrzrB68JbvnDc15OAH7FParbe9aTZiUTqAq0l+c0WQN1Wb/2LWsZV0Thxg==
+	bh=1gqyuA6AiFgRgXVI4vDaXVOUfRtpOEw8NXrayKV8cKg=;
+	b=MFNOOYAw0v/rcLRM6b8F8e4g8FOWhDaVwFhPcrCXuohIpksfiiD2+jWw2HxkRZi/+4mo
+	 crmxetRXH8I7d+v4CCTO6uCmxcQ6pHqW0cFGO4Z0CnTcwWvM4G5vWNQaHjpXC8ceVY8wv
+	 fViWm/HpNS3Xtr1UjbihAijg8myWKx3ZTIWj6JeEOVkQkvawc8rXTHjk7pW1eSVFEiFZP
+	 +7xQu8UjbdxCAeaMZBU/sox8lLrmAgjWAXWpJ377f6UQ0CKdjKTdzEALTmGYsjfNHlb/G
+	 hlCTG4qfYRNnNLlth27reFHSbm7atLcmKnO6p7DyHGBR9rDJkFyh2nIBqJqn+yubyQA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797635726;
-	bh=c5kwf+E3rMPI48QC/duL3kVhjqVLuqcU6jw9XyhEKts=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797636749;
+	bh=1gqyuA6AiFgRgXVI4vDaXVOUfRtpOEw8NXrayKV8cKg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=lI86Q45VQ1tQpSxVA7S4xl8m9DwUu1Yt83i4ufkbJtLn3tTXgVbkC7zKmVFCdAvbJ
-	 j5oLfn5BNXs8C0o4mpBDq0ISfxHimtsln/GPX72AJIoscvwXr2UR2Fxie/ASEo5Q4t
-	 rU9//gZofQ9/pDrwLuPo+BpNxd/0hN1VwthiEJ/cT/e3mw8rRFU9Nr/VBKDG/4++A7
-	 1oR3+PLt7C9MCsMF0KZWQ0jN9xVfk+QRHAFozDc6kgvh2ApIM9nDEk8/lSJ/PwedXj
-	 mkPhf9eJhFyQ6n8MZvmk6gsnhj1Qv5s9vx8KvS12LE1RMVuiHDfMXpREFd+Q4WT0ZQ
-	 2Zmv54nMbAZFQ==
+	b=LH8Iu91s/FTkoUz+XzdXXwTGXVGYukfvxq0GjSA5fA7mE8NVZryg8m41OJj4AaFYC
+	 /bJT9hFRxJ4cD0Yp+yCSdWRIgfVLbmQUGzBwyiMJXJh9UYB7jxMLY9jfYz6wQoCdvt
+	 IWkzhJ41cYnv5icTe6fn0/QjF3GLs8nY6zHNuAwvwA0631RiBrmKFOOlhkX2cy671X
+	 KIT+/nDQNr59u4FPI66dWni5xvsrZdRDNO0LXNGy65qAtHY2JKQ9B5LtXMFEj0Ns/x
+	 JapbS/ahfF74mMoSPMJ3n4XFNH5wVBp+Kes1qTDpAoOniW1b3+xFy0pdu+TO5vkktO
+	 o4MfX4yoHCiUg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 627A84116D;
-	Fri, 18 Dec 2026 23:15:26 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D30B7311
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:15:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 41FDC410E1;
+	Fri, 18 Dec 2026 23:32:29 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5C32A311
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:32:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id C568D61003
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:15:25 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 40EB1400F8
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:32:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nLhyHaU6AtSW for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 23:15:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2BE096100E
-Authentication-Results: smtp3.osuosl.org; arc=none
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4bHA7M-Elt4V for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 23:32:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 02FC540070
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2001:67c:2050:0:465::103"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=dlan@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=fEyXSFLh
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2BE096100E
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:15:24 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7C29F45126;
- Fri, 18 Dec 2026 23:15:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCE6C1F000DB;
- Fri, 18 Dec 2026 23:15:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797635723;
- bh=c5kwf+E3rMPI48QC/duL3kVhjqVLuqcU6jw9XyhEKts=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=fEyXSFLh/Y23yvyrrjeUzGckgEgUu8HyawnGoPkosi7xpdAW5xGjOKWErzePiW+mZ
- XlLx9wcdnSVWnPeYMGwW4HxjpoqGaka9HiTUunKALBOL5JdmjX7gCeMvAT4UlFp/sG
- xd7PL0z+BsJfiCDBd3Enhs6uACG8QdfYYBwGM9CYRMOMYNBjb8TTeyapY+0YQqaUJw
- LaNpYgVqnsbytoIBmPN+QOV6soOsU2oTmRoOupeDr/yN/Z49BQFi0TpwprHa34oyW1
- MmwugsfzlNB238l5nJoVMVuxsWVcNWX6bkKDSEJTEAqidVXE19+5armGBe23ShCeI/
- srJskyFnsuiKQ==
-Date: Fri, 18 Dec 2026 23:15:20 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: "Kathpalia, Tanmay" <tanmay.kathpalia@altera.com>
-Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, u-boot-spacemit@groups.io,
- u-boot@lists.u-boot-project.org, E Shattow <e@freeshell.de>,
- Anand Moon <linux.amoon@gmail.com>,
- Eric Chung <eric.chung@riscstar.com>, Peng Fan <peng.fan@nxp.com>,
- Jaehoon Chung <jh80.chung@samsung.com>, Tom Rini <trini@konsulko.com>,
- Dave Klotz <DaveWK225@protonmail.com>
-Subject: Re: [PATCH 2/2] mmc: spacemit: Advertise CMD23 capability
-Message-ID: <20261218231520-GKA343682@kernel.org>
-References: <20261213-05-spacemit-sdhci-misc-fix-v1-0-2b5a5cf58389@kernel.org>
- <20261213-05-spacemit-sdhci-misc-fix-v1-2-2b5a5cf58389@kernel.org>
- <c68f1cce-885d-4443-abcc-5675d845db43@altera.com>
+ client-ip=2001:67c:2050:0:465::103; helo=mout-p-103.mailbox.org;
+ envelope-from=marek.vasut@mailbox.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256
+ header.s=mail20150812 header.b=cP+ak6MW
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org
+ [IPv6:2001:67c:2050:0:465::103])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 02FC540070
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 23:32:24 +0000 (UTC)
+Received: from smtp102.mailbox.org (smtp102.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::102])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jrkTJ5m53zKmKW;
+ Sat, 19 Dec 2026 00:32:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
+ s=mail20150812; t=1797636740;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=1gqyuA6AiFgRgXVI4vDaXVOUfRtpOEw8NXrayKV8cKg=;
+ b=cP+ak6MW/DeZdJ1Vw6udO2rHw7bSbufRhFS5mEtJARN2lhmPMY2G9MMmE9wSf+dTQe8Z4p
+ YV/yriVe3UBWT7poO/eNg67IJTzzXn/ELOExN28SuXXgmHUjj1BgjBUnq3MF3Lw700HP5f
+ Hpv03AzdZqO1Eett0usDkw1VR8J+qXa5NMBHL0Opar24xLmSsaTiKl+mEqaZaO0J6yc8OH
+ 5gtyGD7aZFcIj0GvDQJISB6VA/yppcN/0e9gczShsiX6orxRYCGW0GNpXA4IAMCL87388n
+ eMXHq+7M9yyXQVgGBuOxFyMJgbrAQGIqlqKRZvLyiFE8RvhRowiuWcqslQefaQ==
+Message-ID: <d89b4fc1-29a0-4998-84ee-7c74d73b8900@mailbox.org>
+Date: Fri, 18 Dec 2026 23:11:05 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <c68f1cce-885d-4443-abcc-5675d845db43@altera.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] usb: storage: support USB drives above 2 TiB
+To: Shi Liang <dolphine1209@gmail.com>, u-boot@lists.u-boot-project.org
+Cc: marek.vasut+usb@mailbox.org, trini@konsulko.com
+References: <20261218213713.3818680-1-dolphine1209@gmail.com>
+Content-Language: en-US
+From: Marek Vasut <marek.vasut@mailbox.org>
+In-Reply-To: <20261218213713.3818680-1-dolphine1209@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-MBO-RS-ID: 8a492b18462338648c8
+X-MBO-RS-META: nn5sb67t1rzakxc66rhf6ybted4x1met
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,51 +126,36 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USB_DRIVES,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kathpalia,
-
-On 03:13 Sat 19 Dec     , Kathpalia, Tanmay wrote:
+On 12/18/26 10:37 PM, Shi Liang wrote:
+> READ CAPACITY(10), READ(10) and WRITE(10) use a 32-bit LBA. With
+> 512-byte logical blocks, these commands cannot address beyond the 2 TiB
+> boundary, leaving the upper part of larger USB disks inaccessible.
 > 
-> On 13-12-2026 12:21, Yixun Lan wrote:
-> > Advertise MMC CMD23(SET_BLOCK_COUNT) capability, so a multi-block
-> > transfer can be performed using this command instead of a separate
-> > CMD12. CMD23 will tell the card how many blocks to transfer before
-> > the data phase starts, so the cardstops automatically once the
-> > transfer complete. Compare with using CMD12, The downside it does
-> > not always guarantee the completion of data transfer, as the
-> > underlying device might be interrupted while data is being processed.
+> When CONFIG_SYS_64BIT_LBA is enabled, use READ CAPACITY(16) and
+> READ/WRITE(16) to report and access large disks. Keep the 10-byte
+> commands for other builds and preserve the existing capacity-read
+> fallback.
 > 
-> This sentence is inaccurate. CMD12 doesn't affect whether a transfer 
-> completes.
-> It ends an open-ended multi-block transfer. CMD23 lets the card stop 
-> itself after
-> the set block count.
+> Tested:
+> - Built with and without CONFIG_SYS_64BIT_LBA.
+> - On QEMU ARM64 with a sparse 2200-GiB USB disk, read LBA
+>    0x100000010 and write LBA 0x100000020; verified both by host readback.
+> - On QEMU 32-bit ARM without CONFIG_SYS_64BIT_LBA, low-LBA read/write
+>    and host readback passed.
+> - On QEMU 32-bit ARM with CONFIG_SYS_64BIT_LBA, applied the separate
+>    command-parser fix; high-LBA read/write and host readback passed.
+> - On a GoFlex Home (ARM/armel) with CONFIG_SYS_64BIT_LBA enabled and the
+>    separate parser fix, a read at LBA 0x100000000 reported block 4294967296.
 > 
-Ok, thanks for review, so how about I put it like this:
-
-..
-CMD23 will tell the card how many blocks to transfer before
-the data phase starts, so the card stops automatically after
-the set block count. While CMD12 is used to terminate an ongoing
-data transfer at open-ended multi-block read or write operation.
-
+> The capacity-read failure fallback is preserved but was not exercised
+> by the QEMU tests.
 > 
-> >
-> > MMC core will clear this capability for device which don't support
-> > this command, and fallback to use the CMD12 path.
-> >
-> > Signed-off-by: Yixun Lan <dlan@kernel.org>
-> 
-> With the commit message fixed:
-> 
-> Reviewed-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
-> 
-
--- 
-Yixun Lan (dlan)
+> Signed-off-by: Shi Liang <dolphine1209@gmail.com>
+Can we avoid the ifdeffery ?
