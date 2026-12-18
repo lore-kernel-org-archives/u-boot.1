@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A0D606A699
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 09:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3453606A689
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 09:48:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qT7qF9jl;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RqZRC/RI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZKKU/TBw;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RGb/DGuX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 21ED741046;
-	Fri, 18 Dec 2026 09:48:06 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 64AA040B4D;
+	Fri, 18 Dec 2026 09:48:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MFF-CoMRtnSl; Fri, 18 Dec 2026 09:48:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D8DEB410CA
+ id FwJlUgXQswQC; Fri, 18 Dec 2026 09:48:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org EFEAF410CA
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797587285;
-	b=FNHd3CGKmvzCMG2oPVu3tKjxrj9AT/mN7gPRsghR1Lb49O4jlA/+KfoL6d4m7nJQ0qlT
-	 ugRprgaa1X+YdFJL3yTOjOHr9v13jHM4ZlTNVL6YW//vam5E2BYbk7IDeRGZ8Lmd/5aDJ
-	 FKdvRXqFIttWnKhSsvcDs5+5fB60VLAY69NvVVQJaqJjFPpP6Tig+zJQuzdSHtyUR6l/2
-	 7DxAPMfT0RfkK5uqmn3VjsomOKTjwsTPeltn66KZsfGxOS3juMMGRpyBjMtvephVwBXtZ
-	 ziRNKJiBq+S9PnYbR3LUTPt7vF2Dt/c8hNqu2MUCFBqueNZ6A8l5dXLh59MqC10k5hg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797587287;
+	b=Y0EOSO3LXsxABnaQ/iHkxwGfq40Y5gfmonu+jCAIFedAMNWqYbxa4r6GTETNcFDyUx3R
+	 V2jb3cEIRCKhcX9gJ4G4H/PIMMW9+yuDesEKFzpqgCWPMbqziJ/30ZWyh18ybYqmPLM4h
+	 In+RNQVqe/9p+x31dgzJbZ1hl6TKwPa6k9c5Uj0uusMYncjjEHcYLssnSFyjkANmDUBy0
+	 F3D6hzZkFUUIJANeAKuA8utA3ksZEAPU2NzNkyTtsbEXWIlp+clWdH0jOAhbWJiuXOvNR
+	 gCAE2I8X1KtTuzK1I6NJOeyLWnekNT4WbPqSSgUEmDEGXmZqFwSb9gtkTfb3LTctPFQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797587285;
+	c=relaxed/relaxed; t=1797587287;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,113 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=lSwApNLbQienEBCK86Dz8kbPKmDRzLXZNPWJLEQN4AU=;
-	b=ksup5d50txUlFtJ7EAq9Jm+cAYr7OgdBt8niFPmkqHyyGdaXVAl/THxP5M28Dhglglqv
-	 IiHRC3+qrYAffBy6lvsXzjtmYY5ENLIunSOlG6MFBNauNUtvPlt1ooVe4kXFIdpD2/7a0
-	 Ml2Ih2nGEN7mClEN8avrhZu1h2bvJKU+UFTmaHYPD5w4JPtqdWNHI44maKur+e4/Ztgo2
-	 1FBdYxb4NWuUzoyloQifbmmarrcPXaRiLL86b+Lf+/abzytzNrSJxUGlE2kX4jai/54Be
-	 ocJtk5cHxUTrbGvuGxafTBovk8yHImihtAhfCiekAWB2mWYjXvuolGzTk5tllyGPD+A==
+	bh=7kB2ccI21RJaYdztSGJX1Fb5RXMwrZzSxQzM2e/+SGA=;
+	b=hsPK+Iamdln77y7yB6GL2KPf5Iwx1EhF56q0+MPBNhX2gE5YQtvQR1tHhRO5fKn89iQU
+	 +5qfUsPiK8KkKceqp8luftxKg68iXqLPmgVg+8uBvbklw73w1BBSjzvBGguA0Uft4gYcK
+	 GIJaaIa9XBGGxUpOoBNKFOnra/2K8hOcel6W6m+G76HhFkPXIvEq80jctijJY0clfvRLm
+	 royJZxjBeRC1rDsNzwFca75ZBHQB9sOeli4JqqcTkh+G3pZd2rf1OYLOjEFc4mPHHp00c
+	 ezLaWl0N1lcJDsoUNqk63sD5Msm78mXr2ifj/Df3GVUGTOwwJHTrlB8RluwwzyEKFTA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797587285;
-	bh=lSwApNLbQienEBCK86Dz8kbPKmDRzLXZNPWJLEQN4AU=;
+	d=lists.u-boot-project.org; s=default; t=1797587287;
+	bh=7kB2ccI21RJaYdztSGJX1Fb5RXMwrZzSxQzM2e/+SGA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qT7qF9jldGlRotkIy4RtYkHLYP1uR8WmAAPMJY3VcXbZhrh3oyYfGFoCyLjQO/wX6
-	 p1MA1/0xtknlaRASQLbA7Nl147+h3LvzINYBvEkTIPPBJkafPkd/TbYigRy/1C8rvl
-	 DTSFRVGlCCBN5bv4exkeD8TKk55Lm/+z9D7fnEayE/xMbgBCdT1cbcglvcsL2F0HDE
-	 moSVi4RC8vQPmPY04UMVgrf1NtbV22C9ueCvlArI36sHN3pLEwwubWQroQzvTQ9J8l
-	 noCvV+qgUh5XO+q/cWs0HUN9GTFUv/AQy/m9b8iGwb/rvXW570A/DIIVHR092zYXcL
-	 05vFZQiWacAcg==
+	b=ZKKU/TBwzw1CGHbZ1vvJQyyhYRxqnoV4WkYgrqZFtVXvcCcgjJG2oNd/vnFaU0xXa
+	 vCc6lE4+0cfU6h+s1HS2OodsY766kYrDUq8C5pbyOACnBqLdG193VjWqEG5ZmOEp2d
+	 UyHii+s8HRVOQ3q9GQUHaieTODJqVWx3FUXV7/UvEPHHOKo3gQAt5E2N4IoJY2x4K3
+	 fRqTV1srgz5cd6olW8LfGZwGHwR6wdoThkm1voQjxEagYU0tY5vpxXJ8ehfH3cNQ16
+	 4ifS2GbRpC2/k6PRYmN2V9J8WdCrFFdpew3Iqli8DprHfnI5JfS2OGqXL2IadNGODD
+	 UaPLVGmprg5uA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D8DEB410CA;
-	Fri, 18 Dec 2026 09:48:04 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 115EF25C
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EFEAF410CA;
+	Fri, 18 Dec 2026 09:48:06 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 436A7D3
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:59 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EB2FA812E4
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:57 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 4107A606E9
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bGrrIyZD4lbR for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 09:47:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B5E2E812C9
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eQXFHcvG-3Ev for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 09:47:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 15F70606DA
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
+ client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
  envelope-from=clegoffic@baylibre.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com
- header.a=rsa-sha256 header.s=google header.b=RqZRC/RI
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
- [IPv6:2a00:1450:4864:20::32f])
- by smtp1.osuosl.org (Postfix) with ESMTPS id B5E2E812C9
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:55 +0000 (UTC)
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bba60271d7so15583665e9.2
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 01:47:55 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=RGb/DGuX
+Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
+ [IPv6:2a00:1450:4864:20::42b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 15F70606DA
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:47:56 +0000 (UTC)
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-4ed8035ab61so273499f8f.1
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 01:47:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=baylibre.com; s=google; t=1797587274; x=1798192074;
+ d=baylibre.com; s=google; t=1797587275; x=1798192075;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=lSwApNLbQienEBCK86Dz8kbPKmDRzLXZNPWJLEQN4AU=;
- b=RqZRC/RIlB6KMYkjOaVatQHA1++ZX3PxHhO9E8TEBUm1bGO2NbrbEDJEDZsW4vYi2C
- Uznm0UBjfLvNG5lKJZ4W1EoPn5WNbwMi8d5ahuYdpbBJZM/R/9H0oEFTGRg2KnTm0/O7
- TS9Z40BypKQLGDVggrZPqe5r+iwF59F9Gs00Rosy7Fppjemv628o3/GCsGgf7sQEConZ
- BD+NLOF3Ut0ZQvFUQ8AILAC8RdPhkWruioqsDt4k0pExyZMKKYqRE65/zSqaBn0cJlb5
- im2/Sz2wLHGTLeUfqGgvJn8REvpWIaRCjc/u9rPFmnIW+/5zomqu3fj2b0DtzpihrqKh
- 4Cew==
+ bh=7kB2ccI21RJaYdztSGJX1Fb5RXMwrZzSxQzM2e/+SGA=;
+ b=RGb/DGuXlS64wahzzo4ouq/5Gw4CHuiwkQ203w9qUThtrIdYIt0Q5Bt882aMads1j/
+ D2mbEFInwqCYmiFcX0wd0v08Zv4zyEMOIdq8KhYhkH9RjXyyGziAoSHEe1rFxnseHaB2
+ s4/C37CBJk7cNZ2tqro9W4IL4aDlhE/jP9y4pjVkEpgntdndVlTS1PfglUATFvquxP6k
+ l0qm4DjHAXTkL9J0bDWALCt1Lvm9V1F0ozJyDwZEvQdDwP7i2W+0T22m/c6H0PH4fd1B
+ wrU10HSlyABv9U2td+cq2kEYQCZ+RraTWQsbEmHFozzgzFdaSzVw+X7A7WnGlsUnRzrv
+ hqqQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797587274; x=1798192074;
+ d=1e100.net; s=20260707; t=1797587275; x=1798192075;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=lSwApNLbQienEBCK86Dz8kbPKmDRzLXZNPWJLEQN4AU=;
- b=NFNdAM1R6pZvRXqlMJFPLHP7qmQaHBRmRrlIp6EeDVcqhva3r2rIIlXKf0Y1iPb3Ud
- o828wmW/voAy7MG/9zhkCCzlKXWk525WWh/J6n4WcjKBgFLrr31t59wfNJCUnjgxaMiJ
- e0mzihjYwpqioLp/UECAm57uAbznZP4oiMOfUJHlYa+KAO0QXvmn9BtIO5RWvMu3QvjZ
- OCVb8b6Z3E5tG4MVQIfQx/TKEdq3UObEQLtbkyW/YpcszaNCeBgb5NI1pJ5Qlpe0928S
- +pnuJqf4V699ubXVGLLR9RZPHS0jeqdM03ffIwJuBdSUiBwRUp6DEyi04Z7KLCtB+fNw
- xYKg==
-X-Gm-Message-State: AB4q+uHKX8zIbyWgFSAj+o4NXSnikno121pQWXnsRT13FJ3Zv3O215yv
- NiNUt0vKjSEmaUq2/4/LsQDseokd3fmXfZymC3QFz7N6Vm2gOyuaIcib+wBUqVkJREY=
-X-Gm-Gg: AZFdTZdnHj2i3DGkWpnnFyCBQ2PSPyfXzVuPYPWLVakJ8UQseMYnzdH4iC6zcYOoP70
- l1WKIFa1O7uzDIJkpHls2mhLInjk2MifFZKIxuvA87o/E+tLJSv37A1WPgMNUFJ39/gkCuxGk9n
- 5JlzW4r9XPouzpWFKxe4Or2Kz+oSII+VzEgxPuNK1r9VMgsbLBd5RwDuBeLC2GKLbN5kfxZxGyF
- e+zeVmU6MLTgoY+B8hPA03NaDYubDRjtOfUehmNLlpApsssPHJvVpW1hM/Ry1DAhDXM/LEvgCmb
- 0F5pDV5mVg+OwwQeLaMHpbrQd2NU+WZ75foJci/wr6Xd4JoSwvP4BAu3a0e09f7pxI3vM925ays
- 9X/qkdr2LxWCh+mot/k105JnXZuDteObFqQWyKuYZ7Mt2vyhHcLa9xR/mt4oi26Et1+eBExg7C+
- h1dMJrhz3oxLag79tF/lCT9LU01s60htWofspA4RsDYArN/D+XaKMUxkvoVhZXuYsViVNFldHrn
- SkUoeYzROjUV9294c/AAoqT4BTokSTZ2BVcDu7ZC9RAmIOJ4IWlre5ott8M3YgLXyptgllJZrsF
- kEkhwbSH0MUW1AGHlQPnJaiSvzst6sRykKapkankBaj0kQ/b44OWWpwgpIgspdglAPiFrB9Y7RM
- 2dQ==
-X-Received: by 2002:a05:600c:314a:b0:4bc:8888:bef8 with SMTP id
- 5b1f17b1804b1-4bd9e0eef8dmr84968005e9.35.1797587273822; 
- Fri, 18 Dec 2026 01:47:53 -0800 (PST)
+ bh=7kB2ccI21RJaYdztSGJX1Fb5RXMwrZzSxQzM2e/+SGA=;
+ b=GYQoYbQzbzKsUng6rnjP/UcwDfJTbtWaCJSgk+1wPHEz7a0euGobJXmipo6Oizqtmq
+ wNdkpVmrtYv45G8I6IbiFrPrRFVnJWPPWtfm6LvJpCbIx84lQtAY6/EOopXFdpJkURCf
+ Xkn7DjD8/jaMetx2m589+/XSba8tTnNbbJzxtOT8k4OfcPCWG87/Bh273KPdZwheHpZd
+ u+qMOtHkvlM1Gnq3pwGVr9Pl/fPVSUftlpF/AGH34vVThKOwqUVBzKSNWw4EHTD2CRcd
+ CKwlSlpF5nee0vOE+8EFnDBmWwsx9gqCt1+g4vhZaoS/un11gOm6WGsPwK21bbGYu5DD
+ fyCA==
+X-Gm-Message-State: AB4q+uFbcuftVkyrH4vVLsUXhA/m8KIfbfjkgSbyj0yypUIt19BJBnDm
+ swRZUl5SGg9t7W7ZsfWzT1KxBqjWwAt0HNOOWBRGRcrk+v7wUYtTxYVf0d9nyociV2A=
+X-Gm-Gg: AZFdTZevg3A+DVc8W+ArrrNApTPxufTQ1POx4JzEIWCZb0+g2Oi+9HKv1muPJFS1gPA
+ hVYau2IQZKowWIyEfX8/JVSB7D3OxM4CU//QhdzXs/JmVWupNQBsDg+GVVa2Dl6eN9EHoklKs2H
+ WwgZGwt7nOKjOQq8vs/GTlL0wacrZltPR/cG+Sd4X7dcXLTxpeQmzRcIxIY1+e7W8gUm3JsuMIV
+ FanrCHHUNKu6bx5Y+2IsAxcMZCs0o7GvOHiawbifQSI0LT8uiJqPGEEMjV0C9NP89VKtkgwGbsn
+ IF4Zk+zmBJCmH4zBWz21l1iu0uWuNpLnUX7wqgxjsyHYJrsfAc3EfAHp13ZbA7Qzf0mE+xME0Sw
+ HSdxV9XaXHo6lfCexwcBbj1A4gICGHowrdwCwk6U5zA0ePivvtbHe8wJv/cODsflPgL8ztliePU
+ 2TiEfHoicZ2S+KFX7ucnsvrWJ+PsZiLA597UTW5pPqkSZCoS7t55Fn5RUX3E2i+Cj2+6vg9/rZC
+ fxYy6hbtcp1HCKiAI9ko+KmWrxApH0VRYd9KQ4RfaA+xzg1+uvBj2iiRdCSZ7rbyxsA3etmsAI5
+ jpg1kl/WWYLxIGCSNulJI3nuooCAQBxBIvO80UNuui2FCnJu7DIFcASQcJYfYpTkjFXwOvpbta8
+ Aag==
+X-Received: by 2002:a05:6000:4810:b0:4e5:f447:426d with SMTP id
+ ffacd0b85a97d-4eb83cab932mr10984817f8f.8.1797587274756; 
+ Fri, 18 Dec 2026 01:47:54 -0800 (PST)
 Received: from localhost (82-67-228-18.subs.proxad.net. [82.67.228.18])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda3a8ccb2sm33745645e9.1.2026.12.18.01.47.53
+ ffacd0b85a97d-4ec0ebf1df6sm9337130f8f.56.2026.12.18.01.47.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 01:47:53 -0800 (PST)
+ Fri, 18 Dec 2026 01:47:54 -0800 (PST)
 From: =?utf-8?q?Cl=C3=A9ment_Le_Goffic?= <clegoffic@baylibre.com>
-Date: Fri, 18 Dec 2026 10:47:51 +0100
-Subject: [PATCH v4 4/8] env: flash: Factor out the sector erase and write
+Date: Fri, 18 Dec 2026 10:47:52 +0100
+Subject: [PATCH v4 5/8] env: flash: Add an erase operation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261218-clegoffic-env-flash-erase-v4-4-65d35a7f7e67@baylibre.com>
+Message-Id: <20261218-clegoffic-env-flash-erase-v4-5-65d35a7f7e67@baylibre.com>
 References: <20261218-clegoffic-env-flash-erase-v4-0-65d35a7f7e67@baylibre.com>
 In-Reply-To: <20261218-clegoffic-env-flash-erase-v4-0-65d35a7f7e67@baylibre.com>
 To: u-boot@lists.u-boot-project.org
@@ -168,301 +168,65 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Adding an erase operation to the flash environment driver would
-duplicate the sector erase and write code of both env_flash_save()
-variants.
+The flash environment driver has load, save and init but no erase.
 
-Factor it out into env_flash_rewrite_sect().
-This also fixes both variants, which returned success when the sector
-erase failed.
+Erase the env sector with env_flash_rewrite_sect(), and with
+CONFIG_ENV_ADDR_REDUND the redundant env sector too. The driver only
+builds save and erase with CMD_FLASH, so ENV_IS_IN_FLASH selects
+ENV_SUPPORTS_ERASE only then.
 
 Signed-off-by: Clément Le Goffic <clegoffic@baylibre.com>
 ---
- env/flash.c | 238 +++++++++++++++++++++++++++---------------------------------
- 1 file changed, 106 insertions(+), 132 deletions(-)
+ env/Kconfig |  1 +
+ env/flash.c | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+)
 
+diff --git a/env/Kconfig b/env/Kconfig
+index f3a7a6578d64..0684246b24ad 100644
+--- a/env/Kconfig
++++ b/env/Kconfig
+@@ -158,6 +158,7 @@ config ENV_IS_IN_EXT4
+ config ENV_IS_IN_FLASH
+ 	bool "Environment in flash memory"
+ 	depends on !CHAIN_OF_TRUST
++	select ENV_SUPPORTS_ERASE if CMD_FLASH
+ 	default y if ARCH_CINTEGRATOR
+ 	default y if ARCH_INTEGRATOR_CP
+ 	default y if M548x || M547x || M5282
 diff --git a/env/flash.c b/env/flash.c
-index 3130b35250d0..7697afa340e5 100644
+index 7697afa340e5..fbb66ac2a4e7 100644
 --- a/env/flash.c
 +++ b/env/flash.c
-@@ -67,6 +67,98 @@ static ulong __maybe_unused end_addr_new =
- static env_t __maybe_unused *flash_addr_new;
+@@ -284,6 +284,21 @@ static int env_flash_save(void)
+ 
  #endif /* CONFIG_ENV_ADDR_REDUND */
  
 +#ifdef CMD_SAVEENV
-+/* Erase addr, then write env_new, the obsolete flag and tail_data, if set */
-+static int env_flash_erase_write(ulong addr, ulong end, env_t *env_new,
-+				 uchar *obsolete_flag, char *tail_data)
++static int env_flash_erase(void)
 +{
-+	int err;
++	int rc;
 +
-+	puts("Erasing Flash...");
-+	debug(" %08lX ... %08lX ...", addr, end);
-+	if (flash_sect_erase(addr, end))
-+		return -EIO;
-+
-+	if (env_new) {
-+		ulong data = addr + offsetof(env_t, data);
-+
-+		puts("Writing to Flash... ");
-+		debug(" %08lX ... %08lX ...", data, data + ENV_SIZE);
-+		err = flash_write((char *)env_new, addr, CONFIG_ENV_SIZE);
-+		if (err) {
-+			flash_perror(err);
-+			return -EIO;
-+		}
++	if (flash_addr_new) {
++		rc = env_flash_rewrite_sect((ulong)flash_addr_new, NULL, NULL);
++		if (rc)
++			return rc;
 +	}
 +
-+	if (obsolete_flag) {
-+		char flag = ENV_REDUND_OBSOLETE;
-+
-+		err = flash_write(&flag, (ulong)obsolete_flag, sizeof(flag));
-+		if (err) {
-+			flash_perror(err);
-+			return -EIO;
-+		}
-+	}
-+
-+	if (tail_data) {
-+		ulong tail = CONFIG_ENV_SECT_SIZE - CONFIG_ENV_SIZE;
-+
-+		debug("Restoring the rest of data to 0x%lx len 0x%lx\n",
-+		      addr + CONFIG_ENV_SIZE, tail);
-+		err = flash_write(tail_data, addr + CONFIG_ENV_SIZE, tail);
-+		if (err) {
-+			flash_perror(err);
-+			return -EIO;
-+		}
-+	}
-+
-+	puts("done\n");
-+
-+	return 0;
-+}
-+
-+/*
-+ * Erase the environment sector at addr and write env_new to it, or leave
-+ * it erased when env_new is NULL. The rest of the sector is kept.
-+ */
-+static int env_flash_rewrite_sect(ulong addr, env_t *env_new,
-+				  uchar *obsolete_flag)
-+{
-+	ulong	end = addr + CONFIG_ENV_SECT_SIZE - 1;
-+	char	*tail_data = NULL;
-+	int	rc;
-+
-+	if (CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE) {
-+		ulong tail = CONFIG_ENV_SECT_SIZE - CONFIG_ENV_SIZE;
-+
-+		debug("Data to save 0x%lx\n", tail);
-+		tail_data = malloc(tail);
-+		if (!tail_data) {
-+			printf("Unable to save the rest of sector (%lu)\n",
-+			       tail);
-+			return -ENOMEM;
-+		}
-+		memcpy(tail_data, (void *)(addr + CONFIG_ENV_SIZE), tail);
-+		debug("Data (start 0x%lx, len 0x%lx) saved at 0x%p\n",
-+		      addr + CONFIG_ENV_SIZE, tail, tail_data);
-+	}
-+
-+	debug("Protect off %08lX ... %08lX\n", addr, end);
-+	rc = flash_sect_protect(0, addr, end);
-+	if (rc)
-+		goto protect;
-+
-+	rc = env_flash_erase_write(addr, end, env_new, obsolete_flag,
-+				   tail_data);
-+protect:
-+	flash_sect_protect(1, addr, end);
-+	free(tail_data);
-+
-+	return rc;
++	return env_flash_rewrite_sect((ulong)flash_addr, NULL, NULL);
 +}
 +#endif /* CMD_SAVEENV */
 +
- #ifdef CONFIG_ENV_ADDR_REDUND
+ #ifdef LOADENV
+ static int env_flash_load(void)
+ {
+@@ -340,6 +355,7 @@ U_BOOT_ENV_LOCATION(flash) = {
+ #endif
+ #ifdef CMD_SAVEENV
+ 	.save		= env_save_ptr(env_flash_save),
++	.erase		= ENV_ERASE_PTR(env_flash_erase),
+ #endif
  #ifdef INITENV
- static int env_flash_init(void)
-@@ -126,78 +218,24 @@ static int env_flash_init(void)
- static int env_flash_save(void)
- {
- 	env_t	env_new;
--	char	*saved_data = NULL;
--	char	flag = ENV_REDUND_OBSOLETE, new_flag = ENV_REDUND_ACTIVE;
--	int	rc = 1;
--#if CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE
--	ulong	up_data = 0;
--#endif
--
--	debug("Protect off %08lX ... %08lX\n", (ulong)flash_addr, end_addr);
--
--	if (flash_sect_protect(0, (ulong)flash_addr, end_addr))
--		goto done;
--
--	debug("Protect off %08lX ... %08lX\n",
--		(ulong)flash_addr_new, end_addr_new);
--
--	if (flash_sect_protect(0, (ulong)flash_addr_new, end_addr_new))
--		goto done;
-+	int	rc;
- 
- 	rc = env_export(&env_new);
- 	if (rc)
- 		return rc;
--	env_new.flags	= new_flag;
-+	env_new.flags	= ENV_REDUND_ACTIVE;
- 
--#if CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE
--	up_data = end_addr_new + 1 - ((long)flash_addr_new + CONFIG_ENV_SIZE);
--	debug("Data to save 0x%lX\n", up_data);
--	if (up_data) {
--		saved_data = malloc(up_data);
--		if (saved_data == NULL) {
--			printf("Unable to save the rest of sector (%ld)\n",
--				up_data);
--			goto done;
--		}
--		memcpy(saved_data,
--			(void *)((long)flash_addr_new + CONFIG_ENV_SIZE),
--			up_data);
--		debug("Data (start 0x%lX, len 0x%lX) saved at 0x%p\n",
--			(long)flash_addr_new + CONFIG_ENV_SIZE,
--			up_data, saved_data);
--	}
--#endif
--	puts("Erasing Flash...");
--	debug(" %08lX ... %08lX ...", (ulong)flash_addr_new, end_addr_new);
--
--	if (flash_sect_erase((ulong)flash_addr_new, end_addr_new))
-+	debug("Protect off %08lX ... %08lX\n", (ulong)flash_addr, end_addr);
-+	rc = flash_sect_protect(0, (ulong)flash_addr, end_addr);
-+	if (rc)
- 		goto done;
- 
--	puts("Writing to Flash... ");
--	debug(" %08lX ... %08lX ...",
--		(ulong)&(flash_addr_new->data),
--		sizeof(env_ptr->data) + (ulong)&(flash_addr_new->data));
--	rc = flash_write((char *)&env_new, (ulong)flash_addr_new,
--			 sizeof(env_new));
-+	rc = env_flash_rewrite_sect((ulong)flash_addr_new, &env_new,
-+				    &flash_addr->flags);
-+done:
-+	flash_sect_protect(1, (ulong)flash_addr, end_addr);
- 	if (rc)
--		goto perror;
--
--	rc = flash_write(&flag, (ulong)&(flash_addr->flags),
--			 sizeof(flash_addr->flags));
--	if (rc)
--		goto perror;
--
--#if CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE
--	if (up_data) { /* restore the rest of sector */
--		debug("Restoring the rest of data to 0x%lX len 0x%lX\n",
--			(long)flash_addr_new + CONFIG_ENV_SIZE, up_data);
--		if (flash_write(saved_data,
--				(long)flash_addr_new + CONFIG_ENV_SIZE,
--				up_data))
--			goto perror;
--	}
--#endif
--	puts("done\n");
-+		return rc;
- 
- 	{
- 		env_t *etmp = flash_addr;
-@@ -210,17 +248,7 @@ static int env_flash_save(void)
- 		end_addr_new = ltmp;
- 	}
- 
--	rc = 0;
--	goto done;
--perror:
--	flash_perror(rc);
--done:
--	free(saved_data);
--	/* try to re-protect */
--	flash_sect_protect(1, (ulong)flash_addr, end_addr);
--	flash_sect_protect(1, (ulong)flash_addr_new, end_addr_new);
--
--	return rc;
-+	return 0;
- }
- #endif /* CMD_SAVEENV */
- 
-@@ -244,67 +272,13 @@ static int env_flash_init(void)
- static int env_flash_save(void)
- {
- 	env_t	env_new;
--	int	rc = 1;
--	char	*saved_data = NULL;
--#if CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE
--	ulong	up_data = 0;
--
--	up_data = end_addr + 1 - ((long)flash_addr + CONFIG_ENV_SIZE);
--	debug("Data to save 0x%lx\n", up_data);
--	if (up_data) {
--		saved_data = malloc(up_data);
--		if (saved_data == NULL) {
--			printf("Unable to save the rest of sector (%ld)\n",
--				up_data);
--			goto done;
--		}
--		memcpy(saved_data,
--			(void *)((long)flash_addr + CONFIG_ENV_SIZE), up_data);
--		debug("Data (start 0x%lx, len 0x%lx) saved at 0x%lx\n",
--			(ulong)flash_addr + CONFIG_ENV_SIZE,
--			up_data,
--			(ulong)saved_data);
--	}
--#endif	/* CONFIG_ENV_SECT_SIZE */
--
--	debug("Protect off %08lX ... %08lX\n", (ulong)flash_addr, end_addr);
--
--	if (flash_sect_protect(0, (long)flash_addr, end_addr))
--		goto done;
-+	int	rc;
- 
- 	rc = env_export(&env_new);
- 	if (rc)
--		goto done;
-+		return rc;
- 
--	puts("Erasing Flash...");
--	if (flash_sect_erase((long)flash_addr, end_addr))
--		goto done;
--
--	puts("Writing to Flash... ");
--	rc = flash_write((char *)&env_new, (long)flash_addr, CONFIG_ENV_SIZE);
--	if (rc != 0)
--		goto perror;
--
--#if CONFIG_ENV_SECT_SIZE > CONFIG_ENV_SIZE
--	if (up_data) {	/* restore the rest of sector */
--		debug("Restoring the rest of data to 0x%lx len 0x%lx\n",
--			(ulong)flash_addr + CONFIG_ENV_SIZE, up_data);
--		if (flash_write(saved_data,
--				(long)flash_addr + CONFIG_ENV_SIZE,
--				up_data))
--			goto perror;
--	}
--#endif
--	puts("done\n");
--	rc = 0;
--	goto done;
--perror:
--	flash_perror(rc);
--done:
--	free(saved_data);
--	/* try to re-protect */
--	flash_sect_protect(1, (long)flash_addr, end_addr);
--	return rc;
-+	return env_flash_rewrite_sect((ulong)flash_addr, &env_new, NULL);
- }
- #endif /* CMD_SAVEENV */
- 
+ 	.init		= env_flash_init,
 
 -- 
 2.56.1
