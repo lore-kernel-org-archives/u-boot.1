@@ -2,149 +2,188 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A5B9606A32D
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 17:33:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42FCD606A338
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 17:50:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Z93aOifd;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=rrpnDRYU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dh1XTpCh;
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VFXJoK9M
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 6396D8219B;
-	Fri, 18 Dec 2026 17:33:22 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 18AFE8222E;
+	Fri, 18 Dec 2026 17:50:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RcbhGIzC9H-i; Fri, 18 Dec 2026 17:33:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org B0BDD8222E
+ id AY5GRKcpxo_I; Fri, 18 Dec 2026 17:50:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EDC23822C0
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797615201;
-	b=A1vchmEM0pX+BQyyadxjHU+EO+YoqL/7osatjHuS38SQ9z8teJnpA26HBMO2RVt4qQ67
-	 lNtvbiWCSc0wYSLQj7JrdRpv3aOJ6GW6rpRpJry1mYUON4yedhWP2J470P0LGs63J8paZ
-	 LhPOZbkTQYMXtevMMX3xFZaHGVJ3hqDqf+8XoCAeYnZy0Z+96Xtz1PLsNnxHSYTEBUTbi
-	 RL4o6tAPITTCMaiL4thQ72N0nhUCT2RzXJKpOniChGG8Z9FTOZ+7XFkhdNdjBXvQSn+EN
-	 bdghc6f9iXhYFBGhr2qOK2Gog+iTmRkMG/tcezSMdZ8+mk5tXc21VrsoWuU/7tTKcAQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797616217;
+	b=rAB6s42EjZBC3j92OgJleE1/5T0S+fKD14QU0BYqnRf3f/gJeTgJmvoZFwShia4PuOw7
+	 IJj+79mEZ7SZbxtLyNcScrxbmUMaSkZS7Dxf+zUPjJkJ8C7+EIF2mgrog4W9ZqF0BifKT
+	 BZE5vUF3TsOSWJMlJSVddVZaSYXUA7RupA5ZUg3keBSQ6wjuo0BRLm2U+ICq79RIGfGcP
+	 KRhVCPDNOvYTVX3TscmlP+SAq1CrDMDzaBGgRlgg/Imq9tnQOOdZvmOGb1u3aTZ4Eq3Om
+	 NlpZyVa7ffp9k3LjD7O8nZ1FH12jD1ffOS3UNAKhinffftOUwedMRKJ+s6fZK0vbgog==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797615201;
+	c=relaxed/relaxed; t=1797616217;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=cyupe4GIoXPxl5bApgPPsBsAAgjTkZhLskkCSKdmUlY=;
-	b=iLXIrrlqrg22CDu2iD0PqXW9SOiby19gyUePVykpzOn0m03V6ocmJ6f89NIw/hhb0K9l
-	 T1e5iT3GVrd+2gDtfqdVBu2u/dnn7xYCHV1GpY5PgrUhtFpNPALj6o6wEIW8kxmDud3Pm
-	 2pUHJjLhKhM9RlyLekP3WjXoQuJ0qqZScoCCvoNvBXtkEfKmQ9CBX8NZReMnfIGlfwKwX
-	 cq7b/mOgkG83fkGm7K15DXLxYAxtIcoTjHAObnSI2DtSQogk5KroWkmHb918R2ZE37MUE
-	 6SgprkH76V2fs75W6miA7AkYZPjYjuLmGqY4VdgR9DxVTcT443K8aMUDKftEzGgqDqQ==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
+	 MIME-Version:X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=7aTEQ5G6KfCQQXDDMF6a5BgGi+F3enozY8QTlJ82k3g=;
+	b=Na77s51/qhBw2GeGrmhsszznAgDVQvQSNJC8kqeZgtBNd9sYu//vRU6TBINfCnPy33av
+	 EKWI34s1MsKlsAgxKeYTpsX4H43IRx2JISIVlHINB+COdAbeuVWSJM80DbWWqV8tuWNUN
+	 M+bxrz5026eU97RZOpKuodqV3FA/GbLL8oDGAHvL5HdEQ9hf0lSCquMO6WSI0zWxB1uBV
+	 Au6aoQ0CGBVNsF8mXnTHDTfqygEnRzDhh0k59oz+HVOxlNLaqW9l7xW0MdpxyZaqMdTll
+	 Ls1p/LZfl0zgvZW/DFR8TzGUF9+GGgrcgg2gaGZoPpVnFdBHlEhuqe0g+VBVR7PhFeA==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797615201;
-	bh=cyupe4GIoXPxl5bApgPPsBsAAgjTkZhLskkCSKdmUlY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Z93aOifdu9z4nWvZd95l3D66bzzEJ25fF/CvQHxvQxkgqhfSEMQKJXxd+nWhkos/i
-	 wn0AWxDKvIekesGS6SEN+EAHq4v4+Rfhc+74pGAPSJUpGdWcZYhi9cdKoAXQAh/y61
-	 kwo7JoB9aIbRjsJn7Wfj/ihVlUciyKLmhZWlx4wQq83tRkNMc1XT9N/onPGaF+LzRE
-	 xX27MaHvxg2edVmdYeThc9nA8uW65L9g5iUthfLEMvBl+c3qJWvHLb1tHQYMpruMg4
-	 gGuIRJxL3Q8OFu7tFkGhmi5w6XrepELu4L8reQhGWDazpNAhuUFO3rBg4/Uva+bdAN
-	 ULeTLzclenP/A==
+	d=lists.u-boot-project.org; s=default; t=1797616217;
+	bh=7aTEQ5G6KfCQQXDDMF6a5BgGi+F3enozY8QTlJ82k3g=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=dh1XTpChh4eUvIYKekYcZilZYrHFAiev36pch3qNMNBCllXzebQi/izsPD4MlY7vG
+	 0JX56hfflaRKYi1cBMgIfFt5vsd3tZjEN+JTRhqmlUShnYgFoCasi8MyyPqAQdtTDB
+	 v88QUC1NEr4h9rzGSAQlI1IS0FZoO+QcgLK6bkti3FPW10RH4QoSZy+d5KqxcvEnOK
+	 O6fsSvAjJnES8rqriD2IoJvR6YwjvGRmvq7Rt3xzQSC39MHyoVnxHeR5mgbJLLsrYl
+	 woItt0pmLyIIXPpOk+KvAxy4qokUzdtuwkEGUNYJn/W/ZAbIBoRiprVqOdk12d3AZ5
+	 XQb6/bG8ZzxIw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id B0BDD8222E;
-	Fri, 18 Dec 2026 17:33:21 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 45C94F3
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:33:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EDC23822C0;
+	Fri, 18 Dec 2026 17:50:16 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A074B364
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:50:15 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 2F61540128
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:33:20 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 9219B40C7D
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:50:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8WrSIT4jJJ30 for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 17:33:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 7C58540097
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::333"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::333; helo=mail-ot1-x333.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=rrpnDRYU
-Received: from mail-ot1-x333.google.com (mail-ot1-x333.google.com
- [IPv6:2607:f8b0:4864:20::333])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7C58540097
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:33:18 +0000 (UTC)
-Received: by mail-ot1-x333.google.com with SMTP id
- 46e09a7af769-8629ef8613aso819662a34.3
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 09:33:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797615198; x=1798219998;
- darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=cyupe4GIoXPxl5bApgPPsBsAAgjTkZhLskkCSKdmUlY=;
- b=rrpnDRYUxgNKQ5AedCHF9/+iNhIVWIrCaAd7EBikZtEIew8DPit3MjYe2nsE8yfYkX
- jKGHG4U0wgX9BGmllKcP5WIzWh66Yv1+FE3oK4/zL5TiiOTEaGXHGosrAX1JyKmmKuSd
- 9hM2Rr/XCoVdiVA9MDIzbVsViDleH16c2s7e8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797615198; x=1798219998;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=cyupe4GIoXPxl5bApgPPsBsAAgjTkZhLskkCSKdmUlY=;
- b=TKNfWm11gu8yzyIG35d0xg4uKbimCbzJr4Csd2f+S/NVq86GOOUCL95NYIB/e0oW+b
- EzOZxwgMZSonJrfQZy8ECbpScWHdVXTqzQdB6Zr15Q5U9+fRAayln+0vriMx8x1eYbrG
- omd7ZbjYiXykRokDrDTkR+isHdkpI1Am0FEpEVOaGs89OLGgzbsAA6HhsyrqkN/zkLPW
- Edl5zhgR2DFoe+Vgk0LCjVP5seZ3APa0wlk+tz9IsiD4h6RPYJh+kh8p88j/CCdjTpAV
- 4Kju3VbYsPZ0EbAVjv59Gfad77y2Aj59Q1V7Ils99CCtIGKYuypPqY3YJ7lJJ5xYq8YL
- 5iwA==
-X-Gm-Message-State: AB4q+uFFHBvBjvI3ByH3vYATDnmOhn3n0/lhJJU9j+dofR5jAXZonsfM
- pChIA75b0TpsKdPhWbww6d0ONwQsfk04tLgo6ZkXVLGURhnPbkikZg+39iFdRuPU63xZumhr6TK
- kSM80WOcWM6TR
-X-Gm-Gg: AZFdTZe0Y3BNVl76tKKKWi4QZ9no4pyH/OhXjUIXm5HAAKM0v8Q7QKzWsM70JVWSzcr
- xyv8w+hWQwocvqyEwJapbFPGyK+4qlX3AykHm9fdT0WueaHm6DLMld/gx68aU3a/zEJUnEBFFXh
- 253SoifEt3uJAWiMwcycVMMUQr20YYUzHeDS45BdveiqOBgZkFh0sxkafrKH3VDxQrgq+HJ+cxB
- 68FWQb1GV2Oe9ImstL6Yw1RhaMonippGkPbBSYMPUdtO13URbKSgazAMD+COgkqAlfRN4rAF/vj
- A+Kx5glU4okB9lTqoj5vdWFozgmiUuPiqIGeOMUyO9nr5WZgb5FooTILfI5/hC0ZnDwF2srkwW/
- xM/JxDH3msFaLpDbgyxOLIiKq+A75Di3pJOPlW4p+5PQxoNLjSp+raKgOlIcWeWvY8Wfasin/H5
- 8t1C8gYTTCI4QgFGKGD9VXf4NzM1qeAesCSizTqfNC4V2nRsA7RR5OZegTTqvIPE/7mvi5aH76b
- NZdh4hJ388BoV/AR+Ew04/HlgIBSDHo5sjeGmGaERNk4UxtwhwCjayBJNsaiX0PfW5je56Qp08V
- Jf9vdu4RhgSljBq4YOuSXPwhZz3R0rvAJmXv4eob/DlJNAO/QSU9rqq4nDBdcWtDBIGzm6Dc/dJ
- xaDLf/hBUAv0A+BqekOXiMEhNIKn6QMX3GSjxzFcNFWlKTCy0wXEdGgKB/R0xzQtgIzP8AkuaMw
- 0wbex3RShkFOPlE55DM1QD1Xi1kG1ez/LzPczhapB/pr/CCUYibLr1
-X-Received: by 2002:a05:6808:c3ec:b0:571:ceaa:3e29 with SMTP id
- 5614622812f47-5826bc466ddmr4566804b6e.0.1797615197986; 
- Fri, 18 Dec 2026 09:33:17 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58043e90b5dsm9475177b6e.12.2026.12.18.09.33.17
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 09:33:17 -0800 (PST)
-Date: Fri, 18 Dec 2026 11:33:15 -0600
-From: Tom Rini <trini@konsulko.com>
-To: Benedikt Lang <ben.lang@hexdev.de>
-Cc: u-boot@lists.u-boot-project.org
-Subject: Re: [PATCH] ahci: handle non-contiguous implemented ports
-Message-ID: <20261218173315.GA1479502@bill-the-cat>
-References: <20261201-ahci-sparse-ports-v1-1-7d0a17412b57@hexdev.de>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Psi8v5xBGsFe for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 17:50:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B184240C75
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::3"
+Received-SPF: Permerror (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c200::3;
+ helo=du2pr03cu002.outbound.protection.outlook.com;
+ envelope-from=marouene.boubakri@oss.nxp.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com
+ header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=VFXJoK9M
+Received: from DU2PR03CU002.outbound.protection.outlook.com
+ (mail-northeuropeazlp170110003.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::3])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B184240C75
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 17:50:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7aTEQ5G6KfCQQXDDMF6a5BgGi+F3enozY8QTlJ82k3g=;
+ b=VFXJoK9Ma8l0nM04ielkNW9LQw/lU0NkttgtW0rZO8njhitZBZr+82IbCBTps/xWOW9uFzO6vbS7YcyiQ0GPg6xINE43C4WyzZyyqgIx+uNuKb8+6NqyzVAm1bjpZ0DyfSAAUBKnGP1PGN7GNJToYFofIahc5BNFlI4TOF7r/dOfuC3pldCjNDge0MZpvy/VU5k3Af7NZT46gM75X0Ki19/Xvv0pU2S/yGPhg7r/SvJvTCV+GgnGzgB5uhtx3U/CmBbM1UniPZocpOhOjh8g88F5sb8TK3g9b3EARJHD0i/GdJyYtDD/tQYeb/TM2Z+vQVdTn/2k28n0Q6POyhbJxw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PA3PR04MB11203.eurprd04.prod.outlook.com
+ (2603:10a6:102:4ab::13) by GVQPR04MB182027.eurprd04.prod.outlook.com with
+ HTTP via P2P; Fri, 18 Dec 2026 17:50:08 +0000
+Received: from PA3PR04MB11203.eurprd04.prod.outlook.com
+ ([fe80::80e9:ab1c:dbc4:6930]) by PA3PR04MB11203.eurprd04.prod.outlook.com
+ ([fe80::80e9:ab1c:dbc4:6930%6]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 17:50:08 +0000
+From: Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+To: u-boot@lists.u-boot-project.org, Leo Liang <leo.liang@sifive.com>,
+ Tim Ouyang <tim609@andestech.com>, Tom Rini <trini@konsulko.com>
+Cc: Yao Zi <me@ziyao.cc>, Raymond Mao <raymondmaoca@gmail.com>,
+ Conor Dooley <conor@kernel.org>,
+ Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+Subject: [PATCH v5 0/2] riscv: add OpenHW Group CVA6 APU on Digilent Genesys 2
+Date: Fri, 18 Dec 2026 19:04:06 +0100
+Message-Id: <20261218180408.1050541-1-marouene.boubakri@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR4P281CA0389.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:f7::7) To PA3PR04MB11203.eurprd04.prod.outlook.com
+ (2603:10a6:102:4ab::13)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="9DhE/44yvvHHEZAr"
-Content-Disposition: inline
-In-Reply-To: <20261201-ahci-sparse-ports-v1-1-7d0a17412b57@hexdev.de>
-X-Clacks-Overhead: GNU Terry Pratchett
+X-MS-TrafficTypeDiagnostic: PA3PR04MB11203:EE_|GVQPR04MB182027:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 2e2cd2fd-b4a9-43d6-890c-658f88de27ee
+request-id: 3c11b14a-10d7-427a-6a45-08df5d2f5ac4
+X-MS-Office365-Filtering-Correlation-Id: 3c11b14a-10d7-427a-6a45-08df5d2f5ac4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|366016|23010399003|1800799024|376014|19092799006|18002099003|10067099003|261026140227099003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021123027099003|261021121427099003|261102123227099003|261009223027099003|6133799003|11063799006|56012099006|5023799004|3023799007;
+X-Microsoft-Antispam-Message-Info: M8J1LUszzItHoWzYs900D4nJvHUL4vuCEEdSKDgcChD5CrCUDjuO6VUuO7h8wQM32irBTF81f0j5LAuZeQYilySPOk1i/WtFFY7JY78kxTRBdeAIQ9xl3E1XZ4fM0QRX7FPd/AwLMeP/WNHmaUUiVbHgUVtYSbeeZeauy60qvv2ipvSdFop3jjm0yBQT8wPto/9NgE3FDj5ZSpR4ABKdd2wz2sersvKRF7yw4RIsRwCD8JNcw+7HRsD4E0E6VaponJwMnuj+U6Z071jjmzxXOuTAyo1nu5+ejEm83ChzN4XNJw6GxCzDZELf8KRlpbhRdcZ6QfLhvLl3/VL/PHJvJ7YiqnYrWwK3vsFGE7ZOuwzCK5cl6yMftRykvoO/7eyi9Hb2+VS8Ju68n6JRUo0QaQA9Dx3Cgkvr78anp18GzjlQB3ya72873DdFaEpo+uvytN4NrKbo/LTOTMSEAbQ/uYTRa9AYLNGkadNlGb9tD8z+34LmQ13iOVpGA8ojP2eiMvo6iHFm18zwuw9tjyv1lGvpGh7r8mJjDa5VFQwfHknWcX3gwzPvpLB0Xi3JWi6m1gKIZqTMO4M3VbPUoGK7Z+NXb8uI3+cReJHAjbuGomqtVPIINEDEkrpYxC5gxYnd
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(19092799006)(18002099003)(10067099003)(261026140227099003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021123027099003)(261021121427099003)(261102123227099003)(261009223027099003)(6133799003)(11063799006)(56012099006)(5023799004)(3023799007);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?a5Rt3cuqX/BBtgotnDuE+1FX8vFC8qshGgxzTSCct4GFGBElCOFsRvwWxfHU?=
+ =?us-ascii?Q?WUUiiiF+lSsiriEJ/gm5B+N4tszVuwnle5m0wdePXWDkQXKixSP+FqEQU+Di?=
+ =?us-ascii?Q?lzY3YvM09aumPHFsxwK6QWtcNEmgYcJC2779AcfkeL1FQGMgcBrUH7uYvvvQ?=
+ =?us-ascii?Q?DlGzy6rypxlNShLOVNPX2YRwYjvYK3w1Jmv4q4hHVp3Oz88TZXrVFTGNJYOr?=
+ =?us-ascii?Q?91Il3Bh/gFtGoCqlsBYyuJL8lWvnRzoIi6oEzOsEFB9JH2TIFceO+ci1DuM5?=
+ =?us-ascii?Q?1ShLtx8ljLqMAmNR0E/M8eUhfuvGSrY68nVh2AIkYjQkHAmnDljrDVIOfPzc?=
+ =?us-ascii?Q?sBpMZBEuomuXNAujgAReCFTWtcA/R1mcI7qiYEGhP4GnAQ5w0LGsWuqEEZeO?=
+ =?us-ascii?Q?bNRfECGXtXkU8+3AwN6JtROp/uVTTsMeebeeroSTch3gHuV7ue8Ceb6jTZMA?=
+ =?us-ascii?Q?D2NpStQmqjSdgSi9L2W8BqLEeNvgHj6QGDgDqpLXT9zicJAqDUUtnV9OtO/8?=
+ =?us-ascii?Q?tY89phZdEcXQcwBXw9nqXlu/3bQXoTv8TxLkIG9UwGncwHBjndZeH0g05hSn?=
+ =?us-ascii?Q?7fEkHehO/tVDtg0g3wgWxkux/+DTpBs1HoPdVFJ4ezk9UCyhr8zwmyIO7pUE?=
+ =?us-ascii?Q?uwE8FmPK+3gyl3bjKdHPxlq83zJvi9a5htqVPem5YzflrcTCqKoxQ8Wa9ZJb?=
+ =?us-ascii?Q?KN+ZB5ALf9ieQIe+agk8N/Lq2/A31z/M3mCMup9iLkca3V7CMFNMtb943FhT?=
+ =?us-ascii?Q?xovx10fJ9WTqt596iPbCKN56Rp8GIQbZPIDk2OnM8VLkKwpeWzvHnPnIbtuO?=
+ =?us-ascii?Q?1ioTQdCvEYbpETOxlL8xHCN5NnehdRIVOx9Ijn/R+jxR6xQL79mnI45fgKQv?=
+ =?us-ascii?Q?XJxt8H/KqWryqcJd7E3sQSfggvS+EMFlbIj5gBqpeK7WjRiOGAwPsC6SiYtM?=
+ =?us-ascii?Q?1x4ews1H9zwCvEZwUVEfhv82eDXMxHrRhWPN2inYrXw7BjCrEstHl0aViwa2?=
+ =?us-ascii?Q?DeNH4/oeP9eN+9VNtXI5jIFMSkdK5m1EvStbLceB9goMkYOzYPhTVBZVMYeF?=
+ =?us-ascii?Q?nGI4KS5Iaym1/MM0DHNIc8J2BPCGHnqmS6gY26eIqdYoZCULZGD3dUv2cJqy?=
+ =?us-ascii?Q?hEwBYI9TqGUzsa8DMDSFnl7xJm7R87wFOc3WHauBfhjWisy+r1BJ9Hjf2ab9?=
+ =?us-ascii?Q?xWkJwYcdVl4T6Y6qsEsaNvrncKhi126fCA6Mc+3qKQY9rwOK6QCBVNrCbIPT?=
+ =?us-ascii?Q?W2s7agf8REG99BrTiZbJFCgGjw9eYAxG+bbMKu1l7xS43LWx7kemxpUt0c90?=
+ =?us-ascii?Q?nQA33gGJXDxUIXZPVDznPQjXEA31Xh7lP+b0yqFbmn1zgfFBwOEjucSLaiRk?=
+ =?us-ascii?Q?VkOFXEHkaqltib1IS1NF6CpKMwTYVO1JZJJ2L52BaZHAhahpRX2/EovDanAn?=
+ =?us-ascii?Q?Y7guJQzPiYdjGxThJeTDE18E4gr+UgX+nhi8f2QfZq30MRSrepoVWtDtHxcF?=
+ =?us-ascii?Q?Y4nOwKhx+OOfw67CKVoLjRA325OEPq0vz5q4a2xg5RafQloQb7FkLlkyAMVW?=
+ =?us-ascii?Q?E6SZ+189HKZRasCRVzmjFvmo8X34T0IHbQWIKOb1b+SLL4H6nWACDRdV+cPm?=
+ =?us-ascii?Q?nrbwl/TNJzQkWkHao0cEdKMxCDjnH9SAT/kRhdT33VNurZ8XT8Wq+SUVRp6k?=
+ =?us-ascii?Q?yOHz//I8CB4A5+s6xGG9WL4V5BWpxzL2BY5AYf+j2NiAgm0PC039v/gkY0Zx?=
+ =?us-ascii?Q?ejkebavXS2r4G0V2R9SlwRvQRGWzoH7GMftxcr9nS7UyVOOPZrA6APrfB5Jb?=
+X-MS-Exchange-AntiSpam-MessageData-1: vkwWXg0NLySG3w==
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 3c11b14a-10d7-427a-6a45-08df5d2f5ac4
+X-MS-Exchange-CrossTenant-AuthSource: PA3PR04MB11203.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 17:50:08.1443 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5wdtrAX9nWIQQRGcMAuOqLlNRLZ4qof5SRTwfEzXxy6gBc5iOHpImnJaysJV6GCPuY+CkCLenpRyNeKCTBvFZsKRRK+pI+83sj6gl2hZ9FkNrLOY8HumOWfJ73d6Jd8gSrn2nINJyNFuN6praDuEQg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVQPR04MB182027
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -154,50 +193,159 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series adds support for the OpenHW Group CVA6 APU, the FPGA SoC
+built around the CVA6 core (https://github.com/openhwgroup/cva6,
+corev_apu/fpga, release v5.3.0), running on the Digilent Genesys 2.
 
---9DhE/44yvvHHEZAr
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Both configurations of the core built for this board are covered: the
+64-bit cv64a6 (rv64imafdc, Sv39, 1 GiB) and the 32-bit cv32a6 (rv32ima,
+Sv32, 128 MiB). The SoC description is shared in a dtsi and the two
+board .dts files only carry the core specific properties.
 
-On Tue, Dec 01, 2026 at 11:36:50AM +0100, Benedikt Lang wrote:
+As for the QEMU and OpenPiton boards, each core gets two defconfigs. The
+*_spl_defconfig variants use the standard RISC-V boot flow: the CVA6
+boot ROM copies the first SD card partition to DRAM and jumps to the
+U-Boot SPL, which runs in M-mode, loads u-boot.itb from a FAT partition
+and hands over to OpenSBI fw_dynamic carried in the FIT, which starts
+U-Boot proper in S-mode. The plain *_defconfig variants build U-Boot
+proper alone, to be embedded in OpenSBI fw_payload placed in the first
+partition, which is how the OpenHW Group CVA6 SDK boots the board today.
+No change to the generic RISC-V code is needed.
 
-> An implemented port can be skipped during SCSI scanning if its
-> physical port index is outside the range derived from CAP.NP.
-[snip]
-> ---
-> base-commit: ece349ade2973e220f524ce59e59711cc919263f
-> change-id: 20261109-ahci-sparse-ports-03e383ebfe4e
->=20
-> Best regards,
-> --=20
-> Benedikt Lang
-> <feff>hexDEV GmbH
+Patch 1 adds the device trees, the board support and the defconfigs,
+patch 2 the documentation.
 
-I had to pull this out in to an editor to confirm, but where I've edited
-your message to have '<feff>' your email had the otherwise-invisible
-UTF-16 character '0xfeff'. b4 was not happy about that, and so I had to
-confirm it before applying the patch.
+The device trees follow the ones under review for Linux [1], where the
+vendor prefix and the CPU, CLINT and PLIC compatibles have been acked by
+Conor Dooley. Once they are merged there, the board can switch to
+dts/upstream.
 
---=20
-Tom
+The series is based on u-boot/next, where the four configurations are
+build tested: the cv64a6 ones with GCC 15.1 and the cv32a6 ones with the
+kernel.org GCC 14.2 toolchain that buildman fetches. The cv64a6 SPL
+configuration was tested on the Genesys 2 with the same patches applied
+to U-Boot 2026.10, built through Buildroot with USE_BOOTCOMMAND enabled,
+which 2026.10 needs for the default boot command: the SPL loads
+u-boot.itb from the SD card, OpenSBI v1.9 starts U-Boot proper, and
+U-Boot boots Linux 7.3 through extlinux without user intervention.
+OpenSBI v1.9 built with GCC 13.3 needed a fix for a stack corruption in
+ariane_early_init(), which is in OpenSBI master since commit
+426a7e2c9ae2 ("platform: generic: ariane: fix stack corruption on early
+init"). The cv32a6 configurations were not run on hardware.
 
---9DhE/44yvvHHEZAr
-Content-Type: application/pgp-signature; name="signature.asc"
+Both patches carry Raymond's Reviewed-by and no review comment is open.
+In patchwork the series is delegated to Tim and has been in state New
+since v3. Leo, could you take it through riscv-features-for-next? Tom,
+if that is easier, could it be delegated to Leo or applied directly?
+If something is still missing, please tell me.
 
------BEGIN PGP SIGNATURE-----
+[1] https://lore.kernel.org/r/20261102141727.640769-1-marouene.boubakri@oss.nxp.com
 
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayVuVwAKCRAr4qD1Cr/k
-CgToAQCsyyTDiBEvPwIW728kcXktbgYxPdhXMJvMsajWGNfu5QEA7wSqmIIddRCi
-BDR6yKPV6q6LlVKQhQbrZ+zRKym5ZwM=
-=hyCa
------END PGP SIGNATURE-----
+Changes in v5:
+- Rebase on u-boot/next
+- Patch 1: disable EFI_LOADER in the four defconfigs. EFI boot is not
+  used on this board and standard boot tried the EFI boot manager,
+  which failed, before extlinux. This is the only change to the patch
+  since v4
+- Patch 1: add Raymond's Reviewed-by, given on v4
+- Patch 2: replace the example log of the Booting section by the one
+  captured on the board with the EFI loader disabled, and drop the
+  sentence about the EFI boot manager
+- Build test the cv32a6 configurations on u-boot/next
+- Link to v4: https://lore.kernel.org/u-boot/20261204161628.1007595-1-marouene.boubakri@oss.nxp.com/
 
---9DhE/44yvvHHEZAr--
+Changes in v4:
+- Rebase on u-boot/next
+- Patch 1: drop riscv,max-priority from the PLIC node, which nothing
+  reads in U-Boot or OpenSBI and which the Linux device tree does not
+  have (Raymond)
+- Patch 1: drop the board_fit_config_name_match() override, so that the
+  common code selects the default configuration of the FIT (Raymond)
+- Patch 1: drop CMD_BOOTZ from the cv32a6 defconfigs, bootz_setup() is
+  not implemented for RISC-V (Raymond)
+- Patch 2: add the command that builds the 32-bit OpenSBI
+  fw_dynamic.bin for the cv32a6 SPL variant (Raymond)
+- Patch 2: add Raymond's Reviewed-by
+- Link to v3: https://lore.kernel.org/u-boot/20261129014817.986989-1-marouene.boubakri@oss.nxp.com/
+
+Changes in v3:
+- Rebase on u-boot/next
+- Patch 1: enable BOOTSTD_DEFAULTS in the four defconfigs. v2 defined no
+  default boot command, so U-Boot proper stopped at its prompt; it now
+  runs "bootflow scan" and boots through extlinux by itself
+- Patch 2: replace the example log of the Booting section by one
+  captured on the board and document that OpenSBI does not print its
+  banner by default
+- Link to v2: https://lore.kernel.org/u-boot/20261126173454.978816-1-marouene.boubakri@oss.nxp.com/
+
+Changes in v2:
+- Rebase on u-boot/next
+- Patch 1: sync the device trees with v2 of the Linux series: version
+  the board compatibles after the CVA6 release the bitstream is built
+  from (openhwgroup,cv{32,64}a6-genesys2-v5.3.0,
+  openhwgroup,cva6-apu-v5.3.0), replace clock-frequency in the cpu node
+  by a clocks property and document that the 50 MHz clock is the output
+  of an MMCM without a register interface
+- Link to v1: https://lore.kernel.org/u-boot/20261102135820.640652-1-marouene.boubakri@oss.nxp.com/
+
+Marouene Boubakri (2):
+  riscv: add OpenHW Group CVA6 APU on Digilent Genesys 2 board support
+  doc: board: add OpenHW Group CVA6 APU on Digilent Genesys 2
+
+ arch/riscv/Kconfig                            |   5 +
+ arch/riscv/cpu/cva6/Kconfig                   |  21 ++
+ arch/riscv/cpu/cva6/Makefile                  |   5 +
+ arch/riscv/cpu/cva6/dram.c                    |  20 ++
+ arch/riscv/dts/Makefile                       |   1 +
+ arch/riscv/dts/cv32a6-genesys2-u-boot.dtsi    |   6 +
+ arch/riscv/dts/cv32a6-genesys2.dts            |  30 +++
+ arch/riscv/dts/cv64a6-genesys2-u-boot.dtsi    |   6 +
+ arch/riscv/dts/cv64a6-genesys2.dts            |  32 +++
+ arch/riscv/dts/cva6-genesys2-u-boot.dtsi      |  47 +++++
+ arch/riscv/dts/cva6-genesys2.dtsi             | 168 ++++++++++++++++
+ board/openhwgroup/cva6_genesys2/Kconfig       |  60 ++++++
+ board/openhwgroup/cva6_genesys2/MAINTAINERS   |  12 ++
+ board/openhwgroup/cva6_genesys2/Makefile      |   5 +
+ .../openhwgroup/cva6_genesys2/cva6_genesys2.c |  16 ++
+ configs/openhwgroup_cv32a6_genesys2_defconfig |  19 ++
+ .../openhwgroup_cv32a6_genesys2_spl_defconfig |  25 +++
+ configs/openhwgroup_cv64a6_genesys2_defconfig |  18 ++
+ .../openhwgroup_cv64a6_genesys2_spl_defconfig |  24 +++
+ doc/board/index.rst                           |   1 +
+ doc/board/openhwgroup/cva6_genesys2.rst       | 187 ++++++++++++++++++
+ doc/board/openhwgroup/index.rst               |   9 +
+ include/configs/openhwgroup_cva6_genesys2.h   |  25 +++
+ 23 files changed, 742 insertions(+)
+ create mode 100644 arch/riscv/cpu/cva6/Kconfig
+ create mode 100644 arch/riscv/cpu/cva6/Makefile
+ create mode 100644 arch/riscv/cpu/cva6/dram.c
+ create mode 100644 arch/riscv/dts/cv32a6-genesys2-u-boot.dtsi
+ create mode 100644 arch/riscv/dts/cv32a6-genesys2.dts
+ create mode 100644 arch/riscv/dts/cv64a6-genesys2-u-boot.dtsi
+ create mode 100644 arch/riscv/dts/cv64a6-genesys2.dts
+ create mode 100644 arch/riscv/dts/cva6-genesys2-u-boot.dtsi
+ create mode 100644 arch/riscv/dts/cva6-genesys2.dtsi
+ create mode 100644 board/openhwgroup/cva6_genesys2/Kconfig
+ create mode 100644 board/openhwgroup/cva6_genesys2/MAINTAINERS
+ create mode 100644 board/openhwgroup/cva6_genesys2/Makefile
+ create mode 100644 board/openhwgroup/cva6_genesys2/cva6_genesys2.c
+ create mode 100644 configs/openhwgroup_cv32a6_genesys2_defconfig
+ create mode 100644 configs/openhwgroup_cv32a6_genesys2_spl_defconfig
+ create mode 100644 configs/openhwgroup_cv64a6_genesys2_defconfig
+ create mode 100644 configs/openhwgroup_cv64a6_genesys2_spl_defconfig
+ create mode 100644 doc/board/openhwgroup/cva6_genesys2.rst
+ create mode 100644 doc/board/openhwgroup/index.rst
+ create mode 100644 include/configs/openhwgroup_cva6_genesys2.h
+
+
+base-commit: 357b2ed9f1ea02f24cfc79d8af129b5103f35ee4
+-- 
+2.43.0
+
