@@ -2,148 +2,131 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0EE6606A334
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 18:18:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86643606A32D
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 18:25:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TD8lHmj2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ONWUtU/s
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QWTzp9wN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C4A6A60A6F;
-	Fri, 18 Dec 2026 18:18:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4A997606EB;
+	Fri, 18 Dec 2026 18:25:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kea0QZ-VZR8r; Fri, 18 Dec 2026 18:18:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EBDC96069E
+ id RVQlxLZqEN8W; Fri, 18 Dec 2026 18:25:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 570B2606B3
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797617933;
-	b=fN4SWD3q8ACcS4RqO2nYlTAucpi8Lo2tMnfHy5WJ9e4EpJW002MNCgTmvQ96G6mtt+UH
-	 64se7dfGJbzfZpYvtbeBxRqG7OMTRUkVU4ZPiSr1cv12oyAmGfgISfs908vxig3K+M1Q0
-	 7uA7Ih7XBf+4MzxUt/T7Q0IWkUunRV5FYYSFM/8nKyS/tdzwZCV2oLN2UwX77gRC4C/1I
-	 BszbzgF/x4Fjv8Ja0XMn4TcgEsJ8+bbu9ALsrIk+NsOgfLO7IWZj49OPvIU/slk+PcCW0
-	 AShuNvRGQxTcLVjptCoA+9PTMimYXkTZWV7ahyS5TCJHrUqTNLOIKQkFSBCBOCH4QTg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797618323;
+	b=B26rlHtOaygUkCF8tm36Ae0b0EbL68R8R4QeEw1WwvqUDqIqrjRbZ2orS3e7ZvtUUED7
+	 ZnR1Rr/A3ZYFkPWpsN8Aj6XsIAGBr0GpEenQSD/7b+TQHxm896CGKwkymUvJapLjougTr
+	 AfiCBMx49oZn4Tf2geb5monQi13BUkS0ZILflmmtdHLcMrlbFYH8Nac/EUYvbupHrZlT/
+	 8156w7VfAs/iNAx3L6kcqpJdPIvqUpwOW8vmqeGvGvPeNtuJtLuVKyqPr03ZofPNtkiBW
+	 qwhOR9SLrPKLAulyZLnqGp9jvl17c6HaeIcvoeD8yZYgvBWOISxTNlKYMLemAxKAO0Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797617933;
+	c=relaxed/relaxed; t=1797618323;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-BeenThere:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=S/d0l3OppZnd2G60Iag+07aayl6YOQYteLQbNcaTv98=;
-	b=ZsNU1/gGO5Hv6OasSd9saQ3w/Yt25e6z9XTEGnFYPUCUN/04Wa63t2kuDFN98OoWbenE
-	 i3UAsjY39XIrOxEcDJBNWgZYJcUiqtxuG4xdufZtWIl7CeErVvwnV5Uc6XwPCkGFpgNp+
-	 jA7aWc5GOBJlHXjPG+KhfuDrK2P1vhi8U7js7F0LQLOAAXm0jCkct9yoQbu5Pt57PBiMF
-	 Iy4L7Gto5NPMg1owrx7sKVaQwonxnHZMYpYhzfcWT6KU6bJJsHxDpDBQC0r4lpGW1Q7A6
-	 2HETy7hGyUeFbdn2BRZYCtLrssz/I+ZRXDwG4u62yZFmEwI/pE/XOnXDwGBbit5mHWA==
+	bh=Fc6O3Z8es8z9kHYGJPeAEORhUUwSwdTDsTB+/7U7HTw=;
+	b=IalA8ugmlh/WssW3LE3oP6MiQWgHgpkYJASFdwUp94oqiExAxN2SYNsPVAzaPp9Q73CK
+	 oGjOP3PWZx/uVW5CUcCsKWLjtSjVeDixZrlwDpMymU7Y4dfuuojwMYgOCRDChK43dsZsn
+	 +xFA88oznuQDxyfBUW8Es1zKlhEVEouki3uVS8b23gG/7gnFCSny1CGii4BK3XlNsBKrF
+	 azmzjAO1ipuqnZunkMTvKAOLnbG0HFKZ/gyjPT0AApMnmvP7HzKiJLBxV+S/Wx3jbmfZF
+	 YVhwE5/x1ePhkfrmUQLC9lXjGNhReYVXr+wlsrvQdunHV4hnmlcah4nlRZxp6nx+hgA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797617933;
-	bh=S/d0l3OppZnd2G60Iag+07aayl6YOQYteLQbNcaTv98=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=TD8lHmj2ip1F8EPcB+xmZuUIQYjvkr2ReTN9iwKXEWI7uqEGaKsxi+TpgxHoYc/fo
-	 RDe8NI8udYsvMkC51aCO4LiVWeaUuxaiQenWgJMjNwTUUJfq2OE9dP4BOK8mnvju11
-	 HHkX7LnYVbp2ma35n3/RF9U1L1giMeO/HMZgGSTmJwezkEz3/0LQX/zECGYsDkRr9T
-	 q0O8lkemA1q6/+nbnghlqR7izyCDlnpW0mFMG2tnIeJPUMYL8Li/3HZoapNX9ojNR/
-	 9ae5iHaammdd0OxxiBv1c53HGLLtRmvLaFs1C4nxeoOVrfHXSNRLJXXAGWKBLx1qt6
-	 Ht5Vu/z2nHNpg==
+	d=lists.u-boot-project.org; s=default; t=1797618323;
+	bh=Fc6O3Z8es8z9kHYGJPeAEORhUUwSwdTDsTB+/7U7HTw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=QWTzp9wNXBsgc8WlkRlIt8tReYtOLIpX0c5va3AQCkqFwX+GJhrafso0bkEhuBbJR
+	 TSML0/8mPg3heVbjpGSewHLYx5ivTJUYGfPP23Gb+hHscggxUxPcNGdxmqzCmJ2M2R
+	 A0eqrmcfbNG6sgZQe4kF40rCdjeQlqmT0rJqDVLCL+NfYZEbMNuCP6tiN7jiKaYEyB
+	 Iobik9viXh35KtNEE5QY8lLH2Fz89r54dZ5Uux7u4ylHvM2eXWA+Nmi5XxE3X/knEy
+	 6mZ+U2PG1jzY8aSUaw5HyPxofMKIQAi2tE4DDF10dihIOdS9xljzbcl58i24CLQfn6
+	 T4ZtrDS7L7ucA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EBDC96069E;
-	Fri, 18 Dec 2026 18:18:52 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 19351A58
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:18:51 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 570B2606B3;
+	Fri, 18 Dec 2026 18:25:23 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id ACD1C169
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:16:47 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id BBB8140124
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:18:50 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9E4B8820D3
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:16:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5EEzQgPdSC1w for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 18:18:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org C1BE440097
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::132f"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::132f; helo=mail-dy1-x132f.google.com;
- envelope-from=festevam@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=ONWUtU/s
-Received: from mail-dy1-x132f.google.com (mail-dy1-x132f.google.com
- [IPv6:2607:f8b0:4864:20::132f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id C1BE440097
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:18:49 +0000 (UTC)
-Received: by mail-dy1-x132f.google.com with SMTP id
- 5a478bee46e88-38431138772so2742344eec.1
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 10:18:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797617928; x=1798222728;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=S/d0l3OppZnd2G60Iag+07aayl6YOQYteLQbNcaTv98=;
- b=ONWUtU/sHvPXprieVWE6KUI6V3K/6uKWEAXMhfvXcMBpGpkCfcyHbTK1kCVzXdhoIr
- UFK57KgHdo69CGu7bQryYh6EeCWiJva8ZZYrXl3emka/Dc3WOR2p07P5A75n/3hXGhZF
- 3SOqjsm1SzaYv5wViARIpWd7nsKBrC1owy60rpDkP/JVfHTCqTCzNeUwRvYeP87TPvAw
- Lq6aY9wh5W3Iw5wahadq43lVjywPUx770KEF3q1+rAVJgy1jNbMmobsQygkxLeDf9H7a
- BbWiTJbZplARQeKyw5GJcnFRI7FnmmpzKjU/NWpLtne52vkPM2t1VRK6xO96tKuB4DWI
- agpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797617928; x=1798222728;
- h=content-transfer-encoding:content-type:mime-version:message-id:date
- :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=S/d0l3OppZnd2G60Iag+07aayl6YOQYteLQbNcaTv98=;
- b=Ac0WHhmjccGJRx0OtlevHTwRMd9iVC9Vl+cTnfTKff3JmcrPIaTGF0N3hFY0xLy338
- wBK4chunpDlb4EwBom4gLGbZeMLj4Gz5lZ67SAl6ETtb505y7+dOphkGm9kwiNRIjBa2
- YLDuXvmTCmrjfxAoDtyMfVeZ1FNLMbINwlZ0cyvKYAm3DaW8BTC/zvF4YbjPa+b5Qw6Z
- rpgTHyxot/cq4e59z4GhqLatvlSrXc4BIJlHc7Av6HmPCufcSFN7HZKOEdP3IcLdZHj4
- IA94tZ/s0kssMyvXuWrkhVofISL3qYnXi6XYScW/J5rCcmqOmdaaCJBNNh9yumtZ9YuO
- /8/Q==
-X-Gm-Message-State: AB4q+uGWWEO1TbgkMkvPPi5075VTSHAJBhbDxl6JKtlwwUcFOvHxR0Zg
- jotN0tPGg39n7eGFgep7G6UsFVI3FWxTtB3YnmzMyIUKlUBMk5Q2thEGAVIy6w==
-X-Gm-Gg: AZFdTZd0fa2ZDujV4VWVzze8SQduf3V9D/GNeatHi4UAnyX3RQHNM9Uj0EeSTW8Dha5
- KSBDL1TtTZypGzok0IKatg7iWmiiUiUDtSTcDo3kY///kKxR8IhKD8yI+OoyXyqUoTG/26xfFPq
- z5CXC/9dbtL75F1zxrXgfYN2fFT+rF+mBmPyJDqSTF0R4I5+86ZHs79QXxn29vqlBLegpto/c0t
- HoZcSXH1lQt5SocGVK4cfcjC39Fg4iN9AMtrR7Nqm3dC4xqW+mB1lR86bKbj9Sf4Co9tOWcgqtl
- OtOE3RP3xNEddSCCBd0s+QHX3vRlKZhH4q9CM+UnFT/U2trICyX/TRa/PCcwUD3lc1RlJhrCy0X
- uznb59B8j6x0DzpUt9Zef16HX4VTg0ZYxPyQ3+U4eBSSIOW108muPM3F2phrRESPoSUOEdxD5u6
- DQ3HCZ6O1Ht8lkw84r60gLIBB6V59Pq6Y1VhSimkioolkvb/Bx4uxSiyodTeoGNwJiyhXAqryyN
- NOYJnrFgcg+15hK5wtW8VubndO3UeFWOabNV4d+yglvHv04x4lod1MBbBh3CHSi12f/G0XHYCT1
- c2zd8biJJHR2Zzy9Gou6dEbpJ2UPYN56xqipijFIBHYSsml/1u8nHnOtSVzck1Hb1liQOOC5O+4
- 92wzqfA4QuBhFmX72j1Plqo8I2CdOQML8hCRNm+rn0Gle
-X-Received: by 2002:a05:7301:9e41:b0:386:b5ce:4627 with SMTP id
- 5a478bee46e88-38a84df7f12mr3411860eec.30.1797617928304; 
- Fri, 18 Dec 2026 10:18:48 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net
- ([2804:1b3:a801:4013:6475:f87e:217f:a218])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a4bf343b5sm30464631eec.15.2026.12.18.10.18.45
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 10:18:47 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: trini@konsulko.com
-Cc: u-boot@lists.u-boot-project.org, Ye Li <ye.li@nxp.com>,
- Alice Guo <alice.guo@nxp.com>,
- Boerge Struempfel <bstruempfel@data-modul.com>,
- Tycho Kirchner <tkirchner@emlix.com>, Clark Wang <xiaoning.wang@nxp.com>,
- Francesco Dolcini <francesco.dolcini@toradex.com>
-Subject: [GIT PULL] Please pull u-boot-imx-next-20261218
-Date: Fri, 18 Dec 2026 15:18:42 -0300
-Message-ID: <20261218181843.113561-1-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id P7CIOUBlfAUR for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 18:16:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2A47D82092
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=46.4.11.11
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=46.4.11.11;
+ helo=nbd.name; envelope-from=john@phrozen.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=phrozen.org
+Received: from nbd.name (nbd.name [46.4.11.11])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 2A47D82092
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:16:45 +0000 (UTC)
+Received: from [2a04:4540:1403:8cfc:8c57:e96d:5dc9:5eb4]
+ by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+ (Exim 4.96) (envelope-from <john@phrozen.org>) id 1xecV3-00Akva-2u;
+ Fri, 18 Dec 2026 19:16:13 +0100
+Message-ID: <56845cc9-4650-41e8-93cf-8e38dd23dd7d@phrozen.org>
+Date: Fri, 18 Dec 2026 19:16:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/16] arm: add the DSP Group DVF99 and the Grandstream
+ HT813
+To: Tom Rini <trini@konsulko.com>
+Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Lukasz Majewski <lukma@nabladev.com>, Vignesh R <vigneshr@ti.com>,
+ Adam Ford <aford173@gmail.com>, Alexey Charkov <alchark@flipper.net>,
+ Alif Zakuan Yuslaimi <alif.zakuan.yuslaimi@altera.com>,
+ Andre Przywara <andre.przywara@arm.com>,
+ Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Anton Ivanov <anton@binarly.io>, Aristo Chen <aristo.chen@canonical.com>,
+ Billy Tsai <billy_tsai@aspeedtech.com>, Carlo Caione <ccaione@baylibre.com>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Charles Perry <charles.perry@microchip.com>,
+ Chen Huei Lok <chen.huei.lok@altera.com>,
+ Daniel Golle <daniel@makrotopia.org>, David Lechner <dlechner@baylibre.com>,
+ Felix Moessbauer <felix.moessbauer@siemens.com>,
+ Guodong Xu <guodong@riscstar.com>, Heiko Schocher <hs@nabladev.com>,
+ Honbo He <hehongbo918@gmail.com>, James Hilliard
+ <james.hilliard1@gmail.com>, Johan Jonker <jbx6244@gmail.com>,
+ Josef Schlehofer <pepe.schlehofer@gmail.com>,
+ Junhui Liu <junhui.liu@pigmoral.tech>,
+ Leo Yu-Chi Liang <leo.liang@sifive.com>, Linus Walleij <linusw@kernel.org>,
+ Marek Vasut <marek.vasut+renesas@mailbox.org>,
+ Marek Vasut <marex@nabladev.com>, Michael Srba <Michael.Srba@seznam.cz>,
+ Michal Simek <michal.simek@amd.com>,
+ Mikhail Kshevetskiy <mikhail.kshevetskiy@iopsys.eu>,
+ Patrice Chotard <patrice.chotard@foss.st.com>,
+ Quentin Schulz <quentin.schulz@cherry.de>,
+ Rayagonda Kokatanur <rayagonda.kokatanur@broadcom.com>,
+ Ryan Chen <ryan_chen@aspeedtech.com>,
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+ Tien Fong Chee <tien.fong.chee@altera.com>,
+ Tomas Paukrt <tomaspaukrt@email.cz>, u-boot@lists.u-boot-project.org,
+ Yao Zi <me@ziyao.cc>, Yixun Lan <dlan@kernel.org>,
+ Zhuxu Ran <zhuxu_ran@zohomail.com>
+References: <20261218132859.1113365-1-john@phrozen.org>
+ <20261218175013.GO3263933@bill-the-cat>
+Content-Language: en-GB
+From: John Crispin <john@phrozen.org>
+In-Reply-To: <20261218175013.GO3263933@bill-the-cat>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Mailman-Approved-At: Fri, 18 Dec 2026 18:25:22 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,95 +136,58 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tom,
 
-The following changes since commit 7f0813d8a879f006d19b7ed9fca3c8b4a1d828b2:
 
-  Merge patch series "dts: build the DTS from a directory outside the tree" (2026-12-17 16:37:07 -0600)
+On 18.12.26 18:50, Tom Rini wrote:
+> On Fri, Dec 18, 2026 at 02:28:43PM +0100, John Crispin wrote:
+> 
+>> This series adds the DSP Group DVF99, an ARM926EJ-S SoC for IP phones
+>> and analogue telephone adapters, and a first board, the Grandstream
+>> HT813. The vendor ships U-Boot 2012.04.01 with a first stage of its
+>> own. This series uses neither: after the mask ROM, all code is U-Boot.
+>>
+>> The mask ROM reads an image from offset 0 of the SPI NOR flash, or
+>> from XMODEM if the flash holds no valid image. The image has a header
+>> with the size and the CRC32 of the payload, and the payload can have
+>> at most 15764 bytes. The SPL is that payload. It uses the SPL
+>> framework without driver model, starts the PLLs and the SDRAM, and
+>> loads U-Boot with the read and XMODEM functions that the ROM exports.
+>> U-Boot carries the same header. Patch 13 adds it as the mkimage type
+>> "dspgimage", and binman writes the two files of the board.
+>>
+>> The drivers are clk, reset, sysreset, serial, pinctrl with GPIO and a
+>> spi-mem driver for the QSPI controller. The timer is an SP804; patches
+>> 1 and 2 fix two defects of that driver that this board shows.
+> 
+> Very interesting. I see this is adding docs which is good, and I'll give
+> everything else a quick look over.
+> 
+>> No device tree and no bindings exist for this SoC, so the series adds
+>> a dtsi with the nodes that U-Boot uses and text bindings for them.
+>> Support for the board in OpenWrt is ready and I will push it to
+>> OpenWrt.
+> 
+> So what are the future plans for the device tree and bindings? They
+> can't just top at U-Boot, they need to be pushed up to the kernel.
+> Thanks!
+> 
 
-are available in the Git repository at:
+I have various Snom and grandstream devices already working and can make voip and xmpp calls.
 
-  https://git.u-boot-project.org/u-boot/custodians/u-boot-imx.git tags/u-boot-imx-next-20261218
+most devices are uboot locked and have no serial output, while trying to SPI-NOR clamp a device to dump the flash I somehow destroyed the flash and found that the SoC has a bootrom that accepts xmodem upload.
 
-for you to fetch changes up to ddd1549a4b9c378ae86363588cf1514943deec22:
+so now using the oldest trick int he book short pin 5 and 6 on spi-nor or 2 and 3 on parallel-nor during power-on and you get xmodem
 
-  board: nxp: imx952_evk: Enable XSPI driver (2026-12-18 13:40:38 -0300)
+I know that upstream has been dropping some older armv9 targets so I am not sure if they will accept this target but I can try
 
-u-boot-imx-next-20261218
-------------------------
+I plan to upstream this to OpenWrt shortly for a start
 
-CI: https://git.u-boot-project.org/u-boot/custodians/u-boot-imx/-/pipelines/2537
+	John
 
-- Added NXP LPSPI driver-model support for polled transfers with GPIO
-  chip selects, fixed i.MX93 multi-block RX timeouts, and enabled LPSPI7
-  and `sspi` on the i.MX95 EVK.
-- Made SPL crypto dependencies explicit for hardware SHA, CAAM probing
-  and RNG, and chain-of-trust validation. Removing the blanket CAAM
-  dependency saves 4,992 bytes on `imx6dl_mamoj`.
-- Added a 10 µs delay after uSDHC DMA completion on i.MX91 and i.MX93 to
-  prevent stale data during SD and eMMC reads (ERR052357).
-- Corrected NXP XSPI clock rates and full-speed STR sampling, and
-  invalidated the AHB receive buffer after flash writes and erases to
-  prevent stale reads.
-- Aligned the XSPI driver with upstream device trees, removed the
-  i.MX943 override, and enabled SPI NOR on the i.MX952 EVK with XSPI1
-  assigned to bus 0.
-----------------------------------------------------------------
-Alice Guo (1):
-      spi: nxp_xspi: invalidate AHB RX buffer after flash modification
-
-Boerge Struempfel (4):
-      imx: imx8m: select SPL_CRYPTO for the SPL CAAM probe
-      nxp: select SPL_CRYPTO for CHAIN_OF_TRUST in SPL
-      crypto: fsl: select SPL_CRYPTO for the CAAM RNG in SPL
-      hash: select SPL_CRYPTO only where SPL hashing needs it
-
-Clark Wang (1):
-      spi: fsl_lpspi: Add NXP LPSPI controller support
-
-Francesco Dolcini (1):
-      board: toradex: aquila-imx95: remove CFG_SYS_UBOOT_BASE
-
-Tycho Kirchner (2):
-      spi: fsl_lpspi: fix multi-block transfers
-      spi: fsl_lpspi: make spi_xfer_single() a static function
-
-Ye Li (8):
-      board: nxp: imx95_evk: Enable LPISPI driver and sspi command
-      mmc: fsl_esdhc_imx: Add workaround for errata ERR052357
-      spi: nxp_xspi: Fix xspi_clk_root to 2 * device target rate
-      spi: nxp_xspi: improve the sample setting for full speed in STR
-      spi: nxp_xspi: Update register and clock name
-      arm64: dts: imx943: Remove xspi node u-boot override
-      arm64: dts: imx952-evk: Set XSPI1 seq index to 0
-      board: nxp: imx952_evk: Enable XSPI driver
-
- arch/Kconfig.nxp                    |   1 +
- arch/arm/dts/imx943-u-boot.dtsi     |  16 --
- arch/arm/dts/imx952-evk-u-boot.dtsi |   6 +
- arch/arm/mach-imx/imx8m/Kconfig     |   2 +
- arch/arm/mach-imx/imx9/Kconfig      |   2 +
- configs/imx952_evk_defconfig        |   1 +
- configs/imx95_evk.config            |   2 +
- drivers/crypto/fsl/Kconfig          |   3 +-
- drivers/mmc/Kconfig                 |   3 +
- drivers/mmc/fsl_esdhc_imx.c         |   5 +
- drivers/spi/Kconfig                 |   9 +
- drivers/spi/Makefile                |   1 +
- drivers/spi/fsl_lpspi.c             | 511 ++++++++++++++++++++++++++++++++++++
- drivers/spi/fsl_lpspi.h             |  58 ++++
- drivers/spi/nxp_xspi.c              |  45 +++-
- include/configs/aquila-imx95.h      |   3 -
- lib/Kconfig                         |   4 +
- 17 files changed, 639 insertions(+), 33 deletions(-)
- create mode 100644 drivers/spi/fsl_lpspi.c
- create mode 100644 drivers/spi/fsl_lpspi.h
