@@ -2,27 +2,27 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2ED82606A32D
-	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 14:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4AAB606A32D
+	for <u-boot@archiver.kernel.org>; Fri, 18 Dec 2026 14:20:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vWifnusr
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eFjIBzWX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 076A182425;
-	Fri, 18 Dec 2026 14:20:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 425448237E;
+	Fri, 18 Dec 2026 14:20:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rPi-DnoJzJXZ; Fri, 18 Dec 2026 14:20:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EA0E482359
+ id SfHLx00ah-s3; Fri, 18 Dec 2026 14:20:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0494E823CB
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603602;
-	b=A29A+dbZYdCdgtxohno/A4O/4CjURBsCCtZlMq7qmYLsx9t1IQAj4u1gVffETa+Jzpvs
-	 H41ncSXtXm6vu77lDpidRZ7NfgEwfBA3beb9RLbxBSG8hHfmUzKk76pZyLHujZJQzgz5G
-	 6T951rFNjIupgiZaCwUv6JroHi+3gFLSFcf5ykasBXa/YVtf06BqNt1S7U6ZuxsOp8OKb
-	 K9kdQRVSgO0kYqZ3044RLqYTvuF9LH6MaRJugOHKmTa9jsTq9LeUYyWoey4dxHj8/UKfg
-	 bur+g0b/Er63XAqm75S98o6KukhvDwmmjngsoYb6+1hynEY6OqIwaMTCasKOxRZvnow==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797603604;
+	b=LKl2lnsWaDgDlxSnf0s0r9p6DQOBivSi3cmp9H7drwpfEAaeVn+mGId4291VQsozb0gJ
+	 pQir5LEAn8cNa9kEV0UAK5ydrPzTtlTn3f2l0KuEXONEyeBFsD5F3lULt7MuqK2vtep2/
+	 Y4R5n5Yq5O67R1LsAyDBYe45Kz441NWOIEjK/TxR9FslsAV+ya0KEmo4qxqvVSiUBkKI4
+	 SXAnAE/HRPiDsE8jQreKjNCYGdC85E+SBILV+atjEexB06LruaHQWFta2DnE9sWPo6OMe
+	 j3POIPOdsPSnKGHKbZWeq33uJH6glWlXwQI5lYNCXmS3DeBa+cYWqNEoruFZZ53L38g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797603602;
+	c=relaxed/relaxed; t=1797603604;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:From:
@@ -30,55 +30,54 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-Version:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=s0++kEyOxKVPvgudmAkegFOXhAYWbCJsHPykYW2eup8=;
-	b=mbLufBKjvOHJaSyNcp4k0hSqdBc+Up38p80vEUKZvh1gyufAhjK9A35D1tyqrDhw9ZFn
-	 lNBZgS16NNCPFWvaFA24mwFwpeRM+ssrXiAkAcb40ysStk9Wg6sKgoc8XFdKNnem5zNvV
-	 /+ZWpaE9v2zleiwE4kzwGEjTeM+MbGOVasPdfNGUEngk9HrMvpTYQYtxgZEKK0Z8PJRWc
-	 ZkIsE5MJjLaDvUl/HodrayjqU2b/UUtCOXtkvYrZ57hcQa3Eox2qFKA617zymGUdbxnyC
-	 eZ6GbdeOxDy4S9G84QDToL+Q4mzCP42+zz/E7Z4bW4dCFZKGkWxjmQzKNpnMx+BFjFg==
+	bh=VgUJc6oBTOInGWz6sOlpbI40CrWa9dMYizpnPmd/WXs=;
+	b=QZKW5Tj6HzNoXYMneNf9qfjQFlPMmgKB2V5dTWRHBAFwVzOceTUQvRfo63Cd4z2RC9zl
+	 sW1LUHlqjU5cMeyaqrejhxFQk7il2JIrEpjhbRlhUqV7wR9eaD1APFIRhswcBLsCHIdze
+	 sx+Xinv/Hdh8RXdf4PTPVvu0vBeCynKp0xVAhlmSpkeqy3zu0xlwW8CDbsjxR8JvQDxeW
+	 POg04FdrVlqfXI4oUKUIqJOJOftpXcdOBePTJl6niY6hcWYE6o6Y80ADSmWi9omdIYJkf
+	 7wXFpXLpPghB7WX1Il+gApQS7VOms73rKhO5opSMgQ2yz22FrNMq3lH6+DhQHWoCqZg==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=none header.from=phrozen.org;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797603602;
-	bh=s0++kEyOxKVPvgudmAkegFOXhAYWbCJsHPykYW2eup8=;
+	d=lists.u-boot-project.org; s=default; t=1797603604;
+	bh=VgUJc6oBTOInGWz6sOlpbI40CrWa9dMYizpnPmd/WXs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=vWifnusrce7RcQB+Jx8PMlFHvntjE3nIaWDXip14K0Vm9UEDY5L9tSPKqn0kiCeNV
-	 4OCCbOxFaR2dCHeSxaObBoBZA944qLSbK9nHLZZ5VE3xdTbGEUhXC5YI0Ec+nUtZlE
-	 PE9z8lsd3lReEXENoORDu/HmrYSlrdmM1HKTi1mkUEJR/BgIbSV5aVVc40QBY/ZO/L
-	 ZKBLvIC2Um4wUD3m3UUOp1PfJdMt1MkkrrQqj+bx9ic8UgLEHRNC2X4xcvUxPkquNX
-	 VsE5wlrmzfE+Q1YdKf35AX10tHeQQ2+9pP9TrcAl8xWb+FnicuCY31/ukSoDw6Jlv5
-	 LpuYTNOtZ/46w==
+	b=eFjIBzWXiIZyCpMGnXGoW3li/LJl3v3YIZvxcUHd29UdPAtC05u6paQx/dq+pXAYV
+	 P9hTHkMHf0NTDPV0//fRQB4veOPJmljup8QmaTTC9qUmRlP3zRRgWPT53b/+9nTwz1
+	 IMppgL0mTFMnQfDwksDzA74CaT9MBHlRFeWvU/Hw6hbexVkmZzZvY4N52Iy2VxIUHT
+	 iIuS6DpiWzz9XWszhY1AIZ5DvuCtjKi7ZN+8S4gttDlPtLBtFgoIR9N6CBmhZl7iho
+	 vPO6NkSM+fmRXjBIrgYH/3fpjgJeIDGoZOs6GamBmzTm0jFMwIISSJqirVeAN0jpR1
+	 RSgjCpdhTk/Bw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id EA0E482359;
-	Fri, 18 Dec 2026 14:20:01 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 47A62F3
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:50 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0494E823CB;
+	Fri, 18 Dec 2026 14:20:04 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id F00BD25C
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 390B6811FE
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:50 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D62D2402F5
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fKziBOiSJTOx for <u-boot@lists.u-boot-project.org>;
- Fri, 18 Dec 2026 13:56:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C41C28125E
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=46.4.11.11
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id B041j22WcwBZ for <u-boot@lists.u-boot-project.org>;
+ Fri, 18 Dec 2026 13:56:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 1C26940128
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=46.4.11.11
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=46.4.11.11;
  helo=nbd.name; envelope-from=john@phrozen.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=none (p=none dis=none) header.from=phrozen.org
 Received: from nbd.name (nbd.name [46.4.11.11])
- by smtp1.osuosl.org (Postfix) with ESMTPS id C41C28125E
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:47 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 1C26940128
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 13:56:56 +0000 (UTC)
 Received: from [2a04:4540:1403:8cfc:d688:c316:b1ca:69e2] (helo=bertha10..)
  by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
- (Exim 4.96) (envelope-from <john@phrozen.org>) id 1xeY1L-00ASNf-0d;
- Fri, 18 Dec 2026 14:29:15 +0100
+ (Exim 4.96) (envelope-from <john@phrozen.org>) id 1xeY1N-00ASNf-1G;
+ Fri, 18 Dec 2026 14:29:17 +0100
 From: John Crispin <john@phrozen.org>
 To: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  Lukasz Majewski <lukma@nabladev.com>, Tom Rini <trini@konsulko.com>,
@@ -116,9 +115,9 @@ Cc: Adam Ford <aford173@gmail.com>, Alexey Charkov <alchark@flipper.net>,
  Tomas Paukrt <tomaspaukrt@email.cz>, u-boot@lists.u-boot-project.org,
  Yao Zi <me@ziyao.cc>, Yixun Lan <dlan@kernel.org>,
  Zhuxu Ran <zhuxu_ran@zohomail.com>
-Subject: [PATCH 13/16] tools: mkimage: add the DSP Group image type
-Date: Fri, 18 Dec 2026 14:28:56 +0100
-Message-Id: <20261218132859.1113365-14-john@phrozen.org>
+Subject: [PATCH 16/16] doc: board: add the Grandstream HT813
+Date: Fri, 18 Dec 2026 14:28:59 +0100
+Message-Id: <20261218132859.1113365-17-john@phrozen.org>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261218132859.1113365-1-john@phrozen.org>
 References: <20261218132859.1113365-1-john@phrozen.org>
@@ -142,246 +141,152 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mask ROM of the DSP Group DVF99 loads a first stage that starts
-with a header of 620 bytes. The header holds the offset, the size and
-the CRC32 of the payload, and a CRC32 of its own. The first stage uses
-the same header to find the next stage.
-
-Add the image type dspgimage. A file without a load address (-a) is a
-first stage. A file with a load address is a next stage.
-
-The output is equal, byte for byte, to the output of the mkbootimg
-tool of the vendor (GPL-2.0-or-later) with the option --crc32.
+Describe the boot sequence of the DSP Group DVF99 mask ROM, the flash
+layout, the build, the installation and the recovery over XMODEM.
 
 Signed-off-by: John Crispin <john@phrozen.org>
 ---
- boot/image.c         |   1 +
- include/dspg_image.h |  30 ++++++++++
- include/image.h      |   1 +
- tools/Makefile       |   1 +
- tools/dspgimage.c    | 140 +++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 173 insertions(+)
- create mode 100644 include/dspg_image.h
- create mode 100644 tools/dspgimage.c
+ doc/board/grandstream/ht813.rst | 101 ++++++++++++++++++++++++++++++++
+ doc/board/grandstream/index.rst |   9 +++
+ doc/board/index.rst             |   1 +
+ 3 files changed, 111 insertions(+)
+ create mode 100644 doc/board/grandstream/ht813.rst
+ create mode 100644 doc/board/grandstream/index.rst
 
-diff --git a/boot/image.c b/boot/image.c
-index 289e80f23a7..bc444203cad 100644
---- a/boot/image.c
-+++ b/boot/image.c
-@@ -180,6 +180,7 @@ static const table_entry_t uimage_type[] = {
- 	{	IH_TYPE_STM32IMAGE_V2, "stm32imagev2", "STMicroelectronics STM32 Image V2.0" },
- 	{	IH_TYPE_AMLIMAGE,   "amlimage",   "Amlogic Boot Image" },
- 	{	IH_TYPE_SMTIMAGE,   "smtimage",   "SpacemiT Boot Image" },
-+	{	IH_TYPE_DSPGIMAGE,  "dspgimage",  "DSP Group Boot Image" },
- 	{	-1,		    "",		  "",			},
- };
- 
-diff --git a/include/dspg_image.h b/include/dspg_image.h
+diff --git a/doc/board/grandstream/ht813.rst b/doc/board/grandstream/ht813.rst
 new file mode 100644
-index 00000000000..e79b2766c96
+index 00000000000..327250461a6
 --- /dev/null
-+++ b/include/dspg_image.h
-@@ -0,0 +1,30 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright (C) 2026 John Crispin <john@phrozen.org>
-+ */
++++ b/doc/board/grandstream/ht813.rst
+@@ -0,0 +1,101 @@
++.. SPDX-License-Identifier: GPL-2.0+
 +
-+#ifndef __DSPG_IMAGE_H
-+#define __DSPG_IMAGE_H
++Grandstream HT813
++=================
 +
-+#include <linux/compiler_attributes.h>
-+#include <linux/types.h>
++The HT813 is an analogue telephone adapter with one FXS port and one FXO
++port.
 +
-+#define DSPG_IMAGE_CRC32	0x00000001
-+#define DSPG_IMAGE_CRC_SEED	0xffffffff
-+#define DSPG_IMAGE_ALIGN	4
++Hardware
++--------
 +
-+struct dspg_image_header {
-+	__le32 size;
-+	__le32 flags;
-+	__le32 pre_offset;
-+	__le32 pre_size;
-+	__le32 pre_crc32;
-+	__le32 load_offset;
-+	__le32 load_size;
-+	__le32 load_addr;
-+	__le32 load_crc32;
-+	__u8 secure_boot[580];
-+	__le32 crc32;
-+} __packed;
++- SoC: DSP Group DVF99 (ARM926EJ-S)
++- RAM: 32 MiB SDR SDRAM at 0xc8000000
++- Flash: 16 MiB SPI NOR (Eon EN25QX128A) on the QSPI controller
++- Ethernet: Realtek RTL8304MB switch with two ports
++- Console: UART1, 115200 8N1
 +
-+#endif
-diff --git a/include/image.h b/include/image.h
-index 15bfb3a65e5..7dd05ee3333 100644
---- a/include/image.h
-+++ b/include/image.h
-@@ -236,6 +236,7 @@ enum image_type_t {
- 	IH_TYPE_STM32IMAGE_V2,		/* STMicroelectronics STM32 Image V2.0 */
- 	IH_TYPE_AMLIMAGE,		/* Amlogic Boot Image */
- 	IH_TYPE_SMTIMAGE,		/* SpacemiT Boot Image */
-+	IH_TYPE_DSPGIMAGE,		/* DSP Group Boot Image */
- 
- 	IH_TYPE_COUNT,			/* Number of image types */
- };
-diff --git a/tools/Makefile b/tools/Makefile
-index a23e8af12ca..3b1dfb01cc0 100644
---- a/tools/Makefile
-+++ b/tools/Makefile
-@@ -120,6 +120,7 @@ dumpimage-mkimage-objs := aisimage.o \
- 			generated/boot/bootm.o \
- 			generated/lib/crc32.o \
- 			default_image.o \
-+			dspgimage.o \
- 			generated/lib/fdtdec_common.o \
- 			generated/lib/fdtdec.o \
- 			generated/boot/image.o \
-diff --git a/tools/dspgimage.c b/tools/dspgimage.c
++Boot sequence
++-------------
++
++The mask ROM of the DVF99 reads a boot image from offset 0 of the SPI
++flash. The image has a DSP Group image header. The ROM loads the payload
++to the on-chip RAM at 0x08000000 and starts it. The on-chip RAM limits
++the payload to 15764 bytes.
++
++The ROM passes three values in the registers r0 to r2: a version, the
++address of a table of ROM functions and the boot selector. The table
++holds functions that read the boot device, compute a CRC32, receive an
++image on XMODEM and wait.
++
++The U-Boot SPL is that payload. It does these steps:
++
++1. It sets the core voltage and starts the PLLs.
++2. It starts the SDRAM controller.
++3. It reads the U-Boot image from flash offset 0x20000 through the ROM
++   function. The U-Boot image has the same header as the SPL image.
++4. It starts U-Boot at the load address of the header.
++
++If the U-Boot image in flash is not valid, the SPL waits for a U-Boot
++image on XMODEM.
++
++Flash layout
++------------
++
++========== ========== ===========================================
++Offset     Size       Content
++========== ========== ===========================================
++0x000000   0x004000   SPL with a DSP Group image header
++0x004000   0x00c000   factory data of the vendor
++0x010000   0x010000   configuration data of the vendor firmware
++0x020000   0x040000   U-Boot with a DSP Group image header
++0x060000   0xf5e000   firmware, a FIT image
++0xfbe000   0x002000   U-Boot environment
++========== ========== ===========================================
++
++Build
++-----
++
++.. code-block:: console
++
++   export CROSS_COMPILE=<arm toolchain prefix>
++   make grandstream_ht813_defconfig
++   make
++
++The build writes two files:
++
++- ``u-boot-spl-dspg.bin``: the SPL with its image header
++- ``u-boot-dspg.bin``: U-Boot with its image header
++
++binman makes both files with ``mkimage -T dspgimage``.
++
++Installation
++------------
++
++Write ``u-boot-spl-dspg.bin`` to flash offset 0 and ``u-boot-dspg.bin`` to
++flash offset 0x20000. From a U-Boot prompt with the two files in memory:
++
++.. code-block:: console
++
++   sf probe
++   sf update <address of the SPL file> 0x0 <size>
++   sf update <address of the U-Boot file> 0x20000 <size>
++
++Recovery
++--------
++
++If the ROM finds no valid image in flash, it waits for an image on
++XMODEM on UART1. The ROM does the same when its boot selector names the
++UART.
++
++1. Send ``u-boot-spl-dspg.bin`` with XMODEM. The ROM starts the SPL.
++2. The SPL prints ``send U-Boot with XMODEM``. Send ``u-boot-dspg.bin``
++   with XMODEM. The SPL starts U-Boot.
++3. Write both files to flash as the section Installation describes.
++
++Boot of the firmware
++--------------------
++
++The default boot command reads a FIT image from flash offset 0x60000 and
++starts it with ``bootm``. The board has no block device, so standard boot
++is not in use.
+diff --git a/doc/board/grandstream/index.rst b/doc/board/grandstream/index.rst
 new file mode 100644
-index 00000000000..abc16aaf929
+index 00000000000..de7061bb5b7
 --- /dev/null
-+++ b/tools/dspgimage.c
-@@ -0,0 +1,140 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 John Crispin <john@phrozen.org>
-+ */
++++ b/doc/board/grandstream/index.rst
+@@ -0,0 +1,9 @@
++.. SPDX-License-Identifier: GPL-2.0+
 +
-+#include <compiler.h>
-+#include <dspg_image.h>
-+#include <u-boot/crc.h>
-+#include "imagetool.h"
++Grandstream
++===========
 +
-+static uint32_t dspgimage_crc32(const void *buf, uint32_t size)
-+{
-+	return crc32_no_comp(DSPG_IMAGE_CRC_SEED, buf, size);
-+}
++.. toctree::
++   :maxdepth: 2
 +
-+static uint32_t dspgimage_header_crc32(const struct dspg_image_header *header)
-+{
-+	return dspgimage_crc32(header, offsetof(struct dspg_image_header,
-+						crc32));
-+}
-+
-+static int dspgimage_check_params(struct image_tool_params *params)
-+{
-+	return !params->dflag;
-+}
-+
-+static int dspgimage_payload_verify(const unsigned char *buf, int size,
-+				    uint32_t offset, uint32_t payload_size,
-+				    uint32_t crc)
-+{
-+	if (!payload_size)
-+		return EXIT_SUCCESS;
-+
-+	if (offset > (uint32_t)size || payload_size > (uint32_t)size - offset) {
-+		printf("Truncated file\n");
-+		return EXIT_FAILURE;
-+	}
-+
-+	if (dspgimage_crc32(buf + offset, payload_size) != crc) {
-+		printf("Incorrect CRC32\n");
-+		return EXIT_FAILURE;
-+	}
-+
-+	return EXIT_SUCCESS;
-+}
-+
-+static int dspgimage_verify_header(unsigned char *buf, int size,
-+				   struct image_tool_params *params)
-+{
-+	const struct dspg_image_header *header = (void *)buf;
-+
-+	if (size < 0 || (size_t)size < sizeof(*header))
-+		return EXIT_FAILURE;
-+
-+	if (le32_to_cpu(header->size) != sizeof(*header))
-+		return EXIT_FAILURE;
-+
-+	if (dspgimage_header_crc32(header) != le32_to_cpu(header->crc32))
-+		return EXIT_FAILURE;
-+
-+	if (!(le32_to_cpu(header->flags) & DSPG_IMAGE_CRC32))
-+		return EXIT_SUCCESS;
-+
-+	if (dspgimage_payload_verify(buf, size, le32_to_cpu(header->pre_offset),
-+				     le32_to_cpu(header->pre_size),
-+				     le32_to_cpu(header->pre_crc32)))
-+		return EXIT_FAILURE;
-+
-+	return dspgimage_payload_verify(buf, size,
-+					le32_to_cpu(header->load_offset),
-+					le32_to_cpu(header->load_size),
-+					le32_to_cpu(header->load_crc32));
-+}
-+
-+static void dspgimage_print_header(const void *buf,
-+				   struct image_tool_params *params)
-+{
-+	const struct dspg_image_header *header = buf;
-+
-+	if (header->pre_size)
-+		printf("First stage size: %u\n", le32_to_cpu(header->pre_size));
-+
-+	if (!header->load_size)
-+		return;
-+
-+	printf("Next stage size: %u\n", le32_to_cpu(header->load_size));
-+	printf("Load address: 0x%08x\n", le32_to_cpu(header->load_addr));
-+}
-+
-+static void dspgimage_set_header(void *buf, struct stat *sbuf, int infd,
-+				 struct image_tool_params *params)
-+{
-+	struct dspg_image_header *header = buf;
-+	uint32_t size = params->file_size - sizeof(*header);
-+	uint32_t crc = dspgimage_crc32(buf + sizeof(*header), size);
-+
-+	header->size = cpu_to_le32(sizeof(*header));
-+	header->flags = cpu_to_le32(DSPG_IMAGE_CRC32);
-+
-+	if (params->addr) {
-+		header->load_offset = cpu_to_le32(sizeof(*header));
-+		header->load_size = cpu_to_le32(size);
-+		header->load_addr = cpu_to_le32(params->addr);
-+		header->load_crc32 = cpu_to_le32(crc);
-+	} else {
-+		header->pre_offset = cpu_to_le32(sizeof(*header));
-+		header->pre_size = cpu_to_le32(size);
-+		header->pre_crc32 = cpu_to_le32(crc);
-+	}
-+
-+	header->crc32 = cpu_to_le32(dspgimage_header_crc32(header));
-+}
-+
-+static int dspgimage_check_image_type(uint8_t type)
-+{
-+	return type == IH_TYPE_DSPGIMAGE ? EXIT_SUCCESS : EXIT_FAILURE;
-+}
-+
-+static int dspgimage_vrec_header(struct image_tool_params *params,
-+				 struct image_type_params *tparams)
-+{
-+	tparams->hdr = calloc(1, sizeof(struct dspg_image_header));
-+
-+	return ALIGN(params->file_size, DSPG_IMAGE_ALIGN) - params->file_size;
-+}
-+
-+U_BOOT_IMAGE_TYPE(
-+	dspgimage,
-+	"DSP Group Boot Image support",
-+	sizeof(struct dspg_image_header),
-+	NULL,
-+	dspgimage_check_params,
-+	dspgimage_verify_header,
-+	dspgimage_print_header,
-+	dspgimage_set_header,
-+	NULL,
-+	dspgimage_check_image_type,
-+	NULL,
-+	dspgimage_vrec_header
-+);
++   ht813
+diff --git a/doc/board/index.rst b/doc/board/index.rst
+index cc1d181a8e1..a54d039980c 100644
+--- a/doc/board/index.rst
++++ b/doc/board/index.rst
+@@ -31,6 +31,7 @@ Board-specific doc
+    emulation/index
+    gateworks/index
+    google/index
++   grandstream/index
+    highbank/index
+    hisilicon/index
+    htc/index
 -- 
 2.34.1
 
