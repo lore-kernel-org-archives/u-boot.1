@@ -1,157 +1,155 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1232606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67ECD606A331
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=g4GpfTXM;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G2TST/X1
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0coWyVFI;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZPddw+Fa
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9B70C60684;
-	Sat, 19 Dec 2026 09:43:27 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 43B56411FC;
+	Sat, 19 Dec 2026 09:43:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rtI_r1XwXIpB; Sat, 19 Dec 2026 09:43:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D4F0C6068F
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673406;
-	b=c2b28hDJSDH7+CWtj3n7mOZD3QAM7ks49uS5eaa5lz1z978Kx0eLOp/k2FunONNwpeJ7
-	 J0N4zqzlWdbaQKyX5xDgd653+c/0/pZKKMw/9J/mRkWpab5BD7sSg3zNgrmSlb29tWgWN
-	 +YzdFkwSLrUssCmnOJ1Xyfcqyeg5NRoP+fo1ITcRZXETjuHSo2UROuT8mgJuW/u9ipetF
-	 NeZhdYZ00GE8y9D/p9EhpZir2k10Gb0lpAs/MKmXZJbzhNlkFZoqGjEi/A9AI4DRhOfaE
-	 ou9meX0tDsbPmCnmjLqcETmHeMjXhBrWPBgeGwLAxSJFt42wpeZtSXewUhSeQiT3I3g==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id a41LDWqNXNRt; Sat, 19 Dec 2026 09:43:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6172540C66
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673400;
+	b=mYrovTUz9Mc4dLpbSC+lBCmX5XQQ1R2HK58aG7KtoYgrgUFYYY7Fx4wezPb3jTxcJ2aM
+	 deRh+UFEcgAp046BiPFyEOANOK7mCPffc0izGHL9yRnyj/63WjPI6tP1PpMUzyEJ1uYdY
+	 11PsTBIN157T8e6/dk0gB0ehRE6WDhKFU+xA07I6Dapw6A8u5rHtbF11GvQJNtGYpxqMX
+	 uNjVrh2/MA+RoTYvX7khnm1sXJBmhpDYMhCj3sTShiUrhx8BnK7yFuBOfMoPzfxr1Bub1
+	 0LsWy1R/jSNTYlZz47AJsYOGgFywREdba1GsaeHg8reApMVA52G7/F/XKnve+qYejXg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673406;
+	c=relaxed/relaxed; t=1797673400;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=NIJFWfp5fltj6eOV7tP1LVWuu03ijNFObfwObLClJRU=;
-	b=tOpsh24YmXByxQFkNpexrRwyjPMKNOiOQlz6wKtQgLNoQhyZV3ULEKccGrk7FkEEvEev
-	 GTvh+tZRsf7R+eG+ARkcaBYDxhV7YE8KZtmiZRBho/USyYaDfEHG3rmIDje+KLntOesS2
-	 /k7a4oU8rjVAQS64BZ3dQ790eQQhg8VIUUwS8A3tTEEFhagKikYTrLXSwIVYqyQMo3XBM
-	 Up0lEN23VLApZLQmDHWGHvfuyCmKZTBqlyNdX8KDmVjLAdWSayn0NDYK6MJwt/dGg/PrV
-	 lOrQX6+I5gllpWrtJeZOSD9j35hE++BsgNATzC0YOo2A1NpkifzJsQ/K3pSYgIKoKmQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=1nLtfQCxWyscTloyAOmkNA0NTXcrhM2HckCmoHzcMao=;
+	b=dI5MHHoc7B2G7pSIDWhowfHnasAfbjPb+eHCLhyDD6U4clQ++RqoZgGPNz5Dm5HbcAVe
+	 n2MTFKSxqhG8noxDxEZI5aDV9MSmsDFDoat1mzPn45Fgcfuy9yQwa3Wn3rheIemZDwlME
+	 GPuX1INpMzi2nvIZYAerSsyj1VyNKhGgTLWZij8X4ph0oQMfhr0xUIfowM3oXPMXOZYKx
+	 pIMJ6LYDFuDGRDYW/O1PRm4jHyAAXWopQNdUN2tfTZLE1s85nWdFnsl4739bvWhZgewvU
+	 3dKlEQT8/D8n/EY/RJxrS9Q00AeM4JBEY5CsbNU1lm1Cf2jZU2ppsfceR3NHjpjv9gQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797673406;
-	bh=NIJFWfp5fltj6eOV7tP1LVWuu03ijNFObfwObLClJRU=;
+	d=lists.u-boot-project.org; s=default; t=1797673400;
+	bh=1nLtfQCxWyscTloyAOmkNA0NTXcrhM2HckCmoHzcMao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=g4GpfTXMxDXug8v5pdHon7Qio5PtrC3Joj+Qb7trDCLh90rmFwondm/lYnYEi+Jfq
-	 KTEJ7lmJPlXXyhXxqg0KY0MhkjyPtuS8w4cPCIaL02OHwEnstiac1HiGgTUzzniKpT
-	 7o9J25otVp653WmAf6wttdmoa2xq4nMzcGBRCfRAfT1oDzBp1iJn1tNZJjgk53DAuI
-	 Rzgely+5fgHyF5/6HWBj2ygoEQM3a7tlNdrMPdl4BBvdmjrSTkuivJv9QKRMluGlEB
-	 s9qlBoj4wSp4z5lm1avohHr7Hdz3gl3aY3SV7lza5/C3mGjsLcsISPn3leIOAllYVF
-	 H4R8somz70rsg==
+	b=0coWyVFIXSU7UMms8tBqdrAv/1uIxfj2HVV1jKtwCzbH2Ro6Ce9b/V/x7FcJq6ZYj
+	 MWrWkbzlQumnn4MMcFHY7EJT82jXwufKEKr1A7TS72Ag42SChXo1kLZtDTyrkDUxEv
+	 qEY/TPBRmNjQ2aD0jctv8Kp92vJ80A4qmRuvA9yDAIgcwahQSVm5sca+3WZln5Dvov
+	 fk869KzAhfGq5iZR3xg1TBiq63JELg1eMtDRmWZhjcqdzyeKjmhzy1whuuB/CQRJHc
+	 pd8fVXSecjqbh1J0Ox2SZQLqra7GbFwVUpLKmiwu2oBTe7DWfjH0AsdjwD1ZaWPh4U
+	 yyIPTt0VigCig==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D4F0C6068F;
-	Sat, 19 Dec 2026 09:43:25 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6172540C66;
+	Sat, 19 Dec 2026 09:43:20 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 6E776C6
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:23 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id EDC521A6
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 546F240087
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:23 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id DFD99400B7
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uMHweS9GOech for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:43:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B350940063
+ id HZeCwbpiXjE2 for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:43:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org DF45740087
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::434"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
+ client-ip=2a00:1450:4864:20::32c; helo=mail-wm1-x32c.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=G2TST/X1
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
- [IPv6:2a00:1450:4864:20::434])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B350940063
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:21 +0000 (UTC)
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-4eeb3dfef6fso289598f8f.2
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:21 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=ZPddw+Fa
+Received: from mail-wm1-x32c.google.com (mail-wm1-x32c.google.com
+ [IPv6:2a00:1450:4864:20::32c])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id DF45740087
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:16 +0000 (UTC)
+Received: by mail-wm1-x32c.google.com with SMTP id
+ 5b1f17b1804b1-4bc2f602ac1so18716565e9.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797673399; x=1798278199;
+ d=linaro.org; s=google; t=1797673395; x=1798278195;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=NIJFWfp5fltj6eOV7tP1LVWuu03ijNFObfwObLClJRU=;
- b=G2TST/X1QbLwYB+VqiQ5YfaUgZJHAetU3qKClYsbb2G41lwUvQNsfwOBAODN8065vn
- +KeqVMVNA8FUj7J3rqkm9NVY5qF3yA+Xe0u2ea6jZtEAZfw7bto4r9MZkq/otOYohERc
- GWgf74HxeVLhnjK6f4n62t7Qd5OrMcfOw+11LmayUV1ks0erfCCMF2ikEwAgPO17VRMd
- fr7tXIW4prdQY0LW5G7Qga6l5RvdwpR6XS2afFG2y7byaz4LRclz9F9wOe2YwCLL4Ral
- GVkjeDj/YZCFBqEnZzT7uOe1XgaQppO1fMEiMOiERd0jPtEugLvI/2Rif/SFJF7qv9Eg
- +ihA==
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=1nLtfQCxWyscTloyAOmkNA0NTXcrhM2HckCmoHzcMao=;
+ b=ZPddw+FarexBIiHE1NoZXm0Kn9ei/IbkaqbljIHYlDxdIjqfFW6GwSjxCKxx8BJ8gD
+ lS4pHuLpgQas45+zdu3vLV2RBgi0PSqy/VZ7fWPL/TrgGYliBNoFLwQ0RCkeuDm6/VtG
+ ZM34+OyW4GJqxl2QGADLPhbHUdRPL0G2aBlqpUK6obrT6UD5fKHjv4TJWdSnzq44ci6p
+ yedkhYPpnF6rppyK0GfFGnRo0QlJHrqgRWMeCmMglQPiuilt0g6+4bcVmhjkELNZcdBF
+ 4Md06Fw8dS0Rwpj/CT1MDyjmRnZQFs7Jeb52XvaqEtfbLV/AKwqVue59G2CrIjDIuVYG
+ 1Viw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797673399; x=1798278199;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=NIJFWfp5fltj6eOV7tP1LVWuu03ijNFObfwObLClJRU=;
- b=S8BH49Xb8h3gI/4Cg3OwFfoXEcCVNQZVpz8MKlVv/J5sEefjHHokB0qCuftb72Vik2
- 98Tyyz0cV//PQTH61g+p1vdLKxGm+uZG+kBeXPv96nqMKhywV0MbaB9CUF9WUXFkCr55
- zJi6blCm/GMrwNeU2IM1OjQVwgUtlldNJrTU2yUwVPitL2S+XOhY7r++G4P97W4yb7Q1
- 8eMx2QXHYWDkl4UMj5F6J40+6QCWH/4wuekEiYx29sfRpqYfWRFoy8DAn0nkJV9C4Yta
- jeY997JVDBUqO6eQduLVj1GvqTQ/fAI3CsxKAfFxASutHCeBR098753ZyJapvOhBrcpP
- xo+A==
+ d=1e100.net; s=20260707; t=1797673395; x=1798278195;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=1nLtfQCxWyscTloyAOmkNA0NTXcrhM2HckCmoHzcMao=;
+ b=QqWOH4nkQayQJfMbBxTPhGeDk7OWp/gSEmCx49ARndwy6UBmsM2FW8pDCS80P9HrbK
+ sVxlVJXuROvB2hbo/6W35kXWxKNEKKhQySWnPTOOF241KNxGVCTX+vCKv47CStEHRejP
+ 2UIfT0VAD3At1N6iAIAVgE0JjXTbkFV0YrMm701XIs3gkBXnJxJpUl99wnGsbMUbHGK2
+ d7TVdR98aut8wO2pq1TvuJlMJIDP2wqZ7YBEROzyPCaDvKqiM8u7ko3taAmopna/nX4N
+ jJtCQOvxgvX45aqNiwcHZq5R6vAhmlVilf0lr+1DawX1F+9jiQ3CQV4weSMRmyfmw9+J
+ KiJA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHHXUOgs86AI7Ny3IEhAaOfTncBsWC70CM5rH0wQwheEsXif+MgWkI5PM/xMBQdICM17Kae3+Y=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uGth/cB64EmQGpAsmiQ6ppR8ZlmjwHfTktSv8KZQNj7y5Om49uc
- 8SNoC4W0VRp0kcnrH9TwHKlencmcXIKfBtUEcNidwuFhbwuT3DCOg/wTl2VCyEVQC+Q=
-X-Gm-Gg: AZFdTZdSnXbgjx7UNV7obsq+359HcmP2B/u4GnexqB1XouZcdFsbcYf/IbbT+twhuk3
- oXytFUXhoSmrvh0xeXJSeoao1WGnajfehI7Nc4pISvk9odTiYxlVeK/U9sa3fIWDAV/PKue+/uM
- zHqvleYPyuXZZ9F33cO+dRs8Zsl/rLFLks1g4BkB/4qecbb0Iv5RA15MckXDXN6qlT8Nlfois38
- 4mO9ykS3SNPgQSuNP4Ob07ra+NY4+Jv4+VUAHsvzAGww3Y8O9qjZ0bfocyF1fpz4o/3UoP9XgoQ
- KZc2GfRKz3c3G/2nvl53LGZwvf/AdM4rRs0iZBX3ufqs20xpYVeYpS8rxXXh940VC3KR8E2MUxC
- 1ze5QugJowKEDOdKA7xYFn3XzHfj69oRGr0mcH0eDE51PVWnkKXE8D3+fmilAphmgn5HdEuZTNv
- ZO9tON5+MaqxdTCAasymTKzmvzPp/vhY8PDsYZG8jcWS765bvK4hiiZmG1+Kdjj2Y+bAm6lXPLd
- EI6jABRSoRP3bGOiPdptIEvS84bho2qxAKk5Qdi0xRveys/fwNQgslTf0sAWfB8zux9RzwHK36i
- LK5LJCkUC0HkddMMKwC9/tSVoaTpVfrNtdJY2FKyPcIrHcwUD5VJcCHwXv8rZUD8vxS1UVEDW4l
- RHh/N2dgqJJGq+UmQUAPQA4kUEgNwoOEKOIm3RdQxe2+Wk6AIZtfqszMdNdGaKVcFkGsDq2GYyZ
- lmR4lXkpz9jJhfM4VDw0YisTLPcLhaL9r3S260X+j6hVKDdh12chWRQuJt/qlNaAAelrBjZ7ZDm
- 4/lCQLJnB6kve3LbnXSCKNwXcl6b6Vs5OJhX7VtbxS9JgUE9f8xVJIELk8KxkhflgyEWeKSJ/hk
- 4yJgqzXJIVKJX8F+SV06AME9yn+QQ2cZNyf1lNRzsoGCeWUR/vz3apAvmqMEMF1fotAZfA7ucKW
- kutEbDjLgLRRX9UlhtlvrHFnb5wgbuVfwsfSxFbYDDCrE104RuGQDRaoxTq8p+2nA/2HJaxInS4
- wsJrQa0FP6iw==
-X-Received: by 2002:a05:6000:22c4:b0:4eb:b895:f01c with SMTP id
- ffacd0b85a97d-4eee4bf615amr1654888f8f.53.1797673399563; 
- Sat, 19 Dec 2026 01:43:19 -0800 (PST)
+ AL+hErFXfn6lN2voHgoOG4OnUfr4R0DuD6daT7S26KQtF+/9BUJ5WquxfTw443EF9zyqIBR9u8onUDM=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEECbtyiTqrdHVVQP5v52letwLNhN/pcinvfCVc/YWZ6ycjDhXF
+ H20xZNIEXdGk8neuB3XRa3xJHV3MhtDxvxIR8gGdygCUts49sxWH6UxFFaMi0snalcM=
+X-Gm-Gg: AZFdTZf09uFCreh5RfpZfOtYhYYUWB/UvMCRA9UHLkd5LEuJWBFA/38+Zi9coyOtclw
+ rV+NQUzIEq9s8KXU6zATdYazCQBZVgmePptPOC+DlVOQhq88MFlW/SgHUp7F2V5BzSgvni+W9I2
+ Y24R8BDO0ASkdBNMOiE2M/Wa5mU+T4B1vPqnpPCctgIYiQRXWtMbepnfGyW1SB44ICkw1SlLRyz
+ fWOM1gTZp61Fdtq3KTNc++1ItEmq9sH7FWajeI5xtdNYLXHzlpuvbhmDSPWwygnhCVz2hRnmxRx
+ CZ+Sb5dDAhHXveIRiISI0rVamOUIRWvqp7dk42LnlHX+UooST9+mYwpG/dHof6SlUXBopLOnRE7
+ w1y7Lzy8tJ1hExKhSiUFQDCscqJdpCWe7uROal06X/AHhDPbYUpW7twf/5Cu4YHAlwaxn48WfV7
+ EVTTIHQ4875LWs8zMrR9u+1auTKQUdK5Aj3XNC8zsVbF4q8w5tcRGppQs988IQs/Y5RJATJA7Fs
+ EAMN/hX5hVtBsA1uXx3dxGJwsDPP67f0BVbheFp0sPiifYNg/BxYM6sQOXfVj6fe1m6pog0AGCo
+ MVPPm/CL28KsV5AbDQvtV+yIhMkgWwQyDzdTV7mpP7/yna5C1g5pxIFQa772z4M7Isp6LjXOBFf
+ Gy/fQOZJWvuzmm8G+1QebThvbNTEBKo+6THvewyxAkbANc5LGlSoYaxAKFJEzBCsxohyQz7wbh8
+ G+wTN/Ds4+ygag4Eshji7RjIseaWvfj9DnXvUTXiXSMgUhAjeNvSNtqLrXvbJdpjobZtKQbPuOj
+ jAKpnDYlh44NOGDAWcpyFt5D0uckI5becMtIYvTIIB2VjJFPrWAfAydHsMD/HvjIqgIvpJpFfrq
+ w0qdN8k2k/KvpWgZxg0N2Bg+gSCKODAMu/cIXodQYABYxAzq5DEM6XkW+2/jjEX46aycLpHTRaM
+ oazzevnrxShvJALz+X9M5enD/PsSkYOe7eTjdSoGeKMOD4954AnDZDhZqfR3gHWu7hHMWu4YB28
+ Vi9wR4KKli0a7VGW/QamXeXfbcrpzuVGE=
+X-Received: by 2002:a05:600c:4ecb:b0:4bd:b4f1:45b4 with SMTP id
+ 5b1f17b1804b1-4bdb4f148afmr6256925e9.16.1797673394894; 
+ Sat, 19 Dec 2026 01:43:14 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.17
+ ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.13
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 01:43:19 -0800 (PST)
+ Sat, 19 Dec 2026 01:43:14 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  u-boot@lists.u-boot-project.org
-Subject: [PATCH 08/22] efi_loader: Move the runtime part of efi_variable.c
-Date: Sat, 19 Dec 2026 11:40:53 +0200
-Message-ID: <20261219094219.1582403-9-ilias.apalodimas@linaro.org>
+Subject: [PATCH 07/22] efi_loader: Move the runtime part of efi_var_common.c
+Date: Sat, 19 Dec 2026 11:40:52 +0200
+Message-ID: <20261219094219.1582403-8-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -162,574 +160,136 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 Continue moving runtime services to their own self contained .o.
 
-Move the runtime variable services of the U-Boot variable store to
-lib/efi_loader/runtime/efi_variable.c. The boot time
-efi_set_variable_int() calls setvariable_allowed() as well, which is no
-longer static.
+Move efi_get_variable_runtime() and efi_get_next_variable_name_runtime()
+to lib/efi_loader/runtime/efi_var_common.c and drop their annotations since
+those are prefixed and added independently.
 
 Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- include/efi_runtime.h                 |  17 ++
- lib/efi_loader/efi_variable.c         | 232 +------------------------
- lib/efi_loader/runtime/Makefile       |   3 +
- lib/efi_loader/runtime/efi_variable.c | 241 ++++++++++++++++++++++++++
- 4 files changed, 262 insertions(+), 231 deletions(-)
- create mode 100644 lib/efi_loader/runtime/efi_variable.c
+ include/efi_variable.h                  |  4 +--
+ lib/efi_loader/efi_var_common.c         | 24 ------------------
+ lib/efi_loader/runtime/Makefile         |  1 +
+ lib/efi_loader/runtime/efi_var_common.c | 33 +++++++++++++++++++++++++
+ 4 files changed, 36 insertions(+), 26 deletions(-)
+ create mode 100644 lib/efi_loader/runtime/efi_var_common.c
 
-diff --git a/include/efi_runtime.h b/include/efi_runtime.h
-index 0f2907791adf..2ff5856ad0d9 100644
---- a/include/efi_runtime.h
-+++ b/include/efi_runtime.h
-@@ -57,6 +57,23 @@ extern struct efi_var_file *efi_var_buf;
- void EFIAPI efi_var_mem_notify_virtual_address_map(struct efi_event *event,
- 						   void *context);
+diff --git a/include/efi_variable.h b/include/efi_variable.h
+index e2bc5fe6f905..b8cc73e19ebf 100644
+--- a/include/efi_variable.h
++++ b/include/efi_variable.h
+@@ -318,7 +318,7 @@ efi_get_variable_mem(const u16 *variable_name, const efi_guid_t *vendor,
+  * @data:		buffer to which the variable value is copied
+  * Return:		status code
+  */
+-efi_status_t __efi_runtime EFIAPI
++efi_status_t EFIAPI
+ efi_get_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
+ 			 u32 *attributes, efi_uintn_t *data_size, void *data);
  
-+/* Defined in lib/efi_loader/runtime/efi_variable.c or efi_variable_tee.c */
-+efi_status_t EFIAPI efi_query_variable_info_runtime(
-+			u32 attributes,
-+			u64 *maximum_variable_storage_size,
-+			u64 *remaining_variable_storage_size,
-+			u64 *maximum_variable_size);
-+efi_status_t EFIAPI efi_set_variable_runtime(u16 *variable_name,
-+					     const efi_guid_t *vendor,
-+					     u32 attributes,
-+					     efi_uintn_t data_size,
-+					     const void *data);
-+
-+/* Defined in lib/efi_loader/runtime/efi_variable.c */
-+efi_status_t setvariable_allowed(const u16 *variable_name,
-+				 const efi_guid_t *vendor, u32 attributes,
-+				 efi_uintn_t data_size, const void *data);
-+
- #endif /* CONFIG_IS_ENABLED(EFI_LOADER) */
+@@ -331,7 +331,7 @@ efi_get_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
+  * @guid:		vendor's guid
+  * Return:              status code
+  */
+-efi_status_t __efi_runtime EFIAPI
++efi_status_t EFIAPI
+ efi_get_next_variable_name_runtime(efi_uintn_t *variable_name_size,
+ 				   u16 *variable_name, efi_guid_t *guid);
  
- #endif /* _EFI_RUNTIME_H */
-diff --git a/lib/efi_loader/efi_variable.c b/lib/efi_loader/efi_variable.c
-index 9923936c1b59..91562df85e86 100644
---- a/lib/efi_loader/efi_variable.c
-+++ b/lib/efi_loader/efi_variable.c
-@@ -8,6 +8,7 @@
- #define LOG_CATEGORY LOGC_EFI
- 
- #include <efi_loader.h>
-+#include <efi_runtime.h>
- #include <efi_variable.h>
- #include <env.h>
- #include <env_internal.h>
-@@ -204,71 +205,6 @@ static efi_status_t efi_variable_authenticate(const u16 *variable,
+diff --git a/lib/efi_loader/efi_var_common.c b/lib/efi_loader/efi_var_common.c
+index e51b21fe0b0d..717f83dffa7d 100644
+--- a/lib/efi_loader/efi_var_common.c
++++ b/lib/efi_loader/efi_var_common.c
+@@ -173,30 +173,6 @@ efi_status_t EFIAPI efi_query_variable_info(
+ 	return EFI_EXIT(ret);
  }
- #endif /* CONFIG_EFI_SECURE_BOOT */
  
--efi_status_t __efi_runtime
--efi_get_variable_int(const u16 *variable_name, const efi_guid_t *vendor,
--		     u32 *attributes, efi_uintn_t *data_size, void *data,
--		     u64 *timep)
+-efi_status_t __efi_runtime EFIAPI
+-efi_get_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
+-			 u32 *attributes, efi_uintn_t *data_size, void *data)
 -{
--	return efi_get_variable_mem(variable_name, vendor, attributes, data_size,
--				    data, timep, 0);
+-	efi_status_t ret;
+-
+-	ret = efi_get_variable_mem(variable_name, guid, attributes, data_size,
+-				   data, NULL, EFI_VARIABLE_RUNTIME_ACCESS);
+-
+-	/* Remove EFI_VARIABLE_READ_ONLY flag */
+-	if (attributes)
+-		*attributes &= EFI_VARIABLE_MASK;
+-
+-	return ret;
 -}
 -
--efi_status_t __efi_runtime
--efi_get_next_variable_name_int(efi_uintn_t *variable_name_size,
--			       u16 *variable_name, efi_guid_t *vendor)
+-efi_status_t __efi_runtime EFIAPI
+-efi_get_next_variable_name_runtime(efi_uintn_t *variable_name_size,
+-				   u16 *variable_name, efi_guid_t *guid)
 -{
 -	return efi_get_next_variable_name_mem(variable_name_size, variable_name,
--					      vendor, 0);
--}
--
--/**
-- * setvariable_allowed() - checks defined by the UEFI spec for setvariable
-- *
-- * @variable_name:	name of the variable
-- * @vendor:		vendor GUID
-- * @attributes:		attributes of the variable
-- * @data_size:		size of the buffer with the variable value
-- * @data:		buffer with the variable value
-- * Return:		status code
-- */
--static efi_status_t __efi_runtime
--setvariable_allowed(const u16 *variable_name, const efi_guid_t *vendor,
--		    u32 attributes, efi_uintn_t data_size, const void *data)
--{
--	if (!variable_name || !*variable_name || !vendor)
--		return EFI_INVALID_PARAMETER;
--
--	if (data_size && !data)
--		return EFI_INVALID_PARAMETER;
--
--	/*
--	 * EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated.
--	 * We don't support EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS.
--	 */
--	if (attributes & (EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS | \
--			  EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS))
--		return EFI_UNSUPPORTED;
--
--	/* Make sure if runtime bit is set, boot service bit is set also */
--	if ((attributes &
--	     (EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS)) ==
--	    EFI_VARIABLE_RUNTIME_ACCESS)
--		return EFI_INVALID_PARAMETER;
--
--	/* only EFI_VARIABLE_NON_VOLATILE attribute is invalid */
--	if ((attributes & EFI_VARIABLE_MASK) == EFI_VARIABLE_NON_VOLATILE)
--		return EFI_INVALID_PARAMETER;
--
--	/* Make sure HR is set with NV, BS and RT */
--	if (attributes & EFI_VARIABLE_HARDWARE_ERROR_RECORD &&
--	    (!(attributes & EFI_VARIABLE_NON_VOLATILE) ||
--	     !(attributes & EFI_VARIABLE_RUNTIME_ACCESS) ||
--	     !(attributes & EFI_VARIABLE_BOOTSERVICE_ACCESS)))
--		return EFI_INVALID_PARAMETER;
--
--	return EFI_SUCCESS;
--}
--
- efi_status_t efi_set_variable_int(const u16 *variable_name,
- 				  const efi_guid_t *vendor,
- 				  u32 attributes, efi_uintn_t data_size,
-@@ -413,172 +349,6 @@ efi_status_t efi_set_variable_int(const u16 *variable_name,
- 	return EFI_SUCCESS;
- }
- 
--efi_status_t __efi_runtime
--efi_query_variable_info_int(u32 attributes,
--			    u64 *maximum_variable_storage_size,
--			    u64 *remaining_variable_storage_size,
--			    u64 *maximum_variable_size)
--{
--	if (!maximum_variable_storage_size ||
--	    !remaining_variable_storage_size ||
--	    !maximum_variable_size || !attributes)
--		return EFI_INVALID_PARAMETER;
--
--	/* EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated */
--	if ((attributes & EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS) ||
--	    ((attributes & EFI_VARIABLE_MASK) == 0))
--		return EFI_UNSUPPORTED;
--
--	if ((attributes & EFI_VARIABLE_MASK) == EFI_VARIABLE_NON_VOLATILE)
--		return EFI_INVALID_PARAMETER;
--
--	/* Make sure if runtime bit is set, boot service bit is set also. */
--	if ((attributes &
--	     (EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS)) ==
--	    EFI_VARIABLE_RUNTIME_ACCESS)
--		return EFI_INVALID_PARAMETER;
--
--	if (attributes & ~EFI_VARIABLE_MASK)
--		return EFI_INVALID_PARAMETER;
--
--	*maximum_variable_storage_size = EFI_VAR_BUF_SIZE -
--					 sizeof(struct efi_var_file);
--	*remaining_variable_storage_size = efi_var_mem_free();
--	*maximum_variable_size = EFI_VAR_BUF_SIZE -
--				 sizeof(struct efi_var_file) -
--				 sizeof(struct efi_var_entry);
--	return EFI_SUCCESS;
--}
--
--/**
-- * efi_query_variable_info_runtime() - runtime implementation of
-- *				       QueryVariableInfo()
-- *
-- * @attributes:				bitmask to select variables to be
-- *					queried
-- * @maximum_variable_storage_size:	maximum size of storage area for the
-- *					selected variable types
-- * @remaining_variable_storage_size:	remaining size of storage are for the
-- *					selected variable types
-- * @maximum_variable_size:		maximum size of a variable of the
-- *					selected type
-- * Returns:				status code
-- */
--static efi_status_t __efi_runtime EFIAPI efi_query_variable_info_runtime(
--			u32 attributes,
--			u64 *maximum_variable_storage_size,
--			u64 *remaining_variable_storage_size,
--			u64 *maximum_variable_size)
--{
--	if (!(attributes & EFI_VARIABLE_RUNTIME_ACCESS))
--		return EFI_INVALID_PARAMETER;
--	if ((attributes & (EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS |
--			   EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS |
--			   EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS)))
--		return EFI_UNSUPPORTED;
--
--	return efi_query_variable_info_int(attributes,
--					   maximum_variable_storage_size,
--					   remaining_variable_storage_size,
--					   maximum_variable_size);
--}
--
--/**
-- * efi_set_variable_runtime() - runtime implementation of SetVariable()
-- *
-- * @variable_name:	name of the variable
-- * @vendor:		vendor GUID
-- * @attributes:		attributes of the variable
-- * @data_size:		size of the buffer with the variable value
-- * @data:		buffer with the variable value
-- * Return:		status code
-- */
--static efi_status_t __efi_runtime EFIAPI
--efi_set_variable_runtime(u16 *variable_name, const efi_guid_t *vendor,
--			 u32 attributes, efi_uintn_t data_size,
--			 const void *data)
--{
--	struct efi_var_entry *var;
--	efi_uintn_t ret;
--	bool append, delete;
--	bool changed = false;
--	u64 time = 0;
--
--	if (!IS_ENABLED(CONFIG_EFI_RT_VOLATILE_STORE))
--		return EFI_UNSUPPORTED;
--
--	/*
--	 * Authenticated variables are not supported. The EFI spec
--	 * in §32.3.6 requires keys to be stored in non-volatile storage which
--	 * is tamper and delete resistant.
--	 * The rest of the checks are in setvariable_allowed()
--	 */
--	if (attributes & EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS)
--		return EFI_INVALID_PARAMETER;
--
--	ret = setvariable_allowed(variable_name, vendor, attributes, data_size,
--				  data);
--	if (ret != EFI_SUCCESS)
--		return ret;
--
--	/* check if a variable exists */
--	var = efi_var_mem_find(vendor, variable_name, NULL);
--	append = !!(attributes & EFI_VARIABLE_APPEND_WRITE);
--	attributes &= ~EFI_VARIABLE_APPEND_WRITE;
--	delete = !append && (!data_size || !attributes);
--
--	/* BS only variables are hidden deny writing them */
--	if (!delete && !(attributes & EFI_VARIABLE_RUNTIME_ACCESS))
--		return EFI_INVALID_PARAMETER;
--
--	if (var) {
--		if (var->attr & EFI_VARIABLE_READ_ONLY ||
--		    !(var->attr & EFI_VARIABLE_NON_VOLATILE))
--			return EFI_WRITE_PROTECTED;
--
--		/* attributes won't be changed */
--		if (!delete && (((var->attr & ~EFI_VARIABLE_READ_ONLY) !=
--		    (attributes & ~EFI_VARIABLE_READ_ONLY))))
--			return EFI_INVALID_PARAMETER;
--		time = var->time;
--	} else {
--		if (!(attributes & EFI_VARIABLE_NON_VOLATILE))
--			return EFI_INVALID_PARAMETER;
--		if (append && !data_size)
--			return EFI_SUCCESS;
--		if (delete)
--			return EFI_NOT_FOUND;
--	}
--
--	if (delete) {
--		/* EFI_NOT_FOUND has been handled before */
--		attributes = var->attr;
--		changed = true;
--		ret = EFI_SUCCESS;
--	} else if (append && var) {
--		u16 *old_data = (void *)((uintptr_t)var->name +
--			sizeof(u16) * (u16_strlen(var->name) + 1));
--
--		ret = efi_var_mem_ins(variable_name, vendor, attributes,
--				      var->length, old_data, data_size, data,
--				      time, &changed);
--	} else {
--		ret = efi_var_mem_ins(variable_name, vendor, attributes,
--				      data_size, data, 0, NULL, time,
--				      &changed);
--	}
--
--	if (ret != EFI_SUCCESS)
--		return ret;
--
--	if (!changed)
--		return EFI_SUCCESS;
--
--	efi_var_mem_del(var);
--
--	return EFI_SUCCESS;
+-					      guid, EFI_VARIABLE_RUNTIME_ACCESS);
 -}
 -
  /**
-  * efi_variables_boot_exit_notify() - notify ExitBootServices() is called
-  */
+  * efi_set_secure_state - modify secure boot state variables
+  * @secure_boot:	value of SecureBoot
 diff --git a/lib/efi_loader/runtime/Makefile b/lib/efi_loader/runtime/Makefile
-index 41262b690210..18e50b45dac9 100644
+index e7078727ca30..41262b690210 100644
 --- a/lib/efi_loader/runtime/Makefile
 +++ b/lib/efi_loader/runtime/Makefile
-@@ -7,6 +7,9 @@
+@@ -5,6 +5,7 @@
+ # Copyright (c) 2026, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+ 
  rt-y += efi_runtime.o
- rt-y += efi_var_common.o
++rt-y += efi_var_common.o
  rt-y += efi_var_mem.o
-+ifneq ($(CONFIG_EFI_MM_COMM_TEE),y)
-+rt-y += efi_variable.o
-+endif
  
  # Sources U-Boot proper builds as well, built a second time for the runtime
- rt-y += lib-crc32.o
-diff --git a/lib/efi_loader/runtime/efi_variable.c b/lib/efi_loader/runtime/efi_variable.c
+diff --git a/lib/efi_loader/runtime/efi_var_common.c b/lib/efi_loader/runtime/efi_var_common.c
 new file mode 100644
-index 000000000000..7f73d69ea669
+index 000000000000..ca5c52784344
 --- /dev/null
-+++ b/lib/efi_loader/runtime/efi_variable.c
-@@ -0,0 +1,241 @@
-+// SPDX-License-Identifier: GPL-2.0+
++++ b/lib/efi_loader/runtime/efi_var_common.c
+@@ -0,0 +1,33 @@
 +/*
 + * UEFI runtime variable services, runtime part
 + *
-+ * Copyright (c) 2017 Rob Clark
++ * Copyright (c) 2020, Heinrich Schuchardt <xypron.glpk@gmx.de>
++ * Copyright (c) 2020 Linaro Limited, Author: AKASHI Takahiro
 + */
 +
 +#include <efi_loader.h>
-+#include <efi_runtime.h>
 +#include <efi_variable.h>
 +
-+efi_status_t
-+efi_get_variable_int(const u16 *variable_name, const efi_guid_t *vendor,
-+		     u32 *attributes, efi_uintn_t *data_size, void *data,
-+		     u64 *timep)
++efi_status_t EFIAPI
++efi_get_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
++			 u32 *attributes, efi_uintn_t *data_size, void *data)
 +{
-+	return efi_get_variable_mem(variable_name, vendor, attributes, data_size,
-+				    data, timep, 0);
++	efi_status_t ret;
++
++	ret = efi_get_variable_mem(variable_name, guid, attributes, data_size,
++				   data, NULL, EFI_VARIABLE_RUNTIME_ACCESS);
++
++	/* Remove EFI_VARIABLE_READ_ONLY flag */
++	if (attributes)
++		*attributes &= EFI_VARIABLE_MASK;
++
++	return ret;
 +}
 +
-+efi_status_t
-+efi_get_next_variable_name_int(efi_uintn_t *variable_name_size,
-+			       u16 *variable_name, efi_guid_t *vendor)
++efi_status_t EFIAPI
++efi_get_next_variable_name_runtime(efi_uintn_t *variable_name_size,
++				   u16 *variable_name, efi_guid_t *guid)
 +{
 +	return efi_get_next_variable_name_mem(variable_name_size, variable_name,
-+					      vendor, 0);
-+}
-+
-+/**
-+ * setvariable_allowed() - checks defined by the UEFI spec for setvariable
-+ *
-+ * @variable_name:	name of the variable
-+ * @vendor:		vendor GUID
-+ * @attributes:		attributes of the variable
-+ * @data_size:		size of the buffer with the variable value
-+ * @data:		buffer with the variable value
-+ * Return:		status code
-+ */
-+efi_status_t
-+setvariable_allowed(const u16 *variable_name, const efi_guid_t *vendor,
-+		    u32 attributes, efi_uintn_t data_size, const void *data)
-+{
-+	if (!variable_name || !*variable_name || !vendor)
-+		return EFI_INVALID_PARAMETER;
-+
-+	if (data_size && !data)
-+		return EFI_INVALID_PARAMETER;
-+
-+	/*
-+	 * EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated.
-+	 * We don't support EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS.
-+	 */
-+	if (attributes & (EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS | \
-+			  EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS))
-+		return EFI_UNSUPPORTED;
-+
-+	/* Make sure if runtime bit is set, boot service bit is set also */
-+	if ((attributes &
-+	     (EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS)) ==
-+	    EFI_VARIABLE_RUNTIME_ACCESS)
-+		return EFI_INVALID_PARAMETER;
-+
-+	/* only EFI_VARIABLE_NON_VOLATILE attribute is invalid */
-+	if ((attributes & EFI_VARIABLE_MASK) == EFI_VARIABLE_NON_VOLATILE)
-+		return EFI_INVALID_PARAMETER;
-+
-+	/* Make sure HR is set with NV, BS and RT */
-+	if (attributes & EFI_VARIABLE_HARDWARE_ERROR_RECORD &&
-+	    (!(attributes & EFI_VARIABLE_NON_VOLATILE) ||
-+	     !(attributes & EFI_VARIABLE_RUNTIME_ACCESS) ||
-+	     !(attributes & EFI_VARIABLE_BOOTSERVICE_ACCESS)))
-+		return EFI_INVALID_PARAMETER;
-+
-+	return EFI_SUCCESS;
-+}
-+
-+efi_status_t
-+efi_query_variable_info_int(u32 attributes,
-+			    u64 *maximum_variable_storage_size,
-+			    u64 *remaining_variable_storage_size,
-+			    u64 *maximum_variable_size)
-+{
-+	if (!maximum_variable_storage_size ||
-+	    !remaining_variable_storage_size ||
-+	    !maximum_variable_size || !attributes)
-+		return EFI_INVALID_PARAMETER;
-+
-+	/* EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS is deprecated */
-+	if ((attributes & EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS) ||
-+	    ((attributes & EFI_VARIABLE_MASK) == 0))
-+		return EFI_UNSUPPORTED;
-+
-+	if ((attributes & EFI_VARIABLE_MASK) == EFI_VARIABLE_NON_VOLATILE)
-+		return EFI_INVALID_PARAMETER;
-+
-+	/* Make sure if runtime bit is set, boot service bit is set also. */
-+	if ((attributes &
-+	     (EFI_VARIABLE_RUNTIME_ACCESS | EFI_VARIABLE_BOOTSERVICE_ACCESS)) ==
-+	    EFI_VARIABLE_RUNTIME_ACCESS)
-+		return EFI_INVALID_PARAMETER;
-+
-+	if (attributes & ~EFI_VARIABLE_MASK)
-+		return EFI_INVALID_PARAMETER;
-+
-+	*maximum_variable_storage_size = EFI_VAR_BUF_SIZE -
-+					 sizeof(struct efi_var_file);
-+	*remaining_variable_storage_size = efi_var_mem_free();
-+	*maximum_variable_size = EFI_VAR_BUF_SIZE -
-+				 sizeof(struct efi_var_file) -
-+				 sizeof(struct efi_var_entry);
-+	return EFI_SUCCESS;
-+}
-+
-+/**
-+ * efi_query_variable_info_runtime() - runtime implementation of
-+ *				       QueryVariableInfo()
-+ *
-+ * @attributes:				bitmask to select variables to be
-+ *					queried
-+ * @maximum_variable_storage_size:	maximum size of storage area for the
-+ *					selected variable types
-+ * @remaining_variable_storage_size:	remaining size of storage are for the
-+ *					selected variable types
-+ * @maximum_variable_size:		maximum size of a variable of the
-+ *					selected type
-+ * Returns:				status code
-+ */
-+efi_status_t EFIAPI efi_query_variable_info_runtime(
-+			u32 attributes,
-+			u64 *maximum_variable_storage_size,
-+			u64 *remaining_variable_storage_size,
-+			u64 *maximum_variable_size)
-+{
-+	if (!(attributes & EFI_VARIABLE_RUNTIME_ACCESS))
-+		return EFI_INVALID_PARAMETER;
-+	if ((attributes & (EFI_VARIABLE_AUTHENTICATED_WRITE_ACCESS |
-+			   EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS |
-+			   EFI_VARIABLE_ENHANCED_AUTHENTICATED_ACCESS)))
-+		return EFI_UNSUPPORTED;
-+
-+	return efi_query_variable_info_int(attributes,
-+					   maximum_variable_storage_size,
-+					   remaining_variable_storage_size,
-+					   maximum_variable_size);
-+}
-+
-+/**
-+ * efi_set_variable_runtime() - runtime implementation of SetVariable()
-+ *
-+ * @variable_name:	name of the variable
-+ * @vendor:		vendor GUID
-+ * @attributes:		attributes of the variable
-+ * @data_size:		size of the buffer with the variable value
-+ * @data:		buffer with the variable value
-+ * Return:		status code
-+ */
-+efi_status_t EFIAPI
-+efi_set_variable_runtime(u16 *variable_name, const efi_guid_t *vendor,
-+			 u32 attributes, efi_uintn_t data_size,
-+			 const void *data)
-+{
-+	struct efi_var_entry *var;
-+	efi_uintn_t ret;
-+	bool append, delete;
-+	bool changed = false;
-+	u64 time = 0;
-+
-+	if (!IS_ENABLED(CONFIG_EFI_RT_VOLATILE_STORE))
-+		return EFI_UNSUPPORTED;
-+
-+	/*
-+	 * Authenticated variables are not supported. The EFI spec
-+	 * in §32.3.6 requires keys to be stored in non-volatile storage which
-+	 * is tamper and delete resistant.
-+	 * The rest of the checks are in setvariable_allowed()
-+	 */
-+	if (attributes & EFI_VARIABLE_TIME_BASED_AUTHENTICATED_WRITE_ACCESS)
-+		return EFI_INVALID_PARAMETER;
-+
-+	ret = setvariable_allowed(variable_name, vendor, attributes, data_size,
-+				  data);
-+	if (ret != EFI_SUCCESS)
-+		return ret;
-+
-+	/* check if a variable exists */
-+	var = efi_var_mem_find(vendor, variable_name, NULL);
-+	append = !!(attributes & EFI_VARIABLE_APPEND_WRITE);
-+	attributes &= ~EFI_VARIABLE_APPEND_WRITE;
-+	delete = !append && (!data_size || !attributes);
-+
-+	/* BS only variables are hidden deny writing them */
-+	if (!delete && !(attributes & EFI_VARIABLE_RUNTIME_ACCESS))
-+		return EFI_INVALID_PARAMETER;
-+
-+	if (var) {
-+		if (var->attr & EFI_VARIABLE_READ_ONLY ||
-+		    !(var->attr & EFI_VARIABLE_NON_VOLATILE))
-+			return EFI_WRITE_PROTECTED;
-+
-+		/* attributes won't be changed */
-+		if (!delete && (((var->attr & ~EFI_VARIABLE_READ_ONLY) !=
-+		    (attributes & ~EFI_VARIABLE_READ_ONLY))))
-+			return EFI_INVALID_PARAMETER;
-+		time = var->time;
-+	} else {
-+		if (!(attributes & EFI_VARIABLE_NON_VOLATILE))
-+			return EFI_INVALID_PARAMETER;
-+		if (append && !data_size)
-+			return EFI_SUCCESS;
-+		if (delete)
-+			return EFI_NOT_FOUND;
-+	}
-+
-+	if (delete) {
-+		/* EFI_NOT_FOUND has been handled before */
-+		attributes = var->attr;
-+		changed = true;
-+		ret = EFI_SUCCESS;
-+	} else if (append && var) {
-+		u16 *old_data = (void *)((uintptr_t)var->name +
-+			sizeof(u16) * (u16_strlen(var->name) + 1));
-+
-+		ret = efi_var_mem_ins(variable_name, vendor, attributes,
-+				      var->length, old_data, data_size, data,
-+				      time, &changed);
-+	} else {
-+		ret = efi_var_mem_ins(variable_name, vendor, attributes,
-+				      data_size, data, 0, NULL, time,
-+				      &changed);
-+	}
-+
-+	if (ret != EFI_SUCCESS)
-+		return ret;
-+
-+	if (!changed)
-+		return EFI_SUCCESS;
-+
-+	efi_var_mem_del(var);
-+
-+	return EFI_SUCCESS;
++					      guid, EFI_VARIABLE_RUNTIME_ACCESS);
 +}
 -- 
 2.53.0
