@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278A3606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 478FC606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kMCQDkHM;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=pgbPA93I
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=TJXsYLCR;
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=soFImzGS
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id ED37260664;
-	Sat, 19 Dec 2026 14:33:13 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id A431440CF4;
+	Sat, 19 Dec 2026 14:36:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SNOql-R94eTs; Sat, 19 Dec 2026 14:33:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D78F36066C
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797690793;
-	b=Nq7dROs3Rl7yJscRNKfCgVn0GUfS0D5j9JQC8pl3vv6ZOHRKn5NY4p7vvrQRcR+s/NKs
-	 jflVshG5HbnrK9odiCd1v7VG82pf+sYzfAzh0Q/lVfUPeLAGeeAYLYYgdJAILqUxVtFYl
-	 kgfy3HgOoT/xf8g1m6d7p0iU0oUSC6NYWhS+HzvjrnCgHuXbwd8TNGuQZrc3PqSiMwhmR
-	 BbDuBmTOZyFZGoHJkZZx23cskYc1Nw+gTp+ss/TNs69de8ijEvXSK5YfbqAFzc0Pio5XA
-	 2xYBMartmuEZel+5B7HtAo7Ep32xzPVrGUe+gE2+oJxqnRqAxBYfK8u8QqrmmeqpEQQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Uq2YuddbtGrW; Sat, 19 Dec 2026 14:36:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E004040CD0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797691015;
+	b=o4YIvAHTSKa6kQeHt0Ct4FKHSSfuYe9zrlGLect2xQVJn38psGxYC6mlxjOJHO1IXW/s
+	 fknkoi6/hGYNkgpDJHhI8GwlCbvjy9rReyAk1Kbi8xhPh+KivqsPGYoKWzqpjWWMMZzm+
+	 5XoP0/HSDy4AWrFulMymbic17n1r9EkBQLqYdZ9EAodygFQ82mBLxb5OvYm44SvPbzc0+
+	 eKd2RsxU0pBI6w0tqy6v+A6JEVY8RRu2EzSAyH3ZuD6ait2+U/oOWLtEozRuU7gQo9842
+	 8cmPx7msbEER22aJk6bREPVcU8tbjMu1JvtVZW/pFSBB+90Uka89ZStmz6IRK+hXvVw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797690793;
+	c=relaxed/relaxed; t=1797691015;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -46,158 +46,163 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=R3GDXVuy8RclUFedbT6KEeiKWs/ieckucEKE0qa6SbI=;
-	b=m8lP8W7gJ52Po4drrRXeZd+3/NWWUwUSIZ38zYaPp+W5nu/7RD2CM+STRDzwkoxZz82C
-	 Y+DbB8F1nsolkEDmxvagaA3i4PB5v1TUfJvIgA0Obde1uS4CsuygY0NMML6TRpBafPsF+
-	 +kSr5/eG+2oBQGSuUigdMTEwClG0YOfxi4u61/aPKuZ/rA1zbKhLWXHGs5Au+7gLMW1HY
-	 nv2B44TaQVKHfCHHGRCXoj/pDcNiyZCYO4qF/wTyYdptyxmEGh2WMYwOYbtwUZfdbKkY0
-	 YElcLAwgpZRosHf5ICIXbZX0JfdjoxfXk0ZTKs/YnS8PJMj4PDoRlkrry941zQRRuEQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=gL53Qh184eQnPjolalQozW9RB6whkfLH0zT4Q8CewD8=;
+	b=pVMkx9BtPtL86HZ84HFmONIJ60TF076rMORH2foNuGjtY4iDVXj0WuZBE1DwP5eHkHWU
+	 ctqBt61xi0xcldyaQ/7pXayR6GbZCyJ5bBa3pJKto8QpLaazy8koNNtnI9yXFli8DUJzE
+	 9SDfCcP+IePPWAIhk0WyDLecsiqnv4fNMZpPTtNmstpO1fur0VY+DvB+tZRT+Y/8MJc4d
+	 wmun6AWy3Zdt5tJU/fR2ljFZHi9tYbvH+4nb/DJ8ZfCABjUrSAJjQIDQ6yK3fK+M5bacw
+	 jdND1bADGS7b+XQmf7T1Mzmh983G2zjRRkIlShdWBCUgpxPfFE48o3ct/RwTyv78X0A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	dmarc=pass header.from=altera.com;
-	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=pgbPA93I;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=soFImzGS;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797690793;
-	bh=R3GDXVuy8RclUFedbT6KEeiKWs/ieckucEKE0qa6SbI=;
+	d=lists.u-boot-project.org; s=default; t=1797691015;
+	bh=gL53Qh184eQnPjolalQozW9RB6whkfLH0zT4Q8CewD8=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=kMCQDkHMcrhjqK2bv8LJBPYs5cNcbqd3sylA/k7XbECBh2HLuPkxLZ26aVu2q+TPq
-	 VANuiHz7KmnTc+Vxy7giQ0ZJ92ltYL4QBEeeQ2alyhIQoNp6TAXjIIHcmV1lKrL0ng
-	 unw1gJOJOlbl/U16aPtpNdX0GJ/fSnX56FOs+/iNn7IDZ2D+En5gfUp55fCJfSPWtK
-	 9d7awGPSrFwkEgR5rNEpD/sfvsoyCsSpL7hL2UZKTD/Ob4hFvhWc34yq7LqxWysrr1
-	 37JLSBD+PCe0NQJrkEYKAf14NadkL2vhr92ESFTvFvi2nmGJOhNk6TKdFrY3kK3Ky5
-	 d+o1WrW86n7ow==
+	b=TJXsYLCRa64KvZP/fCD3ZU8LUYtdw5QKDsmui+cmgaVmAr0yaC4vZHqcDU2HMBBNt
+	 sS3Vjy14nTLBOJPLMY6NCFFOTrY0/cYMuEjBNgdm7ghhO6OxhnllDI6MUbXLsnKRTQ
+	 5s/3vFRek8q7bTBhPA2Nzmqx/N0ggRg38PzSBvUa92vwRMZd2VjswFdvIy6mz58l64
+	 vORB8Jlca/+hjemvChAewtyrqZ5UCUZyyEO7iAFRsgKZnUypYUkP9lrfK6SIfltxc6
+	 8CN0YFytD1VVRup/ADVtW3mxCm5GoVMc3aXxWz6NoRq4WeTEGSMtXdkvd9KSqUWYio
+	 E1LgS41PnxCzw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D78F36066C;
-	Sat, 19 Dec 2026 14:33:12 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id CC114364
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:33:10 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E004040CD0;
+	Sat, 19 Dec 2026 14:36:54 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 136176C
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:36:54 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BDE7C6066A
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:33:10 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id ED4D840CD0
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:36:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id KSqqnEii-5Vj for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 14:33:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1F6506066C
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c112::16"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id iaHArmX5mggU for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 14:36:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org C71F640CC8
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c001::5"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c112::16;
- helo=cy7pr03cu001.outbound.protection.outlook.com;
+ client-ip=2a01:111:f403:c001::5;
+ helo=byapr05cu005.outbound.protection.outlook.com;
  envelope-from=tanmay.kathpalia@altera.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256
- header.s=selector2 header.b=pgbPA93I
-Received: from CY7PR03CU001.outbound.protection.outlook.com
- (mail-westcentralusazlp170100016.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c112::16])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 1F6506066C
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:33:07 +0000 (UTC)
+ header.s=selector2 header.b=soFImzGS
+Received: from BYAPR05CU005.outbound.protection.outlook.com
+ (mail-westusazlp170100005.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c001::5])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id C71F640CC8
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:36:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R3GDXVuy8RclUFedbT6KEeiKWs/ieckucEKE0qa6SbI=;
- b=pgbPA93IV8/84ga6ser1116mSsprbxZHJ7pXxOQxQZT6mA/bPFgiCJmz5E7jL9NGOM/6o8D4vHVeTzzkWulf0uYj3eOVgH0uYdJ/YvnMZDV8EDmBcf+hbrNjhBkhx1dMSloYOBEMMpeGIoI60/lpOUBULSNssWbKRDn4Acoss/qZ5nNA+yuPVYFHhpT2hGxX6mVm+Bj3izf2+RHjqQ+7s7rXb+d+On1Zs5/hBQlitHrSsif9lgj2VmZTyAMl6KzFe5hFSxiVZPMkc/cDz/DTibZhEuClbMUDYt6k+mTe4WF5wFTJyfKdHlFPzoV4T3h0PArhbc82Sn+8wAOD+eWjEA==
+ bh=gL53Qh184eQnPjolalQozW9RB6whkfLH0zT4Q8CewD8=;
+ b=soFImzGS7S3wr+2TItHX0NQA+amKYfLLqjAIVC7EaWOy+hmJUgOwOPIsMti9evHWf6of1yj4mtxcSb0fxeVKtXtG4k12+tajzIu6etoD5r46XjZzZW+nabfdOh5grQ3bzHl4hcuW0AYFrANRTN7eOFRURBfyx6Fx5CEiLMc3o6OTmLnCYUOKP76tnBCs7WkyWzc7+6KuFbQThoasOy/zxK6TxwsXBAIqPhpnnKTEVWOoGGSuwIFmskqcvul1mTZGK2HWTNSoMf93ecQiPShd+tOshau2Ms5uVrDyDVyQ2P23b3b/nSYJHqJX7MaRoncXRCRDwJ6Yt/COl2bp492/JQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=altera.com;
 Received: from DM4PR03MB6208.namprd03.prod.outlook.com (2603:10b6:5:39c::19)
  by SA1PR03MB989268.namprd03.prod.outlook.com (2603:10b6:806:4f2::19) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sat, 19 Dec
- 2026 14:33:05 +0000
+ 2026 14:36:50 +0000
 Received: from DM4PR03MB6208.namprd03.prod.outlook.com
  ([fe80::2216:93ef:67b:9e04]) by DM4PR03MB6208.namprd03.prod.outlook.com
  ([fe80::2216:93ef:67b:9e04%3]) with mapi id 15.21.0731.005; Sat, 19 Dec 2026
- 14:33:04 +0000
-Message-ID: <6fcae627-6255-4ab9-be06-a4180c67df0e@altera.com>
-Date: Sat, 19 Dec 2026 20:02:50 +0530
+ 14:36:50 +0000
+Message-ID: <71eff508-3907-44b9-a0fe-038da6ce220c@altera.com>
+Date: Sat, 19 Dec 2026 20:06:40 +0530
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mmc: core: disable UHS for forced non-UHS speed modes
-To: Zixian Zeng <sycamoremoon376@gmail.com>,
- Aswath Govindraju <a-govindraju@ti.com>,
- Jaehoon Chung <jh80.chung@samsung.com>, u-boot@lists.u-boot-project.org
-Cc: Peng Fan <peng.fan@nxp.com>, Tom Rini <trini@konsulko.com>
-References: <20261219-mmc-uhs-user-speed-v2-1-a199c0d27298@gmail.com>
+Subject: Re: [PATCH 2/2] mmc: spacemit: Advertise CMD23 capability
+To: Yixun Lan <dlan@kernel.org>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, u-boot-spacemit@groups.io,
+ u-boot@lists.u-boot-project.org, E Shattow <e@freeshell.de>,
+ Anand Moon <linux.amoon@gmail.com>, Eric Chung <eric.chung@riscstar.com>,
+ Peng Fan <peng.fan@nxp.com>, Jaehoon Chung <jh80.chung@samsung.com>,
+ Tom Rini <trini@konsulko.com>, Dave Klotz <DaveWK225@protonmail.com>
+References: <20261213-05-spacemit-sdhci-misc-fix-v1-0-2b5a5cf58389@kernel.org>
+ <20261213-05-spacemit-sdhci-misc-fix-v1-2-2b5a5cf58389@kernel.org>
+ <c68f1cce-885d-4443-abcc-5675d845db43@altera.com>
+ <20261218231520-GKA343682@kernel.org>
 Content-Language: en-US
 From: "Kathpalia, Tanmay" <tanmay.kathpalia@altera.com>
-In-Reply-To: <20261219-mmc-uhs-user-speed-v2-1-a199c0d27298@gmail.com>
+In-Reply-To: <20261218231520-GKA343682@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: PN4P287CA0104.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:276::7) To DM4PR03MB6208.namprd03.prod.outlook.com
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PN4P287CA0103.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:276::9) To DM4PR03MB6208.namprd03.prod.outlook.com
  (2603:10b6:5:39c::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: DM4PR03MB6208:EE_|SA1PR03MB989268:EE_
-X-MS-Office365-Filtering-Correlation-Id: 59401b61-df64-4940-544d-08df5ddcfde5
+X-MS-Office365-Filtering-Correlation-Id: 35e7499a-e9bf-44a2-87f9-08df5ddd8430
 X-MS-Exchange-AtpMessageProperties: SA
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|56012099006|5023799004|11063799006|6133799003|55112099003|18002099003|22082099003|261021121427099003|261026121527099003|261021123027099003|261102123227099003|261022075727099003|261022113327099003|261022105027099003|261009223027099003|261026140227099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: THweAcZHWR04eYuKraIay/4A8HTGUjQ/KZkXqvJqk9+8Nm1p4d3BN06I+mI1wAcPAc1Jbu2doljKI0kDExzQv/Yt25xKhQfi+NDjAdHuLwNTAL83HzQGBgbJuYmzdilOqn641Eg/KKERqsII4p2ADSLPRBOP8tNi61l1ddrEzXF47LKzR4sLjL5fOJE/eDjG38CdtDmLOSnjo46iVF/c42vT8wQUPtvMby319GWSdVDREwFCrGDbCOYlC046PD4SHxD3wbsaqH5CbA3l2wUBuq580UoaXMmxCrt3hYgtEq89OD4Sg8t/H+E+IRk7rz9KzskPwDF9qkyL0Cz98QAJZ6rWH39hxDtemahfp0AMjDnftpuuwdgwGIRRRRdnH79kpJzJhDXAEZTUVjW0FTPGJFPUJARcWjcXKnzg7RQHM5d6hHm+G6DVQ3YJcqUrRnvxDk/YMnifUKrGpVneJzgEBsSWeY7DXgoPzk7VN38URfTwykxIfv9I1YYywv/E6+uaJG3ODiQOKYhpgyCwTAbX772uDN8zuG07haU2Q10w05lKbQTIcKSo5b4B3/BEE1am/JNjfGSDk6gP9x/HFmbT7eTR0EJAfij9B9EViiYjR0M=
+ ARA:13230040|376014|366016|23010399003|1800799024|7416014|56012099006|11063799006|4143699003|55112099003|18002099003|22082099003|261026121527099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 3eL2Pk5+3722pDhsrnRaWMwyHfT6R0MZHXiiRMYf3JnDCSaAXVrHc5ScYTiihsgUE0C9iFZVejAfV86QX/MDp7/VEOszPEUKQ5EdNzc6tpdD/MaXH4FpkCAAy5LXuLFldL5HAxtMV+uaV3gT+M7zm5s3wVnJwIilsC+nAhH75D7zVZ53GQTNtFse5G1hAvaSo2n8TBvPtGFBS+qAp5fI2aE3NqFO4PXXT9lgvlBDA+nml2n7NIZi1h9h2utVDvLZAWtZ4su25SDLqq+QnFRVmJ04qfsiusSNf0fg95GL/I29jnXElhJW2mfS62L2pu2vO4NWUDArcIllRiEbm3Uv+y3u78S+1xdj8mCT4uWxUqa4b4c53qMZIpvNXLBa8U/MAZv3I2H8qkU/y9RP1ra1swREN7Ln8jOVjek7tEzmSnrUkPlt7YlIdUmaZ2tsu+Ve+7PuW/UDcBjUaPo5b9PgFT1BO8RphiCv++hbepHFQ4gg1PMmL3LtbATIJ2Zg37qKUT+deXYyUtSAgT2tWit19ienj/GYTVc8a1O7dC1cCMceSF6cGqhyN6Lw3S0DBrcuyuDhwryiFrTdTAqvloZ94zpLt27xgmJITfVbATFyIKJToawrXZ3ZbC8jono79dGlZoK8lFgrOBKvo3gZ64SMuKKBz95HZr4av/5alkIJ7Qc=
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:DM4PR03MB6208.namprd03.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(56012099006)(5023799004)(11063799006)(6133799003)(55112099003)(18002099003)(22082099003)(261021121427099003)(261026121527099003)(261021123027099003)(261102123227099003)(261022075727099003)(261022113327099003)(261022105027099003)(261009223027099003)(261026140227099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(7416014)(56012099006)(11063799006)(4143699003)(55112099003)(18002099003)(22082099003)(261026121527099003)(10067099003);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?SklFVExseDNwMHR1d3pvYzlrQ0tPSHorYzMyek1UdC9adlRHTHhuMnErM1RE?=
- =?utf-8?B?UDVqUTBjZ0o4aHNFeXU1S3VQVFo1MUt6Tm5vSGk0YW9OZml3Z09uRkRVOER2?=
- =?utf-8?B?aWErc0Y2dHBLUkdlSmtaY01ZN1BjQU1TamhkSWQzZHFndFlZdFp2eW1GdUlx?=
- =?utf-8?B?aFhaQVN3UjU1YzlnWXlTZ0V6ajVaemtMZ0lUbnByc1NIdlNLWWhta0tUcUhL?=
- =?utf-8?B?RGlRM0N2T2Z3UVRGSm43YU52eGg0WmJ5SmdPTDZ3c3JNUTVSaGkyRDE5S2Fo?=
- =?utf-8?B?ZDZ3WDJ3UlZKRlBUZm1tRkhOc1VyejJid0thVUJZNld4ZDdtWStVQk4rVGxF?=
- =?utf-8?B?Z3pwUmpDRDd3aHBHMkcvT011VGkzOUUva0EweE9xdkNTSUtDYks4VXk3VkRL?=
- =?utf-8?B?TnQwUHE3RHUzNXI1bkRhalZ6Y3NvdjZJRmNEalV2QTJPODMwL3BqYnZrcVBw?=
- =?utf-8?B?d1ZGNFdJVDNzdVErR2JDMmgzdDNZSXV2bnZUbTR5ZkkrUXArb1MrOEYveWRL?=
- =?utf-8?B?c0VXOFFOTFhlbmxUZXFWODUzdzFCZ0s1V096YUJtRHg0c3FneUt3UG05NllT?=
- =?utf-8?B?eVMzdUpyV2w5Zmk1VU9YZkNHQmZnbGpWaVlKRTJyTkc1Z0U0b3ZzQVJ3VlRt?=
- =?utf-8?B?dDN2bTlxZVpYQ2YycDJrdEFZYUFRMnZjenpGb1BKSkVxcGFGSWRzaDViaE94?=
- =?utf-8?B?WGdoSmRGWEVESVp1RnkycGRVL3VoMU9xN1c4N1RUS1NYU1BTKzI3N0lKQTNU?=
- =?utf-8?B?eDVWdG9lL0VnY0Z5YkpVWVU4dm5HVUxQRTNHQkVGRHI3S1lSMm9SeVNFWFdt?=
- =?utf-8?B?RmhXbkFMNldYMnJpSEFmUzNwaFNDWXpXcnAraWcxK3FOQWJiODFpaVFUd2h2?=
- =?utf-8?B?SjBGQS9TVnJwcjZwM0d6OXhKVUQ4ZEpGUFZMZnlNS1lLcjYvMjBOb0JTaUxF?=
- =?utf-8?B?YjJiTHg1UzJ1OStkb1NJVEwwSHNqelY1YUc1Slg4RUhwWk9HMDk3cUhNRlBm?=
- =?utf-8?B?ck0xaTR0cjF2RGsweXVVeHFzTEtLUXZyNGhFeiswQ3V5MnJ1dmhESlZMWlVo?=
- =?utf-8?B?LzNGR3dQckU4dzJIYTFFNkJyUFp6VW5VVHRrV25uVUttL3JuM1FIdkZaTXho?=
- =?utf-8?B?dGQxM3czZDhyS3c3SzVxT2lNcVJWZE1KSHlnU3RVdnd1WE8yVW1KK2FuZWRu?=
- =?utf-8?B?WW9FSnpGYlRvMU80cy9DTnQ2VDRlTkxrdEpmazB4dHo2QUxqR051S3hnbW5m?=
- =?utf-8?B?ckdnSWRCZURHZVpzVzVXWjgwOTFxYWMvcFBkTGxZdlJjbjhOYWdGV2pSbk5E?=
- =?utf-8?B?YitQeEZFdzh5MkNPMXdwYkJsSWNHSSt4YjRoT0crekphdUp1S0ZvcXJCYkFu?=
- =?utf-8?B?V08ydXZSMU1oMnYyWStSWG04bUV0QTRSMXdYNjYzM3VjVmRrREZVWnp6dTJO?=
- =?utf-8?B?Nng5Q1JkN1NkNEY2eGJIZmJBWGVmRFFjSHRxQTQrdDR2OUdWYkFpV2U2eEg0?=
- =?utf-8?B?OG1FVDhQQTBZM0pSQTd2RVRZRk1jeWI0WVpqdGowNFRpMVVaOEVxcVl2TFhr?=
- =?utf-8?B?MldCN1UwME5TQXFYT0RiREZFZEIyT29FeTVRTURJL3Q1UjNIaENEVnZQQTZy?=
- =?utf-8?B?T1N1NjlaRDB3OXhUUGdVYlNNaW8vTXNFSjZNUHlUcnlHU2xtaGxhM0ZLUk5y?=
- =?utf-8?B?VVowcWExOEY0MlV1Rk5oUEpjczNGODBlbkJXNHk3ODNqZDI0TWZXMkx2WXRi?=
- =?utf-8?B?WktXWlZjbUg5aUpsb2FGWFlJUXd2cXhYdTVaTldxdWNacm9qcjZqemt6ZWp4?=
- =?utf-8?B?d2hMMlpQK2lJQWFFSldkQ3ZvdXlhS093QVZSUGh3ZGozemtpL3RQN3FuemdI?=
- =?utf-8?B?dkZHZVRka29SOTNOOUd3R25BVzJ5WFlaZ1lmYk13MWJaY0dralRwY3hFVnVZ?=
- =?utf-8?B?OS83Rk5wOW1EUmo0cmFnWDBGaVdlSVNCZDhHNWVqdjArRXNKcVhvOG05YzNT?=
- =?utf-8?B?QVNHOU91dUJ6bGErQVU4RmVzbk1uQ0pyeS9xbHNIRmlqYXZiY01xSU5BL3Fz?=
- =?utf-8?B?WjBBZTFyanhSdGhkZDFsY2thRHdhSjJOeVB1S05aOERDVXhlZTV2NFZSM0s4?=
- =?utf-8?B?eFZoOEZiSk1zdDNyc2JGZldPV1RPU3lKWmV4OWZOVWJTTVBFeWJOUFduSlNM?=
- =?utf-8?B?Y2ZLTy9nTGNmSnJOQ0NVSGw2NnlrSmR4MlIxRys1VXpqSWVHRUdHeDhlWDVQ?=
- =?utf-8?B?cU5IUDQrSy9iVEhmSmJtN0xIczdGTFdHMzZWRG9na3hNLzRZSHJZSWEwaEpk?=
- =?utf-8?B?QjlrdEgxMitPVFpLeml2dHBvY20zTFFqaTA2cnNNYnRLQlBUQlhvWmhzbnlo?=
- =?utf-8?Q?zcB17nKtp02xy2AI=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eUJvdG1jMXFXTlgrRVhGSlpscWxUVnZqblYyVDdWa2RUeWg0SEhsVVY4U0xL?=
+ =?utf-8?B?bmViUFVVVTdVdVVNRlZKVkMxMFdySGtSNnFLZHVKVDYzdm91dHYycnhxdTJH?=
+ =?utf-8?B?NmZhY2FaMlNtNGZydVdWT3JsSEE5Yjg0K2x6VXdNSUFhNlZLR1d3ckxLcWE5?=
+ =?utf-8?B?bWZubkcrbnhvYmFua0U1aHpPdDIvWGtuVHUxeEtRbnhlRWtGL2IrUEk2cSta?=
+ =?utf-8?B?QW9rL2Nhc1VnMTQwTHVSdkNmb1NUT3JOV1Y1dGFwOE51eHZvM3Bwa2xMK2ZG?=
+ =?utf-8?B?bWtlR2tBTXA2Q3NEeW5kT0pnUmZDUFBVRTkrcjVCZWNyeXNldE41bjdPdzla?=
+ =?utf-8?B?cHFOTzJvdHFRbjdXOUVFVFVGVnFMcE1VVy9IYi9nc1JuSnhvejF1ekdQZHNr?=
+ =?utf-8?B?K2NjK1RFekQraGJzKys5Rm5zZkFGY21DS0hvSXVERmV2UDRDOThaV2ROaTYy?=
+ =?utf-8?B?eVgyVUFiLzVPdDRobU85Z2VOaWhWaGRpYkZUaFJwSDEra09lRE85clJQTXBB?=
+ =?utf-8?B?emRCV1FtQjhTdmc2Wk1kU3pXTUJ5NkpoSWtvSXBteHAyamJiUXAveGpWZmNT?=
+ =?utf-8?B?UmU1UnBCMEJjOXhFaTFFbFFQZHFsUnlPVjlNZ0tGNU05OGx6NnFrUnp1b1BP?=
+ =?utf-8?B?cUNjWVhpZTIvZE41bFJ5WkRLazRiNkc5Q0ZQOURNN2I0Q01wc1Z0aS9TOWE2?=
+ =?utf-8?B?eURTSWtIN2tWaVpscTQ0SjBORzQxa3ZsNUJzNVRhVnVnZGhwcDc1YlI3MzZV?=
+ =?utf-8?B?aStycTNGRk4yU3N0UjhWN2dHZ05qK1pVRndsN1lpck9ZWkNUdFlNMnRySExm?=
+ =?utf-8?B?d1pBUXZ4bVpCYndZaENMd2ViWTFoN3lTUk5CanhmTUJLcDRFMHB5bGxnMFRU?=
+ =?utf-8?B?RWREM29RS3hRM0I2emhLZjVISzlCTFpYYlRHT0ZHTVdlYjA1OTJBdXljL0dW?=
+ =?utf-8?B?c0V6bER5NS80VTdlUkgzM1ljT0ZSSjVqRjlwQVcrclFDR2hoYytZSGtLeUlz?=
+ =?utf-8?B?RnJvcEZwOElWS2s1ZnpNVjFmem1NRVZEN0lqKzcva3M5YkI1TGs0d0NqZVJU?=
+ =?utf-8?B?YjhFclNkbkliQndnR1pDb1hINTlxWmdJbGo1V0xTMGNrR1dxQUw3SkptUitT?=
+ =?utf-8?B?UWFMVjVxdHkvMTdVTG9JSTl2Y1NvTWFTVisxQXlxaDVuREpNNUZtNUhkMFE1?=
+ =?utf-8?B?cHZocDdySzVIWEIydmttYlpLa0dEWjZVNGM0Z3ZMaUNJK0pwbFMrNENiaXZo?=
+ =?utf-8?B?MTNRcDdzVzdvaWVmejFYM0RlMmVuUXhYWXNKS1E0cEEyRzdmV2tJcXIvbVJT?=
+ =?utf-8?B?Rm9JZkMxNzdMU3B3MkF6MVJNZEw1dWxnL25GTW9UT2M0bnJXNzh2VG5nci9G?=
+ =?utf-8?B?bC9tMjZxR1lmTUdHU1dPOHlNQ241RzBnVDJmdngrZmJqbUREeHFtTk4rdy9C?=
+ =?utf-8?B?U0F0bEQ3bTJyaWtmSlVzbmo3Z0xFYXJGQkY1TzlJN0dWWmRRRzlXQWdoRDIy?=
+ =?utf-8?B?cWhXS1NGRytGa1hZNjhLMFU2UGN4OTR2eTJJeDRMTlBOdUhCV2Z3ZEZua0JK?=
+ =?utf-8?B?emdYY2ZBaWtPZDdqeFB2RGhJREg2S0EzSEZlMmNieUkwVjF4QXhJdnhmL3Ax?=
+ =?utf-8?B?ZUdFS01tWGg1MGJObUVJcU9HcDBIQ3Fub3I3TkcwWjc2QWpWdnBlZ2UyVVNL?=
+ =?utf-8?B?UmNsUWpaMWFxQlkyb09lUXdHdGxLNm9qenFxSG9HRVJzVERZcG03YVU3Nlc2?=
+ =?utf-8?B?UmxKV3lzTk1SalJ4QnJFVEJqTHRHQ2RKQklRV2tkb1JySlNxTkI4Qk1GeVRO?=
+ =?utf-8?B?djlua25MZkNJa1h5SDhaT1ZvT3IvcnNnc210ckx1QjJjUDRrQkYrNFh6b1pi?=
+ =?utf-8?B?d2ZUUEZrZDQyWXR5aVNSdm1rd3FCOXE0ZE9PT0dySWZ1QVRmMkNGZnlydTdV?=
+ =?utf-8?B?Tk5GQVNhdFRpck9GN0E5VXdkNkdyZWJVTjZUdHZlV3BVMWE0ZDQxdE5uSU5y?=
+ =?utf-8?B?aWlNSzVXRnl5LzZ5SXgrdmxSVE9QaTBnbE9rU3RQWjZCTXYwZmpiaTJRRXJH?=
+ =?utf-8?B?UkhWRUdBd3ZadDNCVUZJWjlublhFUjgrQ3RtZ0lDWXJSRGFjOUF0aVpDZlB1?=
+ =?utf-8?B?NU1sYTZGNTZHSEZ4T1FGaWtCREFhbnNFWkR1c0ZmTm1nVnp3RXJscDBXS0pN?=
+ =?utf-8?B?SUlNSHEvRmQ4VFBPWTdET1dWRUtsd2dTekdSWVRXWFdMb296UWVpSjhuUklv?=
+ =?utf-8?B?bTgyZm9YbXcxSFRKc0hNRlQvenZDbUpGaGw3Q29sQThVakR0SVNLd3BvanZp?=
+ =?utf-8?B?Y2ZxcTV6VTNzUHBIMXhEaEZMVXNzSWJDT0dxS05WaDl5T0VIdlRySHpweUlP?=
+ =?utf-8?Q?+tp9gVDVay25YJQw=3D?=
 X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 59401b61-df64-4940-544d-08df5ddcfde5
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35e7499a-e9bf-44a2-87f9-08df5ddd8430
 X-MS-Exchange-CrossTenant-AuthSource: DM4PR03MB6208.namprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 14:33:04.5463 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 14:36:50.1726 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EWNztpn9TsZF+IZTuP/0d1cWdWy0kIqbvJPu+LU4CS7GND1TWURZLQ7Eq9QvaQJWwVgEUvFv0HFpcil3aisVnBZkTOgIbsOI7np+1s84e4I=
+X-MS-Exchange-CrossTenant-UserPrincipalName: y4OsSnyUfoxWHHB6BuWKcKZdFarP3w4QS23xUk7mIr6I8BokZ8GBFlkA3YXsOA8NS39j5+LflExWqOTlTuLhYPPesk2g9urTd8fO/NceRoM=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR03MB989268
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -208,154 +213,47 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Zixian,
 
-Thanks for incorporating the changes in v2, moving the host_caps setup
-into mmc_get_op_cond().
-
-On 19-12-2026 06:54, Zixian Zeng wrote:
-> UHS negotiation must follow the modes allowed for the current
-> initialization rather than the controller's static capabilities.
+On 19-12-2026 04:45, Yixun Lan wrote:
+> Hi Kathpalia,
 >
-> When CONFIG_MMC_SPEED_MODE_SET is enabled, mmc_start_init() filters
-> mmc->host_caps to the user-selected speed mode. However,
-> mmc_get_op_cond() still checks mmc->cfg->host_caps when deciding whether
-> to enable UHS, so it may issue CMD11 and switch the card and host to 1.8V
-> even when the user selected a non-UHS mode.
+> On 03:13 Sat 19 Dec     , Kathpalia, Tanmay wrote:
+>> On 13-12-2026 12:21, Yixun Lan wrote:
+>>> Advertise MMC CMD23(SET_BLOCK_COUNT) capability, so a multi-block
+>>> transfer can be performed using this command instead of a separate
+>>> CMD12. CMD23 will tell the card how many blocks to transfer before
+>>> the data phase starts, so the cardstops automatically once the
+>>> transfer complete. Compare with using CMD12, The downside it does
+>>> not always guarantee the completion of data transfer, as the
+>>> underlying device might be interrupted while data is being processed.
+>> This sentence is inaccurate. CMD12 doesn't affect whether a transfer
+>> completes.
+>> It ends an open-ended multi-block transfer. CMD23 lets the card stop
+>> itself after
+>> the set block count.
+>>
+> Ok, thanks for review, so how about I put it like this:
 >
-> Reviewed-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
-> Signed-off-by: Zixian Zeng <sycamoremoon376@gmail.com>
-> ---
-> This patch fixes UHS initialization when a non-UHS speed mode is forced
-> through CONFIG_MMC_SPEED_MODE_SET.
->
-> When a non-UHS mode is selected, mmc_start_init() filters
-> mmc->host_caps accordingly, but mmc_get_op_cond() still uses
-> mmc->cfg->host_caps to decide whether to request 1.8V signaling. As a
-> result, CMD11 can be issued and the card switched to 1.8V even though
-> the requested mode expects 3.3V signaling.
->
-> This issue was observed while debugging UHS mode selection on a Banana
-> Pi F3 (K1) board: forcing SD HS still triggered 1.8V signaling, which
-> made the mode selection fail. The fix disables UHS negotiation only when
-> user_speed_mode explicitly selects a non-UHS mode, preserving the
-> existing behavior for boards that call mmc_get_op_cond() directly
-> without mmc_start_init().
->
-> Changes in v2:
-> - Move host_caps initialization and user_speed_mode filtering into
->    mmc_get_op_cond() and use supports_uhs(mmc->host_caps),
->    suggested by Tannmay.
+> ..
+> CMD23 will tell the card how many blocks to transfer before
+> the data phase starts, so the card stops automatically after
+> the set block count. While CMD12 is used to terminate an ongoing
+> data transfer at open-ended multi-block read or write operation.
 
-Could you add:
-Suggested-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
+Yes, that wording works.
 
-> - Link to v1: https://patch.msgid.link/20261217-mmc-uhs-user-speed-v1-1-7733999ddc9f@gmail.com
-> ---
->   drivers/mmc/mmc.c | 54 +++++++++++++++++++++++++++++-------------------------
->   1 file changed, 29 insertions(+), 25 deletions(-)
->
-> diff --git a/drivers/mmc/mmc.c b/drivers/mmc/mmc.c
-> index f9110c365fb..2fb477b31b1 100644
-> --- a/drivers/mmc/mmc.c
-> +++ b/drivers/mmc/mmc.c
-> @@ -2970,12 +2970,40 @@ static int mmc_power_cycle(struct mmc *mmc)
->   
->   int mmc_get_op_cond(struct mmc *mmc, bool quiet)
->   {
-> -	bool uhs_en = supports_uhs(mmc->cfg->host_caps);
-> +	bool uhs_en;
->   	int err;
->   
->   	if (mmc->has_init)
->   		return 0;
->   
-> +	/*
-> +	 * all hosts are capable of 1 bit bus-width and able to use the legacy
-> +	 * timings.
-> +	 */
-> +	mmc->host_caps = mmc->cfg->host_caps | MMC_CAP(MMC_LEGACY) |
-> +			 MMC_MODE_1BIT;
-> +
-> +	if (IS_ENABLED(CONFIG_MMC_SPEED_MODE_SET)) {
-> +		if (mmc->user_speed_mode != MMC_MODES_END) {
-> +			int i;
-> +
-> +			/* set host caps */
-> +			if (mmc->host_caps & MMC_CAP(mmc->user_speed_mode)) {
-> +				/* Remove all existing speed capabilities */
-> +				for (i = MMC_LEGACY; i < MMC_MODES_END; i++)
-> +					mmc->host_caps &= ~MMC_CAP(i);
-> +				mmc->host_caps |= (MMC_CAP(mmc->user_speed_mode)
-> +						   | MMC_CAP(MMC_LEGACY) |
-> +						   MMC_MODE_1BIT);
-> +			} else {
-> +				log_err("bus_mode requested is not supported\n");
-> +				return -EINVAL;
-> +			}
-> +		}
-> +	}
-> +
-> +	uhs_en = supports_uhs(mmc->host_caps);
-> +
->   	err = mmc_power_init(mmc);
->   	if (err)
->   		return err;
-> @@ -3062,30 +3090,6 @@ int mmc_start_init(struct mmc *mmc)
->   	bool no_card;
->   	int err = 0;
->   
-> -	/*
-> -	 * all hosts are capable of 1 bit bus-width and able to use the legacy
-> -	 * timings.
-> -	 */
-> -	mmc->host_caps = mmc->cfg->host_caps | MMC_CAP(MMC_LEGACY) |
-> -			 MMC_MODE_1BIT;
-> -
-> -	if (IS_ENABLED(CONFIG_MMC_SPEED_MODE_SET)) {
-> -		if (mmc->user_speed_mode != MMC_MODES_END) {
-> -			int i;
-> -			/* set host caps */
-> -			if (mmc->host_caps & MMC_CAP(mmc->user_speed_mode)) {
-> -				/* Remove all existing speed capabilities */
-> -				for (i = MMC_LEGACY; i < MMC_MODES_END; i++)
-> -					mmc->host_caps &= ~MMC_CAP(i);
-> -				mmc->host_caps |= (MMC_CAP(mmc->user_speed_mode)
-> -						   | MMC_CAP(MMC_LEGACY) |
-> -						   MMC_MODE_1BIT);
-> -			} else {
-> -				log_err("bus_mode requested is not supported\n");
-> -				return -EINVAL;
-> -			}
-> -		}
-> -	}
->   #if CONFIG_IS_ENABLED(DM_MMC)
->   	mmc_deferred_probe(mmc);
->   #endif
->
-
-A few other points:
-
-- Please add the Fixes tag:
-   Fixes: 19f7a34a4642 ("mmc: Add support for enumerating MMC card in a 
-given mode using mmc command")
-
-- A few lines in the commit message could say what goes wrong: the card is
-   left in UHS SDR25/SDR12 at 1.8V while the host runs SD_HS/legacy. It  
-would
-   also help to say this only fixes the case where the card is at 3.3V 
-when init
-   runs. A card already at 1.8V on a board that cannot cut card power still
-   goes through the warm reset path in  mmc_startup(); that is still open.
-
-Thanks,
-Tanmay
-
+>>> MMC core will clear this capability for device which don't support
+>>> this command, and fallback to use the CMD12 path.
+>>>
+>>> Signed-off-by: Yixun Lan <dlan@kernel.org>
+>> With the commit message fixed:
+>>
+>> Reviewed-by: Tanmay Kathpalia <tanmay.kathpalia@altera.com>
+>>
