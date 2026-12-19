@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6428D606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 124BF606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rghZYPsP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7kxt4QP
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WPfrPx14;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kuNSKtWp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 400E08231A;
-	Sat, 19 Dec 2026 14:11:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E2A6841011;
+	Sat, 19 Dec 2026 14:11:03 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vzJ0wAh31thy; Sat, 19 Dec 2026 14:11:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 8284882317
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689461;
-	b=gg9SD1Q0ttjkITb+jILD/gqLu1Yowy9a9vyVGo/aSGnLFZEoMt3oK1QByUxKZ5k90N8p
-	 60SP6OMIZdnx5ProAZFDHsvVAaWrMWAwhu8hk7FKnhVCwZcKr1t9esP4spuzlikRngKmc
-	 mWHfVoLxxuoymlpdZclA+i6TiyW+OJ46b1bHfFfEKT1ii+ADsGP8+7lIdou5yTtLHGZHl
-	 0d02DMp49XU5b5p5jaIGDbAvtnmNeu5FFDDgmqqLRX91dR/rK33/hLJ/9+bPPuRjtV1h9
-	 RPMSxI1i2Q/EnvKEr+dkZSBLFKt+boWgo46Tbg4RextR1cT15f4Z1Rm5FM8HRbVyofg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id JRBrx7lTp4Wa; Sat, 19 Dec 2026 14:11:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2C19140D54
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689463;
+	b=eSgJ0YmTwgQfPte8H5Q4hNaGQkxHO9ocMWautxddpVaFv0buYgMUMUZNgVPf3Oz1aZgV
+	 ZrlC6bsA9NExXAxME6n9nrojaQ33k4ellFadRBtdg9Z5ie+z8uolZgHj4nPa1IsHF6VRX
+	 yvQvo1FOnwhzG4ZYrBMp64SPz2oXEwVldFtfyolbwNvw6H1oS2wwncNYVSIXuI+GP2B8U
+	 2S9ymc3l0x6N434xiPHC9O2wMUSGoid3TdQzFYS67aHxXdmWPLNyyEjtgOw0L8JU/4OJY
+	 jnjEtBXKOzW56/I/4Yb1RSlHeg78lkvh5q902wd8jp1yozB1KYX0mxipaZRvjIzDatQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689461;
+	c=relaxed/relaxed; t=1797689463;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=32BHpHc21wmWyUqELuynOI8otXwaFBmQpStfwuSb2KU=;
-	b=FYjBrjdZdwExZj/MDMUY+E0Lo6CMtzJBIt/ur08U2VgYYlw5kVXdbDTJvVu0bs4XgWT5
-	 pWnYbJObmLSX6NAIdyGWBPFhTzO6rXdnUyM/DyN7l2sUoRg1PJI4xCPQC8rXJX3Z7RB6H
-	 HMlWVNhw90wXra5+AWP8lZ9zkhZ8qKX4ZP7QFhR4tGlkojgJq2j3PDWBo+E0zAFomnYFO
-	 8QvWCYq5uAKIJUSEeGA0PQK8v3/LGHmfaTrRwlOTMUV0mIk9+O8ck209+oaKaAllrMVV6
-	 4Si1KSiANQFQycUV9ohcJWNxpCdNVGLlAJ012hzCGSFnH5z/oVQzTpaoPW9/mU1Q/Jg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=zWYmH7I3omHK6vflNpu7PQQx9gjRXEiHlwXdYaMmIGk=;
+	b=av+kBDT4KrhLzsfBSajsacIYNfWkw3pulFbpGIfhx7BqdHVGKKSTLHjO65B8xL2q/Yfl
+	 k3fv1NOxhj21xxOsbZf+b0ThlEPq39Bsld6RwqE5qJapUKBeRbBlrqjxd26htQLwaWKNo
+	 ioaZ1JfOi3tQuE6OkmgUY4y0AM7sSymvW5dfiHco3c4ilk0T5kgf3U/lp97p9Bzs9Pbzt
+	 YFuGBAM10U5qFswwn05lFL1T0Cq7JbX2xlPYnKfFCTFb56VnNhb5+11Ls9cGleki4RkLj
+	 xcNZcRctuJAiTeGGFMMbvBRWxgZ2R9hxV37PyA2ElNT23BqeWxc5UitOHFKRREGg+Fg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689461;
-	bh=32BHpHc21wmWyUqELuynOI8otXwaFBmQpStfwuSb2KU=;
+	d=lists.u-boot-project.org; s=default; t=1797689463;
+	bh=zWYmH7I3omHK6vflNpu7PQQx9gjRXEiHlwXdYaMmIGk=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=rghZYPsPy70drhHFLS1M+SuyArRUpAtjVPb4Uf3azeaRaHRqnpMZTh2p9kmBwpXd/
-	 vDOVUiV1KAnJXGzCeDLHYiH2wp66A0Os+8WrJAhG8KSE+bo6OShDCuwJo5GuPYLM/2
-	 1Kg22pTznFLA2hHF2xJXi8i00C9xyx0tpLv9yFCeMXeK7YLUkGbbAXj/9Fa5/twxdt
-	 sT2Y0n9iFN9CKUVmxeFMefPr7K6JX8mS1TJZPbioSw6VLpLiJtmSxJpyLDdGEujx5i
-	 b6OvklT6ZgzvQ1JK6RWrWunUTDE4S5IJQeaKctM+dxGTxaQpL9Vd/0yoReoiwZRLfZ
-	 5h6JA48gYIn8g==
+	b=WPfrPx14NkSCxRdVFAZIUXt13wr9+/OALjdO9NMW5yVEE33sd9YGBZKCvBF6UbWCj
+	 UmRmIdCKjtjoT+RURv2ZhOiYzBrx7C2OxmMsGAmk5VL1KlACtloOtJ4DPJZwAvAgFY
+	 G4klA5N7Ksw/oiN2mQdZbaYSBwAkh4eaRPRbX+Efh6/ZIqz/Q1WBSw9cuAKoQmBsUP
+	 l3pX6VD4Z9VlTWZKs4XMRl2JXjEWTSxNjAL7xJiPVyZJnAnmbKI/gXrniWmicCkLIP
+	 yhj2H31hNYu+yHgyAodF/vSXU9k4Ch0uB2CaJnxlPyFRtTkeXihVnmoz6kDBDvuQZi
+	 Gx3E96r9CI+EQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8284882317;
-	Sat, 19 Dec 2026 14:11:01 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id F1404E4E
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2C19140D54;
+	Sat, 19 Dec 2026 14:11:03 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 141E83499
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D809F6067A
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 05AD540087
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5RXWryldFvM0 for <u-boot@lists.u-boot-project.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fzx50HX_q_9T for <u-boot@lists.u-boot-project.org>;
  Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 12D2D60679
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 4E22D40063
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=172.105.4.254
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
  helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=Z7kxt4QP
+ header.a=rsa-sha256 header.s=k20260515 header.b=kuNSKtWp
 Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 12D2D60679
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 4E22D40063
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D08C0618CA;
+ by tor.source.kernel.org (Postfix) with ESMTP id 46C4E618BB;
  Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id E722A1F000DA;
+ by smtp.kernel.org (Postfix) with ESMTPS id 75FF91F000DC;
  Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797674371;
- bh=32BHpHc21wmWyUqELuynOI8otXwaFBmQpStfwuSb2KU=;
+ s=k20260515; t=1797674370;
+ bh=zWYmH7I3omHK6vflNpu7PQQx9gjRXEiHlwXdYaMmIGk=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=Z7kxt4QPHt1yG1WohIlvo/X24VrEmzh76E0KYr0iyJa3zLU0TTShPRWnsKv53/Bos
- 2+P8mQx9pXZ7XcziCah8Q7oiyNCex4ZcVUpMV8PjN7+bQk01j9OXHGTBUGVF9ls+ej
- j55N5yr1P56mOLFfG2bUksd80WOxqOQrVe+YWmvyQ1udY0vOOzJgCB5zmFePdf5h9a
- un9PPGG4m3x9Z7H+ZOZAJXOHHufMzaYQ0lOprrbIZ+3yPw1QESRzBywtA3Plbj30xu
- wMdPz6PESBzS88UPU5YVbkM8HJ8ZpYsjfStmY4hBTTuZI8WbGtSfLsI/Qs/vwR+Pzn
- 0HxPzR7xorvbQ==
+ b=kuNSKtWpCUchwDsRSWO9yC/nnKEVneIHHt0vhMe7mRmAice4/Ej5QnhAAdqe7WG3S
+ agriOpUcx49KK+IxMNOokBnx//yT/wZUpOFlwx469//wxgj5Sm0tYUR2AsY7ug7e33
+ he+sOvZR654zctuSyXBZiy353vG5Bd822vNqe5on8n4AMHdVXHBhF85cMHjNFJgMR7
+ gPrpGIwMk+s3ZyWdPga03ZjlWEiLlC6kGtu9aflARtWEei2X8EDGsNcEnxa73oub/a
+ pULF5WwXruVFZNTyj89to5O+RS0C0ijSPChOvlhARVVQDT3ZNgk/Bl2I9LOkZvpoBx
+ 75CWhlZ6b0P8A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 79A68557E7;
+ by lkml.kernel.org (Postfix) with ESMTP id 07ED0557E1;
  Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 10:59:32 +0100
-Subject: [PATCH v3 14/19] expo: Allow the background colour to be set
+Date: Sat, 19 Dec 2026 10:59:30 +0100
+Subject: [PATCH v3 12/19] expo: Allow the highlight colours to be set
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-expo-colours-v3-14-c48543035f45@protonmail.com>
+Message-Id: <20261219-b4-expo-colours-v3-12-c48543035f45@protonmail.com>
 References: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 In-Reply-To: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -123,11 +123,11 @@ Cc: Tom Rini <trini@konsulko.com>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=3847;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=3196;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=E+YpB4x48DnzEQ2+N9EVupgkSbI4hAthe3Muk2u/IQI=;
- b=IsepZ/tih+mSG7fgfXXIf5mZzM9h9yYl6B9vfXAda0vY/VgKJ8rqbZ0fHEgDpa1lpOix6UPsA
- phJWCB34abPB9qWeg6heQp8TrqOd7zDzrFQCIKqfqVOWZYBJGPzTs7/
+ bh=u/pacKxcmUL1PlFhrmQG+szUgXABeW/qaFUZp6cKWMU=;
+ b=7wn927/kqLAtNQ+6WQ96FvG1QN6BqGj9HCTIvbQFu3tO6IvdEfIwEzPUkm1t29/kefh8fH+8s
+ C4MJbN0cijKCCJqJZa/y35NK3auj1oPeiWe3UAaR6GjuLXh2pqBK7PD
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -155,128 +155,99 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Expo clears the display to black or white depending on the video
-device's white_on_black setting.
+The selected menu item is drawn in reverse video. Add
+expo_set_highlight_rgb() to choose the colour of the highlight bar and of
+the text on it instead.
 
-Add expo_set_bg_rgb() to use another colour instead. The colour is also set
-as the background of text while the expo is rendered.
+The video device's colours are put back after each item is drawn.
+
+Also add a small helper to convert 0xRRGGBB to a display colour and use it
+for boxes as well.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- boot/expo.c    | 42 +++++++++++++++++++++++++++++++++---------
+ boot/expo.c    |  7 +++++++
+ boot/scene.c   |  6 ++++++
  include/expo.h | 18 ++++++++++++++++++
- 2 files changed, 51 insertions(+), 9 deletions(-)
+ 3 files changed, 31 insertions(+)
 
 diff --git a/boot/expo.c b/boot/expo.c
-index c260b219d20..77ceef050fa 100644
+index 94413acd381..c260b219d20 100644
 --- a/boot/expo.c
 +++ b/boot/expo.c
-@@ -215,30 +215,54 @@ int expo_render(struct expo *exp)
- {
- 	struct udevice *dev = exp->display;
- 	struct video_priv *vid_priv = dev_get_uclass_priv(dev);
-+	const u32 old_bg = vid_priv->colour_bg;
- 	struct scene *scn = NULL;
- 	enum colour_idx back;
- 	u32 colour;
- 	int ret;
- 
--	back = vid_priv->white_on_black ? VID_BLACK : VID_WHITE;
--	colour = video_index_to_colour(vid_priv, back);
-+	if (exp->has_bg_rgb) {
-+		colour = video_rgb_to_colour(vid_priv, exp->bg_rgb);
-+		/* text is drawn on this colour too, not on black or white */
-+		vid_priv->colour_bg = colour;
-+	} else {
-+		back = vid_priv->white_on_black ? VID_BLACK : VID_WHITE;
-+		colour = video_index_to_colour(vid_priv, back);
-+	}
- 	ret = video_fill(dev, colour);
--	if (ret)
--		return log_msg_ret("fill", ret);
-+	if (ret) {
-+		ret = log_msg_ret("fill", ret);
-+		goto done;
-+	}
- 
- 	if (exp->scene_id) {
- 		scn = expo_lookup_scene_id(exp, exp->scene_id);
--		if (!scn)
--			return log_msg_ret("scn", -ENOENT);
-+		if (!scn) {
-+			ret = log_msg_ret("scn", -ENOENT);
-+			goto done;
-+		}
- 
- 		ret = scene_render(scn);
--		if (ret)
--			return log_msg_ret("ren", ret);
-+		if (ret) {
-+			ret = log_msg_ret("ren", ret);
-+			goto done;
-+		}
- 	}
- 
- 	video_sync(dev, true);
-+	ret = scn ? 0 : -ECHILD;
- 
--	return scn ? 0 : -ECHILD;
-+done:
-+	if (exp->has_bg_rgb)
-+		vid_priv->colour_bg = old_bg;
-+
-+	return ret;
-+}
-+
-+void expo_set_bg_rgb(struct expo *exp, u32 rgb)
-+{
-+	exp->has_bg_rgb = true;
-+	exp->bg_rgb = rgb;
+@@ -241,6 +241,13 @@ int expo_render(struct expo *exp)
+ 	return scn ? 0 : -ECHILD;
  }
  
- void expo_set_highlight_rgb(struct expo *exp, u32 bg_rgb, u32 fg_rgb)
++void expo_set_highlight_rgb(struct expo *exp, u32 bg_rgb, u32 fg_rgb)
++{
++	exp->has_hl_rgb = true;
++	exp->hl_bg_rgb = bg_rgb;
++	exp->hl_fg_rgb = fg_rgb;
++}
++
+ int expo_send_key(struct expo *exp, int key)
+ {
+ 	struct scene *scn = NULL;
+diff --git a/boot/scene.c b/boot/scene.c
+index 18ecd02bfea..08ba57ffd6a 100644
+--- a/boot/scene.c
++++ b/boot/scene.c
+@@ -598,6 +598,12 @@ static int scene_txt_render(struct expo *exp, struct udevice *dev,
+ 
+ 		inset = exp->popup ? menu_inset : 0;
+ 		vidconsole_push_colour(cons, fore, back, &old);
++		if (exp->has_hl_rgb) {
++			vid_priv->colour_fg = video_rgb_to_colour(vid_priv,
++								  exp->hl_fg_rgb);
++			vid_priv->colour_bg = video_rgb_to_colour(vid_priv,
++								  exp->hl_bg_rgb);
++		}
+ 		video_fill_part(dev, x - inset, y,
+ 				obj->bbox.x1, obj->bbox.y1,
+ 				vid_priv->colour_bg);
 diff --git a/include/expo.h b/include/expo.h
-index d38b31b3094..8830d8d2b24 100644
+index fc1a1c97849..d38b31b3094 100644
 --- a/include/expo.h
 +++ b/include/expo.h
-@@ -108,6 +108,8 @@ struct expo_theme {
+@@ -108,6 +108,9 @@ struct expo_theme {
   * @text_mode: true to use text mode for the menu (no vidconsole)
   * @popup: true to use popup menus, instead of showing all items
   * @show_highlight: show a highlight bar on the selected menu item
-+ * @has_bg_rgb: true to use @bg_rgb as the background instead of black or white
-+ * @bg_rgb: Background colour as 0xRRGGBB used if @has_bg_rgb
-  * @has_hl_rgb: true to use @hl_bg_rgb and @hl_fg_rgb for the highlight bar
-  * @hl_bg_rgb: Colour of the highlight bar as 0xRRGGBB
-  * @hl_fg_rgb: Colour of the text on the highlight bar as 0xRRGGBB
-@@ -129,6 +131,8 @@ struct expo {
++ * @has_hl_rgb: true to use @hl_bg_rgb and @hl_fg_rgb for the highlight bar
++ * @hl_bg_rgb: Colour of the highlight bar as 0xRRGGBB
++ * @hl_fg_rgb: Colour of the text on the highlight bar as 0xRRGGBB
+  * @priv: Private data for the controller
+  * @done: Indicates that a cedit session is complete and the user has quit
+  * @save: Indicates that cedit data should be saved, rather than discarded
+@@ -126,6 +129,9 @@ struct expo {
  	bool text_mode;
  	bool popup;
  	bool show_highlight;
-+	bool has_bg_rgb;
-+	u32 bg_rgb;
- 	bool has_hl_rgb;
- 	u32 hl_bg_rgb;
- 	u32 hl_fg_rgb;
-@@ -659,6 +663,20 @@ int expo_render(struct expo *exp);
++	bool has_hl_rgb;
++	u32 hl_bg_rgb;
++	u32 hl_fg_rgb;
+ 	void *priv;
+ 	bool done;
+ 	bool save;
+@@ -653,6 +659,18 @@ int expo_render(struct expo *exp);
   */
  void expo_set_text_mode(struct expo *exp, bool text_mode);
  
 +/**
-+ * expo_set_bg_rgb() - Set the background colour of the expo
++ * expo_set_highlight_rgb() - Set the colours of the highlight bar
 + *
-+ * By default the display is cleared to black or white depending on the video
-+ * device's white_on_black setting. This selects another colour instead, which
-+ * is also used as the background of text while the expo is rendered. The
-+ * colour stays in effect for the life of the expo, there is no way to go back
-+ * to the default.
++ * By default the selected menu item is shown in reverse video. This selects
++ * the colours to use instead, while a menu item is selected.
 + *
 + * @exp: Expo to update
-+ * @rgb: Background colour as 0xRRGGBB
++ * @bg_rgb: Colour of the bar as 0xRRGGBB
++ * @fg_rgb: Colour of the text on the bar as 0xRRGGBB
 + */
-+void expo_set_bg_rgb(struct expo *exp, u32 rgb);
++void expo_set_highlight_rgb(struct expo *exp, u32 bg_rgb, u32 fg_rgb);
 +
  /**
-  * expo_set_highlight_rgb() - Set the colours of the highlight bar
+  * scene_new() - create a new scene in a expo
   *
 
 -- 
