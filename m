@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE7BF606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B682606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=FSXJqibh;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=wqsOY0YE
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RA5Ltxn5;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s7EHInEY
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 97804411F7;
-	Sat, 19 Dec 2026 09:43:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5D6BC60711;
+	Sat, 19 Dec 2026 09:43:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id VYulJQdOqLSE; Sat, 19 Dec 2026 09:43:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3FEC041233
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673425;
-	b=Q3VNQsSr8gOtz+JLafDDDB0F6XQSEbA7CXjEkZjUnr2v9SvG1yrGOwULm1lG8U2m8vge
-	 fOWSSyUlHBiO3FOh7ESpB2X04N7jx8iZGCwHU6PuvOT6DLezeFHpwz3yISQSfenE7H0PC
-	 GBNHY1AcITn0C9wJ4ArJz8ADzDC2IE7yHfaxoSQ0YxBwy0d7zWGMCeSuR8iREW+PQQFOZ
-	 o6fJnkDcRCN/ys8FcUnl/jVkJJ/EVlMoy0bsI3jlXV6i5Wid9nZ3oV0ISt/GYgU9cLJgA
-	 ikBjjW0pDV3I6RN76LTIG0hVQlPIR1ICxmr+/0IlxctMX4PJ9mBF9BZx7XCihENRT3Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id tYAwUYa2kT19; Sat, 19 Dec 2026 09:43:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6D6B3606B3
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673427;
+	b=sMCOd3/bZKtlpcz+yXJor6Qyp4oEkpy9U0+4YCZmX5YmbHfktSajgI2mOBrNbVcGZ3tP
+	 Fvx9XBhGJPKUJT0MNx2t4SgZbOBGM7B8TkXmsjhZeuM3EA4HH4rz+bnmXf0ScJLczulTF
+	 HhlTwS+2VM+EiZyiSzizkgR4SpgrTyj6tPny/VjeNpzxQsF7k1HXGPOvPpPPBpISQ49ai
+	 VWgxSB+9PLi5S5fGnHD/C31iScumZV1fe4BljhibDRksSAkHhDP64Inn6GQ5M1XkvqTRm
+	 +2QZfwYKdF03mHEDGsTkjaoNfVpBdp/cTu2Qb2N1/UxBOU1Pi3C2xMvcTp62G/RCsnw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673425;
+	c=relaxed/relaxed; t=1797673427;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,120 +33,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=95He+qVWF765f6xe+CpFJVDLtlaHDosvGV4tW9e0YPg=;
-	b=rScbi0oqZsfv7DZuoSnjUeot5fi4F8DQo1IgeDOfEVElvmlx2yv2eoU+P3d0VyLDKFmx
-	 D9I6h7jFueDFGUvpKndQ6DnGqdtqhJDE8KgR/xjVBS3Knv5Lb5hPRiEaeg4U9D+PFhu5M
-	 uuvoOOQ0vZ9tXN4wjQgN0AaWKjsB0Tc9RexfPpVu8jxx7UCOkn6W5uT8UaV/vaHmxqvB7
-	 e2JbWOW6ciL4trHv9zjLDvtBBj4fTWeSbAT/APZKuANRVFnoa38+YQNt4rSqI5eon4ZuJ
-	 IEHdSqSJLehxV/QagBJxmPDLdwJx0q3N2IB0vtvAE2pHcEpm1QbeITsHqpVIRx/5d8g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=HxX9HIt4bR6kADelckgX6PcJjOZgkgXmy6ufnnQJwOI=;
+	b=lNrro/STt4CYFKO2VT5ydWjT/1cZ8o0aroUnH/V7gD6Me/VrdeDAFOuWJtuWfFHoT8z2
+	 Zkmvh00aVPV8Nv5dZoT9GYpaDSd+HzcP7W7Q5KIu30jqBWvbEKq7vRbNA5A1KL8F2uYJI
+	 MEencxbNjMV1MCEHS9a7jh5cvEkJGg2TiWKVmX7zKfaFtaw7jkEypEuFcrQpfCyZyd1te
+	 E+OqTYQjD7Ap9s/Va0BdhvTWGWC1asbzmPfiVxT99qwa4ean4YK5lwl2stsgBvuZx8ubL
+	 atpReyrLb1dAr2MD3xICCPWnEx6q6mM7Okhxp8R4YqpeFfU/d8W8PV5RXK5NbcTqWqw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=s7EHInEY;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797673425;
-	bh=95He+qVWF765f6xe+CpFJVDLtlaHDosvGV4tW9e0YPg=;
+	d=lists.u-boot-project.org; s=default; t=1797673427;
+	bh=HxX9HIt4bR6kADelckgX6PcJjOZgkgXmy6ufnnQJwOI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FSXJqibh0EtKr4h7GbEb6cFaBlmNAA213IDeX/WZfys31CWsE2HseI0QWaUzYdfX8
-	 JjkgqbU26NK5ia9Mj7NiUcIGCDnMuuKyWpbdEHeE9+aHNy1+7MZeuqtwN1o4oaxi+S
-	 trvps5Ta2lgAktYQ6x/BHdfl/305PdIXeFcnHGzEwje3EcN+0QOprMhsU6CocwXgE0
-	 zdEVOctLCTtLEjgv5FSV7MuuDYqiGkXeqs2BfLbAOSODbUKr5CqGMk72d24IO9H52P
-	 LO3Vu27vFxNukcRW6xTAviCOCHXstLgRtiEbEylL2IfItnO/6dOqGwOX2zMugvNvMZ
-	 8xktmKgePyz8Q==
+	b=RA5Ltxn5CxCHdsbLTE+b7V+rUhXdDXLw8CeGTQBONTd/RLL3NO/e+3G/MIzsyHnkm
+	 jGAP/ljem0elG6at/Rz9TtnDyrYxUaGOSlO5YrLkY67GXql4CScNmGWI4CmBokMbJD
+	 oaQ4jz5o78yqLt42bf8W3BFULEEFOfIXrkus//tqjHHlXZ8zIHFdZMDiAJv8wRD3JJ
+	 XzSEfC/uCJ+iqXa0ij1m5uWJEACRFrZXJXbMLXpiAQ/s1Idl9PSA6FrruK/ELomI33
+	 HioLrMOEzKBIZbOAVDK2FarA2wgejKZG8QhbXqW9cJpFliDWAsxEeZdgiZGGAbypIC
+	 e2kPS7ATLaFsQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3FEC041233;
-	Sat, 19 Dec 2026 09:43:45 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4676FF3
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:42 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 6D6B3606B3;
+	Sat, 19 Dec 2026 09:43:47 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id E14371A6
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 373D140087
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:42 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id DEFF6606BB
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id U7fm5s-StQRS for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:43:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 0816D400B7
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id q0xhZ7cP0_NE for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:43:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C6D8A6069E
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
+ client-ip=2a00:1450:4864:20::42d; helo=mail-wr1-x42d.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=wqsOY0YE
-Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
- [IPv6:2a00:1450:4864:20::42f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 0816D400B7
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:40 +0000 (UTC)
-Received: by mail-wr1-x42f.google.com with SMTP id
- ffacd0b85a97d-4eeeb4fbd5aso137119f8f.0
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:40 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=s7EHInEY
+Received: from mail-wr1-x42d.google.com (mail-wr1-x42d.google.com
+ [IPv6:2a00:1450:4864:20::42d])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id C6D8A6069E
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:44 +0000 (UTC)
+Received: by mail-wr1-x42d.google.com with SMTP id
+ ffacd0b85a97d-4ef558eee88so23518f8f.0
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797673419; x=1798278219;
+ d=linaro.org; s=google; t=1797673423; x=1798278223;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=95He+qVWF765f6xe+CpFJVDLtlaHDosvGV4tW9e0YPg=;
- b=wqsOY0YEgint2fxnlDuXiERVzuFAC9DkONZ1bNGE8v8pCHPMtA8+KafUhptfjQTzbK
- IzhtsYzBrPm3ekJHsbBHcWO7sX8iWlNRsWGx2yy9NaanRvzFP4DXvfpB4Xatkavki0S2
- /wJZY8ONY5AU6TB2E010Yzrlm0ET4wbjydGbKCwxBWL4hp1CFEgYUxpMGIcfDI8VrIws
- bTatJPsqhE/j8wlxlVxnVLRE7v92HwRhy+CxCXD+/Jl1F3PabSp3S9q9QiRCo7VKoZqs
- yiaywblt7drdMz46MMBWsIrAtm4sjyC02vPSJSq2S+yWyht5pV8a5tsYuoqG2YFY8M7V
- tctg==
+ bh=HxX9HIt4bR6kADelckgX6PcJjOZgkgXmy6ufnnQJwOI=;
+ b=s7EHInEYyRmxNvsQBJEJ6kDMKp/T0t6qiPdH7ntQWTGkN33wgkNOzKwbguQwDG8sqH
+ g8j7WDPwRkZmkJps02N/+j3waFCyObY76PC9a9KhnMKaRg8MA2cxWIfDDL8roHsSq+yt
+ 8xuJV9x9DXJoRwV7hEOKfW8d0WJhK0u05ek7ci1zY2L6e76UXtnIlDWzo3W9pWj5Olzm
+ Ih4u9O8ryDau5qDcxMYvMEtZiY3aCvKSHmXo2ouAw56eGPbD3kr/yZXL2MxKCCl5KDIt
+ 85E+ODfKsdgTbCpcCO23tX8zuelnznrB7bIHsEMhXZHSW4kqN1ezPWd21jb10Q4oYfkn
+ aOGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797673419; x=1798278219;
+ d=1e100.net; s=20260707; t=1797673423; x=1798278223;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=95He+qVWF765f6xe+CpFJVDLtlaHDosvGV4tW9e0YPg=;
- b=YjZpXagQEbAN5K65PTLqFy8pi8g6DRviYDvSX7xgTnj4h0pvKsE6/UTm1gIN6smv/P
- x5fMvy6Qe8rAe+aIxaagSAWO4rSDTVE2OuwbjLIH5GHFVNwshlRv00pzN1i4UtAE7Zsk
- ZDpLweyElEmTh+l8BxBLNVOX0+o2J4hYV+hNt0ohvh5qNzQ1MSSG4uGwZu79a5fE/rH9
- D7idD/5TkG0t9xf5duuQRsjmrESjcARO/uacju5ohzj5zWbywVU/5QxDxAoaDrcMl3/e
- Jq2mqySCTU6hC/S7r5hRudsaQle8GUjfpanaHiA5fBARapdOGff3kgsOCxSdO0QLDNBw
- AsTg==
+ bh=HxX9HIt4bR6kADelckgX6PcJjOZgkgXmy6ufnnQJwOI=;
+ b=dqp4D/68taGtG7MMsOgO7cQfEFklYM/Th1EeEAZ/PsjZoo2xUj8+x3MmMVEnZq/2NA
+ 3GGkRW00vKU99PZfFBHwCVwnUaug8mcm05k1HTfXvbKGFlYspT4fd2Ls44nqj37haZl7
+ O2SrT8NyJf+/ikdTejBsyrFA6NROSW7hjoKwPFinUR7AwQA2/AiiEU0XdRn4PiMlLMRC
+ 7AdZ4ovrloCLs4iUZ6mXKaYnoKSln/1Il08vGKUtT1GsGHlfBul9SFtjbQro38snFSBS
+ AiMDMJPprA8GY9nGYTL0qUl8pBY+Lj4IT2mHN/FM8Ms9H1QA9hwx0f2ZVhp73wZTU0lj
+ 7mcA==
 X-Forwarded-Encrypted: i=1;
- AL+hErHW8xkO5gwLlbvImuD59zVGzPFj1TNfv8AHfCauNbz1ha98yJby6sG14uuwH3f8Pa6OIGblI+Y=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHTSvKhxU/9WQ/dU4j9PzazsQcgCDmNlkf6bzePUtmaNF4bugLY
- klm/fcxtBbORATF2gUF+kfneofqjDhfyMezaYRUSMY0rBFa91yIryVN3KL4JfH5tpMGMapWHxFj
- oQFAm7KQ=
-X-Gm-Gg: AZFdTZfliN9bbQmwboKk8qwxrPrsYNqKR9wZ9u2dU3MRMCPD5oFRClCMkj3vHwaS/WY
- xe+WviM3Xr4c7OeQkpVtXlz/Sq1hcV664T2LA+44J0kf22PFt3fIAmx3A51Y3s7qApNdfH2KbIe
- U8YKdqhDTwjsjrU0sfM2A869wL8fT9h1lGxEZwVo578b02CZx3iasbYlgJV2xXvn6mhtVEE3YVp
- 9IaYlmNbZZCHX2h1lWAijQ4m4Bw0lTF3fHO/p2OtJ+vIDc2f+QA64tYdablfnBZ/R+RRy6SQI8K
- KX+3aawxWZUPTeixwHoa5bhW3SBqRuvdLzwduSP1VHNNs6CVyJXIZ3wpmvyg8xP3q5ZhSWMqR7k
- qmfgBy8d0QqO67+I4zMKgjZAPIabVmEF44aATfYPInhOaL5IriM/1aGvSiOfnIO/WVmfGsZMK0N
- AbA4I7HiTi57BFk22hMz6jtdX9lT+YQhICimfxbEhQfgwM1ruFsmjcw4OjshRp2K8P7CkcMVnDC
- O7m51ExuEww9CF1eCWd42z7hu2goMsfGlcaU+Nqjz9S95WpBCFZRZQU8yHtlV1Fn+udUs3gnSp+
- mrFfBZz/5XufmngqvFoKjnJ6hJCfT6grBq4+AHYUR45s23q7D7NeH6nVONCmPHJjwKMes4YFcLc
- gmHgE7VX6V0zBLroY/A5XdoF5YUI3juyyl1Hwh4SxvrUIC/3xQQJfxM+nanzPkZGh/PnyOAPeBs
- wMOR7AxzPw9Zt8elFsKXNg9Kbs4SjH1QMbFeZVTiMTOKfn5DTvVOkQjPWfcBc9Gw7JDjktnqVZD
- rkO4UwpLfeL9moqLS/OHmg+53+8qHrIKM8IF++BsmQXZzd+33HN5M7QvaaZdzaDkxaEZAe21kEI
- u/WP4v1XrCB9fD0IxYO+Kt6F36AAihi9zQ9Ykvpu0EJt8c8+rQM0A1436+k6M0zUTk3DIcfE8/d
- PvqdtKpo+j2COWKd7Dlb/uEUwd2/+/eM+A+qO3+SASCXMyMYc1JuVTaLcbnZySHMyXn42KaUaC5
- FRpL85Gp0wNQ==
-X-Received: by 2002:a05:6000:178a:b0:4e2:b959:d45 with SMTP id
- ffacd0b85a97d-4eee3c8d27amr1931418f8f.29.1797673418941; 
- Sat, 19 Dec 2026 01:43:38 -0800 (PST)
+ AL+hErGRjCmeUvBfvJNAftPVrK5wb3gOm0mvO30O/unE7rX717MHoptYtN24DTZtuMQQzrKFVKpyVCU=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFqZsJTmVQCYdBxAEliNKOZouwLariUD9xitD1ws3wwB+GigeJs
+ fCM3TiN+snC6lGGLuotVF4r682S790YtfKFlmpi4j83bnBUufvAihY90dNS7Me0Q+W4=
+X-Gm-Gg: AZFdTZfBQuBoAoR5LddMEhAuMHWwwfGNMg5BKLGFPQpHEnrmS1xAVDPYEi4AfZpZddl
+ 4MQq6Z5l9nHz36PBNDv7coEGEp/CSszkRnKKJfRhPP+40i5C+x85FLL1S4MQIjumBrtfCvK71iZ
+ feUcG3HHo7YnPQ03fBkptqx6F2R3w6fmlJHW72HQTCXNeM4MuuaYUNyEPoxJvx3aG7KLJu6LKu4
+ o5TGBd7M/luNEjzZtrLhpDnir33T56NMPZ1bFH64hUA4sPCvSAmcUftIQ0Yfcd4N5Q8H8Xc7QYN
+ VEgKcpx4gpOTPH45FPJv/0p78tQWbMwZMnikRrUD7IDhy+CKDe6BeHl/HxwPwxt3Ej7r/G+4rfs
+ EQ5QH8TxDRyntDjGtKc9SU1Mxw87oPUdp781lDS17rM6MPN/gK6YY4qmU/NEoZZ1WiuVDU4/qmT
+ UZ4KGXjKUmBFUNGT7JR6GXKND1mmA9PYVW4BN6FpzWt2zne9bP1yoKHXFB99WsRS/TG7B91BK33
+ T556QXigeIX+NcP3W5Ak0yvZhFxawpcFXZstl04HpgxzEo7LGcG/8Uge7Oj5+ZgN0sDDmUY0AZM
+ VV0rtruGGAuVvepdaigeem3TkyL8oWukov6YT0A5JmtymthOSnCIgbLwuFvi3YNobYlDcauYLJs
+ VUj2j89WFYwAr8M1xRufW/eH/NLZXKdLe8abcDHFNBW9m5JS2vMrPpmERArGABvyqilUQmbSbah
+ db4Mu2WilDbYRgjReQ6oGDK59mzSrhB3moiDwZVUy3aqVDk3qTy40Z43cUn8GlWpS+qtMAsGmb7
+ lKMI0ANZkhJPxxKKlIyDLixevv0tGv1IZpQdugYbSZHczbRSiASJWRgoeQ7Hn96g1Q/Vy8VSWGM
+ WFw/Xy6epYD37P9cSot0gCPGpQeCTueBCs8fR+ToUX8VBcIOQVLs4vhfBy/XH1wjjcOo1Yu7BPC
+ OkyK8ZsnNrUwQ0VZlCeyOEIYB2LoEPRnXy2dnOxx4dWWxOP+1IsQ6KU1r8ON4fIdtmhtWOaq7Z2
+ Fm+GF9FMNfzg==
+X-Received: by 2002:a05:6000:2504:b0:4df:487:a850 with SMTP id
+ ffacd0b85a97d-4eef52965c0mr1438026f8f.16.1797673422723; 
+ Sat, 19 Dec 2026 01:43:42 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.38
+ ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.41
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 01:43:38 -0800 (PST)
+ Sat, 19 Dec 2026 01:43:42 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  u-boot@lists.u-boot-project.org
-Subject: [PATCH 13/22] efi_loader: Move the PSCI implementation of
- ResetSystem()
-Date: Sat, 19 Dec 2026 11:40:58 +0200
-Message-ID: <20261219094219.1582403-14-ilias.apalodimas@linaro.org>
+Subject: [PATCH 14/22] arm: bcm283x: Move the watchdog reset to its own file
+Date: Sat, 19 Dec 2026 11:40:59 +0200
+Message-ID: <20261219094219.1582403-15-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
@@ -169,205 +169,153 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Continue moving runtime services to their own self contained .o.
+__reset_cpu() only needs the watchdog registers it is passed. Move it to
+arch/arm/mach-bcm283x/reset_cpu.c as bcm283x_reset_cpu(), a name that
+cannot clash with other reset_cpu() helpers, together with the timeout
+values it uses, and declare it in asm/arch/wdog.h.
 
-Move efi_reset_system() for PSCI to
-lib/efi_loader/runtime/efi_reset_psci.c, together with psci_method.
-
-invoke_psci_fn() and the SMCCC calls are used by the PSCI driver as
-well and don't need the special annotations anymore.
-Keep the implementation in U-Boot proper and compile it a
-second time from efi_rt.o
+The EFI runtime will build arch/arm/mach-bcm283x/reset_cpu.c a second
+time, as code which must not call into U-Boot proper.
 
 Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- arch/arm/cpu/armv7/smccc-call.S         |  4 ----
- arch/arm/cpu/armv8/smccc-call.S         |  4 ----
- drivers/firmware/psci.c                 | 25 +++++---------------
- drivers/firmware/psci_call.c            |  9 +------
- lib/efi_loader/runtime/Makefile         | 18 +++++++++++++-
- lib/efi_loader/runtime/efi_reset_psci.c | 31 +++++++++++++++++++++++++
- 6 files changed, 55 insertions(+), 36 deletions(-)
- create mode 100644 lib/efi_loader/runtime/efi_reset_psci.c
+ arch/arm/mach-bcm283x/Makefile            |  2 +-
+ arch/arm/mach-bcm283x/include/mach/wdog.h |  2 ++
+ arch/arm/mach-bcm283x/reset.c             | 29 +++-----------------
+ arch/arm/mach-bcm283x/reset_cpu.c         | 33 +++++++++++++++++++++++
+ 4 files changed, 39 insertions(+), 27 deletions(-)
+ create mode 100644 arch/arm/mach-bcm283x/reset_cpu.c
 
-diff --git a/arch/arm/cpu/armv7/smccc-call.S b/arch/arm/cpu/armv7/smccc-call.S
-index f70728f2c4af..0d8b59eb6b99 100644
---- a/arch/arm/cpu/armv7/smccc-call.S
-+++ b/arch/arm/cpu/armv7/smccc-call.S
-@@ -7,10 +7,6 @@
- #include <asm/opcodes-sec.h>
- #include <asm/opcodes-virt.h>
+diff --git a/arch/arm/mach-bcm283x/Makefile b/arch/arm/mach-bcm283x/Makefile
+index 38e320307d9a..1616968774e3 100644
+--- a/arch/arm/mach-bcm283x/Makefile
++++ b/arch/arm/mach-bcm283x/Makefile
+@@ -3,7 +3,7 @@
+ # (C) Copyright 2012 Stephen Warren
  
--#ifdef CONFIG_EFI_LOADER
--	.section	.text.efi_runtime
--#endif
--
- #define UNWIND(x...)
- 	/*
- 	 * Wrap c macros in asm macros to delay expansion until after the
-diff --git a/arch/arm/cpu/armv8/smccc-call.S b/arch/arm/cpu/armv8/smccc-call.S
-index 05fcf8ffc70c..a917209c71ce 100644
---- a/arch/arm/cpu/armv8/smccc-call.S
-+++ b/arch/arm/cpu/armv8/smccc-call.S
-@@ -10,10 +10,6 @@
- #include <linux/arm-smccc.h>
- #include <generated/asm-offsets.h>
+ obj-$(CONFIG_BCM2835) += lowlevel_init.o
+-obj-y	+= init.o reset.o mbox.o msg.o phys2bus.o
++obj-y	+= init.o reset.o reset_cpu.o mbox.o msg.o phys2bus.o
  
--#ifdef CONFIG_EFI_LOADER
--	.section	.text.efi_runtime
--#endif
--
- 	.macro SMCCC instr
- 	.cfi_startproc
- 	\instr	#0
-diff --git a/drivers/firmware/psci.c b/drivers/firmware/psci.c
-index ca4f431195d0..d1963bb62424 100644
---- a/drivers/firmware/psci.c
-+++ b/drivers/firmware/psci.c
-@@ -38,9 +38,12 @@
- #define PSCI_FN_NATIVE(version, name)	PSCI_##version##_FN_##name
+ ifeq ($(CONFIG_GENERATE_ACPI_TABLE),y)
+ obj-$(CONFIG_BCM2711) += bcm2711_acpi.o
+diff --git a/arch/arm/mach-bcm283x/include/mach/wdog.h b/arch/arm/mach-bcm283x/include/mach/wdog.h
+index b95056067493..3e802a9641db 100644
+--- a/arch/arm/mach-bcm283x/include/mach/wdog.h
++++ b/arch/arm/mach-bcm283x/include/mach/wdog.h
+@@ -24,4 +24,6 @@ struct bcm2835_wdog_regs {
+ 
+ #define BCM2835_WDOG_WDOG_TIMEOUT_MASK		0x0000ffff
+ 
++void bcm283x_reset_cpu(struct bcm2835_wdog_regs *wdog_regs, ulong ticks);
++
  #endif
+diff --git a/arch/arm/mach-bcm283x/reset.c b/arch/arm/mach-bcm283x/reset.c
+index 1dc7ce50d1d3..452dcb21b277 100644
+--- a/arch/arm/mach-bcm283x/reset.c
++++ b/arch/arm/mach-bcm283x/reset.c
+@@ -13,8 +13,6 @@
+ #include <asm/arch/wdog.h>
+ #include <efi_loader.h>
  
--#if CONFIG_IS_ENABLED(EFI_LOADER)
--int __efi_runtime_data psci_method;
--#else
-+/*
-+ * When the EFI runtime resets via PSCI, psci_method is defined in
-+ * lib/efi_loader/runtime/efi_reset_psci.c so it remains available after
-+ * ExitBootServices().
-+ */
-+#if !(CONFIG_IS_ENABLED(EFI_LOADER) && IS_ENABLED(CONFIG_PSCI_RESET))
- int psci_method __section(".data");
- #endif
- 
-@@ -226,22 +229,6 @@ efi_status_t efi_reset_system_init(void)
- 	do_psci_probe();
- 	return EFI_SUCCESS;
- }
+-#define RESET_TIMEOUT 10
 -
--void __efi_runtime EFIAPI efi_reset_system(enum efi_reset_type reset_type,
--					   efi_status_t reset_status,
--					   unsigned long data_size,
--					   void *reset_data)
--{
--	if (reset_type == EFI_RESET_COLD ||
--	    reset_type == EFI_RESET_WARM ||
--	    reset_type == EFI_RESET_PLATFORM_SPECIFIC) {
--		invoke_psci_fn(PSCI_0_2_FN_SYSTEM_RESET, 0, 0, 0);
--	} else if (reset_type == EFI_RESET_SHUTDOWN) {
--		invoke_psci_fn(PSCI_0_2_FN_SYSTEM_OFF, 0, 0, 0);
--	}
--	while (1)
--		;
--}
- #endif /* IS_ENABLED(CONFIG_EFI_LOADER) && IS_ENABLED(CONFIG_PSCI_RESET) */
- 
- #ifdef CONFIG_PSCI_RESET
-diff --git a/drivers/firmware/psci_call.c b/drivers/firmware/psci_call.c
-index 8c347a24fb41..c803fd2a17fb 100644
---- a/drivers/firmware/psci_call.c
-+++ b/drivers/firmware/psci_call.c
-@@ -8,22 +8,15 @@
-  * Copyright (C) 2015 ARM Limited
+ /*
+  * The Raspberry Pi firmware uses the RSTS register to know which partiton
+  * to boot from. The partiton value is spread into bits 0, 2, 4, 6, 8, 10.
+@@ -22,35 +20,14 @@
   */
+ #define BCM2835_WDOG_RSTS_RASPBERRYPI_HALT	0x555
  
--#include <efi_loader.h>
- #include <linux/arm-smccc.h>
- #include <linux/psci.h>
+-/* max ticks timeout */
+-#define BCM2835_WDOG_MAX_TIMEOUT	0x000fffff
+-
+ __efi_runtime_data struct bcm2835_wdog_regs *wdog_regs;
  
--unsigned long __efi_runtime invoke_psci_fn
-+unsigned long invoke_psci_fn
- 		(unsigned long function_id, unsigned long arg0,
- 		 unsigned long arg1, unsigned long arg2)
+-static void __efi_runtime
+-__reset_cpu(struct bcm2835_wdog_regs *wdog_regs, ulong ticks)
+-{
+-	uint32_t rstc, timeout;
+-
+-	if (ticks == 0)
+-		timeout = RESET_TIMEOUT;
+-	else
+-		timeout = ticks & BCM2835_WDOG_MAX_TIMEOUT;
+-
+-	rstc = readl(&wdog_regs->rstc);
+-	rstc &= ~BCM2835_WDOG_RSTC_WRCFG_MASK;
+-	rstc |= BCM2835_WDOG_RSTC_WRCFG_FULL_RESET;
+-
+-	writel(BCM2835_WDOG_PASSWORD | timeout, &wdog_regs->wdog);
+-	writel(BCM2835_WDOG_PASSWORD | rstc, &wdog_regs->rstc);
+-}
+-
+ void reset_cpu(void)
  {
- 	struct arm_smccc_res res;
+ 	struct bcm2835_wdog_regs *regs =
+ 		(struct bcm2835_wdog_regs *)BCM2835_WDOG_PHYSADDR;
  
--	/*
--	 * In the __efi_runtime we need to avoid the switch statement. In some
--	 * cases the compiler creates lookup tables to implement switch. These
--	 * tables are not correctly relocated when SetVirtualAddressMap is
--	 * called.
--	 */
- 	if (psci_method == PSCI_METHOD_SMC)
- 		arm_smccc_smc(function_id, arg0, arg1, arg2, 0, 0, 0, 0, &res);
- 	else if (psci_method == PSCI_METHOD_HVC)
-diff --git a/lib/efi_loader/runtime/Makefile b/lib/efi_loader/runtime/Makefile
-index 6e0c0d393bd2..bf6b9374797c 100644
---- a/lib/efi_loader/runtime/Makefile
-+++ b/lib/efi_loader/runtime/Makefile
-@@ -15,13 +15,19 @@ rt-y += efi_variable.o
- endif
- rt-$(CONFIG_EFI_DEBUG_SUPPORT) += efi_debug_support.o
+-	__reset_cpu(regs, 0);
++	bcm283x_reset_cpu(regs, 0);
+ }
  
-+# Platform implementations of ResetSystem()
-+ifeq ($(CONFIG_ARM_PSCI_FW)$(CONFIG_PSCI_RESET),yy)
-+rt-y += efi_reset_psci.o armv8-smccc-call.o firmware-psci_call.o
-+endif
-+
- # Sources U-Boot proper builds as well, built a second time for the runtime
- rt-y += lib-crc32.o
- rt-y += lib-u16_string.o
+ #ifdef CONFIG_EFI_LOADER
+@@ -65,7 +42,7 @@ void __efi_runtime EFIAPI efi_reset_system(
+ 	if (reset_type == EFI_RESET_COLD ||
+ 	    reset_type == EFI_RESET_WARM ||
+ 	    reset_type == EFI_RESET_PLATFORM_SPECIFIC) {
+-		__reset_cpu(wdog_regs, 0);
++		bcm283x_reset_cpu(wdog_regs, 0);
+ 	} else if (reset_type == EFI_RESET_SHUTDOWN) {
+ 		/*
+ 		 * We set the watchdog hard reset bit here to distinguish this reset
+@@ -76,7 +53,7 @@ void __efi_runtime EFIAPI efi_reset_system(
+ 		val |= BCM2835_WDOG_PASSWORD;
+ 		val |= BCM2835_WDOG_RSTS_RASPBERRYPI_HALT;
+ 		writel(val, &wdog_regs->rsts);
+-		__reset_cpu(wdog_regs, 0);
++		bcm283x_reset_cpu(wdog_regs, 0);
+ 	}
  
- # Symbols U-Boot proper defines as well are made local to efi_rt.o, so they
- # do not clash with it
--efi-rt-local := crc32 crc32_no_comp u16_strncmp u16_strnlen
-+efi-rt-local := crc32 crc32_no_comp u16_strncmp u16_strnlen invoke_psci_fn \
-+		__arm_smccc_smc __arm_smccc_hvc
- 
- CFLAGS_efi_boottime.o += \
-   -DFW_VERSION="0x$(VERSION)" \
-@@ -54,5 +60,15 @@ targets += $(rt-y)
- $(obj)/lib-%.o: $(srctree)/lib/%.c FORCE
- 	$(call if_changed_rule,cc_o_c)
- 
-+# arch/arm/cpu/armv8/<name>.S built with the flags of the runtime as
-+# armv8-<name>.o
-+$(obj)/armv8-%.o: $(srctree)/arch/arm/cpu/armv8/%.S FORCE
-+	$(call if_changed_rule,as_o_S)
-+
-+# drivers/firmware/<name>.c built with the flags of the runtime as
-+# firmware-<name>.o
-+$(obj)/firmware-%.o: $(srctree)/drivers/firmware/%.c FORCE
-+	$(call if_changed_rule,cc_o_c)
-+
- $(obj)/efi_rt.o: $(addprefix $(obj)/,$(rt-y)) FORCE
- 	$(call if_changed,efi_rt)
-diff --git a/lib/efi_loader/runtime/efi_reset_psci.c b/lib/efi_loader/runtime/efi_reset_psci.c
+ 	while (1) { }
+diff --git a/arch/arm/mach-bcm283x/reset_cpu.c b/arch/arm/mach-bcm283x/reset_cpu.c
 new file mode 100644
-index 000000000000..c4a16cb973fb
+index 000000000000..9c1e19d103eb
 --- /dev/null
-+++ b/lib/efi_loader/runtime/efi_reset_psci.c
-@@ -0,0 +1,31 @@
-+// SPDX-License-Identifier: GPL-2.0+
++++ b/arch/arm/mach-bcm283x/reset_cpu.c
+@@ -0,0 +1,33 @@
++// SPDX-License-Identifier: GPL-2.0
 +/*
-+ * EFI ResetSystem() runtime service via PSCI
++ * Watchdog reset of BCM283x SoCs, used by reset_cpu() and the EFI runtime
 + *
-+ * Copyright (C) 2017 Masahiro Yamada <yamada.masahiro@socionext.com>
-+ *
-+ * Based on drivers/firmware/psci.c from Linux:
-+ * Copyright (C) 2015 ARM Limited
++ * (C) Copyright 2012 Stephen Warren
 + */
 +
 +#include <efi_loader.h>
-+#include <linux/arm-smccc.h>
-+#include <linux/psci.h>
++#include <asm/io.h>
++#include <asm/arch/wdog.h>
 +
-+/* Set by the PSCI driver in drivers/firmware/psci.c */
-+int psci_method;
++#define RESET_TIMEOUT 10
 +
-+void EFIAPI efi_reset_system(enum efi_reset_type reset_type,
-+			     efi_status_t reset_status,
-+			     unsigned long data_size, void *reset_data)
++/* max ticks timeout */
++#define BCM2835_WDOG_MAX_TIMEOUT	0x000fffff
++
++void __efi_runtime bcm283x_reset_cpu(struct bcm2835_wdog_regs *wdog_regs,
++				       ulong ticks)
 +{
-+	if (reset_type == EFI_RESET_COLD ||
-+	    reset_type == EFI_RESET_WARM ||
-+	    reset_type == EFI_RESET_PLATFORM_SPECIFIC) {
-+		invoke_psci_fn(PSCI_0_2_FN_SYSTEM_RESET, 0, 0, 0);
-+	} else if (reset_type == EFI_RESET_SHUTDOWN) {
-+		invoke_psci_fn(PSCI_0_2_FN_SYSTEM_OFF, 0, 0, 0);
-+	}
-+	while (1)
-+		;
++	uint32_t rstc, timeout;
++
++	if (ticks == 0)
++		timeout = RESET_TIMEOUT;
++	else
++		timeout = ticks & BCM2835_WDOG_MAX_TIMEOUT;
++
++	rstc = readl(&wdog_regs->rstc);
++	rstc &= ~BCM2835_WDOG_RSTC_WRCFG_MASK;
++	rstc |= BCM2835_WDOG_RSTC_WRCFG_FULL_RESET;
++
++	writel(BCM2835_WDOG_PASSWORD | timeout, &wdog_regs->wdog);
++	writel(BCM2835_WDOG_PASSWORD | rstc, &wdog_regs->rstc);
 +}
 -- 
 2.53.0
