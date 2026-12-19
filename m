@@ -2,152 +2,163 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED524606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:50:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8A6F606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:57:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vO6e97kz;
-	dkim=pass (1024-bit key) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=eDzvQr2t
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KCCBUX6T;
+	dkim=pass (2048-bit key) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256 header.s=google header.b=g9qsdk+D
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id CB6CA60707;
-	Sat, 19 Dec 2026 14:50:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id E574960674;
+	Sat, 19 Dec 2026 14:57:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TVUWLrwGoXmH; Sat, 19 Dec 2026 14:50:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 32A5160714
+ id 0Wl_nknzzUMU; Sat, 19 Dec 2026 14:57:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 20E7A60662
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797691856;
-	b=W0F5Xyonc2GD6be3cU7LIRI7RpM4VAsR6J9sLS+WDSUmRewNpK7y218Bzg5SdbS/vrBz
-	 kXN795//5jlhciMJOIVWqRi1f7N8pYSArgMNj40lBHX1S1jb8YLI0e6HkHPule77wd1Gp
-	 DefwTN82fKpJ24XMjgYKAq347WE1R36kl2LhIsw/cDIsS/pAneSuyjYlCxkrQuiy0lj84
-	 QKhBhnWGofmTpMGDwgzHhc2hedD/msWVi5PiYIpV7L0z0M0PAvzRHH65zNdLI4RT3FaNr
-	 VeY79gTxDkuYW0/fTUMzwCu754Fzr4hzoudhq9dJOUW76TS4i2hLUmUyE2dhPe5LH5Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797692236;
+	b=R+rlm5N35oNuQCGliqEl2HkUVY7azJht2/EW5blk70tCyPYFS2A6xnE2UWcphiaDMhXt
+	 n0sNEj4uC+me4eiymO+2tGVp9PBCH7rs172I/gDROKhq5Um6idcvMoC81vN1igVptIM2j
+	 GWkVnqVK0JT89s4xcc8t7meqQnVOvmPXYbccRMyvyQjoIB4l4gBccQrYbRRseXYEeZJ24
+	 yGgupCiMlUnAM0QZ/gJuf7qJNg9mHlZlFlw/yo0RlMQYV9XkBlANRWnQ1//VkK4YXm1DE
+	 JNoEQ0k8LQzaYazr9yFFJA+tgAfsXzCWKdJsT1MXldihAW4jo+7jxvkc7Fb206JpbIw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797691856;
+	c=relaxed/relaxed; t=1797692236;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=eOMN/2wCI4eqwPkvseO58CxqGRHhTfDcle5nU8N8wgQ=;
-	b=W+y9hCzWmij2/naHtzjQty1JW0Pi42ozqovOgg25fb87Ny5dub4W1tVAosEKA+Bi2cz0
-	 qno1PRai9JFv8S1rfwJSa/C9cjSthRxCnjkY3bCNx5qynHZSZlmaxv8pmXVhb+K+I9FsV
-	 SGqYp7xubVmMAxYxbtlW5uXbZ6FCl8JjxmYBhLKDNhtPbCHa689dYAqi4ImWTO4lrfQlv
-	 AnUFshhfMHgDPZWaKyQvKUBKcPKnqt9Zb4N9YbuSbvMeOXTgIRJ/yEqabm90uW1ncVVVD
-	 CjoaL7fadSLz0sCit2DgFkrAani+WmGP2k1EBkUsU3/Otjp0iJy7G5cWhRTOs+1H2wg==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=ur9lbLRxrVN+pJgu6h88dUIbhhtCeghJAxXJoyRywXk=;
+	b=X52/gRxXpNr0RWZuoeq7jn3RmExTde/iJ0d45upECU7TWXjvGB1VSDotbqmiwjIVcSkc
+	 sm1mx3xYSxFfLRn8bxjHhOIfCUOfBinoWXckNDbv5qGWIhxEvExx/HwSgmzUbUcvfO4Wr
+	 XlSbqVjvOEfQmzdR6jX/YNBanLrVmaQhhb8yuAiFyRNuQrQPpo52kcgmkzMzFh5wFhq/6
+	 nxZDt3PYUiDuX3SHSp9OSUqMS/UqOMyxELrHWhnFbSF22iGSomFrOo0HoZSSU1Ai01D3h
+	 vlbeMSg4YUqwGY7WqTe2d1oUJwcXe6msg6DnFmaobH+MM/IedQAZTazicP2Kad1hwhA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=konsulko.com;
-	dkim=pass header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=eDzvQr2t;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797691856;
-	bh=eOMN/2wCI4eqwPkvseO58CxqGRHhTfDcle5nU8N8wgQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797692236;
+	bh=ur9lbLRxrVN+pJgu6h88dUIbhhtCeghJAxXJoyRywXk=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=vO6e97kz5kw4t0ZRE+9o+uZ+99WK+SuXxTK4ez7YFGCapPmCRMy01ehEyNnmzsWi6
-	 w6jmZhZHyXAOIUEeW31/4MdZvGTdQv7NWA8pHuRbRuN6lotO5P5ZKQ+4q5sE+qsLDP
-	 4YbR4n8EHE4LaCaktzBkSl9ZPr8s/xIQ3Qj29H8ZXW0Oa60yczIdQ/1DZ0xIccRdXz
-	 x15k3Et5sJba1nn4t3WxAAygtUxIZME4tOIU1e1FwdP4MYX9tM++yh3Sc6GjyG9Wtr
-	 0LLsGJaiK+ePVJbvnwOfqNpCIDvVtyW3/qYCa4gLLxDswpNCQ9+BP6PCTOOTZgIwfJ
-	 kRX1y0GYM+Uew==
+	b=KCCBUX6T3uupuKdU2oO2mZZKdIxfpljpPhKyeLrE7IOy+2wHyIAlYKz92IbZDHf9X
+	 32JF42bk2xeSwFZko9SUuLmWi4T715IrNRhC/GrIhkcLDQMC9T79GMIB07A4C8RR67
+	 H49eDHUI9XqJrV2LtbpPE4nQhQ7Dwfme3njfFnx3VbDl47KCSWReSklcZSsMIwrlaC
+	 gdMREdJ5MiksH5LWJxZaCpX8IXLGet2iUUZmN/bP4RIQG6vs9D5mCXz/9Tog4BZJvm
+	 vG9+iEed7PYqG65XphbgUqjjRSTAq7uXoHejEhTPbuIuF+Lh/1A7L76jOh3kwR1gQi
+	 lHyDtO2HDPFWA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 32A5160714;
-	Sat, 19 Dec 2026 14:50:56 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id D5B1D6C
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:50:40 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 20E7A60662;
+	Sat, 19 Dec 2026 14:57:16 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id CA5D7E4E
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:46:12 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BBA0D60667
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:50:40 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B0C108222D
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:46:12 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7XhtlKIev842 for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 14:50:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org E215260662
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::230"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id dEZVntUYshSM for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 14:46:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 958388222E
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::433"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::230; helo=mail-oi1-x230.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=eDzvQr2t
-Received: from mail-oi1-x230.google.com (mail-oi1-x230.google.com
- [IPv6:2607:f8b0:4864:20::230])
- by smtp3.osuosl.org (Postfix) with ESMTPS id E215260662
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:50:39 +0000 (UTC)
-Received: by mail-oi1-x230.google.com with SMTP id
- 5614622812f47-4e4a4d77e5bso992672b6e.0
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 06:50:39 -0800 (PST)
+ client-ip=2a00:1450:4864:20::433; helo=mail-wr1-x433.google.com;
+ envelope-from=claudiu.beznea@tuxon.dev; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=tuxon.dev
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=tuxon.dev header.i=@tuxon.dev header.a=rsa-sha256
+ header.s=google header.b=g9qsdk+D
+Received: from mail-wr1-x433.google.com (mail-wr1-x433.google.com
+ [IPv6:2a00:1450:4864:20::433])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 958388222E
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 14:46:11 +0000 (UTC)
+Received: by mail-wr1-x433.google.com with SMTP id
+ ffacd0b85a97d-4cf418d85bbso1849137f8f.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 06:46:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797691838; x=1798296638;
+ d=tuxon.dev; s=google; t=1797691569; x=1798296369;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=eOMN/2wCI4eqwPkvseO58CxqGRHhTfDcle5nU8N8wgQ=;
- b=eDzvQr2tBDSq6AyS495m31UHHIsYbw0L9u2qkNLS0dMjDOUy62ZpNdqlz3ywFWapeR
- sS9wl04XAAY+E2YGIbl6wjiF3++jagLHbryuEZTnxCN548R/AKgPt2AwIdNAl9LReDqt
- xLZPMO23wDBp29hbPJkbbzyO/QON/oDF/XqVU=
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=ur9lbLRxrVN+pJgu6h88dUIbhhtCeghJAxXJoyRywXk=;
+ b=g9qsdk+DZYE5CyGq2LifROnpS4607Tu5qscfm80ZSFfBUdAxVjjVsRLHR3RO1UDtkI
+ yohX/U4hv25WE+JZQCJl3LXtZogfkEK8FH1XDJjdOaz7eKpbd6PezhcmiFlN/L8o8a1A
+ ejNW/45sc3eGIMyCWX8+qYWrvN985tXct3n9VfM7hpBnjjNNmsD8MY7UME7ZfS6UmOQd
+ Alq9XsTZ4QvM8/wypOSVU9XnmuEa1jA8tsX8gh9Z9kTxxV/hR8s5QICGbWSuoMtG8KvL
+ Y7xOaXm1xl0MFo1NG+pzaco7D5CdfdZCnszALnrnzqccy9CssDNv9QxMGeawRv3iEm3s
+ i2yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797691838; x=1798296638;
- h=content-transfer-encoding:content-type:mime-version:date:message-id
- :subject:references:in-reply-to:cc:to:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=eOMN/2wCI4eqwPkvseO58CxqGRHhTfDcle5nU8N8wgQ=;
- b=se64HAjTjAzHPLi+d1vDBl0cWFQpOa5hBVKXURqQwOQNxZfDV+MgBBtm1PFe6ZV2gA
- nq1LgpzJmD0plT8JpZN5A9W+8LVMnL+ZxGgk4xpa+Y2cQFx+ymIWdZqvRzhrioJrXQQU
- qxYqolDOMR5kpl0uG6trbmUhuaq51eBbN3fHQJurhEOsPlPPakQ8hCP40Kdn9k/SvfYp
- XZTq56SqYRE1dBiBWy9N2j6QycDJIpJAHJ+q049DkiNqsgXA35IGi6jgzsvQpcadJmGH
- D6QVzsVCKKmGbRgWmwNOLWnza5UiMru8VwNzMezNIZtVgRYpkvYBbCTvmlReOqahJy5m
- ul/A==
-X-Gm-Message-State: AB4q+uE5A9wtcNxceIVj1pAnYE9sbMwUNm2Oad2kEWWULeQUMe0rBv9S
- xr3yRbykjHsqmSfFAsQTD+JOVP5kEyN+2J2crZmiHNPVLY7cqdU862qxQUhFajmkbYw=
-X-Gm-Gg: AZFdTZdMJhriFvHELwq+CG84g65ZogF0pk57Ku0qF//W+Qn+/h08e0SROf8TbXHzYj2
- Ijgs+9E3t/ribN0ZAbcZENapDt5vBanNw4KcPT0eZB/gObcCftGXKgiyFFuq1zBZfrizUNsEvb2
- LKQD4JcmJORm0qLPiYNPv1erNPl+BlcZOaAzpiz5mO0geibWsQ9DEOI24sFoRojpbZOQIbwGooE
- 0d0faapOVuXqcaEqMlQMU94jsPdKPbFQCCaH1a+aRZcEHU+IJHC0259Sfz+LzQGJ0tFp5lFHU0s
- uaTeN/oeqZRrqMEdyWDuwnTFl08jX1PHESLs7PMfL/x/Q6JhM6D2GF8xdZ/8knzUJMRrjmDauOd
- dYZrgufIqN50A1YVDV4XzbiBqxrW261uxHj4nUe1Wl11rzzvBLVngAfez5oToXs8uy5mCgPPtu+
- iO3Uvv7K50NIKT+EOVh/DQoUpBJpxr0d+ISnHedAgcuUN3ylb8ZfwuAjIIRkx0Fubp9yvaSTJP0
- UU882IQZHFfAXXQeE+WvImK5lPyblYRhCI6+5afFTQWjICasJ53EICVUmfdEjDmYIv9iQh+lfEK
- EFuMBrqn1MXTMi1Y9SIluRsONzgGP8jvWZBDc8BWY4PbvYUdbhjTIqfqr4MmsyOZSTI7kABfOJn
- 1euf9hY88xeFhxEEBuSS1Zshdy9mR3Ydz11UUrbPy3heZ0OQEglelHwu6AkcKAAPbE2VymtyAis
- 0DInXuEYaxGwkdDY6/VBjYC9B2+YGa0r1SIQZu
-X-Received: by 2002:a05:6808:23d6:b0:4b8:46e3:e221 with SMTP id
- 5614622812f47-585422c58d5mr1030976b6e.13.1797691838656; 
- Sat, 19 Dec 2026 06:50:38 -0800 (PST)
-Received: from [127.0.1.1] (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 5614622812f47-585664aad72sm1323205b6e.8.2026.12.19.06.50.37
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 06:50:38 -0800 (PST)
-From: Tom Rini <trini@konsulko.com>
-To: u-boot@lists.u-boot-project.org, Bart Van Assche <bvanassche@acm.org>
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Stanley Chu <yschu@nuvoton.com>, Jim Liu <JJLIU0@nuvoton.com>, 
- Jim Liu <jim.t90615@gmail.com>
-In-Reply-To: <20261128170217.3127962-1-bvanassche@acm.org>
-References: <20261128170217.3127962-1-bvanassche@acm.org>
-Subject: Re: [PATCH] arm: npcm7xx: Enable Cortex-A9 errata 845369 and
- 794072
-Message-Id: <179769183772.2134190.3206526268266113481.b4-ty@konsulko.com>
-Date: Sat, 19 Dec 2026 08:50:37 -0600
+ d=1e100.net; s=20260707; t=1797691569; x=1798296369;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=ur9lbLRxrVN+pJgu6h88dUIbhhtCeghJAxXJoyRywXk=;
+ b=HVxICvYp38n3Tlz5DDJYjkVKiakGceJOGkoQY0UZ5qt4DXnJCDq7MVXuR9JK+1Um5z
+ 9UPyat71cdA/XXyKjdAlUYOI1lSuD5MYFlECnGTBbm0REFOxTJVkHF/ds4pWMaI5/aU3
+ LRN+zlKhPOwLhfZVuZjryfSEGqNuZ+LsH1sstahxV1a6w7fi/Uns/RU26yvksICKl6ki
+ 4uV080sjJYGLyW9HISrahpeC7iTQrsfzDf9qKBK1AgUzbvpTTjykaBQUHPO/zgLpbmaS
+ flO4lQrAn5rvzjynNHM1ioZxOyGaifymeQzoAQGwX4bzvb62z+wXMYoOsRNmgYst1mkB
+ ieDA==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFRI0TBh81ZAYDu3fysOtVFZU3CB9q+sDAOmwXEku/AT8gJ6SIjHMqklLV7AdEtBKsY5TMHW8Q=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGwkeo3LQR+hx7FQzBU6Ge4ibvcsORmsf/xCYgYi/IarZC3mj3x
+ CP03Y25xCVPkUFQpOGzBc+TWDXxjcw1l6W7SjNsx72h2a4gpPdH/PXL5z34pKY7mTLo=
+X-Gm-Gg: AZFdTZct6Jff7AySAQ2/zoMz4decqw3h7FCMG1mGsAdcMP0cbuNTt4E7Yx3l05GTU+W
+ 1IkT5vTyihEVGV3D/H5cXC0LXVAdvFRoR08k+Y8I7fcdw0l1sI3pNiLTeJJwjzxlK8tZUiGSjJX
+ dM59pRGHdhkEkcZTZgwPx95ug3kdZ9xYiaAXgSA5iOooQ/QOtgvD4CLmsyn8MZ7IbofuppAHbMw
+ XD+s7cLVywFpCYQk3SmUIjbPeysZ+cyrb+QxySyXfYceRiYapjJjQvrE7i3mWd8sVznSC4rNe9+
+ rwIMXORVoEA4LqWTvpvMn/bo9hRB2R6OsvK0hm6EuGz3ndO3X7xpGgQpTru2pnPvrkkD432e6Hv
+ g4Nv/2GntDFBGfoMjahv8XNGhQ4zaD2IX+uJ6N62NGHuYvd//hT2lSAdTQbGd4FGr6HeYEOAKdw
+ v+rVYtq1TKofYXSVzJHxauNUbF/Gr8b4HanyFWyGPye//lyFVp29EO+lC6nFvUhSgxpldt6YApS
+ tAeXzzUMUs5QRK8+OStxmfk5xmOXlLp92sjxIgT9VcOVbYsUyjtdj3K1CR08oZaV2zC5Ad910Lq
+ 063oh6fpqCSuRYU8ZPf36RvcKZwxLaOpuNYqIeZcNf+P2FdiSKpn4vwLOfp2+LBX+dIkF77e1wv
+ Zf1A=
+X-Received: by 2002:a05:6000:2601:b0:4e8:f317:f845 with SMTP id
+ ffacd0b85a97d-4eee17f5840mr3274281f8f.23.1797691569261; 
+ Sat, 19 Dec 2026 06:46:09 -0800 (PST)
+Received: from [192.168.50.4] ([82.78.167.250])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4eee19e03e7sm4220832f8f.33.2026.12.19.06.46.07
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Sat, 19 Dec 2026 06:46:08 -0800 (PST)
+Message-ID: <59c63b89-259c-4bfe-94c3-7192b45a0975@tuxon.dev>
+Date: Sat, 19 Dec 2026 16:46:06 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 07/15] mmc: atmel-sdhci: include arch specific clk.h
+ only for AT91
+To: Eugen Hristev <ehristev@kernel.org>, Robert Marko <robert.marko@sartura.hr>
+Cc: trini@konsulko.com, lukma@nabladev.com, hs@nabladev.com,
+ peng.fan@nxp.com, jh80.chung@samsung.com, tanmay.kathpalia@altera.com,
+ jerome.forissier@arm.com, marek.vasut+usb@mailbox.org,
+ u-boot@lists.u-boot-project.org, luka.perkov@sartura.hr
+References: <20261211133730.975206-1-robert.marko@sartura.hr>
+ <20261211133730.975206-8-robert.marko@sartura.hr>
+ <2d1fac84-e07c-4656-8e3d-0a4542ceca3c@kernel.org>
+ <CA+HBbNHH5tz3BNqc=oP6EkqHjzaTDM9+x3e1tV0OyBHL2f6yKw@mail.gmail.com>
+ <CA+HBbNGxuU4_mvxJ1ipk9NqsOPyu_53x_v2XDC2SNNL_SU8onQ@mail.gmail.com>
+ <b8fd850f-337e-4eff-a2d8-ed60bfef139c@kernel.org>
+Content-Language: en-US
+From: claudiu beznea <claudiu.beznea@tuxon.dev>
+In-Reply-To: <b8fd850f-337e-4eff-a2d8-ed60bfef139c@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Sat, 19 Dec 2026 14:57:14 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -157,31 +168,78 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 28 Nov 2026 09:02:17 -0800, Bart Van Assche wrote:
 
-> Analysis of NPCM730 kernel crashes shows that ARM Cortex-A9 Erratum
-> 845369 applies to the NPCM730 SoC and the rest of the Cortex-A9 r4p1
-> NPCM7xx family, as does Erratum 794072.
+
+On 12/17/26 11:32, Eugen Hristev wrote:
+> On 12/15/26 13:12, Robert Marko wrote:
+>> On Tue, Dec 15, 2026 at 11:43 AM Robert Marko<robert.marko@sartura.hr> wrote:
+>>> On Mon, Dec 14, 2026 at 1:04 PM Eugen Hristev<ehristev@kernel.org> wrote:
+>>>> On 12/11/26 15:36, Robert Marko wrote:
+>>>>> Microchip LAN969x will not include any arch specific clk.h, so in order to
+>>>>> support it only include <asm/arch/clk.h> when AT91 is selected.
+>>>>>
+>>>>> Signed-off-by: Robert Marko<robert.marko@sartura.hr>
+>>>>> ---
+>>>>>
+>>>>> Changes in v2:
+>>>>> - Patch unchanged.
+>>>>>
+>>>>>   drivers/mmc/atmel_sdhci.c | 2 ++
+>>>>>   1 file changed, 2 insertions(+)
+>>>>>
+>>>>> diff --git a/drivers/mmc/atmel_sdhci.c b/drivers/mmc/atmel_sdhci.c
+>>>>> index f3a030ffde5..2b6d64d1425 100644
+>>>>> --- a/drivers/mmc/atmel_sdhci.c
+>>>>> +++ b/drivers/mmc/atmel_sdhci.c
+>>>>> @@ -8,7 +8,9 @@
+>>>>>   #include <dm.h>
+>>>>>   #include <malloc.h>
+>>>>>   #include <sdhci.h>
+>>>>> +#if IS_ENABLED(CONFIG_ARCH_AT91)
+>>>> This is weird.
+>>>> It is not recommended to include conditionally. The header should
+>>>> include conditional stuff inside , if AT91 or otherwise.
+>>>> if it's a dedicated at91 header it should maybe be under some a generic
+>>>> header, or it is a generic header , in which case it must not be
+>>>> included conditionally.
+>>> It is an AT91-dedicated header that is currently shipped under the
+>>> mach-at91 itself.
+>>> If you look at it, it's not meant to be shipped as a generic header as
+>>> it exports parts of
+>>> mach clock symbols, or helpers that are used for non DM support for AT91.
+>>>
+>>> So, I am open for ideas that would allow compiling on non AT91 machs.
+>> I guess we could ship an empty clk.h in mach-microchipsw but that
+>> seems like a bit of a waste.
+> That is one way yes.
 > 
-> Select CONFIG_ARM_ERRATA_845369 and CONFIG_ARM_ERRATA_794072 for
-> ARCH_NPCM7xx so cpu_init_cp15 sets bits 22 and 4 in the Cortex-A9 CP15
-> diagnostic control register (c15, c0, 1) on CPU 0 before enabling the
-> D-cache and the MMU:
+> Another way would be to get rid of the clk.h from this driver. clk.h
+> inside mach apparently is a hardware/platform specific implementation
+> that needs to be removed anyway.
+
+That would be perfect in case it is not needed. But maybe there are boards w/o 
+CONFIG_DM_MMC?
+
+> The SDHCI driver should not need any
+> platform specific, all mach specific should be derived from DT and
+> specific clocks should adhere to clk framework (and/or including CCF -
+> common clock framework).
 > 
-> [...]
+> I added Claudiu, maybe he has another opinion on this.
 
-Applied to u-boot/next, thanks!
+To me it looks that the header is needed for at91_get_periph_generated_clk() 
+called under CONFIG_DM_MMC. If so, I would just do something like:
 
-[1/1] arm: npcm7xx: Enable Cortex-A9 errata 845369 and 794072
-      commit: b93210ed5f54bd80c4f42c451731613526beb517
--- 
-Tom
++#ifndef CONFIG_DM_MMC
+#include <asm/arch/clk.h>
++#endif
 
-
+Thank you,
+Claudiu
