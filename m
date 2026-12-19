@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C408606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53D2C606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GhSFvGGy;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yAfdyodX
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QCWEpd2K;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VZwFO+p2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 36FA14104C;
-	Sat, 19 Dec 2026 09:43:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1B88641081;
+	Sat, 19 Dec 2026 09:43:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AuYnljrFI5PA; Sat, 19 Dec 2026 09:42:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5A26B41103
+ id 7dbRyzK7SlBH; Sat, 19 Dec 2026 09:43:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 29DB3411D1
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673379;
-	b=qh6Ddtctc1u6Z+EMkEQKo+jo5tHBdtpntw4C1uALQxZ5RqsuScRT7Y1uzu9CCyIWfFgB
-	 HvCQgPLm25sCu1SaeXT43bhFNkmEGWZHIaTYQ/6gT3GXPHx8Ros5SA2wZxaL1fVsjVBGS
-	 nXlXZ9XRbllRZ2vCYAKKu+ALAxa3WfdbIJ3CfBJfDc5m9rTwkrgGqoVrMLV4z0RRZ1M8S
-	 vP31k4pp5RwQeyxzwKppUKqhXUvFbfaA9Od/eIlojYv9dCsV1WvZp47D8SwPW7+JI4N9S
-	 KmZKcxQ1JX2aPaJQXRue5/LELwpY4kVrlN5EgRcusnGoIcMmytv6AzIoUw1kQKyCGWg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673384;
+	b=j6yzObYlJK3v0g9dDMPjcPDX3GxBdexU/Asy/0wOJvL0nvONx3h5zwqrB660M20UQa+D
+	 77SSckJ+54+Ex6+zFp6JEjPY5OxPR+b1u9phbyvmj7IiLaCQdy6KmYnbu40M2uVI+9lOj
+	 xBpQhTd5AhdkXVaPdNwZooS/apkWuw4lumfDSo5/lvcZitrLenwaloT2264V3HOwF5yct
+	 oyoL0l9rqzeuGSUrif0K87zp6+WA4hiYJzlJsDwl6eevt/Cybt9Df90n1Isp1+x9AFgxP
+	 45fGPT0f90/BrI3YkL9pHgnZfbiK2Mr343POU9/X264ql8oWWZ29TbzNs57cbSHYkqw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673379;
+	c=relaxed/relaxed; t=1797673384;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
-	b=rIV4ro9Br0Vok5LbHwavF3M2eSOrt+qhVaXC2j3kzCEY+Cd4uhuyFEpodX0P6mESijnY
-	 Yr0nxr1nGC+JtE0lVtthkrsl5Tkq7xTSXcNTl7zOldNKJc6dR/lZ2RfL+E+8dFztjM/x7
-	 9xBRTbimJCSWIshlA/Ued4pDld86XR+MTB1uyMt/QrU0k6Ln4bhf0dk4FOw1lIjzMcP3y
-	 GLfrgwd1wTEIIUlul7cQzyo5Xoe59uStCMlDR/NaFzmIGGaTEFEHqxjIWuKijD79vUI+9
-	 l6kXNdw8i2x3fimb54i+h7yP3uJKFnhvcKOu7NkGn5/9/GdOp0HG93+Tqs2RqE/oIHQ==
+	bh=1RJj2KM8L5/iX4m+cKx9HGIM2MEg56K7VVrDb0jwA1A=;
+	b=UYGJPIdwt3IzZsR8SMiKAORRwL4fzKHRCiReOoF04u7OALKRygZ9CeGtSoBL3vH85Xip
+	 AhXmObR7TJ3FbG+Fqx/OUaEA5HxH2tikK6WqVNDYLJlYwVROKprAUfoCBLRErqY9Itd43
+	 ZfsVnqt2BMOGjg7r5yp/LF2UfOg192OySuaLGy4zVnjawoBoqxVAHXCyKwIEFZ0OXXktG
+	 VqeoSV0EM/ZFSua78JEn1iJH+MjP9XEjn3gX3WNDY/TtekVUkLj0a1jrJKyCWizDOJ0KO
+	 besoK1vzOz+WIHqHLuVPknhVdOkp2N1w2twtICHfO9xmBUscB5FXVjJX+hkypmdPFnw==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797673379;
-	bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
+	d=lists.u-boot-project.org; s=default; t=1797673384;
+	bh=1RJj2KM8L5/iX4m+cKx9HGIM2MEg56K7VVrDb0jwA1A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GhSFvGGyiSFoItIiIwjNcKpofycv3kGRgjHELeO35J+1WS/LJVXXGamGZsd57buja
-	 JwextWSwDEagYp8YT0rQ/vvVzYHVDijD9djGWdH6j5MgNneGZlgClzpYHk9d6G37BM
-	 vt/N5o1OZlOxoQVLXH/uezwoyQv1MT4CVl2zCq63HB2SRdhNiQHboDfNUlqtq6Ca8M
-	 6Hi6eGmL95NG19qRsv7dJm4ln0Dr2P3uX2kXvjmmSU4DegJa3XgQhusPuo/FXaYtla
-	 BQe101aIFu+wNWkDX+0FoRZktLi6naZs/BEESiEZS/pfSJzGfXM4ulxeucjr0XYM9j
-	 jq66eFGTIZ3Hw==
+	b=QCWEpd2KZRwQ4ndqml/E90jcwiDKTobqvbljyrNrtuhN0KHF56unhttISHatoSIAq
+	 3hXkTCgVoOlE6Y56MNO9fmKSZ1skaGbl2kjIHXnI2Q4F/2bNlFbwJDbdwuaqHhu65C
+	 6IPAOKYi2kQiHQSFBe5v9HN9lcwgz8C3b1aeE9fQ+TwN7XU6X7eD+dDTmvPm9wNpo5
+	 BFopM4540p7yUsiftRbPJEGsegFzCf1vbNyzTfJabA2U7gyootcsosNyNxnnJW+POS
+	 9rSOvPeyBjgGusDxYDDeXhwQvTVcShxKKgmPjCcxPB6x3gEdDDw7AaAT7DdXfsVLeA
+	 9UexMvSc1GR7A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5A26B41103;
-	Sat, 19 Dec 2026 09:42:59 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 79BD6F3
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 29DB3411D1;
+	Sat, 19 Dec 2026 09:43:04 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8C964C6
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 6B654820A0
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 7EB776068A
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WquG9RH1nvr9 for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:42:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5AE7982048
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::429"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Rc0_NBKBCnKB for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:43:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 55D5060663
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=yAfdyodX
-Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
- [IPv6:2a00:1450:4864:20::429])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5AE7982048
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:56 +0000 (UTC)
-Received: by mail-wr1-x429.google.com with SMTP id
- ffacd0b85a97d-4a5024b3c28so861960f8f.0
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:42:56 -0800 (PST)
+ header.s=google header.b=VZwFO+p2
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 55D5060663
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:00 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4ed55f28ac3so877232f8f.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797673375; x=1798278175;
+ d=linaro.org; s=google; t=1797673379; x=1798278179;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
- b=yAfdyodXlE7qXl2APXz+CgnI4wH+/o3+42pZ2vbngvwFFbwMYAPkkM7ajyO+/Zm/Cn
- eY/AjUdhwkVzu17bsgU1550QVhmoggdSUePMikBMnj6DNUHXmhPdTmoDGwPxjZNOncEo
- VXMz2xmcqqr3ZvoxQqdr6p/KPQZUiAL3fY1qQVfWn1MkVFwTXmu+RHAbo61QA4CDMcJG
- lZaH4ijbS/wXYoRoISChJm4LQFTEOMDedLJ60oGcUeBL+mqDQJmp/GhGL0eVMMyyld91
- yibWaO6n0iHvUarGTyQHGrjrZ+1uQryH+8Y1QR0PO9Eqil6p89ufBr32vAlATPzC1D8o
- jDXg==
+ bh=1RJj2KM8L5/iX4m+cKx9HGIM2MEg56K7VVrDb0jwA1A=;
+ b=VZwFO+p2ZqXp+tTnyFiRO0MJb1b4QyfBLWeeerdmR0KsfGh9z9oIRQtm8+og/xtTC1
+ HSNu0KVmVqnDnnr3zpbFLmd189Y480OMC2NkzF6MzA4Dijbmy0PHGaiHit0dEnx821dd
+ YI+/IilHU8p+xA0p5okNbdw2g8gR+ijCIxeGmxS9bVj/bbgyT6o8ZLmF41nkvlStXLw1
+ JnF4Xu3+DnWVPVctQLk50JdnN1VBDGGhSzX1hyilSowm75knEkjD0uM6AzgVosadp/lz
+ duLOMNuE69CZA7fQpacsrXcgCL6/tBtrdajoo1rFkjSnPIsxwRRcx1gIPeFd3rDFfUgS
+ /C6A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797673375; x=1798278175;
+ d=1e100.net; s=20260707; t=1797673379; x=1798278179;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
- b=ToOVw8j8tHPrPz94xAiaZhpgl9C4Ekufl4ZUJRUqe+VARPCdsxCJz/YiFtNtQWRSzN
- 1H9z2OUzjF7xMFN6BR7jHgRWCVFlQc6iaMvOcypfGMlUvuebX9zWY/InIAl8fZDPRpGP
- lJR2dweqSoEw4rvh9M1YzCMTZLTZTS4iobWFM7DLUASiLydH1BaT4kxbTWhJJN89Zkc8
- G8skyqeGZk9aG6y7KHwBR7XJ8lP7HxKiqpVOpITA8imxOd2fhUJbe4NLZHtbNiH8v3dp
- 1l6m4cdCYmCeTiZCo6Ua1FO4XAbrl9fUhXyvS/FQiDo3wCpmT1sr3iOpDJg73/JOyElr
- wTUg==
+ bh=1RJj2KM8L5/iX4m+cKx9HGIM2MEg56K7VVrDb0jwA1A=;
+ b=BLwLCt7eFX5frLGY88FwwKtI0xf9kLahPwS0E9DYR/bJjJtW4X4HNbGF+am4fAQCME
+ rkYuWBuOpjJa+LwOIlI5m5jg25UneL2zOcjvQbmqMyiPzCzg6K6Amm9S+SbLpY1obVqb
+ dKYnYSzmxG6RQhYpP4CTkhDrSa92GrFKeX1IU1Pob+2POqXRB+O6hQ6KFnkvzzKdbTop
+ sRjxaNUoRph18Q3AqPba6tiU0bnULyfmCJmtX0GjFKbiGcmPqQeCuYIHkpzFUAkRB8kw
+ m2EjjrCbhdO9rw/voH+a7/Y51Xio3r6hC/sIZeBblJUi7VyV5MOPhyRJ4SpxYEBqwB8L
+ LLjQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEdEkwTyNnsDSKLWIdSbI9pqdOQq0o2u0bmHHQDWPg4tZT2hG27gt3MQMvXi1zHo67uJSEhw+g=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uGyLh8xvI6vb40Sl6vv6R19f64UndomS/35giHywJhRkID/s1QO
- Jfi0gSJaqA7huJCrhVLaBH5kXRziC20u7ib6JFu6ERMMRLo74UjbCabcwkkPkcD0Z7o=
-X-Gm-Gg: AZFdTZe1sSdVoCkFoWW14Fszeds8te3VHgI/hvH1plDfAEAATpRteD49XZ5Z0Ole1GX
- x23m34uSjs6unzDW4LXnZhq9Ds4oXUURApQ6E/cUkYH4BzlsFGopzdPQ8CU/RLHcsyEE+utgj6v
- 2cKjC0qEb103v//OLxLrpPyLgzd8MGmjvuyjJJNoyUrqCd65z6hwZlDsXROMDZm9MQhhx2HNgzI
- CP4l2Wsxx4E7GjNhAgSxh2CPbRrir9ZzE5FMFmHxO8OAv5lZZMcX6meqVOOpPugJX+1jSNY9c2Q
- nrIiJRatD6hgU1S0y8zbZckCQ0rgQrWLfrIlh49CezNefjUEwjN02YUYmyuRsWVNev+TYg0bbDR
- 6T68xQgMD5PWv8u4Uhq8wMi7X4UWdjsTO+m5K88TxE+sjhhKbwHpoDAD/tWewWr1wyfJUHHp83F
- XS9Ma/c/eXmehZ3iO5GmtiTwfXxs3b0a0TMiN2GVd0K04LQcHPp8fvTnEVv0YEMIFCNovhV4GWo
- +lOwrZ/TM7SVu0+y3oGHiUYelNi/IGaMxCOIU/OJJDz9TDHVjfcWz0LYt+x8OJ17os8piKyUCP2
- dVtLvTmEA8wpR9VorEhYsrsRviaRnSo2dSemXNBZGEanqq0usX7RbnEVk6ZL8YI72BGqenRMtF7
- b1Y06AUFBW9YSZD/fUpngmWwMXywgVD6amLPuhJGprxr18ijw8lGl7xmf40PApQlEO4P34G5Ctv
- DvVEoNc9PI+821kBWOSDFzS2hrw+riy2ahxSHu7KMHwnUxCWSrECq3NwsfgDceWB/7z6lYtSpZh
- Kr0JvgAq0dIeIivByRSSf5RuTc0Cbz6rxjN/wmt6ALa1SCWn2rThuORtazldG+TXeSuDSTkyiwr
- Ax/8zB3MOF8usJ10hF3rQFKlxk5zQZIpnyiI98CvpggnqM/ETn65gAYrCK7acSitc3EX/8geaSk
- fGylIbxiRHcATq0e1VpqaD5+LNRWFMRwm6hLvifH7ic2Oq8i+m5jRynOHrJdXZBuUUnJOcgZKPN
- 78IscpWNgmLo9HLJ0xdigfYr5NfD2Qhlc=
-X-Received: by 2002:a05:6000:2a08:b0:4e5:f447:426d with SMTP id
- ffacd0b85a97d-4ee52215dafmr3899912f8f.8.1797673375205; 
- Sat, 19 Dec 2026 01:42:55 -0800 (PST)
+ AL+hErFdBy+j+SJ4N/oaDDZb4nbK537pBIsJbhijfgq7X0HKHUzFes+IylVbVYSwLpUGEBs7YDmToDI=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFWmr9w4uaeQGITzuNzVQAAr0BsQJwj+H6Y/fOnGRXInOL1cyjA
+ 1B7K0/SsDw/HEEHKB2BbqbmU8SzR92EGC3ZGxVvDLkce5+yvhR2FqjGM81F8Sl2gaGU=
+X-Gm-Gg: AZFdTZcyUNMgZHoaqfONaKcPZ9N+ghAOPAELqaRuTHdnz+Aa9mqdPA1BLxgRYNiNk7X
+ QuUbXqpFDXk8irOl9q+3uXXaKs7hePqv3je/SO9ohlFIddESpNNdxM9xB556N5wd0tecT1ZMxaf
+ YWxIxLMHXT1YBc0nHwDGR4vMxT0sAT+kDFxJFoYnlhgLj0TzJ5UpcSEaqYNPd2X4zuMZPaK0onL
+ ltVNg0Wff3mwUnKlhESr1hya8UXgF7jUYKEwvUfuXDd3DiuX0iP/e3RbM49OW2B6vsBUb9ZKIyD
+ HtuWJpzLJJKeupp3q8Bj8ftMbYMkZMEQuxhKCx3FUqzH8wzMPwSEEEL65Uv6YZkw+5U8iSHbTqN
+ 9V7NyteEmoxIOPUzlqG53DcthGfM5yp6Xs1EmQaVPQmTyGTA8aUtAjfhCnJQK5d8jjzuKjx10dP
+ 2rIEMKIMgLushKtNzAo/KjbDy8+wmGdusZeTgbpr19MmO4czBce4rwzmDL5b4YS4inPqNwb+fTY
+ 61X0AI2E6RbZadgmtwWT7gI0OWtDlop006aXMyKgmRfN+mDKv3dnVKIuKom90q3zXcvKSRhA0DA
+ hh1OaffSxkiYmUnKi1GADfzZSb0jaeuPC9mYFCE8YO7i6a1GiBUSuZ4KCGB/UEPoFmzCMYtd+D1
+ Ep+dwZ/orFNEYjuhyAHal8uyUIZaL4Hy86sw7KHZsoaQIlORqR3ZorhLMwRUcByMe9u3yCzp/Ee
+ Ckxu4lnLEsMo4VixhD5UBfDU9MYBAQRGLkXgZ1lf1B4+Bt3qYJWCVl8+LZrxGNFYX+QnzFswtSr
+ ivXe3JYjl3OpO5kb9sxvzViBaYOJ4pmkBD8m5WDvgOFxejfZHVMT5/GgGtm1cTcrSbkrtqN3IDY
+ szG3F49ZKU3pbBjfgTa6RnwfMU3fgrR3frV7wSY9F1tAau8OsmhRVHAmYS60Ud+KprCiZyIArkj
+ DRkrgLV7LztCaelBEV4L8duSVj5cXYAHy5t9wT9n4j0nRq8K0uBgwk1s88KaBg4cZVwwb8yIOOS
+ tY9baRYCWABQ==
+X-Received: by 2002:a05:600c:34c6:b0:4bb:e7b4:31e8 with SMTP id
+ 5b1f17b1804b1-4bdb247cac7mr17973945e9.0.1797673379040; 
+ Sat, 19 Dec 2026 01:42:59 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.42.54
+ ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.42.58
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 01:42:54 -0800 (PST)
+ Sat, 19 Dec 2026 01:42:58 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  u-boot@lists.u-boot-project.org
-Subject: [PATCH 02/22] lib: charset: Move u16_strncmp() and u16_strnlen() to
- their own file
-Date: Sat, 19 Dec 2026 11:40:47 +0200
-Message-ID: <20261219094219.1582403-3-ilias.apalodimas@linaro.org>
+Subject: [PATCH 03/22] arm: armv8: Move the SMCCC v1.2 call to its own file
+Date: Sat, 19 Dec 2026 11:40:48 +0200
+Message-ID: <20261219094219.1582403-4-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
@@ -163,164 +162,164 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 We are trying to compile the EFI runtime code as a standalone .o.
-u16_strncmp() and u16_strnlen() are needed by the EFI runtime so
-move them to separate files we can compile from U-Boot proper and
-the EFI runtime object.
+
+Split the smmccc functions that EFI runtime needs so we can
+compile them from U-Boot proper and the new RT efi .o.
 
 Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- MAINTAINERS           |  1 +
- examples/api/Makefile |  1 +
- lib/Makefile          |  4 ++--
- lib/charset.c         | 32 --------------------------------
- lib/u16_string.c      | 43 +++++++++++++++++++++++++++++++++++++++++++
- 5 files changed, 47 insertions(+), 34 deletions(-)
- create mode 100644 lib/u16_string.c
+ arch/arm/cpu/armv8/Makefile         |  2 +-
+ arch/arm/cpu/armv8/smccc-call-1_2.S | 62 +++++++++++++++++++++++++++++
+ arch/arm/cpu/armv8/smccc-call.S     | 51 ------------------------
+ 3 files changed, 63 insertions(+), 52 deletions(-)
+ create mode 100644 arch/arm/cpu/armv8/smccc-call-1_2.S
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08da8a965ae8..f7631ec2a758 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -977,6 +977,7 @@ F:	include/asm-generic/pe.h
- F:	include/mm_communication.h
- F:	lib/charset.c
- F:	lib/efi*/
-+F:	lib/u16_string.c
- F:	test/lib/efi_*
- F:	test/py/tests/test_efi*
- F:	test/py/tests/test_efi*/
-diff --git a/examples/api/Makefile b/examples/api/Makefile
-index be97b8015bd3..6829efa60293 100644
---- a/examples/api/Makefile
-+++ b/examples/api/Makefile
-@@ -27,6 +27,7 @@ EXT_COBJ-y += lib/string.o
- EXT_COBJ-y += lib/time.o
- EXT_COBJ-y += lib/vsprintf.o
- EXT_COBJ-y += lib/charset.o
-+EXT_COBJ-y += lib/u16_string.o
- EXT_COBJ-$(CONFIG_LIB_UUID) += lib/uuid.o
- EXT_SOBJ-$(CONFIG_PPC) += arch/powerpc/lib/ppcstring.o
- ifneq ($(CONFIG_ARM)$(CONFIG_RISCV),)
-diff --git a/lib/Makefile b/lib/Makefile
-index 71b2e1ad98f4..0c4b4631d7f0 100644
---- a/lib/Makefile
-+++ b/lib/Makefile
-@@ -25,7 +25,7 @@ obj-$(CONFIG_FW_LOADER) += fw_loader.o
- 
- ifndef API_BUILD
- ifneq ($(CONFIG_CHARSET),)
--obj-y += charset.o
-+obj-y += charset.o u16_string.o
+diff --git a/arch/arm/cpu/armv8/Makefile b/arch/arm/cpu/armv8/Makefile
+index 8b236c71501b..050a8063990c 100644
+--- a/arch/arm/cpu/armv8/Makefile
++++ b/arch/arm/cpu/armv8/Makefile
+@@ -25,7 +25,7 @@ ifndef CONFIG_ARMV8_PSCI
+ obj-y	+= fwcall.o
  endif
- endif
+ obj-y	+= cpu-dt.o
+-obj-$(CONFIG_ARM_SMCCC)		+= smccc-call.o
++obj-$(CONFIG_ARM_SMCCC)		+= smccc-call.o smccc-call-1_2.o
  
-@@ -151,7 +151,7 @@ else
- obj-$(CONFIG_$(PHASE_)SPRINTF) += vsprintf.o
- endif
- obj-$(CONFIG_$(PHASE_)STRTO) += strto.o
--obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += charset.o
-+obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += charset.o u16_string.o
- else
- # Main U-Boot always uses the full printf support
- obj-y += vsprintf.o strto.o
-diff --git a/lib/charset.c b/lib/charset.c
-index 8ccac4048c0e..5e26efb8c0a8 100644
---- a/lib/charset.c
-+++ b/lib/charset.c
-@@ -376,38 +376,6 @@ int u16_strcasecmp(const u16 *s1, const u16 *s2)
- 	return ret;
- }
- 
--/*
-- * u16_strncmp() - compare two u16 string
-- *
-- * @s1:		first string to compare
-- * @s2:		second string to compare
-- * @n:		maximum number of u16 to compare
-- * Return:	0  if the first n u16 are the same in s1 and s2
-- *		< 0 if the first different u16 in s1 is less than the
-- *		corresponding u16 in s2
-- *		> 0 if the first different u16 in s1 is greater than the
-- *		corresponding u16 in s2
-- */
--int __efi_runtime u16_strncmp(const u16 *s1, const u16 *s2, size_t n)
--{
--	int ret = 0;
--
--	for (; n; --n, ++s1, ++s2) {
--		ret = *s1 - *s2;
--		if (ret || !*s1)
--			break;
--	}
--
--	return ret;
--}
--
--size_t __efi_runtime u16_strnlen(const u16 *in, size_t count)
--{
--	size_t i;
--	for (i = 0; count-- && in[i]; i++);
--	return i;
--}
--
- size_t u16_strsize(const void *in)
- {
- 	return (u16_strlen(in) + 1) * sizeof(u16);
-diff --git a/lib/u16_string.c b/lib/u16_string.c
+ ifndef CONFIG_XPL_BUILD
+ obj-$(CONFIG_ARMV8_SPIN_TABLE) += spin_table.o spin_table_v8.o
+diff --git a/arch/arm/cpu/armv8/smccc-call-1_2.S b/arch/arm/cpu/armv8/smccc-call-1_2.S
 new file mode 100644
-index 000000000000..9e1efcba5647
+index 000000000000..09672701a10e
 --- /dev/null
-+++ b/lib/u16_string.c
-@@ -0,0 +1,43 @@
-+// SPDX-License-Identifier: GPL-2.0+
++++ b/arch/arm/cpu/armv8/smccc-call-1_2.S
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: GPL-2.0 */
 +/*
-+ *  u16 string helpers
++ * Copyright (c) 2015, Linaro Limited
++ * Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
 + *
-+ *  Split out of lib/charset.c, as they are needed by the EFI runtime.
-+ *
-+ *  Copyright (c) 2017 Rob Clark
++ * Authors:
++ *   Abdellatif El Khlifi <abdellatif.elkhlifi@arm.com>
 + */
++#include <linux/linkage.h>
++#include <linux/arm-smccc.h>
++#include <generated/asm-offsets.h>
 +
-+#include <charset.h>
-+#include <efi_loader.h>
++#ifdef CONFIG_ARM64
++
++	.macro SMCCC_1_2 instr
++	/* Save `res` and free a GPR that won't be clobbered */
++	stp     x1, x19, [sp, #-16]!
++
++	/* Ensure `args` won't be clobbered while loading regs in next step */
++	mov	x19, x0
++
++	/* Load the registers x0 - x17 from the struct arm_smccc_1_2_regs */
++	ldp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
++	ldp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
++	ldp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
++	ldp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
++	ldp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
++	ldp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
++	ldp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
++	ldp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
++	ldp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
++
++	\instr #0
++
++	/* Load the `res` from the stack */
++	ldr	x19, [sp]
++
++	/* Store the registers x0 - x17 into the result structure */
++	stp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
++	stp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
++	stp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
++	stp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
++	stp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
++	stp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
++	stp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
++	stp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
++	stp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
++
++	/* Restore original x19 */
++	ldp     xzr, x19, [sp], #16
++	ret
++	.endm
 +
 +/*
-+ * u16_strncmp() - compare two u16 string
-+ *
-+ * @s1:		first string to compare
-+ * @s2:		second string to compare
-+ * @n:		maximum number of u16 to compare
-+ * Return:	0  if the first n u16 are the same in s1 and s2
-+ *		< 0 if the first different u16 in s1 is less than the
-+ *		corresponding u16 in s2
-+ *		> 0 if the first different u16 in s1 is greater than the
-+ *		corresponding u16 in s2
++ * void arm_smccc_1_2_smc(const struct arm_smccc_1_2_regs *args,
++ *			  struct arm_smccc_1_2_regs *res);
 + */
-+int __efi_runtime u16_strncmp(const u16 *s1, const u16 *s2, size_t n)
-+{
-+	int ret = 0;
++ENTRY(arm_smccc_1_2_smc)
++	SMCCC_1_2 smc
++ENDPROC(arm_smccc_1_2_smc)
 +
-+	for (; n; --n, ++s1, ++s2) {
-+		ret = *s1 - *s2;
-+		if (ret || !*s1)
-+			break;
-+	}
-+
-+	return ret;
-+}
-+
-+size_t __efi_runtime u16_strnlen(const u16 *in, size_t count)
-+{
-+	size_t i;
-+	for (i = 0; count-- && in[i]; i++);
-+	return i;
-+}
++#endif
+diff --git a/arch/arm/cpu/armv8/smccc-call.S b/arch/arm/cpu/armv8/smccc-call.S
+index 93f66d336681..05fcf8ffc70c 100644
+--- a/arch/arm/cpu/armv8/smccc-call.S
++++ b/arch/arm/cpu/armv8/smccc-call.S
+@@ -49,54 +49,3 @@ ENDPROC(__arm_smccc_smc)
+ ENTRY(__arm_smccc_hvc)
+ 	SMCCC	hvc
+ ENDPROC(__arm_smccc_hvc)
+-
+-#ifdef CONFIG_ARM64
+-
+-	.macro SMCCC_1_2 instr
+-	/* Save `res` and free a GPR that won't be clobbered */
+-	stp     x1, x19, [sp, #-16]!
+-
+-	/* Ensure `args` won't be clobbered while loading regs in next step */
+-	mov	x19, x0
+-
+-	/* Load the registers x0 - x17 from the struct arm_smccc_1_2_regs */
+-	ldp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
+-	ldp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
+-	ldp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
+-	ldp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
+-	ldp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
+-	ldp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
+-	ldp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
+-	ldp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
+-	ldp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
+-
+-	\instr #0
+-
+-	/* Load the `res` from the stack */
+-	ldr	x19, [sp]
+-
+-	/* Store the registers x0 - x17 into the result structure */
+-	stp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
+-	stp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
+-	stp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
+-	stp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
+-	stp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
+-	stp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
+-	stp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
+-	stp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
+-	stp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
+-
+-	/* Restore original x19 */
+-	ldp     xzr, x19, [sp], #16
+-	ret
+-	.endm
+-
+-/*
+- * void arm_smccc_1_2_smc(const struct arm_smccc_1_2_regs *args,
+- *			  struct arm_smccc_1_2_regs *res);
+- */
+-ENTRY(arm_smccc_1_2_smc)
+-	SMCCC_1_2 smc
+-ENDPROC(arm_smccc_1_2_smc)
+-
+-#endif
 -- 
 2.53.0
 
