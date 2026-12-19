@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51004606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA6A606A32F
 	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 19:12:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=udW/E58c
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=f+jgMDgI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1E4176066E;
-	Sat, 19 Dec 2026 19:12:40 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 322FB40BB9;
+	Sat, 19 Dec 2026 19:12:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a-bO6trJL3Xe; Sat, 19 Dec 2026 19:12:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 44A6560658
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797707559;
-	b=DkvCGZa5pge7dk9CpQpON19IvcT4JhpjvGl27MG4QdhCjQDdf4KF81mO7w9P5/ByaqAn
-	 7MN2yZ7qMfypvXIo7wL/jtaZOuixh8UsxmIL32siUWEA1R7Io7WBODc0qN5ZdagyduOUv
-	 gSnex1/CpuZZdGOolM+YUXSEWPxtNfzwd7E6ryEW4D0ywD+cHXVP6O5UaU3nSr4AKIfoU
-	 tTqWEQ6lsiJbVB2UW0lp/h2FdiNfFMAdEzGv/aXJLs4AbMjiv4V9UY0tFHB2rmZW453t0
-	 vifVCrCSJFcdEPIrICLimADgMhh145fpB9i0WK7rWnrCuqwkivw+n3AabVC63pF8tMQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id PZogtQo4QVJy; Sat, 19 Dec 2026 19:12:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 989BC40C61
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797707557;
+	b=TiT+9J5BOvAHLOLZRfpon7R5YG87EDicTeH1keXpF1k5itUPRIE0ScHEPV46l0ItqEcG
+	 rkY1gcpfOKPvDiibCvGnlV8YhKC66qKSJUWkJc8eAtvasq66Ov5vdZXRGJ0XxLBTndser
+	 Jxnlqx1gy1DrNSJLVTLcqUH4VrfQKxBagHe0ZmfjOOdysKlORutxSFvKguzr+cTfyhWlY
+	 +pulcbOU7MdYjm9DOT1eXeWjAzr5RHRi4IGtJj4PCudA0BTT5tL2vYWcZ1YiK/DmrHwpQ
+	 SU/oBysinn7XR+X79F+Ujgb4F0y1oe7KoYn/3dzcRRUdA61WLa43NpKabJzgLNkFgqA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797707559;
+	c=relaxed/relaxed; t=1797707557;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -43,42 +43,43 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=BEvt63TT7KeuUthLCCUCSAav+Zpi0nuUVpMYWlvY1wo=;
-	b=bTe7m9F+6jAPZR5e7KrlyaFy3ZD4AJ1ZsFnRqHTzkYcVw6Z3bjE10zho+qsw3De1zoAO
-	 7BYDyRbIkzqw+VXdzJE+1CZiuWblbZw0d+m/hdfRYfXGy79v1GnJ+9crUfa4edA/vFG+X
-	 luPTi4tVJB3xnbvIJVtNm6JCGloqnQIzq1dQYljdqHPa0SaRAZgdmANfQ9vGhHwrd0QCg
-	 hkIaeWBjzu5A3Qqo0QuUAjsnqJXMeLzCGA4BNEBnwrMSn0pOo/0kRcScicDSwcsEiiU/y
-	 g2pYKRg+/QC8f3QjafsCnsYtqLvUDaib4hHh0FrlNnsu9/50Yrune1CLUNNtyTN8VTA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=jQVXkc3HWGWvs8SF4Pj4HIAL8WHOli9qZQ1BszEAPwY=;
+	b=YNO//Y3mttoQplb6VB2WubgYuDn+evvOQzQpwmf0hiMTxxpda2euLAyWBH0G+xnoAlSU
+	 Vu9GnouD5k+bzVAzwawq0r4NiBmuS9jYdU6EryiuyT9wM/kgpv6k5W9m/b/r2U7BlX7kU
+	 lMkc67DuVzdc5P5YcbjlrpXgav2W6ddQAF31pZqGxdxMg2HrVwsJQBgiqIzERVwXomWUQ
+	 ja0nEgwHPeD89wq621kWkcWX5iprT3iX9tmRyIYPZ4QKd6/hSszXx/BdbyeD8S8zk5RhA
+	 2o5z+yK2FsN/9fd2TPUQrSq5jdRLQJmBY6M8jF5ImEffFPOhvPwnfA4LnBMFGUYKaoQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=starfivetech.com;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797707559;
-	bh=BEvt63TT7KeuUthLCCUCSAav+Zpi0nuUVpMYWlvY1wo=;
+	d=lists.u-boot-project.org; s=default; t=1797707557;
+	bh=jQVXkc3HWGWvs8SF4Pj4HIAL8WHOli9qZQ1BszEAPwY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=udW/E58cQ7ZjoD/t8yW0fYY6ShKWlFkpmWCMEXd05/63/PV3f3JkVwNPyxKW0Q4du
-	 HEQYY0Ts0RUFMIfZoE33BiUrrVMR5nyGJHL3osQSB7w7WNr7bqr/cm++42a0GuOG/3
-	 uY8r0Glj1Y5fWmgHN7JtptrDd9GxU4/YhRSdncVWiabTQVWqPPSlIvXn7gu56O3q8F
-	 KLY9QUA0uN+14K1nXkkYc7G6Ro2zBzu1z6yMVcPuAGr4gYbREZDVrV5IAgL0aqJrjh
-	 E3SkAnLNofTx8h4XhkLyv7eCF1f8BQgoiSqo6Tc6UHLQcBfKr6utxfyIW76ldR7uhX
-	 ixPTHnRj57jcQ==
+	b=f+jgMDgI7ptZg/AnzLbY7LfdgyzcuVGnp7XUC8U3By09hDq7495KZbOKBVPfohpiU
+	 o4O4G021o8yqZcHDvZJoH/f4z6HIbftJH8GvjA9hvZUYr9d2sFGR7oBZY1CvmjIqo/
+	 kTeRdBokNYNITyIfQPpjTHXGvkPGuRTmas4fxWdzyprPnrAT/WmlEnx2cnQzzoc9RR
+	 9yW7r5HY900M/2ESAjq7e3MQOAqTqVUCEHkyKGvD3nzZFsD/TaFbmnzra/y49EpBVo
+	 Dcz8V1V8sm9B1c0l70NLuma2MZ/3P4gimLFY6NRfhCl2oP4DyG5WlwiXSJjCPhkWmO
+	 5U2zAgLkdGAwA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 44A6560658;
-	Sat, 19 Dec 2026 19:12:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 989BC40C61;
+	Sat, 19 Dec 2026 19:12:36 +0000 (UTC)
 Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id A67636C
+ by lists1.osuosl.org (Postfix) with ESMTP id 6118F1A6
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 19:12:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 5DF5C40BFA
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 19:12:31 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6029440BB9
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 19:12:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id SBuksoFYU7yu for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 19:12:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2C9E840BB1
+ id USiCISvGEJwb for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 19:12:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 45FD440BDC
 Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4440:2::708"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -90,26 +91,26 @@ Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn
  (mail-bjschn02on20708.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4440:2::708])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 2C9E840BB1
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 19:12:30 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 45FD440BDC
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 19:12:29 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0520.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::15) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Sat, 19 Dec
- 2026 19:12:19 +0000
+ 2026 19:12:18 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Sat, 19 Dec 2026 19:12:19 +0000
+ with mapi id 15.21.0688.018; Sat, 19 Dec 2026 19:12:18 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, leo.liang@sifive.com, tim609@andestech.com,
  me@ziyao.cc, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH 05/11] riscv: jhb100: Add the reset event decoder
-Date: Sun, 20 Dec 2026 03:11:52 +0800
-Message-ID: <20261219191158.2358549-6-joshua.yeong@starfivetech.com>
+Subject: [PATCH 04/11] riscv: jhb100: Add the power control unit (PCU) driver
+Date: Sun, 20 Dec 2026 03:11:51 +0800
+Message-ID: <20261219191158.2358549-5-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219191158.2358549-1-joshua.yeong@starfivetech.com>
 References: <20261219191158.2358549-1-joshua.yeong@starfivetech.com>
@@ -122,56 +123,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0520:EE_
-X-MS-Office365-Filtering-Correlation-Id: d12eaf2d-886a-4efd-278d-08df5e040090
+X-MS-Office365-Filtering-Correlation-Id: faf4cf83-1ecb-4434-b17a-08df5e03ffdd
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|366016|52116014|376014|1800799024|56012099006|261009223027099003|18002099003|22082099003|260925022911599003|260925021311599003|260925021911599003|261102123227099003|261022075727099003|261021121427099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: 8gxe0Ff7aPpuyMWAX/7mdclwu22haxfpnnQ4YZS3LzsN+RUKFPgneyVkb1OBDVzjDQJiK6G8/eViIWzzPVWlE7HVR4T9nUZtPeigx46QdFrR1pjibkFsLgnboaCCm2YckqmvLXdSaQT3FXAvK4FnDoo6de6rSkbBqhFTudrQX2VvIbMWsQzvS4vlJmligKSf1DjosBEKi1WAVRk09+L4mPDx2jwm/2xhQr0euYI4CtFf2eUTWjpGL6xpJ+ftlla3t0Wrtj1WotWAGIZWKftMFS3YkvWLIPkz4dlp0hEmgTzbtA2Gya8mfLWkG1aQSMrHNHryFxVPqLCW5n0ddJ4IOsZ275MrrlCdTgXjl0nJVzqqwk4DvOz9eUluED/kVoeiSWWw/ngU2HPRH20igLSfg7Lg8gVQHd3WpIhTFq4HgoUSTAKr/z9gCWwoLyO75Nj9p4KM0ABgty3lFTfI+XKkLKHfBmzI/0H2LjWnrlvlcRKLxBq1Z/yz9IACdUQBNprJDYf1fp7V8//CR4qp4VueuuBO4Iur1Kqr56REU5KLJsuj4WbnvD2Nng2Sv4BSRje6
+ ARA:13230040|23010399003|366016|52116014|376014|1800799024|56012099006|261009223027099003|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|261022105027099003|261021123027099003|261021121427099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: m3eUTPNEa04jDD5CkeJ1jvClKxiswwXs3PumHakWdigUmNoJEyZinhtWm7VUZ7nhOeDwfbgffkScyQgH8Qtgv4F54d7/JBNxHFTcJd0vf1bHeBV2Pgx9AJepKgWpE+khxKZcKlO/GI9Zg172VXPZZhUiPZkh5iuZmGf6t1ZqxOYqr433znqJkClf2jPNg72wtaEaiWiXPY2lSaQGA4lSGR8H5oarBKz4yXsjISK98w9XQ3BzEjSnm/FjuZJOGn6E391dhvcYezx3qjcS9kFjkpWLYaGy7A4rqN+AQnVIZOOVg9o677zjPW7tnJoefiVuFt/s+EP2X8Emf943yXUrD/wkKbsWgXDXga5qE8pHsxPoh3zyIRYaPvJf9tRONIZW6urIl3LcalymANYHbFP7BL1J71KIC8BITK5t6f2yNEFRxJkpGUraQL9W6o3DFPnOj40E0HVuJGJn8RtREfs6GJAQtjL3ErtU7Su1GfZokjVhXhSVhZVLlJM7A4KGgWOtCtqm+2BotWCsLJorWTBATkgVb2/cOrE3ofhrkE0ZB72pnTMo2sTlxyGJ+Y1RmPC1
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(23010399003)(366016)(52116014)(376014)(1800799024)(56012099006)(261009223027099003)(18002099003)(22082099003)(260925022911599003)(260925021311599003)(260925021911599003)(261102123227099003)(261022075727099003)(261021121427099003)(38350700014)(10067099003);
+ SFS:(13230040)(23010399003)(366016)(52116014)(376014)(1800799024)(56012099006)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021123027099003)(261021121427099003)(38350700014)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?wBuODrrEyrgZM6/1EIk5xNIErCR3EntiIy8n9xy2dkkvWql6+raOroxtHmht?=
- =?us-ascii?Q?CjaEnu7WZtENevLfeZU5gAR7kFSi8b5L2A5x6DjyQlKiQK+l/Cgd9rdrq8lW?=
- =?us-ascii?Q?bUSV0iUfINWKP9rp1uF0s5MY6TLQY2dqAjlZD9GHovN7oTdQ1zvBm/1ihRIV?=
- =?us-ascii?Q?SuFyqlJXKyjUNCzBhBysd3YyUoQHEMF1d8TKdLoREF6tMZhP1X0Xk3XGO6vm?=
- =?us-ascii?Q?4Su9Zp68ew5cSwdn6BFZRMESmRF+2MxhF2BlN0XXK6iXwnMsoDzPrlfUh+zc?=
- =?us-ascii?Q?NyNj0pZfi3fIEVNd2T2PCIUV2oFdUb0JG48lGW/Rpm3qIe+ZIxOuR0qEWYDU?=
- =?us-ascii?Q?XD++pFY9mRNKdjcWgEiwgLdFGF77eecs++ma4+5gONYWUvxQjRDRM73+jdKD?=
- =?us-ascii?Q?gl7wJgju1nUZ8KsyaLe6rGjjdfuHGT5lZg+AnJrdsUjhLWrkBw1T13AUFAc7?=
- =?us-ascii?Q?QZC6JC8sWP3T2gCYbbtA5R0gJ3x1yyLj9yrQTf2ene/6RBrSkPcYNEm0GQ4I?=
- =?us-ascii?Q?yckQdInNvBxGKTGwmvNoUpB8Pi8V5M0nB1ppXLu0lA6vXRY6BZ3f/vpxPXV/?=
- =?us-ascii?Q?nQ3NY4IKC+IPT19sBOB3ufC1ClIXmk8Mn4zyofuYAKuVd0IyxqwtZ4H78ZqN?=
- =?us-ascii?Q?r2EqvHB9FxPXTjg8pycFBvsfcfy15W8VfORzzCcbCuRLkL57NIw0gBb5071E?=
- =?us-ascii?Q?gseifRYy9JiU+aHiUF7LhcpQp+YAURtGGeq57s4hilxl0mhWZOGy6gOtIZUo?=
- =?us-ascii?Q?CVY6ERJORFy5A+c3wkSMjkr2qn63CCKMqVTXEy35kFjpFVuLcMhHaDcdvzUz?=
- =?us-ascii?Q?8mDvf8e7J6BXbOuAwakJNsM8OzgjYhiVvK6drr1p2KcImjrzMdy5crBSXblq?=
- =?us-ascii?Q?8ak43X/2os/Pd/quTRtXDhJ3b/lZPjepjqQ3kKeDssGQ/YjYgzwwrNc/w/wo?=
- =?us-ascii?Q?WBcD/23Ku+6AaLtFb3u2FNTgZiE0l9R0O1A3Ft7c9FUZ60KCBFz+TKrd3quG?=
- =?us-ascii?Q?M22Ax6POoUeYbLtWhDTbafAd+li3JxPH4JxHy67z66Tp/Zpz0g0IgMAwFDb7?=
- =?us-ascii?Q?H8L/A9HvB8JtunNLozMFsIGDFur1lxkkcP5nzsqZ9F0Rdb4afnKoafbWlWq1?=
- =?us-ascii?Q?A7TzCoMAfGzvs8ym1RAiCPOtUfsT3M/WMtZ6OVyiUabdxv6JA0VTYVCqoaLm?=
- =?us-ascii?Q?vY1z8Rf+8u11OqfacQiao1xjanM+tPnY8KXm63opV+nRtfz4ZKVDHXi6Qcgk?=
- =?us-ascii?Q?K7iMtJpKNqcCHFZUx6jh4PmVOACQFu0t/YdaeWNj4N7N0O9redAlYnofcv3R?=
- =?us-ascii?Q?AfjAp1SUbD4qs4FzIq3Bp060OPcpfc2YUo1Bb0L95Bwkyabaw7GeNzWFeQWI?=
- =?us-ascii?Q?8djT9PM7Mlw9aF/1kT80jwXRcEt0V9xgKBlqqdHX/KdZaetWMRd0kmwgUs34?=
- =?us-ascii?Q?UJTCcJ4WlHmW0TaehfqCSnJd5YypGwmo0n6DNcjo+7Uc82dozOZhx7ah2Z7U?=
- =?us-ascii?Q?vQdggX9GcJPXwgmoOHPXoXSJH4OvjGCXIja+UkxGykKKe+PrI264LZZRKicq?=
- =?us-ascii?Q?s2/dT+p9pgmOwiE7ZJxX9EVZznO95CVNs/Lje6Rh5iD2LhJf8HzcwIQxyDfn?=
- =?us-ascii?Q?AMEVVpJ3pqv+x8TUb2A9ZJl+SBeXPwOH8c2g6u57cXNkWlgBo5V9AIcKlRTS?=
- =?us-ascii?Q?09wdkqt2TaWTzF3lXaY+XsvD4IDnSkh0u4XDv/M0xPscEeYLNruvBSKO6EDX?=
- =?us-ascii?Q?9KQ/uJI/nQ6EBIY2aHKS+/nHP6KJ07k=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?pPzFXO47aT7bvMrT9hEyScg7jnrKeAOG2gJZrRq3gDRjDtNAejl1wkzharE6?=
+ =?us-ascii?Q?Gbm1cnelwp1d++Dk7fOosRsxOvQX+T/GFjKRUhSLDHDx/CNyOri7/eBaWatG?=
+ =?us-ascii?Q?lpQZxHyc+9y4sde9ySCtxGOxhsKjTsTHI34Y8w6TPPf564MpLBQMGC/NmcmN?=
+ =?us-ascii?Q?WGCNXt62zDWezNtHoHramPCrWHBbTc9WkGOn78RNL9+e1eD/pcuWkX3Vb42B?=
+ =?us-ascii?Q?ZGLgwQULAvWmNt1B0UyhAvcWw2mYd4R4/pHQuT+65LUHz3kxDVCTPQHU6cTT?=
+ =?us-ascii?Q?Pdx9ClQtx06BgUEc7bbY7yeYH91AnrKzhcrntK0ONkbghC8f9Y5fwGtoiubX?=
+ =?us-ascii?Q?20+58o3WodS2rehei8C/Pg/c87ZgL3e8r5RVwxt2uYgrIt8wvYjJAcv8bLpz?=
+ =?us-ascii?Q?6ptN7k0ltza5wHOLFIVbNT2Ds+HeT+giEAi7g7tJ4tLMXxQZ/hN0vUgozeJN?=
+ =?us-ascii?Q?kSkol+0QDyAggJTz+TuPrsh/VRR5yqZb/ETb7kS3FYVUm9KtI0D+ajhEV1+E?=
+ =?us-ascii?Q?2/YeIz+PKT7czqKVhc4PUKT20G/zvGBZ9PiE7dsWBme195YDllLykX0Nxuq8?=
+ =?us-ascii?Q?1aiqoc5krgBGmKO+Okt2mmcH9nuxZpDdonizxUnJpCMn5VuY3XEsJciPiBrN?=
+ =?us-ascii?Q?2x00ZeL5b/e6PYQYd/JICtQNFt/xW+xt4Lj3+JfTEfoctbGy4TdZjEEqpsYo?=
+ =?us-ascii?Q?VcZgMQUARi/+Q6mMp+eQFuV9K7hVzJg+e6U6yZidw6aAydSS2ReNak2gaQ5D?=
+ =?us-ascii?Q?Hzz7dcThB4EphBLwwJlI5WunOrZZGT5EVsTYWI6Rryg5TTsvh4J9NpKOiat0?=
+ =?us-ascii?Q?L4aqrobtLYiaRsoFY0+/DXpqun3NXnAmew6kRE4e9/bOE5q3rguH3WA4deZ/?=
+ =?us-ascii?Q?aj2G1tXtWZsnfAu5cwCWXhFhTVSvvLspzsrkBxW9pwiDRslOdlzKs7JLpmrj?=
+ =?us-ascii?Q?RrmJVDFdQxghqb5PBLtuWUF8SQFmmlCA8qyINCm1oS7OR9w3f6ina7bfxT93?=
+ =?us-ascii?Q?y90J+jGhUSfI68HBWM/K4t2WXNe6/MkF11ylPRjlqem5msTzzZFVxUTbN8uT?=
+ =?us-ascii?Q?8iMfpXTMBPKcRxJs169QdEXpiqPCjR2Hsr28fIzwV/Zoa5yj5jzoM82Auyit?=
+ =?us-ascii?Q?cfYmHL8BEOrJZ9vPf9aVuYNlrlQBFbcvVoa3W4ciHJDjWcJ0nMClubl9QqC2?=
+ =?us-ascii?Q?r+UiGwAWuqiQ+KsWgyFff2gktu5Y1KeqbI4MzF2/O6psURcfkO8QL7/jA2jT?=
+ =?us-ascii?Q?Y/DmfR0bjb+q1IuElFhfvU9A15krdQXgI88iSU2598YuBzOpUDdnyTJrQg6h?=
+ =?us-ascii?Q?Nk/QjJndymX9sZouFiCKKew+JkqfsX+1K6Spn52e9dM3rSCdRqDGy6ID0ZLo?=
+ =?us-ascii?Q?mNjfnlykFl+FtrSuNivfjONKPcSBOXuOGYQeJ1X2fHq2ABoP3RGGkhNvnan0?=
+ =?us-ascii?Q?3llmLLv3kEEcEY4VOD6K65i8e25It/FYMX4Ch7ypDC+qbEWZaPK1VlYwINsU?=
+ =?us-ascii?Q?AxzqjCLyYnumut5EKzv6R54GOlmliaZN3KsnwRh2tRkRuqy6S8qzpsc1LxMM?=
+ =?us-ascii?Q?wo3wa/QIJhMONAaW7bUHtVCqZ+nEKySBUcZQ27z6xYCpQppCuDpH0BmtbaeR?=
+ =?us-ascii?Q?XFqUvOJXDuvuMx4gaIECBrSvhif5F8SaJZcBPl5x1neX9TbL+2ipuFzEadK/?=
+ =?us-ascii?Q?6AMmpuboh8k7Fxu65++RovdNkrTH6ngiMd9qvAp9qwyVymKGbZS3ZbrNYF6E?=
+ =?us-ascii?Q?R0obRqa9t1ObJkt4zgC8yAxxRaAUgZ0=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d12eaf2d-886a-4efd-278d-08df5e040090
+X-MS-Exchange-CrossTenant-Network-Message-Id: faf4cf83-1ecb-4434-b17a-08df5e03ffdd
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 19:12:19.3794 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 19:12:18.2165 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: b6YvqRXxujNEPX1WKqoQQpmStxm3o5jeGXFiqLWk0MEYojIHaw/2M3AQnB4Sy0xVJnz6pL6NZuORHJA26VZnzZG6T4IZkRHxW2En/l7ox4k=
+X-MS-Exchange-CrossTenant-UserPrincipalName: sPmBi4rqr1Nvs0wccpwov+zNYli/BSq5brJUZD1uYohTB4Vh4LNuSZcFVxQB+OdjUbnlF1Iq2KfT9Wft2OagBLm02hgDyIXrGD/HU+lTNUY=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0520
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -189,150 +190,169 @@ X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add starfive_get_reset_event(), which decodes the JHB100 reset event
-status register into a string such as "POR" or "WDT0+PERST0". The
-board passes it to Linux as the reset_event boot argument.
+Add starfive_pcu_set_pwr_mode(), which switches a JHB100 power domain
+on or off through its power control unit and waits for the transition.
+The board SPL uses it to power up host subsystem 0.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
- arch/riscv/cpu/jhb100/Makefile                |  1 +
- arch/riscv/cpu/jhb100/starfive_reset.c        | 48 +++++++++++++++++++
- arch/riscv/include/asm/arch-jhb100/ap_core.h  | 13 +++++
- .../include/asm/arch-jhb100/starfive_reset.h  | 38 +++++++++++++++
- 4 files changed, 100 insertions(+)
- create mode 100644 arch/riscv/cpu/jhb100/starfive_reset.c
- create mode 100644 arch/riscv/include/asm/arch-jhb100/ap_core.h
- create mode 100644 arch/riscv/include/asm/arch-jhb100/starfive_reset.h
+ arch/riscv/cpu/jhb100/Makefile                |   1 +
+ arch/riscv/cpu/jhb100/starfive_pcu.c          | 100 ++++++++++++++++++
+ .../include/asm/arch-jhb100/starfive_pcu.h    |  27 +++++
+ 3 files changed, 128 insertions(+)
+ create mode 100644 arch/riscv/cpu/jhb100/starfive_pcu.c
+ create mode 100644 arch/riscv/include/asm/arch-jhb100/starfive_pcu.h
 
 diff --git a/arch/riscv/cpu/jhb100/Makefile b/arch/riscv/cpu/jhb100/Makefile
-index c9a7d1bbfce..acafa330cad 100644
+index 803370e6521..c9a7d1bbfce 100644
 --- a/arch/riscv/cpu/jhb100/Makefile
 +++ b/arch/riscv/cpu/jhb100/Makefile
-@@ -7,6 +7,7 @@
- obj-y += cache.o
+@@ -8,5 +8,6 @@ obj-y += cache.o
  obj-y += cpu.o
  obj-y += dram.o
-+obj-y += starfive_reset.o
  ifdef CONFIG_SPL_BUILD
- obj-y += starfive_pcu.o
++obj-y += starfive_pcu.o
  obj-y += spl.o
-diff --git a/arch/riscv/cpu/jhb100/starfive_reset.c b/arch/riscv/cpu/jhb100/starfive_reset.c
+ endif
+diff --git a/arch/riscv/cpu/jhb100/starfive_pcu.c b/arch/riscv/cpu/jhb100/starfive_pcu.c
 new file mode 100644
-index 00000000000..1ba5b5b0644
+index 00000000000..75bb1f3f94b
 --- /dev/null
-+++ b/arch/riscv/cpu/jhb100/starfive_reset.c
-@@ -0,0 +1,48 @@
++++ b/arch/riscv/cpu/jhb100/starfive_pcu.c
+@@ -0,0 +1,100 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author:	Wei Sheng Ch'ng <weisheng.chng@starfivetech.com>
-+ * Author:	Joshua Yeong <joshua.yeong@starfivetech.com>
-+ *
++ * Copyright (c) 2026 StarFive Technology Co., Ltd.
++ * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
++ * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
 +
-+#include <string.h>
-+#include <asm/arch/ap_core.h>
-+#include <asm/arch/starfive_reset.h>
++#include <stdio.h>
++#include <asm/io.h>
++#include <asm/arch/starfive_pcu.h>
++#include <linux/bitfield.h>
++#include <linux/bitops.h>
++#include <linux/delay.h>
++#include <linux/errno.h>
++#include <linux/kernel.h>
++#include <linux/types.h>
 +
-+static const char * const reset_id_str[] = {
-+	"POR", "WDT0", "PERST0", "PERST1", "eSPI0", "eSPI1", "Host0_SW",
-+	"Host0_PCIe0_SW", "Host1_SW", "Host1_PCIe_SW", "BMC", "WDT1"
++#define PCU_PWR_POLICY_CAP		0x00
++#define PCU_STA_ON_CAP			BIT(3)
++
++#define PCU_STATUS			0x04
++#define PCU_PWR_TRANS_IN_PROG		BIT(0)
++#define PCU_PWR_REQUEST_STATUS		GENMASK(3, 2)
++#define PCU_PWR_REQUEST_ACCEPTED	1
++#define PCU_CURR_PWR_MODE		GENMASK(11, 8)
++
++#define PCU_PWR_POLICY_CTRL		0x08
++#define PCU_PWR_POLICY_MODE		GENMASK(3, 0)
++#define PCU_PWR_DYN_EN			BIT(4)
++
++#define PCU_INTR_STATUS			0x24
++#define PCU_PWR_TRANS_COMP_IRQ		BIT(4)
++
++struct pcu_info {
++	const char *name;
++	void __iomem *base;
 +};
 +
-+void starfive_get_reset_event(char *parsed_str, char *val_str)
++static const struct pcu_info pcus[] = {
++	[PCU_HOSTSS_I0]	= { "HOSTSS_i0", (void __iomem *)U8_PCU_BASE_ADDR },
++};
++
++int starfive_pcu_set_pwr_mode(enum pcu_domain pd, enum pcu_pwr_policy_mode pwr_policy_mode)
 +{
-+	int reset_id = GET_RESET_EVENT_ID;
-+	int is_single_node = GET_SOC_OTP_DUAL_NODE_STAT;
-+	int subsequent_str = 0;
++	const struct pcu_info *pcu;
++	int retry = 10;
++	u32 status;
 +
-+	parsed_str[0] = '\0';
++	if (pd >= ARRAY_SIZE(pcus))
++		return -EINVAL;
 +
-+	for (int idx = 1, i = 0; idx <= RESET_EVENT_MSK; idx <<= 1, i++) {
-+		if (reset_id & idx) {
-+			if (is_single_node && (idx & (RESET_EVENT_PERSTN1 |
-+						      RESET_EVENT_ESPI1_RSTN |
-+						      RESET_EVENT_SYSCFG_RSTN_HOST1 |
-+						      RESET_EVENT_SYSCFG_RSTN_HOST1_PCIE)))
-+				continue;
++	pcu = &pcus[pd];
 +
-+			/* Found reset event, continue */
-+			if (subsequent_str) {
-+				/* More than 1 reset event */
-+				strcat(parsed_str, "+");
-+			} else {
-+				subsequent_str++;
-+			}
-+			strcat(parsed_str, reset_id_str[i]);
-+		}
++	printf("Configuring Power Domain [%s]\n", pcu->name);
++
++	if (!(readl(pcu->base + PCU_PWR_POLICY_CAP) & PCU_STA_ON_CAP)) {
++		printf("[FAILURE] No Static ON capability ....\n");
++		return -ENODEV;
 +	}
 +
-+	/* User command or unknown reset */
-+	if (!subsequent_str)
-+		strcat(parsed_str, "Unknown");
++	status = readl(pcu->base + PCU_STATUS);
++	if (FIELD_GET(PCU_CURR_PWR_MODE, status) == pwr_policy_mode) {
++		printf("[WARNING] No need to transfer...\n");
++	} else if (pwr_policy_mode == PM_ON) {
++		printf("Software Initiate Static ON...\n");
++		clrbits_le32(pcu->base + PCU_PWR_POLICY_CTRL, PCU_PWR_DYN_EN);
++		clrsetbits_le32(pcu->base + PCU_PWR_POLICY_CTRL, PCU_PWR_POLICY_MODE,
++				FIELD_PREP(PCU_PWR_POLICY_MODE, PM_ON));
++	} else if (pwr_policy_mode == PM_OFF) {
++		printf("Software Initiate Static OFF...\n");
++		setbits_le32(pcu->base + PCU_PWR_POLICY_CTRL, PCU_PWR_DYN_EN);
++		clrsetbits_le32(pcu->base + PCU_PWR_POLICY_CTRL, PCU_PWR_POLICY_MODE,
++				FIELD_PREP(PCU_PWR_POLICY_MODE, PM_OFF));
++	}
++
++	do {
++		if ((readl(pcu->base + PCU_INTR_STATUS) & PCU_PWR_TRANS_COMP_IRQ) &&
++		    !(readl(pcu->base + PCU_STATUS) & PCU_PWR_TRANS_IN_PROG)) {
++			printf("Power mode Transition is completed...\n");
++			break;
++		}
++		udelay(1000);
++		--retry;
++	} while (retry);
++
++	if (!retry) {
++		printf("[FAILURE] Power Mode Transition timeout....\n");
++		return -ETIMEDOUT;
++	}
++
++	status = readl(pcu->base + PCU_STATUS);
++	if (FIELD_GET(PCU_PWR_REQUEST_STATUS, status) != PCU_PWR_REQUEST_ACCEPTED) {
++		printf("[FAILURE] Power Request Status rejected...\n");
++		return -EIO;
++	}
++
++	printf("[SUCCESS] Power Request Status accepted...\n");
++
++	return 0;
 +}
-diff --git a/arch/riscv/include/asm/arch-jhb100/ap_core.h b/arch/riscv/include/asm/arch-jhb100/ap_core.h
+diff --git a/arch/riscv/include/asm/arch-jhb100/starfive_pcu.h b/arch/riscv/include/asm/arch-jhb100/starfive_pcu.h
 new file mode 100644
-index 00000000000..239e7e884e1
+index 00000000000..eddd5d057b5
 --- /dev/null
-+++ b/arch/riscv/include/asm/arch-jhb100/ap_core.h
-@@ -0,0 +1,13 @@
++++ b/arch/riscv/include/asm/arch-jhb100/starfive_pcu.h
+@@ -0,0 +1,27 @@
 +/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
 + * Copyright (c) 2026 StarFive Technology Co., Ltd.
 + * Author: ZhiWei Lim <zhiwei.lim@starfivetech.com>
 + * Author: Joshua Yeong <joshua.yeong@starfivetech.com>
 + */
-+#ifndef _AP_CORE_STARFIVE_H
-+#define _AP_CORE_STARFIVE_H
++#ifndef _STARFIVE_PCU_H
++#define _STARFIVE_PCU_H
 +
-+/* BMC cores status register */
-+#define SYS2_SYSCON_SOC_OTPSTRAP_STAT1_ADDR	0x001301A034
++#define U8_PCU_BASE_ADDR	0x00140A2000
 +
-+#endif /* _AP_CORE_STARFIVE_H */
-diff --git a/arch/riscv/include/asm/arch-jhb100/starfive_reset.h b/arch/riscv/include/asm/arch-jhb100/starfive_reset.h
-new file mode 100644
-index 00000000000..fcb6300a05c
---- /dev/null
-+++ b/arch/riscv/include/asm/arch-jhb100/starfive_reset.h
-@@ -0,0 +1,38 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Copyright (C) 2026 StarFive Technology Co., Ltd.
-+ * Author:	Wei Sheng Ch'ng <weisheng.chng@starfivetech.com>
-+ * Author:	Joshua Yeong <joshua.yeong@starfivetech.com>
-+ *
-+ */
++enum pcu_domain {
++	PCU_HOSTSS_I0
++};
 +
-+#ifndef _STARFIVE_RESET_H
-+#define _STARFIVE_RESET_H
++enum pcu_pwr_policy_mode {
++	PM_OFF		= 0,
++	PM_RET		= 1,
++	PM_MEMSLP	= 2,
++	PM_ON		= 3,
++	PM_WARMRST	= 4,
++	PM_INVALID	= 5
++};
 +
-+#include <asm/io.h>
-+#include <asm/arch/ap_core.h>
-+#include <linux/bitops.h>
++int starfive_pcu_set_pwr_mode(enum pcu_domain pd, enum pcu_pwr_policy_mode pwr_mode);
 +
-+/* Reset Event Status Register */
-+#define RESET_EVENT_ADDR			0x0013010034
-+#define RESET_EVENT_MSK				0xFFF
-+#define SOC_OTP_DUAL_NODE_DISABLE_MSK		0x800
-+
-+/* Reset Event */
-+#define RESET_EVENT_PERSTN1			BIT(3)	// PCIe1 Reset
-+#define RESET_EVENT_ESPI1_RSTN			BIT(5)	// eSPI1 Reset
-+#define RESET_EVENT_SYSCFG_RSTN_HOST1		BIT(8)	// Host1 SW Reset
-+#define RESET_EVENT_SYSCFG_RSTN_HOST1_PCIE	BIT(9)	// Host1 PCIE SW Reset
-+
-+/* Read Reset Event Utility */
-+#define GET_RESET_EVENT_ID		(readl((const void *)RESET_EVENT_ADDR) & \
-+					 RESET_EVENT_MSK)
-+
-+/* Get BMC AP cores status */
-+#define GET_SOC_OTP_DUAL_NODE_STAT	\
-+	(readl((const void *)SYS2_SYSCON_SOC_OTPSTRAP_STAT1_ADDR)	\
-+	 & (SOC_OTP_DUAL_NODE_DISABLE_MSK))
-+
-+void starfive_get_reset_event(char *parsed_str, char *val_str);
-+
-+#endif /* _STARFIVE_RESET_H */
++#endif /* _STARFIVE_PCU_H */
 -- 
 2.43.0
 
