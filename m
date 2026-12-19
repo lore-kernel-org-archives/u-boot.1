@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186FF606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23038606A332
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VY2V+JW1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=APn1mqlh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XPcYraR9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gWoLNdQH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E401E82181;
-	Sat, 19 Dec 2026 14:10:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EEAAC40D07;
+	Sat, 19 Dec 2026 14:10:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iABB_gx8C32G; Sat, 19 Dec 2026 14:10:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 2447882192
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689442;
-	b=Ed4n/pGoY4Kzks1sRrfu1ewtMd+M/2hRRpYeNIDIh4qnJTFgVYIYwn9i3wMl0GSfHAen
-	 LEzWxVihuKkXqMxqRVviNKjBrh5f+lCyOlmi95naPLHZdHj8vywGAp9gzG/Q5MXWhEf6N
-	 AUgz8lhx4xuwhNlRzGGeB8xt0Bm046WeF2hnkaqAe8AuM1u90u6YMdvIM+coq4f9/cayB
-	 Xn/a2b2augwwU+PHXI9RL4QfqTwBK8ZW0VoaP6Zph2wPxqktgjdTi6Y2A/bOLfi2vlAXO
-	 I4tpmSpdbSrGxox3rXGcv9KJJcz19G+f9NAvpMceRxD+xwnJKxtn8+/BDplTTjdB+Gg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0cOixQ04LgD9; Sat, 19 Dec 2026 14:10:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1802540D08
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689444;
+	b=KtZIgpvASGdlADz3opBt9MzZFjZ4sVlwqw8EbYXs32Tc8VzncNCPj8veaRNIPDp3mcF0
+	 6Nvvtuw1V/8LRGXkd/dLL0sZ9hR1wlZ/EyY2VvWwu1HysSuyxWPw6dBpRsdUIoddDdU/1
+	 FFRQQZEVl5McjYR24K/a5vicK3Jrzu50ayuYDTt4wIPuEMA31i928wWBzmPqq8seBaU5S
+	 jEFekD+OLHpRTwVepZgYhmTSkFfcvUaBiwP1R4X3aZ5AvEsgxDUR/17g1ZL7tQRwy9oS4
+	 DeQkbQLoObfK7iKpNMXgcIS6ar/a3k3417mdk9PbZAFiMc9vYuFYhBZYIM7I8mDmrgQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689442;
+	c=relaxed/relaxed; t=1797689444;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,87 +33,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=WfPGhxKAPgQDdpxlAogCDWAn6DXYo2GHDUk4nY8g4xQ=;
-	b=eS4BWQhZktYwO2wFA2B85V60EbUD8vOXZ8APfv9rCIZ2h7n/zjgPefP5yMdj2lUI8ahy
-	 s8iIOqXWCaa+7WbJbE9Lq3tCYY4X2Iyw5hylbhuNCeBflzeizJBWJ3Y2uOzkpkAMwZTsf
-	 cm7AeKLNL4IiQ8N29/qh7bLdij0SV/EcHj5fmXwigR4R/MkV3jCuZpjxlteltc9MOXY9B
-	 B3YC9hlpsSAYM6h6T5GwsKIr/DA6xWmSQQVrrqea/2f0JO8AWOHl+kGGfEVc7gSdZAuHw
-	 b3hvMmSlnxgPD+hV3F9/lc9C6K49JT2wLSJvLC2ptaEwklmwG/rjS7Mr1xC6sC3Bs5g==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=uRjMqHOTkxx8MSmemiTr8wsPx9HoD0F8y7bPSoSPS90=;
+	b=AEJpzAIqNZtO6AXl5rK+T1VcQg/zdyMmf2xwPXC0Ojg+lGdttchmD8+7e/LkCwKusD5+
+	 H6rEnj+Z7JjaM5mWofJSbYwLMVaXXFAvgfonjKVir7nmr7zCHUnFkkXJyGfswgs8qha8l
+	 oUdu9EHWYqt8lVUpIcMEGC4i+oJ/sk4ecOhbT6S4vNSfP4RFtfEAjw1syJP6GSysGlSN8
+	 nA6ps5QHJFwt++qhNsGnJLcW6Bg4VY3Vz8gX8IEZrjKQKHSZ2ArzBESYM5pwZSMoW+VsS
+	 931EF2cpT1nngqueMG0zTesLWtPALduIFlkvEXY3zPb2ZLr4xN6xxvN0HVnFqdt9YKg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689442;
-	bh=WfPGhxKAPgQDdpxlAogCDWAn6DXYo2GHDUk4nY8g4xQ=;
+	d=lists.u-boot-project.org; s=default; t=1797689444;
+	bh=uRjMqHOTkxx8MSmemiTr8wsPx9HoD0F8y7bPSoSPS90=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=VY2V+JW1Qa3Lejz4LLFhBlopXzpO7RWE3iMMt4hDZK2eDtZwHiGvzxzVutOKgBatq
-	 aGKzdqRwp2FAhdLv94EJgs/9VGjzVHzBWEO6bcbw79+NEuBFJhyt84gobRCNCBeBmF
-	 rQm/T0sfvCG/G4bhQXoVjccpj2K8yQQjRhJBvDlHqMXgmEywFMkdui6x22KX7syfnA
-	 pjcrNmVzzCpCasW87d4Ve6hO5svXo9tD0A3n6ZeyQ4DJG0vW92Pg8sCQSyG4T0HEzn
-	 CsOFBeoL2K5SDa18c236hlkeps+kx3xHjCvzP6tyQo/rmENvLHsa7A6IP/gV45gboH
-	 TYqE2LhDeYzRQ==
+	b=XPcYraR9IvhDYm0BKDc1ylbr+7fJVuFD8CgL3layNhkNfR2AKNxEJqn40cauUXzIO
+	 uRgEEju+54cV4rPG0BZz/G0fbK/Fq5iDBjG4+VYGo4lt8hIdMfLxO06gXQBtrHCcPE
+	 Wr9nYLgVKxV8xS3jg72VoVFxx55qjdVgNHyyviNyJaEe+aJjHn3Rm2xhoqeS6EvLp1
+	 KfWOtcBzNNhZAa3LFgGhoLa+RB+Ky6puyCI8m/U37BvGJmjI5yBf+KUfktqwQM/Oh1
+	 mNNcQzItKFveSll/we2xJUo3KjIT8FlRV+0fSF1WIp3I/AOyqos4gA6bpgbyzfxOHK
+	 5GnHcG0S8CkLw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2447882192;
-	Sat, 19 Dec 2026 14:10:42 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 0FD3F1A6
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1802540D08;
+	Sat, 19 Dec 2026 14:10:44 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 395E51A6
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 0130C60679
+ by smtp1.osuosl.org (Postfix) with ESMTP id 3716F82304
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Vz2pHXd0s9uu for <u-boot@lists.u-boot-project.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id V2rv0Umm9EMY for <u-boot@lists.u-boot-project.org>;
  Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 2ED7460675
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5E47682302
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=APn1mqlh
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 2ED7460675
+ header.a=rsa-sha256 header.s=k20260515 header.b=gWoLNdQH
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5E47682302
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 433EA447AE;
+ by tor.source.kernel.org (Postfix) with ESMTP id 0081661864;
  Sat, 19 Dec 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 37C0B1F000DB;
+ by smtp.kernel.org (Postfix) with ESMTPS id 01CD21F000D9;
  Sat, 19 Dec 2026 09:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797674369;
- bh=WfPGhxKAPgQDdpxlAogCDWAn6DXYo2GHDUk4nY8g4xQ=;
+ s=k20260515; t=1797674368;
+ bh=uRjMqHOTkxx8MSmemiTr8wsPx9HoD0F8y7bPSoSPS90=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=APn1mqlhHJvFa1o2nguvAmRepPdeKEw6nHGYFrqHd+bUjQR9AWu3qtdbqSRJNRoKI
- 5LQkl/i5l50CurELs+kj1GetXWiI1TnRZ/s0bXw0PtF0f4AEBJCXWXUDb7a6Uhv9d7
- QNRjQC/7/VD0XZPvdlZ0RB8M2LrzUr4YrRjhXKpKhEOXBuQ8VsHKAnMRn4VtvYs2w7
- pifpGgBV/6AG+yy6TmyqJgm8X//gXR4BIXosvyYAxsmd27IkS1vWZWf12sn5tiRxwH
- ZSoDQhdoI3Wb63C9SiLx9UK7y2xMB010+nv345h7niNZJ96rtx/MepUomL9cxRe4+U
- S2nxJ5quWKNrw==
+ b=gWoLNdQHiFOKH6E9DR9d+j82e4ptuEa0wePNPes2MDoymIiayRaX5w1YTzzrnZrCh
+ FF1qd09wIExWGL1v7fKEraQRfPV6N1GDfgZL524aYNvZ9F97Lb3/AqbZ8QPVEczwnR
+ Pxf6j+DWYIlDPrEAXM6NPWLMXRRx0jhXAC4oMgnFvoZfRdPn1x9ir8kZx9r4Tx18ZF
+ ZRtq0gusrKxgkpTPPyPETXvgMTiYy58spTp5PotlYh6HWVhfDtaaYabeukQXh0OX0R
+ j7gUXHuQdjzm9AIilnlyoe0r5pDCD/LEcFWUlPP1IjGUUsbwyXhnV4T76bjxYLg23y
+ loecQw4d7kJzQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id B9EF9557BD;
+ by lkml.kernel.org (Postfix) with ESMTP id 849A9557A7;
  Sat, 19 Dec 2026 09:59:27 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 10:59:20 +0100
-Subject: [PATCH v3 02/19] test: expo: Add a test for menu section headers
+Date: Sat, 19 Dec 2026 10:59:19 +0100
+Subject: [PATCH v3 01/19] expo: Add section headers to menus
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-expo-colours-v3-2-c48543035f45@protonmail.com>
+Message-Id: <20261219-b4-expo-colours-v3-1-c48543035f45@protonmail.com>
 References: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 In-Reply-To: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -124,11 +123,11 @@ Cc: Tom Rini <trini@konsulko.com>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=4446;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=5984;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=p9PQ1AkfYJEQlNeMJnfIgN3E7Sl4U7ChBWGI5L0sshI=;
- b=v0WkHnLa/sMotCYAvOIkPmrhA1YTLWQfa04MDJYyWlkiZq7/SeLpCTbxsD/uN+Budg5nXpdE7
- rwF6tEmXRzTBEKAz3tsUcm9rph8QGQpP8UAiQpEzR5y7XL86y7ghoOd
+ bh=GxP/mxvObSdM9I7DkoHUs4AHA0BNgPKq70VbbQKPewM=;
+ b=kVLbmOyxmMU8IR+cElmTS/Nww2sR7+n47I2TGAFVj1h6bL9FPnDJlFHCu6GyYCF29SaBE1iFh
+ UeeMxuWA29jAZNB7Rqq8mb+4m10gpBN6KaekLBINPgEKzgP5+sBhgaH
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -156,138 +155,172 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Check that up/down and the initial selection skip a SCENEMIF_HEADER item,
-that there is no action when nothing selectable is left in either
-direction and that scene_menu_select_item() refuses a header.
+Add SCENEMIF_HEADER, a menu item flag for an item which is laid out and
+shown like any other but is never highlighted or selected. A header is
+created by passing the flag in the 'flags' argument of scene_menuitem().
 
-Check that selecting while a header is current does nothing and that a
-header cannot be given a key ID.
+Up/down skip over a header, the initial selection skips it, and
+scene_menu_select_item() refuses it. A header cannot have a key ID, since
+the key could never fire, so scene_menuitem() rejects that.
+
+Move the search for the next item into a menu_step() helper, which also
+skips headers. A cur_item_id which is not found is not treated as a header
+here, so it is still rejected by menu_point_to_item() as before.
+
+This lets a menu group its items under titles.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- test/boot/expo.c | 98 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 98 insertions(+)
+ boot/scene_menu.c    | 55 +++++++++++++++++++++++++++++++++++++++++++---------
+ doc/develop/expo.rst |  5 +++++
+ include/expo.h       |  2 ++
+ 3 files changed, 53 insertions(+), 9 deletions(-)
 
-diff --git a/test/boot/expo.c b/test/boot/expo.c
-index ddfb739f9cf..4768cb96ecd 100644
---- a/test/boot/expo.c
-+++ b/test/boot/expo.c
-@@ -52,6 +52,10 @@ enum {
- 	STR_ITEM2_KEY,
- 	STR_ITEM2_PREVIEW,
+diff --git a/boot/scene_menu.c b/boot/scene_menu.c
+index 23404172093..ed20c7bc8f6 100644
+--- a/boot/scene_menu.c
++++ b/boot/scene_menu.c
+@@ -277,7 +277,7 @@ int scene_menu_arrange(struct scene *scn, struct expo_arrange_info *arr,
+ 			y += height;
  
-+	STR_ITEM3_LABEL,
-+
-+	STR_ITEM4_LABEL,
-+
- 	/* menu items */
- 	ITEM1,
- 	ITEM1_LABEL,
-@@ -65,6 +69,12 @@ enum {
- 	ITEM2_KEY,
- 	ITEM2_PREVIEW,
+ 		/* select an item if not done already */
+-		if (!sel_id)
++		if (!sel_id && !(item->flags & SCENEMIF_HEADER))
+ 			sel_id = item->id;
  
-+	ITEM3,
-+	ITEM3_LABEL,
-+
-+	ITEM4,
-+	ITEM4_LABEL,
-+
- 	/* pointer to current item */
- 	POINTER_TEXT,
- };
-@@ -857,3 +867,91 @@ static int expo_test_build(struct unit_test_state *uts)
- 	return 0;
+ 		selected = sel_id == item->id;
+@@ -377,6 +377,34 @@ static struct scene_menitem *scene_menu_find_key(struct scene *scn,
+ 	return NULL;
  }
- BOOTSTD_TEST(expo_test_build, UTF_DM);
-+
-+/* Test section headers in a menu */
-+static int expo_menu_header(struct unit_test_state *uts)
+ 
++/**
++ * menu_step() - find the next selectable item above or below the current one
++ *
++ * Section headers are skipped
++ *
++ * @menu: Menu to search
++ * @cur: Current item
++ * @down: true to search downwards, false to search upwards
++ * Return: next selectable item, or NULL if there is none in that direction
++ */
++static struct scene_menitem *menu_step(const struct scene_obj_menu *menu,
++				       const struct scene_menitem *cur, bool down)
 +{
-+	struct scene_obj_menu *menu;
-+	struct expo_action act;
-+	struct scene *scn;
-+	struct expo *exp;
-+	ulong start_mem;
++	const struct list_head *head = &menu->item_head;
++	const struct list_head *pos = &cur->sibling;
 +
-+	start_mem = ut_check_free();
++	for (;;) {
++		struct scene_menitem *item;
 +
-+	ut_assertok(expo_new(EXPO_NAME, NULL, &exp));
-+	ut_assert(scene_new(exp, SCENE_NAME1, SCENE1, &scn) > 0);
-+	ut_assert(scene_menu(scn, "main", OBJ_MENU, &menu) > 0);
-+
-+	/* header, item, header, item */
-+	ut_assert(scene_txt_str(scn, "h1", ITEM1_LABEL, STR_ITEM1_LABEL, "A",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr1", ITEM1, 0, ITEM1_LABEL,
-+				 0, 0, SCENEMIF_HEADER, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "l2", ITEM2_LABEL, STR_ITEM2_LABEL, "B",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "item2", ITEM2, 0, ITEM2_LABEL,
-+				 0, 0, 0, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "h3", ITEM3_LABEL, STR_ITEM3_LABEL, "C",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr3", ITEM3, 0, ITEM3_LABEL,
-+				 0, 0, SCENEMIF_HEADER, NULL) > 0);
-+	ut_assert(scene_txt_str(scn, "l4", ITEM4_LABEL, STR_ITEM4_LABEL, "D",
-+				NULL) > 0);
-+	ut_assert(scene_menuitem(scn, OBJ_MENU, "item4", ITEM4, 0, ITEM4_LABEL,
-+				 0, 0, 0, NULL) > 0);
-+
-+	/* a header cannot have a key, as it would never fire */
-+	ut_assert(scene_txt_str(scn, "key", ITEM1_KEY, STR_ITEM1_KEY, "1",
-+				NULL) > 0);
-+	ut_asserteq(-EINVAL,
-+		    scene_menuitem(scn, OBJ_MENU, "bad", ITEM1_DESC, ITEM1_KEY,
-+				   ITEM1_LABEL, 0, 0, SCENEMIF_HEADER, NULL));
-+
-+	/* the first selectable item is current, not the header before it */
-+	ut_assertok(scene_arrange(scn));
-+	ut_asserteq(ITEM2, menu->cur_item_id);
-+
-+	/* a header cannot be selected directly */
-+	ut_asserteq(-EINVAL, scene_menu_select_item(scn, OBJ_MENU, ITEM1));
-+	ut_asserteq(ITEM2, menu->cur_item_id);
-+
-+	/* down skips the second header */
-+	ut_assertok(expo_set_scene_id(exp, SCENE1));
-+	ut_assertok(expo_send_key(exp, BKEY_DOWN));
-+	ut_assertok(expo_action_get(exp, &act));
-+	ut_asserteq(EXPOACT_POINT_ITEM, act.type);
-+	ut_asserteq(ITEM4, act.select.id);
-+	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM4));
-+
-+	/* nothing selectable below: no action */
-+	ut_assertok(expo_send_key(exp, BKEY_DOWN));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+
-+	/* up skips the header again */
-+	ut_assertok(expo_send_key(exp, BKEY_UP));
-+	ut_assertok(expo_action_get(exp, &act));
-+	ut_asserteq(ITEM2, act.select.id);
-+	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM2));
-+
-+	/* nothing selectable above: the leading header gives no action */
-+	ut_assertok(expo_send_key(exp, BKEY_UP));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+
-+	/* selecting a selectable item works... */
-+	ut_assertok(expo_send_key(exp, BKEY_SELECT));
-+	ut_assertok(expo_action_get(exp, &act));
-+	ut_asserteq(EXPOACT_SELECT, act.type);
-+	ut_asserteq(ITEM2, act.select.id);
-+
-+	/* ...but selecting while a header is current does nothing */
-+	menu->cur_item_id = ITEM1;
-+	ut_assertok(expo_send_key(exp, BKEY_SELECT));
-+	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
-+
-+	expo_destroy(exp);
-+	ut_assertok(ut_check_delta(start_mem));
-+
-+	return 0;
++		pos = down ? pos->next : pos->prev;
++		if (pos == head)
++			return NULL;
++		item = list_entry(pos, struct scene_menitem, sibling);
++		if (!(item->flags & SCENEMIF_HEADER))
++			return item;
++	}
 +}
-+BOOTSTD_TEST(expo_menu_header, UTF_DM | UTF_SCAN_FDT);
++
+ int scene_menu_send_key(struct scene *scn, struct scene_obj_menu *menu, int key,
+ 			struct expo_action *event)
+ {
+@@ -401,27 +429,27 @@ int scene_menu_send_key(struct scene *scn, struct scene_obj_menu *menu, int key,
+ 
+ 	switch (key) {
+ 	case BKEY_UP:
+-		if (item != list_first_entry(&menu->item_head,
+-					     struct scene_menitem, sibling)) {
+-			item = list_entry(item->sibling.prev,
+-					  struct scene_menitem, sibling);
++		item = menu_step(menu, cur, false);
++		if (item) {
+ 			event->type = EXPOACT_POINT_ITEM;
+ 			event->select.id = item->id;
+ 			log_debug("up to item %d\n", event->select.id);
+ 		}
+ 		break;
+ 	case BKEY_DOWN:
+-		if (!list_is_last(&item->sibling, &menu->item_head)) {
+-			item = list_entry(item->sibling.next,
+-					  struct scene_menitem, sibling);
++		item = menu_step(menu, cur, true);
++		if (item) {
+ 			event->type = EXPOACT_POINT_ITEM;
+ 			event->select.id = item->id;
+ 			log_debug("down to item %d\n", event->select.id);
+ 		}
+ 		break;
+ 	case BKEY_SELECT:
++		/* a section header is never selected */
++		if (cur->flags & SCENEMIF_HEADER)
++			break;
+ 		event->type = EXPOACT_SELECT;
+-		event->select.id = item->id;
++		event->select.id = cur->id;
+ 		log_debug("select item %d\n", event->select.id);
+ 		break;
+ 	case BKEY_QUIT:
+@@ -456,6 +484,10 @@ int scene_menuitem(struct scene *scn, uint menu_id, const char *name, uint id,
+ 	if (!menu)
+ 		return log_msg_ret("find", -ENOENT);
+ 
++	/* a header is never selected, so a key would never fire */
++	if ((flags & SCENEMIF_HEADER) && key_id)
++		return log_msg_ret("hky", -EINVAL);
++
+ 	/* Check that the text ID is valid */
+ 	if (!scene_obj_find(scn, label_id, SCENEOBJT_TEXT))
+ 		return log_msg_ret("txt", -EINVAL);
+@@ -529,12 +561,17 @@ int scene_menu_set_pointer(struct scene *scn, uint id, uint pointer_id)
+ int scene_menu_select_item(struct scene *scn, uint id, uint cur_item_id)
+ {
+ 	struct scene_obj_menu *menu;
++	const struct scene_menitem *item;
+ 	int ret;
+ 
+ 	menu = scene_obj_find(scn, id, SCENEOBJT_MENU);
+ 	if (!menu)
+ 		return log_msg_ret("menu", -ENOENT);
+ 
++	item = scene_menuitem_find(menu, cur_item_id);
++	if (item && (item->flags & SCENEMIF_HEADER))
++		return log_msg_ret("hdr", -EINVAL);
++
+ 	ret = menu_point_to_item(menu, cur_item_id);
+ 	if (ret)
+ 		return log_msg_ret("msi", ret);
+diff --git a/doc/develop/expo.rst b/doc/develop/expo.rst
+index b94340e9a8d..86c87b3a2c6 100644
+--- a/doc/develop/expo.rst
++++ b/doc/develop/expo.rst
+@@ -63,6 +63,11 @@ select the item), label and description. All three are shown in a single line
+ within the menu. Items can also have a preview image, which is shown when the
+ item is highlighted.
+ 
++A menu item flagged `SCENEMIF_HEADER` is a section header. Pass the flag in the
++`flags` argument of `scene_menuitem()`. A header is laid out and shown like any
++other item, however, it is never highlighted or selected, so the user can only
++move between the items around it. A header cannot have a key ID.
++
+ A `textline object` contains a label and an editable string.
+ 
+ A `box object` is a rectangle with a given line width. It is not filled.
+diff --git a/include/expo.h b/include/expo.h
+index 4dee479e9a0..3127b4fd5f2 100644
+--- a/include/expo.h
++++ b/include/expo.h
+@@ -405,9 +405,11 @@ struct scene_obj_menu {
+  * enum scene_menuitem_flags_t - flags for menu items
+  *
+  * @SCENEMIF_GAP_BEFORE: Add a gap before this item
++ * @SCENEMIF_HEADER: Item is a section header (shown but never selectable)
+  */
+ enum scene_menuitem_flags_t {
+ 	SCENEMIF_GAP_BEFORE	= 1 << 0,
++	SCENEMIF_HEADER		= 1 << 1,
+ };
+ 
+ /**
 
 -- 
 2.56.1
