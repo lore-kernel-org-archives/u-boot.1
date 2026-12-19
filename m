@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14041606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B229C606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ABqZ9v1I;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qtKFhjdg
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uo8SksXx;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=imWe9zyF
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BE8BE411DD;
-	Sat, 19 Dec 2026 09:43:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 58D7841223;
+	Sat, 19 Dec 2026 09:43:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eWqSf8b4j4gh; Sat, 19 Dec 2026 09:43:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 29D9A411F3
+ id E6_B1I1GP9v1; Sat, 19 Dec 2026 09:43:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9101641206
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673408;
-	b=djtzxfqLSpKopug7dLb2VjfVJAIQUouVJ4mzwUBc3ai6rLPCAB9VMVIl16N3LU0OBmPg
-	 MYm/5Qltht/AonEKsiWll25v447IK9iut5gX1nLNmC5j0gnKqlUJIprFn1V4prFJ6uvpS
-	 AYtdavz3vYqA4EQcm6o+8GeWusoZE8sZVHYhYme64gJ4CPPOH2o0nrIkYnfpQA/FVq73k
-	 27XiXbuEqVf2ZAuinhVZESlamMLnHNC1EIhsLyjWgz7otMcgDmZYEJqWk5sujKKcGaKW3
-	 FetDI3+QfUdE1SdK8qNyzB0VNmbCwzNaVP72GJwWuhsT0CSyh95XjEQ4Q7n9EP8LJqw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673413;
+	b=FPw30xmFuX7ChmQdX6gy2hF3s8OZaZ0kvL//ZQLCP1+5W2Ie2mDOAsmEXzZXZEhWbta6
+	 WDBzK2w5Y/vJ8fRZCOqFgAA1RnDDIg0TQB5QM3rI5EfIiK10AOutE6k1Rt5g+bVlsRm/E
+	 5pK5+mDV5Txde7PTnmTGKwBcTdll6ylMO+Soj547MAREFevKRVuuoqtrWLDmaBq68ySob
+	 9JFyBdPUPa23EPlhGQJ0Duzu68h7z+7OajUxQcbYkHwdZkklVMvz7zYx1OoDbRgjVwdEC
+	 lQyfdVTMCdszjIXph8IBxNWCeLmcP8kGlg+NWXvow7QKJZt+Oakr1v3XjZKrC2Rcygg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673408;
+	c=relaxed/relaxed; t=1797673413;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=eRSDq8vZyt6DQEab28IEtpUiEkpn1X1zAa9B2eqf7k4=;
-	b=XjNIEkx/R2Qcjp1cba5EIEU4410cKE0zFtpjKC0ExGKf9p7KYFl11qGW4SNR5wEcBNK+
-	 H3VGbecIlUDitFE0UXfgs5CUc1xFcvlMV6BDkP9nkSgyELXYtm0eA47Bqsk9mhaXgc75D
-	 OrtcqoSmvFQJwrUowL2fwHABPfUoayhkCbloQGzSIz40+UqcEdrFKIucFEUVaRxW5W4Ee
-	 e0OTE5cK6arIF5u0x13j3gstyPqQSsaZN6PRK0WBc2F9Xiurdym+2PBAD7/aOF3x7dt/t
-	 rdo7RONelDeIaZ02iImpsuFQJu587ebsabstJUF6AXXgf+Z3GoXChthzU272wXVbtSw==
+	bh=E4KlOOp1trorgv+CeZRpv/XiB0EmJSPL4TCVaWHB4wA=;
+	b=aEePn049AiPcnZCetWZvEs/R5FJrflu8DLKUOj4fhU/PVwlv1R5zsNrF3PXJpTNd6cAX
+	 p4vbtIlxu0X+REIYSrJwrDwpn61zaVt8oriTqWI7s2GujfRyylKlYGa7U3MNZJozdk24i
+	 MoObuxd1kEG7D/XQ/HWB5seyYeuUG8l1gEbCU+bYU+xUQd35Cdc6rwhHOVbGtq8J/psPK
+	 p/NCde6+p4fGq1CMQ7Id3chsiuC1154dSReOWYinWjBAwfR9YyS8ywgB0QRN6QUXnKaHK
+	 S7hQfqJpsthD50nKcqR7+ePnBi92Hpy4UC1rwojtpF2ytqVL62kCqkp82FDveXONl1Q==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797673408;
-	bh=eRSDq8vZyt6DQEab28IEtpUiEkpn1X1zAa9B2eqf7k4=;
+	d=lists.u-boot-project.org; s=default; t=1797673413;
+	bh=E4KlOOp1trorgv+CeZRpv/XiB0EmJSPL4TCVaWHB4wA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ABqZ9v1IYh+om/x3cBIee/uo19nw+/tpPLi++9TrFx9Ep0CgFEdB1VgnPEqVfDNjb
-	 oIgehYetTI4y1CGNrn95edGyxPQlga0fCyZo+B7UpOTuGy9SZ7BKA6bbi0pq9bOaEY
-	 rkqW9y6G0mhzi9+AndXsWgkHemtcWBB2fCD+GE4Khru7jCCmdeXGuEJeNangsTWIjr
-	 F7kDjn0hIm7Zg8+oFWoeDKH5uO5a8owdnPax4neymhxpkl3m+nv/7HkKSb7LXgdkUN
-	 9aieNUs841EFY9WqDI+uSWmxP82029i3KrBCuBEKXngm2aV11zT7hhQqXabbMdDIux
-	 NKCxW0ws3gAcQ==
+	b=uo8SksXxfnNCJ9NGqO0HpDYoRG+my48rSlS0wGre+0BtuukpREwBbWmfA6ZseWyNk
+	 BywGyIy03NsTouuzlFcccd8WgwjKe86xvy0rD560ffr6/IhH2SjxEaUBvFhPE4Aeki
+	 zcrFNpPoUJ5tewymAK0Pyg2rM9qG1Yi36q5Es8fTAqQfD3C1H4FvI0zvtgqKlDVQ9v
+	 FGYQJRVJTRhqsxLjTnTs2sUFlpJtQ2+SUlTcr0TMdUJGXz/pxufHuHcYbWYA31CYKT
+	 88F2VTnqEDw6TWlFvLkuFc5P4oxN9H+EmzFoNCu6pi2xHAoLiDakWQyHlJtEpyDe+d
+	 ObpG39gUkuX8A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 29D9A411F3;
-	Sat, 19 Dec 2026 09:43:28 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 8915A1A6
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:26 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9101641206;
+	Sat, 19 Dec 2026 09:43:33 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 805D6E4E
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 78D16400B7
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:26 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 6627D606B3
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8zhSbYCBUqZA for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:43:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 63C9840063
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::432"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9VlDwB-2U74C for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:43:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 359D26068F
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::432; helo=mail-wr1-x432.google.com;
+ client-ip=2a00:1450:4864:20::42c; helo=mail-wr1-x42c.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org
- header.a=rsa-sha256 header.s=google header.b=qtKFhjdg
-Received: from mail-wr1-x432.google.com (mail-wr1-x432.google.com
- [IPv6:2a00:1450:4864:20::432])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 63C9840063
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:25 +0000 (UTC)
-Received: by mail-wr1-x432.google.com with SMTP id
- ffacd0b85a97d-4cf418d85bbso1755784f8f.2
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:25 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=imWe9zyF
+Received: from mail-wr1-x42c.google.com (mail-wr1-x42c.google.com
+ [IPv6:2a00:1450:4864:20::42c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 359D26068F
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:43:29 +0000 (UTC)
+Received: by mail-wr1-x42c.google.com with SMTP id
+ ffacd0b85a97d-4ecce8cff9aso1459299f8f.1
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:43:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797673403; x=1798278203;
+ d=linaro.org; s=google; t=1797673407; x=1798278207;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=eRSDq8vZyt6DQEab28IEtpUiEkpn1X1zAa9B2eqf7k4=;
- b=qtKFhjdgIalCmg0swUsn/V0dsTjf+vWuIiDbS5B0Ao19AAZ1FkKG7TQmMRKSyyT7+B
- TSjRXHESAYFO1zN8dW0hKUQnrBApijxOpchjt8zDEUCzdXzPzWJzutj8DgfAd4TE6H8i
- HY7LlSOxvVDcpNUHx4btq14LLGKWdMURBeKcINlejV0IrwY9VGGPn3RIZNMOki6TjW9b
- LCI5VaSdvI4gxodWgo4s9HSapgXdFUGzR6E/0048crbX8ufc498iBXhbxxjIrJwbWkzD
- 8Gj9bjXYw06WMIl8Cie0v1dV/tQnh2Tby3tGBQWp6ql4kAL76WM2Zs/kEJWRpLiyqKnl
- 1WLA==
+ bh=E4KlOOp1trorgv+CeZRpv/XiB0EmJSPL4TCVaWHB4wA=;
+ b=imWe9zyFbuP9wgeXkqXVTHiRxQqHtC+xkRYzQurLR2F6nbdLraH3x/Z9E7QAvK1JOR
+ MPDa64w0DGTzUkWnEVeB9MClccqBTYc2YIbQSsZ5ryGnV943sEqn9KoSfn7+tSpE44rd
+ +A42E0DRZeKEOgCzSD8o4E2ONX4V3E2yzMEJElhslHwX6sC2DPdOgh/fm79dj4keAB4x
+ ArIMu3FLuaPxlvP344X/MlDabx80tduQTcULbNaT4bHNePFSysA2lujLQo3TFcCGB1Q0
+ BiWFXcuoyU4Fnjq1lsupx1GSAq+JzKnhR7Z1q2pJgqS6yelflFoT4lnq3NjTG5lmxsux
+ T9xQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797673403; x=1798278203;
+ d=1e100.net; s=20260707; t=1797673407; x=1798278207;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=eRSDq8vZyt6DQEab28IEtpUiEkpn1X1zAa9B2eqf7k4=;
- b=NbMKRrQDkCRqpb113lv/BPQAHpXyz0/YNZ3naZGJNQIlFozHRnt/4wzlsE6P3zQXCZ
- QvLgwUXeeR8Xd/KW3Mx2r+9P/fTXNHPVP7LDNYIVbuRjTb6NgpMpDbnJlFvVb8jsNFu6
- DSFrzSPJMS9jcfb5Fp8dDXwOSyg8uXQt7A4AVbaXXWTp620G9sOZKOybmDau7ce0GtMl
- nG2vBTPFnq/CQ/K5cKaiycY87kKA1FQMooNqV6yDI8XDYRcCqfMqaMyV69i1DJXsLK/s
- JljPE5wwyUpEzMD+zCtptwK9WI/6ux5kZfYGHxCpkm1GnN0EM3XPTpngP1Ov5zEFd8Ze
- e9pw==
+ bh=E4KlOOp1trorgv+CeZRpv/XiB0EmJSPL4TCVaWHB4wA=;
+ b=IAi/X0Q8Axy2uIcfyU7jyVi4PICHVv4JDo+UR2S6fClh/De1IXIbwlPJ5eTA00/tFG
+ WwXxyBK4X43yt2J7r8fHF/5IUESNKccikFOWBQ1OfQEw0HaUjfEW4nPoelk12vh0GVl4
+ /Qp7GLKI7nzwAPMb8yzPXziTpVqlb5+6d8JhYozu2kSTwwGAQcbuGvZi7R4r4gfdnvAC
+ fEE4/jUzXJ1rXaTUnOCMlrFHDHkqdoXzlVrtcvlKeSht4AoSYsNYHsGdEFirAXscox+/
+ cEKAxuKVBWK7mFtYOOhg8NWRQ9NoRDYvEJ4EiErIONzKJEiFPOMMjnZ9/qbo+8xUl2yp
+ Yybw==
 X-Forwarded-Encrypted: i=1;
- AL+hErFn+xwsMmwLMOu/bBEiCqAK85KwaWdAW5DgbQf7921QKo4sGt/WZFbWOakNqzZpPbEnjShq4oQ=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uElf6ehhJlnNthtQNVF9JGGYT1CnLLajBPPSJqpGmMa3H5Vi0X3
- BmXGIEQQtimHd//9gPKj272IyrVdP6prpgfs1F221obnNrP8oBimOUAL6+3evRgpS7oeAe2UV+P
- g7p7IA3U=
-X-Gm-Gg: AZFdTZe/wXFwOTnU7gweyEZ6RYpJWu2yjoj/TOuql6mSgORhNXaNT110nztrAtMZ1K/
- 48LTxqUelOrH6peQGBnUY4BcyT/71b8+I3UXYoA54L2fsBobPPp/0uow9xaXnvacF4wXT9exd/5
- RqPDhmFSfKex3NkDEUT/iw8aYr9+f3gax99EziacuxGVyZFLmyXOmAF94DUV513GThm2KiVjH2c
- viFpiuy/DGnTqSv5LVqEXU1+DY+helyy+bgQgnc2WK8bNvqjgGGyx+3UF5XZVNi4ttq1KSoWUQH
- rXK2n+dVVRrU1l6H3TwY26bJxFBOYH6NibVSnmJm2liokrStqeWOJwBJYx57dSP/JMVVGKnpZDT
- cvef13G72djzMmsAnP55Pd7Bg4EoVfDYIF7H1oMAHEJzny7+cmdjkcqEsc7b7LPq/AJQOEq6ESa
- hDNR1sVUQLJuXxZV5fnuDXEYvUC3om8juDcSa3/JE1feAPnaYbT3OJDZCTX448JvWx0BWm5u8Qz
- Sv6ZIOBWbptS3XBYMOFRaWwLgNFnpOOcixgB2GYuRYgmeWvsXtwO3j7gJfD+9d7PyvT5KIsdZkv
- MrTB5j6nR3qUVRlK2H8EORtyVpvIRqLk6akI1ngXrlwji0To23/AddU3Ms8KF7qomDiSlxivaQq
- 2LJVa1JGGlqPbFOHNUbmYJJZtN7qYmJUBV6E5veHKnzISPbI8CNPd4rOJgmx9pIGCe+5VIzuJfR
- vUt7xtuBN/LTGcz2aLQFe82WXfeD+UGOrFH7Qs5x6RDApYUp3lHD+xxtkgpHpvLOXOgaXIPgLcK
- H5UOVotTJxnM/zlyuF0ipwjYZzw84tJio5RCf7nCa4b8VX3D/UXT+Yyduf0GhlpiIdKqfzQ4qDr
- Z+E870els+26uhzwIpSXPYUAQU1u6LYaxhNjDUMOu2sfwRx7slYebM0+B+7el1kz4K2OZ983nsx
- 9MFNddjcAcWcHlaLtClEoddy6XtuyNACPZoucHnDxdr6HJWbDKGrnWz5rL9d/V6AzpDxLLjYnev
- VKq4uhX23nfw==
-X-Received: by 2002:a05:6000:178f:b0:4d5:a2ed:6764 with SMTP id
- ffacd0b85a97d-4eee285a523mr2000289f8f.46.1797673403415; 
- Sat, 19 Dec 2026 01:43:23 -0800 (PST)
+ AL+hErGa9st/UHf2zqPlZOCoa9EgdE41FwF4erad8U7iGQHRV6hn6nOhBkuIKMJH+iVUocSAK1LDHEA=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEG5O5Cx0qYUr8GUzOWAhjyYzMzeOePEZ3/qrQtnH4ANKG6mWe0
+ OrmqDEllk0c6gwuKU2zci4a1ZgSp79lN4J2iP+nkRz/X93inierCKNHlTTJCSvN0CYc=
+X-Gm-Gg: AZFdTZdofFIid/5ZI7cE15VAMYjlHt0WfCfFbYUEzM2ADtgrzKdz8AkVW9XqIxs4ZKb
+ yVmxhSwe01ozKO4LESZMi6pL29jb+CVDrm58E8WzKEzh6iJltiM/wT5KNJc/Icbwyg74L+j1+hL
+ qnWg6+knG1oHzSvRUB3ji+SogdzAHFCfLsV9dJ7olBEwLNZXo6lEzIR1Q55mLVhikamNq41UKkG
+ bmc2Etotfivs7ZYS0G552sBHwsdlumik0wObREEgITkUkg9zPByOTQMhmLskdCk1meE1VseqaVf
+ mIJvNpsvwthngGoURmh5am9jSiEjDA9DuKacXoum8g+odOT8s7CZvtlBxE63G/oseKj+AEaUx/C
+ pQPeLD0vNjPFG+coATYkhz0QfUmO0r4H7FLaJAZ+emkvEvLP0Pae8zyl3UMzdmRgQeDVrP4nM3c
+ SaQu2WwwlytS/ST7QxSZpBn1hM78h+ksnj1xG7oQyuGoTAp9qvk6lJxPJJ6eOjFyk3g/3Tt5WDG
+ hABO9NuqeQaIBg1BsWQVxMOqltD410lZoWDDHV79nWZVwNsgQFWDWgD1Pww79wgMEaWgNX5FXsv
+ l/naqgElfmhEWgQwAMVdeYdzsSSSKcfFw/xgY195jEbA/C6sSWWsN705gsNek5dQwm2ZzpEo3GE
+ jT+XEgLn4KW5tIzxsXYpe+29SqWCrzZJqiXyHYjkna6/2BzBVuZ0GzMlfyU7fB2ysHAWr1DZwS5
+ wDVURW15zrHyCvOkTy4Exoc3bf6/cuw53Ub10D7sY5/cyp/5kuQylvgK9z7R/z1nThcES6K34kx
+ 1s2vnIssBleuCOgWhA5IAgo6c0w3eiK7hBnchOIvoaINEOjsHTn1cR4la5TRw1DN6NDQdAci1RQ
+ plogTKoUE38OAxwPYmdfzdCEhrnTyBqRjqWvu8b897Ga2f/b42W5h7pXqPixdvRwxhfXDZ9XRms
+ qF7+H/4bP39jCtcMgYtGFB0KVc3knNRRvMXCAoBXxyaCyyrNymlfpy+VxLAuIjqBhd7+l1+ihJS
+ 5LUjaENC6nMw==
+X-Received: by 2002:a05:6000:26c1:b0:4eb:b329:ea72 with SMTP id
+ ffacd0b85a97d-4eef5a4a031mr1570909f8f.21.1797673407234; 
+ Sat, 19 Dec 2026 01:43:27 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.22
+ ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.43.26
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 01:43:22 -0800 (PST)
+ Sat, 19 Dec 2026 01:43:26 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  u-boot@lists.u-boot-project.org
-Subject: [PATCH 09/22] efi_loader: Move the runtime part of efi_variable_tee.c
-Date: Sat, 19 Dec 2026 11:40:54 +0200
-Message-ID: <20261219094219.1582403-10-ilias.apalodimas@linaro.org>
+Subject: [PATCH 10/22] efi_loader: Move the runtime data of efi_boottime.c
+Date: Sat, 19 Dec 2026 11:40:55 +0200
+Message-ID: <20261219094219.1582403-11-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
@@ -170,183 +169,127 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Continue moving runtime services to their own self contained .o.
 
-Move the runtime variable services of the OP-TEE backed variable store
-to lib/efi_loader/runtime/efi_variable_tee.c.
+The system table, the firmware vendor string and the list of events
+live in the EFI runtime region. Move them to
+lib/efi_loader/runtime/efi_boottime.c, together with the FW_VERSION and
+FW_PATCHLEVEL definitions the system table needs.
 
 Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- include/efi_runtime.h                     |  3 ++
- lib/efi_loader/efi_variable_tee.c         | 47 +------------------
- lib/efi_loader/runtime/Makefile           |  4 +-
- lib/efi_loader/runtime/efi_variable_tee.c | 56 +++++++++++++++++++++++
- 4 files changed, 63 insertions(+), 47 deletions(-)
- create mode 100644 lib/efi_loader/runtime/efi_variable_tee.c
+ lib/efi_loader/Makefile               |  4 ----
+ lib/efi_loader/efi_boottime.c         | 18 ------------------
+ lib/efi_loader/runtime/Makefile       |  5 +++++
+ lib/efi_loader/runtime/efi_boottime.c | 27 +++++++++++++++++++++++++++
+ 4 files changed, 32 insertions(+), 22 deletions(-)
+ create mode 100644 lib/efi_loader/runtime/efi_boottime.c
 
-diff --git a/include/efi_runtime.h b/include/efi_runtime.h
-index 2ff5856ad0d9..b11abe7e9a72 100644
---- a/include/efi_runtime.h
-+++ b/include/efi_runtime.h
-@@ -74,6 +74,9 @@ efi_status_t setvariable_allowed(const u16 *variable_name,
- 				 const efi_guid_t *vendor, u32 attributes,
- 				 efi_uintn_t data_size, const void *data);
+diff --git a/lib/efi_loader/Makefile b/lib/efi_loader/Makefile
+index d4cd69c3eb71..d2ceaddf15f1 100644
+--- a/lib/efi_loader/Makefile
++++ b/lib/efi_loader/Makefile
+@@ -8,10 +8,6 @@
  
-+/* Defined in lib/efi_loader/runtime/efi_variable_tee.c */
-+extern const u16 pk[];
-+
- #endif /* CONFIG_IS_ENABLED(EFI_LOADER) */
+ asflags-y += -I.
  
- #endif /* _EFI_RUNTIME_H */
-diff --git a/lib/efi_loader/efi_variable_tee.c b/lib/efi_loader/efi_variable_tee.c
-index 6a1fa39bb6f3..559ddf523890 100644
---- a/lib/efi_loader/efi_variable_tee.c
-+++ b/lib/efi_loader/efi_variable_tee.c
-@@ -20,6 +20,7 @@
- #include <efi.h>
- #include <efi_api.h>
- #include <efi_loader.h>
-+#include <efi_runtime.h>
- #include <efi_variable.h>
- #include <malloc.h>
- #include <mapmem.h>
-@@ -38,10 +39,8 @@ static const char *mm_sp_svc_uuid = MM_SP_UUID;
- static u16 mm_sp_id;
- #endif
- 
--extern struct efi_var_file __efi_runtime_data *efi_var_buf;
- static efi_uintn_t max_buffer_size;	/* comm + var + func + data */
- static efi_uintn_t max_payload_size;	/* func + data */
--static const u16 __efi_runtime_rodata pk[] = u"PK";
- 
- struct mm_connection {
- 	struct udevice *tee;
-@@ -902,50 +901,6 @@ out:
- 	return ret;
- }
- 
--/**
-- * efi_query_variable_info() - get information about EFI variables
-- *
-- * This function implements the QueryVariableInfo() runtime service.
-- *
-- * See the Unified Extensible Firmware Interface (UEFI) specification for
-- * details.
-- *
-- * @attributes:				bitmask to select variables to be
-- *					queried
-- * @maximum_variable_storage_size:	maximum size of storage area for the
-- *					selected variable types
-- * @remaining_variable_storage_size:	remaining size of storage are for the
-- *					selected variable types
-- * @maximum_variable_size:		maximum size of a variable of the
-- *					selected type
-- * Return:				status code
-- */
--efi_status_t EFIAPI __efi_runtime
--efi_query_variable_info_runtime(u32 attributes, u64 *max_variable_storage_size,
--				u64 *remain_variable_storage_size,
--				u64 *max_variable_size)
--{
--	return EFI_UNSUPPORTED;
--}
+-CFLAGS_efi_boottime.o += \
+-  -DFW_VERSION="0x$(VERSION)" \
+-  -DFW_PATCHLEVEL="0x$(PATCHLEVEL)"
 -
--/**
-- * efi_set_variable_runtime() - runtime implementation of SetVariable()
-- *
-- * @variable_name:	name of the variable
-- * @guid:		vendor GUID
-- * @attributes:		attributes of the variable
-- * @data_size:		size of the buffer with the variable value
-- * @data:		buffer with the variable value
-- * Return:		status code
-- */
--static efi_status_t __efi_runtime EFIAPI
--efi_set_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
--			 u32 attributes, efi_uintn_t data_size,
--			 const void *data)
--{
--	return EFI_UNSUPPORTED;
--}
+ # These are the apps that are built
+ apps-$(CONFIG_RISCV) += boothart
+ apps-$(CONFIG_BOOTEFI_HELLO_COMPILE) += helloworld
+diff --git a/lib/efi_loader/efi_boottime.c b/lib/efi_loader/efi_boottime.c
+index bcb01c92cf44..95ad66d00985 100644
+--- a/lib/efi_loader/efi_boottime.c
++++ b/lib/efi_loader/efi_boottime.c
+@@ -33,9 +33,6 @@ static efi_uintn_t efi_tpl = TPL_APPLICATION;
+ /* This list contains all the EFI objects our payload has access to */
+ LIST_HEAD(efi_obj_list);
+ 
+-/* List of all events */
+-__efi_runtime_data LIST_HEAD(efi_events);
+-
+ /* List of queued events */
+ static LIST_HEAD(efi_event_queue);
+ 
+@@ -3999,21 +3996,6 @@ static struct efi_boot_services efi_boot_services = {
+ 	.create_event_ex = efi_create_event_ex,
+ };
+ 
+-static u16 __efi_runtime_data firmware_vendor[] = u"Das U-Boot";
+-
+-struct efi_system_table __efi_runtime_data systab = {
+-	.hdr = {
+-		.signature = EFI_SYSTEM_TABLE_SIGNATURE,
+-		.revision = EFI_SPECIFICATION_VERSION,
+-		.headersize = sizeof(struct efi_system_table),
+-	},
+-	.fw_vendor = firmware_vendor,
+-	.fw_revision = FW_VERSION << 16 | FW_PATCHLEVEL << 8,
+-	.runtime = &efi_runtime_services,
+-	.nr_tables = 0,
+-	.tables = NULL,
+-};
 -
  /**
-  * efi_variables_boot_exit_notify() - notify ExitBootServices() is called
-  */
+  * efi_initialize_system_table() - Initialize system table
+  *
 diff --git a/lib/efi_loader/runtime/Makefile b/lib/efi_loader/runtime/Makefile
-index 18e50b45dac9..4daf855e9a4a 100644
+index 4daf855e9a4a..03be2d68d73f 100644
 --- a/lib/efi_loader/runtime/Makefile
 +++ b/lib/efi_loader/runtime/Makefile
-@@ -7,7 +7,9 @@
+@@ -5,6 +5,7 @@
+ # Copyright (c) 2026, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+ 
  rt-y += efi_runtime.o
++rt-y += efi_boottime.o
  rt-y += efi_var_common.o
  rt-y += efi_var_mem.o
--ifneq ($(CONFIG_EFI_MM_COMM_TEE),y)
-+ifeq ($(CONFIG_EFI_MM_COMM_TEE),y)
-+rt-y += efi_variable_tee.o
-+else
- rt-y += efi_variable.o
- endif
+ ifeq ($(CONFIG_EFI_MM_COMM_TEE),y)
+@@ -21,6 +22,10 @@ rt-y += lib-u16_string.o
+ # do not clash with it
+ efi-rt-local := crc32 crc32_no_comp u16_strncmp u16_strnlen
  
-diff --git a/lib/efi_loader/runtime/efi_variable_tee.c b/lib/efi_loader/runtime/efi_variable_tee.c
++CFLAGS_efi_boottime.o += \
++  -DFW_VERSION="0x$(VERSION)" \
++  -DFW_PATCHLEVEL="0x$(PATCHLEVEL)"
++
+ # Position independent code, which must not depend on anything outside of
+ # the runtime: no stack protector guard, instrumentation or LTO
+ ccflags-remove-y += -fno-PIE -fno-pie -fno-pic -fpic -fPIC \
+diff --git a/lib/efi_loader/runtime/efi_boottime.c b/lib/efi_loader/runtime/efi_boottime.c
 new file mode 100644
-index 000000000000..335879dd8094
+index 000000000000..fcc985684929
 --- /dev/null
-+++ b/lib/efi_loader/runtime/efi_variable_tee.c
-@@ -0,0 +1,56 @@
++++ b/lib/efi_loader/runtime/efi_boottime.c
+@@ -0,0 +1,27 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ *  EFI variable service via OP-TEE, runtime part
++ * EFI boot time services, data needed at runtime
 + *
-+ *  Copyright (C) 2019 Linaro Ltd. <sughosh.ganu@linaro.org>
-+ *  Copyright (C) 2019 Linaro Ltd. <ilias.apalodimas@linaro.org>
++ * Copyright (c) 2016 Alexander Graf
 + */
 +
 +#include <efi_loader.h>
-+#include <efi_runtime.h>
 +
-+const u16 pk[] = u"PK";
++/* List of all events */
++LIST_HEAD(efi_events);
 +
-+/**
-+ * efi_query_variable_info() - get information about EFI variables
-+ *
-+ * This function implements the QueryVariableInfo() runtime service.
-+ *
-+ * See the Unified Extensible Firmware Interface (UEFI) specification for
-+ * details.
-+ *
-+ * @attributes:				bitmask to select variables to be
-+ *					queried
-+ * @maximum_variable_storage_size:	maximum size of storage area for the
-+ *					selected variable types
-+ * @remaining_variable_storage_size:	remaining size of storage are for the
-+ *					selected variable types
-+ * @maximum_variable_size:		maximum size of a variable of the
-+ *					selected type
-+ * Return:				status code
-+ */
-+efi_status_t EFIAPI
-+efi_query_variable_info_runtime(u32 attributes, u64 *max_variable_storage_size,
-+				u64 *remain_variable_storage_size,
-+				u64 *max_variable_size)
-+{
-+	return EFI_UNSUPPORTED;
-+}
++static u16 firmware_vendor[] = u"Das U-Boot";
 +
-+/**
-+ * efi_set_variable_runtime() - runtime implementation of SetVariable()
-+ *
-+ * @variable_name:	name of the variable
-+ * @guid:		vendor GUID
-+ * @attributes:		attributes of the variable
-+ * @data_size:		size of the buffer with the variable value
-+ * @data:		buffer with the variable value
-+ * Return:		status code
-+ */
-+efi_status_t EFIAPI
-+efi_set_variable_runtime(u16 *variable_name, const efi_guid_t *guid,
-+			 u32 attributes, efi_uintn_t data_size,
-+			 const void *data)
-+{
-+	return EFI_UNSUPPORTED;
-+}
++struct efi_system_table systab = {
++	.hdr = {
++		.signature = EFI_SYSTEM_TABLE_SIGNATURE,
++		.revision = EFI_SPECIFICATION_VERSION,
++		.headersize = sizeof(struct efi_system_table),
++	},
++	.fw_vendor = firmware_vendor,
++	.fw_revision = FW_VERSION << 16 | FW_PATCHLEVEL << 8,
++	.runtime = &efi_runtime_services,
++	.nr_tables = 0,
++	.tables = NULL,
++};
++
 -- 
 2.53.0
 
