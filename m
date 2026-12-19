@@ -1,136 +1,139 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B492606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D608606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VPUBCNWF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfR3pmwO
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wIxtEydw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbvFadDG
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id DE50840D0E;
-	Sat, 19 Dec 2026 14:10:39 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 130396063A;
+	Sat, 19 Dec 2026 14:10:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bupamLJdivym; Sat, 19 Dec 2026 14:10:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D2FA840D05
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689439;
-	b=rWahTPICGie9RyvxlxNJREmaDYLMfrAZqXGaivK1wVkgPPaxr9AlcmqEIO0sZQaFoBo5
-	 u1E9nt9wV63tmjkJ2UhqVO5onx26UOuY0IttKtCqRmOvZMQbEc9Z4i9EqDAi6B0YmQv90
-	 zDFWvG9Or5HsCUWgVRJjli/GALf6LEERyNs5MGZ/xSm2bVp96sksUc5pnal1TsHlcochQ
-	 LmQOg3m6HmwQ0fdwfwx8Zc2xxZB4AgEk0VeIZfijH2uyp0IdCHN9j/SnFtqx2jJW36Xwo
-	 6AHpzGgMHxZVZfcyTAWbbqCArTC8sR1yDoSwV9pV9faKWFEFPldBL1XPMlADvjlwmwg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4w9Eo8Rjp7ct; Sat, 19 Dec 2026 14:10:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 4B4436065F
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689440;
+	b=GWLOCgw+4gIq2n0vY2mecd8lKHOCga3+M2qb2eerCd3KeCtUJTTllwN2J9jhxv2Bo2x/
+	 Ed02bzzxQ1UwdREgi7RgvLdYfpoLOWldD3cZpkjC9EHfQp0IRbRq8YALJ9vIAq4ko7Dl2
+	 Sduonwxm9b41HC4BIUQYxPLhT/9p/mh8bMcj8XpK7RIg0JTF7imOtzVZoloLGDcMpv7u/
+	 tTwzIg1FLOX8228XoZKR+JkwgYV1MsSTRFkXTjgkwMbY6CWC4+MSCkjARxJ+X5yMNDPPS
+	 DY/DsyJ9HPIZ8MXhgtR/Du5EGatmXM93gCTvg0o9rdO5DXApKfvmLfqKnfXD/nIM0ZA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689439;
+	c=relaxed/relaxed; t=1797689440;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:X-Mailer:Content-Type:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
-	b=Tz/Ew3bFhnMPXP2JXHAhNpYdKux0Eqy4uIh0g6AT37U0fn68Bxt8NGwywN+UM4mb3Upb
-	 JxhkgVqNPqil8lACaH/ZzV6/QKbvpK14FjI/5emzLSjnWm3Ib+dEN4ty57PKs8F7VI55l
-	 b7WFwnjjVtEPRluJm35T68Jo8eyrvydTayErT1GqejsUfpmIe3axkQh/YP323ZAp7YTsi
-	 uPr3uc2kBfKMVM0uHFyqWtk2JdQOZqPhtsMrhpMJtCu03MWh3DfkC6UtPwEJoLm6c2jhS
-	 ZnLf2P02c1MCfyH2teMxiM+zTJjReQMg2E3nV0lW6NbuNqW7GfC282+03+lwJWmSxcg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfR3pmwO;
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
+	b=aWpplnwX+EcpwPOKefsJDbiwPp1dbJ1HT+Bp4whZv5Vci5XklU1QQCIUxTxQ7DWwnLat
+	 rKuULoVKKoLcDe19rycNhouCr6RyUIeLGPhOFMOjnGW1jvxjyWaXuT1+j16ORhT4gajTB
+	 75lnquYg9AfvgwPKdT2Vkf4LL4xznsOA+i40fID2q5qVo07j0Lv/nY/QM8vGG3Ts30+aS
+	 RSkLpTvM1/wiDpG9q2VpUgDhQ446iPSsiS/xQiat4yL7KvSFhXYhfZXaAiW1J8bpQElYg
+	 DjKGPnhBKD41EJZ88BojnqKrdJqwgwPp5GD8M1oPtrA6GhnP0b9REhsOa949a+bFBww==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689438;
-	bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=VPUBCNWFdAJWDoD7Z2w38yOVhAe/opNjKfXqpzgE4IY3pWfpGNcMD3iJ0ViJRurst
-	 FDHOT1bEOs79QhurujfpqeIsOMydlB7e7MN4H23AV1Df6Oxa8QiE5+iU+i5bKH57jZ
-	 GNyZI+cnxBJvwU30Pb3gHQLIgkZhzXaDQymG/WZqKxrMhMY818+QR2i9F9YvNbtqER
-	 +m75Qq5Oft/S0LAa02IksY9D9IXBt9rQuN9Bi7mkeo+IE4aO2+tHTB83nr74fLce02
-	 FmknK2+JSVWMA3KUHg877QbMPtEEMVeHq9yz0l/6bX/oE3KTpTX/KSn2AF2H/vzSiF
-	 0dm2tWDc4QuaQ==
+	d=lists.u-boot-project.org; s=default; t=1797689440;
+	bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=wIxtEydwOrp6YJZn26Oeo1XjwWoWcUL5OfolErhW1WPqBNBfYvJ5bQ24v+gcJKWmy
+	 gundE7JOBza9/GybUI6y/PuaZgp5ppx7zL6Z1Et4EPf0GsR2pkhkuN8GV8EqECtC+5
+	 6SlECONxsj+LvVKmwVUGyNjQtYhjhl0AALrXJbnkFxo4Fov6brQW6EvJpCCZP07Fp7
+	 XAdDaGtn4Ozv8IgfwPp98H8zLiMMK1m8tXad5IS5DobeDanPYPO3Pv2SZdC3PEYZWc
+	 VqPSr9FHBtemz3WZTIjHx7Go9QRHFcN+lApqc/0YNYo39LZbrqEATtB2GdsmmkAPTX
+	 4+nbX6k1GWGjA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D2FA840D05;
-	Sat, 19 Dec 2026 14:10:38 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 6E94EF3
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4B4436065F;
+	Sat, 19 Dec 2026 14:10:40 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id EBF031A6
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 6042041081
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:22 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D137D40087
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0W7XBAAG6RE2 for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 08:45:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 86E5441011
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=devnull+znamenacekjakub.gmail.com@kernel.org;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id doNySyNq-SwP for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2C7D140063
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.234.252.31
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
+ helo=sea.source.kernel.org;
+ envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=IfR3pmwO
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 86E5441011
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:21 +0000 (UTC)
+ header.s=k20260515 header.b=nbvFadDG
+Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 2C7D140063
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:29 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CF414605D0;
- Sat, 19 Dec 2026 08:45:18 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id 6110A4378D;
+ Sat, 19 Dec 2026 09:59:29 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 032681F000D9;
- Sat, 19 Dec 2026 08:45:18 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id A7E211F000DD;
+ Sat, 19 Dec 2026 09:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797669918;
- bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
- h=From:To:Cc:Subject:Date:Reply-To;
- b=IfR3pmwOmF/giCRqx9FnClB/caXFMfqebdq7Oo+S/RfFgmurKvyMY5fZBhbX6RF9t
- nIYg/AfJkKCeg1i9zIZIffF9GiWanbSBjzti0Q6amA3hKifRDaeAgsRNirlQD6IgSf
- w7RemV6D1Ak13YHoPhnXsC+xWi/Z2NvjQEGNA3mBCHo0Gpg6d/mdnj53SUZAl/zTpe
- uqEdMqdTVVttd0EaffmfIMDtCThKXSSDXDKAbYUkmAAA0S/z0vBUAbYjYMkW2b0Ngx
- jgkkLExxtu4+QJfAd0c+bWAWXFFKAq9IFYHM4IFCvMZ0n9Hw3ZkhZU8HJUTPqxOm0b
- hkLZPZ5p49oZQ==
+ s=k20260515; t=1797674369;
+ bh=1yng6e7dASYWsWcXSjw6FF8HQt9YRNlTTXQde7UizqI=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=nbvFadDGV8XopTgsJHgYakzWJA3h4vcQUqJRWhuKYeuXDAIWyI9bAVr/OicholGkm
+ n36/re/9qNzgDPZHqRYFHPH+hSPjfN9V2sng2B0jQyPGzUw+m+pzwBfttik5nuhM/e
+ htPC+zs3bihVTFX6oBR6SI1ROy/s7v6zO5O0ShgPZj5pq7XkFlzvUcJK9qtnSfdFa1
+ 6uvJJ5daWQGk3zcbTHCPEwPnH7I6EFkB4tlmZ1rbd3sfpHEUkPYR9dQPTTSqBxssVG
+ zppiUq5hbb6xc+ItXhxpR4ES0JahCnCDzizOkGNkWvIGXjkWzo8QSAAHMvydCfo1Dy
+ 307LFeudmdHFA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 84AFD55779;
- Sat, 19 Dec 2026 08:45:17 +0000 (UTC)
-From: =?utf-8?q?Jakub_Znamen=C3=A1=C4=8Dek_via_B4_Relay?=
- <devnull+znamenacekjakub.gmail.com@kernel.org>
-To: u-boot@lists.u-boot-project.org
-Cc: venkyada@qti.qualcomm.com, trini@konsulko.com, ilias.apalodimas@linaro.org
-Subject: [PATCH] arm64: gic: follow the GIC-600 redistributor power-up sequence
-Date: Sat, 19 Dec 2026 09:45:17 +0100
-Message-ID: <179766991709.31481.15029772317432907323@gmail.com>
+ by lkml.kernel.org (Postfix) with ESMTP id 366DC557C5;
+ Sat, 19 Dec 2026 09:59:28 +0000 (UTC)
+From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
+Date: Sat, 19 Dec 2026 10:59:22 +0100
+Subject: [PATCH v3 04/19] test: expo: Test menu wrap-around
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
 Content-Type: text/plain; charset="utf-8"
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797669917; l=3600;
- i=znamenacekjakub@gmail.com; s=opendot20261219; h=from:subject:message-id;
- bh=AYf65wZcPMNRotfLjGEVWRt1bVErMV2u/Tpq1DoNmQI=;
- b=E2LaQi7//lb5OsoZ63O+aXaCKWM9s30kCdlMEJHIDeVJ28qWJZ8M3g2YAiKvcw4C+NWA0MMac
- ALaYjVdPxUWBwoMSdYxCWB700ks0sOt98yCH+kn+gXN+5N02Ta2U2MN
-X-Developer-Key: i=znamenacekjakub@gmail.com; a=ed25519;
- pk=DMjWCmBB2hEk+Z0azd7cbdXJWFRDIs8i7cg/Pm/8kvo=
-X-Endpoint-Received: by B4 Relay for
- znamenacekjakub@gmail.com/opendot20261219 with auth_id=1929
-X-Original-From: =?utf-8?q?Jakub_Znamen=C3=A1=C4=8Dek?=
- <znamenacekjakub@gmail.com>
-Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-b4-expo-colours-v3-4-c48543035f45@protonmail.com>
+References: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
+In-Reply-To: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, 
+ Anatolij Gustschin <ag.dev.uboot@gmail.com>, 
+ Alexander Martinz <amartinz@shiftphones.com>, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>, 
+ Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
+ Petr Hodina <petr.hodina@protonmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=3491;
+ i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
+ bh=UFnmjQ5XFNwskcIkaODo7XYqg8xWzmq57cU94ng/7/E=;
+ b=Ug/dOwC/A77GoKDu+4t2zm0l7Dc1Y+hDMATMu+FYbESH0m3MAvDY0WbPjIQcpychNp9igy1Zh
+ +aNU1+CXlu7C/9HtJpxotPDHTBuOGTQzMetRjaYrYz8fTQ5Yd85lgyy
+X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
+ pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
+X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
+ with auth_id=594
+X-Original-From: Petr Hodina <petr.hodina@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Sat, 19 Dec 2026 14:10:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -141,7 +144,7 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: znamenacekjakub@gmail.com
+Reply-To: petr.hodina@protonmail.com
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
@@ -150,90 +153,100 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jakub Znamenáček <znamenacekjakub@gmail.com>
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-gic_init_secure_percpu() requests redistributor power-up and then polls
-bit 1 of GICR_PWRR. Bit 1 is RDAG, a write-only bit that selects whether
-a request applies to the whole redistributor group. Its read value says
-nothing about the power state. The power-down status is RDPD, bit 0.
+Add expo_menu_wrap() to check that the highlight stops at the ends by
+default and that with wrapping enabled skips the section headers.
 
-Polling RDPD alone is not enough either. The GIC ignores an RDPD write
-made while the group is in transition (RDGPD != RDGPO) if the new value
-does not match RDGPD. A power-up request issued while the group is
-powering down is therefore dropped, and a loop that writes once and
-then polls can wait forever.
+Check it's also skipping the section header and that scene_menu_set_wrap()
+returns -ENOENT for an object which is not a menu.
 
-Implement the power-on sequence from the Arm CoreLink GIC-600 TRM
-(100336, r1p6, "Redistributor power management" and Table 4-26): wait
-until RDGPD equals RDGPO, write zero to GICR_PWRR (RDPD = 0, RDAG = 0)
-for this core, and repeat both steps until RDPD reads as zero. Only
-then continue to GICR_WAKER.
-
-This matches gic600_pwr_on() in TF-A, drivers/arm/gic/v3/gic-x00.c at
-87cc23006627. As before, the loop has no timeout.
-
-Fixes: c6a13f3d6f07 ("arm64: gic: Add power up sequence for GIC-600")
-Signed-off-by: Jakub Znamenáček <znamenacekjakub@gmail.com>
+Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
-This patch was prepared with AI assistance. The register sequence was
-checked against the GIC-600 TRM and TF-A sources cited above.
+ test/boot/expo.c | 71 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 71 insertions(+)
 
-It has not been tested on hardware. Testing so far:
+diff --git a/test/boot/expo.c b/test/boot/expo.c
+index 4768cb96ecd..db79081a84e 100644
+--- a/test/boot/expo.c
++++ b/test/boot/expo.c
+@@ -955,3 +955,74 @@ static int expo_menu_header(struct unit_test_state *uts)
+ 	return 0;
+ }
+ BOOTSTD_TEST(expo_menu_header, UTF_DM | UTF_SCAN_FDT);
++
++/* Test wrapping around the ends of a menu with up/down keys */
++static int expo_menu_wrap(struct unit_test_state *uts)
++{
++	struct scene_obj_menu *menu;
++	struct expo_action act;
++	struct scene *scn;
++	struct expo *exp;
++	ulong start_mem;
++
++	start_mem = ut_check_free();
++
++	ut_assertok(expo_new(EXPO_NAME, NULL, &exp));
++	ut_assert(scene_new(exp, SCENE_NAME1, SCENE1, &scn) > 0);
++	ut_assert(scene_menu(scn, "main", OBJ_MENU, &menu) > 0);
++
++	/* header, item, header, item */
++	ut_assert(scene_txt_str(scn, "h1", ITEM1_LABEL, STR_ITEM1_LABEL, "A",
++				NULL) > 0);
++	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr1", ITEM1, 0, ITEM1_LABEL,
++				 0, 0, SCENEMIF_HEADER, NULL) > 0);
++	ut_assert(scene_txt_str(scn, "l2", ITEM2_LABEL, STR_ITEM2_LABEL, "B",
++				NULL) > 0);
++	ut_assert(scene_menuitem(scn, OBJ_MENU, "item2", ITEM2, 0, ITEM2_LABEL,
++				 0, 0, 0, NULL) > 0);
++	ut_assert(scene_txt_str(scn, "h3", ITEM3_LABEL, STR_ITEM3_LABEL, "C",
++				NULL) > 0);
++	ut_assert(scene_menuitem(scn, OBJ_MENU, "hdr3", ITEM3, 0, ITEM3_LABEL,
++				 0, 0, SCENEMIF_HEADER, NULL) > 0);
++	ut_assert(scene_txt_str(scn, "l4", ITEM4_LABEL, STR_ITEM4_LABEL, "D",
++				NULL) > 0);
++	ut_assert(scene_menuitem(scn, OBJ_MENU, "item4", ITEM4, 0, ITEM4_LABEL,
++				 0, 0, 0, NULL) > 0);
++
++	ut_assertok(scene_arrange(scn));
++	ut_assertok(expo_set_scene_id(exp, SCENE1));
++
++	/* only menus can wrap */
++	ut_asserteq(-ENOENT, scene_menu_set_wrap(scn, ITEM2, true));
++
++	/* by default the highlight stops at the first item */
++	ut_assertok(expo_send_key(exp, BKEY_UP));
++	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
++
++	/* with wrapping, up goes to the last item, skipping the headers */
++	ut_assertok(scene_menu_set_wrap(scn, OBJ_MENU, true));
++	ut_assertok(expo_send_key(exp, BKEY_UP));
++	ut_assertok(expo_action_get(exp, &act));
++	ut_asserteq(EXPOACT_POINT_ITEM, act.type);
++	ut_asserteq(ITEM4, act.select.id);
++	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM4));
++
++	/* and down from the last goes back to the first */
++	ut_assertok(expo_send_key(exp, BKEY_DOWN));
++	ut_assertok(expo_action_get(exp, &act));
++	ut_asserteq(ITEM2, act.select.id);
++
++	/* make the last item a header: now only one item is selectable */
++	ut_assertok(scene_menu_select_item(scn, OBJ_MENU, ITEM2));
++	scene_menuitem_find(menu, ITEM4)->flags |= SCENEMIF_HEADER;
++	ut_assertok(expo_send_key(exp, BKEY_DOWN));
++	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
++	ut_assertok(expo_send_key(exp, BKEY_UP));
++	ut_asserteq(-EAGAIN, expo_action_get(exp, &act));
++
++	expo_destroy(exp);
++	ut_assertok(ut_check_delta(start_mem));
++
++	return 0;
++}
++BOOTSTD_TEST(expo_menu_wrap, UTF_DM | UTF_SCAN_FDT);
 
-- Applies cleanly to main, next and v2026.10.
-- Builds with xilinx_versal_net_mini_defconfig and
-  amd_versal2_mini_defconfig. For SC598 the GIC objects compiled, but
-  the full image was not produced because the ADI ldr tool was missing.
-- The new loop was run in an instruction-level emulation of the built
-  Versal2 code with scripted GICR_PWRR values. It completes when a
-  request is ignored during a group transition, and still spins if the
-  group never leaves the transition. This does not model real hardware
-  timing.
+-- 
+2.56.1
 
-Testing on GIC-600 hardware, such as Versal NET or SC5xx, would be
-appreciated.
-
- arch/arm/include/asm/gic.h |  3 +++
- arch/arm/lib/gic_64.S      | 12 ++++++++----
- 2 files changed, 11 insertions(+), 4 deletions(-)
-
-diff --git a/arch/arm/include/asm/gic.h b/arch/arm/include/asm/gic.h
-index fb64ba07..307f11c1 100644
---- a/arch/arm/include/asm/gic.h
-+++ b/arch/arm/include/asm/gic.h
-@@ -58,6 +58,9 @@
- #define GICR_STATUSR		0x0010
- #define GICR_WAKER		0x0014
- #define GICR_PWRR              0x0024
-+#define GICR_PWRR_RDPD_SHIFT	0
-+#define GICR_PWRR_RDGPD_SHIFT	2
-+#define GICR_PWRR_RDGPO_SHIFT	3
- #define GICR_SETLPIR		0x0040
- #define GICR_CLRLPIR		0x0048
- #define GICR_SEIR		0x0068
-diff --git a/arch/arm/lib/gic_64.S b/arch/arm/lib/gic_64.S
-index 7fa48648..dd6e24c1 100644
---- a/arch/arm/lib/gic_64.S
-+++ b/arch/arm/lib/gic_64.S
-@@ -94,10 +94,14 @@ ENTRY(gic_init_secure_percpu)
- 
- 2:
- #if defined(CONFIG_GICV3_SUPPORT_GIC600)
--        mov     w10, #0x0               /* Power on redistributor */
--        str     w10, [x9, GICR_PWRR]
--5:      ldr     w10, [x9, GICR_PWRR]    /* Wait until the power on state is reflected */
--        tbnz    w10, #1, 5b             /* If RDPD == 0 then powered on */
-+4:	ldr	w10, [x9, GICR_PWRR]	/* Wait until RDGPD == RDGPO */
-+	ubfx	w11, w10, #GICR_PWRR_RDGPD_SHIFT, #1
-+	ubfx	w10, w10, #GICR_PWRR_RDGPO_SHIFT, #1
-+	cmp	w10, w11
-+	b.ne	4b
-+	str	wzr, [x9, GICR_PWRR]	/* Power on redistributor */
-+	ldr	w10, [x9, GICR_PWRR]
-+	tbnz	w10, #GICR_PWRR_RDPD_SHIFT, 4b	/* Retry until RDPD == 0 */
- #endif
- 
- 	/* x9: ReDistributor Base Address of Current CPU */
-
-base-commit: 901903cd41243df6d3c0a724cfe50d504e87ec3b
 
