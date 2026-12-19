@@ -1,113 +1,137 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4732606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 13:57:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B492606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:10:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YgCZGoyJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kif765I8
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VPUBCNWF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfR3pmwO
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8EF846066B;
-	Sat, 19 Dec 2026 13:57:18 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TyA9vbU09zOe; Sat, 19 Dec 2026 13:57:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B6B8860667
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797688637;
-	b=E5IousTDDruMmFlN/NRHkmKLVDHH3RI7P6WSmYWUqVIdjtsVMJYIYsrbwpKTz0vDDo9t
-	 /r7dkwmdZsYBwVpsGFz/DhJssfWse7Q3WTiEsi+btqiZ/qH5tBZIClf8L49jg+HtBKlzx
-	 P45sWT6PBvAwKq22WF8z4uz9FElKxhJkDTVTgu4Ay+o99UhgL7r2sOYTsCAOiE0UpmpoN
-	 R67hLp28Dii6HOwp9eIGW74cBvcnUbOlEhFBHuBIx/bnGjMKRPJ7Homd2Tz6wQN4bJasG
-	 8/MDoISkhahM2YwXuVuDJjO0+Q+v/N5iGgyfFLtCyAWLGriPzAKKi5EYI+v79unCThQ==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797688637;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=0r+AYBhIZCk0QmeCL3WGvAEeBc5Hb69VaLAPODMV95c=;
-	b=Xe4p6R2PqMXee6FMUb3EqWJEdwakwrrRT4FP3tIj3tI2NI25thMW3N95OJOTtBXBaayn
-	 lF36dzFbHIYaCTZAp89enxG6Kpa2zsTxIZkd3bbxAuFeM3i8w+6o+F+JQfJ4oLFPC8lnh
-	 eYR+xzQeTlLLhedHwocitryczJo4V6a+jthP1balH8YHvTZpYgqN49XcqJiVf7sObs5kq
-	 RJBpxeFQHYMwcPxEeQGitvoBp/FGh/4fKFd5AnoaFNa2NRn3frrGWlBpXl7qSywjHSuwM
-	 AIAOjjirbykgG1NSdpFeOIqBNAmbf+DmyyMj4ScqkXdj6MR0dotyqk17SBghu7ClhrA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797688637;
-	bh=0r+AYBhIZCk0QmeCL3WGvAEeBc5Hb69VaLAPODMV95c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=YgCZGoyJ8alYh6+GKG5lCzeYHbruAR22XzUcwJfDEMqpUr49c9QIX6vMDcGCIB/Ch
-	 8a1LBAvTNOwDFOY1oHQ5pxMpUCyY0b8cI3hF9EAo2mrI+NZhELP5W0gQAALDv8+iE0
-	 QwvI6393cdjmMDpOhG4FBpF6trrM5m5bi8299E46a12A0NEjObjA6F9S+vJnKvhVfR
-	 YUguTkMovZe43HU/H4MwTqh2PM4A6nU78jdqluw1dHYaqcpSROQaWxXZunBdtLv14W
-	 URXIp5mEUPQpfjUWqAy/28tYmVJAO+Wy66012VTDUJE69rkPpQKzfkpeoxJLsEehwg
-	 xfdxT6OScB7sw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B6B8860667;
-	Sat, 19 Dec 2026 13:57:16 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id A6B46F3
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 13:57:15 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8C67F40C75
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 13:57:15 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DE50840D0E;
+	Sat, 19 Dec 2026 14:10:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id o5Nx_gEk9d6I for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 13:57:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 7005F40C72
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=dlan@kernel.org; receiver=<UNKNOWN> 
+ id bupamLJdivym; Sat, 19 Dec 2026 14:10:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D2FA840D05
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689439;
+	b=rWahTPICGie9RyvxlxNJREmaDYLMfrAZqXGaivK1wVkgPPaxr9AlcmqEIO0sZQaFoBo5
+	 u1E9nt9wV63tmjkJ2UhqVO5onx26UOuY0IttKtCqRmOvZMQbEc9Z4i9EqDAi6B0YmQv90
+	 zDFWvG9Or5HsCUWgVRJjli/GALf6LEERyNs5MGZ/xSm2bVp96sksUc5pnal1TsHlcochQ
+	 LmQOg3m6HmwQ0fdwfwx8Zc2xxZB4AgEk0VeIZfijH2uyp0IdCHN9j/SnFtqx2jJW36Xwo
+	 6AHpzGgMHxZVZfcyTAWbbqCArTC8sR1yDoSwV9pV9faKWFEFPldBL1XPMlADvjlwmwg==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797689439;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:X-Mailer:Content-Type:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
+	b=Tz/Ew3bFhnMPXP2JXHAhNpYdKux0Eqy4uIh0g6AT37U0fn68Bxt8NGwywN+UM4mb3Upb
+	 JxhkgVqNPqil8lACaH/ZzV6/QKbvpK14FjI/5emzLSjnWm3Ib+dEN4ty57PKs8F7VI55l
+	 b7WFwnjjVtEPRluJm35T68Jo8eyrvydTayErT1GqejsUfpmIe3axkQh/YP323ZAp7YTsi
+	 uPr3uc2kBfKMVM0uHFyqWtk2JdQOZqPhtsMrhpMJtCu03MWh3DfkC6UtPwEJoLm6c2jhS
+	 ZnLf2P02c1MCfyH2teMxiM+zTJjReQMg2E3nV0lW6NbuNqW7GfC282+03+lwJWmSxcg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=kernel.org;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IfR3pmwO;
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1797689438;
+	bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:From;
+	b=VPUBCNWFdAJWDoD7Z2w38yOVhAe/opNjKfXqpzgE4IY3pWfpGNcMD3iJ0ViJRurst
+	 FDHOT1bEOs79QhurujfpqeIsOMydlB7e7MN4H23AV1Df6Oxa8QiE5+iU+i5bKH57jZ
+	 GNyZI+cnxBJvwU30Pb3gHQLIgkZhzXaDQymG/WZqKxrMhMY818+QR2i9F9YvNbtqER
+	 +m75Qq5Oft/S0LAa02IksY9D9IXBt9rQuN9Bi7mkeo+IE4aO2+tHTB83nr74fLce02
+	 FmknK2+JSVWMA3KUHg877QbMPtEEMVeHq9yz0l/6bX/oE3KTpTX/KSn2AF2H/vzSiF
+	 0dm2tWDc4QuaQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id D2FA840D05;
+	Sat, 19 Dec 2026 14:10:38 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6E94EF3
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:22 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 6042041081
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:22 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0W7XBAAG6RE2 for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 08:45:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 86E5441011
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ envelope-from=devnull+znamenacekjakub.gmail.com@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=kif765I8
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 7005F40C72
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 13:57:14 +0000 (UTC)
+ header.s=k20260515 header.b=IfR3pmwO
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 86E5441011
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 08:45:21 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 33C0D609ED;
- Sat, 19 Dec 2026 13:57:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54CEA1F000D9;
- Sat, 19 Dec 2026 13:57:11 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id CF414605D0;
+ Sat, 19 Dec 2026 08:45:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+ (No client certificate requested)
+ by smtp.kernel.org (Postfix) with ESMTPS id 032681F000D9;
+ Sat, 19 Dec 2026 08:45:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797688631;
- bh=0r+AYBhIZCk0QmeCL3WGvAEeBc5Hb69VaLAPODMV95c=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To;
- b=kif765I8E4MbFdZ0Jp2a4UTFcIZs2vWMU+JbvzYSvBxcwZFTd+oAs1FxWJP7jAIxt
- ll8ty5nK4ArBy5Rzi6v3XA7aztQ/6vGZCBp8CMohj9O/tHM23SWnUx2LhXAiLDY3fu
- 4wvxbhlt0iMQ13CVU9CDlKzWwwkHqjG9LyLZdcGMBNz/AgLsvzROy+ANI2mEE+Z5ef
- muN26wrmDwgIkxqEyT9TNZ3EGilfHGY9AHlxqOvjYlY8rbDwULKquL682/mxw8jrdj
- NSM+cCRLSC31neRftSkwNCBsB43O+6kHOw33Van8gSLu9jXRUQ+b6iQf/4Vdspd5L3
- BeOZfs3ZkGD6Q==
-Date: Sat, 19 Dec 2026 13:57:08 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Thalles Campagnani <thallescampagnani@gmail.com>
-Cc: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
- Huan Zhou <pericycle.cc@gmail.com>, Eric Chung <eric.chung@riscstar.com>,
- Leo Liang <leo.liang@sifive.com>, Tom Rini <trini@konsulko.com>
-Subject: Re: [RFC PATCH 0/3] ram: spacemit: add native open-source K1 DDR
- init driver
-Message-ID: <20261219135708-GKB343682@kernel.org>
-References: <20261121185739.531651-1-thallescampagnani@gmail.com>
+ s=k20260515; t=1797669918;
+ bh=bjC2GYLy2cjScFWjFlK2Ci6/WmVNWD8JqCihix5AboI=;
+ h=From:To:Cc:Subject:Date:Reply-To;
+ b=IfR3pmwOmF/giCRqx9FnClB/caXFMfqebdq7Oo+S/RfFgmurKvyMY5fZBhbX6RF9t
+ nIYg/AfJkKCeg1i9zIZIffF9GiWanbSBjzti0Q6amA3hKifRDaeAgsRNirlQD6IgSf
+ w7RemV6D1Ak13YHoPhnXsC+xWi/Z2NvjQEGNA3mBCHo0Gpg6d/mdnj53SUZAl/zTpe
+ uqEdMqdTVVttd0EaffmfIMDtCThKXSSDXDKAbYUkmAAA0S/z0vBUAbYjYMkW2b0Ngx
+ jgkkLExxtu4+QJfAd0c+bWAWXFFKAq9IFYHM4IFCvMZ0n9Hw3ZkhZU8HJUTPqxOm0b
+ hkLZPZ5p49oZQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+ by lkml.kernel.org (Postfix) with ESMTP id 84AFD55779;
+ Sat, 19 Dec 2026 08:45:17 +0000 (UTC)
+From: =?utf-8?q?Jakub_Znamen=C3=A1=C4=8Dek_via_B4_Relay?=
+ <devnull+znamenacekjakub.gmail.com@kernel.org>
+To: u-boot@lists.u-boot-project.org
+Cc: venkyada@qti.qualcomm.com, trini@konsulko.com, ilias.apalodimas@linaro.org
+Subject: [PATCH] arm64: gic: follow the GIC-600 redistributor power-up sequence
+Date: Sat, 19 Dec 2026 09:45:17 +0100
+Message-ID: <179766991709.31481.15029772317432907323@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261121185739.531651-1-thallescampagnani@gmail.com>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797669917; l=3600;
+ i=znamenacekjakub@gmail.com; s=opendot20261219; h=from:subject:message-id;
+ bh=AYf65wZcPMNRotfLjGEVWRt1bVErMV2u/Tpq1DoNmQI=;
+ b=E2LaQi7//lb5OsoZ63O+aXaCKWM9s30kCdlMEJHIDeVJ28qWJZ8M3g2YAiKvcw4C+NWA0MMac
+ ALaYjVdPxUWBwoMSdYxCWB700ks0sOt98yCH+kn+gXN+5N02Ta2U2MN
+X-Developer-Key: i=znamenacekjakub@gmail.com; a=ed25519;
+ pk=DMjWCmBB2hEk+Z0azd7cbdXJWFRDIs8i7cg/Pm/8kvo=
+X-Endpoint-Received: by B4 Relay for
+ znamenacekjakub@gmail.com/opendot20261219 with auth_id=1929
+X-Original-From: =?utf-8?q?Jakub_Znamen=C3=A1=C4=8Dek?=
+ <znamenacekjakub@gmail.com>
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Sat, 19 Dec 2026 14:10:37 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -117,125 +141,99 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+Reply-To: znamenacekjakub@gmail.com
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Thalles Campagnani,
+From: Jakub Znamenáček <znamenacekjakub@gmail.com>
 
-Can you rebase this series to 'next' branch?
-Currently it can't be applied to latest, I think we
-still need more tests for it..
+gic_init_secure_percpu() requests redistributor power-up and then polls
+bit 1 of GICR_PWRR. Bit 1 is RDAG, a write-only bit that selects whether
+a request applies to the whole redistributor group. Its read value says
+nothing about the power state. The power-down status is RDPD, bit 0.
 
-On 15:57 Sat 21 Nov     , Thalles Campagnani wrote:
-> This RFC series adds a clean-room, GPL-2.0-or-later LPDDR4/4X DDR
-> controller and PHY initialization driver for the SpacemiT K1 SoC in
-> U-Boot SPL, removing the requirement for the external proprietary
-> ddr_fw.bin binary blob.
-> 
-I'm a little bit skeptical about the patches' stability or feature
-complete, but agree it's a good step for full open source solution.
+Polling RDPD alone is not enough either. The GIC ignores an RDPD write
+made while the group is in transition (RDGPD != RDGPO) if the new value
+does not match RDGPD. A power-up request issued while the group is
+powering down is therefore dropped, and a loop that writes once and
+then polls can wait forever.
 
-> Hardware documentation and clean-room specification:
->   https://github.com/NoBlobs/SpacemiT_K1_DDR
-> 
-> Summary of changes:
-> - Patch 1/3 adds the native driver under drivers/ram/spacemit/
->   (CONFIG_SPL_SPACEMIT_K1_DDR): PLL1/PLL2 setup, MC/PHY Device_Init,
->   MR8 geometry/density detection (x8/x16), address map, hardware DFC
->   table, PI write-leveling/read-gate + independent memory-pattern Vref
->   and per-DQ eye centering, and automatic rate fallback
->   (2666->2400->1066, 2133/1333->1200->1066, 2400/1200->1066).
-> - Patch 2/3 wires CONFIG_SPL_SPACEMIT_K1_DDR=y into spacemit_k1_defconfig
->   and board/spacemit/k1/spl.c, omitting the ddr_fw.bin binman blob by
->   default while keeping the legacy external blob path optional.
-> - Patch 3/3 updates doc/board/spacemit/k1-spl.rst.
-> 
-> Testing:
-> - Banana Pi BPI-F3 (8 GiB Samsung LPDDR4X, dual-rank x16) and
->   Banana Pi BPI-F3 (16 GiB Micron LPDDR4X, dual-rank x8) across
->   1066..2666 MT/s.
-> - Native SPL built from this series (without DDR_FW_FILE) booted on the
->   16 GiB BPI-F3 via FDL (2400 MT/s, 16384 MB detected, "DDR is ready",
->   handed off to OpenSBI + U-Boot).
-> - Linux 6.6.63 multi-core memory soak up to 8 GiB (4x2048 MiB) passed
->   with 0 errors.
-> - LPDDR4 (non-X) and native single-rank x16 paths are enabled in code
->   but untested on silicon.
-> 
-> Questions for reviewers:
-> 1. Should CONFIG_SPL_SPACEMIT_K1_DDR be called directly from
->    board/spacemit/k1/spl.c as in this RFC, or converted to a UCLASS_RAM
->    DM driver with a DT node?
+Implement the power-on sequence from the Arm CoreLink GIC-600 TRM
+(100336, r1p6, "Redistributor power management" and Table 4-26): wait
+until RDGPD equals RDGPO, write zero to GICR_PWRR (RDPD = 0, RDAG = 0)
+for this core, and repeat both steps until RDPD reads as zero. Only
+then continue to GICR_WAKER.
 
-> 2. Should the legacy external ddr_fw.bin path remain behind Kconfig
->    during transition, or be removed?
-As comment above, I'd suggest to keep legacy solution, which means
-making it co-exist with the open source solution for some time, ideally
-they can be selected at compile time - probably still set legacy one
-as default, but leave the choice to switch to open source version.
+This matches gic600_pwr_on() in TF-A, drivers/arm/gic/v3/gic-x00.c at
+87cc23006627. As before, the loop has no timeout.
 
-> 
-> Thalles Campagnani (3):
->   ram: spacemit: add K1 DDR init native driver
->   riscv: spacemit: k1: use native SPL DDR driver instead of blob
->   doc: spacemit: update K1 build instructions for native DDR init
-> 
->  arch/riscv/dts/k1-bananapi-f3-u-boot.dtsi |   2 +
->  arch/riscv/dts/k1-musepi-pro-u-boot.dtsi  |   2 +
->  board/spacemit/k1/MAINTAINERS             |   2 +
->  board/spacemit/k1/Makefile                |   2 +
->  board/spacemit/k1/spl.c                   |  46 +-
->  configs/spacemit_k1_defconfig             |   1 +
->  doc/board/spacemit/k1-spl.rst             |  49 +-
->  drivers/Makefile                          |   1 +
->  drivers/ram/Kconfig                       |   1 +
->  drivers/ram/Makefile                      |   1 +
->  drivers/ram/spacemit/Kconfig              |  10 +
->  drivers/ram/spacemit/Makefile             |  10 +
->  drivers/ram/spacemit/k1_ddr_boot.c        | 300 +++++++++++
-should create a 'k1' directory under drivers/ram/spacemit/
+Fixes: c6a13f3d6f07 ("arm64: gic: Add power up sequence for GIC-600")
+Signed-off-by: Jakub Znamenáček <znamenacekjakub@gmail.com>
+---
+This patch was prepared with AI assistance. The register sequence was
+checked against the GIC-600 TRM and TF-A sources cited above.
 
->  drivers/ram/spacemit/k1_ddr_boot.h        | 116 ++++
->  drivers/ram/spacemit/k1_ddr_eye.c         | 438 +++++++++++++++
->  drivers/ram/spacemit/k1_ddr_eye.h         |  32 ++
->  drivers/ram/spacemit/k1_ddr_init.c        | 617 +++++++++++++++++++++
->  drivers/ram/spacemit/k1_ddr_init.h        |  62 +++
->  drivers/ram/spacemit/k1_ddr_spl.c         | 117 ++++
->  drivers/ram/spacemit/k1_ddr_tables.c      | 213 ++++++++
->  drivers/ram/spacemit/k1_ddr_tables.h      |  86 +++
->  drivers/ram/spacemit/k1_ddrt.c            | 627 ++++++++++++++++++++++
->  drivers/ram/spacemit/k1_ddrt.h            | 116 ++++
->  drivers/ram/spacemit/k1_ddrt_io.h         |  41 ++
->  drivers/ram/spacemit/k1_ddrt_priv.h       |  25 +
->  drivers/ram/spacemit/k1_ddrt_regs.h       | 277 ++++++++++
->  include/spacemit/k1_ddr.h                 |  22 +
->  27 files changed, 3179 insertions(+), 37 deletions(-)
->  create mode 100644 drivers/ram/spacemit/Kconfig
->  create mode 100644 drivers/ram/spacemit/Makefile
->  create mode 100644 drivers/ram/spacemit/k1_ddr_boot.c
->  create mode 100644 drivers/ram/spacemit/k1_ddr_boot.h
->  create mode 100644 drivers/ram/spacemit/k1_ddr_eye.c
->  create mode 100644 drivers/ram/spacemit/k1_ddr_eye.h
->  create mode 100644 drivers/ram/spacemit/k1_ddr_init.c
->  create mode 100644 drivers/ram/spacemit/k1_ddr_init.h
->  create mode 100644 drivers/ram/spacemit/k1_ddr_spl.c
->  create mode 100644 drivers/ram/spacemit/k1_ddr_tables.c
->  create mode 100644 drivers/ram/spacemit/k1_ddr_tables.h
->  create mode 100644 drivers/ram/spacemit/k1_ddrt.c
->  create mode 100644 drivers/ram/spacemit/k1_ddrt.h
->  create mode 100644 drivers/ram/spacemit/k1_ddrt_io.h
->  create mode 100644 drivers/ram/spacemit/k1_ddrt_priv.h
->  create mode 100644 drivers/ram/spacemit/k1_ddrt_regs.h
->  create mode 100644 include/spacemit/k1_ddr.h
-> 
-> -- 
-> 2.56.1
-> 
+It has not been tested on hardware. Testing so far:
 
--- 
-Yixun Lan (dlan)
+- Applies cleanly to main, next and v2026.10.
+- Builds with xilinx_versal_net_mini_defconfig and
+  amd_versal2_mini_defconfig. For SC598 the GIC objects compiled, but
+  the full image was not produced because the ADI ldr tool was missing.
+- The new loop was run in an instruction-level emulation of the built
+  Versal2 code with scripted GICR_PWRR values. It completes when a
+  request is ignored during a group transition, and still spins if the
+  group never leaves the transition. This does not model real hardware
+  timing.
+
+Testing on GIC-600 hardware, such as Versal NET or SC5xx, would be
+appreciated.
+
+ arch/arm/include/asm/gic.h |  3 +++
+ arch/arm/lib/gic_64.S      | 12 ++++++++----
+ 2 files changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm/include/asm/gic.h b/arch/arm/include/asm/gic.h
+index fb64ba07..307f11c1 100644
+--- a/arch/arm/include/asm/gic.h
++++ b/arch/arm/include/asm/gic.h
+@@ -58,6 +58,9 @@
+ #define GICR_STATUSR		0x0010
+ #define GICR_WAKER		0x0014
+ #define GICR_PWRR              0x0024
++#define GICR_PWRR_RDPD_SHIFT	0
++#define GICR_PWRR_RDGPD_SHIFT	2
++#define GICR_PWRR_RDGPO_SHIFT	3
+ #define GICR_SETLPIR		0x0040
+ #define GICR_CLRLPIR		0x0048
+ #define GICR_SEIR		0x0068
+diff --git a/arch/arm/lib/gic_64.S b/arch/arm/lib/gic_64.S
+index 7fa48648..dd6e24c1 100644
+--- a/arch/arm/lib/gic_64.S
++++ b/arch/arm/lib/gic_64.S
+@@ -94,10 +94,14 @@ ENTRY(gic_init_secure_percpu)
+ 
+ 2:
+ #if defined(CONFIG_GICV3_SUPPORT_GIC600)
+-        mov     w10, #0x0               /* Power on redistributor */
+-        str     w10, [x9, GICR_PWRR]
+-5:      ldr     w10, [x9, GICR_PWRR]    /* Wait until the power on state is reflected */
+-        tbnz    w10, #1, 5b             /* If RDPD == 0 then powered on */
++4:	ldr	w10, [x9, GICR_PWRR]	/* Wait until RDGPD == RDGPO */
++	ubfx	w11, w10, #GICR_PWRR_RDGPD_SHIFT, #1
++	ubfx	w10, w10, #GICR_PWRR_RDGPO_SHIFT, #1
++	cmp	w10, w11
++	b.ne	4b
++	str	wzr, [x9, GICR_PWRR]	/* Power on redistributor */
++	ldr	w10, [x9, GICR_PWRR]
++	tbnz	w10, #GICR_PWRR_RDPD_SHIFT, 4b	/* Retry until RDPD == 0 */
+ #endif
+ 
+ 	/* x9: ReDistributor Base Address of Current CPU */
+
+base-commit: 901903cd41243df6d3c0a724cfe50d504e87ec3b
+
