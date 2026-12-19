@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA2C606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C408606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 09:43:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NWQbQBav;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=f8zE6JKb
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GhSFvGGy;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yAfdyodX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 15F2F60684;
-	Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 36FA14104C;
+	Sat, 19 Dec 2026 09:43:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PLjmuX32lP-z; Sat, 19 Dec 2026 09:42:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3005460679
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673377;
-	b=d+O/6XmiKdqSuINTQHqBwPnz4oiHe8wGfjb67xrkHr8yOHUYeC8zcwZksATmPt0Cdm/5
-	 mIgl9Svcr4mGpLNFI1JHqvGiZC+8NwYzKAPii+5lOgB5bnAjY0a8LyvhVl+5qI/uqy+Wc
-	 Tv051uduUyBHWNCevyFoYhgTkW8OS01qy4Ps47+DyfGnTfJMePxGe7eQM/kBwzA4kz5SU
-	 +qilkAE3iMmVF0GhO//aL+nUS8mcHy3Zu2zbY236i1LUtmYEfHqpA+hru8mqrgNuqDVOJ
-	 h6VAhwTGZc8DkajYM02HiBa29H1NjpuXu1EcDQ0VoHjFdg4z560LVdI0k7CnE9SjOpA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AuYnljrFI5PA; Sat, 19 Dec 2026 09:42:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5A26B41103
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797673379;
+	b=qh6Ddtctc1u6Z+EMkEQKo+jo5tHBdtpntw4C1uALQxZ5RqsuScRT7Y1uzu9CCyIWfFgB
+	 HvCQgPLm25sCu1SaeXT43bhFNkmEGWZHIaTYQ/6gT3GXPHx8Ros5SA2wZxaL1fVsjVBGS
+	 nXlXZ9XRbllRZ2vCYAKKu+ALAxa3WfdbIJ3CfBJfDc5m9rTwkrgGqoVrMLV4z0RRZ1M8S
+	 vP31k4pp5RwQeyxzwKppUKqhXUvFbfaA9Od/eIlojYv9dCsV1WvZp47D8SwPW7+JI4N9S
+	 KmZKcxQ1JX2aPaJQXRue5/LELwpY4kVrlN5EgRcusnGoIcMmytv6AzIoUw1kQKyCGWg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797673377;
+	c=relaxed/relaxed; t=1797673379;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,119 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=oAWUBTzz9mVP/wMdJJErDCqoMgVb+nZEHACiRwpzzDI=;
-	b=eOekq1wqdj3W7a5dyTeAFbAXv2MStF4DIkU2BvIvYo7kPHxCuirwxnusa3eui/V7KdEU
-	 Y8pYkab/Vb30dMPKYMKnHaPuDEfUGFVwb3Pjy9thudp5le9XLrvbsD+wbRm0zNduWkiMB
-	 ftPEF57Nlo8whe94sHz94cC5xj05G0IkJ7ZKKCdjYmoWY5dTCQ50guL2vRCBajvY0QY0G
-	 iRxl4F9jr34uVcj4TYHri+hyv6QB3TQPLm8gUUBzIiBExOawH6GjAbhcNnPhb84c5pM2f
-	 1LbRnBVnagUkIT2JEHEUo4MCKVuGcQusRMWi4qj9B3jLE1Xe3DBLDCjwnr4VxwjMg1A==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
+	b=rIV4ro9Br0Vok5LbHwavF3M2eSOrt+qhVaXC2j3kzCEY+Cd4uhuyFEpodX0P6mESijnY
+	 Yr0nxr1nGC+JtE0lVtthkrsl5Tkq7xTSXcNTl7zOldNKJc6dR/lZ2RfL+E+8dFztjM/x7
+	 9xBRTbimJCSWIshlA/Ued4pDld86XR+MTB1uyMt/QrU0k6Ln4bhf0dk4FOw1lIjzMcP3y
+	 GLfrgwd1wTEIIUlul7cQzyo5Xoe59uStCMlDR/NaFzmIGGaTEFEHqxjIWuKijD79vUI+9
+	 l6kXNdw8i2x3fimb54i+h7yP3uJKFnhvcKOu7NkGn5/9/GdOp0HG93+Tqs2RqE/oIHQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797673377;
-	bh=oAWUBTzz9mVP/wMdJJErDCqoMgVb+nZEHACiRwpzzDI=;
+	d=lists.u-boot-project.org; s=default; t=1797673379;
+	bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=NWQbQBavSD5ZKfO+oCKuFN59JcAv+7lgwZiJSXHalXMPard5kZfi9AwA21RFlDXKi
-	 UCYE22IdxsjdRSw4maoNGCjh+wx9Jfy3NMOjmvHLUhRwQILoRtq4Bj5ufEaH0CqWeN
-	 W9f8NryUMoqds9EG8nZCLmqy4VDKqBVzDYJ3y93qTcHDLIL/bfLe8rdVx0Yg/FF1fZ
-	 PWCiFK5qCsWp/JGlDKu/sLP0thx3HpM+P2IzVGf0Yc2LEYCB5GEB4SZyrJw6DYbo9S
-	 yQKyaM4rVKxQxqdxgTgmhQDHJH7RyjA8sIOOW2No+WPSky1/Pyim8I4W+v2U9JgexR
-	 WbPmGSrUsRVrA==
+	b=GhSFvGGyiSFoItIiIwjNcKpofycv3kGRgjHELeO35J+1WS/LJVXXGamGZsd57buja
+	 JwextWSwDEagYp8YT0rQ/vvVzYHVDijD9djGWdH6j5MgNneGZlgClzpYHk9d6G37BM
+	 vt/N5o1OZlOxoQVLXH/uezwoyQv1MT4CVl2zCq63HB2SRdhNiQHboDfNUlqtq6Ca8M
+	 6Hi6eGmL95NG19qRsv7dJm4ln0Dr2P3uX2kXvjmmSU4DegJa3XgQhusPuo/FXaYtla
+	 BQe101aIFu+wNWkDX+0FoRZktLi6naZs/BEESiEZS/pfSJzGfXM4ulxeucjr0XYM9j
+	 jq66eFGTIZ3Hw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3005460679;
-	Sat, 19 Dec 2026 09:42:57 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 1343FE4E
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5A26B41103;
+	Sat, 19 Dec 2026 09:42:59 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 79BD6F3
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id ED6C540087
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:54 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 6B654820A0
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id wTOGLCyNjmrv for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:42:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A7EC540063
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WquG9RH1nvr9 for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:42:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5AE7982048
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::429"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
+ client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
  envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=f8zE6JKb
-Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
- [IPv6:2a00:1450:4864:20::32e])
- by smtp2.osuosl.org (Postfix) with ESMTPS id A7EC540063
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:53 +0000 (UTC)
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-4bd8c5f3c53so19175285e9.0
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:42:53 -0800 (PST)
+ header.s=google header.b=yAfdyodX
+Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
+ [IPv6:2a00:1450:4864:20::429])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5AE7982048
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:42:56 +0000 (UTC)
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-4a5024b3c28so861960f8f.0
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 01:42:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1797673371; x=1798278171;
+ d=linaro.org; s=google; t=1797673375; x=1798278175;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oAWUBTzz9mVP/wMdJJErDCqoMgVb+nZEHACiRwpzzDI=;
- b=f8zE6JKbiP+5yLp793m5fRsvvijHtJPhZ0JDm5wHvt/AbQ6laWR7TtD5PFg30pcpnR
- nNi9LcUwPvhMzJtb7q4sLTF0IKY/Da2IXR3Lj0o42vYwWgXbF1HH7iyptV2/x5Ij5vWu
- M0IlOVf1L9Vg2nNP8hn/ca5LY8kgmn86jPvRPBdhMzJ0DplLtN9/ZRA1xcThV3lUod7J
- LvF++78yxOiSVLLeh2RWvfUaSrfmtoGQAlcEfhjCCGoLF2SL33dxXNgfzWyQiD09DQiK
- rnA2I+/Um2VMQB9LOh5+05FbkCwcq8feRa/LoTWJ/L0ZhzURXPzK2M/6Xgo3ARVQL130
- H8UQ==
+ bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
+ b=yAfdyodXlE7qXl2APXz+CgnI4wH+/o3+42pZ2vbngvwFFbwMYAPkkM7ajyO+/Zm/Cn
+ eY/AjUdhwkVzu17bsgU1550QVhmoggdSUePMikBMnj6DNUHXmhPdTmoDGwPxjZNOncEo
+ VXMz2xmcqqr3ZvoxQqdr6p/KPQZUiAL3fY1qQVfWn1MkVFwTXmu+RHAbo61QA4CDMcJG
+ lZaH4ijbS/wXYoRoISChJm4LQFTEOMDedLJ60oGcUeBL+mqDQJmp/GhGL0eVMMyyld91
+ yibWaO6n0iHvUarGTyQHGrjrZ+1uQryH+8Y1QR0PO9Eqil6p89ufBr32vAlATPzC1D8o
+ jDXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797673371; x=1798278171;
+ d=1e100.net; s=20260707; t=1797673375; x=1798278175;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=oAWUBTzz9mVP/wMdJJErDCqoMgVb+nZEHACiRwpzzDI=;
- b=qtHzruWvkF1PY/ifOCPb4E8c6ObgWxh8cKvCFKWnDBd4rMIUouyHNHuAJGCpNU3VkZ
- 4aRaw0r1cnzsISxUd5kba4G7DDEviIBnfe0U39Qkt3MBwQe9b8EIPr2SR5hG6mpo+RQ6
- n3z50P0/m3wdkASZpKry8owIoCJdx9aV8+DPUL5tP0S6Y2slB12/BICZEZ01r3pl5eeC
- wM9WqhQX+zfH2sc0ki0DHAicNy1+VJd0i3rNajl+KLcMMTb8vnxFmxqWiUvoZ+UiYBRj
- /mjcScTilsXCbmaTzKuuUVOk9OJRtUxJURdAlQN7FvrBEY6DXsiKMiocqpWR8NpIyAhx
- AdTw==
+ bh=/SGh0iRQbJnGNqPpduRMGp91tqxYUILl4bJQeOnwnZw=;
+ b=ToOVw8j8tHPrPz94xAiaZhpgl9C4Ekufl4ZUJRUqe+VARPCdsxCJz/YiFtNtQWRSzN
+ 1H9z2OUzjF7xMFN6BR7jHgRWCVFlQc6iaMvOcypfGMlUvuebX9zWY/InIAl8fZDPRpGP
+ lJR2dweqSoEw4rvh9M1YzCMTZLTZTS4iobWFM7DLUASiLydH1BaT4kxbTWhJJN89Zkc8
+ G8skyqeGZk9aG6y7KHwBR7XJ8lP7HxKiqpVOpITA8imxOd2fhUJbe4NLZHtbNiH8v3dp
+ 1l6m4cdCYmCeTiZCo6Ua1FO4XAbrl9fUhXyvS/FQiDo3wCpmT1sr3iOpDJg73/JOyElr
+ wTUg==
 X-Forwarded-Encrypted: i=1;
- AL+hErHtGpvHYikRafWBjm9GaQODTbyTgsEi+7KFj4NA5Dgp4DkvMbNNAuz23o2vbgW63uZSGT/cF20=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFSZ3aW+6Bbect6/69Vm84MffAoMRhdK0POVQbIOr0Hg9+DzajI
- pPFjJ4xHZRNCZAIYP2o6IvEfla2JRrFlOrlg9Be9Utq1dgrSQs30CiJy239M9ZqHX9g=
-X-Gm-Gg: AZFdTZeBDuctYXjC7kWePUMEGQe9wJszrIS6iLhNdRfA3oqQng+r4z+1tO16q5JiyZL
- G/a10ng4pKPK+1K3yoEiGV4eJMiqfiRB0m2poe0u/Tbml8xS0MSpWN7+bh+8eyW395c4L6Dohp5
- QZ2UG01TwsYrhOjhhY0PYB79F7VYGSsMkKaSbCxVoCoPu31e7/RHALHtxFET9fKrSlYm3OjSX1Y
- ceWnBxUNxbfg/HnAkMkdPrqnUTWBjgVGhjfF6UuQH4w8e3hvgHhuvJT+BpFhp17T7CF2UoAK7C9
- cPXGVLRMj8f/2BC8WAD4UxuHt97SP5JMtQAycjltnffg/5VbOXgMtkfRk0LNOc9E+4kY9eb2Iof
- 2vx8tZuVXxJNRNI3vOlKeAU8adtvuvudEt8QVs5Hag1Z5UHqDCDBRewFnvLdIPQcsmu+UzuGL1O
- rEo8j2IElCre7IjVBI6j9ArLQRtEOfKj8xelHrYW98/ecErxyDWhHrwOpkvgmMjQHw8st74TVo6
- uELHtHTbHO1P8zXKU9JFrxymM2EHhyMSoXsGxeC+d5JBkVsjXsWhMyrt+WGjdK5nBwyN082CcBs
- A169Xyg//wR71AC2elWJtCUY9YCrdJB3Cej4UHH1CSgK8QgmWdHRQniZqtVvXOwcz5Ui0LocCXG
- vEH4Vca0r/1gs0JkpylMj/jfJ5LAMC8qSsKkIUM3oTDGxLDK4b6qIc0FuOuWL1iG++g48u9ZDzd
- dtR0zdDM4X9OimFykBloE5Jp/EujdfQOJBNCTSFs49skkMH25wny/XbuW2IMLrOwtogvkXS/S7t
- OQueG6cfPSEBLeiducU6X/gvFHF+Tb/WZGyC/KyUqkjSKwrBY7MQfxo1zIkxWloHjOM/AOnBx/J
- 9qvPfUpfqSB+5/sR5XB5S6mQzSIoWoNYkknAxowRSEwhQULq/H1A+4Mmir6pVhtM6lVXNn3Ct+O
- EZioDhMnX3lSq7t/elMP7a1MbVlPuNEr9mFrTjD4rto7wHLxzzvSP6u+eN2N31U11jZwbCrNteS
- c/qN3zZuIICQ==
-X-Received: by 2002:a05:600c:37ca:b0:4bc:23ab:9b84 with SMTP id
- 5b1f17b1804b1-4bdb253d57emr16105745e9.16.1797673371386; 
- Sat, 19 Dec 2026 01:42:51 -0800 (PST)
+ AL+hErEdEkwTyNnsDSKLWIdSbI9pqdOQq0o2u0bmHHQDWPg4tZT2hG27gt3MQMvXi1zHo67uJSEhw+g=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGyLh8xvI6vb40Sl6vv6R19f64UndomS/35giHywJhRkID/s1QO
+ Jfi0gSJaqA7huJCrhVLaBH5kXRziC20u7ib6JFu6ERMMRLo74UjbCabcwkkPkcD0Z7o=
+X-Gm-Gg: AZFdTZe1sSdVoCkFoWW14Fszeds8te3VHgI/hvH1plDfAEAATpRteD49XZ5Z0Ole1GX
+ x23m34uSjs6unzDW4LXnZhq9Ds4oXUURApQ6E/cUkYH4BzlsFGopzdPQ8CU/RLHcsyEE+utgj6v
+ 2cKjC0qEb103v//OLxLrpPyLgzd8MGmjvuyjJJNoyUrqCd65z6hwZlDsXROMDZm9MQhhx2HNgzI
+ CP4l2Wsxx4E7GjNhAgSxh2CPbRrir9ZzE5FMFmHxO8OAv5lZZMcX6meqVOOpPugJX+1jSNY9c2Q
+ nrIiJRatD6hgU1S0y8zbZckCQ0rgQrWLfrIlh49CezNefjUEwjN02YUYmyuRsWVNev+TYg0bbDR
+ 6T68xQgMD5PWv8u4Uhq8wMi7X4UWdjsTO+m5K88TxE+sjhhKbwHpoDAD/tWewWr1wyfJUHHp83F
+ XS9Ma/c/eXmehZ3iO5GmtiTwfXxs3b0a0TMiN2GVd0K04LQcHPp8fvTnEVv0YEMIFCNovhV4GWo
+ +lOwrZ/TM7SVu0+y3oGHiUYelNi/IGaMxCOIU/OJJDz9TDHVjfcWz0LYt+x8OJ17os8piKyUCP2
+ dVtLvTmEA8wpR9VorEhYsrsRviaRnSo2dSemXNBZGEanqq0usX7RbnEVk6ZL8YI72BGqenRMtF7
+ b1Y06AUFBW9YSZD/fUpngmWwMXywgVD6amLPuhJGprxr18ijw8lGl7xmf40PApQlEO4P34G5Ctv
+ DvVEoNc9PI+821kBWOSDFzS2hrw+riy2ahxSHu7KMHwnUxCWSrECq3NwsfgDceWB/7z6lYtSpZh
+ Kr0JvgAq0dIeIivByRSSf5RuTc0Cbz6rxjN/wmt6ALa1SCWn2rThuORtazldG+TXeSuDSTkyiwr
+ Ax/8zB3MOF8usJ10hF3rQFKlxk5zQZIpnyiI98CvpggnqM/ETn65gAYrCK7acSitc3EX/8geaSk
+ fGylIbxiRHcATq0e1VpqaD5+LNRWFMRwm6hLvifH7ic2Oq8i+m5jRynOHrJdXZBuUUnJOcgZKPN
+ 78IscpWNgmLo9HLJ0xdigfYr5NfD2Qhlc=
+X-Received: by 2002:a05:6000:2a08:b0:4e5:f447:426d with SMTP id
+ ffacd0b85a97d-4ee52215dafmr3899912f8f.8.1797673375205; 
+ Sat, 19 Dec 2026 01:42:55 -0800 (PST)
 Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.42.50
+ ffacd0b85a97d-4eee1419c5dsm3107283f8f.26.2026.12.19.01.42.54
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 19 Dec 2026 01:42:51 -0800 (PST)
+ Sat, 19 Dec 2026 01:42:54 -0800 (PST)
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 To: trini@konsulko.com,
 	heinrich.schuchardt@canonical.com
 Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  u-boot@lists.u-boot-project.org
-Subject: [PATCH 01/22] lib: crc32: Move the watchdog variants to their own file
-Date: Sat, 19 Dec 2026 11:40:46 +0200
-Message-ID: <20261219094219.1582403-2-ilias.apalodimas@linaro.org>
+Subject: [PATCH 02/22] lib: charset: Move u16_strncmp() and u16_strnlen() to
+ their own file
+Date: Sat, 19 Dec 2026 11:40:47 +0200
+Message-ID: <20261219094219.1582403-3-ilias.apalodimas@linaro.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
 References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
@@ -162,176 +163,164 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-We are trying to move the EFI runtime code as a standalone .o.
-That code calls crc32() and we will need to recompile a local version
-of it. Instead of duplicating this function, let's move the unrelated
-functions in a separate file that we use from U-Boot.
+We are trying to compile the EFI runtime code as a standalone .o.
+u16_strncmp() and u16_strnlen() are needed by the EFI runtime so
+move them to separate files we can compile from U-Boot proper and
+the EFI runtime object.
 
 Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
 ---
- lib/Makefile   |  2 +-
- lib/crc32.c    | 46 +----------------------------------------
- lib/crc32_wd.c | 55 ++++++++++++++++++++++++++++++++++++++++++++++++++
- tools/Makefile |  1 +
- 4 files changed, 58 insertions(+), 46 deletions(-)
- create mode 100644 lib/crc32_wd.c
+ MAINTAINERS           |  1 +
+ examples/api/Makefile |  1 +
+ lib/Makefile          |  4 ++--
+ lib/charset.c         | 32 --------------------------------
+ lib/u16_string.c      | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 47 insertions(+), 34 deletions(-)
+ create mode 100644 lib/u16_string.c
 
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 08da8a965ae8..f7631ec2a758 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -977,6 +977,7 @@ F:	include/asm-generic/pe.h
+ F:	include/mm_communication.h
+ F:	lib/charset.c
+ F:	lib/efi*/
++F:	lib/u16_string.c
+ F:	test/lib/efi_*
+ F:	test/py/tests/test_efi*
+ F:	test/py/tests/test_efi*/
+diff --git a/examples/api/Makefile b/examples/api/Makefile
+index be97b8015bd3..6829efa60293 100644
+--- a/examples/api/Makefile
++++ b/examples/api/Makefile
+@@ -27,6 +27,7 @@ EXT_COBJ-y += lib/string.o
+ EXT_COBJ-y += lib/time.o
+ EXT_COBJ-y += lib/vsprintf.o
+ EXT_COBJ-y += lib/charset.o
++EXT_COBJ-y += lib/u16_string.o
+ EXT_COBJ-$(CONFIG_LIB_UUID) += lib/uuid.o
+ EXT_SOBJ-$(CONFIG_PPC) += arch/powerpc/lib/ppcstring.o
+ ifneq ($(CONFIG_ARM)$(CONFIG_RISCV),)
 diff --git a/lib/Makefile b/lib/Makefile
-index 925cb6198071..71b2e1ad98f4 100644
+index 71b2e1ad98f4..0c4b4631d7f0 100644
 --- a/lib/Makefile
 +++ b/lib/Makefile
-@@ -120,7 +120,7 @@ obj-y += display_options.o
- CFLAGS_display_options.o := $(if $(BUILD_TAG),-DBUILD_TAG='"$(BUILD_TAG)"')
- obj-$(CONFIG_BCH) += bch.o
- obj-$(CONFIG_MMC_SPI) += crc7.o
--obj-$(CONFIG_$(PHASE_)CRC32) += crc32.o
-+obj-$(CONFIG_$(PHASE_)CRC32) += crc32.o crc32_wd.o
- obj-$(CONFIG_CRC32C) += crc32c.o
- obj-y += ctype.o
- obj-y += div64.o
-diff --git a/lib/crc32.c b/lib/crc32.c
-index f36f1763064f..1d3d7d9c277a 100644
---- a/lib/crc32.c
-+++ b/lib/crc32.c
-@@ -8,17 +8,11 @@
-  * For conditions of distribution and use, see copyright notice in zlib.h
-  */
+@@ -25,7 +25,7 @@ obj-$(CONFIG_FW_LOADER) += fw_loader.o
  
--#ifdef USE_HOSTCC
--#include <arpa/inet.h>
--#else
-+#ifndef USE_HOSTCC
- #include <efi_loader.h>
- #endif
- #include <compiler.h>
- #include <u-boot/crc.h>
--
--#if defined(CONFIG_HW_WATCHDOG) || defined(CONFIG_WATCHDOG)
--#include <watchdog.h>
--#endif
- #include "u-boot/zlib.h"
+ ifndef API_BUILD
+ ifneq ($(CONFIG_CHARSET),)
+-obj-y += charset.o
++obj-y += charset.o u16_string.o
+ endif
+ endif
  
- #ifdef USE_HOSTCC
-@@ -233,41 +227,3 @@ uint32_t __efi_runtime crc32(uint32_t crc, const Bytef *p, uInt len)
- {
-      return crc32_no_comp(crc ^ 0xffffffffL, p, len) ^ 0xffffffffL;
+@@ -151,7 +151,7 @@ else
+ obj-$(CONFIG_$(PHASE_)SPRINTF) += vsprintf.o
+ endif
+ obj-$(CONFIG_$(PHASE_)STRTO) += strto.o
+-obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += charset.o
++obj-$(CONFIG_$(PHASE_)UFS_SUPPORT) += charset.o u16_string.o
+ else
+ # Main U-Boot always uses the full printf support
+ obj-y += vsprintf.o strto.o
+diff --git a/lib/charset.c b/lib/charset.c
+index 8ccac4048c0e..5e26efb8c0a8 100644
+--- a/lib/charset.c
++++ b/lib/charset.c
+@@ -376,38 +376,6 @@ int u16_strcasecmp(const u16 *s1, const u16 *s2)
+ 	return ret;
  }
--
+ 
 -/*
-- * Calculate the crc32 checksum triggering the watchdog every 'chunk_sz' bytes
-- * of input.
+- * u16_strncmp() - compare two u16 string
+- *
+- * @s1:		first string to compare
+- * @s2:		second string to compare
+- * @n:		maximum number of u16 to compare
+- * Return:	0  if the first n u16 are the same in s1 and s2
+- *		< 0 if the first different u16 in s1 is less than the
+- *		corresponding u16 in s2
+- *		> 0 if the first different u16 in s1 is greater than the
+- *		corresponding u16 in s2
 - */
--uint32_t crc32_wd(uint32_t crc, const unsigned char *buf, uInt len,
--		  uInt chunk_sz)
+-int __efi_runtime u16_strncmp(const u16 *s1, const u16 *s2, size_t n)
 -{
--#if defined(CONFIG_HW_WATCHDOG) || defined(CONFIG_WATCHDOG)
--	const unsigned char *end, *curr;
--	int chunk;
+-	int ret = 0;
 -
--	curr = buf;
--	end = buf + len;
--	while (curr < end) {
--		chunk = end - curr;
--		if (chunk > chunk_sz)
--			chunk = chunk_sz;
--		crc = crc32(crc, curr, chunk);
--		curr += chunk;
--		schedule();
+-	for (; n; --n, ++s1, ++s2) {
+-		ret = *s1 - *s2;
+-		if (ret || !*s1)
+-			break;
 -	}
--#else
--	crc = crc32(crc, buf, len);
--#endif
 -
--	return crc;
+-	return ret;
 -}
 -
--void crc32_wd_buf(const unsigned char *input, unsigned int ilen,
--		unsigned char *output, unsigned int chunk_sz)
+-size_t __efi_runtime u16_strnlen(const u16 *in, size_t count)
 -{
--	uint32_t crc;
--
--	crc = crc32_wd(0, input, ilen, chunk_sz);
--	crc = htonl(crc);
--	memcpy(output, &crc, sizeof(crc));
+-	size_t i;
+-	for (i = 0; count-- && in[i]; i++);
+-	return i;
 -}
-diff --git a/lib/crc32_wd.c b/lib/crc32_wd.c
+-
+ size_t u16_strsize(const void *in)
+ {
+ 	return (u16_strlen(in) + 1) * sizeof(u16);
+diff --git a/lib/u16_string.c b/lib/u16_string.c
 new file mode 100644
-index 000000000000..11b036d1a538
+index 000000000000..9e1efcba5647
 --- /dev/null
-+++ b/lib/crc32_wd.c
-@@ -0,0 +1,55 @@
++++ b/lib/u16_string.c
+@@ -0,0 +1,43 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
-+ * CRC32 with watchdog resets, for long buffers
++ *  u16 string helpers
 + *
-+ * Split out of lib/crc32.c, so that file only holds the CRC32 computation.
++ *  Split out of lib/charset.c, as they are needed by the EFI runtime.
++ *
++ *  Copyright (c) 2017 Rob Clark
 + */
 +
-+#ifdef USE_HOSTCC
-+#include <arpa/inet.h>
-+#endif
-+#include <compiler.h>
-+#include <u-boot/crc.h>
-+#include "u-boot/zlib.h"
-+
-+#if defined(CONFIG_HW_WATCHDOG) || defined(CONFIG_WATCHDOG)
-+#include <watchdog.h>
-+#endif
++#include <charset.h>
++#include <efi_loader.h>
 +
 +/*
-+ * Calculate the crc32 checksum triggering the watchdog every 'chunk_sz' bytes
-+ * of input.
++ * u16_strncmp() - compare two u16 string
++ *
++ * @s1:		first string to compare
++ * @s2:		second string to compare
++ * @n:		maximum number of u16 to compare
++ * Return:	0  if the first n u16 are the same in s1 and s2
++ *		< 0 if the first different u16 in s1 is less than the
++ *		corresponding u16 in s2
++ *		> 0 if the first different u16 in s1 is greater than the
++ *		corresponding u16 in s2
 + */
-+uint32_t crc32_wd(uint32_t crc, const unsigned char *buf, uInt len,
-+		  uInt chunk_sz)
++int __efi_runtime u16_strncmp(const u16 *s1, const u16 *s2, size_t n)
 +{
-+#if defined(CONFIG_HW_WATCHDOG) || defined(CONFIG_WATCHDOG)
-+	const unsigned char *end, *curr;
-+	int chunk;
++	int ret = 0;
 +
-+	curr = buf;
-+	end = buf + len;
-+	while (curr < end) {
-+		chunk = end - curr;
-+		if (chunk > chunk_sz)
-+			chunk = chunk_sz;
-+		crc = crc32(crc, curr, chunk);
-+		curr += chunk;
-+		schedule();
++	for (; n; --n, ++s1, ++s2) {
++		ret = *s1 - *s2;
++		if (ret || !*s1)
++			break;
 +	}
-+#else
-+	crc = crc32(crc, buf, len);
-+#endif
 +
-+	return crc;
++	return ret;
 +}
 +
-+void crc32_wd_buf(const unsigned char *input, unsigned int ilen,
-+		unsigned char *output, unsigned int chunk_sz)
++size_t __efi_runtime u16_strnlen(const u16 *in, size_t count)
 +{
-+	uint32_t crc;
-+
-+	crc = crc32_wd(0, input, ilen, chunk_sz);
-+	crc = htonl(crc);
-+	memcpy(output, &crc, sizeof(crc));
++	size_t i;
++	for (i = 0; count-- && in[i]; i++);
++	return i;
 +}
-diff --git a/tools/Makefile b/tools/Makefile
-index a23e8af12ca6..9553bde3183e 100644
---- a/tools/Makefile
-+++ b/tools/Makefile
-@@ -119,6 +119,7 @@ dumpimage-mkimage-objs := aisimage.o \
- 			generated/boot/fdt_region.o \
- 			generated/boot/bootm.o \
- 			generated/lib/crc32.o \
-+			generated/lib/crc32_wd.o \
- 			default_image.o \
- 			generated/lib/fdtdec_common.o \
- 			generated/lib/fdtdec.o \
 -- 
 2.53.0
 
