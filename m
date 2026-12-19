@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD587606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F11B5606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=y9VqEHsZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hJ4FYmlJ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=MjLsQH+r;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlN4/jRE
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8D7D660711;
-	Sat, 19 Dec 2026 14:11:19 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C2C7882329;
+	Sat, 19 Dec 2026 14:11:20 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mSI4w2Lld7ze; Sat, 19 Dec 2026 14:11:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 6EF5360FAC
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689478;
-	b=J1X58URQq+L81xOhN8c8oVqYQFY/+fYCJXlGt4vN0Fp332hXKiq/lFuK3AAJNa9NPLAj
-	 NMvFyVNDev6KE9NJPIUSyc9hrXfUUMUpSR1Ikpv5zg9HrE1YESAfcPkUci2CsVDpn8D46
-	 YUQMHJT11JS2iTUVgp8FI0LpkGFDHX4TpVDSR+uBH1Z4KHdO4AOmGRYo6vcNWartedEV7
-	 PPodgX0FPLg3Pc2+3cn/RZye1iFbMVGECoSprPXMxLcOPFDGEKkgX1IP5hy/2LOxv84E7
-	 RdB2fdTS/asrXg3NkCpjpvHaqh/zuPWs8GdUrxGtYJKowMnkWOOat7Vsvo5sSnHSH5w==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nybKuzHlrnWC; Sat, 19 Dec 2026 14:11:20 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org EA48E8232E
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689480;
+	b=C7j6bNAN9HxQYA9oXoJtRcp4i7uUjOITsmdomMvohkXEX2+9K0VYV20sW4JJtaNZsxcL
+	 Ii+xNeAnvCPczDjBey0/n6csgaLm7s5SWjDPeGOgdkMUvlqvIF75LqOrOdOcxGlCLrIci
+	 O/kZtFyagHuL8Ma3fIYGyoyu82lcTPNRMt4PvI9yfavlsvJE9K3/rj0ozke3WdQrVSZx5
+	 TuXsD4hA8Ccc++FxMgZvBt5x2YjgHlcj/75zdAb9UgVyAr/MkldEkugFpmyJiAkQkzFze
+	 xb8FHd08VxHhxZjzN/HJi1d3WcHVBEH//z/eUb/nT4FzvF2deXs2LSrYQ6RQYQUwCIA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689478;
+	c=relaxed/relaxed; t=1797689480;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,88 +33,86 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=m44RrqX7OTPRemGrDotcIE9QLf52+Y94pG5rgTnXeI0=;
-	b=rO6k2WdGxFh4sZ2IJe7ifkCiZ12tyj+vAftMOn8Ek5MxCLpKyIU+NOiFiIEhle4Mmh1N
-	 YCTY8kq9MlqIqrMZESV0xoLQAHT6IXXssdV8fNPeti601QdHlLtXj5To9OCJfbUKNGCEb
-	 ACDlmk7va6P9U+jS46yH9ogkYHCTErIYP9B7d3ZjmNNI2nu5PrP3f47qwYicU5G6ec7i+
-	 Wj96o2ZQmXFC2yqiLpFWNiLHSIE1p6SqRT3thZZvMydvWD5/SYESpEnXxxZ4sYLC+gPQD
-	 V9PsrkmwqtSKOx4BU0rOxAtIK9oPuZrKVj4Y3gwNuXpSbZJGWJCpVwiSjCCFSnVgk5w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=LsCo7RjUc6BilD07fdwjDikM7yNWdtd09asrHQ2gHco=;
+	b=eZgSFxzhlMk7aRsuRJ0kmvyRDE0ATHVU+KgVIpuHZ2LDW8y6/DzVmiP7z4EZ+oGob0uj
+	 nWGdKOKSAEP9sNK2Ibe58/iE1zceX08AHQM8+BHwqF+YpQl6SLrr2Kjl8RGrSK8D8bs7G
+	 GFKkNGxotgUBpq5H13COOcRfPfyp7WM5k9oO3ElrLDMa+mqEK7BnLrny6Xh3+cURo7fTm
+	 FCgwnoOGbkoYghJ0zEGM8ps3sWaJ2/D876SlujSY9QXVAD7droQwK0XJWpl3aFS142uT1
+	 LYewPtUn0ezWsLkNVYCVQhTjaJ/mCRbRCbzvF3nHXtWz17hPLqzWFSWcWDY1Bk8/Jjw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689478;
-	bh=m44RrqX7OTPRemGrDotcIE9QLf52+Y94pG5rgTnXeI0=;
+	d=lists.u-boot-project.org; s=default; t=1797689480;
+	bh=LsCo7RjUc6BilD07fdwjDikM7yNWdtd09asrHQ2gHco=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=y9VqEHsZPvqytlbfDIRWMOqThDYiSkLYdE/fwpB5Xv2zQyDynTYeihXmIRZU5jgGm
-	 O4IqTgbl/zJyfLMCcuTo6PWCKE+wg6p6UYs8a7k66k7L3xaa2/dTtzAZZugK3FfWms
-	 yOzEbS5ABRciEXLnB5UpWrk0ea318VWuCathhmLHRERvfnoig1JzAPMkEXCiCXlAic
-	 0XHiDAEiwisjXYmjJf8+1BDVS+8Ric7+XQlYU7PTJjhkUXcKsY8vOBWI3GXFWw36m0
-	 72fgmCOsVx82URR2bgJYAYL0TNnx54rF5+uqaBeOr/EjjH9NxMyub3PwQRuJDeziPP
-	 D4oAUYiMqRP9g==
+	b=MjLsQH+rA7gZxldfFN1KqVOcvzbbmx1NEarYvogr8zuqLJvaFYHBkqJp3tH9s0DLE
+	 1l1WbIRX9mSFwGv/GH+sol6tV5lexRm9Mdowc7uq2iYWy1O9hF5mlPhVS+c9QCVwVA
+	 RhaDV+SOvlNiFHZCCRrb2ngQUiJ6sq4pOhA2DTu1PfUkLCFehF5NZmd+zEXFYzNr5i
+	 OfwFM9KPUnw/ex93SyTbh8MgETupOXBjDsOSdn6LHRW4VWW4Uj+mDqbNGJMa2gZCBW
+	 d4nXelmMSAKLLhS4tDG2P9FMuIPWuz3kolvw9kBOnphu5LkIL5yoIR/6PZJEu3IAAs
+	 x3xrOcz2QLHDw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6EF5360FAC;
-	Sat, 19 Dec 2026 14:11:18 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id EA48E8232E;
+	Sat, 19 Dec 2026 14:11:19 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 7813AC6
+ by lists1.osuosl.org (Postfix) with ESMTP id 7B745E4E
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 12:49:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5DE8440068
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6D86240070
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 12:49:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id sJGai5N-F2qf for <u-boot@lists.u-boot-project.org>;
+ id sb0107XWxrfE for <u-boot@lists.u-boot-project.org>;
  Sat, 19 Dec 2026 12:49:26 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 9214D400E6
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 90C6D40063
 Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=hJ4FYmlJ
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 9214D400E6
+ header.a=rsa-sha256 header.s=k20260515 header.b=SlN4/jRE
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 90C6D40063
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 12:49:26 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id CEEDA602CC;
- Sat, 19 Dec 2026 12:49:24 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 01CF360D67;
+ Sat, 19 Dec 2026 12:49:25 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id B10A81F000DB;
+ by smtp.kernel.org (Postfix) with ESMTPS id EA3031F000DC;
  Sat, 19 Dec 2026 12:49:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797684564;
- bh=m44RrqX7OTPRemGrDotcIE9QLf52+Y94pG5rgTnXeI0=;
+ bh=LsCo7RjUc6BilD07fdwjDikM7yNWdtd09asrHQ2gHco=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=hJ4FYmlJi8ZbB7nDliq2kXtNBL86L4MkwmqGSi6OcJKmwdCeWyeZ6tq7/DmKHhNHy
- MaTcPRhdjjbDycdZJklKiHQtbPVjc8fX/xijbQIZvq0Re3vsOBRcFj+3VDrRdkERAf
- sMpZHRYpYR0uueNj6E0MTy1gQbyhFiD0bv2mj9VsmrckL/zzufSEk2yaacOAxmGMDk
- OrK1qJxLAOy/x7csWRxeHc4FxYezCgmscZfxFHkXaRHUunp9hPBuGmsFPYBsQUSnph
- pifItC78SN4hMhvGqJCUAj38DRRFttaRWIQDgUax6dbaFu13CO6tbkDowogtbgnMe4
- /UOgOe8XiM0XQ==
+ b=SlN4/jRExw9jJX6w7WVxQrrgDxsUsYTQf7vEI3l21eB3gSbghCdr35US4SbVWJZp0
+ MmhhGsTvb8u5R06gHa0Po/TXZBmz+JDQUJKRpKkOnUumNEqSGCyGNnXyT9AO/4TeMs
+ +3mmPQBJ8uwASzCyEVAr8Rpa3M/n5iCAxoEd8ihjwxX9jJDZpep2LTV72V4/OJiJYe
+ nlwQZZ0uKDIQXxss/wuLKKIhPW5WmLsaTscEYSzBQiNjNTotxix5FmoaV15633bHiV
+ 8O2voLuhZ3WTsb72ptSLgQ43ywNLF0lWCeZYupb/QaLcxfSjMkvx2KqeLk157Ic/IN
+ bclIitBcIJD9A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 392CD558A8;
+ by lkml.kernel.org (Postfix) with ESMTP id 707B1558AC;
  Sat, 19 Dec 2026 12:49:23 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 13:49:06 +0100
-Subject: [PATCH v2 2/4] video: make the alpha byte of 32-bit pixels
- configurable
+Date: Sat, 19 Dec 2026 13:49:07 +0100
+Subject: [PATCH v2 3/4] test: dm: video: check the alpha byte of bitmaps
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-simplefb-a8r8g8b8-v2-2-6d209b8ae432@protonmail.com>
+Message-Id: <20261219-b4-simplefb-a8r8g8b8-v2-3-6d209b8ae432@protonmail.com>
 References: <20261219-b4-simplefb-a8r8g8b8-v2-0-6d209b8ae432@protonmail.com>
 In-Reply-To: <20261219-b4-simplefb-a8r8g8b8-v2-0-6d209b8ae432@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -132,11 +130,11 @@ Cc: Anatolij Gustschin <ag.dev.uboot@gmail.com>,
  Daniel Golle <daniel@makrotopia.org>, 
  Casey Connolly <casey.connolly@linaro.org>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797684561; l=4918;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797684561; l=4838;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=XdIKe5YkAIQo2BwoCrXG87QDjB0Hj3ArAYu8JEvSGmw=;
- b=29A1G/5rnJLVMoTl+atChYGoIWB+LRnehkoEcBHxvReD/loqKhGGE/lza6gC8A9kcQNP5A+ow
- q76DuCk21LqDcnfVYCICmJeMcwkLbkPjU/P5Y4UGXJ25ONqXPpd+mD+
+ bh=6YIuS4OwT4pa67bXcV/rg0OGtJ/nU8EG3dtRB0rRRYw=;
+ b=EWiYrXjAGeDfQ2ZvBXERL5dmRWzLtGof5SlT3iURaOyk1q0kAyCcLrClU0gRlQNHcfkKwwf1X
+ gXB6fJgzPGMDx9o5QOCxAFHnYV8wqvH9kWf7oA6MnerttVydcNpv3Wh
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -164,155 +162,162 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-U-Boot leaves the spare byte of a 32-bit pixel zero. The X formats ignore
-it but a simple-framebuffer node with format "a8r8g8b8" blends it as fully
-transparent and the screen stays black.
+The existing bitmap tests only compare the size of the compressed
+framebuffer and none of them draws a 32bpp bitmap.
 
-Add CONFIG_VIDEO_ALPHA and write the value to that byte both for console
-colours and when drawing bitmaps. It defaults to 0 so that existing boards
-are not affected.
+Draw 8, 24 and 32bpp bitmaps on a 32bpp display and check the value of
+each pixel, including the alpha byte.
 
-Boards which need opaque pixels set it to 0xff.
-
-Sandbox defaults to 0xff. The bitmap tests compare the compressed
-framebuffer so clear the alpha byte before compressing it to keep their
-sizes independent of the value.
+Enable CONFIG_BMP_32BPP on sandbox so the 32bpp path is built.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- drivers/video/Kconfig        | 12 ++++++++++++
- drivers/video/video-uclass.c |  4 +++-
- drivers/video/video_bmp.c    | 11 ++++++++---
- test/dm/video.c              | 28 +++++++++++++++++++++++-----
- 4 files changed, 46 insertions(+), 9 deletions(-)
+ configs/sandbox_defconfig |   1 +
+ test/dm/video.c           | 119 ++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 120 insertions(+)
 
-diff --git a/drivers/video/Kconfig b/drivers/video/Kconfig
-index de0197b21cd..7fb3587cd87 100644
---- a/drivers/video/Kconfig
-+++ b/drivers/video/Kconfig
-@@ -1200,6 +1200,18 @@ config BMP_32BPP
- 
- endif # VIDEO
- 
-+config VIDEO_ALPHA
-+	hex "Value of the alpha byte in 32-bit pixels"
-+	depends on VIDEO || SPL_VIDEO
-+	range 0x0 0xff
-+	default 0xff if SANDBOX
-+	default 0x0
-+	help
-+	  Enable this to set the alpha channel value of a 32-bit pixel. The
-+	  X formats ignore it. Set it to 0xff if the display hardware treats
-+	  the byte as alpha. e.g. with a simple-framebuffer node which has
-+	  format "a8r8g8b8".
-+
- config SPL_VIDEO
- 	bool "Enable driver model support for LCD/video in SPL"
- 	depends on SPL_DM
-diff --git a/drivers/video/video-uclass.c b/drivers/video/video-uclass.c
-index 22183d00d97..8f8be483a65 100644
---- a/drivers/video/video-uclass.c
-+++ b/drivers/video/video-uclass.c
-@@ -355,7 +355,9 @@ u32 video_index_to_colour(struct video_priv *priv, enum colour_idx idx)
- 				       (colours[idx].g << 16) |
- 				       (colours[idx].b << 8) | 0xff;
- 			default:
--				return (colours[idx].r << 16) |
-+				/* the top byte is ignored by the X formats */
-+				return ((u32)CONFIG_VIDEO_ALPHA << 24) |
-+				       (colours[idx].r << 16) |
- 				       (colours[idx].g <<  8) |
- 				       (colours[idx].b <<  0);
- 			}
-diff --git a/drivers/video/video_bmp.c b/drivers/video/video_bmp.c
-index c6710f898da..61944ba7611 100644
---- a/drivers/video/video_bmp.c
-+++ b/drivers/video/video_bmp.c
-@@ -88,7 +88,7 @@ static void write_pix8(u8 *fb, uint bpix, enum video_format eformat,
- 			*fb++ = cte->blue;
- 			*fb++ = cte->green;
- 			*fb++ = cte->red;
--			*fb++ = 0;
-+			*fb++ = CONFIG_VIDEO_ALPHA;
- 		}
- 	}
- }
-@@ -423,7 +423,7 @@ int video_bmp_display(struct udevice *dev, ulong bmp_image, int x, int y,
- 						*fb++ = *bmap++;
- 						*fb++ = *bmap++;
- 						*fb++ = *bmap++;
--						*fb++ = 0;
-+						*fb++ = CONFIG_VIDEO_ALPHA;
- 					}
- 				}
- 				fb -= priv->line_length + width * (bpix / 8);
-@@ -461,7 +461,12 @@ int video_bmp_display(struct udevice *dev, ulong bmp_image, int x, int y,
- 						*fb++ = *bmap++;
- 						*fb++ = *bmap++;
- 						*fb++ = *bmap++;
--						*fb++ = *bmap++;
-+						/* 0 keeps the BMP's alpha */
-+						if (CONFIG_VIDEO_ALPHA)
-+							*fb++ = CONFIG_VIDEO_ALPHA;
-+						else
-+							*fb++ = *bmap;
-+						bmap++;
- 					}
- 				}
- 				fb -= priv->line_length + width * (bpix / 8);
+diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
+index 626daa3f624..ccd29077be5 100644
+--- a/configs/sandbox_defconfig
++++ b/configs/sandbox_defconfig
+@@ -387,6 +387,7 @@ CONFIG_OSD=y
+ CONFIG_SANDBOX_OSD=y
+ CONFIG_BMP_16BPP=y
+ CONFIG_BMP_24BPP=y
++CONFIG_BMP_32BPP=y
+ CONFIG_W1=y
+ CONFIG_W1_GPIO=y
+ CONFIG_W1_EEPROM=y
 diff --git a/test/dm/video.c b/test/dm/video.c
-index cc854d0e042..d657a661f23 100644
+index d657a661f23..50412425d08 100644
 --- a/test/dm/video.c
 +++ b/test/dm/video.c
-@@ -46,12 +46,25 @@ static int dm_test_video_base(struct unit_test_state *uts)
+@@ -580,6 +580,125 @@ static int dm_test_video_bmp32(struct unit_test_state *uts)
  }
- DM_TEST(dm_test_video_base, UTF_SCAN_PDATA | UTF_SCAN_FDT);
+ DM_TEST(dm_test_video_bmp32, UTF_SCAN_PDATA | UTF_SCAN_FDT);
  
-+static void clear_alpha(struct video_priv *priv, void *buf)
++#define ALPHA	((u32)CONFIG_VIDEO_ALPHA << 24)
++
++/* A 4x1 bitmap, where only an 8bpp one has a palette of one colour */
++#define BMP_COLOURS(bits)	((bits) == 8 ? 1 : 0)
++#define BMP_OFFSET(bits)	(54 + 4 * BMP_COLOURS(bits))
++#define BMP_DATA(bits)		(4 * (bits) / 8)
++#define BMP_SIZE(bits)		(BMP_OFFSET(bits) + BMP_DATA(bits))
++
++#define BMP_HEADER(bits)						\
++	'B', 'M',			/* signature */			\
++	BMP_SIZE(bits), 0, 0, 0,	/* file size */			\
++	0, 0, 0, 0,			/* reserved */			\
++	BMP_OFFSET(bits), 0, 0, 0,	/* data offset */		\
++	40, 0, 0, 0,			/* info header size */		\
++	4, 0, 0, 0,			/* width */			\
++	1, 0, 0, 0,			/* height */			\
++	1, 0,				/* planes */			\
++	(bits), 0,			/* bit count */			\
++	0, 0, 0, 0,			/* compression (BI_RGB) */	\
++	BMP_DATA(bits), 0, 0, 0,	/* image size */		\
++	0, 0, 0, 0,			/* x pixels per m */		\
++	0, 0, 0, 0,			/* y pixels per m */		\
++	BMP_COLOURS(bits), 0, 0, 0,	/* colours used */		\
++	0, 0, 0, 0			/* colours important */
++
++static const u8 alpha_bmp8[] = {
++	BMP_HEADER(8),
++	0x11, 0x22, 0x33, 0x00,		/* palette entry 0 */
++	0x00, 0x00, 0x00, 0x00,		/* pixel data */
++};
++
++static const u8 alpha_bmp24[] = {
++	BMP_HEADER(24),
++	0x11, 0x22, 0x33,		/* pixel 0 */
++	0x11, 0x22, 0x33,		/* pixel 1 */
++	0x11, 0x22, 0x33,		/* pixel 2 */
++	0x11, 0x22, 0x33,		/* pixel 3 */
++};
++
++static const u8 alpha_bmp32[] = {
++	BMP_HEADER(32),
++	0x11, 0x22, 0x33, 0x00,		/* pixel 0 */
++	0x11, 0x22, 0x33, 0x00,		/* pixel 1 */
++	0x11, 0x22, 0x33, 0x80,		/* pixel 2 */
++	0x11, 0x22, 0x33, 0x80,		/* pixel 3 */
++};
++
++/* Draw a bitmap on a 32bpp display and return the framebuffer */
++static int draw_bmp32(struct unit_test_state *uts, const u8 *bmp, int size,
++		      u32 **fbp)
 +{
-+	u32 *pix = buf;
-+	int i;
++	struct video_priv *priv;
++	struct udevice *dev;
 +
-+	if (priv->bpix != VIDEO_BPP32 || priv->format == VIDEO_RGBA8888 ||
-+	    priv->format == VIDEO_X2R10G10B10)
-+		return;
++	ut_assertok(uclass_find_first_device(UCLASS_VIDEO, &dev));
++	ut_assertnonnull(dev);
++	ut_assertok(sandbox_sdl_set_bpp(dev, VIDEO_BPP32));
++	priv = dev_get_uclass_priv(dev);
 +
-+	for (i = 0; i < priv->fb_size / sizeof(*pix); i++)
-+		pix[i] &= 0x00ffffff;
++	memcpy(map_sysmem(0, size), bmp, size);
++	ut_assertok(video_bmp_display(dev, 0, 0, 0, false));
++	*fbp = priv->fb;
++
++	return 0;
 +}
 +
- int video_compress_fb(struct unit_test_state *uts, struct udevice *dev,
- 		      bool use_copy)
- {
- 	struct video_priv *priv = dev_get_uclass_priv(dev);
- 	uint destlen;
--	void *dest;
-+	void *dest, *src;
- 	int ret;
- 
- 	if (!IS_ENABLED(CONFIG_VIDEO_COPY))
-@@ -59,12 +72,17 @@ int video_compress_fb(struct unit_test_state *uts, struct udevice *dev,
- 
- 	destlen = priv->fb_size;
- 	dest = malloc(priv->fb_size);
--	if (!dest)
-+	src = malloc(priv->fb_size);
-+	if (!dest || !src) {
-+		free(src);
-+		free(dest);
- 		return -ENOMEM;
--	ret = BZ2_bzBuffToBuffCompress(dest, &destlen,
--				       use_copy ? priv->copy_fb : priv->fb,
--				       priv->fb_size,
++/* Test the alpha byte when drawing an 8bpp bitmap */
++static int dm_test_video_bmp_alpha8(struct unit_test_state *uts)
++{
++	u32 *fb;
++	int x;
++
++	ut_assertok(draw_bmp32(uts, alpha_bmp8, sizeof(alpha_bmp8), &fb));
++	for (x = 0; x < 4; x++)
++		ut_asserteq(ALPHA | 0x332211, fb[x]);
++
++	return 0;
++}
++DM_TEST(dm_test_video_bmp_alpha8, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++
++/* Test the alpha byte when drawing a 24bpp bitmap */
++static int dm_test_video_bmp_alpha24(struct unit_test_state *uts)
++{
++	u32 *fb;
++	int x;
++
++	if (!IS_ENABLED(CONFIG_BMP_24BPP))
++		return -EAGAIN;
++
++	ut_assertok(draw_bmp32(uts, alpha_bmp24, sizeof(alpha_bmp24), &fb));
++	for (x = 0; x < 4; x++)
++		ut_asserteq(ALPHA | 0x332211, fb[x]);
++
++	return 0;
++}
++DM_TEST(dm_test_video_bmp_alpha24, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++
++/* Test the alpha byte when drawing a 32bpp bitmap */
++static int dm_test_video_bmp_alpha32(struct unit_test_state *uts)
++{
++	u32 *fb, alpha;
++	int x;
++
++	if (!IS_ENABLED(CONFIG_BMP_32BPP))
++		return -EAGAIN;
++
++	ut_assertok(draw_bmp32(uts, alpha_bmp32, sizeof(alpha_bmp32), &fb));
++	for (x = 0; x < 4; x++) {
++		/* with 0, the alpha of the bitmap is kept */
++		alpha = ALPHA;
++		if (!CONFIG_VIDEO_ALPHA && x >= 2)
++			alpha = 0x80000000;
++		ut_asserteq(alpha | 0x332211, fb[x]);
 +	}
-+	memcpy(src, use_copy ? priv->copy_fb : priv->fb, priv->fb_size);
-+	clear_alpha(priv, src);
-+	ret = BZ2_bzBuffToBuffCompress(dest, &destlen, src, priv->fb_size,
- 				       3, 0, 0);
-+	free(src);
- 	free(dest);
- 	if (ret)
- 		return ret;
++
++	return 0;
++}
++DM_TEST(dm_test_video_bmp_alpha32, UTF_SCAN_PDATA | UTF_SCAN_FDT);
++
+ /* Test drawing a compressed bitmap file */
+ static int dm_test_video_bmp_comp(struct unit_test_state *uts)
+ {
 
 -- 
 2.56.1
