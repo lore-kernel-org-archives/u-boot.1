@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6FD3606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6661606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=meVOfthQ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHS0569S
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bfOYfzOc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYaBxO87
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8F34360681;
-	Sat, 19 Dec 2026 14:11:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B1C9A822CF;
+	Sat, 19 Dec 2026 14:11:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id httB-gqR_G0F; Sat, 19 Dec 2026 14:11:04 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9BE40606D5
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689464;
-	b=ei9n+fzltL7bZ8Q74J3WcPQeZYrbg/Cewg4rPsiPlaTM7sTQqhkFyiUb0X33UlP4SqXf
-	 SG6LGP4koFMF0Rurukqbk5yHrEi6Ldt8jgBQOInAQVASmmel32as5XsCLMEDo4E5n6LbY
-	 4Wn2n32BkPeYaRv4Df06lARflk1fps5eEQTaBrCHIBnsv7OtcycR+Y20Ywzibj+aODUQo
-	 13Mtoa97j7Rj9Z0C2gK6l4aGlOPrgYfzuuu96GSvuaISz5p3R+UInydkBZvngPmgYyXmO
-	 FBFNlON8NrVPw1Q6GSAAEd0c0qdFiILjb6OJ6tTt8vz+aqg+o9WXli0ka1cCOhc3Y0Q==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LkK2v9cgokca; Sat, 19 Dec 2026 14:11:06 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0F24082312
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689466;
+	b=h5W4rwbja88+VR3PMhTipPbLqMn7HHUCw185w3op8FlJkGiAopPqWibYuTcBCrNffabb
+	 s+Jr5XRMy976iyHkKvAvXqtp/oyssVFNppiMHDRgytXCcO+UddjFQTZTum2nYKddsY3D9
+	 KVurv+FANnBz5OyJ6C5aBTceJ+PjOBEzzHEh2ps6e3mlfquc9+alaBz6BlKOpv7PJCW8d
+	 mX5O5rzl2xMuqf4bUdVkHPbSFw/OFRgtDc9YXCN6PzoHYyES4TTy6BFkmOsrfLpQKTC4m
+	 sTBWf2OI7JKowv/lt7PS7KUTbdPqPtNunZpcbD037+3q4/S/ICiMUTeT7HWI8oLf8EA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689464;
+	c=relaxed/relaxed; t=1797689466;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,90 +33,90 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=MoXOJptM2F+X0lfECYOyE4mxljeujxJQPuataY2JONQ=;
-	b=MTAxooOGlxCX7s8ymEvk/0HR50yquzouBOlYGNmZUauFnyEnTa2RW3ue932ifURHkm0t
-	 JT9FAUxEezldrGUr1+wCsJZaB36t7fLN+ZEV3BGhh/sMegjil5YtNp/hVimQhzJPBxNck
-	 H/RzAVIpLtJdBYWM6VdQKAepW8Mrnclr/VeWthbB6lnNkqtF0ONz+7zPyAY064zXl2dhZ
-	 MwbdxScY96QZCXkv10oqg+kyIezTN1Xn0NRNWJGG9B7pb5jJxudirMwfTQneiVwI46RMo
-	 q+t5puK+jJxFlUFbVZaiRWdOF513K2ouBF4+WBg+++BldErGfiwzrQpeHmLwsVCHzbQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=NfC5nIUhZsNt3mSzdLdw7OTMa6u3P5WDzOk9qV2ZI34=;
+	b=H29iNE0FkyRmhjnL9BjHTIZ/p9UKqlS6JfjfL3JaxxWPUFV4ui6uaC7VJLrIxeMOoaJN
+	 1sz24n0VTu8Xejw5nca9SkNgfvgl5CawgktTltHMtfqp9DuqVo/jDKz1F0R6eZytpjuLS
+	 SeiQEnPu5T+D1PtLC8IiH0Uq2C/zXYnYWR3rrKxAMzsTpZqHE1sasjL/SNmQW0JfGyzpq
+	 5p40QNcPRs8B6rI7vDaN6zyAuRAoChtHsBMcSY+LTaN2EePseAGdntZ6rKV/HJJ6V6EK8
+	 BrVQNhz5jW1cFbndr3SlYhs2VV6AvsIAMVYVxFHohpVi/emzeCc8GJ84wbpokmsRb1Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHS0569S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QYaBxO87;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689464;
-	bh=MoXOJptM2F+X0lfECYOyE4mxljeujxJQPuataY2JONQ=;
+	d=lists.u-boot-project.org; s=default; t=1797689466;
+	bh=NfC5nIUhZsNt3mSzdLdw7OTMa6u3P5WDzOk9qV2ZI34=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=meVOfthQ7MMi0bfO7yr2nl1vukEN5y9E3oP47qxyGYxNv9KAi+R9G2KG3cyjtgryw
-	 Rk9di7xjaj2AQHz8SZkyhP7o7I1bZ6F8WsLjzAPCTxC9hKU70rVbSMtXqqJPIn1EYk
-	 BNDi80uZ3Lc7eTJx+WtTEKCaObJUteiC6lIu4QftYHET/gJAPFLDfeFv2teE91SDnF
-	 oUZX2KeEOk18xE3DsRGjLkZjjN2nKFdrnmZFYLb5PMjlPhp91iKhKck/JUL2D1tQEi
-	 Yb3qbYh0yl6Lm5YiE4SZoTXCol4AgdNldAuYl7qlbs17fsEXh079WQVd65lrCzsUe+
-	 N1qolo2LdVHJA==
+	b=bfOYfzOcohe966m6AX18tF2rou4x0sWOjrNG0ubrO2JisBjo3K6MGYch0WI62oAI/
+	 hfUgRRHIu+PlHBm/xNlCuz4rvod3OwSxyIl1F0bEy6A/naP0cXFZysJetohYyKbJTE
+	 n9K6Ttu06DSW7/+Fwwc9/xcOzmrxcOomrU6F/DeKRtRQkbgZzv76047SpMdg//w8Xz
+	 Cyj4OTKu3QFBqWbk9Fm/h9qJHnoHDPwTqTVctUUy0VVrRbhbIOyGY8/qtOmr50NA+J
+	 B3esLDiPesFFhA/Pmu0kvoLOQTNYeGXYCnPGEXCxJrfDSddw1QerwvgYU7Vvt+BpoE
+	 iW3IkUeUMmyqA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9BE40606D5;
-	Sat, 19 Dec 2026 14:11:04 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5824F1A6
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0F24082312;
+	Sat, 19 Dec 2026 14:11:06 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9479F3499
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3EC0B6068A
+ by smtp1.osuosl.org (Postfix) with ESMTP id 79BB582304
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 05XZXNJoLyhq for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 61AFC60697
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id CIz4nrmbIAsR for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DA2A182302
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=oHS0569S
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 61AFC60697
+ header.a=rsa-sha256 header.s=k20260515 header.b=QYaBxO87
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id DA2A182302
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 29C02618DA;
+ by sea.source.kernel.org (Postfix) with ESMTP id 3EBD6403CB;
  Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 621581F000DC;
+ by smtp.kernel.org (Postfix) with ESMTPS id 9A6881F000DD;
  Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797674371;
- bh=MoXOJptM2F+X0lfECYOyE4mxljeujxJQPuataY2JONQ=;
+ s=k20260515; t=1797674372;
+ bh=NfC5nIUhZsNt3mSzdLdw7OTMa6u3P5WDzOk9qV2ZI34=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=oHS0569ShsU9uSDA/Y7Iy2jpv/eCACoDnHhiAQYJClXEhLfJY02KzGSRU0k8oWaNq
- xpKwSyNt1ZXLKxFh6R/AeU7YLKtjlnM26W4Yvcj7tcdl9vTYVbRMc0Xi9ndFHcxTyJ
- OQ2ShN4ITQJyCJf2++ptlAXIYuuN49Rn+/YZFoEJ8gsWSUE/p8zBE4SoGIy3hWAvUf
- bu9WXjeGT9YMMR61xNvJgYHhbtRjt1v6ZyP9F3zdTFOTzls+6L+AekMvcbq4RQIfCx
- OhyC9TW3x4NgmqKXdBiueMBbNLL+GkklqF3Ywvjgr4BR46WfQ9DkboMkJnehrdbx0k
- AeIn6gmgKPTHg==
+ b=QYaBxO87m+P+2k287s39vVY5dRIJH2q/uboNEJhFr/nC3G/cS8HMWXD55HRIvvNrF
+ 7QYdIwpx6uzAMiBIJVLz99VxgZIOXGNfePERMeKaKn6FpblTF8F2dqB624Jq7IuhRU
+ +u8uL409mnesV3KZpMAi62j1rnZPvkX8X4lXtm4SbgwaL2WFv2G3mPe+3DsdkrmD7w
+ qRMEoRW5JWnnoihSTJv2v4JqUHqxMhHZF+tRfUix5+Z4jnWkY9zEf26SQFfZLE0alv
+ 2l4aQgJFk1WYOkj/hIEAJsZ+/STP8cTbdXavB+m8xn7xY3fOunRbWAFMV+dc36tCOO
+ OaSq+CX07ZyGQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E8CF3557EC;
- Sat, 19 Dec 2026 09:59:30 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id 2CCAB557EE;
+ Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 10:59:34 +0100
-Subject: [PATCH v3 16/19] expo: Take the display rotation into account when
- drawing
+Date: Sat, 19 Dec 2026 10:59:35 +0100
+Subject: [PATCH v3 17/19] test: expo: Test the layout with a rotated
+ display
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-expo-colours-v3-16-c48543035f45@protonmail.com>
+Message-Id: <20261219-b4-expo-colours-v3-17-c48543035f45@protonmail.com>
 References: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 In-Reply-To: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -127,11 +127,11 @@ Cc: Tom Rini <trini@konsulko.com>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=3913;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=1949;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=5fyvcOlpRek5CDpzTrZwHHospegSbmKhp3TucW6/FQU=;
- b=/ap3l8VLFxeQCyQiHWfdVDTM9LlnwhgfRkpt1jTU4hSnxlt+vNxDUrEK7WmhLbPTVcJJMuEQd
- UU9u+EvdrfzALIQD9arYvvuX6rleM+fpJHu2Sk5r/BoXsuYfS1AI05E
+ bh=kHFhoK2wlzaRJ6KkFv5I9LSvkkuInwiyWep4D/b9irg=;
+ b=r/3K6m1TWriC60VWcmmyolch7w8NIggdPg2NEfrs3UX/AC86QxDLKIt1tLSncdd427ux/IjTQ
+ 7u+Fet1gXqdCXe2haCSClQWNU/ZwAlMBweCXumPiTiwo7B1MAP4zwUy
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -152,138 +152,72 @@ Reply-To: petr.hodina@protonmail.com
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Text drawn through the console is rotated by the console driver so on a
-display which is mounted sideways (a landscape panel used as a
-portrait) screen with 'rot' set renders text the right way.
-
-The boxes and the highlight bars of a scene are drawn straight into
-the frame buffer though so they stay unrotated.
-
-Convert these rectangles to frame-buffer coordinates in the same way as
-the console does it.
-
-Images are not rotated as the bitmap code does not support it.
+Check that a box sized to the whole display gets the rotated width and
+height from scene_arrange() for rotations 0 to 3.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- boot/scene.c | 65 ++++++++++++++++++++++++++++++++++++++++++++++++++++++------
- 1 file changed, 59 insertions(+), 6 deletions(-)
+ test/boot/expo.c | 43 +++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
 
-diff --git a/boot/scene.c b/boot/scene.c
-index 08ba57ffd6a..9bc690e1423 100644
---- a/boot/scene.c
-+++ b/boot/scene.c
-@@ -504,6 +504,53 @@ int scene_obj_get_hw(struct scene *scn, uint id, int *widthp)
+diff --git a/test/boot/expo.c b/test/boot/expo.c
+index faaae178970..9cc4ab40b0e 100644
+--- a/test/boot/expo.c
++++ b/test/boot/expo.c
+@@ -1332,3 +1332,46 @@ static int expo_bg_rgb(struct unit_test_state *uts)
  	return 0;
  }
- 
-+static void scene_rot_rect(const struct video_priv *priv, int *x0, int *y0,
-+			   int *x1, int *y1)
-+{
-+	const int w = priv->xsize;
-+	const int h = priv->ysize;
-+	const int cx0 = *x0, cy0 = *y0, cx1 = *x1, cy1 = *y1;
+ BOOTSTD_TEST(expo_bg_rgb, UTF_DM | UTF_SCAN_FDT | UTF_CONSOLE);
 +
-+	switch (priv->rot % 4) {
-+	case 1:
-+		*x0 = w - cy1;
-+		*x1 = w - cy0;
-+		*y0 = cx0;
-+		*y1 = cx1;
-+		break;
-+	case 2:
-+		*x0 = w - cx1;
-+		*x1 = w - cx0;
-+		*y0 = h - cy1;
-+		*y1 = h - cy0;
-+		break;
-+	case 3:
-+		*x0 = cy0;
-+		*x1 = cy1;
-+		*y0 = h - cx1;
-+		*y1 = h - cx0;
-+		break;
++/* Test that the layout uses the size of the display as the console sees it */
++static int expo_rotated_layout(struct unit_test_state *uts)
++{
++	struct scene_obj_box *box;
++	struct video_priv *vid_priv;
++	struct scene *scn;
++	struct udevice *dev;
++	struct expo *exp;
++	int rot;
++
++	ut_assertok(uclass_first_device_err(UCLASS_VIDEO, &dev));
++	vid_priv = dev_get_uclass_priv(dev);
++
++	ut_assertok(expo_new(EXPO_NAME, NULL, &exp));
++	ut_assert(scene_new(exp, SCENE_NAME1, SCENE1, &scn) > 0);
++	ut_assertok(expo_set_display(exp, dev));
++	ut_assert(scene_box(scn, "frame", OBJ_BOX, 1, NULL) > 0);
++	box = scene_obj_find(scn, OBJ_BOX, SCENEOBJT_BOX);
++	ut_assertnonnull(box);
++
++	for (rot = 0; rot < 4; rot++) {
++		const bool turned = rot % 2;
++
++		vid_priv->rot = rot;
++		ut_assertok(scene_obj_set_bbox(scn, OBJ_BOX, 0, 0,
++					       SCENEOB_DISPLAY_MAX,
++					       SCENEOB_DISPLAY_MAX));
++		ut_assertok(scene_arrange(scn));
++
++		/* a quarter turn swaps the width and height seen by expo */
++		ut_asserteq(turned ? vid_priv->ysize : vid_priv->xsize,
++			    box->obj.bbox.x1);
++		ut_asserteq(turned ? vid_priv->xsize : vid_priv->ysize,
++			    box->obj.bbox.y1);
 +	}
++
++	vid_priv->rot = 0;
++	expo_destroy(exp);
++
++	return 0;
 +}
-+
-+/** scene_fill_part() - video_fill_part() for console coordinates */
-+static int scene_fill_part(struct udevice *dev, int x0, int y0, int x1, int y1,
-+			   u32 colour)
-+{
-+	scene_rot_rect(dev_get_uclass_priv(dev), &x0, &y0, &x1, &y1);
-+
-+	return video_fill_part(dev, x0, y0, x1, y1, colour);
-+}
-+
-+/** scene_draw_box() - video_draw_box() for console coordinates */
-+static int scene_draw_box(struct udevice *dev, int x0, int y0, int x1, int y1,
-+			  int width, u32 colour)
-+{
-+	scene_rot_rect(dev_get_uclass_priv(dev), &x0, &y0, &x1, &y1);
-+
-+	return video_draw_box(dev, x0, y0, x1, y1, width, colour);
-+}
-+
- /**
-  * scene_render_background() - Render the background for an object
-  *
-@@ -544,12 +591,12 @@ static void scene_render_background(struct scene_obj *obj, bool box_only,
- 		return;
- 
- 	vidconsole_push_colour(cons, fore, back, &old);
--	video_fill_part(dev, sel->x0 - inset, sel->y0 - inset,
-+	scene_fill_part(dev, sel->x0 - inset, sel->y0 - inset,
- 			sel->x1 + inset, sel->y1 + inset,
- 			vid_priv->colour_fg);
- 	vidconsole_pop_colour(cons, &old);
- 	if (box_only) {
--		video_fill_part(dev, sel->x0, sel->y0, sel->x1, sel->y1,
-+		scene_fill_part(dev, sel->x0, sel->y0, sel->x1, sel->y1,
- 				vid_priv->colour_bg);
- 	}
- }
-@@ -604,7 +651,7 @@ static int scene_txt_render(struct expo *exp, struct udevice *dev,
- 			vid_priv->colour_bg = video_rgb_to_colour(vid_priv,
- 								  exp->hl_bg_rgb);
- 		}
--		video_fill_part(dev, x - inset, y,
-+		scene_fill_part(dev, x - inset, y,
- 				obj->bbox.x1, obj->bbox.y1,
- 				vid_priv->colour_bg);
- 	} else if (gen->colour_type != SCENECOL_NONE) {
-@@ -736,7 +783,7 @@ static int scene_obj_render(struct scene_obj *obj, bool text_mode)
- 
- 		if (box->has_rgb)
- 			colour = video_rgb_to_colour(vid_priv, box->rgb);
--		video_draw_box(dev, obj->bbox.x0, obj->bbox.y0, obj->bbox.x1,
-+		scene_draw_box(dev, obj->bbox.x0, obj->bbox.y0, obj->bbox.x1,
- 			       obj->bbox.y1, box->width, colour);
- 		break;
- 	}
-@@ -809,8 +856,14 @@ int scene_arrange(struct scene *scn)
- 	if (dev) {
- 		struct video_priv *priv = dev_get_uclass_priv(dev);
- 
--		xsize = priv->xsize;
--		ysize = priv->ysize;
-+		/* the layout is in the coordinates of the rotated console */
-+		if (priv->rot % 2) {
-+			xsize = priv->ysize;
-+			ysize = priv->xsize;
-+		} else {
-+			xsize = priv->xsize;
-+			ysize = priv->ysize;
-+		}
- 	}
- 
- 	ret = scene_calc_arrange(scn, &arr);
++BOOTSTD_TEST(expo_rotated_layout, UTF_DM | UTF_SCAN_FDT | UTF_CONSOLE);
 
 -- 
 2.56.1
