@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1A3606A332
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 07:24:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF510606A33A
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 07:24:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Zh6czZhJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h95P52Il
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=03h7HM+y;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JdsLA7/9
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 040934120B;
-	Sat, 19 Dec 2026 07:24:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3178A411FD;
+	Sat, 19 Dec 2026 07:24:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NtaXnbRFlCIR; Sat, 19 Dec 2026 07:24:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E0C4F41212
+ id EH5aw6bKCMGr; Sat, 19 Dec 2026 07:24:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E7D3D411CF
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797665087;
-	b=fTS9HUNoZyHYu2PedcTiqHco2bCl+/h7FWpB8U2HMNYygClNIX//2y6wg+RWRWEaLoCO
-	 iHMdDeowD+0fluqQ3+1KFtv/F2eNMvRPvDeZ+wDqhqR7+aSc4bN+oR7IXOtr+ocg5NNU8
-	 lI0reLrdHbVtew+X5/CaEXWz2l8RmVMv1rp3cJGKIGLcFYBxhOIxXTt+ss5UR+muw3B52
-	 qHeWCX/rkFmirKojOlCqccTkwh4Hot/pb7roiXVu2g4XCp7wxVHVT+NtjfTeGU/+gPXAp
-	 JBvcpKQ8Wryxy3g3FU2c09kMseuPwQb+sayMAgOdUt8P+1xJ0g5Cv7j7rhMV4q/ZbIQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797665092;
+	b=sxQzM49klNpWG+6pW4WmWv3fO71k0uVHvD+uihVHGuvTwbgcMO3z6lr8oOKenFM2gnsD
+	 m4fGQd8XoiCrcW1J2G0yR3FBj5Hd1QayCTke2wbqE48K49azC2AnChRqx2Jg16raP0oTM
+	 cn3dgAHBHYLDHP3JKjJNpeqw+nwLMnmv6u94lNek72JosioQXQoWMNQPdHmcDoxhHOu9g
+	 47oX3BJo1RVjNxPsHruZtpTWbJ6wSDTOnTqAdw4AEL5HCXZ/aP4tG6qLU5esQy8zv0SJB
+	 uVoCr29opx4YwQgL1HoQtI9GTxPKQLnehP+S99H4QFwZU2aM28xpIO9esg6Xm6ED89A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797665087;
+	c=relaxed/relaxed; t=1797665092;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=akD/3IA084Cbg3RmLLCBddYsfG6UEIQKuN7RMP7+HUA=;
-	b=knuK4kF3mzf4EGZW3FZiVBEBYayaR20FAp1I90874wXgqLeXwIsK9MhyYY8Uz65032Jn
-	 M31p4Uvj6857fUILKdN6j1kwAQjOeitylZmIVjCcuo1ZdZBrQDe6MMxCFLroKut4nWhdT
-	 9EYV/pLZ6K9JO8hjTSc8vdlzhF1CzeDXRcY5svizbedix8oaPnor9fanXLsAedqvq3nB2
-	 nB1TV8qixhfficwwBM/ZWETlTv+rLmnJRwZsB2BXSOWKtPZWWj1dX1AI0xS4i02/g9fm+
-	 SQgV8CqtgLhWfHSpxJvUTAWvB5gKqVVshKadxAhg5+NZGc4ydkyT1Hb5MvLhWeCQOrA==
+	bh=P7UufuXbN++MHN+I1zkjA1WhcVs3xAxLygKdMqyqxx8=;
+	b=Xdy2TdRh0S+lGrQOajBddDSEbHstzzOJEHc0oEZlkLc50iR6ehuKVINPqikLzNqfdYsH
+	 xTffOUvfK/IV6nQSlBCWO4ai64ZUf0e0rrrMi+yVQgliq0N5l/5q+D2aYVQAVCflorCit
+	 3MAjGx26LNyLZ4Wdh4dWlbQ9KQv4ECsNMGJcp0J294ChWF8HauT/wD4HT0xKh464UcnCb
+	 cR7uX9gq7MBX0vVLwCqMhOjZAo2bbdvOH5Tw0k+mmCQd8zHOXyFvyf9Cwym7doDTCPsxT
+	 XYupV+/wwvGDypCsWb4jumv5nOoi20YY/XV2SqRVhnVJY0JqX8Xl/PaJvaT7yoqjVZA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797665087;
-	bh=akD/3IA084Cbg3RmLLCBddYsfG6UEIQKuN7RMP7+HUA=;
+	d=lists.u-boot-project.org; s=default; t=1797665092;
+	bh=P7UufuXbN++MHN+I1zkjA1WhcVs3xAxLygKdMqyqxx8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Zh6czZhJYRKIUXceGUh+fgASAcAfEvQwLq7iWgKTM30qrWTfSPWRu8hpYhaodpt7Z
-	 pC2+pgA7Csrya0YlcAQff0R9nGDSK/yzqWNFZg6FmcA3O5bDq7j3FCfmVgdIGm2rnP
-	 CrUfjeWYClJxABOymFGxgkcRh5VMydkrW5zH6YbmEjQZR/T4rKvhqsZDbUXQrzz6lf
-	 wGruKOrrPFwRkJWE1Ye4CPzuZLbGX6KsvGCrXec7JHymAZNwcddrrQOPSW53oj92FN
-	 7apTYSbtGqPG+9TJa3g5bW3N4cMDDrJfV3iFJIhh3hKuQQRUQq9yxn14XPGv4jUeuc
-	 H9r+rPH4yHspQ==
+	b=03h7HM+yhNJCnu1TMyJTEdlIzAC5u93rA7kVpiFAjBkCaJsSaPSqBZ9Vmv/jNGZMt
+	 g8aVAdgkg/7GWTTmepKpgAO8/qxCIyBpp00D5+3FLWxp/AqaZ6JCbsAYeOuX+H++un
+	 ddb0XiODUinb/ZJjY4xd2JozmcRxpcHugxR/PPwttP5pzs3mBWiqI8tohqEQR9LORK
+	 PloPY+Woer8cUDnEsKZxSAeJQKlDz5zqU8xXrI/GqlJ1zWtPJWbtS8xWZJ90vpuxG9
+	 N/HZW6JH6Wi4s4l/LFBJI2HnBzURBZDYU+Dv2I6sj+nvCqNJ934jBQTZ6Uk2su2VMA
+	 PYxfmi2+OHZHQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E0C4F41212;
-	Sat, 19 Dec 2026 07:24:46 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id A1CD11A6
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E7D3D411CF;
+	Sat, 19 Dec 2026 07:24:51 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id E2DC19DF
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9F492400EF
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:17 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id C951D81109
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Hg0kbpNZ46P5 for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 02:47:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B91D040070
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ZylPpRsTgqpG for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 02:47:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 05CAE810EA
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip="2607:f8b0:4864:20::82d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
  client-ip=2607:f8b0:4864:20::82d; helo=mail-qt1-x82d.google.com;
  envelope-from=pmazzini@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=h95P52Il
+ header.a=rsa-sha256 header.s=20260707 header.b=JdsLA7/9
 Received: from mail-qt1-x82d.google.com (mail-qt1-x82d.google.com
  [IPv6:2607:f8b0:4864:20::82d])
- by smtp2.osuosl.org (Postfix) with ESMTPS id B91D040070
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 05CAE810EA
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 02:47:18 +0000 (UTC)
 Received: by mail-qt1-x82d.google.com with SMTP id
- d75a77b69052e-560203069c7so32405041cf.1
- for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:47:16 -0800 (PST)
+ d75a77b69052e-55e0e8bdd43so19815721cf.0
+ for <u-boot@lists.u-boot-project.org>; Fri, 18 Dec 2026 18:47:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797648435; x=1798253235;
+ d=gmail.com; s=20260707; t=1797648437; x=1798253237;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=akD/3IA084Cbg3RmLLCBddYsfG6UEIQKuN7RMP7+HUA=;
- b=h95P52IlTdYyMnGhMmvHupn1/qM2YbYKQS/E4iTyeEvZ1Sy5qJSxMKWU8ynFXY9faR
- XI7seDWLGe9BymimCe4tO/Jbd4GOAVcqPXx42QQikdKlnr6ZwbXwVRdg0XA3eobwV+Dl
- eb5OicH9T5UXuNfVMrWIfp067yxLhEPjQ1zdyqX3yrQ4kX7zHivaVR/cORn06r5O8koc
- t6okqT3CZL9HKOpzuapYEhSihaBQ+AoUjU1a9z6UTuKnugHicH1zAm2Qe/qMhSw4JxSz
- 2OoMhQtZXyhfitE4+QVAmoEe4Olx3/tSZ2xZtOhryLrUZd2J4WilW1fYUzH51BfsNB5X
- 1Xog==
+ bh=P7UufuXbN++MHN+I1zkjA1WhcVs3xAxLygKdMqyqxx8=;
+ b=JdsLA7/9JZNldSbTanec0hS9j5c5dllyt3OTWkoQwJKMFA0UUjPK1BKH54Q9CpTCNu
+ 5gqaCGZhCy3ApCMJOV73Tg1+r9rYV/dXVfwQlp7ep96jqt2RBAJin1/GH2iLSEtaS2k6
+ A6HRvveIfaO2bPaPDaP6x7XPi8RpOVzNUwp/4+k9qWRYT8sHWTHou/52e12WAn1K+5Y/
+ KYNmLkpb6weZNoaGABkh1GCFDTqizNs0PnZOUP6QfmKED1n+msRzm2jydDX8hxfsX4RP
+ fMFeD//Ts5CJoqh2uywPFuSk6/4lW324xYrOC5n0jecdldoTfkmsFdT3asf/9w01WvW1
+ +KuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797648435; x=1798253235;
+ d=1e100.net; s=20260707; t=1797648437; x=1798253237;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=akD/3IA084Cbg3RmLLCBddYsfG6UEIQKuN7RMP7+HUA=;
- b=M/IEEAOwkKYxWzih1tlGtBJxhnR/yYubNGG0Bx/GrQw8WD+2exSSxc0sPj5ohdvFp4
- cyo8y2rUzIugsfU2AN5XNhTVQf4J3JBzjFTS7qzf5sWL7Neh5/KoFtkL5iFy9ITQ1kOT
- LE4fVIJA7f7omtQTl1yTiULf+3UJdLEoqkSPU7HETxAFXGUdUOj6RAaEGu1URmDsXYp4
- SzWdLwE/oKQDGIvBwxTtFoFF3STvRY5ZxyiUuXAIWBOezIhOhG1xvR5nTBZx5FXvkQMy
- HDOIUx+JbVmSQARBxzH8yFqnpTV1Dz0BzHr1KNmiQtkMj3HjRm8CQp6SUN7z5gnnUMbv
- LHIw==
+ bh=P7UufuXbN++MHN+I1zkjA1WhcVs3xAxLygKdMqyqxx8=;
+ b=YMeUvhXMUSd3mcxpxdtcUhZ+ZhThHUPylPPdYr4mQ0IVdqth5x3eOcaXwbZMDRfJfL
+ dVx3qGVqTO5F1qUhuhpbx3j8TlTxGPgsY+7qNBxejhUMTdcFgFx6C2sEpyrWLtE3njrE
+ xGv8BAw/lExaH0su8wMlrT25Q2sDkxa70dd1Dffsvi7GVvTITBBzmwEGP6ol/nwO+WMW
+ RfCG5MpjjfR615rIU1Pi0XU2/S9u4jQroQgQHSWs8jfIklKOey0iXJ7H3f1KSU4oTMzy
+ EDlpB2M75xgwFybx4boxiXULcvSO3chMc0pOisMNzAhOBqRf4sf93qyrlTd0E14EEIZr
+ rFkw==
 X-Forwarded-Encrypted: i=1;
- AL+hErGkwgmg5qDkyCN/THNL2mpxDPcNuOcQEvt+Sgnr5G2htV3tMW+mOzrB8f9ssrcu+nC6p1Hm3II=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEekB0kBzms9w1AUAS4P2DN74B+cHydqTjFmOtTaJH45Lu5+GVO
- bkWswP36Qmiev41sfGwkFwOeyHLRcg5x/z6/zuTvnwbki/HYGzbU+FXW8ZjY5Xbc9nc=
-X-Gm-Gg: AZFdTZcfJ/rVnMqhCr/6tKgS3/7WbsnPvsOXm6I9P4bpBFb4FNDb49S4axvqwpruZ31
- cFOBaRpG91ZqXQo6iBwXswwVPhpzJxtKnfQhlc6OJShtxH3aUCbLOJnip06ae/Bn29DSZsdm3vY
- q7tSIPpE/Ex2oK0nos67c3GMjaVUw0xbmR9YkK7WrXjMW5z3jbs92isY4DMRmpwTrLO04QkYgGD
- zj1q5F4geWU+sHK45iCRRtLrKFpFJvTOfPF2SVt6cT3rblsjFV4DF2/3dbLFvK8lqvnhFm6VqDK
- ZDe9EfJuwG86Ocwj1qlxQGX97XEBONsEqkPqiRW5Br5972D0aDZS3wKQ3nq7GfwXizQJ0KtisWX
- UyXwpZcEBdX7uTIZ/7AxyH5Y96y3l6JvToo3rz1jHmjLWkROLM3EJmfuj/qlb9vNrPXiRi4n0yA
- UKmrMvcLx3p+JncGwVS8nw/YXZRXA5jJQaNotbSub+6lhFOsgelzOZ+M0N3OmuxqhrAu7Ecft6U
- /mrhLJR4bdnjz4u3nTCInEnoY3/2n67vFa18wrE0NOb0upoKFzMY/wOVGFXhvTZKtAVnjdaYhyn
- awMkBOv4vso1dzQ8axfAONyI2TzbSGjK1XyPVEA+Jtn/YKj7b6IL1+U+5ip9eCj1DpUytrUNx2f
- f
-X-Received: by 2002:ac8:5f96:0:b0:560:288f:baca with SMTP id
- d75a77b69052e-5606a4cf8c1mr7903591cf.8.1797648435252; 
- Fri, 18 Dec 2026 18:47:15 -0800 (PST)
+ AL+hErHJmuXZAHB/m9ZwzP8s+76oaWFvG6ZppTKU8oXCp1mBtMHE4yQ3gL3UloZ3+BhOdeffnY6g8RU=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGvFTBV+0n22Tg8pfEmAc0bj4dMdRoOtDRnfgTSy57X+VPFhykq
+ 4F2TPZXyomzAknN/NjsbjUd+lIR82d20OoAKhMCzvA+yR/8akTgsgv7j
+X-Gm-Gg: AZFdTZcOINFglgepkEbOn6EH5HFVjWLQPtcybN2VT000m/0+P2ZBm61Ht2rQ/YnKysF
+ rYbCJaSV4JdqBPW13NQ4vZnPgT29MFwpuYKkWU7FrxTZJK4xQIJacIGsV3h66BU53H0HthC6pBV
+ jNiXm5riufJWnNQDGybXPTVsITmrL3beLIXYDa8bDndV8k4Tykqf4kdML7Agb/lMAtO4gv32+Kl
+ HHZ/p/RqNqxeKEcuSr2r4UrX9gq07fL/I4TU2X9DItcRxWkoJU6HMH45PZohLXbwMX7ZuBZ/4TF
+ oHUGddzfxG1nbcJDyhdK8rm1evNR3Wu6h4YlBpFbojlQa/h1meBuuVy1Q9ZOhrSMFR9l2OZBK+u
+ 43ZVZ9+Rqp9ZOEEv6pfeaL304XKovVdts+jryOeiWBT9DU2MF16pv19pL/W1zDg+W1TFaQvmVhP
+ OTlQUQXQ2JjZr0qPV8pVMnaHE4YtJWJJ1OrbTgLvoabMCDUJySJBtgKUzleU5vy4c85INaGCJxV
+ QTJ/7151zF3D25ZDbJrw4HiLjlgcucWcZyEuzmQfYapX3/946+0S+H548hBYaV56B+5+GWNSxSH
+ cYqI4LmrK5F7eapNik8ZGdEFSF+/zlL7qHpP86lV/E2chtJEktJL9TO7HctH0D2fpLZYlXkkhP7
+ B
+X-Received: by 2002:a05:622a:8304:b0:535:1fe4:64df with SMTP id
+ d75a77b69052e-5606a50f36amr8874171cf.12.1797648437559; 
+ Fri, 18 Dec 2026 18:47:17 -0800 (PST)
 Received: from debian.tfbnw.net ([2620:10d:c091:400::4:7657])
  by smtp.gmail.com with ESMTPSA id
- d75a77b69052e-5606a66d768sm4365171cf.20.2026.12.18.18.47.12
+ d75a77b69052e-5606a66d768sm4365171cf.20.2026.12.18.18.47.15
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 18 Dec 2026 18:47:14 -0800 (PST)
+ Fri, 18 Dec 2026 18:47:17 -0800 (PST)
 From: Pablo Mazzini <pmazzini@gmail.com>
 To: Quentin Schulz <u-boot@0leil.net>
 Cc: Tom Rini <trini@konsulko.com>,
  Ilias Apalodimas <ilias.apalodimas@linaro.org>,
  Jonas Karlman <jonas@kwiboo.se>, u-boot@lists.u-boot-project.org
-Subject: [PATCH 3/4] misc: rockchip-otp: Keep the variant data in plat
-Date: Sat, 19 Dec 2026 02:46:45 +0000
-Message-ID: <20261219024646.401591-4-pmazzini@gmail.com>
+Subject: [PATCH 4/4] misc: rockchip-otp: Add PX30S support
+Date: Sat, 19 Dec 2026 02:46:46 +0000
+Message-ID: <20261219024646.401591-5-pmazzini@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261219024646.401591-1-pmazzini@gmail.com>
 References: <20261219024646.401591-1-pmazzini@gmail.com>
@@ -157,124 +157,149 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Look up the variant data once in of_to_plat() and keep it in plat, so
-that it can depend on more than the compatible. Move of_to_plat() and
-probe() below the variant data, where the next patch needs them.
+The PX30S (RK3326S) has a different OTP controller than the PX30, at
+the same address and with the same compatible in the device tree. On
+it the PX30 read times out, misc_init_r() fails and U-Boot hangs.
 
-No functional change.
+Detect the PX30S like checkboard() does and read the OTP the way the
+Rockchip vendor kernel does: one 32-bit word per read access, with the
+non-secure area starting at word 224.
 
 Signed-off-by: Pablo Mazzini <pmazzini@gmail.com>
 ---
- drivers/misc/rockchip-otp.c | 60 +++++++++++++++++++------------------
- 1 file changed, 31 insertions(+), 29 deletions(-)
+ drivers/misc/rockchip-otp.c | 83 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
 
 diff --git a/drivers/misc/rockchip-otp.c b/drivers/misc/rockchip-otp.c
-index 64b6238981b..7f46daa3456 100644
+index 7f46daa3456..7b53ce26079 100644
 --- a/drivers/misc/rockchip-otp.c
 +++ b/drivers/misc/rockchip-otp.c
-@@ -68,10 +68,6 @@
+@@ -7,6 +7,7 @@
+ #include <command.h>
+ #include <display_options.h>
+ #include <dm.h>
++#include <linux/bitfield.h>
+ #include <linux/bitops.h>
+ #include <linux/delay.h>
+ #include <linux/iopoll.h>
+@@ -68,6 +69,24 @@
  #define RV1126_OTP_NVM_RDATA		0x24
  #define RV1126_OTP_READ_ST		0x30
  
--struct rockchip_otp_plat {
--	void __iomem *base;
--};
--
++#define PX30S_OTPC_MODE_CTRL		0x2000
++#define PX30S_OTPC_IRQ_ST		0x2008
++#define PX30S_OTPC_ACCESS_ADDR		0x200c
++#define PX30S_OTPC_RD_DATA		0x2010
++#define PX30S_OTPC_REPR_RD_TRANS_NUM	0x2020
++#define PX30S_MODE_DEEP_STANDBY		0x0
++#define PX30S_MODE_STANDBY		0x1
++#define PX30S_MODE_ACTIVE		0x2
++#define PX30S_MODE_READ_ACCESS		0x3
++#define PX30S_RDM_IRQ_ST		BIT(0)
++#define PX30S_STB2ACT_IRQ_ST		BIT(7)
++#define PX30S_DP2STB_IRQ_ST		BIT(8)
++#define PX30S_ACT2STB_IRQ_ST		BIT(9)
++#define PX30S_STB2DP_IRQ_ST		BIT(10)
++
++#define PX30_DDR_GRF_CON1		0xff630004
++#define PX30_DDR_GRF_CON1_SPEC		GENMASK(15, 14)
++
  struct rockchip_otp_data {
  	int (*init)(struct udevice *dev);
  	int (*read)(struct udevice *dev, int offset, void *buf, int size);
-@@ -80,6 +76,11 @@ struct rockchip_otp_data {
- 	int block_size;
- };
+@@ -283,6 +302,55 @@ static int rockchip_rv1126_otp_read(struct udevice *dev, int offset, void *buf,
+ 	return 0;
+ }
  
-+struct rockchip_otp_plat {
-+	void __iomem *base;
-+	const struct rockchip_otp_data *data;
-+};
++static int rockchip_px30s_otp_mode(struct rockchip_otp_plat *otp, u32 mode,
++				   u32 flag)
++{
++	writel(mode, otp->base + PX30S_OTPC_MODE_CTRL);
 +
- #if defined(DEBUG)
- static int dump_otp(struct cmd_tbl *cmdtp, int flag,
- 		    int argc, char *const argv[])
-@@ -285,8 +286,8 @@ static int rockchip_rv1126_otp_read(struct udevice *dev, int offset, void *buf,
++	return rockchip_otp_poll_timeout(otp, flag, PX30S_OTPC_IRQ_ST);
++}
++
++static int rockchip_px30s_otp_read(struct udevice *dev, int offset,
++				   void *buf, int size)
++{
++	struct rockchip_otp_plat *otp = dev_get_plat(dev);
++	u32 *buffer = buf;
++	int ret = 0;
++
++	switch (readl(otp->base + PX30S_OTPC_MODE_CTRL)) {
++	case PX30S_MODE_DEEP_STANDBY:
++		ret = rockchip_px30s_otp_mode(otp, PX30S_MODE_STANDBY,
++					      PX30S_DP2STB_IRQ_ST);
++		if (ret)
++			return ret;
++		fallthrough;
++	case PX30S_MODE_STANDBY:
++		ret = rockchip_px30s_otp_mode(otp, PX30S_MODE_ACTIVE,
++					      PX30S_STB2ACT_IRQ_ST);
++		if (ret)
++			return ret;
++		break;
++	}
++
++	while (size--) {
++		writel(1, otp->base + PX30S_OTPC_REPR_RD_TRANS_NUM);
++		writel(offset++, otp->base + PX30S_OTPC_ACCESS_ADDR);
++		ret = rockchip_px30s_otp_mode(otp, PX30S_MODE_READ_ACCESS,
++					      PX30S_RDM_IRQ_ST);
++		if (ret)
++			break;
++
++		*buffer++ = readl(otp->base + PX30S_OTPC_RD_DATA);
++	}
++
++	if (!rockchip_px30s_otp_mode(otp, PX30S_MODE_STANDBY,
++				     PX30S_ACT2STB_IRQ_ST))
++		rockchip_px30s_otp_mode(otp, PX30S_MODE_DEEP_STANDBY,
++					PX30S_STB2DP_IRQ_ST);
++
++	return ret;
++}
++
  static int rockchip_otp_read(struct udevice *dev, int offset,
  			     void *buf, int size)
  {
--	const struct rockchip_otp_data *data =
--		(void *)dev_get_driver_data(dev);
-+	struct rockchip_otp_plat *plat = dev_get_plat(dev);
-+	const struct rockchip_otp_data *data = plat->data;
- 	u32 block_start, block_end, block_offset, blocks;
- 	u8 *buffer;
- 	int ret;
-@@ -327,29 +328,6 @@ static const struct misc_ops rockchip_otp_ops = {
- 	.read = rockchip_otp_read,
- };
- 
--static int rockchip_otp_of_to_plat(struct udevice *dev)
--{
--	struct rockchip_otp_plat *plat = dev_get_plat(dev);
--
--	plat->base = dev_read_addr_ptr(dev);
--
--	return 0;
--}
--
--static int rockchip_otp_probe(struct udevice *dev)
--{
--	struct rockchip_otp_data *data;
--
--	data = (struct rockchip_otp_data *)dev_get_driver_data(dev);
--	if (!data)
--		return -EINVAL;
--
--	if (data->init)
--		return data->init(dev);
--
--	return 0;
--}
--
- static const struct rockchip_otp_data px30_data = {
- 	.read = rockchip_px30_otp_read,
- 	.size = 0x40,
-@@ -381,6 +359,30 @@ static const struct rockchip_otp_data rv1126_data = {
+@@ -333,6 +401,13 @@ static const struct rockchip_otp_data px30_data = {
  	.size = 0x40,
  };
  
-+static int rockchip_otp_of_to_plat(struct udevice *dev)
-+{
-+	struct rockchip_otp_plat *plat = dev_get_plat(dev);
++static const struct rockchip_otp_data px30s_data = {
++	.read = rockchip_px30s_otp_read,
++	.offset = 0x380,
++	.size = 0x80,
++	.block_size = 4,
++};
 +
-+	plat->base = dev_read_addr_ptr(dev);
-+	plat->data = (const struct rockchip_otp_data *)dev_get_driver_data(dev);
+ static const struct rockchip_otp_data rk3568_data = {
+ 	.read = rockchip_rk3568_otp_read,
+ 	.size = 0x80,
+@@ -366,6 +441,14 @@ static int rockchip_otp_of_to_plat(struct udevice *dev)
+ 	plat->base = dev_read_addr_ptr(dev);
+ 	plat->data = (const struct rockchip_otp_data *)dev_get_driver_data(dev);
+ 
++	/*
++	 * The PX30S (RK3326S) has a different OTP controller at the same
++	 * address; DDR_GRF_CON1[15:14] is 3 on it.
++	 */
++	if (IS_ENABLED(CONFIG_ROCKCHIP_PX30) && plat->data == &px30_data &&
++	    FIELD_GET(PX30_DDR_GRF_CON1_SPEC, readl(PX30_DDR_GRF_CON1)) == 3)
++		plat->data = &px30s_data;
 +
-+	return 0;
-+}
-+
-+static int rockchip_otp_probe(struct udevice *dev)
-+{
-+	struct rockchip_otp_plat *plat = dev_get_plat(dev);
-+	const struct rockchip_otp_data *data = plat->data;
-+
-+	if (!data)
-+		return -EINVAL;
-+
-+	if (data->init)
-+		return data->init(dev);
-+
-+	return 0;
-+}
-+
- static const struct udevice_id rockchip_otp_ids[] = {
- 	{
- 		.compatible = "rockchip,px30-otp",
+ 	return 0;
+ }
+ 
 -- 
 2.53.1
 
