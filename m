@@ -1,34 +1,34 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 253AD606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 11:07:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C494606A332
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 11:07:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Beduy8iX
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UODwO9VH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E7295410AB;
+	by smtp3.osuosl.org (Postfix) with ESMTP id AB18F60673;
 	Sat, 19 Dec 2026 11:07:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id LpZ_LQNh3vFM; Sat, 19 Dec 2026 11:07:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D2C8A4106A
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797678421;
-	b=lqosPnlFdPBzSgPzWkzRGL9x0MsE1qAPpa2N9AimnWehE3l5mFuojYr38CPxYgYJxjnk
-	 7g2Dq5jYWBuqQNVnOEtmm6p5xSoANIfNmystiF7PQ9vZqi2oMsSN8kSiLNU0HLxxlM1k4
-	 /Gf2ejb6pPgmkp+Ui5E7En26Tcx1SkUghuCQ59cRmT0e/RZ7TZOPSZeovUG5enNMvuOqa
-	 FjXYN/MicMoK0DrP+1TdWKgGl9evZbErIBDME0ruZHAmzRCSV4jxS32dC2+XDRViZdnUa
-	 HB2qE2cV4EA9ZZF+rbBnAPqUrpaBD+0pqReq/B2u+bswyeI1wkzDKJTqGiHv7zhJ2sA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id YGI3LV-VtY6D; Sat, 19 Dec 2026 11:06:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org DF83C60661
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797678418;
+	b=CHBq0SMZsnQoWaPwV5IupueUZYz1YHNCqJ3jx4Rk22UF5YuADyWJpOUMii3osQMHopWA
+	 sNmlfKY+frJb5eUSAxVW3gk6GjgHSoOSzG0mFV3YsLUMZOArjNvV1WA3PBimWJSDQvog7
+	 IzoT4fbRQ9CFZnlAX5/2w1wVjw/jToTV4PKMkLYtzXNwTH+0OnLguTsNkpYQF/BHmvMkB
+	 Jf2AGYtdmIOpW0Uywxqw4GtgVM1jB/ywaWcJ7ytcHeKdMnRBoY4OeC8JK8gwW7UBa4tqh
+	 WCqMtafJPqRBi28rAzHvvLaIlvrLEDa8dYOWnUuMRaMM8cLRTkwRO5ryUXfjYJuaaGA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797678421;
+	c=relaxed/relaxed; t=1797678418;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
@@ -43,43 +43,41 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=dPxMIPP9iz3X8fxl9RH/kZnHtDz0itzQu6aBLt/SmnU=;
-	b=H6VwnPxlg9KSUCoox0vGdxDr0zWP1IWbSe88Y9+Aw9QMROTSKb83nq1NEKwd784bPD7O
-	 IMpIVXWyYKsPC9g1QLECrxNjVwkqhJulVgDIA3Dz0UgD+zVk0eqPkvipxU/RKHhrM32ri
-	 ajlxj27J6IDhjiP/JUlQ3YHCdkJ7mWQy19TLHHrTLdwyIPU79FnkUlYvaM8TH8P36Fl7L
-	 SJyhM5AO568Alf6yaDZgASHyC4y9hMNDMHcbmzxvDCoMEaNxzuNacYtABG6Ld4WKskgBG
-	 gGxgdF6seLys6f7qYCpIl2/q092diGsdgxQLgWvvHnO732/oYFe9uk2w04zBnVlrMeA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=starfivetech.com;
+	bh=7hiHZpWMnKu2orVqA3RnD/NbMNeLH+0aMShQ0t8t44A=;
+	b=qf94ZKt3eCvMtGmN1EZiRnfla+O8khD3eDnJ7yu7jtsKtjp9AWYVLKBseFu/H5B01q/2
+	 0dUTswoc1K0NXI141OuGjtQTmv5h4mg0AoMloTxKqw/eDJJf9EYHQ02Qj5RyMdR8wcYkz
+	 phNhSS3yTgDS9X7kFjzLq1U9HLPuBruIWTbULf7fIUrcOiY2HTTAyFCW0m7yvOpudL9uf
+	 xj0E0OnaD+eNJnqK+NdtZo/8vRXiK+MEbqWvJK6BrtCM4HIKk+loNwt4s8bE9QAW8ypQn
+	 pNvPvZiwGPnseCIJkzF319a3kpV27Z4bReizF5AGqIPTeLrDXxJGQA4lnXc8V2gDRHA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797678421;
-	bh=dPxMIPP9iz3X8fxl9RH/kZnHtDz0itzQu6aBLt/SmnU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Beduy8iXXBw0OLtcFWNyQTgs9F+ZGxkJ03JNPkB96quz1EdxA66gYS4rmRmKiZJ+z
-	 sI2spgCHpCUhylv9v0R/tTxYp4AiMrR+PrsE1XddKE0a7MSZ3A35Hrb1GO+kZ5Tg6t
-	 gq7QPOpxIAmClQrWnUQsoEypEPL2RpxKT4z27Bza+32MlpnQWfKzhz9CKwEs5Wus7W
-	 ig4WhEtXrvLKczOfz4QhmPB6FA43tIkh++AK/6h4la1VVZ6qRGQla84rBJ/b6fBKHA
-	 8BZXkOOYfEs3sNpOsUPVAbsC/tFkEnMVAf7oNUZEh2DheUjBMyHUywV72hu6lvHCHY
-	 AHerCB4rMW6gg==
+	d=lists.u-boot-project.org; s=default; t=1797678418;
+	bh=7hiHZpWMnKu2orVqA3RnD/NbMNeLH+0aMShQ0t8t44A=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=UODwO9VHsmciK0I5g+ke/f9u4TkKFKVxfV45sW1vL/kf6PKJYrCuBSOD/COIH+/gp
+	 1Yqc1gE5hyit3NLSsTnWm47orS6R/BQprR6Wrh9erGKUgRO1FJl7kfatWTBcaLTNKq
+	 iW6YLUhey5i4Y/x4UQNDo8cacD9RzsArL9CpcnIP70nhLEpZ6Pg9PhdcuXLxc8Fr4+
+	 xbLSF0vaGXqe9+11AYHUmZfsn7tYQ/YXujwJXF+Ma1SY6daUt7JhpHxf96I9d9Ney9
+	 +AyE76DSL2ESnLIbVCDLmr4C0KkaDab1HrR+WY7dESsveESRNP3+hxI4wE797v+QTo
+	 jB5dU1x7x1gZA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D2C8A4106A;
-	Sat, 19 Dec 2026 11:07:00 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id CB2311A6
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:06:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DF83C60661;
+	Sat, 19 Dec 2026 11:06:57 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D47213499
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:06:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BC8BC40D54
+ by smtp4.osuosl.org (Postfix) with ESMTP id C631F40D46
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:06:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4cj50OnkBYB6 for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 11:06:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 50E3540D46
+ id 4ujVXbcbZhBF for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 11:06:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3B6F840D41
 Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip="2406:e500:4440:2::729"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -91,29 +89,27 @@ Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
 Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn
  (mail-bjschn02on20729.outbound.protection.partner.outlook.cn
  [IPv6:2406:e500:4440:2::729])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 50E3540D46
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:06:50 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 3B6F840D41
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:06:47 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18) by BJXPR01MB0549.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::20) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Sat, 19 Dec
- 2026 11:06:32 +0000
+ 2026 11:06:30 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Sat, 19 Dec 2026 11:06:32 +0000
+ with mapi id 15.21.0688.018; Sat, 19 Dec 2026 11:06:30 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
 Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
  n-francis@ti.com, Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH v2 1/3] ufs: Add logical unit listing
-Date: Sat, 19 Dec 2026 19:06:09 +0800
-Message-ID: <20261219110611.384904-2-joshua.yeong@starfivetech.com>
+Subject: [PATCH v2 0/3] ufs: Descriptor writes and logical unit configuration
+Date: Sat, 19 Dec 2026 19:06:08 +0800
+Message-ID: <20261219110611.384904-1-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219110611.384904-1-joshua.yeong@starfivetech.com>
-References: <20261219110611.384904-1-joshua.yeong@starfivetech.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-ClientProxiedBy: ZQ0PR01CA0033.CHNPR01.prod.partner.outlook.cn
@@ -123,56 +119,56 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0549:EE_
-X-MS-Office365-Filtering-Correlation-Id: a02b73ab-816f-45aa-b341-08df5dc0238c
+X-MS-Office365-Filtering-Correlation-Id: efe89985-3981-4384-59ac-08df5dc02278
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|1800799024|23010399003|52116014|376014|366016|261021123027099003|6133799003|261021121427099003|261009223027099003|3023799007|261022105027099003|18002099003|261028144727099003|22082099003|56012099006|261026121527099003|261102123227099003|261026140227099003|38350700014|10067099003;
-X-Microsoft-Antispam-Message-Info: 4H5f0GNaDQ4Vo4kPrCIP+2MpoPLM3Li0JaZatjAE7VU/zaW6Gyxum9G6CZrUtMQ/jMzxAS/0Iu65OkoKrauyynWx33GODwkCJGok/AtkfCroQW6q6MbAqtO5CkiH70Ryms8xYciqjcdDYM6QGIFinu58IayR0vxdf1SqhXyMIg5R4khodWzMEa+cEDAmoFiee9cx4uBkn6XTFakwmbogisLQ5VkG0wK/KmD2yUEqtXstNH4gCYn49vw+Sd4PKU+AWsHPDmlAXhpQQ7B6Q7h80wcG262tmq0DgZ/aNvxKcUx/6PMP90LPNvS2wGybm3utTwu1GUr2VPoVlMYxX8thdYP4xm8yN0Ktf4SkrLeFu8puLazC2vvg3UurzcSmOjFCuDuexbPgzbPd4aJhTiH5CGTB/UtwaWnvnxjaPS88y+GV3czhoBT7DZFdSrbhBsZQp9I8Hb+UwmMNEcvGabK0fYE+dOxWbuYqpTasT12BTLUuklTu+gd2h9bGh/Q3fBYYsepgEiNKaxyhYSR642oumhJTd1aZYGDRgEFDuqh5t1ZCxyzb9yD4tJMRaaMkSV8O
+ ARA:13230040|1800799024|23010399003|52116014|376014|366016|261021123027099003|6133799003|261021121427099003|261009223027099003|3023799007|261022105027099003|18002099003|261028144727099003|56012099006|261026121527099003|261102123227099003|261026140227099003|38350700014|10067099003;
+X-Microsoft-Antispam-Message-Info: XM6sm/0cD0G1FOifPOPCqe6tFbCrUvevl7SaK/ieI+c3H/V91yO5LUBBx9VMSMxg5IEIBfn/h5bGmmleCmNfAb8Ue6STUeYmN9Pn7UzuecNQEW1LNgf8EolFUSHbu3fj85Bg51qv0YJSxQ4lWDzKlyaEqMfaJlkR0BvjaV9JHe6/76sEIE4dnXTHQgsWqay6oKyxCUnto/Xic168SJdaHEl6Zw7+hndK9th7pnjvhT8efCE/wXfxYtg9cLjtrr+EXldQZCcKbLr00WDck6Aeh7LAvVvc9xwBOq2EZ0TRf2wlpiEeATS+3UWvKUA7MYYD1CTv4vi0SvuIMZ2TjFLmxAhykyiUmkluBW9eIywQ+UNy4iFIg9VLVZCL3kO2JY70zJvg619tYDL8i+d1p4q0MUXziBL9d8bwlzs9Tkloycc0GBMv1WdHJO5tEJBZtD0gkDaqD/PUJY2T4KLOUur4TkrbRhvjhwQF+UMRnyiUFPZVvKwpvNldnFlgTb2wel63osySQB1ZhJUD4W9dMcNRW93rygQQhI8nW3k/XUAx7DXBoRWlT9nwn3QZ5ivg9CDC
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(261021123027099003)(6133799003)(261021121427099003)(261009223027099003)(3023799007)(261022105027099003)(18002099003)(261028144727099003)(22082099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(38350700014)(10067099003);
+ SFS:(13230040)(1800799024)(23010399003)(52116014)(376014)(366016)(261021123027099003)(6133799003)(261021121427099003)(261009223027099003)(3023799007)(261022105027099003)(18002099003)(261028144727099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(38350700014)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?PxAd/20lgNiangBONvb/bddRtFb89jtwRcKmrlidWWNm1pzmSy+Slg4CyJO/?=
- =?us-ascii?Q?5H+C/BlYeS+Miko6sf1D+22zrJB0TjHpZ9K3cSKuG672AvCu6p7LWLHn36vA?=
- =?us-ascii?Q?opcbuIbkD/TufX91AVdXYTajkq6Nui1adFmxh5C0u8ruGtqni736xjp2RBZv?=
- =?us-ascii?Q?e80MStImW4QVytRjgOO8PGyF9hbV5Q2/QpXUEq/dx/nJFJdOGIcq9aGNEhAi?=
- =?us-ascii?Q?lCsEnvhcpRZRKr3FDQJjy6Ggbw8ziz/ECKUkZ9qOxsI1nZt/m6oOKkRPBLWO?=
- =?us-ascii?Q?mHsLCcWl8IzHE0aTQGbj1Nd6bXdIMA/9Fc8NulLXpNJKKgfTtze/p38VbkRk?=
- =?us-ascii?Q?geOilXJTlzvPHF4vTQOjmZ1r0XFpABI4ukFQEc4YJfHK1l3Ade0H4utulr1m?=
- =?us-ascii?Q?8ckwiMGMOeWaieXJ49RA3Ebv9s/kd2A/V0TySZGp4Tq+kKjH0VHpSXdKd994?=
- =?us-ascii?Q?9VL9qxSDhqf+1LyUt8pfP1VQFNcg7Q0H49sM+hBm13XszNRijBmKHAsVX0uf?=
- =?us-ascii?Q?Pr7GQRcAqSZDI709OejTZU/XPboOBgm1egJJedpV7ekL0JOhJnCnkxKkI9Kk?=
- =?us-ascii?Q?R60cCI9baDidbjmy/ydeyP9Bd9Zbk78/v/tqXi2WCGlm6eib9Hu31HM4MkII?=
- =?us-ascii?Q?OqLUh8Mvj7p3qrMN9avgE+Mp4dwjqEW8xzz8TY3BwpdArnFLGR1vWh0FNrzY?=
- =?us-ascii?Q?tZBNcSKLO932MXBXQY3uqCwk4Fodyh4iqUSvokykQQRrN/tvrmO5GXwH/4el?=
- =?us-ascii?Q?vLVjOl6Hc+9J5OlAc2M92z2rU1I59zu7Y0/qJ0MZcg4BUTaWzTgwbrCTfr07?=
- =?us-ascii?Q?pTjux8SFaSd1yI0+fney219Ioj2w2RL5drylC22K9iz3fqesc13SAkY5Yf7e?=
- =?us-ascii?Q?YxkjACLNrvdVOh+OMJ1ZF5fwEDnm8P1nwQDlR4sm1NjueUA1/nLONgC13Bch?=
- =?us-ascii?Q?zuKxXC8tsO04cTVzeBvPlXgsm8gzp3B4PGx8F/gZZDB4c+72v/oiP5pm7S4a?=
- =?us-ascii?Q?tAP1x8Talq1hiAFKC20BwGCVwrhVT9gZ0TKUR8VVFrHQvepBn0Wc8RpSZE0N?=
- =?us-ascii?Q?r74d4wb4DkehnYWSZ+FaBsH1+EzKZ6ICA3FakNX87SsPFCrNgf6XAqidIi8U?=
- =?us-ascii?Q?3Fn92SftQk47fJijOsP8mhjSeA6PPW8Ytd2PX4Fv7yyK69gqw/Y5vcVINBTj?=
- =?us-ascii?Q?so7TxstZXktoAfO/WvoBfh13TtBik2oGIQ7WVAn4m2aS7niEE3uNWf1bYG1V?=
- =?us-ascii?Q?lGNVe3cf/hF91Tb4lRGwjG3rE4m3WNQ4T4z1QboHd5C4dM21+RaqqVwmpH9Q?=
- =?us-ascii?Q?s8viZk5TeT+0TzB659WeH11DSh9Ort+q5dVguHebSJXYEsCSWukitMLSSpZj?=
- =?us-ascii?Q?ALcufwuVvGWlV+dE6DyBooUN/whUomDHeT+UtylHeGntFZMXvNmHEUjoC1/j?=
- =?us-ascii?Q?ziV9EqkeWu3VNQK3BzcHxsR4ruHp0luJkQ0S+JL2o85OexOCxJGz3pnt00Zr?=
- =?us-ascii?Q?lmgSKPe7Z/MSXy8dRlQfLw7YqzvFaw5sy++T5oA1jMm9vQ0SvBYHRx+Iwy4i?=
- =?us-ascii?Q?Wlt2l9fgE88X21Ccce+poso5U+JkUw3KnU874NdozgjAyH9ktj797d7IpDCT?=
- =?us-ascii?Q?2d82ZXvWUhkQmYQUVZ04AqU5SqaKm0Q3zE0ig9Mj0roF9gyx//EB+koxxkrk?=
- =?us-ascii?Q?BXHO2/0TqRX4+cKhd7NUHFzyuKFet7IU67VKg5dC5L7lfGkRsgmSQE/IsKc8?=
- =?us-ascii?Q?CLP8z1UFSeX/Eg4sPxudawgUtr9J4BI=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?RNwwJX9LtyVNjOWYm68wnu3YBz3G0HQk4MvVZtNffHD3vFNM4xEkzZ+8vTzp?=
+ =?us-ascii?Q?2QSTJFaEDEUvsOJvuPuwb7nh6+uzy+eMdU3hwJqKGgMQHvu1RFh56s0wZT/r?=
+ =?us-ascii?Q?aEP7qCOUoi2JZpAXnLHHPl4fesfJ/M8K7c0PxhJUQnITleKgiTGrQbwAQDBa?=
+ =?us-ascii?Q?syoc1wZsokqyMXvGwh1MgQXaCfFPGSZq+DSrUUk9ZMqvKE24GuI/qbww9sOy?=
+ =?us-ascii?Q?mxiSEAlqUneFc1smGlYrubOn9ZDLYWCMr/dyIJ0r+bbOtinSfW7wSQ9vQ6B/?=
+ =?us-ascii?Q?4TpstP8ju4tmCT/b+gOIq3OlE440OdY/vqIKSzGbuhXm0/h097iJtlY9Bm/P?=
+ =?us-ascii?Q?4sx862GEYt4LcisK0yZTVaLTMaPyyT+/O5i3V0SegHsHEomOgwAmIvAQC8iN?=
+ =?us-ascii?Q?dhPDN2V0kUNxFF4yJEKmgEiSkoD8DSfmnT1FXWLBlIEm8j3mmTtmz2j+eV0c?=
+ =?us-ascii?Q?r6iHPBpPeL9lXCaWg61vB1P5twgDvLTfiAa9REOAMfqN4J4AhGmoBZiWsMdt?=
+ =?us-ascii?Q?jJxB2cyZBxqfagRpqghjpP5Cf5jO13zy0wbggf9+lgkRhU8XsowBuC1odj/t?=
+ =?us-ascii?Q?bA5TyDq6/6Fi89rqKHNJp4YPY6KosVEpJMPClL3FYrZXidnQvDi9rhlhrEOJ?=
+ =?us-ascii?Q?6JSLcRazMuQhYv0vsEntaRA1918CEdH4q08hspm/3j73LcjGDwUM/hHyVS6l?=
+ =?us-ascii?Q?UROvW9aOepdtWEDMiJUbSvfV1hMatOEcfA5G7CHATTiFE5Wb3mXIK606Rmc8?=
+ =?us-ascii?Q?RVw7s5kKIO1xRibHFR8Vccci5lQ4MtRtc0nvWGGs/b6ylYrvpWdQ8Atpgxxr?=
+ =?us-ascii?Q?uUj9zADZ3W0BvrnC0robqV1YtMTfAxZU88d5aEf+b95rqzi4aoud/+OZJOHX?=
+ =?us-ascii?Q?kTzHtLKvRV4os1J38xY6QMxFVsTGpwICD0UDAANaRNyFlRgPqjzkmtRm3feh?=
+ =?us-ascii?Q?0DBAg2nT9XNjIxClAWAuJp1Pc/xFsAUBGJGk1R8X4h1wKC3W5yPySRIkv+NH?=
+ =?us-ascii?Q?7p3lRorRrUcpho3H8LihrM+eeAUypuCjv2zGQk/k+GBvDN7diScpUqzg8oGO?=
+ =?us-ascii?Q?kIDaYHajWUeDENCZvmcEpmycxlcIZRTi2A4ju4D/EGMEiMk1eJpYrWuX3kVc?=
+ =?us-ascii?Q?7atAXNEOWqian/hGO3KgXmoAyBDBAKeG7nGdgWjnCbmPNKuDKxOKaqQlUP4s?=
+ =?us-ascii?Q?STJx5We8oFZiimKHOmUK+NhMXE5TuCdYV7cdHq0seA5M7IzsqZnaIU11Nzti?=
+ =?us-ascii?Q?ztFs7qG/L8n8mrS1zinDnlD5crRsM5/pvaBxykWgnnduQY8lt75dM6mWB4U7?=
+ =?us-ascii?Q?Na4bqz3iMv0nXUL63mRH2/TFsZ1qBDPHfrZLpu6sphWp460O9E54UvIVfRY2?=
+ =?us-ascii?Q?MW4Ri9RV83oe/V96XIe4YggRpGDh/FOcfpqU5O3R7yR9BqlQLnhbgdUx5TuC?=
+ =?us-ascii?Q?BEZWhGjKZpNqoiCoN/HFjylUME8M1ggDJvQulO8ipK5LQx714ySyO+8dacDI?=
+ =?us-ascii?Q?s5soOnqKjptWveSQPHNEhoQJybnIffB9pnWc5XWAorwTZ5TFSLTFZr/NcFKS?=
+ =?us-ascii?Q?yEhqT06P2VOUAFlyltNH65M0RAyyZ2Lix/1FzU/2iMX3BbbaKiVWdUEaLq5f?=
+ =?us-ascii?Q?fkAB9U0OVydzlTqAUYoIUWRrZumRVqpX+wuP6/SM9tst1RRyo4X4BCm9wUlG?=
+ =?us-ascii?Q?wteuCikO5JNzm97IhNwmM4Ps9o4hgRXw9hQCArdZhbQWreJ8p+C8rEB2sGA5?=
+ =?us-ascii?Q?yDippA4tMJV/v8uuVDd7uOjOR7yIgSk=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a02b73ab-816f-45aa-b341-08df5dc0238c
+X-MS-Exchange-CrossTenant-Network-Message-Id: efe89985-3981-4384-59ac-08df5dc02278
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 11:06:32.4708 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 11:06:30.5260 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pI8ubM7qNnQmRf6jKWxNI1BIw/5i6RxLnUUa8cjUNhtyw++AVFm6v4lKsssT9791WLsQaLU3BazgFDarjDtYzyVJcA6dnPbVrH5QuJEqXrc=
+X-MS-Exchange-CrossTenant-UserPrincipalName: ExS0hwI2Ob2PHylWR/uARkMwOtxZa9Nq6ebJ5GnWdSXKI7hm/uLPEvddnRpGgWRQJCAGN5u5VGxO03H37jn2YmTVjEP3Hd9o4gWnzkJueUc=
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0549
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -183,316 +179,40 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A SCSI scan finds the enabled logical units of a UFS device, but not
-which of them are boot logical units or how much capacity is unused.
+Add "ufs list", "ufs create" and "ufs remove", so that the logical
+unit layout of a UFS device can be seen and changed from U-Boot.
 
-Add ufs_list_lus() and "ufs list", which print each enabled logical
-unit with its size and boot LUN ID, then the unused capacity and the
-size of an allocation unit.
+Applies on u-boot-ufs-next. Tested on a UFS 3.1 device.
 
-Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
----
 Changes in v2:
-- Add "ufs list" to this patch (Neil).
-- Read the descriptors when the command runs, not at probe.
-- Return an error when a unit descriptor cannot be read, instead of
-  printing the previous unit again.
-- Use the unit descriptor offsets, not the RPMB unit ones, and name
-  them as in Linux.
-- Print the size of an allocation unit.
+- Add the subcommands that use the new functions (Neil).
+- Read the descriptors when a subcommand runs, not at probe.
+- Fix the bugs listed in each patch.
+- Document the ufs command.
 
- cmd/ufs.c                | 32 ++++++++++++++
- drivers/ufs/ufs-uclass.c | 92 ++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/ufs.h        | 63 +++++++++++++++++++++++++++
- include/ufs.h            | 13 ++++++
- 4 files changed, 200 insertions(+)
+v1: https://lore.kernel.org/u-boot/20261217185239.974023-1-joshua.yeong@starfivetech.com/
 
-diff --git a/cmd/ufs.c b/cmd/ufs.c
-index 790dab50f18..3fb9eecb371 100644
---- a/cmd/ufs.c
-+++ b/cmd/ufs.c
-@@ -6,10 +6,38 @@
-  *
-  */
- #include <command.h>
-+#include <dm.h>
- #include <ufs.h>
- #include <vsprintf.h>
- #include <linux/string.h>
- 
-+/* The logical unit subcommands act on the first UFS device */
-+static int ufs_get_dev(struct udevice **devp)
-+{
-+	if (uclass_get_device(UCLASS_UFS, 0, devp)) {
-+		printf("UFS device 0 not found\n");
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	return CMD_RET_SUCCESS;
-+}
-+
-+static int do_ufs_list(int argc)
-+{
-+	struct udevice *dev;
-+
-+	if (argc != 2)
-+		return CMD_RET_USAGE;
-+
-+	if (ufs_get_dev(&dev))
-+		return CMD_RET_FAILURE;
-+
-+	if (ufs_list_lus(dev))
-+		return CMD_RET_FAILURE;
-+
-+	return CMD_RET_SUCCESS;
-+}
-+
- static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- {
- 	int dev, ret;
-@@ -27,6 +55,9 @@ static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- 
- 			return CMD_RET_SUCCESS;
- 		}
-+
-+		if (!strcmp(argv[1], "list"))
-+			return do_ufs_list(argc);
- 	}
- 
- 	return CMD_RET_USAGE;
-@@ -35,4 +66,5 @@ static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- U_BOOT_CMD(ufs, 3, 1, do_ufs,
- 	   "UFS sub-system",
- 	   "init [dev] - init UFS subsystem\n"
-+	   "ufs list - list the logical units\n"
- );
-diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index 127be5f0c37..279e808ba05 100644
---- a/drivers/ufs/ufs-uclass.c
-+++ b/drivers/ufs/ufs-uclass.c
-@@ -11,6 +11,7 @@
- #include <bouncebuf.h>
- #include <charset.h>
- #include <clk.h>
-+#include <display_options.h>
- #include <dm.h>
- #include <log.h>
- #include <dm/device_compat.h>
-@@ -24,6 +25,7 @@
- #include <ufs.h>
- #include <asm/io.h>
- #include <asm/dma-mapping.h>
-+#include <asm/unaligned.h>
- #include <linux/bitops.h>
- #include <linux/delay.h>
- #include <linux/dma-mapping.h>
-@@ -2148,6 +2150,96 @@ static void ufshcd_def_desc_sizes(struct ufs_hba *hba)
- 	hba->desc_size.hlth_desc = QUERY_DESC_HEALTH_DEF_SIZE;
- }
- 
-+/**
-+ * struct ufs_geometry - what the logical unit code needs from the geometry
-+ * descriptor
-+ *
-+ * @raw_capacity: capacity that can be given to logical units, in bytes
-+ * @alloc_unit: size of an allocation unit, in bytes
-+ * @max_luns: number of logical units the device supports
-+ */
-+struct ufs_geometry {
-+	u64 raw_capacity;
-+	u64 alloc_unit;
-+	unsigned int max_luns;
-+};
-+
-+static int ufs_read_geometry(struct ufs_hba *hba, struct ufs_geometry *geo)
-+{
-+	u8 desc[QUERY_DESC_GEOMETRY_DEF_SIZE] = { };
-+	int ret;
-+
-+	ret = ufshcd_read_desc(hba, QUERY_DESC_IDN_GEOMETRY, 0, desc,
-+			       sizeof(desc));
-+	if (ret)
-+		return ufs_query_errno(ret);
-+
-+	/* The capacity and the segment size are in units of 512 bytes */
-+	geo->raw_capacity =
-+		get_unaligned_be64(&desc[GEOMETRY_DESC_PARAM_DEV_CAP]) << 9;
-+	geo->alloc_unit =
-+		(u64)get_unaligned_be32(&desc[GEOMETRY_DESC_PARAM_SEG_SIZE]) *
-+		desc[GEOMETRY_DESC_PARAM_ALLOC_UNIT_SIZE] << 9;
-+	geo->max_luns = desc[GEOMETRY_DESC_PARAM_MAX_NUM_LUN] ? 32 : 8;
-+
-+	return 0;
-+}
-+
-+int ufs_list_lus(struct udevice *ufs_dev)
-+{
-+	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+	struct ufs_geometry geo;
-+	unsigned int lun;
-+	u64 unused;
-+	int ret;
-+
-+	ret = ufs_read_geometry(hba, &geo);
-+	if (ret)
-+		return ret;
-+
-+	unused = geo.raw_capacity;
-+
-+	printf("LUN  | Size (MB) | Attributes\n");
-+	printf("-----------------------------\n");
-+
-+	for (lun = 0; lun < geo.max_luns; lun++) {
-+		u8 desc[QUERY_DESC_UNIT_DEF_SIZE] = { };
-+		u8 blk_shift;
-+		u64 size;
-+
-+		ret = ufshcd_read_desc(hba, QUERY_DESC_IDN_UNIT, lun, desc,
-+				       sizeof(desc));
-+		if (ret)
-+			return ufs_query_errno(ret);
-+
-+		if (!desc[UNIT_DESC_PARAM_LU_ENABLE])
-+			continue;
-+
-+		/* bLogicalBlockSize is a log2 that the device supplies */
-+		blk_shift = desc[UNIT_DESC_PARAM_LOGICAL_BLK_SIZE];
-+		if (blk_shift >= 64)
-+			return -EINVAL;
-+
-+		size = get_unaligned_be64(&desc[UNIT_DESC_PARAM_PHY_MEM_RSRC_CNT])
-+		       << blk_shift;
-+
-+		printf("%02u   | %8llu  |", lun, size >> 20);
-+		if (desc[UNIT_DESC_PARAM_BOOT_LUN_ID])
-+			printf(" Boot LU %c",
-+			       desc[UNIT_DESC_PARAM_BOOT_LUN_ID] == 1 ? 'A' : 'B');
-+		printf("\n");
-+
-+		unused -= min(unused, size);
-+	}
-+
-+	printf("-----------------------------\n");
-+	printf("UFS unused size (exclude RPMB): %llu MB\n", unused >> 20);
-+	printf("Allocation unit: ");
-+	print_size(geo.alloc_unit, "\n");
-+
-+	return 0;
-+}
-+
- static int ufs_start(struct ufs_hba *hba)
- {
- 	struct ufs_dev_desc card = {0};
-diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index 9f55735602b..ad93e92b5c1 100644
---- a/drivers/ufs/ufs.h
-+++ b/drivers/ufs/ufs.h
-@@ -399,6 +399,63 @@ enum device_desc_param {
- 	DEVICE_DESC_PARAM_PRDCT_REV		= 0x2A,
- };
- 
-+/* Unit descriptor parameters offsets in bytes */
-+enum unit_desc_param {
-+	UNIT_DESC_PARAM_LEN			= 0x0,
-+	UNIT_DESC_PARAM_TYPE			= 0x1,
-+	UNIT_DESC_PARAM_UNIT_INDEX		= 0x2,
-+	UNIT_DESC_PARAM_LU_ENABLE		= 0x3,
-+	UNIT_DESC_PARAM_BOOT_LUN_ID		= 0x4,
-+	UNIT_DESC_PARAM_LU_WR_PROTECT		= 0x5,
-+	UNIT_DESC_PARAM_LU_Q_DEPTH		= 0x6,
-+	UNIT_DESC_PARAM_PSA_SENSITIVE		= 0x7,
-+	UNIT_DESC_PARAM_MEM_TYPE		= 0x8,
-+	UNIT_DESC_PARAM_DATA_RELIABILITY	= 0x9,
-+	UNIT_DESC_PARAM_LOGICAL_BLK_SIZE	= 0xA,
-+	UNIT_DESC_PARAM_LOGICAL_BLK_COUNT	= 0xB,
-+	UNIT_DESC_PARAM_ERASE_BLK_SIZE		= 0x13,
-+	UNIT_DESC_PARAM_PROVISIONING_TYPE	= 0x17,
-+	UNIT_DESC_PARAM_PHY_MEM_RSRC_CNT	= 0x18,
-+	UNIT_DESC_PARAM_CTX_CAPABILITIES	= 0x20,
-+	UNIT_DESC_PARAM_LARGE_UNIT_SIZE_M1	= 0x22,
-+};
-+
-+/* Geometry descriptor parameters offsets in bytes */
-+enum geometry_desc_param {
-+	GEOMETRY_DESC_PARAM_LEN			= 0x0,
-+	GEOMETRY_DESC_PARAM_TYPE		= 0x1,
-+	GEOMETRY_DESC_PARAM_DEV_CAP		= 0x4,
-+	GEOMETRY_DESC_PARAM_MAX_NUM_LUN		= 0xC,
-+	GEOMETRY_DESC_PARAM_SEG_SIZE		= 0xD,
-+	GEOMETRY_DESC_PARAM_ALLOC_UNIT_SIZE	= 0x11,
-+	GEOMETRY_DESC_PARAM_MIN_BLK_SIZE	= 0x12,
-+	GEOMETRY_DESC_PARAM_OPT_RD_BLK_SIZE	= 0x13,
-+	GEOMETRY_DESC_PARAM_OPT_WR_BLK_SIZE	= 0x14,
-+	GEOMETRY_DESC_PARAM_MAX_IN_BUF_SIZE	= 0x15,
-+	GEOMETRY_DESC_PARAM_MAX_OUT_BUF_SIZE	= 0x16,
-+	GEOMETRY_DESC_PARAM_RPMB_RW_SIZE	= 0x17,
-+	GEOMETRY_DESC_PARAM_DYN_CAP_RSRC_PLC	= 0x18,
-+	GEOMETRY_DESC_PARAM_DATA_ORDER		= 0x19,
-+	GEOMETRY_DESC_PARAM_MAX_NUM_CTX		= 0x1A,
-+	GEOMETRY_DESC_PARAM_TAG_UNIT_SIZE	= 0x1B,
-+	GEOMETRY_DESC_PARAM_TAG_RSRC_SIZE	= 0x1C,
-+	GEOMETRY_DESC_PARAM_SEC_RM_TYPES	= 0x1D,
-+	GEOMETRY_DESC_PARAM_MEM_TYPES		= 0x1E,
-+	GEOMETRY_DESC_PARAM_SCM_MAX_NUM_UNITS	= 0x20,
-+	GEOMETRY_DESC_PARAM_SCM_CAP_ADJ_FCTR	= 0x24,
-+	GEOMETRY_DESC_PARAM_NPM_MAX_NUM_UNITS	= 0x26,
-+	GEOMETRY_DESC_PARAM_NPM_CAP_ADJ_FCTR	= 0x2A,
-+	GEOMETRY_DESC_PARAM_ENM1_MAX_NUM_UNITS	= 0x2C,
-+	GEOMETRY_DESC_PARAM_ENM1_CAP_ADJ_FCTR	= 0x30,
-+	GEOMETRY_DESC_PARAM_ENM2_MAX_NUM_UNITS	= 0x32,
-+	GEOMETRY_DESC_PARAM_ENM2_CAP_ADJ_FCTR	= 0x36,
-+	GEOMETRY_DESC_PARAM_ENM3_MAX_NUM_UNITS	= 0x38,
-+	GEOMETRY_DESC_PARAM_ENM3_CAP_ADJ_FCTR	= 0x3C,
-+	GEOMETRY_DESC_PARAM_ENM4_MAX_NUM_UNITS	= 0x3E,
-+	GEOMETRY_DESC_PARAM_ENM4_CAP_ADJ_FCTR	= 0x42,
-+	GEOMETRY_DESC_PARAM_OPT_LOG_BLK_SIZE	= 0x44,
-+};
-+
- struct ufs_hba;
- 
- enum {
-@@ -816,4 +873,10 @@ int ufshcd_read_desc_param(struct ufs_hba *hba, enum desc_idn desc_id,
- 			   int desc_index, u8 param_offset, u8 *param_read_buf,
- 			   u8 param_size);
- 
-+/* The query functions return an errno or the response code of the device */
-+static inline int ufs_query_errno(int ret)
-+{
-+	return ret > 0 ? -EIO : ret;
-+}
-+
- #endif
-diff --git a/include/ufs.h b/include/ufs.h
-index a8b7d370f78..164a899ee4e 100644
---- a/include/ufs.h
-+++ b/include/ufs.h
-@@ -20,6 +20,19 @@ int ufs_probe(void);
-  */
- int ufs_probe_dev(int index);
- 
-+/**
-+ * ufs_list_lus() - print the logical units of a UFS device
-+ *
-+ * @ufs_dev: UFS device, probed
-+ *
-+ * Prints each enabled logical unit with its size and whether it is boot
-+ * logical unit A or B, then the capacity that no logical unit uses and the
-+ * size of an allocation unit.
-+ *
-+ * Return: 0 if OK, -ve on error
-+ */
-+int ufs_list_lus(struct udevice *ufs_dev);
-+
- #define UFS_RPMB_CID_SIZE	16
- #define UFS_RPMB_NUM_REGIONS	4
- 
+Joshua Yeong (3):
+  ufs: Add logical unit listing
+  ufs: Add logical unit creation and removal
+  doc: usage: Document the ufs command
+
+ MAINTAINERS              |   2 +
+ cmd/ufs.c                | 113 +++++++++++++++++++-
+ doc/usage/cmd/ufs.rst    | 121 +++++++++++++++++++++
+ drivers/ufs/ufs-uclass.c | 225 +++++++++++++++++++++++++++++++++++++++
+ drivers/ufs/ufs.h        |  76 +++++++++++++
+ include/ufs.h            |  47 ++++++++
+ 6 files changed, 583 insertions(+), 1 deletion(-)
+ create mode 100644 doc/usage/cmd/ufs.rst
+
 -- 
 2.43.0
 
