@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 173BC606A32F
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99748606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 14:11:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wlfkYhoN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3zHgHHe
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rY0KiMVi;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHLCBixH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id E96296066B;
-	Sat, 19 Dec 2026 14:11:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 760B88233B;
+	Sat, 19 Dec 2026 14:11:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FQiDFwq9ntOA; Sat, 19 Dec 2026 14:11:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 395A860663
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689469;
-	b=WgpsSsLLts16jgWuw6RbBVudhzJRfpnPOCB7loLnJpghJkMAh8D09bHufac/0oOGofyU
-	 ggURt3qRraYPjV8mNAHNbzMSJ/31iAvAbaHraSGYBJl1RgK73Fid69vIA9NuK+utzoT3Q
-	 qa5Y8CqnKRtH3F3yx/wvAlcmTjPQ1MvgLln59eK9Ylw/6Mue25ixhTv6VTau+LBhVf5gi
-	 5zt5N0KnyhsttXDuRM5nk95GhYqac+ioTBr8gdpORzvcAlchGNFeRppePNkqcuq9R9wsj
-	 M5iISo4epnBrqb8SCiRkJ3I1wSTV3OYyQWjl05XV0CLe/+Im9YgVgwlXAKgn7vpJnkw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bZidCuEyMX81; Sat, 19 Dec 2026 14:11:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org C190A82337
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797689470;
+	b=fnaG1f+Tc8n4MpgIzWr0SQL/Gi0QKXC/xM9CZyKW9vi0gX1WuMCEypJDqE6E/mECSQzx
+	 +IXfzvk0a1zNuPhyGtaEyYcdecVDRPbpGexr30tfIhGgMVpOlWX6MXYuQz5pjsqG2/b8e
+	 X0K8JpqNMbVC5vyfFfAYI9dZST0bswp4N3/ND9bxMKmNFWNVMp93J6o2oNVrUoYCwrQ7G
+	 h6qn+liz3VxYqYnlxzdqOy7YMIvM3RoEqSsFiWMJtv/bwwJVb6lIzbZPeA8IC+Gm15oMY
+	 s9JPcGuC702qsNlE9ujQBvfYNGEyQlJMw7SX0x0RjcHBsB5nQ8KdZRmnmhG74pCfJvA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797689469;
+	c=relaxed/relaxed; t=1797689470;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,88 +33,87 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=ijNXYaEFCbiLhbgku3MD04d9fpKA3YbwzYWSFYO1stY=;
-	b=RHYTn1+2nCKg7FX++tcH1EFh2aTmvroeFl5yAMI1bKVSMO0OhqG5qInXMvENIvZLW6cj
-	 DbaXpETU+Zc8+P2VAxHhNq5txKSOcK71VRcIvBYoKkw7R1qbES0uO4BxkbbTGGf7xKwTg
-	 t18UXMWxiO/h0sHcOkBuvBZG1Ea4F78+MMD3qUcYyreHjb81zefc7sLGmkWdfDz7zn0NR
-	 x0lpLwMASWvc9UVtD2Gkm7Q+mMQgAYTU8LMHZVAK85mSihFWzMlOCdN/R3O4YF+C9/GyT
-	 g7Z+lMF3YKt1cMZSJDYq6/rrCUDNoo0ffQYyE8zaJqbK5IpcGwfOPsUHgrVxcZ0HunQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D3zHgHHe;
+	bh=MpX+kwqb61Xj5sVZWmJGBnZ0LNwIYjBYuvwjzhU5m5s=;
+	b=eqGd3a509Ojt6UAyWq7QCJaMaEefLjMtZuV3UcATCziTRCaMS3V93cPW37klUiUL81V0
+	 yXkXxzCY7FuaVOt1wlFX5EiPo6Tgl8ve2d5qCrv2EA6cujmejPumBC2Ip90qxDe41cgqY
+	 Nxsr5ScdzaMqeHqpWv9tqX77RwS0Fc7D4955GKUERW/pJ/jlQBiSiwRyETceAtcvv+uVw
+	 8PTvQyoBvwo5L5f6U9lQhOPwrYPxCEg38GfYHMq5D1nw9ZjOk/xfVqMcnsV5Ocajepcnr
+	 7Cg3BwX36DmPGrje4ANsoZbHmj/aqk3bZ94i2UDbq2uSmBbc5zfKGKiHrJfdt3zdenw==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797689469;
-	bh=ijNXYaEFCbiLhbgku3MD04d9fpKA3YbwzYWSFYO1stY=;
+	d=lists.u-boot-project.org; s=default; t=1797689470;
+	bh=MpX+kwqb61Xj5sVZWmJGBnZ0LNwIYjBYuvwjzhU5m5s=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=wlfkYhoNeYd0HEYRgf9cdOgUYDPB6kW+QuQ1GRhxwmNzgeeh18aX+OZ5RUYqVZq62
-	 Kzq5H9qibDIPDwT05uclf7CEHV+TGMhzoLmqmIZzB6LEzy8k7VNo4qgR7GwUIFBUuN
-	 c6ufbqP5Gn9RnlrtU3RhPsCmXBIw215ErgCUnlG/UIE59yvDeHiCdWY2laQ8okRJii
-	 DrU42m1lbnP9KmduXLDLWPNmJfwdzMmEfMfw8zZRrTDXF9jWzP4ImQzkNS7zwlTc06
-	 BPD6B3y+EZu6HH87M3H460HM4IUSWKGuYmtlQsBX9jJrqfLRsW/cnRIYXYu2ACiDu1
-	 Tup0fh2y16BHw==
+	b=rY0KiMViRfKY8qmq/ZiqFY81HhxPwq5M1HBynEKXieQXaENWkKoJ0J77T5tzaPQHK
+	 /xp3rn8+TX9PAv2Tyb8YoUFvP2lxNEAH9rhVO6Bv6HTMbCZ8qXlzZ9HrjslMReqfCp
+	 MFdNddBmd/D+xljcI9VJtZzPSolV0x7ILs2wudReWaB9gGsLAC6lEDjjZBiR8FSqEB
+	 /j7H1hjzTwgqQP7dDNGDX9dncg5epHKmsj7hv36Zgjm+2wPA2xr6gW5+vRHLbr+7EA
+	 EtOzVOXiAYqg13pGHpcBoakJXfffG4edbmw4kdr3YLTgnGYBYGYJuW9ZRj+l1TnEan
+	 N2+Qr3uOH4HNA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 395A860663;
-	Sat, 19 Dec 2026 14:11:09 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id B7506C6
+	by smtp1.osuosl.org (Postfix) with ESMTP id C190A82337;
+	Sat, 19 Dec 2026 14:11:10 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id C6F841A6
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9DD3D6068F
+ by smtp3.osuosl.org (Postfix) with ESMTP id ADB9060675
  for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id oww-YEu6kNdp for <u-boot@lists.u-boot-project.org>;
+ id mb4as6zw0xkD for <u-boot@lists.u-boot-project.org>;
  Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D1A7660675
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 156636067A
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org;
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=D3zHgHHe
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D1A7660675
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
+ header.a=rsa-sha256 header.s=k20260515 header.b=nHLCBixH
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 156636067A
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 09:59:33 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 9BB23618E9;
+ by tor.source.kernel.org (Postfix) with ESMTP id D1A02618EE;
  Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id CF9B31F000DB;
- Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 12AC91F000DA;
+ Sat, 19 Dec 2026 09:59:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1797674372;
- bh=ijNXYaEFCbiLhbgku3MD04d9fpKA3YbwzYWSFYO1stY=;
+ bh=MpX+kwqb61Xj5sVZWmJGBnZ0LNwIYjBYuvwjzhU5m5s=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=D3zHgHHeraMbq3p2vN/kBS0rD+ynWvzLBqBHMZnHG806T6JOb3aldN/XZyXQkABt9
- wHFtSaLYEU3188uWopjDB1lwW1qF1Mr2b2QTLyZQjrF78Rd1IEHnKBGdJUe/AYbmbf
- lqugeq6Wx1MNApNqF5+ovlah1D5tZk7yAGzmkO9jyf6DgxIX7YiTBFfwmVOd6fvTAo
- NfjTaqPsdS0w4WkzxmfRsoi2Zm07SR24XTwmTSZVDLbtSAVwkkCzfGDKQ8yhyRFEMe
- AjCoQCwQFZD6kyoByQlBAa+ZJiFyZ2L0CI9zvgkfqkd3LD1JnXo26WMuzqv2cFowUL
- 93YTqFFgdsc3g==
+ b=nHLCBixHclMbjpgLt0huljkBykW5eqVhOPnYvfiHLnxyiS6kfT4JZn76AJJJNnsMG
+ CKSWHWcGVo7ZLqklzEWA41Oyg525aX5Br9Y+s/TNOp5oZZXGn7/VaJ5S9F2w8sb+9M
+ ARaWMPT6TFpKwXq3euL/yd5OpT/WpoWy3ACPVK9vrHdTa0Wf/POnVro35s5GM10ZNy
+ B+NwCD6ZXCQ5GHdR7gHlIzIGFRjlUxAC/vPtqlmTmyyo2sk8UnGSw0epcsrIZx56tE
+ mP+9MvHqF1yaUKiXgXVHLdy32RkxwxpgKWXDj+egjy6dv4C7+Kauf9Xiduz6th9Fst
+ u8saWmEV0pTmg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 63120557F1;
+ by lkml.kernel.org (Postfix) with ESMTP id 9905F557F4;
  Sat, 19 Dec 2026 09:59:31 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 10:59:36 +0100
-Subject: [PATCH v3 18/19] doc: expo: Describe the colour calls
+Date: Sat, 19 Dec 2026 10:59:37 +0100
+Subject: [PATCH v3 19/19] maintainers: Add EXPO entry
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-expo-colours-v3-18-c48543035f45@protonmail.com>
+Message-Id: <20261219-b4-expo-colours-v3-19-c48543035f45@protonmail.com>
 References: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 In-Reply-To: <20261219-b4-expo-colours-v3-0-c48543035f45@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -125,11 +124,11 @@ Cc: Tom Rini <trini@konsulko.com>,
  Petr Pavlata <petr@acrux.cz>, David Heidelberg <david@ixit.cz>, 
  Petr Hodina <petr.hodina@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=1922;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797674365; l=794;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=Gjj0fGrm+3ZLIo+srP3ise6v1d8Gm3rRT7UNabrXOtk=;
- b=8jNKVjL1h/8i2LWapFpKVQG6pzZv/RD1l5Z6yl+Mw6iNyZZnNcfgXi4JQz9w+Lo9EZO8FTzFx
- IC5jv8rz8lMDpkOz5tN0Gb/GUgPqMVfSRLTbM7jVS8fcV8aZ5RUzaCp
+ bh=iOjDkyQD39s5iBX/qG2z8CLUzm6USMcU/8C4gj9qdbA=;
+ b=AQSkXw4M1dRHrtx+sSW1eVhNsZdZaFzk0NIuID9TZC2e30TO7bxrbYWiF1XHe3jo3ynpM3501
+ nxb2kxnwXLRAsSYDDdxnHsTdTOiT+qCa3VCPbjz/6re8EFnLDhSFkFN
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -150,57 +149,43 @@ Reply-To: petr.hodina@protonmail.com
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Add a short paragraph on the calls which set colours for:
-- text objects
-- boxes
-- the highlight bar
-- the background
-
-Also note the TrueType console only supports black and white text.
+Add a MAINTAINERS entry for the expo library covering the core code,
+builder, scenes, tests and documentation.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
- doc/develop/expo.rst | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/doc/develop/expo.rst b/doc/develop/expo.rst
-index 413a0192458..3a2b4691fb7 100644
---- a/doc/develop/expo.rst
-+++ b/doc/develop/expo.rst
-@@ -75,6 +75,26 @@ A `textline object` contains a label and an editable string.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 9fe9534d1f1..13e3e943e70 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1027,6 +1027,17 @@ F:	scripts/event_dump.py
+ F:	test/common/event.c
+ F:	test/py/tests/test_event_dump.py
  
- A `box object` is a rectangle with a given line width. It is not filled.
- 
-+By default objects are drawn in the video device's colours. The following calls
-+change that.
++EXPO
++M:	Petr Hodina <petr.hodina@protonmail.com>
++S:	Maintained
++F:	boot/expo.c
++F:	boot/expo_build*.c
++F:	boot/scene*.c
++F:	boot/scene_internal.h
++F:	doc/develop/expo.rst
++F:	include/expo.h
++F:	test/boot/expo.c
 +
-+Colours are given as 0xRRGGBB except where a console colour is used:
-+
-+- `scene_txt_set_colour()` draws a text object in one of the sixteen console
-+  colours and `scene_txt_set_rgb()` in any colour. The colour is not used while
-+  the text is highlighted.
-+- `scene_box_set_rgb()` draws a box in a given colour. A box which is no taller
-+  than its line width is a solid line which makes a horizontal rule.
-+- `expo_set_highlight_rgb()` sets the colour of the highlight bar and of the
-+  text on it while a menu item is selected.
-+- `expo_set_bg_rgb()` sets the colour the display is cleared to, which is also
-+  the background of text. It stays in effect for the life of the expo.
-+
-+The colours are converted for the display with `video_rgb_to_colour()`.
-+
-+Note that the TrueType console only supports black and white text, so colours
-+only have an effect on text with a bitmap-font console.
-+
- All components have a name. This is mostly for debugging, so it is easy to see
- what object is referred to, although the name is also used for saving values.
- Of course the ID numbers can help as well, but they are less easy to
+ EXTENSION
+ M:	Kory Maincent <kory.maincent@bootlin.com>
+ S:	Maintained
 
 -- 
 2.56.1
