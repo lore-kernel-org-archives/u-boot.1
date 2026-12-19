@@ -1,34 +1,34 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F379606A680
-	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 11:16:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50BFF606A32F
+	for <u-boot@archiver.kernel.org>; Sat, 19 Dec 2026 11:59:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WqQOc+hB
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=AtIGBHFd
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 09D1160697;
-	Sat, 19 Dec 2026 11:16:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 9A03D821D5;
+	Sat, 19 Dec 2026 11:59:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0jtz8foUPEQm; Sat, 19 Dec 2026 11:16:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org A330E60679
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797678980;
-	b=PNmuiYG+A1XUA37RnKSZgXsZ7zymuLH3mcEJoSgBmFpi9XJxZiX9PCJG5mtyhrCh4KE6
-	 YunsNsURwEqQZucBU6+jot6b1mrAKQtgRZpDkRIDre4oaE+V/OzGfbXuURFuR89FfQWSD
-	 PNq1V5JQEeKHngmw3+4FyXOz6Bsqk5TjBdovFszwCbQnVGgeG3X4+l4YqM6qQGa32agX6
-	 jUOVPeeqD/2k9Nxg4k1k0ymA4i6veTQPLVmEDdXUAVv/GSi/zLzpUM221/ArbEmYxn0Uu
-	 RQPQ//pu7vbQAsPXAbnZhBSJQ/i0nu4sdO8GzwHU3/R/wI9ivf/3sbRskdna53mWjuw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id bsQhWgMWB1yY; Sat, 19 Dec 2026 11:59:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org CC81E82151
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797681596;
+	b=BjocibKHmnPA6GzniV7VAjOPxNqzL3/ghGorgiqJDEysTU5NtRA63bVxUz71lo981bhd
+	 /Ns9a8bq/2a4n64WSDjl2BkakwaybVJSMGzEEsaXyJi+TU7dhEihtzXdVE/zSGGzVPpmP
+	 5toi4Vr0S2TkYxcKGsoaiE72H5Zvam72fPO6rvfsmp87x2fcYTCjGmL+WZ+JgsCvH7iuB
+	 pO3rYHd+4oEf8XQKUm0CqL3+D0O8Gb9A/B3ZTBvkM+F8NsCOmZzCFEzpz/x4KONA2vTgg
+	 CsQGb/DJPDQ4AApuoyWfnhX2CwEREXdBpHDcIdt7PR3SzsNI+ks3acLY5aa9YePS/Vw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797678980;
+	c=relaxed/relaxed; t=1797681596;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
 	 X-Forefront-Antispam-Report:
@@ -43,137 +43,134 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=4wM25BHDP5vngK5BP2jHtbhSZTfxMAX16+1zCRzLk3I=;
-	b=DD+IOlr0eWkJYUAjw/INIky5kyAr5Z1baxIiGE0Y5pX/+V5G5heT2LHhwuMUBLX4PgGM
-	 4W5baPe12ZJV8XQ/d8Tlme3NXrjVFnVZNy0DvuWaKf7tM1fjx2tVcfeKBqPX2pIzzuNJK
-	 9AdiPfkCKzK3xmifMSzEIVWjCcH0W2TrpQ2S9Cg68/DV2B175PVzWzbpLKOl+FaHYlTGZ
-	 BJMLvL1BzZCsLURJi6xEHASelxQH7Ep1tle+dlyTnnSwie9d33lmcqOYaapGtaxZW8vLU
-	 jrnyk6sz9tw8GmQ8iRkTPnWMv04DgyNvm3202+WOxVyCgHwfrHuAyv/bwhva2GAZ//w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=FUusB/G+ju4WlxI+i+6diEcZlQyu8sOXpzSG68r/5Qg=;
+	b=ibqSUeTs8L3PwEpoRa0vWq8YlC2V4BJEEbIFR8OsIvyssV8zWfCoSNba39XXJejoSHas
+	 HtedrjjkV4mjQWH8ItlmYKi3ebOc9ebYRwHndKurZsboYrkBCFDIy0ARaOk+Ao7vhJ5b+
+	 VAGFhm33N9cDvQZWOfc8eHmLx6X0Op7LrVzDNq7YQvoo5HJEXoMR7+86ogevA0as79/Yc
+	 9wxehy8+lg2ValoZ7qWIHklStgTcS8j2GNWhCD/hSfWPKJfejOLejVCpnOcBUw1Pv5q4m
+	 qZclWzDm9db5+YAyZcVF9yX4V0VxUzatb6gAFkRdNhw3Cj5L+G2MPTxzEOx3zSklgwg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797678980;
-	bh=4wM25BHDP5vngK5BP2jHtbhSZTfxMAX16+1zCRzLk3I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=WqQOc+hBGN/nOYM/foYlD/ixE9tpehLuZ3/by6hdt48dag0SZL6b89U4VPYAkryTq
-	 xPdZ+Q4Pt2f2HyL2FCT7aXe+BM5PcmtmyGTsCerllu4yiWEZapmWmJ2PgzbO6gS5I3
-	 FzyfkjDIklrqGlZ75gKR0b3jJqiP3h52ehCtySBJfkx1RddeeycOkGestOzo+ewwf+
-	 GjckFYMk4TvFUtfqvgMaRl7KsT36sLZFP64b49eGMoSkSxCVPeaZhyGJc0yUHfUCRS
-	 ruqqbpbZwzY64URDun1OB4wz0bLNvXIx7Lo0/DwzpppfS8lfsETGmvNQC3VfWglRei
-	 W4jplkt01S1pA==
+	d=lists.u-boot-project.org; s=default; t=1797681595;
+	bh=FUusB/G+ju4WlxI+i+6diEcZlQyu8sOXpzSG68r/5Qg=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=AtIGBHFdHyzmuWnidb8aKqTvK1Yv9iRJma6aBxfmdKqLSkHKvVw6yeVuUe5mU07P7
+	 1Y/YLxcre6PPSnc7HJVXHf7KziX4/U/yiJaZ/3AK+V1THcwB6ehr474lYHYtJi49YH
+	 iGr2i3aFJsV/lRMpq4lmwauklNyhs+mQ0LHvcO4G+VHi6CBxIxi8Cne0Rdo6FqQi3Z
+	 mLJ1CGQgGfjdiiQU5YNXeAjpHDGxe9fj+Sr7JRu6HJGAwI8PFj4fdh/VpklzuMvpCD
+	 RktKhLSB0GvTFJBbjUk2aTebXPOUdMpLF8cQ337msbEPNqTmiiPhCObleQVM6fK6HZ
+	 3nLwOPlVIrqbA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A330E60679;
-	Sat, 19 Dec 2026 11:16:19 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 111EE364
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:16:13 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CC81E82151;
+	Sat, 19 Dec 2026 11:59:55 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 85CE21A6
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:59:53 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id EB56F8116E
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:16:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 6AE434007C
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:59:53 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id V-tI5DOTnLrX for <u-boot@lists.u-boot-project.org>;
- Sat, 19 Dec 2026 11:16:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 68EFA821B6
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2406:e500:4420:2::70b"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id D41te0XJz9aq for <u-boot@lists.u-boot-project.org>;
+ Sat, 19 Dec 2026 11:59:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 79B8F40063
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2406:e500:4420:2::72c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2406:e500:4420:2::70b;
+ client-ip=2406:e500:4420:2::72c;
  helo=chn02-sh0-obe.outbound.protection.partner.outlook.cn;
  envelope-from=joshua.yeong@starfivetech.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=starfivetech.com
 Received: from CHN02-SH0-obe.outbound.protection.partner.outlook.cn
- (mail-sh0chn02on2070b.outbound.protection.partner.outlook.cn
- [IPv6:2406:e500:4420:2::70b])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 68EFA821B6
- for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:16:11 +0000 (UTC)
+ (mail-sh0chn02on2072c.outbound.protection.partner.outlook.cn
+ [IPv6:2406:e500:4420:2::72c])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 79B8F40063
+ for <u-boot@lists.u-boot-project.org>; Sat, 19 Dec 2026 11:59:46 +0000 (UTC)
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=starfivetech.com;
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:15::18) by BJXPR01MB0760.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c211:18::21) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.639.18; Sat, 19 Dec
- 2026 11:16:01 +0000
+ (2406:e500:c211:15::18) by BJXPR01MB0501.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c211:16::22) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sat, 19 Dec
+ 2026 11:59:33 +0000
 Received: from BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  ([fe80::88f8:86eb:a080:3eca]) by
  BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn ([fe80::88f8:86eb:a080:3eca%5])
- with mapi id 15.21.0688.018; Sat, 19 Dec 2026 11:16:01 +0000
+ with mapi id 15.21.0688.018; Sat, 19 Dec 2026 11:59:33 +0000
 From: Joshua Yeong <joshua.yeong@starfivetech.com>
 To: u-boot@lists.u-boot-project.org
-Cc: trini@konsulko.com, neil.armstrong@linaro.org, bhupesh.linux@gmail.com,
- n-francis@ti.com, jorge.ramirez@oss.qualcomm.com, ccaione@baylibre.com,
+Cc: trini@konsulko.com, sjg@chromium.org,
  Joshua Yeong <joshua.yeong@starfivetech.com>
-Subject: [PATCH v2 3/3] ufs: Add secure write protection
-Date: Sat, 19 Dec 2026 19:15:43 +0800
-Message-ID: <20261219111543.385744-4-joshua.yeong@starfivetech.com>
+Subject: [PATCH v2] serial: ns16550: Support the DesignWare fractional baud
+ divisor
+Date: Sat, 19 Dec 2026 19:59:13 +0800
+Message-ID: <20261219115913.704062-1-joshua.yeong@starfivetech.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261219111543.385744-1-joshua.yeong@starfivetech.com>
-References: <20261219111543.385744-1-joshua.yeong@starfivetech.com>
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: NT0PR01CA0019.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c510:c::22) To BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
+X-ClientProxiedBy: SH0PR01CA0001.CHNPR01.prod.partner.outlook.cn
+ (2406:e500:c311:5::13) To BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
  (2406:e500:c211:15::18)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0760:EE_
-X-MS-Office365-Filtering-Correlation-Id: 69082d31-5a82-4ee5-6683-08df5dc176fa
+X-MS-TrafficTypeDiagnostic: BJXPR01MB0535:EE_|BJXPR01MB0501:EE_
+X-MS-Office365-Filtering-Correlation-Id: a0fab2c6-32ee-433b-f37b-08df5dc78b10
 X-MS-Exchange-SenderADCheck: 1
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|23010399003|52116014|376014|1800799024|366016|261022105027099003|6133799003|261026140227099003|261022075727099003|261021123027099003|261021121427099003|18002099003|22082099003|3023799007|261026121527099003|56012099006|261009223027099003|261102123227099003|38350700014|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: WVyJpmIqZL+0inVt6bFtodyGjXFb8skOiAte/OPTua8u6a65pZcrGEW4Xk+ZHLhI87m/0L0UWDDjATe9TPGvaJHmoG4X1KqV+3V1MvKLNCRyKbLYWxkSWg+shrQLkiutyyfDZ5tOvjJXaXxHKlftd4Myxn0o3HNwwL+XwaIHMN9/I4mQ3KehiL8y1ZIiDwQgwr/ZcefkeGYZia0VYx0JB3079uNBAflebYjRKXE7XSkZp3ACY343hzq9Iwd4aL7OrQjPvkg6wIgo4ax3mMcoCHxLHI6L/qBvk3Mv9o23pDOFqHWml75znFWfC698fH8SJLG5FKre1k79h27r174QG22jtBdAbwjL2LRnN9mpxD/wOafB2k3VU/Qu3FjKFeOnPaeGGRVsXcjtPBhZIZdMzNpxqyWakkqFs05W5ctt6O+ZEhcoV5rYnafwF56s8P4J7/sDtgNYRnzCrFEgF+KBfefTFUPMSMCt3va22YIYjJMxlR/rYqk8t5ZAZ7s53J9JOfhH7Ibv3NIcHjEntgeXDA2Yh2WUdolf7W5EDruGNdbTrY+BYH0ZxZL+qCjC/NJR
+ ARA:13230040|52116014|1800799024|376014|23010399003|366016|261009223027099003|261021121427099003|261021135927099003|261021123027099003|38350700014|18002099003|261102123227099003|261028144727099003|56012099006|261026121527099003|261022105027099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: dneho4TsFl/dF+xHi5KJB3RESmeqbqh6bmFWlOpeIVm+E3lNPWK7PpUt24HmnBtXTAZhQCH0LA00sbP87yLcWOWbNK6uW0uhRt+7t7m2roaodwJd/rxP+9Tnz3DwFMqLSRVoCTHClz2kxjTUHAmE+5OYDZHFxmtiA/LCxra4U6h/Rwd6Wpmih8lMWSgnXo5EILcSwpcvJBxw3WmZfOHT8JGzijg6vbzLngKA7978kRH0wc47+l8QJWWWtIZHvDWOFkGxt9rBcxlvBBIPDIyAf2xfvbL0RMmg3Q25I+p/XJ0cdBW5oLX18pqKjtExtco/btfgyCSgideFjud9Y1pPIPg6de499I7Ac1jm9fWM0V05tWmJ0IQpoqpXA+FdLigcra3PEzzKkejJrdcRhyUXT0UaOrU6E5J9aAyRtIg6HgQgQyPD1ODBtP9ZP3HEtBr5wVKeN1+ljNx0UNlPYN4Z7vF5S9keo1MbDodQgtU3bbIqOP3mtgWNuh/VG46YSmLQe+FN00tAh0TZmXxq2FF5lrngGglI+K8G32KWMdJNG7NqA0lj67yLXyXJX7S3IgR2
 X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn; PTR:;
  CAT:NONE;
- SFS:(13230040)(23010399003)(52116014)(376014)(1800799024)(366016)(261022105027099003)(6133799003)(261026140227099003)(261022075727099003)(261021123027099003)(261021121427099003)(18002099003)(22082099003)(3023799007)(261026121527099003)(56012099006)(261009223027099003)(261102123227099003)(38350700014)(261028144727099003)(10067099003);
+ SFS:(13230040)(52116014)(1800799024)(376014)(23010399003)(366016)(261009223027099003)(261021121427099003)(261021135927099003)(261021123027099003)(38350700014)(18002099003)(261102123227099003)(261028144727099003)(56012099006)(261026121527099003)(261022105027099003)(261026140227099003)(10067099003);
  DIR:OUT; SFP:1102; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?XXtaa0pjyGhXvGQQ1NCIq9VDqndKqlQvwWgxjSuxlxBHAcBhut8UzCbU5I03?=
- =?us-ascii?Q?LR5xKS0/0+jFP7tzMw/YybwCcweVgZCcBV0iiGxqfkPoyFJK8YQw2VD0YfBg?=
- =?us-ascii?Q?Lfu1CNlUg3WfjwC1F8Jh1SnHad477i+MvNS3FIH1a9nviUC/pDqr3pJJZUMD?=
- =?us-ascii?Q?g6LQoayf9403mrrj4qfseo1cwHkF36Y+a1V2F0uW4/E+G456jFCVMH4S/PrW?=
- =?us-ascii?Q?8/VzAC5bDfG6JlvQsMZggFQdpCcLOEJcasHcfyq5G6A35j1tNjuHaiTf7+dx?=
- =?us-ascii?Q?bK2dWxFO6qUjAV1Y/63rAOAEMwTZpdBWTk6Fkk/KgSLirZzHAOsqNnV42Bca?=
- =?us-ascii?Q?4NK6aYDFFPG+hu7n6TsK14L5dLChWefwsZgCluVPiPZQe5mJJNqdJeWuPHs2?=
- =?us-ascii?Q?gFDF1yRKHor7+O0c7yAIDWvgA9+sE9jEs3+vxCtRF9Fc2wMMlKWdKn+Wb3ew?=
- =?us-ascii?Q?fmrUYllbWWEK5GanIFz6Ywtc8w9YGcgDiNME2ZqzZedj0g3/MBXjC0tv5QY9?=
- =?us-ascii?Q?En/YhGsp/Yon4HRjYrBAMDIqySM0fHwhjvxviow4wuQ52wUQtIjb7qD59M10?=
- =?us-ascii?Q?bTn7EtA5NN1z14i89SueTPn7JGbPjec5kZ/2FMp4yZQs1Zq4sSmJPsGCYZF7?=
- =?us-ascii?Q?CoxC4KUxt8WhCTpBFSjAgdHAvpHeLsRveF2l4LQaoQNlgj76GcGmYxhO98ep?=
- =?us-ascii?Q?dyBuHJTSfCm+udmoHLy9QMAPHYzZMgJ52WqCiZ/DQH34iJaOSG7pIUUfd7bJ?=
- =?us-ascii?Q?Xnimk0uj8cmlzC5W312r3LUpeQ832tysljPzrv5Akvaf3IZ0XilztZMbfRM0?=
- =?us-ascii?Q?W4kbgCZKz5qqJTz23AfurkHmsrZKzG2gcC4khrVfqQLRd8pd1Te6JIJOE9A3?=
- =?us-ascii?Q?60iE3J0oHffBSGyPUeb0ZPBw73qya4K4cgnmweAPv8wAVOvJVOHTyX31RBUp?=
- =?us-ascii?Q?ujpwOAxDY17N8Uai930l1QhzZDqiLfQOzbseexPfvHscWGcCOz9GQz1915Tg?=
- =?us-ascii?Q?VojFIASvl1puchL5vs0eke5y4GBg0hmrkPBjVRkKsXrFR2tyopPU7qOoPSO2?=
- =?us-ascii?Q?QKTflDyOcxaFg/242PpeGU9q6+7HReU+mVeMhxQXwyUfvvOc1jp7mHRZcIZW?=
- =?us-ascii?Q?YjH9XZbGwBacgJTow70U81XzOHqdlPdK/fkEZapOPBYtm2p6LEXQsmp1rmSL?=
- =?us-ascii?Q?HfPh/OOZTqshIfAzo2ZSCIJqlqL8NMIajhZ+Yd8mzg9XPGu2x+jqdlauraxT?=
- =?us-ascii?Q?0l2bAl9bu6/+e5ndvrDSbamKliqqKw+ZxCnWwEH5Vnyt8Q6/h2EByWGU0RZ3?=
- =?us-ascii?Q?1UQeyWzw8ojX7ENj48oTS667BG3s3OjwbBk7PIiguW1Ry5hHq9kBVGFl8y/A?=
- =?us-ascii?Q?gFU8xWH/K3YJU5SoNum1jB7AZYUrlutDIPyy3GDQYITEikI+wvFpNgqy3kAl?=
- =?us-ascii?Q?qKGj9o9u1zjTx1WwWNAjyh18yTM6XOHvY/gCHfZBriiuL8o/TV7AsGX/n98j?=
- =?us-ascii?Q?JdNyVsbd/nkegj1TvqzigY6eSFzIQZT8EDjp6eb41ibO144rIEpwkPs+nNRc?=
- =?us-ascii?Q?hN8MZ85W3qH8nn3r3+U09V3OZAN5OaCbJ3N8OQEb9hzQXrRXBdW8F7rSot+d?=
- =?us-ascii?Q?VJQ2zZFWl0YgGBT6+BWepGKILf9g6xPOXpci2t5bo2qHY8zIov/h3tTOvfBe?=
- =?us-ascii?Q?t1WjqCZUwpB/0P/D9wH1MoRB0Bw2Si+QtTdRsHvfc1Xm8M2KxwbgW0mL6Pd1?=
- =?us-ascii?Q?4EKrwei11x3q3sBbLBZjUbeG0Ut9BOM=3D?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?uUeaGNmWeCUHF2glDBRfTeuJl4M2wP7Tj5bRFIJ6y9Gra6D8YONFovniffZy?=
+ =?us-ascii?Q?2B4rkMsa4WWEfpBipUotVLCCi81D+IdQnm9vCQDB3Y13BsB8ENV8+eBgcogU?=
+ =?us-ascii?Q?XXX73Q01GRKSNeg0Dk6TvlLFGNQdfocVpofVcOucvFloITUIOynKBZ0To/iG?=
+ =?us-ascii?Q?87QVL8Y0SEvs41oUbVVGVZiegRHY2Ry/DKh0MuDw4x1fwqTxgHF4WK3bIlK/?=
+ =?us-ascii?Q?mfiOVU/W7yrSNv5cUuZ0CTYkqQfU7GzSMYg/Mkj5MuXFFlIKhIdw3x8KdC+9?=
+ =?us-ascii?Q?MkXFDV2j7NAQmK1nXkiMLsOcsUP9b4ycaKesdB160cttJwQwN4PUhNEG6feq?=
+ =?us-ascii?Q?5cWdP1zt3ZpNLtwIabEE5CARsxaulouJQ9Xlh/R2yQCpcKzdaI3HKnAsDGeW?=
+ =?us-ascii?Q?K03RnH33eZcwRdZRt0GfeMTdrAzO7upJepl0NJqoUBhQwg1b/lVNDaGqtTDP?=
+ =?us-ascii?Q?zZhFYJJUNtQhyuEEp95dkfnkGmS6BlT+y/v61p+/DjM9XW1ZlbYNUx2WpZ9E?=
+ =?us-ascii?Q?TnrqXXgo+x9kif18En2hfR7/9xcRc6JaeMY4xEzZrjc9ZWULyDCPSYWi3UTc?=
+ =?us-ascii?Q?MMoGP2Es1BUXEPQm6rsxfi3Bzj//QDnbdkdndXSTqm2TI5/na0W7bdAWt6pf?=
+ =?us-ascii?Q?xycy+z0ANLME6CZ8xAJqcHbJ6dGPFN4kPX04apjavxP/3GAoYdHB9zd9WU/I?=
+ =?us-ascii?Q?UBsm3EBFwQiSXvS7pH86h3Tze+G+N+eI74AI2O9dMb290fGkY+i4+Dtdi5If?=
+ =?us-ascii?Q?JG0FGXzB1v7CfBB9FMen9KdxyycXOvmioeHOnLdeoSOwfm54RfbHmL7+AHHZ?=
+ =?us-ascii?Q?iR4uaYKcsmis1Bry53TbTcpUEPtzNYseyWESGvC6Pl1/MOxcKyqu4+i+6hWf?=
+ =?us-ascii?Q?QW+YqYZSEBdeh4ikLVpRFcGK46dLa3kxfS8pAvhw7Cu6+Vu030n/r0/WL1pg?=
+ =?us-ascii?Q?2J58rTVvTwx/GmwCMvDyMid6hrayrVjzBLP2XfmPaiybcPQyS19ilQ4NowCn?=
+ =?us-ascii?Q?FwV3RKpsSYZCPe/KJ3Bv/eGDRq4EuBhfWrqExtYLGUNIojtnl2cudIH0TG0K?=
+ =?us-ascii?Q?vnELzhtfgyElU5WMMRZNHhqrxWHlCf58BNqPDUmo03npPb0VnWS+xgi7+nuz?=
+ =?us-ascii?Q?CU7wICbQaGSh60c7Pd5ra0xlRcQj8ysU9zC6xEdRe3uPCiuxlVbr8N/z8U36?=
+ =?us-ascii?Q?oh3mvYOQywbbX9LcilONv5ypeapbW5AmRez+T1yA/nuwrfvBHGn9VebKpz2n?=
+ =?us-ascii?Q?O+TvZQnuaxJjr81ZDG0JEESRN6Q36aSFtKB59bUrsXxnl+t36jztBvC0+jxR?=
+ =?us-ascii?Q?jCN4rSvZvhMUpMgwD/qPb6/LFmvIe1YWJGNVMtWfdGU+3Bjf5msiEl+OlRHf?=
+ =?us-ascii?Q?VqotEx7cAl5SAO1EpEBHgLi9zIZJw2+EcHdZJlfq5jJJ6//ANsvhOKQfFwIv?=
+ =?us-ascii?Q?oIpodAGp4c2SdPseSLaRsSOeHOKvHaahykGqCvgi/yyYZotlOZDxe8PF5WI7?=
+ =?us-ascii?Q?RATUp0fb1+S8CquFc1hYoA3R1/YNVTxWckW7UBJir1YZQDM4U4ZJ6Yx2gwC3?=
+ =?us-ascii?Q?2IMVRW/AdLS3V04cCWChn1EswAOKKCV0dapz0gbPa6DUG6jca/xCkqWp0vCE?=
+ =?us-ascii?Q?m16X4So8W6VtKpgtC7DNQzFnyHm07RY5ZcGIk/okdY6qoOx3PQ3NXMTx2yfR?=
+ =?us-ascii?Q?G5kytdR/GKmsnsbRnymvWNgq1SzF+TvL1+UUAs0/BEMaL81z7Vmc92XbRjK2?=
+ =?us-ascii?Q?dw4IPum7FAB3Dr/8Q0Hzk1MbRLitwFM=3D?=
 X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 69082d31-5a82-4ee5-6683-08df5dc176fa
+X-MS-Exchange-CrossTenant-Network-Message-Id: a0fab2c6-32ee-433b-f37b-08df5dc78b10
 X-MS-Exchange-CrossTenant-AuthSource: BJXPR01MB0535.CHNPR01.prod.partner.outlook.cn
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 11:16:01.7992 (UTC)
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 19 Dec 2026 11:59:33.0139 (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +1i4QW/dksSsxoQYimtQksdI1GGCanfm0XLgaOyaKR3nmVGWZHpP+cfwVNYcsM2v2vEpvFQnWfMb+nOQMmspq6qxC91qjTPjaptzIMCPtIg=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0760
+X-MS-Exchange-CrossTenant-UserPrincipalName: q87Tm1MKJEvch7yX+qZmfIzhUBcJg0JlJlxsWs1rUUKtGjchMVij+/6XNnnNIEhRSxO6ce0S9+b23ojBM07wgD2U+1g+1Hxj3T2Ip4c0z7Y=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BJXPR01MB0501
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -186,504 +183,252 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A UFS 3.0 device can write protect a logical unit through its secure
-write protect configuration block, which is accessed over RPMB with
-the key of RPMB region 0.
+An integer divisor cannot reach the baud rate when the UART clock is
+not a multiple of 16 x baudrate: at 25 MHz, 115200 baud needs 13.56,
+and the nearest divisor, 14, is 3.1% off.
 
-Add ufs_rpmb_set_secure_wp() and "ufs wp", which set or clear the
-protection of a whole logical unit, and teach ufs_rpmb_route_frames()
-the two request types. "ufs list" now shows how each logical unit is
-write protected.
+The DesignWare APB UART can add a fraction through its Divisor Latch
+Fraction (DLF) register. Add NS16550_DW_DLF to program it. The register
+width is detected at probe, as Linux's 8250_dwlib does, and a UART
+without DLF keeps the integer divisor.
 
 Signed-off-by: Joshua Yeong <joshua.yeong@starfivetech.com>
 ---
 Changes in v2:
-- Add "ufs wp" to this patch (Neil).
-- Read the write protect flags when listing, not at probe, and show
-  permanent protection only when fPermanentWPEn is set.
-- Check the logical unit number and the type.
+- Make the DLF support optional (NS16550_DW_DLF, default off) to avoid
+  the SPL size growth
 
- cmd/Kconfig              |  4 +-
- cmd/ufs.c                | 48 +++++++++++++++++++++
- doc/usage/cmd/ufs.rst    | 39 ++++++++++++++---
- drivers/ufs/Kconfig      |  5 ++-
- drivers/ufs/ufs-rpmb.c   | 92 ++++++++++++++++++++++++++++++++++++++++
- drivers/ufs/ufs-uclass.c | 46 +++++++++++++++++++-
- drivers/ufs/ufs.h        | 10 +++++
- include/ufs.h            | 27 ++++++++++--
- 8 files changed, 257 insertions(+), 14 deletions(-)
+v1: https://lore.kernel.org/u-boot/20261209081023.3177481-1-joshua.yeong@starfivetech.com/
 
-diff --git a/cmd/Kconfig b/cmd/Kconfig
-index 3a318a3ed93..93b51f2daba 100644
---- a/cmd/Kconfig
-+++ b/cmd/Kconfig
-@@ -1831,7 +1831,9 @@ config CMD_UFS_RPMB
- 	help
- 	  This adds the rpmb subcommands to the ufs command. They create and
- 	  remove the RPMB regions of a UFS device, program the authentication
--	  key of a region, and read and write its blocks.
-+	  key of a region, and read and write its blocks. It also adds the wp
-+	  subcommand, which sets the secure write protection of a logical
-+	  unit, written over RPMB.
+ drivers/serial/Kconfig   |  11 ++++
+ drivers/serial/ns16550.c | 114 ++++++++++++++++++++++++++++++++++++++-
+ include/ns16550.h        |   6 +++
+ 3 files changed, 129 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/serial/Kconfig b/drivers/serial/Kconfig
+index ffc58d663ff..1d6cf13e09f 100644
+--- a/drivers/serial/Kconfig
++++ b/drivers/serial/Kconfig
+@@ -835,6 +835,17 @@ config NS16550_DYNAMIC
+ 	  UARTs in a system. This option avoids this problem at the cost of a
+ 	  slightly increased code size.
  
- config CMD_USB
- 	bool "usb"
-diff --git a/cmd/ufs.c b/cmd/ufs.c
-index e7bc24ea159..97ec5850cbd 100644
---- a/cmd/ufs.c
-+++ b/cmd/ufs.c
-@@ -253,6 +253,45 @@ static int do_ufs_rpmb(int argc, char *const argv[])
- 	return CMD_RET_USAGE;
++config NS16550_DW_DLF
++	bool "Support the DesignWare fractional baud divisor"
++	depends on SYS_NS16550 && DM_SERIAL
++	help
++	  The DesignWare APB UART can add a fractional part to the baud
++	  divisor through its Divisor Latch Fraction (DLF) register. Enable
++	  this if the UART clock is not close to a multiple of 16 times the
++	  baud rate. The register is detected at probe time.
++
++	  This increases the code size in all phases. If unsure, say N.
++
+ config SYS_NS16550_MEM32
+ 	bool "If memory-mapped, 32bit access is needed for ns16550 register access"
+ 	depends on SYS_NS16550
+diff --git a/drivers/serial/ns16550.c b/drivers/serial/ns16550.c
+index 10271f46aa6..edc3eeb229e 100644
+--- a/drivers/serial/ns16550.c
++++ b/drivers/serial/ns16550.c
+@@ -14,6 +14,7 @@
+ #include <reset.h>
+ #include <spl.h>
+ #include <watchdog.h>
++#include <linux/bitops.h>
+ #include <linux/err.h>
+ #include <linux/types.h>
+ #include <asm/io.h>
+@@ -182,6 +183,107 @@ static int ns16550_readb(struct ns16550 *port, int offset)
+ 		return serial_in_shift(addr, plat->reg_shift);
  }
  
-+static int do_ufs_wp(int argc, char *const argv[])
++#if IS_ENABLED(CONFIG_NS16550_DW_DLF)
++/*
++ * The DesignWare APB UART's own registers sit at fixed byte offsets after
++ * the 16550 ones, so unlike those they do not scale with reg-shift.
++ */
++#define DW_UART_DLF	0xc0	/* Divisor Latch Fraction Register */
++
++static void ns16550_dw_write(struct ns16550_plat *plat, int offset, int value)
 +{
-+	ulong lun, enable, type;
-+	struct udevice *dev;
-+	const u8 *key;
++	unsigned char *addr;
 +
-+	/*
-+	 * No default type: 0 is the one that a power cycle does not clear,
-+	 * which a missing argument must not select
-+	 */
-+	if (argc != 6)
-+		return CMD_RET_USAGE;
++	addr = (unsigned char *)plat->base + offset + plat->reg_offset;
 +
-+	lun = dectoul(argv[2], NULL);
-+	enable = dectoul(argv[3], NULL);
-+	key = (const u8 *)hextoul(argv[4], NULL);
-+	type = dectoul(argv[5], NULL);
-+
-+	if (lun > U8_MAX) {
-+		printf("LUN %lu out of range\n", lun);
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (type > 2) {
-+		printf("Type should be 0, 1 or 2\n");
-+		return CMD_RET_FAILURE;
-+	}
-+
-+	if (ufs_get_dev(&dev))
-+		return CMD_RET_FAILURE;
-+
-+	if (ufs_rpmb_set_secure_wp(dev, lun, enable, type, key))
-+		return CMD_RET_FAILURE;
-+
-+	printf("Config LUN %lu Write Protect successfully\n", lun);
-+
-+	return CMD_RET_SUCCESS;
++	if (IS_ENABLED(CONFIG_NS16550_DYNAMIC))
++		serial_out_dynamic(plat, addr, value);
++	else
++		serial_out_shift(addr, plat->reg_shift, value);
 +}
 +
- static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- {
- 	int dev, ret;
-@@ -282,6 +321,9 @@ static int do_ufs(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- 
- 		if (IS_ENABLED(CONFIG_CMD_UFS_RPMB) && !strcmp(argv[1], "rpmb"))
- 			return do_ufs_rpmb(argc, argv);
++static int ns16550_dw_read(struct ns16550_plat *plat, int offset)
++{
++	unsigned char *addr;
 +
-+		if (IS_ENABLED(CONFIG_CMD_UFS_RPMB) && !strcmp(argv[1], "wp"))
-+			return do_ufs_wp(argc, argv);
- 	}
++	addr = (unsigned char *)plat->base + offset + plat->reg_offset;
++
++	if (IS_ENABLED(CONFIG_NS16550_DYNAMIC))
++		return serial_in_dynamic(plat, addr);
++	else
++		return serial_in_shift(addr, plat->reg_shift);
++}
++
++/* Width of the DLF register in bits, or 0 if the UART has none */
++static unsigned int ns16550_dw_get_dlf_size(struct ns16550_plat *plat)
++{
++	unsigned int reg, old_dlf;
++
++	/* Preserve the value written by firmware or an earlier boot stage */
++	old_dlf = ns16550_dw_read(plat, DW_UART_DLF);
++	ns16550_dw_write(plat, DW_UART_DLF, ~0U);
++	reg = ns16550_dw_read(plat, DW_UART_DLF);
++	ns16550_dw_write(plat, DW_UART_DLF, old_dlf);
++
++	return reg ? fls(reg) : 0;
++}
++
++/*
++ * divisor = quot + frac / 2^dlf_size, where quot is the integer part of
++ * clock / (16 * baudrate) and frac is the remainder scaled to dlf_size bits.
++ */
++static unsigned int ns16550_dw_calc_divisor(int clock, int baudrate,
++					    unsigned int dlf_size,
++					    unsigned int *frac)
++{
++	unsigned int quot, rem, base_baud = baudrate * 16;
++
++	quot = clock / base_baud;
++	rem = clock % base_baud;
++	*frac = DIV_ROUND_CLOSEST(rem << dlf_size, base_baud);
++
++	/* A fraction that rounds up to a whole step carries into the divisor */
++	if (*frac >> dlf_size) {
++		quot++;
++		*frac = 0;
++	}
++
++	return quot;
++}
++
++static void ns16550_dw_detect_dlf(struct ns16550_plat *plat)
++{
++	if (plat->flags & NS16550_FLAG_DW)
++		plat->dlf_size = ns16550_dw_get_dlf_size(plat);
++}
++
++/* Program the fractional part; false if the UART has no DLF register */
++static bool ns16550_dw_setbrg(struct ns16550_plat *plat, int baudrate,
++			      int *divisor)
++{
++	unsigned int frac;
++
++	if (!plat->dlf_size)
++		return false;
++
++	*divisor = ns16550_dw_calc_divisor(plat->clock, baudrate,
++					   plat->dlf_size, &frac);
++	ns16550_dw_write(plat, DW_UART_DLF, frac);
++
++	return true;
++}
++#else
++static inline void ns16550_dw_detect_dlf(struct ns16550_plat *plat)
++{
++}
++
++static inline bool ns16550_dw_setbrg(struct ns16550_plat *plat, int baudrate,
++				     int *divisor)
++{
++	return false;
++}
++#endif /* CONFIG_NS16550_DW_DLF */
++
+ static u32 ns16550_getfcr(struct ns16550 *port)
+ {
+ 	struct ns16550_plat *plat = port->plat;
+@@ -411,7 +513,9 @@ int ns16550_serial_setbrg(struct udevice *dev, int baudrate)
+ 	struct ns16550_plat *plat = com_port->plat;
+ 	int clock_divisor;
  
- 	return CMD_RET_USAGE;
-@@ -305,5 +347,11 @@ U_BOOT_CMD(ufs, 8, 0, do_ufs,
- 	   "ufs rpmb write <region> <addr> <blk#> <cnt> <key addr> - write blocks\n"
- 	   "    addresses are hex; <blk#> and <cnt> are decimal, in 256-byte blocks\n"
- 	   "    the key is 32 bytes; a read checks the MAC only if it has the key\n"
-+	   "ufs wp <lun> <en> <key addr> <type> - set secure write protection\n"
-+	   "    <en> is 1 to protect the logical unit, 0 to clear its protection\n"
-+	   "    <type> is 0: NV, kept across a power cycle or hardware reset\n"
-+	   "              1: P, cleared by a power cycle or hardware reset\n"
-+	   "              2: NV-AWP, set again by a power cycle or hardware reset\n"
-+	   "    the key is that of RPMB region 0\n"
+-	clock_divisor = ns16550_calc_divisor(com_port, plat->clock, baudrate);
++	if (!ns16550_dw_setbrg(plat, baudrate, &clock_divisor))
++		clock_divisor = ns16550_calc_divisor(com_port, plat->clock,
++						     baudrate);
+ 
+ 	ns16550_setbrg(com_port, clock_divisor);
+ 
+@@ -519,6 +623,8 @@ int ns16550_serial_probe(struct udevice *dev)
+ 	com_port->plat = dev_get_plat(dev);
+ 	ns16550_init(com_port, -1);
+ 
++	ns16550_dw_detect_dlf(plat);
++
+ 	return 0;
+ }
+ 
+@@ -526,6 +632,7 @@ int ns16550_serial_probe(struct udevice *dev)
+ enum {
+ 	PORT_NS16550 = 0,
+ 	PORT_JZ4780,
++	PORT_DW,
+ };
  #endif
- );
-diff --git a/doc/usage/cmd/ufs.rst b/doc/usage/cmd/ufs.rst
-index 5050170d78b..64d31d7434e 100644
---- a/doc/usage/cmd/ufs.rst
-+++ b/doc/usage/cmd/ufs.rst
-@@ -20,12 +20,13 @@ Synopsis
-     ufs rpmb key <region> <key addr>
-     ufs rpmb read <region> <addr> <blk#> <cnt> [<key addr>]
-     ufs rpmb write <region> <addr> <blk#> <cnt> <key addr>
-+    ufs wp <lun> <en> <key addr> <type>
  
- Description
- -----------
+@@ -573,6 +680,9 @@ int ns16550_serial_of_to_plat(struct udevice *dev)
+ 	if (port_type == PORT_JZ4780)
+ 		plat->fcr |= UART_FCR_UME;
  
- The ufs command initializes UFS host controllers and configures the logical
--units and the RPMB regions of a UFS device.
-+units, the RPMB regions and the secure write protection of a UFS device.
- 
- All subcommands but init act on the first UFS device, which they initialize
- if that has not been done yet.
-@@ -40,10 +41,16 @@ attached to it, or all UFS host controllers if *dev* is not given. Run
- ufs list
- ~~~~~~~~
- 
--Print each enabled logical unit with its size and whether it is boot logical
--unit A or B, and each RPMB region with its size if the rpmb subcommands are
--built. Then print the capacity that no logical unit uses, and the size of an
--allocation unit.
-+Print each enabled logical unit with its size, whether it is boot logical
-+unit A or B and how it is write protected, and each RPMB region with its
-+size if the rpmb subcommands are built. Then print the capacity that no
-+logical unit uses, and the size of an allocation unit.
++	if (IS_ENABLED(CONFIG_NS16550_DW_DLF) && port_type == PORT_DW)
++		plat->flags |= NS16550_FLAG_DW;
 +
-+A logical unit is shown as write protected if its unit descriptor protects
-+it until the next power cycle (Power ON) or for good (Permanent) and the
-+device flag for that protection is set, or if it has secure write
-+protection. The latter is read over RPMB, and is not shown as long as RPMB
-+region 0 has no key.
- 
- ufs create
- ~~~~~~~~~~
-@@ -147,6 +154,26 @@ ufs rpmb write
- Write blocks of an RPMB region from memory. The arguments are those of
- ufs rpmb read, and the key is required.
- 
-+ufs wp
-+~~~~~~
-+
-+Set or clear the secure write protection of a whole logical unit. It is
-+written over RPMB, signed with the key of RPMB region 0.
-+
-+lun
-+    logical unit number
-+
-+en
-+    1 to protect the logical unit, 0 to clear its protection
-+
-+key addr
-+    address of the 32-byte key of RPMB region 0, hexadecimal
-+
-+type
-+    0 for NV, which is kept across a power cycle or hardware reset;
-+    1 for P, which a power cycle or hardware reset clears;
-+    2 for NV-AWP, which a power cycle or hardware reset sets again
-+
- Example
- -------
- 
-@@ -212,7 +239,7 @@ region at 0x64100000:
- Configuration
- -------------
- 
--The ufs command is only available if CONFIG_CMD_UFS=y, and its rpmb
-+The ufs command is only available if CONFIG_CMD_UFS=y, and its rpmb and wp
- subcommands if CONFIG_CMD_UFS_RPMB=y.
- 
- Return value
-diff --git a/drivers/ufs/Kconfig b/drivers/ufs/Kconfig
-index 128176dabb2..9c15c638078 100644
---- a/drivers/ufs/Kconfig
-+++ b/drivers/ufs/Kconfig
-@@ -99,8 +99,9 @@ config UFS_RPMB
- 	help
- 	  RPMB (Replay Protected Memory Block) support for UFS devices: the
- 	  transport of RPMB frames over SCSI SECURITY PROTOCOL IN/OUT, the
--	  configuration of the RPMB regions, and authenticated access to
--	  them with a key that U-Boot is given.
-+	  configuration of the RPMB regions, authenticated access to them
-+	  with a key that U-Boot is given, and the secure write protection
-+	  of logical units.
- 
- config SUPPORT_UFS_RPMB
- 	bool "Enable UFS RPMB (Replay Protected Memory Block) support"
-diff --git a/drivers/ufs/ufs-rpmb.c b/drivers/ufs/ufs-rpmb.c
-index 822863b8e77..ab5c2fc12e5 100644
---- a/drivers/ufs/ufs-rpmb.c
-+++ b/drivers/ufs/ufs-rpmb.c
-@@ -11,6 +11,7 @@
- #include <asm/cache.h>
- #include <asm/unaligned.h>
- #include <dm/device_compat.h>
-+#include <linux/bitfield.h>
- #include <linux/bitops.h>
- #include <linux/errno.h>
- #include <linux/string.h>
-@@ -23,6 +24,8 @@
- #define RPMB_REQ_WRITE_DATA	3
- #define RPMB_REQ_READ_DATA	4
- #define RPMB_REQ_STATUS		5
-+#define RPMB_REQ_SEC_WP_WRITE	6
-+#define RPMB_REQ_SEC_WP_READ	7
- 
- #define RPMB_FRAME_SIZE		512
- #define RPMB_FRAME_REQ_OFFSET	510
-@@ -71,6 +74,24 @@ struct ufs_rpmb_frame {
- #define RPMB_MAC_LEN	(sizeof(struct ufs_rpmb_frame) - \
- 			 offsetof(struct ufs_rpmb_frame, data))
- 
-+/*
-+ * The secure write protect configuration block of a logical unit, in the
-+ * data of a frame: the logical unit, the length of the entries and, from
-+ * byte 16, up to four entries of 16 bytes. Only the first entry is used,
-+ * with a block address and a block count of 0, which the device takes as
-+ * the whole logical unit.
-+ */
-+#define SEC_WP_LUN			0
-+#define SEC_WP_DATA_LEN			1
-+#define SEC_WP_ENTRY			16
-+#define SEC_WP_ENTRY_LEN		16
-+#define SEC_WP_ENTRY_WPF		BIT(0)
-+#define SEC_WP_ENTRY_WPT		GENMASK(2, 1)
-+#define SEC_WP_TYPE_MAX			2
-+
-+/* The configuration blocks are reached through RPMB region 0, with its key */
-+#define SEC_WP_REGION			0
-+
- static u8 ufs_rpmb_sense_key(const struct scsi_cmd *pccb)
- {
- 	const u8 *sense = pccb->sense_buf;
-@@ -194,6 +215,7 @@ int ufs_rpmb_route_frames(struct udevice *scsi_dev, unsigned int region,
- 
- 	switch (request) {
- 	case RPMB_REQ_KEY:
-+	case RPMB_REQ_SEC_WP_WRITE:
- 	case RPMB_REQ_WRITE_DATA: {
- 		u8 status_frame[RPMB_FRAME_SIZE];
- 
-@@ -214,6 +236,7 @@ int ufs_rpmb_route_frames(struct udevice *scsi_dev, unsigned int region,
- 		return ufs_rpmb_recv(scsi_dev, region, rsp, 1);
- 	}
- 	case RPMB_REQ_WCOUNTER:
-+	case RPMB_REQ_SEC_WP_READ:
- 	case RPMB_REQ_READ_DATA:
- 		ret = ufs_rpmb_send(scsi_dev, region, req, 1);
- 		if (ret)
-@@ -763,3 +786,72 @@ int ufs_rpmb_set_key(struct udevice *ufs_dev, unsigned int region,
- 
  	return 0;
  }
-+
-+int ufs_rpmb_get_secure_wp(struct udevice *ufs_dev, unsigned int lun,
-+			   bool *enabled, unsigned int *type)
-+{
-+	ALLOC_CACHE_ALIGN_BUFFER(struct ufs_rpmb_frame, frame, 1);
-+	struct udevice *scsi_dev;
-+	u16 result;
-+	int ret;
-+
-+	ret = device_get_child(ufs_dev, 0, &scsi_dev);
-+	if (ret)
-+		return ret;
-+
-+	memset(frame, 0, sizeof(*frame));
-+	frame->data[SEC_WP_LUN] = lun;
-+	frame->block_count = cpu_to_be16(1);
-+	frame->request = cpu_to_be16(RPMB_REQ_SEC_WP_READ);
-+
-+	ret = ufs_rpmb_request(scsi_dev, SEC_WP_REGION, frame, &result);
-+	if (ret)
-+		return ret;
-+	if (result)
-+		return result == RPMB_RES_NO_AUTH_KEY ? -ENOKEY : -EIO;
-+
-+	*enabled = frame->data[SEC_WP_ENTRY] & SEC_WP_ENTRY_WPF;
-+	*type = FIELD_GET(SEC_WP_ENTRY_WPT, frame->data[SEC_WP_ENTRY]);
-+
-+	return 0;
-+}
-+
-+int ufs_rpmb_set_secure_wp(struct udevice *ufs_dev, unsigned int lun,
-+			   bool enable, unsigned int type, const u8 *key)
-+{
-+	ALLOC_CACHE_ALIGN_BUFFER(struct ufs_rpmb_frame, frame, 1);
-+	struct udevice *scsi_dev;
-+	__be32 counter;
-+	u16 result;
-+	int ret;
-+
-+	if (lun > U8_MAX || type > SEC_WP_TYPE_MAX || !key)
-+		return -EINVAL;
-+
-+	ret = device_get_child(ufs_dev, 0, &scsi_dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = ufs_rpmb_get_counter(ufs_dev, scsi_dev, SEC_WP_REGION, frame,
-+				   &counter);
-+	if (ret)
-+		return ret;
-+
-+	memset(frame, 0, sizeof(*frame));
-+	frame->data[SEC_WP_LUN] = lun;
-+	frame->data[SEC_WP_DATA_LEN] = SEC_WP_ENTRY_LEN;
-+	frame->data[SEC_WP_ENTRY] = FIELD_PREP(SEC_WP_ENTRY_WPT, type) |
-+				    (enable ? SEC_WP_ENTRY_WPF : 0);
-+	frame->write_counter = counter;
-+	frame->block_count = cpu_to_be16(1);
-+	frame->request = cpu_to_be16(RPMB_REQ_SEC_WP_WRITE);
-+	sha256_hmac(key, RPMB_KEY_SIZE, frame->data, RPMB_MAC_LEN, frame->mac);
-+
-+	ret = ufs_rpmb_request(scsi_dev, SEC_WP_REGION, frame, &result);
-+	ret = ufs_rpmb_status(ufs_dev, ret, result);
-+	if (ret)
-+		dev_err(ufs_dev, "Config LUN %u Write Protect failed %d\n",
-+			lun, result ? result : ret);
-+
-+	return ret;
-+}
-diff --git a/drivers/ufs/ufs-uclass.c b/drivers/ufs/ufs-uclass.c
-index fc5db48f3f7..dfbe6167ec2 100644
---- a/drivers/ufs/ufs-uclass.c
-+++ b/drivers/ufs/ufs-uclass.c
-@@ -2207,9 +2207,36 @@ static int ufs_read_geometry(struct ufs_hba *hba, struct ufs_geometry *geo)
- 	return 0;
- }
- 
-+/*
-+ * A logical unit is write protected through bLUWriteProtect of its unit
-+ * descriptor, which acts only while the flag for that kind of protection is
-+ * set, or else through its secure write protect configuration block.
-+ */
-+static void ufs_print_lu_wp(struct udevice *ufs_dev, unsigned int lun, u8 wp,
-+			    bool power_on_wp_en, bool perm_wp_en,
-+			    const char *sep)
-+{
-+	static const char * const sec_wp[] = {
-+		"NV-type", "P-type", "NV-AWP-type"
-+	};
-+	unsigned int type;
-+	bool enabled;
-+
-+	if (wp == UFS_LU_POWER_ON_WP && power_on_wp_en) {
-+		printf("%sWrite Protect[Power ON]", sep);
-+	} else if (wp == UFS_LU_PERM_WP && perm_wp_en) {
-+		printf("%sWrite Protect[Permanent]", sep);
-+	} else if (wp == UFS_LU_NO_WP && IS_ENABLED(CONFIG_UFS_RPMB) &&
-+		   !ufs_rpmb_get_secure_wp(ufs_dev, lun, &enabled, &type) &&
-+		   enabled && type < ARRAY_SIZE(sec_wp)) {
-+		printf("%sSecure Write Protect[%s]", sep, sec_wp[type]);
-+	}
-+}
-+
- int ufs_list_lus(struct udevice *ufs_dev)
- {
- 	struct ufs_hba *hba = dev_get_uclass_priv(ufs_dev);
-+	bool power_on_wp_en, perm_wp_en;
- 	struct ufs_geometry geo;
- 	unsigned int lun;
- 	u64 unused;
-@@ -2219,6 +2246,16 @@ int ufs_list_lus(struct udevice *ufs_dev)
- 	if (ret)
- 		return ret;
- 
-+	ret = ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_READ_FLAG,
-+				      QUERY_FLAG_IDN_PWR_ON_WPE,
-+				      &power_on_wp_en);
-+	if (!ret)
-+		ret = ufshcd_query_flag_retry(hba, UPIU_QUERY_OPCODE_READ_FLAG,
-+					      QUERY_FLAG_IDN_PERMANENT_WPE,
-+					      &perm_wp_en);
-+	if (ret)
-+		return ufs_query_errno(ret);
-+
- 	unused = geo.raw_capacity;
- 
- 	printf("LUN  | Size (MB) | Attributes\n");
-@@ -2226,6 +2263,7 @@ int ufs_list_lus(struct udevice *ufs_dev)
- 
- 	for (lun = 0; lun < geo.max_luns; lun++) {
- 		u8 desc[QUERY_DESC_UNIT_DEF_SIZE] = { };
-+		const char *sep = " ";
- 		u8 blk_shift;
- 		u64 size;
- 
-@@ -2246,9 +2284,13 @@ int ufs_list_lus(struct udevice *ufs_dev)
- 		       << blk_shift;
- 
- 		printf("%02u   | %8llu  |", lun, size >> 20);
--		if (desc[UNIT_DESC_PARAM_BOOT_LUN_ID])
--			printf(" Boot LU %c",
-+		if (desc[UNIT_DESC_PARAM_BOOT_LUN_ID]) {
-+			printf("%sBoot LU %c", sep,
- 			       desc[UNIT_DESC_PARAM_BOOT_LUN_ID] == 1 ? 'A' : 'B');
-+			sep = ", ";
-+		}
-+		ufs_print_lu_wp(ufs_dev, lun, desc[UNIT_DESC_PARAM_LU_WR_PROTECT],
-+				power_on_wp_en, perm_wp_en, sep);
- 		printf("\n");
- 
- 		unused -= min(unused, size);
-diff --git a/drivers/ufs/ufs.h b/drivers/ufs/ufs.h
-index 9d421f65e79..2bf3e4a9398 100644
---- a/drivers/ufs/ufs.h
-+++ b/drivers/ufs/ufs.h
-@@ -420,6 +420,13 @@ enum unit_desc_param {
- 	UNIT_DESC_PARAM_LARGE_UNIT_SIZE_M1	= 0x22,
+ #endif
+@@ -598,7 +708,7 @@ static const struct udevice_id ns16550_serial_ids[] = {
+ 	{ .compatible = "ns16550a",		.data = PORT_NS16550 },
+ 	{ .compatible = "ingenic,jz4780-uart",	.data = PORT_JZ4780  },
+ 	{ .compatible = "nvidia,tegra20-uart",	.data = PORT_NS16550 },
+-	{ .compatible = "snps,dw-apb-uart",	.data = PORT_NS16550 },
++	{ .compatible = "snps,dw-apb-uart",	.data = PORT_DW },
+ 	{ .compatible = "intel,xscale-uart",	.data = PORT_NS16550 },
+ 	{}
+ };
+diff --git a/include/ns16550.h b/include/ns16550.h
+index 5d9ff105411..4352b67a8e2 100644
+--- a/include/ns16550.h
++++ b/include/ns16550.h
+@@ -53,6 +53,7 @@ enum ns16550_flags {
+ 	NS16550_FLAG_IO		= 1 << 0, /* Use I/O access (else mem-mapped) */
+ 	NS16550_FLAG_ENDIAN	= 1 << 1, /* Use out_le/be_32() */
+ 	NS16550_FLAG_BE		= 1 << 2, /* Big-endian access (else little) */
++	NS16550_FLAG_DW		= 1 << 3, /* Synopsys DesignWare APB UART */
  };
  
-+/* bLUWriteProtect of a unit descriptor */
-+enum ufs_lu_wp_type {
-+	UFS_LU_NO_WP		= 0x00,
-+	UFS_LU_POWER_ON_WP	= 0x01,
-+	UFS_LU_PERM_WP		= 0x02,
-+};
-+
- /* Geometry descriptor parameters offsets in bytes */
- enum geometry_desc_param {
- 	GEOMETRY_DESC_PARAM_LEN			= 0x0,
-@@ -891,6 +898,9 @@ int ufshcd_write_desc(struct ufs_hba *hba, enum desc_idn desc_id,
- 
- int ufs_rpmb_list_regions(struct ufs_hba *hba);
- 
-+int ufs_rpmb_get_secure_wp(struct udevice *ufs_dev, unsigned int lun,
-+			   bool *enabled, unsigned int *type);
-+
- /* The query functions return an errno or the response code of the device */
- static inline int ufs_query_errno(int ret)
- {
-diff --git a/include/ufs.h b/include/ufs.h
-index b478bb2af52..df4508a9e62 100644
---- a/include/ufs.h
-+++ b/include/ufs.h
-@@ -25,9 +25,10 @@ int ufs_probe_dev(int index);
-  *
-  * @ufs_dev: UFS device, probed
-  *
-- * Prints each enabled logical unit with its size and whether it is boot
-- * logical unit A or B, then the RPMB regions if RPMB support is built, the
-- * capacity that no logical unit uses and the size of an allocation unit.
-+ * Prints each enabled logical unit with its size, whether it is boot logical
-+ * unit A or B and how it is write protected, then the RPMB regions if RPMB
-+ * support is built, the capacity that no logical unit uses and the size of
-+ * an allocation unit.
-  *
-  * Return: 0 if OK, -ve on error
+ /**
+@@ -65,6 +66,8 @@ enum ns16550_flags {
+  * @reg_offset:		Offset to start of registers (normally 0)
+  * @clock:		UART base clock speed in Hz
+  * @fcr:		Offset of FCR register (normally UART_FCR_DEFVAL)
++ * @dlf_size:		Width of the DesignWare fractional divisor in bits, as
++ *			detected at probe (0 if none); with NS16550_DW_DLF
+  * @flags:		A few flags (enum ns16550_flags)
+  * @bdf:		PCI slot/function (pci_dev_t)
   */
-@@ -155,4 +156,24 @@ int ufs_rpmb_write(struct udevice *ufs_dev, unsigned int region,
- int ufs_rpmb_set_key(struct udevice *ufs_dev, unsigned int region,
- 		     const u8 *key);
- 
-+/**
-+ * ufs_rpmb_set_secure_wp() - set or clear the secure write protection of a
-+ * logical unit of a UFS device
-+ *
-+ * @ufs_dev: UFS device, probed
-+ * @lun: logical unit number
-+ * @enable: true to protect the whole logical unit, false to clear its
-+ *	    protection
-+ * @type: 0 for NV, which is kept across power cycles and hardware resets;
-+ *	  1 for P, which they clear; 2 for NV-AWP, which they set again
-+ * @key: authentication key of RPMB region 0, 32 bytes
-+ *
-+ * Writes the secure write protect configuration block of the logical unit
-+ * over RPMB.
-+ *
-+ * Return: 0 if OK, -ENOKEY if RPMB region 0 has no key, other -ve on error
-+ */
-+int ufs_rpmb_set_secure_wp(struct udevice *ufs_dev, unsigned int lun,
-+			   bool enable, unsigned int type, const u8 *key);
-+
- #endif
+@@ -76,6 +79,9 @@ struct ns16550_plat {
+ 	int reg_offset;
+ 	int clock;
+ 	u32 fcr;
++#if IS_ENABLED(CONFIG_NS16550_DW_DLF)
++	u32 dlf_size;
++#endif
+ 	int flags;
+ #if defined(CONFIG_PCI) && defined(CONFIG_SPL)
+ 	int bdf;
 -- 
 2.43.0
 
