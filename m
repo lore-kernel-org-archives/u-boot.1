@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B58E606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 10:46:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850C8606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 10:46:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WKik1jiQ;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=LdH3ElWg
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=hI7D2Cqq;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jJQ5V3Vg
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 76B9D60648;
-	Sun, 20 Dec 2026 10:46:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4C5BA406A5;
+	Sun, 20 Dec 2026 10:46:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MW63rpKYkj9C; Sun, 20 Dec 2026 10:46:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 9B6146063A
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797763613;
-	b=cVpPrdAjQj4yF9hZf/yf0gH+vZC2LPX8LWt/vgg3uNXUyWXSv2eFpnyXyVLJVzxy88tE
-	 vVOKYQnscDHWU1duliS8I9bJZlnQ56P4sqlElKSSx7bNOXSoqQOixdTY4hP0dfGTR9Wsm
-	 e1zYdf/wgjmgSzVhQm3b7i6lEf3T8V8+8Ac1AFny+MVXjQOqQkNMslzRy0rwvscJxYACI
-	 jLLqrrB0ianDmzpsh992KWtos9c6vBND+4pspk7ctqn+Q1I85sFrj0a1vaLhHSY1olbvy
-	 0kwOrJu95t3mrdLn0YJeNV5/VdU/rtwyhRg/eF+cTyERETYMWaN9hXb9tbvhdRKTZ0A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id o4lG8XYeR_BT; Sun, 20 Dec 2026 10:46:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 89E53406AC
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797763617;
+	b=QN3hT0rKSC+guvai9bvbXIEV3h39myA3qf85Spm0QQMdOU7G71kzo3c0EkQXHlGp9lfA
+	 fzd/11AmMMthpSj9vTw8GTXi+I7yj7LIEWJGQPQqMTwomny9iOV60uKnHJWCZCySudFNZ
+	 SF+b2Tq5POdUeCRxJP4ZLwbLL6yi7mBHMOXgvxXAl35urIfDE8B+4uLzh1w9vABER6JD3
+	 OrEvJ2QjShDhccv7LTY8ngSQhv5Z4nVvTnc+b+KZOTwBa40ZFkAI7IL0os2ErujxYiTHF
+	 gv3fZcPPcRgMdz01M8K76XehRYb33fd9lWHJco3tAp6DdkyGvSvs6FUPsAos0qY9Kfw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797763613;
+	c=relaxed/relaxed; t=1797763617;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,112 +32,115 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=F02DcoqZfXMUmStHPNYuCm0NA7Fl6ZjwIwRdpBekQsA=;
-	b=Tnw3TUKtGU7XadxeKRPicCS71ol/sqZ9IiaaYvzC8YZnwjz4ccWPeuTXFK/U+OGECo6p
-	 VSRP6IY96tRnNLzJniDWyzuDHNqIAYolI3DUVkYUlTRhNhD5bX/1qhW6UsUG2eUIXpwfv
-	 xneLU4Pk96ZvNv5OhFckXj2L1AcWYBu6l0BtXmdZKNmqf9LJU16/OgYDpjimQ5W56hDXs
-	 HOKA6KbmlZpeZi6Uoz932h5uTCB2DG1ivUsd/6l7r1FR3jFQ1rFKzOxQkOljod9x+2GcY
-	 apqFUTpOFD8srhbIB+xw9RYBfEMoYauDM67QK8afgn4rp7KFy23GbTDlIdbDLyxEFRg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=MHkb4nHZ6okJ07vZZ3EJrYC6WL3OtKXJnfIQDU85rv8=;
+	b=l9tJN7tPmHn5a/+GrzzhXkaf9QpO0KbqlwZeNZnzzjlGQdNx0+LeATPomfwiy8ngKVPE
+	 aTMF6JmfxP3mmZme1PHLVrYSObkZ3VYJtcuuKYCaVS7caX8onoEadEjUxr9vko0HowQA1
+	 bDemYAME7rFznySteqmFswqltQJIWJIzOjHn8hUUsuEgGFh5qCjffL4dBb/Uh3UAl0Iaa
+	 poJEuMU6NA49YkiXWOBvlOyLJk+M+nR9l3IrP4Uv1U3P2PJeTeCmLYQUpf7vDlCojKztV
+	 SlQqOrnccz+8l/xJRjzi4GWBKxlX4asZfrFJKlV0yB/lNgOLg5GC+RfkHqf/4SYHErw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=wkennington.com;
+	dkim=pass header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=jJQ5V3Vg;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797763613;
-	bh=F02DcoqZfXMUmStHPNYuCm0NA7Fl6ZjwIwRdpBekQsA=;
+	d=lists.u-boot-project.org; s=default; t=1797763617;
+	bh=MHkb4nHZ6okJ07vZZ3EJrYC6WL3OtKXJnfIQDU85rv8=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=WKik1jiQN3p17tfIz5k5UPjmzb3vPk1D23rp9CKKJ9Apy/LSPxuQcy6zKCYaVCEEm
-	 0dfxWMCm2U1xl6P6stBKF/1oxntgciSCnEPEr9mlGIvoZsFBcbOdWnfUOGqQUIY93p
-	 R5VbjKF4OdA326nLaW4bidEU881gDxPU7PcGuuPa6GbY2yUuHjmq7JecfO0y8uaxYS
-	 dDjJYXEQdzHQiv9WFy3bHLbePafuiGH/1c1O4NvwWtNgsflZ5a+M8aytkh3dqGiCUb
-	 HEVEUglyKTYRSI1Deg7EkHdsyx0DV4z7Yb/X7siYvuQ9QGIL4+lmrS4ZRasUE2uDFq
-	 uN32nQsLnOygA==
+	b=hI7D2CqqmiHYjJNvo0EBABzKeIdGRvYDo3Qib7VM0Dxr7myhxpqURJ9j8OnW3//mI
+	 T6IC6oim5ZZ9BiIbG57LyMQUti3ydOYeanlJN/76Zfgz15oc/WoEl8JrZ+oDNafY3D
+	 FK9WpkoisG3FoEVopd0lM9kkxWDKdvk2uXG057Z6QUciAelbqk1/oWVEBsnHsZlWCU
+	 oy9ZbJ9vASNS6qvlNznzoPSZYTjk93aIK832e8d92kixDmdIrWq5hykmRn8jlV9F4x
+	 Wmfacu4A2hwDzfXV13wk2+ppFdfHt2OfP1FROVcfNr1S4vkpXlIQ3Qjk7dD+yJmChV
+	 34oHeuxs4YJdg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9B6146063A;
-	Sun, 20 Dec 2026 10:46:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 09D2B30A
+	by smtp4.osuosl.org (Postfix) with ESMTP id 89E53406AC;
+	Sun, 20 Dec 2026 10:46:57 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id A5F962A8
  for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 10:46:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id E3B8380D56
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 10:46:51 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id A28EC406AC
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 10:46:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kMaZbfbAocsX for <u-boot@lists.u-boot-project.org>;
- Sun, 20 Dec 2026 10:46:51 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3760180D45
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::52e"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4Z8JjDPEGLqM for <u-boot@lists.u-boot-project.org>;
+ Sun, 20 Dec 2026 10:46:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org DCA9F406A5
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::102e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::52e; helo=mail-pg1-x52e.google.com;
+ client-ip=2607:f8b0:4864:20::102e; helo=mail-pj1-x102e.google.com;
  envelope-from=william@wkennington.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=wkennington.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=wkennington.com header.i=@wkennington.com
- header.a=rsa-sha256 header.s=google header.b=LdH3ElWg
-Received: from mail-pg1-x52e.google.com (mail-pg1-x52e.google.com
- [IPv6:2607:f8b0:4864:20::52e])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 3760180D45
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 10:46:50 +0000 (UTC)
-Received: by mail-pg1-x52e.google.com with SMTP id
- 41be03b00d2f7-ce146f2b8f9so1578009a12.2
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 02:46:50 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=jJQ5V3Vg
+Received: from mail-pj1-x102e.google.com (mail-pj1-x102e.google.com
+ [IPv6:2607:f8b0:4864:20::102e])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id DCA9F406A5
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 10:46:51 +0000 (UTC)
+Received: by mail-pj1-x102e.google.com with SMTP id
+ 98e67ed59e1d1-3b501791bb5so1510703a91.1
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 02:46:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=wkennington.com; s=google; t=1797763610; x=1798368410;
+ d=wkennington.com; s=google; t=1797763611; x=1798368411;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=F02DcoqZfXMUmStHPNYuCm0NA7Fl6ZjwIwRdpBekQsA=;
- b=LdH3ElWgeFToU1QpFhmNJDJ2AsIOrd8g80zYDQ7fe+6vS9/Hluu0xzztlaGV6TxpSi
- 7Q94pQ51A+RHPiivqFRA8kGFjv1oumaBSNxZ4m2x713vlW/UXw3CPmhmKzI3EGc6exLP
- bMOI0NmK00YnEJu7ZBig22xUQ13rYhXpfhntGgUUwjVbiEbbe9X6J7U+2YqVkHBAF8+y
- HGhp3F4K/HyWlkL5xa1cdB/8UetUvojn+vuClEnmSdSppFNSePPCDrCFVxaaRLuc83D+
- CtZKdDrZa2pC+UmrAzDJTZaRhHgtUhWaghyuxtlqy2eFAxBHnoU96CH1BFiqrey+4oZB
- JtjQ==
+ bh=MHkb4nHZ6okJ07vZZ3EJrYC6WL3OtKXJnfIQDU85rv8=;
+ b=jJQ5V3VgaMOKYmL4jQ+ZEthzIYqDoNIs3A5Ghd9TKxA8/LwO397FR20XH5KQru3avZ
+ K0daXH7KdwiFWOgL7UYOCi07TIttRd+gFG4/eeND8U7iIWGa9Qp7nTHu3CQgOoxHI9R1
+ RX1IuX33+Gge+Eicsd4TrIYRkzwDWKNvdTA0L6i7xF+MHRnLzUPeqtlpjGpjJbLWy/PE
+ x04rwSm/60oa9VRziBVL8mn6/BO6v4m3x4l7qgWp26Z3jzD46new+wk46HIyzMpjPPld
+ c53azcCCHAAyTbc1LK6HScXS11htvrsKMTVWXW0OpHKIt5P8E7P0cPk1ECeGqhw4jIZr
+ qBAQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797763610; x=1798368410;
+ d=1e100.net; s=20260707; t=1797763611; x=1798368411;
  h=content-transfer-encoding:mime-version:message-id:date:subject:cc
  :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=F02DcoqZfXMUmStHPNYuCm0NA7Fl6ZjwIwRdpBekQsA=;
- b=PVVdJuOT/JMycUJyr60u6fLOR+B5iVMn5DxYTBaGkKE8/803PCpmCxev9y7Wvk4b6Z
- bv37ognNkeyClbAA8VPyXuekzP6fisCKxn8OTeKQ0ZFGmve92oIPUQEdpztISIE4/bbP
- v7h2GgtI4JAQoPq8IG1OXbAHoKpJp98TQcckxHSzEMg7updLe3/t6f/R5uK/OnZExAR/
- dgjQVUZP+//yrGDOLoZKjSf880/+GT7jbfqm5PPbDoPV2oGnO7x29IqxYtPE7ecAwVmI
- U69MKiTMBi+SVkTEFcxQUcjxtmpl18cArcePhj1MiTHoFT4V2GDatJ9d2U0Y/dUdcbfL
- NI9g==
+ bh=MHkb4nHZ6okJ07vZZ3EJrYC6WL3OtKXJnfIQDU85rv8=;
+ b=Y8pml+s03O7a2JjHIeLJKqB2gofRVnVbDpMmPSmp7eF5FK5TB/08RMnjYkcrAxSWmp
+ U5X7xusk45+O3ObuAd6oQqyGF/V7Ne9MT9cXIpebT+PQ2dQ1NS8aBNmZUOqHMIfOzmOK
+ geKQ2d8kHIsqkphWrpczUG8B78DdQXbq767HetHR6GXCzaZYxGLjMuedyNlrDfVR8VPa
+ MJUV8f6ChPie+GAOUHOD6BfWinxHsJmgI/WkpFvrdyKGo70LIohN8O4tKSZ7K6hene0V
+ vsntsNl31Dpj4zrOjVPnTgoREVn3wI7MufgXQ0hV8ujnP9JQJZR2J9adjTglyMNUCN7J
+ gpWQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFnkQ8ZC8hXfo+me0IMcq/XxCjdFr1Pj7BNT6TXigYM/+TDGI7T1tthUaH0i/Axi4bn4crs3B8=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEpbDr03drBULzJ3ZuBB+ZwUoVXmfRo3/nBzB8sTjSPwDOXZCqg
- c08bwdhZzZsajWiyMOwzpAC0rJx4sbO5jRVYLcC2mn2f4TaUhm5giQACxv26WlJwEjU=
-X-Gm-Gg: AZFdTZdmp1/LOV0kvNpu2WbaiJqnu1TpSvQvar0yoNvd8RHVnlQZ1Wc1wXH5Lhg/ing
- BNW+jdWdq8jnD9XZi5ZvS/EK2/dmqECAfk4cTpOt4vV3nlSkPXK33pZTRhGqiO5tfghd3KOHrAd
- jUfDcEPN12x3F/4eyOYwOIgRxivrXXCvwWZfGWhZ1c27YHM70Ymkb+yH3XQ9PXmvznb60bt8QJ+
- EXHtuMMThIxTzLlvSN5uxRgEo755A9pYu3bSsb8+YOz7Z6YwuxnSntKn6foue//pU4KiqQZxMJQ
- w1/cKTj0d/9+HideHXEXobdzm5TzMPC71jH6Whpghe+gjO5bDKGdTI8EZolwBOE9WyWCPxvENin
- v/B5+vulbxdq2APE1dZodwSPjzDq8reg8oNFwxFO2roMHk1LKC8RU2wvx0jYtzTL6CfCjsSRD5/
- QhJjamfeaJq2InY19vX7iCnZt83d9rWc78xLJNM0Cvrm+/C5Ej9b15SAh6si/2RFJWncMSR/07I
- dQvrtoMgqdRVj+wOfieaqXQn8pNtDJbd2EUCVFMyBow8kProB/eFYaM3ggxEfNnPPSIcsc2zeVc
- 9L3++A0cDVLO/pvcLim5S+XGSQvN6m4kiDmJVeHTbvxYSkMzLKTHWHQ9HtcR6Dkbat0fTfgvxzs
- YoUkR8wxO6zOE9a8WkbCzWYRHNqwXjob0ZJ0=
-X-Received: by 2002:a05:6a00:a25c:b0:8e0:6d07:f113 with SMTP id
- d2e1a72fcca58-8f24610fc52mr3065137b3a.56.1797763610028; 
+ AL+hErFEsHb8GHxw8carDyb40nLbMpSM1kB+nJmz6esr27ryE6xlWgdf5kA4n+B3IaMi9E9XxVefaaE=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFyQRDL/bXiIbTIP/fVRQsf7rsEza0LQS8VS+YyLLWbmRRleGVQ
+ 7E87aOhWEWKjj5ZUUjNKyyR1+eNPcTmz3SALhMr9rY6S1yxo9vLi3z3/K2ZCcNBehJs=
+X-Gm-Gg: AZFdTZcQ71y45Hdj1P8J9WxC70cgL5aLTixWmbpJ8hJL/Kn0xtcG2fhBDsaaCvgZehp
+ kEIgI009HFuJcE1GV9Z6prQ0NbZuwkN0CKalOybRdgD8YNOiY5m4K3lESFtfHO5ODp5FQqbAhvb
+ Qi/A+2xtBkTgu3Zt71GLNZOdvSn+3+jfsvwB+8+04m36vHrS2p7qsdfjLSRUjYYoQh8GHwse6kg
+ CBdKadmTh3OPcVm+5QkWHe1+NtvPkgRNin+uUA12ZqgGk7BcqyaGqe2lGVTQoxx+esH2O9IV7v2
+ L1LdQIr3pADTfg8vaUcWIuxfJCTe9VAjCLPNCTmID0Qo+mfBd2DsWAvdh5QPtng7Q2IgbWZsos7
+ Ea10VCLT9iTmMxG6UERwMEB5Yu8353OxXznah59kxKi7dqpZPqHBAkcT8vVyHiYG6t4LbQViEGg
+ eXT/M2Z55GngS0z7r7EFozX5URyNI/1f5PN9vLEdjuun/+nW4MEPUvCWSWZnBbeI9g2UQ967cqP
+ M5LWv/Pc+Jvc5SEuctoYwsUw4rcXuNJrAndM4SSj0+2VS26QDVIYdyzsxeucFckTBv83ZFWzL3/
+ 5xXbj0w5F4f4w7d9fTKY8rrO88sg2oKcfyryn+EhbCaAXs0NupuIIbmiSddlqGIS1DIPN2m0wZ5
+ Wz6kC5xcuBU1Wd1Isxtqr4+7mMNI8n88ikUrnJeJmTAY5Lqcn6VgoMzJL
+X-Received: by 2002:a17:90b:55c8:b0:3b1:4018:bfdd with SMTP id
+ 98e67ed59e1d1-3b9b3891a17mr2508699a91.7.1797763610944; 
  Sun, 20 Dec 2026 02:46:50 -0800 (PST)
 Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com.
  [34.82.163.115]) by smtp.gmail.com with ESMTPSA id
- d2e1a72fcca58-8f24626bad5sm2897981b3a.33.2026.12.20.02.46.49
+ 98e67ed59e1d1-3b98db38120sm6492402a91.3.2026.12.20.02.46.50
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 02:46:49 -0800 (PST)
+ Sun, 20 Dec 2026 02:46:50 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-To: Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Cc: Jim Liu <JJLIU0@nuvoton.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Bart Van Assche <bvanassche@acm.org>, u-boot@lists.u-boot-project.org
-Subject: [PATCH] arm: npcm7xx: enable Cortex-A9 errata 794072 and 845369
-Date: Sun, 20 Dec 2026 10:46:49 +0000
-Message-ID: <20261220104649.884128-1-william@wkennington.com>
+To: Stefan Roese <stefan.roese@mailbox.org>,
+	Tom Rini <trini@konsulko.com>
+Cc: Stanley Chu <yschu@nuvoton.com>, Jim Liu <JJLIU0@nuvoton.com>,
+ Tomer Maimon <tmaimon77@gmail.com>, u-boot@lists.u-boot-project.org
+Subject: [PATCH] watchdog: npcm: restore WTCLK/WTIS timeout selection on
+ NPCM7xx
+Date: Sun, 20 Dec 2026 10:46:50 +0000
+Message-ID: <20261220104650.884260-1-william@wkennington.com>
 X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -158,41 +161,70 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Select ARM_ERRATA_794072 and ARM_ERRATA_845369 for ARCH_NPCM7xx so
-cpu_init_cp15 sets bits 4 and 22 in the Cortex-A9 CP15 diagnostic
-control register (c15, c0, 1) on CPU 0 before enabling caches and the
-MMU:
+Commit f74beb8dcf32 ("watchdog: npcm: Support more timeout value")
+replaced the discrete WTCLK/WTIS timeout table with a formula writing
+WTCR bits [23:16] (the NPCM8xx prescale field) alongside WTCLK=2,
+WTIS=0 (0x800).
 
-- Erratum 794072 (bit 4, all Cortex-A9 revisions): prevent a tight DMB
-  loop from starving broadcast CP15 maintenance operations on another
-  core.
-- Erratum 845369 (bit 22, all Cortex-A9 revisions): disable transitions
-  into streaming (read-allocate) mode that can corrupt or lose writes
-  under SMP cache-line migration.
+NPCM7xx does not implement WTCR bits [23:16], so those upper bits are
+ignored and any requested timeout under 343552 ms (including U-Boot's
+default 60 s timeout) silently collapses to 1.34 s. With
+CONFIG_WATCHDOG_AUTOSTART enabled on poleg_evb, this causes spurious
+watchdog resets during normal boot and SPI flash reads.
 
-Match i.MX6 (which also uses Cortex-A9 and selects both options) so
-NPCM7xx Cortex-A9 r4p1 CPUs boot with both workarounds enabled on
-CPU 0. Adapted from Bart Van Assche's patch for the Nuvoton downstream
-tree.
+Match nuvoton,npcm845-wdt and nuvoton,npcm750-wdt separately so
+NPCM8xx keeps the prescale calculation while NPCM7xx uses the
+WTCLK/WTIS interval table.
 
+Fixes: f74beb8dcf32 ("watchdog: npcm: Support more timeout value")
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- arch/arm/mach-npcm/Kconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/watchdog/npcm_wdt.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/mach-npcm/Kconfig b/arch/arm/mach-npcm/Kconfig
-index 24bd2ad423f..66da4a2659c 100644
---- a/arch/arm/mach-npcm/Kconfig
-+++ b/arch/arm/mach-npcm/Kconfig
-@@ -15,6 +15,8 @@ config ARCH_NPCM7xx
- 	select CPU_V7A
- 	select OF_CONTROL
- 	select DM
-+	select ARM_ERRATA_794072
-+	select ARM_ERRATA_845369
- 	help
- 	  General support for NPCM7xx BMC (Poleg).
- 	  Nuvoton NPCM7xx BMC is based on the Cortex A9.
+diff --git a/drivers/watchdog/npcm_wdt.c b/drivers/watchdog/npcm_wdt.c
+index 7becc646fda..acc74d47813 100644
+--- a/drivers/watchdog/npcm_wdt.c
++++ b/drivers/watchdog/npcm_wdt.c
+@@ -27,10 +27,27 @@ struct npcm_wdt_priv {
+ static int npcm_wdt_start(struct udevice *dev, u64 timeout_ms, ulong flags)
+ {
+ 	struct npcm_wdt_priv *priv = dev_get_priv(dev);
++	bool has_prescale = dev_get_driver_data(dev);
+ 	u32 val;
+ 
+-	if (timeout_ms < 343552)
++	if (has_prescale && timeout_ms < 343552)
+ 		val = ((timeout_ms / 1342) << 16) + 0x800;
++	else if (timeout_ms < 2000)
++		val = 0x800;
++	else if (timeout_ms < 3000)
++		val = 0x420;
++	else if (timeout_ms < 6000)
++		val = 0x810;
++	else if (timeout_ms < 11000)
++		val = 0x430;
++	else if (timeout_ms < 22000)
++		val = 0x820;
++	else if (timeout_ms < 44000)
++		val = 0xc00;
++	else if (timeout_ms < 87000)
++		val = 0x830;
++	else if (timeout_ms < 173000)
++		val = 0xc10;
+ 	else if (timeout_ms < 688000)
+ 		val = 0xc20;
+ 	else
+@@ -90,7 +107,8 @@ static const struct wdt_ops npcm_wdt_ops = {
+ };
+ 
+ static const struct udevice_id npcm_wdt_ids[] = {
+-	{ .compatible = "nuvoton,npcm750-wdt" },
++	{ .compatible = "nuvoton,npcm845-wdt", .data = 1 },
++	{ .compatible = "nuvoton,npcm750-wdt", .data = 0 },
+ 	{ }
+ };
+ 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
 
