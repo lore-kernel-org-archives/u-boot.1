@@ -1,72 +1,74 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03E5E606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 13:38:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24711606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 13:40:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Y0IYcga0;
-	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=RvH2JNmH
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kjkenXkk;
+	dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=y3wymYEp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7A4B7810C9;
-	Sun, 20 Dec 2026 13:38:04 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id EAF95409CC;
+	Sun, 20 Dec 2026 13:40:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vXKocD6Jk9_z; Sun, 20 Dec 2026 13:38:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org DA1CD810B1
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797773882;
-	b=sd3L/IDaMkPf37VFY/Bs5h3Lv74L2evcQ0dYssUIMRVwi4SgOmTgvCa8eJ1LmSqy4ZSW
-	 kMdr+q021BfGqAhV/5IMmtfaUclUyK09WXtzxly6KnP42AwzYI3FFuqUkThuQmHr+aYoo
-	 tLhXA4sNvrg1TF9fY580NAs73PqMh2Y9hIhSKQAR5KyKs5Rml01jMGgLj+dae2/sJmW+l
-	 hs8evJV5SLlanWiD9gw30NWvZI4AD3PojnaaYjedAiUAtCNQZwyTGTIZs+9EYOadWLubZ
-	 CYa9xMeE+O3pG0kV7FX4GGEIB0DW9yHQbgvTtLkbl7AR18qrGBPsuagKBuWMe+/rj5w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pH3SGG_OXPjp; Sun, 20 Dec 2026 13:40:37 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8E73340954
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797774037;
+	b=L2ZGRIXJYFalZGMD1YRrSi4CLEDmqprEtJB+Jix5OTjG5fenycjW4D6ZZHNcaiDF2eAo
+	 5ebutrcevpQC5KdeWn2RhlEYfd3WaE44ejvt5E3LbojcvIbrfqu+If1YuPY5sgJTswXKw
+	 XP9ZofB56d/hpv1VUpBNYza4oeJoou+NPpBXvg5CUr2ccRu/wmEJyqUcGAIEdpM+pVoXv
+	 lkIOFCSfzCQJhn8yAnNMnMJnVyq/UBl7FToU67Jwdyy2sj6AiB8MDUJCHzixT47KPH73n
+	 M3x7xNQx6USMeqyKJogmF4ah9hpNOtdp+uFzHN3QM0LQeWi4rKQ4IOPPCjV8ZIbMsvA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797773882;
+	c=relaxed/relaxed; t=1797774037;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
 	 DKIM-Signature:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:From:Subject:Date:X-OQ-MSGID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=x/2BRyhrPT15YLN/kYsCJkdWQzd4RyDE6VBTP/tXRG0=;
-	b=qYWCkkDDNujd/5NuVa0ga4BME/Qid8fpUbLMLORGzcxWzH55sbUP2DDPeQGFTF0oh4U5
-	 HjbOtsjLZhWSH5oh4nvfw/vM5O2js6NyES1U4eofmM0KC5IS19HwA+U8nduQDN/I6l58I
-	 1ztJjr+kfpJfUqogW/K0LAQOw/NudprCA0N8G3eTWSXyB1aRNnjs6FH17R5bt5MzjrByn
-	 1BBpYflpGv77H0gZHdtOj6dH8/scbHmZQP3tLFf85DJ/tQfFpUYvwPBujih9keoAe6Qsb
-	 t8BA8lOpmN9QnRWjVmwIv7aO886dBZY0eCJuK/fLSZlYitMNQBzWooRAjj0NWl3OWQQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-QQ-XMRINFO:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-OQ-MSGID:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=IriPM/gk6X1csaBi/dI2V7tvmn276bTxs8e34mQ62tk=;
+	b=sURZPXj2sa8EWf0odhJttctoL+Bsh0X8iBLUcERwf5FVoE3fWVm7NQsN7iTHfiUynQQK
+	 xCx1TRB9OxyJ2X2iS5/awMTFj8AW40hh0B78Sa9jIsu8ega+VkQFkbeejfUBrwhCSA6Ye
+	 DpMUN5ZSz6UIkK3L1TJ5/jJXXNI/qFAxnLTD47pCFnaOzYgGyL8N/y3hcvcg/zro0/2er
+	 KlnJxNZZeAVn2A+AznUhWKqeiggTuApztDaXXSfypFt7Xl6d+YN4ATaHrldnDy7nxxuvv
+	 RLiV9UJEofGWcItink0vLn8Plg7dz8biegVXys59QNnxYELFUmsBwYsTkmRnfLf5quw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797773882;
-	bh=x/2BRyhrPT15YLN/kYsCJkdWQzd4RyDE6VBTP/tXRG0=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=Y0IYcga0gFtp029PfwzhltV5c8rQnpKtwwF7CsF9zhy134VSzvreLid8Tz//0whHF
-	 LKlMPfriyO7hyVpEvApBYRu+Z/3zCN9TD+byZ1tQHmy7B9G7L1YcUkvL0mOG0t68jX
-	 zF4UmioeAYqSZixXwsTiNpBJIhqzr58HzUQkT3Cep12uJA2UiKUYPmXzYsLeOHQ89j
-	 vlHgj2/KzqEViPBZMy5FYJ8eBIOi05bgAZpx77biJJzpcLy2Cmw3SefjJgzEqqcdWB
-	 AXEMSfoKMsycCkXuhZSIvBWS/1DbGAsmOh7JZwER0zSHcipjMsRiOLlX4ltmye8iF1
-	 xFur05Wvtl7Zg==
+	d=lists.u-boot-project.org; s=default; t=1797774037;
+	bh=IriPM/gk6X1csaBi/dI2V7tvmn276bTxs8e34mQ62tk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=kjkenXkkApBBBhzMLyeDufk0DJtPb4zh6P8URRVY8kjiVEJ+zfIcl4QSySYXf7NeM
+	 Mqppn9sAixAxli+dlo4oE7/M5gbIjpDZCKSb4E5W53x2OsyamaUCcjZP4AXQ0RHsgS
+	 Cgv+VDiZcsx8pkpHb8phIKK2SRyO3xvvWHRcSkmuJkOoyI86hnr7XyhRZv0L6Mb02b
+	 KcnAKjaEoOnwSDJjFmnoxezRa3Dm5rwbHt+gZ7/0W2HtOLE+Lnr2BhkEYafdQ/RDcW
+	 lPta6p2WXnJ0Ey57Jhfj1hTMBO6W6fk0OLvvY1MVHx71AH0Y2RsKC/s5POM8pL98YX
+	 gApI/eoN1vIzg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DA1CD810B1;
-	Sun, 20 Dec 2026 13:38:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8E73340954;
+	Sun, 20 Dec 2026 13:40:37 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 00392D3
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:38:00 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 3CB0B25C
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:40:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E6ACB60633
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:38:00 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 230FA60633
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:40:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id MMTK3NA80Pz3 for <u-boot@lists.u-boot-project.org>;
- Sun, 20 Dec 2026 13:38:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D74B66060B
+ id NZwzTSLHE2ZV for <u-boot@lists.u-boot-project.org>;
+ Sun, 20 Dec 2026 13:40:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AF3CB6062C
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip=203.205.221.202
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=203.205.221.202;
@@ -74,56 +76,51 @@ Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=203.205.221.202;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256
- header.s=s201512 header.b=RvH2JNmH
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (1024-bit key) header.d=foxmail.com header.i=@foxmail.com
+ header.a=rsa-sha256 header.s=s201512 header.b=y3wymYEp
 Received: from out203-205-221-202.mail.qq.com (out203-205-221-202.mail.qq.com
  [203.205.221.202])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D74B66060B
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:37:52 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id AF3CB6062C
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 13:40:34 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1797773866;
- bh=x/2BRyhrPT15YLN/kYsCJkdWQzd4RyDE6VBTP/tXRG0=;
- h=From:Subject:Date:To:Cc;
- b=RvH2JNmHZY0A+RRtn4PX6oS3TUmnnakclfYB8NyAmw+IOQouMC7CxWL7h0Mtr0Unr
- 2mYtmuYBxb6C8dIk7EGFDmLSQkhC5tOIPnrhpR6MHVxNM8V4N4t0bX/Cyl9xYkm4qV
- t+V06c3TBp76FLCrT1REHsKZQxtqUHEKN7nYb87I=
+ s=s201512; t=1797774032;
+ bh=IriPM/gk6X1csaBi/dI2V7tvmn276bTxs8e34mQ62tk=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc;
+ b=y3wymYEptwDQrIflog/PDMELnh0bp5tG8/qCs5VvzqhbPvBWtiVkM1ZDqV8wK52OY
+ pbMICtjfRkEPNTZkqMyKxxNpeXOVp+RwiW8iuHx8gTWxkSBt4BVd+C+6my+C3QR/AJ
+ SF/Y6ks2ErTNIYj6XSzO6s0k6XhG+XOe1+MAExdw=
 Received: from [127.0.0.1] ([223.73.111.24])
- by newxmesmtplogicsvrszc56-0.qq.com (NewEsmtp) with SMTP
- id 96C9A042; Sun, 20 Dec 2026 21:37:44 +0800
-X-QQ-mid: xmsmtpt1797773864t4v23iahe
-Message-ID: <tencent_13A31C56DA09EED050A7703DE7F76918C409@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5JjDsorn2p5Aa71z+K8S54RkFWVlx+m6TRGqmiKdjoKfCZSrs8v
- GbCqIZkNzSaxObpnVv35yQNO5QA970JJEWqnL0WOBo/8lZXkXm2ck8BTv7o9IvQtR+RX+BrIxnwN
- 1RSBA9our9FQZjmAPxPRLyI7Y5oez3ZfPiLsnMjSj9nFKS1vaUTBlvtnOmRjjL7ju9B2EeoE4NL+
- 8wYeJjhT1hKlOEuVqwCr7QKUbdXphDm5eOaowzQ3aUlmdeNzpgduej+4J2bQevx4BC3KlvhGV2M5
- AD0D4vsO03v/pDNst9vjgvNFYQhj0N5GkdoaySzHQawfGTVmaBsAFz68oJNTaw0fEI3z+owgl8TB
- ZvCqbwbGwQxE4aLPCiuJaltt+n6sc9HAW0AlUFDWHf6ycvkLQ41/ZnVeOUK7lyS6aQVpMR4Gsp6J
- NO7iTQR0S7mKM3dvuebuqEK+uaQ/e/RLBqiRa0IXILPvum5VqmVXhmRsGahAVktzPeGuT/36g84M
- oDMPWkSVCDYYQ83S8S4ZPHqFLvYuzHb7pQOaT4Dq+ZyAzPH5BAABz0xI/MtI6CNobwLvsydGm5L7
- AyAOMMNmw0Vp3iyoO3WqN8cdhPqqpio8PJ58ae47aLwl1a0xdYuwhXR1vVJyX7OU4KDnfM7mS9/t
- 4ST54Y3gCaQiKTNgADCTjnrk14KqrOwMvNiFnJjmqsTp62UYNlKVhk03Z7A7guYmAVy3COLbQAMB
- mzZP0WOLZ3PBHZTmxN55aXt/HPx9bPCvJq+stpdLQnqm/t7VYdJW1cDcXVLTZyj2QXfjyX8fUghl
- oRvJgcSOS688Y+MveCDNH3kduh/8GIuk6JtVN/pX3vmo+W2mtKij/q01DTrRl/6pQr1NuvKnqLcD
- T6J4TybpckFFCaK8CQTuA3jKtoor/T/v2Y4C9XWZZjIAP93zTMlueVn8VM/XnuigO5xAdqF/Rvni
- ZVVFPmzA+kOYVuGwkHr2mj0CiHd7OPP5bYs2NgvAjqK9rc8iO6oZLPesVEeAOtk53G/9PYjECkVJ
- qhmAMUq6ILIDKhTg2aYpB3tDusHu0hcEjj6XtIJTsq6FsySfQy4LZ0j/4zixSKFFoyC0+k1LhtsI
- Ih/t5d
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+ by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+ id A1DA505C; Sun, 20 Dec 2026 21:40:29 +0800
+X-QQ-mid: xmsmtpt1797774029tcl46dflo
+Message-ID: <tencent_E1685EC44F1CA4DA23EEFE518570EBE67D09@qq.com>
+X-QQ-XMAILINFO: OeJ9zRfntlNP1m433bfb5S2qXGqpswmpX491kJhCwHeRNweNLpVovtOBZyw+W3
+ Scz+aCjkpcEWRqUcGuCKSFEG5NTpZgKLDkZxIdKrxoY0MBZvUNJmEF8uff6NUvhIEbT+ahJmBSo6
+ WPDfQMmYOkAxINuyDnWkHqj6Wlu4916g8Q5iz7sVobjRknQI5qLe3JmPhisis9OwAsaQ+6uESIKC
+ wF2uID262y6VA+a9vW1sTyU6h51+WRYFkt6hfaQ98x9GQ8J1fKK8gw8Kfg8ws3QFFQNdOlWga0RK
+ xvVhuxFvAHiba/6E29ll+apHzlkU1c0q9SWGs3qZ2y+DZ4wj9B86cglnoto4oU32xxk56GTh3YMF
+ vOBy8+AUznXJrPflCHQ7svpGKIwyqnXF+f6scHUhcaJ8C7+gHY64fXdxIwIcuBFWWYo5jRfwRu+v
+ /H19/CIIPpYgxfYoyeZ+jPA88pSpLjyp4dtBjNjnzAu/Vqy583UPMReg7GEqTVT8pUk/SlE1QcLn
+ GbfAgrsQLK+3SjeaRptZHpGghpxKlq194IsiAv8oumpFPheMgCngxP3rlFmMEHbCrsvcyC5Tv8Q1
+ 96aJkF5Tu3pFeCTgJ6KD/p87ADuDTacNc5utsTQdXN1KT+aDk+j6rpeGZoYl0v9ChjWSQ1GEDRek
+ ERCUwceHQmDgkFTn11QN4AeWbTbV1EXwTi1Nj8TfcUIOI5daBL4RwVdjWQhUMb7+ezAFj0xN1RZt
+ 2058Va32w2d7vAfQh+S+C57laBCCgS5rjO2GUVOSOFQ8NcqZM2zKXHhuWYErT6t5z3c964+wz/ir
+ rYwr5UCeq9y6neeZHoXlppyBVziXfIO2F78Yzq6HODr40USsyuZbtBa6PCZPQ+Je98qHXTr3BAw0
+ UT8/XuT+blZrBlVgxCEvvikN6Mkxp1p9vaEsidMwIX55UHrRoLgctInsZrQbKvA+4hfJVknZBn4i
+ NENk0ng9MNzdqX2rrFpvL8NYOlAnCCzNBaiG1DvNGOXbh52bkWhD4T7jsBIEla8UsAjVK2ciAPWr
+ retPpIcBEU7sDEtU51rLc8y6WSkPBxecehxQuzUQMLRbh3mPek8bMz6V3vCndomvQPEDzWtw==
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
 From: Xuechao Han <fragrantorchid@foxmail.com>
-Subject: [PATCH v4 0/2] board: rockchip: LCKFB TaishanPi 3M support and
- cd-gpios card detect
-Date: Sun, 20 Dec 2026 21:37:40 +0800
-X-OQ-MSGID: <20261220-lckfb-tspi-3m-v4-0-f134bac7d9cd@foxmail.com>
+Date: Sun, 20 Dec 2026 21:37:41 +0800
+Subject: [PATCH v4 1/2] board: rockchip: Add LCKFB TaishanPi 3M
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACTaJ2sC/x3M3w6CIByG4VtpHEf78SeBjsrkKpprRZisRAXma
- s57jzx8vu17ZxRtcDaiw2ZGwU4uut5n8O0Gmfbmnxa7RzaiQAtCKMdv82ruOMXBYdZhAMmNIIp
- xJVD+DME27rP2LnV262Lqw3fNT+y/omS9sT5dJRRSwplzRSoK1UkLrSvYE1YKUEoLWoI6juPO9
- B2ql2X5AfppmISrAAAA
-X-Change-ID: 20261124-lckfb-tspi-3m-0084c7193497
+X-OQ-MSGID: <20261220-lckfb-tspi-3m-v4-1-f134bac7d9cd@foxmail.com>
+References: <tencent_13A31C56DA09EED050A7703DE7F76918C409@qq.com>
+In-Reply-To: <tencent_13A31C56DA09EED050A7703DE7F76918C409@qq.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Kever Yang <kever.yang@rock-chips.com>,
  Quentin Schulz <u-boot@0leil.net>, Jonas Karlman <jonas@kwiboo.se>,
@@ -147,65 +144,129 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Changes in v4:
-- address review comments from Peng Fan:
-  * print a debug message when no cd-gpios is used instead of reporting
-    the card as present silently
-  * put the gpio_request_by_name() call on a single line
-  * drop the get_cd() kernel-doc note about the MMC core fallback
-- drop the explicit CONFIG_BOOTMETH_EFI_BOOTMGR=y from the defconfig, it
-  is the default
-- Link to v3: https://lore.kernel.org/r/tencent_806880C4491D20DAE7EED0513B7099E72B09@qq.com
-
-Changes in v3:
- - split the board support and the MMC changes into two patches
- - correct the v1/v2 explanation: cd-gpios support is not needed for the
-   SD card to work
-
-The LCKFB TaishanPi 3M is an RK3576 based board.  Patch 1/2 adds the
-board support, including keeping the board defined card detect pin group
-in the SPL device tree, and patch 2/2 makes the DesignWare MMC driver
-honour the cd-gpios card detect pin that the board device tree describes.
-
-Correction to the earlier versions: v1/v2 claimed that the missing
-cd-gpios support made the SD card fail to switch to 4-bit mode, and
-worked around it by remuxing the card detect pin in the U-Boot device
-tree.  That was a wrong attribution.  The 4-bit failures were caused by
-force_jtag exposing the JTAG signals on SDMMC0_DAT2/DAT3 (GPIO2_A2/A3);
-the mainline SPL clears force_jtag through
-CONFIG_ROCKCHIP_DISABLE_FORCE_JTAG, and with that in place the card runs
-at 4-bit / 50 MHz regardless of how card detection is handled.  cd-gpios
-support is only needed for correct card presence reporting, which is
-what patch 2/2 adds.
-
-Note on the author address: it changed from
-220110626hanxuechao@alu.hit.edu.cn to fragrantorchid@foxmail.com
-because the SMTP service for the old address is no longer available.
-It is the same person.
-
-Testing: LCKFB TaishanPi 3M with the mainline U-Boot SPL and U-Boot
-proper; the card is detected through GPIO0_A7, 'mmc dev 1' reports it at
-4-bit / 50 MHz, and an empty slot reports "no card present".
+Add support for the LCKFB TaishanPi 3M (RK3576).
 
 Signed-off-by: Xuechao Han <fragrantorchid@foxmail.com>
 ---
-Xuechao Han (2):
-      board: rockchip: Add LCKFB TaishanPi 3M
-      mmc: dw_mmc: support the cd-gpios card detect pin
-
  arch/arm/dts/rk3576-lckfb-tspi-3m-u-boot.dtsi |  8 ++++
  arch/arm/mach-rockchip/rk3576/MAINTAINERS     |  6 +++
  configs/lckfb-tspi-3m-rk3576_defconfig        | 63 +++++++++++++++++++++++++++
  doc/board/rockchip/rockchip.rst               |  1 +
- drivers/mmc/dw_mmc.c                          | 12 +++++
- drivers/mmc/rockchip_dw_mmc.c                 | 38 ++++++++++++++++
- include/dwmmc.h                               | 12 +++++
- 7 files changed, 140 insertions(+)
----
-base-commit: feb8913982e4462c01fd914271f92254a25dc101
-change-id: 20261124-lckfb-tspi-3m-0084c7193497
+ 4 files changed, 78 insertions(+)
 
-Best regards,
+diff --git a/arch/arm/dts/rk3576-lckfb-tspi-3m-u-boot.dtsi b/arch/arm/dts/rk3576-lckfb-tspi-3m-u-boot.dtsi
+new file mode 100644
+index 0000000000000000000000000000000000000000..abbef475d5b6d157a39a616f9bd531761fd1748d
+--- /dev/null
++++ b/arch/arm/dts/rk3576-lckfb-tspi-3m-u-boot.dtsi
+@@ -0,0 +1,8 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++
++#include "rk3576-u-boot.dtsi"
++
++&sdmmc0_det_l {
++	bootph-pre-ram;
++	bootph-some-ram;
++};
+diff --git a/arch/arm/mach-rockchip/rk3576/MAINTAINERS b/arch/arm/mach-rockchip/rk3576/MAINTAINERS
+index baae63fc7b08a815b3a898486c021e3480f4b1aa..3c85649ef61d24397a7611765b12206f314b9744 100644
+--- a/arch/arm/mach-rockchip/rk3576/MAINTAINERS
++++ b/arch/arm/mach-rockchip/rk3576/MAINTAINERS
+@@ -4,6 +4,12 @@ S:	Maintained
+ F:	arch/arm/dts/rk3576-generic*
+ F:	configs/generic-rk3576_defconfig
+ 
++LCKFB-TSPI-3M-RK3576
++M:	Xuechao Han <fragrantorchid@foxmail.com>
++S:	Maintained
++N:	rk3576-lckfb-tspi-3m
++F:	configs/lckfb-tspi-3m-rk3576_defconfig
++
+ NANOPI-M5-RK3576
+ M:	Jonas Karlman <jonas@kwiboo.se>
+ S:	Maintained
+diff --git a/configs/lckfb-tspi-3m-rk3576_defconfig b/configs/lckfb-tspi-3m-rk3576_defconfig
+new file mode 100644
+index 0000000000000000000000000000000000000000..0038d30e176d1697ba8c89a7a6b92c43b4dd782f
+--- /dev/null
++++ b/configs/lckfb-tspi-3m-rk3576_defconfig
+@@ -0,0 +1,63 @@
++CONFIG_ARM=y
++CONFIG_SKIP_LOWLEVEL_INIT=y
++CONFIG_COUNTER_FREQUENCY=24000000
++CONFIG_ARCH_ROCKCHIP=y
++CONFIG_SPL_GPIO=y
++CONFIG_DEFAULT_DEVICE_TREE="rockchip/rk3576-lckfb-tspi-3m"
++CONFIG_ROCKCHIP_RK3576=y
++CONFIG_SYS_LOAD_ADDR=0x40c00800
++CONFIG_DEBUG_UART_BASE=0x2AD40000
++CONFIG_DEBUG_UART_CLOCK=24000000
++CONFIG_DEBUG_UART=y
++CONFIG_DEFAULT_FDT_FILE="rockchip/rk3576-lckfb-tspi-3m.dtb"
++# CONFIG_DISPLAY_CPUINFO is not set
++CONFIG_SPL_MAX_SIZE=0x40000
++# CONFIG_SPL_RAW_IMAGE_SUPPORT is not set
++CONFIG_CMD_GPIO=y
++CONFIG_CMD_GPT=y
++CONFIG_CMD_I2C=y
++CONFIG_CMD_MISC=y
++CONFIG_CMD_MMC=y
++CONFIG_CMD_USB=y
++CONFIG_CMD_ROCKUSB=y
++CONFIG_CMD_USB_MASS_STORAGE=y
++# CONFIG_CMD_SETEXPR is not set
++CONFIG_CMD_RNG=y
++CONFIG_CMD_REGULATOR=y
++# CONFIG_SPL_DOS_PARTITION is not set
++CONFIG_OF_SPL_REMOVE_PROPS="interrupt-parent assigned-clocks assigned-clock-rates assigned-clock-parents"
++CONFIG_BUTTON=y
++CONFIG_BUTTON_ADC=y
++# CONFIG_USB_FUNCTION_FASTBOOT is not set
++CONFIG_ROCKCHIP_GPIO=y
++CONFIG_SYS_I2C_ROCKCHIP=y
++CONFIG_LED=y
++CONFIG_LED_GPIO=y
++CONFIG_SUPPORT_EMMC_RPMB=y
++CONFIG_MMC_DW=y
++CONFIG_MMC_DW_ROCKCHIP=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_SDMA=y
++CONFIG_MMC_SDHCI_ROCKCHIP=y
++CONFIG_DWC_ETH_QOS=y
++CONFIG_DWC_ETH_QOS_ROCKCHIP=y
++CONFIG_PHY_MAXIO=y
++CONFIG_PHY_ROCKCHIP_INNO_USB2=y
++CONFIG_PHY_ROCKCHIP_NANENG_COMBOPHY=y
++CONFIG_PHY_ROCKCHIP_USBDP=y
++CONFIG_DM_PMIC=y
++CONFIG_PMIC_RK8XX=y
++CONFIG_REGULATOR_RK8XX=y
++CONFIG_SCSI=y
++CONFIG_BAUDRATE=1500000
++CONFIG_DEBUG_UART_SHIFT=2
++CONFIG_SYS_NS16550_MEM32=y
++CONFIG_SYSRESET_PSCI=y
++CONFIG_USB=y
++CONFIG_USB_XHCI_HCD=y
++CONFIG_USB_DWC3=y
++CONFIG_USB_DWC3_GENERIC=y
++CONFIG_USB_GADGET=y
++CONFIG_USB_GADGET_DOWNLOAD=y
++CONFIG_USB_FUNCTION_ROCKUSB=y
++CONFIG_ERRNO_STR=y
+diff --git a/doc/board/rockchip/rockchip.rst b/doc/board/rockchip/rockchip.rst
+index e22c2d6c575142e382ebf2d723581c09a21ce2ee..832c9043a141d68ff80fc96aa3573126a1449023 100644
+--- a/doc/board/rockchip/rockchip.rst
++++ b/doc/board/rockchip/rockchip.rst
+@@ -150,6 +150,7 @@ List of mainline supported Rockchip boards:
+      - FriendlyElec NanoPi M5 (nanopi-m5-rk3576)
+      - FriendlyElec NanoPi R76S (nanopi-r76s-rk3576)
+      - Generic RK3576 (generic-rk3576)
++     - LCKFB TaishanPi 3M (lckfb-tspi-3m-rk3576)
+      - Luckfox Omni3576 (omni3576-rk3576)
+      - Radxa ROCK 4D (rock-4d-rk3576)
+ 
+
 -- 
-Xuechao Han <fragrantorchid@foxmail.com>
+2.47.3
 
