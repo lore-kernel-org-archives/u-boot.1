@@ -1,197 +1,141 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A670606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 20:18:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA649606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 20 Dec 2026 22:52:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=g11xKMNX;
-	dkim=pass (2048-bit key, unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256 header.s=selector1 header.b=WfI47Yf/
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eQhjvFAA;
+	dkim=pass (2048-bit key, unprotected) header.d=timmermann.space header.i=@timmermann.space header.a=rsa-sha256 header.s=MBO0001 header.b=Miv3lMZv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 6DFC160604;
-	Sun, 20 Dec 2026 20:18:00 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4D64D405C4;
+	Sun, 20 Dec 2026 22:52:28 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 1ipjQXUnc3EQ; Sun, 20 Dec 2026 20:18:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BC83260607
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797797879;
-	b=sVNA+fiyS3POl8zPZuRPE6vSGEINP/bVx7cAFL5B9pOJBl/o95iVM6af9NajsF4BDhJj
-	 MqxNbxUct4idoPGm9fqWsTaK0OXY5KhT8ccKb23+PYn2RHQaz4mwitHR5aiW0nbJ0F+xK
-	 XK7gbhgJCKiIgNglOZS6fjxf+PYMu/0KWaOa75b9mJJNBPv2J11Y/DB3Y4OQ1hIt6ii70
-	 Cd6SbRChP7Tq7vKEOGpFxbeSJQe4Wn/gogce0HkWiC9N3fJhHIsY35LOrystZfeqc+5mO
-	 +3mi9x9QsW8qffcEO+6jN6wBNNF6kHkL0TeK3S16+Xp7hvIP+MQ3RkMgn/he6wrDDvw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id c8Hy7alugAYe; Sun, 20 Dec 2026 22:52:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D0C4B40613
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797807147;
+	b=WImNiaMPIKW82w46OGAFFjBfugWmAASFsrLiPyi9tOL3Kc4XmZaw+aVqmsJJfZ54yVV+
+	 lXQBcixmK8BKt5Nbp7cB+LbaA+ijq8QMMd76wZUS4d0HkWbYHYk+SlSuujolREDGa69eT
+	 f8AOzFEaejF1a44hVZNCL9gKiGhX+g01fu4uuNvoQ+OjH7xb9i5sVQXwW4QAclb2RRZe4
+	 L+BMRo5Vv+VQ4oBpsr0kzAAxYOZvyJ+jQLMXuz3/iaicbYHxJouURya8X9nRdJ/cSXqEc
+	 w7n/frCcohQR2TE6rKZCDPMhX96Pxtq2ThALL2dcqiDevFUamXZ7SXdpAvXki6LD1mQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797797879;
+	c=relaxed/relaxed; t=1797807147;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-exchange-messagesentrepresentingtype:x-ms-traffictypediagnostic:
-	 x-ms-publictraffictype:client-request-id:request-id:
-	 x-ms-office365-filtering-correlation-id:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:MIME-Version:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:
-	 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=R5aAbObHUOKNZFoWsm4MHxB/+H5i/otOf4UEefCSVD0=;
-	b=Bkao1I4/ZvGcqRUX8G3SxH7fxlcBNwrkN0DcIrmYvCEnIakXoof1lnzHx2X9nNrwktqi
-	 yJFI6HJ6TfTO5IfIOQEvtTT314AG5P6O5fQfei5oIpzJdUJqvagnc+fePUmf8oJhsBqyb
-	 4uk/6wNRofeBsveHBpd7mrm/O9u4vt5HGJ7VFrzL09JRWfrWzYjyuUZHkK8dFPiclkLXg
-	 4RfR9bidJzukHYBUQEL5hLcrJApp6UOvXHov/y1dSfraV5359B5zjT276nL7RDLh5YsPK
-	 UjDfK6bxCbFy6QiZYnM25dTmlHMpucJToXQOqzxCczU/gx9gwMiHQ8aRlVZf3QafAOQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Rspamd-Queue-Id:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=w/bYW/UW56nn9OGnvrlrGO0bfiaYWAqiN96//46H4I8=;
+	b=huClcaKnHAZxbrpJXeS7m7XhRczxpeDz6Zjfwx0Y+Z3l/GEUXPmkT6VsPQUuWqc2Ja0p
+	 qd489Lf0s/Oldv3YIYiGYl4GMfN3S6onyN3NkoYytVmAgor7v+48Mezlxv26qOp5FP52z
+	 IgVhLQxw9Tr4UZbKtuYf9Nc9nIn2JYgRfz2U04vRE4HzSube3APqfzAPQ14gTEkP8s4t1
+	 b/xuqFwWHYsoQP4nbveFDO6cvKqZYGThRIIIgb932X7rCEGppiaoKRpSlcwcPSAWr3D2Z
+	 TCnmdbIo3WVcLLl+ZNyvtq/Y2WyXIRS4HKAEzZKJm4puS6Mb+Xw1a+zevZiV6k+htHg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797797879;
-	bh=R5aAbObHUOKNZFoWsm4MHxB/+H5i/otOf4UEefCSVD0=;
-	h=From:To:CC:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	d=lists.u-boot-project.org; s=default; t=1797807146;
+	bh=w/bYW/UW56nn9OGnvrlrGO0bfiaYWAqiN96//46H4I8=;
+	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=g11xKMNXcG9x4aDkR/KI4VyVtp572dVFYUEszIWJZxB94yEhD26rUf+3iKnHe+EN9
-	 3dVAvLeF1lWRF2D8GpIsFrqUL6mHHG1fFWSIRDoEeo4RSbd+zgX3H5khwl6OmBTpx2
-	 dMrC2ZI0izDbleTVjsKJofkMp4xg61ctm5H7y7Azo5GHNICy197sYjGf1thGQMPgWI
-	 pcc8ne5exZQntUziyMuwOLwaGqMygFAmltXkYMUOsCI80TT4hiCedeYB3man6GWXxA
-	 kb4Pbx9aqp9mxqfYjqxLKdodF7zjkfCNBj2w5eY9YSBxpI1vVGfcAH20bEiLNL9O+G
-	 wvjOT369vZGyQ==
+	b=eQhjvFAAOFYuItYdDsW9kiCWL3vozvfCcZrb/1ZFFUpHEBdvvb5/5jLiwUombWNMk
+	 tso4qh5K8hE4LVvxtspQicKdjfs8Uaz7ay5RnxCP2xm6pEHcVtVtvjuc3UDCLCaMbH
+	 2p9oiyP18BERnkWL6XErMmvs4dM8QGvJJ0ovDpSU9RNkM2cRDSFjGv32RgJf73EoF6
+	 Zx3l2jZuMI93bMuuWhB8cxQXg9Dy9DD3KZrnBOjdLobGFYn6Ma+6ZByeGtBaisKS4Q
+	 14dtPCsfvd0ok8PkinWzW4O/tzogmncEjbOXrM4Z9fbv/OKcVW7GclkSnOekof/6iP
+	 mBksaHWCfIApw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BC83260607;
-	Sun, 20 Dec 2026 20:17:59 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 644D336A
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 18:08:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id D0C4B40613;
+	Sun, 20 Dec 2026 22:52:26 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A163B105
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 22:52:25 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 49D0680F29
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 18:08:48 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9282180972
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 22:52:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id znSdL0zZtKPO for <u-boot@lists.u-boot-project.org>;
- Sun, 20 Dec 2026 18:08:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 5E7E380F28
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:d201::3"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:d201::3;
- helo=am0pr02cu008.outbound.protection.outlook.com;
- envelope-from=murattimar@hotmail.com; receiver=<UNKNOWN> 
+ id rkyfqothU1yz for <u-boot@lists.u-boot-project.org>;
+ Sun, 20 Dec 2026 22:52:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 574F18096A
 Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=hotmail.com
+ arc=none smtp.remote-ip="2001:67c:2050:0:465::202"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:67c:2050:0:465::202; helo=mout-p-202.mailbox.org;
+ envelope-from=foss@timmermann.space; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=timmermann.space
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=hotmail.com header.i=@hotmail.com header.a=rsa-sha256
- header.s=selector1 header.b=WfI47Yf/
-Received: from AM0PR02CU008.outbound.protection.outlook.com
- (mail-westeuropeazolkn190130003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:d201::3])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5E7E380F28
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 18:08:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hotmail.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=R5aAbObHUOKNZFoWsm4MHxB/+H5i/otOf4UEefCSVD0=;
- b=WfI47Yf/qJPSqAXBmRMENcs+IeqwaCuqFFQK+XRUb1B98swXqnRSITZJVse4iyqGXMokuybeLqFvV72Wu/DK0k4s5sks8Gh9D173eT0N3B8ORGoTDCk5TueAtERyX308tfaadpgu9jWh5ZS+/NWDB/AQJrW5b8xx+SWwcxFdRuQWZ2VenoD2e72OZPEWbGTAg8ByjWwyYQw6QMU8c6lEyNiv7E5iZfAOhwKmLKDEILy9PIP7q830AU/MQeHFGH/oSEmu7h4Vz61rK2QUphLG68Xorm64okbYUCyk1TwWXkyEdozczUEVqmFDm8S8RkJhd3PZhDi7nHjSn4U/6/NjQA==
-Received: from AM0PR09MB2721.eurprd09.prod.outlook.com (2603:10a6:208:124::20)
- by DU0PR09MB8219.eurprd09.prod.outlook.com with HTTP via P2P;
- Sun, 20 Dec 2026 18:08:43 +0000
-Received: from AM0PR09MB2721.eurprd09.prod.outlook.com
- ([fe80::1f5a:4a89:b74f:5606]) by AM0PR09MB2721.eurprd09.prod.outlook.com
- ([fe80::1f5a:4a89:b74f:5606%6]) with mapi id 15.21.0731.011; Sun, 20 Dec 2026
- 18:08:43 +0000
-From: murat timar <murattimar@hotmail.com>
-To: "Gireesh.Hiremath@in.bosch.com" <Gireesh.Hiremath@in.bosch.com>
-CC: "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
-Subject: am335x: guardian: Question about backlight brightness handling
-Thread-Topic: am335x: guardian: Question about backlight brightness handling
-Thread-Index: AQHdkK0A3GWNit1ef0edIYxRCTyLbg==
-Date: Sun, 20 Dec 2026 18:08:43 +0000
-Message-ID: <AM0PR09MB2721EE485450B020EF146C85D35A2@AM0PR09MB2721.eurprd09.prod.outlook.com>
-Accept-Language: en-US, tr-TR
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-msip_labels: 
-x-ms-exchange-messagesentrepresentingtype: 1
-x-ms-traffictypediagnostic: AM0PR09MB2721:EE_|DU0PR09MB8219:EE_
-x-ms-publictraffictype: Email
-client-request-id: 04803415-f542-4c27-88cd-f4f3a6034c43
-request-id: 36302f7b-daf9-4245-9aaa-08df5ec4486a
-x-ms-office365-filtering-correlation-id: 36302f7b-daf9-4245-9aaa-08df5ec4486a
-x-microsoft-antispam: BCL:0;
- ARA:14566002|25010399006|19110799012|8060799015|8062599012|31061999003|4140399003|15080799012|15030799006|24021099003|55001999006|40105399003|52005399003|102099032|3412199025|440099028;
-x-microsoft-antispam-message-info: =?iso-8859-1?Q?lRMhSBCKCuqFeZ3cWo05k3I7cliCjUo8l0eAQW1+UtUCm5COCOpMcKMVej?=
- =?iso-8859-1?Q?AfjGPCZU7d6HzZBjnXxsMT5xwwMeeSDo74sIt9QxzC7PJjFBQnXAbB/550?=
- =?iso-8859-1?Q?kMxbJGIw4X3iAD8BbDNwxjNmBFTLUfzYKDFdCupqm9xHKt0UfUy0Lv6f6G?=
- =?iso-8859-1?Q?1PnxHqLIdtET/McV6iSp6GvK8LoCEh0bs6lALGRSdCaEZh0ZZ0DV4R9Rzs?=
- =?iso-8859-1?Q?4mmEeMAeFvb4n6eZcHpMVuhqCLFG/UI7OFVjAVTHq5lYBk7/UP84xipI/D?=
- =?iso-8859-1?Q?rPzxHs+buBsgUGJkpkSLLjNd9E6f3Ku497blovJWatGgR6hhF6njnBgc/i?=
- =?iso-8859-1?Q?sN3vBS9SW97oB3N9NeDxd4TrwagYdpkUCAtxWTogYGA75vfIzEbGBojKc8?=
- =?iso-8859-1?Q?pq2B6H3WPOiXA93eypE44ZcLTmeL+l5fdb7LDhp43BOYzLzJqk0xDPTMZ2?=
- =?iso-8859-1?Q?x88UbySUjo/ckHBLF56vDQMsHR+7rE0r7anL+gCEU54wbmAQOzqZptnYVo?=
- =?iso-8859-1?Q?QGCt0jxLnazQbG1bJktK8qoUirdNt/3RIbbMLh7w1dxFP8W4e8LEETK0Wo?=
- =?iso-8859-1?Q?+iTZpInIQXyQmybLoZ7mAFeZ0vgPfkMU/vxaDbcaXmyP6auM0AvoMcMjqf?=
- =?iso-8859-1?Q?I8XWeF+bBasi1BO1xVYHXpZcSgcz8mEBo21DAkfV036z/3lVNjTArLB+OL?=
- =?iso-8859-1?Q?rYu2Nze7gtQ4higdm9zF1IeP4GF9IUgqHtZ7l1W50yKhwK5wWLwCRZqbYE?=
- =?iso-8859-1?Q?a4nR0Kvlbr0yHa1nPWevHaTtoDkGnejGIsmm40FwpzlmvuL7G+p5eB992U?=
- =?iso-8859-1?Q?tXbtJjUnTb/by0IZHCQm5vbPNLu0Pn+cGBsDO7ZGf8cx09R5zV5GHEOnfE?=
- =?iso-8859-1?Q?Sowipt89o/EMtspm8x+dfCCsG7JiCdAWyoVYFPSvzyX8ij9tvB8397xH0O?=
- =?iso-8859-1?Q?c24kkE+F1VeJvNx/2Q3Kieuwxr62QeevrORLZaxC8PrQCosqCQIDdcpET0?=
- =?iso-8859-1?Q?gYIvkw55v7hEjs116rt1dEAzzXD05fqnpxtX0F?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?iso-8859-1?Q?ioaY6HT/T5A4sBMeQJlW4SAo5dW6pitSpeN76B5sPZo0eDHmJazZSEzfEG?=
- =?iso-8859-1?Q?79at313Hm5WvSZybGYfwFPOEvrv1SWs0gPNcnGg61Cqm26zQMMl4YU+Gtu?=
- =?iso-8859-1?Q?VlGV5AwR6iGICOMPY6Kaw1d4mS9mENbOP8tGbFe3ZatN6D3nJqsY0J95Fm?=
- =?iso-8859-1?Q?ObLhQ8OsJrXIlloce6+WxftfMKIPIsBYa5txS1tazgglLdD6v5PhS1J3Tz?=
- =?iso-8859-1?Q?nz2wOCb909QYnRMKAYaW0oodyBbIYM6EBA9myEw0Gi9E3IpD4aeuHek9Rd?=
- =?iso-8859-1?Q?wBBkjqWRScnn15nyMPEtUXZOQBPqbGGIngfVBKUdzwzCysSp9gV6cTeLlj?=
- =?iso-8859-1?Q?Y1u+1clLRqI7EdEOH7zT4xNMON/IXaVIvqmyGela8KIodkY3wCUs/sDlnc?=
- =?iso-8859-1?Q?Z7ZyUvb74yWHxtUShP6s/Roags0Of30ZQFuG0J1qRwAqp8EoIYpFzg5GuM?=
- =?iso-8859-1?Q?sKRSin2QSj8V8fRfnM+7khY8fM9vvVx/94Azdp9W0V7Nk63kEb4qX0Ec+l?=
- =?iso-8859-1?Q?bIn3KDBJVCJ//eR4Q1z2syK7NjU/l2RLWbU5t6Iq10cBwxD1Ap+rdYMLqq?=
- =?iso-8859-1?Q?c9JG7h/rFPEK/2mO73Nb6U1PkFTckE9e3F/tOq+BX0B929LBP2RyFlWiXN?=
- =?iso-8859-1?Q?TvWC+MdbWsgWJwgW5EoQgMDCCAMRymjn0VD84xy3jzFFUQehQfeoLtTSNO?=
- =?iso-8859-1?Q?n2mOqIBoiv9/J3AqxbesJVLomOxNYS7ZCjBvFNjPmfb1R9k13uayw/9RfL?=
- =?iso-8859-1?Q?folAdTXUwzxkf0vNPQyfcMZ4xPE6XrPj65Y+uTocp0VnzorgGdWNWCCQ/M?=
- =?iso-8859-1?Q?53QP9VEJbkw6WOT1C1kEPUlEYPq8kw8Ro1N1k9sEuKT82y82qlGHE0bj2q?=
- =?iso-8859-1?Q?bBJnL4e0xrxoh5vTTJlgbJPiE2gOCY7JJVPcCRJ7i6K08DmDSgV+PFS5cj?=
- =?iso-8859-1?Q?YWRHzYNGUUq/5G1MqITR1oW7BkSiKYsGJKKwteX0X0wCneSo7UlwgM9ecM?=
- =?iso-8859-1?Q?Z+HFqwDAgJ1iGLNbzDqPoTBBp/EwA+b/d9qO0FJ04dQZI6k4gSDAMAJBec?=
- =?iso-8859-1?Q?66shCB3lrZmUYNDnErg/U7Fl9iQZ4BeAi9g8Wo1zUanAVmqL7Oy2IQz1y/?=
- =?iso-8859-1?Q?5BlhSQQSzthF51VQEXXGlbsMdgupJ4GrndpaGetfYFu8H1GCNJFJUBNl9A?=
- =?iso-8859-1?Q?GyWyG1g8V0UIDjR0IDzzQ8la6bdRmYdC7izFPC0gwhDMr/VqcpcBF/Jqn6?=
- =?iso-8859-1?Q?PMMg+UTOIbkSqOodE9FivgmxwMNd3bf/85xgs/DwvMzuk+ttZAT77uJRy3?=
- =?iso-8859-1?Q?o7pwG3JJk8u+RCTp9qRz2cOZGXiwmQ6atlXYKKArsgpX9ah9N+eThL++R2?=
- =?iso-8859-1?Q?cUeanoyOzx6e0DRg8Wt8JAeS6T2wycWbiMbs+cGnTogjF2pAyka3kUUFsJ?=
- =?iso-8859-1?Q?QNw5D9yfI5pEEDr1PnSfPyCr3tPolvOf+AYZS+2wa/OfeBZ8AzWdXZCENh?=
- =?iso-8859-1?Q?3bQf/OccYVWxwjqFcRaoXO?=
-Content-Type: multipart/alternative;
- boundary="_000_AM0PR09MB2721EE485450B020EF146C85D35A2AM0PR09MB2721eurp_"
+ unprotected) header.d=timmermann.space header.i=@timmermann.space
+ header.a=rsa-sha256 header.s=MBO0001 header.b=Miv3lMZv
+Received: from mout-p-202.mailbox.org (mout-p-202.mailbox.org
+ [IPv6:2001:67c:2050:0:465::202])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 574F18096A
+ for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 22:52:22 +0000 (UTC)
+Received: from smtp202.mailbox.org (smtp202.mailbox.org
+ [IPv6:2001:67c:2050:b231:465::202])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
+ SHA256) (No client certificate requested)
+ by mout-p-202.mailbox.org (Postfix) with ESMTPS id 4jsxVC0KxKzMlw2;
+ Sun, 20 Dec 2026 23:52:19 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timmermann.space;
+ s=MBO0001; t=1797807139;
+ h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+ to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+ content-transfer-encoding:content-transfer-encoding;
+ bh=w/bYW/UW56nn9OGnvrlrGO0bfiaYWAqiN96//46H4I8=;
+ b=Miv3lMZveLctFqwblBYASU66CypTxf0EWjSM06N8Nj0+MUEKKCkw2EZt0tf4xIUmj0q4UQ
+ fx2Yj6kKSL3w9LcB2m6mr1KG7sqCyq2GejqSUIva3SSIa5r8Gbi9NBGfbiDDuvnXSa7E7W
+ 7t7FzhU+FAzNxz8z4FP3slYte/Srkn8GCSkO2Vv9EoYSpWrngINPmOhstNHwCOY/MkWReA
+ ywJlBEJYBS2rQzq+tjp/lT7CYiFKvxh1AlXiINC1L4jNqrDuMDk3CTkBDmIgL/NkrfcJtC
+ Ug48mvlG0+PEFJJAhB4BGzbM1Xf1r3DbdphHn+4KG7hbLFK6EtexwqXLmUheEA==
+Authentication-Results: outgoing_mbo_mout; dkim=none;
+ spf=pass (outgoing_mbo_mout: domain of foss@timmermann.space designates
+ 2001:67c:2050:b231:465::202 as permitted sender)
+ smtp.mailfrom=foss@timmermann.space
+From: Lukas Timmermann <foss@timmermann.space>
+Date: Sun, 20 Dec 2026 23:52:10 +0100
+Subject: [PATCH] power: Implement a simple smb347 to enable vbus on USB
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: sct-15-20-9412-4-msonline-outlook-e4bba.templateTenant
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: AM0PR09MB2721.eurprd09.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 36302f7b-daf9-4245-9aaa-08df5ec4486a
-X-MS-Exchange-CrossTenant-originalarrivaltime: 20 Dec 2026 18:08:43.1402 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR09MB8219
-X-Mailman-Approved-At: Sun, 20 Dec 2026 20:17:58 +0000
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261220-smb347-powerdomain-v1-1-c06398fbcbc1@timmermann.space>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrA0kE6mlVykujJm0UzCRjNqCe
+ HdjXb7F/xsIZSaBR7VBppWFUywwdQXDu48vUuyLATXeDKJWMjrbtGpKX8o+jT1HFQzaVt+dDxa
+ hhFOmwL//9NldlsV9aJjPE+z7AQlWt6t2AAAA
+X-Change-ID: 20261220-smb347-powerdomain-f123708bdf32
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
+ Peng Fan <peng.fan@nxp.com>, Quentin Schulz <quentin.schulz@cherry.de>, 
+ Marek Vasut <marex@nabladev.com>, Michal Simek <michal.simek@amd.com>, 
+ Johan Jonker <jbx6244@gmail.com>, Joy Zou <joy.zou@nxp.com>, 
+ Ye Li <ye.li@nxp.com>, Raymond Mao <raymondmaoca@gmail.com>, 
+ Vincent Jardin <vjardin@free.fr>, Lukas Timmermann <foss@timmermann.space>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9971; i=foss@timmermann.space; 
+ h=from:subject:message-id;
+ bh=tFvXC/khmUj1uBEjLrz8b7Kf9U5p8n/7o/xCAoYR6Zg=; 
+ b=owEBbQGS/pANAwAKAeiy1r1WrHiBAcsmYgBrKFwfynfnPiUSmmmTfySL7lmlmN1inW1FhMr3Y
+ 6DZOqYVNgqJATMEAAEKAB0WIQRGWVPipeXkICq1AVDosta9Vqx4gQUCayhcHwAKCRDosta9Vqx4
+ gW7NB/9P5ft/MS8/Q639lvGVJ3rld4bmtOn4sokakHFRU3nuWt0vYCqualZf4zlRZvYmhYk1AzK
+ 1egf5eaxX54ewPbiU+FkjxFt7d49sX2dNLnFaRQDEuMuXXIPma2Pk7ClcNYCGXCpzeSYXt+/PgS
+ /JMqtGhhfrGNoJEWYscjObxV23FMpasIKYkc8ZWSFTb6Gm/vkJl65XkjH9PGkEXjHcpJZ0TGF5k
+ jsbKqR7h9G0321XIxqKUE1TjLR3urCkiF0DbyWRSJjRlycLnyh/CNSgTuhGpa406ynogn1nFtts
+ rDP29/na7nWk1bd4jB1yLNhAchzZbMPEd+rMg4JBHj3dk1ad
+X-Developer-Key: i=foss@timmermann.space; a=openpgp;
+ fpr=A267F0223349FE0B5D55608867BB55B87B4A6740
+X-Rspamd-Queue-Id: 4jsxVC0KxKzMlw2
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -201,95 +145,324 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-0.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---_000_AM0PR09MB2721EE485450B020EF146C85D35A2AM0PR09MB2721eurp_
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+Implement the pmic and regulator parts of the smb347 charger ic in a
+very minimalistic way just to get VBUS out for usb-host mode on related
+devices. Further features in regards to charging are omitted.
 
-Hi Gireesh,
-While reviewing lcdbacklight_en() in board/bosch/guardian/board.c, I notice=
-d that a brightness value of zero is converted to 99.
-This makes the 0x02 branch in the following expression unreachable:
-brightness !=3D 0 ? 0x0A : 0x02
+The pmic part of the driver is needed for basic register access.
+smb347_regulator uses this to implement just one regulator for the
+mentioned VBUS rail on exynos5250-manta.
 
-According to the TPS65217 datasheet (Section 8.6.9, Table 9), these two val=
-ues differ only in the ISINK_EN bit, which enables or disables the LED curr=
-ent sinks.
-Is it intentional that setting backlight_brightness=3D0 results in full bri=
-ghtness, or should it disable the backlight?
-If this is unintended, I would be happy to submit a patch.
+Signed-off-by: Lukas Timmermann <foss@timmermann.space>
+---
+This patch implements a very simplistic driver for the smb347 charger IC
+to switch on and off vbus for USB-OTG. This was tested and used on the
+exynos5250-manta board which I intend to upstream soon. USB-host mode is
+working with this IC providing its VBUS.
+
+I kept it quite simple and do not touch any other functions of the chip
+as this wasn't necessary for what I needed to do. I'm not sure if this
+is intended behaviour for U-Boot drivers.
+
+Currently still missing for the exynos5250-manta board are multiple
+patches which are partly already in the U-Boot mailing list. A USB phy
+driver is still living in my forked tree and needs more clean up before
+I can upstream it. Until that happens, this driver isn't used in
+upstream U-Boot.
+
+I had no usable documentation for the chip available. This is developed
+after its linux counterpart. To my knowledge the USB-OTG power
+functionality is the only power rail this chip controls.
+---
+ MAINTAINERS                                |  7 +++
+ drivers/power/pmic/Kconfig                 |  7 +++
+ drivers/power/pmic/Makefile                |  1 +
+ drivers/power/pmic/smb347.c                | 82 ++++++++++++++++++++++++++++++
+ drivers/power/regulator/Kconfig            |  7 +++
+ drivers/power/regulator/Makefile           |  1 +
+ drivers/power/regulator/smb347_regulator.c | 70 +++++++++++++++++++++++++
+ include/power/smb347.h                     | 18 +++++++
+ 8 files changed, 193 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 08da8a965ae..c44c8ee6d6f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1639,6 +1639,13 @@ F:	drivers/sysinfo/smbios.c
+ F:	include/smbios*
+ F:	lib/smbios.c
+ 
++SMB347
++M:	Lukas Timmermann <foss@timmermann.space>
++S:	Maintained
++F:	drivers/power/pmic/smb347.c
++F:	drivers/power/regulator/smb347_regulator.c
++F:	include/power/smb347.h
++
+ SMCCC TRNG
+ M:	Etienne Carriere <etienne.carriere@linaro.org>
+ S:	Maintained
+diff --git a/drivers/power/pmic/Kconfig b/drivers/power/pmic/Kconfig
+index 95687d0bdfd..1a3b742297f 100644
+--- a/drivers/power/pmic/Kconfig
++++ b/drivers/power/pmic/Kconfig
+@@ -337,6 +337,13 @@ config PMIC_S5M8767
+ 	  driver provides basic register access and sets up the attached
+ 	  regulators if regulator support is enabled.
+ 
++config PMIC_SMB347
++	bool "Enable Driver Model for the Summit Microelectronics SMB347 PMIC"
++	help
++	  The SMB347 is a battery charger which also has a boost switch for VBUS
++	  in OTG-mode. This driver provides just the VBUS control and no further
++	  functions are implemented.
++
+ config PMIC_RN5T567
+ 	bool "Enable driver for Ricoh RN5T567 PMIC"
+ 	help
+diff --git a/drivers/power/pmic/Makefile b/drivers/power/pmic/Makefile
+index da9b810de90..9e574458f44 100644
+--- a/drivers/power/pmic/Makefile
++++ b/drivers/power/pmic/Makefile
+@@ -28,6 +28,7 @@ obj-$(CONFIG_$(PHASE_)PMIC_RK8XX) += rk8xx.o
+ obj-$(CONFIG_$(PHASE_)PMIC_RN5T567) += rn5t567.o
+ obj-$(CONFIG_PMIC_TPS65090) += tps65090.o
+ obj-$(CONFIG_PMIC_S5M8767) += s5m8767.o
++obj-$(CONFIG_PMIC_SMB347) += smb347.o
+ obj-$(CONFIG_DM_PMIC_TPS65910) += pmic_tps65910_dm.o
+ obj-$(CONFIG_$(PHASE_)DM_PMIC_TPS80031) += tps80031.o
+ obj-$(CONFIG_$(PHASE_)PMIC_PALMAS) += palmas.o
+diff --git a/drivers/power/pmic/smb347.c b/drivers/power/pmic/smb347.c
+new file mode 100644
+index 00000000000..0dcbf34b12f
+--- /dev/null
++++ b/drivers/power/pmic/smb347.c
+@@ -0,0 +1,82 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * smb347 charger IC driver
++ *
++ * Copyright (c) 2026 Lukas Timmermann
++ *
++ * This driver only provides the bare minimum: I2C register access for the
++ * uclass, and binding the "usb-vbus" child node to the smb347_regulator
++ * driver. All actual charger configuration is left to whatever the
++ * bootloader/hardware already has set up.
++ */
++
++#include <dm.h>
++#include <i2c.h>
++#include <log.h>
++#include <dm/lists.h>
++#include <power/pmic.h>
++#include <power/smb347.h>
++
++static int smb347_read(struct udevice *dev, uint reg, uint8_t *buff, int len)
++{
++	if (dm_i2c_read(dev, reg, buff, len)) {
++		debug("%s: failed to read register 0x%x\n", __func__, reg);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int smb347_write(struct udevice *dev, uint reg, const uint8_t *buff,
++			int len)
++{
++	if (dm_i2c_write(dev, reg, buff, len)) {
++		debug("%s: failed to write register 0x%x\n", __func__, reg);
++		return -EIO;
++	}
++
++	return 0;
++}
++
++static int smb347_bind(struct udevice *dev)
++{
++	struct udevice *regulator;
++	ofnode usb_vbus_node;
++	int ret;
++
++	usb_vbus_node = dev_read_subnode(dev, "usb-vbus");
++	if (!ofnode_valid(usb_vbus_node)) {
++		debug("%s: %s usb-vbus subnode not found!\n", __func__,
++		      dev->name);
++		return -ENXIO;
++	}
++
++	debug("%s: '%s' - found usb-vbus subnode\n", __func__, dev->name);
++
++	ret = device_bind_driver_to_node(dev, SMB347_REG_DRIVER, "usb-vbus",
++					 usb_vbus_node, &regulator);
++	if (ret) {
++		debug("%s: %s - no child found\n", __func__, dev->name);
++		return ret;
++	}
++
++	return 0;
++}
++
++static struct dm_pmic_ops smb347_ops = {
++	.read = smb347_read,
++	.write = smb347_write,
++};
++
++static const struct udevice_id smb347_ids[] = {
++	{ .compatible = "summit,smb347" },
++	{ }
++};
++
++U_BOOT_DRIVER(pmic_smb347) = {
++	.name = "smb347_pmic",
++	.id = UCLASS_PMIC,
++	.of_match = smb347_ids,
++	.bind = smb347_bind,
++	.ops = &smb347_ops,
++};
+diff --git a/drivers/power/regulator/Kconfig b/drivers/power/regulator/Kconfig
+index dbd24415cb5..19e4bd6b90d 100644
+--- a/drivers/power/regulator/Kconfig
++++ b/drivers/power/regulator/Kconfig
+@@ -315,6 +315,13 @@ config DM_REGULATOR_S2MPS11
+ 	  features for REGULATOR S2MPS11.
+ 	  The driver implements get/set api for: value and enable.
+ 
++config REGULATOR_SMB347
++	bool "Enable driver for SMB347 regulator"
++	depends on DM_REGULATOR && PMIC_SMB347
++	help
++	  This enables implementation of driver-model regulator uclass
++	  features for REGULATOR SMB347.
++
+ config REGULATOR_S5M8767
+ 	bool "Enable support for S5M8767 regulator"
+ 	depends on DM_REGULATOR && PMIC_S5M8767
+diff --git a/drivers/power/regulator/Makefile b/drivers/power/regulator/Makefile
+index bfe3349e3e5..d2d9fc6c911 100644
+--- a/drivers/power/regulator/Makefile
++++ b/drivers/power/regulator/Makefile
+@@ -29,6 +29,7 @@ obj-$(CONFIG_DM_REGULATOR_QCOM_RPMH) += qcom-rpmh-regulator.o
+ obj-$(CONFIG_DM_REGULATOR_QCOM_USB_VBUS) += qcom_usb_vbus_regulator.o
+ obj-$(CONFIG_$(PHASE_)REGULATOR_RK8XX) += rk8xx.o
+ obj-$(CONFIG_DM_REGULATOR_S2MPS11) += s2mps11_regulator.o
++obj-$(CONFIG_REGULATOR_SMB347) += smb347_regulator.o
+ obj-$(CONFIG_REGULATOR_S5M8767) += s5m8767.o
+ obj-$(CONFIG_DM_REGULATOR_SANDBOX) += sandbox.o
+ obj-$(CONFIG_DM_REGULATOR_SPACEMIT_P1) += spacemit_p1_regulator.o
+diff --git a/drivers/power/regulator/smb347_regulator.c b/drivers/power/regulator/smb347_regulator.c
+new file mode 100644
+index 00000000000..470d91e9f6a
+--- /dev/null
++++ b/drivers/power/regulator/smb347_regulator.c
+@@ -0,0 +1,70 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * smb347 charger IC regulator driver
++ *
++ * Copyright (c) 2026 Lukas Timmermann
++ *
++ * Models the smb347's OTG/boost switch (CMD_A bit 4) as a plain on/off
++ * regulator - nothing else. Enabling it is what turns on 5V on VBUS for
++ * USB host mode.
++ */
++
++#include <dm.h>
++#include <log.h>
++#include <power/pmic.h>
++#include <power/regulator.h>
++#include <power/smb347.h>
++
++static int smb347_reg_get_enable(struct udevice *dev)
++{
++	struct udevice *pmic = dev_get_parent(dev);
++	int reg;
++
++	reg = pmic_reg_read(pmic, SMB347_CMD_A);
++	if (reg < 0) {
++		debug("%s: failed to read CMD_A register\n", __func__);
++		return reg;
++	}
++
++	return (reg & SMB347_CMD_A_OTG_ENABLED) == SMB347_CMD_A_OTG_ENABLED;
++}
++
++static int smb347_reg_set_enable(struct udevice *dev, bool enable)
++{
++	struct udevice *pmic = dev_get_parent(dev);
++	int reg;
++
++	reg = pmic_reg_read(pmic, SMB347_CMD_A);
++	if (reg < 0) {
++		debug("%s: failed to read CMD_A register\n", __func__);
++		return reg;
++	}
++
++	if (enable)
++		reg |= SMB347_CMD_A_OTG_ENABLED;
++	else
++		reg &= ~SMB347_CMD_A_OTG_ENABLED;
++
++	return pmic_reg_write(pmic, SMB347_CMD_A, reg);
++}
++
++static int smb347_reg_probe(struct udevice *dev)
++{
++	struct dm_regulator_uclass_plat *uc_pdata = dev_get_uclass_plat(dev);
++
++	uc_pdata->type = REGULATOR_TYPE_OTHER;
++
++	return 0;
++}
++
++static struct dm_regulator_ops smb347_reg_ops = {
++	.get_enable = smb347_reg_get_enable,
++	.set_enable = smb347_reg_set_enable,
++};
++
++U_BOOT_DRIVER(pmic_smb347_regulator) = {
++	.name = SMB347_REG_DRIVER,
++	.id = UCLASS_REGULATOR,
++	.ops = &smb347_reg_ops,
++	.probe = smb347_reg_probe,
++};
+diff --git a/include/power/smb347.h b/include/power/smb347.h
+new file mode 100644
+index 00000000000..85b206db073
+--- /dev/null
++++ b/include/power/smb347.h
+@@ -0,0 +1,18 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * smb347 charger IC driver
++ *
++ * Copyright (c) 2026 Lukas Timmermann
++ */
++
++#ifndef __SMB347_CHARGER_H_
++#define __SMB347_CHARGER_H_
++
++#include <linux/bitops.h>
++
++#define SMB347_REG_DRIVER "smb347_regulator"
++
++#define SMB347_CMD_A			0x30
++#define SMB347_CMD_A_OTG_ENABLED	BIT(4)
++
++#endif /* __SMB347_CHARGER_H_ */
+
+---
+base-commit: 901903cd41243df6d3c0a724cfe50d504e87ec3b
+change-id: 20261220-smb347-powerdomain-f123708bdf32
+
 Best regards,
-Murat Timar
+--  
+Lukas Timmermann <foss@timmermann.space>
 
-
---_000_AM0PR09MB2721EE485450B020EF146C85D35A2AM0PR09MB2721eurp_
-Content-Type: text/html; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
-
-<html>
-<head>
-<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
-1">
-<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
-ttom:0;} </style>
-</head>
-<body dir=3D"ltr">
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-Hi Gireesh,</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-While reviewing <code>lcdbacklight_en()</code> in <code>board/bosch/guardia=
-n/board.c</code>, I noticed that a brightness value of zero is converted to=
- 99.</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-This makes the <code>0x02</code> branch in the following expression unreach=
-able:</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 0px; font-family: Calibri, He=
-lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-brightness !=3D 0 ? 0x0A : 0x02&nbsp;</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 0px; font-family: Calibri, He=
-lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-<br>
-</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 0px; font-family: Calibri, He=
-lvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-According to the TPS65217 datasheet (Section 8.6.9, Table 9), these two val=
-ues differ only in the ISINK_EN bit, which enables or disables the LED curr=
-ent sinks.</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-Is it intentional that setting backlight_brightness=3D0 results in full bri=
-ghtness, or should it disable the backlight?</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-If this is unintended, I would be happy to submit a patch.</div>
-<div class=3D"elementToProof" style=3D"text-align: left; text-indent: 0px; =
-background-color: rgb(255, 255, 255); margin: 1em 0px; font-family: Calibri=
-, Helvetica, sans-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-Best regards,<br>
-Murat Timar</div>
-<div class=3D"elementToProof" style=3D"font-family: Calibri, Helvetica, san=
-s-serif; font-size: 12pt; color: rgb(0, 0, 0);">
-<br>
-</div>
-</body>
-</html>
-
---_000_AM0PR09MB2721EE485450B020EF146C85D35A2AM0PR09MB2721eurp_--
