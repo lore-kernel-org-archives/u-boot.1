@@ -2,27 +2,27 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E04A606A333
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 14:25:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07D0A606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 14:25:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wq8UXUmh
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nkHT88fu
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 326E440531;
-	Mon, 21 Dec 2026 14:25:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4195840538;
+	Mon, 21 Dec 2026 14:25:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id w4iJRBOcWwdq; Mon, 21 Dec 2026 14:25:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 774FA40538
+ id qi2cPn-m5HUd; Mon, 21 Dec 2026 14:25:03 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 292C940560
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797863101;
-	b=eNEDt3VZQXFr+f+R+l11GFoK6xepMp3pd9O+JdQut/0JdmHOqeJzIspiu0yc2zZCXL6L
-	 RwfAn3vswvQKqJ8bTqcKp+ymyR9kfLHFfrU8ZIADUvOCp0KkQyXb0E95+fdaxD9oinSsH
-	 FItcfu2hQNYtZ6hArROJJdrFtPCxT46dryZfk3dpyFat6vEpCnKPdXtnc5tK2/j0Wp5pz
-	 qFVMkjM67ccgzaXqm7y7BCrA9OCdxEOBpdNGWqfOpRKh0ZxLl8AZqmsk1gXgmtH0EVyrk
-	 hYaRF23QoKSXQGcku3Ll+84c6trP3rBGPRLqV7NkBIwvv+sCCnvQHlYEwHNPg4yLfTQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797863103;
+	b=JuMQZl2GwR8YxVRn+YlNJnX/wqnyeIwt7LR4pTrGTImbAcQQtBgzofdH8rVMJauh/b2J
+	 jMGIfjve2r/4WzLfk/qJ5b4bz/h3hVzOtmg8k0wbjVE5aww7dyJ+iYvKJqd6uMvik0WZk
+	 H7QoYpuYwXMAOaiAmGjdp+N52ZplMA7HKoeiCOXSLERv9GFqgLNQt1LDzDbghvtG3XlTj
+	 1FszI6Wkohju+prG6vONiDn7nTvbqbNU2CLo7OPwigV38GhVBbEUu5zq8yr++++d2hl7E
+	 DXF8nkfmoNNEygiWWytK+kDfOaDMAu5R1TJj3EUQS7P0RICKS/E0u/CQdkWT+EsE0xA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797863101;
+	c=relaxed/relaxed; t=1797863103;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
@@ -32,41 +32,41 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Virus-Status:X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=jNNphjYtGrjj85dl3oxyIdyV1UuE1mnIAhj/B//e0h4=;
-	b=jv43goWTy668lJ3HMHMUhQ660VQhW/Oqa4gu6BAe4lRTKsOMxGad5Lb6ginIEnR4H3fe
-	 MA79CJeH3YN7YhRGzMya6KqGmJpU5A3bffU+cVwanIjUkrkff1rcwkvZgS98zfu5dFnE1
-	 ZMcIO7V5+XwirGVY0iVaV+RvTYN9rg1Zg8HgmBjt8D4z5pOugDzyoMBQFxHyGd7iRUOyV
-	 kO90hH4AkxJGtbrfa7PzyjM+BB/bLMiBmR7CbwirzQ58MyCDBH8Qag0aoPrkUgC3/F3iE
-	 YKiwA79Ga3M8YN77E3biOhPdPwQPkWfvX13MoqJhzCpXNqW8nh8vl/UPYDAEncJL4cg==
+	bh=apQWxJ72mQaiIcClp3xw96Z7spNMwy9+MCPYxQW/2NU=;
+	b=saAS2A0qLyI8rS+Ji8zPweYmQevCww8TvL1rVtPhrf6SKq1252zfbze/IQ4umZYztI4n
+	 MyEw24xD+lA6kS27+JjYKPBKLjPpM8LynfSXTGz9O5+HspxvXyCK0VwqZF1tfS1YKVvnU
+	 CIjHwhndAaTOfzbZ97jGYGayEYzWhjvgtQiNKI0A3J4fUApi4gYE7EE+Nzwl863dfvnW4
+	 hO9a6KxMqTs1wZfJejFJ1+wQ5LCVO4sqVUcAQfP9sD7WyqOxfHK95kDCOdMkwJrmG6xD6
+	 srUGR3qEmDluVmz/st7DzAb795ok+ufIlrbiyBjkikM+g9+BmUHXgoCbRJJvW8nCIeA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797863101;
-	bh=jNNphjYtGrjj85dl3oxyIdyV1UuE1mnIAhj/B//e0h4=;
+	d=lists.u-boot-project.org; s=default; t=1797863103;
+	bh=apQWxJ72mQaiIcClp3xw96Z7spNMwy9+MCPYxQW/2NU=;
 	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=wq8UXUmhyB05XQgWNdQvveer+RKcA5SsdodUhSR7dTcz3jaaaCW3VVyvlhT6StHQ3
-	 h0Z9GeGZySutG3kJOCuLTLMGYG7KjO+Nu7G1fqnzUANYhTFhstL1AnmPbmhDMVkLLZ
-	 b8ygD/BbYFiRihdIUrpniKF+VDfMVDcmXtuBHFf7v87tNdJYviGlos4i8tC++q7y3a
-	 DMAOGhBS1ahO8bhoiKPqfzPWRUdwjVoEx5pMYh6WC/wvObVIFZpqLhrvzptnWp2t2A
-	 RB8nd6FUu7B2VFLnLxdmJlOSDFax0bHxSDACLfIkKP0/Rz6mmi95ne+EJjaCv8nhaB
-	 QOhgOtw7eMtpw==
+	b=nkHT88fuleOek7/ONY6yZlIsIBlFdXyFxZosZvNLS2cpi/vsIL+PbwJZ1zgDzHD5e
+	 /woILdChzqIVfH43am4583wMKJFd6ntar3W7d6+OKDTexBIqD3U0E4mkq7R0YKtA5b
+	 Ba5WqpieRheLjPxUBdS8CYY00eNs8Q6PFx+HxbvSDmkXVpnT8OMaU4o1r+pSvkNxOC
+	 4cfmZjdE7R/e4NdmWh++ZQUzt9iHH/IRb+3Il8sOeiszY5NUCyMol2f5dWRvP7iNvn
+	 uhY4rhldDaM7mRS+CNyoBwAaBgINuEgHwRTfMN5cm1i2Kcui1GwnjGxOClp9Fvi0EN
+	 6Npubt0XZsQog==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 774FA40538;
-	Mon, 21 Dec 2026 14:25:01 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 292C940560;
+	Mon, 21 Dec 2026 14:25:03 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id CC144D32
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 11:50:23 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 175D1330
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 11:50:24 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id BD1116067A
+ by smtp3.osuosl.org (Postfix) with ESMTP id F01B860674
  for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 11:50:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id vB1rvKdVc-jW for <u-boot@lists.u-boot-project.org>;
+ id dZubWgv-eZ4A for <u-boot@lists.u-boot-project.org>;
  Mon, 21 Dec 2026 11:50:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 32F8360674
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 329A860629
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
 X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
  helo=phobos.denx.de; envelope-from=wangyang25@otcaix.iscas.ac.cn;
@@ -76,47 +76,49 @@ Authentication-Results: smtp3.osuosl.org; dmarc=none (p=none dis=none)
 Authentication-Results: smtp3.osuosl.org;
  spf=fail smtp.mailfrom=otcaix.iscas.ac.cn
 Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 32F8360674
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 329A860629
  for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 11:50:19 +0000 (UTC)
 Received: by phobos.denx.de (Postfix, from userid 109)
- id 9A9BB81D6A; Mon, 21 Dec 2026 12:50:16 +0100 (CET)
+ id A81BB847DD; Mon, 21 Dec 2026 12:50:16 +0100 (CET)
 Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
  (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 0C6AE81D6A
- for <u-boot@lists.denx.de>; Mon, 21 Dec 2026 12:50:13 +0100 (CET)
+ by phobos.denx.de (Postfix) with ESMTPS id 921D78056B
+ for <u-boot@lists.denx.de>; Mon, 21 Dec 2026 12:50:11 +0100 (CET)
 Authentication-Results: phobos.denx.de; dmarc=none (p=none dis=none)
  header.from=otcaix.iscas.ac.cn
 Authentication-Results: phobos.denx.de;
  spf=pass smtp.mailfrom=wangyang25@otcaix.iscas.ac.cn
 Received: from [127.0.1.1] (unknown [124.16.137.194])
- by APP-03 (Coremail) with SMTP id rQCowADHU19nEilrw+OSAA--.5973S6;
- Mon, 21 Dec 2026 19:50:09 +0800 (CST)
+ by APP-03 (Coremail) with SMTP id rQCowADHU19nEilrw+OSAA--.5973S5;
+ Mon, 21 Dec 2026 19:50:06 +0800 (CST)
 From: wangyang <wangyang25@otcaix.iscas.ac.cn>
 To: u-boot@lists.denx.de
-Subject: [PATCH] x86: physmem: add "memory" clobber to invlpg inline asm
+Subject: [PATCH] powerpc: add "memory" clobber to MMIO helpers in io.h
 Date: Mon, 21 Dec 2026 11:33:28 -0000
-Message-ID: <179785280887.659214.15605384924023261213@otcaix.iscas.ac.cn>
+Message-ID: <179785280886.659214.14119953994309310702@otcaix.iscas.ac.cn>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: rQCowADHU19nEilrw+OSAA--.5973S6
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
- VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUOO7k0a2IF6w4kM7kC6x804xWl14x267AK
- xVW5JVWrJwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0rVWrJVCq3wAFIxvE14AKwVWUJVWUGw
- A2048vs2IY020E87I2jVAFwI0_JF0E3s1l82xGYIkIc2x26xkF7I0E14v26r4j6ryUM28l
- Y4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF
- 4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_
- Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2
- AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv2
- 0xvE14v26r1Y6r17McIj6I8E87Iv67AKxVWxJVW8Jr1lOx8S6xCaFVCjc4AY6r1j6r4UM4
- x0Y48IcVAKI48JMxkIecxEwVAFwVW8KwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkE
- bVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67
- AF67kF1VAFwI0_Jr0_JrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI
- 42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMI
- IF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBI
- daVFxhVjvjDU0xZFpf9x07bwL0OUUUUU=
+X-CM-TRANSID: rQCowADHU19nEilrw+OSAA--.5973S5
+X-Coremail-Antispam: 1UD129KBjvJXoWxCw4kZF15GrWkZrWxWFW8Crg_yoW5Ww18pr
+ WDK397Ka1vkrn7Jr97Kr4rXFyfKF17GrykXF9xur4qkF1DZr18Aryjyw1qyr4UXF1rZa1j
+ vFZxCryrWFs3XF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUPSb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26ryj6rWUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+ 8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Gr0_Xr1l8cAvFVAK0II2c7xJM28CjxkF
+ 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUJVWUCwA2z4x0Y4vE2Ix0cI8IcV
+ CY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv
+ 6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcV
+ AaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0E
+ x4A2jsIE14v26F4j6r4UJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc2xSY4
+ AK67AK6r4kMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8C
+ rVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUJVWUXw
+ CIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x02
+ 67AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr
+ 1j6F4UJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7I
+ U5K2MUUUUUU==
 X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
 X-Virus-Status: Clean
@@ -137,24 +139,100 @@ X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arch/x86/lib/physmem.c executes invlpg without a "memory" clobber after
-updating a page-directory entry. Add "memory" so the compiler cannot
-reorder or cache unrelated memory accesses across the TLB invalidation.
+The ordered PowerPC in_*() and out_*() MMIO helpers in
+arch/powerpc/include/asm/io.h execute sync/twi/isync but omit "memory"
+from their inline assembly clobber lists (unlike Linux's
+arch/powerpc/include/asm/io.h). Add "memory" to all ten helpers so the
+compiler cannot reorder unrelated memory accesses across MMIO barriers.
 
-Not build- or runtime-tested on x86 hardware (verified patch context
+Not build- or runtime-tested on PowerPC hardware (verified patch context
 against current main).
 
 Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
 ---
-diff --git a/arch/x86/lib/physmem.c b/arch/x86/lib/physmem.c
---- a/arch/x86/lib/physmem.c
-+++ b/arch/x86/lib/physmem.c
-@@ -88,6 +88,7 @@
- 			"invlpg %0\n\t"
- 			:
- 			: "m" (*(uint8_t *)virt)
-+			: "memory"
- 		);
- 	}
+diff --git a/arch/powerpc/include/asm/io.h b/arch/powerpc/include/asm/io.h
+--- a/arch/powerpc/include/asm/io.h
++++ b/arch/powerpc/include/asm/io.h
+@@ -183,7 +183,7 @@
+ 	__asm__ __volatile__(
+ 		"sync; lbz%U1%X1 %0,%1;\n"
+ 		"twi 0,%0,0;\n"
+-		"isync" : "=r" (ret) : "m" (*addr));
++		"isync" : "=r" (ret) : "m" (*addr) : "memory");
+ 	return ret;
  }
+ 
+@@ -192,7 +192,7 @@
+ 	__asm__ __volatile__("sync;\n"
+ 			     "stb%U0%X0 %1,%0;\n"
+ 			     : "=m" (*addr)
+-			     : "r" (val));
++			     : "r" (val) : "memory");
+ }
+ 
+ static inline u16 in_le16(const volatile unsigned short __iomem *addr)
+@@ -202,7 +202,7 @@
+ 	__asm__ __volatile__("sync; lhbrx %0,0,%1;\n"
+ 			     "twi 0,%0,0;\n"
+ 			     "isync" : "=r" (ret) :
+-			      "r" (addr), "m" (*addr));
++			      "r" (addr), "m" (*addr) : "memory");
+ 	return ret;
+ }
+ 
+@@ -212,19 +212,19 @@
+ 
+ 	__asm__ __volatile__("sync; lhz%U1%X1 %0,%1;\n"
+ 			     "twi 0,%0,0;\n"
+-			     "isync" : "=r" (ret) : "m" (*addr));
++			     "isync" : "=r" (ret) : "m" (*addr) : "memory");
+ 	return ret;
+ }
+ 
+ static inline void out_le16(volatile unsigned short __iomem *addr, u16 val)
+ {
+ 	__asm__ __volatile__("sync; sthbrx %1,0,%2" : "=m" (*addr) :
+-			      "r" (val), "r" (addr));
++			      "r" (val), "r" (addr) : "memory");
+ }
+ 
+ static inline void out_be16(volatile unsigned short __iomem *addr, u16 val)
+ {
+-	__asm__ __volatile__("sync; sth%U0%X0 %1,%0" : "=m" (*addr) : "r" (val));
++	__asm__ __volatile__("sync; sth%U0%X0 %1,%0" : "=m" (*addr) : "r" (val) : "memory");
+ }
+ 
+ static inline u32 in_le32(const volatile unsigned __iomem *addr)
+@@ -234,7 +234,7 @@
+ 	__asm__ __volatile__("sync; lwbrx %0,0,%1;\n"
+ 			     "twi 0,%0,0;\n"
+ 			     "isync" : "=r" (ret) :
+-			     "r" (addr), "m" (*addr));
++			     "r" (addr), "m" (*addr) : "memory");
+ 	return ret;
+ }
+ 
+@@ -244,19 +244,19 @@
+ 
+ 	__asm__ __volatile__("sync; lwz%U1%X1 %0,%1;\n"
+ 			     "twi 0,%0,0;\n"
+-			     "isync" : "=r" (ret) : "m" (*addr));
++			     "isync" : "=r" (ret) : "m" (*addr) : "memory");
+ 	return ret;
+ }
+ 
+ static inline void out_le32(volatile unsigned __iomem *addr, u32 val)
+ {
+ 	__asm__ __volatile__("sync; stwbrx %1,0,%2" : "=m" (*addr) :
+-			     "r" (val), "r" (addr));
++			     "r" (val), "r" (addr) : "memory");
+ }
+ 
+ static inline void out_be32(volatile unsigned __iomem *addr, u32 val)
+ {
+-	__asm__ __volatile__("sync; stw%U0%X0 %1,%0" : "=m" (*addr) : "r" (val));
++	__asm__ __volatile__("sync; stw%U0%X0 %1,%0" : "=m" (*addr) : "r" (val) : "memory");
+ }
+ 
+ /* Clear and set bits in one shot. These macros can be used to clear and
 
