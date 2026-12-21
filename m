@@ -1,246 +1,191 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFD3C606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD1F7606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=m2+rl74K;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=gw5dr+I4;
-	dkim=pass (1024-bit key, unprotected) header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=SG0Vi65Q
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=b9CENova;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mN8ciy5l
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A741C4062B;
-	Mon, 21 Dec 2026 10:01:51 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A509D6066F;
+	Mon, 21 Dec 2026 10:01:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mk9m9-A54EeN; Mon, 21 Dec 2026 10:01:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9D4C740624
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847310;
-	b=cH2jQhV0cpqUbjDXP/nro0+/sqM3lpR034E7ppIMIz8OrtN3vIAXs2JNtTukiMu8Wf/1
-	 jUOSQsU8Wl9P2nt7TqwaKfvfb+GomdFn3Ca5K+/A74A8dUxRsWDFi/iPMR4bhEsHklOwY
-	 GbkXJIxa5rMyoQeEc29TfsxMmHTxto5e6pbppimbDb2uUAxrgOVmHqDYbW3N42WIAY8j9
-	 mg4rh6Fw2oHtw2XLZ2OihB91BTvUnlhXym4RoxmDY9OzY8+y6xhJFIpyZFrfXxnxk2XIF
-	 JbsJWH8kGbr+5D/LkcQsvPbLb0HIW8t1UPs9OCd9svXLHkgf8f8ECfkfGWvQLNP35eg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id K3Ov26STeAKh; Mon, 21 Dec 2026 10:01:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CEF9C6067C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847306;
+	b=Cd03+CfV1yfxUlhfMduvST5jLnNkJZgvzblwTntY58kmECS9/Uu4T2njD0uLlskCcvEC
+	 rm5T04NqRJlKwMUJPXRYi3Ky6BmH+9aesuIOqia2IPepxTnsdEA/TC3x/9Oi9NgfDO0Au
+	 buVoGZHDimq96Hwua6m/F/9Qxg2kNiK632BGDKjFV3ul1AelMbdaAy9nZbbpZlYozYgsH
+	 jb4iqoH75QJqnyh++1u/l6D7ud/dzNLwNXaO7F6Nts9mmAyT/kPtJARvXsz6Uu4n4Hz25
+	 kZ0b0w91nHF/H7EIEtwFi1+eJYvnbFzPBcc2JyGlhILmhzVwG6SXdHyHbrEls2N7SuQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797847310;
+	c=relaxed/relaxed; t=1797847306;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:X-IronPort-AV:
-	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-traffictypediagnostic:x-ms-publictraffictype:client-request-id:
-	 request-id:x-ms-office365-filtering-correlation-id:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=zhkiW2JZPvmCob4sb2+PHIoCjMtQMWpcEe3uyB3Yx1w=;
-	b=oeRlnhWStB0i/g1m0CMnNnb/lSXFVYyZtf+2PwyaOO4H5wO6K3WdIJSJ+iVdFgQxRnrb
-	 hTEZe2D82oxU8jPUV6vP3C9dBPm5DJW/iGASbUIjzUcRg6Iu64ZgzpOII3AHwZkFwfFAP
-	 vze70d+ZiHN2MjHsLzuJiC21vfKQBcnux04tFL7+j3uYWz3uDm5F1qoV8t3iAqJtLqFdh
-	 LgWSVEqtcHXyBC689+F0n/ALVcfNDdNyfvcTHSUStCvczCSd+k1r3EhLKiv9MRusby1as
-	 M3qibv2jTqm2yzyovXeGPegKIvkQ0ekCYxn5Dy5VDmoRJxNFauUlmNHKX+muSv09kZg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=infineon.com;
-	dkim=pass header.d=infineon.com header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=gw5dr+I4;
-	dkim=pass header.d=infineon.onmicrosoft.com header.i=@infineon.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-infineon-onmicrosoft-com header.b=SG0Vi65Q;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=8tPHL/riZ7xIUACi/UCtLHoewpNYM4ZC4WbnyIYIPKM=;
+	b=pK25g3Cu6WcuKrlc8cagyNDHvSwPNw8SDgqnhbHt1co5xVjYrjGRV1Th1l/WaCdq1WfO
+	 fpoCLyeDDlwTSmgWtBWd9RZa1h8Jxp9oK1IdcVz3ttDbdlqvxCjnS3s6pOPp+hBSF34EV
+	 4QR/VF6QnyuRXMjgombuKnr8Dh9O2J/DUA6KYwGRwX2e+GGGbNv10TduClBa99CwQH5tg
+	 WwQJ4Zw6fklxaNYtaR1ddtt/wKFZi/tXxj+s36pZDLfzjZAlGRqIcNp3yx1goTmPLQpVj
+	 gs57g70lPsq13TP+xJULS4L0NmhOgvC3JEboJCNyoZluqmPO/Jes7e8u9wrTEhfw77Q==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797847310;
-	bh=zhkiW2JZPvmCob4sb2+PHIoCjMtQMWpcEe3uyB3Yx1w=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797847305;
+	bh=8tPHL/riZ7xIUACi/UCtLHoewpNYM4ZC4WbnyIYIPKM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=m2+rl74KYVm7M+cUgKk9QNb6bnt9A4YSECflBB5jaTg7JQSTLLl3W/ncTBSp7//BY
-	 NZqM0GBQmhCRmsJW3Y3g78YYhA11KxleKrxkHNW2wS36H5lCxxP3RWrwNfmyWm+Kgp
-	 SKWXlOZVCC1ZUdEvtarTC7R0yqyXqO2hGPhKyQwo6bdPu0wQ2TcTYh3/BqeCggAeGR
-	 Hvz7iwurQEf609/xGmxwOoUixs3G43LCpfJTzIQEOWSPCw3uSDGHsGDVWeYF7DovxN
-	 SLzVMYUR4PjnJ3Y9J2f230StoR46uwP3Tr0bdw6mlIEhoaiDrgsyCMQa71EXVFJdEp
-	 lyjWxxq1zxoTA==
+	b=b9CENova1/CUJSlIkulF3WWZ6Mig5pWLlJ2kh3KH8Ii/OhYocawiST5dZFcavMEGS
+	 REYQ5DI62yZhDgNzgGJdM1bvmp7JAHF1hGZP5Qv5bajSWeI1PtxwJeQrfA+ZZ6LdVr
+	 a13OqP/tfsUJF7n7IE5gflBH8POYyh8/9bK+e0E7lKu+UZRg4XX7TFlhoM2flwBL2L
+	 L1tSc2BQn1r/66JY4wZHNaiyjRwGhVJHYrE71SHb7Yl3Zv1ZBBQvQRCFmeXZSSkA3t
+	 wg3WimpMGprJ86QqAq0YSWCx4riLiixwLb/eOHueedWQGlcbpTb+6Gu8IChUcUuA85
+	 pYzqffeKFdxOg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9D4C740624;
-	Mon, 21 Dec 2026 10:01:50 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 4FCB7DA6
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:55:41 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CEF9C6067C;
+	Mon, 21 Dec 2026 10:01:45 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5128A1A6
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:09 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 3F9CC40520
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:55:41 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 42F18400CD
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id WDhw3Rx35sJB for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 08:55:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 076E54051D
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:18f0:1e00:4::6"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a00:18f0:1e00:4::6;
- helo=smtp14.infineon.com; envelope-from=takahiro.kuwano@infineon.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=infineon.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (1024-bit key, unprotected) header.d=infineon.com
- header.i=@infineon.com header.a=rsa-sha256 header.s=IFXMAIL header.b=gw5dr+I4;
- dkim=pass (1024-bit key,
- unprotected) header.d=infineon.onmicrosoft.com
- header.i=@infineon.onmicrosoft.com header.a=rsa-sha256
- header.s=selector2-infineon-onmicrosoft-com header.b=SG0Vi65Q
-Received: from smtp14.infineon.com (smtp14.infineon.com
- [IPv6:2a00:18f0:1e00:4::6])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 076E54051D
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:55:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
- d=infineon.com; i=@infineon.com; q=dns/txt; s=IFXMAIL;
- t=1797843340; x=1829379340;
- h=from:to:cc:subject:date:message-id:references:
- in-reply-to:content-transfer-encoding:mime-version;
- bh=zhkiW2JZPvmCob4sb2+PHIoCjMtQMWpcEe3uyB3Yx1w=;
- b=gw5dr+I4ae420ShAzFxrx4oVKrwAOaUekR9wjzGFLrrqrwxrkH4cPpTf
- Qz5IAdrX8PGempZHXK0+8D8WRSBfSPOyMdv55zuIJhAEH1SovndIrBC4f
- WjhKW9TdGboj9A9VFweStg0GBvuzSZTZk8TaX08/eL93+yxqmsa2Lg+mx M=;
-X-CSE-ConnectionGUID: +2fzMMVXRZy39fvDso0p3A==
-X-CSE-MsgGUID: +tlhhgT2SUuHrfUsY36NOw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="161503614"
-X-IronPort-AV: E=Sophos;i="6.29,118,1794870000"; d="scan'208";a="161503614"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO MUCSE819.infineon.com) ([172.23.29.45])
- by smtp14.infineon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384;
- 21 Dec 2026 09:55:38 +0100
-Received: from MUCSE832.infineon.com (172.23.7.104) by MUCSE819.infineon.com
- (172.23.29.45) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Mon, 21 Dec
- 2026 09:55:37 +0100
-Received: from DMUCS0010.ifxdmz.net (10.32.24.68) by MUCSE832.infineon.com
- (172.23.7.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
- Transport; Mon, 21 Dec 2026 09:55:37 +0100
-Received: from AM0PR07CU002.outbound.protection.outlook.com (40.93.65.70) by
- ifxsmtp-edge.infineon.com (10.32.8.116) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 09:55:37 +0100
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SDcmaLlfR2bY for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 08:30:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 6CE6140071
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::429"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::429; helo=mail-wr1-x429.google.com;
+ envelope-from=ansuelsmth@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=mN8ciy5l
+Received: from mail-wr1-x429.google.com (mail-wr1-x429.google.com
+ [IPv6:2a00:1450:4864:20::429])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6CE6140071
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:06 +0000 (UTC)
+Received: by mail-wr1-x429.google.com with SMTP id
+ ffacd0b85a97d-4efce145bd7so432289f8f.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:30:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=infineon.onmicrosoft.com; s=selector2-infineon-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=zhkiW2JZPvmCob4sb2+PHIoCjMtQMWpcEe3uyB3Yx1w=;
- b=SG0Vi65QPLgH5jEpQfmWgRpHK0OebHZACwT3OUSh4Ij9LgOEhF37iUgRogSMx5N5nOA2AU11nc6jImx9RR7LYmKiXWwMSWJCFGLthJ8nOfk7Ap5xtdbd1329Nc8ZEeZbjo8SFClYB5Vyc13+5GGgcXy9Ejj8d2FVTNKYVTYE8mw=
-Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
- (2603:10a6:250:101::14) by AS8PR03MB10151.eurprd03.prod.outlook.com with HTTP
- via P2P; Mon, 21 Dec 2026 08:55:35 +0000
-Received: from MA9PR03MB672438.eurprd03.prod.outlook.com
- ([fe80::bc79:b6b8:9e94:bb18]) by MA9PR03MB672438.eurprd03.prod.outlook.com
- ([fe80::bc79:b6b8:9e94:bb18%3]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 08:55:35 +0000
-From: <Takahiro.Kuwano@infineon.com>
-To: <bastien.curutchet@bootlin.com>, <u-boot@lists.u-boot-project.org>
-CC: <thomas.petazzoni@bootlin.com>, <vigneshr@ti.com>, <trini@konsulko.com>,
- <aristo.chen@canonical.com>, <chengminglin@mxic.com.tw>,
- <linchengming884@gmail.com>, <alvinzhou@mxic.com.tw>,
- <Tudor.Ambarus@microchip.com>, <Cyrille.Pitchen@microchip.com>,
- <miquel.raynal@bootlin.com>
-Subject: RE: [PATCH 0/5] mtd: spi-nor: add generic flash support
-Thread-Topic: [PATCH 0/5] mtd: spi-nor: add generic flash support
-Thread-Index: AQHdgnXfAPmcBLPBx0m/25Vxq8tgF7dhiR0AgADjQNCABN9doA==
-Date: Mon, 21 Dec 2026 08:55:35 +0000
-Message-ID: <MA9PR03MB672438E91529D2CED17F199C6893592@MA9PR03MB672438.eurprd03.prod.outlook.com>
-References: <20261202-spi-nor-sfdp-v1-0-7da74b91566d@bootlin.com>
- <e9fe73d5-7403-4dcc-9125-bf76004dedfa@bootlin.com>
- <MA9PR03MB672438F1E8D8DACD531E706AEE935C2@MA9PR03MB672438.eurprd03.prod.outlook.com>
-In-Reply-To: <MA9PR03MB672438F1E8D8DACD531E706AEE935C2@MA9PR03MB672438.eurprd03.prod.outlook.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=infineon.com;
-x-ms-traffictypediagnostic: MA9PR03MB672438:EE_|AS8PR03MB10151:EE_
-x-ms-publictraffictype: Email
-client-request-id: 8e75559d-3504-40ee-89c2-e9c97b8fca71
-request-id: cd1322c7-3682-4ec0-60cf-08df5f402d8f
-x-ms-office365-filtering-correlation-id: cd1322c7-3682-4ec0-60cf-08df5f402d8f
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;
- ARA:13230040|366016|23010399003|1800799024|376014|7416014|10067099003|3023799007|6133799003|261028144727099003|261021121427099003|261022075727099003|261022105027099003|261026140227099003|261102123227099003|11063799006|56012099006|38070700021|4143699003|22082099003|18002099003;
-x-microsoft-antispam-message-info: php1eMkutxi4f2eP57XjRFZxggjMU9+b2sSNIFTSLItqJNIr3gZIE2bYAIAfY4Dsrduea1pPjjBKHHQMNxyCwEStXqgXuIlwLNwpE0zyIaC73lTi6gmlOyksLVN1zW5bSJ8DvFtU66tiE4UodTSIeXsEJNOc+Kr/cmovzzJyVaqpYDEFve3IBapra0rYulLaXbXvXqO8FpCRXxRrrSim7e/FmEBbwmUKaWKiDk1n2F5au24Gnk6GAS00Hp9KleNyH/3c4I1gNtqYf70wQbG98o6bwVtTLEgvaZJZq9K0Yu6CMmKC4PB/r0VoOH3PrGYHFqIKZ81eQDswB1G5tIWmffBjAPJoFRR2+YosSJD6seVGPLoX1qqxt5ZI4Q2MVhV4Nfugk3Y3bDaf8as4z0PmJrabOkH9jOzOkto1i4YG1/SGQhnWgyO80LRJHod/luaATLwKsyKcfK+cpoA4mI5gbcpVzV+n+xDotA91m5MjG1bJLxOuKkpOnuq3q2wigvW2Zzoe+ZwFG6q+VeQL6YCHa6UM14kCUuMEW0dDwH9AdsfqQrfrNz/q9gGCFUHGUEPUJGqg0jQVMQ1sObUkxm8sPV4nWEUWAyuimNmpdXSP6D2d2LHGd7lFi+hYx55MqsbrhLea3yMczoNFEqwWIzyeD8Zy12jOnbtCTGDukwvSROpdQ/kCKDpBl6dQjtjzxnDJ4qytGaTYAcODrPpIa64nUnAH8GHbQze6+mMGUDKprOQ=
-x-forefront-antispam-report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
- SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(10067099003)(3023799007)(6133799003)(261028144727099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026140227099003)(261102123227099003)(11063799006)(56012099006)(38070700021)(4143699003)(22082099003)(18002099003);
- DIR:OUT; SFP:1102; 
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?M3hKc0cwL0ZXQWlFbG13VnYvcmpZZ0hLV054eEhYWmh6ZUpqZjNzT3JzdU9L?=
- =?utf-8?B?QmdVV2pqWVJHRVJnck4velFLcTRwWDBOWnVZMGozRVh0c3ZSYUtmbnk5SEkx?=
- =?utf-8?B?bE9DRHdSQ0luVW9BRzdjU1Zua2p0dE1VVEtOZzhZSmNnYWhOSjlxbjNtTFhO?=
- =?utf-8?B?NFZObDE5UU9RYzlPc1h4Tjl4M0NaNGpGdFk3Rk15MXdCR05yZkw1UTRRNDdK?=
- =?utf-8?B?b01ZUmxXbzBpcWtFd3A2K09lbENiWFhXOEF3d3RuNTM2M1FqVlZnUm03UjY2?=
- =?utf-8?B?VEJxQjNhL3hxL1hTajRGdENFODFBYlhWL1pCOGxHeENrZHQ2M3FLZTVhREtp?=
- =?utf-8?B?UHBLcExRZGNNOTB0cWEvWG5hMSs1dmZ4RkdhS0EvMDIvZ3VZZ1hkVTF6dm11?=
- =?utf-8?B?enFuYTd2UVNWalIvKy9NdEZVbzNPWm1kNDJCd1ZoWWlvRDFFRnl3WjRXb25l?=
- =?utf-8?B?MFMzUlhETHZiUE4vcnBLY1RWVXVkUnY5WlFwSjlRZEFHOEZNQitLQ0p4TEs1?=
- =?utf-8?B?U1pVUXB5RlZENC8ydFRzMzFyV3hOZjRHQ1E3N3NJbzNpeGRsM1VFazNnNnFH?=
- =?utf-8?B?cWc3TXAvT09nZXRtM2RGS2djNVd0M1daVHZHWmx5VC95aEZyUXc3M3dTQXRW?=
- =?utf-8?B?N2pVSmVrMTBXNENhWVI2VkN5Z1VQRFRqeWpSUUtBeGhwbzkxQUoxVy9OUm1s?=
- =?utf-8?B?bVVNZ2VHaTh4TldJd2NDREZQdE1KZEMxdEhZTkpKTzJYbnNLbWdheXRGTmFn?=
- =?utf-8?B?azFrQStXb1VFd3dXYm5Fbll4YU4yRk1SRGtRQkltQ2x2N1J3UHBmT2UreXpP?=
- =?utf-8?B?aDc4b0k3VVFYMzc3UmRybXBJdkc1NmJJbFJrUlQzeGY4UEJvME1SL2JZZ09a?=
- =?utf-8?B?a254eXVTREpWVGFaMzhCMGVHdFNTcGZOYmk2NzhtTVFFajlMZzR3Nm1xbWEx?=
- =?utf-8?B?ZElhMjh4cm5GcUFWRndqckFlTk1jWHF6UGFUZnM5eDN4a3VyaG5Ya3U0NGJH?=
- =?utf-8?B?alBNVUhhRXFZTjAyN281L2Fmb3MvVERtcmEyL2pKcDFvUlZ2QjFUZ0orcDIz?=
- =?utf-8?B?WGtjMHltQmNELzBIa1I5d1B4Tit4RnVJbVlqQ2k3dWo0S2d5dlZ3M0pXYlhL?=
- =?utf-8?B?RzN1aVpscC83a0lqRldHUUI2ZFkwMDZDTFp4aUVIMzRoMW9MWHI1cnRMTzFR?=
- =?utf-8?B?c21VTXpPMHN0bU5nR01LNWxHMEJHakU2Qi9SVmVVcUZXRVFqSDVSWDk4NEZr?=
- =?utf-8?B?NWI2elVkVGk2c1hSM1JVZzhDZjB3Q2Zvdlo3TzNBVThna29UZzFHUjl1a090?=
- =?utf-8?B?UDRzTGlXTUlpY1dIMzBUbTNSSDU1Z0tlQzZSZllOdDBYMEpiUmpiSmVUeDUx?=
- =?utf-8?B?eEJ4VzRRU2dHQkc1TDd0bFIxSDg3Sk1sOGl4clRYb0xXVG5LOUZXR3p0NE0r?=
- =?utf-8?B?MDI4UUplMmVkaVFCMlY5RWQvWGFsOHNBWFJjemhUSVFNc0lQVzBlQzZycVFu?=
- =?utf-8?B?ZkFpMHdQUlBSRExaU1FyWmQ4Y3FQYmlRc2ttaG1yK3d5eTVUL0hvMkJreWZ6?=
- =?utf-8?B?UjNqTE45OTBuZ2c0Q1lOd2RBYjdMaThtUlRkbUoxZ3R2ckZTUFNRd0c1OFZj?=
- =?utf-8?B?ZytBN0lhQXVSVXdwNTROWTdIdVIxU2FMTWNZVW1CYUhMSklwU3MwK0dWU3ho?=
- =?utf-8?B?TTdrdkp3Nmdtam1ZanNoZDZiZEZXdTE2WklvalBCOVhkbkw5Y1o4ZEp5T0Vo?=
- =?utf-8?B?V1BSb1kwbW5oaTFaak5uTDFHb1lEbWtJd1pCR2JUZzFhYWhIL2xRTVZsSURO?=
- =?utf-8?B?MVZ5OXBybStKSkRlY25uL09ybFlYUVcwOVUyRER4bmdVdU1Va3pabmZ0cXNT?=
- =?utf-8?B?TjQ0eW1yamlYenZCdHN1emJhS3JsUmNYeGo0NEJXNkVoclRqMEcxWUNKS2E2?=
- =?utf-8?B?aElwZ1BmQ1dkV0JTV0gyS1VMYWxVU1pnRUF4cEZ2Nm5jdmc5UjZ0ZG1oakJp?=
- =?utf-8?B?UnQwTElldU96RDdJb0NGaUp3Vlp2bERld29ET21iWU5DSGtnRjRRRGM4dVhW?=
- =?utf-8?B?QjZNSktmZk4wV3A4MFNxcUFCZUZ5MnRuMzZ1RzRsWnFqZmJhMHgrcDVDWldQ?=
- =?utf-8?B?V1g3ei9IQjg1UENOWE9WVzZYcmJIZXZqQ2tvRXc3REN6cXFUU2NBZ1RsL1ZN?=
- =?utf-8?B?OW1iTlFPalpTa3p2c3orVWdzYk5pM1VRTzV0aHhuYXR4Uk9GMVRrbk80dTV3?=
- =?utf-8?B?L0kySHNKTDRINVZ3Yk13eTVtK3BENWpTdFFCcXJEa2FFbTlVUWZkT1NTWWRO?=
- =?utf-8?B?dndPcitWT1ZnR1RIWHNNb1Npa2dKaGZBNFBHVWNMUUpwdG9NaHl6UT09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ d=gmail.com; s=20260707; t=1797841805; x=1798446605;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=8tPHL/riZ7xIUACi/UCtLHoewpNYM4ZC4WbnyIYIPKM=;
+ b=mN8ciy5l8M+Bgd0jkfiqkVJrsP6EJ8gQETdLdG1OvSNQmvXUfgE9yoLe6jMD+6DKIs
+ LDQHj94ZEWA08brzQFEno9lupXkH3jseQ3Z7ygBUD/nIQVneWAEUb2/NJgzuPgbZHnaC
+ 7tDtoHrXTFlsHXcn4S2o9oZm85cY8SWyHS0gas0pJMiOv/xALPB9HX4UDpwDSY62FNrT
+ qGzPiwiuXt2HmYZ9bdI2/Q0ELjZoSX1KruTfCz9dk5HgyFbGqgLseNxW5WzhDokxse66
+ 20yeM0qSuzxcYodI4lih1W1Psy0WFG6Kn1TfLL4zz4rZcYdPuLthBuOsz4N/3Mv2QPUz
+ Zt8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1797841805; x=1798446605;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=8tPHL/riZ7xIUACi/UCtLHoewpNYM4ZC4WbnyIYIPKM=;
+ b=AGfAzAIHe90n9t4w2tEmhiLBKGuWqMecgAg/sQ+7VG809NKAbpagNjJRtnGTEBsMi/
+ hhl2YDZOaG95dZNgQ66gp/jtiwpPoY/SoOpQpHqmtuUXVCdNCmefsdbLBVzHd4eW+Cdt
+ kU73+AAIJ2Yhp3TOAg+1rCTMrWezRq3E40kFCT0ADHlt64nfQV/ptI5p1HWtzCm7Vq+2
+ qfTWp9DEezTCXCUExUj2tvufugGVj7iWOZKxsyF8WeJIOuqNBToTES0R70czUlSdiZqo
+ FHId/ZCcLiJg+r1d47ykhtuQBhfNG/3BEUSzMLl0RnvRQhwGmD6cw58CFWCvwLifISK8
+ rC3g==
+X-Forwarded-Encrypted: i=1;
+ AL+hErHfce7npFfsLiUpWB7ydpuNnsbNauRvaQxuV+97wvpL21mYWyq5T29xVcWuYh4pjW4d3YnDCws=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHZ0VMzj3lT1snUwEBkST6gxKhXOzEFtknKJjKHqNDwHwVAmXuX
+ 0X+KlrDRUlDvo5NglHBjzw7ojClvpXAZCTBloj+gHDTz52cuEqoJZVRg
+X-Gm-Gg: AZFdTZd/SqM+LDFxPntVp8seC9OCrSUx+78lJvPOHTMepazCGh98PgHtxZGUM//+FEn
+ LLFFzZsYrRGUN2v+x6SMar6gJ8Gdx2z6t9qOcrIjvD4Ztybw9CKCmUQ+oKDcrmC2HDb3mqheeJL
+ z7Moj9+0cJlTw22YtkjSerwAd27Q+DwI/f4qTJ0Krfbvj2F35WpJh7cXCz38yEDUr/JalSo1TbG
+ Q08Dy0qm/+0n0SndF7hzfDoIM/DkKa+ZeLZmwqENevlrIWIqYuUb1z6TC3dwc6/Ejh7MBwYKiTM
+ Uu+0HmAxauZdNCiJY1UWyLsxtyq3Su37O8mCLP7ZYfD8ruJCbxUfjgZWXbOSx4jpqPsx2aCAmf1
+ B0n89uIL1eFxdgG/qSxUsuFRrlcW0ntTQFab7WQC+Fl7g+MwxiFJdBYIsNiPUKbS+KpIc4pq9/r
+ sa2ffH5GfasUH2SEbVvD+re76aOO65G17X5xnWegrWryV/vfTtLe3XcR2ZJAHPRMFn9E4THlJfq
+ /rGbHEDrnHiylcP200h72GOlkB4RGjxduRfVHe6VF48/74jZ22J3Z9rjM5aATXYd+wI4v6FQhLW
+ 2qvyXaP2vxb8etvKMRACQveIwUYb8L6Wnf5NKgoC9dAZoWgfTwZq2OB4eocovzCJ/2FHlqj9YRk
+ mA3MeSJpWSNR9Oioy8aSGm+rKbXx3QrXBybLgKZMcra7dVh5YoBuJPqLidrMCjpDVaEckauzlrG
+ aM8kTuLDOLtO2kh5LCuo4ZTSQ=
+X-Received: by 2002:a5d:5c89:0:b0:4e9:b74e:67e with SMTP id
+ ffacd0b85a97d-4eee16073e8mr10114478f8f.21.1797841804650; 
+ Mon, 21 Dec 2026 00:30:04 -0800 (PST)
+Received: from Ansuel-XPS24.localdomain
+ (host-80-180-234-241.pool80180.interbusiness.it. [80.180.234.241])
+ by smtp.googlemail.com with ESMTPSA id
+ ffacd0b85a97d-4efe6eb15bbsm3733564f8f.42.2026.12.21.00.30.01
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 00:30:04 -0800 (PST)
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Tom Rini <trini@konsulko.com>,
+ Marek Vasut <marek.vasut+socfpga@mailbox.org>,
+ Simon Goldschmidt <simon.k.r.goldschmidt@gmail.com>,
+ Tien Fong Chee <tien.fong.chee@altera.com>, Peng Fan <peng.fan@nxp.com>,
+ Mattijs Korpershoek <mkorpershoek@kernel.org>,
+ Alexey Charkov <alchark@flipper.net>, Michal Simek <michal.simek@amd.com>,
+ "Lucien.Jheng" <lucienzx159@gmail.com>,
+ Christian Marangi <ansuelsmth@gmail.com>, Ye Li <ye.li@nxp.com>,
+ Daniel Golle <daniel@makrotopia.org>,
+ Padmarao Begari <padmarao.begari@amd.com>,
+ Casey Connolly <casey.connolly@linaro.org>,
+ Aristo Chen <aristo.chen@canonical.com>,
+ Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ "Maxin B. John" <maxin.john@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Mehmet Fide <mehmet.fide@screeningeagle.com>,
+ Philippe Reynes <philippe.reynes@softathome.com>,
+ Vincent Jardin <vjardin@free.fr>,
+ Ludwig Nussel <ludwig.nussel@siemens.com>,
+ Carlo Caione <ccaione@baylibre.com>,
+ Quentin Schulz <quentin.schulz@cherry.de>,
+ Chen Huei Lok <chen.huei.lok@altera.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Anshul Dalal <anshuld@ti.com>, Johan Jonker <jbx6244@gmail.com>,
+ Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>,
+ =?UTF-8?q?Jo=C3=A3o=20Loureiro?= <joaofl@gmail.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ Mateus Lima Alves <mateuslima.ti@gmail.com>,
+ Balaji Selvanathan <balaji.selvanathan@oss.qualcomm.com>,
+ Tan Siewert <tan.siewert@9elements.com>,
+ Neha Malcom Francis <n-francis@ti.com>,
+ Charles Perry <charles.perry@microchip.com>,
+ Sumit Garg <sumit.garg@oss.qualcomm.com>,
+ Kuan-Wei Chiu <visitorckw@gmail.com>,
+ James Hilliard <james.hilliard1@gmail.com>,
+ Jerome Forissier <jerome.forissier@arm.com>,
+ Ana Bobillo <anabobillo3@gmail.com>,
+ Frieder Schrempf <frieder.schrempf@kontron.de>,
+ Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
+ Martin Schwan <m.schwan@phytec.de>, u-boot@lists.u-boot-project.org
+Cc: Simon Glass <sjg@chromium.org>
+Subject: [PATCH v14 10/10] test: dm: Add test for FW Loader feature
+Date: Mon, 21 Dec 2026 09:29:19 +0100
+Message-ID: <20261221082921.77478-11-ansuelsmth@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261221082921.77478-1-ansuelsmth@gmail.com>
+References: <20261221082921.77478-1-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: MP5iIxttpQ4CEBGX+MGO+oYABMgYR8gux9dQZKpIHYT92sZ8Lx0E5p6G1AaXUshObS4rCZSzDh0JuUCX01SYc0D1vHuTYHH+7vn//dxT3dyO9pchMYCQcqX/R1jZZvfDiX6Jn2qvnVRB5dPNZI5T4Ny40YRrSmMAB8MeRtn54LhsiPB5prYnWQXzfJvBDq4IAGqyDv1/kK3OgyAk9t1d2gh/9AZryuDd02iJpXrLJEBD91QDijPjVyILZkjdv+ltv1eaHzKUl68i92cAieZJJaUq2NyhEXaVCruzWsG7UeINh+RPv6TLKelM03rNSDHBAsp3Q8xkCO+DqfbrGOkizg==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MA9PR03MB672438.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: cd1322c7-3682-4ec0-60cf-08df5f402d8f
-X-MS-Exchange-CrossTenant-originalarrivaltime: 21 Dec 2026 08:55:35.6238 (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: eeb8d0e8-3544-41d3-aac6-934c309faf5a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: LQowHhNODkV/1TI024GmtMGXNspETca0eao5dysyYeXCM+uxAZMgOskyhqGQ+IxEjtojlpPa1lmHdJtceIFV3yLncdc3fyX0imL9dpv6FTk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR03MB10151
-X-OriginatorOrg: infineon.com
+Content-Transfer-Encoding: 8bit
 X-Mailman-Approved-At: Mon, 21 Dec 2026 10:01:21 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -251,33 +196,536 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PiBIaSBCYXN0aWVuLA0KPiANCj4gPiBIaSBhbGwsDQo+ID4NCj4gPiBPbiAxMi8yLzI2IDQ6NTcg
-UE0sIEJhc3RpZW4gQ3VydXRjaGV0IHdyb3RlOg0KPiA+ID4gU0ZEUCBwcm92aWRlcyBlbm91Z2gg
-aW5mb3JtYXRpb24gdG8gc3VjY2Vzc2Z1bGx5IGluaXRpYWxpemUgYSBOT1ItZmxhc2gNCj4gPiA+
-IGNoaXAuIFlldCBpZiB0aGUgSkVERUMgSUQgb2YgYSBOT1ItZmxhc2ggaXNuJ3QgbGlzdGVkIGlu
-IG9uZSBvZiB0aGUNCj4gPiA+IG1hbnVmYWN0dXJlciB0YWJsZXMsIGl0cyBpbml0aWFsaXphdGlv
-biBmYWlscywgZXZlbiBpZiBpdCBjb250YWlucyBTRkRQDQo+ID4gPiB0YWJsZXMuDQo+ID4gPg0K
-PiA+ID4gQWRkIGEgImdlbmVyaWMgZmxhc2giIHRvIGJlIHVzZWQgYXMgYSBmYWxsYmFjayB3aGVu
-IHRoZSBKRURFQyBJRCBpc24ndA0KPiA+ID4gcmVjb2duaXplZC4gVGhlIGluaXRpYWxpemF0aW9u
-IHRoZW4gcmVsaWVzIG9ubHkgb24gdGhlIFNGRFAgcGFyc2luZy4NCj4gPiA+DQo+ID4gPiBBbHNv
-IGFkZCBzdXBwb3J0IGZvciBwYXJzaW5nIHRoZSBvcHRpb25hbCA0LUJ5dGVzIEFkZHJlc3MgSW5z
-dHJ1Y3Rpb24NCj4gPiA+IFRhYmxlIHRvIGJlIGFibGUgdG8gc3VwcG9ydCBnZW5lcmljIGZsYXNo
-IGJpZ2dlciB0aGFuIDE2IE1pQi4NCj4gPiA+DQo+ID4gPiBQYXRjaCAxIHRvIDMgcHJlcGFyZSB0
-aGUgaW50cm9kdWN0aW9uIG9mIHRoZSBnZW5lcmljIGZsYXNoIHN1cHBvcnQuDQo+ID4gPiBQYXRj
-aCA0IGFkZHMgdGhlIGdlbmVyaWMgZmxhc2ggc3VwcG9ydA0KPiA+ID4gUGF0Y2ggNSBhZGRzIDRC
-QUlUIHN1cHBvcnQNCj4gPiA+DQo+ID4gR2VudGxlIHBpbmcgaGVyZSA6KQ0KPiA+DQo+ID4gSGFz
-IGFueW9uZSBoYWQgYSBjaGFuY2UgdG8gdGFrZSBhIGxvb2sgYXQgdGhpcz8NCj4gPg0KPiBTb3Jy
-eSwgbm90IHlldCwgYnV0IEknbGwgdGFrZSBzb21lIHRpbWUgdG8gbG9vayBpbnRvIHRoaXMuDQo+
-IA0KPiBUaGUgaWRlYSBvZiBnZW5lcmljIGZsYXNoIG11c3QgYmUgaW1wbGVtZW50ZWQgdG8gcHJl
-dmVudCB0aGUgSUQNCj4gdGFibGUgZm9ybSBncm93aW5nIHRvbyBsYXJnZS4NCj4gDQoNCkkndmUg
-dGVzdGVkIHdpdGggYSBjb3VwbGUgb2YgU3BhbnNpb24gY2hpcHMgd2l0aG91dCBlbmFibGluZyBD
-T05GSUdfU1BBTlNJT04NCmFuZCBjb25maXJtZWQgdGhhdCB0aGV5IHdvcmsgZmluZS4gSSd2ZSBs
-ZWZ0IG9uZSBxdWVzdGlvbiBvbiAjMyBwYXRjaC4NCg0KVGVzdGVkLWJ5OiBUYWthaGlybyBLdXdh
-bm8gPHRha2FoaXJvLmt1d2Fub0BpbmZpbmVvbi5jb20+DQoNCg0KDQoNCg==
+Add basic test for FW Loader feature for the Filesystem way and FIP.
+
+Additional MMC testing image are added that loads a dummy firmware.bin in
+a fat partition or a simple FIP blob.
+
+Reviewed-by: Simon Glass <sjg@chromium.org>
+Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+---
+ arch/sandbox/dts/test.dts          |  38 +++++
+ configs/sandbox64_defconfig        |   2 +
+ configs/sandbox_defconfig          |   2 +
+ configs/sandbox_flattree_defconfig |   2 +
+ configs/sandbox_noinst_defconfig   |   2 +
+ configs/sandbox_spl_defconfig      |   4 +
+ configs/sandbox_vpl_defconfig      |   4 +
+ test/dm/Makefile                   |   1 +
+ test/dm/fw_loader.c                | 254 +++++++++++++++++++++++++++++
+ test/py/tests/test_ut.py           |  58 +++++++
+ 10 files changed, 367 insertions(+)
+ create mode 100644 test/dm/fw_loader.c
+
+diff --git a/arch/sandbox/dts/test.dts b/arch/sandbox/dts/test.dts
+index 4e4bc871be0b..436bd6efb047 100644
+--- a/arch/sandbox/dts/test.dts
++++ b/arch/sandbox/dts/test.dts
+@@ -191,6 +191,18 @@
+ 		};
+ 	};
+ 
++	fs_loader: fs-loader {
++		bootph-all;
++		compatible = "u-boot,fs-loader";
++		phandlepart = <&mmc14 1>;
++	};
++
++	fip_loader: fip-loader {
++		bootph-all;
++		compatible = "u-boot,fip-loader";
++		phandlepart = <&mmc15 1>;
++	};
++
+ 	cedit: cedit {
+ 	};
+ 
+@@ -1431,6 +1443,20 @@
+ 		filename = "mmc13.img";
+ 	};
+ 
++	/* This is used for FS Loader tests */
++	mmc14: mmc14 {
++		status = "disabled";
++		compatible = "sandbox,mmc";
++		filename = "mmc14.img";
++	};
++
++	/* This is used for FIP Loader tests */
++	mmc15: mmc15 {
++		status = "disabled";
++		compatible = "sandbox,mmc";
++		filename = "mmc15.img";
++	};
++
+ 	pch {
+ 		compatible = "sandbox,pch";
+ 	};
+@@ -2218,6 +2244,18 @@
+ 		ethphy1: ethernet-phy@1 {
+ 			reg = <1>;
+ 		};
++
++		ethernet-phy@2 {
++			reg = <2>;
++
++			firmware-loader = <&fs_loader>;
++		};
++
++		ethernet-phy@3 {
++			reg = <3>;
++
++			firmware-loader = <&fip_loader>;
++		};
+ 	};
+ 
+ 	pm-bus-test {
+diff --git a/configs/sandbox64_defconfig b/configs/sandbox64_defconfig
+index c54e1d8141b8..820cc12c19b9 100644
+--- a/configs/sandbox64_defconfig
++++ b/configs/sandbox64_defconfig
+@@ -176,6 +176,8 @@ CONFIG_CROS_EC_SPI=y
+ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_I2C_EEPROM=y
++CONFIG_FIP_LOADER=y
++CONFIG_FS_LOADER=y
+ CONFIG_MMC_SANDBOX=y
+ CONFIG_DM_MTD=y
+ CONFIG_MTD_RAW_NAND=y
+diff --git a/configs/sandbox_defconfig b/configs/sandbox_defconfig
+index 626daa3f624a..88c96534bf13 100644
+--- a/configs/sandbox_defconfig
++++ b/configs/sandbox_defconfig
+@@ -266,6 +266,8 @@ CONFIG_CROS_EC_SPI=y
+ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_I2C_EEPROM=y
++CONFIG_FIP_LOADER=y
++CONFIG_FS_LOADER=y
+ CONFIG_SPI_EEPROM=y
+ CONFIG_MMC_PCI=y
+ CONFIG_MMC_SANDBOX=y
+diff --git a/configs/sandbox_flattree_defconfig b/configs/sandbox_flattree_defconfig
+index 0b048ac085b7..d1a61538317d 100644
+--- a/configs/sandbox_flattree_defconfig
++++ b/configs/sandbox_flattree_defconfig
+@@ -139,6 +139,8 @@ CONFIG_CROS_EC_SPI=y
+ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_I2C_EEPROM=y
++CONFIG_FIP_LOADER=y
++CONFIG_FS_LOADER=y
+ CONFIG_MMC_SANDBOX=y
+ CONFIG_SPI_FLASH_SANDBOX=y
+ CONFIG_BOOTDEV_SPI_FLASH=y
+diff --git a/configs/sandbox_noinst_defconfig b/configs/sandbox_noinst_defconfig
+index 4bb5c5372201..96801d774bbd 100644
+--- a/configs/sandbox_noinst_defconfig
++++ b/configs/sandbox_noinst_defconfig
+@@ -175,7 +175,9 @@ CONFIG_CROS_EC_SPI=y
+ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_SPL_PWRSEQ=y
++CONFIG_FIP_LOADER=y
+ CONFIG_FS_LOADER=y
++CONFIG_SPL_FIP_LOADER=y
+ CONFIG_SPL_FS_LOADER=y
+ CONFIG_MMC_SANDBOX=y
+ CONFIG_DM_MTD=y
+diff --git a/configs/sandbox_spl_defconfig b/configs/sandbox_spl_defconfig
+index 869a1f9640c5..8c6ab81c0e4f 100644
+--- a/configs/sandbox_spl_defconfig
++++ b/configs/sandbox_spl_defconfig
+@@ -155,6 +155,10 @@ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_SPL_PWRSEQ=y
+ CONFIG_I2C_EEPROM=y
++CONFIG_FIP_LOADER=y
++CONFIG_FS_LOADER=y
++CONFIG_SPL_FIP_LOADER=y
++CONFIG_SPL_FS_LOADER=y
+ CONFIG_MMC_SANDBOX=y
+ CONFIG_SPI_FLASH_SANDBOX=y
+ CONFIG_SPI_FLASH_ATMEL=y
+diff --git a/configs/sandbox_vpl_defconfig b/configs/sandbox_vpl_defconfig
+index e0b3a2d7112c..b48dc59a4abd 100644
+--- a/configs/sandbox_vpl_defconfig
++++ b/configs/sandbox_vpl_defconfig
+@@ -160,6 +160,10 @@ CONFIG_CROS_EC_SPI=y
+ CONFIG_P2SB=y
+ CONFIG_PWRSEQ=y
+ CONFIG_SPL_PWRSEQ=y
++CONFIG_FIP_LOADER=y
++CONFIG_FS_LOADER=y
++CONFIG_SPL_FIP_LOADER=y
++CONFIG_SPL_FS_LOADER=y
+ CONFIG_MMC_SANDBOX=y
+ CONFIG_SPI_FLASH_SANDBOX=y
+ CONFIG_SPI_FLASH_ATMEL=y
+diff --git a/test/dm/Makefile b/test/dm/Makefile
+index 253051eae969..fa8a472fce26 100644
+--- a/test/dm/Makefile
++++ b/test/dm/Makefile
+@@ -90,6 +90,7 @@ obj-$(CONFIG_EXTCON) += extcon.o
+ ifneq ($(CONFIG_EFI_PARTITION),)
+ obj-$(CONFIG_FASTBOOT_FLASH_MMC) += fastboot.o
+ endif
++obj-$(CONFIG_FW_LOADER_UCLASS) += fw_loader.o
+ obj-$(CONFIG_FIRMWARE) += firmware.o
+ obj-$(CONFIG_DM_FPGA) += fpga.o
+ obj-$(CONFIG_FWU_MDATA_GPT_BLK) += fwu_mdata.o
+diff --git a/test/dm/fw_loader.c b/test/dm/fw_loader.c
+new file mode 100644
+index 000000000000..a1a6990f095f
+--- /dev/null
++++ b/test/dm/fw_loader.c
+@@ -0,0 +1,254 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++#include <dm.h>
++#include <dm/device.h>
++#include <dm/lists.h>
++#include <dm/test.h>
++#include <fw_loader.h>
++#include <test/test.h>
++#include <test/ut.h>
++
++/* uuidgen -n @dns --md5 --name test = 45a113ac-c7f2-30b0-90a5-a399ab912716*/
++#define TEST_UUID	"45a113ac-c7f2-30b0-90a5-a399ab912716"
++#define TEST_INVAL_UUID	"300b74d6-cc34-4e68-ba5d-733157f633f7"
++
++static int bind_mmc(struct unit_test_state *uts, const char *mmc)
++{
++	struct udevice *dev;
++	ofnode root, node;
++
++	/* Enable the mmc node for this test */
++	root = oftree_root(oftree_default());
++	node = ofnode_find_subnode(root, mmc);
++	ut_assert(ofnode_valid(node));
++	ut_assertok(lists_bind_fdt(gd->dm_root, node, &dev, NULL, false));
++
++	return 0;
++}
++
++static int fw_loader_get_dev(struct unit_test_state *uts,
++			     const char *name, struct udevice **devp)
++{
++	struct udevice *mdio_dev;
++	ofnode mdio_node, phy_node;
++
++	ut_assertok(uclass_get_device_by_name(UCLASS_MDIO, "mdio-test",
++					      &mdio_dev));
++
++	mdio_node = dev_ofnode(mdio_dev);
++	ut_assert(ofnode_valid(mdio_node));
++
++	phy_node = ofnode_find_subnode(mdio_node, name);
++	ut_assert(ofnode_valid(phy_node));
++
++	return get_fw_loader_from_node(phy_node, devp);
++}
++
++static int dm_test_fs_loader_get(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc14"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@1", &fw_loader_dev);
++	ut_asserteq(-ENODEV, ret);
++	ut_assertnull(fw_loader_dev);
++
++	fw_loader_dev = NULL;
++	ret = fw_loader_get_dev(uts, "ethernet-phy@2", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	return 0;
++}
++DM_TEST(dm_test_fs_loader_get, UTF_SCAN_FDT);
++
++static int dm_test_fip_loader_get(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc15"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@3", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	return 0;
++}
++DM_TEST(dm_test_fip_loader_get, UTF_SCAN_FDT);
++
++static int dm_test_fs_loader_get_fw_size(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc14"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@2", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	ret = request_firmware_size(fw_loader_dev, "firmware.bin");
++	ut_asserteq(15, ret);
++
++	return 0;
++}
++DM_TEST(dm_test_fs_loader_get_fw_size, UTF_SCAN_FDT);
++
++static int dm_test_fip_loader_get_fw_size(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc15"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@3", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	ret = request_firmware_size(fw_loader_dev, TEST_UUID);
++	ut_asserteq(5, ret);
++
++	return 0;
++}
++DM_TEST(dm_test_fip_loader_get_fw_size, UTF_SCAN_FDT);
++
++static int dm_test_fs_loader_get_fw_in_buf(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int firmware_size = 15;
++	char *buf;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc14"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@2", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	ret = request_firmware_size(fw_loader_dev, "firmware.bin");
++	ut_asserteq(firmware_size, ret);
++
++	ret = request_firmware_size(fw_loader_dev, "firmware2.bin");
++	ut_asserteq(-ENOENT, ret);
++
++	buf = calloc(firmware_size, sizeof(*buf));
++	ut_assertnonnull(buf);
++
++	/* Normal read */
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size, 0);
++	ut_asserteq(firmware_size, ret);
++	ut_asserteq_mem("This is a test\n", buf, firmware_size);
++
++	/* Read up to size */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size - 5, 0);
++	ut_asserteq(firmware_size - 5, ret);
++	ut_asserteq_mem("This is a \0\0\0\0\0", buf, firmware_size);
++
++	/* Read at offset */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size - 10, 10);
++	ut_asserteq(firmware_size - 10, ret);
++	ut_asserteq_mem("test\n\0\0\0\0\0\0\0\0\0\0", buf, firmware_size);
++
++	/* Read at offset with bigger buffer but firmware ends */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size, 10);
++	ut_asserteq(firmware_size - 10, ret);
++	ut_asserteq_mem("test\n\0\0\0\0\0\0\0\0\0\0", buf, firmware_size);
++
++	/* Read at offset equal to firmware size */
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size, firmware_size);
++	ut_asserteq(0, ret);
++
++	/* Read at offset beyond firmware size */
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware.bin",
++					buf, firmware_size, firmware_size + 1);
++	ut_asserteq(-EINVAL, ret);
++
++	/* Non existent file */
++	ret = request_firmware_into_buf(fw_loader_dev, "firmware2.bin",
++					buf, firmware_size, 0);
++	ut_asserteq(-ENOENT, ret);
++
++	free(buf);
++	return 0;
++}
++DM_TEST(dm_test_fs_loader_get_fw_in_buf, UTF_SCAN_FDT);
++
++static int dm_test_fip_loader_get_fw_in_buf(struct unit_test_state *uts)
++{
++	struct udevice *fw_loader_dev = NULL;
++	int firmware_size = 5;
++	char *buf;
++	int ret;
++
++	ut_assertok(bind_mmc(uts, "mmc15"));
++
++	ret = fw_loader_get_dev(uts, "ethernet-phy@3", &fw_loader_dev);
++	ut_assertok(ret);
++	ut_assertnonnull(fw_loader_dev);
++
++	ret = request_firmware_size(fw_loader_dev, TEST_UUID);
++	ut_asserteq(firmware_size, ret);
++
++	ret = request_firmware_size(fw_loader_dev, TEST_INVAL_UUID);
++	ut_asserteq(-ENOENT, ret);
++
++	buf = calloc(firmware_size, sizeof(*buf));
++	ut_assertnonnull(buf);
++
++	/* Normal read */
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size, 0);
++	ut_asserteq(firmware_size, ret);
++	ut_asserteq_mem("test\n", buf, firmware_size);
++
++	/* Read up to size */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size - 1, 0);
++	ut_asserteq(firmware_size - 1, ret);
++	ut_asserteq_mem("test\0", buf, firmware_size);
++
++	/* Read at offset */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size - 2, 2);
++	ut_asserteq(firmware_size - 2, ret);
++	ut_asserteq_mem("st\n\0\0", buf, firmware_size);
++
++	/* Read at offset with bigger buffer but firmware ends */
++	memset(buf, 0, firmware_size);
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size, 2);
++	ut_asserteq(firmware_size - 2, ret);
++	ut_asserteq_mem("st\n\0\0", buf, firmware_size);
++
++	/* Read at offset equal to firmware size */
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size, firmware_size);
++	ut_asserteq(0, ret);
++
++	/* Read at offset beyond firmware size */
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_UUID,
++					buf, firmware_size, firmware_size + 1);
++	ut_asserteq(-EINVAL, ret);
++
++	/* Non existent file */
++	ret = request_firmware_into_buf(fw_loader_dev, TEST_INVAL_UUID,
++					buf, firmware_size, 0);
++	ut_asserteq(-ENOENT, ret);
++
++	free(buf);
++	return 0;
++}
++DM_TEST(dm_test_fip_loader_get_fw_in_buf, UTF_SCAN_FDT);
+diff --git a/test/py/tests/test_ut.py b/test/py/tests/test_ut.py
+index 1eb66705f4a3..7c9a3f917d8d 100644
+--- a/test/py/tests/test_ut.py
++++ b/test/py/tests/test_ut.py
+@@ -15,6 +15,7 @@ import os.path
+ import re
+ import filelock
+ import pytest
++import uuid
+ 
+ import utils
+ # pylint: disable=E0611
+@@ -562,6 +563,61 @@ def test_ut_dm_init(ubman):
+     with open(fn, 'wb') as fh:
+         fh.write(data)
+ 
++def setup_fw_loader_fs_image(ubman):
++    """Create a 2MB disk image with a dummy firmware on it"""
++    mmc_dev = 14
++    fname, mnt = fs_helper.setup_image(ubman, mmc_dev, 0xc, img_size=2)
++
++    fw = os.path.join(mnt, 'firmware.bin')
++    data = b'This is a test\n'
++    with open(fw, 'wb') as fh:
++        fh.write(data)
++
++    fsfile = 'vfat1M.img'
++    utils.run_and_log(ubman, f'fallocate -l 1M {fsfile}')
++    utils.run_and_log(ubman, f'mkfs.vfat {fsfile}')
++    utils.run_and_log(ubman, ['sh', '-c', f'mcopy -i {fsfile} {mnt}/* ::/'])
++    copy_partition(ubman, fsfile, fname)
++    utils.run_and_log(ubman, f'rm -rf {mnt}')
++    utils.run_and_log(ubman, f'rm -f {fsfile}')
++
++
++def setup_fw_loader_fip_image(ubman):
++    """Create a 2MB disk image with a FIP blob on it"""
++    mmc_dev = 15
++    fname, mnt = fs_helper.setup_image(ubman, mmc_dev, 0x83, img_size=2)
++
++    fw_name = 'test'
++    data = b'test\n'
++
++    fip_toc_header_size = struct.calcsize('<IIQ')
++    fip_toc_entry_uuid = uuid.uuid3(uuid.NAMESPACE_DNS, fw_name)
++    fip_toc_entry_size = len(fip_toc_entry_uuid.bytes) + struct.calcsize('<QQQ')
++
++    fipfile = 'test.fip'
++    with open(fipfile, 'wb') as fh:
++        # TOC Header: name, serial, flags
++        fh.write(struct.pack('<IIQ', 0xaa640001, 0x12345678, 0))
++
++        # TOC Entry: UUID, offset, size, flags
++        fh.write(fip_toc_entry_uuid.bytes +
++            struct.pack('<QQQ',
++                fip_toc_header_size + 2 * fip_toc_entry_size,
++                len(data), 0))
++
++        # TOC Entry End Marker: Zero UUID + offset set to size of entire FIP
++        # Assume alignment as 1
++        fh.write(uuid.UUID(int=0).bytes +
++            struct.pack('<QQQ',
++                fip_toc_header_size + 2 * fip_toc_entry_size + len(data),
++                0, 0))
++
++        # Append data
++        fh.write(data)
++
++    copy_partition(ubman, fipfile, fname)
++    utils.run_and_log(ubman, f'rm -rf {mnt}')
++    utils.run_and_log(ubman, f'rm -f {fipfile}')
+ 
+ def setup_efi_image(ubman):
+     """Create a 20MB disk image with an EFI app on it"""
+@@ -637,6 +693,8 @@ def setup_bootstd_images(ubman):
+     setup_cedit_file(ubman)
+     setup_cros_image(ubman)
+     setup_android_image(ubman)
++    setup_fw_loader_fs_image(ubman)
++    setup_fw_loader_fip_image(ubman)
+     setup_efi_image(ubman)
+     setup_rauc_image(ubman, 10)
+     setup_rauc_image(ubman, 13, ('boot_a', 'root_a', 'boot_b', 'root_b'))
+-- 
+2.55.0
+
