@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E87606A332
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF79606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Heh2ALvE;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uR1uL7s3
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=L9eQCaqK;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gyDdjXw/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7B55E405EF;
-	Mon, 21 Dec 2026 10:01:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 63303606F6;
+	Mon, 21 Dec 2026 10:01:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 12v9oSCKOaYh; Mon, 21 Dec 2026 10:01:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 875F8405DC
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847304;
-	b=LTunA6m9109ZyWyI6X/Ysd1sqag99a1FKF+9Ia5Z4nQyv6Jue+uCD+vovaqQ77/KgjMm
-	 bu4g9SbMiv9HnVg7meqjP+ni0CLXFxzZjVW3Hq1qvaDMgAivXt/hJfypPhG2+lK5pmz/j
-	 gLZo9kCJCErRk4vdpIgAf097jY6etbEtZZrQ4I+keDn1G6I3zOMfRkHDfJP/4qSyersRn
-	 +5NnjsmcgDz9ixU6tAnCU5Cckznda9SutSLoK389vflQLwrVOJYDVJ0GWXkzH4wkhuKUB
-	 o1rsY8joOw3ELcxWfFi+TqGVTsnx+G/fGAFzdrGESXwyNR/H3O3hf6o5WV7us4a/MXA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MNq8oLcQTYUn; Mon, 21 Dec 2026 10:01:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D1B636066F
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847303;
+	b=O1LjPbEZi21MK7KZNdErgvyL/JggpbobsoYhU0+Y/vf/QLYQ7eTwil/uUTuu7DsVqSRn
+	 UWMXGJGZX+e7Jk7jnC/Ef26+WBQsNvLzfIrcUzuNunuik30ES+52XfbDXde1yD/R+tQ6S
+	 bBohWnoT62olL4O3aQDsQz2snvOaikVQR/JY0ZYj89F/eEDV+MAmNTUWitBi0334o9Q80
+	 ZGa+xTapL7wASSQ59hNeSl44eoHX/viBy98ryVKT1OlRww4Jq2suqnfCVXcIAQG6qfayX
+	 wpoN/y0JkxqrQ0rGjrDAloDqTSDCe5+ur/ZM3GJjrMlPJYX6TGA4g+IGff4pQHjRWtQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797847304;
+	c=relaxed/relaxed; t=1797847303;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,108 +33,108 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=7OSu7iPWS0z0R78bPDC336EEC1vU6JDJmkvUdjzVbsM=;
-	b=PfmcX+7F655LzJ5nPsrQUVzgP2j6YOg1jPJNnXfND7S/Snpjr3EQmIg7Rql82owhzgTr
-	 dOzE758sPlYD8c/lzt8CkZqqQT7q1tlEi+pY7t1HrEkTNhigDRG/843xfPuA35uxhS8/Y
-	 RbMmwBrFwQZIhFmtK6+A/Ck9VvkwO97vpOVDzu64EknrNpPuY/0t1f1V5W2qO518MkVlD
-	 TfBiwtzMQwl9vZ+s9JYJzEpqmJ2NXyDjHEE5a9P6pHsYDLAv287NiecGvRF8PuQfmkNUa
-	 +O60BJmFwG3Oae50e8BAyQ7MRbwQLTrAH/+7+n3UiPpUNF6Be+4V9lGD3fNQ4cFn35w==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=AK2toR0yRVUx4lT80S+/PjH6dAiLvnQxDHQ9mnQkTVM=;
+	b=dS+2egAckDM00CZxeqbbDX7WuFHn4lYvb0cLdvAfejRbKAjkgVlyAYID+7P80nqJTSC7
+	 iOP8/50OH2iLIrXo2qy4l7Vff6xzvYEs+DETVvzREjy9te9y1+E876rW2jWVV07PE4wLQ
+	 awmibH6A0Lhoz7k0rhq9Yl3WXGLq9i/Uv+2vlLH0oLhamPcx1BhrBDSataAXGqnq99gFy
+	 /rGg12nxoVRIxG4LzHHbX2KZC9mhLf0wwhMv8iqppbgwVlJaZWCaZwiCY813K25LRRMtx
+	 ruHYnYG9Q4WeP9yfs0H5TxxYvi+usRzDi7avOaBARP5Q3umKSWKYCz9zvCHmQQ1o4JQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797847304;
-	bh=7OSu7iPWS0z0R78bPDC336EEC1vU6JDJmkvUdjzVbsM=;
+	d=lists.u-boot-project.org; s=default; t=1797847302;
+	bh=AK2toR0yRVUx4lT80S+/PjH6dAiLvnQxDHQ9mnQkTVM=;
 	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=Heh2ALvETaZ7Dmwb6A8poiYv93Vo8YCtjcl2ZI+u9LXSryiqavdhy7nm2AfAPR7P0
-	 u5skFnLU84dBcfWTkwnbwXB3tFEpYzYUdeC3D4KiTb2Pah+mExOzeFuCQXj9Osv5iT
-	 PAjyfauNIkOmUhSE1WerWwKT8FVgVJrkP3Ej+aNgRFQjPh3hgv8z2M24z6oRvr32C3
-	 fEb+e06BStrz5qpNscJN/Yo5slFLsatuQxTWLPCZK2sKxgpK37XxpDbdeuD0ktScXQ
-	 nmylYELvAeVYv4ap5AEmH46rXyh/XawG+kcYLm4tLNy7/xGOsDsyJV0wwH/CsOLHey
-	 IaYw0hbrBEyuA==
+	b=L9eQCaqKETXOKPyesDYordp3KqYvTa5/9qn6JwU6A5xFI6GBK48znJ3ev2q+By4j9
+	 CClJiPehkybrUlpGcGkRg51FkmRSK1nDfjSKdXB3jsqQ4RowxN3UabqJKBAj9mve4b
+	 ybsuLNeHArl3YHjkH0jY71qrpqxF6i+qT/YOQrYS5P8qqyHoS6QX0tPlIO3Koz0OgX
+	 SSlQGY2jkpZr9W5gl6aF898mM30CWH4dy1e2fyS0Ss4MWoHHoJznp9B0P2njDozMQ0
+	 NOdXNSdwzb+688lqoUnW6zWB7/1EXC6RWKRyJubYJ7zEN1vFWtsBsXGVoOAsre397f
+	 TuMtcaobPRgvg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 875F8405DC;
-	Mon, 21 Dec 2026 10:01:44 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 2B6C4105
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:06 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D1B636066F;
+	Mon, 21 Dec 2026 10:01:42 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D4DC4D3
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:02 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1D30A60622
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:06 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id BAADB40560
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a4Bo2PxEtEec for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 08:30:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 05D4260621
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::329"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id p729F7F4detF for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 08:30:01 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 6937D405C9
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::329; helo=mail-wm1-x329.google.com;
+ client-ip=2a00:1450:4864:20::42f; helo=mail-wr1-x42f.google.com;
  envelope-from=ansuelsmth@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=uR1uL7s3
-Received: from mail-wm1-x329.google.com (mail-wm1-x329.google.com
- [IPv6:2a00:1450:4864:20::329])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 05D4260621
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:03 +0000 (UTC)
-Received: by mail-wm1-x329.google.com with SMTP id
- 5b1f17b1804b1-4bdc862b885so1987205e9.2
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:30:03 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=gyDdjXw/
+Received: from mail-wr1-x42f.google.com (mail-wr1-x42f.google.com
+ [IPv6:2a00:1450:4864:20::42f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 6937D405C9
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:30:00 +0000 (UTC)
+Received: by mail-wr1-x42f.google.com with SMTP id
+ ffacd0b85a97d-4ed488691d9so1843144f8f.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:30:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797841802; x=1798446602;
+ d=gmail.com; s=20260707; t=1797841798; x=1798446598;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
  :reply-to:content-type;
- bh=7OSu7iPWS0z0R78bPDC336EEC1vU6JDJmkvUdjzVbsM=;
- b=uR1uL7s3rUCknGMOeMTBi/TYhMVoixJI/H+/K8q81H2phpSMs6A3Zt2OZYn9/ptLmT
- W0udi5A8+cWc3Zx4VZETdlCPcx2tSvN1o1yHRdhs33Gti2BnZ9s6dZhOmLxsKaXMPUXc
- RggnbZcyPzeyhd0FXpu/ygbI6O+nPtUxW3wHb5XjB2maUlhUcWNnhTZoAVBeEALUL9ST
- h6sKPY524tckWOlb5dDAvGp7sS1h5hSq6B6M9WmuTlP1U/+eslWCQjffoE8szxdPKcy1
- OqvnJcOauv4LFHc9SFhVnzRhBHCPK+KVOdU461Y+DnpVKd8Y5nHIdBzENRYl4wGMR74Z
- Y1tA==
+ bh=AK2toR0yRVUx4lT80S+/PjH6dAiLvnQxDHQ9mnQkTVM=;
+ b=gyDdjXw/tAZ+StdvvzKxvW6KweN4fcI0eL7cgIhk1m1PrOQTTLZWJuwN9KOE046jE8
+ DXHSjxAC4Hy92rvF6oGyQ7JvZjjqsfs7Gcuueu79aLsdRY+UEitSeIiuW7WjB0irgGe7
+ I4eBKcdd8D2KkjwkcT4ZJrlr4BPSwjrBzddwVJanFI/iJPIo/j48nmCKcqoOIGdPK/xx
+ e7HKs7tDNyaqVP6sp07/8c1co9vqR714zlzsEHxGqyTII1vu1dWVeJZst2+ICiP3d9VL
+ QlW5AVA0E8eMA0xaZWBb3qlokUlD+bB5e45QGWPJaTU4wfnBgWaPgJrj1G1IfpAEYUnh
+ pufg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797841802; x=1798446602;
+ d=1e100.net; s=20260707; t=1797841798; x=1798446598;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
  :cc:subject:date:message-id:reply-to:content-type;
- bh=7OSu7iPWS0z0R78bPDC336EEC1vU6JDJmkvUdjzVbsM=;
- b=26WzhyAmLPZVlT9jhosolA3Rn7kAHowcG6Ux3B6OzTjsPaBp3h62UyI2ZyoxY8eJDZ
- uy+djz/6xWpL99divZlcqqJBkCGjiQmXs2Yx5DjS9a/ohaTjwD6M81utbcX9wIzQElME
- UcYD346UN9IVx27U4BTpWUOHGBQS8IiJgqUjm79xHjcZ8QikLmgTQC9uP3FFfLPTOmCX
- TUgD3C+IuMrJbXJSG8XjMnrGqcQn8FiaoLmS7Ye9vJKMgLHHdPLKlwAriZO7X+KTfHih
- p6U82Xn7heRt/9lPtU8D9tZ/uFO4WrZOIW6cyDBPlsVQJ8t+YQ7ipAtqwCtocPtV4j5R
- l1dA==
+ bh=AK2toR0yRVUx4lT80S+/PjH6dAiLvnQxDHQ9mnQkTVM=;
+ b=lrDWWXgOcUuyqGcbpObZlAoUjNG/4o1uSMw+jQa925ff5ymHW2BVnttJTA3PKQQuDJ
+ If6FsHKgPVrma+Bu/oEEF0gRKwM32kzyG0HNhe41KRwJ846CBA+hYcjt43lPPmMfYpV5
+ azILAw/TvnR4+IVKE8Z24VotAqiLkIlfsMsW/IHtVUT9eEanfqJtibVG8l5YRGMUiV9F
+ ydFXmQbO2jLB3QgSkaoWpPI+pjzaVg0p//3bneL3zG764GF7UQk2dBg/U5U8J0sjxm1X
+ 9uB4vOp/jsK4kUWxASceANJ3qWo000aadVOvMLQ7fqn8t6tvBR6L9VeuqoFVj+WWZrGd
+ 0bcw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHm12b0gJGLY/oCojS9kIav9ZHMbwlpaLUdT1qmql8ExN8bmQyte1B4UhUu5HZs44mTdLvMwHA=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHYcio4nbT2cneSbxFJ2ME5ifcSjJVdiZRNNfaHxgncmG3Oejt3
- PQcawgqXOr42AdbEEx7OPkdYp2V8ls17Vk/fE5JPZ6BvrYB6tm95t8g0
-X-Gm-Gg: AZFdTZedIyWBaS5fMDWpOvxTbIzYsRBs3ikp/95g4aaDaOuwA7CF9VfLsAsaex5OebI
- Jh4fsfd36XBmNTZcqZyjQmORtj2a1drbCHLN4H1mUfxUiGIbFhgcqI1yDcT872BfINQVKoEfKzE
- BFioGRt9GmTxYcJEXbxFMBDHykok1v07sfeh55+w/fCYesOk9iUhhkz27Z8SPE1hidEXWi5b3oC
- utQUP92rkUvwq3C4Vkp6mzIbYajPayXXJlOP5LeI6wRK+HF1zR4+JxCsrGuPVE4H5X3EstYyNAo
- WZHsw7x9gK4t2VbyjT8ABdnKDuAhT0u7hLxtgJ+jI6L4B8yTJ7BxAcV0j2Nip1FGfxp4Hafzi3N
- 5WnCGvmcEdRgE8zla2GPm/dum0xOPSGyJuvr6w4quNndzvZVi9bd9et0F2q23Tu/PJQnDd61Cc+
- yxG7syumMv/qxkMgWqo0BG79XMH0aZe5dOfy6g8bs2i8CEhljTD+Xx0XTj8IkzP0CZxTwNVElCb
- A2/PI/yrm5pBE9+QtT+p+cO/QV8fD36FTQQ6LsfHOHKVRzaZJE/uwpjs/h6oWgZ4GSpflzH9ahT
- b1EMCvPaxrFp2rMGpQiFnp8mdSstpUX8sIWKq/d4lHriJCjJLJTzen4jKRqz55eP7f9Fldpv6/r
- 47ggfUTLwyjJQ3V7nVGdr5n00/lkkfgRm79jBq2VdRp34jKouYY9D/4LKN6aiW6uqN0VV+AUlzJ
- SuoQ==
-X-Received: by 2002:a05:600c:c096:b0:4bd:b4af:d1ff with SMTP id
- 5b1f17b1804b1-4bdb4afd3c8mr78562665e9.0.1797841801477; 
- Mon, 21 Dec 2026 00:30:01 -0800 (PST)
+ AL+hErGGYz5+kv7ntit/CNDO8GV8r3WsCdKnXXDYCj/VCFM8dcL7ENaHu1U8Xprio4n4Q5V7pDY/hTs=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGz0jGkh53S6m1RiQDaxVF6xSvQm1jOz7ab5IthExsD985/K52O
+ NKEouwWsldbxulCiWRyEt15ESlm0loGwfVSiUgYXPbeHsGQy1DmHXxOP
+X-Gm-Gg: AZFdTZfF/V1pQKP4GsJCk8dWtw+8gFwH3jn4Kx7tCnPbZQvrkgPfzcmZmFxQ9c7VcBO
+ ikx//PY2nUGtPdpxOlR7fSuNwhfYk7TxcCF1btSGMv7nk4pU7fDgl0DwYFKzJX1cz7g4JphAv3p
+ /4BTGoOBCpkKgLKvp0Gd3bNjar+HoslUQauS+kFaDUYB9BBrYoadaPQGR9Iyqb1wNSe/Jsruibg
+ 2mW+U8PLA1/vuenERGPE6b20pD3ZHonnwPbtB2Ge7D04AGAWBmJj/DZ3LP1Y7ey8zDRU4bIJEAc
+ qbmVc96+xRAiNXyPb1+x3gMHx62WuKElizSHv7StszYGarJUm3zuXcCg8msmeEoDIVsUk8GCBHq
+ 1kGv//XF8BAsMxRimeOBecib94O5R0WxNY3RMkfAtdPz72p3yHBJuMmVE18oh0UpOaEKXHUzHXE
+ 389sOaP9MBUa7mwVx5nBY1gRyjlsAMe1XK/T97zyPsbTDT8ahkGesw9WRWVjEC8P83b0BTFFXuT
+ eI5v87XOLcbj/SVKZzgV+Fv8nIkjSKD/VfSAqenxzIOUrVAk1OJnKx6pOejTIlLhKpNj2ckr+sC
+ vH1x5pxrSx8TnSoZo63Pp3ebFmrEgC/X3woziGHU+jfMQMx/Dl77egK8Ab3Ua9UrYEkeYaMOScP
+ 2+Nl3TXrcDTuc0Wp1nd5cTHlOA1+bez5vyTLx7sHLvJRr3fT6bpgfi+Vtdp7lmb22kpf2Iebmdy
+ dzBeiFZD2NEXJvvbry5VuQMps=
+X-Received: by 2002:adf:ed48:0:b0:4eb:79c2:7d85 with SMTP id
+ ffacd0b85a97d-4eee46257c0mr8535704f8f.46.1797841798213; 
+ Mon, 21 Dec 2026 00:29:58 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain
  (host-80-180-234-241.pool80180.interbusiness.it. [80.180.234.241])
  by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4efe6eb15bbsm3733564f8f.42.2026.12.21.00.29.58
+ ffacd0b85a97d-4efe6eb15bbsm3733564f8f.42.2026.12.21.00.29.55
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 00:30:00 -0800 (PST)
+ Mon, 21 Dec 2026 00:29:57 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Tom Rini <trini@konsulko.com>,
  Marek Vasut <marek.vasut+socfpga@mailbox.org>,
@@ -176,10 +176,10 @@ To: Tom Rini <trini@konsulko.com>,
  Frieder Schrempf <frieder.schrempf@kontron.de>,
  Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
  Martin Schwan <m.schwan@phytec.de>, u-boot@lists.u-boot-project.org
-Subject: [PATCH v14 09/10] doc: develop/driver-model: firmware_loader:
- document new FS and FIP API
-Date: Mon, 21 Dec 2026 09:29:18 +0100
-Message-ID: <20261221082921.77478-10-ansuelsmth@gmail.com>
+Subject: [PATCH v14 08/10] doc: dtbinding: Update documentation for Generic
+ Firmware loader
+Date: Mon, 21 Dec 2026 09:29:17 +0100
+Message-ID: <20261221082921.77478-9-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261221082921.77478-1-ansuelsmth@gmail.com>
 References: <20261221082921.77478-1-ansuelsmth@gmail.com>
@@ -199,185 +199,249 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Update the firmware loader documentation with the new
-get_fw_loader_from_node() and request_firmware_size() API and the new FIP
-config.
+Update documentation for Generic Firmware loader to YAML schema,
+generalize it from FS specific and add new property and example
+for FIP loader.
 
-Provide additional example and description of the new suggested order of
-operation on dynamic buffer allocation with request_firmware_size() and how
-to reach a firmware loader device.
+Also add details on the usage of 'phandlepart', 'mtdpart' and 'ubivol'
+property.
 
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- doc/develop/driver-model/firmware_loader.rst | 95 ++++++++++++++++++--
- 1 file changed, 86 insertions(+), 9 deletions(-)
+ doc/device-tree-bindings/misc/fs_loader.txt  |  56 -------
+ doc/device-tree-bindings/misc/fw_loader.yaml | 155 +++++++++++++++++++
+ 2 files changed, 155 insertions(+), 56 deletions(-)
+ delete mode 100644 doc/device-tree-bindings/misc/fs_loader.txt
+ create mode 100644 doc/device-tree-bindings/misc/fw_loader.yaml
 
-diff --git a/doc/develop/driver-model/firmware_loader.rst b/doc/develop/driver-model/firmware_loader.rst
-index 2d11a74d5e2f..d4e8063e9d72 100644
---- a/doc/develop/driver-model/firmware_loader.rst
-+++ b/doc/develop/driver-model/firmware_loader.rst
-@@ -1,7 +1,7 @@
- .. SPDX-License-Identifier: GPL-2.0+
- .. Copyright (C) 2018-2019 Intel Corporation <www.intel.com>
- 
--File System Firmware Loader
-+Firmware Loader
- ===========================
- 
- This is firmware loader for U-Boot framework, which has very close
-@@ -13,9 +13,17 @@ and binary) from the storage device in file system format into target location
- such as memory, then consumer driver such as FPGA driver can program FPGA image
- from the target location into FPGA.
- 
--To enable firmware loader, CONFIG_FS_LOADER need to be set at
-+FIP firmware loader can be used to load a firmware from a specific FIP entry
-+referenced by the specific UUID into target location such as memory, then
-+consumer driver such as PHY driver can load such firmware to make the PHY
-+operational.
+diff --git a/doc/device-tree-bindings/misc/fs_loader.txt b/doc/device-tree-bindings/misc/fs_loader.txt
+deleted file mode 100644
+index ca0551d1f2bb..000000000000
+--- a/doc/device-tree-bindings/misc/fs_loader.txt
++++ /dev/null
+@@ -1,56 +0,0 @@
+-* File system firmware loader
+-
+-Required properties:
+---------------------
+-
+-- compatible: should contain "u-boot,fs-loader" or "u-boot,spi-loader"
+-- phandlepart: which block storage device and partition the image loading from,
+-	       this property is required for mmc, usb and sata. This is unsigned
+-	       32-bit array. For example phandlepart=<&mmc_0 1>, meaning use
+-	       that MMC0 node pointer, partition 1.
+-- mdtpart: which partition of ubi the image loading from, this property is
+-	   required for ubi and mounting.
+-- ubivol: which volume of ubi the image loading from, this property is required
+-	  for ubi and mounting.
+-- sfconfig: should only contain "bus number" and "chip selection".
+-
+-Example of storage device and partition search set for mmc, usb, sata and
+-ubi in device tree source as shown in below:
+-
+-	Example of storage type and device partition search set for mmc, usb,
+-	sata and ubi as shown in below:
+-	Example for mmc:
+-	fs_loader0: fs-loader@0 {
+-		bootph-all;
+-		compatible = "u-boot,fs-loader";
+-		phandlepart = <&mmc_0 1>;
+-	};
+-
+-	Example for usb:
+-	fs_loader1: fs-loader@1 {
+-		bootph-all;
+-		compatible = "u-boot,fs-loader";
+-		phandlepart = <&usb0 1>;
+-	};
+-
+-	Example for sata:
+-	fs_loader2: fs-loader@2 {
+-		bootph-all;
+-		compatible = "u-boot,fs-loader";
+-		phandlepart = <&sata0 1>;
+-	};
+-
+-	Example for ubi:
+-	fs_loader3: fs-loader@3 {
+-		bootph-all;
+-		compatible = "u-boot,fs-loader";
+-		mtdpart = "UBI",
+-		ubivol = "ubi0";
+-	};
+-
+-	Example for qspi:
+-	fs_loader4: spi-loader@4 {
+-		bootph-all;
+-		compatible = "u-boot,spi-loader";
+-		sfconfig = <0 0>;
+-	};
+diff --git a/doc/device-tree-bindings/misc/fw_loader.yaml b/doc/device-tree-bindings/misc/fw_loader.yaml
+new file mode 100644
+index 000000000000..5e8ef710b9fe
+--- /dev/null
++++ b/doc/device-tree-bindings/misc/fw_loader.yaml
+@@ -0,0 +1,155 @@
++# SPDX-License-Identifier: GPL-2.0+
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/misc/fw_loader.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+To enable file system firmware loader, CONFIG_FS_LOADER need to be set at
- <board_name>_defconfig such as "CONFIG_FS_LOADER=y".
- 
-+To enable FIP firmware loader, CONFIG_FIP_LOADER need to be set at
-+<board_name>_defconfig such as "CONFIG_FIP_LOADER=y".
++title: U-Boot Generic Firmware Loader
 +
- Firmware Loader API core features
- ---------------------------------
- 
-@@ -23,11 +31,11 @@ Firmware storage device described in device tree source
- -------------------------------------------------------
- For passing data like storage device phandle and partition where the
- firmware loading from to the firmware loader driver, those data could be
--defined in fs-loader node as shown in below:
-+defined in fw-loader node as shown in below:
- 
- Example for block device::
- 
--	fs_loader0: fs-loader {
-+	fw_loader0: fs-loader {
- 		bootph-all;
- 		compatible = "u-boot,fs-loader";
- 		phandlepart = <&mmc 1>;
-@@ -40,20 +48,31 @@ device, it can be described in FDT as shown in below:
- 
- Example for ubi::
- 
--	fs_loader1: fs-loader {
-+	fw_loader1: fs-loader {
- 		bootph-all;
- 		compatible = "u-boot,fs-loader";
- 		mtdpart = "UBI",
- 		ubivol = "ubi0";
- 	};
- 
-+(FIP loader follow the same exact implementation by just using the
-+dedicated compatible "u-boo,fip-loader")
++maintainers:
++  - Christian Marangi <ansuelsmth@gmail.com>
 +
- Then, firmware-loader property can be added with any device node, which
- driver would use the firmware loader for loading.
- 
- The value of the firmware-loader property should be set with phandle
--of the fs-loader node. For example::
-+of the fw-loader node. For example::
- 
--	firmware-loader = <&fs_loader0>;
-+	firmware-loader = <&fw_loader0>;
++description: |
++  Generic firmware loader for loading images from block storage devices
++  (MMC, USB, SATA) and UBI storage.
 +
-+And firmware loader device can be reached by the use get_fw_loader_from_node API:
++  The fs-loader loads firmware images, while the fip-loader locates a
++  Firmware Image Package (FIP), optionally at a specified byte offset
++  within the selected partition. The spi-loader instead loads binary
++  at specific offset from raw SPI.
 +
-+For example:
++properties:
++  compatible:
++    enum:
++      - u-boot,fs-loader
++      - u-boot,fip-loader
++      - u-boot,spi-loader
 +
-+.. code-block:: c
++  phandlepart:
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    description: |
++      Specifies the block storage device and partition from which the
++      image is loaded. Required for MMC, USB, and SATA devices.
 +
-+	get_fw_loader_from_node(dev_ofnode(dev), &fw_loader);
- 
- If there are majority of devices using the same fs-loader node, then
- firmware-loader property can be added under /chosen node instead of
-@@ -63,7 +82,7 @@ For example::
- 
- 	/{
- 		chosen {
--			firmware-loader = <&fs_loader0>;
-+			firmware-loader = <&fw_loader0>;
- 		};
- 	};
- 
-@@ -117,6 +136,44 @@ compilation is required for both driver and FDT.
- File system firmware Loader API
- -------------------------------
- 
-+.. code-block:: c
++      The first cell is a phandle to the storage device, and the second
++      cell is the partition number.
 +
-+	int get_fw_loader_from_node(ofnode node, struct udevice **dev);
++  mtdpart:
++    $ref: /schemas/types.yaml#/definitions/string
++    description: |
++      Specifies the MTD partition from which the image is loaded.
++      Required for UBI devices.
 +
-+Get firmware loader from referenced node
++  ubivol:
++    $ref: /schemas/types.yaml#/definitions/string
++    description: |
++      Specifies the UBI volume from which the image is loaded.
++      Required when loading from a UBI device.
 +
-+Parameters:
++  partoffset:
++    $ref: /schemas/types.yaml#/definitions/uint32
++    description: |
++      Byte offset within the selected partition where the FIP header
++      is located.
 +
-+* ofnode \*node: node where the "firmware-loader" phandle needs to be parsed
-+* struct udevice \**dev:  pointer where to store the firmware loader device
++  sfconfig:
++    $ref: /schemas/types.yaml#/definitions/uint32-array
++    description: |
++      Specifies the raw SPI config to acces it.
 +
-+Returns:
-+	0 on success
-+	-ve when error
++      The first cell describe the "bus number" and the second the
++      "chip selection".
 +
-+Description:
-+	Parse the "firmware-loader" phandle from the passed node and
-+	probe and put the matching firmware loader device in the dev pointer.
++required:
++  - compatible
 +
-+.. code-block:: c
++oneOf:
++  - required:
++      - phandlepart
 +
-+	int request_firmware_size(struct udevice *dev, const char *name)
++    properties:
++      mtdpart: false
++      ubivol: false
 +
-+Get firmware size from Firmware Loader driver
++  - required:
++      - mtdpart
++      - ubivol
 +
-+Parameters:
++    properties:
++      phandlepart: false
 +
-+* struct udevice \*dev: An instance of a driver
-+* const char \*name: name of firmware file
++allOf:
++  - if:
++      properties:
++        compatible:
++          enum:
++            - u-boot,fs-loader
++            - u-boot,spi-loader
++    then:
++      properties:
++        partoffset: false
 +
-+Returns:
-+	size of firmware
-+	-ve when error
++  - if:
++      properties:
++        compatible:
++          enum:
++            - u-boot,fs-loader
++            - u-boot,fip-loader
++    then:
++      properties:
++        sfconfig: false
 +
-+Description:
-+	Get the firmware size before reading it to validate how much buffer
-+	is needed for it
++additionalProperties: false
 +
- .. code-block:: c
- 
- 	int request_firmware_into_buf(struct udevice *dev,
-@@ -151,4 +208,24 @@ instance:
- 		return ret;
- 
- 	request_firmware_into_buf(dev, filename, buffer_location, buffer_size,
--				 offset_ofreading);
-+				  offset_ofreading);
++examples:
++  - |
++    fw_loader0: fs-loader@0 {
++        bootph-all;
++        compatible = "u-boot,fs-loader";
++        phandlepart = <&mmc_0 1>;
++    };
 +
-+Example of request_firmware_into_buf API from a "firmware-loader" defined in
-+the device node and dynamic buffer allocation:
++  - |
++    fw_loader1: fs-loader@1 {
++        bootph-all;
++        compatible = "u-boot,fs-loader";
++        phandlepart = <&usb0 1>;
++    };
 +
-+.. code-block:: c
++  - |
++    fw_loader2: fs-loader@2 {
++        bootph-all;
++        compatible = "u-boot,fs-loader";
++        phandlepart = <&sata0 1>;
++    };
 +
-+	ret = get_fw_loader_from_node(dev_ofnode(dev), &fw_loader);
-+	if (ret)
-+		return ret;
++  - |
++    fw_loader3: fs-loader@3 {
++        bootph-all;
++        compatible = "u-boot,fs-loader";
++        mtdpart = "UBI";
++        ubivol = "ubi0";
++    };
 +
-+	buffer_size = request_firmware_size(fw_loader, filename);
-+	if (buffer_size <= 0)
-+		return buffer_size < 0 ? buffer_size : -EINVAL;
++  - |
++    fw_loader4: spi-loader@0 {
++        bootph-all;
++        compatible = "u-boot,spi-loader";
++        sfconfig = <0 0>;
++    };
 +
-+	buffer_location = calloc(buffer_size, sizeof(*buffer_location));
-+	if (!buffer_location)
-+		return -ENOMEM;
++  - |
++    fw_loader5: fip-loader@0 {
++        bootph-all;
++        compatible = "u-boot,fip-loader";
++        phandlepart = <&mmc0 0>;
++        partoffset = <0x100>;
++    };
 +
-+	request_firmware_into_buf(fw_loader, filename, buffer_location, buffer_size,
-+				  offset_ofreading);
++  - |
++    fw_loader6: fip-loader@1 {
++        bootph-all;
++        compatible = "u-boot,fip-loader";
++        mtdpart = "ubi";
++        ubivol = "bl31";
++    };
 -- 
 2.55.0
 
