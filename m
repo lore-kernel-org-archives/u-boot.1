@@ -1,160 +1,116 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C43F7606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 00:53:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 121BD606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 00:57:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=iynzm+xp;
-	dkim=pass (2048-bit key, unprotected) header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YDiIcbuW
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=dT5am1YK;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lEHodjmN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8D73460608;
-	Mon, 21 Dec 2026 00:53:57 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id B9BCF405C5;
+	Mon, 21 Dec 2026 00:57:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jxRx5N0wYwm4; Mon, 21 Dec 2026 00:53:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D6CA160612
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797814437;
-	b=YvQr4XAl2mYkDVvt3nKvFPW5rcqmFXz+rita3RcGptlPYF3CPAWT36aR9noDLi8NcoPk
-	 U+/RWPy/WwjTV5e1+XVlz6PCIeppG24RMNL7MLMbTW4lbuIQftdQ8Lw1+B+qKvCwOD8a7
-	 G+6xqWxTMcbIcMnyFjeHZItTucxK7C2KqFTvJJcq2x3Ce16aCxQL4OPzfZf4+uuMFl2jj
-	 hx0m3LGNtKxdVLUpd8yglX+IPcf8rba71l5z/1DXoHwD2R4ePky98a9A8g7b7jC+NI93e
-	 6GNEmaPqUvsLrTHIHP4tYyDtkmlQWkMgI9kjsqFbnEtC1iyGZ3UUYPR7ycUqPG34YoA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gUhISo6MYwsQ; Mon, 21 Dec 2026 00:57:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org E2254405C0
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797814662;
+	b=FbazS3eA42rIiPMv6bEWA5Bn83XtikTYvLzvPPbjLdrciSxtTXsZIW1AdzSnUScQXzHQ
+	 F8kx8XJkvSh81N//yXSdpvr+7xJUvOcne3h5MQvAuDgE4vgubc3fimKEDORGDxQaFQGAw
+	 HSt3gypSwhIor2qvLeqxW1XTUIGIsR/kNKB++I7n60TemdM6lLjEYbMQ/4Du8L0G1SLEF
+	 yCdtvi0LiZG5ZbVXIj2lrCjPG/1bxZO5ILH5KRFNPmPzdfoonSh8/3BlRfS1KvEgjct/9
+	 BqAVDvI7AJac7MIW1V8R9mXizJqBq5tx+UCuvFrXCJ2U3JczAgklEqS1VoGx38Mubbw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797814437;
+	c=relaxed/relaxed; t=1797814662;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=+x1HS64t2yHFqJWAIP1W6zxzzYWL5yvhj2s6zAPa0lo=;
-	b=ICzmkSNXxSlX33mRk6c1sKEj/frUvQ1AZDw7yBq+36eBUFQIoNhLMUG3Jo1iVfnmohDM
-	 w9dMgukwWVtRPisc1wGQTIrEIQCUzFXYJ3313ug2hJgBNY+1PF5/iVMehO8icswZwJ/NW
-	 LlCWFLTSiU4nB+G07scI9huoRRuIJsbPmv/Kil0YRzfFy+fSJl6+/HHRET5AJjPoRABFy
-	 0XeEef88juJ1gZtN5JwdGKj/41qDyDRgVzidAiuTpu++siR5EZHEtI3L2m3bW9WW3DvCw
-	 pV2ih+QQJC4F4TwaMfCDNaDG2I4gSVBcybJWolba2EkGDsqbp8RUkKXJYoEjTznVaYQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=oss.tenstorrent.com;
-	dkim=pass header.d=tenstorrent.com header.i=@tenstorrent.com header.a=rsa-sha256 header.s=google header.b=YDiIcbuW;
+	 Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=DAiiBNlymJtT64fZmCMwdpac1KOlNbLt9hHGmwNlCFo=;
+	b=Jn3Gn2+mPUP+Vl3EnUREYfLh0/dUosJm74bTDt/yyWd6HARtRFC0/qGWh3gbEoblyP5f
+	 gZvfaSkj5o4kCkys366EJtmYdZ1+LclKZXcg1qPBFOj8f5k8GEnYsgEmsYvFf5Ev+ydk5
+	 vZm1DcS78WA0V+bTaZMH+LplI5cNL+AGigYKlDzq5SbIjQ3G0mJBmRmv+63Ls5j6IFMNm
+	 FCFxJUAeFeG/i2ilmxxOoWsjWeZxJ5JBaG+ruo6gjWBbYC7pvXQZt/gif4QXXDJLg3U8g
+	 /SFaz9QzGW04U1ZXKteFuy8FQ9UFNjhY2vRHYt5PlkHjAGjBIy9yrrheYpaNkYEAgTA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=lEHodjmN;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797814437;
-	bh=+x1HS64t2yHFqJWAIP1W6zxzzYWL5yvhj2s6zAPa0lo=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=iynzm+xpkJHl8ER73PiDsRB2XUkj74Oqo7r0Z/Rij+XnkNG10O/NX1PuBpeJP3y/3
-	 3OLGlE6e1/tkT4O2ZVwWHr2JyVm0+sg8DCHouQw9eWM9EByRyhjfQGtQQKKOPjvakS
-	 GboXTougXtCkiZ8MrsnDio9RXpOUn8dPmDJ9Nj+EzOCiLH/EzZPhwoE+1oKRMjkoq+
-	 ZeugDzG0lLhyh8w+IwyeJrxKezEDjpsNJ16J8vsqLrDPqnXefkCXtctIFDg8FSgfAb
-	 bNFiiC8EUdbACuMDxo45yhcNg6jbTOcsM999zt0/RkUmmpS9EsiMA/hfK2dFDRQ1b1
-	 9A7CU/9f3XCBg==
+	d=lists.u-boot-project.org; s=default; t=1797814662;
+	bh=DAiiBNlymJtT64fZmCMwdpac1KOlNbLt9hHGmwNlCFo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=dT5am1YKEiE3eKPjbNoG8QPE56szBNb0+t9mkfBIEI8Ro0nDR3D7l4P/qbUbIyhWw
+	 KZJtr2hcKO8sYEx+UJhzmx8erE/pbNE9pap4Panvx8+ZpwUXZA+U8nwMwGHmkMP0A9
+	 cIJE2Qb0jaG1a0hNdlioHx7GjwDqiq/7nHkJhPuv1C+5NrDp6I1DcWNCsVWGCTIWj6
+	 44TwmHX2RENp62aRG4gM/O8KMGwdg5v99T+++2SLtE4HwOjOqmK4hHksX6Rljy/xwm
+	 FgODN8oDWaDNP9nWNsfw7DOfOANEk3twBsxR3mVcn+jxW66oNuw9iU483gAKP2wf/Y
+	 CY8TiGYu94yOA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D6CA160612;
-	Mon, 21 Dec 2026 00:53:56 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 5C5F92A8
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:53:55 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E2254405C0;
+	Mon, 21 Dec 2026 00:57:41 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D757C2A8
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:57:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 42D7560612
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:53:55 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id C5198405C0
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:57:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kDdi_g0BIo3L for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 00:53:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org AC7B060608
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::b132"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::b132; helo=mail-yx1-xb132.google.com;
- envelope-from=asrinivasan@tenstorrent.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=oss.tenstorrent.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=tenstorrent.com header.i=@tenstorrent.com
- header.a=rsa-sha256 header.s=google header.b=YDiIcbuW
-Received: from mail-yx1-xb132.google.com (mail-yx1-xb132.google.com
- [IPv6:2607:f8b0:4864:20::b132])
- by smtp3.osuosl.org (Postfix) with ESMTPS id AC7B060608
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:53:53 +0000 (UTC)
-Received: by mail-yx1-xb132.google.com with SMTP id
- 956f58d0204a3-68081eb31cfso2737554d50.0
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 16:53:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=tenstorrent.com; s=google; t=1797814432; x=1798419232;
- darn=lists.u-boot-project.org; 
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=+x1HS64t2yHFqJWAIP1W6zxzzYWL5yvhj2s6zAPa0lo=;
- b=YDiIcbuW3G9/26ReNIQWwzR2c0aoMQ+o1Yhk5sdRt5feGsRqIy92tAqtGF2QSd0Zn1
- IZmZ5jO77MyKOtfDI59l1WSs/c5iwdY+37/DM8qVIERLSXDVFe68KYu8oXdNmQVNoJOD
- FqI1t1JD9VbMool/sMmnrvZAXeIk5VwsPEpjmR2cX38b3SRamvtGMruqoQVHyf2BY6sy
- KMz76oW7240k+1+qnKaEtG8nXjPQFWGVrlNdzU42R6U1wmYetxz4QU7ncMVSrr17pdmH
- 2TeuaolHSWHMhpQHuvwEg0MzNILYnCfBc7KIqUh+IBibILUH01TnBrkRGe9KPcT9b98J
- KCuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797814432; x=1798419232;
- h=cc:to:message-id:content-transfer-encoding:content-type
- :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=+x1HS64t2yHFqJWAIP1W6zxzzYWL5yvhj2s6zAPa0lo=;
- b=B6pRHT4ieHGtDSieWM5jDZlF5TmS0m6am+AxWrhwXNPpN86WFoDPa120TVwIjLI9Wp
- D0prVwdEAnwntgtlEVx2ncOrlZWNFk4UtNx5N69Zl2HZDtwbyGin7lZj6meB+pHyrJ85
- f3mN6Otb3oQFtfaB9wctIK20dI6MLZiLfpN0ncFoYWgzjWm60RMDlQ8qzgCqoFkHed5g
- gDxQH+zMtmH7ewRwUxLopkubLAiqlmSma9zZ+uzlQ1xMBzXCDycxa3GD5FhV4tNDgk7p
- u+qyNQHYliCdWQLzxdJPKkTND6FgpARbx5nHbdc6CsBat1uuqjs1tofpr8qlOYPg+Lr0
- NECw==
-X-Forwarded-Encrypted: i=1;
- AL+hErGi88st3pH/vUDs++V4xn5b7zwOtmf5s9cJfXX7xXCTHIEjyBPuO+y2M5dorEAiIP5VrbwAPWM=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFUm3zz0dbZ1J1QAo3QJK3tw7EaEtU3/yjC1aFPmPYbZP7oejeu
- qT1gn0Pc0Clw4YVYqAT1uzpFQgs6MAM+hHxiUU+6JzFhjkTcv9eCx4ngo7Uh1suTrGU=
-X-Gm-Gg: AZFdTZcXDzx6buC/bebvRHArMJSp5l61/9b7+0nkMmdzfExhPDDMOTeHI2tPa+a6gLu
- lhb23dHMgH2aj8g8B20Pw2EW+aMNdaEdhaaN+IyDzb6nDwYC/dEPFgVkjp4pDqLANQcfw7Bc6Tq
- KlAsWevCkpge0FyuFY3dfBXNiIqgoWX+ONCsQX1FXB25HrPC+2vJR7+RkowrZAZtPcHrGPapELe
- iD08+GksrT3ZKaTC0oHahPDRQEsi51UAKz6LwFro658ZYgqoETPE7zC4kdvIT+cw8Bgld1ID4Xu
- AhnvAVa4tysMS99zk/FxhM6KZjt5ISSWGZa0FfPIq+jmJk9WfMZxSrCRDwd+utFPxmW4iGOw/R0
- gag4BpE2iCH/hYNZxVlDBCHEvluKV9A4vwtoNsllDM+w9ts5Fue5pbuLBuvmcaE5s6MJDOn2Y7X
- /lS4YobMMOw9BszVtblyljp6YvHGiKHD8xvUPr9/OfNb4aqVMEDuaWBiIz+jAkudcsfpbKmbIjU
- DSfz34n6xbpYz8GTMnNLYYwUOUP9oe2zm4eldgUT9spB8BmHOrbBjJ64+OWGjUQaXKV4aupPPAM
- UK+o+cP/tcFmEShZfi+YpWrZ3bxbrL7VU0JxrqkOd5eJa0As0TH/MoTLgul8gA+SN9USaVSXV75
- 9Epm1axTbpCKoJ7ftE2AVoASumZn2NvRiTO43H8nTbOSM71hwDR0=
-X-Received: by 2002:a05:690e:4584:10b0:67e:cb84:2eed with SMTP id
- 956f58d0204a3-681da001bd4mr949108d50.109.1797814432081; 
- Sun, 20 Dec 2026 16:53:52 -0800 (PST)
-Received: from [192.168.2.129] ([2600:1700:220:59e0:2edd:6d24:e1e2:db5a])
- by smtp.gmail.com with ESMTPSA id
- 956f58d0204a3-681d94d6818sm2328790d50.16.2026.12.20.16.53.51
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sun, 20 Dec 2026 16:53:51 -0800 (PST)
-From: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-Date: Sun, 20 Dec 2026 18:53:29 -0600
-Subject: [PATCH] i2c: k1: fix null pointer dereferencing when debug logging
- is enabled
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8F2_cxQ2-Eco for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 00:57:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8A9E1405BF
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=217.140.110.172
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=217.140.110.172;
+ helo=foss.arm.com; envelope-from=andre.przywara@arm.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256
+ header.s=foss header.b=lEHodjmN
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 8A9E1405BF
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:57:37 +0000 (UTC)
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 24F471576;
+ Sun, 20 Dec 2026 16:57:34 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 487463F85F;
+ Sun, 20 Dec 2026 16:57:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1797814656; bh=WNl64Tjcn0ZcsFf1FzhdNQuJeaYKA5SpBNLK+ZsR0MY=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=lEHodjmNSzO6pWpMgJA9bzpXDiqIRtqMTtIivXyaDOv0HlRAXI9L47pM7aZ3ydxoL
+ s1YB2BS2ZH59GY2oPnfmgYtE2plnwev6WgXAcWJDsZ+j6/ccbunjrzhJD0nDbI0uJq
+ rJPbPwM8431z9J/yRafL/wlavILJsqhErO9qF450=
+Date: Mon, 21 Dec 2026 01:57:04 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Tanmay Kathpalia <tanmay.kathpalia@altera.com>, Peng Fan
+ <peng.fan@nxp.com>, Jaehoon Chung <jh80.chung@samsung.com>, Tom Rini
+ <trini@konsulko.com>, Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ u-boot@lists.u-boot-project.org
+Subject: Re: [PATCH v2] sunxi: reset the MMC0 pins in the SPL
+Message-ID: <20261221015704.7debbe86@ryzen.lan>
+In-Reply-To: <20261219221307.2140013-1-angelo.compagnucci@gmail.com>
+References: <20261219221307.2140013-1-angelo.compagnucci@gmail.com>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-k1_i2c_fix-v1-1-6f45d6dc2659@oss.tenstorrent.com>
-X-B4-Tracking: v=1; b=H4sIAIh4KGsC/yXM7QpAQBCF4VvR/LZlRz5vRZJdswyFdpGSe7f4+
- Zw67wWOLJODMrjA0sGOl9lDhgHooZ17Etx5A0aYSsRITLJh1I3hU2Cb5CZWncpMAf6wWvLzF6v
- q325XI+ntLcB9PyVVF2xuAAAA
-X-Change-ID: 20261220-k1_i2c_fix-2a58f3bdb7f9
-To: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, 
- Guodong Xu <guodong.xu@linux.dev>, Heiko Schocher <hs@nabladev.com>, 
- u-boot-spacemit@groups.io, u-boot@lists.u-boot-project.org
-Cc: Eric Chung <eric.chung@riscstar.com>, Tom Rini <trini@konsulko.com>, 
- Yao Zi <me@ziyao.cc>, Junhui Liu <junhui.liu@pigmoral.tech>, 
- Raymond Mao <raymond.mao@riscstar.com>, 
- Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
-X-Mailer: b4 0.15.1
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -164,57 +120,116 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A null pointer dereference in __i2c_read() and __i2c_write() occurs
-when debug logging is enabled in this driver by adding #define DEBUG 1
-to the top of this file. These two functions can be called with
-a NULL addr value when doing 0 addr bit reads and writes. These kind
-of writes are used at boot time to read the EEPROM information and this
-causes a crash.
+On Sat, 19 Dec 2026 23:13:07 +0100
+Angelo Compagnucci <angelo.compagnucci@gmail.com> wrote:
 
-Update the logging prints to check if addr is NULL and print 0 in that
-case.
+Hi,
 
-Fixes: 271546fb8e54 ("i2c: k1: add I2C driver support")
-Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
----
- drivers/i2c/k1_i2c.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> On a T113-S3 board with an SD NAND, the SPL fails to find the card
 
-diff --git a/drivers/i2c/k1_i2c.c b/drivers/i2c/k1_i2c.c
-index e2e4f9e5344..a1ddd4db91f 100644
---- a/drivers/i2c/k1_i2c.c
-+++ b/drivers/i2c/k1_i2c.c
-@@ -282,7 +282,7 @@ static int __i2c_read(void __iomem *base, uchar chip, u8 *addr, int alen,
- 	int ret;
- 
- 	debug("%s(chip=0x%02x, addr=0x%02x, alen=0x%02x, len=0x%02x)\n",
--	      __func__, chip, *addr, alen, len);
-+	      __func__, chip, addr ? *addr : 0, alen, len);
- 
- 	if (len == 0) {
- 		pr_err("reading zero byte is invalid\n");
-@@ -363,7 +363,7 @@ static int __i2c_write(struct k1_i2c *base, uchar chip, u8 *addr, int alen,
- 	int ret;
- 
- 	debug("%s(chip=0x%02x, addr=0x%02x, alen=0x%02x, len=0x%02x)\n",
--	      __func__, chip, *addr, alen, len);
-+	      __func__, chip, addr ? *addr : 0, alen, len);
- 
- 	i2c_reset(base);
- 
+What is an "SD NAND"? Do you mean a normal SD card? Or raw NAND flash?
+Or SPI NAND?
 
----
-base-commit: 901903cd41243df6d3c0a724cfe50d504e87ec3b
-change-id: 20261220-k1_i2c_fix-2a58f3bdb7f9
+> after about half of the resets:
+> 
+>   Card did not respond to voltage select! : -110
+> 
+> The BROM leaves the MMC0 pins in JTAG mode. Function 3 of PF0, PF1,
+> PF3 and PF5 is the Cortex-A7 JTAG (T113-S3 User Manual V1.0, section
+> 9.7.5.26; T113-S3 Datasheet V1.0, table 4-4):
+> - PF0 (D1): JTAG-MS
+> - PF1 (D0): JTAG-DI
+> - PF3 (CMD): JTAG-DO, an output
+> - PF5 (D2): JTAG-CK
+> 
+> In the SPL, before any code touches port F, PF_CFG0 reads 0x0F3F3F33.
+> Its reset value is 0x0FFFFFFF. PF2 (CLK) and PF4 (D3) are disabled. No
+> pull is set.
+> 
+> A dump of the BROM, read at address 0 from U-Boot, shows where this
+> comes from. The MMC0 exit code writes 0x0F3F3F33 to PF_CFG0 and clears
+> the PF pulls. The hand-over code sets PF0, PF1, PF3 and PF5 to JTAG
+> before it jumps to the SPL. No fuse or pin is checked. While it uses the
+> card, the BROM pulls the clock down.
 
-Best regards,
---  
-Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+I don't understand why this is all relevant? The BROM seems to mux in
+the JTAG pins, so what? We program them back to mux 2 in
+mmc_pinmux_setup(), so what is the problem here?
+ 
+> CMD is then connected to a SoC output,
+
+What does that mean?
+
+> and the clock floats while the SPL sets up the DRAM.
+
+Is that a problem? The SD card should be offline at this point.
+
+> The card can take a start bit and part of a
+> command. CMD0 completes that frame and is lost, so CMD8 gets no answer.
+
+But we set the proper mux and should start from scratch, negotiating
+with the SD card?
+I don't understand how putting the pins to HighZ temporarily helps here?
+
+Your explanation seems to be use quite some words, but it's not clear
+at all what's really happening, nor why this was never reported as a
+problem before.
+
+Cheers,
+Andre
+
+> In 50 resets, the SPL fails 27 times with the pins as the BROM leaves
+> them, and never with PF0, PF1, PF3 and PF5 out of JTAG.
+> 
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+> Changes in v2:
+> - New patch, after the review of [Tanmay Kathpalia]. v1 was "mmc: send
+>   CMD0 again when CMD8 times out".
+> - Never fails in 50 resets and in 50 mmc write + reset. MASK_DATA0 and
+>   bit 17 around mmc_update_clk(), or a host reset before CMD0, still
+>   fail 12 times in 25.
+> 
+>  arch/arm/mach-sunxi/board.c | 13 +++++++++++++
+>  1 file changed, 13 insertions(+)
+> 
+> diff --git a/arch/arm/mach-sunxi/board.c b/arch/arm/mach-sunxi/board.c
+> index 432b1c10f92..e4e58a23fc9 100644
+> --- a/arch/arm/mach-sunxi/board.c
+> +++ b/arch/arm/mach-sunxi/board.c
+> @@ -469,6 +469,18 @@ u32 spl_mmc_boot_mode(struct mmc *mmc, const u32 boot_device)
+>  	return result;
+>  }
+>  
+> +/* The BROM leaves the MMC0 pins in JTAG mode: reset them */
+> +static void sunxi_mmc0_pins_reset(void)
+> +{
+> +	int pin;
+> +
+> +	if (sunxi_get_boot_source() != SUNXI_BOOTED_FROM_MMC0)
+> +		return;
+> +
+> +	for (pin = SUNXI_GPF(0); pin <= SUNXI_GPF(5); pin++)
+> +		sunxi_gpio_set_cfgpin(pin, SUNXI_GPIO_DISABLE);
+> +}
+> +
+>  void board_init_f(ulong dummy)
+>  {
+>  	sunxi_sram_init();
+> @@ -479,6 +491,7 @@ void board_init_f(ulong dummy)
+>  	timer_init();
+>  	clock_init();
+>  	gpio_init();
+> +	sunxi_mmc0_pins_reset();
+>  
+>  	spl_init();
+>  	preloader_console_init();
 
