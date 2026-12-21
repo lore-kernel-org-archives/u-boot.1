@@ -1,135 +1,117 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59603606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 02:54:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12530606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 02:54:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0D0utXNN;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=flaviutamas.com header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail3 header.b=nuHmDV9g;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=purelymail.com header.i=@purelymail.com header.a=rsa-sha256 header.s=purelymail3 header.b=iZP6O+AW
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=yQv0lHP/
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 365E880C8E;
-	Mon, 21 Dec 2026 02:54:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E48D5404E0;
+	Mon, 21 Dec 2026 02:54:33 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uw2GUmRV3BMR; Mon, 21 Dec 2026 02:54:31 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7C75080CAF
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797821671;
-	b=eYHbFPXE4rrlqHdf3tnjMcSS2bFc9JgAWghveCLQvkIR5g5CL2OqSqSfGTHZHrCTeyt2
-	 Rgq0HJCAOngOl40gjA/kQJWa3FOI+RNnMLDewRzpEwUashQ6ciKmMzTRWFwlUz3lo37NB
-	 X6l77r94H05DcFKK+Tmu2aH7MKerSyZHnYJzwpWiKMy3Zd4wQLI0qGWcesLoDz0l5fjhD
-	 1Ryw12pMiEhwD8w8J2G4nqrhajccQksQLZgfIRZ7MLWjeMMHPtP+/o3wzlQcyr4wSJhST
-	 DE7guaKEOjwWDCPjdDuSBVqA6m7Gb+WiFb41aixjXo+D0tmuPR/HrMH4/XVwanEauTQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id EXOERtRd7Ehf; Mon, 21 Dec 2026 02:54:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 3C755404F9
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797821673;
+	b=K/deLywModgwzbBD8d8R4MSNWThxVSBVx0BUjVfxDxK6yPTBXvJ5ObS+i4qZFdVHchmk
+	 6Hu74ZSOOh+21Sk5sCLiy1x5A1RikBliBA9QZi3NTDHWfcOV/u5FUKeh1waCKMk6vsibn
+	 fB3DV8Fv0rMVlsY9NkZnxSoUFmuAxzgPXyKkQS0OmzFXFSL2kw5EM80n8L92ueRStfCXk
+	 W5AZRBpIBiYLo7r1g/H3E/dTQ+uE4ys4eqSzQaht0qznsIqnRFDpwrWGb0hZCboxn0NpP
+	 GbVYoCnmYWAVCBQFImnxw7L7DAaitF1GMaA/q3Nrzzz18RgsMInuKwJQSBflbe5t7uQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797821671;
+	c=relaxed/relaxed; t=1797821673;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:DKIM-Signature:Feedback-ID:X-Pm-Original-To:Received:
-	 Received:X-Gm-Message-State:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=WQYOo6TAznO0j7xbxnzmcYDILXd5PIvActxxGnGKoSA=;
-	b=e+mvT0mhD2UqaXBUZzygmwP1p+fTe9VqhbD/SuqZ+ob6B8CYy5cg6/BGUPV0aeHgnvEA
-	 s/dvKJIrnNi86i4GgyrRhrwol4963N1VP7eYXKR/ndHQfFLQyeum8N+8iQXAG+bDWWfeQ
-	 MyQwt8Y0QtNHHNnBLpX0WfQO+uVEdzVjHlfGdcGqp/7PNsdkX6lS/wOLscrRDNnx122in
-	 +aSYM99IZUTiCB4U/P9Qs0Cx8bLgsR0rC1u/2Uv/lpr5KSeIk+j+/0RezOdA7W64keZX0
-	 KQeDnWhh3DHkWHOEgeEsSjm/6uZKstq7bAvob+y1dstX8EUY1e1L+3NJxikt9SeTfog==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=t/v+xByJje9qYBJb9j1M6nfamjaiRZh7JozvCNAZ6h0=;
+	b=IY4IM7zBKyKdbqIbyc38BtXOZQEBXQTmSIuYJMG5DAYUcWUxwZI2395+U3mOoycLDvrX
+	 HHUbkvvAAvV94HZD2ReXkN6p0NIzSkzhQ3JfnSbBn/QMo6pP/u3rpH8/OwQaCcRMhjCvn
+	 qsyc3JaeWb/uJlOSmbSyk0RDBHsnq9ejwX4m+M9kbnpvDU0Wa50kE0BOyL+26luvNokxg
+	 5OoCpBaAXf8sx2UDYMb0Z90v+hVyMNwIRFbXaiFqRQ32QSwGdAAoJVV+YCnOVFdWngwPq
+	 MfEBCHGqqTPYpyHIjuArldiKd6Widbt8RREz5NawznTfPXh1V5K9JmG5HWc70VcZn7w==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=none header.from=otcaix.iscas.ac.cn;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797821671;
-	bh=WQYOo6TAznO0j7xbxnzmcYDILXd5PIvActxxGnGKoSA=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=0D0utXNNaMPmp8eu7Bg7e6KsKDzhseEWMbU04j59Ne0IxvvEj3m709T8pWT1PH2Fu
-	 xTjKnilW83VMAPXEjP3k4EbxFeiwNQ+UemZ5bv149xCJLHrDNl7UqvBlODguy/eMy8
-	 gP0ULwggeJ/jywlR6rHdZtDQaM3h4EFmS2ra5ABBSNTGsvyAY8M40wz2+7HueJbSUF
-	 R+iNh7WYS1bUAavZDenMXnr8A1rObIZrBFrnLCSBtmH80Dk52y+qnZja1PDbh2AHXN
-	 6nXTpWCj8tbgr9kobRcG3uxFcfYe+9wl0cRHPjLabTj7Rlpw5fe6I9ocwtPmO+dPfw
-	 kFQC29qamD/XA==
+	d=lists.u-boot-project.org; s=default; t=1797821673;
+	bh=t/v+xByJje9qYBJb9j1M6nfamjaiRZh7JozvCNAZ6h0=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=yQv0lHP/BzDrUD72gl6HoPU3k9NmsLu6TpUiyQHEA6XwT0Ex6DuAskTWVFWQPFXkT
+	 MzF4qKjsNRyiert3tB8vbZDMYZH9ydGHCG6H4pm++NV0CGD7g4P48/lv+c1rBdX1Zx
+	 M+ohgWLc/BG33aAynPEwMkJOSym6mNCm1o0yEm0OldxW5qMpQavs9iL12iPpkyUwti
+	 QShCKZJLAjL1qM04w1mVeieqLfiXfgJq0Mo9YiW/ZQ/zk7ksLGsOqTEfdnwkKAa2HO
+	 L5wlBmCCgJYaNMsWYttNSqerOcZz4+PsaUthwSTvJio9FFtdtZ+V96vjdwI4cD/tJj
+	 BVe/p7WCuV/Og==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7C75080CAF;
-	Mon, 21 Dec 2026 02:54:31 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 34A52F3
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 01:23:43 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 3C755404F9;
+	Mon, 21 Dec 2026 02:54:33 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5BC621A6
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 02:13:37 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 3237B60603
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 01:23:43 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 39697403EE
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 02:13:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QukbHdNvrvur for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 01:23:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 03629605B5
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=34.202.193.197
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=34.202.193.197;
- helo=sendmail.purelymail.com; envelope-from=me@flaviutamas.com;
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id y2jRBYrto0oe for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 02:13:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0F2EB403E3
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip=159.226.251.21
+X-Greylist: delayed 423 seconds by postgrey-1.37 at util1.osuosl.org;
+ Mon, 21 Dec 2026 02:13:33 UTC
+Authentication-Results: smtp4.osuosl.org; dmarc=none (p=none dis=none)
+ header.from=otcaix.iscas.ac.cn
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=159.226.251.21;
+ helo=cstnet.cn; envelope-from=wangyang25@otcaix.iscas.ac.cn;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=flaviutamas.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=flaviutamas.com
- header.i=@flaviutamas.com header.a=rsa-sha256 header.s=purelymail3
- header.b=nuHmDV9g; dkim=pass (2048-bit key,
- unprotected) header.d=purelymail.com header.i=@purelymail.com
- header.a=rsa-sha256 header.s=purelymail3 header.b=iZP6O+AW
-Received: from sendmail.purelymail.com (sendmail.purelymail.com
- [34.202.193.197])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 03629605B5
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 01:23:41 +0000 (UTC)
-DKIM-Signature: a=rsa-sha256;
- b=nuHmDV9gdYvncYllFw4o4MjzgEGLT5cpNG6h6P7vRosyW/PHjoPBCeFiTNQZfYB5l981BCe9x+8VFo6OxA47R2bkMHP8usWt8yfq7n0u/mV6Yv4fa5nCZ2NZpbeSds1/xqRsSOoSsogXF5Jnib2lp5i4stiHO+GzFW2/5A7JXthByMPYqDxWR+KVZvOfT5uSEq8LntZMDdfmgJr2pgLZrhdpeUOLfZSQ9VK5lOerEqoLEfsWQ3WQXtcIXFrj6x2KbXD/LDFL/+Z50piqFpxYrE5dZmHD8mE73k7vd6DIwAXh9zLuvFkVRPzrlVTUjYwwz3jN7uutGruSPOVqaiCQjg==;
- s=purelymail3; d=flaviutamas.com; v=1;
- bh=WQYOo6TAznO0j7xbxnzmcYDILXd5PIvActxxGnGKoSA=;
- h=Received:Received:From:Date:Message-ID:Subject:To; 
-DKIM-Signature: a=rsa-sha256;
- b=iZP6O+AWyzfCTL6nSczDAmQhHkLsax5kLUXlPuIf8PPFTp6osZAZTIfzdMJgm3jfWehH3+OhfodbNKIpU4Fl25+Du0E6SHY9ClX6PFxGd6cbfm4Dw7qJMjSAMg+k3qRwnh21sWJYlGp6jSnl8L72ZqcSLjw95K6BE90YeZsWVlWF4MK5Jz8lDIEYTa604pgCH0HvKK8ufghmiqoYiWg2bdmt/eEvxXzMmCrEmp0fgFkDnzNzbiZFIjC7IncIB/Liph/W7FKB+5XRF29alwGBD4MczOPeYZzHCtEBSMHU4R/mL2GofWO+eQOYs6kebCl/FhPVy4dV9jtntWPH4INj2A==;
- s=purelymail3; d=purelymail.com; v=1;
- bh=WQYOo6TAznO0j7xbxnzmcYDILXd5PIvActxxGnGKoSA=;
- h=Feedback-ID:Received:Received:From:Date:Message-ID:Subject:To; 
-Feedback-ID: 10499:2367:null:purelymail
-X-Pm-Original-To: u-boot@lists.u-boot-project.org
-Authentication-Results: purelymail.com; auth=pass
-Received: by smtp.purelymail.com (Purelymail SMTP) with ESMTPSA id 1865452486
- for <u-boot@lists.u-boot-project.org>
- (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
- Mon, 21 Dec 2026 01:23:39 +0000 (UTC)
-Received: by mail-ot1-f48.google.com with SMTP id
- 46e09a7af769-86646029333so207812a34.3
- for <u-boot@lists.u-boot-project.org>; Sun, 20 Dec 2026 17:23:39 -0800 (PST)
-X-Gm-Message-State: AB4q+uG0t6rncLTV7nzoVo/ApRbajeWBi2JHYzXGcvWnrj7UHCHH/qGY
- RrVPzIwXsYDW8z7NFmW4am8KBjyCCDK92GEMTAOy6IWSUVfaiCtEmIcZt392FRExsEIRwVIwOt+
- oyGY1mfS9NuSH4qqez38goVTuzd48SgE=
-X-Received: by 2002:a05:6871:8785:b0:4b0:40f0:740c with SMTP id
- 586e51a60fabf-512142f97b4mr9298449fac.0.1797816219503; Sun, 20 Dec 2026
- 17:23:39 -0800 (PST)
+Received: from cstnet.cn (smtp21.cstnet.cn [159.226.251.21])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 0F2EB403E3
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 02:13:32 +0000 (UTC)
+Received: from [127.0.1.1] (unknown [124.16.137.194])
+ by APP-01 (Coremail) with SMTP id qwCowAAHzeyZiShr4Y14AA--.209S5;
+ Mon, 21 Dec 2026 10:06:26 +0800 (CST)
+From: wangyang <wangyang25@otcaix.iscas.ac.cn>
+To: u-boot@lists.u-boot-project.org
+Subject: [PATCH] x86: x86_64: add missing memory clobber to disable_interrupts
+Date: Mon, 21 Dec 2026 02:06:17 -0000
+Message-ID: <179781877768.3536156.14245309081716100456@otcaix.iscas.ac.cn>
+X-Mailer: git-send-email
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220-b4-xhci-usb2-disable-v1-1-269887b5647f@flaviutamas.com>
- <aae5801c-bb19-4a7d-bf95-58a9cd362d46@mailbox.org>
-In-Reply-To: <aae5801c-bb19-4a7d-bf95-58a9cd362d46@mailbox.org>
-From: Flaviu Tamas <me@flaviutamas.com>
-Date: Sun, 20 Dec 2026 20:23:03 -0500
-X-Gmail-Original-Message-ID: <CAKCn7JGvWjf10VcRLea-fWpL=OcYEE=RvxTDd4J+Q3tQBL1RLw@mail.gmail.com>
-X-Gm-Features: Aa3M54pu5pknVouoZatck7jop7YzcGIyTQ-zCDh-qfnKWlHX-Ci4IAwBQLcaPW4
-Message-ID: <CAKCn7JGvWjf10VcRLea-fWpL=OcYEE=RvxTDd4J+Q3tQBL1RLw@mail.gmail.com>
-Subject: Re: [PATCH] usb: xhci: Fix USB 2 root port disable
-To: Marek Vasut <marek.vasut@mailbox.org>
-Cc: u-boot@lists.u-boot-project.org, Bin Meng <bmeng.cn@gmail.com>, 
- Tom Rini <trini@konsulko.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CM-TRANSID: qwCowAAHzeyZiShr4Y14AA--.209S5
+X-Coremail-Antispam: 1UD129KBjvJXoWxJrW3uF1UuFyUJr4DXryfXrb_yoW8CFy8pF
+ Z2kay2ka1UZFs7JFWIg3ZrZF1xGF4kWa48Cry7Cayqvas8Xwn0yrZ3WayfJw18G348Zr10
+ qrWUt34rXa9xZr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+ 9KBjDU0xBIdaVrnRJUUUPYb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+ 0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+ 8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Jrv_JF4l8cAvFVAK0II2c7xJM28CjxkF
+ 64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWUCVW8JwA2z4x0Y4vE2Ix0cI8IcV
+ CY1x0267AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIE14v26r4j6F4UM28EF7xvwVC2z280aVCY
+ 1x0267AKxVW8JVW8Jr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2
+ xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JF0_Jw1lYx0Ex4A2
+ jsIE14v26r4j6F4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY02Avz4
+ vE14v_Gr1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG
+ 67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1j6r15MI
+ IYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E
+ 14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJV
+ W8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07bo5rxU
+ UUUU=
+X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
 X-Mailman-Approved-At: Mon, 21 Dec 2026 02:54:28 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -140,39 +122,88 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It's not ported from Linux, I just used the Linux code as a
-reference on the correct behavior. It's been implemented correctly
-on Linux for a long time.
+disable_interrupts() in arch/x86/cpu/x86_64/interrupts.c (line 19) uses
+extended asm volatile (: "=3Dg" (flags) :) without a "memory" clobber.
+Without "memory", the compiler may hoist, sink, or eliminate memory accesses
+across cli when the function is inlined or compiled with LTO.
 
-On Sun, Dec 20, 2026 at 8:10=E2=80=AFPM Marek Vasut <marek.vasut@mailbox.or=
-g> wrote:
->
-> On 12/20/26 11:29 PM, Flaviu Tamas via B4 Relay wrote:
-> > From: Flaviu Tamas <me@flaviutamas.com>
-> >
-> > When enumeration fails, usb_hub_port_connect_change() sends
-> > CLEAR_FEATURE(PORT_ENABLE). The xHCI root hub reports success but
-> > leaves the port enabled because it writes zero to PORTSC.PED, a
-> > write-one-to-clear bit (XHCI_PORT_RW1CS in include/usb/xhci.h).
-> >
-> > Tested on a MacBook Pro M1 Pro (J314s) with a Raspberry Pi Pico
-> > connected directly to a root port. The Pico firmware deliberately
-> > stalls the configuration descriptor request. With Fedora U-Boot
-> > 2026.07, GRUB read PORTSC as 0x603 (connected and enabled). With
-> > only this patch applied, GRUB read 0x6e1 (connected and disabled).
-> >
-> > Write one to PED to disable a USB 2 port. A successful reset enables
-> > the port. Reject SET_FEATURE(PORT_ENABLE) as unsupported instead of
-> > writing one to PED and disabling the port.
-> >
-> > Leave SuperSpeed ports alone to preserve unplug detection. See
-> > xhci_disable_port() and hub_port_disable() in Linux v6.12.
-> Is this a fix ported from Linux ? If so, is there a matching Linux
-> commit SHA ?
+Add : "memory" to the clobber list.
+
+Verification:
+- gcc 13.3.0 -O2 -S: adding "memory" prevents dead-store elimination
+  prior to pushfq ; popq %0 ; cli.
+- Standalone repro.c (gcc 13.3.0 -O2 -pthread, user-space pushfq ; popq %0):
+  exits 10 without "memory", 0 with "memory".
+- git apply --check succeeds on commit 496cb67596cf.
+- Full U-Boot build and hardware execution were not run.
+
+Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
+---
+
+Notes (reproducer):
+
+--- repro.c ---
+#include <pthread.h>
+#include <stdio.h>
+#include <unistd.h>
+
+static int g_done =3D 0;
+
+static void *watchdog(void *arg) {
+    (void)arg;
+    usleep(150000);
+    printf("FAIL: load hoisted across pushfq/popq asm without memory clobber\=
+n");
+    fflush(stdout);
+    _exit(10);
+}
+
+static void *setter(void *arg) {
+    (void)arg;
+    usleep(15000);
+    g_done =3D 1;
+    return NULL;
+}
+
+__attribute__((noinline)) static void spin_loop(void) {
+    while (!g_done) {
+        long flags =3D 0;
+#if BUGGY
+        /* User-space stand-in for pushfq ; popq %0 ; cli */
+        asm volatile("pushfq ; popq %0" : "=3Dg"(flags) :);
+#else
+        asm volatile("pushfq ; popq %0" : "=3Dg"(flags) : : "memory");
+#endif
+        (void)flags;
+    }
+}
+
+int main(void) {
+    pthread_t w, s;
+    pthread_create(&w, NULL, watchdog, NULL);
+    pthread_create(&s, NULL, setter, NULL);
+    spin_loop();
+    printf("PASS\n");
+    return 0;
+}
+
+
+--- a/arch/x86/cpu/x86_64/interrupts.c
++++ b/arch/x86/cpu/x86_64/interrupts.c
+@@ -16,7 +16,7 @@
+ {
+ 	long flags;
+=20
+-	asm volatile ("pushfq ; popq %0 ; cli\n" : "=3Dg" (flags) : );
++	asm volatile ("pushfq ; popq %0 ; cli\n" : "=3Dg" (flags) : : "memory");
+=20
+ 	return flags & X86_EFLAGS_IF;
+ }
+
