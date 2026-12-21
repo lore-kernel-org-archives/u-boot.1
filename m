@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DC3606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 14:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C3D9606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 14:25:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=c/hSNmfF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tS9de3Cy
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GYQrOQt5;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ss11tHtp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 744C84059A;
-	Mon, 21 Dec 2026 14:25:16 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 25876405A7;
+	Mon, 21 Dec 2026 14:25:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id q1gGGYdwVL6h; Mon, 21 Dec 2026 14:25:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 0C7D4405F8
+ id 9mkj04nGGLFT; Mon, 21 Dec 2026 14:25:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org CC79F405B6
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797863115;
-	b=f9mTmNC/OMHU19O3UnWvBTGrbaeIKplAYk10gxFwQVvQb5G2mAu2uzTznUttb42RDwFv
-	 d/5872IgmfFdRpbe121zuROAfB3rDon9ilMr1+kSTQuA9hJTjNndAeL1tdPFnfPrzivWS
-	 v4K8xEmhyxloXXo1wFj7c2b8UyJ3uDVyuox6QtsWgr/coyVITqpWC9XkuK077EQiem5k4
-	 wGwGpiU9k+YVchjz6zerR+r1yHrdIID0lP1FxaqmYBbdJuomMOebfZlIoFOS+b7aqsqHx
-	 Un2ySQVBIAX4CsZRy8+MiUVMRmnrJ3ApXSDUlTPFLmfn9PXHFbBzbFyP2doby9JURPA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797863118;
+	b=g9RNxa2Ut10WoCNLTpljhhBJH44w38QfyIJfCVSgB8ON5J0p55ENDVtgREU2Z2u1w2rk
+	 atnPCwTuA5otIniDlUUspcS2JaSn/VJuACjg5HhjnKTmGWN+yfLqTvqRQnKdX+n70br84
+	 9/0wtf/I8kfQ465q85Gs8oep0oUb+c2rykg9cByrNLwQd1gOnyl8ejaHyU7kZk0QdVDZX
+	 3GVx9DpGpFIWSeZxHZNzyRNDN0uF71TN5XcX431sMl/pJzY/8WVmB4/2OZ6eqPHgFDzvC
+	 RynSeizhu0L5w6/W/KdvWhIhLoYxB717wgd5nvLO/yDemFTxFGouAf16q+24uZDr0Tw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797863115;
+	c=relaxed/relaxed; t=1797863118;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,111 +33,111 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=fASlyplhZ2K606eZq8hndpUywCvB0DK2oKB7K8WMIek=;
-	b=JpEz98c+z9lu/iaKchin+k+U9/Dk5+nwXD1m+KqZph2KKLdyU/o1pZwOjK3Hjex4s+Il
-	 7TstAEu1eEgHN27jYqVWFDSf79xETLilTt2qO9+5UZI37rf8QBATlxTYmE4QiU7qM83Fa
-	 3lf6ZHXqwvNp7OH08b87MXo2h5PS5NULSVtjR/HIJrWKYMHKFLu6YLlz1EZYiHc+3K5Lq
-	 GcxmlZyTxgKVTbb5jpCcw+EV9dKF/o0rUsfwuRMRyrfls/ES1ukPc3AkT3u3BlCJQlSwy
-	 IbjHjfCDltF1ELno1dfS+YE+f1dlKU36AybG1Dd6eSE5sZCGrMiIcU90T71lKBTp1qA==
+	bh=xTJexaNfvYj4jIZ5DzKBaq+AAmA05Urgi0xoe09vgr8=;
+	b=HwJTL/WvDh34c7NWwRQx/OgFMN+zxbU1Y6xdktxK2AwCoWpRS5RNiXXI1hu4pMM3yvzS
+	 G1sdL6hOfekS2WU0KOTum/6DsOeAMH0pefzwnnkOhtUpVnTdy/kDfxMJw7uWF8JrmQO0b
+	 ZaElbdjoQTsEGhA10WfnUfllNdJbu+jT7Z4Ed6v7PsLe5eORfiflEkPP/By4SX7O8+vMg
+	 wVN9oF0zjhafen/4PgAc76H4fSQIBvTtDYAwOqxelyxNtxea/FLpX8uPWl3QkQF+jU+V6
+	 NPUMs5ZuNbDpbpNYtqDbh7VXeHL3zJeM4+DMW5vfIJFoS7Wi69wXMLreFAAIe1HrYXg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797863115;
-	bh=fASlyplhZ2K606eZq8hndpUywCvB0DK2oKB7K8WMIek=;
+	d=lists.u-boot-project.org; s=default; t=1797863118;
+	bh=xTJexaNfvYj4jIZ5DzKBaq+AAmA05Urgi0xoe09vgr8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=c/hSNmfFMqIWlxcOkN6WCYbwMz/UrsunGc300pQQmla84j3KqD8xwvn6prPwXu9Xb
-	 vUhUFDCRFDUEdxaCB+UeGq1ek0S3IHgQCZdfwd4suJFCaTUSxT+oQOaSYp7fb7tH9z
-	 R9Dvzy2IgAj6e1koDG1Nfs7bjUK3G454gXrZRF5yWFP8EV9zRxYDvdXxTkUIvpOXbe
-	 AnQjWOdjArYxLyUrKiP4xL8v3Vfz5FyurG8k90lDfVuAxD3q+76iOy/J3/8Y0OWR23
-	 qfk93MPaPRbZZHzDvXvkX6BSdSozmaV+FSH2yYdZQwp0APKozis0uwb282W/IKsz0h
-	 M8AKgOvYYGVrw==
+	b=GYQrOQt5e00b1uBSiPcQ+lPzeMCRANPK7JiyNxQRzHenXqJtj7FWFk39+Y2+zwiys
+	 GLBBDMqH7ibVHcz0tq7vNGpv/lb/m11YVRMpjd0E6CbU+9CAnTJ30gsyJ/qeSDBjWJ
+	 +zT4jn/6FhFCiipua+GcnrcfjGHBSAPjkJ/8gdxRHZDHbOLmjo4b7BSfEhb0ko2liL
+	 Zf5s5ncSlYQg+PphBMr2XK4uY6e3uhKEAyJxUh8wk0jQ9sDIjDrxPzxx5Lb3J98duF
+	 2bmQo20gpSmDgeGZcbNGUTF1HXy8TUSu4e58d6b1u8W6PlEGmayZtB7gs5xe/mC2uz
+	 4Eq4cIdPzZBaw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0C7D4405F8;
-	Mon, 21 Dec 2026 14:25:15 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 2B94D30A
+	by smtp4.osuosl.org (Postfix) with ESMTP id CC79F405B6;
+	Mon, 21 Dec 2026 14:25:17 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 94A4430A
  for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 13:47:43 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 1D3E980A87
+ by smtp2.osuosl.org (Postfix) with ESMTP id 7AC0240120
  for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 13:47:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uUQsa3felmVY for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 13:47:42 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1EEE7809F6
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::530"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id MTSmTQu4iI6W for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 13:47:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org A9E0440103
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::634"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::530; helo=mail-ed1-x530.google.com;
+ client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com;
  envelope-from=krzysiek.sokolowski@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=tS9de3Cy
-Received: from mail-ed1-x530.google.com (mail-ed1-x530.google.com
- [IPv6:2a00:1450:4864:20::530])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 1EEE7809F6
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 13:47:41 +0000 (UTC)
-Received: by mail-ed1-x530.google.com with SMTP id
- 4fb4d7f45d1cf-6c7627eda34so4854920a12.0
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 05:47:41 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=ss11tHtp
+Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com
+ [IPv6:2a00:1450:4864:20::634])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A9E0440103
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 13:47:42 +0000 (UTC)
+Received: by mail-ej1-x634.google.com with SMTP id
+ a640c23a62f3a-c5588e01920so25981566b.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 05:47:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=gmail.com; s=20260707; t=1797860860; x=1798465660;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=fASlyplhZ2K606eZq8hndpUywCvB0DK2oKB7K8WMIek=;
- b=tS9de3CyO0nQDYib64JAW6CnyBLMzXkwsgxmvmw07lCs6Ma2gkns1ZZI1i6PSOiJQN
- MC1afv0EQ1jO99MzyI9BvtpE5/64d8bZSCr5Vpubow69A4l+1DgcY05eP7vCEbfGzcSz
- e2g3VZHO2ke8KYAz7GjuRfwHR5GG5ZeqnQgB1pQ7xC9ry+/+iOmt8Q3VL4S5ib8UbcHn
- lMPKoUgd+r/GG15a/m6I5ncSPskBPrS8B3uSMTRfeBz8v6v+/tp9A3Zlv5vKh6vQBfCc
- bvAuFObuWC8uWIozn/BiuP6VQucNQdySXhzqcArUYxSaANd5gnx116JLFP/jCJU36AF4
- CFQA==
+ bh=xTJexaNfvYj4jIZ5DzKBaq+AAmA05Urgi0xoe09vgr8=;
+ b=ss11tHtpc4u7zV76bTQbihiBgTD7VhLWhdXvQwPQHaqtL1PGF/uWJworJ74UU//yMb
+ lTdvD3ueV9XBtA6deUM+eQiPzDnFYcJsWetDWKESr/t5udWO3ZDt5aZZKItGlwNFVE3D
+ TRXfCgmQyNUqrQiDaPihzNtqRHK9yN5fEsCQtYmWoec+5GJIwG9KDGoJSzkkIy6BbPnt
+ eZeD9UQ/8Jc+Bg9HEPHeIW2hrrvnE1PV1OjqQ9UZw2UvLHG3SyVn05nGM6kb1+h6JdvE
+ dA4jI1odHjcAacWH7zftJgoMnvo+MaIPdYqsJZiSzCfllQSm68CPGV54gtkPOQNoAz8q
+ RY2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=1e100.net; s=20260707; t=1797860860; x=1798465660;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=fASlyplhZ2K606eZq8hndpUywCvB0DK2oKB7K8WMIek=;
- b=vqZ11mpMhnjFvNrU1ccZbGOHjWd75sVPMsZTtCqeVieV0jaXC+9LK7rZ1OZ5grs919
- PkShfAJ0D4V8C1+kAgL9hSafVYr+C0D7uqx9H74OKG7cDadR1IXGZ+nLfl7ogOcw3XQF
- u5shq4ZrzTxDUxGTuugJiIbQEhUNYh1hR9z+sUwKv7caILPs2khlOkRBURNZLCeH5U/q
- 72h/VRVmPsi7HqCNz1B4aPjghTDJ8epqFeKo4MeX7VgxJcZQ7JjqV6C/z40oTUjpDsAG
- CWEzsHQp8PXp2k5hhN3ORDzo/EjXapde+IVJ5f/ZcJ428qf5nD/vQ4UeubVjsUVVsKwM
- cKug==
-X-Gm-Message-State: AB4q+uEcWpd8rn2j02IzXXs25XxXnCTPrWgC4PfS6Rxp/4CQs94h0DFm
- sTQUj2qVUc/I2mWINzIa/8SmIV5VpK2EFGUn+WNVf25h56qsxpzLfqrA7W3oT+xA
-X-Gm-Gg: AZFdTZfBIu3jD/xxhNRsgJfuAqZ3ReFJdbkUCohBJ57N7nLkDB1S2pby7qcwU1VMsq0
- UuCauuHWsl9k2rjJAU0TiIvIMEHvrQJTh4XtrG5CN01Z39ISZNObjDnb6os4dONPJ5gSPT6H0O/
- 1C+4IZI1/A/U/CZOYXE3WZquEl1KP+/X/da/WnfW7Pcd7qFRZlGhTs67Rqo0WrjrmbJ0f1G1BG8
- YJp5+nH19DlVv5CJrwjaKTL2xImMBOMlOtKpE8Qhf7hOCDkHOHV3M21aa/8fR1c9l7KFLmNx1qx
- dRUkTxicBj/vcyqv4Ju/+DBKgowsH2kioF0JS0KLXC5pf/ZHL0FMwalr8wpW3M30zP9BPdmLqfB
- XLpMOc6yQc9GFPZxE98RDGrkApnrepfxHrVBrXZ+M5G+ldViBfVDpzG8mnIBlWuYNWmE+hqhDCn
- m19bC587Y/DwVNP4Bcxz2V8Yx1NfCHZCLRAD1pVTEXQ6zR25EyynclbvXy1ugOckepDRZmSrE+1
- kQHtdLAH/PsB5tRpjRRDYWvkmZMcudK2u2R1nt+oKH6IwtCB7hjsq+1iy3A7SKiNdjr6s6HYoGk
- 3Hlgh4ZxeeFudyAHuVzNO3NDcuhQZHmvgE82O2TjBgXMpOJ6j3oMwmZvKso=
-X-Received: by 2002:a05:6402:42c8:b0:6c6:682a:6556 with SMTP id
- 4fb4d7f45d1cf-6ce649877bbmr3777563a12.27.1797860859807; 
- Mon, 21 Dec 2026 05:47:39 -0800 (PST)
+ bh=xTJexaNfvYj4jIZ5DzKBaq+AAmA05Urgi0xoe09vgr8=;
+ b=bdpYGauv1m+mKzjfp4y7WBoCDDQRdOVi1EFNvHOCa7GtaF+gAIzsMni9iD5rqQQ2V2
+ RO0ESCqcICuMxdycrENKodtKzKlSuyfX+zYBcuZOejmZfJfPNxZ6nEFY565Zlg+aaVJ0
+ Qnw/goVz1brjZ7ulrpxGd2xbA0Emb+Mq+smHPHR1dEff3VeC3Ix63usgMhn4kcvPDbeb
+ TiBJFZCBh5E4SUy6P5la1zjUbWSeuykSY5BlNgA5ezoGjuN91AaTcIhStFzGsjZzpBIR
+ vKWi4Uw2yFa+paOSWY86nAL8UsWZntLFsZYWS0ztRZyFNHpE6+S0eFkEflxYL5Gip1bS
+ 28RQ==
+X-Gm-Message-State: AB4q+uEuWiLAvELg+PhcZuMpReNeir4892LiGSe6TFYB7Crj1ZbUk0er
+ VkFO2oLL9/+BEzzO4+r551DlCzzT4kIZCvdybXVofaQDyFFGD4zl02gMcV3RPN3h
+X-Gm-Gg: AZFdTZeIQJ7k6L6ty2D5GnMgcbPGYldcFEsG/Q0nGZuzKRU1b0C6NtKandurNCMdcdb
+ uK1+Ebb/5kmINyrrzP5ROQxmPZlWiv91kC6quwCndA9KkOpHvlbcKRiw76dPdvTG2IMUxrCFp3T
+ bYBweLOVkxu9AQ5w8rfhjfpVKt6D2ESD4qv1cEKsq41slBYjNSBFINkX+o39IJdKirWzjmBmWnF
+ 7m7bDpe8YS0eOFhq8pk3KUoSl2VHXVu9Bvcr9OsXsNep+L4cHNiMMNAnScK9NqyrDndbRYHMmjV
+ guODOxt1dXjrFqio5pgOGoByA/IqgpObOAmOw0gMz9awSIa3zSw+jWCVrES8OvWsnqrTTzfSxmf
+ r5dlThiYyVdStn3lQcSQAUXkRhiTKQbjErZ7/njngbnF3klgFxy6DjZM+0lJAIUSTTFQ7ns79j3
+ 8Xp7DgoKcwjTf9FDUenz7stt/GsFdzr1JXFt6VJv9civWXki25XBmF6MAvdFv9BZT8Qmv3Zz5H6
+ i7GEeerhnL888w398mw9HSBNiYzIjNoeNlCbOJfnkHx3XCm+XCCxqqZq6UOUrwJ2VwA7jvQyRxu
+ NF1C7vpQnYEiivzImU+Y3U73FH10KfpsGPcKtZEWO7kZ3nOC6oR3w6b6Ud0=
+X-Received: by 2002:a17:906:794b:b0:c55:5ed1:4583 with SMTP id
+ a640c23a62f3a-c59e126e26dmr1806866b.7.1797860860366; 
+ Mon, 21 Dec 2026 05:47:40 -0800 (PST)
 Received: from [127.0.1.1] ([195.136.82.49]) by smtp.gmail.com with ESMTPSA id
  4fb4d7f45d1cf-6ce44824a0csm1772349a12.20.2026.12.21.05.47.39
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 05:47:39 -0800 (PST)
+ Mon, 21 Dec 2026 05:47:40 -0800 (PST)
 From: =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
-Date: Mon, 21 Dec 2026 14:47:21 +0100
-Subject: [PATCH 1/2] clk: rockchip: rk3128: wait for the PLL lock bit to be set
+Date: Mon, 21 Dec 2026 14:47:22 +0100
+Subject: [PATCH 2/2] clk: rockchip: rk3128: handle the SD card clock IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261221-rk3128-clk-v1-1-78efd49b3acf@gmail.com>
+Message-Id: <20261221-rk3128-clk-v1-2-78efd49b3acf@gmail.com>
 References: <20261221-rk3128-clk-v1-0-78efd49b3acf@gmail.com>
 In-Reply-To: <20261221-rk3128-clk-v1-0-78efd49b3acf@gmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -145,11 +145,11 @@ Cc: Lukasz Majewski <lukma@nabladev.com>, Quentin Schulz <u-boot@0leil.net>,
  Tom Rini <trini@konsulko.com>, 
  =?utf-8?q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797860858; l=3708;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797860858; l=1611;
  i=krzysiek.sokolowski@gmail.com; s=20261028; h=from:subject:message-id;
- bh=CwnH+6mLAX73P0Sx+2SaFoLpaFN9o3jxpg7qCs1TFXU=;
- b=lSIkeJh5BmV0zpGyh8L9l/Wr0RDtLsl20KsWNmF+PMrshu0HV7Dz6OHOVTa/mNl690W72IjnS
- ylxYKRpLfpiA8cRzFwzOsKSMP6XgoNioRdanvRinunZCQI3y55r8z44
+ bh=VBume34JdKaDGHm++QiizBTJkNFSmGTIPv+eMgifR50=;
+ b=UN2LBuxTV+6iFuQY7ATfne0TxQpNW8GlJmv4j+vLM3xgEBqb/ZQQBYQy/K29ffnyY62RZ+NV5
+ Gr/nVMJ9tEhB3rLk77clZZCR3YrDyhRmshvQDwcaf4Fr3eLvFQcPHqa
 X-Developer-Key: i=krzysiek.sokolowski@gmail.com; a=ed25519;
  pk=qeeCHf+lXP5Q+6LakjbiVVxxcDVYb7Op1WMfhoaK2T0=
 X-Mailman-Approved-At: Mon, 21 Dec 2026 14:24:59 +0000
@@ -165,122 +165,53 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PLL_CON1[10] (LOCK) reads 1 once the PLL has locked (RK312X TRM,
-section 3.9.2). rkclk_set_pll() loops while the bit is set, so it
-returns at once while the PLL is still unlocked, and it would spin
-forever if the PLL locked before the first read.
+rockchip_dw_mmc sets the rate of the controller's second clock
+("ciu"). For the SD card controller that is SCLK_SDMMC, but
+rk3128_clk_set_rate() passes only HCLK_EMMC to rockchip_mmc_set_clk()
+and returns -ENOENT for the rest. rockchip_dwmmc_get_mmc_clk() then
+returns 0 and dwmci_setup_bus() fails with -EINVAL.
 
-Wait for the bit to be set instead, give up after 1 ms, and return the
-error from rkclk_init(), the clock probe and the VOP clock setter
-instead of ignoring it.
+rockchip_mmc_get_clk() and rockchip_mmc_set_clk() already handle
+HCLK_SDMMC and SCLK_SDMMC. Pass both IDs to them in set_rate and
+get_rate.
 
-Tested on a Powkiddy A12 (RK3128), booting from the SD card, also from
-a cold power-on.
+Tested on a Powkiddy A12 (RK3128), which loads Linux from the SD card.
 
 Fixes: 9246d9e54194 ("rockchip: rk3128: add clock driver")
 Signed-off-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
 ---
- drivers/clk/rockchip/clk_rk3128.c | 31 +++++++++++++++++++++----------
- 1 file changed, 21 insertions(+), 10 deletions(-)
+ drivers/clk/rockchip/clk_rk3128.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/drivers/clk/rockchip/clk_rk3128.c b/drivers/clk/rockchip/clk_rk3128.c
-index a07285593..80d33c68e 100644
+index 80d33c68e..654bf18a1 100644
 --- a/drivers/clk/rockchip/clk_rk3128.c
 +++ b/drivers/clk/rockchip/clk_rk3128.c
-@@ -41,6 +41,7 @@ static int rkclk_set_pll(struct rk3128_cru *cru, enum rk_clk_id clk_id,
- 			 const struct pll_div *div)
- {
- 	int pll_id = rk_pll_id(clk_id);
-+	int timeout = 1000;
- 	struct rk3128_pll *pll = &cru->pll[pll_id];
- 
- 	/* All PLLs have same VCO and output frequency range restrictions. */
-@@ -68,9 +69,12 @@ static int rkclk_set_pll(struct rk3128_cru *cru, enum rk_clk_id clk_id,
- 	/* Power Up */
- 	rk_clrreg(&pll->con1, 1 << PLL_PD_SHIFT);
- 
--	/* waiting for pll lock */
--	while (readl(&pll->con1) & (1 << PLL_LOCK_STATUS_SHIFT))
-+	/* LOCK is active high; allow up to 1 ms for the PLL to settle. */
-+	while (!(readl(&pll->con1) & PLL_LOCK_STATUS_MASK)) {
-+		if (!timeout--)
-+			return -ETIMEDOUT;
- 		udelay(1);
-+	}
- 
- 	return 0;
- }
-@@ -139,8 +143,9 @@ static int pll_para_config(u32 freq_hz, struct pll_div *div)
- 	return 0;
- }
- 
--static void rkclk_init(struct rk3128_cru *cru)
-+static int rkclk_init(struct rk3128_cru *cru)
- {
-+	int ret;
- 	u32 aclk_div;
- 	u32 hclk_div;
- 	u32 pclk_div;
-@@ -152,8 +157,12 @@ static void rkclk_init(struct rk3128_cru *cru)
- 		     APLL_MODE_SLOW << APLL_MODE_SHIFT);
- 
- 	/* init pll */
--	rkclk_set_pll(cru, CLK_ARM, &apll_init_cfg);
--	rkclk_set_pll(cru, CLK_GENERAL, &gpll_init_cfg);
-+	ret = rkclk_set_pll(cru, CLK_ARM, &apll_init_cfg);
-+	if (ret)
-+		return ret;
-+	ret = rkclk_set_pll(cru, CLK_GENERAL, &gpll_init_cfg);
-+	if (ret)
-+		return ret;
- 
- 	/*
- 	 * select apll as cpu/core clock pll source and
-@@ -234,6 +243,8 @@ static void rkclk_init(struct rk3128_cru *cru)
- 		     NANDC_PLL_SEL_MASK | NANDC_CLK_DIV_MASK,
- 		     NANDC_PLL_SEL_GPLL << NANDC_PLL_SEL_SHIFT |
- 		     3 << NANDC_CLK_DIV_SHIFT);
-+
-+	return 0;
- }
- 
- /* Get pll rate by id */
-@@ -417,7 +428,7 @@ static ulong rk3128_saradc_set_clk(struct rk3128_cru *cru, uint hz)
- 
- static ulong rk3128_vop_set_clk(struct rk3128_cru *cru, ulong clk_id, uint hz)
- {
--	int src_clk_div;
-+	int src_clk_div, ret;
- 	struct pll_div cpll_config = {0};
- 
- 	src_clk_div = GPLL_HZ / hz;
-@@ -439,7 +450,9 @@ static ulong rk3128_vop_set_clk(struct rk3128_cru *cru, ulong clk_id, uint hz)
- 	case DCLK_VOP:
- 		if (pll_para_config(hz, &cpll_config))
- 			return -1;
--		rkclk_set_pll(cru, CLK_CODEC, &cpll_config);
-+		ret = rkclk_set_pll(cru, CLK_CODEC, &cpll_config);
-+		if (ret)
-+			return ret;
- 
- 		rk_clrsetreg(&cru->cru_clksel_con[27],
- 			     DCLK_VOP_SEL_MASK | DCLK_VOP_DIV_CON_MASK,
-@@ -558,9 +571,7 @@ static int rk3128_clk_probe(struct udevice *dev)
- {
- 	struct rk3128_clk_priv *priv = dev_get_priv(dev);
- 
--	rkclk_init(priv->cru);
--
--	return 0;
-+	return rkclk_init(priv->cru);
- }
- 
- static int rk3128_clk_bind(struct udevice *dev)
+@@ -500,6 +500,10 @@ static ulong rk3128_clk_get_rate(struct clk *clk)
+ 	switch (clk->id) {
+ 	case 0 ... 63:
+ 		return rkclk_pll_get_rate(priv->cru, clk->id);
++	case HCLK_SDMMC:
++	case SCLK_SDMMC:
++		return rockchip_mmc_get_clk(priv->cru,
++				rkclk_pll_get_rate(priv->cru, CLK_GENERAL), clk->id);
+ 	case PCLK_I2C0:
+ 	case PCLK_I2C1:
+ 	case PCLK_I2C2:
+@@ -533,6 +537,8 @@ static ulong rk3128_clk_set_rate(struct clk *clk, ulong rate)
+ 					      clk->id, rate);
+ 		break;
+ 	case HCLK_EMMC:
++	case HCLK_SDMMC:
++	case SCLK_SDMMC:
+ 		new_rate = rockchip_mmc_set_clk(priv->cru, gclk_rate,
+ 						clk->id, rate);
+ 		break;
 
 -- 
 2.55.0
