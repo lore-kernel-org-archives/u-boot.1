@@ -1,144 +1,205 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40921606A68B
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 18:54:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A417E606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 19:40:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OG7xoWvq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QPhlL2V1
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=I1i3uc1k;
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=QLJGPHtL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id CC66D40583;
-	Mon, 21 Dec 2026 18:54:52 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 80EE8605E5;
+	Mon, 21 Dec 2026 19:40:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id reTanPQ3uRld; Mon, 21 Dec 2026 18:54:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 2C3EB4058C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797879290;
-	b=npPgVOeYeFpK81O59BNsB1GYFfUdUjGXJexanXzDG7A6LZCUxwIPzGnqEyYPzOgwZ/iE
-	 AKGegE+qtHxOH1Bfags4sJMigk//+z78rEkJ4HlI17nYQYaVEsDdp3gjEIibHpF9DThEq
-	 k8m3p0LwM/p2VQXZGrlUHILjV70MsquCeM+GQCN/OhdIBcksbO0W8eeXKnlE0xYGtYoRl
-	 ofHfP6b5SNBmLkOSapK2srxBcd2iy866ttTelFYPfsbRz3gghmWXUkg0T0SaeLs6xUexe
-	 psyX2t8e2PwT4bAjj5NHWYq6PMAxMIGXP1yVfxdkVapXGK8kd5tmi8rJ2QusHPIgdWg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pJ9LuyB9j0Mq; Mon, 21 Dec 2026 19:40:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org C8D16605E6
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797882051;
+	b=KW7cWvVmIIrZy6zYpYd91y5tPWSHK6LwqgI88eexD3Y9de7gLvdrv/2IaFvp0Z+UkMvY
+	 KT87Rl7wLJTC+ntZnWrh6Yua2AoROe/I54B7/ZZnqioxmKDxr5eOxscBbWg/Jb67spq0r
+	 4G06UgVUC8XMCt/MGH4p8wwVe62H570YJvM3Nlt7M0+OZ2ZxJPd4Bsr1BLMReX+/X81J9
+	 +d4sBLwOgDEJgFa+ez+vFYwKXFoLunHpnYvjiBZNtIeKw5Vb0zQ3s8l1Q/yH7s632/0M7
+	 BM2VgkBg4GTHg3OCRSVSgGvIgmxDKMSPErQdgFv8KoQFhnNB9UOTrUoDtpAZy7H3qiA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797879290;
+	c=relaxed/relaxed; t=1797882051;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=GDEaVPxH2WAll0SSYtEgAr99imR/XfFCT/RR70kUjpI=;
-	b=CBNw+vqU4aa/zoJo2gW6iKWTxcaBJooZKKysBPN4mzDWmhmeWjdqlQDWjCutz6Xm/RDN
-	 XS3/Mo5jN/jJWQcqWm0nXK7xZ37PXml4ikODM1ioxpGbUoYVc0UPveH2JoZmIZsZhxpXg
-	 pwngV1tNR1k6Y7LeiHnPNEypkoTd9Rs8XBAMGJWKRgfvdbI6F7Pw+x1dxX+biEjIDdzIn
-	 ahkkyIe7H00KtgoNT1HMxGBe/oJ7Jk1KiKTJkSVWjJ76MBMsezpRrll/dhtk8DdpUucK8
-	 Hokxxe9Fmjj2nWSC5BhbV2TEP6GxTzH8e2jlrOvdwa+/+K9BFt29Xkim9NAU5uDoNcg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=1WzOXvZq1NNxXT9BIC5kj5fYattU2ostwSVQQsiZKxc=;
+	b=OuhomkJbEnGAuX7m35vre2Rlv5GVM64+WeseH7slI2bdLZm5LUQrztC8gHUgfy8Snrze
+	 o82r8oWvtH7TwTSmDK0vGOAJLJ5rsuRQt+zTDZ7p8shlhDMewZ0owk2cCQmf+oeEwl8li
+	 p5ogLZ2P010EDGdx0tVyEew+0SR2gDXnrMSaw+yoKIeXgjH8pIuT2W8+11XFkOYi4QXi/
+	 mZjpNwi7DdNWNNRFyTS/1a3Sr7ynLrwMqZ9aPs4xnbswsaFjF5Y/liLxioZ/+a0DawC+G
+	 6xjQkZ8kplXmozjwiAu54avocZODtbRUGgegVdaO19YTS2IcPqQWU2cB/P9nB7r1chA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797879290;
-	bh=GDEaVPxH2WAll0SSYtEgAr99imR/XfFCT/RR70kUjpI=;
-	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=OG7xoWvqk69IpSKMn0ibx7zRHRTfluh+d080CF33x+gB3fzlacotEElm5M+N+tBax
-	 5JNpUqdH7SL9mdZJcTCYMQwjxYle18sdQxLhmcAtsHSHyvEo2E28xt+TvmrZQtva+x
-	 F3UKkaG+ERiAwRpHErONoaLQMt3ybwaxeOHJPkUAsG/Y3O1li97CdcZjD6yv+T4h95
-	 egwN6l3Q79COwXOZFBOK5cnfnBkRXffzUp9eiL2WyhgBV5tx8J+fKFER5oJQVSv3VV
-	 LWXXbPrY8E8NAE/OL1cTUWiezcVV6LCimDvkkGnaob55xrSjwPdJK4tLcqCyKrllVy
-	 2epNvFFQueY6Q==
+	d=lists.u-boot-project.org; s=default; t=1797882050;
+	bh=1WzOXvZq1NNxXT9BIC5kj5fYattU2ostwSVQQsiZKxc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=I1i3uc1kTry6zxGwcn6ZQFyfbhoqN9QjkRnNaK6HVI63OR35eaNFMFNpd4OI3H7FG
+	 3Z1YGrVN4vHjCS5eVBxGR8nn/RKeimjeuVo5QCsIDzwOLZKnhZAuYJxdhYc/1IOMkG
+	 LPyl7eZpg2tOIb4U+5+TdXY4WoO6fpMsIn8uGCpyLDwc41Dz+bZvdpRGxzGF8MFyYt
+	 sXVW2Ttvgd7sywnJuZshkjotLUkm6GEAgzYXMAdJsfpo25lO/6o5TaROlIAkLShkmT
+	 14Hxk5wFnOLmPLTjOz2xX/ld2ZgtWSiHmDpoaBB/zj/raC75FyJrsOKsXw0z3DHfuL
+	 9s1qnMsfypJng==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 2C3EB4058C;
-	Mon, 21 Dec 2026 18:54:50 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 517492A8
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 18:54:48 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C8D16605E6;
+	Mon, 21 Dec 2026 19:40:50 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 14CD825C
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 19:40:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4338780D5E
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 18:54:48 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id E64DD404F2
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 19:40:49 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QNEA-0P-vna8 for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 18:54:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 1439080C6F
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UtmIQ0zlKc-Y for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 19:40:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 66969404EE
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c111::9"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=devnull+iav.iav.lv@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=QPhlL2V1
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 1439080C6F
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 18:54:45 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 2F8A04486F;
- Mon, 21 Dec 2026 18:54:45 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 2D3031F000D9;
- Mon, 21 Dec 2026 18:54:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1797879285;
- bh=GDEaVPxH2WAll0SSYtEgAr99imR/XfFCT/RR70kUjpI=;
- h=From:Date:Subject:To:Cc:Reply-To;
- b=QPhlL2V1T9+M9m6A6CL+DO92xW5iVTUIMnmJtf0Yw/ofnurxQVxAcN7/0uMbR8WCY
- wcuNW2iTKVpih7mJyGy/twibJl4+jtdpUw6345vPHNfA7DOr3zcL7sBcjf0FveL5Ua
- iS/cmjBFdP354b7gWq0aVa777cmSbbr6n/PyWwEyHaO3J2JiyOocTIzcIXKj2+B1lo
- G//W0m7BX13yF+YXOOXvOFlwZZB+yFT7B7dbsWHyKqmsJ54XoUkTuEetUTvutApsBv
- ML9WRUVksNSlaCmd6ZjSlcxYzVxrFQx71sQxWcVXGro2kIkwaHAziXpMMbnz1hjBtB
- sN7aHj62oaGAQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id B3E0256401;
- Mon, 21 Dec 2026 18:54:43 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Mon, 21 Dec 2026 18:54:41 +0000
-Subject: [PATCH v4] spi: sf: Probe a flash at the requested speed and mode
+ client-ip=2a01:111:f403:c111::9;
+ helo=dm5pr21cu001.outbound.protection.outlook.com;
+ envelope-from=tanmay.kathpalia@altera.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256
+ header.s=selector2 header.b=QLJGPHtL
+Received: from DM5PR21CU001.outbound.protection.outlook.com
+ (mail-centralusazlp170110009.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c111::9])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 66969404EE
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 19:40:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=1WzOXvZq1NNxXT9BIC5kj5fYattU2ostwSVQQsiZKxc=;
+ b=QLJGPHtLykGyYRSUcG/a/MVtTeuCgrlH+ODQKVlJjhpFct68CL3wTAjXCvdEbtX6Y3mYEmF7cPkmeJA18D6sObJbdZ41lO7uL65B2+wAILbQO+bZ3cMQ/EG3O2GShGgYLmqDWw/RzyPbfdxUIBRrnIdaHe84GnEbvaSyf7FcE7+M+C9H93WIaiIkboQ/P/SRMSNKxsxrFJIIQR2j+X5q7S2R/dgVijpPGuYdnBYnHnvOfbr556J0/Jzz7omwYk3TRuY/FumzIKvUAC4ykpbBefCaHwPfNfO5b5mI4V6ck4Ll120EZgbBhjID23y3S2nUiVb+OL0xjEVIkLDx540PZQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from DM4PR03MB6208.namprd03.prod.outlook.com (2603:10b6:5:39c::19)
+ by SJ0PR03MB6486.namprd03.prod.outlook.com (2603:10b6:a03:396::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
+ 2026 19:40:43 +0000
+Received: from DM4PR03MB6208.namprd03.prod.outlook.com
+ ([fe80::2216:93ef:67b:9e04]) by DM4PR03MB6208.namprd03.prod.outlook.com
+ ([fe80::2216:93ef:67b:9e04%3]) with mapi id 15.21.0731.005; Mon, 21 Dec 2026
+ 19:40:41 +0000
+Message-ID: <11f57a27-7527-4136-85ac-c03434352c77@altera.com>
+Date: Tue, 22 Dec 2026 01:10:32 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mmc: spacemit: configure tx clock
+To: Yixun Lan <dlan@kernel.org>, Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+ u-boot-spacemit@groups.io, u-boot@lists.u-boot-project.org
+Cc: E Shattow <e@freeshell.de>, Anand Moon <linux.amoon@gmail.com>,
+ Eric Chung <eric.chung@riscstar.com>, Peng Fan <peng.fan@nxp.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Tom Rini <trini@konsulko.com>,
+ Dave Klotz <DaveWK225@protonmail.com>
+References: <20261213-05-spacemit-sdhci-misc-fix-v1-0-2b5a5cf58389@kernel.org>
+ <20261213-05-spacemit-sdhci-misc-fix-v1-1-2b5a5cf58389@kernel.org>
+Content-Language: en-US
+From: "Kathpalia, Tanmay" <tanmay.kathpalia@altera.com>
+In-Reply-To: <20261213-05-spacemit-sdhci-misc-fix-v1-1-2b5a5cf58389@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: PN4P287CA0123.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:2b2::6) To DM4PR03MB6208.namprd03.prod.outlook.com
+ (2603:10b6:5:39c::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-spi-probe-speed-v4-1-3647dfdfba49@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XNQQqDMBAF0KtI1k1JJhpNV71H6cKYSR0oKkkJL
- eLdG10IpZTu5n94f2YWMRBGdipmFjBRpHHIoTwUrOvb4YacXM4MBGhhlOBxIj6F0WK+EB2XGpp
- ONyVqKFlWU0BPz23xcs25p/gYw2t7kOTa/t5KkkvuvWnRerTOmzO16XhPbB1KsGMpoP7GkDF4q
- J2zuhXKfmD1B6uMlUJR6RqEgWrHy7K8AdZYZN0lAQAA
-X-Change-ID: 20260930-spi-probe-speed-1628c684e624
-To: Tom Rini <trini@konsulko.com>, Vignesh R <vigneshr@ti.com>
-Cc: Takahiro Kuwano <takahiro.kuwano@infineon.com>, 
- Simon Glass <sjg@chromium.org>, Marek Vasut <marek.vasut@mailbox.org>, 
- Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
- u-boot@lists.u-boot-project.org, Nia Su <nia.su@sifive.com>, 
- Peng Fan <peng.fan@nxp.com>, Quentin Schulz <quentin.schulz@cherry.de>, 
- Cole Munz <Munzzyy1@proton.me>, Boon Khai Ng <boon.khai.ng@altera.com>, 
- Daniel Golle <daniel@makrotopia.org>, 
- =?utf-8?q?Jo=C3=A3o_Loureiro?= <joaofl@gmail.com>, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13459; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=eeBxLp6lrJCZNwQ+vyHaiq1QimTpFoi3YQndPsEXW/o=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmapZ+059+/Y3U1smFLRuOnLe926gd/u7/a7G7Q7eu32
- V0K509e1VHKwiDGxSArpsgy4ZDGrYwlV//6e5g/gJnDygQyhIGLUwAmIqrN8D+mVLmwS009sPSL
- zoUJ00zF4vY/PFZ360jmo+oFW7rFOR0Y/kpsB4qt4r8olPip99SWs4/bubsy/8ul/W/Zx+rRkKH
- HAgA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DM4PR03MB6208:EE_|SJ0PR03MB6486:EE_
+X-MS-Office365-Filtering-Correlation-Id: 52d4181f-2fda-4a74-f476-08df5f9a4be7
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|7416014|376014|23010399003|366016|11063799006|4143699003|56012099006|18002099003|22082099003|55112099003|6133799003|10067099003|261022113327099003|261022075727099003|261009223027099003|261022105027099003|261021123027099003|261021121427099003|261028144727099003|261026121527099003|261102123227099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: XPIqEg2+GNA5FRIlJMIJUpvA4nn0kjp/8CPlQM16aT3oAC6y5ghBYhmztVG1knyqUtT69hDoD3CL7ndgOQh5WVQxumv0OZRR0Vzn68rg35EkDQDbLf/E/TJ8+w3EGSYllJ0qduhsnjirNM4gcm8VZ9Wvvl2J3A34i5WK7fd2g+xRXBN3jXKqIrZncyQPG3QMRXUzYSOKZgtCxQeVyx3pC2gKv4V0S0iMWWuqqa3kglTiwH8Luldm/9eqqvB6H7s1TegJZah0otRzkIN+hewdP/K4Au0azKM0t9qZ5FxbjN2MPsF6ZYUuusYCnJPOY2qhy/IUo4x2S5+tN0+YyvH5IZFRfsOGNKdjnMtIhzwUT67iye7kaIzIKbhvfDAA6Dal5xbo0bmo1+Qi1jYtMnqRfiKfQ+nlMKFg8M9zq4Ml1NICaOfY/7AqZyBJUsqBRX4BqslyPrK0lk+Z+kHAqlUFX40/U5OSSHF+LGUTOyLPTtJSwYI+U08vK+z01ILEQGlQD90QeWYK5ICt5W0YPWNinDkXA+aKsgx39DfmoSDj6tpvtIXp0RnurnK73VEOTCznsvyLYRKt0vFcjmVJhOYDWEDLMhkf4LTffb4qP8so9isyrm1DnUVViH7zc5aNC0ZFZ/KL3aDrT0a22h2PaC2XKe/fvpwaIUJmz3IP98cYOgI=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:DM4PR03MB6208.namprd03.prod.outlook.com; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(7416014)(376014)(23010399003)(366016)(11063799006)(4143699003)(56012099006)(18002099003)(22082099003)(55112099003)(6133799003)(10067099003)(261022113327099003)(261022075727099003)(261009223027099003)(261022105027099003)(261021123027099003)(261021121427099003)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WVladUZ6b3ZoZHp6a0lGTDlZaGIzTGpWVlQzK09YVFNMS24yRTR3bTZFTldq?=
+ =?utf-8?B?ejhwOFJtVEdtQ28yQk10VjlpTCtZUUdFQXlPUU5kdUs1S2x1U2xLZUpvZkha?=
+ =?utf-8?B?bXVUSjdQM3VMdG1Hbzk0bDlmNGZzczR4MDlwclVkSGN6Qzhnb3c2SEcwamMv?=
+ =?utf-8?B?VkZyYzA4d3NoR21NUXY0NDY2R1pGaURTQ2NXc080djFoR29tQXZBdWl1Wmsz?=
+ =?utf-8?B?RXhsTW5JUG51a3ZSWmhvWHVpMTdOQk5aQzZEOUxPTDlwWmJnYXRPaklzYWFh?=
+ =?utf-8?B?M3k0Y0FuaUpCaTkyZ3ZjZXJDMy9Id3pRZW1paEh3bTlseFlrUUJ1WFNtQVF1?=
+ =?utf-8?B?M2dheFMvYWx2TVRwQ0tzTTMwWXcyNVlRTXRlbnZUVmZpc1dqbWkwZjBpWlFH?=
+ =?utf-8?B?V2JXbGI5eXg3bytoNW9aSmF3RXVlZGxtcmVSckNiSWN5WjJSazcvT1R5WlFI?=
+ =?utf-8?B?SlRaWWtsMU9zcmFmMnNLWXUySzRiUUN5TnhvdGJaS0ZpYXZiVXBqVnFpMU1D?=
+ =?utf-8?B?bEt5RWFlL05ub1MzOW5QdmNvZ1BqU2IreVA2WHd1ZnlWT3JRaHNnV3VYSy9Q?=
+ =?utf-8?B?cmhmQUtESkdJaFZBV0MwMTI2ck4zREc1L2VUY2tFTThINHB1NERaYktTM3Vx?=
+ =?utf-8?B?aFQzbDZINkpuQW9vcFpUNmRlenJDclhTQU9aL3k1YlBRRVNiY01ZVCtCK0NL?=
+ =?utf-8?B?c25Fa0djZUI4RUZjL2ZlYmtDZi9BZnJoaVRiWDJVbFZad3FZd2VkVHl2UExE?=
+ =?utf-8?B?TlpRR25wREVrMGYrajQ1d2tOSnY4d2pMc1NHSjJnNURTNy9DSHpWcExCZ3hp?=
+ =?utf-8?B?empEUGxFOWhFUzRrUG0wck42WjNhbFpJcjNBdGUwSlljVEsyQ2p4anBKc0Fs?=
+ =?utf-8?B?UmVodnQwTzZJVEw1YzBLVENtcS9ISHZiallnamdkR3M5VlFPMkFiN0VMYjZL?=
+ =?utf-8?B?NDNZZ1VaaGxUWDlVOGdPLzJpRnhMdmhCMUFEK0hFMHF2Yk5yMk9XOFVwaUo3?=
+ =?utf-8?B?RzVjRHZabU1haWxmQXRzYkdYK3cvbXYrNEpBV3g4cElaWGFlWitlNFd3d214?=
+ =?utf-8?B?VHBSYS9hMU0zc09aMEdreklNbldOQlFtQnR4SUpKUUg5QVB0aG4wdDNPL0NC?=
+ =?utf-8?B?OE05MjU3WDVSNEZWRFU5Q0lXd3pFSGZDWW96bzBXRTZVSnBIWXNndjMxb1VQ?=
+ =?utf-8?B?NDE4M0p6dS9xQTlmY0hoSUM0QWxMVE44eUcrTlZTcHZIaTBTeXVTZjErOUE3?=
+ =?utf-8?B?bERoQytzVmlMSFJRL1JJbDNSaS8wc2kxOUlxSGFOazFSeU1HZzN1Q0kzV20y?=
+ =?utf-8?B?bTl1SDE5TGxkUDNVTGdkQ3pJMFhaMFpCQ2FBbmw0MnNmbkhEcEJ2MGpPSVMr?=
+ =?utf-8?B?ZktkVEFWOEt6WUs5WGJuUkVDYkw5bnAxVzc3YUhqQTJDSk9ZS3FjemV2YnY1?=
+ =?utf-8?B?L0Z0OHNqdWxlUm52VUVpdmxmWUJOT0ExSlV2U20yWlRZb1dQQ2JaNEtjdUVk?=
+ =?utf-8?B?MktmZ1pyQWhUZEtQVzI2TVk4SitCUjdIdklhV2pBeDg0U3JzYmFLT3lmRVFD?=
+ =?utf-8?B?b2RCUGtPRnI4bG4xZ2t4UnFaMnhBOFQ3OGtGSlBpZ3IwdmhEU3R3SjJheWxY?=
+ =?utf-8?B?SDdTZnAyY1ZtRXJMM3p2UDA4bTVxMHN5bEVWK3lwQndBVS9idXZoK2Q2U3Rp?=
+ =?utf-8?B?d0d2Wm1LMExETmg4cUZaMkZnYUhOUjkrUkJsMHU2ZzFycmxNcVB2dnpoNDM3?=
+ =?utf-8?B?dnZQMDVIRVIzbi81SjBPMVFVcTd1UEhCUW9ZN1FxRHpPYWtZQWdkcS9UNndn?=
+ =?utf-8?B?Z1duTisyQi92dE9QWXA1M2xBN1ZDN1J0Wk9IMVM4bFY3c3lSOHlOdHhpRmFC?=
+ =?utf-8?B?bmk5NHViS3A4TjdrTjNNaUlBVW43YjJMZk5ub2FVOStIK21LREV6TUM1U2c1?=
+ =?utf-8?B?WExoVmdKa0FhUEdMQ1pEUlg5d0I0YkxmQVVMZ1ZTbVc3NTNiQnQ2djAyaTVp?=
+ =?utf-8?B?eDkrd2J0QTB5eTZQbDJzaGRMM1QzZnVuNFlnNEdpc3dtK0J1ZXhROUVSNjln?=
+ =?utf-8?B?THU4ZGJTY2NMV1drSTFGVTY4MWZvTWVpZEhsbUZNaklaV0hiZUlIdWgxTEUr?=
+ =?utf-8?B?cHY5d25JV09sT2c1SHFzem9sWHBHYnZVcmJHRjk2UVlQVVZDUFQyemQ1cjdP?=
+ =?utf-8?B?WFhRa0lhL3NyL1ZabDBOQjZINTY1aFUyOHdHQW85MUdKYi9QMVpVSDgzUjVC?=
+ =?utf-8?B?bGgzUGpaOVI5ZFAyZ0dHTmNCZEt3cXBxYUlnUDZ6ZXJoOXo5Z081azRsVG1x?=
+ =?utf-8?B?dEhtbXFhTTVzTjVOWDllL2RmekZ5djJVVVl4T21sSnpKdWtVdjArVjQ0L2J2?=
+ =?utf-8?Q?SYZTtOkdZ3xmAouU=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 52d4181f-2fda-4a74-f476-08df5f9a4be7
+X-MS-Exchange-CrossTenant-AuthSource: DM4PR03MB6208.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 19:40:41.5871 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3YqZC68kQgrNaLv1CbyZpJlGLuoSeSbaBzTkyLfNceTbY5pg5go3d0/zGk5hthBeoxB0hZ4xrEjFcqmSmaJY2geGNj3e56gNF1jtjHi6cAw=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR03MB6486
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -148,364 +209,76 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: iav@iav.lv
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
 
-'sf probe <bus>:<cs> <speed> [<mode>]' ignores the speed and the mode
-for a flash that has a device tree node: the probe, and with it the
-JEDEC ID read, runs at spi-max-frequency and in the device tree mode.
-The requested values reach the controller only after the probe, through
-spi_set_speed_mode(), while slave->max_hz and slave->mode keep the
-device tree values. Without a mode, sf probe passes
-CONFIG_SF_DEFAULT_MODE, so after the probe the controller runs in that
-mode rather than in the device tree one. A mode given once also stays
-in the controller for later probes without one, since the bus still
-caches the device tree mode and the bus claim does not reprogram it.
+On 13-12-2026 12:21, Yixun Lan wrote:
+> The two MMC modes - MMC_HS_52 and MMC_DDR_52, which also need to
+> configure TX config register.
+>
+> Signed-off-by: Yixun Lan <dlan@kernel.org>
+>
+> ---
+> I wasn't able to test on real MMC device due to limited availability
+> of hardware. But in theory, it matches the controller's capability,
+> it also align with kernel side code.
 
-On ROCK Pi 4A the device tree sets spi-max-frequency = <108000000> and
-the flash does not answer at the resulting clock, at any requested
-speed:
+This doesn't actually match the Linux kernel driver for MMC_DDR_52.
 
-  => sf probe 1:0 1000000
-  jedec_spi_nor flash@0: unrecognized JEDEC id bytes: ff, ff, ff
+In Linux (include/linux/mmc/host.h), MMC_TIMING_UHS_SDR50 is 5 while
+MMC_TIMING_UHS_DDR50 is 7 and MMC_TIMING_MMC_DDR52 is 8, so:
+     if (mmc->ios.timing <= MMC_TIMING_UHS_SDR50)
+evaluates to false for MMC_TIMING_MMC_DDR52 and clears
+SDHC_TX_INT_CLK_SEL (same as UHS_DDR50).
 
-Add _spi_get_bus_and_cs_at() to the SPI uclass. It probes a slave that
-has platform data with the requested speed and mode and restores the
-platform data right after the probe, so the slave keeps the requested
-values and the platform data stays as the device tree set it. With
-dt_mode it keeps the device tree mode. Add spi_flash_probe_at() on top
-of it and use it in sf probe with an explicit speed; without a mode
-argument the device tree mode stays. A speed above spi-max-frequency is
-honoured, as it already is after the probe. The other callers of
-spi_flash_probe() and _spi_get_bus_and_cs() do not change.
+In U-Boot (include/mmc.h), enum bus_mode is ordered differently:
+MMC_DDR_52 (4) comes before UHS_SDR50 (7), while UHS_DDR50 (8) comes
+after it. Using `mmc->selected_mode <= UHS_SDR50` therefore sets
+SDHC_TX_INT_CLK_SEL for MMC_DDR_52 while clearing it for UHS_DDR50,
+which diverges from both Linux's sdhci-of-k1.c and the K1 TRM (where
+TX_INT_CLK_SEL is for default-speed / SDR HS hold time).
 
-With this change:
+> ---
+>   drivers/mmc/spacemit_sdhci.c | 14 +++++---------
+>   1 file changed, 5 insertions(+), 9 deletions(-)
+>
+> diff --git a/drivers/mmc/spacemit_sdhci.c b/drivers/mmc/spacemit_sdhci.c
+> index fdedb9a301a..089f7c1919d 100644
+> --- a/drivers/mmc/spacemit_sdhci.c
+> +++ b/drivers/mmc/spacemit_sdhci.c
+> @@ -336,19 +336,15 @@ static void spacemit_sdhci_set_control_reg(struct sdhci_host *host)
+>   
+>   	/*
+>   	 * Set TX_INT_CLK_SEL to guarantee hold time at default speed,
+> -	 * HS, SDR12/SDR25/SDR50 modes. See SDHC_TX_CFG_REG (0x11c).
+> +	 * From MMC_LEGACY to SDR50 modes. See SDHC_TX_CFG_REG (0x11c).
+>   	 */
+>   	reg = sdhci_readl(host, SPACEMIT_SDHC_TX_CFG_REG);
+> -	if (mmc->selected_mode == MMC_LEGACY ||
+> -	    mmc->selected_mode == MMC_HS ||
+> -	    mmc->selected_mode == SD_HS ||
+> -	    mmc->selected_mode == UHS_SDR12 ||
+> -	    mmc->selected_mode == UHS_SDR25 ||
+> -	    mmc->selected_mode == UHS_SDR50) {
+> +
+> +	if (mmc->selected_mode <= UHS_SDR50)
 
-  => sf probe 1:0 1000000
-  SF: Detected xt25f32 with page size 256 Bytes, erase size 4 KiB, total 4 MiB
+Since `enum bus_mode` is not ordered by speed type, please avoid
+comparisons on `mmc->selected_mode` and instead add `MMC_HS_52`
+explicitly.
 
-Add a sandbox test for it.
-
-Signed-off-by: Igor Velkov <iav@iav.lv>
-Reviewed-by: Simon Glass <sjg@chromium.org>
----
-Tested in sandbox (the new test fails at slave->max_hz without the
-change, and at the controller mode with v2) and, with v3, on ROCK Pi 4A
-with U-Boot proper chainloaded: sf probe 1:0 at 1 and 10 MHz detects
-the flash, without a speed it reads ff ff ff at the DT 108 MHz, modes 0
-and 3 detect it, modes 1 and 2 read ff ff ff. With v2, modes 1 and 2
-detect it, and the next 'sf probe 1:0 1000000' reads ff ff ff.
----
-Changes in v4:
-- Rebase on next (conflict in test/dm/sf.c), no code change
-- Add the SPI-NOR maintainers, missing in v3
-- Link to v3: https://lore.kernel.org/r/20261027-spi-probe-speed-v3-1-33e056720925@iav.lv
-
-Changes in v3:
-- Move the override into _spi_get_bus_and_cs_at() in the SPI uclass,
-  with spi_flash_probe_at() for sf probe, so the command does not touch
-  the platform data (Simon)
-- Probe in the requested mode too: in v2 it reached the controller only
-  after the probe, and slave->mode kept the DT mode (Simon)
-- Without a mode, keep the DT mode after the probe as well, instead of
-  switching to SF_DEFAULT_MODE
-- Test the controller mode and plat->mode as well
-- Link to v2: https://lore.kernel.org/r/20261027-spi-probe-speed-v2-1-2f27ddb6a03b@iav.lv
-
-Changes in v2:
-- Move the override from _spi_get_bus_and_cs() to sf probe, so only an
-  explicit speed from the shell changes; other callers keep probing at
-  the DT speed (Simon)
-- Override only max_hz and keep the DT mode (Simon)
-- Test through sf probe on spi.bin@1 (spi-cpol, spi-cpha) that
-  plat->max_hz and the DT mode bits survive (Simon)
-- Drop the wrong v1 claim that the next bus claim returns to the DT speed
-- Leave the post-probe spi_set_speed_mode() from e2e95e5e2542 as is:
-  SF_DEFAULT_SPEED takes effect there, and 117 of 153 SPL_SPI_LOAD
-  defconfigs set it
-- Link to v1: https://lore.kernel.org/r/20260930-spi-probe-speed-v1-1-ff9aebfebdf9@iav.lv
----
- cmd/sf.c                    |  2 +-
- drivers/mtd/spi/sf-uclass.c | 33 +++++++++++++++++++++++++++++----
- drivers/spi/spi-uclass.c    | 41 ++++++++++++++++++++++++++++++++++++++---
- include/spi.h               | 23 +++++++++++++++++++++++
- include/spi_flash.h         | 18 ++++++++++++++++++
- test/dm/sf.c                | 42 ++++++++++++++++++++++++++++++++++++++++++
- 6 files changed, 151 insertions(+), 8 deletions(-)
-
-diff --git a/cmd/sf.c b/cmd/sf.c
-index ec9ebde2aaf..fb5b9627444 100644
---- a/cmd/sf.c
-+++ b/cmd/sf.c
-@@ -146,7 +146,7 @@ static int do_spi_flash_probe(int argc, char *const argv[])
- 			}
- 		}
- 	} else {
--		flash = spi_flash_probe(bus, cs, speed, mode);
-+		flash = spi_flash_probe_at(bus, cs, speed, mode, argc < 4);
- 	}
- 
- 	if (!flash) {
-diff --git a/drivers/mtd/spi/sf-uclass.c b/drivers/mtd/spi/sf-uclass.c
-index a9db5296b2d..7b487b8aff8 100644
---- a/drivers/mtd/spi/sf-uclass.c
-+++ b/drivers/mtd/spi/sf-uclass.c
-@@ -44,12 +44,16 @@ int spl_flash_get_sw_write_prot(struct udevice *dev)
-  * TODO(sjg@chromium.org): This is an old-style function. We should remove
-  * it when all SPI flash drivers use dm
-  */
--struct spi_flash *spi_flash_probe(unsigned int busnum, unsigned int cs,
--				  unsigned int max_hz, unsigned int spi_mode)
-+static struct spi_flash *spi_flash_probe_common(unsigned int busnum,
-+						unsigned int cs,
-+						unsigned int max_hz,
-+						unsigned int spi_mode, bool at,
-+						bool dt_mode)
- {
- 	struct spi_slave *slave;
- 	struct udevice *bus;
- 	char *str;
-+	int ret;
- 
- #if defined(CONFIG_XPL_BUILD) && CONFIG_IS_ENABLED(USE_TINY_PRINTF)
- 	str = "spi_flash";
-@@ -60,13 +64,34 @@ struct spi_flash *spi_flash_probe(unsigned int busnum, unsigned int cs,
- 	str = strdup(name);
- #endif
- 
--	if (_spi_get_bus_and_cs(busnum, cs, max_hz, spi_mode,
--				"jedec_spi_nor", str, &bus, &slave))
-+	if (at)
-+		ret = _spi_get_bus_and_cs_at(busnum, cs, max_hz, spi_mode,
-+					     dt_mode, "jedec_spi_nor", str,
-+					     &bus, &slave);
-+	else
-+		ret = _spi_get_bus_and_cs(busnum, cs, max_hz, spi_mode,
-+					  "jedec_spi_nor", str, &bus, &slave);
-+	if (ret)
- 		return NULL;
- 
- 	return dev_get_uclass_priv(slave->dev);
- }
- 
-+struct spi_flash *spi_flash_probe(unsigned int busnum, unsigned int cs,
-+				  unsigned int max_hz, unsigned int spi_mode)
-+{
-+	return spi_flash_probe_common(busnum, cs, max_hz, spi_mode, false,
-+				      false);
-+}
-+
-+struct spi_flash *spi_flash_probe_at(unsigned int busnum, unsigned int cs,
-+				     unsigned int max_hz,
-+				     unsigned int spi_mode, bool dt_mode)
-+{
-+	return spi_flash_probe_common(busnum, cs, max_hz, spi_mode, true,
-+				      dt_mode);
-+}
-+
- int spi_flash_probe_bus_cs(unsigned int busnum, unsigned int cs,
- 			   struct udevice **devp)
- {
-diff --git a/drivers/spi/spi-uclass.c b/drivers/spi/spi-uclass.c
-index dd1843ffac1..b8f8e021019 100644
---- a/drivers/spi/spi-uclass.c
-+++ b/drivers/spi/spi-uclass.c
-@@ -476,9 +476,11 @@ err:
- 	return ret;
- }
- 
--int _spi_get_bus_and_cs(int busnum, int cs, int speed, int mode,
--			const char *drv_name, const char *dev_name,
--			struct udevice **busp, struct spi_slave **devp)
-+static int spi_get_bus_and_cs_common(int busnum, int cs, int speed, int mode,
-+				     bool at, bool dt_mode,
-+				     const char *drv_name, const char *dev_name,
-+				     struct udevice **busp,
-+				     struct spi_slave **devp)
- {
- 	struct udevice *bus, *dev;
- 	struct dm_spi_slave_plat *plat;
-@@ -529,12 +531,28 @@ int _spi_get_bus_and_cs(int busnum, int cs, int speed, int mode,
- 		return ret;
- 	} else if (dev) {
- 		plat = dev_get_parent_plat(dev);
-+		if (at && dt_mode)
-+			mode = plat->mode;
- 	}
- 
- 	if (!device_active(dev)) {
-+		bool override = at && !created;
-+		uint saved_max_hz = 0, saved_mode = 0;
- 		struct spi_slave *slave;
- 
-+		/* A flash reads its ID in the probe: probe at the requested values */
-+		if (override) {
-+			saved_max_hz = plat->max_hz;
-+			saved_mode = plat->mode;
-+			if (speed)
-+				plat->max_hz = speed;
-+			plat->mode = mode;
-+		}
- 		ret = device_probe(dev);
-+		if (override) {
-+			plat->max_hz = saved_max_hz;
-+			plat->mode = saved_mode;
-+		}
- 		if (ret)
- 			goto err;
- 		slave = dev_get_parent_priv(dev);
-@@ -588,6 +606,23 @@ err:
- 	return ret;
- }
- 
-+int _spi_get_bus_and_cs(int busnum, int cs, int speed, int mode,
-+			const char *drv_name, const char *dev_name,
-+			struct udevice **busp, struct spi_slave **devp)
-+{
-+	return spi_get_bus_and_cs_common(busnum, cs, speed, mode, false, false,
-+					 drv_name, dev_name, busp, devp);
-+}
-+
-+int _spi_get_bus_and_cs_at(int busnum, int cs, int speed, int mode,
-+			   bool dt_mode, const char *drv_name,
-+			   const char *dev_name, struct udevice **busp,
-+			   struct spi_slave **devp)
-+{
-+	return spi_get_bus_and_cs_common(busnum, cs, speed, mode, true, dt_mode,
-+					 drv_name, dev_name, busp, devp);
-+}
-+
- /* Compatibility function - to be removed */
- struct spi_slave *spi_setup_slave(unsigned int busnum, unsigned int cs,
- 				  unsigned int speed, unsigned int mode)
-diff --git a/include/spi.h b/include/spi.h
-index f477763bdc6..698ca8c8358 100644
---- a/include/spi.h
-+++ b/include/spi.h
-@@ -644,6 +644,29 @@ int _spi_get_bus_and_cs(int busnum, int cs, int speed, int mode,
- 			const char *drv_name, const char *dev_name,
- 			struct udevice **busp, struct spi_slave **devp);
- 
-+/**
-+ * _spi_get_bus_and_cs_at() - Find and activate a slave at the requested speed
-+ *
-+ * As _spi_get_bus_and_cs(), but a slave that is not active and has plat
-+ * (from the device tree) is probed with the requested speed and mode instead,
-+ * and keeps them after the probe. Its plat is left unchanged.
-+ *
-+ * @busnum:	SPI bus number
-+ * @cs:		Chip select to look for
-+ * @speed:	SPI speed to use for this slave, or 0 for the plat value
-+ * @mode:	SPI mode to use for this slave
-+ * @dt_mode:	Use the plat mode of a slave that has plat, rather than @mode
-+ * @drv_name:	Name of driver to attach to this chip select
-+ * @dev_name:	Name of the new device thus created
-+ * @busp:	Returns bus device
-+ * @devp:	Return slave device
-+ * Return: 0 if found, -ve on error
-+ */
-+int _spi_get_bus_and_cs_at(int busnum, int cs, int speed, int mode,
-+			   bool dt_mode, const char *drv_name,
-+			   const char *dev_name, struct udevice **busp,
-+			   struct spi_slave **devp);
-+
- /**
-  * spi_chip_select() - Get the chip select for a slave
-  *
-diff --git a/include/spi_flash.h b/include/spi_flash.h
-index 2e703e85250..1109df01700 100644
---- a/include/spi_flash.h
-+++ b/include/spi_flash.h
-@@ -108,6 +108,24 @@ int spi_flash_probe_bus_cs(unsigned int busnum, unsigned int cs,
- struct spi_flash *spi_flash_probe(unsigned int bus, unsigned int cs,
- 				  unsigned int max_hz, unsigned int spi_mode);
- 
-+/**
-+ * spi_flash_probe_at() - Probe a flash at the requested speed and mode
-+ *
-+ * As spi_flash_probe(), but a flash with a device tree node reads its ID
-+ * and runs at @max_hz and @spi_mode instead of the device tree values.
-+ *
-+ * @bus:	SPI bus number
-+ * @cs:		Chip select
-+ * @max_hz:	SPI speed, or 0 for the device tree value
-+ * @spi_mode:	SPI mode
-+ * @dt_mode:	Use the device tree mode of a flash that has a node, rather
-+ *		than @spi_mode
-+ * Return: the flash, or NULL on error
-+ */
-+struct spi_flash *spi_flash_probe_at(unsigned int bus, unsigned int cs,
-+				     unsigned int max_hz,
-+				     unsigned int spi_mode, bool dt_mode);
-+
- /* Compatibility function - this is the old U-Boot API */
- static inline void spi_flash_free(struct spi_flash *flash)
- {
-diff --git a/test/dm/sf.c b/test/dm/sf.c
-index 5c3a02d6f79..4e2de72b252 100644
---- a/test/dm/sf.c
-+++ b/test/dm/sf.c
-@@ -138,3 +138,45 @@ static int dm_test_spi_flash_reprobe_blk(struct unit_test_state *uts)
- 	return 0;
- }
- DM_TEST(dm_test_spi_flash_reprobe_blk, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* Test that 'sf probe' with a speed and mode probes a DT flash with them */
-+static int dm_test_spi_flash_probe_speed(struct unit_test_state *uts)
-+{
-+	struct dm_spi_slave_plat *plat;
-+	struct spi_slave *slave;
-+	struct udevice *bus, *dev;
-+
-+	/* spi.bin@1 has spi-max-frequency = <50000000>, spi-cpol and spi-cpha */
-+	ut_assertok(run_command("host save hostfs - 0 spi.bin 200000", 0));
-+
-+	/* Without a mode, the DT mode stays */
-+	ut_assertok(run_command("sf probe 0:1 1000000", 0));
-+	ut_assertok(spi_find_bus_and_cs(0, 1, &bus, &dev));
-+	slave = dev_get_parent_priv(dev);
-+	ut_asserteq(1000000, slave->max_hz);
-+	ut_asserteq(SPI_CPOL | SPI_CPHA, slave->mode);
-+	ut_asserteq(1000000, sandbox_spi_get_speed(bus));
-+	ut_asserteq(SPI_CPOL | SPI_CPHA, sandbox_spi_get_mode(bus));
-+
-+	ut_assertok(run_command("sf probe 0:1 1000000 0", 0));
-+	ut_assertok(spi_find_bus_and_cs(0, 1, &bus, &dev));
-+	slave = dev_get_parent_priv(dev);
-+	plat = dev_get_parent_plat(dev);
-+	ut_asserteq(1000000, slave->max_hz);
-+	ut_asserteq(0, slave->mode);
-+	ut_asserteq(0, sandbox_spi_get_mode(bus));
-+	ut_asserteq(50000000, plat->max_hz);
-+	ut_asserteq(SPI_CPOL | SPI_CPHA, plat->mode);
-+
-+	/* Without a speed, the DT values apply again */
-+	ut_assertok(run_command("sf probe 0:1", 0));
-+	ut_assertok(spi_find_bus_and_cs(0, 1, &bus, &dev));
-+	slave = dev_get_parent_priv(dev);
-+	ut_asserteq(50000000, slave->max_hz);
-+	ut_asserteq(SPI_CPOL | SPI_CPHA, slave->mode);
-+
-+	sandbox_sf_unbind_emul(state_get_current(), 0, 1);
-+
-+	return 0;
-+}
-+DM_TEST(dm_test_spi_flash_probe_speed, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-
----
-base-commit: b93210ed5f54bd80c4f42c451731613526beb517
-change-id: 20260930-spi-probe-speed-1628c684e624
-
-Best regards,
--- 
-Igor Velkov <iav@iav.lv>
-
-
+>   		reg |= SDHC_TX_INT_CLK_SEL;
+> -	} else {
+> +	else
+>   		reg &= ~SDHC_TX_INT_CLK_SEL;
+> -	}
+> +
+>   	sdhci_writel(host, reg, SPACEMIT_SDHC_TX_CFG_REG);
+>   
+>   	/* Set pinctrl state based on selected timing mode */
+>
