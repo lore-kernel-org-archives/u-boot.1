@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 918C5606A31A
-	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38A6606A31A
+	for <u-boot@archiver.kernel.org>; Mon, 21 Dec 2026 10:01:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=pMoswIvU;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQx7Po3E
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=X3RFGFMd;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjmlIizM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 673BB405F8;
-	Mon, 21 Dec 2026 10:01:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0AD0160688;
+	Mon, 21 Dec 2026 10:01:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YOR-_6kHh5yf; Mon, 21 Dec 2026 10:01:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 807AA405F5
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847293;
-	b=lMWvbiiA2X6U8v11eNN4pJFW76erTTm98FW4pWeRcMAGHqwwc013qLyfazfgIMNpRQfz
-	 LgDFYMwAu3jV87G+txhy8TwI2PsaMR1kkM9dn+flfAYDjZ2RBkWeS7WXyTk05UfciWO8/
-	 qYlc74uRvk2JJYCLALgU1txMwjmBNyOzgPegs1V/y++tTeX8tc+hFtA3dOpfnBUTanzv1
-	 5ERLMPTvnRCBoCQ23PHnOC02A03hypXdVvCaGbxcNormHAHLsWU5UJ64Cl2LwbGFdtvCP
-	 ZtoxHAJ9CCbbVmF+O/NFUfB+1NYqjr5kZ7Nm4ZtyhiRmrDVtkMarJN14zH8/RJWFLDw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hp1cg9tZYMye; Mon, 21 Dec 2026 10:01:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CF96C60693
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797847292;
+	b=UHhZwb8CnkgbSWxyjlPMmF+mRilcRNF35I2qRY1OocfA6CTiv84Pdf0pGsmtRXm9Gdsm
+	 H6ZOmcd6wosViR6ZRcU3FQoyE8FbEist+/y5v7swSUseydCXA3JHrj411imLBmS8nDK50
+	 nD4B2B9ueZGEXBzjmrLXDO7mDfxY2WpgvOkfbxhIgTLJE+Ryv/aP2oMENttOKMGPC69Z7
+	 z79n/yz+L4IxeRJgCeOFMQfHW/12HI48gLdi6WK8d26Wl9Kdo3nNsQWeU/mOxtRcFPyG3
+	 us6lS6siItAxP/s3hwJeN3iPT6WPNAnOmdXfUqURASfCU54MBZWYPufRaNIZBr16d1w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797847293;
+	c=relaxed/relaxed; t=1797847292;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,42 +33,44 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Ox+MGbV0A2uZXftW+xyJ99X3eGCtUc5QhbHfxsQiopM=;
-	b=qpBdjSb7liOIgURh4ARji6TJxR9nQCdgKqYbnZryiFkkX51WNUAikiePRsNsBlOX3uhS
-	 S5S8hLuZxlZ0ywY7emoTNHS2F4Ahaf8cGV/YZIm6TKK4D7rtd6wadK34Cp0nTMjLhI/Nw
-	 KFT6n1kT6hYVbyOLAqLtFmyoPj5ztDJ2mQAW5o/W0HtZGUaE9vKPbCz13mSDrXxCcwhje
-	 BAUz03SC1p2mFieTILh+wlPvo0Y2koB4WUY0ujwAwo2r0/n0qM7Kdff+uP0VJiC0sHkJq
-	 txvZsr98237PtVwh6NZA7/Cd5POxVer4LRr3nakLNHPrgJOcOcAx4deehuJDbRGrP0w==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=FBAYFfXUY20mOltILlyfESVxNqdSEMQ29Ee/jUDt5D8=;
+	b=g/3wSgv7mfCvzEBeupjrNKfKdLMoD0xTnPU9QQT7HtGfPRb5fmgyEmorO8BX6Ky2G50E
+	 eIe9ZVh6fCmPOac3FBoobjDjNzrX27bXugNwGL4am3aERXYr25XWiRdlt3OAJrbTqTcWV
+	 XztgHmuupE/lBF2NwjYRMv+b8oEZDAJO+5oA5kuGv0J+bQstyVbBKjeu2dZfzpG70FbxI
+	 LlMxmdUQj/KjjuFVRqfqbjUUMRtwTG6D3kkPubm5EJVv2Y54yI4BWNfCZy+HTZGmeW4pr
+	 8bilgE7SrywHBectlRszhiQZWJ1hLQyUkSGU04PbPLuo1dmdD+1PuE1I2BlH+OFs3ew==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QjmlIizM;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797847293;
-	bh=Ox+MGbV0A2uZXftW+xyJ99X3eGCtUc5QhbHfxsQiopM=;
+	d=lists.u-boot-project.org; s=default; t=1797847292;
+	bh=FBAYFfXUY20mOltILlyfESVxNqdSEMQ29Ee/jUDt5D8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=pMoswIvUMdODb3pV6Ow1YvGm6mQBfNVKbXGXuGx3Nv7iy/nigtinwBgw91FS1heyW
-	 EfBrGSUxEsNp4sqYiC6KMtoZ17EAMLcmqIaxdyVR+Dx/GZqNby2wscbmYO5V450Oq2
-	 XfgaL5PZz3h+MSsw34UCtbiuhyAURnyMbeFDe9sQSaoSQ8AC6/9G+mAS9/lrULw6CX
-	 Ga8Gfohopu88cPvgkzlFTv151GkPimdMpmT8GxOUCdvLHUVOzO/63P2s5TL9NWs9zF
-	 kQvwTtPpjkH2gssSbhQsfSWHH6Sz/lJ71oTyDTN32mrIhFER7BHf0J0t32L4AQHCRU
-	 q9KOKR4CTBNvA==
+	b=X3RFGFMdAV7PHpCd/d9JdqLx5Z9u1EFLb3Cg6agSP1hS4F1FR1zm8nXNJnS4h2dD8
+	 fYL9z9L0HpTOzj90Feb4UvmA5733UfBOZYesTtm8UUZVzyz7QtPiO3ce9GEFZ2VO+f
+	 khxEitJhc9BbPhaXtH96ZvoHOmdhMnPi8wRf8zPvKpjngF2zfC6e2igSDOSJJ5w646
+	 H01YzOCq4OBFKH1tM/97j7JMN+YzSsHfbbwAojw+DBIWNq5ZmjiIgCie3OmhQiC231
+	 aPUN+V4PgSgq4gsBQcMKnZM6E7gcBequS2M1p+hLIlC8O4NOjIlMrxwUizJv1m6DMH
+	 XNsxlpyVJBcYQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 807AA405F5;
-	Mon, 21 Dec 2026 10:01:33 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 50626D3
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id CF96C60693;
+	Mon, 21 Dec 2026 10:01:31 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 3116F2A8
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 42B3D60622
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:55 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 223AC60622
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:52 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Nh0eeV2une5I for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 08:29:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 3C3AA60621
+ id fmkHbDGlv0e8 for <u-boot@lists.u-boot-project.org>;
+ Mon, 21 Dec 2026 08:29:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 15F7660621
 Authentication-Results: smtp3.osuosl.org;
  arc=none smtp.remote-ip="2a00:1450:4864:20::435"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
@@ -78,63 +80,63 @@ Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=qQx7Po3E
+ header.a=rsa-sha256 header.s=20260707 header.b=QjmlIizM
 Received: from mail-wr1-x435.google.com (mail-wr1-x435.google.com
  [IPv6:2a00:1450:4864:20::435])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3C3AA60621
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:53 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 15F7660621
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 08:29:50 +0000 (UTC)
 Received: by mail-wr1-x435.google.com with SMTP id
- ffacd0b85a97d-4ee4098b973so1254637f8f.2
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:29:53 -0800 (PST)
+ ffacd0b85a97d-4efcbe2087dso500751f8f.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 00:29:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1797841792; x=1798446592;
+ d=gmail.com; s=20260707; t=1797841789; x=1798446589;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Ox+MGbV0A2uZXftW+xyJ99X3eGCtUc5QhbHfxsQiopM=;
- b=qQx7Po3EOLBMDsLTce6hSYHGj6LEXK4he5j0fyQBmRR8E/9NPTQ+LCq+DjFOH8INVc
- 7vprxScOKCnK1mMQhHd43Qbvk+ua9DGiLLXPqXim0bxIfvWuFc+km8Eh949YJJ/bWU/z
- L76d17ploTqr9ac/fIDx/JYpGpsrrfdTpZXDZQrju080DB40rVzLCVVdHusJEHUvpYgC
- fEaGNzyYaJjGY2ULtc6mAh17UI81YTnQVODOPnVC/bwdAIfIrUmdgD6hGj3/oyvEFdb1
- 7QB2W0sGWri2dqB520qqCdi5o72KK7oCbRuiwmorttob99RPqIpEefXE5qoXvEDFAkPm
- 4Eqw==
+ bh=FBAYFfXUY20mOltILlyfESVxNqdSEMQ29Ee/jUDt5D8=;
+ b=QjmlIizMVbayvWIyCpBnBTRtKwfQneuiKNnLrgAgK0TTjIr0vmM0rgNSoVmCme4NbR
+ SYkIj/iAbepWroghz5LEgwycpY00Iz1TY/Jq+v/qkPw43mXkkiHZ1+8V0BUP6UCzsUw3
+ kLRemI8j0ZxReSiHf2oT12qlhEdH6yO6zBSvaYzTTobIsM3xNTN5/OoHmvLkLbIq8r5o
+ O+wtxicXqXkrBMK9INulSKwRryhd6GNmIP0XftbYeAqwkOlRfYvqDv4J6w5NqM0Dj9sH
+ ZhsNCk/r1fEE9F9OqV2sDJDQL074nNPllvINtr1h8LDJeIcqeqqJXzCZC+JCQ8dN3ocJ
+ hAnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797841792; x=1798446592;
+ d=1e100.net; s=20260707; t=1797841789; x=1798446589;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=Ox+MGbV0A2uZXftW+xyJ99X3eGCtUc5QhbHfxsQiopM=;
- b=cbsFNEPWMk6GhdobGY8BtpwAUPNy9+oU/L1QFeEBgZifHVj4FItwAw1geieHvMl5E9
- z1emGE3ZC1vheGc7Fi73yoHQoTmijzseq2fKOLRJ3IN9d/cFVF4rFonsFdY20ELTGl3F
- 0mdGpFecaNDjuTG26dFTJ4JdQC6GAwfWsFAVLWLhMZrR9KAyZ7XLLAwO87sR5u2cn6l7
- fE6x7slhqE+CSf4+YKxTm4lJY6Q4rtqZgA0dcXCxFJo6uydyb27UclE57SuE2ocztDsg
- +doJ62kXlh/woqFTC0SVFtGo5KuY7gm9Yo6OgJsG3WiUALcP5yXiF9oToFssBFkCfv4y
- 0JpA==
+ bh=FBAYFfXUY20mOltILlyfESVxNqdSEMQ29Ee/jUDt5D8=;
+ b=qDE+qHnJe+HKDc2T8hTJuuhV3dtGMhviW/1EjMjYTSxB7ugeJ0IAUxwQ29we+8Itqq
+ LHqX0cZUHKFysLfg2gZ7WSff4TdFDhH9h7IdAHxO7wK84rhaodqUZdaxxlXwc0SbdJI3
+ p32SS4eUi/RQGu7Vw8f2Slv6gaEVSRDAq95blU/SHLZ7upzcghphLcrzRq06U3iFgB6K
+ ScNNxGD+5lYseh7j2km4vslByU7d553U9kG3sX5iJVa4Eynv7hBzW8q1PXL2+07oe7z2
+ EQrYZkWxb4+Md/14w2mQ5k/ZfUyrvpFjnLahyT2UECYDFvilNS/l8Ee3G4pmOh53OKdH
+ LKJQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErEOFSDf9K9H9ZsT83uugja8z4Xfu3hIyOchDMdRQY5t+skYhtzNZdXjYxXOSzwvqlMAH+NXO+Y=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uF6GpJWZ4NL6LSnZ1Ojb0f1zkIcr6SlhVIeap8fmQllg/PC0KWz
- aJgL9rS8yh9liarRaP4tPKps8WdevMASU5PoTBTkiJ/ZSx4PMB0a2Ija
-X-Gm-Gg: AZFdTZdUD8WKwpg0Cf3f2FIJ2Q7q24bSRxRyQUv+zW5PToxrHme3wOOdD9/zLQkCjxi
- 2T4vNqFtxZ0/GMQFG1gUfd2vg++j/644B8hvl/+KJOjAOdQtoWKHn/ZOQvzDlsx7Lfs7vkYpejB
- 4ZyP/03QK7lmFJubZEwKO53Bn7Wb4k7xLvoGX2EfMGQj03fYyPfFi0ScG69VDmdBeKlqFfYpehp
- jgQD5nboCDXwiW/i29HXNOdOCPXD/y/8MsRFYjauJBL9qv5xb1pg5RSHr1qnUiPnZQtqHkV+8Mz
- eKptiygWT4eUqaFUEaphcnet1iJbRPZqjkcqvTyTlFjltGSMRZC/oKe8CZMh3+r/yFy4gbqOmMk
- ZmDjypfIAHYXS9mOR3tP7LOWaEXRpwjio89g5OxDXrVBBwxMgCi25J4p9REEQ2zrs5ZjztK25xW
- l2dYtY3Lv4BLYt2ubeCsuKc+EOJok2cZyUJpTavg6RPFT6tX6V1amg6suxfahttOPQEmWLDbU4I
- TeuXtXf/ZL9w+C1VdQsWrQqmURgYd15cBTuKfBqIQHjWf9R71Q19M3BRkGU59b2PV8CQdC78jp4
- xw2bXnLGBnCIkr2nMqW+Uh/3QkVuOhUIGm6LklgyXO2jI+4roWiWqNoLrlQDG+ZTE7lOLMMAcpW
- hqYT0sbLinCG1Iww5bxQtOXlHmFwULlV6lY7PlkIDbYFOtgz5w96qevq591LU3bK3ZC6Ixy/pVS
- xUTC+Q2XOHWiivX4IKu1gjY0o=
-X-Received: by 2002:a05:6000:2503:b0:4e4:c94:cee2 with SMTP id
- ffacd0b85a97d-4eef68da14emr9174423f8f.56.1797841791937; 
- Mon, 21 Dec 2026 00:29:51 -0800 (PST)
+ AL+hErG3IoxzBEzuPWyheKf+YNl28eyMLovZ4fPP9ZAPC9AsXTX4v4o5tchbDOIX9FfNEtiXG/NroQA=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEBZoLqTi4qZilc27TGWdDAOXwQI1g42PqwQ+zOljwmG+GvZNDc
+ ktfFX/XPoaxkkSW2JIj4R+DAKwjLusIKEEjfb268MzPrFM/RIgCxrmcO
+X-Gm-Gg: AZFdTZfKXN/kwVP2JYAmWSJ6nf+YClGdEDHHR17h4zVasSNh9ljA4ly2ZFYePCAhjTy
+ H2D0vWY5nUrTlKNLNdmw5DJNX1OAmNbzePKP08ZKxFNqrCzuJJ3yqqdj2dRbSaMkxXwT48Wwb8V
+ UIn0p7I8I+c3vbcO0sec1VkpGAlSjD8Q2HOncTgDyW3omuvgM/M+flHLiNWvLHfWY5KlvlYjTU+
+ B11XMO/X9OE7LErtTsF49YNK17V5lIFJ7d1ynV2CcWqUYIz8gB4JYnJXWuuI790cBgceVsiDNmf
+ IjlExzdmPNSLC3+OS8N+SqCKpjZ3wf0QhTiBp2WiRqQk6YiPMxgvzomuN/b/HpVHMg6dfJ+ts+A
+ 1Oy/+VRiHARluzgaQLQEZjiU7iOzHg92ipvfBQg40/ZavD1qiqAy3ePIqxg6N2UAFvPOo6CAsfw
+ fcoRnRIic1Lmpy+Cb/ugPjPheLWIMQrbkgnYdpIlRHcCCIPATH0deFLGAtEpFyEkVVSOxHA//KC
+ IyqYRIQeJlcjXz1ZIyKuHWXaQ6XbPW5ekLu1iHlnKZNvx7+/6FbjJphxCEVV5Ii9Oapd/QJEuhz
+ bE6OAs6pDoHsq6G7fMbPRNIVKgcGLxlj6OLL/tMCqalJyWkT+mK96QKxpfocMXskq2CTm56hfKx
+ 0rpmceVxT8a7dOv97qD6sKxrxeEs0hodrnatqe2r9LB8AeFKLZn1AoWZvNqNrR1hnRyTBKaZ2rC
+ MTvQ==
+X-Received: by 2002:a05:6000:1842:b0:4ed:eeda:48b with SMTP id
+ ffacd0b85a97d-4eef766a6demr10486369f8f.40.1797841788673; 
+ Mon, 21 Dec 2026 00:29:48 -0800 (PST)
 Received: from Ansuel-XPS24.localdomain
  (host-80-180-234-241.pool80180.interbusiness.it. [80.180.234.241])
  by smtp.googlemail.com with ESMTPSA id
- ffacd0b85a97d-4efe6eb15bbsm3733564f8f.42.2026.12.21.00.29.48
+ ffacd0b85a97d-4efe6eb15bbsm3733564f8f.42.2026.12.21.00.29.45
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 00:29:51 -0800 (PST)
+ Mon, 21 Dec 2026 00:29:48 -0800 (PST)
 From: Christian Marangi <ansuelsmth@gmail.com>
 To: Tom Rini <trini@konsulko.com>,
  Marek Vasut <marek.vasut+socfpga@mailbox.org>,
@@ -177,10 +179,10 @@ To: Tom Rini <trini@konsulko.com>,
  Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
  Martin Schwan <m.schwan@phytec.de>, u-boot@lists.u-boot-project.org
 Cc: Simon Glass <sjg@chromium.org>
-Subject: [PATCH v14 06/10] misc: fw_loader: implement request_firmware_size()
- OP
-Date: Mon, 21 Dec 2026 09:29:15 +0100
-Message-ID: <20261221082921.77478-7-ansuelsmth@gmail.com>
+Subject: [PATCH v14 05/10] misc: fs_loader: validate requested offset on
+ reading file
+Date: Mon, 21 Dec 2026 09:29:14 +0100
+Message-ID: <20261221082921.77478-6-ansuelsmth@gmail.com>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261221082921.77478-1-ansuelsmth@gmail.com>
 References: <20261221082921.77478-1-ansuelsmth@gmail.com>
@@ -200,50 +202,144 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-It might be useful to get the firmware size before reading it to allocate
-the correct size. This is needed for case where the firmware size change
-across different firmware version and is not always the same. In such case
-the only way to handle this scenario is to allocate a big-enough buffer to
-read the firmware.
+Make sure we are not requesting an offset for the requesting file beyond
+the size of the file.
 
-To better handle this, introduce the request_firmware_size() OP to get the
-firmware size before reading it. This way proper buffer can be allocated
-and dynamic firmware size can be better supported.
+If it's such the case, log an error and return -EINVAL.
 
-FS loader is updated to handle the new .get_size() handler.
+Code is reworked and split in various subfunction to permit re-preparing
+the filesystem after a fs_close (called by fs_size) and reduce patch delta
+of upcoming support for reading ONLY the size of the requested firmware.
+
+Dedicated mount function are created to mount relevant filesystem only once
+and follow the same if-else logic pattern used by the prepare functions.
 
 Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
 ---
- drivers/misc/fw_loader/fs_loader.c        | 28 +++++++++++++++++++++++
- drivers/misc/fw_loader/fw_loader-uclass.c | 19 +++++++++++++++
- drivers/misc/fw_loader/internal.h         |  7 ++++++
- include/fw_loader.h                       |  9 ++++++++
- 4 files changed, 63 insertions(+)
+ drivers/misc/fw_loader/fs_loader.c | 98 ++++++++++++++++++++++++------
+ 1 file changed, 78 insertions(+), 20 deletions(-)
 
 diff --git a/drivers/misc/fw_loader/fs_loader.c b/drivers/misc/fw_loader/fs_loader.c
-index d33c75b7257c..c3ccafec5b6d 100644
+index 3ee6f90a9ef9..d33c75b7257c 100644
 --- a/drivers/misc/fw_loader/fs_loader.c
 +++ b/drivers/misc/fw_loader/fs_loader.c
-@@ -192,8 +192,36 @@ out:
+@@ -49,6 +49,16 @@ static int mount_ubifs(char *mtdpart, char *ubivol)
+ }
+ #endif
+ 
++static int mount_fs_dev(struct fw_loader_plat *plat)
++{
++	if (plat->phandlepart.phandle)
++		return 0;
++	else if (plat->mtdpart && plat->ubivol)
++		return mount_ubifs(plat->mtdpart, plat->ubivol);
++	else
++		return 0;
++}
++
+ static int select_fs_dev(struct fw_loader_plat *plat)
+ {
+ 	int ret;
+@@ -63,10 +73,6 @@ static int select_fs_dev(struct fw_loader_plat *plat)
+ 			ret = fs_set_blk_dev_with_part(desc,
+ 				plat->phandlepart.partition);
+ 	} else if (plat->mtdpart && plat->ubivol) {
+-		ret = mount_ubifs(plat->mtdpart, plat->ubivol);
+-		if (ret)
+-			return ret;
+-
+ 		ret = fs_set_blk_dev("ubi", NULL, FS_TYPE_UBIFS);
+ 	} else {
+ 		debug("Error: unsupported storage device.\n");
+@@ -79,18 +85,26 @@ static int select_fs_dev(struct fw_loader_plat *plat)
  	return ret;
  }
  
+-/**
+- * fw_get_filesystem_firmware - load firmware into an allocated buffer.
+- * @dev: An instance of a driver.
+- *
+- * Return: Size of total read, negative value when error.
+- */
+-static int fw_get_filesystem_firmware(struct udevice *dev)
++static int fw_get_filesystem_mount(struct udevice *dev)
++{
++	struct fw_loader_plat *plat = dev_get_uclass_plat(dev);
++	struct fw_loader_env_info info = { };
++
++	generic_fw_loader_env_info(&info);
++
++	if (info.storage_interface && info.dev_part)
++		return 0;
++	else if (info.storage_interface && info.ubi_mtdpart &&
++		 info.ubi_volume)
++		return mount_ubifs(info.ubi_mtdpart, info.ubi_volume);
++	else
++		return mount_fs_dev(plat);
++}
++
++static int fw_get_filesystem_prepare(struct udevice *dev)
+ {
+-	struct firmware *upriv = dev_get_uclass_priv(dev);
+ 	struct fw_loader_plat *plat = dev_get_uclass_plat(dev);
+ 	struct fw_loader_env_info info = { };
+-	loff_t actread = 0;
+ 	int ret = 0;
+ 
+ 	if (CONFIG_IS_ENABLED(ENV_SUPPORT))
+@@ -101,10 +115,6 @@ static int fw_get_filesystem_firmware(struct udevice *dev)
+ 				     info.dev_part, FS_TYPE_ANY);
+ 	} else if (info.storage_interface && info.ubi_mtdpart &&
+ 		   info.ubi_volume) {
+-		ret = mount_ubifs(info.ubi_mtdpart, info.ubi_volume);
+-		if (ret)
+-			return ret;
+-
+ 		if (!strcmp("ubi", info.storage_interface))
+ 			ret = fs_set_blk_dev(info.storage_interface, NULL,
+ 					     FS_TYPE_UBIFS);
+@@ -114,6 +124,56 @@ static int fw_get_filesystem_firmware(struct udevice *dev)
+ 		ret = select_fs_dev(plat);
+ 	}
+ 
++	return ret;
++}
++
++static void fw_get_filesystem_release(struct udevice *dev)
++{
++#ifdef CONFIG_CMD_UBIFS
++	umount_ubifs();
++#endif
++}
++
++static int __fw_get_filesystem_firmware_size(struct udevice *dev,
++					     const char *name, loff_t *size)
++{
++	int ret;
++
++	ret = fw_get_filesystem_prepare(dev);
++	if (ret)
++		return ret;
++
++	return fs_size(name, size);
++}
++
 +/**
-+ * fw_get_filesystem_firmware_size - get firmware size.
++ * fw_get_filesystem_firmware - load firmware into an allocated buffer.
 + * @dev: An instance of a driver.
 + *
-+ * Return: Size of firmware, negative value when error.
++ * Return: Size of total read, negative value when error.
 + */
-+static int fw_get_filesystem_firmware_size(struct udevice *dev)
++static int fw_get_filesystem_firmware(struct udevice *dev)
 +{
 +	struct firmware *upriv = dev_get_uclass_priv(dev);
-+	loff_t size;
++	loff_t size, actread = 0;
 +	int ret;
 +
 +	ret = fw_get_filesystem_mount(dev);
@@ -254,84 +350,28 @@ index d33c75b7257c..c3ccafec5b6d 100644
 +	if (ret)
 +		goto out;
 +
-+	ret = size;
++	if (upriv->offset > size) {
++		log_err("Offset %#x beyond file size %#llx\n",
++			upriv->offset, size);
++		ret = -EINVAL;
++		goto out;
++	}
 +
-+out:
++	ret = fw_get_filesystem_prepare(dev);
+ 	if (ret)
+ 		goto out;
+ 
+@@ -128,9 +188,7 @@ static int fw_get_filesystem_firmware(struct udevice *dev)
+ 	}
+ 
+ out:
+-#ifdef CONFIG_CMD_UBIFS
+-	umount_ubifs();
+-#endif
 +	fw_get_filesystem_release(dev);
-+	return ret;
-+}
-+
- static const struct fw_loader_ops fs_loader_ops = {
- 	.get_firmware = fw_get_filesystem_firmware,
-+	.get_size = fw_get_filesystem_firmware_size,
- };
- 
- static const struct udevice_id fs_loader_ids[] = {
-diff --git a/drivers/misc/fw_loader/fw_loader-uclass.c b/drivers/misc/fw_loader/fw_loader-uclass.c
-index a6097e2851bc..adb3398460b3 100644
---- a/drivers/misc/fw_loader/fw_loader-uclass.c
-+++ b/drivers/misc/fw_loader/fw_loader-uclass.c
-@@ -208,3 +208,22 @@ int request_firmware_into_buf(struct udevice *dev,
- 
- 	return ops->get_firmware(dev);
+ 	return ret;
  }
-+
-+int request_firmware_size(struct udevice *dev, const char *name)
-+{
-+	const struct fw_loader_ops *ops;
-+	int ret;
-+
-+	if (!dev)
-+		return -EINVAL;
-+
-+	ret = _request_firmware_prepare(dev, name, NULL, 0, 0);
-+	if (ret < 0) /* error */
-+		return ret;
-+
-+	ops = fw_loader_get_ops(dev);
-+	if (!ops->get_size)
-+		return -EOPNOTSUPP;
-+
-+	return ops->get_size(dev);
-+}
-diff --git a/drivers/misc/fw_loader/internal.h b/drivers/misc/fw_loader/internal.h
-index 9ff43e872554..1abe7504a81e 100644
---- a/drivers/misc/fw_loader/internal.h
-+++ b/drivers/misc/fw_loader/internal.h
-@@ -32,6 +32,13 @@ struct fw_loader_ops {
- 	 * @dev:	Firmware Loader device to read firmware from
- 	 */
- 	int (*get_firmware)(struct udevice *dev);
-+
-+	/**
-+	 * get_size() - get firmware size from Firmware Loader driver
-+	 *
-+	 * @dev:	Firmware Loader device to get firmware size from
-+	 */
-+	int (*get_size)(struct udevice *dev);
- };
  
- #define fw_loader_get_ops(dev)	((const struct fw_loader_ops *)(dev)->driver->ops)
-diff --git a/include/fw_loader.h b/include/fw_loader.h
-index 99c47380a172..01f242dcbefd 100644
---- a/include/fw_loader.h
-+++ b/include/fw_loader.h
-@@ -38,6 +38,15 @@ int request_firmware_into_buf(struct udevice *dev,
- 			      const char *name,
- 			      void *buf, size_t size, u32 offset);
- 
-+/**
-+ * request_firmware_size - Get firmware size.
-+ * @dev: An instance of a driver.
-+ * @name: Name of firmware file.
-+ *
-+ * Return: Size of firmware, negative value when error.
-+ */
-+int request_firmware_size(struct udevice *dev, const char *name);
-+
- /**
-  * request_firmware_into_buf_via_script() -
-  * Load firmware using a U-Boot script and copy to buffer
 -- 
 2.55.0
 
