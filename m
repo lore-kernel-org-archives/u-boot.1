@@ -1,28 +1,28 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F698606A31A
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 22:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99B9C606A31A
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 22:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=jaH4IgFu
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WNl/DF34
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A891560A68;
-	Tue, 22 Dec 2026 22:20:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 699F040A43;
+	Tue, 22 Dec 2026 22:20:57 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 03IJAfQZdONV; Tue, 22 Dec 2026 22:20:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BE218605D0
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797978051;
-	b=gg2F5tKKS9SoerTYihI4XXG/xKHgEEafcmC1hjwJKa/Tctj832EF+unoWgxCCBOC8iDK
-	 kAFuMQK4pWanlI9i/DPVhmbrs/pRBgfPS7W9xT5eouxqmm1g1/T1PxY41ylWu84n2uUwF
-	 2qpm6DPrkKfzBgx2XQbx01SEypswhpRkFFrKwMfmNfcR+r5S3mUXL92yvnS1+CqkEHegc
-	 xqWbgeazR4yQwch5AxFCoXKbgkFEDosz1JC6wd8qqHjh6nYVZ1nAflS3PtwGHGiQ1raUx
-	 0UMFjpCoDQaAXodBIezTp591UDBLMpNM2dvPUJitmoKfVdmiZs9Xrb9bcysylSyorkg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id splZ-Fl5VhBu; Tue, 22 Dec 2026 22:20:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 8165240A0F
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797978056;
+	b=kVvi7GWYSXGcQHVPOmx/S/VIe8lxCHZgdUpwKyu5mrCHa/f7SvMULg8rUEDqsCpDnIwb
+	 iIzq9nR3VUfL6EJq1N3xZB8Ow9LSpKgP4yGzOLTRbY7tVxIRrCUhH6ZxI+KJkGMIbH7Pc
+	 qEQTj2ezG+Y0715pHjn58s9mAwYONgVy5GkxG1AUNHtoRP+nnvQ2WzcfNAr+zFcALvCot
+	 8hGzFJ4vsrsAyJg4M+mXhM5BBrPj6RRD0jXHKJmeura+qbr/igWGfdtVUFc1dGIQovk+B
+	 tFdv89WMVMh9NDmDa4L+PlGsHD9uDJgC6Q745PGXkg8qvhOVKoWBIJOx41plDmmZETQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797978051;
+	c=relaxed/relaxed; t=1797978056;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -31,95 +31,95 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:MIME-Version:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=sSf7P4jijydzL7lpEskwoz3ztRbxPnCGZFaTEvqQRUw=;
-	b=ZJw2KXD0/gnED0XbLRFQQB5duEyD5sVGb0VRD3qmKa/154G1GgqYSvpGZ5QrCLx57ifV
-	 dvZSjZH/6B5YmaTKJSinaus/ChjcfAt6ksd88LbUT3dGTvS/pUxIqNO+jIyXliAqVAiGs
-	 F0G1UMVxSJ8tStNSOa2v0bbATF17m7oA6KAFMnad8cZ32EBMj5EGNHhRjEZKD9KZBAOda
-	 xAMOlg5d8lAKe1Mcq1vYUJ3AXAMSxbHY6b0aAmFTtZw7VZ0uONV8NzBAdhMF8Femsb77x
-	 UtEYwRWdvRkyBS10MesIztN/KtJiRDKXqRVeiwsY5L2n4JdV0CE1yfXxXz6UY2fkhyw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=DX7uxERM+Hp8QzEHSmvjQWhwLtpyYi70ckkgA1gnxeg=;
+	b=FwK6Od3IHGG2fRi8269vbwoHNmuypRwhL9UeCBHvlxNqLyMTMtqN+G5hha/SfJa5jcY8
+	 6UVisyIv5LLmQISEYB91QPe0G2I9XSDDJoXozutBKeP/8/l+u/YCstTPRfOEkko/CAas3
+	 sxaIGpDrdcyAx+E0cgmbtHSqaZ1bT/5C03+ys2/0CT3uMJwAT3oPVtM7v3Uw0loHjSK4k
+	 ALqNyahk1ofM0iIHcDb7Zq3ZRxaT2C0PyaHUAXV7s+dbXaBm2V5q+FQCOAIC3t6CXiE7U
+	 crePKfIgn7sCQdj+izZuLBWg0/JlItTfSL5Io35XWo3TduJjT0ScKIiEUqYNlK4YmBQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797978051;
-	bh=sSf7P4jijydzL7lpEskwoz3ztRbxPnCGZFaTEvqQRUw=;
+	d=lists.u-boot-project.org; s=default; t=1797978056;
+	bh=DX7uxERM+Hp8QzEHSmvjQWhwLtpyYi70ckkgA1gnxeg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=jaH4IgFu/eqfuNqjlYkuJ/aS1Tomb7OcxZByrnyEDm7D68XUzOxLLjOFTdPo+YWlL
-	 XEhAHnm0p66nOu1csIbfoDelFL2UQacoFTIpLY/NIbizB51Flkk3gH9icr3lK/PDkS
-	 q0tyFdsMKyOoJzq0KcPYTwtI3jTSrdUwMOFNQmlDvLRYhXBXNbjEWOZtoqWoKsOHSk
-	 WM6BCUa58r9/NPHNjT6KEbS8n0AXIztd2/7PZLtwvxq/W+kffGw+iWkq5vLYU2AGMz
-	 T1waumzGU9NEI+yF+eOX7W8LoodMxPTpjdzzWQoRBItWsc43Pxo8PbyoHPyjcEcN+u
-	 Cc/NYKHPSFf5g==
+	b=WNl/DF34q9Xf+7n5x4X09IjaNAwMl0NxGmIlpd3XMFpN5Ndryu91rKivJXoAcAQH7
+	 sJ6ruPP4B2k4Wdgxkaiokth+yHkeDTNpYaWf4QUcHYzN516ZRYwrJGVuEfq1OZUOrG
+	 xk2+7/KjFgE/Uk6D9sKWjwHhUPZp01p7VusH3iZ5ixnbDg3ZpWyrHKrQEWOoVJJni3
+	 2Rnqnt4kj9urJtEwLhYpAC6AKH3Y1o7uZgV0u55Yvdh1cTGjMbtUZCn1JxbssO5izq
+	 JIABeEC2R9/1MjfqiB56m3Tr5NSQMCCW/qzhLOOQAZ8XpbvX/bLD0wm5k4HWFehics
+	 VeVOF1pDt5YBg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BE218605D0;
-	Tue, 22 Dec 2026 22:20:51 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 347413F0
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:48 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 8165240A0F;
+	Tue, 22 Dec 2026 22:20:56 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 84BAE6C
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:50 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 172A880AE6
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:48 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7731080AE6
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id mB7busU9vdOA for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 22:20:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 0BC5680AD1
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=209.85.128.52
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.128.52;
- helo=mail-wm1-f52.google.com; envelope-from=tanurelinux@gmail.com;
+ id A19VbBqAhvRW for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 22:20:49 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 77BE980AD1
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=209.85.128.43
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.85.128.43;
+ helo=mail-wm1-f43.google.com; envelope-from=tanurelinux@gmail.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=fail (p=none dis=none) header.from=linux.com
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com
- [209.85.128.52])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 0BC5680AD1
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:46 +0000 (UTC)
-Received: by mail-wm1-f52.google.com with SMTP id
- 5b1f17b1804b1-4bb64ef5a14so11599415e9.1
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 14:20:46 -0800 (PST)
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com
+ [209.85.128.43])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 77BE980AD1
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 22:20:48 +0000 (UTC)
+Received: by mail-wm1-f43.google.com with SMTP id
+ 5b1f17b1804b1-4a2000d5fb1so7056575e9.1
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 14:20:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797978045; x=1798582845;
+ d=1e100.net; s=20260707; t=1797978047; x=1798582847;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=sSf7P4jijydzL7lpEskwoz3ztRbxPnCGZFaTEvqQRUw=;
- b=IBjhGGnHxbby3317P7mTKzES5uE9uhS3Mm/UIW2UOItCAsLNW6STigm6MaV6jiW08g
- lwhmn7tE14E1hoKNZzIk8Cz47kJi9UrYXZ13K1167teEjw6g/bClfpiK4fyF7q3FB+UG
- oTjB+olFdCPOavdbnb3DFnD21WLbktNagnqz8ysH/sWNG7qiOaVafRkjkK20tdxGCkVV
- OV4K+oIBedCV8BcK1ucaextPgUuUtGpdpH9x010o6p9SK/uEnMYXQAfb/TF7zcs5mqLU
- riuX9QEg5nxR/zQ2qPqfwBsGutaobGPoNJOGsowUbVOkok0iU50MWPViyVRJR8LaZ3L0
- m4ng==
-X-Gm-Message-State: AB4q+uHuP1NT+SwiiD3qj32wFJNCD3HH0P9jQblb2ZWL2gHQppDeU3Y8
- hPS5UNybjjPs/CgrnPPwfmvZtEbf4tPNNWi3HvTFX4LyLrH61FAuQWPKX+oRG2uQ
-X-Gm-Gg: AZFdTZeMh68Z1i7dkCN6vkKgclUv+DCAcPIFi5+0yyllD5j7JjWqi6yweTIWoQ9oDl5
- OAlYoBef3T80J/wyZKltxZHDYPFetEgch6Kof7mVDX8dHAaP0vl5FFUxbbTnivazPsQGoLer86S
- zS33wjhShKiGP0c6+gVSczt5oDFkRy3Jx1eAwb+aCyGCWT3Z/SFC1DaBiYyDNuIGAlEb4RD3jRG
- qjra9XTi8ZVtZVOnmToVFeyzkI5a6Zc0WfOBWxijXaNWI/dfMh7xJZkl05NlYVLs8s973Vg8/+b
- 2BcxHwB745LyY/PHJ6387oBEmo11/SSyOcCx4bAE55VlWRiOHlQW5KZF7dxknSMgOPTV03pUyRD
- Ful72EVzKfNGsXVA9z2mw98muiP+R+bye7yGEq4k93ZFKEtA1AKwA+BZNyPYqP6ybemCXZnxQkk
- sN2W7tgJLa45yb4JVDgKmv96xsbb3Gz68i49GnqhUH9uE7efZazsswatDN4ur/npd+VdH8OD4oO
- ZaUoRqxhmBYyjLJngJum41Lft/wUIST6La0vK1sbQhzFVzNRwfXckUv8lopkcdARaQHZgd8Umw8
- 9jS7AbU8gr3m4sxf42WqtLZCQzUXC1hGsoDFIFZDxA0SDe8wvDXMz5V9V6RVcS9LwjpXgnAOYyD
- 0kkl9gBL8ykAcWMqGL0QxRMg3ykS7ybpNUQundG/zG9yhAik=
-X-Received: by 2002:a05:600c:3507:b0:4bd:93a4:5101 with SMTP id
- 5b1f17b1804b1-4bdcf8b9125mr63423025e9.28.1797978044851; 
- Tue, 22 Dec 2026 14:20:44 -0800 (PST)
+ bh=DX7uxERM+Hp8QzEHSmvjQWhwLtpyYi70ckkgA1gnxeg=;
+ b=yB42AaNNJXJGlBsM/qhCB7j4r31+7XkTFcyr6aKOble/dzpDIUzXpnvdlTAMr9opkx
+ RCjcSRpDZKVIe/fAn3o2RcBls5IafqJEfuseirCCecJHcOR0DrCDLbBbzM+0Ur0L7sgL
+ 7OTrWp3miWVv88coqh0flJsOjk/eCCKfS3PBEdCAKig/g/YgkNUZs9mzeCeDZpub0t9N
+ BVc9rHK6OaJ9eePsDLJKbz0MmovBw4rYz7f3oz5Qol5EocbUTLi07+I41UkFq07OrYFB
+ gBH7cDPKwCnk4RVUcMII8/LxgIcoLKbMqPjdiwvysdPtMVBBgs3T0pmPoXkDJR+UrVbm
+ RWcA==
+X-Gm-Message-State: AB4q+uEmQUBPcut6FV+KT2iMFeJPmJ4e7cxR7X+Z/Ge1Od4iD/WdUOLM
+ fKvCVx+Bm4J5QE5YNKU2l1gKbBnl5pVV5RfhSUH3ebvjHt7LoAJUmu0bFS0q9Qsg
+X-Gm-Gg: AZFdTZffSQPK7PP6Ky/MNkaZcDpg8mZt6hYqntiiO4ZSOp5LfcmRTrVe8bVZOohaGe6
+ M9YYWcvyOhi+mHaoBUdqP4o6wYLn+gS79BsjqiSsPQIOqzLx9p+JjvlnAdaFF20IeKEWin6wkU6
+ XXXf7ANv57ROQqSZEkOpoCtZfMVPbzhy61hf+O75cZJwBCtqz1TC3RjWwrpdzKFRnrvGRyQ0XZg
+ KXt+K9M517anFDFT/ZXP0KV/ldsHEfBDz3LNO21RkX/XC7Wc9/hGKCbmqFxZHr6+QHI2O6Np5Bx
+ oJQ+oHE7LNoA4RIvyvCTQKAmQgPAIlHviTdio5pZm7R6iLCLBONKnbMAn429L6v/2wlHferttTg
+ EXPUZn78ZEuv0rariNrDH26RDc2Hmz0ROIyF4ZKqURwQFnZE/sU0e8lvP40HsNWLYLsEOFStlxf
+ 29z2trxxw1NwNhUpRvZxOkfdcsaK+u0UwGmOojKsa34cWdxpdIKI9pY3UnI2TNv8JKyrNOF/PUr
+ KnLmaSuqk8K4g7azF6NfwpUF8otW6qiKsKXqoKxGu5IFQpNc0kE+jmtZq5D+tgKoO3GayQ1z3rC
+ /PCRsfr701Om0LztaOEOw9AQHQNugIluWVMXpSUZT4c/kKXUiMrnv5Qp/3gg2uKpyeFVgoCINAt
+ EMukCg4Q5gHKBv4rjRmkIVJ+B3Sgn3sS41oI1F1iMAhlFPQ==
+X-Received: by 2002:a05:600c:6016:b0:4bc:39a6:e418 with SMTP id
+ 5b1f17b1804b1-4bdcf8b9317mr46091545e9.28.1797978047042; 
+ Tue, 22 Dec 2026 14:20:47 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
  by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb4d445bdsm289335375e9.4.2026.12.22.14.20.43
+ 5b1f17b1804b1-4bdb4d445bdsm289335375e9.4.2026.12.22.14.20.46
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 14:20:44 -0800 (PST)
+ Tue, 22 Dec 2026 14:20:46 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: u-boot@lists.u-boot-project.org
 Cc: neil.armstrong@linaro.org, sanderson@brivo.com, trini@konsulko.com,
  ilias.apalodimas@linaro.org, funderscore@postmarketos.org,
  u-boot-amlogic@groups.io
-Subject: [PATCH v3 1/4] serial: meson: add Amlogic T7 UART support
-Date: Tue, 22 Dec 2026 22:20:39 +0000
-Message-ID: <20261222222042.142681-2-tanure@linux.com>
+Subject: [PATCH v3 3/4] board: amlogic: add Khadas VIM4 support
+Date: Tue, 22 Dec 2026 22:20:41 +0000
+Message-ID: <20261222222042.142681-4-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261222222042.142681-1-tanure@linux.com>
 References: <20261222222042.142681-1-tanure@linux.com>
@@ -137,124 +137,171 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver divides the 24 MHz crystal by 3 to make the baud rate. The
-Khadas VIM4 console runs at 921600, where the closest rate is then
-888888 baud, 3.5% too low, and the console shows garbage.
+Add the Khadas VIM4 (Amlogic A311D2, 8 GB of RAM) with the UART console
+at 921600 baud, DRAM and PSCI reset. There is no storage, network or USB
+support yet.
 
-Divide by 2 on the T7, like Linux and the vendor firmware: the rate
-becomes 923076 baud, 0.2% off. Wait for the transmitter to finish before
-changing the rate, so the last characters are not lost.
+Take the MAC address from the efuse, where it is stored as 6 raw bytes,
+and make one from the chip serial number if it is not valid.
+
+The image is position independent, so the same u-boot.bin can be started
+from the vendor U-Boot or packaged as BL33 in the vendor boot image.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/serial/serial_meson.c | 40 +++++++++++++++++++++++++----------
- 1 file changed, 29 insertions(+), 11 deletions(-)
+ .../amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi | 16 ++++++++++
+ arch/arm/dts/amlogic-t7-u-boot.dtsi           | 14 +++++++++
+ board/amlogic/vim4/MAINTAINERS                |  8 +++++
+ board/amlogic/vim4/Makefile                   |  4 +++
+ board/amlogic/vim4/vim4.c                     | 29 +++++++++++++++++++
+ configs/khadas-vim4_defconfig                 | 27 +++++++++++++++++
+ 6 files changed, 98 insertions(+)
+ create mode 100644 arch/arm/dts/amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi
+ create mode 100644 arch/arm/dts/amlogic-t7-u-boot.dtsi
+ create mode 100644 board/amlogic/vim4/MAINTAINERS
+ create mode 100644 board/amlogic/vim4/Makefile
+ create mode 100644 board/amlogic/vim4/vim4.c
+ create mode 100644 configs/khadas-vim4_defconfig
 
-diff --git a/drivers/serial/serial_meson.c b/drivers/serial/serial_meson.c
-index 336ca552ead..d0fcef018e5 100644
---- a/drivers/serial/serial_meson.c
-+++ b/drivers/serial/serial_meson.c
-@@ -62,26 +62,43 @@ struct meson_serial_plat {
- #define AML_UART_REG5_USE_NEW_BAUD	BIT(23) /* default 1 (use new baud rate register) */
- #define AML_UART_REG5_BAUD_MASK		0x7fffff
- 
-+#define MESON_UART_XTAL_DIV2	BIT(0)
+diff --git a/arch/arm/dts/amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi b/arch/arm/dts/amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi
+new file mode 100644
+index 00000000000..eaf9f073050
+--- /dev/null
++++ b/arch/arm/dts/amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi
+@@ -0,0 +1,16 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Lucas Tanure <tanure@linux.com>
++ */
 +
- #if CONFIG_IS_ENABLED(DM_SERIAL)
--static u32 meson_calc_baud_divisor(ulong src_rate, u32 baud)
-+static u32 meson_uart_xtal_div(struct udevice *dev)
++#include "amlogic-t7-u-boot.dtsi"
++
++/ {
++	chosen {
++		stdout-path = "serial0:921600n8";
++	};
++};
++
++&xtal {
++	bootph-all;
++};
+diff --git a/arch/arm/dts/amlogic-t7-u-boot.dtsi b/arch/arm/dts/amlogic-t7-u-boot.dtsi
+new file mode 100644
+index 00000000000..648685e1acf
+--- /dev/null
++++ b/arch/arm/dts/amlogic-t7-u-boot.dtsi
+@@ -0,0 +1,14 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (c) 2026 Lucas Tanure <tanure@linux.com>
++ */
++
++/ {
++	soc {
++		bootph-all;
++	};
++};
++
++&uart_a {
++	bootph-all;
++};
+diff --git a/board/amlogic/vim4/MAINTAINERS b/board/amlogic/vim4/MAINTAINERS
+new file mode 100644
+index 00000000000..f356c426eb0
+--- /dev/null
++++ b/board/amlogic/vim4/MAINTAINERS
+@@ -0,0 +1,8 @@
++VIM4
++M:	Lucas Tanure <tanure@linux.com>
++S:	Maintained
++L:	u-boot-amlogic@groups.io
++F:	board/amlogic/vim4/
++F:	configs/khadas-vim4_defconfig
++F:	arch/arm/dts/amlogic-t7-a311d2-khadas-vim4-u-boot.dtsi
++F:	arch/arm/dts/amlogic-t7-u-boot.dtsi
+diff --git a/board/amlogic/vim4/Makefile b/board/amlogic/vim4/Makefile
+new file mode 100644
+index 00000000000..0cc4078c549
+--- /dev/null
++++ b/board/amlogic/vim4/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0+
++# (C) Copyright 2026 Lucas Tanure <tanure@linux.com>
++
++obj-y	:= vim4.o
+diff --git a/board/amlogic/vim4/vim4.c b/board/amlogic/vim4/vim4.c
+new file mode 100644
+index 00000000000..6fd84cb5fe5
+--- /dev/null
++++ b/board/amlogic/vim4/vim4.c
+@@ -0,0 +1,29 @@
++// SPDX-License-Identifier: GPL-2.0+
++/*
++ * (C) Copyright 2026 Lucas Tanure <tanure@linux.com>
++ */
++
++#include <env.h>
++#include <init.h>
++#include <net.h>
++#include <asm/arch/eth.h>
++#include <asm/arch/sm.h>
++
++#define EFUSE_MAC_OFFSET	0
++
++int misc_init_r(void)
 +{
-+	return (dev_get_driver_data(dev) & MESON_UART_XTAL_DIV2) ? 2 : 3;
++	u8 mac_addr[ARP_HLEN];
++	ssize_t len;
++
++	if (eth_env_get_enetaddr("ethaddr", mac_addr))
++		return 0;
++
++	len = meson_sm_read_efuse(EFUSE_MAC_OFFSET, mac_addr, ARP_HLEN);
++	if (len == ARP_HLEN && is_valid_ethaddr(mac_addr))
++		eth_env_set_enetaddr("ethaddr", mac_addr);
++	else
++		meson_generate_serial_ethaddr();
++
++	return 0;
 +}
-+
-+static u32 meson_calc_baud_divisor(struct udevice *dev, ulong src_rate, u32 baud)
- {
- 	/*
- 	 * Usually src_rate is 24 MHz (from crystal) as clock source for serial
- 	 * device. Since 8 Mb/s is the maximum supported baud rate, use div by 3
--	 * to derive baud rate. This choice is used also in meson_serial_setbrg.
-+	 * (div by 2 on T7) to derive baud rate. This choice is used
-+	 * also in meson_serial_setbrg.
- 	 */
--	return DIV_ROUND_CLOSEST(src_rate / 3, baud) - 1;
-+	return DIV_ROUND_CLOSEST(src_rate / meson_uart_xtal_div(dev), baud) - 1;
- }
- 
--static void meson_serial_set_baud(struct meson_uart *uart, ulong src_rate, u32 baud)
-+static void meson_serial_set_baud(struct udevice *dev, struct meson_uart *uart,
-+				  ulong src_rate, u32 baud)
- {
- 	/*
--	 * Set crystal divided by 3 (regardless of device tree clock property)
-+	 * Set the divided crystal (regardless of device tree clock property)
- 	 * as clock source and the corresponding divisor to approximate baud
- 	 */
--	u32 divisor = meson_calc_baud_divisor(src_rate, baud);
-+	u32 divisor = meson_calc_baud_divisor(dev, src_rate, baud);
- 	u32 val = AML_UART_REG5_USE_XTAL_CLK | AML_UART_REG5_USE_NEW_BAUD |
- 		(divisor & AML_UART_REG5_BAUD_MASK);
-+
-+	if (meson_uart_xtal_div(dev) == 2)
-+		val |= AML_UART_REG5_XTAL_DIV2;
-+
-+	while ((readl(&uart->status) & (AML_UART_TX_EMPTY | AML_UART_XMIT_BUSY))
-+	       != AML_UART_TX_EMPTY)
-+		;
-+
- 	writel(val, &uart->reg5);
- }
- 
-@@ -109,7 +126,7 @@ static int meson_serial_probe(struct udevice *dev)
- 		return ret;
- 	ulong rate = clk_get_rate(&per_clk);
- 
--	meson_serial_set_baud(uart, rate, CONFIG_BAUDRATE);
-+	meson_serial_set_baud(dev, uart, rate, CONFIG_BAUDRATE);
- 	meson_serial_init(uart);
- 
- 	return 0;
-@@ -165,7 +182,7 @@ static int meson_serial_setbrg(struct udevice *dev, const int baud)
- {
- 	/*
- 	 * Change device baud rate if baud is reasonable (considering a 23 bit
--	 * counter with an 8 MHz clock input) and the actual baud
-+	 * counter with an 8 MHz or 12 MHz clock input) and the actual baud
- 	 * rate is within 2% of the requested value (2% is arbitrary).
- 	 */
- 	if (baud < 1 || baud > 8000000)
-@@ -179,14 +196,14 @@ static int meson_serial_setbrg(struct udevice *dev, const int baud)
- 	if (ret)
- 		return ret;
- 	ulong rate = clk_get_rate(&per_clk);
--	u32 divisor = meson_calc_baud_divisor(rate, baud);
--	u32 calc_baud = (rate / 3) / (divisor + 1);
-+	u32 divisor = meson_calc_baud_divisor(dev, rate, baud);
-+	u32 calc_baud = (rate / meson_uart_xtal_div(dev)) / (divisor + 1);
- 	u32 calc_err = baud > calc_baud ? baud - calc_baud : calc_baud - baud;
- 
- 	if (((calc_err * 100) / baud) > 2)
- 		return -EINVAL;
- 
--	meson_serial_set_baud(uart, rate, baud);
-+	meson_serial_set_baud(dev, uart, rate, baud);
- 
- 	return 0;
- }
-@@ -245,6 +262,7 @@ static const struct udevice_id meson_serial_ids[] = {
- 	{ .compatible = "amlogic,meson-gx-uart" },
- 	{ .compatible = "amlogic,meson-a1-uart" },
- 	{ .compatible = "amlogic,meson-s4-uart" },
-+	{ .compatible = "amlogic,t7-uart", .data = MESON_UART_XTAL_DIV2 },
- 	{ }
- };
- 
-
-base-commit: 401312d45ab18790d5b97ebaa1ea754cf004a1c5
+diff --git a/configs/khadas-vim4_defconfig b/configs/khadas-vim4_defconfig
+new file mode 100644
+index 00000000000..1de95c20a69
+--- /dev/null
++++ b/configs/khadas-vim4_defconfig
+@@ -0,0 +1,27 @@
++CONFIG_ARM=y
++CONFIG_POSITION_INDEPENDENT=y
++CONFIG_ARCH_MESON=y
++CONFIG_TEXT_BASE=0x00000000
++CONFIG_NR_DRAM_BANKS=3
++CONFIG_ENV_SIZE=0x2000
++CONFIG_DM_GPIO=y
++CONFIG_DEFAULT_DEVICE_TREE="amlogic/amlogic-t7-a311d2-khadas-vim4"
++CONFIG_OF_LIBFDT_OVERLAY=y
++CONFIG_MESON_T7=y
++CONFIG_SYS_LOAD_ADDR=0x10000000
++CONFIG_DEBUG_UART_BASE=0xfe078000
++CONFIG_DEBUG_UART_CLOCK=24000000
++CONFIG_IDENT_STRING=" khadas-vim4"
++CONFIG_DEBUG_UART=y
++CONFIG_OF_BOARD_SETUP=y
++# CONFIG_DISPLAY_CPUINFO is not set
++# CONFIG_DISPLAY_BOARDINFO is not set
++CONFIG_MISC_INIT_R=y
++# CONFIG_CMD_BDI is not set
++# CONFIG_CMD_IMI is not set
++CONFIG_CMD_CACHE=y
++CONFIG_OF_CONTROL=y
++CONFIG_BAUDRATE=921600
++CONFIG_DEBUG_UART_ANNOUNCE=y
++CONFIG_DEBUG_UART_SKIP_INIT=y
++CONFIG_MESON_SERIAL=y
 -- 
 2.56.1
 
