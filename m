@@ -1,115 +1,122 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBDCD606A31A
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 19:52:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A471606A31A
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 19:52:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WGvivXS6;
-	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=ZTZN65KQ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=AB0wE2U6;
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=jrUhDAEe
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BA6B16070A;
-	Tue, 22 Dec 2026 19:52:52 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 08040406CA;
+	Tue, 22 Dec 2026 19:52:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id B1RUFLVci9sE; Tue, 22 Dec 2026 19:52:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BF04B60816
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797969171;
-	b=WC4oIM+7LVA9lcQ/hqueFaNIqVSwIE+vC53hkpJx5PZiEXgpM6S0d8cNjJwMZtgpT0Au
-	 gvVrQVtUnG1GKD6vSLz4P+49xXmJSjhA4ioVdWcYwodPaCtKGtbGAyK7FuCinElTS7CRO
-	 1jmzoD0ody+K723s9srpCX98I3jwtuDi/I0cOlsnyFVSxD9YCT4gRzBW46BsZQo60sisb
-	 ke64C/E0jxCmWhh4BWUWWwfRdH+XYVdmjtdhQrA9yaMksMas1W+JiF7qN8PVrBFu3doEK
-	 IkX93XPmGIy+AbVoFc6FWmHAXkOFc86rmMsWtD410IE/NF/N3OBP4ZUI3eKkYwytppw==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id W8lwKaRCB9mo; Tue, 22 Dec 2026 19:52:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 1D51F40661
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797969174;
+	b=Ve7e0Yh+NQVoOHCGCYCi2duVI/8uxgjp/lRb8M34xfBOvbhTWTbzFNbyIuuzN/2qZ50E
+	 FDSKG2i63bRpXrc8hNtGsW5Av5/BEkUbSddaHxSHAhQUzMN4edDUkHke8mgSB7JUsyMk8
+	 whq4BKE8BS1Sji8jMF4HCBjswI0QqJivb0o7MEBgB86kPtLMJ3fPDcdBqQZcrcvAHH/SC
+	 9Jd2GmYuuW+TmVbSBmcbZhPBMVMFHmJppMA9vHn9ssiUIxDe4d5P5QLEXxjntAy1I8rQb
+	 Q1Isv0Zw+rcNQC8P8ms5i7o1hFyfA26Rnhmpzf8iC6SZwtVWKMWr4QgPez/iTOxgOwg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797969171;
+	c=relaxed/relaxed; t=1797969174;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=mFAuvhBFpKOaLw+LhauMoR8V17HafbfGnvD4eX1a8LY=;
-	b=K+A7b0LvwIgyhhsZm4LZx1dXi+IaPGR84gDSfHqm7gRpnqFz4rcGDNbyFDdKr3lbVzx4
-	 bpIUmHFDojYWlY5riQGaOEJp3MFYo63yVGzOWBEYWZHDu5epfg7EZooDC2EsOXn8q2Hi4
-	 tlOlmt5mZrGUjcjB5LCffrjlad9xVWK0BamZ31NBLc+c04Km3eeSx+KJxCUGtfW4bpqV/
-	 5xXgXLBC1KzhNSpzDOh4dpXSs3LoX/UDzPXON9hezcgSbDBuYOawoqW+Rqi59n7KlE8lV
-	 6gHjLnJtwLSunnOijetUN0J05QAlQs26vJ0SEgH/tnxPS2AaOO0K6PHsX6/Z962oqEQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=X5VSLGsZmNs4AsAVxCjFMjuFxonlXa3HZW/1WMxy0Sk=;
+	b=ezkyu+96HDH6+5fVXuQxnLCOZtremSlfNZYXE0UD+daLQCLcJu/I+DGndWLVHkdGB0wt
+	 bztNQXrIXRcDf2A+lxZLz3ufSHjDK6513qfKXdfQPPArnkxQQQDLTR/JXlqUaeOzlrJcR
+	 f3wx2pGi5Q+sYuXiYoUieVT+NjPCgxecM21JZgcd8bDpDXWPbUDEB69C6faNz/nJuvTSr
+	 sBOv7sFhM4sTntrdNRbwHknnTqEdR3ZTTbLc67TXcYjGkYY2XOi/TURsi1ymqnDgao2X5
+	 /+Zc70qoQMHwKrqQ4Vkra/uexpxy1ArXb4mmSpIqwCRJXnxo57pAOWUsbVoWlD3h1SA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797969171;
-	bh=mFAuvhBFpKOaLw+LhauMoR8V17HafbfGnvD4eX1a8LY=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=WGvivXS6ACakR4ZXfmwomLtqOAo+FINDzp4WO451jpI3ISrBm1xXgQeQ5NTDtH4Y/
-	 DLwgsfeF/SyUUnOX5LushB9a6n/8sXYgEHfgNm54le2YTVcbEAlPAkcleDJ18QO52q
-	 vV0Qfskh7JtnjE8cvrD7U3BuBWHOxOq52SARmdy0WWWgzk899jboAMQtvg19cAcgty
-	 fqQ9AdxFnGr4BQF20DK/OFtYBWzC9pwp3yRoVwjUpxNfXP4kPb+nfprwGwbk4DoFV7
-	 wp22mwR3730JFRZZ9LVAjChf028OU7oXUFaWF+8TnVgo81KEXgEGtAMmSO+wFk0adz
-	 50kais4ZPxEkQ==
+	d=lists.u-boot-project.org; s=default; t=1797969174;
+	bh=X5VSLGsZmNs4AsAVxCjFMjuFxonlXa3HZW/1WMxy0Sk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=AB0wE2U6PslGF3cvCxp515SxI70XGtmrF/nCWireQn02c4qQMC2+d6kQYMrPju/yI
+	 y31AdTtFANci+s1GySqWj7HZYW/oNUbkN5AtGzBafud9XiTzqQ/AC7Z3YunEJ4i+ET
+	 T4XSqxNdw8AZ15u5WP77lBv6pyAdx8ccQqVHX8bTW7PQFtew/qqs6YbDBcUJE/Fice
+	 bKT9TXpE33eHH4gP045iLeP3mzOpuet1WmgkbEj61pbjrq1Uk9X+8e4Upvxp4A2qt7
+	 YVksEy233IoeTZMr2Tw65qgtcXhha5/0gSZzx46aT+YnwArh0oztH84rchEM2S4OhE
+	 K5JBGJ8Q452qw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BF04B60816;
-	Tue, 22 Dec 2026 19:52:51 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B7DB11A6
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 19:52:50 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1D51F40661;
+	Tue, 22 Dec 2026 19:52:54 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0DC163F0
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 19:52:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id A72D7400FF
+ by smtp2.osuosl.org (Postfix) with ESMTP id F3DC540098
  for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 19:52:50 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id D7dKpKrKpKh3 for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 19:52:49 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 2BBD440098
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=80.241.56.152
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=80.241.56.152;
- helo=mout-p-102.mailbox.org; envelope-from=marek.vasut+renesas@mailbox.org;
- receiver=<UNKNOWN> 
+ id ub5pf1BGSKnP for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 19:52:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org DFB6B400B8
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2001:67c:2050:0:465::201"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2001:67c:2050:0:465::201; helo=mout-p-201.mailbox.org;
+ envelope-from=marek.vasut+renesas@mailbox.org; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256
- header.s=mail20150812 header.b=ZTZN65KQ
-Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 2BBD440098
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 19:52:47 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org
+ header.a=rsa-sha256 header.s=mail20150812 header.b=jrUhDAEe
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org
+ [IPv6:2001:67c:2050:0:465::201])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id DFB6B400B8
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 19:52:49 +0000 (UTC)
 Received: from smtp2.mailbox.org (smtp2.mailbox.org
  [IPv6:2001:67c:2050:b231:465::2])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest
  SHA256) (No client certificate requested)
- by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jv5Q45TSzzKs69;
- Tue, 22 Dec 2026 20:52:44 +0100 (CET)
+ by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jv5Q60G6XzMlvF;
+ Tue, 22 Dec 2026 20:52:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org;
- s=mail20150812; t=1797969164;
+ s=mail20150812; t=1797969166;
  h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
  to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=mFAuvhBFpKOaLw+LhauMoR8V17HafbfGnvD4eX1a8LY=;
- b=ZTZN65KQZ0Xl7PGh0zV7XFS/q4zSnKdb8o+Xiw5xLiwhHgocGngHkazrDHVfzOpNts9B3G
- hT9EDPVPBjhIWqBbbs4E9dQ8QV13vO6zjAWufXqE77mOePJcKfSRRIYW0gS+PgBOGqBA/A
- /vm4eeKPhkSWhsnFC3pqwQRyrYXIfZAY0neMGgihjwFXOiERHivPVtqcv+PGBL0v8vYwS2
- m/dmBdlAjDdEpmvGseYAkP8oGwDsvZ3Yg/zuc58na6ti/AOcQdz5VlNiJZgkry08p+b+NJ
- weZLN4Vr7LR4B9XORN270iE+tsrr9Tdf9KLaLrowTSdj5prOAnefbq28G1eJBg==
+ content-transfer-encoding:content-transfer-encoding:
+ in-reply-to:in-reply-to:references:references;
+ bh=X5VSLGsZmNs4AsAVxCjFMjuFxonlXa3HZW/1WMxy0Sk=;
+ b=jrUhDAEeOFNsOqoE8D+rLLJkhvXBZ8p3dMDwu4/dbE0G8Sj7hQc7jByFImg6jzyLVHUEyp
+ 0RuZ3wehVhkQDFOyjyKYoTKDEpJKsVs7nOiEEbbf/E4IwUHncJNCBZWXIqXRI9u8k+ysuc
+ +AkbHXKwnDQ9pioRTj5x/nW3w6ZaKAh0SZgEFrJQJvoW60lETRZ9KOtucAO8quhiKw7w74
+ q5dA7hSnqexNCjryDoN7hymMiSd3FE+xmZPCMfYYOceC1bCU9vBxYmhUgx548BL5nulclV
+ 2wpuwYCGKciw5hA2FetxmSh5bRxVIwLtf7ntkAm7R7RsyzTTho0djjUF4gem4Q==
 From: Marek Vasut <marek.vasut+renesas@mailbox.org>
 To: u-boot@lists.u-boot-project.org
 Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
  Clement Le Goffic <clegoffic@baylibre.com>, Tom Rini <trini@konsulko.com>
-Subject: [RFC][PATCH 01/12] env: flash: Split env_flash_load() between
- redundant and plain parts
-Date: Tue, 22 Dec 2026 20:52:12 +0100
-Message-ID: <20261222195238.99502-1-marek.vasut+renesas@mailbox.org>
+Subject: [RFC][PATCH 03/12] env: flash: Fold global end_addr into
+ CONFIG_ENV_ADDR_REDUND
+Date: Tue, 22 Dec 2026 20:52:14 +0100
+Message-ID: <20261222195238.99502-3-marek.vasut+renesas@mailbox.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261222195238.99502-1-marek.vasut+renesas@mailbox.org>
+References: <20261222195238.99502-1-marek.vasut+renesas@mailbox.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-META: 3ejkr3dmp55k4rxa1gtaw73d6fdahsof
-X-MBO-RS-ID: 7d506c3755d9df35969
+X-MBO-RS-ID: e2370c797774c67ffb5
+X-MBO-RS-META: b8iq9nbydnfzseagrztz1hhsj4i8jo6c
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -122,14 +129,15 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Instead of large ifdef in env_flash_load(), create two instances of
-env_flash_load() and place them into the larger global ifdef which
-selects between redundant and plain environment parts of the file.
-This is a code consistency change, not a functional change.
+The global end_addr variable is only used by redundant environment, the
+plain environment code uses CONFIG_ENV_ADDR + CONFIG_ENV_SECT_SIZE - 1
+value without ever changing the value. Make global end_addr available
+only to redundant environment code and fold end_addr value into plain
+environment code. No functional change.
 
 Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
 ---
@@ -137,125 +145,36 @@ Cc: Clement Le Goffic <clegoffic@baylibre.com>
 Cc: Tom Rini <trini@konsulko.com>
 Cc: u-boot@lists.u-boot-project.org
 ---
- env/flash.c | 91 ++++++++++++++++++++++++++++-------------------------
- 1 file changed, 48 insertions(+), 43 deletions(-)
+ env/flash.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/env/flash.c b/env/flash.c
-index 31dd1656e72..bc5e0e6d2b0 100644
+index 73960f025fa..7369584660b 100644
 --- a/env/flash.c
 +++ b/env/flash.c
-@@ -224,6 +224,52 @@ done:
- }
- #endif /* CMD_SAVEENV */
+@@ -54,12 +54,12 @@ static env_t *env_ptr = (env_t *)CONFIG_ENV_ADDR;
+ #endif
+ static __maybe_unused env_t *flash_addr = (env_t *)CONFIG_ENV_ADDR;
  
-+#ifdef LOADENV
-+static int env_flash_load(void)
-+{
-+	if (gd->env_addr != (ulong)&(flash_addr->data)) {
-+		env_t *etmp = flash_addr;
-+		ulong ltmp = end_addr;
++#ifdef CONFIG_ENV_ADDR_REDUND
 +
-+		flash_addr = flash_addr_new;
-+		flash_addr_new = etmp;
-+
-+		end_addr = end_addr_new;
-+		end_addr_new = ltmp;
-+	}
-+
-+	if (flash_addr_new->flags != ENV_REDUND_OBSOLETE &&
-+	    crc32(0, flash_addr_new->data, ENV_SIZE) == flash_addr_new->crc) {
-+		char flag = ENV_REDUND_OBSOLETE;
-+
-+		gd->env_valid = ENV_REDUND;
-+		flash_sect_protect(0, (ulong)flash_addr_new, end_addr_new);
-+		flash_write(&flag,
-+			    (ulong)&(flash_addr_new->flags),
-+			    sizeof(flash_addr_new->flags));
-+		flash_sect_protect(1, (ulong)flash_addr_new, end_addr_new);
-+	}
-+
-+	if (flash_addr->flags != ENV_REDUND_ACTIVE &&
-+	    (flash_addr->flags & ENV_REDUND_ACTIVE) == ENV_REDUND_ACTIVE) {
-+		char flag = ENV_REDUND_ACTIVE;
-+
-+		gd->env_valid = ENV_REDUND;
-+		flash_sect_protect(0, (ulong)flash_addr, end_addr);
-+		flash_write(&flag,
-+			    (ulong)&(flash_addr->flags),
-+			    sizeof(flash_addr->flags));
-+		flash_sect_protect(1, (ulong)flash_addr, end_addr);
-+	}
-+
-+	if (gd->env_valid == ENV_REDUND)
-+		puts("*** Warning - some problems detected "
-+		     "reading environment; recovered successfully\n\n");
-+
-+	return env_import((char *)flash_addr, 1, H_EXTERNAL);
-+}
-+#endif /* LOADENV */
-+
- #else /* ! CONFIG_ENV_ADDR_REDUND */
+ /* CONFIG_ENV_ADDR is supposed to be on sector boundary */
+ static ulong __maybe_unused end_addr =
+ 		CONFIG_ENV_ADDR + CONFIG_ENV_SECT_SIZE - 1;
  
- #ifdef INITENV
-@@ -308,56 +354,15 @@ done:
- }
- #endif /* CMD_SAVEENV */
- 
--#endif /* CONFIG_ENV_ADDR_REDUND */
--
- #ifdef LOADENV
- static int env_flash_load(void)
- {
 -#ifdef CONFIG_ENV_ADDR_REDUND
--	if (gd->env_addr != (ulong)&(flash_addr->data)) {
--		env_t *etmp = flash_addr;
--		ulong ltmp = end_addr;
 -
--		flash_addr = flash_addr_new;
--		flash_addr_new = etmp;
--
--		end_addr = end_addr_new;
--		end_addr_new = ltmp;
--	}
--
--	if (flash_addr_new->flags != ENV_REDUND_OBSOLETE &&
--	    crc32(0, flash_addr_new->data, ENV_SIZE) == flash_addr_new->crc) {
--		char flag = ENV_REDUND_OBSOLETE;
--
--		gd->env_valid = ENV_REDUND;
--		flash_sect_protect(0, (ulong)flash_addr_new, end_addr_new);
--		flash_write(&flag,
--			    (ulong)&(flash_addr_new->flags),
--			    sizeof(flash_addr_new->flags));
--		flash_sect_protect(1, (ulong)flash_addr_new, end_addr_new);
--	}
--
--	if (flash_addr->flags != ENV_REDUND_ACTIVE &&
--	    (flash_addr->flags & ENV_REDUND_ACTIVE) == ENV_REDUND_ACTIVE) {
--		char flag = ENV_REDUND_ACTIVE;
--
--		gd->env_valid = ENV_REDUND;
--		flash_sect_protect(0, (ulong)flash_addr, end_addr);
--		flash_write(&flag,
--			    (ulong)&(flash_addr->flags),
--			    sizeof(flash_addr->flags));
--		flash_sect_protect(1, (ulong)flash_addr, end_addr);
--	}
--
--	if (gd->env_valid == ENV_REDUND)
--		puts("*** Warning - some problems detected "
--		     "reading environment; recovered successfully\n\n");
--#endif /* CONFIG_ENV_ADDR_REDUND */
--
- 	return env_import((char *)flash_addr, 1, H_EXTERNAL);
- }
- #endif /* LOADENV */
+ static env_t __maybe_unused *flash_addr_new = (env_t *)CONFIG_ENV_ADDR_REDUND;
  
-+#endif /* CONFIG_ENV_ADDR_REDUND */
-+
- U_BOOT_ENV_LOCATION(flash) = {
- 	.location	= ENVL_FLASH,
- 	ENV_NAME("Flash")
+ /* CONFIG_ENV_ADDR_REDUND is supposed to be on sector boundary */
+@@ -287,6 +287,7 @@ static int env_flash_init(void)
+ #ifdef CMD_SAVEENV
+ static int env_flash_save(void)
+ {
++	const ulong end_addr = CONFIG_ENV_ADDR + CONFIG_ENV_SECT_SIZE - 1;
+ 	env_t	env_new;
+ 	int	rc = 1;
+ 	char	*saved_data = NULL;
 -- 
 2.53.0
 
