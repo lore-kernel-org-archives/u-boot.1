@@ -2,167 +2,112 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1E55606A698
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 18:00:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C6E9606A33B
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 18:04:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=FOSLfDeG;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=MHwP9ZeG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=h4lqIEA6;
+	dkim=pass (1024-bit key) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256 header.s=zmail header.b=h9whwzl2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 74FBC60A37;
-	Tue, 22 Dec 2026 18:00:33 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 458886087B;
+	Tue, 22 Dec 2026 18:04:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TGyDYwRnXJCf; Tue, 22 Dec 2026 18:00:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BB5EA6087B
+ id FqYr-oOD-bDc; Tue, 22 Dec 2026 18:04:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 7FCCB608D9
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797962432;
-	b=QCB3kD7vm8x4Vl5SOre/ARaeTh0eUUz3biSa1UK9UIBHo1A4YC7/0fcDvAqeQD8ZaA4v
-	 kbGdV48qgbIMR6a7y4lNQrhbwiDsnnYupzWkCcHfeQ0c8CmUR6yzs366O4ebgYI0bDFX2
-	 spTr5GHGgRZYKnOf5ib2p8UK1IdYlEZRWFq7vhHy4FYGg+syb4dB0/Og92LvC1+wOgMsp
-	 JdkBBwHoCr/CHXIpTRict9jgP4tJ7M8G4qg5kCpGlxqXHJOmjQeE8F6kxoGm1+j9KTWXB
-	 rvZ2xquptfhqVfYtH76FK+eOqXhMF+Q4vTJyV0KrKKDlWPTRgVHzmNeR0Yw0zsi6tBQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797962663;
+	b=GHD+4EnVQSvh/ZVy92ixSa4W4mEc3Aa7qva0ty/P5ylUzNdb6YtsSGLht/qBXXFGFIUY
+	 O5LLuRmQlHUOr/TRF6+Ei8wa0GoX14yVi9xKu5LjR9FEKbCIOo4u+7q+Z5T5aCDqa9FGS
+	 G/rZOI5e98tvxR6jzBPLdMQcQNqKcQqyhOLbS7nPxEmkLN2AzWe/TKRqlbozNSrCe8+bb
+	 3cQypQNvuWsZxCWK2CCOO/bG5/NwbA4Lt4icsdNg7WPfb54ehugLxqfZkg6bbCxN0LvSW
+	 SlTZqweFFM12avgg2y1dLnbgueVJrH8yEP+22RqzItJLfBDCSdJR9rdWDVHI1PUXqFQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797962432;
+	c=relaxed/relaxed; t=1797962663;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Clacks-Overhead:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=1p01vAY+zR7l1CsORMLOR4lOkzePIigqAuMtowUo9qg=;
-	b=JWBYgYWMBL9njeDcHQA8oHLc506iITSJjWlr7m++wZf0aMFuaw+ILOyyc5/8zRmgc7aD
-	 MT8lCJsiq16XlAmC6lW/r2mpcWo0TzP0HrO/7aIzPKaBkaRz7UKfI1GG4lbr1EaayL2Eh
-	 gEc9VNfneEUdDnWBtV2sW8+POXZU7TdAMjH//iebUwlZSD1TtlGwiHoyqS9zh9I/qjfCJ
-	 JESL1TVhmrofCAFbBLu1fkmeTKbDo6AYWNaFVYGFPUBVEZ1q2EFVosW88rxMBC2lAvo2a
-	 IHo0vmLwEdYw+S8XPYm54ByNn05vGDjIj+vFcjZ/v9YMvy/rcloOmH36cDAp+Xq7eQw==
+	bh=L0kKQFM0TsSqH3D0LPnAyej6v7zvGOVCrvlpaMGtywg=;
+	b=OQzqDrMWDqY48kVqwXd5CWCMzs0mWmZpLz1WaJ7+M7f4Mk0FqH4VK1N6L/+2/J2oXwTz
+	 UrnEJzIgJuYO2BGVxKJ6n9n9xVaJxEXq9+ZMapQUMtMpr5ixvRFgriGEG5zD+TevRAeRv
+	 Rf9YhkouiSFDty5Avz5kJjZ0WLlUBN/yntrEmQFtXARs0s17bfOfbS06IXwSYYv3OHkmc
+	 WneNUsPeKOfw2+d02E6IATZjAQIJGTX5zVjNXRpkZ8wtwexkus/M1llYQex6365K4c5BC
+	 50eLWsAPtfkkbbBoCTLJdi4W2NaKgz7qaBGaBKgTuV3FJaRCh7gHPV5uM6mr0RrrzYA==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797962432;
-	bh=1p01vAY+zR7l1CsORMLOR4lOkzePIigqAuMtowUo9qg=;
+	d=lists.u-boot-project.org; s=default; t=1797962663;
+	bh=L0kKQFM0TsSqH3D0LPnAyej6v7zvGOVCrvlpaMGtywg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=FOSLfDeGVWVq2Z5otmZDOexRaykSpVDExn6/UC+QchGPzSDVH2eYzsw7Y+UXCKtKj
-	 oU0/JQVY5RFckLgPk+a1Mp/jSr8Cvy3ep9aHINA2DMPdZsDDlaKb/v7Wc8INQazHx4
-	 IAf3j8My332lMYj30+fCF/9eRabVclGfWyKDqBCQfsvx+tyIAuS22Gqiebe9vDzT4D
-	 E++PZKQ6KCHvBiIW44a3Ve0hvCldDCXtm7/EDpF2QopUepJKAdKBV0Fz83yZLVNSBO
-	 PcNEka9UNJxyTsmbn2c7P0qzsav7hfxDc3eHeLXt9duiYY7gpAlnvBrskPA31aBAOe
-	 Y+7bmmZXtUZ9Q==
+	b=h4lqIEA6a1bjQPL+8pJ8u2oitedb2O92BKv27HGbkNM6nk4HyRgChlqQ7lNDr60vs
+	 cNvZjugYnm9zZnlzI/kS7a54q6Yu/5DI5MB3vrpJ+r2/bwhKREFxPTE28oLb6GAjmz
+	 GCcZKwfVqhz3gq1vML80KfM5rdGs9zn5sk7tA7bhNWSHwGp/qx/dnNXIUtycFgTI5M
+	 nHwiQX/Pkd2c5/6RR4Vs80drjpny5RYhdi5dJ8xq0mWDGbADJbzbIBx3sDIIF/rN4E
+	 Z+olxqu5X/nB3c3jJGS3lT9qFvgk4psSKYEAdrvHMYoIjxCNnciAl4t635euh4wEyr
+	 /ojTCf2AN/EQw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BB5EA6087B;
-	Tue, 22 Dec 2026 18:00:32 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7FCCB608D9;
+	Tue, 22 Dec 2026 18:04:23 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 2545A35E
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:00:31 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id F16FE6C
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:04:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 0B9D480E59
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:00:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id E32F580E5C
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:04:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id iK1sS3urI7tn for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 18:00:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 4A27B80E57
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32f"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32f; helo=mail-ot1-x32f.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
+ id dP3PbLVBuD_U for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 18:04:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 3146080E2A
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=165.173.182.15
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=165.173.182.15;
+ helo=sender5-op-o15.zoho.com; envelope-from=me@ziyao.cc; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=ziyao.cc
 Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=MHwP9ZeG
-Received: from mail-ot1-x32f.google.com (mail-ot1-x32f.google.com
- [IPv6:2607:f8b0:4864:20::32f])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 4A27B80E57
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:00:29 +0000 (UTC)
-Received: by mail-ot1-x32f.google.com with SMTP id
- 46e09a7af769-866744e30b7so608281a34.1
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 10:00:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797962429; x=1798567229;
- darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=1p01vAY+zR7l1CsORMLOR4lOkzePIigqAuMtowUo9qg=;
- b=MHwP9ZeGcjBwOCAqbG3vR3RjzirzDuIEp25ReZHtOVInKYmtxIRi5B2pmG7Kr5kqAk
- EBi2RzgUFVIOdX6yqLOJhgP7tvlhm7cffZaIzk0ny1tcXrMRnYqmlRwNxzsrsHsuwIbb
- XhNC9SfyQIiJzY1JlbIGiWKU7tmfx27J/pL+8=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797962429; x=1798567229;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=1p01vAY+zR7l1CsORMLOR4lOkzePIigqAuMtowUo9qg=;
- b=oFhZCJrELM9Fu0dZf6t9LbZNJGq7ewnxt4S61lT89ted/YrL0cByqysHEIPu8KSWtt
- 8Wo6KKxjaPJtFqp22/BgKYOtrnnM4URnk5K4WKcn5dc8FN/kyG4jjWSVvcbLoB4aYRS5
- 7/D5+uatPrblk7cO8RK3ZQW0GQSY5xK6NwgipZIJI8g/FYBm8c6MZIK3krVOF9Qy/LCS
- ceDIo4xtVdOv341GKGlqt9kXooDuHiO3dO+yirm8/sk8isNEG8G7ZsSggyk3SpVIE8cl
- 0uFPMO+FknwG9EYhi1eTvIJdD6ZwAOQfay2YQva5Tt0cQ8SU8++qpZ0txGfVbvSGz/dY
- lzGg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEzunIdp18T+Hv3LQW8ETeuzDY8PY/Lh5mqudweaJkT4hiIn7yY0dyCW8uAZlubV1Fve1gUyn4=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFCBjFcmW4K/mjeXUMWRNeJxrgobBWeLgAX4g31lY23Dc1nu3WO
- ObTn+3LD96Nu+khE9iC72TvNNnJedTgez4vjOilS/XUJZxrIZg/QxSQlAn77Z1G+An4=
-X-Gm-Gg: AZFdTZdj2XEROlSKVbLF3/IHJUpwUZ0OEw3URTnHVdAsuziUsjMhVCtZyM7momC1hB0
- IXSxWcoluBMcfGCkoRjQZSRoMilGJIKHW+uuUDbdIWc6ce51hDbpCsFKVHW9T9QwaG2KqkzKofs
- TYz/ywhm0J37msHQDmYZI9XyeEs4XVZic2KbOiJrGNlDdyELK1DIIlVSaZ3405V7t065xhY6oGh
- KAqMI1oC9JoONMRli4AZRgI8yndVcr1Gm2s0TDn0+dgmGUg0JFoImCwY2TGd4flHzdwtzv4Lddl
- 5l/cyMuZgnMX5T3KhOZLvcm0txx8ZBDnVx9Di6XbU0sCJnHlCrmmo6lG1G+5E0oymw9lTIFMZSU
- AXREmI/6oMTpGkqC4MY88WKY2wZTtVEVjddhgu1CQ8GhQ9QoZEOUyTDxqpFgVF2WSvJZErGSZmy
- BbJb7orkSRVuqIc7smkypBhYfrflV2fELR+yHjE6lHDovynb1ncCrHuKpsDzsMKwZGygRKRR7Wa
- IKXGbQUcsnup4IJtuad/8pl8D2fQxTLzzlgyXWMC9l6Kuds6THLPCjGGLIskIqjW6pgin7Ys/m/
- KoMPJ6FLN78DEZz/pf2Qx6ns7vcXFZFEgDOmFCSiH8Rh6eT5Jy1x7OZmXFJgifpsRr5vsvrpFlt
- c47j6mQCQtuLC9nnMWecL/cI9mEdcducEuS9cxtG1MOeP/CQVxEV1EmhvjQv3tXbYYRCLUm07Mv
- zz9zOyiNJfq28Ue1m66NBC9OJQ0+4HVTgWze2HJJyMVWyxc3yQF5p2Ag==
-X-Received: by 2002:a05:6830:906:b0:866:67be:e14f with SMTP id
- 46e09a7af769-86683fe09bemr2393956a34.6.1797962428908; 
- Tue, 22 Dec 2026 10:00:28 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-866537172e9sm10628779a34.2.2026.12.22.10.00.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 10:00:28 -0800 (PST)
-Date: Tue, 22 Dec 2026 12:00:24 -0600
-From: Tom Rini <trini@konsulko.com>
-To: Daniel Golle <daniel@makrotopia.org>
-Cc: Sam Shih <sam.shih@mediatek.com>, Peng Fan <peng.fan@nxp.com>,
- Jaehoon Chung <jh80.chung@samsung.com>,
- Tanmay Kathpalia <tanmay.kathpalia@altera.com>,
- Quentin Schulz <quentin.schulz@cherry.de>,
- Marek Vasut <marex@nabladev.com>,
- Michal Simek <michal.simek@amd.com>, Ye Li <ye.li@nxp.com>,
- Casey Connolly <casey.connolly@linaro.org>,
- Frieder Schrempf <frieder.schrempf@kontron.de>,
- Bradley Morgan <bradley.morgan@linux.dev>,
- Alexey Charkov <alchark@flipper.net>,
- Peter Robinson <pbrobinson@gmail.com>, Johan Jonker <jbx6244@gmail.com>,
- David Lechner <dlechner@baylibre.com>,
- Julien Stephan <jstephan@baylibre.com>,
- Mattijs Korpershoek <mkorpershoek@kernel.org>,
- Igor Opaniuk <igor.opaniuk@oss.qualcomm.com>,
- Aristo Chen <aristo.chen@canonical.com>,
- Guillaume La Roque <glaroque@baylibre.com>,
- u-boot@lists.u-boot-project.org, openwrt-devel@lists.openwrt.org
-Subject: Re: [PATCH 0/6] bootstd: Add a bootmeth for OpenWrt FIT images
-Message-ID: <20261222180024.GE7757@bill-the-cat>
-References: <cover.1797638783.git.daniel@makrotopia.org>
+ unprotected) header.d=ziyao.cc header.i=@ziyao.cc header.a=rsa-sha256
+ header.s=zmail header.b=h9whwzl2
+Received: from sender5-op-o15.zoho.com (sender5-op-o15.zoho.com
+ [165.173.182.15])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 3146080E2A
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:04:20 +0000 (UTC)
+DKIM-Signature: a=rsa-sha256;
+ b=h9whwzl28wixIJyRDnwlSFa8G1kkPJfMiPaiAqXXgQjD3gcJeNU2lPuMiq4NYyF4cQvz4LDoiDcqSbbyVAitQ92ShD4i69QJGlV517dte2Y3/avyuHPDuV8M/D+lYHN2xlcyRbN9+40pzrXhPq+cl7u39AM2m2O0WKk1Lw1Pcgg=;
+ c=relaxed/relaxed; s=zmail; d=ziyao.cc; v=1;
+ bh=L0kKQFM0TsSqH3D0LPnAyej6v7zvGOVCrvlpaMGtywg=;
+ h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797962647404621.8650357991744;
+ Tue, 22 Dec 2026 10:04:07 -0800 (PST)
+Date: Tue, 22 Dec 2026 18:04:02 +0000
+From: Yao Zi <me@ziyao.cc>
+To: Marouene Boubakri <marouene.boubakri@oss.nxp.com>,
+ u-boot@lists.u-boot-project.org, Leo Liang <leo.liang@sifive.com>,
+ Tim Ouyang <tim609@andestech.com>, Tom Rini <trini@konsulko.com>
+Cc: Yao Zi <me@ziyao.cc>, Raymond Mao <raymondmaoca@gmail.com>,
+ Conor Dooley <conor@kernel.org>
+Subject: Re: [PATCH v5 2/2] doc: board: add OpenHW Group CVA6 APU on Digilent
+ Genesys 2
+Message-ID: <ayq7kmiiBGCDPQj2@pie>
+References: <20261218180408.1050541-1-marouene.boubakri@oss.nxp.com>
+ <20261218180408.1050541-3-marouene.boubakri@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="pl3MEBHbp2sSOakt"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <cover.1797638783.git.daniel@makrotopia.org>
-X-Clacks-Overhead: GNU Terry Pratchett
+In-Reply-To: <20261218180408.1050541-3-marouene.boubakri@oss.nxp.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.951.36
+X-ZohoMailClient: External
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -172,56 +117,117 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
-	version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Fri, Dec 18, 2026 at 07:04:08PM +0100, Marouene Boubakri wrote:
+> Describe the two boot flows, the memory layout, how to build U-Boot for
+> the cv64a6 and cv32a6 configurations and how to prepare the SD card.
+> 
+> Signed-off-by: Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+> Reviewed-by: Raymond Mao <raymondmaoca@gmail.com>
+> ---
+> 
+> Notes:
+>     Changes in v5:
+>     - Rebase on u-boot/next
+>     - Booting section: replace the example log by the one captured on the
+>       board with the EFI loader disabled, and drop the sentence about the
+>       EFI boot manager
+>     
+>     Changes in v4:
+>     - Rebase on u-boot/next
+>     - Building section: add the command that builds the 32-bit OpenSBI
+>       fw_dynamic.bin for the cv32a6 SPL variant, with the ISA string of the
+>       core, and refer to it in the payload variant (Raymond)
+>     - Add Raymond's Reviewed-by
+>     
+>     Changes in v3:
+>     - Booting section: replace the example log by one captured on the board,
+>       which boots Linux through standard boot and extlinux instead of
+>       stopping at the U-Boot prompt, and document that OpenSBI does not
+>       print its banner by default
+>     
+>     Changes in v2:
+>     - None
+> 
+>  doc/board/index.rst                     |   1 +
+>  doc/board/openhwgroup/cva6_genesys2.rst | 187 ++++++++++++++++++++++++
+>  doc/board/openhwgroup/index.rst         |   9 ++
+>  3 files changed, 197 insertions(+)
+>  create mode 100644 doc/board/openhwgroup/cva6_genesys2.rst
+>  create mode 100644 doc/board/openhwgroup/index.rst
 
---pl3MEBHbp2sSOakt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+[...]
 
-On Sat, Dec 19, 2026 at 12:08:52AM +0000, Daniel Golle wrote:
+> diff --git a/doc/board/openhwgroup/cva6_genesys2.rst b/doc/board/openhwgroup/cva6_genesys2.rst
+> new file mode 100644
+> index 00000000000..087d8ca425a
+> --- /dev/null
+> +++ b/doc/board/openhwgroup/cva6_genesys2.rst
+> @@ -0,0 +1,187 @@
 
-> OpenWrt firmware images are FITs written straight to a partition. The
-> FIT holds the kernel, the devicetree and, for a regular image, the root
-> filesystem as a loadable of type filesystem, which Linux maps from
-> storage as /dev/fit0. So far OpenWrt boots them with board-specific
-> scripts in the environment.
->=20
-> This series adds a bootmeth formalizing and enhancing the OpenWrt boot
-> convention. It is also the first user of imagemap, which was designed
-> with this bootmeth in mind. It aims to add the framework and a minimal
-> viable path to boot.
->=20
-> It looks at the partitions of block devices, accepts those holding a
-> FIT and boots one through bootm with an imagemap, so that only the FIT
-> metadata and the images U-Boot needs are read. The only thing it
-> changes on the kernel command line is the root device: root=3D/dev/fit0
-> for a plain filesystem image, root=3D/dev/dm-0 for one using dm-verity,
-> both with rootwait, and nothing for an image without a filesystem.
+[...]
 
-I'm assuming everything is checkpatch clean. Did you put this through CI
-to make sure nothing unexpected breaks? Did you do a size-check on the
-mt7986a_bpir3 boards to make sure nothing unexpectedly grew and that the
-size growth feels reasonable for a new feature? Thanks!
+> +Flashing
+> +--------
+> +
+> +Create a GPT partition table on the SD card with:
+> +
+> +1. a raw partition starting at 1 MiB holding ``spl/u-boot-spl.bin``, or
+> +   OpenSBI ``fw_payload.bin`` with the U-Boot payload
+> +2. a FAT partition holding ``u-boot.itb`` (SPL variant only), the kernel
+> +   image, the device tree and an ``extlinux/extlinux.conf`` for the standard
+> +   boot flow
+> +3. the root file system
+> +
+> +For example:
+> +
+> +.. code-block:: bash
+> +
+> +    sgdisk --clear \
+> +        --new=1:2048:4095 --change-name=1:spl \
+> +        --new=2:4096:69631 --typecode=2:0700 --change-name=2:boot \
+> +        --new=3:69632:0 --typecode=3:8300 --change-name=3:rootfs \
+> +        /dev/sdX
+> +    dd if=spl/u-boot-spl.bin of=/dev/sdX1
+> +    mkfs.vfat /dev/sdX2
+> +    mount /dev/sdX2 /mnt
+> +    cp u-boot.itb Image cv64a6-genesys2.dtb /mnt
+> +    mkdir -p /mnt/extlinux
+> +
+> +With the following ``/mnt/extlinux/extlinux.conf``::
+> +
+> +    label linux
+> +        kernel /Image
+> +        fdt /cv64a6-genesys2.dtb
+> +        append root=/dev/mmcblk0p3 rootwait console=ttyS0,115200
 
---=20
-Tom
+I personally prefer to describe only board-specific stuff in the
+board-level documentation, and how to boot the kernel seems common among
+U-Boot ports to me. Please consider removing the kernel booting
+related stuff.
 
---pl3MEBHbp2sSOakt
-Content-Type: application/pgp-signature; name="signature.asc"
+> +Booting
+> +-------
+> +
+> +Connect to the Genesys 2 UART at 115200 baud and power on the board. The SPL
+> +loads ``u-boot.itb`` and runs OpenSBI, which does not print its banner
+> +unless ``CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS``
 
------BEGIN PGP SIGNATURE-----
+This is described in the help text of CONFIG_SPL_OPENSBI_SCRATCH_OPTIONS,
+so it seems a little redundant to mention it here, too.
 
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayq6tQAKCRAr4qD1Cr/k
-CkvpAQDAMmR6eye9OIZB1RHx1nnQlxGGIhNuMgpR4P+J+KGmswD/Tl4g8TW7xIUd
-cQ81k/ddqTjDIkTfbHO8bBzno/8Q+gk=
-=xXUN
------END PGP SIGNATURE-----
+> is changed. U-Boot proper then
+> +runs the default boot command, ``bootflow scan``: standard boot finds
+> +``extlinux/extlinux.conf`` on the FAT partition and boots Linux::
 
---pl3MEBHbp2sSOakt--
+-- 
+Thanks,
+Yao Zi
+
+Meow-mrrp-mrow, I'm a cat.
