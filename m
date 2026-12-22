@@ -1,125 +1,137 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81E5606A31A
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 05:58:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF31F606A31A
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 05:58:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=p0iqJidD;
-	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qUQM1Eyf
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GhxmhBGn;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=fH/hn6ze
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AF3A540396;
-	Tue, 22 Dec 2026 05:58:34 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B385A60808;
+	Tue, 22 Dec 2026 05:58:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eJH3hynFYZBZ; Tue, 22 Dec 2026 05:58:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org AD12B403AE
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797919113;
-	b=n4OOoqzxRTlQ2eoCYarsvYjGRQwDrgKa0K8RohLxFkPmgIltRpQxAUjw263DhCU4y3q/
-	 0uabvUcuGrGx0npKyWGADq1ICElkmJkFc+yvxxsc4k1f0z/Ev4uQfnlKZaKtR7ovaMRbU
-	 vBKM+ZGGRrRMa5Cdhiwf6E9lo2qOIIT5PoVb7PO6R8gLPyripPmY3CX/vJqq298iWEF30
-	 I7u+nL5qThsj4vUR7R+tqSTQoxLBEhj/bZuXuo8d8IWytSIxYXzTH43WyolSIt03LWlCN
-	 wTRiv9/2s7Togacgm1lrWzbXrUXvf8xw10KJkYOnbxXzxNq3FZlNuM17uynEbak41jw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id sv0oelTPyb0k; Tue, 22 Dec 2026 05:58:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 170F5607C5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797919118;
+	b=SQKZvYUhYgT/czdu4i6I69LQ1VrtaLcCMzf7zMTZaUn18nv3pO2rqI6bThwX7AisTKO0
+	 1X6LmyIodv03H+QZ1U8l8A9DVvwc0vj4oInxFxJhTCkOfE0lMwZYJhSPyvTe4Z0K/SujX
+	 kp1+JXrXObS3K604wWY6wSYRNNXdeGQhzMswlwvJ/QRlBSkrd1ZACfrl9iX4X0Jy/tE5M
+	 5FeM45E21DPLmkjK8boCAyDM5xeQtfayAF9R8SCbmBHh+hNQ9z55eoWzCteLe1EylJQGw
+	 GQagpRs7z3Xc1kPZhhGMdY4wlM8+LiL8jsurTE0rhy34JL/QTIAPOLbVi8AKLOgJoZw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797919113;
+	c=relaxed/relaxed; t=1797919118;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:In-Reply-To:
-	 References:Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=VHIsEPsX6o6qodyVTDua6MsprzH1TCBsWb1O9wUlpwA=;
-	b=qewHQXxwNq2Wza/R57AED45GUc7YJhxIBmuSy4fQnGYQ9LlCdpTN/PhHKFtiuIutpmMp
-	 UMJQelPwmNs0qbRAITxf1zXJwbbAC+/xMZB++5IKOLVUQZ/9LIZwEgXze0CQJGXYz9UWq
-	 3X+E/j6ZI7NfKmvlC05coDe9snuVA/9sjmT+KJfS56CpboC+U2fb/W+xXVautCnBZG4e2
-	 YJ5a4gZ6TWa1s5cF04K0Ofuj+cQJOxYALQ94bgbSIIljMWynZFWftV34sHXfKUT/x4Paw
-	 n1wqL9ZtX3s8z1HOeZiGmsJ0UKULoWVHsXxhQ1J4e+b3rmbuZOlaboWEbj6AcRXlA6A==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qUQM1Eyf;
+	 DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=3unDyPFAuzYSaVaUn1qLgRv+m0G7bi0p63itpesHF/Q=;
+	b=PWwEd5oXpROH1NXY33CALWSOEgzgd9JMTBfPvpYr4uASVZAK0o79wO+SW/8CP/jC7OYv
+	 wRniWA6Yy19DG8JGOGh7EtA7urceE6j90NEPTRRu8ao3DI9h4lEgwT+2Vi1dCqVtQIm4Q
+	 EZp7BIcROSHkZsH0y5LklkDKR6fV597v4U+pzPEv19MTKLd27N6TPB0IeENSMN5+4uRZB
+	 quAto1q4fa8hkOoSIAXUc+WcicJYqrMQbA0HmMODIHHcxEElIvydjZuovInuGer5TXUNU
+	 FgkcvAWiwyBeu6vGMd/9+Uf90W/5eU1YraOMtcwrrehXU9wmWZuLMEP62H6u6su8+GA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797919113;
-	bh=VHIsEPsX6o6qodyVTDua6MsprzH1TCBsWb1O9wUlpwA=;
-	h=Date:To:From:Cc:Subject:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=p0iqJidDtBo/OjbvjPj27l+JsotSuhhweTEseX6f5pM6QdKWN3N6PNIO+P2D3NB+9
-	 0KmUDUd0kaIhOUEcKhZ8+cgt9wOKPYql+BhZ/SDRV8eD7VgDroH/BARrn3hfGTVHOr
-	 VVLdfhkC2Za6nMb710Yte7X31bSsC0m/o6Ghmkyy4CzzLBLf+lV/2zThEVEQIQCMyQ
-	 8QVOueVjFIhmKm/YrObMJgJz4ysDQkcTznY+e1AE4Ed9if2bdNYT2t907rGxFRMrYi
-	 sz/hPkyXtrgkhlcY26YvNXerXSU1gWd1HGmsAnS4FlBgkm40M8pNnGJT+Q4RvyryOV
-	 1SXXHT5je+GNg==
+	d=lists.u-boot-project.org; s=default; t=1797919118;
+	bh=3unDyPFAuzYSaVaUn1qLgRv+m0G7bi0p63itpesHF/Q=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=GhxmhBGnBZTZKFSRzmWmYx0z1dsNbSc/fqh+G7bZGNgJbNK0fChXvJ6ewbXKTS1x6
+	 CdC5m3eQ/5tqqyeFts8SyzBmL9vVqOLW2BSNOP3NN7JgWmkXiLFAp67SfIzd2xEHYu
+	 4lNjODWStI0ywFI2BgKSYNZjqOLO0D7I/pt/m3/rttC37JkHD4ltmzjWT0VGkndwaI
+	 zLIHfqol77/fp3diw6OoMlCmi+QQD0ahvT+pO5jKo8I96fjUZT8Mpl3yu/pSzBr+ND
+	 GsUqceuFh2fxp3dBbjEZ7Oo8YsImQxOsgVnM3Lu8PxwEsWm42kIT+VphnGGBMWdIoU
+	 l1CvDPqHwqDsg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AD12B403AE;
-	Tue, 22 Dec 2026 05:58:33 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id B96253DB
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 21:40:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 170F5607C5;
+	Tue, 22 Dec 2026 05:58:38 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 60C076C
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 01:57:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 9F7C140519
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 21:40:17 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 428F74055E
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 01:57:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 7RCDiqiniH0C for <u-boot@lists.u-boot-project.org>;
- Mon, 21 Dec 2026 21:40:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 88E8A4050C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.9.206.169
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=85.9.206.169;
- helo=mail-05.mail-europe.com; envelope-from=petr.hodina@protonmail.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=protonmail.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=protonmail.com header.i=@protonmail.com
- header.a=rsa-sha256 header.s=protonmail3 header.b=qUQM1Eyf
-Received: from mail-05.mail-europe.com (mail-05.mail-europe.com [85.9.206.169])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 88E8A4050C
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 21:40:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
- s=protonmail3; t=1797889207; x=1798148407;
- bh=VHIsEPsX6o6qodyVTDua6MsprzH1TCBsWb1O9wUlpwA=;
- h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
- Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
- Message-ID:BIMI-Selector;
- b=qUQM1EyfiX0VmX29ZOhb7uMLoa3Ai2CVrYP3JgGtkVV3r4uOGD7y4uMz8hSzE9SHf
- LH8Jqhv/1/+2UW8Tibte5D9Pl7IJoXQ9vDQGJu/9I24Cx7soSu7mhzY4tY/EiF61Dl
- EvTgqN4pK8uCiQCryXI+p8fTUZtauZ+Xt7jW31l6gLnUHwDrTUjRjL4V9d+0oGLD6A
- SntKKM2maCLqxLZlUbZDyRXbUK0ST4LCtNHSraxhzYO9zP+EVCTfjki6sJnDOc0LGq
- XdvuMSo3RFsJqJNiL5E4YssfJLzkb7qOzYxeVW3RamX3XJ4zIvRbp6HpxLfPCUBHJd
- wXJAdGXzUF5Mg==
-Date: Mon, 21 Dec 2026 21:40:01 +0000
-To: Heinrich Schuchardt <xypron.glpk@gmx.de>
-From: phodina <petr.hodina@protonmail.com>
-Cc: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>,
- u-boot@lists.u-boot-project.org, Anatolij Gustschin <ag.dev.uboot@gmail.com>,
- Tom Rini <trini@konsulko.com>,
- Igor Belwon <igor.belwon@mentallysanemainliners.org>,
- Aelin Reidel <aelin@mainlining.org>, Luca Weiss <luca.weiss@fairphone.com>,
- Simon Glass <sjg@chromium.org>, Quentin Schulz <quentin.schulz@cherry.de>,
- David Heidelberg <david@ixit.cz>, Petr Pavlata <petr@acrux.cz>,
- David Lechner <dlechner@baylibre.com>, Julien Stephan <jstephan@baylibre.com>,
- Johan Jonker <jbx6244@gmail.com>, Shahriyar Jalayeri <shahriyar@byteray.co.uk>,
- Aristo Chen <aristo.chen@canonical.com>, Daniel Golle <daniel@makrotopia.org>,
- Casey Connolly <casey.connolly@linaro.org>
-Subject: Re: [PATCH v2 0/4] video: make the alpha byte of 32-bit pixels
- configurable
-Message-ID: <wVTLAgfz11ac4aNulsZJCTUANb0B5Nucw03Dtbtpd_6wBxV3wOihnez-g60lmGmooBbFkK3acVBXBiQqxHc_Kx3a-ivfxFiiar3i-a5xrIw=@protonmail.com>
-In-Reply-To: <28579315-C9F0-4BCE-ACFF-6E95505FC91F@gmx.de>
-References: <20261219-b4-simplefb-a8r8g8b8-v2-0-6d209b8ae432@protonmail.com>
- <28579315-C9F0-4BCE-ACFF-6E95505FC91F@gmx.de>
-Feedback-ID: 23468634:user:proton
-X-Pm-Message-ID: 33241b4716e6cfcdf408dcb475869cffae21bc1f
+ id REMMGcx2MdeA for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 01:57:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 17FE940545
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=54.204.34.130
+Received-SPF: Pass (sender SPF authorized) identity=helo;
+ client-ip=54.204.34.130; helo=smtpbguseast2.qq.com;
+ envelope-from=goumin@linux.spacemit.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=none (p=none dis=none)
+ header.from=linux.spacemit.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=linux.spacemit.com header.i=@linux.spacemit.com
+ header.a=rsa-sha256 header.s=mxsw2412 header.b=fH/hn6ze
+Received: from smtpbguseast2.qq.com (smtpbguseast2.qq.com [54.204.34.130])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 17FE940545
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 01:57:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+ s=mxsw2412; t=1797904558;
+ bh=3unDyPFAuzYSaVaUn1qLgRv+m0G7bi0p63itpesHF/Q=;
+ h=From:To:Subject:Date:Message-ID:MIME-Version;
+ b=fH/hn6zesyjVO3h5Dx4W15yCVDwHfdj8lHOir9ib4P7Gj0a8KbgLDDv9rYUpEvFT9
+ hG4yi32AHc7RswsXh/Vg7ZHFEpB1O2PVU0WODKMp+vgMfbg7cYlcK4eDexn+/HEQax
+ t2lVv+BtHJIlaTYz7V/8UK+z0mVG06T+OnUW8jnc=
+X-QQ-mid: esmtpsz20t1797904556t86c90c77
+X-QQ-Originating-IP: WKaFBw+X2Xo/QxMGjlF8WkNGg3PAxpVzmPT5nDU/cuI=
+Received: from work.tailfc8e48.ts.net ( [8.209.212.3])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Tue, 22 Dec 2026 09:55:52 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2723577273256745104
+EX-QQ-RecipientCnt: 10
+From: Gou Min <goumin@linux.spacemit.com>
+To: u-boot@lists.u-boot-project.org, u-boot-spacemit@groups.io,
+ Yixun Lan <dlan@kernel.org>, Lukasz Majewski <lukma@nabladev.com>,
+ Tom Rini <trini@konsulko.com>
+Cc: E Shattow <e@freeshell.de>, Julien Stephan <jstephan@baylibre.com>,
+ Junhui Liu <junhui.liu@pigmoral.tech>, Guodong Xu <guodong.xu@linux.dev>,
+ Gou Min <goumin@linux.spacemit.com>
+Subject: [PATCH] clk: spacemit: k3: follow the CPU cluster PLL muxes
+Date: Tue, 22 Dec 2026 09:55:52 +0800
+Message-ID: <7EEB01335DEE4EFD+20261222015552.3099937-1-goumin@linux.spacemit.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz4b-0
+X-QQ-XMAILINFO: NQk2FWCFoNX4Kvog6g5JHSSB9+yu5zZ0ZO2WThjzN812yNHOmzxbYQEj
+ vXpvoo3kxAUhLYcUhacgztyogDmYpVG3NHFL9/r7nJ/mKzFcpZK4Po6M6HwzgLCOi16UDVQ
+ HPBOkpdwQTdjTl8cUHkrYGKrkMN3m2wq7RqZ20fBK1yzG+Ht4wBFXUj1Lb/uttKVwlEc9hm
+ YX5t3Uod4DLC6VzNvjaEOi9dlcDCShGWNkCZ6jidVI3INYKgntl47j6jPHrW7D80tfFlpDF
+ AkyxefPzm7V5I2sioIwtdTrN/hVW27JugZPlRr+CkCLKH+Rped9lD/Z8Q8RVlqb0bdEUGRk
+ 3SQaWwRl4oHbitaL67LaIKP5yBGzmJ9OCAP1UAqfC1fnP4XfDNMucjt5qiPovSyD5m9/3eO
+ 3207VWKkvwuUaDGwIWGC2FuiIvoBemfISVL3nmHK9a+vwC0a5hocTWAy6uhBXDmoh5p+lMf
+ a49nDvg3n9PuLQe0fsy0nqYjBzL7dU9YGysstk4CEiv3XJmEt+48BEqAXgES9Y3ah0g1/+F
+ Rjkd/thJ2eYAeuApqx5Bkvjl9xv2HPkvOr411tTKUrFVJfx7YJ8WSWVMTTrzf6p7usCvXLl
+ /LIfQu9g+IJg93hhuSGTpbIYTvBJ47q/trmsDrAo0g7F7myceSNwKRUVdg1hZ1PcfCLg3gq
+ xKqfZXyQSDW8ASjk22oZgqD+vzKZ6HU/sMy8dLYsKGk6hMtV4UEACLNbEjXDJmvMgsq8VX3
+ +xcTwiVqrxJun0SxeUA+e2oRNzGB3lkC4FivVoAV1g2BPv749zJn6M2a++agDphnCB4B2/v
+ pP/DkEIb0lJFC0cwdPCoeB3Ou8WDF5WPkBrvhfd5sZoiOB0GpHvY6NxuQVmar8uvsgAP8WZ
+ FF4ZrnlvoMmaKVNGb/pycxoWhxn8FdzgH7O5rVa0dsgnQj1T4+ELLdeHJQ9hnQvqBWJFCVk
+ IcO8gR83oTL++aEPhSB1c3sdDpfkKQKFoIdGIxhRuaHq9HNNGoLj5Uw18dhVY4vPmSsvnsL
+ nLZuZ7CQXqp5tEapIF+6u9jBdpXttZJegft+wZtKp/SU0ZyvmDHHdpy9ucGQWMfb8cJcsmU
+ 0NP6gOl2TSU
+X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-RECHKSPAM: 0
 X-Mailman-Approved-At: Tue, 22 Dec 2026 05:58:32 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -130,97 +142,110 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 20th, 2026 at 8:52 PM, Heinrich Schuchardt <xypron.glpk=
-@gmx.de> wrote:
+When the core clock selector is 7, bit 13 of APMU_CPU_C1_CLK_CTRL and
+APMU_CPU_C3_CLK_CTRL selects the full-rate PLL source. Cluster 1 can
+share PLL3 with Cluster 0 instead of using PLL4, and Cluster 3 can
+share PLL5 with Cluster 2 instead of using PLL8.
 
-> Am 19. Dezember 2026 13:49:04 MEZ schrieb Petr Hodina via B4 Relay <devnu=
-ll+petr.hodina.protonmail.com@kernel.org>:
-> >A simple-framebuffer node with format "a8r8g8b8" such as the one on the
-> >Xiaomi Redmi Note 8 Pro (begonia) stays black as U-Boot leaves the alpha
-> >byte zero and the display hardware blends the layer as fully transparent=
-.
-> >
-> >Add CONFIG_VIDEO_ALPHA to set that byte. It defaults to 0 so affected
-> >boards need to set it to 0xff.
->=20
-> Why do we need a default of 0x00 and a configuration switch?
->=20
-> Are there boards that would fail with 0xFF for alpha?
->=20
-> Best regards
->=20
-> Heinrich
+Ignoring bit 13 makes the clock framework treat the active parent as
+PLL4/PLL8 and attempt to enable an unused PLL during APMU probe, where
+a lock timeout prevents dependent clocks from probing and leaves the
+core clocks with the wrong parent rate.
 
-This addresses the issue Simon Glass brought up during the review as it
-modifies the existing format.
+Model both 1-bit muxes with driver-internal IDs outside the DT binding
+ranges and register them before their consumers so boot clock
+references stay on the active parents without modifying upstream DT
+binding headers.
 
+Fixes: efe62df16050 ("clk: spacemit: k3: add the clock tree")
+Signed-off-by: Gou Min <goumin@linux.spacemit.com>
+---
+Tested:
+- Build verified with zero warnings on spacemit_k3_defconfig and
+  spacemit_k1_defconfig against spacemit/for-next (c0f03fd508d).
+- Verified on SpacemiT K3 Pico-ITX via RAM boot `clk dump`:
+  cpu_c1_core_clk parents on cpu_c1_pll_src -> pll3_d1 and
+  cpu_c3_core_clk parents on cpu_c3_pll_src -> pll5_d1, with pll4
+  and pll8 enable counts dropping from 1 to 0.
 
-> This is also a behaviour change for any existing user that specifies
-> a8r8g8b8 in a simplefb node - the alpha byte now gets 0xff rather than
-> 0. Worth calling out, since on hardware where the simplefb window is
-> composited with real alpha, previous versions would have rendered
-> fully transparent.
+ drivers/clk/spacemit/clk-k3.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
 
-Therefore the config option CONFIG_VIDEO_ALPHA keeps the original value
-and devices such as the Xiaomi Poco F3 NFC (codename begonia) and others
-set the 0xff value.
+diff --git a/drivers/clk/spacemit/clk-k3.c b/drivers/clk/spacemit/clk-k3.c
+index 5f6e5294b02..a3dadbf2d74 100644
+--- a/drivers/clk/spacemit/clk-k3.c
++++ b/drivers/clk/spacemit/clk-k3.c
+@@ -26,6 +26,12 @@
+ #define K3_APMU_ID		900
+ #define K3_DCIU_ID		1200
+ 
++/* Internal clocks, outside the per-region DT ID ranges */
++enum {
++	K3_CPU_C1_PLL_SRC = 1500,
++	K3_CPU_C3_PLL_SRC,
++};
++
+ struct spacemit_ccu_data {
+ 	struct clk **clks;
+ 	size_t num;
+@@ -867,8 +873,17 @@ CCU_MUX_DIV_FC_DEFINE(CLK_APMU_CPU_C0_CORE, cpu_c0_core_clk, cpu_c0_core_clk, cp
+ 		      APMU_CPU_C0_CLK_CTRL, APMU_CPU_C0_CLK_CTRL, 3, 3, BIT(12),
+ 		      0, 3, CLK_IS_CRITICAL);
+ 
++static const char * const cpu_c1_pll_src_parents[] = {
++	"pll4_d1", "pll3_d1",
++};
++
++CCU_MUX_DEFINE(K3_CPU_C1_PLL_SRC, cpu_c1_pll_src, cpu_c1_pll_src,
++	       cpu_c1_pll_src_parents, ARRAY_SIZE(cpu_c1_pll_src_parents),
++	       APMU_CPU_C1_CLK_CTRL, 13, 1, 0);
++
+ static const char * const cpu_c1_clk_parents[] = {
+-	"pll1_d3_819p2", "pll1_d5_491p52", "pll1_d4_614p4", "pll2_d3", "pll4_d2", "pll1_d2_1228p8", "pll2_d2", "pll4_d1",
++	"pll1_d3_819p2", "pll1_d5_491p52", "pll1_d4_614p4", "pll2_d3",
++	"pll4_d2", "pll1_d2_1228p8", "pll2_d2", "cpu_c1_pll_src",
+ };
+ CCU_MUX_DIV_FC_DEFINE(CLK_APMU_CPU_C1_CORE, cpu_c1_core_clk, cpu_c1_core_clk, cpu_c1_clk_parents, ARRAY_SIZE(cpu_c1_clk_parents),
+ 		      APMU_CPU_C1_CLK_CTRL, APMU_CPU_C1_CLK_CTRL, 3, 3, BIT(12),
+@@ -881,8 +896,17 @@ CCU_MUX_DIV_FC_DEFINE(CLK_APMU_CPU_C2_CORE, cpu_c2_core_clk, cpu_c2_core_clk, cp
+ 		      APMU_CPU_C2_CLK_CTRL, APMU_CPU_C2_CLK_CTRL, 3, 3, BIT(12),
+ 		      0, 3, CLK_IS_CRITICAL);
+ 
++static const char * const cpu_c3_pll_src_parents[] = {
++	"pll8_d1", "pll5_d1",
++};
++
++CCU_MUX_DEFINE(K3_CPU_C3_PLL_SRC, cpu_c3_pll_src, cpu_c3_pll_src,
++	       cpu_c3_pll_src_parents, ARRAY_SIZE(cpu_c3_pll_src_parents),
++	       APMU_CPU_C3_CLK_CTRL, 13, 1, 0);
++
+ static const char * const cpu_c3_clk_parents[] = {
+-	"pll1_d3_819p2", "pll1_d5_491p52", "pll1_d4_614p4", "pll2_d3", "pll8_d2", "pll1_d2_1228p8", "pll2_d2", "pll8_d1",
++	"pll1_d3_819p2", "pll1_d5_491p52", "pll1_d4_614p4", "pll2_d3",
++	"pll8_d2", "pll1_d2_1228p8", "pll2_d2", "cpu_c3_pll_src",
+ };
+ CCU_MUX_DIV_FC_DEFINE(CLK_APMU_CPU_C3_CORE, cpu_c3_core_clk, cpu_c3_core_clk, cpu_c3_clk_parents, ARRAY_SIZE(cpu_c3_clk_parents),
+ 		      APMU_CPU_C3_CLK_CTRL, APMU_CPU_C3_CLK_CTRL, 3, 3, BIT(12),
+@@ -1552,8 +1576,10 @@ static struct clk *k3_ccu_apmu_clks[] = {
+ 	&axi_clk.common.clk,
+ 	&cci550_clk.common.clk,
+ 	&cpu_c0_core_clk.common.clk,
++	&cpu_c1_pll_src.common.clk,
+ 	&cpu_c1_core_clk.common.clk,
+ 	&cpu_c2_core_clk.common.clk,
++	&cpu_c3_pll_src.common.clk,
+ 	&cpu_c3_core_clk.common.clk,
+ 	&ccic2phy_clk.common.clk,
+ 	&ccic3phy_clk.common.clk,
 
->=20
-> >
-> >Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
-> >---
-> >Changes in v2:
-> >- Drop VIDEO_A8R8G8B8 and the simplefb.c change
-> >- Add CONFIG_VIDEO_ALPHA, default 0, for console colours and bitmaps
-> >- Fix TrueType text with a non-zero alpha byte
-> >- Replace the comma-operator ternary in video_bmp.c
-> >- Add tests for bitmaps and TrueType text on a 32bpp display
-> >- Link to v1: https://patch.msgid.link/20261017-b4-simplefb-a8r8g8b8-v1-=
-1-ce7e80682a5c@protonmail.com
-> >
-> >To: u-boot@lists.u-boot-project.org
-> >Cc: Anatolij Gustschin <ag.dev.uboot@gmail.com>
-> >Cc: Tom Rini <trini@konsulko.com>
-> >Cc: Petr Hodina <petr.hodina@protonmail.com>
-> >Cc: David Lechner <dlechner@baylibre.com>
-> >Cc: Julien Stephan <jstephan@baylibre.com>
-> >Cc: Johan Jonker <jbx6244@gmail.com>
-> >Cc: Shahriyar Jalayeri <shahriyar@byteray.co.uk>
-> >Cc: Aristo Chen <aristo.chen@canonical.com>
-> >Cc: Daniel Golle <daniel@makrotopia.org>
-> >Cc: Casey Connolly <casey.connolly@linaro.org>
-> >
-> >---
-> >Petr Hodina (4):
-> >      video: truetype: ignore the alpha byte of 32-bit colours
-> >      video: make the alpha byte of 32-bit pixels configurable
-> >      test: dm: video: check the alpha byte of bitmaps
-> >      test: dm: video: check TrueType text on a 32bpp display
-> >
-> > configs/sandbox_defconfig        |   1 +
-> > drivers/video/Kconfig            |  12 +++
-> > drivers/video/console_truetype.c |  32 +++++--
-> > drivers/video/video-uclass.c     |   4 +-
-> > drivers/video/video_bmp.c        |  11 ++-
-> > test/dm/video.c                  | 188 ++++++++++++++++++++++++++++++++=
-+++++--
-> > 6 files changed, 233 insertions(+), 15 deletions(-)
-> >---
-> >base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
-> >change-id: 20261016-b4-simplefb-a8r8g8b8-2dc70be64fcb
-> >
-> >Best regards,
-> >--
-> >Petr Hodina <petr.hodina@protonmail.com>
-> >
-> >
->=20
-> 
+base-commit: c0f03fd508da7390e325be0b61816c4ab8e21f0f
+-- 
+2.34.1
+
