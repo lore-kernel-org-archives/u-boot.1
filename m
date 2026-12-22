@@ -2,165 +2,207 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 113F5606A687
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 07:24:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEF8A606A31A
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 07:26:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Ox6/jyW+;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=HKz7G/BG
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=c03TB3V2;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=FnfuSRQ1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YGcRldAW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D1F9D80D80;
-	Tue, 22 Dec 2026 07:24:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B0526809EB;
+	Tue, 22 Dec 2026 07:26:02 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OpW-Tp5EW7m1; Tue, 22 Dec 2026 07:24:12 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org E4F1F80C88
+ id OVv_6JhWgwFl; Tue, 22 Dec 2026 07:26:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org D5982809F6
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797924252;
-	b=UjaWLZEA9iZO/tBsFGTtLNbtGMf/yZpkbQCcoVeg7P2wfXS8e90xp92woU1j2vsvd6Lm
-	 BwcpNaibRRSov2jqWeCYYTIzBq5w8SqwYaLEhXJVOnczzyLz68cG5QikYRYpxjygnCW3/
-	 DL2I3pK9z1Tg7yW5OhckSMEbl8mPR4M79AQuNQlM/6n5ehqurMXhkuhpEKNUxT9uqT24V
-	 9E56Zt9G32UyseZwfbdWFE/GQorW/4WVdx/QI1gUB4DRQ1gUH30ogNE8ExUmnr1JGE2dn
-	 agRyxShk59+jDEPXHmEpBqsn46weS/3+JSCl5ZS9qSMkq7Zd/c0r02EjIwT6V+4DXMA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797924362;
+	b=IIQw/56axQ+w6pVT2GZVSLK7/r68JuADTlsezFIJ7GiCn/udoiyClc4xX3gwu/slOGlG
+	 PzZxYCkxpKfbn/XNMlY4k9691/9LB4Xio1sV621grCZ/5xHeOR8B/X5SxNpjLxhypiIpW
+	 S8Xi2r3vLuTn98HHAWsKBBwXBRXiKEmqy9LtnzTIUc1+36tsWTA3SJrfxoFwMgUiJVLze
+	 OilHOnzp/+MvU5sgWlH+SfEKsisUGzkTJY35sr85Cg9skEzALwv6WtahoU1lEBUJDiwiH
+	 YkkBH+awiakHzJrrK8QxdR7EgHzwSLcp3GpdnbIzTtcieHsmeK2/GcJa2MJYBF6bX3w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797924252;
+	c=relaxed/relaxed; t=1797924362;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 DKIM-Signature:Received:Received:DKIM-Signature:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=K7QzA31mPY3Clh5mMBmc8OBF5y+Bb80/50oL7Qsefq8=;
-	b=WIFQKZKZ661PzLkodApQ8PeJxN+EPzyxgL52BQlOU38Tjnb+TfuhftGtILSWw3jaftqB
-	 iLHpxuyIbSEh37RjdRJi9oyVhIug59XfmRHVxSO76UjqM13ZtpmYCLdJvwJ17YTLubfA/
-	 jzJ0SwNcQr3fmtOqYO653AxZ3gTy2zwPjFZDolf2Zanb8m1kueUUXlWX3NXwzvYapZ3pQ
-	 mEDNu9fX84om6orVmXa5QSHNh1vdJ7hIoN2P4EPN1syQ4e9YsH97iuSxYUc6gZS4ULYnI
-	 lI8ynV6xTDWV6l8RQBx5+QWk0nlcLw4rL74H88r/dp3IKk+uy08FU2hpemsNXJ/9kug==
+	bh=tnOM2+/gPvmFdEpPer9yVPnDViZldqoZhWYdA/Tc3vg=;
+	b=hIoAlhj8qasjT5tCn4Y2YU9CUEeiKjZnlXzWgEi8q3cg03rzGQQKcQQQ140lJ4yKEBKW
+	 +h3e8+JSPwpcLMX5hReY4TTqSLI8jnYLgNjmeojEwdaHBpPwGLSCU/QeuO53vCCYx5C2I
+	 0vCRU2Q3tJoRaFfiRwqYXLkT40RcNJyFxr1LFmDuLIDJuQOBaAyoFAQpWNX5Ier3ueItu
+	 zjyH2RQp7+WkFphrGC7D2jAa9zPafSB9yuzVpTyeGthxK/lN6Ggc2p9EXFyu5WFpSyL9n
+	 azU2d9lTu+BCwJeiWxlF0vjMuHzLW+vCCfUXWoS4oxRnsi2oVH62PZ6RCX4gtPFRi6g==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797924252;
-	bh=K7QzA31mPY3Clh5mMBmc8OBF5y+Bb80/50oL7Qsefq8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=Ox6/jyW+1Ckl3mFJ6mMWZP4VfGRmVm7MFJDy7nh7hn9ebcz84OMoXJxwlAUwNfExG
-	 i5Tr6GyZOn15SD0Qd51URIORn3e55La8dUcjyXN8J72SaPmWsICyvhD7gGdOn06mQz
-	 zoRF3PGpygAftrgMKZ039Vlp0XnKdJl7hLrAURlJfNo5klJE/lC5hyc6i2CNSA+syd
-	 aDZVK+5LR6c/mzW52p7sUqIH9ApXFz3xWnIucMX26WF7JrkyAlRrJXyz7fg+GfC4VE
-	 vtkasNqUGcftOmNHrhOUEGqnRHiMVe6ZWvUHLMFRNN8FG3h4KRVsUl06SgDZG5Xcev
-	 MhsYHDDwRAwEw==
+	d=lists.u-boot-project.org; s=default; t=1797924362;
+	bh=tnOM2+/gPvmFdEpPer9yVPnDViZldqoZhWYdA/Tc3vg=;
+	h=From:To:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=c03TB3V2lcJIa98TzD9c6RUMTCPZ8vHJo9EhjpJQ2GTV0k+69BNu8dDkiO25QxHme
+	 xqmFQBUh+oT6wkbEDMvyU7UbQyoJIRBLpQF+zcRGM6pqVxSFIDpDpS0BNHeacghW4P
+	 LDkHXhKHZF3fJ9ntXRyDMjp3U0hfoO1o2On/stxSRgjNbDI2/PLmUQyMwMgOCjM59p
+	 UfoZMW8FheWBdLJRcmkPzK61OGLn+NP1pUklxu6wEchJIES5OfmCl5Maio/wiC55uU
+	 nuS2Lak0BCuzQAicGtl82P96aZxvurkpQsU56wQn5ij2qSXFpUYTnGmtBKD02gpxoV
+	 ETEGRfcbpgLWQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E4F1F80C88;
-	Tue, 22 Dec 2026 07:24:11 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id A75A31A6
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:24:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id D5982809F6;
+	Tue, 22 Dec 2026 07:26:01 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2B35E3DB
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:00 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8CD7140526
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:24:09 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 1CDB0401C7
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:00 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id y_wH9KkBqccw for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 07:24:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A5FC34051A
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=185.125.188.123
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
- helo=smtp-relay-internal-1.canonical.com;
- envelope-from=heinrich.schuchardt@canonical.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=reject dis=none)
- header.from=canonical.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (4096-bit key,
- unprotected) header.d=canonical.com header.i=@canonical.com
- header.a=rsa-sha256 header.s=20251003 header.b=HKz7G/BG
-Received: from smtp-relay-internal-1.canonical.com
- (smtp-relay-internal-1.canonical.com [185.125.188.123])
- by smtp4.osuosl.org (Postfix) with ESMTPS id A5FC34051A
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:24:07 +0000 (UTC)
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
- (No client certificate requested)
- by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 07FD740374
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:24:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
- s=20251003; t=1797924245;
- bh=K7QzA31mPY3Clh5mMBmc8OBF5y+Bb80/50oL7Qsefq8=;
- h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
- In-Reply-To:Content-Type;
- b=HKz7G/BG+6XZhd16b8Bc93MtggRI/ILS6AILvFkjt9j1WJMMbZxW+GMp03+FBfMki
- lc69ksF1+6SnD2UklL204oLXJsaz0/bgVEQ3yWhUrlmjqiTN86SYYC+WTzhlBgbWiK
- 2grr5VsVCqDVjR1rebNB/DnS3o/qWWIZDDBAQdsEsbg4RKJiFRa7VK2Rk2lBcsuqnG
- nAMENwGkzjRWwyFl87MomRG02HI13uY3qdScPe6WiDprJQmEmJLWBnaXn5PppiB1Dq
- MjUAlqgUJpBjLgngfrYSUcGM/Q83DG3PrFP7WTGnqrS8Cu7G9BUW+szk3K9SFetLH/
- IzjH1nC+F7gedcM7Z2ZCoSdA/yFBZJHKEpQ92M44N/mpNwysBUGUlZw5HIzZsyT6so
- oqnMSBzXzJtQhf7tJJclQ3TROEIEcmL8CwtJMMvu7YBGvGZ6vTg8yoK38vMLCP2Qor
- mv16zMk3dxv0IzZmLlLZoQ69an6NTk0NAUR3y72tw3QKjtRu8JDbbZa6F4QwApjLtP
- Kp+yoseGw+vNZj84SFQt4GuQTXPXbuE8rnBs7TDeiGT8enlkRT5aBAa0lTfG+xXLg9
- YsIKqNKwynv4DmkuJEW+Ywvh/WitLPuDErWTnG070JAiKU7P5M/pkucTA7XdkjBrZD
- u0RM5XOlNHaXPnYwKYPc2vzY=
-Received: by mail-wr1-f71.google.com with SMTP id
- ffacd0b85a97d-4cdb04d7ecaso295545f8f.1
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 23:24:05 -0800 (PST)
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id GJ7VrpTKjbMf for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 07:25:59 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org B02D240111
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=205.220.180.131
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
+ helo=mx0b-0031df01.pphosted.com; envelope-from=aswin.murugan@oss.qualcomm.com;
+ receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=oss.qualcomm.com
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com
+ header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1
+ header.b=FnfuSRQ1; dkim=pass (2048-bit key,
+ unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
+ header.a=rsa-sha256 header.s=google header.b=YGcRldAW
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
+ [205.220.180.131])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id B02D240111
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:25:57 +0000 (UTC)
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+ by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
+ 6BM5V7I32818401
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:25:56 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+ content-transfer-encoding:date:from:message-id:mime-version
+ :subject:to; s=qcppdkim1; bh=tnOM2+/gPvmFdEpPer9yVPnDViZldqoZhWY
+ dA/Tc3vg=; b=FnfuSRQ1z+AjaOV+bGw+zyGitVPY7FwKQ7dOFVe8ekkVAw0V/08
+ O7Ans46AKcwbIbLNOs6xFrOI6V1FA1Az+HkwDityownPiaamwFB+PyevB0cC/67O
+ Cb7zJKDYMqEjG1UnIkJQexerYCDsg7JomB+puKD4dKHzZZUaGdd3MjWTw+reyDx4
+ 8WNkqn62WuKYoUGs0E6NJAZZJ/e8XjWWoG5cUxoUfjf0yMEL+Lr4/PVHQRwoMPI6
+ lAhDAsv8r0SAbGs4kSmryj0Kyulviuabxe8US391YOr3VtiwlsqpSQaMk/lIpxjV
+ Hbip52IUzohNQLw59tLvPIBd1UfwvJGdLzg==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com
+ [74.125.82.200])
+ by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq3gebt4q-1
+ (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:25:56 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id
+ 5a478bee46e88-38abcd4209eso866246eec.0
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 23:25:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=oss.qualcomm.com; s=google; t=1797924356; x=1798529156;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=tnOM2+/gPvmFdEpPer9yVPnDViZldqoZhWYdA/Tc3vg=;
+ b=YGcRldAWjDOLWlsrr8p4Ub2PiKV0bomPQBNgyW1v6ipNgAEYA+l/mxPjbQSn15Bxfz
+ nRmKjVcF9QRPPSajm0Jw8MR7t3NZtSwThxTQhrb5aJdb3frrpslmeNrSzZdjM65ieGJs
+ lXKQn/YQMNe9PhsXDWIRIQvUHvVCbmUGcZYC9wp5x/LdBdHimlD49zqWHRW52IVSBrpq
+ 4nvunGOiDb23ZK16AcBYLZqxt0veva3ni0QAHOmmpAHzk8/EBkmf9/eSszqilY+Jv3rB
+ Wc8YRwZjbYiqeq9BU4yB6Id0SMPi6YfsRqjHKfUodD7UMSe8j0drkCr2mVbrK/YVuOJ9
+ nLfg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797924244; x=1798529044;
- h=content-transfer-encoding:content-type:in-reply-to:from
- :content-language:references:cc:to:subject:user-agent:mime-version
- :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=K7QzA31mPY3Clh5mMBmc8OBF5y+Bb80/50oL7Qsefq8=;
- b=dh0Kgkv+wwFkjBp9itoLOTBMyvIHNnwA8ugKDhOqplRcFnR4Ys0heu0LgfTuBzmPVV
- 9EcAIjEzgrgxtBtE3AXIqCRdeCEArVzsLHaMQh4Odsc2LUP6jFTtNNDa+/72i++eY+5+
- a0p73DuDxX/+HwymIwh9FDynUv7lP/vRlJCkbxIquFJIJM/zOnkhpcQUpNNkJzVOO673
- ME4QrFJpLzfq61SqtloNiFsTfWKhKfB5Wv0IRsbszIqj1Z+oNsxZmpXe4i2OoMgZoeb8
- yc+rIGfBIAMBMD18FZfzuiTyt0qvgklLZcLndsNxoOAkF1X0jOoPERDdZJpm/f9UiAgL
- GqBg==
-X-Gm-Message-State: AB4q+uHABvdf89u1ZaDWwc/220CFrvR4EzZjMG8iXp8MHDHjJRKW1QXv
- RT7Bb/vlM32H8GPS+WI6+a0d12J+BRpNDJR7ESVBNsm749WACNY0rORJS/RJW2db6xr9xNH6+m0
- trEkXmIgEHBuCFNxwBiEEDj5I6ZMTkT89f7TpumvA52kzPZlrYmb2XJ1AaaZpVZ9wn5bymBoGcW
- pDSFPEEBQRZQ==
-X-Gm-Gg: AZFdTZeXcRCZCugWVWRL1L5dbuFgBKmnIginCzyQZU8c7JxEXROytEcurXJsrbNMqdf
- q1DHpy2Tfku4pEmqSUURGL5IsHcbMK7lk/TDNW0qEEp7sDb9oJxuZFQkTCQOxSgPCCQf+uUlYYa
- vKg1eBBZYcKVj+k55V73IczqoP899LeLlHhxbNeQ0WzWYX9/5pN7szIJIoGuR1PAv6eIWawt4Dl
- UJx/a/qI84zkkJinwt981ovTPqzEWrOzfT6bHf1cGdPbjUyTOzKuw4IHmC0U/yYxMG6SOdt0Jyg
- e0uYp93jdd2MReyxYOarqM1RdXw1j9WD9mQEmHnNBkusutrnHJkBGs4oblXpF04TinAdUVqjGBa
- 8+p4ODtuwfz6UStGt4oX87ko6wavzMPbJLKruidDWFX6O4iI3+c+Bc94GcRtGCPxC+n/Z/NxyrP
- HH6pDASsRpgNrjXHHkpfSxlPxBbcYKDM850bfqKm9f+jp6hZ7lgYLVHCYRQk6NOy/utnM057xDy
- mBxL64RIsw=
-X-Received: by 2002:a05:6000:3109:b0:4f0:42fa:8b59 with SMTP id
- ffacd0b85a97d-4f042fa8dd8mr1403462f8f.4.1797924244587; 
- Mon, 21 Dec 2026 23:24:04 -0800 (PST)
-X-Received: by 2002:a05:6000:3109:b0:4f0:42fa:8b59 with SMTP id
- ffacd0b85a97d-4f042fa8dd8mr1403441f8f.4.1797924244232; 
- Mon, 21 Dec 2026 23:24:04 -0800 (PST)
-Received: from ?IPV6:2a02:908:1242:30e0:3cb6:5b8b:4027:b62f?
- ([2a02:908:1242:30e0:3cb6:5b8b:4027:b62f])
+ d=1e100.net; s=20260707; t=1797924356; x=1798529156;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:to
+ :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=tnOM2+/gPvmFdEpPer9yVPnDViZldqoZhWYdA/Tc3vg=;
+ b=mcwIAHX0sBNGHdpmbdbJCCbaNoasA/XgWDTK50+IGBg8xRuR6Rf9nDtg1qdXbZxXGq
+ jTKuIsqvIxFhfJfbYj/kd1rM+ucx2mIHpKKHtckabOb28EJsrVXPlJmnczPFXelA5W2i
+ QkmMiWIzdLsJbUU6lst/NJ78teZH3sSDlRvRJ/OF7soNB63vvElObeHHXsZnYUkHaR+t
+ B4dAO5JFY2OHF+Ul5VKTQNvhrqIGW7SqLl0nDzFj7UsURtJW+LHJY84EI9GZUPBqs5vS
+ pP1kU8hdUGCkzrOyCcZ2SN2sF2SkLexsyaw6RlAHbXm2Z5v/TACxdRi1i9z6YHQ2+ONz
+ dCjw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErEDpMjWMLtjVsqEVVbfP4PLOtZ0qlX7n22SgWyPNiw++DD/D14m4lDV2jTpkbbcijfWs5HTzZs=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHHoqFc1bvygLfYKzAyUiPON78qGbO9i1kKFdIkpplWMpcU21h3
+ CBJfr15LGOzDr86eLSUQugJ+x0QvLJqCY2mAO2m0PVX0edNd3K+ZAOmZU12m34Jizd+4JENVTgd
+ hneIHfujg56c565V1uRO7aQlZ9XsGsQpQCY11y538bBXEUMpjhoq8GJU5nTjgFa5bK6wc+z8=
+X-Gm-Gg: AZFdTZdGYxMXQDnfUnH7quPuOm1tl0XMWFajYa7/nILOba+ivzRaKUSOb1svL98aw7Z
+ VIxBR+yCkldn4oOgdwh3uptUgMovUB4HsFXUKNE5zvYk1m7iv+MAoNXS4vXSt1tBAILrJmtU8VF
+ uhWSq+MnouoQspXf/RsHY0ILxHcAxWsu4I0tXk92V9EsoK3YIb1YBllJM4NJB804O4OI23azdc1
+ HxHqZorNjDY0WFGDM48IskLa4+csJM4rU+N1OjNVdjxMDEFMZU5OSu5qxcaj2mxZroqxNjJILPC
+ cpG0IBXg2TpXuehspg1uFOc0vhSX/wUgDLlfcSvQYITotrQaweWPoPIiFnyf3G4Ib80WJEnD/xS
+ ATiUPzytWnzUCo4MedtPJY/zsHezIAesZggq2JBhGre8KkycjlAxYv2rSGe99iEfqCgqQ2xulOF
+ yfvH8H1U3Bc97VeM9IUjQq7+c658dAAFG2bR7eX6c24byiDCY1Vr0/PhAMOD6m9Yb5Z6h1EwiUd
+ emzUNs=
+X-Received: by 2002:a05:701b:451a:20b0:1bb:163b:d71a with SMTP id
+ a92af1059eb24-1c9b76f9574mr1003887c88.6.1797924355502; 
+ Mon, 21 Dec 2026 23:25:55 -0800 (PST)
+X-Received: by 2002:a05:701b:451a:20b0:1bb:163b:d71a with SMTP id
+ a92af1059eb24-1c9b76f9574mr1003870c88.6.1797924354962; 
+ Mon, 21 Dec 2026 23:25:54 -0800 (PST)
+Received: from hu-aswinm-blr.qualcomm.com
+ (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eee1419895sm20692898f8f.22.2026.12.21.23.24.03
- (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
- Mon, 21 Dec 2026 23:24:03 -0800 (PST)
-Message-ID: <9a25de0d-609f-416e-8904-852dfdcbf8d5@canonical.com>
-Date: Tue, 22 Dec 2026 08:24:01 +0100
+ a92af1059eb24-1c1601896besm29595925c88.12.2026.12.21.23.25.49
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Mon, 21 Dec 2026 23:25:54 -0800 (PST)
+From: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+To: casey.connolly@linaro.org, neil.armstrong@linaro.org,
+ sumit.garg@kernel.org, trini@konsulko.com, xypron.glpk@gmx.de,
+ ilias.apalodimas@linaro.org, balaji.selvanathan@oss.qualcomm.com,
+ david@ixit.cz, Michael.Srba@seznam.cz, quentin.schulz@cherry.de,
+ hehongbo918@gmail.com, kforce@gmail.com, tomaspaukrt@email.cz,
+ jbx6244@gmail.com, aswin.murugan@oss.qualcomm.com,
+ naveen.osdev@gmail.com, u-boot-qcom@groups.io,
+ u-boot@lists.u-boot-project.org
+Subject: [PATCH v2 0/3] serial: msm_geni: Suppress UART TX/RX when debug cable
+ is disconnected
+Date: Tue, 22 Dec 2026 12:55:40 +0530
+Message-Id: <20261222072543.180047-1-aswin.murugan@oss.qualcomm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 03/22] arm: armv8: Move the SMCCC v1.2 call to its own file
-To: Ilias Apalodimas <ilias.apalodimas@linaro.org>, trini@konsulko.com
-Cc: u-boot@lists.u-boot-project.org
-References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
- <20261219094219.1582403-4-ilias.apalodimas@linaro.org>
-Content-Language: en-US
-From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
-In-Reply-To: <20261219094219.1582403-4-ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-ORIG-GUID: txkmFLpQ5ZZW4f2TxCgykihmX55sl_7P
+X-Proofpoint-GUID: txkmFLpQ5ZZW4f2TxCgykihmX55sl_7P
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX7rDqs9G8x4TD
+ xmQ8sIJtj+4rmG+HJVXKk82h8Cy8B9xj3YMAvpFBvAlChm9FwfKbO9lC/E5Eu5779lGockVVD6V
+ fDSAPhm+I4btGKeZHGFTAjgxqmMGdO6Vih4WzbGPsf+3J3wJ/BfDi3f3Ot0vU/u5tVRv9+nuLUu
+ hkLKyF0BpVdbeyvd0lw+d0n1pUOdOJyEboFINwTdYxF27XgbIcj1nBEwhphYbC9WrRKNlgdLsKX
+ hSyWL0hvUnVb7IleLatWt1jP1oxbgdT4vEZhBDFUry8zSQLe7ugqur8QfPA8+6+0V0GXHfcKZj/
+ JUM3H9BmWFKwR7jnRX/5yeESTHduM0indfNs39j7kv1xKRU6KpXNwBWs+/gwq9Ch0VTf8s4Pqhg
+ qKFwbujBdJM+ltunEBxZs/dW03vcJ9ZfkoDO0AI6ugJeFFo2rUuR9ngeLVDclo6pKJ3CMtEOqAR
+ syB1J/kYZlog6fB8WDA==
+X-Authority-Analysis: v=2.4 cv=RecFmFtv c=1 sm=1 tr=0 ts=6b2a2604 cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=WAH8n8ee60Z6bdSP2PgA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX+qC+87pN5wc2
+ wrqvAXTECWPSn9S860+IE5Vx+jvjadUaiXlT/J0LKZ7tksWdL2oIbXI/Q9pieQU4qFkeyr7mU4d
+ Qkr1BtlQtuOaPU+U7uV7+7FLFsGLraM=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 lowpriorityscore=0 adultscore=0 malwarescore=0 clxscore=1015
+ phishscore=0 impostorscore=0 priorityscore=1501 suspectscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220017
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -170,176 +212,50 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/19/26 10:40, Ilias Apalodimas wrote:
-> We are trying to compile the EFI runtime code as a standalone .o.
-> 
-> Split the smmccc functions that EFI runtime needs so we can
-> compile them from U-Boot proper and the new RT efi .o.
-> 
-> Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-> ---
->   arch/arm/cpu/armv8/Makefile         |  2 +-
->   arch/arm/cpu/armv8/smccc-call-1_2.S | 62 +++++++++++++++++++++++++++++
->   arch/arm/cpu/armv8/smccc-call.S     | 51 ------------------------
->   3 files changed, 63 insertions(+), 52 deletions(-)
->   create mode 100644 arch/arm/cpu/armv8/smccc-call-1_2.S
-> 
-> diff --git a/arch/arm/cpu/armv8/Makefile b/arch/arm/cpu/armv8/Makefile
-> index 8b236c71501b..050a8063990c 100644
-> --- a/arch/arm/cpu/armv8/Makefile
-> +++ b/arch/arm/cpu/armv8/Makefile
-> @@ -25,7 +25,7 @@ ifndef CONFIG_ARMV8_PSCI
->   obj-y	+= fwcall.o
->   endif
->   obj-y	+= cpu-dt.o
-> -obj-$(CONFIG_ARM_SMCCC)		+= smccc-call.o
-> +obj-$(CONFIG_ARM_SMCCC)		+= smccc-call.o smccc-call-1_2.o
->   
->   ifndef CONFIG_XPL_BUILD
->   obj-$(CONFIG_ARMV8_SPIN_TABLE) += spin_table.o spin_table_v8.o
-> diff --git a/arch/arm/cpu/armv8/smccc-call-1_2.S b/arch/arm/cpu/armv8/smccc-call-1_2.S
-> new file mode 100644
-> index 000000000000..09672701a10e
-> --- /dev/null
-> +++ b/arch/arm/cpu/armv8/smccc-call-1_2.S
-> @@ -0,0 +1,62 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * Copyright (c) 2015, Linaro Limited
-> + * Copyright 2022-2023 Arm Limited and/or its affiliates <open-source-office@arm.com>
-> + *
-> + * Authors:
-> + *   Abdellatif El Khlifi <abdellatif.elkhlifi@arm.com>
+This series adds debug UART cable detection support for Qualcomm
+platforms to avoid unnecessary serial operations when no debug
+cable is connected, improving boot-time KPI.
 
-Could you, please, add a sentence describing what this file is meant to 
-contain, e.g.
+The series also adds an optional is_connected() operation to the
+serial uclass, allowing drivers to report their connection state.
+The EFI loader uses this to skip the ANSI console-size query when
+the debug cable is disconnected, avoiding a potential 100 ms
+timeout during boot.
 
-Helpers for SMC calls following SMC Calling Convention v1.2 or above.
+Normal UART console operation is preserved when the debug cable
+is connected, regardless of the configured log level.
 
-Best regards
+Changes in v2:
+- Improved UART cable detection by polling RX BREAK status for up to 2 ms
+  and suppressing RX operations when the debug cable is disconnected to
+  avoid unnecessary polling.
 
-Heinrich
+- Added an optional is_connected() operation to the serial uclass and
+  implemented it in the MSM GENI driver to skip the EFI console-size
+  query when the debug cable is disconnected.
 
-> + */
-> +#include <linux/linkage.h>
-> +#include <linux/arm-smccc.h>
-> +#include <generated/asm-offsets.h>
-> +
-> +#ifdef CONFIG_ARM64
-> +
-> +	.macro SMCCC_1_2 instr
-> +	/* Save `res` and free a GPR that won't be clobbered */
-> +	stp     x1, x19, [sp, #-16]!
-> +
-> +	/* Ensure `args` won't be clobbered while loading regs in next step */
-> +	mov	x19, x0
-> +
-> +	/* Load the registers x0 - x17 from the struct arm_smccc_1_2_regs */
-> +	ldp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
-> +	ldp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
-> +	ldp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
-> +	ldp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
-> +	ldp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
-> +	ldp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
-> +	ldp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
-> +	ldp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
-> +	ldp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
-> +
-> +	\instr #0
-> +
-> +	/* Load the `res` from the stack */
-> +	ldr	x19, [sp]
-> +
-> +	/* Store the registers x0 - x17 into the result structure */
-> +	stp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
-> +	stp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
-> +	stp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
-> +	stp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
-> +	stp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
-> +	stp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
-> +	stp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
-> +	stp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
-> +	stp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
-> +
-> +	/* Restore original x19 */
-> +	ldp     xzr, x19, [sp], #16
-> +	ret
-> +	.endm
-> +
-> +/*
-> + * void arm_smccc_1_2_smc(const struct arm_smccc_1_2_regs *args,
-> + *			  struct arm_smccc_1_2_regs *res);
-> + */
-> +ENTRY(arm_smccc_1_2_smc)
-> +	SMCCC_1_2 smc
-> +ENDPROC(arm_smccc_1_2_smc)
-> +
-> +#endif
-> diff --git a/arch/arm/cpu/armv8/smccc-call.S b/arch/arm/cpu/armv8/smccc-call.S
-> index 93f66d336681..05fcf8ffc70c 100644
-> --- a/arch/arm/cpu/armv8/smccc-call.S
-> +++ b/arch/arm/cpu/armv8/smccc-call.S
-> @@ -49,54 +49,3 @@ ENDPROC(__arm_smccc_smc)
->   ENTRY(__arm_smccc_hvc)
->   	SMCCC	hvc
->   ENDPROC(__arm_smccc_hvc)
-> -
-> -#ifdef CONFIG_ARM64
-> -
-> -	.macro SMCCC_1_2 instr
-> -	/* Save `res` and free a GPR that won't be clobbered */
-> -	stp     x1, x19, [sp, #-16]!
-> -
-> -	/* Ensure `args` won't be clobbered while loading regs in next step */
-> -	mov	x19, x0
-> -
-> -	/* Load the registers x0 - x17 from the struct arm_smccc_1_2_regs */
-> -	ldp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
-> -	ldp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
-> -	ldp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
-> -	ldp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
-> -	ldp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
-> -	ldp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
-> -	ldp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
-> -	ldp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
-> -	ldp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
-> -
-> -	\instr #0
-> -
-> -	/* Load the `res` from the stack */
-> -	ldr	x19, [sp]
-> -
-> -	/* Store the registers x0 - x17 into the result structure */
-> -	stp	x0, x1, [x19, #ARM_SMCCC_1_2_REGS_X0_OFFS]
-> -	stp	x2, x3, [x19, #ARM_SMCCC_1_2_REGS_X2_OFFS]
-> -	stp	x4, x5, [x19, #ARM_SMCCC_1_2_REGS_X4_OFFS]
-> -	stp	x6, x7, [x19, #ARM_SMCCC_1_2_REGS_X6_OFFS]
-> -	stp	x8, x9, [x19, #ARM_SMCCC_1_2_REGS_X8_OFFS]
-> -	stp	x10, x11, [x19, #ARM_SMCCC_1_2_REGS_X10_OFFS]
-> -	stp	x12, x13, [x19, #ARM_SMCCC_1_2_REGS_X12_OFFS]
-> -	stp	x14, x15, [x19, #ARM_SMCCC_1_2_REGS_X14_OFFS]
-> -	stp	x16, x17, [x19, #ARM_SMCCC_1_2_REGS_X16_OFFS]
-> -
-> -	/* Restore original x19 */
-> -	ldp     xzr, x19, [sp], #16
-> -	ret
-> -	.endm
-> -
-> -/*
-> - * void arm_smccc_1_2_smc(const struct arm_smccc_1_2_regs *args,
-> - *			  struct arm_smccc_1_2_regs *res);
-> - */
-> -ENTRY(arm_smccc_1_2_smc)
-> -	SMCCC_1_2 smc
-> -ENDPROC(arm_smccc_1_2_smc)
-> -
-> -#endif
+Link to v1: https://lore.kernel.org/u-boot/20260827073436.4113558-1-aswin.murugan@oss.qualcomm.com/#t
+
+Aswin Murugan (3):
+  serial: msm_geni: Skip UART TX and RX when cable is disconnected
+  configs: qcom: enable CONFIG_MSM_GENI_SERIAL_CABLE_DETECT
+  efi_loader: Skip serial console-size query when disconnected
+
+ configs/qcom_defconfig           |  1 +
+ drivers/serial/Kconfig           |  9 ++++
+ drivers/serial/serial-uclass.c   | 10 +++++
+ drivers/serial/serial_msm_geni.c | 74 +++++++++++++++++++++++++++++++-
+ include/serial.h                 | 24 +++++++++++
+ lib/efi_loader/efi_console.c     | 17 +++++++-
+ 6 files changed, 133 insertions(+), 2 deletions(-)
+
+-- 
+2.34.1
 
