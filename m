@@ -1,210 +1,166 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ADA5606A31A
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 07:26:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F1F6606A333
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 07:33:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NxiEnDWL;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZKmnHlg6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TPL04P3+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rnlC7+LM;
+	dkim=pass (4096-bit key) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=ACf9Ey8M
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D94DC80DDB;
-	Tue, 22 Dec 2026 07:26:19 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TCrde9kWLMZx; Tue, 22 Dec 2026 07:26:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 120F680DC0
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797924379;
-	b=Rt1ZZaVMAaSimYuOwRj6vDioVhOf5wNOeEACed1O0z0X2miD8wHct6d4Q8ZSb0uJp7pw
-	 YtYJlyb4JcWQGpMI3nsiDioPgQGQJHsI+zjVKxmkMUtmER0nJYg6gS/nbg7/fd/NsviWG
-	 Z60PvC+KDgjjiw2I783aZ2N7XY6bdCAX2vsl7ZWie77/egE3wbGuKfUV5TZ7pLy88jufT
-	 0D0iKiI+eOMxq/vkLqsh0aL8i50CQIP4scIF+kz9MzTsoyHs6eUbGXfxOtNijBCO5/iI3
-	 w2PVBWvsWXdcjLmnwL+NuabswIo9Szk5J15ym+G7mbMiNCIOqFCFfx28zQnwVGvU3aw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797924379;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=JLZOdGTzLhmU4+2gkt0IJHiydS0M09hgafxTr91A+ns=;
-	b=GYUse7MLclRumEiMTk7tOhtK7qmzlho9+xw//46u/i6v/SNsBudu9hslhQ2KPYrVRma6
-	 XniIV/4gzi5UXtqb/Vn/A5x1ZpHlIMvr5qU8C20Ht5JQy5fje6tda2b8/Bngb6BLqDJxh
-	 0WymUCFkfN3ozkAmiY7afOAnlTuX0fkBrOQpbWgSy+1RcMzunu50WjFZOPOkyFGvQ/8Cz
-	 F5my4KYN/umnBK7IQ9HB4602RIxtvkSNiwj64di5zOd46NBOmsVzGe9+5D8fmUS0KWLM1
-	 E7oOd5JfXk3luIxXqfo/y4VM/XO2qlx/XklBcARZs1PEkntf2OP2iANoFkbL0heaDVA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797924379;
-	bh=JLZOdGTzLhmU4+2gkt0IJHiydS0M09hgafxTr91A+ns=;
-	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=NxiEnDWLD8gFaagrGyfz9oyw6HDuPyKstnvoA6V47B8NDQAriQKssPc9Re86Kvb5e
-	 yWvKpQucfy8no9IV7FZtzbtYz6uO+uJfg8mp30nBUzBZvJ0jaSg0b8DOdYeIHLqw0y
-	 hZivlwdq2iZJHsx0giw3Zr8QrEAHqyYgpIOmtbzZD3QZOaUuv9U/u2mOFHsoopmJ++
-	 AdDdF3n1Khqm2sKs52cJK7PDv+Z3vvT3GoEfd/9skQjn98rRVFXyRQ98b507vNx7YU
-	 tVIlOrBEcjOaqdenNkTkSoX+CLp6ltj62PhimkH2zxWvztXUw1UUgU5omY8/zrduXK
-	 9UOTI3qmqub2Q==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 120F680DC0;
-	Tue, 22 Dec 2026 07:26:19 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 8C3493DB
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:17 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 7EA624062F
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 70493404C9;
+	Tue, 22 Dec 2026 07:33:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id a6ZuGXuj8Wry for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 07:26:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 9A819405F0
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=aswin.murugan@oss.qualcomm.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.qualcomm.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZKmnHlg6; 
- dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=TPL04P3+
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 9A819405F0
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:16 +0000 (UTC)
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BM5UpHu2516014
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:15 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=JLZOdGTzLhm
- U4+2gkt0IJHiydS0M09hgafxTr91A+ns=; b=ZKmnHlg6ZrNvKc8DHZdjP3nQBK0
- +W+9pl6BuTAud41wu1YMyUyOoDAIRkowU6lWkAwbRkxIMj+yyjqBFTy1+4qFb1iR
- bycgIv5MHkdXjaFPiYDct3t7Sqttedt2LlcCPwPRLLuIPzfX9Zkl70koQ6q2I3Aw
- /wAuZ37dwtyLd9sxmXDhjO7ySEID1ea8cwy7FjLne0DUCX1GKsnGIfA+pTC+b5Xa
- ZZurAFvnSkLOiJLrjrX/6N0SVUAErErnzwNXHlVpnG9CtC0bFADVPqNdbObv59vh
- UBSh6+O/9beefMOpshlC9B/8/MHFd4gVFTMp+hNzPEQ5YM1NOWDIgkYMInw==
-Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqj298kjb-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:26:14 +0000 (GMT)
-Received: by mail-dl1-f72.google.com with SMTP id
- a92af1059eb24-1b5fdc87860so659538c88.0
- for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 23:26:14 -0800 (PST)
+ id BWTxGFWae_So; Tue, 22 Dec 2026 07:33:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 4B11C40519
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797924836;
+	b=HCOD3nMKK4w4VZ6Ac5lNRiuUYvHRcRHyGnFq8O76F/IdGpaLlyNAkW16PmUSSVOcQYRV
+	 YWL6I1bvjZj52vhAjatZCRPqeYgWmFpS+/NtdbVjP8Qiwm9Tq3qKj+BilW7f2ExCjmCsn
+	 Wf+wmP6LWJs4DWEr5yf7MJdlqX0GapQndXWCLFQAhFAJDML6APwCl4ZJj87zUdzCPaEuM
+	 KnBFAZsLKKFhl5ibbtTiaOOQhFDw8QIAFwo1IU6dCKsBh2kL0a6QQP7ZCX5wOnjFxzor+
+	 wiqIky01+AInCOUArhEbbcwEtkCYACAdE3RKymf3svJAYoQpzfJP1Vss74YZk9y+Qxw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797924836;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=elonzDU8dTAeRp9G/vXuXWQ6SpAd+hmz+/zTw6ZAuhc=;
+	b=Mlu2DbcA7LDkwbeDIiEvVLHzty9Nb6xP3AG4y+zfNxGgSjZX1aMXMFOwWoXA2pGTKebO
+	 cAXrcMy8dM+mAm8Q5Uvel4YkzB3xeS3uC/20IaXCYG9tuVaxk8NbH+e/P9eVSq9eQma/y
+	 nt56f/1ERCLCi9F8DfldZib3rGSHTouxsGGOfRNyJ/gPAYG6DC3WL09H7eA0ma3v6zvDw
+	 YCWCW3sDCRZrs5cHkpEu7wA1ZJoYihJlwvCtqwFKIvmZnFRyruehB1h6VFFEm1SttIHb4
+	 Yc/ArjgZMx0Af0Ul8ty9ZPdg0igb4I5Dn0ttgEcM3p+lYlGHY+LKyoQ43s0c5DYnYMQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1797924374; x=1798529174;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=JLZOdGTzLhmU4+2gkt0IJHiydS0M09hgafxTr91A+ns=;
- b=TPL04P3+vade+n8OLS6d8SiKRzxgFewGvP5EKV7gC8Fnh3RuGbkKYPmLOXAN813fJ5
- 6oUBij2HPecwsZFGBAJ5OuUpXYKvUnwkj8gEDjDTNeppWn4mnQfjGZAeN/brIizJ014y
- HGs8Tn7xkDDzPqeHfxxfjXX5ICzrNwNBvXTkUlcoK5MiCjb/Esf6fEShbGcGfJkADmuR
- v8lB0/nyPT2If4QOVI56km1LiSG1CaywYkfRGypMqabsAnzayatY5WfMJNkmIs4UDj20
- I5+2H7PxOId2J5+d3QqVxUsQn/mLwEYCakR+HPB6b41HGWfnQ5QMINbNeSUDyJ1qdoqn
- cMxw==
+	d=lists.u-boot-project.org; s=default; t=1797924836;
+	bh=elonzDU8dTAeRp9G/vXuXWQ6SpAd+hmz+/zTw6ZAuhc=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=rnlC7+LM13Tbwu1Qos/fQDuBQVO7s0iEMowT+Xy6B1ESOlLF47YB7RH3o9DdxIZ7B
+	 /EzeL4K9KvHOcPL0sf48/2Jvv5l29cIYpAe9gkmp79/EIQtvoK+3U0yQ1ieb07x2wS
+	 i1OFJWxOQRJjT0NImkUBhXtqPFvUNOqTGv2pqiOhG3CiHEFHZKjaEk0jYNRzIzFsD6
+	 29yRQNIJQ0un1A1OwofZ6kgmhfZHJ657XSEzTUPV7sWqHqX32ymvQ4Sui8+Y3owUL1
+	 aKyFjPW2KWXQBAXGqbsB/Lglh88U5Y1ARUSNodln/NI3GoOwEtR9XU8UuI+/7ijrCQ
+	 D9IHkaHt2FJew==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4B11C40519;
+	Tue, 22 Dec 2026 07:33:56 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 87BA435E
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:33:55 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 6D52080D80
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:33:55 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WmxNonn-8njN for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 07:33:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6034880D7A
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=185.125.188.122
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.122;
+ helo=smtp-relay-internal-0.canonical.com;
+ envelope-from=heinrich.schuchardt@canonical.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=canonical.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (4096-bit key,
+ unprotected) header.d=canonical.com header.i=@canonical.com
+ header.a=rsa-sha256 header.s=20251003 header.b=ACf9Ey8M
+Received: from smtp-relay-internal-0.canonical.com
+ (smtp-relay-internal-0.canonical.com [185.125.188.122])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 6034880D7A
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:33:52 +0000 (UTC)
+Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com
+ [209.85.221.72])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-0.canonical.com (Postfix) with ESMTPS id 7D8FC40214
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 07:33:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20251003; t=1797924831;
+ bh=elonzDU8dTAeRp9G/vXuXWQ6SpAd+hmz+/zTw6ZAuhc=;
+ h=Message-ID:Date:MIME-Version:Subject:To:Cc:References:From:
+ In-Reply-To:Content-Type;
+ b=ACf9Ey8MQhn+McbCZKrENb500ZX0oaqZ6obARa8nd/vYR5TbrqW9E1IJGlSB6oXYh
+ 0CMWpekoCezBLQeO4kpmLUMgiGuqn/FNyipMXNEKomwxVNFB9K4aIhAtYfZmD2Wz/j
+ 3B0iIDZ8S5V3v1GNmGj4JHM3LHhVxQC1w3r7HtZu8ram/D8ZuY3BhEwF5rbCG9fKC3
+ QlgSx5KMguvgmqXMIH9xjNF4sGxy8+0H2XYfzndODhkxZNJoFCxXKjVEDV9GMRom6z
+ 6r6k7vaZQdbQToV/sY+5pNGKMIEJPfQjUOHSi2W07CD6U+h19ZAwnbFyg3gJTKKd06
+ OPZQ2dllGRqSGONjNhHaDFqoFC2gATgVV2ZjnckyJRVb5pBh1BvjznIN/qbevjdOQ4
+ tzIHxKAIfJve22sSZXJnrPcBol42hkJYdC2WKysDKsOLLBbEZ/zHPIpVR91+SYutxm
+ 8kilNdG6tLNDHj2w4jN5ENOyjgc1LVHqwx+bFYTcnq50/skcbE8WmBaiH7qlW/pBLl
+ G0ut8xvCpD1QeaLZNenbK/xQXWQDnEP3uZPIpTOygLikv4/87tUbdsXNHkFp0eq29F
+ 4nsDgbbjiSRGD1HPHMA9T8uiH1u/Q2JRv2oZb5PkEYW2vX8TcM9r7X2GmkBxGNYQ21
+ Npfc8HZPsrhlFsDBgPKBDoEI=
+Received: by mail-wr1-f72.google.com with SMTP id
+ ffacd0b85a97d-4efa931300eso362667f8f.3
+ for <u-boot@lists.u-boot-project.org>; Mon, 21 Dec 2026 23:33:51 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797924374; x=1798529174;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=JLZOdGTzLhmU4+2gkt0IJHiydS0M09hgafxTr91A+ns=;
- b=L00grf1H9mzVaWP9/oBA8c1YQ6l7c3g/gC7eExOGdbPqUuZLI29x/nT7WIknEECAfN
- SNbhRxTJkIXK93U9B4H4yypT/XjRxwMeXJYRyhnurFa9krbBLVg122ylbt4ErmvBPdsz
- 3aVTbcenvq24JqCSb/ZKtgZlfC/kS7YY4wGnLIuQaZ1SleVmUT8uih0dpzcN0p2BVaEH
- 8Qgn9AZTmkr/u45Iy4ubvRSpLLBM4jr/Y+dwCi+lfiQZHQe0KvfwfO13Lx6ESt9Vv5ho
- Undw0q11mXdn6qBYVm/MfZdWlkOD5PZUZP8figC5Gh8oyqcZtHpUdbd5ctALXIcgu30q
- 4Czg==
-X-Forwarded-Encrypted: i=1;
- AL+hErEnGhQMNaBtk3M9iLLyTC3JkCD7evbBj0unYsxV4TphznRQyld5Ut634lsbM1P56wAvkBp+E2o=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uGAtz3XK4rQQb6V7Tm4r/xcEt39UBNRKPefUoOSny56C3uGopUL
- Fj0mS+ndamNCpx0xVWvapc/3Y/6hUUG4fCvwK4c+wmSVbs/smo4dHr54HZc/nHU9qsQiEUiPtR4
- WL2Zjvwi9WNXYLFfIO0Epw1/iPDHsUxK1cQE2Wpp6cHzvVm61oB3kpzec23WKQdTYlnIuKAA=
-X-Gm-Gg: AZFdTZfbZ2FqY480a9jw/4PnqVFo+57EZUr/j4jUBDSHBSH4AKkni6Ejk1rywZHGdSv
- 4ggN3asy5sTldvYdhQc0/W+/quIO6GrCedhFOZzAqrk0Nor8AC++5jNOaTfHtAwVhVwuCQl+KCp
- dSagsSAKE0lThJ3u2xaDvgntyn9NsHXoCWdskqDYQJjUVp9FHZ55FzVZxnQ4N+MDGj6RP1i8jx6
- egihs6p5g7Or6tKlALN3pXrvcdYfotBb/ZThg/kDeMsUA7+IU0nJADx9F5rWIsjjY3nmvzbujuY
- W8nN3bOHpgpj5kkjUM7hJrOUqTAGk6fddDEo2nB8zTzwTsi5n4Ofi3Z9UxYBQYFJQrGhSwL+6Kf
- N0FJ4u+/8OpTnQExg4FRpKA0NUvCYKzrEfvp6FYoxyf5/3pvHeVkBqgi4N+FPkWpsxz4LkPC6ws
- eapolXiRqfZG3P/Of8jOdMoXjrvZLvXCSxtzPSMXDewIxXkBSBg9SCa6NJOEHDbjXNgSzADhvHR
- i5g0us=
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id
- a92af1059eb24-1c9b2109cbamr1018154c88.1.1797924373878; 
- Mon, 21 Dec 2026 23:26:13 -0800 (PST)
-X-Received: by 2002:a05:701a:cc94:20b0:1b7:8093:dd0b with SMTP id
- a92af1059eb24-1c9b2109cbamr1018121c88.1.1797924373301; 
- Mon, 21 Dec 2026 23:26:13 -0800 (PST)
-Received: from hu-aswinm-blr.qualcomm.com
- (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+ d=1e100.net; s=20260707; t=1797924831; x=1798529631;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=elonzDU8dTAeRp9G/vXuXWQ6SpAd+hmz+/zTw6ZAuhc=;
+ b=nNuKyp+ZZuLWP8jh9mTK4aBoJ2A1FTeLFwarSJZbZsdfB2wQzcFnibuu/w3gs9cT2J
+ XcBuZ9WI7XR891rm2DDpinHeYtnOLuQOEVm8ETRCXyWhPgOC2+uaOcSGDZfXNetzYAJ7
+ SFRKpM3YD1XfK3lwvdAD7/Ietj6Gjw4ufYpIXPGxZFY6i3g+1i45X8iFywMCTvU+sKgG
+ flRxFsEOyXKBLIttlYAdgOS/1GukMosm0CDVgswCSe0EVNFZ+60y6dUFvSoF8dp/RoqL
+ ZBbb3zn17X9qKZdiEZbOHH252IbMsrdHWc2njUCYC95rXYYapVL9GELio0D1Hrd0xgYt
+ Y6kg==
+X-Gm-Message-State: AB4q+uH6SCaaLBRiAaiZDZ2EfRei/cj5WTgaXrcTNVWRAi2Pbd1kkPSt
+ Ny9XBNzP6yAJypx4LSZVqTylPAyRPTu7ASalOzGGVoHc3/9/K9DF9yu0n+RVB9349eHDwnj8kH5
+ XRSs3pzBA6yaNluWcmkLeUG9H18uMGOYA+BDdISf8JrlNEnv9JFLBNKH6fS7bwu/9KoQeomiDKy
+ syHp0GHy+Ii65Qb3JhlQ==
+X-Gm-Gg: AZFdTZfEhFjF3O0lqfv8UD8G8+xho6samYmocwn+Y+R55D7HH8y8idzMQhco65uZltW
+ Md5dCs+Xlf/fWJ69eYZ87+UNgaxxiuj4UX+inbmGk5RbJo+x85kZ0cPyZMvHs5Xr6guiXBibNqF
+ ePMaUkDJYfwJdvoW4SAWaNxbUJ3Kv2C5Y2qCjvtvikVyFfpZ+mCvmCoE0lh66B+NN/ahiZ5+vvT
+ J4iOwlSGCCgmuOYiU2efuiKOkFnDjPSgm5tEcvMOzkePn5aOCBw127JW6wlm7KHKI8I9/NG18M4
+ G/+UEi4WkMHtPqBs43PM5bJ6AzQ4aj/WP54qUgcandvMOm0z95nxAs1YQUO6/uolhb535xs7W8P
+ 9H0+52ubUFU/VXh9SHlUgBduJ4oHTys69pdzMIpeDay5BJTgEY7UYv7UrCb6y0+FMfN2rLkiSBe
+ jtUiFzyeL1S5ivTkWhaWAy4Pze85uTPdPJMaBp8ztCnk7JzFpPJeNF3zywPdB4qHbTfvqP2Z4B1
+ X4Fm4TSZmUZ
+X-Received: by 2002:a05:6000:220e:b0:4e9:3ada:a5dd with SMTP id
+ ffacd0b85a97d-4effe8bb430mr1900975f8f.10.1797924830924; 
+ Mon, 21 Dec 2026 23:33:50 -0800 (PST)
+X-Received: by 2002:a05:6000:220e:b0:4e9:3ada:a5dd with SMTP id
+ ffacd0b85a97d-4effe8bb430mr1900935f8f.10.1797924830416; 
+ Mon, 21 Dec 2026 23:33:50 -0800 (PST)
+Received: from ?IPV6:2a02:908:1242:30e0:3cb6:5b8b:4027:b62f?
+ ([2a02:908:1242:30e0:3cb6:5b8b:4027:b62f])
  by smtp.gmail.com with ESMTPSA id
- a92af1059eb24-1c1601896besm29595925c88.12.2026.12.21.23.26.07
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 21 Dec 2026 23:26:12 -0800 (PST)
-From: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
-To: casey.connolly@linaro.org, neil.armstrong@linaro.org,
- sumit.garg@kernel.org, trini@konsulko.com, xypron.glpk@gmx.de,
- ilias.apalodimas@linaro.org, balaji.selvanathan@oss.qualcomm.com,
- david@ixit.cz, Michael.Srba@seznam.cz, quentin.schulz@cherry.de,
- hehongbo918@gmail.com, kforce@gmail.com, tomaspaukrt@email.cz,
- jbx6244@gmail.com, aswin.murugan@oss.qualcomm.com,
- naveen.osdev@gmail.com, u-boot-qcom@groups.io,
- u-boot@lists.u-boot-project.org
-Subject: [PATCH v2 3/3] efi_loader: Skip serial console-size query when
- disconnected
-Date: Tue, 22 Dec 2026 12:55:43 +0530
-Message-Id: <20261222072543.180047-4-aswin.murugan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261222072543.180047-1-aswin.murugan@oss.qualcomm.com>
-References: <20261222072543.180047-1-aswin.murugan@oss.qualcomm.com>
+ ffacd0b85a97d-4eff8a077ccsm5048238f8f.26.2026.12.21.23.33.49
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Mon, 21 Dec 2026 23:33:49 -0800 (PST)
+Message-ID: <9b21f856-0be8-4aaa-96c4-b71280e87474@canonical.com>
+Date: Tue, 22 Dec 2026 08:33:48 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX3839XcBnVNmN
- wVXISO/KLUr/PvfkcVtJWZ2DAkfRf3K5tds5rA8y6/qVRdIujUMd8scD+1pC6lZSxkL/ubuhagV
- WQr3t47dwOZ8Gib6IrZ3ACRCckDOao4=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAxNyBTYWx0ZWRfX4CnakBbdgRZs
- eOHSd1dsWGk7f+oNDzoSY+1PN78Pu4ct05IMX0UHsIbK/S3ua7qZ8BX+iiJ2esxb/U95nMQi38r
- WGIwO6SIjdbQOmhyrigtBDtj4zO1sFNSRoeHxM2qwtZh+lBL7X9joe3T20fu1Dr0WfIqlNB7esp
- KviH5iM08LXvJK7l/SNTQyM26HzW2UyVbLhphfLWsz0HlHX5ylzWf/QKzVIIQUoKRC0jSM0X71Y
- XnRWAB80NXcLnoDUfvQtLHjXVylH0jbuPEGOd2HlRiSk0Bs9ZDuu7Nmo61B6u7AHIELgO3nmF8V
- yRymQbUVxVdHwawxUsH0R51lByRIsazNl4GNEppe9Iw4AnUYaWCyAVHTn0/nOsjaYBJzhROaOvk
- qIvazy7ZRrOfjaoCAGWtLG+1TsTU9aBP1N1RmJKMXW7pm1h8dBISnAfgdaVegsdQj/8IyJoosp8
- rAzBbsSg5wUYjPmoVPQ==
-X-Proofpoint-ORIG-GUID: wyBQIq44PLDBASuNorIPcCNrTD5S325e
-X-Proofpoint-GUID: wyBQIq44PLDBASuNorIPcCNrTD5S325e
-X-Authority-Analysis: v=2.4 cv=B9EsQ+tM c=1 sm=1 tr=0 ts=6b2a2616 cx=c_pps
- a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=y5GyCA9tOr98g8uonv0A:9 a=vBUdepa8ALXHeOFLBtFW:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_02,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 clxscore=1015 adultscore=0 bulkscore=0 lowpriorityscore=0
- phishscore=0 spamscore=0 suspectscore=0 impostorscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220017
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 05/22] efi_loader: Move the runtime part of efi_runtime.c
+To: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Cc: u-boot@lists.u-boot-project.org, trini@konsulko.com
+References: <20261219094219.1582403-1-ilias.apalodimas@linaro.org>
+ <20261219094219.1582403-6-ilias.apalodimas@linaro.org>
+Content-Language: en-US
+From: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
+In-Reply-To: <20261219094219.1582403-6-ilias.apalodimas@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -214,158 +170,930 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-efi_setup_console_size() falls back to query_console_serial(), which
-sends an ANSI cursor-position query and waits up to 100 ms for a
-response. Without a connected debug cable, this introduces an
-unnecessary delay during EFI image startup.
+On 12/19/26 10:40, Ilias Apalodimas wrote:
+> Move the runtime services table and the functions of efi_runtime.c that
+> are used after ExitBootServices() to lib/efi_loader/runtime/efi_runtime.c
+> and drop their annotations, since those are prefixed and added
+> independently.
+> 
+> The boot time services that the table points to until ExitBootServices(),
+> and the runtime services efi_relocate_runtime_table() installs, are now
+> used by U-Boot proper and efi_rt.o so add a new  include/efi_runtime.h
+> and move all runtime objects there.
+> 
+> Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+> ---
+>   doc/api/efi.rst                      |   2 +
+>   include/efi_loader.h                 |   8 +-
+>   include/efi_runtime.h                |  57 +++++
+>   lib/efi_loader/efi_runtime.c         | 343 +--------------------------
+>   lib/efi_loader/runtime/Makefile      |   2 +
+>   lib/efi_loader/runtime/efi_runtime.c | 332 ++++++++++++++++++++++++++
+>   6 files changed, 403 insertions(+), 341 deletions(-)
+>   create mode 100644 include/efi_runtime.h
+>   create mode 100644 lib/efi_loader/runtime/efi_runtime.c
+> 
+> diff --git a/doc/api/efi.rst b/doc/api/efi.rst
+> index a98298f93dc5..ba8166b9ec25 100644
+> --- a/doc/api/efi.rst
+> +++ b/doc/api/efi.rst
+> @@ -89,6 +89,8 @@ Runtime services
+>   
+>   .. kernel-doc:: lib/efi_loader/efi_runtime.c
+>      :internal:
+> +.. kernel-doc:: lib/efi_loader/runtime/efi_runtime.c
+> +   :internal:
+>   
+>   Variable services
+>   ~~~~~~~~~~~~~~~~~
+> diff --git a/include/efi_loader.h b/include/efi_loader.h
+> index 7b865fe900ab..83b6d85ed2b6 100644
+> --- a/include/efi_loader.h
+> +++ b/include/efi_loader.h
+> @@ -966,11 +966,11 @@ extern void *efi_bounce_buffer;
+>   efi_status_t efi_init_runtime_supported(void);
+>   
+>   /* Update CRC32 in table header */
+> -void __efi_runtime efi_update_table_header_crc32(struct efi_table_hdr *table);
+> +void efi_update_table_header_crc32(struct efi_table_hdr *table);
+>   
+>   /* Boards may provide the functions below to implement RTS functionality */
+>   
+> -void __efi_runtime EFIAPI efi_reset_system(
+> +void EFIAPI efi_reset_system(
+>   			enum efi_reset_type reset_type,
+>   			efi_status_t reset_status,
+>   			unsigned long data_size, void *reset_data);
+> @@ -978,11 +978,11 @@ void __efi_runtime EFIAPI efi_reset_system(
+>   /* Architecture specific initialization of the EFI subsystem */
+>   efi_status_t efi_reset_system_init(void);
+>   
+> -efi_status_t __efi_runtime EFIAPI efi_get_time(
+> +efi_status_t EFIAPI efi_get_time(
+>   			struct efi_time *time,
+>   			struct efi_time_cap *capabilities);
+>   
+> -efi_status_t __efi_runtime EFIAPI efi_set_time(struct efi_time *time);
+> +efi_status_t EFIAPI efi_set_time(struct efi_time *time);
+>   
+>   /*
+>    * Entry point for the tests of the EFI API.
+> diff --git a/include/efi_runtime.h b/include/efi_runtime.h
+> new file mode 100644
+> index 000000000000..9d2a4589db44
+> --- /dev/null
+> +++ b/include/efi_runtime.h
+> @@ -0,0 +1,57 @@
+> +/* SPDX-License-Identifier: GPL-2.0+ */
+> +/*
+> + * Interfaces shared between U-Boot proper and the EFI runtime
+> + *
+> + * Everything that must still be available after ExitBootServices() lives in
+> + * lib/efi_loader/runtime. That directory is partially linked into a single
+> + * object whose sections are prefixed with .efi_rt and which the linker
+> + * scripts place in the EFI runtime region. This header declares the symbols
+> + * defined there that are also used by boot time code, and the boot time
+> + * symbols the runtime services table points to until ExitBootServices().
 
-Add an optional is_connected() serial driver operation and a
-serial_is_connected() uclass wrapper, defaulting to connected for
-drivers without this operation. Implement it in the MSM GENI driver
-using the existing cable state and skip the console-size probe
-when the active serial device is disconnected.
+We offer variable services at runtime. The description above leaves it 
+unclear why they are not defined in this include.
 
-Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
----
- drivers/serial/serial-uclass.c   | 10 ++++++++++
- drivers/serial/serial_msm_geni.c |  8 ++++++++
- include/serial.h                 | 24 ++++++++++++++++++++++++
- lib/efi_loader/efi_console.c     | 17 ++++++++++++++++-
- 4 files changed, 58 insertions(+), 1 deletion(-)
+Best regards
 
-diff --git a/drivers/serial/serial-uclass.c b/drivers/serial/serial-uclass.c
-index 9be2ad270ad..7b96cf37638 100644
---- a/drivers/serial/serial-uclass.c
-+++ b/drivers/serial/serial-uclass.c
-@@ -470,6 +470,16 @@ int serial_getinfo(struct udevice *dev, struct serial_device_info *info)
- 	return -EINVAL;
- }
- 
-+bool serial_is_connected(struct udevice *dev)
-+{
-+	struct dm_serial_ops *ops = serial_get_ops(dev);
-+
-+	if (ops->is_connected)
-+		return ops->is_connected(dev);
-+
-+	return true;
-+}
-+
- void serial_stdio_init(void)
- {
- }
-diff --git a/drivers/serial/serial_msm_geni.c b/drivers/serial/serial_msm_geni.c
-index d278d606645..4172df7ff1e 100644
---- a/drivers/serial/serial_msm_geni.c
-+++ b/drivers/serial/serial_msm_geni.c
-@@ -532,11 +532,19 @@ static int msm_serial_pending(struct udevice *dev, bool input)
- 			   TX_FIFO_WC_MSK;
- }
- 
-+static bool msm_serial_is_connected(struct udevice *dev)
-+{
-+	struct msm_serial_data *priv = dev_get_priv(dev);
-+
-+	return priv->cable_connected;
-+}
-+
- static const struct dm_serial_ops msm_serial_ops = {
- 	.putc = msm_serial_putc,
- 	.pending = msm_serial_pending,
- 	.getc = msm_serial_getc,
- 	.setbrg = msm_serial_setbrg,
-+	.is_connected = msm_serial_is_connected,
- };
- 
- static int geni_set_oversampling(struct udevice *dev)
-diff --git a/include/serial.h b/include/serial.h
-index 0a707ca730d..eced408d8e0 100644
---- a/include/serial.h
-+++ b/include/serial.h
-@@ -265,6 +265,21 @@ struct dm_serial_ops {
- 	 * @return 0 if OK, -ve on error
- 	 */
- 	int (*getinfo)(struct udevice *dev, struct serial_device_info *info);
-+	/**
-+	 * is_connected() - Check whether a remote terminal/host is attached
-+	 *
-+	 * This is optional and only meaningful for drivers that can sense a
-+	 * real transport-level connection, e.g. a UART that detects a
-+	 * disconnected debug cable through a sustained break condition.
-+	 * Drivers that do not implement it are assumed to always be
-+	 * connected, so callers must treat the absence of this op the same
-+	 * as a true return value.
-+	 *
-+	 * @dev: Device pointer
-+	 * @return true if connected or connection state is unknown, false
-+	 * if known to be disconnected
-+	 */
-+	bool (*is_connected)(struct udevice *dev);
- };
- 
- /**
-@@ -322,6 +337,15 @@ int serial_setconfig(struct udevice *dev, uint config);
-  */
- int serial_getinfo(struct udevice *dev, struct serial_device_info *info);
- 
-+/**
-+ * serial_is_connected() - Check whether a remote terminal/host is attached
-+ *
-+ * @dev: Device pointer
-+ * Return: true if connected or connection state is unknown, false if known
-+ * to be disconnected
-+ */
-+bool serial_is_connected(struct udevice *dev);
-+
- /**
-  * fetch_baud_from_dtb() - Fetch the baudrate value from DT
-  *
-diff --git a/lib/efi_loader/efi_console.c b/lib/efi_loader/efi_console.c
-index 8d076058280..025607b81d0 100644
---- a/lib/efi_loader/efi_console.c
-+++ b/lib/efi_loader/efi_console.c
-@@ -17,10 +17,14 @@
- #include <efi_loader.h>
- #include <env.h>
- #include <log.h>
-+#include <serial.h>
- #include <stdio_dev.h>
- #include <video_console.h>
-+#include <asm/global_data.h>
- #include <linux/delay.h>
- 
-+DECLARE_GLOBAL_DATA_PTR;
-+
- #define EFI_COUT_MODE_2 2
- #define EFI_MAX_COUT_MODE 3
- 
-@@ -371,7 +375,18 @@ void efi_setup_console_size(void)
- 	if (IS_ENABLED(CONFIG_VIDEO))
- 		ret = query_vidconsole(&rows, &cols);
- 	if (ret) {
--		if (no_ansi)
-+		/*
-+		 * Querying the size over a serial line relies on a remote
-+		 * terminal answering an ANSI escape sequence. If the serial
-+		 * driver knows no cable/terminal is attached, that answer
-+		 * can never arrive, so skip the query instead of waiting
-+		 * out its timeout.
-+		 */
-+		bool serial_disconnected = CONFIG_IS_ENABLED(DM_SERIAL) &&
-+			gd->cur_serial_dev &&
-+			!serial_is_connected(gd->cur_serial_dev);
-+
-+		if (no_ansi || serial_disconnected)
- 			ret = 0;
- 		else
- 			ret = query_console_serial(&rows, &cols);
--- 
-2.34.1
+Heinrich
+
+> + */
+> +
+> +#ifndef _EFI_RUNTIME_H
+> +#define _EFI_RUNTIME_H
+> +
+> +#include <efi_loader.h>
+> +
+> +#if CONFIG_IS_ENABLED(EFI_LOADER)
+> +
+> +/* Defined in lib/efi_loader/runtime/efi_runtime.c */
+> +extern struct efi_mem_desc *efi_virtmap;
+> +extern efi_uintn_t efi_descriptor_count;
+> +extern efi_uintn_t efi_descriptor_size;
+> +
+> +efi_status_t EFIAPI efi_update_capsule_unsupported(
+> +			struct efi_capsule_header **capsule_header_array,
+> +			efi_uintn_t capsule_count,
+> +			u64 scatter_gather_list);
+> +efi_status_t EFIAPI efi_query_capsule_caps_unsupported(
+> +			struct efi_capsule_header **capsule_header_array,
+> +			efi_uintn_t capsule_count,
+> +			u64 *maximum_capsule_size,
+> +			u32 *reset_type);
+> +efi_status_t EFIAPI efi_set_virtual_address_map_runtime(
+> +			efi_uintn_t memory_map_size,
+> +			efi_uintn_t descriptor_size,
+> +			uint32_t descriptor_version,
+> +			struct efi_mem_desc *virtmap);
+> +efi_status_t EFIAPI efi_convert_pointer_runtime(efi_uintn_t debug_disposition,
+> +						void **address);
+> +
+> +/* Defined in lib/efi_loader/efi_runtime.c, used until ExitBootServices() */
+> +void EFIAPI efi_reset_system_boottime(enum efi_reset_type reset_type,
+> +				      efi_status_t reset_status,
+> +				      unsigned long data_size,
+> +				      void *reset_data);
+> +efi_status_t EFIAPI efi_get_time_boottime(struct efi_time *time,
+> +					  struct efi_time_cap *capabilities);
+> +efi_status_t EFIAPI efi_set_time_boottime(struct efi_time *time);
+> +efi_status_t EFIAPI efi_set_virtual_address_map(efi_uintn_t memory_map_size,
+> +						efi_uintn_t descriptor_size,
+> +						uint32_t descriptor_version,
+> +						struct efi_mem_desc *virtmap);
+> +
+> +#endif /* CONFIG_IS_ENABLED(EFI_LOADER) */
+> +
+> +#endif /* _EFI_RUNTIME_H */
+> diff --git a/lib/efi_loader/efi_runtime.c b/lib/efi_loader/efi_runtime.c
+> index 73d4097464c0..b2cb1d16c9c4 100644
+> --- a/lib/efi_loader/efi_runtime.c
+> +++ b/lib/efi_loader/efi_runtime.c
+> @@ -12,6 +12,7 @@
+>   #include <dm.h>
+>   #include <elf.h>
+>   #include <efi_loader.h>
+> +#include <efi_runtime.h>
+>   #include <efi_variable.h>
+>   #include <log.h>
+>   #include <malloc.h>
+> @@ -37,8 +38,6 @@ struct efi_runtime_mmio_list {
+>   /* This list contains all runtime available mmio regions */
+>   static LIST_HEAD(efi_runtime_mmio);
+>   
+> -static efi_status_t __efi_runtime EFIAPI efi_unimplemented(void);
+> -
+>   /*
+>    * TODO(sjg@chromium.org): These defines and structures should come from the ELF
+>    * header for each architecture (or a generic header) rather than being repeated
+> @@ -93,10 +92,6 @@ struct elf_rela {
+>   	long addend;
+>   };
+>   
+> -static __efi_runtime_data struct efi_mem_desc *efi_virtmap;
+> -static __efi_runtime_data efi_uintn_t efi_descriptor_count;
+> -static __efi_runtime_data efi_uintn_t efi_descriptor_size;
+> -
+>   /*
+>    * EFI runtime code lives in two stages. In the first stage, U-Boot and an EFI
+>    * payload are running concurrently at the same time. In this mode, we can
+> @@ -188,63 +183,6 @@ efi_status_t efi_init_runtime_supported(void)
+>   	return ret;
+>   }
+>   
+> -/**
+> - * efi_memcpy_runtime() - copy memory area
+> - *
+> - * At runtime memcpy() is not available.
+> - *
+> - * Overlapping memory areas can be copied safely if src >= dest.
+> - *
+> - * @dest:	destination buffer
+> - * @src:	source buffer
+> - * @n:		number of bytes to copy
+> - * Return:	pointer to destination buffer
+> - */
+> -void __efi_runtime efi_memcpy_runtime(void *dest, const void *src, size_t n)
+> -{
+> -	u8 *d = dest;
+> -	const u8 *s = src;
+> -
+> -	for (; n; --n)
+> -		*d++ = *s++;
+> -}
+> -
+> -/**
+> - * efi_memcmp_runtime() - compare memory areas
+> - *
+> - * At runtime memcmp() is not available.
+> - *
+> - * @s1:		first memory area
+> - * @s2:		second memory area
+> - * @n:		number of bytes to compare
+> - * Return:	0 if equal, negative if s1 < s2, positive if s1 > s2
+> - */
+> -int __efi_runtime efi_memcmp_runtime(const void *s1, const void *s2, size_t n)
+> -{
+> -	const u8 *pos1 = s1;
+> -	const u8 *pos2 = s2;
+> -
+> -	for (; n; --n) {
+> -		if (*pos1 != *pos2)
+> -			return *pos1 - *pos2;
+> -		++pos1;
+> -		++pos2;
+> -	}
+> -	return 0;
+> -}
+> -
+> -/**
+> - * efi_update_table_header_crc32() - Update crc32 in table header
+> - *
+> - * @table:	EFI table
+> - */
+> -void __efi_runtime efi_update_table_header_crc32(struct efi_table_hdr *table)
+> -{
+> -	table->crc32 = 0;
+> -	table->crc32 = crc32(0, (const unsigned char *)table,
+> -			     table->headersize);
+> -}
+> -
+>   /**
+>    * efi_reset_system_boottime() - reset system at boot time
+>    *
+> @@ -259,7 +197,7 @@ void __efi_runtime efi_update_table_header_crc32(struct efi_table_hdr *table)
+>    * @data_size:		size of reset_data
+>    * @reset_data:		information about the reset
+>    */
+> -static void EFIAPI efi_reset_system_boottime(
+> +void EFIAPI efi_reset_system_boottime(
+>   			enum efi_reset_type reset_type,
+>   			efi_status_t reset_status,
+>   			unsigned long data_size, void *reset_data)
+> @@ -307,7 +245,7 @@ static void EFIAPI efi_reset_system_boottime(
+>    * @capabilities:	pointer to structure to receive RTC properties
+>    * Returns:		status code
+>    */
+> -static efi_status_t EFIAPI efi_get_time_boottime(
+> +efi_status_t EFIAPI efi_get_time_boottime(
+>   			struct efi_time *time,
+>   			struct efi_time_cap *capabilities)
+>   {
+> @@ -398,7 +336,7 @@ static int efi_validate_time(struct efi_time *time)
+>    * @time:		pointer to structure to with current time
+>    * Returns:		status code
+>    */
+> -static efi_status_t EFIAPI efi_set_time_boottime(struct efi_time *time)
+> +efi_status_t EFIAPI efi_set_time_boottime(struct efi_time *time)
+>   {
+>   #ifdef CONFIG_EFI_SET_TIME
+>   	efi_status_t ret = EFI_SUCCESS;
+> @@ -447,30 +385,6 @@ out:
+>   	return EFI_EXIT(EFI_UNSUPPORTED);
+>   #endif
+>   }
+> -/**
+> - * efi_reset_system() - reset system
+> - *
+> - * This function implements the ResetSystem() runtime service after
+> - * SetVirtualAddressMap() is called. As this placeholder cannot reset the
+> - * system it simply return to the caller.
+> - *
+> - * Boards may override the helpers below to implement reset functionality.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @reset_type:		type of reset to perform
+> - * @reset_status:	status code for the reset
+> - * @data_size:		size of reset_data
+> - * @reset_data:		information about the reset
+> - */
+> -void __weak __efi_runtime EFIAPI efi_reset_system(
+> -			enum efi_reset_type reset_type,
+> -			efi_status_t reset_status,
+> -			unsigned long data_size, void *reset_data)
+> -{
+> -	return;
+> -}
+>   
+>   /**
+>    * efi_reset_system_init() - initialize the reset driver
+> @@ -482,89 +396,6 @@ efi_status_t __weak efi_reset_system_init(void)
+>   	return EFI_SUCCESS;
+>   }
+>   
+> -/**
+> - * efi_get_time() - get current time
+> - *
+> - * This function implements the GetTime runtime service after
+> - * SetVirtualAddressMap() is called. As the U-Boot driver are not available
+> - * anymore only an error code is returned.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification
+> - * for details.
+> - *
+> - * @time:		pointer to structure to receive current time
+> - * @capabilities:	pointer to structure to receive RTC properties
+> - * Returns:		status code
+> - */
+> -efi_status_t __weak __efi_runtime EFIAPI efi_get_time(
+> -			struct efi_time *time,
+> -			struct efi_time_cap *capabilities)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -/**
+> - * efi_set_time() - set current time
+> - *
+> - * This function implements the SetTime runtime service after
+> - * SetVirtualAddressMap() is called. As the U-Boot driver are not available
+> - * anymore only an error code is returned.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification
+> - * for details.
+> - *
+> - * @time:		pointer to structure to with current time
+> - * Returns:		status code
+> - */
+> -efi_status_t __weak __efi_runtime EFIAPI efi_set_time(struct efi_time *time)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -/**
+> - * efi_update_capsule_unsupported() - process information from operating system
+> - *
+> - * This function implements the UpdateCapsule() runtime service.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @capsule_header_array:	pointer to array of virtual pointers
+> - * @capsule_count:		number of pointers in capsule_header_array
+> - * @scatter_gather_list:	pointer to array of physical pointers
+> - * Returns:			status code
+> - */
+> -static efi_status_t __efi_runtime EFIAPI efi_update_capsule_unsupported(
+> -			struct efi_capsule_header **capsule_header_array,
+> -			efi_uintn_t capsule_count,
+> -			u64 scatter_gather_list)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -/**
+> - * efi_query_capsule_caps_unsupported() - check if capsule is supported
+> - *
+> - * This function implements the QueryCapsuleCapabilities() runtime service.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @capsule_header_array:	pointer to array of virtual pointers
+> - * @capsule_count:		number of pointers in capsule_header_array
+> - * @maximum_capsule_size:	maximum capsule size
+> - * @reset_type:			type of reset needed for capsule update
+> - * Returns:			status code
+> - */
+> -static efi_status_t __efi_runtime EFIAPI efi_query_capsule_caps_unsupported(
+> -			struct efi_capsule_header **capsule_header_array,
+> -			efi_uintn_t capsule_count,
+> -			u64 *maximum_capsule_size,
+> -			u32 *reset_type)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+>   /**
+>    * efi_is_runtime_service_pointer() - check if pointer points to runtime table
+>    *
+> @@ -600,108 +431,7 @@ void efi_runtime_detach(void)
+>   	efi_update_table_header_crc32(&efi_runtime_services.hdr);
+>   }
+>   
+> -/**
+> - * efi_set_virtual_address_map_runtime() - change from physical to virtual
+> - *					   mapping
+> - *
+> - * This function implements the SetVirtualAddressMap() runtime service after
+> - * it is first called.
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @memory_map_size:	size of the virtual map
+> - * @descriptor_size:	size of an entry in the map
+> - * @descriptor_version:	version of the map entries
+> - * @virtmap:		virtual address mapping information
+> - * Return:		status code EFI_UNSUPPORTED
+> - */
+> -static __efi_runtime efi_status_t EFIAPI efi_set_virtual_address_map_runtime(
+> -			efi_uintn_t memory_map_size,
+> -			efi_uintn_t descriptor_size,
+> -			uint32_t descriptor_version,
+> -			struct efi_mem_desc *virtmap)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -/**
+> - * efi_convert_pointer_runtime() - convert from physical to virtual pointer
+> - *
+> - * This function implements the ConvertPointer() runtime service after
+> - * the first call to SetVirtualAddressMap().
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @debug_disposition:	indicates if pointer may be converted to NULL
+> - * @address:		pointer to be converted
+> - * Return:		status code EFI_UNSUPPORTED
+> - */
+> -static __efi_runtime efi_status_t EFIAPI efi_convert_pointer_runtime(
+> -			efi_uintn_t debug_disposition, void **address)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -/**
+> - * efi_convert_pointer() - convert from physical to virtual pointer
+> - *
+> - * This function implements the ConvertPointer() runtime service until
+> - * the first call to SetVirtualAddressMap().
+> - *
+> - * See the Unified Extensible Firmware Interface (UEFI) specification for
+> - * details.
+> - *
+> - * @debug_disposition:	indicates if pointer may be converted to NULL
+> - * @address:		pointer to be converted
+> - * Return:		status code
+> - */
+> -__efi_runtime efi_status_t EFIAPI
+> -efi_convert_pointer(efi_uintn_t debug_disposition, void **address)
+> -{
+> -	efi_physical_addr_t addr;
+> -	efi_uintn_t i;
+> -	efi_status_t ret = EFI_NOT_FOUND;
+> -
+> -	if (!efi_virtmap) {
+> -		ret = EFI_UNSUPPORTED;
+> -		goto out;
+> -	}
+> -
+> -	if (!address) {
+> -		ret = EFI_INVALID_PARAMETER;
+> -		goto out;
+> -	}
+> -	if (!*address) {
+> -		if (debug_disposition & EFI_OPTIONAL_PTR)
+> -			return EFI_SUCCESS;
+> -		else
+> -			return EFI_INVALID_PARAMETER;
+> -	}
+> -
+> -	addr = (uintptr_t)*address;
+> -	for (i = 0; i < efi_descriptor_count; i++) {
+> -		struct efi_mem_desc *map = (void *)efi_virtmap +
+> -					   (efi_descriptor_size * i);
+> -
+> -		if (addr >= map->physical_start &&
+> -		    (addr < map->physical_start
+> -			    + (map->num_pages << EFI_PAGE_SHIFT))) {
+> -			*address = (void *)(uintptr_t)
+> -				   (addr + map->virtual_start -
+> -				    map->physical_start);
+> -
+> -			ret = EFI_SUCCESS;
+> -			break;
+> -		}
+> -	}
+> -
+> -out:
+> -	return ret;
+> -}
+> -
+> -static __efi_runtime void efi_relocate_runtime_table(ulong offset)
+> +static void efi_relocate_runtime_table(ulong offset)
+>   {
+>   	ulong patchoff;
+>   	void **pos;
+> @@ -831,7 +561,7 @@ void efi_runtime_relocate(ulong offset, struct efi_mem_desc *map)
+>    * @virtmap:		virtual address mapping information
+>    * Return:		status code
+>    */
+> -static efi_status_t EFIAPI efi_set_virtual_address_map(
+> +efi_status_t EFIAPI efi_set_virtual_address_map(
+>   			efi_uintn_t memory_map_size,
+>   			efi_uintn_t descriptor_size,
+>   			uint32_t descriptor_version,
+> @@ -973,64 +703,3 @@ efi_status_t efi_add_runtime_mmio(void *mmio_ptr, u64 len)
+>   
+>   	return EFI_SUCCESS;
+>   }
+> -
+> -/*
+> - * In the second stage, U-Boot has disappeared. To isolate our runtime code
+> - * that at this point still exists from the rest, we put it into a special
+> - * section.
+> - *
+> - *        !!WARNING!!
+> - *
+> - * This means that we can not rely on any code outside of this file in any
+> - * function or variable below this line.
+> - *
+> - * Please keep everything fully self-contained and annotated with
+> - * __efi_runtime and __efi_runtime_data markers.
+> - */
+> -
+> -/*
+> - * Relocate the EFI runtime stub to a different place. We need to call this
+> - * the first time we expose the runtime interface to a user and on set virtual
+> - * address map calls.
+> - */
+> -
+> -/**
+> - * efi_unimplemented() - replacement function, returns EFI_UNSUPPORTED
+> - *
+> - * This function is used after SetVirtualAddressMap() is called as replacement
+> - * for services that are not available anymore due to constraints of the U-Boot
+> - * implementation.
+> - *
+> - * Return:	EFI_UNSUPPORTED
+> - */
+> -static efi_status_t __efi_runtime EFIAPI efi_unimplemented(void)
+> -{
+> -	return EFI_UNSUPPORTED;
+> -}
+> -
+> -struct efi_runtime_services __efi_runtime_data efi_runtime_services = {
+> -	.hdr = {
+> -		.signature = EFI_RUNTIME_SERVICES_SIGNATURE,
+> -		.revision = EFI_SPECIFICATION_VERSION,
+> -		.headersize = sizeof(struct efi_runtime_services),
+> -	},
+> -	.get_time = &efi_get_time_boottime,
+> -	.set_time = &efi_set_time_boottime,
+> -	.get_wakeup_time = (void *)&efi_unimplemented,
+> -	.set_wakeup_time = (void *)&efi_unimplemented,
+> -	.set_virtual_address_map = &efi_set_virtual_address_map,
+> -	.convert_pointer = efi_convert_pointer,
+> -	.get_variable = efi_get_variable,
+> -	.get_next_variable_name = efi_get_next_variable_name,
+> -	.set_variable = efi_set_variable,
+> -	.get_next_high_mono_count = (void *)&efi_unimplemented,
+> -	.reset_system = &efi_reset_system_boottime,
+> -#ifdef CONFIG_EFI_RUNTIME_UPDATE_CAPSULE
+> -	.update_capsule = efi_update_capsule,
+> -	.query_capsule_caps = efi_query_capsule_caps,
+> -#else
+> -	.update_capsule = efi_update_capsule_unsupported,
+> -	.query_capsule_caps = efi_query_capsule_caps_unsupported,
+> -#endif
+> -	.query_variable_info = efi_query_variable_info,
+> -};
+> diff --git a/lib/efi_loader/runtime/Makefile b/lib/efi_loader/runtime/Makefile
+> index 859d4f5840cb..c806b143d022 100644
+> --- a/lib/efi_loader/runtime/Makefile
+> +++ b/lib/efi_loader/runtime/Makefile
+> @@ -4,6 +4,8 @@
+>   # independent code
+>   # Copyright (c) 2026, Ilias Apalodimas <ilias.apalodimas@linaro.org>
+>   
+> +rt-y += efi_runtime.o
+> +
+>   # Sources U-Boot proper builds as well, built a second time for the runtime
+>   rt-y += lib-crc32.o
+>   rt-y += lib-u16_string.o
+> diff --git a/lib/efi_loader/runtime/efi_runtime.c b/lib/efi_loader/runtime/efi_runtime.c
+> new file mode 100644
+> index 000000000000..3cf485071f93
+> --- /dev/null
+> +++ b/lib/efi_loader/runtime/efi_runtime.c
+> @@ -0,0 +1,332 @@
+> +// SPDX-License-Identifier: GPL-2.0+
+> +/*
+> + *  EFI application runtime services, runtime part
+> + *
+> + *  Copyright (c) 2016 Alexander Graf
+> + */
+> +
+> +#include <efi_loader.h>
+> +#include <efi_runtime.h>
+> +#include <efi_variable.h>
+> +#include <u-boot/crc.h>
+> +
+> +/*
+> + * In the second stage, U-Boot has disappeared. To isolate our runtime code
+> + * that at this point still exists from the rest, everything in this
+> + * directory is partially linked into a single object whose sections are
+> + * prefixed with .efi_rt.
+> + *
+> + *        !!WARNING!!
+> + *
+> + * This means that we can not rely on any code outside of this directory in
+> + * any function or variable defined here.
+> + */
+> +
+> +struct efi_mem_desc *efi_virtmap;
+> +efi_uintn_t efi_descriptor_count;
+> +efi_uintn_t efi_descriptor_size;
+> +
+> +/**
+> + * efi_memcpy_runtime() - copy memory area
+> + *
+> + * At runtime memcpy() is not available.
+> + *
+> + * Overlapping memory areas can be copied safely if src >= dest.
+> + *
+> + * @dest:	destination buffer
+> + * @src:	source buffer
+> + * @n:		number of bytes to copy
+> + * Return:	pointer to destination buffer
+> + */
+> +void efi_memcpy_runtime(void *dest, const void *src, size_t n)
+> +{
+> +	u8 *d = dest;
+> +	const u8 *s = src;
+> +
+> +	for (; n; --n)
+> +		*d++ = *s++;
+> +}
+> +
+> +/**
+> + * efi_memcmp_runtime() - compare memory areas
+> + *
+> + * At runtime memcmp() is not available.
+> + *
+> + * @s1:		first memory area
+> + * @s2:		second memory area
+> + * @n:		number of bytes to compare
+> + * Return:	0 if equal, negative if s1 < s2, positive if s1 > s2
+> + */
+> +int efi_memcmp_runtime(const void *s1, const void *s2, size_t n)
+> +{
+> +	const u8 *pos1 = s1;
+> +	const u8 *pos2 = s2;
+> +
+> +	for (; n; --n) {
+> +		if (*pos1 != *pos2)
+> +			return *pos1 - *pos2;
+> +		++pos1;
+> +		++pos2;
+> +	}
+> +	return 0;
+> +}
+> +
+> +/**
+> + * efi_update_table_header_crc32() - Update crc32 in table header
+> + *
+> + * @table:	EFI table
+> + */
+> +void efi_update_table_header_crc32(struct efi_table_hdr *table)
+> +{
+> +	table->crc32 = 0;
+> +	table->crc32 = crc32(0, (const unsigned char *)table,
+> +			     table->headersize);
+> +}
+> +
+> +/**
+> + * efi_reset_system() - reset system
+> + *
+> + * This function implements the ResetSystem() runtime service after
+> + * SetVirtualAddressMap() is called. As this placeholder cannot reset the
+> + * system it simply return to the caller.
+> + *
+> + * Boards may override the helpers below to implement reset functionality.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @reset_type:		type of reset to perform
+> + * @reset_status:	status code for the reset
+> + * @data_size:		size of reset_data
+> + * @reset_data:		information about the reset
+> + */
+> +void __weak EFIAPI efi_reset_system(enum efi_reset_type reset_type,
+> +				    efi_status_t reset_status,
+> +				    unsigned long data_size, void *reset_data)
+> +{
+> +	return;
+> +}
+> +
+> +/**
+> + * efi_get_time() - get current time
+> + *
+> + * This function implements the GetTime runtime service after
+> + * SetVirtualAddressMap() is called. As the U-Boot driver are not available
+> + * anymore only an error code is returned.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification
+> + * for details.
+> + *
+> + * @time:		pointer to structure to receive current time
+> + * @capabilities:	pointer to structure to receive RTC properties
+> + * Returns:		status code
+> + */
+> +efi_status_t __weak EFIAPI efi_get_time(struct efi_time *time,
+> +					struct efi_time_cap *capabilities)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_set_time() - set current time
+> + *
+> + * This function implements the SetTime runtime service after
+> + * SetVirtualAddressMap() is called. As the U-Boot driver are not available
+> + * anymore only an error code is returned.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification
+> + * for details.
+> + *
+> + * @time:		pointer to structure to with current time
+> + * Returns:		status code
+> + */
+> +efi_status_t __weak EFIAPI efi_set_time(struct efi_time *time)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_update_capsule_unsupported() - process information from operating system
+> + *
+> + * This function implements the UpdateCapsule() runtime service.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @capsule_header_array:	pointer to array of virtual pointers
+> + * @capsule_count:		number of pointers in capsule_header_array
+> + * @scatter_gather_list:	pointer to array of physical pointers
+> + * Returns:			status code
+> + */
+> +efi_status_t EFIAPI efi_update_capsule_unsupported(
+> +			struct efi_capsule_header **capsule_header_array,
+> +			efi_uintn_t capsule_count,
+> +			u64 scatter_gather_list)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_query_capsule_caps_unsupported() - check if capsule is supported
+> + *
+> + * This function implements the QueryCapsuleCapabilities() runtime service.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @capsule_header_array:	pointer to array of virtual pointers
+> + * @capsule_count:		number of pointers in capsule_header_array
+> + * @maximum_capsule_size:	maximum capsule size
+> + * @reset_type:			type of reset needed for capsule update
+> + * Returns:			status code
+> + */
+> +efi_status_t EFIAPI efi_query_capsule_caps_unsupported(
+> +			struct efi_capsule_header **capsule_header_array,
+> +			efi_uintn_t capsule_count,
+> +			u64 *maximum_capsule_size,
+> +			u32 *reset_type)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_set_virtual_address_map_runtime() - change from physical to virtual
+> + *					   mapping
+> + *
+> + * This function implements the SetVirtualAddressMap() runtime service after
+> + * it is first called.
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @memory_map_size:	size of the virtual map
+> + * @descriptor_size:	size of an entry in the map
+> + * @descriptor_version:	version of the map entries
+> + * @virtmap:		virtual address mapping information
+> + * Return:		status code EFI_UNSUPPORTED
+> + */
+> +efi_status_t EFIAPI efi_set_virtual_address_map_runtime(
+> +			efi_uintn_t memory_map_size,
+> +			efi_uintn_t descriptor_size,
+> +			uint32_t descriptor_version,
+> +			struct efi_mem_desc *virtmap)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_convert_pointer_runtime() - convert from physical to virtual pointer
+> + *
+> + * This function implements the ConvertPointer() runtime service after
+> + * the first call to SetVirtualAddressMap().
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @debug_disposition:	indicates if pointer may be converted to NULL
+> + * @address:		pointer to be converted
+> + * Return:		status code EFI_UNSUPPORTED
+> + */
+> +efi_status_t EFIAPI efi_convert_pointer_runtime(
+> +			efi_uintn_t debug_disposition, void **address)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +/**
+> + * efi_convert_pointer() - convert from physical to virtual pointer
+> + *
+> + * This function implements the ConvertPointer() runtime service until
+> + * the first call to SetVirtualAddressMap().
+> + *
+> + * See the Unified Extensible Firmware Interface (UEFI) specification for
+> + * details.
+> + *
+> + * @debug_disposition:	indicates if pointer may be converted to NULL
+> + * @address:		pointer to be converted
+> + * Return:		status code
+> + */
+> +efi_status_t EFIAPI efi_convert_pointer(efi_uintn_t debug_disposition,
+> +					void **address)
+> +{
+> +	efi_physical_addr_t addr;
+> +	efi_uintn_t i;
+> +	efi_status_t ret = EFI_NOT_FOUND;
+> +
+> +	if (!efi_virtmap) {
+> +		ret = EFI_UNSUPPORTED;
+> +		goto out;
+> +	}
+> +
+> +	if (!address) {
+> +		ret = EFI_INVALID_PARAMETER;
+> +		goto out;
+> +	}
+> +	if (!*address) {
+> +		if (debug_disposition & EFI_OPTIONAL_PTR)
+> +			return EFI_SUCCESS;
+> +		else
+> +			return EFI_INVALID_PARAMETER;
+> +	}
+> +
+> +	addr = (uintptr_t)*address;
+> +	for (i = 0; i < efi_descriptor_count; i++) {
+> +		struct efi_mem_desc *map = (void *)efi_virtmap +
+> +					   (efi_descriptor_size * i);
+> +
+> +		if (addr >= map->physical_start &&
+> +		    (addr < map->physical_start
+> +			    + (map->num_pages << EFI_PAGE_SHIFT))) {
+> +			*address = (void *)(uintptr_t)
+> +				   (addr + map->virtual_start -
+> +				    map->physical_start);
+> +
+> +			ret = EFI_SUCCESS;
+> +			break;
+> +		}
+> +	}
+> +
+> +out:
+> +	return ret;
+> +}
+> +
+> +/**
+> + * efi_unimplemented() - replacement function, returns EFI_UNSUPPORTED
+> + *
+> + * This function is used after SetVirtualAddressMap() is called as replacement
+> + * for services that are not available anymore due to constraints of the U-Boot
+> + * implementation.
+> + *
+> + * Return:	EFI_UNSUPPORTED
+> + */
+> +static efi_status_t EFIAPI efi_unimplemented(void)
+> +{
+> +	return EFI_UNSUPPORTED;
+> +}
+> +
+> +struct efi_runtime_services efi_runtime_services = {
+> +	.hdr = {
+> +		.signature = EFI_RUNTIME_SERVICES_SIGNATURE,
+> +		.revision = EFI_SPECIFICATION_VERSION,
+> +		.headersize = sizeof(struct efi_runtime_services),
+> +	},
+> +	.get_time = &efi_get_time_boottime,
+> +	.set_time = &efi_set_time_boottime,
+> +	.get_wakeup_time = (void *)&efi_unimplemented,
+> +	.set_wakeup_time = (void *)&efi_unimplemented,
+> +	.set_virtual_address_map = &efi_set_virtual_address_map,
+> +	.convert_pointer = efi_convert_pointer,
+> +	.get_variable = efi_get_variable,
+> +	.get_next_variable_name = efi_get_next_variable_name,
+> +	.set_variable = efi_set_variable,
+> +	.get_next_high_mono_count = (void *)&efi_unimplemented,
+> +	.reset_system = &efi_reset_system_boottime,
+> +#ifdef CONFIG_EFI_RUNTIME_UPDATE_CAPSULE
+> +	.update_capsule = efi_update_capsule,
+> +	.query_capsule_caps = efi_query_capsule_caps,
+> +#else
+> +	.update_capsule = efi_update_capsule_unsupported,
+> +	.query_capsule_caps = efi_query_capsule_caps_unsupported,
+> +#endif
+> +	.query_variable_info = efi_query_variable_info,
+> +};
 
