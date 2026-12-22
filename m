@@ -2,160 +2,147 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27859606A31A
-	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 18:05:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C482606A31A
+	for <u-boot@archiver.kernel.org>; Tue, 22 Dec 2026 18:08:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UJeW6JWM;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=JeTRlXsR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=c3ApFNP6;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=HVi0/ahu
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id ECA9960A37;
-	Tue, 22 Dec 2026 18:05:48 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4191660A7D;
+	Tue, 22 Dec 2026 18:08:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YUMLwfISJPPD; Tue, 22 Dec 2026 18:05:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org EF24E608D9
+ id pR207C0RliMo; Tue, 22 Dec 2026 18:08:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org D7C96608F3
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797962748;
-	b=V1mxlzsaPT5OU4kPtaWCtTf7JmPvIHisruWyMTiJC1HaWq6Eo5scnRPtdGKXgyM9lMG7
-	 f7BBlCT8aczDhP+fb+kUFO4ocfVAYL8x+J4NBLFNL6+EWZLDNbFVq1YQ1IlikuS/bfAms
-	 CyMaoUoRGCJokrjF6pGUhksbgVsItRu2uDYd8V48KUmNNuBOh9/mRNC2Oa9W3ExPE6lhv
-	 ATOyq/PzB7GyhxesvR//KLzteIbq/yd7X3YBgdJCWfbOJNRnAceYLw72AZ3iP3VkjLI5M
-	 dPE7Fzt+FVgwJC5L5AsRou6nNvQZXICpbIkcjSM0uajL76VQPTPfHTxMKKOKHfxevpg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1797962934;
+	b=SAf42G+Wp7zzWJUCDchPT7T5COpyn23A26AfPUnW3jJk99g0kQ1g9O161c5nAqnb5JZ2
+	 9OGMZT+8d4bqh1UAajjwFiGHlJV0qdja1n/Ngud51R7Mq4UBNIHVb8tyNE1FQqeOlTETA
+	 m3qfmuT69vSciTBTBSZZn8bLC2DIzb+v+rI6apV2b3XBCUYE0ev+6+P7wGhZtLDgHHTeP
+	 1sjVtfit17ymaTSYwEmdiT+LkevkaXmYj7C1RV06m9cPTaDWuI04yCLQ7elrnYi4EKNKz
+	 rISbA/YoJ9bxn6aQM1RyQuQtEW+YFgFowUjQqsp5YUnWhJJwzLS8ugiviG+uFILeAFg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797962748;
+	c=relaxed/relaxed; t=1797962934;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Clacks-Overhead:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=BuhIv7b8tSEdD0P17HvKcciAyp9hz1+8BJ5BbHT/r8Y=;
-	b=Pd2zLRNGZvG1iuezFtVX+HYJ4R8XHSWq0tEwH5vhHv013tRRWbRvFO8swbng6dTyAKyT
-	 mMNJIlL+qId5U33ZBoRJhqmfjPgUKprgHlaQYevhZRPGpvJGpLLX67Z6HGly88GEalpZ6
-	 P5aGM9jJ336SgpRW0a9Hz3j9MvjB11x4RZRc2aajGOO5t69ARNu1nhE6lgDUqQ1YuStEC
-	 l9PlHTeIVr3ZmuBpcUewRlAD7U7yA1ZRQuYMXgrLzrkinj2dSxCohbx+Sdd3de9uEYUeF
-	 EXxxtXDUyBXEaGkjqi6GtohzsgXn/UHDuMaR6phVSsw9EOT//DisiUZmY5/KG9s7RrA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=qMKN7BfbXFVpq+bS5eMaXy8zK7upqGnyMethB8jwgHA=;
+	b=OblPEnEBZlq6E9kCTy2JJqbh+LWyFCvd1L67nThqt/VAcKjEDxZT6nLgiNjxOXXMdVU5
+	 zggkm4sLr5+0fZE/GGfDqHKm3iK6XZTqFxS4iDHCUbTToH3PzhtkSVkuvQFCXX5IN/oLv
+	 ylwTw4A0e2pRB4yMoW1YhrOUim/AB5eTtuVf/NCvvTyJ6pXA6MdxogHtZs0O7ckJT98/W
+	 VisfPyqie1TJF1WOh5Wx5OnUJ5F5f0gcpnYw0iOtnbrf1taI76UT8o1Iq2Ab9OXZfIOYk
+	 T3d+fVZg/RpArTXrdtW93xAtlwuP2trXbICY5giH2jTmGnT/8ydC+FHXGlI6ut0wlPg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=konsulko.com;
-	dkim=pass header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=JeTRlXsR;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1797962748;
-	bh=BuhIv7b8tSEdD0P17HvKcciAyp9hz1+8BJ5BbHT/r8Y=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1797962934;
+	bh=qMKN7BfbXFVpq+bS5eMaXy8zK7upqGnyMethB8jwgHA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=UJeW6JWMQMheufLhl7ngaR7HuywgBoyhrqoTYtH6nnF0IzYeJKzjnRmGEHnUJY8It
-	 eM18t5ejaMJF7n7A1fxxWS2xLrYFIPLSR3MHYF3jSWF0wWHO4c88NPJB4iECjt8dkk
-	 7othSzuW9rLJP0g/MPC0ik6vkg0eu6zwGUi6vKKJXKAY9RT74bh7Dr+MdPgx2rE4jy
-	 Baq8kyiEawqdf56E8CGylHk1v66iI4ZBigVDLHSU1cjXdmsHy8keiuZ2FlV3fYg33F
-	 ojiaK15R7iJc+DE9hrxO+n+b9YyQFNzeqYfA+jPeWky4GTkXfyxmTxXbjmXL36kJDc
-	 6ypptt+bScIhg==
+	b=c3ApFNP6wrTvjl18GylzHabebSmVfpm4okDbj6a7EOEhAz03LzLk1zq91y33TK4dl
+	 WV+P1pJwjzyPosw/WeaxO8Er1fbSZwW73m8b3omNdZMukdvbqajPkavnWNV6fzsrMi
+	 8JgAoQ4cPtE8pPb13ijYZE4QtDVH8jkyYZIl+DIbyp0HiVTcYEiUdgwwS9QqJ71QGw
+	 HzxxtyvVf34L/Ckd2wYsvncn1bM0xGItU4+UQV2zxD9By3HyfYvrLL0BoQTpN5OoKF
+	 VjwC+BwWipkfu1ZhtQo0Gc2B+Hd8E012bTbg4RkoUflbyPa1sUYhnYpK7OsE6NvF+x
+	 /9Fo0ozm/2KcQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id EF24E608D9;
-	Tue, 22 Dec 2026 18:05:47 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9C59835E
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:05:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D7C96608F3;
+	Tue, 22 Dec 2026 18:08:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0AB6B352
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:08:52 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 8E32C608D9
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:05:46 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id E428980E5E
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:08:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NnS7dzTnMwsi for <u-boot@lists.u-boot-project.org>;
- Tue, 22 Dec 2026 18:05:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 84D0B6087B
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::334"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pZ7GDltkl6Bq for <u-boot@lists.u-boot-project.org>;
+ Tue, 22 Dec 2026 18:08:51 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 78F2780E5C
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::b133"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::334; helo=mail-ot1-x334.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=JeTRlXsR
-Received: from mail-ot1-x334.google.com (mail-ot1-x334.google.com
- [IPv6:2607:f8b0:4864:20::334])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 84D0B6087B
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:05:45 +0000 (UTC)
-Received: by mail-ot1-x334.google.com with SMTP id
- 46e09a7af769-86652a70a63so656830a34.1
- for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 10:05:45 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::b133; helo=mail-yx1-xb133.google.com;
+ envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=HVi0/ahu
+Received: from mail-yx1-xb133.google.com (mail-yx1-xb133.google.com
+ [IPv6:2607:f8b0:4864:20::b133])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 78F2780E5C
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 18:08:48 +0000 (UTC)
+Received: by mail-yx1-xb133.google.com with SMTP id
+ 956f58d0204a3-6820ec09248so889464d50.0
+ for <u-boot@lists.u-boot-project.org>; Tue, 22 Dec 2026 10:08:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1797962744; x=1798567544;
+ d=linaro.org; s=google; t=1797962928; x=1798567728;
  darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=BuhIv7b8tSEdD0P17HvKcciAyp9hz1+8BJ5BbHT/r8Y=;
- b=JeTRlXsRsYzaSzR5LzWCgqLzVClnj+iVC8DLKtaj6fMIu7gC74tZ+n6fbWX0GWVedv
- GxQVLAg0ZXM18w/1eRWo+U4PzNASDjsdqi3EDpV0c9C41Th0DRwO9kch7TYaJBs643jT
- Po9r81Yjx3VEzNCqQg5lsO1wO7JaAVHGVZjpk=
+ bh=qMKN7BfbXFVpq+bS5eMaXy8zK7upqGnyMethB8jwgHA=;
+ b=HVi0/ahuyPEhECl0vgm18cA5nLcMRWcv/3OuJhPtftQSGV7QRKQwUkVrvjZLKdLRd9
+ K8zlO3abNZQMQ35vhw9eiMYfwho9bruh1kSvUBKN/7/IYTzu4PZu5YYfbs7FXdFvPkui
+ zzIcktVYE7qjhZ+xlcdOhUsbcV4LsuLkn3SCSwT8D9VK8w1PMZS2EWQD/6B3UI2IQuQZ
+ S0e2C2MbHk+ad1OURXG5mtgMAWJLV4Le89nAt45mJ6mllMLsOsdqY7F5zsluN4dRlkqA
+ NpbvHD5+9yd8stxVMs4W2ltnpaVgIMEDo8T4HGJA2NEUTDiMl3zNcP7mzZtq8YqWSLAv
+ C9lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1797962744; x=1798567544;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
+ d=1e100.net; s=20260707; t=1797962928; x=1798567728;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=BuhIv7b8tSEdD0P17HvKcciAyp9hz1+8BJ5BbHT/r8Y=;
- b=QnA8T8toeiM9SpTob8gnc1+F339Zb4L0tNRueD2PQavFAagWZe5VijY2EACdct3hML
- zPDUsIcubFQAqsdMM+yrYbC0T1sRTb8Ssew/4mnkUSjZJ2dLESol7lz1B4xdEpA0kRWG
- 0ZkMPBE+SHphcCqNoYWC05JrupBLtl2h9MGu+GcL0HGFr/Po9wo3mx000GaTFXvLZMPF
- zStfh7UTL0TO3PfHNIDJyhXa+XD3ucS3YNmq7Hrv5DhndDV0oaahuJXejhUk/FDCkBNq
- TvmazjyvRQrwkjspMSMdoMSMThAOHYKkMa3PKug5FpIuzSNLOoWqN2Ri6bOuD4XUBRPb
- mjNw==
-X-Forwarded-Encrypted: i=1;
- AL+hErECGGSERg/A0Bxma4+4WwhN2KL3nzlOfgsYpZolKhXzUTUELZseQPxvq8BM3cMpF/l2u98PEOk=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFsLl06dyvgvbgppDB6NdO3WKjdaPBwmj5JdBL7MOOGNkXgNniZ
- SMKxmoi05f+6jKGGgdjA90FFkBDZq49/G3R5rj2i7fYC+z9zYpB1V2Kk2QpRKImNtiU=
-X-Gm-Gg: AZFdTZdRdWuy/ykg7sdH0m5HxXzatRpNI3M8mvoBgpSzyGaSIcUjj8vkKNlMkTd3o3q
- 4n1dhb8dI6+d6zoWphw9RsK+09JBX1arl/RpKwmLx6+Rlvwal8l0UU8tiphrUj+cxW1EOEhaqY3
- eeFBeVylYTxVsh1a8F4pEQ1qW0H/JGHXs10U2UyTHXPecyoPTmruFfG0Qg2ARcWaBroNcqAXdnk
- VB4eXyi7J6zR9ua/p0EivE+kdQnPr1pijxxFwV1lDN8h5rcWnnDjPHHiQh5M9BHWeKRmOJkQ/0c
- 9hhfygsaHvGYWOF5SOTyxTjlLJbzucm/ia4xH5W0kBpJk2hnqq6xPn9ikd2mNstnOz8pefaeB0h
- XTJhADcR8iH42+9gMlFWhuttOqudYZ0qCoEmMQ5pghsq9MuXZRLyEwXUBFXFLo9VBuCcKpUGwHr
- 0BoAetTTK7+BniqlXzAmBTV4WJHUxvexcRD2dl5mHzctGzuWfW7zszzAsD4ucMDKTr+Loc7pxEH
- p5RVoCKpnTXaW/pmpBAHnq1h3mnyH7I2wyNBUJ4AQ2eiSwophVI//Sw8Uy8s+h/eFdaH3Ii2+TA
- IA6983MmMttzimbSw38S9rSWFvrcOvZKmM91QjFO+rvmsvE4rc0HkTA6EbrX/4OEUr2m5gDtB9N
- umvllXcXPXx7v1ULCWU4qlxzuz+WLQqSPrH51lt3rD+ZlQKpP/yqszsOpvAXhuWyQwids7xgMNZ
- D4KXRFX7j7HdzXJImqADDPvZzFnw4gW1E+5xAZj5qdnRkGhd/151ba
-X-Received: by 2002:a05:6830:314a:b0:866:8c62:b45e with SMTP id
- 46e09a7af769-8668c62b5bdmr1281478a34.23.1797962744067; 
- Tue, 22 Dec 2026 10:05:44 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8664d1ab918sm11861368a34.6.2026.12.22.10.05.42
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 22 Dec 2026 10:05:43 -0800 (PST)
-Date: Tue, 22 Dec 2026 12:05:41 -0600
-From: Tom Rini <trini@konsulko.com>
-To: iav@iav.lv
-Cc: Vignesh R <vigneshr@ti.com>,
- Takahiro Kuwano <takahiro.kuwano@infineon.com>,
- Simon Glass <sjg@chromium.org>, Marek Vasut <marek.vasut@mailbox.org>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- u-boot@lists.u-boot-project.org, Nia Su <nia.su@sifive.com>,
- Peng Fan <peng.fan@nxp.com>, Quentin Schulz <quentin.schulz@cherry.de>,
- Cole Munz <Munzzyy1@proton.me>, Boon Khai Ng <boon.khai.ng@altera.com>,
- Daniel Golle <daniel@makrotopia.org>,
- =?iso-8859-1?Q?Jo=E3o?= Loureiro <joaofl@gmail.com>
-Subject: Re: [PATCH v4] spi: sf: Probe a flash at the requested speed and mode
-Message-ID: <20261222180541.GF7757@bill-the-cat>
-References: <20261221-spi-probe-speed-v4-1-3647dfdfba49@iav.lv>
+ bh=qMKN7BfbXFVpq+bS5eMaXy8zK7upqGnyMethB8jwgHA=;
+ b=N82Xvmvb2oF3/X1xtgCP+oZoC2DvPI6Pj7vER0OF0V3iegdhrxNB5YLwVMt3s0g270
+ wyWThilXsDbw/b+W5Z1ErDk3fjg6QkGIRNwxdnf3DVpdOVqpDaFfXaumBq/u8stEEsJi
+ XxmI6Z9lVrgiMTHZvvb4hAe4o5wB30JDM3Ukv+816oFMEnV2i1x6M3TGyoC+NdV3ziGu
+ 9f1e9MUOn8QIhZcb7ODt6GqEMd3mnNT1vqOa1CwxJbcMHwTG+qtIhM5aF6ROfMpnJNeV
+ AOTzd6vg6Vk2GIYKw4NE6D2mDm+t5lt2n2pQ2oKKLHvBawo0geDkAXMS+b0PK6mFdR3D
+ ZRSw==
+X-Gm-Message-State: AB4q+uEib+Iaq01GqXJvuzfgM+Bhdsk2LeOXNaY+hTRchO2ZIaHlLUSw
+ OCiayS8g4/icSc7gZi+CAGHCcXXK1tChQP9R+uos3QWGVmvFaRMafN1Q1r78jYHET1yuYxX8p+v
+ z0Rz6wnMeug3/+WE7z8Lum2wEuUu/4lXC4QHxjcvBPw==
+X-Gm-Gg: AZFdTZdhVudsyV/k6tRza08LifLAJXIjTVXbzg/kkn3wYVQl1xqObb8+4UKe2DkAgbU
+ dW2LrS+fk+9hk/Mj80JCVIcRQxCg40GeaYLz2pcZJwnrOLNkBKu8hU/B2ezdKwEbIA1g2ztjvhI
+ aeND+vksF3oe0546SQpCtku/13KSVCYHOuFUzRtGoFLpCI4lIcLFBopDoV+P6dUdvJIRRcV+QIz
+ tr8gY5+yMr6OciXpKCvOgiu/GlA+uRUmXqNNRE6L2/ye5h4VOI+FhzhU+b5hN1dR9DMioZnYmBp
+ vDw0PG8NTNI/qhL0hVse+S1evzpmvLE8trPy89XQr39CDytJQo9+vYsKetjwMmQN/jtWdN557sL
+ 6Rnvftdjm8U85xymSYX7suwtLcbgkMl6DwcFHxFJIADHldX4gFofCgB9QODR22df4PwioSvlAxn
+ C78iPsgM8GBu6Ei3CicA2+df3S21za+qCTCb0GfNLqGpJ8rsUSmby7qsGqtsdlgLNGxjzPmB190
+ kPG/t1+0o+iG6p++IWqjW13oBA7EIN4lA77ud2yy3KK5LmZRN3vF/kKf62m56RVVwGsPvBi2Wqd
+ adobN0yirjTvLCTjsA9MK6QX9Xl667x763Gj6Jcd4w3pSicCDGQ1fQgty62OG3goITRuURXUNUb
+ HU40v69AvVxhBgeA3dpxoLFM7/OjgE/YiKMf5JLwFcDfuJ/mi8ZxEzTgcUoM03mRrGxy14Vp3UL
+ vjzMNV41yb0t7Es2G7qvOZxMP0bo0Nf0BM0sV99UrhGN2SV5F6QcjGYo+5MkXySlIIiEJAEzAT1
+ yF86ZBJTeVAKVoZUQ==
+X-Received: by 2002:a05:690e:1088:10b0:681:ea3d:ac10 with SMTP id
+ 956f58d0204a3-6820eb30e7amr750732d50.28.1797962927615; Tue, 22 Dec 2026
+ 10:08:47 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="7/R/dkDAmu1oAvCc"
-Content-Disposition: inline
-In-Reply-To: <20261221-spi-probe-speed-v4-1-3647dfdfba49@iav.lv>
-X-Clacks-Overhead: GNU Terry Pratchett
+References: <20261222165445.GD7757@bill-the-cat>
+In-Reply-To: <20261222165445.GD7757@bill-the-cat>
+From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Date: Tue, 22 Dec 2026 20:08:11 +0200
+X-Gm-Features: Aa3M54oRqqFiiPUK2_Xa6WJC_G1TG16w5PbvHSe3iHp9Q56ZM4pKGJWULeYknQs
+Message-ID: <CAC_iWj+qDqg-Jux13mbiAH-1HJOSQqdgYj6e+RXXbotw=WyOZA@mail.gmail.com>
+Subject: Re: New Defects reported by Coverity Scan for Das U-Boot
+To: Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, Heinrich Schuchardt <xypron.glpk@gmx.de>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -165,92 +152,189 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Tom,
 
---7/R/dkDAmu1oAvCc
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+All these seem false positives from coverity
 
-On Mon, Dec 21, 2026 at 06:54:41PM +0000, Igor Velkov via B4 Relay wrote:
+Thanks
+/Ilias
 
-> From: Igor Velkov <iav@iav.lv>
->=20
-> 'sf probe <bus>:<cs> <speed> [<mode>]' ignores the speed and the mode
-> for a flash that has a device tree node: the probe, and with it the
-> JEDEC ID read, runs at spi-max-frequency and in the device tree mode.
-> The requested values reach the controller only after the probe, through
-> spi_set_speed_mode(), while slave->max_hz and slave->mode keep the
-> device tree values. Without a mode, sf probe passes
-> CONFIG_SF_DEFAULT_MODE, so after the probe the controller runs in that
-> mode rather than in the device tree one. A mode given once also stays
-> in the controller for later probes without one, since the bus still
-> caches the device tree mode and the bus claim does not reprogram it.
->=20
-> On ROCK Pi 4A the device tree sets spi-max-frequency =3D <108000000> and
-> the flash does not answer at the resulting clock, at any requested
-> speed:
->=20
->   =3D> sf probe 1:0 1000000
->   jedec_spi_nor flash@0: unrecognized JEDEC id bytes: ff, ff, ff
->=20
-> Add _spi_get_bus_and_cs_at() to the SPI uclass. It probes a slave that
-> has platform data with the requested speed and mode and restores the
-> platform data right after the probe, so the slave keeps the requested
-> values and the platform data stays as the device tree set it. With
-> dt_mode it keeps the device tree mode. Add spi_flash_probe_at() on top
-> of it and use it in sf probe with an explicit speed; without a mode
-> argument the device tree mode stays. A speed above spi-max-frequency is
-> honoured, as it already is after the probe. The other callers of
-> spi_flash_probe() and _spi_get_bus_and_cs() do not change.
->=20
-> With this change:
->=20
->   =3D> sf probe 1:0 1000000
->   SF: Detected xt25f32 with page size 256 Bytes, erase size 4 KiB, total =
-4 MiB
->=20
-> Add a sandbox test for it.
->=20
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> Reviewed-by: Simon Glass <sjg@chromium.org>
-> ---
-> Tested in sandbox (the new test fails at slave->max_hz without the
-> change, and at the controller mode with v2) and, with v3, on ROCK Pi 4A
-> with U-Boot proper chainloaded: sf probe 1:0 at 1 and 10 MHz detects
-> the flash, without a speed it reads ff ff ff at the DT 108 MHz, modes 0
-> and 3 detect it, modes 1 and 2 read ff ff ff. With v2, modes 1 and 2
-> detect it, and the next 'sf probe 1:0 1000000' reads ff ff ff.
-> ---
-> Changes in v4:
-> - Rebase on next (conflict in test/dm/sf.c), no code change
-> - Add the SPI-NOR maintainers, missing in v3
-> - Link to v3: https://lore.kernel.org/r/20261027-spi-probe-speed-v3-1-33e=
-056720925@iav.lv
-
-FWIW, I was waiting until the RELR changes came in, as that saves us a
-bunch of space on arm/arm64, and I think v3 pushed one platform just
-over the edge on link size, while being an entirely reasonable change /
-fix to otherwise make.
-
---=20
-Tom
-
---7/R/dkDAmu1oAvCc
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCayq79AAKCRAr4qD1Cr/k
-CjaAAQDZnOcNGr2y21v6kGBPZDThyU8LZopRa6Up9Ol7jWsF8QD/cjqjvyGu7GuU
-dohQBv87kWKpTmlhenmvvyoa92ZFTwk=
-=t3s8
------END PGP SIGNATURE-----
-
---7/R/dkDAmu1oAvCc--
+On Tue, 22 Dec 2026 at 18:54, Tom Rini <trini@konsulko.com> wrote:
+>
+> Hey all,
+>
+> A few new problems with the EFI image clean up it seems.
+>
+> ---------- Forwarded message ---------
+> From: <scan-admin@coverity.com>
+> Date: Tue, Dec 22, 2026, 10:19=E2=80=AFAM
+> Subject: New Defects reported by Coverity Scan for Das U-Boot
+> To: <tom.rini@gmail.com>
+>
+>
+> Hi,
+>
+> Please find the latest report on new defect(s) introduced to *Das U-Boot*
+> found with Coverity Scan.
+>
+>    - *New Defects Found:* 4
+>    - *Defects Shown:* Showing 4 of 4 defect(s)
+>
+> Defect Details
+>
+>
+> ** CID 664290:         (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 480           in
+> lib_test_efi_image_parse_section()
+> /test/lib/efi_image_loader.c: 485           in
+> lib_test_efi_image_parse_section()
+>
+>
+> _________________________________________________________________________=
+____________________
+> *** CID 664290:           (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 480             in
+> lib_test_efi_image_parse_section()
+> 474             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> 475             img.sections[0].PointerToRawData =3D 0xfffffe00;
+> 476             ut_asserteq(false, parse_image(TEST_IMAGE_SIZE));
+> 477
+> 478             /* The file alignment is not a power of two */
+> 479             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> >>>     CID 664290:           (FORWARD_NULL)
+> >>>     Dereferencing null pointer "img.opt32".
+> 480             opt_set(&img, FileAlignment, 3 * TEST_FILE_ALIGN / 2);
+> 481             ut_asserteq(false, parse_image(2 * TEST_IMAGE_SIZE));
+> 482
+> 483             /* The file alignment is 0, which is not a power of two e=
+ither */
+> 484             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> 485             opt_set(&img, FileAlignment, 0);
+> /test/lib/efi_image_loader.c: 485             in
+> lib_test_efi_image_parse_section()
+> 479             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> 480             opt_set(&img, FileAlignment, 3 * TEST_FILE_ALIGN / 2);
+> 481             ut_asserteq(false, parse_image(2 * TEST_IMAGE_SIZE));
+> 482
+> 483             /* The file alignment is 0, which is not a power of two e=
+ither */
+> 484             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> >>>     CID 664290:           (FORWARD_NULL)
+> >>>     Dereferencing null pointer "img.opt32".
+> 485             opt_set(&img, FileAlignment, 0);
+> 486             ut_asserteq(false, parse_image(TEST_IMAGE_SIZE));
+> 487
+> 488             /* Two sections share their raw data */
+> 489             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 2);
+> 490             img.sections[1] =3D img.sections[0];
+>
+> ** CID 664289:       Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 437           in
+> lib_test_efi_image_parse_headers()
+>
+>
+> _________________________________________________________________________=
+____________________
+> *** CID 664289:         Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 437             in
+> lib_test_efi_image_parse_headers()
+> 431     static int lib_test_efi_image_parse_headers(struct unit_test_stat=
+e *uts)
+> 432     {
+> 433             struct test_image img;
+> 434
+> 435             /* The headers run past the end of the image */
+> 436             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> >>>     CID 664289:         Null pointer dereferences  (FORWARD_NULL)
+> >>>     Dereferencing null pointer "img.opt32".
+> 437             opt_set(&img, SizeOfHeaders, 2 * TEST_IMAGE_SIZE);
+> 438             ut_asserteq(false, parse_image(TEST_IMAGE_SIZE));
+> 439
+> 440             /* The optional header is shorter than its fixed fields *=
+/
+> 441             test_image_init(&img, true, 0, 1);
+> 442             img.nt->FileHeader.SizeOfOptionalHeader =3D 0x40;
+>
+> ** CID 664288:       Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 423           in lib_test_efi_load_pe_measu=
+re()
+>
+>
+> _________________________________________________________________________=
+____________________
+> *** CID 664288:         Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 423             in lib_test_efi_load_pe_mea=
+sure()
+> 417             /*
+> 418              * LoadImage() takes a file alignment that is not a power=
+ of two, but
+> 419              * the image cannot be hashed for its measurement: it mus=
+t be marked
+> 420              * as not authenticated, so that StartImage() refuses it.
+> 421              */
+> 422             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES, 1);
+> >>>     CID 664288:         Null pointer dereferences  (FORWARD_NULL)
+> >>>     Dereferencing null pointer "img.opt32".
+> 423             opt_set(&img, FileAlignment, 3 * TEST_FILE_ALIGN / 2);
+> 424             ut_asserteq_64(EFI_SECURITY_VIOLATION, load_image(TEST_IM=
+AGE_SIZE));
+> 425
+> 426             return 0;
+> 427     }
+> 428     LIB_TEST(lib_test_efi_load_pe_measure, 0);
+>
+> ** CID 664287:       Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 312           in lib_test_efi_load_pe_heade=
+rs()
+>
+>
+> _________________________________________________________________________=
+____________________
+> *** CID 664287:         Null pointer dereferences  (FORWARD_NULL)
+> /test/lib/efi_image_loader.c: 312             in lib_test_efi_load_pe_hea=
+ders()
+> 306             hdr_size =3D ALIGN(table_end, TEST_FILE_ALIGN);
+> 307             size =3D hdr_size + TEST_FILE_ALIGN;
+> 308             ut_assert(size <=3D sizeof(buf));
+> 309
+> 310             test_image_init(&img, true, IMAGE_NUMBEROF_DIRECTORY_ENTR=
+IES,
+> 311                             num_sections);
+> >>>     CID 664287:         Null pointer dereferences  (FORWARD_NULL)
+> >>>     Dereferencing null pointer "img.opt32".
+> 312             opt_set(&img, SizeOfHeaders, hdr_size);
+> 313             img.sections[0].PointerToRawData =3D hdr_size;
+> 314             for (i =3D 1; i < num_sections; i++)
+> 315                     memcpy(img.sections[i].Name, ".bss", 4);
+> 316
+> 317             /* The section with data overlaps the end of the section =
+table */
+>
+>
+>
+> View Defects in Coverity Scan
+> <https://scan.coverity.com/projects/das-u-boot?tab=3Doverview>
+>
+> Best regards,
+>
+> The Coverity Scan Admin Team
+>
+> ----- End forwarded message -----
+>
+> --
+> Tom
