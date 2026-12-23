@@ -1,149 +1,146 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7DD606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 09:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7F2606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 10:25:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=QLh0j+OH;
-	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=Y3g4pGmC
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Z4ioYlkq;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YWqXHIgb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id F0E8D60AAA;
-	Wed, 23 Dec 2026 09:35:34 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 0-aOkH3pKMfP; Wed, 23 Dec 2026 09:35:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1C300606FD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798018534;
-	b=bNrcX2iJP7bqpZ7yB4/i8UgqiCzpNn/lYAnQlExWgh1fQkiZSTXAl1KAf3cJtO7Tt/7q
-	 2j3ajHt9QP1zQB4xDYZKLJrYwGQkbhhbsryaY/GbqTjMTlhUE6wFd7JWeyK55yEavEaar
-	 w1IEC7RxfLN0z00yqThat4PBD1JyuM+FeTIFuOKbG1bJF3j7SnURKIzHyhDIoEokGAT/r
-	 VibJGXOZZ2MzYuGviSIefD+EBZSjQfWPKsm82UkjpA35dKZqsI45Ebc9+yE7Fdqab5Q9o
-	 JdO0UB85bZeZx3QMagIksPlC9okAnwGj7rF4PEL7tB6PaCEoycphQYvnvj86Qv+YAfg==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798018534;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=CYmXhZpHF1KmsABXKssWL91RxzXzWvz4V+WyN7pqftw=;
-	b=sKNLhEPWOr5221bAAaiTPEK6lq9cCtNvGRrD3rNgjv4z65ZDR1iijfKuOVASSqKn2w/G
-	 KGezGoRdXcHH2SkhRT/6yu1oEAeD52E5XGw2Ge6sdUWmIk7AECSmi+D3ypHRZ90Cr2rLh
-	 7j5WWQDo6q2aAfkCPSjeb+GgvRoW88OWuuuEWN+aBYtCN7YSAo/TLfdaoCMf6knpzy1wU
-	 /9Rn/IJxD7ua1ZbiBvLMSQra/lU1kMzDgBnyjsii41veg8RdRNE7P3l7w7gLRJrK6DW/8
-	 KB3CLcwelFKKlKjFNP0BojoYi4oFIqrFo9NaYsGT4fuk+I/yMh3JPPZV9VpV5NPzQHg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798018534;
-	bh=CYmXhZpHF1KmsABXKssWL91RxzXzWvz4V+WyN7pqftw=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=QLh0j+OHKGU/22zaOEcfHoBJZZp4gt3+Frc1g9QL3xgmXHDG7kF6Ros9inEo4Zxfl
-	 Q1iuKBkFvzjc23yu7WIG7m1lOb5z6HHnYm7SbzPTZddhXa679rTkHRwjEESHPm+MLf
-	 4sLvUlTlqVenGDsLkpcVn03ZPw7ZqucMUnXrYVpQTYtbjyukJsRNZgS+cUCu/24pAF
-	 0kGog6ke++PqhiI7tKuiHu+hcPgMWmCdxF7fIH5Mo16WtN/YjXDcFOYgGNqGqeal8Y
-	 NWySPhh9Wqebd34N2WnZXfuTnl9gzxVF2SyWJ64g0peZ7mmtl7J9VUsMT9vlFw+eYX
-	 6TSLwPkiR/UrA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1C300606FD;
-	Wed, 23 Dec 2026 09:35:34 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id A46ED22D
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 09:35:32 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 8CEE140AFE
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 09:35:32 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 897D340B1E;
+	Wed, 23 Dec 2026 10:25:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id D1k4J5NF7vcN for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 09:35:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org 5F58740A8C
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::635"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::635; helo=mail-ej1-x635.google.com;
- envelope-from=alchark@flipper.net; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=flipper.net
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256
- header.s=google header.b=Y3g4pGmC
-Received: from mail-ej1-x635.google.com (mail-ej1-x635.google.com
- [IPv6:2a00:1450:4864:20::635])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 5F58740A8C
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 09:35:30 +0000 (UTC)
-Received: by mail-ej1-x635.google.com with SMTP id
- a640c23a62f3a-c526cd606f0so236519166b.3
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 01:35:30 -0800 (PST)
+ id YA8oddB9vSZI; Wed, 23 Dec 2026 10:25:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org B9D4840B08
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798021524;
+	b=rqitle5eTJ+ufkyBstSXlGBw2Ib2FpjunqX3AE+2kzXSJR25NVYQ4T5Dx14dfg8cw7vq
+	 zcIlYM6KROa7pThZfHYJRRHtfckAMNsQRLNKkAbYXdo/T5+RPmQe7qHapuE1HvMK/KCfY
+	 7SdFSjpiaIGcJg0WbZBhDc6IqaHTodvZqwEGktEIhaJ4AsOt+MKPyO9TxfLZbxDII7TI6
+	 sB4Ag5Blo1BiSs9LOGMfCIu11ZpeY0xKPFe5NR0d4/BzBz/8LSX/XQRgHQJW4dzNr1bub
+	 4NIZvjkRoNbsGG6zBzS6AAN7m5SuI3hPvkBiY4y0Df2DPlpVFH56N9t9+RoNDUvLiBA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798021524;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=H8IqVHKBfSaOfbVTLCCz/O8UpHxd7Uh8NDc9comYP1k=;
+	b=izRzzM214brkWQrYhGLwqVpwpvutyMwTQeawH4MTgtwfuWFB2wwtSNZutFJLNuL4gJNk
+	 bSi/M7r4MMJB9vhqOKwy4EL+aj4Z2gaijVgrzYrgbhQAdECq+6KZq4uaOOUHZYdWWhHGq
+	 nWkSk1Q0L1TXMC6kpKQ6BoQPOLqfpmF8EMXv4XQPYaytcegA36UQ8LSm3yJ+nwK1kvTeu
+	 H1pIpJrXFEZ7XYlbWiTIZ1BeqZHSdKxztgYXIgz91vSC0Q15TmeRVJbnU/0P8k9BU6je6
+	 5dgbquVaHMLPzxN05BNSldE8Af8lbQV3MhogmyE3xPQXcOy70KoVK8L2Qk0tYfFugVw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=flipper.net; s=google; t=1798018529; x=1798623329;
+	d=lists.u-boot-project.org; s=default; t=1798021524;
+	bh=H8IqVHKBfSaOfbVTLCCz/O8UpHxd7Uh8NDc9comYP1k=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Z4ioYlkqWgGsVcPbwD8gpsijpEIyWhIzvsnHzSCIZlR7WoYOX7XEQfJ5CazWQrF3U
+	 sGUywXOtLUsrVCT07mezFQq3oliyEWDYjGfMzoZ95jT6ll4BTyA8pw5HL0yo7YCuro
+	 IXilFnKUoY2XXBT4LiPYE1ZTnTR7KAa6EwJkY03hDz96XsDWQSwWSy5eub9F5HCwLY
+	 AwmMlsddq6tzc1cO1wDandGsHkaXVSxzglMBt0d5gc4kJTxvEvVm4QsO4nsjHAHsre
+	 YWmdC8ELMgXm9oxdNOC4By3oJWs9L7oIE8URDC+UEaIqhyU1XgYAT6Mj8tyeRYUFnC
+	 cN+Kcx8TH2gZA==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp4.osuosl.org (Postfix) with ESMTP id B9D4840B08;
+	Wed, 23 Dec 2026 10:25:24 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7002D6C
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:25:23 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp1.osuosl.org (Postfix) with ESMTP id 4985E80E5F
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:25:23 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id j7bvi_HW4sIT for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 10:25:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 49CAA80A7B
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::112d"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::112d; helo=mail-yw1-x112d.google.com;
+ envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=amarulasolutions.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=YWqXHIgb
+Received: from mail-yw1-x112d.google.com (mail-yw1-x112d.google.com
+ [IPv6:2607:f8b0:4864:20::112d])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 49CAA80A7B
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:25:21 +0000 (UTC)
+Received: by mail-yw1-x112d.google.com with SMTP id
+ 00721157ae682-8b8fb9dcb2fso17906357b3.3
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 02:25:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=amarulasolutions.com; s=google; t=1798021520; x=1798626320;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=CYmXhZpHF1KmsABXKssWL91RxzXzWvz4V+WyN7pqftw=;
- b=Y3g4pGmCYMozxyMUf+jlff0kdAULlYcXUcyBursNw8v2Kue6RK2Ztq0dpPImj6u1bj
- ZQ+AFft4OVsscB5KtpTLaDUhD5DsPXI3Wu5wZQ1HZLaOBfS9P4ICdFLWvelAHlZwdJc3
- Y2J0U+v2x4MFW7/sCB46WZgSiTWm8H+Zd6kLtE3zLJafsvK+2GfYOEE1sYmAOSaF2lIl
- 0/SfinKle8jFfOWfCI2SpF6Uqn3EBR7gUsT0wlhvYUjDIqhGnrkbVSQLdebCGqhttehs
- WhvWuKtRVZBDK8VA1mC7jSlsuHZYlttMoWWPwhWF1cSRA9nu11KFwLT4rrkKgD+E8Vik
- j7DA==
+ bh=H8IqVHKBfSaOfbVTLCCz/O8UpHxd7Uh8NDc9comYP1k=;
+ b=YWqXHIgbU0JwZIE4kbSJXcpHGdNC634Oa9hok7TUoX1rq4IknTF+AmB622N9++FA0T
+ YKkmfof+9/X4ZLw320srSvn1dU9w0NdVlgNoBOoAFTWdvQ6erLE/TqxKCAqofV4IcI5k
+ UgZD+AoED/j/808VCzQfJBIfRcLCR1bAFuG/U=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798018529; x=1798623329;
+ d=1e100.net; s=20260707; t=1798021520; x=1798626320;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=CYmXhZpHF1KmsABXKssWL91RxzXzWvz4V+WyN7pqftw=;
- b=FFZ3NMAAOaFOiMTo37qgqlW/u+5aTsJ72pVtOj3bpBIOKh00Ui9L47S7DT4tl9FpKh
- b96rLpp1Xnh/9dyoc2wwR8nsv9e2Vyc1SyhV+AQpNpuptVYZiyQUOEGxJ0ADHT1edfmL
- YnrDf0gIZuVp1KOGGg/tNjrfqtv/ZkG2YdAVAczxA5oYi6MBy/8unA3/ivk+OMbUfn5N
- ND+jsgLGSNHkAyzY/OTP+Zt3U5K04W4PAClqpcptIfp2V0sWpN/MOEoVEv4qhOJQafon
- +3lT+jMN1qvRlND31kTXB0HTcOE+CVJ/xMIW8AJPVle1a44M4EhIwjhoyrpxc5pJraaT
- 159A==
-X-Forwarded-Encrypted: i=1;
- AL+hErHLwYrECGKd8J93gp6qFtfxPFAFFjcWqCUSXtCg/T97+/5ovqVfG4pUDuUTkJq2ef/AR9UdSKg=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFw0QG8lBz240/1TWKNCAsQH2XXZaUkd69h5wgF+V0lavUwepka
- AJNKePeYfAhHpQI39eJLAF793FQ6QfuV5MpgeU7O2uaERv3gmCTP7WBga+KtbTi6I3RhYAl866P
- lTSoWENRYhrx5o9Xg1xZj+ePfNJFGYfu8pHWCIMVM1o5K1D3hA/9sFn4=
-X-Gm-Gg: AZFdTZetTwFIvgjWsVsGGjZR4vZJvo4f5FMvvK3I5Gm+ebKosOBezhj59iMcVZCzygK
- ey6Z7OmjUzQaaX1sKXy5q0MebcRBbeey9Kqj6Ouf/AL+2IGCXrcYLLncIlK2yqKA0GBEkgKGMFg
- Gql5B0LVCIzH95VVRcf59JppRv90G0MjXQPWQTNV2gsXqVgZ0Ja0Nwe1DZC6veRv4054aI/IpxE
- PP2T88szgDAXyfttzpTc5XxL6BysvJU76MG5Kks1yq1sHxvtk6Sx5wapDEnimlWASOh3IPtcejm
- eI17sTxKhMjkgvKuZPdbVO95w+OE/+le4IhDPrqlzrVVBHDu8Mw2UoVsUy+epfm0KS8QGtfQ6Yg
- PhEmOdV5eZ4K2HIyrvUJQJIVorr/1fueKn4a4bBaKoYar40/cAZ7D2pyBKJNxWXBH4IbifnaaJI
- aNUUztn7hoPinZaabwHioPqI1zGLh94Se6Ej+d
-X-Received: by 2002:a17:907:3d05:b0:c52:75bb:c86e with SMTP id
- a640c23a62f3a-c59ea807f85mr370952966b.26.1798018529113; Wed, 23 Dec 2026
- 01:35:29 -0800 (PST)
+ bh=H8IqVHKBfSaOfbVTLCCz/O8UpHxd7Uh8NDc9comYP1k=;
+ b=oe900LBm6PrZUmxQMSVQGTyxergvuu2vZnXDd6mPWFMV5yf3qDnfwwkqJ+1wBOMD7Z
+ XS3zWTp6emdFF521fHj4TKpoKD/kxVZPI306FIQqKxejj2uPY5a6LrbSKxxCCs1MlYED
+ 1x9Izi4Ob9Q8ISnqy7kb+XAFFojamnbxvwAdTqfFD9dQGEIodYYbzOGwBFqKWfTn2uHz
+ NskDn+RKCCvZNQ8h1Ls3SjcyM+TVrjdCSSWh5jLDqHM9ninZu1xYpaq2eMxLMRowLgON
+ GTxQJKABQGiqbLnwxIWkOxna5eEha4nNXp13va7leWoPrx7ktgjpG0cRv39/zo1dHlhO
+ bTvw==
+X-Gm-Message-State: AB4q+uE1XvOZeHExVypq6q/OywwIoYfv4gLW6nOgajSu7GZ4ictZ0Cvl
+ SvckvI0yCibMldEBuFHNctJ/AThnSEu67J+2cPVD4NKPINXX95Fy8Yp+QiFv3mSJ0r3IFmfnqri
+ QymO3z1RQ4ka8zfmjGj1n1qvTV15rtOD0HjqrVVyf2g==
+X-Gm-Gg: AZFdTZduRbaqDzC12OljYP+nX4mkwcOhn16CKlplSYV9RNl0ieij8C3y5B4scR6uSxe
+ GVrLQ2X5gO/hkHTcokmM3e4DCvvp7rZN+XCEHQ2MOq/SjFhdWW9fzqzRb9dgXL+ZfUb5815XqeD
+ Qkd7Tl84dOrAeHs5GsOHDejVe8j+gACoaBSKwCA4wosH7D6lHe3MjhJm+hQREXqSjNySIATLshk
+ 9xdAqbZ+M0IwrZoVCXhtexROFq3ofmEtDI+NKvxiiJBmVOlmSZYkOmQKsoUWW8XgsPFyCu0g8wA
+ eABP+xG8TL68aoi6TYKdz8NYLZsgPtOUPSLij2T97o0uK6rlO+R9Yocy+Ol3gqngfQk+IvSRrO5
+ eccbcM9oWezu5rlws31Md2yOQ2qsPpvffenthFJ64+t/HFnXSy6WDsTHgLAb5oStwCjrbUfDFZy
+ lmGwNgcVQDYYWpWcQ=
+X-Received: by 2002:a05:690e:169d:b0:680:cc3a:8aa5 with SMTP id
+ 956f58d0204a3-6820ebcb5famr1919001d50.106.1798021520595; Wed, 23 Dec 2026
+ 02:25:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261113-nvme-fixes-v1-0-a181c72f40e7@flipper.net>
- <20261113-nvme-fixes-v1-3-a181c72f40e7@flipper.net>
- <CAEUhbmWGwG1y6rXVopFGLmioyRyxW6_u0nWjphaKiy5G=BwjEA@mail.gmail.com>
- <26a2feb3-d49b-42e7-ab95-5bb2c26e1cc8@linaro.org>
-In-Reply-To: <26a2feb3-d49b-42e7-ab95-5bb2c26e1cc8@linaro.org>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Wed, 23 Dec 2026 13:35:17 +0400
-X-Gm-Features: Aa3M54pJfYjpV8NOb71DLGEeQzMSlV5bLo6kMXFeJV8XEVrZHW1nUOLiIYUUg6c
-Message-ID: <CAKTNdwGpmfy=BvsJaN_oyzctGTOU9ScrzNezZF1Ed0+cVzXb+w@mail.gmail.com>
-Subject: Re: [PATCH 3/3] nvme: Drop late completions of commands that timed out
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Bin Meng <bmeng.cn@gmail.com>, u-boot@lists.u-boot-project.org, 
- Zhikang Zhang <zhikang.zhang@nxp.com>, Wenbin Song <wenbin.song@nxp.com>, 
- Tom Rini <trini@konsulko.com>, Prashant Kamble <prashant.kamble223@gmail.com>, 
- Torsten Duwe <duwe@suse.de>
+References: <20261207165418.1402287-1-dario.binacchi@amarulasolutions.com>
+ <ayt1YNQLImo0fReF@nxa18884-linux-1.ap.freescale.net>
+In-Reply-To: <ayt1YNQLImo0fReF@nxa18884-linux-1.ap.freescale.net>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Wed, 23 Dec 2026 11:25:09 +0100
+X-Gm-Features: Aa3M54rVb4-DogMkWBuq01V05-1eOUt0ipPOjTDmUW_W_JKAc8TesnFaYuJnzMQ
+Message-ID: <CABGWkvoBmpAMhJiHfKrACR03xaxEbwXVngcMT-eYvD461y=biw@mail.gmail.com>
+Subject: Re: [PATCH v4] power: domain: add i.MX8MM/i.MX8MN display block
+ control driver
+To: Peng Fan <peng.fan@oss.nxp.com>
+Cc: u-boot@lists.u-boot-project.org, michael@amarulasolutions.com, 
+ simon.holesch@bshg.com, linux-amarula@amarulasolutions.com, 
+ Ye Li <ye.li@nxp.com>, David Lechner <dlechner@baylibre.com>, 
+ Fabio Estevam <festevam@gmail.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
+ Julien Stephan <jstephan@baylibre.com>,
+ "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>, Peng Fan <peng.fan@nxp.com>, 
+ Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -155,108 +152,72 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Peng,
 
-On Thu, Dec 17, 2026 at 12:56=E2=80=AFPM Neil Armstrong
-<neil.armstrong@linaro.org> wrote:
+On Wed, Dec 23, 2026 at 8:20=E2=80=AFAM Peng Fan <peng.fan@oss.nxp.com> wro=
+te:
 >
-> Ha,
+> On Mon, Dec 07, 2026 at 05:54:12PM +0100, Dario Binacchi wrote:
+> >From: Michael Trimarchi <michael@amarulasolutions.com>
+> >
+> >Add a driver for the display block control (DISPLAY_BLK_CTRL) of the
+> >i.MX8MM and i.MX8MN, which provides the power domains of the LCDIF, the
+> >MIPI DSI/CSI and the CSI bridge/ISI, as the Linux imx8m-blk-ctrl driver
+> >does. The i.MX8MP media block control is already handled by the
+> >imx8mp-mediamix driver.
+> >
+> >The block control domains sit on top of the GPC DISPMIX and MIPI
+> >domains, so add them, together with the GPUMIX, VPUMIX and related
+> >domains, to the i.MX8MM/i.MX8MN PGC domain tables.
+> >
+> >Signed-off-by: Ye Li <ye.li@nxp.com>
 >
-> On 11/20/26 01:52, Bin Meng wrote:
-> > On Fri, Nov 13, 2026 at 8:00=E2=80=AFPM Alexey Charkov <alchark@flipper=
-.net> wrote:
-> >>
-> >> When a command times out, nvme_submit_sync_cmd() returns without
-> >> consuming its completion queue entry, so the entry posted when the
-> >> command does finish is taken as the completion of the next command.
-> >> That command then returns before its own data has arrived, and every
-> >> later one stays a completion behind for as long as the queue lives.
-> >>
-> >> On a Rock 5B whose disk is slow to serve its first read, this turns a
-> >> failed GPT probe of LBA 0 into a successful DOS probe, which consumes
-> >> the late completion of the GPT read and leaves the disk recorded as
-> >> having a single whole-disk partition of type 0xee.
-> >>
-> >> Check the command ID of each completion, and consume the entries of
-> >> other commands instead of returning them, so a timed-out command no
-> >> longer desynchronises the queue.
-> >>
-> >> Fixes: 982388eaa991 ("nvme: Add NVM Express driver support")
-> >> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> >> ---
-> >>   drivers/nvme/nvme.c | 18 ++++++++++++++++--
-> >>   1 file changed, 16 insertions(+), 2 deletions(-)
-> >>
-> >> diff --git a/drivers/nvme/nvme.c b/drivers/nvme/nvme.c
-> >> index a7950227abb8..37f5a3ce4b10 100644
-> >> --- a/drivers/nvme/nvme.c
-> >> +++ b/drivers/nvme/nvme.c
-> >> @@ -209,8 +209,22 @@ static int nvme_submit_sync_cmd(struct nvme_queue=
- *nvmeq,
-> >>
-> >>          for (;;) {
-> >>                  status =3D nvme_read_completion_status(nvmeq, nvmeq->=
-cq_head);
-> >> -               if ((status & 0x01) =3D=3D nvmeq->cq_phase)
-> >> -                       break;
-> >> +               if ((status & 0x01) =3D=3D nvmeq->cq_phase) {
-> >> +                       u16 cid =3D readw(&nvmeq->cqes[nvmeq->cq_head]=
-.command_id);
-> >
-> > I think this should be using le16_to_cpu()
+> Please explain a bit what is changed compared with NXP tree if this
+> is derived from NXP tree. And a single Signed-off does not make sense.
 
-That would bring back the double conversion of the type b12f62374e83 remove=
-d.
+It is derived from the NXP tree, commit 6009f15fe225 ("LFU-464-3 power:
+Add iMX8M block ctrl driver for dispmix"). Compared with it:
 
-I think I'd rather drop the extra conversion at the source instead,
-because currently the `command_id` is stored as `le16` in a `u16`
-variable, which makes sparse unhappy, and there is no functional
-benefit anyway (the controller only echoes it back to the host with no
-processing). Moreover, the current code makes BE hosts print it byte
-swapped in warning messages.
+- The i.MX8MP media block control is dropped, as mainline has the
+  imx8mp-mediamix driver.
+- The domain references are counted by the power domain uclass.
+- The allocation of the domains is checked.
+- Only the i.MX8MM/i.MX8MN PGC domains are added to
+  imx8m-power-domain.c.
+- Long lines are wrapped.
 
-On BE PPC in Qemu with simulated timeout for testing:
+In v5 I will add a Co-developed-by tag for Ye Li.
 
-  nvme read: device 0 block # 256, count 1 ... nvme: cmd 0x601 timed out
-  0 blocks read: ERROR
-  nvme read: device 0 block # 512, count 1 ... nvme: dropping late
-completion of cmd 0x106
-  1 blocks read: OK
+Thanks and regards,
+Dario
 
-Note how the same command prints swapped in the timeout message and
-correctly in the dropping late completion message.
+>
+> >Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
+> >Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+> >---
+>
+> The code looks good to me.
+>
+> Thanks
+> Peng
 
-With the extra swapping dropped:
 
-  nvme read: device 0 block # 256, count 1 ... nvme: cmd 0x106 timed out
-  0 blocks read: ERROR
-  nvme read: device 0 block # 512, count 1 ... nvme: dropping late
-completion of cmd 0x106
-  1 blocks read: OK
 
-> >> +                       if (cid =3D=3D le16_to_cpu(cmd->common.command=
-_id))
-> >
-> > Just cid =3D=3D cmd->common.command_id, because cmd->common.command_id =
-is
-> > already host endian by nvme_get_cmd_id()
-
-Not really. nvme_get_cmd_id() does `return cpu_to_le16(cmdid++);`, and
-the function return type is __le16 currently.
-
-I'll drop the double conversion in v2 and just make command_id
-host-order everywhere, as on Linux.
-
-> Please fix patch 3 with Bin's comments,
-
-Will send a v2 shortly. Thanks for merging the other two patches!
-
-Best regards,
-Alexey
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
