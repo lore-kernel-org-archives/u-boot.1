@@ -2,150 +2,192 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 565B2606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 10:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 408CA606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 10:30:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rI0VE1Ae;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=YTWb0ky+
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Xfqk7Ca4;
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eFNbOqDe
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 8CDC360AC8;
-	Wed, 23 Dec 2026 10:26:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 186E26063E;
+	Wed, 23 Dec 2026 10:30:54 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id DVt-zR4yTWu9; Wed, 23 Dec 2026 10:26:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org B9B0E60AB7
+ id dzorjAPzRS93; Wed, 23 Dec 2026 10:30:53 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 1CF20608D2
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798021569;
-	b=Xxa5TGptbjPN8jUEWzz+jJK8CvleL0Un2X07XdxEL4Dye3rUchj3v/h5dPQhLsBVThzs
-	 1Q+C1ghEJcS8ZhWacvwMOYJTo8HT2c7pB/Po0ATMmeCvHRGGCkkR1zl1T22X4Sph1496b
-	 233hwUNFnRAWXJhCMLDiIRS2WkM7mi8rjFLXdLttIlxRLlNAge5jDgpCoULuvpLNpgJXt
-	 vFFIMbVoIJz3a5zJ7c/PKUyGw1SvZQueL0Uupk89p96I7ScbybV56+p2237VuJQj/r8Kp
-	 W+b7m96NxRRlkOZW6jzNPYfLJvWPnbyyKDT44sN55gbETdDvyp6KGzJ/Bohsa1J6kjA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798021853;
+	b=cfXyToel1t86j5mCXIjBtz9JA/kKrnC/z+qL+Z4gwlNiUxLVuCJEvN1TwHEEvd1f3Fh4
+	 +B5dZZdLviBg0CbqohBXPkf9RO46Z8eWMQY9hTMvgssMAd6wbfHOdIMqRQeSwXhYQq5t1
+	 xZhe0XdVE4vOVdbBeAOL/BL4cHR1HqoAUIDrn56czx6rJSvbgX3xnVWKGroCq7qmeoRae
+	 p5OmwUoWJc28VMezAEO9tH2Sz9/MlRK6F1RtaOgmPOun57bwp2HvKszK6PdYj5UOUU+7g
+	 HvFLXXK4396e4z0F14S/bE+xiS2vHccXjC6aAaS0hOvQNPVAlwmdnSenNQaUvXhP0VA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798021569;
+	c=relaxed/relaxed; t=1798021853;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=zkYIgDWSrgeLwZfSuh+uvb1d7kytrPKu7PfR67bUP5A=;
-	b=Z7OmagdHA0/2H9YzVOgPKbBk+ux178hP8kLcXPyA1MyogZlgF77kEiwSTF/BfNkpxSPQ
-	 hrq4b7NE1wC41lK6Wk3QW/lHEZTEmurRAxO9rquvapcu30X7xeTUQLmQMDs34enqbtH/c
-	 9/afxTCzYLiuM1dQf+sArPXmwChBtWjVtqetLmDcx3GXT6Ye7JcrF0oP/ywrifSlgOUSn
-	 qR4+x13e6JZEuWPa1HF/UAFf/PG3xH1+cUGOR8t+eFlzDoQ72lvXa10s2AEQSqA42WgO9
-	 asLlCxdSGcbuVYQWwONkSCZHdFP/aTk+9lE8rSqK/8Z3hP0FxdeBVtvfOh1VWzkKu1Q==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-Id:
+	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
+	 Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=mFf16ZtA/dbt8bRMpEB4HXc6dFqbW0qMO2OrhVfmtjA=;
+	b=P+ku8nhblJ2g3eCzNFUHRYX80kyXVF9rJr+BbHWYvfEsYsJvwxMOoqlH7yTbSVX83U2i
+	 q0h/ifeXsA1J/420W/Rp1zKb73Bi/kUrYPpc9ih3IE5sroQ0XKn5GcloSOG4cZRliJ7Nm
+	 txDDtk7OGuEQN740dxnleSSSeeWNwuKd2xqDsXC86/AzgbmY6hmUCiGF2Sg0P2lXoRorG
+	 Wp1LHZWyxv6awjJC8LhLQL/0UeggDjoLv+HunK+GkAVxu0BpK3jOCzHpiDxu1ySKpCUdE
+	 S6EEs3tlX1wutlQbbRs1jYMG9W4z9n0o1w8qcz4E05kapknK+dDGHEE4gZNN1tc4Skg==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798021569;
-	bh=zkYIgDWSrgeLwZfSuh+uvb1d7kytrPKu7PfR67bUP5A=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=rI0VE1Ae8D/cxN5eBhhFb772/ElGdxTbEbrdzpaWpbd2PzTmiK1d9hAa9/7B47f0X
-	 W4uRfaTQRsvySLg7Fxd5J/pWeh7iW4nb6PM/VAX2LeTSBGcm0LaB0OPzAo15xz/7aA
-	 EVlOGI7AktNU1BU6u/pb1oh6XDN4UimKPNGD4CPlo6W8FpruLrUf0vi08La3Zmiv9P
-	 LLNNk/Y1zHeAbEa1+jU7MFyPyFRjHQQvckj65nQBXoUEQ+LKBVaoAmyrrycfRNVCAG
-	 8NdUFXYE0y3Gx1HEjeHBc/bhW/FsVwPrC+LWlN491hTCtm+W+W67/hgUJb72pkoOxF
-	 LPTwtjzX94Wvg==
+	d=lists.u-boot-project.org; s=default; t=1798021853;
+	bh=mFf16ZtA/dbt8bRMpEB4HXc6dFqbW0qMO2OrhVfmtjA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Xfqk7Ca4mzgGPEp6As8pX4efA+Efeh7U8deX2MAPkuYAgaxgo2GMgdwiscwmN9nCz
+	 kPB35gZl/ES2TshWSBlyv7bPWqDXKSUxgZUCYfUCEZqQ2k/t9CCAPQE8MosgrpeFip
+	 Jw1KoeNJ0TrvAXOx+Wuf7IyjB8mKJaxyeLyHh85ieXkJ5RFDi13+EhZr7gVm0P2Ikq
+	 nd9+gaOqSC2I08xHGA1SZomLQ5TQrpp3n/3Bu4VkHTBKRSohs6ZGbsFZqKHnnNv3/F
+	 dg1nO5mcfYswFciPLBoDGTBp7F2Cm5Ebpu7vXZob93Xglt6rgb8CLzNu+fp82L+O75
+	 7TBrcBKLDMTnw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B9B0E60AB7;
-	Wed, 23 Dec 2026 10:26:09 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id B776C22D
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:26:07 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1CF20608D2;
+	Wed, 23 Dec 2026 10:30:53 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id CAF4C22D
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:30:51 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 9D0B2402C3
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:26:07 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B0A5B80A83
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:30:51 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id rzdo1Gjv4Bso for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 10:26:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org AF349401B9
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32e"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32e; helo=mail-wm1-x32e.google.com;
- envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=YTWb0ky+
-Received: from mail-wm1-x32e.google.com (mail-wm1-x32e.google.com
- [IPv6:2a00:1450:4864:20::32e])
- by smtp2.osuosl.org (Postfix) with ESMTPS id AF349401B9
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:26:05 +0000 (UTC)
-Received: by mail-wm1-x32e.google.com with SMTP id
- 5b1f17b1804b1-4bdb10988eeso13996225e9.1
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 02:26:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798021564; x=1798626364;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=zkYIgDWSrgeLwZfSuh+uvb1d7kytrPKu7PfR67bUP5A=;
- b=YTWb0ky+Ed5RWDZk/94964bcKnVHLVi9rOLhbndhWvBfdltvG0yVRnDyegjF6dePhD
- 4f7D/LCo/t5FL0rJVvQRncBUG5/vTdUx8SZxJTP3GCYVz50MLRMUc3Yw4oxy4jTlLfJ9
- t4NJ8PRvZTMbrEzVFETEaT24ga3sHjxwYsDiI=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798021564; x=1798626364;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=zkYIgDWSrgeLwZfSuh+uvb1d7kytrPKu7PfR67bUP5A=;
- b=ygqFoVMIpLVfENVRwf4+Sf3WTld12ZVjD4t9ruVGrabSlJ0M0EM/Pm7WPe3M8OfHFF
- 8Z+a0VVVGBjErwiZ7jjjwzBlTNhNO5PSoNQwNEOVeurhlyNLbxB0pLb0TeL7SKEmcFDB
- 62U3Wvj89OiUXaQEO/qDx310pCcRl9hSPO4JbEcbR56CGWPn/CbBl75qSLdbBJ3owX5t
- XPFJhU2oF9aERbSMhL53ouzMQYZ46fI7u8/iNlysVlb17aDIxnBuQmCyIV2a3EcD4U8+
- 8V8z6YhpviCr/SP58v9DCVhHV8sErw6Y1Fqi1S2reJkmThqFQK4MrbD7SEvLwC2KsSWO
- y4lw==
-X-Gm-Message-State: AB4q+uFHy+yIVyqys05J23nyTFbPmp5hGgOzd68AtyDbp2M2jm14joCh
- eEwHkQCgJMx+QPi1hpzc5V4AVW4WbzYSlknyJ/Ae6qN4kNIVKqVJeZQlZFnP474tIgQk/Yw4rjN
- A4lWYOhE=
-X-Gm-Gg: AZFdTZcP61HuFTjuGHu6q0SCxfGgOETSFvtX44G7XMqQ9DYzZYgC1HwuR36bLmwDdby
- lnuY5VE4rlArzgLg4mkwGPbr8edtmmRE/Wyiorcjpg3PvFKmx0v1zLRbVbwWVeXgo8MWRJPSz03
- 3G/dngVVNmzKC2PrhPRnMDqbtSJozJFiNidsUAl92hdz2BhTtM9hJi0VVRfWKZs9ihYZ/0FmUl5
- 5uszgHaI7rdiiG690nMt4s5bAmRmvvEHSOAVJ9+u6OQDPJubvWa4EmXvnV6QblEDW1d+bCoxJ9v
- sNe1GLuLVD+vMaL4D9g3uXrtIgPuxSGORUSEmOIPSzJG7dQgB+ijO0BjA5HMlRHbmSya6Qkn3dT
- MGnMxzGG287+HHgaT6rxnwKit2keGcY30kxBxhfJzDjR9LKP7c3iIs6x+C9iyUqV3dL9d5fjrsI
- Zg/YiwQtw01zSIHBMHKkIVhnTQXWGGXEgGpsacIucBiiU7wAIZPDV5eL5drNfBzL4zrKWlAGafb
- 8ug5E1Xinhp6dA9z4at6dp8gxyiryniOATqzA2YlXvDlb+6EKiWOQzOJg7nJcWmbkfaOw5DRHvT
- 3r/89EEBZukJx7/dE/9m/xCQTZp+wmf8VgNXBlVbkCsOX80naVabYKdqE2t1ZU0V/qOsOQvdT7O
- +s0cE4o3j7W3Fmc/hd3dl1gt3h4I4rA21AhIyA7VbVpApq7cTwejALVFy+6zv25cvaVWfH4KN0g
- vFvQVh14e2mAOSpCNSOxYR1iwLUCAQNGlv1M2Kr6t9qsiUNcJTX7OW1rUwiuPXstKY4tTlIsE=
-X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id
- 5b1f17b1804b1-4bdcf8d69edmr92597745e9.20.1798021563437; 
- Wed, 23 Dec 2026 02:26:03 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
- (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb5f32b42sm207670305e9.1.2026.12.23.02.26.00
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 02:26:02 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: u-boot@lists.u-boot-project.org
-Cc: linux-amarula@amarulasolutions.com, simon.holesch@bshg.com,
- michael@amarulasolutions.com, Ye Li <ye.li@nxp.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- David Lechner <dlechner@baylibre.com>, Fabio Estevam <festevam@gmail.com>,
- Jaehoon Chung <jh80.chung@samsung.com>,
- Julien Stephan <jstephan@baylibre.com>,
- "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>, Peng Fan <peng.fan@nxp.com>,
- Stefano Babic <sbabic@nabladev.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v5] power: domain: add i.MX8MM/i.MX8MN display block control
- driver
-Date: Wed, 23 Dec 2026 11:25:42 +0100
-Message-ID: <20261223102556.92772-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id B86uCnxI60kc for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 10:30:50 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 302B9807A6
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a01:111:f403:c200::3"
+Received-SPF: Permerror (mailfrom) identity=mailfrom;
+ client-ip=2a01:111:f403:c200::3;
+ helo=du2pr03cu002.outbound.protection.outlook.com;
+ envelope-from=marouene.boubakri@oss.nxp.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=fail (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com
+ header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=eFNbOqDe
+Received: from DU2PR03CU002.outbound.protection.outlook.com
+ (mail-northeuropeazlp170110003.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c200::3])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 302B9807A6
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:30:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com; 
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mFf16ZtA/dbt8bRMpEB4HXc6dFqbW0qMO2OrhVfmtjA=;
+ b=eFNbOqDep1FR8Yy+97iA8Sb9rL0jWaeM3xSMDIsLOPmhwsnbYEuaEa9bSARsnUjb+9fhVV2YpHGeWhkYfqZCtgl5bqVN9G7PdzRucEtUCQ5AHb83Uc8E3SCX5hUuWlJ+wYv5LXxTJdjdVE1ch7/6VmOVl474SVIYcNEZaJmHmxU9wu1O1fUcJSCzo62oKetxOVyxbmgxc6P4cabX1oMQBjamqRhY35GxVDTO+HE+MwZrvOicrmHDONXheSEDgK8Lnp81rPEfaXAKeOLM5g6dgqSetfhJv+1UTLRI09Id32NCMEgKB2PSSoQwcnxOPfsckYkO3oiFbpZFh7m4T3PO0g==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VI2PR04MB11196.eurprd04.prod.outlook.com
+ (2603:10a6:800:291::22) by AS8PR04MB7911.eurprd04.prod.outlook.com with HTTP
+ via P2P; Wed, 23 Dec 2026 10:30:45 +0000
+Received: from VI2PR04MB11196.eurprd04.prod.outlook.com
+ ([fe80::58a9:540d:8d66:4799]) by VI2PR04MB11196.eurprd04.prod.outlook.com
+ ([fe80::58a9:540d:8d66:4799%5]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 10:30:44 +0000
+From: marouene.boubakri@oss.nxp.com
+To: Tom Rini <trini@konsulko.com>
+Cc: Leo Liang <leo.liang@sifive.com>, Tim Ouyang <tim609@andestech.com>,
+ Yao Zi <me@ziyao.cc>, Raymond Mao <raymondmaoca@gmail.com>,
+ u-boot@lists.u-boot-project.org,
+ Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+Subject: [PATCH v2] MAINTAINERS: add OpenHW CORE-V custodian
+Date: Wed, 23 Dec 2026 11:44:42 +0100
+Message-Id: <20261223104442.1060445-1-marouene.boubakri@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218182826.1050614-1-marouene.boubakri@oss.nxp.com>
+References: <20261218182826.1050614-1-marouene.boubakri@oss.nxp.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR2P281CA0126.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9d::20) To VI2PR04MB11196.eurprd04.prod.outlook.com
+ (2603:10a6:800:291::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: VI2PR04MB11196:EE_|AS8PR04MB7911:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c8d453bb-038c-4211-88f1-6e23aa848c7d
+request-id: 32d08764-b4c8-466f-e6c4-08df60dfcd11
+X-MS-Office365-Filtering-Correlation-Id: 32d08764-b4c8-466f-e6c4-08df60dfcd11
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|1800799024|23010399003|376014|19092799006|366016|6133799003|18002099003|22082099003|10067099003|261009223027099003|261028144727099003|261102123227099003|261026140227099003|261022105027099003|261021121427099003|11063799006|56012099006;
+X-Microsoft-Antispam-Message-Info: W/FhV+6XCYAoQjrjdeUk1+THU+zJHDRi2fsocQfF40zKPC96yY6jP/Ns4gKVzbrdSeoJhre8V1vA8lmbDvWmf09r7h+lIlStfZE3iEL5hUveVKje+QjZwlzfyT4X6GrJUVIOIIgUSysgD5Px9vraEAtUMTv9uvv3PICuGtcEgSxxRZI84EFXJ24WMXe6mPZ2dKwj/a6NxAUxPU8X68XB2E6YG3M6XmB/iA43qCepQQzkKSep0Tx4ztd+NJZQPFcJ7ykFp2k1sHeoZHXd42edbXhqf4dM3zbW12ktBy0wRTy5cUXev/LIvvb7yeeQAGKUT0FV9pM+1RIJJTBdEz45gsZj8ZCWPEs4sm/EdJI+Bj3E2Rg98uG2kLxgUu4PiV5r6HSPSig9Pz8QvwWUuF+Ctgn0jp2zfFPyYRUUv5qDXEjbsU+lgsDM8481CYs3vZheE9ESzqLM9wXNfkLHDh30HGlmmek7r1SaGJNeX7V7VPEJLlkC8vrvrBy+NkbmKr1t8iBwcEjHtbm8vGVBTLgowaaoUqBnZLIMwZ4CbjWlRTOtNvPLcUf0LUEvlIpT+ut8x2xPoEYBwvL9ayJYKZqEee0+Mw2VeXxoYxLe9CN5m3q8AnoRPU3Kbi7GM4q7y+wz
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(1800799024)(23010399003)(376014)(19092799006)(366016)(6133799003)(18002099003)(22082099003)(10067099003)(261009223027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021121427099003)(11063799006)(56012099006);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?0pZ4PLNv6LuuD75wHOSJ2hqsnv9+HqV7MfbVkLCwntqJiO3ORYU/JH3E/93m?=
+ =?us-ascii?Q?QmDcCdrNVU0msMkpOZR4AO0YUnB9n580U1P3qjDpniznjUvEnF2isi2kgZrL?=
+ =?us-ascii?Q?1Tcr1RyGZPmhhotpD3lVe+Dpt34k2l7sPZHJ55JYrLx8ZUWOdCuBbWCpscb1?=
+ =?us-ascii?Q?DCUOkNG/MqFViojOKPnTsZNWzCq+zDBFrr0OHm7etrqnH5748RUyxGx3ouIr?=
+ =?us-ascii?Q?ilpqtwfc+/naaT4vebueXrZkixv7fQ/Jegesjq4ab6DpFeu6i6xUMcDXooph?=
+ =?us-ascii?Q?MSMhMZo3B2icKfHVCEeZSBzG54LwWheuIqWlvzWWZLVZztEPXlYGOQzWKdkF?=
+ =?us-ascii?Q?NwrMh34k44WwqNuojCNTorhs5/w0pT4pkN4YZFJUAj0ZJAFvfBeczeK2Hlgp?=
+ =?us-ascii?Q?JaX0CXYniIHBWuw5mLrphVvTYBn8yzkncD+TcM85BwSru3uur1Cx5v12a51K?=
+ =?us-ascii?Q?fazgb0+Wgl/eJBnHtSvKPHXt7pCT8drie8PGbHcbWHzHub7VkeC7VX0LryQg?=
+ =?us-ascii?Q?dYFhXxumOjunj4AHFpeoiFAzhKQ+F1A5iG3Ar0Oq22zY/NGzTUAi9IQ9+4Ob?=
+ =?us-ascii?Q?964XucsHvVv4OkN5gV6fGnQ5F4PBqYwmPODbE771169G8GbZLCG7bbQXGlKW?=
+ =?us-ascii?Q?oc7Q5VREu7Oh2NIZ+ABh1Hmlu7cfT9tVuimvVtzaDHMgKqRUrT9jq0gD40qK?=
+ =?us-ascii?Q?I/59mSlaeA4j8UV9Wekq7nCPj3St16oYRYpXUtTtWwAw2MGxzGL+2Cn7Qukj?=
+ =?us-ascii?Q?jbHIk4uSWXudJKRZ+iS5SDMVXNoJQix+LC36AgKE7af6os8koJdVevT4mwJh?=
+ =?us-ascii?Q?jU+EjIbFro8hl7+vfkbGHcQ3DWE2DhZ1HAT1UpHv9ffs7J4IkPc1GzXRbP9K?=
+ =?us-ascii?Q?3xh71ZJdlE8q8KzepxsAcuD+ZcEkh95g10M20Z9okC6jfXMfEEII4jK4xxja?=
+ =?us-ascii?Q?xKJkHN3t8Dk2ByyL139S6qoKddWSlYUmzIA9RkuAUVAlZN/xA+tXVlkEC0Hl?=
+ =?us-ascii?Q?Dxqu4meHNaLmnwg443yf6bWaoG0HazNnwhFR9pQ7uI/O1P+x1ocUt1EcL7Ra?=
+ =?us-ascii?Q?+nvhXxAFHT5um7r0ci1UWXSt4+gorotlF7CCDzhyyGagtBnKMU6fI8b1NyGY?=
+ =?us-ascii?Q?59Lk/4zf86muMUPSu2aaEcmZpZhMB9U/E7Sr1ZhZenhToBfdGo+w3iO+xi2m?=
+ =?us-ascii?Q?jXD/9vV5TJptMmmuBvZVxS6GNTxw8b3M75JzLT2mxoxqRel5LBMyyMzq1LER?=
+ =?us-ascii?Q?yZ0N2Pn7mGzjjLfZs4ojRzbcMUjyjQRf+ufsJq363hcuB7YzB2QUK1SfvLEK?=
+ =?us-ascii?Q?qgRfbM+1BlBvxFTXwAGLPrX7fzmJw1muNCdAmMHvfaJ2m8eEhzruVeYp3ObH?=
+ =?us-ascii?Q?Gav8upo1LtPabFNF+oK4aN3dhSPb17kv3QrDEHaZxTtfEymTYuHDtxksC0+b?=
+ =?us-ascii?Q?Hr7iKV/xQGIXqkJWJSYs4MQQe8DSMt90BWva6zebW48FN1y3vTykoJT3NmVR?=
+ =?us-ascii?Q?4MVmB48OdTI1twWROtmQXsFxL7L6N4VJCppPGQ7oUINNspq+fI57acNhj/z6?=
+ =?us-ascii?Q?z14DZjtNb73Qw52YQuM0S8lamM2wdwMB9c4Q/VfHARs20LBwOh/b7ic9WwFL?=
+ =?us-ascii?Q?opOZFYvUOoVo0yjKX5RpKUPOQeEfdn2KSdr55STpvUIzrpTLgx13LOE8TNtg?=
+ =?us-ascii?Q?ASe6Kera1RXp1m4ntEteTPdyXZKQH4S5YoBBOXViUcKsT5GklKEVY84T9jgX?=
+ =?us-ascii?Q?3Z6CE7x5f1wtDvW+zYaDnm4GOZ0n9I11ljdWP6OytVFsYZ3aKUkGguODWjZi?=
+X-MS-Exchange-AntiSpam-MessageData-1: zCWCmHfK3PaLFA==
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 32d08764-b4c8-466f-e6c4-08df60dfcd11
+X-MS-Exchange-CrossTenant-AuthSource: VI2PR04MB11196.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 10:30:44.7990 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 3CHVQyjLrgd3TY8gPYHXan0ivX84jUiObdNjD76XejyOMRRx/AdnJaPpn4/OwWss+BNDzLiNteD6TLofbd4/ByqBKm6VD1wYJrRzVpeJlE5CQrDSqmiRiSvA+F3At4WrPh8g/75nksLMs5gbwEVYNQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB7911
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -155,685 +197,68 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-24.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michael Trimarchi <michael@amarulasolutions.com>
+From: Marouene Boubakri <marouene.boubakri@oss.nxp.com>
 
-Add a driver for the display block control (DISPLAY_BLK_CTRL) of the
-i.MX8MM and i.MX8MN, which provides the power domains of the LCDIF, the
-MIPI DSI/CSI and the CSI bridge/ISI, as the Linux imx8m-blk-ctrl driver
-does. The i.MX8MP media block control is already handled by the
-imx8mp-mediamix driver.
+Add a custodian entry and git tree for the OpenHW Group CORE-V cores,
+starting with CVA6 and leaving room for the other cores of the family.
 
-The block control domains sit on top of the GPC DISPMIX and MIPI
-domains, so add them, together with the GPUMIX, VPUMIX and related
-domains, to the i.MX8MM/i.MX8MN PGC domain tables.
+I upstream CVA6 support in OP-TEE, Linux and U-Boot and test it on the
+Digilent Genesys 2. I will review and test CORE-V patches and send pull
+requests from this tree, which takes them off the RISC-V maintainers'
+queue.
 
-Co-developed-by: Ye Li <ye.li@nxp.com>
-Signed-off-by: Ye Li <ye.li@nxp.com>
-Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-
+Signed-off-by: Marouene Boubakri <marouene.boubakri@oss.nxp.com>
+Reviewed-by: Yao Zi <me@ziyao.cc>
 ---
-This patch was 07/26 of "Support display on the BSH SMM S2/PRO
-boards" [1], then split per subsystem as requested by Fabio Estevam [2].
-It does not depend on the other series. A branch with all of them
-applied is available at [3].
-
-[1] https://lore.kernel.org/r/20261202102716.572884-1-dario.binacchi@amarulasolutions.com
-[2] https://lore.kernel.org/r/CAOMZO5BPABGY6jWobGub4WBqCLc6KKJCX=kA0hzCFaAMK7DvHg@mail.gmail.com
-[3] https://github.com/passgat/u-boot/tree/imx8mn-bsh-smm-s2-display-v4
-
-Changes in v5:
-- Add Co-developed-by of Ye Li
-
 Changes in v2:
-- Fix build error
-- Drop i.MX8MP support, already provided by the imx8mp-mediamix driver
-- Let the power domain uclass count the domain references
-- Check the domains allocation
-- Reword subject and commit message
+- Rename the proposed tree from u-boot-corev to u-boot-core-v, to match
+  the CORE-V name
+- Add Yao Zi's Reviewed-by
 
- drivers/power/domain/Kconfig              |   7 +
- drivers/power/domain/Makefile             |   1 +
- drivers/power/domain/imx8m-blk-ctrl.c     | 355 ++++++++++++++++++++++
- drivers/power/domain/imx8m-power-domain.c | 166 +++++++++-
- 4 files changed, 528 insertions(+), 1 deletion(-)
- create mode 100644 drivers/power/domain/imx8m-blk-ctrl.c
+Tom, this is a request for a custodian tree; the tree name above is a
+proposal. If you agree, I also need the repository created and
+maintainer access to the U-Boot project on patchwork.
 
-diff --git a/drivers/power/domain/Kconfig b/drivers/power/domain/Kconfig
-index 13a661ce04f8..9d883d4eaaee 100644
---- a/drivers/power/domain/Kconfig
-+++ b/drivers/power/domain/Kconfig
-@@ -48,6 +48,13 @@ config IMX8M_POWER_DOMAIN
- 	  Enable support for manipulating NXP i.MX8M on-SoC power domains via
- 	  requests to the ATF.
- 
-+config IMX8M_BLK_CTRL
-+	bool "Enable i.MX8MM/i.MX8MN display block control driver"
-+	depends on POWER_DOMAIN && (IMX8MM || IMX8MN)
-+	help
-+	  Enable support for the power domains of the display block control
-+	  (DISPLAY_BLK_CTRL) on i.MX8MM and i.MX8MN.
-+
- config IMX8MP_HSIOMIX_BLKCTRL
- 	bool "Enable i.MX8MP HSIOMIX domain driver"
- 	depends on POWER_DOMAIN && IMX8MP
-diff --git a/drivers/power/domain/Makefile b/drivers/power/domain/Makefile
-index 3b816ed3bed7..8cd298c924f2 100644
---- a/drivers/power/domain/Makefile
-+++ b/drivers/power/domain/Makefile
-@@ -8,6 +8,7 @@ obj-$(CONFIG_AGILEX5_PMGR_POWER_DOMAIN) += altr-pmgr-agilex5.o
- obj-$(CONFIG_APPLE_PMGR_POWER_DOMAIN) += apple-pmgr.o
- obj-$(CONFIG_BCM6328_POWER_DOMAIN) += bcm6328-power-domain.o
- obj-$(CONFIG_IMX8_POWER_DOMAIN) += imx8-power-domain-legacy.o imx8-power-domain.o
-+obj-$(CONFIG_IMX8M_BLK_CTRL) += imx8m-blk-ctrl.o
- obj-$(CONFIG_IMX8M_POWER_DOMAIN) += imx8m-power-domain.o
- obj-$(CONFIG_IMX8MP_HSIOMIX_BLKCTRL) += imx8mp-hsiomix.o
- obj-$(CONFIG_IMX8MP_MEDIAMIX_BLKCTRL) += imx8mp-mediamix.o
-diff --git a/drivers/power/domain/imx8m-blk-ctrl.c b/drivers/power/domain/imx8m-blk-ctrl.c
-new file mode 100644
-index 000000000000..d1385eb734ed
---- /dev/null
-+++ b/drivers/power/domain/imx8m-blk-ctrl.c
-@@ -0,0 +1,355 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Copyright 2023 NXP
-+ */
-+
-+#include <dm.h>
-+#include <malloc.h>
-+#include <power-domain-uclass.h>
-+#include <asm/io.h>
-+#include <dm/device-internal.h>
-+#include <dm/device.h>
-+#include <dt-bindings/power/imx8mm-power.h>
-+#include <dt-bindings/power/imx8mn-power.h>
-+#include <clk.h>
-+#include <linux/delay.h>
-+
-+#define BLK_SFT_RSTN	0x0
-+#define BLK_CLK_EN	0x4
-+#define BLK_MIPI_RESET_DIV	0x8 /* Mini/Nano/Plus DISPLAY_BLK_CTRL only */
-+
-+#define DOMAIN_MAX_CLKS 4
-+
-+struct imx8m_blk_ctrl_domain {
-+	struct clk clks[DOMAIN_MAX_CLKS];
-+	struct power_domain power_dev;
-+};
-+
-+struct imx8m_blk_ctrl {
-+	void __iomem *base;
-+	struct power_domain bus_power_dev;
-+	struct imx8m_blk_ctrl_domain *domains;
-+};
-+
-+struct imx8m_blk_ctrl_domain_data {
-+	const char *name;
-+	const char * const *clk_names;
-+	const char *gpc_name;
-+	int num_clks;
-+	u32 rst_mask;
-+	u32 clk_mask;
-+	u32 mipi_phy_rst_mask;
-+};
-+
-+struct imx8m_blk_ctrl_data {
-+	int max_reg;
-+	const struct imx8m_blk_ctrl_domain_data *domains;
-+	int num_domains;
-+	u32 bus_rst_mask;
-+	u32 bus_clk_mask;
-+};
-+
-+static int imx8m_blk_ctrl_request(struct power_domain *power_domain)
-+{
-+	return 0;
-+}
-+
-+static int imx8m_blk_ctrl_free(struct power_domain *power_domain)
-+{
-+	return 0;
-+}
-+
-+static int imx8m_blk_ctrl_enable_domain_clk(struct udevice *dev, ulong domain_id, bool enable)
-+{
-+	int ret, i;
-+	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
-+	struct imx8m_blk_ctrl_data *drv_data =
-+		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
-+
-+	debug("%s num_clk %u\n", __func__, drv_data->domains[domain_id].num_clks);
-+
-+	for (i = 0; i < drv_data->domains[domain_id].num_clks; i++) {
-+		debug("%s clk %s\n", __func__, drv_data->domains[domain_id].clk_names[i]);
-+		if (enable)
-+			ret = clk_enable(&priv->domains[domain_id].clks[i]);
-+		else
-+			ret = clk_disable(&priv->domains[domain_id].clks[i]);
-+		if (ret && ret != -ENOENT) {
-+			printf("Failed to %s domain clk %s\n", enable ? "enable" : "disable",
-+			       drv_data->domains[domain_id].clk_names[i]);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int imx8m_blk_ctrl_power_on(struct power_domain *power_domain)
-+{
-+	struct udevice *dev = power_domain->dev;
-+	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
-+	struct imx8m_blk_ctrl_data *drv_data =
-+		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
-+	int ret;
-+
-+	debug("%s, id %lu\n", __func__, power_domain->id);
-+
-+	if (!priv->domains[power_domain->id].power_dev.dev)
-+		return -ENODEV;
-+
-+	ret = power_domain_on(&priv->bus_power_dev);
-+	if (ret < 0) {
-+		printf("Failed to power up bus domain %d\n", ret);
-+		return ret;
-+	}
-+
-+	/* Enable bus clock and deassert bus reset */
-+	setbits_le32(priv->base + BLK_CLK_EN, drv_data->bus_clk_mask);
-+	setbits_le32(priv->base + BLK_SFT_RSTN, drv_data->bus_rst_mask);
-+
-+	/* wait for reset to propagate */
-+	udelay(5);
-+
-+	/* put devices into reset */
-+	clrbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
-+	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
-+		clrbits_le32(priv->base + BLK_MIPI_RESET_DIV,
-+			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
-+
-+	/* enable upstream and blk-ctrl clocks to allow reset to propagate */
-+	ret = imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, true);
-+	if (ret) {
-+		printf("failed to enable clocks\n");
-+		goto bus_powerdown;
-+	}
-+
-+	/* ungate clk */
-+	setbits_le32(priv->base + BLK_CLK_EN, drv_data->domains[power_domain->id].clk_mask);
-+
-+	/* power up upstream GPC domain */
-+	ret = power_domain_on(&priv->domains[power_domain->id].power_dev);
-+	if (ret < 0) {
-+		printf("Failed to power up peripheral domain %d\n", ret);
-+		goto clk_disable;
-+	}
-+
-+	/* wait for reset to propagate */
-+	udelay(5);
-+
-+	/* release reset */
-+	setbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
-+	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
-+		setbits_le32(priv->base + BLK_MIPI_RESET_DIV,
-+			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
-+
-+	return 0;
-+clk_disable:
-+	imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, false);
-+bus_powerdown:
-+	power_domain_off(&priv->bus_power_dev);
-+	return ret;
-+}
-+
-+static int imx8m_blk_ctrl_power_off(struct power_domain *power_domain)
-+{
-+	struct udevice *dev = power_domain->dev;
-+	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
-+	struct imx8m_blk_ctrl_data *drv_data =
-+		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
-+
-+	debug("%s, id %lu\n", __func__, power_domain->id);
-+
-+	if (!priv->domains[power_domain->id].power_dev.dev)
-+		return -ENODEV;
-+
-+	/* put devices into reset and disable clocks */
-+	if (drv_data->domains[power_domain->id].mipi_phy_rst_mask)
-+		clrbits_le32(priv->base + BLK_MIPI_RESET_DIV,
-+			     drv_data->domains[power_domain->id].mipi_phy_rst_mask);
-+
-+	/* assert reset */
-+	clrbits_le32(priv->base + BLK_SFT_RSTN, drv_data->domains[power_domain->id].rst_mask);
-+
-+	/* gate clk */
-+	clrbits_le32(priv->base + BLK_CLK_EN, drv_data->domains[power_domain->id].clk_mask);
-+
-+	/* power down upstream GPC domain */
-+	power_domain_off(&priv->domains[power_domain->id].power_dev);
-+
-+	imx8m_blk_ctrl_enable_domain_clk(dev, power_domain->id, false);
-+
-+	/* power down bus domain */
-+	power_domain_off(&priv->bus_power_dev);
-+
-+	return 0;
-+}
-+
-+static int imx8m_blk_ctrl_probe(struct udevice *dev)
-+{
-+	int ret, i, j;
-+	struct power_domain_plat *plat = dev_get_uclass_plat(dev);
-+	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
-+	struct imx8m_blk_ctrl_data *drv_data =
-+		(struct imx8m_blk_ctrl_data *)dev_get_driver_data(dev);
-+
-+	/* Let the uclass refcount each domain */
-+	plat->subdomains = drv_data->num_domains;
-+
-+	priv->base = dev_read_addr_ptr(dev);
-+	if (!priv->base)
-+		return -EINVAL;
-+
-+	priv->domains = kcalloc(drv_data->num_domains,
-+				sizeof(struct imx8m_blk_ctrl_domain), GFP_KERNEL);
-+	if (!priv->domains)
-+		return -ENOMEM;
-+
-+	ret = power_domain_get_by_name(dev, &priv->bus_power_dev, "bus");
-+	if (ret) {
-+		printf("Failed to power_domain_get_by_name %s\n", "bus");
-+		return ret;
-+	}
-+
-+	for (j = 0; j < drv_data->num_domains; j++) {
-+		ret = power_domain_get_by_name(dev, &priv->domains[j].power_dev,
-+					       drv_data->domains[j].gpc_name);
-+		if (ret)
-+			continue;
-+
-+		for (i = 0; i < drv_data->domains[j].num_clks; i++) {
-+			ret = clk_get_by_name(dev, drv_data->domains[j].clk_names[i],
-+					      &priv->domains[j].clks[i]);
-+			if (ret) {
-+				printf("Failed to get clk %s\n", drv_data->domains[j].clk_names[i]);
-+				return ret;
-+			}
-+		}
-+	}
-+
-+	return 0;
-+}
-+
-+static int imx8m_blk_ctrl_remove(struct udevice *dev)
-+{
-+	struct imx8m_blk_ctrl *priv = (struct imx8m_blk_ctrl *)dev_get_priv(dev);
-+
-+	kfree(priv->domains);
-+
-+	return 0;
-+}
-+
-+static const struct imx8m_blk_ctrl_domain_data imx8mm_disp_blk_ctl_domain_data[] = {
-+	[IMX8MM_DISPBLK_PD_CSI_BRIDGE] = {
-+		.name = "dispblk-csi-bridge",
-+		.clk_names = (const char *[]){ "csi-bridge-axi", "csi-bridge-apb",
-+					       "csi-bridge-core", },
-+		.num_clks = 3,
-+		.gpc_name = "csi-bridge",
-+		.rst_mask = BIT(0) | BIT(1) | BIT(2),
-+		.clk_mask = BIT(0) | BIT(1) | BIT(2) | BIT(3) | BIT(4) | BIT(5),
-+	},
-+	[IMX8MM_DISPBLK_PD_LCDIF] = {
-+		.name = "dispblk-lcdif",
-+		.clk_names = (const char *[]){ "lcdif-axi", "lcdif-apb", "lcdif-pix", },
-+		.num_clks = 3,
-+		.gpc_name = "lcdif",
-+		.clk_mask = BIT(6) | BIT(7),
-+	},
-+	[IMX8MM_DISPBLK_PD_MIPI_DSI] = {
-+		.name = "dispblk-mipi-dsi",
-+		.clk_names = (const char *[]){ "dsi-pclk", "dsi-ref", },
-+		.num_clks = 2,
-+		.gpc_name = "mipi-dsi",
-+		.rst_mask = BIT(5),
-+		.clk_mask = BIT(8) | BIT(9),
-+		.mipi_phy_rst_mask = BIT(17),
-+	},
-+	[IMX8MM_DISPBLK_PD_MIPI_CSI] = {
-+		.name = "dispblk-mipi-csi",
-+		.clk_names = (const char *[]){ "csi-aclk", "csi-pclk" },
-+		.num_clks = 2,
-+		.gpc_name = "mipi-csi",
-+		.rst_mask = BIT(3) | BIT(4),
-+		.clk_mask = BIT(10) | BIT(11),
-+		.mipi_phy_rst_mask = BIT(16),
-+	},
-+};
-+
-+static const struct imx8m_blk_ctrl_data imx8mm_disp_blk_ctl_dev_data = {
-+	.max_reg = 0x2c,
-+	.domains = imx8mm_disp_blk_ctl_domain_data,
-+	.num_domains = ARRAY_SIZE(imx8mm_disp_blk_ctl_domain_data),
-+	.bus_rst_mask = BIT(6),
-+	.bus_clk_mask = BIT(12),
-+};
-+
-+static const struct imx8m_blk_ctrl_domain_data imx8mn_disp_blk_ctl_domain_data[] = {
-+	[IMX8MN_DISPBLK_PD_MIPI_DSI] = {
-+		.name = "dispblk-mipi-dsi",
-+		.clk_names = (const char *[]){ "dsi-pclk", "dsi-ref", },
-+		.num_clks = 2,
-+		.gpc_name = "mipi-dsi",
-+		.rst_mask = BIT(0) | BIT(1),
-+		.clk_mask = BIT(0) | BIT(1),
-+		.mipi_phy_rst_mask = BIT(17),
-+	},
-+	[IMX8MN_DISPBLK_PD_MIPI_CSI] = {
-+		.name = "dispblk-mipi-csi",
-+		.clk_names = (const char *[]){ "csi-aclk", "csi-pclk" },
-+		.num_clks = 2,
-+		.gpc_name = "mipi-csi",
-+		.rst_mask = BIT(2) | BIT(3),
-+		.clk_mask = BIT(2) | BIT(3),
-+		.mipi_phy_rst_mask = BIT(16),
-+	},
-+	[IMX8MN_DISPBLK_PD_LCDIF] = {
-+		.name = "dispblk-lcdif",
-+		.clk_names = (const char *[]){ "lcdif-axi", "lcdif-apb", "lcdif-pix", },
-+		.num_clks = 3,
-+		.gpc_name = "lcdif",
-+		.rst_mask = BIT(4) | BIT(5),
-+		.clk_mask = BIT(4) | BIT(5),
-+	},
-+	[IMX8MN_DISPBLK_PD_ISI] = {
-+		.name = "dispblk-isi",
-+		.clk_names = (const char *[]){ "disp_axi", "disp_apb", "disp_axi_root",
-+						"disp_apb_root"},
-+		.num_clks = 4,
-+		.gpc_name = "isi",
-+		.rst_mask = BIT(6) | BIT(7),
-+		.clk_mask = BIT(6) | BIT(7),
-+	},
-+};
-+
-+static const struct imx8m_blk_ctrl_data imx8mn_disp_blk_ctl_dev_data = {
-+	.max_reg = 0x84,
-+	.domains = imx8mn_disp_blk_ctl_domain_data,
-+	.num_domains = ARRAY_SIZE(imx8mn_disp_blk_ctl_domain_data),
-+	.bus_rst_mask = BIT(8),
-+	.bus_clk_mask = BIT(8),
-+};
-+
-+static const struct udevice_id imx8m_blk_ctrl_ids[] = {
-+	{.compatible = "fsl,imx8mm-disp-blk-ctrl", .data = (ulong)&imx8mm_disp_blk_ctl_dev_data},
-+	{.compatible = "fsl,imx8mn-disp-blk-ctrl", .data = (ulong)&imx8mn_disp_blk_ctl_dev_data},
-+	{}
-+};
-+
-+struct power_domain_ops imx8m_blk_ctrl_ops = {
-+	.request = imx8m_blk_ctrl_request,
-+	.rfree = imx8m_blk_ctrl_free,
-+	.on = imx8m_blk_ctrl_power_on,
-+	.off = imx8m_blk_ctrl_power_off,
-+};
-+
-+U_BOOT_DRIVER(imx8m_blk_ctrl) = {
-+	.name = "imx8m_blk_ctrl",
-+	.id = UCLASS_POWER_DOMAIN,
-+	.of_match = imx8m_blk_ctrl_ids,
-+	.bind = dm_scan_fdt_dev,
-+	.probe = imx8m_blk_ctrl_probe,
-+	.remove = imx8m_blk_ctrl_remove,
-+	.priv_auto	= sizeof(struct imx8m_blk_ctrl),
-+	.ops = &imx8m_blk_ctrl_ops,
-+	.flags  = DM_FLAG_DEFAULT_PD_CTRL_OFF,
-+};
-diff --git a/drivers/power/domain/imx8m-power-domain.c b/drivers/power/domain/imx8m-power-domain.c
-index a3ef49aa67c5..1576eb384730 100644
---- a/drivers/power/domain/imx8m-power-domain.c
-+++ b/drivers/power/domain/imx8m-power-domain.c
-@@ -29,10 +29,22 @@
- #define IMX8M_OTG1_A53_DOMAIN			BIT(4)
- #define IMX8M_PCIE1_A53_DOMAIN			BIT(3)
- 
-+#define IMX8MM_VPUH1_A53_DOMAIN			BIT(15)
-+#define IMX8MM_VPUG2_A53_DOMAIN			BIT(14)
-+#define IMX8MM_VPUG1_A53_DOMAIN			BIT(13)
-+#define IMX8MM_DISPMIX_A53_DOMAIN		BIT(12)
-+#define IMX8MM_VPUMIX_A53_DOMAIN		BIT(10)
-+#define IMX8MM_GPUMIX_A53_DOMAIN		BIT(9)
-+#define IMX8MM_GPU_A53_DOMAIN			(BIT(8) | BIT(11))
-+#define IMX8MM_DDR1_A53_DOMAIN			BIT(7)
- #define IMX8MM_OTG2_A53_DOMAIN			BIT(5)
- #define IMX8MM_OTG1_A53_DOMAIN			BIT(4)
- #define IMX8MM_PCIE_A53_DOMAIN			BIT(3)
-+#define IMX8MM_MIPI_A53_DOMAIN			BIT(2)
- 
-+#define IMX8MN_DISPMIX_A53_DOMAIN		BIT(12)
-+#define IMX8MN_GPUMIX_A53_DOMAIN		BIT(9)
-+#define IMX8MN_DDR1_A53_DOMAIN			BIT(7)
- #define IMX8MN_OTG1_A53_DOMAIN			BIT(4)
- #define IMX8MN_MIPI_A53_DOMAIN			BIT(2)
- 
-@@ -49,14 +61,34 @@
- #define GPC_PU_PGC_SW_PDN_REQ			0x104
- 
- #define IMX8M_PCIE2_SW_Pxx_REQ			BIT(13)
-+#define IMX8M_MIPI_CSI2_SW_Pxx_REQ		BIT(12)
-+#define IMX8M_MIPI_CSI1_SW_Pxx_REQ		BIT(11)
-+#define IMX8M_DISP_SW_Pxx_REQ			BIT(10)
-+#define IMX8M_HDMI_SW_Pxx_REQ			BIT(9)
-+#define IMX8M_VPU_SW_Pxx_REQ			BIT(8)
-+#define IMX8M_GPU_SW_Pxx_REQ			BIT(7)
-+#define IMX8M_DDR2_SW_Pxx_REQ			BIT(6)
-+#define IMX8M_DDR1_SW_Pxx_REQ			BIT(5)
- #define IMX8M_OTG2_SW_Pxx_REQ			BIT(3)
- #define IMX8M_OTG1_SW_Pxx_REQ			BIT(2)
- #define IMX8M_PCIE1_SW_Pxx_REQ			BIT(1)
- 
-+#define IMX8MM_VPUH1_SW_Pxx_REQ			BIT(13)
-+#define IMX8MM_VPUG2_SW_Pxx_REQ			BIT(12)
-+#define IMX8MM_VPUG1_SW_Pxx_REQ			BIT(11)
-+#define IMX8MM_DISPMIX_SW_Pxx_REQ		BIT(10)
-+#define IMX8MM_VPUMIX_SW_Pxx_REQ		BIT(8)
-+#define IMX8MM_GPUMIX_SW_Pxx_REQ		BIT(7)
-+#define IMX8MM_GPU_SW_Pxx_REQ			(BIT(6) | BIT(9))
-+#define IMX8MM_DDR1_SW_Pxx_REQ			BIT(5)
- #define IMX8MM_OTG2_SW_Pxx_REQ			BIT(3)
- #define IMX8MM_OTG1_SW_Pxx_REQ			BIT(2)
- #define IMX8MM_PCIE_SW_Pxx_REQ			BIT(1)
-+#define IMX8MM_MIPI_SW_Pxx_REQ			BIT(0)
- 
-+#define IMX8MN_DISPMIX_SW_Pxx_REQ		BIT(10)
-+#define IMX8MN_GPUMIX_SW_Pxx_REQ		BIT(7)
-+#define IMX8MN_DDR1_SW_Pxx_REQ			BIT(5)
- #define IMX8MN_OTG1_SW_Pxx_REQ			BIT(2)
- #define IMX8MN_MIPI_SW_Pxx_REQ			BIT(0)
- 
-@@ -71,10 +103,22 @@
- #define IMX8MP_GPC_PU_PWRHSK			0x190
- #define GPC_PU_PWRHSK				0x1fc
- 
-+#define IMX8MM_GPUMIX_HSK_PWRDNACKN		BIT(29)
-+#define IMX8MM_GPU_HSK_PWRDNACKN		(BIT(27) | BIT(28))
-+#define IMX8MM_VPUMIX_HSK_PWRDNACKN		BIT(26)
-+#define IMX8MM_DISPMIX_HSK_PWRDNACKN		BIT(25)
- #define IMX8MM_HSIO_HSK_PWRDNACKN		(BIT(23) | BIT(24))
-+#define IMX8MM_GPUMIX_HSK_PWRDNREQN		BIT(11)
-+#define IMX8MM_GPU_HSK_PWRDNREQN		(BIT(9) | BIT(10))
-+#define IMX8MM_VPUMIX_HSK_PWRDNREQN		BIT(8)
-+#define IMX8MM_DISPMIX_HSK_PWRDNREQN		BIT(7)
- #define IMX8MM_HSIO_HSK_PWRDNREQN		(BIT(5) | BIT(6))
- 
-+#define IMX8MN_GPUMIX_HSK_PWRDNACKN		(BIT(29) | BIT(27))
-+#define IMX8MN_DISPMIX_HSK_PWRDNACKN		BIT(25)
- #define IMX8MN_HSIO_HSK_PWRDNACKN		BIT(23)
-+#define IMX8MN_GPUMIX_HSK_PWRDNREQN		(BIT(11) | BIT(9))
-+#define IMX8MN_DISPMIX_HSK_PWRDNREQN		BIT(7)
- #define IMX8MN_HSIO_HSK_PWRDNREQN		BIT(5)
- 
- #define IMX8MP_HSIOMIX_PWRDNACKN		BIT(28)
-@@ -94,11 +138,25 @@
- #define IMX8M_PGC_OTG2			19
- #define IMX8M_PGC_PCIE2			29
- 
-+#define IMX8MM_PGC_MIPI			16
- #define IMX8MM_PGC_PCIE			17
- #define IMX8MM_PGC_OTG1			18
- #define IMX8MM_PGC_OTG2			19
--
-+#define IMX8MM_PGC_DDR1			21
-+#define IMX8MM_PGC_GPU2D		22
-+#define IMX8MM_PGC_GPUMIX		23
-+#define IMX8MM_PGC_VPUMIX		24
-+#define IMX8MM_PGC_GPU3D		25
-+#define IMX8MM_PGC_DISPMIX		26
-+#define IMX8MM_PGC_VPUG1		27
-+#define IMX8MM_PGC_VPUG2		28
-+#define IMX8MM_PGC_VPUH1		29
-+
-+#define IMX8MN_PGC_MIPI			16
- #define IMX8MN_PGC_OTG1			18
-+#define IMX8MN_PGC_DDR1			21
-+#define IMX8MN_PGC_GPUMIX		23
-+#define IMX8MN_PGC_DISPMIX		26
- 
- #define IMX8MP_PGC_PCIE			13
- #define IMX8MP_PGC_USB1			14
-@@ -233,6 +291,82 @@ static const struct imx_pgc_domain imx8mm_pgc_domains[] = {
- 		},
- 		.pgc   = BIT(IMX8MM_PGC_OTG2),
- 	},
-+
-+	[IMX8MM_POWER_DOMAIN_GPUMIX] = {
-+		.bits  = {
-+			.pxx = IMX8MM_GPUMIX_SW_Pxx_REQ,
-+			.map = IMX8MM_GPUMIX_A53_DOMAIN,
-+			.hskreq = IMX8MM_GPUMIX_HSK_PWRDNREQN,
-+			.hskack = IMX8MM_GPUMIX_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_GPUMIX),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_GPU] = {
-+		.bits  = {
-+			.pxx = IMX8MM_GPU_SW_Pxx_REQ,
-+			.map = IMX8MM_GPU_A53_DOMAIN,
-+			.hskreq = IMX8MM_GPU_HSK_PWRDNREQN,
-+			.hskack = IMX8MM_GPU_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_GPU2D) | BIT(IMX8MM_PGC_GPU3D),
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_VPUMIX] = {
-+		.bits  = {
-+			.pxx = IMX8MM_VPUMIX_SW_Pxx_REQ,
-+			.map = IMX8MM_VPUMIX_A53_DOMAIN,
-+			.hskreq = IMX8MM_VPUMIX_HSK_PWRDNREQN,
-+			.hskack = IMX8MM_VPUMIX_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_VPUMIX),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_VPUG1] = {
-+		.bits  = {
-+			.pxx = IMX8MM_VPUG1_SW_Pxx_REQ,
-+			.map = IMX8MM_VPUG1_A53_DOMAIN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_VPUG1),
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_VPUG2] = {
-+		.bits  = {
-+			.pxx = IMX8MM_VPUG2_SW_Pxx_REQ,
-+			.map = IMX8MM_VPUG2_A53_DOMAIN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_VPUG2),
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_VPUH1] = {
-+		.bits  = {
-+			.pxx = IMX8MM_VPUH1_SW_Pxx_REQ,
-+			.map = IMX8MM_VPUH1_A53_DOMAIN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_VPUH1),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_DISPMIX] = {
-+		.bits  = {
-+			.pxx = IMX8MM_DISPMIX_SW_Pxx_REQ,
-+			.map = IMX8MM_DISPMIX_A53_DOMAIN,
-+			.hskreq = IMX8MM_DISPMIX_HSK_PWRDNREQN,
-+			.hskack = IMX8MM_DISPMIX_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_DISPMIX),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MM_POWER_DOMAIN_MIPI] = {
-+		.bits  = {
-+			.pxx = IMX8MM_MIPI_SW_Pxx_REQ,
-+			.map = IMX8MM_MIPI_A53_DOMAIN,
-+		},
-+		.pgc   = BIT(IMX8MM_PGC_MIPI),
-+	},
- };
- 
- static const struct imx_pgc_domain_data imx8mm_pgc_domain_data = {
-@@ -261,6 +395,36 @@ static const struct imx_pgc_domain imx8mn_pgc_domains[] = {
- 		},
- 		.pgc   = BIT(IMX8MN_PGC_OTG1),
- 	},
-+
-+	[IMX8MN_POWER_DOMAIN_GPUMIX] = {
-+		.bits  = {
-+			.pxx = IMX8MN_GPUMIX_SW_Pxx_REQ,
-+			.map = IMX8MN_GPUMIX_A53_DOMAIN,
-+			.hskreq = IMX8MN_GPUMIX_HSK_PWRDNREQN,
-+			.hskack = IMX8MN_GPUMIX_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MN_PGC_GPUMIX),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MN_POWER_DOMAIN_DISPMIX] = {
-+		.bits  = {
-+			.pxx = IMX8MN_DISPMIX_SW_Pxx_REQ,
-+			.map = IMX8MN_DISPMIX_A53_DOMAIN,
-+			.hskreq = IMX8MN_DISPMIX_HSK_PWRDNREQN,
-+			.hskack = IMX8MN_DISPMIX_HSK_PWRDNACKN,
-+		},
-+		.pgc   = BIT(IMX8MN_PGC_DISPMIX),
-+		.keep_clocks = true,
-+	},
-+
-+	[IMX8MN_POWER_DOMAIN_MIPI] = {
-+		.bits  = {
-+			.pxx = IMX8MN_MIPI_SW_Pxx_REQ,
-+			.map = IMX8MN_MIPI_A53_DOMAIN,
-+		},
-+		.pgc   = BIT(IMX8MN_PGC_MIPI),
-+	},
- };
- 
- static const struct imx_pgc_domain_data imx8mn_pgc_domain_data = {
----
-base-commit: 3cf2c07e5cad2bf9570f89e408fa65b961ee69c8
-branch: imx8mn-bsh-smm-s2-display-power-domain
+The paths are added by "riscv: add OpenHW Group CVA6 APU on Digilent
+Genesys 2" (v5, reviewed by Raymond Mao), which I would send as the
+first pull request from this tree.
 
+Leo, Tim: Cc'd as RISC-V maintainers. This takes CORE-V patches off
+your queue; please ack or object.
+
+ MAINTAINERS | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3fc67d4fc6..eceb58da89 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1568,6 +1568,15 @@ F:	drivers/clk/clk_k210.c
+ F:	drivers/pinctrl/pinctrl-k210.c
+ F:	include/k210/
+ 
++RISC-V OPENHW CORE-V
++M:	Marouene Boubakri <marouene.boubakri@oss.nxp.com>
++S:	Maintained
++T:	git https://git.u-boot-project.org/u-boot/custodians/u-boot-core-v.git
++F:	arch/riscv/cpu/cva6/
++F:	arch/riscv/dts/cv*a6-*
++N:	openhwgroup
++K:	openhwgroup
++
+ RISC-V SPACEMIT
+ M:	Yixun Lan <dlan@kernel.org>
+ S:	Maintained
+
+base-commit: 357b2ed9f1ea02f24cfc79d8af129b5103f35ee4
 -- 
 2.43.0
 
