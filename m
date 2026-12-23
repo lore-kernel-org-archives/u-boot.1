@@ -1,143 +1,207 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52BFA606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 20:14:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14413606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 20:46:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Oxs4pxkH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGtmyy+5
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NbWlFL8d;
+	dkim=pass (1024-bit key, unprotected) header.d=mysnt.onmicrosoft.com header.i=@mysnt.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-mysnt-onmicrosoft-com header.b=ejeJ7oFT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2FE15810BE;
-	Wed, 23 Dec 2026 20:14:47 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id C3CE9608B9;
+	Wed, 23 Dec 2026 20:46:43 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id CP2nj_1jWUUJ; Wed, 23 Dec 2026 20:14:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5D5EB810C4
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798056884;
-	b=DarMqK2vrCkDCuX6/rdAL6muSMfdS6UzSExdRFduJgyLn/wyd1TnN0DOVkWnS6SAe/Eg
-	 AqsbNNec5fmF4i0wQSdjsTZZbqXAMtaU9qa5d8XjGAIFSf6JiAX4HdagD470dn6/thEUz
-	 K5z3kotsyoFVBjufi8hhg4oj6TFUdlKmrbnKUExek7d58zFIBHUu02G6sth3yx2PpM7+G
-	 wyg4POkWh5hFH0JWcsHN9/xtZxy1ttUUaSmefEi8GELKu47Z2OsHM/eWniIRO7QP/k6JL
-	 ceAwsY0DU6KStVQOdr9UahKFHCDMvwqvfjgmk2Y1uaMQqRrsxmZCOG+jNWf1nkiMATg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AQaOpUT-HfWS; Wed, 23 Dec 2026 20:46:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D4DBB606F5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798058803;
+	b=lvWcEFC26PuXhHlRGwdzbC9L+Vgb5/vlWIecrfFG2p8EaXvUlfcEmfW7yw12rRoHwUwy
+	 YvpZooQPMh8erjSp0gGldh2yLXZwjQ7lcD854LRQfjysCRTGfvYAvTmXvAf1uSGKpfklC
+	 uPZv4nl9EJ33SNXlBb2TkBcQgizBwVgU2cIMqWgN3X19RvUwsymrz/00CTv9xZc/x/9lT
+	 wAo7lYCPz/Xfb7ElbMWH9GFX+OANYv1YkVVneSWNKuhkP1diNG8dNVylXBBuRfsVdwEoe
+	 X1/Ssh8tl9x6scuzCHzcDVGclZ3JNzF2bBkT+QCw8bRsywQ3F5AyPqKMl9kqlWV1BHA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798056884;
+	c=relaxed/relaxed; t=1798058803;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=zXrjvlXehvIT2ws4tC2bHTEfpV/ekn6vTBAK0lVwqCA=;
-	b=YqyK+rqg2xkslesKYS5m3jfFs94YY/SgAdShw9jUxDoAaIqwuHZ2NDL7OL4wHWYqGXZl
-	 y2gXVDGAlYVBi2mCeLF3MB/RSaB3NukOt69hMlUL9UhTg94p8u5Qp8dbcnwALcI/BsCsW
-	 k8h5jEhTb2YusNpy6XVzNMIhzplsw0QobLVPvD+IkBncrEw2HzdyTpxjvYB9/+xXFFp8F
-	 13qlgeqYt8Q0sBB2ygxY4apcJDmPPiUU/fvsHdaNvaJ/6d/uiuKMM2onpuFKCZzjHD1Ev
-	 RttAscF1vIbmbqe7u5fQDCe0kbOJDwZ+a4m/+nSiiAUMSGf60LWFhUhjL1Aw7+gCDPQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=kernel.org;
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HGtmyy+5;
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:Message-ID:Date:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=KR7csh1kH62Be+4IFnGn/yUHweTUbrUk/qa9o5t85d0=;
+	b=Dw4wGzqDqAZxzcOHPwOmmJllM5oggN5s9Q4dWXDFMe96+Krh/f7w1mPgMtCMxoSsFqdL
+	 zBgtgrORNRNpCrMPSrqmYfC+21QQLj6h9v7F3Skjk50C7GQBFIVFFV19pcpbsZPrX1i9D
+	 QYrXw7aRA0l8UHLANsFKYNv0piE/DOHV6r0ni5qWF0VQEgGreI6HcxOJyLkXboujAzvvZ
+	 qfuLOjdKAJDhGifeRxG2wUmw5Z2GgOrsCiGVVgG/zL3Pd2On18pTpaYLfy5XiC+rmldnq
+	 4HjfvcTc+ONcal6W8aNJaoMAd1IUrngpdSDiA+ULofP4nrhQ54bcIXecPmoL/1LF8eA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798056884;
-	bh=zXrjvlXehvIT2ws4tC2bHTEfpV/ekn6vTBAK0lVwqCA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1798058803;
+	bh=KR7csh1kH62Be+4IFnGn/yUHweTUbrUk/qa9o5t85d0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=Oxs4pxkHsM42FQF3sN1Vj9/xL5aTrqjhYCDNzcV7G+ivy9esF76ycYX3mGAO5//Sq
-	 CuWM/og06rA1X6YpGB60mhehFPelpIi7MbmsZcoGLuAxPcNtjbzZRVF4F3EzZ/t/e4
-	 8loeTLtJZwuqej8Knj4dgdUGt9gj29/VVRkZQA6j0Jps/Bs+wEQJ7FsRDf//OgK0b1
-	 RaLdUF3vJ2YvTznjyb27RzgKobO6oF3xYshj8PYR7HQhbBEvyaoy66wp4owQCExTRt
-	 GgeYpg0rkeMtzcHX5ruXNgIyR/OLVVryjWiwAPQOIrABt5kgM9BLeQ/JtUn8ieHYRr
-	 3QRPv0u9MjCzg==
+	 From;
+	b=NbWlFL8d2U+d9KAuTV9pye9L0R2Hk2xFasulYUpHT9mOcehfZ6ZVU8AUiivl/PLF1
+	 0BPhbrL4B6OhSsReOb/OCdntrrWRTs9Cpmz0f7LpNaxx+Vy7x/ROfstSd4iCoNEJGf
+	 SF44Ndc66KtFC9GVO1g++X7VygcdLC7o09EaxPk+iyA8iz9gob0zYl+kMhOj+SLJQJ
+	 X8cm6ktN/4tthU/adf3ldl+Q4Yot+vnkVEfPouRupcw6cGiwIt4LF+IYhMw22zCBDY
+	 jdgvc3o178llPZXeZAZtcIq+AvHsomNnx1lboiIG6hQ3tjyeNKLO+RsDBR247lkdTS
+	 tTcKqVpbxM6aA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5D5EB810C4;
-	Wed, 23 Dec 2026 20:14:44 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 30D3E345
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 19:56:51 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id D4DBB606F5;
+	Wed, 23 Dec 2026 20:46:42 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 84F502A8
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 20:46:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 168D880E9B
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 19:56:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 6931C8097A
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 20:46:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BJl7GBDgWYxo for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 19:56:48 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5029280E95
+ id aiLE44RBgA1C for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 20:46:40 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 6C77B80974
 Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+ smtp.remote-ip="2a01:111:f403:c207::3"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
- envelope-from=devnull+jerome.berclaz.proton.me@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
+ client-ip=2a01:111:f403:c207::3;
+ helo=mrwpr03cu001.outbound.protection.outlook.com;
+ envelope-from=frieder.schrempf@kontron.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=HGtmyy+5
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 5029280E95
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 19:56:47 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id D3CB76192E;
- Wed, 23 Dec 2026 19:56:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 6CEE21F000DA;
- Wed, 23 Dec 2026 19:56:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798055806;
- bh=zXrjvlXehvIT2ws4tC2bHTEfpV/ekn6vTBAK0lVwqCA=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=HGtmyy+5PdyZqEASRmOwmqYj3JSUobw3oEbzXOmk/1u4FZY/5yyIYlzsxUQpa2BJM
- 2HoxQl9avWLlOdL1z4sPocQyRYJKvQx8hQeA551h++LqTlfeOFHZZvUn6Gx77pja/O
- Z5425T+iIifB7tKpgxs/RPQsJ5BZK9hTqFkc5qH6DYEAU+RCPYOmndOfA5nrxrrcxD
- cPPv5qCZ/FmGmXO8Fb/EqcIPYQJvQ/uLRa7YKi/SdNZcmixgeuVV3TUEvqprZ78eBq
- 80b6WVzZdkROtUL6VkNKAGG1WUQ1GIshyIhdXIRIQAMe+yZtgAXBUKJEivb7gUNN7w
- 6jw7epfMsFhqg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id EE1E75713E;
- Wed, 23 Dec 2026 19:56:42 +0000 (UTC)
-From: Jerome Berclaz via B4 Relay <devnull+jerome.berclaz.proton.me@kernel.org>
-Date: Wed, 23 Dec 2026 11:55:38 -0800
-Subject: [PATCH 6/8] ARM: tegra30: add LP0 warm boot support
+ dmarc=pass (p=none dis=none) header.from=kontron.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=mysnt.onmicrosoft.com header.i=@mysnt.onmicrosoft.com
+ header.a=rsa-sha256 header.s=selector2-mysnt-onmicrosoft-com
+ header.b=ejeJ7oFT
+Received: from MRWPR03CU001.outbound.protection.outlook.com
+ (mail-francesouthazlp170110003.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c207::3])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 6C77B80974
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 20:46:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mysnt.onmicrosoft.com; 
+ s=selector2-mysnt-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KR7csh1kH62Be+4IFnGn/yUHweTUbrUk/qa9o5t85d0=;
+ b=ejeJ7oFT2b6tTUOF8KaV8MjmL6YdlYCIgIlO4E61bY1No+eAMQBaYyV/eaGaQWBwnMWmS5DRXyzA4vGbEs1OGikpq39HBIvwdt20F/+mhltT9ZZEfIU6ib+V92035EmJukZvGt0zP2GFY0kmPIlM4McwbBpN0/kS+OvBL3Yas9Y=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=kontron.com;
+Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:20b:1fb::23)
+ by PAWPR10MB7846.EURPRD10.PROD.OUTLOOK.COM with HTTP via P2P;
+ Wed, 23 Dec 2026 20:46:32 +0000
+Received: from AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a276:4ad7:962:da22]) by AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ ([fe80::a276:4ad7:962:da22%3]) with mapi id 15.21.0755.012; Wed, 23 Dec 2026
+ 20:46:32 +0000
+Message-ID: <0a1d4f4b-9d03-4a04-b4c7-e0f486bf1eac@kontron.com>
+Date: Wed, 23 Dec 2026 21:46:25 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/5] smbios: Add Firmware Inventory Information (Type 45)
+To: Heinrich Schuchardt <xypron.glpk@gmx.de>,
+ Frieder Schrempf <frieder@fris.de>, u-boot@lists.u-boot-project.org,
+ Adriana Nicolae <adriana@arista.com>
+Cc: Tom Rini <trini@konsulko.com>, Raymond Mao <raymondmaoca@gmail.com>,
+ Peng Fan <peng.fan@nxp.com>, Daniel Golle <daniel@makrotopia.org>,
+ Casey Connolly <casey.connolly@linaro.org>, Vincent Jardin
+ <vjardin@free.fr>, James Hilliard <james.hilliard1@gmail.com>,
+ Jerome Forissier <jerome.forissier@arm.com>
+References: <20261223-smbios-fw-inventory-v1-0-6adc9ce5b9e4@kontron.com>
+ <779F5137-ABED-4627-9956-228ECDBDCC62@gmx.de>
+Content-Language: en-US, de-DE
+From: Frieder Schrempf <frieder.schrempf@kontron.com>
+In-Reply-To: <779F5137-ABED-4627-9956-228ECDBDCC62@gmx.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR0P281CA0160.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b3::14) To AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+ (2603:10a6:20b:1fb::23)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-tegra-lp0-v1-6-635d7889fcad@proton.me>
-References: <20261223-tegra-lp0-v1-0-635d7889fcad@proton.me>
-In-Reply-To: <20261223-tegra-lp0-v1-0-635d7889fcad@proton.me>
-To: u-boot@lists.u-boot-project.org, Ion Agorria <ion@agorria.com>
-Cc: Tom Rini <trini@konsulko.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Thierry Reding <treding@nvidia.com>, Svyatoslav Ryhel <clamor95@gmail.com>, 
- =?utf-8?q?Jonas_Schw=C3=B6bel?= <jonasschwoebel@yahoo.de>, 
- Peter Geis <pgwipeout@gmail.com>, Jerome Berclaz <jerome.berclaz@proton.me>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=54064;
- i=jerome.berclaz@proton.me; s=2026-11; h=from:subject:message-id;
- bh=d0OKVbQgV3H6qOuSzjTWljjc4fX6ox1/z/OCxQ5Tqxs=;
- b=owGbwMvMwCVmvC9341tRgSLG02pJDNk66uVvDX6+MT+exi2VGOdYMD3U0oxh9mLu/Quemnb8C
- L4V8MGzo5SFQYyLQVZMkYW1wTB1/gm2gEL9eYdg5rAygQxh4OIUgIlsqWH4nzHp6R+PFalGO4M0
- 9i6MDbP97aZnXcAgJnnjWD1DkUlkBcMvpn6B4l/Wwnmi77umSGra7xexeN18y+H/osJecb8P7H4
- cAA==
-X-Developer-Key: i=jerome.berclaz@proton.me; a=openpgp;
- fpr=058031659FC80650712F9EC233BE6DB1ED151072
-X-Endpoint-Received: by B4 Relay for jerome.berclaz@proton.me/2026-11 with
- auth_id=1658
-X-Original-From: Jerome Berclaz <jerome.berclaz@proton.me>
-Content-Transfer-Encoding: 7bit
-X-Mailman-Approved-At: Wed, 23 Dec 2026 20:14:26 +0000
+X-MS-TrafficTypeDiagnostic: AM9PR10MB4277:EE_|PAWPR10MB7846:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 791fd891-d135-42c2-ad72-871652b56dd8
+request-id: 448e1fe0-290f-42a2-9ec1-08df6135d353
+X-MS-Office365-Filtering-Correlation-Id: 448e1fe0-290f-42a2-9ec1-08df6135d353
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|376014|7416014|366016|1800799024|23010399003|261028144727099003|261009223027099003|22082099003|10067099003|56012099006|261026140227099003|261022105027099003|261102123227099003|261026121527099003|261021123027099003|261021121427099003|261022115727099003|261022075727099003|4143699003|11063799006|5023799004|6133799003|18002099003|41080700001;
+X-Microsoft-Antispam-Message-Info: eajtbc2+RyHCVG7pxVjsGm54un51SEShEQuWOu1gMh6NrpGxk1qL+O+oqOVmpEdrECod2vxrqmDYwqA2fip4XXp0gEdy6V17pQ8tJtfupMTXsJJLsXq8JnGUQl6GYEkr53aF5uSuHO/+3oIlYQqi7XToiVASM2L3Ab2zNJRfYDk3p3GEtcraErsBUvfgdYhsjKW5NlBMgg5Xdw8rSkh1i7JI1V9G16vcWVgIJDKINev78iajZBxunL+g4qP5wRn6zgSVX4El9QIG5Y67OGMHmsSd25wuvLVvEg2e9vLsZU14syjoMda1rLjD2bttkreePW97gw7XwgC0qtAqeEZcX22VkqBdB5iCD10A4Odh+hmkTUpgFfEOr5dZnKNCjJIpTs6S2jSZ+cFjcn6IzWgcofcD8fWswr42dlhp0V4nDhRRO201bMHZcF6YrrzcqC/qsORAhuin3W7ewCKGfn+zLWxM685yKAncd0LBDHJupW/oSa2B00WcoI+xi/6bzIzAOaOKo0rPIElIRo1sqF2t2H2zcswf5iGG7+3gqermrdg+ob5kPqzlxrekvGPdi2mgyckc1mGtf6A9E09ReZjsKK+whOckFo0CDt4Q02TE0/qegMEhFf/WZpBUj+mO5OuGvQKSZixWQV7klwqlUhtJ/YBaDCvx0zJmhSYuwbfLVIY=
+X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(376014)(7416014)(366016)(1800799024)(23010399003)(261028144727099003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261022105027099003)(261102123227099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022115727099003)(261022075727099003)(4143699003)(11063799006)(5023799004)(6133799003)(18002099003)(41080700001);
+ DIR:OUT; SFP:1102; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnJjdEk5RmZlZy81QjFjR0g0ZTYvbERJNkl2cXVpVXFtUVZUekZ5b0VyRVph?=
+ =?utf-8?B?aFF6K1dCTFFPcC9tUzhoS1BRTDhwOFRCZldkaEZ6RDF5ZFZUaDllSzI0Mm4v?=
+ =?utf-8?B?a0FtWDkrZU85YWFXRWJSMVVtaXp6Vkw1OEFOV3BlNnh1WEVkanNkdmRoZDQ2?=
+ =?utf-8?B?dWdaNldXa1p6YUh1QzJQRFFIdG1NSlZOQTYycUlvcW1PNVNGZUdtOGZ6aUR6?=
+ =?utf-8?B?bUN3WjVOcFB3Q0c2Y0Vzc0hIcmNMVTRSRnBQMnArT3YxeUZZbUp1UmIrQ3Zj?=
+ =?utf-8?B?QTVSYktkQnpVZDZGMTBZbFdUZDVPWDZ2Vm9ON1QrUHhRa1hkUVRVQnE1K3pD?=
+ =?utf-8?B?RlhLVWdhNnY3NDlyUFB2ZjdZZGJCbnlmZjhmTEpHa1RUT1pWU0R0akxPQW5t?=
+ =?utf-8?B?NTR1K2pVbDNCdXpYWUZxcFh5UUtub2lkaXBIeWtWSUx0ckxaeTFDOHUydTlH?=
+ =?utf-8?B?bGVpaVRsYWd5LyswbnVEakM5RVgxU3RzNEdiTllva3VBQzV0RkNUWml4b0h4?=
+ =?utf-8?B?WU44QWFGNlR5QWh4VnpwSVh2bGJDR2hUQnV2S20yc0d5cjN0czNna2MrZnZr?=
+ =?utf-8?B?b04zSERGVCtJeWtXTHVJMXhqc3V4SGdSTFM1ZDN6aTJkdmZaeEY4eWlSaGxH?=
+ =?utf-8?B?TWZmR3Yva3pYTE9WTEVma1hHVnZmbFJiMWwzMWJlMkxpZWFyY0tQYjUrQVhW?=
+ =?utf-8?B?UUc2am15MGlnV0thYTluSllhUHZuTU1iMXhUUXd3ZURDbXlpeld2WEp0MEdj?=
+ =?utf-8?B?bEpSUEhuYkpqaHRVZ3cwOWQyQ0oxcUhBUzIyWUNjVG4rUmFucnRjalJHaldn?=
+ =?utf-8?B?RTROUGphbHZtM3NTc2tzTHZTZHE0Y0t0RWJWajlBeWx3a1pqQXE1M1p0c3BZ?=
+ =?utf-8?B?RE1qb2djTGEyUTF3YWV4RVcyaEhtL1o0NlRqYWtheEFwWHdyL1NNd3YvemZw?=
+ =?utf-8?B?UWxHRnZJMWpYbWVGb1BGRHcvVDRsZmpDbmx1VHNRVVdsWUxaYUF0TktJZ1lp?=
+ =?utf-8?B?bVZkWTBsUUt5Z3lPaWxKM0l6anFNU0hRMHBnL05aTUZWK2VQdjRScE5jaFBq?=
+ =?utf-8?B?cmdIMDlTSDVrUjVLeUpxTmFwaDZsZXNZRm4wQ04waVJLTDBqMC9ZaFdkakVJ?=
+ =?utf-8?B?aDNPS0pjL0pINkhQQWpjaFVFTW9ZVlJxQ2VGYjNIRy9UWlUvVFNETSt6QzlF?=
+ =?utf-8?B?ZjJLQVdqMlZmbWNlWUh0Nmk5Z0JEWmFwUU80Mlppd1U2ODY4L3F5cE1ML2xZ?=
+ =?utf-8?B?TWRQOXBrcTJXK3JXUGFWTG80cW5lWkNKTUdnTGZ1SVMycDFxWUFVMlBCaHEx?=
+ =?utf-8?B?Qzh0WndBa2dvcHdacVJGcmdQMUR5QllRRmVmd2FiYVVzQ1BzWkkwdTRnRURG?=
+ =?utf-8?B?L3JJTWJTdW13WktMaitlclo4NmNMVnRIS2w0bW9RN3JieExMOGxOZy83b2ZO?=
+ =?utf-8?B?cnk4SExpeUlrUjc0TTBpL2I4d21vTUR4ZmVLMU1BWFZCZzdUdWdidmpVQStk?=
+ =?utf-8?B?L3BobDRPR2lKcXVhU21kbWptZUUwZlJISEN6dC9pYjZoY3M4WHRDZmRYa3Vi?=
+ =?utf-8?B?TVNtSWwyb1JiZXJmTUQrbGNaN1dNTWJzSkNJRWViaEF3L3dIRm1wazRvc1Nx?=
+ =?utf-8?B?eUEzSTJFaVRENGlRQkVHVWpBWlNXR3hsNlVyU0tmaW1IRngya0VZK24yc0Fr?=
+ =?utf-8?B?U3BwcHE1bTJRWk1DaHN3NVdUMFVNUzVVY1BEb1BlL09hYVgrd0NjS3ByUkVF?=
+ =?utf-8?B?K3ZXUEsySkdhdUZMYm9kNDEyYXZRd0ZnRXBxQk5vRnVMZmRLaUdNM3ZZU0hz?=
+ =?utf-8?B?V0FhaTdFeUNXcTdIa0gyZzBKQ25CbXFkUW16dTVqYlFHOENFeWVGVFlUbUo0?=
+ =?utf-8?B?eFBJZUhlYzl3bEdPZEZoeitodDRVd3lYaUtrbjFxNEZjd21Eb0FJK0NwUmdM?=
+ =?utf-8?B?ODBnWW54ejVrOFVJclI1YUlYdUIralJ5TEpCbjFGZnhZelVJekQ2VEdrVVVO?=
+ =?utf-8?B?MUVncFMwcDh1bjgwQWdxVm1KdFU3aHZZZzFackdOS2grVyszSXMzcjYrUHFn?=
+ =?utf-8?B?WTMrNDdSOW5ZOU1MV0ZiUjVTNTV0MVNSTGhQbHphaTRyUlR4RjgzQUk5aS92?=
+ =?utf-8?B?VHFIQmpxVHBaS3JQRU5vajJNcUNaVTc1ZjNpNlNSaVc0Nmx4bmxMS0JDK2gw?=
+ =?utf-8?B?Skk2M0xkczQwUHNERmQ1R2xqSmxTRW1PZDNPQUswK0ZDRWo3a3o4TFlmc0JB?=
+ =?utf-8?B?YlUzVDJlOXl2bGM0T3dGTnFSWDBWbFBQZ085ZCttYmNYVm9kR1U3Qk9EWTlU?=
+ =?utf-8?B?akV1NjZCSGg0cm9mTHY2bDlQOVhYM3NmOS9NWlJOVFJMUlFyQkk2bCtMWkVI?=
+ =?utf-8?Q?SdxefEnIQpA4Ik1I=3D?=
+X-OriginatorOrg: kontron.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 448e1fe0-290f-42a2-9ec1-08df6135d353
+X-MS-Exchange-CrossTenant-AuthSource: AM9PR10MB4277.EURPRD10.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 20:46:32.5664 (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 8c9d3c97-3fd9-41c8-a2b1-646f3942daf1
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /sA46tNjc9nv0gQ1DtXXxtSB+sAnAWmsvnsigV2nc5bYle14GJZF+r0hM4lKNL9eDCnqdEsIwgE0cpgl8Ox3AV9CUPCxEGOpcsCJsed2oBo=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR10MB7846
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -147,1465 +211,82 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: jerome.berclaz@proton.me
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jerome Berclaz <jerome.berclaz@proton.me>
+Hi Heinrich,
 
-On LP0 exit only the PMC has kept its state. The boot ROM restores SDRAM
-from the parameters in the PMC scratch registers, then loads the warm
-boot code that SCRATCH1 points to, checks its signature and runs it on
-the AVP. That code has to restart the CPU at the kernel's resume address.
+On 23.12.26 18:07, Heinrich Schuchardt wrote:
+> Am 23. Dezember 2026 15:16:46 MEZ schrieb Frieder Schrempf <frieder@fris.de>:
+>> This series lets U-Boot describe the firmware components of a system in
+>> SMBIOS Type 45 (Firmware Inventory Information) structures. The
+>> components are listed in a new "firmware" node in the SMBIOS sysinfo
+>> node of the devicetree. This way, a board can also report firmware that
+>> is built separately from U-Boot, such as TF-A or DDR training firmware,
+>> and an OS or an update tool such as fwupd can read which versions are
+>> running.
+>>
+>> Patch 1 writes the Type 45 structures and documents the new devicetree
+>> properties. Patch 2 decodes them in the smbios command.
+>>
+>> The other patches fix issues found while using this on boards that boot
+>> with booti, bootm or bootz:
+>>
+>> Patch 3 reserves the memory of the SMBIOS tables in the FDT. Only an EFI
+>> boot marks them as reserved in the memory map, so the OS could overwrite
+>> the tables before it reads them.
+>>
+>> Patch 4 lets the SMBIOS sysinfo driver probe without cache information.
+>> Only armv8 provides it, so on all other architectures the driver failed
+>> to probe and the values from the "smbios" node were ignored. Patch 5
+>> adds a test for this on sandbox.
+>>
+> 
+> Type 45 firmware information would be most useful if
+> 
+> * separate parts of the firmware can be updated independently
+> * the information about the different firmware parts can be gathered at runtime and is not hard-coded in U-Boot.
 
-Add both halves for Tegra30, based on NVIDIA's L4T R16 U-Boot
-(tegra3/warmboot.c and warmboot_avp.c):
+Agreed, and I think in the next step we should probably extend U-Boot to
+gather information from these separate firmware parts at runtime (if
+they provide it) and make them available in the SMBIOS type 45 entry.
 
-- warmboot_save_sdram_params() copies the BCT SDRAM set selected by the
-  RAM code into the PMC scratch registers. It also sets the PLLM duty
-  cycle correction in PLLM_WB0_OVERRIDE_FREQ when PLLM runs with it,
-  which the boot ROM leaves clear after an RCM boot, and saves the PLLM
-  override in SCRATCH2 as NVIDIA's kernel does.
-- warmboot_prepare_code() builds the warm boot image: header, code,
-  then encryption and signature as the fuses require.
-- wb_start() runs on the AVP: it brings PLLP and PLLU up and starts CPU0
-  of the G cluster at the address in SCRATCH41.
+This series can be used as a base for this implementation and provides a
+fallback for firmware parts that do not provide version information at
+runtime such as a DDR firmware blob.
 
-The SDRAM parameter layout (asm/arch-tegra30/sdram_param.h) follows
-nvboot_sdram_params in NVIDIA's cbootimage (src/t30), in the order the
-boot ROM uses, with the memory type encoding shared by the BCT and the
-PMC scratch registers.
+It also allows providing version information that describes the whole
+boot firmware image in case the boot firmware is built and released as
+one image that is always deployed as a whole (which we do).
 
-Compared with L4T, the warm boot code only resumes the G cluster, which
-is all mainline Linux uses, and drops the eMMC write protection step;
-one field of SCRATCH30 is fixed.
+> 
+> If you are interested in a static SBOM, a document according to either of the following standards should be embedded into U-Boot:
+> 
+> * CycloneDX9, version 1.6 or higher
+> * System Package Data Exchange (SPDX)10, version 3.0.1 or higher
+> 
+> Cf. https://www.bsi.bund.de/SharedDocs/Downloads/EN/BSI/Publications/TechGuidelines/TR03183/BSI-TR-03183-2_v2_1_0.pdf?__blob=publicationFile&v=6
+> 
+> It is not clear to me which scenario Kontron you are targeting.
 
-TEGRA_LP0 now also depends on Tegra30; boards enable it to use the warm
-boot code.
+My goal is not a (runtime) SBOM to fulfill auditing or CVE tracking
+needs. We already generate CycloneDX SBOMs at build time separately. I
+want a simple contract between the boot firmware running on a system and
+an update bundle (e.g. RAUC).
 
-Signed-off-by: Jerome Berclaz <jerome.berclaz@proton.me>
----
- arch/arm/include/asm/arch-tegra30/sdram_param.h | 196 ++++++
- arch/arm/mach-tegra/Kconfig                     |   4 +-
- arch/arm/mach-tegra/tegra30/Makefile            |  10 +
- arch/arm/mach-tegra/tegra30/warmboot.c          | 770 ++++++++++++++++++++++++
- arch/arm/mach-tegra/tegra30/warmboot_avp.c      | 273 +++++++++
- arch/arm/mach-tegra/tegra30/warmboot_avp.h      |  92 +++
- include/configs/tegra30-common.h                |   6 +
- 7 files changed, 1349 insertions(+), 2 deletions(-)
+Let's say the update relies on a certain feature to be available in the
+boot firmware. The OS needs a reliable way to determine what is running
+on the system and whether the boot firmware is compatible.
 
-diff --git a/arch/arm/include/asm/arch-tegra30/sdram_param.h b/arch/arm/include/asm/arch-tegra30/sdram_param.h
-new file mode 100644
-index 000000000..efbc89d8e
---- /dev/null
-+++ b/arch/arm/include/asm/arch-tegra30/sdram_param.h
-@@ -0,0 +1,196 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ *  (C) Copyright 2010 - 2012
-+ *  NVIDIA Corporation <www.nvidia.com>
-+ */
-+
-+#ifndef _TEGRA30_SDRAM_PARAM_H_
-+#define _TEGRA30_SDRAM_PARAM_H_
-+
-+/* Memory types in sdram_params.memory_type (BCT and PMC scratch encoding) */
-+enum memory_type {
-+	MEMORY_TYPE_NONE = 0,
-+	MEMORY_TYPE_DDR,
-+	MEMORY_TYPE_LPDDR,
-+	MEMORY_TYPE_DDR2,
-+	MEMORY_TYPE_LPDDR2,
-+	MEMORY_TYPE_DDR3,
-+	MEMORY_TYPE_NUM,
-+};
-+
-+/*
-+ * One SDRAM parameter set of the Tegra30 BCT (192 words), in boot ROM order
-+ * (same layout as nvboot_sdram_params in NVIDIA's cbootimage, src/t30).
-+ */
-+struct sdram_params {
-+	u32 memory_type;
-+	u32 pllm_charge_pump_setup_control;
-+	u32 pllm_loop_filter_setup_control;
-+	u32 pllm_input_divider;
-+	u32 pllm_feedback_divider;
-+	u32 pllm_post_divider;
-+	u32 pllm_stable_time;
-+	u32 emc_clock_divider;
-+	u32 emc_clock_source;
-+	u32 emc_clock_use_pllmud;
-+	u32 emc_auto_cal_interval;
-+	u32 emc_auto_cal_config;
-+	u32 emc_auto_cal_wait;
-+	u32 emc_adr_cfg;
-+	u32 emc_pin_program_wait;
-+	u32 emc_pin_extra_wait;
-+	u32 emc_timing_control_wait;
-+	u32 emc_rc;
-+	u32 emc_rfc;
-+	u32 emc_ras;
-+	u32 emc_rp;
-+	u32 emc_r2w;
-+	u32 emc_w2r;
-+	u32 emc_r2p;
-+	u32 emc_w2p;
-+	u32 emc_rd_rcd;
-+	u32 emc_wr_rcd;
-+	u32 emc_rrd;
-+	u32 emc_rext;
-+	u32 emc_wext;
-+	u32 emc_wdv;
-+	u32 emc_quse;
-+	u32 emc_qrst;
-+	u32 emc_qsafe;
-+	u32 emc_rdv;
-+	u32 emc_ctt;
-+	u32 emc_ctt_duration;
-+	u32 emc_refresh;
-+	u32 emc_burst_refresh_num;
-+	u32 emc_pre_refresh_req_cnt;
-+	u32 emc_pdex2wr;
-+	u32 emc_pdex2rd;
-+	u32 emc_pchg2pden;
-+	u32 emc_act2pden;
-+	u32 emc_ar2pden;
-+	u32 emc_rw2pden;
-+	u32 emc_txsr;
-+	u32 emc_txsrdll;
-+	u32 emc_tcke;
-+	u32 emc_tfaw;
-+	u32 emc_trpab;
-+	u32 emc_tclkstable;
-+	u32 emc_tclkstop;
-+	u32 emc_trefbw;
-+	u32 emc_quse_extra;
-+	u32 emc_fbio_cfg5;
-+	u32 emc_fbio_cfg6;
-+	u32 emc_fbio_spare;
-+	u32 emc_cfg_rsv;
-+	u32 emc_mrs;
-+	u32 emc_emrs;
-+	u32 emc_mrw1;
-+	u32 emc_mrw2;
-+	u32 emc_mrw3;
-+	u32 emc_mrw_extra;
-+	u32 emc_wb_mrw1;
-+	u32 emc_wb_mrw2;
-+	u32 emc_wb_mrw3;
-+	u32 emc_wb_mrw_extra;
-+	u32 emc_wb_ext_mode_reg_enable;
-+	u32 emc_ext_mode_reg_enable;
-+	u32 emc_mrw_reset_command;
-+	u32 emc_mrw_reset_n_init_wait;
-+	u32 emc_mrs_wait_cnt;
-+	u32 emc_cfg;
-+	u32 emc_cfg2;
-+	u32 emc_dbg;
-+	u32 emc_cmdq;
-+	u32 emc_mc2emcq;
-+	u32 emc_dyn_self_ref_control;
-+	u32 ahb_arbitration_xbar_ctrl_mem_init_done;
-+	u32 emc_cfg_dig_dll;
-+	u32 emc_cfg_dig_dll_period;
-+	u32 emc_dev_select;
-+	u32 emc_sel_dpd_ctrl;
-+	u32 emc_dll_xform_dqs[8];
-+	u32 emc_dll_xform_quse[8];
-+	u32 emc_dli_trim_txdqs[8];
-+	u32 emc_dll_xform_dq[4];
-+	u32 wb_wait;
-+	u32 emc_ctt_term_ctrl;
-+	u32 emc_odt_write;
-+	u32 emc_odt_read;
-+	u32 emc_zcal_interval;
-+	u32 emc_zcal_wait_cnt;
-+	u32 emc_zcal_mrw_cmd;
-+	u32 emc_mrs_reset_dll;
-+	u32 emc_zcal_init_dev0;
-+	u32 emc_zcal_init_dev1;
-+	u32 emc_zcal_init_wait;
-+	u32 emc_zcal_cold_boot_enable;
-+	u32 emc_zcal_wb_enable;
-+	u32 emc_mrw_lpddr2_zcal_wb;
-+	u32 emc_zq_cal_ddr3_wb;
-+	u32 emc_zcal_wb_wait;
-+	u32 emc_mrs_wb_enable;
-+	u32 emc_mrs_reset_dll_wait;
-+	u32 emc_emrs_emr2;
-+	u32 emc_emrs_emr3;
-+	u32 emc_mrs_extra;
-+	u32 emc_wb_mrs;
-+	u32 emc_wb_emrs;
-+	u32 emc_wb_emr2;
-+	u32 emc_wb_emr3;
-+	u32 emc_wb_mrs_extra;
-+	u32 emc_emrs_ddr2_dll_enable;
-+	u32 emc_mrs_ddr2_dll_reset;
-+	u32 emc_emrs_ddr2_ocd_calib;
-+	u32 emc_ddr2_wait;
-+	u32 emc_clken_override;
-+	u32 emc_extra_refresh_num;
-+	u32 emc_clken_override_all_wb;
-+	u32 mc_clken_override_all_wb;
-+	u32 emc_cfg_dig_dll_period_wb;
-+	u32 pmc_vddp_sel;
-+	u32 pmc_ddr_pwr;
-+	u32 pmc_ddr_cfg;
-+	u32 pmc_io_dpd_req;
-+	u32 pmc_e_no_vttGen;
-+	u32 pmc_no_io_power;
-+	u32 emc_xm2cmd_pad_ctrl;
-+	u32 emc_xm2cmd_pad_ctrl2;
-+	u32 emc_xm2dqs_pad_ctrl;
-+	u32 emc_xm2dqs_pad_ctrl2;
-+	u32 emc_xm2dqs_pad_ctrl3;
-+	u32 emc_xm2dq_pad_ctrl;
-+	u32 emc_xm2dq_pad_ctrl2;
-+	u32 emc_xm2clk_pad_ctrl;
-+	u32 emc_xm2comp_pad_ctrl;
-+	u32 emc_xm2vttgen_pad_ctrl;
-+	u32 emc_xm2vttgen_pad_ctrl2;
-+	u32 emc_xm2quse_pad_ctrl;
-+	u32 mc_emem_adr_cfg;
-+	u32 mc_emem_adr_cfg_dev0;
-+	u32 mc_emem_adr_cfg_dev1;
-+	u32 mc_emem_cfg;
-+	u32 mc_emem_arb_cfg;
-+	u32 mc_emem_arb_outstanding_req;
-+	u32 mc_emem_arb_timing_rcd;
-+	u32 mc_emem_arb_timing_rp;
-+	u32 mc_emem_arb_timing_rc;
-+	u32 mc_emem_arb_timing_ras;
-+	u32 mc_emem_arb_timing_faw;
-+	u32 mc_emem_arb_timing_rrd;
-+	u32 mc_emem_arb_timing_rap2pre;
-+	u32 mc_emem_arb_timing_wap2pre;
-+	u32 mc_emem_arb_timing_r2r;
-+	u32 mc_emem_arb_timing_w2w;
-+	u32 mc_emem_arb_timing_r2w;
-+	u32 mc_emem_arb_timing_w2r;
-+	u32 mc_emem_arb_da_turns;
-+	u32 mc_emem_arb_da_covers;
-+	u32 mc_emem_arb_misc0;
-+	u32 mc_emem_arb_misc1;
-+	u32 mc_emem_arb_ring1_throttle;
-+	u32 mc_emem_arb_override;
-+	u32 mc_emem_arb_rsv;
-+	u32 mc_clken_override;
-+};
-+
-+#endif
-diff --git a/arch/arm/mach-tegra/Kconfig b/arch/arm/mach-tegra/Kconfig
-index 240392c14..0b2def64f 100644
---- a/arch/arm/mach-tegra/Kconfig
-+++ b/arch/arm/mach-tegra/Kconfig
-@@ -198,8 +198,8 @@ config TEGRA_SUPPORT_NON_SECURE
- 
- config TEGRA_LP0
- 	bool "Tegra LP0 warm boot support"
--	depends on TEGRA20
--	select TEGRA_CLOCK_SCALING
-+	depends on TEGRA20 || TEGRA30
-+	select TEGRA_CLOCK_SCALING if TEGRA20
- 	select TEGRA_CRYPTO
- 	help
- 	  Save the SDRAM parameters in the PMC scratch registers and prepare
-diff --git a/arch/arm/mach-tegra/tegra30/Makefile b/arch/arm/mach-tegra/tegra30/Makefile
-index d983800a8..dbea5e2b5 100644
---- a/arch/arm/mach-tegra/tegra30/Makefile
-+++ b/arch/arm/mach-tegra/tegra30/Makefile
-@@ -5,3 +5,13 @@
- obj-$(CONFIG_XPL_BUILD) += cpu.o
- 
- obj-y	+= clock.o
-+
-+# The AVP is ARMv4T architecture so we must use special compiler
-+# flags for any startup files it might use.
-+CFLAGS_warmboot_avp.o = -march=armv4t -U__LINUX_ARM_ARCH__ \
-+	-D__LINUX_ARM_ARCH__=4
-+# The code runs on its own from IRAM: no lookup tables in .rodata
-+CFLAGS_warmboot_avp.o += -fno-tree-switch-conversion -fno-jump-tables
-+CFLAGS_REMOVE_warmboot_avp.o := $(LTO_CFLAGS)
-+
-+obj-$(CONFIG_TEGRA_LP0) += warmboot.o warmboot_avp.o
-diff --git a/arch/arm/mach-tegra/tegra30/warmboot.c b/arch/arm/mach-tegra/tegra30/warmboot.c
-new file mode 100644
-index 000000000..99087cb1f
---- /dev/null
-+++ b/arch/arm/mach-tegra/tegra30/warmboot.c
-@@ -0,0 +1,770 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Tegra30 LP0 support: save the SDRAM parameters the boot ROM needs on LP0
-+ * exit into the PMC scratch registers, and build the warm boot image (header,
-+ * encryption and signing) the boot ROM runs on LP0 exit.
-+ *
-+ * The image preparation is a copy of the Tegra20 code, kept separate so that
-+ * Tegra20 is not affected. Unlike the Tegra20 code, it copies the code behind
-+ * the header before encrypting, see warmboot_prepare_code().
-+ *
-+ * The field tables come from NVIDIA's L4T R16 U-Boot (tegra3/warmboot.c).
-+ * Fix: scratch30 emc_dli_trim_txdqs[0] goes to bits 21:15 (it was 21:5,
-+ * which overlapped emc_rc and emc_pin_program_wait).
-+ *
-+ * (C) Copyright 2010 - 2012
-+ * NVIDIA Corporation <www.nvidia.com>
-+ */
-+
-+#include <log.h>
-+#include <asm/global_data.h>
-+#include <asm/io.h>
-+#include <linux/bitops.h>
-+#include <linux/build_bug.h>
-+#include <linux/errno.h>
-+#include <linux/kernel.h>
-+#include <asm/arch/clock.h>
-+#include <asm/arch/sdram_param.h>
-+#include <asm/arch/tegra.h>
-+#include <asm/arch-tegra/ap.h>
-+#include <asm/arch-tegra/apb_misc.h>
-+#include <asm/arch-tegra/clk_rst.h>
-+#include <asm/arch-tegra/crypto.h>
-+#include <asm/arch-tegra/fuse.h>
-+#include <asm/arch-tegra/pmc.h>
-+#include <asm/arch-tegra/warmboot.h>
-+#include "../bct.h"
-+
-+DECLARE_GLOBAL_DATA_PTR;
-+
-+#define SIMPLE_PLLX		(CLOCK_ID_XCPU - CLOCK_ID_FIRST_SIMPLE)
-+
-+#define PLLM_MISC_DCCON			BIT(20)
-+#define PLLM_WB0_OVERRIDE_FREQ_DCCON	BIT(30)
-+
-+/* Set by warmboot_save_sdram_params(), checked by warmboot_prepare_code() */
-+static bool sdram_params_saved;
-+
-+enum field_type {
-+	TYPE_SDRAM,
-+	TYPE_PLLX,
-+	TYPE_CONST,
-+};
-+
-+struct pmc_scratch_field {
-+	enum field_type field_type;
-+	u32 offset_val;
-+	u32 mask;
-+	u32 shift_src;
-+	u32 shift_dst;
-+};
-+
-+#define pllx_offset(member) offsetof(struct clk_pll_simple, member)
-+#define sdram_offset(member) offsetof(struct sdram_params, member)
-+
-+#define field(type, param, field, dst)					\
-+	{								\
-+		.field_type = type,					\
-+		.offset_val = param,					\
-+		.mask = 0xfffffffful >> (31 - ((1 ? field) - (0 ? field))), \
-+		.shift_src = 0 ? field,					\
-+		.shift_dst = 0 ? dst,					\
-+	}
-+
-+static const struct pmc_scratch_field scratch_3[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_PLLX, pllx_offset(pll_base), 4 : 0, 4 : 0),
-+	field(TYPE_PLLX, pllx_offset(pll_base), 17 : 8, 14 : 5),
-+	field(TYPE_PLLX, pllx_offset(pll_base), 22 : 20, 17 : 15),
-+	field(TYPE_PLLX, pllx_offset(pll_misc), 7 : 4, 21 : 18),
-+	field(TYPE_PLLX, pllx_offset(pll_base), 11 : 8, 25 : 22),
-+	field(TYPE_CONST, 0, 0 : 0, 26 : 26),
-+};
-+
-+/*
-+ * Bit 31 is set as in NVIDIA's firmware (the Surface RT UEFI's NvLpxDxe and
-+ * L4T R16); our warm boot code always resumes the G cluster anyway.
-+ */
-+static const struct pmc_scratch_field scratch_4[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_CONST, -1, 9 : 0, 19 : 10),
-+	field(TYPE_CONST, 1, 0 : 0, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_5_ddr3[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr3), 13 : 0, 13 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr2), 13 : 0, 27 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr3), 21 : 20, 29 : 28),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr2), 21 : 20, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_5_lpddr2[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_mrw_lpddr2_zcal_wb), 23 : 16, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_mrw_lpddr2_zcal_wb), 7 : 0, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw1), 23 : 16, 23 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw1), 7 : 0, 31 : 24),
-+};
-+
-+static const struct pmc_scratch_field scratch_6_ddr3[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs_extra), 13 : 0, 13 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs), 13 : 0, 27 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs_extra), 21 : 20, 29 : 28),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs), 21 : 20, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_6_lpddr2[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw3), 23 : 16, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw3), 7 : 0, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw2), 23 : 16, 23 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw2), 7 : 0, 31 : 24),
-+};
-+
-+static const struct pmc_scratch_field scratch_7_ddr3[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emrs), 13 : 0, 13 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emrs), 21 : 20, 15 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr3), 26 : 26, 16 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr2), 26 : 26, 17 : 17),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs_extra), 26 : 26, 18 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs), 26 : 26, 19 : 19),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emrs), 26 : 26, 20 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_zq_cal_ddr3_wb), 0 : 0, 21 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_zq_cal_ddr3_wb), 4 : 4, 22 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_rfc), 8 : 0, 31 : 23),
-+};
-+
-+/*
-+ * The boot ROM reads bits 31:16 of SCRATCH7 for all memory types (emc_rfc
-+ * included), and bits 15:0 as the LPDDR2 extra mode register only.
-+ */
-+static const struct pmc_scratch_field scratch_7_lpddr2[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw_extra), 23 : 16, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrw_extra), 7 : 0, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr3), 26 : 26, 16 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emr2), 26 : 26, 17 : 17),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs_extra), 26 : 26, 18 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_mrs), 26 : 26, 19 : 19),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_emrs), 26 : 26, 20 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_zq_cal_ddr3_wb), 0 : 0, 21 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_zq_cal_ddr3_wb), 4 : 4, 22 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_rfc), 8 : 0, 31 : 23),
-+};
-+
-+static const struct pmc_scratch_field scratch_8[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 0 : 0, 0 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 2 : 2, 1 : 1),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 4 : 4, 2 : 2),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 5 : 5, 3 : 3),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 7 : 6, 5 : 4),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 11 : 8, 9 : 6),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 25 : 16, 19 : 10),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 27 : 27, 20 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll), 29 : 28, 22 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl), 5 : 5, 23 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl), 10 : 10, 24 : 24),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl), 22 : 16, 31 : 25),
-+};
-+
-+static const struct pmc_scratch_field scratch_9[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[0]), 4 : 0, 4 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[0]), 22 : 8, 19 : 5),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 0 : 0, 20 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 2 : 2, 21 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 18 : 14, 26 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 23 : 19, 31 : 27),
-+};
-+
-+static const struct pmc_scratch_field scratch_10[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[0]), 4 : 0, 4 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[0]), 22 : 8, 19 : 5),
-+	field(TYPE_SDRAM, sdram_offset(emc_auto_cal_config), 4 : 0, 24 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_auto_cal_config), 12 : 8, 29 : 25),
-+	field(TYPE_SDRAM, sdram_offset(emc_auto_cal_config), 30 : 30, 30 : 30),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg), 21 : 21, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_11[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dq[0]), 4 : 0, 4 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dq[0]), 22 : 8, 19 : 5),
-+	field(TYPE_SDRAM, sdram_offset(emc_sel_dpd_ctrl), 5 : 0, 25 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_sel_dpd_ctrl), 9 : 8, 27 : 26),
-+	field(TYPE_SDRAM, sdram_offset(emc_sel_dpd_ctrl), 18 : 16, 30 : 28),
-+	field(TYPE_SDRAM, sdram_offset(emc_adr_cfg), 7 : 7, 31 : 31)
-+};
-+
-+static const struct pmc_scratch_field scratch_12[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 14 : 7, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 19 : 18, 9 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 22 : 22, 10 : 10),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 30 : 24, 17 : 11),
-+	field(TYPE_SDRAM, sdram_offset(emc_trefbw), 13 : 0, 31 : 18),
-+};
-+
-+static const struct pmc_scratch_field scratch_13[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_mrw_cmd), 7 : 0, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_mrw_cmd), 23 : 16, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[1]), 22 : 8, 30 : 16),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg), 0 : 0, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_14[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[2]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[3]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_dev_select), 1 : 0, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_15[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[4]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[5]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_dig_dll_period_wb), 1 : 0, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_16[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[6]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dqs[7]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_misc0), 27 : 27, 30 : 30),
-+	field(TYPE_SDRAM, sdram_offset(emc_wb_ext_mode_reg_enable), 0 : 0, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_17[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[1]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[2]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(mc_clken_override_all_wb), 0 : 0, 30 : 30),
-+	field(TYPE_SDRAM, sdram_offset(emc_clken_override_all_wb), 0 : 0, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_18[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[3]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[4]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_mrs_wb_enable), 0 : 0, 30 : 30),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_wb_enable), 0 : 0, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_19[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[5]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[6]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 1 : 0, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_22[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_quse[7]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dq[1]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 3 : 2, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_23[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dq[2]), 22 : 8, 14 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dll_xform_dq[3]), 22 : 8, 29 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_clock_source), 1 : 0, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_24[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_interval), 23 : 10, 13 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 0 : 0, 14 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 2 : 2, 15 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 3 : 3, 16 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 4 : 4, 17 : 17),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 5 : 5, 18 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 9 : 9, 19 : 19),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 10 : 10, 20 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 11 : 11, 21 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 12 : 12, 22 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 13 : 13, 23 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl2), 27 : 24, 27 : 24),
-+	field(TYPE_SDRAM, sdram_offset(emc_rrd), 3 : 0, 31 : 28),
-+};
-+
-+static const struct pmc_scratch_field scratch_25[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl), 0 : 0, 0 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl), 10 : 8, 3 : 1),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl), 14 : 12, 6 : 4),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl), 18 : 16, 9 : 7),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl), 26 : 24, 12 : 10),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 27 : 27, 13 : 13),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 26 : 26, 14 : 14),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 24 : 24, 15 : 15),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 16 : 16, 16 : 16),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 10 : 10, 17 : 17),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_override), 7 : 0, 25 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_ras), 5 : 0, 31 : 26),
-+};
-+
-+static const struct pmc_scratch_field scratch_26[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_refresh), 15 : 6, 9 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_wait_cnt), 9 : 0, 19 : 10),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl2), 2 : 0, 22 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl2), 27 : 26, 24 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl2), 29 : 28, 26 : 25),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2vttgen_pad_ctrl2), 31 : 30, 28 : 27),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg6), 2 : 0, 31 : 29),
-+};
-+
-+static const struct pmc_scratch_field scratch_27[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 0 : 0, 0 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 2 : 2, 1 : 1),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 3 : 3, 2 : 2),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 4 : 4, 3 : 3),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 5 : 5, 4 : 4),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2quse_pad_ctrl), 27 : 24, 8 : 5),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev0), 2 : 0, 11 : 9),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev0), 9 : 8, 13 : 12),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev0), 19 : 16, 17 : 14),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev1), 2 : 0, 20 : 18),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev1), 9 : 8, 22 : 21),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_adr_cfg_dev1), 19 : 16, 26 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_r2w), 4 : 0, 31 : 27),
-+};
-+
-+static const struct pmc_scratch_field scratch_28[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_spare), 31 : 24, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_rsv), 7 : 0, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2comp_pad_ctrl), 3 : 0, 19 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2comp_pad_ctrl), 7 : 5, 22 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2comp_pad_ctrl), 10 : 10, 23 : 23),
-+	field(TYPE_SDRAM, sdram_offset(mc_emem_arb_rsv), 7 : 0, 31 : 24),
-+};
-+
-+static const struct pmc_scratch_field scratch_29[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_timing_control_wait), 7 : 0, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_zcal_wb_wait), 7 : 0, 15 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_auto_cal_wait), 7 : 0, 23 : 16),
-+	field(TYPE_SDRAM, sdram_offset(wb_wait), 7 : 0, 31 : 24),
-+};
-+
-+static const struct pmc_scratch_field scratch_30[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_pin_program_wait), 7 : 0, 7 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_rc), 6 : 0, 14 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[0]), 6 : 0, 21 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[1]), 6 : 0, 28 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_extra_refresh_num), 2 : 0, 31 : 29),
-+};
-+
-+static const struct pmc_scratch_field scratch_31[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[2]), 6 : 0, 6 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[3]), 6 : 0, 13 : 7),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[4]), 6 : 0, 20 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[5]), 6 : 0, 27 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_rext), 3 : 0, 31 : 28),
-+};
-+
-+static const struct pmc_scratch_field scratch_32[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[6]), 6 : 0, 6 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_dli_trim_txdqs[7]), 6 : 0, 13 : 7),
-+	field(TYPE_SDRAM, sdram_offset(emc_rp), 5 : 0, 19 : 14),
-+	field(TYPE_SDRAM, sdram_offset(emc_w2p), 5 : 0, 25 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_rd_rcd), 5 : 0, 31 : 26),
-+};
-+
-+static const struct pmc_scratch_field scratch_33[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wr_rcd), 5 : 0, 5 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_tfaw), 5 : 0, 11 : 6),
-+	field(TYPE_SDRAM, sdram_offset(emc_trpab), 5 : 0, 17 : 12),
-+	field(TYPE_SDRAM, sdram_offset(emc_odt_write), 2 : 0, 20 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_odt_write), 4 : 4, 21 : 21),
-+	field(TYPE_SDRAM, sdram_offset(emc_odt_write), 30 : 30, 22 : 22),
-+	field(TYPE_SDRAM, sdram_offset(emc_odt_write), 31 : 31, 23 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl3), 0 : 0, 24 : 24),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl3), 5 : 5, 25 : 25),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl3), 27 : 24, 29 : 26),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 7 : 7, 31 : 31),
-+	field(TYPE_SDRAM, sdram_offset(ahb_arbitration_xbar_ctrl_mem_init_done), 0 : 0, 30 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_40[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_w2r), 4 : 0, 4 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_r2p), 4 : 0, 9 : 5),
-+	field(TYPE_SDRAM, sdram_offset(emc_quse), 4 : 0, 14 : 10),
-+	field(TYPE_SDRAM, sdram_offset(emc_qrst), 4 : 0, 19 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_rdv), 4 : 0, 24 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_ctt), 4 : 0, 29 : 25),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 8 : 8, 30 : 30),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 9 : 9, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_42[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_wdv), 3 : 0, 3 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_qsafe), 3 : 0, 7 : 4),
-+	field(TYPE_SDRAM, sdram_offset(emc_wext), 3 : 0, 11 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 15 : 13, 25 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_cfg5), 12 : 12, 26 : 26),
-+	field(TYPE_SDRAM, sdram_offset(emc_quse_extra), 3 : 0, 31 : 28),
-+	field(TYPE_SDRAM, sdram_offset(memory_type), 2 : 0, 14 : 12),
-+	field(TYPE_SDRAM, sdram_offset(emc_clock_divider), 7 : 0, 22 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_clock_use_pllmud), 0 : 0, 27 : 27),
-+};
-+
-+static const struct pmc_scratch_field scratch_44[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl), 6 : 6, 0 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl), 8 : 8, 1 : 1),
-+	field(TYPE_SDRAM, sdram_offset(emc_ar2pden), 8 : 0, 10 : 2),
-+	field(TYPE_SDRAM, sdram_offset(emc_fbio_spare), 23 : 16, 18 : 11),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg_rsv), 15 : 8, 26 : 19),
-+	field(TYPE_SDRAM, sdram_offset(emc_ctt_term_ctrl), 12 : 8, 31 : 27),
-+};
-+
-+static const struct pmc_scratch_field scratch_45[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_pchg2pden), 5 : 0, 5 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_act2pden), 5 : 0, 11 : 6),
-+	field(TYPE_SDRAM, sdram_offset(emc_rw2pden), 5 : 0, 17 : 12),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl2), 18 : 14, 22 : 18),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl2), 23 : 19, 27 : 23),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl2), 27 : 24, 31 : 28),
-+};
-+
-+static const struct pmc_scratch_field scratch_46[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 4 : 0, 4 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 12 : 8, 9 : 5),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 18 : 14, 14 : 10),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 23 : 19, 19 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl), 18 : 14, 24 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl), 23 : 19, 29 : 25),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 17 : 16, 31 : 30),
-+};
-+
-+static const struct pmc_scratch_field scratch_47[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2cmd_pad_ctrl2), 31 : 28, 3 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 27 : 24, 7 : 4),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dqs_pad_ctrl), 31 : 28, 11 : 8),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl), 27 : 24, 15 : 12),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl), 31 : 28, 19 : 16),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 27 : 24, 23 : 20),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 31 : 28, 27 : 24),
-+	field(TYPE_SDRAM, sdram_offset(emc_ctt_term_ctrl), 2 : 0, 30 : 28),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg), 22 : 22, 31 : 31),
-+};
-+
-+static const struct pmc_scratch_field scratch_48[] = {
-+	field(TYPE_CONST, 0, 31 : 0, 31 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl2), 18 : 16, 2 : 0),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl2), 22 : 20, 5 : 3),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl2), 26 : 24, 8 : 6),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2dq_pad_ctrl2), 30 : 28, 11 : 9),
-+	field(TYPE_SDRAM, sdram_offset(emc_xm2clk_pad_ctrl), 13 : 11, 14 : 12),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg2), 21 : 20, 16 : 15),
-+	field(TYPE_SDRAM, sdram_offset(emc_cfg), 23 : 23, 17 : 17),
-+};
-+
-+struct pmc_scratch_reg {
-+	const struct pmc_scratch_field *fields;
-+	u32 scratch_off;
-+	u32 num_fields;
-+};
-+
-+#define scratch(num, field_list)					\
-+	{								\
-+		.scratch_off = offsetof(struct pmc_ctlr, num),		\
-+		.fields = field_list,					\
-+		.num_fields = ARRAY_SIZE(field_list),			\
-+	}
-+
-+static const struct pmc_scratch_reg scratch[] = {
-+	scratch(pmc_scratch3, scratch_3),
-+	scratch(pmc_scratch4, scratch_4),
-+	scratch(pmc_scratch5, scratch_5_ddr3),
-+	scratch(pmc_scratch6, scratch_6_ddr3),
-+	scratch(pmc_scratch7, scratch_7_ddr3),
-+	scratch(pmc_scratch8, scratch_8),
-+	scratch(pmc_scratch9, scratch_9),
-+	scratch(pmc_scratch10, scratch_10),
-+	scratch(pmc_scratch11, scratch_11),
-+	scratch(pmc_scratch12, scratch_12),
-+	scratch(pmc_scratch13, scratch_13),
-+	scratch(pmc_scratch14, scratch_14),
-+	scratch(pmc_scratch15, scratch_15),
-+	scratch(pmc_scratch16, scratch_16),
-+	scratch(pmc_scratch17, scratch_17),
-+	scratch(pmc_scratch18, scratch_18),
-+	scratch(pmc_scratch19, scratch_19),
-+	scratch(pmc_scratch22, scratch_22),
-+	scratch(pmc_scratch23, scratch_23),
-+	scratch(pmc_scratch24, scratch_24),
-+	scratch(pmc_scratch25, scratch_25),
-+	scratch(pmc_scratch26, scratch_26),
-+	scratch(pmc_scratch27, scratch_27),
-+	scratch(pmc_scratch28, scratch_28),
-+	scratch(pmc_scratch29, scratch_29),
-+	scratch(pmc_scratch30, scratch_30),
-+	scratch(pmc_scratch31, scratch_31),
-+	scratch(pmc_scratch32, scratch_32),
-+	scratch(pmc_scratch33, scratch_33),
-+	scratch(pmc_scratch40, scratch_40),
-+	scratch(pmc_scratch42, scratch_42),
-+	scratch(pmc_scratch44, scratch_44),
-+	scratch(pmc_scratch45, scratch_45),
-+	scratch(pmc_scratch46, scratch_46),
-+	scratch(pmc_scratch47, scratch_47),
-+	scratch(pmc_scratch48, scratch_48),
-+};
-+
-+static const struct pmc_scratch_reg scratch_lpddr2[] = {
-+	scratch(pmc_scratch5, scratch_5_lpddr2),
-+	scratch(pmc_scratch6, scratch_6_lpddr2),
-+	scratch(pmc_scratch7, scratch_7_lpddr2),
-+};
-+
-+static void set_scratch(const struct pmc_scratch_reg *scratch, const struct sdram_params *sdram)
-+{
-+	struct clk_rst_ctlr *clkrst = (struct clk_rst_ctlr *)NV_PA_CLK_RST_BASE;
-+	u32 reg = 0, i;
-+
-+	for (i = 0; i < scratch->num_fields; i++) {
-+		const struct pmc_scratch_field *field = &scratch->fields[i];
-+		u32 val;
-+
-+		switch (field->field_type) {
-+		case TYPE_SDRAM:
-+			val = *(const u32 *)((const char *)sdram + field->offset_val);
-+			break;
-+
-+		case TYPE_PLLX:
-+			val = readl((char *)&clkrst->crc_pll_simple[SIMPLE_PLLX] +
-+				    field->offset_val);
-+			break;
-+
-+		case TYPE_CONST:
-+			val = field->offset_val;
-+			break;
-+
-+		default:
-+			continue;
-+		}
-+
-+		val >>= field->shift_src;
-+		val &= field->mask;
-+		val <<= field->shift_dst;
-+		reg |= val;
-+	}
-+
-+	writel(reg, NV_PA_PMC_BASE + scratch->scratch_off);
-+}
-+
-+int warmboot_save_sdram_params(void)
-+{
-+	struct apb_misc_pp_ctlr *apb_misc = (struct apb_misc_pp_ctlr *)NV_PA_APB_MISC_BASE;
-+	struct clk_rst_ctlr *clkrst = (struct clk_rst_ctlr *)NV_PA_CLK_RST_BASE;
-+	struct pmc_ctlr *pmc = (struct pmc_ctlr *)NV_PA_PMC_BASE;
-+	const struct nvboot_config_table *bct;
-+	const struct sdram_params *sdram;
-+	u32 ram_code, i;
-+
-+	BUILD_BUG_ON(sizeof(bct->sdram) != NVBOOT_MAX_SDRAM_SETS * sizeof(struct sdram_params));
-+
-+	bct = (const struct nvboot_config_table *)readl(NV_PA_BASE_SRAM + NVBOOTINFOTABLE_BCTPTR);
-+
-+	/*
-+	 * The boot ROM picks one of the (up to four) BCT SDRAM sets with the
-+	 * low two bits of the RAM code straps.
-+	 */
-+	ram_code = (readl(&apb_misc->strapping_opt_a) &
-+		    STRAP_OPT_A_RAM_CODE_MASK) >> STRAP_OPT_A_RAM_CODE_SHIFT;
-+	ram_code &= NVBOOT_MAX_SDRAM_SETS - 1;
-+
-+	if (ram_code >= bct->num_sdram_sets) {
-+		log_err("LP0: no BCT SDRAM set for RAM code %u (%u sets)\n",
-+			ram_code, bct->num_sdram_sets);
-+		return -EINVAL;
-+	}
-+	sdram = (const struct sdram_params *)bct->sdram + ram_code;
-+
-+	if (sdram->memory_type != MEMORY_TYPE_DDR3 && sdram->memory_type != MEMORY_TYPE_LPDDR2) {
-+		log_err("LP0: unexpected memory type %u in the BCT\n", sdram->memory_type);
-+		return -EINVAL;
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(scratch); i++)
-+		set_scratch(&scratch[i], sdram);
-+
-+	if (sdram->memory_type == MEMORY_TYPE_LPDDR2)
-+		for (i = 0; i < ARRAY_SIZE(scratch_lpddr2); i++)
-+			set_scratch(&scratch_lpddr2[i], sdram);
-+
-+	/*
-+	 * On LP0 exit the PMC restarts PLLM (the memory clock) from
-+	 * PLLM_WB0_OVERRIDE_FREQ. After a normal boot the vendor first stage
-+	 * leaves DCCON (bit 30) set there, but after an RCM/APX boot the boot
-+	 * ROM leaves it clear: PLLM then restarts without duty cycle
-+	 * correction and DRAM data gets corrupted. Copy DCCON from the
-+	 * running PLLM (PLLM_MISC bit 20). The override itself is not enabled
-+	 * here (the kernel enables it at LP0 entry), so this write is inert.
-+	 */
-+	if (readl(&clkrst->crc_pll[CLOCK_ID_MEMORY].pll_misc) & PLLM_MISC_DCCON)
-+		setbits_le32(&pmc->pmc_pllm_wb0_ovrride_frq,
-+			     PLLM_WB0_OVERRIDE_FREQ_DCCON);
-+
-+	/*
-+	 * SCRATCH2 holds the PLLM boot configuration for LP0: NVIDIA's
-+	 * kernel saves PLLM_WB0_OVERRIDE_FREQ there at clock init, for its
-+	 * LP0 entry code to restore (tegra3_clocks.c). NVIDIA's firmware
-+	 * writes all ones here, and mainline Linux leaves it alone, so do it
-+	 * here, after the DCCON fixup.
-+	 */
-+	writel(readl(&pmc->pmc_pllm_wb0_ovrride_frq), &pmc->pmc_scratch2);
-+	log_debug("LP0: PLLM_WB0_OVERRIDE_FREQ %08x\n", readl(&pmc->pmc_pllm_wb0_ovrride_frq));
-+	sdram_params_saved = true;
-+
-+	return 0;
-+}
-+
-+static void determine_crypto_options(int *is_encrypted, int *is_signed)
-+{
-+	switch (tegra_fuse_get_operation_mode()) {
-+	case MODE_ODM_PRODUCTION_SECURE:
-+		*is_encrypted = 1;
-+		*is_signed = 1;
-+		break;
-+
-+	case MODE_ODM_PRODUCTION_OPEN:
-+	case MODE_PRODUCTION:
-+		*is_encrypted = 0;
-+		*is_signed = 1;
-+		break;
-+
-+	case MODE_UNDEFINED:
-+	default:
-+		*is_encrypted = 0;
-+		*is_signed = 0;
-+		break;
-+	}
-+}
-+
-+static int encrypt_wb_code(u8 *source, u8 *destination, u32 length)
-+{
-+	source += offsetof(struct wb_header, random_aes_block);
-+	destination += offsetof(struct wb_header, random_aes_block);
-+	length -= offsetof(struct wb_header, random_aes_block);
-+
-+	return encrypt_data_block(source, destination, length);
-+}
-+
-+static int sign_wb_code(u32 start, u32 length)
-+{
-+	int err;
-+	u8 *source;
-+	u8 *hash;
-+
-+	/* Calculate AES block parameters. */
-+	source = (u8 *)(start + offsetof(struct wb_header, random_aes_block));
-+	length -= offsetof(struct wb_header, random_aes_block);
-+	hash = (u8 *)(start + offsetof(struct wb_header, hash));
-+	err = sign_data_block(source, length, hash);
-+
-+	return err;
-+}
-+
-+int warmboot_prepare_code(u32 seg_address, u32 seg_length)
-+{
-+	int err = 0;
-+	u32 length;
-+	struct wb_header *dst_header;
-+	int is_encrypted;
-+	int is_signed;
-+
-+	/* The boot ROM cannot restore SDRAM without the saved parameters */
-+	if (!sdram_params_saved) {
-+		log_warning("LP0: disabled, SDRAM parameters not saved\n");
-+		return -EINVAL;
-+	}
-+
-+	/* Determine crypto options. */
-+	determine_crypto_options(&is_encrypted, &is_signed);
-+
-+	/* Get the actual code limits. */
-+	length = roundup(((u32)wb_end - (u32)wb_start), 16);
-+
-+	/*
-+	 * The region specified by seg_address must be in SDRAM and must be
-+	 * nonzero in length.
-+	 */
-+	if (seg_length == 0 || seg_address < NV_PA_SDRAM_BASE ||
-+	    seg_address + seg_length >= NV_PA_SDRAM_BASE + gd->ram_size) {
-+		err = -EFAULT;
-+		goto fail;
-+	}
-+
-+	/* Things must be 16-byte aligned. */
-+	if ((seg_length & 0xF) || (seg_address & 0xF)) {
-+		err = -EINVAL;
-+		goto fail;
-+	}
-+
-+	/* Check if the code fits (destination includes wb_header + wb code) */
-+	if (seg_length < (length + sizeof(struct wb_header))) {
-+		err = -EINVAL;
-+		goto fail;
-+	}
-+
-+	/* The header, random_aes_block included, starts out zeroed */
-+	dst_header = (struct wb_header *)seg_address;
-+	memset(dst_header, 0, sizeof(*dst_header));
-+
-+	/* Populate the header. */
-+	dst_header->length_insecure = length + sizeof(struct wb_header);
-+	dst_header->length_secure = length + sizeof(struct wb_header);
-+	dst_header->destination = NV_WB_RUN_ADDRESS;
-+	dst_header->entry_point = NV_WB_RUN_ADDRESS;
-+	dst_header->code_length = length;
-+
-+	/* copy the wb code directly following dst_header */
-+	memcpy((char *)(dst_header + 1), (char *)wb_start, length);
-+
-+	if (is_encrypted) {
-+		/*
-+		 * Encrypt in place everything from random_aes_block on: the
-+		 * header fields that the boot ROM reads (length_secure,
-+		 * destination, entry_point, code_length) and the code. This
-+		 * fails if an earlier bootloader cleared the SBK key slot.
-+		 */
-+		err = encrypt_wb_code((u8 *)dst_header, (u8 *)dst_header,
-+				      length + sizeof(struct wb_header));
-+		if (err)
-+			goto fail;
-+	}
-+
-+	if (is_signed)
-+		err = sign_wb_code(seg_address, dst_header->length_insecure);
-+
-+fail:
-+	if (err)
-+		log_warning("LP0: cannot prepare the warm boot code: %d\n", err);
-+	else
-+		log_info("LP0: warm boot code at 0x%08x, %s\n", seg_address,
-+			 is_encrypted ? "encrypted and signed" :
-+			 is_signed ? "signed" : "plain");
-+
-+	return err;
-+}
-diff --git a/arch/arm/mach-tegra/tegra30/warmboot_avp.c b/arch/arm/mach-tegra/tegra30/warmboot_avp.c
-new file mode 100644
-index 000000000..c2764a5fc
---- /dev/null
-+++ b/arch/arm/mach-tegra/tegra30/warmboot_avp.c
-@@ -0,0 +1,273 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Tegra30 LP0 exit code. The boot ROM restores SDRAM from the PMC scratch
-+ * registers, copies this code to NV_WB_RUN_ADDRESS (IRAM) and runs it on the
-+ * AVP. It brings PLLP up, powers and clocks CPU0 of the G cluster and lets it
-+ * start at the kernel's resume address in PMC_SCRATCH41, then halts the AVP.
-+ *
-+ * Based on NVIDIA's L4T R16 U-Boot (tegra3/warmboot_avp.c). Changes: G cluster
-+ * only (mainline Linux does not use the LP cluster), no eMMC boot partition
-+ * write-protection step (it accessed the Tegra20 SDMMC4 address).
-+ *
-+ * This code runs from IRAM without a usable stack layout guarantee: no calls,
-+ * no switch statements, no globals.
-+ *
-+ * (C) Copyright 2010 - 2012
-+ * NVIDIA Corporation <www.nvidia.com>
-+ */
-+
-+#include <config.h>
-+#include <asm/io.h>
-+#include <asm/arch/clock.h>
-+#include <asm/arch/flow.h>
-+#include <asm/arch/tegra.h>
-+#include <asm/arch-tegra/ap.h>
-+#include <asm/arch-tegra/apb_misc.h>
-+#include <asm/arch-tegra/clk_rst.h>
-+#include <asm/arch-tegra/pmc.h>
-+#include <asm/arch-tegra/warmboot.h>
-+#include "../cpu.h"
-+#include "warmboot_avp.h"
-+
-+void wb_start(void)
-+{
-+	struct apb_misc_pp_ctlr *apb_misc =
-+				(struct apb_misc_pp_ctlr *)NV_PA_APB_MISC_BASE;
-+	struct pmc_ctlr *pmc = (struct pmc_ctlr *)NV_PA_PMC_BASE;
-+	struct flow_ctlr *flow = (struct flow_ctlr *)NV_PA_FLOW_BASE;
-+	struct clk_rst_ctlr *clkrst =
-+			(struct clk_rst_ctlr *)NV_PA_CLK_RST_BASE;
-+	struct clk_pll *pllp = &clkrst->crc_pll[CLOCK_ID_PERIPH];
-+	struct clk_pll *pllu = &clkrst->crc_pll[CLOCK_ID_USB];
-+	u32 reg, saved_reg, osc;
-+	u32 divm, divn, cpcon, lfcon, base, misc;
-+
-+	/* enable JTAG & TBE */
-+	writel(CFG_CTL_TBE | CFG_CTL_JTAG, &apb_misc->cfg_ctl);
-+
-+	/* Reset unless running from the warm boot address */
-+	asm volatile (
-+		"adr	%0, wb_start;"	/* reg: wb_start address */
-+		: "=r"(reg)		/* output */
-+					/* no input, no clobber list */
-+	);
-+
-+	if (reg != NV_WB_RUN_ADDRESS)
-+		goto do_reset;
-+
-+	/* Reset unless running on the AVP */
-+	if (readl(NV_PA_PG_UP_BASE + PG_UP_TAG_0) != PG_UP_TAG_AVP)
-+		goto do_reset;
-+
-+	/* Run SCLK from CLK_M while PLLP is reprogrammed */
-+	saved_reg = readl(&clkrst->crc_sclk_brst_pol);
-+	writel(SCLK_SYS_STATE_RUN_SHIFTED, &clkrst->crc_sclk_brst_pol);
-+
-+	/* PLLP outputs for 408 MHz operation */
-+	writel(PLLP_408_OUTA, &pllp->pll_out[0]);
-+	writel(PLLP_408_OUTB, &pllp->pll_out[1]);
-+
-+	/* Oscillator drive strength */
-+	reg = readl(&clkrst->crc_osc_ctrl);
-+	reg &= ~(OSC_CTRL_XOE | OSC_CTRL_XOFS_MASK);
-+	reg |= OSC_CTRL_XOE | OSC_CTRL_XOFS_4;
-+	writel(reg, &clkrst->crc_osc_ctrl);
-+
-+	writel(PLLP_MISC_CPCON_8 | PLLP_MISC_LOCK_ENABLE, &pllp->pll_misc);
-+
-+	osc = readl(&clkrst->crc_osc_ctrl) >> OSC_CTRL_OSC_FREQ_SHIFT;
-+
-+	/* PLLP = 408 MHz */
-+	switch (osc) {
-+	case OSC_FREQ_OSC12:
-+	case OSC_FREQ_OSC48:
-+		divm = 0x0c;
-+		divn = 0x198;
-+		break;
-+
-+	case OSC_FREQ_OSC16P8:
-+		divm = 0x0e;
-+		divn = 0x154;
-+		break;
-+
-+	case OSC_FREQ_OSC19P2:
-+	case OSC_FREQ_OSC38P4:
-+		divm = 0x10;
-+		divn = 0x154;
-+		break;
-+
-+	case OSC_FREQ_OSC26:
-+		divm = 0x1a;
-+		divn = 0x198;
-+		break;
-+
-+	default:
-+		/* 13 MHz, also for unused codes */
-+		divm = 0x0d;
-+		divn = 0x198;
-+		break;
-+	}
-+
-+	writel((divm << PLLP_BASE_DIVM_SHIFT) | (divn << PLLP_BASE_DIVN_SHIFT) |
-+	       PLLP_BASE_OVRRIDE | PLLP_BASE_ENABLE, &pllp->pll_base);
-+
-+	while (!(readl(&pllp->pll_base) & PLLP_BASE_LOCK))
-+		;
-+
-+	/* 250 us after lock for the PLL to settle */
-+	writel(EVENT_ZERO_VAL_250 | EVENT_USEC | EVENT_MODE_STOP,
-+	       &flow->halt_cop_events);
-+
-+	writel(saved_reg, &clkrst->crc_sclk_brst_pol);
-+
-+	/* PPSB_STOPCLK lets SCLK run at higher frequencies */
-+	setbits_le32(&clkrst->crc_misc_clk_enb, MISC_CLK_ENB_EN_PPSB_STOPCLK);
-+	setbits_le32(AHB_ARBITRATION_XBAR_CTRL,
-+		     ARBITRATION_XBAR_CTRL_PPSB_ENABLE);
-+
-+	/* Assert CoreSight reset */
-+	writel(SWR_CSITE_RST, &clkrst->crc_rst_dev_ex[TEGRA_DEV_U].set);
-+
-+	/* Halt all G CPUs at the flow controller */
-+	writel(EVENT_MODE_STOP, &flow->halt_cpu_events);
-+	writel(EVENT_MODE_STOP, &flow->halt_cpu1_events);
-+	writel(EVENT_MODE_STOP, &flow->halt_cpu2_events);
-+	writel(EVENT_MODE_STOP, &flow->halt_cpu3_events);
-+
-+	/* Hold all CPUs in reset */
-+	writel(CPU_CMPLX_CPURESET(0) | CPU_CMPLX_CPURESET(1) |
-+	       CPU_CMPLX_CPURESET(2) | CPU_CMPLX_CPURESET(3) |
-+	       CPU_CMPLX_DERESET(0) | CPU_CMPLX_DERESET(1) |
-+	       CPU_CMPLX_DERESET(2) | CPU_CMPLX_DERESET(3) |
-+	       CPU_CMPLX_DBGRESET(0) | CPU_CMPLX_DBGRESET(1) |
-+	       CPU_CMPLX_DBGRESET(2) | CPU_CMPLX_DBGRESET(3),
-+	       &clkrst->crc_cpu_cmplx_set);
-+
-+	/* Assert CPU complex reset */
-+	setbits_le32(&clkrst->crc_rst_dev[TEGRA_DEV_L], CPU_RST);
-+
-+	writel(SUPER_CDIV_ENB, &clkrst->crc_super_cclk_div);
-+
-+	/* Stop the clock to all CPUs */
-+	writel(CPU_CMPLX_CLK_STP(0) | CPU_CMPLX_CLK_STP(1) |
-+	       CPU_CMPLX_CLK_STP(2) | CPU_CMPLX_CLK_STP(3),
-+	       &clkrst->crc_clk_cpu_cmplx_set);
-+
-+	/* Hold the resets for at least 2 us */
-+	reg = readl(TIMER_USEC_CNTR);
-+	while ((int)(readl(TIMER_USEC_CNTR) - reg) < 3)
-+		;
-+
-+	writel(CLK_ENB_CSITE, &clkrst->crc_clk_enb_ex[TEGRA_DEV_U].set);
-+
-+	/* De-assert CoreSight reset, unlock debugger access */
-+	writel(SWR_CSITE_RST, &clkrst->crc_rst_dev_ex[TEGRA_DEV_U].clr);
-+	writel(CORESIGHT_UNLOCK, CSITE_CPU_DBG0_LAR);
-+
-+	/* PLLU (USB) */
-+	switch (osc) {
-+	case OSC_FREQ_OSC12:
-+	case OSC_FREQ_OSC48:
-+		divm = 0x0c;
-+		divn = 0x3c0;
-+		cpcon = 0x0c;
-+		lfcon = 0x01;
-+		break;
-+
-+	case OSC_FREQ_OSC16P8:
-+		divm = 0x07;
-+		divn = 0x190;
-+		cpcon = 0x05;
-+		lfcon = 0x00;
-+		break;
-+
-+	case OSC_FREQ_OSC19P2:
-+	case OSC_FREQ_OSC38P4:
-+		divm = 0x04;
-+		divn = 0xc8;
-+		cpcon = 0x03;
-+		lfcon = 0x00;
-+		break;
-+
-+	case OSC_FREQ_OSC26:
-+		divm = 0x1a;
-+		divn = 0x3c0;
-+		cpcon = 0x0c;
-+		lfcon = 0x01;
-+		break;
-+
-+	default:
-+		divm = 0x0d;
-+		divn = 0x3c0;
-+		cpcon = 0x0c;
-+		lfcon = 0x01;
-+		break;
-+	}
-+
-+	base = PLLU_BYPASS | (divn << PLLU_BASE_DIVN_SHIFT) |
-+	       (divm << PLLU_BASE_DIVM_SHIFT);
-+	writel(base, &pllu->pll_base);
-+	misc = (cpcon << PLLU_MISC_CPCON_SHIFT) |
-+	       (lfcon << PLLU_MISC_LFCON_SHIFT);
-+	writel(misc, &pllu->pll_misc);
-+
-+	base &= ~PLLU_BYPASS;
-+	base |= PLLU_ENABLE;
-+	writel(base, &pllu->pll_base);
-+	misc |= PLLU_LOCK_ENABLE;
-+	writel(misc, &pllu->pll_misc);
-+
-+	/* CPU reset vector: the kernel's resume address in SCRATCH41 */
-+	writel(readl(&pmc->pmc_scratch41), EXCEP_VECTOR_CPU_RESET_VECTOR);
-+
-+	/* CPU clock from PLLP, enable CPU0 and the CPU complex clocks */
-+	writel(CCLK_PLLP_BURST_POLICY, &clkrst->crc_cclk_brst_pol);
-+	writel(CPU_CMPLX_CLK_STP(0), &clkrst->crc_clk_cpu_cmplx_clr);
-+	writel(CLK_ENB_CPU, &clkrst->crc_clk_enb_ex[TEGRA_DEV_L].set);
-+
-+	/* MSELECT from PLLP, clocked and out of reset */
-+	writel(MSELECT_CLK_SRC_PLLP, &clkrst->crc_clk_src_vw[1]);
-+	writel(CLK_ENB_MSELECT, &clkrst->crc_clk_enb_ex_vw[TEGRA_DEV_V].set);
-+	writel(SWR_MSELECT_RST, &clkrst->crc_rst_dev_ex_vw[TEGRA_DEV_V].clr);
-+
-+	/* Power up the CPU0 partition if needed and remove its clamps */
-+	if (!(readl(&pmc->pmc_pwrgate_status) & PWRGATE_STATUS_CPU))
-+		writel(PWRGATE_TOGGLE_START | PWRGATE_TOGGLE_PARTID_CPU,
-+		       &pmc->pmc_pwrgate_toggle);
-+
-+	while (!(readl(&pmc->pmc_pwrgate_status) & PWRGATE_STATUS_CPU))
-+		;
-+
-+	writel(REMOVE_CLAMPING_CPU, &pmc->pmc_remove_clamping);
-+
-+	/* 20 ms for the I/O signals to settle */
-+	writel(EVENT_ZERO_VAL_20 | EVENT_MSEC | EVENT_MODE_STOP,
-+	       &flow->halt_cop_events);
-+
-+	/* Take CPU0 out of reset */
-+	writel(CPU_CMPLX_CPURESET(0) | CPU_CMPLX_DERESET(0) |
-+	       CPU_CMPLX_DBGRESET(0), &clkrst->crc_cpu_cmplx_clr);
-+
-+	/* De-assert CPU complex reset */
-+	writel(CPU_RST, &clkrst->crc_rst_dev_ex[TEGRA_DEV_L].clr);
-+
-+	/* Unhalt CPU0 at the flow controller */
-+	writel(0, &flow->halt_cpu_events);
-+
-+	/* Done: halt the AVP */
-+	while (1)
-+		writel(EVENT_MODE_STOP | EVENT_JTAG, &flow->halt_cop_events);
-+
-+do_reset:
-+	/* Something is wrong: reset the chip for a cold boot */
-+	while (1)
-+		writel(SWR_TRIG_SYS_RST, &clkrst->crc_rst_dev[TEGRA_DEV_L]);
-+}
-+
-+/*
-+ * wb_end() is a dummy function, and must be directly following wb_start(),
-+ * and is used to calculate the size of wb_start().
-+ */
-+void wb_end(void)
-+{
-+}
-diff --git a/arch/arm/mach-tegra/tegra30/warmboot_avp.h b/arch/arm/mach-tegra/tegra30/warmboot_avp.h
-new file mode 100644
-index 000000000..42f8823e0
---- /dev/null
-+++ b/arch/arm/mach-tegra/tegra30/warmboot_avp.h
-@@ -0,0 +1,92 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * (C) Copyright 2010 - 2012
-+ * NVIDIA Corporation <www.nvidia.com>
-+ */
-+
-+#ifndef _TEGRA30_WARMBOOT_AVP_H_
-+#define _TEGRA30_WARMBOOT_AVP_H_
-+
-+#define TEGRA_DEV_L			0
-+#define TEGRA_DEV_H			1
-+#define TEGRA_DEV_U			2
-+#define TEGRA_DEV_V			0
-+
-+#define TIMER_USEC_CNTR			(NV_PA_TMRUS_BASE + 0)
-+
-+#define AHB_ARBITRATION_XBAR_CTRL	(0x6000c000 + 0xe0)
-+#define  ARBITRATION_XBAR_CTRL_PPSB_ENABLE	BIT(2)
-+
-+#define CFG_CTL_TBE			BIT(7)
-+#define CFG_CTL_JTAG			BIT(6)
-+
-+#define CPU_RST				BIT(0)
-+#define CLK_ENB_CPU			BIT(0)
-+#define SWR_TRIG_SYS_RST		BIT(2)
-+#define SWR_CSITE_RST			BIT(9)
-+#define CLK_ENB_CSITE			BIT(9)
-+#define SWR_MSELECT_RST			BIT(3)
-+#define CLK_ENB_MSELECT			BIT(3)
-+#define MSELECT_CLK_SRC_PLLP		(0 << 30)
-+
-+#define PWRGATE_STATUS_CPU		BIT(0)
-+#define PWRGATE_TOGGLE_PARTID_CPU	(0 << 0)
-+#define REMOVE_CLAMPING_CPU		BIT(0)
-+
-+#define CPU_CMPLX_CPURESET(n)		BIT(n)
-+#define CPU_CMPLX_DERESET(n)		BIT(4 + (n))
-+#define CPU_CMPLX_DBGRESET(n)		BIT(12 + (n))
-+#define CPU_CMPLX_CLK_STP(n)		BIT(8 + (n))
-+
-+#define SUPER_CDIV_ENB			BIT(31)
-+#define CCLK_PLLP_BURST_POLICY		0x20004444
-+
-+#define SCLK_SYS_STATE_RUN_SHIFTED	(2 << 28)	/* SWAKE sources: CLK_M */
-+
-+#define MISC_CLK_ENB_EN_PPSB_STOPCLK	BIT(0)
-+
-+#define OSC_CTRL_XOE			BIT(0)
-+#define OSC_CTRL_XOFS_MASK		(0x3f << 4)
-+#define OSC_CTRL_XOFS_4			(0x4 << 4)
-+#define OSC_CTRL_OSC_FREQ_SHIFT		28
-+#define OSC_FREQ_OSC13			0
-+#define OSC_FREQ_OSC16P8		1
-+#define OSC_FREQ_OSC19P2		4
-+#define OSC_FREQ_OSC38P4		5
-+#define OSC_FREQ_OSC12			8
-+#define OSC_FREQ_OSC48			9
-+#define OSC_FREQ_OSC26			12
-+
-+/* PLLP outputs for 408 MHz: OUT1 9.6 MHz, OUT2 48 MHz, OUT3/OUT4 102 MHz */
-+#define PLLP_OUT_RSTN			BIT(0)
-+#define PLLP_OUT_CLKEN			BIT(1)
-+#define PLLP_OUT_OVRRIDE		BIT(2)
-+#define PLLP_OUT(ratio)			(((ratio) << 8) | PLLP_OUT_OVRRIDE | \
-+					 PLLP_OUT_CLKEN | PLLP_OUT_RSTN)
-+#define PLLP_408_OUTA			((PLLP_OUT(15) << 16) | PLLP_OUT(83))
-+#define PLLP_408_OUTB			((PLLP_OUT(6) << 16) | PLLP_OUT(6))
-+
-+#define PLLP_MISC_CPCON_8		(8 << 8)
-+#define PLLP_MISC_LOCK_ENABLE		BIT(18)
-+#define PLLP_BASE_DIVM_SHIFT		0
-+#define PLLP_BASE_DIVN_SHIFT		8
-+#define PLLP_BASE_LOCK			BIT(27)
-+#define PLLP_BASE_OVRRIDE		BIT(28)
-+#define PLLP_BASE_ENABLE		BIT(30)
-+
-+#define PLLU_BYPASS			BIT(31)
-+#define PLLU_ENABLE			BIT(30)
-+#define PLLU_LOCK_ENABLE		BIT(22)
-+#define PLLU_BASE_DIVM_SHIFT		0
-+#define PLLU_BASE_DIVN_SHIFT		8
-+#define PLLU_MISC_LFCON_SHIFT		4
-+#define PLLU_MISC_CPCON_SHIFT		8
-+
-+#define EVENT_ZERO_VAL_20		(20 << 0)
-+#define EVENT_ZERO_VAL_250		(250 << 0)
-+#define EVENT_MSEC			BIT(24)
-+#define EVENT_USEC			BIT(25)
-+#define EVENT_JTAG			BIT(28)
-+#define EVENT_MODE_STOP			(2 << 29)
-+
-+#endif
-diff --git a/include/configs/tegra30-common.h b/include/configs/tegra30-common.h
-index c57d2d157..982ac8ef6 100644
---- a/include/configs/tegra30-common.h
-+++ b/include/configs/tegra30-common.h
-@@ -50,6 +50,12 @@
- 	"fdt_addr_r=0x83000000\0" \
- 	"ramdisk_addr_r=0x83100000\0"
- 
-+#ifdef CONFIG_TEGRA_LP0
-+/* LP0 warm boot code (header + code) offset in SDRAM */
-+#define TEGRA_LP0_ADDR			(NV_PA_SDRAM_BASE + 0x1C406000)
-+#define TEGRA_LP0_SIZE			0x2000
-+#endif
-+
- /* Defines for SPL */
- 
- #endif /* _TEGRA30_COMMON_H_ */
+The SMBIOS table provides the matching standard for EFI and non-EFI
+scenarios that can be exposed in Linux.
 
--- 
-2.53.0
+I hope this makes it somewhat clearer. Thanks for your feedback and
+please let me know if you have any further questions or suggestions.
 
-
+Best regards
+Frieder
