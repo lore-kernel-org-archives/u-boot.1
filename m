@@ -1,126 +1,128 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2DBD606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 11:09:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A1B606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 11:31:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=aVj2fR4H;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=NYp+x+5h
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Nz6PoJlG;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ia2pZTFX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C05F860AE1;
-	Wed, 23 Dec 2026 11:09:20 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6DRJrgvgMxtw; Wed, 23 Dec 2026 11:09:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 132FD60AC8
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798024159;
-	b=CSB9l+MGHDHVpFohP09hjAVhOyU9ItZsUPJHBLrcm2ZAE4UpgEpcHdb72IbkUKvIgQpP
-	 jM/K84MgbncwD3ZJSPtZ5Dy1kYgG58g14O1bctV1sto+3SXp3sjh2usaWoc8pLJCHwNCo
-	 vgC6GZRdz8jHPP3ZBbr13o0ekhV4VdG8Ao1Hp5KEg9+UOiD/hbr4BhWP2QlvhDJB8OZuz
-	 2g4GyrZXlXC8F25ClxNR+NgZhkR+2ujCWMx/XLa/zbbIBFHBYQhcX+b0ArYEubwR9B5Zo
-	 Z5R0iOnObusHsdaju7IHpU7EC4R/ElTGWToenQ622pznf/GWbBP8QsgjsTyOOrspGdA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798024159;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=tmQ/jUGujKU4iknWMjRgLu/z2vBjXaC7KxAO5NAK+TI=;
-	b=l+dPDB0Om8S/eIqsXm8GAnZVqUg9SsZyPTM4x5C3QPpe1pkNly2odYsbrnxD/XePCfWl
-	 1kQZkzv8NqxXT1RNhhkppCTntia9vCqOwngHPFWRiJXD5enFbc/equFYKD9I2mFZSGcBz
-	 NNwNFirjcud9KGyowComiphWOS3feAbJ5KdJ6ZidijJiU6UyjA+GrCq+8Ianox7LLWOrt
-	 0lxbFn3cAgPqPwnlpfD3rhPy+mQVl+El+NLLPVJnsLzKXTO4PrHE9fgYtXR/4d5mkGqu0
-	 ufHwN+2sYpN2OaDAkJcaTB4/utIwbcf4JJ7BYOWm0t5TiyikOLAnkWDp7a2OXN7/8mw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798024159;
-	bh=tmQ/jUGujKU4iknWMjRgLu/z2vBjXaC7KxAO5NAK+TI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=aVj2fR4Hb0VeAEVx0DUt2JyyHHc67qlJ56SjmOnx3EgbhIgxFv7cSiUVWVjHicEZ5
-	 Q3oaxw3pd4zm7VkpyDvgMayhYmeFg0NiQbfEP5IV9OJRlkjXXfv4GKCqHb4J0jsn8D
-	 v6Fy5+UY8zFZ8rQU4fCJt+XOayAoQ0AXhezR3OtUhj83v7UXrBDozYx23aMnrdcdEc
-	 N0yT15XUyeOaqPJiFx0N5vGyHhtINd8DZ8WbOIi9QCwWj65C10ZLdhhNGcQn+AHCui
-	 6EsGTNBZ8KeLep1rKC/+LCVRND/h0zJiTYmhtJj4HMUpW6fSjhkz3NytF2HCYWpcVa
-	 GmsqqCSGfO3Nw==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 132FD60AC8;
-	Wed, 23 Dec 2026 11:09:19 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 685392F5
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:09:17 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 59AB080EBC
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:09:17 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id CBD2F80EC7;
+	Wed, 23 Dec 2026 11:31:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id TPar7wpL9lMx for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 11:09:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 7190380DEB
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=217.194.8.81
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=217.194.8.81;
- helo=mail11.truemail.it; envelope-from=francesco@dolcini.it;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=dolcini.it
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256
- header.s=default header.b=NYp+x+5h
-Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7190380DEB
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:09:10 +0000 (UTC)
-Received: from francesco-nb (xcpe-178-82-167-143.dyn.res.sunrise.net
- [178.82.167.143])
- by mail11.truemail.it (Postfix) with ESMTPA id 5B7751FEFB;
- Wed, 23 Dec 2026 12:09:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
- s=default; t=1798024147;
- bh=tmQ/jUGujKU4iknWMjRgLu/z2vBjXaC7KxAO5NAK+TI=; h=From:To:Subject;
- b=NYp+x+5hr4iXXgqx3h/FXzoT1eREEECX8sfURnwiOvbl/8S6pO1Euh1kkf2dU2FqY
- qpPlc8ATKeJw5WtIUmYiHF5uOqxYb8Hx8nMcRCW61gHG1JXUNKD8di1ObVA7C82I4G
- SNOIfYpzPBB6e6xsQtbwhwAoLpDVLORuJEvdKpxRTzWJUQY5HDA5htOk9RoW1QRv3a
- W05iAOSD2X3BLLhY518pF6HAjVk88NJEHVhb2uyD/w/NcJwed/7dedZ3JN75nqqpWu
- X2eKmSw2dtNsial7qJxe/kyfpWGmISTO2HWik4Ju1TaGeO59S3UwWRZ1nutZG2Ev5K
- 1FHLf2QEAThDQ==
-Date: Wed, 23 Dec 2026 12:09:05 +0100
-From: Francesco Dolcini <francesco@dolcini.it>
-To: "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
-Cc: Matheus Barbosa <code@matheusmbar.com>,
- "NXP i.MX U-Boot Team" <uboot-imx@nxp.com>, linux-bsp@toradex.com,
- u-boot@lists.u-boot-project.org,
- Francesco Dolcini <francesco.dolcini@toradex.com>,
- Tom Rini <trini@konsulko.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Stefano Babic <sbabic@nabladev.com>, Fabio Estevam <festevam@gmail.com>,
- Leonardo Costa <leonardo.costa@toradex.com>,
- Stefan Eichenberger <stefan.eichenberger@toradex.com>,
- Matheus Barbosa <matheus.barbosa@toradex.com>,
- Antoine Gouby <antoine.gouby@toradex.com>,
- Joseph Guo <qijian.guo@nxp.com>, Alice Guo <alice.guo@nxp.com>,
- Johan Jonker <jbx6244@gmail.com>,
- Ernest Van Hoecke <ernest.vanhoecke@toradex.com>,
- Franz Schnyder <franz.schnyder@toradex.com>,
- Emanuele Ghidoli <emanuele.ghidoli@toradex.com>,
- Ye Li <ye.li@nxp.com>, Joy Zou <joy.zou@nxp.com>
-Subject: Re: [PATCH] board: toradex: add initial support for OSM iMX91
-Message-ID: <20261223110905.GB134517@francesco-nb>
-References: <20261221-add-osm-imx91-b-v1-1-07f58c3713c4@toradex.com>
- <20261223081729.2061832-1-peng.fan@oss.nxp.com>
+ id u3h8aicr1xCp; Wed, 23 Dec 2026 11:31:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 6D84880EBC
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798025470;
+	b=Z9TnFYpLXsdTRp+iTbu9VCgoTwvZ2qD63oLM2nDphTzSlpvCUvjjQEhhXLgut0DoNe7E
+	 iawiIpWCFrkGJ2+5uJO3XTOejQGImS1h+klakyDcTqBCrmqLs9dLQ9UWdN+IfjNfOHZP0
+	 ozUKjFAPotBvE9krVAvQ26ohsH5vbXCpmzvM/oJ+NoblG7MbWxpSKZ3ad2zxjnPHxX8XP
+	 Sf5mZ0RFpKZtIM12VsxKVQNk954/CRkrjcrsQTc2dG8ZwvJWg9DPZTBIPc2ohLM8VPBHo
+	 OHNR99obceMRSbTCJYh9rWqpoJFf59oLxeAv/MRoymjsRhnqrA5goeM5K5NHAWf0foA==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798025470;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:Received:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=eqRM+C9a4gTt3x9BmquQ7Q9kNBCcoGko0SR26ajyZZc=;
+	b=TuVFUsKvPfyGb3VMAi7iGhGy7IjxttpU/4u9OcNze85zTays1krzNwJ64bqDp+4Tfaba
+	 ppog0Zs9X8vydSPUJi4Lcfvnk18fB9Bk8R1hF04KDczExViIZMaoNDZj2QI4EIjfadFu+
+	 znToYtYne4XlbE97ggTzGBRX+gH4dA5y2bjJ0+22gaeoAZFYj38VtLqzDoSh74dxfGdfF
+	 ZmNDLEm9p4CPteS97uxEdE8TjXhiAAgvavu0HfHTbgQu/wc6pNba7SjYYDl3xAUwGz/Kg
+	 zPq5Q1Q7Mad+t8j6MU4hdPWg86ncRCaQbDvQurXnyMqv7nfKCoTtgn6F7P77fyuotIg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1798025470;
+	bh=eqRM+C9a4gTt3x9BmquQ7Q9kNBCcoGko0SR26ajyZZc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Nz6PoJlG/CmEU0roaX5YRvnApkq7hO3gaDJ8gix5tUadwDOY9SPgPWQSHeTAV6h4F
+	 wEK5zFzPQXD/ieuU4/DqZ+QK2ICbKD0dcyv0lN1esw2A6j65BuPsEghHvAyyFjkIWQ
+	 Zg4/JKkaAykt7Vn6fZQAOCWDZFX5etnJJTHIRsI9TU/bFWy6tRLtsXAOmfJmqP/C81
+	 3N1dzRgYGz2QUfeUjAQS+6fiofUXX4yNWl4kiicWBRnY7MWY+N+bAQXAFIyEwmkWtT
+	 p9rE+0HwrQc2CQNJhZYoNlyptxtdyYiPfbG1AfXFFRyO0BpbrCjnSznSsRD5rM7N4b
+	 VfyXctDwR643Q==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id 6D84880EBC;
+	Wed, 23 Dec 2026 11:31:10 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id AF63C352
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:31:08 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp3.osuosl.org (Postfix) with ESMTP id ACA13605D4
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:31:08 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id gViEvE0jy8fM for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 11:31:07 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org CB748605B5
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
+X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
+ helo=phobos.denx.de; envelope-from=andre.przywara@arm.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp3.osuosl.org; spf=fail smtp.mailfrom=arm.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256
+ header.s=foss header.b=ia2pZTFX
+Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id CB748605B5
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:31:05 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id 3050783EF9; Wed, 23 Dec 2026 12:31:02 +0100 (CET)
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+ by phobos.denx.de (Postfix) with ESMTP id C7F618056B
+ for <u-boot@lists.denx.de>; Wed, 23 Dec 2026 12:30:54 +0100 (CET)
+Authentication-Results: phobos.denx.de;
+ dmarc=fail (p=none dis=none) header.from=arm.com
+Authentication-Results: phobos.denx.de;
+ spf=pass smtp.mailfrom=andre.przywara@arm.com
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+ by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 63DEF152B;
+ Wed, 23 Dec 2026 03:30:51 -0800 (PST)
+Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+ by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 760623F85F;
+ Wed, 23 Dec 2026 03:30:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+ t=1798025454; bh=D0JwFNAN1J4VqBvVYkvBSZH43giTR0S9DZH6zp/xhcU=;
+ h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+ b=ia2pZTFXic4ASsV87R3x7SvEjKJ1UX4r/vCQ8m5mt8AhRyjiPTcgQsLwi9a7idbko
+ Qid2yorww98D8kRJH/E5rU349AYfKsJhVXcK12XcgvF7VKkeKWTka7+jleTRQalYDZ
+ G7aHFMPAyA9zO2HVXlxli/mJ275+nd1yRmiyfuy4=
+Date: Wed, 23 Dec 2026 12:30:06 +0100
+From: Andre Przywara <andre.przywara@arm.com>
+To: Peng Fan <peng.fan@oss.nxp.com>
+Cc: Alastair D'Silva <alastair@d-silva.org>, u-boot@lists.denx.de, Hans de
+ Goede <hdegoede@redhat.com>, Jaehoon Chung <jh80.chung@samsung.com>, Peng
+ Fan <peng.fan@nxp.com>, Tom Rini <trini@konsulko.com>, Yixun Lan
+ <dlan@gentoo.org>, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH 3/3] power: axp: Extend AXP318W SPL support with DCDC6/7
+ and LDOs
+Message-ID: <20261223123006.2c5c450c@ryzen.lan>
+In-Reply-To: <ayt1ogRrAr7jlN5I@nxa18884-linux-1.ap.freescale.net>
+References: <20261123011534.1692975-1-alastair@d-silva.org>
+ <20261123011534.1692975-4-alastair@d-silva.org>
+ <ayt1ogRrAr7jlN5I@nxa18884-linux-1.ap.freescale.net>
+Organization: Arm Ltd.
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223081729.2061832-1-peng.fan@oss.nxp.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -130,123 +132,93 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_FAIL,
+	SPF_HELO_NONE,USER_AGENT_SANE_2 autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Peng,
-thanks for the review.
+On Wed, 23 Dec 2026 15:17:54 +0800
+Peng Fan <peng.fan@oss.nxp.com> wrote:
 
-On Wed, Dec 23, 2026 at 04:17:27PM +0800, Peng Fan (OSS) wrote:
-> On Mon, 21 Dec 2026 14:07:39 -0300 Matheus Barbosa <code@matheusmbar.com> wrote:
+Hi,
+
+> On Mon, Nov 23, 2026 at 12:15:34PM +1100, Alastair D'Silva wrote:
+> >Commit 61c2f29bde1d ("power: regulator: enable AWP318W SPL support")
+> >added AXP318W DCDC1-DCDC5 descriptors to axp_spl.c.
+> >However, sunxi_board_init() still skips axp_init() when
+> >CONFIG_AXP318W_POWER is enabled.
+> >The Orange Pi 4 Pro also needs DCDC6, DCDC7, and ALDO/BLDO/DLDO/ELDO
+> >rails during SPL bringup.
+> >
+> >Add ALDO, BLDO, DLDO, and ELDO descriptors and setters for AXP318W.
+> >Update axp_set_reg() to use read-modify-write and skip -1 OTP defaults.
+> >Add DCDC6, DCDC7, and BLDO1-4 Kconfig options and wire AXP318W_POWER
+> >into sunxi_board_init().
+> >
+> >Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
+> >---
+> > board/sunxi/board.c     |  23 +++++++-
+> > drivers/power/Kconfig   | 110 +++++++++++++++++++++++++++++++------
+> > drivers/power/axp_spl.c | 119 +++++++++++++++++++++++++++++++++++++---
+> > include/axp_pmic.h      |   3 +
+> > 4 files changed, 229 insertions(+), 26 deletions(-)
+> >
+> >diff --git a/board/sunxi/board.c b/board/sunxi/board.c
+> >index 3d1afec7c66..299faa890b9 100644
+> >--- a/board/sunxi/board.c
+> >+++ b/board/sunxi/board.c
+> >@@ -586,9 +586,10 @@ void sunxi_board_init(void)
+> > 	defined CONFIG_AXP221_POWER || defined CONFIG_AXP305_POWER || \
+> > 	defined CONFIG_AXP809_POWER || defined CONFIG_AXP818_POWER || \
+> > 	defined CONFIG_AXP313_POWER || defined CONFIG_AXP717_POWER || \
+> >-	defined CONFIG_AXP803_POWER
+> >+	defined CONFIG_AXP803_POWER || defined CONFIG_AXP318W_POWER
+> > 	power_failed = axp_init();
+> > 
+> >+#ifdef AXP_POWER_STATUS
+> > 	if (IS_ENABLED(CONFIG_AXP_DISABLE_BOOT_ON_POWERON) && !power_failed) {
+> > 		u8 boot_reason;
+> > 
+> >@@ -598,6 +599,7 @@ void sunxi_board_init(void)
+> > 			pmic_bus_write(0x32, BIT(7));
+> > 		}
+> > 	}
+> >+#endif
+> > 
+> > #ifdef CONFIG_AXP_DCDC1_VOLT
+> > 	power_failed |= axp_set_dcdc1(CONFIG_AXP_DCDC1_VOLT);
+> >@@ -614,6 +616,12 @@ void sunxi_board_init(void)
+> > #ifdef CONFIG_AXP_DCDC5_VOLT
+> > 	power_failed |= axp_set_dcdc5(CONFIG_AXP_DCDC5_VOLT);
+> > #endif
+> >+#ifdef CONFIG_AXP_DCDC6_VOLT
+> >+	power_failed |= axp_set_dcdc6(CONFIG_AXP_DCDC6_VOLT);
+> >+#endif
+> >+#ifdef CONFIG_AXP_DCDC7_VOLT
+> >+	power_failed |= axp_set_dcdc7(CONFIG_AXP_DCDC7_VOLT);
+> >+#endif
 > 
-> > From: Matheus Barbosa <matheus.barbosa@toradex.com>
-> > 
-> > Add initial U-Boot support for the Toradex OSM iMX91 SoM, mated with the
-> > OSM Development Board.
-> > 
-> > The device tree files are copied from linux-next (next-20261217). The
-> > board will be moved to OF_UPSTREAM once dts/upstream is synchronized
-> > with a Linux version that includes them.
-> > 
-> > Link: https://www.toradex.com/computer-on-modules/osm-arm-family/nxp-imx91
-> > Link: https://www.toradex.com/products/carrier-board/osm-development-board
-> > Signed-off-by: Matheus Barbosa <matheus.barbosa@toradex.com>
-> > ---
-> > This patch depends on the OSM iMX93 support patch, which adds the
-> > shared DTSI files:
-> > https://lore.kernel.org/all/20261218-v1-osm-imx93-add-support-v1-1-bed4b7bd030e@toradex.com/
-> > 
-> > checkpatch complains about lpddr4_timing.c but since it is auto-generated,
-> > it is better to keep it as is.
-> > ---
-> >  arch/arm/dts/imx91-toradex-osm-dev-u-boot.dtsi |    5 +
-> >  arch/arm/dts/imx91-toradex-osm-dev.dts         |   22 +
-> >  arch/arm/dts/imx91-toradex-osm.dtsi            |  303 ++++
-> >  arch/arm/mach-imx/imx9/Kconfig                 |    6 +
-> >  board/toradex/osm-imx91/Kconfig                |   36 +
-> >  board/toradex/osm-imx91/MAINTAINERS            |   15 +
-> >  board/toradex/osm-imx91/Makefile               |    9 +
-> >  board/toradex/osm-imx91/lpddr4_timing.c        | 2000 ++++++++++++++++++++++++
-> >  board/toradex/osm-imx91/osm-imx91.c            |   13 +
-> >  board/toradex/osm-imx91/osm-imx91.env          |   21 +
-> >  board/toradex/osm-imx91/spl.c                  |  107 ++
-> >  configs/toradex-osm-imx91_defconfig            |  153 ++
-> >  doc/board/toradex/index.rst                    |    1 +
-> >  doc/board/toradex/osm-imx91.rst                |  116 ++
-> >  include/configs/toradex-osm-imx91.h            |   17 +
-> >  15 files changed, 2824 insertions(+)
-> > 
-> > diff --git a/arch/arm/dts/imx91-toradex-osm-dev-u-boot.dtsi b/arch/arm/dts/imx91-toradex-osm-dev-u-boot.dtsi
-> > new file mode 100644
-> > index 000000000000..525806221a9a
-> > --- /dev/null
-> > +++ b/arch/arm/dts/imx91-toradex-osm-dev-u-boot.dtsi
-> > @@ -0,0 +1,5 @@
-> > +// SPDX-License-Identifier: GPL-2.0-only OR MIT
-> > +/* Copyright (c) Toradex */
-> > +
-> > +#include "imx91-u-boot.dtsi"
-> > +#include "imx93-imx91-toradex-osm-dev-common-u-boot.dtsi"
-> > diff --git a/arch/arm/dts/imx91-toradex-osm-dev.dts b/arch/arm/dts/imx91-toradex-osm-dev.dts
-> > new file mode 100644
-> > index 000000000000..ec5e701fb275
-> > --- /dev/null
-> > +++ b/arch/arm/dts/imx91-toradex-osm-dev.dts
-> > @@ -0,0 +1,22 @@
-> > +// SPDX-License-Identifier: GPL-2.0-only OR MIT
-> > +/*
-> > + * Copyright (c) Toradex
-> 
-> Year is missed.
+> Have sunxi board been considered to use OF for such configurations?
 
-Year is not required legally, and as Toradex we are fine with the file
-being like that.
+This is for the SPL only, and we don't have DM_SPL for sunxi.
+And all those PMIC settings are only for the really required rails,
+mostly for the DRAM setup.
 
-See for an interesting blog post on this topic,
-https://daniel.haxx.se/blog/2023/01/08/copyright-without-years/
+But since the A733 DRAM support is not there yet, I would like to
+hold back this patch until we really need it. I haven't checked what the
+PMIC default for those rails are, and whether they are really needed,
+but for now we don't need them. This can become part of the DRAM series
+later.
 
-> > +static int power_init_board(void)
-> > +{
-> > +	struct udevice *dev;
-> > +	int ret;
-> > +
-> > +	ret = pmic_get("pmic@32", &dev);
-> > +	if (ret == -ENODEV) {
-> > +		puts("No pmic@32\n");
-> > +		return 0;
-> > +	}
-> > +	if (ret != 0)
-> > +		return ret;
-> > +
-> > +	pmic_reg_write(dev, PF9453_BUCK2OUT_STBY, PF9453_BUCK2OUT_STBY_650MV);
-> > +
-> > +	pmic_clrsetbits(dev, PF9453_CONFIG1, PF9453_RESETKEY_TIMER_MASK, 0);
-> > +
-> > +	pmic_clrsetbits(dev, PF9453_RESET_CTRL,
-> > +			PF9453_PMIC_RESET_WDOG_B_CFG_MASK,
-> > +			PF9453_PMIC_RESET_WDOG_B_CFG_COLD);
-> 
-> Better add error return check for above three.
+> I would avoid lots ifdef and use Kconfig to define the voltage values.
 
-When I reviewed this patch I considered this, but I do not see what we
-can do with that information.
+I completely agree, but the alternative (DT driven) would be much more
+complicated. I can look into always having a default value for those
+Kconfig symbols, so that we can drop the #ifdef's, and handle the
+decisions in proper C. 
 
-There writes not working means either a bug in the code (i2c driver
-broken, for example) or a bug in the HW. In none of these two situation
-the user can do anything with it. And there is no actual wrong behavior
-in the code ignoring them (no NULL pointer dereference or anything like
-that).
-
-The board works correctly even without this PMIC configuration changed,
-so it does not make sense to halt the boot.
-
-With that said we could still add some debug prints, if we consider that
-in real life this might ever fail and help someone debugging (I do not
-think so, but maybe I am wrong).
-
-Francesco
-
+Cheers,
+Andre
