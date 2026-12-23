@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83A20606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 23:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C55606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 23:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rIyigdju;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dIF1fNuL
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=d7GAWk17;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C34Gq0zp
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4BA4E60B0C;
-	Wed, 23 Dec 2026 23:48:42 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E064A40AE3;
+	Wed, 23 Dec 2026 23:48:46 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4JYbB717RXA0; Wed, 23 Dec 2026 23:48:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org AF71560BC4
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798069718;
-	b=jOAquZ/Zzo39pNwxbUHGHuQ57W7riaOH/mpu7s5sGyEPsyXkiH/uELfF0ruWgGC8/10O
-	 rTvHeFg8dxfXDzKrc+m0J/GK0B1ECmV5dwWil+zQkQ5wJWJFGsFc3y7rhtU/dmHpzQhGV
-	 klFEewNS6AgAM39nOMzellOHk5Dxzv45tBOZquAOn2UDETraWHmfoh34D5Hh9rJ8/VdBZ
-	 DbXZolUwzuNUY15ZDDTfApHEtIOt+0kWJLZ0Ow6cML0bvvNq7WwCNbZ9Z7jSREPPUmbou
-	 CwfIxy8gMjfgJoDIVPcWNz94cekWSYR1d3Jzx/Oja+zCE4au2Hj6dK95Ib5Z2CJj5lg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id HaryvEnUYRjp; Wed, 23 Dec 2026 23:48:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org F25F740B3C
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798069726;
+	b=BXwRtA0+3Nw+qE9SQ3xXPysog1p9+iLzwZ5PRqulGLaEGIX0DjQkK6vyccs7X5i/pvPC
+	 4Ki14n9J1D5qoHpAt7ymSUAxoA0QHGvTgyG35LkgZZ1QnX3ROskcU5EToRO8ztZA3JhPh
+	 Dw2LRX6PAVibNSlnEQAE6mDDOMvCsWj+I9AD7Ab+/pzZOW0LeGodi+STTPf/iWyWPP8Dt
+	 G8N7wtdgpx3P9f1Jc33fRDAQNm/yFzA42vZINnu1LiG7ZcMjYLFzTXDvFB4heKdLYK2Jn
+	 lJsg5RoMD4orQoxgtM+TLxDdiemsKf0RCgOKfLJTWPrVQ94zZvxlJgOK4OASdLwjC2Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798069718;
+	c=relaxed/relaxed; t=1798069726;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,86 +33,85 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=wiFqWHv7TQ2tc9nWydmygU0SqKojVwdD1WccMgCkg60=;
-	b=eEZLrlj5KyzgRDNBoVTmalAmPXOJyJOvN5XNsqFp+08hrbgCS4rzD17lq+bpqSt0ZzuK
-	 5VvyQgCRNNObVfaFarfgpY93/uYRJwjJ2f+NsFvUv4qUVnCOwebPw7VyC7imCoXKxODMU
-	 KZ2Z721v+akxjOl02KS4dpAQmf4sTlZo8D4OxCWbz5BrQpI3pIQdlhG+LSnEXGnGAvJum
-	 USeQoRCx00dKok9Pmi9bn9HeqhB3BT3Q95wNiq586YsIUi7Wz5Xop/8cMhX/2bch3M0zU
-	 IOsvd0ug24xk3IuSxgGnxykhU3GLCwMSjUhAn8FvcSdNQWMlaSXFEbt6Q10qGYWx4jg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
+	b=nYcuNZ08ugNS2yY/g0yjlMDIVwFZGlKt2y8j7/Hrz4Hx2/a9/jLem9CLdBv2Vzwf3GD9
+	 BrsKOQ6q/e7NvRhmG14swEXF2Wq/BSB90FCAcgh3nokOSoU4rG0aZkBE+PKNahckiuCDU
+	 gmPnZ7cX0vF3AqS4E7kBR1xntU/zccaY5IdHNoQ3BmjhqJQHY6pPIHuQnMmYip1Xq4Hkd
+	 4gGrEKpX9jaQV2pjnCnXqIOQ49+/dvgOLl4K8LgG7PRxmHxPkIRITFzokDALObCKZKRXT
+	 ROv2392OeeVdZmEpDBvzaazbIymuAUFmIfFIOrSIXEoPzbSTs0xaSPaobUu+9D1nwgA==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798069718;
-	bh=wiFqWHv7TQ2tc9nWydmygU0SqKojVwdD1WccMgCkg60=;
+	d=lists.u-boot-project.org; s=default; t=1798069726;
+	bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=rIyigdju4S79i1YEk8PeRL31w4CB1Dvc+AtZp9hVnvfxt4o0qAS5IzcrmvGiWpjvh
-	 SSFQrPAdxGPljxNE8YKz4zPW0iV8/2HqS+Rbml2Vi10VpOcHu8qbVPXu+bHH+wwQm3
-	 WR9wiHvqIp0yl/QNcohTnwr2voqadj/vpxSvXzs1/DAV3DACqkEEaCT7y7w9/vkLwE
-	 XC0qc+vVDvf9A8XjTJoVaM9zzSK1lrD+DyKqTEYspI9E202XxQpyxO7+CaJWkh+Dd4
-	 Q7O48ULmkSSquX/6vpuu+QufBTDRieDBPC/HOKhn3w5I0whh6ys8rz2WU7vIUAdIJG
-	 DAYB/e5jOTvOQ==
+	b=d7GAWk173ytF5FDHIOjdbT7bGJUqdAA/K4JrO/50ZU1OmYQkSGwMQUzzVgyMi2hjR
+	 sCV59QhkNjxdSYSx2kXgtwr7Psf5WOoatMKCRj5blCEg3j+QR5EGcDMOnDv+jpAR0X
+	 dP8XTLWggxiG6NQFy0Sba8rnbaUV3wWbwkxj0BI3oH0avnlqKG919kTU6UMUZ/Q3bo
+	 bJHrvOonZJJRL9W8BfRRdxxR4QS51JsmzQvstZkl9awG4mQSYOj4AbUZHXDR4KBQx/
+	 TgppA/NevnTHCrv1V5VrOhVj8zAEMYmUyCobbPkinNtpgvP6uJ8qakI/Wo1NT6cPuE
+	 GFB4uUyjoZl2Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id AF71560BC4;
-	Wed, 23 Dec 2026 23:48:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F25F740B3C;
+	Wed, 23 Dec 2026 23:48:45 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 4FE561A6
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:25 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id BCD942A8
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 51B3C80FA2
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:24 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 4184880FA3
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BGYVyFAg1E-q for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 23:48:23 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 8B23380FA4
+ id ORQQis02SJL4 for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 23:48:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 65BCA80F33
 Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
- envelope-from=devnull+iav.iav.lv@kernel.org; receiver=<UNKNOWN> 
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org; envelope-from=devnull+iav.iav.lv@kernel.org;
+ receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=dIF1fNuL
-Received: from sea.source.kernel.org (sea.source.kernel.org
- [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 8B23380FA4
+ header.a=rsa-sha256 header.s=k20260515 header.b=C34Gq0zp
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 65BCA80F33
  for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:23 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 4BF3A44207;
+ by tor.source.kernel.org (Postfix) with ESMTP id 2C6CD60E10;
  Wed, 23 Dec 2026 23:48:23 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id F16CC1F000DD;
- Wed, 23 Dec 2026 23:48:21 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 3B0DD1F000DA;
+ Wed, 23 Dec 2026 23:48:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798069703;
- bh=wiFqWHv7TQ2tc9nWydmygU0SqKojVwdD1WccMgCkg60=;
+ s=k20260515; t=1798069702;
+ bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=dIF1fNuLb9VxqD8Q3Qjjy1kw4PlbgKw4SK4yjy1sC3RRu/AM0cgoqvYkp/Ugio00g
- 2ZcQcV8V/K4D1CC8edOBC3G+qayldZjj75gmWQLRPmzNpzU1DmxuffVEEtY8dRalzA
- ZqtmozeOd0xCM925vuKnFrM18NLnOQdYQWpQt89GOvJs9HhpLtptyno0Oec2qPlJty
- sjIuBKp6cT/HwBBWgquLPEepcXRZy6RE9MYyGiqr11l3Al+iVrNy182A/PMd6EYYoi
- TthemDufPgipeQY/W3sV93S1bO9zh2DlVW8xodxWScMhDy6HaCW48No3jGESMbYlj5
- oTSMCHm0kl6kw==
+ b=C34Gq0zpsrGZvKd4yxdihB5mKg0O1SoYlOxjG3XEPac/9L5mnI10GC6pO0ZY3CaUR
+ aFFIs00hx66mFFgP/SQS0o3K+Da4YoVz3jBkITJhgwCeVafRJrn9k3ulD/+4ZaxoS5
+ 67k49OdoLdYAgq8Y9oKQVcIm2Hj/KvmO3t1RSAfxnglqrRd6YHJneku0XWPzjfJebR
+ kGmt9KrQpeeX6+7jwIVwh5zPePXgyC9+UduRYcJJMWrpBl0Un440vk7/DEbqp9eRqA
+ uGyg8kHPhjIyKJhTbQgM8iiO8Ip6kp+kSMVtgI2u5/8wnfb1ysz/ea15SXnTh5G14L
+ CBqnZvRhZedDg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 8048457227;
+ by lkml.kernel.org (Postfix) with ESMTP id BECF95722A;
  Wed, 23 Dec 2026 23:48:21 +0000 (UTC)
 From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Wed, 23 Dec 2026 23:48:11 +0000
-Subject: [PATCH 7/8] scsi: sandbox: support writes and 16-byte commands
+Date: Wed, 23 Dec 2026 23:48:12 +0000
+Subject: [PATCH 8/8] test: dm: scsi: access a disk with more than 2^32 blocks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-scsi-above-2tib-v1-7-9d4eb81deb03@iav.lv>
+Message-Id: <20261223-scsi-above-2tib-v1-8-9d4eb81deb03@iav.lv>
 References: <20261223-scsi-above-2tib-v1-0-9d4eb81deb03@iav.lv>
 In-Reply-To: <20261223-scsi-above-2tib-v1-0-9d4eb81deb03@iav.lv>
 To: Tom Rini <trini@konsulko.com>, 
@@ -132,13 +131,13 @@ Cc: Aswin Murugan <aswin.murugan@oss.qualcomm.com>,
  Ricardo Pardini <ricardo@pardini.net>, Shi Liang <dolphine1209@gmail.com>, 
  Urvashi Sharma <urvashi.sharma@oss.qualcomm.com>, Igor Velkov <iav@iav.lv>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5125; i=iav@iav.lv;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3690; i=iav@iav.lv;
  h=from:subject:message-id;
- bh=QKIEVK5rDrCN3ObUqbVPuSzb9PQOuJ5v9EuOB2rTzAY=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNk6sQeXf24yXXyaZyvT1os+vKcVuAwPaM3S9r32fJL2A
- 5YpdnvmdpSyMIhxMciKKbJMOKRxK2PJ1b/+HuYPYOawMoEMYeDiFICJ3GJl+Gdp//uKxKnOQJFj
- m666fPKWjt+83LHzlqXUJC/bV09P7r3G8E/dzJH1/gV7PvWIBxmrHt59vF13s+ZB8+vBHS7/3D9
- 8W8QIAA==
+ bh=CBkHlVqJXpkm0s94lOycxcP4MLdwCgT82Q/YQHdREtQ=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNk6sYdUOO9/XB7d//7E/6/NmxZvZ9fwv/wvKOuby5ILl
+ zf8/H3VuKOUhUGMi0FWTJFlwiGNWxlLrv719zB/ADOHlQlkCAMXpwBMxEuJ4X++cUpS9qaUSWJF
+ u2Zr9On7G7g8r58Yr3n51IJFKWLrn/swMkwpda6OiF5Vbp4dftiv+rS1XivjlRzZd5vubHXjE33
+ KwgYA
 X-Developer-Key: i=iav@iav.lv; a=openpgp;
  fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
 X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
@@ -164,149 +163,124 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Igor Velkov <iav@iav.lv>
 
-The sandbox SCSI driver returns an error for a write, although the emulator
-already decodes WRITE(10). Write the data to the backing file, and close
-the file when the device is removed.
-
-Add READ(16), WRITE(16) and READ CAPACITY(16) to the emulator, so that a
-disk with more than 2^32 blocks can be tested.
+Check the capacity, reads and writes below, above and across block 2^32.
+The disk is a sparse file, created and removed by the test.
 
 Signed-off-by: Igor Velkov <iav@iav.lv>
 ---
- drivers/scsi/sandbox_scsi.c | 18 ++++++++++++++++--
- drivers/scsi/scsi_emul.c    | 35 ++++++++++++++++++++++++++++++-----
- include/scsi_emul.h         |  2 +-
- 3 files changed, 47 insertions(+), 8 deletions(-)
+ arch/sandbox/dts/test.dts |  7 +++++
+ test/dm/scsi.c            | 69 +++++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 76 insertions(+)
 
-diff --git a/drivers/scsi/sandbox_scsi.c b/drivers/scsi/sandbox_scsi.c
-index 5f0b01d86d5..b48de0a1531 100644
---- a/drivers/scsi/sandbox_scsi.c
-+++ b/drivers/scsi/sandbox_scsi.c
-@@ -49,7 +49,7 @@ static int sandbox_scsi_exec(struct udevice *dev, struct scsi_cmd *req)
- 	} else if (ret == SCSI_EMUL_DO_READ && priv->fd != -1) {
- 		long bytes_read;
+diff --git a/arch/sandbox/dts/test.dts b/arch/sandbox/dts/test.dts
+index 4e4bc871be0..3fb427c6636 100644
+--- a/arch/sandbox/dts/test.dts
++++ b/arch/sandbox/dts/test.dts
+@@ -1671,6 +1671,13 @@
+ 		sandbox,filepath = "scsi.img";
+ 	};
  
--		log_debug("read %x %x\n", info->seek_block, info->read_len);
-+		log_debug("read %llx %x\n", info->seek_block, info->read_len);
- 		os_lseek(priv->fd, info->seek_block * info->block_size,
- 			 OS_SEEK_SET);
- 		bytes_read = os_read(priv->fd, req->pdata, info->buff_used);
-@@ -57,6 +57,16 @@ static int sandbox_scsi_exec(struct udevice *dev, struct scsi_cmd *req)
- 			return bytes_read;
- 		if (bytes_read != info->buff_used)
- 			return -EIO;
-+	} else if (ret == SCSI_EMUL_DO_WRITE && priv->fd != -1) {
-+		long bytes_written;
++	/* This is used for the large-disk SCSI test */
++	scsi-large {
++		status = "disabled";
++		compatible = "sandbox,scsi";
++		sandbox,filepath = "scsi-large.img";
++	};
 +
-+		log_debug("write %llx %x\n", info->seek_block, info->write_len);
-+		if (os_lseek(priv->fd, info->seek_block * info->block_size,
-+			     OS_SEEK_SET) < 0)
-+			return -EIO;
-+		bytes_written = os_write(priv->fd, req->pdata, info->buff_used);
-+		if (bytes_written != info->buff_used)
-+			return -EIO;
- 	} else if (!ret) {
- 		req->pdata = info->buff;
- 		info->phase = SCSIPH_STATUS;
-@@ -104,7 +114,9 @@ static int sandbox_scsi_probe(struct udevice *dev)
- 	info->block_size = SANDBOX_SCSI_BLOCK_LEN;
+ 	sound {
+ 		compatible = "sandbox,sound";
+ 		cpu {
+diff --git a/test/dm/scsi.c b/test/dm/scsi.c
+index 66859c991df..6f364b3832a 100644
+--- a/test/dm/scsi.c
++++ b/test/dm/scsi.c
+@@ -3,13 +3,23 @@
+  * Copyright (C) 2015 Google, Inc
+  */
  
- 	if (priv->pathname) {
--		priv->fd = os_open(priv->pathname, OS_O_RDONLY);
-+		priv->fd = os_open(priv->pathname, OS_O_RDWR);
-+		if (priv->fd == -1)
-+			priv->fd = os_open(priv->pathname, OS_O_RDONLY);
- 		if (priv->fd != -1) {
- 			ret = os_get_filesize(priv->pathname, &info->file_size);
- 			if (ret)
-@@ -123,6 +135,8 @@ static int sandbox_scsi_remove(struct udevice *dev)
- 	struct sandbox_scsi_priv *priv = dev_get_priv(dev);
- 	struct scsi_emul_info *info = &priv->eminfo;
- 
-+	if (priv->fd != -1)
-+		os_close(priv->fd);
- 	free(info->buff);
- 
- 	return 0;
-diff --git a/drivers/scsi/scsi_emul.c b/drivers/scsi/scsi_emul.c
-index d1bb926b713..17c48095208 100644
---- a/drivers/scsi/scsi_emul.c
-+++ b/drivers/scsi/scsi_emul.c
-@@ -15,6 +15,7 @@
- #include <log.h>
++#include <blk.h>
+ #include <dm.h>
++#include <os.h>
+ #include <part.h>
  #include <scsi.h>
- #include <scsi_emul.h>
-+#include <asm/unaligned.h>
++#include <dm/device-internal.h>
++#include <dm/lists.h>
++#include <dm/root.h>
+ #include <dm/test.h>
+ #include <test/test.h>
+ #include <test/ut.h>
  
- int sb_scsi_emul_command(struct scsi_emul_info *info,
- 			 const struct scsi_cmd *req, int len)
-@@ -41,17 +42,29 @@ int sb_scsi_emul_command(struct scsi_emul_info *info,
- 		break;
- 	case SCSI_RD_CAPAC: {
- 		struct scsi_read_capacity_resp *resp = (void *)info->buff;
--		uint blocks;
-+		u64 last = 0;
- 
- 		if (info->file_size)
--			blocks = info->file_size / info->block_size - 1;
--		else
--			blocks = 0;
--		resp->last_block_addr = cpu_to_be32(blocks);
-+			last = info->file_size / info->block_size - 1;
-+		resp->last_block_addr = cpu_to_be32(min_t(u64, last, U32_MAX));
- 		resp->block_len = cpu_to_be32(info->block_size);
- 		info->buff_used = sizeof(*resp);
- 		break;
- 	}
-+	case SCSI_RD_CAPAC16: {
-+		u8 resp[16] = {};
++#define LARGE_FILE	"scsi-large.img"
++#define LARGE_BLKSZ	512
++#define LARGE_LIMIT	(1ULL << 32)
++#define LARGE_BLOCKS	(LARGE_LIMIT + 0x800)
 +
-+		if (info->file_size)
-+			put_unaligned_be64(info->file_size / info->block_size - 1,
-+					   resp);
-+		put_unaligned_be32(info->block_size, &resp[8]);
+ /* Test that sandbox SCSI works correctly */
+ static int dm_test_scsi_base(struct unit_test_state *uts)
+ {
+@@ -36,3 +46,62 @@ static int dm_test_scsi_base(struct unit_test_state *uts)
+ 	return 0;
+ }
+ DM_TEST(dm_test_scsi_base, UTF_SCAN_PDATA | UTF_SCAN_FDT);
 +
-+		info->alloc_len = get_unaligned_be32(&req->cmd[10]);
-+		info->buff_used = min_t(uint, info->alloc_len, sizeof(resp));
-+		memset(info->buff, '\0', sizeof(resp));
-+		memcpy(info->buff, resp, info->buff_used);
-+		break;
++/* Test access to a disk with more than 2^32 blocks */
++static int dm_test_scsi_large(struct unit_test_state *uts)
++{
++	char low[LARGE_BLKSZ], high[2 * LARGE_BLKSZ], buf[2 * LARGE_BLKSZ];
++	const lbaint_t limit = (lbaint_t)LARGE_LIMIT;
++	const off_t last = LARGE_BLOCKS * LARGE_BLKSZ - 1;
++	struct udevice *dev, *blk;
++	struct blk_desc *desc;
++	ofnode node;
++	bool ok;
++	int fd, ret;
++
++	if (sizeof(lbaint_t) < sizeof(u64))
++		return -EAGAIN;
++
++	node = ofnode_find_subnode(oftree_root(oftree_default()), "scsi-large");
++	ut_assert(ofnode_valid(node));
++	ut_assertok(lists_bind_fdt(dm_root(), node, &dev, NULL, false));
++
++	/* Not every filesystem can hold a sparse file of this size */
++	fd = os_open(LARGE_FILE, OS_O_RDWR | OS_O_CREAT | OS_O_TRUNC);
++	ut_assert(fd >= 0);
++	ok = os_lseek(fd, last, OS_SEEK_SET) == last && os_write(fd, "", 1) == 1;
++	os_close(fd);
++	if (!ok) {
++		os_unlink(LARGE_FILE);
++		return -EAGAIN;
 +	}
- 	case SCSI_READ10: {
- 		const struct scsi_read10_req *read_req = (void *)req;
- 
-@@ -70,6 +83,18 @@ int sb_scsi_emul_command(struct scsi_emul_info *info,
- 		ret = SCSI_EMUL_DO_WRITE;
- 		break;
- 	}
-+	case SCSI_READ16:
-+		info->seek_block = get_unaligned_be64(&req->cmd[2]);
-+		info->read_len = get_unaligned_be32(&req->cmd[10]);
-+		info->buff_used = info->read_len * info->block_size;
-+		ret = SCSI_EMUL_DO_READ;
-+		break;
-+	case SCSI_WRITE16:
-+		info->seek_block = get_unaligned_be64(&req->cmd[2]);
-+		info->write_len = get_unaligned_be32(&req->cmd[10]);
-+		info->buff_used = info->write_len * info->block_size;
-+		ret = SCSI_EMUL_DO_WRITE;
-+		break;
- 	default:
- 		debug("Command not supported: %x\n", req->cmd[0]);
- 		ret = -EPROTONOSUPPORT;
-diff --git a/include/scsi_emul.h b/include/scsi_emul.h
-index d439f7c00c2..f48c39a10d6 100644
---- a/include/scsi_emul.h
-+++ b/include/scsi_emul.h
-@@ -35,7 +35,7 @@ struct scsi_emul_info {
- 	const char *product;
- 	int block_size;
- 	loff_t file_size;
--	int seek_block;
-+	u64 seek_block;
- 
- 	/* state maintained by the emulator: */
- 	enum scsi_cmd_phase phase;
++
++	/* The driver keeps the file open after the unlink */
++	ret = device_probe(dev);
++	os_unlink(LARGE_FILE);
++	ut_assertok(ret);
++
++	ut_assertok(scsi_scan_dev(dev, false));
++	ut_assertok(blk_get_from_parent(dev, &blk));
++	desc = dev_get_uclass_plat(blk);
++	ut_asserteq_64(LARGE_BLOCKS, desc->lba);
++	ut_asserteq(LARGE_BLKSZ, desc->blksz);
++
++	/* A truncated block number would hit the low block */
++	memset(low, 'l', sizeof(low));
++	memset(high, 'h', sizeof(high));
++	ut_asserteq(1, blk_write(blk, 8, 1, low));
++	ut_asserteq(1, blk_write(blk, limit + 8, 1, high));
++	ut_asserteq(1, blk_read(blk, 8, 1, buf));
++	ut_asserteq_mem(low, buf, LARGE_BLKSZ);
++	ut_asserteq(1, blk_read(blk, limit + 8, 1, buf));
++	ut_asserteq_mem(high, buf, LARGE_BLKSZ);
++
++	/* Cross the limit in one request */
++	ut_asserteq(2, blk_write(blk, limit - 1, 2, high));
++	ut_asserteq(2, blk_read(blk, limit - 1, 2, buf));
++	ut_asserteq_mem(high, buf, sizeof(high));
++
++	return 0;
++}
++DM_TEST(dm_test_scsi_large, UTF_SCAN_PDATA | UTF_SCAN_FDT);
 
 -- 
 2.53.0
