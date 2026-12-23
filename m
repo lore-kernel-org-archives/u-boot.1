@@ -2,207 +2,143 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D74F2606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 18:04:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88908606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 19:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=noDTOONr;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=f9H6z62L;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QC+2qmqg
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=sOed+6yK;
+	dkim=pass (1024-bit key, unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=h0TJcvLN
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id C2A3140BA3;
-	Wed, 23 Dec 2026 18:04:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id CBCF540B86;
+	Wed, 23 Dec 2026 19:50:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FYmH5cb4d4MX; Wed, 23 Dec 2026 18:04:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org A63F340B87
+ id 5bz-UgBkvWmK; Wed, 23 Dec 2026 19:50:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org DF07540B77
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798049076;
-	b=lQBPmHz3mPOrWzkA4tUeY7kI0FomtDphbcpEgtEOBJQpW7JfRR2D1sfc66y1WyQXnWnz
-	 wKoTeAHoJi4XCcanm3lAhz+ClFORHxRWRYB7470Y33Vv1VBwkkHQ4s8hxtZWb4B2+CJPA
-	 5/0ylbe6v0b6ocuf3xHRvC44dTLy/rGfQCnmXLPLumKa5xwny3xYZfm9IjyuUwlSqFLPR
-	 dEtL90XukegvcVBNU1Ca48KGDuxEJAcxlWHct9kB7w//+O7fzGoydx5bsv8F3z+/c+cbk
-	 YXYOLmzcFIJzW7CesgUpssDlajJOge/zqjg8j2gYMlPSX/lvN6gOnvgwSZhpDR1zRyA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798055445;
+	b=CjBnLu++7cZuHpWLyunfF6E9EQEO45OZSLuIavV7Gr8SuRUw/GqLZmOQjOjxIHjYUciS
+	 kPkU4aQPGyxlm+Z/V9sEC3LE7pzfcLPXC3aal6hVQWIvOnjQCaYYjckKfh8jbRU2k9+7K
+	 OXdd1v/sMLitrHyqMlg8OlXsIUoTsa3Ribexu7byy347ako0ErfSpA5cxOXOdBWwEoQBh
+	 ph590X6kpaycBMtKgzumhleSXBNOmfHf5R8hQNDLq/KGifulI5DcvOBq0ex1fhSEIerv5
+	 ge8VFUgA56YBKxBEOf1VpVJ+TDP18goL09voaHCgGxqCKwgGx81yF+hyLzuqeZsmSfw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798049076;
+	c=relaxed/relaxed; t=1798055445;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:Received:Received:DKIM-Signature:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
+	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
+	 Received:DKIM-Signature:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:Sender:From:To:Cc:Subject:Date:X-OQ-MSGID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=6lhopTZDNPQOkeJsad8d4+bjqRqVBtwCSuJ6kWo1Iag=;
-	b=WevKCoYriP6NnM96qSY2+SuA9Dlq7NFvcoxN/J19fIA9lf9wauDYdbau3pbGYdTVhUck
-	 hp/0uCFe6TDwQWxM3hvQt0Ki340hFZVyZ0uUddN7FuoeinFR2IBDrcqb/mtE8P/GOAF/1
-	 Lss2yGqzwdvg746fbncfNYpYtlO4OfO7AuD+4+fx1tOxDJDmodw+c1CIuKNHll0OjPpl4
-	 eYusWJj95PqFGgMP/rJb5Vq8o0ZOSQS0bsCmd+jjgnp87zss3JtvK0eOI2QKqSD8QvxHc
-	 HqtQUDp7+KZ+/+cv1Jab6yOpMJTatgMfVbGQ6DufnHSPk/qNW6iwxNEtwVNlCDLMFDg==
+	bh=PpVuteoj3uYBR4q+AJ4tQwmtiDARNjhyGK6jwO6Fzj0=;
+	b=r9p2YOZj18z0aoFsv4bo9oHWF6TubzUxvANXMiQtnQONo4SIXdcSt2XRwX6gbA0rWpZ8
+	 OAgNUw1p63fuKmPIta0A/yXdOMYT12xRGOlK+PZ5TW/8nZlmHcLrsr7HN1QkCvEl5nVbu
+	 Y7cILJs1mmy8Q2fqR3o+pinppzLbEyeBMunezFf2bRwSgpaH7mRPua7jSXY+MR2rozkuq
+	 7dpDdFMzHaan/EygKjuzpERA6gP6YzMpvahJZScAQbijuEuC4WdIlYjhGZGKQ0Y72n9O3
+	 IBqTnJtABT8zhNMFUgupJyHjfqDG+2nqoqN4Gkgp2FXISmjHlzl6NG442RMCbitbp/A==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	dmarc=pass header.from=vip.qq.com;
+	spf=fail smtp.mailfrom=vip.qq.com;
+	dkim=pass header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=h0TJcvLN;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798049076;
-	bh=6lhopTZDNPQOkeJsad8d4+bjqRqVBtwCSuJ6kWo1Iag=;
-	h=From:To:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=noDTOONr+dsdp0qk9PaiMmsF6fBS4UdgAamZYbkYqlSz1w7gg8Qt1IwFCEp8XyBhd
-	 jTFemswO1H+ZbzH8CG/pjPjWVQ76wxeMUMJeSX+IxqTuvf/05TYnVIvet5xvwe1DuP
-	 lbFudZQsE+iOt7SvN716Oyny7Og3qyYi0Hw0H561sdObwa9ALiMgSGlLErDvxwawkZ
-	 55ZfLyZXHx61uTuzbM8n/G9fso70Gd5GxeNAGBB0WepRLuPsQBzS1yq82A30l1geXh
-	 aHcjP0UrmsSzIbncvyvd5WrqaG4aMPrxIJ6xdSJPCM4ttrewi3ogMdAbYp2rTg8l5F
-	 MppJBXQf6GmFg==
+	d=lists.u-boot-project.org; s=default; t=1798055445;
+	bh=PpVuteoj3uYBR4q+AJ4tQwmtiDARNjhyGK6jwO6Fzj0=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=sOed+6yKv86s3GtmXCYEY1owRFH9Vh0GT4E1XpFe25uRkygCcE4qAZjk/RzCKHLDw
+	 GG6xLD99Od85Hg9nuggyMUjg8pZU8wTl/XOzByoCMB5H9HIZy8CCLII1R+zIQx1Skf
+	 tW25Zlcryxz3Y85NqNu1NQFsgVGVxuF56gF4fABDZPkfWpLbrXCHeF6n3l+kaULmP8
+	 341/oxUj1hmCSjqjg3YkdSYUbRRhBs5LqmXYgM5DshPcpiMmtvN9p8h99u/nVBBH6j
+	 YyQCbVIOyb1+WaP7547nEdl5ldWDnzt4kSc1oN9CTJuzrdQ4U9RwDMrbFdpGqW2f4U
+	 IjpBWH/4Yip6A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id A63F340B87;
-	Wed, 23 Dec 2026 18:04:36 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 492E51A6
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 18:04:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DF07540B77;
+	Wed, 23 Dec 2026 19:50:44 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 8AAAA330
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 17:28:32 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 46A9A60AFC
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 18:04:35 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 70C3A4055C
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 17:28:32 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RMWjuVUnEHNF for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 18:04:34 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 8123A60AE4
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=205.220.180.131
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=205.220.180.131;
- helo=mx0b-0031df01.pphosted.com; envelope-from=aswin.murugan@oss.qualcomm.com;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
- header.from=oss.qualcomm.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com
- header.a=rsa-sha256 header.s=qcppdkim1 header.b=f9H6z62L; 
- dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com
- header.a=rsa-sha256 header.s=google header.b=QC+2qmqg
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com
- [205.220.180.131])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8123A60AE4
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 18:04:33 +0000 (UTC)
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
- by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BNFpbMO2701344
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 18:04:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
- content-transfer-encoding:date:from:in-reply-to:message-id
- :mime-version:references:subject:to; s=qcppdkim1; bh=6lhopTZDNPQ
- OkeJsad8d4+bjqRqVBtwCSuJ6kWo1Iag=; b=f9H6z62L2YUSadCE9Hfiw37ORoM
- lkn0+5TAedIwLVuntPTCAkLN1pqIgkqwHT/AVw7SzSV2otTuYzcRfxAMqYIea0ut
- tKTfzFjnnXjBo3DX/J6m5O3jkj1MdInfuUyftG7KCQWg4xBV4ovLafWkW9tKpZpX
- 5sJy7FbEKPnB0UNdNwOyUkAWS5ZEr/kQwSMaZAOQI+m53L5WmSxyC7nqi4UwuyUf
- JshhjcHzh71L8YUwSW0Qp6kmK+hql00QfqluxTFJFi0UrEt0BGgQAQwl0D2pzh0N
- Nu4+4ln5abEBXq7g5pLlirfy8tKZrs1F3fEI92yWJjfF8VYWoYpW6fyTZbA==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198])
- by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrbax9qed-1
- (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 18:04:32 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id
- 5a478bee46e88-38acecf9349so5312812eec.0
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 10:04:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=oss.qualcomm.com; s=google; t=1798049072; x=1798653872;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:from:to:cc:subject:date:message-id
- :reply-to:content-type;
- bh=6lhopTZDNPQOkeJsad8d4+bjqRqVBtwCSuJ6kWo1Iag=;
- b=QC+2qmqgg1ZPDbdaQ1yEXydO/+LOB3jDWrfi6ftSjCbFOriRoMbp9s8kZsVlk6FdUq
- aqYsHsubDiSHo9a1e8ixBgnP/e6YHQDdFt2UKW0EbYR+JmiEzwOU0ChDAFfq0JYddZzc
- ZK2sV7RyZJB1T+ho+MmCTAZBYSBMSVT8coPGTzr9yF8OK0MXtumb1aSzoGFKsxe93JqU
- D5v32DmunPvFJFWt16UPXoFmxmyf1ApTtZIl7igoCcyJjvKnuQZ7IZp5gQY1QnV9WL3x
- NLu1B/JWO3ZM8hYHhRhin3UYIAxAuqsAUUu4VVRaZXrSumH1j0RfQQfXluDhVB5HZYDp
- P90w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798049072; x=1798653872;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:to:from:x-gm-gg:x-gm-message-state:from:to
- :cc:subject:date:message-id:reply-to:content-type;
- bh=6lhopTZDNPQOkeJsad8d4+bjqRqVBtwCSuJ6kWo1Iag=;
- b=0asJjlhlLLYneL4rSlQVHhADM6AgGvKZc98w5QIchzJt9TfXsOeO9AhO8smHNCd0u7
- qawp4QGmisoe/fQ5b6sVunPmeRpZ9flYAucf4gkDtStuU8+wz4FAzC9rdvJYK903CseM
- oXc6FSD1npsWPB7onB4J/TtmykvBPiNfhYE5aBTYbjj9A1tXvcJ2duBNcPAGyAL03xKJ
- HjAP9rbeMPuv4X5n3nnfpewx4Lw1e5yeHokS1BbeqASGiLGHUtL+cNYdELZKM5x+aBEN
- O5kexCY/71Q2IbCnH0XLBJv5hNfyYatqNXcYMm9DbxOJSaZP5QkrSSpFzGyrLyekCXPn
- TPEA==
-X-Forwarded-Encrypted: i=1;
- AL+hErF2T+VxOK4f11uPrw2XQssuPInNSoARnYg4m+HD65+29np+vaYu7afHEQUzj/rLFTkMAEV2lrI=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHKc2EiadWyqRBCU1RwvjYrkHcslmTJYXT5knBV/xNGQ6TQ6Nj4
- aRxqnkdGzOAQJX8tfQTXgdYbanGwLG3Ezj+yokYYPKHzpeyAPAGy2P3CvoSHOQLlNt6y9q2UYF8
- VfXjZ5a6PybJx2AW+FDCAxe+/uE2iZfNRuCAGp3DftoZOE0ZsrPPGFT+efIOa0VofuRgMY9Y=
-X-Gm-Gg: AZFdTZddgKthLcIDoRoZ/grTcQMXhEmK6XD37EAMBvH/HpHyuuTX0CCVX+AiZhbBV5y
- SzgxhaWP5+grnMb7wEgBcVY0ZwtNP0rmAXfnBNhAUJ4y8piZK8+D2Y6eVB00J8kOXu04JjpKc8Z
- hlv/PteX5wUrB37MnLpwrheEl/qSn9xqsZgH7lY7kbgUJkB3SzPCgDU0vEx+Ta7SXkcnHJVqk/y
- Ag99vyklT2irtIdxn0HqRmKOaAQUVD1dta0ydTvua9wgrOK9+4WY9q+RIo1TzDPdafrBQXV5gSh
- rf3Z5ngpuI/kU7/Eq0/9EYg7iUZoFMvq6vc35NGyjTQKTH8M/Ab6kjRfwLGFLmQg3WRG6k5uFH3
- xBycAEaTPIhxY9EIUi/6KqKvZFQ65ohMg4HaKUI07KTgOyp6Qlss104K3YtmRAwLw5bmJqX8RgE
- K5fZRcKfRUomCT89oKnkjU+bwENUQZSE5AaxXiO7XdMREzadS7wAwEGEq+2AKG0sb8qcTtyu0jX
- UL5uYM=
-X-Received: by 2002:a05:7300:df02:b0:38a:b414:e20a with SMTP id
- 5a478bee46e88-38b278d04fbmr8475117eec.22.1798049071642; 
- Wed, 23 Dec 2026 10:04:31 -0800 (PST)
-X-Received: by 2002:a05:7300:df02:b0:38a:b414:e20a with SMTP id
- 5a478bee46e88-38b278d04fbmr8475072eec.22.1798049071096; 
- Wed, 23 Dec 2026 10:04:31 -0800 (PST)
-Received: from hu-aswinm-blr.qualcomm.com
- (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
- by smtp.gmail.com with ESMTPSA id
- 5a478bee46e88-38a9a36687fsm43882841eec.20.2026.12.23.10.04.27
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 10:04:30 -0800 (PST)
-From: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
-To: trini@konsulko.com, ilias.apalodimas@linaro.org, casey.connolly@linaro.org,
- neil.armstrong@linaro.org, sumit.garg@kernel.org,
- aswin.murugan@oss.qualcomm.com, Michael.Srba@seznam.cz,
- balaji.selvanathan@oss.qualcomm.com, u-boot-qcom@groups.io,
- u-boot@lists.u-boot-project.org
-Subject: [PATCH v2 2/2] configs: qcom_shikra: enable multi-DTB support for
- IQS/CQS variants
-Date: Wed, 23 Dec 2026 23:34:12 +0530
-Message-Id: <20261223180412.2920129-3-aswin.murugan@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223180412.2920129-1-aswin.murugan@oss.qualcomm.com>
-References: <20261223180412.2920129-1-aswin.murugan@oss.qualcomm.com>
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 437YkCBAJWUv for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 17:28:31 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp4.osuosl.org D5CD840506
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=85.214.62.61
+X-Comment: SPF check N/A for local connections - client-ip=85.214.62.61;
+ helo=phobos.denx.de; envelope-from=pnut@vip.qq.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=vip.qq.com
+Authentication-Results: smtp4.osuosl.org; spf=fail smtp.mailfrom=vip.qq.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256
+ header.s=s201512 header.b=h0TJcvLN
+Received: from phobos.denx.de (phobos.denx.de [85.214.62.61])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D5CD840506
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 17:28:25 +0000 (UTC)
+Received: by phobos.denx.de (Postfix, from userid 109)
+ id 073F081D6A; Wed, 23 Dec 2026 18:28:22 +0100 (CET)
+Received: from out162-62-57-87.mail.qq.com (out162-62-57-87.mail.qq.com
+ [162.62.57.87])
+ (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
+ (No client certificate requested)
+ by phobos.denx.de (Postfix) with ESMTPS id 6AA858056B
+ for <u-boot@lists.denx.de>; Wed, 23 Dec 2026 18:28:12 +0100 (CET)
+Authentication-Results: phobos.denx.de; dmarc=fail (p=quarantine dis=none)
+ header.from=vip.qq.com
+Authentication-Results: phobos.denx.de; spf=pass smtp.mailfrom=pnut@vip.qq.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+ s=s201512; t=1798046889;
+ bh=PpVuteoj3uYBR4q+AJ4tQwmtiDARNjhyGK6jwO6Fzj0=;
+ h=From:To:Cc:Subject:Date;
+ b=h0TJcvLNTinqwOpeSZ/spjFHVWSzaawDWne3hUetgvTxlE1TAi6yrQZMJ7pnErxvc
+ TPWAQ4vR5ISEvyx3d/HX51NilBJ96ayQyMpJOqQmVf4IFsM19fB90M5QIYYy2VeGrS
+ MVCRhGuECAAeEsTFNeJBHsUXz7Brbd/UM0D1lwa8=
+Received: from localhost ([122.4.67.128])
+ by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+ id 7080FA67; Thu, 24 Dec 2026 01:28:08 +0800
+X-QQ-mid: xmsmtpt1798046888taprfayq9
+Message-ID: <tencent_C1FC94CB5956B498EE91A2F0052C6327FD06@qq.com>
+X-QQ-XMAILINFO: N/WmRbclY25GlnMDHDyuoDjeKr75hy5DmEZ9M+aPqYCP2YIm947Rxy5KjAE8+W
+ 2A1wgcRh10hBYKve5F7hP+a6J305i4OweRNcqr5eVvewyGJAdEmWXcl5/3mWIvS42YhPubcDGwlP
+ Xbk3bWqGWWw5gVm22WZyK4uE4kziLgtQvvZkv1LGTsO/x4WdFGh6FPg2oIN3/ouvuASkEKPINPkf
+ cNk2lht71Ni+oHKKY1mJRYRZNWmV23pEeruQmtnEPfbKPMtp95YFxZ4i9A161SWENsfVlklx/dh6
+ bZL1j1HO+GOkTLDQCe8JLYhYYQgE1aEouGJw8FG10+UyaYrAbThWLXcyylv455GGm1jOGAjHyXvX
+ KrYwcpJOBTTT7OIMn9WXv60LjdBAAn220R+3eR/6iTqbp6y9At4xwYxcZIAyI3lTcy5S0x3r0QRZ
+ OomZ0JkouiiAZc7RhuvK7XqcHKLbqvqbsZR7FA7JU5XkZqXyHG57NiT7UEg7s/YYA/VqkqbFQWDj
+ +W/tQb2qPSxT6H8LOChYmxzNlNbKw6ZAaWbK07doxB6+s7qtLhOBC3ePurWxXhr4yTDZRujQ/w96
+ 3K8B9eX6mInVoLS/4H+zbeBVocTS7dQm6/wwg4qAt0SB6GXpwF3FcoKHpNHgDsTAUYJX9LFbIZDi
+ YFYFaowD4UpsTvViUpaIKzpgamDZajXYy6NBMOk6LpWfJGgHQVY5MhlTEG88PZDWzmIDTc9jWF4F
+ L0CwfzwQCCEFz90vHWtvjZU6jtRCNBgPFr48dLhJNd6juHTBmpWCrQqTIRUY3SsQZPspffPWjv/b
+ 07YAHE8Rd21Opy47dqVOsvFQsVxhyzgDzk/dHXHDNA04caEDxu3+BYwTuLJ/df6r58O4NAfWZoMg
+ DQISaTizsqP4IkGyxPUKJywufZzFN34AsMpEgbhu1X64ipPn01XmCsaxxnZZPew3TCK1FH66XKuS
+ TpLxeLGWasBcrYnKVPONCUaQuo3AgjUiRzkLO/YdgwI5fn5qIQAYXT/lW4bm7ucfX7y7BhKf3/6M
+ BuxVC+PAnZuzOueEkGnD9/y+r7AuheKllCjQGOwg9Q4DiX56IPQk6fFUYTnprYxByWLDynl2oJKk
+ x1QIZUc9Dw3zlGJc2qMgK9IL+02X6lngO2KT5O
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+Sender: pnut@vip.qq.com
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Andy Yan <andyshrk@163.com>, Kever Yang <kever.yang@rock-chips.com>,
+ Simon Glass <sjg@chromium.org>, Philipp Tomsich <philipp.tomsich@vrull.eu>
+Cc: Ruiqi Liu <Pnut@vip.qq.com>, Tom Rini <trini@konsulko.com>,
+ u-boot@lists.denx.de
+Subject: [PATCH] configs: coolpi-cm5-genbook-rk3588: enable CONFIG_USE_PREBOOT
+Date: Thu, 24 Dec 2026 01:28:07 +0800
+X-OQ-MSGID: <20261223172807.41676-1-Pnut@vip.qq.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: c3dMOPyWGwmJ16Q_vKrAry-26AXVkabr
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2OSBTYWx0ZWRfX2ODIZwjK2Meu
- 9HpTM7KcilGE41FMNL631yHkF4naVJw5yzQHXU3FORLeQZ2YMGLD1Rhc3+AThtSX6GowI5X4rsl
- i1d4VWj1rjlH6lTUy0I3ot2RsmmYqvM=
-X-Authority-Analysis: v=2.4 cv=Q+NHcI2a c=1 sm=1 tr=0 ts=6b2c0d30 cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=g5VMnlzbKflbjw5y3rwA:9 a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-ORIG-GUID: c3dMOPyWGwmJ16Q_vKrAry-26AXVkabr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2OSBTYWx0ZWRfXzzYy/C4YNh+L
- JZmfPBLPj3u2q9lNfnGqCQAq/GoAFIumH9O6Q+8luNwO13pEEU8oAnTuo/WWGN8a3W5MNgwV3+F
- 39O7rAN63tv4Ji1Nxki5t64/iS96jYrRzO5YvQQ+sqK5HPCEzpw0kwNALtpCBA98KTsgfzVCuUL
- rB3/+9rPQD0Sxgq97T7K6/lIVidb8dsfHPvBqJYXvCA5Af9y2IrC/OEB9uAA/nBK85yIGEFfbSt
- HSJBwWfUW6x8BaWAy8WimF0i6iguqkzTayEuDC2S0JGgMcPSO6ChfNGx+FjX12cj0L3y5aXSyZk
- /XYf+iP1l7wPfG27iVZ+c7EzXGHFZOdlanvAcHxFwH3FU2kuskXDUi7RviFGKAruRBa6/zaufK4
- olti/rMMXqwWLLWT0WLO3mRMhSSuQoIw+VVoFMmRnvzF6zdlObDhanEkQb/pJQjUAJDraU9fsmM
- y+dVJkMeg1lXJFXE/Mg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 lowpriorityscore=0 clxscore=1015 spamscore=0 adultscore=0
- priorityscore=1501 phishscore=0 bulkscore=0 impostorscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230069
+X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
+X-Virus-Status: Clean
+X-Mailman-Approved-At: Wed, 23 Dec 2026 19:50:43 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -212,38 +148,74 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_FAIL,SPF_HELO_NONE,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable MULTI_DTB_FIT and QCOM_DTB_SELECT so a single U-Boot image can
-boot both Shikra IQS and CQS variants, selecting the appropriate DTB
-at runtime based on the SMEM chip_id.
+Cool Pi CM5 GenBook enables CONFIG_CMD_USB_MASS_STORAGE=y and
+CONFIG_USB_GADGET=y, and inherits CONFIG_ROCKCHIP_COMMON_BOARD=y with
+CONFIG_ROCKCHIP_BOOT_MODE_REG=0xfd588080.  During board_late_init(),
+setup_boot_mode() in arch/arm/mach-rockchip/boot_mode.c reads that
+register and, when BOOT_UMS (0x5242c30c) is set, clears the register
+and writes "setenv preboot; ums mmc 0" into the preboot environment
+variable.
 
-Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+However, common/main.c:main_loop() only executes the preboot command
+when CONFIG_USE_PREBOOT is enabled.  Because CONFIG_USE_PREBOOT is
+currently unset in coolpi-cm5-genbook-rk3588_defconfig, main_loop()
+skips preboot and boots normally instead of entering UMS recovery mode.
+
+Enable CONFIG_USE_PREBOOT=y in coolpi-cm5-genbook-rk3588_defconfig so
+reboot-mode UMS requests execute directly in main_loop().  Keep this
+scoped to the board defconfig rather than arch/arm/mach-rockchip/Kconfig
+to follow existing Rockchip board practice and avoid implicitly turning
+on CONFIG_PREBOOT="usb start" for unrelated Rockchip boards that enable
+CONFIG_USB_KEYBOARD (see boot/Kconfig).  GenBook does not enable
+CONFIG_USB_KEYBOARD, so CONFIG_PREBOOT defaults to "" and normal boots
+are unaffected.
+
+Testing:
+- Tested on physical Cool Pi CM5 GenBook hardware running mainline
+  U-Boot v2025.04 in SPI NOR with Linux syscon-reboot-mode writing
+  BOOT_UMS (0x5242c30c) to PMU0_GRF offset 0x80 (0xfd588080).
+- Confirmed stock v2025.04 setup_boot_mode() populates preboot on
+  "systemctl --reboot-argument=ums reboot" while main_loop() skips it.
+- Bridging preboot execution via a temporary boot.scr hook confirmed
+  "ums mmc 0" exposes the 62.5 GB eMMC (0x2207:0x0010) on both USB-C
+  cable orientations (normal and reverse; reverse detected in 24 s)
+  and cleanly exits back to Linux on host eject.
+- Note: a rebuilt SPI NOR image with CONFIG_USE_PREBOOT=y has not yet
+  been flashed to /dev/mtd0 on hardware.
+
+Tool-assisted development disclosure:
+- Hardware investigation (with human physical cable testing), patch
+  drafting, and static verification: Antigravity CLI.
+- Independent cross-vendor audit: completed via OpenAI Codex
+  (gpt-6.3-astra, medium; static & privacy review PASS, 2026-12-23).
+
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- configs/qcom_shikra_defconfig | 5 +++++
- 1 file changed, 5 insertions(+)
+ configs/coolpi-cm5-genbook-rk3588_defconfig | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/configs/qcom_shikra_defconfig b/configs/qcom_shikra_defconfig
-index 7b6f6d49bad..4459b72e518 100644
---- a/configs/qcom_shikra_defconfig
-+++ b/configs/qcom_shikra_defconfig
-@@ -9,6 +9,11 @@ CONFIG_ARM=y
- 
- CONFIG_DEFAULT_DEVICE_TREE="qcom/shikra-iqs-evk"
- 
-+CONFIG_MULTI_DTB_FIT=y
-+CONFIG_OF_LIST="qcom/shikra-iqs-evk qcom/shikra-cqs-evk"
-+CONFIG_QCOM_DTB_SELECT=y
-+CONFIG_DTB_RESELECT=y
-+
- # Address where U-Boot will be loaded on this board
- CONFIG_TEXT_BASE=0x9f400000
- CONFIG_QCOM_GENERATE_MBN=y
+diff --git a/configs/coolpi-cm5-genbook-rk3588_defconfig b/configs/coolpi-cm5-genbook-rk3588_defconfig
+index 85fbde726469..9a873fc4413a 100644
+--- a/configs/coolpi-cm5-genbook-rk3588_defconfig
++++ b/configs/coolpi-cm5-genbook-rk3588_defconfig
+@@ -23,6 +23,7 @@ CONFIG_FIT_VERBOSE=y
+ CONFIG_SPL_FIT_SIGNATURE=y
+ CONFIG_SPL_LOAD_FIT=y
+ CONFIG_LEGACY_IMAGE_FORMAT=y
++CONFIG_USE_PREBOOT=y
+ CONFIG_DEFAULT_FDT_FILE="rockchip/rk3588-coolpi-cm5-genbook.dtb"
+ # CONFIG_DISPLAY_CPUINFO is not set
+ CONFIG_DISPLAY_BOARDINFO_LATE=y
+
+base-commit: ece349ade2973e220f524ce59e59711cc919263f
 -- 
-2.34.1
+2.47.0
 
