@@ -2,148 +2,127 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7772A606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 13:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DDFC606A31A
+	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 13:44:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XW6u0bPu;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=W1Ry5Qi2
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=tweASete
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id A66D160B73;
-	Wed, 23 Dec 2026 13:44:13 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3AE8D60B91;
+	Wed, 23 Dec 2026 13:44:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3KbElg55tuQw; Wed, 23 Dec 2026 13:44:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org BB2B460B74
+ id yoJeM3R8ZJug; Wed, 23 Dec 2026 13:44:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp3.osuosl.org 5F24960B83
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798033453;
-	b=FBk0nl9HK8j4J1jhTUAiBnP8sLxUuUnG5BsoXEeduXhMe37jcLblYKdt4NfCtPP26TEk
-	 bno6TLH9YmBXZRxnP6ii1Tm6+95Zsuhz14ZCt1/bzdORaNqUuXUwi+bzh3qkDrmShNau8
-	 fAjRGiYs5xbGd/q2Sk6Yqu/UI73hJMffjMqe9KhoVboM5hzmjWgn6/xOru7NUwNKOSnif
-	 3k8RxEI2mXWPHjbY8eC6Ly9UBAjk4MyIaXI195GD8603JEfxfViA6ZVW1fvSGAKAxcog7
-	 n8KFqVFg+/BR236RFUGG0jo5OI2Bbb/a0cJq8nXRZS+wBfsqRSg42O95IHpfTYnBvYw==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798033455;
+	b=j4NbN75vpSWf2Nv2hquPvAoGbIRIONLkEQJzej/qFkkG98SrmEYSs036lGAYniXCjZB9
+	 GtPefqDuClbue2KEsyUa6/yEXEMkggj95D1G+65TzuU3M+8vngQLp8VGZP9op+gPcLI1D
+	 UsieKAQkwe1pv5F/E29j3YpkCmX3IOkTTvQv9hWXBvuB1T4gLRAWO4MA0iijeW2QV8Yws
+	 FqWiRd/smsOvvKTvZOGfK4AWhLBj/VlgD5+ctR79FmduARU6wcuWKGFFVixBIHWW+xyb5
+	 iOc+c5abjKN2bq1LVDYW0prT/TpL0wf2b262l01lqPbWoogViivs8R6V4tAlekEe5gw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798033453;
+	c=relaxed/relaxed; t=1798033455;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:X-QQ-GoodBg:
+	 X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-QQ-SENDSIZE:
+	 Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=puzyxAuDp/AqfPFMTtrMFOilJR5WI23FppfdkTjbcFg=;
-	b=pIAGa+LBXftbClg9jmlFkjLQZGNyEw/7q8ByNYggz+euBVRTMMXYduE7DpcuNbpUZCCa
-	 vLSggMSl0SdYOpCl3PVt4JU9iYQRRxkVFieilzl5sHDBXSu/FSks6yZsfKEtFIZOCQP8O
-	 /i2rkSXixMQ1z7ihsceL9Ay3Y+33Wa/2/QU9egXL4azBca/bTWT11nHRUpNsNJUQvsF9I
-	 aOMFEWCUzmqjcUtCKVk+Wgr0a0NqhEFbgAVjsIQHo0oeozk3WHXGS5ZQJe4/YcRojEOXt
-	 W8OrpgvTLQXZNANdxftVox7DRg8Im38VVhV+rzUIX6j6LGS1SOU6Bc3qmDoPsQotsAA==
+	bh=HSvSBKRXsavK9wc9KjnNZ8ZaJtNkFdw3UvE82+NAe7w=;
+	b=WhN/xvgbE0s+Z6SQhT7zBzOZ7S3IZDctaTHR1GKyPGIKIDi91jKyqvC2cq3a7PjeJ7+f
+	 HWKnfqqKJyk1sfLsletnHmipxVHycbHIlqYXUptqEe9uIW4FuZShYtIroDlhfIjy9nu3J
+	 VPi9ImxWeuxA65eaSrSVosYI9OhfcowZ6/n+Y0TL+xnEA5+GFH6gG+uZlxWAtXh03k51b
+	 0wikLXa7S89TReYbmO2ydehCGiVZGsWmKKOmYCH94a9qxuDdJ9Ego9sx9XgAMuesUD0xN
+	 pjHX6GEJDyc6Pnpn/Hk3R0/AwDEUgauQY5jSiTvRaIm7Bx2ztgSMoZvlT/pYFuKzX2A==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798033452;
-	bh=puzyxAuDp/AqfPFMTtrMFOilJR5WI23FppfdkTjbcFg=;
+	d=lists.u-boot-project.org; s=default; t=1798033455;
+	bh=HSvSBKRXsavK9wc9KjnNZ8ZaJtNkFdw3UvE82+NAe7w=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=XW6u0bPusw/rNSFyRtloKKCsJo7z4RFrfWCMfMPvsr91itd3V8/+o8taDmSc3CoQm
-	 6ZP71fnhD4Vn4eBBSoWuM7+FSFw39oJYKxX+ZMYVYjRUxi4+tYR8tImx43cXEHE1jH
-	 Aoib9kS17ZbigyVBTvoIBUebpUhkMz6CfJj/cK6OcBAeycuwKDiURwMy0KG4Iyfq1B
-	 4dP7euYuk43bLBnrmzhPgZYcWLmhJsHAbyH0IsJVtoMj2t+IofQMbf8bHrIinHSiPU
-	 b3Jq5IUFBGUEFmm/T7rZyEhE2dIPCBFau8ksvu58xdFjv9CBvwueOZ12l8Z33283Bz
-	 o4pX4xLti5XWg==
+	b=tweASetezLwQVb7DTVsphPp4DYcXUZpy/GttpbJcI8kw2iM2xt0mUj3RA1louKyX+
+	 qloOed/IMrqWSgIx2KoMrGpyKAn5YdJxS2xIkpkjj9xmNhf/S8aWQYjJfaSi5P/aFX
+	 7WC9++TJGGoVGe3SRHZzPKd9IFh/xX9sJ2h/s2n8zt/XKj4vAIslVhIrY5e3dACwf8
+	 HE9gpecQHl/7Ewa1zk7tzeP/BVDnNca4yRTtR+a8PBH+PwY8558JWKPYuy0eteLwLp
+	 p5p5AVbfSjH53BCxUBojAX5PIvZ4wwRb1ImoQHH2Qss7B6nOmCuNs24/8IL2PFkuVL
+	 n4exH7Y0TAvGg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id BB2B460B74;
-	Wed, 23 Dec 2026 13:44:12 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 40FBF2F5
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:39:03 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5F24960B83;
+	Wed, 23 Dec 2026 13:44:15 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id D7C95105
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 12:17:04 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 26BE980F1C
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:39:03 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id BD2B3402F2
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 12:17:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pJNlS51CohVH for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 11:39:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.2 smtp1.osuosl.org 55C3A80F07
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::52d"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::52d; helo=mail-pg1-x52d.google.com;
- envelope-from=jjc@jclark.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=jclark-com.20260707.gappssmtp.com
- header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256
- header.s=20260707 header.b=W1Ry5Qi2
-Received: from mail-pg1-x52d.google.com (mail-pg1-x52d.google.com
- [IPv6:2607:f8b0:4864:20::52d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 55C3A80F07
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 11:39:02 +0000 (UTC)
-Received: by mail-pg1-x52d.google.com with SMTP id
- 41be03b00d2f7-ce1b6a65227so811645a12.1
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 03:39:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1798025941; x=1798630741;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=puzyxAuDp/AqfPFMTtrMFOilJR5WI23FppfdkTjbcFg=;
- b=W1Ry5Qi2gr5GhikqA7jIU/uF8cSEHiPe5pl5QNDgaJif5nMB49bgbFjbwYmkAcBo1K
- SP37y1HdgzJnvaxU8C2JnS/Sg7nEl9AtN6xN4c7w4ahohEtNW0icajIFT18zq/obSyKu
- 6tXRBvVqJF/ZyVzje+IjMol0PzNVNt9xxWOwxzbpGfBnyvMxClS07hLEiyv+YF+pCk0I
- E2+mmBf/bDJhXS1e+gdMXUX8s26dlPqcmvZNE9/T6uhXG/jK/6wkOGiHImJuGwWIMejw
- bMqk+SQjE0evf9g9/X672Y3nmdrktp3R5TaV3hZhxHfR36yQI/+tKvNOS3DojJZofOd6
- YUbg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798025941; x=1798630741;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=puzyxAuDp/AqfPFMTtrMFOilJR5WI23FppfdkTjbcFg=;
- b=WuRoaGzFSWZKCJaISuwi8XUNKhHgfQx16tcK6tbLlQakvZ6XVyYrN9PrAddpOP2Dkq
- bSJKL7htfdb1hgjcZol4s3+MBnZ/xJgM/B6G1hum4TO3BaY0stgn8ScAGhxDSDPIrqOZ
- gyQ3dhvvlKE5BwMs9aQRXuQmNzxm9GbU/lNWH9dvGrF4DYafyBCrRRR2whgL4OV1auGG
- VnydbVI3sj9Uyg/JshHB/zwkkdAsEP/h38WhDFUAOtPp2kUBIJznUcRuDL2qRRK60U4b
- PuqfChnX4Ejue1OR+HsC/iTlNHwTYWYoLGYmldDM1FMyJH/P5Zv+YAdvXgzUbTdxLUGR
- aDxw==
-X-Forwarded-Encrypted: i=1;
- AL+hErHN3D9Kx284hy29nlgxJd/GGsCSrKwbQHhS6ncwWrVdpDJmyDrwpdUv5v10au8LBXBtQl/I9hQ=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uF8LD83s6ah2bPgcL+Cy9LHoWO7wqKuKj0WsuBTIniHTIRK7p0E
- 8777I0UDLVBhFqmgi5/SzOi+Huh2jO1RGF8FdURiNvuqg1DHJAHDlfllNJZ/RAd6Mg==
-X-Gm-Gg: AZFdTZddKmZQundKr8M9nIxxUdoys8uDVoMiw7/zt8nA0i3XrRQJVNN/76LDxfKlujG
- Bpjl29fVZoeECKdmcYir55SoVJOC7wH02CdAobZUPm8mjzf1TR+3BgO6UwmHe1UQLn1aqjZtwzy
- pUoghx/l79ZQBteGPwSGv6mFqAy2gHF5N8Qa/+s3vjDnE4uSYO9lF1axq+Ih6X/qPh0w+zJjrX1
- SQLk70brDjTqGkuwx9LsC9IwmWQY/Fc6FHVV/XNamw2b4Bj1IRG0zqLzJ7phMkTiVtsUUiTkjNh
- VZjCSMRwAsUG610CmmwUi1vgAc7WiPzf4o6ygL273zHTa9gfjcyEqS6XviMuvtwP3gLYi9ZhayK
- zjINB81Zm/OFpdz2A8JtR4c+BDITtPnMRfizVF9jUT0KXax8Sp6u7YIh4OmDc9Kx7oqTugmZo5w
- vCVeAz9uWJM1v9nXf59FiUISgu00vC6U+3Za5fZF9UZdkNpWWGdvInwATxzz0oDPswCJEORN+Aj
- ARj1YeUhrXMBtQQbyMN+iZHYpam3MmaRDuEXPUK6bmzWGWFA1x6PNSS52+7GHYzOp7DqViVzyeW
- KdL6arbe8V9lqFDWIiyYb17QGa4vyX6b6fO6jbGZXDXJx3J9PvEj7j0XlmVHKeDOc7D8PK4hpG8
- 3u/MrXnitWSGoOxU98F6dXe2kW+iPlFlhgMrY4Q==
-X-Received: by 2002:a17:90b:4b89:b0:3bb:aac9:f8ad with SMTP id
- 98e67ed59e1d1-3bbbaf8e6admr4562408a91.7.1798025941262; 
- Wed, 23 Dec 2026 03:39:01 -0800 (PST)
-Received: from cantal.lan ([58.136.75.69]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bbe762eb75sm1431047a91.3.2026.12.23.03.38.59
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Wed, 23 Dec 2026 03:39:00 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Tom Rini <trini@konsulko.com>
-Cc: Padmarao Begari <padmarao.begari@amd.com>,
- Michal Simek <michal.simek@amd.com>,
- Alif Zakuan Yuslaimi <alif.zakuan.yuslaimi@altera.com>,
- u-boot@lists.u-boot-project.org
-Subject: [PATCH] spi: cadence_qspi: Do not write the PHY register without a PHY
-Date: Wed, 23 Dec 2026 18:38:57 +0700
-Message-ID: <20261223113857.2638904-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id RmGZRtNI1kg9 for <u-boot@lists.u-boot-project.org>;
+ Wed, 23 Dec 2026 12:17:02 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.2 smtp2.osuosl.org 18947402E0
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=54.204.34.129
+X-Greylist: delayed 87714 seconds by postgrey-1.37 at util1.osuosl.org;
+ Wed, 23 Dec 2026 12:16:59 UTC
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=rustsbi.com
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=54.204.34.129;
+ helo=smtpbguseast1.qq.com; envelope-from=luojia@rustsbi.com;
+ receiver=<UNKNOWN> 
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 18947402E0
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 12:16:58 +0000 (UTC)
+X-QQ-mid: esmtpgz15t1798028138t5af5eb80
+X-QQ-Originating-IP: JQly8kQRrWLVuO7jaHWjjVXBcu9mZu2IC74cNnu8teE=
+Received: from jiangzhouqi-ubuntu-4090-01.. ( [36.110.52.2])
+ by bizesmtp.qq.com (ESMTP) with 
+ id ; Wed, 23 Dec 2026 20:14:20 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 17579230162453877886
+EX-QQ-RecipientCnt: 11
+From: Zhouqi Jiang <luojia@rustsbi.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Yixun Lan <dlan@kernel.org>, Tim Ouyang <tim609@andestech.com>,
+ Leo Liang <leo.liang@sifive.com>, Yao Zi <me@ziyao.cc>,
+ Eric Chung <eric.chung@riscstar.com>,
+ Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+ Kongyang Liu <seashell11234455@gmail.com>,
+ Huan Zhou <pericycle.cc@gmail.com>, u-boot-spacemit@groups.io,
+ contact@rustsbi.com
+Subject: [PATCH v2] riscv: spacemit: k1: Use the generic cleanup_before_linux()
+Date: Wed, 23 Dec 2026 20:14:42 +0800
+Message-ID: <D2E094145C5CB5F5+20261223121442.1725277-1-luojia@rustsbi.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:rustsbi.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: ODmRr9XAsEUI4GhK5eTIHqEtU00LNdDKydPtN5tYUa2PryWMtMmLtuq+
+ nFl0lKknUgSrzqhS4X5hd/zxyAAL6OHjx4xhLJ2UCzUVGeyBocaaYS4iVIETxOYyvIQdF/Q
+ HI4EytFTIWzadcOQbGPO3ZsrSHzpKFYzEQxwhV1zdCcdGUlg0FFpreeIPtKl2y7phXzNRKo
+ pa5gMBLa/EdU/RqQyK29LSB+L75aTX8uSxcv/B9AelAdy9xwb9fn5WhFQYer4ZXfJvi4TEg
+ /G8lgDymvFAlcn6SNZUPPaXHuKkE8kRGQQMW0xsnDbv5qrKKi298+5icl1NwvkwP+A06V2m
+ wHnzfFxvc3fYuAlr3qWo+CPXjfoplN7vZZGSox0PsL9+BmUSwA2c3IQDVNMIdSY4jSY6PIm
+ xaPDT2k/gEi0TkebNEDQExyLNhzds4PgD7gBE0YIUy6U7BH6yuKSGGMY6ZMCGQEq2ahv/k9
+ qR5zCmsBpqZbAEgK3tkXuGmkuDsYqDWKu2VqJUc51/gYGmILhe75BJIFpT4gksaT1PVu7lo
+ FRPSjjljFC0Q5krW9flCGDTRe6U0oCxdtdmpbNDSSnGJG5UsJxECny1G570NYIejYSZ3JN/
+ KzZIxRcm0mO87vNCqVvHYh2shRPifDlRs15e1FOLjtp8uXoPEIquQFtRG6C+uwiAHQrbEQd
+ jynNP1KQCrFChtckzOqyOlzEliUj4QUrtTzBuY35kQDcSNTfBny0Z1Ocl+Yrt8nDiWEdmfJ
+ OXyCQ65BP8X5tUZq2p7Pqv87Ml5yEScfx4bg15iOKgXflUPCf/fy689ssY3fa9DSt2Yhsu9
+ +DRgUzHuH49Yg153xenPdjD6zIP56RQ6IVMHyuW3IUtLBN1uCQS33gfGOY3GgvO4rDF5VJE
+ 7eCJx050shCHdTykKB7P9QeS2C1UYme6yOCe/RN0AtRHm8olJyBq/WGV4plSPyB0ncqmTuW
+ n1jX7fKkWsJXTAATpwupQAhdwqgr3fVJ2b5X1eQvDhM9oH+8JJKAFiaCf6CcX832OPqw=
+X-QQ-XMRINFO: Mp0Kj//9VHAxzExpfF+O8yhSrljjwrznVg==
+X-QQ-RECHKSPAM: 0
 X-Mailman-Approved-At: Wed, 23 Dec 2026 13:44:01 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -156,93 +135,63 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Initializing the Cadence QSPI controller on Agilex 5 triggers an SError
-and resets the board. On a Terasic DE25-Nano, sf probe faults. Another
-DE25-Nano reset on every boot while U-Boot was looking for its
-environment in UBI.
+K1 overrides cleanup_before_linux() with an empty function. This
+skips the fence.i needed to fetch newly written instructions when
+go or booti reuses an address previously executed by the same hart.
 
-cadence_qspi_apb_controller_init() writes the PHY configuration
-register at offset 0xb4 to reset the PHY delay lines. The plain QSPI
-controller (cdns,qspi-nor) used on Agilex 5 has no PHY, unlike the OSPI
-controllers the driver also supports.
+Drop the override so the generic RISC-V implementation synchronizes
+instruction fetch via cache_flush().
 
-Add a CQSPI_NO_PHY quirk for cdns,qspi-nor and skip the PHY write when
-it is set.
-
-Tested on a Terasic DE25-Nano. With the fix, sf probe detects the flash
-and reading the entire flash produces the same CRC32 as Linux. Writing
-0x40000000 to 0x108d20b4 with mw.l after a successful probe reproduces
-the SError.
-
-Fixes: 9ede11a97c22 ("spi: cadence_qspi: Clean up registers in init")
-Signed-off-by: James Clark <jjc@jclark.com>
+Fixes: 1cd239f44438 ("riscv: spacemit: bananapi_f3: initial support added")
+Signed-off-by: Zhouqi Jiang <luojia@rustsbi.com>
 ---
- drivers/spi/cadence_qspi.c     | 6 +-----
- drivers/spi/cadence_qspi.h     | 5 +++++
- drivers/spi/cadence_qspi_apb.c | 5 +++--
- 3 files changed, 9 insertions(+), 7 deletions(-)
+Changes in v2:
+- Drop the K1 override in favor of the generic implementation and
+  move the test results below the commit message, as Yao Zi suggested.
+  https://lore.kernel.org/u-boot/ayrQv2-auM44kkqw@pie/
 
-diff --git a/drivers/spi/cadence_qspi.c b/drivers/spi/cadence_qspi.c
-index bb8e700..0edbe2c 100644
---- a/drivers/spi/cadence_qspi.c
-+++ b/drivers/spi/cadence_qspi.c
-@@ -27,10 +27,6 @@
- #define CQSPI_READ			2
- #define CQSPI_WRITE			3
+On a K1 MUSE Card running OpenSBI v1.9, I overwrote two instructions
+on hart 0 and called do_go_exec() in S-mode. The empty hook gave
+stale results in all 4096 trials. The generic hook gave none.
+
+After booti relocated Linux 6.6.63, I primed the entry point with
+a routine returning 85 and restored the Image header. The old code
+returned 85. With the generic hook, Linux reached /init.
+
+ arch/riscv/cpu/k1/Makefile | 1 -
+ arch/riscv/cpu/k1/cpu.c    | 9 ---------
+ 2 files changed, 10 deletions(-)
+ delete mode 100644 arch/riscv/cpu/k1/cpu.c
+
+diff --git a/arch/riscv/cpu/k1/Makefile b/arch/riscv/cpu/k1/Makefile
+index bad4f4cf4..6f523735b 100644
+--- a/arch/riscv/cpu/k1/Makefile
++++ b/arch/riscv/cpu/k1/Makefile
+@@ -3,4 +3,3 @@
+ # Copyright (c) 2024, Kongyang Liu <seashell11234455@gmail.com>
  
--/* Quirks */
--#define CQSPI_DISABLE_STIG_MODE		BIT(0)
--#define CQSPI_DMA_MODE			BIT(1)
+ obj-y += dram.o
+-obj-y += cpu.o
+diff --git a/arch/riscv/cpu/k1/cpu.c b/arch/riscv/cpu/k1/cpu.c
+deleted file mode 100644
+index 41a4a1b95..000000000
+--- a/arch/riscv/cpu/k1/cpu.c
++++ /dev/null
+@@ -1,9 +0,0 @@
+-// SPDX-License-Identifier: GPL-2.0-or-later
+-/*
+- * Copyright (c) 2024, Kongyang Liu <seashell11234455@gmail.com>
+- */
 -
- #define CQSPI_RESET_DELAY_US		10
- 
- __weak int cadence_qspi_apb_dma_read(struct cadence_spi_priv *priv,
-@@ -483,7 +479,7 @@ static const struct dm_spi_ops cadence_spi_ops = {
- };
- 
- static const struct cqspi_driver_platdata cdns_qspi = {
--	.quirks = CQSPI_DISABLE_STIG_MODE,
-+	.quirks = CQSPI_DISABLE_STIG_MODE | CQSPI_NO_PHY,
- };
- 
- static const struct cqspi_driver_platdata cdns_xilinx_qspi = {
-diff --git a/drivers/spi/cadence_qspi.h b/drivers/spi/cadence_qspi.h
-index 80f520b..18d1466 100644
---- a/drivers/spi/cadence_qspi.h
-+++ b/drivers/spi/cadence_qspi.h
-@@ -11,6 +11,11 @@
- #include <linux/mtd/spi-nor.h>
- #include <spi-mem.h>
- 
-+/* Quirks */
-+#define CQSPI_DISABLE_STIG_MODE		BIT(0)
-+#define CQSPI_DMA_MODE			BIT(1)
-+#define CQSPI_NO_PHY			BIT(2)
-+
- #define CQSPI_IS_ADDR(cmd_len)		(cmd_len > 1 ? 1 : 0)
- 
- #define CQSPI_NO_DECODER_MAX_CS		4
-diff --git a/drivers/spi/cadence_qspi_apb.c b/drivers/spi/cadence_qspi_apb.c
-index 2cf8cb0..6b97341 100644
---- a/drivers/spi/cadence_qspi_apb.c
-+++ b/drivers/spi/cadence_qspi_apb.c
-@@ -348,8 +348,9 @@ void cadence_qspi_apb_controller_init(struct cadence_spi_priv *priv)
- 	writel(0, priv->regbase + CQSPI_REG_RD_INSTR);
- 
- 	/* Reset the PHY delay lines */
--	writel(CQSPI_REG_PHY_CONFIG_RESET_FLD_MASK,
--	       priv->regbase + CQSPI_REG_PHY_CONFIG);
-+	if (!(priv->quirks & CQSPI_NO_PHY))
-+		writel(CQSPI_REG_PHY_CONFIG_RESET_FLD_MASK,
-+		       priv->regbase + CQSPI_REG_PHY_CONFIG);
- 
- 	/* Disable the DQS and clear the read capture delay */
- 	reg = readl(priv->regbase + CQSPI_REG_RD_DATA_CAPTURE);
+-int cleanup_before_linux(void)
+-{
+-	return 0;
+-}
 -- 
-2.56.1
+2.43.0
 
