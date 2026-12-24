@@ -1,29 +1,29 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4FE7606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A968D606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ynGb8D4o;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=t1HKc9CI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=epqapurS;
+	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=nTkr7cT5
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id C47BA8124F;
-	Thu, 24 Dec 2026 12:10:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7319160D64;
+	Thu, 24 Dec 2026 12:10:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id kdvJifPNd4zE; Thu, 24 Dec 2026 12:10:45 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org A435C8123E
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114245;
-	b=MHVUrlwZPuIuAmb9jt8mOYpyAkzoouUlzfSmtd1AgBRS5q3NH+8UCz46UrHf7Xfjx9Pi
-	 riF8KPMQSY40JFX9sWisk7AfjqS/Bv6IsTC/nTiQRpvdOqJKIKTiYvMA3fTfoPB7bLVx0
-	 Tms04qh2DhWIC8i5tPF/QWmarwQrEqSKBxPMIdABfWvBVtkIIQshTyDmozLNaUPL2bGCr
-	 S3UIG7qh/d+nc4GQhWETeNJgonyIq+1+gJTtxNlKOgZuim9EngRKrRrtX4MC9rr2UAfZB
-	 Wwqt7iquRjnX03e2l1EPyWKU2JJaY82F6DH+aEfZtjUP/1f0K5by5xub/I4/zPNat7Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Fhusd-xZc6Du; Thu, 24 Dec 2026 12:10:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1F35E60D84
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114247;
+	b=eRxI9ijgzNuHlxp77sATJ2eI9xQMj1noTn5bTbem5Hqu1pBhy1R8ob67Ll1GCN/g5nQg
+	 jLCOdnL1vmsg60adl8TZ4XpbUXdg1gGqgxP/W0vc6VjUi1oofzMBbcd30Vz752udWSXPq
+	 4T2Lz9WtmJw3kD8XglZ8yYe2N2jizuM8ttIBkkRTYAxMiVOlBpnXbmwXCHAQ6+edQyOyS
+	 oEejJbH0v3xAbtJOhE2fdTASZ7dUBsV5arrpJV5lHj90qrtWOj3S18JmXBy+Z9nZV4/vy
+	 Wi9VSU7o185URIdfwFIqXvIDgACQ0H9SCHe3RvS7qPF2jvRHJQ6eF3gkzgUfId203Jg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798114245;
+	c=relaxed/relaxed; t=1798114247;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,108 +33,108 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=W68qdna5StKSzAbxzgXAKI6WH/e8k3QX6pf0i8jpQkQ=;
-	b=iaQKu8qrRFH3EA2MPk8bBjoKH5fSBlfAEv9Hy7DkwZTuAbapGCHsZuo96c33Fj7gHxeQ
-	 rDDNCFU273VHa6MSQ3bAe9yexGnp8vMHwx3cSjoNLC5kPT7U0+z926y3jHfFgZuBuJebW
-	 zAMwpKK0eCGx1u4Xj1/m8AihDGGr2YCrHdOsh5OWX0dhaYUJoT9GfhFehdnjMzPQfUYig
-	 ZmvMGPE1+i2F1VSpgBs+U8uFof7bcIbnDNNPqcnO5NUDaDVjJRE6VDisEb6+DRsmKDG1E
-	 mTrUzARqIafjTYRixv60Rs1taFfAolq4x9qZGeYvGL6aYJRR7yhIueHoCZe/y+8F/4w==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
+	b=iU3qFs0qvWYqxd3+3zndm/fuHwCavvIOtbilO6QQGKImbVo+Up+w9n0xZzdKfFbeX6D4
+	 SO4kdEFFWIjmaVqZCHb864WqZrFNSnMdolgkG8Hyn/1sfL5eKAAiHNaa0vnDdFInJ3/EG
+	 6TQ6+n306PKBW/ACHX3rpAnOZ4iKzz6jNY407dwVgAjknuOvQ0wYt9YtIFNVWN8aI+qNm
+	 c7U3JhkqvwrN8W5u0WgPOjrUTJ1zbOJez+7iA13HFJYrQp9jhw8OVQGjgMhIL+cP9WFTa
+	 zSN6eDYfuKkMz88/FlUnlV0POCZPun1+QuYVerO8fz4Kinb7jALTYkCsQA2pr+GfABA==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798114245;
-	bh=W68qdna5StKSzAbxzgXAKI6WH/e8k3QX6pf0i8jpQkQ=;
+	d=lists.u-boot-project.org; s=default; t=1798114247;
+	bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ynGb8D4o/TmUuN3ea/uZ9NSgb642eujxcW9sUpKlanBVf2hyseNSZnB8GRxidt26c
-	 UgBHLWSyiCNQe+ZpZdNZWjkUcGWeEKd11JHBx2EQ9v6RjzMNtjaoRNMx7Ct/WttNIa
-	 621SlMXY6oCrEYH89J/NKK501XjObKuDh5ZtG7wyCY+VSyg222Jehq8+Ecw4l5ZkPA
-	 CED+eC7En6tUW3RrD8kVPPg/osTyXJ9ZDLJKTSamC6NiuTPRR2ESMVRwc4sdiLH3u1
-	 hx4bvBZkLEPhzw2tShG7qLCKNaLRxBpFT0JVw3hImuMkoYRnr5b3uQi77douibV7or
-	 17Protl9OAnSA==
+	b=epqapurSawn/1NNhvgeswi4UMYfSS22sfKAJr8WZfIYlExGTRwHTrzEVDQWY3zHbG
+	 Ff/9Plts5b23t0N/sLFzY4XwNKh4miDq8ib2+t1yVTG54r1cTVv/lXj+/0szs+wugc
+	 Xr+5NtRupMba3pKoesj9vpfrGRj5ksxJXgd1/kbunnrP/L3TB9Hw1UxLUEtlG4JQ25
+	 NMDJXjUMZDHjnYcLQS2yYw2MtwgsXmXshH49grTfffP0I5vFeKEyZq/hjM460YKUqW
+	 zg+ezQPuhrU48HX4YWOTEy1ERVctzMjZK53DsAHDBZIZTn5NTvjPIPZ07hjwalOwFN
+	 xYQhmPiFtElXQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id A435C8123E;
-	Thu, 24 Dec 2026 12:10:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 1F35E60D84;
+	Thu, 24 Dec 2026 12:10:47 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 11A89DA4
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:26 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 285BE389
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id E8DED405C5
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 17B104008F
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id T7i-SkWKlNGr for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 12:10:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org EF9764008F
+ id qTjtxFCNX93Q for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 653004042B
 Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::42a"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::42a; helo=mail-wr1-x42a.google.com;
+ client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
  envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=sartura.hr
 Authentication-Results: smtp2.osuosl.org;
  dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr
- header.a=rsa-sha256 header.s=sartura header.b=t1HKc9CI
-Received: from mail-wr1-x42a.google.com (mail-wr1-x42a.google.com
- [IPv6:2a00:1450:4864:20::42a])
- by smtp2.osuosl.org (Postfix) with ESMTPS id EF9764008F
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:23 +0000 (UTC)
-Received: by mail-wr1-x42a.google.com with SMTP id
- ffacd0b85a97d-4f154008758so98606f8f.0
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:23 -0800 (PST)
+ header.a=rsa-sha256 header.s=sartura header.b=nTkr7cT5
+Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
+ [IPv6:2a00:1450:4864:20::32f])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 653004042B
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+Received: by mail-wm1-x32f.google.com with SMTP id
+ 5b1f17b1804b1-4bdb7bf1054so19611535e9.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sartura.hr; s=sartura; t=1798114222; x=1798719022;
+ d=sartura.hr; s=sartura; t=1798114223; x=1798719023;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=W68qdna5StKSzAbxzgXAKI6WH/e8k3QX6pf0i8jpQkQ=;
- b=t1HKc9CILrk1ALGkZO3Uij7IsKbRqtxUhKSoq+aNTo6AI26j+UJpmlVAf75b5oBE1V
- 4bB460JzlP01UNELR7mOfdb+haMPoNJFarCE4Rsi+BhXwB5mBbCYzhHg2IGssuxj5OBq
- jhl/NEgdXLyjHYNF6MsgFEcXXYZIKV/tGjOa154HXsmSQpz0eD7ByiR9+D4tKCiQdhpw
- 0Z1xeIJs4T7WTVD7TK9We9dQQ1KiVqdfIMsNP0dzOcuuLWiX8HoWDgitHbQlRzJMPJXz
- hrh3hqNptRtA+RHKS40q0Qwtej2bFIv88tUkZa0BkhET8JpiudBE4LhgN+YbXQ+CPaRo
- Yk+g==
+ bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
+ b=nTkr7cT53Xycei63te3bqqcyq4b1JvgpNnvC5jSlfhjwdjoJFYkkNlkchqBCgnNd9U
+ 1lKPptAI9jZRtgbNrQV7Luy/OZhpsc0I46zSWkMN+MuQy1kFERLXtDGCgT8jmen9ZjXp
+ AKEVNlTiTIor55DmCKRiqdBlRiXzwPdhtQ2Pd+eyZsls7LJSwmvEvrbF63iMgLQEErir
+ XUmcoIH8YXHhpOv1eAvpMJWnk/9aPqowOmRcYdC2S42JUIZcPf2v7elFudfXLNVVKiPs
+ 7DucqSmUXbI2plzd58VluWIshQejZpDqzvNrY5zNtuVZxQ0yOrnDmSLAy/cEE+xdslyX
+ S3NA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798114222; x=1798719022;
+ d=1e100.net; s=20260707; t=1798114223; x=1798719023;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=W68qdna5StKSzAbxzgXAKI6WH/e8k3QX6pf0i8jpQkQ=;
- b=ufEsporMSgxrOgJ2UXhJfPM71xFVn15a6m3S6lnAaORtmQgJw/YbzJ5+oyNuMW90g0
- AQztf3Ux4Lo4nEr1AovAqgrp+jaz3vCV1MpbsE2HNOv32F70FEydHmFaUa6pQFixiX1j
- xFjRs2wRWvUf1CxUIDDbKK2dUnWEd1uAMj5pNUqFBA6Lyitlb3RnfltQqWHVAE8SoAYr
- egnobk/h/XsnmWnvX9bOqUWXcU2qQmHwX5KWK1D6MV7Ub2yyyM76qkA5pKCwRTUayspC
- SEOuwvVaJFlk9qwkq+FrNwaY60lxhLkyQAPKV5UAh/6iqRh8qE+RT04tkUEVEYAhShzl
- YVkw==
+ bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
+ b=CHtWrGsvgLYzai01Sz6wzXbLxLiSA4M0+uisoUiy8zpLUBA1t/aIvKQtUl+a3PoSkj
+ 0AuOw0d+XHpphUspUumbbuqTi2DzX4I3FuEg9b8Umow7xBegQP5mQPoandd93pcwgB3k
+ RBjPhQPr8rlMMg7WBQCeTvU/dNeWxJ9RrNWZTL/SVWZeb8LzReRnpl4dwUdIv/CjL3oF
+ fmNoWn/hrbktmaUg0KgmgtlzMpUj8QWjPSZAKd3tDNOtUKFxC0RVCuq5oIY2zkZ2Q4WS
+ YQ4e+IJjMevRi4vNXKArCuYUt8OvyqmXHc+VN1Tvt3GcBhHdC6t8llyNoZTlQ3+IX4hh
+ UQyw==
 X-Forwarded-Encrypted: i=1;
- AL+hErEI7Z7woyuSydz2eT26FliX7SOj3nI7DEGZWdYysW7K3ymcablRAJOPHmivEE1fBkkHgXfaPOw=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uH+QtuV8bZvj/WDSh8ZrKKvT3oPA9rGtP4BCQy0eGP0UraNZ3Cc
- 7T8E5ba6MbMEm4KCs6YdpC5R7heKblQhLoWHvr+3p64Hc8k7XR9nop/mDCWRr+XMhUA=
-X-Gm-Gg: AZFdTZcPwnwRIEu/l3InTnaEodE/VAY6GsZL4wE4PhCYv3EZNwo3hSKjb9W0/xHmz0O
- +h8qTRy69L+pVgh1chUGqL5YP/dEJd82QVO9Vxr7F1PhhlRyLBFFPtTmNOeeUA4FS/wYN/3/Uys
- dw531bsYh9xNWK17aTD3QqnhIawWCbI2LTrqabriyn62942rfjDeJusiPj4p41YcwFX/tz4Wg/5
- am5w6rEa7J5PVVsgJ1iA2Kl482QX6gPwiXu/nKpmso0euAevXZ2xo1KUkqc74XJ82YP6/rR8v0r
- gi66fh43JICepjH/aNn6UPXNvDawQVlukPDraaTNOTkrQMlO2VC5i6c5eQXJuLYYY3w4FMlkoAM
- 9nDSjOVjtCGsg9qdtNOpmKOjS2o7YRP5yojOqVxWx5lGqtIKX5YBWZi9aTJ7IjDeGW7M+pcKsS1
- HToQLqSyXQvQoDL6g5EPEpgqw0DBAn/DU6dNMpoUgE5jbA2iCOc49xwO4ispgREx8qEhEF5n6nx
- OYpkTbMoXKq43FaUERUW9QRUW9QyF/IWkDKjAdmqu2rBHSbFgDxPzh18LTsZvKl/u8gCN9O54cH
- oVSbL8HTjFqZi0eWffMFIcHUB0KFSrcF0NIy08sc5AcIQiXPvHHWGFJqF9/3oDDLdDJk9wh4cxk
- B0lCS2UKpMg2ZCSQaqK6uA6tkE9QMghJ8P9bX8hELJw9XyRNCFIzIMTSBhiuYwD68k8Bc/cHV2H
- DUu7BO8PJwOlFYXF3ZxnuE9XhhPwzcg8IMhBF1T9aP378j0yIKVM72dE+K2iXC
-X-Received: by 2002:a05:6000:2904:b0:4e7:6093:3f33 with SMTP id
- ffacd0b85a97d-4effb7ab4cdmr15227414f8f.8.1798114221548; 
- Thu, 24 Dec 2026 04:10:21 -0800 (PST)
+ AL+hErH5M/iVCotGWqUFMwxXCBu35rahjXQPKq6PghQtPSEeUNsB9tUe8ZWTG51h4Gf1ST2TQPnSdv8=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uE1Cj269KOf0rUzmZWI1G7sxyBhOwl+CcFY6C7Gvr36aBTYmtyn
+ tGo+h7nyK+tcE0qfs+epsl/xHdwqjh4oU/yLWJOlWyD28AYYOatOPi5LVaYHCi4BJmk=
+X-Gm-Gg: AZFdTZfjWTZl6V8BahFzR20yfdU/A9+ByaE4H6ckoFe1tzKVkwa0seMK+3t9RY9gd50
+ 7WsXsRq5a7UCTRI0Xl6XJxGBtsx7tWfxnuRTtj9clpK4yOx6Ofpo/hfkr3kZSAWyJVVdmGzGLOT
+ SVAAAK+9tk2svu7NBLWtyU49OZRebCF71syAuJCKnYZuQ+NLxlm6gVXXrRFzvsBZ4sOhTPLF0LI
+ sszaqzQ7QMUdUBcxXtT021pisjOd/JW6skyuNP1KYzIB1CvsnjgzZnrDTTWBB1QZ62JD5yQPJTR
+ cSODuANQZCspZRAE2Ak156iJjyUIj7nslpLAOwT9SCskd4oEreuKOkNd2BYw1ScpWVl8S8MO8R/
+ ef7vZW3nlA6JUCqLVAP1O/RcNc8MUXReA928uNk+bXcDk6swL8+7D/flwcI72fyHoxCWjrJk03X
+ yfcVjPwHrp1v6mv9DZjmUZL8XIWEU0pDsOHnTaF1duZY3nPJ6z3CQfpCx5stWERRn/Gyl1h39ai
+ 5YfBIAxxUJUEXkEWTuLuzEybNut03L4MS93o/bT9SRX1wgkpwfvz92rWZx8RwuJeDq2f6ryIG23
+ vrf0Lnw6h865GyKlMj2bqvklpYPnCS1T2MZQEW7c1lILIxdRgDcUGdCmKPdVhzxJ4a+1INo44rz
+ 9tpqLaMToc3mnYrfFfrxq/7oVbP17T7tncxhERYl04mJeRPAhEtqv9uYY5IVBXLItBsfCAiB6Ij
+ dqvfO561PcGrLsSQACSaNi8JSMmJ6b/vKQttU0i6upwxAKslQ+J0H0rtKiwhIx
+X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id
+ 5b1f17b1804b1-4bdd16d74d2mr148246405e9.1.1798114223539; 
+ Thu, 24 Dec 2026 04:10:23 -0800 (PST)
 Received: from threadripper-fedora-workstation
  (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.20
+ ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.22
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 04:10:21 -0800 (PST)
+ Thu, 24 Dec 2026 04:10:23 -0800 (PST)
 From: Robert Marko <robert.marko@sartura.hr>
 To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
  hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com,
@@ -143,9 +143,9 @@ To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
  claudiu.beznea@tuxon.dev
 Cc: luka.perkov@sartura.hr,
 	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 11/13] gpio: Add Microchip LAN969x SGPIO support
-Date: Thu, 24 Dec 2026 13:08:34 +0100
-Message-ID: <20261224121002.254921-12-robert.marko@sartura.hr>
+Subject: [PATCH v3 13/13] ARM: microchipsw: add EV23X71A board support
+Date: Thu, 24 Dec 2026 13:08:36 +0100
+Message-ID: <20261224121002.254921-14-robert.marko@sartura.hr>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224121002.254921-1-robert.marko@sartura.hr>
 References: <20261224121002.254921-1-robert.marko@sartura.hr>
@@ -168,332 +168,334 @@ X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a GPIO driver for the LAN969x serial GPIO controller. Bind its
-input and output banks from the device tree and translate port and bit
-GPIO specifiers to bank offsets.
+Add the EV23X71A reference board code and defconfig for booting
+U-Boot under TF-A with the upstream device tree.
 
-Configure the scan clock and enabled ports from the device tree. Use a
-single-shot update when changing outputs so GPIO-controlled I2C mux
-selections take effect immediately.
+Describe the SDMMC controllers in the LAN969x U-Boot include and
+enable the onboard eMMC and QSPI flash in the EV23X71A include.
 
 Signed-off-by: Robert Marko <robert.marko@sartura.hr>
 ---
 
 Changes in v3:
-- Align wrapped function parameters.
+- Split the board code, U-Boot device tree includes and defconfig
+  out of the v2 LAN969x architecture patch. Keep the upstream
+  device tree and leave networking disabled in this series.
+- Add SPDX tags to the device tree includes and tidy the board code.
 
 Changes in v2:
-- New patch. Add the LAN969x serial GPIO input and output banks and
-  update outputs immediately for GPIO-controlled I2C muxes.
+- Use the upstream SoC and board device trees. Keep the missing
+  SDMMC nodes and the U-Boot board settings in the local includes.
+- Fill gd->dram[] using the current DRAM bank interface.
+- Enable lwIP, SGPIO and the GPIO I2C mux in the EV23X71A defconfig.
+- Enable PHY_SMSC for the upstream LAN8841 driver.
 
- drivers/gpio/Kconfig           |   8 +
- drivers/gpio/Makefile          |   1 +
- drivers/gpio/microchip_sgpio.c | 265 +++++++++++++++++++++++++++++++++
- 3 files changed, 274 insertions(+)
- create mode 100644 drivers/gpio/microchip_sgpio.c
+ arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi |  28 ++++++
+ arch/arm/dts/lan969x-u-boot.dtsi          |  27 +++++
+ arch/arm/mach-microchipsw/Kconfig         |  11 +++
+ board/microchip/lan969x/Makefile          |   3 +
+ board/microchip/lan969x/lan969x.c         | 114 ++++++++++++++++++++++
+ configs/microchip_ev23x71a_defconfig      |  71 ++++++++++++++
+ 6 files changed, 254 insertions(+)
+ create mode 100644 arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
+ create mode 100644 arch/arm/dts/lan969x-u-boot.dtsi
+ create mode 100644 board/microchip/lan969x/Makefile
+ create mode 100644 board/microchip/lan969x/lan969x.c
+ create mode 100644 configs/microchip_ev23x71a_defconfig
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 7f12e39dad8..391f3d0da9c 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -331,6 +331,14 @@ config MSCC_SGPIO
- 	  SIO controller is to connect control signals from SFP
- 	  modules and to act as an LED controller.
- 
-+config MICROCHIP_SGPIO
-+	bool "Microchip LAN969x serial GPIO driver"
-+	depends on DM_GPIO && ARCH_MICROCHIPSW
-+	select CLK
-+	help
-+	  Support the input and output SGPIO banks on LAN969x switches.
-+	  These GPIOs are used for I2C mux selection and board signals.
-+
- config MSM_GPIO
- 	bool "Qualcomm GPIO driver"
- 	depends on DM_GPIO && ARCH_SNAPDRAGON
-diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
-index 020e23c7252..45dbbc9bf67 100644
---- a/drivers/gpio/Makefile
-+++ b/drivers/gpio/Makefile
-@@ -70,6 +70,7 @@ obj-$(CONFIG_$(PHASE_)SPACEMIT_GPIO)	+= spacemit_gpio.o
- obj-$(CONFIG_MT7620_GPIO)	+= mt7620_gpio.o
- obj-$(CONFIG_MT7621_GPIO)	+= mt7621_gpio.o
- obj-$(CONFIG_MSCC_SGPIO)	+= mscc_sgpio.o
-+obj-$(CONFIG_MICROCHIP_SGPIO)	+= microchip_sgpio.o
- obj-$(CONFIG_NX_GPIO)		+= nx_gpio.o
- obj-$(CONFIG_SIFIVE_GPIO)	+= sifive-gpio.o
- obj-$(CONFIG_NOMADIK_GPIO)	+= nmk_gpio.o
-diff --git a/drivers/gpio/microchip_sgpio.c b/drivers/gpio/microchip_sgpio.c
+diff --git a/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi b/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
 new file mode 100644
-index 00000000000..fa8e9612e33
+index 00000000000..6e369ea899e
 --- /dev/null
-+++ b/drivers/gpio/microchip_sgpio.c
-@@ -0,0 +1,265 @@
++++ b/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
+@@ -0,0 +1,28 @@
 +// SPDX-License-Identifier: GPL-2.0+
-+/* Microchip LAN969x serial GPIO controller */
 +
-+#include <asm/gpio.h>
++#include "lan969x-u-boot.dtsi"
++
++&qspi0 {
++	status = "okay";
++
++	flash@0 {
++		compatible = "jedec,spi-nor";
++		reg = <0>;
++		spi-max-frequency = <100000000>;
++		spi-tx-bus-width = <1>;
++		spi-rx-bus-width = <4>;
++		m25p,fast-read;
++	};
++};
++
++&sdmmc0 {
++	pinctrl-0 = <&emmc_sd_pins>;
++	pinctrl-names = "default";
++	bus-width = <8>;
++	mmc-ddr-1_8v;
++	non-removable;
++	no-sd;
++	no-sdio;
++	disable-wp;
++	status = "okay";
++};
+diff --git a/arch/arm/dts/lan969x-u-boot.dtsi b/arch/arm/dts/lan969x-u-boot.dtsi
+new file mode 100644
+index 00000000000..1a8c97d7240
+--- /dev/null
++++ b/arch/arm/dts/lan969x-u-boot.dtsi
+@@ -0,0 +1,27 @@
++// SPDX-License-Identifier: GPL-2.0+
++
++&axi {
++	sdmmc0: mmc@e0830000 {
++		compatible = "microchip,lan9691-sdhci",
++			     "microchip,sam9x60-sdhci";
++		reg = <0xe0830000 0x300>;
++		interrupts = <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC0>;
++		clock-names = "hclock", "multclk";
++		assigned-clocks = <&clks GCK_ID_SDMMC0>;
++		assigned-clock-rates = <100000000>;
++		status = "disabled";
++	};
++
++	sdmmc1: mmc@e0838000 {
++		compatible = "microchip,lan9691-sdhci",
++			     "microchip,sam9x60-sdhci";
++		reg = <0xe0838000 0x300>;
++		interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
++		clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC1>;
++		clock-names = "hclock", "multclk";
++		assigned-clocks = <&clks GCK_ID_SDMMC1>;
++		assigned-clock-rates = <50000000>;
++		status = "disabled";
++	};
++};
+diff --git a/arch/arm/mach-microchipsw/Kconfig b/arch/arm/mach-microchipsw/Kconfig
+index c759b0cbd7c..27611a8db2b 100644
+--- a/arch/arm/mach-microchipsw/Kconfig
++++ b/arch/arm/mach-microchipsw/Kconfig
+@@ -25,4 +25,15 @@ config TARGET_LAN969X
+ 
+ endchoice
+ 
++config SYS_BOARD
++	string "Board name"
++	default "lan969x" if TARGET_LAN969X
++	default ""
++	help
++	  Select the board directory used to build the platform support.
++	  The LAN969x target defaults to the shared LAN969x board code.
++
++config SYS_CONFIG_NAME
++	default "lan969x" if TARGET_LAN969X
++
+ endif
+diff --git a/board/microchip/lan969x/Makefile b/board/microchip/lan969x/Makefile
+new file mode 100644
+index 00000000000..97e3de097b4
+--- /dev/null
++++ b/board/microchip/lan969x/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0+
++
++obj-y	:= lan969x.o
+diff --git a/board/microchip/lan969x/lan969x.c b/board/microchip/lan969x/lan969x.c
+new file mode 100644
+index 00000000000..509b3370592
+--- /dev/null
++++ b/board/microchip/lan969x/lan969x.c
+@@ -0,0 +1,114 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright (C) 2022 Microchip Technology Inc. and its subsidiaries.
++ */
++
 +#include <asm/io.h>
-+#include <clk.h>
-+#include <dm.h>
-+#include <dm/device_compat.h>
-+#include <linux/bitops.h>
-+#include <linux/err.h>
-+#include <linux/iopoll.h>
-+#include <linux/libfdt.h>
++#include <asm/armv8/cpu.h>
++#include <asm/armv8/mmu.h>
++#include <dm/uclass.h>
++#include <dm/uclass-internal.h>
++#include <linux/sizes.h>
++#include <asm/global_data.h>
++#include <env.h>
++#include <env_internal.h>
 +
-+#define SGPIO_PORTS		32
-+#define SGPIO_BITS_PER_PORT	4
++#include <asm/arch/soc.h>
 +
-+#define SGPIO_INPUT_DATA(bit)	(0x00 + (bit) * 4)
-+#define SGPIO_SIO_CONFIG	0x10
-+#define SGPIO_SIO_CLOCK		0x14
-+#define SGPIO_PORT_CONFIG(port)	(0x18 + (port) * 4)
-+#define SGPIO_PORT_ENABLE	0x98
++DECLARE_GLOBAL_DATA_PTR;
 +
-+#define SGPIO_AUTO_REPEAT	BIT(6)
-+#define SGPIO_SINGLE_SHOT	BIT(7)
-+#define SGPIO_PORT_WIDTH	GENMASK(4, 3)
-+#define SGPIO_CLOCK_DIV		GENMASK(19, 8)
-+#define SGPIO_SOURCE_SHIFT(bit)	(12 + 3 * (bit))
-+
-+struct microchip_sgpio_priv {
-+	void __iomem *regs;
-+	u32 ports;
-+	u32 bits_per_port;
-+};
-+
-+static int microchip_sgpio_port_bit(struct udevice *dev, unsigned int offset,
-+				    u32 *port, u32 *bit)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev_get_parent(dev));
-+
-+	*port = offset / priv->bits_per_port;
-+	*bit = offset % priv->bits_per_port;
-+	if (*port >= SGPIO_PORTS || !(priv->ports & BIT(*port)))
-+		return -EINVAL;
-+
-+	return 0;
-+}
-+
-+static int microchip_sgpio_xlate(struct udevice *dev, struct gpio_desc *desc,
-+				 struct ofnode_phandle_args *args)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev_get_parent(dev));
-+	u32 port, bit;
-+
-+	if (args->args_count != 3)
-+		return -EINVAL;
-+
-+	port = args->args[0];
-+	bit = args->args[1];
-+	if (port >= SGPIO_PORTS || bit >= priv->bits_per_port ||
-+	    !(priv->ports & BIT(port)))
-+		return -EINVAL;
-+
-+	desc->offset = port * priv->bits_per_port + bit;
-+	desc->flags = gpio_flags_xlate(args->args[2]);
-+
-+	return 0;
-+}
-+
-+static int microchip_sgpio_request(struct udevice *dev, unsigned int offset,
-+				   const char *label)
-+{
-+	u32 port, bit;
-+
-+	return microchip_sgpio_port_bit(dev, offset, &port, &bit);
-+}
-+
-+static int microchip_sgpio_set_output(struct udevice *dev,
-+				      unsigned int offset, int value)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev_get_parent(dev));
-+	void __iomem *config = priv->regs + SGPIO_SIO_CONFIG;
-+	u32 port, bit, mask, old, val;
-+	int ret;
-+
-+	if (dev_read_u32_default(dev, "reg", 0) != 1)
-+		return -EINVAL;
-+	ret = microchip_sgpio_port_bit(dev, offset, &port, &bit);
-+	if (ret)
-+		return ret;
-+
-+	mask = BIT(SGPIO_SOURCE_SHIFT(bit));
-+	old = readl(priv->regs + SGPIO_PORT_CONFIG(port));
-+	val = (old & ~mask) | (value ? mask : 0);
-+	if (val == old)
-+		return 0;
-+	writel(val, priv->regs + SGPIO_PORT_CONFIG(port));
-+
-+	/* Push the new value immediately rather than waiting for the next scan. */
-+	val = readl(config);
-+	writel((val & ~SGPIO_AUTO_REPEAT) | SGPIO_SINGLE_SHOT, config);
-+	ret = readl_poll_timeout(config, old, !(old & SGPIO_SINGLE_SHOT),
-+				 60000);
-+	writel(readl(config) | SGPIO_AUTO_REPEAT, config);
-+
-+	return ret;
-+}
-+
-+static int microchip_sgpio_direction_input(struct udevice *dev,
-+					   unsigned int offset)
-+{
-+	return dev_read_u32_default(dev, "reg", 0) == 0 ? 0 : -EINVAL;
-+}
-+
-+static int microchip_sgpio_direction_output(struct udevice *dev,
-+					    unsigned int offset, int value)
-+{
-+	return microchip_sgpio_set_output(dev, offset, value);
-+}
-+
-+static int microchip_sgpio_get_value(struct udevice *dev, unsigned int offset)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev_get_parent(dev));
-+	u32 port, bit, val;
-+	int ret;
-+
-+	ret = microchip_sgpio_port_bit(dev, offset, &port, &bit);
-+	if (ret)
-+		return ret;
-+
-+	if (dev_read_u32_default(dev, "reg", 0) == 0)
-+		val = readl(priv->regs + SGPIO_INPUT_DATA(bit)) & BIT(port);
-+	else
-+		val = readl(priv->regs + SGPIO_PORT_CONFIG(port)) &
-+		      BIT(SGPIO_SOURCE_SHIFT(bit));
-+
-+	return !!val;
-+}
-+
-+static int microchip_sgpio_set_value(struct udevice *dev, unsigned int offset,
-+				     int value)
-+{
-+	return microchip_sgpio_set_output(dev, offset, value);
-+}
-+
-+static int microchip_sgpio_get_function(struct udevice *dev,
-+					unsigned int offset)
-+{
-+	return dev_read_u32_default(dev, "reg", 0) == 0 ?
-+		GPIOF_INPUT : GPIOF_OUTPUT;
-+}
-+
-+static const struct dm_gpio_ops microchip_sgpio_ops = {
-+	.request = microchip_sgpio_request,
-+	.xlate = microchip_sgpio_xlate,
-+	.direction_input = microchip_sgpio_direction_input,
-+	.direction_output = microchip_sgpio_direction_output,
-+	.get_value = microchip_sgpio_get_value,
-+	.set_value = microchip_sgpio_set_value,
-+	.get_function = microchip_sgpio_get_function,
-+};
-+
-+static int microchip_sgpio_bank_probe(struct udevice *dev)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev_get_parent(dev));
-+	struct gpio_dev_priv *uc_priv = dev_get_uclass_priv(dev);
-+	u32 bank = dev_read_u32_default(dev, "reg", 2);
-+	u32 count = dev_read_u32_default(dev, "ngpios", 0);
-+
-+	if (bank > 1 || !count || count > SGPIO_PORTS * priv->bits_per_port)
-+		return -EINVAL;
-+
-+	uc_priv->gpio_count = count;
-+	uc_priv->bank_name = bank ? "sgpio-out" : "sgpio-in";
-+
-+	return 0;
-+}
-+
-+static int microchip_sgpio_probe(struct udevice *dev)
-+{
-+	struct microchip_sgpio_priv *priv = dev_get_priv(dev);
-+	const fdt32_t *ranges;
-+	struct clk clk;
-+	ulong rate;
-+	u32 freq, count, config, div;
-+	int len, i, port, ret;
-+
-+	priv->regs = dev_read_addr_ptr(dev);
-+	if (!priv->regs)
-+		return -EINVAL;
-+
-+	ranges = dev_read_prop(dev, "microchip,sgpio-port-ranges", &len);
-+	if (!ranges || len < 2 * sizeof(*ranges) ||
-+	    len % (2 * sizeof(*ranges)))
-+		return -EINVAL;
-+	for (i = 0; i < len / sizeof(*ranges); i += 2) {
-+		u32 first = fdt32_to_cpu(ranges[i]);
-+		u32 last = fdt32_to_cpu(ranges[i + 1]);
-+
-+		if (first > last || last >= SGPIO_PORTS)
-+			return -EINVAL;
-+		priv->ports |= GENMASK(last, first);
++static struct mm_region fa_mem_map[] = {
++	{
++		.virt = PHYS_SDRAM_1,
++		.phys = PHYS_SDRAM_1,
++		.size = PHYS_SDRAM_1_SIZE,
++		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
++			 PTE_BLOCK_INNER_SHARE
++	}, {
++		.virt = LAN969X_SRAM_BASE,
++		.phys = LAN969X_SRAM_BASE,
++		.size = LAN969X_SRAM_SIZE,
++		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
++			 PTE_BLOCK_INNER_SHARE
++	}, {
++		.virt = LAN969X_QSPI0_MMAP,
++		.phys = LAN969X_QSPI0_MMAP,
++		.size = LAN969X_QSPI0_RANGE,
++		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
++			 PTE_BLOCK_NON_SHARE |
++			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
++	}, {
++		.virt = LAN969X_DEV_BASE,
++		.phys = LAN969X_DEV_BASE,
++		.size = LAN969X_DEV_SIZE,
++		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
++			 PTE_BLOCK_NON_SHARE |
++			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
++	}, {
++		.virt = LAN969X_USB_BASE,
++		.phys = LAN969X_USB_BASE,
++		.size = LAN969X_USB_SIZE,
++		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
++			 PTE_BLOCK_NON_SHARE |
++			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
++	}, {
++		/* List terminator */
++		0,
 +	}
++};
 +
-+	count = dev_read_u32_default(dev, "ngpios", 128);
-+	priv->bits_per_port = DIV_ROUND_UP(count, SGPIO_PORTS);
-+	if (!priv->bits_per_port || priv->bits_per_port > SGPIO_BITS_PER_PORT)
-+		return -EINVAL;
++struct mm_region *mem_map = fa_mem_map;
 +
-+	ret = clk_get_by_index(dev, 0, &clk);
-+	if (ret)
-+		return ret;
-+	rate = clk_get_rate(&clk);
-+	if (IS_ERR_VALUE(rate))
-+		return -EINVAL;
-+	freq = dev_read_u32_default(dev, "bus-frequency", 12500000);
-+	if (!freq || freq > rate / 2)
-+		return -EINVAL;
-+	div = max_t(u32, 2, rate / freq);
-+	if (div > 0xfff)
-+		return -EINVAL;
++int dram_init(void)
++{
++	gd->ram_size = tfa_get_dram_size();
 +
-+	config = readl(priv->regs + SGPIO_SIO_CONFIG);
-+	config &= ~SGPIO_PORT_WIDTH;
-+	config |= (priv->bits_per_port - 1) << 3;
-+	config |= SGPIO_AUTO_REPEAT;
-+	writel(config, priv->regs + SGPIO_SIO_CONFIG);
-+	config = readl(priv->regs + SGPIO_SIO_CLOCK);
-+	config &= ~SGPIO_CLOCK_DIV;
-+	config |= div << 8;
-+	writel(config, priv->regs + SGPIO_SIO_CLOCK);
-+
-+	for (port = 0; port < SGPIO_PORTS; port++)
-+		writel(0, priv->regs + SGPIO_PORT_CONFIG(port));
-+	writel(priv->ports, priv->regs + SGPIO_PORT_ENABLE);
++	/* Fall-back to compile-time default */
++	if (!gd->ram_size)
++		gd->ram_size = LAN969X_DDR_SIZE_DEF;
 +
 +	return 0;
 +}
 +
-+static const struct udevice_id microchip_sgpio_ids[] = {
-+	{ .compatible = "microchip,lan9691-sgpio" },
-+	{ .compatible = "microchip,sparx5-sgpio" },
-+	{ }
-+};
++static void add_memory_bank(int bankno, phys_addr_t start, phys_size_t size)
++{
++	gd->dram[bankno].start = start;
++	gd->dram[bankno].size = size;
++}
 +
-+static const struct udevice_id microchip_sgpio_bank_ids[] = {
-+	{ .compatible = "microchip,lan9691-sgpio-bank" },
-+	{ .compatible = "microchip,sparx5-sgpio-bank" },
-+	{ }
-+};
++int dram_init_banksize(void)
++{
++	int bankno = 0;
++	phys_addr_t start;
++	phys_size_t size;
 +
-+U_BOOT_DRIVER(microchip_sgpio) = {
-+	.name = "microchip_sgpio",
-+	.id = UCLASS_MISC,
-+	.of_match = microchip_sgpio_ids,
-+	.probe = microchip_sgpio_probe,
-+	.priv_auto = sizeof(struct microchip_sgpio_priv),
-+};
++	/* Add DDR */
++	add_memory_bank(bankno++, PHYS_SDRAM_1, gd->ram_size);
 +
-+U_BOOT_DRIVER(microchip_sgpio_bank) = {
-+	.name = "microchip_sgpio_bank",
-+	.id = UCLASS_GPIO,
-+	.of_match = microchip_sgpio_bank_ids,
-+	.ops = &microchip_sgpio_ops,
-+	.probe = microchip_sgpio_bank_probe,
-+};
++	/* First the lower half of SRAM */
++	size = tfa_get_sram_info(0, &start);
++	if (size)
++		add_memory_bank(bankno++, start, size);
++
++	/* Upper half of SRAM has 1st 128K reserved for BL31 */
++	size = tfa_get_sram_info(1, &start);
++	if (size)
++		add_memory_bank(bankno++, start, size);
++
++	return 0;
++}
++
++int arch_cpu_init(void)
++{
++	return 0;
++}
++
++int mach_cpu_init(void)
++{
++	return 0;
++}
++
++int board_init(void)
++{
++	return 0;
++}
+diff --git a/configs/microchip_ev23x71a_defconfig b/configs/microchip_ev23x71a_defconfig
+new file mode 100644
+index 00000000000..16113389b46
+--- /dev/null
++++ b/configs/microchip_ev23x71a_defconfig
+@@ -0,0 +1,71 @@
++CONFIG_ARM=y
++CONFIG_POSITION_INDEPENDENT=y
++# CONFIG_ARM64_SUPPORT_AARCH32 is not set
++CONFIG_ARCH_MICROCHIPSW=y
++CONFIG_TFABOOT=y
++CONFIG_NR_DRAM_BANKS=3
++CONFIG_ENV_OFFSET=0x0
++CONFIG_DEFAULT_DEVICE_TREE="microchip/lan9696-ev23x71a"
++CONFIG_SYS_BOOTM_LEN=0x4000000
++CONFIG_SYS_LOAD_ADDR=0x64000000
++CONFIG_DEBUG_UART_BASE=0xe0040200
++CONFIG_DEBUG_UART_CLOCK=250000000
++CONFIG_DEBUG_UART=y
++# CONFIG_EFI_LOADER is not set
++CONFIG_FIT=y
++CONFIG_FIT_VERBOSE=y
++# CONFIG_LEGACY_IMAGE_FORMAT is not set
++CONFIG_HUSH_PARSER=y
++# CONFIG_HUSH_OLD_PARSER is not set
++CONFIG_HUSH_MODERN_PARSER=y
++CONFIG_CMD_CLK=y
++CONFIG_CMD_GPIO=y
++CONFIG_CMD_I2C=y
++CONFIG_CMD_MMC=y
++CONFIG_CMD_MTD=y
++CONFIG_CMD_PART=y
++CONFIG_CMD_USB=y
++CONFIG_CMD_WDT=y
++CONFIG_NO_NET=y
++CONFIG_EFI_PARTITION=y
++CONFIG_ENV_IS_IN_MMC=y
++CONFIG_ENV_MMC_USE_SW_PARTITION=y
++CONFIG_ENV_MMC_SW_PARTITION="Env"
++CONFIG_MICROCHIP_SGPIO=y
++CONFIG_CLK=y
++CONFIG_CLK_LAN966X=y
++CONFIG_DM_I2C=y
++CONFIG_SYS_I2C_AT91=y
++CONFIG_I2C_MUX=y
++CONFIG_I2C_MUX_GPIO=y
++# CONFIG_INPUT is not set
++CONFIG_LED=y
++CONFIG_LED_GPIO=y
++CONFIG_MISC=y
++CONFIG_MICROCHIP_FLEXCOM=y
++CONFIG_MMC_SDHCI=y
++CONFIG_MMC_SDHCI_ATMEL=y
++CONFIG_MTD=y
++CONFIG_DM_MTD=y
++CONFIG_DM_SPI_FLASH=y
++CONFIG_SPI_FLASH_SFDP_SUPPORT=y
++CONFIG_SPI_FLASH_SST=y
++CONFIG_SPI_FLASH_MTD=y
++CONFIG_PINCTRL=y
++CONFIG_PINCTRL_LAN969X=y
++CONFIG_SERIAL_SEARCH_ALL=y
++CONFIG_DEBUG_UART_ANNOUNCE=y
++CONFIG_DEBUG_UART_SKIP_INIT=y
++CONFIG_ATMEL_USART=y
++CONFIG_SPI=y
++CONFIG_DM_SPI=y
++CONFIG_ATMEL_QSPI=y
++CONFIG_SYSRESET=y
++CONFIG_SYSRESET_GPIO=y
++CONFIG_USB=y
++CONFIG_USB_XHCI_HCD=y
++CONFIG_USB_DWC3=y
++CONFIG_USB_DWC3_GENERIC=y
++CONFIG_DESIGNWARE_WATCHDOG=y
++CONFIG_WDT=y
++CONFIG_REGEX=y
 -- 
 2.56.1
 
