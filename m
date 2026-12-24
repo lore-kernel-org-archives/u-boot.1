@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC951606A31F
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E542F606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rlLSoT2k;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=mQoy7TAM
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=kD+IQcSH;
+	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=Sgs6cKi7
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 02C8260C1A;
-	Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id BF69A60C18;
+	Thu, 24 Dec 2026 12:10:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id T2aWCs3GQ6xC; Thu, 24 Dec 2026 12:10:22 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D997460B44
+ id DUfMLqRsQ1F0; Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7CAFD60B4F
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114222;
-	b=Avwn4ZqdBlw3pHjzO29sXOXCDLnmMoIvHYUz09L2LziB5zJQG7TlwAtLAMRSSBgccSxa
-	 tgW5+7Yym+GKOh2c88M68223XP1im56jfXjWWsvSuDw400rAo0ePEoy2PpYYVSZJEmxYn
-	 ACdkr2VE3TMhnk6f6joNARAPtbmcxZ2tLWDl1XXgK7p6bppCpHjbWmpO0AxVL1KFoWkYj
-	 eGbmB55+YG8n/ae8aRuOkV6IdgmZEPYvEkUSAoOqIEfYZfpYvGI3WoP6vymg8LpEmY6LQ
-	 mFkC7sh2PwPD02FRes//HyV8D7g30tMsIg914rkmZ60PtgT9AamwjHixdoh1vtsrHfg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114225;
+	b=qy7cfF69BoAwwYQuhGX+HCIgYLKerRgnBbyAkkVVq32pwf9UnQlVlL+HizSHlR5bZSQC
+	 8VIL7+Kb1l4IC0bLKkPtVG/hCOCm7yPFYk/P0lUJYEh/iX995C5cB4dhdFOn6I1ogFMW5
+	 3GdHc5e0lvn6yTiVOLUdljcFgSsOeHgQ91PGnLD4RBTYNLgb1Vsv85A6C21nVjIie3JX+
+	 NHm0X8AKYa7ZVjIwFFizTDfro+00AymN7XyFkSXExZ6KhYna0xFIlC3a+heNE1kVjHX2M
+	 VG+4D2U1gL2/JwUVF1cn+HU0ab/Y0eSgJrRzdhCeENp5MOW88mdikoOqsvD/YKpNnaQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798114222;
+	c=relaxed/relaxed; t=1798114225;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,111 +33,110 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=jyzriUFgk+28jnf/362M0TuFY/RvJWWBZDbNxkx3xV8=;
-	b=f0Nu7Q6kNCeQxNTMw5tJ2DrbqtdnadkZcjspgndtqUrFCHr9gkZmi969c7pkjM4wJEhn
-	 1Ph7G+2I5wlMezVss9U90kHFlNq7luPd7+66vSmbDDoNk8iOpV3UTv6XUqK7NdG3CWqjo
-	 gYlJXSzPHVJ9Uo85FCcVRVjpGvOGyGK6FPtZfvyCLxgYrF1ETH5ZEC5J4ej/8h7bOTQHs
-	 9JKKkVkTFkuLbNhbhmolT0ZV4Y8dPh+0G24+tWl5+R9BQO6ZyKwooTGlkw2HB0Qb+nHcb
-	 ZIVhbIE/OQefpJtAhQwqzoPrfPZx5ISfU3H6dn4B15azrAatIkAY57ola64X1HAXTIQ==
+	bh=xHmY99CLaEDfNZC98Ae3ZnItyFqzx61hcaWxfP1Bblw=;
+	b=n7CXI/0BNQOXkjFMnM7YWPCdK/UN/jw88hgmtLJk4q16V4RvnJHbsOuXJYS67KpuUOXw
+	 cRs1mU4DNcAPuYqozqqOlmLZcMqMVLJ2OI2qyHFbN5inDk92QQSSIz+ZYzkSBnttXo7hN
+	 scWlu7ICPIYVOfFWMEh1NVNRFOK1iwhVr0UfAFpjwRzLZnU+G3lMsBGQR+vQVZn5s9UQS
+	 qxYkwv9Vkn3+ymr2IwKdII6LnFU2+pflvEHfnV6qifGDQe9cl7fNivlfy5rfipm4CQ1Cg
+	 AcpoxanmRMHG4T61Udc4dpWx4o0B/N6tGfOmPUIJ98e1jAG9Gmzh/a6vkIIjFwu2Lzw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	dmarc=pass header.from=sartura.hr;
-	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=mQoy7TAM;
+	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=Sgs6cKi7;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798114222;
-	bh=jyzriUFgk+28jnf/362M0TuFY/RvJWWBZDbNxkx3xV8=;
+	d=lists.u-boot-project.org; s=default; t=1798114225;
+	bh=xHmY99CLaEDfNZC98Ae3ZnItyFqzx61hcaWxfP1Bblw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rlLSoT2kn+KA8xqSG0EJkF2SmELmd9pjRLiJiCHxVj1GJ10EEGvXr+5oYMBt64IAU
-	 b4LX+01BiXpHeD+wbl5EFXTEj52l4gl4z4yz21LE4hRYDoVM9Qv567ccM1mRSLCFPq
-	 L+wWCAyGjWrBqq/Y69qcwtdgcSv4XYMtnb77uOMpjZ+rbIy3uhCUMfWrMUNyZVZnh3
-	 AE4NhFi6uaY0ZD8BfyUoJOpLJkzkbzwHvrTcL9w7I41UnN3ZHMGDZd1PZ+yeyEYIhQ
-	 J3iEc9gmF9HuYT1beuvEICBVbRiv9pntT7qpHxYhUQPwPwDKTRHdWg86U8Q/Zug4Dm
-	 Ie+RQcGWQlLjQ==
+	b=kD+IQcSHfNgqa7Vx3paQERz3JAqipN2ee37bqhZP9gY+8nViPmXrS+fxWcrzHB46Y
+	 025mYyy/1iNaptbtyiOLHNUTnsdWg9tPmSlN3AdyoiyXaJkUGBF16iPuTlkRJCyUoY
+	 912Tw+ojwayIiCWB1LaGBhfuVFaHivtyCil+UTYKUU6Wp63gnjORLHAhRQAlITfsov
+	 XAm0voykOe5WGafqONTCF9eBxlhblkZncR2o74ea691kgbeichiL+b83OPto1X1PbN
+	 o2UJ6As+ch3A4VmaIJDKDhGDVNn0Sg9dwdtaJPYu0ClH9atI7vpzS6hSj/MH/a3o+Z
+	 X+9AzdJ58HtNw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D997460B44;
-	Thu, 24 Dec 2026 12:10:21 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 384A9389
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:18 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 7CAFD60B4F;
+	Thu, 24 Dec 2026 12:10:24 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id E8C4E3C4
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:19 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 28FA960BFF
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:18 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id CEA6860B6D
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ckP2EvUPRuvV for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 12:10:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org F352E60B36
+ id q9ZFSRjOMpZy for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 12:10:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org AFC1660BA6
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32b"
+ arc=none smtp.remote-ip="2a00:1450:4864:20::436"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32b; helo=mail-wm1-x32b.google.com;
+ client-ip=2a00:1450:4864:20::436; helo=mail-wr1-x436.google.com;
  envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=sartura.hr
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256
- header.s=sartura header.b=mQoy7TAM
-Received: from mail-wm1-x32b.google.com (mail-wm1-x32b.google.com
- [IPv6:2a00:1450:4864:20::32b])
- by smtp3.osuosl.org (Postfix) with ESMTPS id F352E60B36
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:15 +0000 (UTC)
-Received: by mail-wm1-x32b.google.com with SMTP id
- 5b1f17b1804b1-4bd8494ac86so25700295e9.1
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:15 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr
+ header.a=rsa-sha256 header.s=sartura header.b=Sgs6cKi7
+Received: from mail-wr1-x436.google.com (mail-wr1-x436.google.com
+ [IPv6:2a00:1450:4864:20::436])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id AFC1660BA6
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:17 +0000 (UTC)
+Received: by mail-wr1-x436.google.com with SMTP id
+ ffacd0b85a97d-4ee39ea767aso2265403f8f.1
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sartura.hr; s=sartura; t=1798114214; x=1798719014;
+ d=sartura.hr; s=sartura; t=1798114216; x=1798719016;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=jyzriUFgk+28jnf/362M0TuFY/RvJWWBZDbNxkx3xV8=;
- b=mQoy7TAMWNCk6PrgpvhUu5oRMXqNw6Hu8kQOnPbrzVMKs1xqyVIEQqQ8ALNLtcbCUI
- g+8q0dpCIV57f2DFnggEDHmnlm/UQ1aiBZSZFZyVk8gkV+NNrzVcP5uvGYutRi5e6Vil
- FQF4KoVLp1qDJZCtMpne12JXsLxaR3qlK2b2Ts8dPMZSE28H7+5U2uYagRs+G+/IFWZa
- bwnAKn1/1X/1VbkZQYjN6biEtqv88ewg+G84piLpAJum1wiwcD7Um3BdcTnhAzYoRF0H
- dDCTSWWviyhzRif2ZRJ0uXQYFlgTDjrGMDzjOM+FKr6o2CVIXII3/3AN1nYBCPsGGSHm
- T5OA==
+ bh=xHmY99CLaEDfNZC98Ae3ZnItyFqzx61hcaWxfP1Bblw=;
+ b=Sgs6cKi7R7jbdjdrtmODtCabgbEVuwI2yxjJHZMEaCaGKMuzDZsSo02TbqRL83xK+9
+ yRHHRtAxpqE39BCagpNdoG4yqOgNyrcXQbAq2dy4bhYUbhDqmtPArN6V2P4sQoDiLSMf
+ hAjjX0StTzn0aBXUBE8UjnL7mlTABtGSISGEQD3oz214vb80X9NRix80SNuREZEx385f
+ siRpDNwvDLc8TuZS8qOs43MyWLXqUhELbxobQk/8oAJPg3Y3Y5GHJY7Hd3xZ+MM3rMII
+ QJt73ShmogO125BXL18iWFFqFN3Qc9oRJdaFWYTDrnzdcCY0olpJ3bdnG4XQ15X4bOWf
+ tRZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798114214; x=1798719014;
+ d=1e100.net; s=20260707; t=1798114216; x=1798719016;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=jyzriUFgk+28jnf/362M0TuFY/RvJWWBZDbNxkx3xV8=;
- b=ANGE8nOGuOug9hAlBfGUV4vuWu3NQ6ZMa1FHdyMdlVZiWpE1z5IdfJ5RE1VrbRjQDm
- T2HwQpKZdFqRKPcoMEVhntdGOBrPhK0thpw1LTKRZXaUc5kHAPRrQJIYQ1DEeUxDP4Hi
- UfshDwcYXFUApa3tSITuq4ok6Kol5L4uGU19GZmmMZdFafxgCrlxnjJ/XGjnWExRiIUC
- UM0qjLkgUkw4/oxhB0+arACyAGctep4hYomghaPcySPH7qh9r5riMPSc/lg26rsmTV85
- Xa1P9GY3jJU/Dhrzc+luSVg+dFjyZzEgLwGIZOAMYE78wJ2mAluHpNHgo/cXDzpbKzQ6
- ykIA==
+ bh=xHmY99CLaEDfNZC98Ae3ZnItyFqzx61hcaWxfP1Bblw=;
+ b=VV5fDnZoBJrxDslMVv6Fs5B+zzX7DGEsk4uCgee+hQnRyNI1PmmR9c7OwVGy+DFBCl
+ xOGFJyftp2KKAzKMF+3evb0mFlxKMm43okiABQzDOM8VKM90bvsfoofhR5eWg+lTgBRH
+ pnntTX3hBLBxazYkf/7UeYyLlwurY5+7ertLnG0zrIkmdTZ11fzfhG8ZzwoYoNPbZ3oy
+ lu3dfMe45QjvuMVLDVNYmqGp8ZgD0JFK9Srh57qCAufdzznQ5snxixAQBzWcX9Ex4VJU
+ EaayRIjBVSN103n2hQdh2xVdoPaPcFuZVVuCcTOoVdq39V0fzpbQ+5/H0AivP0S8qFns
+ CJKA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGoD5Ca6zFoFlV+XpY3bNfAkimQ/ayFBwxUs6alpjV07bnBkdm4MMpsXuVw+bj3CuX9fiPU2bQ=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHypTeyLpjPOWA0KeOcf8zjKUpH90x5KBvOhkyTWlzVKFEqNOlq
- 6hxiYypD8Tgdg/m1X2SC5jgv3LzG2XWsTrTFj4iA9NiVIxhEGA9GqZ/jKMoo/Dx+9ts=
-X-Gm-Gg: AZFdTZcz2JT8LpfYCF2RaNXddwxzO+czeu6xpDTjKp4ZBrrz6vP39XKMpfcfgoQCFk/
- Q1zGioo0HvFV5sPTJwiQfdJC+5tWsy4SkQS/DSaqtKcQFcpIZhCWTyeWokIXeHQ1FEhOOhH4k1K
- gz4pm5TUGba7FLahePsHJIH0k16va6ovfANLav1lsLULmpOhZg2Z7zs4dOB0aj5316LiI6WxlWs
- Fn8OodQUqIXWK8wj5agEZ78jJ2OsZINc81cbBW3LqT8sMIHPos34JrQ+NmpCnOX/lKf1BAwv62U
- YjPGhWrIeMDxbkMUOoKsLU5oB9zPZZdp16207RobU5YPhom0jf7LaX/MfGcBqLKPAV4CB+/sGi7
- GgKwIMks6ZZzjnacyKyuOvDS+IP7mwlcEb7OUu4e6VohH9BlBAMR0vkJD45l8g9+OH7ufboIGSB
- Hwfh+mujHaadJ8iOjNHkQ7k5T+BFMzybbu+emf6p68iDHT3nh5cKj7m6l7zIU4mEIYOCudVvPH/
- lBTOHlg77xgO3xbZAqjfgU7gPCJYIRI7mLfqfnN1DeDQRH76PPyrOhbnxe64+Dn5UlM3KXjRno5
- uVqODDOhzMzKiBeE2NsL10nJiXHVHH4/YwNgfOq0Rl8lUTD0qZ0YquDh9c+HRIYl9EeSH8oRucZ
- iUPrpucnA4N3s/fR7g6VbImGYTXdbGfiyy1TlxD/qAd02h4+0OQZP6F/MKbAd4otfC4ciZxb0Sz
- BCg9o8ICm4mUXIFYwtsz9Nb2uecRf/7xGANAUSXFeRB3cpDVu6v1BwD/nYkWgQcTUO+zeNnUt5F
- w5vaP9gXyQ=
-X-Received: by 2002:a05:600c:620b:b0:4bd:895e:519d with SMTP id
- 5b1f17b1804b1-4bdcf8b5e12mr138157445e9.17.1798114213886; 
- Thu, 24 Dec 2026 04:10:13 -0800 (PST)
+ AL+hErHQIL6A9ebcwtEfeZzoykS2UiJU/bJ7GkrlYJKWqjpwtT9c5ds4b28cBuhSaFKBG4rBWbtIxvI=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGgygUrJDRvsRACuC1cw7gOhpaTH89Dkpj4dsRqpopOeZ9P5rmC
+ XXuisVlQfW0qPsT4yis52b6NNeGq5Qgnjf0DKK/vzGVQIrhy9ccwO49BGigX18G8CFw=
+X-Gm-Gg: AZFdTZfWPRR9rewK4zI/c2hLP1omZt+KUGfkt3lTPcuvxj/OM1LkB1A5xg9zm6vARgp
+ SFCn6jFdiy+vD/Sx98Lzl95gRNvMRPTaa6YlwUaGRhcHEsMPaZg5sFaOlUPdrTEwekBVoFarkll
+ F6TkoJdgLbEw4RaO2QNJLBE3Bq+2FWcvzCpU8mud0WIjJ+g/O9xSNJbmQy9HNTpmQFvgPRNRxIC
+ F/RffufD19BtjhuFT/Ae3Vlsxqs/PyCah5ZJFFA1l1+bsSP69DuiC2gweZBLn//rDz1UVpox93e
+ bNTty13/BAX/MWIUlpzZT/fq7peYO0woG3gMtBPduMHyiYonJis41rSPXfI19nyXZzB1kgbR8Gc
+ +LDqsVdHJrKCAkc24B1AKWNl9s+xmJSFFdwOD5hx0hX70tPULCd5hUinapxYNXmkeH/llEDxQF/
+ LoFW+pNTFXTxNQlHYUPS9ZVbxyG//LAynCcgCY4FNyAR8GCJItq4RtMQH/SkmcFoQNmqiwIIpgh
+ xSdxM2/OYqz6TzB3EeH5ScUMt2HdNnw/UlwynEY1JpX3eXPx3c/xyhnhJ+QKOGC+H+vn0p86cv4
+ PYKt99BZRxmlU1qPwuzCEDf3/IrrY9lSM8XSDQ1WrX1u2IDlRcssLxxhRVqXIpXB85brNjoOIqh
+ VFDMMFbPOywARjQkkLUDL1rVcWdMKApAwe4xkpenV8+gQiQfpzk5qsg12PEPZJ8av7attYAPDCb
+ 0+lu2NHFl1rVYH3NqaYM8vJxlO18X2dppbbWGWc6nnsOT32pLR2BJ4ElcE06GI+Q==
+X-Received: by 2002:a05:6000:3111:b0:4f1:515c:6e98 with SMTP id
+ ffacd0b85a97d-4f1515c7422mr2708421f8f.19.1798114215677; 
+ Thu, 24 Dec 2026 04:10:15 -0800 (PST)
 Received: from threadripper-fedora-workstation
  (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.12
+ ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.14
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 04:10:13 -0800 (PST)
+ Thu, 24 Dec 2026 04:10:15 -0800 (PST)
 From: Robert Marko <robert.marko@sartura.hr>
 To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
  hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com,
@@ -146,9 +145,9 @@ To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
  claudiu.beznea@tuxon.dev
 Cc: luka.perkov@sartura.hr,
 	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 03/13] pinctrl: add Microchip LAN969x driver
-Date: Thu, 24 Dec 2026 13:08:26 +0100
-Message-ID: <20261224121002.254921-4-robert.marko@sartura.hr>
+Subject: [PATCH v3 05/13] mmc: atmel: remove duplicate depends on ARCH_AT91
+Date: Thu, 24 Dec 2026 13:08:28 +0100
+Message-ID: <20261224121002.254921-6-robert.marko@sartura.hr>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261224121002.254921-1-robert.marko@sartura.hr>
 References: <20261224121002.254921-1-robert.marko@sartura.hr>
@@ -166,652 +165,37 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add pinctrl, pinconf and GPIO driver for Microchip LAN969x.
-
-This is updated version of the vendor U-Boot driver to include all
-pinmux functions supported in Linux as well as printing the current
-pinmux as set in the SoC.
+Dependency on ARCH_AT91 is duplicated, so drop the extra one.
 
 Signed-off-by: Robert Marko <robert.marko@sartura.hr>
 ---
 
 Changes in v3:
-- Tighten the pinmux table formatting and clean up pinctrl style.
-- Remove the PINCONF guards because PINCTRL_LAN969X selects PINCONF.
+- Patch unchanged.
 
 Changes in v2:
-- Use the common field_get() helper and place the build entry in the
-  reorganized pinctrl Makefile.
+- Patch unchanged.
 
- drivers/pinctrl/Kconfig           |   9 +
- drivers/pinctrl/Makefile          |   1 +
- drivers/pinctrl/pinctrl-lan969x.c | 580 ++++++++++++++++++++++++++++++
- 3 files changed, 590 insertions(+)
- create mode 100644 drivers/pinctrl/pinctrl-lan969x.c
+ drivers/mmc/Kconfig | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/drivers/pinctrl/Kconfig b/drivers/pinctrl/Kconfig
-index 04785a927fe..6a8f909ea3f 100644
---- a/drivers/pinctrl/Kconfig
-+++ b/drivers/pinctrl/Kconfig
-@@ -234,6 +234,15 @@ config PINCTRL_INTEL
- 	  driver which must be separately enabled. The driver supports setting
- 	  pins on start-up and changing the GPIO attributes.
- 
-+config PINCTRL_LAN969X
-+	bool "Microchip LAN969X pinctrl driver"
-+	depends on DM && TARGET_LAN969X
-+	select PINCONF
-+	select REGMAP
-+	help
-+	  Enable pin multiplexing, pin configuration and GPIO support
-+	  for the Microchip LAN969x SoC.
-+
- config PINCTRL_PIC32
- 	bool "Microchip PIC32 pin-control and pin-mux driver"
- 	depends on DM && MACH_PIC32
-diff --git a/drivers/pinctrl/Makefile b/drivers/pinctrl/Makefile
-index 23219626e39..653c5156e8b 100644
---- a/drivers/pinctrl/Makefile
-+++ b/drivers/pinctrl/Makefile
-@@ -22,6 +22,7 @@ obj-$(CONFIG_PINCTRL_AT91PIO4)		+= pinctrl-at91-pio4.o
- obj-$(CONFIG_PINCTRL_EXYNOS)		+= exynos/
- obj-$(CONFIG_PINCTRL_INTEL)		+= intel/
- obj-$(CONFIG_PINCTRL_K210)		+= pinctrl-k210.o
-+obj-$(CONFIG_PINCTRL_LAN969X)		+= pinctrl-lan969x.o
- obj-$(CONFIG_PINCTRL_MESON)		+= meson/
- obj-$(CONFIG_PINCTRL_MSCC)		+= mscc/
- obj-$(CONFIG_PINCTRL_MTK)		+= mediatek/
-diff --git a/drivers/pinctrl/pinctrl-lan969x.c b/drivers/pinctrl/pinctrl-lan969x.c
-new file mode 100644
-index 00000000000..19dc058c3df
---- /dev/null
-+++ b/drivers/pinctrl/pinctrl-lan969x.c
-@@ -0,0 +1,580 @@
-+// SPDX-License-Identifier: (GPL-2.0 OR MIT)
-+
-+#include <asm/gpio.h>
-+#include <config.h>
-+#include <dm.h>
-+#include <dm/devres.h>
-+#include <dm/device-internal.h>
-+#include <dm/pinctrl.h>
-+#include <errno.h>
-+#include <fdtdec.h>
-+#include <linux/bitfield.h>
-+#include <linux/io.h>
-+#include <linux/types.h>
-+#include <regmap.h>
-+
-+/* GPIO standard registers */
-+#define LAN969X_FUNC_PER_PIN	8
-+
-+/* GPIO standard registers */
-+#define LAN969X_GPIO_OUT_SET	0x0
-+#define LAN969X_GPIO_OUT_CLR	0x4
-+#define LAN969X_GPIO_OUT	0x8
-+#define LAN969X_GPIO_IN		0xc
-+#define LAN969X_GPIO_OE		0x10
-+#define LAN969X_GPIO_INTR	0x14
-+#define LAN969X_GPIO_INTR_ENA	0x18
-+#define LAN969X_GPIO_INTR_IDENT	0x1c
-+#define LAN969X_GPIO_ALT0	0x20
-+#define LAN969X_GPIO_ALT1	0x24
-+#define LAN969X_GPIO_ALT2	0x28
-+#define LAN969X_GPIO_SD_MAP	0x2c
-+
-+enum {
-+	FUNC_CAN0_a,
-+	FUNC_CAN0_b,
-+	FUNC_CAN1,
-+	FUNC_CLKMON,
-+	FUNC_NONE,
-+	FUNC_FAN,
-+	FUNC_FC,
-+	FUNC_FC_SHRD,
-+	FUNC_FUSA,
-+	FUNC_GPIO,
-+	FUNC_IRQ0,
-+	FUNC_IRQ1,
-+	FUNC_IRQ3,
-+	FUNC_IRQ4,
-+	FUNC_MIIM,
-+	FUNC_MIIM_Sa,
-+	FUNC_MIIM_IRQ,
-+	FUNC_PCIE_PERST,
-+	FUNC_PTPSYNC_0,
-+	FUNC_PTPSYNC_1,
-+	FUNC_PTPSYNC_2,
-+	FUNC_PTPSYNC_3,
-+	FUNC_PTPSYNC_4,
-+	FUNC_PTPSYNC_5,
-+	FUNC_PTPSYNC_6,
-+	FUNC_PTPSYNC_7,
-+	FUNC_QSPI1,
-+	FUNC_R,
-+	FUNC_SD,
-+	FUNC_SFP_SD,
-+	FUNC_SGPIO_a,
-+	FUNC_SYNCE,
-+	FUNC_TWI,
-+	FUNC_USB_POWER,
-+	FUNC_USB2PHY_RST,
-+	FUNC_USB_OVER_DETECT,
-+	FUNC_USB_ULPI,
-+	FUNC_EMMC_SD,
-+	FUNC_MAX
-+};
-+
-+static const char *const lan969x_function_names[FUNC_MAX] = {
-+	[FUNC_CAN0_a]		= "can0_a",
-+	[FUNC_CAN0_b]		= "can0_b",
-+	[FUNC_CAN1]		= "can1",
-+	[FUNC_CLKMON]		= "clkmon",
-+	[FUNC_NONE]		= "none",
-+	[FUNC_FAN]		= "fan",
-+	[FUNC_FC]		= "fc",
-+	[FUNC_FC_SHRD]		= "fc_shrd",
-+	[FUNC_FUSA]		= "fusa",
-+	[FUNC_GPIO]		= "gpio",
-+	[FUNC_IRQ0]		= "irq0",
-+	[FUNC_IRQ1]		= "irq1",
-+	[FUNC_IRQ3]		= "irq3",
-+	[FUNC_IRQ4]		= "irq4",
-+	[FUNC_MIIM]		= "miim",
-+	[FUNC_MIIM_Sa]		= "miim_slave_a",
-+	[FUNC_MIIM_IRQ]		= "miim_irq",
-+	[FUNC_PCIE_PERST]	= "pcie_perst",
-+	[FUNC_PTPSYNC_0]	= "ptpsync_0",
-+	[FUNC_PTPSYNC_1]	= "ptpsync_1",
-+	[FUNC_PTPSYNC_2]	= "ptpsync_2",
-+	[FUNC_PTPSYNC_3]	= "ptpsync_3",
-+	[FUNC_PTPSYNC_4]	= "ptpsync_4",
-+	[FUNC_PTPSYNC_5]	= "ptpsync_5",
-+	[FUNC_PTPSYNC_6]	= "ptpsync_6",
-+	[FUNC_PTPSYNC_7]	= "ptpsync_7",
-+	[FUNC_QSPI1]		= "qspi1",
-+	[FUNC_R]		= "reserved",
-+	[FUNC_SD]		= "sd",
-+	[FUNC_SFP_SD]		= "sfp_sd",
-+	[FUNC_SGPIO_a]		= "sgpio_a",
-+	[FUNC_SYNCE]		= "synce",
-+	[FUNC_TWI]		= "twi",
-+	[FUNC_USB_POWER]	= "usb_power",
-+	[FUNC_USB2PHY_RST]	= "usb2phy_rst",
-+	[FUNC_USB_OVER_DETECT]	= "usb_over_detect",
-+	[FUNC_USB_ULPI]		= "usb_ulpi",
-+	[FUNC_EMMC_SD]		= "emmc_sd",
-+};
-+
-+struct lan969x_pin_caps {
-+	unsigned int pin;
-+	unsigned char functions[LAN969X_FUNC_PER_PIN];
-+};
-+
-+struct lan969x_pin_data {
-+	const char *name;
-+	struct lan969x_pin_caps *drv_data;
-+};
-+
-+#define LAN969X_P(p, f0, f1, f2, f3, f4, f5, f6, f7)          \
-+static struct lan969x_pin_caps lan969x_pin_##p = {             \
-+	.pin = p,                                              \
-+	.functions = {                                         \
-+		FUNC_##f0, FUNC_##f1, FUNC_##f2,               \
-+		FUNC_##f3, FUNC_##f4, FUNC_##f5,               \
-+		FUNC_##f6, FUNC_##f7                           \
-+	},                                                     \
-+}
-+
-+#define REG(r, info, p) ((r) * (info)->stride + (4 * ((p) / 32)))
-+
-+struct lan969x_pmx_func {
-+	const char **groups;
-+	unsigned int ngroups;
-+};
-+
-+struct lan969x_pinctrl {
-+	struct udevice *dev;
-+	struct pinctrl_dev *pctl;
-+	struct regmap *map;
-+	void __iomem *pincfg;
-+	struct lan969x_pmx_func *func;
-+	int num_func;
-+	const struct lan969x_pin_data *lan969x_pins;
-+	int num_pins;
-+	const char * const *function_names;
-+	const unsigned long *lan969x_gpios;
-+	u8 stride;
-+};
-+
-+/* Pinmuxing table taken from data sheet */
-+/* Pin followed by alternate functions in register order (0 through 7). */
-+LAN969X_P(0,  GPIO, IRQ0,      FC_SHRD,  PCIE_PERST,      NONE,            NONE, NONE, R);
-+LAN969X_P(1,  GPIO, IRQ1,      FC_SHRD,  USB_POWER,       NONE,            NONE, NONE, R);
-+LAN969X_P(2,  GPIO, FC,        NONE,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(3,  GPIO, FC,        NONE,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(4,  GPIO, FC,        NONE,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(5,  GPIO, SGPIO_a,   NONE,     CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(6,  GPIO, SGPIO_a,   NONE,     CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(7,  GPIO, SGPIO_a,   NONE,     CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(8,  GPIO, SGPIO_a,   NONE,     CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(9,  GPIO, MIIM,      MIIM_Sa,  CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(10, GPIO, MIIM,      MIIM_Sa,  CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(11, GPIO, MIIM_IRQ,  MIIM_Sa,  CLKMON,          NONE,            NONE, NONE, R);
-+LAN969X_P(12, GPIO, IRQ3,      FC_SHRD,  USB2PHY_RST,     NONE,            NONE, NONE, R);
-+LAN969X_P(13, GPIO, IRQ4,      FC_SHRD,  USB_OVER_DETECT, NONE,            NONE, NONE, R);
-+LAN969X_P(14, GPIO, EMMC_SD,   QSPI1,    FC,              NONE,            NONE, NONE, R);
-+LAN969X_P(15, GPIO, EMMC_SD,   QSPI1,    FC,              NONE,            NONE, NONE, R);
-+LAN969X_P(16, GPIO, EMMC_SD,   QSPI1,    FC,              NONE,            NONE, NONE, R);
-+LAN969X_P(17, GPIO, EMMC_SD,   QSPI1,    PTPSYNC_0,       USB_POWER,       NONE, NONE, R);
-+LAN969X_P(18, GPIO, EMMC_SD,   QSPI1,    PTPSYNC_1,       USB2PHY_RST,     NONE, NONE, R);
-+LAN969X_P(19, GPIO, EMMC_SD,   QSPI1,    PTPSYNC_2,       USB_OVER_DETECT, NONE, NONE, R);
-+LAN969X_P(20, GPIO, EMMC_SD,   NONE,     FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(21, GPIO, EMMC_SD,   NONE,     FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(22, GPIO, EMMC_SD,   NONE,     FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(23, GPIO, EMMC_SD,   NONE,     FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(24, GPIO, EMMC_SD,   NONE,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(25, GPIO, FAN,       FUSA,     CAN0_a,          QSPI1,           NONE, NONE, R);
-+LAN969X_P(26, GPIO, FAN,       FUSA,     CAN0_a,          QSPI1,           NONE, NONE, R);
-+LAN969X_P(27, GPIO, SYNCE,     FC,       MIIM,            QSPI1,           NONE, NONE, R);
-+LAN969X_P(28, GPIO, SYNCE,     FC,       MIIM,            QSPI1,           NONE, NONE, R);
-+LAN969X_P(29, GPIO, SYNCE,     FC,       MIIM_IRQ,        QSPI1,           NONE, NONE, R);
-+LAN969X_P(30, GPIO, PTPSYNC_0, USB_ULPI, FC_SHRD,         QSPI1,           NONE, NONE, R);
-+LAN969X_P(31, GPIO, PTPSYNC_1, USB_ULPI, FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(32, GPIO, PTPSYNC_2, USB_ULPI, FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(33, GPIO, SD,        USB_ULPI, FC_SHRD,         NONE,            NONE, NONE, R);
-+LAN969X_P(34, GPIO, SD,        USB_ULPI, CAN1,            FC_SHRD,         NONE, NONE, R);
-+LAN969X_P(35, GPIO, SD,        USB_ULPI, CAN1,            FC_SHRD,         NONE, NONE, R);
-+LAN969X_P(36, GPIO, SD,        USB_ULPI, PCIE_PERST,      FC_SHRD,         NONE, NONE, R);
-+LAN969X_P(37, GPIO, SD,        USB_ULPI, CAN0_b,          NONE,            NONE, NONE, R);
-+LAN969X_P(38, GPIO, SD,        USB_ULPI, CAN0_b,          NONE,            NONE, NONE, R);
-+LAN969X_P(39, GPIO, SD,        USB_ULPI, MIIM,            NONE,            NONE, NONE, R);
-+LAN969X_P(40, GPIO, SD,        USB_ULPI, MIIM,            NONE,            NONE, NONE, R);
-+LAN969X_P(41, GPIO, SD,        USB_ULPI, MIIM_IRQ,        NONE,            NONE, NONE, R);
-+LAN969X_P(42, GPIO, PTPSYNC_3, CAN1,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(43, GPIO, PTPSYNC_4, CAN1,     NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(44, GPIO, PTPSYNC_5, SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(45, GPIO, PTPSYNC_6, SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(46, GPIO, PTPSYNC_7, SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(47, GPIO, NONE,      SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(48, GPIO, NONE,      SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(49, GPIO, NONE,      SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(50, GPIO, NONE,      SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(51, GPIO, NONE,      SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(52, GPIO, FAN,       SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(53, GPIO, FAN,       SFP_SD,   NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(54, GPIO, SYNCE,     FC,       NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(55, GPIO, SYNCE,     FC,       NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(56, GPIO, SYNCE,     FC,       NONE,            NONE,            NONE, NONE, R);
-+LAN969X_P(57, GPIO, SFP_SD,    FC_SHRD,  TWI,             PTPSYNC_3,       NONE, NONE, R);
-+LAN969X_P(58, GPIO, SFP_SD,    FC_SHRD,  TWI,             PTPSYNC_4,       NONE, NONE, R);
-+LAN969X_P(59, GPIO, SFP_SD,    FC_SHRD,  TWI,             PTPSYNC_5,       NONE, NONE, R);
-+LAN969X_P(60, GPIO, SFP_SD,    FC_SHRD,  TWI,             PTPSYNC_6,       NONE, NONE, R);
-+LAN969X_P(61, GPIO, MIIM,      FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+LAN969X_P(62, GPIO, MIIM,      FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+LAN969X_P(63, GPIO, MIIM_IRQ,  FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+LAN969X_P(64, GPIO, FC,        FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+LAN969X_P(65, GPIO, FC,        FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+LAN969X_P(66, GPIO, FC,        FC_SHRD,  TWI,             NONE,            NONE, NONE, R);
-+
-+#define LAN969X_PIN(n) {                                      \
-+	.name = "GPIO_"#n,                                     \
-+	.drv_data = &lan969x_pin_##n                          \
-+}
-+
-+static const struct lan969x_pin_data lan969x_pins[] = {
-+	LAN969X_PIN(0),
-+	LAN969X_PIN(1),
-+	LAN969X_PIN(2),
-+	LAN969X_PIN(3),
-+	LAN969X_PIN(4),
-+	LAN969X_PIN(5),
-+	LAN969X_PIN(6),
-+	LAN969X_PIN(7),
-+	LAN969X_PIN(8),
-+	LAN969X_PIN(9),
-+	LAN969X_PIN(10),
-+	LAN969X_PIN(11),
-+	LAN969X_PIN(12),
-+	LAN969X_PIN(13),
-+	LAN969X_PIN(14),
-+	LAN969X_PIN(15),
-+	LAN969X_PIN(16),
-+	LAN969X_PIN(17),
-+	LAN969X_PIN(18),
-+	LAN969X_PIN(19),
-+	LAN969X_PIN(20),
-+	LAN969X_PIN(21),
-+	LAN969X_PIN(22),
-+	LAN969X_PIN(23),
-+	LAN969X_PIN(24),
-+	LAN969X_PIN(25),
-+	LAN969X_PIN(26),
-+	LAN969X_PIN(27),
-+	LAN969X_PIN(28),
-+	LAN969X_PIN(29),
-+	LAN969X_PIN(30),
-+	LAN969X_PIN(31),
-+	LAN969X_PIN(32),
-+	LAN969X_PIN(33),
-+	LAN969X_PIN(34),
-+	LAN969X_PIN(35),
-+	LAN969X_PIN(36),
-+	LAN969X_PIN(37),
-+	LAN969X_PIN(38),
-+	LAN969X_PIN(39),
-+	LAN969X_PIN(40),
-+	LAN969X_PIN(41),
-+	LAN969X_PIN(42),
-+	LAN969X_PIN(43),
-+	LAN969X_PIN(44),
-+	LAN969X_PIN(45),
-+	LAN969X_PIN(46),
-+	LAN969X_PIN(47),
-+	LAN969X_PIN(48),
-+	LAN969X_PIN(49),
-+	LAN969X_PIN(50),
-+	LAN969X_PIN(51),
-+	LAN969X_PIN(52),
-+	LAN969X_PIN(53),
-+	LAN969X_PIN(54),
-+	LAN969X_PIN(55),
-+	LAN969X_PIN(56),
-+	LAN969X_PIN(57),
-+	LAN969X_PIN(58),
-+	LAN969X_PIN(59),
-+	LAN969X_PIN(60),
-+	LAN969X_PIN(61),
-+	LAN969X_PIN(62),
-+	LAN969X_PIN(63),
-+	LAN969X_PIN(64),
-+	LAN969X_PIN(65),
-+	LAN969X_PIN(66),
-+};
-+
-+static int lan969x_gpio_probe(struct udevice *dev)
-+{
-+	struct gpio_dev_priv *uc_priv;
-+
-+	uc_priv = dev_get_uclass_priv(dev);
-+	uc_priv->bank_name = "lan969x-gpio";
-+	uc_priv->gpio_count = ARRAY_SIZE(lan969x_pins);
-+
-+	return 0;
-+}
-+
-+static int lan969x_gpio_get(struct udevice *dev, unsigned int offset)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev->parent);
-+	unsigned int val;
-+
-+	regmap_read(info->map, REG(LAN969X_GPIO_IN, info, offset), &val);
-+
-+	return !!(val & BIT(offset % 32));
-+}
-+
-+static int lan969x_gpio_set(struct udevice *dev, unsigned int offset, int value)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev->parent);
-+
-+	if (value)
-+		regmap_write(info->map, REG(LAN969X_GPIO_OUT_SET, info, offset),
-+			     BIT(offset % 32));
-+	else
-+		regmap_write(info->map, REG(LAN969X_GPIO_OUT_CLR, info, offset),
-+			     BIT(offset % 32));
-+
-+	return 0;
-+}
-+
-+static int lan969x_gpio_get_direction(struct udevice *dev, unsigned int offset)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev->parent);
-+	unsigned int val;
-+
-+	regmap_read(info->map, REG(LAN969X_GPIO_OE, info, offset), &val);
-+
-+	if (val & BIT(offset % 32))
-+		return GPIOF_OUTPUT;
-+
-+	return GPIOF_INPUT;
-+}
-+
-+static int lan969x_gpio_direction_input(struct udevice *dev, unsigned int offset)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev->parent);
-+
-+	regmap_write(info->map, REG(LAN969X_GPIO_OE, info, offset),
-+		     ~BIT(offset % 32));
-+
-+	return 0;
-+}
-+
-+static int lan969x_gpio_direction_output(struct udevice *dev,
-+					 unsigned int offset, int value)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev->parent);
-+
-+	regmap_write(info->map, REG(LAN969X_GPIO_OE, info, offset),
-+		     BIT(offset % 32));
-+
-+	return lan969x_gpio_set(dev, offset, value);
-+}
-+
-+const struct dm_gpio_ops lan969x_gpio_ops = {
-+	.set_value = lan969x_gpio_set,
-+	.get_value = lan969x_gpio_get,
-+	.get_function = lan969x_gpio_get_direction,
-+	.direction_input = lan969x_gpio_direction_input,
-+	.direction_output = lan969x_gpio_direction_output,
-+};
-+
-+static int lan969x_pctl_get_groups_count(struct udevice *dev)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+
-+	return info->num_pins;
-+}
-+
-+static const char *lan969x_pctl_get_group_name(struct udevice *dev,
-+					       unsigned int group)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+
-+	return info->lan969x_pins[group].name;
-+}
-+
-+static int lan969x_get_functions_count(struct udevice *dev)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+
-+	return info->num_func;
-+}
-+
-+static const char *lan969x_get_function_name(struct udevice *dev,
-+					     unsigned int function)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+
-+	return info->function_names[function];
-+}
-+
-+static int lan969x_pin_function_idx(unsigned int pin, unsigned int function,
-+				    const struct lan969x_pin_data *lan969x_pins)
-+{
-+	struct lan969x_pin_caps *p = lan969x_pins[pin].drv_data;
-+	int i;
-+
-+	for (i = 0; i < LAN969X_FUNC_PER_PIN; i++) {
-+		if (function == p->functions[i])
-+			return i;
-+	}
-+
-+	return -1;
-+}
-+
-+static unsigned int lan969x_alt_reg(const struct lan969x_pinctrl *info,
-+				    unsigned int alt, unsigned int pin)
-+{
-+	return LAN969X_GPIO_ALT0 * info->stride +
-+	       4 * (alt + info->stride * (pin / 32));
-+}
-+
-+static int lan969x_pinmux_set_mux(struct udevice *dev,
-+				  unsigned int pin_selector, unsigned int selector)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+	struct lan969x_pin_caps *pin = info->lan969x_pins[pin_selector].drv_data;
-+	unsigned int p = pin->pin % 32;
-+	int f;
-+
-+	f = lan969x_pin_function_idx(pin_selector, selector, info->lan969x_pins);
-+	if (f < 0)
-+		return -EINVAL;
-+
-+	/*
-+	 * f is encoded on two bits.
-+	 * bit 0 of f goes in BIT(pin) of ALT[0], bit 1 of f goes in BIT(pin) of
-+	 * ALT[1], bit 2 of f goes in BIT(pin) of ALT[2]
-+	 * This is racy because both registers can't be updated at the same time
-+	 * but it doesn't matter much for now.
-+	 * Note: ALT0/ALT1/ALT2 are organized specially for 78 gpio targets
-+	 */
-+	regmap_update_bits(info->map, lan969x_alt_reg(info, 0, pin->pin),
-+			   BIT(p), f << p);
-+	regmap_update_bits(info->map, lan969x_alt_reg(info, 1, pin->pin),
-+			   BIT(p), (f >> 1) << p);
-+	regmap_update_bits(info->map, lan969x_alt_reg(info, 2, pin->pin),
-+			   BIT(p), (f >> 2) << p);
-+
-+	return 0;
-+}
-+
-+static int lan969x_get_pin_muxing(struct udevice *dev, unsigned int selector,
-+				  char *buf, int size)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+	struct lan969x_pin_caps *pin = info->lan969x_pins[selector].drv_data;
-+	unsigned int alt0, alt1, alt2, function = 0;
-+
-+	regmap_read(info->map, lan969x_alt_reg(info, 0, pin->pin), &alt0);
-+	regmap_read(info->map, lan969x_alt_reg(info, 1, pin->pin), &alt1);
-+	regmap_read(info->map, lan969x_alt_reg(info, 2, pin->pin), &alt2);
-+
-+	function |= FIELD_PREP(BIT(0), field_get(BIT(pin->pin), alt0));
-+	function |= FIELD_PREP(BIT(1), field_get(BIT(pin->pin), alt1));
-+	function |= FIELD_PREP(BIT(2), field_get(BIT(pin->pin), alt2));
-+
-+	snprintf(buf, size, "%s", lan969x_get_function_name(dev, pin->functions[function]));
-+	return 0;
-+}
-+
-+static const struct pinconf_param lan969x_pinconf_params[] = {
-+	{ "bias-disable", PIN_CONFIG_BIAS_DISABLE, 0 },
-+	{ "bias-pull-up", PIN_CONFIG_BIAS_PULL_UP, 1 },
-+	{ "bias-pull-down", PIN_CONFIG_BIAS_PULL_DOWN, 0 },
-+	{ "drive-strength", PIN_CONFIG_DRIVE_STRENGTH, 0 },
-+};
-+
-+static int lan969x_pinconf_set(struct udevice *dev, unsigned int pin,
-+			       unsigned int param, unsigned int arg)
-+{
-+	struct lan969x_pinctrl *info = dev_get_priv(dev);
-+	unsigned int val;
-+	int err = 0;
-+
-+	if (!info->pincfg)
-+		return err;
-+
-+	switch (param) {
-+	case PIN_CONFIG_BIAS_DISABLE:
-+	case PIN_CONFIG_BIAS_PULL_UP:
-+	case PIN_CONFIG_BIAS_PULL_DOWN:
-+		val = readl(info->pincfg + (pin * 4));
-+		val &= ~(BIT(3) | BIT(2));
-+		val |= (param == PIN_CONFIG_BIAS_DISABLE) ? 0 :
-+		       (param == PIN_CONFIG_BIAS_PULL_UP) ? BIT(3) : BIT(2);
-+		writel(val, info->pincfg + (pin * 4));
-+		break;
-+	case PIN_CONFIG_DRIVE_STRENGTH:
-+		if (arg <= 3) {
-+			val = readl(info->pincfg + (pin * 4));
-+			val &= ~GENMASK(1, 0);
-+			val |= arg;
-+			writel(val, info->pincfg + (pin * 4));
-+		} else {
-+			err = -EINVAL;
-+		}
-+		break;
-+	default:
-+		err = -EOPNOTSUPP;
-+	}
-+
-+	return err;
-+}
-+
-+const struct pinctrl_ops lan969x_pinctrl_ops = {
-+	.get_pins_count = lan969x_pctl_get_groups_count,
-+	.get_pin_name = lan969x_pctl_get_group_name,
-+	.get_pin_muxing = lan969x_get_pin_muxing,
-+	.get_functions_count = lan969x_get_functions_count,
-+	.get_function_name = lan969x_get_function_name,
-+	.pinmux_set = lan969x_pinmux_set_mux,
-+	.set_state = pinctrl_generic_set_state,
-+	.pinconf_num_params = ARRAY_SIZE(lan969x_pinconf_params),
-+	.pinconf_params = lan969x_pinconf_params,
-+	.pinconf_set = lan969x_pinconf_set,
-+};
-+
-+static struct driver lan969x_gpio_driver = {
-+	.name	= "lan969x-gpio",
-+	.id	= UCLASS_GPIO,
-+	.probe	= lan969x_gpio_probe,
-+	.ops	= &lan969x_gpio_ops,
-+};
-+
-+int lan969x_pinctrl_probe(struct udevice *dev)
-+{
-+	struct lan969x_pinctrl *priv = dev_get_priv(dev);
-+	int ret;
-+
-+	ret = regmap_init_mem(dev_ofnode(dev), &priv->map);
-+	if (ret)
-+		return -EINVAL;
-+
-+	priv->pincfg = dev_remap_addr_index(dev, 1);
-+
-+	priv->func = devm_kzalloc(dev, FUNC_MAX * sizeof(struct lan969x_pmx_func), GFP_KERNEL);
-+	priv->num_func = FUNC_MAX;
-+	priv->function_names = lan969x_function_names;
-+
-+	priv->lan969x_pins = lan969x_pins;
-+	priv->num_pins = ARRAY_SIZE(lan969x_pins);
-+	priv->stride = 1 + (priv->num_pins - 1) / 32;
-+
-+	ret = device_bind(dev, &lan969x_gpio_driver, "lan969x-gpio", NULL,
-+			  dev_ofnode(dev), NULL);
-+
-+	return ret;
-+}
-+
-+static const struct udevice_id lan969x_pinctrl_of_match[] = {
-+	{.compatible = "microchip,lan9691-pinctrl"},
-+	{},
-+};
-+
-+U_BOOT_DRIVER(lan969x_pinctrl) = {
-+	.name = "lan969x-pinctrl",
-+	.id = UCLASS_PINCTRL,
-+	.of_match = of_match_ptr(lan969x_pinctrl_of_match),
-+	.probe = lan969x_pinctrl_probe,
-+	.priv_auto = sizeof(struct lan969x_pinctrl),
-+	.ops = &lan969x_pinctrl_ops,
-+};
+diff --git a/drivers/mmc/Kconfig b/drivers/mmc/Kconfig
+index b3731dfe4a1..b8735bb1f56 100644
+--- a/drivers/mmc/Kconfig
++++ b/drivers/mmc/Kconfig
+@@ -597,7 +597,6 @@ config MMC_SDHCI_ASPEED
+ config MMC_SDHCI_ATMEL
+ 	bool "Atmel SDHCI controller support"
+ 	depends on ARCH_AT91
+-	depends on ARCH_AT91
+ 	depends on MMC_SDHCI
+ 	help
+ 	  This enables support for the Atmel SDHCI controller, which supports
 -- 
 2.56.1
 
