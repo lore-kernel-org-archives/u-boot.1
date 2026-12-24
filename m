@@ -2,156 +2,206 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A968D606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAEF606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:31:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=epqapurS;
-	dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=nTkr7cT5
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=J5nutalP;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=sPnvv1sG;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=sPnvv1sG
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 7319160D64;
-	Thu, 24 Dec 2026 12:10:48 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5464560C1F;
+	Thu, 24 Dec 2026 12:31:24 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Fhusd-xZc6Du; Thu, 24 Dec 2026 12:10:47 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 1F35E60D84
+ id uxR9aip9rn2w; Thu, 24 Dec 2026 12:31:23 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 45A5960B51
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114247;
-	b=eRxI9ijgzNuHlxp77sATJ2eI9xQMj1noTn5bTbem5Hqu1pBhy1R8ob67Ll1GCN/g5nQg
-	 jLCOdnL1vmsg60adl8TZ4XpbUXdg1gGqgxP/W0vc6VjUi1oofzMBbcd30Vz752udWSXPq
-	 4T2Lz9WtmJw3kD8XglZ8yYe2N2jizuM8ttIBkkRTYAxMiVOlBpnXbmwXCHAQ6+edQyOyS
-	 oEejJbH0v3xAbtJOhE2fdTASZ7dUBsV5arrpJV5lHj90qrtWOj3S18JmXBy+Z9nZV4/vy
-	 Wi9VSU7o185URIdfwFIqXvIDgACQ0H9SCHe3RvS7qPF2jvRHJQ6eF3gkzgUfId203Jg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798115483;
+	b=YXQwxa/dMJ2C8YGqSiVnMQCTDdTe+OYJo0j9S77g6a4kl95A/ti5UNBYbo37mLEPM9Ay
+	 TPCtBEz8SI/+rYwx/hWJTl6Uz8XRpa6zreBiJCqpRKLv4XMlJTMqBGu402ARLsSK0kQ7D
+	 ecsgdsZDTxp9UB995k4jPiP14/TQJfU5jBTm8TqSRqbliG6VITMer8vdW7jTqxorhQiIO
+	 Bkca8LS/XSPpT7OD/qQuUZP2PY7gUS1qCaKnLRkKER/0BvoVvyweH+gQr6mtJMi3tdkD9
+	 7Xl7B/FMFwfE/Pnbt3GhCuOYdzm7ZOH8Ai0Hi6ES2NKbbHky/thjclP8Mx0dM39eT4g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798114247;
+	c=relaxed/relaxed; t=1798115483;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
-	b=iU3qFs0qvWYqxd3+3zndm/fuHwCavvIOtbilO6QQGKImbVo+Up+w9n0xZzdKfFbeX6D4
-	 SO4kdEFFWIjmaVqZCHb864WqZrFNSnMdolgkG8Hyn/1sfL5eKAAiHNaa0vnDdFInJ3/EG
-	 6TQ6+n306PKBW/ACHX3rpAnOZ4iKzz6jNY407dwVgAjknuOvQ0wYt9YtIFNVWN8aI+qNm
-	 c7U3JhkqvwrN8W5u0WgPOjrUTJ1zbOJez+7iA13HFJYrQp9jhw8OVQGjgMhIL+cP9WFTa
-	 zSN6eDYfuKkMz88/FlUnlV0POCZPun1+QuYVerO8fz4Kinb7jALTYkCsQA2pr+GfABA==
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:DKIM-Signature:Authentication-Results-Original:
+	 Received:Received:Message-ID:Date:User-Agent:From:Subject:To:Cc:
+	 Content-Language:Content-Type:Content-Transfer-Encoding:
+	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 x-checkrecipientrouted:NoDisclaimer:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=DY4OR9RFiVDSK8w3KrkMwTCWU61Etkx2SqEloM05oQ0=;
+	b=QSNASQM+IKT8sr3ZpUBhObsnSzQs1Ha/6gZQYVbyZUZyLS9zxnEfOF5nSU+RDStEubla
+	 AB8Zq7E60MGEdKB/0OFe9UtIy1RdS8Ek+iXTuAelLDe1wNzRXfy5choKzHru57HU217sr
+	 KGYnP5ARuzpdxk31ZCdZNUf1ymmePeyKaEJiv+M5vDiOTiomyLa/wQa3xp7EiOf0IFfu4
+	 Qoqlq/fY6wGIr/oq3nU5hVxOsQGJIKBwmFE5DV5sK7P7f3h2eDINyby9M8M9vVx5CQq1X
+	 luyyPTvwGZCFoqPkvk68ADLofEfOu/oABln/ba+xA/JoqY56iiTflPXSjpBNltiEeHw==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798114247;
-	bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=epqapurSawn/1NNhvgeswi4UMYfSS22sfKAJr8WZfIYlExGTRwHTrzEVDQWY3zHbG
-	 Ff/9Plts5b23t0N/sLFzY4XwNKh4miDq8ib2+t1yVTG54r1cTVv/lXj+/0szs+wugc
-	 Xr+5NtRupMba3pKoesj9vpfrGRj5ksxJXgd1/kbunnrP/L3TB9Hw1UxLUEtlG4JQ25
-	 NMDJXjUMZDHjnYcLQS2yYw2MtwgsXmXshH49grTfffP0I5vFeKEyZq/hjM460YKUqW
-	 zg+ezQPuhrU48HX4YWOTEy1ERVctzMjZK53DsAHDBZIZTn5NTvjPIPZ07hjwalOwFN
-	 xYQhmPiFtElXQ==
+	d=lists.u-boot-project.org; s=default; t=1798115483;
+	bh=DY4OR9RFiVDSK8w3KrkMwTCWU61Etkx2SqEloM05oQ0=;
+	h=Date:From:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=J5nutalPt80ZYUkz+qsrxZ1mAyIzp276G/EaOQqhT29HjNhT6V+LZvrQYYNfo7vTj
+	 3az6iKHw/TEanyOBLAVeg9dM5XiR/56XRnl/RrTFO7MpN/lygbZRQMrXKU4Uh7tcv4
+	 bnsEwpzCCRax4SHg5Ud25uaoXcf0JPl90ZfUmDOtQrBpLIXVa9+Rqd2ZWd7RhZUnwU
+	 evqJbEwPB6eBzpXQix3FmgplliqMOja6vbfQMGKPmn+VC77+RwNKzCao0D8939bRKE
+	 Wq0mPnsCgsfTt9xHAPXulr6KkhGGsxfLcGEqqlp8yAgpPsvKM+/xiHdd1b+Ov9ZF6A
+	 lso/ofiVzqb/g==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 1F35E60D84;
-	Thu, 24 Dec 2026 12:10:47 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 285BE389
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:27 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 45A5960B51;
+	Thu, 24 Dec 2026 12:31:23 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id B90391A6
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:31:22 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 17B104008F
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:27 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9EB5E811EA
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:31:22 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id qTjtxFCNX93Q for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 653004042B
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::32f"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 0ygGl8EZr3f2 for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 12:31:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org AC802810AA
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=2
+ smtp.remote-ip="2a01:111:f403:c201::3"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::32f; helo=mail-wm1-x32f.google.com;
- envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=sartura.hr
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=sartura.hr header.i=@sartura.hr
- header.a=rsa-sha256 header.s=sartura header.b=nTkr7cT5
-Received: from mail-wm1-x32f.google.com (mail-wm1-x32f.google.com
- [IPv6:2a00:1450:4864:20::32f])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 653004042B
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:25 +0000 (UTC)
-Received: by mail-wm1-x32f.google.com with SMTP id
- 5b1f17b1804b1-4bdb7bf1054so19611535e9.1
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sartura.hr; s=sartura; t=1798114223; x=1798719023;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
- b=nTkr7cT53Xycei63te3bqqcyq4b1JvgpNnvC5jSlfhjwdjoJFYkkNlkchqBCgnNd9U
- 1lKPptAI9jZRtgbNrQV7Luy/OZhpsc0I46zSWkMN+MuQy1kFERLXtDGCgT8jmen9ZjXp
- AKEVNlTiTIor55DmCKRiqdBlRiXzwPdhtQ2Pd+eyZsls7LJSwmvEvrbF63iMgLQEErir
- XUmcoIH8YXHhpOv1eAvpMJWnk/9aPqowOmRcYdC2S42JUIZcPf2v7elFudfXLNVVKiPs
- 7DucqSmUXbI2plzd58VluWIshQejZpDqzvNrY5zNtuVZxQ0yOrnDmSLAy/cEE+xdslyX
- S3NA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798114223; x=1798719023;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=9omXtyQ+kqzy9DwogK6AzuV5D9Pvw8LXqxKGI7Kpu04=;
- b=CHtWrGsvgLYzai01Sz6wzXbLxLiSA4M0+uisoUiy8zpLUBA1t/aIvKQtUl+a3PoSkj
- 0AuOw0d+XHpphUspUumbbuqTi2DzX4I3FuEg9b8Umow7xBegQP5mQPoandd93pcwgB3k
- RBjPhQPr8rlMMg7WBQCeTvU/dNeWxJ9RrNWZTL/SVWZeb8LzReRnpl4dwUdIv/CjL3oF
- fmNoWn/hrbktmaUg0KgmgtlzMpUj8QWjPSZAKd3tDNOtUKFxC0RVCuq5oIY2zkZ2Q4WS
- YQ4e+IJjMevRi4vNXKArCuYUt8OvyqmXHc+VN1Tvt3GcBhHdC6t8llyNoZTlQ3+IX4hh
- UQyw==
-X-Forwarded-Encrypted: i=1;
- AL+hErH5M/iVCotGWqUFMwxXCBu35rahjXQPKq6PghQtPSEeUNsB9tUe8ZWTG51h4Gf1ST2TQPnSdv8=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uE1Cj269KOf0rUzmZWI1G7sxyBhOwl+CcFY6C7Gvr36aBTYmtyn
- tGo+h7nyK+tcE0qfs+epsl/xHdwqjh4oU/yLWJOlWyD28AYYOatOPi5LVaYHCi4BJmk=
-X-Gm-Gg: AZFdTZfjWTZl6V8BahFzR20yfdU/A9+ByaE4H6ckoFe1tzKVkwa0seMK+3t9RY9gd50
- 7WsXsRq5a7UCTRI0Xl6XJxGBtsx7tWfxnuRTtj9clpK4yOx6Ofpo/hfkr3kZSAWyJVVdmGzGLOT
- SVAAAK+9tk2svu7NBLWtyU49OZRebCF71syAuJCKnYZuQ+NLxlm6gVXXrRFzvsBZ4sOhTPLF0LI
- sszaqzQ7QMUdUBcxXtT021pisjOd/JW6skyuNP1KYzIB1CvsnjgzZnrDTTWBB1QZ62JD5yQPJTR
- cSODuANQZCspZRAE2Ak156iJjyUIj7nslpLAOwT9SCskd4oEreuKOkNd2BYw1ScpWVl8S8MO8R/
- ef7vZW3nlA6JUCqLVAP1O/RcNc8MUXReA928uNk+bXcDk6swL8+7D/flwcI72fyHoxCWjrJk03X
- yfcVjPwHrp1v6mv9DZjmUZL8XIWEU0pDsOHnTaF1duZY3nPJ6z3CQfpCx5stWERRn/Gyl1h39ai
- 5YfBIAxxUJUEXkEWTuLuzEybNut03L4MS93o/bT9SRX1wgkpwfvz92rWZx8RwuJeDq2f6ryIG23
- vrf0Lnw6h865GyKlMj2bqvklpYPnCS1T2MZQEW7c1lILIxdRgDcUGdCmKPdVhzxJ4a+1INo44rz
- 9tpqLaMToc3mnYrfFfrxq/7oVbP17T7tncxhERYl04mJeRPAhEtqv9uYY5IVBXLItBsfCAiB6Ij
- dqvfO561PcGrLsSQACSaNi8JSMmJ6b/vKQttU0i6upwxAKslQ+J0H0rtKiwhIx
-X-Received: by 2002:a05:600c:3e0b:b0:4bd:d16d:70c0 with SMTP id
- 5b1f17b1804b1-4bdd16d74d2mr148246405e9.1.1798114223539; 
- Thu, 24 Dec 2026 04:10:23 -0800 (PST)
-Received: from threadripper-fedora-workstation
- (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.22
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 04:10:23 -0800 (PST)
-From: Robert Marko <robert.marko@sartura.hr>
-To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
- hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com,
- tanmay.kathpalia@altera.com, ehristev@kernel.org,
- marek.vasut+usb@mailbox.org, u-boot@lists.u-boot-project.org,
- claudiu.beznea@tuxon.dev
-Cc: luka.perkov@sartura.hr,
-	Robert Marko <robert.marko@sartura.hr>
-Subject: [PATCH v3 13/13] ARM: microchipsw: add EV23X71A board support
-Date: Thu, 24 Dec 2026 13:08:36 +0100
-Message-ID: <20261224121002.254921-14-robert.marko@sartura.hr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224121002.254921-1-robert.marko@sartura.hr>
-References: <20261224121002.254921-1-robert.marko@sartura.hr>
+ client-ip=2a01:111:f403:c201::3;
+ helo=as8pr04cu009.outbound.protection.outlook.com;
+ envelope-from=jerome.forissier@arm.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com
+ header.a=rsa-sha256 header.s=selector1 header.b=sPnvv1sG; 
+ dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com
+ header.a=rsa-sha256 header.s=selector1 header.b=sPnvv1sG
+Received: from AS8PR04CU009.outbound.protection.outlook.com
+ (mail-westeuropeazlp170110003.outbound.protection.outlook.com
+ [IPv6:2a01:111:f403:c201::3])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id AC802810AA
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:31:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DY4OR9RFiVDSK8w3KrkMwTCWU61Etkx2SqEloM05oQ0=;
+ b=sPnvv1sGFHwRvneacmOThPrgS69/bduEOAOwEv0MHHKbs3H1mGzC1w2qZ7PKfS0OTqnPp2V/JzkDDGbgS4uLKIHSH1T/LbdyAqLN8UoHCdiLh4Fbn9dupvaZt6TsKciWANhCfIaOXPvjhDF5hlLc/PYnqMXOOQsNXr6u6FFXMnM=
+Received: from AM0PR02CA0198.eurprd02.prod.outlook.com (2603:10a6:20b:28e::35)
+ by GV1PR08MB9916.eurprd08.prod.outlook.com (2603:10a6:150:a6::22)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Thu, 24 Dec
+ 2026 12:31:10 +0000
+Received: from MI3PEPF00008557.eurprd05.prod.outlook.com
+ (2603:10a6:20b:28e:cafe::22) by AM0PR02CA0198.outlook.office365.com
+ (2603:10a6:20b:28e::35) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.731.13 via Frontend Transport; Thu,
+ 24 Dec 2026 12:31:10 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 4.158.2.129) smtp.mailfrom=arm.com;
+ dkim=pass (signature was verified)
+ header.d=arm.com;dmarc=pass action=none header.from=arm.com;
+Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
+ 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
+ client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
+Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
+ MI3PEPF00008557.mail.protection.outlook.com (10.167.240.11) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12
+ via Frontend Transport; Thu, 24 Dec 2026 12:31:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1; 
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DY4OR9RFiVDSK8w3KrkMwTCWU61Etkx2SqEloM05oQ0=;
+ b=sPnvv1sGFHwRvneacmOThPrgS69/bduEOAOwEv0MHHKbs3H1mGzC1w2qZ7PKfS0OTqnPp2V/JzkDDGbgS4uLKIHSH1T/LbdyAqLN8UoHCdiLh4Fbn9dupvaZt6TsKciWANhCfIaOXPvjhDF5hlLc/PYnqMXOOQsNXr6u6FFXMnM=
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=arm.com;
+Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
+ (2603:10a6:20b:740::16) by AM9PR08MB5940.eurprd08.prod.outlook.com with HTTP
+ via P2P; Thu, 24 Dec 2026 12:30:33 +0000
+Received: from AM0PR08MB11733.eurprd08.prod.outlook.com
+ ([fe80::29d7:e9ba:ff69:a0c3]) by AM0PR08MB11733.eurprd08.prod.outlook.com
+ ([fe80::29d7:e9ba:ff69:a0c3%3]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 12:30:33 +0000
+Message-ID: <d209239f-b8db-4f8f-8d0e-41214907cb7e@arm.com>
+Date: Thu, 24 Dec 2026 13:30:32 +0100
+User-Agent: Mozilla Thunderbird
+From: Jerome Forissier <jerome.forissier@arm.com>
+Subject: [GIT PULL] Please pull net-20261224 into main
+To: Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, nd@arm.com
+Content-Language: en-US
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PA7P264CA0083.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:349::19) To AM0PR08MB11733.eurprd08.prod.outlook.com
+ (2603:10a6:20b:740::16)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: AM0PR08MB11733:EE_|AM9PR08MB5940:EE_|MI3PEPF00008557:EE_|GV1PR08MB9916:EE_
+client-request-id: 50f8c56e-8cf6-4f1b-a3b7-26c85fc9b3db
+request-id: b8d8c52f-d052-48bd-e135-08df61b9b498
+X-MS-Office365-Filtering-Correlation-Id: aa67cf2d-9bc9-49e6-382c-08df61b9ca1c
+x-checkrecipientrouted: true
+NoDisclaimer: true
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted: BCL:0;
+ ARA:13230040|23010399003|366016|261223233116899003|1800799024|376014|18002099003|261028144727099003|10067099003|261009223027099003|261021123027099003|261021121427099003|261102123227099003|261022105027099003|261026140227099003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info-Original: j5yJiD7KFvi8HODGCWzdtJWY0Oe9TVDjr992yzNV03LhXgmsfIov1Oer9RPDKQKUNRvio/pS3NoceYASNpHQKx9W3uI1yBIH7CeCj7s573UOqZc/6QrMHJGZc69eicZwxLMKx1Bs2Vw8Zg1NkeVLM8/UplKTGAuEhldrTsBlg+rsxtaO2mbMkFIFhrLWKrb83Tr4Oz9H7nzRY7oWLJVwfl5WGeGfTWd/5+DNt7oHx6hCPTrzfAY9MAKYLvSVmez7R576SRPcV1794jaFamzQIH2+RKfYWGrnPpmwAm/3YC3mKovKDmQCBUOe/tAFYG7fBrEUBm/MIm+A6o3On0L+3JQ4QzNsHNBHA1zHJyvhCgQIP25vAAdDt2Kt0s8rnrUKy8fepSUKKRZy4XL3GHPLJ2OCaMwicMfTnyj5N/93GzFzo7xM6rNPmtqjQtytsCtvQjQCpZIWJwz9q1ldmEKdw4H3iAiKugXY+OlraDluWoQVYR54/+z8nNxja/jckwtFm1fteuNEN637vyJeL8JX+wyRV8eL1YTq80ol9UjULKIp1wefmCNRDrY9Y+sjYH7HiLxHZ7xvi6ETVoseafAMW8ZBEizyFNdZtHfNgl6MdHtMA9degy29k2wFkuzlKFQq
+X-Forefront-Antispam-Report-Untrusted: CIP:255.255.255.255; CTRY:; LANG:en;
+ SCL:1; SRV:; IPV:NLI; SFV:NSPM; H:; PTR:; CAT:NONE;
+ SFS:(13230040)(23010399003)(366016)(261223233116899003)(1800799024)(376014)(18002099003)(261028144727099003)(10067099003)(261009223027099003)(261021123027099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(56012099006)(11063799006);
+ DIR:OUT; SFP:1101; 
+X-Exchange-RoutingPolicyChecked: F+HJIlQMjTMFD98/9m4PFcHyIbRlzw7wbw4yJfQqKwDr6S0Z+rUFt2K1rVx2fxh1ytkW06QIynD3FentYgtgrUsvee2VmyKr7qxxCcnOE5Oe8BWgR3E8x1E/NbLKRwAC+JS5tTIULOhv7nP+W2i0+4ZpMYdneVeEp3hqekol4f6N0vJYu5as96etNJ6W04RJAub6tc4E9MwUqPka2kIPi2e2+QWe2+JQcITyWlKwjmePOiLKM04MQfBcy8zgYVOzbVeuAly/u74ltp24wfvjEAqPZhidAsNCMCudaNV3KFcAck422IxuRGUvmzSw5KcGIyhRQFowkw0wIX9tmAZWHA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR08MB5940
+X-EOPAttributedMessage: 0
+X-MS-Exchange-Transport-CrossTenantHeadersStripped: MI3PEPF00008557.eurprd05.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs: b8d8c52f-d052-48bd-e135-08df61b9b498
+X-Microsoft-Antispam: BCL:0;
+ ARA:13230040|35042699022|23010399003|82310400026|261223233116899003|14060799003|376014|1800799024|36860700016|261021123027099003|10067099003|261009223027099003|261021121427099003|13003099007|261102123227099003|56012099006|261022105027099003|261028144727099003|11063799006|261026140227099003|18002099003;
+X-Microsoft-Antispam-Message-Info: h8C09mPJ0sEPM2cYr1coGcRh0IcpQFjKwqW9BohrxVUUxew6sncoAmztIfWT5B4OtrXUtu1gI+lGfViIK135GS2e74D+cc45DRDhk9oDuPH+no2lSrusd671ScExhQYOZfnnGqCG9sPByLZz3a2qKFsn/jgB5L2xN/3b073pFyNNBGXzxxReMpv93qPYZVuIb+grWxqzYF7ejt3T5gWVbkYtbbDa+gEWk6vCQFDGXvw+0X/DIe4TCkWtYujrNuPfGzpMGeIKax8oiBXjxW02G8B5eJu1jX5MNi6bARNR9dlGr4o32RRJhPCzg6MrXYU0WYTwJwkP2ps01Rg4G38snaaRBIxS4A3IcEdr36FPjCPOqLKmKvVoiNpU3WHkiheA+iem7nfe0QWGdrfPHSx9NNLI/68RPVky35JWAv7gltxV4g/IDRSpClu0cgfUu2y6RkGRfyoqO9THaJ4hMnJOlU95UxdAP6K/sjy+SUMUbZUwTT9/5aocNVoAvvX8R63ZHp5Ou9zBFWkK/WEoJiaZkc8RKmE/O1aYi5nWXHRscN/eM6pk7KBj7jeEhogXpc27r7m/050MX+n6/Z5xoOCBG4cv6+pLE6EVbDyyn7Siw7GbrRUquRjpkeA7Y3Ts/InhwMHW5VBWj0uzAx+HfRz+DQ==
+X-Forefront-Antispam-Report: CIP:4.158.2.129; CTRY:GB; LANG:en; SCL:1; SRV:;
+ IPV:NLI; SFV:NSPM; H:outbound-uk1.az.dlp.m.darktrace.com;
+ PTR:InfoDomainNonexistent; CAT:NONE;
+ SFS:(13230040)(35042699022)(23010399003)(82310400026)(261223233116899003)(14060799003)(376014)(1800799024)(36860700016)(261021123027099003)(10067099003)(261009223027099003)(261021121427099003)(13003099007)(261102123227099003)(56012099006)(261022105027099003)(261028144727099003)(11063799006)(261026140227099003)(18002099003);
+ DIR:OUT; SFP:1101; 
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: jXm0Xk1PxxcWngknKjc6ugZ+mBiDG4f6H4418y/rfuM9eU+QO+NW2uc1w7o7iiCFPFAD2CFy3Aifon2oS58eJuMl3uWsK3mbuEhCpZLspLNVwdJWmwFXypuJiolaxYAPKS/CAelJAVSUb3gWngH6gHuxMtLob1L/sHo/OcoflHblLrr+nIeLiEY9FF8dJJBob1GH8cZZaq2oIP2JWuO2w1j5F1aMe2NvvGoFt2lPn1bIR8szanApJBXvqUkKPhvo9Z24SydX0Cu7nxQ+ho9V/1IbQ2lIgRPXUBNX8Y1ErWqV/9RyBfUYTwqGf+Ssb4W2JzvTfvx0Sex20P72kph/kOCgI+2BNKUcD/76ux44RhHhp5ZKLfC/bD52bISMgcKvXZdaQZdpOZlhQv458YvSumNoKhgMFSDRA3vekI5WvaqOsDgDA84QTNIEgYQYeYWq
+X-OriginatorOrg: arm.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 12:31:09.6362 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa67cf2d-9bc9-49e6-382c-08df61b9ca1c
+X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d; Ip=[4.158.2.129];
+ Helo=[outbound-uk1.az.dlp.m.darktrace.com]
+X-MS-Exchange-CrossTenant-AuthSource: MI3PEPF00008557.eurprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR08MB9916
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -161,341 +211,51 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the EV23X71A reference board code and defconfig for booting
-U-Boot under TF-A with the upstream device tree.
+Hi Tom,
 
-Describe the SDMMC controllers in the LAN969x U-Boot include and
-enable the onboard eMMC and QSPI flash in the EV23X71A include.
+The following changes since commit 904d52b8cc8ae5e7983fc2a328a1fde200702c93:
 
-Signed-off-by: Robert Marko <robert.marko@sartura.hr>
----
+  Prepare v2027.01-rc5 (2026-12-21 16:38:10 -0600)
 
-Changes in v3:
-- Split the board code, U-Boot device tree includes and defconfig
-  out of the v2 LAN969x architecture patch. Keep the upstream
-  device tree and leave networking disabled in this series.
-- Add SPDX tags to the device tree includes and tidy the board code.
+are available in the Git repository at:
 
-Changes in v2:
-- Use the upstream SoC and board device trees. Keep the missing
-  SDMMC nodes and the U-Boot board settings in the local includes.
-- Fill gd->dram[] using the current DRAM bank interface.
-- Enable lwIP, SGPIO and the GPIO I2C mux in the EV23X71A defconfig.
-- Enable PHY_SMSC for the upstream LAN8841 driver.
+  https://git.u-boot-project.org/u-boot/custodians/u-boot-net tags/net-20261224
 
- arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi |  28 ++++++
- arch/arm/dts/lan969x-u-boot.dtsi          |  27 +++++
- arch/arm/mach-microchipsw/Kconfig         |  11 +++
- board/microchip/lan969x/Makefile          |   3 +
- board/microchip/lan969x/lan969x.c         | 114 ++++++++++++++++++++++
- configs/microchip_ev23x71a_defconfig      |  71 ++++++++++++++
- 6 files changed, 254 insertions(+)
- create mode 100644 arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
- create mode 100644 arch/arm/dts/lan969x-u-boot.dtsi
- create mode 100644 board/microchip/lan969x/Makefile
- create mode 100644 board/microchip/lan969x/lan969x.c
- create mode 100644 configs/microchip_ev23x71a_defconfig
+for you to fetch changes up to 8a8ec4755e5c65660726b8b228b931b0f72f97b8:
 
-diff --git a/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi b/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
-new file mode 100644
-index 00000000000..6e369ea899e
---- /dev/null
-+++ b/arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
-@@ -0,0 +1,28 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+#include "lan969x-u-boot.dtsi"
-+
-+&qspi0 {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "jedec,spi-nor";
-+		reg = <0>;
-+		spi-max-frequency = <100000000>;
-+		spi-tx-bus-width = <1>;
-+		spi-rx-bus-width = <4>;
-+		m25p,fast-read;
-+	};
-+};
-+
-+&sdmmc0 {
-+	pinctrl-0 = <&emmc_sd_pins>;
-+	pinctrl-names = "default";
-+	bus-width = <8>;
-+	mmc-ddr-1_8v;
-+	non-removable;
-+	no-sd;
-+	no-sdio;
-+	disable-wp;
-+	status = "okay";
-+};
-diff --git a/arch/arm/dts/lan969x-u-boot.dtsi b/arch/arm/dts/lan969x-u-boot.dtsi
-new file mode 100644
-index 00000000000..1a8c97d7240
---- /dev/null
-+++ b/arch/arm/dts/lan969x-u-boot.dtsi
-@@ -0,0 +1,27 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+
-+&axi {
-+	sdmmc0: mmc@e0830000 {
-+		compatible = "microchip,lan9691-sdhci",
-+			     "microchip,sam9x60-sdhci";
-+		reg = <0xe0830000 0x300>;
-+		interrupts = <GIC_SPI 64 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC0>;
-+		clock-names = "hclock", "multclk";
-+		assigned-clocks = <&clks GCK_ID_SDMMC0>;
-+		assigned-clock-rates = <100000000>;
-+		status = "disabled";
-+	};
-+
-+	sdmmc1: mmc@e0838000 {
-+		compatible = "microchip,lan9691-sdhci",
-+			     "microchip,sam9x60-sdhci";
-+		reg = <0xe0838000 0x300>;
-+		interrupts = <GIC_SPI 50 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&fabric_clk>, <&clks GCK_ID_SDMMC1>;
-+		clock-names = "hclock", "multclk";
-+		assigned-clocks = <&clks GCK_ID_SDMMC1>;
-+		assigned-clock-rates = <50000000>;
-+		status = "disabled";
-+	};
-+};
-diff --git a/arch/arm/mach-microchipsw/Kconfig b/arch/arm/mach-microchipsw/Kconfig
-index c759b0cbd7c..27611a8db2b 100644
---- a/arch/arm/mach-microchipsw/Kconfig
-+++ b/arch/arm/mach-microchipsw/Kconfig
-@@ -25,4 +25,15 @@ config TARGET_LAN969X
- 
- endchoice
- 
-+config SYS_BOARD
-+	string "Board name"
-+	default "lan969x" if TARGET_LAN969X
-+	default ""
-+	help
-+	  Select the board directory used to build the platform support.
-+	  The LAN969x target defaults to the shared LAN969x board code.
-+
-+config SYS_CONFIG_NAME
-+	default "lan969x" if TARGET_LAN969X
-+
- endif
-diff --git a/board/microchip/lan969x/Makefile b/board/microchip/lan969x/Makefile
-new file mode 100644
-index 00000000000..97e3de097b4
---- /dev/null
-+++ b/board/microchip/lan969x/Makefile
-@@ -0,0 +1,3 @@
-+# SPDX-License-Identifier: GPL-2.0+
-+
-+obj-y	:= lan969x.o
-diff --git a/board/microchip/lan969x/lan969x.c b/board/microchip/lan969x/lan969x.c
-new file mode 100644
-index 00000000000..509b3370592
---- /dev/null
-+++ b/board/microchip/lan969x/lan969x.c
-@@ -0,0 +1,114 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (C) 2022 Microchip Technology Inc. and its subsidiaries.
-+ */
-+
-+#include <asm/io.h>
-+#include <asm/armv8/cpu.h>
-+#include <asm/armv8/mmu.h>
-+#include <dm/uclass.h>
-+#include <dm/uclass-internal.h>
-+#include <linux/sizes.h>
-+#include <asm/global_data.h>
-+#include <env.h>
-+#include <env_internal.h>
-+
-+#include <asm/arch/soc.h>
-+
-+DECLARE_GLOBAL_DATA_PTR;
-+
-+static struct mm_region fa_mem_map[] = {
-+	{
-+		.virt = PHYS_SDRAM_1,
-+		.phys = PHYS_SDRAM_1,
-+		.size = PHYS_SDRAM_1_SIZE,
-+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-+			 PTE_BLOCK_INNER_SHARE
-+	}, {
-+		.virt = LAN969X_SRAM_BASE,
-+		.phys = LAN969X_SRAM_BASE,
-+		.size = LAN969X_SRAM_SIZE,
-+		.attrs = PTE_BLOCK_MEMTYPE(MT_NORMAL) |
-+			 PTE_BLOCK_INNER_SHARE
-+	}, {
-+		.virt = LAN969X_QSPI0_MMAP,
-+		.phys = LAN969X_QSPI0_MMAP,
-+		.size = LAN969X_QSPI0_RANGE,
-+		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
-+			 PTE_BLOCK_NON_SHARE |
-+			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
-+	}, {
-+		.virt = LAN969X_DEV_BASE,
-+		.phys = LAN969X_DEV_BASE,
-+		.size = LAN969X_DEV_SIZE,
-+		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
-+			 PTE_BLOCK_NON_SHARE |
-+			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
-+	}, {
-+		.virt = LAN969X_USB_BASE,
-+		.phys = LAN969X_USB_BASE,
-+		.size = LAN969X_USB_SIZE,
-+		.attrs = PTE_BLOCK_MEMTYPE(MT_DEVICE_NGNRNE) |
-+			 PTE_BLOCK_NON_SHARE |
-+			 PTE_BLOCK_PXN | PTE_BLOCK_UXN
-+	}, {
-+		/* List terminator */
-+		0,
-+	}
-+};
-+
-+struct mm_region *mem_map = fa_mem_map;
-+
-+int dram_init(void)
-+{
-+	gd->ram_size = tfa_get_dram_size();
-+
-+	/* Fall-back to compile-time default */
-+	if (!gd->ram_size)
-+		gd->ram_size = LAN969X_DDR_SIZE_DEF;
-+
-+	return 0;
-+}
-+
-+static void add_memory_bank(int bankno, phys_addr_t start, phys_size_t size)
-+{
-+	gd->dram[bankno].start = start;
-+	gd->dram[bankno].size = size;
-+}
-+
-+int dram_init_banksize(void)
-+{
-+	int bankno = 0;
-+	phys_addr_t start;
-+	phys_size_t size;
-+
-+	/* Add DDR */
-+	add_memory_bank(bankno++, PHYS_SDRAM_1, gd->ram_size);
-+
-+	/* First the lower half of SRAM */
-+	size = tfa_get_sram_info(0, &start);
-+	if (size)
-+		add_memory_bank(bankno++, start, size);
-+
-+	/* Upper half of SRAM has 1st 128K reserved for BL31 */
-+	size = tfa_get_sram_info(1, &start);
-+	if (size)
-+		add_memory_bank(bankno++, start, size);
-+
-+	return 0;
-+}
-+
-+int arch_cpu_init(void)
-+{
-+	return 0;
-+}
-+
-+int mach_cpu_init(void)
-+{
-+	return 0;
-+}
-+
-+int board_init(void)
-+{
-+	return 0;
-+}
-diff --git a/configs/microchip_ev23x71a_defconfig b/configs/microchip_ev23x71a_defconfig
-new file mode 100644
-index 00000000000..16113389b46
---- /dev/null
-+++ b/configs/microchip_ev23x71a_defconfig
-@@ -0,0 +1,71 @@
-+CONFIG_ARM=y
-+CONFIG_POSITION_INDEPENDENT=y
-+# CONFIG_ARM64_SUPPORT_AARCH32 is not set
-+CONFIG_ARCH_MICROCHIPSW=y
-+CONFIG_TFABOOT=y
-+CONFIG_NR_DRAM_BANKS=3
-+CONFIG_ENV_OFFSET=0x0
-+CONFIG_DEFAULT_DEVICE_TREE="microchip/lan9696-ev23x71a"
-+CONFIG_SYS_BOOTM_LEN=0x4000000
-+CONFIG_SYS_LOAD_ADDR=0x64000000
-+CONFIG_DEBUG_UART_BASE=0xe0040200
-+CONFIG_DEBUG_UART_CLOCK=250000000
-+CONFIG_DEBUG_UART=y
-+# CONFIG_EFI_LOADER is not set
-+CONFIG_FIT=y
-+CONFIG_FIT_VERBOSE=y
-+# CONFIG_LEGACY_IMAGE_FORMAT is not set
-+CONFIG_HUSH_PARSER=y
-+# CONFIG_HUSH_OLD_PARSER is not set
-+CONFIG_HUSH_MODERN_PARSER=y
-+CONFIG_CMD_CLK=y
-+CONFIG_CMD_GPIO=y
-+CONFIG_CMD_I2C=y
-+CONFIG_CMD_MMC=y
-+CONFIG_CMD_MTD=y
-+CONFIG_CMD_PART=y
-+CONFIG_CMD_USB=y
-+CONFIG_CMD_WDT=y
-+CONFIG_NO_NET=y
-+CONFIG_EFI_PARTITION=y
-+CONFIG_ENV_IS_IN_MMC=y
-+CONFIG_ENV_MMC_USE_SW_PARTITION=y
-+CONFIG_ENV_MMC_SW_PARTITION="Env"
-+CONFIG_MICROCHIP_SGPIO=y
-+CONFIG_CLK=y
-+CONFIG_CLK_LAN966X=y
-+CONFIG_DM_I2C=y
-+CONFIG_SYS_I2C_AT91=y
-+CONFIG_I2C_MUX=y
-+CONFIG_I2C_MUX_GPIO=y
-+# CONFIG_INPUT is not set
-+CONFIG_LED=y
-+CONFIG_LED_GPIO=y
-+CONFIG_MISC=y
-+CONFIG_MICROCHIP_FLEXCOM=y
-+CONFIG_MMC_SDHCI=y
-+CONFIG_MMC_SDHCI_ATMEL=y
-+CONFIG_MTD=y
-+CONFIG_DM_MTD=y
-+CONFIG_DM_SPI_FLASH=y
-+CONFIG_SPI_FLASH_SFDP_SUPPORT=y
-+CONFIG_SPI_FLASH_SST=y
-+CONFIG_SPI_FLASH_MTD=y
-+CONFIG_PINCTRL=y
-+CONFIG_PINCTRL_LAN969X=y
-+CONFIG_SERIAL_SEARCH_ALL=y
-+CONFIG_DEBUG_UART_ANNOUNCE=y
-+CONFIG_DEBUG_UART_SKIP_INIT=y
-+CONFIG_ATMEL_USART=y
-+CONFIG_SPI=y
-+CONFIG_DM_SPI=y
-+CONFIG_ATMEL_QSPI=y
-+CONFIG_SYSRESET=y
-+CONFIG_SYSRESET_GPIO=y
-+CONFIG_USB=y
-+CONFIG_USB_XHCI_HCD=y
-+CONFIG_USB_DWC3=y
-+CONFIG_USB_DWC3_GENERIC=y
-+CONFIG_DESIGNWARE_WATCHDOG=y
-+CONFIG_WDT=y
-+CONFIG_REGEX=y
+  net: dwc_eth_xgmac: Fix 100 ms timeout units (2026-12-24 11:34:24 +0100)
+
+----------------------------------------------------------------
+Pull request net-20261224.
+
+net:
+- net: dwc_eth_xgmac: Fix 100 ms timeout units
+
+net-legacy:
+- net: tftp: answer a repeated write request in tftpsrv
+
+----------------------------------------------------------------
+James Clark (1):
+      net: dwc_eth_xgmac: Fix 100 ms timeout units
+
+Victor Cheng-Yen Yang (1):
+      net: tftp: answer a repeated write request in tftpsrv
+
+ drivers/net/dwc_eth_xgmac.h |  2 +-
+ net/tftp.c                  | 32 ++++++++++++++++++++++++--------
+ 2 files changed, 25 insertions(+), 9 deletions(-)
+
+CI link: https://git.u-boot-project.org/u-boot/custodians/u-boot-net/-/pipelines/2595
+
+Thanks,
 -- 
-2.56.1
+Jerome
 
