@@ -1,153 +1,143 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D8ED606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 08:00:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58AB606A326
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 08:02:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WKj9yTGf;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N118whVq
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BrrWGnNF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PGEzQd5C
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 48BB140CFB;
-	Thu, 24 Dec 2026 08:00:56 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 86AB860B57;
+	Thu, 24 Dec 2026 08:02:59 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Ybwgf6kkkUj7; Thu, 24 Dec 2026 08:00:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9882F40C98
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798099254;
-	b=lXIj0tL6H4QbzdaeS7EHxRyXFTMer+ycYdJWnp2kpju6gh11dYgAaYXqfdNcHe26sQvQ
-	 ruTtFnB9/m46ldytp/A/toJELP9RqLXaARX5CIE9i0MsH3wxOd34r9lMBN7DfjJPxtI0B
-	 +pKTczvGnOd/HvN7e9yVDC0caj+il0GR+p42zC6q7DVnPwus0kI1yEqzX4oqVVF5PTXTf
-	 JE2PbAitJSPtj8Tan6FjUX+QFnTLEemxoxtJ1jSYH+vydKyjA/ComCwUhws0F1NjA7k1E
-	 9uJAExxQ4V1D4nOzWrvJQkQaquakiPLB4mnT0pzb/Wx5v2UdFRLALq2vb/f2a+o6AKA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id BU4ouhvqSl7c; Thu, 24 Dec 2026 08:02:58 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0F96760B19
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798099378;
+	b=jVw2ar/65w/kM9oAK3EYpuMY5QO2CjEoxTarl9wLAE91YH7uKPSrYUUW5BR/nzCC2tkH
+	 x45H8sNgwTDHl0XgELOar9Zy7O7QlYqfS1cJhSgOSuZHB4QLcTuiHp8H1c5Qzd+PqCNpu
+	 EUy7AKq19B0Q3aurPoiPXZIwmlnD6XIY4iw/uhxXu/5fa6C7gLBrT1+ljkPSPxqokdazb
+	 uaj83XFngqmh+SvKDlBktwzut+8QgHNLo4hAaIjHGeeiklT9B7hK/FXEnG57gD1CAIKC2
+	 RD6xMTIqepMx3IPwkTIC71gNJl/xZMR1d+K7mjNTmXYpkSGyBpqK9Iis8UoeI5AXNCg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798099254;
+	c=relaxed/relaxed; t=1798099378;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=BPVLtVmCUTNQTGaHk6v4lQxi82ED7w0InJjpZiEe/k0=;
-	b=qxgTGu9cSJHh+7qbz+YNM4+s9R3ATqfXgd08nMFMU2EGzxK2J2zwmbgvEeZpEOAo2aXL
-	 dMziki+U5OFoxKMZ22C+pjGVC4tsdtsT8cyu7tRTRYhAg2kucXKWjmzGn4efmy9U60BJc
-	 M3m4gU5eo1KVtL/9+ACP0XrdtWKioFr/lhH5AKkofvxGvwdGbHCMsU34PxFb1zjTSA9w5
-	 0j1ae2vvZ3+cqIHDU8n22sSdhcDLadtfwzZV/5FsGW7Hc8wTjCJH4ZwOz3k6KbOy4PYu3
-	 YxizUk/mhMdevLO4jERahLg7GY7uW50DS4LBnY+ro5TBnI45VccGXUPRgRZErdUNzig==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=pass header.from=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=N118whVq;
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=KKBGRXA5T9LHprbMtbH9/5E1T7khk7QvrU0/hWVd3G4=;
+	b=AF+RA5HEJk3dRsAnFHOyfokoArpH+0ZEjcLUVLcW8kbMJ3gJWDlZBdTE93C8Qs1K+CrM
+	 26YxIw2lmk27oLDjvjDjPGBNOqlc8oIpsFOQlF7tWHgyHmv3iiVUtRpYgErWeDX7LouAd
+	 m3POIKnavU0+7ZNDvzkXGEA+WDhRYdM0okBuTP9bbIAoiupaQJhZOCd6xRO9rc7hHspbY
+	 4KNkoTgH6mv+sJRR/r9SAE3zmED1Wrw3hybG0hK5NJOuN2L1HCUT6mTrgO7DeSaWakNT1
+	 ra9rsSKbS2vDfbd3XEM+1316m94k5LUxTIFIZtIye2/NHulztXt730pleIvn2D12N7g==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798099254;
-	bh=BPVLtVmCUTNQTGaHk6v4lQxi82ED7w0InJjpZiEe/k0=;
+	d=lists.u-boot-project.org; s=default; t=1798099378;
+	bh=KKBGRXA5T9LHprbMtbH9/5E1T7khk7QvrU0/hWVd3G4=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=WKj9yTGf224eivKKD+a2PfiWuZm1HQ10IRtEp9vXNdMuCO1tbOQcFEC338Pl+nBv+
-	 YuTiCTlyTBxLZGLYURDeI4AriQo/Tz40vJ46tYAwSOz5+OMgvS0cHMCFVaFX9EUP7K
-	 WQmzPSL7CQ6HlenLph3ddymSHZhmvV7Yz4tI3KDMBuvsP/6oJzxb9DG8bjge1dnfZO
-	 GueeLpMeZtSb3QS4mkxGAKzXeNK5kwr91SRUQBx6aNF2TN4rq7ZXJX3hvxD0aGMu6F
-	 bEeHMs8Cvs3yAXXvvv5O4C4yuEdvU/XsG+oYtV69UltgNYPJQQCyykY7SoxF3tEmDE
-	 92sIkUrq4V4+Q==
+	b=BrrWGnNFDL1cawgEQZyZurmOQIarMzlkpvhu5qvoeojGYo2KYtCNkilFSORiocuOt
+	 1IdS3j6Mc/+UcXOwTvMz6brdf2AaVSJgX0TA4Nv1feG5l9pJUSE5Ha2zeu3UzDFbeJ
+	 MS+9NeFMaFey/2wSuY0Isf9Al1BUiOMAHExeq368drmkZkzf1tYieZ19YScS7FA+ce
+	 3Gs0bN9Is2XBZkXQKNB9xWxrqXVZdrHcaSplvgsBvsBLPkiPjHpsua/lqoevyhS+km
+	 V086DQeSMxV0tqEgxPi7EJffCkAudAG2TKo5CMzHMxZKf2nGbudW9wmqhkI8U2yo0n
+	 DGgchKrRCinBg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9882F40C98;
-	Thu, 24 Dec 2026 08:00:54 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id DA66A345
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:00:53 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 0F96760B19;
+	Thu, 24 Dec 2026 08:02:58 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id F2F236C
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:02:56 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id BF30940C85
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:00:53 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D8CFA401F3
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:02:56 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id QZX17vlfHY6F for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 08:00:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 55DA240C82
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::333"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Cx9QqXrY6Z38 for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 08:02:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org E1D824008F
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::536"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
- envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=N118whVq
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [IPv6:2a00:1450:4864:20::333])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 55DA240C82
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:00:51 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4bc2a925194so21408765e9.3
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 00:00:51 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::536; helo=mail-pg1-x536.google.com;
+ envelope-from=gigadevice2025@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=PGEzQd5C
+Received: from mail-pg1-x536.google.com (mail-pg1-x536.google.com
+ [IPv6:2607:f8b0:4864:20::536])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id E1D824008F
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 08:02:55 +0000 (UTC)
+Received: by mail-pg1-x536.google.com with SMTP id
+ 41be03b00d2f7-ce15b24ec2fso1041672a12.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 00:02:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798099249; x=1798704049;
+ d=gmail.com; s=20260707; t=1798099375; x=1798704175;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=BPVLtVmCUTNQTGaHk6v4lQxi82ED7w0InJjpZiEe/k0=;
- b=N118whVqCZhP1N1sxFTR8gxPNiUHpi7ohV0fuAaR2w48taaNfyIktdCNuR7JPiqIxi
- BuDTuAj3fEZX0bcsuzM98kNlKKDfSuJSdvbKUl9njYmF/RPE4ZOxvlwjKVh61KfuvFb2
- VcBwB5FY+m1CFk41ao/234UWASZapDs3wnUmS2vr2XcSgau2POmexE1QNLr1VKkX1/tT
- J4k1dGxTWdOafdwoLCoAotGhLyDsyUlJtWtnrL0Bf+Mq1XTKInUGYitKVnk6waNGHeCU
- ByVdqzDP/oPz/nqyvP9gpPHNkXFaJptFP1BAkJXqeCZJJXGwulRHM97x7HHIOAgPxVuT
- eJBg==
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=KKBGRXA5T9LHprbMtbH9/5E1T7khk7QvrU0/hWVd3G4=;
+ b=PGEzQd5CwZFcmqBtAAu5FyM4l1X7kpW98+XiGH9nqF3g3XH0PD5R+nymyRimTAD435
+ 4zStlN2xUNsvIeHCTiNlBeFs8jwK5rhIrrXEi+6MU6jHyhEt3fzZTWMIzL8s9FAATVO2
+ E+ghKOV0YtYjMVZNuIzBNxlpodr+E82K2bWnRIg+72k/1O4wxh7+VSlokp3W2rdNibQV
+ 3jIzyUHBYNMXK4pfGvlvigcxMooEH4jxb02v4sX7LB0B86okjaQAejc/7hfjLch4yyJ8
+ KOGTczw5z2n0yIc0+sSa8tE5QtMl5AVBYghH2iwITQFex+Uwuw8FB98NFpqfJbOK291B
+ zr0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798099250; x=1798704050;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=BPVLtVmCUTNQTGaHk6v4lQxi82ED7w0InJjpZiEe/k0=;
- b=i0GXkC9LCbXYUd4iHICVzxGuvR851eXRB9IVLe5bjZG0+LX2TYSQ8PEeesW1+n2szS
- Y62gjxTnaEXbo/vBT+nOrB7dpTAiD6/sxNrYbONVH/+EdH6WHYPwG1CZBIOpNn0XcpVn
- AeexJDgoI//frM9S/fq1G7V82yN4vYfOjwm/CxitZnBtX8XnY3uQxxBhSvHduj/9nSk2
- NbCw4/H0gLcqmJwGs6YsRP9qq/FRKQBa+wjbj+lwZHAfzAzZWeGRPC2bqBXMAEgrZIB7
- 6PMy7ANKYdeR0bv1NXwS5cWupUAmyosCDoJo2AhNCAAlSdWuSXAskqNnUNyf7ACAxjPS
- /aWQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHBssSQ4n0irzFx+Mk390ncMfub6QszEsptQDWBqFXpTy1Um0kTPDh0i2jyW4nQTCzM573Qovk=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uG+DQSRKCFSAdErne5PeOA4o/b7R0WR9V7jXDsVpVeFyMykY3R6
- vmPv0WvC4T+Mk1D4ex1XP3wq4QDol6FCMSpY/Ar0vv2+uCgnwi0LI7v2x4PTHOfermM=
-X-Gm-Gg: AZFdTZceSRcwXX3OTdSukAAcbr2rsBnPXWWX04j9zMnXgksNU1gfTnelSMLRi6duhev
- xcTT5bSmQiSGk3EFWumhycjNTwFIOVnOCogvWqdC+/2cFjTsaUpt4JFdgnIEA64f5dHomu0lLjw
- ORRn9YXQ/kYY3oKY/eRPDDRhn4NaDyOaKJL3xOgkGMbJIdxzB5P1U/BdeFGTEcw8tDSe8E08EdD
- W6MJJIgcRfz7sNc9qI7rYPPikpHQKe5PrT2J2wbJV0mxoPs8xxPL0g5iLxMBcOecF/Xr4v8g7iC
- yUfbkYxCZXsj39GsWht5EEqlVA6C4VQD/nkrU6du+i99ZXHPhMhfrdJEqH2DYL7ld/ksMMd+Czh
- aXGt4nyERjs/dpGfhCb493sIGSZ9KmjvZx1Zbs+sjx9a622luVTzqOmWgJwjJ5q8gBS7S3EEYzg
- WC9xooaw8FTxBj8cO1a4j7UHx3LvmnBgmDeZT/+cBg8RWIERpYjLhb4WGm0NVwjJYR3cytrev+2
- VMr5TAg+B0MWrI3DJbUET9+g5+yKDPaFboK6z1GxyB8VVqA3awuz1/Ix6D9Z5+Wyf8gsZTUeVlF
- JB2SWKt5L9vyq1y/PDjNEU0I1zvY+/9YTLPkCSihLHHbF/6SzbbRmFm+1jsIA9vRedJvpweRpJv
- i8fx5x6SqrHrTyEf87HtN5E01XmRdClVBg1H4BlIroqWWn8SKQNN+mXfPsvC+ryBqVdjfuldhEB
- Vheqmao2h/1ZWrFzz6veqJHLZ8YXoZDnryQPOzQ03cu3oieHqiWQYpyNyw1dyEPD3W2BWvmOM18
- R+/Mz1Y78yA92OxW9V7WNOP4VZl6anX3k9ZoyBOHf2GzSpKEY4N7GZj7TctPBNux5SANeyCMK7z
- FNOjJAaGRIyhHwVwTfjxCkT7jQkBttVwyoRHB7Qajlg579ruQ9dh9J3OqVojM0p4oRwpp65sVTF
- 9PXmchuGUcKD2kFVWAZyw+xCLoozN0Nr8Pug65aXJoZPaWFzclmCELd+TzO3fUvKHnzAa+UTHG5
- Bro/e2eqLSyw==
-X-Received: by 2002:a05:600c:800e:b0:4bd:993d:39e7 with SMTP id
- 5b1f17b1804b1-4bdcf8955b4mr122041125e9.9.1798099245238; 
- Thu, 24 Dec 2026 00:00:45 -0800 (PST)
-Received: from hades ([94.131.143.12]) by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bdb4d445bdsm396275165e9.4.2026.12.24.00.00.44
+ d=1e100.net; s=20260707; t=1798099375; x=1798704175;
+ h=mime-version:content-transfer-encoding:content-type:message-id:date
+ :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=KKBGRXA5T9LHprbMtbH9/5E1T7khk7QvrU0/hWVd3G4=;
+ b=nPv0+T4U30rZp9WMcRcZQ6CTLrO/t/8zU+88c2jfHhFZ4RSWJPr+kLASYtpLYEZU3D
+ f3mJ4T1IKNtwrakn08LC/VMInQdDzORDwyKoGK9f7BRFdwFBclkHWi/8EGloquKl9M6t
+ IDBSaZMTsbyrN90/4EQFf9DwRdQPh01nECYMF8H8Dr38He7fm/pUGfBHDSVN56buWQAd
+ tC8F/VbETCz2YJFxgknrmOBqgmSP4Ze9mzkp8J/iGHKM63SscmPvhST4wRQ8YheJvwP9
+ 8nTzc4c73IRDtRvI0YXNiEVW0oEQf1WUsfPhPBViIa3NwR2VyBON+ayfZeDEwMS+aU8A
+ Kcog==
+X-Gm-Message-State: AB4q+uHlmWTBZff5IgQl7cjKE9I7pvCRV0KKNhrhkVrQBooS/fE8PWrA
+ T/g7M+yn4OiaAD7WDOz0ejRbNNWCujkwvpRvO5Iws9UTJO919ieuTv3h
+X-Gm-Gg: AZFdTZd1Y3/CkdVN4JK8gzUMjUxO8JE/38hTVfsVlkwuon9vEJ5AYw2YC10a4L4LLEt
+ FrzAdFh5jFN9Vtq541J5/FbXoCphu9MfwCZmWuJ9ImV79mlexeLFRvRwhcNOfqdXu0DgFP6oiKJ
+ R7Y/ujK9kWN5PkFQjbtXGympQUAhe4uUrcdKltBa0DCaSbUHxnFg7wf0Lsf2PMHsjjz/2rZ9v6X
+ bBFRAt/FyblNhsVY0XIcORuJWZnbkAoNtWHaBWMLfcLoEuyfptGpTWbpCtaKPC737ScKTL6nPON
+ Rl97AnYOSU9YcBgTbkWtqZXtxmt741G9PqSd5RwiSqvRuTCm5InuElCRceodvo6OO6PfQ4tlrV+
+ z5geavntsEEBMlBGYe5om2cUgTG/jK4/P+K3Hwuk5vtKmE5sNWhoKxeeQgobhXVhlH77KxYUy1y
+ BqTu6PoW2jYvDuqOfiTfOqKyNQUDBQSoGx5JusO/fokNcPfCz2Hw7lHhY9PAFj9lqRmJOjibwVP
+ YBRCYprq2861ZatK9F4g8efOYm0NvheMivQuOYqh3Nr8J0o4iwcqDwBfxJLehacggMDS5UodFxW
+ f563UFl560Xa13LsvbVxoU4vjdbSjTKI+HftrwZQSWqDdGop7+Y7ONID
+X-Received: by 2002:a17:90b:3c41:b0:3bb:7a8b:5374 with SMTP id
+ 98e67ed59e1d1-3bbbb8dd673mr6671248a91.54.1798099374592; 
+ Thu, 24 Dec 2026 00:02:54 -0800 (PST)
+Received: from [127.0.1.1] ([218.17.198.186]) by smtp.gmail.com with ESMTPSA id
+ 98e67ed59e1d1-3bb79f00fd9sm21724256a91.14.2026.12.24.00.02.52
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 00:00:44 -0800 (PST)
-From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-To: trini@konsulko.com,
-	raymondmaoca@gmail.com
-Cc: Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- u-boot@lists.u-boot-project.org
-Subject: [PATCH] arm: Fix bloblist and early boot args passing
-Date: Thu, 24 Dec 2026 10:00:38 +0200
-Message-ID: <20261224080040.3696111-1-ilias.apalodimas@linaro.org>
-X-Mailer: git-send-email 2.53.0
+ Thu, 24 Dec 2026 00:02:54 -0800 (PST)
+From: Teng Wu <gigadevice2025@gmail.com>
+To: Vignesh R <vigneshr@ti.com>,
+ Takahiro Kuwano <takahiro.kuwano@infineon.com>, Tom Rini <trini@konsulko.com>
+Cc: u-boot@lists.u-boot-project.org, teng.wu@gigadevice.com
+Subject: [PATCH] mtd: spi-nor: gigadevice: Drop SPI_NOR_HAS_LOCK for GD25/GD55
+ series
+Date: Thu, 24 Dec 2026 16:02:49 +0800
+Message-ID: <179809936929.760321.15939541669923047404@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -157,285 +147,95 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When CONFIG_BLOBLIST is enabled save_boot_params() stores x0-x3 (or
-r0-r3) into saved_args, which lives in .data. However, before we
-relocate .data is placed wherever U-Boot executes from.
+The GigaDevice GD25/GD55 series flashes (gd25b512mf, gd55b01gf,
+gd55b02gf, gd55f01gf, gd25lb512mf, gd55lb01gf, gd55lb02gf, and
+gd55lf01gf) use 4-bit Block Protect (BP0-BP3 at SR1 S2-S5), Top/Bottom
+at SR1 bit 6 (BP4), and Complement Protect (CMP).
 
-On qemu+kvm arm64 started with -bios 0x0 is both our load address and the
-address QEMU has its CFI pflash0. So touching that memory is effectively
-an MMIO which gets trapped by KVM. The store is an stp but these
-instructions cannot be emulated by KVM as they do not produce syndrome
-information data that KVM can use to infer the destination register,
-the faulting address, whether it was a load or store, or if it's a 32 or
-64 bit general-purpose register and aborts with
-"load/store instruction decoding not implemented". Under TCG the
-writes end up to the CFI command state machine but the values
-are silently discarded.
+U-Boot's spi-nor-core currently only implements 3-bit BP (BP0-BP2) and
+bit-5 TB locking, so enabling SPI_NOR_HAS_LOCK on these entries causes
+miscalculated protection ranges. Drop SPI_NOR_HAS_LOCK from all 8
+entries (including reverting it on gd55lb02gf).
 
-It's worth noting that this appears in QEMU but the same applies to any
-board that runs with XIP.
-
-So let's keep the registers in the callee-saved registers until _main has
-set up gd in RAM and store them in gd->arch.bloblist_boot_args.
-
-Fixes: fc61de3ff660 ("arm: Get bloblist from boot arguments")
-Fixes: 11f317125633 ("arm: armv8: save boot arguments")
-Fixes: 5103e69344d6 ("arm: armv7: save boot arguments")
-Signed-off-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Fixes: aced9bfcd330 ("mtd: spi-nor: gigadevice: Add support for GD25/GD55 series flashes")
+Reported-by: Takahiro Kuwano <Takahiro.Kuwano@infineon.com>
+Closes: https://lore.kernel.org/u-boot/179809757695.756292.10240658252164750726@gmail.com/
+Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
 ---
- arch/arm/cpu/armv7/start.S         | 34 ++++++------------------------
- arch/arm/cpu/armv8/start.S         | 20 ++++--------------
- arch/arm/include/asm/global_data.h |  4 ++++
- arch/arm/lib/Makefile              |  2 +-
- arch/arm/lib/asm-offsets.c         |  5 +++++
- arch/arm/lib/crt0.S                |  7 ++++++
- arch/arm/lib/crt0_64.S             |  5 +++++
- arch/arm/lib/xferlist.c            | 10 ++++++---
- arch/arm/lib/xferlist.h            | 19 -----------------
- 9 files changed, 40 insertions(+), 66 deletions(-)
- delete mode 100644 arch/arm/lib/xferlist.h
+ drivers/mtd/spi/gigadevice.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/arch/arm/cpu/armv7/start.S b/arch/arm/cpu/armv7/start.S
-index b7c883cab915..72f5fa0323d0 100644
---- a/arch/arm/cpu/armv7/start.S
-+++ b/arch/arm/cpu/armv7/start.S
-@@ -159,39 +159,19 @@ ENDPROC(c_runtime_cpu_setup)
-  *************************************************************************/
- WEAK(save_boot_params)
- #if (IS_ENABLED(CONFIG_BLOBLIST))
--	/* Calculate the PC-relative address of saved_args */
--	adr	r12, saved_args_offset
--	ldr	r13, saved_args_offset
--	add	r12, r12, r13
--
- 	/*
--	 * Intentionally swapping r0 with r2 in order to simplify the C
--	 * function we use later.
-+	 * Stash the registers; _main stores them into gd->arch
-+	 * r0 and r2 are intentionally swapped so the layout matches
-+	 * arm64 and xferlist_from_boot_arg() can be shared.
- 	 */
--	str	r2, [r12]
--	str	r1, [r12, #4]
--	str	r0, [r12, #8]
--	str	r3, [r12, #12]
-+	mov	r6, r2
-+	mov	r7, r1
-+	mov	r8, r0
-+	mov	r10, r3
- #endif
- 	b	save_boot_params_ret		@ back to my caller
- ENDPROC(save_boot_params)
- 
--#if (IS_ENABLED(CONFIG_BLOBLIST))
--saved_args_offset:
--	.long	saved_args - .	/* offset from current code to save_args */
--
--	.section .data
--	.align 2
--	.global saved_args
--saved_args:
--	.rept 4
--	.word 0
--	.endr
--END(saved_args)
--
--	.section .text
--#endif
--
- #ifdef CONFIG_ARMV7_LPAE
- WEAK(switch_to_hypervisor)
- 	b	switch_to_hypervisor_ret
-diff --git a/arch/arm/cpu/armv8/start.S b/arch/arm/cpu/armv8/start.S
-index 40c342e97e9b..941601b4f6fb 100644
---- a/arch/arm/cpu/armv8/start.S
-+++ b/arch/arm/cpu/armv8/start.S
-@@ -386,22 +386,10 @@ ENDPROC(c_runtime_cpu_setup)
- 
- WEAK(save_boot_params)
- #if (IS_ENABLED(CONFIG_BLOBLIST))
--	/* Calculate the PC-relative address of saved_args */
--	adrp	x9, saved_args
--	add	x9, x9, :lo12:saved_args
--	stp 	x0, x1, [x9]
--	stp 	x2, x3, [x9, #16]
-+	mov     x19, x0
-+	mov     x20, x1
-+	mov     x21, x2
-+	mov     x22, x3
- #endif
- 	b	save_boot_params_ret	/* back to my caller */
- ENDPROC(save_boot_params)
--
--#if (IS_ENABLED(CONFIG_BLOBLIST))
--.section .data
--.align 2
--.global saved_args
--saved_args:
--	.rept 4
--	.dword 0
--	.endr
--END(saved_args)
--#endif
-diff --git a/arch/arm/include/asm/global_data.h b/arch/arm/include/asm/global_data.h
-index b2ec450f9002..bf4b72923a5f 100644
---- a/arch/arm/include/asm/global_data.h
-+++ b/arch/arm/include/asm/global_data.h
-@@ -108,6 +108,10 @@ struct arch_global_data {
- #ifdef CONFIG_SMBIOS
- 	ulong smbios_start;		/* Start address of SMBIOS table */
- #endif
-+
-+#if CONFIG_IS_ENABLED(BLOBLIST)
-+	ulong bloblist_boot_args[4];
-+#endif
+diff --git a/drivers/mtd/spi/gigadevice.c b/drivers/mtd/spi/gigadevice.c
+index cfafc3ad8cb..b8eb2cc5a89 100644
+--- a/drivers/mtd/spi/gigadevice.c
++++ b/drivers/mtd/spi/gigadevice.c
+@@ -45,17 +45,17 @@ static const struct flash_info gigadevice_nor_parts[] = {
+ 	{
+ 		INFO("gd25b512mf", 0xc8401a, 0, 64 * 1024, 1024,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{
+ 		INFO("gd55b01gf", 0xc8401b, 0, 64 * 1024, 2048,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{
+ 		INFO("gd55b02gf", 0xc8401c, 0, 64 * 1024, 4096,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{INFO("gd25b512", 0xc8471A, 0, 64 * 1024, 1024,	SECT_4K |
+ 	SPI_NOR_QUAD_READ | SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)},
+@@ -74,7 +74,7 @@ static const struct flash_info gigadevice_nor_parts[] = {
+ 	{
+ 		INFO("gd55f01gf", 0xc8431b, 0, 64 * 1024, 2048,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{INFO("gd25t512", 0xc8461A, 0, 64 * 1024, 1024,	SECT_4K |
+ 	SPI_NOR_QUAD_READ | SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)},
+@@ -151,22 +151,22 @@ static const struct flash_info gigadevice_nor_parts[] = {
+ 	{
+ 		INFO("gd25lb512mf", 0xc8601a, 0, 64 * 1024, 1024,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{
+ 		INFO("gd55lb01gf", 0xc8601b, 0, 64 * 1024, 2048,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{
+ 		INFO("gd55lb02gf", 0xc8601c, 0, 64 * 1024, 4096,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
+ 	{
+ 		INFO("gd55lf01gf", 0xc8631b, 0, 64 * 1024, 2048,
+ 		     SECT_4K | SPI_NOR_DUAL_READ | SPI_NOR_QUAD_READ |
+-		     SPI_NOR_HAS_LOCK | SPI_NOR_4B_OPCODES)
++		     SPI_NOR_4B_OPCODES)
+ 	},
  };
  
- #include <asm-generic/global_data.h>
-diff --git a/arch/arm/lib/Makefile b/arch/arm/lib/Makefile
-index 7b60cecbd494..476ab4606f9a 100644
---- a/arch/arm/lib/Makefile
-+++ b/arch/arm/lib/Makefile
-@@ -87,7 +87,7 @@ obj-y	+= psci-dt.o
- 
- obj-$(CONFIG_DEBUG_LL)	+= debug.o
- 
--obj-$(CONFIG_BLOBLIST)  += xferlist.o
-+obj-$(CONFIG_$(PHASE_)BLOBLIST)  += xferlist.o
- obj-$(CONFIG_GENERATE_ACPI_TABLE) += acpi_table.o
- 
- # For EABI conformant tool chains, provide eabi_compat()
-diff --git a/arch/arm/lib/asm-offsets.c b/arch/arm/lib/asm-offsets.c
-index 9afd83759996..ed4a1be8bd84 100644
---- a/arch/arm/lib/asm-offsets.c
-+++ b/arch/arm/lib/asm-offsets.c
-@@ -16,6 +16,7 @@
-  *   Abdellatif El Khlifi <abdellatif.elkhlifi@arm.com>
-  */
- 
-+#include <asm/global_data.h>
- #include <linux/kbuild.h>
- #include <linux/arm-smccc.h>
- 
-@@ -107,5 +108,9 @@ int main(void)
- #endif
- #endif
- 
-+#if CONFIG_IS_ENABLED(BLOBLIST)
-+	DEFINE(GD_BOOT_ARGS, offsetof(struct global_data, arch.bloblist_boot_args));
-+#endif
-+
- 	return 0;
- }
-diff --git a/arch/arm/lib/crt0.S b/arch/arm/lib/crt0.S
-index a2c03f3d2f98..072544190643 100644
---- a/arch/arm/lib/crt0.S
-+++ b/arch/arm/lib/crt0.S
-@@ -64,6 +64,7 @@
-  * can also be done early before entering board_init_f() on plaforms that
-  * can afford it due to sufficient memory being available early.
-  */
-+#include <generated/asm-offsets.h>
- 
- .macro CLEAR_BSS
- 	ldr	r0, =__bss_start	/* this is auto-relocated! */
-@@ -113,6 +114,12 @@ ENTRY(_main)
- 	mov	r9, r0
- 	bl	board_init_f_init_reserve
- 
-+#if CONFIG_IS_ENABLED(BLOBLIST)
-+	ldr	r0, =GD_BOOT_ARGS
-+	add	r0, r9, r0
-+	stm	r0, {r6, r7, r8, r10}
-+#endif
-+
- #if defined(CONFIG_DEBUG_UART) && CONFIG_IS_ENABLED(SERIAL)
- 	bl	debug_uart_init
- #endif
-diff --git a/arch/arm/lib/crt0_64.S b/arch/arm/lib/crt0_64.S
-index 3e7627aa389b..e74b92eb83fa 100644
---- a/arch/arm/lib/crt0_64.S
-+++ b/arch/arm/lib/crt0_64.S
-@@ -64,6 +64,7 @@
-  * For more information see 'Board Initialisation Flow in README.
-  */
- 
-+#include <generated/asm-offsets.h>
- ENTRY(_main)
- 
- /*
-@@ -89,6 +90,10 @@ ENTRY(_main)
- 	/* set up gd here, outside any C code */
- 	mov	x18, x0
- 	bl	board_init_f_init_reserve
-+#if CONFIG_IS_ENABLED(BLOBLIST)
-+	stp	x19, x20, [x18, #GD_BOOT_ARGS]
-+	stp	x21, x22, [x18, #GD_BOOT_ARGS + 16]
-+#endif
- 
- #if defined(CONFIG_DEBUG_UART) && CONFIG_IS_ENABLED(SERIAL)
- 	bl	debug_uart_init
-diff --git a/arch/arm/lib/xferlist.c b/arch/arm/lib/xferlist.c
-index 6425936d3541..6accf41089b0 100644
---- a/arch/arm/lib/xferlist.c
-+++ b/arch/arm/lib/xferlist.c
-@@ -3,17 +3,21 @@
-  * Copyright (C) 2023 Linaro Limited
-  * Author: Raymond Mao <raymond.mao@linaro.org>
-  */
-+#include <asm/global_data.h>
- #include <linux/types.h>
- #include <errno.h>
- #include <bloblist.h>
--#include "xferlist.h"
-+
-+DECLARE_GLOBAL_DATA_PTR;
- 
- int xferlist_from_boot_arg(ulong *addr)
- {
- 	int ret;
- 
--	ret = bloblist_check_reg_conv(saved_args[0], saved_args[2],
--				      saved_args[1], saved_args[3]);
-+	ret = bloblist_check_reg_conv(gd->arch.bloblist_boot_args[0],
-+				      gd->arch.bloblist_boot_args[2],
-+				      gd->arch.bloblist_boot_args[1],
-+				      gd->arch.bloblist_boot_args[3]);
- 	if (ret)
- 		return ret;
- 
-diff --git a/arch/arm/lib/xferlist.h b/arch/arm/lib/xferlist.h
-deleted file mode 100644
-index 60d79c1a8eb2..000000000000
---- a/arch/arm/lib/xferlist.h
-+++ /dev/null
-@@ -1,19 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0+ BSD-3-Clause */
--/*
-- * Copyright (C) 2023 Linaro Limited
-- * Author: Raymond Mao <raymond.mao@linaro.org>
-- */
--
--#ifndef _XFERLIST_H_
--#define _XFERLIST_H_
--
--/*
-- * Boot parameters saved from start.S
-- * saved_args[0]: FDT base address
-- * saved_args[1]: Bloblist signature
-- * saved_args[2]: must be 0
-- * saved_args[3]: Bloblist base address
-- */
--extern unsigned long saved_args[];
--
--#endif /* _XFERLIST_H_ */
+
+base-commit: a66f1ed5866a709e18fa91ce5bef1c00b67fe614
 -- 
-2.53.0
+2.34.1
 
