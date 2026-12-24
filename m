@@ -1,153 +1,150 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 382AC606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 11:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BBE7606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 12:10:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=U1KeYD9p;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XL93nnSd
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=a1ggJqZS;
+	dkim=pass (2048-bit key, unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=c1s/YZR6
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3A18560B36;
-	Thu, 24 Dec 2026 11:58:10 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id F2758811C5;
+	Thu, 24 Dec 2026 12:10:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4jnrGfhs4ygY; Thu, 24 Dec 2026 11:58:09 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5198960BEF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798113489;
-	b=Vt4+RkscuQR3wlr64QZvBmNd4634hyzkbrVKsm04ScRwQqMu+BVwLkRZcAUK2sIGIrpb
-	 u+dcKr5GlITeGjCfuoNfAC1qrlah3Zl5EyhDLQXsBySUECqsxYSUepPl9WaSyDHfm1jDR
-	 LPRzuYMTnjHOae4qtxXeMhNlSIFA5JiGFS1T6OBa97ztyW4oZD4FsoERyruyp2lDcWdle
-	 CCqUuw4fOlPxDMT0UZEB1evL5uS+dEstsczaF/bOUkMYxAPc5KgWsucr4pmJH3dtEoHPh
-	 4y2BggbJ2sfcjWJhXZVKd5fFogm8GK3+ERqSCBw4SALfnm3Ld0jLczF2gjc1+dEcATg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id a_ZJ62MamFa8; Thu, 24 Dec 2026 12:10:16 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org B32D181153
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798114215;
+	b=NDG3YXuRAx1cM+vphVGzdg9IbtvPD4ebI+3IrR70Qjx6nsDoSgzBSR/SOF+qVdCvToa6
+	 +HaKMyJuORMl+7PJjseDo/8XdNZLu2j4ZK4W5B/eslMFRyWgd/QfiF15X1MxiWdL4eXA3
+	 WEZ9jAbgbBnrhzykL6t7Bzry5HTFvayLURoafd8AFF9Axyn99xJntIqK5hFiO5r4YpKOM
+	 QxabdR4GhowW09z4CbkffnTVweQjyfr+hUq9Ro108D4jVQ4JI9nZ3DZpSoqYYAubvVhXf
+	 AJrbxwPNx9j9A7uhm87KQK1f8vIjveRWq8furX8PAOwvJ/B4UV0Gh9jqBhN15C2kw1w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798113489;
+	c=relaxed/relaxed; t=1798114215;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=3Apx650OiMMUkjfKPoBD8729aGdjpUshRq1nWKrzmPM=;
-	b=dCchnzMLwqXRBnVe1YV4h52iPdBQcOjH0lto6O8jSK8RCtubPRqT1GK4O5/ILZ+bolbo
-	 gWLoxQYQMnYbgz4j/wnTZ+QQ5Iy+HVMBkmTcFGFzPhN55ntEY1NJvYlsG4BMopCraDMPm
-	 dxcbflh/8SlI6tXl/EUZJ5R/9xKUBiUqsTuuxQ7O3XRQSUddO0PR9UXMmNTfqAcKJg7RZ
-	 Wp/jEz5ft4yDUq67xttAVu+pwkSVrONgvCFh6cotNuzAmNlbeU5DYFEzTukJq+lCfRdr6
-	 XhGk2wwHR17VEydftWfhKR0K0HVtXGV7O56QNqi//8Wahn8PpFUZ727iXgT3LLRH+Rw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=RSUMqAiv8Vs2ZQhDB3Soei5/AxRV25ztFVnz2Bs7CI8=;
+	b=SLuKqT6pICuzHtdhTeThcTmpmxEgVL4W23omBEMUO9qSmG2FOgJ5XGBves2FwGnF7Eko
+	 vTSKmNYeNseZKSxCUZLVnij2ac+Td8BJpFS02vTrM5O0twCN5WqkCiB/jid0U58hGN5S5
+	 fnsGBK+N/T5do9Hss7NnImzxK0IwQFoTIXDFmS735XOkSiXLUOYz1XuvPs+tjhs9Ntfwc
+	 6odm4XiPoV45H+lYWRS/HpcqnN6K9aOThkT35ZCe3I5ZlTbpmh4i5u/+hIFl/SrKsYXff
+	 gLo5c5adpDF23OWY+7TTPCp05/x3J0TI3U8+iA//SFCPQlmC8BESgsqAjDmdpaLZeeA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798113489;
-	bh=3Apx650OiMMUkjfKPoBD8729aGdjpUshRq1nWKrzmPM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=U1KeYD9pNxRHFfsxrjV1Rwfbcco5GHp7nAaafk0hMJxt4rIUdq0o/5x9vqexATuJA
-	 LbMYgBO3WQhwuB5ZtYH+b4QCbio/h2hu0ctBpb/7V2FIPhtjNxRF8Ac0zO9SqChwq+
-	 1zj+IYVrckysQD/OypP2zHx6fL6YACygp6R+Du+LJ7xeKoyzcHujqdmamI5v9fhTSr
-	 OcaIvd3DEw4jDx5HPuxsZePUZn1bWYcoVPCwc/7xrBxQToRtVmmmz8dSyUcKYr01vN
-	 jFupP62vtEQFnGAf+rF1J64d4gboeoiybccUewG3dKN5gZeCPOPeCKS4kQnfORp6sc
-	 k0DRS6StSqOpA==
+	d=lists.u-boot-project.org; s=default; t=1798114215;
+	bh=RSUMqAiv8Vs2ZQhDB3Soei5/AxRV25ztFVnz2Bs7CI8=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=a1ggJqZSShbaoUUDN8a8oo9bM434vMNH/VecG67u1vALesE6RV8vlmVXf2m066K2L
+	 DwYr41yD4z5w1eq5EugE43UwsRTZ3cAeRygi9L3MBtMR4QygA+Zuchyi9/OhtOfIFl
+	 83ha0P1L+rFjj/6/LP2QFz/K2Vr5SiJSFzQrUmzR6FNfWe9FRk5LwXshR54hdTPF2z
+	 4Mfnx99rQqxnou4VItGbkPL14/mztv7xNG2jJSMAciopSKHDG7Em4xCphqoN30NA8Q
+	 iEykAunOLzBxrGqxJejAmF8eWgqJy6GzLLN1HVy3Sn0XxcTbVYrUzd+wZiPJGPn5yr
+	 UFZWczwJhCJIQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5198960BEF;
-	Thu, 24 Dec 2026 11:58:09 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 96BE23A4
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 11:58:07 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B32D181153;
+	Thu, 24 Dec 2026 12:10:15 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 5C5BD330
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 886AE40D43
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 11:58:07 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 4E38B4042B
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G6kevmQMZAJC for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 11:58:06 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 3CB0D40D38
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::633"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6AnA-nqTAjHQ for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 12:10:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org BB971405C5
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::42b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::633; helo=mail-pl1-x633.google.com;
- envelope-from=jjc@jclark.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=jclark-com.20260707.gappssmtp.com
- header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256
- header.s=20260707 header.b=XL93nnSd
-Received: from mail-pl1-x633.google.com (mail-pl1-x633.google.com
- [IPv6:2607:f8b0:4864:20::633])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 3CB0D40D38
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 11:58:06 +0000 (UTC)
-Received: by mail-pl1-x633.google.com with SMTP id
- d9443c01a7336-2f721f49a7eso16651465ad.1
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 03:58:06 -0800 (PST)
+ client-ip=2a00:1450:4864:20::42b; helo=mail-wr1-x42b.google.com;
+ envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=sartura.hr
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256
+ header.s=sartura header.b=c1s/YZR6
+Received: from mail-wr1-x42b.google.com (mail-wr1-x42b.google.com
+ [IPv6:2a00:1450:4864:20::42b])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id BB971405C5
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 12:10:12 +0000 (UTC)
+Received: by mail-wr1-x42b.google.com with SMTP id
+ ffacd0b85a97d-4eff2ca98bdso1625372f8f.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 04:10:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1798113485; x=1798718285;
+ d=sartura.hr; s=sartura; t=1798114210; x=1798719010;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=3Apx650OiMMUkjfKPoBD8729aGdjpUshRq1nWKrzmPM=;
- b=XL93nnSdZDTixOmyPYqQYV41N3Dbi3WhCXruqdeQfxUNUcqlNo1HHopMClMOLxNXQo
- 7NJ8/j0LZSN11SF5hFKaL9+wjeJp/Zw/Lw8LuM0P5q/907RYr7SH4xjrbVF4qvwZPjMj
- CM1MBnIbA+QtQ0cwmiSuvXw4SJfcoDp00DsTqZ8obFgXgwsxZgnIiQ2IHAabJMGYuCyr
- u/wnif11N0sdIdmMsD0eYtvlq9WaKegQFdRumQltoUc3rSTTCMBDcETBmn8qknSDDq2d
- nBBnQq86kedn8e0tRMXIJkMznyx5zYU/MY9napRYJd3XxQwfmNV1UUKzrYT5W3NR9v+m
- e/KA==
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=RSUMqAiv8Vs2ZQhDB3Soei5/AxRV25ztFVnz2Bs7CI8=;
+ b=c1s/YZR6q3mU/v1/EjYW0tLkKbYv7qKskarBTTUUWxs9ebh7AqkvJD5vZcYX0ofxRR
+ XxyG2/ose6xdidmFxJiGpQQHE6VXn9t41C3+iIAt/y49sM2OctbD8n0SabagcgziQhs2
+ YG0wObxVz8UhPKlnybmnZwIy+dEVy6foi+cbX9BJzNpb9q2T3JXmyBgOkA7piX1N3QxJ
+ VClj026fJdDcs3X4w5/ItQTTEGoJBh7Z8PZiznSaBjqNbDxG3XGmdGfVMfL37a/Qpy38
+ 3ck9Db7G8KHOQEMSWaMUA6MdorVIx7l3CrsRM+1+Fh6Iv23yZnv4rwkT4msYG5wW/Fyt
+ tS8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798113485; x=1798718285;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=3Apx650OiMMUkjfKPoBD8729aGdjpUshRq1nWKrzmPM=;
- b=Rk5ccPea8vPyGOCm7iG7VSLZaBJ3BYnuM/KKwQpMEXuHgZm6h81YyQq5p2Q2SfimzX
- dEX3rhW8/HpNMKhF0OM8DhLBkTmLPzPaVG6nfCmQweKP5msofhw2ggrpeH+LJdslhkIU
- qe4Z+SYpikFqfZo96AMMYIGppyz5qZLyiMbJIFQbzI9s2qLv/JlVhI/w+eBNoe8Q0j5h
- 1mE10MIRyCK8IRi2d2XhfCpDG8gM4s6bQxtEpRJPaLy5xRWW2klW8/geVhuX6Ng+UJug
- WoZL6/TX5066bnxh6xG8PRVgD4qtUptFGTSUqx8QNTMI7OszYhVQzrn8AiOll84qspKH
- zWLg==
+ d=1e100.net; s=20260707; t=1798114210; x=1798719010;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=RSUMqAiv8Vs2ZQhDB3Soei5/AxRV25ztFVnz2Bs7CI8=;
+ b=hvs9wykQrxobb5V0RS9Tccs6fgS5OfGIoL1F5cLYN62kPS0BsoPZAg/99VUxlYpM/x
+ hc+shaAgKA7xn0mP58StiYvWUrGBuqjjHcGkrEVZtglNrp7v96i7rgU23ImRfoKV0sI3
+ uNOfMcvgRi0D2FtVIK4WQZMFBaWDZ3/94b7OuPGu28FZltB13ATabVbEGbVqW+7ZPTDt
+ u0I4HAp4/7ofL6PnEmBb0o/oaQyD3aEFsgbt0TTecDjWdUNeB7KvF+Rt8W45koJnz8mB
+ M1YsN03NYiU2ONFEh38sIzCFpdT8TlPelVpXV4+qvYnt3ToIoAiUFUkzlJSyahM8p/eP
+ 8OrQ==
 X-Forwarded-Encrypted: i=1;
- AL+hErFL9dUs3e9elBZQz3YXG29V+a0vnpWxDuI7pXwmDJfUImaADGpqyqTTNbNL76bTI+oIAIlpwqk=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uExadcqYtCnTyxqV/xurIMbLRX2pNcckl2tVV2WZrMfu+34gVu1
- oJc/TfLaXr2S5Y594ww6RCj+PXF60JmplxaTZRQQeP3LkQ3fomFVOUlPTdk5evpF8w==
-X-Gm-Gg: AZFdTZdBEFG5pVmuqZJSVCrw8wL6jTwmzY5fSgOfsDEs5EVIrqfT4kREKtI/DS8tz7Z
- 706Ft2xepnfUTtlbSKIeU4H/Y3hJA0udY1vBZM7ghSWmJajKiXs/ggZZd1RhEh+nqx1h27Io7hd
- O1kkxh3HlWZuSlwaPCaM9To2mpmwFejEBU+k56WMY1RE+1azIEMgyhprTbzVF3xqb0LgUM15E0d
- lpMk0dCI2JNkiXbw5GXAEnzEjGDzzdH2qUo9KUObuGECAD1mmClBFeujaQoM5KpgxC4gjVvpE8z
- H7AKUa1AFXuShCHFzPSEzOC+Ei/sfnt0f2V2hnryYepl1byAq06sx3Ic7YCQw0IFjjTtBaKYkm+
- ymehqzslGLy1mjOOajxO7ETlBw6DK9aSfbt+16KzTXJn2p+4UbChM8zxyI6VbPG6HYr12XemK9X
- mhdyREZpy0OgepNwf/eKHqaJyipZ7elEQEhLvguClJV8Qh07J6FGNTaMXVCYOlwePCMOb4WQa1o
- jS5peLaaR2n9mVRzHZ6uhb92G5gGJZKAKwb8ORQ7OKwICpATK9DbdnHP7bjGvuglZxldTL1Xq8V
- VJtwi2VhtvJM1DMb3SJ8IusDJtoGshF18RGgGNcR9fmoqpxUYFkH2mHRxPkWUtkyuxvGk1u1rpn
- AIU/QJM2HMB5I+1XMIUGIW7qZBt6YQ6rox69cRw==
-X-Received: by 2002:a17:903:ac7:b0:2f7:1c0a:2454 with SMTP id
- d9443c01a7336-2f772395cfdmr71913795ad.34.1798113485394; 
- Thu, 24 Dec 2026 03:58:05 -0800 (PST)
-Received: from cantal.lan ([58.136.75.69]) by smtp.gmail.com with ESMTPSA id
- d9443c01a7336-2f71c35eb42sm99047465ad.38.2026.12.24.03.58.02
+ AL+hErFrDq7q1BdeTPXy7ISHu+Ee11tkTXC1XNriwTgIEBkZb9GB6UeG3akZKw5Q4UvlKfWgXB/F1k8=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGYEGv5djMUkAZCI7YjGVb5Xu2M6cUm50q+kTG31ACTyTkWzt2n
+ 6gJNTUJaM8tB8ANFncSgv73MmftCqD/WW6Ei64IA9CGAmSHm/6hNCSp/IcuHihykL7w/4D2cEXb
+ xY5KT0Xs=
+X-Gm-Gg: AZFdTZfF36k3YufXWDkg52qeiItOMHXvs76f0l7JLbG5QMYILmB2QgUOFxmI9os5F37
+ 3UZQX4Gcy6HyInT/eB6Tf/8ogNuM9X0v2xmv5RyXqHl4+P03VLtd5KIrYJF4ozI//N1aQI5yg+y
+ ZtYgz+PGOnsABuZs89t0bUis8fzPzaT7SDU1yraYDCXA9idvrMhp//ErfB1mpI6kcGuee+aUlNc
+ f6kUOiNYMUTdwC1LYG3p4I9eDx6auF4x7mIuNe4/zUWMctjGf6tkRXvsgDRzauuNbTUTWJhmnTF
+ 2CWOy6XjLOwwKl2BLpCPsB4JJecDwVOA5GNA8GB0jhwa9l0i+0wkQOiXO7qUlvAH9bdf9LDIhl2
+ SRK1xzbitPUYTm8CRHhJGyXRb6ZD3vrSQjePejd3cIu6pMjYwZY9v4O4k6wGdacHXf9PiuTJRax
+ 63xzQ8NzQ0swSQ1RYMTZTRu+o0q0kM38iGQd24ZMDVDUcPFqbEH+ROzBBY08ncwf0Fsa/cNN7r7
+ f0DNDUFxV5wOkaUh2kNd8OTAPUwkpZXqNx4hfeFqWLJVcXQtxJ72RkdlSjUoSFHgh8GlN6m1mhB
+ k8AAGEpbh+QLaGhSy+uE2kgjZb26JvF/SM0F7yFBWPRfzCtFgGapdzUVQs7UvBP1Kj8xbNKyyOT
+ 7cgm36sUeIamIhcvEVXhR3hNWt5kURvxVjPEXJV+UeiJr4fKAMc5W5kbE6xRakRSnDtSnhtbOse
+ /LbxteLD6gut7JT68kmyLqPa93JHQ+qIunA3rSXAzl9yuGoecSbUZk9AgEyBmD
+X-Received: by 2002:a05:6000:25ca:b0:4f1:5493:5cdd with SMTP id
+ ffacd0b85a97d-4f154936057mr472897f8f.37.1798114210630; 
+ Thu, 24 Dec 2026 04:10:10 -0800 (PST)
+Received: from threadripper-fedora-workstation
+ (cpe-109-60-82-196.zg3.cable.xnet.hr. [109.60.82.196])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f0e76c8086sm15058818f8f.55.2026.12.24.04.10.09
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Thu, 24 Dec 2026 03:58:05 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Marek Vasut <marek.vasut+socfpga@mailbox.org>,
- Simon Goldschmidt <simon.k.r.goldschmidt@gmail.com>,
- Tien Fong Chee <tien.fong.chee@altera.com>
-Cc: Tom Rini <trini@konsulko.com>,
- Alif Zakuan Yuslaimi <alif.zakuan.yuslaimi@altera.com>,
- Tanmay Kathpalia <tanmay.kathpalia@altera.com>,
- Dinesh Maniyam <dinesh.maniyam@altera.com>, u-boot@lists.u-boot-project.org
-Subject: [PATCH 2/2] arm: socfpga: agilex5: Let SPL load BL31 from SD into
- secure DRAM
-Date: Thu, 24 Dec 2026 18:57:54 +0700
-Message-ID: <20261224115754.2810223-3-jjc@jclark.com>
+ Thu, 24 Dec 2026 04:10:10 -0800 (PST)
+From: Robert Marko <robert.marko@sartura.hr>
+To: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com,
+ hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com,
+ tanmay.kathpalia@altera.com, ehristev@kernel.org,
+ marek.vasut+usb@mailbox.org, u-boot@lists.u-boot-project.org,
+ claudiu.beznea@tuxon.dev
+Cc: luka.perkov@sartura.hr,
+	Robert Marko <robert.marko@sartura.hr>
+Subject: [PATCH v3 00/13] Add Microchip LAN969x support
+Date: Thu, 24 Dec 2026 13:08:23 +0100
+Message-ID: <20261224121002.254921-1-robert.marko@sartura.hr>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224115754.2810223-1-jjc@jclark.com>
-References: <20261224115754.2810223-1-jjc@jclark.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -160,80 +157,116 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With CONFIG_SPL_ATF, sdram_set_firewall_non_f2sdram() keeps the first
-1 MiB of DRAM secure. BL31 is loaded at its start, 0x80000000. The SD
-controller's DMA is non-secure, so it cannot write there and SPL fails to
-load BL31. On a Terasic DE25-Nano, SPL prints the following messages on
-the serial console:
+This series adds U-Boot support for the Microchip LAN969x switch SoCs
+and the EV23X71A reference board. U-Boot runs as BL33 under TF-A and
+uses the upstream device tree with local additions for eMMC and QSPI.
+The SparX-5/LAN969x Ethernet driver and EV23X71A network enablement
+are deferred to a separate series.
 
-  Trying to boot from MMC1
-  ## Checking hash(es) for config board-0 ... OK
-  Error reading cluster
-  ## Checking hash(es) for Image atf ... crc32 error!
-  Bad hash value for 'hash' hash node in 'atf' image node
-
-Make the SD controller's transactions secure in SPL. The
-socfpga-smmu-secure-config device tree node already clears the same
-register in spl_perform_arch_fixups(), after the images are loaded and
-before BL31 starts, so this does not outlast SPL.
-
-The register is io_tbu_stream_ctrl_reg_2_sdmmc in the System Manager. The
-value 0x33 makes reads and writes secure and enables their StreamIDs. The
-Agilex 5 HPS Technical Reference Manual (814346) calls it
-ENABLE_STREAMID_SECURE_TX. Altera's downstream U-Boot (branch
-socfpga_v2026.10) writes the same value, from
-commit b5e03867cb52 ("HSD #16026967012: arch: socfpga: agilex5: Refactor MMC initialization in SPL").
-
-With this and the previous patch, the DE25-Nano boots from SD with SPL
-from this tree.
-
-Signed-off-by: James Clark <jjc@jclark.com>
 ---
- .../arm/mach-socfpga/include/mach/system_manager_soc64.h | 3 +++
- arch/arm/mach-socfpga/spl_agilex5.c                      | 9 +++++++++
- 2 files changed, 12 insertions(+)
 
-diff --git a/arch/arm/mach-socfpga/include/mach/system_manager_soc64.h b/arch/arm/mach-socfpga/include/mach/system_manager_soc64.h
-index bf58440aa1..a5309c7ee6 100644
---- a/arch/arm/mach-socfpga/include/mach/system_manager_soc64.h
-+++ b/arch/arm/mach-socfpga/include/mach/system_manager_soc64.h
-@@ -34,6 +34,9 @@ void populate_sysmgr_pinmux(void);
- #define SYSMGR_SOC64_ECC_INTMASK_CLR		0x98
- #define SYSMGR_SOC64_ECC_INTMASK_SERR		0x9C
- #define SYSMGR_SOC64_ECC_INTMASK_DERR		0xA0
-+/* io_tbu_stream_ctrl_reg_2_sdmmc */
-+#define SYSMGR_SOC64_SDMMC_STREAM_CTRL		0x190
-+#define SYSMGR_SOC64_SDMMC_STREAM_CTRL_SECURE	0x33
- #define SYSMGR_SOC64_USB3_MISC_CTRL_REG0	0x1F0
- #define SYSMGR_SOC64_MPFE_CONFIG		0x228
- #define SYSMGR_SOC64_BOOT_SCRATCH_POR0		0x258
-diff --git a/arch/arm/mach-socfpga/spl_agilex5.c b/arch/arm/mach-socfpga/spl_agilex5.c
-index 2c3e40b664..2c1d75f50d 100644
---- a/arch/arm/mach-socfpga/spl_agilex5.c
-+++ b/arch/arm/mach-socfpga/spl_agilex5.c
-@@ -107,6 +107,15 @@ void board_init_f(ulong dummy)
- 		}
- 	}
- 
-+	/*
-+	 * The first 1 MiB of DRAM is secure and BL31 is loaded there. Make the
-+	 * SD controller's DMA secure so that it can write to it. The
-+	 * socfpga-smmu-secure-config node undoes this after loading.
-+	 */
-+	if (IS_ENABLED(CONFIG_SPL_MMC) && IS_ENABLED(CONFIG_SPL_ATF))
-+		writel(SYSMGR_SOC64_SDMMC_STREAM_CTRL_SECURE,
-+		       socfpga_get_sysmgr_addr() + SYSMGR_SOC64_SDMMC_STREAM_CTRL);
-+
- 	if (IS_ENABLED(CONFIG_CADENCE_QSPI))
- 		mbox_qspi_open();
- 
+Changes in v3:
+- Rebase onto U-Boot v2027.01-rc5.
+- Capitalize ARM in the architecture subjects and drop the temporary
+  `depends on n` from the ARCH_MICROCHIPSW definition.
+- Remove redundant PINCONF guards from the LAN969x pinctrl driver.
+- Add a clock dump callback to show generated clock rates and enable
+  state on LAN966x and LAN969x.
+- Use the device tree's assigned clock rates on LAN969x SDHCI while
+  retaining the 240 MHz GCK override for existing AT91 controllers.
+- Drop the conditional clock header patches for SDHCI and I2C. Supply
+  a common empty mach/clk.h in the LAN969x architecture patch.
+- Split EV23X71A board code, device tree includes and defconfig out of
+  the LAN969x architecture patch into a dedicated board patch.
+- Move the switch driver and EV23X71A networking out of this series.
+- Clean up driver, architecture and board style. Keep the Atmel QSPI
+  clock header include unconditional.
+
+Changes in v2:
+- Rebase onto U-Boot v2027.01-rc4.
+- Define ARCH_MICROCHIPSW before the driver patches that reference it.
+  Make it selectable when the LAN969x target is added.
+- Use the common field_get() helper in pinctrl and follow the current
+  SPI_MEM selection in the Atmel QSPI driver.
+- Add the LAN969x serial GPIO driver.
+- Drop the LAN8841 PHY patch because upstream supports it via PHY_SMSC.
+- Use the upstream EV23X71A device tree and keep the SDMMC nodes that
+  are missing upstream in the U-Boot SoC include.
+- Enable lwIP, SGPIO and I2C mux support in the EV23X71A defconfig.
+
+v2: https://lore.kernel.org/u-boot/20261211133730.975206-1-robert.marko@sartura.hr/
+v1: https://patchwork.ozlabs.org/project/uboot/list/?series=497572&state=*
+
+Robert Marko (13):
+  ARM: define ARCH_MICROCHIPSW
+  serial: atmel-usart: allow selecting from ARCH_MICROCHIPSW
+  pinctrl: add Microchip LAN969x driver
+  clk: add Microchip LAN966x and LAN969x support
+  mmc: atmel: remove duplicate depends on ARCH_AT91
+  mmc: atmel-sdhci: make the GCK rate override optional
+  mmc: atmel-sdhci: add LAN969x support
+  i2c: i2c-at91: allow selecting from ARCH_MICROCHIPSW
+  usb: dwc3-generic: add support for Microchip LAN969x
+  spi: atmel-quadspi: add Microchip LAN969x support
+  gpio: Add Microchip LAN969x SGPIO support
+  ARM: add Microchip LAN969x support
+  ARM: microchipsw: add EV23X71A board support
+
+ arch/arm/Kconfig                             |  11 +
+ arch/arm/Makefile                            |   1 +
+ arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi    |  28 +
+ arch/arm/dts/lan969x-u-boot.dtsi             |  27 +
+ arch/arm/mach-microchipsw/Kconfig            |  39 ++
+ arch/arm/mach-microchipsw/Makefile           |   3 +
+ arch/arm/mach-microchipsw/include/mach/clk.h |   0
+ arch/arm/mach-microchipsw/include/mach/soc.h |  28 +
+ arch/arm/mach-microchipsw/lan969x/Makefile   |   3 +
+ arch/arm/mach-microchipsw/lan969x/soc.c      | 138 +++++
+ board/microchip/lan969x/Makefile             |   3 +
+ board/microchip/lan969x/lan969x.c            | 114 ++++
+ configs/microchip_ev23x71a_defconfig         |  71 +++
+ drivers/clk/Makefile                         |   2 +-
+ drivers/clk/microchip/Kconfig                |   8 +
+ drivers/clk/microchip/Makefile               |   3 +-
+ drivers/clk/microchip/clk-lan966x.c          | 245 ++++++++
+ drivers/gpio/Kconfig                         |   8 +
+ drivers/gpio/Makefile                        |   1 +
+ drivers/gpio/microchip_sgpio.c               | 265 +++++++++
+ drivers/i2c/Kconfig                          |   3 +-
+ drivers/mmc/Kconfig                          |   3 +-
+ drivers/mmc/atmel_sdhci.c                    |  11 +-
+ drivers/pinctrl/Kconfig                      |   9 +
+ drivers/pinctrl/Makefile                     |   1 +
+ drivers/pinctrl/pinctrl-lan969x.c            | 580 +++++++++++++++++++
+ drivers/serial/Kconfig                       |   2 +-
+ drivers/spi/Kconfig                          |   2 +-
+ drivers/spi/atmel-quadspi.c                  |   9 +
+ drivers/usb/dwc3/dwc3-generic.c              |   1 +
+ include/configs/lan969x.h                    |  35 ++
+ 31 files changed, 1643 insertions(+), 11 deletions(-)
+ create mode 100644 arch/arm/dts/lan9696-ev23x71a-u-boot.dtsi
+ create mode 100644 arch/arm/dts/lan969x-u-boot.dtsi
+ create mode 100644 arch/arm/mach-microchipsw/Kconfig
+ create mode 100644 arch/arm/mach-microchipsw/Makefile
+ create mode 100644 arch/arm/mach-microchipsw/include/mach/clk.h
+ create mode 100644 arch/arm/mach-microchipsw/include/mach/soc.h
+ create mode 100644 arch/arm/mach-microchipsw/lan969x/Makefile
+ create mode 100644 arch/arm/mach-microchipsw/lan969x/soc.c
+ create mode 100644 board/microchip/lan969x/Makefile
+ create mode 100644 board/microchip/lan969x/lan969x.c
+ create mode 100644 configs/microchip_ev23x71a_defconfig
+ create mode 100644 drivers/clk/microchip/clk-lan966x.c
+ create mode 100644 drivers/gpio/microchip_sgpio.c
+ create mode 100644 drivers/pinctrl/pinctrl-lan969x.c
+ create mode 100644 include/configs/lan969x.h
+
 -- 
 2.56.1
 
