@@ -1,148 +1,152 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13C55606A31A
-	for <u-boot@archiver.kernel.org>; Wed, 23 Dec 2026 23:48:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFA15606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 00:23:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=d7GAWk17;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C34Gq0zp
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=DJxip+qk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jlBwWAqL
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id E064A40AE3;
-	Wed, 23 Dec 2026 23:48:46 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8DD2A60BB6;
+	Thu, 24 Dec 2026 00:23:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HaryvEnUYRjp; Wed, 23 Dec 2026 23:48:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org F25F740B3C
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798069726;
-	b=BXwRtA0+3Nw+qE9SQ3xXPysog1p9+iLzwZ5PRqulGLaEGIX0DjQkK6vyccs7X5i/pvPC
-	 4Ki14n9J1D5qoHpAt7ymSUAxoA0QHGvTgyG35LkgZZ1QnX3ROskcU5EToRO8ztZA3JhPh
-	 Dw2LRX6PAVibNSlnEQAE6mDDOMvCsWj+I9AD7Ab+/pzZOW0LeGodi+STTPf/iWyWPP8Dt
-	 G8N7wtdgpx3P9f1Jc33fRDAQNm/yFzA42vZINnu1LiG7ZcMjYLFzTXDvFB4heKdLYK2Jn
-	 lJsg5RoMD4orQoxgtM+TLxDdiemsKf0RCgOKfLJTWPrVQ94zZvxlJgOK4OASdLwjC2Q==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id pZx6B1oLrCil; Thu, 24 Dec 2026 00:23:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 91C5660B1A
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798071795;
+	b=Mjg4Mm5g+72z84Pfpk5uywcSX1IVnb3TzSXrLb1HNVe50CNSFQjqrdrW6ZWQcDmyAnJf
+	 ID5UtRCbcjU6UL3S4FoqGmWEhTFY1CfuNRaWEK2dbXed6hPl0afAYiaxtBkZQ3JvKlkRf
+	 7s046NkapjMmdXBOrAdmsexgYeUVy/5SDzQjZ5/Gcarh3FLwz7/j6MhRgpkLC1G+bLUz6
+	 9gCLjbxz2EUWyVeCJVREHkAjANJoE/KwkduDZRpWALR1VhNqxR6srPaK3P42SeEcl7gc1
+	 vKFi0Yymslz6eZVB19kakw4OXw66VGhvtx8E7J1ctWEs8MCVLv2aw2WEwmfkqjV23yg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798069726;
+	c=relaxed/relaxed; t=1798071795;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
-	b=nYcuNZ08ugNS2yY/g0yjlMDIVwFZGlKt2y8j7/Hrz4Hx2/a9/jLem9CLdBv2Vzwf3GD9
-	 BrsKOQ6q/e7NvRhmG14swEXF2Wq/BSB90FCAcgh3nokOSoU4rG0aZkBE+PKNahckiuCDU
-	 gmPnZ7cX0vF3AqS4E7kBR1xntU/zccaY5IdHNoQ3BmjhqJQHY6pPIHuQnMmYip1Xq4Hkd
-	 4gGrEKpX9jaQV2pjnCnXqIOQ49+/dvgOLl4K8LgG7PRxmHxPkIRITFzokDALObCKZKRXT
-	 ROv2392OeeVdZmEpDBvzaazbIymuAUFmIfFIOrSIXEoPzbSTs0xaSPaobUu+9D1nwgA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=j3nAVrELymX5M0t3NnVtTsbCvj2IqpIIvwmFJSTap4I=;
+	b=Pc50DbOki57Ag9HJ1nhsshdWy3Y7LEypunyQZuTOPwL2BoOoaGKme0FFPBOX3BXUgNKy
+	 sejYfy3YRe49agxQfRRxl4kozadBwY2VbJUjKW8lI589nimOC4TZDQxP4xfLWUIXg8sh7
+	 tZ/wMOAKa4fDXIE3Hy1TIXoOhaVlhzIpuudmIwrgoLj4Zzw1lr954owcUEvFXe7XhnAzh
+	 FbVH7O/stUg995aaWbbxabcbEzliKkc2hqsBOj95lWboT9ukT6+pWeNctXNReMR7UXsVn
+	 Oan184oClRCm61woTyBIqogkA7nMJq4kYmJ/W9n0RGbrt86caaG9wjrukfxe7BzTHSw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798069726;
-	bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Reply-To:From;
-	b=d7GAWk173ytF5FDHIOjdbT7bGJUqdAA/K4JrO/50ZU1OmYQkSGwMQUzzVgyMi2hjR
-	 sCV59QhkNjxdSYSx2kXgtwr7Psf5WOoatMKCRj5blCEg3j+QR5EGcDMOnDv+jpAR0X
-	 dP8XTLWggxiG6NQFy0Sba8rnbaUV3wWbwkxj0BI3oH0avnlqKG919kTU6UMUZ/Q3bo
-	 bJHrvOonZJJRL9W8BfRRdxxR4QS51JsmzQvstZkl9awG4mQSYOj4AbUZHXDR4KBQx/
-	 TgppA/NevnTHCrv1V5VrOhVj8zAEMYmUyCobbPkinNtpgvP6uJ8qakI/Wo1NT6cPuE
-	 GFB4uUyjoZl2Q==
+	d=lists.u-boot-project.org; s=default; t=1798071795;
+	bh=j3nAVrELymX5M0t3NnVtTsbCvj2IqpIIvwmFJSTap4I=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=DJxip+qk7c4WmFDf0MtXV6Q0MegdtzvAfmI60n55+7cIUe/rLwI1F5YR1qWj086+e
+	 T1u92yVGckZrsGYinxsp8K2zemPDSUJLCJm/h1f+wKHwYci05zOX8uCzvYyqjEf0Hz
+	 9XO0b8/sEWoeSR+JNJ6R1R7HsCG2oxkbzEs889chDoizcL68Mj8/KEHlzFe4Bl3e0r
+	 Eb9Z4Q2nEplGdJ7JjsKGQ7tZWgYZVvi6Ke0bIMlHKpDWmrNo/tzvVpbetEwOtHLUtK
+	 qn7aHFRsQuKRm2Tgudw8OqbGXNtRHx6y6a0J7+ZeOIN8H9zvN4tKm2+qmPzIsWsQ8v
+	 u4SXzof4fe+jw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id F25F740B3C;
-	Wed, 23 Dec 2026 23:48:45 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 91C5660B1A;
+	Thu, 24 Dec 2026 00:23:15 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id BCD942A8
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:44 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 456482A8
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 00:23:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 4184880FA3
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:25 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 36C3781076
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 00:23:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ORQQis02SJL4 for <u-boot@lists.u-boot-project.org>;
- Wed, 23 Dec 2026 23:48:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 65BCA80F33
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.105.4.254
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
- helo=tor.source.kernel.org; envelope-from=devnull+iav.iav.lv@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
+ id 6u7-n0ePiiBL for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 00:23:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1E25B80F7B
 Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=C34Gq0zp
-Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 65BCA80F33
- for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 23:48:23 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 2C6CD60E10;
- Wed, 23 Dec 2026 23:48:23 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
- key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
- (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 3B0DD1F000DA;
- Wed, 23 Dec 2026 23:48:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798069702;
- bh=yw3Y5B6gwoDgrb/oNRRRTMEpTkutDqD26Pei5KCT3KU=;
- h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=C34Gq0zpsrGZvKd4yxdihB5mKg0O1SoYlOxjG3XEPac/9L5mnI10GC6pO0ZY3CaUR
- aFFIs00hx66mFFgP/SQS0o3K+Da4YoVz3jBkITJhgwCeVafRJrn9k3ulD/+4ZaxoS5
- 67k49OdoLdYAgq8Y9oKQVcIm2Hj/KvmO3t1RSAfxnglqrRd6YHJneku0XWPzjfJebR
- kGmt9KrQpeeX6+7jwIVwh5zPePXgyC9+UduRYcJJMWrpBl0Un440vk7/DEbqp9eRqA
- uGyg8kHPhjIyKJhTbQgM8iiO8Ip6kp+kSMVtgI2u5/8wnfb1ysz/ea15SXnTh5G14L
- CBqnZvRhZedDg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id BECF95722A;
- Wed, 23 Dec 2026 23:48:21 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Wed, 23 Dec 2026 23:48:12 +0000
-Subject: [PATCH 8/8] test: dm: scsi: access a disk with more than 2^32 blocks
+ arc=none smtp.remote-ip="2a00:1450:4864:20::32a"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::32a; helo=mail-wm1-x32a.google.com;
+ envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp1.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=jlBwWAqL
+Received: from mail-wm1-x32a.google.com (mail-wm1-x32a.google.com
+ [IPv6:2a00:1450:4864:20::32a])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 1E25B80F7B
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 00:23:11 +0000 (UTC)
+Received: by mail-wm1-x32a.google.com with SMTP id
+ 5b1f17b1804b1-4bce42696e3so22136635e9.0
+ for <u-boot@lists.u-boot-project.org>; Wed, 23 Dec 2026 16:23:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798071790; x=1798676590;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+ bh=j3nAVrELymX5M0t3NnVtTsbCvj2IqpIIvwmFJSTap4I=;
+ b=jlBwWAqLy7o+nuBGnU/Z/tB9AVSt6j4Coq9URYb8GUY/Mchz6xVfK39JsxmRLCq+80
+ 107AqOfrcRfiU+u7I0j0ws/rdJuj4mE82oW+fUxttpPvCsKMvm+o6eKJRr1lyEXkOraA
+ uGIAQSORhiiAMM2J377gR+vcTFJv6+ewOA5hfOitvWiI6KE228YegpvgQ8b5jrJjI8Ub
+ 45p+sTxwv15aS3S4KZnN8o/o7juAobjlW4qKujHzr3dGO93fvRY1/JSilxKes3nB80ss
+ D2Br/tMNxwv/+6K626UVMJr56VrWTOQH/9HpSIa2t8aeFlPHk5R4xVFzM+Ecr6wvz2r7
+ tOQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798071790; x=1798676590;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=j3nAVrELymX5M0t3NnVtTsbCvj2IqpIIvwmFJSTap4I=;
+ b=NO2IWeiNWCZh9NxA4WyNdmT3vMpODsxxD7RfLUwToO2K06yC+q9mxK+E84z5o9Hj53
+ Py4LIghx5Rar0a+PdbrJq2/f8Q0SOa6TYzb0eM4nlCLu6iTbQLUt3kDeoq7aX3bToOBk
+ LN9saKDfd5KVvjksLwJNuOp5gbj5mQIA8C5DzqhGGiCHHcK20CoikjB/FdmhZYrx7e+3
+ 8m0NXgsHoCbEbtPlmDJmZY9sFB2HOGl27GQ4UkBme+/v9V9lw3tm1yrrI8ndbiHbhvkl
+ GpOG56a6r7/PuQIbrGwXoo7C07SLi7c2z9IhQDnVtqnQj4Df4razOEKgADszuvVZ0GJa
+ KNBQ==
+X-Forwarded-Encrypted: i=1;
+ AL+hErFTsWL7Uyb9O7MCr5ml2fyo/KElp39OzVn7Gnls7TydkFdcKHH4ryOZghU+6s2lFHqTtCs+FvI=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uEe/sWIA4F75kXwcVd0RdvsxQsx+ruh8ZIO1Ywd+TBmDkT7fi+M
+ ZqfJEb4RuUBXTXd5+0fSZwJYV8JnUzbXQOBmIZr9tLNaFJ/h9906LpKKdPGlHqigSM0=
+X-Gm-Gg: AZFdTZcd/gve7f1v0wyA7Twnp3ejc0IsRsdVKVCqf4WQJinOlCkfpfMwNObDNK5YkmR
+ SZIBoz7CNR745rh6yjWEiT70RJXKFSn/a6GfQkQOleejabwsbVu7Bxd2vrfl8sJPw17Avd1UiEk
+ uIIjB+ip3h9OQ/KZbnGE8FfgLqkEgjD9rQv6v6g+KTMMvbYHl4x5GYDeAgYkT66MjjyWGh2WKiE
+ HzQKRCtJO/jAr0NS+q4gbbbgiQkZ6p8RFAiyDRmXi1Vm1icWiLn7XCsAFrJDhiRXm8FzxDnrzLJ
+ pUZa1DXo/ggiQ84VxoulaCOI8CXRqNuKjhVOdW1RDcdXC/VstaPSbCR9TEYxgmt+0LGjOHCtK+e
+ XaPKewblW4mXBv7sB+GHCBYVbBHiuuskvHxQRLa+xrX+3e2nl7SPqYnZrblcW9E38XIaVaA350G
+ /9UlhPSFgNE7xyOH+tRT7FOg+8pnm+iI07G+4zb9gMMuowsZP4LSfdhmJkM9vJ9RJfzi6ai5LKX
+ uOA75zvjUD4ucKtDrSRlEvWiXLKtJhdPwRdLfrjaYnhSC224eqyQVi4mX2HkZE48a2B2fIu62hN
+ AuC3GRf7iG92h5qTQbHLXQo19iGQRyFvqQi2xn/H4BaUPkuakP+bntFreQtL3hRwIbPg4GH3pV7
+ yjKH6FO5gJNDSJRQ7keZ+RW/u3C8xEe5P+gXUq9HuINPZiuVNzoMewLSULIckhk0UUZh7Xl9eDX
+ Huo7TGKng186WdG+bBHOsvoWhwLvzV5qj2WSBQ2pd+uWfiolPN14EMvubHRImwEuZNCyPB9jW5u
+ u4=
+X-Received: by 2002:a05:600c:4e54:b0:4bd:c354:387f with SMTP id
+ 5b1f17b1804b1-4bdcf8be555mr120443765e9.27.1798071789748; 
+ Wed, 23 Dec 2026 16:23:09 -0800 (PST)
+Received: from localhost.localdomain
+ (dynamic-2a00-1028-8388-a84e-ad37-8274-580e-ae55.ipv6.o2.cz.
+ [2a00:1028:8388:a84e:ad37:8274:580e:ae55])
+ by smtp.gmail.com with ESMTPSA id
+ ffacd0b85a97d-4f0bcc1ee7bsm13861880f8f.8.2026.12.23.16.23.09
+ (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+ Wed, 23 Dec 2026 16:23:09 -0800 (PST)
+From: Josef Schlehofer <pepe.schlehofer@gmail.com>
+To: Joao Marcos Costa <joaomarcos.costa@bootlin.com>,
+ Richard Genoud <richard.genoud@bootlin.com>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, Tom Rini <trini@konsulko.com>,
+ u-boot@lists.u-boot-project.org
+Subject: [PATCH v3 0/2] fs/squashfs: Fix reading on big-endian systems
+Date: Thu, 24 Dec 2026 01:23:06 +0100
+Message-ID: <20261224002308.90295-1-pepe.schlehofer@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261223-scsi-above-2tib-v1-8-9d4eb81deb03@iav.lv>
-References: <20261223-scsi-above-2tib-v1-0-9d4eb81deb03@iav.lv>
-In-Reply-To: <20261223-scsi-above-2tib-v1-0-9d4eb81deb03@iav.lv>
-To: Tom Rini <trini@konsulko.com>, 
- Mark Langsdorf <mark.langsdorf@gmail.com>, Andre Przywara <osp@andrep.de>, 
- u-boot@lists.u-boot-project.org, Gabe Black <gabeblack@chromium.org>, 
- Hung-Te Lin <hungte@chromium.org>, 
- Varadarajan Narayanan <quic_varada@quicinc.com>, 
- Kyungmin Park <kyungmin.park@samsung.com>, 
- Piotr Wilczek <p.wilczek@samsung.com>
-Cc: Aswin Murugan <aswin.murugan@oss.qualcomm.com>, 
- Aristo Chen <aristo.chen@canonical.com>, 
- Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>, 
- Alexey Charkov <alchark@flipper.net>, 
- =?utf-8?q?=C5=81ukasz_Majewski?= <l.majewski@samsung.com>, 
- Peng Fan <peng.fan@nxp.com>, Casey Connolly <casey.connolly@linaro.org>, 
- Denis Mukhin <dmukhin@ford.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Ricardo Pardini <ricardo@pardini.net>, Shi Liang <dolphine1209@gmail.com>, 
- Urvashi Sharma <urvashi.sharma@oss.qualcomm.com>, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3690; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=CBkHlVqJXpkm0s94lOycxcP4MLdwCgT82Q/YQHdREtQ=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNk6sYdUOO9/XB7d//7E/6/NmxZvZ9fwv/wvKOuby5ILl
- zf8/H3VuKOUhUGMi0FWTJFlwiGNWxlLrv719zB/ADOHlQlkCAMXpwBMxEuJ4X++cUpS9qaUSWJF
- u2Zr9On7G7g8r58Yr3n51IJFKWLrn/swMkwpda6OiF5Vbp4dftiv+rS1XivjlRzZd5vubHXjE33
- KwgYA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -152,137 +156,50 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-Reply-To: iav@iav.lv
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+U-Boot reads a part of the squashfs metadata in host byte order, so on a
+big-endian system it cannot list a directory or read a file. Patch 2
+fixes that.
 
-Check the capacity, reads and writes below, above and across block 2^32.
-The disk is a sparse file, created and removed by the test.
+Patch 1 fixes a bug that Richard noticed in the v1 review. The
+decompressor gets the raw size of a compressed fragment, including upper
+bits that are never checked, so with a crafted image it can read past the
+end of the buffer.
 
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- arch/sandbox/dts/test.dts |  7 +++++
- test/dm/scsi.c            | 69 +++++++++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 76 insertions(+)
+Tested again on next with qemu-ppce500 and qemu_arm, and with sandbox
+under valgrind.
 
-diff --git a/arch/sandbox/dts/test.dts b/arch/sandbox/dts/test.dts
-index 4e4bc871be0..3fb427c6636 100644
---- a/arch/sandbox/dts/test.dts
-+++ b/arch/sandbox/dts/test.dts
-@@ -1671,6 +1671,13 @@
- 		sandbox,filepath = "scsi.img";
- 	};
- 
-+	/* This is used for the large-disk SCSI test */
-+	scsi-large {
-+		status = "disabled";
-+		compatible = "sandbox,scsi";
-+		sandbox,filepath = "scsi-large.img";
-+	};
-+
- 	sound {
- 		compatible = "sandbox,sound";
- 		cpu {
-diff --git a/test/dm/scsi.c b/test/dm/scsi.c
-index 66859c991df..6f364b3832a 100644
---- a/test/dm/scsi.c
-+++ b/test/dm/scsi.c
-@@ -3,13 +3,23 @@
-  * Copyright (C) 2015 Google, Inc
-  */
- 
-+#include <blk.h>
- #include <dm.h>
-+#include <os.h>
- #include <part.h>
- #include <scsi.h>
-+#include <dm/device-internal.h>
-+#include <dm/lists.h>
-+#include <dm/root.h>
- #include <dm/test.h>
- #include <test/test.h>
- #include <test/ut.h>
- 
-+#define LARGE_FILE	"scsi-large.img"
-+#define LARGE_BLKSZ	512
-+#define LARGE_LIMIT	(1ULL << 32)
-+#define LARGE_BLOCKS	(LARGE_LIMIT + 0x800)
-+
- /* Test that sandbox SCSI works correctly */
- static int dm_test_scsi_base(struct unit_test_state *uts)
- {
-@@ -36,3 +46,62 @@ static int dm_test_scsi_base(struct unit_test_state *uts)
- 	return 0;
- }
- DM_TEST(dm_test_scsi_base, UTF_SCAN_PDATA | UTF_SCAN_FDT);
-+
-+/* Test access to a disk with more than 2^32 blocks */
-+static int dm_test_scsi_large(struct unit_test_state *uts)
-+{
-+	char low[LARGE_BLKSZ], high[2 * LARGE_BLKSZ], buf[2 * LARGE_BLKSZ];
-+	const lbaint_t limit = (lbaint_t)LARGE_LIMIT;
-+	const off_t last = LARGE_BLOCKS * LARGE_BLKSZ - 1;
-+	struct udevice *dev, *blk;
-+	struct blk_desc *desc;
-+	ofnode node;
-+	bool ok;
-+	int fd, ret;
-+
-+	if (sizeof(lbaint_t) < sizeof(u64))
-+		return -EAGAIN;
-+
-+	node = ofnode_find_subnode(oftree_root(oftree_default()), "scsi-large");
-+	ut_assert(ofnode_valid(node));
-+	ut_assertok(lists_bind_fdt(dm_root(), node, &dev, NULL, false));
-+
-+	/* Not every filesystem can hold a sparse file of this size */
-+	fd = os_open(LARGE_FILE, OS_O_RDWR | OS_O_CREAT | OS_O_TRUNC);
-+	ut_assert(fd >= 0);
-+	ok = os_lseek(fd, last, OS_SEEK_SET) == last && os_write(fd, "", 1) == 1;
-+	os_close(fd);
-+	if (!ok) {
-+		os_unlink(LARGE_FILE);
-+		return -EAGAIN;
-+	}
-+
-+	/* The driver keeps the file open after the unlink */
-+	ret = device_probe(dev);
-+	os_unlink(LARGE_FILE);
-+	ut_assertok(ret);
-+
-+	ut_assertok(scsi_scan_dev(dev, false));
-+	ut_assertok(blk_get_from_parent(dev, &blk));
-+	desc = dev_get_uclass_plat(blk);
-+	ut_asserteq_64(LARGE_BLOCKS, desc->lba);
-+	ut_asserteq(LARGE_BLKSZ, desc->blksz);
-+
-+	/* A truncated block number would hit the low block */
-+	memset(low, 'l', sizeof(low));
-+	memset(high, 'h', sizeof(high));
-+	ut_asserteq(1, blk_write(blk, 8, 1, low));
-+	ut_asserteq(1, blk_write(blk, limit + 8, 1, high));
-+	ut_asserteq(1, blk_read(blk, 8, 1, buf));
-+	ut_asserteq_mem(low, buf, LARGE_BLKSZ);
-+	ut_asserteq(1, blk_read(blk, limit + 8, 1, buf));
-+	ut_asserteq_mem(high, buf, LARGE_BLKSZ);
-+
-+	/* Cross the limit in one request */
-+	ut_asserteq(2, blk_write(blk, limit - 1, 2, high));
-+	ut_asserteq(2, blk_read(blk, limit - 1, 2, buf));
-+	ut_asserteq_mem(high, buf, sizeof(high));
-+
-+	return 0;
-+}
-+DM_TEST(dm_test_scsi_large, UTF_SCAN_PDATA | UTF_SCAN_FDT);
+Changes in v3:
+- Rebased on next, the only conflict was in sqfs_read_nest() with commit
+  38a44995676 ("fs/squashfs: Avoid 64-bit divisions")
+- Added Reviewed-by from Richard
 
+Changes in v2:
+- New patch 1 (Richard)
+- Patch 2: no longer changes the fragment size passed to the decompressor
+- Rebased on v2027.01-rc4
+
+v2: https://lore.kernel.org/u-boot/20261209223915.33811-1-pepe.schlehofer@gmail.com/
+v1: https://lore.kernel.org/u-boot/20261125095537.37979-1-pepe.schlehofer@gmail.com/
+
+Josef Schlehofer (2):
+  fs/squashfs: Pass the masked fragment size to the decompressor
+  fs/squashfs: Fix reading on big-endian systems
+
+ fs/squashfs/sqfs.c            | 53 ++++++++++++++++++++---------------
+ fs/squashfs/sqfs_filesystem.h | 28 +++++++++---------
+ fs/squashfs/sqfs_inode.c      |  2 +-
+ 3 files changed, 45 insertions(+), 38 deletions(-)
+
+
+base-commit: a66f1ed5866a709e18fa91ce5bef1c00b67fe614
 -- 
-2.53.0
-
+2.54.0 (Apple Git-157)
 
