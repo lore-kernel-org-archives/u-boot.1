@@ -1,145 +1,153 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67EF8606A31A
-	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 09:30:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0A69606A31A
+	for <u-boot@archiver.kernel.org>; Thu, 24 Dec 2026 09:34:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XW1XuZMi;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EyLdgeCI
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Z4wEoEX9;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=yiOPzmNR
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 398B760B3E;
-	Thu, 24 Dec 2026 09:30:54 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6NEhkXbP4eQ5; Thu, 24 Dec 2026 09:30:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 375ED60B16
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798104653;
-	b=LMgAS0+sN7hsFEegNxXU3elE+/F5ZO/0r5gMxWiRinGG/+98YHsh0KPEWZnYT1zCY+bR
-	 7KFmCm4TNfki92wtk8ETUrqYfxaI8ML18OVuXs/1gu5p8OCR2UCOgkQKdRm/IummPQ8Ax
-	 31KFVsLNOvK4pObxptOojhBW/+n70+6uTTbSwwa+uYmVa1a5O6HnGpJYSN3wfUekpybmS
-	 shslJcXmBQYzqYdY6o1rZKYGo6ejTajvSpVUPjstr8LIpVf+ye1TeaA2Vrw9kbAy/BCn9
-	 31cl+KS3rRfEfX3BVoC+wAG4eF8h/HLKsklkzef3p0pdRn1q7wqKdtnncgWXgRyuUUA==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798104653;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=IQFwwDxxgiFoJYVJEHmmqM5Gv8h+XLlBWafn1vCxwng=;
-	b=McC1dgXExFhHMsbzBxR93mSnruNI6hxkKnOHHxRsKxy9plWKJcvwTK54d7dXenbOChGQ
-	 FwRtGAgty3CBzndQ1dOtFlxnv+TpNzOgHcGC/P/iTZeKWq2mAqYEgQjg7o0xrwz965WRn
-	 qcTZ31Td6777j4hQSkoNMJCwA/jSbhLPnV8sh8j6mvM8b0gs+gI1NlmLcDxa7uTgKnZZ3
-	 zlq4bB/Bvq7989rOQuCKkhtwbZ2AcPv5xRyVLc/y3Ra1nIQeXNH4GntuVrN6a2Ta1mE+P
-	 ua3at8a8ifMFv/crj4AMJr3UNYxdA6Twx2QLjzdvt6ow+dhJ5TrQDtBqO8cP+aGY1FQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798104653;
-	bh=IQFwwDxxgiFoJYVJEHmmqM5Gv8h+XLlBWafn1vCxwng=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=XW1XuZMiQAsTZqI0f77LyfaouA44bx7EU7oon/d21UyZDwRFjmf1TjU1ruqruejjG
-	 7sjN3THcwUJold0kDn6J/Unijqp9irGtFlhHo6LFhOBP7l7o0DeGv8Vnsu8j4dBRcI
-	 4Fr2cG6m9xlTQr16nUzVLSyk0ezGWc7zF9NKSZrzEpij7c5jL2uguqw1uEvPIzBPG6
-	 OHoNa9xLpM8O1i1Jc+HQIPL9zVD10h4tNNvfdcIGyJGWJt/vkyjW4FK0GZUsIc9HWu
-	 cmbp2ID4jkmCV2ohu96y0vsnUX6leQaTZ3mvhdFLJYIhjwDsN/29/ESBoQj8MmxfNO
-	 IlZUI/kBUEJiA==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 375ED60B16;
-	Thu, 24 Dec 2026 09:30:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id B4E031A6
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:30:51 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A6655810B1
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:30:51 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 8CAEA81013;
+	Thu, 24 Dec 2026 09:34:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id k8EibNjpkzex for <u-boot@lists.u-boot-project.org>;
- Thu, 24 Dec 2026 09:30:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 6ED1B8108F
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::112d"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::112d; helo=mail-yw1-x112d.google.com;
- envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
- header.s=google header.b=EyLdgeCI
-Received: from mail-yw1-x112d.google.com (mail-yw1-x112d.google.com
- [IPv6:2607:f8b0:4864:20::112d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6ED1B8108F
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:30:49 +0000 (UTC)
-Received: by mail-yw1-x112d.google.com with SMTP id
- 00721157ae682-8b90daf44d5so26961877b3.2
- for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 01:30:49 -0800 (PST)
+ id 95AFimALT7nJ; Thu, 24 Dec 2026 09:34:55 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C17D0810BA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798104894;
+	b=ihX/U6lKjepKTK0uGlfpQUj+dXmorVAeZ0xdQYvhmVFr6iVHentQxBMwjvr82fa8JZPe
+	 lBKgMgxeXtT+D6e1k+v7wprAQv+nPDyoluDbmSQkRrBNjj8N9SGyT6n70a8c7nEUt29nV
+	 8BnsIWCyB89ylV5lcrqFwlVzneLc23jKZIyncExJoir6RJRkVe4lTDXDWGZLgLuag8wG3
+	 24pUcyYSlm7Xp0zN7BEhqXAdMEkncY6AuTxyABpSVSjOp5WiUCQVp3mV8T1xm5MoDFO6Q
+	 ijdGlTwwPRbJmAdB1g3d61A6zYHdPa5mAh7Qy5Um5/L1VBWyljK0hiJcILlNSbTFLYw==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798104894;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=2rhmpxooPSuspyga7NB7a3dvvUckb8oF/nRVMTJ9KiA=;
+	b=ZSXT3v0W+I4cxgyeJ9CgcxOpfiIagg5ncbbNFZKctZlQILo+Du05khVhki93EbVmPOG4
+	 WbSGxTAkX5kHjJ6EYvjSYqHVs4yXH/ZX112vGRhja9kv7imZHbJOGlp/KgSzw7Ga3O1zI
+	 xZe5xUPoy9exAq5RXVgwZo+KOHDLiHs6rKZnTsT9+iDOC20uoEyLm/xLVyBUTBFPJL8jH
+	 ebzGHF2lsHsv3al79oeiVIO9ECqAAOIfd1gjGtap5n6CoQmnUINikdH9VcKJpSBIAXcgp
+	 3ILd8PVbNEXZ2/831ud2BtqLphWVAKVkPVqDtgVrYEEfWLmRpZVSAYaSFLO3mANda5Q==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=linaro.org; s=google; t=1798104649; x=1798709449;
+	d=lists.u-boot-project.org; s=default; t=1798104894;
+	bh=2rhmpxooPSuspyga7NB7a3dvvUckb8oF/nRVMTJ9KiA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=Z4wEoEX9UWKB5dDTSRCwbSXb4rHoOEca8OGBppQBgqvPgCayBqEA6seL47DPLYNOZ
+	 8ZkP2b1OIhjtzB6dn2XKLYeKhmYOGFO4myBXfDoDCsnIa89xC/Q+UMYRaWt5Oh5DQP
+	 OE1AuaQaVLyB32Xc8kdF+NR1D+cklWCEtUApIfRMvLhstq+UOVxyKztaFqUSEOEQoe
+	 Yj78Waqi+x2F4V7Z3HuZCc46IzDzds3ngvTYsJSsGbApSJ0iCEXCpmAkIkus13bZwN
+	 z54jN18eysDZD0m/JSXHTVK2F+SJVHkzIp6K+ikbfLvWr3aThwCvufIpAQ4q/jyjc2
+	 ZRSpPuPTEB5MQ==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp1.osuosl.org (Postfix) with ESMTP id C17D0810BA;
+	Thu, 24 Dec 2026 09:34:54 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 9BDA16C
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:34:53 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp2.osuosl.org (Postfix) with ESMTP id 81E4E400B3
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:34:53 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8OgzmyA2I0DE for <u-boot@lists.u-boot-project.org>;
+ Thu, 24 Dec 2026 09:34:52 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 865E04008F
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::b12b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com;
+ envelope-from=ilias.apalodimas@linaro.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256
+ header.s=google header.b=yiOPzmNR
+Received: from mail-yx1-xb12b.google.com (mail-yx1-xb12b.google.com
+ [IPv6:2607:f8b0:4864:20::b12b])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 865E04008F
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 09:34:51 +0000 (UTC)
+Received: by mail-yx1-xb12b.google.com with SMTP id
+ 956f58d0204a3-681ead3b7d8so2423137d50.3
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 01:34:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=linaro.org; s=google; t=1798104890; x=1798709690;
  darn=lists.u-boot-project.org; 
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=IQFwwDxxgiFoJYVJEHmmqM5Gv8h+XLlBWafn1vCxwng=;
- b=EyLdgeCItEszvzDKZkNPPo9w2PO04RlNKD6KiQaPXG2iv/R+3xBOmTKJ5VD68HCpxB
- 2eEzWLwJcHVLvfUtGZPZuup5Mk4GTgfdfF8OXGuLsWGpkBH+VwQhcdVOHGYgvicKtR8U
- PJd5yRMtEQ2EXBqkZubPv6nE5mrJ1wpji7B4LzsKEEed9PZ1Zw0i1KPYjJL3Gq7YP/EE
- zBV17PnEETQ455fmcfmOTyWUQ9OVHeQ3SSPsTsBztLnU+CZ+oXeloboZTnJZXmpoQHyx
- xbfjIAS4cGQDTBDIlPnzzH9fz4o88fA7gI+XWHnEhvo+bFupkzg1P+ZDfIx+mUrdgaj2
- jZYg==
+ :content-type; bh=2rhmpxooPSuspyga7NB7a3dvvUckb8oF/nRVMTJ9KiA=;
+ b=yiOPzmNR+2VOooUpLtPibCSMG6BGSLcLZVy0w5qEt1vOhjycWGXjaoFzyE8o6ZN4wG
+ gphOF2jgYUgdiWzjkhatM8UdBmIZSLKPCuYjiBN7NZVEEL2+qkIlNaEdNIz1CCHBNJAK
+ e9DyZT/Vjax+r6c5wOAy14ycscIJ4SFFmmjQYef5HfMzHQuIKceKYJSR8Pbj+Wv18h84
+ uyXM3o3GaFaytFigjOdfNYjIfimamfFmgURB0BsWTlvFDKSyQWZHtmNZXTAFBp4+GyZZ
+ xxsiGmOt0zrtYljeKQK5kXwZu/8Ts4c+cqcjUpH1xlfI52rZQzZfbcK7nLBgev6IKPzH
+ YM2A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798104649; x=1798709449;
+ d=1e100.net; s=20260707; t=1798104890; x=1798709690;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=IQFwwDxxgiFoJYVJEHmmqM5Gv8h+XLlBWafn1vCxwng=;
- b=ifW9qeF9IbCXr2ioSKvV0ODP3VNp/6sWTpnjVBTLCWI0RfN2PwXCruHlrpERs1A+ox
- m6uxtcQd8hgBNkJeAzi8xbrnFAQDhbEhvB9gG2eVMjb9WFCBN2JiZRNlsrwUsvVy3SHD
- wjgcwIhAz5y0PIFTqahTl2owW90NLjFmiamRMlPZb6Qa5cQGrmj2YwXrxPmg0RhWuOit
- r7+NMU9PjHI/bQaArJRPqWJbgjTG0SG1F1PpatstdEVN/89iNGI2OYsFD2TcqJm+EuFB
- 75/XFw/qBvLRVnVDSUN+UrbWsnXAUY7nNCO2ey69xZZK/NrCTuu1E2uIBkeELRYmdKfP
- PtGA==
-X-Gm-Message-State: AB4q+uHdcNyeCvO3CpEHYSr7w3/PVX9rF7fM//HwSoVsKMoTM62Z3lfL
- e5CK3YHaNxCrhN94a8gNSW7LrQ1hAW1Eru2xQhfDcoth5SeEoBaYby2VFmJqyMsOPzUi2SQtt1s
- U2V5mgu5SMAeUs5rgaZmp5k0VhNmR44G7ll/2EcP9ug==
-X-Gm-Gg: AZFdTZe1GdXYtR+U5LPnLGhXJxxN6P32k5gRQGfSVrYKa5v0TUFLyDP1fP5m/udYtHS
- Qr91+n8PJPod3XOziqmPcWO1ytzMnIHXhADMqvJMKYJK/0rd7gK1Xg501pnxY+l9UlhDDLiC2kT
- pJ6045kXJiKuaLhqj86SIvHdjf5FenahBQISOQIzbQ20y6Vc0RuIvhzYxyqVpDqbXUjKN7/uWFp
- xpdxpPvW2hffarzi71CIAJ2B6bWFPav8EcLgySk6dcOfWrJBm5QWiexg6w5EAATIpP4HYmD2GJf
- QBTsmM1THavPbE0+blnGmls0gnJFCiq+Pw8A+HXqIGU9wGpJSTPJyI6ldOm5sJTJIbpeoypd1uY
- lY/dgOPCE3bYTlZlpegVY9hT8zLcDcPLd00WVoDF2x3dkgxru6bNgsoQ4hB6w2qryJ+8FsXxvZY
- cyJYdhsBm8/BhP6u4FqWV4TWAXSX7f55FXlu2jMu45tHVlesoICaSYPjX5eR2nvHeRoiqmecJHK
- OqFpTcx+dDMYeMofevDdI5bFH7SDk6/cd8cNfpTq3bVNWxn0qcFKvqsmqU87gOxTtR6NERxUpcp
- ygOWc0Na1WcuFLlB1Z9gtbqazPgQUR+3DOE+QO6ijYc+O5iqsjH3vDB+FC69MFAxInK6/tvzU7X
- +5tOcUkkexAoLzBNWV0QoneoT47WuTDYJRu7Uw6PgdQn3Qxwu5+ubstXxuYn/2tRKrw7/mo8mkX
- rJ8XBk+2u+R4nFEi+t7IaWzDCyYFj2X/3aWnmYL6NQa4AS3xmi2qLZef3d8aJlewNAcoFIB5vXv
- 4Su8q6pJ61SAl9r5g==
-X-Received: by 2002:a05:690e:806:20b0:682:240a:76b2 with SMTP id
- 956f58d0204a3-682240a7d40mr909088d50.19.1798104648747; Thu, 24 Dec 2026
- 01:30:48 -0800 (PST)
+ bh=2rhmpxooPSuspyga7NB7a3dvvUckb8oF/nRVMTJ9KiA=;
+ b=bZlvx+4uoimHNu4vstnUl0KlhHlnughZ9uTJN3fCXWtz98oVZV8T+0vNBpFD8B5lgH
+ FFDP3lwlBt+tYABUFfBPSpaWgG6JfWLbxG1p9M3THhP0LMPbMBbGqBBorhYQb+Wkf9K7
+ SxpU/r3pZ5jEojRFjXEAqqr/v+UOBSRBC7PKjxvKIZcis5gU9B0qNr2ao2XMSlGL3YUs
+ n3Xw7zuAWg250k/5y0VSKZB30rei40qmC54BKedHNNA1lHRvtL2exY2hRt4zoe/H2vlj
+ wA5DTExgwkAYtwdO0T4zqPnXnASwP2zijaAbIbVhh6p8mpp36CVt7smY8rXwdfNhd3NK
+ uyjg==
+X-Forwarded-Encrypted: i=1;
+ AL+hErGxF4tlnIxG/CYFhliP2YuCgz5nL4yR2+18iXPd9x5ONUEvJwTAqgBVK9EqgFQCS7JsCZLfiCc=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uH5C36EI32euB5ON80PXk3ekUT3P8KuUfTI+SG3Vt4E/crzG6Dt
+ c+1AnL6mreXxorqJxIlkzqzOWdBA7N55bueJPeyM8ZkUweVVlOIR72BnDKuQluM6dyFD6kuRRMS
+ Di8GyyI7f1svtMY3R3yfORm/LnpJJNfnNJnmFRvJHUA==
+X-Gm-Gg: AZFdTZeHGaeYlpZKMQu7a2VjwDdr1kSMxVbH7T3sS4USk2mPFWfMTu4jDicK2wLIHCh
+ iB4qKWustjSzl2P+XM3+zwkTie9tkH/M+i18UnCEukpKFcKcd1d6PVPKiBHhZhZzqPMeyUv0sqY
+ 0Do6WKCZA1L+xSkmYC0nEUgKEVp+XuEiJWBQGtExyn88SkSCIy0FPbePVriXoqTchQpnSghJZ6W
+ a5HxDDrTel9Pham+clNg6+hrgkslpwNoYipWlluHxCYD6N064DO5czdommpzwrjQ3PlUTmRiv3r
+ rD8YKBG/FbHR1hUjCrHucE2btQ78bcPappRCjqhbQ2qx0nAkWFre5lgkf4MJVvnN16EfQVO/ERF
+ Vvh9ZHmzKuCCU5D3803ECCwqdwnWYc//tMf8xq+jB++WeG8VucU/RhZRtsprcwX+e5/BDgyr8Bq
+ p2Q+pqlcUuBPBIXMWr61/w5oP3Sz/5O/13crUYruwbFjBINrPLqhLQEWeSeejKQayY0v/3iU2rq
+ tltI/0lXvt5Py1ixaF7GTQ8abddI8/XRJdNbQ3UP8YuBdzkrGYw0s/BG+kCdBYUiBPYvEDElK1I
+ vizcUJEJDt0hEvqzY5T8SsyC5eO0qaFYXQPnL3KhSvZKvSKUfjY5fMCMQCZDIlYFj7GDthyi55f
+ r1pJi0nbm2TH2W10qGt9ul5GPWWDS5wHrjdmHJnug9fpMGqXvGO+Oy+41rU8yL8+F1toU94NmXV
+ W3ZiOtWfFtnxBI+agadeHKCcDnC6zXKMwI1F9JeKwfmmzXz2bzVQ9xoO95t6FQ03tMhzHS0LW6d
+ u0YPxyqrs9G9wIFvA==
+X-Received: by 2002:a05:690e:4513:20b0:680:a710:b0ef with SMTP id
+ 956f58d0204a3-6820eb8f9f1mr1522395d50.121.1798104889917; Thu, 24 Dec 2026
+ 01:34:49 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261223-efi-capsule-key-dep-v1-1-7b1300549535@flipper.net>
-In-Reply-To: <20261223-efi-capsule-key-dep-v1-1-7b1300549535@flipper.net>
+References: <20261222072543.180047-1-aswin.murugan@oss.qualcomm.com>
+ <20261222072543.180047-4-aswin.murugan@oss.qualcomm.com>
+In-Reply-To: <20261222072543.180047-4-aswin.murugan@oss.qualcomm.com>
 From: Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Date: Thu, 24 Dec 2026 11:30:11 +0200
-X-Gm-Features: Aa3M54oceLYsl-KCDE73AFSqUYPlGU6V157YL_JcHK0D5cOJa1EI7pZCvbQIo5k
-Message-ID: <CAC_iWjKa-UcszwCsiuKoVUsL4uwkZFL_cYGRywEHr9bWrV0gEQ@mail.gmail.com>
-Subject: Re: [PATCH] efi_loader: Make efi_capsule_key.o depend on the capsule
- ESL
-To: Alexey Charkov <alchark@flipper.net>
-Cc: u-boot@lists.u-boot-project.org, Heinrich Schuchardt <xypron.glpk@gmx.de>, 
- Tom Rini <trini@konsulko.com>, Anthony Pighin <anthony.pighin@nokia.com>
+Date: Thu, 24 Dec 2026 11:34:12 +0200
+X-Gm-Features: Aa3M54rWLt5UYnqgMa9c7H8uFNnVce_7Jy5WlLeAtQPhLZTQMH0w7fL5cZBEtFI
+Message-ID: <CAC_iWjKxjHXCkje=C3b0b=9UsDRRmDsnZuHVneA+AnPbHEZF8A@mail.gmail.com>
+Subject: Re: [PATCH v2 3/3] efi_loader: Skip serial console-size query when
+ disconnected
+To: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
+Cc: casey.connolly@linaro.org, neil.armstrong@linaro.org, 
+ sumit.garg@kernel.org, trini@konsulko.com, xypron.glpk@gmx.de, 
+ balaji.selvanathan@oss.qualcomm.com, david@ixit.cz, Michael.Srba@seznam.cz, 
+ quentin.schulz@cherry.de, hehongbo918@gmail.com, kforce@gmail.com, 
+ tomaspaukrt@email.cz, jbx6244@gmail.com, naveen.osdev@gmail.com, 
+ u-boot-qcom@groups.io, u-boot@lists.u-boot-project.org
 Content-Type: text/plain; charset="UTF-8"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -150,65 +158,169 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 at 16:39, Alexey Charkov <alchark@flipper.net> wrote:
->
-> efi_capsule_key.S pulls the generated ESL in with .incbin, but the
-> prerequisite sits on efi_capsule.o, which only refers to the
-> __efi_capsule_sig_begin/end symbols and does not need the file to
-> build. Nothing then orders the ESL before efi_capsule_key.o, so a
-> parallel build can assemble it before the ESL has been written. This
-> reproduces sporadically in the CI's sandbox allyesconfig build:
->
->     CAPSULE_ESL_GEN capsule_esl_file
->     ...
->     AS      lib/efi_loader/efi_capsule_key.o
->     ...
->   lib/efi_loader/efi_capsule_key.S: Assembler messages:
->   lib/efi_loader/efi_capsule_key.S:14: Error: file not found: ./capsule_esl_file
->   make[3]: *** [scripts/Makefile.build:345: lib/efi_loader/efi_capsule_key.o] Error 1
->
-> Move the prerequisite to the object that actually consumes the file.
->
-> Fixes: fd58c275f6ba ("efi_loader: Move public cert for capsules to .rodata")
-> Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
-> Closes: https://lore.kernel.org/all/BN0PR08MB6951841AE35F95A242553D91837BA@BN0PR08MB6951.namprd08.prod.outlook.com/
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> ---
+Hi Aswin
 
-Reviewed-by: Ilias Apalodimas <ilias.apalodimas@linaro.org>
+Can you split this into 3 patches? The uclass, the driver and the EFI
+changes so we can review them per subsystem?
 
-> CI for this patch: https://git.u-boot-project.org/u-boot/contributors/alchark/u-boot/-/pipelines/2577
+Thanks
+/Ilias
+
+On Tue, 22 Dec 2026 at 09:26, Aswin Murugan
+<aswin.murugan@oss.qualcomm.com> wrote:
+>
+> efi_setup_console_size() falls back to query_console_serial(), which
+> sends an ANSI cursor-position query and waits up to 100 ms for a
+> response. Without a connected debug cable, this introduces an
+> unnecessary delay during EFI image startup.
+>
+> Add an optional is_connected() serial driver operation and a
+> serial_is_connected() uclass wrapper, defaulting to connected for
+> drivers without this operation. Implement it in the MSM GENI driver
+> using the existing cable state and skip the console-size probe
+> when the active serial device is disconnected.
+>
+> Signed-off-by: Aswin Murugan <aswin.murugan@oss.qualcomm.com>
 > ---
->  lib/efi_loader/Makefile | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>  drivers/serial/serial-uclass.c   | 10 ++++++++++
+>  drivers/serial/serial_msm_geni.c |  8 ++++++++
+>  include/serial.h                 | 24 ++++++++++++++++++++++++
+>  lib/efi_loader/efi_console.c     | 17 ++++++++++++++++-
+>  4 files changed, 58 insertions(+), 1 deletion(-)
 >
-> diff --git a/lib/efi_loader/Makefile b/lib/efi_loader/Makefile
-> index 567db518a8fb..44f510f7f11b 100644
-> --- a/lib/efi_loader/Makefile
-> +++ b/lib/efi_loader/Makefile
-> @@ -93,7 +93,7 @@ $(objtree)/capsule_esl_file: FORCE
->         fi
->         $(call cmd,capsule_esl_gen)
+> diff --git a/drivers/serial/serial-uclass.c b/drivers/serial/serial-uclass.c
+> index 9be2ad270ad..7b96cf37638 100644
+> --- a/drivers/serial/serial-uclass.c
+> +++ b/drivers/serial/serial-uclass.c
+> @@ -470,6 +470,16 @@ int serial_getinfo(struct udevice *dev, struct serial_device_info *info)
+>         return -EINVAL;
+>  }
 >
-> -$(obj)/efi_capsule.o: $(objtree)/capsule_esl_file FORCE
-> +$(obj)/efi_capsule_key.o: $(objtree)/capsule_esl_file FORCE
->  asflags-y += -DCAPSULE_ESL_PATH=\"$(objtree)/capsule_esl_file\"
->  endif
+> +bool serial_is_connected(struct udevice *dev)
+> +{
+> +       struct dm_serial_ops *ops = serial_get_ops(dev);
+> +
+> +       if (ops->is_connected)
+> +               return ops->is_connected(dev);
+> +
+> +       return true;
+> +}
+> +
+>  void serial_stdio_init(void)
+>  {
+>  }
+> diff --git a/drivers/serial/serial_msm_geni.c b/drivers/serial/serial_msm_geni.c
+> index d278d606645..4172df7ff1e 100644
+> --- a/drivers/serial/serial_msm_geni.c
+> +++ b/drivers/serial/serial_msm_geni.c
+> @@ -532,11 +532,19 @@ static int msm_serial_pending(struct udevice *dev, bool input)
+>                            TX_FIFO_WC_MSK;
+>  }
 >
+> +static bool msm_serial_is_connected(struct udevice *dev)
+> +{
+> +       struct msm_serial_data *priv = dev_get_priv(dev);
+> +
+> +       return priv->cable_connected;
+> +}
+> +
+>  static const struct dm_serial_ops msm_serial_ops = {
+>         .putc = msm_serial_putc,
+>         .pending = msm_serial_pending,
+>         .getc = msm_serial_getc,
+>         .setbrg = msm_serial_setbrg,
+> +       .is_connected = msm_serial_is_connected,
+>  };
 >
-> ---
-> base-commit: 904d52b8cc8ae5e7983fc2a328a1fde200702c93
-> change-id: 20261223-efi-capsule-key-dep-fe5e2e7150f8
+>  static int geni_set_oversampling(struct udevice *dev)
+> diff --git a/include/serial.h b/include/serial.h
+> index 0a707ca730d..eced408d8e0 100644
+> --- a/include/serial.h
+> +++ b/include/serial.h
+> @@ -265,6 +265,21 @@ struct dm_serial_ops {
+>          * @return 0 if OK, -ve on error
+>          */
+>         int (*getinfo)(struct udevice *dev, struct serial_device_info *info);
+> +       /**
+> +        * is_connected() - Check whether a remote terminal/host is attached
+> +        *
+> +        * This is optional and only meaningful for drivers that can sense a
+> +        * real transport-level connection, e.g. a UART that detects a
+> +        * disconnected debug cable through a sustained break condition.
+> +        * Drivers that do not implement it are assumed to always be
+> +        * connected, so callers must treat the absence of this op the same
+> +        * as a true return value.
+> +        *
+> +        * @dev: Device pointer
+> +        * @return true if connected or connection state is unknown, false
+> +        * if known to be disconnected
+> +        */
+> +       bool (*is_connected)(struct udevice *dev);
+>  };
 >
-> Best regards,
+>  /**
+> @@ -322,6 +337,15 @@ int serial_setconfig(struct udevice *dev, uint config);
+>   */
+>  int serial_getinfo(struct udevice *dev, struct serial_device_info *info);
+>
+> +/**
+> + * serial_is_connected() - Check whether a remote terminal/host is attached
+> + *
+> + * @dev: Device pointer
+> + * Return: true if connected or connection state is unknown, false if known
+> + * to be disconnected
+> + */
+> +bool serial_is_connected(struct udevice *dev);
+> +
+>  /**
+>   * fetch_baud_from_dtb() - Fetch the baudrate value from DT
+>   *
+> diff --git a/lib/efi_loader/efi_console.c b/lib/efi_loader/efi_console.c
+> index 8d076058280..025607b81d0 100644
+> --- a/lib/efi_loader/efi_console.c
+> +++ b/lib/efi_loader/efi_console.c
+> @@ -17,10 +17,14 @@
+>  #include <efi_loader.h>
+>  #include <env.h>
+>  #include <log.h>
+> +#include <serial.h>
+>  #include <stdio_dev.h>
+>  #include <video_console.h>
+> +#include <asm/global_data.h>
+>  #include <linux/delay.h>
+>
+> +DECLARE_GLOBAL_DATA_PTR;
+> +
+>  #define EFI_COUT_MODE_2 2
+>  #define EFI_MAX_COUT_MODE 3
+>
+> @@ -371,7 +375,18 @@ void efi_setup_console_size(void)
+>         if (IS_ENABLED(CONFIG_VIDEO))
+>                 ret = query_vidconsole(&rows, &cols);
+>         if (ret) {
+> -               if (no_ansi)
+> +               /*
+> +                * Querying the size over a serial line relies on a remote
+> +                * terminal answering an ANSI escape sequence. If the serial
+> +                * driver knows no cable/terminal is attached, that answer
+> +                * can never arrive, so skip the query instead of waiting
+> +                * out its timeout.
+> +                */
+> +               bool serial_disconnected = CONFIG_IS_ENABLED(DM_SERIAL) &&
+> +                       gd->cur_serial_dev &&
+> +                       !serial_is_connected(gd->cur_serial_dev);
+> +
+> +               if (no_ansi || serial_disconnected)
+>                         ret = 0;
+>                 else
+>                         ret = query_console_serial(&rows, &cols);
 > --
-> Alexey Charkov <alchark@flipper.net>
+> 2.34.1
 >
