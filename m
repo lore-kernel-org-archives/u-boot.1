@@ -2,262 +2,138 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 275E2606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 04:10:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADDC606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 07:53:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0d+hVbXx;
-	dkim=pass (2048-bit key) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com header.a=rsa-sha256 header.s=s31663417 header.b=TxG8VDTw
+	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=CQsXCkba;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iX0iGHWP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D412A60762;
-	Fri, 25 Dec 2026 04:09:59 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 54C3560726;
+	Fri, 25 Dec 2026 07:53:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id yVbJOBJLqiAp; Fri, 25 Dec 2026 04:09:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 0958B60703
+ id QFZip_spnYht; Fri, 25 Dec 2026 07:53:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 73ABD60640
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798171799;
-	b=eLVXWCIxarUvaaMCs4QDWjtV1WY7pfgDcvsq7XiKhnuBtV6LkK1Xa6HRdlVRBI0NyeYh
-	 gjttBRwGo84n0fNdJLrk9Db9uNSiFM56ExeuE/FpnFOE87BcPP0rjPfV+uwzzZpkph/Rz
-	 Ivj0oXD9Ebsa7dwTK9AapNyeQ0fmC0UnS3oEqKMCv/eLZicxSHWpSjJAMbgBlrY1sU/Oq
-	 y1exzuq44caCgyfseGjtV6bZNfaZUiePkvxVWKmOwffIQAgsjlb7SYEfeeeSc8+3LE2Z/
-	 Arti9C5mvQsxybkpPlp/ycCXhXGB65j8NN0Ty3nQS6qOvylFAsN+jEfmAoQplhFiDJg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798185195;
+	b=Kx7k5X+e0gM/vHnXjdaiRW0vb3SS9/TvNdJ/DUGBF31j5T1hAGlDsfsrKqdG1t8Ds/YE
+	 Yi3tRF8JegC7KZVj/AlxKVkj2z/1g+RXVRoYW1mmQcf0ExTVpkjxx++BzKb0q+BSombFS
+	 ViwRyfGmt1TSw40x6crSHGYX0HlAmCpAMs5Suk6LmrXkNrE8YP4SzJEPMk1ixNsG8FxOu
+	 6GkGPYkeWDuU6mo8v7O7kI3fYs86oXFw4RIOPiXlO8jDgLLCtyZ2BFPs9zqWnz/EjBhlq
+	 yovzzNGr1g+v+VgztRPMxw742YKMtkDog0Ss+bT8LW3QZ5KNThqDkkYgx26nynCCjUw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798171799;
+	c=relaxed/relaxed; t=1798185195;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM2-Signature:Message-Instance:DKIM-Signature:X-UI-Sender-Class:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:UI-OutboundReport:X-BeenThere:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=WKgzCk1Joe3RBKwLZPpOxAVbx/k2SME+YOdFOcUIr60=;
-	b=YoXMcv3NKg0HkmE6Oi9tAm7c4HDtQaCdvYZu2BQ0z7JLptbkTZiMXvygSxZcR0v43VSf
-	 9RGTZcDI+d1v39rB3r2rhXfJnJHYqUw9zstucgwmbnWV6dBlEUkLsWmUOlNL4ncEtdX/2
-	 E3IlopEBYl3z93/IGn+bkbNJBEgMCcrug07kjLQUCVhADNuLqSgQkH+VConYnmJOywQS2
-	 PyGw3zcLggVScv/USxe3/zLORGSDO5/K4iE9P7DUxEqrRacpg51AvWNZe+NRYcrMG015u
-	 J91a8dVOPfxBaqCw2JPJhD5T/W3UB+ZUZ+HLV79mwRUyx0rWoHCBHFRe3Yhrwtd+9Xw==
+	bh=gTf8lJPe1dETB20uN3IrErro5y7c4jqalByL7prf07k=;
+	b=MTt5MvlsfIWYqvz9o+jluExrOLdj/PWDVx3ow8wdaDppwUIIrviK0rTsDnxofnPuvuuI
+	 CWZkU90QW8xbt3MY8xY9SrvpszXENU8ipDX1uDRAFGkXfm5lzi0M8FM1VowkeZZNbLOAg
+	 5fWu0tP/8Bt+jSqYnaFqRjqj3TvnvQT2s3mTa1ZyeADhR919hYH6dQFaGnS3gqnxHWw7B
+	 tgMJQjJlN0/1paTKGvcSG4Kcn/namMRmOXNG0e2ARXK1kJyyyQHJL9iY+GtzJdFjPohc1
+	 f+ohSviAKJe/ZGbjlSkDvqPPNnCNZgxUSuZHwSYnOttYBDuLQtJYsHnW1Xn5eYJ7lXQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798171799;
-	bh=WKgzCk1Joe3RBKwLZPpOxAVbx/k2SME+YOdFOcUIr60=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=0d+hVbXxvLFMrnsj4HdueP49jn8fZJEWuokfR2gXgR0s+ffFqtu8BmSDG0xXoh3R8
-	 Ad2qLcYVAHM3yyrGL1GegX/4l3yGJtS/bI7HsjmzDeO5aJpSV9Y/DgwtC9qlmJo26+
-	 4erbkP4w6HsY+kcIumq7LBH1FnnGC+HYWF7R0DsEnkLClUdejMUckng4Mc/vj30lHY
-	 Oxq4bhivjBmvTTm5ublhaHurqLSjModBKtA1/04VJLEFSBED/C/ayKPgzRpXIpiMTM
-	 NaDjRaoipAEmdvJq5Ge0xa5aWYqRJ0UkMmoTaaBASVrIUGlJs/iIPmawXLTGNcmA0l
-	 lWFVwEykmq3zA==
+	d=lists.u-boot-project.org; s=default; t=1798185195;
+	bh=gTf8lJPe1dETB20uN3IrErro5y7c4jqalByL7prf07k=;
+	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=CQsXCkba25aKSr6TIBBLBJp1GO2nL/V7WXEuFm6gmTxuEKWfH640Uh4rhwzhV1hkG
+	 kZUamttnXAw8HR60qinvFsKUITUdOZ3e/kjrHHLx0IUEl+0mccf6OiUVNj8Is8J4o4
+	 NJjwP9FOOYhv/r60+m1cVTm6vG1uov20HtvYjq/yzM7fV5MSZwASn9StrbrebFpqoM
+	 0lFd6t9Dc4C1MX639uMPhvzjiHpv3ecdAIJiPb/un9iZBZAc/05IoB7I76n9WpYXQl
+	 APo3cvdyeZc4ar+wPU+wJlaMj3JSMCGCKDTcOjwaF9ngXAVr1g8KcG2Cmnf/MvqJow
+	 PL+nAc8905MZA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 0958B60703;
-	Fri, 25 Dec 2026 04:09:59 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 995A03A4
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 04:09:57 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 73ABD60640;
+	Fri, 25 Dec 2026 07:53:15 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C01843A4
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 07:53:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7EF79400B7
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 04:09:57 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id B157080E27
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 07:53:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id BLD-DALYK6ZO for <u-boot@lists.u-boot-project.org>;
- Fri, 25 Dec 2026 04:09:56 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 1C001400A8
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=212.227.17.21
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=212.227.17.21;
- helo=mout.gmx.net; envelope-from=quwenruo.btrfs@gmx.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=quarantine dis=none) header.from=gmx.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=gmx.com header.i=quwenruo.btrfs@gmx.com
- header.a=rsa-sha256 header.s=s31663417 header.b=TxG8VDTw
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.21])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1C001400A8
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 04:09:53 +0000 (UTC)
-DKIM2-Signature: i=1; m=1; t=1798171792; mf=PHF1d2VucnVvLmJ0cmZzQGdteC5jb20+;
- rt=PHUtYm9vdEBsaXN0cy51LWJvb3QtcHJvamVjdC5vcmc+; d=gmx.com;
- s=s31663417:rsa-sha256:mAp7hw70Iz+Cee8evDPoqB0HOYUT
- Grqd+9pWN/krrtfAg7LlS75Hvpzz7RTx+Nr4CGy//atQy142wmVIdwtzViAByASKAOCm9L6woYd
- vTdpBO2COv8trIyo7ujaL17wlowtN3OF+VdEw4p64R+iLpAh6/RThAKkpRS7PrDpJxjrZ/1CfgK
- E0H2vsLcIVW2D6w24h75U4JT45ZbUYNj+avYo+DVu2kcmMfb1+z888mO/C5rhfUj6XSMM8wfWx7
- 0oTjRpQCvK5CK/T4WC17GrVf6EmS54s0ftw/UozW+MYjsxY51REyE+c6MiXfuCMfE63y+MncxIu
- 1gwWcS99KMNW6w==;
-Message-Instance: m=1; h=sha256: k5QrUv1QDW0x6UfVtsGf7nkTCoDbKJIBzpxltSha/Xs=:
- IrNPOb2+nKjcOu8EIqYg+/jUNUej4usU2M/ngTMMMNQ=, sha512:
- b1fNv5sBux58aCGQDjQb9AEQmyHXMqw6XegDyfqDCom2qugUcVKUuga8yZefwfElG77WqeAY4HlS2BAeGbYmtw==:
- dIs9+FAsABuchc4XdJZYyI2zMNpKHB1s4Fee/GGx4jfGIZYIS6UzC8DNESk4ygSgmpz2blpy3I4shU7LMGWAfA==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.com;
- s=s31663417; t=1798171792; x=1798776592; i=quwenruo.btrfs@gmx.com;
- bh=WKgzCk1Joe3RBKwLZPpOxAVbx/k2SME+YOdFOcUIr60=;
- h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
- References:From:In-Reply-To:Content-Type:
- Content-Transfer-Encoding:cc:content-transfer-encoding:
- content-type:date:from:message-id:mime-version:reply-to:subject:
- to;
- b=TxG8VDTwTkp4a1w4b9UP/UiMgLkkvGhgHm0y4ab94CNfd+s6yifivjeTbViInkqm
- ipN7M6xvM9aXke1MIf+khymwZB9VCI+LDUR9gzQda9L/NslvNt0ebOI7nwkCpWC3U
- zEOzex5gc+SwXF6qU0gUmACqBOwTshzt1o7FCbSd2BhN9DctuR0uXMfM2b4qnJ18U
- er7IE2hz0Sn55V8VcoLk1FZP6vb5tI8s4hS6Ianwb2fod7agNbzTHEGc+pVkPsa2V
- qE4Ya9O9O1w0qS/SUa2QoKuhHuH6Q/USn9ZYe+ZHIrZnc97oOK/QWeFBIG2cBbi9v
- TZYcg6al2LIe6pmc7A==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.174]) with ESMTPSA (Nemesis) id 1MYvY8-1xu3fq47Um-00Nya0; Fri, 25
- Dec 2026 05:09:51 +0100
-Message-ID: <9625d602-7e20-4f5f-b14e-01a2ae9cbda2@gmx.com>
-Date: Fri, 25 Dec 2026 14:39:46 +1030
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UbVjk9EfPi0k for <u-boot@lists.u-boot-project.org>;
+ Fri, 25 Dec 2026 07:53:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org C0E1880E25
+Authentication-Results: smtp1.osuosl.org; arc=none
+ smtp.remote-ip="2600:3c0a:e001:78e:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c0a:e001:78e:0:1991:8:25; helo=sea.source.kernel.org;
+ envelope-from=dlan@kernel.org; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=kernel.org
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=iX0iGHWP
+Received: from sea.source.kernel.org (sea.source.kernel.org
+ [IPv6:2600:3c0a:e001:78e:0:1991:8:25])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id C0E1880E25
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 07:53:12 +0000 (UTC)
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+ by sea.source.kernel.org (Postfix) with ESMTP id 0DE32436F3;
+ Fri, 25 Dec 2026 07:53:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05F8A1F000D9;
+ Fri, 25 Dec 2026 07:53:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+ s=k20260515; t=1798185190;
+ bh=gTf8lJPe1dETB20uN3IrErro5y7c4jqalByL7prf07k=;
+ h=From:Subject:Date:To:Cc;
+ b=iX0iGHWPA5zPuomnHSnKrt7KlIwQL0PCbYzSDicfH6z1qY8JnCl9FEw+fNpRbAUqf
+ RieE4WzKYzh+regpNaDqXmWQNiUq4k7Zmr0/PY66RPxoANHT844z2uP0GL70j9fYux
+ N8mk2BNjU6+l7f5gkPv2nnN6FKepQ5/JVeknUGHDsyMEW1QCvUYMuY58TcfzP29EbN
+ GMlfmSOh7QDKzvvtKCHffwoYZGKswxoEfKHWTyW7+poKdhEYIHMcoyZBC53CyvKa/7
+ 27leRaF1jBJ2upBDJthrrD/cyivkfww+EGqFJg6269XF8IYT77agbN2sF7ja+WDkok
+ vRvkwV5OFoCLQ==
+From: Yixun Lan <dlan@kernel.org>
+Subject: [PATCH 0/6] riscv: spacemit: k3: add Micro SD support for CoM260
+Date: Fri, 25 Dec 2026 15:52:26 +0800
+Message-Id: <20261225-05-spacemit-sdhci-com260-v1-0-76fd472c3536@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/3] fs: btrfs: fix symlink target leak and limit
- symlink traversal
-To: Daisuke Mizobuchi <mizo@atmark-techno.com>, u-boot@lists.u-boot-project.org
-Cc: kabel@kernel.org, wqu@suse.com, trini@konsulko.com,
- linux-btrfs@vger.kernel.org
-References: <20261225010157.404767-1-mizo@atmark-techno.com>
- <20261225014137.437401-1-mizo@atmark-techno.com>
-Content-Language: en-US
-From: Qu Wenruo <quwenruo.btrfs@gmx.com>
-Autocrypt: addr=quwenruo.btrfs@gmx.com; keydata=
- xsBNBFnVga8BCACyhFP3ExcTIuB73jDIBA/vSoYcTyysFQzPvez64TUSCv1SgXEByR7fju3o
- 8RfaWuHCnkkea5luuTZMqfgTXrun2dqNVYDNOV6RIVrc4YuG20yhC1epnV55fJCThqij0MRL
- 1NxPKXIlEdHvN0Kov3CtWA+R1iNN0RCeVun7rmOrrjBK573aWC5sgP7YsBOLK79H3tmUtz6b
- 9Imuj0ZyEsa76Xg9PX9Hn2myKj1hfWGS+5og9Va4hrwQC8ipjXik6NKR5GDV+hOZkktU81G5
- gkQtGB9jOAYRs86QG/b7PtIlbd3+pppT0gaS+wvwMs8cuNG+Pu6KO1oC4jgdseFLu7NpABEB
- AAHNIlF1IFdlbnJ1byA8cXV3ZW5ydW8uYnRyZnNAZ214LmNvbT7CwJQEEwEIAD4CGwMFCwkI
- BwIGFQgJCgsCBBYCAwECHgECF4AWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7o8gUJFKS8
- OQAKCRDCPZHzoSX+qAogB/9C5ErH7KGAGpcLPte3Wcfdt3acCkGAuMpCjqOt8BVw30mX0kmF
- SRo2nODjz8YsYhWR1T8L3ylANAS/IGIJ64idBmObaqGHQn845nXLIvG33LqMsAGXmOJdRgTT
- BnBA+QFCEIZpo7L9Qt1dOQdHSpHT31Ta1kKsbDm582KPVBl6KRcJJBnjudIerOA1/L/zEyDa
- YjIfHIcvuM3Xm8AS00iBpsmc151QgCPljqnSRXBiup9C1oMgVlaROhY1iDam4UIQB6glkHQs
- LZhUmFDNimX5LxfOzi2pFJSjJvPclRZVX7Sq6XhK/OFb6IvswN7i0nUYZMQfuGDNqGn70ic3
- AQImzsBNBFnVga8BCACqU+th4Esy/c8BnvliFAjAfpzhI1wH76FD1MJPmAhA3DnX5JDORcga
- CbPEwhLj1xlwTgpeT+QfDmGJ5B5BlrrQFZVE1fChEjiJvyiSAO4yQPkrPVYTI7Xj34FnscPj
- /IrRUUka68MlHxPtFnAHr25VIuOS41lmYKYNwPNLRz9Ik6DmeTG3WJO2BQRNvXA0pXrJH1fN
- GSsRb+pKEKHKtL1803x71zQxCwLh+zLP1iXHVM5j8gX9zqupigQR/Cel2XPS44zWcDW8r7B0
- q1eW4Jrv0x19p4P923voqn+joIAostyNTUjCeSrUdKth9jcdlam9X2DziA/DHDFfS5eq4fEv
- ABEBAAHCwHwEGAEIACYCGwwWIQQt33LlpaVbqJ2qQuHCPZHzoSX+qAUCat7pCgUJFMw7KQAK
- CRDCPZHzoSX+qEjbB/9crFFjips2NKxkt2XUutUIKjBoUlg/xCeFIj8PsTuJePhrV9HzgKsa
- rJgSqo3t78oQWmeaP9WPoDYjfhOkQXEs+G9UwHe/LENm70+Q1jrwY3nlcR3YrkDCJ+EvMZOW
- ackgcOYn46Iri9DN91FbSTszPMnwHi/nf0aeJXicO9krrY5C8mUxv4CSKeKSRg/5BR59uDiy
- 9CMRHDtIDnpDWaLOXtUeowCdiC5O/jA571PMFx3Aolc7g4SSyNbYodblCBOdJrh0CVm2LlQW
- 3SXrvFpSAw7LMVDgsS8pTRt4A11eTIS7mz0zqafTohXP1wt+575IBHK5ZpThQb+PzSQmxAqa
-In-Reply-To: <20261225014137.437401-1-mizo@atmark-techno.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:yAOzOW///zWKsDEK8+CWrmGfByJgk2C46foz2wOe/HFYAjO+jf6
- JxyGD1K4LdHDsEAA3BG+facAz0Pk8xj6Y3qa/JF21H+oOjLhAMD/oOJ6nKOxjkisWjCWnPr
- PO4HPMOCmsTlfkHX4QxNGFEonZ5u3HlrHqXmgc1JODMDkXH6Br5lSzkF1u80FBZW0FghXcd
- vfO9SDpMRDxD0cQbLcjnQ==
-UI-OutboundReport: notjunk:1;M01:P0:4Dw7my1MB6o=;cvgSdidV57cax3FiPzXH8Dq2Wd2
- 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
- 6fafTKBd/7OfCMRBRcT9Wkwa
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQoCMQxA4asMWRtIIy3iVcRFTaMTYX5oZkQY5
+ u5WXX6L9zZwraYO526Dqi9zm8aGcOhA+jw+FK00AxOnwHxEiuhzFh1sQS+9GMo0cCKkQFkknUp
+ MEVo+V73b+7e+XP/29fZUWb4/2PcPtnEPwnwAAAA=
+X-Change-ID: 20261223-05-spacemit-sdhci-com260-010acc68d565
+To: u-boot@lists.u-boot-project.org
+Cc: Yao Zi <me@ziyao.cc>, Tim Ouyang <tim609@andestech.com>, 
+ Leo Liang <leo.liang@sifive.com>, Tom Rini <trini@konsulko.com>, 
+ Guillaume La Roque <glaroque@baylibre.com>, 
+ Junhui Liu <junhui.liu@pigmoral.tech>, 
+ Julien Stephan <jstephan@baylibre.com>, E Shattow <e@freeshell.de>, 
+ Yixun Lan <dlan@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1638; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=IbHnuG2meYxo0TUphOkYTD+/PAadG1pPBnbvkxtVmFo=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrLiDO3oRc4EfRjOrFBfM77BFDWlC5K3p+r41UA
+ /tCsVchXKeJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCay4gzhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+0gRw/9FxJYC7qecAmFhm08+M17fCMlUwfYRlE6Spnx415rBROWADqkGVop2
+ CPKSA54zWkODYIpAgZApi9/EV3GkoSkDPeru8A9uUcb2aHHWXuHMuFy5NNYRlkoUC2W5R2zXTCk
+ hJWqusEF9dmTK+S5cm0n2ityWbVJRYttViKnhp/lpB6YPR2lyR4Y6JVwUkj/rwb8XEtq4Y6ZHEC
+ lReq8H1uJDNLPOA4Q+iTP5HtyUVNzO9v4nOolbyof+LblrK+3eJi6Hdg7A/oyllWaMbkkrcUVUs
+ edbEwosXlZw93OsCT+ThfE9/l7CsLubr7xsnUvgj8MWOcpayQbqket9snOpJcDBvtldNNSokXpG
+ HxJ4vtxLOkXgp6l844aRkaArMOlPrly0mGbLAsiSD5v6wX7raZM3n8JMEKFT10wRwOc8RXemovB
+ 6PgshTb048Zr1NsB2913WTf/dhYyf8kGdv3GNRHncCHFbUuMagB5KjE3ZuCyTtR1ar3G3cvNQXL
+ ky0eQDniT2kEXVK5Z2Ht/CS3XMtJGXpmU38dU+2FtyQFUEW4HweK3aBYjc0j9WWDD1qDxhjwaSM
+ zVMHoD+Sq4nz+ta7w/iQwdRuab/gjp7GXNuY2x59G7TcJxmmWSnkrHoKJsO0GvwyIbLO8EB5IaB
+ +QPHkLE3CAWt0v3K0ZZm/tnyLD18j0=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -267,47 +143,51 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series adds MMC/SD support for spacemit K3 SoC,
+and enable Micro SD card in CoM260-IFX board.
 
+  I've only tested using SD card on CoM260 board, it
+should also work for eMMC device, but no board avaible
+in mainline for testing.
+  I've not enabled UHS and ADAM in SPL mode, which is
+not working stably, will iterate and address it in a
+separate thread.
+  The last patch try to switch default dts for CoM260-IFX
+board, which is provided for completeness, so people could
+test this series easily. I have no inention to push this
+patch to mainline, instead should we follow multi dtb approach.
 
-=E5=9C=A8 2026/12/25 12:11, Daisuke Mizobuchi =E5=86=99=E9=81=93:
-> This series fixes a memory leak in btrfs_lookup_path() and limits the
-> total number of symlinks followed during a single path lookup, matching
-> Linux.
+  This series was tested on top of patch 8,9 in [1] and [2].
 
-Reviewed-by: Qu Wenruo <wqu@suse.com>
+Link: https://lore.kernel.org/all/20261127103030.4647-1-linux.amoon@gmail.com/ [1]
+Link: https://patch.msgid.link/20261223-05-spacemit-sdhci-misc-fix-v2-0-613bedf1a101@kernel.org [2]
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Yixun Lan (6):
+      riscv: dts: spacemit: k3: enable SD card
+      riscv: dts: spacemit: k3: Set CD pin bias
+      configs: spacemit: reorder via savedefconfig
+      configs: spacemit: spl: set custom malloc buffer
+      configs: spacemit: k3: enable mmc
+      configs: spacemit: k3: default to use CoM260
 
-Thanks,
-Qu
+ arch/riscv/dts/k3-com260-ifx-u-boot.dtsi |  5 +++++
+ arch/riscv/dts/spacemit-k3-u-boot.dtsi   | 17 +++++++++++++++++
+ configs/spacemit_k3_defconfig            | 22 ++++++++++++++++++++--
+ 3 files changed, 42 insertions(+), 2 deletions(-)
+---
+base-commit: 54433db3c81b8c7f306e00521201cdc7ea4a0cf1
+change-id: 20261223-05-spacemit-sdhci-com260-010acc68d565
 
->=20
-> Changes in v3:
-> - Patches 1 and 2 are unchanged.
-> - Patch 3 removes the wrapper. As Qu suggested, the four callers now
->    pass a local counter by reference to btrfs_lookup_path().
-> - Use BTRFS_MAX_SYMLINKS for the common limit of 40.
->=20
-> Changes in v2:
-> - Add Reviewed-by tags from Qu Wenruo to patches 1 and 2. No code change=
-s.
-> - Add patch 3 to count symlinks across all path components.
->=20
-> Daisuke Mizobuchi (3):
->    fs: btrfs: fix memory leak in btrfs_lookup_path()
->    fs: btrfs: enforce the symlink recursion limit in btrfs_lookup_path()
->    fs: btrfs: limit the total number of symlinks per path lookup
->=20
->   fs/btrfs/btrfs.c | 14 ++++++++++----
->   fs/btrfs/ctree.h |  2 +-
->   fs/btrfs/inode.c |  8 +++++---
->   3 files changed, 16 insertions(+), 8 deletions(-)
->=20
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
 
