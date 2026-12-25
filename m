@@ -2,144 +2,121 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0FD2606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 15:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F86F606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 16:05:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=JXHE9GTp;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jVAojG1G
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=F4OaZb5z;
+	dkim=pass (2048-bit key, unprotected) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=jhTNFkYW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id D7D8B40A38;
-	Fri, 25 Dec 2026 15:32:58 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 17B88406ED;
+	Fri, 25 Dec 2026 16:05:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jK17Jbpt1I1A; Fri, 25 Dec 2026 15:32:57 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 71D12406CB
+ id QToi9ZaAUJqH; Fri, 25 Dec 2026 16:05:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4B8AD406B8
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798212777;
-	b=Hv83+kiOP2MgF0qOhkqHXvALTdNtO7PP9nqU4pEAZlS1GgwihWs8s5p25rBAbTcz42oa
-	 SBaScvrOZQbnFs3zuog/y4DyR8VCP76kMzVIvnJXh1NCScyDOm5YWnWijiXWYS1KTQ54v
-	 OyaOdJTtO3D8Pc3jrfIyKX1r9Ie4xXW7ZLBgdFESX0+W9/jSr39g+L6Ag5pIu0Ra7vgOZ
-	 lpykkTcyPopk4OE5IewXEMFAdmBX8qg/xNGcYXlj/Aaq+NgOS11iFx1VcDmINqw1G6wI+
-	 d4r/wIAlKv8HfJgAwccEwkqKpUYmq53Cv9Pe3fYza62rLkok4zPYmoyY8XA0zLtyi5A==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798214739;
+	b=tUXw/fwVdTLznnY7FaHQZDzEos5dDZtOdXnImYOJw9Zm+DmT/nYBzLeK8Lcdf60JvuiK
+	 y8uiK/bT4Yd8yV6TimZaB6fTlo3CvOcvehm85HMOSTmWfsPO8WzbBSyOlqN0gXSln2VD1
+	 RUXrJ1BOmKMr4AKHfnhHJzQ8437RTerSoTGD+HrMf++D2mV66NZpKpSjJXL8qTQwzuttB
+	 rbNj5FGu7bl6v65aeyOs4Twl/UiBenEVjPgFSjy26DczbqNkQL4H/9MOItIsra+gKq35n
+	 hYSz2HQrDT83MKekNrDHoeEwVzbnXi62dFNLNpdiFfJl1D/8z4HSO/fFQDffuvIBQsw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798212777;
+	c=relaxed/relaxed; t=1798214739;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:DKIM-Signature:Received:X-QQ-mid:Message-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Virus-Scanned:X-Virus-Status:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
+	 DKIM-Signature:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=Uare5/3h2Px4Ch7dUFraWM/ZOAYOREl3FsYpWnL+6SE=;
-	b=YmsZOjWrWP6czpzbQ4Me4hVFKJugCfd1goHYMOGcHYUZnkxjhXvRwO2cOiA8hcuD4y4Q
-	 4GsIQqyf24q8qIfRLEtBdwC+vqFiI9erCqvwts/X3qZ2dC/kB9S8KSx4HGI6B63kcPBqs
-	 LHOXA/bxD+so1XLXdxvfaJOBzrnJlQf2IUdO4fGBqZ2DG+338gv+wXpQTKNMHSTx4xdJQ
-	 nrCiBYmBBZARiKQnoH0NJVkzd4m58msxcoX/oz+ojwyn6h8nW/2icX37IgUHTKim88ce/
-	 9KwkL2NtecxJWefqc7asRBYba1yUsjJqrWQI2D1noACQOWEvwYOiZU9qQE6JsnM3XQg==
+	bh=YbJ4L3UGsrdKd6I15dMC/Jxx2zNckELKrWVzGKz+ALY=;
+	b=ZRzNdr88mSF0XNQ/0mln2FdRlHCRZpLP/iT9RAuWXUH0GXmlZYfSpV7+GgZLg7MfGneN
+	 8jdaatyidsrcc2jjzumSoJNIxWdmixWJ7fxXTseaY4HHzQ615dvGUPvQRAu80RTXttJlG
+	 BdH3N/b7opfBum0AKaeGBlK25/Au7RyS22E9AbW1ChJMz01rDSvUeJvbvwfjqs376m/LV
+	 pZShZ9/0IkzTBSBGFUhltRAQGGSGlQm7jxOjLsZ2z3FWgJHJrBDf/TRD86ID0wneyt0+i
+	 e2bTixPDaek//W23bbPr7KSCb6ckzeLr5C6CUhi0YikG7375iD5d3+QaJCcdw5B+71A==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
-	dmarc=none header.from=cyyself.name;
-	spf=fail smtp.mailfrom=cyyself.name;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=jVAojG1G;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798212777;
-	bh=Uare5/3h2Px4Ch7dUFraWM/ZOAYOREl3FsYpWnL+6SE=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=JXHE9GTpxBjA10a/iWeqPx9fZ9ySw7PP8qWHM6HVpF/trvybQ62bTvZME3KDrF8Gb
-	 IurcVQrPPoLwEcyJkR71IpdVYa+pkDeMERyWXk2gdz5DovezdMFRbkKLU97HA0Pyge
-	 vwDamDSsAb9E9LgtMh+PJdZJ6sNKswijvPlfWjcpE6twT1BA2MqowI7hZA7hpl5CUk
-	 f3Z6CX0vW9LQmVD69wLo7wcvdvfJ29WlH/pt83lH25KVx5pXDxGyj5S4wN2N9tS7Ot
-	 n3CexQu8g0Gr0CAOkrd5gbhdBj6d/hGr6mX6zp7QqxP5SWqtqDf65/b6aq16tfpg1p
-	 g1f6jZuVPAD1Q==
+	d=lists.u-boot-project.org; s=default; t=1798214739;
+	bh=YbJ4L3UGsrdKd6I15dMC/Jxx2zNckELKrWVzGKz+ALY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=F4OaZb5zKd4kEFwzOICc+Ok5OzgC4JHTrHwO039JgQO7rVHwkRtN1yHEFUgu4X8lr
+	 C9tFo5HG23qv7OCz9yHW3CTdgqnh2efczL2fhOPab3UGvEyuZvBbS7DGHh+nlEbQxA
+	 8KyLI9P0ifnFk4TjogUrOsi8lvM117TQQ7u2EQ6FwbL+lupwWOgqbkWZjoXxwaRJ4U
+	 /LL7GJcvYzMm7KK8cUW9AunSIChx2xcejcpiEA8ERPWtGBqNsrRHFn6DuArVNX0FQh
+	 EObrtNj42Bsn7vfMudNaO+WKT681VpJTlKR3B0QudDqOVgP8kh3bjj+H86MBFrX/+E
+	 RqrfDtp3nMWaQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 71D12406CB;
-	Fri, 25 Dec 2026 15:32:57 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
- by lists1.osuosl.org (Postfix) with ESMTP id 70DCD345
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 15:09:46 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 4B8AD406B8;
+	Fri, 25 Dec 2026 16:05:39 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 295C16C
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 16:05:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 56AF940689
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 15:09:46 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 0EDE9400A9
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 16:05:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jM6uhhkRJJyf for <u-boot@lists.u-boot-project.org>;
- Fri, 25 Dec 2026 15:09:44 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9B29940680
-Authentication-Results: smtp4.osuosl.org; arc=none
- smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
-X-Comment: SPF check N/A for local connections -
- client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
- envelope-from=cyy@cyyself.name; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=none (p=none dis=none) header.from=cyyself.name
-Authentication-Results: smtp4.osuosl.org; spf=fail smtp.mailfrom=cyyself.name
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256
- header.s=s201512 header.b=jVAojG1G
-Received: from phobos.denx.de (phobos.denx.de
- [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 9B29940680
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 15:09:36 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id 5A63882FC7; Fri, 25 Dec 2026 16:09:33 +0100 (CET)
-Received: from out203-205-221-233.mail.qq.com (out203-205-221-233.mail.qq.com
- [203.205.221.233])
- (using TLSv1.2 with cipher ECDHE-RSA-AES256-GCM-SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id DFBD38056B
- for <u-boot@lists.denx.de>; Fri, 25 Dec 2026 16:09:23 +0100 (CET)
-Authentication-Results: phobos.denx.de;
- dmarc=none (p=none dis=none) header.from=cyyself.name
-Authentication-Results: phobos.denx.de; spf=pass smtp.mailfrom=cyy@cyyself.name
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
- t=1798211358; bh=Uare5/3h2Px4Ch7dUFraWM/ZOAYOREl3FsYpWnL+6SE=;
- h=From:To:Cc:Subject:Date;
- b=jVAojG1GHyVXs/i0FDY9rxoGE7wO+KkBlbg6bSFoKv5hKA7lvhILI1mRF5CfxBv86
- 2nCjSlos4Oe5+ZnNhhaqRAb8eD+fDSu55S5FQjM3nxiYXe/UUXYKrvMh8RTE+MEzp9
- /SCz/Y7TCNKUeLaWvtWeOzadyzfY+AgEC35Av9dc=
-Received: from macmini-10G.lan ([240e:379:22f0:e000:265e:beff:fe6a:4da1])
- by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
- id 24DA3645; Fri, 25 Dec 2026 23:09:13 +0800
-X-QQ-mid: xmsmtpt1798211353tb0f4z10n
-Message-ID: <tencent_4C460863A3375FAC208336ADE33C6E63CC06@qq.com>
-X-QQ-XMAILINFO: MzNwb/pqyJTkKbxK5l5GQ6sNziV+hllurWWS2fT8miqfLxK/ztm3yCFU76GvvV
- qfuS2dmICpzBDQkNBJsUOxRABOK2PZhmOqS5VNtssnJNXQvo6uKChJ7kGGfi/24xC7T8Oq9YQKB0
- vQYHtDVVvewhhnGRTsl+glDNe/xBSLXGAyfTCV6SdH0nHBCgf386tRf90k69VygsTvZQlE87HbR9
- 3mwM0Bb5E3w1ISGqy9TE+F5CwlvwyH4vpHHU5cz8HV+8pYB4Y7hdmYBQ0yzcDR9fVpCIUoUsRQs4
- fATJBnYuj5SWIbwd4bybull+3zhiUA4bqwFiErmI+Rn110DWDSjqQN/4x9dMjuUgPYz5ZdZdIauT
- UyrFWv66NPrtpqAVdWk5/WEkWRHcU+heo5ncAv62okluvu6QOhyh/JpPZFKrS3x0L2bkQnrXAz09
- AEP8dY2x5MJaKMmJ8QUNFbhdUcaGdyIpMpCRJ19Lpj2Umv62SxoVDQqiSjMgG449eigh8fdM9vkX
- ouLDIBQkg6YMdnCjexzpOtnJkkhvavm4Qr6TyDEQSJ9MBmgqLeoIYefMasRVhxBro5rmcv4qHjlh
- vcgQuQUgeCSD/ySbl6x1jckxXdzLmWqbGRrE3XcXR2rY0g74JPVvYjxO7GxGLLrlyOld6EMZoHMk
- aVCsPDFWb9H3WzgaZVuku69l8AfhuToYDBgXf4lIp8T+lmlHlpDOVvpMjRAfCoPoj4zqsqYGk2Vy
- H/YH6lcmlbc1oT1T5G3Um00WCnfAxUWz2r6qguW+O7KhF8QZG5scFJ5ZWpB966S3vZI0zqCr21ig
- j2h/Q1ggB8rN5Ey3eJgonMwWMyABWyy+k9OcLAQqVkxJhqMJUNjpHefFFfDICTqghAJFpHA6gKjn
- 2q5PwQV7XId8/oThqBONH/x0t5EIRfXFv83fvVgB+WZsnVB/1615PC1O83NA3+/nJH+veqkcKyeT
- 2LdC3yexSjkMpXEdaT/nnqWWZSQKF70Qq5O3s2MOI8eqVEBnAuXq0btgALbV5cgmWcSNOXzU733h
- gdLzsbYEUf/OVLgc4bWG32fHH/y5VjP2r563rsHR7sruMoe/z7Id9zJBmdm1k=
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-From: Yangyu Chen <cyy@cyyself.name>
-To: Tom Rini <trini@konsulko.com>,
-	Mark Kettenis <kettenis@openbsd.org>
-Cc: Peng Fan <peng.fan@nxp.com>, Simon Glass <sjg@chromium.org>,
- Janne Grunau <j@jannau.net>, u-boot@lists.denx.de,
- Yangyu Chen <cyy@cyyself.name>
-Subject: [PATCH] iommu: Handle PCI devices without a device tree node
-Date: Fri, 25 Dec 2026 10:09:08 -0500
-X-OQ-MSGID: <20261225150908.4610-1-cyy@cyyself.name>
-X-Mailer: git-send-email 2.98.0
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 1htw9ncTvR0E for <u-boot@lists.u-boot-project.org>;
+ Fri, 25 Dec 2026 16:05:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 6E3AF40068
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip=116.202.128.144
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=116.202.128.144;
+ helo=freeshell.de; envelope-from=e@freeshell.de; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=freeshell.de
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256
+ header.s=s2025 header.b=jhTNFkYW
+Received: from freeshell.de (freeshell.de [116.202.128.144])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 6E3AF40068
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 16:05:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
+ s=s2025; t=1798214703;
+ bh=YbJ4L3UGsrdKd6I15dMC/Jxx2zNckELKrWVzGKz+ALY=;
+ h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+ b=jhTNFkYWMUOsBsE4ncbiwR2Ft0LbgrpBepZdNn6Lxw+KkKvlmE/4it6kcLZyr4fr4
+ QURpeky7x5p+0+vUI9DDoVqqyOKJv+KjF+iPtFRzCvHp2hsBZE6tcAdleMVEx2BB1U
+ xBZBr4QscGTm4opl4Stu6GlvwqlUuMjidG8kYGrMRK3xwtxbxL/FJi1T4BQhEaFKZy
+ XyNF1QlX7t+klZ/fBJLJzUe04eDYGMtyViTOWQhTzCz+W4cZ0OiMmhNJkTmRnG7DGa
+ sbnd2iEEkutkZip6+71MBg08qyXCoDRvTFVf6kmiBIaI8hSUZvM0cO5e92Kmp6sh27
+ srKhAIR3dBlCw==
+Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown
+ [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
+ (Authenticated sender: e)
+ by freeshell.de (Postfix) with ESMTPSA id 575F9B221330;
+ Fri, 25 Dec 2026 17:05:01 +0100 (CET)
+Message-ID: <663cb658-a1e5-4796-9f53-ac4e0f578d03@freeshell.de>
+Date: Fri, 25 Dec 2026 08:04:49 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mmc: spacemit: configure tx clock
+To: Yixun Lan <dlan@kernel.org>,
+ "Kathpalia, Tanmay" <tanmay.kathpalia@altera.com>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, u-boot-spacemit@groups.io,
+ u-boot@lists.u-boot-project.org, Anand Moon <linux.amoon@gmail.com>,
+ Eric Chung <eric.chung@riscstar.com>, Peng Fan <peng.fan@nxp.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Tom Rini <trini@konsulko.com>,
+ Dave Klotz <DaveWK225@protonmail.com>
+References: <20261213-05-spacemit-sdhci-misc-fix-v1-0-2b5a5cf58389@kernel.org>
+ <20261213-05-spacemit-sdhci-misc-fix-v1-1-2b5a5cf58389@kernel.org>
+ <11f57a27-7527-4136-85ac-c03434352c77@altera.com>
+ <20261225114958-GKB15197@kernel.org>
+Content-Language: en-US
+From: E Shattow <e@freeshell.de>
+In-Reply-To: <20261225114958-GKB15197@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
-X-Mailman-Approved-At: Fri, 25 Dec 2026 15:32:56 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -149,83 +126,125 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_FAIL,
-	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCI devices discovered through bus enumeration do not necessarily have a
-device tree node. Their IOMMU configuration may instead be provided by
-the iommu-map property of an ancestor PCI host bridge.
+Hi Yixun,
 
-dev_iommu_enable() currently returns early when !dev_has_ofnode(dev),
-preventing the existing PCI IOMMU fallback from running. Treat the
-absence of a device tree node like the absence of an iommus property so
-the existing PCI fallback handles both cases uniformly.
+On 12/25/26 03:49, Yixun Lan wrote:
+> Hi Kathpalia,
+> 
+>   Sorry, I missed your email while sending out v2, I will
+> address it in v3
+> 
+> On 01:10 Tue 22 Dec     , Kathpalia, Tanmay wrote:
+>>
+>> On 13-12-2026 12:21, Yixun Lan wrote:
+>>> The two MMC modes - MMC_HS_52 and MMC_DDR_52, which also need to
+>>> configure TX config register.
+>>>
+>>> Signed-off-by: Yixun Lan <dlan@kernel.org>
+>>>
+>>> ---
+>>> I wasn't able to test on real MMC device due to limited availability
+>>> of hardware. But in theory, it matches the controller's capability,
+>>> it also align with kernel side code.
+>>
+>> This doesn't actually match the Linux kernel driver for MMC_DDR_52.
+>>
+> Indeed, there is a mismatch
+> 
+>> In Linux (include/linux/mmc/host.h), MMC_TIMING_UHS_SDR50 is 5 while
+>> MMC_TIMING_UHS_DDR50 is 7 and MMC_TIMING_MMC_DDR52 is 8, so:
+>>      if (mmc->ios.timing <= MMC_TIMING_UHS_SDR50)
+>> evaluates to false for MMC_TIMING_MMC_DDR52 and clears
+>> SDHC_TX_INT_CLK_SEL (same as UHS_DDR50).
+>>
+>> In U-Boot (include/mmc.h), enum bus_mode is ordered differently:
+>> MMC_DDR_52 (4) comes before UHS_SDR50 (7), while UHS_DDR50 (8) comes
+>> after it. Using `mmc->selected_mode <= UHS_SDR50` therefore sets
+>> SDHC_TX_INT_CLK_SEL for MMC_DDR_52 while clearing it for UHS_DDR50,
+>> which diverges from both Linux's sdhci-of-k1.c and the K1 TRM (where
+>> TX_INT_CLK_SEL is for default-speed / SDR HS hold time).
+>>
+> got confirmed from SoC vendor, for MMC_DDR_52, it also need to set bit30 - 
+> the SDHC_TX_INT_CLK_SEL, so logic here of this patch in U-Boot is correct,
+> while the kernel side needs a fix
+> 
+>>> ---
+>>>   drivers/mmc/spacemit_sdhci.c | 14 +++++---------
+>>>   1 file changed, 5 insertions(+), 9 deletions(-)
+>>>
+>>> diff --git a/drivers/mmc/spacemit_sdhci.c b/drivers/mmc/spacemit_sdhci.c
+>>> index fdedb9a301a..089f7c1919d 100644
+>>> --- a/drivers/mmc/spacemit_sdhci.c
+>>> +++ b/drivers/mmc/spacemit_sdhci.c
+>>> @@ -336,19 +336,15 @@ static void spacemit_sdhci_set_control_reg(struct sdhci_host *host)
+>>>
+>>>     /*
+>>>      * Set TX_INT_CLK_SEL to guarantee hold time at default speed,
+>>> -    * HS, SDR12/SDR25/SDR50 modes. See SDHC_TX_CFG_REG (0x11c).
+>>> +    * From MMC_LEGACY to SDR50 modes. See SDHC_TX_CFG_REG (0x11c).
+>>>      */
+>>>     reg = sdhci_readl(host, SPACEMIT_SDHC_TX_CFG_REG);
+>>> -   if (mmc->selected_mode == MMC_LEGACY ||
+>>> -       mmc->selected_mode == MMC_HS ||
+>>> -       mmc->selected_mode == SD_HS ||
+>>> -       mmc->selected_mode == UHS_SDR12 ||
+>>> -       mmc->selected_mode == UHS_SDR25 ||
+>>> -       mmc->selected_mode == UHS_SDR50) {
+>>> +
+>>> +   if (mmc->selected_mode <= UHS_SDR50)
+>>
+>> Since `enum bus_mode` is not ordered by speed type, please avoid
+>> comparisons on `mmc->selected_mode` and instead add `MMC_HS_52`
+>> explicitly.
+>>
+> so patch of current version is actually working fine, but if you prefer an
+> explicit expression, I could think of writing a switch, something like
+> 		switch (mmc->selected_mode) {
+> 		case MMC_LEGACY:
+> 		case MMC_HS:
+> 		case SD_HS:
+> 		case MMC_HS_52:
+> 		case MMC_DDR_52:
+> 		case UHS_SDR12:
+> 		case UHS_SDR25:
+> 		case UHS_SDR50:
+> 			/* set bit 30 */
+> 			break;
+> 		default:
+> 			/* clear bit 30 */
+> 			break;
+> 		}
+> 
+> or a more simple GNU C extension form
+> 
+>                 switch (mmc->selected_mode) {
+>                 case MMC_LEGACY ... UHS_SDR50:
+>                         /* set bit 30 */
+>                         break;
+>                 default:
+>                         /* clear bit 30 */
+>                         break;
+>                 }
+> 
+> What do you think?
+> 
 
-Also guard dev_read_size() in dev_pci_iommu_enable() with
-dev_has_ofnode(parent) and initialize len to -ENOENT: when walking up
-through PCI bridges that lack device tree nodes, calling dev_read_size()
-without checking dev_has_ofnode(parent) would re-introduce the
-fdt_check_node_offset_() panic fixed by efc9be77d851 in SPL
-(SPL_OF_LIBFDT_ASSUME_MASK=0xFF).
+All of less-than or greater-than or ranged expressions are without any
+meaning for 'enum' type as an R-value.
 
-This fixes initialization of the Fresco Logic FL1100 USB-A xHCI
-controller (0000:02:00.0) on the Apple Mac mini (M1, j274), where the
-corresponding DART (pcie0_dart_1) is otherwise not enabled and xHCI
-commands time out with "XHCI timeout on event type 33".
+I think the form of switch statement is clearer to understand. If you
+want the classical form of this without a jump table generated by switch
+statement then it would be to build a bitmask (or flag) temporary local
+variable which is modified within any other logical stanzas as needed,
+and finally perform a bitwise operation to prepare the result after the
+closure of logic stanza(s).
 
-Fixes: efc9be77d851 ("iommu: Validate device tree node in dev_iommu_enable")
-Signed-off-by: Yangyu Chen <cyy@cyyself.name>
----
- drivers/iommu/iommu-uclass.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/iommu/iommu-uclass.c b/drivers/iommu/iommu-uclass.c
-index 31b40e57..6294d4f3 100644
---- a/drivers/iommu/iommu-uclass.c
-+++ b/drivers/iommu/iommu-uclass.c
-@@ -20,12 +20,14 @@ static int dev_pci_iommu_enable(struct udevice *dev)
- 	struct udevice *dev_iommu;
- 	u32 *iommu_map;
- 	u32 iommu_map_mask, length, phandle, rid, rid_base;
--	int i, count, len, ret;
-+	int i, count, len = -ENOENT, ret;
- 
- 	while (parent) {
--		len = dev_read_size(parent, "iommu-map");
--		if (len > 0)
--			break;
-+		if (dev_has_ofnode(parent)) {
-+			len = dev_read_size(parent, "iommu-map");
-+			if (len > 0)
-+				break;
-+		}
- 		parent = parent->parent;
- 	}
- 
-@@ -77,13 +79,11 @@ int dev_iommu_enable(struct udevice *dev)
- 	struct ofnode_phandle_args args;
- 	struct udevice *dev_iommu;
- 	const struct iommu_ops *ops;
--	int i, count, ret = 0;
--
--	if (!dev_has_ofnode(dev))
--		return 0;
-+	int i, count = -ENOENT, ret = 0;
- 
--	count = dev_count_phandle_with_args(dev, "iommus",
--					    "#iommu-cells", 0);
-+	if (dev_has_ofnode(dev))
-+		count = dev_count_phandle_with_args(dev, "iommus",
-+						    "#iommu-cells", 0);
- 	for (i = 0; i < count; i++) {
- 		ret = dev_read_phandle_with_args(dev, "iommus",
- 						 "#iommu-cells", 0, i, &args);
--- 
-2.98.0
-
-
+-E
