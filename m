@@ -2,117 +2,118 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB9606A320
-	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 15:23:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EAB1606A320
+	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 15:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=BkKs68A8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SvnNQK5J
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Pgw4K5Ha;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NA/u2dve
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4D9D240644;
-	Sat, 26 Dec 2026 15:23:02 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 95D2140712;
+	Sat, 26 Dec 2026 15:23:05 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XkHC6dyzzAI2; Sat, 26 Dec 2026 15:23:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 501B24062D
+ id h-tVwjTSusTP; Sat, 26 Dec 2026 15:23:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org C722F4067D
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798298581;
-	b=cYvjbBXCY8KXzasxObm/8aXIDHHNX6MzJLwQ43LGhoZ/aQg5FvZmOtScvLthMMGLSnYG
-	 Cz+B85jAAMjw0G1EDNJcXjdvO3l8jpWM4aZmsZLk2QDUIq8eBQAm10Exw1HT4ylkXrmj6
-	 2jiP8df4Dw7IA6ck/TslmAs9cv6dpIvO9W0EBlYXrsDA5cAks5Bo/XsWCNEG/T3WMmtQF
-	 lI8JjM4k5w5OFNo4TOcl2Jzofu6aykl3eOXiE0ZzYbXWIZoB7xPkzIaNDdD4WF+FJiBEc
-	 TE7s+8a4cS933sTkBS9ZpeirA9MSwFMHXNfVQw8wtbiEFa76U9JWshclLK1xRzvH5ag==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798298584;
+	b=X8qy7KtazzE3qlZg33RXLUJjTCzq2nqYwkYkbIlIz2S1O5pGTNnqwvXJ17tYWr0qsTNZ
+	 uRGBdD0W8XKlN0I+C6uXuAij1dbH6/f71WPP44wWJ6bE1AFp6ZtuLuq6m+u9P6i/UuL+B
+	 eb6+4m8Fo3/qgFgK392Xg6LNdlZKjpeSgonGbp55xcR/npjoQJYJ0H58ZTZ2FlP/68mNB
+	 0KgAg/NmPFIlyv2QFYAWivDocYIILxqi+LoFOlwgaWo5fa+61CoHL35qmR26iLMFOQKIF
+	 yRASvj0q+795chTP5FtERIeAs8dPlr/vaPOzB0J+tdBkDGNnEPAyUPs4Ce1olU08uSg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798298581;
+	c=relaxed/relaxed; t=1798298584;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=qRv1Fr9sr3Fl7EeIZmvOxj1vBniZfvRK6t6Uq10eSL4=;
-	b=NMb2rocFkK7CORgLXD4lbAEVnoiDK45RxotnY4DrJm6fGh1pVsa2hoOb3rLZPXJzNKO/
-	 ONMQLDxvLGM7w4ZxTe0kG5WjeG6LN7N3uZeKSQ/QCrRJ6IaZMcKvuLbaEWCS1Ov7hVFdH
-	 yeBbRY/HIKF6kkqX7aPyRaqlgmISiNS+OgP8DaY0adSW4FZ/V9g758I5smexWbZciAww1
-	 N5CbuQBVK6hV54Myy2BZnNcLIA2myBPYCQWD31bzRxuN2+dB2zNlsKsmi34PXBMzvhRjp
-	 boVlXmTmBmG4dacp9ddp7jHieSWSrBZnn8lU4sl4+CtFbBN83imVtbyOztPHFXNx95g==
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=uD3J1Gkzk2hwTo1NcKNqHNbAkAtswchZfPN5+bUus5c=;
+	b=Ej0FxJwRIUEu7oIYMWqX8RTyWWQkW9JKC78zgsM7eEWfWyXBw9lkugphp2UFpTRd5QXU
+	 zBT16LCd9LJrb33XtZkbhWiIHS9th8+aFpezKDN+Bm82b6dPjYatr4qaqE9Co8lIsy/Xb
+	 Om4+of4yJEHsbYQoFNYFJS3HyRpoUk+R756iSU1P6LdINjkLK989/En3DeUr9Y1ktNH97
+	 qkC/VcYxjkl6/c/f4Mt4GYq3sdGu6hMvAU9x3l20PpOO1a96O8iz4WZjRkfeDTb0jX1bb
+	 zXITcLFD56cI3z0YqzVebWAQNf+5OPsResOt2z9cB8QLO1F1oDNw5UC16lmSGTJgseg==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798298581;
-	bh=qRv1Fr9sr3Fl7EeIZmvOxj1vBniZfvRK6t6Uq10eSL4=;
+	d=lists.u-boot-project.org; s=default; t=1798298584;
+	bh=uD3J1Gkzk2hwTo1NcKNqHNbAkAtswchZfPN5+bUus5c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=BkKs68A8BXskNI9d1O7U53RfKpxXNAqLqBtg+i3+Auw2BiVDCuhJDCLsaoaVu6D5o
-	 Z7aj4OvXNc8dDNGVGJZ1pv1GQy3bteSmX2W9fPuWDEWli4DWZNblAcpgAD48bjxlMC
-	 rwH3pOEmRS7Kojw+9+PLeZ9ZYbUp5QJSZ7iopZ5zhiPwZjAmjcOCGJRhaXxbl3nn4q
-	 bQfohBQLiOIrgQuHnHFDOvfBIDvbKMwpd3dWXn+SFnukmvqG0l5TqS7s33yQmEhIp6
-	 jnT09Os8namiPgvmhDp/TrsZ0nURF9bUF73d3KpiG7TiKvJjVsHltjuOnWwW137HBf
-	 A8SVYqtomNegw==
+	b=Pgw4K5Ha7xG9mGpZs1RZ9hNZN/+mfpXCHYAKFUEcYljRdxV27IHBJdp9lFhq2uuuW
+	 sW3RCpqLmyMtKHdemYnhbnKTgo/9lwEe/9ir8l9WG1Yx9UsMqC/BVYAWhhdrdGpsjn
+	 wCzZ8LWmfM0Cl8oS0Dn8EEar+4LNNWwaLPogGKzyYC53q/qtaHSeaTTHw2jzP/HaRz
+	 QqAJjWybD7IqpyIFmwjHV+Ss/ZOITPGXPSp3CaQGX3GuQZ3HUmebyIWYx3JolHT7K3
+	 OkW1GV7U0gndfYt3y5WngG1DFxYOB3sJ69VodDE7Fm4Q8UnrKo0z/bQ6TizCSgW8JF
+	 sE+xEhuqgmIWQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 501B24062D;
-	Sat, 26 Dec 2026 15:23:01 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id 8D0B03C4
+	by smtp4.osuosl.org (Postfix) with ESMTP id C722F4067D;
+	Sat, 26 Dec 2026 15:23:03 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id B0B27389
  for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 23:24:41 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 7DFC1605F7
+ by smtp2.osuosl.org (Postfix) with ESMTP id A13A5400E5
  for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 23:24:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9dH-38RkulWC for <u-boot@lists.u-boot-project.org>;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LOm9UU163QY0 for <u-boot@lists.u-boot-project.org>;
  Fri, 25 Dec 2026 23:24:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 8BFAB60652
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 5AD8140042
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip=172.105.4.254
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.105.4.254;
+ helo=tor.source.kernel.org;
  envelope-from=devnull+ricardo.pardini.net@kernel.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=SvnNQK5J
-Received: from tor.source.kernel.org (tor.source.kernel.org
- [IPv6:2600:3c04:e001:324:0:1991:8:25])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 8BFAB60652
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 23:24:40 +0000 (UTC)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
+ header.s=k20260515 header.b=NA/u2dve
+Received: from tor.source.kernel.org (tor.source.kernel.org [172.105.4.254])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 5AD8140042
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 23:24:39 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by tor.source.kernel.org (Postfix) with ESMTP id 1266D60CE5;
- Fri, 25 Dec 2026 23:24:39 +0000 (UTC)
+ by tor.source.kernel.org (Postfix) with ESMTP id 7B1AC608FB;
+ Fri, 25 Dec 2026 23:24:38 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 18C0B1F000DC;
- Fri, 25 Dec 2026 23:24:38 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 90C3A1F000DA;
+ Fri, 25 Dec 2026 23:24:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1798241078;
- bh=qRv1Fr9sr3Fl7EeIZmvOxj1vBniZfvRK6t6Uq10eSL4=;
+ bh=uD3J1Gkzk2hwTo1NcKNqHNbAkAtswchZfPN5+bUus5c=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=SvnNQK5JhsY5E0mzorDyd+/Mv7+g+Y7IfA0Qu9hkDSYezNjR0GXCfgvRlCF/Z4EJy
- eWBv6DBJyBXOG6ge1SeRyc0IkObhiRB5wvn6aOyxfbTCjlva4Qb6nnKr1yEeDmQ6ZW
- HEB8Sx9yYdT30krAfaIcyHjEf+KKFl6j2Yd/vEYhoWBOlhOJedgiYDD4tNFtEtDL+v
- JNPmQG+9Ah3S1wwBgtRtH6Vj9CljU75L/TgDOzRgXcyfzpDzYC1US1AvU7jEWgwceB
- vLoaTv3XvL2yJnqQzyod/zb80V5HVnR4nYG/Wd2xliBXJDmDde1Jify+yKqO/qOS6/
- CGgcFibcsZpUA==
+ b=NA/u2dveT0DmcC0QhwGj7Mwi6TdO76s+/oZv0hm7B1yrLc71sMJlsWRPh/dmWWjfM
+ SBTziD2PpSQ57lMkjAnltR5/n7thF7e/V2qceAxK+MiU1SszoCIOX/J9hiZYwNylgb
+ LJgAQ65kD84ndwrYYCFFUWghHpDfrvQL+I1rXkLLhTuWs5WzsYyel+CsjhzzONanLb
+ g7o4Z6edc5tTpqfuXJHmN10kfm4zq1R4UrbMuF9iwxe8ThYlFbfyWk46qtwe8iw45v
+ 7wuL2wkWmK2IJp4nTno5B71qSflmhxKHNzQ2VQypUkdn0u3szLMN2mGAMYgDMIfvYZ
+ D0/QYwC5xh96A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 9DFA557AB4;
+ by lkml.kernel.org (Postfix) with ESMTP id 2134757AAF;
  Fri, 25 Dec 2026 23:24:37 +0000 (UTC)
 From: Ricardo Pardini via B4 Relay <devnull+ricardo.pardini.net@kernel.org>
-Date: Sat, 26 Dec 2026 00:24:34 +0100
-Subject: [PATCH RFC 3/6] rockchip: boot_mode: Add download key actions
+Date: Sat, 26 Dec 2026 00:24:32 +0100
+Subject: [PATCH RFC 1/6] rockchip: Keep boot mode register across the
+ download mode reset
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-rockchip-download-key-v1-3-8820397a9455@pardini.net>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261226-rockchip-download-key-v1-1-8820397a9455@pardini.net>
 References: <20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>
 In-Reply-To: <20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>
 To: u-boot@lists.u-boot-project.org
@@ -122,22 +123,21 @@ Cc: Tom Rini <trini@konsulko.com>,
  Jonas Karlman <jonas@kwiboo.se>, Johan Jonker <jbx6244@gmail.com>, 
  Tianling Shen <cnsztl@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4764;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4814;
  i=ricardo@pardini.net; h=from:subject:message-id;
- bh=Jvd4kAB4KNEpGF7X2b/KKRLrrJUwu9FMXsRPDb6fW1E=;
- b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrLvsynijsVjm5RToswFjL2v/KFj+Lyx3LYOIBG
- R2gBADNNOeJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCay77MgAKCRA7Xj/jnsft
- 6dioCACoWebdnlD1D9MINRiiPmeBb2sbct5KTKFS7GHJgs3NfOa+KlmpSeIc9bGZn3iUSl/906I
- pF+cXCUiuK7OFwE6Bd8S3KTkYqCFS7Qs4jA/Ey+TZKBL35pCVbEjsoz0SPI3g5lRnnhrKz59C4O
- FiEZtvUxHspR/g8lK0Gkl3QQS3LPuWQR0kq0IZmQcfyRUJMblQN7x/xVDRRoDXsLnod0uwYThQP
- fylUSAT3UfasURlMbW7WHhjpekA6Rnm1LtN5JKSaWohS745Fui6IWf/SKOQUt+BYcHv5PmgY8OO
- MT5Sw3Ll2qO7PpPFrQstWrjm0CrpZ+AMi88lI9/GaxUhkjBJ
+ bh=zEHdObE4zA54zQYq5avcLMh7LqemM3WTzpQPSMrx6k0=;
+ b=owEBbQGS/pANAwAKATteP+Oex+3pAcsmYgBrLvsxionGgdu7tQBzSL4Jy3OywJNsNdwVY/IHu
+ MABlV3CZEyJATMEAAEKAB0WIQSsGCMM9q/qytxIiJM7Xj/jnsft6QUCay77MQAKCRA7Xj/jnsft
+ 6QtvB/9LfiZ4/EU3zndYtTE8VDDZe3wHr8qHZS0A3k/lnB3ucoulFTfC2wBPW2ScKZ1oWl0Q2u+
+ BncoFxmLDubsTK+uWf8IHQs9YyfL1V51+YvS8GejO6g1srPjmfacM2X1IQw6Mi87jWIJoZQDzYc
+ /Q0lykxwER0+1sMwYFIEr/G6xzjGukbefR7/nEwBduLw8tqQVrtlAKbbIv39mg4Ly8koWOMTQII
+ dMdIkY/5F/bS80ph+FU5yqXVJnfghhYbLktO0HtZLkLG1zMYtmjRmr+jLSZM0AgaejfxPcdWDVu
+ fPbUSR3abhi9m3mMcHs3lOP0YlFgWZaFvw4RnM8eEXTyV33P
 X-Developer-Key: i=ricardo@pardini.net; a=openpgp;
  fpr=AC18230CF6AFEACADC4888933B5E3FE39EC7EDE9
 X-Endpoint-Received: by B4 Relay for ricardo@pardini.net/default with
  auth_id=588
 X-Original-From: Ricardo Pardini <ricardo@pardini.net>
-Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Sat, 26 Dec 2026 15:22:53 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -157,156 +157,144 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ricardo Pardini <ricardo@pardini.net>
+From: Jonas Karlman <jonas@kwiboo.se>
 
-The download key always resets to BootROM download (MaskROM) mode.
-That needs a USB host with rkdeveloptool or RKDevTool and a loader,
-while a board that already runs U-Boot can just as well export its
-eMMC over USB itself.
+To enter BootROM download (MaskROM) mode, U-Boot writes
+BOOT_BROM_DOWNLOAD to BOOT_MODE_REG and resets; the first boot stage
+(e.g. a Rockchip DDR init blob) checks for this value very early and
+returns to the BootROM, which then enters download mode.
 
-Add a Kconfig choice for what the download key does: reset to BootROM
-download mode (default, as before), run "ums 0 <args>" or run
-"rockusb 0 <args>", with the arguments in
-ROCKCHIP_RECOVERY_ACTION_ARGS (default "mmc 0"). The ums and rockusb
-actions run right away from setup_boot_mode(), without a reset, and
-boot continues when they are interrupted with Ctrl-C.
+On RK3568 and RK3588 BOOT_MODE_REG is reset to 0 when the board is
+reset after TF-A has been loaded, so the flag is lost and the board
+just boots again. To fix this the SOC_CON1 reg value is reset prior to
+issuing a global reset.
 
-setup_boot_mode() runs before cli_init(), so run them through the simple
-command parser: Hush is not set up yet, and the modern one would use a
-NULL pointer.
+Add a weak rockchip_boot_mode_prepare_dnl_reset() hook, called right
+before the flag is written, and implement it for RK3568 and RK3588.
 
-The BOOT_UMS boot mode is left as is.
-
+Signed-off-by: Jonas Karlman <jonas@kwiboo.se>
+Link: https://lore.kernel.org/r/20240202001221.531207-1-jonas@kwiboo.se
+[rpardini: split the SOC_CON1 part out of the RFC, move it to a per-SoC
+ hook with named registers]
 Signed-off-by: Ricardo Pardini <ricardo@pardini.net>
 ---
- arch/arm/mach-rockchip/Kconfig     | 37 +++++++++++++++++++++++++++
- arch/arm/mach-rockchip/boot_mode.c | 51 +++++++++++++++++++++++++++++++++++++-
- 2 files changed, 87 insertions(+), 1 deletion(-)
+ arch/arm/include/asm/arch-rockchip/boot_mode.h |  7 +++++++
+ arch/arm/mach-rockchip/boot_mode.c             |  5 +++++
+ arch/arm/mach-rockchip/rk3568/rk3568.c         | 13 +++++++++++++
+ arch/arm/mach-rockchip/rk3588/rk3588.c         | 15 +++++++++++++++
+ 4 files changed, 40 insertions(+)
 
-diff --git a/arch/arm/mach-rockchip/Kconfig b/arch/arm/mach-rockchip/Kconfig
-index 5d22af3b3fe..13b53fdac2a 100644
---- a/arch/arm/mach-rockchip/Kconfig
-+++ b/arch/arm/mach-rockchip/Kconfig
-@@ -658,6 +658,43 @@ config ROCKCHIP_BOOT_MODE_REG
- 	  The Soc will enter to different boot mode(defined in asm/arch-rockchip/boot_mode.h)
- 	  according to the value from this register.
+diff --git a/arch/arm/include/asm/arch-rockchip/boot_mode.h b/arch/arm/include/asm/arch-rockchip/boot_mode.h
+index 6b2a610cf4c..e9b7c760e22 100644
+--- a/arch/arm/include/asm/arch-rockchip/boot_mode.h
++++ b/arch/arm/include/asm/arch-rockchip/boot_mode.h
+@@ -20,6 +20,13 @@
  
-+choice
-+	prompt "Action when the download key is pressed at boot"
-+	default ROCKCHIP_RECOVERY_ACTION_BOOTROM
-+	help
-+	  What U-Boot proper does when it finds the download (recovery) key
-+	  pressed at boot.
+ #ifndef __ASSEMBLY__
+ int setup_boot_mode(void);
 +
-+config ROCKCHIP_RECOVERY_ACTION_BOOTROM
-+	bool "Reset to BootROM download (MaskROM) mode"
-+	help
-+	  Write BOOT_BROM_DOWNLOAD to the boot mode register and reset, so
-+	  the BootROM enters download (MaskROM) mode.
-+
-+config ROCKCHIP_RECOVERY_ACTION_UMS
-+	bool "Export a block device as USB mass storage (ums)"
-+	depends on CMD_USB_MASS_STORAGE
-+	help
-+	  Run "ums 0 <ROCKCHIP_RECOVERY_ACTION_ARGS>". Boot continues when
-+	  ums is interrupted with Ctrl-C.
-+
-+config ROCKCHIP_RECOVERY_ACTION_ROCKUSB
-+	bool "Export a block device over Rockchip USB (rockusb)"
-+	depends on CMD_ROCKUSB
-+	help
-+	  Run "rockusb 0 <ROCKCHIP_RECOVERY_ACTION_ARGS>", for use with
-+	  rkdeveloptool. Boot continues when rockusb is interrupted with
-+	  Ctrl-C.
-+
-+endchoice
-+
-+config ROCKCHIP_RECOVERY_ACTION_ARGS
-+	string "Device for the ums and rockusb recovery actions"
-+	default "mmc 0"
-+	help
-+	  The "<devtype> <dev>" arguments passed to ums or rockusb by the
-+	  ums and rockusb recovery actions, e.g. "mmc 0".
-+
- config ROCKCHIP_RK8XX_DISABLE_BOOT_ON_POWERON
- 	bool "Disable device boot on power plug-in"
- 	depends on PMIC_RK8XX
++/*
++ * SoC hook called right before BOOT_BROM_DOWNLOAD is written to the boot
++ * mode register, to make sure the register keeps its value across the
++ * reset that follows.
++ */
++void rockchip_boot_mode_prepare_dnl_reset(void);
+ #endif
+ 
+ #endif
 diff --git a/arch/arm/mach-rockchip/boot_mode.c b/arch/arm/mach-rockchip/boot_mode.c
-index 35ee33b3cd8..60e11ec0863 100644
+index 55e9456668a..6feda78ce5d 100644
 --- a/arch/arm/mach-rockchip/boot_mode.c
 +++ b/arch/arm/mach-rockchip/boot_mode.c
-@@ -5,6 +5,7 @@
+@@ -22,8 +22,13 @@ int setup_boot_mode(void)
  
- #include <adc.h>
- #include <bootstage.h>
-+#include <cli.h>
- #include <command.h>
- #include <env.h>
- #include <log.h>
-@@ -87,6 +88,54 @@ __weak int rockchip_dnl_key_pressed(void)
+ #else
+ 
++__weak void rockchip_boot_mode_prepare_dnl_reset(void)
++{
++}
++
+ void set_back_to_bootrom_dnl_flag(void)
+ {
++	rockchip_boot_mode_prepare_dnl_reset();
+ 	writel(BOOT_BROM_DOWNLOAD, CONFIG_ROCKCHIP_BOOT_MODE_REG);
+ }
+ 
+diff --git a/arch/arm/mach-rockchip/rk3568/rk3568.c b/arch/arm/mach-rockchip/rk3568/rk3568.c
+index 2b1eafee37c..cc593ac3224 100644
+--- a/arch/arm/mach-rockchip/rk3568/rk3568.c
++++ b/arch/arm/mach-rockchip/rk3568/rk3568.c
+@@ -8,12 +8,14 @@
+ #include <dm.h>
+ #include <misc.h>
+ #include <asm/armv8/mmu.h>
++#include <asm/arch-rockchip/boot_mode.h>
+ #include <asm/arch-rockchip/bootrom.h>
+ #include <asm/arch-rockchip/grf_rk3568.h>
+ #include <asm/arch-rockchip/hardware.h>
+ #include <dt-bindings/clock/rk3568-cru.h>
+ 
+ #define PMUGRF_BASE			0xfdc20000
++#define PMUGRF_SOC_CON1			0x0104
+ #define GRF_BASE			0xfdc60000
+ #define GRF_GPIO1B_DS_2			0x218
+ #define GRF_GPIO1B_DS_3			0x21c
+@@ -114,6 +116,17 @@ void board_debug_uart_init(void)
+ 		     GPIO0D0_UART2_RXM0 << GPIO0D0_SHIFT);
+ }
+ 
++/*
++ * TF-A sets PMUGRF_SOC_CON1, which makes the global reset also clear the
++ * boot mode register: the BOOT_BROM_DOWNLOAD flag is lost and the board
++ * boots normally instead of entering download (MaskROM) mode. Clear it
++ * before the download mode reset.
++ */
++void rockchip_boot_mode_prepare_dnl_reset(void)
++{
++	writel(0x00040000, PMUGRF_BASE + PMUGRF_SOC_CON1);
++}
++
+ int arch_cpu_init(void)
+ {
+ #ifdef CONFIG_XPL_BUILD
+diff --git a/arch/arm/mach-rockchip/rk3588/rk3588.c b/arch/arm/mach-rockchip/rk3588/rk3588.c
+index f69792670d0..4a23121bd88 100644
+--- a/arch/arm/mach-rockchip/rk3588/rk3588.c
++++ b/arch/arm/mach-rockchip/rk3588/rk3588.c
+@@ -11,11 +11,15 @@
+ #include <misc.h>
+ #include <spl.h>
+ #include <asm/armv8/mmu.h>
++#include <asm/arch-rockchip/boot_mode.h>
+ #include <asm/arch-rockchip/bootrom.h>
+ #include <asm/arch-rockchip/grf_rk3588.h>
+ #include <asm/arch-rockchip/hardware.h>
+ #include <asm/arch-rockchip/ioc_rk3588.h>
+ 
++#define PMU1GRF_BASE			0xfd58a000
++#define PMU1GRF_SOC_CON1		0x0004
++
+ #define USB_GRF_BASE			0xfd5ac000
+ #define USB3OTG0_CON1			0x001c
+ #define USB3OTG1_CON1			0x0034
+@@ -175,6 +179,17 @@ void rockchip_stimer_init(void)
  #endif
- }
  
-+enum rockchip_recovery_action {
-+	RECOVERY_ACTION_BOOTROM,
-+	RECOVERY_ACTION_UMS,
-+	RECOVERY_ACTION_ROCKUSB,
-+};
-+
-+static enum rockchip_recovery_action rockchip_recovery_action(const char **args)
+ #ifndef CONFIG_TPL_BUILD
++/*
++ * TF-A sets PMU1GRF_SOC_CON1, which makes the global reset also clear the
++ * boot mode register: the BOOT_BROM_DOWNLOAD flag is lost and the board
++ * boots normally instead of entering download (MaskROM) mode. Clear it
++ * before the download mode reset.
++ */
++void rockchip_boot_mode_prepare_dnl_reset(void)
 +{
-+	*args = CONFIG_ROCKCHIP_RECOVERY_ACTION_ARGS;
-+
-+	if (IS_ENABLED(CONFIG_ROCKCHIP_RECOVERY_ACTION_UMS))
-+		return RECOVERY_ACTION_UMS;
-+	if (IS_ENABLED(CONFIG_ROCKCHIP_RECOVERY_ACTION_ROCKUSB))
-+		return RECOVERY_ACTION_ROCKUSB;
-+
-+	return RECOVERY_ACTION_BOOTROM;
++	writel(0xffff0000, PMU1GRF_BASE + PMU1GRF_SOC_CON1);
 +}
 +
-+static void rockchip_recovery_run(const char *cmd, const char *args)
-+{
-+	char buf[64];
-+
-+	snprintf(buf, sizeof(buf), "%s 0 %s", cmd, args);
-+	printf("running \"%s\" ...\n", buf);
-+	/* This runs before cli_init(): the Hush parser is not set up yet */
-+	cli_simple_run_command(buf, 0);
-+}
-+
-+static void rockchip_recovery(void)
-+{
-+	enum rockchip_recovery_action action;
-+	const char *args;
-+
-+	action = rockchip_recovery_action(&args);
-+
-+	switch (action) {
-+	case RECOVERY_ACTION_UMS:
-+		rockchip_recovery_run("ums", args);
-+		break;
-+	case RECOVERY_ACTION_ROCKUSB:
-+		rockchip_recovery_run("rockusb", args);
-+		break;
-+	default:
-+		rockchip_reset_to_dnl_mode();
-+		break;
-+	}
-+}
-+
- #if CONFIG_IS_ENABLED(ROCKCHIP_HANG_TO_BROM)
- void show_boot_progress(int val)
+ int arch_cpu_init(void)
  {
-@@ -99,7 +148,7 @@ static void rockchip_dnl_mode_check(void)
- {
- 	if (rockchip_dnl_key_pressed()) {
- 		puts("download key pressed, ");
--		rockchip_reset_to_dnl_mode();
-+		rockchip_recovery();
- 	}
- }
- 
+ #ifdef CONFIG_XPL_BUILD
 
 -- 
 2.56.1
