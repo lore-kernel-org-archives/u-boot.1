@@ -1,134 +1,139 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 856CF606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 14:30:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 926B7606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 14:30:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GrSSsJBB;
-	dkim=pass (2048-bit key, unprotected) header.d=sigxcpu.org header.i=@sigxcpu.org header.a=rsa-sha256 header.s=2024 header.b=Y6OzwxX6
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=q9ZUqGvR;
+	dkim=pass (2048-bit key) header.d=sigxcpu.org header.i=@sigxcpu.org header.a=rsa-sha256 header.s=2024 header.b=u7GYyjJv
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 544B2409CF;
-	Fri, 25 Dec 2026 14:30:55 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 2519C60651;
+	Fri, 25 Dec 2026 14:30:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EoOCFUp1cNSn; Fri, 25 Dec 2026 14:30:54 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5F7F740AA6
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798209054;
-	b=ZOiOikTebpHmVgOu4eoIBfEITYT/SQ4fsKCHdP8hbKtUZgsAZDvW9iz0apIbnYg1QCJg
-	 Xt6X92xcS3BH5/ImvUdHNb/N3RSg4hoIloYRuh68YJzGnoMFo3UlTbXw4ABWgrI8yywGz
-	 7dhUL2bIOhYzDVyl/KcXgpCrIITzdEITAJK/9UfwDns4tQ0GLDMtz8wF8vOb4MRuTNV5Y
-	 bmyQ96M4GbEA5b11j3CJ/fUqb5SGGSnbZIoYiWmTmn3qM9kEX5fnMQAzXxdATcenDzVmF
-	 D/lbcfVXtvaYRq+Gh05KHvQzyhUpnZD086YMmZ90Qu0JC1ziKscHB6mUvHWZw8IBdKQ==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id TPLTFYZQTvqH; Fri, 25 Dec 2026 14:30:56 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 04C8160659
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798209056;
+	b=WjBQH1hTZkH34u6oYVaxkON4UbwZ+vidxlnce5Ydy7UJIK0+ipzgMKHxI0fssNa6bgWR
+	 QMzcnVZMy/o7e3YmDVKGD2A/OFCMoMoRBC3BSZeeB8Nobqt4w/mowKxi3vqjDcFP+lBVB
+	 sUWXys2lMropEzQBPIH8ARqGQHXgqypgAYU9SovYcfZf2fGj6u42Es4m+CCpf4lvjjDt1
+	 36ICqlk0tlIYy6xD0B6P/mVGhu9NJnEZxafRma8qjMUisXLOV7faT1VzxSJv7R+i9cF4E
+	 l1MM1mKmfBThqntdnzV+XOwER6oNUUewJEtshqWC63xWWyTBEA0YhHqAnFPDtv6u5nQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798209054;
+	c=relaxed/relaxed; t=1798209056;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Comment:Received:Received:
-	 Received:Received:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-Virus-Scanned:X-Virus-Status:
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=hqANi1WspwqWZT7vvf4T/mMUrkUoFlpe46ZEtMZyIWQ=;
-	b=oQsMas7wFn18bDfMJcGiW+sqqnFJrS8zlmb/YpSFGSkPqkOoo+Gz8SncQuctkBlxR1lI
-	 swtXdIjXFCZUWlTEwQWp+AThI7UpTtMqszdj0GQ+g/V/7WsxL584LVpWaQQc++0ZYuL/H
-	 4nKtAWs55b/AA256dPSti/V7FSn6Vo8cB/AR8dNh9583E3Ln2ir0J6CP87ZOuOORPWom6
-	 lHJIuVEvE4DpjVkGEEwvT8nIYdA/qHp0nKwC9m8Fbz7EMvLUs4Avyl+LzTZAqIJvvbCEt
-	 SiTviKD1fimrwmEOsc4Lze3eGhEc8U2qjgmbv/ThsWa+ed0Nw105veeIniJ+kxoQSSQ==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=627CQRpBRRGcOGPCnkZgRvMUirQcELOsjjxtLTvPkeA=;
+	b=ZP/r+IExWwTMdVk9Q7y8dWLUdA7Nce9U1KJmI43pOz4Zd7c4gu6EZ2luXXMaSDi9vMDg
+	 isd+0GP1lgS0gb22nFUieZ/W7Ub9a4+mxMms2j+wdxSrLkA1MR6xIh9M5PmDcd0MRh58i
+	 BtaGVHVuu2lDSDoQbZAZ0SfNv7dyW6GH/k9B4ryYUKWFYxvn9cCHEOHuW7VA1wiKOVXgb
+	 HytbeUscdwL2XH2PhIkIBfqHoSZnq2rpUEb5IPkW6DHUAzAsypRmkIEJtlXs9VivNKM5k
+	 q/RsI8IZiir/64VbBEkSMN+DuNLs0cu2EhFx0QPFsqnMaZeJekCji7AwE0uGzL2dq5A==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798209054;
-	bh=hqANi1WspwqWZT7vvf4T/mMUrkUoFlpe46ZEtMZyIWQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=GrSSsJBBkaa5FMFY+2SFDnTykMyiOqRtT0fb8lw2HRFcxL9EPdk/+oTbL6OA5C1Tx
-	 05UQ+CrWtYqZUimXO+rA0oTv0wF3fEnh4E1c2cjyyy5mpf45CP1dMPcA6kGdRM5xLG
-	 xRnGAtUj6co5jXkDwoLdxiqLg8M2oWH6C4sIzjKi8/VZj8PgJD4X+3fY6lMKsj+zME
-	 7vUYCcmP/zp7QJOFmxqYYN3sGsY0QtrGr76fFmQReaDmudIK1gv3ILc7yGj0EzJBxZ
-	 gocE749Si0tdhsQRBQBgDEXJlSK+hwenu2XrbphocYsLr+cBVyYIBM7mtD9MbIoKv1
-	 UZ8IDwfthqtHA==
+	d=lists.u-boot-project.org; s=default; t=1798209056;
+	bh=627CQRpBRRGcOGPCnkZgRvMUirQcELOsjjxtLTvPkeA=;
+	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=q9ZUqGvRXPFRnj3gsmpE99yABHHE8MnBdFaCbu3SomPz1ydY0jsJqBvtVoIIrgHvD
+	 8FHZ2TL+agNiSbu7BbFaj9Gz6PI5vEbiYfVzb2D/HNGNFVSDQy2BTXRTRKs/eTDz0P
+	 ImxFGoB6cy2Rn0uvO7VIcvvdnlqpn6yUVfIgQOQJcb1RUqhL21EH5d/edoTgLLLF/a
+	 b3R5xmb0gYO+1ud21TwQyD42k50uuSO+oMheyjuQSKl7rQCHSWiMVz8VrXaEZQKz5f
+	 eXRwscuTNyREcdBt7Vnvvcq/0FXgaglGF9KL+QWFe3POlvHecHgFXCyk1b3QBnKKJo
+	 4Ax7fIxquAHQA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5F7F740AA6;
-	Fri, 25 Dec 2026 14:30:54 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 4D79F266
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:21:11 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 04C8160659;
+	Fri, 25 Dec 2026 14:30:56 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id C72693C4
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:22:38 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4AC69400E0
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:21:11 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id AD3A680E1C
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:22:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9NJD2-Rb4k6U for <u-boot@lists.u-boot-project.org>;
- Fri, 25 Dec 2026 13:21:10 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 393ED40079
-Authentication-Results: smtp2.osuosl.org; arc=none
- smtp.remote-ip="2a01:238:438b:c500:173d:9f52:ddab:ee01"
-X-Comment: SPF check N/A for local connections -
- client-ip=2a01:238:438b:c500:173d:9f52:ddab:ee01; helo=phobos.denx.de;
- envelope-from=agx@sigxcpu.org; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fOAyFtGrECSO for <u-boot@lists.u-boot-project.org>;
+ Fri, 25 Dec 2026 13:22:38 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5867580DFA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=24.134.29.49
+X-Greylist: delayed 97 seconds by postgrey-1.37 at util1.osuosl.org;
+ Fri, 25 Dec 2026 13:22:37 UTC
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=sigxcpu.org
-Authentication-Results: smtp2.osuosl.org; spf=fail smtp.mailfrom=sigxcpu.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=sigxcpu.org header.i=@sigxcpu.org header.a=rsa-sha256
- header.s=2024 header.b=Y6OzwxX6
-Received: from phobos.denx.de (phobos.denx.de
- [IPv6:2a01:238:438b:c500:173d:9f52:ddab:ee01])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 393ED40079
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:21:07 +0000 (UTC)
-Received: by phobos.denx.de (Postfix, from userid 109)
- id 922C782FC7; Fri, 25 Dec 2026 14:21:05 +0100 (CET)
+ header.s=2024 header.b=u7GYyjJv
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=24.134.29.49;
+ helo=honk.sigxcpu.org; envelope-from=agx@sigxcpu.org; receiver=<UNKNOWN> 
 Received: from honk.sigxcpu.org (honk.sigxcpu.org [24.134.29.49])
- (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits))
- (No client certificate requested)
- by phobos.denx.de (Postfix) with ESMTPS id 4F9CD8056B
- for <u-boot@lists.denx.de>; Fri, 25 Dec 2026 14:20:58 +0100 (CET)
-Authentication-Results: phobos.denx.de;
- dmarc=fail (p=none dis=none) header.from=sigxcpu.org
-Authentication-Results: phobos.denx.de; spf=pass smtp.mailfrom=agx@sigxcpu.org
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 5867580DFA
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 13:22:36 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by honk.sigxcpu.org (Postfix) with ESMTP id C1606FB03;
- Fri, 25 Dec 2026 14:20:56 +0100 (CET)
+ by honk.sigxcpu.org (Postfix) with ESMTP id 8DA9EFB04;
+ Fri, 25 Dec 2026 14:22:34 +0100 (CET)
 Received: from honk.sigxcpu.org ([127.0.0.1])
  by localhost (honk.sigxcpu.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id bzXfYD6d3mjr; Fri, 25 Dec 2026 14:20:55 +0100 (CET)
+ id CA-uZ1vqqjpB; Fri, 25 Dec 2026 14:22:33 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=sigxcpu.org; s=2024;
- t=1798204855; bh=5aBKgYTVB2OeKi5eVWE0GBPI3NVWLFbqiDYrUWrxOUs=;
- h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
- b=Y6OzwxX6ORCteMDsaTIC+mik3XaMMeh+btGq7DbEaeeO7A8QVZxF2pYkkioAUy+m0
- rei2Nycj2JxsSliL3aeiMyYtjwhxN1M1zY72lEXUEfvF+SwGiCUh2UsQ899RDvGQsr
- /+L7paZqj3VPdE3O46trMWC8Vv0rpCGIPpRSIe3icSCBqO9UiV+aXhRtaOR/ocQ7tH
- 1sWun2NL1vAVwapjQuZTJ4egSiGvFgKTp6jjDQ+NvU14oTRQOOmGSWkPlSWObY8gV+
- VWq4vD/ByJHZyzoDoDcvPJnCo1lyYlTOpKcIF6DFfy12eu1TMrjjyxXG03nbqlHgwY
- pYfUgaxbPLsqw==
-Date: Fri, 25 Dec 2026 14:20:53 +0100
-From: Guido =?iso-8859-1?Q?G=FCnther?= <agx@sigxcpu.org>
-To: petr.hodina@protonmail.com
-Cc: u-boot@lists.u-boot-project.org, u-boot@lists.denx.de,
- Heinrich Schuchardt <xypron.glpk@gmx.de>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Tom Rini <trini@konsulko.com>,
- Gregor Herburger <gregor.herburger@linutronix.de>,
- Michal Simek <michal.simek@amd.com>, David Heidelberg <david@ixit.cz>
-Subject: Re: [PATCH] efi_loader: find the vidconsole anywhere in stdout
-Message-ID: <ay5ttfnEAOcnTi8y@quark2.heme.sigxcpu.org>
-References: <20261225-efi-console-vidconsole-v1-1-415d93f29475@protonmail.com>
+ t=1798204953; bh=Zq0raoMxpb68FWmhDzulZlUA1pb1t3mEv3jGd8zPboU=;
+ h=From:Date:Subject:To:Cc:From;
+ b=u7GYyjJvBQrnRebBO5evt/n4XrT+ipakvIlIBE/30kw+EdNN5FFtGlp0YNlaG93Gs
+ v7kCw8/pU/t4x0R0FPjPCs8mDQmfZY/QZdhWDhL2dxFwAGIq5sBEvsklxRgm1NtxMD
+ P+oTBaM9kvnwqfessULAs9AzhmzKLBjYCjFLhbQAd4scGBHBwY0InGHUyyLWWPH8Hf
+ bNW5MfJF5T464BL1ZI4epmv3pdf4Rx0tnryLdCGbcqunGaF5/ZDxhMc/Wsj06q/Mpi
+ 38WGke3NXpxiH5GtzDif2XSpwxiqNAosrRQckVqo9HSplHIGQhXHtLbY6kH2jrbPsR
+ SF3tfg42mHPnQ==
+From: =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>
+Date: Fri, 25 Dec 2026 14:22:11 +0100
+Subject: [PATCH] fs: fat: Preserve case when renaming files
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261225-efi-console-vidconsole-v1-1-415d93f29475@protonmail.com>
-X-Virus-Scanned: clamav-milter 0.103.8 at phobos.denx.de
-X-Virus-Status: Clean
+Message-Id: <20261225-fat-case-rename-v1-1-7035c8ae8448@sigxcpu.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqDMBBG4VeRWTtgQr3QVxEXMf7WERolY0tBf
+ HejXX6Lc3ZSRIHSM9sp4isqS0gweUZ+cuEFliGZbGErY23Jo9vYOwVHBPcGm6YuTTPgUfmeUrV
+ GjPK7j233t376GX67NnQcJycwJ5BzAAAA
+X-Change-ID: 20261225-fat-case-rename-187518de46cb
+To: u-boot@lists.u-boot-project.org
+Cc: Tom Rini <trini@konsulko.com>, 
+ Gabriel Dalimonte <gabriel.dalimonte@gmail.com>, petr.hodina@protonmail.com, 
+ =?utf-8?q?Guido_G=C3=BCnther?= <agx@sigxcpu.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1078; i=agx@sigxcpu.org;
+ h=from:subject:message-id; bh=Zq0raoMxpb68FWmhDzulZlUA1pb1t3mEv3jGd8zPboU=;
+ b=LS0tLS1CRUdJTiBQR1AgTUVTU0FHRS0tLS0tCgpvd0VCYlFLUy9aQU5Bd0FJQVNXL2hsSksvT
+ UhqQWNzbVlnQnJMbTRVUmMwb0VoaWpKUVExcUJjc0ZDYWJBL2E1CmF0MnJGcGNtb1F5cDdTMEZi
+ MlNKQWpNRUFBRUlBQjBXSVFSajlzemZsaUtkQ1NocktzTWx2NFpTU3Z6QjR3VUMKYXk1dUZBQUt
+ DUkFsdjRaU1N2ekI0OHM1RC93TXVzRWJXL3BrRDN1ZkRXa1g3VldOSjNUTmxhL3pIZjE1M3h2Vw
+ pERk9pZGpZSVhzSkU3Wmx0cEZWckh2cEJ0SitPMUcyZ3drOTJXY1NnSFBkazhxanBBS3FKaHRQS
+ UUzN0hBY1VwCkYvNnVqemkvVFMvYTY2ZXE0QXhVOWtKTGlpZC80Z2lqWjcwWCtsODM2a2RURW9T
+ Q1U5ZHd5SWdGRHBEM0R1djgKVFpGMzVqc2xIM2EvRGdoVEo3Rm1tZkJvYzhNSzRJc0JtekVJQUR
+ wU0lsKzNHQVNjSjc5M0pFb0p4TTJ1VHNDTAp0NkdpVE0yVnozUGE0a1liTHRPWWdhUmQzU1UvM0
+ 0xZWlnVmtqbkM3L1hiN29HV0JnMWhmYnVPbW5WUkFOZ3ZoCjlOUFBqdlBVbU9FMENjU21CSVhrN
+ DZjQy8yR0FWSnc3OVpwTXZPL2pvYzZiUkJuWlIydUUwZ2NqNmx1YkEvOE4KL2t1MXF2SGVkQVpt
+ MW9XdWozVjVmczN5OXY5V1IxYTArVXAzN0RkM3NwRWtiUjNVZzNXVVNoZktmUU1EYnp4ZgorWHZ
+ mVEhBY2pQcndSYWVEdG9naHJEOG93c2xISXRLMW1lTHlWV3BWV2d2OTZoWVUxaGxzUVRacWNjeG
+ VmSHNECi90Z1kyOTYxRzZrY0FsbkM5ZTZ0QXB4S2kwdzBkVnpnZjRMQXNKUDE5eTdtR1NjQm5YV
+ TZ6MnorZURHeFFjY3QKdC9EY1VpUkRZbElHNHltUmd3cExucU8xVm9RUDVncXlManprWWNZWFBy
+ MUdlTU95VTUrcTVmSDl4ZTdZakx3RQpsSEw5QWU0cEVZWmZPV05XZHlQV0lvR3l5ZDAwSWpKY1h
+ mTTB6cVp5MHl0NjJleTBsci9JS3laK05IUmpzSUZCCjZyMnZTdz09Cj05QTRnCi0tLS0tRU5EIF
+ BHUCBNRVNTQUdFLS0tLS0K
+X-Developer-Key: i=agx@sigxcpu.org; a=openpgp;
+ fpr=0DB3932762F78E592F6522AFBB5A2C77584122D3
 X-Mailman-Approved-At: Fri, 25 Dec 2026 14:30:44 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -139,69 +144,44 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_FAIL,
-	SPF_HELO_NONE autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Currently fat_rename() uses the lower cased name to create the new
+directory entry thus losing information.
 
-I was looking into s.th. similar the other day but that wasn't as
-clean. This one works for me:
+This fixes the case where systemd-boot renames boot entries for failure
+counting for us. We then end up correctly with BengalOS_1_arm64+2-1.efi
+rather than bengalos_1_arm64+2-1.efi on the ESP partition.
 
-On Fri, Dec 25, 2026 at 11:07:16AM +0100, Petr Hodina via B4 Relay wrote:
-> From: Petr Hodina <petr.hodina@protonmail.com>
-> 
-> Match "vidconsole" anywhere in the list so the mode follows the screen
-> as it already does with stdout=vidconsole alone.
-> 
-> Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
-> ---
-> On phones stdout is usually serial,vidconsole but the serial port is
-> rarely connected and the screen is the console that gets used.
-> 
-> The EFI console size query only recognised stdout starting with "vidconsole" so
-> it fell back to serial and left the text mode at 80x25 on a large display.
-> 
-> For example BengalOS (https://bengalos.phosh.mobi/) boots systemd-boot through
-> EFI and its boot entries are shown misaligned.
-> 
-> A similar change was posted before together with taking the smaller of
-> the two sizes but did not get merged:
-> https://patchwork.ozlabs.org/project/uboot/patch/20210804102217.2419510-2-art@khadas.com/
-> ---
->  lib/efi_loader/efi_console.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/lib/efi_loader/efi_console.c b/lib/efi_loader/efi_console.c
-> index 8d076058280..b4bfe737e54 100644
-> --- a/lib/efi_loader/efi_console.c
-> +++ b/lib/efi_loader/efi_console.c
-> @@ -344,7 +344,8 @@ static int __maybe_unused query_vidconsole(int *rows, int *cols)
->  	struct udevice *dev;
->  	struct vidconsole_priv *priv;
->  
-> -	if (!stdout_name || strncmp(stdout_name, "vidconsole", 10))
-> +	/* stdout may list several devices ("serial,vidconsole,usbacm") */
-> +	if (!stdout_name || !strstr(stdout_name, "vidconsole"))
->  		return -ENODEV;
->  	stdout_dev = stdio_get_by_name("vidconsole");
->  	if (!stdout_dev)
+Signed-off-by: Guido Günther <agx@sigxcpu.org>
+---
+ fs/fat/fat_write.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Tested-By: Guido G�nther <Agx@Sigxcpu.Org>  # shift,axolotl
+diff --git a/fs/fat/fat_write.c b/fs/fat/fat_write.c
+index a1d28b4e305..baa98212b70 100644
+--- a/fs/fat/fat_write.c
++++ b/fs/fat/fat_write.c
+@@ -2122,7 +2122,7 @@ int fat_rename(const char *old_path, const char *new_path)
+ 		if (ret)
+ 			goto exit;
+ 
+-		ret = create_link(new_itr, l_new_basename, old_clust,
++		ret = create_link(new_itr, new_basename, old_clust,
+ 				  old_itr->dent->size,
+ 				  old_itr->dent->attr | ATTR_ARCH);
+ 		if (ret)
 
-Cheers,
- -- Guido
+---
+base-commit: f97bb5c1ad78e95856917b92c7270c82d4b11e21
+change-id: 20261225-fat-case-rename-187518de46cb
 
-> 
-> ---
-> base-commit: ece349ade2973e220f524ce59e59711cc919263f
-> change-id: 20261225-efi-console-vidconsole-d77796127752
-> 
-> Best regards,
-> --  
-> Petr Hodina <petr.hodina@protonmail.com>
-> 
-> 
+Best regards,
+--  
+Guido Günther <agx@sigxcpu.org>
+
