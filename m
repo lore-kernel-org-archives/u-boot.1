@@ -1,120 +1,160 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B26606A31A
-	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 14:28:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7FD6606A31A
+	for <u-boot@archiver.kernel.org>; Fri, 25 Dec 2026 14:30:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=xMBqP6jO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bjUWHpyR
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cfKhBXWi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IPvoexTZ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 7F956405AD;
-	Fri, 25 Dec 2026 14:28:19 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 4EBEB6065D;
+	Fri, 25 Dec 2026 14:30:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Od43U_WUXckk; Fri, 25 Dec 2026 14:28:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 4B196403F5
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798208898;
-	b=fCOstFskPhYINYbuqDTTguoUBe+kv/E16ythh/BsXY3+bc9ImV/WiCyFonzBD8gOLcPL
-	 CKjjKbrr7QjUetPPcwHRTkTGeFZQytqxcTbRXIup2d+U1z/qX/ory/1rUMBeX8KruOJm/
-	 aczBr1iQlVYjicNCKfvyZEZAV0p6HTkZaDewtLexBz/uwbOSXfS2hDYAPf6DW15dBWIJt
-	 Vgj3SU/EsiegDufwyfM7U9qFCuzpBzRkoZ5L6YYYtrSwYnajtpFfzmgkhTOa/953gBQpf
-	 HOWUHw+AYs1SD+ZPvcX1/CplR9rSE1YcTFFJuH/AyuCoTkOk+kXAthTYBA53WCS7DIg==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id fBuT2t009kHh; Fri, 25 Dec 2026 14:30:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5A7A3605D6
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798209046;
+	b=L2+buclIpj7CEY/+KZaZwLnWDQZl75RxBVjqnFMWLIIA86bRPQkEdLWOJLI0XsHei7/R
+	 jOG86Mulz7z3lkysgJVlDfi17AFfrPZz9Gr1ZZ5TzK5ROWFGoT4CvFlRDTRziYVjwg1v6
+	 qfm+l0cjiLU1yMnJltyZQTdCYTtjqzmTjgxEc0MX+yjwaHcNYK+sZc/RfYVpoBVBCnpJk
+	 9cS8wgAXs8vw+ygym2Hfia4PCJuZyBzenWDALXFtqEnqyZcZybQbtKK7Oktty2lsUG0xl
+	 gKriqXrOn5P+7/ZSya9L3YL5h5dPT+BexIy0u1OKA3K+utcd2ZoZSon/ehPxgbbs5hw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798208898;
+	c=relaxed/relaxed; t=1798209046;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=hubxoHysqpLmyQk0ap4rRfz4gsDH+gzK0fVxTvdSxME=;
-	b=mb9I9TfehpHHtS7gUxYilBklmz/i7vOFalJI5mNO1xH5vZ7HwU05Sqwa5akNIl3HaF1w
-	 x7X6XWirWpc9ZK2/JyBCL6VU2MLH1blysJ1yO6+fAC80QRT2ruOw4+pTJK2zXHt16kegb
-	 X2haIzYREdbC1I3NjUOZJJVkPxy3EC/6blGw3iVir13HNAx0DJ0b+FOTdSTvOA3pYWSqS
-	 nv3ha9JOECZy/0zdUtya31fE/J3y91kwS3AjYqdVwNN4xVWHFLsO11dhu/OYBFTNhl2MA
-	 JYoLq0exillvQogp6hTdiOuAd1xWsVhpxulMCMsOviCiTQQ4Weu5rgse/MrQFDYiH5g==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=NeXfbYJCdAzuygegEtbeRoeXCH+IH5ETS9ItZNDDg0E=;
+	b=giR/zTHEkNoEqeMm29Xihlyd1vaXdlunDNB2JN1MRCankjDdF9sw1aWoikMqY5h8LWqo
+	 gv+zIz0VUVVoaUGbhX5GF8LRs4BBKzKdBpWgC7EOzN7anIml/qvLzN//QGBv3f3qJIzNJ
+	 VpqkpuPSiufOHMHrQPpaM9zj29HinxcitslV2A/EXmNMqIwcu5zbqd+7/WxLRSwXKglgM
+	 UX4e5semzRAF8unhcB1938thqOgsYKa2uavV95qtnSbhZxVv3sJYzjhzOkAWVtkwjIGF+
+	 aP/+/z051fkBdlpzoYuBF1HuMMTs2SjC/NVkLj46jCTq1WFNH3SGUoajdU+bg+NY6Cw==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798208898;
-	bh=hubxoHysqpLmyQk0ap4rRfz4gsDH+gzK0fVxTvdSxME=;
+	d=lists.u-boot-project.org; s=default; t=1798209046;
+	bh=NeXfbYJCdAzuygegEtbeRoeXCH+IH5ETS9ItZNDDg0E=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=xMBqP6jOYPHzxkb+mi+8ytedR3azH1w01jOhxYtNyTZ1nkmd3sUdws5YsW4btE37m
-	 DO2ovFEPaO+gxnwBU2MvpGWy1BdBcDAb6JFOl+k4FHk2zwxLs5k34gbmMHNdkOBEmY
-	 OJXOKRP05ZTnhH6AL61FhHGNkyNYz+81+aPwPKemfoWtUAq8mg7f7wBPgHebGHjlRZ
-	 o0NkCrcR7iRf+Kc/oS1aqsqVfVMuTtEysR/UO/Ra2F5IWOfLkCEw+xexIFgNIR1yp+
-	 cMe6PprhQY57fWLLLvp7w9AXCR+H2bVK1K6w4pTzouBQmIbqr5xIl8C9KmBPdHExL0
-	 vwM9CAHbaDp0A==
+	b=cfKhBXWiNqO5bArFqvOWrVHWmn3oNA9lIRffxEoEtaFf5oFf8X0su4Qncrzn4dYO8
+	 lM/opTJx3xk1VlLH4c1v57ideUmRb4M13ERnXxSqvydmCCS+ZZKi/EUbXk/K11NAdT
+	 Aiz51U03RV0kVX7qz4OBkq9rRGdHq7MfhsuiN4OyZCgnQs/+e+8+Ep7BhJ4HHbmmlW
+	 aUnwQpZEVn9zr6J52DrplAoRGF1FHIqf6npD0SPCkbOsnn7XftJOCbJBoaXDCnDhdK
+	 Wtsj7m9MHEi3G97422HdpM+dUC4thmk4CpKIAWi1vptnfUq29BbqZOVenBVvzxUXVo
+	 zwLIBrum1J9SQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4B196403F5;
-	Fri, 25 Dec 2026 14:28:18 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 0631D345
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 14:28:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5A7A3605D6;
+	Fri, 25 Dec 2026 14:30:46 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id BAA1D2F5
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 06:09:45 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id E0230400E0
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 14:28:16 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id B7A8A40AA6
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 06:09:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id t0yfm8SHJGUQ for <u-boot@lists.u-boot-project.org>;
- Fri, 25 Dec 2026 14:28:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org E5F2C40079
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org; envelope-from=ehristev@kernel.org;
- receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
- header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=bjUWHpyR
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id E5F2C40079
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 14:28:15 +0000 (UTC)
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id AA66840260;
- Fri, 25 Dec 2026 14:28:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 753601F000DA;
- Fri, 25 Dec 2026 14:28:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798208894;
- bh=hubxoHysqpLmyQk0ap4rRfz4gsDH+gzK0fVxTvdSxME=;
- h=Date:Subject:To:Cc:References:From:In-Reply-To;
- b=bjUWHpyRfPm/Hw2J0AU0GGl/txfvRPA59EBdrrOl/W3YByFQBlFx79j/OZg062OBd
- 57ntT0MQNkOcozrmJ9kqjdlc1XzO94pqoaZ3draVHHPYPwcD0dM/HRC4q88FC1Sb/F
- 6QubNasGhViVJK6/FGVXbOHSE4IrqonI3BRS1hO44ZGC+TAbawDCCbDDW2vhcm9sGY
- BO4Xm1hlBfhOFBwa85DJvndTTbv/l+kdEyOUG1al7f/fjJ8Tzg+uS3neFT5zbU6ON2
- c7sYDoWDddnRCbV3ZnAyeWrpbS71twVJPrIj3H2qZa2dQr70of45P6zlnBHzM047vD
- TI64EuwQN5m/w==
-Message-ID: <c592bdd9-860a-4949-983e-583febe2e67c@kernel.org>
-Date: Fri, 25 Dec 2026 16:27:53 +0200
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vT-b_5unqXGb for <u-boot@lists.u-boot-project.org>;
+ Fri, 25 Dec 2026 06:09:45 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org B2C9040743
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::b132"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::b132; helo=mail-yx1-xb132.google.com;
+ envelope-from=guptarud@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp4.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=IPvoexTZ
+Received: from mail-yx1-xb132.google.com (mail-yx1-xb132.google.com
+ [IPv6:2607:f8b0:4864:20::b132])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id B2C9040743
+ for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 06:09:43 +0000 (UTC)
+Received: by mail-yx1-xb132.google.com with SMTP id
+ 956f58d0204a3-681d7999c8aso2554106d50.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 24 Dec 2026 22:09:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=gmail.com; s=20260707; t=1798178982; x=1798783782;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=NeXfbYJCdAzuygegEtbeRoeXCH+IH5ETS9ItZNDDg0E=;
+ b=IPvoexTZYCODi84+MFfy+IMhCvxhaGW44jGDs1Wb++08rDAltpNLvHOiAlNd3Ugg5m
+ quW1FRS16J9Yt6v0UvjR3igVfu1QRP6+bm9kMtna74oBsK9ZxqxOeV2QRaW+bG/F3spn
+ RhNJjX2pCc7yB/CjQ3O+zqMAYIKMzxoIkcXKZlQITLWF4Sj8os1gU6+Tw65vl61BOK5Y
+ WzS0XbY+1fj85n4idMqGDU7rIYmSreo694esC6apxThXCyIBpbVY20EH7PR8Wlpcu0ck
+ R3nfYhAcfKkY0ApCTiqbHAZSq/M2udjRbMX5PnITKIGVipOjscZNok6AkyBVmFuASJ8o
+ RYrg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798178982; x=1798783782;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=NeXfbYJCdAzuygegEtbeRoeXCH+IH5ETS9ItZNDDg0E=;
+ b=gahIBGzw2zpznS/7vFngayxkhBbotAZREP+V+/UN94DYgFLZIO6MwUPWejdfOMoMr+
+ hcs/S4Q2aJocmyQJoyXwju3mUnSEymRsFlovBPzUBMM4I+3CgYvDmeUodxq2151o/UjQ
+ LSIk8T3ZCdOv3SAXiliPOn9BzxS1OkGOJOcY41D4sAIR9g5UIFBLJ1PHvPZu9z0Vtecw
+ hxKJFXvCznTF4M2ejhhDge4ileA3/QFnrdWxIOq/9rw1ouAfj0sKw60u/kg6Qr7fV2MV
+ Q08mGD9Hr4znbRQ05LpD1r1LQc5ClXqhOYpI4YucbYK830lSzf3CJWrBwzyZhujWbs5m
+ wzIw==
+X-Forwarded-Encrypted: i=1;
+ AL+hErG5sIThYhrmJdDezLiMUkkQRdkkfsO7yz9GibIQuQsTXJwPga+5bbmCZyYHLX4e7ycrozojn+c=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uERPvBzax/xnIaKpd7kP9ciTJz44vl1xAx5zO8oleN62c/7k+2l
+ Cq0YGq/GG5qeobL+z68Dyop/pKwO6zBvC81nMyhsqxjpl623WiO0cl4l
+X-Gm-Gg: AZFdTZdo1lIb2aVRKZZ0WanoGUTQxJyNM5RAejqjjSmg0xZI4gXULVJFQUe1tJqBHLb
+ eWn4mJSUCO6RsQAocFhp4jpdRUsm4SZbDr+v43laNP2HyVg+knTkhehL26HGE/NuUf6ERVUfLZI
+ Ap2qVW8Vo4Xf7FhI8kM7d/ctEPyUny0YC5vX4+P1YNmFfHfbQzY6Dt8xVuwC3g3NIjkG5+9IA/Q
+ ojBlXBSUU3a5imZabLkRb4kOMMbmjWvstk3maobnTqUNXvkViEgEHybmf+s6JMD6vdirg3tcqTJ
+ mCShMLu53+LgExq8R/qIrzJa6LGk6XaSgnyWpdU9AExAk1RHnxkWrcGZ39m0wf9UytXjCBk9MEs
+ ulQCNH3x3jA21h6+eF34hqWqh3o0FOB4iTJEJS1v0IJqMQmfe7dvmNkW+SHCDy6Dd9eBfrowxKo
+ VFjFumFWdFPZzOl8VgqNAKtrUQfBgi3OPJpyOJjOQFgYIDI4Orz2Kxo/tQpvfZhulVBmwIT/2Jt
+ EmNH7MZJp9SHbGYJeKEgFBhS6FWEqraYAlOzfXOBnVrmYQlA4ke7P1R0LgWnsDbV5JXWMrGHa7M
+ qDmCqb+i/TbmKAP/m9pxn/s3QuZ3bvGUOFcvWcV7DTbZa1/7KVVlklXn+dK8PeiSu+XMBUUtff2
+ gQRP+9tLdP04S7dAWQDj+BUUn0u5J
+X-Received: by 2002:a05:690e:4187:b0:681:f9b0:30b5 with SMTP id
+ 956f58d0204a3-6820ebe6412mr2288047d50.138.1798178982316; 
+ Thu, 24 Dec 2026 22:09:42 -0800 (PST)
+Received: from [192.168.68.59] (104-12-136-65.lightspeed.irvnca.sbcglobal.net.
+ [104.12.136.65]) by smtp.gmail.com with ESMTPSA id
+ 956f58d0204a3-681ee1bb648sm7129161d50.12.2026.12.24.22.09.41
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Thu, 24 Dec 2026 22:09:42 -0800 (PST)
+Message-ID: <0c47e0eb-528c-4874-a4c1-79bb6c6f11dd@gmail.com>
+Date: Thu, 24 Dec 2026 22:09:40 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 12/13] ARM: add Microchip LAN969x support
-To: Robert Marko <robert.marko@sartura.hr>, trini@konsulko.com,
- ilias.apalodimas@linaro.org, lukma@nabladev.com, hs@nabladev.com,
- peng.fan@nxp.com, jh80.chung@samsung.com, tanmay.kathpalia@altera.com,
- marek.vasut+usb@mailbox.org, u-boot@lists.u-boot-project.org,
- claudiu.beznea@tuxon.dev
-Cc: luka.perkov@sartura.hr
-References: <20261224121002.254921-1-robert.marko@sartura.hr>
- <20261224121002.254921-13-robert.marko@sartura.hr>
-From: Eugen Hristev <ehristev@kernel.org>
+Subject: Re: [PATCH v2 0/9] pinephone-pro-rk3399: enable display and USB gadget
+To: Petr Hodina <petr.hodina@protonmail.com>, u-boot@lists.u-boot-project.org
+Cc: Peter Robinson <pbrobinson@gmail.com>, David Heidelberg <david@ixit.cz>,
+ Ondrej Jirman <megi@xff.cz>, Tom Rini <trini@konsulko.com>,
+ Simon Glass <sjg@chromium.org>, Philipp Tomsich <philipp.tomsich@vrull.eu>,
+ Kever Yang <kever.yang@rock-chips.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Lukasz Majewski <lukma@denx.de>, Anatolij Gustschin <ag.dev.uboot@gmail.com>
+References: <20261011-b4-pinephone-pro-defconfig-v2-0-6b7be35fbee7@protonmail.com>
 Content-Language: en-US
-In-Reply-To: <20261224121002.254921-13-robert.marko@sartura.hr>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Rudraksha Gupta <guptarud@gmail.com>
+In-Reply-To: <20261011-b4-pinephone-pro-defconfig-v2-0-6b7be35fbee7@protonmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Mailman-Approved-At: Fri, 25 Dec 2026 14:30:44 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -124,360 +164,46 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/24/26 14:08, Robert Marko wrote:
-> Add the ARM64 machine support and configuration header for the
-> Cortex-A53 based LAN969x switch SoCs. Enable TF-A boot support and
-> imply OF_UPSTREAM to use the upstream device tree by default.
-> 
-> Provide an empty mach/clk.h for shared Atmel drivers that use the
-> generic clock API on LAN969x.
-> 
-> Signed-off-by: Robert Marko <robert.marko@sartura.hr>
-> ---
-> 
-> Changes in v3:
-> - Capitalize ARM in the subject and keep this patch focused on SoC
->   support. Move board code, DT includes and defconfig to patch 13.
-> - Add an empty mach/clk.h for shared Atmel drivers in place of
->   the v2 SDHCI and I2C conditional include patches.
-> - Expand Kconfig help and clean up declarations and SPDX tags.
-> 
-> Changes in v2:
-> - Make ARCH_MICROCHIPSW selectable now that there is a LAN969x target.
-> 
->  arch/arm/Kconfig                             |   2 +
->  arch/arm/Makefile                            |   1 +
->  arch/arm/mach-microchipsw/Kconfig            |  28 ++++
->  arch/arm/mach-microchipsw/Makefile           |   3 +
->  arch/arm/mach-microchipsw/include/mach/clk.h |   0
->  arch/arm/mach-microchipsw/include/mach/soc.h |  28 ++++
->  arch/arm/mach-microchipsw/lan969x/Makefile   |   3 +
->  arch/arm/mach-microchipsw/lan969x/soc.c      | 138 +++++++++++++++++++
->  include/configs/lan969x.h                    |  35 +++++
->  9 files changed, 238 insertions(+)
->  create mode 100644 arch/arm/mach-microchipsw/Kconfig
->  create mode 100644 arch/arm/mach-microchipsw/Makefile
->  create mode 100644 arch/arm/mach-microchipsw/include/mach/clk.h
->  create mode 100644 arch/arm/mach-microchipsw/include/mach/soc.h
->  create mode 100644 arch/arm/mach-microchipsw/lan969x/Makefile
->  create mode 100644 arch/arm/mach-microchipsw/lan969x/soc.c
->  create mode 100644 include/configs/lan969x.h
-> 
-> diff --git a/arch/arm/Kconfig b/arch/arm/Kconfig
-> index 1c3d67fccad..d5616bf2987 100644
-> --- a/arch/arm/Kconfig
-> +++ b/arch/arm/Kconfig
-> @@ -2480,6 +2480,8 @@ source "arch/arm/mach-nexell/Kconfig"
->  
->  source "arch/arm/mach-npcm/Kconfig"
->  
-> +source "arch/arm/mach-microchipsw/Kconfig"
-> +
->  source "board/armltd/total_compute/Kconfig"
->  source "board/armltd/corstone1000/Kconfig"
->  source "board/bosch/shc/Kconfig"
-> diff --git a/arch/arm/Makefile b/arch/arm/Makefile
-> index de975fc9368..b5439c64f89 100644
-> --- a/arch/arm/Makefile
-> +++ b/arch/arm/Makefile
-> @@ -72,6 +72,7 @@ machine-$(CONFIG_ARCH_KIRKWOOD)		+= kirkwood
->  machine-$(CONFIG_ARCH_LPC32XX)		+= lpc32xx
->  machine-$(CONFIG_ARCH_MEDIATEK)		+= mediatek
->  machine-$(CONFIG_ARCH_MESON)		+= meson
-> +machine-$(CONFIG_ARCH_MICROCHIPSW)	+= microchipsw
->  machine-$(CONFIG_ARCH_MMP)		+= mmp
->  machine-$(CONFIG_ARCH_MVEBU)		+= mvebu
->  machine-$(CONFIG_ARCH_NEXELL)		+= nexell
-> diff --git a/arch/arm/mach-microchipsw/Kconfig b/arch/arm/mach-microchipsw/Kconfig
-> new file mode 100644
-> index 00000000000..c759b0cbd7c
-> --- /dev/null
-> +++ b/arch/arm/mach-microchipsw/Kconfig
-> @@ -0,0 +1,28 @@
-> +if ARCH_MICROCHIPSW
-> +
-> +config SYS_SOC
-> +	default "microchipsw"
-> +
-> +config SYS_VENDOR
-> +	default "microchip"
-> +
-> +choice
-> +	prompt "Microchip switch SoC select"
-> +	help
-> +	  Select the Microchip Ethernet switch SoC family supported by
-> +	  this U-Boot build.
-> +
-> +config TARGET_LAN969X
-> +	bool "Microchip LAN969x SoC"
-> +	select ARM64
-> +	select ARCH_SUPPORT_TFABOOT
-> +	select DM_SERIAL
-> +	select DM_GPIO
-> +	imply OF_UPSTREAM
-> +	help
-> +	  Enable support for the Cortex-A53 based Microchip LAN969x
-> +	  switch SoCs.
-> +
-> +endchoice
-> +
-> +endif
-> diff --git a/arch/arm/mach-microchipsw/Makefile b/arch/arm/mach-microchipsw/Makefile
-> new file mode 100644
-> index 00000000000..39eca321705
-> --- /dev/null
-> +++ b/arch/arm/mach-microchipsw/Makefile
-> @@ -0,0 +1,3 @@
-> +# SPDX-License-Identifier: GPL-2.0+
-> +
-> +obj-$(CONFIG_TARGET_LAN969X) += lan969x/
-> diff --git a/arch/arm/mach-microchipsw/include/mach/clk.h b/arch/arm/mach-microchipsw/include/mach/clk.h
-> new file mode 100644
+On 10/11/26 12:35, Petr Hodina wrote:
+> Enable the MIPI-DSI panel and the USB gadget stack on the Pinephone
+> Pro. Additionaly enable the buttons, DFU, mass storage and watchdog
+> bits needed to drive it without a serial console. The volume keys depend on the
+> separate "button: adc: implement get_code()" patch series. See:
+>
+> https://lore.kernel.org/all/20261010-b4-button-adc-get-code-v1-1-843d04f5dfd5@protonmail.com/T/#t
+>
+> The DSI/VOP display and the USB peripheral DTS are based on Ondrej
+> Jirman's tree. Tested on a Pinephone Pro.
+>
+> See https://download.ixit.cz/ppro.jpeg
+>
+> For convenience the DFU targets the spinor so the initial sequence to
+> flash the firmware needs to be done just once.
+>
+> '''
+> rkdeveloptool db rk3399_loader_spinor_v1.15.114.bin
+> rkdeveloptool wl 0 u-boot-rockchip-spi.bin
+> rkdeveloptool rd
+> '''
+
+Hi Petr,
 
 
-I would add here the ifdef guards for the header, and a comment saying
-that it is intended as empty for now, because specific mach drivers
-include 'clk.h'
+Sorry, I only just saw your series after I sent mine [1].  Will you 
+continue this series?
+
+[1] https://lore.kernel.org/u-boot/20261211-ppp-v1-0-5752d3cc0ed1@gmail.com/
 
 
-> index 00000000000..e69de29bb2d
-> diff --git a/arch/arm/mach-microchipsw/include/mach/soc.h b/arch/arm/mach-microchipsw/include/mach/soc.h
-> new file mode 100644
-> index 00000000000..8ea55a75032
-> --- /dev/null
-> +++ b/arch/arm/mach-microchipsw/include/mach/soc.h
-> @@ -0,0 +1,28 @@
-> +/* SPDX-License-Identifier: BSD-3-Clause */
-> +/*
-> + * Copyright (C) 2023 Microchip Technology Inc. and its subsidiaries.
-> + */
-> +
-> +#ifndef _MICROCHIPSW_SOC_H_
-> +#define _MICROCHIPSW_SOC_H_
-> +
-> +#if defined(CONFIG_TARGET_LAN969X)
-> +#include <asm/types.h>
-> +
-> +enum lan969x_boot_source {
-> +	BOOT_SOURCE_EMMC = 0,
-> +	BOOT_SOURCE_QSPI,
-> +	BOOT_SOURCE_SDMMC,
-> +	BOOT_SOURCE_NONE
-> +};
-> +
-> +phys_size_t tfa_get_dram_size(void);
-> +
-> +enum lan969x_boot_source tfa_get_boot_source(void);
-> +
-> +int tfa_get_board_number(void);
-> +
-> +phys_size_t tfa_get_sram_info(int ix, phys_addr_t *start);
-> +
-> +#endif /* CONFIG_TARGET_LAN969X */
-> +#endif /* _LAN969X_SOC_H_ */
-> diff --git a/arch/arm/mach-microchipsw/lan969x/Makefile b/arch/arm/mach-microchipsw/lan969x/Makefile
-> new file mode 100644
-> index 00000000000..efa5153a3b7
-> --- /dev/null
-> +++ b/arch/arm/mach-microchipsw/lan969x/Makefile
-> @@ -0,0 +1,3 @@
-> +# SPDX-License-Identifier: GPL-2.0+
-> +
-> +obj-y = soc.o
-> diff --git a/arch/arm/mach-microchipsw/lan969x/soc.c b/arch/arm/mach-microchipsw/lan969x/soc.c
-> new file mode 100644
-> index 00000000000..48451f45785
-> --- /dev/null
-> +++ b/arch/arm/mach-microchipsw/lan969x/soc.c
-> @@ -0,0 +1,138 @@
-> +// SPDX-License-Identifier: GPL-2.0+
-> +
-> +#include <asm/io.h>
-> +#include <dm/uclass.h>
-> +#include <linux/arm-smccc.h>
-> +#include <linux/bitfield.h>
-> +
-> +#include <asm/arch/soc.h>
-> +
-> +#define CPU_RESET_PROT_STAT	0xe00c0088
-> +#define SYS_RST_PROT_VCORE_M	BIT(5)
-> +
-> +#define GCB_CHIP_ID		0xe2010000
-> +#define PART_ID_M		GENMASK(27, 12)
-> +
-> +#define GCB_SOFT_RST		0xe201000c
-> +#define CHIP_SOFT_RST_M		BIT(0)
-> +
-> +#define SIP_SVC_UID		0x8200ff01
-> +#define SIP_SVC_VERSION		0x8200ff02
-> +#define SIP_SVC_GET_BOOTSRC	0x8200ff09
-> +#define SIP_SVC_GET_DDR_SIZE	0x8200ff0a
-> +#define SIP_SVC_GET_BOARD_NO	0x8200ff0b
-> +#define SIP_SVC_SRAM_INFO	0x8200ff0d
-> +
-> +enum lan969x_part_id {
-> +	LAN9691VAO = 0x9691,  /* lan969x-40-VAO */
-> +	LAN9692VAO = 0x9692,  /* lan969x-65-VAO */
-> +	LAN9693VAO = 0x9693,  /* lan969x-100-VAO */
-> +	LAN9694	   = 0x9694,  /* lan969x-40 */
-> +	LAN9694TSN = 0x9695,  /* lan969x-40-TSN */
-> +	LAN9694RED = 0x969A,  /* lan969x-40-RED */
-> +	LAN9696    = 0x9696,  /* lan969x-60 */
-> +	LAN9696TSN = 0x9697,  /* lan969x-60-TSN */
-> +	LAN9696RED = 0x969B,  /* lan969x-60-RED */
-> +	LAN9698    = 0x9698,  /* lan969x-100 */
-> +	LAN9698TSN = 0x9699,  /* lan969x-100-TSN */
-> +	LAN9698RED = 0x969C,  /* lan969x-100-RED */
-> +};
-> +
-> +enum lan969x_boot_source tfa_get_boot_source(void)
-> +{
-> +	struct arm_smccc_res res;
-> +
-> +	arm_smccc_smc(SIP_SVC_GET_BOOTSRC, -1, 0, 0, 0, 0, 0, 0, &res);
-> +	if (res.a0)
-> +		return BOOT_SOURCE_NONE;
-> +
-> +	return (enum lan969x_boot_source)res.a1;
-> +}
-> +
-> +phys_size_t tfa_get_dram_size(void)
-> +{
-> +	struct arm_smccc_res res;
-> +
-> +	arm_smccc_smc(SIP_SVC_GET_DDR_SIZE, -1, 0, 0, 0, 0, 0, 0, &res);
-> +	if (res.a0)
-> +		return 0;
-> +
-> +	return res.a1;
-> +}
-> +
-> +int tfa_get_board_number(void)
-> +{
-> +	struct arm_smccc_res res;
-> +
-> +	arm_smccc_smc(SIP_SVC_GET_BOARD_NO, -1, 0, 0, 0, 0, 0, 0, &res);
-> +	if (res.a0)
-> +		return 0;
-> +
-> +	return res.a1;
-> +}
-> +
-> +phys_size_t tfa_get_sram_info(int ix, phys_addr_t *start)
-> +{
-> +	struct arm_smccc_res res;
-> +
-> +	arm_smccc_smc(SIP_SVC_VERSION, 0, 0, 0, 0, 0, 0, 0, &res);
-> +	if (res.a0 == 0 && res.a1 <= 1) {
-> +		/* SRAM info supported > 0.1 */
-> +		return 0;
-> +	}
-> +
-> +	arm_smccc_smc(SIP_SVC_SRAM_INFO, ix, 0, 0, 0, 0, 0, 0, &res);
-> +	if (res.a0) {
-> +		/* No SRAM segment 'ix' */
-> +		return 0;
-> +	}
-> +
-> +	/* Have SRAM segment */
-> +	*start = res.a1;
-> +	return res.a2;
-> +}
-> +
-> +__weak void reset_cpu(void)
-> +{
-> +	clrbits_le32(CPU_RESET_PROT_STAT, SYS_RST_PROT_VCORE_M);
-> +	setbits_le32(GCB_SOFT_RST, CHIP_SOFT_RST_M);
-> +}
-> +
-> +static char *part_id_string(u32 chip_id_reg)
+Thanks,
 
-const ?
-
-> +{
-> +	switch (FIELD_GET(PART_ID_M, chip_id_reg)) {
-> +	case LAN9691VAO:
-> +		return "LAN9691VAO";
-> +	case LAN9692VAO:
-> +		return "LAN9692VAO";
-> +	case LAN9693VAO:
-> +		return "LAN9693VAO";
-> +	case LAN9694:
-> +		return "LAN9694";
-> +	case LAN9694TSN:
-> +		return "LAN9694TSN";
-> +	case LAN9694RED:
-> +		return "LAN9694RED";
-> +	case LAN9696:
-> +		return "LAN9696";
-> +	case LAN9696TSN:
-> +		return "LAN9696TSN";
-> +	case LAN9696RED:
-> +		return "LAN9696RED";
-> +	case LAN9698:
-> +		return "LAN9698";
-> +	case LAN9698TSN:
-> +		return "LAN9698TSN";
-> +	case LAN9698RED:
-> +		return "LAN9698RED";
-> +	default:
-> +		return "Unknown ID";
-> +	}
-> +}
-> +
-> +int print_cpuinfo(void)
-> +{
-> +	printf("CPU:   %s\n", part_id_string(readl(GCB_CHIP_ID)));
-> +
-> +	return 0;
-> +}
-> diff --git a/include/configs/lan969x.h b/include/configs/lan969x.h
-> new file mode 100644
-> index 00000000000..f1cf0589045
-> --- /dev/null
-> +++ b/include/configs/lan969x.h
-> @@ -0,0 +1,35 @@
-> +/* SPDX-License-Identifier: BSD-3-Clause */
-> +/*
-> + * Copyright (C) 2022 Microchip Technology Inc. and its subsidiaries.
-> + */
-> +
-> +#ifndef __LAN969X_CONFIG_H
-> +#define __LAN969X_CONFIG_H
-> +
-> +#include <linux/sizes.h>
-> +
-> +/* LAN969X defines */
-> +#define LAN969X_QSPI0_MMAP      UL(0x20000000)
-> +#define LAN969X_QSPI0_RANGE     SZ_256M
-> +#define LAN969X_SRAM_BASE       UL(0x00100000)
-> +#define LAN969X_SRAM_SIZE       SZ_2M
-> +#define LAN969X_DDR_BASE        UL(0x60000000)
-> +#define LAN969X_DDR_SIZE_DEF    (SZ_1G - (SZ_1G / 8)) /* ECC enabled cost 1/8th capacity */
-> +#define LAN969X_DDR_SIZE_MAX    SZ_2G
-> +
-> +#define LAN969X_DEV_BASE	UL(0xE0000000)
-> +#define LAN969X_DEV_SIZE	UL(0x10000000)
-> +
-> +#define LAN969X_USB_BASE	0x300000
-> +#define LAN969X_USB_SIZE	0x80000
-> +
-> +#define PHYS_SDRAM_1		LAN969X_DDR_BASE
-> +#define PHYS_SDRAM_1_SIZE	LAN969X_DDR_SIZE_MAX /* Used for MMU table - only */
-> +
-> +#define CFG_SYS_SDRAM_BASE      LAN969X_DDR_BASE
-> +#define CFG_SYS_INIT_RAM_ADDR	(LAN969X_DDR_BASE + SZ_64M)
-> +#define CFG_SYS_INIT_RAM_SIZE	SZ_32K
-> +
-> +#define CFG_SYS_BOOTMAPSZ	SZ_64M	/* Initial map for Linux*/
-> +
-> +#endif	/* __LAN969X_CONFIG_H */
+Rudraksha
 
