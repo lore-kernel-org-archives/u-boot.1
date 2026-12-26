@@ -2,154 +2,114 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80733606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 00:32:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFE46606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 00:43:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=PW/+m3wf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ncxLCGtP
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XCdo6O5b;
+	dkim=pass (2048-bit key) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256 header.s=a1 header.b=Ptk2x+T3
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 4A83240B56;
-	Sat, 26 Dec 2026 00:32:03 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C22B640656;
+	Sat, 26 Dec 2026 00:43:09 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id l25kYcQNWj8y; Sat, 26 Dec 2026 00:32:02 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 8940440B45
+ id 9e6o1p74e3Gi; Sat, 26 Dec 2026 00:43:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 00CE8402D6
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798245122;
-	b=bfnss+p52WuJhuQQOhbo0y7SvRXsh+KBs4egR8Ac/6EvsyAykhPUj32b6rPzm32gsg49
-	 1MDjbLqq4vdMGdhbLTDiEO+2a1n1OjjpPG/kMb5TBIo0GL0gfM6A4Te/J5xAn0eKWrIER
-	 Pkx5rniFxoJ9V/f0zIA4akaX/2uZKghSmhermw4Zv4HuT4o1e8PiI0WIvtLuUQg6Z3ENa
-	 cuD0GlYHCanEwkrL2wdK59uWTVmFy25kiqucCxhFtegaPj2PXWE6/wzE0DHh8LpXicxj3
-	 1rCm/Kact/O796nLELhReBNw5cdAGwji1iUChrWCErkfsDbrrscxBueqD7d2f3D/Hpg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798245788;
+	b=VRCzpdQqgcAdSU0VwMUKaa6IG3+jYWEqNzANryXffKSTm7DPB0dKdyuvDh7CW8yIpjVm
+	 5tKu/qvsqRhvjIcpZ99gNTSfb7c0QOOM720gklt6zR2VP5siTD1746PhMD3Qvfi658IaT
+	 e9B2EYkXmz+jT3nm1pu/s8Z+LXGqIMXACLBGssHtQpYpRHfDPwhW2aG+ivb3NJfHJiJXx
+	 qxqhICd+UWMeFDqfgwYzlv3y92/A0DRghXyxZLrUEnAKKJ7b30BsRdfcIhdPVfO84mkkW
+	 GKQpysV5MXcL2Nmt+Izs7A7KwRRPrRSAmuLRWLl5Z4RSiGqfv3ShREtqgnjX6YHNV+w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798245122;
+	c=relaxed/relaxed; t=1798245788;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=HNeneImyRCJzlCttQmkacDMczdlGWUQ4HLd2vQIwo9I=;
-	b=fGFvukUbEsaaZoj43h/L1Zhrsjn956uYVc27eC9yeCEaUgkcJn8mUjYVfJqozrgjB6rk
-	 hU+dRuBdGbIhIg98rf3Fpt2VVI8u0hNNmCpuaT2Oazf8TfnM41kXuCAtUXMZchDU3JzQC
-	 /dQ1nVdrMLrmvdl4ikcWNsg6dCJOLmnwoa4OA5Nn9tv7d8ObXdEAjZPk111SKylL/7nwt
-	 8jiBm4jSHdO0vPMH/iRWpQT36Jl2G8Bs7FPE4xxQQRKQgIE/17sAmmKCc2r7DI7MSRfpi
-	 G/Af2MQFsnUDBRTWqMsdzq1/hd1vPvFzJJzgBarsVm9mduMA5aHwxOzv5kzMSL4ePyQ==
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-CMAE-Envelope:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=L+e9fjsQEROyXnrm47HY+b81xYEiBfAn1Pf++idCS0Y=;
+	b=F2kZqNKO98sBOuTnh8tLcpBT9fE4ZFb1KxZ3+eTzKupE/5cosSlreAllDePA0MrFmoTA
+	 RAAnLXeTvcUS7HyvjUnVShsJqULVxhZB06JpXKGmGkq1Op9mD8Rscr2PR/qtYJ0eWLU11
+	 LRjP43sia4i94Pi8z6fpurgSd880KZ06fS6xYrBb/xI953a1nNy2oZuA227SLtXixUC7P
+	 wbwn+wxJuQl94Yda3VtX6X5u76SUZvVd1pui9wdKLQ8KSbGAVHJXLyeolVHPuXBeIW7dH
+	 awaBvudccwvNQsP/s1JK7t+YHCW5aZYGI8HmZ2bmc7M27tEyXRYmCnp9c+dKLuV/SaQ==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798245122;
-	bh=HNeneImyRCJzlCttQmkacDMczdlGWUQ4HLd2vQIwo9I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=PW/+m3wfk345+VFmPmY70QNq7QjCn4PZOFMnaV+RBh1gyEBqgcD/CLjF3Fi1WtTVv
-	 H/LASkskiDyj4mVsDZRnnFoBWl9dKfOyi6HlRbqVWrvM3rNmjyT0i7ADYqFe1xRL2T
-	 OFWzCtXUcHRLRm1F8ZUALLwjk/8nYiLWf+AXiEYC6TCDdQz2m0WwoDdspURA8O4WVm
-	 p0GYyU7PxqiyTmcCZ5jCrAdSDZ2JoRbRcqJ/RDTwO3G8v0y/Dl9ibGBrOaG7pSG9h8
-	 +533A7MiLrkTUOO11UfnPpdrcrq6KAM9aEO7yZhJWsJlMhe9P0RAHzmiHTlqNFYjCS
-	 M+seuPIveITYg==
+	d=lists.u-boot-project.org; s=default; t=1798245788;
+	bh=L+e9fjsQEROyXnrm47HY+b81xYEiBfAn1Pf++idCS0Y=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=XCdo6O5bqZTnrh4lhA0vlfNiTcWIEjKZjlKut8anpbzphNjwmRW0fHY+Q04fWtuNG
+	 IFNV8TTVGQN3ogH6FEPoUBaH6pr9l0ChsTCjCk2YnnG+Em/PQi37mreAZozdtreufJ
+	 TakRF+3YzEVvODrAR0VmpbcpaHj9Tj1LjSXEnqrQpbWTA0qU/KRSdVxV789DLKbEvw
+	 p7VV34h5v2jPOtXgywLavwgpPf7CVil/BHBOxlvOEVu4MW6yRXl59o3TF8L+6TaHxT
+	 DrPDbXtNYHzOJntsWO23Z7Vpw67ml/CPKfScNGzAu6RL4y0s0Yq/wzNe52yV2QTHql
+	 SMOfwyD5O7FWQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 8940440B45;
-	Sat, 26 Dec 2026 00:32:01 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id DDEC7266
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:31:53 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 00CE8402D6;
+	Sat, 26 Dec 2026 00:43:08 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 0B182345
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:43:07 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id C44874009D
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:31:53 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id F092A60639
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:43:06 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ECko2TqGdwbA for <u-boot@lists.u-boot-project.org>;
- Sat, 26 Dec 2026 00:31:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 1460440042
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32a"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32a; helo=mail-ot1-x32a.google.com;
- envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=ncxLCGtP
-Received: from mail-ot1-x32a.google.com (mail-ot1-x32a.google.com
- [IPv6:2607:f8b0:4864:20::32a])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1460440042
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:31:52 +0000 (UTC)
-Received: by mail-ot1-x32a.google.com with SMTP id
- 46e09a7af769-866af72be6cso541099a34.1
- for <u-boot@lists.u-boot-project.org>; Fri, 25 Dec 2026 16:31:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798245112; x=1798849912;
- darn=lists.u-boot-project.org; 
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=HNeneImyRCJzlCttQmkacDMczdlGWUQ4HLd2vQIwo9I=;
- b=ncxLCGtPr/F55rFnrVWyMOIdV2F6IDAtiIyDICqemcTQq7QId1eNWBrJnbpO0Sk5yz
- bCvAhc0WOizfpr5I9EpqvaqQxLUNLZL3JQs+ZhOzuO4PFTN2b6xxnNWAau0oTxHcjBZ6
- lgc8IPEnC5geissFfdN9DyLoRavnNdDy6pxDFTKH8rjByZvkMUKAJl29BP3tUk4ztMIu
- um80XkDzhOSyPdtZgNEowK3MEh1BMp8AmpdXgAe49oDa7GD8gk4+Lg6KtcIb56ptaoE4
- +19KvUnBOeVs8enYVNlQKvuSLozgn3BvW+ZzIojo/tyz0eBmh4bOPpEmDpQ7Y5yWxt71
- +57g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798245112; x=1798849912;
- h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
- :content-type:mime-version:subject:date:from:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=HNeneImyRCJzlCttQmkacDMczdlGWUQ4HLd2vQIwo9I=;
- b=M6/dxzc7f1kSTnYf+fCNAyEuf5unWpYQsqGhGusPsGh4pvdqI4e+KHb0JA/0c/wMKy
- OG4kjoM83yvlAGVZAsEgoHn4su6vyBfUhYG2H8SdQ6v5d0TYgOYJdUpcUPCBBwl8FVDu
- ND1hUZg2ose0jDR1ayVm5eie1D6t0fMcOeeed54Z3iqaTQsk+9rZWeUbJrZZkhIBVats
- GaK/mVWgzO+CK7EA1dRAvc+93d/0myN8KIo3zKP0cOq9+XL1CbTeUwGxr6qsRn5Y6P/e
- MTB9si7WjQAS7AuVDzI1s3eN4pn1+dQmTAu74Tfm9PaUp67KjrlyqqXUELMEUhUUpyKq
- 0cvg==
-X-Gm-Message-State: AB4q+uEmVOrlt1I4dJ9bHlHxX0CdtrOhrvBYGsTR6FpiUNJl9dlphItx
- YHK4nMm6JZREYla7BJhY1Rc4cBL3Tu80xnmwIFh9CX865A6b5a0GMIVr
-X-Gm-Gg: AZFdTZfEsoxfxCWz04TcK/s2U883owbvlNsMbbiXn26nbcrE+wZgxGzojqPywB2kaCu
- Z0jCyt2wpY2PaYISqKeVBYFzsLwEAtYAycPqXd0wD1ejTUAZuKFEMIkN5T1kGzqty67WPyzvmv1
- 7EjH8T798xXtPY0wjVXKUDSpSFXzSoKurPAZsaFejQ+XqUHYel1x+zk9x0wd4xmC/AB9uPo8nwG
- TwOft5gtuyonGd5Ca7zs1D7Zxj++aCOW/qRR3Z9AK3GsRpJHSPVD/vnyobpuxh7ukOckLSEYSvM
- /wSEFhcQhiso2L8f2jya+PtKVKQiQGmqxisLLlWcoIwY+rRYS6lLxPBaci/M9XVv6iO3Nn7JZFW
- jZ7QxSn49Bot+2jKu8ZUne4xms3fDv6sGUSAB/u7xZvEgRpyrZJVJjQjMOutLtYBmpX2B/8V19R
- aLat/IkDnlGz8chaJ10LG96z1L4vf5rtFDx7leMys0l/3LQR3rc8af8oyh04Xai771CadwsuMlu
- e9DI2OMhu7CQBO+OJ1Dk8IZclxd478E14fILqirB9DBehv+CLbSaOx4HDYmx29fX+LIThtGerYm
- uimXbbkNj55TbHx0E5D6/VW2ublpvcOR9/0bWqOAEX+spHsInMZtfx78ltODWU9MgwnO+WlzEV7
- AkarrKW4HsYZjiB+y4TjSgBqT5CH+t5DNjZIakkXMrK+h3E31CWpJtff9yHrA5Q/iA6uWuOrDN0
- LdxKAE3xupDDI6aZ9yh2MN6F0TuNR20BiAfBMZ/Rbw1o9sGkXhf4XZp87pfg1N96iGQ74HO9WN9
- eaK
-X-Received: by 2002:a05:6820:83cc:10b0:725:34f5:39ba with SMTP id
- 006d021491bc7-73ac43d898amr6649399eaf.20.1798245111712; 
- Fri, 25 Dec 2026 16:31:51 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
- by smtp.gmail.com with ESMTPSA id
- 006d021491bc7-72e60e175bbsm15711805eaf.2.2026.12.25.16.31.50
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Fri, 25 Dec 2026 16:31:51 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 25 Dec 2026 17:31:40 -0700
-Subject: [PATCH 5/5] test: dm: check lwIP boot progress across DHCP
- handoffs
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id wi7oj543SNzz for <u-boot@lists.u-boot-project.org>;
+ Sat, 26 Dec 2026 00:43:05 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 6C8B16062C
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=62.149.155.133
+X-Greylist: delayed 63 seconds by postgrey-1.37 at util1.osuosl.org;
+ Sat, 26 Dec 2026 00:43:04 UTC
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+ header.from=benettiengineering.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=aruba.it header.i=@aruba.it header.a=rsa-sha256
+ header.s=a1 header.b=Ptk2x+T3
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=62.149.155.133;
+ helo=smtpdh18-2.aruba.it; envelope-from=giulio.benetti@benettiengineering.com;
+ receiver=<UNKNOWN> 
+Received: from smtpdh18-2.aruba.it (smtpdh18-2.aruba.it [62.149.155.133])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6C8B16062C
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 00:43:03 +0000 (UTC)
+Received: from localhost.localdomain ([87.2.175.133])
+ by Aruba SMTP with ESMTPSA
+ id hFrBxzvD8FYYXhFrBxQnx2; Sat, 26 Dec 2026 01:41:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=aruba.it; s=a1;
+ t=1798245718; bh=oi4+aRmQ6n04mxIAiv5PooaJnoplTatPLCVu8WzEe2k=;
+ h=From:To:Subject:Date:MIME-Version;
+ b=Ptk2x+T3lISb4DmeT3Ek188W46fYqUXREsd5Bw+GPQGzeLj7If1rU8xjaFQyo2jrj
+ In0Beh48GpRf45z21Jw7fjSenrobuqdp73HfRms2UySGow/PTANXajbj7Y+px06Y9I
+ AeYG177P8+JYEVHoDi4+RMsxu8bFH6De9Yl7k/TUN2O6yG1koj8BdTPqiBkHS8/B+L
+ 7niRzcv6W+PY7C+zGOFPjGGd1OzZtSS5F8E6PJdivP3RdTvgv/ZguYllgficAm+9Rg
+ 6d97yD6ZWdfXWYTKRNUY7BsJDkeX0kODA4HI2VtES6vBRst3qFWToc1GonsWuOdFKY
+ /QaZ3fRiZej3A==
+From: Giulio Benetti <giulio.benetti@benettiengineering.com>
+To: u-boot@lists.u-boot-project.org
+Cc: Giulio Benetti <giulio.benetti@benettiengineering.com>,
+ Andre Przywara <andre.przywara@arm.com>,
+ Jaehoon Chung <jh80.chung@samsung.com>, Peng Fan <peng.fan@nxp.com>,
+ Tom Rini <trini@konsulko.com>
+Subject: [PATCH] power: axp: add AXP858 SPL support
+Date: Sat, 26 Dec 2026 01:41:57 +0100
+Message-ID: <20261226004157.160312-1-giulio.benetti@benettiengineering.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-submit-lwip-boot-progress-v1-v1-5-3dc5360e24a4@gmail.com>
-References: <20261225-submit-lwip-boot-progress-v1-v1-0-3dc5360e24a4@gmail.com>
-In-Reply-To: <20261225-submit-lwip-boot-progress-v1-v1-0-3dc5360e24a4@gmail.com>
-To: Jerome Forissier <jerome.forissier@arm.com>
-Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>, 
- Igor Velkov <iav@iav.lv>, Heinrich Schuchardt <xypron.glpk@gmx.de>, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfPHpUFmBshzApjD5mcmHPhYLNHOYLz1UhBxO5Spe22R1dzpTbliAYw/+eg8OAsVi8IYI+SHcsbVt5xt/r0Gpw6RQIb5vlk1M9BSZuLx52PV1VZpKes8h
+ n8yG3OFfgLxNCdhNMomdEti0Oyjy6uuw5Cq3aA+gfGEZcQXhI3+FOQJc5ftlFKtOGiibdh+4r3dMJ0WZ4M9KTgL4RLwNjVWnHCtQQ2BvGV1nXEolztMGrwWI
+ /jn1x1TbmTe0ETDYUyqaHiSO4QycyTZa6lPh8xOV8td+lI04k0WmtTld83sZ2c42SEIW94KeYSPNeWNLnkPqqtimD41MuFa5KyOy0xP+jMD76MPR132EloGh
+ NcH0jbClFIP19gGknSfhpGL2YaBj1CgGm/S8+aI4X2r+PkZYaN0/dQW/VOv13d1x8P0Kxuq1
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -159,130 +119,290 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.6 required=3.0 tests=BAYES_00,DKIMWL_WL_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Watch show_boot_progress() in the sandbox DHCP handoff test. Unlike
-the bootstage report, this callback sees duplicate notifications, so
-it can catch a nested transfer reporting success or failure before
-the command finishes.
+The AXP858, also sold as AXP853T, is used on T507 boards such as the
+Rongpin PRO-T507. It is reached on the R_I2C bus at address 0x36, like
+the AXP305 of other H616 boards, and its chip ID is 0x44 in register 3.
 
-Check the events for a successful retry, an exhausted retry budget
-and an address-only request following earlier file transfers.
+Several of its outputs that a T507 board needs are off at power-up, so
+the SPL has to switch them on:
+- DCDC4, VDD-GPU: without it the GPU cannot be used;
+- BLDO1, VCC-HDMI in Allwinner's T507 reference design;
+- BLDO4, CLDO2 and CLDO3, which in that design supply the PE, PG and
+  PI GPIO banks (VCC-PE, VCC-PG, VCC-PI).
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Add the AXP858 to the generic SPL driver, with its DCDC1-DCDC5,
+BLDO1-BLDO5 and CLDO1-CLDO3 registers taken from the datasheet, and let
+the SPL program DCDC4 (0.9V by default), BLDO1, BLDO4, CLDO2 and CLDO3.
+The other regulators keep their power-up settings.
+
+Signed-off-by: Giulio Benetti <giulio.benetti@benettiengineering.com>
 ---
- configs/sandbox64_lwip_defconfig |  1 +
- test/dm/lwip_dhcp.c              | 41 ++++++++++++++++++++++++++++++++++++++++
- 2 files changed, 42 insertions(+)
+AI assistance: I used Claude Code (Claude Opus 5.5) to write this patch
+from the AXP858 datasheet and Rongpin's SDK, and to draft the commit
+message. I reviewed the result and tested it on the Rongpin PRO-T507:
+the SPL switches on DCDC4, BLDO1, BLDO4, CLDO2 and CLDO3 and the board
+boots Linux. Build-tested on orangepi_zero2 (AXP305) and pine64_plus
+(AXP803) as well.
 
-diff --git a/configs/sandbox64_lwip_defconfig b/configs/sandbox64_lwip_defconfig
-index 0e92728533f..40839966a5f 100644
---- a/configs/sandbox64_lwip_defconfig
-+++ b/configs/sandbox64_lwip_defconfig
-@@ -1,5 +1,6 @@
- #include <configs/sandbox64_defconfig>
+ board/sunxi/board.c     |  9 +++++-
+ drivers/power/Kconfig   | 55 ++++++++++++++++++++++++++++++++++-
+ drivers/power/Makefile  |  1 +
+ drivers/power/axp_spl.c | 64 ++++++++++++++++++++++++++++++++++++-----
+ include/axp_pmic.h      |  2 ++
+ 5 files changed, 122 insertions(+), 9 deletions(-)
+
+diff --git a/board/sunxi/board.c b/board/sunxi/board.c
+index fb55dc7eb8b..900652d9cca 100644
+--- a/board/sunxi/board.c
++++ b/board/sunxi/board.c
+@@ -586,7 +586,7 @@ void sunxi_board_init(void)
+ 	defined CONFIG_AXP221_POWER || defined CONFIG_AXP305_POWER || \
+ 	defined CONFIG_AXP809_POWER || defined CONFIG_AXP818_POWER || \
+ 	defined CONFIG_AXP313_POWER || defined CONFIG_AXP717_POWER || \
+-	defined CONFIG_AXP803_POWER
++	defined CONFIG_AXP803_POWER || defined CONFIG_AXP858_POWER
+ 	power_failed = axp_init();
  
- CONFIG_SANDBOX=y
-+CONFIG_SHOW_BOOT_PROGRESS=y
+ 	if (IS_ENABLED(CONFIG_AXP_DISABLE_BOOT_ON_POWERON) && !power_failed) {
+@@ -648,6 +648,13 @@ void sunxi_board_init(void)
+ 	power_failed |= axp_set_fldo(3, CONFIG_AXP_FLDO3_VOLT);
+ #endif
  
- CONFIG_NET_LWIP=y
-diff --git a/test/dm/lwip_dhcp.c b/test/dm/lwip_dhcp.c
-index f6af57a3647..4f144f6c78c 100644
---- a/test/dm/lwip_dhcp.c
-+++ b/test/dm/lwip_dhcp.c
-@@ -1,6 +1,7 @@
- // SPDX-License-Identifier: GPL-2.0+
- /* Copyright 2026 James Hilliard <james.hilliard1@gmail.com> */
- 
-+#include <bootstage.h>
- #include <command.h>
- #include <dm.h>
- #include <env.h>
-@@ -36,8 +37,27 @@ struct dhcp_handoff_test {
- 	u32 tftp_server;
- 	u32 tftp_local;
- 	char filename[128];
-+	int progress[4];
-+	unsigned int progress_count;
- };
- 
-+static struct dhcp_handoff_test *handoff;
++#ifdef CONFIG_AXP858_POWER
++	power_failed |= axp_set_bldo(1, CONFIG_AXP_BLDO1_VOLT);
++	power_failed |= axp_set_bldo(4, CONFIG_AXP_BLDO4_VOLT);
++	power_failed |= axp_set_cldo(2, CONFIG_AXP_CLDO2_VOLT);
++	power_failed |= axp_set_cldo(3, CONFIG_AXP_CLDO3_VOLT);
++#endif
 +
-+/* bootstage.h defines the callback as a no-op macro when disabled. */
-+#ifndef show_boot_progress
-+/* The bootstage report keeps only the first occurrence of each ID. */
-+void show_boot_progress(int val)
-+{
-+	if (!handoff || abs(val) < BOOTSTAGE_ID_NET_START ||
-+	    abs(val) > BOOTSTAGE_ID_NET_DONE)
-+		return;
+ #if defined CONFIG_AXP809_POWER || defined CONFIG_AXP818_POWER
+ 	power_failed |= axp_set_sw(IS_ENABLED(CONFIG_AXP_SW_ON));
+ #endif
+diff --git a/drivers/power/Kconfig b/drivers/power/Kconfig
+index b3fd0232938..7a93c6e9c6b 100644
+--- a/drivers/power/Kconfig
++++ b/drivers/power/Kconfig
+@@ -111,6 +111,15 @@ config AXP313_POWER
+ 	  Select this to enable support for the AXP313 PMIC found on some
+ 	  H616 boards.
+ 
++config AXP858_POWER
++	bool "axp858 pmic support"
++	depends on MACH_SUN50I_H616
++	select AXP_PMIC_BUS
++	select CMD_POWEROFF
++	help
++	  Select this to enable support for the AXP858 PMIC, also sold as
++	  AXP853T, found on some H616 and T507 boards.
 +
-+	if (handoff->progress_count < ARRAY_SIZE(handoff->progress))
-+		handoff->progress[handoff->progress_count] = val;
-+	handoff->progress_count++;
-+}
-+#endif /* !defined(show_boot_progress) */
+ config AXP717_POWER
+ 	bool "axp717 pmic support"
+ 	select AXP_PMIC_BUS
+@@ -163,6 +172,7 @@ config AXP_I2C_ADDRESS
+ 	depends on ARCH_SUNXI && !SUNXI_NO_PMIC
+ 	default 0x36 if AXP305_POWER
+ 	default 0x36 if AXP313_POWER
++	default 0x36 if AXP858_POWER
+ 	default 0x36 if AXP318W_POWER
+ 	default 0x30 if AXP152_POWER
+ 	default 0x34
+@@ -233,12 +243,13 @@ config AXP_DCDC3_VOLT
+ 
+ config AXP_DCDC4_VOLT
+ 	int "axp pmic dcdc4 voltage"
+-	depends on AXP152_POWER || AXP221_POWER || AXP809_POWER || AXP305_POWER
++	depends on AXP152_POWER || AXP221_POWER || AXP809_POWER || AXP305_POWER || AXP858_POWER
+ 	default 1250 if AXP152_POWER
+ 	default 1200 if MACH_SUN6I
+ 	default 0 if MACH_SUN8I
+ 	default 900 if MACH_SUN9I
+ 	default 1500 if AXP305_POWER
++	default 900 if AXP858_POWER
+ 	help
+ 	  Set the voltage (mV) to program the axp pmic dcdc4 at, set to 0 to
+ 	  disable dcdc4.
+@@ -248,6 +259,8 @@ config AXP_DCDC4_VOLT
+ 	  On A80 boards dcdc4 powers VDD-SYS, HDMI, USB OTG and should be 0.9V.
+ 	  On A83T boards dcdc4 is used for VDD-GPU.
+ 	  On H616 boards dcdcd is used for VCC-DRAM.
++	  On boards with an axp858 (axp853t) dcdc4 is usually VDD-GPU, which is
++	  off at power-up, and should be 0.9V.
+ 
+ config AXP_DCDC5_VOLT
+ 	int "axp pmic dcdc5 voltage"
+@@ -449,6 +462,46 @@ config AXP_FLDO3_VOLT
+ 	  Set the voltage (mV) to program the axp pmic fldo3 at, set to 0 to
+ 	  disable fldo3.
+ 
++config AXP_BLDO1_VOLT
++	int "axp pmic bldo1 voltage"
++	depends on AXP858_POWER
++	default 0
++	help
++	  Set the voltage (mV) to program the axp pmic bldo1 at, set to 0 to
++	  disable bldo1.
++	  On T507 boards following the Allwinner reference design, bldo1 is
++	  VCC-HDMI and should be 1.8V.
 +
- static int dhcp_handoff_reply(struct udevice *dev, struct dhcp_msg *request)
++config AXP_BLDO4_VOLT
++	int "axp pmic bldo4 voltage"
++	depends on AXP858_POWER
++	default 0
++	help
++	  Set the voltage (mV) to program the axp pmic bldo4 at, set to 0 to
++	  disable bldo4.
++	  On T507 boards following the Allwinner reference design, bldo4 is
++	  VCC-PE, the supply of the PE GPIO bank, and is usually 1.8V.
++
++config AXP_CLDO2_VOLT
++	int "axp pmic cldo2 voltage"
++	depends on AXP858_POWER
++	default 0
++	help
++	  Set the voltage (mV) to program the axp pmic cldo2 at, set to 0 to
++	  disable cldo2.
++	  On T507 boards following the Allwinner reference design, cldo2 is
++	  VCC-PG, the supply of the PG GPIO bank (SDIO Wi-Fi, UART1).
++
++config AXP_CLDO3_VOLT
++	int "axp pmic cldo3 voltage"
++	depends on AXP858_POWER
++	default 0
++	help
++	  Set the voltage (mV) to program the axp pmic cldo3 at, set to 0 to
++	  disable cldo3.
++	  On T507 boards following the Allwinner reference design, cldo3 is
++	  VCC-PI, the supply of the PI GPIO bank (RGMII Ethernet).
++
+ config AXP_SW_ON
+ 	bool "axp pmic sw on"
+ 	depends on AXP809_POWER || AXP818_POWER
+diff --git a/drivers/power/Makefile b/drivers/power/Makefile
+index 1a54898c874..38e3e103bb0 100644
+--- a/drivers/power/Makefile
++++ b/drivers/power/Makefile
+@@ -16,6 +16,7 @@ obj-$(CONFIG_AXP305_POWER)	+= axp_spl.o
+ obj-$(CONFIG_AXP313_POWER)	+= axp_spl.o
+ obj-$(CONFIG_AXP318W_POWER)	+= axp_spl.o
+ obj-$(CONFIG_AXP717_POWER)	+= axp_spl.o
++obj-$(CONFIG_AXP858_POWER)	+= axp_spl.o
+ obj-$(CONFIG_AXP809_POWER)	+= axp809.o
+ obj-$(CONFIG_AXP818_POWER)	+= axp818.o
+ obj-$(CONFIG_AXP803_POWER)	+= axp_spl.o
+diff --git a/drivers/power/axp_spl.c b/drivers/power/axp_spl.c
+index 0162ef5e4cc..93501007566 100644
+--- a/drivers/power/axp_spl.c
++++ b/drivers/power/axp_spl.c
+@@ -103,6 +103,36 @@ static const struct axp_reg_desc_spl axp_spl_dcdc_regulators[] = {
+ #define AXP_SHUTDOWN_REG	0x32
+ #define AXP_SHUTDOWN_MASK	BIT(7)
+ 
++#elif defined(CONFIG_AXP858_POWER)				/* AXP858 */
++
++static const struct axp_reg_desc_spl axp_spl_dcdc_regulators[] = {
++	{ 0x10, BIT(0), 0x13, 0x1f, 1500, 3400, 100, NA },
++	{ 0x10, BIT(1), 0x14, 0x7f,  500, 1540,  10, 70 },
++	{ 0x10, BIT(2), 0x15, 0x7f,  500, 1540,  10, 70 },
++	{ 0x10, BIT(3), 0x16, 0x7f,  500, 1540,  10, 70 },
++	{ 0x10, BIT(4), 0x17, 0x7f,  800, 1840,  10, 32 },
++};
++
++static const struct axp_reg_desc_spl axp_spl_bldo_regulators[] = {
++	{ 0x11, BIT(5), 0x24, 0x1f,  700, 3300, 100, NA },
++	{ 0x11, BIT(6), 0x25, 0x1f,  700, 3300, 100, NA },
++	{ 0x11, BIT(7), 0x26, 0x1f,  700, 3300, 100, NA },
++	{ 0x12, BIT(0), 0x27, 0x1f,  700, 3300, 100, NA },
++	{ 0x12, BIT(1), 0x28, 0x1f,  700, 3300, 100, NA },
++};
++
++static const struct axp_reg_desc_spl axp_spl_cldo_regulators[] = {
++	{ 0x12, BIT(2), 0x29, 0x1f,  700, 3300, 100, NA },
++	{ 0x12, BIT(3), 0x2a, 0x1f,  700, 3300, 100, NA },
++	{ 0x12, BIT(4), 0x2b, 0x1f,  700, 3300, 100, NA },
++};
++
++#define AXP_CHIP_VERSION	0x3
++#define AXP_CHIP_VERSION_MASK	0xcf
++#define AXP_CHIP_ID		0x44
++#define AXP_SHUTDOWN_REG	0x32
++#define AXP_SHUTDOWN_MASK	BIT(7)
++
+ #else
+ 
+ 	#error "Please define the regulator registers in axp_spl_regulators[]."
+@@ -127,16 +157,10 @@ static u8 axp_mvolt_to_cfg(int mvolt, const struct axp_reg_desc_spl *reg)
+ 	return reg->split + mvolt / (reg->step_mV * 2);
+ }
+ 
+-static int axp_set_dcdc(int dcdc_num, unsigned int mvolt)
++static int axp_set_reg(const struct axp_reg_desc_spl *reg, unsigned int mvolt)
  {
- 	struct eth_sandbox_priv *priv = dev_get_priv(dev);
-@@ -242,6 +262,14 @@ static int dhcp_autoload_retries(struct unit_test_state *uts,
- 		ut_assertok(do_dhcp(NULL, 0, i == 1 ? 3 : 1, argv));
- 		ut_asserteq(2, test->discovers);
- 		ut_asserteq(2, test->tftp);
-+		if (CONFIG_IS_ENABLED(SHOW_BOOT_PROGRESS)) {
-+			ut_asserteq(4, test->progress_count);
-+			ut_asserteq(BOOTSTAGE_ID_NET_START, test->progress[0]);
-+			ut_asserteq(BOOTSTAGE_ID_NET_NETLOOP_OK,
-+				    test->progress[1]);
-+			ut_asserteq(BOOTSTAGE_ID_NET_LOADED, test->progress[2]);
-+			ut_asserteq(BOOTSTAGE_ID_NET_DONE, test->progress[3]);
-+		}
- 		ut_asserteq(0x01010205, test->tftp_local);
- 		ut_asserteq(IS_ENABLED(CONFIG_BOOTP_SERVERIP) ||
- 			    IS_ENABLED(CONFIG_BOOTP_PREFER_SERVERIP) ?
-@@ -258,6 +286,11 @@ static int dhcp_autoload_retries(struct unit_test_state *uts,
- 	ut_assertok(env_set("ethact", "eth@10002000"));
- 	ut_asserteq(CMD_RET_FAILURE, do_dhcp(NULL, 0, 1, argv));
- 	ut_asserteq(1, test->tftp);
-+	if (CONFIG_IS_ENABLED(SHOW_BOOT_PROGRESS)) {
-+		ut_asserteq(2, test->progress_count);
-+		ut_asserteq(BOOTSTAGE_ID_NET_START, test->progress[0]);
-+		ut_asserteq(-BOOTSTAGE_ID_NET_NETLOOP_OK, test->progress[1]);
-+	}
- 	ut_asserteq(0, test->tftp_failures);
- 	ut_assertnull(netif_default);
+-	const struct axp_reg_desc_spl *reg;
+ 	int ret;
  
-@@ -332,6 +365,12 @@ static int dhcp_handoff_check(struct unit_test_state *uts,
- 	};
- 	ut_assertok(env_set("autoload", "no"));
- 	ut_assertok(do_dhcp(NULL, 0, 1, argv));
-+	if (CONFIG_IS_ENABLED(SHOW_BOOT_PROGRESS)) {
-+		ut_asserteq(3, test->progress_count);
-+		ut_asserteq(BOOTSTAGE_ID_NET_START, test->progress[0]);
-+		ut_asserteq(BOOTSTAGE_ID_NET_NETLOOP_OK, test->progress[1]);
-+		ut_asserteq(-BOOTSTAGE_ID_NET_LOADED, test->progress[2]);
-+	}
- 	ut_asserteq(0, test->rx_error);
- 	ut_asserteq(ETH_PACKETS_BATCH_RECV, test->rx_packets);
- 	ut_asserteq_str("1.1.2.3", env_get("ipaddr"));
-@@ -444,7 +483,9 @@ static int dm_test_lwip_dhcp_handoff(struct unit_test_state *uts)
- 	sandbox_eth_set_priv(0, &test);
- 	sandbox_eth_set_tx_handler(1, dhcp_handoff_tx);
- 	sandbox_eth_set_priv(1, &test);
-+	handoff = &test;
- 	ret = dhcp_handoff_check(uts, &test);
-+	handoff = NULL;
- 	sandbox_eth_set_tx_handler(0, NULL);
- 	sandbox_eth_set_free_pkt_handler(0, NULL);
- 	sandbox_eth_set_priv(0, NULL);
+-	if (dcdc_num < 1 || dcdc_num > ARRAY_SIZE(axp_spl_dcdc_regulators))
+-		return -EINVAL;
+-
+-	reg = &axp_spl_dcdc_regulators[dcdc_num - 1];
+-
+ 	if (mvolt == 0)
+ 		return pmic_bus_clrbits(reg->enable_reg, reg->enable_mask);
+ 
+@@ -147,6 +171,32 @@ static int axp_set_dcdc(int dcdc_num, unsigned int mvolt)
+ 	return pmic_bus_setbits(reg->enable_reg, reg->enable_mask);
+ }
+ 
++static int axp_set_dcdc(int dcdc_num, unsigned int mvolt)
++{
++	if (dcdc_num < 1 || dcdc_num > ARRAY_SIZE(axp_spl_dcdc_regulators))
++		return -EINVAL;
++
++	return axp_set_reg(&axp_spl_dcdc_regulators[dcdc_num - 1], mvolt);
++}
++
++#ifdef CONFIG_AXP858_POWER
++int axp_set_bldo(int bldo_num, unsigned int mvolt)
++{
++	if (bldo_num < 1 || bldo_num > ARRAY_SIZE(axp_spl_bldo_regulators))
++		return -EINVAL;
++
++	return axp_set_reg(&axp_spl_bldo_regulators[bldo_num - 1], mvolt);
++}
++
++int axp_set_cldo(int cldo_num, unsigned int mvolt)
++{
++	if (cldo_num < 1 || cldo_num > ARRAY_SIZE(axp_spl_cldo_regulators))
++		return -EINVAL;
++
++	return axp_set_reg(&axp_spl_cldo_regulators[cldo_num - 1], mvolt);
++}
++#endif
++
+ int axp_set_dcdc1(unsigned int mvolt)
+ {
+ 	return axp_set_dcdc(1, mvolt);
+diff --git a/include/axp_pmic.h b/include/axp_pmic.h
+index 5df0e269b9d..689fede58f5 100644
+--- a/include/axp_pmic.h
++++ b/include/axp_pmic.h
+@@ -56,6 +56,8 @@ int axp_set_aldo4(unsigned int mvolt);
+ int axp_set_dldo(int dldo_num, unsigned int mvolt);
+ int axp_set_eldo(int eldo_num, unsigned int mvolt);
+ int axp_set_fldo(int fldo_num, unsigned int mvolt);
++int axp_set_bldo(int bldo_num, unsigned int mvolt);
++int axp_set_cldo(int cldo_num, unsigned int mvolt);
+ int axp_set_sw(bool on);
+ int axp_init(void);
+ int axp_get_sid(unsigned int *sid);
 
+base-commit: 76e22b74997a8346a8b63cb51d92fb73041d01a3
 -- 
-2.53.0
+2.47.3
 
