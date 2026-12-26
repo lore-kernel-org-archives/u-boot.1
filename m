@@ -1,139 +1,137 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38071606A31A
-	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 20:04:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D2CA606A31A
+	for <u-boot@archiver.kernel.org>; Sat, 26 Dec 2026 20:17:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WdiMUoF5;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=alegon.dev header.i=@alegon.dev header.a=rsa-sha256 header.s=mail header.b=ftH30SM5;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mad1.rp.oracleemaildelivery.com header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256 header.s=prod-mad-20220811 header.b=kqRQ/4ji
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XrymIrUg;
+	dkim=pass (1024-bit key, unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=K3XCeDtH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E9CC680AA1;
-	Sat, 26 Dec 2026 20:04:16 +0000 (UTC)
-X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NwdzIZEAPdtM; Sat, 26 Dec 2026 20:04:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4114B80A90
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798315455;
-	b=MohPfVdqoFkfWfLp+JD7CiYnKuAOqukmeVASj3OSwL52QFN6FqRx5DWJSKxpYkndeYdk
-	 V7wfhJKUe8naea50ZUSGAFHeub8BrCFZeOpooubjwO4YUko5IbQgejiaQv780e5r4hJU+
-	 j5RfIrQfvpIGX7pilwG6WaZJ2pF2PWLXSSTDOQembFrdwLtysUBafs0d1KqUv2beaA0+s
-	 ymwN+5o7/e1Fd/4btl+8U6DEDwK4MKLCfAj4nqqpV5H8Oa3+802F+FvWkohWHlbvV8iYD
-	 Is5J+MdE1gbICfYdlpmAlQI46nE61SgxaF13DCoiqvYfhxmhghDyqwqKeMmYtB+ziAw==
-ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798315455;
-	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
-	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:DKIM-Signature:Received:List-Unsubscribe-Post:From:To:
-	 Cc:Subject:Date:Message-id:X-Mailer:MIME-version:Content-type:
-	 Content-transfer-encoding:Reporting-Meta:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Y5H2/o5K+x+/Y3/RsVqlPsyhbsmhhuJwEuV8pGq2/QE=;
-	b=EbsBcVRTmFVmDTcHCh4E3ERc259B7JUgdRzAm2kInUe9oSOoGTrshoIDr4uy9q898kMb
-	 3PjkEhUlvEzUf7JD8qnYmOYVGM0LrQyt2AqZwjZ53OoXfAVopwkgAAgVLvefgOPVUufn6
-	 Hnv8A6GDidx51ZBTq0O3PGO1wLd062W8KhFMobJT1ZLMbt9U31+WKLS389Dd72lLXaX1r
-	 IYqCQQRh4zTJx6zQY69Bznsj+QiCjUkrQqIo30RchbY2ryzuAg0qTGy7sI8B1zLeGeZZo
-	 tsXegcB/XgMItz/RnUIh8GwzWhg2as3cgWZqeXPIIxF35UD5hW4Jc7c69W8lH/80eSg==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	arc=none smtp.remote-ip=140.211.166.142
-X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798315455;
-	bh=Y5H2/o5K+x+/Y3/RsVqlPsyhbsmhhuJwEuV8pGq2/QE=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=WdiMUoF5zfDY7ERdAZmWKrfpzof4acwYnND2wERwbdX8eUSbonZpyMtcS8H1Gswir
-	 7pQwNjMS0yVDATTZ2ru21y06+mAEgevhxlGC3rZtbHnRGeYeFsTd2IvzGB//2XADXH
-	 gv/z6f7gSEbnY47iWVQCaAFd+IW/BLpMU4Sea2lwI1md+qCZ1fJJ7KeAHFC7SDwgDO
-	 myUbeiD7xT/qWX5N8zpBc4m7Qt8/peiBLC6X0JWlz22fFp/6QgxgQTS8a2KewjMNeq
-	 pw6JT2KXNYxfIKUWb/PVkspYOIs/i68kunQZB2fJnpdOqp5TirhaaMyI82U000iJqx
-	 ImFdm8sexdS6Q==
-Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 4114B80A90;
-	Sat, 26 Dec 2026 20:04:15 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 001D62A8
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:02:20 +0000 (UTC)
-Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id E5EC060600
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:02:20 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 8655360653;
+	Sat, 26 Dec 2026 20:17:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id boqXxZJKFH5D for <u-boot@lists.u-boot-project.org>;
- Sat, 26 Dec 2026 20:02:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 071D1605F5
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=155.248.140.127
-X-Greylist: delayed 303 seconds by postgrey-1.37 at util1.osuosl.org;
- Sat, 26 Dec 2026 20:02:19 UTC
-Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=alegon.dev
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=alegon.dev header.i=@alegon.dev
- header.a=rsa-sha256 header.s=mail header.b=ftH30SM5; 
- dkim=pass (2048-bit key,
- unprotected) header.d=mad1.rp.oracleemaildelivery.com
- header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256
- header.s=prod-mad-20220811 header.b=kqRQ/4ji
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=155.248.140.127;
- helo=aee248adj127.mad1.oracleemaildelivery.com;
- envelope-from=bounces+u-boot=lists.u-boot-project.org@mad1.rp.oracleemaildelivery.com;
- receiver=<UNKNOWN> 
-Received: from aee248adj127.mad1.oracleemaildelivery.com
- (aee248adj127.mad1.oracleemaildelivery.com [155.248.140.127])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 071D1605F5
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:02:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mail; d=alegon.dev;
- h=Date:To:From:Subject:Message-Id:MIME-Version:Sender:List-Unsubscribe:List-Unsubscribe-Post;
- bh=Y5H2/o5K+x+/Y3/RsVqlPsyhbsmhhuJwEuV8pGq2/QE=;
- b=ftH30SM5Gwm4HzL7adjFPjJuabYk95Pm7JDPid+SZdjozMtw9JLcfEFwjnWiqbm/woN9IaW2P1kg
- 2kLVP5YgUZSLKWPY2nDHAgRLs+M3CF4BpU1nvf7kMl2U3us34Bnt7j07+WzRvoca5/cm1C6t4sul
- M5PuswZOLZLn1UsM0o8BNiaT4mpU3jm1gxbS12dnaiZ8wt107FlGQ8ntlg70J97p9YAqoB+fAvdl
- z+E9ytQIxeFPsMYG3np3jSf+/ZA0qIKSkJVBiomY2DQ8IBgakIOlxpOuBa5uXX1Q1O2buNeLULkv
- NK836HW7gTsFbEUplaK4i9E1W/VwSqw/0llM4w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=prod-mad-20220811;
- d=mad1.rp.oracleemaildelivery.com;
- h=Date:To:From:Subject:Message-Id:MIME-Version:Sender:List-Unsubscribe:List-Unsubscribe-Post;
- bh=Y5H2/o5K+x+/Y3/RsVqlPsyhbsmhhuJwEuV8pGq2/QE=;
- b=kqRQ/4jiI774uihBHu89xf1GCoEx1hDIKwjqXNZj29pracFVA0QAgxx3mJtOcKgIiL9Yc3tRaE+9
- VsOJrkC/wHir/jf+CteeB+2nb6Lc07ZW/w85hxkpZ/2jpy8BeRd3ZSNzbxvP/yapPjxx4nkiCqpj
- 2xQI8n2ndhZ5TZxeDzHz2J1Ux0e+/qEM+B3kry6c6uATO1nsOf2/LffhtnLWTcYNPQXuN27z3vk4
- 7lASokgjIZ4ffxc8SzDzXRgxU9+ev0BXXSjxkBZp889FiEx26parxWoNxN+VxsR8TVRh47N0n1Pt
- C/saaEIsmtO8I8AmiZSkY3l66//NgQJO8ot+Mw==
-Received: by omta-ad1-fd1-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com
- (Oracle Communications Messaging Server 8.1.0.1.20261204 64bit (built Dec  4
- 2026)) with ESMTPS id
- <0TQO0TSET4RD3620@omta-ad1-fd1-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com>
- for
- u-boot@lists.u-boot-project.org; Sat, 26 Dec 2026 19:57:13 +0000 (GMT)
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-From: =?UTF-8?q?Alejandro=20Gonz=C3=A1lez?= <me@alegon.dev>
-To: u-boot@lists.u-boot-project.org
-Cc: Tom Rini <trini@konsulko.com>, James Hilliard <james.hilliard1@gmail.com>, 
- =?UTF-8?q?Alejandro=20Gonz=C3=A1lez?= <me@alegon.dev>
-Subject: [PATCH] boot: bootmeth_efi: Support compiling without PXE (BOOTP/DHCP, 
- TFTP) support
-Date: Sat, 26 Dec 2026 20:56:41 +0100
-Message-id: <20261226195641.2514977-1-me@alegon.dev>
-X-Mailer: git-send-email 2.55.0
+ id tgJnAgrYMh8c; Sat, 26 Dec 2026 20:17:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 86BCB6060C
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798316245;
+	b=P9pArHAZkVDoinpBsOIv8tVUErNtZ2TT9q0PFLUBXm7sJdtbSLnU96Kjvi5OzBbrGDVj
+	 Xfn024qMfTraRkUBaDbO2ZPOhAZWEyGmpVhkPOgBdLgdWIdi3nmaiRLzXFYTlSK9qeAsI
+	 PXtSzD8IxbQDiXcZKJh6wst/vwcQsYKDusy8fd1A8DEKq9hsrxMqyftzrfZpHZQoSbfja
+	 PYsd/b96AtYOWw4LRE/sfx/+hSQ+hWHpjvq7uvlhVIWPSm021ixw4kFIkWB3Cwl2O5OW0
+	 89k2LEjfxHDuGyreWKK2ULGQATNdxNedwnoHLMpaKAeTPS1ZxZ8upJhjX6Pr7VX3uvQ==
+ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798316245;
+	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
+	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=WUQH5yo0oS5vMEUrB+45Xjozx4rpfACHWPF7uzB93rk=;
+	b=NKJiOma8CyP4a73XF6cvnypSx4dhU0H5iBJNQ4AuaYHaQinuJC21+JFzV/9GGD9Rkz6Q
+	 YIqePdtDqUZwWYcdVbLSyDCm4lxhONAzLn2+7/fYy2R7MeMSi/e4/py3lrp5Q7UdOaVEC
+	 doaShd2Q/Em6EAP/Yf6MGNUmiglx6qI2mazWgHC8dAgIfPJ/46nxi9ZXsG9d8XsGPqEVr
+	 NJhPGsdeL4t7vZRbBbAJ+4AQTDCy4DJtmzF1ZHfgY9hdE+LFFFPoyJHPYBqgpSEtH5qGW
+	 hSpqIxKAMUcbRQ3kGBwIpr2Orrx14giu2bX202cpvjAVwo7ay+XWCs3/IMuL/3o3bSg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	arc=none smtp.remote-ip=140.211.166.142
+X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=lists.u-boot-project.org; s=default; t=1798316245;
+	bh=WUQH5yo0oS5vMEUrB+45Xjozx4rpfACHWPF7uzB93rk=;
+	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=XrymIrUgnKVs+zeUvHPxYu8wJwRL4S8/u/KTV8tH35FDS0R5G60qh0So6sLEA8FIR
+	 53T6Jm/GaYcXjc2v5LY0KsZKOtTX8E/hT3TWckLBj8g4TwQq+6PyxO2FIS9pwGs53k
+	 gwFGBw+H33g0O4ImGr1+slJn52n5J8ECz94122QTAAi7Z4g8tbxashlShgeWg+aZFL
+	 cEj6bg6gdPfBTuViW9MbAEGiJIO7RlHtiuZ7cOlo0jdFcsQWRACMpep6q1PxsSvsTi
+	 up9x9L/pRb0ix1qyLq/+fImWCEjV/GpDHZrDbCmjTXpb6bKk8tn9NSgRk4zgj6LSAp
+	 vH1PNgMoW5D0w==
+Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
+	by smtp3.osuosl.org (Postfix) with ESMTP id 86BCB6060C;
+	Sat, 26 Dec 2026 20:17:25 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 2AC52D3
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:15:27 +0000 (UTC)
+Received: from localhost (localhost [127.0.0.1])
+ by smtp4.osuosl.org (Postfix) with ESMTP id 104E440539
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:15:27 +0000 (UTC)
+X-Virus-Scanned: amavis at osuosl.org
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id QNeyNe557ClR for <u-boot@lists.u-boot-project.org>;
+ Sat, 26 Dec 2026 20:15:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 18FE940526
+Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::b12b"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2607:f8b0:4864:20::b12b; helo=mail-yx1-xb12b.google.com;
+ envelope-from=dickson.wu@certik.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=certik.com header.i=@certik.com header.a=rsa-sha256
+ header.s=google header.b=K3XCeDtH
+Received: from mail-yx1-xb12b.google.com (mail-yx1-xb12b.google.com
+ [IPv6:2607:f8b0:4864:20::b12b])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 18FE940526
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 20:15:25 +0000 (UTC)
+Received: by mail-yx1-xb12b.google.com with SMTP id
+ 956f58d0204a3-68254272790so244707d50.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 12:15:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=certik.com; s=google; t=1798316125; x=1798920925;
+ darn=lists.u-boot-project.org; 
+ h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=WUQH5yo0oS5vMEUrB+45Xjozx4rpfACHWPF7uzB93rk=;
+ b=K3XCeDtHoTgIRjWwhrUvU9d/KT8J6Nt5xTzDSFT/OVVDpF313yD4i5xYzOJ9CGpGIS
+ bPanCPqY/IE2h+vWe3Nkom/Ib9sHyJxw5rntd51rfCzKNjoIbPaLVDcdQAXg5WqNXh9X
+ EaH0Dvo96Fagmr/3h3cpHRWbUAEbhTq1swemw=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798316125; x=1798920925;
+ h=content-type:cc:to:subject:message-id:date:from:mime-version
+ :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+ :reply-to:content-type;
+ bh=WUQH5yo0oS5vMEUrB+45Xjozx4rpfACHWPF7uzB93rk=;
+ b=gwkXfS1b2wrrukTEEqUN26BJPIeydmxjmWKwLz77rvZHnQovUGPh6AFMSMGmllcqF0
+ 149NP5UV/iymEgT8/2UigrwpwczqiKuw157YvPr+Bn7egVuMf+5JK4i+SLGw8xBi6kxv
+ DNtkyo4+fQG9uiArd4cL6vk/UdEyy4dPEoHZQ3jEz/7QQNfWTWkozcyY66WNLqhuAth5
+ UvLHWm5g+Fzh8mGhpCa3iUzCgFiTs+YyDLTFypJ35BGGBKDVEbHtutIoLqBpzHAdZb1H
+ I4o4ZXNa4lacK313SMHtddsU1tutHdsAQKIcDs2lmY35xlkKYHGs1Y8ff8rUi+Fc3Oe/
+ L4rQ==
+X-Gm-Message-State: AB4q+uHj5VRaUZyB218+mV3fOQsUc+o0sd4/7oUhJ6JYHExv9zJo0eqB
+ G6hoNEWO0O3iTZ8BkdN2ZDFlk6tvKZfkzhxuxSIUqyITunMHhT/B8OamZ476YwfPIgcqSbFbEDQ
+ fZAOrd5T5OdAxuXPwxc8p+0EAEHmkqCwpOFxnlCBzFmWkJg/vvjJE7ImrKw==
+X-Gm-Gg: AZFdTZcD+9mKHwdN9aYY3u/gw/id2pQiMaN1NL/D+G0WmdwBw819IXcCbFuIfcXyC5v
+ Sz7V+YiMJQWsMAu5nIq7l0pRA0JWxw8ivPw3cI6gcCxwwIQMSxaJ4OuhLIgvkYlpl4hAawYAO2H
+ ppvBQfe3VqF6exyOFf//Nd6HsnbKNQLJ07/t97K5Sj5Y4JKvcGlMCoXz8DAUvi7eWcqfrOi5fXL
+ 9BxrtipzxMtr9pQc/W1n4aRVd5bcpHxDNREVMyf+1iMZ3sEf9p05KtTUZkY7xb3ZGcuF3MMB6qN
+ FdUwq6loRYnNdNUsCfOClcWDoMA8kuK52nQm497yjAVpgzXd9nY3AENxnKkxi4ihRpQ7V7pevi+
+ HLRfN+2In13yX0j69lU6uVbAmMOkPeQheBb+xlD+l4yeratuDKTn5jP8ddJenmbw+a9rmO6NLol
+ hOquM6cbBLkRgRGO9sVU5TFSCYlpTr+ztO1VxtAq+OPu2o7e5iW60VJHOpL4MkxPZ37/h/gFDyD
+ 8bUCmQyhqx7dWisPuUsPq35SK9XoXdW6MW4K0m0llv+oTC8bh7uKY26grD2
+X-Received: by 2002:a05:690e:1387:b0:67d:b9c2:3d39 with SMTP id
+ 956f58d0204a3-6820ebc181emr3193360d50.97.1798316124689; Sat, 26 Dec 2026
+ 12:15:24 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Sat, 26 Dec 2026 12:15:24 -0800
 X-Archived-By: <archiver.kernel.org>
-MIME-version: 1.0
-Content-type: text/plain; charset=UTF-8
-Content-transfer-encoding: 8bit
-Reporting-Meta: AAE065kbhZpqa+jRfQPDEpOGTOpvDHaSdcNiZZpWNLdeRBVEfF/zEt7kaSgtP8nm
- /U6+hNK1faU4JwTg3Fx8yXjwQklqx4tajGZ8wifqr1UoaE8X2bhQo2UlmD6N8PXb
- s1UxkPnl9jJ/w1I7lF/taGknDKQ4xy/E0Tflt50ngzr+ZNI+ohQxz2CpwkQbqBpL
- Wu39yekmYMSIz6nit4rlnjhhdPZ9hhgjS0IzOnGpxWwf++26ZTwUd8qfgZulp0fG
- Sg5a7O4ssWy+tAm7LymVRSsP3OScWZTNDo7U765hdOyzb2FutCI6yaWEj8sBgjgU
- CAPc37T8EWgzZapZugbf3eI8TaZw4cJLu1xQJ+lwZ2+HYqzshjNwSJXEejVX49Fb
- fTIDLiKvKQ506/3k7wsUCJRoXmi2TqHfD5fs4Bup2OPtGyuFLm/7O9uXhFxxNg==
-X-Mailman-Approved-At: Sat, 26 Dec 2026 20:04:13 +0000
+MIME-Version: 1.0
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Sat, 26 Dec 2026 12:15:24 -0800
+X-Gm-Features: Aa3M54pb8CoyAJiOXS-fwm3-mPCfrN2eBE6xR0R5GO6YB6osgxXnYcNMmZ1uw-I
+Message-ID: <CAFaZ9ervMrkqcSRFk2v3pG-_Sz=r4Jq42VhHgfGgbhtonc_wZg@mail.gmail.com>
+Subject: net: nfs: a file loaded over NFS can overwrite reserved memory
+To: u-boot@lists.u-boot-project.org
+Cc: trini@konsulko.com, jerome.forissier@arm.com
+Content-Type: multipart/alternative; boundary="000000000000ce71ba06638f19c5"
+X-Mailman-Approved-At: Sat, 26 Dec 2026 20:17:24 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -143,75 +141,102 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The `BOOTMETH_EFILOADER` Kconfig implies `CMD_TFTPBOOT` if `CMD_NET` is
-set, but it does not force-enable TFTP support. Thus, it is possible to
-attempt to build `bootmeth_efi` without `tftpb_run_argv` being defined,
-which results in a compilation error.
+--000000000000ce71ba06638f19c5
+Content-Type: text/plain; charset="UTF-8"
 
-Similarly, the network device path of the EFI bootmeth also calls
-`dhcp_run`, which is defined if and only if `CMD_DHCP` is set, but the
-EFI bootmeth does not require `CMD_DHCP` to be set.
+Hi all,
 
-However, the EFI bootmeth is useful for booting from local block devices
-even when PXE support is unavailable. Conversely, a lack of PXE support
-is desirable when using EFI HTTP boot or disabling network boot
-capabilities altogether.
+When a board loads a file over NFS, U-Boot writes it to memory without
+checking whether that memory is reserved. A server that sends a file that's
+too long can overwrite U-Boot itself, including the control device tree
+that holds the keys for signed images.
 
-Therefore, let's fix the described compilation errors by always
-returning an error from `distro_efi_read_bootflow_net` when the required
-PXE support is not available, effectively disabling the network boot
-path for the bootmeth.
+This is a bug report, not a patch.
 
-Signed-off-by: Alejandro González <me@alegon.dev>
----
- boot/bootmeth_efi.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+The cause
 
-diff --git a/boot/bootmeth_efi.c b/boot/bootmeth_efi.c
-index b315f41d870..d3eeaef24dc 100644
---- a/boot/bootmeth_efi.c
-+++ b/boot/bootmeth_efi.c
-@@ -27,6 +27,7 @@
- 
- #define EFI_DIRNAME	"/EFI/BOOT/"
- 
-+#if defined(CONFIG_CMD_TFTPBOOT) && defined(CONFIG_CMD_DHCP)
- static int get_efi_pxe_vci(char *str, int max_len)
- {
- 	int ret;
-@@ -39,6 +40,7 @@ static int get_efi_pxe_vci(char *str, int max_len)
- 
- 	return 0;
- }
-+#endif
- 
- /**
-  * bootmeth_uses_network() - check if the media device is Ethernet
-@@ -219,6 +221,7 @@ static int distro_efi_try_bootflow_files(struct udevice *dev,
- 
- static int distro_efi_read_bootflow_net(struct bootflow *bflow)
- {
-+#if defined(CONFIG_CMD_TFTPBOOT) && defined(CONFIG_CMD_DHCP)
- 	char file_addr[17], fname[256];
- 	char *tftp_argv[] = {"tftp", file_addr, fname, NULL};
- 	const char *addr_str, *fdt_addr_str, *bootfile_name;
-@@ -299,6 +302,9 @@ static int distro_efi_read_bootflow_net(struct bootflow *bflow)
- 	bflow->state = BOOTFLOWST_READY;
- 
- 	return 0;
-+#else
-+	return log_msg_ret("tftp", -EOPNOTSUPP);
-+#endif
- }
- 
- static int distro_efi_read_bootflow(struct udevice *dev, struct bootflow *bflow)
--- 
-2.55.0
+store_block() in net/nfs-common.c copies each block straight to
+image_load_addr + offset. TFTP and wget call lmb_read_check() before they
+copy, on both network stacks. For TFTP that check came with the fixes for
+CVE-2018-18439 and CVE-2018-18440. NFS doesn't have it.
 
+Who can use it
+
+Whoever controls the NFS server, or can answer in its place, while a board
+runs the nfs command. Boards that don't load over NFS aren't affected.
+
+What I ran
+
+Sandbox builds of v2026.10 and master (af98660d), with a fake server on the
+other end of the sandbox network card:
+
+- A 1 MB file over NFS overwrote memory that bdinfo lists as no-overwrite.
+The same file over TFTP was refused with "trying to overwrite reserved
+memory".
+- With signed images required, an image signed with another key was
+refused. After one NFS download that replaced the key in the control device
+tree, the same image was accepted and loaded.
+
+Limits
+
+- I didn't test a real board.
+- To replace the key cleanly, the attacker has to know what's in memory
+between the load address and the device tree. My fake server had an exact
+copy.
+- The sandbox runs above used the legacy network stack.
+
+To reproduce the first case, pick a load address just below the first
+no-overwrite region in bdinfo and load a file that reaches into it, once
+with tftpboot and once with nfs.
+
+Recommended action
+
+The same lmb_read_check() call in the NFS store_block() should cover it.
+Tom and Jerome have my test, and I'm happy to run it against a fix.
+
+Reported by Dickson Wu (SEAL & CertiK).
+
+Best,
+Dickson
+
+--000000000000ce71ba06638f19c5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div dir=3D"auto">Hi all,<br><br>When a board loads a file over=
+ NFS, U-Boot writes it to memory without checking whether that memory is re=
+served. A server that sends a file that&#39;s too long can overwrite U-Boot=
+ itself, including the control device tree that holds the keys for signed i=
+mages.<br><br>This is a bug report, not a patch.<br><br>The cause<br><br>st=
+ore_block() in net/nfs-common.c copies each block straight to image_load_ad=
+dr + offset. TFTP and wget call lmb_read_check() before they copy, on both =
+network stacks. For TFTP that check came with the fixes for CVE-2018-18439 =
+and CVE-2018-18440. NFS doesn&#39;t have it.<br><br>Who can use it<br><br>W=
+hoever controls the NFS server, or can answer in its place, while a board r=
+uns the nfs command. Boards that don&#39;t load over NFS aren&#39;t affecte=
+d.<br><br>What I ran<br><br>Sandbox builds of v2026.10 and master (af98660d=
+), with a fake server on the other end of the sandbox network card:<br><br>=
+- A 1 MB file over NFS overwrote memory that bdinfo lists as no-overwrite. =
+The same file over TFTP was refused with &quot;trying to overwrite reserved=
+ memory&quot;.<br>- With signed images required, an image signed with anoth=
+er key was refused. After one NFS download that replaced the key in the con=
+trol device tree, the same image was accepted and loaded.<br><br>Limits<br>=
+<br>- I didn&#39;t test a real board.<br>- To replace the key cleanly, the =
+attacker has to know what&#39;s in memory between the load address and the =
+device tree. My fake server had an exact copy.<br>- The sandbox runs above =
+used the legacy network stack.<br><br>To reproduce the first case, pick a l=
+oad address just below the first no-overwrite region in bdinfo and load a f=
+ile that reaches into it, once with tftpboot and once with nfs.<br><br>Reco=
+mmended action<br><br>The same lmb_read_check() call in the NFS store_block=
+() should cover it. Tom and Jerome have my test, and I&#39;m happy to run i=
+t against a fix.<br><br>Reported by Dickson Wu (SEAL &amp; CertiK).<br><br>=
+Best,<br>Dickson</div></body></html>
+
+--000000000000ce71ba06638f19c5--
