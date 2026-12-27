@@ -1,29 +1,29 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D24AB606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEDBF606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=KqbfVURN;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I5HeZ07Q
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=PSpBBfWT;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrLEO0Uf
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id AA7154065D;
-	Sun, 27 Dec 2026 00:18:27 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id C639580EE8;
+	Sun, 27 Dec 2026 00:18:30 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cz0i32DCLO82; Sun, 27 Dec 2026 00:18:25 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 001E4405C2
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330705;
-	b=sw+8RXnVQS/BSY4dwDDtanVEEP/Fp4LUc4sTa6fBww27hmAkY6HYxefwvdrsgWn6jzi7
-	 QEcMi3ZkjS7cyjAidm0a+KBAoeXp3B9gvopmdrGZHs9Da26gAnETBrFnUn0fghbXtEABK
-	 0mM+7s0oTkXvWN6PpOsSPRl2d8Masp74xSR0N1PG1uTX9ldaaTKAPaO0vfwAW/IT0fRvy
-	 wSLiS46eBzy1lV6R6rSvZDTLbFXVULxtpkBTc3RhEAw7MvuqaxJm7zJGKhn/FUgrvqLEH
-	 +kt/msOO2qFCV6nOfbHIiXdq758TMAvOIWd4oadU40ibDcL+mPxgLsrf88PVq/ebsTA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id LFsrCxHLS6Wp; Sun, 27 Dec 2026 00:18:26 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 78ED880DD1
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330702;
+	b=kz1oTSJUcE16QI8Z8dfag2MrcSTGo8QcPfK/LTrA8kSIn0E2ZMCOFJo4/8kg7x7TyjHU
+	 OAZ/DdTkO/nSpTlnAIq2qsPpR8eXjynjQ8x+64Ev1kUGlgtsznDb6p/IdMItLlvo9yPkG
+	 gwjQXoMPR3j7xB9udzZtVv9YMbBcwfvpFQzRqcKfGAOHNrSQA24dx7gr+iY+Njze/5mU2
+	 KG1njs5CXvkjphfp0ckK9Qe5XhOYFQ0l/mC8sFQRo38dvL5M70v5DTkwqUGH3Z0el5IfF
+	 iJeQxVG2QMUnsPA18wd1KV5Twp3ktSZCeDcGYsSDGk0EMeiPhWhWFVeOd7JYgceIm7g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798330705;
+	c=relaxed/relaxed; t=1798330702;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=ALJHhJukV5BCdshKERlwGg2PiynvQC+5aidPbDeNNLg=;
-	b=jwbeYOc6sgUGgapYGBjy+tNWJR3R23OU77PUV95MbvyJvKvKbsNA9adJ414797OAp6qp
-	 MOg01AI9OqBhxnBuWt93o2pgxZGXyVthbBwPa+dLpJf3Tn8+JCFTNcl8VNsrjd2gBNYBv
-	 n0tg8FuWKPl7XnAx5oSYsbsZxgVCWyB9+QO1dSwKXqORNNtUZj3dT/EglLlabt1jl9AEh
-	 vjZ8F+Gyx6Yi8SSDAQMK0pGOSUWqVJVxw+cItR/KlBaJhz/5Ax45nAFIs9bH1Q5izaIc/
-	 Au5mpPApGqvgqPBcMns8YzDZoWw1zZ+MjTpu05Tc52GgGvtDNyr/dkx+poCjSuZdlVA==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=xn1ULOUUEmOk6H7HbTnI9PNejLnaC6nN/Oe8stB1BBA=;
+	b=fO25+WidIj9ueMF6VNHZf43ZCilHjKM7LAe0VDZ+LUxojDI0LqQlCe9zeBKS7P9oexD+
+	 AxV29+VlM3PkmL9WDa8/Lv6vXZdH+u2+vuu9sl+t8yCdYE83CX7bj8aETnDHfrkoCsAEK
+	 BI0/SeoqKJ15NuMAEPyNB33m/ltULupVcEjvgNlv82fPncAwP9FwD+Hu9xJfTU09rLTdD
+	 GxbXTsKM/FdCFpAvQ4Fn4nMbMnL7/YO6yLqVGovOVb+ttElHLKN0fQRr3bR6cN2KEOOi5
+	 f4UGxdn2w65WCTDqP5zXSrhPnrdabg8HaGuHQFxp/VO4fKR4Ml3yBfkQVd0ezWmCSeg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798330705;
-	bh=ALJHhJukV5BCdshKERlwGg2PiynvQC+5aidPbDeNNLg=;
+	d=lists.u-boot-project.org; s=default; t=1798330702;
+	bh=xn1ULOUUEmOk6H7HbTnI9PNejLnaC6nN/Oe8stB1BBA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=KqbfVURN48tgjc7ebMPOTjECaDz8cWkd/8t/XSYQDQ3+e0l8GtrFfeVZeiWlRwQ35
-	 bDNrRmbe+LvF1HiDnDVCXatGMVJPfGEci7Rt/yRDSR2wxeTW50oat7ooe9TNWonQ6n
-	 OoT9B5XDOrTWnMgzXVQi90scnq05vlv8KqLAOnUpKWtCGRcGaya+XLIwNkBVlo2RGY
-	 /6+KnX5EK+Vr6Fa27rB96O4d9lGq4zbFPGs0423HEc93Av8ToInQXYRW6efRmTF1WM
-	 EX90qvAblz/7vaPE64tlv7KDm7xOorPOum+mqXQ6ZKeWoNwNejcqAujFBE7SVg1zV3
-	 fKTG1FIAfjmNQ==
+	b=PSpBBfWTVV4nBqydX+M2PhuAAgTQttwYoP3qUAByiSD7cc3CKxMXmuvVznJrgslTG
+	 lYcZoYgmt7yYSP74/Lx8YLJ7SvkkHF2WHw9GAYNN4Yjbf31gS+2tZE7LJCAZevYYql
+	 qb8RaHCOQYTT1uNT7g4c9Vf5bQ0pCtZ9WJuh02418z0j9sJxQ27qStsp4E0s2OKjdP
+	 L+NSivEgah36cZCs8UKMnowagbb8gahB1L3/z/YzXzZoZ21MTyx/t3U/kaofW8GL47
+	 5/5cSI+e/640qJa1ZMw5gBeJ9Xmf/GMD922jwU2NuHy60syCEGafc9UXNWBdoKUu5E
+	 EOrleovC9/RaQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 001E4405C2;
-	Sun, 27 Dec 2026 00:18:24 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 9DFD0266
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:12 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 78ED880DD1;
+	Sun, 27 Dec 2026 00:18:22 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 28741266
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 9B32F6062D
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:12 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 1A4406062D
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id X6mWwC9HWSrc for <u-boot@lists.u-boot-project.org>;
- Sun, 27 Dec 2026 00:18:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 3FC20605EF
+ id o5VO9ljn3v5Z for <u-boot@lists.u-boot-project.org>;
+ Sun, 27 Dec 2026 00:18:09 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A8271605EF
 Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::32c"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::c2b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::32c; helo=mail-ot1-x32c.google.com;
+ client-ip=2607:f8b0:4864:20::c2b; helo=mail-oo1-xc2b.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp3.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=I5HeZ07Q
-Received: from mail-ot1-x32c.google.com (mail-ot1-x32c.google.com
- [IPv6:2607:f8b0:4864:20::32c])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 3FC20605EF
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:10 +0000 (UTC)
-Received: by mail-ot1-x32c.google.com with SMTP id
- 46e09a7af769-865be8e64d5so2775081a34.0
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:18:10 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=xrLEO0Uf
+Received: from mail-oo1-xc2b.google.com (mail-oo1-xc2b.google.com
+ [IPv6:2607:f8b0:4864:20::c2b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A8271605EF
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:09 +0000 (UTC)
+Received: by mail-oo1-xc2b.google.com with SMTP id
+ 006d021491bc7-732af8e9c59so2306782eaf.1
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:18:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798330690; x=1798935490;
+ d=gmail.com; s=20260707; t=1798330688; x=1798935488;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=ALJHhJukV5BCdshKERlwGg2PiynvQC+5aidPbDeNNLg=;
- b=I5HeZ07QC1FZrt+R59Sfcs119aAI+uY/i7qwpi/qnQl1FiNrAhnQeIoZveqUMatIpR
- 3Y+tBWmKgCW73H9/eO2khR7jUVQqZrsEjz1bPk0QxrCFMvoooXIhb7pIYu3+y4ut7+ZU
- FifRHiWWu8APbmkvW2urtOai4t60RhBLSxYyPERmTcq64TYT54AcmzTQZT3r71NhrkWI
- zCbtoAgRbCYH2ytURUe6rem5STNqQrc+TG4mrmXqiueOUNCDNJCvKz35YTNa+F6vaIAI
- +1z8+Y1O8ILQ9Pd0nn+wqyH74miuybFAf+clE91WyLarUyMJ2HtR+wPJJJAX+jJgUGQe
- 5uYw==
+ bh=xn1ULOUUEmOk6H7HbTnI9PNejLnaC6nN/Oe8stB1BBA=;
+ b=xrLEO0Uf8v11QeUWk4mphaYOguZIODkvP1zihk/5o++rucRbrx3IY5mH9ggLUnKk3g
+ 5XCqLdYJ3Q4p9C65PfSGISfsqnfUjvzq254tavSnBEMxbGC7xClZGyy5h5AgZpGLJLo0
+ nyyb+xikiTJyTeVUnP6/1aiU53WFA4xMdZXmQyw9LDvipNkYcQ99DEqzKBxrw5eG2RRk
+ OJUhBHNli2cFft/t0RRFxT3neDd++6/1msSuI56Vn28yjsTZnh3iWG+uVpYzDIELMorD
+ zhhG6oKf2XJOB4CZiShVQ9cmrrHBFlY+8jqQ4b+xNLDTqrFgp61f2BoYss8iughK2taq
+ Bt1A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798330690; x=1798935490;
+ d=1e100.net; s=20260707; t=1798330688; x=1798935488;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=ALJHhJukV5BCdshKERlwGg2PiynvQC+5aidPbDeNNLg=;
- b=L1O8RkkccVS5fAvhCAxNsZXeGAEv1JuVPb9BL8DUbACJgqFIpTLXFQFhvG+BzVij1m
- c29tN2t+9ngYnXwZyGVOxZcZLZaO0QPPSvCRQJd8uFC3U2P5Cisi2YL+QNqPBDRl++eQ
- BTPXb7ITFNzimvVNRrdphk0fsCvaePoU+ElqMYEr87xcErSmuYcozlIIjooRPcDCA3wc
- Woh7dZ/WVjS8dwdAbFcf6tadXsBvKHR7atlspAe3Kfd1+aXnkE6m8eJY4RC8EueXjm3Y
- zZSozZ71bdZbX5CM3cRO2RdVTJzcVaCMSp5x3qS28jamlaXpRsqV+SIEvMd0LeoD4iBU
- 1Ejw==
+ bh=xn1ULOUUEmOk6H7HbTnI9PNejLnaC6nN/Oe8stB1BBA=;
+ b=aTHH7EWw1B7yFKCP4Vy3EYcNcCIEO3++h6K2xAjk5Fxf3SG1HaFo0eP/ISJl3E0irw
+ ELfaDUZnfOSaI6yn1tjc7JgDWkT7GfskYmdX35bX1oORit6kIewx6xOiKtNq9sWE4g4P
+ Cm99USTMLWxIVJNc7H/AIlv1SqCp4QWSPzbt4dZSKiLA4ojdSfaHd9bPJdi3SZqguAtl
+ fPsta5NPXgLkgNSwMZ+1KLUjvP044vGmM4Ip7MsG5joHIY+NpKcCtWZOgbrisV4pZuIn
+ Extqs+qIe5mCvGuRBvgaUAwhQn8zdon58cZjl7DMcFHhk5b5Fw+eulSwgpesJTqo9kwX
+ ck7A==
 X-Forwarded-Encrypted: i=1;
- AL+hErHkbrFVVNNrLJBdU0BxMsERr6J8JYDLeWuT4SaEP7nTHoFwhvxx5MW8qbTqsGmNRv0QLKb8Lvw=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEDDfUva8FTy/Qja85TjNw2xW4OdvB+EE5a+O8f3sd1pFRY0KcQ
- z0WcyQupQp+d5U4X7y7PCx8AOMjFjzA22KTowBmnKDAI0wm0z450iybZ
-X-Gm-Gg: AZFdTZfvIBQCoB7T8bv2YUFTMpKS/3tBcIgf1FkQe0J+UhWktdmozINmMaaT67Fk7ds
- mOdfamtUuRe3dHX9t9rRMM24S73XZsEVJX5RJbcXUGm8ClM1e9OHfjl1Ffl9bPGYbOvh5xwCVkE
- dPI457VlPin9jf8y8/sI/VLBVN1mWHmko7+ss4FZwbxK/OqTul20jEnic3GMKRxGf4PzHpDVfG1
- MKARNGXXPs9xLPeOkz622FCHisXJr9KAqdB3WEXlECQL1x6xDGAIRHNYK2TV9FcKlsb0Hu+eKep
- mDmbXsdkjpPAcO3E2eFkwwnmExPuJ5LxPVtqptphpRTQYl9q7iuWdSDAkmljXCzYXoTH43Z6YZs
- kpfxa54emu4tVx+RAN0Zbyg7CNpF1vVjXDbtt2zyTr8qSAdWVH+VtBBEDbKgn5QDXVJhlFwZXf6
- LPmA3ScdjYGX7CM/YSk5XEKJpCJZeIOBPGD1UBl0mIiDy/FpVc88xoF9q15GanmgZZbZnTzy3xx
- Q5uaWpE6z5BRXj4EW1Rg7VzuJU3d9zWqoY2IniPEvYege7R0r53nymPcVYN71BbtE8ffuBHPsnT
- /vj0tCpg5QnPmQ9Zr7M9+15LiUDX/2QYx8bftwTOuAR2eb8WMPiCL+pXpsJGr2nRhCsA+Nezj2C
- mxbHQNPuNNlJnNaWYQtPOPEylvJ8GNTtXo9MTxfax6c5c39PZxqNyBq4YpFQF5vDICNo2pxlyk/
- 3O2YU02vYex43MC2vnTZoTM6ZpqflYLdT22PpFfu7/2WHewmfxGjdwmdhUp8mSk9+/MzmguIrjB
- VZDHxqKWvbI3UJ3nD1z1W+MVA==
-X-Received: by 2002:a05:6830:449e:b0:866:6873:cb46 with SMTP id
- 46e09a7af769-866840034femr14141134a34.13.1798330690006; 
- Sat, 26 Dec 2026 16:18:10 -0800 (PST)
+ AL+hErHq6n6fGvloryltBUtQmAIXzZRjiYrPcrg0pANEKNVmS2Rpf2uPc8u29sP8n8abqVBsSFN4d+A=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uH1GvCCbBiVHh1L9u0dm/jApAK657ph2Sw1Yv0w6mVj86i9KK9a
+ Y+Odt87Mpjk6FbObd/HEHzk3xdoKJtyYNJ7pLwrWZeE7CuUzyWz9Wtaf
+X-Gm-Gg: AZFdTZecC6KdCgn7ls96NkIhA3RHKhmxNfSjgnTDlSPnrWPfvd9IClAadnagXlKlHhE
+ cfhqhLhOFnzLDPNo98F9wgk8SNPRqjXivlbTGx1ndnaopC8a6XDKLBZP6BqXrXQyjsWPCpcd+jK
+ o6N/a8+DiVj4Ad2aVrxuLGuD1NIqqT5bi6RLenPhf0Qf8MAVtnRjgith63k/i3R+3mOVJ+GivpX
+ 1yxPx4G9QAXIn5TMOcm7MTufcCe5nltoMXnGW0wbJNecpZCPpYhTNaqd5bXVb43Th+zRLsBn/rk
+ 6ABzzxme40Yll4AC5R/oSVfDD4eyxg7bkmaTUGh7MtWs2mKD7lpvOmv+R+AkMsaI2Odft56qXzS
+ Bxv8HaXjJwY1/qvMpugDbTzFfAmbtY9afNODV1isCEL2z/rpoJstZCg0t3gvp00/TEu1KWu7p0D
+ Q2LBw4H3YXDEbf43dDO/JWpX6jMRqvCOpIy1iHfxb/1dWawNA7//X9byR0njTxWKudv/pZVp7vb
+ cyXv2TZEZzXDlnTeubHRto3Wz1GVRKCexXgydaefsADz8une15QqBXnQbrOP/q2H7JdWx0WEDm0
+ ndIeE7u7RboFxw01KrqUmMEtF+m20VUU6l8PjghBTFrCljjQXsnsI7BgNvr6y3Rv5YwXDbmuMAV
+ ELRoUReKa9ZLoRfEfvKcRFUxmpWP3q4h5pzodtZsi5tLmBkq/EtqOj0BDWYDljBj8kWx8FtZ9Vr
+ a6/phS1s1nUc9Gc3kDFFzz64WrbP5AvxMe1sEI/Q26BJ+r28PRrye/48TUuGvHjmCYFR2nPACxB
+ 9w=
+X-Received: by 2002:a05:6820:5585:b0:71a:f794:49be with SMTP id
+ 006d021491bc7-73ac7bac5camr9558191eaf.87.1798330688391; 
+ Sat, 26 Dec 2026 16:18:08 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.18.08
+ 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.18.07
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 16:18:09 -0800 (PST)
+ Sat, 26 Dec 2026 16:18:07 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 26 Dec 2026 17:17:36 -0700
-Subject: [PATCH v10 17/17] crypto: allwinner: add sun8i-ce hash driver
+Date: Sat, 26 Dec 2026 17:17:35 -0700
+Subject: [PATCH v10 16/17] crypto: allwinner: add sun8i-ce ECDSA verifier
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-submit-ce-series-v2-v10-17-923fb363742a@gmail.com>
+Message-Id: <20261226-submit-ce-series-v2-v10-16-923fb363742a@gmail.com>
 References: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 In-Reply-To: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 To: Svyatoslav Ryhel <clamor95@gmail.com>, Ion Agorria <ion@agorria.com>, 
@@ -172,119 +172,164 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Allwinner sun8i Crypto Engine includes hardware hash methods. Add a
-UCLASS_HASH child for the sun8i-ce parent so FIT hash verification can use
-the accelerator from U-Boot proper and SPL.
+The H6 and H616 Crypto Engines include an ECC engine which can verify
+ECDSA signatures. Add a UCLASS_ECDSA child for the sun8i-ce parent so FIT
+signature verification can use the hardware block from U-Boot proper and
+SPL.
 
-Support MD5, SHA1, SHA256, SHA384 and SHA512 with both one-shot and
-progressive operations. Progressive updates buffer partial blocks, submit
-complete blocks, feed each intermediate state back through hash input-IV
-mode and retain the total message length for final padding. Keep the full
-64-byte SHA384 internal state while returning its 48-byte digest. This
-allows discontiguous FIT configuration regions to be hashed without a
-software fallback.
+The CE takes explicit curve parameters for each operation. Provide tables
+for the curves accepted by U-Boot's FIT ECDSA parser: secp224r1,
+prime256v1, secp384r1 and secp521r1. Derive each curve's a = p - 3
+parameter from p instead of storing duplicate constants. Make each curve
+independently selectable for U-Boot proper and SPL. SRAM-constrained
+builds can keep only the curves they need. The task input layout follows
+the ECC verify buffer order used by Allwinner's CE implementation.
 
-Build the final hash padding in the driver. Process word-aligned input
-in zero-copy tasks of up to 64 MiB, even at a cacheline offset. For
-unaligned one-shot input, request a repack buffer sized to the data
-before padding, capped at 128 KiB.
-
-SPL's simple allocator does not reclaim freed storage. Reuse the idle
-padding buffer for small unaligned progressive updates. Allocate one
-128 KiB repack buffer on the first larger unaligned update and reuse it
-for subsequent large updates. Keep the task, padding and result storage
-in each progressive context.
-
-Map input, padding, optional state and a cacheline-rounded private output
-through the parent DMA objects. Keep the descriptor output length limited
-to the algorithm state, then submit hash work on the dedicated completion
-channel through the shared task-session API. Keep the session open
-across chunks and release each task's DMA mappings in reverse order
-once the task completes.
-
-H6 and H616 use bit-sized hash task lengths, so keep each submitted chunk
-within the 32-bit task descriptor field. Feed the watchdog from the shared
-CE polling path while waiting for hardware completion.
-
-In SPL, only advertise hash algorithms selected for that phase so
-SRAM-constrained builds do not accept wider algorithms unless requested.
-
-Progressive updates complete or abort their CE sessions before returning.
-The abort operation can therefore release the idle context directly after
-an update error.
+The CE input buffer uses fixed-width curve fields. Reuse the parameter
+packing logic for the message digest as well, so wider digests are
+truncated to the leftmost curve-width bytes according to ECDSA rules.
+Map the private input and result through the parent's cacheline-safe DMA
+objects. Round result storage to complete cachelines while keeping the
+descriptor output curve-sized. Submit ECC work on the dedicated asymmetric
+completion channel. After retirement, unmap the result and input exactly
+once before inspecting the result.
 
 Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/crypto/allwinner/sun8i-ce/Kconfig         |  26 ++
- drivers/crypto/allwinner/sun8i-ce/Makefile        |   1 +
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c |   6 +
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c | 501 ++++++++++++++++++++++
- drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h      |   5 +
- 5 files changed, 539 insertions(+)
+ drivers/crypto/allwinner/sun8i-ce/Kconfig          |  94 +++++
+ drivers/crypto/allwinner/sun8i-ce/Makefile         |   1 +
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c  |   6 +
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce-ecdsa.c | 382 +++++++++++++++++++++
+ drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h       |   3 +
+ 5 files changed, 486 insertions(+)
 
 diff --git a/drivers/crypto/allwinner/sun8i-ce/Kconfig b/drivers/crypto/allwinner/sun8i-ce/Kconfig
-index 01d58ac32fa..616f1a55c63 100644
+index ee011cf8280..01d58ac32fa 100644
 --- a/drivers/crypto/allwinner/sun8i-ce/Kconfig
 +++ b/drivers/crypto/allwinner/sun8i-ce/Kconfig
-@@ -42,6 +42,32 @@ config SPL_SUNXI_CE_AES
+@@ -41,3 +41,97 @@ config SPL_SUNXI_CE_AES
+ 	  Select this option to enable AES decryption in SPL using the Crypto
  	  Engine found in Allwinner H6 and H616 compatible SoCs. This can be
  	  used to decrypt FIT images before loading U-Boot proper.
- 
-+config SUNXI_CE_HASH
-+	bool "Allwinner sunxi CE hash"
++
++config SUNXI_CE_ECDSA
++	bool "Allwinner sunxi CE ECDSA verifier"
 +	depends on ARCH_SUNXI
-+	depends on DM_HASH
++	depends on ECDSA_VERIFY
 +	depends on CLK && DM_RESET
 +	select SUNXI_CE
 +	help
-+	  Select this option to enable hash calculation using the Crypto Engine
-+	  found in Allwinner sunxi SoCs. The driver supports MD5, SHA1,
-+	  SHA256, SHA384 and SHA512.
++	  Select this option to enable ECDSA signature verification using
++	  the Crypto Engine found in Allwinner sunxi SoCs. FIT image
++	  signatures can then be checked by the hardware accelerator in
++	  U-Boot proper. Digests wider than the selected curve are
++	  truncated according to ECDSA rules.
 +
-+config SPL_SUNXI_CE_HASH
-+	bool "Allwinner sunxi CE hash in SPL"
++config SPL_SUNXI_CE_ECDSA
++	bool "Allwinner sunxi CE ECDSA verifier in SPL"
 +	depends on ARCH_SUNXI
 +	depends on MACH_SUN50I_H6 || MACH_SUN50I_H616
 +	depends on SPL_DM
 +	depends on SPL_OF_CONTROL
-+	select SPL_DM_HASH
++	depends on SPL_ECDSA_VERIFY
 +	select SPL_CRYPTO
 +	select SPL_SUNXI_CE
 +	help
-+	  Select this option to enable hash calculation in SPL using the Crypto
-+	  Engine found in Allwinner H6 and H616 compatible SoCs. FIT image
-+	  hashes can then be calculated by the hardware accelerator before
-+	  U-Boot proper is loaded.
++	  Select this option to enable ECDSA signature verification in SPL
++	  using the Crypto Engine found in Allwinner H6 and H616 compatible
++	  SoCs.
++	  This allows SPL FIT image signatures to be checked by the hardware
++	  accelerator before U-Boot proper is loaded. Digests wider than the
++	  selected curve are truncated according to ECDSA rules.
 +
- config SUNXI_CE_ECDSA
- 	bool "Allwinner sunxi CE ECDSA verifier"
- 	depends on ARCH_SUNXI
++if SUNXI_CE_ECDSA
++
++config SUNXI_CE_ECDSA_SECP224R1
++	bool "Support secp224r1"
++	default y
++	help
++	  Enable the secp224r1 curve parameters for the sunxi CE ECDSA
++	  verifier.
++
++config SUNXI_CE_ECDSA_PRIME256V1
++	bool "Support prime256v1"
++	default y
++	help
++	  Enable the prime256v1 curve parameters for the sunxi CE ECDSA
++	  verifier.
++
++config SUNXI_CE_ECDSA_SECP384R1
++	bool "Support secp384r1"
++	default y
++	help
++	  Enable the secp384r1 curve parameters for the sunxi CE ECDSA
++	  verifier.
++
++config SUNXI_CE_ECDSA_SECP521R1
++	bool "Support secp521r1"
++	default y
++	help
++	  Enable the secp521r1 curve parameters for the sunxi CE ECDSA
++	  verifier.
++
++endif
++
++if SPL_SUNXI_CE_ECDSA
++
++config SPL_SUNXI_CE_ECDSA_SECP224R1
++	bool "Support secp224r1 in SPL"
++	default y
++	help
++	  Enable the secp224r1 curve parameters for the sunxi CE ECDSA
++	  verifier in SPL.
++
++config SPL_SUNXI_CE_ECDSA_PRIME256V1
++	bool "Support prime256v1 in SPL"
++	default y
++	help
++	  Enable the prime256v1 curve parameters for the sunxi CE ECDSA
++	  verifier in SPL.
++
++config SPL_SUNXI_CE_ECDSA_SECP384R1
++	bool "Support secp384r1 in SPL"
++	default y
++	help
++	  Enable the secp384r1 curve parameters for the sunxi CE ECDSA
++	  verifier in SPL.
++
++config SPL_SUNXI_CE_ECDSA_SECP521R1
++	bool "Support secp521r1 in SPL"
++	default y
++	help
++	  Enable the secp521r1 curve parameters for the sunxi CE ECDSA
++	  verifier in SPL.
++
++endif
 diff --git a/drivers/crypto/allwinner/sun8i-ce/Makefile b/drivers/crypto/allwinner/sun8i-ce/Makefile
-index 753ea827a0d..5baf65e40ec 100644
+index 2a8778065b1..753ea827a0d 100644
 --- a/drivers/crypto/allwinner/sun8i-ce/Makefile
 +++ b/drivers/crypto/allwinner/sun8i-ce/Makefile
-@@ -2,4 +2,5 @@
+@@ -2,3 +2,4 @@
  
  obj-$(CONFIG_$(PHASE_)SUNXI_CE) += sun8i-ce-core.o
  obj-$(CONFIG_$(PHASE_)SUNXI_CE_AES) += sun8i-ce-aes.o
-+obj-$(CONFIG_$(PHASE_)SUNXI_CE_HASH) += sun8i-ce-hash.o
- obj-$(CONFIG_$(PHASE_)SUNXI_CE_ECDSA) += sun8i-ce-ecdsa.o
++obj-$(CONFIG_$(PHASE_)SUNXI_CE_ECDSA) += sun8i-ce-ecdsa.o
 diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-index 0e5c6bf2c13..93f42c5d9b9 100644
+index 6c4ccf4c61f..0e5c6bf2c13 100644
 --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
 +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-core.c
-@@ -687,6 +687,12 @@ static int sunxi_ce_bind(struct udevice *dev)
+@@ -681,6 +681,12 @@ static int sunxi_ce_bind(struct udevice *dev)
  			return ret;
  	}
  
-+	if (CONFIG_IS_ENABLED(SUNXI_CE_HASH)) {
-+		ret = sunxi_ce_bind_child(dev, "sun8i-ce-hash");
++	if (CONFIG_IS_ENABLED(SUNXI_CE_ECDSA)) {
++		ret = sunxi_ce_bind_child(dev, "sun8i-ce-ecdsa");
 +		if (ret)
 +			return ret;
 +	}
@@ -292,529 +337,408 @@ index 0e5c6bf2c13..93f42c5d9b9 100644
  	return 0;
  }
  
-diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
+diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-ecdsa.c b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-ecdsa.c
 new file mode 100644
-index 00000000000..5dfa47c3636
+index 00000000000..f9b36347e4f
 --- /dev/null
-+++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-hash.c
-@@ -0,0 +1,501 @@
++++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce-ecdsa.c
+@@ -0,0 +1,382 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 James Hilliard
 + */
 +
-+#define LOG_CATEGORY UCLASS_HASH
-+
++#include <crypto/ecdsa-uclass.h>
 +#include <dm.h>
-+#include <limits.h>
 +#include <malloc.h>
 +#include <memalign.h>
-+#include <u-boot/hash.h>
-+#include <u-boot/md5.h>
-+#include <u-boot/sha1.h>
-+#include <u-boot/sha256.h>
-+#include <u-boot/sha512.h>
++#include <string.h>
 +#include <linux/kernel.h>
 +#include "sun8i-ce.h"
 +
-+#define SUNXI_CE_HASH_MAX_BLOCK_SIZE	SHA512_BLOCK_SIZE
-+#define SUNXI_CE_HASH_MAX_DIGEST_SIZE	SHA512_SUM_LEN
-+#define SUNXI_CE_HASH_RESULT_SIZE	ALIGN(SUNXI_CE_HASH_MAX_DIGEST_SIZE, \
++enum sunxi_ecdsa_field {
++	SUNXI_ECDSA_FIELD_N,
++	SUNXI_ECDSA_FIELD_S,
++	SUNXI_ECDSA_FIELD_E,
++	SUNXI_ECDSA_FIELD_R,
++	SUNXI_ECDSA_FIELD_P,
++	SUNXI_ECDSA_FIELD_A,
++	SUNXI_ECDSA_FIELD_GX,
++	SUNXI_ECDSA_FIELD_GY,
++	SUNXI_ECDSA_FIELD_QX,
++	SUNXI_ECDSA_FIELD_QY,
++	SUNXI_ECDSA_FIELD_N2,
++	SUNXI_ECDSA_FIELD_R2,
++	SUNXI_ECDSA_FIELD_COUNT,
++};
++
++#define SUNXI_ECDSA_MAX_WORDS						\
++	(CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP521R1) ? 17 :		\
++	 CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP384R1) ? 12 :		\
++	 CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_PRIME256V1) ? 8 :		\
++	 CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP224R1) ? 7 : 1)
++#define SUNXI_ECDSA_MAX_BYTES		(SUNXI_ECDSA_MAX_WORDS * sizeof(u32))
++#define SUNXI_ECDSA_MAX_SRC_BYTES	\
++	(SUNXI_ECDSA_FIELD_COUNT * SUNXI_ECDSA_MAX_BYTES)
++#define SUNXI_ECDSA_MAX_DST_BYTES	ALIGN(SUNXI_ECDSA_MAX_BYTES, \
 +					      ARCH_DMA_MINALIGN)
-+#define SUNXI_CE_HASH_MAX_PAD_SIZE	(2 * SUNXI_CE_HASH_MAX_BLOCK_SIZE)
-+#define SUNXI_CE_HASH_REPACK_SIZE	(128 * 1024)
-+#define SUNXI_CE_HASH_DIRECT_SIZE	(64 * 1024 * 1024)
-+#define SUNXI_CE_HASH_IV_INPUT		BIT(16)
-+#define SUNXI_CE_HASH_BLOCK_SIZE		64
 +
-+static_assert(IS_ALIGNED(SUNXI_CE_HASH_REPACK_SIZE,
-+			 SUNXI_CE_HASH_MAX_BLOCK_SIZE));
-+static_assert(IS_ALIGNED(SUNXI_CE_HASH_DIRECT_SIZE,
-+			 SUNXI_CE_HASH_MAX_BLOCK_SIZE));
-+
-+struct sunxi_hash_job {
++struct sunxi_ecdsa_job {
 +	struct sunxi_ce_task task __aligned(ARCH_DMA_MINALIGN);
-+	u8 pad[SUNXI_CE_HASH_MAX_PAD_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 result[SUNXI_CE_HASH_RESULT_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 state[SUNXI_CE_HASH_MAX_DIGEST_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 *repack;
++	u8 src[SUNXI_ECDSA_MAX_SRC_BYTES] __aligned(ARCH_DMA_MINALIGN);
++	u8 dst[SUNXI_ECDSA_MAX_DST_BYTES] __aligned(ARCH_DMA_MINALIGN);
 +};
 +
-+struct sunxi_hash_alg {
-+	u8 method;
-+	u8 block_size;
-+	u8 digest_size;
-+	u8 state_size;
-+	bool little_endian_len;
-+	bool available;
++struct sunxi_ecdsa_curve {
++	/* p, Gx, Gy and n as consecutive big-endian curve-width values. */
++	const u8 *params;
++	u16 bits;
++	u8 bytes;
++	u8 words;
 +};
 +
-+struct sunxi_hash_ctx {
-+	struct udevice *dev;
-+	const struct sunxi_hash_alg *alg;
-+	u64 total_len;
-+	u8 tail[SUNXI_CE_HASH_MAX_BLOCK_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	u8 state[SUNXI_CE_HASH_MAX_DIGEST_SIZE] __aligned(ARCH_DMA_MINALIGN);
-+	struct sunxi_hash_job job;
-+	size_t tail_len;
-+	bool state_valid;
++static const u8 ecdsa_p224_params[] = {
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x01,
++	/* Gx */
++	0xb7, 0x0e, 0x0c, 0xbd, 0x6b, 0xb4, 0xbf, 0x7f,
++	0x32, 0x13, 0x90, 0xb9, 0x4a, 0x03, 0xc1, 0xd3,
++	0x56, 0xc2, 0x11, 0x22, 0x34, 0x32, 0x80, 0xd6,
++	0x11, 0x5c, 0x1d, 0x21,
++	/* Gy */
++	0xbd, 0x37, 0x63, 0x88, 0xb5, 0xf7, 0x23, 0xfb,
++	0x4c, 0x22, 0xdf, 0xe6, 0xcd, 0x43, 0x75, 0xa0,
++	0x5a, 0x07, 0x47, 0x64, 0x44, 0xd5, 0x81, 0x99,
++	0x85, 0x00, 0x7e, 0x34,
++	/* n */
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x16, 0xa2,
++	0xe0, 0xb8, 0xf0, 0x3e, 0x13, 0xdd, 0x29, 0x45,
++	0x5c, 0x5c, 0x2a, 0x3d,
 +};
 +
-+static const struct sunxi_hash_alg sunxi_hash_algs[HASH_ALGO_NUM] = {
-+	[HASH_ALGO_MD5] = {
-+		.method = SUNXI_CE_METHOD_MD5,
-+		.block_size = SUNXI_CE_HASH_BLOCK_SIZE,
-+		.digest_size = MD5_SUM_LEN,
-+		.state_size = MD5_SUM_LEN,
-+		.little_endian_len = true,
-+		.available = !IS_ENABLED(CONFIG_XPL_BUILD) ||
-+			     CONFIG_IS_ENABLED(MD5),
-+	},
-+	[HASH_ALGO_SHA1] = {
-+		.method = SUNXI_CE_METHOD_SHA1,
-+		.block_size = SUNXI_CE_HASH_BLOCK_SIZE,
-+		.digest_size = SHA1_SUM_LEN,
-+		.state_size = SHA1_SUM_LEN,
-+		.available = !IS_ENABLED(CONFIG_XPL_BUILD) ||
-+			     CONFIG_IS_ENABLED(SHA1),
-+	},
-+	[HASH_ALGO_SHA256] = {
-+		.method = SUNXI_CE_METHOD_SHA256,
-+		.block_size = SUNXI_CE_HASH_BLOCK_SIZE,
-+		.digest_size = SHA256_SUM_LEN,
-+		.state_size = SHA256_SUM_LEN,
-+		.available = !IS_ENABLED(CONFIG_XPL_BUILD) ||
-+			     CONFIG_IS_ENABLED(SHA256),
-+	},
-+	[HASH_ALGO_SHA384] = {
-+		.method = SUNXI_CE_METHOD_SHA384,
-+		.block_size = SHA512_BLOCK_SIZE,
-+		.digest_size = SHA384_SUM_LEN,
-+		.state_size = SHA512_SUM_LEN,
-+		.available = !IS_ENABLED(CONFIG_XPL_BUILD) ||
-+			     CONFIG_IS_ENABLED(SHA384),
-+	},
-+	[HASH_ALGO_SHA512] = {
-+		.method = SUNXI_CE_METHOD_SHA512,
-+		.block_size = SHA512_BLOCK_SIZE,
-+		.digest_size = SHA512_SUM_LEN,
-+		.state_size = SHA512_SUM_LEN,
-+		.available = !IS_ENABLED(CONFIG_XPL_BUILD) ||
-+			     CONFIG_IS_ENABLED(SHA512),
-+	},
++static const u8 ecdsa_p256_params[] = {
++	0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x01,
++	0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	/* Gx */
++	0x6b, 0x17, 0xd1, 0xf2, 0xe1, 0x2c, 0x42, 0x47,
++	0xf8, 0xbc, 0xe6, 0xe5, 0x63, 0xa4, 0x40, 0xf2,
++	0x77, 0x03, 0x7d, 0x81, 0x2d, 0xeb, 0x33, 0xa0,
++	0xf4, 0xa1, 0x39, 0x45, 0xd8, 0x98, 0xc2, 0x96,
++	/* Gy */
++	0x4f, 0xe3, 0x42, 0xe2, 0xfe, 0x1a, 0x7f, 0x9b,
++	0x8e, 0xe7, 0xeb, 0x4a, 0x7c, 0x0f, 0x9e, 0x16,
++	0x2b, 0xce, 0x33, 0x57, 0x6b, 0x31, 0x5e, 0xce,
++	0xcb, 0xb6, 0x40, 0x68, 0x37, 0xbf, 0x51, 0xf5,
++	/* n */
++	0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xbc, 0xe6, 0xfa, 0xad, 0xa7, 0x17, 0x9e, 0x84,
++	0xf3, 0xb9, 0xca, 0xc2, 0xfc, 0x63, 0x25, 0x51,
 +};
 +
-+static const struct sunxi_hash_alg *sunxi_hash_get_alg(enum HASH_ALGO algo)
-+{
-+	if ((u32)algo >= ARRAY_SIZE(sunxi_hash_algs) ||
-+	    !sunxi_hash_algs[algo].available)
-+		return NULL;
++static const u8 ecdsa_p384_params[] = {
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xfe,
++	0xff, 0xff, 0xff, 0xff, 0x00, 0x00, 0x00, 0x00,
++	0x00, 0x00, 0x00, 0x00, 0xff, 0xff, 0xff, 0xff,
++	/* Gx */
++	0xaa, 0x87, 0xca, 0x22, 0xbe, 0x8b, 0x05, 0x37,
++	0x8e, 0xb1, 0xc7, 0x1e, 0xf3, 0x20, 0xad, 0x74,
++	0x6e, 0x1d, 0x3b, 0x62, 0x8b, 0xa7, 0x9b, 0x98,
++	0x59, 0xf7, 0x41, 0xe0, 0x82, 0x54, 0x2a, 0x38,
++	0x55, 0x02, 0xf2, 0x5d, 0xbf, 0x55, 0x29, 0x6c,
++	0x3a, 0x54, 0x5e, 0x38, 0x72, 0x76, 0x0a, 0xb7,
++	/* Gy */
++	0x36, 0x17, 0xde, 0x4a, 0x96, 0x26, 0x2c, 0x6f,
++	0x5d, 0x9e, 0x98, 0xbf, 0x92, 0x92, 0xdc, 0x29,
++	0xf8, 0xf4, 0x1d, 0xbd, 0x28, 0x9a, 0x14, 0x7c,
++	0xe9, 0xda, 0x31, 0x13, 0xb5, 0xf0, 0xb8, 0xc0,
++	0x0a, 0x60, 0xb1, 0xce, 0x1d, 0x7e, 0x81, 0x9d,
++	0x7a, 0x43, 0x1d, 0x7c, 0x90, 0xea, 0x0e, 0x5f,
++	/* n */
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xc7, 0x63, 0x4d, 0x81, 0xf4, 0x37, 0x2d, 0xdf,
++	0x58, 0x1a, 0x0d, 0xb2, 0x48, 0xb0, 0xa7, 0x7a,
++	0xec, 0xec, 0x19, 0x6a, 0xcc, 0xc5, 0x29, 0x73,
++};
 +
-+	return &sunxi_hash_algs[algo];
++static const u8 ecdsa_p521_params[] = {
++	0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff,
++	/* Gx */
++	0x00, 0xc6, 0x85, 0x8e, 0x06, 0xb7, 0x04, 0x04,
++	0xe9, 0xcd, 0x9e, 0x3e, 0xcb, 0x66, 0x23, 0x95,
++	0xb4, 0x42, 0x9c, 0x64, 0x81, 0x39, 0x05, 0x3f,
++	0xb5, 0x21, 0xf8, 0x28, 0xaf, 0x60, 0x6b, 0x4d,
++	0x3d, 0xba, 0xa1, 0x4b, 0x5e, 0x77, 0xef, 0xe7,
++	0x59, 0x28, 0xfe, 0x1d, 0xc1, 0x27, 0xa2, 0xff,
++	0xa8, 0xde, 0x33, 0x48, 0xb3, 0xc1, 0x85, 0x6a,
++	0x42, 0x9b, 0xf9, 0x7e, 0x7e, 0x31, 0xc2, 0xe5,
++	0xbd, 0x66,
++	/* Gy */
++	0x01, 0x18, 0x39, 0x29, 0x6a, 0x78, 0x9a, 0x3b,
++	0xc0, 0x04, 0x5c, 0x8a, 0x5f, 0xb4, 0x2c, 0x7d,
++	0x1b, 0xd9, 0x98, 0xf5, 0x44, 0x49, 0x57, 0x9b,
++	0x44, 0x68, 0x17, 0xaf, 0xbd, 0x17, 0x27, 0x3e,
++	0x66, 0x2c, 0x97, 0xee, 0x72, 0x99, 0x5e, 0xf4,
++	0x26, 0x40, 0xc5, 0x50, 0xb9, 0x01, 0x3f, 0xad,
++	0x07, 0x61, 0x35, 0x3c, 0x70, 0x86, 0xa2, 0x72,
++	0xc2, 0x40, 0x88, 0xbe, 0x94, 0x76, 0x9f, 0xd1,
++	0x66, 0x50,
++	/* n */
++	0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff,
++	0xff, 0xfa, 0x51, 0x86, 0x87, 0x83, 0xbf, 0x2f,
++	0x96, 0x6b, 0x7f, 0xcc, 0x01, 0x48, 0xf7, 0x09,
++	0xa5, 0xd0, 0x3b, 0xb5, 0xc9, 0xb8, 0x89, 0x9c,
++	0x47, 0xae, 0xbb, 0x6f, 0xb7, 0x1e, 0x91, 0x38,
++	0x64, 0x09,
++};
++
++static const struct sunxi_ecdsa_curve sunxi_ecdsa_secp224r1 = {
++	.bits = 224,
++	.bytes = 28,
++	.words = 7,
++	.params = ecdsa_p224_params,
++};
++
++static const struct sunxi_ecdsa_curve sunxi_ecdsa_prime256v1 = {
++	.bits = 256,
++	.bytes = 32,
++	.words = 8,
++	.params = ecdsa_p256_params,
++};
++
++static const struct sunxi_ecdsa_curve sunxi_ecdsa_secp384r1 = {
++	.bits = 384,
++	.bytes = 48,
++	.words = 12,
++	.params = ecdsa_p384_params,
++};
++
++static const struct sunxi_ecdsa_curve sunxi_ecdsa_secp521r1 = {
++	.bits = 521,
++	.bytes = 66,
++	.words = 17,
++	.params = ecdsa_p521_params,
++};
++
++static const struct sunxi_ecdsa_curve *
++sunxi_ecdsa_find_curve(const struct ecdsa_public_key *pubkey)
++{
++	if (CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP224R1) &&
++	    !strcmp(pubkey->curve_name, "secp224r1"))
++		return &sunxi_ecdsa_secp224r1;
++	if (CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_PRIME256V1) &&
++	    !strcmp(pubkey->curve_name, "prime256v1"))
++		return &sunxi_ecdsa_prime256v1;
++	if (CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP384R1) &&
++	    !strcmp(pubkey->curve_name, "secp384r1"))
++		return &sunxi_ecdsa_secp384r1;
++	if (CONFIG_IS_ENABLED(SUNXI_CE_ECDSA_SECP521R1) &&
++	    !strcmp(pubkey->curve_name, "secp521r1"))
++		return &sunxi_ecdsa_secp521r1;
++
++	return NULL;
 +}
 +
-+static size_t sunxi_hash_pad(const struct sunxi_hash_alg *alg, u8 *pad,
-+			     const u8 *tail, size_t tail_len, size_t len)
++static u8 *sunxi_ecdsa_copy_le_param(u8 *dst,
++				     const struct sunxi_ecdsa_curve *curve,
++				     const void *src, size_t len)
 +{
-+	size_t block_size = alg->block_size;
-+	size_t rem = len % block_size;
-+	size_t len_size = block_size == SHA512_BLOCK_SIZE ? 16 : 8;
-+	size_t pad_len, len_off;
-+	u64 bits;
++	const u8 *p = src;
++	size_t copy_len;
++	int i;
 +
-+	pad_len = tail_len + (rem < block_size - len_size ?
-+			       block_size - rem : 2 * block_size - rem);
++	copy_len = min_t(size_t, len, curve->bytes);
++	for (i = 0; i < copy_len; i++)
++		dst[i] = p[copy_len - 1 - i];
 +
-+	memset(pad, 0, pad_len);
-+	if (tail_len)
-+		memcpy(pad, tail, tail_len);
-+	pad[tail_len] = 0x80;
-+
-+	bits = (u64)len << 3;
-+	len_off = pad_len - 8;
-+	if (alg->little_endian_len) {
-+		bits = cpu_to_le64(bits);
-+		memcpy(pad + len_off, &bits, sizeof(bits));
-+	} else {
-+		bits = cpu_to_be64(bits);
-+		memcpy(pad + len_off, &bits, sizeof(bits));
-+	}
-+
-+	return pad_len;
++	return dst + curve->words * sizeof(u32);
 +}
 +
-+static void sunxi_hash_fill_task(struct sunxi_ce_priv *ce,
-+				 struct sunxi_hash_job *job,
-+				 dma_addr_t iv,
-+				 dma_addr_t src, size_t src_len,
-+				 dma_addr_t pad, size_t pad_len,
-+				 dma_addr_t result, size_t state_len)
++static void sunxi_ecdsa_fill_src(struct sunxi_ecdsa_job *job,
++				 const struct sunxi_ecdsa_curve *curve,
++				 const struct ecdsa_public_key *pubkey,
++				 const void *hash, size_t hash_len,
++				 const void *signature)
 +{
-+	struct sunxi_ce_task *task = &job->task;
-+	u32 total_len = src_len + pad_len;
-+	u32 sg = 0;
++	const u8 *r = signature;
++	const u8 *s = r + curve->bytes;
++	const u8 *p = curve->params;
++	const u8 *gx = p + curve->bytes;
++	const u8 *gy = gx + curve->bytes;
++	const u8 *n = gy + curve->bytes;
++	const void *params[SUNXI_ECDSA_FIELD_COUNT] = {
++		[SUNXI_ECDSA_FIELD_N] = n,
++		[SUNXI_ECDSA_FIELD_S] = s,
++		[SUNXI_ECDSA_FIELD_E] = hash,
++		[SUNXI_ECDSA_FIELD_R] = r,
++		[SUNXI_ECDSA_FIELD_P] = p,
++		[SUNXI_ECDSA_FIELD_A] = p,
++		[SUNXI_ECDSA_FIELD_GX] = gx,
++		[SUNXI_ECDSA_FIELD_GY] = gy,
++		[SUNXI_ECDSA_FIELD_QX] = pubkey->x,
++		[SUNXI_ECDSA_FIELD_QY] = pubkey->y,
++		[SUNXI_ECDSA_FIELD_N2] = n,
++		[SUNXI_ECDSA_FIELD_R2] = r,
++	};
++	u8 *dst = job->src;
++	u32 i;
 +
-+	memset(task, 0, sizeof(*task));
++	/*
++	 * The CE manual specifies this fixed sequence of little-endian
++	 * curve-width fields for ECC signature verification:
++	 *
++	 *   n, s, e, r, p, a, Gx, Gy, Qx, Qy, n, r
++	 */
++	for (i = 0; i < ARRAY_SIZE(params); i++) {
++		u8 *field = dst;
++		size_t len = i == SUNXI_ECDSA_FIELD_E ? hash_len : curve->bytes;
 +
-+	task->t_common_ctl = iv ? SUNXI_CE_HASH_IV_INPUT : 0;
-+	if (iv)
-+		task->t_iv = sunxi_ce_desc_dma_addr(ce, iv);
-+	task->t_dlen = total_len * 8;
++		dst = sunxi_ecdsa_copy_le_param(dst, curve, params[i], len);
++		if (i == SUNXI_ECDSA_FIELD_A) {
++			u32 borrow;
 +
-+	if (src_len) {
-+		task->t_src[sg].addr = sunxi_ce_desc_dma_addr(ce, src);
-+		task->t_src[sg].len = src_len / sizeof(u32);
-+		sg++;
-+	}
-+	if (pad_len) {
-+		task->t_src[sg].addr = sunxi_ce_desc_dma_addr(ce, pad);
-+		task->t_src[sg].len = pad_len / sizeof(u32);
-+	}
++			/* All supported NIST curves use a = p - 3. */
++			for (borrow = 3; borrow; field++) {
++				u8 val = *field;
 +
-+	task->t_dst[0].addr = sunxi_ce_desc_dma_addr(ce, result);
-+	task->t_dst[0].len = state_len / sizeof(u32);
-+}
-+
-+static int sunxi_hash_run_chunk(struct sunxi_ce_priv *ce,
-+				struct sunxi_ce_session *session,
-+				struct sunxi_hash_job *job,
-+				u32 method,
-+				const void *src, size_t src_len, size_t pad_len,
-+				const void *iv, size_t state_len)
-+{
-+	struct sunxi_ce_dma_buf result_dma = { };
-+	struct sunxi_ce_dma_buf src_dma = { };
-+	struct sunxi_ce_dma_buf pad_dma = { };
-+	struct sunxi_ce_dma_buf iv_dma = { };
-+	int ret;
-+
-+	if (!IS_ALIGNED(src_len, sizeof(u32)) ||
-+	    !IS_ALIGNED(pad_len, sizeof(u32)) ||
-+	    src_len > U32_MAX / 8 || pad_len > U32_MAX / 8 - src_len)
-+		return -EINVAL;
-+
-+	ret = sunxi_ce_dma_map(ce, &src_dma, (void *)src, src_len,
-+			       DMA_TO_DEVICE);
-+	if (ret)
-+		goto out_unmap;
-+	ret = sunxi_ce_dma_map(ce, &pad_dma, job->pad, pad_len,
-+			       DMA_TO_DEVICE);
-+	if (ret)
-+		goto out_unmap;
-+	ret = sunxi_ce_dma_map(ce, &iv_dma, (void *)iv, iv ? state_len : 0,
-+			       DMA_TO_DEVICE);
-+	if (ret)
-+		goto out_unmap;
-+	ret = sunxi_ce_dma_map(ce, &result_dma, job->result,
-+			       sizeof(job->result),
-+			       DMA_FROM_DEVICE);
-+	if (ret)
-+		goto out_unmap;
-+
-+	sunxi_hash_fill_task(ce, job, iv_dma.dma, src_dma.dma,
-+			     src_len, pad_dma.dma, pad_len, result_dma.dma,
-+			     state_len);
-+
-+	ret = sunxi_ce_session_run_chain_or_close(session,
-+						  SUNXI_CE_CHANNEL_HASH, method,
-+						  &job->task, 1);
-+
-+out_unmap:
-+	sunxi_ce_dma_unmap(&result_dma);
-+	sunxi_ce_dma_unmap(&iv_dma);
-+	sunxi_ce_dma_unmap(&pad_dma);
-+	sunxi_ce_dma_unmap(&src_dma);
-+
-+	return ret;
-+}
-+
-+static int sunxi_hash_run_stream(struct sunxi_ce_priv *ce,
-+				 struct sunxi_hash_job *job,
-+				 u32 method,
-+				 const u8 *src, size_t src_len,
-+				 size_t pad_len, size_t state_len,
-+				 const void *initial_iv)
-+{
-+	struct sunxi_ce_session session;
-+	const void *iv = initial_iv;
-+	const void *chunk;
-+	size_t chunk_size = SUNXI_CE_HASH_DIRECT_SIZE;
-+	u8 *repack = NULL;
-+	int ret;
-+
-+	if (src_len && !IS_ALIGNED((uintptr_t)src, sizeof(u32))) {
-+		/* The padding buffer is idle during progressive updates. */
-+		if (!pad_len && src_len <= sizeof(job->pad)) {
-+			repack = job->pad;
-+		} else {
-+			chunk_size = SUNXI_CE_HASH_REPACK_SIZE;
-+			/* Only a one-shot digest knows its final input size. */
-+			if (pad_len && src_len < chunk_size)
-+				chunk_size = src_len;
-+			if (!job->repack)
-+				job->repack = malloc_cache_aligned(chunk_size);
-+			if (!job->repack)
-+				return -ENOMEM;
-+			repack = job->repack;
++				*field = val - borrow;
++				borrow = val < borrow;
++			}
 +		}
 +	}
++}
 +
-+	ret = sunxi_ce_session_begin(ce,
-+				     SUNXI_CE_CHAN_MASK(SUNXI_CE_CHANNEL_HASH),
-+				     &session);
++static void sunxi_ecdsa_fill_task(struct sunxi_ce_priv *priv,
++				  struct sunxi_ecdsa_job *job,
++				  const struct sunxi_ecdsa_curve *curve,
++				  dma_addr_t src, dma_addr_t dst)
++{
++	struct sunxi_ce_task *task = &job->task;
++	u32 bytes = curve->words * sizeof(u32);
++
++	task->t_asym_ctl = curve->words |
++			   (SUNXI_CE_ECC_OP_VERIFY << SUNXI_CE_ECC_OP_SHIFT);
++	/* The ECC engine uses a byte-sized task length. */
++	task->t_dlen = SUNXI_ECDSA_FIELD_COUNT * bytes;
++	task->t_src[0].addr = sunxi_ce_desc_dma_addr(priv, src);
++	task->t_src[0].len = task->t_dlen / sizeof(u32);
++	task->t_dst[0].addr = sunxi_ce_desc_dma_addr(priv, dst);
++	task->t_dst[0].len = curve->words;
++}
++
++static int sunxi_ecdsa_run(struct sunxi_ce_priv *priv,
++			   struct sunxi_ecdsa_job *job,
++			   const struct sunxi_ecdsa_curve *curve)
++{
++	size_t dst_len = curve->words * sizeof(u32);
++	size_t src_len = SUNXI_ECDSA_FIELD_COUNT * dst_len;
++	struct sunxi_ce_dma_buf src_dma = { };
++	struct sunxi_ce_dma_buf dst_dma = { };
++	u32 result;
++	int ret;
++
++	ret = sunxi_ce_dma_map(priv, &src_dma, job->src, src_len,
++			       DMA_TO_DEVICE);
++	if (ret)
++		goto out;
++	ret = sunxi_ce_dma_map(priv, &dst_dma, job->dst, sizeof(job->dst),
++			       DMA_FROM_DEVICE);
++	if (ret)
++		goto out;
++
++	sunxi_ecdsa_fill_task(priv, job, curve, src_dma.dma, dst_dma.dma);
++
++	ret = sunxi_ce_run_task(priv, SUNXI_CE_CHANNEL_ASYM,
++				SUNXI_CE_METHOD_ECC, &job->task);
++
++out:
++	sunxi_ce_dma_unmap(&dst_dma);
++	sunxi_ce_dma_unmap(&src_dma);
 +	if (ret)
 +		return ret;
 +
-+	while (src_len > chunk_size) {
-+		chunk = src;
-+		if (repack) {
-+			memcpy(repack, src, chunk_size);
-+			chunk = repack;
-+		}
-+		ret = sunxi_hash_run_chunk(ce, &session, job, method, chunk,
-+					   chunk_size, 0, iv, state_len);
-+		if (ret)
-+			goto out_close;
++	result = *(u32 *)job->dst;
 +
-+		memcpy(job->state, job->result, state_len);
-+		iv = job->state;
-+		src += chunk_size;
-+		src_len -= chunk_size;
-+	}
-+
-+	chunk = src;
-+	if (repack) {
-+		memcpy(repack, src, src_len);
-+		chunk = repack;
-+	}
-+	ret = sunxi_hash_run_chunk(ce, &session, job, method, chunk, src_len,
-+				   pad_len, iv, state_len);
-+out_close:
-+	return sunxi_ce_session_close(&session, ret);
++	return result == 1 ? 0 : -EPERM;
 +}
 +
-+static int sunxi_hash_digest(struct udevice *dev, enum HASH_ALGO hash_algo,
-+			     const void *ibuf, const uint32_t ilen, void *obuf)
++static int sunxi_ecdsa_verify_dm(struct udevice *dev,
++				 const struct ecdsa_public_key *pubkey,
++				 const void *hash, size_t hash_len,
++				 const void *signature, size_t sig_len)
 +{
-+	struct sunxi_ce_priv *ce = dev_get_priv(dev_get_parent(dev));
-+	const struct sunxi_hash_alg *alg;
-+	size_t src_len = ALIGN_DOWN(ilen, sizeof(u32));
-+	size_t tail_len = ilen - src_len;
-+	struct sunxi_hash_job *job;
-+	const u8 *tail = ibuf;
-+	size_t pad_len;
-+	u8 digest_size, state_size;
-+	u32 method;
++	struct sunxi_ce_priv *priv = dev_get_priv(dev_get_parent(dev));
++	const struct sunxi_ecdsa_curve *curve;
++	struct sunxi_ecdsa_job *job;
 +	int ret;
 +
-+	alg = sunxi_hash_get_alg(hash_algo);
-+	if (!alg)
-+		return -EOPNOTSUPP;
-+	if ((!ibuf && ilen) || !obuf)
++	if (!priv || !pubkey || !pubkey->curve_name || !pubkey->x ||
++	    !pubkey->y || !hash || !hash_len || !signature)
 +		return -EINVAL;
-+	if (ilen > UINTPTR_MAX - (uintptr_t)ibuf)
-+		return -EOVERFLOW;
-+	method = alg->method;
-+	digest_size = alg->digest_size;
-+	state_size = alg->state_size;
++
++	curve = sunxi_ecdsa_find_curve(pubkey);
++	if (!curve || pubkey->size_bits != curve->bits ||
++	    sig_len != curve->bytes * 2)
++		return -EINVAL;
 +
 +	job = malloc_cache_aligned(sizeof(*job));
 +	if (!job)
 +		return -ENOMEM;
-+	job->repack = NULL;
 +
-+	if (tail_len)
-+		tail += src_len;
++	memset(job, 0, sizeof(*job));
++	sunxi_ecdsa_fill_src(job, curve, pubkey, hash, hash_len, signature);
 +
-+	pad_len = sunxi_hash_pad(alg, job->pad, tail, tail_len, ilen);
-+	ret = sunxi_hash_run_stream(ce, job, method, ibuf, src_len, pad_len,
-+				    state_size, NULL);
-+	if (ret)
-+		goto out;
-+
-+	memcpy(obuf, job->result, digest_size);
-+
-+out:
-+	free(job->repack);
++	ret = sunxi_ecdsa_run(priv, job, curve);
 +	free(job);
 +
 +	return ret;
 +}
 +
-+static int sunxi_hash_process_blocks(struct sunxi_hash_ctx *ctx,
-+				     const void *src, size_t len)
-+{
-+	struct sunxi_ce_priv *ce = dev_get_priv(dev_get_parent(ctx->dev));
-+	struct sunxi_hash_job *job = &ctx->job;
-+	int ret;
-+
-+	if (!len)
-+		return 0;
-+	if (!IS_ALIGNED(len, ctx->alg->block_size))
-+		return -EINVAL;
-+
-+	ret = sunxi_hash_run_stream(ce, job, ctx->alg->method, src, len, 0,
-+				    ctx->alg->state_size,
-+				    ctx->state_valid ? ctx->state : NULL);
-+	if (!ret) {
-+		memcpy(ctx->state, job->result, ctx->alg->state_size);
-+		ctx->state_valid = true;
-+	}
-+
-+	return ret;
-+}
-+
-+static int sunxi_hash_init(struct udevice *dev, enum HASH_ALGO algo,
-+			   void **ctxp)
-+{
-+	const struct sunxi_hash_alg *alg;
-+	struct sunxi_hash_ctx *ctx;
-+
-+	alg = sunxi_hash_get_alg(algo);
-+	if (!alg)
-+		return -EOPNOTSUPP;
-+
-+	ctx = memalign(ARCH_DMA_MINALIGN, sizeof(*ctx));
-+	if (!ctx)
-+		return -ENOMEM;
-+
-+	memset(ctx, 0, sizeof(*ctx));
-+	ctx->dev = dev;
-+	ctx->alg = alg;
-+	*ctxp = ctx;
-+
-+	return 0;
-+}
-+
-+static int sunxi_hash_update(struct udevice *dev, void *data,
-+			     const void *ibuf, u32 ilen)
-+{
-+	struct sunxi_hash_ctx *ctx = data;
-+	const u8 *src = ibuf;
-+	size_t block_size = ctx->alg->block_size;
-+	size_t process_len;
-+	size_t fill;
-+	u64 total_len;
-+	int ret;
-+
-+	if ((!ibuf && ilen) || ctx->dev != dev)
-+		return -EINVAL;
-+	if (ctx->total_len > U64_MAX - ilen)
-+		return -EOVERFLOW;
-+	total_len = ctx->total_len + ilen;
-+
-+	if (ctx->tail_len) {
-+		fill = block_size - ctx->tail_len;
-+		if (ilen < fill) {
-+			memcpy(ctx->tail + ctx->tail_len, src, ilen);
-+			ctx->tail_len += ilen;
-+			ctx->total_len = total_len;
-+			return 0;
-+		}
-+
-+		memcpy(ctx->tail + ctx->tail_len, src, fill);
-+		ret = sunxi_hash_process_blocks(ctx, ctx->tail, block_size);
-+		if (ret)
-+			return ret;
-+		ctx->tail_len = 0;
-+		src += fill;
-+		ilen -= fill;
-+	}
-+
-+	process_len = ALIGN_DOWN(ilen, block_size);
-+	if (process_len) {
-+		ret = sunxi_hash_process_blocks(ctx, src, process_len);
-+		if (ret)
-+			return ret;
-+		src += process_len;
-+		ilen -= process_len;
-+	}
-+
-+	if (ilen) {
-+		memcpy(ctx->tail, src, ilen);
-+		ctx->tail_len = ilen;
-+	}
-+	ctx->total_len = total_len;
-+
-+	return 0;
-+}
-+
-+static int sunxi_hash_abort(struct udevice *dev, void *data)
-+{
-+	struct sunxi_hash_ctx *ctx = data;
-+	int ret = ctx->dev == dev ? 0 : -EINVAL;
-+
-+	free(ctx->job.repack);
-+	free(ctx);
-+
-+	return ret;
-+}
-+
-+static int sunxi_hash_finish(struct udevice *dev, void *data, void *obuf)
-+{
-+	struct sunxi_hash_ctx *ctx = data;
-+	struct sunxi_ce_priv *ce = dev_get_priv(dev_get_parent(dev));
-+	struct sunxi_hash_job *job = &ctx->job;
-+	size_t pad_len;
-+	int ret;
-+
-+	if (!obuf || ctx->dev != dev) {
-+		ret = -EINVAL;
-+		goto out_free_ctx;
-+	}
-+
-+	pad_len = sunxi_hash_pad(ctx->alg, job->pad, ctx->tail,
-+				 ctx->tail_len, ctx->total_len);
-+	ret = sunxi_hash_run_stream(ce, job, ctx->alg->method, NULL, 0,
-+				    pad_len, ctx->alg->state_size,
-+				    ctx->state_valid ? ctx->state : NULL);
-+	if (!ret)
-+		memcpy(obuf, job->result, ctx->alg->digest_size);
-+
-+out_free_ctx:
-+	sunxi_hash_abort(dev, ctx);
-+
-+	return ret;
-+}
-+
-+static int sunxi_hash_digest_wd(struct udevice *dev, enum HASH_ALGO algo,
-+				const void *ibuf, const uint32_t ilen,
-+				void *obuf, uint32_t chunk_sz)
-+{
-+	return sunxi_hash_digest(dev, algo, ibuf, ilen, obuf);
-+}
-+
-+static const struct hash_ops sunxi_hash_ops = {
-+	.hash_init = sunxi_hash_init,
-+	.hash_update = sunxi_hash_update,
-+	.hash_finish = sunxi_hash_finish,
-+	.hash_abort = sunxi_hash_abort,
-+	.hash_digest = sunxi_hash_digest,
-+	.hash_digest_wd = sunxi_hash_digest_wd,
++static const struct ecdsa_ops sunxi_ecdsa_ops = {
++	.verify = sunxi_ecdsa_verify_dm,
 +};
 +
-+U_BOOT_DRIVER(sun8i_ce_hash) = {
-+	.name = "sun8i-ce-hash",
-+	.id = UCLASS_HASH,
-+	.ops = &sunxi_hash_ops,
++U_BOOT_DRIVER(sun8i_ce_ecdsa) = {
++	.name = "sun8i-ce-ecdsa",
++	.id = UCLASS_ECDSA,
++	.ops = &sunxi_ecdsa_ops,
 +	.flags = DM_FLAG_PRE_RELOC,
 +};
 diff --git a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-index d5b7edd357d..b7bb899c5f0 100644
+index d0035af559a..d5b7edd357d 100644
 --- a/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
 +++ b/drivers/crypto/allwinner/sun8i-ce/sun8i-ce.h
-@@ -21,6 +21,11 @@
+@@ -21,6 +21,9 @@
  #define SUNXI_CE_COMM_INT		BIT(31)
  #define SUNXI_CE_METHOD_AES		0
  #define SUNXI_CE_METHOD_RAES		0x30
-+#define SUNXI_CE_METHOD_MD5		16
-+#define SUNXI_CE_METHOD_SHA1		17
-+#define SUNXI_CE_METHOD_SHA256		19
-+#define SUNXI_CE_METHOD_SHA384		20
-+#define SUNXI_CE_METHOD_SHA512		21
- #define SUNXI_CE_METHOD_ECC		33
- #define SUNXI_CE_ECC_OP_VERIFY		7
- #define SUNXI_CE_ECC_OP_SHIFT		16
++#define SUNXI_CE_METHOD_ECC		33
++#define SUNXI_CE_ECC_OP_VERIFY		7
++#define SUNXI_CE_ECC_OP_SHIFT		16
+ #define SUNXI_CE_MAX_SG			8
+ #define SUNXI_CE_MAX_CHANS		4
+ #define SUNXI_CE_CHAN_ERR_MASK(x)	(0xffU << ((x) * 8))
 
 -- 
 2.53.0
