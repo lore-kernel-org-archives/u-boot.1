@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E73DA606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD913606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=0Ccqzsvt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VjTgupiU
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=z+0txtBJ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3eTVOcT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id ABE4280DA2;
-	Sun, 27 Dec 2026 00:18:09 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B985080CA3;
+	Sun, 27 Dec 2026 00:18:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id jIt7LNgvjW-S; Sun, 27 Dec 2026 00:18:08 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2318880D88
+ id C82RE3Glp9m7; Sun, 27 Dec 2026 00:18:11 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 3663D80C74
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330688;
-	b=ZPbPmhvlc8ahPo7zvo3/AyneFPFuQTWpZoO7in8VOzSwPa2yIyJf4N3yrotDe0sIgw7v
-	 htxYUhIe1F8C+8oYrEW8wdELhuTIGDWYhdt4fs8Bhu3uy4F97bP7ua5ZBur/khAVKQaUl
-	 eazjGkjOVHq4aar1xjEA0kERdGJRET/wMJKCVIucInc69rKxTzr2TlUqZrU0Z2zq8Wg9t
-	 sozBwLrgIFgTSY991OApHp28o3gi7rRybOfnyaR7EaNME3glTR98Wmeq+BYUlfAkDhiuR
-	 ZkaP5qoTsuBOF4gCX7U4vPOGh9F4WqMUxQwq/xBwvHtMK0hGzC5cdTZoHrzLlhS7Q3Q==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330690;
+	b=SXkI0ccaXIHXboeUbiOm+u0KSSJlWJ1/z6VgNydXxxa3IAWMUJ9niPBMkoA4GiUQL8/3
+	 SXnrBGLFbWe9me86PETCniZKuK13fn+hP2mTQelRXKvAP2XcD4D/hz+Gmwx5OGwZDQcjC
+	 ap/y1jj0JNRHS0M7La6tfnXk95ngvrCCsV0MnZGV3MM/ss+/fVsm2pCBaxCX3kidbtOqi
+	 FWN/L78VScAfV1s18+Ba8WIMOytjT5WRgZJQ0wP5wSiZUIPK6AjGEtipFXzZlMN265x3B
+	 ngevpo/GWCbaZ/KLn6oISToqSFrdYKrVddIXxD2jThQYmQwTTJBqemOBquy+R6yV1sw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798330688;
+	c=relaxed/relaxed; t=1798330690;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,119 +33,120 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=q6n3sypA/idOlTkteYMvJOR2h9berGYDMu/px69+N9A=;
-	b=X3HYuTMMD1g9X8Gw4xyoNXzhMPCeF9ERUynJb2nad13S1hYtZFSujKCzBQOIour91qjk
-	 wnkwC7L4ZkZuoA2r2wsQhlkmG4bQft0IPHc4MzADBfoBj6pLSdZMFG/O/ylgOssGMB2/i
-	 wPr3TBaucmJlCSDkTMdoheFNbjex/GXlMGc7sM495svOiyrydmJRKR8oiUAodCiJ7Z1H8
-	 dzlND3n6qebWbIeViNoN3oKtFaqrBi4yOeMHR6w+Jz047H9U0AGpg4FWl11RasUixwiqR
-	 F1q3dxYm33hp2PYlHpiuh5LHpbyNXmulaXFq/xFS+L2rnl3Hzu6sJPXK7SVQDorKAwg==
+	bh=ZAu7WHmBPwrqUkzlY5HMDYVjYootzchjEKqYoV/JvFM=;
+	b=LwPSmG3A65AnKti+DWUwlZ6PMI0p8DP4reTe/86w6ZPGfBS0++Y8XLLgqflqgz73tOSs
+	 4O85DNcIpRNZLFRqhjcKdstwsBWxhwi8V0q4OUR4XLN0tke2p63id4QyIqYxoA+KdmTt9
+	 oZlGdhEsT3THEudor0iquyHXtOAiiG2Gfn/mTV5AnhhDPDkXqEPSMEnQG24gzts7sj7A0
+	 B2mVYuqcFEJOgqXJ/9Z/grCsAILxMSUVz/q12g+C9o1SRB/Nfv4a+bSGeywfBgpWUx8iy
+	 zUmApNiZ2NtPkwcTxq2yhREFtD6+5278OvDMQPRCEvK6i3QAUbp0NdiS9bcksAlm3lw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VjTgupiU;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q3eTVOcT;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798330688;
-	bh=q6n3sypA/idOlTkteYMvJOR2h9berGYDMu/px69+N9A=;
+	d=lists.u-boot-project.org; s=default; t=1798330690;
+	bh=ZAu7WHmBPwrqUkzlY5HMDYVjYootzchjEKqYoV/JvFM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=0CcqzsvtZW/ph+V6n0yTqJrHqR3MOV6swNJ680UB1fVeO4CxfDBEsPnGVRYmS9d3b
-	 rD0mj1tMRDJm20Qf3w1Fygo7GIj4kcPK0+NFJtthHx6P4QL8Avb41hfd7To261OGJc
-	 7LwFM0/Zk+CmY4liSnzDuvhsnfG+0dOsCXK/h2T+C79CEj16onaL74jtwIWJxon3/3
-	 D/XtH9LBUWQoNUDaXJtcdwwmMdfyOdA1BUhLQCAHmRILE+IaN7fDvlnyXJUhY93zHO
-	 z+lhSxR2NT0KdwTdTbigNX664Z2XWgot184kLTARddy1sMJASP10W05yDaXvH5o947
-	 tRYhuGjCcc0Fg==
+	b=z+0txtBJPB013moULQ6wnIJieUO8w4/98mfRBfv1o8hWLwR2+o5vokzhmTzDbH0js
+	 pTKEFtpr8pD3l9Er6fMv4Sbv3F2dho0KkOQqqZq0EPBXj4Z13D2YcNVaJGxiC1iOr7
+	 yv+Lo/Bex69peeZKVKKqV2KnGl8AtRXM5jocq6iGn93Y3+tHqBBHovs9C0GsimTdiz
+	 DN1NfarOthOgpMS/SOtfUb2bNsh93ypv/nYHnkXuXDPPNlVOfGuu0CXErK3X8ysJfL
+	 6C07P6DUnMqa1+KVwFKBvdIvPTRGtt+OZb+qj+Mo5x3LAOpOyyrW0oHxSR6lDXzrIL
+	 6tiy+kgpOKkEA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 2318880D88;
-	Sun, 27 Dec 2026 00:18:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3663D80C74;
+	Sun, 27 Dec 2026 00:18:10 +0000 (UTC)
 Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id ECDBB43
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:17:59 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 88CAF49D
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:01 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id B432780CCC
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:17:59 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 7A29880D16
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:01 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P9d8vtsYMRtQ for <u-boot@lists.u-boot-project.org>;
- Sun, 27 Dec 2026 00:17:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 6CBBA80C27
+ id xmrtR-gZXSMZ for <u-boot@lists.u-boot-project.org>;
+ Sun, 27 Dec 2026 00:18:00 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 0775180CCC
 Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::333"
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::333; helo=mail-ot1-x333.google.com;
+ client-ip=2607:f8b0:4864:20::32c; helo=mail-ot1-x32c.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=VjTgupiU
-Received: from mail-ot1-x333.google.com (mail-ot1-x333.google.com
- [IPv6:2607:f8b0:4864:20::333])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 6CBBA80C27
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:17:58 +0000 (UTC)
-Received: by mail-ot1-x333.google.com with SMTP id
- 46e09a7af769-8654b652497so2872529a34.0
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:17:58 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=Q3eTVOcT
+Received: from mail-ot1-x32c.google.com (mail-ot1-x32c.google.com
+ [IPv6:2607:f8b0:4864:20::32c])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 0775180CCC
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:17:59 +0000 (UTC)
+Received: by mail-ot1-x32c.google.com with SMTP id
+ 46e09a7af769-86672d0adb5so2824275a34.1
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:17:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798330677; x=1798935477;
+ d=gmail.com; s=20260707; t=1798330679; x=1798935479;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=q6n3sypA/idOlTkteYMvJOR2h9berGYDMu/px69+N9A=;
- b=VjTgupiUfnxp6hkUzfuPwwZuwkcRzmx6YTwpeS61mUg0grCpNMJiwt1I2Xb7JYHs0Y
- k0eYHFOT2qV1IkF6Lfv7pO1JqgEh0vb6JAGQTnySq3k/7P7778p7Zt0Rf+wQEEOMuU25
- MtdTcLB3zzlecBxP1Jd+fIDHFunaSCT2tF+uvqkB+i4uGFq7tCJiL8zgnB/ua6j7qmlf
- RUn7cNmQZykrQdCck0qM6pX/KpMPlkQeo0OwtoreVtL45rLO6KmhOfT0Ps6fop2GsKH6
- h339q3EbJxkSnczDoJPbfAeOWvUzlGGFsjj4G/S+uZuxzVYVlpSF9YAVEix5Fd72NLvs
- 2ccw==
+ bh=ZAu7WHmBPwrqUkzlY5HMDYVjYootzchjEKqYoV/JvFM=;
+ b=Q3eTVOcTW4yMcCGv7Gz47uDAzIRYRdRrtXuHn2+1gobwhFVy5CvetMvAYaZbsGIW3O
+ fB9JzQQkZ0aNZkZPUbKuw2ESQTGcx/h/spu6kUqVZ/MAroojaqiHRKYN6JXd03Vq7XWM
+ NT+MFS69wZfOHCITSd7prrRHtg0h6LiA1aadwE626Fj08GQvQDaMzD+GEO77o10kjv5d
+ dhCRUN27pleHCqDaWS8Yrx4h0THHOA78j/149xSg5QkxltH85f9RAALJMsk3ydijZsmu
+ 4ELq8aKf8x0e4d5NVjRPabET1/PINUnSbsyNAdG9abBm+hO0/vhlwMKS7a7HNKDqd8PJ
+ evOQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798330677; x=1798935477;
+ d=1e100.net; s=20260707; t=1798330679; x=1798935479;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=q6n3sypA/idOlTkteYMvJOR2h9berGYDMu/px69+N9A=;
- b=yztpTBKKPPc35v2ARX3A+Egyv67d+t0edkIUv5q4s4NSkkxNSeBv6iGwJpoDSQSjIq
- pJhp6rw9ejowKicIu88Uh5IqqMA98+zR/Lzo6b/H3XLbQ+/KtIDBU6mMknh9DMXCm3mE
- akSvYn6n+a2Jzj6UoO3TmC6fIqdt7wk8t7nbA/xXFfUqjtIoLjV1O9ye1nPoGbe6QGoW
- wD4tVgHjpDdIcGnIPYYlDr7qRGe4rQV5//yKhOwLOfv2kpLKCZO4co7G32geCNaQxb8x
- N/nkgDOlYzG6qnKuoaVBaEYrCPw/dHgAeTYIYSAaE841SlolJGeNPQzn3sadh/NtQF2S
- Mpew==
+ bh=ZAu7WHmBPwrqUkzlY5HMDYVjYootzchjEKqYoV/JvFM=;
+ b=ha5hOTx3C0UCEnrZ8hF57VK3mr7QnpuiFb6rFPLUWPVeYJBaRX7pWLHGlAZBqdl2Gh
+ f9WM53wsYf53AFyfkN6EdRRO/a9T/o05fjWCMEUIgU1nbnIKVsANuqgPg3Qv16BPrPPW
+ yr4nxCH/H5XXK4dsaLTV/RhSgpx96Z2aKuWX/7xBWPPhVNMC1i7JLo0ac16KjCpDhiOk
+ 07B2M/tlrheO2pDmelfuJcFPBP4wAipt5xmReYUcXg5GaJVMSRRcQW7YUPrEy2qg0zkM
+ +K3rhpvt1iOy82oanyiPArQfHfGM8h+cZbYsEjrxFzePdJqRnDPwroGROovhXqNQRqNk
+ SbOA==
 X-Forwarded-Encrypted: i=1;
- AL+hErEHrXRIvI7SUdsEQMZy3YkUI4mVpAdPon/R2NcipXdPCsqvZXZ5/Cvuh9Bhn0m0AqafbT5rrGU=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHc/3tXxeh2liHO2Ul/AYREBUaRND+Xxi5D7kFDDXxS2oenw5MM
- zps/1JzBG8dl1XpAQgdwQFCUBPiABQN0htPsS7j3GT7ATZ9oVY5rY9p7
-X-Gm-Gg: AZFdTZdN1zhuorsfQqKiuJq11dS0t1pqNNKciBcq35VPvZwF3ioEjH6J3IWUGXW0FXo
- UIgrIAqCIbqWnTfb9dYIeCjWM0wyRfd8H25ZXO8K6I0g/Llt0BiUAAgotmHv7plT5JR9rjsrd9b
- RPVsYVrM79+bP1R/NGFMT9wKsgLWrsMDCY7170ajJB9uk8aFYj6A2aEJ5xZqpnwIN3bJOtlOZiQ
- CzrUB1PnvUfxoKw8hR4V0pEQhDu9FtR+1luiadKRbqW/n4uglTEWFiENFtX4cYWuw9j80UTlnnk
- SNMrkMbqZh+V6QWkgBIXiaWfgN1xl+FCBXHvUOzA+oKqSU+/uuBfgxautAXDIMhCw4Exij2OsSM
- Mvlm7a5cW8UmJv+LNU4UrzS3Ryvyo1GJDGdRTaE++lbAAKT8nKDpmC2XuEgcSUhDhIybC1gF3Z+
- j3UPvp0Scg0hrw99JTt5OUo4yX9QPmmmIYvpsHn0Lub2IFINyxbTbT6oexBMcoVygVIIqx7DULW
- E+eoUUSIPiHJaJqrhxx1smos660u4v4d+60ng6ZmJQx47/On7L4l/LO97mus2grgz7kqfdLc88n
- E+KjYJEqAutBy8N5XoVuOTfdXu7USyP8Qn7tchDk+8c7WiaH6Vfv7r/CuXLa5aeHd1RAwc+JHn/
- MO4RsWtyEdWvBA+YIZ2RDPQ4rDOPNq1AHHeDGs7iUt+4QttwCXtXZ0JHokhWpR4lqgarGxrOdUq
- b3M7kVWmz4nwiphzRcX+rWHTN9bTOawMUufxJK72TSP3954yjQ/0Kelr3oL6HsATBMAiuiQadov
- GXdsI5zRaAnhfZXhR2M+11E
-X-Received: by 2002:a05:6830:2684:b0:866:8925:9908 with SMTP id
- 46e09a7af769-8668925a04dmr13025215a34.19.1798330677237; 
- Sat, 26 Dec 2026 16:17:57 -0800 (PST)
+ AL+hErEaCTdrGUEiZ7OMJBEXTAAjMGfENT3/bd2Opf6GglDINzPFGCco6wKkHdfXDLljcVIP76Bu4ms=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGzYCeUQ/OlluZgR0RL4JX3arPW6T2a9cqzomsyzf6UAUFMj4yv
+ Lsl4Rve/7IcuPopjpg7FF8qES9jHbzKrsj8m/PoLNp+TIp9Nb/2wmszE
+X-Gm-Gg: AZFdTZdCkcEw0DjAQB7qv7s+a6O5CYyGczA02XUX6SpwC5ASUdNHakWdnmNKZ5qvFhK
+ 53ZPcl1zKdYRG7oux8MSFMdnJvTNU1gLzJQ6I5nOO8he1b69jZ900xZCxZda8SBg3NGTinZHMP8
+ rgn6RDy8XKimQXz6roswCGpi8F/bvZUsdJPeEApfpMJkxnPP9F8fULyIb1FDve7cM99hWFKWIOq
+ 42pozEOPNtxVc1iocAPkR9berFBNF9na5K5yUA8FcCCwYjh2hGC9acp3jZahOKAGO2yxeKnPGdF
+ Q2nVew8rr7TLb3bw7RcfmGsY6LYCOOALXXQu+RlzhFd5Rhfy0Mj2fg0NMl7lH9rvsHYjnFai1/m
+ LAEpC0fLvLW1oWytGSgNtjabMQihbN2GrWvbKtnmEYEGxgFQE4vJdENcIU6xCTrAu7L8/XqVMyP
+ LLSWXHETSKqceSXlZZDcwHLk9VQ3EHJDshun/HBR9sSRi2LLvL85oq5lNtC5sMWYyyBF2AdKcKi
+ oZPHXTQ70MAKw1+PXaHAQamedPeNLga4gSDfBTaOv7gxfzYErgcP+Rk9AtouZLrLX/AQwk99pJ5
+ 8wEPrEX+4oC2okJEnL8YoKgin9tfoEfT3/ny8/HCd73KZR83/eBcymw6KhljuV8KFGOiV+VzaGy
+ x2NMK6jTojqXpf8CK6/tNYKeTZVy9QJroFnJ2l7yr78ui+I/m4ek8PWfC9A44mpgbrm0S05N8f8
+ aKPhoLUYbPxzauPOZmBD2EodiYEDiEbtVR/VRDpWWUQ+QlkvPMSdQbb9ihfK/yZjCmRPcgUTEdO
+ IE=
+X-Received: by 2002:a05:6830:4c0d:b0:864:4bad:2e74 with SMTP id
+ 46e09a7af769-8668404ecd3mr13897582a34.15.1798330678708; 
+ Sat, 26 Dec 2026 16:17:58 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.17.55
+ 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.17.57
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 16:17:56 -0800 (PST)
+ Sat, 26 Dec 2026 16:17:58 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 26 Dec 2026 17:17:27 -0700
-Subject: [PATCH v10 08/17] crypto: aes: fix software key-size handling
+Date: Sat, 26 Dec 2026 17:17:28 -0700
+Subject: [PATCH v10 09/17] crypto: tegra: preserve AES key sizes and engine
+ failures
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-submit-ce-series-v2-v10-8-923fb363742a@gmail.com>
+Message-Id: <20261226-submit-ce-series-v2-v10-9-923fb363742a@gmail.com>
 References: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 In-Reply-To: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 To: Svyatoslav Ryhel <clamor95@gmail.com>, Ion Agorria <ion@agorria.com>, 
@@ -179,344 +180,325 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The AES uclass API expresses key sizes in bits, while the common software
-AES primitives take key lengths in bytes. The software provider passes the
-uclass value through unchanged, so AES-192 and AES-256 select the AES-128
-round count and key schedule shape. Key expansion also copies the bit count
-as a byte count for every key size.
+The Tegra AES provider stores its selected key size in an eight-bit field,
+although the interface and hardware register use a bit count. Selecting
+AES-256 therefore programs a zero key length. Keep the full bit count and
+initialize the default in the same units.
 
-Validate the uclass key size, convert it to bytes once and retain that byte
-length for the software operations. Correct the primitive API documentation
-and add NIST ECB and CBC vectors for AES-128, AES-192 and AES-256.
+An idle-wait timeout currently logs an error but returns success unless a
+hardware error bit is also set. Command submission ignores intermediate
+wait failures, and the probe-time SBK test discards both selection and
+engine errors. Callers can therefore continue programming the engine or
+consume IRAM as a completed result after an unsuccessful operation.
 
-Fixes: a2e86dafd72d ("crypto: aes: Add software AES DM driver")
+Return -ETIMEDOUT for a busy engine and -EIO for hardware error status.
+Preserve these failures through configuration, key loading and selection,
+command submission and block processing. Stop before submitting another
+command or copying an unfinished result. Wait for idle before writing the
+SBK test input, and fail probe if that test cannot complete instead of
+publishing an unusable provider.
+
+Resource acquisition can also publish an unusable provider: a failed main
+clock lookup returns the previous successful reset lookup's zero status.
+VDE lookup failures are only logged, so hardware initialization can
+dereference an error clock pointer or an uninitialized reset handle.
+Return the actual lookup errors before initializing the engine. Select
+the VDE dependency from the compatible: BSEV requires both VDE resources,
+while BSEA has neither and must not try to acquire them.
+
+Use an unsigned value for the counter-control mask so shifting it into the
+upper register bits is defined.
+
+Fixes: b01f0a7c1d9d ("crypto: tegra: Add Tegra AES engine driver")
 Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/crypto/aes/aes-sw.c |  45 ++++++++++++------
- include/uboot_aes.h         |  24 +++++-----
- test/dm/aes.c               | 109 ++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 153 insertions(+), 25 deletions(-)
+ drivers/crypto/tegra/tegra_aes.c | 107 ++++++++++++++++++++++++++-------------
+ 1 file changed, 71 insertions(+), 36 deletions(-)
 
-diff --git a/drivers/crypto/aes/aes-sw.c b/drivers/crypto/aes/aes-sw.c
-index a65200fb79b..4ec9484c608 100644
---- a/drivers/crypto/aes/aes-sw.c
-+++ b/drivers/crypto/aes/aes-sw.c
-@@ -12,15 +12,25 @@ struct sw_aes_priv {
- 	u8 key_slots[SW_KEY_SLOTS][AES256_KEY_LENGTH];
- 	u8 key_schedule[AES256_EXPAND_KEY_LENGTH];
- 	u8 selected_slot;
--	u32 selected_key_size;
-+	u8 selected_key_len;
- 	bool key_expanded;
+diff --git a/drivers/crypto/tegra/tegra_aes.c b/drivers/crypto/tegra/tegra_aes.c
+index 55a4cec525b..716158510c6 100644
+--- a/drivers/crypto/tegra/tegra_aes.c
++++ b/drivers/crypto/tegra/tegra_aes.c
+@@ -64,7 +64,7 @@ static_assert(sizeof(void *) == sizeof(u32));
+ #define TEGRA_AES_SECURE_KEY_INDEX_SHIFT	20
+ #define TEGRA_AES_SECURE_KEY_INDEX_FIELD	(0x1f << TEGRA_AES_SECURE_KEY_INDEX_SHIFT)
+ #define TEGRA_AES_SECURE_CTR_CNT_SHIFT		16
+-#define TEGRA_AES_SECURE_CTR_CNT_FIELD		(0xffff << TEGRA_AES_SECURE_CTR_CNT_SHIFT)
++#define TEGRA_AES_SECURE_CTR_CNT_FIELD		(0xffffU << TEGRA_AES_SECURE_CTR_CNT_SHIFT)
+ #define TEGRA_AES_BSE_MODE_FIELD		0x1f
+ #define TEGRA_AES_BSE_LITTLE_ENDIAN_FIELD	BIT(10)
+ #define TEGRA_AES_CMDQ_OPCODE_SHIFT		26
+@@ -92,6 +92,8 @@ static_assert(sizeof(void *) == sizeof(u32));
+ #define TEGRA_AES_MODE_UPDATE_IV		BIT(2)
+ #define TEGRA_AES_MODE_HASH			BIT(3)
+ 
++#define TEGRA_AES_BSEV				BIT(0)
++
+ struct tegra_aes_priv {
+ 	void *regs;
+ 	void *iram_addr;
+@@ -102,7 +104,7 @@ struct tegra_aes_priv {
+ 	struct clk *clk;
+ 	struct clk *clk_parent;
+ 
+-	u8 current_key_size;
++	u32 current_key_size;
+ 	bool sbk_available;
  };
  
-+static int sw_aes_key_len(u32 key_size)
-+{
-+	if (key_size == AES128_KEY_LENGTH * 8 ||
-+	    key_size == AES192_KEY_LENGTH * 8 ||
-+	    key_size == AES256_KEY_LENGTH * 8)
-+		return key_size / 8;
-+
-+	return -EINVAL;
-+}
-+
- static int prepare_aes(struct sw_aes_priv *priv)
- {
--	if (!priv->selected_key_size) {
-+	if (!priv->selected_key_len) {
- 		log_debug("%s: AES key size not set, setup a slot first\n", __func__);
--		return 1;
-+		return -EINVAL;
+@@ -137,13 +139,13 @@ static int tegra_aes_wait_for_idle_dma(struct tegra_aes_priv *priv, bool dma_wai
+ 	while (tegra_aes_is_busy(priv, dma_wait)) {
+ 		if (get_timer(start) > TEGRA_AES_BUSY_TIMEOUT_MS) {
+ 			log_err("%s: TIMEOUT!!!\n", __func__);
+-			break;
++			return -ETIMEDOUT;
+ 		}
+ 		mdelay(5);
  	}
  
- 	if (priv->key_expanded)
-@@ -28,7 +38,8 @@ static int prepare_aes(struct sw_aes_priv *priv)
- 
- 	priv->key_expanded = 1;
- 
--	aes_expand_key(priv->key_slots[priv->selected_slot], priv->selected_key_size,
-+	aes_expand_key(priv->key_slots[priv->selected_slot],
-+		       priv->selected_key_len,
- 		       priv->key_schedule);
+ 	if (tegra_aes_check_error(priv))
+-		return -1;
++		return -EIO;
  
  	return 0;
-@@ -42,12 +53,16 @@ static int sw_aes_ops_available_key_slots(struct udevice *dev)
- static int sw_aes_ops_select_key_slot(struct udevice *dev, u32 key_size, u8 slot)
+ }
+@@ -156,9 +158,11 @@ static int tegra_aes_wait_for_idle(struct tegra_aes_priv *priv)
+ static int tegra_aes_configure(struct tegra_aes_priv *priv)
  {
- 	struct sw_aes_priv *priv = dev_get_priv(dev);
-+	int key_len;
+ 	u32 value;
++	int ret;
  
- 	if (slot >= SW_KEY_SLOTS)
--		return 1;
-+		return -EINVAL;
-+	key_len = sw_aes_key_len(key_size);
-+	if (key_len < 0)
-+		return key_len;
+-	if (tegra_aes_wait_for_idle(priv))
+-		return -1;
++	ret = tegra_aes_wait_for_idle(priv);
++	if (ret)
++		return ret;
  
- 	priv->selected_slot = slot;
--	priv->selected_key_size = key_size;
-+	priv->selected_key_len = key_len;
- 	priv->key_expanded = 0;
+ 	/* IRAM config */
+ 	writel(0, priv->regs + TEGRA_AES_IRAM_ACCESS_CFG);
+@@ -191,8 +195,12 @@ static int tegra_aes_configure(struct tegra_aes_priv *priv)
  
- 	return 0;
-@@ -57,14 +72,18 @@ static int sw_aes_ops_set_key_for_key_slot(struct udevice *dev, u32 key_size,
- 					   u8 *key, u8 slot)
+ static int tegra_aes_select_key_slot(struct tegra_aes_priv *priv, u32 key_size, u8 slot)
  {
- 	struct sw_aes_priv *priv = dev_get_priv(dev);
-+	int key_len;
+-	if (tegra_aes_wait_for_idle(priv))
+-		return -1;
++	u32 value;
++	int ret;
++
++	ret = tegra_aes_wait_for_idle(priv);
++	if (ret)
++		return ret;
  
- 	if (slot >= SW_KEY_SLOTS)
--		return 1;
-+		return -EINVAL;
-+	key_len = sw_aes_key_len(key_size);
-+	if (key_len < 0)
-+		return key_len;
+ 	if (key_size < (AES128_KEY_LENGTH * 8) ||
+ 	    key_size > (TEGRA_AES_HW_MAX_KEY_LENGTH * 8))
+@@ -201,7 +209,7 @@ static int tegra_aes_select_key_slot(struct tegra_aes_priv *priv, u32 key_size,
+ 	priv->current_key_size = key_size;
  
--	memcpy(priv->key_slots[slot], key, key_size / 8);
-+	memcpy(priv->key_slots[slot], key, key_len);
+ 	/* Select the key slot */
+-	u32 value = readl(priv->regs + TEGRA_AES_SECURE_CONFIG);
++	value = readl(priv->regs + TEGRA_AES_SECURE_CONFIG);
  
- 	if (priv->selected_slot == slot)
--		priv->selected_key_size = key_size;
-+		priv->selected_key_len = key_len;
+ 	value &= ~TEGRA_AES_SECURE_KEY_INDEX_FIELD;
+ 	value |= (slot << TEGRA_AES_SECURE_KEY_INDEX_SHIFT);
+@@ -216,6 +224,7 @@ static int tegra_aes_call_engine(struct tegra_aes_priv *priv, u8 *src, u8 *dst,
+ 	u32 value;
+ 	const u32 ICMDQ_LENGTH = 4;
+ 	u32 cmdq[ICMDQ_LENGTH];
++	int ret;
  
- 	priv->key_expanded = 0;
+ 	log_debug("%s: 0x%p -> 0x%p blocks %d mode 0x%x\n", __func__,
+ 		  src, dst, nblocks, mode);
+@@ -225,8 +234,9 @@ static int tegra_aes_call_engine(struct tegra_aes_priv *priv, u8 *src, u8 *dst,
+ 		return -1;
+ 	}
  
-@@ -82,7 +101,7 @@ static int sw_aes_ops_aes_ecb_encrypt(struct udevice *dev, u8 *src, u8 *dst,
- 		return ret;
+-	if (tegra_aes_configure(priv))
+-		return -1;
++	ret = tegra_aes_configure(priv);
++	if (ret)
++		return ret;
  
+ 	/* Configure Secure Input */
+ 	value = 1 << TEGRA_AES_SECURE_INPUT_ALG_SEL_SHIFT |
+@@ -265,12 +275,15 @@ static int tegra_aes_call_engine(struct tegra_aes_priv *priv, u8 *src, u8 *dst,
+ 	cmdq[3] = TEGRA_AES_CMD_DMACOMPLETE << TEGRA_AES_CMDQ_OPCODE_SHIFT;
+ 
+ 	for (int i = 0; i < ICMDQ_LENGTH; i++) {
+-		tegra_aes_wait_for_idle_dma(priv, (ICMDQ_LENGTH - 1) == i);
++		ret = tegra_aes_wait_for_idle_dma(priv, (ICMDQ_LENGTH - 1) == i);
++		if (ret)
++			return ret;
+ 		writel(cmdq[i], priv->regs + TEGRA_AES_ICMDQUE_WR);
+ 	}
+ 
+-	if (tegra_aes_wait_for_idle(priv))
+-		return -1;
++	ret = tegra_aes_wait_for_idle(priv);
++	if (ret)
++		return ret;
+ 
+ 	/* Put the result from IRAM to destination if not hashing */
+ 	if (dst != priv->iram_addr && !(mode & TEGRA_AES_MODE_HASH))
+@@ -283,6 +296,7 @@ static int tegra_aes_process_blocks(struct udevice *dev, u8 *iv, u8 *src,
+ 				    u8 *dst, u32 num_aes_blocks, u32 mode)
+ {
+ 	struct tegra_aes_priv *priv = dev_get_priv(dev);
++	int ret;
+ 
+ 	log_debug("%s: 0x%p -> 0x%p blocks %d mode 0x%x\n",
+ 		  __func__, src, dst, num_aes_blocks, mode);
+@@ -294,8 +308,10 @@ static int tegra_aes_process_blocks(struct udevice *dev, u8 *iv, u8 *src,
+ 
+ 	/* Load initial IV if CBC mode */
+ 	if (mode & TEGRA_AES_MODE_CBC) {
+-		if (tegra_aes_call_engine(priv, iv, priv->iram_addr, 1, TEGRA_AES_MODE_CBC))
+-			return -1;
++		ret = tegra_aes_call_engine(priv, iv, priv->iram_addr, 1,
++					    TEGRA_AES_MODE_CBC);
++		if (ret)
++			return ret;
+ 
+ 		/* Add update IV flag */
+ 		mode |= TEGRA_AES_MODE_UPDATE_IV;
+@@ -305,8 +321,9 @@ static int tegra_aes_process_blocks(struct udevice *dev, u8 *iv, u8 *src,
  	while (num_aes_blocks > 0) {
--		aes_encrypt(priv->selected_key_size, src, priv->key_schedule, dst);
-+		aes_encrypt(priv->selected_key_len, src, priv->key_schedule, dst);
- 		num_aes_blocks -= 1;
- 		src += AES_BLOCK_LENGTH;
- 		dst += AES_BLOCK_LENGTH;
-@@ -102,7 +121,7 @@ static int sw_aes_ops_aes_ecb_decrypt(struct udevice *dev, u8 *src, u8 *dst,
- 		return ret;
+ 		u32 blocks = min(num_aes_blocks, (u32)TEGRA_AES_DMA_BUFFER_SIZE);
  
- 	while (num_aes_blocks > 0) {
--		aes_decrypt(priv->selected_key_size, src, priv->key_schedule, dst);
-+		aes_decrypt(priv->selected_key_len, src, priv->key_schedule, dst);
- 		num_aes_blocks -= 1;
- 		src += AES_BLOCK_LENGTH;
- 		dst += AES_BLOCK_LENGTH;
-@@ -121,7 +140,7 @@ static int sw_aes_ops_aes_cbc_encrypt(struct udevice *dev, u8 *iv, u8 *src,
- 	if (ret)
- 		return ret;
+-		if (tegra_aes_call_engine(priv, src, dst, blocks, mode))
+-			return -1;
++		ret = tegra_aes_call_engine(priv, src, dst, blocks, mode);
++		if (ret)
++			return ret;
  
--	aes_cbc_encrypt_blocks(priv->selected_key_size, priv->key_schedule, iv,
-+	aes_cbc_encrypt_blocks(priv->selected_key_len, priv->key_schedule, iv,
- 			       src, dst, num_aes_blocks);
+ 		num_aes_blocks -= blocks;
+ 		src += blocks * AES_BLOCK_LENGTH;
+@@ -343,11 +360,13 @@ static int tegra_aes_ops_set_key_for_key_slot(struct udevice *dev, u32 key_size,
+ 	const u8 CMDQ_KEYTABLEID_SHIFT = 17;
+ 	const u8 CMDQ_TABLESEL_SHIFT = 24;
+ 	u32 value, addr;
++	int ret;
  
- 	return 0;
-@@ -137,7 +156,7 @@ static int sw_aes_ops_aes_cbc_decrypt(struct udevice *dev, u8 *iv, u8 *src,
- 	if (ret)
- 		return ret;
+ 	log_debug("%s: slot %d\n", __func__, slot);
  
--	aes_cbc_decrypt_blocks(priv->selected_key_size, priv->key_schedule,
-+	aes_cbc_decrypt_blocks(priv->selected_key_len, priv->key_schedule,
- 			       iv, src, dst, num_aes_blocks);
+-	if (tegra_aes_configure(priv))
+-		return -1;
++	ret = tegra_aes_configure(priv);
++	if (ret)
++		return ret;
  
- 	return 0;
-diff --git a/include/uboot_aes.h b/include/uboot_aes.h
-index 592b7dbee43..e463d5b0c42 100644
---- a/include/uboot_aes.h
-+++ b/include/uboot_aes.h
-@@ -47,30 +47,30 @@ enum {
-  * operations.
-  *
-  * @key		Key
-- * @key_size	Size of the key (in bits)
-+ * @key_len	Size of the key in bytes
-  * @expkey	Buffer to place expanded key, AES_EXPAND_KEY_LENGTH
-  */
--void aes_expand_key(u8 *key, u32 key_size, u8 *expkey);
-+void aes_expand_key(u8 *key, u32 key_len, u8 *expkey);
- 
- /**
-- * aes_encrypt() - Encrypt single block of data with AES 128
-+ * aes_encrypt() - Encrypt a single block of data with AES
-  *
-- * @key_size	Size of the aes key (in bits)
-+ * @key_len	Size of the AES key in bytes
-  * @in		Input data
-  * @expkey	Expanded key to use for encryption (from aes_expand_key())
-  * @out		Output data
-  */
--void aes_encrypt(u32 key_size, u8 *in, u8 *expkey, u8 *out);
-+void aes_encrypt(u32 key_len, u8 *in, u8 *expkey, u8 *out);
- 
- /**
-- * aes_decrypt() - Decrypt single block of data with AES 128
-+ * aes_decrypt() - Decrypt a single block of data with AES
-  *
-- * @key_size	Size of the aes key (in bits)
-+ * @key_len	Size of the AES key in bytes
-  * @in		Input data
-  * @expkey	Expanded key to use for decryption (from aes_expand_key())
-  * @out		Output data
-  */
--void aes_decrypt(u32 key_size, u8 *in, u8 *expkey, u8 *out);
-+void aes_decrypt(u32 key_len, u8 *in, u8 *expkey, u8 *out);
- 
- /**
-  * Apply chain data to the destination using EOR
-@@ -86,27 +86,27 @@ void aes_apply_cbc_chain_data(u8 *cbc_chain_data, u8 *src, u8 *dst);
- /**
-  * aes_cbc_encrypt_blocks() - Encrypt multiple blocks of data with AES CBC.
-  *
-- * @key_size		Size of the aes key (in bits)
-+ * @key_len		Size of the AES key in bytes
-  * @key_exp		Expanded key to use
-  * @iv			Initialization vector
-  * @src			Source data to encrypt
-  * @dst			Destination buffer
-  * @num_aes_blocks	Number of AES blocks to encrypt
-  */
--void aes_cbc_encrypt_blocks(u32 key_size, u8 *key_exp, u8 *iv, u8 *src, u8 *dst,
-+void aes_cbc_encrypt_blocks(u32 key_len, u8 *key_exp, u8 *iv, u8 *src, u8 *dst,
- 			    u32 num_aes_blocks);
- 
- /**
-  * Decrypt multiple blocks of data with AES CBC.
-  *
-- * @key_size		Size of the aes key (in bits)
-+ * @key_len		Size of the AES key in bytes
-  * @key_exp		Expanded key to use
-  * @iv			Initialization vector
-  * @src			Source data to decrypt
-  * @dst			Destination buffer
-  * @num_aes_blocks	Number of AES blocks to decrypt
-  */
--void aes_cbc_decrypt_blocks(u32 key_size, u8 *key_exp, u8 *iv, u8 *src, u8 *dst,
-+void aes_cbc_decrypt_blocks(u32 key_len, u8 *key_exp, u8 *iv, u8 *src, u8 *dst,
- 			    u32 num_aes_blocks);
- 
- /* An AES block filled with zeros */
-diff --git a/test/dm/aes.c b/test/dm/aes.c
-index 702e4db2b35..c58a5e257f5 100644
---- a/test/dm/aes.c
-+++ b/test/dm/aes.c
-@@ -29,6 +29,8 @@ static int dm_test_aes(struct unit_test_state *uts)
- 	u8 test_output[AES_BLOCK_LENGTH];
- 
- 	ut_assertok(uclass_first_device_err(UCLASS_AES, &dev));
-+	ut_asserteq(-EINVAL,
-+		    dm_aes_ecb_encrypt(dev, test_input, test_output, 1));
- 
- 	/* software AES exposes 2 key slots */
- 	ut_asserteq(2, dm_aes_get_available_key_slots(dev));
-@@ -55,3 +57,110 @@ static int dm_test_aes(struct unit_test_state *uts)
+ 	if (key_size < (AES128_KEY_LENGTH * 8) ||
+ 	    key_size > (TEGRA_AES_HW_MAX_KEY_LENGTH * 8))
+@@ -400,7 +419,7 @@ static int tegra_aes_ops_aes_cbc_decrypt(struct udevice *dev, u8 *iv, u8 *src,
+ 					TEGRA_AES_MODE_CBC);
  }
  
- DM_TEST(dm_test_aes, UTF_SCAN_FDT);
+-static void tegra_aes_test_loaded_sbk(struct udevice *dev)
++static int tegra_aes_test_loaded_sbk(struct udevice *dev)
+ {
+ 	struct tegra_aes_priv *priv = dev_get_priv(dev);
+ 	enum fuse_operating_mode opmode = tegra_fuse_get_operation_mode();
+@@ -408,15 +427,23 @@ static void tegra_aes_test_loaded_sbk(struct udevice *dev)
+ 		0x66, 0xe9, 0x4b, 0xd4, 0xef, 0x8a, 0x2c, 0x3b,
+ 		0x88, 0x4c, 0xfa, 0x59, 0xca, 0x34, 0x2b, 0x2e
+ 	};
++	int ret;
+ 
+ 	/* Encrypt a zero block, we use ECB so that we only care about SBK and not the IV */
++	ret = tegra_aes_select_key_slot(priv, 128, TEGRA_AES_SLOT_SBK);
++	if (ret)
++		return ret;
 +
-+struct aes_test_vector {
-+	u32 key_size;
-+	u8 key[AES256_KEY_LENGTH];
-+	u8 ecb[AES_BLOCK_LENGTH];
-+	u8 cbc[AES_BLOCK_LENGTH];
-+};
-+
-+static const u8 aes_test_plaintext[AES_BLOCK_LENGTH] = {
-+	0x6b, 0xc1, 0xbe, 0xe2, 0x2e, 0x40, 0x9f, 0x96,
-+	0xe9, 0x3d, 0x7e, 0x11, 0x73, 0x93, 0x17, 0x2a,
-+};
-+
-+static const u8 aes_test_iv[AES_BLOCK_LENGTH] = {
-+	0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-+	0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
-+};
-+
-+static const struct aes_test_vector aes_test_vectors[] = {
-+	{
-+		.key_size = 128,
-+		.key = {
-+			0x2b, 0x7e, 0x15, 0x16, 0x28, 0xae, 0xd2, 0xa6,
-+			0xab, 0xf7, 0x15, 0x88, 0x09, 0xcf, 0x4f, 0x3c,
-+		},
-+		.ecb = {
-+			0x3a, 0xd7, 0x7b, 0xb4, 0x0d, 0x7a, 0x36, 0x60,
-+			0xa8, 0x9e, 0xca, 0xf3, 0x24, 0x66, 0xef, 0x97,
-+		},
-+		.cbc = {
-+			0x76, 0x49, 0xab, 0xac, 0x81, 0x19, 0xb2, 0x46,
-+			0xce, 0xe9, 0x8e, 0x9b, 0x12, 0xe9, 0x19, 0x7d,
-+		},
-+	}, {
-+		.key_size = 192,
-+		.key = {
-+			0x8e, 0x73, 0xb0, 0xf7, 0xda, 0x0e, 0x64, 0x52,
-+			0xc8, 0x10, 0xf3, 0x2b, 0x80, 0x90, 0x79, 0xe5,
-+			0x62, 0xf8, 0xea, 0xd2, 0x52, 0x2c, 0x6b, 0x7b,
-+		},
-+		.ecb = {
-+			0xbd, 0x33, 0x4f, 0x1d, 0x6e, 0x45, 0xf2, 0x5f,
-+			0xf7, 0x12, 0xa2, 0x14, 0x57, 0x1f, 0xa5, 0xcc,
-+		},
-+		.cbc = {
-+			0x4f, 0x02, 0x1d, 0xb2, 0x43, 0xbc, 0x63, 0x3d,
-+			0x71, 0x78, 0x18, 0x3a, 0x9f, 0xa0, 0x71, 0xe8,
-+		},
-+	}, {
-+		.key_size = 256,
-+		.key = {
-+			0x60, 0x3d, 0xeb, 0x10, 0x15, 0xca, 0x71, 0xbe,
-+			0x2b, 0x73, 0xae, 0xf0, 0x85, 0x7d, 0x77, 0x81,
-+			0x1f, 0x35, 0x2c, 0x07, 0x3b, 0x61, 0x08, 0xd7,
-+			0x2d, 0x98, 0x10, 0xa3, 0x09, 0x14, 0xdf, 0xf4,
-+		},
-+		.ecb = {
-+			0xf3, 0xee, 0xd1, 0xbd, 0xb5, 0xd2, 0xa0, 0x3c,
-+			0x06, 0x4b, 0x5a, 0x7e, 0x3d, 0xb1, 0x81, 0xf8,
-+		},
-+		.cbc = {
-+			0xf5, 0x8c, 0x4c, 0x04, 0xd6, 0xe5, 0xf1, 0xba,
-+			0x77, 0x9e, 0xab, 0xfb, 0x5f, 0x7b, 0xfb, 0xd6,
-+		},
-+	},
-+};
-+
-+static int dm_test_aes_key_sizes(struct unit_test_state *uts)
-+{
-+	struct udevice *dev;
-+	u8 key[AES256_KEY_LENGTH];
-+	u8 input[AES_BLOCK_LENGTH];
-+	u8 iv[AES_BLOCK_LENGTH];
-+	u8 buf[AES_BLOCK_LENGTH];
-+	int i, ret;
-+
-+	ut_assertok(uclass_first_device_err(UCLASS_AES, &dev));
-+
-+	for (i = 0; i < ARRAY_SIZE(aes_test_vectors); i++) {
-+		const struct aes_test_vector *vector = &aes_test_vectors[i];
-+
-+		memcpy(key, vector->key, vector->key_size / 8);
-+		memcpy(input, aes_test_plaintext, sizeof(input));
-+		memcpy(iv, aes_test_iv, sizeof(iv));
-+		ut_assertok(dm_aes_select_key_slot(dev, vector->key_size, 0));
-+		ret = dm_aes_set_key_for_key_slot(dev, vector->key_size, key, 0);
-+		ut_assertok(ret);
-+
-+		ut_assertok(dm_aes_ecb_encrypt(dev, input, buf, 1));
-+		ut_asserteq_mem(vector->ecb, buf, sizeof(buf));
-+		ut_assertok(dm_aes_ecb_decrypt(dev, buf, buf, 1));
-+		ut_asserteq_mem(aes_test_plaintext, buf, sizeof(buf));
-+
-+		ut_assertok(dm_aes_cbc_encrypt(dev, iv, input, buf, 1));
-+		ut_asserteq_mem(vector->cbc, buf, sizeof(buf));
-+		ut_assertok(dm_aes_cbc_decrypt(dev, iv, buf, buf, 1));
-+		ut_asserteq_mem(aes_test_plaintext, buf, sizeof(buf));
-+	}
-+
-+	ut_asserteq(-EINVAL, dm_aes_select_key_slot(dev, 64, 0));
-+	ret = dm_aes_set_key_for_key_slot(dev, 64, key, 0);
-+	ut_asserteq(-EINVAL, ret);
+ 	memset(priv->iram_addr, 0, AES_BLOCK_LENGTH);
+-	tegra_aes_select_key_slot(priv, 128, TEGRA_AES_SLOT_SBK);
+-	tegra_aes_call_engine(priv, priv->iram_addr, priv->iram_addr, 1, TEGRA_AES_MODE_ENCRYPT);
++	ret = tegra_aes_call_engine(priv, priv->iram_addr, priv->iram_addr, 1,
++				    TEGRA_AES_MODE_ENCRYPT);
++	if (ret)
++		return ret;
+ 
+ 	/* Evaluate the result of engine operation */
+ 	if (!memcmp(priv->iram_addr, AES_ZERO_BLOCK, AES_BLOCK_LENGTH)) {
+ 		log_err("%s: engine is not operational! (opmode 0x%x)\n", __func__, opmode);
++		return -EIO;
+ 	} else if (!memcmp(priv->iram_addr, ZERO_KEY_CIPHERTEXT, AES_BLOCK_LENGTH)) {
+ 		if (opmode == MODE_ODM_PRODUCTION_SECURE) {
+ 			log_warning("%s: SBK is zero or is cleared from engine! (opmode 0x%x)\n",
+@@ -435,6 +462,8 @@ static void tegra_aes_test_loaded_sbk(struct udevice *dev)
+ 				    __func__, opmode);
+ 		}
+ 	}
 +
 +	return 0;
-+}
-+
-+DM_TEST(dm_test_aes_key_sizes, UTF_SCAN_FDT);
+ }
+ 
+ static int tegra_aes_hw_init(struct udevice *dev)
+@@ -498,9 +527,7 @@ static int tegra_aes_hw_init(struct udevice *dev)
+ 
+ 	/* Check if SBK is loaded in SBK slot or was erased */
+ 	priv->sbk_available = false;
+-	tegra_aes_test_loaded_sbk(dev);
+-
+-	return 0;
++	return tegra_aes_test_loaded_sbk(dev);
+ }
+ 
+ static int tegra_aes_probe(struct udevice *dev)
+@@ -510,7 +537,7 @@ static int tegra_aes_probe(struct udevice *dev)
+ 	u32 value;
+ 	int ret;
+ 
+-	priv->current_key_size = AES128_KEY_LENGTH;
++	priv->current_key_size = AES128_KEY_LENGTH * 8;
+ 
+ 	priv->regs = dev_read_addr_ptr(dev);
+ 	if (!priv->regs) {
+@@ -547,18 +574,26 @@ static int tegra_aes_probe(struct udevice *dev)
+ 
+ 	priv->clk = devm_clk_get(dev, NULL);
+ 	if (IS_ERR(priv->clk)) {
++		ret = PTR_ERR(priv->clk);
+ 		log_err("%s: failed to get BSE clock: %d\n", __func__, ret);
+ 		return ret;
+ 	}
+ 
+-	/* VDE clock and reset required by BSEV */
+-	ret = reset_get_by_name(dev, "vde", &priv->reset_ctl_vde);
+-	if (ret)
+-		log_debug("%s: failed to get VDE reset: %d\n", __func__, ret);
++	/* Only BSEV requires the VDE clock and reset. */
++	if (dev_get_driver_data(dev) & TEGRA_AES_BSEV) {
++		ret = reset_get_by_name(dev, "vde", &priv->reset_ctl_vde);
++		if (ret) {
++			log_debug("%s: failed to get VDE reset: %d\n", __func__, ret);
++			return ret;
++		}
+ 
+-	priv->clk_parent = devm_clk_get(dev, "vde");
+-	if (IS_ERR(priv->clk_parent))
+-		log_debug("%s: failed to get BSE clock: %d\n", __func__, ret);
++		priv->clk_parent = devm_clk_get(dev, "vde");
++		if (IS_ERR(priv->clk_parent)) {
++			ret = PTR_ERR(priv->clk_parent);
++			log_err("%s: failed to get VDE clock: %d\n", __func__, ret);
++			return ret;
++		}
++	}
+ 
+ 	return tegra_aes_hw_init(dev);
+ }
+@@ -575,9 +610,9 @@ static const struct aes_ops tegra_aes_ops = {
+ 
+ static const struct udevice_id tegra_aes_ids[] = {
+ 	{ .compatible = "nvidia,tegra20-bsea" },
+-	{ .compatible = "nvidia,tegra20-bsev" },
++	{ .compatible = "nvidia,tegra20-bsev", .data = TEGRA_AES_BSEV },
+ 	{ .compatible = "nvidia,tegra30-bsea" },
+-	{ .compatible = "nvidia,tegra30-bsev" },
++	{ .compatible = "nvidia,tegra30-bsev", .data = TEGRA_AES_BSEV },
+ 	{ }
+ };
+ 
 
 -- 
 2.53.0
