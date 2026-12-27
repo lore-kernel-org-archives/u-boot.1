@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90266606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1350606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 00:18:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=rqoQDH4b;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+N91ifs
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=wEa4vBIX;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GDzuI541
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5BBE580D8C;
-	Sun, 27 Dec 2026 00:18:20 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B215C80DC9;
+	Sun, 27 Dec 2026 00:18:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id RMmjfOXiYHr1; Sun, 27 Dec 2026 00:18:14 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 8E06E80D9C
+ id foCVm7c86xEk; Sun, 27 Dec 2026 00:18:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 05CA580DD1
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330693;
-	b=iz7U4NXQjDix0vLGo4IbN3Dt+DHlJWUUseSVrxLF/l/bnwoEjUEpLVBWS/Tgj1y/7Xbc
-	 BQyhWRqlpw4iKTQhJaXdAAo10GQ28kP0aTxxmF9hY0kGbwTHAMPQDo9k7VGEUnB1b3Ski
-	 qItJY7oHGiFhup3hRthQn6fCCxet38DsZuRy+c/aKUjI9KBFW9lS8rXoQNXgLeYppwRYP
-	 YSAh6NjFHTPRB1CPFrUkgmb2fgk36smdedTy+SlI3JjeSxG3nHpMoHqwcJMf/Ybp7RpGQ
-	 ML2sVNOmOUns0a+FdC3fScwVf0PCxiD9Zn3csi3V0x9ixw2o20zTMOpMI9pINa0IRMg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798330695;
+	b=FC1IsMOsx7g5h6CZbcScjMMBDG2MebyEaa97UDasMKgGbWhKrNC5YBrO/DiW8/ORyoHx
+	 iGDE5oKI7SlRnURvdINAWBCn4vTSbN0vxfgNj49ExB+9IunKUh2lZScv5odkvh3+GRs2D
+	 GWsaKnl5s7mIZSYaE5v8llVlw0g0LfTnCsADKSe/8TP9HrKSglX04Cg0kBVe3OJ0OAWTk
+	 Bt9AGwls3fz3UWMECjdqIiWtM9ZwwWJPSVN8eXu8dXk9DrB8xW6ZhvQN/j0OdcpAZwg+2
+	 ul5zqGid0dMqgKBBLJvhaKHwhAXtuGQbz/LJqcrxnfEz6VBSbBqvUuuAEOZ7vtfFvUA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798330693;
+	c=relaxed/relaxed; t=1798330695;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,117 +33,117 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 References:In-Reply-To:To:Cc:X-Mailer:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=Pf4ZInOtS1o8NcudLr9sdoyxZno4DR00GL8ZpSHTn0E=;
-	b=C28pX8PA8PckHz9kWDmljNH9RL2J3jwC9xZWd4Ad+DLHPKYN1NbO2MzlTkVFwO8bTEyM
-	 KaIrfkHmI1JNSlGCLU1un/9piRJxV42PnBcojV4JXS5kDyQLPx+xuNuUrPpjDbAzA1FO3
-	 8pTIgvSg3njqE+or1FVYnQdjEF6bpjXG7Ro5R0zubeoIje+ugnklC+YgGmXNHxwr4GA18
-	 tJA+IkInmi7Qx/DWQpj1wnL2GxkY4W5l/+QbHkodSL9B7UI3+WJS2+sryV6NOCLUmQXNu
-	 RjlpclRKmiL4zWLufxkmgQ0HtWE7kkroidEgtx9E8qDfEuzzFKLMvGibqLj56siMN/w==
+	bh=lYsMfsasKHkdGJyjlJYfs5LMsRKt7265sSbOUJaUKY4=;
+	b=afGaF/GM07wEgKn8DPXzlo4qBrtQaWjZvyXzp23OWmLexSbPsbOPzDmRSYIPweUNzgV7
+	 QG1kbp4S8DgIgDnar46yGScwYXDhV5yA7qIOY6/DJKMdzZPU5844MdjSLnSjq051PYRM7
+	 T0H3bWtTZCIgNnRPy4pX+lIvlaztYvuQMn63v3Zm6k8aRF1G6t5JPolhCQllQAoL3OZ+Q
+	 ZwQrX5xItcqNCnLYu1yrjCCYpCTE52T7/VEgRtyPPuV/l9inWDGeWNrGUaJtcyOf+2/oY
+	 QZLv2UdH4TuRGfvSwut+4nSBXpGYMqCmeKo5j6rkjYatL4p4JrTtpiJoqC8Xij9Ra3g==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798330693;
-	bh=Pf4ZInOtS1o8NcudLr9sdoyxZno4DR00GL8ZpSHTn0E=;
+	d=lists.u-boot-project.org; s=default; t=1798330695;
+	bh=lYsMfsasKHkdGJyjlJYfs5LMsRKt7265sSbOUJaUKY4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=rqoQDH4b3uRXYG21w4lUzTuosz6DkSVjwZbF2dLwEifCieNMPwpxk6Udt9oc0h1oS
-	 f18hc0mh5E0o8RjVoHT71kGXGp8Me9paP0HN5Noh/YnINq7WbreC14AONKlZywVJYi
-	 mG800BoIWGwjpgjiJY4AzCrp3gOVFgbWTOUjAscmDaVKmFJJLzzx4JUN/F5JIyWb63
-	 b8lVUPzspw2Rai89acmMHzUkG/mUWg5fYFNTaHGpkB6gr4LeETnaHeA6SbRWi7Et+t
-	 3NmNIPGvoQIHzMMHThGRHFR9XAphl6drKBif9kJAkCJbn7EFdwfFS2iZ1ICCm6y36e
-	 1k8DcT4M6Z0Vg==
+	b=wEa4vBIXrNCI8hut6UhHCM/hAIP+w8fI5PzJfmbxWKC1Jh5cAeSCe4XSn74CLyCUp
+	 cMuBmgJREucKiYMxfiWaXio+NYyBUgF1FcMu8rfaX2wnND95YLjJldu5VyIFq5VdTN
+	 +dgFkeUGgkSpRtvD5hIEdx7BFBr7KQ+TxKb3eTxyiS8FITlmTSOept/R6+NrDU/CLr
+	 FsfPDwSWd97pFzhahgk7oIc7SjO0oN1/Sa4RVZTuAOH4yBbqZGL9cQsx3meLcK3JPl
+	 PI6dDtrSOBp5R7eMl7KZVs+FMZzvXqde8UQAokk0MGpl4XiTouYxvvm8HA567C+adr
+	 R2WS9fwWWtoEQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 8E06E80D9C;
-	Sun, 27 Dec 2026 00:18:13 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9A98E2A8
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:04 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 05CA580DD1;
+	Sun, 27 Dec 2026 00:18:15 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 19A362A8
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:05 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 8C1F340087
+ by smtp4.osuosl.org (Postfix) with ESMTP id F3AE3406BE
  for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:04 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 67EqtOc3UG-e for <u-boot@lists.u-boot-project.org>;
- Sun, 27 Dec 2026 00:18:03 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 1516A40055
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::331"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zQkoiAJE_t7H for <u-boot@lists.u-boot-project.org>;
+ Sun, 27 Dec 2026 00:18:04 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 04C7F405BA
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32f"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::331; helo=mail-ot1-x331.google.com;
+ client-ip=2607:f8b0:4864:20::32f; helo=mail-ot1-x32f.google.com;
  envelope-from=james.hilliard1@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=G+N91ifs
-Received: from mail-ot1-x331.google.com (mail-ot1-x331.google.com
- [IPv6:2607:f8b0:4864:20::331])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 1516A40055
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:02 +0000 (UTC)
-Received: by mail-ot1-x331.google.com with SMTP id
- 46e09a7af769-866709790c8so2333337a34.0
- for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:18:02 -0800 (PST)
+ header.a=rsa-sha256 header.s=20260707 header.b=GDzuI541
+Received: from mail-ot1-x32f.google.com (mail-ot1-x32f.google.com
+ [IPv6:2607:f8b0:4864:20::32f])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 04C7F405BA
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 00:18:03 +0000 (UTC)
+Received: by mail-ot1-x32f.google.com with SMTP id
+ 46e09a7af769-86672d0af34so1983011a34.3
+ for <u-boot@lists.u-boot-project.org>; Sat, 26 Dec 2026 16:18:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798330682; x=1798935482;
+ d=gmail.com; s=20260707; t=1798330683; x=1798935483;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=Pf4ZInOtS1o8NcudLr9sdoyxZno4DR00GL8ZpSHTn0E=;
- b=G+N91ifs2hN4ka+AQvNpAXbvBY1B/qsukSkTfu2B3qefUS6Jnp3LYbCF4zAHf8Wmkq
- UjHIecPV+zBD7WKC8/z52KFaGFr2ZLaBUcwuysk122GiCQ6boRxWXDW4MIzQaMyIH2PW
- MYQeCShfFP1aonaOftEiSfNWubgxan41oiqXrvffGiyp1IQ1dlhgnswkqo4xjxKVuoII
- UU1nXUgyBWea/imhgRy+VEKt71VldKvaKAxTtfcaLkuwZwfl4kiuj1r9oDDlP19U4BlH
- rm4IVJKA7OhQc/km5jbYxB1D4814imRa7MUB0pXMwVlBbX2MmynBRdl98fp15TJU/GHz
- 5uWQ==
+ bh=lYsMfsasKHkdGJyjlJYfs5LMsRKt7265sSbOUJaUKY4=;
+ b=GDzuI541kRxzuCaORpjeyU8dQJc/4McERXfFndNSjy/zdGlrSy5yRtrtSiyvToq7c2
+ M+EpsN9aK6FCS8SMqMSnTTJzC7FWsLTV56XEhptBj8MsrLzRTltoc/AQ8Tc7/JQKYpi/
+ 9bg0J5EzdHoL4AcsnVdcChOdxcAcv51qi9k6o8DMIgBKczr6xQ849ZmndIliTS1l0rMP
+ bZ7FejwsL7B0KFcxz9bTacFUxfukbSXBxsfBcK70jSkyEv/wZvB/K0bY4P6DEWsFvXLR
+ uku4drr1cvHVqbzB90JOZKbN4LFOkJDXGTsZlNBDwBcxa1WpX8nEbA4ZrC+6ULDwfzsp
+ dWKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798330682; x=1798935482;
+ d=1e100.net; s=20260707; t=1798330683; x=1798935483;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=Pf4ZInOtS1o8NcudLr9sdoyxZno4DR00GL8ZpSHTn0E=;
- b=ct4PI1ImueW8ldw1iyB1UiYM38zDoZGyiXQ72qISi6espiilElrRqQ3/0OGrYUGom2
- 7b1NnqBPu0D2SvU3Ngj38nwDUhmFxlakNktvXB2ZqkTiDhNF6+LHfKfmNIZY/oXTxdi+
- 5zgi3hRpPviwvisLLVw8cljwGJBhChM1zjfYeyZJiogSDEeSIEGZlVoGjZrb/swuprb9
- Cwek1muVr4WI3UV6w8/g6eizYcJqPzFbb8++yhA5KVh9b6iWw9KjfS0vL+Cs6QC4MjqD
- e7XX3ARYHY4/fbrYqvf7gHvjA0+ZzDEaZzTk0WA7lxfy9b1/Q/69dLss8SzVEeJGwtaY
- jJ4w==
+ bh=lYsMfsasKHkdGJyjlJYfs5LMsRKt7265sSbOUJaUKY4=;
+ b=cSZeG8VO2/d/EOmstpw7DGCvEojTd4PdAUArGAg3ccm7oRLvYEpZZuYHLoKIurGTym
+ XsQk2FglF6b/qZk3IAHIMl8vbkOQIjQodRoZ7pE0OdX8hI/3Twrs3xLbnRTDddoPBC9L
+ MvpenZr989tIu70CtRZr//HOU8x41BN6MEKW4DJDUtmBkms6QfQKd/NJSneJoQMNs3qB
+ 2tts0K2Mnr6cb9lu9Hah9btdva9gSnFv0jdbZW4s9paSfo//iAzu3M3pV/AKAAqnKNFd
+ mtZQOMou+8SHlv/P+tgykNLeo618qIRMjY9SWLXjFTvg/rQRGpePtyUbyVc8FXBFtdS4
+ 99KA==
 X-Forwarded-Encrypted: i=1;
- AL+hErGc4PrGV3oVB1QXStuQLKKatcSU1EIOuGlCOaoJ7c0XBwLBTjnl1cVpCaQ01D5cV/XZ7df0Wqg=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uEvys/ZrkN5SkE2BiPtZs3wC1e9Sb4h149ZHWPL9f55um3GXQcz
- 9uQh501KB5GR6A2HTfzxQecMFmh/wuOamNmgVm9WgZMNIoCOslGajQwR
-X-Gm-Gg: AZFdTZdJDbP009JbuMH3RZDmmlRW3vV5Dpl5YCmOyYe1GTzMFomXmixFW1CPSPMqjvu
- JI0igicVYNR+FYDVzYABkYUlwcL3ufyb9vUPM7cATzlxIKIGY7jlMnzd2ewGV6kp7+C7W64wOXw
- 7MrqYGtXZik+1SProxGp1NeiFtOAQop8MsvKmCwBrW1xzNZMAKmtg5zMRAHfRrN/NOqdLijI2bO
- vjd1gF2Rk8VmZcU0Vib53slIj3qbSQSIQgSLvS5EP1nSNtWNHi9gk55SKqn07XsXBSebtLkH2eH
- Zyfo04Dja0NQuFO1tF47dxO9VuBjmfNn75p+e+TfekVXlunVhQufs3L4sJajUZ1BVXgA1MdoQZj
- 2VxREgnxdDfDYD6oUJNEpTMM1J5F8/7QLlp+JrJ33rJ56R1I8gm9MzHwD04qqNCWVLKqKoI1i79
- KV0JGr+LK9D8I2OOWF+jaYqy3pmTfMFSn/1J/OWUUcC/o1uG6dBuguNL3dgXyblxXz9hanvgF8k
- PygUMI9tBIrfDDTXBDT6pHzE/0IaH1EYkI1LkUWxrfozLINxoSnGxNgX3XKxLMCOkqqIYSknfz9
- ZeLkIu1RL3NLfP+w42zyGpSHD5h4UULPDy8Xfzx52pMVmWTnxvtgbXF5HiDWyEDbjhrC7305DJt
- 6SqNJ8K66a3kSfNUWClEkBDIU7iBGH+FNg08O8Z2Ll8vN0Bj8fcOu20fXOuQV7ZGw+g1WdH/ol9
- HwDCYB/AIWiRlDhEs0ISayWtmMGLoQw2JQRLK1d91JbGOA2IAOSNf+DEW48AfiTwsnS1GHnp6Ky
- cw=
-X-Received: by 2002:a05:6830:44a5:b0:866:61fa:ec14 with SMTP id
- 46e09a7af769-86684038c69mr14107318a34.19.1798330681241; 
- Sat, 26 Dec 2026 16:18:01 -0800 (PST)
+ AL+hErGOZNR4f9viy20rYLwrfNB65VjLVgcbWueTgb/SlUzgk6f2YLZ+GENsgBBR8Sgfg4IA2cCWwaA=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uFrF6J0xjp+BX35olqXY1HonpGefzMLsJp21bx55nhzD5DW4FLM
+ F8uUVkh94zgn3T4b6JE82Ox9yRs5hZZiQ7wGjJB4csTrKO3L4AZyFiaU
+X-Gm-Gg: AZFdTZdwGiYwymwsjm3extinLVWFFzI0nlcab3J2rA6oeqVuBswS3WIDpCldb1lm2gI
+ fVuHwytyZMk18sLb+mGbyTckRKpxuQd0OIHSDUfa+9gvOfetLROsOmSvEDJTe3eYmCWC+UsMEIR
+ Di6l176LoF35hW8tSm53zLgFMObDuNboXLgiMeWmPLiKevMazRJlK9jrjo7hDsMi88PE4/3dCXj
+ 5pAs17lb3trqr5EFFSmNMZNaAQuF72ijrFEJkPbK6K7pvdi+mha1RUp7L9LlUdmk0cqIkCcGiiR
+ TV6632ILsi028wjw2mqa5C0dc9jKOTLajWDuqhC1C4abMyzStcvmYR/F2ZRThrlxc7EkLRNPM0w
+ iFfvj3YdCD3S6E5uuO71C8UQUrtGPeX7/lbU35GywaR3DKbMTLVIy6mn3TmXFF3sw4q68Kc4meL
+ 5fEWBQDxPgabveZNBgwOdSK+Y/iuACFe8g9PGoYY4YKbXMh0NtWK6hZTfgvKbPX3a1yfMaUVpl5
+ WFzaODrPL3SF6wgrwHrLXObFsWWkfG5k6lNjJlfuMZo8UruDe8BXaDrOBMXa2k0DNjY6JAC5x7c
+ J1trwDxB94BivDde+Q2YaBwE+Sukw1QZm89FrT7HNYpjAY+r7fJwt8iUgG/Fu3y+clF6CVirk02
+ kle8grD4ns9L1paq/dVxiTbrBjpi0KUUdOjtaYKQD5SW9AzjkHZredyZieyguQPHngTcHYe5Vkv
+ UtAQ2kRhXtkzSD271V3fbyB+VAAgr8epmrgrQ9BU0rz08SRn4V8eVECfFzRE96/XxGCg6e6qu2f
+ 5cJ
+X-Received: by 2002:a05:6830:314a:b0:866:7863:cbb3 with SMTP id
+ 46e09a7af769-86684055eaemr11938718a34.15.1798330682703; 
+ Sat, 26 Dec 2026 16:18:02 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
  by smtp.gmail.com with ESMTPSA id
- 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.17.59
+ 46e09a7af769-8664d1ab624sm23389338a34.4.2026.12.26.16.18.01
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 26 Dec 2026 16:18:00 -0800 (PST)
+ Sat, 26 Dec 2026 16:18:02 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 26 Dec 2026 17:17:30 -0700
-Subject: [PATCH v10 11/17] boot: image: add FIT decrypt-to-buffer helper
+Date: Sat, 26 Dec 2026 17:17:31 -0700
+Subject: [PATCH v10 12/17] spl: fit: support encrypted payloads
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261226-submit-ce-series-v2-v10-11-923fb363742a@gmail.com>
+Message-Id: <20261226-submit-ce-series-v2-v10-12-923fb363742a@gmail.com>
 References: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 In-Reply-To: <20261226-submit-ce-series-v2-v10-0-923fb363742a@gmail.com>
 To: Svyatoslav Ryhel <clamor95@gmail.com>, Ion Agorria <ion@agorria.com>, 
@@ -177,761 +177,217 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-FIT cipher support currently allocates the output buffer inside the AES
-helper. SPL often needs to decrypt directly into a caller-selected
-buffer, for example a load buffer or a scratch buffer used before
-decompression.
+Add SPL_FIT_CIPHER and decrypt FIT image data before post-processing,
+decompression or moving it to the final load address.
 
-Add a decrypt_to callback to the FIT cipher algorithm and wire it up for
-AES. The existing allocating decrypt path becomes a wrapper around the
-new helper.
+SPL cannot always allocate a new output buffer while loading FIT images,
+so use the caller-provided decrypt-to-buffer helper. External encrypted
+images are read into scratch memory first, then decrypted in place before
+the existing copy or decompression path consumes them. Embedded encrypted
+images decrypt into the final load buffer, or into scratch memory when
+decompression is still required.
 
-Validate the FIT cipher key length, IV length and unciphered-size
-property while preparing decryption, and build lib/aes/ by phase when
-FIT_CIPHER is enabled so the target-side decrypt helper is available to
-SPL builds. Use the DM AES provider helper when enabled, retaining the
-software implementation only when no provider supports the operation.
+Defer mapping the final destination until the board post-processing hook
+has finalized the source and length. The direct embedded-decrypt path maps
+early because the hardware needs its destination, but tracks and extends
+that mapping if post-processing grows the payload. Map decompression output
+for CONFIG_SYS_BOOTM_LEN rather than the compressed input length.
 
-For U-Boot proper, use decrypt_to for in-place decryption when the FIT
-payload is already in writable RAM and has a non-ignored payload hash.
-The encrypted data is no longer needed after hash verification, and this
-avoids a full-size allocation for encrypted payloads loaded into DRAM.
-
-When normal image verification is disabled, verify the payload hash
-before overwriting the ciphertext. A repeated load then fails the hash
-check before AES sees the plaintext. Keep using the allocating path for
-payloads with absent or entirely ignored hashes so their ciphertext
-remains reusable, and leave signed FIT metadata unchanged.
-
-On host builds, make both decrypt helpers return -ENOSYS instead of
-reporting success without producing output.
-
-Add sandbox coverage for out-of-place and in-place AES-256 decrypt and
-malformed key, IV and size inputs. Exercise repeated FIT loads with
-absent, ignored, enabled and mixed payload hashes.
+Use IMAGE_ENABLE_DECRYPT in the common FIT image-load path so FIT cipher
+support is selected by phase. Keep that path disabled for host tools,
+since the target-side decrypt helper depends on the U-Boot control FDT
+and runtime crypto providers.
 
 Reviewed-by: Simon Glass <sjg@chromium.org>
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- boot/image-cipher.c              |  47 +++++++++++++---
- boot/image-fit.c                 |  65 +++++++++++++++++++--
- include/image.h                  |  38 +++++++++++++
- include/u-boot/aes.h             |  10 ++++
- lib/Makefile                     |   2 +-
- lib/aes/aes-decrypt.c            | 110 ++++++++++++++++++++++++++----------
- test/lib/Makefile                |   3 +
- test/lib/test_aes_decrypt.c      |  89 +++++++++++++++++++++++++++++
- test/py/tests/test_fit_cipher.py | 118 +++++++++++++++++++++++++++++++++++++++
- 9 files changed, 438 insertions(+), 44 deletions(-)
+ boot/Kconfig         |  9 ++++++
+ boot/image-fit.c     |  2 +-
+ common/spl/spl_fit.c | 87 +++++++++++++++++++++++++++++++++++++++++++++++-----
+ 3 files changed, 90 insertions(+), 8 deletions(-)
 
-diff --git a/boot/image-cipher.c b/boot/image-cipher.c
-index 535c671317d..c044cf94a14 100644
---- a/boot/image-cipher.c
-+++ b/boot/image-cipher.c
-@@ -25,6 +25,7 @@ struct cipher_algo cipher_algos[] = {
- #endif
- 		.encrypt = image_aes_encrypt,
- 		.decrypt = image_aes_decrypt,
-+		.decrypt_to = image_aes_decrypt_to,
- 		.add_cipher_data = image_aes_add_cipher_data
- 	},
- 	{
-@@ -36,6 +37,7 @@ struct cipher_algo cipher_algos[] = {
- #endif
- 		.encrypt = image_aes_encrypt,
- 		.decrypt = image_aes_decrypt,
-+		.decrypt_to = image_aes_decrypt_to,
- 		.add_cipher_data = image_aes_add_cipher_data
- 	},
- 	{
-@@ -47,6 +49,7 @@ struct cipher_algo cipher_algos[] = {
- #endif
- 		.encrypt = image_aes_encrypt,
- 		.decrypt = image_aes_decrypt,
-+		.decrypt_to = image_aes_decrypt_to,
- 		.add_cipher_data = image_aes_add_cipher_data
- 	}
- };
-@@ -70,6 +73,7 @@ static int fit_image_setup_decrypt(struct image_cipher_info *info,
- 				   int cipher_noffset)
- {
- 	const void *fdt = gd_fdt_blob();
-+	int key_len, iv_len;
- 	const char *node_name;
- 	char node_path[128];
- 	int noffset;
-@@ -94,7 +98,7 @@ static int fit_image_setup_decrypt(struct image_cipher_info *info,
- 		return -1;
- 	}
+diff --git a/boot/Kconfig b/boot/Kconfig
+index d188505ba02..9753be91790 100644
+--- a/boot/Kconfig
++++ b/boot/Kconfig
+@@ -172,6 +172,15 @@ config FIT_CIPHER
+ 	  Enable the feature of data ciphering/unciphering in the tool mkimage
+ 	  and in the u-boot support of the FIT image.
  
--	info->iv = fdt_getprop(fit, cipher_noffset, FIT_IV_PROP, NULL);
-+	info->iv = fdt_getprop(fit, cipher_noffset, FIT_IV_PROP, &iv_len);
- 	info->ivname = fdt_getprop(fit, cipher_noffset, FIT_IV_HINT, NULL);
- 
- 	if (!info->iv && !info->ivname) {
-@@ -115,7 +119,7 @@ static int fit_image_setup_decrypt(struct image_cipher_info *info,
- 						 &info->size_unciphered);
- 	if (ret) {
- 		printf("Can't get size of unciphered data\n");
--		return -1;
-+		return ret;
- 	}
- 
- 	/*
-@@ -136,20 +140,28 @@ static int fit_image_setup_decrypt(struct image_cipher_info *info,
- 	}
- 
- 	/* read key */
--	info->key = fdt_getprop(fdt, noffset, "key", NULL);
-+	info->key = fdt_getprop(fdt, noffset, "key", &key_len);
- 	if (!info->key) {
- 		printf("Can't get key in cipher node '%s'\n", node_path);
- 		return -1;
- 	}
-+	if (key_len != info->cipher->key_len) {
-+		printf("Bad key length in cipher node '%s'\n", node_path);
-+		return -1;
-+	}
- 
- 	/* read iv */
- 	if (!info->iv) {
--		info->iv = fdt_getprop(fdt, noffset, FIT_IV_PROP, NULL);
-+		info->iv = fdt_getprop(fdt, noffset, FIT_IV_PROP, &iv_len);
- 		if (!info->iv) {
- 			printf("Can't get IV in cipher node '%s'\n", node_path);
- 			return -1;
- 		}
- 	}
-+	if (iv_len != info->cipher->iv_len) {
-+		printf("Bad IV length for cipher in image '%s'\n", node_name);
-+		return -1;
-+	}
- 
- 	return 0;
- }
-@@ -165,11 +177,28 @@ int fit_image_decrypt_data(const void *fit,
- 	ret = fit_image_setup_decrypt(&info, fit, image_noffset,
- 				      cipher_noffset);
- 	if (ret < 0)
--		goto out;
-+		return ret;
++config SPL_FIT_CIPHER
++	bool "Enable decrypting data in SPL FIT images"
++	depends on SPL_LOAD_FIT
++	depends on SPL_DM_AES
++	depends on SPL_OF_CONTROL
++	help
++	  Enable decrypting FIT image data in SPL. This allows SPL to
++	  decrypt an encrypted U-Boot proper FIT image through an AES driver.
 +
-+	return info.cipher->decrypt(&info, data_ciphered, size_ciphered,
-+				    data_unciphered, size_unciphered);
-+}
-+
-+int fit_image_decrypt_data_to(const void *fit,
-+			      int image_noffset, int cipher_noffset,
-+			      const void *data_ciphered, size_t size_ciphered,
-+			      void *data_unciphered, size_t *size_unciphered)
-+{
-+	struct image_cipher_info info;
-+	int ret;
-+
-+	ret = fit_image_setup_decrypt(&info, fit, image_noffset,
-+				      cipher_noffset);
-+	if (ret < 0)
-+		return ret;
- 
--	ret = info.cipher->decrypt(&info, data_ciphered, size_ciphered,
--				   data_unciphered, size_unciphered);
-+	if (!info.cipher->decrypt_to)
-+		return -ENOSYS;
- 
-- out:
--	return ret;
-+	return info.cipher->decrypt_to(&info, data_ciphered, size_ciphered,
-+				       data_unciphered, size_unciphered);
- }
+ config FIT_VERITY
+ 	bool "dm-verity boot parameter generation from FIT metadata"
+ 	depends on FIT && OF_LIBFDT
 diff --git a/boot/image-fit.c b/boot/image-fit.c
-index 51844500f34..43ec9301d7b 100644
+index 43ec9301d7b..8f0d9a376e0 100644
 --- a/boot/image-fit.c
 +++ b/boot/image-fit.c
-@@ -1044,7 +1044,7 @@ int fit_image_get_data_size(const void *fit, int noffset, u32 *data_size)
-  *
-  * @fit: pointer to the FIT image header
-  * @noffset: component image node offset
-- * @data_size: holds the data-size property
-+ * @data_size: holds the data-size-unciphered property
-  *
-  * returns:
-  *     0, on success
-@@ -1647,8 +1647,37 @@ int fit_all_configurations_verify(const void *fit)
- }
- #endif
+@@ -2580,7 +2580,7 @@ static int fit_image_load_alloc(struct bootm_headers *images, ulong addr,
+ 	}
  
-+#ifndef USE_HOSTCC
-+static bool fit_image_has_enabled_hash(const void *fit, int image_noffset)
-+{
-+	int noffset;
-+
-+	fdt_for_each_subnode(noffset, fit, image_noffset) {
-+		const char *name = fit_get_name(fit, noffset, NULL);
-+		int ignore;
-+
-+		if (strncmp(name, FIT_HASH_NODENAME, strlen(FIT_HASH_NODENAME)))
-+			continue;
-+
-+		fit_image_hash_get_ignore(fit, noffset, &ignore);
-+		if (!ignore)
-+			return true;
-+	}
-+
-+	return false;
-+}
-+
-+static bool fit_range_in_writable_ram(const void *data, size_t size)
-+{
-+	ulong start = map_to_sysmem(data);
-+
-+	return start >= gd->ram_base && start <= gd->ram_top &&
-+	       size <= gd->ram_top - start;
-+}
-+#endif
-+
- static int fit_image_uncipher(const void *fit, int image_noffset,
--			      void **data, size_t *size)
-+			      bool verified, void **data, size_t *size)
- {
- 	int cipher_noffset, ret;
- 	void *dst;
-@@ -1659,15 +1688,40 @@ static int fit_image_uncipher(const void *fit, int image_noffset,
- 	if (cipher_noffset < 0)
- 		return 0;
- 
-+#ifndef USE_HOSTCC
-+	if (!tools_build()) {
-+		/*
-+		 * Avoid a full-size allocation when the FIT payload is already
-+		 * in writable DRAM. Require a non-ignored payload hash so a
-+		 * repeated attempt detects the consumed ciphertext before
-+		 * decrypting it again, even when verification is disabled.
-+		 */
-+		if (fit_range_in_writable_ram(*data, *size) &&
-+		    fit_image_has_enabled_hash(fit, image_noffset)) {
-+			if (!verified && !fit_image_verify(fit, image_noffset)) {
-+				ret = -EACCES;
-+				goto out;
-+			}
-+			ret = fit_image_decrypt_data_to(fit, image_noffset,
-+							cipher_noffset,
-+							*data, *size, *data,
-+							&size_dst);
-+			if (ret != -ENOSYS)
-+				goto out;
-+		}
-+	}
-+#endif
-+
- 	ret = fit_image_decrypt_data(fit, image_noffset, cipher_noffset,
- 				     *data, *size, &dst, &size_dst);
- 	if (ret)
- 		goto out;
- 
- 	*data = dst;
--	*size = size_dst;
-+out:
-+	if (!ret)
-+		*size = size_dst;
- 
-- out:
- 	return ret;
- }
- 
-@@ -2528,7 +2582,8 @@ static int fit_image_load_alloc(struct bootm_headers *images, ulong addr,
  	/* Decrypt data before uncompress/move */
- 	if (IS_ENABLED(CONFIG_FIT_CIPHER) && IMAGE_ENABLE_DECRYPT) {
+-	if (IS_ENABLED(CONFIG_FIT_CIPHER) && IMAGE_ENABLE_DECRYPT) {
++	if (!tools_build() && IMAGE_ENABLE_DECRYPT) {
  		puts("   Decrypting Data ... ");
--		if (fit_image_uncipher(fit, noffset, &buf, &size)) {
-+		if (fit_image_uncipher(fit, noffset, images->verify,
-+				       &buf, &size)) {
- 			puts("Error\n");
- 			return -EACCES;
- 		}
-diff --git a/include/image.h b/include/image.h
-index 405f67d7a7f..f57d6f8bab2 100644
---- a/include/image.h
-+++ b/include/image.h
-@@ -1938,11 +1938,45 @@ int fit_image_check_sig(const void *fit, int noffset, const void *data,
- 			size_t size, const void *key_blob, int required_keynode,
- 			char **err_msgp);
- 
-+/**
-+ * fit_image_decrypt_data() - Decrypt a FIT image payload
-+ *
-+ * @fit:		FIT image
-+ * @image_noffset:	Offset of the image node to decrypt
-+ * @cipher_noffset:	Offset of the cipher node for the image
-+ * @data:		Encrypted image payload
-+ * @size:		Size of encrypted image payload
-+ * @data_unciphered:	Returns allocated decrypted payload
-+ * @size_unciphered:	Returns size of decrypted payload
-+ * Return: 0 on success, <0 on error
-+ */
- int fit_image_decrypt_data(const void *fit,
- 			   int image_noffset, int cipher_noffset,
- 			   const void *data, size_t size,
- 			   void **data_unciphered, size_t *size_unciphered);
- 
-+/**
-+ * fit_image_decrypt_data_to() - Decrypt a FIT image payload to a buffer
-+ *
-+ * @fit:		FIT image
-+ * @image_noffset:	Offset of the image node to decrypt
-+ * @cipher_noffset:	Offset of the cipher node for the image
-+ * @data:		Encrypted image payload
-+ * @size:		Size of encrypted image payload
-+ * @data_unciphered:	Destination buffer for decrypted payload. The caller
-+ *			must provide at least @size bytes.
-+ * @size_unciphered:	Returns size of decrypted payload
-+ *
-+ * If @data and @data_unciphered are the same buffer, successful decryption
-+ * overwrites the encrypted payload.
-+ *
-+ * Return: 0 on success, <0 on error
-+ */
-+int fit_image_decrypt_data_to(const void *fit,
-+			      int image_noffset, int cipher_noffset,
-+			      const void *data, size_t size,
-+			      void *data_unciphered, size_t *size_unciphered);
-+
- /**
-  * fit_region_make_list() - Make a list of regions to hash
-  *
-@@ -2059,6 +2093,10 @@ struct cipher_algo {
- 	int (*decrypt)(struct image_cipher_info *info,
- 		       const void *cipher, size_t cipher_len,
- 		       void **data, size_t *data_len);
-+
-+	int (*decrypt_to)(struct image_cipher_info *info,
-+			  const void *cipher, size_t cipher_len,
-+			  void *data, size_t *data_len);
- };
- 
- int fit_image_cipher_get_algo(const void *fit, int noffset, char **algo);
-diff --git a/include/u-boot/aes.h b/include/u-boot/aes.h
-index d72322c1013..8fd43f02adc 100644
---- a/include/u-boot/aes.h
-+++ b/include/u-boot/aes.h
-@@ -35,6 +35,9 @@ static inline int image_aes_add_cipher_data(struct image_cipher_info *info,
- int image_aes_decrypt(struct image_cipher_info *info,
- 		      const void *cipher, size_t cipher_len,
- 		      void **data, size_t *size);
-+int image_aes_decrypt_to(struct image_cipher_info *info,
-+			 const void *cipher, size_t cipher_len,
-+			 void *data, size_t *size);
- #else
- static inline int image_aes_decrypt(struct image_cipher_info *info,
- 				    const void *cipher, size_t cipher_len,
-@@ -42,6 +45,13 @@ static inline int image_aes_decrypt(struct image_cipher_info *info,
- {
- 	return -ENXIO;
+ 		if (fit_image_uncipher(fit, noffset, images->verify,
+ 				       &buf, &size)) {
+diff --git a/common/spl/spl_fit.c b/common/spl/spl_fit.c
+index 0c4e7270f14..f03764cd156 100644
+--- a/common/spl/spl_fit.c
++++ b/common/spl/spl_fit.c
+@@ -231,6 +231,34 @@ static void fit_fill_image_info(const void *fit, int node,
+ 		image_info->entry_point = FDT_ERROR;
  }
-+
-+static inline int image_aes_decrypt_to(struct image_cipher_info *info,
-+				       const void *cipher, size_t cipher_len,
-+				       void *data, size_t *size)
+ 
++static int spl_fit_image_decrypt(const void *fit, int node, int cipher_node,
++				 void **data, size_t *size, void *dst)
 +{
-+	return -ENXIO;
-+}
- #endif /* IMAGE_ENABLE_DECRYPT */
- 
- #endif
-diff --git a/lib/Makefile b/lib/Makefile
-index f2b6a0ca8b7..d49b4c310b8 100644
---- a/lib/Makefile
-+++ b/lib/Makefile
-@@ -18,7 +18,6 @@ obj-$(CONFIG_ARCH_AT91) += at91/
- obj-$(CONFIG_OPTEE_LIB) += optee/
- 
- obj-$(CONFIG_AES) += aes.o
--obj-$(CONFIG_AES) += aes/
- obj-$(CONFIG_$(PHASE_)BINMAN_FDT) += binman.o
- 
- obj-$(CONFIG_FW_LOADER) += fw_loader.o
-@@ -90,6 +89,7 @@ obj-$(CONFIG_$(PHASE_)ASN1_DECODER_LEGACY) += asn1_decoder.o
- 
- obj-$(CONFIG_$(PHASE_)ZLIB) += zlib/
- obj-$(CONFIG_$(PHASE_)ZSTD) += zstd/
-+obj-$(CONFIG_$(PHASE_)FIT_CIPHER) += aes/
- obj-$(CONFIG_$(PHASE_)GZIP) += gunzip.o
- obj-$(CONFIG_$(PHASE_)STREAM_SINK) += stream_sink.o
- obj-$(CONFIG_$(PHASE_)LZO) += lzo/
-diff --git a/lib/aes/aes-decrypt.c b/lib/aes/aes-decrypt.c
-index 5d616983082..3085e416955 100644
---- a/lib/aes/aes-decrypt.c
-+++ b/lib/aes/aes-decrypt.c
-@@ -4,56 +4,108 @@
-  */
- 
- #ifndef USE_HOSTCC
-+#include <dm.h>
- #include <malloc.h>
- #endif
- #include <image.h>
- #include <uboot_aes.h>
- 
--int image_aes_decrypt(struct image_cipher_info *info,
--		      const void *cipher, size_t cipher_len,
--		      void **data, size_t *size)
--{
- #ifndef USE_HOSTCC
--	unsigned char key_exp[AES256_EXPAND_KEY_LENGTH];
--	unsigned int aes_blocks, key_len = info->cipher->key_len;
--
--	/*
--	 * The ciphertext is a whole number of AES blocks by construction, and
--	 * the decryption below writes one full block at a time, so anything
--	 * else would overflow the output buffer.
--	 */
-+static int image_aes_validate(struct image_cipher_info *info,
-+			      const void *cipher, size_t cipher_len,
-+			      void *data, size_t *size)
-+{
-+	if (!info || !info->cipher || !info->key || !info->iv || !cipher ||
-+	    !data || !size)
-+		return -EINVAL;
-+	if (info->cipher->iv_len != AES_BLOCK_LENGTH ||
-+	    (info->cipher->key_len != AES128_KEY_LENGTH &&
-+	     info->cipher->key_len != AES192_KEY_LENGTH &&
-+	     info->cipher->key_len != AES256_KEY_LENGTH))
-+		return -EINVAL;
-+	/* Decryption writes complete blocks, never beyond the ciphertext size. */
- 	if (!cipher_len || cipher_len % AES_BLOCK_LENGTH) {
- 		printf("Invalid ciphertext length\n");
- 		return -EINVAL;
- 	}
--
--	/*
--	 * Decryption produces exactly cipher_len bytes, so the unciphered
--	 * size the image claims cannot be larger than that.
--	 */
- 	if (info->size_unciphered > cipher_len) {
- 		printf("Invalid unciphered size\n");
- 		return -EINVAL;
- 	}
- 
-+	return 0;
-+}
-+#endif
-+
-+int image_aes_decrypt_to(struct image_cipher_info *info,
-+			 const void *cipher, size_t cipher_len,
-+			 void *data, size_t *size)
-+{
-+#ifdef USE_HOSTCC
-+	return -ENOSYS;
-+#else
-+	unsigned int aes_blocks, key_len;
++	size_t dst_size;
 +	int ret;
 +
-+	ret = image_aes_validate(info, cipher, cipher_len, data, size);
-+	if (ret)
++	puts("   Decrypting Data ... ");
++	ret = fit_image_decrypt_data_to(fit, node, cipher_node, *data, *size,
++					dst, &dst_size);
++	if (ret) {
++		puts("Error\n");
 +		return ret;
-+	key_len = info->cipher->key_len;
-+	aes_blocks = cipher_len / AES_BLOCK_LENGTH;
++	}
 +
-+	if (CONFIG_IS_ENABLED(DM_AES)) {
-+		ret = dm_aes_cbc_decrypt_with_key(key_len * 8, (u8 *)info->key,
-+						  (u8 *)info->iv, (u8 *)cipher,
-+						  data, aes_blocks);
-+		if (!ret) {
-+			*size = info->size_unciphered;
-+			return 0;
++	*data = dst;
++	*size = dst_size;
++
++	puts("OK\n");
++
++	return 0;
++}
++
++static bool spl_image_needs_decomp(uint8_t image_comp)
++{
++	return (IS_ENABLED(CONFIG_SPL_GZIP) && image_comp == IH_COMP_GZIP) ||
++	       (IS_ENABLED(CONFIG_SPL_LZMA) && image_comp == IH_COMP_LZMA);
++}
++
+ /**
+  * load_simple_fit(): load the image described in a certain FIT node
+  * @info:	points to information about the device to load data from
+@@ -259,12 +287,16 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 	size_t length;
+ 	ulong size;
+ 	ulong load_addr;
+-	void *load_ptr;
++	void *load_ptr = NULL;
++	size_t load_map_len = 0;
+ 	void *src;
+ 	uint8_t image_comp = -1, type = -1;
+ 	const void *data;
+ 	const void *fit = ctx->fit;
+ 	bool external_data = false;
++	bool encrypted;
++	bool needs_decomp = false;
++	int cipher_node = -ENOENT;
+ 	int ret;
+ 
+ 	log_debug("starting\n");
+@@ -296,6 +328,7 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 	if (spl_decompression_enabled()) {
+ 		fit_image_get_comp(fit, node, &image_comp);
+ 		debug("%s ", genimg_get_comp_name(image_comp));
++		needs_decomp = spl_image_needs_decomp(image_comp);
+ 	}
+ 
+ 	if (fit_image_get_load(fit, node, &load_addr)) {
+@@ -307,6 +340,14 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 		load_addr = image_info->load_addr;
+ 	}
+ 
++	cipher_node = fdt_subnode_offset(fit, node, FIT_CIPHER_NODENAME);
++	if (cipher_node >= 0 && !CONFIG_IS_ENABLED(FIT_CIPHER)) {
++		printf("Can't load %s: encrypted image without SPL_FIT_CIPHER\n",
++		       fit_get_name(fit, node, NULL));
++		return -ENOSYS;
++	}
++	encrypted = cipher_node >= 0;
++
+ 	if (!fit_image_get_data_position(fit, node, &offset)) {
+ 		external_data = true;
+ 	} else if (!fit_image_get_data_offset(fit, node, &offset)) {
+@@ -365,11 +406,12 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 		}
+ 		read_offset = fit_offset + aligned_offset;
+ 
+-		if (spl_decompression_enabled() &&
+-		    (image_comp == IH_COMP_GZIP || image_comp == IH_COMP_LZMA))
+-			src_ptr = map_sysmem(ALIGN(CONFIG_SYS_LOAD_ADDR, ARCH_DMA_MINALIGN), len);
++		if (needs_decomp || encrypted)
++			src_ptr = map_sysmem(ALIGN(CONFIG_SYS_LOAD_ADDR,
++						   ARCH_DMA_MINALIGN), len);
+ 		else
+-			src_ptr = map_sysmem(ALIGN(load_addr, ARCH_DMA_MINALIGN), len);
++			src_ptr = map_sysmem(ALIGN(load_addr, ARCH_DMA_MINALIGN),
++					     len);
+ 		length = len;
+ 
+ 		/*
+@@ -427,10 +469,40 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 		puts("OK\n");
+ 	}
+ 
++	if (encrypted) {
++		void *decrypt_ptr;
++
++		if (external_data) {
++			decrypt_ptr = src;
++		} else if (needs_decomp) {
++			decrypt_ptr = map_sysmem(ALIGN(CONFIG_SYS_LOAD_ADDR,
++						       ARCH_DMA_MINALIGN),
++						 length);
++		} else {
++			load_map_len = length;
++			load_ptr = map_sysmem(load_addr, load_map_len);
++			decrypt_ptr = load_ptr;
 +		}
-+		if (ret != -ENODEV && ret != -EOPNOTSUPP)
++
++		ret = spl_fit_image_decrypt(fit, node, cipher_node, &src, &length,
++					    decrypt_ptr);
++		if (ret)
 +			return ret;
 +	}
 +
-+	if (!IS_ENABLED(CONFIG_XPL_BUILD)) {
-+		unsigned char key_exp[AES256_EXPAND_KEY_LENGTH];
+ 	if (CONFIG_IS_ENABLED(FIT_IMAGE_POST_PROCESS))
+ 		board_fit_image_post_process(fit, node, &src, &length);
+ 
+-	load_ptr = map_sysmem(load_addr, length);
++	size = needs_decomp ? CONFIG_SYS_BOOTM_LEN : length;
++	if (!load_ptr || size > load_map_len) {
++		void *old_load_ptr = load_ptr;
 +
-+		/* First we expand the key. */
-+		aes_expand_key((u8 *)info->key, key_len, key_exp);
-+
-+		aes_cbc_decrypt_blocks(key_len, key_exp, (u8 *)info->iv,
-+				       (u8 *)cipher, data, aes_blocks);
-+		*size = info->size_unciphered;
-+		return 0;
++		load_ptr = map_sysmem(load_addr, size);
++		load_map_len = size;
++		if (src == old_load_ptr)
++			src = load_ptr;
 +	}
 +
-+	return -ENOSYS;
-+#endif
-+}
-+
-+int image_aes_decrypt(struct image_cipher_info *info,
-+		      const void *cipher, size_t cipher_len,
-+		      void **data, size_t *size)
-+{
-+#ifdef USE_HOSTCC
-+	return -ENOSYS;
-+#else
-+	int ret;
-+
-+	ret = image_aes_validate(info, cipher, cipher_len, data, size);
-+	if (ret)
-+		return ret;
-+
- 	*data = malloc(cipher_len);
- 	if (!*data) {
- 		printf("Can't allocate memory to decrypt\n");
- 		return -ENOMEM;
+ 	if (IS_ENABLED(CONFIG_SPL_GZIP) && image_comp == IH_COMP_GZIP) {
+ 		size = length;
+ 		if (gunzip(load_ptr, CONFIG_SYS_BOOTM_LEN, src, &size)) {
+@@ -448,7 +520,8 @@ static int load_simple_fit(struct spl_load_info *info, ulong fit_offset,
+ 			return -EIO;
+ 		}
+ 		length = loadEnd - CONFIG_SYS_LOAD_ADDR;
+-	} else {
++	} else if (src != load_ptr) {
++		/* Direct decrypt of an embedded image can already be in place. */
+ 		memmove(load_ptr, src, length);
  	}
--	*size = info->size_unciphered;
--
--	memcpy(&key_exp[0], info->key, key_len);
--
--	/* First we expand the key. */
--	aes_expand_key((u8 *)info->key, key_len, key_exp);
  
--	/* Calculate the number of AES blocks to encrypt. */
--	aes_blocks = cipher_len / AES_BLOCK_LENGTH;
-+	ret = image_aes_decrypt_to(info, cipher, cipher_len, *data, size);
-+	if (ret) {
-+		free(*data);
-+		*data = NULL;
-+	}
- 
--	aes_cbc_decrypt_blocks(key_len, key_exp, (u8 *)info->iv,
--			       (u8 *)cipher, *data, aes_blocks);
-+	return ret;
- #endif
--
--	return 0;
- }
-diff --git a/test/lib/Makefile b/test/lib/Makefile
-index 726961e4025..9db652709ba 100644
---- a/test/lib/Makefile
-+++ b/test/lib/Makefile
-@@ -34,6 +34,9 @@ obj-$(CONFIG_ERRNO_STR) += test_errno_str.o
- obj-$(CONFIG_UT_LIB_ASN1) += asn1.o
- obj-$(CONFIG_UT_LIB_RSA) += rsa.o
- obj-$(CONFIG_AES) += test_aes.o
-+ifeq ($(CONFIG_FIT_CIPHER)$(CONFIG_DM_AES),yy)
-+obj-y += test_aes_decrypt.o
-+endif
- obj-$(CONFIG_SHA256) += test_sha256_hmac.o
- obj-$(CONFIG_HKDF_MBEDTLS) += test_sha256_hkdf.o
- obj-$(CONFIG_GETOPT) += getopt.o
-diff --git a/test/lib/test_aes_decrypt.c b/test/lib/test_aes_decrypt.c
-new file mode 100644
-index 00000000000..3b498e23e4b
---- /dev/null
-+++ b/test/lib/test_aes_decrypt.c
-@@ -0,0 +1,89 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Tests for target-side FIT AES decryption
-+ *
-+ * Copyright (C) 2026 James Hilliard
-+ */
-+
-+#include <image.h>
-+#include <u-boot/aes.h>
-+#include <uboot_aes.h>
-+#include <test/lib.h>
-+#include <test/test.h>
-+#include <test/ut.h>
-+
-+static int lib_test_image_aes_decrypt(struct unit_test_state *uts)
-+{
-+	u8 key[AES256_KEY_LENGTH] = { };
-+	u8 key_exp[AES256_EXPAND_KEY_LENGTH];
-+	u8 iv[AES_BLOCK_LENGTH] = { };
-+	u8 plain[2 * AES_BLOCK_LENGTH];
-+	u8 cipher[sizeof(plain)];
-+	u8 output[sizeof(plain)];
-+	struct cipher_algo algo = {
-+		.name = "aes256",
-+		.key_len = sizeof(key),
-+		.iv_len = sizeof(iv),
-+	};
-+	struct image_cipher_info info = {
-+		.cipher = &algo,
-+		.key = key,
-+		.iv = iv,
-+		.size_unciphered = sizeof(plain),
-+	};
-+	size_t size;
-+	int i, ret;
-+
-+	for (i = 0; i < sizeof(key); i++)
-+		key[i] = i;
-+	for (i = 0; i < sizeof(iv); i++)
-+		iv[i] = 0x80 + i;
-+	for (i = 0; i < sizeof(plain); i++)
-+		plain[i] = 0x40 + i;
-+
-+	aes_expand_key(key, sizeof(key), key_exp);
-+	aes_cbc_encrypt_blocks(sizeof(key), key_exp, iv, plain, cipher,
-+			       ARRAY_SIZE(cipher) / AES_BLOCK_LENGTH);
-+
-+	size = 0;
-+	ut_assertok(image_aes_decrypt_to(&info, cipher, sizeof(cipher), output,
-+					 &size));
-+	ut_asserteq(sizeof(plain), size);
-+	ut_asserteq_mem(plain, output, sizeof(plain));
-+
-+	memcpy(output, cipher, sizeof(cipher));
-+	size = 0;
-+	ut_assertok(image_aes_decrypt_to(&info, output, sizeof(output), output,
-+					 &size));
-+	ut_asserteq(sizeof(plain), size);
-+	ut_asserteq_mem(plain, output, sizeof(plain));
-+
-+	size = 0x55;
-+	ret = image_aes_decrypt_to(&info, cipher, sizeof(cipher) - 1, output,
-+				   &size);
-+	ut_asserteq(-EINVAL, ret);
-+	ut_asserteq(0x55, size);
-+
-+	info.size_unciphered = sizeof(cipher) + 1;
-+	ret = image_aes_decrypt_to(&info, cipher, sizeof(cipher), output, &size);
-+	ut_asserteq(-EINVAL, ret);
-+	info.size_unciphered = sizeof(plain);
-+
-+	info.key = NULL;
-+	ret = image_aes_decrypt_to(&info, cipher, sizeof(cipher), output, &size);
-+	ut_asserteq(-EINVAL, ret);
-+	info.key = key;
-+	info.iv = NULL;
-+	ret = image_aes_decrypt_to(&info, cipher, sizeof(cipher), output, &size);
-+	ut_asserteq(-EINVAL, ret);
-+	info.iv = iv;
-+	info.cipher = NULL;
-+	ret = image_aes_decrypt_to(&info, cipher, sizeof(cipher), output, &size);
-+	ut_asserteq(-EINVAL, ret);
-+	ret = image_aes_decrypt_to(NULL, cipher, sizeof(cipher), output, &size);
-+	ut_asserteq(-EINVAL, ret);
-+
-+	return 0;
-+}
-+
-+LIB_TEST(lib_test_image_aes_decrypt, 0);
-diff --git a/test/py/tests/test_fit_cipher.py b/test/py/tests/test_fit_cipher.py
-new file mode 100644
-index 00000000000..4adb18988d8
---- /dev/null
-+++ b/test/py/tests/test_fit_cipher.py
-@@ -0,0 +1,118 @@
-+# SPDX-License-Identifier: GPL-2.0+
-+# Copyright 2026 James Hilliard
-+
-+"""Check encrypted FIT loading and retries with enabled or ignored hashes."""
-+
-+import hashlib
-+from pathlib import Path
-+import shutil
-+
-+import pytest
-+
-+import fit_util
-+import utils
-+
-+
-+# First two blocks of the public AES-256-CBC vector in NIST SP 800-38A.
-+KEY = bytes.fromhex('603deb1015ca71be2b73aef0857d7781'
-+                    '1f352c073b6108d72d9810a30914dff4')
-+IV = bytes(range(16))
-+PLAIN = bytes.fromhex('6bc1bee22e409f96e93d7e117393172a'
-+                      'ae2d8a571e03ac9c9eb76fac45af8e51')
-+CIPHER = bytes.fromhex('f58c4c04d6e5f1ba779eabfb5f7bfbd6'
-+                       '9cfc4e967edb808d679f777bc6702c7d')
-+
-+FIT = '''/dts-v1/;
-+/ {
-+    description = "Encrypted FIT retry test";
-+    #address-cells = <1>;
-+    timestamp = <1>;
-+    images {
-+        kernel {
-+            description = "AES-256-CBC test vector";
-+            data = [%(cipher)s];
-+            data-size-unciphered = <32>;
-+            type = "kernel";
-+            arch = "sandbox";
-+            os = "linux";
-+            compression = "none";
-+            load = <0x4000000>;
-+            entry = <0x4000000>;
-+            cipher {
-+                algo = "aes256";
-+                key-name-hint = "retry";
-+                iv = [%(iv)s];
-+            };
-+            %(hashes)s
-+        };
-+    };
-+    configurations {
-+        default = "conf";
-+        conf {
-+            kernel = "kernel";
-+        };
-+    };
-+};
-+'''
-+
-+
-+@pytest.mark.boardspec('sandbox')
-+@pytest.mark.buildconfigspec('fit_cipher')
-+@pytest.mark.buildconfigspec('cmd_bootm')
-+@pytest.mark.buildconfigspec('cmd_fdt')
-+@pytest.mark.requiredtool('dtc')
-+@pytest.mark.requiredtool('fdtput')
-+@pytest.mark.parametrize('hash_mode', ('absent', 'ignored', 'enabled', 'mixed'))
-+@pytest.mark.parametrize('verify', ('yes', 'no'))
-+def test_fit_cipher_retry(ubman, hash_mode, verify):
-+    """Only a checked payload hash can guard destructive in-place decryption."""
-+    checked = hash_mode in ('enabled', 'mixed')
-+    hashes = ''
-+    if hash_mode in ('ignored', 'mixed'):
-+        hashes += 'hash-ignored { algo = "sha256"; uboot-ignore = <1>; };'
-+    if checked:
-+        digest = hashlib.sha256(CIPHER).digest().hex(' ')
-+        hashes += f'hash-checked {{ algo = "sha256"; value = [{digest}]; }};'
-+
-+    name = f'fit-cipher-{hash_mode}-{verify}'
-+    fit = fit_util.make_dtb(ubman, FIT % {
-+        'cipher': CIPHER.hex(' '), 'iv': IV.hex(' '), 'hashes': hashes,
-+    }, name)
-+    dtb = fit_util.make_fname(ubman, f'{name}-control.dtb')
-+    payload = fit_util.make_fname(ubman, f'{name}-payload.bin')
-+    loaded = fit_util.make_fname(ubman, f'{name}-loaded.bin')
-+    old_dtb = ubman.config.dtb
-+    shutil.copyfile(old_dtb, dtb)
-+    utils.run_and_log(ubman, ['fdtput', '-p', '-t', 'bx', dtb,
-+                            '/cipher/key-aes256-retry', 'key',
-+                            *KEY.hex(' ').split()])
-+
-+    try:
-+        ubman.config.dtb = dtb
-+        ubman.restart_uboot()
-+        ubman.run_command(f'setenv verify {verify}')
-+        ubman.run_command(f'host load hostfs - 1000000 {fit}')
-+
-+        for attempt in range(2):
-+            output = ubman.run_command('bootm start 1000000')
-+            if attempt and checked:
-+                # A retry must reject the already consumed ciphertext.
-+                assert 'Bad hash value' in output
-+                assert 'Decrypting Data ... OK' not in output
-+            else:
-+                result = output.split('Decrypting Data ... ', 1)[1]
-+                assert result.splitlines()[0].endswith('OK')
-+                ubman.run_command('bootm loados')
-+                ubman.run_command(f'host save hostfs - 4000000 {loaded} 20')
-+                assert Path(loaded).read_bytes() == PLAIN
-+
-+            ubman.run_command_list([
-+                'fdt addr 1000000',
-+                'fdt get addr fit_cipher_data /images/kernel data',
-+                f'host save hostfs - $fit_cipher_data {payload} 20',
-+            ])
-+            # Ignored/absent hashes must retain the allocating fallback.
-+            assert Path(payload).read_bytes() == (PLAIN if checked else CIPHER)
-+    finally:
-+        ubman.config.dtb = old_dtb
-+        ubman.restart_uboot()
 
 -- 
 2.53.0
