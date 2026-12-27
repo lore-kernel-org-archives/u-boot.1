@@ -2,28 +2,28 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C839F606A31A
-	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 11:17:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56F6E606A31A
+	for <u-boot@archiver.kernel.org>; Sun, 27 Dec 2026 12:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=WL/k9yyB;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yeaxLCNN
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=m3RWSR28;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hsFWr/pP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 40D86807DD;
-	Sun, 27 Dec 2026 11:17:08 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1733A80A47;
+	Sun, 27 Dec 2026 12:17:36 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HwAx2t1JKxYs; Sun, 27 Dec 2026 11:17:07 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 7F88180759
+ id WZXibSdogirh; Sun, 27 Dec 2026 12:17:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 422B3809E7
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798370227;
-	b=M6pWMv6EiU6m9acZcuDnI2Q/CBTBp73HOtBES6U/9Efle1lxT2l22skGIc3VFbhgpBof
-	 Xqqiyu2ucO8Mocj316LVb/EEVI6w52pQHbufx479P6u9Xs/aZqcYubGTopO0drlSaduPS
-	 Pw/QC415kqFmVbX8Y4Zs4nNmNvOUXpIDuikXX5q155zJGXkB/86xgij1izEoy8IdbK7jr
-	 0bXNcRIPRNgbN139YCupXgitHns7QRPWIxl87YeYJIl+J+sQQqIpoS4YtzKgvqSkwuCYV
-	 q3VDtnt0AxTWQgRFqtMix1OszxuTdofkzguk6y/XJ6xI3k/b2MPQfCB8xcSCl0xZ2LQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798373855;
+	b=TyTiGmBeQRtyUbd+pEPkgqU3+WZwmLQ3QdyqH/kLgwmMEg5QEqx0J8r3zCGlDzet2Rq1
+	 QABgOCuNMj4btYeaqnlN+VAaUTNbOyGpfAPj4ByDcwBHGPRUUmU2H/TuCNue8bE/9toty
+	 072GpbU2F8AAzpV3bydRMk3irGJH7R4nbKuMCwj7Rn3dwZlV7GxCzNKIiUMolo/PwNCMd
+	 xDRXINiqxzPAem/RTRUzaS3GnG7hpAKwaR2HQZpC34q7Bfh6/a+98uCKwziuw2soUBaLI
+	 6CczmUBBswOBWEoi0zgUOA+65KPPq0/VOuHob/MUc6simbL/5mmBuAwR8r0WUHhbYQw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798370227;
+	c=relaxed/relaxed; t=1798373855;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,114 +33,116 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Type:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=BQezEIVP28h4aDCT3D4fTMhObZb2EJDk4Nkph8Px2sI=;
-	b=jrCcjQljmCxMvSCaoMtXsLG7OITs8U+qVdYrr0QPwB1Va1wUPd+7dDkmpUdI6WWSdo60
-	 /vbiNnbeahS7bXOW20yJbevI5rTxiacnyiQ5fbYAbyYySapof/n3Q84M2nSYMcBmZ1poP
-	 5ew1bwCvhmYS5ISHIlfPiGgxhjun6Ub/Eg/ja18bFh7ve/Z/r3qTgPP6pntLzRahLCLjD
-	 8r3LIaFQg26chyknR/RcHzJwkMjRgWbR8otYLG/e1ZNT5PHqKdfkUEa/Yrw0YBbftAwVj
-	 w4BrIdyJb+vawUCGgIuGU3ra/rt5khRse1j0SPwmqzOm7lnaimcMNGlLGDkRkp/Fjmg==
+	bh=xpDewNTCHsy5KE3aWzWVoIsHPimAA+cSE0XtlLjl7yY=;
+	b=BSLmqsKl3aCPpv6v4y3YkS8btxV3xd+WaZhC7delJsjEWxbUu5PYn9rknkI7kOTZieAH
+	 XkY1YcG2/EWhcmIjO4t0Y3EHV6tZlIpNXFPKwexHp6foVsmwicELwufw5YjxyfuN4zCc+
+	 u1e0WjWk8kS7QIILwLEDm9POeHdOsQ1U3epcK4lrwktHj2U6qedAY/Pe7dm36d2fA2FR4
+	 N/dFDcVbnjpNp4FCioGs2WUdIp/PNVtDMk8eObi3g3HgYWD4MB8Kjc/Qr7A4zcj3zS6iY
+	 NbprIe0qWZmtECI6X3iqJ4B6hSKRANHRoV5aAZf1QRp8C8WB46m1MuYP74WmZ1sWi2A==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yeaxLCNN;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798370227;
-	bh=BQezEIVP28h4aDCT3D4fTMhObZb2EJDk4Nkph8Px2sI=;
+	d=lists.u-boot-project.org; s=default; t=1798373855;
+	bh=xpDewNTCHsy5KE3aWzWVoIsHPimAA+cSE0XtlLjl7yY=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=WL/k9yyBUanjlB1A9s1WYorUZLvi++XZ89XXcHO3shSJJZ2QJKnMo8X1/tnjRJKcI
-	 tIFWb+jtbIOXod9nmsxG8qtFYGeJPtlB50jFkweUWt9jg8AbUj3p44oXLabYEUVIC/
-	 WWpdMlWNcxd/o83JhGn9Y5ib1UChnh/Wn0/WY3Psnx1eZjefNMmEg4nc9qcH9PZEg/
-	 Ug74l79kuQJXNy70RxvpRSU2gbxc990l0ASXwTLFkaOEkNUC6quOZ4tbvBCwCD5gsi
-	 m4eHACkhyaUD4mCeevAFJlXgs/J9k6w3B1v12niz+7J5+7LdkcfBlSLyLVK1TaLo4b
-	 N6vYiA3F+jQ6A==
+	b=m3RWSR28nlPgopIEgK8cj2IVZdeIHY7nb5tVBAnDO23pCVga73hBsJrNo80EguVIR
+	 P0+7GqVHHqFGUvM15zd1RJDq9rJhZEjlmgtBw0DcWy57yRZIpyYitRLootLlN+Jl/X
+	 Gedo8fZkt6bOtfhZv92gO5gw2lrfOQ9ycgokJdKxtzAzfn+qu+vVdGGzuvEolF8yZD
+	 7u516qdUldeTPIcoc/r2O+0DMdN25o/v5/7Nzb9i7pTA2OulBDegljapyWuPg7ksNp
+	 p1/G4C3FyAVLkISnT7ywOe9UF0tHvYw8uARSF03VwJZ+HX8YnW/EkBjaJoqMxIfBo/
+	 Zss+TFD6Tyqrw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7F88180759;
-	Sun, 27 Dec 2026 11:17:07 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id DC0CC2A8
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 11:17:05 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 422B3809E7;
+	Sun, 27 Dec 2026 12:17:35 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id AFB7F3C4
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 12:17:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id C1B0E80759
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 11:17:05 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id AD6F5605E9
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 12:17:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id XXOG1qtYc8J3 for <u-boot@lists.u-boot-project.org>;
- Sun, 27 Dec 2026 11:17:05 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BC7CB8074B
-Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::62d"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WasRk7J_zbvN for <u-boot@lists.u-boot-project.org>;
+ Sun, 27 Dec 2026 12:17:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org AF3D4605E7
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::1136"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
- envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+ client-ip=2607:f8b0:4864:20::1136; helo=mail-yw1-x1136.google.com;
+ envelope-from=prasanth.padarthi10@gmail.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
- header.s=20260707 header.b=yeaxLCNN
-Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
- [IPv6:2a00:1450:4864:20::62d])
- by smtp1.osuosl.org (Postfix) with ESMTPS id BC7CB8074B
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 11:17:04 +0000 (UTC)
-Received: by mail-ej1-x62d.google.com with SMTP id
- a640c23a62f3a-c5588e01920so716675566b.0
- for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 03:17:04 -0800 (PST)
+ header.s=20260707 header.b=hsFWr/pP
+Received: from mail-yw1-x1136.google.com (mail-yw1-x1136.google.com
+ [IPv6:2607:f8b0:4864:20::1136])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id AF3D4605E7
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 12:17:33 +0000 (UTC)
+Received: by mail-yw1-x1136.google.com with SMTP id
+ 00721157ae682-8b9638d228cso4533457b3.0
+ for <u-boot@lists.u-boot-project.org>; Sun, 27 Dec 2026 04:17:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798370223; x=1798975023;
+ d=gmail.com; s=20260707; t=1798373852; x=1798978652;
  darn=lists.u-boot-project.org; 
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:from:to:cc:subject:date:message-id:reply-to
- :content-type; bh=BQezEIVP28h4aDCT3D4fTMhObZb2EJDk4Nkph8Px2sI=;
- b=yeaxLCNN/wV64Sm8wfXMn86HqORj32axMbbL5YTvxBLUCdbbguZNsGL1IcMBUpvmzB
- clcY4kcNOeLvY4swlTc+3YFMmoxA1hj+iGrZVW+Er3vgL/6Wn4HmwoCEClM8KsL9TAFE
- tyzHYr9FMZ9PM2+pSOR7oFLG6VvVs6NcdLjDjTmweghhQvpYkNmYbxxZx+jhnwZLzJeN
- TKYtd+XJuElDUImJPQJXjF7z3ySifHbeLIZ++Wg2zvugAozNVDE7UZSR/hMGyu2+xgtE
- KsNha2VzZnGXZJhFRjdNo1pc4kCvUmC9XKmNC1onm22t+VXRq32RZGRKB2rjtpvJ0PbB
- l8Rw==
+ :content-type; bh=xpDewNTCHsy5KE3aWzWVoIsHPimAA+cSE0XtlLjl7yY=;
+ b=hsFWr/pPrf5sFh3SmRsDLXlwGPE+xJ22tzXheq7EuwF+yUBYPSRbmgiZ6PUo4MPltH
+ XXRpJ11vy9rU56GtfkMNHGU83wdMmNYRVs0ocuZF/925c+acroHdNK4qtRIxUSqVdwNi
+ U7tmt9axhRFc8zfYMOynp5FZL5pD8yMQL3J97MY9GFHex09e12B+Cci2LqwaoKquqs8l
+ P0j9ISm0jxZAi46WSt3HEkZXNi4PVpFV2t0wXMrlr5oIH8iqfOcUg1zYgraq1576XEPm
+ 9G2JF7yKyVsnRJeyLjbmaupiVYdEIY8nIONyzkjcsw9ET0IGdPLP57VL0JXZgpKR4YKR
+ fVTg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798370223; x=1798975023;
+ d=1e100.net; s=20260707; t=1798373852; x=1798978652;
  h=content-type:cc:to:subject:message-id:date:from:in-reply-to
  :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
  :subject:date:message-id:reply-to:content-type;
- bh=BQezEIVP28h4aDCT3D4fTMhObZb2EJDk4Nkph8Px2sI=;
- b=a2o3r94IoPAIieIVjsHXGWYAtIAS81qRyqhdXTShSgloUp1VPUBaSdbQV4CluRlKHy
- gWzyihfNpca7W9CRWSOjzT0geRD5mmdFIC1BuTcch/6g7CUpZIEzrvcGaNOW+lZUbHHP
- /q9Uqqq/T24vBpWBQEnbfJr7bQ2NwwiwYqmbptaPjfto8XFrK3P18yubwip97VvQ1Tj/
- q+j+DzblNGzm6pjZTujoVjIraj2N4ayis2/wuZLXvoC05hicKmHaZzX3+YudFiC6MdGE
- jCkz9X7DhwH0064H7kiqn9/l8EoGDX3Xe/oA4IGhD+8nR4dFYQxIITx9uQKDmym0VLDr
- pJ0A==
+ bh=xpDewNTCHsy5KE3aWzWVoIsHPimAA+cSE0XtlLjl7yY=;
+ b=O2dGH/PEswf9WEek7VpYAQeH/3/VN+o0pqAyJ176dvWmLsgqNV0PG2lrM/bHrkzleh
+ qgxQCWtsWZrvArr3QsCX2dHHjq0a9f+m5iVYzBHajCjJkpyZh72z6mzZtE+0uKhhylgl
+ Em6A+w9P40EulkY9swJ66n/csYB52oWQEYJmGf4KEoGU2SmRrSefhukqa3Y5nVG5FqRP
+ sgvDJ06ziCEh35fnY9zKRZhiHnPXum0rZ6Rll4v+NWtGJOGKnBzBqNqtU9/9B8Imm4jr
+ 2GmwiDKtxNVMp0HYf0ZClAoaAC02y2ohCMyOQJjz62DHPQsLLsq7V7u6MnaOXltnWt8t
+ nR5g==
 X-Forwarded-Encrypted: i=1;
- AL+hErE/U6Pp0u35A0pSnBJHtWx4svoVpw64dT7ivmPlJAlg3rl4+6frmuzyS1NLLK5tqGAkdiyox7U=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHdH0JY+tCOzw67PeHHTs7gQslQ6FpM/+RBzBrrz1yLOAE1qGqO
- pt1PhGPf4cu7lbqZysn8akgxDMBEA6E/0gQSRAxbkI1zqPDDmjlNPRRpbVY7PE5bpPVkU6M169x
- 4UMWLYJpmYJEuJJVupFei4lRvPAVR4Iw=
-X-Gm-Gg: AZFdTZd9ySvaI38dycjvnFaNW2Ib4S/BUWF+9lZCG9rn7tR2LJ4NzpDb4omDPwkAKr8
- K/weI6NTgLwg8YbgavDE7NHwyqD+MpFUolMbL820vWu1uUiVR+zvd35+9N4ZIlKXiWnhJKxpWHa
- ava7iXH077U+abCvcVDR1pRxLA+qTUL2xNqjscvX7dI1R5b/1QDdCwqOSIS2xy3fEMc6YI2uV1a
- JRyN9vdt62OBdOtIOyn49Qlv4AaCJ1U1Hd1OEo1SiwZ6ZRewMjnkO2YZpiP16GlDh6zdULn6gNQ
- xQAKWi69P8FVlVwufJR3/7Hr1Tc1y3mHHKTxemaXiAIZIcj9eVglLQ2X0+GJJ8YsvevRcxoAv2i
- SD8240Q5QBc/BPN93NTphgs0E11gHivrPqQnPFamow9s1GWIzfGanAakqIg==
-X-Received: by 2002:a17:907:b410:b0:c59:eed7:309a with SMTP id
- a640c23a62f3a-c59eed734b8mr895917366b.30.1798370222378; Sun, 27 Dec 2026
- 03:17:02 -0800 (PST)
+ AL+hErGWTwHc4ugUtYcXxN9NTFF6M9P/fRgdYd9Uj4VaTPlh9ByuB5TfJnuYgEL1kiVBbgadQLQ3eWU=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGQib+XFrWx6xxbRpC46ePPLOKbjImKy06Dcg1WnX9raoZjO9jH
+ d4MX+UzUNXpOo8M9ROu0sm4q/Ei1XEgs3xOyomDNgEryZ/26oepBIt4PX8ZO1mHWVYBmczKVmze
+ uwSwUacVOmoXlX04EJtA0ydnVjs2viLA=
+X-Gm-Gg: AZFdTZcjXjxc3xPLMAHoWoaSXBj81UNwJgyyOEhyoOlrhYESv6AHW7hsmCevvpwc7ij
+ jp77wA9PW5+7wFL95vJgwMoGybPgyEuH9Uulb6EfRaPeMboQX0nZPWi5joGbSzhbTkiJLNWYO8Z
+ V+uZ1/EU0QKsnob45yVx9jsU6B3mz9YUEsfZAfo4na7NMCZ7kLvh8MVFVKPiUHu52M2G59mniuW
+ RrFyYH6C/ha4QF6hSKcmvJAN5y0nH8QtUTokAZ+K9i6ECz2sk5MStBWIZjkIZ0oJqhWDXRa5qNg
+ Bpach/JTkAXH4h49LQ6Zrb8HpeqGNwOxa24liKOYdl6MVpK6DKwuNw/GBggeAWYK8LFknnpsHk0
+ YVqrut8ADHFxVFUlytmBwDh5rM4kOou6pR9uQ8hk+ZluAJ2sK4DTxPyY8m8jX8nZuRr56AHWkxi
+ PaorP+A+7UhuGe
+X-Received: by 2002:a05:690c:6a0c:b0:8b9:db:5b04 with SMTP id
+ 00721157ae682-8b911c79c94mr60170787b3.36.1798373852224; Sun, 27 Dec 2026
+ 04:17:32 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261226190320.179319-1-prasanth.padarthi10@gmail.com>
  <20261226190320.179319-2-prasanth.padarthi10@gmail.com>
-In-Reply-To: <20261226190320.179319-2-prasanth.padarthi10@gmail.com>
-From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
-Date: Sun, 27 Dec 2026 12:16:51 +0100
-X-Gm-Features: Aa3M54oV26SeJLF8K9NVzzKDYYIpBvwfVi6HL53NVcJbv7FNzMUG6pA9reZdar0
-Message-ID: <CAC928HbnK1K-rMbAH4OgMJ_jw4M_Cts9YY9Yz8qvDvNPakSAqg@mail.gmail.com>
+ <CAC928HbnK1K-rMbAH4OgMJ_jw4M_Cts9YY9Yz8qvDvNPakSAqg@mail.gmail.com>
+In-Reply-To: <CAC928HbnK1K-rMbAH4OgMJ_jw4M_Cts9YY9Yz8qvDvNPakSAqg@mail.gmail.com>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Sun, 27 Dec 2026 17:47:20 +0530
+X-Gm-Features: Aa3M54pGK_a3OAvPmevKyegTXHac2b-l6kchijajNOYnjYbDhFrP8NNq0G9FW-E
+Message-ID: <CAMFFDGgsgjhD9YNWy4VnM75weTyqtm123beSp1WqakOZYF6X2A@mail.gmail.com>
 Subject: Re: [PATCH 1/4] spl: fit: do not ignore FDT load errors for loadables
-To: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-Cc: trini@konsulko.com, ilias.apalodimas@linaro.org, ryan_chen@aspeedtech.com, 
- chiawei_wang@aspeedtech.com, BMC-SW@aspeedtech.com, joel@jms.id.au, 
+To: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Cc: Tom Rini <trini@konsulko.com>, ilias.apalodimas@linaro.org, 
+ Ryan Chen <ryan_chen@aspeedtech.com>,
+ Chia-Wei Wang <chiawei_wang@aspeedtech.com>, 
+ BMC-SW@aspeedtech.com, Joel Stanley <joel@jms.id.au>,
  u-boot@lists.u-boot-project.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: multipart/alternative; boundary="000000000000a2a41c06639c8ab5"
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,66 +152,190 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,HTML_MESSAGE,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Prasanth,
+--000000000000a2a41c06639c8ab5
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Il giorno sab 26 dic 2026 alle ore 20:13 Prasanth Kumar Padarthi ha scritto:
->
-> When the "firmware" image takes a device tree, spl_load_simple_fit()
-> stops if spl_fit_append_fdt() fails, except for a U-Boot image, which
-> may embed its own device tree. The same call for a loadable ignores the
-> result for every OS type.
->
-> A loadable such as an OP-TEE or Linux image whose configured FDT fails
-> to load or to verify is then handed off without a device tree, and
-> spl_image->fdt_addr is still updated from image_info.fdt_addr, which the
-> failed call did not set.
->
-> Apply the firmware path's rule to loadables: return the error unless the
-> loadable is a U-Boot image.
->
-> Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
-> ---
->  common/spl/spl_fit.c | 5 ++++-
->  1 file changed, 4 insertions(+), 1 deletion(-)
->
-> diff --git a/common/spl/spl_fit.c b/common/spl/spl_fit.c
-> index 46ebcabe56a..8bf2ab723b5 100644
-> --- a/common/spl/spl_fit.c
-> +++ b/common/spl/spl_fit.c
-> @@ -904,7 +904,10 @@ int spl_load_simple_fit(struct spl_image_info *spl_image,
->                         debug("Loadable is %s\n", genimg_get_os_name(os_type));
->
->                 if (os_takes_devicetree(os_type)) {
-> -                       spl_fit_append_fdt(&image_info, info, offset, &ctx);
-> +                       ret = spl_fit_append_fdt(&image_info, info, offset,
-> +                                                &ctx);
-> +                       if (ret < 0 && os_type != IH_OS_U_BOOT)
-> +                               return ret;
->                         spl_image->fdt_addr = image_info.fdt_addr;
->                 }
+Hi Massimo,
 
-It seems your patch is not based on the latest next: commit 088e6f84ba52 ("spl:
-fit: reject failures loading an explicitly requested FDT") has already changed
-these lines, albeit with slightly different logic. Have a look at it.
+Thanks for the review and for pointing out commit 088e6f84ba52. I'll rebase
+on the latest next, update the logic accordingly, and send future revisions
+to u-boot@lists.u-boot-project.org.
 
-Note that the current mailing list address is u-boot@lists.u-boot-project.org
-(I've updated it in this reply).
+Best regards, Prasanth
 
-Regards,
-Massimo
+On Sun, 27 Dec, 2026, 4:47=E2=80=AFpm Massimo Pegorer, <
+massimo.pegorer+oss@gmail.com> wrote:
 
-
-
-
+> Hi Prasanth,
 >
-> --
-> 2.47.3
+> Il giorno sab 26 dic 2026 alle ore 20:13 Prasanth Kumar Padarthi ha
+> scritto:
+> >
+> > When the "firmware" image takes a device tree, spl_load_simple_fit()
+> > stops if spl_fit_append_fdt() fails, except for a U-Boot image, which
+> > may embed its own device tree. The same call for a loadable ignores the
+> > result for every OS type.
+> >
+> > A loadable such as an OP-TEE or Linux image whose configured FDT fails
+> > to load or to verify is then handed off without a device tree, and
+> > spl_image->fdt_addr is still updated from image_info.fdt_addr, which th=
+e
+> > failed call did not set.
+> >
+> > Apply the firmware path's rule to loadables: return the error unless th=
+e
+> > loadable is a U-Boot image.
+> >
+> > Signed-off-by: Prasanth Kumar Padarthi <prasanth.padarthi10@gmail.com>
+> > ---
+> >  common/spl/spl_fit.c | 5 ++++-
+> >  1 file changed, 4 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/common/spl/spl_fit.c b/common/spl/spl_fit.c
+> > index 46ebcabe56a..8bf2ab723b5 100644
+> > --- a/common/spl/spl_fit.c
+> > +++ b/common/spl/spl_fit.c
+> > @@ -904,7 +904,10 @@ int spl_load_simple_fit(struct spl_image_info
+> *spl_image,
+> >                         debug("Loadable is %s\n",
+> genimg_get_os_name(os_type));
+> >
+> >                 if (os_takes_devicetree(os_type)) {
+> > -                       spl_fit_append_fdt(&image_info, info, offset,
+> &ctx);
+> > +                       ret =3D spl_fit_append_fdt(&image_info, info,
+> offset,
+> > +                                                &ctx);
+> > +                       if (ret < 0 && os_type !=3D IH_OS_U_BOOT)
+> > +                               return ret;
+> >                         spl_image->fdt_addr =3D image_info.fdt_addr;
+> >                 }
 >
+> It seems your patch is not based on the latest next: commit 088e6f84ba52
+> ("spl:
+> fit: reject failures loading an explicitly requested FDT") has already
+> changed
+> these lines, albeit with slightly different logic. Have a look at it.
+>
+> Note that the current mailing list address is
+> u-boot@lists.u-boot-project.org
+> (I've updated it in this reply).
+>
+> Regards,
+> Massimo
+>
+>
+>
+>
+> >
+> > --
+> > 2.47.3
+> >
+>
+
+--000000000000a2a41c06639c8ab5
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"auto"><p dir=3D"ltr">Hi Massimo,</p><p dir=3D"ltr">Thanks for t=
+he review and for pointing out commit 088e6f84ba52. I&#39;ll rebase on the =
+latest <code>next</code>, update the logic accordingly, and send future rev=
+isions to <a href=3D"mailto:u-boot@lists.u-boot-project.org">u-boot@lists.u=
+-boot-project.org</a>.</p><p dir=3D"ltr">Best regards,
+Prasanth</p><div dir=3D"auto"></div></div><br><div class=3D"gmail_quote gma=
+il_quote_container"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, 27 Dec, 2=
+026, 4:47=E2=80=AFpm Massimo Pegorer, &lt;<a href=3D"mailto:massimo.pegorer=
+%2Boss@gmail.com">massimo.pegorer+oss@gmail.com</a>&gt; wrote:<br></div><bl=
+ockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left:1px #=
+ccc solid;padding-left:1ex">Hi Prasanth,<br>
+<br>
+Il giorno sab 26 dic 2026 alle ore 20:13 Prasanth Kumar Padarthi ha scritto=
+:<br>
+&gt;<br>
+&gt; When the &quot;firmware&quot; image takes a device tree, spl_load_simp=
+le_fit()<br>
+&gt; stops if spl_fit_append_fdt() fails, except for a U-Boot image, which<=
+br>
+&gt; may embed its own device tree. The same call for a loadable ignores th=
+e<br>
+&gt; result for every OS type.<br>
+&gt;<br>
+&gt; A loadable such as an OP-TEE or Linux image whose configured FDT fails=
+<br>
+&gt; to load or to verify is then handed off without a device tree, and<br>
+&gt; spl_image-&gt;fdt_addr is still updated from image_info.fdt_addr, whic=
+h the<br>
+&gt; failed call did not set.<br>
+&gt;<br>
+&gt; Apply the firmware path&#39;s rule to loadables: return the error unle=
+ss the<br>
+&gt; loadable is a U-Boot image.<br>
+&gt;<br>
+&gt; Signed-off-by: Prasanth Kumar Padarthi &lt;<a href=3D"mailto:prasanth.=
+padarthi10@gmail.com" target=3D"_blank" rel=3D"noreferrer">prasanth.padarth=
+i10@gmail.com</a>&gt;<br>
+&gt; ---<br>
+&gt;=C2=A0 common/spl/spl_fit.c | 5 ++++-<br>
+&gt;=C2=A0 1 file changed, 4 insertions(+), 1 deletion(-)<br>
+&gt;<br>
+&gt; diff --git a/common/spl/spl_fit.c b/common/spl/spl_fit.c<br>
+&gt; index 46ebcabe56a..8bf2ab723b5 100644<br>
+&gt; --- a/common/spl/spl_fit.c<br>
+&gt; +++ b/common/spl/spl_fit.c<br>
+&gt; @@ -904,7 +904,10 @@ int spl_load_simple_fit(struct spl_image_info *sp=
+l_image,<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0debug(&quot;Loadable is %s\n&quot;, genimg_get_os_name(=
+os_type));<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0if (os_ta=
+kes_devicetree(os_type)) {<br>
+&gt; -=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0spl_fit_append_fdt(&amp;image_info, info, offset, &amp;ctx);<=
+br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0ret =3D spl_fit_append_fdt(&amp;image_info, info, offset,<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 &amp;ctx);<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0if (ret &lt; 0 &amp;&amp; os_type !=3D IH_OS_U_BOOT)<br>
+&gt; +=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0return ret;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0spl_image-&gt;fdt_addr =3D image_info.fdt_addr;<br>
+&gt;=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0}<br>
+<br>
+It seems your patch is not based on the latest next: commit 088e6f84ba52 (&=
+quot;spl:<br>
+fit: reject failures loading an explicitly requested FDT&quot;) has already=
+ changed<br>
+these lines, albeit with slightly different logic. Have a look at it.<br>
+<br>
+Note that the current mailing list address is <a href=3D"mailto:u-boot@list=
+s.u-boot-project.org" target=3D"_blank" rel=3D"noreferrer">u-boot@lists.u-b=
+oot-project.org</a><br>
+(I&#39;ve updated it in this reply).<br>
+<br>
+Regards,<br>
+Massimo<br>
+<br>
+<br>
+<br>
+<br>
+&gt;<br>
+&gt; --<br>
+&gt; 2.47.3<br>
+&gt;<br>
+</blockquote></div>
+
+--000000000000a2a41c06639c8ab5--
