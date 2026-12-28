@@ -1,28 +1,28 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B62DB606A31F
-	for <u-boot@archiver.kernel.org>; Mon, 28 Dec 2026 18:55:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C89E606A31F
+	for <u-boot@archiver.kernel.org>; Mon, 28 Dec 2026 18:55:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zKp6qjFY
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Etd8F6jj
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 94E5880B36;
-	Mon, 28 Dec 2026 18:55:20 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DD8AD40598;
+	Mon, 28 Dec 2026 18:55:29 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id Lbbvd4Gw_zUC; Mon, 28 Dec 2026 18:55:19 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 7712380A82
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798484119;
-	b=KmoANzV9/+QNr6jGK59ECjrcZyhRnL22HCQXT3STbnIkN3+4IHxJa5nr0xoy1wmiJsTP
-	 Yr9IFTTbNcugHRuCPCVuQapqnR68r/xomqeiXmSUlDWJlFrEu+6tWrIsDy0AcnIpcSW4d
-	 SMXLhcDcZMzpb5KaBhbTLrxsGB4O2TQyi1E7X5L05OBuFPIKeNqt+86jRiS7wMoJ166cc
-	 +gCmMq4Pi+r/SiMB9jBoHDLxSiiRdsYKgvykuihPV6iyvPeJ6rdTGaqEbmEcskeEMop0/
-	 JeCDJtetyVlCiRF1fhfU3uq/S0DA1GgiwuLTmA6jwn47ATJlwmWYVZgkcV405SVR5rQ==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 5HDeXNmffWnE; Mon, 28 Dec 2026 18:55:29 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org E684440585
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798484129;
+	b=V2279FDv/L79fxlQnuipcgAHEM2oulAnIJQC2L6vS8d3bqoePyRy0trALu60Ky32wTTe
+	 /vvFvVnSaGkBtcpr/udUAujrQ5cn2oLRiCNHYHnx+rtsgMtKzU/hOGnrR544M1b5fo6gd
+	 ulWc2x5tQ302kdkKeyH2evR62xnhLkPDnSRCAp5nvx8mgvDTxxZP2dch6fUfLdL/KgFGf
+	 t3tLzcuPYjNnuG7Drtgm7EvD9kiIMg5gevVws47oZeK8Dv6buXCxmcd7WB6SfWOfJYYMh
+	 g+/haaOr5C3DuPLLoHMvQqdwqRaZcri1r1ZvV43/5kmD/rULd+7aRnrKWwSviPSPnlw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798484119;
+	c=relaxed/relaxed; t=1798484129;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:Date:
@@ -30,58 +30,58 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Disposition:In-Reply-To:X-BeenThere:X-Mailman-Version:
 	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=dhpaEQb8gEeCQyEpOrkC4U0dhREPDe+Bsmy6bcltxK8=;
-	b=Ro+mrU78ZsDJz79txGD2/w7oFuEd8f22fl0vBFTOMPpWQAhKhaBVKZTGySjU13fwe1KS
-	 OidtYZDgbrDqjx20gVYD0iRst01VsoLwLPHIRPmCFYt0ipMCYz+4ReuKtSU8bBRtyRmmB
-	 sqB2HQ9aTJ09VVQqBqe0T/2nI2cMebbmX6u7ecNsbafABCd58rncIDF89JI83mS/ANPCG
-	 94NCSDtOJQ0b+LXKRXB9Agy6DMNLyau8H37wV+t2BL6s2q1csBxqbmUcLaflfBxEl0yWG
-	 tzNL823Yh3jsUVPuZuINRIRwMiJmqAYR90sLt8o2WGffhXqN4J3ACr7KkBAgANlJHbQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	bh=f0siVsSHyasb5fwDqhMjSWef2REpvtsQo7R7EMUYTB0=;
+	b=GIbPur4qrhbvzQb4GeO0XYD2UIB0+lHALRPyiTDbF4Gm9rT6b5maI5+sQNYTRei/3EnS
+	 DkzCS+zSyuuxpMQiI3MlwDQyzO8UAjcRYGaBARtUXtggw/RoEtuJCIJNxHL4oTi6J6V8H
+	 15Jw8kkK3E7ON9gicbVHEO+Vbsuo4OfQw4tVUwX/jGmAwW13k45CCGVKAItV95oKvYe3P
+	 KpymlJ57Izlua5HQQy+QRx6Ey0UiH8S+KWrmVz6fQQPlgI2dHYr7qr0+t1rmS4v5FVjXj
+	 j1Lkr6Tv+aqQniIgiEU4Nc6OrPJuk1OTL4xaeROiZLsJ6mL62WLy3zokm7KzBh/wYyw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798484119;
-	bh=dhpaEQb8gEeCQyEpOrkC4U0dhREPDe+Bsmy6bcltxK8=;
+	d=lists.u-boot-project.org; s=default; t=1798484129;
+	bh=f0siVsSHyasb5fwDqhMjSWef2REpvtsQo7R7EMUYTB0=;
 	h=Date:From:To:Subject:References:In-Reply-To:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=zKp6qjFYKZlu2Nu4L0r9pxzp5YFIrkic/KVmWNpPw8XgPxJZLy4CklY0+Lzorf876
-	 vAYz1+nRAx0FP2mzUfXf5DFGLmgKMs4Cm94NB/IQZHVCqm44aqvVB5JK+qvxubfABP
-	 tkRaujl9385crqgj59uENxJ+USU8ayOR2bCB0eiVbwtlMGKtsh46e1H+kmuZp795Qk
-	 FO6CHu7tl1b3PJfsEXmGf22k6729uBU5gDmj74pB5aR10L3m1tFcdB7EoScypygDxa
-	 TIg+3eHqhwdyuMZYAwhb/eSlppf+agmPIJSmx5PGgIfJvRSFJInFC64g6hz1BcEIfD
-	 TJPQZiKO7prPQ==
+	b=Etd8F6jjC8ESWHVVRlMgCKRVJKBmGlSZNLSdVBkUTmErhG+WZkw0ls3ygp1Ekvxp9
+	 eCOlgo/D/+WesByUO6jTEFy3TiKAw9ZN7oKVMAm3yPueEUFuzo54b/J34uUm1PY9U/
+	 itQZ+mY2gi9WPQuHhqcDsedoWSXEVn45pRynIna5wVMIsmUgr2zqQnJ+uRigVoBUTk
+	 EB1jCY9IKVlpz8G4KjD5/OfmQv52kfBOAbpUOUTHw1cfBlQ/jl5bfBcKDOFhza28ch
+	 FQ86mcdQgnLHVOHrcfEZWr70vQgFiGSahaUWIz0F/wxhcd1EQCUa9eSvcK8MXBhjtE
+	 4Z84kiss7Dy9w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 7712380A82;
-	Mon, 28 Dec 2026 18:55:19 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 769CE3D9
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:17 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id E684440585;
+	Mon, 28 Dec 2026 18:55:28 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id A4DE43D9
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:27 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 5B96140158
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:17 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id A281B80B20
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id nl6qDbwlYMZD for <u-boot@lists.u-boot-project.org>;
- Mon, 28 Dec 2026 18:55:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 5814240159
-Authentication-Results: smtp2.osuosl.org;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id A92BKtgQlJTd for <u-boot@lists.u-boot-project.org>;
+ Mon, 28 Dec 2026 18:55:27 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org CEF99808C5
+Authentication-Results: smtp1.osuosl.org;
  arc=none smtp.remote-ip="2a07:2ec0:3002::65"
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a07:2ec0:3002::65;
  helo=pidgin.makrotopia.org; envelope-from=daniel@makrotopia.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=none (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=none (p=none dis=none)
  header.from=makrotopia.org
 Received: from pidgin.makrotopia.org (pidgin.makrotopia.org
  [IPv6:2a07:2ec0:3002::65])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 5814240159
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:15 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id CEF99808C5
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 18:55:26 +0000 (UTC)
 Received: from local by pidgin.makrotopia.org with esmtpsa
  (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768) (Exim 4.100.3)
- (envelope-from <daniel@makrotopia.org>) id 1xiFsB-000000004JZ-0n0W;
- Mon, 28 Dec 2026 18:55:07 +0000
-Date: Mon, 28 Dec 2026 18:55:03 +0000
+ (envelope-from <daniel@makrotopia.org>) id 1xiFsL-000000004KF-1lUS;
+ Mon, 28 Dec 2026 18:55:17 +0000
+Date: Mon, 28 Dec 2026 18:55:14 +0000
 From: Daniel Golle <daniel@makrotopia.org>
 To: Tom Rini <trini@konsulko.com>, Daniel Golle <daniel@makrotopia.org>,
  Sam Shih <sam.shih@mediatek.com>, Peng Fan <peng.fan@nxp.com>,
@@ -106,8 +106,8 @@ To: Tom Rini <trini@konsulko.com>, Daniel Golle <daniel@makrotopia.org>,
  Aristo Chen <aristo.chen@canonical.com>,
  Jerome Forissier <jerome.forissier@arm.com>,
  u-boot@lists.u-boot-project.org, openwrt-devel@lists.openwrt.org
-Subject: [PATCH v2 3/7] test: boot: Test finding OpenWrt images
-Message-ID: <6c9bf1081e47449035c769508b399126b89c775e.1798086514.git.daniel@makrotopia.org>
+Subject: [PATCH v2 4/7] bootstd: openwrt: Boot the FIT through imagemap
+Message-ID: <75dc76fb2f417fed6789aa9688cdf5f3114f49fb.1798086514.git.daniel@makrotopia.org>
 References: <cover.1798086514.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -123,339 +123,246 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add mmc14 to the sandbox test devicetree, a disk with a GPT whose
-partitions hold: no FIT at all, a plain devicetree, a FIT with embedded
-data and only a kernel, a FIT with external data and a root filesystem,
-a copy of that with a corrupted kernel, and one without a default
-configuration.
+Boot a bootflow by handing an imagemap of its partition to bootm, so
+that the kernel and the devicetree are read on demand. The configuration
+is the one bootm picks for a FIT given without a configuration name. The
+bootmeth resolves it once and passes its name on, so that both look at
+the same one.
 
-Check that a scan finds the four FIT images and names them after their
-partition labels.
+If that configuration has a loadable of type filesystem, set the root
+device in bootargs for the boot, replacing a root argument already
+there: root=/dev/fit0 for a plain image and root=/dev/dm-0 for one with
+a dm-verity node, for which bootm adds the device-mapper arguments. Add
+rootwait in both cases, as the kernel has to wait for the device to
+appear. Put bootargs back when bootm returns, since bootm appends the
+dm-verity arguments on every attempt. An image without a filesystem
+leaves bootargs untouched.
 
 Signed-off-by: Daniel Golle <daniel@makrotopia.org>
 ---
-v2:
- - drop the sandbox_defconfig change, the bootmeth is on by default
- - make the test checkpatch --strict clean: get the driver with
-   DM_DRIVER_GET() without an extern declaration, keep the bootdev
-   order in a local array of the caller, build the expected "bootflow
-   list" lines from a format string, add a blank line before
-   BOOTSTD_TEST()
+v2: no changes
 
- arch/sandbox/dts/test.dts |   8 +++
- test/boot/bootflow.c      | 105 ++++++++++++++++++++++++++++
- test/py/tests/test_ut.py  | 143 ++++++++++++++++++++++++++++++++++++++
- 3 files changed, 256 insertions(+)
+ boot/bootmeth_openwrt.c | 176 +++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 175 insertions(+), 1 deletion(-)
 
-diff --git a/arch/sandbox/dts/test.dts b/arch/sandbox/dts/test.dts
-index 4e4bc871be0..600c430d630 100644
---- a/arch/sandbox/dts/test.dts
-+++ b/arch/sandbox/dts/test.dts
-@@ -52,6 +52,7 @@
- 		mmc11 = "/mmc11";
- 		mmc12 = "/mmc12";
- 		mmc13 = "/mmc13";
-+		mmc14 = "/mmc14";
- 		pci0 = &pci0;
- 		pci1 = &pci1;
- 		pci2 = &pci2;
-@@ -1431,6 +1432,13 @@
- 		filename = "mmc13.img";
- 	};
+diff --git a/boot/bootmeth_openwrt.c b/boot/bootmeth_openwrt.c
+index fc00dd3adfd..0a474ee2e30 100644
+--- a/boot/bootmeth_openwrt.c
++++ b/boot/bootmeth_openwrt.c
+@@ -10,15 +10,25 @@
+ #include <blk.h>
+ #include <bootdev.h>
+ #include <bootflow.h>
++#include <bootm.h>
+ #include <bootmeth.h>
+ #include <dm.h>
++#include <env.h>
+ #include <image.h>
+ #include <imagemap.h>
+ #include <malloc.h>
+ #include <part.h>
++#include <asm/global_data.h>
+ #include <linux/err.h>
+ #include <linux/libfdt.h>
  
-+	/* This is used for OpenWrt boot tests */
-+	mmc14 {
-+		status = "disabled";
-+		compatible = "sandbox,mmc";
-+		filename = "mmc14.img";
-+	};
++/* Block devices Linux provides for the filesystem image of a booted FIT */
++#define OPENWRT_ROOT_FIT "/dev/fit0"
++#define OPENWRT_ROOT_VERITY "/dev/dm-0"
 +
- 	pch {
- 		compatible = "sandbox,pch";
- 	};
-diff --git a/test/boot/bootflow.c b/test/boot/bootflow.c
-index 2278453ca4d..3a093d7ba2a 100644
---- a/test/boot/bootflow.c
-+++ b/test/boot/bootflow.c
-@@ -1985,6 +1985,111 @@ static int bootflow_rauc_bootcmd(struct unit_test_state *uts)
++/* Longest command line bootflow_cmdline_set_arg() handles */
++#define OPENWRT_CMDLINE_SIZE 2048
++
+ /**
+  * openwrt_map_fit() - Map the FIT metadata of a partition
+  *
+@@ -53,6 +63,100 @@ static int openwrt_map_fit(struct udevice *imdev, const void **fitp)
+ 	return 0;
  }
- BOOTSTD_TEST(bootflow_rauc_bootcmd, UTF_CONSOLE | UTF_DM | UTF_SCAN_FDT);
  
-+/* Device holding the OpenWrt test images */
-+#define OPENWRT_DEV "mmc14"
-+
-+/* Line of "bootflow list" for an image: sequence, partition, name, label */
-+#define OPENWRT_FLOW "%3x  openwrt      ready   mmc       %4x  %-25s %s"
-+
-+typedef int (*openwrt_test_fn)(struct unit_test_state *uts);
-+
 +/**
-+ * openwrt_scan() - Scan the OpenWrt test device with the OpenWrt bootmeth
++ * openwrt_conf_node() - Select the FIT configuration to boot
 + *
-+ * @uts:	Unit-test state
-+ * @bootstd:	The bootstd device
-+ * @order:	Bootdev order naming the test device, which the caller keeps
-+ * Return: 0 if OK, otherwise the test failed
++ * The choice is the one bootm makes for a FIT given without a configuration
++ * name.
++ *
++ * @fit:	FIT to look in
++ * Return: offset of the configuration node, or negative on error
 + */
-+static int openwrt_scan(struct unit_test_state *uts, struct udevice *bootstd,
-+			const char **order)
++static int openwrt_conf_node(const void *fit)
 +{
-+	struct bootstd_priv *std = dev_get_priv(bootstd);
-+	ofnode node;
++	int ret = -ENXIO;
 +
-+	/* Enable the requested mmc node since we need a different bootflow */
-+	node = ofnode_find_subnode(oftree_root(oftree_default()), order[0]);
-+	ut_assert(ofnode_valid(node));
-+	ut_assertok(lists_bind_fdt(gd->dm_root, node, NULL, NULL, false));
-+
-+	/* Enable the openwrt bootmeth */
-+	ut_assertok(device_bind(bootstd, DM_DRIVER_GET(bootmeth_openwrt),
-+				"openwrt", 0, ofnode_null(), NULL));
-+
-+	/* Change the device and bootmeth order */
-+	std->bootdev_order = order;
-+	ut_assertok(bootmeth_set_order("openwrt"));
-+
-+	ut_assertok(run_command("bootflow scan", 0));
-+	ut_assert_console_end();
-+
-+	return 0;
-+}
-+
-+/**
-+ * openwrt_run() - Run a test on the bootflows of the OpenWrt test device
-+ *
-+ * Restores what the test changed, whether it passes or not.
-+ *
-+ * @uts:	Unit-test state
-+ * @fn:		Test to run once the device has been scanned
-+ * Return: 0 if OK, -EAGAIN to skip, otherwise the test failed
-+ */
-+static int openwrt_run(struct unit_test_state *uts, openwrt_test_fn fn)
-+{
-+	struct bootstd_priv *std;
-+	struct udevice *bootstd;
-+	const char **old_order;
-+	const char *order[2];
-+	int ret;
-+
-+	if (!CONFIG_IS_ENABLED(BOOTMETH_OPENWRT))
-+		return -EAGAIN;
-+
-+	ut_assertok(uclass_first_device_err(UCLASS_BOOTSTD, &bootstd));
-+	std = dev_get_priv(bootstd);
-+	old_order = std->bootdev_order;
-+	order[0] = OPENWRT_DEV;
-+	order[1] = NULL;
-+
-+	ret = openwrt_scan(uts, bootstd, order);
-+	if (!ret)
-+		ret = fn(uts);
-+
-+	std->bootdev_order = old_order;
++	if (IS_ENABLED(CONFIG_FIT_BEST_MATCH))
++		ret = fit_conf_find_compat(fit, gd_fdt_blob());
++	if (ret < 0 && ret != -EINVAL)
++		ret = fit_conf_get_node(fit, NULL);
 +
 +	return ret;
 +}
 +
-+static int bootflow_openwrt_scan(struct unit_test_state *uts)
++/**
++ * openwrt_root() - Get the root device a FIT configuration asks for
++ *
++ * Linux maps a filesystem image of the booted FIT as OPENWRT_ROOT_FIT. With
++ * dm-verity that device only backs OPENWRT_ROOT_VERITY, which bootm sets up
++ * on the kernel command line.
++ *
++ * @fit:	FIT to look in
++ * @noffset:	Offset of the configuration node
++ * Return: device to pass as root=, or NULL if there is no filesystem image
++ */
++static const char *openwrt_root(const void *fit, int noffset)
 +{
-+	ut_assertok(run_command("bootflow list", 0));
-+	ut_assert_nextlinen("Showing all");
-+	ut_assert_nextlinen("Seq");
-+	ut_assert_nextlinen("---");
-+	ut_assert_nextline(OPENWRT_FLOW, 0, 3, OPENWRT_DEV ".bootdev.part_3",
-+			   "recovery");
-+	ut_assert_nextline(OPENWRT_FLOW, 1, 4, OPENWRT_DEV ".bootdev.part_4",
-+			   "production");
-+	ut_assert_nextline(OPENWRT_FLOW, 2, 5, OPENWRT_DEV ".bootdev.part_5",
-+			   "broken");
-+	ut_assert_nextline(OPENWRT_FLOW, 3, 6, OPENWRT_DEV ".bootdev.part_6",
-+			   "noconf");
-+	ut_assert_nextlinen("---");
-+	ut_assert_nextline("(4 bootflows, 4 valid)");
-+	ut_assert_console_end();
++	const char *root = NULL;
++	const char *uname;
++	int img, i;
++	u8 type;
++
++	for (i = 0;; i++) {
++		uname = fdt_stringlist_get(fit, noffset, FIT_LOADABLE_PROP, i,
++					   NULL);
++		if (!uname)
++			break;
++
++		img = fit_image_get_node(fit, uname);
++		if (img < 0 || fit_image_get_type(fit, img, &type) ||
++		    type != IH_TYPE_FILESYSTEM)
++			continue;
++
++		if (IS_ENABLED(CONFIG_FIT_VERITY) &&
++		    fdt_subnode_offset(fit, img, FIT_VERITY_NODENAME) >= 0)
++			return OPENWRT_ROOT_VERITY;
++
++		root = OPENWRT_ROOT_FIT;
++	}
++
++	return root;
++}
++
++/**
++ * openwrt_set_root() - Set the root device in the bootargs variable
++ *
++ * @root:	Device to pass as root=
++ * @savedp:	set to a copy of the previous bootargs, NULL if there was none;
++ *		valid on failure as well
++ * Return: 0 on success, negative errno on failure
++ */
++static int openwrt_set_root(const char *root, char **savedp)
++{
++	const char *bootargs = env_get("bootargs");
++	char with_root[OPENWRT_CMDLINE_SIZE];
++	char cmdline[OPENWRT_CMDLINE_SIZE];
++	int ret;
++
++	if (bootargs) {
++		*savedp = strdup(bootargs);
++		if (!*savedp)
++			return -ENOMEM;
++	}
++
++	ret = cmdline_set_arg(with_root, sizeof(with_root), bootargs, "root",
++			      root, NULL);
++	if (ret < 0)
++		return ret;
++
++	ret = cmdline_set_arg(cmdline, sizeof(cmdline), with_root, "rootwait",
++			      BOOTFLOWCL_EMPTY, NULL);
++	if (ret < 0)
++		return ret;
++
++	return env_set("bootargs", cmdline);
++}
++
+ static int openwrt_check(struct udevice *dev, struct bootflow_iter *iter)
+ {
+ 	if (bootflow_iter_check_blk(iter))
+@@ -97,9 +201,79 @@ static int openwrt_read_bootflow(struct udevice *dev, struct bootflow *bflow)
+ 	return 0;
+ }
+ 
++/**
++ * openwrt_prepare() - Select the configuration and the root device to boot
++ *
++ * @imdev:	imagemap device covering the partition to boot
++ * @confp:	on success, the configuration as "#name", allocated
++ * @rootp:	on success, the device to pass as root=, NULL for none
++ * Return: 0 on success, negative errno on failure
++ */
++static int openwrt_prepare(struct udevice *imdev, char **confp,
++			   const char **rootp)
++{
++	const char *name;
++	const void *fit;
++	int noffset;
++	char *conf;
++	int ret;
++
++	ret = openwrt_map_fit(imdev, &fit);
++	if (ret)
++		return log_msg_ret("fit", ret);
++
++	noffset = openwrt_conf_node(fit);
++	if (noffset < 0) {
++		printf("Could not find configuration node\n");
++		return -ENOENT;
++	}
++
++	name = fdt_get_name(fit, noffset, NULL);
++	conf = malloc(strlen(name) + 2);
++	if (!conf)
++		return -ENOMEM;
++	sprintf(conf, "#%s", name);
++
++	*confp = conf;
++	*rootp = openwrt_root(fit, noffset);
 +
 +	return 0;
 +}
 +
-+/* Test that the OpenWrt bootmeth finds the partitions holding a FIT */
-+static int bootflow_openwrt(struct unit_test_state *uts)
-+{
-+	return openwrt_run(uts, bootflow_openwrt_scan);
-+}
+ static int openwrt_boot(struct udevice *dev, struct bootflow *bflow)
+ {
+-	return -ENOSYS;
++	const char *root = NULL;
++	struct udevice *imdev;
++	struct bootm_info bmi;
++	char *saved = NULL;
++	char *conf = NULL;
++	int ret;
 +
-+BOOTSTD_TEST(bootflow_openwrt, UTF_CONSOLE | UTF_DM | UTF_SCAN_FDT);
++	ret = imagemap_create(bflow->blk, NULL, bflow->part, &imdev);
++	if (ret)
++		return log_msg_ret("im", ret);
 +
- /*
-  * Test the BLS bootmeth against entries that live below a '/boot/' prefix,
-  * so that they are only found via the second bootstd prefix. The Fedora
-diff --git a/test/py/tests/test_ut.py b/test/py/tests/test_ut.py
-index 1eb66705f4a..3a650dce2e1 100644
---- a/test/py/tests/test_ut.py
-+++ b/test/py/tests/test_ut.py
-@@ -626,6 +626,148 @@ def setup_rauc_image(ubman, mmc_dev, part_names=None):
-     boot.cleanup()
-     root.cleanup()
++	ret = openwrt_prepare(imdev, &conf, &root);
++	if (!ret && root)
++		ret = openwrt_set_root(root, &saved);
++	if (ret) {
++		imagemap_cleanup(imdev);
++		goto out;
++	}
++
++	bootm_init(&bmi);
++	bootm_info_set_imagemap(&bmi, imdev);
++	bmi.addr_img = conf;
++	ret = bootm_run(&bmi);
++
++out:
++	/* A boot which returns must not leave its root device to the next one */
++	if (root)
++		env_set("bootargs", saved);
++	free(saved);
++	free(conf);
++
++	return ret;
+ }
  
-+
-+OPENWRT_ITS = '''
-+/dts-v1/;
-+
-+/ {
-+    description = "OpenWrt test image";
-+    #address-cells = <1>;
-+
-+    images {
-+        kernel-1 {
-+            description = "kernel";
-+            data = /incbin/("%(kernel)s");
-+            type = "kernel";
-+            arch = "sandbox";
-+            os = "linux";
-+            compression = "none";
-+            load = <0x1000000>;
-+            entry = <0x1000000>;
-+            hash-1 {
-+                algo = "crc32";
-+            };
-+        };
-+        fdt-1 {
-+            description = "fdt";
-+            data = /incbin/("%(fdt)s");
-+            type = "flat_dt";
-+            arch = "sandbox";
-+            compression = "none";
-+            hash-1 {
-+                algo = "crc32";
-+            };
-+        };
-+%(rootfs)s
-+    };
-+
-+    configurations {
-+%(default)s
-+        config-1 {
-+            description = "first";
-+            kernel = "kernel-1";
-+            fdt = "fdt-1";
-+%(loadables)s
-+        };
-+    };
-+};
-+'''
-+
-+OPENWRT_ROOTFS = '''
-+        rootfs-1 {
-+            description = "rootfs";
-+            data = /incbin/("%(rootfs)s");
-+            type = "filesystem";
-+            arch = "sandbox";
-+            compression = "none";
-+            hash-1 {
-+                algo = "crc32";
-+            };
-+        };
-+'''
-+
-+def setup_openwrt_image(ubman):
-+    """Create a 10MB disk image with OpenWrt firmware partitions
-+
-+    The partitions hold, in this order: no FIT at all, a plain devicetree, a
-+    FIT with only a kernel (as an initramfs image has), a FIT with a root
-+    filesystem, a FIT whose kernel does not match its hash and a FIT without
-+    a default configuration.
-+    """
-+    mmc_dev = 14
-+    sect_size = 512
-+    sect_1mb = (1 << 20) // sect_size
-+    names = ['junk', 'dtb', 'recovery', 'production', 'broken', 'noconf']
-+
-+    tmpdir = os.path.join(ubman.config.result_dir, 'openwrt')
-+    mkdir_cond(tmpdir)
-+    mkimage = os.path.join(ubman.config.build_dir, 'tools/mkimage')
-+
-+    kernel = os.path.join(tmpdir, 'kernel.bin')
-+    with open(kernel, 'wb') as outf:
-+        outf.write(b'OpenWrt test kernel\n' * 64)
-+    rootfs = os.path.join(tmpdir, 'rootfs.bin')
-+    with open(rootfs, 'wb') as outf:
-+        outf.write(b'OpenWrt test rootfs\n' * 4096)
-+    fdt = os.path.join(tmpdir, 'fdt.dtb')
-+    utils.run_and_log(ubman, f'dtc -o {fdt}',
-+                      stdin=b'/dts-v1/; / { chosen { }; };')
-+
-+    def mkfit(name, with_rootfs, external, default=True):
-+        """Build a FIT and return its contents
-+
-+        Args:
-+            name (str): Base name of the files to create
-+            with_rootfs (bool): True to add a filesystem image as a loadable
-+            external (bool): True to keep the image data outside the FIT
-+            default (bool): True to name a default configuration
-+
-+        Return:
-+            bytes: Contents of the FIT
-+        """
-+        its = os.path.join(tmpdir, f'{name}.its')
-+        itb = os.path.join(tmpdir, f'{name}.itb')
-+        params = {'kernel': kernel, 'fdt': fdt, 'rootfs': '', 'loadables': '',
-+                  'default': ''}
-+        if default:
-+            params['default'] = '        default = "config-1";'
-+        if with_rootfs:
-+            params['rootfs'] = OPENWRT_ROOTFS % {'rootfs': rootfs}
-+            params['loadables'] = '            loadables = "rootfs-1";'
-+        with open(its, 'w', encoding='ascii') as outf:
-+            outf.write(OPENWRT_ITS % params)
-+        ext = '-E -B 0x1000' if external else ''
-+        utils.run_and_log(ubman, f'{mkimage} {ext} -f {its} {itb}')
-+        with open(itb, 'rb') as inf:
-+            return inf.read()
-+
-+    with open(fdt, 'rb') as inf:
-+        dtb = inf.read()
-+    production = mkfit('production', True, True)
-+    broken = bytearray(production)
-+    broken[production.index(b'OpenWrt test kernel')] ^= 0xff
-+    data = {
-+        'junk': b'\xa5' * 4096,
-+        'dtb': dtb,
-+        'recovery': mkfit('recovery', False, False),
-+        'production': production,
-+        'broken': bytes(broken),
-+        'noconf': mkfit('noconf', True, True, default=False),
-+    }
-+
-+    fname = os.path.join(ubman.config.source_dir, f'mmc{mmc_dev}.img')
-+    utils.run_and_log(ubman, f'qemu-img create {fname} 10M')
-+    spec = 'label: gpt\n' + ''.join(
-+        f'start={(i + 1) * sect_1mb}, size={sect_1mb}, name={name}\n'
-+        for i, name in enumerate(names))
-+    utils.run_and_log(ubman, f'sfdisk {fname}', stdin=spec.encode('ascii'))
-+
-+    with open(fname, 'r+b') as outf:
-+        for i, name in enumerate(names):
-+            outf.seek((i + 1) * sect_1mb * sect_size)
-+            outf.write(data[name])
-+
-+
- def setup_bootstd_images(ubman):
-     """Create the disk images used by the bootstd tests
- 
-@@ -641,6 +783,7 @@ def setup_bootstd_images(ubman):
-     setup_rauc_image(ubman, 10)
-     setup_rauc_image(ubman, 13, ('boot_a', 'root_a', 'boot_b', 'root_b'))
-     setup_bls_prefix_image(ubman)
-+    setup_openwrt_image(ubman)
- 
-     # Restart so that the new mmc1.img is picked up
-     ubman.restart_uboot()
+ static int openwrt_bootmeth_bind(struct udevice *dev)
 -- 
 2.56.1
