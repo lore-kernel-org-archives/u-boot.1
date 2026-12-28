@@ -1,149 +1,154 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9F65606A683
-	for <u-boot@archiver.kernel.org>; Mon, 28 Dec 2026 11:28:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B65606A31F
+	for <u-boot@archiver.kernel.org>; Mon, 28 Dec 2026 11:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=RwYzQKOg;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=H0HDfkKm
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=havro+Wb;
+	dkim=pass (2048-bit key, unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=RdQBn5bt
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D27E9605CC;
-	Mon, 28 Dec 2026 11:28:46 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 17D7380BB3;
+	Mon, 28 Dec 2026 11:42:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id B3sO4eBeEEsW; Mon, 28 Dec 2026 11:28:46 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org ED79F605E6
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798457326;
-	b=gKNreOxq8tnfjI/wiHK0yZQ1IT+B/KA59+jzJEo2jmugRdcRpLSUJeBxi0sPt5tq4ktX
-	 pmKC0+BrTGKvxySbGfFuhZpobbzrF2R86V2BP+OhggU24sESnd08Qhbg119YJ7kadYHp2
-	 vnv/xP33NLj8BRbHUH7Y+F8JDks9K6ryh6sv9NlTpyxSGD/Mw1x0WJAk5pY3mA5B9NoGJ
-	 HCxSAxItp3eIOeZuDaCueO/7biuTyKK9IBim3ql3V4G8WJEknbvUcLMkLxjlx27lRM5Wn
-	 GgQBOD2M5Z5KHq7umWx07outxufMqsr9kLUEscHt7TlaNnqi1Z2ez6/dtUKgFCLqljQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id AVgH_Y-0sVJP; Mon, 28 Dec 2026 11:42:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 02D3D80835
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798458133;
+	b=hOzmPgrox3wdp1f2sEJjLJL9pTEGP0S1nUJ5yYyufnjvR8zew9FWdYsqFZ9Pc1S87Bf2
+	 s5UvPsHfmJqI0S7z38kwrKJJ0yFxaq4lkJRZ2N1zci7cEs0viWu2ekTEsqV+f+IdMkaoS
+	 lZ5/0Anq/xH77INBBegkJZ/RvTrvHznrfQH3dH9LUXUciYi0U150UBWSye9Bj7t7pI+Ky
+	 UMQNZmsmVLVuV+queyVwVpgS4P6/c3Lal/LAO81uY2kmwgbfe8YJhhn61Md3rmQJwF0R2
+	 8k4mswWah65JjtJIJvKxX4hqEZ0CWH18nPfzDTrk3IrpD5qiYBKcHAL6VQc8E7DHtlw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798457326;
+	c=relaxed/relaxed; t=1798458133;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=9ShoLaCWr4dsGvRf4vZoZFT2vcattAe4gS93uaJBUl0=;
-	b=kZ4HXvw+got9OhHT0U6uoNSWGqXR3QeIjsVgJJP1uHOvtBpthXYJJKEE8D2aGOBE4J35
-	 Cadjn8WamccjaDyDrx5CewEjOoOSfBuQjlGRvc2hnzkfFeHRNUW0liAeiDpajlUqEd1ch
-	 LoVH1phxZnxRHZAucbkzVlBlSe0KL4xO/+2RZ/n2KYkK+emoYn6gEjrhCLvhi37vsw2Dd
-	 +ryWYbiqztiVTmyYoc/UdSi+UI70utAJKy0VYvHxQSeF/Sgo+/+Xm6zk9xYvtvS1939lk
-	 jQdL6Oi792n/ijNEO5TiexCJRZkpOWipgGyicxDray6g6PKlTfN4FX3D/eJFBnd1t/w==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
+	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=QB8Tx9GkZ/6ZdMLPUrPSjrN4tTGW9SOAQZZ/dZQVFxI=;
+	b=Tpq+IvGeKnhp32vXQAetIGWSwq3+rMmTYlk6N08+qR8VcrYX2QGK2Z3sUgAZweAjK4+E
+	 uUfubGZ+sQrMYSx1IzMaHAw7e+UQc7LCSXwixGIQrtlJqRhG2Ov7uE/b+k7QtVn5uMqaz
+	 giT9q36InwtZCDsINZSYL46zEjl6sqw8Gz9EzC5SHrr/2evV/F7Asq892djyE/x6OeyRL
+	 q2cnQbMvbi5/fCH0FkQIAxNaxMxB7QekF712Wz5meUZECEnmo8d/YFelRL42fWX+f9glZ
+	 +ikSRuUkVlHBqckQtSmR/tI+EuwA9VkHIXj20bPT2KlKlc5j701w556uL2X+4SQ2B4g==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798457326;
-	bh=9ShoLaCWr4dsGvRf4vZoZFT2vcattAe4gS93uaJBUl0=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=RwYzQKOgG8IkBhW/ITycuMu3YO3bDPl6GSByEfcMsyRaihm8IEzHelZ4vpOA02dYq
-	 79VorB/TlzwnfToVryNY9wADWrMy1RwMnqJ6pMYqGwhwvljGlsi75zzXbVlVjQe4AL
-	 yeROGs1VqQkByusaBe/1br8+rAIqOLJATw2i0qw/tz4D9xlhbZKp7+a+WsqssObfH5
-	 LrzRhcC+/gnGSme+arBzET1qd6oRAA3Z9bwCLbzX2I18crDg3Cih2vzY0sxyObsD7y
-	 /Ea1HgmwxvX6MLk36w/WSlu+LGxsA6HyyURynqwlW2+0KmfxF8HvPzZ1frf9heDV4N
-	 SZ+LoauYRLVcA==
+	d=lists.u-boot-project.org; s=default; t=1798458133;
+	bh=QB8Tx9GkZ/6ZdMLPUrPSjrN4tTGW9SOAQZZ/dZQVFxI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=havro+WbW1Fbp1iPx/92HRKPhDSRglt4LcxzGCuxH2MSahS25aQiJJJQ5MIgNT2n4
+	 HfBTGaLgjXCTdpyLXm2k1fHQC64BP9C/lCTkyYFMPz/2eIgJJOreYVwxc2HInsKGX1
+	 7HXTx5b9m+EsSfOC+bY3u0vxhtz8G0IB4k+wDTc/eWBEU6ECwV3Pc20g7VUg1lQGvA
+	 qrONwBmj9zwnER+G7NyDq5ZzvhL7qxZzNTlUrOAh1mZIbX+3Uvui/Rk1osylhgXMtP
+	 UEyAjtFXG/xEzPcaBX4xFmt0Hsqod/KaiTMWQaTUD7Q2u+q6uk7hKLEPMJji4ID4Tv
+	 QhmtBT/JJVGow==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id ED79F605E6;
-	Mon, 28 Dec 2026 11:28:45 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id C45C71A6
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:28:44 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 02D3D80835;
+	Mon, 28 Dec 2026 11:42:13 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id C6AC596F
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:42:11 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id A2F2A80BF1
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:28:44 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id AC71F400A9
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:42:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8Sly3EpDaZqy for <u-boot@lists.u-boot-project.org>;
- Mon, 28 Dec 2026 11:28:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org F352980BE8
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::532"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hPJUy1TTPHLt for <u-boot@lists.u-boot-project.org>;
+ Mon, 28 Dec 2026 11:42:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 48C714008D
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::b130"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::532; helo=mail-pg1-x532.google.com;
- envelope-from=jjc@jclark.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
- dmarc=none (p=none dis=none) header.from=jclark.com
-Authentication-Results: smtp1.osuosl.org;
- dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com
- header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256
- header.s=20260707 header.b=H0HDfkKm
-Received: from mail-pg1-x532.google.com (mail-pg1-x532.google.com
- [IPv6:2607:f8b0:4864:20::532])
- by smtp1.osuosl.org (Postfix) with ESMTPS id F352980BE8
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:28:42 +0000 (UTC)
-Received: by mail-pg1-x532.google.com with SMTP id
- 41be03b00d2f7-ce14e1622d4so2141423a12.1
- for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 03:28:42 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::b130; helo=mail-yx1-xb130.google.com;
+ envelope-from=leo.liang@sifive.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256
+ header.s=google header.b=RdQBn5bt
+Received: from mail-yx1-xb130.google.com (mail-yx1-xb130.google.com
+ [IPv6:2607:f8b0:4864:20::b130])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 48C714008D
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 11:42:09 +0000 (UTC)
+Received: by mail-yx1-xb130.google.com with SMTP id
+ 956f58d0204a3-68253fd6136so763152d50.1
+ for <u-boot@lists.u-boot-project.org>; Mon, 28 Dec 2026 03:42:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1798457322; x=1799062122;
+ d=sifive.com; s=google; t=1798458129; x=1799062929;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=9ShoLaCWr4dsGvRf4vZoZFT2vcattAe4gS93uaJBUl0=;
- b=H0HDfkKmiIjwIBWDLS1KElJGOCuivFJ/LxYP29GAOsLAAFEB2WQSD9Av4N3dXaY2/8
- bF8CRoJAQVVYFcl/EpdqlxG2WpTuswHA+ZuInOj4ITC56QAoY7i7UOhWA/vtcPYkEf/y
- +TL2avouOCjYDHtxFJmywO9gx8+MXS93J3wYRuKFJQHxfYmdhXeKF7GLsMcgtylh0abz
- OheoB2IUWAxGFt3XYg6popATwVPCZa8RT21oODvUHv3jArv1rINf1gmtPFBjHEkmPDq9
- g3tNKd4aB6hw3RsSvURdEs6oNBTXVfQb633qEmKt4b/z6cVA/genuTl7bjSMjzvOuK6m
- A1MQ==
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+ :date:message-id:reply-to:content-type;
+ bh=QB8Tx9GkZ/6ZdMLPUrPSjrN4tTGW9SOAQZZ/dZQVFxI=;
+ b=RdQBn5btFUbMeVBxnmKKLcxgH0WHAO/GuTL2Yscd/aZW39SQ3uJ7sTL7R5yBXzwYLT
+ S+fRJNWvzJMFfx3940NjM3zedF42D18g7SrDbnTLCDcvnIR3Kwcvg+zxBhM6f6TrH4lo
+ l/Wn3y9CXVNhplZ4S8XOKTgYa0LgPEyGm4J9AiIX87U3mk3lqW9lTskIT2mBICZHkeyk
+ W5Qiw78qPiQqNKRipaxPSuN9LuHWC+QHGePMyYj4CeQHJnPoy35JgyPIueEYKkNIhrhn
+ x0us1hsV/8rkrvoRkLsBKhF853w9l3CAV1opCsNVv/j2eDzPciblwZcGT5dcTHNg58BS
+ 280w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798457322; x=1799062122;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=9ShoLaCWr4dsGvRf4vZoZFT2vcattAe4gS93uaJBUl0=;
- b=bk0VFbhDuEO8hKo3D0IhHVEV2PYtDqN0KmvtUpJC1kdG2BQRmdknBU8hQ3xAlgyK54
- QZlYnmCVZFpvsme1ok8aqr1EGCBIvf2+CqQQWKtjfUsY2ah6P0m3ObOdhh0MgamkUS9w
- sUxtdY799+aZmsSsE+fPVTUxwloptiTjmDNeOR0ffUwbQxfZfm0XZz3s5IBwKxqnN6j/
- pE0oIpkvXw9d8kyN7M5bmZVussyqORoBVQjYpWeU0Pdd8aQu7SCkctDEN6SjrWtHPtSj
- 9yxQi2ehgbpPFUWZIgCxNaan2jgYnt5q/7KjXS6ExUuMIWEhrcAb2UuiJXidLtOdRlHj
- ty/Q==
+ d=1e100.net; s=20260707; t=1798458129; x=1799062929;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
+ :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+ :content-type;
+ bh=QB8Tx9GkZ/6ZdMLPUrPSjrN4tTGW9SOAQZZ/dZQVFxI=;
+ b=dyV1g7Rvxlkf3YjVGekLjm6th1kgLjxel94szzTUYTPE83vEPXv51pW61YGfVQ3jS3
+ VsCHhn6AJ90NB+rrN9Dx0k7XvkfiblyyTOKQaZwblYKU75661Ap8xhdfbiqZ/tSumCzU
+ KSn2nbklhQU1JIk8oTnWyoqsSxZjwrSq7taU9D9k7xrxkSTvYupiAmK3xkj5pFrxKjSM
+ oUXsvpWsFJhiRNv7Lhx9YmtbVBypy/2hGWiFrmvMGnvGqiqzC6ACDAXm/WL3l9rxjn8Q
+ CnW4+zbczr3nOSSVNRvGlVMoizV44lG+nZQbkqFZkg6n/PhXnCgoatI0xRiXIau7WLE/
+ WEnw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHuPoRNt7Y5M7yJN22M6dalnSB58AvSmNuSWDTsnyMqV1Q784+dBRYYEB/M1Bd3BcfOjN405sE=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFYMD3Dr5PVMTR5Db523YOgBMTTrj9xbWH7YHJn68w4s/7Bcc4d
- j0ijszxZ5dmt2D+vkJwaPpuWiH+5VYhowFA53mbx1pGGw1Mw9BV5QwUoKq/RqdrnpA==
-X-Gm-Gg: AZFdTZclwOhLaZ1ip5XAakb2ldyYY4Rt6frYa0TOixir6CYKviIOqSDVPA+9kbGKW4e
- kt/n5qMB/IibEmfj5PZrwXBkfHbfjpcGSX8Med2/c/zAaex8EC02HYsK3+SPyT75OJy79EyseNt
- +X0o3Bv9ywTlpHKP9Y8cmZ186clV4o8tgyFvzyRRB3nZg9gvfmzDbB2dH6/rheSZxnjyK6+G4Ce
- A25NrT2SsE9Oa87rqKXupOG6nF1zIb+Gfz5BS4Irgh7v29tFAzso0nnyLZmCDjhlimwq6QAlNkm
- krY+xn1VZEc3htL8hekCmxIT3aAnA5N/6glEmbBAgtjBsorQXvY6Jm5HDb0CoJLnSLX1Y2Jt+Uh
- yNb0gWqNjSmNAWoegwTiuxwXca9z0Jn7ChLW1Ig0IfjQM042yQoEW/G6snyKvuIojKFEG1X2UZF
- /GjfAexh68lc6ujspjWs/fDtTV3b5v58Zv6CGaL6WR7yw9ipnGl/IrQClBPcrele+oUEQ+wMAaI
- z7R74f9ojNYdxdC0YxowZaU3B5s0NpO2sBwNzLfpXl4vJKqNVfGCzI1pmxFjZwfTqIw3VK5NTGc
- QHuPTO9lyk+3DUb8zUMcfR2RNQXlXhLD98WC6lArJcVFO70B+INHTKzTDzEd2V2LkkV9NE4lCSU
- 6eqQVdTPNKdC+0fBt0EVt40Tlcj+FM9Wnpw3a4Lc=
-X-Received: by 2002:a17:90b:35d1:b0:3bb:ca6b:1d74 with SMTP id
- 98e67ed59e1d1-3bbca6b2668mr13683315a91.35.1798457321847; 
- Mon, 28 Dec 2026 03:28:41 -0800 (PST)
-Received: from cantal.lan ([58.136.73.247]) by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3b9c27e43c6sm46250093a91.12.2026.12.28.03.28.39
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Mon, 28 Dec 2026 03:28:41 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Marek Vasut <marek.vasut+socfpga@mailbox.org>,
- Simon Goldschmidt <simon.k.r.goldschmidt@gmail.com>,
- Tien Fong Chee <tien.fong.chee@altera.com>
-Cc: Tom Rini <trini@konsulko.com>,
- Alif Zakuan Yuslaimi <alif.zakuan.yuslaimi@altera.com>,
- Bitao Dai <btdai@terasic.com.cn>, u-boot@lists.u-boot-project.org
-Subject: [PATCH] configs: socfpga: Enable the EFI loader on the DE25-Nano
-Date: Mon, 28 Dec 2026 18:28:37 +0700
-Message-ID: <20261228112837.863300-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
+ AL+hErG73qps6V8uyQn+9xbyXHnjQM55I9gXbBtZQgf37EjPIAlY2Z+pu0r+mc0uELQBqVQAlB1wrcE=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uHytxdxjaMT8p8whRwTZIDltckwYIPmZ6XZaN5NVnpLwCMbUwy1
+ 13fTd1MqZRxGcfYQ5sQXnKg0XCVkc9izH/9hdeP4H1FOB9XTC3BmL6UwoYZrQ0HLe1Tc22bJ5l+
+ Iv23qQRWKJl0vokmcf6gjO/x8PnV9WSkKMfOG5UscjA==
+X-Gm-Gg: AZFdTZdZMtR206n++P6vrznsbubEF3gXK9qVMkza0QzXhWVIVfGVoRkOL2PnbIkEDlL
+ dB0rrSk27hm9/N0ThSi4cTsvugdsSjKIzXaBPncaVpd3osBeYZMzBeFqLFXTZJFXRpZf+JHAuBO
+ +XF7YbncuskqLf0WckfCwpILIQHJE5+pbMuym/XXOr7DgsE76deivfYXw0cu5MqehxKnW9ogPtv
+ fxCn9x2XA4/fG/OI1688xslFnkWxe0wJ/HSJxGewuowFYYjKTU7ihHPm1cApB3hfQ1vLx56xBDo
+ 8TfHFulZ4R2vVH/o047jAFeFJxy1H12E8p7oAVHyPrKT41PhSvqgA/BAs/gCIcXJ4MjhZLIlZfw
+ LXduiPrOtcc0fOV4jAmIpR1Xrr84Eck5DKXmZmv0CBF1rRJ/nyXxPJmoYbD2q
+X-Received: by 2002:a05:690e:4195:b0:67d:b1e1:f76b with SMTP id
+ 956f58d0204a3-6820eba7ffdmr3559006d50.99.1798458128700; Mon, 28 Dec 2026
+ 03:42:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261209-mimsic_maplic_fixup-v5-0-5d363ddeb328@oss.tenstorrent.com>
+ <CAEev2e-nPjJqnv7txN9Jt5pppcZmPy08tWcFapNMvErHf9A6_w@mail.gmail.com>
+ <ayq_UPn6A62bl-S_@pie>
+In-Reply-To: <ayq_UPn6A62bl-S_@pie>
+From: Leo Liang <leo.liang@sifive.com>
+Date: Mon, 28 Dec 2026 19:41:58 +0800
+X-Gm-Features: Aa3M54riKmTw0HEHfw44PzJBy0XpwnBUUHiQnvAD3PuBNUU5rWrEie7QSgSalVI
+Message-ID: <CAC7DN2A5+LOy2K5KUqbMn1ArimBmMbZ=XrS3V5=UR0KATppRHw@mail.gmail.com>
+Subject: Re: [PATCH v5 0/2] riscv: Add an FDT fixup for M-IMSIC/M-APLIC on AIA
+ systems
+To: Yao Zi <me@ziyao.cc>
+Cc: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>,
+ Yixun Lan <dlan@kernel.org>, 
+ Tim Ouyang <tim609@andestech.com>, Tom Rini <trini@konsulko.com>,
+ E Shattow <e@freeshell.de>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Guodong Xu <guodong@riscstar.com>, 
+ Raymond Mao <raymond.mao@riscstar.com>, Hiago De Franco <hfranco@baylibre.com>,
+ Michal Simek <michal.simek@amd.com>, u-boot@lists.u-boot-project.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -153,55 +158,99 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-22.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DE25-Nano inherits distro boot from the Agilex 5 SoCDK, but the
-same configuration disables the EFI loader, so the default scan skips
-EFI/BOOT/BOOTAA64.EFI on MBR-partitioned SD cards such as Fedora
-Minimal.
+On Wed, Dec 23, 2026 at 2:20=E2=80=AFAM Yao Zi <me@ziyao.cc> wrote:
+>
+> On Mon, Dec 21, 2026 at 06:27:56PM -0600, Anirudh Srinivasan wrote:
+> > Hi Yao/Leo/Yixun,
+> >
+> > On Wed, Dec 9, 2026 at 10:36=E2=80=AFAM Anirudh Srinivasan
+> > <asrinivasan@oss.tenstorrent.com> wrote:
+> > >
+> > > This series adds an FDT fixup to have S-Mode U-Boot mark the
+> > > M-IMSIC/M-APLIC nodes on AIA systems as reserved before passing the D=
+T
+> > > to the next stage. This fixup is behind a new Kconfig symbol
+> > > (CONFIG_RISCV_AIA_FDT_FIXUP), disabled by default. This symbol is
+> > > enabled for the spacemit k3.
+> > >
+> > > Signed-off-by: Anirudh Srinivasan <asrinivasan@oss.tenstorrent.com>
+> > > ---
+> > > Changes in v5:
+> > > - Add a Kconfig symbol RISCV_AIA_FDT_FIXUP that the fixup is behind
+> > > - Enable this symbol for spacemit k3 by default
+> > > - Drop E's Reviewed-by because patch has changed a bit
+> > > - Link to v4: https://patch.msgid.link/20261203-mimsic_maplic_fixup-v=
+4-1-41acf30f9b68@oss.tenstorrent.com
+> > >
+> > > Changes in v4:
+> > > - Mark nodes as reserved instead of disabled
+> > > - Added blank lines for readability
+> > > - Check if APLIC/IMSIC nodes are enabled before reserving them
+> > > - Reorder node disabling blocks so that APLIC-only config is disabled=
+ at the end
+> > > - Checkpath warning about fdtdec_get_is_enabled() can be ignored as w=
+e aren't modifying
+> > > the live DT that u-boot is using
+> > > - Link to v3: https://patch.msgid.link/20261119-mimsic_maplic_fixup-v=
+3-1-e028e28fb958@oss.tenstorrent.com
+> > >
+> > > Changes in v3:
+> > > - Reword commit title to say M-APLIC/M-IMSIC and drop references to M=
+ Mode to avoid any confusion
+> > > - Link to v2: https://patch.msgid.link/20261119-mimsic_maplic_fixup-v=
+2-1-e29e04bf1b76@oss.tenstorrent.com
+> > >
+> > > Changes in v2:
+> > > - Rename riscv_aia_mmode_aplic_imsic_fixup to riscv_aia_mimsic_maplic=
+_fixup
+> > > - Drop most references to OpenSBI/Linux in commit message and just us=
+e M-mode/s-mode software
+> > > - Link to v1: https://patch.msgid.link/20261118-mimsic_maplic_fixup-v=
+1-1-52dea8f39779@oss.tenstorrent.com
+> > >
+> > > ---
+> > > Anirudh Srinivasan (2):
+> > >       riscv: Mark M-IMSIC and M-APLIC nodes as reserved in DT passed =
+to next stage in S mode
+> > >       riscv: spacemit: Enable AIA FDT fixups for k3
+> > >
+> > >  arch/riscv/Kconfig         |  9 +++++
+> > >  arch/riscv/cpu/k3/Kconfig  |  1 +
+> > >  arch/riscv/lib/fdt_fixup.c | 95 ++++++++++++++++++++++++++++++++++++=
+++++++++++
+> > >  3 files changed, 105 insertions(+)
+> >
+> > Since this patch is for the K3, I was wondering if Yixun could take it
+> > via the spacemit tree.
+> >
+> > Could Yao or Leo Ack this if they think this okay?
+>
+> This makes sense, but I don't deal with pull requests thus cannot make a
+> decision. Let's wait a bit for Leo to show up.
+>
+Hi Anirudh,
 
-Enable the EFI loader for the DE25-Nano so distro boot can try the EFI
-boot manager and the standard AArch64 fallback path on each partition,
-after its extlinux and boot script checks.
+Sorry for the delay!
+I am fine with Yixun taking this patchset through the spacemit tree!
 
-Tested on a DE25-Nano booting Fedora 45 Minimal via GRUB.
+Thanks! For the whole patchset,
+Acked-by: Leo Yu-Chi Liang <leo.liang@sifive.com>
 
-Signed-off-by: James Clark <jjc@jclark.com>
----
-Intel disabled the EFI loader for Agilex 5 in its downstream U-Boot in
-May 2023, in commit 6b3154785240 ("HSD #18030085572: configs: defconfig:
-agilex5: Disable UEFI loader"), which changes nothing else and does not
-give a reason. The setting came upstream with the initial Agilex 5
-support, commit 386fca689609 ("arch: arm: Agilex5 enablement"). The EFI
-loader is enabled in the Stratix 10, Agilex, Agilex 7 M and N5X
-defconfigs.
+Best regards,
+Leo
 
-https://github.com/altera-fpga/u-boot-socfpga/commit/6b3154785240
-
-Commit 6f419247baa4 ("configs: socfpga: Permit EFI booting") has since
-enabled GPT and ISO partitions on the SoCFPGA boards so that they can
-boot by EFI, but left the EFI loader disabled for Agilex 5.
-
- configs/socfpga_agilex5_de25_nano_defconfig | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/configs/socfpga_agilex5_de25_nano_defconfig b/configs/socfpga_agilex5_de25_nano_defconfig
-index a51b0aef909..4d029d96ac2 100644
---- a/configs/socfpga_agilex5_de25_nano_defconfig
-+++ b/configs/socfpga_agilex5_de25_nano_defconfig
-@@ -5,3 +5,4 @@ CONFIG_MMC_SPEED_MODE_SET=y
- # CONFIG_ISO_PARTITION is not set
- # CONFIG_EFI_PARTITION is not set
- CONFIG_SYS_SPI_U_BOOT_OFFS=0x0a00000
-+CONFIG_EFI_LOADER=y
-
-base-commit: 76e22b74997a8346a8b63cb51d92fb73041d01a3
--- 
-2.56.1
-
+> > Regards
+> > Anirudh Srinivasan
+>
+> --
+> Thanks,
+> Yao Zi
+>
+> Meow-mrrp-mrow, I'm a cat.
