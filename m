@@ -1,161 +1,149 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 441D3606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 20:12:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C4C9606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 20:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZgcRdx/W;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=GhbrgqDr
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UVJv349l;
+	dkim=pass (1024-bit key, unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=pfZikvee
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 1F4FD404EC;
-	Tue, 29 Dec 2026 20:12:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5B274807E1;
+	Tue, 29 Dec 2026 20:17:15 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hvJISSF1hK88; Tue, 29 Dec 2026 20:12:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 0D71840500
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798575157;
-	b=OqQzYEWRBG6Y7oNqiA8mkvHOyspV8vnMTj4lJZTg2NwmfCxe7iC+vmTn7QX5Y7A4H4Hb
-	 beuquNrSPdac1QVQEr4sjrpJ7EsnbrFUiTG3r6cHyXkN6SBa/NeC/NdgtAQGyNnBuZbV8
-	 I+c1Dt0ua3fSFG5cgqLJfw7vV50mUoYkQ0LLZ1EjmKTO6svNFE/agLr8ygBOw/KOOIhAJ
-	 ZVUylf2PEUxs8Sk3wNAteI5QtjWMxmM1BnLJMt3AYauSy0eU6rwcYPfvjx7BiVpQRPZNF
-	 G2hMNBTYW5hhNlIGBk5wzqIcnVW88vvT8L7ip0dWjnQMd7GOC11p0jbpjocTVaTCnUQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id Z_JkPbr0ZIAE; Tue, 29 Dec 2026 20:17:14 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 67A54807EF
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798575434;
+	b=iofCYBfaMGE7LPzAuA38PGj15y7QjBq7QWfbiy8vXRJ3D4RigDuPL/14+Pz2Xa425XDD
+	 M+OlgVRvuiKzxgUtiD+v4okOatY0RWQETioCP0JOQomLjzL+fekfbMoV6ZoAWHLFbwnqd
+	 Ni3+N/HmOjIIfGHtOcq+CA1u0E2ikAUcqXmM1tlE3RcWvLzQ0QrcmB0olhX1a7GaDkVF+
+	 OGS/ofTQtDIaUc0eetS4hhXyyf3CroS/eSi0fAhztEnYt+25jXWNNDDGgs2LXYXHL5+zH
+	 7k72q8Z42Gpcs60hsqUhVwqzuKslNSVonBLhSYqgeGhDy5a4z2bh64/u3hr2j+Xo7mA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798575157;
+	c=relaxed/relaxed; t=1798575434;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=OHU7EmUfMDa7+RuLxzBEQZX+7zPKNWQSDjcf7/JW9n8=;
-	b=OHmBht/qR6M+5qg2CssFtGWHkYqquLNdhzkWg84/+tn6KCXuRbxfdNyZ9jLQsD2Ru9Ji
-	 m5VH6bvGUZTVu5WboM32r6DJ49Zt7AYsmMh67j26j6N3reueqK0emdYeaCluRSzHG69QD
-	 6UdQt/0p/Tgmn2ETc1dHFgHxeeLg6WTUuEqMkKPyuT1S2iziLAbKe6OJdAdsMcZx8jQFt
-	 xLwEQnPdVZ0JUFQ6Zoz94Gm59ZJmGB9JLHBY+fOBxbDTBCbkfG6O6XlFDRkdN7kVoXspZ
-	 xpQt3W9ml6W56PFnKChsAL6sHU8tN311Xhu3uGkX/lisYs9xerrTkcmS+N4IsRHIWKg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=XeVW5ej6zCZYMB/nx4nVdHM/0Omo0BGjd+ADxL/F/8w=;
+	b=jEWDB1haBQ5fuy/d7dpRRnl+U+TbuUyVDT39kb+SinFrZMMNODMQh8WZi+ei0vwKsxbL
+	 JTuorJeHhCFoQqBH6hfHFjgxXMWPzf6D1sFMzs5F/zgzV/gUkdQPTpUITUCPADcgEOv4R
+	 LZpggAGyj14nSKD3uDXFriUfZaUehVf39KWYncyk7MynhhCE3kbJp4TFVmlYM+rAxEOHt
+	 39uwesL5kak8AHr0wVFq/e4lIxBNewzGnFT+Jo2RrqQ1BT4WDVK+eKEofZdIZXjG/tDjn
+	 n1XEetSxreoTtcJNErZYg8nhyEQFIt2aczlu/LGfmgKhjIxj6d5v5gycpxPm5Tn1ZnA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=amarulasolutions.com;
+	dkim=pass header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=pfZikvee;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798575157;
-	bh=OHU7EmUfMDa7+RuLxzBEQZX+7zPKNWQSDjcf7/JW9n8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1798575434;
+	bh=XeVW5ej6zCZYMB/nx4nVdHM/0Omo0BGjd+ADxL/F/8w=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ZgcRdx/WS0ndlKbQ6Gfck72EapLh1D4M7DqtPVdjTLXHJt9cxNwrtOff79Auz27PP
-	 ywPcSIl6yIiMpnsObqgncMvOGAfkPASY0X/FxWm6/pL+jra6OseZdNTsHl6C86pn0P
-	 st6GWkjR5qioJ5agygCJYVnqylY91bzFdHi8YnxikDUE7BSvXrx0xYWnV8F9I2g9DH
-	 4ZRW18pXcJkioM+y0lOrtuAxGIgK4KLWQWdCXEKE8C68UqSMV4FsSv20HFHtMCGHg9
-	 b26/goYg42i1hbq62L40uLmY/pYtCjUdkLYM1QDv1NA8HXL7yay9KNMmGzpZl3x4UJ
-	 VBpMg6KHtfLbA==
+	b=UVJv349lU24aXCGZ6B8XhL5zwvch6JcUf0e1W23x2JpBAepEZoOA5zTrWtkrQxBF6
+	 5SHT6c5toDmh7Oi0dQ6T01QlHag3nbPjATHfgsYl5QI6XUFd5EAZSCgY0NTz4Op+WJ
+	 JfvrlyUV7KGDU4J/DHixPZK1b6jPfVr0Zn2THsEt0tY1jqh4i1GmQhu2s9z1J0qj+l
+	 sK2EyqZSpVnFEMtiwXkIi+j0RCeDwdIDFIkkeb0efr6nrYPUdRNTEVPiA3YH9kGqta
+	 iswME9oo0JClPP0v3orAaPF/2UY1oPDk2ZgzwSpgjbfPjTg4X0lEhm9lhOuJcLxU+X
+	 v33fYZSHOQw1w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0D71840500;
-	Tue, 29 Dec 2026 20:12:37 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 50C93296
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:12:31 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 67A54807EF;
+	Tue, 29 Dec 2026 20:17:14 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 16C6A296
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:17:13 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 366C8401CD
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:12:31 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 08768807EF
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:17:13 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uA3494yDV18n for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 20:12:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 096B640127
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::333"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id e9Myonre5v8W for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 20:17:12 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 00FAD807E1
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2607:f8b0:4864:20::b12e"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
+ client-ip=2607:f8b0:4864:20::b12e; helo=mail-yx1-xb12e.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (1024-bit key) header.d=amarulasolutions.com
- header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google
- header.b=GhbrgqDr
-Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
- [IPv6:2a00:1450:4864:20::333])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 096B640127
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:12:29 +0000 (UTC)
-Received: by mail-wm1-x333.google.com with SMTP id
- 5b1f17b1804b1-4a1fbd52ab6so44732045e9.0
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:12:29 -0800 (PST)
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
+ header.a=rsa-sha256 header.s=google header.b=pfZikvee
+Received: from mail-yx1-xb12e.google.com (mail-yx1-xb12e.google.com
+ [IPv6:2607:f8b0:4864:20::b12e])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 00FAD807E1
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:17:11 +0000 (UTC)
+Received: by mail-yx1-xb12e.google.com with SMTP id
+ 956f58d0204a3-68264140deeso1808351d50.3
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:17:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798575148; x=1799179948;
+ d=amarulasolutions.com; s=google; t=1798575430; x=1799180230;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=OHU7EmUfMDa7+RuLxzBEQZX+7zPKNWQSDjcf7/JW9n8=;
- b=GhbrgqDrpDyNO/8vOBVBTKpqkRh41IWjChJsvvMsx3g4mbpYNDbwk1MnkF4GWWbTiC
- nwCCttjuExS2bcM4g+KQvf0AmEHwjKwAeDKa2q6acFIgjTIP+DLkdwlpYox+EgRKRHGx
- Ht68H4S50cyc/iMyHZhHvmqkXRgMgT1Hpfvcw=
+ bh=XeVW5ej6zCZYMB/nx4nVdHM/0Omo0BGjd+ADxL/F/8w=;
+ b=pfZikveeBKQMMsc7NF816XfBmRzdTZym9+XI8JIjyzgNidy/7Qm1pN5Z7H/m/++rdG
+ Ltntqwew7FkjZz35/YoV+bpW98t/9A1TcXOWO5mOH2HVKCPFXuBSRYH6lW7PlSxRsRnK
+ uXwWjctndosrobpw1wmyWv8yDwxNJiv/vBYeA=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798575148; x=1799179948;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798575430; x=1799180230;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=OHU7EmUfMDa7+RuLxzBEQZX+7zPKNWQSDjcf7/JW9n8=;
- b=a0oZN0c2PLt9l+ypEVRa0aLN3ifEqs03jww/AKS4Kum1MikYEb3Yf4fZWXJt3WAOy+
- 5eHQ46ta7LqcAOrQWvA5Y8ZMKsLpXj3F0pqOnAangr5B/AURghdI3Htrfs/o1v85J+ef
- F3NWP0LgbmuResFjk8TsmqdvN0gm/JqyLaC2XoOqoQkgGsizOWUndS1GUl8GsoI93W1l
- lc/TKtH9IvNfu1ka1Eq4CcdZSZSD8/zL0iTAlUhuTBSbNRAIKAP+akUXfyK8NDTqXQhi
- 9a+EdVD9RvbMWIJLM0avC9tXF4EAJ+whANSJZIndHFQPgzlM1Oo2lPBBP18ONw+Q9w+C
- XdhA==
-X-Gm-Message-State: AB4q+uEQK6H3WTJuR+YLjtUd+xAt0pF6+TiBOdu3dlbI0uAH8mYeTgMl
- TukQ1iHkN3cNHH0Kjq4Hd8JykQIqeF79Hma32L0d1jOUiNxXwAZima7QRYfC41ydg9iELfiKE97
- XJxWU3ZY=
-X-Gm-Gg: AZFdTZe6Mcz9cWizNcHjtPvzHTDLjDfKisgbVcWqUmIpyiFePJX3IRvVgIOS2oT3L2b
- yT7/AQysp+K+5WUdXkQwfw/tfRj/tJ8GLENd7Ha1mrfe+5CKsi+ao201xSa72PzBZqFaVixY9LV
- 9f6xklE6zeeIwUPVQdaA2yHWrHf2J0kiRQkeye+AcpacLU5rahnqBIUcmTk1vn0V0lR9h0lY10N
- pzA2mFxuNzA8QUADPW+WI2GJ3eABsRPxBOwUOH8cGJwWvaFNHQZdz/8EllHYRq1KOpYfn1e6FSd
- s361HmadRrC/DnNz5n8do1U9qPIipbPzQpWVA8BxNehNsZ/t0B5qLiPiI5YQjXB6lqMKec2DFkJ
- fXo26y3zrfYKLo4pCL2uFg/ZuxkhwKZE1sj5Lh4SOl7zPYvLyk7ehMxnhX+HTBaXnFvPgf+0GWx
- 82F+dBytpR8TSXbUX7ABy56Aix09V/DRGIy8wStqNymopRy0L2/x7f7yuJXiT0gZlxVvLJD8B/R
- OU3bdq6jjhSqINq3a/MTnKw++UAX/8UAJLhpCyaLawuR6hsz/TZzqiqxML9TXz8BrQKp/Ogf9EN
- ObtzmoRat+xBERWgS90OglI4iXVUE2dmivje52oEosI1l+7XDriX4BJezTczw4Kw9LABACir0fg
- 7ldvfkU1I+MKrnusPuYuhe3zEJb8RccpuhHvrqLHrobyj/kYX/W5+trzFMGrT0qIRi4xLtggJt2
- FvzFojFz6VRn4UftpTHmBMfSiHs6tOonrqDADoYUE37Wp+jla3wFuxy4X0EX2AMhWt0A==
-X-Received: by 2002:a05:600c:1381:b0:4bf:3357:2eef with SMTP id
- 5b1f17b1804b1-4bf335730e7mr138458305e9.33.1798575147890; 
- Tue, 29 Dec 2026 12:12:27 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
- (host-79-20-99-72.retail.telecomitalia.it. [79.20.99.72])
- by smtp.gmail.com with ESMTPSA id
- 5b1f17b1804b1-4bda46af74bsm543121735e9.2.2026.12.29.12.12.26
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 12:12:27 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: u-boot@lists.u-boot-project.org
-Cc: Fabio Estevam <festevam@gmail.com>, simon.holesch@bshg.com,
- michael@amarulasolutions.com, linux-amarula@amarulasolutions.com,
- Liu Ying <victor.liu@nxp.com>, Andrzej Hajda <andrzej.hajda@intel.com>,
- Neil Armstrong <narmstrong@baylibre.com>,
- =?UTF-8?q?Guido=20G=C3=BCnther?= <agx@sigxcpu.org>,
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
- Vinod Koul <vkoul@kernel.org>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Jerome Forissier <jerome.forissier@arm.com>,
- Neil Armstrong <neil.armstrong@linaro.org>, Tom Rini <trini@konsulko.com>,
- u-boot-amlogic@groups.io
-Subject: [PATCH v5 3/3] phy: dphy: Correct clk_pre parameter
-Date: Tue, 29 Dec 2026 21:12:16 +0100
-Message-ID: <20261229201219.465980-4-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261229201219.465980-1-dario.binacchi@amarulasolutions.com>
-References: <20261229201219.465980-1-dario.binacchi@amarulasolutions.com>
+ bh=XeVW5ej6zCZYMB/nx4nVdHM/0Omo0BGjd+ADxL/F/8w=;
+ b=IApCRl3Jc0VLu53GwJK9KnCsdmvqIsq87Hz9sX2hVUNNvhVoFouVGLaaIesx2trn5y
+ 2r/xfUHHcL+G3ySnY+JRxHeUdJ+lbcUd9biUDbMUlgJUdox8yXqnGYdr8CHCg+huHgDu
+ NikyLRRT56gjoUKHos6JVtFzX0AwJaVhyOwNugMtE1F+HnZOvEYbEx4dOu8tHfyfr6Hh
+ 2nPmDCeHMnmSLBwUt7pn3dqQDGL4Rl3NfjfWEoHqcW0sEXGvIGA6KW7pb2yvj7LrPhYe
+ na9Dofj8G/VnsaLB11Qpowh3/VSXZOQdhvPHkulNxUWwF4RvCIcOTg8jSe05jP3Pfl9x
+ OgLQ==
+X-Gm-Message-State: AB4q+uHhukLTWDIaIEtgV8drRKHagjvP3Az9RuWgnALprYk/uikdNGiy
+ obliD2NXe9HlnLYi+WR46P/XfIhzRvxifFGkzMvSj4U5oTc6xsyxEQKFXswOGnSQLAe6+jdoHj5
+ rz9u+NtpdX86Tp5PvNjD5HcUTBrLcPklTEhza5f1C4A==
+X-Gm-Gg: AZFdTZf7AruU7oo2grt+dmP55x8TME6alcW50Gb+cdtS5490p2Sd++RbXnRrb75W5Ya
+ gWpPQsz991xSmdEzhY73wzOAWKMnsaq8llm0DkrxheevmYA3tfInUcy+Iz+aF3X99hUdZ/IfmAQ
+ 8alWj3ENzL7Zh9yQjx+k9l+hAom0hBS7FlPXZ/o9aGadBgQJFYKMiwgmR9OOXOCif0izgwbToGE
+ Z269qI9NYwlycHhSJ694kb1810iG74U6MdCykblB+6e4/BKh4alsYzuWEnxOZmI3Ire552rSVMG
+ IvJK/f1/Qta7CJf4gUqebAVDrSvn3J9lAB9tQ57zKBR+Sc08GG36EwQsVk9EWdYRhy2C+qKbpWQ
+ iEyu/OGB0/m6klDPg7ooy8IszRJN5YHfkTMbO046nTQ0WNczbFGusTvQB9BHsSDU/kHWlKsAuPC
+ igsVAplUddKCEehlA0s0c0jgFtXtGLOjf5
+X-Received: by 2002:a05:690e:d82:b0:682:62bd:789a with SMTP id
+ 956f58d0204a3-68262bd7ab9mr2269332d50.53.1798575430485; Tue, 29 Dec 2026
+ 12:17:10 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261207165350.1402014-1-dario.binacchi@amarulasolutions.com>
+ <20261207165350.1402014-2-dario.binacchi@amarulasolutions.com>
+ <CAOMZO5B6Nm5kA6f1+M=N_AMgbG3RvsvKFLPx3+YV+scRnpyLpA@mail.gmail.com>
+In-Reply-To: <CAOMZO5B6Nm5kA6f1+M=N_AMgbG3RvsvKFLPx3+YV+scRnpyLpA@mail.gmail.com>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Tue, 29 Dec 2026 21:16:59 +0100
+X-Gm-Features: Aa3M54qmFHjEiYXOze7pLtpm-YJ2_lVhJJOsmUOQm30vk6od3OJO6KPLHqoCXCY
+Message-ID: <CABGWkvopsJgb7-CYsMK2zVp_Jioc8fOJKzOHkNRinEJuayrnxg@mail.gmail.com>
+Subject: Re: [PATCH v4 1/6] clk: ccf: enable the critical clocks when they are
+ registered
+To: Fabio Estevam <festevam@gmail.com>
+Cc: u-boot@lists.u-boot-project.org, Peng Fan <peng.fan@nxp.com>, 
+ michael@amarulasolutions.com, simon.holesch@bshg.com, 
+ linux-amarula@amarulasolutions.com, 
+ Brian Ruley <brian.ruley@gehealthcare.com>,
+ Lukasz Majewski <lukma@nabladev.com>, Tom Rini <trini@konsulko.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -165,92 +153,82 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Michael Trimarchi <michael@amarulasolutions.com>
+Hi Fabio,
 
-Upstream linux commit 9a8406ba1a9a29.
+On Mon, Dec 28, 2026 at 7:18=E2=80=AFPM Fabio Estevam <festevam@gmail.com> =
+wrote:
+>
+> Hi Dario,
+>
+> On Mon, Dec 7, 2026 at 1:53=E2=80=AFPM Dario Binacchi
+> <dario.binacchi@amarulasolutions.com> wrote:
+> >
+> > CLK_IS_CRITICAL only prevents clk_disable() from gating a clock. Since
+> > nobody enables a critical clock, its parents don't account for it, and
+> > a parent shared with other clocks is disabled as soon as its last
+> > non-critical user goes away, e.g. on reparenting. On the i.MX8MN this
+> > turns SYS_PLL2 off while the display clocks are set up, and the system
+> > hangs.
+> >
+> > Enable the critical clocks as soon as they get an ID, as Linux does at
+> > registration, so that their whole parent chain is accounted for.
+> >
+> > Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+>
+> This makes sense, but I am concerned about enabling critical clocks
+> from clk_dm() and dev_clk_dm(), which previously only assigned clock
+> IDs.
+>
+> Is the complete parent clock hierarchy guaranteed to be registered
+> at this point for all CCF users?
 
-The D-PHY specification (v1.2) explicitly mentions that the T-CLK-PRE
-parameter's unit is Unit Interval(UI) and the minimum value is 8.  Also,
-kernel doc of the 'clk_pre' member of struct phy_configure_opts_mipi_dphy
-mentions that it should be in UI.  However, the dphy core driver wrongly
-sets 'clk_pre' to 8000, which seems to hint that it's in picoseconds.
+A clock is bound to its parent when it is registered, so the drivers
+already register the parents first. If one is missing, clk_register()
+reports it and the enable stops at that clock.
 
-So, let's fix the dphy core driver to correctly reflect the T-CLK-PRE
-parameter's minimum value according to the D-PHY specification.
+>
+> Also, can these helpers be called more than once for the same clock,
+> potentially increasing its enable count multiple times?
+>
 
-I'm assuming that all impacted custom drivers shall program values in
-TxByteClkHS cycles into hardware for the T-CLK-PRE parameter.  The D-PHY
-specification mentions that the frequency of TxByteClkHS is exactly 1/8
-the High-Speed(HS) bit rate(each HS bit consumes one UI).  So, relevant
-custom driver code is changed to program those values as
-DIV_ROUND_UP(cfg->clk_pre, BITS_PER_BYTE), then.
+No driver does it, I checked all the callers.
 
-Note that I've only tested the patch with RM67191 DSI panel on i.MX8mq EVK.
-Help is needed to test with other i.MX8mq, Meson and Rockchip platforms,
-as I don't have the hardwares.
+> Given that this changes the behavior of all CCF users, could you
+> please add a sandbox test that verifies that the parents of a
+> critical clock remain enabled?
 
-Tested-by: Liu Ying <victor.liu@nxp.com> # RM67191 DSI panel on i.MX8mq EVK
-Reviewed-by: Andrzej Hajda <andrzej.hajda@intel.com>
-Reviewed-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
-Tested-by: Neil Armstrong <narmstrong@baylibre.com> # for phy-meson-axg-mipi-dphy.c
-Tested-by: Guido Günther <agx@sigxcpu.org> # Librem 5 (imx8mq) with it's rather picky panel
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Signed-off-by: Liu Ying <victor.liu@nxp.com>
-Link: https://lore.kernel.org/r/20220124024007.1465018-1-victor.liu@nxp.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
-Signed-off-by: Michael Trimarchi <michael@amarulasolutions.com>
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
----
+Added in v5.
 
-Changes in v5:
-- Update phy_mipi_dphy_config_validate() as the Linux commit does
+>
+> Which boards have been tested with this change?
 
- drivers/phy/meson-axg-mipi-dphy.c | 2 +-
- drivers/phy/phy-core-mipi-dphy.c  | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+BSH SMM S2 PRO (i.MX8MN) and Engicam i.Core MX8M Plus FE C.TOUCH 2.0
+(i.MX8MP). The branch used for the latter is at
+https://github.com/passgat/u-boot/tree/imx8mp-icore-fe-ctouch2-display
 
-diff --git a/drivers/phy/meson-axg-mipi-dphy.c b/drivers/phy/meson-axg-mipi-dphy.c
-index 3f89de19970b..fb10ccca6ac1 100644
---- a/drivers/phy/meson-axg-mipi-dphy.c
-+++ b/drivers/phy/meson-axg-mipi-dphy.c
-@@ -237,7 +237,7 @@ static int phy_meson_axg_mipi_dphy_power_on(struct phy *phy)
- 		     (DIV_ROUND_UP(priv->config.clk_zero, temp) << 16) |
- 		     (DIV_ROUND_UP(priv->config.clk_prepare, temp) << 24));
- 	regmap_write(priv->regmap, MIPI_DSI_CLK_TIM1,
--		     DIV_ROUND_UP(priv->config.clk_pre, temp));
-+		     DIV_ROUND_UP(priv->config.clk_pre, BITS_PER_BYTE));
- 
- 	regmap_write(priv->regmap, MIPI_DSI_HS_TIM,
- 		     DIV_ROUND_UP(priv->config.hs_exit, temp) |
-diff --git a/drivers/phy/phy-core-mipi-dphy.c b/drivers/phy/phy-core-mipi-dphy.c
-index 79cab9125002..66d5f6b35348 100644
---- a/drivers/phy/phy-core-mipi-dphy.c
-+++ b/drivers/phy/phy-core-mipi-dphy.c
-@@ -36,7 +36,7 @@ static int phy_mipi_dphy_calc_config(unsigned long pixel_clock,
- 
- 	cfg->clk_miss = 0;
- 	cfg->clk_post = 60000 + 52 * ui;
--	cfg->clk_pre = 8000;
-+	cfg->clk_pre = 8;
- 	cfg->clk_prepare = 38000;
- 	cfg->clk_settle = 95000;
- 	cfg->clk_term_en = 0;
-@@ -114,7 +114,7 @@ int phy_mipi_dphy_config_validate(struct phy_configure_opts_mipi_dphy *cfg)
- 	if (cfg->clk_post < (60000 + 52 * ui))
- 		return -EINVAL;
- 
--	if (cfg->clk_pre < 8000)
-+	if (cfg->clk_pre < 8)
- 		return -EINVAL;
- 
- 	if (cfg->clk_prepare < 38000 || cfg->clk_prepare > 95000)
--- 
-2.43.0
+Thanks and regards,
+Dario
 
+>
+> Thanks
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
