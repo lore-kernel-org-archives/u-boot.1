@@ -1,151 +1,163 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DB2A606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 18:21:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26C51606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 18:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=T5ZnzExW;
-	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=L4x2lP4b
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=eCYZLi5l;
+	dkim=pass (2048-bit key, unprotected) header.d=ossystems.tech header.i=@ossystems.tech header.a=rsa-sha256 header.s=google header.b=2bT+q5wP
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D1A81605AD;
-	Tue, 29 Dec 2026 18:21:35 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id F35C640305;
+	Tue, 29 Dec 2026 18:21:45 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id fTo-e3MtChT9; Tue, 29 Dec 2026 18:21:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D0FC460667
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798568495;
-	b=fhHvAeag2VVy+mIBsfmLhrKKjEV0wgDWsZ5yqbdtqBOs6kJ3R0mfnRggNlms8NK7nlNd
-	 hxcX4iToUZxuyCxm2bfN8lmfjNWWSwAP6jV/xgva/GDue0LemcbV7TuooMRm1aRyinfIZ
-	 42UadH3QxHtZgXBtBzKV1GvprH/hSGoBFXtZZdCKvAIu96UlXnAt0TN/Ll8pCgj1JneLV
-	 pFuYeRaOSIWELwl7AC8Ouiz03FNUdyb+VGmT99/J+sZp4EvqwBzXz4KI1oOogtSJLEn42
-	 dq5Ea18DlbKTWzW62O6KHGWaw1QbyFsn44J0z29TXcnaBpYE3mlvKP7qSEI+iH/idkg==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vWdrliaHYvnf; Tue, 29 Dec 2026 18:21:44 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 922D240308
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798568504;
+	b=fqOag7PxpelU10QDTI9puK7zED+B6QF4lvSDQA7CmovYGkz3VWCgGGOG6pLaxxx169EI
+	 SvrbXQtn+sgWNPYvCeUdx9iZ6lTHKGvx301+mkof2GOMVZtmgK6AP2VGexhlXqSrUTkt2
+	 RQ9IfkzPESyHfCnhJy/JhwOMsOHGbA4u8zvjlVL2WY69XIIbcSHt1a/IpN+TT7gJ7/l4z
+	 LwDdbZ9OHAZ4py8do/hwXxXTP7li+3zsKUZ9wr+I+REb/ZnqRMDNx4wwd+bqlmyQ7m6R7
+	 tPjKt462E5Tm2j+EC3r1eZFUuV6oGzUN/s3I5TXR4hJ0uP2H9d6gp+KyYplHTde+jZg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798568495;
+	c=relaxed/relaxed; t=1798568504;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Clacks-Overhead:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 Errors-To;
-	bh=0sCWTdmeFAZ6ePKoQIZZlW+U6JLhG8oeQ880ZJDrXMA=;
-	b=qek0SRS0DKo0Pr2BoFYQuEngHNgbSaNawecYpIMLrAf7d42hCIrzkKDKOV5uF1//gbed
-	 F2ap4A0+eqfh6fFrvHQmks76znZ24nSsrOdmQfLpOx4U9CICmlV89jwfHyqCJx7AOWpXl
-	 3LHul76OkHVIubbMAxXcgcJcPM52FPVTI3Vs/wAjiyKSNICk4jmxoBK+h8c3DPRS7qrX/
-	 b+wvtxIPtlXabj+t/Cuc8MoKgDkPInVVWv4Put2+/+dHi1OafXI5s1irCfZh1CAGvYWRX
-	 WKRNaISTEDf5Cls4kEG8Oe+xzmfuz1XLOlrRiOqnz9g9oEvTLYq5+BamToxXF0D3sbw==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Received:Received:Received:X-Received:Received:Received:From:
+	 In-Reply-To:References:MIME-Version:Date:X-Gmail-Original-Message-ID:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=gMYGFjOeiA9lnUwA2LP1pDsW8P0Q6IWBPG5/Im0WsPQ=;
+	b=Baej1bGCxhxZfGus6Ue+0nrZhTQjlhAOPV7FqNAvLX3KvkIwhuVPbMx8oXJ4HEneELFX
+	 KhNH2BFhJlP2K2wgdK09P/KX8YFMWtFvD8gElouBPgonO0aSdq8gyOKoX9JmAWCSoVYUv
+	 seE70Jn2ZC6E3aX2gAgcDKKZbEDgX2YY2IkgEqRoxsONAKpV31vCzwpUYxO6SNL332jwS
+	 evlusgcC7zwKqu7TVy3DPfGF/VPPT7CNL+pk68BCBKopNRlrl3SXIxwqrBGyvgS5pAT2X
+	 QvHLfopwVIJz3bLXORXbotObwUBxKY0Z/QujC6b8MYJDyktLd//Y21Wku7Dtq+watcQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798568495;
-	bh=0sCWTdmeFAZ6ePKoQIZZlW+U6JLhG8oeQ880ZJDrXMA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1798568504;
+	bh=gMYGFjOeiA9lnUwA2LP1pDsW8P0Q6IWBPG5/Im0WsPQ=;
+	h=From:In-Reply-To:References:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=T5ZnzExWojYSecrvuQc1BsQccz3FQSJhzRLrFepp8f9jC4forOqCfP+Z5CQCez3uP
-	 DtXaVDLIUiUtvvd874zPhvKj5u5CLzmgIqYVFi0bEAuHVHxOM8PORFoKzoBpq8W39a
-	 5g1kP9WFiTXJ2g67ajtCB50EXop3jIVQ6KlYxG+xbSnPUC0QBEO/jKCYZdr1HDCvEu
-	 mAH7O+VCW2r3GHA1YbJSODVaiNLJM5QkJKP4eqkY+cSyS3eE3KR4DBNM5Kh9HGIT4F
-	 AlYJqtJ53vOrgQE/QK0Near31SFXdUFApBdfiFaX76ysSRLFKvzCQkv7dkulfzPUPf
-	 UPaVpD/hk+NVw==
+	b=eCYZLi5lkSKwtbC3BqzNNG9kkwqm5ON3057EBlqBemSUdL8GEJOKACa1S/28KEhBY
+	 aflucoFfi7RrUlEqyuhQ+uz0vh+tFOb935pU8L3ZuJdbpVCzmV0IqFDrNojHuo9rEu
+	 GCCLqYuSXtbIbRxo+92CqGEscpqTADfZk7cSZ2f1AS+q9mPymLukHhDXhI7RVX2WQe
+	 rEp8FShu0O/Wg7ooz8X4hWBfh2dGhNUSjLAvDjEcVzbcPbcFL2jqn8UFhUc83N4nVz
+	 dqzaOBw6T1VWZgHi0kDzL8Yy4hj616+RWMiJhwl1K7EMnr12CJ45MsjtbHdglIDnq9
+	 wdB+2Sj8H7lgQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id D0FC460667;
-	Tue, 29 Dec 2026 18:21:34 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id C2D2C2A8
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:21:33 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 922D240308;
+	Tue, 29 Dec 2026 18:21:44 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 7304943
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 17:35:14 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id B4A1140308
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:21:33 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 64D656081D
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 17:35:14 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hbGsJSUN9Pke for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 18:21:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 879D340305
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::234"
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id eF1mPPZ_zb4N for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 17:35:13 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D9692607FE
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::72c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::234; helo=mail-oi1-x234.google.com;
- envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=konsulko.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
- header.s=google header.b=L4x2lP4b
-Received: from mail-oi1-x234.google.com (mail-oi1-x234.google.com
- [IPv6:2607:f8b0:4864:20::234])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 879D340305
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:21:31 +0000 (UTC)
-Received: by mail-oi1-x234.google.com with SMTP id
- 5614622812f47-4b28d7c729fso3411414b6e.0
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 10:21:31 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::72c; helo=mail-qk1-x72c.google.com;
+ envelope-from=otavio.salvador@ossystems.tech; receiver=<UNKNOWN> 
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+ header.from=ossystems.tech
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=ossystems.tech header.i=@ossystems.tech
+ header.a=rsa-sha256 header.s=google header.b=2bT+q5wP
+Received: from mail-qk1-x72c.google.com (mail-qk1-x72c.google.com
+ [IPv6:2607:f8b0:4864:20::72c])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id D9692607FE
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 17:35:12 +0000 (UTC)
+Received: by mail-qk1-x72c.google.com with SMTP id
+ af79cd13be357-95284f2cf2aso650558385a.1
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 09:35:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=konsulko.com; s=google; t=1798568491; x=1799173291;
+ d=ossystems.tech; s=google; t=1798565711; x=1799170511;
  darn=lists.u-boot-project.org; 
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=0sCWTdmeFAZ6ePKoQIZZlW+U6JLhG8oeQ880ZJDrXMA=;
- b=L4x2lP4br9O/43eGJdvh7Dd6JDCATaKyiKLQ5Q/u2hssNXR8uakITtbZhAcsAwKss6
- xd+WU3kEy/CxpKSqh2D3W56Iy0pi5I8++D6qgT+fNHSbjH0AY7k7FDhCTUiR81H3AWSe
- M47VJJd9/dhXl6GzAr6K6/RosTdjYFOKVsbjk=
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=gMYGFjOeiA9lnUwA2LP1pDsW8P0Q6IWBPG5/Im0WsPQ=;
+ b=2bT+q5wPnhS1rQas+hGkHK2aALRDUZuhCqqI0tFSvgVqIorZEzIiJ/tLydXvhduVad
+ y22833yKGhvAlBSLWdPy67/U+T11apUUwJxg50BVYiw2g0TAyks72FNki/vCh0qpaekR
+ rMYA+/itUP6SLf/Wu6xu9gnfb9B2wYqWViFlNuyyRrT8EyeCowZaqiNS6cnLIQ9qo4Gx
+ x1OJ5d8PrXWw/za49AyxUZ69+BMa9Qi4njizbldPNylNeQZT0CMKjJbO9jjRTGxK6sFO
+ cSCF5Ige/zq+dCAUbbg8z5QzT1Eyd7/XR7JFpfSr1u2XwThOA+7xGxsd4mUc/CZ62YXX
+ HDzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798568491; x=1799173291;
- h=in-reply-to:content-disposition:content-type:mime-version
- :references:message-id:subject:cc:to:from:date:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=0sCWTdmeFAZ6ePKoQIZZlW+U6JLhG8oeQ880ZJDrXMA=;
- b=xRc1PviR6LYMeWIuxJDnQWz6JKRmpeZjW3OWrpeJ6am2ry3cSWSEf/Q8Mnlk0zgO3r
- feox3VLD5S4cXBIqE5UrX62XqUzEBjFbOX9xgGViw8JLHz2uTYlgUOkJQtV8ViiDRjzK
- hKkh0GdbTFngsJ1+2rpA0nx2JpDtdh0j4WmQb1e/gJIzk1fyhvyRrx3EOOAQklDrZZQK
- wsNO7C6wueVCyyZ4TC89A9eTaq7S1QR2N1Mg07mmrFWKYxvaCbnhM9QkKG/PpniSIszJ
- xgaOPzuT2v1GdWqdiV3UAEb8cppj9s90Nttm28ESn3yYMAtAGND84iXgQ1C0QKnZBLT4
- QCPQ==
-X-Gm-Message-State: AB4q+uHVe0+J2fEYxyn+eqkSkLyu7r9edwaqYFkdDhUinQ9RA4q4dfoC
- kZZwb7BZTtbkFSV4o6ou3OL1ZAu7OBy061DyFt8oaRtTYEPRpT9+9yz1NeL/J4+Se6RYGxJvg4o
- NW37+2zJntA==
-X-Gm-Gg: AZFdTZcYOsoa/K5ijeJK+blz0eTflLtWtoVFXqHPx6HWFmECcbvHMvp0TwwjeBCDBOH
- 8SfhAws3ybNUCYFEGUxJXavEf7Zq1BCfyVaTKOQRsUV/rc18QLUShR7ScyaLu6IXJZe29aMUgir
- ah5Jj4Xg07xf7Dgb+Lp8x18+9N8ZdxPF4Pc3fgdNHGWYkXEMJtt4kWaURiIruKmtionaveOSzs+
- IeTI3+j5gV0DqEf6/Rx8szU5BkxB6L6fitfARuuRm4ICaipbhi1lwUfhneZbnvwBQ77VdBj16Fg
- 9vqsRTn1wnJX81FFMJ+JJpnH1JIiejlLibByNPQ14bgK7YCb5U5tuhwP0LpFDivm/UfSt/yhUzG
- j7mO2pya8KwB9ES7lJbmOJDg5R7oeMngvWRxYm/h+qxdgDGBUru0CJwBLNdgpw+D1H2LiTAMQjx
- ootUd784P07Y4PJqEvNlA/GgwfkwwozosFsoQWbLKRfy9k7C0LsGzspXaINSUbkf03MA3ocY0no
- kR5x2FmEzP1yWdtYKuwtwGirI9HPcdUFqHmwZ2HAvMOe5yxk2lfaKty4XJ6ro5e0Fmbc4F4Vql6
- FJsXAsxOpQcXyUCWyJqr2j0PxrkQT98c7PCu/YiAe8CYqlEXCV5DEmxBYOBRSUh6dA9+MDU238f
- rHW/MU2rh6RnWF6xIarNHwT4um9dzWgkpJ2fd8y0EhbT2BJKkcc2BuucN2Cs/CMlVp4Cm4smMx2
- Y/L0/QgFoo344WGLG25yD2xDc6i0jMImPh6rWSKmJtJcO7X3qLolYX
-X-Received: by 2002:a05:6808:3c47:b0:57f:8780:9cf6 with SMTP id
- 5614622812f47-5899d7b3f61mr19348171b6e.21.1798568490765; 
- Tue, 29 Dec 2026 10:21:30 -0800 (PST)
-Received: from bill-the-cat (fixed-189-203-100-56.totalplay.net.
- [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
- 5614622812f47-58565cad3d7sm22040777b6e.3.2026.12.29.10.21.29
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 10:21:30 -0800 (PST)
-Date: Tue, 29 Dec 2026 12:21:28 -0600
-From: Tom Rini <trini@konsulko.com>
-To: Alejandro =?iso-8859-1?Q?Gonz=E1lez?= <me@alegon.dev>
-Cc: u-boot@lists.u-boot-project.org, Sughosh Ganu <sughosh.ganu@arm.com>,
- Heinrich Schuchardt <xypron.glpk@gmx.de>
-Subject: Re: [PATCH 0/4] drivers: rng: add generic Jitterentropy RNG driver
-Message-ID: <20261229182128.GS7757@bill-the-cat>
-References: <20261229180504.3182337-1-me@alegon.dev>
+ d=1e100.net; s=20260707; t=1798565711; x=1799170511;
+ h=content-type:cc:to:subject:message-id:date:mime-version:references
+ :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=gMYGFjOeiA9lnUwA2LP1pDsW8P0Q6IWBPG5/Im0WsPQ=;
+ b=b+rmt8nV10pMIxWWepj7UMH9yWTNPDsysbMYEWuGkx89pax85Jvxj7UEWDqm0TcSq3
+ mJFW1Bqup4OGdEnP6P3/zdIC47VgDYt9AhBRTyg6QU9/sLefilLIpJviAqJSTAWR9I+7
+ fZEtLEjI3TxEns336eSqohtavMNFVxrONwk4fnt04NY/nPDX+5jKsiLyWEOISkUrsXgQ
+ ZKARbhXdCtNn+FN+sPL3u+aQDZ4DvrRcMFuuhosObEIa6s5iEWr4CwiSNjg9QjWBFePE
+ hfRkPtr/ZI8HZ0szuPzO/odyIKhtsQjOOqF7f2qtRglRAX3keHacPy8eyhUc5N8kxzW/
+ DkDg==
+X-Gm-Message-State: AB4q+uH9Nlb563yv5Sb8aS7hwVKXh+BZBDf1sWscMBWxW6Y5kCtoy+d+
+ JFHTgktas/G1uy8/5FQq+/Mp/wTuXX4ZcdV1Rzs1aKSgoi2Zgos4V1cQMtl2Cm1laGsi226bTYv
+ Wc/E+nLjTKA==
+X-Gm-Gg: AZFdTZe/HSNda0zQ3J6bOiweHLVXcDVPDrrgd426P08wc6nzl6oKRDrKYRITFNK1HQ0
+ 7NAo0WKfQTH0dbbkffJ5Y+yM5tiGc2zYBZ9pO0YTiQtgLMWydCxlsAdyESSWlqbLLcdzUsbEhVv
+ BDZT56JrerNNPBtwP198tkjBZ8WvtXOnlsWdYCXMwThNyo60zWnEShbjF1ETHQkXiAFgTlGBa/2
+ EPWCAAFHGRBcUQMUMkivUiG86CeKNvMZIvBjvoKinBylyQhEIJVOZ6NzeacIXaSEwRbCUxXIhz5
+ 4mUXRbjwgEOvxdl5AyPoILknZyFB/Ks7qqc5ta+zqOY48I5lgsuD8nJohfN7hFYBAYRH79c6Nuq
+ s8hIbf/kDy+eziiKgCwJ/IQirLeCeejW3VtO4J+N0O7xE8T9eipQ/6ZFgFLWjzY6LbNkKF3XHLD
+ 6Otfs3MZPSB3GZY9zBMZd6Q/VW0KogjxiSPM+FfrBQzEjO+Qr6g71zNA5rk/50vfMnxNWkAiYBS
+ AM3fti9B+t1n7xmTD4baW/Lg3APVf0GjGQekCaZxl5BUu5WMdVVDv1D1UbQD+pL+KxbsT4edTww
+ A83Z3aoFIe45udlVgeAklt9L64hpY83UMz/ufDiLBKk4eC7tbkWS7W/6nDcqFFw7+keCKCLMqzU
+ pestC2woWtm8iYHHCBy2WwiZCdpda5l5591io6i9AKC2DjgOp
+X-Received: by 2002:a05:620a:28ce:b0:93f:1d5:9973 with SMTP id
+ af79cd13be357-9562d088712mr4101725285a.73.1798565711097; 
+ Tue, 29 Dec 2026 09:35:11 -0800 (PST)
+Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com.
+ [209.85.219.47]) by smtp.gmail.com with ESMTPSA id
+ af79cd13be357-951dfee9c40sm2416190085a.34.2026.12.29.09.35.10
+ for <u-boot@lists.u-boot-project.org>
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 29 Dec 2026 09:35:10 -0800 (PST)
+Received: by mail-qv1-f47.google.com with SMTP id
+ 6a1803df08f44-9264e17585dso57471586d6.2
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 09:35:10 -0800 (PST)
+X-Received: by 2002:a05:6214:3286:b0:926:57d9:261d with SMTP id
+ 6a1803df08f44-92657d92642mr325299086d6.52.1798565710200; Tue, 29 Dec 2026
+ 09:35:10 -0800 (PST)
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 12:35:07 -0500
+Received: from 101988054943 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 29 Dec 2026 12:35:07 -0500
+From: Otavio Salvador <otavio.salvador@ossystems.tech>
+In-Reply-To: <CAOMZO5AyOx5sVKEnr5xzu3=xP78mnHn0yARDpjjUq+hnkS+Fgw@mail.gmail.com>
+References: <CAOMZO5AyOx5sVKEnr5xzu3=xP78mnHn0yARDpjjUq+hnkS+Fgw@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
- protocol="application/pgp-signature"; boundary="HpG9VMlI9EMTVPg3"
-Content-Disposition: inline
-In-Reply-To: <20261229180504.3182337-1-me@alegon.dev>
-X-Clacks-Overhead: GNU Terry Pratchett
+Date: Tue, 29 Dec 2026 12:35:07 -0500
+X-Gmail-Original-Message-ID: <CAP9ODKpAqZSWAzZWKrsKf_-fTdqrhtcpLwiec1pK78YsEr8xTw@mail.gmail.com>
+X-Gm-Features: Aa3M54or8ZVal4j7tQvUwNa4gY5Lh7f66mD09-hg3mqgX-NrQpnZ9XbOy9z-H14
+Message-ID: <CAP9ODKpAqZSWAzZWKrsKf_-fTdqrhtcpLwiec1pK78YsEr8xTw@mail.gmail.com>
+Subject: Re: [PATCH] crypto/fsl: do not use CAAM Job Ring 0 on i.MX6 and i.MX7
+To: festevam@gmail.com
+Cc: u-boot@lists.u-boot-project.org, trini@konsulko.com, hs@nabladev.com, 
+ sbabic@nabladev.com, uboot-imx@nxp.com
+Content-Type: multipart/alternative; boundary="00000000000043058b0663c93600"
+X-Mailman-Approved-At: Tue, 29 Dec 2026 18:21:43 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -155,97 +167,247 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	HTML_MESSAGE,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-
---HpG9VMlI9EMTVPg3
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+--00000000000043058b0663c93600
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 29, 2026 at 07:04:57PM +0100, Alejandro Gonz=E1lez wrote:
-> Some of U-Boot's current features rely on RNG devices that provide
-> high-quality randomness to work, such as EFI RNG protocol support, KASLR
-> seed initialization, and TLS support in mbedtls, which is used by the
-> `wget` command and in turn enables EFI HTTP boot from HTTPS URLs.
->=20
-> However, upstream U-Boot offers a relatively small selection of RNG
-> device drivers, and most of them are highly platform-specific.
-> Exceptions include drivers for the RISC-V Zkr extensions, the ARMv8.5
-> RNDR register, TPM RNG, OP-TEE, and ARM SMCCC, but all of them require
-> hardware or firmware support.
->=20
-> To enable many more platforms to be able to generate high-quality
-> randomness despite a lack of specific firmware or hardware interfaces
-> for RNG, let's add a software-only TRNG driver backed by the
-> [Jitterentropy library], an established piece of software that has
-> been [integrated into the Linux kernel] and packaged by many Linux
-> distributions.
->=20
-> Jitterentropy works by observing small differences in the execution time
-> of code that accesses memory as a result of microarchitectural state
-> differences, most notably due to interrupt service routine execution,
-> cache line misses, and differences in CPU and DRAM timings and
-> frequencies. Tests are run on these differences to assert their entropy
-> and repeatedly seed a SHA3-256 XDRBG, whose output can be used for
-> cryptographic operations. Because the generator is seeded by measures of
-> physical phenomena, it can be described as a TRNG.
->=20
-> It follows that, as many real platforms have a suitable high-resolution
-> timer, alongside hard-to-predict microarchitectural state variations
-> that affect code execution timings, Jitterentropy can perhaps be the
-> most widely applicable RNG driver possible for U-Boot, bringing support
-> for RNG-dependent features to many platforms at once. However,
-> Jitterentropy requires compute and memory resources that may be
-> significant on constrained devices, and can fail during runtime if it
-> cannot generate enough entropy, so more efficient RNG firmware or
-> hardware remains preferable.
->=20
-> I have tested this RNG driver to work on a Pine H64 model B board, based
-> on the Allwinner H6 SoC with four ARM Cortex A53 CPU cores, and whose
-> dedicated TRNG hardware is currently not supported by U-Boot. I am aware
-> that James Hillard is submitting patches to [support the Crypto Engine
-> of this family of SoCs], but those patches do not include TRNG support
-> and do not address the desirability of a general, software-only CSRNG
-> fallback driver.
->=20
-> I inspired my approach to incorporate the third-party Jitterentropy
-> library code by that taken on commit 13de8483388c ("mbedtls: add mbedtls
-> into the build system"), where mbedtls was checked-in as a Git subtree.
-> It was a design goal of mine to not modify any files from that subtree,
-> to keep traceability and upgradeability high.
->=20
-> [Jitterentropy library]: https://www.chronox.de/jent/
-> [integrated into the Linux kernel]:
-> https://github.com/torvalds/linux/commit/bb5530e4082446aac3a3d69780cd4dbf=
-a4520013
-> [support the Crypto Engine of this family of SoCs]:
-> https://patchwork.ozlabs.org/project/uboot/list/?series=3D542766
+Hi Fabio,
 
-Conceptually, this is interesting. And I think the next iteration of it
-should follow the model of how it was integrated in the linux kernel, as
-what appears to be about 900 lines of a single file, rather than as a
-subtree. This is how we handle things like lzma and that's working well.
-The subtree approach only makes sense for large areas of code, like
-lwIP. Thanks.
+> Can you reproduce the CAAM failure on the current mainline U-Boot, and
+> does this patch fix it?
 
---=20
-Tom
+No. I did not reproduce the failure, and the patch was not tested on a
+board. I worked from the user report in issue #56, and I do not have
+hardware to run this test. I should have said that in the patch, sorry.
 
---HpG9VMlI9EMTVPg3
-Content-Type: application/pgp-signature; name="signature.asc"
+> Can you confirm whether the Error in SEC deq failure in the commit
+> message was reproduced on the current mainline?
 
------BEGIN PGP SIGNATURE-----
+It was not. That log is from your commit 45651a3d6910, on i.MX7. The
+issue shows a data abort, so I cannot confirm that both have the same
+cause.
 
-iHUEABYKAB0WIQTzzqh0PWDgGS+bTHor4qD1Cr/kCgUCazP6JAAKCRAr4qD1Cr/k
-Cq5fAQC+sZayU1FDPosB6pwqTWUlBBrptRtoPVBLY7xaKsLc5AD+IoqHpGSm8R7h
-XCsWdIzsuyjxjxMUhFr1BkaYYP8Z8Ag=
-=+mHk
------END PGP SIGNATURE-----
+next also has 09c456212f62 ("crypto: fsl: invalidate the output ring
+before each read") and bff5be193e71 ("crypto: fsl: drop the results of
+abandoned jobs"). They fix other causes of the same dequeue error, so a
+test should compare main, next, and next with this patch.
 
---HpG9VMlI9EMTVPg3--
+> With this patch, the descriptor goes through JR1 while jobdesc.c still
+> allocates and configures secure memory through JR0.
+
+You are right, this is a problem in the patch. The partition is allocated
+through JR0 and accepts only the master ID of the ROM configuration.
+Nothing makes sure that JR1 has the same one. Moving the partition to JR1
+is not safe either, because the ROM must be able to open the blob.
+
+For v2, I have a patch that runs the full dek_blob operation on JR0 and
+then goes back to the other ring. I cannot verify that the blob works for
+encrypted boot without a HAB-closed board.
+
+The i.MX7 boards that include imx7s-u-boot.dtsi already have this
+mismatch today, because JR0 is disabled there.
+
+> Finally, which board was tested with the non-DM path, and is there a
+> known board or SPL configuration that requires the JR0 fallback?
+
+None for both. All the i.MX6 and i.MX7 defconfigs with IMX_HAB use DM, in
+SPL too when they have it, so v2 drops the non-DM change. They also have
+JR1 enabled. I kept the fallback only because the driver has no valid
+ring without it.
+
+Please hold this patch until someone can test it. warp7 enables HAB and
+still uses JR0, so it could show the failure on i.MX7. Could you, or
+someone with an i.MX6 board, run the test? I have the v2 patches and a
+step-by-step test procedure ready to send.
+
+Regards,
+Otavio
+
+On Tue, Dec 29, 2026 11:58 AM, Fabio Estevam <festevam@gmail.com> wrote:
+
+> Hi Otavio,
+>
+> On Fri, Dec 18, 2026 at 10:29=E2=80=AFPM Otavio Salvador
+> <otavio.salvador@ossystems.tech> wrote:
+> >
+> > On i.MX6 and i.MX7, the boot ROM uses CAAM Job Ring 0. The HAB API
+> > functions that U-Boot calls (for example, hab_auth_img) run in the ROM
+> > and use this Job Ring again. U-Boot also uses Job Ring 0, so the ROM
+> > and U-Boot change the same ring. After a HAB call, CAAM operations in
+> > U-Boot fail, for example the hash verification of a FIT image:
+> >
+> >   Verifying Hash Integrity ... sha256Error in SEC deq
+> >   CAAM was not setup properly or it is faulty error!
+> >
+> > Commit 45651a3d6910 ("imx7: Disable CAAM Job Ring 0") fixed this for
+> > i.MX7 in imx7s-u-boot.dtsi, as a temporary solution. i.MX6 has the
+> > same problem. A device tree fix must go in each board -u-boot.dtsi
+> > that does not include the SoC -u-boot.dtsi, and it does not fix boards
+> > that are not in the U-Boot tree.
+> >
+> > When CONFIG_IMX_HAB is enabled on i.MX6 and i.MX7, make the driver skip
+> > Job Ring 0 and use the next enabled Job Ring. If the device tree
+> > enables no other Job Ring, keep Job Ring 0 as before. Without driver
+> > model, use Job Ring 1. The ROM can then use Job Ring 0 and the HAB
+> > functions continue to operate, for example to verify signatures on a
+> > device with HAB open. Configurations without HAB do not change.
+> >
+> > Link: https://github.com/Freescale/u-boot-fslc/issues/56
+>
+> Can you reproduce the CAAM failure on the current mainline U-Boot, and
+> does this patch fix it?
+>
+> Issue #56 was reported on an i.MX6UL running u-boot-fslc 2023.04. The
+> log shows a data abort during SHA-256 hashing after hab_auth_img on a
+> HAB-open device.
+>
+> Can you confirm whether the Error in SEC deq failure in the commit
+> message was reproduced on the current mainline?
+>
+> Before applying this, I'd like to see a console log from the same
+> board, defconfig, device tree, and signed image on a named mainline
+> revision, with and without the patch. Running hab_auth_img followed by
+> CAAM-backed SHA-256 or FIT verification should show whether the
+> failure still occurs and whether switching rings fixes it. If you
+> reproduced it on a different board or with a different sequence,
+> please include that reproducer and the before-and-after results in the
+> commit message.
+>
+> I=E2=80=99d also like to see dek_blob tested on a HAB-closed i.MX6 board =
+that
+> switches from JR0 to JR1. For example, imx6dl_mamoj_defconfig enables
+> the command and has both rings enabled. With this patch, the
+> descriptor goes through JR1 while jobdesc.c still allocates and
+> configures secure memory through JR0. Can you verify that the command
+> succeeds and that the generated blob works for encrypted boot?
+>
+> Finally, which board was tested with the non-DM path, and is there a
+> known board or SPL configuration that requires the JR0 fallback?
+>
+> Regards,
+>
+> Fabio Estevam
+>
+
+--00000000000043058b0663c93600
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<html><body><div dir=3D"auto">Hi Fabio,<br><br>&gt; Can you reproduce the C=
+AAM failure on the current mainline U-Boot, and<br>&gt; does this patch fix=
+ it?<br><br>No. I did not reproduce the failure, and the patch was not test=
+ed on a<br>board. I worked from the user report in issue #56, and I do not =
+have<br>hardware to run this test. I should have said that in the patch, so=
+rry.<br><br>&gt; Can you confirm whether the Error in SEC deq failure in th=
+e commit<br>&gt; message was reproduced on the current mainline?<br><br>It =
+was not. That log is from your commit 45651a3d6910, on i.MX7. The<br>issue =
+shows a data abort, so I cannot confirm that both have the same<br>cause.<b=
+r><br>next also has 09c456212f62 (&quot;crypto: fsl: invalidate the output =
+ring<br>before each read&quot;) and bff5be193e71 (&quot;crypto: fsl: drop t=
+he results of<br>abandoned jobs&quot;). They fix other causes of the same d=
+equeue error, so a<br>test should compare main, next, and next with this pa=
+tch.<br><br>&gt; With this patch, the descriptor goes through JR1 while job=
+desc.c still<br>&gt; allocates and configures secure memory through JR0.<br=
+><br>You are right, this is a problem in the patch. The partition is alloca=
+ted<br>through JR0 and accepts only the master ID of the ROM configuration.=
+<br>Nothing makes sure that JR1 has the same one. Moving the partition to J=
+R1<br>is not safe either, because the ROM must be able to open the blob.<br=
+><br>For v2, I have a patch that runs the full dek_blob operation on JR0 an=
+d<br>then goes back to the other ring. I cannot verify that the blob works =
+for<br>encrypted boot without a HAB-closed board.<br><br>The i.MX7 boards t=
+hat include imx7s-u-boot.dtsi already have this<br>mismatch today, because =
+JR0 is disabled there.<br><br>&gt; Finally, which board was tested with the=
+ non-DM path, and is there a<br>&gt; known board or SPL configuration that =
+requires the JR0 fallback?<br><br>None for both. All the i.MX6 and i.MX7 de=
+fconfigs with IMX_HAB use DM, in<br>SPL too when they have it, so v2 drops =
+the non-DM change. They also have<br>JR1 enabled. I kept the fallback only =
+because the driver has no valid<br>ring without it.<br><br>Please hold this=
+ patch until someone can test it. warp7 enables HAB and<br>still uses JR0, =
+so it could show the failure on i.MX7. Could you, or<br>someone with an i.M=
+X6 board, run the test? I have the v2 patches and a<br>step-by-step test pr=
+ocedure ready to send.<br><br>Regards,<br>Otavio</div></body></html><br><di=
+v class=3D"gmail_extra"><div>On Tue, Dec 29, 2026 11:58 AM, Fabio Estevam &=
+lt;<a href=3D"mailto:festevam@gmail.com">festevam@gmail.com</a>&gt; wrote:<=
+br><blockquote class=3D"gmail_quote" style=3D"margin:0 0 0 .8ex;border-left=
+:1px #ccc solid;padding-left:1ex">Hi Otavio,<br>
+<br>
+On Fri, Dec 18, 2026 at 10:29=E2=80=AFPM Otavio Salvador<br>
+&lt;otavio.salvador@ossystems.tec<wbr>h&gt; wrote:<br>
+&gt;<br>
+&gt; On i.MX6 and i.MX7, the boot ROM uses CAAM Job Ring 0. The HAB API<br>
+&gt; functions that U-Boot calls (for example, hab_auth_img) run in the ROM=
+<br>
+&gt; and use this Job Ring again. U-Boot also uses Job Ring 0, so the ROM<b=
+r>
+&gt; and U-Boot change the same ring. After a HAB call, CAAM operations in<=
+br>
+&gt; U-Boot fail, for example the hash verification of a FIT image:<br>
+&gt;<br>
+&gt;=C2=A0 =C2=A0Verifying Hash Integrity ... sha256Error in SEC deq<br>
+&gt;=C2=A0 =C2=A0CAAM was not setup properly or it is faulty error!<br>
+&gt;<br>
+&gt; Commit 45651a3d6910 (&quot;imx7: Disable CAAM Job Ring 0&quot;) fixed =
+this for<br>
+&gt; i.MX7 in imx7s-u-boot.dtsi, as a temporary solution. i.MX6 has the<br>
+&gt; same problem. A device tree fix must go in each board -u-boot.dtsi<br>
+&gt; that does not include the SoC -u-boot.dtsi, and it does not fix boards=
+<br>
+&gt; that are not in the U-Boot tree.<br>
+&gt;<br>
+&gt; When CONFIG_IMX_HAB is enabled on i.MX6 and i.MX7, make the driver ski=
+p<br>
+&gt; Job Ring 0 and use the next enabled Job Ring. If the device tree<br>
+&gt; enables no other Job Ring, keep Job Ring 0 as before. Without driver<b=
+r>
+&gt; model, use Job Ring 1. The ROM can then use Job Ring 0 and the HAB<br>
+&gt; functions continue to operate, for example to verify signatures on a<b=
+r>
+&gt; device with HAB open. Configurations without HAB do not change.<br>
+&gt;<br>
+&gt; Link: <a href=3D"https://github.com/Freescale/u-boot-fslc/issues/56" r=
+el=3D"noreferrer" target=3D"_blank">https://github.com/Freescale/u<wbr>-boo=
+t-fslc/issues/56</a><br>
+<br>
+Can you reproduce the CAAM failure on the current mainline U-Boot, and<br>
+does this patch fix it?<br>
+<br>
+Issue #56 was reported on an i.MX6UL running u-boot-fslc 2023.04. The<br>
+log shows a data abort during SHA-256 hashing after hab_auth_img on a<br>
+HAB-open device.<br>
+<br>
+Can you confirm whether the Error in SEC deq failure in the commit<br>
+message was reproduced on the current mainline?<br>
+<br>
+Before applying this, I&#39;d like to see a console log from the same<br>
+board, defconfig, device tree, and signed image on a named mainline<br>
+revision, with and without the patch. Running hab_auth_img followed by<br>
+CAAM-backed SHA-256 or FIT verification should show whether the<br>
+failure still occurs and whether switching rings fixes it. If you<br>
+reproduced it on a different board or with a different sequence,<br>
+please include that reproducer and the before-and-after results in the<br>
+commit message.<br>
+<br>
+I=E2=80=99d also like to see dek_blob tested on a HAB-closed i.MX6 board th=
+at<br>
+switches from JR0 to JR1. For example, imx6dl_mamoj_defconfig enables<br>
+the command and has both rings enabled. With this patch, the<br>
+descriptor goes through JR1 while jobdesc.c still allocates and<br>
+configures secure memory through JR0. Can you verify that the command<br>
+succeeds and that the generated blob works for encrypted boot?<br>
+<br>
+Finally, which board was tested with the non-DM path, and is there a<br>
+known board or SPL configuration that requires the JR0 fallback?<br>
+<br>
+Regards,<br>
+<br>
+Fabio Estevam<br>
+</blockquote></div></div>
+
+--00000000000043058b0663c93600--
