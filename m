@@ -1,30 +1,30 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE563606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 18:05:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AA3606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 18:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=owfmwHaZ;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=alegon.dev header.i=@alegon.dev header.a=rsa-sha256 header.s=mail header.b=MiK3IeAg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mad1.rp.oracleemaildelivery.com header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256 header.s=prod-mad-20220811 header.b=HR4J+MW5
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Coqpbr5l;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=alegon.dev header.i=@alegon.dev header.a=rsa-sha256 header.s=mail header.b=HTeqoz73;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=mad1.rp.oracleemaildelivery.com header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256 header.s=prod-mad-20220811 header.b=sNJV7Uug
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B000760747;
-	Tue, 29 Dec 2026 18:05:33 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id B8EB880BB0;
+	Tue, 29 Dec 2026 18:05:35 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cyuREQLobndp; Tue, 29 Dec 2026 18:05:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org B2E32606D7
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798567532;
-	b=L4cCDAUPcGW/zW62+lrRg70oYF3t8sG7jc8eqUA1dshn/UowJHxnPSlsT5Tb5Xp8bx3D
-	 dIlCJg5otk+DatucfvfVXt3vtmrRQMvI3Xfx+2yu2laiJOgBX5m5GKpYqB+/TyDfRkNso
-	 81SYN9UX72n5IWWGSpKrnrrHIzIi2wX9Y6TRhMZXr+T69Jdkte3gGgtnh6ZT47ea6KQAX
-	 OwH60i/m+86tFB7GATC5XXLKokfFBFjMP5X5sdf3DQB14apviSMHiN2nSlefWx4cGc2DP
-	 UYO+XCfUCLT29MI7FZURjCykSJPm5wIkh2s5nAs+Rhvx8xl3Enur/XTqrpRXwkIVIZA==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id XUpYFWBG_zZW; Tue, 29 Dec 2026 18:05:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 97EFD80AEA
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798567534;
+	b=R8vtq5iwXDXvtiyAoQgrHO8Y5Iu1lCBE1dIy3pNNQFCTmzQz4DZXjwWkRQkF9DTWmXXH
+	 jvDHilFrmJWtR5oGNUxdGWXMcxrx98RvgGkphaE7X5pbexU6z2FYdO6aLGITa+IUB9pQU
+	 8oYe8NWyze2Z1KC4dWGpeEKR8gkv9otgNcZ1mE/XfJhkYMLf5f5rdY9Q54dzzFVHtsRSL
+	 kdQCSs4Qi53oFmKQGtR4B3e1sOqTW5Q7w/R1Db1JQIv5RZLrh+uX5hdxdYt6lWpoE4k5V
+	 mb3G9EoDQU/TTCQ3PBmARrUhYyDEBFrbc7wlmnPQV2+Slfm/zyohTefBJ24FdxIO9VA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798567532;
+	c=relaxed/relaxed; t=1798567534;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -33,95 +33,96 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 MIME-version:Content-type:Content-transfer-encoding:Reporting-Meta:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=+twsNiCLXaFi94f0+/mzRukt/yxc6k6+F1z47iZAc6I=;
-	b=jvJoEl3/rAiEaL28lG0Uv8UBJPIG8RbaZ+bSvaHvp7uGlN5+/3G4yiVJ3LCRAfrO5DOf
-	 mCTHsqBMJitkUXEc2amtzvxCewRXKSTPHfpV2ggPU5q89E5XMEFT4+vio+0QyoZtkWydP
-	 tRuvpktGSOjtf0UUm/iNVsKZXVPo+bqrlp8loAz+yWHNiFdv08PREbYqt1oigrwMcwWYb
-	 46QBEh6ciVONiBp7lLiyednsLkZ+XwH+7JqhHUH//AZE8oXLdOgDlK6djU0TQLYnj5UXD
-	 8HNJnx5IJsuXwbfFVATCMSBfFC9DtM56dbJi+6XnRKPbAwMnBprL6zBkPY1d6mAPR2g==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=ZsKgf66rWd2ox1cazeH2ovk9z1uHrl2ne7YsE25MCuk=;
+	b=HwNVY6/NDRiJlYaBQQS0230Y9ESxhwFcar5h9ZMFu3Mxs4Q2/99HD3O2gW2jcgNcbP88
+	 cazs96GuJjmDsM7hkNhnIfqFjscswOLP9TblAglInxlUx4tcoPwJgi90tWhMEVm0tjJUF
+	 uHhf+JXYcTcV/jiE1sCpiVmdW1+vYo3ZFEiXwGYhIVZJwInY9iSstbuVczYTTFrlnwjtL
+	 Sp+gsYNIH7PFmaQkQ9xFh6r89EePjYJQtfuP7wEnrq+Ho/nzdfpc3Kf0Il5QP9p3oPVdp
+	 tS95u9/88WSXs1pac1nZf4bnA9lmSDhQiIgfliJtms0CuUeH/mmbjNdQmAhyWKxGwLA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	dmarc=pass header.from=alegon.dev;
-	dkim=pass header.d=alegon.dev header.i=@alegon.dev header.a=rsa-sha256 header.s=mail header.b=MiK3IeAg;
-	dkim=pass header.d=mad1.rp.oracleemaildelivery.com header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256 header.s=prod-mad-20220811 header.b=HR4J+MW5;
+	dkim=pass header.d=alegon.dev header.i=@alegon.dev header.a=rsa-sha256 header.s=mail header.b=HTeqoz73;
+	dkim=pass header.d=mad1.rp.oracleemaildelivery.com header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256 header.s=prod-mad-20220811 header.b=sNJV7Uug;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798567532;
-	bh=+twsNiCLXaFi94f0+/mzRukt/yxc6k6+F1z47iZAc6I=;
+	d=lists.u-boot-project.org; s=default; t=1798567534;
+	bh=ZsKgf66rWd2ox1cazeH2ovk9z1uHrl2ne7YsE25MCuk=;
 	h=From:To:Cc:Subject:Date:In-reply-to:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=owfmwHaZns3HIE7plOyY/3SjHqgiyUlbLIX6qAJ9MlO63xUlDVg+W5G15A6fWCTCP
-	 W7TkUvFjnWc6X8Zb7T+omNb4PBiWrKlwmGsnBBj9ay3vSJxopBnMxzxW8coaTfOsye
-	 WOxv73kcnGZ2I6m8rKGhIDdh6HfYTVDpCiWXFiSKzpptIrSyQidyZx8/dHcIVbQMca
-	 xkWZ2wYIJiOtVTaJmJIEl+kv0kAhyW7NvcPq0TmDtHINm8+N0LkOt74rrBKogQ8N9N
-	 xWvYyEBNcedctE7UtQ13QuqQ8olOrh62ZsjJdOenDtM3LVs62/+pmClkZD2S3JM9Kc
-	 pV8JBm3kWe9Iw==
+	b=Coqpbr5l2zNcFIlSpZzcLgrB7zcJfZBeGLevR7pqUreGxgyLk5lyAsZab0MXJ9Yx5
+	 16WjtJCY3KrMJyMMGgK/X3CoMIwoCkaa6nwyF2ER35zOd/T4yBAluZm3b+z5ZObUbh
+	 9WzKI7/xeHPjkMu+9f4qtcE9MeZZT6xPBkq9mOE+7QNpPxwJh6dGSCf3oeE90Qwit3
+	 vYd05oNQDJgEorodvcL7wRIw0tWWaabPR5BuoyYKtMkXVEicNVE5jn3+6f6WNRNzhz
+	 H8u8yBAa/VsOwa2+92or2RUyQL5cRYOUB8Cc5EyCRHUFvaNwU742vct9so77rs578p
+	 7efOChjUA4flA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id B2E32606D7;
-	Tue, 29 Dec 2026 18:05:32 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 6439EB6A
+	by smtp1.osuosl.org (Postfix) with ESMTP id 97EFD80AEA;
+	Tue, 29 Dec 2026 18:05:34 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 91B869D5
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:05:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 1C5EF606CA
+ by smtp1.osuosl.org (Postfix) with ESMTP id 83A4280AEA
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:05:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id HAZTouIeJcnv for <u-boot@lists.u-boot-project.org>;
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id nZt1QcfXWyy5 for <u-boot@lists.u-boot-project.org>;
  Tue, 29 Dec 2026 18:05:30 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 31F0D606D7
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip=155.248.140.126
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=155.248.140.126;
- helo=aee248adj126.mad1.oracleemaildelivery.com;
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 4FBDE80A8C
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=155.248.140.125
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=155.248.140.125;
+ helo=aee248adj125.mad1.oracleemaildelivery.com;
  envelope-from=bounces+u-boot=lists.u-boot-project.org@mad1.rp.oracleemaildelivery.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=alegon.dev
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key, unprotected) header.d=alegon.dev header.i=@alegon.dev
- header.a=rsa-sha256 header.s=mail header.b=MiK3IeAg; 
- dkim=pass (2048-bit key) header.d=mad1.rp.oracleemaildelivery.com
+ header.a=rsa-sha256 header.s=mail header.b=HTeqoz73; 
+ dkim=pass (2048-bit key,
+ unprotected) header.d=mad1.rp.oracleemaildelivery.com
  header.i=@mad1.rp.oracleemaildelivery.com header.a=rsa-sha256
- header.s=prod-mad-20220811 header.b=HR4J+MW5
-Received: from aee248adj126.mad1.oracleemaildelivery.com
- (aee248adj126.mad1.oracleemaildelivery.com [155.248.140.126])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 31F0D606D7
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:05:29 +0000 (UTC)
+ header.s=prod-mad-20220811 header.b=sNJV7Uug
+Received: from aee248adj125.mad1.oracleemaildelivery.com
+ (aee248adj125.mad1.oracleemaildelivery.com [155.248.140.125])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 4FBDE80A8C
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 18:05:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mail; d=alegon.dev;
  h=Date:To:From:Subject:Message-Id:MIME-Version:Sender:List-Unsubscribe:List-Unsubscribe-Post;
- bh=+twsNiCLXaFi94f0+/mzRukt/yxc6k6+F1z47iZAc6I=;
- b=MiK3IeAg2FDpzpGBoUjDvKdB8V5EzWeiztR2+1uo7IsfYZE0o+ZTkxJPKDSzoC7Yd+FDrzdMwrBv
- RpZvLIdrHzChYcaRvFpK4YIwH/I9cWD89DVvPXTwIIZlTOlsCy//cPIvWcNWr863k6fQp0cMLAvk
- F2jmUFNoBovxARV2jp1o8OXf4uyfcqiOWURainwAJgC0CRea1kCMtXP5pIYb+tdj/RswKIKhBkti
- o1UBAvO0uQD1469V5Jnj33HnCJKema7XnxwdUQw7DxL0TFmNe0+2uWzOEOEJ3+qSZWGYIuNqiAJM
- NLwmnAmlez2KaL3Xq98kyp4BpTQ1DYq3L4Ulaw==
+ bh=ZsKgf66rWd2ox1cazeH2ovk9z1uHrl2ne7YsE25MCuk=;
+ b=HTeqoz73sxzZX7OUPEnMJskXgbbvru7EPfAOcJDaNjHHC3D5tDOoV3RFiCZSGY4iq+djb4hqLZcs
+ pxCstS7n+YxH1K6sWKftKfKvIa+xhybRn2vZoJr3Vy0pEE9hqnQTZYV5vzBtqjWy8Y6A49e14qXu
+ TgDdiSTbApkE1t6ttZoffXypX0Ys4MU0oEhj7o9aCUDTtQ8GouwIfkJxT+vbp/ay3yPhVRqZKoh5
+ 43m9bKoklhdpO/XM+/sx2FgKQA0X0aA0gMokhg/fbsvX0tODI2new/tlQkhj7vK6ptnZiu1hNxHB
+ yv3sAokYmEBKBCV/NAeDIORrHGVLZ3542HvvCA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=prod-mad-20220811;
  d=mad1.rp.oracleemaildelivery.com;
  h=Date:To:From:Subject:Message-Id:MIME-Version:Sender:List-Unsubscribe:List-Unsubscribe-Post;
- bh=+twsNiCLXaFi94f0+/mzRukt/yxc6k6+F1z47iZAc6I=;
- b=HR4J+MW5Y0LPbDiwseLXMp0ScA+oJfAF1npWKlWEBkRUnV4lTroTEaLFDYQr9Vw2Up/iHQOMIwl+
- rmPuSKiO0Pz2u313vkAuOZOc3N/2VaNCcSo6yy2rtgnw0wkorMJq5TRzbEtVO5PmNreBXq0RzVS4
- gJSnayck8cfOkefj476IRz8sciSJ86gji4ssGYShhTlEeeqQJN5inuexS26a2BNCST6mJJrezXP5
- NpP2+OTVFOVjnPIM6xdFWdqa1kDKcVAA//EkjoIh3c0gBZq6ZfIvvDfn6d3zenTKejZgiMOFjWhv
- Y6WjefLlAm4vtPogDm2wOmPbUv5Bi+6ZJrv7RQ==
-Received: by omta-ad1-fd2-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com
+ bh=ZsKgf66rWd2ox1cazeH2ovk9z1uHrl2ne7YsE25MCuk=;
+ b=sNJV7UugYxycDGG2QrcVtMJBdql1Yg0U4Wgw1xG92TgPN8+fwXjbdhavi1+5S/eQH3WUGY8FdWiq
+ 785n16QgCnepZtZ2imMl/rrjuyjGJOogJ+6SpSQqJvrzm2c6CrQnxjemKWCO1MXZWsY2UGDylF+J
+ eKQN1hmV7Z3MV1KXbGgEvqM4wQ6AmSjf2YxE7yrMzhXQGWVpDDZaqUpbtdCzXaME1i3JNA2NTRuH
+ wSIm8N9KBR4+gyA/o9wafbZy/7E+DxQB7T5ga88YhN5BmkdqdNqv3st6FbCGZfaNaFX3zIfZl2P1
+ C0vjIqrz/7Ovtma7A4GcOdae8sHmhhynBj4a0A==
+Received: by omta-ad1-fd3-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com
  (Oracle Communications Messaging Server 8.1.0.1.20261204 64bit (built Dec  4
  2026)) with ESMTPS id
- <0TQT1CAMKJL5RC50@omta-ad1-fd2-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com>
+ <0TQT0PHK9JL2AI40@omta-ad1-fd3-1401-eu-madrid-1.omtaad1.vcndpmad.oraclevcn.com>
  for
- u-boot@lists.u-boot-project.org; Tue, 29 Dec 2026 18:05:29 +0000 (GMT)
+ u-boot@lists.u-boot-project.org; Tue, 29 Dec 2026 18:05:26 +0000 (GMT)
 List-Unsubscribe-Post: List-Unsubscribe=One-Click
 From: =?UTF-8?q?Alejandro=20Gonz=C3=A1lez?= <me@alegon.dev>
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>,	Sughosh Ganu <sughosh.ganu@arm.com>,
  Heinrich Schuchardt <xypron.glpk@gmx.de>,
  =?UTF-8?q?Alejandro=20Gonz=C3=A1lez?= <me@alegon.dev>
-Subject: [PATCH 4/4] drivers: rng: add generic Jitterentropy RNG driver
-Date: Tue, 29 Dec 2026 19:05:01 +0100
-Message-id: <20261229180504.3182337-5-me@alegon.dev>
+Subject: [PATCH 2/4] lib: jitterentropy: add Kbuild and platform glue
+Date: Tue, 29 Dec 2026 19:04:59 +0100
+Message-id: <20261229180504.3182337-3-me@alegon.dev>
 X-Mailer: git-send-email 2.55.0
 In-reply-to: <20261229180504.3182337-1-me@alegon.dev>
 References: <20261229180504.3182337-1-me@alegon.dev>
@@ -130,12 +131,12 @@ MIME-version: 1.0
 Content-type: text/plain; charset=UTF-8
 Content-transfer-encoding: 8bit
 Reporting-Meta: AAHglszwlhcB1fdDkqKEn4dwpidp3DXAJyoBSbr2PyW1Z4w/oRXhzp7D9nSK/I55
- yCIrJhxs4vhCJi2G3efU1YVeZgAhYjXOb5sk01gdpSBLnklJtU4sp6YbQDDDGTh4
- 0u2/hnlOcBm7KdW6Cy89beYZ0TSA3KuGcnUyIbnwmQctHGG5OWyLh5/MeBcjz+Qm
- 0qecMe+zgBShIJpBp0GQqPQNNAhUnPZGTs0HBE/eNTGZzM+l+X6BCiIyiwiFrisA
- hXLaTzKselmC+a1KtCmOlkT1yhIJWlUy4/NfLPB5HmpFpJOmpbwtFmwCfK2OFUXJ
- LxYRS75f6m7zoXV3UN3DIJ6d0FO02h82e+NGR7DtWrGnOoiG2osCU+kZlhnzrpU3
- qOlBPwVHiOUDlHqkXcAwsG9lcbvC9l4oJMQcCoxhx131MQ9CuY7LCNp/x2eLoQ==
+ yCIrJhxs4vhCJi2G3efI1YVeZgAhYjXOb5tdwjwa+EYslap+nREThNZipJk9H9b3
+ OKTyjrN+Kd8jdV1a45laCC3Mv93ei5HR8Trw1INYQxgEpiKXD/pEI5eJB56v+R8n
+ A8h09AQQ89Mpl5Nj/5v3g2xoYMPj0OIBfaU6RpyR+cl+mZZjD1kGfl9bI0FXc46J
+ +rOlwg9wT4GnSt3SRjiJpE1qrNoUyKKmLz6cHGuXTyPhalCLzBBOF6X1Q+HUnNKy
+ yd3hawUkXeI9KEF1p8X7bpzb68Nrft4JlQnh4o7wb/1OFHtv6udaG3bhEiC7bjBE
+ Kl4AH4dMOQ0XGJdQYgwvcEeOOTf2wYdCZ845FSos5YgTkwu7KV5NJN1qM9Zj
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -145,188 +146,192 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-22.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Now that previous commits have added the required plumbing for building
-the Jitterentropy library with Kbuild, let's implement a straightforward
-RNG driver that uses that library to generate random numbers that
-conform to applicable standards.
-
-This is a software-only RNG driver that does not communicate with any
-peripheral, so `U_BOOT_DRVINFO` is used to force its binding to a dummy
-device irrespectively of the device tree.
+Previous commits checked-in the Jitterentropy library as a Git subtree.
+Let's add the basic plumbing it needs to be built with U-Boot, including
+a Kbuild Makefile and platform interface headers.
 
 Signed-off-by: Alejandro González <me@alegon.dev>
 ---
- MAINTAINERS                     |   5 ++
- drivers/rng/Makefile            |   1 +
- drivers/rng/jitterentropy_rng.c | 127 ++++++++++++++++++++++++++++++++
- 3 files changed, 133 insertions(+)
- create mode 100644 drivers/rng/jitterentropy_rng.c
+ lib/jitterentropy/Makefile                    | 17 ++++
+ lib/jitterentropy/README                      | 14 +++
+ lib/jitterentropy/jitterentropy.h             | 14 +++
+ .../port/jitterentropy-base-user.h            | 93 +++++++++++++++++++
+ 4 files changed, 138 insertions(+)
+ create mode 100644 lib/jitterentropy/Makefile
+ create mode 100644 lib/jitterentropy/README
+ create mode 100644 lib/jitterentropy/jitterentropy.h
+ create mode 100644 lib/jitterentropy/port/jitterentropy-base-user.h
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 08da8a965ae..112f246fdbf 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -1162,6 +1162,11 @@ M:	Vincent Jardin <vjardin@free.fr>
- S:	Maintained
- F:	drivers/thermal/jc42.c
- 
-+JITTERENTROPY RNG
-+M:	Alejandro González <me@alegon.dev>
-+S:	Maintained
-+F:	drivers/rng/jitterentropy_rng.c
-+
- KWBIMAGE / KWBOOT TOOLS
- M:	Pali Rohár <pali@kernel.org>
- M:	Marek Behún <kabel@kernel.org>
-diff --git a/drivers/rng/Makefile b/drivers/rng/Makefile
-index b0650151dd4..ee6304197e3 100644
---- a/drivers/rng/Makefile
-+++ b/drivers/rng/Makefile
-@@ -21,3 +21,4 @@ obj-$(CONFIG_TPM_RNG) += tpm_rng.o
- obj-$(CONFIG_RNG_JH7110) += jh7110_rng.o
- obj-$(CONFIG_RNG_TURRIS_RWTM) += turris_rwtm_rng.o
- obj-$(CONFIG_RNG_EXYNOS) += exynos-trng.o
-+obj-$(CONFIG_RNG_JITTERENTROPY) += jitterentropy_rng.o
-diff --git a/drivers/rng/jitterentropy_rng.c b/drivers/rng/jitterentropy_rng.c
+diff --git a/lib/jitterentropy/Makefile b/lib/jitterentropy/Makefile
 new file mode 100644
-index 00000000000..100697e6289
+index 00000000000..b6128e236c7
 --- /dev/null
-+++ b/drivers/rng/jitterentropy_rng.c
-@@ -0,0 +1,127 @@
-+// SPDX-License-Identifier: GPL-2.0+
++++ b/lib/jitterentropy/Makefile
+@@ -0,0 +1,17 @@
++# SPDX-License-Identifier: GPL-2.0+
++
++obj-y += \
++external/jitterentropy/src/jitterentropy-base.o \
++external/jitterentropy/src/jitterentropy-gcd.o \
++external/jitterentropy/src/jitterentropy-health.o \
++external/jitterentropy/src/jitterentropy-noise.o \
++external/jitterentropy/src/jitterentropy-sha3.o \
++external/jitterentropy/src/jitterentropy-timer.o \
++
++# Jitterentropy's Makefile disables compiler optimizations with -O0, and
++# preserving that is critical for entropy extraction performance.
++ccflags-y := -O0 -fwrapv
++
++ccflags-y += -include $(srctree)/lib/jitterentropy/port/jitterentropy-base-user.h \
++	-I$(srctree)/lib/jitterentropy/external/jitterentropy \
++	-I$(srctree)/lib/jitterentropy/external/jitterentropy/src
+diff --git a/lib/jitterentropy/README b/lib/jitterentropy/README
+new file mode 100644
+index 00000000000..e795a02ee21
+--- /dev/null
++++ b/lib/jitterentropy/README
+@@ -0,0 +1,14 @@
++Jitterentropy library
++=====================
++
++The `external/jitterentropy` directory vendors a pristine copy of the
++Jitterentropy library source, version 3.7.0 committed as a Git subtree:
++
++$ git subtree add --prefix lib/jitterentropy/external/jitterentropy https://github.com/jitterentropy-library.git v3.7.0 --squash
++
++Integration with U-Boot requires overriding the upstream
++`jitterentropy-base-user.h` header with our copy at
++`port/jitterentropy-base-user.h`. We do this within this directory with
++`-include` compiler options. External compilation units should use the
++`jitterentropy.h` header at this directory instead, which sidesteps the need
++for such compiler option.
+diff --git a/lib/jitterentropy/jitterentropy.h b/lib/jitterentropy/jitterentropy.h
+new file mode 100644
+index 00000000000..faed1d95ef7
+--- /dev/null
++++ b/lib/jitterentropy/jitterentropy.h
+@@ -0,0 +1,14 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
 +/*
-+ * Use the Jitterentropy library to provide random numbers through U-Boot's
-+ * UCLASS_RNG.
-+ *
-+ * Copyright (C) 2026 Alejandro González <me@alegon.dev>
++ * Wrapper header that ensures the U-Boot platform glue is included before
++ * upstream's beyond the compilation units managed by the Makefile in this
++ * directory.
 + */
 +
-+#define LOG_CATEGORY UCLASS_RNG
++#ifndef _U_BOOT_JITTERENTROPY_H
++#define _U_BOOT_JITTERENTROPY_H
 +
-+#include <dm.h>
-+#include <dm/device_compat.h>
-+#include <rng.h>
-+#include <jitterentropy.h>
++#include "port/jitterentropy-base-user.h"
++#include "external/jitterentropy/jitterentropy.h"
 +
-+#define DRIVER_NAME "jitterentropy_rng"
++#endif /* _U_BOOT_JITTERENTROPY_H */
+diff --git a/lib/jitterentropy/port/jitterentropy-base-user.h b/lib/jitterentropy/port/jitterentropy-base-user.h
+new file mode 100644
+index 00000000000..c8f9da322c8
+--- /dev/null
++++ b/lib/jitterentropy/port/jitterentropy-base-user.h
+@@ -0,0 +1,93 @@
++/* SPDX-License-Identifier: GPL-2.0+ */
++/*
++ * U-Boot platform glue for Jitterentropy v3.7.0, meant to be used as a drop-in
++ * replacement for upstream's jitterentropy-base-user.h file. See:
++ * - https://www.chronox.de/jent/releases/3.7.0/CPU-Jitter-NPTRNG-v3.7.0.pdf#subsection.3.6
++ */
 +
-+struct jitterentropy_rng_priv {
-+	struct rand_data *collector;
-+};
++#ifndef _JITTERENTROPY_BASE_USER_H
++#define _JITTERENTROPY_BASE_USER_H
 +
-+static int jitterentropy_rng_probe(struct udevice *dev)
++#include <linux/types.h>
++#include <linux/errno.h>
++#include <malloc.h>
++#include <time.h>
++
++#ifndef UINT32_C
++#define UINT32_C(v) v##U
++#endif
++#ifndef UINT64_C
++#define UINT64_C(v) v##ULL
++#endif
++#ifndef UINT32_MAX
++#define UINT32_MAX ((u32)~0U)
++#endif
++#ifndef UINT64_MAX
++#define UINT64_MAX ((u64)~0ULL)
++#endif
++
++static inline void jent_get_nstime(uint64_t *out)
 +{
-+	struct jitterentropy_rng_priv *priv = dev_get_priv(dev);
-+	int ret;
++	// get_ticks() does not necessarily return a timestamp with nanosecond
++	// resolution, but all Jitterentropy needs is the highest resolution,
++	// monotonic timer counter we have anyway.
++	*out = get_ticks();
++}
 +
-+	unsigned int jent_flags = JENT_DISABLE_INTERNAL_TIMER |
-+				  JENT_FORCE_FIPS | JENT_NTG1;
++static inline void jent_memset_secure(void *s, size_t n)
++{
++	memset(s, 0, n);
++	__asm__ __volatile__("" : : "r"(s) : "memory");
++}
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_1))
-+		jent_flags |= JENT_MAX_MEMSIZE_1kB;
++static inline void *jent_zalloc(size_t len)
++{
++	void *p = malloc(len);
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_2))
-+		jent_flags |= JENT_MAX_MEMSIZE_2kB;
++	if (p)
++		jent_memset_secure(p, len);
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_4))
-+		jent_flags |= JENT_MAX_MEMSIZE_4kB;
++	return p;
++}
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_8))
-+		jent_flags |= JENT_MAX_MEMSIZE_8kB;
++static inline void jent_zfree(void *ptr, size_t len)
++{
++	if (!ptr)
++		return;
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_16))
-+		jent_flags |= JENT_MAX_MEMSIZE_16kB;
++	jent_memset_secure(ptr, len);
++	free(ptr);
++}
 +
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_32))
-+		jent_flags |= JENT_MAX_MEMSIZE_32kB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_64))
-+		jent_flags |= JENT_MAX_MEMSIZE_64kB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_128))
-+		jent_flags |= JENT_MAX_MEMSIZE_128kB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_256))
-+		jent_flags |= JENT_MAX_MEMSIZE_256kB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_512))
-+		jent_flags |= JENT_MAX_MEMSIZE_512kB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_1024))
-+		jent_flags |= JENT_MAX_MEMSIZE_1MB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_8192))
-+		jent_flags |= JENT_MAX_MEMSIZE_8MB;
-+
-+	if (CONFIG_IS_ENABLED(RNG_JITTERENTROPY_MEMSIZE_65536))
-+		jent_flags |= JENT_MAX_MEMSIZE_64MB;
-+
-+	ret = jent_entropy_init_ex(CONFIG_RNG_JITTERENTROPY_OSR, jent_flags);
-+	if (ret) {
-+		dev_err(dev, "Jitterentropy initialization failed: %d\n", ret);
-+		return -EIO;
-+	}
-+
-+	priv->collector = jent_entropy_collector_alloc(
-+		CONFIG_RNG_JITTERENTROPY_OSR, jent_flags);
-+	if (!priv->collector) {
-+		dev_err(dev, "Jitterentropy collector allocation failed\n");
-+		return -ENOMEM;
-+	}
-+
++static inline int jent_fips_enabled(void)
++{
++	// Let U-Boot control FIPS compliance mode.
 +	return 0;
 +}
 +
-+static int jitterentropy_rng_read(struct udevice *dev, void *data, size_t len)
++static inline long jent_ncpu(void)
 +{
-+	struct jitterentropy_rng_priv *priv = dev_get_priv(dev);
-+	ssize_t ret;
++	// U-Boot disables the fallback to an internal timer thread.
++	return 1;
++}
 +
-+	if (!data || !priv->collector)
-+		return -EINVAL;
-+
-+	ret = jent_read_entropy_safe(&priv->collector, data, len);
-+	if (ret < 0 || (size_t)ret != len) {
-+		dev_err(dev, "Jitterentropy read failed: %zd\n", ret);
-+		return -EIO;
-+	}
-+
++static inline uint32_t jent_cache_size_roundup(int all_caches)
++{
++	// U-Boot always passes a memory size flag, so the logic for figuring it out
++	// based on the output of this function is unused.
++	(void)all_caches;
 +	return 0;
 +}
 +
-+static int jitterentropy_rng_remove(struct udevice *dev)
++static inline void jent_yield(void)
 +{
-+	struct jitterentropy_rng_priv *priv = dev_get_priv(dev);
-+
-+	jent_entropy_collector_free(priv->collector);
-+	priv->collector = NULL;
-+
-+	return 0;
++	// U-Boot disables the fallback to an internal timer thread, so this function
++	// is unused.
 +}
 +
-+static const struct dm_rng_ops jitterentropy_rng_ops = {
-+	.read = jitterentropy_rng_read,
-+};
++static inline uint64_t rol64(uint64_t x, int n)
++{
++	return ((x << (n & (64 - 1))) | (x >> ((64 - n) & (64 - 1))));
++}
 +
-+U_BOOT_DRIVER(jitterentropy_rng) = {
-+	.name = DRIVER_NAME,
-+	.id = UCLASS_RNG,
-+	.ops = &jitterentropy_rng_ops,
-+	.probe = jitterentropy_rng_probe,
-+	.remove = jitterentropy_rng_remove,
-+	.priv_auto = sizeof(struct jitterentropy_rng_priv),
-+};
-+
-+U_BOOT_DRVINFO(cpu_jitterentropy_rng) = {
-+	.name = DRIVER_NAME,
-+};
++#endif /* _JITTERENTROPY_BASE_USER_H */
 -- 
 2.55.0
 
