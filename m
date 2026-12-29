@@ -1,156 +1,131 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01C9D606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E5B606A31F
 	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 14:25:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=bac21rUM;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LM104/aZ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=suGIzamq;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BTl7BgQW
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id D2DC780D5E;
-	Tue, 29 Dec 2026 14:25:37 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5EC186072C;
+	Tue, 29 Dec 2026 14:25:38 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id ccK4jo2YxrlA; Tue, 29 Dec 2026 14:25:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 181CA80D4F
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554337;
-	b=dnh6oIsNDu64CN7kHtadsqXlvCBAlAvP6O2P54sqXMzcajdud+XrzZ3liMa++l5ej9Yh
-	 HXZlCYbi+8NxoKFeJ49IbLcR7/4Aa2gxEGGSc/O7FwTLPj1SpzMWVmfAL3VM1KZ5rBcr1
-	 uizWYD0ZtC0iC99Vw5CDZpHMU4QVxgQKvOA8vzLNUDwcz/U/PT9tE/Yknoyq/w/LIzRBh
-	 E9/YSfDei32Di9Eu6JhtNwRNM+AIwiYycFv9WRcAkeV8yDYRQAvRn3caDMFdNzaAA/i6i
-	 o0y26nCd5tz3fCkZzY3obZjij51M6ux6ljhOQIRPTvsH6yaSMVXJL0qI7EiX32DRmDw==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 8vybX7zfeasM; Tue, 29 Dec 2026 14:25:35 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5D4BB60728
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554335;
+	b=CeELbgJJel1uI1O1PfpCBpeJugMArCyiIPbjv3xPcUv59DFDFGTC8EmEJaeRAyUUthtn
+	 enlPaAANHpLjPT0ZdAF7vK9vnh+I7CMkrltTBq5qYbYC2ZvlXEqNp2kqJmskdWYPpX9HU
+	 hlDXOi+96+RuyMdmRIZwA/izq7k9c7DYg+v9wLTBlJkDRf1uj9Gds+UusEtnAy9yVzhT1
+	 N2jfc4FqvOlnqgxaMiT+4mdV6/hVyBgd2JvULvfm058E1nx9/abYd6R5hMbuorAKoyUlk
+	 4+Yx4FCJmPrM27/pL6VwAV0xK3Ybc7pAuOK2W8R8z3GO+M89w6fN/+4TABqG2EPAWcQ==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798554337;
+	c=relaxed/relaxed; t=1798554335;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=ULUJcZ4XAowNYRAFWhbyqEFD8zB8E+NtUWwC0wlZy7Y=;
-	b=Oik4l8CCZxUQAN39COJBAD1M2soH8mNHQpUU5sl8oT0mOjQVmNVsYGS7FkNpmCHStolH
-	 DyXGfbU9iy1i7ytOmflTxOkrcMd6nvl2XPNeCpgnxxwOJHmtDIlPCLR1LKYhjBevsEhsL
-	 J9+Gvrizqeve3p46jwETgdetaGSOheMgkus2iQfdZ8jRAoPIVfD5zqk6y+fDh4UAdixAG
-	 cL91qJzslCQtOgfokpbf9CH9dJC0+hQBP4xKyXhlv8pyUccXd6UOzcHDQ+Uyn2Esdq99C
-	 OTgn+js8IRddXKobpiItVEZBWkMlW5ODWNi0EO1iK5jxR5zNiPXIeFfqb+2PWqmKzaA==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:Subject:
+	 Mime-Version:Content-Type:Content-Transfer-Encoding:Date:X-Priority:
+	 Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid:
+	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
+	b=dEEcCsNAHsD9xdSufm3Tc4ZSCDPi8TV0zHfsojDy3/ePF/j+6+OM5tmDbVhMuEgFXdRz
+	 g0v7rVn9B+1OfDc0XDlMRRT0dbUfmFkcdOW34zsxdH8Yf6LHkJryp/Z4F34FBWVg2w+vV
+	 Qh7AppkuHd6ocS9wj3A4LrV+wVuzZGgyESIGRiCYXtz2iXxUSuMqzYMIkwb/n676Cskwn
+	 WWaZt2vETt2QQttUoA5z/dWm/UzkJOlSKnIvbaamRTo49IRfpheT77CIAykxvkmnSJt9F
+	 dhp+bA5TZa4eq6ZAibxugGvgeFaPj7ADpYjEwbk85LW3rskHclbc5U0aysYcfeLXmXg==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798554337;
-	bh=ULUJcZ4XAowNYRAFWhbyqEFD8zB8E+NtUWwC0wlZy7Y=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=bac21rUMkaugCUXFjxUIS3hX3kYIzbX1w7GOmeBl47vomz+R1KDnRcNn7fVn4FSYm
-	 TJIH3BkmMUB2mVQGFZmt7NKTi9eT8K7CHUQ2OZmC+19ehxPTly9dh7vvFptQnapq1D
-	 cnrbC+R0kqLrypSOsO22e1MKNCS+5r2CUtezAC5+iQ277/tKogVULK+jaGLd/slnvX
-	 zpl7oBn3LqtdF8cBT92ayIxbz97zoVx4YakNojtB3m1JVE4aWq98mID1GUQjO2XL67
-	 dqvbfoLDVRmKR48fMrTgTVIWjcIz7m3pLVIqrh5NR5okMA0lfpfn3CBUVfQQ9EE2Py
-	 Ng3//IpClgzTA==
+	d=lists.u-boot-project.org; s=default; t=1798554335;
+	bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
+	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=suGIzamq3bcWrGPHVhHV/k9PNZf+AEFlV+O4RjEqo2Q1AxKOIQw2Oz21WzQIkIxA/
+	 ELf5aCscyYJb+YMNmV2y9NJif1JykX/xiMkQ4fbkDqM97RPiakgxcVuFt+JucIs2Qg
+	 8RrWl/BtffdbbPwM11AMK+77DaCywHc0CSsAyYHoLlxgachCLvcte2GlcYTrg6PMmm
+	 QQMogNiTjPuRd7VkQRR30+NYmR96kCUV0vKdAKGuyoQsoJ3zrRkM8B343VdNCuYUHV
+	 G0+oUwRmDFODAFdKLL+rDYTFygueEgP0bDh23O+U67zNEKuwKKCVjmG0fL7Ga/6mKJ
+	 zvo0eGoMQJgVA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 181CA80D4F;
-	Tue, 29 Dec 2026 14:25:37 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 1C70C43
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:15:22 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 5D4BB60728;
+	Tue, 29 Dec 2026 14:25:35 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 10AF7D3
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:26 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 0DCFC4030A
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:15:22 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id EA92440087
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:25 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id G39CXy5B6opl for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 12:15:21 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1192640305
-Authentication-Results: smtp4.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:30::8"
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=2a00:1450:4864:30::8;
- helo=mail-wr2-x08.google.com; envelope-from=alex092lap@gmail.com;
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id UTlsushUesQo for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 11:48:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 8D7A44006F
+Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=162.62.57.64
+X-Greylist: delayed 486 seconds by postgrey-1.37 at util1.osuosl.org;
+ Tue, 29 Dec 2026 11:48:21 UTC
+Authentication-Results: smtp2.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256
+ header.s=s201512 header.b=BTl7BgQW
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=162.62.57.64;
+ helo=out162-62-57-64.mail.qq.com; envelope-from=murlors@foxmail.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=LM104/aZ
-Received: from mail-wr2-x08.google.com (mail-wr2-x08.google.com
- [IPv6:2a00:1450:4864:30::8])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 1192640305
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:15:20 +0000 (UTC)
-Received: by mail-wr2-x08.google.com with SMTP id
- ffacd0b85a97d-4a4afca056bso516390f8f.0
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 04:15:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798546519; x=1799151319;
- darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:from:to:cc:subject:date
- :message-id:reply-to:content-type;
- bh=ULUJcZ4XAowNYRAFWhbyqEFD8zB8E+NtUWwC0wlZy7Y=;
- b=LM104/aZ29/wuz0uFG1vygI+cMg1WzZbv61XbITo5NBUzG/inqar2UfevnY4gWC1K+
- 8jx8PTOkjsgMDRGpUQidPuKbgMKcnSVs3lsuDY2n/GFB/QjpPa00FVtvsPngQByZ9m3L
- 2vYyOc+/nDIKxHiQIVB52VWs/uwxbCFrzj8n773c7aaP4hSKPATGBhofq43sJZywxMky
- GlsjCat41ySD9rieyhFjq6vkYlViIjl8ajdB9ZlxZBs1c7UHwBIPQdTPDxykrWdKp8jU
- zz+H92WUGXDzr2WbwtpcMc0B66SKfCExDO9UgdXr0KCwg+Kiu0dB3rGlQ3rR5/UXeehB
- ua3g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798546519; x=1799151319;
- h=content-transfer-encoding:mime-version:references:in-reply-to
- :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
- :to:cc:subject:date:message-id:reply-to:content-type;
- bh=ULUJcZ4XAowNYRAFWhbyqEFD8zB8E+NtUWwC0wlZy7Y=;
- b=kkW79By7LuOuWofUPxHEVm6LvyktpG2UoWni+Lc0Q1ZQpaGwj3zICnVFI0meUvdmTl
- j3HpOQU5RDydNK8pw1FYxvoPaJNbepvHcvacRAktsQER9eiJ8mg2Ekm97/Ox6DDJIvqy
- ZPY9QYgp/EMAe5YAwbfQcaiIVSzi5xLayAls8nO/XSyZm9TxpMXO1tKa/GDUsjir+XaP
- haU13MjOJIBqzKLpvLz2dmbhpmPzG2FpECxsFzBODsQYYxoWAIIj96SPvmH6wp6RYDH5
- 9Tn0WtLNt/DgVc0xZTZ8c9s+CQjspwOpoP4wmT3udzD11YnP8/KYpktJeVH/ScxdyxzA
- JDsQ==
-X-Forwarded-Encrypted: i=1;
- AL+hErHEAJ+7SwBJMAI03KaskOrlHUqXmdvqVKgdA5gH1oNZn/y/Mti7pisqRon8ienKsmO7wYrPfYc=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uG7AYVX3gZ+pq69oOhJXXvucid2fQ8lMp2LVS4alymIHAcQ8xbv
- yE0UsZmLxgwXqIauaYSEkDyNz9KZo0RsXPBVUx6t0XGAYaMEonn0UDjJ
-X-Gm-Gg: AZFdTZfJT/GdYMhL+VboKebMzL4ktozmgHsV98mZNXaQH8UmM31h2gEZ6XSaLbeAwzW
- K4yDOiv07taVsEjNUDpTdLKql1/SLeX5ntIkM+V8s4mqWz0hVcgVdQeq0iMfsfjHNvCXEN+JOvT
- 1eOYiheK5bBbx00jsAyAkdamRKrNoQBI+bnOu6/3ekyyn0GuYrtMZ8X3qu4dgDy+OGIA7awmE6P
- aYg3Vomb2jlP3nRtDod9m73uykpik3eYYOyoC/JVByNKN2iANdOUITWXFfOQOTJWzdWv6v6hLhl
- 3bfNMfAErLKTR7WZwR9DFbbapMcpUWfpKBCjEQqhm2DWKMq3qFRdQGzni8UYmroUiF0A1+mqBo6
- /C5Rfv/2P0Ph+UJZY3dDKvN7wlYRy6qduWtQSNWsWKZvYdw1xLe8TyAOCVLuGqU8xtFGhnyn88R
- zUe8m+DCxNvpIVKuW43grQtkukLxbzJ3Zy3v/WaBcJzSrYvIdpDUPTH5Zfm0n7gGjTr+a6g8WTK
- Rn1/QKcQvsi+SEPO6JD94OkWc+Ho8NQsXgupvAJV15PwWfzb+GX6xPTWWCpqIDrn/uoauq5ctFy
- YwOR5A3qVSVvJcNKPsBrL5me1NeTBBcdp/lcKeBNdna5/YeWHBAOTIDF1/JSMBnKPaZQnlWjQ/c
- 7fva2fBtwkA1nybnDq7vbliVuyOth3u/J
-X-Received: by 2002:a5d:5f48:0:b0:4f1:6f40:9604 with SMTP id
- ffacd0b85a97d-4f16f4096edmr6681029f8f.8.1798546518489; 
- Tue, 29 Dec 2026 04:15:18 -0800 (PST)
-Received: from lenovo-5-pro ([188.25.171.11]) by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f135d086desm43693802f8f.32.2026.12.29.04.15.16
- (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 04:15:18 -0800 (PST)
-From: Alexander Grec <alex092lap@gmail.com>
-To: alastair@d-silva.org
-Cc: trini@konsulko.com, andre.przywara@arm.com, daniel@makrotopia.org,
- peng.fan@nxp.com, neil.armstrong@linaro.org, dlan@gentoo.org,
- dlan@kernel.org, enzo.adriano.code@gmail.com, junhui.liu@pigmoral.tech,
- hdegoede@redhat.com, ilias.apalodimas@linaro.org, jh80.chung@samsung.com,
- lukma@nabladev.com, tanmay.kathpalia@altera.com,
- linux-sunxi@lists.linux.dev, u-boot@lists.u-boot-project.org
-Subject: Re: [PATCH 19/26] sunxi: dram: a733: Add Allwinner A733 LPDDR5 DRAM
- driver
-Date: Tue, 29 Dec 2026 14:15:15 +0200
-Message-ID: <20261229121515.1322604-1-alex092lap@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261113023236.569054-20-alastair@d-silva.org>
-References: <20261113023236.569054-20-alastair@d-silva.org>
+Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com
+ [162.62.57.64])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8D7A44006F
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+ s=s201512; t=1798544896;
+ bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
+ h=From:To:Cc:Subject:Date;
+ b=BTl7BgQW+5qGGbusjwSdwb3sMBEeNnzD8wEQ4Ow1rIBi6ZjRVi2j+Qxq1AiHbQWCq
+ VrQgduaryqoTbCStzkm7PL5rK1Gz/3Tzz7MlHLPBiZB0KFHUkuwoPpdgdzhYVZIDVN
+ 2+nmRG9Phm7mJ7H9PH3nfTD2vI2vPxBsK5IbwfVE=
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-XMAILINFO: MzJb22FmC4KUpGbZlJxNkNEDjvWjjYR32CUM+RhF+lbPMR0V8CwI/aKMCQI0Qt
+ KfwCFCQ7ZAE+1VwCow8NjwIrniZJHSQyYOUARSWLaxtuASG8UMb4OcBv/2/c50IDs0EilmDnJuPVp
+ daV7TEGIuIi6Qo0VVjoefRuX40ooIf9UX70zC4zHiMVX2lizECEOycqCTEBxPUG4lO0zGsfmXUL5j
+ URSDcF0UsHdbNsn9c/9XyuZobiwPx0BH7vC9DOXuX0NLrIGLVkyMqHYJLPZ7PJQgBaA9hxv8lYKxb
+ KTBRT1HRrn6+daubwjHAmloyvzbc0GqFTryZemsQRi98J4cuYMgX/MdeStqss6HT3gpHcF9fFQz9o
+ AZA2fqZUxi3VSMis8I+xw44/vURg9p/8iNXpubN8KSSXTGQDg/tXnJTRZTGLyA/IaoT5kkPoxd6IL
+ JcAmoH+uEECEsfhYzMpY+9c/SBQ0JVA7DGH2kkiI6NOCPNNKywKhPGQNA9b3G9BJwsz6/vPz1mfkt
+ Vh+lFG63CeqqYXlmaIWey5fBSExP0I1V5qeO9bLmQ/panzaXJ9VGVKrGHpLG46C4LHHyez6A5sHYE
+ Wh3ttvT7shNIeqlhpLZMUVDDSNk3I43Gb1fUGkj2awGwOlMLdyeaHZb96iVeGF/VMkqsFUv0+lgL7
+ kDBAn8DU1FpB7o9e9R8PmEb9Y6tJ8hd47pBz4kpoWv83KNX/8Q+A9x4I/Vh4s9dIt8OH53LPtjdpC
+ /eE5Lsw9ZQzi6M1VTu6YgjwL+NoWGs5f/ykqh1Sw5oouXlRIF/RG+iZmDUOgMTeWI0FAT2U0v81ML
+ Y6ex41tQ1r/Yq18JK0DHS/tHMjMD8caM5DvXGetgWEC6jB+9uyyWRTmhR0UrLDPOAgpD4LpLcTGEW
+ daQmQXCQGPTi+TuOKJTsL3ADjCL04ysfapPVMMhWLIDRlD8CV3b6E6mJMYyQ0XgD09IcQck21/8NB
+ 6Q0TWAhfKyMk5wbnwmJ5cnIgj4easNzmZNPO+tmsvSkkUkdUn+3GhpFYn3XEdP4qmiJazO+0DS3kv
+ Y+IyWtDZUYE8hnG5N6n4HkYcymj/6qNxvMgVc
+From: "=?utf-8?B?TXVybG9ycw==?=" <murlors@foxmail.com>
+To: "=?utf-8?B?dS1ib290?=" <u-boot@lists.u-boot-project.org>
+Cc: "=?utf-8?B?dS1ib290?=" <u-boot@0leil.net>,
+ "=?utf-8?B?am9uYXM=?=" <jonas@kwiboo.se>,
+ "=?utf-8?B?a2V2ZXIueWFuZw==?=" <kever.yang@rock-chips.com>,
+ "=?utf-8?B?Y3lt?=" <cym@rock-chips.com>
+Subject: [BUG] ram: rk3399: pctl_start() writes to the stack instead of GRF
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Tue, 29 Dec 2026 14:24:57 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="----=_NextPart_6B339A4D_9423FFE0_3414CEC0"
+Content-Transfer-Encoding: 8Bit
+Date: Tue, 29 Dec 2026 19:32:29 +0800
+X-Priority: 3
+Message-ID: <tencent_B3C5B98C4C92DECBE03D0D6CBC8D1202540A@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+X-QQ-mid: xmsezc52-0t1798543949te9w6csux
+X-Mailman-Approved-At: Tue, 29 Dec 2026 14:24:56 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -160,56 +135,281 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alastair,
+This is a multi-part message in MIME format.
 
-Good news first: your RAM training works on my 8 GB Orange Pi 4 Pro. I
-booted the SPL over FEL, with a few local changes, and all 8 GB passed a
-full write/read test with no errors.
+------=_NextPart_6B339A4D_9423FFE0_3414CEC0
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-I ran into a few things on the way:
+SGkgUXVlbnRpbiwgYWxsLA0KDQoNCkluIGRyaXZlcnMvcmFtL3JvY2tjaGlwL3NkcmFtX3Jr
+MzM5OS5jLCBwY3RsX3N0YXJ0KCkgcGFzc2VzIHRoZQ0KYWRkcmVzc2VzIG9mIHR3byBsb2Nh
+bCBwb2ludGVyIHZhcmlhYmxlcyB0byB3cml0ZWwoKS4gVGhlIGhlbHBlcg0KZ2V0X2RkcmMw
+X2NvbigpIGFscmVhZHkgcmV0dXJucyB0aGUgYWRkcmVzcyBvZiB0aGUgY29ycmVzcG9uZGlu
+Zw0KR1JGIHJlZ2lzdGVyLg0KDQoNCiZuYnNwOyAmbmJzcDsgdTMyICpkZHJjMF9jb25fMCA9
+IGdldF9kZHJjMF9jb24oZHJhbSwgMCk7DQombmJzcDsgJm5ic3A7IC4uLg0KJm5ic3A7ICZu
+YnNwOyB1MzIgKmRkcmMxX2Nvbl8wID0gZ2V0X2RkcmMwX2NvbihkcmFtLCAxKTsNCiZuYnNw
+OyAmbmJzcDsgLi4uDQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2Rk
+cmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODEyICovDQombmJzcDsgJm5ic3A7IHdyaXRl
+bCgweDAxMDAwMTAwLCAmYW1wO2RkcmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODI5ICov
+DQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2RkcmMxX2Nvbl8wKTsg
+Jm5ic3A7IC8qIGxpbmUgODUwICovDQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMTAw
+LCAmYW1wO2RkcmMxX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODY2ICovDQoNCg0KTGluZSBu
+dW1iZXJzIHJlZmVyIHRvIG1haW4gYXQgYWY5ODY2MGQ1OTY0LiBUaGUgc2FtZSBjb2RlIGlz
+IGluDQp2MjAyNS4xMC4NCg0KDQpJbiBteSBkb3duc3RyZWFtIHYyMDI1LjEwIEFBcmNoNjQg
+VFBMIGJ1aWxkLCBHQ0MgMTQuMy4wIGlubGluZWQNCnBjdGxfc3RhcnQoKSBpbnRvIHJrMzM5
+OV9kbWNfcHJvYmUoKSBhbmQgZW1pdHRlZCBmb3VyIHN0b3JlcyB0byB0aGUNCnN0YWNrLiBJ
+IHZlcmlmaWVkIHRoYXQgdGhlc2UgaW5zdHJ1Y3Rpb25zIG1hdGNoIHRoZSBieXRlcyByZWFk
+IGJhY2sNCmZyb20gdGhlIGJvYXJkJ3MgZU1NQy4NCg0KDQombmJzcDsgJm5ic3A7IEFkZHJl
+c3MgJm5ic3A7ICZuYnNwOyAmbmJzcDsgSW5zdHJ1Y3Rpb24gJm5ic3A7ICZuYnNwOyAmbmJz
+cDsgJm5ic3A7ICZuYnNwOyBWYWx1ZSBpbiB3MA0KJm5ic3A7ICZuYnNwOyBmZjhjYTM4MCAm
+bmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgw
+MTAwMDAwMA0KJm5ic3A7ICZuYnNwOyBmZjhjYTNiMCAmbmJzcDsgJm5ic3A7ICZuYnNwO3N0
+ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgwMTAwMDEwMA0KJm5ic3A7ICZuYnNw
+OyBmZjhjYTQyNCAmbmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTY4XSAmbmJz
+cDsgJm5ic3A7MHgwMTAwMDAwMA0KJm5ic3A7ICZuYnNwOyBmZjhjYTQ1OCAmbmJzcDsgJm5i
+c3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTY4XSAmbmJzcDsgJm5ic3A7MHgwMTAwMDEwMA0K
+DQoNCk5vbmUgb2YgdGhlc2UgZm91ciB3cml0ZXMgcmVhY2hlcyBHUkZfRERSQzBfQ09OMCAo
+MHhmZjc3ZTM4MCkgb3INCkdSRl9ERFJDMV9DT04wICgweGZmNzdlMzg4KS4NCg0KDQpUaGlz
+IGxvb2tzIGxpa2UgYSBwb3J0aW5nIGVycm9yLiBSb2NrY2hpcCdzIGRvd25zdHJlYW0gaW1w
+bGVtZW50YXRpb24NCihyb2NrY2hpcC1saW51eC91LWJvb3QgY29tbWl0IDhiMzZlYzlmZWJh
+Mykgd3JvdGUgZGlyZWN0bHkgdG8NCiZhbXA7ZHJhbS0mZ3Q7Z3JmLSZndDtkZHJjMF9jb24w
+IGFuZCAmYW1wO2RyYW0tJmd0O2dyZi0mZ3Q7ZGRyYzFfY29uMC4gTWFpbmxpbmUgY29tbWl0
+DQphMGFlYmU4Mzk4NDEgaW50cm9kdWNlZCBnZXRfZGRyYzBfY29uKCkgYnV0IGtlcHQgdGhl
+ICcmYW1wOycgaW4gd3JpdGVsKCkuDQpDb21taXQgNDEwZDc4NjNiYzk2IGNvcnJlY3RlZCB0
+aGUgY2hhbm5lbCAxIGFkZHJlc3MgcmV0dXJuZWQgYnkgdGhlDQpoZWxwZXIuIFRoZSBuZXh0
+IGNvbW1pdCwgMGNhY2MyNzU2OWYzLCBjYXJyaWVkIHRoZSBleHRyYSAnJmFtcDsnIG92ZXIg
+dG8NCmFsbCBmb3VyIGNhbGwgc2l0ZXMuDQoNCg0KVGhlIFJLMzM5OSBUUk0gKHYxLjQsIFBh
+cnQgMSwgcHAuIDM5My0zOTYpIGlkZW50aWZpZXMgYml0IDggb2YNCkdSRl9ERFJDezAsMX1f
+Q09OMCBhcyBkZHJ7MCwxfV9pZV9wb2xhcml0eSwgd2l0aCBiaXQgMjQgYXMgaXRzIHdyaXRl
+DQplbmFibGUuIFJvY2tjaGlwJ3MgY29kZSBjbGVhcnMgYml0IDggYmVmb3JlIHdyaXRpbmcg
+UEhZX0RMTF9SU1RfRU4NCmFuZCBwb2xsaW5nIGRlbmFsaV9jdGxbMjAzXSwgdGhlbiBzZXRz
+IGl0IGFnYWluIG9uY2UgdGhlIGNvbnRyb2xsZXINCmlzIHJlYWR5Lg0KDQoNCkkgZm91bmQg
+dGhpcyB3aGlsZSBpbnZlc3RpZ2F0aW5nIExpbnV4ICJCYWQgcGFnZSBtYXAiIGVycm9ycyBv
+biBhDQpGaW5lMzM5OSAoUkszMzk5LCA0IEdpQiBMUEREUjQgYXQgODAwIE1IeiwgbmF0aXZl
+IFUtQm9vdCBUUEwpLiBUaGUNCjIzIHJlcG9ydHMgc3Bhbm5lZCBzZXZlcmFsIHByb2Nlc3Nl
+cyBhbmQgMjIgZGlzdGluY3QgcGFnZSBmcmFtZQ0KbnVtYmVycyAoUEZOcykuIEluIDEzIG9m
+IHRoZSAyMyByZXBvcnRzLCB0aGUgbG93IHNpeCBiaXRzIG9mIHRoZSBQRk4NCndlcmUgaWRl
+bnRpY2FsIChQRk4gJSA2NCA9PSA2MikuIFRoYXQgcGF0dGVybiBsZWQgbWUgdG8gcmV2aWV3
+IEREUg0KaW5pdGlhbGl6YXRpb24uDQoNCg0KSSBoYXZlbid0IHRlc3RlZCBhIGZpeCBvbiBo
+YXJkd2FyZSBvciBlc3RhYmxpc2hlZCBhbnkgbGluayBiZXR3ZWVuDQp0aGUgbWlzc2luZyB3
+cml0ZXMgYW5kIHRoZSBMaW51eCBlcnJvcnMuDQoNCg0KR2l2ZW4gaG93IGxvbmcgdGhpcyBj
+b2RlIGhhcyBiZWVuIGluIHVzZSwgd291bGQgeW91IHJlY29tbWVuZA0KZHJvcHBpbmcgdGhl
+IGV4dHJhICcmYW1wOycgYXQgYWxsIGZvdXIgc2l0ZXM/IEFyZSB0aGVyZSBhbnkgY2F2ZWF0
+cyB0bw0KcmVzdG9yaW5nIHRoaXMgc2VxdWVuY2Ugb24gRERSMywgTFBERFIzIG9yIExQRERS
+NCBib2FyZHM/DQoNCg0KSWYgeW91IGFncmVlIHRoaXMgaXMgdGhlIHJpZ2h0IGZpeCwgSSBj
+YW4gdGVzdCBpdCBvbiBteSBSSzMzOTkNCmJvYXJkIGFuZCBzZW5kIGEgcGF0Y2ggdG8gdGhl
+IGxpc3QuDQoNCg0KQmVzdCByZWdhcmRzLA0KTXVybG9ycw==
 
-- The size comes out as 10 GB. My board has x8 dies, so MR8 has one byte
-  per die: I get 0x5450 on rank 0 and 0x5050 on rank 1. mctl_read_mr()
-  only uses the upper byte. Taking the smaller of the two gives the
-  right 8 GB.
+------=_NextPart_6B339A4D_9423FFE0_3414CEC0
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-- Sometimes the SPL hangs before it prints anything. The boot ROM leaves
-  interrupts on, and if USB has one pending, the core never gets into
-  WFI and the RMR reset doesn't happen. With a short delay before the
-  switch it hung 3 out of 3 times. After clearing ICC_IGRPEN1 right
-  after it's stashed in boot0.h, 5 out of 5 were fine. The A523 uses the
-  same code, so it might have this too, but I can't test that.
+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9u
+dC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+
+SGkgUXVlbnRpbiwgYWxsLDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUt
+c3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
+KTsgbGluZS1oZWlnaHQ6IDEuNTsiPjxiciAgLz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
+bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5JbiBkcml2ZXJzL3JhbS9yb2Nr
+Y2hpcC9zZHJhbV9yazMzOTkuYywgcGN0bF9zdGFydCgpIHBhc3NlcyB0aGU8L2Rpdj48ZGl2
+IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
+emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5hZGRy
+ZXNzZXMgb2YgdHdvIGxvY2FsIHBvaW50ZXIgdmFyaWFibGVzIHRvIHdyaXRlbCgpLiBUaGUg
+aGVscGVyPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5
+c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhl
+aWdodDogMS41OyI+Z2V0X2RkcmMwX2NvbigpIGFscmVhZHkgcmV0dXJucyB0aGUgYWRkcmVz
+cyBvZiB0aGUgY29ycmVzcG9uZGluZzwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAt
+YXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigw
+LCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPkdSRiByZWdpc3Rlci48L2Rpdj48ZGl2IHN0
+eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6
+IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIgIC8+
+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11
+aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDog
+MS41OyI+Jm5ic3A7ICZuYnNwOyB1MzIgKmRkcmMwX2Nvbl8wID0gZ2V0X2RkcmMwX2Nvbihk
+cmFtLCAwKTs8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwg
+c3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUt
+aGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IC4uLjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQt
+ZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29s
+b3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgdTMy
+ICpkZHJjMV9jb25fMCA9IGdldF9kZHJjMF9jb24oZHJhbSwgMSk7PC9kaXY+PGRpdiBzdHls
+ZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAx
+NHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZu
+YnNwOyAuLi48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwg
+c3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUt
+aGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2Rk
+cmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODEyICovPC9kaXY+PGRpdiBzdHlsZT0iZm9u
+dC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBj
+b2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZuYnNwOyB3
+cml0ZWwoMHgwMTAwMDEwMCwgJmFtcDtkZHJjMF9jb25fMCk7ICZuYnNwOyAvKiBsaW5lIDgy
+OSAqLzwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0
+ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWln
+aHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgd3JpdGVsKDB4MDEwMDAwMDAsICZhbXA7ZGRyYzFf
+Y29uXzApOyAmbmJzcDsgLyogbGluZSA4NTAgKi88L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
+bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IHdyaXRl
+bCgweDAxMDAwMTAwLCAmYW1wO2RkcmMxX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODY2ICov
+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11
+aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDog
+MS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lz
+dGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsg
+bGluZS1oZWlnaHQ6IDEuNTsiPkxpbmUgbnVtYmVycyByZWZlciB0byBtYWluIGF0IGFmOTg2
+NjBkNTk2NC4gVGhlIHNhbWUgY29kZSBpcyBpbjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFt
+aWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6
+IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPnYyMDI1LjEwLjwvZGl2PjxkaXYg
+c3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6
+ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPjxiciAg
+Lz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVt
+LXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0
+OiAxLjU7Ij5JbiBteSBkb3duc3RyZWFtIHYyMDI1LjEwIEFBcmNoNjQgVFBMIGJ1aWxkLCBH
+Q0MgMTQuMy4wIGlubGluZWQ8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxl
+LXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwg
+MCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5wY3RsX3N0YXJ0KCkgaW50byByazMzOTlfZG1jX3By
+b2JlKCkgYW5kIGVtaXR0ZWQgZm91ciBzdG9yZXMgdG8gdGhlPC9kaXY+PGRpdiBzdHlsZT0i
+Zm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4
+OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+c3RhY2suIEkgdmVy
+aWZpZWQgdGhhdCB0aGVzZSBpbnN0cnVjdGlvbnMgbWF0Y2ggdGhlIGJ5dGVzIHJlYWQgYmFj
+azwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0t
+dWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6
+IDEuNTsiPmZyb20gdGhlIGJvYXJkJ3MgZU1NQy48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
+bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIgIC8+PC9kaXY+PGRpdiBz
+dHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXpl
+OiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7
+ICZuYnNwOyBBZGRyZXNzICZuYnNwOyAmbmJzcDsgJm5ic3A7IEluc3RydWN0aW9uICZuYnNw
+OyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgVmFsdWUgaW4gdzA8L2Rpdj48ZGl2IHN0
+eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6
+IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJzcDsg
+Jm5ic3A7IGZmOGNhMzgwICZuYnNwOyAmbmJzcDsgJm5ic3A7c3RyIHcwLCBbc3AsICMxNjBd
+ICZuYnNwOyAmbmJzcDsweDAxMDAwMDAwPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6
+IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdi
+KDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZuYnNwOyBmZjhjYTNiMCAm
+bmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgw
+MTAwMDEwMDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBz
+eXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1o
+ZWlnaHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgZmY4Y2E0MjQgJm5ic3A7ICZuYnNwOyAmbmJz
+cDtzdHIgdzAsIFtzcCwgIzE2OF0gJm5ic3A7ICZuYnNwOzB4MDEwMDAwMDA8L2Rpdj48ZGl2
+IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
+emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJz
+cDsgJm5ic3A7IGZmOGNhNDU4ICZuYnNwOyAmbmJzcDsgJm5ic3A7c3RyIHcwLCBbc3AsICMx
+NjhdICZuYnNwOyAmbmJzcDsweDAxMDAwMTAwPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
+bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
+cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5
+bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTog
+MTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPk5vbmUgb2Yg
+dGhlc2UgZm91ciB3cml0ZXMgcmVhY2hlcyBHUkZfRERSQzBfQ09OMCAoMHhmZjc3ZTM4MCkg
+b3I8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVt
+LXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0
+OiAxLjU7Ij5HUkZfRERSQzFfQ09OMCAoMHhmZjc3ZTM4OCkuPC9kaXY+PGRpdiBzdHlsZT0i
+Zm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4
+OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2
+PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZv
+bnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsi
+PlRoaXMgbG9va3MgbGlrZSBhIHBvcnRpbmcgZXJyb3IuIFJvY2tjaGlwJ3MgZG93bnN0cmVh
+bSBpbXBsZW1lbnRhdGlvbjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUt
+c3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
+KTsgbGluZS1oZWlnaHQ6IDEuNTsiPihyb2NrY2hpcC1saW51eC91LWJvb3QgY29tbWl0IDhi
+MzZlYzlmZWJhMykgd3JvdGUgZGlyZWN0bHkgdG88L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
+bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mYW1wO2RyYW0tJmd0O2dyZi0m
+Z3Q7ZGRyYzBfY29uMCBhbmQgJmFtcDtkcmFtLSZndDtncmYtJmd0O2RkcmMxX2NvbjAuIE1h
+aW5saW5lIGNvbW1pdDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lz
+dGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsg
+bGluZS1oZWlnaHQ6IDEuNTsiPmEwYWViZTgzOTg0MSBpbnRyb2R1Y2VkIGdldF9kZHJjMF9j
+b24oKSBidXQga2VwdCB0aGUgJyZhbXA7JyBpbiB3cml0ZWwoKS48L2Rpdj48ZGl2IHN0eWxl
+PSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0
+cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5Db21taXQgNDEw
+ZDc4NjNiYzk2IGNvcnJlY3RlZCB0aGUgY2hhbm5lbCAxIGFkZHJlc3MgcmV0dXJuZWQgYnkg
+dGhlPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
+bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
+dDogMS41OyI+aGVscGVyLiBUaGUgbmV4dCBjb21taXQsIDBjYWNjMjc1NjlmMywgY2Fycmll
+ZCB0aGUgZXh0cmEgJyZhbXA7JyBvdmVyIHRvPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
+bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
+cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+YWxsIGZvdXIgY2FsbCBzaXRlcy48
+L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
+OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
+LjU7Ij48YnIgIC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0
+ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBs
+aW5lLWhlaWdodDogMS41OyI+VGhlIFJLMzM5OSBUUk0gKHYxLjQsIFBhcnQgMSwgcHAuIDM5
+My0zOTYpIGlkZW50aWZpZXMgYml0IDggb2Y8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWls
+eTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiBy
+Z2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5HUkZfRERSQ3swLDF9X0NPTjAgYXMg
+ZGRyezAsMX1faWVfcG9sYXJpdHksIHdpdGggYml0IDI0IGFzIGl0cyB3cml0ZTwvZGl2Pjxk
+aXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQt
+c2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPmVu
+YWJsZS4gUm9ja2NoaXAncyBjb2RlIGNsZWFycyBiaXQgOCBiZWZvcmUgd3JpdGluZyBQSFlf
+RExMX1JTVF9FTjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVt
+LCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGlu
+ZS1oZWlnaHQ6IDEuNTsiPmFuZCBwb2xsaW5nIGRlbmFsaV9jdGxbMjAzXSwgdGhlbiBzZXRz
+IGl0IGFnYWluIG9uY2UgdGhlIGNvbnRyb2xsZXI8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
+bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
+OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5pcyByZWFkeS48L2Rpdj48ZGl2
+IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
+emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIg
+IC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
+bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
+dDogMS41OyI+SSBmb3VuZCB0aGlzIHdoaWxlIGludmVzdGlnYXRpbmcgTGludXggIkJhZCBw
+YWdlIG1hcCIgZXJyb3JzIG9uIGE8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFw
+cGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwg
+MCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5GaW5lMzM5OSAoUkszMzk5LCA0IEdpQiBMUERE
+UjQgYXQgODAwIE1IeiwgbmF0aXZlIFUtQm9vdCBUUEwpLiBUaGU8L2Rpdj48ZGl2IHN0eWxl
+PSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0
+cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4yMyByZXBvcnRz
+IHNwYW5uZWQgc2V2ZXJhbCBwcm9jZXNzZXMgYW5kIDIyIGRpc3RpbmN0IHBhZ2UgZnJhbWU8
+L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
+OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
+LjU7Ij5udW1iZXJzIChQRk5zKS4gSW4gMTMgb2YgdGhlIDIzIHJlcG9ydHMsIHRoZSBsb3cg
+c2l4IGJpdHMgb2YgdGhlIFBGTjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBw
+bGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAw
+LCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPndlcmUgaWRlbnRpY2FsIChQRk4gJSA2NCA9PSA2
+MikuIFRoYXQgcGF0dGVybiBsZWQgbWUgdG8gcmV2aWV3IEREUjwvZGl2PjxkaXYgc3R5bGU9
+ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRw
+eDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPmluaXRpYWxpemF0
+aW9uLjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0
+ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWln
+aHQ6IDEuNTsiPjxiciAgLz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxl
+LXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwg
+MCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5JIGhhdmVuJ3QgdGVzdGVkIGEgZml4IG9uIGhhcmR3
+YXJlIG9yIGVzdGFibGlzaGVkIGFueSBsaW5rIGJldHdlZW48L2Rpdj48ZGl2IHN0eWxlPSJm
+b250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7
+IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij50aGUgbWlzc2luZyB3
+cml0ZXMgYW5kIHRoZSBMaW51eCBlcnJvcnMuPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
+bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
+cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5
+bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTog
+MTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPkdpdmVuIGhv
+dyBsb25nIHRoaXMgY29kZSBoYXMgYmVlbiBpbiB1c2UsIHdvdWxkIHlvdSByZWNvbW1lbmQ8
+L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
+OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
+LjU7Ij5kcm9wcGluZyB0aGUgZXh0cmEgJyZhbXA7JyBhdCBhbGwgZm91ciBzaXRlcz8gQXJl
+IHRoZXJlIGFueSBjYXZlYXRzIHRvPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1h
+cHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAs
+IDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+cmVzdG9yaW5nIHRoaXMgc2VxdWVuY2Ugb24g
+RERSMywgTFBERFIzIG9yIExQRERSNCBib2FyZHM/PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1m
+YW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xv
+cjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYg
+c3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6
+ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPklmIHlv
+dSBhZ3JlZSB0aGlzIGlzIHRoZSByaWdodCBmaXgsIEkgY2FuIHRlc3QgaXQgb24gbXkgUksz
+Mzk5PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
+bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
+dDogMS41OyI+Ym9hcmQgYW5kIHNlbmQgYSBwYXRjaCB0byB0aGUgbGlzdC48L2Rpdj48ZGl2
+IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
+emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIg
+IC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
+bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
+dDogMS41OyI+QmVzdCByZWdhcmRzLDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAt
+YXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigw
+LCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPk11cmxvcnM8L2Rpdj4=
 
-- Some of the RAM settings look like they're for another board. boot0
-  uses these on mine:
+------=_NextPart_6B339A4D_9423FFE0_3414CEC0--
 
-    0a13001c = 1f1f0808, 0a130004 = 3f18 (one more row bit)
-    MR11 = 1b, MR14/15 = 1d, MR17 = 86/ae
-    byte 0x1c of the message block = 0f
-    ca_vref_rank0/1 = 33/37
-
-  and a few timings are one clock longer. I used the boot0 values and
-  didn't try yours, but with one row bit less I'd expect half of the RAM
-  to be an alias.
-
-- boot0 turns on VDDQ (DCDC6) last, after DCDC7 and ELDO1. The SPL does
-  it first, and it carries on with the RAM if the PMIC setup fails.
-
-- sun60i_a733_dmc_clock_setup() writes PRCM 0x310/0x314. boot0 doesn't
-  touch those, and training works fine without it.
-
-What size and which RAM chips does your board have? If it's x16 dies,
-the settings probably need to depend on that.
-
-I can send patches for any of these if that helps.
-
-Thanks,
-Alexander
