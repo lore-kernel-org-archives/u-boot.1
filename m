@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AFA606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 22:39:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0197606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 22:39:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=NG03CY8t;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=xlrYde+/
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=YAUYBW4X;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=YvOJW0YM
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 020EF606DC;
-	Tue, 29 Dec 2026 22:39:41 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 1DCF7405D2;
+	Tue, 29 Dec 2026 22:39:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AML-aMX_uzKA; Tue, 29 Dec 2026 22:39:41 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 03487606CC
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798583981;
-	b=DB0N89SZAvf8YxBFLNgqyJM6tGmWbrOlC/RaTDheBN1f1qhS5hiYBXo1VCoIL37AVF+b
-	 k5kG2MIXg+c62zBXb2CYh635w71l3r4XEKwkeYYAZbM/ktftf1zH+xuH26qR5Y6qWSPLk
-	 lK1yirfB1gZoAER3v0hwQflvg7txd9oylRRgAwNvihHTVwx7SUu2i/7BKD/qFRXHqrsH3
-	 3CU+xz7STmODLAoFunoCD3wxZcXFHR6auOCpp8oEUxGKZkf2uWhLser5g6kTgHCk0fTU/
-	 rgUzmSh3TKmhndtfyag85UqQSVPKFIvCPgq5dCLH4dRHMRqs6Dv8GQtSqrKHuCVZb4Q==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id xwpOUwiUamNe; Tue, 29 Dec 2026 22:39:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 34AFD405CF
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798583983;
+	b=oPr8dAWObNtZzx3PveBH0wHMsYT2HPngXbLkrU7AyhCKMoo0aayWg49CrTPddPFrOSBa
+	 RnEuGPEqDT60ZwJEXjAAy2tlm48qSMXjQAFm59l5unOD9DGmO6nfFgIcvCHRAazWB+De2
+	 EqlMEbailsu/zwHRTH05P1GMIZi767y6s29VrN4DE2m8VI9jFak7S2TGkIuNR7mnBitsh
+	 RpIkrEkUTTB+gbNWsl1gJVd/XlhXfKi1uYOFKO9s7joMYyvzmpk9kz3nJ5xfUV4Xc5b+k
+	 w45fP8je08oj6W4ThkwSv5uunGvQRObXCM5+e5QtOagkaaEoy6uI89tYjv7kC+OGC3A==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798583981;
+	c=relaxed/relaxed; t=1798583983;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,113 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Errors-To;
-	bh=B9Wo8lloRsGSTs5N93UxuWeLNxBf0X85bPQ8Q1LnnNc=;
-	b=Fd3EZo20OHVlV1YVdBnReDkQfSWYWznj314MaTgzjIvUh0/xUcbkuaEh+DQy88DWXR4t
-	 qvZflqRMx3oOn4Omc3ftwLymCltTG3X54MslLywL99YvadA5nkjXhrLLVSYfxP6CNaVYG
-	 Y1NTOpmZqp/Z8VmxUel0KmpI1wQwvSW6pD4kFshfWT92XLTAf0z4IVmUIgpBmPNhw1q/7
-	 5yfIt+xmMr/NMKlhxpsHE0/DICvrrhUgoMk+m2pX7+T3sLGMWYfU11/Bcsfs8n/gI61nM
-	 oCDvnCgIiZslat7vm7JMovZJY8ECx7XQ7qxhfjjDT6RuyusEUjJE6x/PskXkzv4mqIQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=C1xZs2bLaUuxHXys2hvMAEK3dktvnB85Xaa3MEzalis=;
+	b=bnAvWKUzkTHYfFrC5+sc8bLJkG4ec72w2T9ILys+uCfNWp/Ybau2e1shlsXime2VFTD1
+	 25C8rOuJ0x1SGGqBN953NoPBKiEtlTTGzhiZbXdXJNkbe+2WFu59xXKcYHe5fDq7f2nVh
+	 KmFjfT+xD51wIXmZIE7xjJWYdqQY/KocqtVHdAJ6/qddcZFHbKuigIwrJPZwChONe+i6Z
+	 AiFc3SSo019+LrSQ5jjfVoBg5+EE8hSfxERZYwnDJ1+yOl/xUYsvSnMtdIoyAgqyOzvn6
+	 RmvZnj8M33D/m5vlKqY9ifxyeF0U4STUV1a97coyR3vGQYAaJvb1Nbi9tmpTJsBnIKQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798583981;
-	bh=B9Wo8lloRsGSTs5N93UxuWeLNxBf0X85bPQ8Q1LnnNc=;
+	d=lists.u-boot-project.org; s=default; t=1798583983;
+	bh=C1xZs2bLaUuxHXys2hvMAEK3dktvnB85Xaa3MEzalis=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=NG03CY8tY0yVdEU37xrhZSiCWwryIhLb4/SbA71Hu8RPn5uejWDoEIb6jqvMjhPBI
-	 FyUE6ViF7q8TDKtZojcKWTJqq0CDAjP2hE+kTiJzktimjL0rB+/gEndKgWgjNA+/Sy
-	 19DixQ19Aaw6kzO32kKzPahDDtOR3CmlyD1dvzA/Evwxe10sie66gKOhnkTshQE/kt
-	 ZBbBXzV1FnewHdq7TFPnxH127P+cHbysgy6Ry6d6hs6iRYmR7e4b6Oksw2lvSK+p8I
-	 jW9vC31XNCMSsW54QeT+SroBG25UpnVb1Iao5TMOszc7JGOkjN5OfxPv/sEL0zpdNI
-	 HqezCRjJiVYSw==
+	b=YAUYBW4XZ/Yx+v0rADLtiGdigGAWWmWcV0Wp2AebZs464P/GgrBE8zy8qMU6JMzls
+	 LIrS3an5ETxnAh00eyT1enaSPUhsYxBCIgtR4Fy7i4CeL/qK6frrIaLm9DJEr3wKJp
+	 dDgfV1DByJH9bmd+VzmuwnY5+DA+ojLhVe6gdGqiWfuuYd2aH9qxeJdaljsG2F9Znd
+	 PWcK53/SmGunUsxJnF9ZOwBw/StJZW6hcxLrsjqb6qRu5Q7LDkxewU8PSN/ZVEAM+9
+	 t7Gczx/vII7yFZo/m20v9hBaLnV3z4a1V2EnFuT8bMn9tnmVWIlSXCRgBWA5np7P0y
+	 l473U17YBt6PA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 03487606CC;
-	Tue, 29 Dec 2026 22:39:41 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id BB8103E9
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 34AFD405CF;
+	Tue, 29 Dec 2026 22:39:43 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
+ by lists1.osuosl.org (Postfix) with ESMTP id 65E13760
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:40 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id AD5E780A84
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:37 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 4BD6740127
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id OdZ1Wb-EG70k for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 22:39:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org EAE5D80882
-Authentication-Results: smtp1.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::1030"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 35yHAppUpt2p for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 22:39:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 8E53540087
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::102c"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1030; helo=mail-pj1-x1030.google.com;
+ client-ip=2607:f8b0:4864:20::102c; helo=mail-pj1-x102c.google.com;
  envelope-from=william@wkennington.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=wkennington.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=wkennington.com header.i=@wkennington.com
- header.a=rsa-sha256 header.s=google header.b=xlrYde+/
-Received: from mail-pj1-x1030.google.com (mail-pj1-x1030.google.com
- [IPv6:2607:f8b0:4864:20::1030])
- by smtp1.osuosl.org (Postfix) with ESMTPS id EAE5D80882
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:36 +0000 (UTC)
-Received: by mail-pj1-x1030.google.com with SMTP id
- 98e67ed59e1d1-3bb719a2acdso4107385a91.1
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 14:39:36 -0800 (PST)
+Authentication-Results: smtp2.osuosl.org;
+ dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com
+ header.a=rsa-sha256 header.s=google header.b=YvOJW0YM
+Received: from mail-pj1-x102c.google.com (mail-pj1-x102c.google.com
+ [IPv6:2607:f8b0:4864:20::102c])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 8E53540087
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 22:39:38 +0000 (UTC)
+Received: by mail-pj1-x102c.google.com with SMTP id
+ 98e67ed59e1d1-3bbdb234b1fso2745364a91.3
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 14:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=wkennington.com; s=google; t=1798583976; x=1799188776;
+ d=wkennington.com; s=google; t=1798583978; x=1799188778;
  darn=lists.u-boot-project.org; 
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=B9Wo8lloRsGSTs5N93UxuWeLNxBf0X85bPQ8Q1LnnNc=;
- b=xlrYde+//+KAONj6PCZ8GCumt8qMe0Ydj3j+VJY4LoR3xVl6jBU/lQ3VyYalmoP6hX
- hlKcWjvD0Cx60qaFeh8IfTgtuBCYyGawIfAb41KnpzXwrKmCdz9QAUGT2aPFfEO+pIcF
- NoInAnEr4eFSW59mXMb+13EX/gZHL2/nhBTkrVLWoh/9Af84el5lgt+K8WLJq7wKUoMx
- I43Isg0cP5NJDkeBTBedEKrOmhYJiMNSCtferTFszHbIM8yuBuvkWScNvzba4vW7eftC
- 9+1825RglmlinDndywCLENpjJqtgRZgyEYgtcasmCxDM3OFVfrS40/bk2LA6qXhqR/R6
- C9aA==
+ bh=C1xZs2bLaUuxHXys2hvMAEK3dktvnB85Xaa3MEzalis=;
+ b=YvOJW0YM3r4sV6gkUg5/Zk80CyL4YrM6uciJgAFpCmB6Uwm5P+ii4MCdN1iIToqqY7
+ G+kbsAbGFk1NPtqzc1V2NPgLtJ8bNOuA0GopeCsLiz1de88ZgBsIrHKQ7o+amkEa/5Fs
+ 92HUM0xv9j6jtgd67e8rCfmZtQjHf3CllJTIqDMQyFNeki0pha4dqXxYuFm8EHrWXiCJ
+ 4ZYsQLWJaquEpbt9zFggRstg0qTf4diFdd99eHtuHsL0SXm98C+8Lml6phrGFYRs6cWL
+ 6kHznPzxae9UL6OysQn2W2lD4p1w7D1XoCqZNZA48oKo0I7UOGwg9dHdtpWm+msmRKgA
+ in0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798583976; x=1799188776;
+ d=1e100.net; s=20260707; t=1798583978; x=1799188778;
  h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
  :content-type:mime-version:subject:date:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=B9Wo8lloRsGSTs5N93UxuWeLNxBf0X85bPQ8Q1LnnNc=;
- b=eXCXGozTGlXVjpisFViYuc5U9WD+p9GHqJ9HiCuRFVn6MAnAkZUJ0lVlLWzPvY7D7e
- 9C7URrF+Um/pOn6oRjVKzVdkIS+9nxVIQgiMJ59lqWTZlna3Zm9AiBrRm5CKsWhHXmBD
- wHOpAM7aznTYzRvqvVZS41bg5yCOX0fCrOxJiNcSFEHsE4aY5LsKn5rjYkoeRatYB6uG
- mcyk4ny0BanHWojeysZTcZPpc71NpWuaMG969IA1Z5mh/T00yvOBVRBr1ewJG1QOsBo4
- y2qIDT0/cJTUiXYOn2msZGfvGXvL18hczlp2+hr+fd7jGZzdPDEZVqMZ5TnKJJYrUbnM
- 0BQQ==
-X-Gm-Message-State: AB4q+uHZLoBJyPLsmiyJgnAvBmi++z7I/QO24TJhCMYRk7Z7sbXxW1mt
- ARyFrtha8Iwoug1M86qxWsCd2djHp2vGLJ9MYBC1Yrgy019ZgE8Thq0Os+erQbvYHfU=
-X-Gm-Gg: AZFdTZfXgMMLUEG7o/OQGXnWcejMGRLTOwkikmLbkoclsIhInf5JBJvspkibz1uiHe8
- 122Kn3I3ASs6qDxC+5YpGQJEf4Gof9FKlltL3AbTUEefIBsMpmtS9lOZUjODi1xhFzOyR3LinjT
- NUW+KQWeGuEY1I0+ShlYPQ56//jQj7JxHa3uy8Tq4M2IDmbB0JH1I3PIMuorrMSE10NjQ9Yb3o+
- 8fNTqsmQlSNapxJbzleRexczaiDNruWWJiuzyzskR2noaKe9GwgV8KTkf1oQwFW4rZ0+t+6L55X
- WeJXk9Fy8iRWMMS6i2UJoGqH63cEc665Ce0dwxOFMIKQjfPjrlOs1IcH8+5mt6TS/X1WkAS8YdM
- DMeye3aFSkC/CXXURMkdkESW1MGD34RyGDxVt9VlommNI+O/EDW/sb1wWEj5Y2+yyyzLbReKCvb
- hXmdvTB2vPOHUIYH6M/ZY4E69z71PVwYRQFr7dkXhRe3noj2jNhXBYFhkxXSN8qhM1YEW3dPdgM
- 4xYIE3cOTC3gXGZjEWPbEGkYEbhmAG38amDTUAmcf0sEtpxz46DNEjiQMtyUFMa/PYBTqnjrvDv
- mPjle8E2GL+epQi1n7mGvCCemQxLrHSupQdXx9TDyHmu0BReIoTmqs0lHYpk38bdBA+buF7qkCz
- FGAYkZqRAzaRrsbe9MylCQ4upiDLfxvzDPYTlCCOXkAHSEvNrvCoA
-X-Received: by 2002:a17:90a:d888:b0:3bc:8da:925a with SMTP id
- 98e67ed59e1d1-3bc08daac49mr14817616a91.12.1798583975744; 
- Tue, 29 Dec 2026 14:39:35 -0800 (PST)
+ bh=C1xZs2bLaUuxHXys2hvMAEK3dktvnB85Xaa3MEzalis=;
+ b=kBywUkYWylMyhonwRpwov5+eTa8RlqVZHwF/fKSOQ+VGgvHnCIIiDAR+I5lC2aXmKn
+ zem1kzGMfGOELz3cJ518RKFF7mlTsUYHmgXuSWwckVIZSSD/kQDWp/fqOrfH5eVr5Olo
+ YOeoJ1jMkKNpcUXtWZfOXcc7iua3rVxNT1o3QVyptBP63ut8GEW/kSVGDKa9gqqV4C/h
+ 6oyFfuZeiMII1rHfw+UmPtjAg8USfiqgpRfGclmgF5gfvPqXRd2j4c3fbyBIgQQDosWt
+ UpoQfUxxU4Oyh/d8G3QLt4Zd0QVHYmok53I7XC7dZsoGWUuAjDeFieHut2541RoBoVMo
+ Ua7w==
+X-Gm-Message-State: AB4q+uHcW/CS+1LgMA7ZhFhWZHaVtETV6/tbI2tfiPb1x97AnROZFZCA
+ b07dNDlya11dltPglOXRDBGquWXNiaBIDu9SF1yfHLfuimz6JiKXTqg6MQcy9W0ka2w=
+X-Gm-Gg: AZFdTZfmpjxvAZ4lHcj/eA8aHkzS+OdxIA5Ziz5JaAIm2ckrCCbYVazYSoq5h0n///T
+ t/zxhyNPnJOIFQjMuyBaFnyGPKNXvA55h0Jh/TONss8AE2wjX5Pq+8T6CVwXC8vnq9zZF185MYK
+ 6Fx68tWBVBgBh9Sc5wLJuW/UbXeH23P2ouKc3YWWt1xAD/QSBLj0G6HCiE0f+ENL2Xy2LTTPx6j
+ Pll0TeUIOtShoL230uOhlfyOBkHM8UE+it9XA3lxGmo/xuxVud2o/koszY5KAGJ3GByPi+EMeK4
+ uwOFQRoXiJKYvwcIEaDjBnrlso7HwS/Z0CylysxeyNWFH7WzyypyJoaF/Is1DPz6S72qVjt23xZ
+ pBf7R4+M2lMrhWxro+LZBXgduTV9nF/GH7CkR0i38sNAXFL8E7kum0eycvPAwgbD0bZxCmM7g/n
+ H8uxF7PpvvDgz60u0ChdDHEu+bQFfGeJCB24jxaOHsWL28VAbNjiWA8p7qGL06hNybth/mj4Skd
+ sG9a/kxVduYbWl8pnD8qcbncoNsJeJRvc0Fka5BFbk4NQislxHwu13u0O3I8K6mawbSihbmy0xS
+ GsMZdyHmen4PTLhEOFspU9zGK9IO11oSPe0ta66ZFfVLEC6WyNQ389tW2zj85eNJoKaczrgMaj5
+ 1A2x0nYcmgxTeNMuDUvuI+VL7WNVGL68=
+X-Received: by 2002:a17:90b:4483:b0:3bb:7cba:a462 with SMTP id
+ 98e67ed59e1d1-3bbbaf8e32amr17647663a91.6.1798583978228; 
+ Tue, 29 Dec 2026 14:39:38 -0800 (PST)
 Received: from wak.svl.corp.google.com ([2a00:79e0:2ed2:c:635a:5287:b279:38c8])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bba3ab9bf0sm26725569a91.2.2026.12.29.14.39.34
+ 98e67ed59e1d1-3bba3ab9bf0sm26725569a91.2.2026.12.29.14.39.35
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 14:39:35 -0800 (PST)
+ Tue, 29 Dec 2026 14:39:37 -0800 (PST)
 From: "William A. Kennington III" <william@wkennington.com>
-Date: Tue, 29 Dec 2026 14:39:31 -0800
-Subject: [PATCH RFC next 01/10] net: eth-uclass: add eth_halt_udev()
+Date: Tue, 29 Dec 2026 14:39:32 -0800
+Subject: [PATCH RFC next 02/10] net: sandbox: allow tests to control
+ start()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261229-bootstd-dhcp6-v1-1-14ff35b30222@wkennington.com>
+Message-Id: <20261229-bootstd-dhcp6-v1-2-14ff35b30222@wkennington.com>
 References: <20261229-bootstd-dhcp6-v1-0-14ff35b30222@wkennington.com>
 In-Reply-To: <20261229-bootstd-dhcp6-v1-0-14ff35b30222@wkennington.com>
 To: u-boot@lists.u-boot-project.org
@@ -171,160 +172,104 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-eth_start_udev() starts a given Ethernet device without changing the
-current device or ethact, but eth_halt() only acts on the current
-device and skips work while another eth_init() or eth_halt() is active.
-Callers that bring up several ports concurrently with uthreads need to
-stop a specific device without touching ethact.
-
-Add eth_halt_udev() to stop a single active, running device without
-touching eth_get_dev() or ethact, and call it from eth_halt().
-
-Add dm_test_eth_halt_udev in test/dm/eth.c.
+Add sandbox_eth_set_start_handler() so tests can hook the sandbox
+Ethernet driver's start() operation to test re-entrancy, failed link
+starts, slow starts, and concurrent port probing.
 
 Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
- include/net-common.h | 11 +++++++++++
- net/eth-uclass.c     | 30 ++++++++++++++++++------------
- test/dm/eth.c        | 46 ++++++++++++++++++++++++++++++++++++++++++++++
- 3 files changed, 75 insertions(+), 12 deletions(-)
+ arch/sandbox/include/asm/eth.h | 18 ++++++++++++++++++
+ drivers/net/sandbox.c          | 17 +++++++++++++++++
+ 2 files changed, 35 insertions(+)
 
-diff --git a/include/net-common.h b/include/net-common.h
-index 684c1c01ddc..427e23a8e44 100644
---- a/include/net-common.h
-+++ b/include/net-common.h
-@@ -225,6 +225,17 @@ int usb_ether_init(void);
+diff --git a/arch/sandbox/include/asm/eth.h b/arch/sandbox/include/asm/eth.h
+index a23b2924fde..af76d44583e 100644
+--- a/arch/sandbox/include/asm/eth.h
++++ b/arch/sandbox/include/asm/eth.h
+@@ -61,6 +61,14 @@ int sandbox_eth_recv_arp_req(struct udevice *dev);
+  */
+ int sandbox_eth_recv_ping_req(struct udevice *dev);
  
- int eth_init(void);			/* Initialize the device */
- int eth_start_udev(struct udevice *dev); /* ->start() if not already running */
-+
 +/**
-+ * eth_halt_udev() - Stop an Ethernet device, if it is running
++ * A start handler
 + *
-+ * This is the counterpart of eth_start_udev(). Unlike eth_halt() it does not
-+ * depend on which device is the current one, so it can be used to stop a
-+ * device while another one is in use.
-+ *
-+ * @dev: Ethernet device to stop
++ * dev - device being started
++ * Return: 0 on success, negative error code on failure
 + */
-+void eth_halt_udev(struct udevice *dev);
- int eth_send(void *packet, int length);	   /* Send a packet */
- #if defined(CONFIG_API) || defined(CONFIG_EFI_LOADER)
- int eth_receive(void *packet, int length); /* Receive a packet*/
-diff --git a/net/eth-uclass.c b/net/eth-uclass.c
-index 18efbfeda71..2df24f5a51a 100644
---- a/net/eth-uclass.c
-+++ b/net/eth-uclass.c
-@@ -371,10 +371,25 @@ end:
- 	return ret;
- }
- 
-+void eth_halt_udev(struct udevice *dev)
-+{
-+	struct eth_device_priv *priv;
-+
-+	if (!dev || !device_active(dev))
-+		return;
-+
-+	priv = dev_get_uclass_priv(dev);
-+	if (!priv || !priv->running)
-+		return;
-+
-+	eth_get_ops(dev)->stop(dev);
-+	priv->state = ETH_STATE_PASSIVE;
-+	priv->running = false;
-+}
-+
- void eth_halt(void)
- {
- 	struct udevice *current;
--	struct eth_device_priv *priv;
- 
- 	if (in_init_halt)
- 		return;
-@@ -382,18 +397,9 @@ void eth_halt(void)
- 	in_init_halt = true;
- 
- 	current = eth_get_dev();
--	if (!current)
--		goto end;
--
--	priv = dev_get_uclass_priv(current);
--	if (!priv || !priv->running)
--		goto end;
--
--	eth_get_ops(current)->stop(current);
--	priv->state = ETH_STATE_PASSIVE;
--	priv->running = false;
-+	if (current)
-+		eth_halt_udev(current);
- 
--end:
- 	in_init_halt = false;
- }
- 
-diff --git a/test/dm/eth.c b/test/dm/eth.c
-index 6159475d2f0..11cec6019f6 100644
---- a/test/dm/eth.c
-+++ b/test/dm/eth.c
-@@ -234,6 +234,52 @@ static int dm_test_eth_prime(struct unit_test_state *uts)
- }
- DM_TEST(dm_test_eth_prime, UTF_SCAN_FDT);
- 
-+/* Check that a device can be stopped without it being the current one */
-+static int dm_test_eth_halt_udev(struct unit_test_state *uts)
-+{
-+	struct eth_sandbox_priv *priv0, *priv1;
-+	struct udevice *dev0, *dev1;
-+
-+	ut_assertok(uclass_get_device(UCLASS_ETH, 0, &dev0));
-+	ut_assertok(uclass_get_device(UCLASS_ETH, 1, &dev1));
-+	priv0 = dev_get_priv(dev0);
-+	priv1 = dev_get_priv(dev1);
-+
-+	eth_set_dev(dev0);
-+	ut_assertok(eth_start_udev(dev0));
-+	ut_assertok(eth_start_udev(dev1));
-+	ut_assert(eth_is_active(dev0));
-+	ut_assert(eth_is_active(dev1));
-+	priv0->stop_count = 0;
-+	priv1->stop_count = 0;
-+
-+	/* Only the device asked for is stopped */
-+	eth_halt_udev(dev1);
-+	ut_asserteq(0, priv0->stop_count);
-+	ut_asserteq(1, priv1->stop_count);
-+	ut_assert(eth_is_active(dev0));
-+	ut_assert(!eth_is_active(dev1));
-+	ut_asserteq_ptr(dev0, eth_get_dev());
-+
-+	/* Stopping it again does nothing */
-+	eth_halt_udev(dev1);
-+	ut_asserteq(1, priv1->stop_count);
-+
-+	/* It can be started again */
-+	ut_assertok(eth_start_udev(dev1));
-+	ut_assert(eth_is_active(dev1));
-+	eth_halt_udev(dev1);
-+	ut_asserteq(2, priv1->stop_count);
-+
-+	/* eth_halt() still stops the current device */
-+	eth_halt();
-+	ut_asserteq(1, priv0->stop_count);
-+	ut_assert(!eth_is_active(dev0));
-+
-+	return 0;
-+}
-+DM_TEST(dm_test_eth_halt_udev, UTF_SCAN_FDT);
++typedef int sandbox_eth_start_hand_f(struct udevice *dev);
 +
  /**
-  * This test case is trying to test the following scenario:
-  *	- All ethernet devices are not probed
+  * A packet handler
+  *
+@@ -93,6 +101,7 @@ typedef void sandbox_eth_free_pkt_hand_f(struct udevice *dev, int len);
+  * start_count - number of calls to the driver's start operation
+  * stop_count - number of calls to the driver's stop operation
+  * restart_wrap - inject an Ethernet rotation wrap on start
++ * start_handler - function to run when starting the device
+  * tx_handler - function to generate responses to sent packets
+  * free_pkt_handler - function called after releasing a received packet
+  * priv - a pointer to some structure a test may want to keep track of
+@@ -109,11 +118,20 @@ struct eth_sandbox_priv {
+ 	unsigned int start_count;
+ 	unsigned int stop_count;
+ 	bool restart_wrap;
++	sandbox_eth_start_hand_f *start_handler;
+ 	sandbox_eth_tx_hand_f *tx_handler;
+ 	sandbox_eth_free_pkt_hand_f *free_pkt_handler;
+ 	void *priv;
+ };
+ 
++/*
++ * Set start handler
++ *
++ * handler - The func ptr to call on start. If NULL, start succeeds immediately
++ */
++void sandbox_eth_set_start_handler(int index,
++				   sandbox_eth_start_hand_f *handler);
++
+ /*
+  * Set packet handler
+  *
+diff --git a/drivers/net/sandbox.c b/drivers/net/sandbox.c
+index f64683c64ef..84b5fc0ac1b 100644
+--- a/drivers/net/sandbox.c
++++ b/drivers/net/sandbox.c
+@@ -374,6 +374,21 @@ void sandbox_eth_set_tx_handler(int index, sandbox_eth_tx_hand_f *handler)
+ 		priv->tx_handler = sb_default_handler;
+ }
+ 
++void sandbox_eth_set_start_handler(int index,
++				   sandbox_eth_start_hand_f *handler)
++{
++	struct eth_sandbox_priv *priv;
++	struct udevice *dev;
++	int ret;
++
++	ret = uclass_get_device(UCLASS_ETH, index, &dev);
++	if (ret)
++		return;
++
++	priv = dev_get_priv(dev);
++	priv->start_handler = handler;
++}
++
+ void sandbox_eth_set_free_pkt_handler(int index,
+ 				      sandbox_eth_free_pkt_hand_f *handler)
+ {
+@@ -423,6 +438,8 @@ static int sb_eth_start(struct udevice *dev)
+ 		priv->recv_packet_buffer[i] = net_rx_packets[i];
+ 		priv->recv_packet_length[i] = 0;
+ 	}
++	if (priv->start_handler)
++		return priv->start_handler(dev);
+ 
+ 	return 0;
+ }
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
