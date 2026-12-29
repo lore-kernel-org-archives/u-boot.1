@@ -1,141 +1,144 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C957606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 14:25:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7038606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 14:25:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=nKBnQFXu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nHZOPpOe
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=IGP+BGcF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HE4cwmGV
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id E70D480D87;
-	Tue, 29 Dec 2026 14:25:17 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id A444E6072A;
+	Tue, 29 Dec 2026 14:25:19 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 9FYYoU7YqkZb; Tue, 29 Dec 2026 14:25:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5FDC380D7A
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554316;
-	b=nqit+jqwDAS7irE1XNJGL/4Qr6rcQ8WY6+H1DzQvHAzEd7AzvRoTubkB3FrbTHzJ0ur4
-	 fInW8hE3cbHYnMwrtgM+0g/fkKIDsQt9u36yXUO6hKQ7STVrd4hA7ULAgZD7odV36UhZ0
-	 2jfI8yD5NvFpcQQS7jNhhKkZJTCZwDOsiHqCfWxwqwWkQJDkMlo6E94GO0E/I5DICT5Lh
-	 k8vPmbbG5eIjlaVya4MQtD1RLiXO0gdN94bmkXtkQ1kjLISpVUNRTuM7T3ouof/9Rig2b
-	 q8mr/iw5FMEdIR1Yqe5kWEDQ092vG32mr+9oTc3ayyXdHZhv0FF6YF4S1CD/AwrXJlA==
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id o7x9TDJoME-u; Tue, 29 Dec 2026 14:25:19 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org E21E56071A
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554319;
+	b=ZBZs5sLfiwXsBgzyBRSmY9c8inxjaR22+0pJfgIisQamDwMaIqpumtjH12Jr2hDJVgUY
+	 0oYyNBsrEog/SGfETgg0pZL4CORAmLkm8ywx9+dpT7tWBqmDDU5xk5CEq4LfxcpjAIPyG
+	 GSF/qcO3TrA8ifvaDqfWufRwzSkPGYAMRDJKKQvpVv2HxaCIeeIFTrm5FbubTEf//v2Uh
+	 Wlg8c8b9PUUR+/T5OQixq4o0Q3p3cSmi72YKYZqWr1nO9LC0umWClpxJfLd8+s0unpCAI
+	 1F8e/Uh6ntdEmgSyAaJAPVNp8+uFcjghVg9gt63Hq82eDVDual7eqp93CPViOtRTSEA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798554316;
+	c=relaxed/relaxed; t=1798554319;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:
 	 X-Google-Original-From:Received:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:X-Mailman-Approved-At:
-	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
-	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=oxeQnMvdNBGGZTP2gKlB/7y88ocVO/yy173oE0pVRyc=;
-	b=dU7M7NAyUmBHg4vJTnXaQKo9Wm4hmVN8dl7H4HtfyIPhZCtIY4kolmYSd82mmhTI57pX
-	 y87o0N7slRlSBdhsMWTTJrC/ktdCpduGA7P7cDyPNq5MRYCJhW9BPzLLvax2hDXWelTEP
-	 +vLXTny+qNb9rWlGsN9mVSUhG6OdOwG/zhVkimC3y7lfq1ZE/T6PrbPXi2OQgTU7MiVEk
-	 QOJ3OG2/fI1hbMvi1vjp89eWtHQ/uuqAcuFzEKtbsyhFGnkeTzkHsLp/MOdXyjEOLjRVV
-	 1hgm9E4MztI3aXxem/3jg3yycgFOHPc/pjmVVfUfWfVdOed4gQ1w7eJwv/y9DDCF/EQ==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=CNYa+1Ltl8z98r4NrDBQB/2EZRlhM+6KqT+6Jfm8udQ=;
+	b=Gy3CDB/HvZu2Rljtsytmfwo2o5wR4ULGG2igs/H5gJuoBYMMmXwxpiT84qXHOh7RPYej
+	 sVT/01hfJlhPJ/jQZLEy2jgiQt2PDcXm6L9UIpzAFpHYytKuAleysmezHWLFC5kqxNxGa
+	 rL74SGlU1picg3zSf5nl81Y5edguPNp67AMJ1hbhD5xi10XVRzXNUToUH6RbSPcZ6s7NY
+	 ytp2BNbSea2jSdz5uNnaV4L3CNBa0trgibH+CD05jxuQUqYA14vd5lrPN08ueF3LcUYUn
+	 PsK+wpGn3idBG221CPs1sqYZWaZ7+onmX95l9S3IdYMETMwLCaPls94tJR81c5oEuvQ==
+ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798554316;
-	bh=oxeQnMvdNBGGZTP2gKlB/7y88ocVO/yy173oE0pVRyc=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=nKBnQFXuGqvqRUsUj7zkPUo2uWnUaMVmowPDK2AuCFboaVIYaXnUwCEFhV/uNKGw7
-	 GzD9aOUx205Xn97rjRC7CJMTNp6oW1lydXK2VCUoo6dsQHB+6y4rwsdIf6oDcXWhDP
-	 IT6iWtGwBv/1d3aYIxPoqEKBdD2RSElOJbCKvR/6FF2oKXy5KesZ/cKnUbVKrmls3h
-	 /BVGEwFXlRdB+EFu70Xck1ULRzKJTNGSpvGbtJIZVjVtPBjR9ske8HcXl7iWGAUjdZ
-	 P/ghIvQBe2FlE0NnSB+6OXU+3k7f/tEaAK9veoW2q02v/wCvyjlXYkX3Q0YG7NyAh3
-	 PNaymiudnOH1Q==
+	d=lists.u-boot-project.org; s=default; t=1798554319;
+	bh=CNYa+1Ltl8z98r4NrDBQB/2EZRlhM+6KqT+6Jfm8udQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=IGP+BGcF4PTCt/NpWeeZLviFLU7IQdHQvauVTfxFRuq1P8erl5qYsvQiRlcQ3zrx2
+	 65xsLXzVX5C83dQ2z/+tlamQngG24xFb2w2ZuQ7uWedtBybAZer5afqpTvLH26zJg9
+	 FhqZHOoLMZ6wSVAHXCETIXu8yWbRFS4ABt9YWjB54allMu1xLzfxsEk/YdD3cUTPbv
+	 HcoxGUelb63DbMBl36+b4aRo5rYk9D/QRPvB9gdbkSG7ZCUlE2GfAiECnNWSPXbGqc
+	 iBNFyOTsRtGmokHLE0yz7H0+FYQv79bB+Jx6qzuxynOCKqGhhIUO6iHi0Zbm9Vz4yr
+	 yCqtvn/nIN0sQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 5FDC380D7A;
-	Tue, 29 Dec 2026 14:25:16 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 79A171A6
+	by smtp3.osuosl.org (Postfix) with ESMTP id E21E56071A;
+	Tue, 29 Dec 2026 14:25:18 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+ by lists1.osuosl.org (Postfix) with ESMTP id D36231A6
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:13:21 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 5F9B160672
+ by smtp4.osuosl.org (Postfix) with ESMTP id C4B954031C
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:13:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pmtgzzxoeOtJ for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 08:13:20 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7CA7360629
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2607:f8b0:4864:20::430"
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id vfStb4iVOJoB for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 08:13:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 1540940295
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::433"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::430; helo=mail-pf1-x430.google.com;
+ client-ip=2607:f8b0:4864:20::433; helo=mail-pf1-x433.google.com;
  envelope-from=linchengming884@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp4.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=nHZOPpOe
-Received: from mail-pf1-x430.google.com (mail-pf1-x430.google.com
- [IPv6:2607:f8b0:4864:20::430])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 7CA7360629
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=HE4cwmGV
+Received: from mail-pf1-x433.google.com (mail-pf1-x433.google.com
+ [IPv6:2607:f8b0:4864:20::433])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id 1540940295
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:13:20 +0000 (UTC)
-Received: by mail-pf1-x430.google.com with SMTP id
- d2e1a72fcca58-8b271e573adso2722359b3a.2
+Received: by mail-pf1-x433.google.com with SMTP id
+ d2e1a72fcca58-8f262056765so2934992b3a.0
  for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 00:13:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798531999; x=1799136799;
+ d=gmail.com; s=20260707; t=1798532000; x=1799136800;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
- bh=oxeQnMvdNBGGZTP2gKlB/7y88ocVO/yy173oE0pVRyc=;
- b=nHZOPpOevlrx/a/QvzC3dtxuukhGH6PsW9Hgha75QbTB+1uikJi+wxsQLQ3G+ztcDq
- DgkUVhn3aLqB3m1s/aO8HY5V0SzUW+XPZHD7Wuxqcg2QLwBuqRvS+0X4a5JHK/zeFRhn
- rVJLYCcsAd+PUhF0o2RPNQyNu5sv3E9G0yo/n80wT4cJmWqH3qHzP17/sF3w64C8J8Oa
- pkrlv04sEhRvIYw8Jo4Bp0pAExtTTXhqVafnJypHpu3uitjuoXlqHVuAlbwGW+y8moLG
- U1/IeA2sFAdKdlocvFBNRXRugbLeaV7PeS9w/YB290dWJbU6guVV5WY6TJyByBCDbAfj
- Xrag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798531999; x=1799136799;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc
- :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=oxeQnMvdNBGGZTP2gKlB/7y88ocVO/yy173oE0pVRyc=;
- b=dXJfo2hXrksz7OMAAMQFWqiSZT1pkKTcBA0SgXspEhm1C62gpvS+WwFJfeT5mnrAh5
- HfiP/46pV4nXenK7QXX8rdHZ/tuU9tjiP9ph+8q7vUTUxdoov4uc1n6wnlJeo3N0nu4U
- De50QJKtj7/V08PxWsPmAYUtS/IGn61D4ToKCWHGqMNteHZhXO88OpkUBUlJbR0juTrE
- 6eNKOTK4HB4tCGulev1rjFHgAI/bfBp+7uqvTUVLBEMO5IYOf6AP1Bt8KW+Je5qg+AvM
- GAJEI09xHWU6Px1NcXSExO2S2q3Ifib0xlFdHYwCRuAil88mFmNgPdsp68ZMIwizVu4T
- DC8A==
+ bh=CNYa+1Ltl8z98r4NrDBQB/2EZRlhM+6KqT+6Jfm8udQ=;
+ b=HE4cwmGVY4cZ71qrImQ4Dxfn1abxcOz2q/eV0xa5/ToJTlQPAb0TdodlUa8k1ITiPP
+ OKV70txmUfqDDspDDrrMxTK1xS0SR2eLxzJ8FtKdnnBm4RxLQyUBI1iR9fmr86w/KS30
+ R/CDnzwCkLTnO9a9sTFANw95x9OIXAUe1WI9KW4MkJKie2WgHT5bmUqn4ZOsAZV2cGCe
+ qokQw93LWKaQLRnDKfZsqzJqzB7BzyDeqd6qjOSkNp4w4qWaGlZP5yaBAJml4akuHFrT
+ qTa0u2wFGRjwG4DffEyaQI29EFr0HC+xATVSax9Ahi9Y4vLMwY9wf9zM/rBux1FEgjMC
+ 1IAw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798532000; x=1799136800;
+ h=content-transfer-encoding:mime-version:references:in-reply-to
+ :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+ :to:cc:subject:date:message-id:reply-to:content-type;
+ bh=CNYa+1Ltl8z98r4NrDBQB/2EZRlhM+6KqT+6Jfm8udQ=;
+ b=rr2Wd7B1iEBkDlyJZ9rpY0LMOo5M5i2qwfkOf6OV6hxy1QTjPdvhdjI7MpIYUbJQ7x
+ ax1K+wslUGBx2Hpcna45ZQfYZEwaCBIKmeoL5jXjYTgJ7EoQGF+7N1T3HX9cbHYRd492
+ C5b9Th0ePoikGMqkmSqHXBDCRFhHqrHT+JpLSTQPLvTqtJ3QM1COdIhPcZrOqizI6U2z
+ 0FaXa4sNEqvG8XZ8XR5JLEB0xA3FXZ46G3GVa9QExoQb/VUvs46PVGvkN3e8yc8RWKcJ
+ 586HPY/dwazcOjkO6mrNvU566IKCLWBBsF6Aejbrnu2ZMYPobT+q96ERDg1l9iT/nDfF
+ 5diw==
 X-Forwarded-Encrypted: i=1;
- AL+hErHxaJHvlfZ8/PKW8C2s3ijOW14qRF3sgNMM9CerTqx112OnUx5Z5C1rNbGgPKMc77dfWw6ktSI=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uFzFVguEcYFUUXLTn+dHoEooS3KqZ5Q0X93AYoTqnU92K+TlQMV
- YgqkR048rwg6rXvCjK9ZkjhWXDZwaVkrMqUlKPQeYvHIwKirO1eX2cnC
-X-Gm-Gg: AZFdTZfXkNOqnXaCJTtdOMRwsT6i3wUCpEDLDabJHd0Q3ifzAXnINCdebIe4FV2diGr
- zCUEzRyXbX73dkxtc9Dqtg2tlu+YLgBeRICEA9/KFlzeVyj656PcFCkd/u4vovei6UfP0lbrSQC
- 1yNVaAL4E5GT6LaofLnzfuxpn4Q0RMXie4vOIl7c9ZnIa1Ero8lYbC4H7mzIgGuH2qWAsi5uRPZ
- f0cP2KRWcf15YsX7aLFRmND9A6ijJzu4hlrGyIJBj5E+CONZk0Mcur5LR+isJVvdDbM14VjTnus
- uOCn43HaREHxKTz6e0vxZR/DnQkz4syTR5gHAV0jdKTcJRarDvJsUNrZxFy1xd7UPjx95kPMw4E
- 3dPUTr0jjj03vCzU19TDLO1lzf700gPP4tDsmLcDJg8HtujYhiMOF9No9sl3uFEl4RkmyzBapSA
- 6jGUVKEUl7WbLX0TXdiiVs8nq8GLMXuAJJgNBVZmXCIgb8YOTKw9yumJocdH6/Hvb31GhWnle28
- mxPCgK7aVpU5u8YRb0neZVSpsVRKgt9yzqp9LWHxXYEGCSLYNu7iIiWxGbGzTN1PVqDJmKPYCPe
- hXUGW7VDL6synu1I2dFSSeqsGcYxDyTVe4tDmMA5QGyl/xviJ3lvleN4nBaVNaiXUquVPhco7XT
- ihWPZYmde4+U/5J8e
-X-Received: by 2002:a17:90b:4c92:b0:3b3:8094:3221 with SMTP id
- 98e67ed59e1d1-3bbbb9d8dc8mr17448314a91.59.1798531999315; 
+ AL+hErH0laBI7hCgbpFfDPPQCeGrCmuRRhDEU8jM7wrl+eACS9d+q0V/KNJr1yyTxyS/WVdMBQW2RBg=@lists.u-boot-project.org
+X-Gm-Message-State: AB4q+uGluYh/M20+DIGB1oNx5++LE2ynlwyYcBdRMbBkR/pbGf1LMPXB
+ d9lCJ/wbRb5o0lKh1q5ZSH9C6k+7URrA4ioJ6erWhLyPOD8z6D9cy0Ax
+X-Gm-Gg: AZFdTZfmGYsrLfugzCkfRJ+EeDINfs0qCxe7bWGLPh+9x/rjJPj58WWOIwFbKLthtXo
+ 1rrMQ+Sq0WDJewXajVek2CVnhsnKpif3UQ1OxGqLKyuFF/t5UqDnVas0E0yTTYTcP6ruClIgM/o
+ PhX9RKNEu6T779IIeT3YWKhJciDxP9+U2RG2bZIjmDwvBWTjukVxiJmUVpQEYRutfPFttUKaS3V
+ jd2M6GS73p3xBQ4i+l5NxuSz+D/j9jVGtZI/rn3MC9OMKJUTfVfj21h91+8LgQlDYchqvsg7G0t
+ pbsDAD/tZ2yiMBrY5miampjJGVU0NErGEXx217HHnZpCY2mPVOkkGjBC+fUO0rdaOhubrvENQ/b
+ jRkKeSJslvNmwuvOUEfqCichSAtj+HTBY4IigLpaXoeqam0S/INbd6r2fUY4Iea1rjJ8fPZ6Tqn
+ UNxoXVQMLqePiVxGEJueVD687CwCzkq/QbuMQs/8PAnt23J8RSHeJ1Wq4UHgAxgN54klRaWlghF
+ rCzZQKWdtXPnO/PHaIjrLx4Ftw6CwiLSeacNNOPikGQkGeZctPtSxcduDWM9UIR4WoCJfH6lbjb
+ qBqzaXDpHbTLJ9wImSTWlIkD5hjNczXQg0aJ0MQVR/rW9cUYxDpVmeesKorQ0fT3JppLs/m7w0e
+ vPyY8ZwT66YUga+Zp
+X-Received: by 2002:a17:90a:e705:b0:3a5:c08:4c41 with SMTP id
+ 98e67ed59e1d1-3bbbb6be02dmr15369618a91.50.1798531999686; 
  Tue, 29 Dec 2026 00:13:19 -0800 (PST)
 Received: from twhmp6px (mxsmtp211.mxic.com.tw. [211.75.127.162])
  by smtp.gmail.com with ESMTPSA id
- 98e67ed59e1d1-3bbd1ef9af6sm19998448a91.1.2026.12.29.00.13.18
+ 98e67ed59e1d1-3bc08e62bd5sm27906164a91.9.2026.12.29.00.13.19
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Tue, 29 Dec 2026 00:13:18 -0800 (PST)
+ Tue, 29 Dec 2026 00:13:19 -0800 (PST)
 From: Cheng Ming Lin <linchengming884@gmail.com>
 X-Google-Original-From: Cheng Ming Lin <chengminglin@mxic.com.tw>
 Received: from hqs-appsw-a2o.mp600.macronix.com (unknown [172.17.236.67])
- by twhmp6px (Postfix) with ESMTPS id ED80B413607B;
- Tue, 29 Dec 2026 16:13:16 +0800 (CST)
+ by twhmp6px (Postfix) with ESMTPS id 144A44163B7F;
+ Tue, 29 Dec 2026 16:13:17 +0800 (CST)
 To: Vignesh R <vigneshr@ti.com>,
  Takahiro Kuwano <takahiro.kuwano@infineon.com>,
  u-boot@lists.u-boot-project.org
@@ -145,10 +148,13 @@ Cc: Tom Rini <trini@konsulko.com>,
  =?UTF-8?q?Miqu=C3=A8l=20Raynal?= <miquel.raynal@bootlin.com>,
  Alvin Zhou <alvinzhou@mxic.com.tw>,
  Cheng Ming Lin <chengminglin@mxic.com.tw>
-Subject: [PATCH 0/5] mtd: spi-nor: Pick 8D-8D-8D from the SFDP tables
-Date: Tue, 29 Dec 2026 16:12:34 +0800
-Message-Id: <20261229081239.2695753-1-chengminglin@mxic.com.tw>
+Subject: [PATCH 3/5] mtd: spi-nor: sfdp: Set 8D-8D-8D hwcaps from the xSPI
+ Profile 1.0 table
+Date: Tue, 29 Dec 2026 16:12:37 +0800
+Message-Id: <20261229081239.2695753-4-chengminglin@mxic.com.tw>
 X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261229081239.2695753-1-chengminglin@mxic.com.tw>
+References: <20261229081239.2695753-1-chengminglin@mxic.com.tw>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
@@ -162,77 +168,54 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-U-Boot only uses a flash in 8D-8D-8D if its ID table entry has
-SPI_NOR_OCTAL_DTR_READ. The SFDP tables of an xSPI flash already tell
-that it can do 8D-8D-8D and that it can be switched to it with a volatile
-register write, but this is not enough today.
+An xSPI Profile 1.0 table means that the flash can read and program in
+8D-8D-8D. spi_nor_parse_profile1() reads the 8D-8D-8D Fast Read opcode
+and dummy cycles from it, but does not add 8D-8D-8D to hwcaps.mask, so
+those settings are only used for flashes that have SPI_NOR_OCTAL_DTR_READ
+in their ID table entry, or a fixup that sets the mask.
 
-With this series a Macronix octal flash is used in 8D-8D-8D from its SFDP
-tables alone, even if it is not in the ID table at all.
+Set SNOR_HWCAPS_READ_8_8_8_DTR and SNOR_HWCAPS_PP_8_8_8_DTR there, as
+Linux does since commit d189614f2479 ("mtd: spi-nor: sfdp: Update
+params->hwcaps.mask at xSPI profile 1.0 table parse").
 
-This series depends on "mtd: spi-nor: add generic flash support" from
-Bastien Curutchet [1], which always reads the SFDP tables and adds the
-generic flash.
+A flash that has no way to be switched to 8D-8D-8D still does not get
+it, as spi_nor_adjust_hwcaps() drops it again for such a flash.
 
-Patch 1 doesn't pick 8D-8D-8D if the flash can't be switched to it. This
-        is also a fix for flashes that have the flag today.
-Patch 2 checks the protocol in use instead of the ID flag for the soft
-        reset and the 4-byte address mode.
-Patch 3 sets the 8D-8D-8D capabilities from the xSPI Profile 1.0 table,
-        as Linux does.
-Patch 4 uses the Macronix octal fixups for every Macronix flash.
-Patch 5 finds the manufacturer of a generic flash from the first byte of
-        its JEDEC ID, so that its fixups are used.
+Signed-off-by: Cheng Ming Lin <chengminglin@mxic.com.tw>
+---
+ drivers/mtd/spi/sfdp.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-To find out about 8D-8D-8D from the SFDP tables, U-Boot must be built with
-CONFIG_SPI_FLASH_SFDP_SUPPORT. As before, 8D-8D-8D is only picked with
-CONFIG_SPI_FLASH_SMART_HWCAPS (the default) and if the controller
-supports it.
-
-Tested with MX25UW25345G on a Zynq-7000 board. Erase, write and read were
-checked at offset 0 and above 16 MiB, and the data was read back again
-after a re-probe.
-
-With its ID table entry removed, the flash is used in 1S-1S-1S with [1]
-only, and in 8D-8D-8D with this series on top. It is also used in
-8D-8D-8D if it has an entry without SPI_NOR_OCTAL_DTR_READ.
-
-Linux also finds the flash after U-Boot used it in 8D-8D-8D, with
-CONFIG_SPI_FLASH_SOFT_RESET enabled.
-
-[1] https://lore.kernel.org/u-boot/20261202-spi-nor-sfdp-v1-0-7da74b91566d@bootlin.com/
-
-Cheng Ming Lin (5):
-  mtd: spi-nor: Don't select 8D-8D-8D if the flash can't be switched to
-    it
-  mtd: spi-nor: Check the protocol in use, not the ID flag, for 8D-8D-8D
-  mtd: spi-nor: sfdp: Set 8D-8D-8D hwcaps from the xSPI Profile 1.0
-    table
-  mtd: spi-nor: macronix: Use the octal fixups for every Macronix flash
-  mtd: spi-nor: Find the manufacturer of a generic flash
-
- drivers/mtd/spi/macronix.c     | 17 ++++++++---------
- drivers/mtd/spi/sf_internal.h  |  1 +
- drivers/mtd/spi/sfdp.c         |  7 +++++++
- drivers/mtd/spi/spi-nor-core.c | 27 ++++++++++++++++++++++++---
- drivers/mtd/spi/spi-nor-ids.c  | 14 ++++++++++++++
- 5 files changed, 54 insertions(+), 12 deletions(-)
-
-
-base-commit: 76e22b74997a8346a8b63cb51d92fb73041d01a3
-prerequisite-patch-id: 65ee8386212b83a53f985cfa5e9b4f6a76752a93
-prerequisite-patch-id: b600fd93d4b52b20eb1c3ca66effc11b1d68631f
-prerequisite-patch-id: bb6e9178042f5e908bac45c4471e9eccf344a2e6
-prerequisite-patch-id: 4e913e1cf4205169ddbfa246939b00295a1313e4
-prerequisite-patch-id: 1426e8ff0e3e052b4d95262fd41caa2cf3014d8d
+diff --git a/drivers/mtd/spi/sfdp.c b/drivers/mtd/spi/sfdp.c
+index a647b906a89..99d27393b3c 100644
+--- a/drivers/mtd/spi/sfdp.c
++++ b/drivers/mtd/spi/sfdp.c
+@@ -538,10 +538,17 @@ static int spi_nor_parse_profile1(struct spi_nor *nor,
+ 	dummy = ROUND_UP_TO(dummy, 2);
+ 
+ 	/* Update the fast read settings. */
++	params->hwcaps.mask |= SNOR_HWCAPS_READ_8_8_8_DTR;
+ 	spi_nor_set_read_settings(&params->reads[SNOR_CMD_READ_8_8_8_DTR],
+ 				  0, dummy, opcode,
+ 				  SNOR_PROTO_8_8_8_DTR);
+ 
++	/*
++	 * Page Program is a "Required Command" in the xSPI Profile 1.0. Its
++	 * settings are already set in spi_nor_init_params().
++	 */
++	params->hwcaps.mask |= SNOR_HWCAPS_PP_8_8_8_DTR;
++
+ 	/*
+ 	 * Set the Read Status Register dummy cycles and dummy address bytes.
+ 	 */
 -- 
 2.25.1
 
