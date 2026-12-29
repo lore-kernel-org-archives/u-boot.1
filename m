@@ -1,169 +1,145 @@
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90203606A68E
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 08:46:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7116C606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 10:19:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=GwW30pTd;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=msDIhJeu
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=czJsKtq7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VMYrL1NI
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 5A2F1403F8;
-	Tue, 29 Dec 2026 08:46:16 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3137D80B7F;
+	Tue, 29 Dec 2026 10:19:58 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id A6fKwFnPPb6D; Tue, 29 Dec 2026 08:46:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9AF5F403EA
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798533975;
-	b=ejwlyXVD96Tn6kDcHBIngWOjmNKPUBfY3iHOer0CD6bpcI8EhJuCvE0n1gBvQuLdEUfW
-	 YYnZg8N9X/4mnyWGQrLBrbLm70LrW4dOTjmtM2FZO/Lrxl+PWEIOJQkMXnC6iOVlOhORO
-	 EKP8lhheb/bTNh3VGab/ow2yoOsyS9ionwWQyy2WKQqMLZXIexFqzQT0piA9N5HKu1rqr
-	 7ZbbGim6UIOGa6JGrDezjr/1Z6Z9t+N70YJvW8cr6fQDsVUhUQU0HkO+dNz9SRvCrjMsr
-	 FaifhvV0T1gqp70XNl6bSYVmUKvJZwh6cXxtfZv+tAQLkuoWxI5OY3b05taU3yYDpbw==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id u66zi5VmW2iB; Tue, 29 Dec 2026 10:19:57 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 5473E80B36
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798539597;
+	b=JFxdliECUejH+D3PRAxxNNDYB4uHQ2vwEKKGsbpT0yAKuyB+Aozed4R7rO1VmBQjHR/D
+	 PVq0BPiAamXoDY/dyEkc8HMVTmDcNj6kyRQBPf/uOb9JCuR+jmNlqPZBlArvfX4gvKVLz
+	 scJYTOCoztG4G8EZmJA5DjqBo1+N2nJ5u2JvGMOznZTRROmKzNKR5aofKO7O2711f3n0r
+	 tiOKKZCohIoElHPNQR84uyV/zMZFISr7LVVRH575AGw0tCQ+T/a/ARnxg/cv9BUBTOPOs
+	 Sm0AU/AMVVdjkJtmyw4vKuvn2JSnQviDLCcu5VzwHj228x0yGVoqdxE6QsMWlB6jjfA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798533975;
+	c=relaxed/relaxed; t=1798539597;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=4+sQopPKu3GiZW2rDh47eb7K8fv5OwcAh/wBXaywv2s=;
-	b=py0adOzsZwEfBKzD8aD9gjnaQUpwpu7qI4/5yVfCOat2APPEm7zUL1cB+lggnAOad/Mt
-	 i+ppYxOxqUq7lTvoMqqFo9M9msPZTZrcFFBZTexP8JNseoCz/52bSYbBz13ZXHpIJ8jJ7
-	 5P/uzqV2sRkMdYs5+m3wsw2bKPFEwpgpo+ne0y9TBj8Lk9dXzyB+Wel5crUG+4nLKMRb4
-	 TQu6QufQT5AhUHGDC7oAhcNjzeMO6N/Wm/vIvFLnU1JeePhDc532Tj73CJIhYpP+Kky8w
-	 BlnglH9Rs2fBDroadtckDY3OvbtGhli/S1Re+BfR/yJ/ZNA8CCrFnk3TOzJ3e3fUALg==
-ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
+	bh=jbB4WXyXu0qLrDFlPRGpv86jmCzga0UmwpaEcN4+2mc=;
+	b=h4ukxnRsEQ+uRwfMrhRCY99Pk1JSFSHcklq95UbJwJ+SUc/p3+Q6eHj4mF85m/qG255b
+	 djB4zhZ5kX0M/oiw+td1pqx/Z2j99WkY/w9sh3MKcXBMFPu5fe7pZgLnHcnY2kjTJJD/W
+	 LRjga0qrpNWclOVUKLtBh8utlq0d/x+6kuRgYlobesoESqz/jD8MCdqZ2GmLQuI80uX3O
+	 GsaHuT2Cldksgr2GCrYC4qlC86hPGa5AiulRfkurRRM8TsjML50oxkCg0Gw8Oc+DErmgD
+	 FeR4hZow9jiDtKFfBWtQ16GHQiTjcRwLQE6/2625XjOSHv3wdsTzInSIjxy5ihwEp9w==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798533975;
-	bh=4+sQopPKu3GiZW2rDh47eb7K8fv5OwcAh/wBXaywv2s=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1798539597;
+	bh=jbB4WXyXu0qLrDFlPRGpv86jmCzga0UmwpaEcN4+2mc=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=GwW30pTdTNDtjyZh5NoYxaWpXG6O7hyVWmhjt0W4pQKN9yynDhQsihRVr9fbh5vqJ
-	 7Pp3kKM1q8cHvn4/7l4sy04wD0WJy9rynuyk3DPIZdDOCiiwtV8xVXg2ikfttmA5Ke
-	 P9IqHE1MDLMfGJTnDw/u4r9yhfZnMJ6Fv+1GwM5ekhLSzisON9k4WsaE3VSzURyHvj
-	 cTZfTrmJZ9KTIEtjRNPu2Gq/v/5gNYpBNtdITpzq7ZORKRSluaxWExTNFvheQKr1lc
-	 /tnyFK9B00YtWT9w6LaGk8RhhQQdPN/eMErrZKTF6T3qATrxFXnyoiS3kb7zyGYmM6
-	 z3n48UbvPLt4w==
+	b=czJsKtq7MuLrQxl9B1p4UckX/9+3IxFCamlb9HalCqbA3FxE7+c65M/TUeM+tc9j6
+	 RVaXSLvd3Ve+5yES/ejifc4/gtRmW++cqURb1coDzCUKCe35EKi6qm56AiSEkuFJV7
+	 EBli1bCkADdA98b0dUOFBfEmep4RVc+AwFk8r1XtwBvb/Wf+lveNvvMMO3nJtbDTAw
+	 o9qAE6EjUrqX1CHyja8atuJx7vJOGwiZnbXwrndpPuEbIulnmUSZfGwUmwnHaznK6s
+	 R3phawulc9IlJzfUJ7tmgJ61Z5+oEvFhuQQl11L3gtDP3uv1lKEEHrRpcqj7yCmowT
+	 V9FAjafKoH4Uw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9AF5F403EA;
-	Tue, 29 Dec 2026 08:46:15 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 5473E80B36;
+	Tue, 29 Dec 2026 10:19:57 +0000 (UTC)
 Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 9DBAA3C4
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:46:13 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id 916159D5
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 10:19:55 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 7D03E4008C
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:46:13 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 75F0C40087
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 10:19:55 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eXqpPDZ2UPBs for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 08:46:13 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 88AD240087
-Authentication-Results: smtp2.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::434"
+ id q5C2oOvBStg2 for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 10:19:54 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 37B244006F
+Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2a00:1450:4864:20::62d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::434; helo=mail-wr1-x434.google.com;
- envelope-from=pepe.schlehofer@gmail.com; receiver=<UNKNOWN> 
+ client-ip=2a00:1450:4864:20::62d; helo=mail-ej1-x62d.google.com;
+ envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=msDIhJeu
-Received: from mail-wr1-x434.google.com (mail-wr1-x434.google.com
- [IPv6:2a00:1450:4864:20::434])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 88AD240087
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 08:46:11 +0000 (UTC)
-Received: by mail-wr1-x434.google.com with SMTP id
- ffacd0b85a97d-4efa6ffc0efso3426739f8f.0
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 00:46:11 -0800 (PST)
+Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=VMYrL1NI
+Received: from mail-ej1-x62d.google.com (mail-ej1-x62d.google.com
+ [IPv6:2a00:1450:4864:20::62d])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id 37B244006F
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 10:19:53 +0000 (UTC)
+Received: by mail-ej1-x62d.google.com with SMTP id
+ a640c23a62f3a-c5235be7be9so699297666b.2
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 02:19:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798533969; x=1799138769;
+ d=gmail.com; s=20260707; t=1798539592; x=1799144392;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=4+sQopPKu3GiZW2rDh47eb7K8fv5OwcAh/wBXaywv2s=;
- b=msDIhJeulI6s6YYG+lK355lDYMsTwrZ+I8o/HVW0HLc0u9mcrpmLiZCj1KzvdekiQU
- b4J//6bR1YYVRer/Maj7zx31sRL+me7Q5Dob5/zJmC0bMT1wKEKHSAzvoJL4zBIbpxdt
- pcRgJjO3PhToJVokVnGnZ+6JaQ8xztFwDAUbATNwX3ys3G8rJNTZOq7jUmHrT7VRr+2C
- IJKCB1mpXkGPqiNSF6eZxMp22cT4wY2U2Iq9Jgn+VbfkcQ0rqxHXYY36SE0m22++OziJ
- G7D2ISa2YXJzLRy8SnGnG565meSRAQvgiVjR40lPSToaWiWzPVdSaL0drClbkpMjedte
- Ho0g==
+ bh=jbB4WXyXu0qLrDFlPRGpv86jmCzga0UmwpaEcN4+2mc=;
+ b=VMYrL1NIeQJQJ2MzccE+oiPwiZtc0kPvRgP86luwvhmQ+G9VV/8svhDh1/R2aXIqQG
+ G8dju6AuaHejfrLbPcxGrT3roIBW4Svuw84FtIMucttdtSHuDbAF0FRk0l3VthX25m8d
+ FTg9VODbInAFz3uU6K5RaqDT10xyh0oS5URCPfnoDtLVGkyVP1TcJgv4dwsk7dSk+vz4
+ Nn7j76RHQg3+698jkFk1aPRhAdGhF/a2qMl6ay0hSaXZOy9w9IOTV/F/hPOrx48KMdVb
+ Ul926wfuV1whK7bFahFkziFT7SL6vv+NNRFINcVmS9YF4uihBjTzZ9fK2trbcmend3cT
+ uWFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798533969; x=1799138769;
- h=content-transfer-encoding:content-type:mime-version:references
- :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+ d=1e100.net; s=20260707; t=1798539592; x=1799144392;
+ h=content-transfer-encoding:content-type:cc:to:subject:message-id
+ :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=4+sQopPKu3GiZW2rDh47eb7K8fv5OwcAh/wBXaywv2s=;
- b=eyl+hjpCDlT9GF0fjG78YldBXPryV/DczMh2RqaqxuHJbztqgGKDcKoVg76mtvZ6yE
- /oRGkH9siwLWaXEeDyO5mRp/I6h5T1nEBrAuaVNrzoh53CpzMmQfBqyIJoIzaLEfQH/a
- 11jv/HnxewWNCAAYBKs91DvAnk/LxwcLg+b3X9Xyy3ILsMPHGfbfA3Zue6uKk33V/+QT
- 8jYb4qSob8rjSSzPGIQvimbjH5k9Vjpq+Kg4gfIxmBJ0FEKVv5WxwN39CC8x082ASd1f
- M4GZd82426o6d1KdPLlVvDklcF0kzoVPhh5mIwbvs3rggAmyNzdOLDyms5kFD/LDK2AX
- ci7A==
-X-Gm-Message-State: AB4q+uE2iVFtCIjSjI+BLwrX1juCTiMsrYJP5elsPnL7eNvsYhJ+1KUZ
- u/8NDZ3O3+h0qfGCUhW+zJqX65Ya+YWdmEtSISJ7CAe3JDHzkAzgvGdM
-X-Gm-Gg: AZFdTZfdId/LdEMvfRs4PmTtcvuSoQplam5VTq6/8fYLD6oeLvRw9IQ/2arEuYKAYZx
- 8pDa9QHifjxkLuZQJ67P4z1tgmrQnODjdpHHBunxdn4m5zluI4g+kT5K0fSOpExvM8YiRhbtW5K
- cYQnKQWawW4Bkqy3AAwW1h4rR8QR62fktquoKiECikKC0V7PGBjLfQkofjjuokG4QBWVLrkfD05
- mV6yOJ5Uh6AcE0K4uPcFQdqmGbsA+zGMRZiar0JjQJmpXyuOZT4evIfXLsj1qnUwDebpJu0X6DX
- wsSYGpmoV3ZVn2njIW3HmSHkpX1yVV3v94SlwLvdpaIKoGZAKB4YljKOcgKdqAQAV10V2NPhxFD
- 8Fla7iCDZZB0KGUikBX09J2n6K/oSrU3f5+iKbPwollZn+tRb2ZtfYMye2PCtc9Emu0x05TN2q9
- YqYVkGoVP5t9k6cobBobanqwRScD7FjTAUFr4UOXcRRlTlQjs6vEp/x3zmuWTM3eG+SSbldZ4lf
- 3embivXJeBQowBCCf37cGYStwD1LmwNodF9/WNXRRPq5toiNAsHVByMuTeRhzSoNFNiFP5He+J+
- Oa0lrUiDxvUXXsRel2Ts7je6ufMHvMIHcyoytQ08b28+UMN7aAOTASaLLKX63ew3u+vAdGrDV+S
- uTvMki+xNGEJH/CLST/PLFfhhZVJx+rcwA/Os0XhwVb2Fa/NUJoIag6vyDklz3qulsOBytc0Msk
- 90gLGvC4F34ascs1G2b5TXhViZ+IH9CdOBA7Ea/5bKc2NvtyaUWYGUl5bmCd/ZOgOO8wmNjqFRX
- ro=
-X-Received: by 2002:a5d:4d42:0:b0:4ef:ce41:c36f with SMTP id
- ffacd0b85a97d-4eff7c2a2bdmr31481074f8f.26.1798533969049; 
- Tue, 29 Dec 2026 00:46:09 -0800 (PST)
-Received: from localhost.localdomain
- (dynamic-2a00-1028-8388-a84e-39a3-4045-ad43-8046.ipv6.o2.cz.
- [2a00:1028:8388:a84e:39a3:4045:ad43:8046])
- by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4eff9fd21dasm49453733f8f.47.2026.12.29.00.46.08
- (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
- Tue, 29 Dec 2026 00:46:08 -0800 (PST)
-From: Josef Schlehofer <pepe.schlehofer@gmail.com>
-To: Heiko Schocher <hs@nabladev.com>
-Cc: u-boot@lists.u-boot-project.org, Bradley Morgan <bradley.morgan@linux.dev>,
- Tom Rini <trini@konsulko.com>,
- =?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
- =?UTF-8?q?Marek=20Moj=C3=ADk?= <marek.mojik@nic.cz>,
- Peng Fan <peng.fan@nxp.com>, Priyanka Jain <priyanka.jain@nxp.com>,
- Qiang Zhao <qiang.zhao@nxp.com>, Shengzhou Liu <Shengzhou.Liu@nxp.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- Mario Six <mario.six@gdsys.cc>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Michael Trimarchi <michael@amarulasolutions.com>,
- Holger Brunck <holger.brunck@hitachienergy.com>,
- Simon Glass <sjg@chromium.org>
-Subject: Re: [PATCH v4 13/13] board: CZ.NIC: turris_1x: Fix up MACs and serial
- number from OTP
-Date: Tue, 29 Dec 2026 09:46:07 +0100
-Message-ID: <20261229084607.10644-1-pepe.schlehofer@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <07dd84d7-dc08-6c93-c3ad-7e864ed5a2bb@nabladev.com>
-References: <20261119133310.22732-1-pepe.schlehofer@gmail.com>
- <20261216083508.51959-1-pepe.schlehofer@gmail.com>
- <20261216083508.51959-14-pepe.schlehofer@gmail.com>
- <07dd84d7-dc08-6c93-c3ad-7e864ed5a2bb@nabladev.com>
+ bh=jbB4WXyXu0qLrDFlPRGpv86jmCzga0UmwpaEcN4+2mc=;
+ b=matCRPLk2Q4Xf3ASY6jH+M2zaWAIEblbSUAdP1teNYIM2DsHggjgK+Tvz4Ur2E+1T2
+ SXeKlwaNg9LLEngKZqUoJYTz4qk/8nDHLmPbYJTGWz61D9VCX9uqjts3+TPLU+aNzwp+
+ N/9XnnVF5+fOhkAAEG5rTgnq+kWnJx5VGN/5YFh6aCBWm5dFCaY6A02niG+bMzSAKjBx
+ A9WOZwFikDOErHj2BGJlYfxeKcN/Jrvpztfw6yet7rUvLMT3VLf+zUxV0sRColL4h+Yj
+ tAo55moIWfqwV1CO+aK9EvjISVKgHKru2lrOAb0Yp11hohxXCYVCNo0sOuWGmKMixSMQ
+ A3GA==
+X-Gm-Message-State: AB4q+uEbQ/x0gNC+0cvUI0CRUXbZ4gdOemfN8RAH8g6jW0kNfeouUYMv
+ YRyK7sVPE984+HcYVScRi0NlkgbWi/mBhtU3WJimyh+pLphktYC7JLSj5APlS8EbxwpQaJnzg4I
+ LSrd45LSl+Zhow4dEjYRmGepiOpaARU9nVJP1toI=
+X-Gm-Gg: AZFdTZeL8w8xNM1FCvRBZOaLIqjb6fz+Zjpms8aCuatXaYzvmi+VdVcr3fwUBlhYU7V
+ WQ/h6S+Zqw3OUy5AoR3buP8CsrpR1PZe4FPJ+vZOOSxOP8aPvU7TlQVDPNLn86i3cHgonB2iRjG
+ EOKpAL0hX+EYQ2sWwWILtXzroE8mvobIcVIFQ+VBLXmBGS46LwkMvxTSc/AiS1s/4+ZBTjf2iFW
+ +MAyLKGJTnTv3aLxXQVVoqAPHBuinARo1kjUjDJbtkHFqd3rGu1By/KJwV3RHYwbgB4uRdasocu
+ BrBifCizlSJCWHZHMW0TU4uxSRUyJeyz414eH+4cjYXBhVf214JefM2ifBeuui9QG5iHRWdFvR/
+ b/kTBfmmAi0lcgrNxDke+f+6BYqB7Xe0b6R56L7a2jUREA98ZrWcNwN55QA==
+X-Received: by 2002:a17:907:94c8:b0:c51:24eb:e5ed with SMTP id
+ a640c23a62f3a-c59ea946c5bmr1267350066b.42.1798539591518; Tue, 29 Dec 2026
+ 02:19:51 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261221-rk3128-clk-v1-0-78efd49b3acf@gmail.com>
+ <20261221-rk3128-clk-v1-1-78efd49b3acf@gmail.com>
+In-Reply-To: <20261221-rk3128-clk-v1-1-78efd49b3acf@gmail.com>
+From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Date: Tue, 29 Dec 2026 11:19:40 +0100
+X-Gm-Features: Aa3M54r13Bfh6dQmQpKt68hCPyq4593EVjuz9jyq9FbylWI0gYhjYtzEGq2fSoc
+Message-ID: <CAC928HZ4p4WfUBWBgRggdsN2RYQZjnv4JTFKJDpHZxM5XEvqzQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] clk: rockchip: rk3128: wait for the PLL lock bit to
+ be set
+To: =?UTF-8?Q?Krzysztof_Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+Cc: u-boot@lists.u-boot-project.org, Lukasz Majewski <lukma@nabladev.com>, 
+ Quentin Schulz <u-boot@0leil.net>, Tom Rini <trini@konsulko.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -173,41 +149,168 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello Heiko,
+Hi Krzysztof,
 
-On 17.12.26 08:35, Heiko Schocher wrote:
-> why adding this in nxp board too? Do you have one?
+Il giorno lun 21 dic 2026 alle ore 15:33 Krzysztof Soko=C5=82owski ha scrit=
+to:
+> PLL_CON1[10] (LOCK) reads 1 once the PLL has locked (RK312X TRM,
+> section 3.9.2). rkclk_set_pll() loops while the bit is set, so it
+> returns at once while the PLL is still unlocked, and it would spin
+> forever if the PLL locked before the first read.
 
-No, I only have the Turris 1.x. It is based on the P2020RDB-PC-A design
-and already builds p1_p2_rdb_pc.c from board/nxp, so its
-ft_board_setup() is the one in that file.
+This bug also affects the clock drivers of other Rockchip SoCs: RK3036 RK32=
+2x
+RV1108. I looked at the TRMs in the public domain and the Linux kernel driv=
+ers
+source code, and can confirm (but cannot run test on hardware). I wonder if=
+ it
+would be better to fix the missing ! in all these drivers in the same serie=
+s or
+in a follow-up. Would you like to provide patches for the other drivers as =
+well?
+Otherwise, I can post another series myself, as you prefer.
 
-> For me this sounds wrong to have dependencies between boards
-> from different vendors... Is board/CZ.NIC compiled when the
-> nxp board is builded? My feeling is, you should try to
-> move the common parts (if possible) to arch/powerpc/cpu/mpc85xx/
-> so it could be used on other mpc85xx boards too..
+>
+> Wait for the bit to be set instead, give up after 1 ms, and return the
+> error from rkclk_init(), the clock probe and the VOP clock setter
+> instead of ignoring it.
 
-It is not. The NXP boards only get an empty weak function, the same way
-as p1_p2_rdb_pc_fix_fdt_model() next to it. Moving the common code would
-change the NXP boards too and I cannot test those, so I would rather not
-do it in this series.
+In any case, I suggest splitting this patch into more commits. The first sh=
+ould
+contain only the fix, i.e. negating the while-loop condition:
 
-> .... please add a new line here, or move the printf
-> to turris_atsha_otp_init_mac_addresses(), thanks!
+ -       while (readl(&pll->con1) & (1 << PLL_LOCK_STATUS_SHIFT))
+ +       while (!(readl(&pll->con1) & (1 << PLL_LOCK_STATUS_SHIFT)))
 
-I will add the new line.
+This commit should have a Fixes tag, too. And a second one with the other
+changes.
 
-Bradley, Marek Mojík, who maintains the Turris 1.x, has reviewed this
-patch. Patches 1 to 12 do not need it, so if it takes more time, you can
-take those first.
+Regards,
+Massimo
 
-Josef
+
+
+>
+> Tested on a Powkiddy A12 (RK3128), booting from the SD card, also from
+> a cold power-on.
+>
+> Fixes: 9246d9e54194 ("rockchip: rk3128: add clock driver")
+> Signed-off-by: Krzysztof Soko=C5=82owski <krzysiek.sokolowski@gmail.com>
+> ---
+>  drivers/clk/rockchip/clk_rk3128.c | 31 +++++++++++++++++++++----------
+>  1 file changed, 21 insertions(+), 10 deletions(-)
+>
+> diff --git a/drivers/clk/rockchip/clk_rk3128.c b/drivers/clk/rockchip/clk=
+_rk3128.c
+> index a07285593..80d33c68e 100644
+> --- a/drivers/clk/rockchip/clk_rk3128.c
+> +++ b/drivers/clk/rockchip/clk_rk3128.c
+> @@ -41,6 +41,7 @@ static int rkclk_set_pll(struct rk3128_cru *cru, enum r=
+k_clk_id clk_id,
+>                          const struct pll_div *div)
+>  {
+>         int pll_id =3D rk_pll_id(clk_id);
+> +       int timeout =3D 1000;
+>         struct rk3128_pll *pll =3D &cru->pll[pll_id];
+>
+>         /* All PLLs have same VCO and output frequency range restrictions=
+. */
+> @@ -68,9 +69,12 @@ static int rkclk_set_pll(struct rk3128_cru *cru, enum =
+rk_clk_id clk_id,
+>         /* Power Up */
+>         rk_clrreg(&pll->con1, 1 << PLL_PD_SHIFT);
+>
+> -       /* waiting for pll lock */
+> -       while (readl(&pll->con1) & (1 << PLL_LOCK_STATUS_SHIFT))
+> +       /* LOCK is active high; allow up to 1 ms for the PLL to settle. *=
+/
+> +       while (!(readl(&pll->con1) & PLL_LOCK_STATUS_MASK)) {
+> +               if (!timeout--)
+> +                       return -ETIMEDOUT;
+>                 udelay(1);
+> +       }
+>
+>         return 0;
+>  }
+> @@ -139,8 +143,9 @@ static int pll_para_config(u32 freq_hz, struct pll_di=
+v *div)
+>         return 0;
+>  }
+>
+> -static void rkclk_init(struct rk3128_cru *cru)
+> +static int rkclk_init(struct rk3128_cru *cru)
+>  {
+> +       int ret;
+>         u32 aclk_div;
+>         u32 hclk_div;
+>         u32 pclk_div;
+> @@ -152,8 +157,12 @@ static void rkclk_init(struct rk3128_cru *cru)
+>                      APLL_MODE_SLOW << APLL_MODE_SHIFT);
+>
+>         /* init pll */
+> -       rkclk_set_pll(cru, CLK_ARM, &apll_init_cfg);
+> -       rkclk_set_pll(cru, CLK_GENERAL, &gpll_init_cfg);
+> +       ret =3D rkclk_set_pll(cru, CLK_ARM, &apll_init_cfg);
+> +       if (ret)
+> +               return ret;
+> +       ret =3D rkclk_set_pll(cru, CLK_GENERAL, &gpll_init_cfg);
+> +       if (ret)
+> +               return ret;
+>
+>         /*
+>          * select apll as cpu/core clock pll source and
+> @@ -234,6 +243,8 @@ static void rkclk_init(struct rk3128_cru *cru)
+>                      NANDC_PLL_SEL_MASK | NANDC_CLK_DIV_MASK,
+>                      NANDC_PLL_SEL_GPLL << NANDC_PLL_SEL_SHIFT |
+>                      3 << NANDC_CLK_DIV_SHIFT);
+> +
+> +       return 0;
+>  }
+>
+>  /* Get pll rate by id */
+> @@ -417,7 +428,7 @@ static ulong rk3128_saradc_set_clk(struct rk3128_cru =
+*cru, uint hz)
+>
+>  static ulong rk3128_vop_set_clk(struct rk3128_cru *cru, ulong clk_id, ui=
+nt hz)
+>  {
+> -       int src_clk_div;
+> +       int src_clk_div, ret;
+>         struct pll_div cpll_config =3D {0};
+>
+>         src_clk_div =3D GPLL_HZ / hz;
+> @@ -439,7 +450,9 @@ static ulong rk3128_vop_set_clk(struct rk3128_cru *cr=
+u, ulong clk_id, uint hz)
+>         case DCLK_VOP:
+>                 if (pll_para_config(hz, &cpll_config))
+>                         return -1;
+> -               rkclk_set_pll(cru, CLK_CODEC, &cpll_config);
+> +               ret =3D rkclk_set_pll(cru, CLK_CODEC, &cpll_config);
+> +               if (ret)
+> +                       return ret;
+>
+>                 rk_clrsetreg(&cru->cru_clksel_con[27],
+>                              DCLK_VOP_SEL_MASK | DCLK_VOP_DIV_CON_MASK,
+> @@ -558,9 +571,7 @@ static int rk3128_clk_probe(struct udevice *dev)
+>  {
+>         struct rk3128_clk_priv *priv =3D dev_get_priv(dev);
+>
+> -       rkclk_init(priv->cru);
+> -
+> -       return 0;
+> +       return rkclk_init(priv->cru);
+>  }
+>
+>  static int rk3128_clk_bind(struct udevice *dev)
+>
+> --
+> 2.55.0
+>
