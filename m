@@ -1,130 +1,160 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E5B606A31F
-	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 14:25:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6325C606A31F
+	for <u-boot@archiver.kernel.org>; Tue, 29 Dec 2026 14:25:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=suGIzamq;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=BTl7BgQW
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=lQSGXEHZ;
+	dkim=pass (2048-bit key, unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=FqTUKG1L
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5EC186072C;
-	Tue, 29 Dec 2026 14:25:38 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 3D48F80D05;
+	Tue, 29 Dec 2026 14:25:41 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 8vybX7zfeasM; Tue, 29 Dec 2026 14:25:35 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5D4BB60728
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554335;
-	b=CeELbgJJel1uI1O1PfpCBpeJugMArCyiIPbjv3xPcUv59DFDFGTC8EmEJaeRAyUUthtn
-	 enlPaAANHpLjPT0ZdAF7vK9vnh+I7CMkrltTBq5qYbYC2ZvlXEqNp2kqJmskdWYPpX9HU
-	 hlDXOi+96+RuyMdmRIZwA/izq7k9c7DYg+v9wLTBlJkDRf1uj9Gds+UusEtnAy9yVzhT1
-	 N2jfc4FqvOlnqgxaMiT+4mdV6/hVyBgd2JvULvfm058E1nx9/abYd6R5hMbuorAKoyUlk
-	 4+Yx4FCJmPrM27/pL6VwAV0xK3Ybc7pAuOK2W8R8z3GO+M89w6fN/+4TABqG2EPAWcQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id q5jx8XYeqR1M; Tue, 29 Dec 2026 14:25:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org BE26E80E1C
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798554339;
+	b=HBqBYFdrvx5RxgfkAWb1sNjZejU2giczW5hZaAhycZOo2c0GIPkhxqy6y8MpzZOwiWSH
+	 +/eI9JqByq3jSuFw/52ZR7CckMuvRFBLR341azMhaHnBOHQjkYCehFTF8dLcvfFq/Rncw
+	 W34FSVih4NnEFCEWYnYt2KnNCiGpyUcWZnT/m12+d0KhrI9Klo8xi0qSh9ssow4HoYzDi
+	 wJilNa3O7ayyZgbrKyPwY/fpYIUNAtJ8o1w4vIP7gCtQlckuoQOQCN4R1KTkgg5/2Jz7a
+	 IwF9BXNxy0aPrn7Yp9o/Vnmvz088cOpoxPNyyePoNcpTHtAzvg7Upi0S/lCoDwxC39Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798554335;
+	c=relaxed/relaxed; t=1798554339;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:X-QQ-XMRINFO:X-QQ-XMAILINFO:From:To:Cc:Subject:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:Date:X-Priority:
-	 Message-ID:X-QQ-MIME:X-Mailer:X-QQ-Mailer:X-QQ-mid:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
-	b=dEEcCsNAHsD9xdSufm3Tc4ZSCDPi8TV0zHfsojDy3/ePF/j+6+OM5tmDbVhMuEgFXdRz
-	 g0v7rVn9B+1OfDc0XDlMRRT0dbUfmFkcdOW34zsxdH8Yf6LHkJryp/Z4F34FBWVg2w+vV
-	 Qh7AppkuHd6ocS9wj3A4LrV+wVuzZGgyESIGRiCYXtz2iXxUSuMqzYMIkwb/n676Cskwn
-	 WWaZt2vETt2QQttUoA5z/dWm/UzkJOlSKnIvbaamRTo49IRfpheT77CIAykxvkmnSJt9F
-	 dhp+bA5TZa4eq6ZAibxugGvgeFaPj7ADpYjEwbk85LW3rskHclbc5U0aysYcfeLXmXg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=KkE0+QOgK0C9Gsq8BwUO39UaW8RkZCklBFh3u6eqK04=;
+	b=NtTjXTCmorHsW+3gesaeyiFhxs4rXGK/oSd1xrDs8LEKYnIEFrjKNIwy+T06GapAJu8H
+	 7EiqBrXyLJkJeVqtxJLACCbqCcVbqo+ubvwvtaraPA+Slb09HZcvBz1dMQz1bVEkQy0zJ
+	 m/fWG1U1J0LXN4m4ddwjEoupkOjJO8RR3vrFEWDCcRYFEp0tBnvcCdv2iZAb7CqI9ybwf
+	 Py/YOi8yQVxv+Ry5P7O4ZFCXjv9W6vWhCdRYofgco1QTJ4Np7ZfvmE6U2iUmwKsJbnkqW
+	 KrsGNfRLZ4yhSpCCOAOgoJxavnsUAf20yCtcHQsruxOq7CUVxPpMQSUfNsDCPXUIRMA==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798554335;
-	bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
-	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:From;
-	b=suGIzamq3bcWrGPHVhHV/k9PNZf+AEFlV+O4RjEqo2Q1AxKOIQw2Oz21WzQIkIxA/
-	 ELf5aCscyYJb+YMNmV2y9NJif1JykX/xiMkQ4fbkDqM97RPiakgxcVuFt+JucIs2Qg
-	 8RrWl/BtffdbbPwM11AMK+77DaCywHc0CSsAyYHoLlxgachCLvcte2GlcYTrg6PMmm
-	 QQMogNiTjPuRd7VkQRR30+NYmR96kCUV0vKdAKGuyoQsoJ3zrRkM8B343VdNCuYUHV
-	 G0+oUwRmDFODAFdKLL+rDYTFygueEgP0bDh23O+U67zNEKuwKKCVjmG0fL7Ga/6mKJ
-	 zvo0eGoMQJgVA==
+	d=lists.u-boot-project.org; s=default; t=1798554339;
+	bh=KkE0+QOgK0C9Gsq8BwUO39UaW8RkZCklBFh3u6eqK04=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 From;
+	b=lQSGXEHZjy69054+piIf2Sf4IYTlTtDwIa9X0SjHf+Kx19aspqyLlJr+JMQcaGmTo
+	 o7tWZrALEXr8KuJjXWElFb7dSPDHDEN8cnDCaTnhqwvoj/wyINBBAueu4LIDcDVSJJ
+	 ugXmjmXE9MPFzW/kj7vjMF/c70FuPHOMqBaJUKi7P8UGLaZHKjHPz5uIrkLCG3S3Na
+	 /4Q3RfCoIt63MBVlmGOgv3YkV53hD3Qq1zY3amxGKtd+LggEvuH8zYjpjyV0028YNO
+	 ASazwAKlOnOJD6M5haLxLmsvFugA7kK24/yPeHrOECLycubPupzwjNXYqzwILvAsu5
+	 utg9oj+juzezg==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5D4BB60728;
-	Tue, 29 Dec 2026 14:25:35 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id 10AF7D3
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:26 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id BE26E80E1C;
+	Tue, 29 Dec 2026 14:25:38 +0000 (UTC)
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [IPv6:2605:bc80:3010::137])
+ by lists1.osuosl.org (Postfix) with ESMTP id 494321A6
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:51:31 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id EA92440087
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:25 +0000 (UTC)
+ by smtp4.osuosl.org (Postfix) with ESMTP id 3A7AC403BD
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:51:31 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UTlsushUesQo for <u-boot@lists.u-boot-project.org>;
- Tue, 29 Dec 2026 11:48:24 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 8D7A44006F
-Authentication-Results: smtp2.osuosl.org; arc=none smtp.remote-ip=162.62.57.64
-X-Greylist: delayed 486 seconds by postgrey-1.37 at util1.osuosl.org;
- Tue, 29 Dec 2026 11:48:21 UTC
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
- unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256
- header.s=s201512 header.b=BTl7BgQW
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=162.62.57.64;
- helo=out162-62-57-64.mail.qq.com; envelope-from=murlors@foxmail.com;
- receiver=<UNKNOWN> 
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com
- [162.62.57.64])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 8D7A44006F
- for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 11:48:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
- s=s201512; t=1798544896;
- bh=WdHaJhWg1Px00c6GBwN/sTBe0Y+o+MVt5ogFJHZyyg0=;
- h=From:To:Cc:Subject:Date;
- b=BTl7BgQW+5qGGbusjwSdwb3sMBEeNnzD8wEQ4Ow1rIBi6ZjRVi2j+Qxq1AiHbQWCq
- VrQgduaryqoTbCStzkm7PL5rK1Gz/3Tzz7MlHLPBiZB0KFHUkuwoPpdgdzhYVZIDVN
- 2+nmRG9Phm7mJ7H9PH3nfTD2vI2vPxBsK5IbwfVE=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-X-QQ-XMAILINFO: MzJb22FmC4KUpGbZlJxNkNEDjvWjjYR32CUM+RhF+lbPMR0V8CwI/aKMCQI0Qt
- KfwCFCQ7ZAE+1VwCow8NjwIrniZJHSQyYOUARSWLaxtuASG8UMb4OcBv/2/c50IDs0EilmDnJuPVp
- daV7TEGIuIi6Qo0VVjoefRuX40ooIf9UX70zC4zHiMVX2lizECEOycqCTEBxPUG4lO0zGsfmXUL5j
- URSDcF0UsHdbNsn9c/9XyuZobiwPx0BH7vC9DOXuX0NLrIGLVkyMqHYJLPZ7PJQgBaA9hxv8lYKxb
- KTBRT1HRrn6+daubwjHAmloyvzbc0GqFTryZemsQRi98J4cuYMgX/MdeStqss6HT3gpHcF9fFQz9o
- AZA2fqZUxi3VSMis8I+xw44/vURg9p/8iNXpubN8KSSXTGQDg/tXnJTRZTGLyA/IaoT5kkPoxd6IL
- JcAmoH+uEECEsfhYzMpY+9c/SBQ0JVA7DGH2kkiI6NOCPNNKywKhPGQNA9b3G9BJwsz6/vPz1mfkt
- Vh+lFG63CeqqYXlmaIWey5fBSExP0I1V5qeO9bLmQ/panzaXJ9VGVKrGHpLG46C4LHHyez6A5sHYE
- Wh3ttvT7shNIeqlhpLZMUVDDSNk3I43Gb1fUGkj2awGwOlMLdyeaHZb96iVeGF/VMkqsFUv0+lgL7
- kDBAn8DU1FpB7o9e9R8PmEb9Y6tJ8hd47pBz4kpoWv83KNX/8Q+A9x4I/Vh4s9dIt8OH53LPtjdpC
- /eE5Lsw9ZQzi6M1VTu6YgjwL+NoWGs5f/ykqh1Sw5oouXlRIF/RG+iZmDUOgMTeWI0FAT2U0v81ML
- Y6ex41tQ1r/Yq18JK0DHS/tHMjMD8caM5DvXGetgWEC6jB+9uyyWRTmhR0UrLDPOAgpD4LpLcTGEW
- daQmQXCQGPTi+TuOKJTsL3ADjCL04ysfapPVMMhWLIDRlD8CV3b6E6mJMYyQ0XgD09IcQck21/8NB
- 6Q0TWAhfKyMk5wbnwmJ5cnIgj4easNzmZNPO+tmsvSkkUkdUn+3GhpFYn3XEdP4qmiJazO+0DS3kv
- Y+IyWtDZUYE8hnG5N6n4HkYcymj/6qNxvMgVc
-From: "=?utf-8?B?TXVybG9ycw==?=" <murlors@foxmail.com>
-To: "=?utf-8?B?dS1ib290?=" <u-boot@lists.u-boot-project.org>
-Cc: "=?utf-8?B?dS1ib290?=" <u-boot@0leil.net>,
- "=?utf-8?B?am9uYXM=?=" <jonas@kwiboo.se>,
- "=?utf-8?B?a2V2ZXIueWFuZw==?=" <kever.yang@rock-chips.com>,
- "=?utf-8?B?Y3lt?=" <cym@rock-chips.com>
-Subject: [BUG] ram: rk3399: pctl_start() writes to the stack instead of GRF
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id zFA6k9gBFHBj for <u-boot@lists.u-boot-project.org>;
+ Tue, 29 Dec 2026 12:51:30 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org D02DA403A7
+Authentication-Results: smtp4.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::52e"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2a00:1450:4864:20::52e; helo=mail-ed1-x52e.google.com;
+ envelope-from=ricardo@pardini.net; receiver=<UNKNOWN> 
+Authentication-Results: smtp4.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=pardini.net
+Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256
+ header.s=google header.b=FqTUKG1L
+Received: from mail-ed1-x52e.google.com (mail-ed1-x52e.google.com
+ [IPv6:2a00:1450:4864:20::52e])
+ by smtp4.osuosl.org (Postfix) with ESMTPS id D02DA403A7
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 12:51:29 +0000 (UTC)
+Received: by mail-ed1-x52e.google.com with SMTP id
+ 4fb4d7f45d1cf-6c2a323e1cbso10293281a12.1
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 04:51:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=pardini.net; s=google; t=1798548687; x=1799153487;
+ darn=lists.u-boot-project.org; 
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=KkE0+QOgK0C9Gsq8BwUO39UaW8RkZCklBFh3u6eqK04=;
+ b=FqTUKG1L0JWsjNUBaLPhWJXgmpyZCvm2QSVDBPBLZcNHP31sq//kuBSDWM1URJbqPH
+ XKQweLm496LWNwV7o1aRxbeg4uP/4fUwqDUEtdmv59x1Y284kC55oEStWEly8X+u0f7P
+ eysjcqy784mvQ0klHzwtXaw+IMR4NcRV7ficyakJTDM0B5L+4nFuspyy9eQUVjpw2gkS
+ vVoQfbLlSPkwfaDeWrN3VzGLiJ6TfJVUu3gu7cF8UI7UWjiImVhPKGIpAQ5jrY6/talm
+ Ll+K3vE6uX8+MsgXQ3Tk3xx7Y7s0Iup1ANf1kOpZATDfb5C+P1b/+ORuZhntzAz+x1kD
+ T7dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798548687; x=1799153487;
+ h=content-transfer-encoding:content-type:in-reply-to:from
+ :content-language:references:cc:to:subject:user-agent:mime-version
+ :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=KkE0+QOgK0C9Gsq8BwUO39UaW8RkZCklBFh3u6eqK04=;
+ b=jwb3ae3UwufUl5djfb3Et2uZ/d7BLaoDyd4Ne6mDJx0s7tU7iKOZudVS3lJt5d39AT
+ 6qoQfdOzqPVwyd0Q+Za3aO3oR4vqDD2hKuVi838vond+WWjfM2cnrX5VEsh3kVi4eX3C
+ JxwB9HsVkQZEIZ4dXyvW/AkYmOja8S/slcZMA6SgvTup5FcosZriNcSGgx24WCbm1P+o
+ 6xlPrTWrWfjMKudlG7VTtuXCb54BlOKikM6PWT7SU1cjJfNjX15Aeu3ZkomDhNb9oKdz
+ jVs3gbURuXcMrnERhyolWRkmFrb9/wj+wYFSSVDggvOvwsDhSJPgPzlKaCmWWlCdJ6M5
+ r5vw==
+X-Gm-Message-State: AB4q+uH0s3RxrkRpTncLx4FRBoeyeqtMg+CvR7OEWPUwNlMjeiHMfAKR
+ rFjXOnDyrVywgfjysFuFjcnmUWj+RuFBVZOFS1GLXwpITjSNrm02dRxLjXEsT3onBw==
+X-Gm-Gg: AZFdTZfnwpztH+TW+GAtdHfmoZBvwS8GyjU0dNVqVc9SFwFtJfV4nGcof9gxNAaBnrD
+ 4Ei0JivayaFudITiyvcWLyUYxcmiLFlVupUp6xN/UCzK/bDTncbaMZs4pbbEP4K1ZJbNLmX8dh7
+ G3cntzn8BFhiVLf5Dyd6J7kK70ekFGKfAVHRsBPj4I7S9OXZI1Nxp6022KeWKVqyDMum49NzXCD
+ YTKq3cog7OHiF25DWqORl6MpXNlU3xAV+Dd9OI9mp5qmMzFc5q647X5qtTeCpHYmylrQgfmTDhb
+ TVRa1KM9vFoPD3rl/MfndnSS8izw5XV9kL7U141vdYkdEYiqPuQsglRxtXanqq+xkQ4G4sBo9vX
+ WxaSJohUP17BwiL4jsuBWRl4zqdCKBOExJV1UvKrkx4LXkWZDT8CBPGzXPzt4xNjL7d+d2brddg
+ +qiDyTPxZFiQGU0PwDGHBf1QkL2mwqQpxwT9TqvNtXf7/I7FljcUIWXpJeFSaWCmuSMzL/qg02g
+ S3EPUT+/aeSJEm99llSpEyAYzFs3eeVQwaJlcYQSEqjxcJiqPA6nUdy3TGJvlujwdPtTNvMiNlU
+ qf8Afhw7TuvxJlTNdMfY18UXAf0MGQuzErT3II5YoBH/09460rk3Wu4A7L2iLBqv5KKPKy5IWxp
+ WUHPJB0F/ofcfZaKt8z535JakRkN9jz/0owUcBVbKQrY5ZrGbnRmyD7/1euQaei6gfkKIpvnbb3
+ HZu4cVr/HOMXJVSQwB5bPzOA==
+X-Received: by 2002:a17:907:c1b:b0:c55:4eec:57e4 with SMTP id
+ a640c23a62f3a-c59ea92f74fmr1297788766b.24.1798548687000; 
+ Tue, 29 Dec 2026 04:51:27 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:9df9:9867:bb92:ae64?
+ (2a02-a466-4d7a-0-9df9-9867-bb92-ae64.fixed6.kpn.net.
+ [2a02:a466:4d7a:0:9df9:9867:bb92:ae64])
+ by smtp.gmail.com with ESMTPSA id
+ a640c23a62f3a-c599a5cb4a6sm880926666b.14.2026.12.29.04.51.25
+ (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+ Tue, 29 Dec 2026 04:51:26 -0800 (PST)
+Message-ID: <ee40ad9b-885b-4b61-9d1e-fbcd57477340@pardini.net>
+Date: Tue, 29 Dec 2026 13:51:25 +0100
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="----=_NextPart_6B339A4D_9423FFE0_3414CEC0"
-Content-Transfer-Encoding: 8Bit
-Date: Tue, 29 Dec 2026 19:32:29 +0800
-X-Priority: 3
-Message-ID: <tencent_B3C5B98C4C92DECBE03D0D6CBC8D1202540A@qq.com>
-X-QQ-MIME: TCMime 1.0 by Tencent
-X-Mailer: QQMail 2.x
-X-QQ-Mailer: QQMail 2.x
-X-QQ-mid: xmsezc52-0t1798543949te9w6csux
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC 1/6] rockchip: Keep boot mode register across the
+ download mode reset
+To: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Cc: u-boot@lists.u-boot-project.org, Tom Rini <trini@konsulko.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Quentin Schulz <u-boot@0leil.net>, Jonas Karlman <jonas@kwiboo.se>,
+ Johan Jonker <jbx6244@gmail.com>, Tianling Shen <cnsztl@gmail.com>
+References: <20261226-rockchip-download-key-v1-0-8820397a9455@pardini.net>
+ <20261226-rockchip-download-key-v1-1-8820397a9455@pardini.net>
+ <CAC928HbQHNDMq0cB4WySLMg3qpWSww5BqAaJrtJm5CkomqNUUA@mail.gmail.com>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <CAC928HbQHNDMq0cB4WySLMg3qpWSww5BqAaJrtJm5CkomqNUUA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Tue, 29 Dec 2026 14:24:56 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -135,281 +165,139 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-0.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_EXCESS_BASE64,HEADER_FROM_DIFFERENT_DOMAINS,
-	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_PASS autolearn=no
+X-Spam-Status: No, score=-7.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_SANE_1 autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is a multi-part message in MIME format.
+Hi Massimo,
 
-------=_NextPart_6B339A4D_9423FFE0_3414CEC0
-Content-Type: text/plain;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
+Thanks for the review.
 
-SGkgUXVlbnRpbiwgYWxsLA0KDQoNCkluIGRyaXZlcnMvcmFtL3JvY2tjaGlwL3NkcmFtX3Jr
-MzM5OS5jLCBwY3RsX3N0YXJ0KCkgcGFzc2VzIHRoZQ0KYWRkcmVzc2VzIG9mIHR3byBsb2Nh
-bCBwb2ludGVyIHZhcmlhYmxlcyB0byB3cml0ZWwoKS4gVGhlIGhlbHBlcg0KZ2V0X2RkcmMw
-X2NvbigpIGFscmVhZHkgcmV0dXJucyB0aGUgYWRkcmVzcyBvZiB0aGUgY29ycmVzcG9uZGlu
-Zw0KR1JGIHJlZ2lzdGVyLg0KDQoNCiZuYnNwOyAmbmJzcDsgdTMyICpkZHJjMF9jb25fMCA9
-IGdldF9kZHJjMF9jb24oZHJhbSwgMCk7DQombmJzcDsgJm5ic3A7IC4uLg0KJm5ic3A7ICZu
-YnNwOyB1MzIgKmRkcmMxX2Nvbl8wID0gZ2V0X2RkcmMwX2NvbihkcmFtLCAxKTsNCiZuYnNw
-OyAmbmJzcDsgLi4uDQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2Rk
-cmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODEyICovDQombmJzcDsgJm5ic3A7IHdyaXRl
-bCgweDAxMDAwMTAwLCAmYW1wO2RkcmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODI5ICov
-DQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2RkcmMxX2Nvbl8wKTsg
-Jm5ic3A7IC8qIGxpbmUgODUwICovDQombmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMTAw
-LCAmYW1wO2RkcmMxX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODY2ICovDQoNCg0KTGluZSBu
-dW1iZXJzIHJlZmVyIHRvIG1haW4gYXQgYWY5ODY2MGQ1OTY0LiBUaGUgc2FtZSBjb2RlIGlz
-IGluDQp2MjAyNS4xMC4NCg0KDQpJbiBteSBkb3duc3RyZWFtIHYyMDI1LjEwIEFBcmNoNjQg
-VFBMIGJ1aWxkLCBHQ0MgMTQuMy4wIGlubGluZWQNCnBjdGxfc3RhcnQoKSBpbnRvIHJrMzM5
-OV9kbWNfcHJvYmUoKSBhbmQgZW1pdHRlZCBmb3VyIHN0b3JlcyB0byB0aGUNCnN0YWNrLiBJ
-IHZlcmlmaWVkIHRoYXQgdGhlc2UgaW5zdHJ1Y3Rpb25zIG1hdGNoIHRoZSBieXRlcyByZWFk
-IGJhY2sNCmZyb20gdGhlIGJvYXJkJ3MgZU1NQy4NCg0KDQombmJzcDsgJm5ic3A7IEFkZHJl
-c3MgJm5ic3A7ICZuYnNwOyAmbmJzcDsgSW5zdHJ1Y3Rpb24gJm5ic3A7ICZuYnNwOyAmbmJz
-cDsgJm5ic3A7ICZuYnNwOyBWYWx1ZSBpbiB3MA0KJm5ic3A7ICZuYnNwOyBmZjhjYTM4MCAm
-bmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgw
-MTAwMDAwMA0KJm5ic3A7ICZuYnNwOyBmZjhjYTNiMCAmbmJzcDsgJm5ic3A7ICZuYnNwO3N0
-ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgwMTAwMDEwMA0KJm5ic3A7ICZuYnNw
-OyBmZjhjYTQyNCAmbmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTY4XSAmbmJz
-cDsgJm5ic3A7MHgwMTAwMDAwMA0KJm5ic3A7ICZuYnNwOyBmZjhjYTQ1OCAmbmJzcDsgJm5i
-c3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTY4XSAmbmJzcDsgJm5ic3A7MHgwMTAwMDEwMA0K
-DQoNCk5vbmUgb2YgdGhlc2UgZm91ciB3cml0ZXMgcmVhY2hlcyBHUkZfRERSQzBfQ09OMCAo
-MHhmZjc3ZTM4MCkgb3INCkdSRl9ERFJDMV9DT04wICgweGZmNzdlMzg4KS4NCg0KDQpUaGlz
-IGxvb2tzIGxpa2UgYSBwb3J0aW5nIGVycm9yLiBSb2NrY2hpcCdzIGRvd25zdHJlYW0gaW1w
-bGVtZW50YXRpb24NCihyb2NrY2hpcC1saW51eC91LWJvb3QgY29tbWl0IDhiMzZlYzlmZWJh
-Mykgd3JvdGUgZGlyZWN0bHkgdG8NCiZhbXA7ZHJhbS0mZ3Q7Z3JmLSZndDtkZHJjMF9jb24w
-IGFuZCAmYW1wO2RyYW0tJmd0O2dyZi0mZ3Q7ZGRyYzFfY29uMC4gTWFpbmxpbmUgY29tbWl0
-DQphMGFlYmU4Mzk4NDEgaW50cm9kdWNlZCBnZXRfZGRyYzBfY29uKCkgYnV0IGtlcHQgdGhl
-ICcmYW1wOycgaW4gd3JpdGVsKCkuDQpDb21taXQgNDEwZDc4NjNiYzk2IGNvcnJlY3RlZCB0
-aGUgY2hhbm5lbCAxIGFkZHJlc3MgcmV0dXJuZWQgYnkgdGhlDQpoZWxwZXIuIFRoZSBuZXh0
-IGNvbW1pdCwgMGNhY2MyNzU2OWYzLCBjYXJyaWVkIHRoZSBleHRyYSAnJmFtcDsnIG92ZXIg
-dG8NCmFsbCBmb3VyIGNhbGwgc2l0ZXMuDQoNCg0KVGhlIFJLMzM5OSBUUk0gKHYxLjQsIFBh
-cnQgMSwgcHAuIDM5My0zOTYpIGlkZW50aWZpZXMgYml0IDggb2YNCkdSRl9ERFJDezAsMX1f
-Q09OMCBhcyBkZHJ7MCwxfV9pZV9wb2xhcml0eSwgd2l0aCBiaXQgMjQgYXMgaXRzIHdyaXRl
-DQplbmFibGUuIFJvY2tjaGlwJ3MgY29kZSBjbGVhcnMgYml0IDggYmVmb3JlIHdyaXRpbmcg
-UEhZX0RMTF9SU1RfRU4NCmFuZCBwb2xsaW5nIGRlbmFsaV9jdGxbMjAzXSwgdGhlbiBzZXRz
-IGl0IGFnYWluIG9uY2UgdGhlIGNvbnRyb2xsZXINCmlzIHJlYWR5Lg0KDQoNCkkgZm91bmQg
-dGhpcyB3aGlsZSBpbnZlc3RpZ2F0aW5nIExpbnV4ICJCYWQgcGFnZSBtYXAiIGVycm9ycyBv
-biBhDQpGaW5lMzM5OSAoUkszMzk5LCA0IEdpQiBMUEREUjQgYXQgODAwIE1IeiwgbmF0aXZl
-IFUtQm9vdCBUUEwpLiBUaGUNCjIzIHJlcG9ydHMgc3Bhbm5lZCBzZXZlcmFsIHByb2Nlc3Nl
-cyBhbmQgMjIgZGlzdGluY3QgcGFnZSBmcmFtZQ0KbnVtYmVycyAoUEZOcykuIEluIDEzIG9m
-IHRoZSAyMyByZXBvcnRzLCB0aGUgbG93IHNpeCBiaXRzIG9mIHRoZSBQRk4NCndlcmUgaWRl
-bnRpY2FsIChQRk4gJSA2NCA9PSA2MikuIFRoYXQgcGF0dGVybiBsZWQgbWUgdG8gcmV2aWV3
-IEREUg0KaW5pdGlhbGl6YXRpb24uDQoNCg0KSSBoYXZlbid0IHRlc3RlZCBhIGZpeCBvbiBo
-YXJkd2FyZSBvciBlc3RhYmxpc2hlZCBhbnkgbGluayBiZXR3ZWVuDQp0aGUgbWlzc2luZyB3
-cml0ZXMgYW5kIHRoZSBMaW51eCBlcnJvcnMuDQoNCg0KR2l2ZW4gaG93IGxvbmcgdGhpcyBj
-b2RlIGhhcyBiZWVuIGluIHVzZSwgd291bGQgeW91IHJlY29tbWVuZA0KZHJvcHBpbmcgdGhl
-IGV4dHJhICcmYW1wOycgYXQgYWxsIGZvdXIgc2l0ZXM/IEFyZSB0aGVyZSBhbnkgY2F2ZWF0
-cyB0bw0KcmVzdG9yaW5nIHRoaXMgc2VxdWVuY2Ugb24gRERSMywgTFBERFIzIG9yIExQRERS
-NCBib2FyZHM/DQoNCg0KSWYgeW91IGFncmVlIHRoaXMgaXMgdGhlIHJpZ2h0IGZpeCwgSSBj
-YW4gdGVzdCBpdCBvbiBteSBSSzMzOTkNCmJvYXJkIGFuZCBzZW5kIGEgcGF0Y2ggdG8gdGhl
-IGxpc3QuDQoNCg0KQmVzdCByZWdhcmRzLA0KTXVybG9ycw==
+On Mon, 28 Dec 2026 13:33:44 +0100, Massimo Pegorer wrote:
+>> On RK3568 and RK3588 BOOT_MODE_REG is reset to 0 when the board is
+>> reset after TF-A has been loaded, so the flag is lost and the board
+>
+> It would be useful to specify which version of TF-A you are referring to.
 
-------=_NextPart_6B339A4D_9423FFE0_3414CEC0
-Content-Type: text/html;
-	charset="utf-8"
-Content-Transfer-Encoding: base64
+On RK3588 both mainline (v2.13.0 on my board, v2.16.0 does the same) and the
+vendor blobs set it. On RK3568 only the vendor blobs do.
 
-PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9u
-dC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+
-SGkgUXVlbnRpbiwgYWxsLDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUt
-c3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
-KTsgbGluZS1oZWlnaHQ6IDEuNTsiPjxiciAgLz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
-bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5JbiBkcml2ZXJzL3JhbS9yb2Nr
-Y2hpcC9zZHJhbV9yazMzOTkuYywgcGN0bF9zdGFydCgpIHBhc3NlcyB0aGU8L2Rpdj48ZGl2
-IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
-emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5hZGRy
-ZXNzZXMgb2YgdHdvIGxvY2FsIHBvaW50ZXIgdmFyaWFibGVzIHRvIHdyaXRlbCgpLiBUaGUg
-aGVscGVyPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5
-c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhl
-aWdodDogMS41OyI+Z2V0X2RkcmMwX2NvbigpIGFscmVhZHkgcmV0dXJucyB0aGUgYWRkcmVz
-cyBvZiB0aGUgY29ycmVzcG9uZGluZzwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAt
-YXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigw
-LCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPkdSRiByZWdpc3Rlci48L2Rpdj48ZGl2IHN0
-eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6
-IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIgIC8+
-PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11
-aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDog
-MS41OyI+Jm5ic3A7ICZuYnNwOyB1MzIgKmRkcmMwX2Nvbl8wID0gZ2V0X2RkcmMwX2Nvbihk
-cmFtLCAwKTs8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwg
-c3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUt
-aGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IC4uLjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQt
-ZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29s
-b3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgdTMy
-ICpkZHJjMV9jb25fMCA9IGdldF9kZHJjMF9jb24oZHJhbSwgMSk7PC9kaXY+PGRpdiBzdHls
-ZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAx
-NHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZu
-YnNwOyAuLi48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwg
-c3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUt
-aGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IHdyaXRlbCgweDAxMDAwMDAwLCAmYW1wO2Rk
-cmMwX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODEyICovPC9kaXY+PGRpdiBzdHlsZT0iZm9u
-dC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBj
-b2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZuYnNwOyB3
-cml0ZWwoMHgwMTAwMDEwMCwgJmFtcDtkZHJjMF9jb25fMCk7ICZuYnNwOyAvKiBsaW5lIDgy
-OSAqLzwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0
-ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWln
-aHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgd3JpdGVsKDB4MDEwMDAwMDAsICZhbXA7ZGRyYzFf
-Y29uXzApOyAmbmJzcDsgLyogbGluZSA4NTAgKi88L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
-bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJzcDsgJm5ic3A7IHdyaXRl
-bCgweDAxMDAwMTAwLCAmYW1wO2RkcmMxX2Nvbl8wKTsgJm5ic3A7IC8qIGxpbmUgODY2ICov
-PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11
-aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDog
-MS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lz
-dGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsg
-bGluZS1oZWlnaHQ6IDEuNTsiPkxpbmUgbnVtYmVycyByZWZlciB0byBtYWluIGF0IGFmOTg2
-NjBkNTk2NC4gVGhlIHNhbWUgY29kZSBpcyBpbjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFt
-aWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6
-IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPnYyMDI1LjEwLjwvZGl2PjxkaXYg
-c3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6
-ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPjxiciAg
-Lz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVt
-LXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0
-OiAxLjU7Ij5JbiBteSBkb3duc3RyZWFtIHYyMDI1LjEwIEFBcmNoNjQgVFBMIGJ1aWxkLCBH
-Q0MgMTQuMy4wIGlubGluZWQ8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxl
-LXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwg
-MCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5wY3RsX3N0YXJ0KCkgaW50byByazMzOTlfZG1jX3By
-b2JlKCkgYW5kIGVtaXR0ZWQgZm91ciBzdG9yZXMgdG8gdGhlPC9kaXY+PGRpdiBzdHlsZT0i
-Zm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4
-OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+c3RhY2suIEkgdmVy
-aWZpZWQgdGhhdCB0aGVzZSBpbnN0cnVjdGlvbnMgbWF0Y2ggdGhlIGJ5dGVzIHJlYWQgYmFj
-azwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0t
-dWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6
-IDEuNTsiPmZyb20gdGhlIGJvYXJkJ3MgZU1NQy48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
-bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIgIC8+PC9kaXY+PGRpdiBz
-dHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXpl
-OiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7
-ICZuYnNwOyBBZGRyZXNzICZuYnNwOyAmbmJzcDsgJm5ic3A7IEluc3RydWN0aW9uICZuYnNw
-OyAmbmJzcDsgJm5ic3A7ICZuYnNwOyAmbmJzcDsgVmFsdWUgaW4gdzA8L2Rpdj48ZGl2IHN0
-eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6
-IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJzcDsg
-Jm5ic3A7IGZmOGNhMzgwICZuYnNwOyAmbmJzcDsgJm5ic3A7c3RyIHcwLCBbc3AsICMxNjBd
-ICZuYnNwOyAmbmJzcDsweDAxMDAwMDAwPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6
-IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdi
-KDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+Jm5ic3A7ICZuYnNwOyBmZjhjYTNiMCAm
-bmJzcDsgJm5ic3A7ICZuYnNwO3N0ciB3MCwgW3NwLCAjMTYwXSAmbmJzcDsgJm5ic3A7MHgw
-MTAwMDEwMDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBz
-eXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1o
-ZWlnaHQ6IDEuNTsiPiZuYnNwOyAmbmJzcDsgZmY4Y2E0MjQgJm5ic3A7ICZuYnNwOyAmbmJz
-cDtzdHIgdzAsIFtzcCwgIzE2OF0gJm5ic3A7ICZuYnNwOzB4MDEwMDAwMDA8L2Rpdj48ZGl2
-IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
-emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mbmJz
-cDsgJm5ic3A7IGZmOGNhNDU4ICZuYnNwOyAmbmJzcDsgJm5ic3A7c3RyIHcwLCBbc3AsICMx
-NjhdICZuYnNwOyAmbmJzcDsweDAxMDAwMTAwPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
-bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
-cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5
-bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTog
-MTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPk5vbmUgb2Yg
-dGhlc2UgZm91ciB3cml0ZXMgcmVhY2hlcyBHUkZfRERSQzBfQ09OMCAoMHhmZjc3ZTM4MCkg
-b3I8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVt
-LXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0
-OiAxLjU7Ij5HUkZfRERSQzFfQ09OMCAoMHhmZjc3ZTM4OCkuPC9kaXY+PGRpdiBzdHlsZT0i
-Zm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4
-OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2
-PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZv
-bnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsi
-PlRoaXMgbG9va3MgbGlrZSBhIHBvcnRpbmcgZXJyb3IuIFJvY2tjaGlwJ3MgZG93bnN0cmVh
-bSBpbXBsZW1lbnRhdGlvbjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUt
-c3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAw
-KTsgbGluZS1oZWlnaHQ6IDEuNTsiPihyb2NrY2hpcC1saW51eC91LWJvb3QgY29tbWl0IDhi
-MzZlYzlmZWJhMykgd3JvdGUgZGlyZWN0bHkgdG88L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
-bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4mYW1wO2RyYW0tJmd0O2dyZi0m
-Z3Q7ZGRyYzBfY29uMCBhbmQgJmFtcDtkcmFtLSZndDtncmYtJmd0O2RkcmMxX2NvbjAuIE1h
-aW5saW5lIGNvbW1pdDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lz
-dGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsg
-bGluZS1oZWlnaHQ6IDEuNTsiPmEwYWViZTgzOTg0MSBpbnRyb2R1Y2VkIGdldF9kZHJjMF9j
-b24oKSBidXQga2VwdCB0aGUgJyZhbXA7JyBpbiB3cml0ZWwoKS48L2Rpdj48ZGl2IHN0eWxl
-PSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0
-cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5Db21taXQgNDEw
-ZDc4NjNiYzk2IGNvcnJlY3RlZCB0aGUgY2hhbm5lbCAxIGFkZHJlc3MgcmV0dXJuZWQgYnkg
-dGhlPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
-bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
-dDogMS41OyI+aGVscGVyLiBUaGUgbmV4dCBjb21taXQsIDBjYWNjMjc1NjlmMywgY2Fycmll
-ZCB0aGUgZXh0cmEgJyZhbXA7JyBvdmVyIHRvPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
-bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
-cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+YWxsIGZvdXIgY2FsbCBzaXRlcy48
-L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
-OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
-LjU7Ij48YnIgIC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0
-ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBs
-aW5lLWhlaWdodDogMS41OyI+VGhlIFJLMzM5OSBUUk0gKHYxLjQsIFBhcnQgMSwgcHAuIDM5
-My0zOTYpIGlkZW50aWZpZXMgYml0IDggb2Y8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWls
-eTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiBy
-Z2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5HUkZfRERSQ3swLDF9X0NPTjAgYXMg
-ZGRyezAsMX1faWVfcG9sYXJpdHksIHdpdGggYml0IDI0IGFzIGl0cyB3cml0ZTwvZGl2Pjxk
-aXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQt
-c2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPmVu
-YWJsZS4gUm9ja2NoaXAncyBjb2RlIGNsZWFycyBiaXQgOCBiZWZvcmUgd3JpdGluZyBQSFlf
-RExMX1JTVF9FTjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVt
-LCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGlu
-ZS1oZWlnaHQ6IDEuNTsiPmFuZCBwb2xsaW5nIGRlbmFsaV9jdGxbMjAzXSwgdGhlbiBzZXRz
-IGl0IGFnYWluIG9uY2UgdGhlIGNvbnRyb2xsZXI8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZh
-bWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9y
-OiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5pcyByZWFkeS48L2Rpdj48ZGl2
-IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
-emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIg
-IC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
-bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
-dDogMS41OyI+SSBmb3VuZCB0aGlzIHdoaWxlIGludmVzdGlnYXRpbmcgTGludXggIkJhZCBw
-YWdlIG1hcCIgZXJyb3JzIG9uIGE8L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFw
-cGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwg
-MCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5GaW5lMzM5OSAoUkszMzk5LCA0IEdpQiBMUERE
-UjQgYXQgODAwIE1IeiwgbmF0aXZlIFUtQm9vdCBUUEwpLiBUaGU8L2Rpdj48ZGl2IHN0eWxl
-PSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0
-cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij4yMyByZXBvcnRz
-IHNwYW5uZWQgc2V2ZXJhbCBwcm9jZXNzZXMgYW5kIDIyIGRpc3RpbmN0IHBhZ2UgZnJhbWU8
-L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
-OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
-LjU7Ij5udW1iZXJzIChQRk5zKS4gSW4gMTMgb2YgdGhlIDIzIHJlcG9ydHMsIHRoZSBsb3cg
-c2l4IGJpdHMgb2YgdGhlIFBGTjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBw
-bGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAw
-LCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPndlcmUgaWRlbnRpY2FsIChQRk4gJSA2NCA9PSA2
-MikuIFRoYXQgcGF0dGVybiBsZWQgbWUgdG8gcmV2aWV3IEREUjwvZGl2PjxkaXYgc3R5bGU9
-ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRw
-eDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPmluaXRpYWxpemF0
-aW9uLjwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0
-ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWln
-aHQ6IDEuNTsiPjxiciAgLz48L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxl
-LXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwg
-MCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij5JIGhhdmVuJ3QgdGVzdGVkIGEgZml4IG9uIGhhcmR3
-YXJlIG9yIGVzdGFibGlzaGVkIGFueSBsaW5rIGJldHdlZW48L2Rpdj48ZGl2IHN0eWxlPSJm
-b250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNpemU6IDE0cHg7
-IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij50aGUgbWlzc2luZyB3
-cml0ZXMgYW5kIHRoZSBMaW51eCBlcnJvcnMuPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1p
-bHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjog
-cmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYgc3R5
-bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTog
-MTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPkdpdmVuIGhv
-dyBsb25nIHRoaXMgY29kZSBoYXMgYmVlbiBpbiB1c2UsIHdvdWxkIHlvdSByZWNvbW1lbmQ8
-L2Rpdj48ZGl2IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVp
-OyBmb250LXNpemU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAx
-LjU7Ij5kcm9wcGluZyB0aGUgZXh0cmEgJyZhbXA7JyBhdCBhbGwgZm91ciBzaXRlcz8gQXJl
-IHRoZXJlIGFueSBjYXZlYXRzIHRvPC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1h
-cHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAs
-IDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+cmVzdG9yaW5nIHRoaXMgc2VxdWVuY2Ugb24g
-RERSMywgTFBERFIzIG9yIExQRERSNCBib2FyZHM/PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1m
-YW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3RlbS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xv
-cjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdodDogMS41OyI+PGJyICAvPjwvZGl2PjxkaXYg
-c3R5bGU9ImZvbnQtZmFtaWx5OiAtYXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6
-ZTogMTRweDsgY29sb3I6IHJnYigwLCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPklmIHlv
-dSBhZ3JlZSB0aGlzIGlzIHRoZSByaWdodCBmaXgsIEkgY2FuIHRlc3QgaXQgb24gbXkgUksz
-Mzk5PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
-bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
-dDogMS41OyI+Ym9hcmQgYW5kIHNlbmQgYSBwYXRjaCB0byB0aGUgbGlzdC48L2Rpdj48ZGl2
-IHN0eWxlPSJmb250LWZhbWlseTogLWFwcGxlLXN5c3RlbSwgc3lzdGVtLXVpOyBmb250LXNp
-emU6IDE0cHg7IGNvbG9yOiByZ2IoMCwgMCwgMCk7IGxpbmUtaGVpZ2h0OiAxLjU7Ij48YnIg
-IC8+PC9kaXY+PGRpdiBzdHlsZT0iZm9udC1mYW1pbHk6IC1hcHBsZS1zeXN0ZW0sIHN5c3Rl
-bS11aTsgZm9udC1zaXplOiAxNHB4OyBjb2xvcjogcmdiKDAsIDAsIDApOyBsaW5lLWhlaWdo
-dDogMS41OyI+QmVzdCByZWdhcmRzLDwvZGl2PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAt
-YXBwbGUtc3lzdGVtLCBzeXN0ZW0tdWk7IGZvbnQtc2l6ZTogMTRweDsgY29sb3I6IHJnYigw
-LCAwLCAwKTsgbGluZS1oZWlnaHQ6IDEuNTsiPk11cmxvcnM8L2Rpdj4=
+>> just boots again. To fix this the SOC_CON1 reg value is reset prior to
+>> issuing a global reset.
+>
+> Can you add more details on this? The code in the patch does two different
+> things for the RK3568 and RK3588, and the TRMs do not help clarify this.
+> For the RK3568, it clears the 'enable reset hold' bit related to PMUGRF,
+> where the BOOT_MODE_REG is located. For the RK3588, it clears the entire
+> PMU1GRF_SOC_CON1 register, setting to 0 the "chip output reset width, equals
+> to [register value]*256" (description from the TRM): what does this mean and
+> imply?
 
-------=_NextPart_6B339A4D_9423FFE0_3414CEC0--
+I ran some tests on both, and both need the change, for different reasons.
 
+On RK3588 (R58X-Pro, mainline TF-A) I wrote a marker to the OS_REG next to
+BOOT_MODE_REG, reset, and read it back:
+
+  reset           reset_width   marker     CRU_GLBRST_ST
+  first global    0xffff        lost       0x0
+  second global   0xffff        lost       0x0
+  first global    0x1           survived   0x1
+  first global    0x0           survived   0x1
+
+So with the 0xffff set by TF-A, the global reset ends up looking like a
+power-on reset: the reset status is empty and the OS_REG content is gone. It
+also takes about 0.3 s longer. With 0 or 1 it's a plain warm reset and the
+register is kept.
+
+My guess is that the pulse goes out on the tsadc_shut pin, which TF-A also
+enables as reset output in system_reset_init(), and comes back as NPOR. The
+RK3576 code in TF-A describes this, and disables that output when a BootROM
+mode is requested [2]. The RK3588 code doesn't. I haven't confirmed it, and
+it may depend on the board.
+
+On RK3568 (vendor BL31 v1.44) the reset is a warm one in both cases, and a
+marker in PMU_GRF_OS_REG11 always survives. BOOT_MODE_REG (OS_REG0) doesn't:
+
+  value written          reset hold bit    result
+  BOOT_BROM_DOWNLOAD     set by BL31       normal boot
+  BOOT_BROM_DOWNLOAD     cleared           MaskROM
+  BOOT_UMS               set by BL31       normal boot
+  BOOT_UMS               cleared           U-Boot starts ums
+
+U-Boot itself checks for BOOT_UMS, so with the bit set the value is already
+gone when U-Boot reads it. I don't know why OS_REG0 is lost and OS_REG11
+isn't. CRU_GLB_RST_ST also differs: 0x0 with the bit set, 0x1 with it
+cleared.
+
+I also tried RK3576 (vendor BL31 v1.24): U-Boot resets through PSCI there,
+and the download flag works as is.
+
+I'll put this in the commit message for v2.
+
+> BTW, I did not find - in the current TF-A sources for RK3568 - where the
+> 'enable reset hold' bit is set. I also noted that Jonas stated in his RFC
+> that "the RK356x TF-A blobs will clear SOC_CON1 as part of a PSCI reset",
+> but I did not find that either. While, for RK3588, the system_reset_init() sets
+> the reset_width to 0xffff in [1].
+>
+> [1] https://elixir.bootlin.com/arm-trusted-firmware/v2.16.0/source/plat/rockchip/rk3588/drivers/soc/soc.c#L76
+
+Right, for RK3568 it's only in the vendor blobs: they set the bit, and clear
+it again on a PSCI reset. U-Boot's CRU reset doesn't go through that code, so
+the bit is still set there.
+
+>> +__weak void rockchip_boot_mode_prepare_dnl_reset(void)
+>> +{
+>> +}
+>
+> Suggestion: rockchip_dnl_flag_retain_on_reset()
+
+Ack.
+
+>>  void set_back_to_bootrom_dnl_flag(void)
+>>  {
+>> +       rockchip_boot_mode_prepare_dnl_reset();
+>>         writel(BOOT_BROM_DOWNLOAD, CONFIG_ROCKCHIP_BOOT_MODE_REG);
+>>  }
+>
+> As this single-line-body function has file scope only and is called just once,
+> I would drop it and move the line into rockchip_dnl_mode_check(), along with
+> the call to the new function. I do not see a reason for the new function to
+> come before the BOOT_MODE_REG setting: I would call it just before do_reset(),
+> as it is related to reset issuing.
+
+Agreed on both, for v2.
+
+>> +#define PMUGRF_SOC_CON1                        0x0104
+>
+> I would use the same notation of the TRM (PMU_GRF_SOC_CON1)
+> or maybe the same definition used by TF-A code:
+>
+> #define PMU_GRF_SOC_CON(i) (0x0100 + i * 4)
+
+I'll use PMU_GRF_SOC_CON1, and name the bits, too.
+
+>> +/*
+>> + * TF-A sets PMUGRF_SOC_CON1, which makes the global reset also clear the
+>> + * boot mode register: the BOOT_BROM_DOWNLOAD flag is lost and the board
+>> + * boots normally instead of entering download (MaskROM) mode. Clear it
+>> + * before the download mode reset.
+>> + */
+>
+> Good names for functions, variables, and constants are enough in most cases.
+> If they are not, I would keep the comment focused on the function code and not
+> on the wider context. Something like: ensure the dnl flag is preserved through
+> reset, avoiding the PMUGRF registers (where the dnl flag is stored) being reset
+> on system reset.
+
+Ack. The comments will be one line, the details go to the commit message. The
+same for the rest of the series.
+
+[2] rockchip_soc_soft_reset_check_rstout() in
+    plat/rockchip/rk3576/drivers/pmu/pmu.c
+
+Regards,
+Ricardo
