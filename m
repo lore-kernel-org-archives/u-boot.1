@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A92C3606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 19:28:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B896606A683
+	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 19:30:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=l25byhsd;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIT4Iyn2
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zSkF+GFw;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D2o3Unw1
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 766C760661;
-	Wed, 30 Dec 2026 19:28:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 9B329405A4;
+	Wed, 30 Dec 2026 19:30:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tz6T6nQLy0Si; Wed, 30 Dec 2026 19:28:38 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org C97BE606BD
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798658918;
-	b=IgF4xM9+u1J6viLe0BIaKULOobkSi1tnCwx/XPTfpqlR2UFVz3iXf0e1Xkk0hikcOtgK
-	 szsSFJJxV7SsoLxqPZkbZby6tiA/7SLPEnHMvCbhMaCWdQROSozwTvxI3YicXsBND/wsh
-	 se9k8pzXnrTvSi2GumeuR+IyCY1SRY49UoxKZ5wFX4YlqUEYIc/8iXEKHkrRWHAJ2ZAO1
-	 tpckxdjVqkjvR2TIuy76XRBR4alFtajoLJkhHtWSJ23njWDcgvpDH2WgMmXKqtaSzUgJd
-	 2CuEaxRQRwog8k9uDuxUj0Mmi/N1leTCDu8azXYU5qwvqGPlpCRL/4O+ZGtMUvPv41w==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 4s4n3SYFzOtT; Wed, 30 Dec 2026 19:30:41 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 282D9403B3
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798659041;
+	b=bDugFSdvjPrtDOh5cYVMIBmgO24lxJcF9iRzD4YScv2MgCQSL8Jv+yHmefC6j80n/AN5
+	 DHFA2sT221opGJ4groaOpfM1XGUzvDAk0rDi7PXtN0CaeSw20A0vjpC87Obivd7JVl0r3
+	 S5pws28M2KMQGY9FxGzkMHpO6Rr7v3GPRWEncmnu/adRT+sTleGK3Txxwghl6cOIVN4pl
+	 Pg7nP6cPKYW+A3fu6EwC9Z37EfMke3xiYSTq8i+jbVnuzbMs32VdrgbzFUpTBdebYuWPM
+	 oyD7+tMbA6ymTmIGl7ukNSFW3sN2QWiMhzjkoEBRH3Dgqo9azht2vXkUH6UnYFLGZyA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798658918;
+	c=relaxed/relaxed; t=1798659041;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,118 +33,114 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=tOgwKUFbTHTaj8w6kZrX6lqvjORuqR5zAWyMGL9dMNI=;
-	b=p5LWvH6kHaphXntyYULSErk+m/kW/9JxW9OErvcnjIb2mSBsag56CdNZJajsVPuT0KFF
-	 +fXIM5/+AM1dDfXA3oJVYEjkA17IOeiDQiPkjobrwowgGJUjF+K3Wt08O/u3XHFJOFkIr
-	 9/6foXRgtU/8tUrSCpgj5dpLv+1aggfQ1TN43Db2Mj4iDrgLzzCTC/F8q7MSeN2Ka8WER
-	 DvKKDN3Kx9r5/IL4+m6YPZ+lns5/ibgdhH10pbRZSj+LMTO76kPacIoETQ0kW6+KlSTj8
-	 7At9xIgrgxMeNe4YKc4n5Uvhtp50Hci6TgVr0omqPFjJtQBf8kWZOtzFpGqoc9Ce0OQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZIT4Iyn2;
+	bh=V+hlpc1f7/f2AjiHXspj9RRZBUuNx5/wvUAACJ8WSEE=;
+	b=l0H+YGMMXVVGFA3JcD0SFOaiDZnxy5kOxcdMpUDDgeO4K/PfzW1FbDzDVGa9siDP/KNT
+	 fYSmMDgU3BiY173VIOpGcqA4k65sRELtru45HXzg9yqYh5D9zfRtkRnziGqWXmD2iiROa
+	 iIAhrdZQ/+StHOTVX2S/ycgz4Htrza6U0V9wjIySEzy5PpPEB1O7VMI6FEa2pPstXvCiX
+	 9vewzeFKdXMbxfPR8Uj2uoaxZVAsMQBXd83I9RkfozuF8LsG14cvI5LdPUFLYDysuKsBG
+	 W15A702mjwTb0P2dOfJZxasnUBMyiietYDFhpCqjkc/qJGkiTWlulUm6/sMjp/35B9A==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798658917;
-	bh=tOgwKUFbTHTaj8w6kZrX6lqvjORuqR5zAWyMGL9dMNI=;
+	d=lists.u-boot-project.org; s=default; t=1798659041;
+	bh=V+hlpc1f7/f2AjiHXspj9RRZBUuNx5/wvUAACJ8WSEE=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=l25byhsdkJ/sFX+8h0JLAhH1vVQiWV4yuGK1Ana1WoJt8GiK5Yie8HkghCZ/ym4u2
-	 ZypubdCzLOTEI/c5mtPdVIE5N/jo0bY0nErXKFavmoe7AfriK+Mlu19B5XXUyVB6+p
-	 QnfOtdEJBvgd74slwq4qAIMIVlZ9LoeW/vgrngc4ycCTQ5HY/XjWWpFh6pDUFpjAy5
-	 tZgwTyn/h/S4sHtM4JSyD5+KGISNw4XX/AtrRPGSCPR1dATSm9dpz6BsdbRFI5TslD
-	 Ysu1DGsGtJ6G2KjVbmg+bXHlxzNkb0tqrVXODOdRmyl7wP4csZ3M/JYQjYhpLw6up+
-	 vBzdviwFOWsiQ==
+	b=zSkF+GFwBw0EMNbmhsGDXXKrry/+8+2HBI/z6HKIp6N5umain2ZLWAfTQ4/j7lIiA
+	 14BwjlnabUVrZaYh/y+arKtVq1HMze5PlmqdfaGuhTG+SYDMP0kcOS2syAUHg3KDDI
+	 EGeSSbam9X4BJZAk/GukeqSp4FyeFkDTCQnLatHXV/pzkAcwWCrVKFUeqOW42KCOMf
+	 t/A7PUq3m3MYboAcMuzT2B3w2rJEpObRM2aFDfiVRM+kZlXsyjbnLTLfV/RnkifDdT
+	 O//SW5JwN2Gkw6EAWQQ5GGQnI/1SLtAFv+KkIPA7md7H/aVXZZpuSiEvXwjCX4urJM
+	 cq5QA6SEmUaGw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id C97BE606BD;
-	Wed, 30 Dec 2026 19:28:37 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id E8DC3D7
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:28:36 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 282D9403B3;
+	Wed, 30 Dec 2026 19:30:41 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id A2482D3
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:30:39 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id CE638606BD
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:28:36 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id A0101606BD
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:30:39 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id YIl0qMAauAyW for <u-boot@lists.u-boot-project.org>;
- Wed, 30 Dec 2026 19:28:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org D220460661
+ id LJ85nia1cFGn for <u-boot@lists.u-boot-project.org>;
+ Wed, 30 Dec 2026 19:30:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A5DCC60661
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::132"
+ smtp.remote-ip="2a00:1450:4864:20::136"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::132; helo=mail-lf1-x132.google.com;
+ client-ip=2a00:1450:4864:20::136; helo=mail-lf1-x136.google.com;
  envelope-from=festevam@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp3.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=ZIT4Iyn2
-Received: from mail-lf1-x132.google.com (mail-lf1-x132.google.com
- [IPv6:2a00:1450:4864:20::132])
- by smtp3.osuosl.org (Postfix) with ESMTPS id D220460661
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:28:35 +0000 (UTC)
-Received: by mail-lf1-x132.google.com with SMTP id
- 2adb3069b0e04-5c5c0260906so5250471e87.0
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:28:35 -0800 (PST)
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
+ unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256
+ header.s=20260707 header.b=D2o3Unw1
+Received: from mail-lf1-x136.google.com (mail-lf1-x136.google.com
+ [IPv6:2a00:1450:4864:20::136])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id A5DCC60661
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 19:30:38 +0000 (UTC)
+Received: by mail-lf1-x136.google.com with SMTP id
+ 2adb3069b0e04-5c5a4012fd2so5738700e87.1
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:30:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798658913; x=1799263713;
+ d=gmail.com; s=20260707; t=1798659036; x=1799263836;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:from:to:cc:subject
  :date:message-id:reply-to:content-type;
- bh=tOgwKUFbTHTaj8w6kZrX6lqvjORuqR5zAWyMGL9dMNI=;
- b=ZIT4Iyn2hAJfnD6hOErBi1p60/7X6UzkaE5E4u95yyKpXFJOuWG2nMN4Bta/Q4J2ME
- 2Fzsv32+NE2sYwLaCvFt+vOmOWtlX0GtH/EOW1OJscNCgYnDtAPjiG7hYkqNXjeB6DHh
- PKBxm9G/EX4B5g8hXcvD/RRMhQTbPiqBqGmSD43f5pje+X5aP5epakWGIkNG2zHIt+aZ
- o6LktQHZy7wS5d+FjSmRy5wkLeNXXCZhA+q4x38ckTu/MlV6eK4xX0jw2xetK3rm3AiS
- Rs1FBPLT4OLh/dv/06ehLDJCkrE3F3L8XYvtugdnzzGfvKcp9a/DUnAt+SYXlXwECG7B
- wXLg==
+ bh=V+hlpc1f7/f2AjiHXspj9RRZBUuNx5/wvUAACJ8WSEE=;
+ b=D2o3Unw1ZmdRWPgfdcLbTRG4gNCRl3sYt6eWvgIgn/Gn92AnKfrB8wy1AoXE/CF/vA
+ selZhqa3/T0a4jAuNzEYcEzGkZkCnudxiAEFZiRJ5aZxJd/2ZkwzVbuu+iuS3IB2QVIh
+ 9/Ir+ybfZIvUXTBAE5uWR9zMPlv5OGq7TqAGhZ9OCoenhjO04gt8utmbf8uau345dVN3
+ 000VQ2p0LNMcXrx9GKBdfW8+dfD7qOtsohoGPIcS2nUEWN3Q482RAnYRt02mp4zuZCuX
+ EL2macoyp7MIeSloRAPPDEy4eftdotlFAJtk/gy+ZkHYtECgO2PnFVZtZ5kQtzTXXk2N
+ Mc+Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798658913; x=1799263713;
+ d=1e100.net; s=20260707; t=1798659036; x=1799263836;
  h=content-transfer-encoding:content-type:cc:to:subject:message-id
  :date:from:in-reply-to:references:mime-version:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=tOgwKUFbTHTaj8w6kZrX6lqvjORuqR5zAWyMGL9dMNI=;
- b=civtubzL2ux6wLI0H/xdZDE/+dnqeTAfjCKHmzJl+SAzmjtR2qItiCJCr1K0H0IGV9
- ec9Rf2jG96r9s8BjMQU7nLjlCXR2gbEjVbCieKTJhOXOlxX3xRzLkQjeOySg4rPg6jkj
- YhGmFCciCzhw7tHBjelNfg3wK6xC7DyAghw0BxIFMyJ5foPTSM5gBk0aCkKFiDJdqSBO
- cryx0QFdqVomEkKB1QaBqnDtS7mAjqU4+mr5L6pS8KTBfKjApTjMjSXvDnDcNXQtbBzY
- xLQuKnIGNWYPlxu171TCne1mUGKPoIoVDNy/UxQGgK64PjvRxirOvEUhOTkW/CuBCPTq
- 374w==
-X-Gm-Message-State: AB4q+uHKL8sycrZ2ZCFKyiS8n/mpwWsGvYmdNUm70XVjd7lSFZevA3Li
- mCs+Qj0MyZZkMDD59h6GH6bgoAJhKtorRXOwi7AYugwdeLqrv5Nj7hGkWvmC1y37MACUAxG1p/B
- UXvVL/KrCVEHjXH21zIV8QKoF3scI5W0=
-X-Gm-Gg: AZFdTZeLyO19g7qUHl/cLwRd8wc2nMzGTA/FkqQaVnvUjqC2I9N0WfOY2kWh+HEDA6w
- xR+Xg0DbWjpMAeWNNYSsRf0uEJTXnEIpYbPlnsN8RWMAiALMmksfq5WaT+lMwHlzwp3NPImneSX
- wsHm/jVVOjSNlOvNUA6Bp244FLYVHOGl+Dcrm0fJkQo+7j1rnyVX+x/9iS7L+zhWuG5EVtP4Mft
- wv5GepX7ZNjse+H9Gbx+KN39IEOU3MCtp8O10fwsQiD5CFN3eiG1Ovmlcwt9tBFXTr1QFHpuNDY
- VDdMTqjVhd+uLZAtQQFk5NYCmilBYrHQsOZnbFgNjkT05M3kCG71zHIEP5rhSTP0idbSAtiOmQH
- ynsqu5k+puDKdSh/mZmGLhOJB9BgXmAbZlTXmdhKUFFIb95CWtYoTREs/D6i+S3BQjiM1GqEy2e
- E4hOCwNGqhEl496vTwOnZEaNbslmjw7GiiFQjhXAyhKTzVa1VkVMVfmt1HQTZg/hj2eYrz
-X-Received: by 2002:a05:6512:3da2:b0:5c5:ce09:8ad1 with SMTP id
- 2adb3069b0e04-5c5ce098b8dmr4879161e87.63.1798658913035; Wed, 30 Dec 2026
- 11:28:33 -0800 (PST)
+ bh=V+hlpc1f7/f2AjiHXspj9RRZBUuNx5/wvUAACJ8WSEE=;
+ b=Ft2E4Ert0kUceZZsFS9vEzKTZIcorMvjEU+4iMzd6KejnH1YdTt6k+VXStgkoG4sex
+ ERhJV05PSd9y781pZgkZaUzXPYDN15EFOSgxyKr3E/6RO9jO9BFcywqSbAVca/cGhrc+
+ shQmYtHN/EyN+dlfwaJrG671appFDTvgx68diPfXljCh4H9hVTQ4dfmqRab/ivc7llmV
+ VQ51hY50+pXUp63neQcjKuk/gmP48dB5RiEXE3plP/xKSmJfaoE258l3pomgUH9pBBne
+ o1PEsbUMg7thJy5Xqhmx/bsbGMz95v4S3Ml/mX9h7Gr0bxFFfp2mbcbZ+ZO3UVpSHoeD
+ h5sg==
+X-Gm-Message-State: AB4q+uHcNZsbt6opV/IMMXR+UurVz8M5+/JUcUHHlpk0OqkS3k8f4/ZU
+ 3iAlXc7M/YW9v14UHWBbcl/1jMBDuovmFvVOzJM23BSohPyEp//KIdPx5Mc0Hlc9dnvK011jE+q
+ YJRT1Iid7I2MRWlpISQrgkBT5uPjmuVI=
+X-Gm-Gg: AZFdTZdlJjbbXcJ1gdviHPIiVyDyPzVdwtsWmdRFyfWt+KAP2JHn0NlZcfrj8tOCom8
+ 84FJCi7gBfHa5Jz0SxtW01feA3JBsW3b50ZD/d3QtQ77rMlISHLOznN0P9qZp5EqId0xXI0GqHb
+ gkPLDXF4CyaYq0lujDSbECUB+Ygil7xPX+O/gc++RAcVXbhTvnVNGbPFSVXdKaM291owAlov++d
+ bbI2tLnJI0lhjIEhEdewrIyX/niv00R6idRhwND28VbQw/Pq50mHXXXJkJVcDJ/pNLQdSAjRTfb
+ PVpbsAeeFa+NfS1++LG6OoIjq4Do7rAHGxCvRebuVEDhD8rXe0KCWHtDcS4Ejzzumvt2ld0ZYkO
+ +qSnIDYmoz+qCBnr7j19Q/C13gcXifvLFORDDT+PalKCN8EeAaMZe9OvXs6zevOZ5GvM0RvC54h
+ NYTBNeZ6C0dzDA1Y4gOw66ZmSbtk1BihE4DvjfC7pDSWDCwneV
+X-Received: by 2002:a05:6512:398f:b0:5c5:cd7d:efdc with SMTP id
+ 2adb3069b0e04-5c5cd7df219mr4858157e87.43.1798659036309; Wed, 30 Dec 2026
+ 11:30:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 References: <20261229201006.465386-1-dario.binacchi@amarulasolutions.com>
- <20261229201006.465386-4-dario.binacchi@amarulasolutions.com>
-In-Reply-To: <20261229201006.465386-4-dario.binacchi@amarulasolutions.com>
+ <20261229201006.465386-5-dario.binacchi@amarulasolutions.com>
+In-Reply-To: <20261229201006.465386-5-dario.binacchi@amarulasolutions.com>
 From: Fabio Estevam <festevam@gmail.com>
-Date: Wed, 30 Dec 2026 16:28:21 -0300
-X-Gm-Features: Aa3M54p_Ruy7w2iqhr0l7MXlkjl0bSaOxbqd9KNlm-nQAn56kb4gofVrIOsn7AM
-Message-ID: <CAOMZO5A7fJytUKB23xS=H6fbnuCbck7wV9LuDzdFeAv=AtBbZQ@mail.gmail.com>
-Subject: Re: [PATCH v5 3/7] clk: clk-uclass: fix parent reference counting in
- clk_set_parent()
+Date: Wed, 30 Dec 2026 16:30:24 -0300
+X-Gm-Features: Aa3M54pOOWMscCh31wd9-8sw1ze1v-1XxWE_73J-9TqGP45CaofBmEusEWnP31o
+Message-ID: <CAOMZO5DgHea0Esch9Oj+q4MwV7P+P=ikMeZJTWK+0eCn28vCHA@mail.gmail.com>
+Subject: Re: [PATCH v5 4/7] clk: implement CLK_OPS_PARENT_ENABLE
 To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 Cc: u-boot@lists.u-boot-project.org, linux-amarula@amarulasolutions.com, 
  simon.holesch@bshg.com, Peng Fan <peng.fan@nxp.com>,
- michael@amarulasolutions.com, 
- Lukasz Majewski <lukma@nabladev.com>, Maksim Kiselev <bigunclemax@gmail.com>, 
+ michael@amarulasolutions.com, Lukasz Majewski <lukma@nabladev.com>,
  "Markus Schneider-Pargmann (TI)" <msp@baylibre.com>,
- Miquel Raynal <miquel.raynal@bootlin.com>, Tom Rini <trini@konsulko.com>
+ Tom Rini <trini@konsulko.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
@@ -159,30 +155,30 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
-
-Hi Dario,
 
 On Tue, Dec 29, 2026 at 5:10=E2=80=AFPM Dario Binacchi
 <dario.binacchi@amarulasolutions.com> wrote:
 
->         ret =3D ops->set_parent(clk, parent);
-> +       if (!ret && CONFIG_IS_ENABLED(CLK_CCF))
-> +               ret =3D device_reparent(clk->dev, parent->dev);
-> +
->         if (ret) {
-> -               clk_disable(parent);
-> +               if (clk->enable_count)
-> +                       clk_disable(parent);
->                 return ret;
->         }
+> +       if (clkp->flags & CLK_OPS_PARENT_ENABLE) {
+> +               pclk =3D clk_get_parent(clk);
+> +               if (IS_ERR(pclk))
+> +                       pclk =3D NULL;
 
-The existing code tolerates -ENOSYS from clk_enable(parent).
+Should we proceed with the rate change if we cannot resolve the
+parent of a clock marked with CLK_OPS_PARENT_ENABLE?
 
-Are we guaranteed that clk_disable(parent) does not release a
-reference that was never acquired when clk_enable(parent) returns
--ENOSYS?
+Also, the existing parent enable path in clk_set_parent() tolerates
+-ENOSYS, whereas the new temporary parent enable path does not.
+Is this intentional?
+
+For the sandbox tests in v6, could you please cover both rate
+changes and reparenting, including failures to enable the parents?
+
+It would also be good to verify that the parents are enabled during
+the provider callback, in addition to checking that the reference
+counts are balanced after the operation.
 
 Thanks
