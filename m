@@ -1,29 +1,29 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15990606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 11:17:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ECC9606A335
+	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 11:18:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=zxir85V+;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256 header.s=s1447476 header.b=ECl3C9IL
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=XOD8xy2g;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256 header.s=s1447476 header.b=H4viu4VH
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 58B78606C7;
-	Wed, 30 Dec 2026 11:17:54 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 16A424033D;
+	Wed, 30 Dec 2026 11:18:11 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id cIqSlkrZu8TH; Wed, 30 Dec 2026 11:17:53 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 96C9A606BF
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798629473;
-	b=eninJ26k6DiP7nXy7yUQMEjR9lNRYgYnDJMr+hKI+DdzW7Xim0d+UCCc2kJQk4CwP2/E
-	 Wd9qtv2p6KWTvKlSfFtRYyhXBvvAwVOZFJ/7Zas4yGrjExBDJPGl6JUCE57wuFlj4uvrt
-	 gRlPn8YVYvmcWmvmD57PrD94FLz+AAMBj3qQyQEFvNuBrKsZiEsK2Vm2NaYYLEspFoDmr
-	 IdKHW5lPp/qJdtCIOKU4Fa6b25IZIIbM3zW9GGfbUNr5/QY0V9IQ2oxU2cTRvygaZB/0B
-	 qsGiaH/ECAYEiEsyzAdDAj89TlIfUhbncndGz1C8xV1uUwZmloXXYHK6LGPvBHBL94A==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id cN-21hGwTaGc; Wed, 30 Dec 2026 11:18:10 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 5FD71402ED
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798629490;
+	b=aw2C4TbULAUUA+yx8uN1k7unBcKe7OGJqtVHI+fbMe+SBvdb36HhCFPAPRIOjCRRAVor
+	 2hnNyW2lUByv7AD14S9RIe4xNzrlrUecLxhjfk7HrgL/0zw/q7Oljcm9ifQt0Nt/C2C2f
+	 DkZ4AIjE5RU6LDLtu1QwFDoj1vJIK56TgTUrrDEn9tmE6Rmjp3xkILdM4gHNmZmnhaVlX
+	 iQtlmz8LbYUxAryg3y6pL9OyboiFNRWyD78R3D8YTeM4nICcngRPOMqj+u7693k0mR43+
+	 wow0yTMfBvSgQKFacaxoG42EE/LR73RNCTweGeWaBl3AU4rmOSR48H9AHxzBkPOIS9w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798629473;
+	c=relaxed/relaxed; t=1798629490;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,75 +32,75 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 Date:Message-Id:X-Mailer:X-Report-Abuse:Feedback-ID:X-smtpcorp-track:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=hsPnaQjefAmHQmp4MLkBd9GRT31nIZU89gbPw6BlCHg=;
-	b=ow4MVyjI1ckJYVUAJNuQmUbz08mtPmXk8CoJjuJt/30kvgwDc8N89TV7pJ9349orwO0W
-	 57qvfag5t4RirRrq+RWuZaWeScTAMgSF4gVR/G1ahdWsj0/DlKz5Yw8nEZMOYSucKX1pS
-	 0s/ans7Tm4VlW/7OH8pyXecJ9mXptb8NI4V1FZJIkAvGMzncvEhGtS2HUIXAA9/i/DIvb
-	 HAG5PC0o0P/SX58oAFYfLj6N/+mP39nF/4vWUbcMhzYd7VEa+23/Jo3Cs/d+PgCQLeQdP
-	 rSn7dtgKDmDQAQnb78TRHihehq3W3JdxUW0gLkkrmH3wG03cbIxGYvk0y3vuQx+MZFA==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=TpvUgkaIaUQKeI/cKS6v6c2jaQ5k/8Jg8j/jprgG//k=;
+	b=VTGq+uo/P5nbOqyR7AaXO5SVV3U/WsKzRUPgFYlu9MIBYflye1vfrKhKtMCG5LnbXYFq
+	 BwbA9mbfKwql5wgL+pYAeWBZkYZZ3ouCx4nlF4yLS6OSYX4jIa0RpU4Enn6p9ELt2ZwkC
+	 E9l3nZn28TelJlqV4Buko1jBB9iRiSw0sJEjZfsg+vMW7njkojCajQZZQKs8+hvyWYGuc
+	 rZNfl6gsFMEO1+9293CBQRZk/lr7jwyrH2RPswmw3M0364TT39wEptBk9C8dS9JOorYSo
+	 G3njwZdvUfAy/eeVyMnSihPQ0cdYU8fpaTvz2JaJsw6cGMvSSWfn3e/71jtvWRirTAw==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798629473;
-	bh=hsPnaQjefAmHQmp4MLkBd9GRT31nIZU89gbPw6BlCHg=;
+	d=lists.u-boot-project.org; s=default; t=1798629490;
+	bh=TpvUgkaIaUQKeI/cKS6v6c2jaQ5k/8Jg8j/jprgG//k=;
 	h=Subject:From:To:Cc:In-Reply-To:References:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=zxir85V+2mi7xIJo//ePLutQvZKMrsmOahGkoXMVXpu8yjU6CjsMLFuZkfJXrfgGc
-	 ByFrQm4hMsB6sQMa8f8Nle+ZicMuLbAx2OXK+Z/0e+wY19rN/NhocwcbV9bElpfgvE
-	 cuk2KFmH37GmNjBb54s0eR9UdbwF24GKLfjFGlkpCxtvEOO6xqW1Tcx1jE5xNSAMk+
-	 fMgZMZdbwxL4Ln4kNu6tWifC0/rwbxMZED96FS4w+j2vYDDUjyFnMO34zUE/4Pxg1Q
-	 Sp6A4pmxmIBTuVNwuKrLaZGefnSPGaESZw7atgrtqYwkjV2AK429ztzZEB17Ak+L2c
-	 NVl9kjXlizHCA==
+	b=XOD8xy2gFI7pwRX1Am1dQ+dekY6B1nkiXAP9rXxsBvePOwP/Z3ewntw/37AF/xDUA
+	 s57Aacxt7OB2YdnGcb7FCgueXB1vxnvCgFK9uyZu+KPlxVSWmEc+8xjQ3tDhitMsof
+	 KtGcFX9QeyW/nowysGwAEv17in9sO1+zxKF8fn1YO24qyLglKufjl/5MufCke7msSy
+	 T/twk2MhIWQyok+b1oa0Z1XQVNqARXVI9+9xZy4dAdLczFLiRZRDGzLQJ8HzqjxIuk
+	 xylksPBj9KA/onrUumMBSiYkV8NI+pzP9LOzohnwE94h0BdSN5IENIwC9Xz0Y2uY+K
+	 uKaNHGI8nBYOw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 96C9A606BF;
-	Wed, 30 Dec 2026 11:17:53 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
- by lists1.osuosl.org (Postfix) with ESMTP id 76BF9106
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:17:51 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 5FD71402ED;
+	Wed, 30 Dec 2026 11:18:10 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id EA261D32
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:18:08 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 5C60A80798
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:17:51 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id DBB4680798
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:18:08 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id hFaLLvLzwVIl for <u-boot@lists.u-boot-project.org>;
- Wed, 30 Dec 2026 11:17:50 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 7032880799
+ id S0Pb0DrJJLE4 for <u-boot@lists.u-boot-project.org>;
+ Wed, 30 Dec 2026 11:18:08 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 2B0E5808C1
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=170.10.71.151
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.71.151;
  helo=a5i151.smtp2go.com;
- envelope-from=bounce.eo87esf8fhar6w7=kzaudofdakiw=q130osmjvx2c7c@em1447476.vominov.com;
+ envelope-from=bounce.g3tng148y17u606=ku3iyy8hmk5y=mcpnuncieuzr9g@em1447476.vominov.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp1.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=vominov.com
 Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256
- header.s=s1447476 header.b=ECl3C9IL
+ header.s=s1447476 header.b=H4viu4VH
 Received: from a5i151.smtp2go.com (a5i151.smtp2go.com [170.10.71.151])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 7032880799
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:17:49 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 2B0E5808C1
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 11:18:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vominov.com;
- i=@vominov.com; q=dns/txt; s=s1447476; t=1798629468; h=from : subject
+ i=@vominov.com; q=dns/txt; s=s1447476; t=1798629485; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=hsPnaQjefAmHQmp4MLkBd9GRT31nIZU89gbPw6BlCHg=;
- b=ECl3C9ILuSyfdrmtSR/h/dQ141O8hlk/BHFIp1A/fNMYkEg5WKn3RJFqImvRJTn9z1uU5
- SqCyPZ0MgePsiTayotlj97YOBYsVyb/cjpO9IE/5FeXgtCaxYkcFMmMC6vZuuYVlrQO7diQ
- Fje7Ol4+zZgsvHrdDSk4xon7UuSfNA3qClckuip9QMm3r3ZamKCw4WcJGeP6z/65u6BEcBJ
- PdfUUkKxY3P/FQocxgop5sVWCoEl3PYEJ7+zSiSsWIGFbjkLkbQZhaHsVClxxv4CBCVMHqT
- TjW7FLp0949MjkhKDsSziAKN4JR73bb4IM84/sNoolDhzG30TkS9gm5TMJPw==
+ bh=TpvUgkaIaUQKeI/cKS6v6c2jaQ5k/8Jg8j/jprgG//k=;
+ b=H4viu4VHuVf9so9013qkT5K0qqRYzZ/hDaQdQ2f8wX+JuovS/2YF6LdePS4osBlaUtBrb
+ fXL+4Ps4cxocBvH2bZYQ83bfjwTERmFo01rP82Wag1vZDaEB8GFPW/ELevdnHW+9XiPljte
+ QssEDe1K8pfnp3h5nhOSpyI1d9yoKRtBRQm4RfR1XE30mwoidMrtkqm2A2C2DTEV8FbZK84
+ 6kyPM9P7uBrUtzqmu69RU/XmuxkcSDf5eNRQBDyPectpBOXazIeU09TRQNCsIWpMFcWE9xr
+ HjiSbhuBOOU0frudlP8WQx6wf4v1cTCSz2/J+Bv7gYGRmDIz18WYSoE5TgCQ==
 Received: from [10.145.253.50] (helo=[10.157.238.111])
  by smtpcorp.com with esmtpsa
  (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
  (Exim 4.100.3) (envelope-from <anshul@vominov.com>)
- id 1xirga-FnQW0hQ1iwx-FXQ5; Wed, 30 Dec 2026 11:17:41 +0000
+ id 1xirgn-FnQW0hQ1iwx-Ghh2; Wed, 30 Dec 2026 11:17:54 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/6] common: dfu: move pci endpoint setup to
- common/dfu.c
+Subject: Re: [PATCH v2 2/6] cmd: dfu: add support for DFU over PCI at
+ U-Boot proper
 From: Anshul Dalal <anshul@vominov.com>
 To: Aksh Garg <a-garg7@ti.com>
 Cc: trini@konsulko.com, lukma@nabladev.com, mkorpershoek@kernel.org, 
@@ -110,16 +110,16 @@ Cc: trini@konsulko.com, lukma@nabladev.com, mkorpershoek@kernel.org,
  marek.vasut+renesas@mailbox.org, visitorckw@gmail.com, anshul@vominov.com, 
  padmarao.begari@amd.com, daniel@makrotopia.org, 
  u-boot@lists.u-boot-project.org, danishanwar@ti.com, s-vadapalli@ti.com
-In-Reply-To: <20261230055250.948122-2-a-garg7@ti.com>
+In-Reply-To: <20261230055250.948122-3-a-garg7@ti.com>
 References: <20261230055250.948122-1-a-garg7@ti.com>
- <20261230055250.948122-2-a-garg7@ti.com>
+ <20261230055250.948122-3-a-garg7@ti.com>
 Date: Wed, 30 Dec 2026 16:47:21 +0530
-Message-Id: <179862944129.370741.7497078720762572536.b4-review@b4>
+Message-Id: <179862944131.370741.8906368240568646551.b4-review@b4>
 X-Mailer: b4 0.15.2
 X-Report-Abuse: Please forward a copy of this message, including all headers,
  to <abuse-report@smtp2go.com>
-Feedback-ID: 1447476m:1447476aU70_kv:1447476spV6sCw-AC
-X-smtpcorp-track: stH0dQJ3hMr7.WSgJxbYtq7DU.8I4hkAn0Gy_
+Feedback-ID: 1447476m:1447476aU70_kv:1447476s8ihn7f9z1
+X-smtpcorp-track: fl7uhrHGwQSz._lWsksl50KLo.KDWYhQI2d1d
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -132,43 +132,69 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
 X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,FROM_FMBLA_NEWDOM,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_PASS,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 30 Dec 2026 11:22:45 +0530, Aksh Garg <a-garg7@ti.com> wrote:
-> diff --git a/common/dfu.c b/common/dfu.c
-> index 1af8194139c..cc297da14bb 100644
-> --- a/common/dfu.c
-> +++ b/common/dfu.c
-> @@ -118,3 +122,53 @@ err_detach:
-> [ ... skip 45 lines ... ]
-> +	if (ret) {
-> +		pr_err("Failed to start ep: %d\n", ret);
-> +		return ret;
-> +	}
+On Wed, 30 Dec 2026 11:22:46 +0530, Aksh Garg <a-garg7@ti.com> wrote:
+> diff --git a/cmd/dfu.c b/cmd/dfu.c
+> index 46f0190588e..5f8414429ce 100644
+> --- a/cmd/dfu.c
+> +++ b/cmd/dfu.c
+> @@ -17,6 +17,88 @@
+> [ ... skip 53 lines ... ]
+> +		}
 > +
-> +	return 0;
+> +		alt = dfu_get_alt(alt_name);
+> +		if (alt < 0) {
+> +			printf("PCI DFU: unknown alt '%s'\n", alt_name);
+> +			return -ENODEV;
 
-Nit - You could just return ret here.
+EINVAL is probably more relevant here.
 
->
-> diff --git a/common/spl/spl_dfu.c b/common/spl/spl_dfu.c
-> index 7d21bb4d16a..eba88246f0f 100644
-> --- a/common/spl/spl_dfu.c
-> +++ b/common/spl/spl_dfu.c
-> @@ -48,49 +46,12 @@ static int dfu_over_pcie(void)
-> [ ... skip 19 lines ... ]
-> -	hdr.subclass_code = PCI_CLASS_MEMORY_RAM & 0xff;
-> -
-> -	ret = pci_ep_write_header(dev, fn, &hdr);
-> -	if (ret) {
-> -		pr_err("Failed to write header: %d\n", ret);
-> +	ret = pci_dfu_setup(0);
+> +		}
+> +
+> +		dfu = dfu_get_entity(alt);
+> +		if (!dfu) {
+> +			printf("PCI DFU: entity not found for alt %d\n", alt);
+> +			return -ENODEV;
+> +		}
+> +
+> +		size = *(u32 *)(addr + image_size_offset);
+> +		if (!size || size > CONFIG_PCI_DFU_BAR_SIZE - PCI_DFU_CTRL_SIZE) {
+> +			printf("PCI DFU: invalid image size %u for '%s'\n",
+> +			       size, alt_name);
 
-Does it make sense to expose this as a Kconfig option? I see many K3 SoCs have
-multiple EPs.
+This error print could be better. Like follows:
+
+	if (!size) {
+		printf("PCI DFU: invalid image size %u bytes for '%s'\n", size, alt_name);
+		return -EINVAL;
+	}
+
+	u32 size_limit = CONFIG_PCI_DFU_BAR_SIZE - PCI_DFU_CTRL_SIZE;
+	if (size > size_limit) {
+		printf("PCI DFU: image size for '%s' is %u which exceeds %u\n", alt_name, size, size_limit);
+		printf("PCI DFU: Please adjust CONFIG_PCI_DFU_BAR_SIZE to proceed\n");
+		return -ENOMEM;
+	}
+
+> +			return -EINVAL;
+> +		}
+> +
+> +		ret = dfu_write_from_mem_addr(dfu, (void *)addr, (int)size);
+> +		if (ret) {
+> +			printf("PCI DFU: write failed for '%s': %d\n",
+> +			       alt_name, ret);
+> +			return ret;
+> +		}
+> +
+> +		printf("PCI DFU: write for '%s' complete\n", alt_name);
+> +	}
+> +}
+
+Missing return here.
 
 -- 
 Regards,
