@@ -2,199 +2,108 @@ Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE46606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 13:48:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C87BA606A31F
+	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 15:16:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=yR6S9hIk;
-	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=Ah1gL69a
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=cOr9aiWJ;
+	dkim=pass (1024-bit key, unprotected) header.d=stepfun.com header.i=@stepfun.com header.a=rsa-sha256 header.s=feishu2401291358 header.b=tlXy1zB+
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id DE59D80C11;
-	Wed, 30 Dec 2026 13:48:52 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 23CC280B3C;
+	Wed, 30 Dec 2026 15:16:26 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp1.osuosl.org ([127.0.0.1])
  by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id EkQUutM1JDMX; Wed, 30 Dec 2026 13:48:52 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 96BAB80C0B
+ id b12msONHPs8D; Wed, 30 Dec 2026 15:16:24 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 1969580B1B
 Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798638531;
-	b=CnRbTD20Rx49rdLifURSKl9xv0Z5E/F5swPmrDzz0MAAhoMNUHggf2beheW5bk9uKjBr
-	 GVQxGZ3OVKxYlyciyWsB2PWvsY74d8uL4auzQm5MotjNtcAs7lr3E0jYnTfAvwVo64mGU
-	 nYpMlCNTn8uXPV/1XRQ9NuXd/8y2+4/Pv8x1QkfLPsZBZpB/ltcYIDIqfhtq39a3WPXWI
-	 v0vC6OMO3YFYgXwUMgzqD9aobj4vMZvIRyIdfe/Qw2vVlO35ninlN41hyXJ6v4jDzzapW
-	 GgW5+jhIVzJvX7D9HNS+WeOiUaXAyL9I7LosaWjaB27ZrCsFojPqa9B5n/oyX279Ppg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798643784;
+	b=LK9nTSBB7Wb34vDH81Vh2CCf8dvMXPhCeVxpYrP9WFNXRONg9XKuNJ/Fw/Q8m9dn8cpm
+	 8200qH93L2Y9QB2WLe/M79J5TEbSNj9g00oXWyK5cWHwMynuIInecylzNwDoyuG0iHl0S
+	 bBBQgpmrCzMCH2YBTRN3meIvH/UkPc4qo/b1bP+wetoQ8oE5gZC45iM3HsoCgLcN8AiEE
+	 k9HBuHjbVjiGL1YLrJEZKJVq0M2gHTpxmzglku2pIlEoGErUMI0xljXY7+JKnVotRsXY8
+	 CB5l0Qgjqfebmuo5lOMI595uS4aqSVSkRGrfWR6zz10WLBWZDmco3xxZDhrZLAMTFiA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798638531;
+	c=relaxed/relaxed; t=1798643784;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=G3QC90bMtNH2AqKXfujDbrWg9/xOdT4QbVjEA37zuXQ=;
-	b=KfKstarm+DE3QwGlt2FME32eMvzYs4snj31TFkwYXMWfdd0cK15uG4Z00nVjFHrDlMdl
-	 6ot49kYI8xGjB1d3Uajww6Bxs76daw5AzCumS4CrWnBMxCU79rXa2u+9+ox7Xl7dSL0Qz
-	 yYL/KqoKQ0mGXWVNLoIaeIRzzzNNDhwJsKSNCrSB13WluN+3GtyZxfkppMIMA/D35pTys
-	 /prSNOhTX76rl+ml4YX71Fu0lUiZL3uFzyqMthI6Fmf7JR/U9SIbgAMukCEaeTAbIclqu
-	 khRmE1FodFmKMFRrdHKCo6PdsjiOs/UtYW3H/HSuxp8FMfOI8zR+Dy5upvkDjEtbcQw==
+	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
+	 DKIM-Signature:Date:Message-Id:To:X-Lms-Return-Path:Cc:Subject:From:
+	 Mime-Version:Content-Type:X-Mailman-Approved-At:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=2H/+65RY0Q4sILmwM8RU0jkQ8bYxsJtDf/x9AhJNjWI=;
+	b=aL4nPX3AGyO91neDMRapM/S+IVx3PWxV4B7aMyXvXpLJbfFsSQX9gpQ6uO0a22B96I8Y
+	 e9v3CB7QcU/x4SgOiWCfB2Oi300WodacvezkOZ54odqQ+L5+dTVvSijQ9dAqltYsIR33K
+	 U3/ZVTNc4xP+TXw9RDF/QEl8hr1p65i0vPzktSB11SIIVypniPoojiGcb/x0D1fIyH7Yn
+	 b27E2ocvdlCoM4iw/Skkb44c/C4ABuHe/2ZTlqZ4yfg4Ahx/EYd7+cS6zZCFYxMfAOxKw
+	 K5qTYeG+T4K5D4gtFDq0/tKOoKrJQgZb4ySESU85aBMxdCq2sdI2/qBolH7iBxzNSXw==
 ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798638531;
-	bh=G3QC90bMtNH2AqKXfujDbrWg9/xOdT4QbVjEA37zuXQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
-	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
-	 From;
-	b=yR6S9hIkuKCKGC6vSXS9buQ6OQXoR+SnutnBAkngHiAkVTLrwWdpF3mAvhfF6y83m
-	 XiIvOHgW0XC/mCWaiwTcwtYQ2doXGY4kDex4aCgxIO49qEHD8o7A1rh6QBREqIPdzC
-	 WXbr+tGg1q38p5od/u9sEENGf/WlwfzSBtlMRW71xD4mkTGFSxJYl4QbHCSTAq7TkW
-	 M2462dbqxOJnx7Pl5TCE1qaXgnOtIKHX4A5Ohev7v7Hz6zBCuE0E3uNVda4HeyaQWu
-	 dca/uE4VdQ3MqPm1KwL5oBaJtqLO4qoU7eTH5DfWFWt5ea6oD3vDY6onW3P6++FiSm
-	 EwOrzoLSwIs3w==
+	d=lists.u-boot-project.org; s=default; t=1798643784;
+	bh=2H/+65RY0Q4sILmwM8RU0jkQ8bYxsJtDf/x9AhJNjWI=;
+	h=Date:To:Cc:Subject:From:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:From;
+	b=cOr9aiWJK16NlrIbTJR/j4tYjU7k0mHY2JbSLIO8Aapi5M9t0rHLttbpGLW3ki9Ri
+	 ta5Xv0bmCgGJnzcC0OKy44XaVnIhvH6czhKBynM2pG4IdJtb7sKb4cm49jaY6O8/cl
+	 6ah2f2BzEz6HX+g0I2w2W4R07IlrLTIQ6yNfXv7iJl1smt3PVK16oECzk0rFpdFoqL
+	 Kmg7iy2tHus9htuGlPeWCZs4WeaMGFCyl2mxVxKSqq8KZcY7kKoKP5q7dYFrzwX5nS
+	 4rwp2X2jXYXiT5BHO5h+g0vw1XO0sAckxHBKqtBGIot/G/uacv/bDwooO4SpVo4lSP
+	 nFtXrAsQ4lc9A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 96BAB80C0B;
-	Wed, 30 Dec 2026 13:48:51 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id AF54BDB4
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 07:28:41 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 1969580B1B;
+	Wed, 30 Dec 2026 15:16:24 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4BFBD91C
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 14:43:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id A127C403F0
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 07:28:41 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2EEAB606BF
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 14:43:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id NjxMiKm08cuu for <u-boot@lists.u-boot-project.org>;
- Wed, 30 Dec 2026 07:28:40 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 62BBA40301
-Authentication-Results: smtp4.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a01:111:f403:c107::3"
-Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a01:111:f403:c107::3;
- helo=ph0pr06cu001.outbound.protection.outlook.com;
- envelope-from=tze.yee.ng@altera.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=altera.com
-Authentication-Results: smtp4.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256
- header.s=selector2 header.b=Ah1gL69a
-Received: from PH0PR06CU001.outbound.protection.outlook.com
- (mail-westus3azlp170110003.outbound.protection.outlook.com
- [IPv6:2a01:111:f403:c107::3])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 62BBA40301
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 07:28:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=G3QC90bMtNH2AqKXfujDbrWg9/xOdT4QbVjEA37zuXQ=;
- b=Ah1gL69aPcJwTIzmZ+ubZViuks/b44Qs4P+8hVYNhxBa1smt2EKglEYXiH46kxqG5OUlCsEVd1cnDH+sgPNaadkt9i2DSGgWhbWicPEn2wxr9mPs73QzCGQ550mR+GSnaoYafbUIBSBmIUjqQRRlyri2W1B2AYNObtHtiTpPy6UJDPdltuTNlMwMhdGSqnBWSE6hBNosTqr14Ue8vuZzbtPnGwDack5obaFK/+PlG+QkaNaRhGYKvFgs4g5vo/eV72M82eY1ZwQSGBN0RKuA1QHQG8JsWvJ3UlsEk7aIGJGTF2O5W/y1IIigQ4IkXvU73FmOBrYZnVgDR/itxhlUMg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=altera.com;
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
- by BL1PR03MB6117.namprd03.prod.outlook.com (2603:10b6:208:308::8)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Wed, 30 Dec
- 2026 07:28:35 +0000
-Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
- ([fe80::53a0:bf93:6b6b:de01%6]) with mapi id 15.21.0779.007; Wed, 30 Dec 2026
- 07:28:35 +0000
-From: tze.yee.ng@altera.com
-To: u-boot@lists.denx.de
-Cc: Tanmay Kathpalia <tanmay.kathpalia@altera.com>,
- Peng Fan <peng.fan@nxp.com>, Jaehoon Chung <jh80.chung@samsung.com>,
- Tom Rini <trini@konsulko.com>,
- Marek Vasut <marek.vasut+socfpga@mailbox.org>,
- Simon Goldschmidt <simon.k.r.goldschmidt@gmail.com>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>,
- Tien Fong Chee <tien.fong.chee@altera.com>,
- u-boot@lists.u-boot-project.org, chen.huei.lok@altera.com,
- alif.zakuan.yuslaimi@altera.com, boon.khai.ng@altera.com,
- kok.kiang.hea@altera.com
-Subject: [PATCH v3 4/4] arm: dts: socfpga: agilex5: add SD/eMMC UHS PHY timing
-Date: Wed, 30 Dec 2026 15:28:10 +0800
-Message-Id: <20261230072810.2360280-5-tze.yee.ng@altera.com>
-X-Mailer: git-send-email 2.19.0
-In-Reply-To: <20261230072810.2360280-1-tze.yee.ng@altera.com>
-References: <20261111085056.15418-1-tze.yee.ng@altera.com>
- <20261230072810.2360280-1-tze.yee.ng@altera.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MW4PR03CA0078.namprd03.prod.outlook.com
- (2603:10b6:303:b6::23) To SJ0PR03MB5950.namprd03.prod.outlook.com
- (2603:10b6:a03:2d3::20)
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id WK-bTnSYiEpn for <u-boot@lists.u-boot-project.org>;
+ Wed, 30 Dec 2026 14:43:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 3428D60678
+Authentication-Results: smtp3.osuosl.org;
+ arc=none smtp.remote-ip=209.127.231.54
+X-Greylist: delayed 133 seconds by postgrey-1.37 at util1.osuosl.org;
+ Wed, 30 Dec 2026 14:43:36 UTC
+Authentication-Results: smtp3.osuosl.org;
+ dmarc=none (p=none dis=none) header.from=stepfun.com
+Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=stepfun.com header.i=@stepfun.com header.a=rsa-sha256
+ header.s=feishu2401291358 header.b=tlXy1zB+
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=209.127.231.54;
+ helo=va-2-54.ptr.blmpb.com; envelope-from=i-liutong@stepfun.com;
+ receiver=<UNKNOWN> 
+Received: from va-2-54.ptr.blmpb.com (va-2-54.ptr.blmpb.com [209.127.231.54])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 3428D60678
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 14:43:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=feishu2401291358; d=stepfun.com; t=1798641807; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=2H/+65RY0Q4sILmwM8RU0jkQ8bYxsJtDf/x9AhJNjWI=;
+ b=tlXy1zB+ztRyQWk/6JnaiDxbHGaPS7R+F3Vfc7OjF27AcdLM/XASvlQYNVfiDJ7/7L/HW9
+ NXe6NpMUY4uoqxo6bm1uZayTmY94NfSl0/YdEQDzRrbQb2KGZ9Ao388hiSyQDupUhG3sOB
+ mHcvcZiGU3h+9Xxcf6vv3/3M5t0Nwqc=
+Date: Wed, 30 Dec 2026 22:43:25 +0800
+Message-Id: <d30a3c6917e60a476bf9362206fc937249eb1afc.00e285e1.53d4.4a29.92e1.88c957d53333@feishu.cn>
+To: "u-boot@lists.u-boot-project.org" <u-boot@lists.u-boot-project.org>
+X-Lms-Return-Path: <lba+16b35188d+7fce9b+lists.u-boot-project.org+i-liutong@stepfun.com>
+Cc: "Tom Rini" <trini@konsulko.com>, 
+ =?utf-8?q?=E5=88=98=E9=80=9A?= <i-liutong@stepfun.com>, 
+ "Chengxi Chen" <mrrtcl@qq.com>
+Subject: spl: fit: unverified fdt_totalsize fallback overwrites SPL memory
+ (security)
+From: =?utf-8?q?=E5=88=98=E9=80=9A?= <i-liutong@stepfun.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|BL1PR03MB6117:EE_
-X-MS-Office365-Filtering-Correlation-Id: c5576861-da45-4fc7-c42b-08df6646838d
-X-MS-Exchange-AtpMessageProperties: SA
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;
- ARA:13230040|376014|366016|23010399003|1800799024|261223233116899003|11063799006|56012099006|4143699003|6133799003|3023799007|55112099003|18002099003|22082099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261022075727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: ZzWPZS84RcnH0MbLEARSmiIKeMek/RRj8vuD4P+r0c7ANVetf8B58w+XcLS1W4jxXjfhPFHcdBgUYihnFPGGVoPoppdCPNQNhMvhXyWErwV+nlu63REtKdK1BlhbVpgcBBWg08579OnWFBIIbaQAs3YHob/Fiw+LrhC8bmGib1StE3f+qI2EJDBJUvBdsuukTuqnjV1uftblS5oQZ4/ETv7Kr2P3F2pTMSewD7jA9PH+pfoiI60q/M/tbWrHnIxP/zdURYX8SgCPrY+6w+OVqH7x7U5GPUbReKvESxxM7FVkKZ2Vs7p4Bb//Cbt+DUpjM3NJ0jrHNCQEvaCOO3dhyXfQprX6dMfMva4tVWA2vXxmFKpjygB6VyD4wE1S9CkEl3ulABLGR93cVLxI25gmlnV3TYo+8PJxm0IBKoPELuJpuddII2NEkmsj4FiUxRoKYYwKNQ70snatXpMS67kNowu5zvEcaUEpflW2arVSeNVeL8PWWVytq01sCzQxg5Q6AlBptFPNCU7+8P2yH3ha5GpUoOlGz/wjnlRPr7lv1PHZX3XCgCAnZtd9iWznY54YmzJSY6kwRgMe7TG+aMXWXXD6eNpnGC4jtGYzhbsyu3/c5GmvEt00MowBM0IrhAej/6DgXg7jPiawc8bDolABj4KsWEKSf0iI3b16lkWxYhQ=
-X-Forefront-Antispam-Report: CIP:255.255.255.255; CTRY:; LANG:en; SCL:1; SRV:;
- IPV:NLI; SFV:NSPM; H:SJ0PR03MB5950.namprd03.prod.outlook.com; PTR:; CAT:NONE;
- SFS:(13230040)(376014)(366016)(23010399003)(1800799024)(261223233116899003)(11063799006)(56012099006)(4143699003)(6133799003)(3023799007)(55112099003)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261022075727099003)(261026140227099003)(10067099003);
- DIR:OUT; SFP:1101; 
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?5uykNvjmIJZBXorUeS9lgx3IGb8kDajAbTzPji5I65BJtjqtghhtJtOtOKXG?=
- =?us-ascii?Q?j5RPgqhu/VaM7hEcJMCcAMldliJwHFFj3iPQ/TkWt2JvF0W2llLvTVRJDuJN?=
- =?us-ascii?Q?KX1RPNUfcoLnuRaBUJozdpJ1w7cOXfi81JUANNv+J5BpbiDYZSU4INso3fB9?=
- =?us-ascii?Q?T4Lq2g3SRc/cswX9OP6Zk2mRPXPTUaAhNw029IBUIHw41oJdbkGneDMnxBbI?=
- =?us-ascii?Q?FIGzFyqtUuWcdfF9OmMM+Jy7LGoXj8thlFrmrol5sQIzRI5OH3VDq7PhyY5x?=
- =?us-ascii?Q?E5UjjlG6zeX/5OYcGGX29q4AH3r9mAFWtE9o/rxA0XGIUui2yUqsmDEgW7De?=
- =?us-ascii?Q?jfQAE1Qjo1F8s6Acr/oEmt7oLd08sGc6NemouI2T42cZsSf3gXTFKpqTmcvI?=
- =?us-ascii?Q?mWlSBogL2Xqv4Y6kfnb9R4mxncAY8mnR+mMMajqwfwqUzMJmrnmw89+JWWUT?=
- =?us-ascii?Q?e2mqLQKZWGQmIAw16QOKSF/N/nF0SLHaXMipA+GljMYdLFBMhTBH6dh0qRfU?=
- =?us-ascii?Q?VIWqahQZfQ046PU6DSNMURIuvMLOYte2juHdprZ3EswbqN++XtfVU5TEJ0du?=
- =?us-ascii?Q?dlL3qhAdIth3O/0Eph2HMiuX51iI/oieyxsAoHfDCan/HJZ8iPp4GQppOBLP?=
- =?us-ascii?Q?IfA1CuvMkHr0crp0MVx5A5H4Na5v+SN5T4ykCkdRRjUr0Pyc7rSHFfgWSv2S?=
- =?us-ascii?Q?Is6RXtpbt8W9lUrmjG8bLRZV1Ows4J3TY4eKapZY1tvVdzjaQwXp2Gaqwdam?=
- =?us-ascii?Q?HT/VKnXNwZUZdFCct7/x2iKht6xfI6z6AGQQ9/SUujMugCZZc1FFYPGDj9Z5?=
- =?us-ascii?Q?t15Rq/paT3ZsVcvmpErSqZT27yFVWkINY13lLWb+m9xAiHEfNwpfa1rB/GiX?=
- =?us-ascii?Q?eBdgHGslI9eytaPEU/p93VL/mrj6bylVoMZLfAfGxOL+EAClV8bxxpsAU+x1?=
- =?us-ascii?Q?BS0gTahp9LD78ZTMNjS/XgsIevLS6MUPgS12dtBHcCm5HXgCcrDJkh/rgYMs?=
- =?us-ascii?Q?TDdS4Lb0GaQyPaWu90D/4bquS0KiMpzn1k+h12461oP5JyECHmn/onfdlyX+?=
- =?us-ascii?Q?NykRsiTOw3sbFixTdko/NnFmmJIQwBfEuHysXybMRyji0/XQBz8O6g2WKZhe?=
- =?us-ascii?Q?uziSGfSU15NSga0RWU95Ei7fLkVlZAALbn7ORu+zrspS6sawJ0i1maHV76c0?=
- =?us-ascii?Q?T1heAmzkbRP9zQ270L+XrCeA44TYRTkX/zK+s/gmWKRzSWW90H5g88smm9Lg?=
- =?us-ascii?Q?dnJtYBckGLbshH4WKaLaLfAKagitHEpg5C+wD+ug9lgCxpKpPz7CMQliANKL?=
- =?us-ascii?Q?Riq8gyKiOT/QH2ElwmbNaB2Lm9Ps/goaPqNgghtH0LjCdZYK309urWx6Ak/6?=
- =?us-ascii?Q?lKJjC4kPuZ842/53w9raYjV/Z3hCopPRO1t6MtC1Ftx31qpN/MOmnwmTM86d?=
- =?us-ascii?Q?nhGUZRvzQzKDOhbMq6P+FrRRzf+LZVAue7PYxp0rgzzK3zK0hclp2tjjzLkn?=
- =?us-ascii?Q?4scBTVVMCM+1Uqr3NyR1Q4bEMO6L6Uyx461Hm5hFlVUgv2loFgm0wvK+MrlF?=
- =?us-ascii?Q?XF5Lla+WfZcXl5AQR5JT8cfooFCfvQUBoSkY3AJSkDZAkEEJOXKrcH/u96b0?=
- =?us-ascii?Q?qxwwOqB0Udvfbelr6NrBP/suqHuWvGRMh+xxdb0xZH04hMSmEalQKKg7NlSk?=
- =?us-ascii?Q?0Oxvq+NYVG2NxOGwmkZz6p2JDCcejl5TGlqSC+ntrcKkcCrYOA4ci5/T/Bnr?=
- =?us-ascii?Q?lhgqmTrGYQ=3D=3D?=
-X-OriginatorOrg: altera.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5576861-da45-4fc7-c42b-08df6646838d
-X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 07:28:35.5268 (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: y+nt2VaOZ6yNT/gZAvg2sD7HRPm/VLpTArxlSnjOlFsYI0sdba78zb4tiUC8gJH0P0mv3UuieYlPmIAWwXWWPw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL1PR03MB6117
-X-Mailman-Approved-At: Wed, 30 Dec 2026 13:48:31 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary=7f1ef73f9135d7fb2b1532e3c65ad82675aca4cb53cdc524e648985e4f37
+X-Mailman-Approved-At: Wed, 30 Dec 2026 15:16:22 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -204,215 +113,425 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HTML_MESSAGE,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Tze Yee Ng <tze.yee.ng@altera.com>
+--7f1ef73f9135d7fb2b1532e3c65ad82675aca4cb53cdc524e648985e4f37
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Add UHS-I PHY and controller timing so SD cards and eMMC can run in the
-higher speed modes on the Agilex5 SoCDK and its 013B and modular
-variants:
+Hello,
 
-  - SoCDK: DDR50 (emmc-ddr) timing so SD cards / eMMC can run in UHS-I
-    DDR50 / DDR52 mode; advertise sd-uhs-ddr50 on the SD board and
-    mmc-ddr-1_8v on the eMMC board.
-  - 013B: enable UHS-I SDR104 and DDR50 (unmask their capability bits
-    and drop the cap-mmc-highspeed override) and add the matching
-    emmc-hs200 / emmc-ddr timing; advertise sd-uhs-sdr50, sd-uhs-sdr104
-    and sd-uhs-ddr50.
-  - Modular: advertise sd-uhs-sdr50, sd-uhs-sdr104 and sd-uhs-ddr50 and
-    add DDR50 (emmc-ddr) timing.
+We are writing to report a security vulnerability we found in the SPL FIT l=
+oading path that results in attacker code execution in SPL before any signa=
+ture verification.
 
-For the DDR read path the SD boards select the fabricated phony DQS
-while the eMMC board keeps the recommended loopback DQS; the read-DQS
-delay centres the read eye, 96 on the soldered-down boards and 24 on the
-modular SoM for its longer SD flight time. The phony DQS timing itself
-is derived by the driver, so no per-board value is set here.
+Summary
 
-Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
----
-Changes in v3:
-- 013B: keep the UHS enabling in socfpga_agilex5_socdk_013b-u-boot.dtsi
-  and enable SDR104/DDR50 by unmasking the capability bits
-  (sdhci-caps-mask = <0x00002000 0x0000ff00>) and dropping the
-  cap-mmc-highspeed override, instead of editing the Linux .dts /
-  dropping no-1-8-v. The 013b.dts MMC essentials now come from the
-  013B board patch.
-- eMMC: raise the DDR52 read-DQS timing delay
-  (cdns,phy-dqs-timing-delay-emmc-ddr) from 0x00580000 to 0x00780000,
-  and document that the eMMC board keeps the loopback DQS read path, so
-  the driver-derived phony DQS timing is a no-op.
-- Modular: drop the now-removed "cdns,ddr-phony-dqs-timing = <0>"
-  override and centre the read eye with a smaller read-DQS delay
-  (cdns,phy-dll-slave-ctrl-emmc-ddr = <0x18>, 24) instead of the
-  soldered-board default; the sd-uhs capabilities now come from the
-  MDK board patch.
-- Rework the commit message's DDR read-path explanation.
+spl_simple_fit_read() takes the FIT size from the unverified FIT header fdt=
+_totalsize (only =3D=3D 0 is rejected today). A 16 MiB padded FIT (a validl=
+y signed FIT whose signed configuration/image nodes are unchanged, with onl=
+y the header fdt_totalsize forged to 0x01000000) fails the SPL malloc; the =
+weak fallback spl_get_load_buffer() returns CONFIG_TEXT_BASE and info->read=
+() copies all 16 MiB before FIT parsing or signature verification. In SPL l=
+ayouts where that region overlaps the stack (our ARM64 QEMU test setup) thi=
+s is pre-verification code execution: the exploit takes control before any =
+signature-verification output, while the same signed, unpadded FIT boots no=
+rmally in the control run. Introduced with the SPL FIT loader f1dcee59a2a (=
+v2016.05); the malloc-failure fallback path since 03f1f78a9b4 (v2021.04). S=
+till present on origin/next 1f8da958b8a (2026-12-29).
 
-Changes in v2:
-- Drop the now-redundant "cdns,phy-ctrl-emmc-ddr" overrides on the SoCDK,
-  013B and eMMC boards; the driver now derives this value.
-- Express the modular board's DDR read-path value via
-  "cdns,ddr-phony-dqs-timing = <0>" instead of a raw
-  "cdns,phy-ctrl-emmc-ddr" override.
+Threat model: the attacker controls only the boot medium (a malicious FIT i=
+mage); SPL FIT signature verification is fully enabled (SPL_FIT_SIGNATURE, =
+SPL_FIT_REQUIRE_CONFIG_SIGS, SPL_FIT_FULL_CHECK, SPL_RSA, SPL_RSA_VERIFY, O=
+F_LIBFDT_ASSUME_MASK=3D0x0).
 
- .../arm/dts/socfpga_agilex5_socdk-u-boot.dtsi | 12 +++++++++
- .../socfpga_agilex5_socdk_013b-u-boot.dtsi    | 26 +++++++++++++++++--
- arch/arm/dts/socfpga_agilex5_socdk_emmc.dts   | 16 ++++++++++++
- .../arm/dts/socfpga_agilex5_socdk_modular.dts | 17 ++++++++++++
- 4 files changed, 69 insertions(+), 2 deletions(-)
+Affected code / versions
 
-diff --git a/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi b/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
-index b4b8f54b969..4768fdabe55 100644
---- a/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
-+++ b/arch/arm/dts/socfpga_agilex5_socdk-u-boot.dtsi
-@@ -114,6 +114,7 @@
- 	cap-sd-highspeed;
- 	sd-uhs-sdr50;
- 	sd-uhs-sdr104;
-+	sd-uhs-ddr50;
- 	vmmc-supply = <&sd_emmc_power>;
- 	vqmmc-supply = <&sd_io_1v8_reg>;
- 	max-frequency = <200000000>;
-@@ -153,6 +154,17 @@
- 	cdns,ctrl-hrs16-slave-ctrl-emmc-hs200 = <0x101>;
- 	cdns,ctrl-hrs07-timing-delay-emmc-hs200 = <0xa0001>;
- 
-+	/* SD card UHS-I DDR50 mode & eMMC DDR52 mode timing configuration */
-+	cdns,phy-dqs-timing-delay-emmc-ddr = <0x00580000>;
-+	cdns,phy-gate-lpbk-ctrl-delay-emmc-ddr = <0x81a40040>;
-+	cdns,phy-dll-master-ctrl-emmc-ddr = <0xa00004>;
-+	cdns,phy-dll-slave-ctrl-emmc-ddr = <0x60>;
-+	cdns,phy-dq-timing-delay-emmc-ddr = <0x10000001>;
-+	cdns,ctrl-hrs09-timing-delay-emmc-ddr = <0xf1c1800f>;
-+	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-ddr = <0x00020000>;
-+	cdns,ctrl-hrs16-slave-ctrl-emmc-ddr = <0x11000000>;
-+	cdns,ctrl-hrs07-timing-delay-emmc-ddr = <0x00090001>;
-+
- 	bootph-all;
- };
- 
-diff --git a/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi b/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi
-index 9c2a48206c1..90b092bea0a 100644
---- a/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi
-+++ b/arch/arm/dts/socfpga_agilex5_socdk_013b-u-boot.dtsi
-@@ -118,15 +118,16 @@
- 	status = "okay";
- 
- 	no-mmc;
--	/delete-property/ cap-mmc-highspeed;
- 	disable-wp;
- 	cap-sd-highspeed;
- 	sd-uhs-sdr50;
-+	sd-uhs-sdr104;
-+	sd-uhs-ddr50;
- 	vmmc-supply = <&sd_emmc_power>;
- 	vqmmc-supply = <&sd_io_1v8_reg>;
- 	max-frequency = <200000000>;
- 	sdhci-caps = <0x00000000 0x0000c800>;
--	sdhci-caps-mask = <0x00002006 0x0000ff00>;
-+	sdhci-caps-mask = <0x00002000 0x0000ff00>;
- 
- 	/* SD card default speed (DS) and UHS-I SDR12 mode timing configuration */
- 	cdns,phy-dqs-timing-delay-sd-ds = <0x00780000>;
-@@ -151,6 +152,27 @@
- 	cdns,ctrl-hrs16-slave-ctrl-emmc-sdr = <0x101>;
- 	cdns,ctrl-hrs07-timing-delay-emmc-sdr = <0x90005>;
- 
-+	/* SD card UHS-I SDR104 mode timing configuration */
-+	cdns,phy-dq-timing-delay-emmc-hs200 = <0x11000001>;
-+	cdns,phy-dqs-timing-delay-emmc-hs200 = <0x780004>;
-+	cdns,phy-dll-slave-ctrl-emmc-hs200 = <0x4d4d00>;
-+	cdns,phy-gate-lpbk-ctrl-delay-emmc-hs200 = <0x81a40040>;
-+	cdns,ctrl-hrs09-timing-delay-emmc-hs200 = <0xf1c18000>;
-+	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-hs200 = <0x90000>;
-+	cdns,ctrl-hrs16-slave-ctrl-emmc-hs200 = <0x101>;
-+	cdns,ctrl-hrs07-timing-delay-emmc-hs200 = <0xa0001>;
-+
-+	/* SD card UHS-I DDR50 mode & eMMC DDR52 mode timing configuration */
-+	cdns,phy-dqs-timing-delay-emmc-ddr = <0x00580000>;
-+	cdns,phy-gate-lpbk-ctrl-delay-emmc-ddr = <0x81a40040>;
-+	cdns,phy-dll-master-ctrl-emmc-ddr = <0xa00004>;
-+	cdns,phy-dll-slave-ctrl-emmc-ddr = <0x60>;
-+	cdns,phy-dq-timing-delay-emmc-ddr = <0x10000001>;
-+	cdns,ctrl-hrs09-timing-delay-emmc-ddr = <0xf1c1800f>;
-+	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-ddr = <0x00020000>;
-+	cdns,ctrl-hrs16-slave-ctrl-emmc-ddr = <0x11000000>;
-+	cdns,ctrl-hrs07-timing-delay-emmc-ddr = <0x00090001>;
-+
- 	bootph-all;
- };
- 
-diff --git a/arch/arm/dts/socfpga_agilex5_socdk_emmc.dts b/arch/arm/dts/socfpga_agilex5_socdk_emmc.dts
-index 52aa92e4292..b55b4a936b5 100644
---- a/arch/arm/dts/socfpga_agilex5_socdk_emmc.dts
-+++ b/arch/arm/dts/socfpga_agilex5_socdk_emmc.dts
-@@ -25,6 +25,7 @@
- 	disable-wp;
- 	non-removable;
- 	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
- 	mmc-hs200-1_8v;
- 	mmc-hs400-1_8v;
- 	bus-width = <8>;
-@@ -71,4 +72,19 @@
- 	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-hs400 = <0x80000>;
- 	cdns,ctrl-hrs16-slave-ctrl-emmc-hs400 = <0x11000001>;
- 	cdns,ctrl-hrs07-timing-delay-emmc-hs400 = <0x90001>;
-+
-+	/*
-+	 * eMMC DDR52 keeps the recommended loopback DQS read path
-+	 * (PHY_DQS_TIMING.use_lpbk_dqs set), so the driver-derived phony DQS
-+	 * timing is a no-op here; read-DQS delay is 96.
-+	 */
-+	cdns,phy-dqs-timing-delay-emmc-ddr = <0x00780000>;
-+	cdns,phy-gate-lpbk-ctrl-delay-emmc-ddr = <0x81a40040>;
-+	cdns,phy-dll-master-ctrl-emmc-ddr = <0xa00004>;
-+	cdns,phy-dll-slave-ctrl-emmc-ddr = <0x60>;
-+	cdns,phy-dq-timing-delay-emmc-ddr = <0x10000001>;
-+	cdns,ctrl-hrs09-timing-delay-emmc-ddr = <0xf1c1800f>;
-+	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-ddr = <0x00020000>;
-+	cdns,ctrl-hrs16-slave-ctrl-emmc-ddr = <0x11000000>;
-+	cdns,ctrl-hrs07-timing-delay-emmc-ddr = <0x00090001>;
- };
-diff --git a/arch/arm/dts/socfpga_agilex5_socdk_modular.dts b/arch/arm/dts/socfpga_agilex5_socdk_modular.dts
-index 51d3a0b76f6..6728d69409c 100644
---- a/arch/arm/dts/socfpga_agilex5_socdk_modular.dts
-+++ b/arch/arm/dts/socfpga_agilex5_socdk_modular.dts
-@@ -39,6 +39,7 @@
- 	cap-sd-highspeed;
- 	sd-uhs-sdr50;
- 	sd-uhs-sdr104;
-+	sd-uhs-ddr50;
- 	vmmc-supply = <&sd_emmc_power>;
- 	vqmmc-supply = <&sd_io_1v8_reg>;
- 	max-frequency = <200000000>;
-@@ -78,5 +79,21 @@
- 	cdns,ctrl-hrs16-slave-ctrl-emmc-hs200 = <0x101>;
- 	cdns,ctrl-hrs07-timing-delay-emmc-hs200 = <0xa0001>;
- 
-+	/* SD card UHS-I DDR50 mode & eMMC DDR52 mode timing configuration */
-+	cdns,phy-dqs-timing-delay-emmc-ddr = <0x00580000>;
-+	cdns,phy-gate-lpbk-ctrl-delay-emmc-ddr = <0x81a40040>;
-+	cdns,phy-dll-master-ctrl-emmc-ddr = <0xa00004>;
-+	/*
-+	 * Modular SoM: the longer board-to-board SD flight time shifts the
-+	 * returning DDR data, so centre the read eye with a smaller read-DQS
-+	 * delay (24) instead of the soldered-board default of 96.
-+	 */
-+	cdns,phy-dll-slave-ctrl-emmc-ddr = <0x18>;
-+	cdns,phy-dq-timing-delay-emmc-ddr = <0x10000001>;
-+	cdns,ctrl-hrs09-timing-delay-emmc-ddr = <0xf1c1800f>;
-+	cdns,ctrl-hrs10-lpbk-ctrl-delay-emmc-ddr = <0x00020000>;
-+	cdns,ctrl-hrs16-slave-ctrl-emmc-ddr = <0x11000000>;
-+	cdns,ctrl-hrs07-timing-delay-emmc-ddr = <0x00090001>;
-+
- 	bootph-all;
- };
--- 
-2.47.3
+- common/spl/spl_fit.c spl_simple_fit_read() -- size =3D fdt_totalsize(fit_=
+header) is taken from the unverified FIT header; only =3D=3D 0 is rejected =
+(7b4a7703378); there is no upper bound (introduced with the SPL FIT loader,=
+ f1dcee59a2a, v2016.05). This is the root cause.
+- board_spl_fit_buffer_addr() weak default -- a malloc_cache_aligned() fail=
+ure falls back to spl_get_load_buffer(0, size) -> CONFIG_TEXT_BASE (03f1f78=
+a9b4, v2021.04).
+- common/spl/spl.c spl_get_load_buffer() weak default returns map_sysmem(CO=
+NFIG_TEXT_BASE + offset, 0).
+- Status: unfixed on origin/next 1f8da958b8a (7b4a7703378 only added the =
+=3D=3D 0 rejection and the short-read check; a complete, padded file with a=
+ forged large fdt_totalsize still passes both).
 
+Root cause chain
+
+=C2=A0=C2=A0=C2=A0 SPL boots a FIT from the boot medium (BOOT_DEVICE_RAM te=
+st setup:
+=C2=A0=C2=A0=C2=A0 the FIT is placed at CONFIG_SPL_LOAD_FIT_ADDRESS)
+=C2=A0=C2=A0 =C2=A0=C2=A0 spl_simple_fit_read():
+=C2=A0=C2=A0 =C2=A0 =C2=A0=C2=A0 size =3D fdt_totalsize(fit_header) =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // attacker-controlled, unverified, unbou=
+nded
+=C2=A0=C2=A0 =C2=A0 =C2=A0=C2=A0 board_spl_fit_buffer_addr(size, size, 1)
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 malloc_cache_aligned(size) =C2=A0 =
+=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // SPL heap too small for 1=
+6 MiB -> fails
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 pr_err("Could not get FIT buffer of=
+ %lu bytes")
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 buf =3D spl_get_load_buffer(0, size=
+) =C2=A0 =C2=A0 =C2=A0 =C2=A0 // -> CONFIG_TEXT_BASE (0x42000000)
+=C2=A0=C2=A0 =C2=A0 =C2=A0=C2=A0 info->read(info, 0, size, buf) =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 // memmove of the full 16 MiB
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // the fallback window [0x42000000,0x=
+43000000) covers the
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // active SPL stack (initial SP=3D0x4=
+3000000, grows down) and
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // live data, all overwritten
+=C2=A0=C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=
+ =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0 =C2=
+=A0 =C2=A0 =C2=A0 =C2=A0 =C2=A0=C2=A0 // BEFORE spl_simple_fit_parse()/fit_=
+config_verify()
+
+With the return-address spray in the tail of the 16 MiB blob, ret after the=
+ read jumps to attacker shellcode; the exploit initializes the PL011 UART a=
+nd prints a marker (semihosting exit), with no signature-verification outpu=
+t -- the code executes before fit_config_verify() runs. The control run of =
+the same signed, unpadded FIT shows the full chain: sha256,rsa2048:dev+ OK =
+and the successful boot.
+
+Impact
+
+Pre-verification code execution in SPL on ARM64 (QEMU virt test setup: SPL =
+at 0x41000000, CONFIG_TEXT_BASE=3D0x42000000; the 16 MiB fallback window [0=
+x42000000,0x43000000) exactly covers the active SPL stack and live data). T=
+he generic path (spl_simple_fit_read() plus the weak board_spl_fit_buffer_a=
+ddr()/spl_get_load_buffer() defaults) is built for all boards using CONFIG_=
+SPL_LOAD_FIT -- 88 upstream defconfigs enable SPL_FIT_SIGNATURE, including =
+many Rockchip-based boards (NanoPi R2S/R5S/R6S, OrangePi 5, Radxa ROCK 5B, =
+ODROID-M1/M2, Khadas Edge2, Anbernic handhelds, QNAP TS-433, ...), Intel So=
+CFPGA Agilex/Stratix10, and ASPEED AST2600. The CONFIG_TEXT_BASE malloc-fai=
+lure fallback applies where the weak defaults are used; boards may override=
+ these functions (e.g. i.MX<http://i.MX>=C2=A0overrides board_spl_fit_buffe=
+r_addr(), AST2600 overrides spl_get_load_buffer() to return CONFIG_SYS_LOAD=
+_ADDR), so exploitability is board-layout-specific. In the firmware samples=
+ we audited (OpenWrt NanoPi R5S etc.) we did not observe an enforced SPL re=
+quired-config-signature policy (a limited sample, not a survey), so the str=
+ict bypass is latent there.
+
+Suggested fix
+
+- Bound fdt_totalsize by the capacity of the buffer the FIT will be read in=
+to (e.g. a board-sized CONFIG_SPL_FIT_MAX_SIZE) before allocating/reading; =
+note that CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE defaults to 0x10000000, which w=
+ould not block this 16 MiB case.
+- Do not blindly fall back to CONFIG_TEXT_BASE when the malloc fails: the f=
+allback buffer capacity must be validated before info->read() copies size b=
+ytes into it.
+
+Exploit availability
+
+We have a working, end-to-end-verified exploit for this bug, on a test SPL =
+built from a tree at the pinned commit 1f8da958b8a with only test-harness c=
+hanges (no vulnerability fixes); an independent rebuild of the same tree re=
+produces the identical binary (sha256 33b363d9cd0d42874e0d5163f378282787092=
+4b4060963c02468b6c40681971e). Since this mail is going to the public mailin=
+g list, we are not including the exploit material in it for now: for ethica=
+l considerations we do not publish working exploits for unfixed bugs ahead =
+of the fixes, and we plan to publish the full material once a fix is merged=
+. In the meantime, if any maintainer would like to verify or review it, we =
+are happy to provide it privately.
+
+Thanks,
+Chengxi Chen, Tong Liu from StepFun
+---------------------------------------------------------------------------=
+-----------------------------------------------------------------------=20
+=E6=AD=A4=E9=82=AE=E4=BB=B6=E5=8F=8A=E5=85=B6=E9=99=84=E4=BB=B6=E4=BB=85=E4=
+=BE=9B=E6=8C=87=E5=AE=9A=E7=9A=84=E6=94=B6=E4=BB=B6=E4=BA=BA=E4=BD=BF=E7=94=
+=A8=EF=BC=8C=E5=8F=AF=E8=83=BD=E5=8C=85=E5=90=AB=E6=9C=AC=E5=85=AC=E5=8F=B8=
+=E7=9A=84=E6=9C=BA=E5=AF=86=E6=88=96=E5=8F=97=E6=B3=95=E5=BE=8B=E4=BF=9D=E6=
+=8A=A4=E7=9A=84=E4=BF=A1=E6=81=AF=E3=80=82=E6=9C=AA=E7=BB=8F=E6=8E=88=E6=9D=
+=83=EF=BC=8C=E4=B8=A5=E7=A6=81=E4=BB=BB=E4=BD=95=E5=BD=A2=E5=BC=8F=E7=9A=84=
+=E4=BD=BF=E7=94=A8=E3=80=81=E6=8A=AB=E9=9C=B2=E3=80=81=E5=A4=8D=E5=88=B6=E6=
+=88=96=E4=BC=A0=E6=92=AD=E3=80=82=E5=A6=82=E6=82=A8=E8=AF=AF=E6=94=B6=E6=AD=
+=A4=E9=82=AE=E4=BB=B6=EF=BC=8C=E8=AF=B7=E7=AB=8B=E5=8D=B3=E9=80=9A=E7=9F=A5=
+=E5=8F=91=E4=BB=B6=E4=BA=BA=E5=B9=B6=E5=88=A0=E9=99=A4=E8=AF=A5=E9=82=AE=E4=
+=BB=B6=E5=8F=8A=E9=99=84=E4=BB=B6=E3=80=82=E4=BB=BB=E4=BD=95=E6=9C=AA=E7=BB=
+=8F=E6=8E=88=E6=9D=83=E7=9A=84=E4=BD=BF=E7=94=A8=E6=88=96=E6=8A=AB=E9=9C=B2=
+=E5=8F=AF=E8=83=BD=E8=BF=9D=E5=8F=8D=E6=B3=95=E5=BE=8B=E6=88=96=E5=85=AC=E5=
+=8F=B8=E4=BF=A1=E6=81=AF=E5=AE=89=E5=85=A8=E6=94=BF=E7=AD=96=E3=80=82
+ This email and any attachments are intended solely for the designated reci=
+pient(s) and may contain confidential or legally privileged information bel=
+onging to the company. Any unauthorized use, disclosure, copying, or distri=
+bution is strictly prohibited. If you have received this email in error, pl=
+ease notify the sender immediately and delete it and any attachments. Unaut=
+horized use or disclosure may violate laws or the company=E2=80=99s informa=
+tion security policy.
+--7f1ef73f9135d7fb2b1532e3c65ad82675aca4cb53cdc524e648985e4f37
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=UTF-8
+
+<div id=3D"editor_version_7.19.1_hg3MJKpa" style=3D"word-break:break-word;"=
+><div data-zone-id=3D"0" data-line-index=3D"0" data-line=3D"true" style=3D"=
+margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" s=
+tyle=3D"font-size: 14px;">Hello,</div></div><div data-zone-id=3D"0" data-li=
+ne-index=3D"1" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: =
+4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br></=
+div></div><div data-zone-id=3D"0" data-line-index=3D"2" data-line=3D"true" =
+style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=
+=3D"auto" style=3D"font-size: 14px;">We are writing to report a security vu=
+lnerability we found in the SPL FIT loading path that results in attacker c=
+ode execution in SPL before any signature verification.</div></div><div dat=
+a-zone-id=3D"0" data-line-index=3D"3" data-line=3D"true" style=3D"margin-to=
+p: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"f=
+ont-size: 14px;"><br></div></div><div data-zone-id=3D"0" data-line-index=3D=
+"4" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-h=
+eight: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Summary</div></di=
+v><div data-zone-id=3D"0" data-line-index=3D"5" data-line=3D"true" style=3D=
+"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" =
+style=3D"font-size: 14px;"><br></div></div><div data-zone-id=3D"0" data-lin=
+e-index=3D"6" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4=
+px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">spl_sim=
+ple_fit_read() takes the FIT size from the unverified FIT header fdt_totals=
+ize (only =3D=3D 0 is rejected today). A 16 MiB padded FIT (a validly signe=
+d FIT whose signed configuration/image nodes are unchanged, with only the h=
+eader fdt_totalsize forged to 0x01000000) fails the SPL malloc; the weak fa=
+llback spl_get_load_buffer() returns CONFIG_TEXT_BASE and info-&gt;read() c=
+opies all 16 MiB before FIT parsing or signature verification. In SPL layou=
+ts where that region overlaps the stack (our ARM64 QEMU test setup) this is=
+ pre-verification code execution: the exploit takes control before any sign=
+ature-verification output, while the same signed, unpadded FIT boots normal=
+ly in the control run. Introduced with the SPL FIT loader f1dcee59a2a (v201=
+6.05); the malloc-failure fallback path since 03f1f78a9b4 (v2021.04). Still=
+ present on origin/next 1f8da958b8a (2026-12-29).</div></div><div data-zone=
+-id=3D"0" data-line-index=3D"7" data-line=3D"true" style=3D"margin-top: 4px=
+; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-si=
+ze: 14px;"><br></div></div><div data-zone-id=3D"0" data-line-index=3D"8" da=
+ta-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height:=
+ 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Threat model: the attac=
+ker controls only the boot medium (a malicious FIT image); SPL FIT signatur=
+e verification is fully enabled (SPL_FIT_SIGNATURE, SPL_FIT_REQUIRE_CONFIG_=
+SIGS, SPL_FIT_FULL_CHECK, SPL_RSA, SPL_RSA_VERIFY, OF_LIBFDT_ASSUME_MASK=3D=
+0x0).</div></div><div data-zone-id=3D"0" data-line-index=3D"9" data-line=3D=
+"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><di=
+v dir=3D"auto" style=3D"font-size: 14px;"><br></div></div><div data-zone-id=
+=3D"0" data-line-index=3D"10" data-line=3D"true" style=3D"margin-top: 4px; =
+margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size=
+: 14px;">Affected code / versions</div></div><div data-zone-id=3D"0" data-l=
+ine-index=3D"11" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom=
+: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br>=
+</div></div><div data-zone-id=3D"0" data-line-index=3D"12" data-line=3D"tru=
+e" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div di=
+r=3D"auto" style=3D"font-size: 14px;">- common/spl/spl_fit.c spl_simple_fit=
+_read() -- size =3D fdt_totalsize(fit_header) is taken from the unverified =
+FIT header; only =3D=3D 0 is rejected (7b4a7703378); there is no upper boun=
+d (introduced with the SPL FIT loader, f1dcee59a2a, v2016.05). This is the =
+root cause.</div></div><div data-zone-id=3D"0" data-line-index=3D"13" data-=
+line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.=
+6;"><div dir=3D"auto" style=3D"font-size: 14px;">- board_spl_fit_buffer_add=
+r() weak default -- a malloc_cache_aligned() failure falls back to spl_get_=
+load_buffer(0, size) -&gt; CONFIG_TEXT_BASE (03f1f78a9b4, v2021.04).</div><=
+/div><div data-zone-id=3D"0" data-line-index=3D"14" data-line=3D"true" styl=
+e=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"au=
+to" style=3D"font-size: 14px;">- common/spl/spl.c spl_get_load_buffer() wea=
+k default returns map_sysmem(CONFIG_TEXT_BASE + offset, 0).</div></div><div=
+ data-zone-id=3D"0" data-line-index=3D"15" data-line=3D"true" style=3D"marg=
+in-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=
+=3D"font-size: 14px;">- Status: unfixed on origin/next 1f8da958b8a (7b4a770=
+3378 only added the =3D=3D 0 rejection and the short-read check; a complete=
+, padded file with a forged large fdt_totalsize still passes both).</div></=
+div><div data-zone-id=3D"0" data-line-index=3D"16" data-line=3D"true" style=
+=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"aut=
+o" style=3D"font-size: 14px;"><br></div></div><div data-zone-id=3D"0" data-=
+line-index=3D"17" data-line=3D"true" style=3D"margin-top: 4px; margin-botto=
+m: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Roo=
+t cause chain</div></div><div data-zone-id=3D"0" data-line-index=3D"18" dat=
+a-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: =
+1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br></div></div><div dat=
+a-zone-id=3D"0" data-line-index=3D"19" data-line=3D"true" style=3D"margin-t=
+op: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"=
+font-size: 14px;">&nbsp;&nbsp;&nbsp; SPL boots a FIT from the boot medium (=
+BOOT_DEVICE_RAM test setup:</div></div><div data-zone-id=3D"0" data-line-in=
+dex=3D"20" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px;=
+ line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">&nbsp;&nbs=
+p;&nbsp; the FIT is placed at CONFIG_SPL_LOAD_FIT_ADDRESS)</div></div><div =
+data-zone-id=3D"0" data-line-index=3D"21" data-line=3D"true" style=3D"margi=
+n-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=
+=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp;&nbsp; spl_simple_fit_read():</div=
+></div><div data-zone-id=3D"0" data-line-index=3D"22" data-line=3D"true" st=
+yle=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"=
+auto" style=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp;&nbsp; size =3D =
+fdt_totalsize(fit_header) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; // attac=
+ker-controlled, unverified, unbounded</div></div><div data-zone-id=3D"0" da=
+ta-line-index=3D"23" data-line=3D"true" style=3D"margin-top: 4px; margin-bo=
+ttom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">=
+&nbsp;&nbsp; &nbsp; &nbsp;&nbsp; board_spl_fit_buffer_addr(size, size, 1)</=
+div></div><div data-zone-id=3D"0" data-line-index=3D"24" data-line=3D"true"=
+ style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=
+=3D"auto" style=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp=
+; malloc_cache_aligned(size) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbs=
+p;&nbsp; // SPL heap too small for 16 MiB -&gt; fails</div></div><div data-=
+zone-id=3D"0" data-line-index=3D"25" data-line=3D"true" style=3D"margin-top=
+: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"fo=
+nt-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;&nbsp; pr_err("Could not g=
+et FIT buffer of %lu bytes")</div></div><div data-zone-id=3D"0" data-line-i=
+ndex=3D"26" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px=
+; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">&nbsp;&nb=
+sp; &nbsp; &nbsp; &nbsp;&nbsp; buf =3D spl_get_load_buffer(0, size) &nbsp; =
+&nbsp; &nbsp; &nbsp; // -&gt; CONFIG_TEXT_BASE (0x42000000)</div></div><div=
+ data-zone-id=3D"0" data-line-index=3D"27" data-line=3D"true" style=3D"marg=
+in-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=
+=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp;&nbsp; info-&gt;read(info, =
+0, size, buf) &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // memmove o=
+f the full 16 MiB</div></div><div data-zone-id=3D"0" data-line-index=3D"28"=
+ data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-heig=
+ht: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; =
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp=
+; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nb=
+sp; &nbsp;&nbsp; // the fallback window [0x42000000,0x43000000) covers the<=
+/div></div><div data-zone-id=3D"0" data-line-index=3D"29" data-line=3D"true=
+" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=
+=3D"auto" style=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbs=
+p; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &n=
+bsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; /=
+/ active SPL stack (initial SP=3D0x43000000, grows down) and</div></div><di=
+v data-zone-id=3D"0" data-line-index=3D"30" data-line=3D"true" style=3D"mar=
+gin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" styl=
+e=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbs=
+p; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &n=
+bsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp; // live data, a=
+ll overwritten</div></div><div data-zone-id=3D"0" data-line-index=3D"31" da=
+ta-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height:=
+ 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">&nbsp;&nbsp; &nbsp; &nb=
+sp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
+nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
+ &nbsp;&nbsp; // BEFORE spl_simple_fit_parse()/fit_config_verify()</div></d=
+iv><div data-zone-id=3D"0" data-line-index=3D"32" data-line=3D"true" style=
+=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"aut=
+o" style=3D"font-size: 14px;"><br></div></div><div data-zone-id=3D"0" data-=
+line-index=3D"33" data-line=3D"true" style=3D"margin-top: 4px; margin-botto=
+m: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Wit=
+h the return-address spray in the tail of the 16 MiB blob, ret after the re=
+ad jumps to attacker shellcode; the exploit initializes the PL011 UART and =
+prints a marker (semihosting exit), with no signature-verification output -=
+- the code executes before fit_config_verify() runs. The control run of the=
+ same signed, unpadded FIT shows the full chain: sha256,rsa2048:dev+ OK and=
+ the successful boot.</div></div><div data-zone-id=3D"0" data-line-index=3D=
+"34" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-=
+height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br></div></div>=
+<div data-zone-id=3D"0" data-line-index=3D"35" data-line=3D"true" style=3D"=
+margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" s=
+tyle=3D"font-size: 14px;">Impact</div></div><div data-zone-id=3D"0" data-li=
+ne-index=3D"36" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom:=
+ 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br><=
+/div></div><div data-zone-id=3D"0" data-line-index=3D"37" data-line=3D"true=
+" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=
+=3D"auto" style=3D"font-size: 14px;">Pre-verification code execution in SPL=
+ on ARM64 (QEMU virt test setup: SPL at 0x41000000, CONFIG_TEXT_BASE=3D0x42=
+000000; the 16 MiB fallback window [0x42000000,0x43000000) exactly covers t=
+he active SPL stack and live data). The generic path (spl_simple_fit_read()=
+ plus the weak board_spl_fit_buffer_addr()/spl_get_load_buffer() defaults) =
+is built for all boards using CONFIG_SPL_LOAD_FIT -- 88 upstream defconfigs=
+ enable SPL_FIT_SIGNATURE, including many Rockchip-based boards (NanoPi R2S=
+/R5S/R6S, OrangePi 5, Radxa ROCK 5B, ODROID-M1/M2, Khadas Edge2, Anbernic h=
+andhelds, QNAP TS-433, ...), Intel SoCFPGA Agilex/Stratix10, and ASPEED AST=
+2600. The CONFIG_TEXT_BASE malloc-failure fallback applies where the weak d=
+efaults are used; boards may override these functions (e.g. <a class=3D"not=
+-doclink" href=3D"http://i.MX" linkid=3D"YoUZKdyccv" target=3D"_blank" rel=
+=3D"noopener noreferrer" style=3D"transition: color 0.3s ease 0s; cursor: p=
+ointer; text-decoration: none; color: rgb(20, 86, 240);">i.MX</a>&nbsp;over=
+rides board_spl_fit_buffer_addr(), AST2600 overrides spl_get_load_buffer() =
+to return CONFIG_SYS_LOAD_ADDR), so exploitability is board-layout-specific=
+. In the firmware samples we audited (OpenWrt NanoPi R5S etc.) we did not o=
+bserve an enforced SPL required-config-signature policy (a limited sample, =
+not a survey), so the strict bypass is latent there.</div></div><div data-z=
+one-id=3D"0" data-line-index=3D"38" data-line=3D"true" style=3D"margin-top:=
+ 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"fon=
+t-size: 14px;"><br></div></div><div data-zone-id=3D"0" data-line-index=3D"3=
+9" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-he=
+ight: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Suggested fix</div=
+></div><div data-zone-id=3D"0" data-line-index=3D"40" data-line=3D"true" st=
+yle=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"=
+auto" style=3D"font-size: 14px;"><br></div></div><div data-zone-id=3D"0" da=
+ta-line-index=3D"41" data-line=3D"true" style=3D"margin-top: 4px; margin-bo=
+ttom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">=
+- Bound fdt_totalsize by the capacity of the buffer the FIT will be read in=
+to (e.g. a board-sized CONFIG_SPL_FIT_MAX_SIZE) before allocating/reading; =
+note that CONFIG_SPL_FIT_SIGNATURE_MAX_SIZE defaults to 0x10000000, which w=
+ould not block this 16 MiB case.</div></div><div data-zone-id=3D"0" data-li=
+ne-index=3D"42" data-line=3D"true" style=3D"margin-top: 4px; margin-bottom:=
+ 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;">- Do =
+not blindly fall back to CONFIG_TEXT_BASE when the malloc fails: the fallba=
+ck buffer capacity must be validated before info-&gt;read() copies size byt=
+es into it.</div></div><div data-zone-id=3D"0" data-line-index=3D"43" data-=
+line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.=
+6;"><div dir=3D"auto" style=3D"font-size: 14px;"><br></div></div><div data-=
+zone-id=3D"0" data-line-index=3D"44" data-line=3D"true" style=3D"margin-top=
+: 4px; margin-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"fo=
+nt-size: 14px;">Exploit availability</div></div><div data-zone-id=3D"0" dat=
+a-line-index=3D"45" data-line=3D"true" style=3D"margin-top: 4px; margin-bot=
+tom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14px;"><=
+br></div></div><div data-zone-id=3D"0" data-line-index=3D"46" data-line=3D"=
+true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div=
+ dir=3D"auto" style=3D"font-size: 14px;">We have a working, end-to-end-veri=
+fied exploit for this bug, on a test SPL built from a tree at the pinned co=
+mmit 1f8da958b8a with only test-harness changes (no vulnerability fixes); a=
+n independent rebuild of the same tree reproduces the identical binary (sha=
+256 33b363d9cd0d42874e0d5163f3782827870924b4060963c02468b6c40681971e). Sinc=
+e this mail is going to the public mailing list, we are not including the e=
+xploit material in it for now: for ethical considerations we do not publish=
+ working exploits for unfixed bugs ahead of the fixes, and we plan to publi=
+sh the full material once a fix is merged. In the meantime, if any maintain=
+er would like to verify or review it, we are happy to provide it privately.=
+</div></div><div data-zone-id=3D"0" data-line-index=3D"47" data-line=3D"tru=
+e" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><div di=
+r=3D"auto" style=3D"font-size: 14px;"><br></div></div><div data-zone-id=3D"=
+0" data-line-index=3D"48" data-line=3D"true" style=3D"margin-top: 4px; marg=
+in-bottom: 4px; line-height: 1.6;"><div dir=3D"auto" style=3D"font-size: 14=
+px;">Thanks,</div></div><div data-zone-id=3D"0" data-line-index=3D"49" data=
+-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1=
+.6;"><div dir=3D"auto" style=3D"font-size: 14px;">Chengxi Chen, Tong Liu fr=
+om StepFun</div></div></div><div id=3D"editor_version_1.26.4_6n1wRcJK" styl=
+e=3D"word-break:break-word;"><div data-zone-id=3D"0" data-line-index=3D"0" =
+data-line=3D"true" style=3D"margin-top: 4px; margin-bottom: 4px; line-heigh=
+t: 1.6;"><div style=3D"text-align: center;"><span style=3D"color: rgb(143, =
+149, 158);">---------------------------------------------------------------=
+---------------------------------------------------------------------------=
+-------- </span>
+</div></div><div data-zone-id=3D"0" data-line-index=3D"1" data-line=3D"true=
+" style=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><span st=
+yle=3D"font-size: 12px;"><span style=3D"color: rgb(143, 149, 158);">=E6=AD=
+=A4=E9=82=AE=E4=BB=B6=E5=8F=8A=E5=85=B6=E9=99=84=E4=BB=B6=E4=BB=85=E4=BE=9B=
+=E6=8C=87=E5=AE=9A=E7=9A=84=E6=94=B6=E4=BB=B6=E4=BA=BA=E4=BD=BF=E7=94=A8=EF=
+=BC=8C=E5=8F=AF=E8=83=BD=E5=8C=85=E5=90=AB=E6=9C=AC=E5=85=AC=E5=8F=B8=E7=9A=
+=84=E6=9C=BA=E5=AF=86=E6=88=96=E5=8F=97=E6=B3=95=E5=BE=8B=E4=BF=9D=E6=8A=A4=
+=E7=9A=84=E4=BF=A1=E6=81=AF=E3=80=82=E6=9C=AA=E7=BB=8F=E6=8E=88=E6=9D=83=EF=
+=BC=8C=E4=B8=A5=E7=A6=81=E4=BB=BB=E4=BD=95=E5=BD=A2=E5=BC=8F=E7=9A=84=E4=BD=
+=BF=E7=94=A8=E3=80=81=E6=8A=AB=E9=9C=B2=E3=80=81=E5=A4=8D=E5=88=B6=E6=88=96=
+=E4=BC=A0=E6=92=AD=E3=80=82=E5=A6=82=E6=82=A8=E8=AF=AF=E6=94=B6=E6=AD=A4=E9=
+=82=AE=E4=BB=B6=EF=BC=8C=E8=AF=B7=E7=AB=8B=E5=8D=B3=E9=80=9A=E7=9F=A5=E5=8F=
+=91=E4=BB=B6=E4=BA=BA=E5=B9=B6=E5=88=A0=E9=99=A4=E8=AF=A5=E9=82=AE=E4=BB=B6=
+=E5=8F=8A=E9=99=84=E4=BB=B6=E3=80=82=E4=BB=BB=E4=BD=95=E6=9C=AA=E7=BB=8F=E6=
+=8E=88=E6=9D=83=E7=9A=84=E4=BD=BF=E7=94=A8=E6=88=96=E6=8A=AB=E9=9C=B2=E5=8F=
+=AF=E8=83=BD=E8=BF=9D=E5=8F=8D=E6=B3=95=E5=BE=8B=E6=88=96=E5=85=AC=E5=8F=B8=
+=E4=BF=A1=E6=81=AF=E5=AE=89=E5=85=A8=E6=94=BF=E7=AD=96=E3=80=82</span></spa=
+n>
+</div><div data-zone-id=3D"0" data-line-index=3D"2" data-line=3D"true" styl=
+e=3D"margin-top: 4px; margin-bottom: 4px; line-height: 1.6;"><span style=3D=
+"font-size: 12px;"><span style=3D"color: rgb(143, 149, 158);"> This email a=
+nd any attachments are intended solely for the designated recipient(s) and =
+may contain confidential or legally privileged information belonging to the=
+ company. Any unauthorized use, disclosure, copying, or distribution is str=
+ictly prohibited. If you have received this email in error, please notify t=
+he sender immediately and delete it and any attachments. Unauthorized use o=
+r disclosure may violate laws or the company=E2=80=99s information security=
+ policy.</span></span>
+</div></div>
+--7f1ef73f9135d7fb2b1532e3c65ad82675aca4cb53cdc524e648985e4f37--
