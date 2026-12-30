@@ -1,146 +1,165 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 716FC606A31F
-	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 13:48:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26627606A31F
+	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 13:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=arlMvzKj;
-	dkim=pass (2048-bit key, unprotected) header.d=smtp.mailtrap.live header.i=@smtp.mailtrap.live header.a=rsa-sha256 header.s=rwmt2 header.b=C6YwAbEI;
-	dkim=pass (2048-bit key, unprotected) header.d=ksio2124.com header.i=@ksio2124.com header.a=rsa-sha256 header.s=rwmt2 header.b=yDUXPG4/;
-	dkim=neutral header.d=ksio2124.com header.i=@ksio2124.com header.a=rsa-sha256 header.s=mail header.b=mryBhcWQ
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=p72dXA//;
+	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=RAQceQbX
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 4AB2C60678;
-	Wed, 30 Dec 2026 13:48:33 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id E2C5280AAB;
+	Wed, 30 Dec 2026 13:48:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6mqgE1ZhBkax; Wed, 30 Dec 2026 13:48:32 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 94AD6606A6
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798638512;
-	b=YTa+qAC7Z1pOEXUx1MnUpJVCvviDV10ybWLPOMJWR8gGppRCTBQ8AuGxlxWUfzMOv/xe
-	 gc5Rjv3rSwOXkSK7yt5MZEpsqr9m7TgX9zlqbY6cyrCK8pMyfXbi9ZZ2ohwf0Z42vVUMQ
-	 HRrZJYwz4+7S0ga3u8F7EQ2Vl/Kt0NcRTGBXFgOObyJFgDdiMunSS8lPVEVE6XBfn98a8
-	 Yv9A6fD7poEl5n8dM/2VYwX8hqy4IxRKJ5OWAYCbUJftNk8F0c1SQyMrIhEK2nqNicLkV
-	 Wyps3wkguSTpsHxo7UieZyndcWTnGnHkY7LJ6heBeMg9HE9aYdj8cqAbx6R/ZaXITXQ==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 3sM6t6bKQ2uw; Wed, 30 Dec 2026 13:48:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 0908A8079B
+Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798638514;
+	b=A1ps8IBlCIJJaZRIkNZE0hzurzGAsnyBAhQn8tzSZ0ih03/sq35pWv4w5Wx583NMt+3d
+	 xuEFnOpkGck047zozpD2zRjiCM2KGdGXareWGqRcpTgeYpDLZHjPYkaPLmj/9W8lfiPjC
+	 Lm0yzBGBZVN64bvlQ0yXplK6JLr76ukA3N7Ncbj5Y9SksApneiEW6Sb/4YCB7gMVOa2ZI
+	 jSTpC86ljqvPiF36BW9UPHEwlUitmimni+15P9arbCMsCaNUSKggZ6OksHobEJM8HZNxJ
+	 yQQK1PoMtTFgxuYUKHV0d/2DBb2QwYYED6fOsaH0D5beQrcXgTP65ViwxFm188r8r7w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798638512;
+	c=relaxed/relaxed; t=1798638514;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Status:Received:ARC-Filter:X-Greylist:Received-SPF:Received:
-	 DKIM-Signature:DKIM-Signature:X-Mailer:CFBL-Address:X-Report-Abuse-To:
-	 Received:Feedback-ID:X-Mt-Data:From:DKIM-Signature:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:
+	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
+	 DKIM-Signature:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-Mailman-Approved-At:X-BeenThere:X-Mailman-Version:Precedence:
 	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
 	 List-Subscribe:Errors-To;
-	bh=wAJJ13Ux1NTay/qHOM7Wt5z9DB+eat1d4fyxYT0kh1I=;
-	b=GkRhv6Z+q1fPY5E6KF8vtSBMl3A11u25cIsx1TkVk6ZGotevjz/l9nvVVrJ6E0t/D5B/
-	 /RjbG9phSGGS8DaN/VW/1XGmy6tmMn+pFkFWem+N0R0LEXSfLvf71a4Z8urRf0488I46I
-	 wDpCEJt62E4KKn+4ED+PLtCeEYJzrMwaAaeQPh+ZA8yicfvxI4U+MjgY0m2Hir2PBifLj
-	 MRWeTKted+Ar8nukk9DAeNm6sW5Gwk5KwLCp/kmGunASaiFlk9lWnvBHj5FnXhSpPmGFT
-	 Bt3mB8WC2cdUQJHyMKJsw974dRDxgYESar4exc4cG+wtO9Kn8kj0o+HxzDCpTgYs1pQ==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	bh=5WOUbyWmxzosha2ZSxW6yrRg+2Vvs2arxbkVk8qhjPU=;
+	b=eaj2RRzva7uD5EmJI4Bq6M5j31d3ToQWqTl1CySR/oJFCkmVz0qRpCUUzr4oQNVzob7I
+	 FQIU5SCbSuQhqi/ZaZ3YpB3mERrotCjAPdAnypPthMzqoyrjy9rLIeHHdA4J6yhtVecIc
+	 Pca39aTVUmnA8JkK06E/LuYLGdAHsSxGWz18vqGkUcj18m5iTL5Is6LvmmHnAGJ9Ua2cz
+	 3lg0kGfjZl/ufCQg6pMvLtKdkBJ0HGbv2HHZYemD+S3UvWNhzciDS2maiLZO54x8IKeVp
+	 1nyn5DiPI4jtJwytPT/J7ke0rIaBkVFtCeHU0hw58/hhCF880P+lXT02IzAUDdfvYmg==
+ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	dmarc=pass header.from=canonical.com;
+	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=RAQceQbX;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798638512;
-	bh=wAJJ13Ux1NTay/qHOM7Wt5z9DB+eat1d4fyxYT0kh1I=;
+	d=lists.u-boot-project.org; s=default; t=1798638514;
+	bh=5WOUbyWmxzosha2ZSxW6yrRg+2Vvs2arxbkVk8qhjPU=;
 	h=From:To:Cc:Subject:Date:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=arlMvzKjSQAdU3rqwxmlDhXmPAP5EN489GY1Dh53c8Y+WyG0ASffQWUNgRok1ALQj
-	 ERymO2s6b4VM7llpGmPI/eOY3w4bshHHdIvz0HwjvsUGqVrL7C2DZfGYMQflXTjoLN
-	 WZA9vAkk3ppyjvOpRnOU2SoD79GX+EDyTh3vh/+dIDxn+4dh5HJv/tB9m7PeQeQ06O
-	 ZPDunv5dYGntaDpjzejg9Jk4eCE4QrTtY6NbEZ/Az0p1swSji8a+wvHbHZHLZT1hiX
-	 LOka+X0x4tgChuyJ7ezsTNGVE0Ti2LWnL/Sy3lT1Il8EeDAAsAJbq037qk6aWGr0KP
-	 MoXTUc1S8utsg==
+	b=p72dXA//N/gXmEpGu8xuW0jTYRwk6kmVqKihym/18gwlZytlP0K6iQjZdCi5rpYzV
+	 Cx+E3inztN9mNHRyUONLXgxgqWHI4NE/klwTWVb7ruPn+x+XzEykf96uJQ/8OSSnJa
+	 VPAeqribq8Odbg3cxr3YOZH+Gu6BpTICpdrTJxMCPruujWrMqAgYjW93VC7clOjTPG
+	 pyNbosr3CiRgmJS7tHPMiCLcrtgtFNVuMqk2UYJVYTjP8wpBGm4azuABTxxuDAvaUs
+	 +aKgyt3X6vg7OHhhsyZckc01u8n3qvdgrSGaJ96TIxO8Joglxg7JEg7QyaqYZEwnUc
+	 zowW9c3BAOeAw==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 94AD6606A6;
-	Wed, 30 Dec 2026 13:48:32 +0000 (UTC)
-Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
- by lists1.osuosl.org (Postfix) with ESMTP id 6B138760
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 03:06:34 +0000 (UTC)
+	by smtp1.osuosl.org (Postfix) with ESMTP id 0908A8079B;
+	Wed, 30 Dec 2026 13:48:34 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 95A0E3F3
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 04:57:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp4.osuosl.org (Postfix) with ESMTP id 5C851404A1
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 03:06:34 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 9308780881
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 04:57:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp4.osuosl.org ([127.0.0.1])
- by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 6Q0oNL4cNBsJ for <u-boot@lists.u-boot-project.org>;
- Wed, 30 Dec 2026 03:06:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 8CAB5403AA
-Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=195.5.115.1
-X-Greylist: delayed 303 seconds by postgrey-1.37 at util1.osuosl.org;
- Wed, 30 Dec 2026 03:06:32 UTC
-Authentication-Results: smtp4.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=ksio2124.com
-Authentication-Results: smtp4.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=smtp.mailtrap.live
- header.i=@smtp.mailtrap.live header.a=rsa-sha256 header.s=rwmt2
- header.b=C6YwAbEI; 
- dkim=pass (2048-bit key, unprotected) header.d=ksio2124.com
- header.i=@ksio2124.com header.a=rsa-sha256 header.s=rwmt2 header.b=yDUXPG4/; 
- dkim=fail reason="signature verification failed" (2048-bit key,
- unprotected) header.d=ksio2124.com header.i=@ksio2124.com header.a=rsa-sha256
- header.s=mail header.b=mryBhcWQ
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=195.5.115.1;
- helo=smtp-115-1.mailtrap.eu;
- envelope-from=ndr-4d454060-03fd-11f2-0040-f11e4cf80ad3@mt16.ksio2124.com;
- receiver=<UNKNOWN> 
-Received: from smtp-115-1.mailtrap.eu (smtp-115-1.mailtrap.eu [195.5.115.1])
- by smtp4.osuosl.org (Postfix) with ESMTPS id 8CAB5403AA
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 03:06:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; x=1798945285;
- d=smtp.mailtrap.live; s=rwmt2;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
- feedback-id:cfbl-address:from;
- bh=wAJJ13Ux1NTay/qHOM7Wt5z9DB+eat1d4fyxYT0kh1I=;
- b=C6YwAbEIRbIgPr4hz07UpfELRcoiNUQa287N7QRCA7lRRajeY9YJ2RygjDRb6H2a3DmhZj5THXT8u
- ovbpFPhzxTN6IWsjbCvpUJqP/SCngirGThaWduYrpNJ7vBcOV2o2r2yM5r7jKpqB6DYxbEaN7PuXCn
- 2iRFkLNqMPN8Af2yIGDQFcPUYDKY/2LSyX41EOakFUDi6a/WGR7VQaUd2d4Mt8kivzblYPmIMZ1TXq
- Te5r4AjGnRivXaUrbIjk98qv6oOhKJ7mfvsewNRy1dLwWJYDUZ1WKvpNbRry7p0X/A9NNY+WE+EGOu
- 2QxaThR0YuKsagIX4la6OuhSQAKfHpw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; x=1798945285;
- d=ksio2124.com; s=rwmt2;
- h=content-transfer-encoding:mime-version:message-id:date:subject:cc:to:from:
- feedback-id:cfbl-address:from;
- bh=wAJJ13Ux1NTay/qHOM7Wt5z9DB+eat1d4fyxYT0kh1I=;
- b=yDUXPG4/GZ2OSZoiszxvp7kYSd2qCeNLq7L3px3dabTZQTOx07MuyYGG70lqnr8rW1/vtVTAfIVjx
- 0Q8A/EQh4skyhv7Jm3X+NAXoEOiVdoB2YLUuNszKAgaaa0zt+LunOxRr6izEDGMNsbEmptdW2aTeLS
- C7Wp+ifXMdR/yhXHtLQoshGmkK0dnm8XeznzQK3Qwq0+zB1GH7AXRAb3hC6D5b0amYlER18m0/JSWQ
- qqb6VYyHZXOIbDZfhqcOtuP0cSp5Ie2qh6ubKyoxO0CEzpqI7WxPGe3a10VCAQRfzHUOD/ZhkVb3XD
- 2y8ybJC1M+AJWXve1b2f6zEC5yJwJXA==
-X-Mailer: Mailtrap/1.0
-CFBL-Address: fbl@smtp.mailtrap.live; report=arf
-X-Report-Abuse-To: abuse@mailtrap.io
-Received: from ksio2124.com by smtp.mailtrap.live with ESMTPSA
- 4cc7808a-03fd-11f2-b780-0effee92bb19; Wed, Dec 30 2026 03:01:25 GMT
-Feedback-ID: default:1328667:transactional:mailtrap.io
-X-Mt-Data: 6lAoXZDz..A9uLRSLVsNvGbxGszyc1jgozrsHeDZGMBsk8vRewBX8RMrN.hyk3HodCUxcaNdvu_uQaOS.ddZKL_j_tlvDQTTitnUdBmgP3_PwHXH4KA8YGThfo8CiBf.dDbGn7ZrmutE5EznPHCt64BfB7KTvEK9h5XWeAWSUKD8WhSC7beluTRePw79Pvj8EMO2c4RBW5a1Enl0BK0MotZmqOWBmPo8zy8Aw7B9ysX.zlYpO7K..JmG_Js--l2qD5bsxpxZ4mx__--a5jDVUWeDjwrMeD3iUOQPg
-From: Jack <jack@ksio2124.com>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ksio2124.com;
- s=mail; t=1798599681;
- h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
- to:to:cc:cc:mime-version:mime-version:
- content-transfer-encoding:content-transfer-encoding;
- bh=wAJJ13Ux1NTay/qHOM7Wt5z9DB+eat1d4fyxYT0kh1I=;
- b=mryBhcWQPqkSkDEbeKvzKu/d5ku5dKIB6BvvGGfNuJUL1BJkatz2fm7wn35jFZu/EF9CQX
- e8aA5V1cp9L4WNlbbs/7wxus02+rH66aF/Qh6W5Hlp46+tN6t07XELTONU/NAOtsiceaui
- ZVUQNPJI1JulC9nPIq8ClEFZ+tYz14tcox9Mi7uQW6bnpECwMCLpPJY+CucMQ9rjAjRLLy
- zEoF+JoJKA+1tRY6n4bN2AkXvaodHARWALNyFyk+B44pZ/lZr+HCfEjCh2DJeqOC8ZulEk
- DkINckcw2Pn5ujoiRA5b2GXZqDGXx7roJ6ydqVpwA+UKalhN/NWCG5O8HiKXvg==
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id J7ussnb9qqJ0 for <u-boot@lists.u-boot-project.org>;
+ Wed, 30 Dec 2026 04:57:33 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 36F5F80879
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip=185.125.188.123
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=185.125.188.123;
+ helo=smtp-relay-internal-1.canonical.com;
+ envelope-from=aristo.chen@canonical.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=reject dis=none)
+ header.from=canonical.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (4096-bit key,
+ unprotected) header.d=canonical.com header.i=@canonical.com
+ header.a=rsa-sha256 header.s=20251003 header.b=RAQceQbX
+Received: from smtp-relay-internal-1.canonical.com
+ (smtp-relay-internal-1.canonical.com [185.125.188.123])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 36F5F80879
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 04:57:32 +0000 (UTC)
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com
+ [209.85.214.198])
+ (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+ key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+ (No client certificate requested)
+ by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id 41A873F6A0
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 04:57:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
+ s=20251003; t=1798606650;
+ bh=5WOUbyWmxzosha2ZSxW6yrRg+2Vvs2arxbkVk8qhjPU=;
+ h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
+ b=RAQceQbXUXzgVNMAAj/Ec1AvUQUXvsedK9KpubH9ljDeyJNe0HRxZvsrMe9O4JXxR
+ 9xPe1+CHfEjtR+pC2qJAmN3cBFlE/ynZmWuJe2jyffzsrfp5+wGnjEZEv1fQUqkUbM
+ x92sftv9JRYYRWj94LT9wao58mpojBZU77/VfdNcVY3XaYqVUsSS+O80ed7vkCSHH9
+ En31fYrSVaxVrnbR5/mTRh9CxzuHKqKdwyAPkgkDKgwlEZssCeDviSq+Dfz8l6no/z
+ l1zd79djfY0N4W0n/G7pCy0Yx5vVn/cGhM2IlqeDgxF4WpR+OlFLe5ByVIiW49urbf
+ j1oBcOPvFcv1Yah2sdAbCn8yMVcNmFH/BOIB804s7Y9NWjpUgpYmqMNFffvlUwA7RU
+ C8fZ3YoRQ9g+7u4lKtBfCOBG1p4FtwHlMqEcgvdTWHRKf/X0q7lyOtpxhc/r+vBBOz
+ HIQQmHmMoL/HMaiEuhSQnvvN2WKxW6Kc16SUS5eiq6BXHtMntoEo672IV4Dh0t/jpv
+ E3ldffPSBSiCxpPiYuV+Z/r83NusTnLjePGjEFfNTSUs4wxDmg5uODTmByUQhyAc1d
+ zCeIwb0x9iyw3/5NqZ7tVklr64+GN5a+pRdLtYojaJR9fdMEhBX4nf8P5Yr25GDfWj
+ b86BH1yPAPJjCHivAJfvQ8K8=
+Received: by mail-pl1-f198.google.com with SMTP id
+ d9443c01a7336-2f400b34631so98392695ad.2
+ for <u-boot@lists.u-boot-project.org>; Tue, 29 Dec 2026 20:57:30 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=1e100.net; s=20260707; t=1798606648; x=1799211448;
+ h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+ :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=5WOUbyWmxzosha2ZSxW6yrRg+2Vvs2arxbkVk8qhjPU=;
+ b=eoWrMQ5hlixHud/Ioch7lPs/gGxucSQ1n7ge0r35PVwpTCJj8zT5EsXw1CF/B7QYSc
+ mUZ9lPsBKaldsmUrSY7hCH3f8W9A4bkC50kqq/OOlLE/BxoN3SC7ladVPvhtG/2JQdmj
+ 3Ht6f4SaUvxtvMNop41XT0E/BwLMf4W9xFOc2S3NZJp0IQPevnfStreZecKMiXg6nNLO
+ ZsTJRYrmccK1e7xvNL+yhRrUZ/GTAU8OHahzxR5CBszxyt8GJNEHU/P3/1SN3z+7Q1ZM
+ qyAEt+wYOMS3D9hjl+NxRdLUE8vFu1D3ITUK3YLDOM8FoUtsfoawMcIrfu+GgLs7i8N5
+ K6/Q==
+X-Gm-Message-State: AB4q+uFkKhLnsO8/05us/bzD7wtN2Rpn/uSCSlZo4rC26AkMDsmwnVzl
+ w8T56uJqyNNBwbUXCGq/kCpokywgkvOB8tsMzq54sXboWW8vVI4h2zs2E/Qrs4b/OLG2NAZdTCR
+ TUmHgFTLeFz/mHkLLGBMZmBIWN3TOPz3tRxGA3V4vIU8lEZKIG8XGoH+09luIP0G4cHnCbNa7Oo
+ LbTFWyg995dbSobImS7A==
+X-Gm-Gg: AZFdTZdoPQvNrdGwTiMs33tNDaceKxmDwdlKKRsz+nmZX1WUVDe0KFL6NvrRdsqvFb4
+ rhFcd99ZYa/S/v/j2+jw/CLYARmFaFvIlr8Mhme4o2GSTkVaZ4v95llE/GdeVdUR3ymYxJOwtJU
+ rI3NoQMgBLsMz+gJaymjRuGmKG2U3/Yp5UaariqTGsQtZoQX7JNFKdTvZ6TaTrMrGMgWkmrcR0S
+ x5cogKEPDKcU9uJaR6yF1tRkv3qdl4KOy7oIELN5A6SyAESG77/pmIoepxtfPeylQCii1yIfWei
+ iZ+SxN1Z339anhc07dgTHvktSSFI2WTr3BG4gFEJIzlSiX6lw2xVofljQhOZprlRjoZVwgheBHY
+ v3edIhYWpXOUGx9ali8vYqPaE1WVZ5ZoXG3TF24GRzg/wzB6fkZGfeYSYpkxXvQh8s/U9iAF0Li
+ KFQUe7kIEkmE1ek0+ifvGH5wZCecP5Rpdy3oe9wgSsqvHHAcDl/JhVohsMK9zXwrTPMUi0pidNU
+ aaha7UkPQ5QQAAMCr4=
+X-Received: by 2002:a17:902:f64c:b0:2f5:45df:7d3d with SMTP id
+ d9443c01a7336-2f77210da11mr206592845ad.6.1798606648520; 
+ Tue, 29 Dec 2026 20:57:28 -0800 (PST)
+X-Received: by 2002:a17:902:f64c:b0:2f5:45df:7d3d with SMTP id
+ d9443c01a7336-2f77210da11mr206592705ad.6.1798606648104; 
+ Tue, 29 Dec 2026 20:57:28 -0800 (PST)
+Received: from noble-uboot.tail872496.ts.net
+ (2001-b011-3808-dee5-288a-331c-9741-5a56.dynamic-ip6.hinet.net.
+ [2001:b011:3808:dee5:288a:331c:9741:5a56])
+ by smtp.gmail.com with ESMTPSA id
+ d2e1a72fcca58-8f246264551sm23611832b3a.30.2026.12.29.20.57.26
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Tue, 29 Dec 2026 20:57:27 -0800 (PST)
+From: Aristo Chen <aristo.chen@canonical.com>
 To: u-boot@lists.u-boot-project.org
-Cc: Quentin Schulz <u-boot@0leil.net>, Tom Rini <trini@konsulko.com>,
- FUKAUMI Naoki <naoki@radxa.com>, Kever Yang <kever.yang@rock-chips.com>,
- Jack <jack@ksio2124.com>
-Subject: [PATCH] rockchip: rk3328: expand space for decompressed kernel
-Date: Tue, 29 Dec 2026 19:01:18 -0800
-Message-ID: <20261230030118.418535-1-jack@ksio2124.com>
+Cc: Tom Rini <trini@konsulko.com>, Sughosh Ganu <sughosh.ganu@arm.com>,
+ Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+ Marek Vasut <marek.vasut@mailbox.org>,
+ Aristo Chen <aristo.chen@canonical.com>
+Subject: [PATCH v1 0/2] bootm: make the kernel_noload buffer respect bootm_size
+Date: Wed, 30 Dec 2026 04:03:00 +0000
+Message-ID: <20261230045501.1529384-1-aristo.chen@canonical.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Mailman-Approved-At: Wed, 30 Dec 2026 13:48:31 +0000
+X-Mailman-Approved-At: Wed, 30 Dec 2026 13:48:30 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -150,72 +169,73 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Fix the following error on a ROCK64 v2 (4 GiB RAM) booting a large
-NixOS kernel (Linux 6.18.60) by using the same ENV_MEM_LAYOUT_SETTINGS
-as rk3399 and rk35xx:
+A compressed kernel of type kernel_noload is decompressed into a buffer
+that bootm allocates. Since v2025.01 this buffer can be anywhere in free
+memory, usually near the top of RAM, even if bootm_low and bootm_size
+restrict bootm to another part of it. Up to v2024.10 the buffer was
+inside that window.
 
-  Moving Image from 0x2080000 to 0x2200000, end=0x6800000
-  ERROR: RD image overlaps OS image (OS=2200000..6800000)
+bootm allocates the buffer before it has seen the reserved-memory nodes
+of the kernel's device tree, so the kernel can end up on top of one of
+them. A board that wants to keep bootm away from such memory sets
+bootm_low and bootm_size, and for this buffer they have no effect.
 
-The current defaults place ramdisk_addr_r at 0x06000000, inside the
-relocated kernel range. Aligning rk3328 with rk3399/rk35xx gives 128 MiB
-for the kernel image (0x02000000..0x0a000000) and 128 MiB for the
-compressed kernel buffer (0x0a000000..0x12000000), with fdt_addr_r
-(0x12000000), fdtoverlay_addr_r (0x12100000), and ramdisk_addr_r
-(0x12180000) placed cleanly above while staying below 512 MiB.
+Patch 1 allocates the buffer below bootm_low + bootm_size, in the same
+way as the ramdisk and the device tree are placed. Patch 2 adds a
+sandbox test: it sets a window in the middle of RAM and checks where
+bootm decompresses the kernel.
 
-The same problem was fixed for rk35xx and rk3399 by:
+Two things to know, both described in patch 1:
 
-  commit 69b73877f02c ("rockchip: rk35xx: expand space for decompressed
-  kernel")
-  commit ddb3d7e635c4 ("rockchip: rk3399: expand space for decompressed
-  kernel")
+- Only the upper end of the window is enforced, as for the ramdisk and
+  the device tree: if the window is full, the buffer can end up below
+  bootm_low.
+- A board that sets neither variable gets their defaults, as up to
+  v2024.10. The buffer then normally stays below gd->ram_top, so a
+  buffer that was above gd->ram_top until now moves below it (qemu_arm64
+  below).
 
-Tested on a ROCK64 v2 (4 GiB RAM) with a rebuilt U-Boot 2027.01-rc5
-image booting NixOS (Linux 6.18.60).
+Testing:
 
-Signed-off-by: Jack <jack@ksio2124.com>
-Tested-by: Jack <jack@ksio2124.com>
----
- include/configs/rk3328_common.h | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+- sandbox on x86_64: the new test fails without patch 1 ("Kernel
+  decompressed to 0x7a00000, outside the bootm window
+  0x2000000-0x4000000") and passes with it. test/py (with "not
+  event_dump", as in CI) passes.
+- QEMU: "bootm start" and "bootm loados" on a FIT with a gzip
+  kernel_noload kernel of 1 MiB. Address of the buffer without and with
+  patch 1:
 
-diff --git a/include/configs/rk3328_common.h b/include/configs/rk3328_common.h
-index bd2bfe29103..808f8e40d97 100644
---- a/include/configs/rk3328_common.h
-+++ b/include/configs/rk3328_common.h
-@@ -14,16 +14,16 @@
- #define SDRAM_MAX_SIZE			0xff000000
- 
- #define ENV_MEM_LAYOUT_SETTINGS		\
--	"scriptaddr=0x00500000\0"	\
-+	"scriptaddr=0x00c00000\0"	\
- 	"script_offset_f=0xffe000\0"	\
- 	"script_size_f=0x2000\0"	\
--	"pxefile_addr_r=0x00600000\0"	\
--	"fdt_addr_r=0x01e00000\0"	\
--	"fdtoverlay_addr_r=0x01f00000\0"	\
--	"kernel_addr_r=0x02080000\0"	\
--	"ramdisk_addr_r=0x06000000\0"	\
--	"kernel_comp_addr_r=0x08000000\0"	\
--	"kernel_comp_size=0x2000000\0"
-+	"pxefile_addr_r=0x00e00000\0"	\
-+	"kernel_addr_r=0x02000000\0"	\
-+	"kernel_comp_addr_r=0x0a000000\0"	\
-+	"fdt_addr_r=0x12000000\0"	\
-+	"fdtoverlay_addr_r=0x12100000\0"	\
-+	"ramdisk_addr_r=0x12180000\0"	\
-+	"kernel_comp_size=0x8000000\0"
- 
- #define CFG_EXTRA_ENV_SETTINGS		\
- 	"fdtfile=" CONFIG_DEFAULT_FDT_FILE "\0"	\
+    qemu_arm64, 2 GiB, window 0x50000000-0x60000000:  bfe00000  5fe00000
+    qemu_arm64, 2 GiB, no variable set:               bfe00000  bd200000
+    qemu-x86_64, 6 GiB, window 0x10000000-0x20000000: bda00000  1fe00000
+    qemu-x86_64, 6 GiB, no variable set:              bda00000  bda00000
+
+  On qemu_arm64, gd->ram_top is 0xbfe00000.
+- Builds in addition: qemu_arm, qemu-x86, qemu-riscv64, qemu-ppce500,
+  mx6qsabrelite and imx8mm_evk.
+- The series passed CI on my fork.
+- Not run on hardware.
+
+The series is based on main (af98660d596) and also applies to next.
+
+Aristo Chen (2):
+  bootm: keep the kernel_noload buffer below the end of the bootm window
+  test: fit: check that the kernel_noload buffer respects bootm_size
+
+ boot/bootm.c              |  7 ++++---
+ test/py/tests/test_fit.py | 41 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 45 insertions(+), 3 deletions(-)
+
+
+base-commit: af98660d5964864feb70e7a7b5d963725e11c1fd
 -- 
-2.56.1
+2.43.0
 
