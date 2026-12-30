@@ -1,30 +1,30 @@
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B6EC606A335
-	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 05:54:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABA9606A335
+	for <u-boot@archiver.kernel.org>; Wed, 30 Dec 2026 05:54:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=qFWK6qsN;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RZ/IWHWO;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=DYaTvgpn
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=EPsf1zuN;
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=aNAjO8Rg;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=D/uH6hHT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 59F6F6071E;
-	Wed, 30 Dec 2026 05:54:22 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 2623540540;
+	Wed, 30 Dec 2026 05:54:27 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id UjwFrUdJZV38; Wed, 30 Dec 2026 05:54:18 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 5F6C5606C7
-Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798610057;
-	b=as7lYmOHmxh4hbiuhAX1CcEnrGai6NDKaKES45Dm14giZiT0muKvsiJiQN9cldBsQINz
-	 MRGSOffS+ja/TwUa66+T5BEwoaKKIKBlmWvQ6l+5wDirNlH5/27ve5qEal8l/+rO6sNbI
-	 dYtdN/su170uPkpmTIaWfTqEZy1i2e4PSUOo+Hfa0d2kwJFZSgdio+LoC18N3dy0erfZ1
-	 VrY9SznKNIq6qK3B9L6d/y9VIacQi2V0SCe02Ikt4whBh09b5TwrqjhtNidj2sgZWn7ny
-	 /ekZ/tJ7iuiqv1ESCFjscX55YJTwTlQWtPjpBVR5FKlAt3t4JHxngv4pnmJRe73R8Ew==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id ztk2mPCjNDwa; Wed, 30 Dec 2026 05:54:25 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org DEE0640525
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798610065;
+	b=YndrIJNx3qIjHoP/ljNlGDy/Q2k419bUFwlraEZ3dRBIFFPfWuvSaz88qB5o/0de79dD
+	 nTuqOR+T37afIyfCspSZxBuWQ0z5NMEKdFoRf8diOC/xLLxPZbWa5+YF46doIg1UA/QC+
+	 yWM+k0DLM5HJhXICFtWHQUlkOsXJtMZusRl082lPYKbpBSYRCweHNXWe6qXXvMfnGjmIP
+	 B2e9aBxGqE9panZfEMZRcfLEEYYepXZZ0eB1rU8CGTQq33lHBZGUR4vJ2wTG7e3MTu+h1
+	 Adt1iufFa1Em8Scr1UTqTgY4i4BmQ9+qWNi1DZC9/MrcuhtHVqXaJyMoGoTs7dvkjSg==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798610057;
+	c=relaxed/relaxed; t=1798610065;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -46,99 +46,99 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=Mo4j+RMJrawSAp7CIbHq9cHOnXxyVxpjQkpBZQgrOco=;
-	b=ON1r/ZbWVLk74dJiakXUP/kUxeGSWWMYXPMZJwqGEbCEB8CXyHTODSme1DnhB9RUBAgl
-	 8WHWvrhCKRLekdIjDXtIZCTuyrryIk/cYsI8ENE1AhoN7nOEDgiy6EA3YWb4G0yB49EHK
-	 x/7qVlWsmdC9tLAtR1bR7739CgUclGB+OI/YqldCY06QcmyFv41jMbTkt/4ZQv85LSnnd
-	 UWsLKcMWmH99vTIhgqsXO2iSXbK+32VL3BuKRCSlIpYJ+lw5eyw92FjfO+GsAGPwTXuvx
-	 ljbeyEs4VF/4NCupUnf3Oh6eMcvFDC7bVRizcppID56MIL9iS6QcSQelLIOQCQ1j2lg==
-ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details:X-BeenThere:X-Mailman-Version:Precedence:
+	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
+	 List-Subscribe:Errors-To;
+	bh=W1q8r2xODGXRFjKPJAuaFWtnqtDpMSKvv/lNmu4dXJQ=;
+	b=b8ixgs14HSczVZryWkxwmtV5kffENpNzyf2DWBc4BOW+yviHfrLnKZSCgxs0Kjh1s6r/
+	 7FRnwL5DXra7Szm3xE9wmC5HUZ/m9ZYELbYYLO5YHFT1M4ud7lxRzNvpfNAvaLaAw8sxs
+	 KoWbKQwmz11aR3JEi5Urjmn3+T4iMGdGkgBWALlaXmGhrduMjsP0IyABxDJhx+DQrvYuP
+	 9KSX5hdaocRJyMrGnYQaIwEmN3xjwkfql9kAqSAyMZFe+GwPMIQFImSdlDs4tHI47uF5P
+	 yf6/23Lax05sOfs1KlD7B+dMA5MtZ3j9fRFT26ZWjTWeGpRXHQbrQ1GSSufENN+0LLg==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798610057;
-	bh=Mo4j+RMJrawSAp7CIbHq9cHOnXxyVxpjQkpBZQgrOco=;
+	d=lists.u-boot-project.org; s=default; t=1798610065;
+	bh=W1q8r2xODGXRFjKPJAuaFWtnqtDpMSKvv/lNmu4dXJQ=;
 	h=From:To:CC:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=qFWK6qsNekLirIzaG3LAT/XPhUkt/H3zFjuS5aOVLVzZFwaYKkcIL3kt5vDrG2hAQ
-	 pyOCN3IPdQHH0lBWH5cH7UH8TR/WWsgUTga2LydzmtmTGi3y3eznKmzW36K9plNmAo
-	 frkSIMJgXoR+IV6pgqcfnTOEG50xyrV9EgPnykyOZo+4sV6r6367tiulcCw/itoOm1
-	 vwjmE4+TUkKBcjEksMMrkVFdsK5UR/p3vEF/nRVF6sTkUdqKPnQWncTTpD+o6JMmYo
-	 o7FVonbBPCPL8V+oGL7/eU6DAUBT0ORWVhv+aYOfvmP67j8e/u+ZN4RkhQz+uSnmss
-	 QWn34Bn3wpc8w==
+	b=EPsf1zuNIofg+SMHdhJxyv9MNldL0tU2zUy/PqaRVdaAsxDhHxvX4f2heZ+1gpPaj
+	 7h7EL2Lh1mY9Kw6gGbkLu5I7Tek6ww8tOwHvjbGBViwa0FD0SR2tnh2yP5oZxc98u0
+	 pFjBJFsg67LhBh17upqhBt9ZV8fYT/oesutLi3ALFkrcxumeRxYFYX66OLFQCOjbWT
+	 ufyGXPp0p6XK5QeYZFY+1RAqY2wmvHyv8h1Foak9FMLIq/ogQTSM6SsSQDSnuqBoEv
+	 Zt56jlDTTl66Sjo6q0fGMCRm0o8AcrFIZ6iyOHex1LTpgQPJDAFYiW/u3A3RNMugL3
+	 f8eYSgNWN7J5A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 5F6C5606C7;
-	Wed, 30 Dec 2026 05:54:17 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [IPv6:2605:bc80:3010::133])
- by lists1.osuosl.org (Postfix) with ESMTP id DC286D7
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:12 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id DEE0640525;
+	Wed, 30 Dec 2026 05:54:24 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id AD09B3F3
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:23 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id CDA0A40135
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:12 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id 9EB4840135
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:23 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp2.osuosl.org ([127.0.0.1])
  by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 5Un0g0b3D7V3 for <u-boot@lists.u-boot-project.org>;
- Wed, 30 Dec 2026 05:54:11 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 3DBB6400A8
+ id Ha6fpCz-Axv8 for <u-boot@lists.u-boot-project.org>;
+ Wed, 30 Dec 2026 05:54:22 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org A6CBC400A8
 Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=148.163.154.28
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.163.154.28;
- helo=mx0b-0002e601.pphosted.com; envelope-from=a-garg7@ti.com;
+ smtp.remote-ip=148.163.150.75
+Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=148.163.150.75;
+ helo=mx0a-0002e601.pphosted.com; envelope-from=a-garg7@ti.com;
  receiver=<UNKNOWN> 
 Authentication-Results: smtp2.osuosl.org;
  dmarc=pass (p=quarantine dis=none) header.from=ti.com
 Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com
- header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=RZ/IWHWO; 
- dkim=pass (1024-bit key,
- unprotected) header.d=ticloud.onmicrosoft.com
+ dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256
+ header.s=proofpoint-05-2026 header.b=aNAjO8Rg; 
+ dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com
  header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256
- header.s=selector1-ticloud-onmicrosoft-com header.b=DYaTvgpn
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com
- [148.163.154.28])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 3DBB6400A8
- for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:11 +0000 (UTC)
-Received: from pps.filterd (m0374955.ppops.net [127.0.0.1])
- by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id
- 6BU1eG682378290; Tue, 29 Dec 2026 23:54:03 -0600
+ header.s=selector1-ticloud-onmicrosoft-com header.b=D/uH6hHT
+Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com
+ [148.163.150.75])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id A6CBC400A8
+ for <u-boot@lists.u-boot-project.org>; Wed, 30 Dec 2026 05:54:22 +0000 (UTC)
+Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
+ by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6BU1ewlp2366807;
+ Tue, 29 Dec 2026 23:54:12 -0600
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
  :content-transfer-encoding:content-type:date:from:in-reply-to
  :message-id:mime-version:references:subject:to; s=
- proofpoint-05-2026; bh=Mo4j+RMJrawSAp7CIbHq9cHOnXxyVxpjQkpBZQgrO
- co=; b=RZ/IWHWOJnm+k+G237Fdwi2MJav4UBNfaz4zKmZANAJl1F3tplc3Y9Tvs
- DgH+DjKfgkv7aKRChgNTSGCFkVRdCgvry6v4ckazzqjrxZcaG0NNDu3aa7LideSL
- 4mc4faKVUdpqrzXvfQWaT+8kvG/17g59eF+cdmF+qcbBa8jXs5STGV+ZBc5R20oC
- xtxD6eZFSVLhpR67bgpS5OUBotTQd5xhdhPJb1wHeAmyM5Zn5wplaxl7BH3z3KNm
- Ix27Qn5KroYQprxLO4oGojVwD/XSVRd86fKmqH/IDfZIw3hW0mT4VVovf87516nR
- u2rRTGZ2B617StrSF7pJJvjqkwOmQ==
+ proofpoint-05-2026; bh=W1q8r2xODGXRFjKPJAuaFWtnqtDpMSKvv/lNmu4dX
+ JQ=; b=aNAjO8Rgo3m/+CjinyiA53C4z9FPuVaNHA7TkA+1JnCXMqAzwpwy2em2q
+ Ow6kfkzhWDhjEGL+s4kWcD0bBzkevdVXqVFccCDtW9/vZCjZwBe9VQCrSwy0Lw9G
+ wfX+fCqT1br5S9+0vfe+8wqTDNxJu0XiCY4BDTqHDfbhgj2BsSxKGuwFdLkzru7d
+ RejUsy9W7jTL6iuWRLUwdPMmJwgLzqwZSdrxifcq/bMYh87MhYyIMPm8adSfQigZ
+ Hb/spp478ytZ1KHNmSR+Y2KylMyX74aj8Qfm+/G/AgOWdL0szX9by93u2staV8PJ
+ tHwYqndFcYpBI2qlud45jQhK1LtOw==
 Received: from ch4pr04cu002.outbound.protection.outlook.com
- (mail-northcentralusazon11013032.outbound.protection.outlook.com
- [40.107.201.32])
- by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jvqtus285-1
+ (mail-northcentralusazon11013031.outbound.protection.outlook.com
+ [40.107.201.31])
+ by m0384305.ppops.net (PPS) with ESMTPS id 4jva8pmq3t-1
  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
- Tue, 29 Dec 2026 23:54:03 -0600 (CST)
+ Tue, 29 Dec 2026 23:54:09 -0600 (CST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
  d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Mo4j+RMJrawSAp7CIbHq9cHOnXxyVxpjQkpBZQgrOco=;
- b=DYaTvgpnsh5qF1qKBuy4jU53do/268b5CyX6zfmuETT3mDq7dhXcL0Eq//yBCa++fwLJ8uu+cIgYzk5/cJicuu2om3TMfGKFIa0PKvgQvRwcr0lwwXXA7xS/aTlUpex6mVROEKECPjy/CF2MLzIkjPl9Wo/kOkHs1uNR9nPt9ag=
-Received: from BN9PR03CA0334.namprd03.prod.outlook.com (2603:10b6:408:f6::9)
- by PH7PR10MB5829.namprd10.prod.outlook.com (2603:10b6:510:126::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 30 Dec
- 2026 05:53:58 +0000
-Received: from BN3PEPF00022BBE.namprd04.prod.outlook.com
- (2603:10b6:408:f6:cafe::8b) by BN9PR03CA0334.outlook.office365.com
- (2603:10b6:408:f6::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.755.12 via Frontend Transport; Wed,
- 30 Dec 2026 05:53:58 +0000
+ bh=W1q8r2xODGXRFjKPJAuaFWtnqtDpMSKvv/lNmu4dXJQ=;
+ b=D/uH6hHTDCOG+7H0e1LtrHjeAqHYrCS0ZtQIqbQ0CkYuw9rTm3OOtJVTV1tbJHwC7VVQjwCJ6X5lfF7Tgc5CqbDetn5V30M89bYRW9bdGRgdQuVxPIx2fD2X4D2qrIh9/HCm1YaaycJAvpUl5b9wxb6hjqrYWdmTvAqboNic7Vs=
+Received: from BLAPR03CA0140.namprd03.prod.outlook.com (2603:10b6:208:32e::25)
+ by IA1PR10MB7287.namprd10.prod.outlook.com (2603:10b6:208:3fa::13)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.779.7; Wed, 30 Dec
+ 2026 05:54:04 +0000
+Received: from BN3PEPF00022BBA.namprd04.prod.outlook.com
+ (2603:10b6:208:32e:cafe::44) by BLAPR03CA0140.outlook.office365.com
+ (2603:10b6:208:32e::25) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 30 Dec 2026 05:54:03 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 198.47.21.194) smtp.mailfrom=ti.com;
  dkim=none (message not signed)
@@ -147,24 +147,24 @@ Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
  198.47.21.194 as permitted sender) receiver=protection.outlook.com;
  client-ip=198.47.21.194; helo=flwvzet200.ext.ti.com; pr=C
 Received: from flwvzet200.ext.ti.com (198.47.21.194) by
- BN3PEPF00022BBE.mail.protection.outlook.com (10.167.248.119) with Microsoft
+ BN3PEPF00022BBA.mail.protection.outlook.com (10.167.248.116) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.779.7 via Frontend Transport; Wed, 30 Dec 2026 05:53:56 +0000
-Received: from DFLE206.ent.ti.com (10.64.6.64) by flwvzet200.ext.ti.com
+ 15.21.779.8 via Frontend Transport; Wed, 30 Dec 2026 05:54:02 +0000
+Received: from DFLE203.ent.ti.com (10.64.6.61) by flwvzet200.ext.ti.com
  (10.248.192.31) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 29 Dec
- 2026 23:53:20 -0600
-Received: from DFLE209.ent.ti.com (10.64.6.67) by DFLE206.ent.ti.com
- (10.64.6.64) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 23:53:25 -0600
+Received: from DFLE203.ent.ti.com (10.64.6.61) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Tue, 29 Dec
- 2026 23:53:19 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE209.ent.ti.com
- (10.64.6.67) with Microsoft SMTP Server (version=TLS1_2,
+ 2026 23:53:25 -0600
+Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DFLE203.ent.ti.com
+ (10.64.6.61) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Tue, 29 Dec 2026 23:53:19 -0600
+ Transport; Tue, 29 Dec 2026 23:53:25 -0600
 Received: from a0507033-hp.dhcp.ti.com (a0507033-hp.dhcp.ti.com [10.24.68.129])
- by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BU5qpkq2082048;
- Tue, 29 Dec 2026 23:53:14 -0600
+ by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6BU5qpkr2082048;
+ Tue, 29 Dec 2026 23:53:20 -0600
 From: Aksh Garg <a-garg7@ti.com>
 To: <trini@konsulko.com>, <lukma@nabladev.com>, <mkorpershoek@kernel.org>,
  <vigneshr@ti.com>, <m-chawdhry@ti.com>, <ccaione@baylibre.com>,
@@ -175,9 +175,10 @@ To: <trini@konsulko.com>, <lukma@nabladev.com>, <mkorpershoek@kernel.org>,
  <padmarao.begari@amd.com>, <daniel@makrotopia.org>
 CC: <u-boot@lists.u-boot-project.org>, <danishanwar@ti.com>,
  <s-vadapalli@ti.com>, <a-garg7@ti.com>
-Subject: [PATCH v2 4/6] dfu: Rename PCI_DFU config to DFU_OVER_PCI
-Date: Wed, 30 Dec 2026 11:22:48 +0530
-Message-ID: <20261230055250.948122-5-a-garg7@ti.com>
+Subject: [PATCH v2 5/6] doc: dfu_pci: Add documentation for DFU over PCI at
+ U-Boot proper
+Date: Wed, 30 Dec 2026 11:22:49 +0530
+Message-ID: <20261230055250.948122-6-a-garg7@ti.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261230055250.948122-1-a-garg7@ti.com>
 References: <20261230055250.948122-1-a-garg7@ti.com>
@@ -187,55 +188,57 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBE:EE_|PH7PR10MB5829:EE_
-X-MS-Office365-Filtering-Correlation-Id: e0cbe4a5-ee90-40e9-b2a3-08df66394b2d
+X-MS-TrafficTypeDiagnostic: BN3PEPF00022BBA:EE_|IA1PR10MB7287:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7a9c03b9-c714-49bb-4149-08df66394ecd
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam: BCL:0;
- ARA:13230040|7416014|376014|261223233116899003|82310400026|36860700016|23010399003|1800799024|56012099006|921020|18002099003|22082099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|261022115727099003|261009223027099003|261022075727099003|261022105027099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: LAgQhLGwv1z9n2Squ1PEj76szFXyfylb6TYI696pwymGUYt+aYFvid5MvCH7E3XVJtjaWP1XCMTJEx3iwy5YNvmSx7aZ1/6Rmrfs7o6WbGbxnDjmI7QaoOG/7jn9jeJQ7C8SqQG5W7q7noMQzIugJKl3iM02h06ZM9W/0a4nEPjJ4dQqw2x6oGa+zw8a7909si1UX9846E+pnPBtg6dBTxHt4erg6q0ouqSWjwt9uQuqVgjfyXpjcp2DVob1SRrKcWcmvaZR9c5KgvP3InAanTERqm/eSMICKcvaP0kpWl9MBXQV/oe8cCxPdJZyfdcaZywM/2vDOoCgwh6vR5En5UCMbGzBV5LTHZqmEgiY4hLqXuSCS5eYPgDViQA9GJ+4nCBOBeDlFkuuMETj7TlsKclJakIEvyvdq15yuAq9y0mPESH/K/4/JjaSn72A20RZ67lekJNEcAyBuMj3Ax+Zi+AIwCJfEgwgLKCrbN9Wm8e+DBu25Qyp8CaAF07xmDP8kwHk+cUgYbMuGjrezqLpmEqIx6BYFTBWzWxigU+iWiSGwb6+YXEkSn4L+Zs7YDiMyTMEViDf2+03UtglUEPVrlwwcHUUVaRGvu/BIb2p8DYyTUAeOjwUFy8b1bbcWHrNG/ZRoznhsw2t9hpQir3SLhoFZDfYQwi+luYDOO0fn3gpSpfU+ry/vAoIYMVU19tjsyNkTKqaBpg+MAjtxsN05mjZHYqMa4gXwKuE4uhVz/cfPMvp7cC4WBRWRBMMcs8S
+ ARA:13230040|23010399003|7416014|1800799024|36860700016|376014|82310400026|261223233116899003|18002099003|22082099003|921020|10067099003|261021121427099003|261022115727099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261022113327099003|261009223027099003|261028144727099003|261102123227099003|6133799003|56012099006|3023799007;
+X-Microsoft-Antispam-Message-Info: oPgsVXCa5PxP8EBRqFdXd4iGj7V+cqXShpmbb4BWb/MQzlQ1/0i9aB/KDNwvvpbVVq4YtacGW1b7akd9k8NIFarqIDkb4Y5OVokUk/pPmb29fZtDE4g89DAI1L0fkOG3jqIVj1LHFdCVOrZfuQAJqCIZuf8ii2wWrkbtNLBfFSg/bnDL9CtEeNmZDAwHN5DAgt7DD/CcpkrTgeYxHfnUVHrDRon70jn1rEDrUyMAIAqZK3df/1DroZGvu1kGqbnwQe1Ht90rS7UynE4RXVCvRJMMC1RoAz/dfAWJgJAQJjjbTwihnuEixSutWcmHWmcJz2Q8KoV25WiMB5GXgV1Fhx4Uc3VIvNXPT9l4PZGS+M+IHVvVwrgfnlr5i+OWvilNNS8apUEfgUn/KQZg9FMDNCd03SghXcy+JS1eGQNksCHKU8PVcSUS5rll8dys11F38cHq0OgCAWAjPCc+GswOnr2hYxk/3SgKbXrCAWgsOQQmo6baQh54e/NaBsH50JmXSW4Lmg2F7zESLRROEKeKgFKfFIqN66XbAVExxSM9ZMDHLhFqe1HZY7mOG3USJyw9eeaK8FWFpem9BL9p1pVrGHj2fHY/aZ/7lKQ15q6pVqGzkVIR2kWIXMxC/Y4pIpALlObfHiVWlmZ7JmoOjV5EuqgJAlQQycuCbIarfeH9zx6mLtFCbDzjzcEFkN5ppH9Kh8AAMaznPOjWz0yKvQsFcp+M9zBUeGpyWHHtKlFPcFCtFvs1HGwfApRSTLnNlFnF
 X-Forefront-Antispam-Report: CIP:198.47.21.194; CTRY:US; LANG:en; SCL:1; SRV:;
  IPV:NLI; SFV:NSPM; H:flwvzet200.ext.ti.com; PTR:ErrorRetry; CAT:NONE;
- SFS:(13230040)(7416014)(376014)(261223233116899003)(82310400026)(36860700016)(23010399003)(1800799024)(56012099006)(921020)(18002099003)(22082099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(261022115727099003)(261009223027099003)(261022075727099003)(261022105027099003)(261028144727099003)(10067099003);
+ SFS:(13230040)(23010399003)(7416014)(1800799024)(36860700016)(376014)(82310400026)(261223233116899003)(18002099003)(22082099003)(921020)(10067099003)(261021121427099003)(261022115727099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261022113327099003)(261009223027099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(3023799007);
  DIR:OUT; SFP:1101; 
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: /fgGyZmpPjycbrlO7cLFlvi+8O9n46O2WT8Vm8mD20XdBXhwGjIPSjuVB3ZMNFVwuS/6UNBM48aiI9y8WMx21Fpxn9KJwxZV9NXs7GncBrIyMLFS1TGUG56M5y30wYxRo5LQGZBMXHbGC0ru2CM2cNshTyFUnqGQhOy+g4xYXaSagCDSU43Fu+nZ8cmBdtV/AM+O9OSN4rz/1F9LV86ass9Bu2r/WIvJ75f/ioFRgSldcWjIN5zKIEaRUPikOU1NauEPxb3BghN5d7CW+x1SJbOk6O1O4Iy2TXzdNYnzytiQ1UEemy+ReeLNhQs34rFkamN8k5AK9U5i8DajdO0wKSJs3equNXn80PXE/8YNX7Vd1ESs5EdZj4wZweIFIGZPm/nXgrOHZZ8vbm56JiYmTKZOl2qDJKmO2/WPnB8XCrc2yB11zGHK+zCFKz3e2Lca
-X-Exchange-RoutingPolicyChecked: dIRwY55rk/VWTo1VYq3R+FN96m1FHpuUcnVFjXzLJfnaqP46xSSNCuw+pdSSUK3JdU+zMoVoT2ufoDOHK5fbFSHQDPrKmIP4fqrnpaLaA9m1QpUNtL4hkZN55FhOxmZfSGje3OwWwIoWimt/xf0PJOMFW5Rd8Yey4xhZuNI5UKhzSsE7me5aVSB2y+GFYNIA+PZ+XxPDzIWoHGm5IVyeaBeAsj4xAFifKYZEvCjydChvfmEbUqVU7DPFWMiTQAEdQTejf5jB7gPWJTMuaFzkDKy5CVqOx1k0xn1I2eeCPtYfRJSvj/H7TsLgsjCpEmkXFIqLJ5hJCICDBcy51cntIw==
+X-MS-Exchange-AntiSpam-MessageData-0: GZx0L/GtP49Mdx/a7HiQnrthhH42R1XWAKaQy01SKd3bsImZWlMK9kyvp/JZwE9xYM+mNTGETk6bvYTygR0ZWqonu97huj5bKnl5LEScy6812VinTee//igx652l/hFJKo6TYBZaCCWt5sm/RSVdbEMMtpwVY9KY23EnqRtFNQZwlL8r2eSKvjMAnLW5+E5WXegrPUihNyeastU0S5zrHOft64ynO8wqd/FFtXq7wpqTY7Of2J+IAOe0SaixjkuYnlf250sXNMM/J290etH4mcQVdTThVR8YwJ0ZqmraIZmSdGmNP3V5W9b1n0+TA6+n+0sJxL4NkJRMaJJPGpad9bvbQqLuMhec600jXAjqbe0O110d6IBX137H4HmFXwtNX/r8HA+MGrq+rF5LJ37V0v7BUg8qBMmrjdO1l/2lKItccWATp5+m1/7jEMjdRSd9
+X-Exchange-RoutingPolicyChecked: P80ef82eEW6Xbr+g0Drte2DtOZ4vWz3O2VkfQbsgW0xS/u+mBUFSYSWjlsm/gzT3ZFQ/R++OCbXGYIjWQQBCbYCGv7EOiOt19BUUPNygeCb9nj7ijnjY0e21vs4H1+z433ux2GM2AfZQs0wyUwdy/Dw867zmsi/8hHzGaeuAh0XTTcvy5hL5JRokwxN+Y9OKFbP2eLKkFCrS1m6NjbGOn98JF5aJJnBp5rQJ+d9Wt2H3KgMfDlkdRkceoZeAX2woQC3Ww4DHAma3Phyg6PBa8wHSn181neXRYlfVavYRDxkX2897OQQK/j74MIajsGNAzFV0tdWtoiLVrXHFA2VNeQ==
 X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:53:56.9175 (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: e0cbe4a5-ee90-40e9-b2a3-08df66394b2d
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Dec 2026 05:54:02.9877 (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a9c03b9-c714-49bb-4149-08df66394ecd
 X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7; Ip=[198.47.21.194];
  Helo=[flwvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBE.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthSource: BN3PEPF00022BBA.namprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR10MB5829
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyMyBTYWx0ZWRfX/uY21DTpnf9j
- wG5+WmEh362NLXOeubnCKNJ3TVI+tMdIRvpp2s23xKjnLNIvtH2Bx5psv90vQdjQQkA0znMn2hh
- q2369TjaFFYC45RRO+hIgbYZl9fxmTlG8J+wfMfh3wDxuzWljzKDFOauQKSdx6Auf7KSM8lB8YL
- k7iDPjWa4Pyt7uyCJHV4Mpv19l4SHnWSiVqZ9uBN1yUv36zzEFFuGVzeMgVVu+6yxGI9AM6V/hG
- kN0zI1JHtyZ0rLKp4NzO/80dXdTI+mcTLJalQAR1yT1aDgSxXW8m3SxppVUDKerSSe5jwJKAs6g
- dHpYAtjHgjz+uCaTmg38HG52DL4o3WdynfcZph0JSi1ZyLscrCOIXAWBuzi+OO/mxw+9Hi7Vu2Y
- 9wAPQlFyAMaTtr4i8Tp6/q/nVwyjh4bEpEOGB2kOkEnNDvNqfwHPt1Nz/ToFmv/UCZRTWGnTudG
- s+7cC3qWw8WAYigAOXA==
-X-Proofpoint-ORIG-GUID: vcYQ7ZR3UuD_4EkUFvPBpVUAAfXytqVY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyMyBTYWx0ZWRfXw7FB+KV09G5q
- VI9AOeEzJ1TdziTsHt6v9q+hA7E9qo5HoIaHovcC0bBUK6Mrgr+/NFHzWgTHJ6dks2zgh4XYVUu
- 924nQvwnx/6iAx0YVoMcXerPaVCRVZA=
-X-Authority-Analysis: v=2.4 cv=Jb4pPkKV c=1 sm=1 tr=0 ts=6b349c7b cx=c_pps
- a=/wW/AzpUxuI2oar4/bQbzw==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR10MB7287
+X-Authority-Analysis: v=2.4 cv=Ed5d0/mC c=1 sm=1 tr=0 ts=6b349c84 cx=c_pps
+ a=nW9vh20j/mJxMPy+qbWKBA==:117 a=iwqwCZQqcuTv3JOpYdM7/Q==:17
  a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=pUM-KoujPXoA:10 a=AlMIdn_sM9wA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=fPAWb5peG099m5CrUpKH:22
- a=sozttTNsAAAA:8 a=b7IlmWIJG0UMkKL_KbsA:9
-X-Proofpoint-GUID: vcYQ7ZR3UuD_4EkUFvPBpVUAAfXytqVY
+ a=VkNPw1HP01LnGYTKEx00:22 a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22
+ a=sozttTNsAAAA:8 a=2hac5TFQAAAA:8 a=9Zfn5J9facCZWg1qnVUA:9
+ a=tCVMktztKd9I568dn6Ha:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjMwMDAyMyBTYWx0ZWRfX4h7ya1X1tFA2
+ 9pbkQsAJOIHNkztHPU7byjS02IvetCk8nFoDlP+5T9yuRxP+cT9Tk0AdHSUNeZ/QMpjFuSZ5/TK
+ 43IN1Cni888w9P0cdPjBBgtNnTX+pj4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjMwMDAyMyBTYWx0ZWRfX4aUanZkr73Rm
+ ydorNfNuXrMti+DjCB9y9it6FCBfyKr7yKIfmJ7kMAAmy26eGbQhqJbi+LA9+lEdulg+WwqLri2
+ wak4ptuLlij7dV6UCtscxaJPwli/pJJStA2zWxO3u/j4AiOT79n6+BC+sXrf3Z2diYBVuLSsHKp
+ YjPKi4AUIos/6aDxbZiOWEMFGMRguVPEN597nOo0ZcHpaQkfhtJR1l/7P0u/tyRvzzHTbrlTlf4
+ VPP7GAP/FIGOklAdsq2sGXr663dQ28d+bzQoy+2O586C1Z5iRaeJXgOTTfoK0EqTwnNA+DC5nKp
+ Vk4a7L3fA2f5XpTkYNuFVJtnHsni/1fz7rSbcZNWahsv12ryOe6tiT/iWnLH+To9vlq+5Gk3l2T
+ 0mliMwtTbDTadX2Ntx93fY6n0AwTXIPbKM2LkG+x2Jp3RHsQw8y0j+H3n+6xFskFBUEejvOInUx
+ mzVS1gBesP7lS8SsuEA==
+X-Proofpoint-GUID: 1RZ2h22gTPYLBTlpTP47-7MsDeNOwpm5
+X-Proofpoint-ORIG-GUID: 1RZ2h22gTPYLBTlpTP47-7MsDeNOwpm5
 X-Proofpoint-Virus-Version: vendor=nai engine=6900 definitions=12010
  signatures=596817
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0
- malwarescore=0 impostorscore=0 adultscore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612300023
+ impostorscore=0 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
+ lowpriorityscore=0 priorityscore=1501 clxscore=1015 adultscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612300023
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -245,307 +248,293 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The DFU transport configs are named as DFU_OVER_{transport} instead of
-{transport}_DFU. Rename the PCI_DFU config to DFU_OVER_PCI to follow the
-same convention.
-
-No functional change intended.
+Add documentation for DFU command extension to support DFU over PCI.
 
 Signed-off-by: Aksh Garg <a-garg7@ti.com>
+Reviewed-by: Anshul Dalal <anshul@vominov.com>
 ---
- cmd/dfu.c                        | 8 ++++----
- common/Makefile                  | 4 ++--
- common/dfu.c                     | 4 ++--
- common/spl/Kconfig               | 2 +-
- common/spl/spl_dfu.c             | 2 +-
- common/spl/spl_ram.c             | 6 +++---
- configs/am64x_evm_a53_defconfig  | 2 +-
- configs/am64x_evm_r5_defconfig   | 2 +-
- configs/am69_sk_a72_defconfig    | 2 +-
- configs/am69_sk_r5_defconfig     | 2 +-
- configs/j742s2_evm_a72_defconfig | 2 +-
- configs/j742s2_evm_r5_defconfig  | 2 +-
- configs/j784s4_evm_a72_defconfig | 2 +-
- configs/j784s4_evm_r5_defconfig  | 2 +-
- drivers/dfu/Kconfig              | 2 +-
- include/dfu.h                    | 2 +-
- 16 files changed, 23 insertions(+), 23 deletions(-)
+ doc/usage/dfu.rst     |   1 +
+ doc/usage/dfu_pci.rst | 239 ++++++++++++++++++++++++++++++++++++++++++
+ doc/usage/index.rst   |   1 +
+ 3 files changed, 241 insertions(+)
+ create mode 100644 doc/usage/dfu_pci.rst
 
-diff --git a/cmd/dfu.c b/cmd/dfu.c
-index 7ae7d2cf5593..b88d9d93f2bf 100644
---- a/cmd/dfu.c
-+++ b/cmd/dfu.c
-@@ -49,7 +49,7 @@ static int do_dfu(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- #endif
+diff --git a/doc/usage/dfu.rst b/doc/usage/dfu.rst
+index 987f287b483e..96a47c42309e 100644
+--- a/doc/usage/dfu.rst
++++ b/doc/usage/dfu.rst
+@@ -31,6 +31,7 @@ Today the supported DFU backends are:
  
- 	if (!strcmp(argv[1], "pci")) {
--		if (!IS_ENABLED(CONFIG_PCI_DFU)) {
-+		if (!IS_ENABLED(CONFIG_DFU_OVER_PCI)) {
- 			printf("DFU over PCI is not supported\n");
- 			return CMD_RET_FAILURE;
- 		}
-@@ -86,7 +86,7 @@ static int do_dfu(struct cmd_tbl *cmdtp, int flag, int argc, char *const argv[])
- 		goto done;
- 	}
+ These DFU backends are also used by
  
--#ifdef CONFIG_PCI_DFU
-+#ifdef CONFIG_DFU_OVER_PCI
- 	if (!strcmp(argv[1], "pci")) {
- 		int controller_index = simple_strtoul(argv[2], NULL, 0);
++- DFU over PCI (see :doc:`dfu_pci`)
+ - the dfutftp (see README.dfutftp)
+ - the thordown command (cmd/thordown.c and gadget/f_thor.c)
  
-@@ -138,7 +138,7 @@ U_BOOT_CMD(dfu, CONFIG_SYS_MAXARGS, 1, do_dfu,
- 	DFU_TIMEOUT_HELP
- 	"    [list] - list available alt settings\n"
- #endif
--#ifdef CONFIG_PCI_DFU
-+#ifdef CONFIG_DFU_OVER_PCI
- #ifdef CONFIG_DFU_OVER_USB
- 	"dfu "
- #endif
-@@ -149,7 +149,7 @@ U_BOOT_CMD(dfu, CONFIG_SYS_MAXARGS, 1, do_dfu,
- 	"    [list] - list available alt settings\n"
- #endif
- #ifdef CONFIG_DFU_OVER_TFTP
--#if defined(CONFIG_DFU_OVER_USB) || defined(CONFIG_PCI_DFU)
-+#if defined(CONFIG_DFU_OVER_USB) || defined(CONFIG_DFU_OVER_PCI)
- 	"dfu "
- #endif
- 	"tftp [<interface> <dev>] [<addr>]\n"
-diff --git a/common/Makefile b/common/Makefile
-index 202c488f16f1..54cb0183d3ca 100644
---- a/common/Makefile
-+++ b/common/Makefile
-@@ -56,7 +56,7 @@ obj-$(CONFIG_$(PHASE_)BLOBLIST) += bloblist.o
- 
- ifdef CONFIG_XPL_BUILD
- ifdef CONFIG_SPL_DFU
--ifneq ($(CONFIG_DFU_OVER_USB)$(CONFIG_SPL_PCI_DFU),)
-+ifneq ($(CONFIG_DFU_OVER_USB)$(CONFIG_SPL_DFU_OVER_PCI),)
- obj-y += dfu.o
- endif
- endif
-@@ -95,7 +95,7 @@ endif
- obj-y += cli.o
- obj-$(CONFIG_FSL_DDR_INTERACTIVE) += cli_getch.o cli_simple.o cli_readline.o
- obj-$(CONFIG_STM32MP1_DDR_INTERACTIVE) += cli_getch.o cli_simple.o cli_readline.o
--ifneq ($(CONFIG_DFU_OVER_USB)$(CONFIG_PCI_DFU),)
-+ifneq ($(CONFIG_DFU_OVER_USB)$(CONFIG_DFU_OVER_PCI),)
- obj-y += dfu.o
- endif
- obj-y += command.o
-diff --git a/common/dfu.c b/common/dfu.c
-index 2642ec7e05a9..68734c231b82 100644
---- a/common/dfu.c
-+++ b/common/dfu.c
-@@ -125,7 +125,7 @@ err_detach:
- }
- #endif /* CONFIG_DFU_OVER_USB */
- 
--#if CONFIG_IS_ENABLED(PCI_DFU)
-+#if CONFIG_IS_ENABLED(DFU_OVER_PCI)
- 
- #define DFU_IMAGE_SIZE_LEN	4
- #define MAGIC_WORD_SIZE		4
-@@ -256,4 +256,4 @@ int pci_dfu_transfer(int controller_index, bool is_spl)
- 
- 	return ret;
- }
--#endif /* PCI_DFU */
-+#endif /* DFU_OVER_PCI */
-diff --git a/common/spl/Kconfig b/common/spl/Kconfig
-index 477f6b7195d2..aa181cc16b24 100644
---- a/common/spl/Kconfig
-+++ b/common/spl/Kconfig
-@@ -1419,7 +1419,7 @@ config SPL_RAM_DEVICE
- 	  be already in memory when SPL takes over, e.g. loaded by the boot
- 	  ROM.
- 
--config SPL_PCI_DFU
-+config SPL_DFU_OVER_PCI
- 	bool "PCIe boot support"
- 	depends on SPL_PCI_ENDPOINT
- 	help
-diff --git a/common/spl/spl_dfu.c b/common/spl/spl_dfu.c
-index ca1694ca93bd..293c0af761b7 100644
---- a/common/spl/spl_dfu.c
-+++ b/common/spl/spl_dfu.c
-@@ -24,7 +24,7 @@ static int run_dfu(int controller_index, char *interface, char *devstring)
- 	if (ret)
- 		goto exit;
- 
--#ifdef CONFIG_SPL_PCI_DFU
-+#ifdef CONFIG_SPL_DFU_OVER_PCI
- 	if (spl_boot_device() == BOOT_DEVICE_PCIE) {
- 		ret = pci_dfu_transfer(controller_index, true);
- 		goto exit;
-diff --git a/common/spl/spl_ram.c b/common/spl/spl_ram.c
-index a32d97d0974a..d8b71168326e 100644
---- a/common/spl/spl_ram.c
-+++ b/common/spl/spl_ram.c
-@@ -110,7 +110,7 @@ int spl_ram_load(struct spl_image_info *spl_image, void *buf, size_t size)
- }
- 
- #if CONFIG_IS_ENABLED(RAM_DEVICE) || CONFIG_IS_ENABLED(DFU) || \
--	CONFIG_IS_ENABLED(PCI_DFU)
-+	CONFIG_IS_ENABLED(DFU_OVER_PCI)
- static int spl_ram_load_image(struct spl_image_info *spl_image,
- 			      struct spl_boot_device *bootdev)
- {
-@@ -138,7 +138,7 @@ static int spl_ram_load_image(struct spl_image_info *spl_image,
- 		spl_dfu_cmd(0, "dfu_alt_info_ram", "ram", "0");
- #endif
- 
--#if CONFIG_IS_ENABLED(PCI_DFU)
-+#if CONFIG_IS_ENABLED(DFU_OVER_PCI)
- 	if (bootdev->boot_device == BOOT_DEVICE_PCIE)
- 		spl_dfu_cmd(0, "dfu_alt_info_ram", "ram", "0");
- #endif
-@@ -178,7 +178,7 @@ SPL_LOAD_IMAGE_METHOD("RAM", 0, BOOT_DEVICE_RAM, spl_ram_load_image);
- #if CONFIG_IS_ENABLED(DFU)
- SPL_LOAD_IMAGE_METHOD("DFU", 0, BOOT_DEVICE_DFU, spl_ram_load_image);
- #endif
--#if CONFIG_IS_ENABLED(PCI_DFU)
-+#if CONFIG_IS_ENABLED(DFU_OVER_PCI)
- SPL_LOAD_IMAGE_METHOD("PCIE", 0, BOOT_DEVICE_PCIE, spl_ram_load_image);
- #endif
- #endif
-diff --git a/configs/am64x_evm_a53_defconfig b/configs/am64x_evm_a53_defconfig
-index 012c2153ddf9..09c289a62b11 100644
---- a/configs/am64x_evm_a53_defconfig
-+++ b/configs/am64x_evm_a53_defconfig
-@@ -59,7 +59,7 @@ CONFIG_SPL_PCI_ENDPOINT=y
- CONFIG_SPL_POWER_DOMAIN=y
- CONFIG_SPL_RAM_SUPPORT=y
- CONFIG_SPL_RAM_DEVICE=y
--CONFIG_SPL_PCI_DFU=y
-+CONFIG_SPL_DFU_OVER_PCI=y
- # CONFIG_SPL_SPI_FLASH_TINY is not set
- CONFIG_SPL_SPI_FLASH_SFDP_SUPPORT=y
- CONFIG_SPL_SPI_LOAD=y
-diff --git a/configs/am64x_evm_r5_defconfig b/configs/am64x_evm_r5_defconfig
-index 4b74f7ee242e..3fb6b8f5519c 100644
---- a/configs/am64x_evm_r5_defconfig
-+++ b/configs/am64x_evm_r5_defconfig
-@@ -53,7 +53,7 @@ CONFIG_SPL_PCI_ENDPOINT=y
- CONFIG_SPL_DM_RESET=y
- CONFIG_SPL_POWER_DOMAIN=y
- CONFIG_SPL_RAM_DEVICE=y
--CONFIG_SPL_PCI_DFU=y
-+CONFIG_SPL_DFU_OVER_PCI=y
- # CONFIG_SPL_SPI_FLASH_TINY is not set
- CONFIG_SPL_SPI_FLASH_SFDP_SUPPORT=y
- CONFIG_SPL_SPI_LOAD=y
-diff --git a/configs/am69_sk_a72_defconfig b/configs/am69_sk_a72_defconfig
-index cf2881258e16..e9b17f819ebc 100644
---- a/configs/am69_sk_a72_defconfig
-+++ b/configs/am69_sk_a72_defconfig
-@@ -11,7 +11,7 @@ CONFIG_UFS_CADENCE=n
- CONFIG_UFS_TI_J721E=n
- CONFIG_PCI_ENDPOINT=n
- CONFIG_SPL_PCI_ENDPOINT=n
--CONFIG_SPL_PCI_DFU=n
-+CONFIG_SPL_DFU_OVER_PCI=n
- 
- CONFIG_DEFAULT_DEVICE_TREE="ti/k3-am69-sk"
- CONFIG_OF_LIST="ti/k3-am69-sk"
-diff --git a/configs/am69_sk_r5_defconfig b/configs/am69_sk_r5_defconfig
-index 166f774aade7..c6cecc3d17da 100644
---- a/configs/am69_sk_r5_defconfig
-+++ b/configs/am69_sk_r5_defconfig
-@@ -8,7 +8,7 @@ CONFIG_TARGET_J784S4_R5_EVM=y
- CONFIG_MULTIPLEXER=n
- CONFIG_SPL_MUX_MMIO=n
- CONFIG_SPL_PCI_ENDPOINT=n
--CONFIG_SPL_PCI_DFU=n
-+CONFIG_SPL_DFU_OVER_PCI=n
- CONFIG_SPL_PHY=n
- 
- CONFIG_DEFAULT_DEVICE_TREE="k3-am69-r5-sk"
-diff --git a/configs/j742s2_evm_a72_defconfig b/configs/j742s2_evm_a72_defconfig
-index 8263ab0bc4aa..bc98d7a8804f 100644
---- a/configs/j742s2_evm_a72_defconfig
-+++ b/configs/j742s2_evm_a72_defconfig
-@@ -7,7 +7,7 @@ CONFIG_TARGET_J742S2_A72_EVM=y
- 
- CONFIG_PCI_ENDPOINT=n
- CONFIG_SPL_PCI_ENDPOINT=n
--CONFIG_SPL_PCI_DFU=n
-+CONFIG_SPL_DFU_OVER_PCI=n
- 
- CONFIG_DEFAULT_DEVICE_TREE="ti/k3-j742s2-evm"
- CONFIG_SPL_OF_LIST="ti/k3-j742s2-evm"
-diff --git a/configs/j742s2_evm_r5_defconfig b/configs/j742s2_evm_r5_defconfig
-index 036954b4085d..00874dd4019f 100644
---- a/configs/j742s2_evm_r5_defconfig
-+++ b/configs/j742s2_evm_r5_defconfig
-@@ -6,7 +6,7 @@ CONFIG_SOC_K3_J784S4=y
- CONFIG_TARGET_J742S2_R5_EVM=y
- 
- CONFIG_SPL_PCI_ENDPOINT=n
--CONFIG_SPL_PCI_DFU=n
-+CONFIG_SPL_DFU_OVER_PCI=n
- CONFIG_MULTIPLEXER=n
- CONFIG_SPL_MUX_MMIO=n
- CONFIG_SPL_PHY=n
-diff --git a/configs/j784s4_evm_a72_defconfig b/configs/j784s4_evm_a72_defconfig
-index a5bc48aaafd9..5ecd153da08a 100644
---- a/configs/j784s4_evm_a72_defconfig
-+++ b/configs/j784s4_evm_a72_defconfig
-@@ -50,7 +50,7 @@ CONFIG_SPL_PCI_ENDPOINT=y
- CONFIG_SPL_DM_RESET=y
- CONFIG_SPL_POWER_DOMAIN=y
- CONFIG_SPL_RAM_DEVICE=y
--CONFIG_SPL_PCI_DFU=y
-+CONFIG_SPL_DFU_OVER_PCI=y
- # CONFIG_SPL_SPI_FLASH_TINY is not set
- CONFIG_SPL_SPI_FLASH_SFDP_SUPPORT=y
- CONFIG_SPL_SPI_LOAD=y
-diff --git a/configs/j784s4_evm_r5_defconfig b/configs/j784s4_evm_r5_defconfig
-index 543d2b25b75c..529a6be8dd6d 100644
---- a/configs/j784s4_evm_r5_defconfig
-+++ b/configs/j784s4_evm_r5_defconfig
-@@ -53,7 +53,7 @@ CONFIG_SPL_PCI_ENDPOINT=y
- CONFIG_SPL_DM_RESET=y
- CONFIG_SPL_POWER_DOMAIN=y
- CONFIG_SPL_RAM_DEVICE=y
--CONFIG_SPL_PCI_DFU=y
-+CONFIG_SPL_DFU_OVER_PCI=y
- # CONFIG_SPL_SPI_FLASH_TINY is not set
- CONFIG_SPL_SPI_FLASH_SFDP_SUPPORT=y
- CONFIG_SPL_SPI_LOAD=y
-diff --git a/drivers/dfu/Kconfig b/drivers/dfu/Kconfig
-index 0d3a09ac55e0..c37cc86c3294 100644
---- a/drivers/dfu/Kconfig
-+++ b/drivers/dfu/Kconfig
-@@ -13,7 +13,7 @@ config DFU_OVER_TFTP
- 	bool
- 	depends on NET
- 
--config PCI_DFU
-+config DFU_OVER_PCI
- 	bool "DFU via PCI endpoint"
- 	depends on CMD_DFU
- 	depends on PCI_ENDPOINT
-diff --git a/include/dfu.h b/include/dfu.h
-index 3ca9454e9f94..21508d9b2796 100644
---- a/include/dfu.h
-+++ b/include/dfu.h
-@@ -449,7 +449,7 @@ static inline void dfu_set_defer_flush(struct dfu_entity *dfu)
-  */
- int dfu_write_from_mem_addr(struct dfu_entity *dfu, void *buf, int size);
- 
--#if CONFIG_IS_ENABLED(PCI_DFU)
-+#if CONFIG_IS_ENABLED(DFU_OVER_PCI)
- /**
-  * pci_dfu_transfer() - set up PCI EP controller and perform DFU transfers
-  *
+diff --git a/doc/usage/dfu_pci.rst b/doc/usage/dfu_pci.rst
+new file mode 100644
+index 000000000000..3361cb2a8d98
+--- /dev/null
++++ b/doc/usage/dfu_pci.rst
+@@ -0,0 +1,239 @@
++.. SPDX-License-Identifier: GPL-2.0-only OR MIT
++.. sectionauthor:: Aksh Garg <a-garg7@ti.com>
++
++DFU over PCI
++============
++
++Overview
++--------
++
++Traditionally, DFU operates over USB (see :doc:`dfu`), where a device enters
++DFU mode and allows a host to upload firmware images via the USB interface.
++The same DFU framework is extended to operate over PCI, allowing a host
++(Root Complex) to upload the firmware images over PCI.
++
++The target device, whose firmware images need to be updated, acts as a PCI
++endpoint, exposing a BAR window. The connected host writes images directly
++into that window and signals completion with a magic word. Any alternate
++defined in *dfu_alt_info* can be transferred to the configured backend
++(eMMC, NAND, RAM, etc.) using DFU over PCI, which uses the existing DFU
++entity framework at the backend.
++
++For each image transfer, the host writes the following fields into the BAR
++window:
++
++.. code-block:: none
++
++   BAR + 0                   image data
++   BAR + bar_size - 72       alternate name
++   BAR + bar_size - 8        image size in bytes
++   BAR + bar_size - 4        magic word
++
++Endpoint Configuration
++----------------------
++
++The following configuration options must be set in the target's U-Boot configuration:
++
++- ``CONFIG_DFU_OVER_PCI``: Enables DFU over PCI
++- ``CONFIG_PCI_DFU_VENDOR_ID``: PCI vendor ID advertised by the endpoint
++- ``CONFIG_PCI_DFU_DEVICE_ID``: PCI device ID advertised by the endpoint
++- ``CONFIG_PCI_DFU_MAGIC_WORD``: Magic word written by Root Complex to signal image transfer completion
++- ``CONFIG_PCI_DFU_BAR_ADDRESS``: Physical address of the PCI DFU staging buffer
++- ``CONFIG_PCI_DFU_BAR_SIZE``: Size of the PCI BAR for DFU image download
++
++U-Boot command
++--------------
++
++The `dfu` command is extended with a `pci` transport keyword:
++
++.. code-block:: none
++
++   dfu pci <PCI_controller> [<interface> <dev>] [<timeout>] [list]
++
++where
++
++PCI_controller
++   Index of the PCI endpoint controller.
++
++interface
++   Storage backend.
++
++dev
++   Device number for the chosen interface.
++
++timeout
++   Inactivity timeout in seconds (requires CONFIG_DFU_TIMEOUT).
++
++list
++   Print the available alternates from *dfu_alt_info*.
++
++The same *dfu_alt_info* format, and storage backends documented in :doc:`dfu`
++apply unchanged. `dfu` command is extended with a `pci` transport keyword.
++The usage on the command on target device is otherwise identical to the USB
++transport.
++
++Sample Host Application
++-----------------------
++
++The following C program can be used on the host to transfer the images:
++
++.. code-block:: c
++
++   /*
++    * pcie_dfu_util.c - Host-side utility to send firmware images to a
++    * U-Boot DFU endpoint over PCI.
++    *
++    * Usage:
++    *   pcie_dfu_util <bar_address> <alt_name> <image_file>
++    *
++    *   bar_address - The base address of the BAR to which the image will be transferred.
++    *   alt_name    - DFU alternate name matching an entry in "dfu_alt_info" on the target.
++    *   image_file  - Path to the image file to send.
++    */
++
++   #include <stdio.h>
++   #include <stdlib.h>
++   #include <stdint.h>
++   #include <string.h>
++   #include <fcntl.h>
++   #include <unistd.h>
++   #include <sys/mman.h>
++
++   #define MAP_SIZE         0x400000
++
++   #define ALT_NAME_SIZE    32
++   #define IMAGE_SIZE_LEN   4
++   #define MAGIC_WORD_SIZE  4
++   #define CTRL_SIZE        (ALT_NAME_SIZE + IMAGE_SIZE_LEN + MAGIC_WORD_SIZE)
++
++   #define PCI_DFU_MAGIC_WORD  0xdeadbeef
++
++   int main(int argc, char *argv[])
++   {
++      volatile uint32_t *magic_word_ptr, *image_size_ptr;
++      unsigned long bar_address, magic_word_offset;
++      const char *alt_name, *image_file;
++      volatile char *alt_name_buf;
++      unsigned char *image_mem;
++      unsigned int magic_word;
++      void *bar_map_base;
++      long file_size;
++      int fd_mem, i;
++      FILE *fptr;
++
++      if (argc != 4) {
++         printf("Usage: %s <bar_address> <alt_name> <image_file>\n", argv[0]);
++         return 0;
++      }
++
++      bar_address = strtoul(argv[1], NULL, 16);
++      alt_name = argv[2];
++      image_file = argv[3];
++
++      printf("BAR Address: 0x%lx\n", bar_address);
++      printf("Alt Name: %s\n", alt_name);
++      printf("Image File: %s\n", image_file);
++
++      if (strlen(alt_name) >= ALT_NAME_SIZE) {
++         printf("alt_name too long (max %d chars)\n", ALT_NAME_SIZE - 1);
++         return -1;
++      }
++
++      magic_word_offset = MAP_SIZE - MAGIC_WORD_SIZE;
++      magic_word = PCI_DFU_MAGIC_WORD;
++
++      fd_mem = open("/dev/mem", O_RDWR | O_SYNC);
++      if (fd_mem == -1) {
++         printf("failed to open /dev/mem\n");
++         return -1;
++      }
++
++      bar_map_base = mmap(0, MAP_SIZE, PROT_READ | PROT_WRITE, MAP_SHARED,
++                          fd_mem, bar_address);
++      if (bar_map_base == (void *)-1) {
++         printf("failed to map BAR\n");
++         return -1;
++      }
++
++      fptr = fopen(image_file, "rb");
++      if (!fptr) {
++         printf("failed to read image file");
++         return -1;
++      }
++
++      fseek(fptr, 0, SEEK_END);
++      file_size = ftell(fptr);
++      rewind(fptr);
++
++      if (file_size > MAP_SIZE - CTRL_SIZE) {
++         printf("error: image size %ld exceeds max allowed %ld bytes\n",
++                file_size, (long)(MAP_SIZE - CTRL_SIZE));
++         return -1;
++      }
++
++      image_mem = (unsigned char *)malloc(file_size);
++      if (!image_mem) {
++         printf("failed to allocate memory for image\n");
++         return -1;
++      }
++
++      if (fread(image_mem, 1, file_size, fptr) != file_size) {
++         printf("failed to read image file into memory\n");
++         return -1;
++      }
++
++      alt_name_buf   = (volatile char *)bar_map_base + MAP_SIZE - CTRL_SIZE;
++      image_size_ptr = (volatile uint32_t *)((char *)bar_map_base + MAP_SIZE -
++                                             IMAGE_SIZE_LEN - MAGIC_WORD_SIZE);
++      magic_word_ptr = (volatile uint32_t *)((char *)bar_map_base +
++                                             magic_word_offset);
++
++      for (i = 0; i < file_size; i++)
++         *((char *)bar_map_base + i) = image_mem[i];
++
++      for (i = 0; alt_name[i] && i < ALT_NAME_SIZE - 1; i++)
++         alt_name_buf[i] = alt_name[i];
++
++      *image_size_ptr = (uint32_t)file_size;
++      *magic_word_ptr = magic_word;
++
++      printf("Transferred %s (%ld bytes) as alt '%s' to endpoint\n",
++             image_file, file_size, alt_name);
++
++      return 0;
++   }
++
++This application copies the image to the endpoint's BAR memory region and
++writes the necessary control words to signal image transfer completion.
++
++Example
++-------
++
++This example shows how to use DFU over PCI to flash bootloaders to SD/MMC
++on the target (TI J784S4 EVM):
++
++.. code-block:: none
++
++   => mmc dev 0
++   => mmc dev 1
++   => mmc list
++   => setenv dfu_alt_info "tiboot3.bin fat 1 1; tispl.bin fat 1 1; u-boot.img fat 1 1"
++   => dfu pci 0 mmc 1
++
++Follow the below steps on the host to transfer the images to the target:
++
++.. code-block:: bash
++
++   # Enumerate the endpoint
++   echo 1 > /sys/bus/pci/devices/0000:00:00.0/rescan
++
++   # Enable memory access on the endpoint
++   setpci -s 0000:01:00.0 COMMAND=0x02
++
++   # Retrieve the BAR address of BAR0 (used to transfer the binary) of the RAM memory endpoint
++   bar_address="0x$(lspci -D -nnvv | awk '/^[0-9a-fA-F]{4}:/ {bdf=$1; ram=($0 ~ /RAM memory/ || $0 ~ /Memory controller/)} ram && /Region [0]+:/ {print bdf, $0}' | head -n1 | cut -d ' ' -f 6)"
++
++   # Transfer each image
++   sudo ./pcie_dfu_util $bar_address tiboot3.bin tiboot3.bin
++   sudo ./pcie_dfu_util $bar_address tispl.bin tispl.bin
++   sudo ./pcie_dfu_util $bar_address u-boot.img u-boot.img
+diff --git a/doc/usage/index.rst b/doc/usage/index.rst
+index b5df9359a6ae..99c53431d60e 100644
+--- a/doc/usage/index.rst
++++ b/doc/usage/index.rst
+@@ -7,6 +7,7 @@ Use U-Boot
+    spl_boot
+    blkmap
+    dfu
++   dfu_pci
+    environment
+    fdt_overlays
+    fit/index
 -- 
 2.34.1
 
