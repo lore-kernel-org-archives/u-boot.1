@@ -2,28 +2,28 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D8B9606A31F
-	for <u-boot@archiver.kernel.org>; Thu, 31 Dec 2026 09:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D68D3606A31F
+	for <u-boot@archiver.kernel.org>; Thu, 31 Dec 2026 09:04:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=o1N/jZb0;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256 header.s=s1447476 header.b=GiXuxbj2
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Ya8eM5iN;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256 header.s=s1447476 header.b=TmKzb7Rb
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 3571D6071B;
-	Thu, 31 Dec 2026 09:02:02 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id B45E0606EC;
+	Thu, 31 Dec 2026 09:04:18 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id P6AoODsSw_eo; Thu, 31 Dec 2026 09:02:01 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 25385606EC
+ id Yn2_RUGYjkXm; Thu, 31 Dec 2026 09:04:18 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 122D860708
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798707721;
-	b=jF45A9SLE4LyiC6DSf2BBA3Tkiy6kTjakPEUXvAHUtdpKCwkkRgn6ekYyFugqg+YDZVR
-	 zJLYhQsfwIumVoxAOShx1HmxrMqTm2qONFe4rYV4RVBSVR0mN5CQY7qQUR/2dfKsEaU87
-	 QLf54Ay4knnwn+nBwtXm8YtoVE1SL6A1hSj2b5KP/MqyYRFYmvQTAYJZDacklQOtimzgJ
-	 YtRcpkn6B6PYYffa/6bkucPyYyHR0TUsQA7jeHE5Jemb71wREWlToBgTiBGW4UJDGecGi
-	 lsfK+s9aPXy0FWrXukTLIU6m04sIu3Y9Yzs73WJ5+rZCQSLTBHJ4bMaP60CvoA1t6MQ==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798707858;
+	b=rA11s7am5phwEBHrYC0iFx0IGsFgsdLiH0zZkT4+UbpgY0xvCuXuha5keaYpqCMA354U
+	 BPpRIsjLXvXlGOlb5OdLeeRBctpPG5erbyYuSAlZCauXBP3OW5fd+KfmPCWxdoJX3GGQc
+	 YnRcHZ34yoiB0JrzK/dxYd+Tqqv5iB/04gR2HleQsPehHq2xRXhq7mjYlIpKsuVfA1ord
+	 ksvJvr5CEOmHoi/ESkFxm4n2LbAstM3OnqO4Vs7JRoqwW9YC2IN78U4D0SOLCTX0PjM1M
+	 0hQDb/RjL6k0U1OV7f8mYS624rkxEk6raAl0lKQftQOCEI7kMYe9tUrQZiG1uowmmiw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798707721;
+	c=relaxed/relaxed; t=1798707858;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:
@@ -32,95 +32,92 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Mailer:X-Report-Abuse:Feedback-ID:X-smtpcorp-track:X-BeenThere:
 	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=EAcbSGYpWM4vhJfV6wcbUdDMieRGGq1Itv7lDOGg0o4=;
-	b=Ssa89GiOFi7bVqjhHeXD4fCC2AAU9Sby8Umc43GSJXKZZgLGCF2FJ9NXY/hNroHJ5TYu
-	 +OgHnGFteDs16UTVJGAwR6HjV/1+WoGJjMhIuU7j8ufeVAQAwJl3D5b1bwMpkLPw5OOAB
-	 JIqfn4EtLfcpzWWWUn+eN7nrLxEBMo8229hW9zl7H8/STf+EEWi193Dz92XietzKqXPZl
-	 rJ1s4AwK/PAahVaFNKSOdlPZbQQjSEUQ+G3fNDcrBEtr5s+x2pdKyQXVlaK/4nrNtt7TA
-	 nfA0Q/rvVhWIiuPy46XjVC0Q5zbM8p/vpHLBiyoannjYQiMLAQeDTWVaFFQhi2MZ0Nw==
+	bh=NLIlPJZ18UOLx++lBHCx9XKgQ+U/a6VLEeblv1b5S+s=;
+	b=s21QN0lRuRMhD25nE6cu3xKQ//7/SdtidTxCHQ9yP1x9dOtLtSCCU7qlGrsMdHqOKCME
+	 7N7/8WZNhdAVLGK7VMdr9zW92u7p9XUrvrraQTjxNp5O8mjXtV+pUN3GIeaf9BxVsjE6T
+	 lkKvZgsEk/cCZx1qz3EXpKVq0J/ZufaS3w/poB/e2kdp50TTr/HEdZeJsfU1Fhz5FK7te
+	 HnA947qsstWia35C8z6+fzixGactWh+oyBBNsybqjF8SH6X9mxkI2dLbY2v6agHdRyoti
+	 2ms2sbDhgYx9VbY0QW0lm0OFE9NBX6VfrA3C/bMP4DCN4K3Y79ELvmeo+24tlKgrblQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
+	dmarc=pass header.from=vominov.com;
+	dkim=pass header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256 header.s=s1447476 header.b=TmKzb7Rb;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798707721;
-	bh=EAcbSGYpWM4vhJfV6wcbUdDMieRGGq1Itv7lDOGg0o4=;
+	d=lists.u-boot-project.org; s=default; t=1798707858;
+	bh=NLIlPJZ18UOLx++lBHCx9XKgQ+U/a6VLEeblv1b5S+s=;
 	h=From:Date:Subject:To:Cc:List-Id:List-Unsubscribe:List-Archive:
 	 List-Post:List-Help:List-Subscribe:From;
-	b=o1N/jZb0m3KdHN0MxxKqk1BfhM6Xf5USb+fS2+wURRh2rIB7n4XBsVmhpeDOYvlRw
-	 q5JIM7C5U3w6Oq07W0h6aKuuAMjEzbxbEHsoXxZEA6xT+UtngV4TMw6N8fqqE4odD1
-	 zXHfcdHsS1WcqpnHp1/KrdI0YBUuxz9KDmcPISRm5Uo0pCgIZJbJFzNY/U68OmfvB3
-	 SvFhdTqZK/uya4SrhzFSDUBrlBE9c2z6/2CilNkbaHz0NfGChnzra6b3bFzYkHqKCm
-	 EuBFh3E5uhBu2ps+sfYPOCGJ2Nylwd5sd0CmhX+tlQHdE+DfQglHq4OAK2I00gUpn6
-	 LM+l96V6fkl3g==
+	b=Ya8eM5iNwspAJnm2cnUMUN73XH/Nup3sM2CFP84QRTkHOMzox47W1jreavbCAhIlQ
+	 5UJAD9LI3U8Me7oj0i0bpnBxFRDWLaXvrM/oWX/qhkKSwYQNxqRXa3Hexx/Ji3aQQO
+	 nC3WnKjyB3I5WwdKecM9oAa6h3J30gqvkG1WFLmLbvmxxzglflkVY/6nJMD5zslCCj
+	 8KMHtBnp3a7iJpU1pF42FqDi/pbGtSyzSZcGlO0ydsCrfArJWGXcf2uihzQSAkJxzY
+	 Y7z3c41UPMP7J+OMlcA3xdD03RXnX4HBl/Qhx9k2qbstIlvAK+5t0P3IdBG2Yl/eng
+	 NV+BPlxy/CN6Q==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 25385606EC;
-	Thu, 31 Dec 2026 09:02:01 +0000 (UTC)
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
- by lists1.osuosl.org (Postfix) with ESMTP id 8D4DA3D9
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:02:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 122D860708;
+	Thu, 31 Dec 2026 09:04:18 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 4773E3F3
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:04:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp1.osuosl.org (Postfix) with ESMTP id 7E87080744
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:02:00 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 2CEF660708
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:04:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id olcDQtBrNyx8 for <u-boot@lists.u-boot-project.org>;
- Thu, 31 Dec 2026 09:01:59 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 61201806FC
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=170.10.71.151
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6yWasLMIyPYg for <u-boot@lists.u-boot-project.org>;
+ Thu, 31 Dec 2026 09:04:15 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 6BC89606EC
+Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=170.10.71.151
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=170.10.71.151;
  helo=a5i151.smtp2go.com;
- envelope-from=bounce.yuukf2ae1scnvd0=zwcepw9nl8ix=2y3tcs0c322cvv@em1447476.vominov.com;
+ envelope-from=bounce.xxirzq4gm1cnge4=7l9q6zn3b2p0=g18le86ugjb7fw@em1447476.vominov.com;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp1.osuosl.org;
+Authentication-Results: smtp3.osuosl.org;
  dmarc=pass (p=reject dis=none) header.from=vominov.com
-Authentication-Results: smtp1.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=vominov.com header.i=@vominov.com header.a=rsa-sha256
- header.s=s1447476 header.b=GiXuxbj2
+ header.s=s1447476 header.b=TmKzb7Rb
 Received: from a5i151.smtp2go.com (a5i151.smtp2go.com [170.10.71.151])
- by smtp1.osuosl.org (Postfix) with ESMTPS id 61201806FC
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:01:58 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 6BC89606EC
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:04:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vominov.com;
- i=@vominov.com; q=dns/txt; s=s1447476; t=1798707717; h=from : subject
+ i=@vominov.com; q=dns/txt; s=s1447476; t=1798707854; h=from : subject
  : to : message-id : date : list-unsubscribe : list-unsubscribe-post;
- bh=EAcbSGYpWM4vhJfV6wcbUdDMieRGGq1Itv7lDOGg0o4=;
- b=GiXuxbj2Be02ZCoEGyLBpe/Fh7EykN0v0nDm6LXoJj19URCu5rigRxDiI+GNdp0QSZja0
- 8TzfaPk2tNASoHg4mvZpuHsAUYHkHWk2vM1LiszDQl9KReiMmh0f1rwTxX/bNe1aSHMVCWH
- 5FWGCZAsG01K7ejS1DKKWTkc+PML9nXn2upTRJIiNU7JNZJtec3F32uPj4MFlKH+szjlYdC
- 6uk9iv0Ptzn6CmDPocTF0Q/4+cXZUjgRxehFkrlvhAjBDchsOqsc9QPC9WN0VLT1e6Rorw7
- o1VrsKnE9y98q3KeehH7wpM3awCFlfYPdNxIaL7tsOfZMrzwThqmuXVlNHBQ==
+ bh=NLIlPJZ18UOLx++lBHCx9XKgQ+U/a6VLEeblv1b5S+s=;
+ b=TmKzb7Rbf89xPwOHrV2J8lsDiHNkYtSg6QSA+nRPr//3uEffVyR95UbKt+KKr+I7keiW3
+ wahzFiD+lgu3vS4JnflvurAXyosphJYt1dNfipakfLGI3YKnG1M5TASm8+mRgtJdhE742Wy
+ CtRLmnnkTZ36mvAmnPdcdPPL3BPiSn5nN0I9bIKSlx8ujOachc0O3nKWn58MHWQ6JsImIO0
+ YtsOcqzHoo0QUqhTVoUbRzZVKr9I8WY5fFVsK8Rpm69+C9zXdl+XXWFvKQc2Qb55kzATnqn
+ mnoiyA3RvS8VLybHBZh2LzKa6o3v22DJgNtovUEtnjSjE73WI2pH8R56VERA==
 Received: from [10.145.253.50] (helo=[10.157.238.111])
  by smtpcorp.com with esmtpsa
  (TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256:X25519)
  (Exim 4.100.3) (envelope-from <anshul@vominov.com>)
- id 1xjC2k-4o5NDgrkN13-bmST; Thu, 31 Dec 2026 09:01:54 +0000
+ id 1xjC4t-4o5NDgrt2rJ-kOov; Thu, 31 Dec 2026 09:04:07 +0000
 From: Anshul Dalal <anshul@vominov.com>
-Date: Thu, 31 Dec 2026 14:31:43 +0530
-Subject: [PATCH] Makefile: make maybe-uninitialized exclusive to GCC
+Date: Thu, 31 Dec 2026 14:33:59 +0530
+Subject: [PATCH] arch: sandbox: guard _GNU_SOURCE with ifdef
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261231-compiler_fixes-v1-1-1d05064136d9@vominov.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMUQqDMBCE4avIPjeQjSDoVURKjFNdsSpZLQXx7
- qb28WP45yBFFChV2UERH1FZ5gR+ZBQGP/cw0iWTs65gl7MJy3uVCfH5ki/UoPS26MrA3jKlaI2
- 4h9TUzd+6tyPC9nuh87wAOwS/B3IAAAA=
-X-Change-ID: 20261231-compiler_fixes-e9a06d9c1a01
+Message-Id: <20261231-gnu_source_fix-v1-1-3a3b580b11fe@vominov.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI2ND3fS80vji/NKi5NT4tMwK3dQkAwvDRBPTJHMTAyWgpoKiVKAw2MD
+ oWAi/uDQpKzW5BGSKUm0tAF7H1+RyAAAA
+X-Change-ID: 20261231-gnu_source_fix-eb081a45b740
 To: u-boot@lists.u-boot-project.org
 Cc: Tom Rini <trini@konsulko.com>, 
  James Hilliard <james.hilliard1@gmail.com>, 
- Greg Malysa <malysagreg@gmail.com>, 
- Massimo Pegorer <massimo.pegorer+oss@gmail.com>, 
- Josef Schlehofer <pepe.schlehofer@gmail.com>, 
- Ilias Apalodimas <ilias.apalodimas@linaro.org>, 
- Marek Vasut <marek.vasut+renesas@mailbox.org>, 
- Suraj Kakade <suraj.hanumantkakade@amd.com>, 
+ Jerome Forissier <jerome.forissier@arm.com>, 
  Anshul Dalal <anshul@vominov.com>
 X-Mailer: b4 0.15.2
 X-Report-Abuse: Please forward a copy of this message, including all headers,
  to <abuse-report@smtp2go.com>
-Feedback-ID: 1447476m:1447476aU70_kv:1447476sDhxGWcnt3
-X-smtpcorp-track: 2hUvmArv-IoB.T4yeVcopZ9l1.0MdKGAD82AG
+Feedback-ID: 1447476m:1447476aU70_kv:1447476sOzmuIc4e-
+X-smtpcorp-track: UbtyApTvMq9G.zm2gStttGldd.QPB1XQodbgd
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -138,80 +135,47 @@ X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When building with CONFIG_CC_OPTIMIZE_FOR_DEBUG, the Makefile appends
-'-Wno-maybe-uninitialized' to the cflags for HOSTCC and target's CC.
-
-However, this check is only supported on GCC and leads to build time
-warning for an unknown option when using clang.
+When building sandbox, gcc throws a macro redefined warning. This patch
+fixes the issue by adding a #ifdef check.
 
 Signed-off-by: Anshul Dalal <anshul@vominov.com>
 ---
-Encountered this error while doing a debug build for sandbox on clang, I
-see that this was already addressed in the kernel commit 78a5255ffb6a
-("Stop the ad-hoc games with -Wno-maybe-initialized").
+ arch/sandbox/cpu/eth-raw-os.c | 2 ++
+ arch/sandbox/cpu/os.c         | 2 ++
+ 2 files changed, 4 insertions(+)
 
-Are there plans to sync with kernel's build system?
----
- Kconfig  |  3 +++
- Makefile | 12 ++++++------
- 2 files changed, 9 insertions(+), 6 deletions(-)
-
-diff --git a/Kconfig b/Kconfig
-index 93b84a31b0d..57e1874acb9 100644
---- a/Kconfig
-+++ b/Kconfig
-@@ -97,6 +97,9 @@ config CLANG_VERSION
- 	int
- 	default $(shell,$(srctree)/scripts/clang-version.sh $(CC))
+diff --git a/arch/sandbox/cpu/eth-raw-os.c b/arch/sandbox/cpu/eth-raw-os.c
+index 52f8fb559b6..2e609f14094 100644
+--- a/arch/sandbox/cpu/eth-raw-os.c
++++ b/arch/sandbox/cpu/eth-raw-os.c
+@@ -4,7 +4,9 @@
+  * Copyright (c) 2015-2018 Joe Hershberger <joe.hershberger@ni.com>
+  */
  
-+config HOSTCC_IS_GCC
-+	def_bool $(success,$(HOSTCC) --version | head -n 1 | grep -q gcc)
-+
- choice
- 	prompt "Optimization level"
- 	default CC_OPTIMIZE_FOR_SIZE
-diff --git a/Makefile b/Makefile
-index fa244e2ff36..6fe7d74083f 100644
---- a/Makefile
-+++ b/Makefile
-@@ -915,9 +915,11 @@ KBUILD_CFLAGS	+= $(call cc-disable-warning, address-of-packed-member)
- ifdef CONFIG_CC_OPTIMIZE_FOR_DEBUG
- KBUILD_HOSTCFLAGS   := -Wall -Wstrict-prototypes -Og -g -fomit-frame-pointer \
- 		$(HOST_LFS_CFLAGS) $(HOSTCFLAGS)
--# Avoid false positives -Wmaybe-uninitialized
-+ifdef CONFIG_HOSTCC_IS_GCC
-+# Avoid false positives -Wmaybe-uninitialized (only supported on GCC)
- # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=78394
- KBUILD_HOSTCFLAGS   += -Wno-maybe-uninitialized
-+endif
- KBUILD_HOSTCXXFLAGS := -Og -g $(HOST_LFS_CFLAGS) $(HOSTCXXFLAGS)
- endif
++#ifndef _GNU_SOURCE
+ #define _GNU_SOURCE
++#endif
  
-@@ -933,17 +935,15 @@ ifdef CONFIG_CC_OPTIMIZE_FOR_SIZE
- KBUILD_CFLAGS	+= -Os
- else ifdef CONFIG_CC_OPTIMIZE_FOR_DEBUG
- KBUILD_CFLAGS  += -Og
--# Avoid false positives -Wmaybe-uninitialized
-+ifdef CONFIG_CC_IS_GCC
-+# Avoid false positives -Wmaybe-uninitialized (only supported on GCC)
- # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=78394
- KBUILD_CFLAGS  += -Wno-maybe-uninitialized
-+endif
- else
- KBUILD_CFLAGS   += -O2
- endif
+ #include <asm/eth-raw-os.h>
+ #include <errno.h>
+diff --git a/arch/sandbox/cpu/os.c b/arch/sandbox/cpu/os.c
+index e48eb23cdc0..cb995abe956 100644
+--- a/arch/sandbox/cpu/os.c
++++ b/arch/sandbox/cpu/os.c
+@@ -3,7 +3,9 @@
+  * Copyright (c) 2011 The Chromium OS Authors.
+  */
  
--ifdef CONFIG_CC_DISABLE_WARN_MAYBE_UNINITIALIZED
--KBUILD_CFLAGS   += -Wno-maybe-uninitialized
--endif
--
- # Tell gcc to never replace conditional load with a non-conditional one
- KBUILD_CFLAGS	+= $(call cc-option,--param=allow-store-data-races=0)
++#ifndef _GNU_SOURCE
+ #define _GNU_SOURCE
++#endif
  
+ #include <dirent.h>
+ #include <errno.h>
 
 ---
 base-commit: 4e1287c78c94482dd492405e7cce71df8aeeafde
-change-id: 20261231-compiler_fixes-e9a06d9c1a01
+change-id: 20261231-gnu_source_fix-eb081a45b740
 
 Best regards,
 --  
