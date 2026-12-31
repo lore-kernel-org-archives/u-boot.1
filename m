@@ -2,122 +2,121 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC12606A31F
-	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 01:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 088EC606A31F
+	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 01:46:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=g8S3BqAv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZXSpC/M
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ZeQhpdG1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kF2VFPtT
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 564E640669;
-	Fri,  1 Jan 2027 01:46:19 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id C315A40681;
+	Fri,  1 Jan 2027 01:46:21 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id uc6Ak7AeYEBe; Fri,  1 Jan 2027 01:46:17 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 9DAD24065B
+ id aRm0QfYgniqS; Fri,  1 Jan 2027 01:46:21 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 767CA4067A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798767977;
-	b=T0iLs6Envv0ra1PoJyBzNzvLvbeMDYcEwkoIFyjY+oIvoiwoWHB896PGfJcEgDQi7au4
-	 k8Fl8YTwVA3ERyfDT/C0K8etUS9/omFDCcceSX91rfsH9trx5vv3240iq4R0r+JgPiPCz
-	 Nm+k47wAZ8vh1bpPnXzch1rU0y6z4snp6tyLvtM9PKn+4luRlpPGB589tO8jT3VLO3J/d
-	 HKHAGiAuZUO0LxKRejVaiPdFaAxWpTWGAsdykbtRmN0vuO1ZNxgdhAA1SDUXfIaSrKNfP
-	 m7YXsMjeTTGZGQ5ooZIPgrPfqCBqpWB8EZLayvqp2DdU6PQdndcCzTznhuTW2cQ4aZA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798767981;
+	b=J3ulQMhWZBFuwSYku2ac+bTO93zC7lkPHQ/8tOdKZArf/psQwn35dFB3BoQAf8NB+5R+
+	 8oXNhw7ZwDgRR2Mup+FVYdd2BIQvQgY0vlP0dJZrpHvIjHKlBq97OGatAy+ae0jliFht7
+	 6zDThjLxuX+O7W4O4fgMwk51/uPbmZXhH33TzWUhHww6Ltc/ZM7AIQmtBH53bOpxbJ0U3
+	 gdglDZyZ/9dBCsS/8ITwpTfi0nvaat+euLSmUhelSYRDAZ9iobpeYSSY//GB9VMQaIDMM
+	 w/MCpAcYzHQMRXe9ogwe/5+06II6G3ymDFMMp96E9QmstFCjuBEazLmwFuzPRqpfWJw==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798767977;
+	c=relaxed/relaxed; t=1798767981;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:X-Mailman-Approved-At:X-BeenThere:
-	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=MEjpRJ4UMdWM7X0rsI/mX/FpNSZYtGap7Aa9ObHctUs=;
-	b=K4TI1RP16YHYEgaV+glam2at1dS4rNcCSuJQtnOGO7ipCo5OagpkRSBPTsgkpoDA2695
-	 zzVD1UdyWsm7NKJykGysGHCu+W6NKB/CHDVsOwjg80l9Sc9/tecaQzBRgjl5IjaYOetQC
-	 Ts+caxsT5/qIkLPwgcW0I+AK86xYB7xyogCl4OqwAsQHioqkWf9f1O7jMtT/dOR3/0oJZ
-	 r1lAgFfLU0o4rUqGEeHFv7/9cQPeEbjktX9kuTPTtWyv4the0+X1Y4I3t8A09keAj36Le
-	 0roruyEv2r3tMOpVKNfxxjVWqjEHg37uX9Dph/gwfv6KujIhAPO/bL7jxTva7vqTbUA==
+	 Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
+	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
+	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
+	bh=uOK4OGclq1Koyq8DHbp4fwOzBPUoRQuoiSgYRfQrPTM=;
+	b=sPAcgLXLbhKE6RRgcFUUO7iyVHLxNKF+hiOUUzXXnN+XD0XMsuXNmcSvIEMWa6lowybU
+	 VOEomFAMvTXiaCaNrJr8b+207t2ViE4f/ezaM59RAfkRkika9ggF+mimYmufOnAETCPNV
+	 aKCZ09va+UfRuF77jsYN0ZaTJNwduCFdmPZuIpZeKaFOppDdmyaR53XehKkbLoGuqtbHD
+	 Dgl8OjBQiF2hGnuRZA+5acF/0AIMS2zfjEl0WunKJaNc/mak2OHb5ALbzydsMoRwlPBFP
+	 PA0MhFy6OmR9T4Fju4l2px2Eb/1mHlQ32XE3Je5rbKTmqbfQvNUNIuQwvbFNu2bvQ3w==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798767977;
-	bh=MEjpRJ4UMdWM7X0rsI/mX/FpNSZYtGap7Aa9ObHctUs=;
-	h=From:Subject:Date:To:Cc:List-Id:List-Unsubscribe:List-Archive:
-	 List-Post:List-Help:List-Subscribe:Reply-To:From;
-	b=g8S3BqAvV2hLGPFTfkwSkgS2GU5lYKihQYurZB8wrBlKhtF7re279Oml94JPevsYF
-	 7hS9Igs6nk2S+Ne/og1tvjTFA75/ak1ygKMK+xxp+7llf0XJZVNImT5tMBOJyWpNJP
-	 S80Z/UdkArL+h1IRl95Bg2rj5tGHFyPqsweqjxjQT6tiSQ2adAV2tVvxPPRqteFKJ3
-	 916hEm4O9hlqtPVp/6IZE4Do5QvTE2mIXTpNLS+0iMsOO8utnC6OF44rGTk85jKTrc
-	 VrYQjaDyqVpSFu1wcYQyOidkPKVP/K6C4m0KH9J9lcXcw7YaMKmcvZTSsGiQ4Lzdwv
-	 f6c2BDvviHHUA==
+	d=lists.u-boot-project.org; s=default; t=1798767980;
+	bh=uOK4OGclq1Koyq8DHbp4fwOzBPUoRQuoiSgYRfQrPTM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Reply-To:From;
+	b=ZeQhpdG1QShT0OPGdlnV6ycmj0GnJRt6zskWP4svGCE03FM86YfWGIkxRYV9iqIlE
+	 3lm2/5H7QwhyGQ0Q9ZpodwoOyb18t1durkvNp89cNB4JpvrNYG5dAtqyg5h5ENlSMH
+	 Jsrj8uG4OWsU1RipnSQoL/9O4m3wFKK3Ntpm6RXRvB4w6/v7qt3dUYt1xKuNW+ySk0
+	 fXbs6m8xhTv996bJv9RWiGmuszmbVdlgSMiaDYCFkfkEdm9iCJVCQyTXIkyDdCxdY2
+	 MSUFFKemG+ZWGDQPPO1e9Xp9qTHc+F4YP9LRVILw/Fe43A6CqWUIl1LyL2tS3vkWf1
+	 iE6p42NK9Cm7A==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 9DAD24065B;
-	Fri,  1 Jan 2027 01:46:17 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 2252143
+	by smtp4.osuosl.org (Postfix) with ESMTP id 767CA4067A;
+	Fri,  1 Jan 2027 01:46:20 +0000 (UTC)
+Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
+ by lists1.osuosl.org (Postfix) with ESMTP id 56E3643
  for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:16 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 047094029F
+ by smtp3.osuosl.org (Postfix) with ESMTP id 51126605CE
  for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:16 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id eoQHUINv4Yao for <u-boot@lists.u-boot-project.org>;
+Received: from smtp3.osuosl.org ([127.0.0.1])
+ by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 6vv6bxkg1nM3 for <u-boot@lists.u-boot-project.org>;
  Thu, 31 Dec 2026 19:23:15 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 076AA4024C
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip=172.234.252.31
-Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
- helo=sea.source.kernel.org;
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 55657605C9
+Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+ smtp.remote-ip="2600:3c04:e001:324:0:1991:8:25"
+Received-SPF: Pass (mailfrom) identity=mailfrom;
+ client-ip=2600:3c04:e001:324:0:1991:8:25; helo=tor.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp2.osuosl.org; dkim=pass (2048-bit key,
+Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
  unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256
- header.s=k20260515 header.b=oZXSpC/M
-Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 076AA4024C
+ header.s=k20260515 header.b=kF2VFPtT
+Received: from tor.source.kernel.org (tor.source.kernel.org
+ [IPv6:2600:3c04:e001:324:0:1991:8:25])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 55657605C9
  for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id 7438142F70;
+ by tor.source.kernel.org (Postfix) with ESMTP id EE92160F30;
  Thu, 31 Dec 2026 19:23:12 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id C0C751F000C4;
- Thu, 31 Dec 2026 19:23:11 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 16AEE1F000CA;
+ Thu, 31 Dec 2026 19:23:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
  s=k20260515; t=1798744992;
- bh=MEjpRJ4UMdWM7X0rsI/mX/FpNSZYtGap7Aa9ObHctUs=;
- h=From:Subject:Date:To:Cc:Reply-To;
- b=oZXSpC/MJuQzGzYoU2ij25spMRSe7Fc6wbQofYPfbnLkfwW7Ojx7PxeOPDupmiJgY
- pev/YF5Ndac5iYl2/U//AYjFipOsiJ7zypqkwPqt9RRNhVSkzQvojlr66NtaIclNZV
- kPjuoUMmVcHfS7WY4Cn988fXyRk5j8t3yLwut3CWErBAF100PmM9YXhqeJkfqUBRQ1
- Tc6fKKhPgYl+qF/F/4Z8wetiZKjySRGodaBud0IPLpN5p2lR07gzPX4FQGY+pKrRxK
- 1xZ9AF7gLdmYXokCCaWd7RQi8gFEjRXlDnmlguMX+NSj5Wv4tlK1ddENnmWoAz57M/
- TFzdU7pSaZDiw==
+ bh=uOK4OGclq1Koyq8DHbp4fwOzBPUoRQuoiSgYRfQrPTM=;
+ h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+ b=kF2VFPtTMRwyIbUuTXVW/gkobT/u4U22cs8Ewgc5SAJKP/CpcXS36i4uslPUSqUdK
+ Opykp+LYc1cep6b/tMsFUk+8sFPY40CDcV04CXXQizmCD3aVBsJhhX1rEU5wB0cZtP
+ mIiyMRd/mzg3mvy9t8irdeHHb/5rh1zd7TtcJ4gEPPYU0j+7+czq2EZmCEC/Q+yNS9
+ XGFAFbwcxtVK2f054ZdpS2uOvUgH0k05uWCJRzMYRkuUWI1lpYsiC84RK/jpkv6+eM
+ xCZDgkarNs8aR0bLNM0v0nbWLR7dRl6RTKLWYXDGQF3VjuT+2PEbv5KPllYbk1hIh6
+ 3FNO18un/oVuw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id 5304554E78;
+ by lkml.kernel.org (Postfix) with ESMTP id 9F29754E87;
  Thu, 31 Dec 2026 19:23:11 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Subject: [PATCH v3 00/14] pinephone-pro-rk3399: enable display and USB gadget
-Date: Thu, 31 Dec 2026 20:23:05 +0100
-Message-Id: <20261231-b4-pinephone-pro-defconfig-v3-0-6695bcd44f80@protonmail.com>
+Date: Thu, 31 Dec 2026 20:23:06 +0100
+Subject: [PATCH v3 01/14] clk: rockchip: rk3399: add the clocks the DSI and
+ VOP paths need
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42NwQrCMBAFf6Xk7EqStkn15H+IhyZu7IpNSlKLI
- v13U70Igngc3mPmwRJGwsS2xYNFnChR8BnKVcFs1/oTAh0zM8mlElxwMBUM5HHogkcYYoAjOhu
- 8oxO4pmwVb3WtlWZZMER0dHvJ94c3p6s5ox0X4/LoKI0h3l/1SSy/v0KTAAF1XTUaGyvVBnd5H
- 4PvW7qsbejZUpvkp0/89EngoIw2WNbOIOov3zzPT+IaPn4rAQAA
-X-Change-ID: 20261010-b4-pinephone-pro-defconfig-f83a60a75767
+Message-Id: <20261231-b4-pinephone-pro-defconfig-v3-1-6695bcd44f80@protonmail.com>
+References: <20261231-b4-pinephone-pro-defconfig-v3-0-6695bcd44f80@protonmail.com>
+In-Reply-To: <20261231-b4-pinephone-pro-defconfig-v3-0-6695bcd44f80@protonmail.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Simon Glass <sjg@chromium.org>, 
  Philipp Tomsich <philipp.tomsich@vrull.eu>, 
@@ -130,16 +129,17 @@ Cc: Simon Glass <sjg@chromium.org>,
  David Heidelberg <david@ixit.cz>, Rudraksha Gupta <guptarud@gmail.com>, 
  Lukasz Majewski <lukma@nabladev.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798744990; l=3266;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798744990; l=4764;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=VVpOGVFnZTXBFstOJX+p6Uejep/KezNv77RtB0c0pgc=;
- b=5dXyeeUiGTRsihlbKVUcBdOT+eTA9CAMUapOmfe/+YvKldFBj6xy2oxHXfVCJ9SegR1eKxA8h
- V7fbgDISoFnD/7bXF+ok6kzokWSmTCtU1SrVJxeUOixEh2uGnspCjLN
+ bh=DWL+6Sb0UKHtaRyFNRn/U6dVyi+umy67me0dzhefWiA=;
+ b=1Xyv8Za/f93AljvTcIpACsok8efw/QFu5LVAui5X3g9lfeYoZ9NX2rMMXIRt8YmINsTwqLuT0
+ 08FVOFnNxqiDmZNmVRPfN8nUVW+GWVtJmg1FQd9U0Cx/oQTbYn6wkrY
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
  with auth_id=594
 X-Original-From: Petr Hodina <petr.hodina@protonmail.com>
+Content-Transfer-Encoding: 7bit
 X-Mailman-Approved-At: Fri, 01 Jan 2027 01:46:08 +0000
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
@@ -154,75 +154,170 @@ Reply-To: petr.hodina@protonmail.com
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the MIPI-DSI panel and the USB gadget stack on the Pinephone Pro,
-together with the buttons, DFU, mass storage and watchdog needed to drive
-it without a serial console. The DSI/VOP display code is based on Ondrej
-Jirman's tree and was tested on a Pinephone Pro. The volume keys depend on
-the "button: adc: implement get_code()" series.
+From: Petr Hodina <petr.hodina@protonmail.com>
 
-DFU targets the SPI NOR, so the firmware only needs to be flashed once
-with rkdeveloptool and can be updated over USB afterwards. The USB
-peripheral devicetree change is being sent to Linux first and is not part
-of this series.
+Handle SCLK_DPHY_PLL (fixed 24MHz), set_rate for ACLK_VOP0 and
+HCLK_VOP0. Add enable/disable for SCLK_DPHY_TX0_CFG and PCLK_VIO_GRF.
 
-Rudraksha Gupta please rebase your changes on the v3 and send for review
-the button debounce and enter the the MaskROM image.
+Implement set_parent for the VOP dclks, so that the assigned-clock-parents
+of the VOPs are applied instead of failing the probe: the dclk divider
+selects VPLL, CPLL or GPLL, and the dclk selects the divider or the
+fractional divider. The rate is still set by rk3399_vop_set_clk().
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
 ---
-Changes in v3:
-- Drop the USB peripheral devicetree patch, sent to Linux first
-https://lore.kernel.org/all/20261231-b4-pinephonepro-uboot-v1-1-7cee52710e32@protonmail.com/
-- Drop the VOP clock assignments devicetree patch
-- Group SCLK_DPHY_PLL with the other 24 MHz clocks, and implement the
-  parents of the VOP dclks instead of ignoring them
-- Split the defconfig update into one patch per feature, explain the
-  eDP, clk and pause changes
-- Add Quentin's Acked-by to the DFU patch
-- Link to v2: https://patch.msgid.link/20261011-b4-pinephone-pro-defconfig-v2-0-6b7be35fbee7@protonmail.com
+ drivers/clk/rockchip/clk_rk3399.c | 88 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 88 insertions(+)
 
-Changes in v2:
-- Add USB peripheral mode
-- Add the DSI/VOP display stack
-- Split into clk, DSI core, lane rate, dphy, display adapter and DTS
-- Update defconfig patch
-- Define DFU spinor target
-- Link to v1: https://patch.msgid.link/20261010-b4-pinephone-pro-defconfig-v1-1-55487e8c269e@protonmail.com
+diff --git a/drivers/clk/rockchip/clk_rk3399.c b/drivers/clk/rockchip/clk_rk3399.c
+index 6e87db18be0..640d91facb9 100644
+--- a/drivers/clk/rockchip/clk_rk3399.c
++++ b/drivers/clk/rockchip/clk_rk3399.c
+@@ -231,7 +231,10 @@ enum {
+ 	DCLK_VOP_DCLK_SEL_DIVOUT        = 0,
+ 	DCLK_VOP_PLL_SEL_SHIFT          = 8,
+ 	DCLK_VOP_PLL_SEL_MASK           = 3 << DCLK_VOP_PLL_SEL_SHIFT,
++	DCLK_VOP_DCLK_SEL_FRAC          = 1,
+ 	DCLK_VOP_PLL_SEL_VPLL           = 0,
++	DCLK_VOP_PLL_SEL_CPLL           = 1,
++	DCLK_VOP_PLL_SEL_GPLL           = 2,
+ 	DCLK_VOP_DIV_CON_MASK           = 0xff,
+ 	DCLK_VOP_DIV_CON_SHIFT          = 0,
+ 
+@@ -977,6 +980,7 @@ static ulong rk3399_clk_get_rate(struct clk *clk)
+ 	case SCLK_UART3:
+ 	case SCLK_USB3OTG0_REF:
+ 	case SCLK_USB3OTG1_REF:
++	case SCLK_DPHY_PLL:
+ 		return OSC_HZ;
+ 	case PCLK_HDMI_CTRL:
+ 		break;
+@@ -1064,6 +1068,8 @@ static ulong rk3399_clk_set_rate(struct clk *clk, ulong rate)
+ 	case DCLK_VOP1:
+ 		ret = rk3399_vop_set_clk(priv->cru, clk->id, rate);
+ 		break;
++	case ACLK_VOP0:
++	case HCLK_VOP0:
+ 	case ACLK_VOP1:
+ 	case HCLK_VOP1:
+ 	case HCLK_SD:
+@@ -1160,6 +1166,71 @@ static int __maybe_unused rk3399_pciephy_set_parent(struct clk *clk,
+ 	return -EINVAL;
+ }
+ 
++/*
++ * The dclk of a VOP comes from a divider, fed by VPLL, CPLL or GPLL, or from
++ * a fractional divider. This only selects the parents, the rate is set by
++ * rk3399_vop_set_clk().
++ */
++static int __maybe_unused rk3399_vop_set_parent(struct clk *clk,
++						struct clk *parent)
++{
++	struct rk3399_clk_priv *priv = dev_get_priv(clk->dev);
++	void *reg;
++	ulong div_id, frac_id;
++	u32 sel;
++
++	if (parent->dev != clk->dev)
++		return -EINVAL;
++
++	switch (clk->id) {
++	case DCLK_VOP0_DIV:
++	case DCLK_VOP0:
++		reg = &priv->cru->clksel_con[49];
++		div_id = DCLK_VOP0_DIV;
++		frac_id = DCLK_VOP0_FRAC;
++		break;
++	case DCLK_VOP1_DIV:
++	case DCLK_VOP1:
++		reg = &priv->cru->clksel_con[50];
++		div_id = DCLK_VOP1_DIV;
++		frac_id = DCLK_VOP1_FRAC;
++		break;
++	default:
++		return -ENOENT;
++	}
++
++	if (clk->id == div_id) {
++		switch (parent->id) {
++		case PLL_VPLL:
++			sel = DCLK_VOP_PLL_SEL_VPLL;
++			break;
++		case PLL_CPLL:
++			sel = DCLK_VOP_PLL_SEL_CPLL;
++			break;
++		case PLL_GPLL:
++			sel = DCLK_VOP_PLL_SEL_GPLL;
++			break;
++		default:
++			return -EINVAL;
++		}
++		rk_clrsetreg(reg, DCLK_VOP_PLL_SEL_MASK,
++			     sel << DCLK_VOP_PLL_SEL_SHIFT);
++		return 0;
++	}
++
++	if (parent->id == div_id)
++		sel = DCLK_VOP_DCLK_SEL_DIVOUT;
++	else if (parent->id == frac_id)
++		sel = DCLK_VOP_DCLK_SEL_FRAC;
++	else
++		return -EINVAL;
++
++	rk_clrsetreg(reg, DCLK_VOP_DCLK_SEL_MASK,
++		     sel << DCLK_VOP_DCLK_SEL_SHIFT);
++
++	return 0;
++}
++
+ static int __maybe_unused rk3399_clk_set_parent(struct clk *clk,
+ 						struct clk *parent)
+ {
+@@ -1168,6 +1239,11 @@ static int __maybe_unused rk3399_clk_set_parent(struct clk *clk,
+ 		return rk3399_gmac_set_parent(clk, parent);
+ 	case SCLK_PCIEPHY_REF:
+ 		return rk3399_pciephy_set_parent(clk, parent);
++	case DCLK_VOP1_DIV:
++	case DCLK_VOP0_DIV:
++	case DCLK_VOP1:
++	case DCLK_VOP0:
++		return rk3399_vop_set_parent(clk, parent);
+ 	}
+ 
+ 	debug("%s: unsupported clk %ld\n", __func__, clk->id);
+@@ -1261,6 +1337,12 @@ static int rk3399_clk_enable(struct clk *clk)
+ 		if (readl(&priv->cru->clksel_con[18]) & BIT(10))
+ 			rk_clrreg(&priv->cru->clkgate_con[12], BIT(6));
+ 		break;
++	case SCLK_DPHY_TX0_CFG:
++		rk_clrreg(&priv->cru->clkgate_con[21], BIT(1));
++		break;
++	case PCLK_VIO_GRF:
++		rk_clrreg(&priv->cru->clkgate_con[29], BIT(12));
++		break;
+ 	default:
+ 		debug("%s: unsupported clk %ld\n", __func__, clk->id);
+ 		return -ENOENT;
+@@ -1356,6 +1438,12 @@ static int rk3399_clk_disable(struct clk *clk)
+ 		if (readl(&priv->cru->clksel_con[18]) & BIT(10))
+ 			rk_setreg(&priv->cru->clkgate_con[12], BIT(6));
+ 		break;
++	case SCLK_DPHY_TX0_CFG:
++		rk_setreg(&priv->cru->clkgate_con[21], BIT(1));
++		break;
++	case PCLK_VIO_GRF:
++		rk_setreg(&priv->cru->clkgate_con[29], BIT(12));
++		break;
+ 	default:
+ 		debug("%s: unsupported clk %ld\n", __func__, clk->id);
+ 		return -ENOENT;
 
----
-Petr Hodina (14):
-      clk: rockchip: rk3399: add the clocks the DSI and VOP paths need
-      video: dw_mipi_dsi: sync LP command and clock lane handling with Linux
-      video: rockchip: dw_mipi_dsi: account for burst mode in the lane rate
-      video: rockchip: dw_mipi_dsi: tolerate -ENOENT for the optional dphy
-      video: rockchip: dw_mipi_dsi: add a UCLASS_DISPLAY adapter for rk_vop
-      configs: pinephone-pro-rk3399: enable the MIPI DSI display output
-      configs: pinephone-pro-rk3399: drop the eDP display driver
-      configs: pinephone-pro-rk3399: enable the ADC volume keys
-      configs: pinephone-pro-rk3399: enable the watchdog
-      configs: pinephone-pro-rk3399: enable the USB gadget and DFU
-      configs: pinephone-pro-rk3399: enable USB mass storage
-      configs: pinephone-pro-rk3399: enable the clk command
-      configs: pinephone-pro-rk3399: enable the pause command
-      configs: pinephone-pro-rk3399: add a DFU alt setting for the SPI NOR
-
- configs/pinephone-pro-rk3399_defconfig        | 17 ++++-
- drivers/clk/rockchip/clk_rk3399.c             | 88 ++++++++++++++++++++++++
- drivers/video/dw_mipi_dsi.c                   | 33 ++++++---
- drivers/video/rockchip/dw_mipi_dsi_rockchip.c | 96 ++++++++++++++++++++++-----
- include/configs/pinephone-pro-rk3399.h        |  3 +-
- 5 files changed, 210 insertions(+), 27 deletions(-)
----
-base-commit: 673981ba9307e7b48ff1ee7882535c1cc86cf49a
-change-id: 20261010-b4-pinephone-pro-defconfig-f83a60a75767
-
-Best regards,
---  
-Petr Hodina <petr.hodina@protonmail.com>
+-- 
+2.56.1
 
 
