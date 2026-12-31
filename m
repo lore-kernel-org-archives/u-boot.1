@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38686606A31F
-	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 01:46:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54573606A31F
+	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 01:46:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=Zo+ZDNXd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MN6K8aoK
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=vwtYn0yY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NWDtQwaQ
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 156B9406C7;
-	Fri,  1 Jan 2027 01:46:38 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 320B8406DB;
+	Fri,  1 Jan 2027 01:46:40 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id FgYaoTaNgSPv; Fri,  1 Jan 2027 01:46:37 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 3DE96406DB
+ id dPMSeHV_BsXi; Fri,  1 Jan 2027 01:46:39 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org DD75F406E2
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798767997;
-	b=PwA7ok0Vldjd46zurcSkRaN9M2RUI5B5NNJtPj2Z2umEC4vpTGiuAIis8KQ+4UUS9YWN
-	 h9S0ADCPdjtiqKa72NvPz9e5iQ+I80i9sAcdylccNbLvmU3THtywxnD4u/KTB8xAK2KeL
-	 mlaYR7QUA/QlCqb+pGnrIG+b5pJESCbr75mUtZVW0c8pyapmgVa6tE7PSfWMmy8MdS/6B
-	 rTj8MNDZ++1F+6Uh+C3KO81EdcdC2lhGjmHvQu3WiljhcTxeGq/6zNF0bu/ImbeYX5Ucg
-	 GLuICRbHQ7N65Nahc1Mh2968AM9c8GbBy97NQTG8+GvZpHfB17w5NBRVucHGk1f8Glg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798767999;
+	b=TwZpQo6LkhGgwk6ND8FbcPvWnubNqO9U3aurGAcOxRXvo1h5glRx6imTUAbzLzrJnO3E
+	 hiOvs00BBIk40Tz62b3omFx5eMVV8LIkeP1JO0sz2gOckRBwtT1Nvv1xgAfQNRaVy996w
+	 Kz/1Ie9fMzU4RrsYXmp7r+IskFL66C3ggI7cgq4Sr2TXvOSOjON9b+bcUb1wdGJwby+Nj
+	 mPyk4+3pDV23zYL5HltX8YKrVFZwj4tDBaNZOjSSV1ufRtWEDOh07EQka/c8aQNev/Kin
+	 CNbVb52nT35qhghF32iMfrq77RMVgk59hr8mYtR9Gw0BtYCGJYDXf7a4gPVKj/gOQdA==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798767997;
+	c=relaxed/relaxed; t=1798767999;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -33,87 +33,87 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 X-Original-From:Content-Transfer-Encoding:X-Mailman-Approved-At:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Reply-To:Errors-To;
-	bh=mvW6JqrIfuKQxhKJQB5oyrfGaA0VULRhkby2kILEKM4=;
-	b=aRgakJkOc88pWE9Apo39bHtN7yAk52IccP+4Az79lOmdFKru7uJFDyHqIM3sUNQsudY/
-	 3p5hKkJ2GVuPJ48HNVFLuIKHhLTTG9Udn/7oZwLX9WczMRWY/8cwNeLzAiQ0257FX8nEl
-	 M1WafkknBvtGP8mZU//vDxCC6GRysZpxdJ0IibUoR6aqgGhZkOHSPuHwIEHHVezBMRwHL
-	 XF/V9AIAE711hNUiFFkdSVfvYoVS001Uqi7ZGsCbC+byDGe3GW/BCFfQsqBs+mD70AoVk
-	 WYMlxuofZ5UCZEzUF2g+0Vo4MbvhL9NqR4HWLelMxpIecn5Qi11jMAjnaHATWBqjRdA==
+	bh=25n5qoMZgvLOkuqU1E375trtNak5Gw8rniJQhcMRaB0=;
+	b=IgLOtP7TWV/nhRvEhIpbpQqQBye/eqe/DnmnOg9p76t3ilcAedtyeSFWGr+coVTcTNck
+	 9hdJBeBbdVwAhfb/fittiKvxwvNWlJ/QGY7j9iaXER+YmGKs9f7UhrJLlBFPlPFivXv9p
+	 Pno/TYYc90Oe/r0xkQoDvkfFb3GrJfKtIZAYPm14rd4GArGcPtQN8I1cAWGNWhgx1sLZ3
+	 EmqDraUKyLYyJc/DdZpSVNJvavnrultTTzwsp4dJGS0rmaOZ6NqNmrerIIddGYDRYTifd
+	 gniUBqfO0Hves1yPIVFj+qN8w3DUW5XFpiGW5znfz+0BzsoA7ga8/hAVgwyUPLuNv+Q==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798767997;
-	bh=mvW6JqrIfuKQxhKJQB5oyrfGaA0VULRhkby2kILEKM4=;
+	d=lists.u-boot-project.org; s=default; t=1798767999;
+	bh=25n5qoMZgvLOkuqU1E375trtNak5Gw8rniJQhcMRaB0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 Reply-To:From;
-	b=Zo+ZDNXdpY2BdDUlJK4Y0qjb0Xg2KYGsH8XMEd2w/CbZZEAs3n3WE0pYubWxoyTrz
-	 gLTi24rz8cBBypPPnwCoKZ5dWYPKfZcW7VGBY8WPZb35FkPQQgfpSbbsPoda3GyZB3
-	 OYKwhFRNLt8TsJ/zKap3VKZXj2feSPdvDldbUhfA3ohAvghPpQD8O6sjMMZV0oOQRj
-	 X30HdmEWg0j3alqzOCRmO1K5YsiSfBZ2kZ1V/9ksl9MFjtLo0CY2i0XuiURkIkn38i
-	 zaHY/kSzynRpRUZDLmEBqz2obNWbrBkg6/cHfWluVnBwR+E2h3OJlzkoxExHBbL6PE
-	 cjfnv7/Dfqlvg==
+	b=vwtYn0yYJ+nEnT/8JzV+hOJoQzScafezwMIz2xXR3l73si10ELuZWqv3CkTImRpTy
+	 ieAY7J7pMd8E07LxPcfbg+W6sR29DhH+tdZIOR3yaEWUOcdLDaNaApk0vsENH/Th54
+	 jBRZY2FKsGfsXFhbTnzASatoSnqAiujFpfQZN7E+2EQzo+dPqqzAeq/uTNiO5SnCoy
+	 DDfQ9ZUADg5gh5MGkob0O1Mrcck4XHSPD+jJz4DF3kWDmxtHXgCJCs3vPrxSZqFGoH
+	 t26gHt31jDlpRPNM62jpyh2azC45srI09tmVx/vfO/ftRHZhQdP8OMCLBSNrTW4zEg
+	 QIcTBVsjurV2w==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 3DE96406DB;
-	Fri,  1 Jan 2027 01:46:37 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id 849ACF21
+	by smtp4.osuosl.org (Postfix) with ESMTP id DD75F406E2;
+	Fri,  1 Jan 2027 01:46:38 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id D026143
  for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:17 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id 6A6C060757
+ by smtp1.osuosl.org (Postfix) with ESMTP id C1EF880899
  for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:17 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 3xXea0ePvO8j for <u-boot@lists.u-boot-project.org>;
- Thu, 31 Dec 2026 19:23:16 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org A8952605CE
-Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id r17EzczPPwF4 for <u-boot@lists.u-boot-project.org>;
+ Thu, 31 Dec 2026 19:23:17 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 27F0380BB5
+Authentication-Results: smtp1.osuosl.org; arc=pass header.oldest-pass=0
  smtp.remote-ip=172.234.252.31
 Received-SPF: Pass (mailfrom) identity=mailfrom; client-ip=172.234.252.31;
  helo=sea.source.kernel.org;
  envelope-from=devnull+petr.hodina.protonmail.com@kernel.org;
  receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=quarantine dis=none)
+Authentication-Results: smtp1.osuosl.org; dmarc=pass (p=quarantine dis=none)
  header.from=kernel.org
-Authentication-Results: smtp3.osuosl.org;
+Authentication-Results: smtp1.osuosl.org;
  dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org
- header.a=rsa-sha256 header.s=k20260515 header.b=MN6K8aoK
+ header.a=rsa-sha256 header.s=k20260515 header.b=NWDtQwaQ
 Received: from sea.source.kernel.org (sea.source.kernel.org [172.234.252.31])
- by smtp3.osuosl.org (Postfix) with ESMTPS id A8952605CE
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:16 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 27F0380BB5
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 19:23:14 +0000 (UTC)
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
- by sea.source.kernel.org (Postfix) with ESMTP id E44D341185;
- Thu, 31 Dec 2026 19:23:15 +0000 (UTC)
+ by sea.source.kernel.org (Postfix) with ESMTP id CD7EC40A30;
+ Thu, 31 Dec 2026 19:23:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
  (using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
  key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
  (No client certificate requested)
- by smtp.kernel.org (Postfix) with ESMTPS id 5E1911F000D1;
- Thu, 31 Dec 2026 19:23:15 +0000 (UTC)
+ by smtp.kernel.org (Postfix) with ESMTPS id 2129B1F000CA;
+ Thu, 31 Dec 2026 19:23:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
- s=k20260515; t=1798744995;
- bh=mvW6JqrIfuKQxhKJQB5oyrfGaA0VULRhkby2kILEKM4=;
+ s=k20260515; t=1798744993;
+ bh=25n5qoMZgvLOkuqU1E375trtNak5Gw8rniJQhcMRaB0=;
  h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
- b=MN6K8aoKj1KIfaeb7sh+nQVtlvQppOneBypXvMw99OA359sgkXVq1V4mkj1i3V25z
- cqnd32RWpK41OtJFC2AX3JivWbgD2+4zpk/DI4BE6nwhmSqzFKLHgVlRXi9kHIntqb
- iMuS9NrKA4XckYLIcvwpdkBazzJ5RC2GDJVMrLrXR4RtkDvlBVFRAEyCTUfN3gDqwk
- OP5CxOPkPlN5YcFjiN9jH2DFThba5eQUTNAx4XsiFDXVb2pl2t/6L3TinqCPa5Fr2S
- HBQf+Cd18HlN0SwUjdv39631/cMejM07USROu/C3BK32cTD1lXOF6JEUloQDXmLWiD
- fXvkNuGJMB+kw==
+ b=NWDtQwaQpU+gjbbythZ4pYfGg3xb62uP/MKxRYnDetZG+Q5ZcnMPdQ4vI8PHdUQYj
+ 9gSYxB1+JZnmEA5kTi3fSeiTXiIB9ErQqL+T3HNexNZOQS45JwOClTozMggRLdb9X5
+ N52j9GO8TRV5eCYx0jlDnGNps3csuKcC3IhgIoTObrxfuXrTm9vD2Usp16y/FUFldc
+ PW6+7y0nb2niFUN1WS82ici9OSZukxwC4IGzXpcWeh6wxJp9amRb7pe2fA1/LX89Fs
+ ZXi3Le/VmDGCvSth8CokwYhUOGCOwZ6JvcyzvDYamXHokf6K1rukrpBk8JOrDyTUzH
+ nx7FkNNVHA3YA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
- by lkml.kernel.org (Postfix) with ESMTP id E680C54EB1;
- Thu, 31 Dec 2026 19:23:14 +0000 (UTC)
+ by lkml.kernel.org (Postfix) with ESMTP id A926E54E96;
+ Thu, 31 Dec 2026 19:23:12 +0000 (UTC)
 From: Petr Hodina via B4 Relay <devnull+petr.hodina.protonmail.com@kernel.org>
-Date: Thu, 31 Dec 2026 20:23:19 +0100
-Subject: [PATCH v3 14/14] configs: pinephone-pro-rk3399: add a DFU alt
- setting for the SPI NOR
+Date: Thu, 31 Dec 2026 20:23:10 +0100
+Subject: [PATCH v3 05/14] video: rockchip: dw_mipi_dsi: add a
+ UCLASS_DISPLAY adapter for rk_vop
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261231-b4-pinephone-pro-defconfig-v3-14-6695bcd44f80@protonmail.com>
+Message-Id: <20261231-b4-pinephone-pro-defconfig-v3-5-6695bcd44f80@protonmail.com>
 References: <20261231-b4-pinephone-pro-defconfig-v3-0-6695bcd44f80@protonmail.com>
 In-Reply-To: <20261231-b4-pinephone-pro-defconfig-v3-0-6695bcd44f80@protonmail.com>
 To: u-boot@lists.u-boot-project.org
@@ -128,11 +128,11 @@ Cc: Simon Glass <sjg@chromium.org>,
  David Heidelberg <david@ixit.cz>, Rudraksha Gupta <guptarud@gmail.com>, 
  Lukasz Majewski <lukma@nabladev.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798744990; l=1056;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798744990; l=3146;
  i=petr.hodina@protonmail.com; s=20260107; h=from:subject:message-id;
- bh=kXDZI1uU8Leym3B3a2Vx+m7gvMve3IsqrMTsceYRopA=;
- b=kxxQJ+cvlIfGxCLmKHU3E1XViaYUeNhvb78cb4dOLzrkoaBvWdBigujOadJn1g/o7BahIntlA
- B1WMJWmTXXRB55qwFUJS5ObkRjY6jBB7ubRHSCCDOCHDw6bHc7CuA4/
+ bh=SInD2z2HwPFdGtPmeA6zOg/UW9O1NoYHS5kEejfTviY=;
+ b=IKZjU9XaRjjiAYRV5YuQIYoV636MYmXcQjChw9+hAknlQQZik2xhSiBXlSX/sEhu/LBPr4KgV
+ A457JZSce+ACDSV9+Q+8+2DN/VF8behRPAIUzvA8IquM0DJUf/EUwNS
 X-Developer-Key: i=petr.hodina@protonmail.com; a=ed25519;
  pk=3QaVc6AaAu1IsyyH86+LIOOFhD7kCws8Xhe+wwyE7Bg=
 X-Endpoint-Received: by B4 Relay for petr.hodina@protonmail.com/20260107
@@ -160,33 +160,106 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Petr Hodina <petr.hodina@protonmail.com>
 
-Define dfu_alt_info with a single entry that maps the whole 16 MiB
-SPI NOR on bus 1, chip select 0 to "u-boot-spi". With this
-"dfu 0" from the U-Boot prompt exposes it, so u-boot-rockchip-spi.bin
-can be flashed over USB without going through maskrom:
-
-  dfu-util -a u-boot-spi -D u-boot-rockchip-spi.bin
+rk_vop.c only looks for its encoder in UCLASS_DISPLAY and knows
+nothing about UCLASS_VIDEO_BRIDGE. Bind a thin display device on the
+DSI node that forwards read_timing to the panel and enable to the
+bridge. Enable goes through video_bridge_set_backlight() so that
+dsi_host_enable() also runs and the controller leaves command mode.
 
 Signed-off-by: Petr Hodina <petr.hodina@protonmail.com>
-Acked-by: Quentin Schulz <quentin.schulz@cherry.de>
 ---
- include/configs/pinephone-pro-rk3399.h | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/video/rockchip/dw_mipi_dsi_rockchip.c | 67 +++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
 
-diff --git a/include/configs/pinephone-pro-rk3399.h b/include/configs/pinephone-pro-rk3399.h
-index 9cd44473439..9e5d3800347 100644
---- a/include/configs/pinephone-pro-rk3399.h
-+++ b/include/configs/pinephone-pro-rk3399.h
-@@ -10,7 +10,8 @@
- #define ROCKCHIP_DEVICE_SETTINGS \
- 		"stdin=serial,usbkbd\0" \
- 		"stdout=serial,vidconsole\0" \
--		"stderr=serial,vidconsole\0"
-+		"stderr=serial,vidconsole\0" \
-+		"dfu_alt_info=sf 1:0=u-boot-spi raw 0x0 0x1000000\0"
+diff --git a/drivers/video/rockchip/dw_mipi_dsi_rockchip.c b/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
+index 49835587aaf..9d0dda86726 100644
+--- a/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
++++ b/drivers/video/rockchip/dw_mipi_dsi_rockchip.c
+@@ -10,6 +10,7 @@
+ #define LOG_CATEGORY UCLASS_VIDEO_BRIDGE
  
- #include <configs/rk3399_common.h>
+ #include <clk.h>
++#include <display.h>
+ #include <dm.h>
+ #include <div64.h>
+ #include <dsi_host.h>
+@@ -798,6 +799,18 @@ static int dw_mipi_dsi_rockchip_bind(struct udevice *dev)
+ 		return ret;
+ 	}
  
++	/*
++	 * Bind a thin UCLASS_DISPLAY adapter at the same node so legacy
++	 * rk_vop.c can drive this bridge without either side needing to
++	 * know about the other's op table.
++	 */
++	ret = device_bind_driver_to_node(dev, "dw-mipi-dsi-rockchip-display",
++					 "display", dev_ofnode(dev), NULL);
++	if (ret) {
++		dev_err(dev, "failed to bind display shim to node\n");
++		return ret;
++	}
++
+ 	return dm_scan_fdt_dev(dev);
+ }
+ 
+@@ -997,3 +1010,57 @@ U_BOOT_DRIVER(dw_mipi_dsi_rockchip) = {
+ 	.ops			= &dw_mipi_dsi_rockchip_ops,
+ 	.priv_auto		= sizeof(struct dw_rockchip_dsi_priv),
+ };
++
++/*
++ * Forwards the two ops rk_vop.c actually calls (read_timing, enable) onto
++ * the real UCLASS_VIDEO_BRIDGE bridge and its UCLASS_PANEL child, which is
++ * where this hardware's own panel.c-based driver (e.g. himax-hx8394.c)
++ * already does the real work
++ */
++static int dw_mipi_dsi_rockchip_display_read_timing(struct udevice *dev,
++						    struct display_timing *timing)
++{
++	struct udevice *panel;
++	int ret;
++
++	ret = uclass_first_device_err(UCLASS_PANEL, &panel);
++	if (ret)
++		return ret;
++
++	ret = panel_get_display_timing(panel, timing);
++	if (ret)
++		ret = ofnode_decode_display_timing(dev_ofnode(panel), 0, timing);
++
++	return ret;
++}
++
++static int dw_mipi_dsi_rockchip_display_enable(struct udevice *dev,
++					       int panel_bpp,
++					       const struct display_timing *timing)
++{
++	struct udevice *bridge;
++	int ret;
++
++	ret = uclass_first_device_err(UCLASS_VIDEO_BRIDGE, &bridge);
++	if (ret)
++		return ret;
++
++	ret = video_bridge_attach(bridge);
++	if (ret)
++		return ret;
++
++	ret = video_bridge_set_backlight(bridge, 100);
++
++	return ret;
++}
++
++static const struct dm_display_ops dw_mipi_dsi_rockchip_display_ops = {
++	.read_timing	= dw_mipi_dsi_rockchip_display_read_timing,
++	.enable		= dw_mipi_dsi_rockchip_display_enable,
++};
++
++U_BOOT_DRIVER(dw_mipi_dsi_rockchip_display) = {
++	.name			= "dw-mipi-dsi-rockchip-display",
++	.id			= UCLASS_DISPLAY,
++	.ops			= &dw_mipi_dsi_rockchip_display_ops,
++};
 
 -- 
 2.56.1
