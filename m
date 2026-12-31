@@ -2,153 +2,141 @@ Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE7D2606A31F
-	for <u-boot@archiver.kernel.org>; Thu, 31 Dec 2026 16:19:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6158606A683
+	for <u-boot@archiver.kernel.org>; Thu, 31 Dec 2026 17:29:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=OPHTj5Oj;
-	dkim=pass (2048-bit key, unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=vDUPAAZK
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=fgrjsasj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQwB624f
 Received: from localhost (localhost [127.0.0.1])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 9689E6071F;
-	Thu, 31 Dec 2026 16:19:01 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id 3C87E60726;
+	Thu, 31 Dec 2026 17:29:37 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id L2bwEt3gP_kb; Thu, 31 Dec 2026 16:19:00 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 93EA8606EC
+ id xXVYqP_kCr5n; Thu, 31 Dec 2026 17:29:36 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org DA62A6064F
 Authentication-Results: smtp3.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798733940;
-	b=Bc1LCchV5lXHrRecj72cdppGid8ZUG+xLBaR3eK1FY3nQtzlZMJrAMc8j53KuRHDMd0c
-	 jnO47E47BQN43fKZHBzud9Taj29d/6lMj3wO/HG3/6XUlDTJaPv8lh/v/ye1sjU7c8kon
-	 emK1s52btdSOU4+AzV3ZQcLM1Bba9r769uyNak9xcMQqaDuP+PfNjBQtmAAqQf3gaACdu
-	 48IdB/5zzHIazE0c+AA14sUMdnt3sQDgA0GNCqzRnpmG88niO+K9YRZck/qRoxVgK8ZJr
-	 Tus5ahM69FYDMR5TAOOP5SwyGJt0j4TIN8HULswL0PV9hZ3F0lTiKGhyr7EM1Z+Z5gA==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798738176;
+	b=LyThfntBIFtGrvJCLWp15habPxIXTt2DGWTTOuywqnNacYK0W8VrfB6oWXq9kYZUklCl
+	 0uJiwDMe+HUt+wih81aKaJ1Rg34LCLEcQ0Vp4cWz8GNMBQ6jtxn5LsEp6AUOC55zHQ7Jy
+	 hYD7sgsFdMs1AxqrWh35N5EWikZ7hYpR6wPR7RadweueK0H+5k9ZHSWqjFjymEbE4Jwjn
+	 AGt08Oz9CDFn0PWTLuTnHmj5HRYazLDjIa6TBIjCW0BJ2bNVpW7HlK5TYbqxr/jyiDX/6
+	 lYjD3wbFy11t73XUVRnTB9cF9wipd/45jfxhX93dn415I4aGWcp9VX4Ryqams+W4Q1Q==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798733940;
+	c=relaxed/relaxed; t=1798738176;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:
-	 Precedence:List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=LEmfQxsN5ua3+haLlcUyHK9kZkG55BnXun9TutS+LxE=;
-	b=HSJD60h2vlroOiuumLJ6DisaXCQ7MtOTN0ih2W29jOA/zIIX95r77c5OBlkMCLaQ8Gek
-	 ByrG03ew51d8pvx8IAZGdlHnemk8UNQI9/8A4dqHdg/AjLqKXT4sp2ydml8z9cQn0LY8m
-	 r9bmR9rXzRFwsRMwStuQ+50XqjhjPbxV49R0IMjMTX3jAYCPDNzAv0b98aPLkHt15n+ln
-	 B5qnBapbAS4MHOR4fHfS9iMFgXogyn7SyEDBGvLDlXV1BuWVik8vtNwPPgykdt4xXHFf6
-	 UFsdgcbkF9cz+fl5Gwk+IlaMdia56ZSm6km6tLmn7hqIZhk7Cekv5VKYqfZBOGGu4iA==
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:X-BeenThere:
+	 X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:List-Archive:
+	 List-Post:List-Help:List-Subscribe:Errors-To;
+	bh=Erhdw7L5md+WQ8EkP+PotodpRpbvlKsQd/zDE5BpgQg=;
+	b=UTrlsWLD/Z+YWLaNHvkBDkxtLUY/t0R3xDxlzK8Gx+YPw4T3m8WJbNFPeQNq/yUZMyI8
+	 Is4AjpajpfWsUTd5qXDHzp4UoWC3za9R2Kzc1pTrTlaH9zPcCs8LSbM8+mnuFmwgijpId
+	 QY4sFXrHEP2lETkAiGja2qN9+9PWtq1jB3YfOdZOtBwREEXmuqrpreQHgoZdFXjQ9BX07
+	 IP39u/XpGCr4D+zY9sPF3n+OoaAB+BU0ScTr9BnrPlnxUb3Ct9Bsp3d6wWysuIQxO2p+u
+	 V2KJPzM9WiexsDHKf5M8B0H7xZOSJ93gJpzuafu8/0WODm9sU1c+P3SCEiHtKQbO+mQ==
 ARC-Authentication-Results: i=1; smtp3.osuosl.org; 
-	dmarc=pass header.from=sartura.hr;
-	dkim=pass header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256 header.s=sartura header.b=vDUPAAZK;
+	dmarc=pass header.from=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qQwB624f;
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798733940;
-	bh=LEmfQxsN5ua3+haLlcUyHK9kZkG55BnXun9TutS+LxE=;
+	d=lists.u-boot-project.org; s=default; t=1798738176;
+	bh=Erhdw7L5md+WQ8EkP+PotodpRpbvlKsQd/zDE5BpgQg=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=OPHTj5Ojq9C9RDUqSulEeTLx/PvXclruxvYf4N02Z2hpPS9YZGc61Ik7ydAchBS7/
-	 7sgjHuPapx8v5Dp0ENK5mdMFgllpjQZsfVk8ddebF2ojt5xMO1xFTyrZeKn3sRQMks
-	 prpc/kRbHKZJjrN+SQFRD0JNqlrAxya7CJJm29ip+HKwh9SZnLQxytQpoU4gK/unYI
-	 cPCl3r5YW7/9po7zob94sorpMSwKqdM9R+W3GLAgl2ClETJjkfzFP+JtNDl2xNq7C2
-	 jvwOhkRy1UV+orbyLHK2dVslXV51nx/UOmp2XqEMQ/UH0ZCmFX7Zm4e4VUuhb+Dr+6
-	 bwppLkNWvdKkw==
+	b=fgrjsasjjYDfIVMft3AjCUl8NBuFlA0DtdANlXNz6QajASuJXfEgKzKy0V7oZMlFj
+	 kwyn/h4VGPileWehOgWDbTy9xghCya2EE5/27opa/1Gq5h6NZT2MpQ++H1ACGIS/yU
+	 C7fBYN5R9E42Ql4O6ok6D0NWTPzRA5CCbpN9hkxS4phMl7bWoNGFg43wkYDwf47pDU
+	 PPsYMIEGIbwPHTrNBRCcw6gONp5YAm5OALGG35BdqrNnMQdg1A66VJL4hrNK4SnLNi
+	 ou0MF35nm1kIYkR8JH+MSwtsWMgFrF0WGw/6fLCWEIkpqlv9q5aSIHnv/Sc+OhR9IG
+	 1avn/CPsPO6zQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp3.osuosl.org (Postfix) with ESMTP id 93EA8606EC;
-	Thu, 31 Dec 2026 16:19:00 +0000 (UTC)
+	by smtp3.osuosl.org (Postfix) with ESMTP id DA62A6064F;
+	Thu, 31 Dec 2026 17:29:35 +0000 (UTC)
 Received: from smtp3.osuosl.org (smtp3.osuosl.org [140.211.166.136])
- by lists1.osuosl.org (Postfix) with ESMTP id BDDDC448
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 16:18:59 +0000 (UTC)
+ by lists1.osuosl.org (Postfix) with ESMTP id AD734106
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 17:29:34 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id AFC83606EC
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 16:18:59 +0000 (UTC)
+ by smtp3.osuosl.org (Postfix) with ESMTP id 933B76064F
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 17:29:34 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp3.osuosl.org ([127.0.0.1])
  by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id h9tIL3guqQlk for <u-boot@lists.u-boot-project.org>;
- Thu, 31 Dec 2026 16:18:58 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 62D866061F
+ id Ov0l7PgWIWxK for <u-boot@lists.u-boot-project.org>;
+ Thu, 31 Dec 2026 17:29:34 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org 7292A605CA
 Authentication-Results: smtp3.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2a00:1450:4864:20::634"
+ smtp.remote-ip="2a00:1450:4864:20::62b"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::634; helo=mail-ej1-x634.google.com;
- envelope-from=robert.marko@sartura.hr; receiver=<UNKNOWN> 
+ client-ip=2a00:1450:4864:20::62b; helo=mail-ej1-x62b.google.com;
+ envelope-from=massimo.pegorer@gmail.com; receiver=<UNKNOWN> 
 Authentication-Results: smtp3.osuosl.org;
- dmarc=pass (p=reject dis=none) header.from=sartura.hr
-Authentication-Results: smtp3.osuosl.org; dkim=pass (2048-bit key,
- unprotected) header.d=sartura.hr header.i=@sartura.hr header.a=rsa-sha256
- header.s=sartura header.b=vDUPAAZK
-Received: from mail-ej1-x634.google.com (mail-ej1-x634.google.com
- [IPv6:2a00:1450:4864:20::634])
- by smtp3.osuosl.org (Postfix) with ESMTPS id 62D866061F
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 16:18:57 +0000 (UTC)
-Received: by mail-ej1-x634.google.com with SMTP id
- a640c23a62f3a-c5552e47aa3so1082228166b.3
- for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 08:18:57 -0800 (PST)
+ dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp3.osuosl.org;
+ dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
+ header.a=rsa-sha256 header.s=20260707 header.b=qQwB624f
+Received: from mail-ej1-x62b.google.com (mail-ej1-x62b.google.com
+ [IPv6:2a00:1450:4864:20::62b])
+ by smtp3.osuosl.org (Postfix) with ESMTPS id 7292A605CA
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 17:29:33 +0000 (UTC)
+Received: by mail-ej1-x62b.google.com with SMTP id
+ a640c23a62f3a-c59f8a10782so936005966b.2
+ for <u-boot@lists.u-boot-project.org>; Thu, 31 Dec 2026 09:29:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=sartura.hr; s=sartura; t=1798733936; x=1799338736;
+ d=gmail.com; s=20260707; t=1798738171; x=1799342971;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=LEmfQxsN5ua3+haLlcUyHK9kZkG55BnXun9TutS+LxE=;
- b=vDUPAAZKQOPuM446PJrVhme3ydF2eidcIOMBt8Sv4jQhc4yKo2PGUD6FgbXe38059y
- ulVjZy6HaOCDBq7zkzZ2zagDO1Y7cy31/Mqlokk1hMelJFPo8lGHyiy6H/wA+GzhhXiD
- dHDEUp/qbYnKIsCzlmhIQXRyz6HHvIk0Qw2NNKdMc9oxOWBzOB+AG7BCmYg6yxET5ALo
- 6i4RkWqA8r+kX+34eDXivnJrO4obVrqVcFTLQmE8bmVyGTBtOq/23XnpIfHCtwgsN6Ap
- hMYakrStxOef/YnQcGbhou1VUA6iohg1TuHvpca5Q2gUj7k/GblElZrZpTjomk8+Zo2c
- vO/w==
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+ :content-type; bh=Erhdw7L5md+WQ8EkP+PotodpRpbvlKsQd/zDE5BpgQg=;
+ b=qQwB624fJRvrCdZ20K5cRav4WwneQ23N44M1nyin6mv5YfvfH7PvNSbbF6jiacuqeB
+ W344eAqAGMODYVgMAxPr8hvgLk3ngchcqolpBfQ4bn6ljJAs1LmWsevRfhT/8/ci3AzG
+ HMOfTtkoWYI6tIuRRer9x+u2T2naBmEc8mOgpcG5e/NdWteyPpbE3mo8OW4FwZcfFzIV
+ BSRRTopWTDO+By4WUqWsadnD3WBeaFSXP9fOOmB5TzuiPgO5rcZF2FR9ewJicUL2d4vS
+ IHsl4krjUK+6XLevLOTrTe5ysZ/ZOEsik5FK69yncIGmRgxdOGl2RfDiB32qtshHoxEV
+ CA/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798733936; x=1799338736;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
- :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
- :content-type;
- bh=LEmfQxsN5ua3+haLlcUyHK9kZkG55BnXun9TutS+LxE=;
- b=g7lqdoFZjP32vC+2JhdyyLONd32JNSifD9VHTUWMdoe7eAxcRIb1aZBGKOE7q6uAd9
- xnSL3VrD5QMfMi1uxeecALq6nKzTEAaUD5V78seVx2ubk9bDnlFDiRCs6wGTR1r2hhN+
- VPtuXlvB8R2k4k/IgZUU9FrAgAprxmiA5VUuyCU2Ck/IMWYnUl+VNJst/9ackP66pu6g
- 3dtTa7wjf63HEVuMikx+zFt/mgq39b1gMlQdlBu6d1vr4IaEeRKeY2TrwO0O1uHBZgJx
- wRB6mZZR1nOT9SS8DSW6RLI/yp9IwZNcjoMgzI9QrFK9Ked/uLaRRgLEdrFgF60EiO4x
- 4TWg==
-X-Forwarded-Encrypted: i=1;
- AL+hErHy0Ts+FFaotq/RC81kX9x0xZ9Z27umenvfE6UJsdwEzXfyhL2DOk2gXy/AgmLUjeqPUemixpA=@lists.u-boot-project.org
-X-Gm-Message-State: AB4q+uHROJ9KWZw+3b4RtzFUsYjP77hGxOyty9FM6Pk6kft/GXayUkqv
- lpIxJiBNXaIPSLeyIZk6CTjV4eQYv7xysKqiXWAmm6DxrmMqa85fj9wVvTLVWqmrxsdZfh3Fw4N
- T4ZUCawI/ZfNLpDD6j4+T//O5WubeAS+DHKjFB62tPQ==
-X-Gm-Gg: AZFdTZdKeDNzio0w2h+l8TIZ6siT1x0nCQhuhILhMgLdcHDzEZwRVovJR74DAV570qX
- MipRJD1oV2/U7b/L6BlTamxydVW8IP3T7Cd7SbeHwmQg5C3aedxJc+aBY/5z0qKQs2aqwnDwHjK
- sitiBdvkvRlpaJ4hjSlNzbyExjdHozQk9WRVQEs1qDrIk5aQENA0+tBokipA5m/sEjn/JJxDUdg
- ZxDz4NLII21BAe0tf1XSy31Ufub8tKSqGdo1zKjurIIBMULiTv/aPgJmPBUwaDAWTpsH4rYouhS
- bm/rxNtzlKO462p5K3/68tdyD5Y91iBMB9jZwWt3FXXrjkj7JsXNVokeqSTr8R672bNZwTvr5x/
- aGEfIUUFV/HrcfMbq+REt4EQuYZjGxdgh0Xr9mIs9I4vyzN37dEiAH3kxxhSrQzQQsX/68umYA6
- dT/ZI8BwZbHEhdrPIL131w69r+DzwUobgJzdqSIAFzKs0H99c3NrxupH7h4WeKKTevz2LOWNRI7
- dk=
-X-Received: by 2002:a17:907:c645:10b0:c5a:af4f:1c78 with SMTP id
- a640c23a62f3a-c5aaf4f4d5amr20713566b.20.1798733936178; Thu, 31 Dec 2026
- 08:18:56 -0800 (PST)
+ d=1e100.net; s=20260707; t=1798738171; x=1799342971;
+ h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+ :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+ :subject:date:message-id:reply-to:content-type;
+ bh=Erhdw7L5md+WQ8EkP+PotodpRpbvlKsQd/zDE5BpgQg=;
+ b=rWM6TpRIP0FI+okevxi1DZKKKcY6UvGREthKyzd4qknMXJGKa3Qj/NcP8bomj0Ysh3
+ XOUJaJlsaljve512EiEMjaD+uUbt/QiUjpL/4z5VexpPaObxJaX3rIy4HWl85aS8aDvZ
+ Xe31Ur4lhYODqy38VWNDqRlvJAIxa9AYGYt+FIrHyyz3G6m/cwOUPAsE1VhXFoZR06h6
+ bL2OyjpVO8vd7bsM9vpdSxhS3XPldhrpV9MGoh1S1iRglc3UFvrbufUQcFkCMGRrb3L1
+ uYgbNeOt1TYE9Vdj2rJKrQ1qvQ0jgKo02cCITCT3PctLMXjG1iPUmlQ+Wb3MPIlOiwpU
+ zO6g==
+X-Gm-Message-State: AB4q+uEgotWyhUvGbFS8Nl34i5nc+0le1aw3jBZdxCPIKgfYYa/XexW+
+ JZZYBEJeARyi3ZzEFNdP4aSeP2rMz3ae+GaoIRiyhtB5R7ugmqTZi4pCMTOy/6xY79BfGeI9klc
+ kidKf7z762Qk8rcqAn84Qu9qTT6LF9y4=
+X-Gm-Gg: AZFdTZdTqfcjv5PoxK0wcgQH77sS+Icw1NmpA22KDByikGvIXIk3kwxxENj0hWkiz+E
+ RTlymbsUWu6UA57ndoOv0khHL3SWx7aO56ieAbeDAliaGycpjALklI8GwOv3r+hKd0G7al167Hj
+ /VMkszZFHYysDnORpeVY4Ges31L8zt45urYjdIdBZOkluTB+m2XK2nsQ5e3VvEYAdvzEJcrcwhW
+ f33Chssz+Dq/ZhwWeKRIWySEYG9m4duMWUemkL/KWFPr9xjiuNGTpEgMP0KUNcABCbJ7rttFLzT
+ Fo9JOrxqWf9a6DqWLoV/Lvoec55Wdd1XdUW5dOODPS1TIhlKW+wyBq79cIkxZTZh6/P/g/TVRlR
+ ZfnqNKBqMK0wZh4OGLguXgdW7JUQVQMe3dZmL+O6gcAOZCPRs6odXr76R7g==
+X-Received: by 2002:a17:907:9622:b0:c55:88c3:bf86 with SMTP id
+ a640c23a62f3a-c59ea5d4c4emr1944414166b.5.1798738171041; Thu, 31 Dec 2026
+ 09:29:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261224121002.254921-1-robert.marko@sartura.hr>
- <20261224121002.254921-8-robert.marko@sartura.hr>
- <e8635681-e979-4085-9d06-ee53f3bbb14b@kernel.org>
-In-Reply-To: <e8635681-e979-4085-9d06-ee53f3bbb14b@kernel.org>
-From: Robert Marko <robert.marko@sartura.hr>
-Date: Thu, 31 Dec 2026 17:18:45 +0100
-X-Gm-Features: Aa3M54r8sFkftwIUgEkbKBucU49t1qo2YRHGuK7tulRpVx1U3Tt0QZ9pwsX6KCI
-Message-ID: <CA+HBbNHhtGaM=NsJQMjZnVQF+ZGpZrjdXX-Nmotb6Nf+VGVX1A@mail.gmail.com>
-Subject: Re: [PATCH v3 07/13] mmc: atmel-sdhci: add LAN969x support
-To: Eugen Hristev <ehristev@kernel.org>
-Cc: trini@konsulko.com, ilias.apalodimas@linaro.org, lukma@nabladev.com, 
- hs@nabladev.com, peng.fan@nxp.com, jh80.chung@samsung.com, 
- tanmay.kathpalia@altera.com, marek.vasut+usb@mailbox.org, 
- u-boot@lists.u-boot-project.org, claudiu.beznea@tuxon.dev, 
- luka.perkov@sartura.hr
+References: <tencent_B3C5B98C4C92DECBE03D0D6CBC8D1202540A@qq.com>
+In-Reply-To: <tencent_B3C5B98C4C92DECBE03D0D6CBC8D1202540A@qq.com>
+From: Massimo Pegorer <massimo.pegorer+oss@gmail.com>
+Date: Thu, 31 Dec 2026 18:29:19 +0100
+X-Gm-Features: Aa3M54roXXe0nu75Q1aFf0aR-mQl6zUDguYtHKRTpSKjQFLCq7P97h0DWOz7Yzs
+Message-ID: <CAC928HYWvEsfdUWfOPjOOeMkdmJjug-o4EYavgUOZ1r43USBqA@mail.gmail.com>
+Subject: Re: [BUG] ram: rk3399: pctl_start() writes to the stack instead of GRF
+To: Murlors <murlors@foxmail.com>
+Cc: u-boot <u-boot@lists.u-boot-project.org>, u-boot <u-boot@0leil.net>, 
+ jonas <jonas@kwiboo.se>, "kever.yang" <kever.yang@rock-chips.com>,
+ cym <cym@rock-chips.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -158,91 +146,101 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 2:44=E2=80=AFPM Eugen Hristev <ehristev@kernel.org>=
- wrote:
+Hi Murlors,
+
+Il giorno mar 29 dic 2026 alle ore 15:25 Murlors ha scritto:
+> Hi Quentin, all,
 >
-> On 12/24/26 14:08, Robert Marko wrote:
-> > Allow the Atmel SDHCI driver to be selected on Microchip switch SoCs
-> > and add the LAN9691 compatible.
-> >
-> > LAN969x provides the GCK rate through assigned-clock-rates. Leave the
-> > rate override unset so each controller uses its device tree rate.
-> >
-> > Signed-off-by: Robert Marko <robert.marko@sartura.hr>
-> > ---
-> >
-> > Changes in v3:
-> > - Leave the LAN9691 rate override unset and use the rate configured
-> >   by assigned-clock-rates.
-> >
-> > Changes in v2:
-> > - Patch unchanged. ARCH_MICROCHIPSW is now defined earlier.
-> >
-> >  drivers/mmc/Kconfig       | 2 +-
-> >  drivers/mmc/atmel_sdhci.c | 1 +
-> >  2 files changed, 2 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/mmc/Kconfig b/drivers/mmc/Kconfig
-> > index b8735bb1f56..5d71740e172 100644
-> > --- a/drivers/mmc/Kconfig
-> > +++ b/drivers/mmc/Kconfig
-> > @@ -596,7 +596,7 @@ config MMC_SDHCI_ASPEED
-> >
-> >  config MMC_SDHCI_ATMEL
-> >       bool "Atmel SDHCI controller support"
-> > -     depends on ARCH_AT91
-> > +     depends on ARCH_AT91 || ARCH_MICROCHIPSW
-> >       depends on MMC_SDHCI
-> >       help
-> >         This enables support for the Atmel SDHCI controller, which supp=
-orts
-> > diff --git a/drivers/mmc/atmel_sdhci.c b/drivers/mmc/atmel_sdhci.c
-> > index 08d79d4e75a..10dd81420f4 100644
-> > --- a/drivers/mmc/atmel_sdhci.c
-> > +++ b/drivers/mmc/atmel_sdhci.c
-> > @@ -168,6 +168,7 @@ static const struct udevice_id atmel_sdhci_ids[] =
-=3D {
-> >       { .compatible =3D "atmel,sama5d2-sdhci", .data =3D ATMEL_SDHC_GCK=
-_RATE },
-> >       { .compatible =3D "microchip,sam9x60-sdhci", .data =3D ATMEL_SDHC=
-_GCK_RATE },
-> >       { .compatible =3D "microchip,sama7g5-sdhci", .data =3D ATMEL_SDHC=
-_GCK_RATE },
-> > +     { .compatible =3D "microchip,lan9691-sdhci" },
+> In drivers/ram/rockchip/sdram_rk3399.c, pctl_start() passes the
+> addresses of two local pointer variables to writel(). The helper
+> get_ddrc0_con() already returns the address of the corresponding
+> GRF register.
 >
-> This is not in
-> Documentation/devicetree/bindings/mmc/atmel,sama5d2-sdhci.yaml ,
-> So please add it there and have it reviewed, until then, this is NAK.
-
-Hi Eugen,
-The MMC support is pending in Linux upstream, binding is part of it
-and has been reviewed:
-https://lore.kernel.org/all/20260907132617.1198548-2-robert.marko@sartura.h=
-r/
-
-I will be sending v3 for Linux MMC as well shortly.
-
-Regards,
-Robert
+>     u32 *ddrc0_con_0 = get_ddrc0_con(dram, 0);
+>     ...
+>     u32 *ddrc1_con_0 = get_ddrc0_con(dram, 1);
+>     ...
+>     writel(0x01000000, &ddrc0_con_0);   /* line 812 */
+>     writel(0x01000100, &ddrc0_con_0);   /* line 829 */
+>     writel(0x01000000, &ddrc1_con_0);   /* line 850 */
+>     writel(0x01000100, &ddrc1_con_0);   /* line 866 */
 >
-> >       { }
-> >  };
-> >
+> Line numbers refer to main at af98660d5964. The same code is in
+> v2025.10.
 >
+> In my downstream v2025.10 AArch64 TPL build, GCC 14.3.0 inlined
+> pctl_start() into rk3399_dmc_probe() and emitted four stores to the
+> stack. I verified that these instructions match the bytes read back
+> from the board's eMMC.
+>
+>     Address       Instruction           Value in w0
+>     ff8ca380      str w0, [sp, #160]    0x01000000
+>     ff8ca3b0      str w0, [sp, #160]    0x01000100
+>     ff8ca424      str w0, [sp, #168]    0x01000000
+>     ff8ca458      str w0, [sp, #168]    0x01000100
+>
+> None of these four writes reaches GRF_DDRC0_CON0 (0xff77e380) or
+> GRF_DDRC1_CON0 (0xff77e388).
+>
+> This looks like a porting error. Rockchip's downstream implementation
+> (rockchip-linux/u-boot commit 8b36ec9feba3) wrote directly to
+> &dram->grf->ddrc0_con0 and &dram->grf->ddrc1_con0. Mainline commit
+> a0aebe839841 introduced get_ddrc0_con() but kept the '&' in writel().
+> Commit 410d7863bc96 corrected the channel 1 address returned by the
+> helper. The next commit, 0cacc27569f3, carried the extra '&' over to
+> all four call sites.
+>
+> The RK3399 TRM (v1.4, Part 1, pp. 393-396) identifies bit 8 of
+> GRF_DDRC{0,1}_CON0 as ddr{0,1}_ie_polarity, with bit 24 as its write
+> enable. Rockchip's code clears bit 8 before writing PHY_DLL_RST_EN
+> and polling denali_ctl[203], then sets it again once the controller
+> is ready.
+>
+> I found this while investigating Linux "Bad page map" errors on a
+> Fine3399 (RK3399, 4 GiB LPDDR4 at 800 MHz, native U-Boot TPL). The
+> 23 reports spanned several processes and 22 distinct page frame
+> numbers (PFNs). In 13 of the 23 reports, the low six bits of the PFN
+> were identical (PFN % 64 == 62). That pattern led me to review DDR
+> initialization.
+>
+> I haven't tested a fix on hardware or established any link between
+> the missing writes and the Linux errors.
+>
+> Given how long this code has been in use, would you recommend
+> dropping the extra '&' at all four sites? Are there any caveats to
+> restoring this sequence on DDR3, LPDDR3 or LPDDR4 boards?
 
+No doubt this is a bug: first, writing at local variables addresses,
+instead of into a register, is nonsense; second, the corresponding
+vendor code clarifies what should be done. It's a bug, and it should
+be fixed.
 
---=20
-Robert Marko
-Staff Embedded Linux Engineer
-Sartura d.d.
-Lendavska ulica 16a
-10000 Zagreb, Croatia
-Email: robert.marko@sartura.hr
-Web: www.sartura.hr
+I would drop the ddrc[0|1]_con_0 local variables and the unnecessary
+get_ddrc0_con() helper, and I would use &dram->grf->ddrc[0|1]_con0
+directly in the writel() calls. It is a port of vendor code, so let's
+keep it as original.
+
+>
+> If you agree this is the right fix, I can test it on my RK3399
+> board and send a patch to the list.
+
+I have no idea whether the fix will resolve your issue, too, but I
+would give it a try. Unfortunately, RK3399 PCTL/PHY DDR controller
+documentation is not in the public domain; therefore, I do not know
+whether not setting the ie_polarity bit to 0 and then restoring it
+to 1 in the GRF_DDRC[0|1]_CON0 registers in that piece of code can
+cause this or that.
+
+Thanks. Best regards,
+Massimo
+
+>
+> Best regards,
+> Murlors
