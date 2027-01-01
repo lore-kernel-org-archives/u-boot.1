@@ -1,148 +1,149 @@
-Received: from smtp1.osuosl.org (smtp1.osuosl.org [140.211.166.138])
+Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB18606A688
-	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 18:12:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E5C606A6B6
+	for <u-boot@archiver.kernel.org>; Fri,  1 Jan 2027 18:13:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=ji5ZTYVf;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DGdQbv0H
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=uV2Y6NqJ;
+	dkim=pass (1024-bit key, unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256 header.s=google header.b=iF52uSu2
 Received: from localhost (localhost [127.0.0.1])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 0225E80C0B;
-	Fri,  1 Jan 2027 18:12:37 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 13D444074A;
+	Fri,  1 Jan 2027 18:13:47 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp1.osuosl.org ([127.0.0.1])
- by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id pTPDpYQMrSoX; Fri,  1 Jan 2027 18:12:36 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 19BEF80B5F
-Authentication-Results: smtp1.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798827156;
-	b=Pyyc3YzDGjeW58+Gz/gLKaez8n8EZhPhG630cjzmiKqFqIck6SBvmPWbde3PFTbhx/jx
-	 MJW6WbcCqEGNtenTk0QP0+XUgOAcQ2zcpV/tZTU6VS8HU6AoOx7FHOCb1hK631eNoLfyy
-	 kjbMZANvqo8bGqf5pMmN0mZLRxI+vGUNLblpyiG+UDm4h9aVvrQL6B+sVyol0ey8KNr02
-	 UTDKCXuUj4HBSPLmuHi4keTWtl904LCtrqyUEQr43qvLhAPgEzHyYrMh+3Zd41OvNm8x+
-	 EE7MV6XRD05xbgxlg13+ApoIvqHYxcbg5GE+VrmU05L5nuBueOnsYFfKStkhMHXdFoA==
+Received: from smtp4.osuosl.org ([127.0.0.1])
+ by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id hvVKzwJlpzfK; Fri,  1 Jan 2027 18:13:46 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 27570406BA
+Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798827226;
+	b=XLQe11f+L5Au2KJA/YA4uaYj8EWWgqAo4ILZA8cgX/6rJVZ5qJtcVYJolekbwHxD8E2z
+	 AYvmorFufhzVLT2/vZ9JHRaOig6ynLSQZ1ilHKKiYgJk0+FtjNWO1lSm8AQ7TWixorvOq
+	 OJ/sV+G7/q7btx1XaAkeTl+RivcslZ2jetd6tA5NldVUp9w1zYdLlvqTg2A71O7Q5NDEi
+	 5wTfzOvgjh2kkW/ulAx3RROBi3x6apF/6X2e5nTmPHqOAQ0OLSP8CM9TcNapJZnvxHrNL
+	 8umHt37Q6jPe5kDxVb6ads6AiLouXtL0DpzT+LRgmP0Aig6zuGA3nZA/tf2X640n08w==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798827156;
+	c=relaxed/relaxed; t=1798827226;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Gm-Message-State:X-Gm-Gg:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding:X-BeenThere:X-Mailman-Version:Precedence:
-	 List-Id:List-Unsubscribe:List-Archive:List-Post:List-Help:
-	 List-Subscribe:Errors-To;
-	bh=UWIW7yOVz4ke1luJEx/Nb2C60m0yFIZGo++aWsyrma0=;
-	b=ZsBUB1pq5Pq0kBsrvNyWwS4Bt2QWrQS4/X4FXwX9zZLlKxUV7UVPg267osqULnNGXvFf
-	 CSDYdU2jzS+pR8U6l6ALZF4exlSvDwUc7ZDuh3XIeL/X2Z1tv6Q1JHAJfhHaUbY06WTO0
-	 J2vzavsQNyLnaVR4N6ac8IRxXSSFT7i6lGus+m1Gj+rdIpl20eGp8ISy3HYPl6KTd+mPj
-	 Z+zaLE0p5ZtwPt9xHuPng5VE9NpO9duBgN33P2xYHUp5K+GwOIbkrKHaQnpSZ74+H5pxK
-	 3b9xzBkCp1rtKG5SeKWwCRzhAJf3lASRJHtFjWtgz0cp3gOBKp40Mlceje2rBdTRChw==
-ARC-Authentication-Results: i=1; smtp1.osuosl.org; 
+	 X-Received:Received:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-BeenThere:X-Mailman-Version:Precedence:List-Id:
+	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
+	 Errors-To;
+	bh=FvMTqA2oR6186EwavCAH5ClK7pqxkEzuU4VZVk6ln5k=;
+	b=cOudD9OwAB2D/LQNdhyABPMCvn2KPT28+8Jwftclzr4QQ08/jqcjFC4Wvta+ZniqODRR
+	 SEe6EoFo1Fa25swarGT+dD3Rap1Lf2WPKGujGQ9sOKmNoK3VRMD4O8ioEskqHznhXuKfV
+	 V2TgqUaTIuKzLs4dbimT6TvML6EyVsAfjhY6QpS3aW9WOa4bc3hZ0rHUVtnU77lKCmr+H
+	 KV41NFfztijXbUpkvQ3CNKWl2LGrV6o8yUl/tGPMnl7zH6tjibA5OOD9blsURta4PKdgK
+	 7DDxPMiOfRhhLUCcqWf12QbDfWhXG68qbikLGpPeJzPExscUedy2ePn22hqfJ7gOMHQ==
+ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798827156;
-	bh=UWIW7yOVz4ke1luJEx/Nb2C60m0yFIZGo++aWsyrma0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc:List-Id:
+	d=lists.u-boot-project.org; s=default; t=1798827226;
+	bh=FvMTqA2oR6186EwavCAH5ClK7pqxkEzuU4VZVk6ln5k=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=ji5ZTYVfaI7FzvnSGe9poe518vyt7csaaEbUB6Be3H2b7m2pBkGpWIEVFGRllc1lG
-	 35HUYCVB5K3EvXVbkR1brB0/QL2o8Qg6FgNFu2+uhBizFWHq8t3GiDQal3EAblKora
-	 ukpDOgij35DadxHp4fposw1nVxByg4k6Fg89b7m0O6kyGztrpcEi6/t2W76UHrH7EU
-	 cPPTN6p9K/z17PT38A9EEC70pYnulDhki1vLhqhETbral0BJW6NLb3IxqpQDr9/SQW
-	 gYw4pX0+aDbjrwyFqSDWkzfFYio+cihJn3lpfZs/sg/wObjhWLzMAoEh+5NI13npvr
-	 YKeHuEDchZPqg==
+	b=uV2Y6NqJ/pcuHVUB7cM3bv69XIhSLaYu2n97BbGN4Mj2HOtLwMHqvE2lBtybtPYxc
+	 /SXHTmSyalOx6P5cG5ODV+ekUbmCuGQbeOGdAEiU1yxsYVRBgNAGduw/xx1+C8H9cd
+	 tWaUmy5fvKkoos8iPILGB1uvqvV+hJVzbAbUpbLwzzBmydYaiYM8yf7qF8cszsRmVi
+	 rmCLRh14ezKLn0T6iCIBMfFECyNAHdGVnrQZL76Q6wYmP0+cxzGVbP4gWoJ9TqzJz8
+	 jfO9nFDWZDwqBsr9kic/hMjocx75UuYzZwa/GfNY0cWz0452zMLpjwVUmuiGmXLob9
+	 a530jJ/4EErgQ==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp1.osuosl.org (Postfix) with ESMTP id 19BEF80B5F;
-	Fri,  1 Jan 2027 18:12:36 +0000 (UTC)
-Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
- by lists1.osuosl.org (Postfix) with ESMTP id 5B460960
- for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:12:34 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 27570406BA;
+	Fri,  1 Jan 2027 18:13:46 +0000 (UTC)
+Received: from smtp1.osuosl.org (smtp1.osuosl.org [IPv6:2605:bc80:3010::138])
+ by lists1.osuosl.org (Postfix) with ESMTP id 6C59AD7
+ for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:13:44 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp2.osuosl.org (Postfix) with ESMTP id 4CF3440177
- for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:12:34 +0000 (UTC)
+ by smtp1.osuosl.org (Postfix) with ESMTP id 5E0CA80C0B
+ for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:13:44 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp2.osuosl.org ([127.0.0.1])
- by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id tug0NfNPv-_O for <u-boot@lists.u-boot-project.org>;
- Fri,  1 Jan 2027 18:12:33 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org 7106D40076
-Authentication-Results: smtp2.osuosl.org; arc=pass header.oldest-pass=0
- smtp.remote-ip="2607:f8b0:4864:20::1336"
+Received: from smtp1.osuosl.org ([127.0.0.1])
+ by localhost (smtp1.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id 9Tyn9vpfxq2x for <u-boot@lists.u-boot-project.org>;
+ Fri,  1 Jan 2027 18:13:43 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp1.osuosl.org 73BD580C17
+Authentication-Results: smtp1.osuosl.org;
+ arc=none smtp.remote-ip="2607:f8b0:4864:20::32d"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2607:f8b0:4864:20::1336; helo=mail-dy1-x1336.google.com;
- envelope-from=clamor95@gmail.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp2.osuosl.org;
- dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp2.osuosl.org;
- dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com
- header.a=rsa-sha256 header.s=20260707 header.b=DGdQbv0H
-Received: from mail-dy1-x1336.google.com (mail-dy1-x1336.google.com
- [IPv6:2607:f8b0:4864:20::1336])
- by smtp2.osuosl.org (Postfix) with ESMTPS id 7106D40076
- for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:12:32 +0000 (UTC)
-Received: by mail-dy1-x1336.google.com with SMTP id
- 5a478bee46e88-38a456f1491so102613eec.1
- for <u-boot@lists.u-boot-project.org>; Fri, 01 Jan 2027 10:12:32 -0800 (PST)
+ client-ip=2607:f8b0:4864:20::32d; helo=mail-ot1-x32d.google.com;
+ envelope-from=trini@konsulko.com; receiver=<UNKNOWN> 
+Authentication-Results: smtp1.osuosl.org;
+ dmarc=pass (p=none dis=none) header.from=konsulko.com
+Authentication-Results: smtp1.osuosl.org; dkim=pass (1024-bit key,
+ unprotected) header.d=konsulko.com header.i=@konsulko.com header.a=rsa-sha256
+ header.s=google header.b=iF52uSu2
+Received: from mail-ot1-x32d.google.com (mail-ot1-x32d.google.com
+ [IPv6:2607:f8b0:4864:20::32d])
+ by smtp1.osuosl.org (Postfix) with ESMTPS id 73BD580C17
+ for <u-boot@lists.u-boot-project.org>; Fri,  1 Jan 2027 18:13:42 +0000 (UTC)
+Received: by mail-ot1-x32d.google.com with SMTP id
+ 46e09a7af769-865e37abe77so5824275a34.2
+ for <u-boot@lists.u-boot-project.org>; Fri, 01 Jan 2027 10:13:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=gmail.com; s=20260707; t=1798827152; x=1799431952;
+ d=konsulko.com; s=google; t=1798827221; x=1799432021;
  darn=lists.u-boot-project.org; 
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:from:to:cc:subject
- :date:message-id:reply-to:content-type;
- bh=UWIW7yOVz4ke1luJEx/Nb2C60m0yFIZGo++aWsyrma0=;
- b=DGdQbv0HqiG1DAOktX9WhV3wFfqan/eatOCg9ZMIVYOG08ErD2d76E+jY/3tfrTBX2
- 8jvWZ8Ix9OgBT/0nF6w7SjMKJiO134/GxFRABWDeL0OpwtY1BowIzGSBqf1IZ3OmV35d
- j6i05QptQGcYJrkgsblgpeInzwh5JXqtTsPz7KqpisUJBzuIwL5XvHVrwsFgDC/luzWF
- qJxwM+jkAOv7awhiHUoBj5Z5WX2wisF5eNcYlqihaatNYFooTlir+yUJ1Bqg1GXeIQIb
- wqiU38CKq2BK8fJyQEJ/dGdmXw6y5xOvffTCgPou9sGwdlotKbHyjl4GakcMf8yz7F6m
- qC5g==
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+ :message-id:reply-to:content-type;
+ bh=FvMTqA2oR6186EwavCAH5ClK7pqxkEzuU4VZVk6ln5k=;
+ b=iF52uSu25Gjv9PM06Z1ITo1A8BDVlXDkT9LHf+e3Qr6J6H69etKwXdUnHNrEX8Yz3K
+ 2uLU/VC5Kx8W77ckk+kkijNiGlZGBlVvlglOxsjh8GBDb0S5DnU7QJNV6l9EtFhB+sOa
+ CrqHoOMi2ZdVXnjdBwZdl7e4ODB6XDxiolokk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798827152; x=1799431952;
- h=content-transfer-encoding:content-type:cc:to:subject:message-id
- :date:from:in-reply-to:references:mime-version:x-gm-gg
+ d=1e100.net; s=20260707; t=1798827221; x=1799432021;
+ h=content-transfer-encoding:content-type:mime-version:date:message-id
+ :subject:references:in-reply-to:cc:to:from:x-gm-gg
  :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
  :content-type;
- bh=UWIW7yOVz4ke1luJEx/Nb2C60m0yFIZGo++aWsyrma0=;
- b=GHgj47hcPLUTON3FnDxv2zejhByxPvUypyIB4zaKUhIXGA6AE40qrFhDRuZYpDShOD
- ZEV4FwL64qvBblk0AJLuStuoH7tQdXYAdng+5dtwg7FhItBbrbzhS50wJd/zuWxvVbCp
- 97hbRQc9koZGxpIOGbOGj+SEQACuBHUIEMwRzu6oNnd12FihNFyZRtUU10YEIAbtjouz
- za6oG1YTRrCUDGyusGMADCsc7qnOEP2lNQXRr8CZOkxM2IhOlUEIttFFKnmEyCqOrFw0
- mOsikKlZ+JRiuxj43bkk2Go+LJ5feAqVpFVZnp1cjHf1YVdHrViFteIbSv5T/va32/Qo
- CYSg==
-X-Gm-Message-State: AB4q+uG/xM0cfp7JdsCAeJwCh0o8BAat39qcHtvL4gvczP05GWbo3PF+
- 84lrM5Ad9vOHOqZZXoixo9EPfoHmG7es7DPFcNSsrXdb/jC7/0R4g9iS5fyO14Gsr9cCfFz4P51
- zGtfvyyv+yU1wnkW5RJTPgXJ41MO7ahY=
-X-Gm-Gg: AZFdTZf5qTJJbmb6E9mN2pbe70966nA5SGG1s4EddS+LFkDqFy8hBKoDcltOgCpzwPx
- pAtQ424XdbWx8lVxu1TQFbjll2uZG2qiBHMALySE+TPXd2JF3EAdwCmNerMycOwP/50bfxRWjjr
- 3uA9r+t8tIs5l97B7EQxFEJ0OFt0Yirml+A+mVk1BgEAxyq9WT9IQ3cmND47c9wFl4ng64h0Eap
- q9XXHzcfsXEXMzWot5bfasbAbSBn/I3xPE7hRNGmqpYUVANHh34mI5IufwJ2WtLfVrf4N4OtRfu
- M2qoemZnOZE5Vi3+ZD/nndgzphnqzE1hIkOYQJFJHpir6GBAAmRJJoHyiLzJa8l3J/LVu1bMbjh
- iEUhZuCngfiUyOMU2Wg1PFk4R3ei/Faunhc6TtUppXrukzJLYuLYVMVg3tjA4xAQJLTXNmsz7fz
- iOh3cXgkMeV+f7eYMZdkZUgLw3D1C3CrCPuyOlneRxHnNOpHiQRf11
-X-Received: by 2002:a05:693c:2202:20b0:38c:ff4f:45a7 with SMTP id
- 5a478bee46e88-38cff4f46f4mr35898957eec.1.1798827151788; Fri, 01 Jan 2027
- 10:12:31 -0800 (PST)
+ bh=FvMTqA2oR6186EwavCAH5ClK7pqxkEzuU4VZVk6ln5k=;
+ b=vWFoqlwXYlGckhitQonNdEFQRIbgWKAU/ZmGzONXlxsBNJntBVrficUZQ14nJyko5R
+ rUaYoYv0HOoABjuOrV8PxMNn0O4zUVJjYHZc683Rqx16T9i50/z7hCbtiwV3CbLIlydN
+ 3YIsmXdZgftj/13arC7mn1ibnQuikpUiONtiureGa4eZgceDGzWqw2lVPH/uz+/4YFhW
+ xtOFq0UisTB9fb8Niu03Ejxqocp8g6z1nrh6aq1GKQ+Vsfw55I9t5aDLmT3w3IIO2l6n
+ wzoXkXLgf5YT7M6XjdLkMCjQOIAeU5+5MfiIWHhaHl59x0Ce3mwlvx3dL8knBZO9NdXt
+ l6Ug==
+X-Gm-Message-State: AB4q+uGGLUFJ54Vy16PZshbonboIfEKyE65bygS4FyDgQBM4Vdh4xr12
+ jJ0EAcnshN2RKL6bj9an/wHj8DcUDfRQQ2E4F3tQfBEglLpueP6RgUPdj3dR6qhTNsSqUs1K/3j
+ aMo21PvfXVQ==
+X-Gm-Gg: AZFdTZfmJQYjoZGn+kWgcATJp3r0Y3MTw20v47yu793Gu13BIlqBAK658doqEbtH+AM
+ hLGCq62rzsivgVOW5FUVdgnmMBUY92Sw6J5/FIG3bGqwmafHWntStRfs7iu3VIwC2rFGjQFBebh
+ 3m/soPg7okq1fIs8xrOswm59RfVw5H/4flI9xJy4PORf+2ruae7/SGWS6Di3n8hjl4XzQbIA5T0
+ jvzC41nerX2vAPg+N9doom9J332bC+pCVLc2FvIjzJ2GrgRxSA/LcPU09x6l4znADp0f7kvhihN
+ UkCYTDwIlg6cyLmQp34NfKCVHQF/6REw8KH45mhiJcgo9HkrP5mIK+wdeY3KZ6+u2Qh3pNUSVG+
+ IgR152KX2ZM6KxkBmx8QWDtwMz80u6oCDdtF/dEdnQd7R3MBlxugYgCeuwjvNfsvXCjfDLVDYhZ
+ zF0LpTLcwHPwPhNWl8zvOsVB0BahvKAkDod20s3XPIfMrx9vC7fbdz6WRlBtGk6F2rO/HQpZTFD
+ cIT5BhupAFeSQOG1lwyLpAfRvEvqDqm9TqBlsmKD2Rjy9sACsBepW+3dUFEu49b6oWLiY907CEq
+ 9mNsZ3gW52Ta+K8VKEpxaeSPeXKpjX9tQq4FgbQW5KF74OrTaqWyBKeScymiPUTJKD+AkTBphZA
+ 5L8FKGOF/B7I4rX6MXnpKsozlOf2WEf1NYKtKF6/ehYmRqE0uDDSwEgLBzjRNN2PV7oa75BzfVP
+ dBHdJxuDnw8+OCdUS6q1PBtn9AQskDoMXHrE5fqn/sV5PF7bIg6sA=
+X-Received: by 2002:a05:6830:2313:b0:866:62cf:2142 with SMTP id
+ 46e09a7af769-86683ff5fa4mr32414077a34.16.1798827221260; 
+ Fri, 01 Jan 2027 10:13:41 -0800 (PST)
+Received: from [127.0.1.1] (fixed-189-203-100-56.totalplay.net.
+ [189.203.100.56]) by smtp.gmail.com with ESMTPSA id
+ 46e09a7af769-8664cfffe76sm39335878a34.3.2027.01.01.10.13.40
+ (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+ Fri, 01 Jan 2027 10:13:40 -0800 (PST)
+From: Tom Rini <trini@konsulko.com>
+To: u-boot@lists.u-boot-project.org, Marek Vasut <marek.vasut+usb@mailbox.org>
+Cc: Brian Sune <briansune@gmail.com>
+In-Reply-To: <20261231135551.239840-1-marek.vasut+usb@mailbox.org>
+References: <20261231135551.239840-1-marek.vasut+usb@mailbox.org>
+Subject: Re: [PULL] u-boot-usb/next
+Message-Id: <179882722014.749545.2548211921898214852.b4-ty@konsulko.com>
+Date: Fri, 01 Jan 2027 12:13:40 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261229071130.2111174-1-pranav.vinaytilak@amd.com>
-In-Reply-To: <20261229071130.2111174-1-pranav.vinaytilak@amd.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Fri, 1 Jan 2027 20:12:19 +0200
-X-Gm-Features: Aa3M54p6b3tXnCWQYLvZLcWg97_1JtDVbg79_BJjnZ2aHOhTxJzF7ZirwF6FJ4k
-Message-ID: <CAPVz0n2C0Hu-0WMJe1uGZ4mCdvpzyPjtFDLqyuwYr3XXkfj3PA@mail.gmail.com>
-Subject: Re: [PATCH v2] boot: image-fdt: Skip FDT regions that are already
- reserved
-To: Pranav Tilak <pranav.vinaytilak@amd.com>
-Cc: u-boot@lists.u-boot-project.org, michal.simek@amd.com, git@amd.com, 
- padmarao.begari@amd.com, Tom Rini <trini@konsulko.com>, 
- Jonas Karlman <jonas@kwiboo.se>, David Lechner <dlechner@baylibre.com>,
- Randolph Sapp <rs@ti.com>, Daniel Golle <daniel@makrotopia.org>,
- Ilias Apalodimas <ilias.apalodimas@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.0
 X-BeenThere: u-boot@lists.u-boot-project.org
 X-Mailman-Version: 2.1.30
 Precedence: list
@@ -152,170 +153,29 @@ List-Post: <mailto:u-boot@lists.u-boot-project.org>
 List-Help: <mailto:u-boot-request@lists.u-boot-project.org?subject=help>
 List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PULL_REQUEST,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-=D0=B2=D1=82, 29 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 09:1=
-1 Pranav Tilak <pranav.vinaytilak@amd.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> lmb_init() already reserves the memory regions described by the control
-> FDT. When booti or bootm is invoked with $fdtcontroladdr, the same FDT
-> is processed again and its regions are reserved a second time. This
-> causes lmb_alloc_mem() to return -EEXIST, and an error is printed for
-> every region.
->
-> Add lmb_is_range_fully_reserved(), which returns true when one
-> reserved region covers the whole range and has exactly the given
-> flags, and use it to skip a region that is already reserved.
-> A different FDT still replaces the previous reservations, while
-> genuine reservation conflicts continue to be reported as errors.
->
-> Update test_boot_fdt_add_mem_rsv_regions() to check that processing
-> the same device tree again produces no output and that the starting
-> address remains reserved with LMB_NOMAP.
->
-> Fixes: 623f6c5b6ab7 ("boot: image-fdt: free old dtb reservations")
-> Signed-off-by: Pranav Tilak <pranav.vinaytilak@amd.com>
-> ---
-> To reproduce, boot with the control FDT on a board whose device tree
-> has /reserved-memory nodes:
->
->   =3D> booti $kernel_addr_r $ramdisk_addr_r $fdtcontroladdr
->   ...
->   ERROR: reserving fdt memory region failed (addr=3D0 size=3D20000000 fla=
-gs=3D2): -17
->   ...
->   Starting kernel ...
->
-> There is one such line for each reserved region.
->
-> Changes in v2:
-> - Update test_boot_fdt_add_mem_rsv_regions() to check that processing
->   the same device tree again is quiet and keeps the reservation.
->
->  boot/image-fdt.c      |  2 ++
->  include/lmb.h         | 14 ++++++++++++++
->  lib/lmb.c             | 19 +++++++++++++++++++
->  test/boot/image_fdt.c |  8 ++++----
->  4 files changed, 39 insertions(+), 4 deletions(-)
->
-> diff --git a/boot/image-fdt.c b/boot/image-fdt.c
-> index 7098ab068db..7b3bd00cd45 100644
-> --- a/boot/image-fdt.c
-> +++ b/boot/image-fdt.c
-> @@ -108,6 +108,8 @@ static void boot_fdt_handle_region(u64 addr, u64 size=
-, u32 flags, bool free)
->         rsv_addr =3D (phys_addr_t)addr;
->         if (free)
->                 ret =3D lmb_free(rsv_addr, size, flags);
-> +       else if (lmb_is_range_fully_reserved(rsv_addr, size, flags))
-> +               ret =3D 0;
->         else
->                 ret =3D lmb_alloc_mem(LMB_MEM_ALLOC_ADDR, 0, &rsv_addr, s=
-ize,
->                                     flags);
-> diff --git a/include/lmb.h b/include/lmb.h
-> index 157a24baf97..c108bc6d359 100644
-> --- a/include/lmb.h
-> +++ b/include/lmb.h
-> @@ -161,6 +161,20 @@ phys_size_t lmb_get_free_size(phys_addr_t addr);
->   */
->  int lmb_is_reserved_flags(phys_addr_t addr, int flags);
->
-> +/**
-> + * lmb_is_range_fully_reserved() - Test if a range is reserved with give=
-n flags
-> + * @base: Base address of the range
-> + * @size: Size of the range
-> + * @flags: Memory region attributes
-> + *
-> + * The function checks if a single reserved region covers the whole rang=
-e and
-> + * has exactly @flags. Adjacent reservations with the same flags are mer=
-ged, so
-> + * a range reserved in several parts is found as well.
-> + *
-> + * Return: true if such a reservation exists, false otherwise.
-> + */
-> +bool lmb_is_range_fully_reserved(phys_addr_t base, phys_size_t size, u32=
- flags);
-> +
->  /**
->   * lmb_free() - Free up a region of memory
->   * @base: Base Address of region to be freed
-> diff --git a/lib/lmb.c b/lib/lmb.c
-> index 8067f184f44..dbb9adf5548 100644
-> --- a/lib/lmb.c
-> +++ b/lib/lmb.c
-> @@ -834,6 +834,25 @@ int lmb_is_reserved_flags(phys_addr_t addr, int flag=
-s)
->         return 0;
->  }
->
-> +bool lmb_is_range_fully_reserved(phys_addr_t base, phys_size_t size, u32=
- flags)
-> +{
-> +       struct lmb_region *lmb_used =3D lmb.used_mem.data;
-> +       phys_addr_t end =3D base + size - 1;
-> +       int i;
-> +
-> +       if (!size || end < base)
-> +               return false;
-> +
-> +       for (i =3D 0; i < lmb.used_mem.count; i++) {
-> +               phys_addr_t upper =3D lmb_used[i].base + lmb_used[i].size=
- - 1;
-> +
-> +               if (base >=3D lmb_used[i].base && end <=3D upper)
-> +                       return lmb_used[i].flags =3D=3D flags;
-> +       }
-> +
-> +       return false;
-> +}
-> +
->  static int lmb_setup(bool test)
->  {
->         bool ret;
-> diff --git a/test/boot/image_fdt.c b/test/boot/image_fdt.c
-> index 13d2f83983c..8612ddd7935 100644
-> --- a/test/boot/image_fdt.c
-> +++ b/test/boot/image_fdt.c
-> @@ -29,8 +29,8 @@ DECLARE_GLOBAL_DATA_PTR;
->   *
->   * This test depends on the UT_DM device tree and ensures the following
->   * statements hold true: The default reservation in test.dtb exists.
-> - * Re-reserving that region will result in an error. Loading a new devic=
-e tree
-> - * will remove old reservations.
-> + * Processing the same device tree again keeps that reservation and does=
- not
-> + * result in an error. Loading a new device tree will remove old reserva=
-tions.
->   */
->  static int test_boot_fdt_add_mem_rsv_regions(struct unit_test_state *uts=
-)
->  {
-> @@ -44,10 +44,10 @@ static int test_boot_fdt_add_mem_rsv_regions(struct u=
-nit_test_state *uts)
->         /* Default reservation should exist */
->         ut_asserteq(1, lmb_is_reserved_flags(start, LMB_NOMAP));
->
-> -       /* Attempting to re-reserve should warn the user */
-> +       /* Processing the same device tree again should be quiet */
->         boot_fdt_add_mem_rsv_regions(gd->fdt_blob);
-> -       ut_assert_nextlinen("ERROR: reserving");
->         ut_assert_console_end();
-> +       ut_asserteq(1, lmb_is_reserved_flags(start, LMB_NOMAP));
->
->         /* Loading a new_blob device tree should be allowed */
->         fdt_sz =3D fdt_totalsize(gd->fdt_blob);
-> --
-> 2.43.0
->
+On Thu, 31 Dec 2026 14:55:35 +0100, Marek Vasut wrote:
 
-Tested-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> The following changes since commit cbc47ab79abe0ae08e19b32f02e17ad92cc9fffb:
+> 
+>   arm64: gic: follow the GIC-600 redistributor power-up sequence (2026-12-30 12:12:16 -0600)
+> 
+> are available in the Git repository at:
+> 
+>   https://git.u-boot-project.org/u-boot/custodians/u-boot-usb.git next
+> 
+> [...]
+
+Merged into u-boot/next, thanks!
+
+-- 
+Tom
+
+
