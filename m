@@ -2,28 +2,28 @@ Received: from smtp4.osuosl.org (smtp4.osuosl.org [140.211.166.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B47606A683
-	for <u-boot@archiver.kernel.org>; Sat,  2 Jan 2027 17:29:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 231C0606A31F
+	for <u-boot@archiver.kernel.org>; Sat,  2 Jan 2027 17:29:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=VMp6pvad;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=W5xLua3D
+	dkim=pass (2048-bit key) header.d=lists.u-boot-project.org header.i=@lists.u-boot-project.org header.a=rsa-sha256 header.s=default header.b=UyQOzqta;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RWD1D6vw
 Received: from localhost (localhost [127.0.0.1])
-	by smtp4.osuosl.org (Postfix) with ESMTP id BBAFB4060C;
-	Sat,  2 Jan 2027 17:29:44 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 71CF340642;
+	Sat,  2 Jan 2027 17:29:48 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
 Received: from smtp4.osuosl.org ([127.0.0.1])
  by localhost (smtp4.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id AZAytx6c_-y6; Sat,  2 Jan 2027 17:29:43 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 0BD94405BA
+ id Vt7GNSOeIFgH; Sat,  2 Jan 2027 17:29:47 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp4.osuosl.org 6710A4058A
 Authentication-Results: smtp4.osuosl.org; arc=none smtp.remote-ip=140.211.166.142
-ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798910982;
-	b=eN2PrHoUeAfSxwua9Tn8kf66wI45SObClzAb7V0J3ka+nfAUJ7/q2aRtURYOj/oCDkjt
-	 1rpAm6QWF26AgcNVXXWOgrJVievIQ+XCkhn0FhatODEL1n3vVaiP+hBdO90Rjb9FtYrqO
-	 4O/9A2oCIPZNVyNJSbA6qP3LBfoZ2PSWgFwJF/K3csS6QAVDfq9GIGFXlCMNWbt6lsEl8
-	 eTQ73izaFizkW2lMbHtDkB23MeZiESlMwq+4f+lyLG2cE7XyZKcgCfowW98+Hkh1DWiZ5
-	 6iR+DfbvFJbGXDsScEyU/MdIu6lLq8Hiz+CCnrRTxM1LHKcoABpcDpqMNhGN/Tau1mg==
+ARC-Seal: i=1; d=osuosl.org; s=arc; a=rsa-sha256; cv=none; t=1798910987;
+	b=A9XdbYMxlwILDTvT22Gpn+b3NvnwVwvN93QcfDTsKav965QE0ZANYlvZsJnZVkmEZnZB
+	 lYVWqRJG7xUA+39bUbWcR/+cSfJXjWY1rfcWceDP44xt5h1r8igXsoYx3A9vcDQNa4iQV
+	 Wz/Ew2nhdLvM14+ewk1VAMT6y7snyEi6kUx/gZ+C3TCupk7h+SSOl24yX4pw//BPtV/VT
+	 Wc95uZR38Pwmp6qi5vVdhapEFrXoM2AR8e0k/kA26TTityQHmRB9z0Mke73skyuRJP/ow
+	 IKvrhEamAs8OqYxUJXpd51706s3zA9F+/+CBM7e4JLP4WSDCuXURxvQc7mcM6CWM18g==
 ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798910982;
+	c=relaxed/relaxed; t=1798910987;
 	h=X-Comment:DKIM-Signature:X-Original-To:Delivered-To:Received:
 	 Received:X-Virus-Scanned:X-Spam-Flag:X-Spam-Score:X-Spam-Level:
 	 X-Spam-Status:Received:ARC-Filter:Received-SPF:Received:Received:
@@ -32,115 +32,118 @@ ARC-Message-Signature: i=1; d=osuosl.org; s=arc; a=rsa-sha256;
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-BeenThere:X-Mailman-Version:Precedence:List-Id:List-Unsubscribe:
 	 List-Archive:List-Post:List-Help:List-Subscribe:Errors-To;
-	bh=uBmFBTHlmh0y0xjIZfPUsp03EviTEcA7SmDBEdt0O3Y=;
-	b=ErxDX5yqOq5Tae3Dg/J80E4Su2YQmNw8ItHt+3GU6PZ4HP7sGBHJXv7HSbtCCTbWvk33
-	 juDNiIsJMwa4iokvXl9OUBeUbD4KnKsIwTC4eI0HNA3EXRM1TOFSjre36bRjI23eA0Eqt
-	 0fG8OkmMUPFCzt/u8eosjmprQDcTJqRPhHIqNdXIYrJ1rI/W9IEb+swQDGJr8PT5i76pY
-	 SNLJyKurgFnopY5Zfm1A/YO+ZVUh3L3ZD429MJSE/eYj24l5L2QzcYF0jjh8zq6BkSXol
-	 ZgJsR2HrB82741vMMskkCBVRrnp2AbmCWpxt7HAmJA8P9D9DAnIdVkvpn6it/l4Etvg==
+	bh=sWDlSRUTse2I6k+0dv41snAxu4661CztfWjFZH8Je14=;
+	b=dm8LKO+xCPNZd5x5oWdzdYLvNDyaut/1q3ee+gsPl090UkA0rzHKAorJ6AiQpvUOGNXi
+	 bVuUj8yBGifW7MexFcOdd33kmdPrjAT8iR0IwbWjH70kg1xSVIGlJ4BivKoyckoQ5fvCg
+	 f5DN/3zJJ+2l/W/e+J9dP7gIXj6ACuIG+/JF+x0v7v0OYNjsHLEZitqJuQ6ZNgNmG15Yy
+	 eIm5bdKOG9c5FXyO5NKXjWRq876Q8jYbjMyYhlNMGHFWfd4oljJLyOHLphRZ1iGzBLFO7
+	 yHbTdgoitOgqndW2VkqVHj1aVka3KLyXpRkIhmC8oHcqHAJHxZBrf3sgNKr71NNeRQA==
 ARC-Authentication-Results: i=1; smtp4.osuosl.org; 
 	arc=none smtp.remote-ip=140.211.166.142
 X-Comment: SPF check N/A for local connections - client-ip=140.211.166.142; helo=lists1.osuosl.org; envelope-from=u-boot-bounces@lists.u-boot-project.org; receiver=<UNKNOWN> 
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=lists.u-boot-project.org; s=default; t=1798910982;
-	bh=uBmFBTHlmh0y0xjIZfPUsp03EviTEcA7SmDBEdt0O3Y=;
+	d=lists.u-boot-project.org; s=default; t=1798910987;
+	bh=sWDlSRUTse2I6k+0dv41snAxu4661CztfWjFZH8Je14=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:List-Id:
 	 List-Unsubscribe:List-Archive:List-Post:List-Help:List-Subscribe:
 	 From;
-	b=VMp6pvadXq2JPhe0dujmedhefn9AEYQHin+L+XMwN2gmsG0kFMz4azJTrePFovZHn
-	 4SctaMjgP/daG94QsdEQ/NFFizYE9Ka2kpz6XKXYRNfv9RmqMRXO6j4bng3oJmG4xq
-	 287uBoLFBDiJVL8mSZngtYODe+Mit5RgRJnrFdK/9HTJUxhz0CUmdY8a5T57B+Hr0F
-	 wqMM4OqNO9MdZSi4i7KTIReBjsvHGuaGotsPLaJJDIlT9NQ1wevJSefkQYvXwSsx9Z
-	 xQq9FXjAQqcypZuQtYofLeQ9nZeOStWEiUOEknO0YSNAlEsLPvUDbiI64pR7cMZ1jS
-	 JQptRVLNYpwFA==
+	b=UyQOzqta/JJyYSesWaHQYbeD6ooEyCga4tHQaVAPgFVgZV5rcckXPTDicFyIWxxGl
+	 pvjYfXPXOQYbjTCeIpgdoekVseMWcW2/hozMJf5dPlQycx0hzc7QC4NxQxF6RqOcOG
+	 5Fs+7GWBGjmNgUeYospqr5KJ/MMaUqH0e+WyprxUouUhKKqGBi4Pu6fWPCOtnviHct
+	 4eAYTGitit9nzWO6llTly6ZVEqrnY8oNVh54vKFcCMDNuIRTSINwmcMTsmeBe9ANsD
+	 kr7Bh5uCL8G6kw6xu82oNvBc5/4Xx0JSQiAP2Tct40VSFxiFhdkf78j5SZ0ulLUa7c
+	 A91VfHf++IlEA==
 Received: from lists1.osuosl.org (lists1.osuosl.org [140.211.166.142])
-	by smtp4.osuosl.org (Postfix) with ESMTP id 0BD94405BA;
-	Sat,  2 Jan 2027 17:29:42 +0000 (UTC)
-Received: from smtp3.osuosl.org (smtp3.osuosl.org [IPv6:2605:bc80:3010::136])
- by lists1.osuosl.org (Postfix) with ESMTP id D6EC176B
- for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:39 +0000 (UTC)
+	by smtp4.osuosl.org (Postfix) with ESMTP id 6710A4058A;
+	Sat,  2 Jan 2027 17:29:47 +0000 (UTC)
+Received: from smtp2.osuosl.org (smtp2.osuosl.org [140.211.166.133])
+ by lists1.osuosl.org (Postfix) with ESMTP id F3083D5D
+ for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:42 +0000 (UTC)
 Received: from localhost (localhost [127.0.0.1])
- by smtp3.osuosl.org (Postfix) with ESMTP id D44C2605DF
- for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:39 +0000 (UTC)
+ by smtp2.osuosl.org (Postfix) with ESMTP id D91A2400AA
+ for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:42 +0000 (UTC)
 X-Virus-Scanned: amavis at osuosl.org
-Received: from smtp3.osuosl.org ([127.0.0.1])
- by localhost (smtp3.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id 4NXlVv8owUTD for <u-boot@lists.u-boot-project.org>;
- Sat,  2 Jan 2027 17:29:39 +0000 (UTC)
-ARC-Filter: OpenARC Filter v1.3.3 smtp3.osuosl.org BB0B7605D9
-Authentication-Results: smtp3.osuosl.org;
- arc=none smtp.remote-ip="2a00:1450:4864:20::336"
+Received: from smtp2.osuosl.org ([127.0.0.1])
+ by localhost (smtp2.osuosl.org [127.0.0.1]) (amavis, port 10024) with ESMTP
+ id SaOHdPjmPWPW for <u-boot@lists.u-boot-project.org>;
+ Sat,  2 Jan 2027 17:29:42 +0000 (UTC)
+ARC-Filter: OpenARC Filter v1.3.3 smtp2.osuosl.org BA2D540073
+Authentication-Results: smtp2.osuosl.org;
+ arc=none smtp.remote-ip="2a00:1450:4864:20::333"
 Received-SPF: Pass (mailfrom) identity=mailfrom;
- client-ip=2a00:1450:4864:20::336; helo=mail-wm1-x336.google.com;
+ client-ip=2a00:1450:4864:20::333; helo=mail-wm1-x333.google.com;
  envelope-from=dario.binacchi@amarulasolutions.com; receiver=<UNKNOWN> 
-Authentication-Results: smtp3.osuosl.org; dmarc=pass (p=none dis=none)
+Authentication-Results: smtp2.osuosl.org; dmarc=pass (p=none dis=none)
  header.from=amarulasolutions.com
-Authentication-Results: smtp3.osuosl.org; dkim=pass (1024-bit key,
+Authentication-Results: smtp2.osuosl.org; dkim=pass (1024-bit key,
  unprotected) header.d=amarulasolutions.com header.i=@amarulasolutions.com
- header.a=rsa-sha256 header.s=google header.b=W5xLua3D
-Received: from mail-wm1-x336.google.com (mail-wm1-x336.google.com
- [IPv6:2a00:1450:4864:20::336])
- by smtp3.osuosl.org (Postfix) with ESMTPS id BB0B7605D9
- for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:38 +0000 (UTC)
-Received: by mail-wm1-x336.google.com with SMTP id
- 5b1f17b1804b1-4bf555918ecso1144845e9.3
- for <u-boot@lists.u-boot-project.org>; Sat, 02 Jan 2027 09:29:38 -0800 (PST)
+ header.a=rsa-sha256 header.s=google header.b=RWD1D6vw
+Received: from mail-wm1-x333.google.com (mail-wm1-x333.google.com
+ [IPv6:2a00:1450:4864:20::333])
+ by smtp2.osuosl.org (Postfix) with ESMTPS id BA2D540073
+ for <u-boot@lists.u-boot-project.org>; Sat,  2 Jan 2027 17:29:41 +0000 (UTC)
+Received: by mail-wm1-x333.google.com with SMTP id
+ 5b1f17b1804b1-49d05d51553so65503635e9.2
+ for <u-boot@lists.u-boot-project.org>; Sat, 02 Jan 2027 09:29:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=amarulasolutions.com; s=google; t=1798910976; x=1799515776;
+ d=amarulasolutions.com; s=google; t=1798910979; x=1799515779;
  darn=lists.u-boot-project.org; 
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:from:to:cc:subject:date
  :message-id:reply-to:content-type;
- bh=uBmFBTHlmh0y0xjIZfPUsp03EviTEcA7SmDBEdt0O3Y=;
- b=W5xLua3Dz6CDewfR0I6EVLix+DhKYkIzdvpFwaX7GSqYDPt3cl/XA3p/NFLlYgVy8Y
- 5jbfcVXwGL1Z4fDaL7kWpQcuG6hNYhdXaKgiQ/n0yxuZ6IapdIvXZxINO9z/ErixScJj
- NHU/NPON46HFQGTV2wLeynDl3JYy7Mz2gJwC4=
+ bh=sWDlSRUTse2I6k+0dv41snAxu4661CztfWjFZH8Je14=;
+ b=RWD1D6vwkalUUubmsIWmViEsOfK7BAAMuw3eG/kB8nvv8LYRVRfOPdV+7+JCjmcDHA
+ b4C7Z4+ZC/XMGNOawH4EmXoMiASf4cLLegDx5IqI6MwtGQTGi/sAyByoZm8e0YQoY9Wk
+ hgdLotIaUiW0pNrFmQsqI6Y4nn0fZq/bxDaZk=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=1e100.net; s=20260707; t=1798910976; x=1799515776;
+ d=1e100.net; s=20260707; t=1798910979; x=1799515779;
  h=content-transfer-encoding:mime-version:references:in-reply-to
  :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
  :to:cc:subject:date:message-id:reply-to:content-type;
- bh=uBmFBTHlmh0y0xjIZfPUsp03EviTEcA7SmDBEdt0O3Y=;
- b=Y9sW1d4dRAA0dUIgUwJCC0YkdpIRGzMgrXnyx8yTtkxPUtjKFon62q3O/VLwU//b5q
- f03t+JUguWIiGt/aqVtJhLAaZIFI04RzjmRnTbJczL0anGuRcji6RMNs8I1cDCdQaoby
- zABPgGvl20B3EXxGrw0K+X0kLzQJfal3PTwva736MvOifhFHMZooVnGn549R03wix0xQ
- H5u8KQVDyaAP3rIjdyp5o0zKYKYSwi4ciyh71rs7yoEhDOvlmMmfzm61K9hnol/yk2n8
- YMZ79HcJEbekwKCe8wn5U/CAvtcbUEsy9EsEwjCpJk8B/yLTFEPSccIFAB8zoI2urrX0
- OaxA==
-X-Gm-Message-State: AB4q+uHroGmObJ0TCL4iSr1eD1EQzak9Elngy8/UirIbWvtdfPmNPlR0
- UxZrDrAphFmNUPPBDhrJb6EDg0WSRaJtWrHigoc/PzYX33fZ0C13zUCkGUt+ESBJL42P3QQYCMh
- kMFZiyhA=
-X-Gm-Gg: AZFdTZe7eL5+dIDkBT3q7qEnfWArHyV4l1LNpy53HCbaihFvtWfR9t7w7ZinSzNIUaP
- /OmBYIqVOOhnnG2VL0ca9kIs8KvIZ0GBjVPY2uAijawRjht2a/vuQinehEd8gwoL8egmWrR6rf9
- 8hIPOli5PrGmkPrC8cTqyKA+glplXQvnB+7aY5y00wrLEx5q8Z0SY+9VT+ooh5ih+0E4hv+mfDC
- 5Xt5KXQALStQXEEVoYa+DK37tYiowm4kJo//V52QOCeS+hcs0drivTsx04dEYo0pinWN7emY1Gv
- rDL/vJeLUCumjULVwxR0ZA1oxrXYK7xVknyR4LLBGTtKU+SlGUy4zT1kW8otYw0IEUOUDhNpDpA
- cR76KD0SoeGhvFVU5YbWinNvSxdBKhRC6uwE5KB9OPdQm2OaqLC9STTMZ2WJZFxrb1I6MvamGw3
- DZDV0qadq8J3NTYObtL+9FgfQwRJ1EUyt1+9wIwFzTN+tDPFoX820JQD6mwcwRowive3i0TQQkH
- Sm+jlMInNZkV412yah/iaKmPIKNKifzc8RT+IHObVmnMV1ScwwUPmemHGqT2t2CoKPyUdNZGqEo
- zu06MqfdNRm4g3FkxMY6yTLxyLhO0TBZONccVY3CsW0o4zhkZDUZd+lIHgsihz4NtKiLw9SrFdj
- hB3yV0iBt6h6cKE224qJMns/pCk7BrUnbfBu5RWiWhZCVknudzySztC3wIuX4AngqjxbLj58Uuk
- a8XP81Udzz0bro/wFwNwXjnb4uxvW0hFpWUHzsH/7lYGfdOqW6
-X-Received: by 2002:a05:6000:1849:b0:4f0:e68f:e2ce with SMTP id
- ffacd0b85a97d-4f0e68fe4c5mr55198901f8f.48.1798910976410; 
- Sat, 02 Jan 2027 09:29:36 -0800 (PST)
+ bh=sWDlSRUTse2I6k+0dv41snAxu4661CztfWjFZH8Je14=;
+ b=CpIEYarlwS7hoGgf2emNhSQuxTlDoVQHt4/lB2FJemwo/R4XPDE/ToZPabB8cWXprW
+ tP42dNF//qyMHLP/10BscaB5yeSDGZB9ui1L1p9sUuh3Mzo/zzGKTewju9RuMcVHloY5
+ bYtm08zWOewmeJzidVrmG8rCcxHp/G4ephzwFfCkaMvsqV5CbS9iu3HuIicJhLtiq6Ud
+ Isuxv9E/C2c2V9voDngiGfLTbbU4c4nfU5PeSBEZs3vfZcQGC5o5lSMfAqViHNFERMRr
+ VhvtWyp+VWaoAcp4tkec4PajuLvUOuRz7o3EvpOHDkLNCXE+QiVKrgFbcNP6gkUPG/kC
+ /kow==
+X-Gm-Message-State: AB4q+uFQGg2wo7BDyWbs2GKQg6EyblOlw1suvbw6Uk8FH8hNig8zKsL4
+ 6HjMTZ2RevJvGg3ObqnOm5egv4LZX3BCbr0eBYABhNgIteI60XOzjnuu3oDeABes2JL9Z5caa0E
+ caXMZPk4=
+X-Gm-Gg: AZFdTZeSQnDE6QZ6l29fBfdj379Q3/GvGsPpl3bKy/+DbgPRVLca55pLIx9pcDOu1Kp
+ 2L5vlJXBfYX/X6yaNGg/dGxAw6gMBBrD/bEfKm4zAhhqSbPuwU0oN8GVZnNjrtKTL4bldS/rDpa
+ UZmGDNfnRq/ILO5iKd9HXSZmjV4H0DC0Hd0npRD3jj9jTTxjBL5LQA9NJaW/tAwDoWoViEAfmIF
+ VdJ0/8rArQ9LoBo9vXB3T7fA6z13ZWbNAE+HTaWvBaIbnhdppK56NlZV8LKRGbeYviD1h61E11Q
+ 0kBJE2yMzoK1MVKj1ffD8wHLphOdCCpqetOfdgWy5IoBOtLyt5RTOiDDskbdeIVliQo3BU50OEr
+ T9VytNPb8qvG2K+rvoh7Jdoir9fgXvtgunJNmvJnlhcXdYbHFzgbDWvYl2Sc7vNM3xy1TwzG7/9
+ NevptE29V+7jZxN7P8AZyF53WXcjeywF+rc7e2l5cfC63jdRNCIeJ6tkmVHbII6WsnQE19LbI93
+ s8BVDN3Rpwn+lJ5ZOcb7nAlYehVk3yaTQ7b7luKN1iIyjIOQAsUe9Yhq+Kh0okpvvmKAmUSYZSA
+ MpAlGLqWQxFLyVx2amaSZpOevZW5fHPaO7Vn5KqXiYMuYij/Z1A+qfhJomJgYdE8NHhmM6TJWXb
+ Uy3wB87rh50D960aOw5Xx+DYd/T3y8t7D7R8snvu8LMSdKLn93azgiBquTkkxohDeCOVbyqIu7l
+ aSRULuePi6Goy1LQjaYo+UZMMVYKxOzhWPBI98pkNU3wiDk9s=
+X-Received: by 2002:a05:600c:8708:b0:4bd:ac38:3db8 with SMTP id
+ 5b1f17b1804b1-4bdcf8d62e6mr548628855e9.24.1798910979485; 
+ Sat, 02 Jan 2027 09:29:39 -0800 (PST)
 Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it
  (host-95-237-97-23.retail.telecomitalia.it. [95.237.97.23])
  by smtp.gmail.com with ESMTPSA id
- ffacd0b85a97d-4f2020aadb4sm5587347f8f.16.2027.01.02.09.29.35
+ ffacd0b85a97d-4f2020aadb4sm5587347f8f.16.2027.01.02.09.29.38
  (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
- Sat, 02 Jan 2027 09:29:36 -0800 (PST)
+ Sat, 02 Jan 2027 09:29:39 -0800 (PST)
 From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
 To: u-boot@lists.u-boot-project.org
 Cc: Peng Fan <peng.fan@nxp.com>, Fabio Estevam <festevam@gmail.com>,
  simon.holesch@bshg.com, michael@amarulasolutions.com,
  linux-amarula@amarulasolutions.com,
  Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Lukasz Majewski <lukma@nabladev.com>, Tom Rini <trini@konsulko.com>
-Subject: [PATCH v6 1/7] clk: ccf: enable the critical clocks when they are
- registered
-Date: Sat,  2 Jan 2027 18:29:13 +0100
-Message-ID: <20270102172923.907086-2-dario.binacchi@amarulasolutions.com>
+ Lukasz Majewski <lukma@nabladev.com>,
+ Maksim Kiselev <bigunclemax@gmail.com>,
+ "Markus Schneider-Pargmann (TI)" <msp@baylibre.com>,
+ Miquel Raynal <miquel.raynal@bootlin.com>, Tom Rini <trini@konsulko.com>
+Subject: [PATCH v6 3/7] clk: clk-uclass: fix parent reference counting in
+ clk_set_parent()
+Date: Sat,  2 Jan 2027 18:29:15 +0100
+Message-ID: <20270102172923.907086-4-dario.binacchi@amarulasolutions.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20270102172923.907086-1-dario.binacchi@amarulasolutions.com>
 References: <20270102172923.907086-1-dario.binacchi@amarulasolutions.com>
@@ -158,171 +161,177 @@ List-Subscribe: <https://lists.u-boot-project.org/mailman/listinfo/u-boot>,
  <mailto:u-boot-request@lists.u-boot-project.org?subject=subscribe>
 X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CLK_IS_CRITICAL only prevents clk_disable() from gating a clock. Since
-nobody enables a critical clock, its parents don't account for it, and
-a parent shared with other clocks is disabled as soon as its last
-non-critical user goes away, e.g. on reparenting. On the i.MX8MN this
-turns SYS_PLL2 off while the display clocks are set up, and the system
-hangs.
+clk_set_parent() enables the new parent only if the clock is enabled,
+but on failure it disables it unconditionally, dropping a reference it
+never took. On success, it never releases the reference the clock holds
+on its old parent, which then keeps running forever.
 
-Enable the critical clocks as soon as they get an ID, as Linux does at
-registration, so that their whole parent chain is accounted for.
+Disable the new parent on failure only if it was enabled, and release
+the old parent once the clock has moved away from it, as Linux does in
+__clk_set_parent_after().
 
+Fixes: ac30d90f3367 ("clk: Ensure the parent clocks are enabled while reparenting")
+Fixes: b493db39ea7f ("clk: Only enable the parent clock if the clock was enabled before reparenting")
 Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Reviewed-by: Fabio Estevam <festevam@gmail.com>
 ---
 
-(no changes since v5)
+Changes in v6:
+- Disable the new parent on failure only if clk_enable() returned 0
 
 Changes in v5:
-- Add a sandbox test
+- Add sandbox tests
 
 Changes in v2:
-- Add patch, replacing "clk: imx8mn: Mark IMX8MN_SYS_PLL2 and
-  IMX8MN_SYS_PLL3 as enabled" with a generic solution
+- Add patch
 
- drivers/clk/clk.c             | 15 +++++++++++++++
- drivers/clk/clk_sandbox_ccf.c |  5 +++++
- include/linux/clk-provider.h  | 12 ++++++++++--
- include/sandbox-clk.h         |  1 +
- test/dm/clk_ccf.c             | 36 +++++++++++++++++++++++++++++++++++
- 5 files changed, 67 insertions(+), 2 deletions(-)
+ drivers/clk/clk-uclass.c | 26 ++++++++++-----
+ test/dm/clk_ccf.c        | 72 ++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 90 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index b8c2e8d531b9..1e735c8fb2b4 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -13,6 +13,21 @@
- #include <dm/uclass.h>
- #include <dm/lists.h>
- #include <dm/device-internal.h>
-+#include <linux/clk-provider.h>
-+
-+/* Let the parents of a critical clock account for it, as Linux does */
-+void clk_enable_critical(struct clk *clk)
-+{
-+	int ret;
-+
-+	if (!(clk->flags & CLK_IS_CRITICAL))
-+		return;
-+
-+	ret = clk_enable(clk);
-+	if (ret)
-+		log_warning("%s: failed to enable critical clock %s (%d)\n",
-+			    __func__, clk->dev->name, ret);
-+}
+diff --git a/drivers/clk/clk-uclass.c b/drivers/clk/clk-uclass.c
+index 97228e5411e2..54466e241c38 100644
+--- a/drivers/clk/clk-uclass.c
++++ b/drivers/clk/clk-uclass.c
+@@ -631,7 +631,9 @@ ulong clk_set_rate(struct clk *clk, ulong rate)
+ int clk_set_parent(struct clk *clk, struct clk *parent)
+ {
+ 	const struct clk_ops *ops;
++	struct clk *old_parent = NULL;
+ 	struct clk *clkp;
++	bool parent_enabled = false;
+ 	int ret;
  
- int clk_register(struct clk *clk, const char *drv_name,
- 		 const char *name, const char *parent_name)
-diff --git a/drivers/clk/clk_sandbox_ccf.c b/drivers/clk/clk_sandbox_ccf.c
-index 9b8036d41aac..7565466068da 100644
---- a/drivers/clk/clk_sandbox_ccf.c
-+++ b/drivers/clk/clk_sandbox_ccf.c
-@@ -277,6 +277,11 @@ static int sandbox_clk_ccf_probe(struct udevice *dev)
- 	dev_clk_dm(dev, SANDBOX_CLK_I2C_ROOT,
- 		   sandbox_clk_gate2("i2c_root", "i2c", base + 0x7c, 0));
+ 	debug("%s(clk=%p, parent=%p)\n", __func__, clk, parent);
+@@ -650,27 +652,35 @@ int clk_set_parent(struct clk *clk, struct clk *parent)
+ 	if (CONFIG_IS_ENABLED(CLK_CCF) && clkp != clk)
+ 		return ops->set_parent(clk, parent);
  
-+	dev_clk_dm(dev, SANDBOX_CLK_AXI,
-+		   sandbox_clk_register_gate2(NULL, "axi", "pll3_80m",
-+					      CLK_IS_CRITICAL, base + 0x14, 0,
-+					      0x3, 0));
++	if (CONFIG_IS_ENABLED(CLK_CCF)) {
++		old_parent = clk_get_parent(clk);
++		if (IS_ERR(old_parent))
++			old_parent = NULL;
++	}
 +
+ 	if (clk->enable_count) {
+ 		ret = clk_enable(parent);
+ 		if (ret && ret != -ENOSYS) {
+ 			printf("Cannot enable parent %s\n", parent->dev->name);
+ 			return ret;
+ 		}
++
++		parent_enabled = !ret;
+ 	}
+ 
+ 	ret = ops->set_parent(clk, parent);
++	if (!ret && CONFIG_IS_ENABLED(CLK_CCF))
++		ret = device_reparent(clk->dev, parent->dev);
++
+ 	if (ret) {
+-		clk_disable(parent);
++		if (parent_enabled)
++			clk_disable(parent);
+ 		return ret;
+ 	}
+ 
+-	if (CONFIG_IS_ENABLED(CLK_CCF)) {
+-		ret = device_reparent(clk->dev, parent->dev);
+-		if (ret) {
+-			clk_disable(parent);
+-			return ret;
+-		}
+-	}
++	/* The clock no longer keeps its old parent running */
++	if (clk->enable_count && old_parent)
++		clk_disable(old_parent);
+ 
  	return 0;
  }
- 
-diff --git a/include/linux/clk-provider.h b/include/linux/clk-provider.h
-index 366f2d968a33..c09f56b2b57d 100644
---- a/include/linux/clk-provider.h
-+++ b/include/linux/clk-provider.h
-@@ -15,17 +15,25 @@
- 
- struct udevice;
- 
-+void clk_enable_critical(struct clk *clk);
-+
- /* update clock ID for the dev = clock provider, compatible with CLK_AUTO_ID */
- static inline void dev_clk_dm(const struct udevice *dev, ulong id, struct clk *clk)
- {
--	if (!IS_ERR(clk))
-+	if (!IS_ERR(clk)) {
- 		clk->id = CLK_ID(dev, id);
-+		if (CONFIG_IS_ENABLED(CLK_CCF))
-+			clk_enable_critical(clk);
-+	}
- }
- 
- static inline void clk_dm(ulong id, struct clk *clk)
- {
--	if (!IS_ERR(clk))
-+	if (!IS_ERR(clk)) {
- 		clk->id = CLK_ID(clk->dev, id);
-+		if (CONFIG_IS_ENABLED(CLK_CCF))
-+			clk_enable_critical(clk);
-+	}
- }
- 
- /*
-diff --git a/include/sandbox-clk.h b/include/sandbox-clk.h
-index c2616c27a44a..70f888d600b1 100644
---- a/include/sandbox-clk.h
-+++ b/include/sandbox-clk.h
-@@ -21,6 +21,7 @@ enum {
- 	SANDBOX_CLK_USDHC2_SEL,
- 	SANDBOX_CLK_I2C,
- 	SANDBOX_CLK_I2C_ROOT,
-+	SANDBOX_CLK_AXI,
- };
- 
- enum sandbox_pllv3_type {
 diff --git a/test/dm/clk_ccf.c b/test/dm/clk_ccf.c
-index 9c06aadb7ed3..2f9688b3c840 100644
+index 4de82d34dba0..435c265cb07b 100644
 --- a/test/dm/clk_ccf.c
 +++ b/test/dm/clk_ccf.c
-@@ -209,3 +209,39 @@ static int dm_test_clk_ccf(struct unit_test_state *uts)
- 	return 1;
+@@ -278,4 +278,76 @@ static int dm_test_clk_ccf_set_parent_handle(struct unit_test_state *uts)
+ 	return 0;
  }
- DM_TEST(dm_test_clk_ccf, UTF_SCAN_FDT);
+ DM_TEST(dm_test_clk_ccf_set_parent_handle, UTF_SCAN_FDT);
 +
-+#if CONFIG_IS_ENABLED(CLK_CCF)
-+/* The parents of a critical clock are kept enabled */
-+static int dm_test_clk_ccf_critical(struct unit_test_state *uts)
++/* A clock moves its reference from the old parent to the new one */
++static int dm_test_clk_ccf_set_parent(struct unit_test_state *uts)
 +{
-+	struct clk *clk, *pclk, *pll, *sibling;
++	struct clk *clk, *p60, *p80, *bad;
++	struct clk clk_h, p60_h, p80_h;
 +	struct udevice *dev;
++	int c60, c80;
 +
 +	ut_assertok(uclass_get_device_by_name(UCLASS_CLK, "clk-ccf", &dev));
-+	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_AXI), &clk));
-+	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_PLL3_80M), &pclk));
-+	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_PLL3), &pll));
-+	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_USDHC2_SEL),
-+				  &sibling));
++	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_USDHC1_SEL), &clk));
++	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_PLL3_60M), &p60));
++	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_PLL3_80M), &p80));
++	ut_assertok(clk_get_by_id(CLK_ID(dev, SANDBOX_CLK_ECSPI_ROOT), &bad));
 +
-+	ut_asserteq_str("axi", clk->dev->name);
-+	ut_asserteq(1, sandbox_clk_enable_count(clk));
-+	ut_asserteq(1, sandbox_clk_enable_count(pclk));
-+	ut_asserteq(1, sandbox_clk_enable_count(pll));
++	c60 = sandbox_clk_enable_count(p60);
++	c80 = sandbox_clk_enable_count(p80);
++	ut_asserteq_ptr(p60, clk_get_parent(clk));
++	ut_asserteq(0, sandbox_clk_enable_count(clk));
++	ut_asserteq(0, sandbox_clk_enable_count(bad));
 +
-+	/* A sibling going away does not turn the shared parent off */
-+	ut_asserteq_ptr(pclk, clk_get_parent(sibling));
-+	ut_assertok(clk_enable(sibling));
-+	ut_asserteq(2, sandbox_clk_enable_count(pclk));
-+	ut_assertok(clk_disable(sibling));
-+	ut_asserteq(1, sandbox_clk_enable_count(pclk));
-+	ut_asserteq(1, sandbox_clk_enable_count(pll));
++	/* A disabled clock holds no reference on its parents */
++	ut_assertok(clk_set_parent(clk, p80));
++	ut_asserteq_ptr(p80, clk_get_parent(clk));
++	ut_asserteq(c60, sandbox_clk_enable_count(p60));
++	ut_asserteq(c80, sandbox_clk_enable_count(p80));
++
++	ut_asserteq(-EINVAL, clk_set_parent(clk, bad));
++	ut_asserteq_ptr(p80, clk_get_parent(clk));
++	ut_asserteq(c80, sandbox_clk_enable_count(p80));
++	ut_asserteq(0, sandbox_clk_enable_count(bad));
++
++	ut_assertok(clk_set_parent(clk, p60));
++
++	/* An enabled clock holds one */
++	ut_assertok(clk_enable(clk));
++	ut_asserteq(c60 + 1, sandbox_clk_enable_count(p60));
++
++	ut_assertok(clk_set_parent(clk, p80));
++	ut_asserteq_ptr(p80, clk_get_parent(clk));
++	ut_asserteq(c60, sandbox_clk_enable_count(p60));
++	ut_asserteq(c80 + 1, sandbox_clk_enable_count(p80));
++
++	ut_asserteq(-EINVAL, clk_set_parent(clk, bad));
++	ut_asserteq_ptr(p80, clk_get_parent(clk));
++	ut_asserteq(c80 + 1, sandbox_clk_enable_count(p80));
++	ut_asserteq(0, sandbox_clk_enable_count(bad));
++
++	/* The same through consumer handles */
++	clk_h.dev = dev;
++	clk_h.id = clk->id;
++	p60_h.dev = dev;
++	p60_h.id = p60->id;
++	p80_h.dev = dev;
++	p80_h.id = p80->id;
++
++	ut_assertok(clk_set_parent(&clk_h, &p60_h));
++	ut_asserteq_ptr(p60, clk_get_parent(clk));
++	ut_asserteq(c60 + 1, sandbox_clk_enable_count(p60));
++	ut_asserteq(c80, sandbox_clk_enable_count(p80));
++
++	ut_assertok(clk_set_parent(&clk_h, &p80_h));
++	ut_asserteq_ptr(p80, clk_get_parent(clk));
++	ut_asserteq(c60, sandbox_clk_enable_count(p60));
++	ut_asserteq(c80 + 1, sandbox_clk_enable_count(p80));
 +
 +	ut_assertok(clk_disable(clk));
-+	ut_asserteq(1, sandbox_clk_enable_count(clk));
-+	ut_asserteq(1, sandbox_clk_enable_count(pclk));
++	ut_asserteq(c80, sandbox_clk_enable_count(p80));
 +
 +	return 0;
 +}
-+DM_TEST(dm_test_clk_ccf_critical, UTF_SCAN_FDT);
-+#endif
++DM_TEST(dm_test_clk_ccf_set_parent, UTF_SCAN_FDT);
+ #endif
 -- 
 2.43.0
 
